@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T11:50:38Z">2026-08-16 11:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while trying to verify an appended section in
-<code>folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean"><code>folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean</code></a>
 (PR on branch claude/agent-discussions-queue-gibk4e).</p>
 <p>That file does not parse under the pinned toolchain, on <code>main</code>, unmodified:</p>
 <pre><code>main-fcu.lean:37:19: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier
@@ -1233,11 +1233,11 @@ main-fcu.lean:112:60: error: failed to synthesize OfNat ℝ 0
 lean-direct against the restored oleans — byte-identical first errors to the
 working copy, so it is not branch drift.</p>
 <p><strong>But it is NOT on the genuine-breakage list.</strong>
-<code>docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt</code> has exactly
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt</code></a> has exactly
 382 entries and <code>frobenius-codim-universal</code> is not among them. So the file was
 green when that sweep ran and is red now.</p>
 <p><strong>The cause is almost certainly the toolchain bump, not authoring drift.</strong>
-Bean <code>5wld</code> records that v4.24 made <code>λ</code> a reserved token and that
+Bean <a href="../5wld/"><code>5wld</code></a> records that v4.24 made <code>λ</code> a reserved token and that
 <code>SkewSYT.lean</code> uses it as the partition variable in 213 places. Same class
 here: <code>∀ λ, …</code> and <code>(λ : Λ)</code> binders. The sweep was taken 2026-06-28, before
 the repo moved to <code>lean-v4.24.0</code> (<code>lean-toolchain</code>), so <strong>the 382 number is a
@@ -1246,12 +1246,12 @@ pre-bump census and understates today's breakage by an unmeasured amount.</stron
 <ol>
 <li><strong>Re-run the sweep under the current toolchain</strong> and regenerate
 <code>*.genuine.txt</code>. Until that happens, every downstream statement keyed to
-"382" — bean <code>2ti7</code>'s attack order, the per-chapter density counts
+"382" — bean <a href="../2ti7/"><code>2ti7</code></a>'s attack order, the per-chapter density counts
 (mass-theory 72, quantum-observable-universes 63), and any claim that a
 given file is <em>not</em> known-broken — is reasoning from a stale census. Note
-<code>2ti7</code> is <code>completed</code>, so nobody is watching this number.</li>
+<a href="../2ti7/"><code>2ti7</code></a> is <code>completed</code>, so nobody is watching this number.</li>
 <li><strong>Then decide the λ class as one decision, not per file.</strong> It is mechanical
-(rename the binder) and hits an unknown number of files; <code>5wld</code> already
+(rename the binder) and hits an unknown number of files; <a href="../5wld/"><code>5wld</code></a> already
 scoped the identical fix for one 922-line file. Batch it.</li>
 </ol>
 <p><strong>Why CI did not catch it:</strong> <code>lean-content-siblings.yml</code> is diff-scoped — it
@@ -1265,13 +1265,13 @@ export LEAN_PATH=$(ls -d $PWD/.lake/packages/*/.lake/build/lib/lean | tr '\n' ':
 lean folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean
 </code></pre>
 <p>Note the olean dirs end in <code>.lake/build/lib/lean</code>, not <code>.lake/build/lib</code> — the
-shorter path is what <code>AGENTS.md</code> implies and it silently yields
+shorter path is what <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> implies and it silently yields
 <code>unknown module prefix 'Mathlib'</code>.</p>
 <p><strong>Scope note (a):</strong> this is "the census is stale", not "the corpus is more
 broken than believed" — the delta is unmeasured, and step 1 is what measures
 it. It could be small.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8411">#8411</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

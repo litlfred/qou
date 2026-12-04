@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:31:52Z">2026-10-10 07:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T12:30:00Z">2026-10-10 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-10-10 while setting up Lean verification for PR #7546 (the <code>*_iff*</code>
-rename tranche, bean <code>qou-bybn</code>). This is the <strong>fourth</strong> instance of the
+<p>Found 2026-10-10 while setting up Lean verification for <a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a> (the <code>*_iff*</code>
+rename tranche, bean <a href="../qou-bybn/"><code>qou-bybn</code></a>). This is the <strong>fourth</strong> instance of the
 <code>content/</code> -> <code>folio/</code> rename breaking a hardcoded path, and the first one that
 is not in the tree at all.</p>
 <h2>The finding</h2>
-<p><code>lake-cache/qou-v4-24-0</code> head is <strong><code>a792c46d01b</code>, 2026-09-06T12:58:26Z</strong>
+<p><code>lake-cache/qou-v4-24-0</code> head is <strong><a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a>, 2026-09-06T12:58:26Z</strong>
 (verified via the GitHub API, not a local fetch -- the branch has had no commit
-since). The <code>content/</code> -> <code>folio/</code> move landed on main in <strong><code>114b24ba5b</code>,
-2026-09-27 18:25:38 +0000</strong> (<code>qou-yqko</code>). So the tarball's path prefixes are
+since). The <code>content/</code> -> <code>folio/</code> move landed on main in <strong><a href="https://github.com/litlfred/qou/commit/114b24ba5b"><code>114b24ba5b</code></a>,
+2026-09-27 18:25:38 +0000</strong> (<a href="../qou-yqko/"><code>qou-yqko</code></a>). So the tarball's path prefixes are
 <strong>three weeks older than the layout they extract into</strong>.</p>
-<p><code>scripts/lean-cache-restore.sh</code> extracts with</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-cache-restore.sh"><code>scripts/lean-cache-restore.sh</code></a> extracts with</p>
 <pre><code>tar xzf "$tgz" -C "$REPO_ROOT"
 </code></pre>
 <p>i.e. the destination comes <strong>from the tar entries</strong>, not from
@@ -1278,35 +1278,35 @@ hint. Every QOU-own olean is in the wrong place and <strong>no signal says so.</
 <code>.github/lake-packages.json</code> (the <em>new</em> path), finds no <code>QOU.*.olean</code>, and
 concludes the library was never built -- which is the wrong diagnosis and leads
 to a multi-hour from-source rebuild. That is exactly the cost
-<code>docs/audits/2026-09-07-mathlib-cache-gap-closed.md</code> records for the previous
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-mathlib-cache-gap-closed.md"><code>docs/audits/2026-09-07-mathlib-cache-gap-closed.md</code></a> records for the previous
 misdiagnosis of this family (attributed to a container resource limit; it was 79
 missing oleans).</p>
 <h2>Why the move's own audit could not have caught it</h2>
-<p><code>qou-yqko</code>'s pre-move measurement -- <em>"ZERO sites block the content/ -> folio/
-move, and TWO are repaired by it"</em> (<code>a3cc2d4bcd</code>) -- was a sweep of <strong>in-tree</strong>
+<p><a href="../qou-yqko/"><code>qou-yqko</code></a>'s pre-move measurement -- <em>"ZERO sites block the content/ -> folio/
+move, and TWO are repaired by it"</em> (<a href="https://github.com/litlfred/qou/commit/a3cc2d4bcd"><code>a3cc2d4bcd</code></a>) -- was a sweep of <strong>in-tree</strong>
 sites, and it was correct about them. The cache payload lives on an <strong>orphan
-branch</strong>, outside every tree a corpus-wide audit walks. <code>qou-yqko</code> touches
+branch</strong>, outside every tree a corpus-wide audit walks. <a href="../qou-yqko/"><code>qou-yqko</code></a> touches
 <code>.olean</code> exactly once (line 260) and there only to exclude <code>.olean</code> binaries as
 grep noise.</p>
 <p>So this is not a miss by that audit; it is a surface that audit's method
 structurally cannot reach. Same class as the forty-nine rows in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> -- and it belongs in that
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> -- and it belongs in that
 table, because the blind spot is <em>the scan's universe</em>, not a spelling.</p>
 <h2>The three earlier instances, for the pattern</h2>
 <ol>
-<li><code>scripts/qa-sidecar-agent-union.py:88</code> -- hardcoded <code>"content/"</code> as a
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/qa-sidecar-agent-union.py#L88"><code>scripts/qa-sidecar-agent-union.py:88</code></a> -- hardcoded <code>"content/"</code> as a
 <code>git ls-tree</code> pathspec, so it scanned <strong>0 of 3653</strong> sidecars and reported a
 clean union. <code>git ls-tree</code> does <strong>not</strong> error on an absent pathspec. Fixed in
-PR #7546 with a <code>_TREE_ALIASES</code> tuple and a <code>SystemExit</code> on an empty scan --
+<a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a> with a <code>_TREE_ALIASES</code> tuple and a <code>SystemExit</code> on an empty scan --
 <em>refusing to report a clean union on an empty scan</em> is the part that matters.</li>
-<li><code>--rev</code>'s <code>DEFAULT_ROOTS</code> -- same shape, fixed in #7401.</li>
+<li><code>--rev</code>'s <code>DEFAULT_ROOTS</code> -- same shape, fixed in <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>.</li>
 <li>This one.</li>
 </ol>
 <p>All three are the <strong>silent empty scan</strong>: a hardcoded path that matches nothing
 reports success rather than an error.</p>
 <h2>Options</h2>
 <ol>
-<li><strong>Reseed the branch.</strong> Correct and expensive. <code>qou-snh8</code> documents what that
+<li><strong>Reseed the branch.</strong> Correct and expensive. <a href="../qou-snh8/"><code>qou-snh8</code></a> documents what that
 costs: a full from-source <code>lake build</code> is ~6000 modules / 2.5h+ and this
 container was reclaimed twice mid-build; the seed guard (correctly) refuses a
 partial or trace-mixed tree; and the agent proxy <strong>rejects a single ~2.25 GB
@@ -1319,7 +1319,7 @@ architecture but has <strong>never run</strong> (0 runs; <code>workflow_dispatch
 the <code>lake-root</code> that <code>.github/lake-packages.json</code> declares. Cheap (a few
 lines), reversible, and it fixes every existing stale-prefix branch at once
 rather than one reseed at a time. Needs the declaration read, which
-<code>scripts/lib/lake-cache-family.sh</code> already does.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/lake-cache-family.sh"><code>scripts/lib/lake-cache-family.sh</code></a> already does.</li>
 <li><strong>Make the check honest without fixing the delivery.</strong> Count the <strong>QOU-own</strong>
 oleans at the declared <code>lake-root</code> and fail loudly when zero. Does not restore
 anything, but converts a silent wrong answer into a legible one -- which is
@@ -1335,7 +1335,7 @@ already fixes what the right path is (<code>.github/lake-packages.json</code> de
 Option 2 changes delivery behaviour and is a larger ask. Option 1 is the only
 one that makes the branch itself correct, and it is gated on infrastructure
 nobody in a sandbox controls.</p>
-<p>Note this interacts with <code>qou-hb5v</code> (migrating the family to
+<p>Note this interacts with <a href="../qou-hb5v/"><code>qou-hb5v</code></a> (migrating the family to
 <code>cat/folio-assistant-sci/lake-cache/</code>): that migration moves <strong>where the branch
 lives</strong>; this bean is about <strong>what is inside it</strong>. Either can land first, but a
 reseed under the new name would close both at once.</p>
@@ -1349,7 +1349,7 @@ restore is fixed, move it by hand:</p>
 <pre><code>mv content/quantum-observable-universe/lean/.lake/build \
    folio/quantum-observable-universe/lean/.lake/build
 </code></pre>
-<p>That is what unblocked PR #7546 -- 2.5 s per file warm after the move, against
+<p>That is what unblocked <a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a> -- 2.5 s per file warm after the move, against
 the multi-hour rebuild the wrong diagnosis implies.</p>
 <p><strong>Do NOT verify this by re-fetching the branch into <code>.git</code>.</strong> AGENTS.md records
 the cost: two verification fetches took the repo's <code>.git</code> to 9.0 G and the
@@ -1359,7 +1359,7 @@ into a throwaway repo under the scratchpad so <code>rm -rf</code> reclaims it, o
 here -- use the GitHub API for the branch's head and date and measure the
 extracted tree locally.</p>
 <h2>2026-10-10 — FIXED on main by a sibling session, and the diagnosis held exactly</h2>
-<p><code>94b88ccbbb</code> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, on main via #7546's base) takes
+<p><a href="https://github.com/litlfred/qou/commit/94b88ccbbb"><code>94b88ccbbb</code></a> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, on main via <a href="https://github.com/litlfred/qou/issues/7546">#7546</a>'s base) takes
 <strong>option 2</strong> of the three framed above — relocate the payload on extraction:</p>
 <pre><code class="language-sh">-tar xzf "$tgz" -C "$REPO_ROOT"
 +tar xzf "$tgz" -C "$REPO_ROOT" --transform 's,^content/,folio/,'
@@ -1389,7 +1389,7 @@ QOU-own oleans at the declared <code>lake-root</code> and fails loudly on zero. 
 in both §ASK-THE-OWNER exemptions by the reasoning above — but it is a change to
 a gate's behaviour, so it waits on the owner rather than riding this closure.</p>
 <p><strong>Measured consequence while this was open</strong>, worth keeping as the cost record:
-the two-location split it describes is what made <code>/prepare-merge</code> on #7546 read
+the two-location split it describes is what made <code>/prepare-merge</code> on <a href="https://github.com/litlfred/qou/issues/7546">#7546</a> read
 worse than the code was. The content sweep reported RED on both changed siblings
 with <code>Mathlib/Tactic.olean does not exist</code> at the <em>paper</em> path (root tree: 3480
 oleans, <code>Mathlib/Tactic.olean</code> PRESENT; paper tree: 1674, absent), and the
@@ -1403,8 +1403,8 @@ this evidence)"</em>.</p>
 mathlib at <code>$REPO_ROOT/.lake/packages/mathlib</code> […] the <strong>next</strong> path change
 will be just as silent.</p>
 </blockquote>
-<p><strong>That is wrong on every clause.</strong> <code>334752248a</code> ("lean-cache-restore: count the
-paper half, and repair a pre-rename restore", <strong>08:41:31Z</strong>, #7564) implements
+<p><strong>That is wrong on every clause.</strong> <a href="https://github.com/litlfred/qou/commit/334752248a"><code>334752248a</code></a> ("lean-cache-restore: count the
+paper half, and repair a pre-rename restore", <strong>08:41:31Z</strong>, <a href="https://github.com/litlfred/qou/issues/7564">#7564</a>) implements
 exactly the option this bean recommended, and more:</p>
 <pre><code class="language-sh">qou_oleans() {            # counts the PAPER half at the DECLARED folio lake root
   find "$REPO_ROOT/folio/quantum-observable-universe/lean/.lake/build/lib/lean/QOU" \
@@ -1415,7 +1415,7 @@ exactly the option this bean recommended, and more:</p>
 <thead>
 <tr>
 <th>what the closure claimed open</th>
-<th>what <code>334752248a</code> does</th>
+<th>what <a href="https://github.com/litlfred/qou/commit/334752248a"><code>334752248a</code></a> does</th>
 </tr>
 </thead>
 <tbody>
@@ -1443,31 +1443,31 @@ the other side: <em>"3480 mathlib oleans at the root, 0 QOU oleans under folio/,
 this bean was holding open: <em>"Fail loudly on an empty paper half: exit 0 with no
 QOU oleans is the silent failure this check replaces."</em></p>
 <h3>How I got it wrong, which is the part worth recording</h3>
-<p>Not staleness. <strong><code>334752248a</code> was an ancestor of my own branch head when I wrote
+<p>Not staleness. <strong><a href="https://github.com/litlfred/qou/commit/334752248a"><code>334752248a</code></a> was an ancestor of my own branch head when I wrote
 the claim</strong> — <code>git merge-base --is-ancestor</code> confirms it, via my merge
-<code>9667b114fa</code>, made <em>before</em> the closure was appended. The corrected file was on
+<a href="https://github.com/litlfred/qou/commit/9667b114fa"><code>9667b114fa</code></a>, made <em>before</em> the closure was appended. The corrected file was on
 disk in front of me; I asserted the state of a script from a commit message
-(<code>94b88ccbbb</code>, the earlier <code>--transform</code> fix) instead of reading the script.</p>
+(<a href="https://github.com/litlfred/qou/commit/94b88ccbbb"><code>94b88ccbbb</code></a>, the earlier <code>--transform</code> fix) instead of reading the script.</p>
 <p>That is this corpus's most-documented failure mode — asserting a source file's
 state from a record about it — committed while writing a closure whose whole
 subject is a check that reports success without looking. The bean's own rule for
 <code>y_lambda_at</code> says it in one line: <strong>read at the body, not the docstring.</strong></p>
-<p><strong>Contaminated, and corrected in both:</strong> PR #7571's body, and the same claim
+<p><strong>Contaminated, and corrected in both:</strong> <a href="https://github.com/litlfred/qou/pull/7571">PR #7571</a>'s body, and the same claim
 relayed in chat as "an owner call, not a follow-up commit". It was neither.</p>
-<p><strong><code>qou-wu38</code> is fully closed.</strong> Both halves — delivery (<code>94b88ccbbb</code>,
-<code>--transform</code>) and the silent success (<code>334752248a</code>) — are fixed on main. No
+<p><strong><a href="./"><code>qou-wu38</code></a> is fully closed.</strong> Both halves — delivery (<a href="https://github.com/litlfred/qou/commit/94b88ccbbb"><code>94b88ccbbb</code></a>,
+<code>--transform</code>) and the silent success (<a href="https://github.com/litlfred/qou/commit/334752248a"><code>334752248a</code></a>) — are fixed on main. No
 owner decision is outstanding on this bean.</p>
 <hr>
 <h2>🛑 CORRECTION 2026-10-10 — the cost figure is cited to a document that</h2>
 <h2>records the OPPOSITE, and two different gaps are conflated</h2>
-<p>Caught by a sibling agent filing the taxonomy row for this class (PR #7583),
+<p>Caught by a sibling agent filing the taxonomy row for this class (<a href="https://github.com/litlfred/qou/pull/7583">PR #7583</a>),
 and left to me to fix because the error is mine. Two sentences in this bean
 are wrong:</p>
 <ol>
 <li>
 <p><strong>The citation.</strong> This bean says a wrong "library was never built"
 diagnosis "leads to a multi-hour from-source rebuild. That is exactly the
-cost <code>docs/audits/2026-09-07-mathlib-cache-gap-closed.md</code> records for the
+cost <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-mathlib-cache-gap-closed.md"><code>docs/audits/2026-09-07-mathlib-cache-gap-closed.md</code></a> records for the
 previous misdiagnosis of this family (attributed to a container resource
 limit; it was 79 missing oleans)." <strong>That document records neither half.</strong>
 Measured: it contains the string <code>resource limit</code> <strong>zero</strong> times, and its
@@ -1479,8 +1479,8 @@ than a corpus one.</p>
 <li>
 <p><strong>Two gaps, one of them cheap.</strong> The sentence actually cited exists
 verbatim one document over —
-<code>docs/audits/2026-09-11-gap-cache-branch-seeded-7-to-86.md</code> lines 33-35:
-<em>"That was attributed to a container resource limit (bean <code>qou-ed8a</code> …).
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-11-gap-cache-branch-seeded-7-to-86.md"><code>docs/audits/2026-09-11-gap-cache-branch-seeded-7-to-86.md</code></a> lines 33-35:
+<em>"That was attributed to a container resource limit (bean <a href="../qou-ed8a/"><code>qou-ed8a</code></a> …).
 <strong>It is not one.</strong> It is 79 missing oleans: <strong>188 s</strong> to build from
 source, <strong>22 MB</strong> to fetch."</em> That is the <strong>79-module</strong> gap. So the bean
 merged a figure from one gap with a citation to another, and <strong>neither
@@ -1496,8 +1496,8 @@ run that produced zero QOU oleans — but that is <strong>not measured in this
 session and not what either cited document says.</strong> State it as unmeasured
 here, or cite the AGENTS.md figures; do not re-attach a cost to the 09-07 doc.</p>
 <p><strong>Where it propagated</strong> (all three now carry the correction): the body of
-PR #7546, the body of PR #7571, and taxonomy row 55 in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, which the sibling
+<a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>, the body of <a href="https://github.com/litlfred/qou/pull/7571">PR #7571</a>, and taxonomy row 55 in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, which the sibling
 filed with a <em>"Do not inherit the cost figure this row was first filed with"</em>
 note rather than repeating it.</p>
 <p><strong>The discipline this is an instance of, for the third time this arc:</strong> a bean

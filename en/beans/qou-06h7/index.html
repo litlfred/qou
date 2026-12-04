@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-05 (branch claude/hecke-cyclicity-markov-2026-09-05, PR #6845)</h2>
+<h2>Measured 2026-09-05 (branch claude/hecke-cyclicity-markov-2026-09-05, <a href="https://github.com/litlfred/qou/pull/6845">PR #6845</a>)</h2>
 <p>Re-measured against the pinned Mathlib (v4.24.0, the toolchain in
 <code>lean-toolchain</code>), because an earlier claim of mine — "zero occurrences of
 <code>exchange</code>/<code>deletion</code> in <code>Mathlib/GroupTheory/Coxeter/</code>" — was true but weaker
@@ -1279,16 +1279,16 @@ finding recorded above — Matsumoto is still not the obstruction to injectivity
 of the R-matrix action, which is false at the <code>Fin 2</code> fibre for <code>n ≥ 3</code> by
 theorem.</p>
 <h3>Where this came from</h3>
-<p>A sibling landed <code>qou-phir</code> on <code>main</code> the same afternoon — <code>d500c443211</code> (the
-Bruhat/subword order, Mathlib has none) and <code>ef8826f663d</code> (<code>T_w^{-1}</code> lies in the
-Bruhat interval <code>[e, w^{-1}]</code>, sorry-free). <code>d500c443211</code>'s message names the
+<p>A sibling landed <a href="../qou-phir/"><code>qou-phir</code></a> on <code>main</code> the same afternoon — <a href="https://github.com/litlfred/qou/commit/d500c443211"><code>d500c443211</code></a> (the
+Bruhat/subword order, Mathlib has none) and <a href="https://github.com/litlfred/qou/commit/ef8826f663d"><code>ef8826f663d</code></a> (<code>T_w^{-1}</code> lies in the
+Bruhat interval <code>[e, w^{-1}]</code>, sorry-free). <a href="https://github.com/litlfred/qou/commit/d500c443211"><code>d500c443211</code></a>'s message names the
 same fact: <em>"Each needs the exchange condition. This repo HAS that —
 <code>CoxeterParabolic.rightExchange</code>, sorry-free for every Coxeter system — so these
 are unfinished, not blocked."</em> I found it while checking whether my own
 "Mathlib has no braid group" claim shared the defect the sibling's other commit
-(<code>2aa451659bf</code>, <em>"my 'Mathlib has no Bruhat order' grep was measuring my own
+(<a href="https://github.com/litlfred/qou/commit/2aa451659bf"><code>2aa451659bf</code></a>, <em>"my 'Mathlib has no Bruhat order' grep was measuring my own
 checkout"</em>) had retracted. Mine survived that check; this one did not.</p>
-<h2>2026-09-06 — the deletion condition is PROVED (PR #6894)</h2>
+<h2>2026-09-06 — the deletion condition is PROVED (<a href="https://github.com/litlfred/qou/pull/6894">PR #6894</a>)</h2>
 <p>Acting on the retraction above. <code>QOU/Machinery/CoxeterDeletion.lean</code>:</p>
 <ul>
 <li><strong><code>exists_deletion</code></strong> — the deletion condition (Björner–Brenti Thm 1.4.4):
@@ -1305,7 +1305,7 @@ this one is a <code>List.Sublist</code> of the word you started with.</li>
 <p><strong>So the chain is now exchange ✓ → deletion ✓ → Matsumoto ✗.</strong> Matsumoto
 itself remains open and remains the named hypothesis of
 <code>BraidWordInvariance.exists_Tw_of_braidEquiv</code>. This bean is NOT closed.</p>
-<p><strong>Cross-arc consumer.</strong> <code>QOU.Machinery.CoxeterBruhat</code> (sibling <code>qou-phir</code>,
+<p><strong>Cross-arc consumer.</strong> <code>QOU.Machinery.CoxeterBruhat</code> (sibling <a href="../qou-phir/"><code>qou-phir</code></a>,
 merged to <code>main</code> 2026-09-05) defines <code>u ≤ w</code> by the subword criterion and
 records that transitivity, antisymmetry, the subword property and the lifting
 property are unproved there because "each needs the exchange condition".
@@ -1347,9 +1347,9 @@ through reduced expressions, not arbitrary words. Uses Mathlib's
 </ul>
 <p>Both sorry-free; <code>braidEquiv_length_eq</code> needs only <code>[propext]</code>.</p>
 <p><code>BraidWordInvariance.lean</code>'s two misleading passages are corrected in the same
-PR (#6894). <strong>Matsumoto itself is still open</strong> — this changes which conditional
+PR (<a href="https://github.com/litlfred/qou/issues/6894">#6894</a>). <strong>Matsumoto itself is still open</strong> — this changes which conditional
 the corpus offers, not whether the input exists.</p>
-<h2>2026-09-06 — antisymmetry of the Bruhat order closes (same PR #6894)</h2>
+<h2>2026-09-06 — antisymmetry of the Bruhat order closes (same <a href="https://github.com/litlfred/qou/pull/6894">PR #6894</a>)</h2>
 <p><code>QOU/Machinery/CoxeterBruhatOrder.lean</code> spends the deletion consequence on the
 sibling's deferred list. <code>CoxeterBruhat</code> names four things it does not prove —
 transitivity, antisymmetry, the subword property, lifting — saying "each needs

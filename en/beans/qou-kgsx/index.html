@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T19:46:56Z">2026-08-19 19:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:21Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>From qou-e58e. Measured: the bar mirror law L(Z,N;q) - L(N,Z;1/q) = delta(q) has delta EXACTLY nucleus-independent (22-30 digits, A=2..6). Symbolically the ONLY non-bar-odd letter is the color-weighted interface, defect (q-1)^4 (q+1)^2 (q^2+1)^2 / (12 q^5) -- and interface letters are also exactly what separates the atom word from the free word. But the NUMBER of interfaces grows with A while delta does not. Nothing explains how a growing set of interface defects nets to an A-independent amount. This is the real open step; any closed form for delta comes through it. Blocked in practice by qou-j320 (symbolic trace). Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md section 4b.</p>
-<p>LARGELY ANSWERED 2026-08-19 once qou-j320 landed. Symbolically, R(Z,N;q) = 12 q^a(Z,N) (q^2+1)^b(A) / P(q) with the SAME universal P at n=6, 9 and 12:</p>
+<p>From <a href="../qou-e58e/">qou-e58e</a>. Measured: the bar mirror law L(Z,N;q) - L(N,Z;1/q) = delta(q) has delta EXACTLY nucleus-independent (22-30 digits, A=2..6). Symbolically the ONLY non-bar-odd letter is the color-weighted interface, defect (q-1)^4 (q+1)^2 (q^2+1)^2 / (12 q^5) -- and interface letters are also exactly what separates the atom word from the free word. But the NUMBER of interfaces grows with A while delta does not. Nothing explains how a growing set of interface defects nets to an A-independent amount. This is the real open step; any closed form for delta comes through it. Blocked in practice by <a href="../qou-j320/">qou-j320</a> (symbolic trace). Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md section 4b.</p>
+<p>LARGELY ANSWERED 2026-08-19 once <a href="../qou-j320/">qou-j320</a> landed. Symbolically, R(Z,N;q) = 12 q^a(Z,N) (q^2+1)^b(A) / P(q) with the SAME universal P at n=6, 9 and 12:</p>
 <p>P(q) = q^10 - 2q^9 + 7q^8 - 2q^6 + 4q^5 + 4q^4 + q^2 - 2q + 1   (irreducible over Q)</p>
 <p>All nucleus dependence is in the MONOMIAL prefactor. The mirror-crossed ratio contributes q^(a + a_mirror + 2b), and that exponent is 12 in every case measured -- (1,1) 5+5+2, (1,2)/(2,1) 6+2+4, (2,2) 3+3+6 -- while P is universal. THAT CANCELLATION IS THE A-INDEPENDENCE. It is not a puzzle about growing interface counts after all: the interface count enters only through a and b, whose mirror sum is constant.</p>
 <p>exp(delta(q)) = q^12 P(1/q) / P(q)     -- verified against all five independent numeric measurements, 1e-29..2e-23 relative (the transfer floor). NOT fitted.</p>
@@ -1278,7 +1278,7 @@ exp(delta) = (zbar + dbar)/(z + d)
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T02:34:49Z">2026-08-09 02:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ Full write-up: docs/audits/2026-08-09-two-nucleon-channels-isospin-not-crossing-
 Lean: QOU/QBeta/InterfaceScalar.lean sections IsospinOrdering + ChannelSelection.</p>
 <h2>The ask, and why it cannot be answered as posed</h2>
 <p>Asked: derive why identical nucleons take TWO crossings (m_pp = m_nn = 2), not
-a fit. That is exactly the m_* tuning bean qou-h7mh forbids, so it needed a
+a fit. That is exactly the m_* tuning bean <a href="../qou-h7mh/">qou-h7mh</a> forbids, so it needed a
 derivation. It gets a REFUTATION instead, which is stronger.</p>
 <p>Nature has FOUR two-nucleon channels, not three:</p>
 <pre><code>channel            S  T   B/MeV       state
@@ -1301,7 +1301,7 @@ refutation says nothing ever will.</li>
 that 3S1-3D1 mixing has somewhere to live. Until then the NN sector is
 sign-correct and magnitude-wrong by construction.</p>
 <h2>2026-08-09 — THE DEUTERON IS REACHABLE UNDER D. It was NOT under C.</h2>
-<p>Bean qou-c6gx's headline impossibility result was CONVENTION-C SPECIFIC and no
+<p>Bean <a href="../qou-c6gx/">qou-c6gx</a>'s headline impossibility result was CONVENTION-C SPECIFIC and no
 longer holds. It recorded:</p>
 <pre><code>"Required mu = 0.587762445 => d = +0.088442110 = +0.42304594*h -- POSITIVE,
  outside the Hecke range d in [-h, 0]."
@@ -1333,11 +1333,11 @@ derived one. The interface CAN reach AME; the derived weight does not put it
 there. That is a much better-posed gap than C's "no admissible element exists".</p>
 <p>NOT CHASED: 0.499656/0.119453 = 4.183 and alpha = 4.18598 MeV agree to 0.07 %.
 alpha is an ENERGY and t is DIMENSIONLESS -- units mismatch, numerology. Same
-class as the ln(1-h) coincidence dismissed in qou-4waf. Recorded so nobody
+class as the ln(1-h) coincidence dismissed in <a href="../qou-4waf/">qou-4waf</a>. Recorded so nobody
 re-finds it.</p>
 <h2>Consequences for the beans that assumed impossibility</h2>
 <ul>
-<li>qou-c6gx: "The hard result: AME is below the model's floor" and "no crossing
+<li><a href="../qou-c6gx/">qou-c6gx</a>: "The hard result: AME is below the model's floor" and "no crossing
 sign, no colour weight, no crossing multiplicity, and no stacking can reach
 the deuteron" are FALSE under D. The measurements stand; the conclusion was
 C-specific.</li>
@@ -1347,14 +1347,14 @@ before being cited.</li>
 </ul>
 <h3>Cross-link (2026-10-11)</h3>
 <p>the colour-weighted p-n factor <code>z − h(1/2 − δ/4)</code> is <strong>bar-mixed</strong> (<code>δ̄ = −q²δ</code>, defect <code>(q−1)⁵(q+1)³(q²+1)/(12q⁵)</code> ≈ 1.67e-5 at the anchor), so bar-invariance does not select it. Record: <a href="../../docs/audits/2026-10-11-atom-word-provenance.md"><code>2026-10-11-atom-word-provenance.md</code></a>.</p>
-<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> (<code>ready: b3288da132ea8d0d185d184a5e18432c89e4858e</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8278">#8278</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

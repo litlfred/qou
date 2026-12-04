@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while checking <code>qou-x0su</code>. Not fixed there — it is a producer change with a
+<p>Found while checking <a href="../qou-x0su/"><code>qou-x0su</code></a>. Not fixed there — it is a producer change with a
 witness behind it, so it wants its own PR.</p>
-<p><code>computations/derived_bond_graph_binding.py</code> is a <strong>live, witness-emitting</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_bond_graph_binding.py"><code>computations/derived_bond_graph_binding.py</code></a> is a <strong>live, witness-emitting</strong>
 producer (<code>derived-bond-graph-binding.witness.json</code>) and it computes in float64
 end to end:</p>
 <pre><code>line 77:   q0, h, me = float(q0), float(h), float(me)
@@ -1245,9 +1245,9 @@ their sources, replace <code>math.log</code> with <code>mp.log</code>, replace <
 docstring at line 18 declares <code>z = 1/(q^½+q^{-½})</code> (<strong>convention C</strong>) while line
 78 computes <code>q0**3/(q0**2+1)</code> (<strong>convention D</strong>). The body is correct; the
 docstring is stale. Same shape as the <code>markovZc</code> docstring collision recorded in
-<code>qou-961o</code> — name/doc agreeing with each other and both wrong, only the body
+<a href="../qou-961o/"><code>qou-961o</code></a> — name/doc agreeing with each other and both wrong, only the body
 right.</p>
-<h2>FIXED — PR #6338 (branch <code>claude/vsqh-bond-graph-float64-2026-08-31</code>)</h2>
+<h2>FIXED — <a href="https://github.com/litlfred/qou/pull/6338">PR #6338</a> (branch <code>claude/vsqh-bond-graph-float64-2026-08-31</code>)</h2>
 <p>Two-stage fix, and the second stage is the one that mattered.</p>
 <p><strong>Stage 1, the arithmetic.</strong> <code>math.log</code> → <code>mp.log</code>, <code>sum()</code> → <code>mp.fsum</code>,
 <code>prod_chain</code> seeded <code>mp.mpf(1)</code>, upstream traces <code>mp.mpf(...)</code> not <code>float(...)</code>,
@@ -1293,7 +1293,7 @@ residual sitting at exactly the float64 floor <em>after</em> the arithmetic was
 migrated, then checking the upstream witness (50 digits, so not the limiter) and
 only then the inputs. A residual at 1e-16 in an mpmath producer is a claim that
 something upstream is still f64 — it is not a precision result.</p>
-<p><strong>Process note.</strong> This bean was created on the <code>qou-x0su</code> branch, so switching
+<p><strong>Process note.</strong> This bean was created on the <a href="../qou-x0su/"><code>qou-x0su</code></a> branch, so switching
 branches took the file out of the tree and a <code>beans update</code> here silently wrote
 nothing (<code>beans show</code> reported "bean not found" and the tree stayed clean).
 Restored with <code>git checkout &#x3C;other-branch> -- .beans/&#x3C;file></code> before updating.

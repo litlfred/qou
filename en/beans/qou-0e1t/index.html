@@ -1229,7 +1229,7 @@ computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py
 computations/qbeta/qbeta_ladder_convention_fee_probe.py
 </code></pre>
 <p>Plus <code>qbeta_delta_element_fork_pricing_probe.py</code> on the cds1 branch, which is
-where this was found (fixed there, PR #5897).</p>
+where this was found (fixed there, <a href="https://github.com/litlfred/qou/pull/5897">PR #5897</a>).</p>
 <p><strong>Why it went unnoticed: the failure is silent in normal agent use.</strong> A caller
 that has already set <code>PYTHONPATH</code>, or that imports rather than executes, masks
 it completely. The fork-pricing probe's recorded "15/15" was obtained exactly
@@ -1247,10 +1247,10 @@ rather than committed, keeping the diff to six one-hunk source changes.</p>
 three by hand: all three ran fine — they bootstrap with <code>sys.path[:0] = [...]</code>,
 a spelling the regex did not know. <strong>22 false positives from one missing
 spelling</strong>, the detector-blindness class in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>. True count 6, each
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>. True count 6, each
 confirmed by EXECUTING it.</p>
 <h2>Guard added</h2>
-<p><code>computations/audits/path_bridge_bootstrap_audit.py</code> — patterns only to
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/path_bridge_bootstrap_audit.py"><code>computations/audits/path_bridge_bootstrap_audit.py</code></a> — patterns only to
 <em>narrow to candidates</em>, then <strong>runs each one</strong> and judges on whether the
 interpreter really raises. Strips <code>PYTHONPATH</code> first, since that inheritance is
 the masking bug itself. Self-tested: revert one file -> exit 1 naming it;

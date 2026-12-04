@@ -1223,14 +1223,14 @@ details.bb-more > .bb-log-list {
 </ul>
 <p>Why it fits: a quasimorphism (not a homomorphism) explains a braid-word-determined quantity that is nearly-but-not-exactly additive and lands OFF the integer lattice after conjugation-averaging — consistent with the observed non-integer ϑ. This is the only route that directly attacks the word → (m,ℓ) map rather than the geometry side.</p>
 <hr>
-<h2>2026-08-01 RESOLVED — scope-(a) refutation (PR #4513)</h2>
+<h2>2026-08-01 RESOLVED — scope-(a) refutation (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>)</h2>
 <p><strong>Verdict: the Rademacher symbol is NOT the source of ϑ_K.</strong></p>
 <p>Both corpus anchors are (σ₁σ₂⁻¹)ⁿ closures — 4₁ at n=2, Borromean 𝔹₃ at n=3 —
 so their SL(2,ℤ) images are (RL)ⁿ. An RL-balanced word has Φ = n − n = 0.
 Confirmed three independent ways (exact-Fraction Dedekind sums, RL-word count,
 homogeneity). Φ vanishes for BOTH knots: predicts ϑ = 0 against 0.0589/0.2032,
 and cannot even DISTINGUISH the anchors — the minimum any word→ϑ map must do.</p>
-<p>Upgraded to an <strong>A-free</strong> refutation by the qou-qnnq constraint curve: at
+<p>Upgraded to an <strong>A-free</strong> refutation by the <a href="../qou-qnnq/">qou-qnnq</a> constraint curve: at
 ϑ_μ = 0 the curve forces ϑ_p = 0.23551, so Φ ≡ 0 is off it regardless of A_ω.</p>
 <p><strong>Scope (a), not (b):</strong> the Ghys word→winding programme is NOT refuted. The
 braid word does carry independent information (the binary precondition passed —
@@ -1246,9 +1246,9 @@ predicts from the braid word alone, then compares.</li>
 </ol>
 <p>Probe: computations/probes/qbeta_rdmr_rademacher_winding_probe.py
 Note:  docs/scope/2026-08-01-theta-independent-routes.md §1</p>
-<p><strong>2026-11-29 note (lean-verifier, PR #10319).</strong> The line above, "A different
+<p><strong>2026-11-29 note (lean-verifier, <a href="https://github.com/litlfred/qou/pull/10319">PR #10319</a>).</strong> The line above, "A different
 quasimorphism ... remains open", is stale for every <strong>homogeneous,
-conjugation-invariant</strong> quasimorphism. <code>QOU/Observations/ConnectorObstructions.lean</code>
+conjugation-invariant</strong> quasimorphism. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/ConnectorObstructions.lean"><code>QOU/Observations/ConnectorObstructions.lean</code></a>
 proves at the B₃ level, sorry-free with only the standard axioms:
 <code>homogeneous_vanish_of_isConj_inv</code> (any conjugation-invariant homogeneous function into a
 2-torsion-free abelian group vanishes on any element conjugate to its inverse),
@@ -1257,7 +1257,7 @@ anchors, 4₁ at n=2 and 𝔹₃ at n=3, are covered) and <code>g_isConj_g_inv</
 combined statement is <code>homogeneous_vanish_V_pow_and_g</code>. So no such quasimorphism can
 produce a nonzero ϑ on these words, and none can separate them, and μe⁻¹ is excluded the
 same way. This generalises the SL(2,ℤ) Rademacher case
-(<code>RademacherReversible.rademacher_eq_zero_of_homogeneous</code>, qou-aspz). What remains open:
+(<code>RademacherReversible.rademacher_eq_zero_of_homogeneous</code>, <a href="../qou-aspz/">qou-aspz</a>). What remains open:
 inhomogeneous quasimorphisms (bounded-defect but not homogeneous), functions that are not
 conjugation invariant, and the full linking datum rather than a class function.
 Scope (a). The bean's status is left as it was.</p>

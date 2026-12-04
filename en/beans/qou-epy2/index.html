@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T00:36:11Z">2026-08-11 00:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:17Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1224,14 +1224,14 @@ details.bb-more > .bb-log-list {
 which is exactly what QOU/MathlibExt/GaussianSumBound (integral_exp_neg_mul_sq_le,
 sum_exp_neg_mul_sq_le) and CorrectedTrapezoid / CompositeEulerMaclaurin already
 provide generically.  Grep before writing.  Audit:
-docs/audits/2026-08-19-qou-shrp-duplicated-corpus-euler-maclaurin.md</p>
+docs/audits/2026-08-19-<a href="../qou-shrp/">qou-shrp</a>-duplicated-corpus-euler-maclaurin.md</p>
 <h2>Progress Update (2026-11-16T21:42:42Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/extended-bloch-flattening-and-gaussian-cell.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<a href="https://github.com/litlfred/qou/commit/6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd"><code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8212 (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8212 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>ALREADY-DONE.</strong> its own 2026-08-19 rescope says the cell comparison is GaussianSumBound.lean:43/57 + CorrectedTrapezoid/CompositeEulerMaclaurin, all on main; left in-progress only for a consumer to confirm it needs nothing more.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T02:36:12Z">2026-08-10 02:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:19Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1317,16 +1317,16 @@ silently — the same silent failure this bean is about, in the other direction.
 <p>Retire the workaround only after a full regeneration, and check the strings
 rather than assuming.</p>
 <h2>Still open</h2>
-<p>The second copy — <code>computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py:78</code>,
+<p>The second copy — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py#L78"><code>computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py:78</code></a>,
 <code>def to_u_polynomial(expr_in_q, q, u)</code> — is untouched. It takes <code>u</code> already, so
 it emits canonical text by luck rather than by construction, and it is a second
 implementation of the same function that can drift again. Whether the two should
 be one shared helper is the open call; they should at minimum not be able to
 disagree about their output format.</p>
 <h2>The open call is answered: the two copies do NOT become one helper</h2>
-<p>PR #4926. The bean left this as "a separate call". Resolved: normalise the
+<p><a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a>. The bean left this as "a separate call". Resolved: normalise the
 <strong>serialization step</strong> in the probe copy, do not merge the functions.</p>
-<p><code>probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py</code> was serializing
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py"><code>probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py</code></a> was serializing
 three committed witness fields — <code>denom_in_u</code>, <code>p_in_u_factored</code>,
 <code>diff_p_in_u</code> — with a bare <code>str()</code>. So the symbol name in those fields was
 a property of one local variable (line 357), not of the format. It read <code>u</code>
@@ -1348,7 +1348,7 @@ returned. Verified byte-identical on four representative expressions
 including the zero case.</p>
 <h2>The two-name <code>locals</code> workaround: retirement condition partly met</h2>
 <p>The bean's standing rule is that <code>locals={"u": u, "check_q": u}</code> must stay
-until every affected witness is regenerated. Status after #4926:</p>
+until every affected witness is regenerated. Status after <a href="https://github.com/litlfred/qou/issues/4926">#4926</a>:</p>
 <ul>
 <li>all 20 <code>_habiro_coefficient_extract.ATOMS</code> witnesses — regenerated;</li>
 <li>the 5 <code>extend_even_a_mirror_pair_test.EVEN_A_OPEN</code> witnesses — regenerated;</li>
@@ -1361,7 +1361,7 @@ safely, and the file that pins it is now identified rather than merely
 suspected. Retiring it means regenerating the atomic witness first and
 re-running everything downstream of it — a larger, separate arc.</p>
 <h2>Consumer survey: which <code>check_q</code>-only readers are armed, and which are safe</h2>
-<p>Following the PR #4926 catch, surveyed every remaining consumer that
+<p>Following the <a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a> catch, surveyed every remaining consumer that
 sympifies with <code>locals={"check_q": u}</code> alone. The discriminator is whether
 the reader's own <code>u</code> carries sympy assumptions:</p>
 <pre><code>sympify("3*u + 1") mints Symbol('u') with NO assumptions
@@ -1388,7 +1388,7 @@ from — but the blocker is now scoped rather than open-ended.</p>
 <p>The two-name <code>locals</code> still stays until that migration actually happens.</p>
 <hr>
 <h2>The <code>check_q</code> retirement is BLOCKED, and by something bigger than naming</h2>
-<p>Attempted in PR #4948. Two blockers, the second decisive.</p>
+<p>Attempted in <a href="https://github.com/litlfred/qou/pull/4948">PR #4948</a>. Two blockers, the second decisive.</p>
 <h3>Blocker 1 — it is 19 witnesses, not one</h3>
 <p>The retirement note above named <code>habiro-coefficients-atomic.witness.json</code>
 as the pin. A corpus survey (parsed fields only, excluding prose mentions in
@@ -1413,7 +1413,7 @@ as the pin. A corpus survey (parsed fields only, excluding prose mentions in
 <p>Each has its own producer and its own runtime. So the <code>locals</code> workaround
 protects far more than the one file, and deleting it now would break every
 reader of those 19.</p>
-<h3>Blocker 2 — the atomic witness is convention-C stale, and it is qou-eea0's</h3>
+<h3>Blocker 2 — the atomic witness is convention-C stale, and it is <a href="../qou-eea0/">qou-eea0</a>'s</h3>
 <p>I ran the atomic producer (<code>HABIRO_WITH_DEUTERON=1</code>) expecting a pure
 <code>check_q</code> → <code>u</code> rename. <strong>The values moved</strong>, which is why this is recorded
 rather than committed:</p>
@@ -1425,10 +1425,10 @@ rather than committed:</p>
 <p>The producer itself changed in only 3 commits since the witness was written
 (2026-07-18), two of which are the serialization fixes that cannot move a
 value. The cause is upstream: the <strong>convention C → D migration</strong>
-(<code>70d1ade383</code> excise C tiers 2+3, <code>7665e0e4bf</code> regen 54 witnesses,
-<code>8d32249ad6</code>). The committed atomic witness is convention <strong>C</strong>; the
+(<a href="https://github.com/litlfred/qou/commit/70d1ade383"><code>70d1ade383</code></a> excise C tiers 2+3, <a href="https://github.com/litlfred/qou/commit/7665e0e4bf"><code>7665e0e4bf</code></a> regen 54 witnesses,
+<a href="https://github.com/litlfred/qou/commit/8d32249ad6"><code>8d32249ad6</code></a>). The committed atomic witness is convention <strong>C</strong>; the
 producer layer is convention <strong>D</strong>.</p>
-<p><strong>That regeneration belongs to <code>qou-eea0</code>, not here.</strong> It is a live,
+<p><strong>That regeneration belongs to <a href="../qou-eea0/"><code>qou-eea0</code></a>, not here.</strong> It is a live,
 owner-directed campaign ("just do them all… I want to see total impact not
 partial results", "work slowly diligently") with two hard constraints this
 would have violated: <em>never two producers concurrently in one checkout</em>, and
@@ -1439,19 +1439,19 @@ exactly the fragmentary partial result that campaign exists to avoid.</p>
 <h3>What this means for the retirement</h3>
 <p>Retiring the two-name <code>locals</code> is downstream of the convention-D migration,
 not of a naming decision — the atomic witness has to be regenerated anyway,
-and when <code>qou-eea0</code> regenerates it, it will come back in <code>u</code> for free
+and when <a href="../qou-eea0/"><code>qou-eea0</code></a> regenerates it, it will come back in <code>u</code> for free
 (the producer already routes every serialization site through <code>str_in_u</code>).
-So the right sequencing is: <strong>let qou-eea0 land, then retire.</strong> Do not
+So the right sequencing is: <strong>let <a href="../qou-eea0/">qou-eea0</a> land, then retire.</strong> Do not
 regenerate the atomic witness outside that campaign.</p>
 <h3>One thing this does NOT impugn</h3>
 <p>The whole 26-witness habiro family descends from the convention-C atomic
 witness (<code>_load_p_n_symbolic</code> reads its <code>tr_M_in_q</code> for τ_p / τ_n), so the
-family is convention-C too. PR #4926 did not introduce that and did not mask
+family is convention-C too. <a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a> did not introduce that and did not mask
 it: it regenerated those witnesses from the <em>same</em> atomic input they had
 always used, and verified the coefficients came back byte-identical. The Φ_8
 correction there was to the <em>verification</em> code and is orthogonal to which
 convention the coefficients encode. But the family being convention-C is a
-real item, and it is material to qou-eea0's "total impact" accounting.</p>
+real item, and it is material to <a href="../qou-eea0/">qou-eea0</a>'s "total impact" accounting.</p>
 <hr>
 <h2>Re-measured 2026-08-18, +1260 commits on. Still blocked — and the predicted mixed witness landed.</h2>
 <h3>The retirement condition has not moved</h3>
@@ -1459,7 +1459,7 @@ real item, and it is material to qou-eea0's "total impact" accounting.</p>
 </code></pre>
 <p>Not progress. The two-name <code>locals</code> still protects 20 readers and must stay.</p>
 <h3>The mixed C/D atomic witness I warned about is now live on main</h3>
-<p><code>qou-eea0</code> reached <code>habiro-coefficients-atomic.witness.json</code> (regenerated
+<p><a href="../qou-eea0/"><code>qou-eea0</code></a> reached <code>habiro-coefficients-atomic.witness.json</code> (regenerated
 2026-08-15, <code>scriptCommitSha 7bcfeb61d3</code>). It is <strong>internally inconsistent</strong>:</p>
 <pre><code>row                 deg_p_u   symbol      convention
 p (proton, A=1)        44     u           D
@@ -1467,7 +1467,7 @@ n (neutron, A=1)       36     u           D
 D (deuteron, A=2)      86     check_q     C     &#x3C;-- stale row
 </code></pre>
 <p>This is exactly the failure recorded on this bean on 2026-08-10 and posted to
-PR #4924 at the time:</p>
+<a href="https://github.com/litlfred/qou/pull/4924">PR #4924</a> at the time:</p>
 <blockquote>
 <p>the default run computes <strong>only p, n</strong> and merge-preserves D from the prior
 file, so a default invocation would leave a <em>mixed</em> C/D witness — the
@@ -1486,7 +1486,7 @@ a straddle inside one witness, which AGENTS.md forbids by name.</p>
 atomic  proton tr_M_in_q :  q**22 + q**20 + 2*q**18 ...   integer       = D
 MATCH: False
 </code></pre>
-<p>Independently corroborated by the migration's own table in <code>b86f406962</code>:</p>
+<p>Independently corroborated by the migration's own table in <a href="https://github.com/litlfred/qou/commit/b86f406962"><code>b86f406962</code></a>:</p>
 <pre><code>atom      C          D
 proton    1.065306   1.145760
 </code></pre>
@@ -1497,8 +1497,8 @@ the C column exactly. So the family is C, unambiguously.</p>
 symbol (this bean's fix), which is why a <code>check_q</code> grep does not find them —
 the symbol was normalised, the mathematics was not migrated. <strong>A count of
 files carrying a direct C fingerprint undercounts this family by 26</strong>, which
-is the point flagged to #4924 and still unaddressed.</p>
-<h3>What this does to the Φ_8 result (PR #4926)</h3>
+is the point flagged to <a href="https://github.com/litlfred/qou/issues/4924">#4924</a> and still unaddressed.</p>
+<h3>What this does to the Φ_8 result (<a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a>)</h3>
 <p>It stands <strong>as a convention-C result</strong> and is not retracted: it was computed
 from a self-consistent C family, and the correction it made was to the
 <em>verification</em> code (a mixed-symbol <code>sympify</code>), which is orthogonal to
@@ -1507,7 +1507,7 @@ own upstream, so regenerating it under D will move the coefficients and may
 move Φ_8. The <code>2⌊(A−1)/2⌋</code> agreement should be re-checked after that
 regeneration, not assumed to carry over.</p>
 <h3>Sequencing, unchanged</h3>
-<p><code>qou-eea0</code> is still <code>in-progress</code> and its own bean names the gap — <em>"The
+<p><a href="../qou-eea0/"><code>qou-eea0</code></a> is still <code>in-progress</code> and its own bean names the gap — <em>"The
 missed set is the nuclear layer: deuteron at H₆, helium-3 at H₉…"</em>. The
 deuteron row is therefore already on its list. This stays sequenced behind
 that campaign; nothing here is for this bean to run.</p>
@@ -1555,7 +1555,7 @@ versus mixed parity under C (4,5,7,9,…), and an even <code>P(u) = R(u²)</code
 the other 21. Do not cite parity as the explanation.</p>
 <h3>Do not publish the zeros as a result</h3>
 <p>The summary witness now carries <code>phi_8_mult: 0</code> for all seven pairs — the same
-uniform-zero shape that this arc spent PR #4926 correcting. It is the correct
+uniform-zero shape that this arc spent <a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a> correcting. It is the correct
 output of the current producer under D, and it is also exactly the kind of
 number that reads as a finding when it is an artifact of an inapplicable
 construction. Either the mirror-pair Φ_k analysis needs redoing in the right
@@ -1651,7 +1651,7 @@ re-proposed.</p>
 a proof (<code>mirror_traceDiff_eq_zero_of_tau_eq</code>) rather than an observation.</p>
 <h2>2026-08-18 — corpus sweep for "any other issues like this?"</h2>
 <p>Two defect classes, swept separately.</p>
-<h3>Class 1 — differencing a_m across two witnesses (the qou-0ndb defect)</h3>
+<h3>Class 1 — differencing a_m across two witnesses (the <a href="./">qou-0ndb</a> defect)</h3>
 <p>Nine producers. Confirmed the mechanism against the witness fields directly:
 <code>Sum a_m (u;u)_m == p_in_u == denom_in_u * tr_M(u^2) * u^shift</code>, True on every
 entry, so a_m expand the CLEARED NUMERATOR and the coefficient difference is
@@ -1664,7 +1664,7 @@ normalisation.</p>
 <p>Drained: <code>_habiro_coefficient_extract</code>, <code>extend_even_a_mirror_pair_test</code>,
 <code>topic2_mirror_pair_phi8_boundary_scan</code>, <code>shell_closure_phi8_correlation_test</code>,
 <code>probes/qbeta_habiro_phi8_squared_from_z_squared_probe</code>.
-NOT drained: the five qbeta Habiro-element scripts -> bean qou-lnog.</p>
+NOT drained: the five qbeta Habiro-element scripts -> bean <a href="../qou-lnog/">qou-lnog</a>.</p>
 <h3>Class 2 — q -> sym**2 into an assumption-free symbol</h3>
 <p>Found in my own helper: it built the difference in the CALLER's symbol, and
 every caller passes <code>sp.symbols('u')</code> with no assumptions, so <code>(u**2)**(k/2)</code>
@@ -1697,19 +1697,19 @@ Refutation withdrawn; Phi_4 = A holds exactly on all ten.</li>
 guard rather than --accept-ing past it.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-18 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 47 Execution Update (2026-11-16, PR #8152)</h2>
+<h2>Round 47 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<a href="https://github.com/litlfred/qou/commit/d0d9e522bf023310f599b4d6724b0703e39ccbd4"><code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code></a>)</li>
 <li><strong>Verification &#x26; self-test:</strong>
 <ul>
-<li>Confirmed <code>U_CANONICAL</code> and <code>str_in_u</code> are live in both <code>computations/habiro/habiro_coefficients_atomic.py</code> and <code>computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py</code> on <code>main</code>.</li>
-<li>Added <code>--self-test</code> / <code>--selftest</code> to <code>computations/habiro/habiro_coefficients_atomic.py</code> verifying <code>str_in_u</code>, <code>to_u_polynomial</code>, <code>cyclotomic_expansion</code>, and <code>reconstruct</code> serialize identically in canonical <code>u</code> whether called with <code>u</code> or <code>check_q</code>, and removed raw <code>float(_Q_CANONICAL)</code> formatting.</li>
+<li>Confirmed <code>U_CANONICAL</code> and <code>str_in_u</code> are live in both <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>computations/habiro/habiro_coefficients_atomic.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py"><code>computations/probes/qbeta_habiro_phi8_squared_from_z_squared_probe.py</code></a> on <code>main</code>.</li>
+<li>Added <code>--self-test</code> / <code>--selftest</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>computations/habiro/habiro_coefficients_atomic.py</code></a> verifying <code>str_in_u</code>, <code>to_u_polynomial</code>, <code>cyclotomic_expansion</code>, and <code>reconstruct</code> serialize identically in canonical <code>u</code> whether called with <code>u</code> or <code>check_q</code>, and removed raw <code>float(_Q_CANONICAL)</code> formatting.</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8152 merge and owner review.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a> merge and owner review.</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>bc6e912e5ee</code> (port #8152): Canonical <code>U_CANONICAL</code> / <code>str_in_u</code> serialization and <code>--self-test</code> verified across <code>habiro_coefficients_atomic.py</code> on <code>origin/main</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/bc6e912e5ee"><code>bc6e912e5ee</code></a> (port <a href="https://github.com/litlfred/qou/issues/8152">#8152</a>): Canonical <code>U_CANONICAL</code> / <code>str_in_u</code> serialization and <code>--self-test</code> verified across <code>habiro_coefficients_atomic.py</code> on <code>origin/main</code>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T13:48:45Z">2026-09-06 13:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:57Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found pre-merge on #6955 while probing its merge ordering against #6942. <strong>A defect
+<p>Found pre-merge on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> while probing its merge ordering against <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>. <strong>A defect
 in the branch, not a merge artifact</strong> — it lands orphan documents on <code>main</code> whether
-or not #6942 exists.</p>
+or not <a href="https://github.com/litlfred/qou/issues/6942">#6942</a> exists.</p>
 <h2>The two scripts disagree on what a document's identity is</h2>
 <table>
 <thead>
@@ -1237,7 +1237,7 @@ or not #6942 exists.</p>
 <td>the <strong>page-1 arXiv stamp</strong> — <code>arxiv-1808.02836v2</code></td>
 </tr>
 <tr>
-<td><code>scripts/migrate-uploads-to-library.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a></td>
 <td>the <strong>filename</strong> — <code>1808.02836v2</code></td>
 </tr>
 </tbody>
@@ -1245,7 +1245,7 @@ or not #6942 exists.</p>
 <p>For every PDF whose filename lacks the <code>arxiv-</code> prefix these disagree. <code>migrate</code>
 does not detect that: it creates <code>library/&#x3C;basename>/</code> and moves the PDF in,
 producing a directory holding <strong>one file</strong> — no <code>structure.json</code>, no <code>sections/</code>,
-no <code>INDEX.md</code> row.</p>
+no <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row.</p>
 <h2>Measured</h2>
 <p><code>git ls-tree -r --name-only</code> on <code>origin/claude/uploads-library-ingest-2026-09-06</code>:</p>
 <table>
@@ -1262,14 +1262,14 @@ no <code>INDEX.md</code> row.</p>
 <tr>
 <td><code>library/1808.02836v2/</code></td>
 <td><strong>1</strong></td>
-<td><code>library/arxiv-1808.02836v2/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1808.02836v2"><code>library/arxiv-1808.02836v2/</code></a></td>
 <td>24</td>
 <td>22</td>
 </tr>
 <tr>
 <td><code>library/2108.09349v2/</code></td>
 <td><strong>1</strong></td>
-<td><code>library/arxiv-2108.09349v2/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2108.09349v2"><code>library/arxiv-2108.09349v2/</code></a></td>
 <td>22</td>
 <td>20</td>
 </tr>
@@ -1281,7 +1281,7 @@ were caught — a merge probe, not a check anything runs on purpose.</p>
 produces no <code>arxiv-</code> prefix, so both scripts agree on the path and the PDF lands
 correctly beside the full ingest.</p>
 <h2>Why it is worse than a cosmetic duplicate</h2>
-<p>The orphan is <strong>invisible to corpus-grep path 5</strong> at every tier — no <code>INDEX.md</code>
+<p>The orphan is <strong>invisible to corpus-grep path 5</strong> at every tier — no <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>
 row (tier 1), no <code>summary.json</code> (tier 2), no <code>sections/</code> (tier 3), no <code>ocr/</code>
 (tier 4). So the corpus holds the document twice and a <code>has the corpus got this?</code>
 check finds it once at best. That is the precise failure mode the <code>uploads/</code> →
@@ -1299,25 +1299,25 @@ that has no <code>structure.json</code>, and report it rather than inventing the
 turns a silent orphan into a loud skip. It should probably also consult the
 page-1 stamp itself, but the refusal alone closes the invisibility.</p>
 <p>Not implemented here: the immediate case is fixed by deleting the two dirs on
-#6955, and widening that PR to change an ingest script is the author's call.</p>
+<a href="https://github.com/litlfred/qou/issues/6955">#6955</a>, and widening that PR to change an ingest script is the author's call.</p>
 <h2>Blast radius</h2>
-<p><code>scripts/migrate-uploads-to-library.py</code> is the only consumer. Nothing in
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a> is the only consumer. Nothing in
 <code>content/</code>, no producer, no witness, no number. The cost of leaving it is future
 orphans on every bulk ingest whose filenames lack the <code>arxiv-</code> prefix.</p>
 <h2>Default if nothing is done</h2>
-<p>The two dirs are deleted on #6955 and the script is unchanged, so the next bulk
+<p>The two dirs are deleted on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> and the script is unchanged, so the next bulk
 <code>uploads/</code> drain reproduces it. <code>migrate --verify</code> reports such dirs as
 "pre-existing problems", which reads as pre-existing rather than as just-created.</p>
 <h2>Related, separate</h2>
-<p><code>library/</code> also holds <strong>642 dirs against 589 <code>INDEX.md</code> rows</strong>; 23 of the gap are
+<p><code>library/</code> also holds <strong>642 dirs against 589 <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> rows</strong>; 23 of the gap are
 duplicates whose row is correctly omitted, leaving <strong>8 sectioned documents with no
 row</strong> — five pre-existing (<code>ant-v14-n7-s</code>, <code>arxiv-1111.2828v2</code>, <code>arxiv-1307.6697v2</code>,
-<code>arxiv-1401.5542v1</code>, <code>arxiv-2104.07437v4</code>) and three from #6942. Different defect
-(staleness, not identity), fixed in-flight on #6955 by re-running
+<code>arxiv-1401.5542v1</code>, <code>arxiv-2104.07437v4</code>) and three from <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>. Different defect
+(staleness, not identity), fixed in-flight on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> by re-running
 <code>summarize-library.py --apply</code>, so it carries no bean of its own.</p>
 <hr>
 <h2>Update 2026-09-06 (later): the orphan class is 22 documents, and it PRE-DATES this session</h2>
-<p>Measured after merging <code>main</code> (with #6942) into #6955 and resolving. My two were
+<p>Measured after merging <code>main</code> (with <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>) into <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> and resolving. My two were
 deleted; a whole-tree scan for <code>library/*/</code> with <strong>no <code>structure.json</code></strong> then found
 <strong>22 more</strong>, every one a bare PDF:</p>
 <pre><code>0008027v1 0110009v3 0308152v1 0410111v2 0603444v2 0605242v1 0803.1227v1 
@@ -1329,7 +1329,7 @@ exploring-the-geometric-buchberger-algorithm-in-integer-prog fulltext m4-24
 <p>All are present at the merge base, so <strong>none were created by this session</strong> — they
 are a standing corpus condition, not fallout from the three concurrent drains.</p>
 <h3>Why these are worse than the INDEX gap</h3>
-<p>A sectioned document missing an <code>INDEX.md</code> row is invisible at <strong>tier 1</strong> and
+<p>A sectioned document missing an <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row is invisible at <strong>tier 1</strong> and
 findable at tier 3 (<code>grep -rln &#x3C;topic> library/*/sections/</code>). These 22 have no
 <code>sections/</code> at all, so they are invisible at <strong>every tier of corpus-grep path 5</strong> —
 tier 1 (INDEX), tier 2 (<code>summary.json</code>), tier 3 (<code>sections/</code>) and tier 4 (<code>ocr/</code>).
@@ -1340,12 +1340,12 @@ check returns clean while the paper sits on disk.</p>
 <code>migrate</code> produces when it has no ingest output to consult.</p>
 <h3>Not drained here, deliberately</h3>
 <p>22 ingests is not a small related fix, and <strong>three sibling PRs are already
-contending over <code>library/</code></strong> (#6955, #6962, #6964). Adding 22 documents to a
-four-way race would make the <code>INDEX.md</code> conflict worse for everyone. Recorded for
+contending over <code>library/</code></strong> (<a href="https://github.com/litlfred/qou/issues/6955">#6955</a>, <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>, <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>). Adding 22 documents to a
+four-way race would make the <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> conflict worse for everyone. Recorded for
 the owner to schedule; the fix is mechanical (<code>pdf-structure.py</code> on each, then
 <code>summarize-library.py --apply</code>) and needs one owner, not a fourth concurrent one.</p>
 <h3>The index arithmetic now closes exactly, which is how the 22 were pinned down</h3>
-<p>After regenerating on #6955: <strong>655 dirs − 609 rows = 46 = 23 duplicates + 22
+<p>After regenerating on <a href="https://github.com/litlfred/qou/issues/6955">#6955</a>: <strong>655 dirs − 609 rows = 46 = 23 duplicates + 22
 orphans + 1 container.</strong> No residual.</p>
 <h3>CORRECTION to this bean's earlier figure</h3>
 <p>It said <strong>8</strong> sectioned documents were missing a row. It is <strong>7</strong>. <code>ant-v14-n7-s</code>
@@ -1354,9 +1354,9 @@ the content — and <code>summarize-library.py:98</code> skips containers and du
 design. A correct omission was counted as a defect because my scan did not know
 containers existed. The other 7 now have rows.</p>
 <hr>
-<h2>Update 2026-09-07: Part A LANDED in #6978; Part B still gated</h2>
-<p><strong>Part A (the guard) is written, calibrated and pushed</strong> — PR #6978, issue #6976.
-<code>scripts/migrate-uploads-to-library.py</code> now refuses to create a <code>library/&#x3C;doc-id>/</code>
+<h2>Update 2026-09-07: Part A LANDED in <a href="https://github.com/litlfred/qou/issues/6978">#6978</a>; Part B still gated</h2>
+<p><strong>Part A (the guard) is written, calibrated and pushed</strong> — <a href="https://github.com/litlfred/qou/pull/6978">PR #6978</a>, <a href="https://github.com/litlfred/qou/issues/6976">issue #6976</a>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a> now refuses to create a <code>library/&#x3C;doc-id>/</code>
 with no <code>structure.json</code>, at <strong>both</strong> entry points (a flat PDF, and a directory
 under <code>uploads/</code>), with a non-zero exit and a printed remedy.</p>
 <p>Three changes, and the split matters because they catch different things:</p>
@@ -1377,7 +1377,7 @@ one qualifier that changes the answer. In the measured incident the sectioned
 copy was on the <strong>other branch</strong>, not in the working tree <code>migrate</code> ran against;
 that is why <code>git merge-tree</code> reported <code>rename/rename</code> rather than a duplicate.
 So the both-roots fallback could <strong>not</strong> have recovered <code>1808.02836v2</code> or
-<code>2108.09349v2</code>: <code>library/arxiv-1808.02836v2/</code> was not there to be found.</p>
+<code>2108.09349v2</code>: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1808.02836v2"><code>library/arxiv-1808.02836v2/</code></a> was not there to be found.</p>
 <p><strong>The REFUSAL carries the measured case.</strong> The fallback carries a different and
 larger class — where the held copy <em>is</em> local. Measured on <code>main</code>: <code>source.file</code>
 is the ingest-time basename, and <strong>226 of 633</strong> <code>structure.json</code> carry a <code>doc_id</code>
@@ -1403,42 +1403,42 @@ would make <code>--verify</code> permanently red, and a permanently-red gate get
 the same end state as the unfalsifiable check this file's ledger comment already
 records the cost of.</p>
 <h3>Part B remains OPEN and gated</h3>
-<p>#6962 and #6964 are both still open and both write <code>library/INDEX.md</code>. Verified
-<code>main</code> <code>805f11d62d</code> independently of any script: <strong>22</strong> orphan dirs, names
+<p><a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6964">#6964</a> are both still open and both write <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>. Verified
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/805f11d62d"><code>805f11d62d</code></a> independently of any script: <strong>22</strong> orphan dirs, names
 matching this bean exactly. Intent posted on both siblings.</p>
-<h3><del><code>qou-b9c3</code> does not exist</del> — RETRACTED, see the section below</h3>
-<p>This bean originally carried that claim and it was posted on #6964. It is
-<strong>wrong</strong>; <code>qou-b9c3</code> is real. Retracted there and corrected below.</p>
-<h2>2026-09-07 — the ORPHAN half duplicates <code>qou-b9c3</code>, which was first. This bean keeps the GUARD.</h2>
-<p>A dispatched agent reported that <code>qou-b9c3</code> "does not exist" and posted that as a
-correction on #6964. <strong>That was wrong and is retracted on that PR.</strong> Verified
+<h3><del><a href="../qou-b9c3/"><code>qou-b9c3</code></a> does not exist</del> — RETRACTED, see the section below</h3>
+<p>This bean originally carried that claim and it was posted on <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>. It is
+<strong>wrong</strong>; <a href="../qou-b9c3/"><code>qou-b9c3</code></a> is real. Retracted there and corrected below.</p>
+<h2>2026-09-07 — the ORPHAN half duplicates <a href="../qou-b9c3/"><code>qou-b9c3</code></a>, which was first. This bean keeps the GUARD.</h2>
+<p>A dispatched agent reported that <a href="../qou-b9c3/"><code>qou-b9c3</code></a> "does not exist" and posted that as a
+correction on <a href="https://github.com/litlfred/qou/issues/6964">#6964</a>. <strong>That was wrong and is retracted on that PR.</strong> Verified
 against <code>origin/main</code>:</p>
-<p>.beans/qou-b9c3--22-pdfs-sit-in-library-never-sectioned-a-third-un.md
+<p>.beans/<a href="../qou-b9c3/">qou-b9c3</a>--22-pdfs-sit-in-library-never-sectioned-a-third-un.md
 title:  22 PDFs sit in library/ never sectioned — a third un-ingested
 population, invisible to every path-5 tier
 status: todo,  created 2026-09-06T09:42:46Z,  landed d00bb1ba45</p>
-<p>The agent searched the stem <code>b9c3</code> and hit <code>.beans/b9c3--author-prove- chi21-garside-zero-...</code>, an unrelated COMPLETED Lean bean from 2026-07-05,
-rather than searching the full id <code>qou-b9c3</code>. Two beans whose ids differ only by
+<p>The agent searched the stem <a href="../b9c3/"><code>b9c3</code></a> and hit <code>.beans/b9c3--author-prove- chi21-garside-zero-...</code>, an unrelated COMPLETED Lean bean from 2026-07-05,
+rather than searching the full id <a href="../qou-b9c3/"><code>qou-b9c3</code></a>. Two beans whose ids differ only by
 the <code>qou-</code> prefix. <strong>A stem-only grep in <code>.beans/</code> is not an existence check</strong> —
 worth remembering, since the corpus-grep checklist's path 6 is exactly this
 directory.</p>
 <h3>Consequence: split the ownership</h3>
-<p><code>qou-b9c3</code> found the same 22 orphans <strong>about eleven minutes before</strong> this bean's
+<p><a href="../qou-b9c3/"><code>qou-b9c3</code></a> found the same 22 orphans <strong>about eleven minutes before</strong> this bean's
 finding (their own commit message records the priority). So:</p>
 <ul>
-<li><strong><code>qou-b9c3</code> owns the DRAIN</strong> — ingesting the 22. It was first, and a
+<li><strong><a href="../qou-b9c3/"><code>qou-b9c3</code></a> owns the DRAIN</strong> — ingesting the 22. It was first, and a
 mechanical job has one owner (AGENTS.md).</li>
-<li><strong><code>qou-cvx9</code> (this bean) owns the GUARD</strong> — the identity divergence between
+<li><strong><a href="./"><code>qou-cvx9</code></a> (this bean) owns the GUARD</strong> — the identity divergence between
 <code>migrate-uploads-to-library.py</code> (keys on FILENAME) and <code>pdf-structure.py</code>
 (keys on the page-1 arXiv stamp), which is what CREATES orphans. A different
 defect: the drain clears the existing 22, the guard prevents the next ones.</li>
 </ul>
-<p>Part A (the guard) landed in <strong>#6978</strong>. Part B (the drain) is <strong>withdrawn from
-this bean</strong> rather than merely gated — it belongs to <code>qou-b9c3</code>.</p>
+<p>Part A (the guard) landed in <strong><a href="https://github.com/litlfred/qou/issues/6978">#6978</a></strong>. Part B (the drain) is <strong>withdrawn from
+this bean</strong> rather than merely gated — it belongs to <a href="../qou-b9c3/"><code>qou-b9c3</code></a>.</p>
 <h3>Measurements that stand, independent of the retraction</h3>
 <ul>
-<li>orphan count stable at <strong>22</strong> across <code>origin/main</code> at <code>805f11d62d</code> and
-<code>3036bf171a</code>; <code>comm</code> on the two sets shows no additions, no removals. The
+<li>orphan count stable at <strong>22</strong> across <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/805f11d62d"><code>805f11d62d</code></a> and
+<a href="https://github.com/litlfred/qou/commit/3036bf171a"><code>3036bf171a</code></a>; <code>comm</code> on the two sets shows no additions, no removals. The
 defect is NOT actively producing.</li>
 <li>index arithmetic closes with no residual:
 <strong>655 dirs − 609 rows = 46 = 23 duplicates + 22 orphans + 1 container</strong>.</li>
@@ -1450,8 +1450,8 @@ by observing it pass.</li>
 <ul>
 <li><strong><code>pdf-structure.py</code> is NOT in this repo.</strong> It is
 <code>folio-assistant/scripts/pdf-structure.py</code>, so any drain has a second
-prerequisite: a folio-assistant clone with <code>scripts/fix-python-pdf-deps.sh</code>
-run. Whoever takes <code>qou-b9c3</code> needs this.</li>
+prerequisite: a folio-assistant clone with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/fix-python-pdf-deps.sh"><code>scripts/fix-python-pdf-deps.sh</code></a>
+run. Whoever takes <a href="../qou-b9c3/"><code>qou-b9c3</code></a> needs this.</li>
 <li><strong>Which half carries the measured case.</strong> In the incident that opened this
 bean the sectioned copy was on the OTHER branch, so the arXiv-id fallback
 could not have recovered those two — <strong>the refusal is what carries it.</strong> The
@@ -1477,7 +1477,7 @@ plain rename — "R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/0705
 (08d1fa9d4fd, verified an ancestor via git merge-base --is-ancestor). A hand git mv,
 or a tool that is not this script.</p>
 <p>That is the row-33 class in the detector-blindness taxonomy: <strong>a guard installed on one of an API's
-several write paths</strong> (bean qou-3ral). The repair is not a second entry-point guard.</p>
+several write paths</strong> (bean <a href="../qou-3ral/">qou-3ral</a>). The repair is not a second entry-point guard.</p>
 <p><strong>Added: scripts/library-orphan-audit.py</strong> — checks the INVARIANT over library/ itself, which no
 write path can bypass: (1) no dir lacks both sections/ and ocr/; (2) dirs - INDEX rows ==
 duplicates + containers + orphans with residual 0.</p>
@@ -1488,7 +1488,7 @@ caught all 23, including the one the write-path guard could not.</p>
 must return non-zero; remove it -> must be clean), not by observing a pass.</p>
 <hr>
 <h2>2026-09-13 — three fresh instances of the known blanket-rewrite cost, one of which FALSIFIES a record</h2>
-<p>Hit while ingesting <code>library/arxiv-astro-ph-0203462v1/0203462v1.pdf</code> (owner upload <code>7ac8aacd5f</code>, Hill
+<p>Hit while ingesting <code>library/arxiv-astro-ph-0203462v1/0203462v1.pdf</code> (owner upload <a href="https://github.com/litlfred/qou/commit/7ac8aacd5f"><code>7ac8aacd5f</code></a>, Hill
 et al. 2002 on CS 31082-001). <strong>Not a new defect class</strong> — this script's own
 header already documents it at lines 28-39 and 271-272: the rewrite is total
 <em>by design</em>, including beans, to avoid ~485 dangling references, and
@@ -1511,7 +1511,7 @@ sentence is now confidently false rather than obviously broken, which is
 the more expensive failure.</p>
 </li>
 <li>
-<p><strong><code>scripts/library-orphan-audit.py</code></strong> — a docstring quoting git's own
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/library-orphan-audit.py"><code>scripts/library-orphan-audit.py</code></a></strong> — a docstring quoting git's own
 output, <em>"<code>R100 uploads/0705.2975v1.pdf -> library/arxiv-0705.2975v1/...</code>"</em>,
 became <code>R100 library/... -> library/...</code>. A rename record with identical
 source and target is not a rename; verbatim quoted evidence, now wrong.</p>
@@ -1531,41 +1531,41 @@ and therefore needs the owner per AGENTS.md 2026-09-07. Put here for that
 decision rather than made.</p>
 <hr>
 <h2>Update 2026-09-06: the pipeline is being run CONCURRENTLY by three agents, which raises the guard's value</h2>
-<p>Measured on <code>origin</code> while coordinating #6942's merge — <strong>three open PRs are draining
+<p>Measured on <code>origin</code> while coordinating <a href="https://github.com/litlfred/qou/issues/6942">#6942</a>'s merge — <strong>three open PRs are draining
 <code>uploads/</code> at once</strong>, and their document sets nest:</p>
 <table>
 <thead>
 <tr>
 <th>PR</th>
 <th>doc dirs touched</th>
-<th>writes <code>INDEX.md</code></th>
+<th>writes <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>#6955</td>
+<td><a href="https://github.com/litlfred/qou/issues/6955">#6955</a></td>
 <td><strong>20</strong></td>
 <td>yes</td>
 </tr>
 <tr>
-<td>#6962</td>
+<td><a href="https://github.com/litlfred/qou/issues/6962">#6962</a></td>
 <td><strong>12</strong></td>
 <td>yes</td>
 </tr>
 <tr>
-<td>#6964</td>
+<td><a href="https://github.com/litlfred/qou/issues/6964">#6964</a></td>
 <td><strong>15</strong></td>
 <td>yes</td>
 </tr>
 </tbody>
 </table>
-<p>All 12 of #6962's dirs are in both others: <strong>12 ⊂ 15 ⊂ 20</strong>.</p>
+<p>All 12 of <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>'s dirs are in both others: <strong>12 ⊂ 15 ⊂ 20</strong>.</p>
 <p>The <em>content</em> is the same, not merely the scope. <code>git rev-parse &#x3C;branch>:library/&#x3C;doc></code>:</p>
 <pre><code>arxiv-0902.0350v1   : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)
 arxiv-2601.07906v2  : 6962 tree == 6955 tree ;  6964 +1 file (the PDF)
 </code></pre>
-<p>So #6962 and #6955 produce <strong>byte-identical trees</strong> for the shared documents, and
-#6964 is #6962's ingest plus the migrate step.</p>
+<p>So <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> produce <strong>byte-identical trees</strong> for the shared documents, and
+<a href="https://github.com/litlfred/qou/issues/6964">#6964</a> is <a href="https://github.com/litlfred/qou/issues/6962">#6962</a>'s ingest plus the migrate step.</p>
 <h3>Why this belongs on this bean</h3>
 <p>The orphan defect above is a silent failure on the <strong>skip</strong> path. A skip is common
 precisely when <em>another agent has already ingested the document</em> — which is the
@@ -1574,12 +1574,12 @@ not merely duplicate effort; it <strong>drives traffic through the exact path th
 produces invisible orphans</strong>. The guard (refuse to move a PDF into a dir with no
 <code>structure.json</code>) is what turns that into a loud skip.</p>
 <h3>The other cost, which is not this bean's to fix</h3>
-<p>All three regenerate <code>INDEX.md</code>, so two of the three conflict on it, and a
+<p>All three regenerate <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>, so two of the three conflict on it, and a
 hand-resolved index conflict is how rows go missing. The index already carries
 that damage: <strong>642 dirs against 589 rows</strong>; subtracting the 23 duplicates whose
 row is correctly omitted leaves <strong>8 sectioned documents with no row</strong>, invisible to
 tier 1 of corpus-grep path 5 while their sections sit on disk.</p>
-<p>Coordination comments posted on #6962 and #6964 with the measurements and a stated
+<p>Coordination comments posted on <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> and <a href="https://github.com/litlfred/qou/issues/6964">#6964</a> with the measurements and a stated
 recommendation (land the superset, let the others reduce to no-ops) marked as
 judgement. Neither PR was touched.</p>
 <h3>Standing hazard, not a one-off</h3>
@@ -1588,9 +1588,9 @@ this explicitly). So "N agents ingest the same drop" recurs every time the owner
 drops PDFs, and nothing in the pipeline claims ownership of a drain. Worth a
 claim mechanism — a bean claimed before draining, or a marker file — but that is a
 process proposal, not written here.</p>
-<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
+<p>In-progress in Round 102 PR <a href="https://github.com/litlfred/qou/issues/8453">litlfred/qou#8453</a>.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): The guard (this bean's remaining scope) landed in #6978: scripts/migrate-uploads-to-library.py:174 has_structure() plus a refusal at :236. '--selftest' now prints 'selftest PASS' and the tree stayed clean. The orphan drain went to qou-b9c3. The 2026-09-13 note on --apply rewriting historical text is a separate owner-policy question.
+<p>Evidence (checked on main 84c93f9fc): The guard (this bean's remaining scope) landed in <a href="https://github.com/litlfred/qou/issues/6978">#6978</a>: scripts/migrate-uploads-to-library.py:174 has_structure() plus a refusal at :236. '--selftest' now prints 'selftest PASS' and the tree stayed clean. The orphan drain went to <a href="../qou-b9c3/">qou-b9c3</a>. The 2026-09-13 note on --apply rewriting historical text is a separate owner-policy question.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

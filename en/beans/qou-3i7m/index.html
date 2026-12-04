@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Done on <code>claude/prefixless-refs-2026-09-05</code>, PR #6819. <strong>Zero content defects; no content block changed.</strong></p>
+<p>Done on <code>claude/prefixless-refs-2026-09-05</code>, <a href="https://github.com/litlfred/qou/pull/6819">PR #6819</a>. <strong>Zero content defects; no content block changed.</strong></p>
 <p><strong>The finding.</strong> All 35 prefix-less references reported by
 <code>gen-block-jsonld --paper quantum-observable-universe</code> name a block that
 EXISTS, and all 7 distinct targets are <code>prose</code> — a kind the AGENTS.md
@@ -1224,7 +1224,7 @@ the paper. Every inbound reference to a bare-labelled block is <em>itself</em>
 written bare, so referrer and target agree in all 35 cases and there is no
 rename-left-behind anywhere. The generator line is a convention report, not
 a defect list.</p>
-<p><strong>This is a re-derivation</strong> — <code>qou-uhzk</code> (completed 2026-09-03) established
+<p><strong>This is a re-derivation</strong> — <a href="../qou-uhzk/"><code>qou-uhzk</code></a> (completed 2026-09-03) established
 it when <code>parseReference</code> was changed to stop refusing prefix-less refs
 ("deleted 35 real edges"). Recorded because a negative that has to be
 re-derived each time the line is read is not yet a result.</p>
@@ -1244,19 +1244,19 @@ and those 9 are the ONLY bare labels among all 3526 blocks in the paper.
 <code>braids-and-knots/fundamental-knots-operator-basis</code>. <code>tm-general-form</code> and
 <code>tm-inductive-construction</code> have 0 inbound refs and contribute nothing to
 the 35.</p>
-<p><strong>Correction to <code>qou-uhzk</code>:</strong> it says the 35 point at "seven <code>prose</code>/<code>example</code>
+<p><strong>Correction to <a href="../qou-uhzk/"><code>qou-uhzk</code></a>:</strong> it says the 35 point at "seven <code>prose</code>/<code>example</code>
 blocks". All seven are <code>prose</code>; none is an <code>example</code>. The kind is the field
 that decides legitimacy, so exactness matters here.</p>
 <p><strong>Shipped:</strong> <code>content/pipeline/prefixless-ref-audit.ts</code> (print-only; per bare
 ref reports target existence + kind, exits non-zero only on a missing target)
 plus <code>prefixless-ref-audit.test.ts</code> (7 tests — the audit's dangling and
-convention-break branches never fire on this corpus, the <code>qou-t0wm</code> trap).</p>
+convention-break branches never fire on this corpus, the <a href="../qou-t0wm/"><code>qou-t0wm</code></a> trap).</p>
 <p><strong>Open editorial call for the owner, NOT a defect.</strong> Whether the 9 bare prose
 labels should be normalised to <code>prose:</code>/<code>sec:</code>. Cost: rename 9 blocks + 35
 referrers + 3526 regenerated <code>.jsonld</code>. Buys: a zero on a counter that is not
 reporting a problem. Default (do nothing) is safe — the edges are correct.
 My judgement: leave them.</p>
-<p><strong>Verified</strong> against folio-assistant <code>5618350</code> (fast-forwarded from <code>e7f5f55</code>
+<p><strong>Verified</strong> against folio-assistant <code>5618350</code> (fast-forwarded from <a href="https://github.com/litlfred/qou/commit/e7f5f55"><code>e7f5f55</code></a>
 first): validate exit 0, 3 issues before AND after (identical, all
 pre-existing); <code>gen-block-jsonld --check</code> unchanged, 0 dangling, 3526
 siblings up to date; 7/7 tests pass.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T17:16:15Z">2026-08-07 17:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:07Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1266,12 +1266,12 @@ yield BOTH theta values ABSOLUTELY, with the metric/normalization fixed IN
 ADVANCE, and land on the A-free curve
 (L - theta_mu^2)/(L - theta_p^2) = S_mu/S_p = -0.2453912076. A ratio does not
 qualify — that is Lean-proved, not an opinion.</p>
-<p>Cross-refs: PR #4513; qou-qnnq (the gap), qou-offl, qou-krvm.</p>
+<p>Cross-refs: <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>; <a href="../qou-qnnq/">qou-qnnq</a> (the gap), <a href="../qou-offl/">qou-offl</a>, <a href="../qou-krvm/">qou-krvm</a>.</p>
 <hr>
 <h2>2026-08-16 — candidates 1 and 2 are BOTH ruled out, exactly</h2>
-<p><code>computations/confinement_lp_braid_gram_probe.py</code> — exact in ℚ(q), stdlib only,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/confinement_lp_braid_gram_probe.py"><code>computations/confinement_lp_braid_gram_probe.py</code></a> — exact in ℚ(q), stdlib only,
 24/24 checks. Lean in <code>operator_selection_lp.lean</code>. Builds on <code>qou/k4f8</code>
-(#5239), which found the structural fact this rests on: the <code>H₃</code> Frobenius
+(<a href="https://github.com/litlfred/qou/issues/5239">#5239</a>), which found the structural fact this rests on: the <code>H₃</code> Frobenius
 trace form is <strong>singular</strong>, <code>det G = 0</code> identically, radical
 <code>v ∼ (−1/q)^len(wᵢ)</code> — the q-antisymmetriser — with <code>⟨𝟙,v⟩ = −(q−1)(q²−q+1)</code>.</p>
 <h3>Candidate 1 (<code>u_demand</code>, "CHECK THIS FIRST — it is the cheapest") — dead</h3>
@@ -1321,7 +1321,7 @@ objective, which is a stronger statement of the bean's own "the braid's
 content never reaches the part of the program that could break the
 degeneracy": for the confinement LP, the Gram is <em>not</em> such a part.</p>
 <h3>Candidate 3 — the dense-PSD lift — also fails, for a third reason</h3>
-<p>Read the lift as actually written (<code>computations/sdp_moment_lift.py:194-208</code>).
+<p>Read the lift as actually written (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_moment_lift.py#L194"><code>computations/sdp_moment_lift.py:194-208</code></a>).
 The Lasserre moment relaxation <strong>keeps every LP constraint</strong> — <code>A_eq x = b_eq</code>,
 <code>Gx ≥ 0</code>, the box — and <em>adds</em> <code>M = [[1,xᵀ],[x,X]] ⪰ 0</code>, <code>X ⪰ 0</code>,
 <code>tr(GX) ≥ 0</code>. So its feasible <code>x</code>-set is a <strong>subset</strong> of the LP's, and
@@ -1397,16 +1397,16 @@ That decision plausibly subsumes this bean's framing.</li>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <hr>
-<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — PR #8154)</h2>
+<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8154">PR #8154</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<a href="https://github.com/litlfred/qou/commit/ffb527fcd5e3aac0c7b00570fecb3e6dded50749"><code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code></a>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
 <li><strong>New sorry-free Lean 4 module <code>folio/quantum-observable-universe/lean/QOU/Interactions/ConfinementLPHomogeneity.lean</code>:</strong>
 <ul>
 <li>Formalises primal cone-LP scaling homogeneity (<code>sumFin_scaleVec</code>, <code>dotFin_scaleVec_right</code>, <code>frobeniusRow_nonneg_scaleVec</code>), the exact radical pairing identity $\langle t, v \rangle = y_0 \langle \mathbf{1}, v \rangle$ (<code>radical_pairing_eq_shadow_price_mul_net</code>), the <strong>converse non-degeneracy theorem</strong> (<code>radical_pairing_ne_zero_of_shadow_price_ne_zero</code>: $y_0 \ne 0 \implies \langle t, v \rangle \ne 0$ whenever $\langle c, v \rangle = 0$ and $\langle \mathbf{1}, v \rangle \ne 0$), and shadow-price uniqueness (<code>shadow_price_unique_of_radical</code>).</li>
 <li>Wires <code>QOU.ParticleInteractions.operator_selection_lp</code>, <code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code>, and <code>QOU.Interactions.ConfinementLPHomogeneity</code> into <code>QOU.lean</code>.</li>
 </ul>
 </li>
-<li><strong>Verified in <code>computations/probes/low_isotope_binding_substrate_probe.py</code> (<code>low-isotope-binding-substrate-probe.witness.json</code>):</strong> assertions <code>qou_ndsa_markov_cost_orthogonal_to_radical</code> and <code>qou_ndsa_converse_radical_coupled_cost_gives_nonzero_y0</code> PASS over exact $\mathbb{Q}(q)$ (<code>Fraction</code>) and 50-dps <code>mpmath</code>.</li>
+<li><strong>Verified in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/low_isotope_binding_substrate_probe.py"><code>computations/probes/low_isotope_binding_substrate_probe.py</code></a> (<code>low-isotope-binding-substrate-probe.witness.json</code>):</strong> assertions <code>qou_ndsa_markov_cost_orthogonal_to_radical</code> and <code>qou_ndsa_converse_radical_coupled_cost_gives_nonzero_y0</code> PASS over exact $\mathbb{Q}(q)$ (<code>Fraction</code>) and 50-dps <code>mpmath</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

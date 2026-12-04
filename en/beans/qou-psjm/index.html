@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-09-05 — detector extended, wired, calibrated (branch claude/precision-truncation-audit-sidecar-r5vjkx)</h2>
-<p><code>codata_truncation_audit.py</code> already existed (#4960, qou-46ke) and was in NO
+<p><code>codata_truncation_audit.py</code> already existed (<a href="https://github.com/litlfred/qou/issues/4960">#4960</a>, qou-46ke) and was in NO
 array — nothing had run it for three weeks. Now a blocking entry in
-<code>scripts/precision-gates.sh</code>, verified running in the harness.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, verified running in the harness.</p>
 <p>Four defects fixed, three of them the gate's own defect class:</p>
 <ol>
 <li><strong>The canonical was itself truncated.</strong> <code>str(Q_MP)</code> renders at ambient
@@ -1251,13 +1251,13 @@ verified.</p>
 not built.</li>
 <li>Scope: <code>scan()</code> walks <code>computations/</code> only — not <code>tools/</code>, not <code>qou-mass/</code>.</li>
 </ul>
-<h2>2026-09-05 — drain + witness-copy gate landed (PR #6857, issue #6856)</h2>
+<h2>2026-09-05 — drain + witness-copy gate landed (<a href="https://github.com/litlfred/qou/pull/6857">PR #6857</a>, <a href="https://github.com/litlfred/qou/issues/6856">issue #6856</a>)</h2>
 <p><strong>Drain (owner-approved: AME + CODATA-edition).</strong> 372 literals routed to the
 registry across 178 files. AME 492 -> 55 (89%); total blocking 549 -> 201.
 Baseline shrank by draining: 357 removed, 0 added.</p>
 <p>Three defects in the drain tool, each caught by measuring:</p>
 <ol>
-<li>Import placed before the <code>sys.path</code> bootstrap — the <code>qou-0e1t</code> ordering
+<li>Import placed before the <code>sys.path</code> bootstrap — the <a href="../qou-0e1t/"><code>qou-0e1t</code></a> ordering
 defect reintroduced by the cleaning tool. Broke 5 of 40.</li>
 <li>Anchoring to any <code>sys.path</code> line landed inside indented blocks; the parse
 guard skipped 112 of 212 files — an eighth of the job, reported as success.</li>
@@ -1270,7 +1270,7 @@ findings as NEW.</p>
 <p><strong>Float64 ratchet fired on a net-positive change and was right to.</strong> The
 verification pass regenerated 109 witnesses as a SIDE EFFECT, draining raw
 float64 from 204 of them while regressing 3. The 3 are reverted, not baselined.</p>
-<p><strong>Witness-value copy audit (class C) — NEW, <code>computations/audits/</code>.</strong> 11-digit
+<p><strong>Witness-value copy audit (class C) — NEW, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a>.</strong> 11-digit
 floor; SPREAD separates one-producer output (NARROW, 264 in 172 files) from
 shared reference constants (587, owned by the other gate). 17 NARROW copies
 come from a <code>_deprecated/</code> witness. Ratchet blocks NEW; wired blocking.</p>
@@ -1287,9 +1287,9 @@ neither anchor and need triage against the three documented muon values),
 <li>23 files skipped by the drain's parse guard; 11 reverted as unreachable.</li>
 <li>Both audits scan <code>computations/</code> only — not <code>tools/</code>, not <code>qou-mass/</code>.</li>
 </ul>
-<h2>2026-09-05 — the q0/muon triage RESOLVED by measurement (PR #6885)</h2>
+<h2>2026-09-05 — the q0/muon triage RESOLVED by measurement (<a href="https://github.com/litlfred/qou/pull/6885">PR #6885</a>)</h2>
 <p>I had left this as "needs an owner ruling on which muon value is canonical".
-That question was premature: <code>qou_substrate/constants.py</code> already answers it,
+That question was premature: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>qou_substrate/constants.py</code></a> already answers it,
 and the answer is that TWO values are legitimate.</p>
 <ul>
 <li><code>Q_MUON_50_DIGIT_STR</code> — FROZEN by design, so a witness stays reproducible
@@ -1319,11 +1319,11 @@ q-pinning-50-digit.witness.json to all 70 digits exactly.</li>
 <li>The EXACT fixture re-derived its expected value and so disagreed with the
 row it existed to pin. It now READS the CANON row.</li>
 </ol>
-<h2>2026-09-06 — scope extension (PR #6885), and what is NOT in it</h2>
+<h2>2026-09-06 — scope extension (<a href="https://github.com/litlfred/qou/pull/6885">PR #6885</a>), and what is NOT in it</h2>
 <p><strong>Reference-literal gate extended</strong> to <code>tools/</code>, <code>qou-mass/</code>, <code>scripts/</code>.
 219 baselined (+13), 0 pre-existing counts grew. REGISTRY_FILES extended with
 the package-layer registry so the canonical values are not reported.</p>
-<p><strong>Owner-gated finding, not fixed:</strong> <code>qou-mass/src/qou_mass/api.py:232</code> carries
+<p><strong>Owner-gated finding, not fixed:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/api.py#L232"><code>qou-mass/src/qou_mass/api.py:232</code></a> carries
 <code>u_MeV = 931.49410242</code> — CODATA <strong>2018</strong> — in the PUBLIC facade, while
 codata_constants.py moved deliberately to the 2022 value 931.49410372 (me3r,
 2026-06-30). The external-researcher API is one edition behind the registry it
@@ -1332,25 +1332,25 @@ wraps. Value-changing and owner-gated (me3r / ce18).</p>
 4x <code>q0 = 1.10997858</code> (drainable); 3 files under <code>qou-mass/.../_internal/</code>
 which is GENERATED — fix at source in computations/ then re-sync, never
 hand-edit; 1 test fixture; 2 detector scripts holding values as patterns.</p>
-<h3>MEASURED but deliberately NOT added to #6885</h3>
+<h3>MEASURED but deliberately NOT added to <a href="https://github.com/litlfred/qou/issues/6885">#6885</a></h3>
 <p>Extending <code>witness_value_copy_audit</code> the same way yields <strong>9 NARROW in 5
 files</strong>, of which <strong>3 are test files whose literals are the tests' own
 assertion targets</strong> for the precision machinery
 (<code>assert str_at_true_precision(v) == "1.5597586581034242"</code>) — subjects, not
 stale copies, so <code>tests/</code> needs excluding. Net actionable: <strong>2 files</strong>
-(<code>qou_mass/api.py</code>, <code>_internal/y_lambda_su_n.py</code>).</p>
-<p>Held back because #6885 already carries three distinct changes (muon
+(<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/api.py"><code>qou_mass/api.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/y_lambda_su_n.py"><code>_internal/y_lambda_su_n.py</code></a>).</p>
+<p>Held back because <a href="https://github.com/litlfred/qou/issues/6885">#6885</a> already carries three distinct changes (muon
 two-value fix, two ratchet regressions from main, reference-literal scope)
 and is blocked on the draft->ready rate limiter. Adding a fourth would grow
 it for no gain. Do this as a follow-up.</p>
 <h3>Merge blocker</h3>
-<p><code>update_pull_request(draft: false)</code> on #6885 returns "API rate limit already
+<p><code>update_pull_request(draft: false)</code> on <a href="https://github.com/litlfred/qou/issues/6885">#6885</a> returns "API rate limit already
 exceeded for user ID 662242" — the AGENTS.md 8a GraphQL node-lookup limiter.
 Failed 4x. Retry armed (trig_01EtnrNRzCWvErGYjKLT9Z67). NEVER close-and-reopen.
 The user granted merge permission ("Merge and continue", 2026-09-06).</p>
 <h2>2026-09-06 — the deliberate-vs-accidental hand pass ran</h2>
 <p>Read all 266 NARROW findings with source context. Four classes; two are not
-defects. Full taxonomy: <code>docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md</code>.</p>
+defects. Full taxonomy: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md"><code>docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md</code></a>.</p>
 <p>NARROW findings   266 -> 232      (-34)
 unique keys       245 -> 228      (-17)
 from _deprecated   17 ->  13</p>
@@ -1372,7 +1372,7 @@ tokenizing, since a <code>#</code> inside a string is not a comment)</li>
 Added the marker, AST-bounded so one marker covers a 200-line fixture table
 and stops exactly at the assignment's end. The non-leak half is self-tested.</li>
 </ul>
-<p>Flagship real defect spun out as <code>qou-742w</code>: the M1 leading constants typed into
+<p>Flagship real defect spun out as <a href="../qou-742w/"><code>qou-742w</code></a>: the M1 leading constants typed into
 TWELVE scripts at 12 digits with no shared module.</p>
 <p>Residue: 232 class-D findings. NOT confirmed defects — each still needs its own
 read. Automating the split is the failure mode; it got the type case wrong the

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>QGevreyOrder.lean: 1 sorry in q-Gevrey order of Cauchy envelope of Cauchy product. Needs analytic continuation / q-Borel summation infrastructure.</p>
-<p>── Partial progress 2026-08-19 (session qou-a6rd, PR #5348, branch n24484) ──
+<p>── Partial progress 2026-08-19 (session <a href="../qou-a6rd/">qou-a6rd</a>, <a href="https://github.com/litlfred/qou/pull/5348">PR #5348</a>, branch n24484) ──
 The ENDPOINT half is now discharged sorry-free: cauchyMul_leadingCoeff_ge_endpoint (QGevreyOrder.lean, lean-direct EXIT=0). It closes the θ*=1 pick the cauchyMul_order sorry cites — the ≥ (lower) direction when a dominates (t ≤ s, envelope = max s t = s), given NoCancellation + b 0 ≠ 0 + a eventually nonzero. Uses hnc at k=n to transfer the a_n·b_0 summand's q^{s n²/2} growth to the whole convolution.
 RESIDUAL cauchyMul_order sorry (line 463) is now specifically the INTERIOR-OPTIMUM case: both orders ≤ 0, envelope = s·t/(s+t), needing a near-optimal k ≈ θ*·n (θ* = t/(s+t)) attainment argument + zero-coefficient handling. Not the endpoint. This is genuinely harder (RSZ slope=order machinery).</p>
 <p>── CLOSED 2026-08-22 (branch n24484, commit f7338802ee) ──

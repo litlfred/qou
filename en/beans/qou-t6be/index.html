@@ -1219,18 +1219,18 @@ details.bb-more > .bb-log-list {
 <blockquote>
 <p><strong>"resolve functionals ... what lean provable"</strong></p>
 </blockquote>
-<p>The authorisation to resolve what PR #7230 (bean <code>qou-zlra</code>) deliberately left
+<p>The authorisation to resolve what <a href="https://github.com/litlfred/qou/pull/7230">PR #7230</a> (bean <a href="../qou-zlra/"><code>qou-zlra</code></a>) deliberately left
 open, plus the criterion: the functional the corpus keeps is the one that is
 <strong>Lean-provable</strong>, not the one with better numbers.</p>
 <h2>What was resolved, and what decided it</h2>
-<p>PR #7237, branch <code>claude/uic-functional-resolution-2026-09-12</code>.
-Audit: <code>docs/audits/2026-09-12-uic-functional-resolution.md</code>.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a>, branch <code>claude/uic-functional-resolution-2026-09-12</code>.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-functional-resolution.md"><code>docs/audits/2026-09-12-uic-functional-resolution.md</code></a>.</p>
 <p><strong>The discriminator.</strong> <code>prop:unified-iterative-correction</code>'s summand reads the
 trace only through <code>ln|tr|</code>, so it is EVEN in the trace; the producer's Pass-2
 gate reads <code>sign(tr)</code>, which evenness has destroyed. Proved sorry-free in
 <code>QOU.MassTheory.UICFunctionalSelection.gate_not_a_function_of_displayed_data</code>
 and <code>UICLogSummandEven.logRatio_even</code>; measured in
-<code>computations/probes/uic_functional_resolution_probe.py</code> (16/16) — flipping
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_functional_resolution_probe.py"><code>computations/probes/uic_functional_resolution_probe.py</code></a> (16/16) — flipping
 every trace's sign leaves the ungated total BIT-IDENTICAL and moves the gated
 one <code>-0.0895596831 -> -0.3226525092</code> (2H). <strong>So the block's formula could not
 denote the producer's functional, whatever the physics.</strong> Something had to move.</p>
@@ -1239,13 +1239,13 @@ untouched and no number moves.</strong></p>
 <ol>
 <li><code>u_lambda</code> as "Frobenius positivity LP shadow price" — refuted on BOTH
 readings. Net-constraint dual provably 0 (<code>y_0_eq_zero_of_radical</code>,
-sorry-free); Frobenius duals of that LP are <code>e_0</code> (<code>qou-8na1</code>); and the
+sorry-free); Frobenius duals of that LP are <code>e_0</code> (<a href="../qou-8na1/"><code>qou-8na1</code></a>); and the
 partition-indexed solve <code>prop:mass-coefficient-shadow-price:22-28</code> allows is
 <code>(1,1,0)</code> at H_3 against the producer's measured
 <code>(0, 0.166953658774, 0)</code>. The upstream block was already corrected on
-2026-08-25 / 2026-09-05 (PR #6752) and this one was left behind.</li>
+2026-08-25 / 2026-09-05 (<a href="https://github.com/litlfred/qou/pull/6752">PR #6752</a>) and this one was left behind.</li>
 <li>The q-Laplacian resolvent <code>rho_lambda(s_*)</code> was absent from the block.
-<strong>This was the BIGGER divergence and PR #7230 ranked it the lesser one:</strong>
+<strong>This was the BIGGER divergence and <a href="https://github.com/litlfred/qou/pull/7230">PR #7230</a> ranked it the lesser one:</strong>
 deleting it moves the gated total 4.1208754x (A=2) and 9.8660639x (A=4),
 against the gate's own 4.6026535x / 3.4030381x.</li>
 <li>"sums these strictly over all lambda" did not describe the gated sum.</li>
@@ -1266,7 +1266,7 @@ wrong: a rule can be right for a reason other than the one given (scope-(a) vs
 scope-(b)). Dropping it would move every binding number by 3.4-4.6x on an
 argument that only refutes a justification, so it ASKS. Not asked here, because
 the honest statement — "the gate is what runs, and it is asserted" — is
-available without taking the decision. Stays with <code>qou-sv7h</code> / <code>qou-brng</code>, both
+available without taking the decision. Stays with <a href="../qou-sv7h/"><code>qou-sv7h</code></a> / <a href="../qou-brng/"><code>qou-brng</code></a>, both
 OPEN.</p>
 <h2>A precision finding, reported and NOT acted on</h2>
 <p><code>q_laplacian_eigenvalue</code> accumulates <code>casimir_sum = 0.0</code> in float64
@@ -1284,8 +1284,8 @@ NO-FLOAT64 drain.</p>
 <p><code>lean</code>-direct exit 0 on all three <code>.lean</code> (<code>-DautoImplicit=false -s 65536</code>),
 <code>#print axioms</code> clean on all sixteen declarations, no <code>sorryAx</code>.
 <code>precision-gates.sh --changed</code> exit 0 with ZERO hits on the new files (the
-eleven contended audit witnesses reverted per <code>qou-v0t8</code>). <code>run-validate</code>
-against pinned platform <code>df28d02</code>: Valid, 2 pre-existing issues in other blocks.
+eleven contended audit witnesses reverted per <a href="../qou-v0t8/"><code>qou-v0t8</code></a>). <code>run-validate</code>
+against pinned platform <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>: Valid, 2 pre-existing issues in other blocks.
 <code>qa-sweep --only render-math-mode-envelope</code>: 0 findings. Full render-QA grep
 battery all-pass (one pre-existing markdown-list-hijack line found and fixed).</p>
 

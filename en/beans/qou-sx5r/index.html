@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T18:09:26Z">2026-07-19 18:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T22:18:51Z">2026-11-22 22:18 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 two-g case, sorry-free. Remaining crux: the ASSEMBLY — decompose w∈Hn over its
 H_{n-1} cosets (w=a+bfc), apply these term-by-term, then trace-reduce both sides
 of tr((ugv)(pgq)) via Markov+IH. Documented, not sorry'd.</p>
-<p>STALE, re-measured 2026-08-26 (bean qou-k5jt).</p>
+<p>STALE, re-measured 2026-08-26 (bean <a href="../qou-k5jt/">qou-k5jt</a>).</p>
 <p>This bean says the 'Remaining crux' is the ASSEMBLY of the two-g case, 'Documented, not sorry'd'. It has since been BUILT. QOU/Machinery/MarkovInductiveCyclicity.lean carries cyclic_one_g, cyclic_two_g and the gwg_* bricks -- 0 sorry, 0 axiom, 0 native_decide -- and cyclic_two_g's docstring states the conclusion is DERIVED, with hgwg/hCE each applied at two distinct argument tuples and no hypothesis restating two-g cyclicity.</p>
 <p>What is genuinely still open is NOT the assembly:</p>
 <ul>
@@ -1242,7 +1242,7 @@ conditional-proved, not premise-established.</li>
 <li>this module -- proved conditionally, orphan.</li>
 </ol>
 <p>None is wired to another. Re-scope this bean to the wiring, not the assembly.</p>
-<p>LIFT DELIVERED 2026-08-26 (qou-k5jt): QOU/Machinery/MarkovCosetLift.lean.</p>
+<p>LIFT DELIVERED 2026-08-26 (<a href="../qou-k5jt/">qou-k5jt</a>): QOU/Machinery/MarkovCosetLift.lean.</p>
 <p>The step MarkovInductiveCyclicity's header names as 'the only step not mechanised in Lean' -- the linear lift of the single-coset grounding lemmas to a general w = a + sum b_i f c_i -- is now proved, sorry-free:</p>
 <p>tr_finset_sum             tr additive over a Finset sum
 gwg_trace_lower_shape     lower coset in E-shape (hh = hbar . 1)
@@ -1252,13 +1252,13 @@ ce_trace_cosetSum         supplies hCE the same way</p>
 <p>#print axioms: all five clean; two need only propext.</p>
 <p>Needed [Algebra R A], which MarkovInductiveCyclicity deliberately lacks. That absence is WHY E had to stay an interface there: E(b.f.c) = z.b.c is not expressible without a scalar action, so the traced identity could only be assumed. The added instance weakens nothing -- every intended instance has it.</p>
 <p>STILL OPEN, unchanged: cyclic_two_g remains conditional. Instantiating needs a concrete tower (algebra, memB, a trace with the Markov property, and a coset decomposition of each w). Conditional-proved is not premise-established.</p>
-<p>CORRECTION to my own framing in PR #5820: I called MarkovInductiveCyclicity 'an ORPHAN -- 0 importers corpus-wide' as if notable. True, but the base rate guts it: 86 modules on disk under QOU/Machinery/, only 23 registered in QOU.lean. Being unregistered is the local norm, not evidence of abandonment. The new module is left unregistered for consistency.</p>
+<p>CORRECTION to my own framing in <a href="https://github.com/litlfred/qou/pull/5820">PR #5820</a>: I called MarkovInductiveCyclicity 'an ORPHAN -- 0 importers corpus-wide' as if notable. True, but the base rate guts it: 86 modules on disk under QOU/Machinery/, only 23 registered in QOU.lean. Being unregistered is the local norm, not evidence of abandonment. The new module is left unregistered for consistency.</p>
 <ul>
-<li>Round 72 (<code>lane-e667</code>): Formalized <code>qou-sx5r</code>, <code>qou-slck</code>, <code>qou-dgsw</code>, <code>qou-jfr8</code>, <code>qou-zoyv</code> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code> -> <code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <code>litlfred/qou#8390</code> (<code>status: in-progress</code>).</li>
+<li>Round 72 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-sx5r</code></a>, <a href="../qou-slck/"><code>qou-slck</code></a>, <a href="../qou-dgsw/"><code>qou-dgsw</code></a>, <a href="../qou-jfr8/"><code>qou-jfr8</code></a>, <a href="../qou-zoyv/"><code>qou-zoyv</code></a> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c95261a9c444144dd0cc07d50ddaabb0b496a13f"><code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code></a> -> <a href="https://github.com/litlfred/qou/commit/c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10"><code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code></a>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8390"><code>litlfred/qou#8390</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-22: applicability review (hecke-schur-weyl-lean drain)</h2>
-<p>Still applies but is likely superseded in practice by the Wedderburn route (see qou-bhrx note today), which gives general-n cyclicity without the coset induction. The inductive bricks remain conditional on HeckeConditionalExpectation, which has no instance. Recommend re-scoping to 'scrap if the Wedderburn route lands'; not scrapped now because it is not yet landed.</p>
-<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): SUPERSEDED-BY (pending) the Wedderburn route under qou-bhrx; conditional on HeckeConditionalExpectation with no instance. Scrap once that route lands.</h2>
+<p>Still applies but is likely superseded in practice by the Wedderburn route (see <a href="../qou-bhrx/">qou-bhrx</a> note today), which gives general-n cyclicity without the coset induction. The inductive bricks remain conditional on HeckeConditionalExpectation, which has no instance. Recommend re-scoping to 'scrap if the Wedderburn route lands'; not scrapped now because it is not yet landed.</p>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): SUPERSEDED-BY (pending) the Wedderburn route under <a href="../qou-bhrx/">qou-bhrx</a>; conditional on HeckeConditionalExpectation with no instance. Scrap once that route lands.</h2>
 <h2>2026-11-22: scrapped, verdict SUPERSEDED-BY QOU/SchurWeyl/MarkovTraceInstance.lean (hecke-schur-weyl-lean drain)</h2>
 <p>The inductive coset route is no longer needed: all-n cyclicity is proved unconditionally there. The orphan MarkovInductiveCyclicity / MarkovCosetLift modules stay as they are (deleting them is an owner call). Evidence on main 3c4c98fcc (pointed out by the W8 Hecke-axioms thread, re-verified here with lean-direct exit 0, #print axioms = propext, Classical.choice, Quot.sound): QOU/SchurWeyl/MarkovTraceInstance.lean. wtrace = sum_nu W_nu * tr rho_nu over seminormal reps; ocneanuMarkovTrace : HeckeCoset.MarkovTraceFamily K q q^-1 (q^3/(q^2+1)) for every n, with tr_one, tr_cyclic, tr_incl (stabilization) and tr_markov all proved (wtrace_cyclic, wtrace_incl, wtrace_markov); eq_wtrace_of_markov gives uniqueness. Hypotheses: field K, q != 0, q not a root of unity, q^2+1 != 0 (generic q, convention D). Not covered: roots of unity; identification with heckeWedderburn's block form (not needed for this bean).</p>
 

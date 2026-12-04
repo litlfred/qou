@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>qou-eea0</code> is scoped as <em>"the producers are all convention D; their committed
+<p><a href="../qou-eea0/"><code>qou-eea0</code></a> is scoped as <em>"the producers are all convention D; their committed
 outputs are not"</em> — so re-running each producer should close the gap. It
 cannot. The convention is defined in a <strong>symbolic</strong> witness with <strong>no
 producer</strong>, and every downstream number is a faithful evaluation of it.</p>
@@ -1255,11 +1255,11 @@ parameter <code>z = 1/(q^{1/2} + q^{-1/2})</code> shape — the same <code>z</co
 <code>ValueError</code>. This file stores <code>y_lambda_symbolic</code> as <strong>expression strings</strong>, so
 every entry was skipped in silence: <strong>0 fingerprints, 0 structural hits</strong>, for a
 7 MB file that defines the convention for the entire cascade. Fixed in
-PR #4928 (syntactic screen; the file now surfaces as an orphan).</p>
-<p>The same blindness should be assumed in <code>scripts/convention-c-witness-audit.py</code>
+<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> (syntactic screen; the file now surfaces as an orphan).</p>
+<p>The same blindness should be assumed in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-witness-audit.py"><code>scripts/convention-c-witness-audit.py</code></a>
 (the "selftest 7/7" canonical detector) until checked — its structural rule has
 the same shape.</p>
-<h2>What this means for qou-eea0</h2>
+<h2>What this means for <a href="../qou-eea0/">qou-eea0</a></h2>
 <p><strong>Re-running producers cannot move this corpus to convention D.</strong> Ordering was a
 real and separate defect — the first two passes ran alphabetically so
 downstreams re-emitted upstream C, now fixed by <code>topo_order()</code> — but even a
@@ -1271,7 +1271,7 @@ follows mechanically from the existing harness.</p>
 <p>Which is the convention-D <code>y_λ</code>? This is where it stops being mechanical. The
 corpus carries several candidate weight families that are explicitly <em>distinct</em>
 at <code>q ≠ 1</code> (AGENTS.md §notation: <code>y_λ</code> / <code>w_λ</code> / <code>w̃_λ</code> "are <strong>distinct</strong> at
-<code>q ≠ 1</code> — never conflate"), and <code>qou-u2jg</code> records convention D as the
+<code>q ≠ 1</code> — never conflate"), and <a href="../qou-u2jg/"><code>qou-u2jg</code></a> records convention D as the
 Temperley–Lieb radical quotient. Deriving the D-convention <code>y_λ</code> and re-issuing
 this witness is the actual remaining work.</p>
 <h2>Close condition</h2>
@@ -1279,9 +1279,9 @@ this witness is the actual remaining work.</p>
 <code>ℓ(λ) ≥ 3</code>, is written by a named producer under version control (it currently
 has none), and a dependency-ordered harness run leaves zero structurally-C
 witnesses downstream. Hand-editing the symbolic file is not a close —
-<code>qou-eea0</code> hard constraint: nothing hand-edited.</p>
+<a href="../qou-eea0/"><code>qou-eea0</code></a> hard constraint: nothing hand-edited.</p>
 <h2>RESOLVED 2026-09-03 (verified on main 440c6a164f)</h2>
-<p>computations/y-lambda-wenzl-bridge-symbolic-witness.json now carries markov_convention: D, description 'y_lambda = [n-2k+1]_q/[2]_q^n on two-row partitions, exactly 0 on three-or-more rows', scriptFile computations/regenerate_y_lambda_symbolic_convention_d.py (exists), and grep -c 'sqrt(q)' = 0 — the ROOT above (symbolic, convention C, no producer) no longer describes the file. regenerate_y_lambda_mpfr.py line ~105 documents the fix: it takes numbers from y_lambda_wenzl_bridge_numeric (D) rather than sympify'ing the JSON. Lean side: the two-row root is proved (see qou-smtg close note). Closing; the detector-blindness lesson in the body stands as history.</p>
+<p>computations/y-lambda-wenzl-bridge-symbolic-witness.json now carries markov_convention: D, description 'y_lambda = [n-2k+1]_q/[2]_q^n on two-row partitions, exactly 0 on three-or-more rows', scriptFile computations/regenerate_y_lambda_symbolic_convention_d.py (exists), and grep -c 'sqrt(q)' = 0 — the ROOT above (symbolic, convention C, no producer) no longer describes the file. regenerate_y_lambda_mpfr.py line ~105 documents the fix: it takes numbers from y_lambda_wenzl_bridge_numeric (D) rather than sympify'ing the JSON. Lean side: the two-row root is proved (see <a href="../qou-smtg/">qou-smtg</a> close note). Closing; the detector-blindness lesson in the body stands as history.</p>
 
 
 </section>

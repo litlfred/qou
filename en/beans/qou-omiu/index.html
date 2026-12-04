@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T21:56:07Z">2026-08-23 21:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:43Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1240,7 +1240,7 @@ scripts/check-sidecars.sh, the JUST marker:</p>
 </code></pre>
 <p>So <code>&#x3C;</code> counts only as <code>0 &#x3C;</code> or <code>&#x3C; 1</code> -- a bound on a ring element -- while any
 <code>&#x3C;=</code> at all counts. That is the same class as the <code>norm_num</code> false positive the
-file's own NOTE (bean qou-akb4, class 1) already removed: "a token that does
+file's own NOTE (bean <a href="../qou-akb4/">qou-akb4</a>, class 1) already removed: "a token that does
 not cross the substrate->archimedean wall listed as a marker that it does".</p>
 <p>I TRIED THE OBVIOUS FIX AND BACKED IT OUT. Narrowing <code>&#x3C;=</code>/<code>>=</code> to <code>0 &#x3C;=</code>,
 <code>&#x3C;= 1</code>, <code>0 >=</code>, <code>>= 1</code> -- matching how <code>&#x3C;</code> is already handled -- does fix my
@@ -1364,12 +1364,12 @@ guarded, as recorded above.</p>
 <h3>Not duplicated here</h3>
 <p><code>--strict</code> is off by default (<code>return 1 if args.strict else 0</code>), so the guard is
 warn-only and nothing in CI invokes it. That is <strong>by design, not a defect</strong>, and
-wiring it is already owned by bean <code>qou-8plu</code> ("reach strict green and wire it").
+wiring it is already owned by bean <a href="../qou-8plu/"><code>qou-8plu</code></a> ("reach strict green and wire it").
 Left alone.</p>
-<p><strong>This half of qou-omiu closes as measured-and-declined, not as work.</strong></p>
+<p><strong>This half of <a href="./">qou-omiu</a> closes as measured-and-declined, not as work.</strong></p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "beans(qou-omiu): §7c half closed on main — and their fix beats mine by 45 files"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8403">#8403</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "beans(<a href="./">qou-omiu</a>): §7c half closed on main — and their fix beats mine by 45 files"). The work may be partly or fully done. Read the bean before you close it.</p>
 <p>Verified on origin/main (8ec51e68547): scripts/check-sidecars.sh §7c Nat-index false positive fixed (31fc4481cd3) and _probe/_audit suffix exclusion measured and declined (df18b193b45).</p>
 
 

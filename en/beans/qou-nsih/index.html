@@ -1221,7 +1221,7 @@ wherever you see it."</em> That supersedes the standing caution in AGENTS.md
 against launching a corpus-wide sweep off the recorded counts — but the counts
 below are freshly measured, not quoted.</p>
 <h3>Python — 93 blocking sites</h3>
-<p><code>scripts/convention-c-value-audit.py</code> (the VALUE audit, which evaluates each
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-value-audit.py"><code>scripts/convention-c-value-audit.py</code></a> (the VALUE audit, which evaluates each
 binding at two sample points rather than matching its shape, so it sees the
 sqrt-variable disguise the shape audit is blind to):</p>
 <pre><code>BLOCKING — confirmed convention C, unadjudicated   93
@@ -1323,10 +1323,10 @@ heuristic would have over-counted. Do not quote 93 as a defect count.</p>
 <h3>The next tranche is materially harder than everything so far</h3>
 <p>These ~20-25 CHANGE NUMBERS. Each needs its producer re-run, its witness
 regenerated, and its recorded conclusions re-checked — and several sit in the
-qbeta decay channel where qou-cds1 forbids substitution outright (a z-swap is
+qbeta decay channel where <a href="../qou-cds1/">qou-cds1</a> forbids substitution outright (a z-swap is
 not a re-derivation). Expect the honest outcome for some of them to be "cannot
 migrate by substitution; needs the D-frame derivation first", i.e. blocked on
-qou-cds1 rather than on effort.</p>
+<a href="../qou-cds1/">qou-cds1</a> rather than on effort.</p>
 <h2>2026-08-30 — TRANCHE 1 ATTEMPTED AND REVERTED: the migration is not mechanical</h2>
 <p>First real migration target: <code>compound_shift_nf.py:256</code> (<code>tr_m_weights_mp</code>), a
 production module with a committed witness and a downstream audit doc
@@ -1371,7 +1371,7 @@ could invalidate the migration either way, so it should go first.</p>
 <h3>Consequence for the tranche</h3>
 <p>The remaining ~20 are the same shape: each rewrites published numbers, and
 "assertions pass" will keep being true while they do. This needs either a
-per-file review of the movement, or the D-frame derivation (qou-cds1) to give an
+per-file review of the movement, or the D-frame derivation (<a href="../qou-cds1/">qou-cds1</a>) to give an
 independent check. Raised with the author.</p>
 <h2>Re-triage on the post-trace-fix baseline (2026-08-30)</h2>
 <p>50 blocking sites in convention-c-value-audit. Layered triage:</p>
@@ -1397,7 +1397,7 @@ order exactly 2, a fact about z_C's expansion.</li>
 is the same shape as the owner's challenge on the earlier tranche
 ("migrating its z_C would delete the proof --> why?"), and it generalises: the
 excision sweep cannot reach any site where z_C is the SUBJECT rather than a
-parameter. Those belong to the convention-D re-derivation (qou-cds1).</p>
+parameter. Those belong to the convention-D re-derivation (<a href="../qou-cds1/">qou-cds1</a>).</p>
 <p>So the actionable migration surface is materially smaller than 50 and probably
 smaller than the ~20-25 estimated. Next step is to finish reading the 14 and
 split them into (i) parameter sites, migratable; (ii) subject sites, -> cds1;
@@ -1423,7 +1423,7 @@ starting any mechanical drain, not merely before pushing.</p>
 <p>Live count is 16 blocking. The subject-vs-parameter finding above is unaffected
 -- it is about what the remaining sites ARE, not how many.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-wgta</code> (work-plan reorganisation 2026-10-04). Evidence: owner-authorised sweeps (08-09, 08-30) re-measured by wgta (09-08), the canonical ledger; 9 main commits
+<p>Duplicate of <a href="../qou-wgta/"><code>qou-wgta</code></a> (work-plan reorganisation 2026-10-04). Evidence: owner-authorised sweeps (08-09, 08-30) re-measured by wgta (09-08), the canonical ledger; 9 main commits
 Content is untouched; only this work item is closed.</p>
 
 

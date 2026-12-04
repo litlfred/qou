@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-17T23:08:25Z">2026-11-17 23:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:40Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1223,11 +1223,11 @@ details.bb-more > .bb-log-list {
 <p>The gh-pages site is deprecated (owner 2026-09-27); 77 gh_pages_url fields point to pages that do not exist. Left: owner decides drop vs repoint.</p>
 <p>Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-27 — site state re-measured (thread "Get QOU site running on harness", PR #9440)</h2>
-<p>The gh-pages site is NOT deprecated any more: since #9396 (owner ruling 2026-11-24, "1 qou is platform later") the root is the platform Documents landing built by cat-harness-tools build-instance-site.ts. Live on 2026-11-27: landing, 5 papers under en/, /accuracy/, /lean/ load; /qa/ and /beans/ absent (cat-harness-tools #2511/#2512 still draft; site-step.sh skips them). Last publish 2026-11-25 17:18Z by publish-main-local.sh from 9686001, 3 commits behind main. PR #9440 makes site-publish.yml the canonical caller (publish on push to main, owner decision pending) and fixes Paper PDF (0/100 green: latexpand missing, exit 127 after a clean 1064-page build).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8411">#8411</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-27 — site state re-measured (thread "Get QOU site running on harness", <a href="https://github.com/litlfred/qou/pull/9440">PR #9440</a>)</h2>
+<p>The gh-pages site is NOT deprecated any more: since <a href="https://github.com/litlfred/qou/issues/9396">#9396</a> (owner ruling 2026-11-24, "1 qou is platform later") the root is the platform Documents landing built by cat-harness-tools build-instance-site.ts. Live on 2026-11-27: landing, 5 papers under en/, /accuracy/, /lean/ load; /qa/ and /beans/ absent (cat-harness-tools <a href="https://github.com/litlfred/qou/issues/2511">#2511</a>/#2512 still draft; site-step.sh skips them). Last publish 2026-11-25 17:18Z by publish-main-local.sh from 9686001, 3 commits behind main. <a href="https://github.com/litlfred/qou/pull/9440">PR #9440</a> makes site-publish.yml the canonical caller (publish on push to main, owner decision pending) and fixes Paper PDF (0/100 green: latexpand missing, exit 127 after a clean 1064-page build).</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): proof-objects.json on main has zero gh_pages_url fields (grep count 0); only schemas/qou-types.ts:69 keeps the optional type field. The site is live again (#9396/#9440).
+<p>Evidence (checked on main 84c93f9fc): proof-objects.json on main has zero gh_pages_url fields (grep count 0); only schemas/qou-types.ts:69 keeps the optional type field. The site is live again (<a href="https://github.com/litlfred/qou/issues/9396">#9396</a>/#9440).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

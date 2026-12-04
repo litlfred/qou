@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Context</h2>
-<p>PR #4571 / bean qou-k00d identified the Whitehead-link (L5a1) VC sub-leading
+<p><a href="https://github.com/litlfred/qou/pull/4571">PR #4571</a> / bean <a href="../qou-k00d/">qou-k00d</a> identified the Whitehead-link (L5a1) VC sub-leading
 constant <code>c_σ = 2^{-3/4}</code> to <strong>20 digits</strong> (mpmath dps=100, N≤3000, van der Veen
 exact colored Jones). The 1-loop template <code>c_σ = |τ_adjoint|^{-1/2}</code> is validated
 on the figure-eight (same pipeline → <code>3^{-1/4}</code>, 17 digits, known <code>|τ(4_1)|=√3</code>).</p>
@@ -1255,7 +1255,7 @@ until it is a genuine derivation.</li>
 <p>This bean was marked <code>completed</code> because <code>|tau(L5a1)| = 2^{5/2}</code> was computed
 from SnapPy NZ data by <code>whitehead_c_sigma_torsion.py</code>, satisfying the
 anti-circularity requirement above. <strong>That quantity is not well-defined.</strong></p>
-<p><code>|det J|</code> as implemented is NOT a topological invariant (PR #4691, merged).
+<p><code>|det J|</code> as implemented is NOT a topological invariant (<a href="https://github.com/litlfred/qou/pull/4691">PR #4691</a>, merged).
 Retriangulating the same manifold 25x (Pachner moves; controls: <code>is_isometric_to</code>
 AND 212-bit volume identical, non-geometric solutions excluded):</p>
 <pre><code>4_1, m003, m004   2 tet    1 distinct value    invariant
@@ -1279,8 +1279,8 @@ no SnapPy, no det J). This removes a derivation, not a result.</p>
 <p>Repair path is beaned separately — see the flattening bean below.</p>
 <hr>
 <h2>2026-08-08 — GAP CLOSED, and this bean's ORIGINAL inference was right.</h2>
-<p>The repair that this bean was waiting on is done (qou-fl4t):
-<code>computations/one_loop_torsion.py</code> now computes the triangulation-invariant
+<p>The repair that this bean was waiting on is done (<a href="../qou-fl4t/">qou-fl4t</a>):
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/one_loop_torsion.py"><code>computations/one_loop_torsion.py</code></a> now computes the triangulation-invariant
 Dimofte-Garoufalidis 1-loop invariant at any cusp number.</p>
 <pre><code>|tau_DG(4_1)|  = sqrt(3)/2      |tau_DG(L5a1)| = sqrt(2)      |tau_DG(L6a4)| = 8
 </code></pre>
@@ -1341,8 +1341,8 @@ it -- both sides theorem-backed.</p>
 <pre><code>|tau_DG(5_2)| = |2 y_0 + 1| / (2 |y_0 - 1|)       exact to working precision
 </code></pre>
 <p>y_0 has minimal polynomial y^3 - 3y^2 + 2y - 1, discriminant -23 -- the same as
-x^3 - x - 1, i.e. the 5_2 trace field (PR #4658) and the field of the ambiguity
-generator sqrt(rho) (PR #4697). A CUBIC field, so this is not a quadratic-field
+x^3 - x - 1, i.e. the 5_2 trace field (<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>) and the field of the ambiguity
+generator sqrt(rho) (<a href="https://github.com/litlfred/qou/pull/4697">PR #4697</a>). A CUBIC field, so this is not a quadratic-field
 coincidence.</p>
 <p>SCOPE. Strengthens the c = 1 leg only. 5_2 is one-cusped, so this says nothing
 new about c-dependence: the only c = 2 test is still the Whitehead link, and

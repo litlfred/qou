@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED 2026-09-07 on origin/main d8cf8983c, incidentally, while re-running the ratchet after merging main into PR #7077. Not that PR's to fix — recording rather than widening it.</p>
+<p>MEASURED 2026-09-07 on origin/main d8cf8983c, incidentally, while re-running the ratchet after merging main into <a href="https://github.com/litlfred/qou/pull/7077">PR #7077</a>. Not that PR's to fix — recording rather than widening it.</p>
 <p>COMMITTED (computations/witness-raw-float64-audit.witness.json):
 dirty_witnesses 1009, total_fields 31226, baseline_files 1009, baseline_fields 31226
 FRESH RUN (python3 computations/witness_raw_float64_audit.py --strict, exit 0):
 dirty_witnesses  996, total_fields 28152
 NEW dirty 0, REGRESSED 0, drained since baseline 12 files / +2838 fields</p>
 <p>So the committed scoreboard UNDERSTATES the arc's own progress by 13 witnesses and ~3074 fields.</p>
-<p>PROVENANCE, and this is the part that makes it a bug rather than normal derived-artifact lag: the file was last written at ee4367aea (merge of #7060). EIGHT drain commits have landed on main since, without regenerating it —
+<p>PROVENANCE, and this is the part that makes it a bug rather than normal derived-artifact lag: the file was last written at ee4367aea (merge of <a href="https://github.com/litlfred/qou/issues/7060">#7060</a>). EIGHT drain commits have landed on main since, without regenerating it —
 d8cf8983c  clear the three raw-float64 regressions that landed on main today
 2bd43761d  stop narrowing the accumulator's log to float64
 ac4a08bb7  the channel sums themselves were f64
@@ -1233,13 +1233,13 @@ f2b1cbae1  the k-star search computed in float64
 09895fc01  exact coefficients truncated below float64 into Rust</p>
 <p>WHY IT MATTERS. The ratchet's contract is that baselines DRAIN and never grow, and this witness is where that is read off. A reader taking the committed file as current sees 1009 where the tree is at 996, i.e. the arc looks stalled while it is in fact working — the inverse of the usual staleness risk and easier to miss for exactly that reason. Also the drained list names files whose own commits are in the eight above (complex-volume-unification, qbeta-reeb-tower-jacobi-anger, atomic-chirality-residue, channel-product-mass), so the evidence that they drained is present in the repo and absent from the scoreboard.</p>
 <p>NOT ESTABLISHED: whether the arc's owner regenerates this deliberately at arc close rather than per-commit, in which case this is a cadence choice and not a defect. Ask before sweeping. FIX IF WANTED: re-run the producer and commit, one chore(witness) commit; it is seconds of compute.</p>
-<p>Owners of the touching arcs: qou-r47m, qou-kfeg, qou-sv7h.</p>
+<p>Owners of the touching arcs: <a href="../qou-r47m/">qou-r47m</a>, <a href="../qou-kfeg/">qou-kfeg</a>, <a href="../qou-sv7h/">qou-sv7h</a>.</p>
 <hr>
 <h2>RESOLVED 2026-09-13 — premise superseded, and the open question is ANSWERED: it is cadence, not a defect</h2>
 <p><strong>Do not act on this bean's figures.</strong> Every number in it is superseded.</p>
 <h3>The specific staleness was fixed by a sibling, six days ago</h3>
-<p><code>5963642c40</code> (author 2026-09-11 14:51, bean <strong>qou-n5kp</strong>) — subject line:
-<em>"gate(qou-n5kp): raw-float64 ratchet GREEN -- regressed 3 -> 0, and the audit
+<p><a href="https://github.com/litlfred/qou/commit/5963642c40"><code>5963642c40</code></a> (author 2026-09-11 14:51, bean <strong><a href="../qou-n5kp/">qou-n5kp</a></strong>) — subject line:
+<em>"gate(<a href="../qou-n5kp/">qou-n5kp</a>): raw-float64 ratchet GREEN -- regressed 3 -> 0, and the audit
 witness was itself stale"</em>. An independent agent reached the same finding from
 the other direction and regenerated the file. The exact figures this bean
 recorded as COMMITTED (dirty 1009, total 31226, baseline 1009/31226,
@@ -1256,7 +1256,7 @@ corpus-derived, so it is not exempt, and the cadence is somebody else's call.</p
 <thead>
 <tr>
 <th></th>
-<th>committed (<code>4a02360480</code>, computedAt 2026-09-11)</th>
+<th>committed (<a href="https://github.com/litlfred/qou/commit/4a02360480"><code>4a02360480</code></a>, computedAt 2026-09-11)</th>
 <th>fresh run</th>
 </tr>
 </thead>
@@ -1299,7 +1299,7 @@ recurrence is <em>evidence for</em> the cadence reading, not against it. The bas
 itself moved 1004 -> 1003 / 30990 -> 30985, consistent with the drain-only
 contract.</p>
 <h3>The reusable part: an ancestor check separated two true statements</h3>
-<p>Earlier today I ran this same ratchet while gating PR #7260 and reported <strong>NEW
+<p>Earlier today I ran this same ratchet while gating <a href="https://github.com/litlfred/qou/pull/7260">PR #7260</a> and reported <strong>NEW
 0 / REGRESSED 3</strong> — <code>bar-pairing-binding-observable-extension</code>,
 <code>binding-rotation-phase-lead</code>, <code>chi-free-via-lr</code> — as <em>"pre-existing on main,
 none is mine"</em>, and published that in a PR comment. A fresh run hours later
@@ -1308,7 +1308,7 @@ gives <strong>REGRESSED 0</strong>.</p>
 one command:</p>
 <pre><code>git merge-base --is-ancestor 5963642c40 b25fa2b0b9   -> NO
 </code></pre>
-<p><code>5963642c40</code> was NOT in the tree I gated. Its COMMIT date is 2026-09-11 (so it
+<p><a href="https://github.com/litlfred/qou/commit/5963642c40"><code>5963642c40</code></a> was NOT in the tree I gated. Its COMMIT date is 2026-09-11 (so it
 was not rebase-rewritten on landing), yet it reached <code>main</code> between my two
 fetches this morning — i.e. it sat on a sibling branch for two days and merged
 today. Those three files are literally the "regressed 3 -> 0" of its subject

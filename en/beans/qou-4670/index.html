@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The defect</h2>
 <p><code>QOU.AlgebraicSubstrate.CriticalExponent</code> was re-encoded on 2026-08-30 under
-<code>qou-93hu</code>, replacing a vacuous numeral identity <code>(3*4 : ℕ) = 12</code> with</p>
+<a href="../qou-93hu/"><code>qou-93hu</code></a>, replacing a vacuous numeral identity <code>(3*4 : ℕ) = 12</code> with</p>
 <pre><code>class CriticalExponent (α : ℝ) : Prop where
   alpha_eq : α = 4 / 3
 </code></pre>
@@ -1238,15 +1238,15 @@ the larger of two bracketing candidates. Under its own closure it carries a
 logarithmic correction, so it is not even a clean power law.</p>
 <h2>The corpus had already decided against this</h2>
 <ul>
-<li>Bean <code>qou-15gb</code> (<strong>completed</strong> 2026-07-18) is exactly this reconciliation:
+<li>Bean <a href="../qou-15gb/"><code>qou-15gb</code></a> (<strong>completed</strong> 2026-07-18) is exactly this reconciliation:
 <em>"tier the two values ... state each conditional on named closure"</em>.</li>
 <li><code>regularity-breakdown.ts</code> authorNotes: the exponent <em>"is now presented as
 closure-dependent, not a single boxed value"</em>.</li>
 <li>The established encoding names its closure:
 <code>QOU.FluidDynamics.enstrophy_alpha_one_of_dissipation_closure</code>
-(<code>lean/QOU/FluidDynamics/q_ns_classical_bridge.lean:135</code>).</li>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_classical_bridge.lean#L135"><code>lean/QOU/FluidDynamics/q_ns_classical_bridge.lean:135</code></a>).</li>
 <li>The UPSTREAM carrier <code>QOU.FluidDynamics.CriticalExponent</code>
-(<code>fluid-dynamics/p2-critical-exponent.lean</code>) deliberately leaves the
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/p2-critical-exponent.lean"><code>fluid-dynamics/p2-critical-exponent.lean</code></a>) deliberately leaves the
 exponent unconstrained and says so in its own docstring: <em>"the divergence
 rate is not encoded, and <code>criticalExponent</code> is accordingly unconstrained by
 any field of this class."</em></li>
@@ -1254,7 +1254,7 @@ any field of this class."</em></li>
 <p>A closure-free <code>α = 4/3</code> re-boxed the value one namespace over, six weeks
 after it was un-boxed.</p>
 <h2>Why the arc's own gate did not catch it</h2>
-<p><code>docs/audits/2026-08-30-qns-carriers-are-refutable.lean</code> tests REFUTABILITY,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-qns-carriers-are-refutable.lean"><code>docs/audits/2026-08-30-qns-carriers-are-refutable.lean</code></a> tests REFUTABILITY,
 and <code>α = 4/3</code> passes it cleanly — <code>CriticalExponent 2</code> is false. Refutability
 rules out the <em>vacuous</em> carrier; it does not rule out the <em>fabricated</em> one.
 The second question is separate and is a corpus-grep, not a Lean check: <strong>is
@@ -1288,7 +1288,7 @@ carrier (one per field) and a real satisfiability witness — <code>enstrophy q 
 <p>The asymptotic <code>Ω_max(q) ~ (q-1)^{-α}</code> relating the two parameters is still
 absent, here and upstream. Encoding it needs the asymptotic; pinning α needs a
 closure that is not rigorous. That is the honest open state.</p>
-<p>Landed in PR #6161 and verified on main. The carrier states 0 &#x3C; alpha plus the divergence statement, both transcribed from upstream; the boxed 4/3 is gone from the class and from every consumer.</p>
+<p>Landed in <a href="https://github.com/litlfred/qou/pull/6161">PR #6161</a> and verified on main. The carrier states 0 &#x3C; alpha plus the divergence statement, both transcribed from upstream; the boxed 4/3 is gone from the class and from every consumer.</p>
 
 
 </section>

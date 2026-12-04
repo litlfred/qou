@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:08:25Z">2026-09-04 09:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:26:38Z">2026-10-10 07:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><strong>STALE CLAIM (2026-05-30).</strong>
-<code>docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md:25</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md#L25"><code>docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md:25</code></a>:</p>
 <blockquote>
 <p>"<strong>Mathlib has no relevant high-level infrastructure.</strong> No KLR algebras, no Hoefsmit
 seminormal basis, no Kashiwara crystals on Type-A KLR, no Type-B folding functor.
 <strong>Even Mathlib's <code>CoxeterSystem</code> order-accessor API is in flux.</strong>"</p>
 </blockquote>
 <p><strong>The last clause is stale.</strong> Measured 2026-09-04 against pinned mathlib
-<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code> (v4.24.0):
+<a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a> (v4.24.0):
 <code>Mathlib/GroupTheory/Coxeter/</code> is <strong>1612 lines across four files</strong> —
 <code>Basic.lean</code> 516, <code>Inversion.lean</code> 483, <code>Length.lean</code> 344, <code>Matrix.lean</code> 269
 (<code>grep -c '' Mathlib/GroupTheory/Coxeter/*.lean</code>) — carrying <code>CoxeterMatrix</code>,
@@ -1249,12 +1249,12 @@ Hoefsmit seminormal basis, Kashiwara crystals, Type-B folding — none exist in 
 (<code>Kazhdan</code> → 0 files; <code>Specht</code> → 0; <code>RSK</code> → 0; <code>hookLength</code> → 0).</p>
 <p><strong>Fix:</strong> strike the "in flux" clause, or replace it with the measurement and its date.
 Dated audit docs are historical records and this corpus deliberately leaves them
-standing (<code>qou-3nva</code> precedent) — so the right shape is probably an inline dated
+standing (<a href="../qou-3nva/"><code>qou-3nva</code></a> precedent) — so the right shape is probably an inline dated
 correction note rather than a rewrite. Author's call.</p>
-<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §F8, §H4.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-mathlib-infrastructure-inventory.md"><code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code></a> §F8, §H4.</p>
 <h2>ENACTED and COMPLETED 2026-10-10</h2>
 <p>The stale clause is removed from
-<code>docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md</code> (bullet 1 of
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md"><code>docs/audits/2026-05-30-atom-braid-categorical-proof-feasibility.md</code></a> (bullet 1 of
 "Why a single-session attempt won't close"), replaced by a dated correction note.</p>
 <p><strong>A stronger, locally-checkable fact than the one this bean recorded.</strong> The bean
 argued from Mathlib line counts and from <code>IwahoriHeckeAlgebra.lean</code> using
@@ -1263,7 +1263,7 @@ that file's <strong>line 3 is <code>import Mathlib.GroupTheory.Coxeter.Basic</co
 <em>compiles against</em> the API, and an API you build against is not in flux. That
 settles it without needing any line count.</p>
 <p><strong>What is NOT re-measured here, stated so nobody inherits it as fresh.</strong> The
-1612-lines-across-four-files figure against pinned mathlib <code>f897ebcf72cd</code> is
+1612-lines-across-four-files figure against pinned mathlib <a href="https://github.com/litlfred/qou/commit/f897ebcf72cd"><code>f897ebcf72cd</code></a> is
 carried from this bean's 2026-09-04 measurement. Mathlib source is <strong>absent from
 this container</strong> — which <code>IwahoriHeckeAlgebra.lean</code> itself notes is normal
 ("the source is not present in every container"). The import argument does not

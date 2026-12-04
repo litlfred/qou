@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-16T02:14:00Z">2026-06-16 02:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:39:07Z">2026-06-21 19:39 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ is a <strong>double category error</strong> — (i) wrong recurrence: c_k are k-
 <em>argument</em>/contiguity recurrence (<code>QBesselContiguityRecurrence.lean</code>), not the
 <em>order</em> recurrence (<code>QLommelOrderRecurrence.lean</code>, which the docstring binds to the
 binding ladder); (ii) wrong class: c_k are <strong>q-holonomic</strong> (first-order (★), q^k-dep
-coeffs), NOT C-finite — the constant-b recurrence is the degeneration PR #1839
+coeffs), NOT C-finite — the constant-b recurrence is the degeneration <a href="https://github.com/litlfred/qou/pull/1839">PR #1839</a>
 already falsified. Confirming numeric: constant-b predicts c_4≈−5.38 vs empirical
 c_4≈−0.97.</li>
 <li><strong>No probe run</strong> — fibre-Habiro axis is owner-gated multi-session research;
@@ -1254,8 +1254,8 @@ Stage B is defined in
 <a href="../docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md"><code>docs/scope/2026-06-04-hoefsmit-stage-b-per-block-tbeta-scope.md</code></a>.
 Relevant audits:</p>
 <ul>
-<li><code>docs/audits/2026-05-30-qbeta-recursive-pair-rules-and-habiro-pde.md</code></li>
-<li><code>docs/audits/2026-06-04-qbeta-1ppq-keystone-exact-construction-recipe.md</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-qbeta-recursive-pair-rules-and-habiro-pde.md"><code>docs/audits/2026-05-30-qbeta-recursive-pair-rules-and-habiro-pde.md</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-04-qbeta-1ppq-keystone-exact-construction-recipe.md"><code>docs/audits/2026-06-04-qbeta-1ppq-keystone-exact-construction-recipe.md</code></a></li>
 </ul>
 <p>(Background Explore agent reconstructing Stage A/B exactly + the refuted-mechanism
 list + canonical scripts; results to be folded in before Stage C is fixed.)</p>
@@ -1263,13 +1263,13 @@ list + canonical scripts; results to be folded in before Stage C is fixed.)</p>
 <ul>
 <li><code>c_2 = -1</code> PROVED Taylor-exact; <code>c_3</code> is a q_0-dependent <strong>NEAR-MATCH</strong>
 (NOT Taylor-exact) — settled 5×, flip-flop history in the ledger. <code>c_4..c_7</code>
-are §3b-cond classes (PR #1587). Report TIERED, never binary.</li>
+are §3b-cond classes (<a href="https://github.com/litlfred/qou/pull/1587">PR #1587</a>). Report TIERED, never binary.</li>
 <li><strong>Fibre vs observable</strong>: the c_k live in the fibre (formal q, possibly
 complex). Do NOT hunt a real closed form <code>c_3 = f(q_0_real)</code> — already known
 to fail. Hunt a fibre element whose evaluation at each anchor gives that
-anchor's c_3 (parallels α_EM <code>[2]_q·(1-h²α)</code>, PR #1511).</li>
+anchor's c_3 (parallels α_EM <code>[2]_q·(1-h²α)</code>, <a href="https://github.com/litlfred/qou/pull/1511">PR #1511</a>).</li>
 <li>Do NOT repeat already-refuted mechanisms (#1..#7+; e.g. Li_2^q × spectral
-combiner = mech #7, refuted PR #1609).</li>
+combiner = mech #7, refuted <a href="https://github.com/litlfred/qou/pull/1609">PR #1609</a>).</li>
 </ul>
 <h2>Plan (formalize-first)</h2>
 <ol>
@@ -1287,7 +1287,7 @@ recurrence order) to prune the class before any wide PSLQ-style scan.</li>
 (kills or constrains a kernel sub-class), recorded in the ledger with tiered
 status. NO production wire/un-wire flip without ledger + tiered justification.</p>
 <blockquote>
-<p><strong>LEAN CONTRIBUTION 2026-06-20 (PR #2555).</strong> Formalized invariant (b) bar-evenness as a
+<p><strong>LEAN CONTRIBUTION 2026-06-20 (<a href="https://github.com/litlfred/qou/pull/2555">PR #2555</a>).</strong> Formalized invariant (b) bar-evenness as a
 sorry-free lemma: the (★) coefficient ratio ρ_k = c_{k+1}/c_k satisfies, under the bar
 involution q↦q⁻¹/a↦a⁻¹, a k-INDEPENDENT twist ρ_k(q⁻¹,a⁻¹) = (a q)·ρ_k(q,a) (a q =
 q^{ν+2}). So bar-evenness of the whole ladder collapses to ONE global normalization, a
@@ -1301,7 +1301,7 @@ NOT the kernel construction (owner-gated multi-session) and NOT a c_k value. No 
 <p>CORPUS-GREP UPDATE (2026-06-20, before authoring): the recommended formalize-first lemma is ALREADY in the corpus — do NOT re-author (would be a duplicate).</p>
 <ul>
 <li>Kernel-pole half: QOU/QBeta/RationalCoeffRecurrence.lean::pole_reciprocal_is_char_root ("a root u₀ of the denominator is a characteristic root" — the load-bearing algebraic fact). Sorry-free on main.</li>
-<li>Bar-even half: the Type-B bar-parity gate landed via PR #2549 (docs/scope/2026-06-20-qbeta-chain-d-typeb-bar-parity-gate.md) — GATE RUN, refutes Type-B as the single kernel; "prune, not closure; nothing wired; c_k stay cal-anchored."</li>
+<li>Bar-even half: the Type-B bar-parity gate landed via <a href="https://github.com/litlfred/qou/pull/2549">PR #2549</a> (docs/scope/2026-06-20-qbeta-chain-d-typeb-bar-parity-gate.md) — GATE RUN, refutes Type-B as the single kernel; "prune, not closure; nothing wired; c_k stay cal-anchored."</li>
 <li>Remaining OPEN piece (active sibling sub-task, infra-gated): the coefficient of the bar-covariant ℏ_q² term via symbolic-b(q) extraction (Hoefsmit Stage-B). This is the qbk2/qbeta-D sibling's claimed next step — do not collide.
 VERDICT: qkhc formalize-first deliverable is effectively DONE by siblings; the open frontier is contested + research/infra-gated. Defer to the active sibling / owner-gated research on the s5-so3 keystone + Hoefsmit Stage-B.</li>
 </ul>

@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T08:14:33Z">2026-09-04 08:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:18Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while wiring <code>qou-fr4d</code> (certified LP duality residuals). NOT caused by
+<p>Found while wiring <a href="../qou-fr4d/"><code>qou-fr4d</code></a> (certified LP duality residuals). NOT caused by
 that change -- established by measurement, see the attribution test below.</p>
 <h2>The measurement</h2>
 <p>Scanning all 3488 tracked <code>computations/*.witness.json</code> for records carrying
@@ -1275,7 +1275,7 @@ box could write witnesses differing by ~28 orders of magnitude in residual with
 nothing in the file saying which had happened."</em> Here it is, live on <code>main</code>,
 and the <code>&#x3C;no backend field></code> bucket is the population where it is undetectable
 from the file.</p>
-<h2>Attribution -- this is NOT the qou-fr4d solver change</h2>
+<h2>Attribution -- this is NOT the <a href="../qou-fr4d/">qou-fr4d</a> solver change</h2>
 <p>Tested rather than reasoned, because a code read is not evidence. Reverted the
 solver to HEAD and re-ran with the UNMODIFIED code:</p>
 <ul>
@@ -1305,14 +1305,14 @@ denominator. The 105 unattributable records are the ones worth resolving first
 -- they are the bucket where the file itself cannot tell you.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-fr4d</code> -- the certified-residuals wiring that surfaced this.</li>
-<li><code>qou-ftuv</code> (completed) -- states the LP path is f64-only, which is stale.</li>
+<li><a href="../qou-fr4d/"><code>qou-fr4d</code></a> -- the certified-residuals wiring that surfaced this.</li>
+<li><a href="../qou-ftuv/"><code>qou-ftuv</code></a> (completed) -- states the LP path is f64-only, which is stale.</li>
 </ul>
 <h2>🛑 CORRECTION TO THIS BEAN, by the audit it asked for</h2>
 <p>This bean says "107 of 241 (44%) are explicitly float64 or unattributable" and
 frames it as a population needing a staged sweep. <strong>The count is right; the
 framing overstates the problem by an order of magnitude.</strong></p>
-<p><code>computations/audits/lp_dual_backend_inference_audit.py</code> infers the backend
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lp_dual_backend_inference_audit.py"><code>computations/audits/lp_dual_backend_inference_audit.py</code></a> infers the backend
 from the numbers, needing NO producer run. The two backends leave floors ~28
 orders apart and the floor is visible in <code>log10(duality_gap / max|x*|)</code>.</p>
 <p><strong>Calibrated on the records that DO declare a backend</strong> -- which is what makes
@@ -1349,15 +1349,15 @@ empty band; the -37.9..-30 interval is reported AMBIGUOUS rather than forced.</p
 </tr>
 </tbody>
 </table>
-<p>and of the 9 inferred f64-era, <strong>EIGHT are under <code>computations/_deprecated/</code></strong>.</p>
+<p>and of the 9 inferred f64-era, <strong>EIGHT are under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong>.</p>
 <p><strong>The live f64-era exposure is ONE record</strong> -- <code>borromean-axial-coupling</code>,
-rel = -20.8 -- and it is already fixed in PR #6619. <strong>There is no sweep to
+rel = -20.8 -- and it is already fixed in <a href="https://github.com/litlfred/qou/pull/6619">PR #6619</a>. <strong>There is no sweep to
 run.</strong> The staged-migration plan this bean proposes is not needed.</p>
 <h2>The real gap is different, and larger</h2>
 <p><strong>84 of the 105 carry no <code>x_star</code> at all.</strong> That is not a contract violation --
 AGENTS.md's LP-dual required list is y0_star / y_star / active_set /
 primal_obj / dual_obj / duality_gap, and <code>x_star</code> is not on it. But it means
-BOTH this audit AND the certified-residual check from <code>qou-fr4d</code> (PR #6609)
+BOTH this audit AND the certified-residual check from <a href="../qou-fr4d/"><code>qou-fr4d</code></a> (<a href="https://github.com/litlfred/qou/pull/6609">PR #6609</a>)
 are structurally blind to them: with no primal vector there is no scale to
 normalise the gap against, and no certificate to re-derive it from.</p>
 <p>So the question worth asking is not "which of the 105 were solved in f64" --
@@ -1475,7 +1475,7 @@ other 8 unserialized records declaring a backend. Same data, two denominators.)<
 <p>Every question it raised is answered, and each answer was smaller than the
 question:</p>
 <ul>
-<li><strong>f64-era exposure</strong>: 1 live record, already fixed in #6619. No sweep.</li>
+<li><strong>f64-era exposure</strong>: 1 live record, already fixed in <a href="https://github.com/litlfred/qou/issues/6619">#6619</a>. No sweep.</li>
 <li><strong>105 unattributable</strong>: really 56 (54 wrappers double-counted).</li>
 <li><strong>84 blind to the residual check</strong>: really 15, of which 6 are one family.</li>
 <li><strong>Should <code>x_star</code> be a required field?</strong>: <strong>No.</strong> Withdrawn. The population

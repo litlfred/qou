@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p>Committing an unrelated PR (<code>qou-0avp</code>, tools only — <strong>no</strong> <code>computations/</code>
+<p>Committing an unrelated PR (<a href="../qou-0avp/"><code>qou-0avp</code></a>, tools only — <strong>no</strong> <code>computations/</code>
 script and <strong>no</strong> producer touched) left
-<code>computations/witness-raw-float64-audit.witness.json</code> modified in the working
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> modified in the working
 tree. The <code>PreToolUse</code> hook
 <a href="../scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a>
 fires on any commit touching a witness — my PR added
-<code>docs/audits/2026-08-26-borrowed-name-audit.witness.json</code>, which matches — and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-26-borrowed-name-audit.witness.json"><code>docs/audits/2026-08-26-borrowed-name-audit.witness.json</code></a>, which matches — and
 runs <code>python3 computations/witness_raw_float64_audit.py --strict</code> (line 71).
 That producer <strong>writes its witness</strong> as an ordinary side effect of running.</p>
 <h2>Why the written numbers were WRONG, not merely churn</h2>
@@ -1274,10 +1274,10 @@ the underlying write and would clobber a genuine concurrent edit.</li>
 <p>Second option looks right, since it fixes every caller rather than one hook,
 but it is a change to a precision producer and wants the owner's eye.</p>
 <h2>What I did</h2>
-<p>Reverted the file; committed nothing. My PR #5856 is tools-only and this file
+<p>Reverted the file; committed nothing. My <a href="https://github.com/litlfred/qou/pull/5856">PR #5856</a> is tools-only and this file
 is not its content.</p>
 <h2>FIXED 2026-08-26 — option 2 (producer refuses to persist)</h2>
-<p><code>computations/witness_raw_float64_audit.py</code> now records
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_raw_float64_audit.py"><code>computations/witness_raw_float64_audit.py</code></a> now records
 <code>EPHEMERAL_PROVENANCE_OK</code> and, when the import failed, prints a loud stderr
 notice naming cause and remedy and returns <strong>without writing the witness</strong>.
 The exit code is computed by the same expression as the write path, so the

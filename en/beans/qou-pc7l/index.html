@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T18:17:07Z">2026-08-23 18:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:47:21Z">2026-10-10 07:47 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Evidence</h2>
-<p><code>computations/ocneanu_weights.py</code> module docstring (lines 6-8):</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ocneanu_weights.py"><code>computations/ocneanu_weights.py</code></a> module docstring (lines 6-8):</p>
 <pre><code>Symmetric convention:
     sigma^2 = (q - q^-1) sigma + 1     (eigenvalues  q, -q^-1)
     z = 1 / (q^{1/2} + q^{-1/2})   (Markov parameter)
@@ -1237,7 +1237,7 @@ canonical</strong>, so the CODE IS RIGHT and the DOCSTRING IS STALE. Do not "fix
 match the docstring.</p>
 <h2>Why this is worth a bean rather than a one-line edit</h2>
 <p>This is the declared-vs-actual convention hazard catalogued in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, in its most misleading form: a
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, in its most misleading form: a
 reader who trusts the docstring gets a wrong <code>z</code> by 23 %, and every convention <em>detector</em>
 in the repo keys on how <code>z</code> is spelled, so a stale prose declaration beside correct code
 is invisible to all of them.</p>
@@ -1251,9 +1251,9 @@ with three or more rows carries weight zero at convention D</strong>. The family
 <code>z = q^{2k+1}/(1 + q^2 + ... + q^{2k})</code> killing content <code>-k</code>; <code>z = q</code> (k=1) kills every
 2+-row diagram; convention C's <code>sqrt(q)/(q+1)</code> is not a member at any integer content and
 truncates nothing. Lean-proved sorry-free as
-<code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (PR #5575); probe in
-<code>computations/schurweyl/ocneanu_weight_convention_d_support.py</code>.</p>
-<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>); probe in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_convention_d_support.py"><code>computations/schurweyl/ocneanu_weight_convention_d_support.py</code></a>.</p>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>FIXED 2026-10-10. The bean was right and understated it: the docstring label
 (<code>:8</code>) said convention C AND so did the runtime banner (<code>:524</code>), while <code>z_num = Q0**3/(Q0**2+1)</code> and <code>z_sym = q**3/(q**2+1)</code> were both D. A mislabelled
 runtime banner is worse than a docstring, because it prints alongside the

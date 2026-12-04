@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:04:40Z">2026-08-23 13:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:16:55Z">2026-10-04 15:16 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while running <code>scripts/check-sidecars.sh</code> as the pre-commit preflight on
-PR #5538. <strong>Neither item is caused by that branch</strong>; both are recorded here so
+<p>Found while running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> as the pre-commit preflight on
+<a href="https://github.com/litlfred/qou/pull/5538">PR #5538</a>. <strong>Neither item is caused by that branch</strong>; both are recorded here so
 the gate's ⚠ is explained rather than ignored.</p>
 <h2>1. CORRECTED — the documented sidecar-staleness test is 86 % false positive</h2>
 <p><strong>My first two write-ups of this item were wrong. Both are retracted here.</strong></p>
@@ -1295,22 +1295,22 @@ explicit ℏ_q→0 <strong>scaling</strong> argument ("the mass multiplier is O(
 the binding multiplier is O(1)"), not a claim about <code>m_p</code>'s live accuracy. The
 guard is matching the <code>m_p/(m_e·Vol(𝓑₃))</code> shape.</p>
 <p>Per the guard's own message this wants an <code>ALLOWLIST_SUBSTR</code> entry. Left alone
-on #5538: unrelated domain (mass/binding vs Specht/RSK), someone else's file,
+on <a href="https://github.com/litlfred/qou/issues/5538">#5538</a>: unrelated domain (mass/binding vs Specht/RSK), someone else's file,
 and a one-line allowlist edit belongs with whoever owns that guard's tuning.</p>
 <h2>3. RETRACTED (2026-08-23) — the drain is safe; this was an off-pin clone</h2>
 <p><strong>Everything in this section is withdrawn.</strong> It reported that a per-block
 <code>qa-sweep</code> degrades verdicts and can erase findings, and told agents not to drain
 sidecars here. That is wrong.</p>
-<p>The cause was the platform clone sitting at <code>c396c1f</code>, <strong>65 commits behind the
-pin</strong> <code>e1030e8</code> — <code>qa-sweep</code> dirties the clone on every run, which makes
+<p>The cause was the platform clone sitting at <a href="https://github.com/litlfred/qou/commit/c396c1f"><code>c396c1f</code></a>, <strong>65 commits behind the
+pin</strong> <a href="https://github.com/litlfred/qou/commit/e1030e8"><code>e1030e8</code></a> — <code>qa-sweep</code> dirties the clone on every run, which makes
 <code>setup-folio-assistant.sh</code> silently skip its checkout step forever. Re-tested at
 the pin, <code>physics-names-knot-operations</code> gives <strong>0 verdict changes</strong> and keeps its
 recorded major.</p>
 <p>The drain then ran for real: <strong>45 blocks, 4 verdict changes</strong>, every one
-enumerated and accounted for (PR #5553) — two <em>new</em> findings surfaced, two cleared
+enumerated and accounted for (<a href="https://github.com/litlfred/qou/pull/5553">PR #5553</a>) — two <em>new</em> findings surfaced, two cleared
 by legitimate re-evaluation against content that had moved. Not the 39 changes
 this section reported.</p>
-<p>Root cause and the guard that now catches it: bean <code>qou-a5p6</code> / PR #5549
+<p>Root cause and the guard that now catches it: bean <a href="../qou-a5p6/"><code>qou-a5p6</code></a> / <a href="https://github.com/litlfred/qou/pull/5549">PR #5549</a>
 (<code>report_off_ref</code> warns when the clone is not at the pin).</p>
 <p><strong>§1 and §2 above are unaffected</strong> — §1's 376/51/325 measurement is computed from
 committed <code>.qa.json</code> bytes, independent of clone version, and it is what made the
@@ -1380,11 +1380,11 @@ is stronger. See <a href="docs/audits/2026-08-29-rsk-plancherel-arc-currency-rev
 <h2>2026-08-30 — a THIRD mechanism, and it is in the 51, not the 325</h2>
 <p>Found while running <code>check-sidecars.sh</code> as the pre-commit preflight on the 5₂-bridge
 inequality branch, which regenerates <code>authors-note.md</code> via the sanctioned
-<code>scripts/refresh-authors-note.ts</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/refresh-authors-note.ts"><code>scripts/refresh-authors-note.ts</code></a>.</p>
 <p><strong>This bean's own correction applies to me first: I rediscovered its "documented refresh
 does not work" claim and was about to file it as new.</strong> The false-positive analysis above
 is right and I am not disputing it. What follows is a case it does <strong>not</strong> cover.</p>
-<p><strong>Measured.</strong> <code>folio/quantum-observable-universe/introduction/</code> holds three blocks —
+<p><strong>Measured.</strong> <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/introduction"><code>folio/quantum-observable-universe/introduction/</code></a> holds three blocks —
 <code>intro</code>, <code>chapter-overview</code>, <code>authors-note</code>, all three listed in <code>introduction.ts</code>'s
 <code>sections[].blocks[]</code>. A full dry-run enumerates <strong>one</strong>:</p>
 <pre><code>bun run folio-assistant/content/pipeline/qa-sweep.ts \
@@ -1409,7 +1409,7 @@ no-verdict — strictly worse. Restored from HEAD; the sidecar on that branch is
 unchanged and stale, with the reason stated in the PR rather than papered over.</p>
 <p><strong>Why it recurs rather than sitting still:</strong> <code>authors-note.md</code> is <em>generated</em>. Every
 Lean-coverage drift regenerates it, and <code>check-sidecars.sh</code> then tells the next agent to
-run a command that cannot help. <code>qou-ece6</code> and <code>qou-rz8m</code> are the coverage-drift side of
+run a command that cannot help. <a href="../qou-ece6/"><code>qou-ece6</code></a> and <a href="../qou-rz8m/"><code>qou-rz8m</code></a> are the coverage-drift side of
 the same loop.</p>
 <p><strong>Open:</strong> why the enumerator stops at one block in this chapter. Not established here —
 candidates are the <code>prose()</code> builder emitting no label (<code>authors-note.ts</code> is a bare
@@ -1417,8 +1417,8 @@ candidates are the <code>prose()</code> builder emitting no label (<code>authors
 weakens the first candidate; do not assume it before measuring.</p>
 <hr>
 <h2>2026-08-30 (later) — the DIRECTORY form works, and its blast radius is 57 sidecars</h2>
-<p>Measured on <code>folio/quantum-observable-universe/observations/</code> while fixing one block
-(#6280). Completes the picture from the entry above, which established that neither
+<p>Measured on <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/observations"><code>folio/quantum-observable-universe/observations/</code></a> while fixing one block
+(<a href="https://github.com/litlfred/qou/issues/6280">#6280</a>). Completes the picture from the entry above, which established that neither
 documented invocation refreshes <code>authors-note</code>.</p>
 <p>For <strong><code>building-block-knots</code></strong>, a block the enumerator <em>does</em> reach:</p>
 <ul>

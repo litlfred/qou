@@ -1215,13 +1215,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Guard landed (2026-07-17, PR #3812) — silent-wrong closed; full reduction still open</h2>
+<h2>Guard landed (2026-07-17, <a href="https://github.com/litlfred/qou/pull/3812">PR #3812</a>) — silent-wrong closed; full reduction still open</h2>
 <p>Exact trivial-rep cross-check <code>χ_[n] = q^{writhe}</code> added to the Rust GP path
 (<code>geck_pfeiffer::trivial_rep_char</code>, <code>chi_gp_trivial_rep_consistent</code> — also
 exported to Python). <code>chi_lambda_via_geck_pfeiffer</code> / <code>chi_lambdas_via_geck_pfeiffer</code>
 now <strong>panic</strong> on <code>[n]</code>-row disagreement instead of returning silently-wrong
 characters (refuse-on-disagreement). Regression tests green (<code>cargo test --lib geck_pfeiffer</code> 16/16); pyhecke-native <code>cargo check</code> clean. Audit:
-<code>docs/audits/2026-07-17-gp-kernel-trivial-rep-guard.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-17-gp-kernel-trivial-rep-guard.md"><code>docs/audits/2026-07-17-gp-kernel-trivial-rep-guard.md</code></a>.</p>
 <p><strong>Still open:</strong> the necessary-condition guard closes the <em>silent-wrong</em> hazard but
 is not a completeness fix. The full remedy is the Geck–Pfeiffer 2000 §3.2
 cuspidal-move reduction (reach true minimal length for all classes at n≥7) OR
@@ -1230,7 +1230,7 @@ milestone; GP consumers on longer/structured words must pre-screen with
 <code>chi_gp_trivial_rep_consistent</code> until it lands.</p>
 <h2>RESOLVED (2026-07-17) — guard + cyclic-shift completion</h2>
 <ul>
-<li>Guard (merged PR #3812): exact trivial-rep check <code>χ_[n]=q^{writhe}</code> makes
+<li>Guard (merged <a href="https://github.com/litlfred/qou/pull/3812">PR #3812</a>): exact trivial-rep check <code>χ_[n]=q^{writhe}</code> makes
 the GP path refuse (panic) instead of returning silently-wrong characters;
 correct seminormal migration target certified in Rust.</li>
 <li>Full fix (this branch): <code>reduce_basis_to_minimal_length_complete</code> +
@@ -1243,12 +1243,12 @@ docs/audits/2026-07-17-gp-kernel-cyclic-shift-completion.md</li>
 <li>Deployment residual: pyhecke-native wheel rebuild (maturin, CI/dev) +
 re-run of GP-witness consumers; not runnable in sandbox.</li>
 </ul>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1270,7 +1270,7 @@ bug gets re-filed when it does not exist.</p>
 re-run half, and it is now bounded.</p>
 <h3>The re-run half: 55 candidates → 6</h3>
 <p><a href="../computations/audits/gp_witness_risk_triage.py"><code>computations/audits/gp_witness_risk_triage.py</code></a>,
-read-only. The guard (PR #3812, 2026-07-17) makes the GP path <em>refuse</em> rather
+read-only. The guard (<a href="https://github.com/litlfred/qou/pull/3812">PR #3812</a>, 2026-07-17) makes the GP path <em>refuse</em> rather
 than return a wrong value, so only a <strong>pre-guard</strong> witness whose producer makes
 a <strong>live</strong> GP call can carry a wrong number.</p>
 <pre><code>grep-matched producers                : 30
@@ -1372,7 +1372,7 @@ silently degrades."</em> So a re-run here is a <strong>measurement only</strong>
 a container at python 3.13 / numpy 2.5 / scipy 1.18 or newer.</p>
 <h3>A second attribution defect in my own triage</h3>
 <p><code>derived_chi_catalogue_lr_scaffold</code> exited 0 and wrote <strong>no</strong> tracked witness,
-yet the triage lists it against <code>audits/canonical-script-input-audit.witness.json</code>.
+yet the triage lists it against <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/canonical-script-input-audit.witness.json"><code>audits/canonical-script-input-audit.witness.json</code></a>.
 The triage matches on <em>"the witness blob contains the producer's stem"</em>, which is
 <strong>not</strong> "the producer owns that witness" — an audit witness naming the scripts it
 audited matches too. That over-counts in the same direction as the two traps its
@@ -1409,15 +1409,15 @@ Both sides pass the exact trivial-rep identity <code>chi_[n](T_b) = q^writhe</co
 nor the fresh one is wrong in the way this bean's guard detects.</p>
 <h3>Mechanism, and it belongs to another bean</h3>
 <p><code>derivation_ref</code> names <code>atom_braid_word_3A</code> from
-<code>computations/mass_at_3A_proper.py</code> — and that is still where it lives. Four
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a> — and that is still where it lives. Four
 commits have touched that file since the catalogue was built, three of them
-<code>qou-5c64</code>, whose own messages are about <strong>grouped vs interleaved</strong> bond
+<a href="../qou-5c64/"><code>qou-5c64</code></a>, whose own messages are about <strong>grouped vs interleaved</strong> bond
 ordering ("grouped reproduces ANY pre-2026-09-05 number"). So the word changed
 under the catalogue; the kernel did not change under it.</p>
 <p><strong>Consequence.</strong> The committed <code>derived-chi-catalogue-production-wire-demo</code>
 witness is <strong>stale w.r.t. the word convention</strong>, not wrong w.r.t. the GP kernel,
 and its "30/30 cells match" is a true statement about a word that is no longer
-the production word. Refreshing it is <code>qou-5c64</code>'s arc, not this one — and per
+the production word. Refreshing it is <a href="../qou-5c64/"><code>qou-5c64</code></a>'s arc, not this one — and per
 the note above, not from this container.</p>
 <h3>Two wrong turns of mine on the way here, both caught before they landed</h3>
 <ul>
@@ -1497,7 +1497,7 @@ coincidence, not evidence the bug was harmless.</p>
 </tr>
 <tr>
 <td><code>derived-chi-catalogue-production-wire-demo</code> (2026-07-07)</td>
-<td><strong>settled: a grouped→interleaved WORD change, not a GP bug</strong> (<code>qou-5c64</code>)</td>
+<td><strong>settled: a grouped→interleaved WORD change, not a GP bug</strong> (<a href="../qou-5c64/"><code>qou-5c64</code></a>)</td>
 </tr>
 <tr>
 <td><code>derived-chi-catalogue-matrix-m-mu-n-prototype</code> (2026-06-08)</td>
@@ -1539,7 +1539,7 @@ RUNNING something rather than by reading the code:</strong></p>
 </tr>
 <tr>
 <td><code>production-wire-demo</code> (2026-07-07)</td>
-<td>moved — but the <strong>braid word</strong> changed grouped→interleaved (<code>qou-5c64</code>), not the kernel</td>
+<td>moved — but the <strong>braid word</strong> changed grouped→interleaved (<a href="../qou-5c64/"><code>qou-5c64</code></a>), not the kernel</td>
 </tr>
 <tr>
 <td><code>matrix-m-mu-n-prototype</code> (2026-06-08)</td>
@@ -1559,7 +1559,7 @@ milestone or merely covers the tested range is a mathematical judgement about
 completeness, not something this session measured. Status left <code>in-progress</code> on
 that ground alone.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 5147176863 2026-09-15: 'close(qou-b2ie): trap 4 is stem-PREFIX collision — and with it closed, 0 committed witnesses carry a pre-fix GP number'; bean not touched after</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 5147176863 2026-09-15: 'close(<a href="./">qou-b2ie</a>): trap 4 is stem-PREFIX collision — and with it closed, 0 committed witnesses carry a pre-fix GP number'; bean not touched after</p>
 
 
 </section>

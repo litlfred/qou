@@ -1216,10 +1216,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Two defects, one shared cause</h2>
-<p><code>scripts/run-validate.ts</code> reported <strong>6</strong> <code>Unknown field</code> warnings on the qou
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> reported <strong>6</strong> <code>Unknown field</code> warnings on the qou
 corpus. A Zod object is non-strict, so each key was <strong>stripped and the parse
 succeeded</strong> — no error, nothing downstream, nothing told the author.</p>
-<p><strong>Five are invented names</strong> (qou-side, PR #6501): <code>is_mathematics: true</code> on
+<p><strong>Five are invented names</strong> (qou-side, <a href="https://github.com/litlfred/qou/pull/6501">PR #6501</a>): <code>is_mathematics: true</code> on
 three <code>mass-theory</code> propositions, and <code>probe: "audit/positron-correction-probe"</code></p>
 <ul>
 <li><code>consumers: []</code> on <code>prop:positron-correction</code>. Measured before touching
@@ -1256,7 +1256,7 @@ inspecting shapes.</p>
 <li><strong>A CI-availability fact does not cross a repo boundary.</strong> I carried qou's
 "Actions are <code>workflow_dispatch</code>-only" into folio-assistant, which has <strong>real
 CI</strong> (6 checks); my first push failed it. Verified qou's half directly
-afterwards: <code>get_check_runs</code> on #6453 and #6501 both return <code>total_count: 0</code>.</li>
+afterwards: <code>get_check_runs</code> on <a href="https://github.com/litlfred/qou/issues/6453">#6453</a> and <a href="https://github.com/litlfred/qou/issues/6501">#6501</a> both return <code>total_count: 0</code>.</li>
 <li><strong><code>bun install</code> had never been run in the fa workspace</strong>, so <code>tsc</code> reported 5
 module-resolution errors that I recorded as "the pre-existing baseline". With
 45 packages installed, my file's error was the <strong>only</strong> one in the repo.</li>
@@ -1276,27 +1276,27 @@ they exist to catch had just been <em>repaired</em>. Taught it to resolve <code>
 1227 / 15" as if repo-wide; those failures are Lean tactic-ladder suites CI
 skips, and CI reports 1352 pass / 0 fail.</li>
 <li><strong>The validator you ran is the validator in the clone.</strong> AGENTS.md §4d's own
-figures were taken against a fa checkout at <code>e1030e8</code>, already behind main —
+figures were taken against a fa checkout at <a href="https://github.com/litlfred/qou/commit/e1030e8"><code>e1030e8</code></a>, already behind main —
 which is how it came to advise agents <em>not</em> to put an author note on those
 four kinds, a field that has worked since 2026-08-24. §4d corrected, with the
 superseded text kept and marked.</li>
 </ul>
 <h2>Verification (re-measured after main took 55 commits)</h2>
-<p><code>ff30b80913</code> merged onto <code>main</code> @ <code>2a7dfce761</code>, fa at <code>d013481</code>: clean merge,
+<p><a href="https://github.com/litlfred/qou/commit/ff30b80913"><code>ff30b80913</code></a> merged onto <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/2a7dfce761"><code>2a7dfce761</code></a>, fa at <a href="https://github.com/litlfred/qou/commit/d013481"><code>d013481</code></a>: clean merge,
 validate <strong>exit 0</strong>, <code>Unknown field</code> <strong>0</strong>. The 3 residual issues are
 pre-existing and outside this diff (no reference registry configured;
 <code>lem:piece-a-corner-removal-obligation</code> has no Lean decl;
 <code>em-coupling-projection-table1-data</code> cross-refs an undefined
 <code>def:local-substrate-q</code>).</p>
-<p>folio-assistant#164: <strong>6/6 check runs success</strong> on <code>d013481</code>, and fa <code>main</code> is
-still exactly its base <code>e7f5f55</code>, so that CI ran on the current merge ref.</p>
+<p>folio-assistant#164: <strong>6/6 check runs success</strong> on <a href="https://github.com/litlfred/qou/commit/d013481"><code>d013481</code></a>, and fa <code>main</code> is
+still exactly its base <a href="https://github.com/litlfred/qou/commit/e7f5f55"><code>e7f5f55</code></a>, so that CI ran on the current merge ref.</p>
 <h2>Status</h2>
 <p>Both open and <code>mergeable_state: clean</code>, waiting only on merge permission.</p>
 <h2>Coordination note (not a claim on this bean) — 2026-09-05</h2>
 <p>Leaving this bean to its owner; recording one measurement it depends on.</p>
-<p><strong>The folio-assistant half has LANDED.</strong> <code>a117daa</code> (2026-09-03, <em>"Four block
+<p><strong>The folio-assistant half has LANDED.</strong> <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> (2026-09-03, <em>"Four block
 kinds restated BlockBase instead of extending it"</em>) is confirmed an ancestor of
-folio-assistant <code>origin/main</code>, along with <code>affcec4</code>. Verified by parse rather
+folio-assistant <code>origin/main</code>, along with <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>. Verified by parse rather
 than grep: <code>ProseSchema</code>/<code>EquationSchema</code>/<code>DiagramSchema</code>/<code>TableSchema</code> each
 retain <code>authorNotes</code>, <code>defines</code>, <code>cites</code> and <code>computation</code> on <code>safeParse</code>.</p>
 <p><strong>The qou half has landed too</strong>: 0 top-level <code>is_mathematics</code>/<code>probe</code>/
@@ -1305,7 +1305,7 @@ nested inside <code>computation:</code>, which is declared and correct).</p>
 <p>So if this bean's scope is exactly <em>"the four schemas + the five invented
 fields"</em>, both halves are now in the product and it is closeable on evidence —
 but that is its owner's call, not mine.</p>
-<p><code>qou-3v8h</code> and <code>qou-eu0r</code> are closed with the full evidence. This session's
+<p><a href="../qou-3v8h/"><code>qou-3v8h</code></a> and <a href="../qou-eu0r/"><code>qou-eu0r</code></a> are closed with the full evidence. This session's
 change was to <strong>AGENTS.md 4d only</strong>: the box led with the retracted claim and
 closed by telling agents not to use a field that works.</p>
 

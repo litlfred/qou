@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T19:38:38Z">2026-08-22 19:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:56Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1224,20 +1224,20 @@ details.bb-more > .bb-log-list {
 <p>FINDING: a_V = E0<em>ln(1/W_free) = E0</em>ln([3]_q!) = 7.5836 MeV/nucleon (mpmath, proton pin). No continuous fit (E0, W_free both forced), BUT >=3 discrete post-hoc knobs: (1) surprisal ln(1/W) chosen over linear (1-W) because it lands near 8 (linear=3.5); (2) unnormalized weight called a 'surprisal' though Sum W != 1; (3) x A all-knots packaging added AFTER single-partition E_gate broke at A>=24. Postdiction of the ~8 MeV/A plateau. Incoherent at A=1 (free nucleon gets 7.58 MeV binding, B_AME=0). Off the tr_M chain.</p>
 <p>VERDICT: derived-candidate-near-match / postdiction-analogy. NOT genuine parameter-free derivation.</p>
 <p>DASHBOARD TAG DISHONEST: mass_binding_dashboard.py line 779 tags B_vol 'DERIVED parameter-free' while lines 92-126 of the SAME file carry a 2026-08-08 deprecation banner saying B_vol 'has no basis in the derivation chain' and 'Removed from the dashboard'. Also fails the file's own DERIVED def ('through the Markov trace') and is absent from its own provenance table (line 671-679). Live self-contradiction on main.</p>
-<p>Already assessed (in-file banner + probe's own honest verdict lines 245-254 + beans qou-78pt, qou-qlma) -> do NOT re-declare open. LIVE action = hygiene: reconcile code+legend with the 2026-08-08 deprecation (remove or demote DERIVED->EXPLORATORY). Not done here (read-only).</p>
-<h2>Progress (PR #8452)</h2>
+<p>Already assessed (in-file banner + probe's own honest verdict lines 245-254 + beans <a href="../qou-78pt/">qou-78pt</a>, <a href="../qou-qlma/">qou-qlma</a>) -> do NOT re-declare open. LIVE action = hygiene: reconcile code+legend with the 2026-08-08 deprecation (remove or demote DERIVED->EXPLORATORY). Not done here (read-only).</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8452">PR #8452</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/PolarizationArgumentDiscardDecayWindowFractionSurprisalVolumeTermStepUnitDomainWallDilution.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_k6is_kh7e_lsvj_mumr_qjh8_probe.witness.json</code> (<code>Commit 1</code> = <code>ffa2d78ef5414a49bba12e0efccca6fbb72626d5</code>, <code>HEAD</code> = <code>078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_k6is_kh7e_lsvj_mumr_qjh8_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/ffa2d78ef5414a49bba12e0efccca6fbb72626d5"><code>ffa2d78ef5414a49bba12e0efccca6fbb72626d5</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9"><code>078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8452, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8452">#8452</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
 <p>B_vol legend row now DEPRECATED on main. Same defect one row up: B_gate legend still says 'Parameter-free … no fit' / 'parameter-free nuclear SATURATION scale' though the file's 2026-08-08 banner deprecates B_gate too. Corpus-derived fix proposed.</p>
 <p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>
 <p>Ruling check: the dashboard is EXPLORATORY and B_gate/B_vol are deprecated; whether its trace is the two-term Lagrangian trace was not checked and does not affect the legend finding.</p>
-<p>Fix applied on owner card (2026-11-21) in PR #8825 (branch claude/paper-structure-drain-2026-11-21). Close when it merges.</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8825 (eff74b7212b).</p>
+<p>Fix applied on owner card (2026-11-21) in <a href="https://github.com/litlfred/qou/pull/8825">PR #8825</a> (branch claude/paper-structure-drain-2026-11-21). Close when it merges.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8825">PR #8825</a> (eff74b7212b).</p>
 
 
 </section>

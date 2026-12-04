@@ -1190,7 +1190,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-04T10:16:22Z">2026-08-04 10:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T03:35:27Z">2026-11-24 03:35 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../htw2/">GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.</a> <code>htw2</code></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-qvpl/">T2: second crossing invariant (hypercharge) via ribbon twist</a> <code>qou-qvpl</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-scrapped">scrapped</span><a href="../htw2/">GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.</a> <a href="../htw2/"><code>htw2</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-qvpl/">T2: second crossing invariant (hypercharge) via ribbon twist</a> <a href="../qou-qvpl/"><code>qou-qvpl</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1255,7 +1255,7 @@ structure of the Hecke category. Specifically:</p>
 <p>DEPENDS ON: T2 (hypercharge from ribbon twist = the derivation
 of what Y means categorically, which is still the gap).</p>
 <h2>Step 1 of the proposed route cannot deliver step 3 (2026-08-16)</h2>
-<p><code>QOU/StandardModel/ComponentFraming.lean</code> — lean-direct exit 0, no warnings, no
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ComponentFraming.lean"><code>QOU/StandardModel/ComponentFraming.lean</code></a> — lean-direct exit 0, no warnings, no
 sorry/axiom/native_decide. Library file, no sidecar; my verification is the gate.</p>
 <h3>Why theta is the wrong tool, from the corpus's own probe</h3>
 <p>The route above says "theta_V = q^{c_V} acts on each strand by the Casimir" and
@@ -1311,7 +1311,7 @@ framed braid words (bean htw2). Until those exist the table cannot be evaluated
 <h2>Triage 2026-10-10 — open, and guard against a wrong closure from T2's body</h2>
 <p>Tagged <code>8f-open</code>; <code>blocked-by qou-qvpl</code> (T2) per this bean's own "DEPENDS ON"
 line, and <code>blocked-by htw2</code> per the blocking input the body already records.</p>
-<p><strong>The wrong closure to guard against.</strong> <code>qou-qvpl</code> (T2) lists this bean's
+<p><strong>The wrong closure to guard against.</strong> <a href="../qou-qvpl/"><code>qou-qvpl</code></a> (T2) lists this bean's
 battery under a heading reading "BATTERY PASSED (T2b, witness)" with items 6–9
 — 10,000 candidates, only 4 survivors, <code>u = {0,1,1}</code> and <code>e = {−1,−1,−1}</code>
 uniquely determined. A reader taking that at face value would close T2b. <strong>It
@@ -1320,7 +1320,7 @@ battery proves CONSISTENCY (the twist assignments are compatible with known
 physics) but does NOT DERIVE them from QOU axioms."</em> A 10,000-candidate search
 reporting which assignments survive is enumeration against known physics, which
 under §NO FITTING is selection against the target, not a derivation. Recorded on
-<code>qou-qvpl</code> too, from the other side.</p>
+<a href="../qou-qvpl/"><code>qou-qvpl</code></a> too, from the other side.</p>
 <p><strong>What the 2026-08-16 append already settled, so nobody re-derives it.</strong> The
 four-step route in the original body is <strong>not</strong> the route: step 1 ("θ_V = q^{c_V}
 acts on each strand by the Casimir") cannot deliver step 3, because θ acts by a
@@ -1341,11 +1341,11 @@ two of them Lean-instantiated at <code>Fin 3</code>. Those are the first constra
 this arc that are <strong>derived rather than enumerated</strong>: they say which multisets
 are <em>possible given a braid</em>, before any search.</p>
 <p><strong>The blocker is unchanged and is upstream.</strong> The corpus carries <strong>no
-per-chiral-fermion framed braid words</strong> (bean <code>htw2</code>), so the derived table
+per-chiral-fermion framed braid words</strong> (bean <a href="../htw2/"><code>htw2</code></a>), so the derived table
 cannot be evaluated. That is why the constraints are worth having now: they are
 the test those words will face.</p>
 <hr>
-<h2>Carrier files re-verified on <code>main</code> <code>3c0351a40da</code> (2026-10-10)</h2>
+<h2>Carrier files re-verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/3c0351a40da"><code>3c0351a40da</code></a> (2026-10-10)</h2>
 <p>This bean already cites <code>ComponentFraming</code> / <code>SignCoherentTwist</code> nine times. The
 checkable part, measured today rather than carried:</p>
 <pre><code>ComponentFraming.lean    304 lines  rc=0  0 diagnostics  0 sorry/axiom/native_decide
@@ -1357,13 +1357,13 @@ of this check produced four meaningless <code>exit=0</code>s). All seven declara
 predecessor bean names resolve: <code>lepton_framing_determined</code>,
 <code>nu_framing_is_zero</code>, <code>nu_distinct_multiset_excluded</code>, <code>e_framing_is_neg_one</code>,
 <code>d_multiset_forced</code>, <code>coherent_iff_all_same_sign</code>, <code>cancel_preserves_total</code>.</p>
-<p><strong>Note on the predecessor.</strong> <code>htw2</code> is <code>scrapped</code> as this bean's duplicate, and
+<p><strong>Note on the predecessor.</strong> <a href="../htw2/"><code>htw2</code></a> is <code>scrapped</code> as this bean's duplicate, and
 its 294-line body is where the lepton closure and the <code>θ_V = q^{1/2}·id_V</code>
 ribbon-normal-form upgrade are actually written up. It is not superseded content
 — only a closed work item. The full open/closed split is appended to
-<code>qou-h0zz</code>; the correction to a stale "root blocker" recommendation of mine is
-on <code>qou-8lxd</code>.</p>
-<h2>Progress Update — 2026-11-16 (<code>litlfred/qou#8149</code>, <code>e824457ca8e0ff4e0b85644c5478eebd2c3c8d56</code>)</h2>
+<a href="../qou-h0zz/"><code>qou-h0zz</code></a>; the correction to a stale "root blocker" recommendation of mine is
+on <a href="../qou-8lxd/"><code>qou-8lxd</code></a>.</p>
+<h2>Progress Update — 2026-11-16 (<a href="https://github.com/litlfred/qou/issues/8149"><code>litlfred/qou#8149</code></a>, <a href="https://github.com/litlfred/qou/commit/e824457ca8e0ff4e0b85644c5478eebd2c3c8d56"><code>e824457ca8e0ff4e0b85644c5478eebd2c3c8d56</code></a>)</h2>
 <ul>
 <li><strong>Lean 4 formalization (<code>folio/quantum-observable-universe/lean/QOU/StandardModel/RibbonTwistZ6Hypercharge.lean</code>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>)</strong>:
 <ul>
@@ -1373,7 +1373,7 @@ on <code>qou-8lxd</code>.</p>
 </li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8149, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8149">#8149</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Post-2026-11-21 Hopf-link electron framing &#x26; SignCoherentTwist window proved sorry-free in HopfFramingAndHirzebruchDefect.lean (83a784c4bdd).</p>
 
 

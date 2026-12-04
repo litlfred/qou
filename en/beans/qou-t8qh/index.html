@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T07:41:30Z">2026-08-19 07:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-19T12:31:23Z">2026-08-19 12:31 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Target: discharge the LAST sorry in the SchurWeyl tree — QJucysMurphy.barSymJMSum_block_eigenvalue (QJucysMurphy.lean:1105), which asserts rho_lambda(Theta) = cellContentCoshSum lambda q .1 for Theta = barSymJMSum.</p>
 <h2>Prerequisite 1 is now CLEARED</h2>
-<p>The GAP note names two blockers. The first, hoefsmit_seminormal_rep, is PROVED and on main (PR #5279, HoefsmitRepGeneral.lean). Only the second remains.</p>
+<p>The GAP note names two blockers. The first, hoefsmit_seminormal_rep, is PROVED and on main (<a href="https://github.com/litlfred/qou/pull/5279">PR #5279</a>, HoefsmitRepGeneral.lean). Only the second remains.</p>
 <h2>The remaining content: q-JM eigenvalue (Ram 1997, Thm 4.1)</h2>
 <p>Needed: rho(qJM k) is DIAGONAL with entry at tableau T equal to q^(2*cellContent(cellOf T (k+1))).
 Given that, the target follows immediately: rho(Theta)(T) = sum_k (q^(2c_k) + q^(-2c_k)), and as k ranges over 0..n the cells of T range over ALL cells of lambda, so the sum is cellContentCoshSum lambda q — independent of T, i.e. a scalar matrix.</p>
@@ -1251,7 +1251,7 @@ So the conjugate IS diagonal. This is the identity to formalise first — it is 
 <p>Define the diagonal target, induct on k with the two branches above, then read off the target. ~200 lines, many verify cycles; the mathematics is settled by the derivation above, so this is formalisation rather than research.</p>
 <h2>Hypothesis note (from the existing GAP docstring, verified)</h2>
 <p>The stated theorem carries (0 &#x3C; q) (q != 1), which is SOUND but NARROWER than the construction needs: seminormalRep/hoefsmit_seminormal_rep take (q != 0) (q^2 != 1), admitting negative q. Once discharged, relax to the latter.</p>
-<h2>PROGRESS 2026-08-19 (PR #5290) — the entire inductive step is formalised sorry-free</h2>
+<h2>PROGRESS 2026-08-19 (<a href="https://github.com/litlfred/qou/pull/5290">PR #5290</a>) — the entire inductive step is formalised sorry-free</h2>
 <p>Landed in QJucysMurphyEigen.lean, all axiom-clean:</p>
 <ul>
 <li>seminormalParam_weighted_cancel — a(d)q^{2c} + a(-d)q^{2(c+d)} = 0 (the crux; via 1/(1-x⁻¹) = -x/(1-x)).</li>
@@ -1272,7 +1272,7 @@ That is why the induction closes, and it means the remaining work needs NO furth
 <li>Then barSymJMSum: sum_k (q^{2c_k} + q^{-2c_k}) over k = 0..n runs over ALL cells of lambda, giving cellContentCoshSum — independent of T, i.e. a scalar matrix. Discharges barSymJMSum_block_eigenvalue.
 The theorem must live DOWNSTREAM (QJucysMurphy does not import SeminormalRep), same pattern as HoefsmitRepGeneral: prove it in QJucysMurphyEigen and retire the stub.</li>
 </ol>
-<h2>CLOSED 2026-08-19 — PR #5290</h2>
+<h2>CLOSED 2026-08-19 — <a href="https://github.com/litlfred/qou/pull/5290">PR #5290</a></h2>
 <p><code>barSymJMSum_block_eigenvalue_of_pos</code> proved sorry-free + axiom-clean in
 <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code>. <code>QJucysMurphy.lean</code> sorries 1 -> 0.</p>
 <p>Chain, all sorry-free:</p>
@@ -1295,7 +1295,7 @@ partition's cellContentCoshSum is the empty sum 0; d_lambda >= 1 always
 (instNonemptyStandardYoungTableau) so the target algebra is nontrivial.
 Lean-checked as <code>barSymJMSum_block_eigenvalue_zero_false</code> — the refutation
 sits next to the theorem, not hidden behind the new <code>0 &#x3C; N</code>.
-This is a DIFFERENT defect from the one qou-gjg6 recorded (<code>q != 0</code> vs the
+This is a DIFFERENT defect from the one <a href="../qou-gjg6/">qou-gjg6</a> recorded (<code>q != 0</code> vs the
 rep's genericity); that one was already fixed.</li>
 <li><strong>The q hypothesis was too strong, not too weak.</strong> <code>0 &#x3C; q ∧ q != 1</code> excluded
 negative q for no reason; the proved version takes <code>q != 0 ∧ q^2 != 1</code>,

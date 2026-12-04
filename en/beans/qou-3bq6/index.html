@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:43:39Z">2026-08-30 14:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T09:00:00Z">2026-11-15 09:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/d_from_scratch.py</code> <strong>could not run at all</strong> on a clean tree — it
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/d_from_scratch.py"><code>computations/d_from_scratch.py</code></a> <strong>could not run at all</strong> on a clean tree — it
 looked for <code>habiro-coefficients-atomic.witness.json</code> beside itself in
-<code>computations/</code>, and the file lives in <code>computations/habiro/</code> (written there by
-<code>habiro/habiro_coefficients_atomic.py</code>). Fixed: try the real location first,
+<code>computations/</code>, and the file lives in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a> (written there by
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>habiro/habiro_coefficients_atomic.py</code></a>). Fixed: try the real location first,
 keep the old as fallback, and raise a message naming the producer instead of a
 bare <code>FileNotFoundError</code>.</p>
 <p><strong>Making it runnable exposed a latent defect.</strong> With the path fixed it reaches
@@ -1239,12 +1239,12 @@ this container is python 3.11.15 against the witness's 3.12.3.</p>
 <code>_precision.fmt</code>. Then re-run and diff — noting the committed witness predates
 the path breakage, so its numbers come from a run nobody in this clone could
 reproduce until now.</p>
-<p>Found while cost-checking the 11 <code>qou-tekx</code> "reads a declared pin, merely
+<p>Found while cost-checking the 11 <a href="../qou-tekx/"><code>qou-tekx</code></a> "reads a declared pin, merely
 stale" producers.</p>
 <h2>2026-11-15 — closed</h2>
-<p>The three named fields were moved to <code>_precision.fmt</code> in #7826 (merged <code>99781d7aa8</code>). The remaining
+<p>The three named fields were moved to <code>_precision.fmt</code> in <a href="https://github.com/litlfred/qou/issues/7826">#7826</a> (merged <a href="https://github.com/litlfred/qou/commit/99781d7aa8"><code>99781d7aa8</code></a>). The remaining
 float64 inputs, <code>tr_M_f64</code> (free traces from <code>light_isotope_sweep.tr_M_at_q0</code>), are removed
-entirely by the one-functional fix (tracker #7735, owner "1 2 fix"): every trace in Term 1 is now
+entirely by the one-functional fix (tracker <a href="https://github.com/litlfred/qou/issues/7735">#7735</a>, owner "1 2 fix"): every trace in Term 1 is now
 read at 50 dps from <code>atomic-tr-m-mpfr-50dps-proton</code> / <code>binding-canonical</code>. The producer no longer
 emits any float64-derived value.</p>
 

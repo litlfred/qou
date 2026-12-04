@@ -1217,12 +1217,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Evidence</h2>
 <p><code>scripts/precision-gates.sh --changed</code> on a branch touching only
-<code>docs/audits/scripts/</code> reports:</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> reports:</p>
 <pre><code>precision-gates: no witness or computations/ script touched — skipped.
 </code></pre>
 <p>That is correct behaviour for the script as written, and it is the problem: the
 raw-float64 ratchet's scan root is <code>computations/</code>, so every witness under
-<code>docs/audits/scripts/</code> is outside the NO-FLOAT64 discipline. Audit probes emit
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> is outside the NO-FLOAT64 discipline. Audit probes emit
 witnesses there routinely — this session alone added three.</p>
 <p>Scanning that directory by hand (JSON walk for Python <code>float</code> instances) found
 <strong>5 witnesses carrying raw float64</strong>, none of them from this arc:</p>
@@ -1262,18 +1262,18 @@ a q₀-bearing prediction landing there ungated, and the directory is where
 audit probes naturally write.</p>
 <h2>Two separable pieces</h2>
 <ol>
-<li><strong>Widen the ratchet's scan root</strong> to include <code>docs/audits/scripts/</code>. Cheap.
+<li><strong>Widen the ratchet's scan root</strong> to include <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a>. Cheap.
 Expect it to go red immediately on the five above — which is the point, but
 means it needs a baseline decision, not a one-line patch.</li>
 <li><strong>Drain the five.</strong> Belongs to whichever arc owns those probes, per the
 prepare-merge rule that inherited red is not the current branch's regression.</li>
 </ol>
-<p>Found while running <code>/prepare-merge</code> step 4b on PR #5060. Not fixed there: the
+<p>Found while running <code>/prepare-merge</code> step 4b on <a href="https://github.com/litlfred/qou/pull/5060">PR #5060</a>. Not fixed there: the
 branch introduced no red, and widening a ratchet mid-merge would have made the
 gate's first run red on someone else's witnesses.</p>
 <h2>Still open, and it grew — re-measured 2026-08-19</h2>
 <p>Piece 1 (widen the scan) shipped: <code>witness_raw_float64_audit.py</code> takes
-<code>--scan-root</code>, and <code>scripts/precision-gates.sh</code> runs the audits tree as an
+<code>--scan-root</code>, and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> runs the audits tree as an
 ADVISORY gate. <code>--rebaseline</code> is refused alongside <code>--scan-root</code>, so the
 tempting shortcut is closed.</p>
 <p>Piece 2 (drain the five) is <strong>not</strong> done, and is now <strong>six</strong>:</p>
@@ -1321,11 +1321,11 @@ drain sweep keyed on the <code>qbeta-*</code> prefix would miss it.</p>
 <h2>Piece 1 CLOSED — the gate is BLOCKING and green (2026-08-19)</h2>
 <p>The blocker was never that the six were undrained. It was that the ratchet had
 <strong>no memory for this tree</strong>: <code>raw-float64-baseline.json</code>'s 1572 entries are all
-<code>computations/</code> paths, so every witness under <code>docs/audits/scripts/</code> read as
+<code>computations/</code> paths, so every witness under <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> read as
 NEW on every run, forever. A ratchet with no memory is red on arrival, and a
 gate red on arrival gets skipped — the rule <code>precision-gates.sh</code> states at the
 top.</p>
-<p>That is the <strong><code>_output_name</code> defect (qou-pgdw) one step removed</strong>. When that
+<p>That is the <strong><code>_output_name</code> defect (<a href="../qou-pgdw/">qou-pgdw</a>) one step removed</strong>. When that
 bug was fixed the OUTPUT name was scoped to the scan root; the BASELINE was
 left global. <code>_baseline_path()</code> now derives it the same way, so this tree gets
 <code>raw-float64-baseline--docs-audits-scripts.json</code> (6 files / 26 fields) and the
@@ -1375,7 +1375,7 @@ tree was advisory. Advisory REPORTS a gap; it does not HOLD one. The next
 <p>The six baselined witnesses (26 fields) belong to the arcs owning those probes:</p>
 <ul>
 <li>8 <code>max_loss_digits</code> (3 qbeta-ohtsuki probes) — precision <em>diagnostics</em>, the
-same class as the <code>compute_wall_sec</code> telemetry drained in qou-5qwb, so
+same class as the <code>compute_wall_sec</code> telemetry drained in <a href="../qou-5qwb/">qou-5qwb</a>, so
 cheap: serialize at the producer.</li>
 <li>6 <code>sum_classical = 1.0</code> (<code>wlambda_normalisation_census</code>) — an exact value
 stored as a float; cheapest of all.</li>
@@ -1384,7 +1384,7 @@ treatment, not serialization, and that is a judgement for their owners.</li>
 </ul>
 <p>The gate now holds the line at six. It does not drain it.</p>
 <h2>QUEUED — kappa3 / kappa5 witnesses, and exactly how to finish</h2>
-<p>Four of the six drained and pushed (<code>669adce8a1b</code>); the audits tree is at <strong>2</strong>
+<p>Four of the six drained and pushed (<a href="https://github.com/litlfred/qou/commit/669adce8a1b"><code>669adce8a1b</code></a>); the audits tree is at <strong>2</strong>
 raw float64, one field in each of:</p>
 <ul>
 <li><code>qbeta-ohtsuki-deformed-kappa3-tall-ladder.witness.json</code></li>
@@ -1405,7 +1405,7 @@ rung doubling, so kappa3 projects to roughly <strong>2 h</strong> end to end. <c
 <p><code>pgrep -f qbeta_ohtsuki...</code> MATCHES ITS OWN COMMAND LINE when the pattern
 appears in the monitoring command. It reported "still running" for a job that
 had already written its witness and exited, this session — the same trap
-<code>qou-9br4</code> records for rho-k, hit independently here. Use</p>
+<a href="../qou-9br4/"><code>qou-9br4</code></a> records for rho-k, hit independently here. Use</p>
 <pre><code>pgrep -af "python3 .*kappa3_tall" | grep -v "bash -c"
 </code></pre>
 <p>and cross-check the log's mtime.</p>
@@ -1436,17 +1436,17 @@ tree reaches 0 would let a future regression back in silently, which is the
 whole failure this bean was opened about.</p>
 </li>
 </ol>
-<h2>The gated tree was the SMALLER half — widen it to all of <code>docs/audits</code></h2>
-<p>Measured after the flip: I scoped the gate to <code>docs/audits/scripts</code> (26 fields),
+<h2>The gated tree was the SMALLER half — widen it to all of <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a></h2>
+<p>Measured after the flip: I scoped the gate to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts</code></a> (26 fields),
 because that is where the bean's original evidence came from. The rest of
-<code>docs/audits/</code> was never in scope and is far bigger:</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> was never in scope and is far bigger:</p>
 <pre><code>docs/audits (whole tree, excl. _deprecated and self-outputs):
   34 dirty witnesses, 1,277 raw float64 fields
 </code></pre>
 <p>That is ~50x the subtree I gated. Most are dated 2026-05-02 — historical
 one-off audit artifacts, e.g. <code>2026-05-02-per-braid-hybrid-jet</code> (249 fields),
 <code>-gs-filtration-E2-probe</code> (157), <code>-per-braid-wigner</code> (91).</p>
-<p><strong>Plan: one gate for <code>docs/audits</code>, superseding the <code>scripts</code> one.</strong> The
+<p><strong>Plan: one gate for <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a>, superseding the <code>scripts</code> one.</strong> The
 <code>_baseline_path()</code> mechanism already generalises to any scan root, so this is a
 baseline file and a one-word change to the gate's <code>--scan-root</code>, not new
 machinery. Two baselines for nested trees would double-count the subtree and
@@ -1464,20 +1464,20 @@ diff, all rung values byte-identical to the 2026-07-12 run. Subtree audit now
 <ol>
 <li>kappa5 witness — same three-step verify, then commit.</li>
 <li>Tighten <code>raw-float64-baseline--docs-audits-scripts.json</code> to 0/0.</li>
-<li>Widen the gate to <code>docs/audits</code> (34 dirty / 1277 fields measured),
+<li>Widen the gate to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a> (34 dirty / 1277 fields measured),
 superseding the subtree baseline rather than sitting beside it.</li>
 </ol>
 <p><strong>All three pieces landed (8cd9a04d785).</strong></p>
 <ol>
 <li>kappa5 witness — phase-law verdict byte-identical, drain is representation-only.</li>
-<li><code>docs/audits/scripts</code> baseline tightened 6/26 -> <strong>0/0</strong>.</li>
-<li>Gate widened to <code>docs/audits</code> (32 files / 1275 fields baselined), superseding
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts</code></a> baseline tightened 6/26 -> <strong>0/0</strong>.</li>
+<li>Gate widened to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a> (32 files / 1275 fields baselined), superseding
 the subtree root. Shown to fire on a witness planted OUTSIDE the old subtree.</li>
 </ol>
-<p>Plus: <code>drain_owner</code> made root-aware (was stamping every root with #4677), and
+<p>Plus: <code>drain_owner</code> made root-aware (was stamping every root with <a href="https://github.com/litlfred/qou/issues/4677">#4677</a>), and
 the stale <code>--scan-root</code> help that forbade the widening the code supports.</p>
 <p>Backlog now held rather than drained: 32 files belong to the arcs owning those
-probes. PR #5382.</p>
+probes. <a href="https://github.com/litlfred/qou/pull/5382">PR #5382</a>.</p>
 
 
 </section>

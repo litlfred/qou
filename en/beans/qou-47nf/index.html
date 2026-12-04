@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:09:45Z">2026-09-05 07:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:38Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>OPENED 2026-09-05. Route E's ONE surviving branch, now a named held construction
-rather than a direction. Parent epic qou-2q85; follows qou-g1m8 and PR #6743.</p>
+rather than a direction. Parent epic <a href="../qou-2q85/">qou-2q85</a>; follows <a href="../qou-g1m8/">qou-g1m8</a> and <a href="https://github.com/litlfred/qou/pull/6743">PR #6743</a>.</p>
 <h2>WHY THIS IS THE ONLY THING LEFT</h2>
-<p>PR #6743 closed route E's geometric side completely:
+<p><a href="https://github.com/litlfred/qou/pull/6743">PR #6743</a> closed route E's geometric side completely:
 SymSquareHolonomyIsRealType   every Sym^2-induced rep is self-dual, hence
 real/quaternionic, hence excluded — a property
 of the map SL(2)->SL(3), so it prunes every knot
@@ -1245,7 +1245,7 @@ its character is real, so a SINGLE group element with non-real trace settles
 complex type — and unlike the geometric component, nothing forces it real.</p>
 <p>If some component is complex type: route E delivers what the Sym^2 gate demands
 and the eightfold's N=3 problem has a candidate for the first time.
-If every component is real/quaternionic: route E closes, and epic qou-2q85 has
+If every component is real/quaternionic: route E closes, and epic <a href="../qou-2q85/">qou-2q85</a> has
 no surviving route at all.</p>
 <h2>HELD SOURCES — and my count was an UNDERCOUNT</h2>
 <p>arxiv-1207.6711v1  Garoufalidis-GOERNER-Zickert, "Gluing equations for
@@ -1256,8 +1256,8 @@ on-point source I MISSED in my own searches. Found via bean
 ptlm.</p>
 <p>TWO CORRECTIONS TO MY OWN WORK, both from bean ptlm (completed 2026-08-10):</p>
 <ol>
-<li>I wrote Garoufalidis-THURSTON-Zickert throughout the route-E audits, PR
-#6743 and its comments. WRONG. 1207.6711 is Garoufalidis-GOERNER-Zickert.
+<li>I wrote Garoufalidis-THURSTON-Zickert throughout the route-E audits, <a href="https://github.com/litlfred/qou/pull/6743">PR
+#6743</a> and its comments. WRONG. 1207.6711 is Garoufalidis-GOERNER-Zickert.
 Garoufalidis-Thurston-Zickert is a DIFFERENT paper ("The complex volume of
 SL(n,C)-representations of 3-manifolds"). Corrected in both audits and in
 SymSquareHolonomyIsRealType.lean.</li>
@@ -1494,10 +1494,10 @@ unused switch.</p>
 computations/probes/qbeta_route76_strategy_matrix_probe.py      (600 lines)
 computations/probes/qbeta_route76_modstd_reach_probe.py         (431 lines)</p>
 <ul>
-<li>two witnesses, + beans qou-mfas and ptlm</li>
+<li>two witnesses, + beans <a href="../qou-mfas/">qou-mfas</a> and ptlm</li>
 </ul>
 <p>A Ptolemy -> Singular lane, offline, no Magma, with a 6-strategy x 2-ideal-form
-matrix of wall-clock timings. Its measured headline (qou-mfas):</p>
+matrix of wall-clock timings. Its measured headline (<a href="../qou-mfas/">qou-mfas</a>):</p>
 <p>10_100, class 1, nz form, finduni           TIMEOUT  1,800,111 ms
 10_100, class 1, nz form, modStd_finduni    ok          42,040 ms</p>
 <p>I ran four expensive attempts without running the corpus-grep checklist first,
@@ -1877,7 +1877,7 @@ because I only ever tested that the guard ACCEPTS good points.
 <pre><code>core = ast.literal_eval(open('L6a4_c1_q_sl5_P.res').read().strip().rstrip(':'))[1]
 </code></pre>
 <p>at <strong>module scope</strong>, so it runs at import, before any test body. Measured on
-<code>main</code> <code>ab86909398b</code>:</p>
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/ab86909398b"><code>ab86909398b</code></a>:</p>
 <ul>
 <li><strong><code>L6a4_c1_q_sl5_P.res</code> does not exist anywhere in the repository</strong>, and a
 corpus-wide grep finds the string in exactly <strong>one</strong> place — that <code>open()</code>
@@ -1902,10 +1902,10 @@ about. What is needed is the author's answer to <em>which <code>.res</code> is t
 RUR from the UNSATURATED reduction</em>, after which the fix is one line plus the
 <code>HERE /</code> idiom its two siblings already use.</p>
 <p>Found while running the first <code>pytest</code> on <code>computations/</code> on record; full
-measurement in <code>docs/audits/2026-10-12-first-pytest-run.md</code>.</p>
-<h3>Progress (Round 73 — PR litlfred/qou#8318)</h3>
+measurement in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-first-pytest-run.md"><code>docs/audits/2026-10-12-first-pytest-run.md</code></a>.</p>
+<h3>Progress (Round 73 — PR <a href="https://github.com/litlfred/qou/issues/8318">litlfred/qou#8318</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8318</code> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code>, Head <code>e58aca150b7054a3222889e8bb9937602e515ca4</code>, <code>scriptHash: 19f0b8589c79</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8318"><code>litlfred/qou#8318</code></a> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d5360fac6f1464f5fd03c06ef76e726e30c785fd"><code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code></a>, Head <a href="https://github.com/litlfred/qou/commit/e58aca150b7054a3222889e8bb9937602e515ca4"><code>e58aca150b7054a3222889e8bb9937602e515ca4</code></a>, <code>scriptHash: 19f0b8589c79</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
 <p>No change in this pass; last substantive note 2026-10-12 (the §(xliii) regression guard has never run).</p>

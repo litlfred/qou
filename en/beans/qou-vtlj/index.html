@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:49:11Z">2026-08-29 02:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1277,7 +1277,7 @@ k=3  (15 crossings)  1.466228
 sentence is wrong, <code>hecke_core</code> is right on the count, and
 <code>q-beta-gamma-gamma-canonical-derivation.md:33</code>'s "11 typed crossings each"
 is correct.</p>
-<p><strong>This CORRECTS <code>qou-im4m</code></strong>, which established the prose/code mismatch and
+<p><strong>This CORRECTS <a href="../qou-im4m/"><code>qou-im4m</code></a></strong>, which established the prose/code mismatch and
 framed it as the corpus deriving 13 against a code implementing 11. The
 block's own number settles which side is wrong — and it is the prose.</p>
 <h2>Anti-fit discipline</h2>
@@ -1293,7 +1293,7 @@ four quoted decimals.</p>
 <p>No net is declared right. <code>hecke_core</code> untouched, no content block edited, no
 <code>c_k</code> proposed. The finding is that <strong>the Delta question cannot be closed by
 choosing between two candidates</strong>, which is how it has been framed
-(<code>qou-bg3w</code>). Whoever adjudicates now has four numbers to choose among and a
+(<a href="../qou-bg3w/"><code>qou-bg3w</code></a>). Whoever adjudicates now has four numbers to choose among and a
 constructive recipe that reproduces one of them exactly.</p>
 <h2>2026-08-29 (cont.) — WHY hecke_core is 0.34 off: its word has no Hopf link</h2>
 <p>Chasing the largest gap collapsed it. <code>hecke_core</code>'s crossing multisets:</p>
@@ -1320,7 +1320,7 @@ behind it</strong>: the blocks' own recipe contains the Hopf link and reproduces
 stated neutron net exactly at 11 crossings, while <code>hecke_core</code>'s word does not
 contain it and misses by 0.32.</p>
 <p>Still <strong>scope-(a)</strong> — this is stated as a finding, not an adjudication.
-Nothing is wired, <code>hecke_core</code> is untouched. But <code>qou-bg3w</code> is now a much
+Nothing is wired, <code>hecke_core</code> is untouched. But <a href="../qou-bg3w/"><code>qou-bg3w</code></a> is now a much
 smaller question than it was: not "which of four" but "is the missing Hopf
 link in <code>hecke_core</code> a defect, or is the block's Hopf-link requirement wrong?"</p>
 <h2>2026-08-29 (cont. 2) — the missing Hopf link is NOT a one-crossing slip [REFUTED]</h2>
@@ -1622,7 +1622,7 @@ recording because I walked into it.</p>
 still shallow with <strong>6 grafts</strong>.</p>
 <p><strong>The trap.</strong> With the deeper clone, <code>git log -S"1.0109"</code> and
 <code>git log -S"0.0445860283"</code> both bottom out at the <em>same</em> three commits —
-<code>c43d8b253d</code>, <code>a41b592e50</code>, <code>a3e3f5e4fa</code>, all 2026-06-12 — which looks exactly
+<a href="https://github.com/litlfred/qou/commit/c43d8b253d"><code>c43d8b253d</code></a>, <a href="https://github.com/litlfred/qou/commit/a41b592e50"><code>a41b592e50</code></a>, <a href="https://github.com/litlfred/qou/commit/a3e3f5e4fa"><code>a3e3f5e4fa</code></a>, all 2026-06-12 — which looks exactly
 like a co-introduction. It is not: <strong><code>.git/shallow</code> lists those very commits as
 grafts</strong>, and <code>git rev-list --max-parents=0</code> returns precisely the six graft
 points as if they were roots. The "earliest" result <em>is</em> the fetch horizon.</p>
@@ -1634,7 +1634,7 @@ agreeing on one suspiciously round date.</p>
 <code>categorical-neutron-table-data.ts</code> carries <strong>no</strong> <code>computation.script</code> and no
 <code>computation.witness</code>; it is tagged <strong><code>extracted-table</code></strong>. So no producer is
 declared, whatever the history says. The nearest analogue found — commit
-<code>a41b592e50</code>, <em>"conj-table digit fix"</em> — is a <strong>different</strong> table
+<a href="https://github.com/litlfred/qou/commit/a41b592e50"><code>a41b592e50</code></a>, <em>"conj-table digit fix"</em> — is a <strong>different</strong> table
 (<code>conj-canonical-knot-id-sdp</code>, knot volumes) whose stale digits were replaced
 by census values, <strong>owner-confirmed</strong>, i.e. hand-edited rather than
 regenerated. Suggestive of the same pattern here; <strong>not evidence for it</strong>.</p>
@@ -1672,7 +1672,7 @@ silent on which configuration", but "<strong>Frobenius positivity has no
 machine-checkable definition</strong>". It must be the Gram/LP condition
 <code>G(q) x >= 0</code> over operator SELECTIONS rather than sign-positivity of one
 element's NF coefficients — no block pins it.</p>
-<p>Probe: <code>computations/qbeta/qbeta_nucleon_selection_rule_probe.py</code>, 4/4.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_nucleon_selection_rule_probe.py"><code>computations/qbeta/qbeta_nucleon_selection_rule_probe.py</code></a>, 4/4.</p>
 <h3>Lead 2 — a producer for the neutron NF table: BLOCKED BY LEAD 1</h3>
 <p>Confirmed again that no producer exists (all six basis rows tested; the one
 apparent <code>1.0109</code> match is at the wrong basis element). Writing one requires
@@ -1698,7 +1698,7 @@ container's INSTALLED mpmath is <strong>1.4.1</strong>, not 1.3.0. My first atte
 compared the installed interpreter against a 1.4.1 wheel — 1.4.1 against
 itself — and returned "0 differences", which is indistinguishable from a real
 agreement.</p>
-<p>Probe: <code>computations/audits/mpmath_version_staleness_probe.py</code>, 3/3.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpmath_version_staleness_probe.py"><code>computations/audits/mpmath_version_staleness_probe.py</code></a>, 3/3.</p>
 <h2>RETRACTION: "Frobenius positivity has no machine-checkable definition"</h2>
 <p><strong>That claim was wrong, and I put it to the owner as needing a ruling.</strong>
 <code>stable-atom.md</code> (<code>def:stable-atom</code>) defines it, and precisely:</p>
@@ -1784,12 +1784,12 @@ single</em> Hopf link <code>L_-</code> restores stability; para 3 said <em>two</
 <strong>eleven</strong>-crossing value (k-ladder: 9 → 0.788010, <strong>11 → 0.7975664</strong>,
 13 → 1.235859, the last appearing nowhere in the corpus). The 4-versus-2
 proton asymmetry claim does not survive and was dropped; the <code>tr_M</code> depth
-comparison it rested on is kept. Settles <code>qou-im4m</code> — it is the prose.</p>
+comparison it rested on is kept. Settles <a href="../qou-im4m/"><code>qou-im4m</code></a> — it is the prose.</p>
 </li>
 <li>
 <p><strong><code>N_ℓ = 84</code> marked unsourced</strong> (<code>ilp-solution-count-unwrap.ts</code> author
 note) and the <strong>dead citation repaired</strong> in
-<code>docs/audits/2026-05-27-mass-formula-uniqueness-argument.md</code> §C5. The cited
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-27-mass-formula-uniqueness-argument.md"><code>docs/audits/2026-05-27-mass-formula-uniqueness-argument.md</code></a> §C5. The cited
 <code>mass-endomorphism.witness.json</code> exists but carries zero fields equal to 84
 and zero ILP-related keys; its subject is a Φ_q tower endomorphism
 recording a 407 % error. Not a claim that 84 is wrong — a claim that
@@ -1829,7 +1829,7 @@ found by the corpus-grep I should have run before writing it:</p>
 <ol>
 <li>
 <p><strong>The corroboration cites STRUCK text.</strong> "This chapter's own claim" is the
-sentence one paragraph up, struck through since 2026-08-24 by <code>qou-jqjx</code>:
+sentence one paragraph up, struck through since 2026-08-24 by <a href="../qou-jqjx/"><code>qou-jqjx</code></a>:
 the bare element's instability is an artefact of the retired weight
 <code>tr_M(e-) = z^3</code>, retired 2026-05-19. That bean is <code>completed</code> and predates
 my note by five days. Reproducing a withdrawn number is evidence AGAINST a
@@ -1838,7 +1838,7 @@ reading.</p>
 <li>
 <p><strong>The numbers never reproduced it anyway.</strong> The withdrawn claim is
 <code>tr_M(T_w) &#x3C; 0</code> (retired-weight -0.0059 / -0.1322). My probe's gamma=1
-channel gives <strong>+0.5444</strong> = <code>qou-jqjx</code>'s corrected live <strong>+0.544370</strong>, to
+channel gives <strong>+0.5444</strong> = <a href="../qou-jqjx/"><code>qou-jqjx</code></a>'s corrected live <strong>+0.544370</strong>, to
 the digit. So it agreed with the CORRECTION and I wrote it up as agreeing
 with the BUG.</p>
 </li>
@@ -1851,7 +1851,7 @@ measured and retracted elsewhere (rank 4 vs augmented rank 5). The single
 negative pairing (-0.02275) lives on the extra elements.</p>
 </li>
 </ol>
-<p>Re-run of <code>computations/probes/nucleon-lp-convention-probe.py</code> on 2026-09-03,
+<p>Re-run of <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon-lp-convention-probe.py"><code>computations/probes/nucleon-lp-convention-probe.py</code></a> on 2026-09-03,
 convention D: every step of both nucleons is positive.</p>
 <pre><code>proton   min(Gx) = +0.342489, +0.279195, +0.339149
 neutron  min(Gx) = +0.277726, +0.172959, +0.217525
@@ -1884,28 +1884,28 @@ min-|tr_M| optimum is a <strong>single sigma_0 at one crossing</strong> (0.21752
 the minimum-crossing objective <code>def:universal-ilp-algorithm</code> actually states it
 is <strong>zero</strong>. Proton likewise (<code>s0.s0</code> 10/41 at 0.615273 vs bare 0.544370).</p>
 <p>So the selection sentence, the 11-crossing total it feeds, and the m_n - m_p
-mechanism resting on it are all in tension. <code>qou-jqjx</code> deliberately proposed no
+mechanism resting on it are all in tension. <a href="../qou-jqjx/"><code>qou-jqjx</code></a> deliberately proposed no
 replacement ("the derivation needs re-deriving, not patching"); that judgement
 is not revisited. Flagged on the block, not resolved.</p>
 <p>Scope-(a) throughout. No observable moves.</p>
 <h3>Contamination check</h3>
 <p>The retracted claim appeared in: this bean, the caveat authorNote (now
-replaced), and PR #5958's body. It did NOT reach any <code>.md</code> prose, any witness,
+replaced), and <a href="https://github.com/litlfred/qou/pull/5958">PR #5958</a>'s body. It did NOT reach any <code>.md</code> prose, any witness,
 or any Lean file -- the note said explicitly it was "deliberately not written
 into this block", which is the one thing that limited the blast radius.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8264)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8264">PR #8264</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<code>248efc097170676991e07dd557f09bee0827f2bc</code>), PR: <code>litlfred/qou#8264</code></li>
+<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<a href="https://github.com/litlfred/qou/commit/248efc097170676991e07dd557f09bee0827f2bc"><code>248efc097170676991e07dd557f09bee0827f2bc</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8264"><code>litlfred/qou#8264</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityIsospinSplitBppConfoundSingletTensorInvarianceDeltaFourValuesAndOrderingDofShift.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/bar_parity_isospin_split_bpp_confound_singlet_tensor_invariance_delta_four_values_and_ordering_dof_shift_probe.py</code> -> <code>computations/probes/bar-parity-isospin-split-bpp-confound-singlet-tensor-invariance-delta-four-values-and-ordering-dof-shift.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: e7d87b167c3f</code>, <code>scriptCommitSha: 7d111fc9111a5ac911879c633afd63652e0f6384</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8264, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "content(qou-vtlj): RETRACT my own positivity caveat — it cited struck text, and the basis was over-complete"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8264">#8264</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "content(<a href="./">qou-vtlj</a>): RETRACT my own positivity caveat — it cited struck text, and the basis was over-complete"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

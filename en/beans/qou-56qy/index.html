@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:09:21Z">2026-09-05 07:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T18:02:37Z">2026-11-21 18:02 UTC</time></td></tr>
     </tbody></table>
@@ -1230,10 +1230,10 @@ prebuilt olean in it and a source change since</strong>. For any of those, <code
 is evidence about a six-day-old signature.</p>
 <h2>The evidence (one confirmed false green, found by accident)</h2>
 <p><code>SeminormalRep.wtrace</code> took <code>hq2 : q ^ 2 ≠ 1</code> in the snapshot. Commit
-<code>794c34897d7</code> (2026-09-03) retyped it to <code>GenericParameter.NotRootOfUnity q</code>
+<a href="https://github.com/litlfred/qou/commit/794c34897d7"><code>794c34897d7</code></a> (2026-09-03) retyped it to <code>GenericParameter.NotRootOfUnity q</code>
 and ported <strong>seven library consumers</strong>. <code>descartes-knot-eigenbasis.lean</code> is a
 content-block sibling, was not ported, kept passing <code>q ^ 2 ≠ 1</code>, recorded
-<code>exit 0</code> in #6684, and landed on <code>main</code> <strong>red</strong>:</p>
+<code>exit 0</code> in <a href="https://github.com/litlfred/qou/issues/6684">#6684</a>, and landed on <code>main</code> <strong>red</strong>:</p>
 <pre><code>descartes-knot-eigenbasis.lean:398:53: error: Application type mismatch
 descartes-knot-eigenbasis.lean:413:60: error: Application type mismatch
 </code></pre>
@@ -1294,12 +1294,12 @@ identical assumption by hand an hour earlier: I checked the per-paper <code>.lak
 found it empty, and concluded a restore that had in fact written 6172 oleans had
 delivered nothing.</p>
 <h2>A second stale-olean instance, caught before publication</h2>
-<p><code>QOU/QBeta/FiveTwoCuspShapeBarParity.lean</code> (PR #6694) recorded <code>lean</code>-direct
+<p><code>QOU/QBeta/FiveTwoCuspShapeBarParity.lean</code> (<a href="https://github.com/litlfred/qou/pull/6694">PR #6694</a>) recorded <code>lean</code>-direct
 exit 0 against the restored cache. Its one QOU dependency measured:</p>
 <pre><code>BarParityZeta4Swap.olean   mtime  2026-08-08
 BarParityZeta4Swap.lean    commit 2026-08-28    (20 days newer)
 </code></pre>
-<p>Same class as <code>descartesWtrace</code>, and caught only because <code>d3b96a29f0</code> landed on
+<p>Same class as <code>descartesWtrace</code>, and caught only because <a href="https://github.com/litlfred/qou/commit/d3b96a29f0"><code>d3b96a29f0</code></a> landed on
 main while the PR was open. Re-verified by rebuilding that dependency from
 current source into a shadow placed first on <code>LEAN_PATH</code> (exit 0) and
 recompiling against it (exit 0, sorry-free, 19 declarations). The mathematics
@@ -1309,7 +1309,7 @@ did not move; the evidence did.</p>
 inherits the staleness without appearing in any drift count keyed on changed
 sources.</p>
 <h2>SWEEP RESULT 2026-09-05 — 261 content-block files, ZERO red</h2>
-<p>Ran <code>scripts/lean-content-sweep.sh</code> over every content-block <code>.lean</code> sibling
+<p>Ran <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> over every content-block <code>.lean</code> sibling
 carrying <code>import QOU</code>, against a shadow tree with the whole dirty library cone
 rebuilt from source.</p>
 <pre><code>library cone rebuilt from source   129 / 129  clean
@@ -1351,7 +1351,7 @@ that the cache ages. That wording is what I followed for seven merged PRs.
 Changing it is an owner call, not mine.</li>
 </ol>
 <h2>LIBRARY SWEEP 2026-09-05 — 74 stale modules, ZERO red</h2>
-<p><code>scripts/lean-library-sweep.py</code> closes the gap the content sweep left. It
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> closes the gap the content sweep left. It
 computes the <strong>dirty closure</strong> over the whole library — a module that changed,
 has no olean at all, or transitively imports one that did — and rebuilds it from
 source in topological order, continuing past a failure so one break cannot mask
@@ -1390,7 +1390,7 @@ closure and needs its own run.</p>
 <p>The SessionStart background <code>lake build</code> reported <strong>21 errors</strong> and
 <code>status: failed</code>. Twenty of them were in
 <code>QOU/MassTheory/AtomWordShadow.lean</code> — a real-looking find that is <strong>not a live
-defect</strong>: the build started 08:13:10, the fix <code>400db05b738</code> landed 08:14, and
+defect</strong>: the build started 08:13:10, the fix <a href="https://github.com/litlfred/qou/commit/400db05b738"><code>400db05b738</code></a> landed 08:14, and
 compiling that file at HEAD gives exit 0. The build had read the pre-fix
 content.</p>
 <p>Two things to carry:</p>
@@ -1432,7 +1432,7 @@ tools is what exposed it</strong> — neither tool alone could have.</p>
 pass <code>-DautoImplicit=false -s 65536</code> (the latter mirroring the paper
 lakefile's <code>moreLeanArgs</code>; one generated module overflows the default
 elaboration stack and aborts as a bare <code>exit 134</code> with no source error).</li>
-<li><code>AGENTS.md</code> and <code>/prepare-merge</code> §4 corrected — the documented recipe was bare
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> and <code>/prepare-merge</code> §4 corrected — the documented recipe was bare
 <code>lean</code>.</li>
 <li><code>AtomWordShadow.lean</code> fixed: <code>fresh_freeIdx</code>, <code>fresh_atomIdx</code> and
 <code>orbitCount_freeShadow</code> never bound <code>A</code>. The sibling declaration
@@ -1583,7 +1583,7 @@ braiding-induced-ordering             exit 0            exit 1
 q-heat-equation                       exit 0            exit 1
 </code></pre>
 <h3>The two that show what the class actually costs</h3>
-<p><code>glossary/glossary-descent.lean</code> and <code>fluid-dynamics/ns-regular-qou.lean</code> have
+<p><code>glossary/glossary-descent.lean</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean"><code>fluid-dynamics/ns-regular-qou.lean</code></a> have
 <strong>no imports at all</strong>, so <code>ℕ</code>, <code>ℝ</code> and <code>ℤ</code> were auto-bound as arbitrary types.</p>
 <p><code>ns-regular-qou</code> is self-refuting, and worth quoting because the author was
 explicitly guarding against exactly this: <em>"We therefore carry the Euler
@@ -1605,7 +1605,7 @@ is in <code>QOU.ArchimedeanUniverse</code>, so the bare name still does not reso
 import alone left it red, which the sweep caught.</p>
 <p>All 8 verified exit 0.</p>
 <h2>RESEED DONE 2026-09-06 — and the predecessor was never measured</h2>
-<p><code>lake-cache/qou-v4-24-0</code> @ <code>1c496980587</code>. Seeded from a full
+<p><code>lake-cache/qou-v4-24-0</code> @ <a href="https://github.com/litlfred/qou/commit/1c496980587"><code>1c496980587</code></a>. Seeded from a full
 <code>lake build QOU UGB Fred2005</code> at the workspace root — <strong>6484 jobs, 0 errors</strong>,
 which is also the strongest gate <code>main</code> has had this session (stronger than
 either sweep).</p>
@@ -1626,7 +1626,7 @@ QOU 33 remaining and all of those are commits that landed after the build began
 <h3>The documented seed path does not work — this is what does</h3>
 <p><code>lean-olean-cache-seed.sh</code> takes mathlib only from <code>$BUILT_FILE</code>
 (<code>/tmp/parbuild_built.txt</code>) and <strong>nothing in this repo writes it</strong>. Its own
-comment records the producer/consumer mismatch (PR #4705). That, not a missing
+comment records the producer/consumer mismatch (<a href="https://github.com/litlfred/qou/pull/4705">PR #4705</a>). That, not a missing
 build, is the <code>n_ml=0</code> refusal. Reconstructing the file from the build log
 (3471 modules, all 3471 oleans verified present) is what unblocked it.</p>
 <p><strong>And my earlier "sanctioned narrow path" was wrong in a way that mattered.</strong>
@@ -1636,7 +1636,7 @@ its own force-pushes a <strong>mathlib-less</strong> branch over the working one
 <code>n_ml</code> guard is the only thing between that and production. It was right to
 refuse and I was wrong to call it the path.</p>
 <h3>🛑 The failure of discipline, recorded because it is mine</h3>
-<p><strong>I overwrote the previous branch without measuring it.</strong> Head <code>a2bf415e7a7</code>
+<p><strong>I overwrote the previous branch without measuring it.</strong> Head <a href="https://github.com/litlfred/qou/commit/a2bf415e7a7"><code>a2bf415e7a7</code></a>
 was force-pushed away and is now unreachable (GitHub refuses arbitrary-sha
 fetches). I verified what went in and what comes back out — and never what was
 displaced, then reasoned about it anyway.</p>
@@ -1644,7 +1644,7 @@ displaced, then reasoned about it anyway.</p>
 <li><strong>Withdrawn:</strong> "the old seed was built lean-direct, so it carried the trace
 gap." Unsupported. AGENTS.md records the 2026-08-31 seed at 6170/6172 oleans,
 100% paired traces, which contradicts it, and I can no longer check.</li>
-<li>My first attempt to repair this measured <code>15f6f00e89c</code> — an <strong>intermediate
+<li>My first attempt to repair this measured <a href="https://github.com/litlfred/qou/commit/15f6f00e89c"><code>15f6f00e89c</code></a> — an <strong>intermediate
 commit of my own push</strong>. I nearly published a measurement of my own partial
 seed as the baseline. The true displaced head is the left-hand sha on the
 <code>(forced update)</code> line of the push log; read that, not an arbitrary earlier
@@ -1654,7 +1654,7 @@ commit.</li>
 <p>The new branch is verified good on its own terms; the gap is that no
 before/after comparison exists.</p>
 <hr>
-<p><strong>2026-09-14, RE-MEASURED on <code>main</code> <code>d534ac2a8e</code>: the drift has MORE THAN
+<p><strong>2026-09-14, RE-MEASURED on <code>main</code> <a href="https://github.com/litlfred/qou/commit/d534ac2a8e"><code>d534ac2a8e</code></a>: the drift has MORE THAN
 DOUBLED, and the number that governs whether a green means anything was never
 recorded.</strong></p>
 <p>This bean's headline is "305 modules stale", measured 2026-09-05. Nine days
@@ -1672,25 +1672,25 @@ clean in snapshot                             1620
 figure that actually decides whether a <code>lean</code>-direct exit 0 is evidence about
 <code>main</code> — a module is untrustworthy if anything it imports moved, not only if it
 moved itself — and this bean never carried it.</p>
-<p><strong>Open item 1 is closed but does NOT generalise.</strong> <code>cscb</code> / <code>qou-e7xv</code> swept the
+<p><strong>Open item 1 is closed but does NOT generalise.</strong> <a href="../cscb/"><code>cscb</code></a> / <a href="../qou-e7xv/"><code>qou-e7xv</code></a> swept the
 content-block siblings to 938/938 green. That is the <em>sibling</em> population. The
 <em>library</em> population above is a different set and is 43.6 % dirty.</p>
 <p><strong>Two packages neither sweep covers, quantified:</strong> UGB is <strong>23 of 29 never
 built</strong> (79.3 %), Fred2005 has <strong>no olean tree at all</strong>. AGENTS.md notes the
 scripts are QOU-only; these are the numbers behind that note.</p>
 <p><strong>The failure mode recurred, and was found the same way it was found the first
-time — by accident.</strong> Building #7337 I hit
+time — by accident.</strong> Building <a href="https://github.com/litlfred/qou/issues/7337">#7337</a> I hit
 <code>QOU.MathlibExt.DisjointBlockTraceLaw</code>: cached olean 2026-09-07, source
 2026-09-13, <code>unknown identifier 'sandwich'</code> (defined at line 548, added after
 the snapshot). Red against the cache, clean against source. The whole live
 bond-product / colimit cone is dirty — <code>OcneanuTrace</code>, <code>MarkovBondFactor</code>,
 <code>PureBondChainProduct</code>, <code>InteriorMarkovOfBraidedTower</code>,
-<code>ProductionChainBondProduct</code>, <code>SchurWeyl.MarkovTraceInstance</code> — and #7274 is
+<code>ProductionChainBondProduct</code>, <code>SchurWeyl.MarkovTraceInstance</code> — and <a href="https://github.com/litlfred/qou/issues/7274">#7274</a> is
 committing into it now.</p>
 <p><strong>RETRACTED before it was written anywhere durable: a "239 re-restorable / 77
 irreducible" split.</strong> The reasoning was that 2248 of 2753 QOU oleans here carry
 mtime <strong>2026-08-29</strong> while <code>refs/heads/lake-cache/qou-v4-24-0</code> is
-<code>a792c46d01b6e350</code> — the head AGENTS.md records as a <strong>2026-09-06</strong> reseed — so
+<a href="https://github.com/litlfred/qou/commit/a792c46d01b6e350"><code>a792c46d01b6e350</code></a> — the head AGENTS.md records as a <strong>2026-09-06</strong> reseed — so
 most of the drift would vanish on a re-restore. <strong><code>tar</code> preserves mtimes</strong>, so a
 seed built incrementally on top of a restore carries old dates too, and the two
 cases are indistinguishable from here. Nor is this tree the seed as-published:
@@ -1703,22 +1703,22 @@ stays open and, separately, cannot be executed from a container in this state</s
 worth knowing before someone plans it as an idle-pass job.</p>
 <p><strong>Open work, updated.</strong></p>
 <ol>
-<li><del>Sweep the 263 content-block siblings</del> — done, 938/938 green (<code>cscb</code>).</li>
+<li><del>Sweep the 263 content-block siblings</del> — done, 938/938 green (<a href="../cscb/"><code>cscb</code></a>).</li>
 <li><strong>Reseed</strong> — still open, still unmeasured, and needs a container with room.</li>
 <li><strong>Decide the AGENTS.md wording</strong> — still open. §"VERIFY a single file with
-lean-direct" now carries a <code>qou-56qy</code> caveat block, but does not give the
+lean-direct" now carries a <a href="./"><code>qou-56qy</code></a> caveat block, but does not give the
 reader a way to find out whether <em>their</em> file is in the dirty 43.6 %.
 <code>--report --only &#x3C;prefix></code> is that way; whether AGENTS.md should say so is an
 owner call, not taken here.</li>
 </ol>
-<h2>Round 70 Formalization Progress (PR #8297)</h2>
+<h2>Round 70 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8297">PR #8297</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.MassTheory.orbitCount_freeShadow_sub_atomShadow</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <code>1f88e71305a6e71d41389edf2285daae1528f7d8</code>, Commit 2 / Witness <code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code>, PR <code>litlfred/qou#8297</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/1f88e71305a6e71d41389edf2285daae1528f7d8"><code>1f88e71305a6e71d41389edf2285daae1528f7d8</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8"><code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8297"><code>litlfred/qou#8297</code></a>).</li>
 </ul>
-<p>2026-11-21 (lean-build-red drain, issue #8817): a lean-direct-cone --all sweep from source on main 42ca186dad found only the QOU.lean root red (fixed in PR #8878). Reseed (remedy 2) and the AGENTS.md wording are still open.</p>
-<p>2026-11-21: remedy 2 (reseed) done. Cache head is 7c61a1ba876: a fresh incremental lake build of main 9428c3511c, every olean traced, and a clean restore rebuilds 0 modules. AGENTS.md records it on PR #8885. Item 3, the AGENTS wording on finding your dirty files, is still an owner call.</p>
-<p>2026-11-21: item 3 (AGENTS.md stale-olean check note) merged via PR #8909 on owner approval. Reseed done earlier (7c61a1ba876). Closing.</p>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): a lean-direct-cone --all sweep from source on main 42ca186dad found only the QOU.lean root red (fixed in <a href="https://github.com/litlfred/qou/pull/8878">PR #8878</a>). Reseed (remedy 2) and the AGENTS.md wording are still open.</p>
+<p>2026-11-21: remedy 2 (reseed) done. Cache head is 7c61a1ba876: a fresh incremental lake build of main 9428c3511c, every olean traced, and a clean restore rebuilds 0 modules. AGENTS.md records it on <a href="https://github.com/litlfred/qou/pull/8885">PR #8885</a>. Item 3, the AGENTS wording on finding your dirty files, is still an owner call.</p>
+<p>2026-11-21: item 3 (AGENTS.md stale-olean check note) merged via <a href="https://github.com/litlfred/qou/pull/8909">PR #8909</a> on owner approval. Reseed done earlier (7c61a1ba876). Closing.</p>
 
 
 </section>

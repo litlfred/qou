@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:03:49Z">2026-10-10 07:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:25Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,29 +1220,29 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent epic <code>qou-3e6w</code>.  <strong>This is the arc's headline problem</strong>, and it has been untouched by every
-tranche since 2026-09-13 — each of which says so explicitly in <code>qou-hok7</code>.  Split out on
+<p>Parent epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>.  <strong>This is the arc's headline problem</strong>, and it has been untouched by every
+tranche since 2026-09-13 — each of which says so explicitly in <a href="../qou-hok7/"><code>qou-hok7</code></a>.  Split out on
 2026-10-10 so it stops being a closing caveat on other people's work.</p>
 <h2>The claim to prove</h2>
 <p><code>REV_n = O(√n)</code> — equivalently, <code>M_n ≤ e_∞·√(2n) + o(√n)</code>, with <code>e_∞</code> the certified constant of
-#7335/#7349.  <code>REV_n</code> is the <strong>free energy over partition shapes</strong>: energy = excess hook length,
+<a href="https://github.com/litlfred/qou/issues/7335">#7335</a>/#7349.  <code>REV_n</code> is the <strong>free energy over partition shapes</strong>: energy = excess hook length,
 entropy = shape multiplicity.</p>
 <h2>What is established</h2>
 <ul>
-<li>The <code>Θ(√n)</code> <strong>coefficient is identified</strong>: <code>A√2</code> with <code>A = e_∞</code> (#7294).</li>
-<li><code>e_∞</code> has a <strong>value</strong> and, since #7349, is a <strong>maximum over a proved window</strong> rather than a
+<li>The <code>Θ(√n)</code> <strong>coefficient is identified</strong>: <code>A√2</code> with <code>A = e_∞</code> (<a href="https://github.com/litlfred/qou/issues/7294">#7294</a>).</li>
+<li><code>e_∞</code> has a <strong>value</strong> and, since <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>, is a <strong>maximum over a proved window</strong> rather than a
 search result: <code>2.43929645512078402706542884314</code> at <code>(s_t, s_b) = (8,8)</code>, window <code>s ≤ 27</code>.</li>
 <li><code>deg Z_n</code> is <strong>derived in closed form</strong> (2026-09-07), and the exact divisor is <code>q^{deg_n}</code>,
 computable cheaply at any <code>n</code> by the max-plus route.</li>
 <li><code>log p(n) ~ π√(2n/3) = 2.5651√n</code> is itself <code>Θ(√n)</code>, measured to <code>n = 4000</code>.</li>
-<li><strong>The <code>(ℓ,W)</code> reduction is TIGHT</strong> (#7081) — Jensen is optimal per distance class and the
+<li><strong>The <code>(ℓ,W)</code> reduction is TIGHT</strong> (<a href="https://github.com/litlfred/qou/issues/7081">#7081</a>) — Jensen is optimal per distance class and the
 inter-class coupling factor <em>shrinks</em> with <code>ℓ</code> (1.208 at <code>ℓ=8</code> → 1.072 at <code>ℓ=60</code>; 1.128 at the
 maximiser's <code>ℓ=22</code>, i.e. 8.2 % of <code>B</code> against a ~3× gap).</li>
 </ul>
 <h2>🛑 The honest status of the bound itself</h2>
 <p><strong>Sub-linearity is MEASURED over <code>n ≤ 44</code>, not proved.</strong>  Nothing in the arc proves it.</p>
 <p><strong>And I diagnosed the weak step backwards once; the correction is the finding.</strong>  The <code>(ℓ,W)</code>
-reduction being tight means the loss is <em>not</em> there — so the <strong>β-bound of #7070 is itself the weak
+reduction being tight means the loss is <em>not</em> there — so the <strong>β-bound of <a href="https://github.com/litlfred/qou/issues/7070">#7070</a> is itself the weak
 step</strong>.  The reduction is a faithful instrument, and what it faithfully reports is that the thing
 feeding it is loose.</p>
 <h2>🛑 The data cannot distinguish <code>√n</code> from <code>n^{3/4}</code> (2026-09-07)</h2>
@@ -1250,13 +1250,13 @@ feeding it is loose.</p>
 far exceeds what the composition allows — <strong>and <code>n ≤ 40</code> sits below the peak of the very statistic
 being read</strong>, so the exponent read off it is not the asymptotic exponent.  I refused that
 inference; do not re-draw it.</p>
-<p>The discriminator is the sibling bean <strong><code>qou-0ie7</code></strong> (the dropped <code>Σβ = n + ℓ(ℓ−1)/2</code> constraint),
+<p>The discriminator is the sibling bean <strong><a href="../qou-0ie7/"><code>qou-0ie7</code></a></strong> (the dropped <code>Σβ = n + ℓ(ℓ−1)/2</code> constraint),
 which is the one remaining relaxation of size and is a <em>fresh formulation</em>, not another bound on
 the same object.</p>
 <h2>Four routes already tried, all through MOMENTS, all failed</h2>
-<p>Recorded in <code>qou-hok7</code> (2026-09-06, "Four routes to REV closed").  <strong>The suggested attack is to
+<p>Recorded in <a href="../qou-hok7/"><code>qou-hok7</code></a> (2026-09-06, "Four routes to REV closed").  <strong>The suggested attack is to
 stop going through moments.</strong>  Three further conjectures of mine on the Jensen step were refuted
-in #7093, and the reformulation that survived is worth reusing: write the <code>β</code>'s by their partial
+in <a href="https://github.com/litlfred/qou/issues/7093">#7093</a>, and the reformulation that survived is worth reusing: write the <code>β</code>'s by their partial
 gap sums, which makes the object the <strong>ground state of a one-dimensional repulsive gas with hard
 walls</strong>.  That is what to bound.</p>
 <h2>Formalize-first note</h2>
@@ -1269,15 +1269,15 @@ exponent as a proved one.</p>
 <h2>2026-10-11 — the SHARP COEFFICIENT is proved as an upper bound: <code>M_n ≤ A√(2n) + O(n^{1/4})</code></h2>
 <h3>🛑 First, this bean's title and claim are stale and garbled — read before acting on them</h3>
 <ul>
-<li><strong><code>REV_n = O(√n)</code> is already a theorem.</strong> #7185 (2026-09-11, <code>qou-0ie7</code>;
+<li><strong><code>REV_n = O(√n)</code> is already a theorem.</strong> <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> (2026-09-11, <a href="../qou-0ie7/"><code>qou-0ie7</code></a>;
 <code>HookSumRowTangentBound.lean</code>, sorry-free) proved <code>M_n ≤ (C + L/2)√(2n) + C²/(2L) − C</code> and
-hence <code>REV_n ≤ 11.37√n + 176.3</code>. This bean was split out on 2026-10-10 from <code>qou-hok7</code>'s
-2026-09-07 text and carried the pre-#7185 framing forward. The open item was never "O(√n)" after
+hence <code>REV_n ≤ 11.37√n + 176.3</code>. This bean was split out on 2026-10-10 from <a href="../qou-hok7/"><code>qou-hok7</code></a>'s
+2026-09-07 text and carried the pre-<a href="https://github.com/litlfred/qou/issues/7185">#7185</a> framing forward. The open item was never "O(√n)" after
 2026-09-11; it was the <strong>coefficient</strong> of the upper bound.</li>
 <li><strong>"<code>M_n ≤ e_∞·√(2n)</code>, with <code>A = e_∞</code>" conflates two constants.</strong> <code>A = Σ_j ε(2j−1) = 3.6034</code> is
-the coefficient (<code>lim M_n/√(2n) = A</code>, measured #7294); <code>e_∞ = 2.43930</code> is the <strong>additive</strong>
+the coefficient (<code>lim M_n/√(2n) = A</code>, measured <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>); <code>e_∞ = 2.43930</code> is the <strong>additive</strong>
 excess over the staircase in the conjectured <code>M_n = A√(2n+1/4) − A/2 − B − C + e_∞ + o(1)</code>
-(hok7, 2026-09-13). <code>e_∞·√(2n)</code> is neither. The same conflation is in epic <code>qou-3e6w</code>'s
+(hok7, 2026-09-13). <code>e_∞·√(2n)</code> is neither. The same conflation is in epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>'s
 "settled" list ("<code>e_∞ = A</code> is a k-free constant"). Not edited there — flagged here.</li>
 </ul>
 <h3>What is now PROVED (modulo one numerically-verified attainment, below)</h3>
@@ -1287,40 +1287,40 @@ c  = Σ_k |ε'(2k)|√(2k) = 1.531799066065797,   |ε'(x)| = 2L/(q₀^{2x} − 1
 K₀ = S₂ + c²/(2L) + c/2 + (A + c/2)²/L = 201.636,   S₂ = Σ_k k ε(2k) = 6.662469
 </code></pre>
 <p><strong>Consequence: <code>limsup M_n/√(2n) ≤ A</code>.</strong> With the staircase (<code>V(δ_k) = Ak − B − F(n) + rem_k</code>,
-exact) this is <code>lim M_n/√(2n) = A</code> along triangular <code>n</code> — the coefficient #7294 measured is now
-proved on both sides there. The <code>[A√2, C√2]</code> bracket of #7286 is closed at its lower end.</p>
+exact) this is <code>lim M_n/√(2n) = A</code> along triangular <code>n</code> — the coefficient <a href="https://github.com/litlfred/qou/issues/7294">#7294</a> measured is now
+proved on both sides there. The <code>[A√2, C√2]</code> bracket of <a href="https://github.com/litlfred/qou/issues/7286">#7286</a> is closed at its lower end.</p>
 <p><strong>The argument (no moments, no Jensen, no <code>(ℓ,W)</code> summary).</strong> In β-coordinates with
 <code>t_i = β_i − m_i</code>, <code>m_i = ℓ + ½ − 2i</code>:</p>
 <ol>
 <li><strong>Tangent lines per neighbour order.</strong> <code>β_i − β_{i+k} − 2k = t_i − t_{i+k}</code>, so convexity of ε
 at <code>2k</code> gives <code>P ≥ Σ_{k&#x3C;ℓ}(ℓ−k)ε(2k) − Σ_k |ε'(2k)|Δ_k(t)</code>, <code>Δ_k(v) = Σ_i (v_i − v_{i+k})</code>.
-With <code>F(β_i) ≤ C</code>: <code>Σ_c ε(h) ≤ ℓA + S₂ + Σ_k|ε'(2k)|Δ_k(t)</code>. This is #7185's step with the
+With <code>F(β_i) ≤ C</code>: <code>Σ_c ε(h) ≤ ℓA + S₂ + Σ_k|ε'(2k)|Δ_k(t)</code>. This is <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s step with the
 pair term <strong>kept</strong> instead of discarded.</li>
 <li><strong>The hard-wall reference — this is the one-dimensional repulsive gas with walls the bean asked
 for.</strong> An ℓ-row partition is <code>t ≥ w</code>, <code>w_i = i + ½</code> (the wall <code>β_ℓ ≥ 1</code>), <code>Σt = n + ℓ²/2</code>, and
-<code>2H = Σt² − Σm²</code> (#7294). Its ground state over the reals is the water-filling
+<code>2H = Σt² − Σm²</code> (<a href="https://github.com/litlfred/qou/issues/7294">#7294</a>). Its ground state over the reals is the water-filling
 <code>p_i = max(τ, w_i)</code>. Three facts: <strong>(Pythagoras)</strong> <code>Σt² ≥ Σp² + ‖t−p‖²</code>; <strong>(monotone)</strong> <code>p</code>
 is nondecreasing so <code>Δ_k(p) ≤ 0</code> — the ground state widens no mean neighbour distance and loses
 nothing on the pair term; <strong>(rounding)</strong> rounding <code>p</code>'s flat part to the half-integer grid is a
 feasible ℓ-row partition, so <code>2(H − H_ℓ^min) ≥ max(0, ‖t−p‖² − ℓ/4)</code>.
 Then <code>Δ_k(t) ≤ Δ_k(t−p) ≤ √(2k)‖t−p‖</code> (Cauchy–Schwarz) and the pair-term loss is <code>≤ c·y</code>,
 <code>y = ‖t−p‖</code>, <strong>paid by the within-row-count energy</strong>: <code>sup_y [cy − (L/2)max(0,y²−ℓ/4)] ≤ (c/2)√ℓ + c²/(2L)</code>.</li>
-<li><strong>Row count.</strong> For <code>ℓ ≤ √(2n)</code>, <code>ℓA ≤ A√(2n)</code> with no energy at all. For <code>ℓ > √(2n)</code>, #7185's
+<li><strong>Row count.</strong> For <code>ℓ ≤ √(2n)</code>, <code>ℓA ≤ A√(2n)</code> with no energy at all. For <code>ℓ > √(2n)</code>, <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s
 <code>2(H_ℓ^min − H_min) ≥ (ℓ−k)² − r</code> with <code>r ≤ k</code> costs <code>A√k + A²/L</code>.</li>
 </ol>
 <p><strong>Why the error is <code>O(n^{1/4})</code> and not <code>O(1)</code>, and why the earlier routes stalled.</strong> The only
 Θ(ℓ) quantity left is the integrality defect <code>ℓ/4</code> of rounding the water-fill to the half-integer
-grid; through the trade-off it costs <code>√ℓ ~ n^{1/4}</code>. #7185's <code>r/2</code> defect is the same object one
-level up and costs <code>A√r</code> here instead of <code>Lr/2</code>. The four moment routes and #7070's <code>(ℓ,W)</code> route
+grid; through the trade-off it costs <code>√ℓ ~ n^{1/4}</code>. <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s <code>r/2</code> defect is the same object one
+level up and costs <code>A√r</code> here instead of <code>Lr/2</code>. The four moment routes and <a href="https://github.com/litlfred/qou/issues/7070">#7070</a>'s <code>(ℓ,W)</code> route
 bounded the energy without the hard wall. The wall-free completed-square floor (my computation,
 this session) is <code>Q(ℓ) = n²/ℓ + nℓ − ℓ³/12 + ℓ/12</code>, which has ZERO curvature at <code>ℓ = √(2n)</code> and
-falls cubically past it — the same kind of failure as #7081's <code>Ĥ</code> ("negative energy no shape
+falls cubically past it — the same kind of failure as <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s <code>Ĥ</code> ("negative energy no shape
 has"), though <code>Ĥ</code> is a different Cauchy–Schwarz and I have not checked they coincide. The wall is what makes the reference monotone,
 and monotonicity is what makes the pair-term loss vanish at the reference.</p>
 <h3>Evidence</h3>
 <ul>
-<li>Probe <code>computations/deltalambda/rev_sharp_coefficient_upper_bound_probe.py</code>, <strong>8/8</strong>, 31.6 s;
-witness <code>computations/rev-sharp-coefficient-upper-bound.witness.json</code>. Every step checked on
+<li>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_sharp_coefficient_upper_bound_probe.py"><code>computations/deltalambda/rev_sharp_coefficient_upper_bound_probe.py</code></a>, <strong>8/8</strong>, 31.6 s;
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rev-sharp-coefficient-upper-bound.witness.json"><code>computations/rev-sharp-coefficient-upper-bound.witness.json</code></a>. Every step checked on
 <strong>all 28,628 partitions with n ≤ 30</strong>, exact rationals for (b), (d1)–(d4), (e): 0 violations each;
 the rounding excess reaches its bound <code>ℓ/4</code> exactly (so the <code>ℓ/4</code> is tight, not slack). The
 tangent pair bound has min slack exactly 0 (on staircases). The per-shape assembled chain holds
@@ -1328,7 +1328,7 @@ on all 28,628 shapes; exact <code>M_n ≤ U(n) ≤</code> closed form for n = 1.
 n = 40, <code>M_40 = 19.7497</code> matching the arc's recorded value).</li>
 <li>Rate of the proved bound <code>U(n)</code> (closed form, no enumeration):
 <code>U/√(2n)</code> = 8.62, 5.23, 4.15, 3.81, 3.70, 3.66, 3.63, 3.62, <strong>3.614</strong> at n = 1e2..1e10, → <code>A = 3.6034</code>. <strong>The approach is slow</strong> (+0.30 % at 1e10), as an <code>n^{−1/4}</code> correction must be. At
-reachable <code>n</code> it is far above the truth (U(40) = 103.5 vs M_40 = 19.7; #7185's bound there is
+reachable <code>n</code> it is far above the truth (U(40) = 103.5 vs M_40 = 19.7; <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s bound there is
 232.0) — it is an asymptotic statement, not a numerical tool.</li>
 <li>Lean <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/HardWallProjection.lean</code>, 4
 declarations, 0 sorry, <code>lean -DautoImplicit=false -s 65536</code> exit 0, <code>#print axioms</code> =
@@ -1341,14 +1341,14 @@ ordered ring/field (§7c). Imports Mathlib only; wired into <code>QOU.BraidKnot<
 <li><strong>The assembly is not in Lean.</strong> The four lemmas are the non-trivial order-theoretic steps; the
 composition (tangent-line pair bound on ε, the β/t bookkeeping, the water-fill's explicit form
 and rounding feasibility) is verified per shape by the probe, not formalised.</li>
-<li><strong>Attainment <code>H(λ⁺) = P_k + r(k+1)</code></strong> — inherited from #7185's step (e); only <code>H_min(n) ≤ H(λ⁺)</code>
-is used, which is attainment by <code>λ⁺</code>. Verified exactly for n ≤ 30 here and in #7185, not in Lean.</li>
+<li><strong>Attainment <code>H(λ⁺) = P_k + r(k+1)</code></strong> — inherited from <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s step (e); only <code>H_min(n) ≤ H(λ⁺)</code>
+is used, which is attainment by <code>λ⁺</code>. Verified exactly for n ≤ 30 here and in <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>, not in Lean.</li>
 <li><strong>The lower half at non-triangular <code>n</code>.</strong> <code>liminf M_n/√(2n) ≥ A</code> is proved along triangular <code>n</code>
 only (staircase). For general <code>n</code> it follows from <code>H(λ⁺) = H_min(n)</code> exactly (verified, not
 proved); from the tangent bound alone <code>λ⁺</code>'s energy is only <code>≤ Lr/2</code>.</li>
 <li><strong>NOT <code>e_∞</code>.</strong> The conjecture <code>M_n = A√(2n+1/4) + κ + o(1)</code> (κ = −10.72317, i.e. <code>e_n → e_∞</code>
 and the excess BOUNDED) needs the error <code>O(1)</code>; this argument gives <code>O(n^{1/4})</code>. Boundedness of
-<code>e_n</code> remains MEASURED (to n = 3916, #7294), not proved.</li>
+<code>e_n</code> remains MEASURED (to n = 3916, <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>), not proved.</li>
 <li><strong>REV_n's coefficient.</strong> <code>REV_n ≤ M_n + log p(n)</code> now gives <code>REV_n ≤ (A√2 + π√(2/3))√n + o(√n) = 7.661√n + o(√n)</code> (was 11.37); the entropy term is not sharp, so this is not REV's coefficient.</li>
 </ul>
 <h3>Next step (judgement, not finding)</h3>
@@ -1358,7 +1358,7 @@ pair loss linearly in <code>y</code> against an energy with a <code>ℓ/4</code>
 (<code>q</code> is monotone), and <code>Σt² − Σq²</code> is the true excess over <code>H_ℓ^min</code>; what fails is Pythagoras at
 <code>q</code> (it is not a projection). A discrete Pythagoras on the half-integer lattice (an L♮-convex
 quadratic, where the integer minimiser does satisfy a local-optimality certificate — Murota 2003
-Ch. 7, the same machinery as #7669's <code>Xbot</code> certificate) is the natural candidate. If it holds with
+Ch. 7, the same machinery as <a href="https://github.com/litlfred/qou/issues/7669">#7669</a>'s <code>Xbot</code> certificate) is the natural candidate. If it holds with
 an O(1) defect, the argument gives <code>M_n ≤ A√(2n) + O(1)</code>, i.e. <code>e_n</code> BOUNDED — the headline that
 <code>e_∞</code> presupposes.</p>
 <p><strong>Do not close this bean</strong> — the O(1) (bounded-excess) statement is still a conjecture, and this
@@ -1433,12 +1433,12 @@ in the anti-diagonal counts <code>a_d</code>.</li>
 <li><strong>Diagonal exchange</strong> (Lean <code>diagonal_exchange</code>):
 <code>Σ(a_d − o_d)d ≥ Σ_{d≥k+2} a_d(d−k−1)</code>, measured against the greedy fill <code>o</code>.</li>
 <li><strong>What it gives for ℓ-row shapes.</strong> An ℓ-row shape has a cell on every diagonal <code>d ≤ ℓ</code> (its
-first column). Hence <code>H − H_min ≥ T_{ℓ−k−1}</code>. This replaces #7185's <code>(ℓ−k)² − r</code>, which let ℓ
+first column). Hence <code>H − H_min ≥ T_{ℓ−k−1}</code>. This replaces <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>'s <code>(ℓ−k)² − r</code>, which let ℓ
 run <code>√r</code> rows past <code>k</code> at no cost.</li>
 <li><strong>The extra-rows cap.</strong> Lean <code>extra_rows_tradeoff</code> bounds <code>jA − (L/2)j(j−1)</code> by <code>J</code>.</li>
 <li><strong>A side benefit.</strong> The same exchange (with ℓ arbitrary) <strong>proves</strong> the formula
 <code>H_min(n) = P_k + r(k+1)</code> together with its attainment by <code>δ_k</code> plus <code>r</code> outer corners. That
-closes the attainment caveat carried since #7185, modulo the classical hook-sum identity.</li>
+closes the attainment caveat carried since <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>, modulo the classical hook-sum identity.</li>
 </ul>
 </li>
 </ol>
@@ -1453,13 +1453,13 @@ closes the attainment caveat carried since #7185, modulo the classical hook-sum 
 <li><strong>Lean.</strong> <code>QOU/BraidKnot/RoundedWaterfillExchange.lean</code> holds 4 theorems, sorry-free, over a
 generic ordered ring/field (§7c). It passes lean-direct with <code>-DautoImplicit=false -s 65536</code>,
 exit 0, and the axioms are propext / Classical.choice / Quot.sound.</li>
-<li><strong>Probe.</strong> <code>computations/deltalambda/rev_bounded_excess_upper_bound_probe.py</code> passes <strong>7/7</strong> in
+<li><strong>Probe.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_bounded_excess_upper_bound_probe.py"><code>computations/deltalambda/rev_bounded_excess_upper_bound_probe.py</code></a> passes <strong>7/7</strong> in
 33 s, with mpmath at 60 dps and exact Fractions:
 <ul>
 <li>(A)–(D) and the per-shape chain hold exactly on all 28,628 shapes with <code>n ≤ 30</code>. The minimum
 chain slack is 5.63.</li>
 <li><code>M_n ≤ U₂(n) ≤ Ak + const</code> and <code>e_n ≤ K₂</code> hold for <code>n ≤ 40</code>.</li>
-<li>The witness is <code>computations/rev-bounded-excess-upper-bound.witness.json</code>.</li>
+<li>The witness is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rev-bounded-excess-upper-bound.witness.json"><code>computations/rev-bounded-excess-upper-bound.witness.json</code></a>.</li>
 </ul>
 </li>
 <li><strong>Measured</strong> <code>e_n</code> sits in [−12.83, −5.10] for <code>n ≤ 40</code>, with <code>e_40 = −12.48</code>.</li>
@@ -1474,10 +1474,10 @@ chain slack is 5.63.</li>
 </li>
 <li><strong>Not the value, not convergence.</strong>
 <ul>
-<li><code>K₂ = 85.37</code> is a bound, against measured values near −12.5 and #7294's conjectured
+<li><code>K₂ = 85.37</code> is a bound, against measured values near −12.5 and <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>'s conjectured
 <code>κ = −10.72317</code> (where <code>M_n = A√(2n+1/4) + κ + o(1)</code>).</li>
 <li><code>e_n → κ</code> remains MEASURED.</li>
-<li><strong>Do not compare <code>K₂</code> with qou-as81's <code>e_∞ = 2.4393</code>.</strong> That constant belongs to a different
+<li><strong>Do not compare <code>K₂</code> with <a href="../qou-as81/">qou-as81</a>'s <code>e_∞ = 2.4393</code>.</strong> That constant belongs to a different
 normalisation. The bean title's "<code>e_∞·√(2n)</code>" conflates the two, as recorded in the previous
 entry.</li>
 </ul>
@@ -1494,7 +1494,7 @@ entry.</li>
 <p><strong>Is this the bean's headline?</strong> For the gate this arc serves, yes in substance:</p>
 <ul>
 <li>It gives an <code>O(√n)</code> upper bound on <code>M_n</code> with sharp coefficient and <code>O(1)</code> error, which is what
-the q-Borel convergence in <code>qou-v2om</code> needs.</li>
+the q-Borel convergence in <a href="../qou-v2om/"><code>qou-v2om</code></a> needs.</li>
 <li><strong>I am still not closing the bean.</strong> The two-sided <code>e_n = O(1)</code> and the limit <code>κ</code> are still open
 conjectures in its scope (directive 13a).</li>
 </ul>
@@ -1509,9 +1509,9 @@ than adding corners one at a time.</li>
 <li>After that, formalise the assembly, starting with the hook-sum = cell-weight identity.</li>
 </ul>
 <h2>2026-10-12 — the excess is BOUNDED BELOW too: <code>e_n ≥ −K₃ = −21.955</code> for every <code>n ≥ 1</code></h2>
-<p>(Stream 4 of #7735, session_01PmZzY27QHceKGXwNivRt64; owner said "go" after #7731.)</p>
+<p>(Stream 4 of <a href="https://github.com/litlfred/qou/issues/7735">#7735</a>, session_01PmZzY27QHceKGXwNivRt64; owner said "go" after <a href="https://github.com/litlfred/qou/issues/7731">#7731</a>.)</p>
 <p><strong>Claim.</strong> <code>e_n = M_n − A√(2n) ≥ −K₃</code>, with <code>K₃ = 3A/2 + 2B + C = 21.95521059677760</code>,
-where <code>B = Σ_{m≥0} m·ε(2m+1) = 5.18936914405934</code>, <code>C = Σ ε(m) = 6.17140572007914</code>. With #7731:</p>
+where <code>B = Σ_{m≥0} m·ε(2m+1) = 5.18936914405934</code>, <code>C = Σ ε(m) = 6.17140572007914</code>. With <a href="https://github.com/litlfred/qou/issues/7731">#7731</a>:</p>
 <pre><code>−21.955 ≤ e_n ≤ 85.366     for every n ≥ 1,
 </code></pre>
 <p>i.e. <strong><code>M_n = A√(2n) + O(1)</code> two-sided.</strong> Measured <code>e_n ∈ [−12.83, −5.10]</code> for <code>n ≤ 40</code> sits inside.</p>
@@ -1528,9 +1528,9 @@ staircase hook multiset (Lean <code>staircase_hookSum</code>) twice:</p>
 <pre><code>Σ_c ε(h(λ_{k,r})) = A·k − 2B + rem_m + rem_r + X_{k,r},
 rem_j = Σ_{m≥j}(m−j)ε(2m+1) ≥ 0,   X_{k,r} = Σ_{j=1}^r Σ_{s=j}^{m+j} ε(2s) ≥ 0.
 </code></pre>
-<p><code>λ_{k,r}</code> = <code>δ_k</code> + r outer corners attains <code>H_min(n)</code> (#7731 (A)), so <code>Ψ(λ_{k,r}) = Σε − F(n) ≥ A·k − 2B − C</code>, and <code>2n ≤ k² + 3k &#x3C; (k+3/2)²</code> gives the claim.</p>
-<p><strong>Evidence.</strong> <code>computations/deltalambda/rev_bounded_excess_lower_bound_probe.py</code>, <strong>6/6</strong>, 12.6 s,
-mpmath 60 dps + exact integers; witness <code>computations/rev-bounded-excess-lower-bound.witness.json</code>.
+<p><code>λ_{k,r}</code> = <code>δ_k</code> + r outer corners attains <code>H_min(n)</code> (<a href="https://github.com/litlfred/qou/issues/7731">#7731</a> (A)), so <code>Ψ(λ_{k,r}) = Σε − F(n) ≥ A·k − 2B − C</code>, and <code>2n ≤ k² + 3k &#x3C; (k+3/2)²</code> gives the claim.</p>
+<p><strong>Evidence.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_bounded_excess_lower_bound_probe.py"><code>computations/deltalambda/rev_bounded_excess_lower_bound_probe.py</code></a>, <strong>6/6</strong>, 12.6 s,
+mpmath 60 dps + exact integers; witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rev-bounded-excess-lower-bound.witness.json"><code>computations/rev-bounded-excess-lower-bound.witness.json</code></a>.
 Closed form vs brute-force hooks on all 860 shapes <code>k ≤ 40, r ≤ k</code>: worst 4e-59. Bound checked by
 closed form for <code>n ≤ 20000</code> (min <code>−21.935</code>) and against exact <code>M_n</code> (full scan) for <code>n ≤ 40</code>.
 <code>λ_{k,r}</code> is within <strong>1.02</strong> of the true maximiser for every <code>n ≤ 40</code> (largest gap at <code>n = 34</code>).</p>
@@ -1548,14 +1548,14 @@ sorry-free, <code>lean -DautoImplicit=false -s 65536</code> exit 0, axioms <code
 <p>for any <code>AddCommMonoid</code>: the hooks are a copy of <code>δ_{k−r}</code>, a copy of <code>δ_r</code>, and an <code>r × (k−r+1)</code>
 rectangle of EVEN hooks. This is the direct-hook form of the β-set identity above (rectangle =
 <code>X_{k,r}</code>). The ε-valued assembly (<code>rem ≥ 0</code>, <code>F ≤ C</code>, <code>√(2n) &#x3C; k + 3/2</code>) stays in the probe.
-Issue #7745.</p>
-<h2>2026-11-15 — independent confirmation (#7802), two lemmas ported</h2>
-<p>#7802 (session <code>01RDZSaansT3gCHtnzymkVL7</code>, 2026-10-17) derived the same lower bound
+<a href="https://github.com/litlfred/qou/issues/7745">Issue #7745</a>.</p>
+<h2>2026-11-15 — independent confirmation (<a href="https://github.com/litlfred/qou/issues/7802">#7802</a>), two lemmas ported</h2>
+<p><a href="https://github.com/litlfred/qou/issues/7802">#7802</a> (session <code>01RDZSaansT3gCHtnzymkVL7</code>, 2026-10-17) derived the same lower bound
 independently: the same family (δ_k plus its r top outer corners), the same hook split
 <code>hooks δ_r + hooks δ_{k−r} + 2·hooks(r × (k−r+1))</code>, and the same constant
 <code>K3 = 3A/2 + 2B + C = 21.955</code>. Its probe measured the family's worst deficit at −15.01, inside
 −K3. So the result here now has two independent derivations.</p>
-<p>On the owner's ruling (option B), #7802 is closed as superseded by #7750, with its branch kept.
+<p>On the owner's ruling (option B), <a href="https://github.com/litlfred/qou/issues/7802">#7802</a> is closed as superseded by <a href="https://github.com/litlfred/qou/issues/7750">#7750</a>, with its branch kept.
 Its two lemmas that <code>main</code> lacked are ported into <code>StaircaseRowDeletedHook.lean</code> in this file's
 (k, r) form:</p>
 <ul>
@@ -1563,8 +1563,8 @@ Its two lemmas that <code>main</code> lacked are ported into <code>StaircaseRowD
 <li><code>rowDeletedYD_card</code>: the cell count is <code>T_{k−r} + T_r + r(k−r+1)</code>.</li>
 </ul>
 <p>The ε-valued assembly is still not in Lean, in either derivation. This bean stays open.</p>
-<h2>2026-11-15 (Round 44, PR #8044, commit <code>704fca1db0eda5cb6a4a400ce4fd936a3248f86e</code>) — 4 Lean assembly steps formalised</h2>
-<p>Per owner ruling <code>Q-3E6W-2 = 1</code> (session <code>session_012EE90758AE4945AC814D43</code>), created <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/RevBoundedExcessAssembly.lean</code> (wired into <code>QOU/BraidKnot.lean</code>) proving all four assembly steps over a generic ordered ring/field (sorry-free, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 findings on all 4 vacuity audits):</p>
+<h2>2026-11-15 (Round 44, <a href="https://github.com/litlfred/qou/pull/8044">PR #8044</a>, commit <a href="https://github.com/litlfred/qou/commit/704fca1db0eda5cb6a4a400ce4fd936a3248f86e"><code>704fca1db0eda5cb6a4a400ce4fd936a3248f86e</code></a>) — 4 Lean assembly steps formalised</h2>
+<p>Per owner ruling <code>Q-3E6W-2 = 1</code> (session <code>session_012EE90758AE4945AC814D43</code>), created <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/RevBoundedExcessAssembly.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidKnot.lean"><code>QOU/BraidKnot.lean</code></a>) proving all four assembly steps over a generic ordered ring/field (sorry-free, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>, 0 findings on all 4 vacuity audits):</p>
 <ul>
 <li><strong>(a) Tangent-line pair bound &#x26; <code>S₂</code> tail inequality:</strong> <code>pair_sum_ge_of_tangent</code>, <code>even_tail_le_weighted_sum</code>, and <code>oneBody_sub_pair_le_of_tangent</code> — proves <code>L · E₂ − Σ_{k&#x3C;L} (L − k) ε(2k) ≤ S₂</code> and bounds <code>(Σ_i oneBody_i) − (Σ_{k,i} pairTerm_{k,i})</code> by <code>L · A + S₂ + Σ_k slope_k · Δ_k(t)</code>.</li>
 <li><strong>(b) Telescoping middle cancellation of <code>Δ_k(d)</code>:</strong> <code>sum_shiftDiff_eq_Ico</code>, <code>sum_shiftDiff_eq_head_sub_tail</code>, and <code>abs_sum_shiftDiff_le</code> — telescopes <code>Σ_{i &#x3C; L−k} (d_i − d_{i+k})</code> to the first <code>m_k = min(k, L − k)</code> coordinates minus the last <code>m_k</code> coordinates, cancelling the middle overlap.</li>
@@ -1573,7 +1573,7 @@ Its two lemmas that <code>main</code> lacked are ported into <code>StaircaseRowD
 <li><strong>Bean stays <code>in-progress</code> (not closed):</strong> convergence <code>e_n → κ</code> and concrete series evaluation past the archimedean wall remain open.</li>
 </ul>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <h2>2026-11-28: the kappa conjecture fails off the triangular numbers (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
 <p><strong>Claim.</strong> The conjecture <code>M_n = A√(2n+1/4) + κ + o(1)</code> with <code>κ = −10.72317</code> is false as a statement about ALL n. Along <code>n = T_k + 14</code> and <code>n = T_k + 21</code> the excess <code>e_n := M_n − A√(2n+1/4)</code> stays above κ by 2.1 and 2.7.</p>
 <p><strong>Witness shapes (explicit, no search in the bound).</strong> Gap sequence of the β-set, top to bottom, with a bulk of 2-gaps of any length:</p>
@@ -1582,7 +1582,7 @@ Its two lemmas that <code>main</code> lacked are ported into <code>StaircaseRowD
 <li><code>3,3,2,3,2,2,3,2, 2^bulk, 2,2,2,1,2,2,1,2,1,2</code> gives n = T_k + 21, H − H_min(n) = 15.
 For each family, <code>Ψ(λ) − L(H − H_min) − A(k+1/2)</code> (with <code>Ψ = Σ_c ε(h) − F(n)</code>) is independent of k to 15 digits at k = 109, 209, 409 and 115, 215, 415: <strong>−8.61162632203045</strong> and <strong>−7.99685760615951</strong>. Since <code>√(2n+1/4) − (k+1/2) → 0</code> at fixed offset, <code>liminf e_{T_k+14} ≥ −8.6116</code> and <code>liminf e_{T_k+21} ≥ −7.9969</code>, against κ = −10.7232.</li>
 </ul>
-<p><strong>What it rests on.</strong> H_min(n) = H(δ_k + r outer corners), proved by <code>diagonal_exchange</code> (#7731; see the 2026-10-11 entry above). ε at the proton pin q0 (one-term, <code>q_at(70)</code>). mpmath, 30 dps search and evaluation; the β-form evaluator agrees with a direct hook count to 2e-28 on the n = 449 member. Scratch code: <code>/mnt/project-files/qou-bean-drain/wave2/rev-kappa-probe/</code> (osc.py, ext.py, lim.py). Not yet a committed probe or witness.</p>
+<p><strong>What it rests on.</strong> H_min(n) = H(δ_k + r outer corners), proved by <code>diagonal_exchange</code> (<a href="https://github.com/litlfred/qou/issues/7731">#7731</a>; see the 2026-10-11 entry above). ε at the proton pin q0 (one-term, <code>q_at(70)</code>). mpmath, 30 dps search and evaluation; the β-form evaluator agrees with a direct hook count to 2e-28 on the n = 449 member. Scratch code: <code>/mnt/project-files/qou-bean-drain/wave2/rev-kappa-probe/</code> (osc.py, ext.py, lim.py). Not yet a committed probe or witness.</p>
 <p><strong>Scope.</strong> This is a refutation by explicit construction of the conjunction "e_∞ = 2.4393 is the triangular limit AND e_n → κ for every n". At least one is false. Which one is open: either e_n has no limit (its limit points include κ_tri and ≥ −7.997), or the triangular maximum is larger than the e_∞ shape class found. Nothing is wrong with the proved two-sided bracket −21.955 ≤ e_n ≤ 85.366, and no physics number moves (this arc gates nothing since the 2026-11-22 ruling).</p>
 <p><strong>Mechanism (reading, not proof).</strong> At triangular n the e_∞ optimum carries an interior run (Xrun(16) = −1.49) to balance the two edge blocks' cell counts. Off the triangular numbers the extra r cells let the edge blocks sit with no run, and larger blocks become available as r grows. Local search at k = 20 and 30 shows the same hump inside each period (mid-period about 0.6 above the triangular value at those k), with the run visible in the r = 0 optimum and absent at r = 14.</p>
 <p><strong>Next.</strong> Find sup over r of the fixed-offset limits L(r) (local search at k = 40, 50 running), then decide whether to state the correct conjecture as a limit-point set. Bean stays open (13a).</p>

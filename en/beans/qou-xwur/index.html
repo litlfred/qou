@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T06:48:03Z">2026-09-04 06:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:41Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened 2026-09-04 from the <code>qou-mu1h</code> / <code>qou-bygw</code> post-mortem. <strong>Has results
+<p>Opened 2026-09-04 from the <a href="../qou-mu1h/"><code>qou-mu1h</code></a> / <a href="../qou-bygw/"><code>qou-bygw</code></a> post-mortem. <strong>Has results
 already</strong> — this is not a speculative bean.</p>
 <h2>The correction that makes it work</h2>
 <p>Last turn I recommended this direction on the grounds that <code>prop:wigner-np-pairing</code>
@@ -1352,7 +1352,7 @@ the partition channel — the <code>-1.747</code> drift is what the isospin term
 fighting, and it may simply be spurious.</li>
 </ul>
 <h2>The parity separation is now FORMALISED — 2026-09-14, sorry-free</h2>
-<p><code>folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean</code></a>
 (13 theorems, no <code>sorry</code>, axioms <code>[propext, Classical.choice, Quot.sound]</code> on
 every one; sweep 7 ok / 0 RED).</p>
 <p>This bean's last open item reads: <em>"Decide whether the bond channel should be
@@ -1386,7 +1386,7 @@ in the Hecke algebra, does not show <code>[2T+1]_q</code> is the <em>right</em> 
 says nothing about magnitudes — so this bean's other open items, in particular
 <em>"the magnitude is completely untested … compare against the SEMF coefficient
 <code>a_A ~ 23 MeV</code>"</em>, are untouched. It locates the violation; it does not repair it.</p>
-<p>Related: the <code>-1.747</code> drift is the same number as bean <code>qou-1pig</code>'s
+<p>Related: the <code>-1.747</code> drift is the same number as bean <a href="../qou-1pig/"><code>qou-1pig</code></a>'s
 <code>α·ln(f_pp/f_nn) = 1.74707324276 MeV</code>, which that bean measures as 2.287× the
 observed Coulomb displacement.</p>
 <p>Bean stays <code>todo</code>.</p>
@@ -1395,7 +1395,7 @@ observed Coulomb displacement.</p>
 of it already was. Corrected after a corpus-grep:
 <code>QOU.MassTheory.BondChargeRule.sumRule_like_pairs_differ</code> <strong>already</strong> proves the
 like-pair difference (abstract charge parameterisation, <code>2c</code>), and its own
-docstring cites <code>qou-1pig</code> and writes <code>f_pp − f_nn = h = 2·(h/2)</code>;
+docstring cites <a href="../qou-1pig/"><code>qou-1pig</code></a> and writes <code>f_pp − f_nn = h = 2·(h/2)</code>;
 <code>pair-layer-isospin-parity.witness.json</code> already records the odd part as <code>h/2</code>
 "forced exactly by the Hecke skein relation", with the isovector term <strong>1454×</strong>
 the isoscalar one. Both verified directly, not taken from the report.</p>

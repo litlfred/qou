@@ -1229,7 +1229,7 @@ lemmas already in the file (<code>cauchyMul_norm_le_sum</code>,
 <code>exponent_le_envelope</code>) plus an ε-δ assembly. That half may be the
 tractable piece.</p>
 <h2>SETTLED 2026-08-08 — it is not "may be false", it IS false as stated</h2>
-<p>Explicit witness: <code>computations/qbeta/cauchymul_order_cancellation_witness.py</code>
+<p>Explicit witness: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/cauchymul_order_cancellation_witness.py"><code>computations/qbeta/cauchymul_order_cancellation_witness.py</code></a>
 (+ <code>.witness.json</code>). Exact integer arithmetic, q = 2, n &#x3C;= 14.</p>
 <pre><code>a_n := q^(n^2)        log_q|a_n| = n^2 exactly        -> positive order
 b   := a^{-1}         formal inverse (a_0 = 1 a unit)
@@ -1255,7 +1255,7 @@ setting (positivity / suitable field) where the driving subtraction cannot occur
 Nobody should spend a session trying to prove <code>>=</code> as currently written.</p>
 <p><strong>The <code>&#x3C;=</code> direction is untouched</strong> and remains the tractable half.</p>
 <h2>DONE 2026-08-08 — hypothesis added, <code>≤</code> half proved</h2>
-<p>Both actions this bean called for are landed (<code>49567bc98</code>).</p>
+<p>Both actions this bean called for are landed (<a href="https://github.com/litlfred/qou/commit/49567bc98"><code>49567bc98</code></a>).</p>
 <p><strong>The statement is repaired.</strong> <code>cauchyMul_order</code> now carries
 <code>hnc : NoCancellation a b</code> — eventually some fixed <code>c > 0</code> has
 <code>c·‖a_k‖·‖b_{n−k}‖ ≤ ‖(a⋆b)_n‖</code> for every <code>k ≤ n</code>. It constrains the product's
@@ -1279,7 +1279,7 @@ true rather than one known false.</p>
 <p>Verified: <code>lean</code>-direct exit 0; <code>#print axioms</code> clean on all three new results.
 Closing is a human action — leaving status as-is.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-0z7n</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same statement; qou-0z7n refutes+restates
+<p>Duplicate of <a href="../qou-0z7n/"><code>qou-0z7n</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] same statement; <a href="../qou-0z7n/">qou-0z7n</a> refutes+restates
 Content is untouched; only this work item is closed.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T04:34:20Z">2026-08-09 04:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:51Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Context (spun out of <code>qou-prjo</code> by PR #4850, 2026-08-09)</h2>
+<h2>Context (spun out of <a href="../qou-prjo/"><code>qou-prjo</code></a> by <a href="https://github.com/litlfred/qou/pull/4850">PR #4850</a>, 2026-08-09)</h2>
 <p><strong>The gap.</strong> <code>atom_braid_word_3A(Z, N)</code> fixes the cross-species arrangement of
 nucleons to the canonical string <code>p...pn...n</code>. Nothing in the corpus derives that
 choice, and the canonical scalar observable depends on it.</p>
 <p><strong>1. The orbit identity does NOT license it.</strong> <code>tr_M(beta) = tr_M(rep)</code>
-(<code>computations/atom_orbit_reduction.py</code>,
-<code>docs/audits/2026-05-30-orbit-trace-identity-proof.md</code>) ranges over <code>S_Z x S_N</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_orbit_reduction.py"><code>computations/atom_orbit_reduction.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-orbit-trace-identity-proof.md"><code>docs/audits/2026-05-30-orbit-trace-identity-proof.md</code></a>) ranges over <code>S_Z x S_N</code>
 only — protons among protons, neutrons among neutrons — and its Lemma 1
 establishes it by showing such a permutation leaves the WORD unchanged. It says
 nothing about the arrangement <code>pnn</code> vs <code>npn</code>, which is a different word.</p>
@@ -1236,7 +1236,7 @@ crossing; every other ordering of the same multiset has >= 1 and generically
 more)" and concludes "the cheapest (canonical) one is always valid" — but the
 validity claim is the orbit identity, which only covers the orbit within which
 the word never changes. The comparison ACROSS orderings is left unjustified.</p>
-<p><strong>3. And it matters, measured</strong> (PR #4850, certified Frobenius pairing:
+<p><strong>3. And it matters, measured</strong> (<a href="https://github.com/litlfred/qou/pull/4850">PR #4850</a>, certified Frobenius pairing:
 tr_M(1) = 1, Markov M1 to 4e-16, constant M2 ratio to 6e-16; experimental proton
 anchor; live <code>y_lambda_at_q0_mpmath</code>):</p>
 <pre><code>T (1p2n)   tr_M(pnn) = tr_M(nnp) = 0.1040710573547   {pn:1, nn:1}
@@ -1261,14 +1261,14 @@ would itself need deriving, and which is NOT the <code>S_Z x S_N</code> symmetri
 <code>QOU/MassTheory/NucleonOrderingSymmetry.lean::sum_symmetrize_eq_nsmul</code>).</p>
 <p><strong>Do NOT</strong> pick an arrangement rule by which one lands nearest AME — that is the
 forbidden fit. Derive it or report the ambiguity.</p>
-<p>Reproducer: <code>computations/probes/nastokes_orbit_symmetric_readout_probe.py</code>
+<p>Reproducer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nastokes_orbit_symmetric_readout_probe.py"><code>computations/probes/nastokes_orbit_symmetric_readout_probe.py</code></a>
 (Part B) -> <code>nastokes-orbit-symmetric-readout.witness.json</code>.
-Audit: <code>docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md</code> s4, s7.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md"><code>docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md</code></a> s4, s7.</p>
 <hr>
-<h2>Update 2026-08-09 — PR #4851 (branch claude/canonical-ordering-dof-2026-08-09)</h2>
-<p>Audit: <code>docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md</code>
-Probe: <code>computations/probes/canonical_ordering_dof_probe.py</code> -> <code>canonical-ordering-dof.witness.json</code> (22/22, 41 s)
-Lean:  <code>QOU/MassTheory/CanonicalOrderingSaddle.lean</code> (sorry-free, 6 decls, axioms clean)</p>
+<h2>Update 2026-08-09 — <a href="https://github.com/litlfred/qou/pull/4851">PR #4851</a> (branch claude/canonical-ordering-dof-2026-08-09)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md"><code>docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md</code></a>
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical_ordering_dof_probe.py"><code>computations/probes/canonical_ordering_dof_probe.py</code></a> -> <code>canonical-ordering-dof.witness.json</code> (22/22, 41 s)
+Lean:  <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/CanonicalOrderingSaddle.lean"><code>QOU/MassTheory/CanonicalOrderingSaddle.lean</code></a> (sorry-free, 6 decls, axioms clean)</p>
 <h3>Q1 — LIVE IN PRODUCTION (settled)</h3>
 <p>mass_table_comprehensive.try_binding_symbolic_log_trace / try_binding_canonical
 -> binding_canonical(use_closed_form=True) -> closed_form_tau_M ->
@@ -1319,7 +1319,7 @@ Lean, ifaceProd_eq_of_ifaces_perm) but the multiset is NOT an isotope invariant
 freedom as (b_p, b_n) rather than removing it.</p>
 <p>Cross-check: two INDEPENDENT full H_{3A} trace pipelines reproduce the
 closed-form single-interface ratio -- Wenzl bridge / strict_averaged (1.1e-8)
-and #4850's y_lambda x Hoefsmit / bring_color_weighted (3.4e-14). Same-multiset
+and <a href="https://github.com/litlfred/qou/issues/4850">#4850</a>'s y_lambda x Hoefsmit / bring_color_weighted (3.4e-14). Same-multiset
 null floor 4.2e-10.</p>
 <h3>Scope</h3>
 <p>scope-(b) for candidate 1 ONLY. scope-(a) for the headline: nothing is
@@ -1335,7 +1335,7 @@ SIGN about interleaving. Until settled, "the ground state" is ambiguous.</li>
 <li>Prove or refute prop:ground-state-ordering. If right, production has the
 wrong arrangement for every A >= 4.</li>
 <li>Or build the observable to not depend on the arrangement (NOT the S_Z x S_N
-symmetrization -- #4850 proved that is the identity map).</li>
+symmetrization -- <a href="https://github.com/litlfred/qou/issues/4850">#4850</a> proved that is the identity map).</li>
 <li>Either way, declare the convention explicitly instead of leaving it in a list
 literal at closed_form_tau_M.py:290.</li>
 </ol>
@@ -1348,12 +1348,12 @@ wins for A &#x3C;= 3. Helper and proposition disagree at A = 3.</li>
 though 5He..12He are present.</li>
 </ul>
 <hr>
-<h2>Update — PR #4854 (2026-08-09): both "small separate items" settled. Bean stays OPEN.</h2>
+<h2>Update — <a href="https://github.com/litlfred/qou/pull/4854">PR #4854</a> (2026-08-09): both "small separate items" settled. Bean stays OPEN.</h2>
 <p>Diagnostic only. Production untouched; <strong>no published number changed</strong>.
-Probe <code>computations/probes/ground_state_ordering_a3_probe.py</code> ->
+Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ground_state_ordering_a3_probe.py"><code>computations/probes/ground_state_ordering_a3_probe.py</code></a> ->
 <code>ground-state-ordering-a3.witness.json</code>; audit
-<code>docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md</code>;
-Lean <code>QOU/MassTheory/TransferFactorCommute.lean</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md"><code>docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md</code></a>;
+Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TransferFactorCommute.lean"><code>QOU/MassTheory/TransferFactorCommute.lean</code></a>.</p>
 <h3>Item 1 — helper vs prop rule (iii) at A=3: classification (a), the HELPER is defective</h3>
 <p>Computed the proposition's OWN objective <code>Phi_q = sum_i log|V_i|</code> via the corpus
 implementation <code>_phi1_from_ordering_sym</code>, over EVERY arrangement, at the experimental
@@ -1397,7 +1397,7 @@ isotopes have absolute mass predictions") ranges over the POST-filter rows = {p,
 It passes precisely because the filter removed the rows it claims to cover -- true of
 the emitted rows, false of its own wording.</p>
 <p><strong>NOT REGENERATED</strong> (moves published numbers).</p>
-<h3>Three corrections to PR #4851 §2 / §3.4 — do not propagate</h3>
+<h3>Three corrections to <a href="https://github.com/litlfred/qou/pull/4851">PR #4851</a> §2 / §3.4 — do not propagate</h3>
 <ol>
 <li>Rust <code>HeckeEngine.ground_state_ordering</code> <strong>does not exist</strong> (no <code>ground_state</code>
 symbol in <code>tools/hecke-engine/src/</code>; <code>hecke_rust_bridge.compute_nucleus</code> is absent
@@ -1427,7 +1427,7 @@ turns on it.</li>
 and restate <code>all_A_leq_4_masses_computed</code> so its wording matches its range.</li>
 </ol>
 <hr>
-<h2>PR #4855 (2026-08-09) — <code>prop:ground-state-ordering</code> truth-value SETTLED, per clause</h2>
+<h2><a href="https://github.com/litlfred/qou/pull/4855">PR #4855</a> (2026-08-09) — <code>prop:ground-state-ordering</code> truth-value SETTLED, per clause</h2>
 <p>The corpus's <em>stated</em> selection rule turns out not to be a <code>Φ_q</code>-minimality
 rule at all, so reconciling the four ordering artefacts to it would relabel
 the arbitrariness rather than remove it.</p>
@@ -1453,8 +1453,8 @@ the arbitrariness rather than remove it.</p>
 <p><strong>Evidence.</strong> Exhaustive sweep over every <code>C(A,Z)</code> arrangement, <code>Z ≤ N</code>,
 <code>A ≤ 16</code> (128 sweeps, 55 588 evaluations, 131 s), at the experimental
 (proton) <code>q₀</code>, on <strong>both</strong> readouts (<code>Φ_nuc</code> bare chain; <code>Φ₁</code> with the
-<code>["e"]*Z</code> tail). Probe <code>computations/probes/ground_state_ordering_argmin_sweep.py</code>,
-witness <code>computations/ground-state-ordering-argmin-sweep.witness.json</code>,
+<code>["e"]*Z</code> tail). Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ground_state_ordering_argmin_sweep.py"><code>computations/probes/ground_state_ordering_argmin_sweep.py</code></a>,
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ground-state-ordering-argmin-sweep.witness.json"><code>computations/ground-state-ordering-argmin-sweep.witness.json</code></a>,
 cross-checked against <code>_phi1_from_ordering_sym</code> to 1.7e-55.</p>
 <ul>
 <li>Prescribed arrangement is argmin in <strong>17/62</strong> (<code>Φ_nuc</code>) / <strong>10/62</strong> (<code>Φ₁</code>)
@@ -1471,11 +1471,11 @@ commuting transfer factors) and a strict <em>loss</em> for sorted under <code>Φ
 a whole interval of <code>q</code> above 1 (numerically <code>1 &#x3C; q ≲ 1.22</code>, anchor well
 inside), via the certificate <code>RHS − LHS = (t−1)·(deg-20 poly with all coefficients positive)</code>, <code>t = √q</code>. <code>transferEigen_vieta</code> records the one
 conjunct of the original proposition that survives: <code>λ₊λ₋ = −1</code>.</p>
-<p>Audit: <code>docs/audits/2026-08-09-ground-state-ordering-truth-value.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-ground-state-ordering-truth-value.md"><code>docs/audits/2026-08-09-ground-state-ordering-truth-value.md</code></a>.</p>
 <p><strong>Bean stays OPEN.</strong> The precondition is now settled, but the underlying gap
 is not: which ordering production should use is still underived and is the
 owner's call. No production behaviour was changed and no published number
-moved by #4855.</p>
+moved by <a href="https://github.com/litlfred/qou/issues/4855">#4855</a>.</p>
 <h2>2026-09-04 — NARROWED: real for tr_M, nearly irrelevant for B</h2>
 <p>This bean's measurement stands: <code>tr_M</code> tracks the interface multiset and moves
 20-36 % across orderings of the same <code>(Z,N)</code>. But for the BINDING law that
@@ -1508,10 +1508,10 @@ open question lives. Off the owner-gated queue; merge the question into Cluster 
 <h2>✅ ANSWERED AND DISCLOSED — closing (checked 2026-09-05)</h2>
 <p>This bean's question is settled, in the only way a non-derivable DOF can be:
 characterised, measured, and disclosed. Carrier is
-<code>computations/probes/canonical_ordering_dof_probe.py</code> + witness
-<code>computations/probes/canonical-ordering-dof.witness.json</code> + audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical_ordering_dof_probe.py"><code>computations/probes/canonical_ordering_dof_probe.py</code></a> + witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical-ordering-dof.witness.json"><code>computations/probes/canonical-ordering-dof.witness.json</code></a> + audit
 <a href="../docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md"><code>2026-08-09-canonical-ordering-dof-production-impact.md</code></a>,
-with Lean in <code>QOU/MassTheory/NucleonOrderingSymmetry.lean</code>.</p>
+with Lean in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/NucleonOrderingSymmetry.lean"><code>QOU/MassTheory/NucleonOrderingSymmetry.lean</code></a>.</p>
 <p><strong>Q1 — is it live in production?</strong> Yes, and traced by <em>inspecting source</em>
 rather than by assertion: <code>mass_table_comprehensive.try_binding_*</code> →
 <code>binding_canonical(use_closed_form=True)</code> → <code>closed_form_tau_M</code> →
@@ -1550,12 +1550,12 @@ proposed default there — <em>disclose, do not pick</em>. An ordering that is p
 <strong>not an extremum</strong> cannot be selected by principle, and selecting one because
 it reproduces AME is the fit the audit explicitly refuses. Closing here; the
 live question is D1.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1563,9 +1563,9 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <p>Re-close it when the work its body names is actually done.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 63 Update (PR #8257)</h2>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code>, Commit 1 <code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code>, <code>scriptHash: 1bf530249a70</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

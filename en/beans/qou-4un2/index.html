@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T14:08:26Z">2026-08-28 14:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:31:35Z">2026-11-29 10:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1228,7 +1228,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured 2026-08-28, on origin/main at cdbdc84af1</h2>
-<p>The <code>migrate(q0) batch*</code> sweep (bean <code>qou-1c4y</code>, still <strong>in-progress</strong>) regenerates
+<p>The <code>migrate(q0) batch*</code> sweep (bean <a href="../qou-1c4y/"><code>qou-1c4y</code></a>, still <strong>in-progress</strong>) regenerates
 witnesses through producers that do not emit provenance. Those producers write a
 witness WITHOUT the top-level fields, so the regeneration DELETES them.</p>
 <p>Method: for each of the 9 <code>migrate(q0) batch*</code> commits, diff every modified
@@ -1244,11 +1244,11 @@ per-field: scriptFile 17, commitSha 17, engine 16, auditOnly 15
 3563e08910  present: NONE          &#x3C;- migrate(q0) batch 4
 253e2ffaf5  present: NONE          &#x3C;- still gone on main today
 </code></pre>
-<p>I found this on 2026-08-23 while regression-testing #5517: a fresh run of that
+<p>I found this on 2026-08-23 while regression-testing <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>: a fresh run of that
 producer dropped exactly those four fields, so I DECLINED to commit the
 regeneration. The migration sweep committed it five days later.</p>
 <h2>Why no gate caught it</h2>
-<p><code>computations/witness_provenance_attribution_audit.py</code>, line 12, in its own words:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_provenance_attribution_audit.py"><code>computations/witness_provenance_attribution_audit.py</code></a>, line 12, in its own words:</p>
 <blockquote>
 <p>"no <code>scriptFile</code> at all are invisible to the method, because there is
 nothing to [attribute]"</p>
@@ -1266,7 +1266,7 @@ had the field. <strong>17 is the defensible number</strong> (per-file before/aft
 <p>These are AGENTS.md "bare producers": the provenance on disk was added
 downstream, so re-running one destroys it. That is already recorded as a hazard
 in the idle-pass witness policy. What is new here is that a <em>bulk sweep</em> is now
-executing that hazard at scale, unattended, and <code>qou-1c4y</code> has more batches to
+executing that hazard at scale, unattended, and <a href="../qou-1c4y/"><code>qou-1c4y</code></a> has more batches to
 run.</p>
 <h2>Next honest step (ordered)</h2>
 <ol>
@@ -1285,15 +1285,15 @@ Step 4 is per-producer and is the real fix.</p>
 <hr>
 <h2>2026-08-28 follow-up: the population at risk, and TWO corrections to my own method</h2>
 <h3>Correction 1 — urgency. The batch sweep already converged.</h3>
-<p>I first wrote "qou-1c4y is in-progress, so more batches will do the same". Precisely:
+<p>I first wrote "<a href="../qou-1c4y/">qou-1c4y</a> is in-progress, so more batches will do the same". Precisely:
 the <code>migrate(q0) batch*</code> commits ran on 2026-08-24 and ended at batch 8/9
 ("iteration at practical convergence", "final fixed-point writes"). The 17 are
 <strong>static damage, not a growing count.</strong></p>
-<p>The live hazard is different and still real: PR #5818 (MERGED) re-partitioned the
+<p>The live hazard is different and still real: <a href="https://github.com/litlfred/qou/pull/5818">PR #5818</a> (MERGED) re-partitioned the
 remaining reroute into 12 producers that are safe alone, 5 BLOCKED by a straddle,
-4 proton, 3 unlabelled — and recorded them in <code>qou-aj91</code> <strong>to be picked up cold</strong>.
+4 proton, 3 unlabelled — and recorded them in <a href="../qou-aj91/"><code>qou-aj91</code></a> <strong>to be picked up cold</strong>.
 Each reroute is a producer RE-RUN, which is the operation that deletes provenance.
-So the next agent on <code>qou-aj91</code> walks into this unless step 1 lands first.
+So the next agent on <a href="../qou-aj91/"><code>qou-aj91</code></a> walks into this unless step 1 lands first.
 Nobody is holding that work right now, so this is pre-emptive, not a collision.</p>
 <h3>Correction 2 — diagnosis. All 17 are bare; my "4 exceptions" were a grep artifact.</h3>
 <p>I measured that 4 of the 17 casualties DO use <code>WitnessBuilder</code>, which would have
@@ -1305,7 +1305,7 @@ meant the emitter itself can drop provenance — a much worse finding. It is wro
 Re-measured through <code>_source_normalise.code_only</code> (comments and docstrings blanked):</p>
 <pre><code>17 casualties: 17 bare, 0 use WitnessBuilder
 </code></pre>
-<p>This is exactly the defect class PR #5818 built <code>code_only</code> for — a name in a
+<p>This is exactly the defect class <a href="https://github.com/litlfred/qou/pull/5818">PR #5818</a> built <code>code_only</code> for — a name in a
 comment is not a usage — and I walked into it with the module already on main.
 (An earlier pass also resolved producers by <code>rglob(base)[0]</code>, arbitrary among
 duplicate basenames; re-run with sibling-preferring resolution the casualty
@@ -1320,7 +1320,7 @@ no scriptFile at all                                  :  325
 producer unresolvable / ambiguous                     :    8
 </code></pre>
 <p>So the 17 are the realised part of a <strong>281-witness</strong> exposure. Any sweep that
-re-runs producers — the <code>qou-aj91</code> reroute, an idle-pass witness refresh, a
+re-runs producers — the <a href="../qou-aj91/"><code>qou-aj91</code></a> reroute, an idle-pass witness refresh, a
 convention migration — draws from that pool.</p>
 <p><strong>The 8 unresolvable are a separate small finding</strong>: <code>scriptFile</code> names a producer
 that is not uniquely locatable, so provenance is recorded but not followable.</p>
@@ -1333,8 +1333,8 @@ none of which currently touch <code>WitnessBuilder</code>.</p>
 <hr>
 <h2>2026-08-28 — CORRECTION 3: step 1 was designed at the wrong layer, and a guard already exists</h2>
 <p>Corpus-grepped before writing the guard, per the checklist. <strong>It already exists</strong>:
-<code>_check_producer_takeover</code> in <code>tools/qou-substrate/python/qou_substrate/witness.py</code>
-(bean <code>qou-okl8</code>), with its own test file and a
+<code>_check_producer_takeover</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a>
+(bean <a href="../qou-okl8/"><code>qou-okl8</code></a>), with its own test file and a
 <code>QOU_WITNESS_ALLOW_PRODUCER_TAKEOVER</code> override. It raises with, literally,
 <em>"drops N field(s) the committed one carries"</em>.</p>
 <p>It cannot catch this class, for a reason that invalidates my step 1 as written.</p>
@@ -1353,12 +1353,12 @@ if PurePath(old).name == PurePath(new).name: return
 </code></pre>
 <p>The second is deliberate and documented: <em>"The same producer dropping a field is
 schema evolution and is not this function's business."</em> That is the right scope
-for <code>qou-okl8</code> (producer TAKEOVER) and the wrong scope for this bean (provenance
+for <a href="../qou-okl8/"><code>qou-okl8</code></a> (producer TAKEOVER) and the wrong scope for this bean (provenance
 DELETION by the owning producer).</p>
 <h3>Revised step 1 — one tree-level ratchet, replacing steps 1 AND 2</h3>
 <p>The check must be independent of how a producer writes, so it belongs where the
 repo already puts this idiom: a <strong>pre-commit ratchet over the tree</strong>, alongside
-the raw-float64 and float64-padding ratchets in <code>scripts/precision-gates.sh</code>.</p>
+the raw-float64 and float64-padding ratchets in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>.</p>
 <pre><code>for each changed *.witness.json:
     committed = git show HEAD:&#x3C;path>
     if any of (scriptFile, commitSha, engine, auditOnly) present in
@@ -1385,13 +1385,13 @@ scopes.</p>
 <li>route the 281 through WitnessBuilder                   (was step 4, the real fix)</li>
 </ol>
 <ul>
-<li><strong>Round 94 (<code>litlfred/qou#8424</code>)</strong>: Advanced in <code>feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1</code> (Commit 1 <code>c1698951b30460bb111c1e97552482f0b0622bd0</code>, Commit 2 <code>5a166eac86b999ab31c9bdd39f5908e1c848e122</code>, probe sha256 <code>1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb</code>).</li>
+<li><strong>Round 94 (<a href="https://github.com/litlfred/qou/issues/8424"><code>litlfred/qou#8424</code></a>)</strong>: Advanced in <code>feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/c1698951b30460bb111c1e97552482f0b0622bd0"><code>c1698951b30460bb111c1e97552482f0b0622bd0</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/5a166eac86b999ab31c9bdd39f5908e1c848e122"><code>5a166eac86b999ab31c9bdd39f5908e1c848e122</code></a>, probe sha256 <code>1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<h2>2026-11-29 — fix in PR #10312 (Stability drain)</h2>
+<h2>2026-11-29 — fix in <a href="https://github.com/litlfred/qou/pull/10312">PR #10312</a> (Stability drain)</h2>
 <p><a href="https://github.com/litlfred/qou/pull/10312">https://github.com/litlfred/qou/pull/10312</a></p>
-<p>Merged in #10312.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/issues/10312">#10312</a>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-29T21:12:39Z">2026-09-29 21:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:06Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1220,28 +1220,28 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Measured 2026-09-29 on main <code>32cb188c0</code>:</strong> <code>references.bib</code> holds <strong>512</strong>
-<code>@</code> entries; <code>folio/schema/references.ts</code> exports <strong>889</strong>. The header says
+<p><strong>Measured 2026-09-29 on main <a href="https://github.com/litlfred/qou/commit/32cb188c0"><code>32cb188c0</code></a>:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> holds <strong>512</strong>
+<code>@</code> entries; <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>folio/schema/references.ts</code></a> exports <strong>889</strong>. The header says
 <em>"AUTO-GENERATED from folio/schema/references.ts — do not edit manually"</em>, so
 377 entries are missing from what LaTeX sees, and some existing entries differ
 too (e.g. <code>garoufalidis2004</code>'s note names an <code>uploads/</code> path that
 <code>references.ts</code> now gives as <code>library/</code>).</p>
-<p><strong>Why it was not fixed in passing.</strong> PR #7487 changed one entry
+<p><strong>Why it was not fixed in passing.</strong> <a href="https://github.com/litlfred/qou/pull/7487">PR #7487</a> changed one entry
 (<code>leitner2026</code>) and patched only its 2 lines. A full regeneration would have
 swept 377 unrelated entries into that PR.</p>
 <p><strong>How to regenerate.</strong> The platform's <code>export-bibtex.ts</code> needs qou's
 reference registry configured first. Run bare, it throws <em>"Reference registry
-not configured"</em>. A wrapper that does what <code>scripts/run-validate.ts</code> does
+not configured"</em>. A wrapper that does what <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> does
 works:</p>
 <pre><code>configureReferenceRegistry({ references, referenceMap, CSLEntrySchema })
 // then run folio-assistant/cat-harness/content/pipeline/export-bibtex.ts --out references.bib
 </code></pre>
 <p>No qou script does this today, which is probably why the file drifted. The
-same thing happened once before: <code>qou-p8zx</code> recorded "references.bib was
+same thing happened once before: <a href="../qou-p8zx/"><code>qou-p8zx</code></a> recorded "references.bib was
 stale" and fixed it by hand.</p>
 <p><strong>Done when:</strong></p>
 <ul>
-<li>A committed qou command regenerates <code>references.bib</code>.</li>
+<li>A committed qou command regenerates <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>.</li>
 <li>The file is regenerated with it, and the diff is reviewed. It will be large
 and needs a look at LaTeX output for new or changed entries.</li>
 <li>Something (a gate, or a check in <code>run-validate</code>) fails when the <code>.bib</code>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T21:42:27Z">2026-08-24 21:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:59Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Provenance: the generalization of a defect found and fixed in PR #5723</h2>
+<h2>Provenance: the generalization of a defect found and fixed in <a href="https://github.com/litlfred/qou/pull/5723">PR #5723</a></h2>
 <p><code>tr_m_q_hecke_seminormal</code> resolves PROTON (undeclared ⇒ runtime default) while
 its <code>REF_WITNESS</code> was the base-name <code>atomic-tr-m-mpfr-50dps.witness.json</code>, which
 is <code>ideal_muon</code>. A proton-pinned twin sat beside it, unread. Measured:</p>
@@ -1232,9 +1232,9 @@ helium-3    2.5171e-7       3.31e-51
 <p>The two routes agree EXACTLY. The entire "~1e-7 methodological discrepancy" that
 producer had reported for its whole existence was the 11.5 ppb mu-p q0 gap,
 amplified ~n-fold because tr_M is a product over ~n crossings. I initially wrote
-that residual up as REAL STRUCTURE and retracted it (PR #5723).</p>
-<p><strong>It is not a one-off.</strong> <code>computations/audits/reference_anchor_straddle_audit.py</code>
-(new, in #5723) reports <strong>120 straddles</strong> corpus-wide, of which:</p>
+that residual up as REAL STRUCTURE and retracted it (<a href="https://github.com/litlfred/qou/pull/5723">PR #5723</a>).</p>
+<p><strong>It is not a one-off.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/reference_anchor_straddle_audit.py"><code>computations/audits/reference_anchor_straddle_audit.py</code></a>
+(new, in <a href="https://github.com/litlfred/qou/issues/5723">#5723</a>) reports <strong>120 straddles</strong> corpus-wide, of which:</p>
 <pre><code>11 producers read atomic-tr-m-mpfr-50dps.witness.json (muon) at the proton pin
    -- the SAME defect, with the SAME twin available and unread
 12 producers total are fixable TODAY because an anchor-matched twin exists
@@ -1260,7 +1260,7 @@ discriminator, not the mismatch alone.</p>
 <p>The producer computed in float64, whose error was the SAME ORDER as the straddle.
 A wrong answer sitting under a noise floor of its own size is invisible to every
 check that reads the number. It became legible only once the arithmetic went
-exact (#5714 measured the kernel at ~14 digits; #5723 drained three consumers).
+exact (<a href="https://github.com/litlfred/qou/issues/5714">#5714</a> measured the kernel at ~14 digits; <a href="https://github.com/litlfred/qou/issues/5723">#5723</a> drained three consumers).
 So the population at risk is precisely the one that cannot be found by looking at
 results -- which is the argument for the detector rather than for spot fixes.</p>
 <h2>Measurement discipline note: the first count was 214 and was the wrong question</h2>
@@ -1268,8 +1268,8 @@ results -- which is the argument for the detector rather than for spot fixes.</p
 <p>(1) the producer reads <code>q-pinning-50-digit.witness.json</code> to OBTAIN q0 -- that
 string IS the muon anchor's definition, so it COMPUTES AT MUON while
 <code>resolve_q0_anchor</code> reports the proton default. A mislabel, the documented
-<code>qou-aj91</code> class (~85 producers), already being fixed on the stamping side
-by PR #5699. It swamped the result 200:1.
+<a href="../qou-aj91/"><code>qou-aj91</code></a> class (~85 producers), already being fixed on the stamping side
+by <a href="https://github.com/litlfred/qou/pull/5699">PR #5699</a>. It swamped the result 200:1.
 (2) the producer computes at its own pin and COMPARES ITS RESULT against a
 reference at the other pin -- this bean.</p>
 <p>Only (2) is the question here. Anchor-defining sources and audit tooling (which
@@ -1295,7 +1295,7 @@ LAYER IS CORRECT for this probe. MUON -- do not 'fix' this by moving the probe t
 the proton pin." It is a probe ABOUT the straddle. Left alone.</p>
 <p><strong>But its stated REASON is stale</strong>: it says regenerating the input at the proton
 pin "is part of the bulk migration that is explicitly GATED behind bean
-qou-1c4y". The proton twin <code>atomic-tr-m-mpfr-50dps-proton.witness.json</code> was
+<a href="../qou-1c4y/">qou-1c4y</a>". The proton twin <code>atomic-tr-m-mpfr-50dps-proton.witness.json</code> was
 created 2026-08-08 and covers the same five atoms; the probe was last touched
 2026-08-16. No regeneration is needed and none is gated. The conclusion may still
 stand -- a straddle probe needs the straddle -- but the justification does not.</p>

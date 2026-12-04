@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:27Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ni4b/">GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open</a> <code>qou-ni4b</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ni4b/">GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open</a> <a href="../qou-ni4b/"><code>qou-ni4b</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 <p>Framing-phase route to the strong-CP angle θ_QCD
 (branch <code>claude/theta-qcd-framing-phase-2026-08-02</code>,
 <code>folio/quantum-observable-universe/appendix-standard-model/theta-qcd-framing-cp.lean</code>,
-audit <code>docs/audits/2026-08-02-theta-qcd-framing-phase-cp-route.md</code>).</p>
+audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-theta-qcd-framing-phase-cp-route.md"><code>docs/audits/2026-08-02-theta-qcd-framing-phase-cp-route.md</code></a>).</p>
 <p>PROVED sorry-free: bar-symmetry (CP-even) ∧ pure-phase ⟹ Θ²=1 ⟹ θ∈{0,π}
 (<code>framingPhase_eq_pm_one</code>); q-power framing phases are automatically pure
 phases (<code>purePhase_qpow</code>); CP-even(qⁿ) ⟺ q^{2n}=1 (<code>cpEven_qpow_iff</code>, at real
@@ -1254,14 +1254,14 @@ small nonzero residual (or an exact-zero + its correction) is open.</p>
 <p>Next honest step: derive the SU(3) colour-singlet projection and check whether
 it forces the summed writhe over the three tubes to zero (⟹ instance of the
 class ⟹ θ∈{0,π}). Gated on the open SU(3) sector.</p>
-<h2>🔥 Roast (2026-09-03, qou-bsu0)</h2>
+<h2>🔥 Roast (2026-09-03, <a href="../qou-bsu0/">qou-bsu0</a>)</h2>
 <p>(i) Needs an instance of <code>ColorSectorCPEven</code> — a colour-singlet writhe cancellation over the 9 = 3×3 tubes, since one T(2,9) gluon knot has writhe 9 — after which θ ∈ {0, π} follows (<code>framingPhase_eq_pm_one</code>, <code>ThetaQcdFramingCp.lean</code>, sorry-free); and, separately, the smallness |θ| &#x3C; 10⁻¹⁰, which {0, π} does not address.
 (ii) Excluded: nothing beyond the discrete ceiling; no route to smallness is even proposed anywhere in the corpus.
 (iii) Trap: supplying <code>instance : ColorSectorCPEven</code> by fiat (anti-laundering); reading θ = 0 at real q₀ (<code>cpEven_qpow_iff</code> forces n = 0) as a solution of strong CP — it is the hypothesis restated; an axion-like field added by hand.
-(iv) Next: derive the SU(3) colour-singlet projection and check whether it forces the summed writhe to zero (<code>qou-ni4b</code>). Not near-term.
+(iv) Next: derive the SU(3) colour-singlet projection and check whether it forces the summed writhe to zero (<a href="../qou-ni4b/"><code>qou-ni4b</code></a>). Not near-term.
 (v) Forecast: one algebraic step done, no foothold on smallness; the hardest open problem in this sector.
-Tower status [reading: qou-ggdk]: ORDER-ZERO-ONLY — the framing phase q^{w·c} is a per-crossing datum; the bar involution is fibre-level (Habiro), so CP-evenness is naturally a bar-parity statement about the full colour-sector Markov trace over all partitions — not formulated.</p>
-<h2>Progress update 2026-11-16 (PR #8139, <code>0435e799b9eb320f989c979717153b33245cefc1</code>)</h2>
+Tower status [reading: <a href="../qou-ggdk/">qou-ggdk</a>]: ORDER-ZERO-ONLY — the framing phase q^{w·c} is a per-crossing datum; the bar involution is fibre-level (Habiro), so CP-evenness is naturally a bar-parity statement about the full colour-sector Markov trace over all partitions — not formulated.</p>
+<h2>Progress update 2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8139">PR #8139</a>, <a href="https://github.com/litlfred/qou/commit/0435e799b9eb320f989c979717153b33245cefc1"><code>0435e799b9eb320f989c979717153b33245cefc1</code></a>)</h2>
 <p>Upgraded the strong-CP framing route from <code>ORDER-ZERO-ONLY</code> to the full-tower 3-strand Wedderburn Markov trace $\Theta_{\mathrm{tower}}(w; q) = \sum_{\lambda \vdash 3} y_\lambda(q)\chi_\lambda(T_w; q)$ in <code>folio/quantum-observable-universe/lean/QOU/StandardModel/ThreeStrandColourTowerCP.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> custom axioms) and verified at 50 dps in <code>computations/probes/three_strand_colour_tower_cp_probe.py</code>:</p>
 <ul>
 <li><code>SingletTubeConfig</code>, <code>mirrorConfig</code>, <code>totalWrithe_mirror_eq_self_iff</code>, <code>totalWrithe_eq_zero_of_balanced</code>, <code>mirrorConfig_eq_self_of_balanced</code>: proves that a $3$-tube + $3$-antitube configuration has bar-symmetric total writhe iff $\sum_{a=1}^3 (w_a + \bar{w}_a) = 0$.</li>

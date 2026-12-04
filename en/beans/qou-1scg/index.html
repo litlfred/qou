@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:55:45Z">2026-11-23 20:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <a href="../qou-xip2/"><code>qou-xip2</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1229,22 +1229,22 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p><strong>Theme:</strong> Precision Gates, Float64/mpf Serialization &#x26; Witness Provenance Hygiene
 <strong>Rationale:</strong> Fixes blocking precision/q0-anchor/provenance ratchets at producer level (>=50-80 dps mpmath, zero float64).
-<strong>Child Beans (13):</strong> <code>qou-y7ek</code>, <code>qou-f64g</code>, <code>qou-ke35</code>, <code>qou-lz8f</code>, <code>qou-qrsp</code>, <code>qou-w3dm</code>, <code>qou-q0rf</code>, <code>qou-sogb</code>, <code>qou-j540</code>, <code>qou-5c64</code>, <code>qou-brkp</code>, <code>qou-jdrx</code>, <code>qou-w1u2</code></p>
+<strong>Child Beans (13):</strong> <a href="../qou-y7ek/"><code>qou-y7ek</code></a>, <a href="../qou-f64g/"><code>qou-f64g</code></a>, <a href="../qou-ke35/"><code>qou-ke35</code></a>, <a href="../qou-lz8f/"><code>qou-lz8f</code></a>, <a href="../qou-qrsp/"><code>qou-qrsp</code></a>, <a href="../qou-w3dm/"><code>qou-w3dm</code></a>, <a href="../qou-q0rf/"><code>qou-q0rf</code></a>, <a href="../qou-sogb/"><code>qou-sogb</code></a>, <a href="../qou-j540/"><code>qou-j540</code></a>, <a href="../qou-5c64/"><code>qou-5c64</code></a>, <a href="../qou-brkp/"><code>qou-brkp</code></a>, <a href="../qou-jdrx/"><code>qou-jdrx</code></a>, <a href="../qou-w1u2/"><code>qou-w1u2</code></a></p>
 <h3>Prioritized Beans in This Batch</h3>
 <ul>
-<li><strong><code>qou-y7ek</code></strong> (<code>high</code>, <code>todo</code>) — PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -> &#x3C; 1e-80 on m_p/m_e -> q_0, q_2t) <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
-<li><strong><code>qou-f64g</code></strong> (<code>high</code>, <code>in-progress</code>) — INFRA (gated + measured): float64 entry points in mpmath probes — 17546 hits, 4 prior beans, no gate until now</li>
-<li><strong><code>qou-ke35</code></strong> (<code>high</code>, <code>todo</code>) — The mpf migration of the constant modules is HALF DONE, and a consumer that never raises mp.dps now records 15 digits where it used to record 17</li>
-<li><strong><code>qou-lz8f</code></strong> (<code>high</code>, <code>in-progress</code>) — A producer that cannot serialize an mpf DESTROYS its witness on every run — 38 candidates, and qou-geqa's crash class refills</li>
-<li><strong><code>qou-qrsp</code></strong> (<code>high</code>, <code>in-progress</code>) — PRODUCER FIX: 37 of 45 measured producers re-pad float64 on re-run (qou-gqt5 follow-up)</li>
-<li><strong><code>qou-w3dm</code></strong> (<code>high</code>, <code>in-progress</code>) — MAIN-SIDE: ~508 of 2749 witnesses carry a drifted scriptHash (18%)</li>
-<li><strong><code>qou-q0rf</code></strong> (<code>high</code>, <code>todo</code>) — The q0-anchor refill ratchet is RED on main (NEW 147) — and the arrival rate, not the backlog, is the thing to fix <em>(Rule 13a: 0-instance classes: <code>Stripped</code>)</em></li>
-<li><strong><code>qou-sogb</code></strong> (<code>high</code>, <code>todo</code>) — r5-full-canonical-knot-solver: scriptHash MATCHES and 733 fields move deterministically — the documented ''diff the producer first'' check says safe and is wrong <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
-<li><strong><code>qou-j540</code></strong> (<code>high</code>, <code>in-progress</code>) — prop:demand-stability is marked verified against a float64 witness blind at Z=82 — and its successor is not a drop-in replacement</li>
-<li><strong><code>qou-5c64</code></strong> (<code>high</code>, <code>todo</code>) — binding-single-pipeline-comparison is 3 months stale and RED when re-run — 2 assertions flip, one column moves 69x, and the float64 drain is blocked behind it <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
-<li><strong><code>qou-brkp</code></strong> (<code>high</code>, <code>todo</code>) — BUG (fixed) + stale witness: a dps remediation broke 2 producers, and its own gate reported them clean</li>
-<li><strong><code>qou-jdrx</code></strong> (<code>high</code>, <code>todo</code>) — VS-2 (P0 Substrate &#x26; Facade): Export 50-dps q_2t Pin, Drain Muon/Proton Pin Straddle, and Excise Float64 Constants in Core Facades</li>
-<li><strong><code>qou-w1u2</code></strong> (<code>high</code>, <code>todo</code>) — Regenerate Stale Upstream Dashboard Witnesses &#x26; Add add_upstream() Provenance</li>
+<li><strong><a href="../qou-y7ek/"><code>qou-y7ek</code></a></strong> (<code>high</code>, <code>todo</code>) — PPQ-1 (L1): 80-dps Newton Anchor Round-Trip Polish (2.85 ppt -> &#x3C; 1e-80 on m_p/m_e -> q_0, q_2t) <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><a href="../qou-f64g/"><code>qou-f64g</code></a></strong> (<code>high</code>, <code>in-progress</code>) — INFRA (gated + measured): float64 entry points in mpmath probes — 17546 hits, 4 prior beans, no gate until now</li>
+<li><strong><a href="../qou-ke35/"><code>qou-ke35</code></a></strong> (<code>high</code>, <code>todo</code>) — The mpf migration of the constant modules is HALF DONE, and a consumer that never raises mp.dps now records 15 digits where it used to record 17</li>
+<li><strong><a href="../qou-lz8f/"><code>qou-lz8f</code></a></strong> (<code>high</code>, <code>in-progress</code>) — A producer that cannot serialize an mpf DESTROYS its witness on every run — 38 candidates, and <a href="../qou-geqa/">qou-geqa</a>'s crash class refills</li>
+<li><strong><a href="../qou-qrsp/"><code>qou-qrsp</code></a></strong> (<code>high</code>, <code>in-progress</code>) — PRODUCER FIX: 37 of 45 measured producers re-pad float64 on re-run (<a href="../qou-gqt5/">qou-gqt5</a> follow-up)</li>
+<li><strong><a href="../qou-w3dm/"><code>qou-w3dm</code></a></strong> (<code>high</code>, <code>in-progress</code>) — MAIN-SIDE: ~508 of 2749 witnesses carry a drifted scriptHash (18%)</li>
+<li><strong><a href="../qou-q0rf/"><code>qou-q0rf</code></a></strong> (<code>high</code>, <code>todo</code>) — The q0-anchor refill ratchet is RED on main (NEW 147) — and the arrival rate, not the backlog, is the thing to fix <em>(Rule 13a: 0-instance classes: <code>Stripped</code>)</em></li>
+<li><strong><a href="../qou-sogb/"><code>qou-sogb</code></a></strong> (<code>high</code>, <code>todo</code>) — r5-full-canonical-knot-solver: scriptHash MATCHES and 733 fields move deterministically — the documented ''diff the producer first'' check says safe and is wrong <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><a href="../qou-j540/"><code>qou-j540</code></a></strong> (<code>high</code>, <code>in-progress</code>) — prop:demand-stability is marked verified against a float64 witness blind at Z=82 — and its successor is not a drop-in replacement</li>
+<li><strong><a href="../qou-5c64/"><code>qou-5c64</code></a></strong> (<code>high</code>, <code>todo</code>) — binding-single-pipeline-comparison is 3 months stale and RED when re-run — 2 assertions flip, one column moves 69x, and the float64 drain is blocked behind it <em>(Rule 13a: Rule 13a <code>stays open</code>/conjecture guard)</em></li>
+<li><strong><a href="../qou-brkp/"><code>qou-brkp</code></a></strong> (<code>high</code>, <code>todo</code>) — BUG (fixed) + stale witness: a dps remediation broke 2 producers, and its own gate reported them clean</li>
+<li><strong><a href="../qou-jdrx/"><code>qou-jdrx</code></a></strong> (<code>high</code>, <code>todo</code>) — VS-2 (P0 Substrate &#x26; Facade): Export 50-dps q_2t Pin, Drain Muon/Proton Pin Straddle, and Excise Float64 Constants in Core Facades</li>
+<li><strong><a href="../qou-w1u2/"><code>qou-w1u2</code></a></strong> (<code>high</code>, <code>todo</code>) — Regenerate Stale Upstream Dashboard Witnesses &#x26; Add add_upstream() Provenance</li>
 </ul>
 <h3>Worker Protocol</h3>
 <ul>
@@ -1252,14 +1252,14 @@ details.bb-more > .bb-log-list {
 <li>Never mark a bean <code>completed</code> while an uninstantiated conjecture <code>class</code> or explicit <code>stays open</code> item remains (AGENTS.md Rule 13a).</li>
 <li>Enforce single-thread CPU caps (<code>LEAN_NUM_THREADS=1</code>, <code>nice -n 15</code>), zero float64 (<code>mpmath</code> >= 50-80 dps), and zero fitting.</li>
 </ul>
-<h2>2026-11-23 — Worker 31 Q-Drain-1 Audit Completed against origin/main (<code>e330ab6aa04</code>)</h2>
-<p>Audited all 13 child beans against <code>origin/main</code> (<code>e330ab6aa04</code>) and <code>docs/coordination/owner-rulings.md</code> (strictly enforcing Rule 13a):</p>
+<h2>2026-11-23 — Worker 31 Q-Drain-1 Audit Completed against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
+<p>Audited all 13 child beans against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>) and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> (strictly enforcing Rule 13a):</p>
 <ul>
-<li><strong>Completed (1/13):</strong> <code>qou-j540</code> (100% landed via PR <code>#8048</code> <code>47627a8a27b</code> / <code>3a4601493f4</code> in <code>demand-stability.{ts,md}</code>).</li>
-<li><strong>Narrowed &#x26; updated with exact <code>origin/main</code> provenance &#x26; applicability rescopes (12/13):</strong> <code>qou-y7ek</code>, <code>qou-f64g</code>, <code>qou-ke35</code>, <code>qou-lz8f</code>, <code>qou-qrsp</code>, <code>qou-w3dm</code>, <code>qou-q0rf</code>, <code>qou-sogb</code>, <code>qou-5c64</code>, <code>qou-brkp</code>, <code>qou-jdrx</code> (rescoped against #8554/#8591/<code>qou-aemx</code> rulings), <code>qou-w1u2</code> (3/7 <code>scriptHash</code> in sync, 4/7 drifted + <code>add_upstream()</code> measured).</li>
+<li><strong>Completed (1/13):</strong> <a href="../qou-j540/"><code>qou-j540</code></a> (100% landed via PR <a href="https://github.com/litlfred/qou/issues/8048"><code>#8048</code></a> <a href="https://github.com/litlfred/qou/commit/47627a8a27b"><code>47627a8a27b</code></a> / <a href="https://github.com/litlfred/qou/commit/3a4601493f4"><code>3a4601493f4</code></a> in <code>demand-stability.{ts,md}</code>).</li>
+<li><strong>Narrowed &#x26; updated with exact <code>origin/main</code> provenance &#x26; applicability rescopes (12/13):</strong> <a href="../qou-y7ek/"><code>qou-y7ek</code></a>, <a href="../qou-f64g/"><code>qou-f64g</code></a>, <a href="../qou-ke35/"><code>qou-ke35</code></a>, <a href="../qou-lz8f/"><code>qou-lz8f</code></a>, <a href="../qou-qrsp/"><code>qou-qrsp</code></a>, <a href="../qou-w3dm/"><code>qou-w3dm</code></a>, <a href="../qou-q0rf/"><code>qou-q0rf</code></a>, <a href="../qou-sogb/"><code>qou-sogb</code></a>, <a href="../qou-5c64/"><code>qou-5c64</code></a>, <a href="../qou-brkp/"><code>qou-brkp</code></a>, <a href="../qou-jdrx/"><code>qou-jdrx</code></a> (rescoped against <a href="https://github.com/litlfred/qou/issues/8554">#8554</a>/#8591/<a href="../qou-aemx/"><code>qou-aemx</code></a> rulings), <a href="../qou-w1u2/"><code>qou-w1u2</code></a> (3/7 <code>scriptHash</code> in sync, 4/7 drifted + <code>add_upstream()</code> measured).</li>
 </ul>
 <h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>qou-hksc</code> -> <code>qou-5vkl</code>. An epic's parent must be a milestone; the old parent <code>qou-hksc</code> is a session epic whose parent is the milestone <code>qou-5vkl</code>. Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
+<p>Parent <a href="../qou-hksc/"><code>qou-hksc</code></a> -> <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. An epic's parent must be a milestone; the old parent <a href="../qou-hksc/"><code>qou-hksc</code></a> is a session epic whose parent is the milestone <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. Same rule as the owner-approved 2026-11-22 cleanup in <a href="../qou-w3yy/"><code>qou-w3yy</code></a> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
 
 
 </section>

@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T17:40:00Z">2026-08-07 17:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T17:34:00Z">2026-11-24 17:34 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-pvu4/">GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)</a> <code>qou-pvu4</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-pvu4/">GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)</a> <a href="../qou-pvu4/"><code>qou-pvu4</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Scope sharpened, 2026-08-07 (second pass on qou-lsp9)</h2>
+<h2>Scope sharpened, 2026-08-07 (second pass on <a href="../qou-lsp9/">qou-lsp9</a>)</h2>
 <p>Do NOT retry the Markov trace. The exclusion is no longer "the net does
 not work" -- it now covers EVERY positive H_2(q)-linear readout, the
 canonical tr_M included, on a proved invariant (positivity of the
 Morgan-Voyce continuant for q > 1 leaves no node for a ratio to blow up
-at). See <code>docs/audits/2026-08-07-lepton-linear-readout-rigidity.md</code>.</p>
+at). See <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-lepton-linear-readout-rigidity.md"><code>docs/audits/2026-08-07-lepton-linear-readout-rigidity.md</code></a>.</p>
 <p>The consequence for this bean is a sharper target: a working bridge must
 be NON-LINEAR in H_2(q), or must read from outside H_2(q) altogether.
 Reading any single number off the lepton's own 2-dimensional braid
@@ -1240,9 +1240,9 @@ algebra is now closed. The linking/satellite coupling to 4_1 qualifies on
 the second count (4_1 is not in H_2); an additive interface term
 qualifies on the first.</p>
 <h2>Screening tool landed, 2026-08-07 — test candidates BEFORE building them</h2>
-<p><code>docs/audits/2026-08-07-lepton-tower-bend-screening.md</code>;
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-lepton-tower-bend-screening.md"><code>docs/audits/2026-08-07-lepton-tower-bend-screening.md</code></a>;
 Lean <code>lepton_tower_bend_invariant.lean</code>;
-probe <code>computations/lepton_tower_bend_screening.py</code>.</p>
+probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lepton_tower_bend_screening.py"><code>computations/lepton_tower_bend_screening.py</code></a>.</p>
 <p>Use the BEND before doing anything else on this bean:</p>
 <pre><code>bend(x, w) = x(w+2)^2 / ( x(w) x(w+4) )
 </code></pre>
@@ -1267,9 +1267,9 @@ m = C g^w f^p entirely. Still open, still worth attacking.</p>
 independent support for the linking/satellite route to 4_1 -- the mass
 enters through a coupling to an object outside T(2,n).</p>
 <h2>Additive direction CLOSED, 2026-08-08 — one shape left</h2>
-<p><code>docs/audits/2026-08-08-lepton-additive-class-log-convexity.md</code>;
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-lepton-additive-class-log-convexity.md"><code>docs/audits/2026-08-08-lepton-additive-class-log-convexity.md</code></a>;
 Lean <code>lepton_tower_log_convexity.lean</code>;
-probe <code>computations/lepton_tower_additive_screening.py</code>.</p>
+probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lepton_tower_additive_screening.py"><code>computations/lepton_tower_additive_screening.py</code></a>.</p>
 <p>The additive interface term -- the shape the bend screen explicitly could
 NOT touch -- is now closed for POSITIVE modes, and by a sharper argument
 than the multiplicative screen:</p>
@@ -1302,13 +1302,13 @@ only place the freedom to bend the tower has ever been found.</p>
 available -- i.e. whether the electron can sit near a genuine zero of the
 underlying quantity. That is a strong, testable structural claim, not a
 fitting knob, and it is the natural next target.</p>
-<h2>Progress Update (Round 55 — PR #8185)</h2>
+<h2>Progress Update (Round 55 — <a href="https://github.com/litlfred/qou/pull/8185">PR #8185</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized non-vacuous Lean 4 theorems (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 6 static audits) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean</code> and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py</code> and 2-commit stamped witness <code>computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json</code> (<code>scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd</code>, <code>HEAD: ea791bb906663eb37105b3486abd6e07818699ed</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Opened <code>litlfred/qou#8185</code> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened <a href="https://github.com/litlfred/qou/issues/8185"><code>litlfred/qou#8185</code></a> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
-<p>Closed post-merge: landed on origin/main in PR #9385 (b14dc5d7036).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9385">PR #9385</a> (b14dc5d7036).</p>
 
 
 </section>

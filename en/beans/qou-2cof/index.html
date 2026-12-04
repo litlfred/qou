@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d8c7/">Mass endomorphism</a> <a href="../qou-d8c7/"><code>qou-d8c7</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <a href="../qou-d8c7/"><code>qou-d8c7</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T04:46:54Z">2026-08-26 04:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T12:55:10Z">2026-10-10 12:55 UTC</time></td></tr>
     </tbody></table>
@@ -1245,7 +1245,7 @@ matching the proof's <code>1.63315357…</code> to 8 digits, where convention C 
 proton pin gives 1.6331533774. Both migrations — 2026-08-09 (D) and the
 proton re-pin — were applied to the statement and not to the proof.</p>
 <h2>How it surfaced</h2>
-<p>Not by a convention scan. <code>computations/audits/braid_encoding_audit.py</code>
+<p>Not by a convention scan. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/braid_encoding_audit.py"><code>computations/audits/braid_encoding_audit.py</code></a>
 crashed on <code>mpf.__format__</code> and could not run at all; once fixed, its
 <code>phase_1_6_closed_form</code> field (read from
 <code>option-b-proton-mass-full-chain.witness.json</code>, regenerated 2026-08-24)
@@ -1253,7 +1253,7 @@ moved 1.6331535640 -> 1.8843194673, and the same file carried a hardcoded
 <code>axiomatic_content_block: 1.63315</code> citing the content block by name.</p>
 <p>This is the general point worth keeping: <strong>a crashing producer cannot
 report drift.</strong> Its committed witness keeps looking authoritative while
-the code under it changes. Every one of the CRASH bucket in <code>qou-wlaf</code>
+the code under it changes. Every one of the CRASH bucket in <a href="../qou-wlaf/"><code>qou-wlaf</code></a>
 is a witness whose staleness is unmeasurable until the crash is fixed —
 they are not neutral exclusions from that denominator.</p>
 <h2>Fixed here</h2>
@@ -1277,32 +1277,32 @@ data point for that, not a measurement of it. A targeted sweep would be:
 for each migrated statement block, check whether its proof sibling's
 numbers still evaluate under C.</p>
 <h2>2026-10-10 — reparented to the mass-endomorphism epic</h2>
-<p>This bean is carrier M6 of epic <code>qou-d8c7</code> (issue litlfred/qou#7547). Parent moved from <code>qou-cdx1</code> to <code>qou-d8c7</code>; nothing in the body above was changed by the move.</p>
+<p>This bean is carrier M6 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent moved from <a href="../qou-cdx1/"><code>qou-cdx1</code></a> to <a href="../qou-d8c7/"><code>qou-d8c7</code></a>; nothing in the body above was changed by the move.</p>
 <h2>2026-10-10 — measured: 21 live survivors (6 in the D-statement/C-sibling pattern, 15 in unmarked blocks), ~38 deliberate, 4 undetermined groups</h2>
-<p>Read-only scan of all 3635 content .md blocks, values recomputed under C and D in mpmath at the proton pin (calculator calibrated against this bean's 1.63315 / 1.88432). Full table and blind spots: /mnt/project-files/mass-endomorphism/m6-convention-c-count.md (issue #7558). Notable: <code>markov-trace-product-proof.md:43</code> calls a C value 'canonical'; <code>frobenius-s-classification</code> claims q→1/q invariance of z, true only for z_C. No edits made: a sweep needs the owner's go (ask-first rule).</p>
-<p>2026-10-10: Group A (6 sites, statement D / sibling C) fixed in PR #7562, commit bbd38f07. Each D value recomputed at the proton pin (mpmath 30 dps); old C figure kept in a dated note. Remaining: 15 Group B unmarked sites + 4 undetermined groups, per-file plan awaiting owner approval (mass-endomorphism/m6-group-b-plan.md in project files).</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Read-only scan of all 3635 content .md blocks, values recomputed under C and D in mpmath at the proton pin (calculator calibrated against this bean's 1.63315 / 1.88432). Full table and blind spots: /mnt/project-files/mass-endomorphism/m6-convention-c-count.md (<a href="https://github.com/litlfred/qou/issues/7558">issue #7558</a>). Notable: <code>markov-trace-product-proof.md:43</code> calls a C value 'canonical'; <code>frobenius-s-classification</code> claims q→1/q invariance of z, true only for z_C. No edits made: a sweep needs the owner's go (ask-first rule).</p>
+<p>2026-10-10: Group A (6 sites, statement D / sibling C) fixed in <a href="https://github.com/litlfred/qou/pull/7562">PR #7562</a>, commit bbd38f07. Each D value recomputed at the proton pin (mpmath 30 dps); old C figure kept in a dated note. Remaining: 15 Group B unmarked sites + 4 undetermined groups, per-file plan awaiting owner approval (mass-endomorphism/m6-group-b-plan.md in project files).</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>A proof block whose numerical witness was C at the muon pin under a D
 statement at proton. The CODE surface is clean, but a published proof block's
-recorded numbers are not code -- re-deriving them is the <code>qou-cds1</code> ladder
+recorded numbers are not code -- re-deriving them is the <a href="../qou-cds1/"><code>qou-cds1</code></a> ladder
 work or a scoped note. Not closeable by a value audit.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-10-10: undetermined groups measured and partly applied</h2>
 <p>Measurement: /mnt/project-files/mass-endomorphism/m6-undetermined-measured.md.</p>
 <ul>
-<li><strong>Group 1 (Pair-Skein), applied (1a):</strong> the denominator q^{1/2}+q^{-1/2} is 1/z_C. Four .md blocks now say so (pair-skein-mass-formula + proof, flavor-split-substrate-proof, flavor-dressed-mass-from-substrate-split, beta-decay-skein-properties). The re-derivation is qou-cds1's. The fit flag in flavor-split Step 2 is beaned separately.</li>
-<li><strong>Group 3 (six muon literals), applied (3a):</strong> the labels now name the pin each producer actually recorded (CODATA-2018 muon, or none). The proton re-pin is queued on qou-1c4y.</li>
+<li><strong>Group 1 (Pair-Skein), applied (1a):</strong> the denominator q^{1/2}+q^{-1/2} is 1/z_C. Four .md blocks now say so (pair-skein-mass-formula + proof, flavor-split-substrate-proof, flavor-dressed-mass-from-substrate-split, beta-decay-skein-properties). The re-derivation is <a href="../qou-cds1/">qou-cds1</a>'s. The fit flag in flavor-split Step 2 is beaned separately.</li>
+<li><strong>Group 3 (six muon literals), applied (3a):</strong> the labels now name the pin each producer actually recorded (CODATA-2018 muon, or none). The proton re-pin is queued on <a href="../qou-1c4y/">qou-1c4y</a>.</li>
 <li><strong>Group 4:</strong> moot under the owner's 2a pick.</li>
 <li><strong>Group 2 (GNS positivity), OPEN, needs an owner pick.</strong> Under D the trace is positive for every q>0 (numeric check n=2..8; Jones, [2]_q>=2). Rewriting the proof is a math-claim change.
 Stays open for group 2.</li>
 </ul>
-<h2>2026-10-10: group 2 applied (2a + 2c + 2d), PR #7594 merged</h2>
+<h2>2026-10-10: group 2 applied (2a + 2c + 2d), <a href="https://github.com/litlfred/qou/pull/7594">PR #7594</a> merged</h2>
 <ul>
 <li><strong>2c:</strong> Lean <code>QOU.SchurWeyl.ocneanuWeight_conventionD_pos_of_two_rows</code> (new file OcneanuWeightTwoRowPositive.lean) proves the closed-form convention-D weight is strictly positive on shapes with at most two rows, for q>0 and q!=1, over an ordered field. Sorry-free; lean-direct exit 0.</li>
 <li><strong>2a:</strong> the GNS embedding is stated for every real q>0 with sigma_i*=sigma_i, positivity via Jones TL ([2]_q>=2). centered-hecke-variance-positive now has a dated update that closes its D-threshold note.</li>
 <li><strong>2d:</strong> blitvic proof, hecke-branching proof and brane-tower decay are reworded. The decay statement is narrowed to 1&#x3C;q&#x3C;q_*, the range its proof uses.</li>
 </ul>
-<p>All four groups are now resolved. Re-derivations stay elsewhere: Pair-Skein under D is tracked on qou-cds1, the proton re-pin of the muon literals on qou-1c4y. Not done: the Lean identification of ocneanuWeight with the Markov weight at general n is still open (OcneanuWeight.lean). This bean does not track it, so completing it is safe.</p>
+<p>All four groups are now resolved. Re-derivations stay elsewhere: Pair-Skein under D is tracked on <a href="../qou-cds1/">qou-cds1</a>, the proton re-pin of the muon literals on <a href="../qou-1c4y/">qou-1c4y</a>. Not done: the Lean identification of ocneanuWeight with the Markov weight at general n is still open (OcneanuWeight.lean). This bean does not track it, so completing it is safe.</p>
 
 
 </section>

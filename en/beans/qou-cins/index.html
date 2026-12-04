@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:42Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,50 +1220,50 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-0fmb (arc), under epic qou-08a2. Build a single R-algebra A with g:N->A + growing H:N->Subalgebra matching OcneanuTrace.MarkovTrace's tower shape, from IwahoriHecke (Defn.IwahoriHecke over type-A Coxeter S_infinity, or a DirectLimit of Hecke K q qi n via BraidTower.braidTower). Must carry h=q-q^-1 != 0 at every generator (so a finite model padded with g_n=1 FAILS: quad forces h=0). This is why the instance needs a genuine infinite tower. Coset basis (qou-uoal, HeckeCoset.lean) is the free-module backbone. Sorry-free; lean-direct; bean the gap if the colimit fights.</p>
+<p>Parent: <a href="../qou-0fmb/">qou-0fmb</a> (arc), under epic qou-08a2. Build a single R-algebra A with g:N->A + growing H:N->Subalgebra matching OcneanuTrace.MarkovTrace's tower shape, from IwahoriHecke (Defn.IwahoriHecke over type-A Coxeter S_infinity, or a DirectLimit of Hecke K q qi n via BraidTower.braidTower). Must carry h=q-q^-1 != 0 at every generator (so a finite model padded with g_n=1 FAILS: quad forces h=0). This is why the instance needs a genuine infinite tower. Coset basis (<a href="../qou-uoal/">qou-uoal</a>, HeckeCoset.lean) is the free-module backbone. Sorry-free; lean-direct; bean the gap if the colimit fights.</p>
 <hr>
-<p><strong>2026-09-12: S1 IS DONE AND MERGED (#7228, 3653e9ce).</strong> QOU/MathlibExt/HeckeTowerWitness.lean.</p>
-<p>HeckeTower R h := RingQuot (HeckeRel h) over FreeAlgebra R N, with quad/braid/far imposed, so they hold BY CONSTRUCTION (twGen_quad / twGen_braid / twGen_far). ginv = g - h<em>1 forced by quad. Filtration twH n = adjoin (twGen '' {m | m &#x3C; n}). Trace collapses onto Hecke2 (#7203) and composes with its Ocneanu trace; the Markov axioms hold exactly when z^2 = h</em>z + 1 (for h = q - q^-1 the root is z = q). Full MarkovTrace instance: heckeTowerMarkovTrace.</p>
+<p><strong>2026-09-12: S1 IS DONE AND MERGED (<a href="https://github.com/litlfred/qou/issues/7228">#7228</a>, 3653e9ce).</strong> QOU/MathlibExt/HeckeTowerWitness.lean.</p>
+<p>HeckeTower R h := RingQuot (HeckeRel h) over FreeAlgebra R N, with quad/braid/far imposed, so they hold BY CONSTRUCTION (twGen_quad / twGen_braid / twGen_far). ginv = g - h<em>1 forced by quad. Filtration twH n = adjoin (twGen '' {m | m &#x3C; n}). Trace collapses onto Hecke2 (<a href="https://github.com/litlfred/qou/issues/7203">#7203</a>) and composes with its Ocneanu trace; the Markov axioms hold exactly when z^2 = h</em>z + 1 (for h = q - q^-1 the root is z = q). Full MarkovTrace instance: heckeTowerMarkovTrace.</p>
 <p>VERIFIED: lean -DautoImplicit=false -s 65536, exit 0, 0 errors, 0 warnings; 29 public declarations, standard axioms only, no sorryAx; 0 sorry, 0 axiom declarations; fully generic {R : CommRing}, zero R (real). Two proof-body fixes only, NO statement changed. Independently corroborated: the SessionStart background lake build had reached the identical error at the identical position on the pre-fix file, and the other 6641 modules built.
 NON-VACUITY checked, not assumed: MarkovTrace Q (HeckeTower Q (3/2)) via heckeTowerMarkovTrace (3/2) 2, with h = 3/2 != 0, z != zinv, twH 0 &#x3C; twH 1. The "missing quadrant" claim has a concrete instance.</p>
 <p><strong>CORRECTION to this bean's own premise.</strong> S1 was scoped as needing an N-indexed tower built from the IwahoriHecke type-A tower or a DirectLimit of Hecke K q qi n via BraidTower.braidTower. Neither was needed, and the technique is NOT novel: SchurWeyl/HeckeAlgebra.lean:78 already defines <code>Hecke K q qi n := RingQuot (HeckeRel K q qi n)</code> with the same three relations. S1 is that construction RE-INDEXED from Fin n to N so that ONE algebra carries the whole filtration -- which is what the MarkovTrace tower shape needs and which the corpus did not have. Cite it rather than presenting it as new.</p>
 <p><strong>Two corpus findings that narrow the remaining work (both sorry-free, both already on main):</strong></p>
 <ol>
 <li>The rank-6 H3 separator EXISTS -- HeckeDim3Dim.finrank_hecke3 / sixBasis, HeckeDim3Indep.sixWords_indep, HeckeDim3.braid3. So strict growth at H 1 &#x3C; H 2 is a WIRE, not a build. Proof sketched in the new child bean.</li>
-<li>HeckeMarkov3.lean carries markovTrace3, a BLOCK-WEIGHTED character-sum Markov trace at H3 with markovTrace3_mul_comm (T1), markovTrace3_one (T2) and canonical weights markovWeight0/1/2 (q z). That is a materially better S2 object than S1's rank-2 collapse -- non-degenerate across Wedderburn blocks. S2 (qou-g8i1) should start from it.</li>
+<li>HeckeMarkov3.lean carries markovTrace3, a BLOCK-WEIGHTED character-sum Markov trace at H3 with markovTrace3_mul_comm (T1), markovTrace3_one (T2) and canonical weights markovWeight0/1/2 (q z). That is a materially better S2 object than S1's rank-2 collapse -- non-degenerate across Wedderburn blocks. S2 (<a href="../qou-g8i1/">qou-g8i1</a>) should start from it.</li>
 </ol>
 <p><strong>S3 is subsumed.</strong> The plan listed S3 = "prove far on the N-indexed generators". In the presented construction far is imposed, so twGen_far discharges S3 along with quad and braid. S3 needs no separate work.</p>
-<p>STILL OPEN and unchanged: the trace is NOT the Ocneanu trace of H_inf(q) and is not faithful (it factors through a rank-2 commutative quotient). Jones' existence theorem is S2 / qou-g8i1.</p>
+<p>STILL OPEN and unchanged: the trace is NOT the Ocneanu trace of H_inf(q) and is not faithful (it factors through a rank-2 commutative quotient). Jones' existence theorem is S2 / <a href="../qou-g8i1/">qou-g8i1</a>.</p>
 <hr>
-<p><strong>2026-09-13 (from <code>qou-301d</code> / PR #7258, coordination — not an edit to your file).</strong></p>
+<p><strong>2026-09-13 (from <a href="../qou-301d/"><code>qou-301d</code></a> / <a href="https://github.com/litlfred/qou/pull/7258">PR #7258</a>, coordination — not an edit to your file).</strong></p>
 <p><code>QOU/MathlibExt/HeckeTowerWitness.lean</code> lines 59-60 carry a claim that your own
 plan bean re-scoped the day before:</p>
 <blockquote>
 <p>Constructing the faithful Markov trace on <code>H_∞(q)</code> is Jones' theorem and
-remains open here (bean <code>qou-g8i1</code>, step S2).</p>
+remains open here (bean <a href="../qou-g8i1/"><code>qou-g8i1</code></a>, step S2).</p>
 </blockquote>
-<p><code>qou-0fmb</code>, 2026-09-12: <em>"MAJOR RE-SCOPE: S2 is NOT open. Jones' existence
+<p><a href="../qou-0fmb/"><code>qou-0fmb</code></a>, 2026-09-12: <em>"MAJOR RE-SCOPE: S2 is NOT open. Jones' existence
 theorem is PROVED in the corpus, with uniqueness — in a DIFFERENT Markov-trace
 abstraction that nothing bridges."</em> (<code>SchurWeyl/MarkovTraceInstance.lean</code>,
-<code>SchurWeyl/MarkovTraceUnique.lean</code>, both sorry-free on <code>main</code>.) And <code>qou-g8i1</code>
+<code>SchurWeyl/MarkovTraceUnique.lean</code>, both sorry-free on <code>main</code>.) And <a href="../qou-g8i1/"><code>qou-g8i1</code></a>
 is the <code>(z+d)</code> bond rule, status <code>completed</code>.</p>
 <p><strong>I read the docstring rather than the bean and propagated it verbatim into
-#7153</strong>, which merged with "Jones' existence theorem is still open" in two Lean
-files, the <code>qou-301d</code> bean and the PR body. Corrected in #7258; the lesson is
+<a href="https://github.com/litlfred/qou/issues/7153">#7153</a></strong>, which merged with "Jones' existence theorem is still open" in two Lean
+files, the <a href="../qou-301d/"><code>qou-301d</code></a> bean and the PR body. Corrected in <a href="https://github.com/litlfred/qou/issues/7258">#7258</a>; the lesson is
 recorded there as the sibling-docstring analogue of AGENTS.md's sibling-bean
 trap.</p>
-<p><strong>Not editing your file</strong> — <code>qou-cins</code> / <code>qou-p8yg</code> are live (commits 9 h old)
+<p><strong>Not editing your file</strong> — <a href="./"><code>qou-cins</code></a> / <a href="../qou-p8yg/"><code>qou-p8yg</code></a> are live (commits 9 h old)
 and the line sits mid-file in your active arc. Say the word and I will push the
-one-sentence fix, or take it yourself with the next <code>qou-p8yg</code> commit.</p>
-<p>Also for <code>qou-p8yg</code>, since it now bears directly on my side: <code>#7153</code> merged
+one-sentence fix, or take it yourself with the next <a href="../qou-p8yg/"><code>qou-p8yg</code></a> commit.</p>
+<p>Also for <a href="../qou-p8yg/"><code>qou-p8yg</code></a>, since it now bears directly on my side: <a href="https://github.com/litlfred/qou/issues/7153"><code>#7153</code></a> merged
 <code>BraidedTowerInstances.braidedTower_heckeTower</code>, so <code>heckeTowerMarkovTrace</code> is a
 <code>BraidedTower</code> and carries <code>TowerSpan</code> + <code>DisjointBlockMultiplicative</code>. If
 <code>H 1 &#x3C; H 2</code> lands as the wire your bean describes, the "growth only at the
 bottom" caveat in my docstring goes with it.</p>
-<h2>2026-11-16 — Iwahori–Hecke Quadratic Inverse &#x26; Ocneanu Root (<code>QOU.Foundations.ConventionDFrobeniusMarkovTower</code>, PR #8166)</h2>
+<h2>2026-11-16 — Iwahori–Hecke Quadratic Inverse &#x26; Ocneanu Root (<code>QOU.Foundations.ConventionDFrobeniusMarkovTower</code>, <a href="https://github.com/litlfred/qou/pull/8166">PR #8166</a>)</h2>
 <ul>
 <li>Formalized <code>heckeQuadInverse</code>, <code>hecke_quad_right_inverse</code>, <code>hecke_quad_left_inverse</code>, and <code>hecke_ocneanu_parameter_satisfies_quadratic</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDFrobeniusMarkovTower.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
-<li>Commit: <code>246ab0f17af473b433e680ddc0223712e5c0d13c</code> | PR: <code>https://github.com/litlfred/qou/pull/8166</code></li>
+<li>Commit: <a href="https://github.com/litlfred/qou/commit/246ab0f17af473b433e680ddc0223712e5c0d13c"><code>246ab0f17af473b433e680ddc0223712e5c0d13c</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8166</code></li>
 <li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

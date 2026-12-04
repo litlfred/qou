@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T20:26:03Z">2026-11-15 20:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:29Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1248,13 +1248,13 @@ generic ring where possible; find the invariant that would forbid or allow addit
 <h2>Owner lead (2026-11-15): crossing energy ~ computational cost</h2>
 <p>Owner: "crossing energy - related to computational cost". Starting points in the corpus:</p>
 <ul>
-<li>UGB <code>GrobnerShirshov/HeckeGS.lean</code>: <code>heckeCost_well_defined</code>, <code>threading_cost_unique</code>
+<li>UGB <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeGS.lean"><code>GrobnerShirshov/HeckeGS.lean</code></a>: <code>heckeCost_well_defined</code>, <code>threading_cost_unique</code>
 (cost of reducing a braid word to Hecke normal form; both conditional on the
 confluence hypotheses, now including <code>hlc</code>).</li>
-<li><code>information-theory/photon-threading-mass.md</code> + <code>lean/QOU/Information/photon_threading_mass.lean</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/photon-threading-mass.md"><code>information-theory/photon-threading-mass.md</code></a> + <code>lean/QOU/Information/photon_threading_mass.lean</code>
 and <code>lean/QOU/PhotonThreading.lean</code> (threading cost and mass).</li>
-<li><code>information-theory/planck-scale-computation.md</code>, <code>computational-spacetime-observer.md</code>.</li>
-<li><code>mass-theory/graded-hecke-energy-truncation-bound.md</code>.
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/planck-scale-computation.md"><code>information-theory/planck-scale-computation.md</code></a>, <code>computational-spacetime-observer.md</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/graded-hecke-energy-truncation-bound.md"><code>mass-theory/graded-hecke-energy-truncation-bound.md</code></a>.
 Question to settle: is E_cross (or a weighted crossing count) the reduction cost of the
 Gröbner–Shirshov rewriting, and does the framed-trace energy 𝔈 = m·c_q² bound or equal
 a cost functional? Each Hecke rewrite σ² → (q−q⁻¹)σ + 1 is one crossing step, which is the
@@ -1286,41 +1286,41 @@ Owner choice 2026-11-15: record (this note) + Lean the exclusion (PR) + then the
 </ul>
 <h2>Update 2026-11-15 (Lean + info route)</h2>
 <ul>
-<li>PR #8005 (issue #8004): exclusion theorem (additive braid-invariant ⇒ c·writhe) sorry-free; HeckeGS σ⁻¹ and photon σ₀⁻¹ fixed; reduced cost + |τ| ≤ M·cost bound with Mₙ(q) as hypothesis.</li>
+<li><a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a> (<a href="https://github.com/litlfred/qou/issues/8004">issue #8004</a>): exclusion theorem (additive braid-invariant ⇒ c·writhe) sorry-free; HeckeGS σ⁻¹ and photon σ₀⁻¹ fixed; reduced cost + |τ| ≤ M·cost bound with Mₙ(q) as hypothesis.</li>
 <li>Info route (project file qou-crossing-energy/result-info.md): 𝔪(q=1) = 2^{components} on all 11 test braids (proof sketch: tr = z^{n−cyc} at q=1, z=1/2). 𝔪 is not a positive state sum (trefoil, Borromean). 𝔈 = 𝔪c_q² is linear in 𝔪, so not Landauer-derivable; Landauer gives T·ln 𝔪.</li>
 <li>Still open: Lean the q=1 counting theorem; owner call on vertex-algebra-relations axiom tr(σ)=tr(σ⁻¹).</li>
 </ul>
 <h2>2026-11-15: QUO-3a withdrawn; c₁ is the determinant character</h2>
 <ul>
-<li>Owner chose options 1 and 3. Option 1 pushed to PR #8005 (e38b10f9f): <code>axiom first_chern_vanishes</code> removed; proved <code>trace_sub_trace_inv</code> (τ(x) − τ(x⁻¹) = h·τ(1)) and <code>trace_ne_trace_inv</code>; .md QUO-3a withdrawn, wr(a) = abelianisation writhe, relations 26 → 25.</li>
+<li>Owner chose options 1 and 3. Option 1 pushed to <a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a> (e38b10f9f): <code>axiom first_chern_vanishes</code> removed; proved <code>trace_sub_trace_inv</code> (τ(x) − τ(x⁻¹) = h·τ(1)) and <code>trace_ne_trace_inv</code>; .md QUO-3a withdrawn, wr(a) = abelianisation writhe, relations 26 → 25.</li>
 <li>Option 3 (pre-registered, project file qou-crossing-energy/result-c1.md): the c₁ candidate is the determinant character. det ρ_λ(σ) = ±q^{c₁}, c₁(V_λ) = χ^λ(transposition); log_q|det ρ(β)| = c₁·w(β). det(Ad) = 1 and c₁(regular) = 0 for every λ, n = 2..5, exact. So the true "c₁(Ad A) = 0" holds identically and constrains nothing.</li>
 <li>Open: whether the crossing-energy writhe coefficient is a y_λ-weighted sum of c₁(V_λ). Not tested.</li>
 </ul>
 <h2>2026-11-15: option 1 Lean landed; option 3 energy link tested (scope-a negative)</h2>
 <ul>
-<li>PR #8005: <code>QOU/Braiding/DeterminantChern.lean</code> — <code>det_evalWord</code> (det ρ(β) = det ρ(σ)^writhe), <code>det_kronecker_inv_transpose</code> (det of Ad = 1). Sorry-free.</li>
+<li><a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a>: <code>QOU/Braiding/DeterminantChern.lean</code> — <code>det_evalWord</code> (det ρ(β) = det ρ(σ)^writhe), <code>det_kronecker_inv_transpose</code> (det of Ad = 1). Sorry-free.</li>
 <li>Pre-registered H1: crossing-energy writhe coefficient a = [2]/2 vs Σ_λ y_λ c₁(V_λ). FAIL as predicted: H1 = (q⁴+1)/(q²+1)² = 1 − 2/[2]² for n = 2..5 (n-independent, measured not proved). Equals the corpus constant α (augmentation/z_D Q_β ratio) as a rational function; identity of objects not established. Project file qou-crossing-energy/result-c1-energy.md.</li>
 </ul>
 <h2>2026-11-15: both observations proved (owner "1 and 2")</h2>
 <ul>
-<li><code>markov_average_c1</code> (PR #8005): Σ y_λ c₁(V_λ) = (2z − h)/[2] for every n, from tr(1)=1, tr(σ)=z only; <code>eigen_trace_split</code>: χ_λ(σ) = f h/2 + c₁[2]/2 (the crossing-energy split with ℓ↔f, w↔c₁).</li>
+<li><code>markov_average_c1</code> (<a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a>): Σ y_λ c₁(V_λ) = (2z − h)/[2] for every n, from tr(1)=1, tr(σ)=z only; <code>eigen_trace_split</code>: χ_λ(σ) = f h/2 + c₁[2]/2 (the crossing-energy split with ℓ↔f, w↔c₁).</li>
 <li><code>trace_deltaS</code>: tr_z(Δ_S) = −(h/2)(2z − h), so the z_D/augmentation Q_β ratio α is the same (2z − h)/[2]. Δ_S = −(h/4)Σ(σᵢ+σᵢ⁻¹). Told the Q_β thread; no durable Q_β edit made.</li>
 </ul>
 <h2>2026-11-15: sign structure (continue, option 1)</h2>
 <ul>
-<li>χ_λ(σ^ε) = ε·f·h/2 + c₁·[2]/2 but E(σ^ε) = ε·[2]/2 + h/2: in a trace the sign rides on the dimension term, in E on the writhe term; related by q ↦ iq. E uses the two eigenvalues of σ (symmetric channel for +, antisymmetric for −), not those of σ⁻¹. No new Lean (all one-line ring facts). PR #8005 ready; merge blocked by auto mode pending owner wording.</li>
+<li>χ_λ(σ^ε) = ε·f·h/2 + c₁·[2]/2 but E(σ^ε) = ε·[2]/2 + h/2: in a trace the sign rides on the dimension term, in E on the writhe term; related by q ↦ iq. E uses the two eigenvalues of σ (symmetric channel for +, antisymmetric for −), not those of σ⁻¹. No new Lean (all one-line ring facts). <a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a> ready; merge blocked by auto mode pending owner wording.</li>
 </ul>
 <h2>2026-11-15: options 2 and 3 of "continue"</h2>
 <ul>
 <li>3: Markov measure μ_λ = y_λ f^λ at z_D equals f^λ[n−2k+1]/[2]^n on two-row λ (exact, n = 2..6): the quantum-dimension share of spin sector k in (C²)^⊗n; denominator [2]^n = 𝔪(unlink). Sector entropy grows ~ (1/2) ln n vs ln 𝔪 = n ln[2]. Not an energy. Project file result-entropy.md.</li>
-<li>2: Lean HeckeEigenSplit (PR #8005): det/trace of any Hecke generator matrix from its two eigenvalue multiplicities; c₁ = (2tr − dim h)/[2]. The q=1 identification with χ^λ(s) still cites Tits deformation.</li>
+<li>2: Lean HeckeEigenSplit (<a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a>): det/trace of any Hecke generator matrix from its two eigenvalue multiplicities; c₁ = (2tr − dim h)/[2]. The q=1 identification with χ^λ(s) still cites Tits deformation.</li>
 </ul>
-<p>2026-11-15: PR #8005 rebase-merged into main at 395ca05e9; issue #8004 closed.</p>
-<p>2026-11-16: info-theory line Leaned. Issue #8112, draft PR #8113 (classical trace z^(n-cyc) at z_D(1)=1/2 gives 2^c; two-row Ocneanu weight at z_D = [n-2k+1]/[2]^n, Markov measure = spin-sector split, reading depends on G3.4; not_landauer remark).</p>
+<p>2026-11-15: <a href="https://github.com/litlfred/qou/pull/8005">PR #8005</a> rebase-merged into main at 395ca05e9; <a href="https://github.com/litlfred/qou/issues/8004">issue #8004</a> closed.</p>
+<p>2026-11-16: info-theory line Leaned. <a href="https://github.com/litlfred/qou/issues/8112">Issue #8112</a>, draft <a href="https://github.com/litlfred/qou/pull/8113">PR #8113</a> (classical trace z^(n-cyc) at z_D(1)=1/2 gives 2^c; two-row Ocneanu weight at z_D = [n-2k+1]/[2]^n, Markov measure = spin-sector split, reading depends on G3.4; not_landauer remark).</p>
 <h2>2026-11-16: three-directions round + p/n mirror (handover record)</h2>
 <ul>
-<li>Merged #8113 (issue #8112): 𝔪(1) = 2^c via tr(w) = z^{n−cyc} (<code>MarkovTraceClassicalLimit.lean</code>); spin-sector Markov measure at z_D, W_(n−k,k) = [n−2k+1]/[2]ⁿ (<code>SchurWeyl/SpinSectorMeasure.lean</code>, depends on G3.4 + Ocneanu uniqueness, stated in docstring); non-Landauer remark.</li>
-<li>Merged #8115 (issue #8114): equality lemmas for the Hecke cost bound (<code>UGB/.../HeckeReducedCost.lean</code>).</li>
+<li>Merged <a href="https://github.com/litlfred/qou/issues/8113">#8113</a> (<a href="https://github.com/litlfred/qou/issues/8112">issue #8112</a>): 𝔪(1) = 2^c via tr(w) = z^{n−cyc} (<code>MarkovTraceClassicalLimit.lean</code>); spin-sector Markov measure at z_D, W_(n−k,k) = [n−2k+1]/[2]ⁿ (<code>SchurWeyl/SpinSectorMeasure.lean</code>, depends on G3.4 + Ocneanu uniqueness, stated in docstring); non-Landauer remark.</li>
+<li>Merged <a href="https://github.com/litlfred/qou/issues/8115">#8115</a> (<a href="https://github.com/litlfred/qou/issues/8114">issue #8114</a>): equality lemmas for the Hecke cost bound (<code>UGB/.../HeckeReducedCost.lean</code>).</li>
 <li>Pre-registered directions (project file qou-crossing-energy/result-three-directions.md):
 <ul>
 <li>Tightness: M = 1 only at w = 1 below the thresholds; M > 1 from n = 7 at q₀. So 𝔈 is never an exact operation count (scope a).</li>
@@ -1328,21 +1328,21 @@ Owner choice 2026-11-15: record (this note) + Lean the exclusion (PR) + then the
 <li>Dead-block entropy ΔH is sublinear and does NOT track binding (scope a).</li>
 </ul>
 </li>
-<li>p/n mirror via γγ walk (result-pn-mirror-gg-walk.md): the #8108 p and n words are a partial mirror. γγ core bar-even; quark blocks mirror exactly in χ₃, differ by −h/2 in the bar-odd part of χ₂₁. Sent to the weak-vertex and audit threads.</li>
+<li>p/n mirror via γγ walk (result-pn-mirror-gg-walk.md): the <a href="https://github.com/litlfred/qou/issues/8108">#8108</a> p and n words are a partial mirror. γγ core bar-even; quark blocks mirror exactly in χ₃, differ by −h/2 in the bar-odd part of χ₂₁. Sent to the weak-vertex and audit threads.</li>
 </ul>
 <h3>Still open</h3>
 <ol>
-<li>Test #8111's F₃ condition against bar. Bar is semilinear (q ↦ q⁻¹): build a linear version first (bar ∘ coefficient involution).</li>
+<li>Test <a href="https://github.com/litlfred/qou/issues/8111">#8111</a>'s F₃ condition against bar. Bar is semilinear (q ↦ q⁻¹): build a linear version first (bar ∘ coefficient involution).</li>
 <li>Optional Lean: n = 2 positivity criterion; sector formula 𝔪(β) = q^{−2w} Σ [n−2k+1] χ_k; mirror = bar, 𝔪(β̄)(q) = 𝔪(β)(q⁻¹); long-transposition trace tr T_(1n) = z_D·r^{n−2}.</li>
 <li>Characterise positivity for n ≥ 3.</li>
 <li>Check max |tr T_w| at n = 6.</li>
 </ol>
-<h2>2026-11-16: F₃ (#8111) vs bar — done, pre-registered, all checks pass</h2>
+<h2>2026-11-16: F₃ (<a href="https://github.com/litlfred/qou/issues/8111">#8111</a>) vs bar — done, pre-registered, all checks pass</h2>
 <p>Project file qou-crossing-energy/probes/f3-bar/ (preregistration, probe, output, result). Linear bar
 X ↦ S^⊗3 X(q⁻¹) S^⊗3 is the mirror σᵢ ↦ σᵢ⁻¹ composed with u↔d (S⊗S Ř(q⁻¹) S⊗S = Ř⁻¹). It does not fix F₃ but
 keeps every signed word (340, length ≤ 4) in the F₃ commutant, fixes the pivot, swaps p/n spaces:
 Tr_p(β̄)(q) = Tr_n(β)(q⁻¹) = Tr_p(β)(q⁻¹); T_p/T_n = q² on mirrors. Verdict scope (a): bar adds no u↔d
-breaker; the γγ-walk p/n χ₂₁ difference is element choice (qou-99qc). Lean candidate <code>mirror_trace_bar</code> not written (awaits owner).</p>
+breaker; the γγ-walk p/n χ₂₁ difference is element choice (<a href="../qou-99qc/">qou-99qc</a>). Lean candidate <code>mirror_trace_bar</code> not written (awaits owner).</p>
 <h2>2026-11-17 sibling sweep</h2>
 <p>Unpushed-to-PR work: branch claude/cyclic-square-cross-term-is-dressing-blind-2026-09-14 (6 commits, no PR), adds RevisitClassCrossTerm.lean. Left: lean-direct verify, open a PR (ask owner first, math repo).
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>

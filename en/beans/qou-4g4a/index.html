@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T14:09:04Z">2026-08-09 14:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1250,7 +1250,7 @@ d in [-h, 0], B = -alpha ln mu.</li>
 </ul>
 <p>They compute on DISJOINT SETS. Using the T=0 projector AS the interface is not
 merely unmotivated -- it is unavailable. This is the colour-weight blocker of
-qou-17gn read off on the observable side, where for the first time it is
+<a href="../qou-17gn/">qou-17gn</a> read off on the observable side, where for the first time it is
 QUANTITATIVE: the targets miss by 63 % and 23 %.</p>
 <h2>CONVENTION-DEPENDENCE -- state it, do not bury it</h2>
 <p>The LOWER separation is a D phenomenon. Under C, mu_- = 0.303675 sits INSIDE the
@@ -1259,7 +1259,7 @@ band [0.290260, 0.499320]; only the upper separation survives there.</p>
 GAINS   the band now contains B_AME(2H) at d = -0.11923 h. Under C the whole
 band sat 30.69 % above the deuteron -- the old impossibility result.
 LOSES   the singlet's reachability (this bean), the Gram invertibility
-(qou-o3ta), and the n-p mass splitting (C +0.66 % vs CODATA, D -18.5 %).</p>
+(<a href="../qou-o3ta/">qou-o3ta</a>), and the n-p mass splitting (C +0.66 % vs CODATA, D -18.5 %).</p>
 <p>Third place D trades one agreement for another. The pattern is the owner's to
 rule on, not an agent's to bury.</p>
 <h2>WHAT THIS KILLS</h2>
@@ -1297,14 +1297,14 @@ paper. Either derive the quarter-Reeb step or drop it.</p>
 [ ] Cost out C5 (H_4) -- strand-count blowup first.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8215)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>FreeNucleonPrecisionStraddleDefect.lean</code>, <code>TowerPartitionGrowthAndWeightSubstitution.lean</code>, <code>InterfaceScaleFloorAndBandDisjointness.lean</code>, <code>SWaveAntisymmetryIsospinGrading.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact integer-partition DP probe (<code>computations/probes/free_nucleon_straddle_h3a_band_isospin_probe.py</code>) and stamped witness (<code>computations/probes/free-nucleon-straddle-h3a-band-isospin-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8215 (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a> (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8215">#8215</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

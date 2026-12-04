@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:14:03Z">2026-08-23 13:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:59Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-08-23 — the bean was the small end of a much larger defect (PR #5550)</h2>
+<h2>2026-08-23 — the bean was the small end of a much larger defect (<a href="https://github.com/litlfred/qou/pull/5550">PR #5550</a>)</h2>
 <p>Root cause found, and it is TWO independent blind spots:</p>
 <ol>
 <li>
@@ -1229,7 +1229,7 @@ details.bb-more > .bb-log-list {
 <code>substrate/</code> etc. returned None and was never even read. Measured: <strong>700
 live</strong> witnesses invisible (plus 153 <code>_deprecated/</code>) against 891 resolved.
 Manifest effect: <code>ideal_muon</code> <strong>3 → 111</strong>, <code>physical_proton</code> 406 → 497,
-<code>ambiguous</code> 1 → 32. Fixed in PR #5550.</p>
+<code>ambiguous</code> 1 → 32. Fixed in <a href="https://github.com/litlfred/qou/pull/5550">PR #5550</a>.</p>
 <p>Severity is bounded and one-directional: <code>q_parameter</code> resolves an unlisted
 stem to <strong>proton</strong> (standing default), so proton-intended subdirectory
 producers were right by accident, muon-intended ones were silently given
@@ -1240,7 +1240,7 @@ re-run — same class as the Q0_FLIP 262 incident, one layer down.</p>
 <li>
 <p><strong>Detection is by the q₀ value SERIALIZED in the witness.</strong> A producer that
 reads q₀ without recording it is invisible even with (1) fixed. This is why
-the three witnesses that opened this bean are STILL absent after #5550.</p>
+the three witnesses that opened this bean are STILL absent after <a href="https://github.com/litlfred/qou/issues/5550">#5550</a>.</p>
 </li>
 </ol>
 <p><strong>This bean stays open for (2)</strong> — the producer-side fix: make
@@ -1253,15 +1253,15 @@ which pin a witness used.</p>
 <hr>
 <h2>Verification &#x26; Fix Update (2026-11-15 — Owner Ruling Q-9NNZ-2 = 1)</h2>
 <ul>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code>).</li>
-<li><strong>Verified on <code>main</code> &#x26; Completed in PR #8082 (<code>1076c65f2a</code>):</strong>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a00f2604e1ba22458355ff382e7bde9"><code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code></a>).</li>
+<li><strong>Verified on <code>main</code> &#x26; Completed in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>):</strong>
 <ol>
-<li>Verified on <code>main</code> (<code>27f26d2616</code>, <code>2026-08-23</code>): <code>phase2b_dim_v21_bridge_derivation.py</code>, <code>fbor_normalisation_barsymmetry_probe.py</code>, and <code>fbor_q3_is_qschur_plancherel_weight_probe.py</code> call <code>resolve_q0_anchor(__file__)</code> and stamp <code>q0Anchor: "proton"</code> + <code>q0Value</code> in their committed witnesses.</li>
-<li>Identified and fixed the remaining manifest generator gap in PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a</code>): updated <code>_producer_stem()</code> in <code>computations/gen_q0_anchor_manifest.py</code> to check <code>&#x3C;stem>_probe.py</code> and <code>&#x3C;stem>_derivation.py</code>, and added <code>fbor_normalisation_barsymmetry_probe</code>, <code>fbor_q3_is_qschur_plancherel_weight_probe</code>, and <code>phase2b_dim_v21_bridge_derivation</code> to <code>physical_proton</code> in <code>computations/q0_anchor_manifest.json</code> so <code>q0_anchor_is_declared()</code> returns <code>True</code> for all three producers.</li>
+<li>Verified on <code>main</code> (<a href="https://github.com/litlfred/qou/commit/27f26d2616"><code>27f26d2616</code></a>, <code>2026-08-23</code>): <code>phase2b_dim_v21_bridge_derivation.py</code>, <code>fbor_normalisation_barsymmetry_probe.py</code>, and <code>fbor_q3_is_qschur_plancherel_weight_probe.py</code> call <code>resolve_q0_anchor(__file__)</code> and stamp <code>q0Anchor: "proton"</code> + <code>q0Value</code> in their committed witnesses.</li>
+<li>Identified and fixed the remaining manifest generator gap in PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>): updated <code>_producer_stem()</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/gen_q0_anchor_manifest.py"><code>computations/gen_q0_anchor_manifest.py</code></a> to check <code>&#x3C;stem>_probe.py</code> and <code>&#x3C;stem>_derivation.py</code>, and added <code>fbor_normalisation_barsymmetry_probe</code>, <code>fbor_q3_is_qschur_plancherel_weight_probe</code>, and <code>phase2b_dim_v21_bridge_derivation</code> to <code>physical_proton</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> so <code>q0_anchor_is_declared()</code> returns <code>True</code> for all three producers.</li>
 </ol>
 </li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8082 (2211d71b8eb).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (2211d71b8eb).</p>
 
 
 </section>

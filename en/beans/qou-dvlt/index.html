@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T11:22:44Z">2026-08-15 11:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:29Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Consolidates <code>qou-qb8e</code>, <code>qou-qb8g</code>, <code>qou-kh7e</code> — all <code>todo</code>, all the same front.
+<p>Consolidates <a href="../qou-qb8e/"><code>qou-qb8e</code></a>, <a href="../qou-qb8g/"><code>qou-qb8g</code></a>, <a href="../qou-kh7e/"><code>qou-kh7e</code></a> — all <code>todo</code>, all the same front.
 They stay open (each still holds its own detail); this bean is the front-level
 state so a new agent does not have to reconstruct it from four correction
 histories.</p>
@@ -1256,13 +1256,13 @@ but it is an EXPERIMENTAL one.</p>
 derivative was known; nobody multiplied it by the input error. The same formula
 was read for its consequence for <em>signal</em> and never for <em>noise</em>.</p>
 <h2>The state-integral route (front (a)) — already built, and degenerate</h2>
-<p><code>computations/qbeta/phi_b_evaluator.py</code> exists, validated (10/10 battery), and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/phi_b_evaluator.py"><code>computations/qbeta/phi_b_evaluator.py</code></a> exists, validated (10/10 battery), and
 its SUBSTRATE regime already sits at the point front (a) was going to build:
 <code>arg b = +pi/4</code> gives <code>q = e^{2 pi i b^2} = 1/q0</code>. So "build the carrier at
 1/q0" is <strong>done</strong>.</p>
 <p><strong>But the modular dual is <code>|q~| ~ 1e-165</code></strong> (its own docstring, line 18-19), so
 Phi_b degenerates toward the compact form on the mass face. The GZ <em>pair</em>
-structure — which <code>BarInvolutionDomainObstruction</code> (PR #5093) says is exactly
+structure — which <code>BarInvolutionDomainObstruction</code> (<a href="https://github.com/litlfred/qou/pull/5093">PR #5093</a>) says is exactly
 what a single series cannot supply — is numerically ABSENT at the substrate.
 The second entry is 1e-165.</p>
 <p>That is a bad sign for (a) as stated and should be settled before more is built.</p>
@@ -1278,20 +1278,20 @@ D. <strong>Write the 26x/32x/130x up as a measurement proposal.</strong> Turns t
 actual deliverable into something a nuclear-physics reader can act on.</p>
 <p>Do NOT: another magnitude match on |S_leak|; another Borel/Leroy/Stokes/Ecalle
 probe on the D-ladder; another evaluation-point choice for J(4_1) (bar-invariant,
-PR #5098); a seventh fitted ansatz.</p>
+<a href="https://github.com/litlfred/qou/pull/5098">PR #5098</a>); a seventh fitted ansatz.</p>
 <h2>The self-correction rate is the tell</h2>
 <p><code>qb8g</code> has had FOUR corrections, alternating direction. <code>qb8e</code> has had THREE
 front-state corrections, each declaring the previous framing malformed. On
 2026-08-15 alone I corrected my own published conclusion twice within hours
-(#5084's "evaluate at 1/q0" -> #5098's "bar-invariant, 1/q0 is no better").</p>
+(<a href="https://github.com/litlfred/qou/issues/5084">#5084</a>'s "evaluate at 1/q0" -> <a href="https://github.com/litlfred/qou/issues/5098">#5098</a>'s "bar-invariant, 1/q0 is no better").</p>
 <p>When a front's dominant output is corrections to its own framing, it is not
 converging. It is oscillating around an unmeasurable target.</p>
 <h2>Merged 2026-08-15</h2>
-<p>#5074 q*_S is not a third determination (12 sites)
-#5001 which pin the numbers use
-#5084 Habiro evaluation trichotomy (Lean)
-#5093 bar-involution domain obstruction (Lean) + (H1) is 0.03 sigma
-#5098 4_1 cyclotomic term is bar-invariant (Lean)</p>
+<p><a href="https://github.com/litlfred/qou/issues/5074">#5074</a> q*_S is not a third determination (12 sites)
+<a href="https://github.com/litlfred/qou/issues/5001">#5001</a> which pin the numbers use
+<a href="https://github.com/litlfred/qou/issues/5084">#5084</a> Habiro evaluation trichotomy (Lean)
+<a href="https://github.com/litlfred/qou/issues/5093">#5093</a> bar-involution domain obstruction (Lean) + (H1) is 0.03 sigma
+<a href="https://github.com/litlfred/qou/issues/5098">#5098</a> 4_1 cyclotomic term is bar-invariant (Lean)</p>
 <hr>
 <h1>OPTION B — EXECUTED 2026-08-15. Answer: INTRINSIC. Front (a) is CLOSED.</h1>
 <p>Option B asked whether the <code>|q~| ~ 1e-165</code> modular-dual suppression at the
@@ -1317,7 +1317,7 @@ q0 needed for |q~| > 1e-16       > 2.92     (substrate is 1.10998)
 generic <code>c</code></strong>, because the fact is <code>(c y)(c / y) = c^2</code> — putting it that way is
 the point, since an algebraic identity leaves nothing to re-choose.</p>
 <h2>What this closes</h2>
-<p><code>BarInvolutionDomainObstruction</code> (PR #5093) proved the parity read-off needs a
+<p><code>BarInvolutionDomainObstruction</code> (<a href="https://github.com/litlfred/qou/pull/5093">PR #5093</a>) proved the parity read-off needs a
 <strong>pair</strong>, not a single series — the Garoufalidis-Zagier shape, whose second entry
 IS this modular dual. <code>phi_b_evaluator.py</code> already realises that pair at the
 substrate. <strong>Its second entry is 1e-165 there</strong>, and <code>q0</code> is an INPUT, so nothing
@@ -1335,7 +1335,7 @@ such adjustment lands on the same 4 pi^2.</p>
 <ul>
 <li>The state integral itself. <code>phi_b_evaluator</code> is validated (10/10) and its
 NATIVE regime (|q| = 1, roots of unity) is untouched — that is the bar-stable
-locus of PR #5093, where everything works.</li>
+locus of <a href="https://github.com/litlfred/qou/pull/5093">PR #5093</a>, where everything works.</li>
 <li>Option <strong>D</strong> (write the 26x/32x/130x up as a measurement proposal) is now the
 highest-value remaining item on this front.</li>
 <li>Option <strong>C</strong> (find a decay-face observable whose sigma does not carry 1/u^3)
@@ -1473,11 +1473,11 @@ crystal-diffraction gamma spectrometry or Penning-trap limits, from memory) is
 exactly the failure mode this whole front is a case study in. <strong>Whoever picks
 this up with working network can close it in one pass.</strong> Nothing else in D
 depends on it; every other number traces to a committed witness.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> c_3</p>
-<p>Evidence: Structural part reproduces. <code>qbeta_modular_double_reciprocity.py</code> exits 0; it has <code>log q·log q~=4π²</code>, short by 60.22×, needs q0>2.92. <code>ModularDoubleReciprocity.lean</code> is sorry-free by grep. <code>qbeta_c3_slope_filter.py</code> exits 0 with 15.41 ppm / 60.98%. <strong>The headline thresholds are C-frame and partly stale.</strong> <code>qbeta_c3_measurement_proposal_budget.py</code> (exit 0) and its committed witness give <strong>25.503× / 31.981× / 125.906×</strong>; the bean and <code>docs/audits/2026-08-15-c3-front-measurement-ask.md</code> say 25.7× / 32.0× / <strong>130.3×</strong>. <code>qbeta_habiro_evaluation_dichotomy_and_test_power.py</code> still prints 25.679×, because it cross-checks a different, older budget witness (<code>docs/audits/scripts/qbeta-qstar-experimental-budget.witness.json</code>). "Precision-blocked" holds for the C extractor (σ/</p>
+<p>Evidence: Structural part reproduces. <code>qbeta_modular_double_reciprocity.py</code> exits 0; it has <code>log q·log q~=4π²</code>, short by 60.22×, needs q0>2.92. <code>ModularDoubleReciprocity.lean</code> is sorry-free by grep. <code>qbeta_c3_slope_filter.py</code> exits 0 with 15.41 ppm / 60.98%. <strong>The headline thresholds are C-frame and partly stale.</strong> <code>qbeta_c3_measurement_proposal_budget.py</code> (exit 0) and its committed witness give <strong>25.503× / 31.981× / 125.906×</strong>; the bean and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-c3-front-measurement-ask.md"><code>docs/audits/2026-08-15-c3-front-measurement-ask.md</code></a> say 25.7× / 32.0× / <strong>130.3×</strong>. <code>qbeta_habiro_evaluation_dichotomy_and_test_power.py</code> still prints 25.679×, because it cross-checks a different, older budget witness (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/qbeta-qstar-experimental-budget.witness.json"><code>docs/audits/scripts/qbeta-qstar-experimental-budget.witness.json</code></a>). "Precision-blocked" holds for the C extractor (σ/</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

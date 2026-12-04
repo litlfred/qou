@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <h2>The defect</h2>
 <p><code>WitnessBuilder.wrap_legacy(name, payload, …)</code> routes reserved keys to
 structured slots and <strong>skips</strong> every key in <code>_RESERVED_LEGACY_KEYS</code>
-(<code>tools/qou-substrate/python/qou_substrate/witness.py:736</code>). That set includes
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L736"><code>tools/qou-substrate/python/qou_substrate/witness.py:736</code></a>). That set includes
 <strong><code>assertions</code> and <code>allPassed</code></strong>, on the reasoning that <code>build()</code> recomputes
 them from assertions registered via <code>add_assertion</code>.</p>
 <p>So a producer that writes its checks as a payload literal —</p>
@@ -1295,7 +1295,7 @@ is not what the committed corpus was suffering from.</p>
 source built 2 assertions and the committed witness carried
 <code>assertions: 0, allPassed: true</code>. It now carries both (and still passes).</p>
 <h2>Why it matters more than a formatting bug</h2>
-<p>Same failure shape as <code>qou-9d6h</code> (D3), where
+<p>Same failure shape as <a href="../qou-9d6h/"><code>qou-9d6h</code></a> (D3), where
 <code>deuteron_tower_fusion_frame_probe</code> wrote <code>allPassed: False</code> and then exited 0,
 so the cascade filed it as <code>ok</code>. Here it is worse in kind: the witness itself
 asserts success. Anything gating on <code>allPassed</code> — dashboards, the integration
@@ -1310,7 +1310,7 @@ producer edits</strong>.</p>
 the producer's verdict was never wrong, it was discarded, so converting it is a
 faithful reading of what the caller asked for — and it avoids a flag day where
 28 producers are broken until each is hand-edited.</p>
-<p>Rules, pinned by <code>tools/qou-substrate/tests/test_wrap_legacy_assertions.py</code>
+<p>Rules, pinned by <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/tests/test_wrap_legacy_assertions.py"><code>tools/qou-substrate/tests/test_wrap_legacy_assertions.py</code></a>
 (13 tests):</p>
 <ul>
 <li><code>{"name", "passed"}</code> (11 sites) — no numeric pair; the producer's predicate

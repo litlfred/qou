@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T10:16:41Z">2026-09-07 10:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened 2026-09-07 (KZ plan step 6, PR #7035 §B). references.ts has kohno1987 and drinfeld1985; library/ has no directory for either, so every 'Kohno–Drinfeld gives the Hecke quadratic' sentence in the corpus is unverifiable by corpus-grep path 5. Kohno 1987 is open access on NUMDAM (Annales de l'Institut Fourier); Drinfeld 1985 (Soviet Math. Doklady 32) is not open access — record as cited-only if it cannot be obtained legitimately. Use the document-intake skill (uploads/ → library// via folio-assistant's pdf-structure + extract-candidates), then summarize-library.py --apply. Low priority: nothing computational depends on it.</p>
+<p>Opened 2026-09-07 (KZ plan step 6, <a href="https://github.com/litlfred/qou/pull/7035">PR #7035</a> §B). references.ts has kohno1987 and drinfeld1985; library/ has no directory for either, so every 'Kohno–Drinfeld gives the Hecke quadratic' sentence in the corpus is unverifiable by corpus-grep path 5. Kohno 1987 is open access on NUMDAM (Annales de l'Institut Fourier); Drinfeld 1985 (Soviet Math. Doklady 32) is not open access — record as cited-only if it cannot be obtained legitimately. Use the document-intake skill (uploads/ → library// via folio-assistant's pdf-structure + extract-candidates), then summarize-library.py --apply. Low priority: nothing computational depends on it.</p>
 <h2>2026-09-13 — BLOCKED ON EGRESS, not on licensing; and the exposure is smaller than this bean assumed</h2>
 <p><strong>Both papers are unobtainable from this container, and the reason is not the one
 the bean anticipated.</strong> The bean expected Kohno to be fetchable (NUMDAM open
@@ -1260,7 +1260,7 @@ access) and only Drinfeld to be a licensing problem. Measured:</p>
 gateway plainly answers with an allowlist denial naming the host, so an
 allowlist is in force at the gateway. <strong>The generalisation is the useful part:
 <code>arxiv.org</code> is blocked too, so NO document intake of any kind is possible from
-this environment — <code>qou-denm</code> is not a special case, and neither is NUMDAM.</strong>
+this environment — <a href="./"><code>qou-denm</code></a> is not a special case, and neither is NUMDAM.</strong>
 The <code>sandbox-egress</code> route table (route 1 github, route 2 pip-bundled fixtures,
 route 3 env override) has no route for a journal PDF: it is not on a git repo,
 not in a wheel, and the tool has no data-URL override.</p>
@@ -1305,21 +1305,21 @@ then <code>document-intake</code> (<code>uploads/</code> → <code>library/&#x3C
 entry in <code>references.ts</code> in the shape <code>faddeev1995</code> uses. Drinfeld 1985 (Soviet
 Math. Dokl. 32, 254–258) has no open-access copy and should be recorded
 cited-only regardless of egress.</p>
-<h2>2026-10-10 — citation correction + owner note (PR #7632, session_01HjpvdM6z2jkKWYbBfwkCZG)</h2>
+<h2>2026-10-10 — citation correction + owner note (<a href="https://github.com/litlfred/qou/pull/7632">PR #7632</a>, session_01HjpvdM6z2jkKWYbBfwkCZG)</h2>
 <ul>
-<li>The Drinfeld half of Drinfeld–Kohno is <strong>Drinfeld, <em>Quasi-Hopf algebras</em>, Leningrad Math. J. 1 (1990) 1419–1457</strong>, not the 1985 Doklady note. <code>drinfeld1990</code> added to references.ts on PR #7632 and used at the categorical-mass-markov-proof cite; <code>drinfeld1985</code> (PLACEHOLDER) left in place for the 8 Lean docstrings that cite it — retargeting them is a separate change.</li>
+<li>The Drinfeld half of Drinfeld–Kohno is <strong>Drinfeld, <em>Quasi-Hopf algebras</em>, Leningrad Math. J. 1 (1990) 1419–1457</strong>, not the 1985 Doklady note. <code>drinfeld1990</code> added to references.ts on <a href="https://github.com/litlfred/qou/pull/7632">PR #7632</a> and used at the categorical-mass-markov-proof cite; <code>drinfeld1985</code> (PLACEHOLDER) left in place for the 8 Lean docstrings that cite it — retargeting them is a separate change.</li>
 <li>Owner (2026-10-10): Kassel <em>Quantum Groups</em> (GTM 155, which contains a textbook proof) is not open access. Kohno 1987 (open, NUMDAM) stays the one obtainable source; still blocked by egress here, so it needs an owner upload.</li>
 <li>Status stays <code>todo</code>.</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T22:07:00Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Holder:</strong> Sibling 10 (<a href="https://github.com/litlfred/qou/commit/c2e3c1fb"><code>c2e3c1fb</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-denm-ctzi-rxen-kohno-butruille-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10193 (Kohno/Butruille OA library &#x26; citation wiring) (<code>e849925495fa1f583b5371ab536505c359067a7a</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10193">PR #10193</a> (Kohno/Butruille OA library &#x26; citation wiring) (<a href="https://github.com/litlfred/qou/commit/e849925495fa1f583b5371ab536505c359067a7a"><code>e849925495fa1f583b5371ab536505c359067a7a</code></a>).</li>
 </ul>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T04:29:13Z">2026-09-07 04:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:19Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The tool</h2>
-<p><code>computations/audits/intra_ordering_value_fingerprint_audit.py</code> — scans every
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/intra_ordering_value_fingerprint_audit.py"><code>computations/audits/intra_ordering_value_fingerprint_audit.py</code></a> — scans every
 committed witness for grouped-era |tr_M| values, matched to <strong>15 significant
 digits</strong> against fingerprints computed <strong>live</strong> from <code>atom_braid_word_3A</code> under
 both orderings at both documented pins (never transcribed, so a re-pin moves
@@ -1276,15 +1276,15 @@ values</em> exact, in a way a symptom count never is.</p>
 source behaviour, not merely stale artifacts.</p>
 <p><strong>One is already accounted for.</strong> <code>atomic-tr-m-helium4</code> is mine: arm (A), the
 disjoint-product route, is deliberately retained and labelled non-canonical
-(<code>qou-hft3</code>), and it reads the grouped proton leg. Expected, not a finding.</p>
+(<a href="../qou-hft3/"><code>qou-hft3</code></a>), and it reads the grouped proton leg. Expected, not a finding.</p>
 <p><strong>One is informative.</strong> <code>gap-a4-L1-light-series-probe-perknot-rerun</code> was in the
-<code>qou-y2o7</code> sweep and classified <code>same</code> — so it does <em>not</em> take its baselines
+<a href="../qou-y2o7/"><code>qou-y2o7</code></a> sweep and classified <code>same</code> — so it does <em>not</em> take its baselines
 from <code>compute_tau_M_nucleon_H3</code> and reaches grouped values some other way. That
 is a second, independent route into the grouped frame, and the reason the
 value-keyed scan is worth having.</p>
 <p>The other eight want per-site reading. <strong>Not swept.</strong></p>
 <h2>The sharpest actionable finding: <code>qou-mass/</code> has forked</h2>
-<p>All six <code>qou-mass/src/qou_mass/</code> hits have a <code>computations/</code> twin, and at least
+<p>All six <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass"><code>qou-mass/src/qou_mass/</code></a> hits have a <code>computations/</code> twin, and at least
 one pair has demonstrably diverged:</p>
 <pre><code>computations/atomic-tr-m-mpfr-50dps.witness.json
     2026-09-06   0.62932842249…  0.47513351767…  0.15196834395…   BORROMEAN
@@ -1292,16 +1292,16 @@ qou-mass/src/qou_mass/atomic-tr-m-mpfr-50dps.witness.json
     2026-08-29   1.14575978231…  0.98774375682…  0.57517232973…   GROUPED
 </code></pre>
 <p>This is the <strong>second</strong> instance of this defect class — the habiro pair forked
-the same way and was synced under <code>qou-y2o7</code>. And these are not inert copies:
-<code>qou_mass/_internal/canonical_trm_reference.py</code> reads
+the same way and was synced under <a href="../qou-y2o7/"><code>qou-y2o7</code></a>. And these are not inert copies:
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/canonical_trm_reference.py"><code>qou_mass/_internal/canonical_trm_reference.py</code></a> reads
 <code>atomic-tr-m-mpfr-50dps.witness.json</code>, and <code>chi_monotone_transfer.py</code>
 references <code>chi-helium-3-h9-at-q0-50dps.witness.json</code>. So the <code>qou_mass</code>
 package is computing against grouped-era references while <code>computations/</code> has
 moved.</p>
-<p><strong>No producer writes the <code>qou-mass</code> copies</strong>, which is exactly why no
+<p><strong>No producer writes the <a href="../qou-mass/"><code>qou-mass</code></a> copies</strong>, which is exactly why no
 symptom-keyed sweep could ever have found them: there is nothing to raise, and
 nothing to name <code>atom_braid_word_3A</code>.</p>
-<p>Not synced here. Whether <code>qou-mass</code> is a vendored package with its own cadence
+<p>Not synced here. Whether <a href="../qou-mass/"><code>qou-mass</code></a> is a vendored package with its own cadence
 or a mirror that must track <code>computations/</code> is a packaging question, and
 overwriting six live inputs on a guess is the kind of sweep this arc has
 avoided. It needs an owner call — but it is a small, bounded one.</p>
@@ -1314,16 +1314,16 @@ witness recording only derived quantities carries no |tr_M| to match.</p>
 <hr>
 <h2>2026-09-07 — swept, with the stale-vs-live discriminator applied</h2>
 <p>Re-ran the audit: <strong>89 → 83 witness files</strong>, 84 → 81 candidates.</p>
-<h3>The <code>qou-mass</code> fork is closed, and the packaging question is answered</h3>
+<h3>The <a href="../qou-mass/"><code>qou-mass</code></a> fork is closed, and the packaging question is answered</h3>
 <p>The bean's sharpest finding has resolved under it. <code>atomic-tr-m-mpfr-50dps</code> and
 <code>chi-helium-3-h9-at-q0-50dps</code> are now <strong>identical</strong> across
-<code>qou-mass/src/qou_mass/</code> and <code>computations/</code>, both dated 2026-09-06, both
+<a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass"><code>qou-mass/src/qou_mass/</code></a> and <code>computations/</code>, both dated 2026-09-06, both
 carrying the same values. A sibling closed it.</p>
 <p>The packaging question — <em>"vendored package with its own cadence, or a mirror
 that must track <code>computations/</code>?"</em> — is answerable from evidence rather than an
 owner guess, and I measured it rather than leaving it open:</p>
 <ul>
-<li><code>docs/audits/2026-05-19-qou-mass-deprecation-audit.md</code> already names
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-19-qou-mass-deprecation-audit.md"><code>docs/audits/2026-05-19-qou-mass-deprecation-audit.md</code></a> already names
 <code>computations/</code> <strong>"Authoritative originals"</strong> and the <code>_internal/</code> tree
 "entirely redundant with computations/".</li>
 <li>That audit is from May and the package has since gone <code>0.1.0a1</code> → <code>1.0.0</code>, so
@@ -1333,7 +1333,7 @@ path-fixup line meaningless inside the package). The sole real difference is
 <code>__init__.py</code>, which is package boilerplate.</li>
 </ul>
 <p>So it is a mirror, maintained to the line, and <code>computations/</code> is authoritative.
-The three remaining <code>qou-mass</code> hits are <strong>not forks</strong>: each has the <em>same</em>
+The three remaining <a href="../qou-mass/"><code>qou-mass</code></a> hits are <strong>not forks</strong>: each has the <em>same</em>
 <code>computedAt</code> as its twin (2026-08-19 / 08-29 / 08-30), i.e. both sides are
 pre-ruling stale. They belong to the "59 from 2026-08, expected stale" bucket,
 not to an owner call.</p>
@@ -1391,7 +1391,7 @@ their witnesses were <strong>unregenerable</strong>, which is why they still car
 grouped-era values months after the ruling — not because anyone chose to keep
 them.</p>
 <p><code>computations/_path_bridge</code> already puts <code>qou_substrate</code>
-(<code>tools/qou-substrate/python</code>) within reach; these three simply never imported
+(<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate/python"><code>tools/qou-substrate/python</code></a>) within reach; these three simply never imported
 it. Fixed in all three. <code>two_row_vs_higher_row_binding_split</code> now exits 0; the
 two <code>qbeta</code> probes now run to completion and write their witnesses, exiting 1 on
 their own honest assertion failures (a closed form that does not reproduce every
@@ -1488,7 +1488,7 @@ was reported Q0_ANCHOR_UNRECOGNISED and never checked; fixed too.</p>
 the same probes read <em>canonical</em> atom witnesses. Flagged in place with the
 measurement, not flipped: <code>qbeta_delta_vs_deltaTbeta_settled_probe</code> is
 deliberately grouped, so a grouped constant is not automatically a defect, and
-<code>qbeta_bond_factors_derived_probe</code> is under active edit today (<code>qou-qqm4</code>).</p>
+<code>qbeta_bond_factors_derived_probe</code> is under active edit today (<a href="../qou-qqm4/"><code>qou-qqm4</code></a>).</p>
 <h3>Next</h3>
 <ul>
 <li>13 slow producers re-running at 900s; their verdicts are still unknown.</li>
@@ -1497,14 +1497,14 @@ converge on a re-run.</li>
 <li>Then the residual is small enough to read per-site.</li>
 </ul>
 <p>COORDINATION NOTE (2026-09-08, session fervent-noether — not a criticism of this bean's subject, which is unrelated).</p>
-<p>Commit 36501d7b01 ('sweep(qou-4383): re-run all 74 candidate producers') TRUNCATED computations/qbeta/qbeta-chain-closed-form.witness.json to <strong>0 bytes</strong> on main. Its own --numstat records the file as pure deletion (0+ 176-) while the commit message asserts 'newly hit 0 (no regression introduced by the sweep)' and lists seven deliberate green->red flips, none of which is this file. It was the only unparseable witness of 3702, and the zero propagated into 24 branches.</p>
+<p>Commit 36501d7b01 ('sweep(<a href="./">qou-4383</a>): re-run all 74 candidate producers') TRUNCATED computations/qbeta/qbeta-chain-closed-form.witness.json to <strong>0 bytes</strong> on main. Its own --numstat records the file as pure deletion (0+ 176-) while the commit message asserts 'newly hit 0 (no regression introduced by the sweep)' and lists seven deliberate green->red flips, none of which is this file. It was the only unparseable witness of 3702, and the zero propagated into 24 branches.</p>
 <p>NOT THE SWEEP'S FAULT. The producer destroyed its own witness: it ran 'from qou_substrate...' INSIDE a 'with open(path, "w")', and open(...,'w') truncates at open, so the import raising under the sweep's PYTHONPATH wiped the committed file and wrote nothing back. Any producer re-run would have done it. qou_substrate is not on PyPI, so a bare container is the default.</p>
-<p>FIXED in PR #7166 (bean qou-oyde): the payload is now built before the file is touched, and the witness is restored (diff vs the last good blob is 4 provenance leaves; no number moved). A re-run can no longer truncate THIS producer.</p>
+<p>FIXED in <a href="https://github.com/litlfred/qou/pull/7166">PR #7166</a> (bean <a href="../qou-oyde/">qou-oyde</a>): the payload is now built before the file is touched, and the witness is restored (diff vs the last good blob is 4 provenance leaves; no number moved). A re-run can no longer truncate THIS producer.</p>
 <p>WHAT THIS BEAN SHOULD KNOW GOING FORWARD: <strong>252 other producers in computations/ still carry the identical template</strong> (measured by AST: an import inside a truncating with-open(w)). Any of them can be zeroed the same way by a sweep that re-runs producers in an environment where an import fails. If this bean runs another producer sweep, diff for 0-byte outputs before committing — 'git diff --numstat | awk $1==0' catches it, and the sweep's own message will not.</p>
-<p>Also fixed in #7166: q0_anchor_consistency_audit tallied Q0_PARSE_ERROR but never named the file and could not fail --strict on it, which is why this reached main unseen.</p>
+<p>Also fixed in <a href="https://github.com/litlfred/qou/issues/7166">#7166</a>: q0_anchor_consistency_audit tallied Q0_PARSE_ERROR but never named the file and could not fail --strict on it, which is why this reached main unseen.</p>
 <hr>
 <h2>2026-09-13 — the scan was only ever pointed at witnesses. Pointing it at SOURCE.</h2>
-<p><code>b394e3a3232</code>. Witness state on entry: <strong>49 grouped files / 48 candidates</strong>
+<p><a href="https://github.com/litlfred/qou/commit/b394e3a3232"><code>b394e3a3232</code></a>. Witness state on entry: <strong>49 grouped files / 48 candidates</strong>
 (the bean last recorded 48/46; the drift is sibling landings, not a regression).</p>
 <h3>Why source is the sharper surface</h3>
 <p>This bean's whole argument is <em>key on the answer, not on the symptom</em>. That
@@ -1552,7 +1552,7 @@ signature of a failed patch, not of an ordering-independent quantity. Patch
 the binding inside the consumer module.</p>
 </blockquote>
 <h3>The sharpest finding, and it is a TRANCHE, not a sweep</h3>
-<p><code>computations/derivation_chain.py</code> exports <code>TR_M_AT_Q0</code> / <code>TR_M_AT_Q0_50DPS</code> —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain.py"><code>computations/derivation_chain.py</code></a> exports <code>TR_M_AT_Q0</code> / <code>TR_M_AT_Q0_50DPS</code> —
 p, n, D — described in its own comment as "the production canonical Markov
 trace". <strong>Every entry reproduces to 50 significant digits under <code>grouped</code>.</strong></p>
 <pre><code>key   registry (grouped)                canonical (borromean)          off by
@@ -1561,7 +1561,7 @@ n     0.98774368811580957163402016550   0.47513351715568221250609023   108 %
 D     0.57517224391777187082653534399   0.15196833920423160759266570
 </code></pre>
 <p><strong>Left unchanged deliberately.</strong> <code>trm_proton_five_values_census.py</code> (bean
-<code>qou-soj6</code>) already settled the policy for this exact constant: <em>"TR_M_AT_Q0
+<a href="../qou-soj6/"><code>qou-soj6</code></a>) already settled the policy for this exact constant: <em>"TR_M_AT_Q0
 feeds live producers, so correcting it moves published numbers and is its own
 tranche."</em> Twelve live modules import it (now listed in the flag above the
 table): <code>applied_uniqueness_mass_table</code>, <code>audits/canonical_a_k_magnitude_audit</code>,
@@ -1573,9 +1573,9 @@ table): <code>applied_uniqueness_mass_table</code>, <code>audits/canonical_a_k_m
 <code>phase5/phase2_proton_m_e_hecke_diagnostic</code>, <code>probes/graded_hecke_energy_probe</code>,
 and the census. Flipping three numbers moves all twelve at once. Overwriting
 live inputs on a judgement call is the move this arc declined for the
-<code>qou-mass</code> fork, and it is the same call here.</p>
+<a href="../qou-mass/"><code>qou-mass</code></a> fork, and it is the same call here.</p>
 <p><strong>The history is the argument for doing it properly.</strong> This registry has been
-corrected once already and went stale again in five days: <code>qou-soj6</code> found it
+corrected once already and went stale again in five days: <a href="../qou-soj6/"><code>qou-soj6</code></a> found it
 at the convention-C value 1.63315, and the fix landed the <em>then</em>-canonical
 GROUPED value, which the 2026-09-05 ruling superseded. The failure mode is not
 "nobody looked" — it is that <strong>a hardcoded constant does not track a ruling.</strong>
@@ -1595,7 +1595,7 @@ qbeta/qbeta_mixed_chain_closed_form_probe.py          known to this bean
 </code></pre>
 <p>Note <code>qbeta_chain_closed_form_probe.py</code> is the producer whose witness the
 2026-09-08 coordination note records as having been truncated to 0 bytes and
-restored in PR #7166 — so read it with that history in hand.</p>
+restored in <a href="https://github.com/litlfred/qou/pull/7166">PR #7166</a> — so read it with that history in hand.</p>
 <h3>Truncation guard applied</h3>
 <p>Per the coordination note (252 producers carry an import inside a truncating
 <code>with open(…, "w")</code>): checked <code>git diff --numstat</code> for 0-added deletions and
@@ -1615,7 +1615,7 @@ neither / 2 no-producer, but that discriminator is not yet validated well
 enough to bake into the count.</li>
 </ol>
 <h2>2026-09-13 (later) — verdicts on all six hardcoded sites</h2>
-<p><code>cc56f213c87</code>. Read rather than re-run: each is a live re-emitter, so a re-run
+<p><a href="https://github.com/litlfred/qou/commit/cc56f213c87"><code>cc56f213c87</code></a>. Read rather than re-run: each is a live re-emitter, so a re-run
 tells you nothing a read does not.</p>
 <table>
 <thead>
@@ -1630,23 +1630,23 @@ tells you nothing a read does not.</p>
 <td><strong>tranche</strong> — 12 live consumers, flagged, not flipped</td>
 </tr>
 <tr>
-<td><code>markov/assembly_chain_11_letter_recompute_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/assembly_chain_11_letter_recompute_probe.py"><code>markov/assembly_chain_11_letter_recompute_probe.py</code></a></td>
 <td><strong>failing correctly</strong>, reporting it wrongly — fixed the report; blocked on the tranche</td>
 </tr>
 <tr>
-<td><code>probes/path_b_defect_binding_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/path_b_defect_binding_probe.py"><code>probes/path_b_defect_binding_probe.py</code></a></td>
 <td><strong>grouped in all six atoms</strong>; frame now declared in the witness; not flipped (calibrated model)</td>
 </tr>
 <tr>
-<td><code>qbeta/qbeta_chain_closed_form_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chain_closed_form_probe.py"><code>qbeta/qbeta_chain_closed_form_probe.py</code></a></td>
 <td><strong>constants stale, result survives</strong> — measured</td>
 </tr>
 <tr>
-<td><code>qbeta/qbeta_bond_factors_derived_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_bond_factors_derived_probe.py"><code>qbeta/qbeta_bond_factors_derived_probe.py</code></a></td>
 <td>already flagged by this bean's earlier pass</td>
 </tr>
 <tr>
-<td><code>qbeta/qbeta_mixed_chain_closed_form_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_mixed_chain_closed_form_probe.py"><code>qbeta/qbeta_mixed_chain_closed_form_probe.py</code></a></td>
 <td>already flagged by this bean's earlier pass</td>
 </tr>
 </tbody>
@@ -1716,7 +1716,7 @@ reflecting / 4 neither / 2 no-producer, but that discriminator is not
 validated well enough to bake into the count.</li>
 </ul>
 <h2>2026-09-13 (later still) — scoping the tranche found the migration target was itself grouped</h2>
-<p><code>52b154af6e1</code>, <code>2ffefa65ef9</code>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/52b154af6e1"><code>52b154af6e1</code></a>, <a href="https://github.com/litlfred/qou/commit/2ffefa65ef9"><code>2ffefa65ef9</code></a>.</p>
 <h3>I was wrong about the fix, in three commits, and here is the correction</h3>
 <p>I recommended <code>canonical_trm_reference.tr_m_nucleon()</code> as the durable
 alternative to a hardcoded trace — in this bean, in <code>derivation_chain.py</code>'s flag,
@@ -1744,7 +1744,7 @@ regeneration.</p>
 <strong>independent</strong> bridge-vs-peel cross-check agrees to <strong>4.3e-51</strong>. The witness has
 moved from the audit's grouped list to its borromean one.</p>
 <h3>Mirror synced, on this bean's own evidence</h3>
-<p><code>qou-mass/src/qou_mass/</code> held the same file at 2026-08-19 and three live package
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass"><code>qou-mass/src/qou_mass/</code></a> held the same file at 2026-08-19 and three live package
 modules read it. This bean already answered the packaging question by
 measurement — mirror, <code>computations/</code> authoritative, 42 of 43 non-identical
 modules differing only by the <code>_path_bridge</code> shim — and a sibling has synced two
@@ -1753,13 +1753,13 @@ to the pre-regeneration <code>computations/</code> copy (all keys equal, <code>r
 identical), so this is a mirror restore rather than a judgement about values.</p>
 <h3>Two new beans, both found on the way</h3>
 <ul>
-<li><strong><code>qou-72f8</code></strong> — the <code>qou_mass</code> copy of <code>canonical_trm_reference</code> resolves its
+<li><strong><a href="../qou-72f8/"><code>qou-72f8</code></a></strong> — the <code>qou_mass</code> copy of <code>canonical_trm_reference</code> resolves its
 data against <code>_internal/</code>, which holds <strong>0</strong> witness files against <strong>25</strong> one
 level up. So <code>tr_m_nucleon</code> <strong>always raises</strong> in the shipped package, and
-<code>_internal/markov_weights_symbolic.py</code> imports it. The error prints
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/markov_weights_symbolic.py"><code>_internal/markov_weights_symbolic.py</code></a> imports it. The error prints
 <code>inspected []</code>; that empty list is the tell — a path bug wearing a provenance
 error's clothing, which is likely why it survived.</li>
-<li><strong><code>qou-y4gi</code></strong> — the <code>computations/</code> copy validates the pin and <strong>not</strong> the
+<li><strong><a href="../qou-y4gi/"><code>qou-y4gi</code></a></strong> — the <code>computations/</code> copy validates the pin and <strong>not</strong> the
 ordering. Regenerating its input fixed today's values; it did not fix the gap,
 and the corpus already shows this recurring (<code>TR_M_AT_Q0</code> corrected then stale
 in five days; <code>path_b</code> the same two-step). Proposed fix: stamp
@@ -1772,16 +1772,16 @@ since every pre-ruling witness is undeclared.</li>
 consumers still hardcode it. What changed is that <strong>the migration target is now
 correct</strong>, which it was not when the tranche was first scoped. Order of work:</p>
 <ol>
-<li><code>qou-y4gi</code> — the ordering assertion, so the target cannot stale again
+<li><a href="../qou-y4gi/"><code>qou-y4gi</code></a> — the ordering assertion, so the target cannot stale again
 silently. Do this BEFORE migrating; migrating twelve consumers onto a loader
 that can serve the wrong frame just relocates the problem.</li>
 <li>Migrate the twelve, diffing what moves at each.</li>
-<li><code>qou-72f8</code> in parallel if the package matters.</li>
+<li><a href="../qou-72f8/"><code>qou-72f8</code></a> in parallel if the package matters.</li>
 </ol>
 <p>And a dependent worth remembering: <code>assembly_chain_11_letter_recompute_probe</code>
 is red until step 2 reaches the neutron chain's leaf.</p>
 <h2>2026-09-13 — the TR_M_AT_Q0 tranche: migration half COMPLETE</h2>
-<p><code>eecf2369cca</code>, <code>ff7b290798d</code>, <code>3d7d7a89f6e</code>, <code>7d0bc81993b</code>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/eecf2369cca"><code>eecf2369cca</code></a>, <a href="https://github.com/litlfred/qou/commit/ff7b290798d"><code>ff7b290798d</code></a>, <a href="https://github.com/litlfred/qou/commit/3d7d7a89f6e"><code>3d7d7a89f6e</code></a>, <a href="https://github.com/litlfred/qou/commit/7d0bc81993b"><code>7d0bc81993b</code></a>.</p>
 <h3>The inventory was smaller than "twelve consumers"</h3>
 <p>Of the twelve modules that <em>mention</em> the registry: <strong>six</strong> genuinely import it,
 <strong>one keeps its own separate copy</strong>, <strong>one AUDITS it by AST</strong>
@@ -1821,7 +1821,7 @@ measures), and the rest name it only in prose.</p>
 </tr>
 <tr>
 <td><code>build_six_term_substrate_model_b</code></td>
-<td><strong>not migrated — already dead</strong> (<code>qou-imkb</code>)</td>
+<td><strong>not migrated — already dead</strong> (<a href="../qou-imkb/"><code>qou-imkb</code></a>)</td>
 </tr>
 <tr>
 <td><code>audits/derivation_convention_frame_audit</code></td>
@@ -1845,7 +1845,7 @@ deuteron  0.938768523368891780  ->  0.248035427477920604   (-74 %)
 tr_M(atom)/tr_M(free) = <code>0.508229789376738962577995797656</code>, which is
 <code>qbeta_bond_factors_derived_probe.MEASURED["b_pn"]</code> to all 20 digits it
 carries. Invisible in the old frame (Δ_I was 0.19047 there). Second link to
-<code>qou-qqm4</code> today, after b_pp = markov_z. <strong>The migration made an independent
+<a href="../qou-qqm4/"><code>qou-qqm4</code></a> today, after b_pp = markov_z. <strong>The migration made an independent
 identity appear</strong> — the best evidence available that it is right.</li>
 <li><strong><code>applied_uniqueness_mass_table</code> was mixing frames</strong>, and migrating it
 changed no number, because the authority there is the assembly CHAIN file
@@ -1855,7 +1855,7 @@ check that makes the disagreement visible. It fires on exactly one atom.</li>
 builder while both siblings do, so the cluster is now mixed-frame at 82 %.
 Un-deprecating the old builder does <strong>not</strong> fix it: that builder assumes a
 6-crossing all-positive-σ word and yields ~2.12258, the fifth claimant in
-<code>trm_proton_five_values_census</code>. Beaned as <code>qou-nhkv</code> with the real work
+<code>trm_proton_five_values_census</code>. Beaned as <a href="../qou-nhkv/"><code>qou-nhkv</code></a> with the real work
 (write a live builder against the canonical 11-letter element — the
 recompute probe already has the value and the method).</li>
 </ol>
@@ -1888,12 +1888,12 @@ every live importer now reading the reference, the registry's remaining role
 is as a fallback and a historical record — so the question has changed from
 "what should its numbers be?" to "should it exist?". That is now a small
 owner call rather than a twelve-consumer tranche.</li>
-<li><code>qou-nhkv</code> (the orphan) gates the mass table red until it lands.</li>
+<li><a href="../qou-nhkv/"><code>qou-nhkv</code></a> (the orphan) gates the mass table red until it lands.</li>
 <li>The witness arm is still at 48 candidates; the downstream-reflection taxonomy
 remains unbuilt.</li>
 </ul>
 <h2>2026-09-13 — the third category is BUILT, and the count converges</h2>
-<p><code>10118c90b7f</code>. This closes the bean's own open ask: <em>"The taxonomy needs a third
+<p><a href="https://github.com/litlfred/qou/commit/10118c90b7f"><code>10118c90b7f</code></a>. This closes the bean's own open ask: <em>"The taxonomy needs a third
 category … otherwise the number never converges, because an audit that reports
 the corpus will always mirror it."</em></p>
 <pre><code>46 candidates  ->  28 ACTIONABLE  +  16 downstream reflections  +  2 unresolved
@@ -1948,7 +1948,7 @@ should drop again without further work.</li>
 coordination note asks for — 252 producers still carry the truncating
 open-with-import template.</p>
 <h2>2026-09-13 — the re-run pass, done safely. 27 actionable → 21.</h2>
-<p><code>9238d6e25aa</code>. First sweep run against the new taxonomy, so "actionable" was a
+<p><a href="https://github.com/litlfred/qou/commit/9238d6e25aa"><code>9238d6e25aa</code></a>. First sweep run against the new taxonomy, so "actionable" was a
 real target list rather than the whole corpus.</p>
 <h3>Truncation handled by PRE-classification, not damage control</h3>
 <p>This bean's 2026-09-08 coordination note says 252 producers carry an import
@@ -1959,7 +1959,7 @@ first finds the risk:</strong></p>
   23 SAFE
    1 UNSAFE — computations/cross_check_trM_cw_seminormal_leg.py L220
 </code></pre>
-<p>Only the safe set was run. The unsafe one is left for <code>qou-oyde</code>, which
+<p>Only the safe set was run. The unsafe one is left for <a href="../qou-oyde/"><code>qou-oyde</code></a>, which
 repaired the identical template in <code>qbeta_chain_closed_form_probe</code>. Recommend
 this pre-check become the standard opening move for any future sweep here — it
 is one AST walk and it turns "hope nothing breaks" into a list.</p>
@@ -1977,7 +1977,7 @@ already demonstrated it earlier today — <code>graded-hecke-energy-probe</code>
 canonical values, neither being touched.</p>
 <h3>Every substantive move was grouped → canonical, checked</h3>
 <p>Five witnesses moved beyond provenance fields. The largest is
-<code>sweeps/paper-six-term-isotope-sweep.witness.json</code>, whose <code>term1_canonical_tr_M</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper-six-term-isotope-sweep.witness.json"><code>sweeps/paper-six-term-isotope-sweep.witness.json</code></a>, whose <code>term1_canonical_tr_M</code>
 rows go</p>
 <pre><code>proton    1.14575969245730086968…  →  0.62932840220292191816…
 neutron   0.98774368811580957163…  →  0.47513351715568221250…
@@ -1986,9 +1986,9 @@ deuteron  0.57517224391777187082…  →  0.15196833920423160759…
 <p>That is a <strong>paper-facing</strong> table, so this moves published numbers — in the
 direction the ruling requires, from an artifact that was stale against it.</p>
 <h3>A third slow producer</h3>
-<p><code>markov/markov_peel_atomic_witness.py</code> times out at 600 s. That makes three
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_peel_atomic_witness.py"><code>markov/markov_peel_atomic_witness.py</code></a> times out at 600 s. That makes three
 with <code>atomic_tr_m_helium4</code> and <code>binding_combiner_markov_peel_fallback</code>. Worth
-connecting to <code>qou-bimg</code>: the sparse route is ~87× faster than the dense one on
+connecting to <a href="../qou-bimg/"><code>qou-bimg</code></a>: the sparse route is ~87× faster than the dense one on
 the identical H₉ sweep, so this cluster has a candidate remedy rather than
 merely a budget problem.</p>
 <h3>Where the 21 stand</h3>
@@ -1998,7 +1998,7 @@ the unsafe-template producer. So roughly <strong>14 are ordinary re-run or read
 work</strong>, and the next pass should expect the reflections to start falling as
 those land.</p>
 <h2>2026-09-13 — clusters, not sites: reading the flagged FIELD is the cheap move</h2>
-<p>After <code>qou-nhkv</code> closed, 19 actionable remained. Rather than open 19 files, I
+<p>After <a href="../qou-nhkv/"><code>qou-nhkv</code></a> closed, 19 actionable remained. Rather than open 19 files, I
 dumped the flagged JSON path for each. That is nearly free and it groups them:</p>
 <pre><code>/data/tr_M_cross_check/proton/markov_trace_assembly_chain   braid_encoding_audit
 /data/sources/proton/target_value                           applied_uniqueness_mass_table
@@ -2019,7 +2019,7 @@ is literally <code>markov_trace_assembly_chain</code> — it names its own upstr
 19 fields found two clusters and confirmed a third had already been fixed;
 reading 19 files would have cost far more and found the same thing.</p>
 <h3>Peel cluster — in flight</h3>
-<p><code>markov/markov_peel_atomic_witness.py</code> is the upstream and is one of the three
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_peel_atomic_witness.py"><code>markov/markov_peel_atomic_witness.py</code></a> is the upstream and is one of the three
 known slow producers (it timed out at 600 s in the safe sweep). Re-launched with
 a 3000 s budget; it is emitting canonical values as it goes (deuteron bridge
 <code>0.151968339204231607592665697751…</code>) and had reached ⁴He when this was written.
@@ -2049,7 +2049,7 @@ how the <code>--atoms</code> default hid two witnesses earlier today.</li>
 </ol>
 <h2>2026-09-14 — the residue is explained, and it is not a value problem</h2>
 <p>The live-emitter residue this bean had been chasing has a structural cause, now
-beaned separately as <strong><code>qou-t29k</code></strong>: 18 sites assemble the grouped intra-nucleon
+beaned separately as <strong><a href="../qou-t29k/"><code>qou-t29k</code></a></strong>: 18 sites assemble the grouped intra-nucleon
 word BY CONSTRUCTION, by writing all of <code>_PROTON_G0</code> then all of <code>_PROTON_G1</code> —
 which is verbatim <code>nucleon_word_letters</code>' <code>intra_order="grouped"</code> branch.</p>
 <p><strong>Why this bean's tool could not see it.</strong> The value fingerprint matches
@@ -2059,27 +2059,27 @@ re-run, and to witnesses recording a ratio or a slope. That is why re-running
 six safe producers returned byte-identical output: the stale-value hypothesis
 was correctly retired, and the residue was never a value.</p>
 <p>The structural counterpart is
-<code>computations/audits/intra_ordering_structural_assembly_audit.py</code>, gate
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/intra_ordering_structural_assembly_audit.py"><code>computations/audits/intra_ordering_structural_assembly_audit.py</code></a>, gate
 <code>intra-order assembly</code>, green on arrival.</p>
 <h3>Correction to my own triage here</h3>
 <p>Three qbeta probes I filed under this bean as <strong>hardcoded grouped values
 awaiting an owner call</strong> are grouped <em>assemblies</em>:</p>
 <ul>
-<li><code>qbeta/qbeta_d_frame_trace_baseline_probe.py:103</code></li>
-<li><code>qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py:105</code></li>
-<li><code>qbeta/qbeta_epsnpq_functional_mismatch_probe.py:74</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_frame_trace_baseline_probe.py#L103"><code>qbeta/qbeta_d_frame_trace_baseline_probe.py:103</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py#L105"><code>qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py:105</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py#L74"><code>qbeta/qbeta_epsnpq_functional_mismatch_probe.py:74</code></a></li>
 </ul>
 <p>That is a different defect with a mechanical fix (call <code>nucleon_word_letters</code>),
 so they do <strong>not</strong> need the owner call I said they did. Two more of the
-actionable items are on the same list — <code>probes/b_pred_mirror_slope_closed_form.py</code>
-and <code>rho_k_h3a_gg_trajectory.py</code> — and move to <code>qou-t29k</code>.</p>
+actionable items are on the same list — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/b_pred_mirror_slope_closed_form.py"><code>probes/b_pred_mirror_slope_closed_form.py</code></a>
+and <code>rho_k_h3a_gg_trajectory.py</code> — and move to <a href="../qou-t29k/"><code>qou-t29k</code></a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "fix(qou-4383): TR_M_AT_Q0 becomes a live view — the last hardcoded grouped registry, closed"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8352">#8352</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "fix(<a href="./">qou-4383</a>): TR_M_AT_Q0 becomes a live view — the last hardcoded grouped registry, closed"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-20 — the SYMBOLIC per-λ chi caches are a blind spot of the value audit, and two of them were wrong</h2>
-<p>Found by the W3 precision-gate pass (PR #8627) while draining the q0-anchor refill.
+<p>Found by the W3 precision-gate pass (<a href="https://github.com/litlfred/qou/pull/8627">PR #8627</a>) while draining the q0-anchor refill.
 <code>intra_ordering_value_fingerprint_audit.py</code> keys on |tr_M| VALUES, so it cannot see
 the symbolic per-partition caches <code>chi-&#x3C;atom>-h&#x3C;n>.witness.json</code> written by
 <code>per_irrep_pole_atom.load_or_build_chi_atom</code> — they carry χ^λ_q as sympy strings,
@@ -2127,10 +2127,10 @@ sympy (2,1) rep (σ1 = diag(q,−1/q), σ2 solved from braid + Hecke relations,
 averaged = (σ+σ⁻¹)/2) reproduces the FRESH χ_(2,1) for both nucleons exactly.</p>
 <p><strong>The detector defect.</strong> The resume guard compares <code>convention_fingerprint</code>, a ctype
 <strong>multiset</strong>. A reordering of the same letters (the 2026-09-05 grouped → alternating
-intra ruling, qou-hu1f) leaves the multiset unchanged, so the neutron and deuteron
+intra ruling, <a href="../qou-hu1f/">qou-hu1f</a>) leaves the multiset unchanged, so the neutron and deuteron
 caches were served as current. That is an order-blind fingerprint, the same class as
 the value audit's own origin story.</p>
-<p><strong>Done in #8627:</strong> chi-proton-h3 and chi-neutron-h3 regenerated (commit 09a1a5d27d).
+<p><strong>Done in <a href="https://github.com/litlfred/qou/issues/8627">#8627</a>:</strong> chi-proton-h3 and chi-neutron-h3 regenerated (commit 09a1a5d27d).
 <strong>NOT done, needs a decision:</strong> deuteron-h6, tritium-h9, helium-3-h9, helium-4-h12
 regeneration (h9/h12 are long symbolic computes) and re-running their consumers
 (<code>delta_lambda_empirical_tabulation</code>, <code>chi_free_via_lr</code>, <code>aK_via_lp_dual</code>,
@@ -2138,7 +2138,7 @@ regeneration (h9/h12 are long symbolic computes) and re-running their consumers
 committed numbers move. Fixing the guard (fingerprint the ORDERED word) is cheap and
 corpus-derived; it is not done here because it would also invalidate every cache on
 the next run.</p>
-<h2>2026-11-21 — both halves done on PR #8672 (owner: fix the check AND rebuild, full H9)</h2>
+<h2>2026-11-21 — both halves done on <a href="https://github.com/litlfred/qou/pull/8672">PR #8672</a> (owner: fix the check AND rebuild, full H9)</h2>
 <ul>
 <li>Guard: <code>word_fingerprint</code> (ordered word) now required by per_irrep_pole_atom; deuteron_tr_M_symbolic also guarded (it read the bound-word cache while building the free word).</li>
 <li>New <code>chi_path_sum_symbolic.py</code>: dim-free SYT path sum over Q(q), Young natural form. (7,2) at H9: 1070 s -> 7 s. Verified vs the Hoefsmit build (20 partitions, exact) and vs the mpf orthogonal-form path sum at the 50-digit pin (T/3He/4He, &#x3C;= 1.5e-54).</li>
@@ -2149,7 +2149,7 @@ the next run.</p>
 <h2>2026-11-21 (later) — CORRECTION to my own line above: the numeric <code>-at-q0-50dps</code> caches are NOT stale</h2>
 <p>I wrote "the numeric <code>-at-q0-50dps</code> caches ... are not touched by this PR" as an open item, implying they were still on the old word. Measured: all 19 averaged-crossing numeric caches (proton, muon, free, binding; p/n/D/pp/nn/T/3He/4He) agree with a fresh mpf path sum on today's word at their own recorded q to &#x3C;= 2.5e-48 relative (their 50-dps floor). The six sign-only matrix-m caches re-run byte-identical in chi and tr_M. Only chi-helium-4-h12-at-q0-50dps-matrix-m changed (q0Anchor stamp + convention-D y=0 on three-row partitions; tr_M unchanged), PR on branch claude/chi-at-q0-numeric-cache-rebuild-2026-11-21. Nothing in this repo still serves old-word chi that I can find.</p>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #8672 (<code>6f0fa27cb5</code>) &#x26; commits <code>7e8c46d2825</code>, <code>1660c49f2ff</code>: Ordered-word <code>word_fingerprint</code> guard, <code>chi_path_sum_symbolic.py</code> H9/H12 cache rebuilds, and <code>-at-q0-50dps</code> cache verification landed on <code>origin/main</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/8672">PR #8672</a> (<a href="https://github.com/litlfred/qou/commit/6f0fa27cb5"><code>6f0fa27cb5</code></a>) &#x26; commits <a href="https://github.com/litlfred/qou/commit/7e8c46d2825"><code>7e8c46d2825</code></a>, <a href="https://github.com/litlfred/qou/commit/1660c49f2ff"><code>1660c49f2ff</code></a>: Ordered-word <code>word_fingerprint</code> guard, <code>chi_path_sum_symbolic.py</code> H9/H12 cache rebuilds, and <code>-at-q0-50dps</code> cache verification landed on <code>origin/main</code>.</p>
 
 
 </section>

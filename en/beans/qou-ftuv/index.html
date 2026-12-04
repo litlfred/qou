@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T09:13:32Z">2026-08-10 09:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:32Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced preparing the #4899 merge. The raw-float64 ratchet reports
+<p>Surfaced preparing the <a href="https://github.com/litlfred/qou/issues/4899">#4899</a> merge. The raw-float64 ratchet reports
 <code>a-K-via-lp-dual-full.witness.json</code> REGRESSED, 395 -> 867 fields.</p>
 <p>It is <strong>not</strong> a precision regression. The producer (<code>aK_via_lp_dual_full.py</code>)
 is byte-identical to main's, and the count grew because more of the LP solves:</p>
@@ -1250,10 +1250,10 @@ witness in the corpus moves with it. Scope it deliberately:</p>
 </ol>
 <p>Also parked here: <code>kappa-shell8-excess-convention.witness.json</code> (25 fields)
 is flagged NEW by the ratchet but is byte-identical to main's copy — inherited,
-not introduced by #4899, and another arc's to drain.</p>
+not introduced by <a href="https://github.com/litlfred/qou/issues/4899">#4899</a>, and another arc's to drain.</p>
 <hr>
-<h2>Scoped (from qou-3jwy, which cleared everything else). Every route is closed — structurally, not for effort.</h2>
-<p>After qou-3jwy this is the <strong>only</strong> entry keeping <code>precision-gates.sh</code> red:</p>
+<h2>Scoped (from <a href="../qou-3jwy/">qou-3jwy</a>, which cleared everything else). Every route is closed — structurally, not for effort.</h2>
+<p>After <a href="../qou-3jwy/">qou-3jwy</a> this is the <strong>only</strong> entry keeping <code>precision-gates.sh</code> red:</p>
 <pre><code>raw-float64   NEW dirty 0,  REGRESSED 1   a-K-via-lp-dual-full  395 -> 867
 padding       13 = baseline, 0 NEW        GREEN
 q0 drift      stale 321, 0 NEW            GREEN
@@ -1261,9 +1261,9 @@ q0 drift      stale 321, 0 NEW            GREEN
 <p>Blast radius, measured: <strong>58 witnesses</strong> carry <code>x_star</code>/<code>y_star</code>, <strong>56
 producers</strong> call the solver.</p>
 <h3>The obvious fix is already a rejected decision, in writing</h3>
-<p>The kappa repair (qou-3jwy) worked by rendering 53-bit values with
+<p>The kappa repair (<a href="../qou-3jwy/">qou-3jwy</a>) worked by rendering 53-bit values with
 <code>str_at_true_precision</code>. That move is <strong>explicitly ruled out here</strong> by
-<code>to_dict</code>'s own docstring in <code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code>:</p>
+<code>to_dict</code>'s own docstring in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/lp_dual_solver.py"><code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code></a>:</p>
 <blockquote>
 <p>The numeric fields are kept verbatim: every existing consumer does
 arithmetic on them (<code>sum(r["y_star"] …)</code>, <code>r["duality_gap"] &#x3C; 1e-6</code>), so
@@ -1280,7 +1280,7 @@ no exemption mechanism and no knowledge of <code>y_star</code>/<code>x_star</cod
 Adding one is an audit-POLICY change, not a producer fix.</li>
 <li><strong>Re-baseline.</strong> Forbidden — AGENTS.md: <em>"Never make a red run green by
 widening a baseline. Baselines drain, never grow."</em></li>
-<li><strong>MPFR backend <code>*_str</code> companions</strong> (the qou-t0rf path). Dead here on three
+<li><strong>MPFR backend <code>*_str</code> companions</strong> (the <a href="../qou-t0rf/">qou-t0rf</a> path). Dead here on three
 counts: <code>clarabel</code> is <strong>not installed</strong> in this container; the a-K witness
 records <code>engine: numpy</code>, i.e. the scipy/f64 path, which per the same
 docstring <em>"has nothing beyond f64 to report"</em>; and even with it the float
@@ -1320,7 +1320,7 @@ Both shapes: scalar (<code>y0_star</code>) and list (<code>y_star</code>), the l
 LP duals use.</p>
 <p><strong>The guard.</strong> A companion counts only if it carries <strong>more than 17 significant
 digits</strong>. Without that the rule is a laundering hole — <code>x_str = str(x)</code> would
-silence the ratchet. Not hypothetical: <code>qou-t0rf</code> records <code>_lp_result_from_dict</code>
+silence the ratchet. Not hypothetical: <a href="../qou-t0rf/"><code>qou-t0rf</code></a> records <code>_lp_result_from_dict</code>
 building <code>*_str</code> from the f64 key, so every <code>*_str</code> for a period was f64 wearing
 a string. An unguarded rule would have certified that bug as a fix. Self-test
 extended 12 → 18 cases, the guard among them.</p>
@@ -1375,7 +1375,7 @@ its own docstring calls "NOT yet cross-checked against the scipy backend to
 1e-25"). Left undone deliberately. If it is ever wanted, the shadow rule from
 route 2 is already in place to recognise the <code>*_str</code> companions it would
 produce.</p>
-<h2>Correction to a claim I nearly landed (2026-08-11, qou-4jut sweep)</h2>
+<h2>Correction to a claim I nearly landed (2026-08-11, <a href="../qou-4jut/">qou-4jut</a> sweep)</h2>
 <p>A parallel session appended two "de-risking" facts here. <strong>One of them was
 misleading and is withdrawn</strong>; the other survives, narrowed.</p>
 <p><strong>WITHDRAWN — "the validator will not break, so the fields can become
@@ -1387,7 +1387,7 @@ docstring, the binding constraint is the <strong>arithmetic consumers</strong> �
 would break <em>silently</em>. Checking the validator and concluding "safe to
 stringify" checks the wrong gate, and would have made route 1 look cheaper than
 it is.</p>
-<p><strong>SURVIVES, narrowed to route 1 only.</strong> <code>qou_substrate/precision.py:167-190</code>:
+<p><strong>SURVIVES, narrowed to route 1 only.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/precision.py#L167"><code>qou_substrate/precision.py:167-190</code></a>:
 <code>fmt</code> short-circuits a plain Python <code>float</code> to <code>str(value)</code> by design — <em>"int
 and float get their natural Python repr (no spurious mpf-promotion noise)"</em>. So
 IF route 1 is ever chosen, the honest-width serialization needs no new helper
@@ -1415,20 +1415,20 @@ what the standing fix assumes.</p>
 </blockquote>
 <p><strong>Both halves are wrong.</strong></p>
 <h3>1. This project does not use upstream Clarabel. It uses an MPFR fork.</h3>
-<p><code>README.md</code>, on <code>hecke-engine</code>: <em>"Currently path-only (not on crates.io due to
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a>, on <code>hecke-engine</code>: <em>"Currently path-only (not on crates.io due to
 <strong>Clarabel fork + MPFR system deps</strong>)."</em> The crate carries
 <code>dense_la_mpfr.rs</code>, <code>sdp_clarabel_mpfr_prep.rs</code>, <code>matrix_m_mpfr.rs</code>,
 <code>seminormal_mpfr.rs</code>, <code>tr_m_atomic_mpfr.rs</code>, and three Cargo features —
 <code>clarabel-sdp</code>, <code>clarabel-mpfr</code>, <code>clarabel-bigrational</code>.</p>
 <p>And the binary this bean says was <em>"not taken … left undone deliberately"</em> —
-<code>clarabel-operator-selection-lp</code> — <strong>already existed</strong>. Its own <code>Cargo.toml</code>
+<code>clarabel-operator-selection-lp</code> — <strong>already existed</strong>. Its own <a href="https://github.com/litlfred/qou/blob/HEAD/Cargo.toml"><code>Cargo.toml</code></a>
 entry reads:</p>
 <pre><code class="language-toml"># Operator-selection LP (prop:operator-selection-lp) — MPFR JSON CLI.
 # Replaces the scipy HiGHS f64 path in pyhecke.lp_dual_solver at 50 dps.
 name = "clarabel-operator-selection-lp"
 required-features = ["clarabel-mpfr"]
 </code></pre>
-<p><strong>Added 2026-08-01. Route 3 landed 2026-08-11</strong> (<code>0c1917b722</code>). Ten days.
+<p><strong>Added 2026-08-01. Route 3 landed 2026-08-11</strong> (<a href="https://github.com/litlfred/qou/commit/0c1917b722"><code>0c1917b722</code></a>). Ten days.
 <code>pyhecke.lp_dual_solver</code> already carried <code>solve_operator_selection_lp_mpfr</code>,
 a locator for the binary, and a <code>backend="clarabel"</code> switch — with
 <em>"Values cross the boundary as decimal strings, so the marshalling adds no f64
@@ -1534,8 +1534,8 @@ and a missing <code>.lean</code> for <code>qou-motivic-galois-instance</code>. A
 on main, and <code>git diff --name-only origin/main...HEAD</code> shows this branch
 touched none of those paths.</p>
 <h3>A Q0_FLIP this branch introduced, and the two mechanisms behind it</h3>
-<p><code>scripts/precision-gates.sh</code> came back RED on the merged tree with exactly one
-flip: <code>computations/probes/confinement-b3-enumeration-recheck-probe.witness.json</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> came back RED on the merged tree with exactly one
+flip: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/confinement-b3-enumeration-recheck-probe.witness.json"><code>computations/probes/confinement-b3-enumeration-recheck-probe.witness.json</code></a>
 carried <code>q0Anchor: "proton"</code> next to the <strong>muon</strong> 50-dps value. The file is new
 on this branch, so the regression is mine. Two independent defects had to line
 up to produce it, and both are the same shape — a value nothing can contradict.</p>
@@ -1545,7 +1545,7 @@ True of the default; false of the run that actually produced the committed
 witness, which had <code>QOU_Q0_ANCHOR=ideal</code> set for the cross-check quoted in its
 own <code>q0AnchorReason</code>. A hardcoded label cannot disagree with itself, so no gate
 could catch it until the value audit did. Fixed by reading the anchor off the
-q₀ the run computed with — new <code>anchor_of_value()</code> in <code>computations/q0_stamp.py</code>,
+q₀ the run computed with — new <code>anchor_of_value()</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_stamp.py"><code>computations/q0_stamp.py</code></a>,
 which compares against the two pins and returns <code>None</code> (leave unstamped) for
 anything else.</p>
 <p><strong>2. <code>WitnessBuilder</code> stamps <code>q0Value</code> only when the producer does NOT declare
@@ -1564,10 +1564,10 @@ argued:</p>
 (unset, default)     → q0Anchor: proton  q0Value: 1.10997858275138080759…
 q0_anchor_consistency_audit: Q0_FLIP 1 → 0,  Q0_OK 701 → 702
 </code></pre>
-<h3><code>scripts/staleness-gates.sh</code> — one RED was mine, two are main's</h3>
+<h3><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a> — one RED was mine, two are main's</h3>
 <ul>
-<li><strong>qou-mass vendor mirror</strong> — MINE. <code>mass_at_3A_proper</code> had drifted from
-source because this branch edited <code>computations/mass_at_3A_proper.py</code> without
+<li><strong><a href="../qou-mass/">qou-mass</a> vendor mirror</strong> — MINE. <code>mass_at_3A_proper</code> had drifted from
+source because this branch edited <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a> without
 re-running the vendor sync. <code>scripts/sync-qou-mass-vendor.py --apply</code>
 regenerated 42 modules; exactly one file changed, which is the edit
 propagating correctly. Gate now green.</li>
@@ -1758,7 +1758,7 @@ stale.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Why is the residual pinned at ~3.8e-16 regardless of <code>prec_bits</code>? Until
 that is understood, <code>backend="clarabel"</code> should not become the default
 on a "50 dps" claim it does not meet.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Correct the "at 50 dps" claim in <code>Cargo.toml</code> and the "cross-checked to
+<li class="task-list-item"><input type="checkbox" disabled> Correct the "at 50 dps" claim in <a href="https://github.com/litlfred/qou/blob/HEAD/Cargo.toml"><code>Cargo.toml</code></a> and the "cross-checked to
 1e-25" wording in <code>solve_operator_selection_lp_mpfr</code>'s docstring to the
 measured ~1e-19.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Independently of that: the <code>*_str</code> companions mean the carve-out is
@@ -1809,7 +1809,7 @@ primal_obj     scipy 1.07e-10   clarabel 3.6e-44
 <p>The docstring's "cross-checked to 1e-25" precondition is met by ~20 orders.</p>
 <p><strong>Tests:</strong> 7/7 in <code>operator_selection_lp</code> including <code>mpfr_agrees_with_f64</code>;
 208/208 across the crate.</p>
-<p><strong>Docs corrected:</strong> the <code>Cargo.toml</code> "50 dps" note now says it is the achieved
+<p><strong>Docs corrected:</strong> the <a href="https://github.com/litlfred/qou/blob/HEAD/Cargo.toml"><code>Cargo.toml</code></a> "50 dps" note now says it is the achieved
 accuracy and why it was not before; <code>solve_operator_selection_lp_mpfr</code>'s
 docstring carries the measured cross-check in place of the stale
 "NOT yet cross-checked … needs a scipy+numpy environment".</p>
@@ -1856,7 +1856,7 @@ tolerance fix it is accurate to ~44 digits. <code>build_rho_lambda_mpfr_to_f64</
 <p>and had <strong>no <code>*_str</code> companions at all</strong>, while <code>_solve_psd_via_clarabel_lp</code>
 dropped <code>lp.x_star_str</code> / <code>lp.y_star_str</code> / … on the floor when repacking. A
 ~50-dps solve reached its witness as f64.</p>
-<p>That is verbatim the defect <code>qou-t0rf</code> fixed for <code>LpDualResult</code> — whose own
+<p>That is verbatim the defect <a href="../qou-t0rf/"><code>qou-t0rf</code></a> fixed for <code>LpDualResult</code> — whose own
 docstring records it: <em>"<code>_lp_result_from_dict</code> kept them on the dataclass but
 <code>to_dict</code> dropped them again, so a ~50-dps solve still reached its witness as
 f64"</em> — and it was never fixed for the SDP twin.</p>
@@ -1879,7 +1879,7 @@ solve and emitted by <code>to_dict()</code> alongside the f64 fields — same sh
 route 2's shadow rule can now excuse the f64 mirrors on <strong>SDP</strong> witnesses too.
 On the cvxpy/SCS path the companions stay <code>None</code> and <code>to_dict()</code> emits exactly
 the seven keys it always did (asserted).</p>
-<p><strong>Tests:</strong> 193 passed / 44 skipped / 0 failed across <code>tools/pyhecke</code>; 208/208
+<p><strong>Tests:</strong> 193 passed / 44 skipped / 0 failed across <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke</code></a>; 208/208
 in the Rust crate.</p>
 <h3>What is genuinely still f64</h3>
 <p>Only the <strong>dense</strong> PSD lift — off-diagonal correlations / moment matrix — which
@@ -1895,14 +1895,14 @@ carried larger changes (<code>RealConst</code>, <code>RealSentinel</code>, <code
 <code>MpfrFloat</code> itself). Whether relaxing it for the SDP paths is worth the
 by-value-read churn is a scoping question, not an impossibility — and the
 audit that concluded "not implementable"
-(<code>docs/audits/exact-sdp-feasibility.md</code>) was reasoning about upstream.</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/exact-sdp-feasibility.md"><code>docs/audits/exact-sdp-feasibility.md</code></a>) was reasoning about upstream.</p>
 <h2>Next</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Excise f64 from the diagonal-lift SDP path — companions carried,
 eigenvalues recomputed at precision.</li>
 <li class="task-list-item"><input type="checkbox" disabled> The dense PSD lift: scope relaxing <code>MaybeBlasFloatT: Copy</code> in the fork
 for the SDP code paths, or an MPFR eigensolver. Re-read
-<code>docs/audits/exact-sdp-feasibility.md</code> first — it may be reasoning about
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/exact-sdp-feasibility.md"><code>docs/audits/exact-sdp-feasibility.md</code></a> first — it may be reasoning about
 upstream Clarabel rather than this fork.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Re-run the SDP producers so the committed witnesses pick up the
 companions, then re-measure <code>qou/f7af</code>'s excused count.</li>
@@ -1933,7 +1933,7 @@ sdp_primal_obj_str   4.203895392974451212771188749869748393840785825629547e-44
 <p>would have been excused as "f64 convenience copy + exact value", while the copy
 was zero — and a consumer doing arithmetic on it, the reader the whole rule
 exists to keep served, would get zero.</p>
-<p>Sibling of the hole the rule already guarded (<code>qou-t0rf</code>: <code>x_str = str(x)</code>,
+<p>Sibling of the hole the rule already guarded (<a href="../qou-t0rf/"><code>qou-t0rf</code></a>: <code>x_str = str(x)</code>,
 too <em>few</em> digits). Same shape, opposite direction, and I walked into it by
 adding a companion to a rounded field.</p>
 <p><strong>Closed</strong>, with the tolerance chosen deliberately: <strong>1e-9 relative, not f64
@@ -2027,7 +2027,7 @@ divergence visible; building it removes the divergence.</li>
 <h3>1. CI builds the MPFR solver, and a missing binary is an ERROR</h3>
 <p><code>lp-dual-gate.yml</code> now installs <code>libgmp-dev</code>/<code>libmpfr-dev</code>, builds
 <code>clarabel-operator-selection-lp --features clarabel-mpfr</code> (cached on
-<code>Cargo.lock</code>; cold build ~3.5 min), and runs the whole job under
+<a href="https://github.com/litlfred/qou/blob/HEAD/Cargo.lock"><code>Cargo.lock</code></a>; cold build ~3.5 min), and runs the whole job under
 <strong><code>QOU_REQUIRE_CLARABEL=1</code></strong> so the fallback raises instead of downgrading.</p>
 <p>Then it <em>proves</em> the binary took effect rather than assuming it:</p>
 <pre><code class="language-python">d = solve_operator_selection_lp(t, G, 1.0).to_dict()
@@ -2137,7 +2137,7 @@ single full-precision digit, because the producers do not serialize via
 <pre><code class="language-python">"primal_obj": float(res_dict["primal_obj"]),
 "y_star": [float(y) for y in res_dict.get("y_star", [])],
 </code></pre>
-<p>That is the <em>same</em> defect <code>qou-t0rf</code> fixed on the dataclass and this module's
+<p>That is the <em>same</em> defect <a href="../qou-t0rf/"><code>qou-t0rf</code></a> fixed on the dataclass and this module's
 <code>to_dict</code> docstring describes fixing again one layer up — recurring a third
 time, one layer further out. The solver produced 51 digits; the last step threw
 50 of them away.</p>
@@ -2267,7 +2267,7 @@ gate this arc built. It is public with live callers (<code>frobenius_repose_prob
 too, which matters because an infeasible verdict is a claim about the LP and
 the backends demonstrably disagree on badly-conditioned costs.</p>
 <h3>Tests, shown to fail first</h3>
-<p><code>tools/pyhecke/tests/test_lp_dual_provenance.py</code>, 9 cases. The first draft of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_lp_dual_provenance.py"><code>tools/pyhecke/tests/test_lp_dual_provenance.py</code></a>, 9 cases. The first draft of
 the frobenius test <strong>passed with the fix removed</strong> — it called
 <code>solve_operator_selection_lp</code>, whose scipy path already named itself, so it
 never touched the hole it claimed to cover. Same defect class as the bug,
@@ -2591,7 +2591,7 @@ baseline is documented drains-only, so the restored file would either fail
 <code>--strict</code> as a NEW dirty witness or require growing a baseline that is not
 supposed to grow.</p>
 <h3><code>pyhecke-native</code> built — and it surfaced six pre-existing failures</h3>
-<p><code>scripts/build-pyhecke-native.sh</code> works in this sandbox (~2.5 min) and unblocks
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-pyhecke-native.sh"><code>scripts/build-pyhecke-native.sh</code></a> works in this sandbox (~2.5 min) and unblocks
 <code>he4_binding_k_stage2_probe</code> (158 fields) and <code>r5_full_canonical_knot_solver</code>
 (40), both of which died on <code>ModuleNotFoundError: pyhecke_native</code>.</p>
 <p>Installing it moved 31 tests from <em>skipped</em> to <em>running</em>, and <strong>6 of them
@@ -2656,7 +2656,7 @@ test comparing two implementations of a q_0-derived quantity can no longer
 evaluate them at different q_0.</p>
 <p><strong>Two were a stale version pin.</strong> <code>assert __version__ == "0.4.0"</code> against a
 crate at <code>0.9.0</code> — asserted through five bumps despite the test's own comment
-saying to update it in the same commit. Now read from <code>Cargo.toml</code>, which
+saying to update it in the same commit. Now read from <a href="https://github.com/litlfred/qou/blob/HEAD/Cargo.toml"><code>Cargo.toml</code></a>, which
 checks the <em>wiring</em> (<code>env!("CARGO_PKG_VERSION")</code> reaching Python) instead of a
 literal, and additionally cross-checks <code>pyproject.toml</code>.</p>
 <p><strong>The sixth was the interesting one.</strong> <code>test_bridge_det_uses_native</code> pinned
@@ -3050,12 +3050,12 @@ it is now visibly dead rather than quietly thin.</li>
 <li class="task-list-item"><input type="checkbox" disabled> <code>onepb-status-dashboard</code> (48), <code>habiro-correction-shadow-price-test</code>
 (34, producer broken on an mpf format error).</li>
 </ul>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is

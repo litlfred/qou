@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T18:01:40Z">2026-09-14 18:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:33Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1232,7 +1232,7 @@ law, so no property of it is derivable and none is refutable.</p>
 unproved, not false. Same for <code>unit</code> and <code>counit</code>, which are equally free.</p>
 <h3>Evidence</h3>
 <ul>
-<li><code>scripts/lean-structure-field-law-audit.py</code> (new) strips docstrings and
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-field-law-audit.py"><code>scripts/lean-structure-field-law-audit.py</code></a> (new) strips docstrings and
 comments first, then counts each data field's name in the LAW field types.
 <code>FrobeniusHopfData</code> (library) and <code>FrobeniusHopfSubstrate</code> (content block)
 carry DIFFERENT law sets and give the IDENTICAL verdict: <code>unit</code>, <code>counit</code>,
@@ -1254,17 +1254,17 @@ Lagrangian consumes, the <code>unit</code>/<code>counit</code> extension, and th
 <p>The corpus's one "proof" of <code>S^2 = id</code> --
 <code>QOU.BraidKnot.antipode_involution</code>, <code>rfl</code> -- is vacuous because that file
 defines <code>antipodeS := id</code>. Already in the vacuous class per
-<code>docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md"><code>docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md</code></a>.</p>
 <h3>OWNER DECISION -- not agent-actionable</h3>
 <p>Adding an antipode axiom is a change to a central definition. Per AGENTS.md
 "ASK THE OWNER BEFORE CHANGING THINGS" it is outside both exemptions (it
 neither increases precision nor is fixed by the corpus), and per
 "Axiomatization is NOT a Proof" adding one to unblock a downstream consumer
-is exactly the forbidden move. Precedent: <code>qou-t7mt</code>, same block, axioms 4-5,
+is exactly the forbidden move. Precedent: <a href="../qou-t7mt/"><code>qou-t7mt</code></a>, same block, axioms 4-5,
 held three weeks and resolved by owner pick.</p>
 <p>Blast radius if added: <code>mass-theory/frobenius-antipode-unifies-chirality-and-tower</code>,
 <code>mass-theory/frobenius-antipode-neutron-tower-closure</code>,
-<code>braids-and-knots/frobenius-antipode-lean-stub.lean</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean"><code>braids-and-knots/frobenius-antipode-lean-stub.lean</code></a>.</p>
 <p>Caution for whoever takes the decision: for <code>U_q(g)</code> the antipode satisfies
 <code>S^2 =</code> conjugation by <code>K_{2rho}</code>, which is NOT the identity, and the QOU
 ambient category is braided rather than symmetric. A genuinely q-deformed
@@ -1294,7 +1294,7 @@ unital algebra object", axiom 2 "coassociative counital coalgebra object" — an
 <strong>none</strong> of assoc / 2 unit laws / coassoc / 2 counit laws was in either Lean
 carrier. A+C is mostly the Lean catching up with its own block; only the
 antipode condition is new mathematics.</p>
-<h3>What landed (<code>f23b41ee0d</code>)</h3>
+<h3>What landed (<a href="https://github.com/litlfred/qou/commit/f23b41ee0d"><code>f23b41ee0d</code></a>)</h3>
 <p>Eight law fields on both carriers, Mathlib field shapes. <code>.md</code> axiom 2 now
 states the Hopf condition and keeps the old equation under its correct name
 (counit multiplicativity). Two <code>authorNotes</code> on the <code>.ts</code>.</p>
@@ -1349,10 +1349,10 @@ substrate is a Frobenius monoid carrying an antipode, not a Hopf monoid. The
 name should be read that way.</p>
 <p><strong>Not excluded:</strong> a Hopf structure on <code>A</code> borne by a DIFFERENT comultiplication.
 Separate object; the corpus does not have one.</p>
-<p>Audit: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code>.
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-frobenius-bialgebra-collapse.md"><code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code></a>.
 Block <code>authorNotes</code> updated: the old "recorded, not acted on" caveat now points
 at the proof.</p>
-<h3>New gap opened by this: <code>qou-aawz</code></h3>
+<h3>New gap opened by this: <a href="../qou-aawz/"><code>qou-aawz</code></a></h3>
 <p>The corpus has exactly ONE witness of <code>FrobeniusHopfData</code> and it is <code>A = 1</code>
 (<code>TrivialWitness.unitFrobHopf</code>). So consistency of the axioms is established
 only by the trivial object. The collapse result does NOT show the current axioms
@@ -1393,13 +1393,13 @@ that <code>A = 1_C</code>. What is proved is the identity above and its contrapo
 <p>Decision A (add the Hopf antipode condition) is not neutral with respect to the
 rest of the definition: it is what excludes counit-unitality. Before it, <code>S</code>
 was free data and nothing of the kind followed. Whether the framework wants a
-substrate whose counit is non-unital is an owner question -- bean <code>qou-aawz</code>,
+substrate whose counit is non-unital is an owner question -- bean <a href="../qou-aawz/"><code>qou-aawz</code></a>,
 which stays open. Nothing here is a reason to revert the axiom.</p>
-<p>Audit: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code> (leading
-section). PR #7405.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-frobenius-bialgebra-collapse.md"><code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code></a> (leading
+section). <a href="https://github.com/litlfred/qou/pull/7405">PR #7405</a>.</p>
 <h2>2026-09-15 — the convolution axiom is REPLACED by the anti-automorphism package (owner decision)</h2>
 <p><code>def:frobenius-hopf-substrate</code> axiom 2 carried the convolution condition from
-2026-09-14 to 2026-09-15. <code>qou-aawz</code>'s dichotomy proved it has NO non-trivial
+2026-09-14 to 2026-09-15. <a href="../qou-aawz/"><code>qou-aawz</code></a>'s dichotomy proved it has NO non-trivial
 model over a field, so it could not be kept. Replaced, on owner instruction,
 by six laws: <code>S</code> reverses <code>mu</code> and <code>Delta</code>, fixes <code>eta</code>, preserves <code>eps</code> and
 <code>lambda</code>, and squares to the identity.</p>
@@ -1432,13 +1432,13 @@ identity, which is the one with no models; the two cannot both be had.</p>
 condition as an explicit hypothesis (<code>ConvolutionLeft</code> / <code>ConvolutionRight</code>),
 which is strictly stronger than reading it off a field. They are also now
 INERT: nothing in the corpus satisfies that hypothesis, so they are archival.</p>
-<p>Audit: <code>docs/audits/2026-09-15-antipode-anti-automorphism-package.md</code> (incl. a
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-antipode-anti-automorphism-package.md"><code>docs/audits/2026-09-15-antipode-anti-automorphism-package.md</code></a> (incl. a
 red-team section against this change). PR pending.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (Round 59 — PR #8316)</h2>
+<h2>Progress Update (Round 59 — <a href="https://github.com/litlfred/qou/pull/8316">PR #8316</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8316</code>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <code>53b4a670e74a8018b8da97a71f572d818338e732</code>, C1 <code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8316"><code>litlfred/qou#8316</code></a>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/53b4a670e74a8018b8da97a71f572d818338e732"><code>53b4a670e74a8018b8da97a71f572d818338e732</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03"><code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code></a>).</li>
 <li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/FrobeniusBialgebraCollapse.lean</code> + 80-dps witness <code>computations/probes/round59-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = 80c9bce8d43a</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
 <li><strong>Updated at:</strong> <code>2026-11-17T10:55:34Z</code>.</li>
 </ul>

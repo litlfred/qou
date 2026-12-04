@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-on to <code>qou-aemx</code>. PR #5931 found that <code>em-coupling-chern-simons</code>'s
+<p>Follow-on to <a href="../qou-aemx/"><code>qou-aemx</code></a>. <a href="https://github.com/litlfred/qou/pull/5931">PR #5931</a> found that <code>em-coupling-chern-simons</code>'s
 <code>.lean</code> states a formula its own <code>.md</code> names as superseded. The obvious next
 question — singleton or class? — is answered: <strong>class</strong>, and this is how to
 find more.</p>
@@ -1238,12 +1238,12 @@ earlier form of this|this (proposition|theorem|lemma|definition) previously" \
 <tr>
 <td><code>em-coupling-chern-simons</code></td>
 <td>sibling</td>
-<td><strong>divergent</strong> — PR #5931</td>
+<td><strong>divergent</strong> — <a href="https://github.com/litlfred/qou/pull/5931">PR #5931</a></td>
 </tr>
 <tr>
 <td><code>centered-hecke-variance-positive</code></td>
 <td>library decl</td>
-<td><strong>divergent</strong> — PR #5936</td>
+<td><strong>divergent</strong> — <a href="https://github.com/litlfred/qou/pull/5936">PR #5936</a></td>
 </tr>
 <tr>
 <td><code>y-lambda-recipe-from-partition</code></td>
@@ -1280,7 +1280,7 @@ sweep keyed on sibling files alone would have missed the second confirmed case.<
 <h2>Why it survives</h2>
 <p><code>centered-hecke-variance-positive</code> shows the mechanism cleanly:</p>
 <ol>
-<li>The module is an <strong>orphan</strong> (<code>qou-orph</code>) — <code>lake build QOU</code> never compiled
+<li>The module is an <strong>orphan</strong> (<a href="../qou-orph/"><code>qou-orph</code></a>) — <code>lake build QOU</code> never compiled
 it, so nobody had reason to open it.</li>
 <li>But a compile would <strong>not</strong> have caught it either. The stale file type-checked
 fine; it was <em>internally</em> consistent and only <em>externally</em> wrong.</li>
@@ -1372,11 +1372,11 @@ not re-attempted from scratch.</p>
 <tbody>
 <tr>
 <td><code>em-coupling-chern-simons</code></td>
-<td><strong>divergent</strong> — fixed (#5931, #5946)</td>
+<td><strong>divergent</strong> — fixed (<a href="https://github.com/litlfred/qou/issues/5931">#5931</a>, <a href="https://github.com/litlfred/qou/issues/5946">#5946</a>)</td>
 </tr>
 <tr>
 <td><code>centered-hecke-variance-positive</code></td>
-<td><strong>divergent</strong> — fixed (#5936); library-resolved</td>
+<td><strong>divergent</strong> — fixed (<a href="https://github.com/litlfred/qou/issues/5936">#5936</a>); library-resolved</td>
 </tr>
 <tr>
 <td><code>y-lambda-recipe-from-partition</code></td>

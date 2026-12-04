@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:20:48Z">2026-08-30 09:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:47:21Z">2026-10-10 07:47 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>computations/compound_shift_nf.py:67</code> claims the NF basis "matches
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/compound_shift_nf.py#L67"><code>computations/compound_shift_nf.py:67</code></a> claims the NF basis "matches
 pyhecke.gram &#x26; hecke_core_symbolic conventions". Measured 2026-08-30, <strong>both
 named sources are convention D and this module is convention C</strong>:</p>
 <table>
@@ -1234,24 +1234,24 @@ named sources are convention D and this module is convention C</strong>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>tools/pyhecke/python/pyhecke/gram.py:199</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L199"><code>tools/pyhecke/python/pyhecke/gram.py:199</code></a></td>
 <td><code>q0**3/(q0**2+1)</code> — <strong>D</strong></td>
 <td>2026-08-15</td>
 </tr>
 <tr>
-<td><code>computations/substrate/hecke_core_symbolic.py:105</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py#L105"><code>computations/substrate/hecke_core_symbolic.py:105</code></a></td>
 <td><strong>D</strong>, "Was convention C ... excised"</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>computations/compound_shift_nf.py:271</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/compound_shift_nf.py#L271"><code>computations/compound_shift_nf.py:271</code></a></td>
 <td><code>1/(sq + 1/sq)</code> — <strong>C</strong></td>
 <td>still</td>
 </tr>
 </tbody>
 </table>
 <p><strong>This is the SECOND instance of the same defect shape in this one file.</strong> The
-first was the TR_M[5] Markov bug (<code>qou-looi</code>, fixed on PR #6058): the file
+first was the TR_M[5] Markov bug (<a href="../qou-looi/"><code>qou-looi</code></a>, fixed on <a href="https://github.com/litlfred/qou/pull/6058">PR #6058</a>): the file
 claimed to match <code>pyhecke.gram</code> and returned <code>z**3</code> where the recursion gives
 <code>h*z**2 + z</code>, three months after gram.py was fixed. The claim at line 67 is
 load-bearing and has now been wrong twice, in two different ways.</p>
@@ -1268,14 +1268,14 @@ TR_M[5]  0.551443414  -> 0.691166478   +25.3 %
 </code></pre>
 <p>Three reasons to decide rather than swap:</p>
 <ol>
-<li><strong>A z-swap is not always a valid migration.</strong> <code>qou-cds1</code> records that the
+<li><strong>A z-swap is not always a valid migration.</strong> <a href="../qou-cds1/"><code>qou-cds1</code></a> records that the
 C-frame ladder and the mass channel's three-row forcing are mutually
 exclusive (<code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code>, sorry-free), so
 substituting z_D into a C-derived object can be incoherent rather than
 merely different. Whether that applies to the compound shift specifically
 is exactly what needs establishing.</li>
 <li><strong>This module's constants are convention-FROZEN, and a prior agent already
-found that they LOOK convention-independent.</strong> Lines 128-134 (qou-cds1,
+found that they LOOK convention-independent.</strong> Lines 128-134 (<a href="../qou-cds1/">qou-cds1</a>,
 2026-08-24): <code>SHIFT_NF_PROTON_H3</code> / <code>SHIFT_NF_NEUTRON_H3</code> are TRANSCRIBED
 from <code>shift-from-nf-basis.witness.json</code>, so this module's own witness showed
 "0 fields moved" under the D conversion — "which read as
@@ -1284,7 +1284,7 @@ convention-INDEPENDENT and is actually convention-FROZEN". So a post-swap
 <li>It moves committed numbers by up to 50 %, on a PR that is otherwise ready.</li>
 </ol>
 <h2>Next step</h2>
-<p>Establish whether the compound shift is C-derived in the sense <code>qou-cds1</code>
+<p>Establish whether the compound shift is C-derived in the sense <a href="../qou-cds1/"><code>qou-cds1</code></a>
 means, or merely evaluated at a z. If the latter, migrate and re-run; if the
 former, it needs the same re-derivation the ladder does. Re-read
 <code>shift-from-nf-basis.witness.json</code> rather than trusting the transcribed
@@ -1308,7 +1308,7 @@ all.</p>
 numeric move, and the answer arrived from a parallel agent while the question
 sat open. The measurement was still the right output — it is what made the
 incoming migration checkable rather than something to take on trust.</p>
-<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p><code>compound_shift_nf.py:321</code> now reads <code>z = q0 ** 3 / (q0 ** 2 + 1)</code> —
 convention D. The module also carries a C-vs-D determinant comparison table at
 <code>:301-304</code> naming <code>z_D / h.z^2+z</code> as 'the true D form'. The bean's claim

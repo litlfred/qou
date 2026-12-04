@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T03:40:10Z">2026-08-30 03:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:19Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while draining <code>qou-p77d</code>. The detector
-<code>computations/audits/self_fulfilling_assertion_audit.py</code> read only the
+<p>Surfaced while draining <a href="../qou-p77d/"><code>qou-p77d</code></a>. The detector
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_fulfilling_assertion_audit.py"><code>computations/audits/self_fulfilling_assertion_audit.py</code></a> read only the
 POSITIONAL calling form of <code>add_assertion</code>, and positional is the minority:</p>
 <pre><code>add_assertion calls    487 positional    3300 KEYWORD
 </code></pre>
@@ -1267,11 +1267,11 @@ positional calls, so it validated the one branch that worked and never touched
 the branch that did not exist. <strong>A selftest built from the same assumption as
 the code tests the assumption's consequences, not the assumption.</strong> This is a
 new row for the detector-blindness taxonomy
-(<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>): calling-form
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>): calling-form
 blindness, where the detector is correct on the shape it reads and simply does
 not read the shape the corpus uses.</p>
 <h2>First one fixed: habiro_tr_M_proton_matches_direct (56 -> 55)</h2>
-<p><code>computations/habiro/habiro_exact_qbeta.py:197</code>. <code>expected</code> repeated the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_exact_qbeta.py#L197"><code>computations/habiro/habiro_exact_qbeta.py:197</code></a>. <code>expected</code> repeated the
 <code>computed</code> expression verbatim, so the ratio was compared to itself. Now
 <code>expected="1"</code> — the target the NAME states — and it passes:</p>
 <pre><code>computed 1.000000000000001672503680645958090545156   expected 1   tol 0.01
@@ -1295,7 +1295,7 @@ route. Worth someone's attention; not settled here.</p>
 strength of sibling witnesses — <code>habiro-coefficients-boron-12</code> and
 <code>-beryllium-9</code> DO store <code>tr_M_at_q0</code> as 16-digit JSON floats. <strong>Wrong for this
 producer.</strong> The upstream it actually reads,
-<code>habiro/habiro-coefficients-atomic.witness.json</code>, stores the proton value as a
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>habiro/habiro-coefficients-atomic.witness.json</code></a>, stores the proton value as a
 <strong>29-significant-digit STRING</strong>. So the disagreement is real arithmetic, not a
 serialization artifact, which makes it more interesting rather than less.</p>
 <p>Generalising from sibling witnesses of other isotopes was the error. Read the
@@ -1391,7 +1391,7 @@ Applied to six files and re-runs started before I noticed. It now emits
 <code>{'value': ..., 'source': ...}</code>. <strong>A demotion must carry the prose, or it is a
 deletion wearing a demotion's commit message.</strong></p>
 <h2>2026-08-30 — 26 of 56 resolved; the other 30 triaged, not applied</h2>
-<p><strong>Attribution re-measured after rebasing onto <code>a917f3da1e</code></strong> (925 incoming
+<p><strong>Attribution re-measured after rebasing onto <a href="https://github.com/litlfred/qou/commit/a917f3da1e"><code>a917f3da1e</code></a></strong> (925 incoming
 commits). The only comparison that means anything is <strong>this branch's fixed
 detector run against main's tree</strong>, because main still carries the blind
 detector and reports 0 there:</p>
@@ -1421,10 +1421,10 @@ detector and reports 0 there:</p>
 </table>
 <p>So the 26 resolutions are this branch's and none was duplicated by the 925.</p>
 <p><strong>Triage of the remaining 30 is written up in full:</strong>
-<code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md"><code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code></a>.
 Partition is total and disjoint — 1 + 12 + 9 + 8 = 30.</p>
 <ul>
-<li><strong>1 misnamed claim.</strong> <code>audits/brundan_kleshchev_audit.py:189</code> asserts
+<li><strong>1 misnamed claim.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/brundan_kleshchev_audit.py#L189"><code>audits/brundan_kleshchev_audit.py:189</code></a> asserts
 <code>dim_centre_eq_pn_{n}</code> by computing <code>p(n)</code> and comparing it to <code>p(n)</code>. It
 never computes a centre dimension and has no route to one. Five passing
 assertions per run for a theorem that was not tested. <strong>Author decision</strong>;
@@ -1452,12 +1452,12 @@ when there was nothing to protect. <strong>Do this work in a matching container.
 is-finite / exceeds-threshold. Class R hand-rolls all three as 1/0 flags. Until
 a constructor exists this population regrows.</p>
 <p>Also landed: taxonomy <strong>row 18 — calling-form blindness</strong>
-(<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>), the first row in that
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>), the first row in that
 file from outside the convention-C arc.</p>
-<h2>🛑 2026-08-30, LATER — superseded by <code>qou-26f2</code>; the real marginal number is 6, not 26</h2>
+<h2>🛑 2026-08-30, LATER — superseded by <a href="../qou-26f2/"><code>qou-26f2</code></a>; the real marginal number is 6, not 26</h2>
 <p>Corrects the entry above, which was written before rebasing onto a <code>main</code> that
 had moved 990 commits.</p>
-<p><strong>A sibling ran bean <code>qou-26f2</code> as a multi-batch campaign over the same 56
+<p><strong>A sibling ran bean <a href="../qou-26f2/"><code>qou-26f2</code></a> as a multi-batch campaign over the same 56
 sites</strong> and got there first. Re-measured with the same detector against both
 trees: <code>main</code> 56 -> <strong>17</strong>; this branch on top of it -> <strong>11</strong>. So the branch's
 marginal contribution is <strong>6</strong>, not the 26 recorded above.</p>
@@ -1486,25 +1486,25 @@ demotion is right (<code>pslq_executed…</code> — no relation IS the answer) 
 <p><strong>What survives is worth more than the count.</strong> Two agents partitioned the same
 population independently and converged on compatible dispositions, including on
 the one case I singled out as needing human judgement. The four classes in
-<code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md"><code>docs/audits/2026-08-30-self-fulfilling-assertion-triage-of-the-remaining-30.md</code></a>
 are therefore a second independent derivation, not one agent's taxonomy.</p>
 <p><strong>Live remainder: 11</strong> — 7 class R, 3 class D, 1 class C. Named in that doc.</p>
-<p><strong>Coordination lesson for this bean:</strong> <code>qou-3e5m</code> and <code>qou-26f2</code> are the same
+<p><strong>Coordination lesson for this bean:</strong> <a href="./"><code>qou-3e5m</code></a> and <a href="../qou-26f2/"><code>qou-26f2</code></a> are the same
 work under two names. This is mechanical drain, not open research, so per
 AGENTS.md it has ONE owner — and neither of us posted intent. Check <code>.beans/</code>
 for an existing bean on the same population before opening one.</p>
 <hr>
 <h2>REGRESSION 2026-08-31: MEASURED 2 -> 9, and this gate has been RED the whole time</h2>
-<p>Measured on <code>main</code> <code>e8f5a64a81</code>:</p>
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/e8f5a64a81"><code>e8f5a64a81</code></a>:</p>
 <pre><code>MEASURED (cannot report a regression):   9
 LITERAL  (documentary flag):           119
 exit code:                               1
 </code></pre>
-<p>This bean drove MEASURED 56 -> 2 (its own campaign plus sibling <code>qou-26f2</code>).
-It is now <strong>9</strong>, and none of the seven new ones came from the <code>qou-srvu</code> drain
+<p>This bean drove MEASURED 56 -> 2 (its own campaign plus sibling <a href="../qou-26f2/"><code>qou-26f2</code></a>).
+It is now <strong>9</strong>, and none of the seven new ones came from the <a href="../qou-srvu/"><code>qou-srvu</code></a> drain
 that landed today — checked, not assumed: none of the five drain merges
-(<code>500a4df1a291</code>, <code>4a58860b7308</code>, <code>7e9b622eb00f</code>, <code>d27cfd2c782d</code>,
-<code>2ea086408b20</code>) touches any flagged file.</p>
+(<a href="https://github.com/litlfred/qou/commit/500a4df1a291"><code>500a4df1a291</code></a>, <a href="https://github.com/litlfred/qou/commit/4a58860b7308"><code>4a58860b7308</code></a>, <a href="https://github.com/litlfred/qou/commit/7e9b622eb00f"><code>7e9b622eb00f</code></a>, <a href="https://github.com/litlfred/qou/commit/d27cfd2c782d"><code>d27cfd2c782d</code></a>,
+<a href="https://github.com/litlfred/qou/commit/2ea086408b20"><code>2ea086408b20</code></a>) touches any flagged file.</p>
 <table>
 <thead>
 <tr>
@@ -1515,17 +1515,17 @@ that landed today — checked, not assumed: none of the five drain merges
 </thead>
 <tbody>
 <tr>
-<td><code>probes/gs_filtration_jet_shape_magic_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gs_filtration_jet_shape_magic_probe.py"><code>probes/gs_filtration_jet_shape_magic_probe.py</code></a></td>
 <td align="right">5</td>
 <td></td>
 </tr>
 <tr>
-<td><code>probes/symbolic_nf_q_degree_magic_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/symbolic_nf_q_degree_magic_probe.py"><code>probes/symbolic_nf_q_degree_magic_probe.py</code></a></td>
 <td align="right">1</td>
 <td></td>
 </tr>
 <tr>
-<td><code>probes/tower_walk_magic_replication_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/tower_walk_magic_replication_probe.py"><code>probes/tower_walk_magic_replication_probe.py</code></a></td>
 <td align="right">1</td>
 <td></td>
 </tr>
@@ -1562,12 +1562,12 @@ independent slips.</p>
 <strong>no <code>--strict</code> needed, any nonzero MEASURED is a non-zero exit.</strong> So this
 gate has been RED continuously for this entire session, at MEASURED 2, before
 any of today's regressions.</p>
-<p>I ran it five times while verifying the <code>qou-srvu</code> slices and reported
+<p>I ran it five times while verifying the <a href="../qou-srvu/"><code>qou-srvu</code></a> slices and reported
 <em>"MEASURED 2, unchanged"</em> each time, treating <strong>unchanged</strong> as <strong>clean</strong>. It
 was neither. A count that is stable at 2 on a gate whose pass condition is 0
 is a red gate holding still, and I read the stability instead of the
 threshold. That is the same class of error as reading <code>all([]) == True</code> as a
-pass — which is the entire subject of the sibling bean <code>qou-srvu</code> I was
+pass — which is the entire subject of the sibling bean <a href="../qou-srvu/"><code>qou-srvu</code></a> I was
 verifying at the time.</p>
 <h2>Disposition</h2>
 <p>The five <code>*_magic_probe</code> hits want one owner and one fix (assert the two counts
@@ -1575,24 +1575,24 @@ separately as numbers, drop the rendered ratio). <code>fr_pullback_borromean_h3a
 and <code>lambda_scale_all_c_i_family_a</code> are separate and unrelated.</p>
 <p>Do NOT read the 2 -> 9 as this bean's campaign regressing. The campaign held;
 new probes arrived carrying a new spelling of the same defect. That is the
-<code>qou-mnrd</code> revolving-door shape in a second gate, and it is the third time
+<a href="../qou-mnrd/"><code>qou-mnrd</code></a> revolving-door shape in a second gate, and it is the third time
 today a "known, stable" audit number turned out to be masking a substitution.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 47 Execution Update (2026-11-16, PR #8152)</h2>
+<h2>Round 47 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<a href="https://github.com/litlfred/qou/commit/d0d9e522bf023310f599b4d6724b0703e39ccbd4"><code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code></a>)</li>
 <li><strong>Action taken:</strong>
 <ul>
-<li>Added <code>--self-test</code> alongside <code>--selftest</code> in <code>computations/audits/self_fulfilling_assertion_audit.py</code>.</li>
-<li>Replaced all 15 remaining live <code>MEASURED</code> self-comparisons across 9 probes in <code>computations/probes/</code> (<code>cyclic_square_does_not_reopen_milnor_probe.py</code>, <code>frobenius_admissibility_net_row_probe.py</code>, <code>gs_filtration_jet_shape_magic_probe.py</code>, <code>milnor_mubar_vanishes_on_every_triple_probe.py</code>, <code>milnor_one_separated_component_and_the_chain_residual_probe.py</code>, <code>milnor_vanishing_is_generic_for_monotone_probe.py</code>, <code>nf_bond_count_injectivity_probe.py</code>, <code>symbolic_nf_q_degree_magic_probe.py</code>, <code>tower_walk_magic_replication_probe.py</code>) with genuine boolean/expected assertions.</li>
+<li>Added <code>--self-test</code> alongside <code>--selftest</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_fulfilling_assertion_audit.py"><code>computations/audits/self_fulfilling_assertion_audit.py</code></a>.</li>
+<li>Replaced all 15 remaining live <code>MEASURED</code> self-comparisons across 9 probes in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> (<code>cyclic_square_does_not_reopen_milnor_probe.py</code>, <code>frobenius_admissibility_net_row_probe.py</code>, <code>gs_filtration_jet_shape_magic_probe.py</code>, <code>milnor_mubar_vanishes_on_every_triple_probe.py</code>, <code>milnor_one_separated_component_and_the_chain_residual_probe.py</code>, <code>milnor_vanishing_is_generic_for_monotone_probe.py</code>, <code>nf_bond_count_injectivity_probe.py</code>, <code>symbolic_nf_q_degree_magic_probe.py</code>, <code>tower_walk_magic_replication_probe.py</code>) with genuine boolean/expected assertions.</li>
 <li>Verified <code>python3 computations/audits/self_fulfilling_assertion_audit.py</code> now reports <code>MEASURED (cannot report a regression): 0</code> and exits <code>0</code>.</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8152 merge and owner review.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a> merge and owner review.</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>bc6e912e5ee</code> (port #8152): All remaining self-fulfilling <code>MEASURED</code> assertions replaced across 9 probes; <code>self_fulfilling_assertion_audit.py</code> reports <code>MEASURED: 0</code> (<code>--self-test</code> exits 0).</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/bc6e912e5ee"><code>bc6e912e5ee</code></a> (port <a href="https://github.com/litlfred/qou/issues/8152">#8152</a>): All remaining self-fulfilling <code>MEASURED</code> assertions replaced across 9 probes; <code>self_fulfilling_assertion_audit.py</code> reports <code>MEASURED: 0</code> (<code>--self-test</code> exits 0).</p>
 
 
 </section>

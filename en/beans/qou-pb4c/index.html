@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T14:18:01Z">2026-10-04 14:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Why this exists</h2>
 <p>Eight <code>chi-*-at-q0-50dps-matrix-m</code> witnesses were migrated C → D
-(<code>qou-lt8x</code>). The numbers moved <strong>materially</strong>, not marginally:</p>
+(<a href="../qou-lt8x/"><code>qou-lt8x</code></a>). The numbers moved <strong>materially</strong>, not marginally:</p>
 <table>
 <thead>
 <tr>
@@ -1249,7 +1249,7 @@ details.bb-more > .bb-log-list {
 </table>
 <p>Anything that read those witnesses and committed a number is now stale by
 roughly that order. This bean is the downstream sweep; it is deliberately
-separate from <code>qou-lt8x</code>, which is the migration itself.</p>
+separate from <a href="../qou-lt8x/"><code>qou-lt8x</code></a>, which is the migration itself.</p>
 <h2>Measured blast radius</h2>
 <p><strong>23 live producers</strong> reference <code>matrix-m</code> / <code>at-q0-50dps-matrix</code>
 (<code>_deprecated/</code> excluded):</p>
@@ -1278,7 +1278,7 @@ li6-h18-amplification-discriminator  low-isotopes-binding-sweep
 nucleus-operator-selection-sdp       spectral-selector-validate
 </code></pre>
 <h2>Sequencing — do NOT just re-run all 23</h2>
-<p><code>qou-lt8x</code> established that a re-run is not automatically a migration, and
+<p><a href="../qou-lt8x/"><code>qou-lt8x</code></a> established that a re-run is not automatically a migration, and
 three of its lessons apply directly here:</p>
 <ol>
 <li><strong>Self-caching producers.</strong> <code>chi_via_rust_lossless</code> treats its own output
@@ -1292,7 +1292,7 @@ downstreams — the exact defect <code>topo_order()</code> was added to fix in t
 earlier campaign.</li>
 <li><strong>A flag is not a diagnosis.</strong> Before "fixing" any of these, classify:
 genuinely stale, solver residue, placeholder literal, or symbolically
-zero. On the <code>qou-lt8x</code> sample, 3 of 4 flags were not convention C at all.</li>
+zero. On the <a href="../qou-lt8x/"><code>qou-lt8x</code></a> sample, 3 of 4 flags were not convention C at all.</li>
 </ol>
 <h2>Watch items</h2>
 <ul>
@@ -1306,7 +1306,7 @@ AGENTS.md it must emit primal <strong>and</strong> dual (<code>y0_star</code>, <
 the dual is present rather than after.</li>
 <li><strong><code>low_isotopes_binding_sweep</code></strong> and the <code>delta-lambda-*</code> witnesses feed
 binding numbers. A 15.4 % tr_M shift is far above any accuracy target in
-<code>docs/precision-goals.md</code>, so any L2 figure derived from them is currently
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a>, so any L2 figure derived from them is currently
 unreliable and should not be quoted until re-run.</li>
 </ul>
 <h2>Related, and worth settling first</h2>
@@ -1323,10 +1323,10 @@ separately if it is not already covered.</p>
 <li>Per producer: classify the flag, check for a self-caching guard, re-run in
 order, record the per-quantity ppm/percent movement.</li>
 <li>Report the impact by <em>physical quantity</em>, not by file count — the
-<code>qou-eea0</code> "total impact" standard.</li>
+<a href="../qou-eea0/"><code>qou-eea0</code></a> "total impact" standard.</li>
 </ol>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8384, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8384">#8384</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

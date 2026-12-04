@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s4ws/">Session: consolidate the week's stalled sessions into four streams (2026-10-12)</a> <code>qou-s4ws</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s4ws/">Session: consolidate the week's stalled sessions into four streams (2026-10-12)</a> <a href="../qou-s4ws/"><code>qou-s4ws</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s4ws/">Session: consolidate the week's stalled sessions into four streams (2026-10-12)</a> <code>qou-s4ws</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s4ws/">Session: consolidate the week's stalled sessions into four streams (2026-10-12)</a> <a href="../qou-s4ws/"><code>qou-s4ws</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T11:14:16Z">2026-11-15 11:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-17T23:20:00Z">2026-11-17 23:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner chose option 2 (2026-11-15, relayed by coordinator): re-ingest every existing library entry with ingest-document.ts at pin 82b389982, then rewrite the corpus citations of renumbered section files. Pilot: docs/audits/2026-11-15-library-reingest-pilot.md. Method: stage all, compare section text per entry, keep the current entry where re-ingest would lose text (OCR-only documents such as procrsoclondona92). Branch claude/library-reingest-kg-2026-11-15.</p>
 <h2>Completed 2026-11-17</h2>
-<p>Done by #7925 (688 of 736 entries re-ingested, 43 cited section paths remapped) and #7938 (16 of the 48 kept entries retried; issue #7937 closed). Left on purpose: 26 entries whose old sections carry the author's arXiv LaTeX. Left by accident: <code>arxiv-2211.13362v2</code>, which hit the 2-hour limit in the vector-figures step. The dotless-i fix (<code>re.ASCII</code> in <code>_pdf_page_labels.roman_to_int</code>) was applied locally only and still needs to land in cat-harness-tools. Closed on the owner's pick in the library-ingestion thread (PR #8368).</p>
+<p>Done by <a href="https://github.com/litlfred/qou/issues/7925">#7925</a> (688 of 736 entries re-ingested, 43 cited section paths remapped) and <a href="https://github.com/litlfred/qou/issues/7938">#7938</a> (16 of the 48 kept entries retried; <a href="https://github.com/litlfred/qou/issues/7937">issue #7937</a> closed). Left on purpose: 26 entries whose old sections carry the author's arXiv LaTeX. Left by accident: <code>arxiv-2211.13362v2</code>, which hit the 2-hour limit in the vector-figures step. The dotless-i fix (<code>re.ASCII</code> in <code>_pdf_page_labels.roman_to_int</code>) was applied locally only and still needs to land in cat-harness-tools. Closed on the owner's pick in the library-ingestion thread (<a href="https://github.com/litlfred/qou/pull/8368">PR #8368</a>).</p>
 
 
 </section>

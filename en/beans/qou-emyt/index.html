@@ -1248,7 +1248,7 @@ and should stay. The real surface is smaller in content and far larger in code.<
 <td>1 critical + 11 <code>gram-inverse-unqualified</code></td>
 </tr>
 <tr>
-<td>shipped <code>qou-mass</code> package</td>
+<td>shipped <a href="../qou-mass/"><code>qou-mass</code></a> package</td>
 <td><strong>1</strong></td>
 <td></td>
 </tr>
@@ -1312,7 +1312,7 @@ producer touched drags its witnesses with it.</p>
 <p><strong>Two defects in one block.</strong> Besides the convention, it claims "Max rel. err.
 across all 4 atoms: ~10⁻¹⁵ — exact at f64 precision" — a float64 claim under a
 NO-FLOAT64 directive.</p>
-<p><strong>Do not hand-edit this table.</strong> Producer is <code>computations/mass_at_3A_proper.py</code>
+<p><strong>Do not hand-edit this table.</strong> Producer is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a>
 (<code>atom_braid_word_3A</code>) via <code>pyhecke_native</code>; regenerate under D.</p>
 <p><strong>The identity itself is convention-independent.</strong> <code>tr_M^FULL/tr_M^CONSTIT = z^{p₊}(z−h)^{p₋}</code> follows from the Markov property plus the Hecke quadratic
 relation and holds for <em>any</em> Markov parameter <code>z</code>. So regenerating under D
@@ -1607,7 +1607,7 @@ parameter <code>[2]_√q = 2.0027…</code>; the production TL loop value is
 <code>δ = [2]_q = 2.010896866707122…</code>. Under D — which <em>is</em> the Jones/TL trace — both
 the prefactor and <code>z²</code> move, so the second equality cannot be assumed. Editing
 the prefactor to quiet the detector would ship an unchecked formula, which is the
-same failure mode as the relabelling loophole. Needs a derivation. See <code>qou-98g5</code>.</p>
+same failure mode as the relabelling loophole. Needs a derivation. See <a href="../qou-98g5/"><code>qou-98g5</code></a>.</p>
 <hr>
 <h2>RETRACTION: the "stale q₀" in <code>frobenius-gram-matrix-context</code> was not stale</h2>
 <p>An earlier entry on this bean reported:</p>
@@ -1629,7 +1629,7 @@ same failure mode as the relabelling loophole. Needs a derivation. See <code>qou
 <tr>
 <td>proton</td>
 <td><code>1.1099785827513808075916690956107688798744991218736</code></td>
-<td>the registry's <code>meta.q0.value</code>, citing <code>computations/substrate/q_parameter.py</code></td>
+<td>the registry's <code>meta.q0.value</code>, citing <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a></td>
 </tr>
 <tr>
 <td>muon</td>
@@ -1638,9 +1638,9 @@ same failure mode as the relabelling loophole. Needs a derivation. See <code>qou
 </tr>
 </tbody>
 </table>
-<p><code>computations/substrate/q_parameter.py</code> supports selecting between them
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> supports selecting between them
 explicitly — <em>"When muon is selected, we re-derive the ENTIRE q-family (f64 +
-<code>_MP</code> + <code>Q_50_DIGIT_STR</code>)"</em> — and <code>qou-mass</code>'s own <code>q_parameter.py</code> is the
+<code>_MP</code> + <code>Q_50_DIGIT_STR</code>)"</em> — and <a href="../qou-mass/"><code>qou-mass</code></a>'s own <code>q_parameter.py</code> is the
 muon-pinned family. <code>1.109978595554181</code> is the muon q₀ to the digits quoted, not
 a stale copy of the proton one.</p>
 <p>I inferred "stale" from a digit-9 mismatch against the registry without checking
@@ -1655,7 +1655,7 @@ the proton-pinned registry value and all run against proton-pinned code, so they
 are unaffected — but any future gate placed on muon-pinned code must not reuse
 that constant blindly.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-wgta</code> (work-plan reorganisation 2026-10-04). Evidence: owner-authorised sweeps (08-09, 08-30) re-measured by wgta (09-08), the canonical ledger; 4 main commits
+<p>Duplicate of <a href="../qou-wgta/"><code>qou-wgta</code></a> (work-plan reorganisation 2026-10-04). Evidence: owner-authorised sweeps (08-09, 08-30) re-measured by wgta (09-08), the canonical ledger; 4 main commits
 Content is untouched; only this work item is closed.</p>
 
 

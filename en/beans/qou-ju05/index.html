@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T16:31:28Z">2026-08-25 16:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Result 2026-08-25 (PR #5767): 14 -> 11, and 11 is the FLOOR for a mechanical drain</h2>
+<h2>Result 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5767">PR #5767</a>): 14 -> 11, and 11 is the FLOOR for a mechanical drain</h2>
 <p>Migrated 3: <code>lepton_tower_core.markov_z</code> (the one genuine live producer; now
 delegates to the canonical definition rather than holding a second copy),
 <code>pauli_young_spin_isospin_delta_lambda_probe</code> deuteron block, <code>probes/probe_alpha</code>.</p>
@@ -1229,12 +1229,12 @@ delegates to the canonical definition rather than holding a second copy),
 <li><strong>9 in the qbeta/decay cone — z-swap FORBIDDEN, not merely unreviewed.</strong>
 <code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code> (sorry-free) makes the C-frame
 ladder and the mass channel's two-row forcing mutually exclusive. Needs the S1
-re-derivation (<code>qou-cds1</code>). Substituting z_D is invalid, not cheap.</li>
-<li><strong>1 adjudicated</strong>: <code>probes/markov_reduction_h3_to_h4_verify.py</code> documents in its
+re-derivation (<a href="../qou-cds1/"><code>qou-cds1</code></a>). Substituting z_D is invalid, not cheap.</li>
+<li><strong>1 adjudicated</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_reduction_h3_to_h4_verify.py"><code>probes/markov_reduction_h3_to_h4_verify.py</code></a> documents in its
 own header that it is deliberately left in C + float64 as the historical record
 the Lean docstring cites, with a live both-conventions companion. The detector's
 actionable flag is a FALSE NEGATIVE on <code>deliberate</code>.</li>
-<li><strong>1 needs re-derivation</strong>: <code>deltalambda/mirror_split_milnor_one_third_probe.py</code>
+<li><strong>1 needs re-derivation</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_milnor_one_third_probe.py"><code>deltalambda/mirror_split_milnor_one_third_probe.py</code></a>
 carries three C-specialised closed forms (sqrt(q0), q0**1.5) beside its z.</li>
 </ul>
 <p>So the detector's ACTIONABLE count overstates the drainable surface. Treat it as
@@ -1248,13 +1248,13 @@ evaluated at a rounded q that is NEITHER pin, so not even C's value at a real
 anchor (z_C at the proton pin is 0.49932033418369445). Dead producer, zero
 readers. Changes no detector count (the audit is AST-over-*.py; these are JSON)
 — the risk it closes is the next person to grep the corpus for a C value and
-conclude axis B reopened. Found by the sibling on PR #5765, verified here first.</p>
-<p>CORROBORATION: their bean qou-lp5d reaches this bean's 'unmigratable by
+conclude axis B reopened. Found by the sibling on <a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>, verified here first.</p>
+<p>CORROBORATION: their bean <a href="../qou-lp5d/">qou-lp5d</a> reaches this bean's 'unmigratable by
 substitution' conclusion by symbolic measurement — z_C is bar-EVEN, z_D is
 neither, and ord(z - 1/2) at q=1 is 2 for C against 1 for D — where this bean
 argued it from decayLadder_zC_threeRow_ne_zero. Two independent routes.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8357">#8357</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

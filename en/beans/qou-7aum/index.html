@@ -1229,26 +1229,26 @@ forks. Be certain which you are running.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/witness_provenance_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_provenance_audit.py"><code>computations/witness_provenance_audit.py</code></a></td>
 <td>529</td>
 <td>does <code>scriptFile</code> actually <strong>WRITE</strong> the witness? (CORRECTNESS)</td>
-<td>BLOCKING (bean qou-w9s3)</td>
+<td>BLOCKING (bean <a href="../qou-w9s3/">qou-w9s3</a>)</td>
 </tr>
 <tr>
-<td><code>computations/audits/witness_provenance_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_provenance_audit.py"><code>computations/audits/witness_provenance_audit.py</code></a></td>
 <td>292</td>
 <td>does the witness <strong>DECLARE</strong> engine/scriptFile/commitSha? (COMPLETENESS)</td>
 <td><strong>this bean</strong> — was unwired</td>
 </tr>
 </tbody>
 </table>
-<h2>Measured 2026-08-21 (PR #5373)</h2>
+<h2>Measured 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5373">PR #5373</a>)</h2>
 <pre><code>total scanned 2682 | PROV_OK 2325 | AUDIT_EXEMPT 74 | EXEMPT_NO_READER 227
 EXEMPT_ACKNOWLEDGED 3 | PROV_MISSING 55 -> 52 | PROV_PARSE_ERROR 1 | ratio 0.980
 </code></pre>
 <p><strong>The committed witness was stale at 2296 / 10 (2026-08-01).</strong> So the class grew
 <strong>10 -> 55</strong> and 386 witnesses landed with nothing observing either — the audit
-was in no gate array and no workflow. Third instance of the qou-j6gb pattern.</p>
+was in no gate array and no workflow. Third instance of the <a href="../qou-j6gb/">qou-j6gb</a> pattern.</p>
 <h2>Triage of the 55 — a count is not a work plan</h2>
 <table>
 <thead>
@@ -1276,32 +1276,32 @@ was in no gate array and no workflow. Third instance of the qou-j6gb pattern.</p
 <td><strong>C3 audit-only-as-field</strong></td>
 <td>11</td>
 <td>declare <code>audit_only</code>/<code>auditOnly</code> as a <strong>field</strong>; the exemption is a <strong>filename glob</strong> (<code>*-audit</code>/<code>*-scan</code>/<code>*-compliance</code>), so these are structurally invisible to it</td>
-<td><strong>NOT exempted, deliberately.</strong> qou-w9s3 hit this exact question on the sibling audit: <em>"I did NOT make the audit skip auditOnly witnesses — that would suppress a true finding by widening the checker."</em> Same call</td>
+<td><strong>NOT exempted, deliberately.</strong> <a href="../qou-w9s3/">qou-w9s3</a> hit this exact question on the sibling audit: <em>"I did NOT make the audit skip auditOnly witnesses — that would suppress a true finding by widening the checker."</em> Same call</td>
 </tr>
 <tr>
 <td><strong>C4 bare</strong></td>
 <td>17</td>
 <td>no provenance of any kind</td>
-<td>mechanical WitnessBuilder migration at the producer. <strong>3 drained in #5373</strong></td>
+<td>mechanical WitnessBuilder migration at the producer. <strong>3 drained in <a href="https://github.com/litlfred/qou/issues/5373">#5373</a></strong></td>
 </tr>
 </tbody>
 </table>
-<p>Plus <strong>1 PROV_PARSE_ERROR</strong> (in none of the above): bean <code>qou-2ht2</code>.</p>
-<h2>Done in #5373</h2>
+<p>Plus <strong>1 PROV_PARSE_ERROR</strong> (in none of the above): bean <a href="../qou-2ht2/"><code>qou-2ht2</code></a>.</p>
+<h2>Done in <a href="https://github.com/litlfred/qou/issues/5373">#5373</a></h2>
 <ul>
 <li><code>completeness_ratio</code> carried as <code>mpf</code> + <code>_precision.fmt</code> — the audit was
 tripping the raw-float64 ratchet <strong>on its own output</strong>. Corpus
 dirty_witnesses 1539 -> 1538.</li>
 <li>3 C4 producers wired through <code>WitnessBuilder.wrap_legacy</code> and re-run
 (55 -> 52). Verified zero lost keys, full <code>environment</code> (not the
-stripped-env defect of qou-y0xk), <code>start_time</code> at import so <code>durationMs</code>
+stripped-env defect of <a href="../qou-y0xk/">qou-y0xk</a>), <code>start_time</code> at import so <code>durationMs</code>
 is real.</li>
-<li>Wired <strong>ADVISORY</strong> into <code>scripts/precision-gates.sh</code>. Not blocking: it is
+<li>Wired <strong>ADVISORY</strong> into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>. Not blocking: it is
 red on arrival, and that file's own header says a red-on-arrival gate gets
 skipped. Flip to blocking at PROV_MISSING 0.</li>
-<li>Corrected the stale all-clear in watcher-queue entry <code>63a90056cb57</code> + bean
-<code>e4cz</code> ("32 files, PROV_MISSING=0" — no longer true).</li>
-<li>Found + beaned <code>qou-j9yk</code>: <code>wrap_legacy</code> destroys a payload <code>computation</code>
+<li>Corrected the stale all-clear in watcher-queue entry <a href="https://github.com/litlfred/qou/commit/63a90056cb57"><code>63a90056cb57</code></a> + bean
+<a href="../e4cz/"><code>e4cz</code></a> ("32 files, PROV_MISSING=0" — no longer true).</li>
+<li>Found + beaned <a href="../qou-j9yk/"><code>qou-j9yk</code></a>: <code>wrap_legacy</code> destroys a payload <code>computation</code>
 method-description.</li>
 </ul>
 <h2>Next, in the order I would take it</h2>
@@ -1311,13 +1311,13 @@ third of the backlog and the answer is a ruling, not a sweep.</li>
 <li><strong>C1 (9)</strong> — the six chi-* caches want only <code>scriptFile</code>. Check whether the
 producer can stamp it without recomputing the payload; if it must re-run,
 budget it as long-compute with a teed log.</li>
-<li><strong>C4 (14 remaining)</strong> — mechanical, same wrap_legacy recipe as #5373, but
-watch the <code>computation</code>-clobber (qou-j9yk) on each.</li>
+<li><strong>C4 (14 remaining)</strong> — mechanical, same wrap_legacy recipe as <a href="https://github.com/litlfred/qou/issues/5373">#5373</a>, but
+watch the <code>computation</code>-clobber (<a href="../qou-j9yk/">qou-j9yk</a>) on each.</li>
 <li><strong>C3 (11)</strong> — leave until 1–3 land; the disposition is a judgement about
 what <code>audit_only</code> means, not a fix.</li>
 </ol>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-2r42</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same audit: witness provenance completeness red at 55, in no gate array, same day
+<p>Duplicate of <a href="../qou-2r42/"><code>qou-2r42</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] same audit: witness provenance completeness red at 55, in no gate array, same day
 Content is untouched; only this work item is closed.</p>
 
 

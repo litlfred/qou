@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T03:59:40Z">2026-08-26 03:59 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:35Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>PAUSED by owner ruling 2026-08-26: 'the large q_0 fitted variation means model is not correct enough yet to do this... we are missing term in binding.' The fitted-ideal layer is on hold as a CALIBRATION (its diagnostic measurements stand). Unblocking condition is the missing super-pairwise additive extensive term in B, NOT more fitting. Do not open follow-ons that fit harder: the 4He outlier (-59.2%) and the m_K/m_pi CAL-3 option are both on hold.</p>
-<h2>2026-11-16 — state verification on <code>origin/main</code> (PR #8146)</h2>
-<p>Verified on <code>origin/main</code> (<code>dc12b128cc</code>):</p>
+<h2>2026-11-16 — state verification on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a>)</h2>
+<p>Verified on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/dc12b128cc"><code>dc12b128cc</code></a>):</p>
 <ul>
-<li><code>computations/fitted_ideal_low_isotope_calibration.py</code>, <code>computations/fitted-ideal-low-isotope-calibration.witness.json</code>, and <code>docs/coordination/calibration-layers.md</code> carry the PAUSED banner and <code>anti_fit_label: {"is_a_fit": true, "may_be_wired_to_production": false}</code> with all 3 witness assertions green (<code>gate_reproduces_committed_sweep</code>, <code>three_calibration_points</code>, <code>fitted_not_derived</code>).</li>
-<li>Remains paused per 2026-08-26 owner ruling pending the super-pairwise additive extensive binding term; kept at <code>status: in-progress</code>. PR #8146 (<code>5c6c5fb610a38f0405e9d280b16b0999a8124c8f</code>).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/fitted_ideal_low_isotope_calibration.py"><code>computations/fitted_ideal_low_isotope_calibration.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/fitted-ideal-low-isotope-calibration.witness.json"><code>computations/fitted-ideal-low-isotope-calibration.witness.json</code></a>, and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/calibration-layers.md"><code>docs/coordination/calibration-layers.md</code></a> carry the PAUSED banner and <code>anti_fit_label: {"is_a_fit": true, "may_be_wired_to_production": false}</code> with all 3 witness assertions green (<code>gate_reproduces_committed_sweep</code>, <code>three_calibration_points</code>, <code>fitted_not_derived</code>).</li>
+<li>Remains paused per 2026-08-26 owner ruling pending the super-pairwise additive extensive binding term; kept at <code>status: in-progress</code>. <a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a> (<a href="https://github.com/litlfred/qou/commit/5c6c5fb610a38f0405e9d280b16b0999a8124c8f"><code>5c6c5fb610a38f0405e9d280b16b0999a8124c8f</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

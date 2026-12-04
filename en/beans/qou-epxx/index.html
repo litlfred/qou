@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T14:28:50Z">2026-09-26 14:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:30Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Picked up 2026-09-26 as exemption-covered drain work while PR #7457 waits on
+<p>Picked up 2026-09-26 as exemption-covered drain work while <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a> waits on
 merge permission. Capped at the idle policy's budget rather than opened as a
 campaign: the drain queue is <strong>975 witnesses / 25,396 fields</strong> live (see §0).</p>
 <h2>0. Quote the AUDIT, not the baseline file — they disagree by design</h2>
@@ -1235,7 +1235,7 @@ baseline number first and corrected it; do not repeat that.</p>
 exactly <strong>one non-integral</strong> float, matching its baseline count of 1 every time.
 So <code>1.0</code> / <code>0.0</code> / <code>10.0</code> are invisible to the ratchet by design.</p>
 <p>That corroborates, from the other direction, the <code>braid_encoding_audit</code> finding
-recorded on <code>qou-ejfy</code>: its 6 warned <code>word_cd</code> floats are <code>1.0</code>/<code>0.0</code>, which is
+recorded on <a href="../qou-ejfy/"><code>qou-ejfy</code></a>: its 6 warned <code>word_cd</code> floats are <code>1.0</code>/<code>0.0</code>, which is
 why the producer's guard warns while the ratchet reports the file clean. <strong>Two
 correct tools, different rules — not a contradiction.</strong></p>
 <p>It also means a whole class in the queue is NOT drainable-by-precision: of the
@@ -1243,7 +1243,7 @@ eight, five were authored 4-sig-fig literals (<code>expected = 17.4</code>, <cod
 <code>0.7587</code>, <code>tolerance = 10.0</code>). An <code>mpf</code> cast on those buys nothing; they are a
 serialization-style question, not a precision one. Do not spend drain budget
 on them.</p>
-<h2>2. FIX A — <code>computations/probes/bn_minus_bp_brane_tower_parity_probe.py</code></h2>
+<h2>2. FIX A — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bn_minus_bp_brane_tower_parity_probe.py"><code>computations/probes/bn_minus_bp_brane_tower_parity_probe.py</code></a></h2>
 <p>Line 252 passed <code>float(qp)</code> into <code>_emit_witness</code>, which wrote it verbatim to
 <code>substrate.q0_proton</code>. <code>qp = mpf(str(q_at()))</code> under <code>set_compute_dps()</code>, so it
 carries the full 60-digit proton pin and the cast kept 16:</p>
@@ -1261,13 +1261,13 @@ fmt(qp)         = 1.10997858275138080759166909561076887987449912187357873607281
 </code></pre>
 <p>It pads a binary64 value to 60 digits, manufacturing <strong>44 wrong ones</strong>, i.e. it
 drains the raw-float64 ratchet straight into the float64-PADDING ratchet
-(<code>qou-3jwy</code>). Carry the mpf to the emit site; never <code>fmt()</code> a float.</p>
+(<a href="../qou-3jwy/"><code>qou-3jwy</code></a>). Carry the mpf to the emit site; never <code>fmt()</code> a float.</p>
 <p>I also reached the opposite wrong conclusion first, and the cause is worth
 knowing: measuring <code>q_at()</code> in a bare harness <strong>without <code>set_compute_dps()</code></strong>
 returns ~15 digits, which reads as "the cast loses nothing, and fmt would pad".
 Both halves of that are artifacts of the harness. <strong>Measure a producer's
 constants under the producer's own precision setup.</strong></p>
-<h2>3. FIX B — <code>computations/atom_vhyp_bar_trace_test.py</code></h2>
+<h2>3. FIX B — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_vhyp_bar_trace_test.py"><code>computations/atom_vhyp_bar_trace_test.py</code></a></h2>
 <p>Lines 51 and 54 cast three <code>codata_constants</code> mpf values to float:</p>
 <pre><code>M_E  = float(_M_E)                                   # CAL-1
 AME_B = {... float(AME_B_DEUTERON_MEV_VALIDATION) ...}
@@ -1299,7 +1299,7 @@ is entirely pre-existing <strong>import-cone drift</strong> and the committed wi
 stale — the producer's own source is not what moved.</p>
 <p>The committed witness is dated <strong>2026-06-22</strong>, the same date as
 <code>derive-binding-bond-type</code>'s, whose 4x drift I recorded this morning on
-<code>qou-7xa5</code> — also cone drift, also invisible to a <code>git diff &#x3C;producer></code>. <strong>Two
+<a href="../qou-7xa5/"><code>qou-7xa5</code></a> — also cone drift, also invisible to a <code>git diff &#x3C;producer></code>. <strong>Two
 witnesses, same date, same class</strong>, which suggests a cone-wide event in that
 window rather than two coincidences. Not chased here; worth a scoped look.</p>
 <p>Its internal cross-check was already failing before any of this: the hardcoded
@@ -1317,11 +1317,11 @@ of their own.</p>
 float64; no witness was re-emitted.</li>
 <li>The 9.2 % drift is <em>observed</em>, not diagnosed. I did not identify the cone
 module responsible, and this bean does not assert one.</li>
-<li><code>qou-xwjs</code> (the qns probes) is a different file set and is untouched.</li>
+<li><a href="../qou-xwjs/"><code>qou-xwjs</code></a> (the qns probes) is a different file set and is untouched.</li>
 </ul>
 <hr>
 <h2>6. Gate-family triage (measuring only — no sweep started)</h2>
-<p><code>scripts/precision-gates.sh</code> on <code>main</code>, full family, ~3 min: <strong>10 RED</strong>. None is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on <code>main</code>, full family, ~3 min: <strong>10 RED</strong>. None is
 mine. Sized so the sweep-vs-tranche question is answerable rather than guessed:</p>
 <table>
 <thead>
@@ -1389,7 +1389,7 @@ what ASK-THE-OWNER gates; the small ones are individually exemption-1 shaped.
 Nothing here is claimed to be a defect until its own file is read — this is a
 sizing pass.</p>
 <h2>7. 🛑 <code>rev_e_infinity_g1_bottom_edge_cap_probe</code> — fix IDENTIFIED, NOT VERIFIED</h2>
-<p>The module-const LOSSY row is <code>deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168</code>:</p>
+<p>The module-const LOSSY row is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py#L168"><code>deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py:168</code></a>:</p>
 <pre><code>RECORDED_DIFF = mp.mpf("0.0198162676389039602300948111946348416306")
 </code></pre>
 <p>a 40-digit literal, and the file <strong>never imports or calls <code>set_compute_dps</code> at
@@ -1420,9 +1420,9 @@ and is explainable (15 -> 70 dps), unlike the three cone-drift cases in §4.
 Note the witness is hand-rolled (no <code>WitnessBuilder</code>, so no <code>scriptHash</code> /
 <code>engine</code> / <code>durationMs</code>), so staleness detection does not cover it.</p>
 <h2>8. Branch relocated by the <code>.beans/</code> -> <code>beans/defs/</code> move</h2>
-<p><code>main</code> <code>58a1f3231c</code> (bean <code>qou-utbr</code>) moved the bean store, which turned this
+<p><code>main</code> <a href="https://github.com/litlfred/qou/commit/58a1f3231c"><code>58a1f3231c</code></a> (bean <a href="../qou-utbr/"><code>qou-utbr</code></a>) moved the bean store, which turned this
 branch's bean ADD into a <code>CONFLICT (file location)</code> against the renamed
-directory — structural, not textual. Rebased onto <code>6957def215</code> and resolved by
+directory — structural, not textual. Rebased onto <a href="https://github.com/litlfred/qou/commit/6957def215"><code>6957def215</code></a> and resolved by
 accepting git's own rename detection into <code>beans/defs/</code>; <code>beans/beans.json</code>
 declares DIRECTORIES rather than individual beans, so no index row was needed.
 Verified afterwards: no file left under the old <code>.beans/</code> path, both source
@@ -1451,7 +1451,7 @@ false</strong>, and the 3 real ones ARE the baseline.</p>
 <td><code>_gap_rec = getattr(lp, "gap_recomputed_str", None)</code> — the <code>_str</code> suffix is real (<code>he3_pairknot_composite_lp_probe.py:258</code> groups it with <code>residual_primal_str</code> / <code>residual_dual_str</code>, the string serializations of LP duals), so <code>mpf(_gap_rec)</code> is <code>mpf(str)</code>, exact. An untyped <code>getattr()</code> is being read as float64.</td>
 </tr>
 <tr>
-<td><code>probes/nucleon_h3_marshalling_divergence_probe.py:242</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py#L242"><code>probes/nucleon_h3_marshalling_divergence_probe.py:242</code></a></td>
 <td>the named taint source is <code>mp.fsum(...)</code>, which returns <strong>mpf</strong>, over terms that are <code>mp.mpf(str(...))</code>.</td>
 </tr>
 </tbody>
@@ -1463,7 +1463,7 @@ comment recording its own prior fix — <em>"NO <code>float()</code> HERE. <code
 re-flags the fix it prompted is worse than one that misses: it spends the next
 agent's budget re-deriving a settled verdict.</p>
 <h3>The 3 real ones are the baseline, and they are BLOCKED — do not "fix" them</h3>
-<p><code>qbeta/qbeta_habiro_taylor_investigation.py:235-237</code>. Real, and worse than a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_habiro_taylor_investigation.py#L235"><code>qbeta/qbeta_habiro_taylor_investigation.py:235-237</code></a>. Real, and worse than a
 plain cast:</p>
 <pre><code>tr_p_num = float(sp.N(tr_p_sym.subs(q, sp.Float(str(q0_num), 50)), 30))
 "tr_M_proton_at_q0": mp.nstr(tr_p_num, 18)
@@ -1475,11 +1475,11 @@ stand-in: <code>nstr(float, 18)</code> gives <code>1.33178217929911247</code> ag
 <code>1.33178217929911251</code>. Plus <code>delta_tr_num</code> is a float64 subtraction of two
 nearby values.</p>
 <p><strong>They are already known and deliberately parked.</strong> The baseline's own
-<code>_comment</code>: <em>"Drained 28 -> 3 under bean <code>qou-65qv</code>. The residual 3 are all in
+<code>_comment</code>: <em>"Drained 28 -> 3 under bean <a href="../qou-65qv/"><code>qou-65qv</code></a>. The residual 3 are all in
 <code>qbeta_habiro_taylor_investigation.py</code> and are BLOCKED, not unexamined: the
 float() fix there is correct and written, but re-running that producer
 regenerates its witness from convention C to convention D, which belongs to bean
-<code>qou-cds1</code>."</em> So my independent verdicts match the recorded ones exactly — which
+<a href="../qou-cds1/"><code>qou-cds1</code></a>."</em> So my independent verdicts match the recorded ones exactly — which
 is the useful part of having done them blind.</p>
 <h3>Consequence</h3>
 <p><strong>The gate's RED is entirely false positives.</strong> The 3 genuine defects sit AT the
@@ -1507,7 +1507,7 @@ for a decision instead.</p>
 <h2>10. 🛑 THE g1 RUN COMPLETED AND MY PREDICTION WAS WRONG</h2>
 <p>The run finished: <strong>exit 0, 7/7 checks pass</strong>, ~381 s, witness written. The
 probe's own mathematical verdict is unchanged — <em>"G1 is STILL OPEN"</em>.</p>
-<p><strong>§7 and commit <code>8f2ba091b2</code> both predicted the witness would move</strong>, on the
+<p><strong>§7 and commit <a href="https://github.com/litlfred/qou/commit/8f2ba091b2"><code>8f2ba091b2</code></a> both predicted the witness would move</strong>, on the
 reasoning that "raising dps moves the probe from 15 to 70, which changes every
 number it computes". <strong>That is false.</strong> Measured field-by-field against <code>HEAD</code>
 with the ephemeral keys masked:</p>
@@ -1527,12 +1527,12 @@ effect on published output is <strong>nil, verified</strong>. That is the best o
 precision fix can have — it means nothing downstream was silently leaning on the
 truncation — but it is NOT what I said would happen, and the claim is withdrawn.</p>
 <p><strong>Contaminated by that wrong prediction, now corrected:</strong> §7 of this bean, and
-commit <code>8f2ba091b2</code>'s message. The commit stands (the source fix is right); its
+commit <a href="https://github.com/litlfred/qou/commit/8f2ba091b2"><code>8f2ba091b2</code></a>'s message. The commit stands (the source fix is right); its
 forecast does not.</p>
 <p><strong>The gate row is CLOSED.</strong> <code>module_const_precision_audit.py</code> now reports
 <code>LOSSY: 0</code> (was 1), across 20 files (was 21). <code>PADDING_RISK</code> is unchanged at 41.</p>
 <p><strong>The witness is NOT committed.</strong> The diff is provenance and timing only, which
-is exactly the churn <code>qou-v0t8</code> says not to commit — the same disposition as
+is exactly the churn <a href="../qou-v0t8/"><code>qou-v0t8</code></a> says not to commit — the same disposition as
 <code>braid_encoding_audit</code> in §"merge-time verification". Reverted; tree clean.</p>
 <h2>11. STANDING DOWN from the <code>never-raises-dps</code> tranche — it is someone's arc</h2>
 <p>Scoped it as the natural sibling of §10 (same exemption-1 shape) and <strong>did not
@@ -1540,13 +1540,13 @@ take it.</strong> The gate is red on <strong>4 NEW producers</strong>, with <cod
 <strong>42 files / +175 constructions already drained</strong> — i.e. it is being actively and
 successfully worked.</p>
 <ul>
-<li><strong><code>qou-fl9i</code> is <code>in-progress</code></strong>: <em>"Raise 838 sub-canonical <code>mp.dps</code> sites to
+<li><strong><a href="../qou-fl9i/"><code>qou-fl9i</code></a> is <code>in-progress</code></strong>: <em>"Raise 838 sub-canonical <code>mp.dps</code> sites to
 <code>set_compute_dps()</code>"</em>. That is this drain.</li>
-<li><code>qou-yh08</code> (<code>todo</code>): <em>"952 sites set precision below OUTPUT_DPS=60"</em>.</li>
+<li><a href="../qou-yh08/"><code>qou-yh08</code></a> (<code>todo</code>): <em>"952 sites set precision below OUTPUT_DPS=60"</em>.</li>
 <li><strong>3 of the 4 NEW files are already claimed</strong> — <code>saddle_offset_zero_location_probe</code>
-and <code>rho_binding_constancy_probe</code> by <code>qou-hgm6</code> (<em>"three q0-stale probes compute
+and <code>rho_binding_constancy_probe</code> by <a href="../qou-hgm6/"><code>qou-hgm6</code></a> (<em>"three q0-stale probes compute
 in float64 end-to-end — the literal cannot be drained without fixing that
-first"</em>), the latter also by <code>qou-840k</code>. Only
+first"</em>), the latter also by <a href="../qou-840k/"><code>qou-840k</code></a>. Only
 <code>flavor_split_pair_product_half_ceiling_probe</code> is unclaimed.</li>
 </ul>
 <p>AGENTS.md is explicit that mechanical work has ONE owner and must not be
@@ -1554,13 +1554,13 @@ overlapped; the research-overlap relaxation covers open-outcome questions, which
 this is not. Left alone.</p>
 <p><strong>Checked that §2/§3/§10 did not already overlap it</strong>, since those are the same
 class: none of <code>bn_minus_bp_brane_tower_parity</code>, <code>atom_vhyp_bar_trace_test</code>,
-<code>y_lambda_wenzl_bridge</code> or <code>rev_e_infinity_g1</code> is named in <code>qou-fl9i</code> or
-<code>qou-yh08</code>. The g1 site came from the <strong>module-const</strong> gate's LOSSY row, a
+<code>y_lambda_wenzl_bridge</code> or <code>rev_e_infinity_g1</code> is named in <a href="../qou-fl9i/"><code>qou-fl9i</code></a> or
+<a href="../qou-yh08/"><code>qou-yh08</code></a>. The g1 site came from the <strong>module-const</strong> gate's LOSSY row, a
 different gate from the never-raises-dps one.</p>
 <hr>
-<h2>12. MERGED — PR #7457, merge sha <code>be07fbd97f</code>, 8/8 replayed</h2>
+<h2>12. MERGED — <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a>, merge sha <a href="https://github.com/litlfred/qou/commit/be07fbd97f"><code>be07fbd97f</code></a>, 8/8 replayed</h2>
 <p>Owner gave explicit merge permission; <code>/prepare-merge-auto</code> run in full. Rebased
-onto <code>origin/main</code> @ <code>19387e8707</code> (9 commits on) and re-verified there:
+onto <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/19387e8707"><code>19387e8707</code></a> (9 commits on) and re-verified there:
 <code>module_const_precision</code> <strong>LOSSY 0</strong>, raw-float64 ratchet NEW 0 / REGRESSED 0
 exit 0, <code>atom_vhyp</code> exit 0, all four source fixes intact, tree clean.
 <code>verify-merge-replay.py</code>: <strong>8 branch commits, 8 replayed, 0 MISSING.</strong></p>
@@ -1595,18 +1595,18 @@ wrong way for a rescue; the headline stands either way.</p>
 <p><strong>What is NOT retracted.</strong> Every individual staleness finding holds and was
 verified per-file, by its own method:</p>
 <ul>
-<li><code>derive-binding-bond-type</code> 4x — <code>qou-7xa5</code></li>
+<li><code>derive-binding-bond-type</code> 4x — <a href="../qou-7xa5/"><code>qou-7xa5</code></a></li>
 <li><code>atom-vhyp-bar-trace-test</code> 9.2 % — verified by reverting my source and
 re-running <code>main</code> unmodified (byte-identical)</li>
 <li><code>bn-minus-bp-brane-tower-parity</code> exact rationals — verified by <code>scriptHash</code>
-mismatch against unmodified <code>main</code> (<code>66ce72dd10ba</code> vs <code>d7fd2ea82e62</code>)</li>
+mismatch against unmodified <code>main</code> (<a href="https://github.com/litlfred/qou/commit/66ce72dd10ba"><code>66ce72dd10ba</code></a> vs <a href="https://github.com/litlfred/qou/commit/d7fd2ea82e62"><code>d7fd2ea82e62</code></a>)</li>
 </ul>
 <p>The per-file drift is real. The <strong>cluster</strong> is not. Do not go looking for a
 common upstream cause on the strength of the date; there is nothing there to
 find, and anyone who follows that thread is spending a session on a 1-in-4
 coincidence I put in a PR body.</p>
-<p><strong>Contaminated, and corrected here:</strong> PR #7457 §4 (merged, so the body now
-carries a claim this supersedes), the <code>qou-epxx</code> §4 table, and two commit
+<p><strong>Contaminated, and corrected here:</strong> <a href="https://github.com/litlfred/qou/pull/7457">PR #7457</a> §4 (merged, so the body now
+carries a claim this supersedes), the <a href="./"><code>qou-epxx</code></a> §4 table, and two commit
 messages. This bean entry is the correction of record.</p>
 <h2>2026-09-27 — item (d): I REVERSED MY OWN RECOMMENDATION. Do not narrow the detector.</h2>
 <p>Owner instruction "resolve issues". I had reported the mixed-arithmetic gate's RED
@@ -1671,12 +1671,12 @@ return annotation. (iii) is the cleanest and reuses machinery already present.
 But a recommendation to narrow a <strong>BLOCKING</strong> precision gate, resting on a verdict
 I got wrong twice in one sitting, is not one I stand behind — narrowing it would
 have hidden the line-247 path this arc just fixed. <strong>Owner's call.</strong></p>
-<p>Commit <code>49df609730</code>.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/49df609730"><code>49df609730</code></a>.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-26: "beans(qou-epxx): the g1 run completed and REFUTED my own prediction -- zero numbers moved"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8332">#8332</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-26: "beans(<a href="./">qou-epxx</a>): the g1 run completed and REFUTED my own prediction -- zero numbers moved"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

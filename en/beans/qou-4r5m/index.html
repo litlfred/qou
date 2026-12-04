@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:41Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T21:16:48Z">2026-10-04 21:16 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>From the TOOLS migration analysis (2026-10-04), story T2. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.</p>
-<p>| T2 | qou: declare <code>computations/</code> witnesses and <code>fsh-guts/</code> in <code>qou.json</code> | both declared; global invariant holds; <code>kg:validate</code> reports per-file results | S | T1 |</p>
+<p>| T2 | qou: declare <code>computations/</code> witnesses and <code>fsh-guts/</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> | both declared; global invariant holds; <code>kg:validate</code> reports per-file results | S | T1 |</p>
 <p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
 <h2>2026-10-04 (session_01NdDGeP1SyShmoUssLuRZ91): fsh-guts half done, the rest is blocked</h2>
 <ul>
 <li>Declared <code>fsh-guts/</code> in qou.json (kind <code>fsh-guts</code>, a plain path, not the platform's branch-source form). Platform resolver confirms: <code>fshGutsDirectories(qou)</code> → <code>fsh-guts /home/user/qou/fsh-guts</code>. check-instance-graph clean; run-validate unchanged (5 issues).</li>
-<li>The witness half waits for T1 (qou-qb6t, the platform witness kind).</li>
-<li>The done-when check <code>kg:validate reports per-file results</code> CANNOT pass from qou today, for ANY qou file. Run from qou, kg-validate answers "could not determine" even for long-declared <code>library/0110001v3/structure.json</code>, because <code>owningInstanceRoot</code> resolves <code>checkoutRootFor(fallback)</code> from the script's own checkout. That is downstream tool discovery (T6, qou-bcuy), not this declaration.</li>
+<li>The witness half waits for T1 (<a href="../qou-qb6t/">qou-qb6t</a>, the platform witness kind).</li>
+<li>The done-when check <code>kg:validate reports per-file results</code> CANNOT pass from qou today, for ANY qou file. Run from qou, kg-validate answers "could not determine" even for long-declared <a href="https://github.com/litlfred/qou/blob/HEAD/library/0110001v3/structure.json"><code>library/0110001v3/structure.json</code></a>, because <code>owningInstanceRoot</code> resolves <code>checkoutRootFor(fallback)</code> from the script's own checkout. That is downstream tool discovery (T6, <a href="../qou-bcuy/">qou-bcuy</a>), not this declaration.</li>
 </ul>
 <h2>Owner ruling 2026-10-04</h2>
 <p>Verbatim: "all witnesses tools will need to go into the KG". Every witness producer becomes a declared Tool node whose output is a witness graph node. This needs T1 (the platform computation-witness graph kind) and T5 (wrap the content-wired producers). Recorded by session_01NdDGeP1SyShmoUssLuRZ91.</p>

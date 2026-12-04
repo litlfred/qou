@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:03:26Z">2026-08-16 13:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T08:27:17Z">2026-11-20 08:27 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ hemisphereFix_isTotallyGeodesic UNCONDITIONAL (drains T2 to zero cite).</p>
 <p>STRICT: do NOT fabricate this instance. It is only valid once BOTH prerequisites
 are genuinely proved:</p>
 <ul>
-<li>WALL-4 (bean qou-i0sr→WALL-4): z-axis constant-speed minimiser uniqueness.</li>
+<li>WALL-4 (bean <a href="../qou-i0sr/">qou-i0sr</a>→WALL-4): z-axis constant-speed minimiser uniqueness.</li>
 <li>WALL-2: two-point normalization to the z-axis by a dH-isometry.
 Assembly: given x,y ∈ upperH and two minimisers γ,δ, apply the WALL-2 normalizing
 isometry Φ (a dH-isometry, so Φ∘γ, Φ∘δ are minimisers between z-axis points —
@@ -1237,26 +1237,26 @@ conclude γ = δ. The transport is mechanical GIVEN WALL-2 + WALL-4.</li>
 </ul>
 <p>Current honest state: HypMinimizerUnique is a content-bearing conjecture class with
 NO instance (the wall is OPEN). Existence of minimisers is ALSO part of the wall
-(WALL-3 lower bound qou-i0sr gives vseg's <code>minimal</code> field ⇒ existence on the z-axis;
+(WALL-3 lower bound <a href="../qou-i0sr/">qou-i0sr</a> gives vseg's <code>minimal</code> field ⇒ existence on the z-axis;
 WALL-2 transports existence to general points). Until WALL-2+WALL-4 land, the
 instance stays absent and the classification stays conditional — as it is now.</p>
 <hr>
-<p>UPDATE 2026-08-16 (PR #5253): STILL OPEN — instance deliberately NOT fabricated. Both
+<p>UPDATE 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5253">PR #5253</a>): STILL OPEN — instance deliberately NOT fabricated. Both
 prerequisites remain open: xidi (z-axis constant-speed uniqueness, equality-case analysis)
 and 0a0z (two-point boundary-inversion normalization). HypMinimizerUnique stays a
 content-bearing conjecture class with NO instance (correct honest state). The assembly
 (transport uniqueness through the normalizing isometry via IsDHIsometry.pathLenH_comp/
 speed_comp) is mechanical GIVEN xidi+0a0z, but neither has landed, so the classification
 (verticalPlaneFix/hemisphereFix_isTotallyGeodesic) stays conditional on [HypMinimizerUnique].
-Landed toward the wall this session (PR #5253): dH is now a CERTIFIED METRIC (dH_eq_zero_eq,
+Landed toward the wall this session (<a href="https://github.com/litlfred/qou/pull/5253">PR #5253</a>): dH is now a CERTIFIED METRIC (dH_eq_zero_eq,
 unconditional) and the EXACT z-axis distance dH_zpt. These are the metric foundation the
 uniqueness argument sits on, but do not by themselves close WALL-4/WALL-5.</p>
 <ul>
-<li>Round 78 (<code>lane-e667</code>): Formalized <code>qou-pan0</code>, <code>qou-tgci</code>, <code>qou-ykt7</code>, <code>qou-bq5e</code>, <code>qou-ch3j</code> in <code>QOU.Foundations.FilteredDifferentialSquareIdempotentBlockDecompositionIsometryTransportFinitePresentationDiamondConfluence</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>0869f3f0f137dac72b436e92a747c174449acb33</code> -> <code>8147a3388c97af1335cf6c164bd3eb4c9b4bd78a</code>, <code>scriptHash=f8a29b2aeceb36b8f640091b101ca03046313573b1d604a9e680784ae71f9af4</code>) in PR <code>litlfred/qou#8422</code> (<code>status: in-progress</code>).</li>
+<li>Round 78 (<code>lane-e667</code>): Formalized <a href="../qou-pan0/"><code>qou-pan0</code></a>, <a href="../qou-tgci/"><code>qou-tgci</code></a>, <a href="./"><code>qou-ykt7</code></a>, <a href="../qou-bq5e/"><code>qou-bq5e</code></a>, <a href="../qou-ch3j/"><code>qou-ch3j</code></a> in <code>QOU.Foundations.FilteredDifferentialSquareIdempotentBlockDecompositionIsometryTransportFinitePresentationDiamondConfluence</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/0869f3f0f137dac72b436e92a747c174449acb33"><code>0869f3f0f137dac72b436e92a747c174449acb33</code></a> -> <a href="https://github.com/litlfred/qou/commit/8147a3388c97af1335cf6c164bd3eb4c9b4bd78a"><code>8147a3388c97af1335cf6c164bd3eb4c9b4bd78a</code></a>, <code>scriptHash=f8a29b2aeceb36b8f640091b101ca03046313573b1d604a9e680784ae71f9af4</code>) in PR <a href="https://github.com/litlfred/qou/issues/8422"><code>litlfred/qou#8422</code></a> (<code>status: in-progress</code>).</li>
 </ul>
-<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
-<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
-<p>Subject proved on main: <code>hypMinimizerUnique_derived</code> (HyperbolicGeodesicUniqueness.lean:136), instance <code>instHypMinimizerUnique</code> (TotallyGeodesicUnconditional.lean:45). Re-checked 2026-11-20, axioms clean. Class field <code>HypMinimizerUnique</code> DISCHARGED. PR #8530 fixes HyperbolicGeodesic.lean's 'NO instance' docstring.</p>
+<h2>2026-11-20 — W10 (<a href="../qou-c8p8/">qou-c8p8</a> workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a>): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Subject proved on main: <code>hypMinimizerUnique_derived</code> (HyperbolicGeodesicUniqueness.lean:136), instance <code>instHypMinimizerUnique</code> (TotallyGeodesicUnconditional.lean:45). Re-checked 2026-11-20, axioms clean. Class field <code>HypMinimizerUnique</code> DISCHARGED. <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a> fixes HyperbolicGeodesic.lean's 'NO instance' docstring.</p>
 
 
 </section>

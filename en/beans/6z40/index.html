@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-20T00:58:14Z">2026-06-20 00:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:14:34Z">2026-06-21 19:14 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>B_sym = a<em>ln(tr_free/tr_atom) is a DEFINITION + empirical claim, NOT a theorem. Only Lean is trivial subst;rfl. Provable structural alt: the #2343 linear-chain additivity B_sym = a</em>[(Z-1)L_pp + L_pn + (N-1)L_nn]. BLOCKED: Lean toolchain un-installable (release.lean-lang.org firewalled, SessionStart elan error).</p>
+<p>B_sym = a<em>ln(tr_free/tr_atom) is a DEFINITION + empirical claim, NOT a theorem. Only Lean is trivial subst;rfl. Provable structural alt: the <a href="https://github.com/litlfred/qou/issues/2343">#2343</a> linear-chain additivity B_sym = a</em>[(Z-1)L_pp + L_pn + (N-1)L_nn]. BLOCKED: Lean toolchain un-installable (release.lean-lang.org firewalled, SessionStart elan error).</p>
 <h2>Result (2026-06-20) — UNBLOCKED + formalized; pending human close</h2>
 <p>Lean env recovered this session (Mathlib oleans restored from
 <code>lake-cache/qou-v4-24-0</code>; lean-direct verification working). Formalized the
-provable structural alternative — the #2343 linear-chain additivity — in
+provable structural alternative — the <a href="https://github.com/litlfred/qou/issues/2343">#2343</a> linear-chain additivity — in
 <code>QOU.BraidKnot.BsymLinearChain</code> (verified sorry-free, <code>lean</code> exit 0):</p>
 <ul>
 <li><code>chain_num_bonds</code>: chain <code>p^Z n^N</code> has <code>Z+N-1</code> bonds (Z,N>=1).</li>
@@ -1235,10 +1235,10 @@ as a <code>List.sum</code> identity (generic <code>CommRing R</code>, per 7c).</
 </ul>
 <p>The empirical trace-factorization (audit 1/5, 50-dps verified) stays the named
 structural input, NOT asserted in Lean — honouring the bean's definition-vs-theorem
-distinction. Audit: <code>docs/audits/2026-06-20-bsym-linear-chain-additivity-lean.md</code>.
+distinction. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-20-bsym-linear-chain-additivity-lean.md"><code>docs/audits/2026-06-20-bsym-linear-chain-additivity-lean.md</code></a>.
 No production rewire, no fit. The open 4He cooperative alpha-unit magnitude (audit 6)
 is untouched.</p>
-<p>DEDUP (2026-06-20, PR #2540 prepare-merge): PR #2540 independently formalized the same additivity (QOU.HadronicMass.BSymChainAdditive) in parallel; on rebase it was found to DUPLICATE the canonical QOU.BraidKnot.BsymLinearChain already merged to main. The duplicate module + its HadronicMass import were DROPPED; the audit cross-link in 2026-06-16-b-sym-linear-chain-closed-form.md now points to BsymLinearChain. The one complementary piece #2540 had (the ℝ Real.log-of-product lemma that DISCHARGES the per-bond factorization from the multiplicative trace ratio) is noted as an optional follow-up next to BsymLinearChain — not shipped, to avoid editing the just-merged module.</p>
+<p>DEDUP (2026-06-20, <a href="https://github.com/litlfred/qou/pull/2540">PR #2540</a> prepare-merge): <a href="https://github.com/litlfred/qou/pull/2540">PR #2540</a> independently formalized the same additivity (QOU.HadronicMass.BSymChainAdditive) in parallel; on rebase it was found to DUPLICATE the canonical QOU.BraidKnot.BsymLinearChain already merged to main. The duplicate module + its HadronicMass import were DROPPED; the audit cross-link in 2026-06-16-b-sym-linear-chain-closed-form.md now points to BsymLinearChain. The one complementary piece <a href="https://github.com/litlfred/qou/issues/2540">#2540</a> had (the ℝ Real.log-of-product lemma that DISCHARGES the per-bond factorization from the multiplicative trace ratio) is noted as an optional follow-up next to BsymLinearChain — not shipped, to avoid editing the just-merged module.</p>
 
 
 </section>

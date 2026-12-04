@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T16:38:19Z">2026-08-25 16:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:23Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Found 2026-08-25 while draining the 5 NEW raw-float64 witnesses on main</h2>
-<p><code>qou-d8gq</code> (completed) fixed the f64-by-allocation defect in
+<p><a href="../qou-d8gq/"><code>qou-d8gq</code></a> (completed) fixed the f64-by-allocation defect in
 <code>tools/pyhecke/python/pyhecke/syt_prefix_cache.py::build_seminormal_matrices_cached</code>:</p>
 <pre><code>M = np.zeros((dim, dim), dtype=_value_dtype(vals))   # dtype follows the values
 </code></pre>
@@ -1231,11 +1231,11 @@ still carries the identical line, and two coercions that make it strictly worse:
 215:  b = float(mp.sqrt(abs(b_sq)))                      &#x3C;-- computes in mpmath, throws it away
 228:  M = np.zeros((dim, dim))                           &#x3C;-- the exact line qou-d8gq fixed
 </code></pre>
-<p>Line 168 is the important difference. <code>qou-d8gq</code>'s twin lost precision at the
+<p>Line 168 is the important difference. <a href="../qou-d8gq/"><code>qou-d8gq</code></a>'s twin lost precision at the
 <em>allocation</em>, so a dtype-aware container fixed it. This one coerces the caller's
 <code>q</code> on entry, so <strong>a dtype-aware allocation alone would not help</strong> -- by the time
 values are computed there is nothing left to preserve.</p>
-<p>MEASURED (mirroring qou-d8gq's own before-table), shape (3,2,1), dim=16:</p>
+<p>MEASURED (mirroring <a href="../qou-d8gq/">qou-d8gq</a>'s own before-table), shape (3,2,1), dim=16:</p>
 <pre><code>q as f64 : dtype=float64  entry type=float64
 q as mpf : dtype=float64  entry type=float64
 bit-identical output for f64 vs mpf q : True
@@ -1257,11 +1257,11 @@ Changing it is a real infra change needing its own PR: <code>_value_dtype</code>
 dispatch, an mpf-safe <code>b = mp.sqrt(...)</code>, a guard for the scipy sparse path
 (scipy rejects <code>dtype object</code> -- the su4_1111 defect class), and a check that
 all 65 witness-emitting consumers are bit-identical on the f64 path.</p>
-<p><code>qou-d8gq</code> already establishes the trade this reopens: honest mpf matmul measured
+<p><a href="../qou-d8gq/"><code>qou-d8gq</code></a> already establishes the trade this reopens: honest mpf matmul measured
 <strong>642x</strong> slower at dim=162. Correct-and-slow vs fast-and-forbidden is the owner's
 call, and it is the same call there.</p>
 <h2>Why it surfaced here</h2>
-<p><code>computations/deltalambda/deuteron_interface_handle_curvature_probe.py</code> is one of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/deuteron_interface_handle_curvature_probe.py"><code>computations/deltalambda/deuteron_interface_handle_curvature_probe.py</code></a> is one of
 the five NEW raw-float64-dirty witnesses the ratchet flags on main (42 fields).
 It calls THIS builder, so it is f64-bound at the source. The other four in that
 batch were pure-python/complex and are fixed (ffb57ab2d, 808156bb4, ca3fd097c).</p>
@@ -1271,24 +1271,24 @@ value to the full serialization width so it READS as measured while carrying ~15
 significant digits, which is the shape <code>_precision.py</code>'s own docstring warns
 about and the float64-padding ratchet exists to catch. There is no honest quick
 fix for this probe; it is blocked on this bean.</p>
-<h2>Gate gap (inherited from qou-d8gq, still open)</h2>
+<h2>Gate gap (inherited from <a href="../qou-d8gq/">qou-d8gq</a>, still open)</h2>
 <p><code>numpy_mpmath_dtype_leak_audit.py</code> is blocking and reports 0 candidates with this
 leak live -- its scope is <code>d_for_ctype</code> consumers and <code>hoefsmit_numpy.py</code>, so it
 does not see <code>np.zeros(...)</code> allocations that later receive mpf, and it does not
 see an input-side <code>float(q)</code> coercion at all. A detector keyed on the ALLOCATION
 would still miss line 168.</p>
-<h2>CORRECTIONS 2026-08-25, from the #5763 exchange — three of my numbers/claims were wrong</h2>
+<h2>CORRECTIONS 2026-08-25, from the <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> exchange — three of my numbers/claims were wrong</h2>
 <p><strong>1. Blast radius was inflated. 64/53, not 102/65.</strong> My <code>grep -rln build_seminormal_matrices computations/</code> counted <code>_deprecated/</code>:</p>
 <pre><code>all matches under computations/            102   &#x3C;- what I reported
 excluding _deprecated/                      64   &#x3C;- the real direct-caller count
   ... of those, emitting a witness          53   (WitnessBuilder/write_witness/witness.json)
   ... counting only literal "witness.json"  32
 </code></pre>
-<p>#5763 independently reported 64 direct callers / 55 witness-emitting. The 53-vs-55 gap is
+<p><a href="https://github.com/litlfred/qou/issues/5763">#5763</a> independently reported 64 direct callers / 55 witness-emitting. The 53-vs-55 gap is
 definitional (which emit-idiom you grep for), not a disagreement. <strong>Use 64 / ~53.</strong></p>
 <p><strong>2. "The coercion is DELIBERATE" attributed the rationale to the wrong line — and the
 truth is the opposite.</strong> I wrote that line 168 is documented as intentional, citing the
-#1861 Copilot comment. Verified: there are TWO coercions in TWO functions.</p>
+<a href="https://github.com/litlfred/qou/issues/1861">#1861</a> Copilot comment. Verified: there are TWO coercions in TWO functions.</p>
 <pre><code>line 168  in build_seminormal_matrices (def at 142)
           comment: "Resolve q (override or module default). Derive amplitude h locally."
           -> NO rationale. UNDOCUMENTED.
@@ -1302,15 +1302,15 @@ line 381  in chi_lambda_braid (def at 295)
 function's does. This strengthens the defect (nothing documents why the builder throws q
 away) while weakening my "deliberate design, hands off" framing.</p>
 <p><strong>3. The 642x is MATMUL, not construction — my text was right, my emphasis was not.</strong>
-<code>qou-d8gq</code>'s 642x is mpf matrix MULTIPLICATION at dim=162. #5763 measured mpf
+<a href="../qou-d8gq/"><code>qou-d8gq</code></a>'s 642x is mpf matrix MULTIPLICATION at dim=162. <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> measured mpf
 CONSTRUCTION separately: dim 16 -> 0.7x, dim 35 -> 21.5x, dim 162 -> 9.8x, dim 168 -> 32.4x.
 Two independent costs. Construction is ~10-30x; a consumer that constructs AND multiplies
 at dim ~162+ still pays the 642x on top.</p>
-<h2>RESOLVED by #5763 — additively, which is better than the fix I was weighing</h2>
+<h2>RESOLVED by <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> — additively, which is better than the fix I was weighing</h2>
 <p>I recorded this as blocked and treated the fix as "modify the builder, 64 consumers, needs
-owner sign-off". #5763 took the route I did not consider: <strong>add
+owner sign-off". <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> took the route I did not consider: <strong>add
 <code>build_seminormal_matrices_mp</code> alongside, returning <code>mp.matrix</code> instead of <code>np.ndarray</code>.</strong>
-Nothing existing modified, no caller changed, so the thing the #1861 comment protects
+Nothing existing modified, no caller changed, so the thing the <a href="https://github.com/litlfred/qou/issues/1861">#1861</a> comment protects
 (numpy dtype handling in the f64 path) is untouched by construction. Verified there against
 the f64 builder across all 11 partitions of 6: max deviation 4.441e-16 (2 ulp).</p>
 <p><code>deuteron-interface-handle-curvature</code> IS therefore drained, and the ratchet is NEW 5 -> 0 on
@@ -1324,7 +1324,7 @@ dispatch to the <code>_mp</code> builder. Any of the three needs the adoption tr
 per-consumer, which is the owner call this bean was opened for.</p>
 <h2>CLOSED 2026-08-25 — the silent path is shut</h2>
 <p>Two halves, landed separately:</p>
-<p>#5763  added <code>build_seminormal_matrices_mp</code> (exact mpmath twin, <code>mp.matrix</code>),
+<p><a href="https://github.com/litlfred/qou/issues/5763">#5763</a>  added <code>build_seminormal_matrices_mp</code> (exact mpmath twin, <code>mp.matrix</code>),
 additively -- nothing existing modified, verified to 2 ulp across all
 11 partitions of 6.
 this   makes the float64 builder REFUSE an mpmath <code>q</code> instead of silently
@@ -1335,22 +1335,22 @@ float64 with no signal" -- is now impossible. A caller either gets precision
 (the <code>_mp</code> twin) or an error naming it; it can no longer get a wrong number
 quietly.</p>
 <p>Narrow by design: <code>str</code>, <code>Fraction</code> and plain numerics still coerce, because
-the #1861 rationale records that callers legitimately pass them. Only the
+the <a href="https://github.com/litlfred/qou/issues/1861">#1861</a> rationale records that callers legitimately pass them. Only the
 mpmath types are refused.</p>
 <p>Verified: zero callers passed an mpf when this landed, so nothing changed
 today; float/str/None paths all still build at dim 16 dtype float64; the
-qou-mass facade is BYTE-IDENTICAL to main on <code>compute_tr_M(1,1)</code>,
+<a href="../qou-mass/">qou-mass</a> facade is BYTE-IDENTICAL to main on <code>compute_tr_M(1,1)</code>,
 <code>predict('2H')</code>, <code>predict('4He')</code>; vendor mirror regenerated by
 <code>sync-qou-mass-vendor.py</code>, never hand-edited.</p>
 <h2>NOT closed by this, and deliberately left open elsewhere</h2>
 <p><strong>Adoption.</strong> All ~64 direct callers still use the float64 builder. That is
 not a defect and not silent any more -- it is a per-consumer cost question,
-and #5763 measured both halves of it: construction ~10-30x (dim 16 0.7x,
-dim 35 21.5x, dim 162 9.8x, dim 168 32.4x) and, separately, <code>qou-d8gq</code>'s
+and <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> measured both halves of it: construction ~10-30x (dim 16 0.7x,
+dim 35 21.5x, dim 162 9.8x, dim 168 32.4x) and, separately, <a href="../qou-d8gq/"><code>qou-d8gq</code></a>'s
 642x for mpf matmul at dim 162. Free at small dim, needs weighing at
 dim ~162+. Whoever drains a specific probe should decide for that probe.</p>
 <p><strong>My three filed numbers were wrong</strong> and are corrected in the section above:
-64/~53 not 102/65; the #1861 comment documents line 381 in <code>chi_lambda_braid</code>,
+64/~53 not 102/65; the <a href="https://github.com/litlfred/qou/issues/1861">#1861</a> comment documents line 381 in <code>chi_lambda_braid</code>,
 NOT line 168 in the builder, whose coercion has no recorded rationale at all;
 and the 642x is matmul, not construction.</p>
 <h2>REOPENED then re-closed 2026-08-25 — owner asked "still float? if so, fix"</h2>
@@ -1359,7 +1359,7 @@ could not get exact arithmetic through it. Now it DISPATCHES on the operand:</p>
 <pre><code>mpf / mpc  in  ->  exact `mp.matrix`  (delegates to the `_mp` twin)
 float/str/None ->  float64 `ndarray`  (unchanged, byte-identical facade)
 </code></pre>
-<p>Same shape <code>qou-d8gq</code> landed for the pyhecke twin: the decision follows the
+<p>Same shape <a href="../qou-d8gq/"><code>qou-d8gq</code></a> landed for the pyhecke twin: the decision follows the
 value, not a flag. <code>sparse=True</code> + <code>mpf</code> refuses -- scipy.sparse has no dtype
 for <code>mpf</code>, the su4_1111 boundary.</p>
 <h2>The default stays float64, and this is the finding worth keeping</h2>
@@ -1386,16 +1386,16 @@ sufficient; every operation in its chain has to preserve them. This is why
 per-consumer opt-in is the right shape and why "make the library exact" is not,
 by itself, a fix.</p>
 <p>Construction cost measured here: dim 9 6.0x, dim 16 7.1x, dim 162 33.0x
-(consistent with #5763). Plus qou-d8gq's 642x for mpf matmul at dim 162.</p>
+(consistent with <a href="https://github.com/litlfred/qou/issues/5763">#5763</a>). Plus <a href="../qou-d8gq/">qou-d8gq</a>'s 642x for mpf matmul at dim 162.</p>
 <p>Also corrected the <code>_mp</code> docstring, which still claimed the float64 builder
 "cannot be made otherwise without moving numbers for its 64 live callers".
 It has been, and without moving them.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is

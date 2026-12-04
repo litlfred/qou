@@ -1246,18 +1246,18 @@ branch's seven changed <code>.lean</code> files (all Roth/Wronskian modules);</l
 through its dependency.</li>
 </ul>
 <h2>Why this keeps happening</h2>
-<p>Same shape as <code>qou-mnrd</code> (main red on its own float64 ratchet) and as the <code>lean-orphan-gate</code>
+<p>Same shape as <a href="../qou-mnrd/"><code>qou-mnrd</code></a> (main red on its own float64 ratchet) and as the <code>lean-orphan-gate</code>
 header's story of 37 modules silently ceasing to compile: <strong>every workflow in this repo is
 <code>workflow_dispatch</code>-only</strong>, so nothing builds <code>main</code> unless a human or an agent asks. A
 demotion from <code>instance</code> to <code>def</code> is exactly the change that breaks a distant <code>inferInstance</code>
 and nothing local, which is what an unrun build is worst at catching.</p>
 <p>The branch that found it is green in its own modules: all seven rebuilt with <code>.olean</code>s deleted,
 exit 0, no errors, no warnings.</p>
-<h2>🟩 STALE — re-measured 2026-09-13, <code>QOU.Mathlib.Summary</code> COMPILES (bean qou-g5sp)</h2>
+<h2>🟩 STALE — re-measured 2026-09-13, <code>QOU.Mathlib.Summary</code> COMPILES (bean <a href="../qou-g5sp/">qou-g5sp</a>)</h2>
 <p>This bean has stood <code>in-progress</code> as a <code>bug</code> since 2026-08-24 asserting that
 <code>main</code> is RED at <code>QOU.Mathlib.Summary</code>. It is not, and has not been for some
 time.</p>
-<p><strong>Measured</strong>, on <code>main</code> <code>16ccc3f7e2</code>, quiesced container, <code>lean</code>-direct via
+<p><strong>Measured</strong>, on <code>main</code> <a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a>, quiesced container, <code>lean</code>-direct via
 <code>scripts/lean-library-sweep.py --all --only-exact QOU.Mathlib.Summary</code>:</p>
 <pre><code>=== library sweep: 54 ok, 0 RED, 0 TIMEOUT + 0 UNVERIFIED, 0 skipped, 337s ===
   [54/54] ok   QOU.Mathlib.Summary
@@ -1265,7 +1265,7 @@ time.</p>
 <p><code>--all</code> means <strong>nothing is trusted</strong>: every one of the 54 modules in the
 closure was rebuilt from source into a hardlinked shadow, so this is not a
 stale-olean green. The whole-corpus run the same day
-(<code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code>) reaches
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md"><code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code></a>) reaches
 the same verdict from the other direction — 2836 of 2836 modules judged, 0 RED,
 <code>QOU.Mathlib.Summary</code> among them.</p>
 <p><strong>The closure is 54 modules, not the 82 quoted above.</strong> Different measure or
@@ -1293,10 +1293,10 @@ unconditional instance whose only model is the trivial spectral sequence, so
 result taking it as a hypothesis unconditional on a collapse nobody proved.</p>
 <p><strong>🛑 And that paragraph of Summary.lean is itself STALE — I repeated it before
 checking, which is the error this bean is about, one file over.</strong> Measured on
-<code>main</code> <code>16ccc3f7e2</code>:</p>
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a>:</p>
 <ul>
 <li><code>QOU/Mathlib/SpectralSequence.lean:136</code> declares <code>def canonicalTrivial</code>, not
-<code>instance</code>. It was demoted on <strong>2026-08-24</strong> (bean <code>qou-fngs</code>), and its
+<code>instance</code>. It was demoted on <strong>2026-08-24</strong> (bean <a href="../qou-fngs/"><code>qou-fngs</code></a>), and its
 docstring says why in terms: <em>"that is exactly why this is a <code>def</code> and not an
 <code>instance</code> … it must now be supplied by hand."</em></li>
 <li>A tree-wide grep for <code>instance.*GBFiltrationCollapsesAtE2</code> and

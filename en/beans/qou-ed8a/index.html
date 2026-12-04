@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T09:57:19Z">2026-09-07 09:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:18:58Z">2026-10-04 15:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>The fix (PR #7039)</h2>
-<p><code>QOU.Eightfold.ObstructionClassForcesComplexType</code> had been RED on <code>main</code> since #6909.
+<h2>The fix (<a href="https://github.com/litlfred/qou/pull/7039">PR #7039</a>)</h2>
+<p><code>QOU.Eightfold.ObstructionClassForcesComplexType</code> had been RED on <code>main</code> since <a href="https://github.com/litlfred/qou/issues/6909">#6909</a>.
 Cause: the file imported only <code>Mathlib.Data.ZMod.Basic</code>, so <code>ring</code> and
 <code>linear_combination</code> did not exist -- reported as <strong><code>unknown tactic</code></strong> at lines 55, 57
 and 68.  The four accompanying "unsolved goals" errors are simply the goals those
@@ -1268,13 +1268,13 @@ loading the 896-module closure. A container resource limit, reproducible,
 unrelated to any source."</em></p>
 <p><strong>AGENTS.md contradicts that by name</strong> (§Manual fallback, the <code>lake-cache</code> block):</p>
 <blockquote>
-<p><em>"That was attributed to a container resource limit (bean <code>qou-ed8a</code>, repeated
+<p><em>"That was attributed to a container resource limit (bean <a href="./"><code>qou-ed8a</code></a>, repeated
 in a sibling's merged audit); <strong>it is not one</strong> — it is 79 missing oleans,
 188 s to build, 22 MB to fetch."</em></p>
 </blockquote>
 <p>The carrier exists: <a href="scripts/lean-restore-gap-oleans.sh"><code>scripts/lean-restore-gap-oleans.sh</code></a>
 against the addon orphan branch <code>lake-cache/qou-v4-24-0-mathlib-gap-modules</code>,
-which went <strong>7 → 86 oleans</strong> in <code>d7e3ae8c662</code>. The 79 added are the transitive
+which went <strong>7 → 86 oleans</strong> in <a href="https://github.com/litlfred/qou/commit/d7e3ae8c662"><code>d7e3ae8c662</code></a>. The 79 added are the transitive
 cone of <code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree</code>,
 which <code>QOU.Eightfold.ObstructionH2Mathlib</code> needs and behind which the library
 root <code>QOU</code> is SKIPPED.</p>
@@ -1291,16 +1291,16 @@ here: I did not re-run the sweep.</p>
 it by running the thing, independently and before reading that block -- the two were
 written in parallel and collided on rebase, which is worth keeping visible rather
 than collapsing to one.</p>
-<p>Measured on <code>main</code> <code>c9fd78b0a</code>:</p>
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/c9fd78b0a"><code>c9fd78b0a</code></a>:</p>
 <pre><code>scripts/lean-library-sweep.py --package QOU --only-exact QOU --jobs 2
 === library sweep: 1451 ok, 0 RED, 0 TIMEOUT + 0 UNVERIFIED, 0 skipped, 8542s ===
 [1451/1451] ok   QOU
 </code></pre>
 <p><strong>What I retract.</strong> I wrote that the SIGSEGV five "are the same container
-resource limit that makes the library root unverifiable (<code>qou-ed8a</code>)". There is
+resource limit that makes the library root unverifiable (<a href="./"><code>qou-ed8a</code></a>)". There is
 no such limit. The root was short <strong>79 Mathlib oleans</strong>; they build from source
 in 188 s, were seeded to <code>lake-cache/qou-v4-24-0-mathlib-gap-modules</code>
-(<code>d7e3ae8c662</code>, 2026-09-11), and with them restored the root and its entire
+(<a href="https://github.com/litlfred/qou/commit/d7e3ae8c662"><code>d7e3ae8c662</code></a>, 2026-09-11), and with them restored the root and its entire
 1451-module dirty closure compile with nothing red, nothing timed out and
 nothing unverified.</p>
 <p>Every module flagged SIGSEGV-family or TIMEOUT passes: <code>HeckeH4BlockMap211</code>,
@@ -1319,17 +1319,17 @@ modules needs a different build environment" is also withdrawn. <code>--all</cod
 <code>--only</code> chunking is built for a constrained container and this run demonstrates
 the capacity (1451 modules, 8542 s, disk comfortably inside). The sizing question
 is unblocked and needs no owner decision.</p>
-<p><strong>Trap found on the way, live in a fresh container (<code>qou-4h26</code>).</strong> The first
+<p><strong>Trap found on the way, live in a fresh container (<a href="../qou-4h26/"><code>qou-4h26</code></a>).</strong> The first
 attempt reported <code>556 UNVERIFIED, 880 skipped</code> with zero source errors — pure
 path artifact. <code>lean-cache-restore.sh</code> fills the <strong>root</strong> mathlib tree (3559)
 while the sweep reads the <strong>paper</strong> tree (92), and Lean resolves a package from
 the first <code>LEAN_PATH</code> root holding that package's <em>directory</em>. Run
-<code>scripts/lean-sync-olean-trees.sh</code> after restoring, or the sweep measures the
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sync-olean-trees.sh"><code>scripts/lean-sync-olean-trees.sh</code></a> after restoring, or the sweep measures the
 path rather than the corpus.</p>
 <p>Full write-up:
-<code>docs/audits/2026-09-13-library-root-compiles-1451-modules-zero-red.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-library-root-compiles-1451-modules-zero-red.md"><code>docs/audits/2026-09-13-library-root-compiles-1451-modules-zero-red.md</code></a>.</p>
 <h2>2026-11-15 — closed (owner card "Close three, keep qs5m")</h2>
-<p>Evidence: fix PR #7039 merged; library root measured 1451 ok / 0 RED on main c9fd78b0a (section above). The title's SIGSEGV diagnosis is retracted in the body; the 79-olean gap carrier is scripts/lean-restore-gap-oleans.sh.</p>
+<p>Evidence: fix <a href="https://github.com/litlfred/qou/pull/7039">PR #7039</a> merged; library root measured 1451 ok / 0 RED on main c9fd78b0a (section above). The title's SIGSEGV diagnosis is retracted in the body; the 79-olean gap carrier is scripts/lean-restore-gap-oleans.sh.</p>
 
 
 </section>

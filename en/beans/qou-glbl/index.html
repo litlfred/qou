@@ -1412,7 +1412,7 @@ per-root side conditions. That is bookkeeping over proved parts — which this
 lane's record says is <em>exactly</em> where unexamined regions hide, so it should not
 be called trivial in advance.</p>
 <h3>2026-08-08 — <code>VSide</code> measured first, then 4 of 6 fields proved</h3>
-<p><code>VSide</code> is the hypothesis that was once <strong>vacuous</strong> (correction 6 on #4701), so
+<p><code>VSide</code> is the hypothesis that was once <strong>vacuous</strong> (correction 6 on <a href="https://github.com/litlfred/qou/issues/4701">#4701</a>), so
 it was measured before any Lean was written for it. <strong>Route 36</strong>
 (<code>qbeta_5two_route36_vside_nonvacuity_probe.py</code>, <strong>14 gates</strong>, all pass — G3 is a
 <strong>retraction</strong> and G7 a recorded <em>refutation</em>, both below):</p>
@@ -1475,7 +1475,7 @@ first time it would have produced a false <em>pass</em> rather than a wrong reas
 <li><strong>The transport is unaffected, and the reason is structural, not lucky.</strong>
 <code>envelopeS_total</code> asks for <code>ContinuousOn … (Icc 0 π)</code> but <code>HasDerivAt</code> only on
 <code>Ico 0 π</code>. The endpoint needs a <strong>value</strong>, not differentiability — and
-<code>sum_re_deformedV_at_neg_one</code> (<code>qou-asem</code>) already supplies that value at
+<code>sum_re_deformedV_at_neg_one</code> (<a href="../qou-asem/"><code>qou-asem</code></a>) already supplies that value at
 <code>x = −1</code> with no differentiability hypothesis in it. The two results meet
 exactly where this one has to stop.</li>
 </ol>
@@ -2290,7 +2290,7 @@ picking this up should know that before starting: it closes a named gap in a
 proved chain, it does not move the headline.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-trns</code> (parent), <code>qou-0yqu</code>, <code>qou-rstq</code></li>
+<li><a href="../qou-trns/"><code>qou-trns</code></a> (parent), <a href="../qou-0yqu/"><code>qou-0yqu</code></a>, <a href="../qou-rstq/"><code>qou-rstq</code></a></li>
 <li>Proved and waiting on this: <code>QOU/QBeta/FiveTwoTransport.lean</code></li>
 <li>Tools already in tree: <code>QOU/MathlibExt/ImplicitScalar.lean</code>,
 <code>QOU/Archimedean/ConstantOffOnePoint.lean</code></li>

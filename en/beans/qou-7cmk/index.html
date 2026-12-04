@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T15:55:00Z">2026-08-15 15:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:44Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>scripts/check-sidecars.sh</code>, run properly scoped during the #5111 merge
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>, run properly scoped during the <a href="https://github.com/litlfred/qou/issues/5111">#5111</a> merge
 pipeline, flags a <strong>branch-introduced §7c mixed-file advisory</strong> on the new
 <code>folio/quantum-observable-universe/lean/QOU/QBeta/MarkovZFullBarCondition.lean</code>
-(bean <code>qou-b3nk</code>, merged as <code>4f1cea6223</code>).</p>
+(bean <a href="../qou-b3nk/"><code>qou-b3nk</code></a>, merged as <a href="https://github.com/litlfred/qou/commit/4f1cea6223"><code>4f1cea6223</code></a>).</p>
 <p>The PR body had claimed "check-sidecars: no §7c flags". That was <strong>false</strong> —
 the run had been mis-scoped. Recorded here rather than silently dropped.</p>
 <h2>Why it was not fixed at merge time (and why that was defensible)</h2>
@@ -1239,7 +1239,7 @@ about a wrong base ring reaching a downstream consumer.</p>
 that verification for a cosmetic gain. Deferred deliberately.</p>
 <h2>What to do</h2>
 <ol>
-<li>Re-run <code>scripts/check-sidecars.sh</code> scoped to the file and read the exact
+<li>Re-run <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> scoped to the file and read the exact
 advisory line (do not work from this summary).</li>
 <li>Either <strong>split</strong> — generic <code>CommRing</code> bricks
 (<code>zD_full_bar_covariant</code>, <code>barEven_fullBar_forces_classical</code>) in one
@@ -1251,14 +1251,14 @@ file's docstring so the advisory reads as reviewed rather than missed.</li>
 a bare <code>lake build</code>) and confirm <code>#print axioms</code> still shows no <code>sorryAx</code>.</li>
 </ol>
 <h2>Provenance</h2>
-<p>Surfaced by the #5111 prepare-merge-auto pipeline, which corrected the PR
+<p>Surfaced by the <a href="https://github.com/litlfred/qou/issues/5111">#5111</a> prepare-merge-auto pipeline, which corrected the PR
 body's false claim rather than passing it through. The agent could not file
 this bean itself — the <code>beans</code> CLI is not installed in that sandbox and
 hand-minting IDs risks the documented duplicate-bean failure
-(<code>qou-2ryn</code>, 14,688 duplicates). Filed by the parent session instead.</p>
-<h2>2026-11-17 — Generic-Ring Bricks of <code>MarkovZFullBarCondition</code> (<code>litlfred/qou#8237</code>)</h2>
+(<a href="../qou-2ryn/"><code>qou-2ryn</code></a>, 14,688 duplicates). Filed by the parent session instead.</p>
+<h2>2026-11-17 — Generic-Ring Bricks of <code>MarkovZFullBarCondition</code> (<a href="https://github.com/litlfred/qou/issues/8237"><code>litlfred/qou#8237</code></a>)</h2>
 <ul>
-<li>Formalized <code>zD_cleared_full_bar_covariant</code> and <code>barEven_and_fullBar_forces_classical</code> over generic <code>CommRingOps R</code> (zero <code>ℝ</code> occurrences) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>62b14488de4f16d02964a9976964f16ed12bcdcd</code>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
+<li>Formalized <code>zD_cleared_full_bar_covariant</code> and <code>barEven_and_fullBar_forces_classical</code> over generic <code>CommRingOps R</code> (zero <code>ℝ</code> occurrences) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <a href="https://github.com/litlfred/qou/commit/62b14488de4f16d02964a9976964f16ed12bcdcd"><code>62b14488de4f16d02964a9976964f16ed12bcdcd</code></a>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
 <li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

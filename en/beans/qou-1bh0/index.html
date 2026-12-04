@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T18:40:00Z">2026-11-29 18:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T19:40:00Z">2026-11-29 19:40 UTC</time></td></tr>
     </tbody></table>
@@ -1219,14 +1219,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>PR #10404 proves one step (<code>StellarRefinement.stellar_exact</code>) and order-independence of two eliminations over a ring (<code>NonabelianKron.elim_comm</code>). Missing: Kron reduction onto S' of the Kron reduction onto S equals Kron onto S' (field version, nested subtypes), hence one refinement of every triangle at once is undone exactly; then apply to the (2,4,5) barycentric triangulation of Bring's {5,4} map and compute R between original vertices at each level (they must stay 29/60 on old edges).</p>
+<p><a href="https://github.com/litlfred/qou/pull/10404">PR #10404</a> proves one step (<code>StellarRefinement.stellar_exact</code>) and order-independence of two eliminations over a ring (<code>NonabelianKron.elim_comm</code>). Missing: Kron reduction onto S' of the Kron reduction onto S equals Kron onto S' (field version, nested subtypes), hence one refinement of every triangle at once is undone exactly; then apply to the (2,4,5) barycentric triangulation of Bring's {5,4} map and compute R between original vertices at each level (they must stay 29/60 on old edges).</p>
 <h2>Done when</h2>
 <p>kron_trans proved; Bring level-1 stellar network defined and its old-edge resistances checked equal to 29/60.</p>
 <h2>Progress 2026-11-29</h2>
-<p>Merged in #10408: <code>KronTrans.kron_trans</code> (nested Kron = direct Kron) and <code>StellarMany.stellar_refine_exact</code> (one refinement of all triangles undone by one Kron reduction, via <code>kron_independent</code>). Remaining: apply to the (2,4,5) triangulation of Bring's {5,4} map and check R = 29/60 on old edges at each level.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/issues/10408">#10408</a>: <code>KronTrans.kron_trans</code> (nested Kron = direct Kron) and <code>StellarMany.stellar_refine_exact</code> (one refinement of all triangles undone by one Kron reduction, via <code>kron_independent</code>). Remaining: apply to the (2,4,5) triangulation of Bring's {5,4} map and check R = 29/60 on old edges at each level.</p>
 <ul>
-<li>2026-11-29: Merged #10414 (effRes_tower, bring_tower_edge) and #10416 (SeriesSubdivision: Kron-exact series subdivision; bring_subdiv_edge gives R = 29/60 on every original edge at every level of the infinite tower). Kennelly on the 24-vertex triangulated tiling awaits a Lean table from the Bring graph-theory thread.</li>
-<li>2026-11-29: Merged #10426 (StellarAll), #10427 (Kennelly on the 24-vertex lifted triangulation), #10432 (StellarTower: infinite Kennelly tower with share rule w = 1/2 min c(e)/N(e); exact Green function of the 24-vertex tiling: R = 203/1026 on ramified-ramified edges, 1459/5130 on the others, at every level). Backup option: unequal Kennelly shares c(e)/(2N(e)) per side.</li>
+<li>2026-11-29: Merged <a href="https://github.com/litlfred/qou/issues/10414">#10414</a> (effRes_tower, bring_tower_edge) and <a href="https://github.com/litlfred/qou/issues/10416">#10416</a> (SeriesSubdivision: Kron-exact series subdivision; bring_subdiv_edge gives R = 29/60 on every original edge at every level of the infinite tower). Kennelly on the 24-vertex triangulated tiling awaits a Lean table from the Bring graph-theory thread.</li>
+<li>2026-11-29: Merged <a href="https://github.com/litlfred/qou/issues/10426">#10426</a> (StellarAll), <a href="https://github.com/litlfred/qou/issues/10427">#10427</a> (Kennelly on the 24-vertex lifted triangulation), <a href="https://github.com/litlfred/qou/issues/10432">#10432</a> (StellarTower: infinite Kennelly tower with share rule w = 1/2 min c(e)/N(e); exact Green function of the 24-vertex tiling: R = 203/1026 on ramified-ramified edges, 1459/5130 on the others, at every level). Backup option: unequal Kennelly shares c(e)/(2N(e)) per side.</li>
 </ul>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-08T04:35:46Z">2026-09-08 04:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:23Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1230,15 +1230,15 @@ level (<code>w = z + 1/z</code> -> reciprocal cubic <code>16w^3+24w^2-13w+2</cod
 orbits). New: that it lifts to the CURVE.</p>
 <p><strong>It is the elliptic involution.</strong> 4 fixed points (all 3 over <code>z=1</code>, <code>X=0</code> over
 <code>z=-1</code>, none over <code>0</code>/<code>infinity</code> which it swaps), both fibres unramified
-(<code>D(1)=200</code>, <code>D(-1)=4</code>). Sigma has genus 1 (#7114), so Riemann-Hurwitz gives
+(<code>D(1)=200</code>, <code>D(-1)=4</code>). Sigma has genus 1 (<a href="https://github.com/litlfred/qou/issues/7114">#7114</a>), so Riemann-Hurwitz gives
 <code>2*1-2 = 2(2g'-2) + 4</code>, <code>g' = 0</code>: <code>Sigma/iota~ ~ P^1</code>. And the corpus's own
 <code>w = z + 1/z</code> IS that quotient coordinate on the base -- it has been computing on
 the quotient for months without recording it.</p>
-<p><strong>And the prune got WIDER than #6769.</strong> Fixed points of a Moebius map solve a
+<p><strong>And the prune got WIDER than <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>.</strong> Fixed points of a Moebius map solve a
 quadratic, so three of them force the identity, so <code>Stab(B)</code> embeds in <code>S_6</code> and
 every base automorphism preserving <code>B</code> has order &#x3C;= 6 -- FINITE, for any
 squarefree sextic. <code>q_0 > 1</code> has infinite order. So <strong>no base automorphism of
-<code>P^1</code> supplies the W1 q-shift</strong>, not merely no dilation. This SUBSUMES #6769
+<code>P^1</code> supplies the W1 q-shift</strong>, not merely no dilation. This SUBSUMES <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>
 rather than sitting beside it.</p>
 <p>Explicit count (120 dps, labelled numerical, NOT exact): <code>Stab(B) = {id, iota} = Z/2</code>, margin 119 orders of magnitude, realised permutations <code>id</code> and
 <code>(0 1)(2 5)(3 4)</code> -- <code>iota</code> acting freely on the roots, as it must since
@@ -1247,22 +1247,22 @@ rather than sitting beside it.</p>
 cited. NOT excluded: a q-difference structure not arising from a base automorphism
 at all; route 3 (RSZ/Sauloy), now supplied with a genus AND a distinguished
 involution; anything from the monodromy representation. <code>D_q</code> is NOT constructed.</p>
-<p>Prose-only, as in #6769/#7114: the covering-space step, and the finiteness of
+<p>Prose-only, as in <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>/#7114: the covering-space step, and the finiteness of
 <code>Stab(B)</code> (elementary, measured in T9a, but needs Moebius machinery Mathlib lacks).</p>
-<p>Audit: <code>docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md</code>.
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md"><code>docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md</code></a>.
 Probe 32/32. Lean 16 decls, no <code>sorryAx</code>, verified from SOURCE (both dependencies
 rebuilt first -- one olean predates its source by a month, the other did not exist).</p>
-<p>Rides along: a fix to <code>scripts/lean-shadow-verify.sh</code>, which picked a 2-olean tree
+<p>Rides along: a fix to <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a>, which picked a 2-olean tree
 over the restored 2442-olean one because a SessionStart <code>lake build</code> was filling
 the paper package while it ran.</p>
-<p>STAYS in-progress: W1 (<code>qou-d8de</code>) is open.</p>
+<p>STAYS in-progress: W1 (<a href="../qou-d8de/"><code>qou-d8de</code></a>) is open.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress (PR #8194)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8194">PR #8194</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/W1SpectralRigidityAndEllipticInvolution.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/w1-spectral-rigidity-and-elliptic-involution.witness.json</code> (<code>scriptHash: 5e848ba624fe</code>, <code>scriptCommitSha: 62bd8cb179998d43808552b8955ff0b3857febae</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8194 (<code>b0ca85df1a1275572e6a829fccdff9eb4eff2fe0</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8194">PR #8194</a> (<a href="https://github.com/litlfred/qou/commit/b0ca85df1a1275572e6a829fccdff9eb4eff2fe0"><code>b0ca85df1a1275572e6a829fccdff9eb4eff2fe0</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

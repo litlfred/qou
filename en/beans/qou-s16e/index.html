@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-03T23:27:17Z">2026-08-03 23:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 <h2>Measured 2026-10-10 — "half-built" UNDERSTATES it, and the bean's own TARGET is the wrong target</h2>
 <p>Two corrections, the second the load-bearing one.</p>
 <h3>1. The certificate is BUILT, not half-built</h3>
-<p><code>computations/no_free_parameter_certificate.py</code> exists, runs, and emits
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/no_free_parameter_certificate.py"><code>computations/no_free_parameter_certificate.py</code></a> exists, runs, and emits
 <code>no-free-parameter-certificate.witness.json</code>. Live state, read from the witness
 (<code>scriptHash 3c6b46da0fb6</code>, computed 2026-09-14):</p>
 <table>
@@ -1274,7 +1274,7 @@ details.bb-more > .bb-log-list {
 <p>17 modules in the closure, <strong>0 unresolved imports</strong>. The one <code>UNTRACEABLE</code> is
 <code>A_omega = 3</code> and it is <strong>red by design</strong> — adjudicated free in the witness
 itself, backed by sorry-free <code>QOU/QBeta/AfreeThetaConstraint.lean</code> (two anchor
-equations in three unknowns), and <code>scripts/precision-gates.sh:31</code> says so in
+equations in three unknowns), and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L31"><code>scripts/precision-gates.sh:31</code></a> says so in
 as many words. So nothing here is an open defect.</p>
 <h3>2. <code>predict(obs)</code> is NOT a closed term — it is a data lookup</h3>
 <p>This bean asks to <em>"prove <code>predict(obs)</code> is a closed term with no numeric
@@ -1326,20 +1326,20 @@ collapsing to 1</strong>: the walk never left the file. Three measured causes, n
 missed case:</p>
 <ul>
 <li><code>SEARCH_ROOTS</code> is four paths under <code>computations/</code> and
-<code>tools/qou-substrate/</code>; the <code>qou-mass</code> tree is not among them.</li>
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate/</code></a>; the <a href="../qou-mass/"><code>qou-mass</code></a> tree is not among them.</li>
 <li>Every first-party import in <code>api.py</code> is <strong>relative</strong> (<code>from .prediction import …</code>, <code>from ._internal.codata_constants import U_MEV</code>), which a
 bare-name resolver looks for as a sibling of <code>computations/</code>.</li>
 <li>Two of those are <strong>deferred inside function bodies</strong> (lines 238, 381), so a
 top-level import walk misses them even with the roots corrected.</li>
 </ul>
-<h3>🛑 Do NOT close this by adding <code>qou-mass</code> as a sixth entry point</h3>
+<h3>🛑 Do NOT close this by adding <a href="../qou-mass/"><code>qou-mass</code></a> as a sixth entry point</h3>
 <p>That is the obvious repair and it would make the false all-clear <strong>more</strong>
 convincing rather than more meaningful: <code>predict()</code> does no arithmetic at any
 closure size, so a literal-classifying audit prints a clean <code>0 UNTRACEABLE</code>
 however far it walks. Recorded as detector-blindness taxonomy <strong>row 56</strong> (was 55; renumbered 2026-10-10 when main appended its own 55th).</p>
 <h3>The path IS traceable — by witness provenance, not literal classification</h3>
-<p>So this is a detector-scope finding, <strong>not</strong> a finding against <code>qou-mass</code>. All
-<strong>120</strong> shards under <code>qou-mass/src/qou_mass/data/isotopes/</code> (<strong>3558</strong> rows)
+<p>So this is a detector-scope finding, <strong>not</strong> a finding against <a href="../qou-mass/"><code>qou-mass</code></a>. All
+<strong>120</strong> shards under <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/data/isotopes"><code>qou-mass/src/qou_mass/data/isotopes/</code></a> (<strong>3558</strong> rows)
 carry <code>scriptFile canonical_isotope_witness.py</code>, one uniform <code>scriptHash e56cabeee1ea</code>, a <code>commitSha</code>, and <code>q0Anchor proton</code> — 120/120, no field
 missing — and all 120 are <strong>byte-identical</strong> to their <code>computations/</code> sources
 (sha256, pairwise). There is no free parameter hiding in that path; the
@@ -1353,20 +1353,20 @@ proof. What exists is evidence.</li>
 <li><strong>The facade path needs a provenance audit, not a literal audit</strong> — does
 every shard row resolve to a producer run whose <code>scriptHash</code> is current?
 The three structural facts above are pinned by a guard
-(<code>computations/audits/predict_path_literal_scope_probe.py</code>, <code>--selftest</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/predict_path_literal_scope_probe.py"><code>computations/audits/predict_path_literal_scope_probe.py</code></a>, <code>--selftest</code>
 pins the catch and the limit); the staleness question is not.</li>
 <li><code>A_omega = 3</code> is a genuine free parameter in the θ channel and is not
 closeable here — <code>AfreeThetaConstraint.lean</code> proves the underdetermination.</li>
 </ol>
 <p>Re-tagged <code>8f-open</code>: this is formalisation research, not the mechanical work
 the reorg's title-based tagging implied.</p>
-<h2>Implementation Note (PR #8221)</h2>
+<h2>Implementation Note (<a href="https://github.com/litlfred/qou/pull/8221">PR #8221</a>)</h2>
 <ul>
-<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean</code> and <code>computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py</code> (witness <code>computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json</code>, <code>3849d3633186444056f013bfbcda743be84b0a9c</code>).</li>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean</code> and <code>computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py</code> (witness <code>computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json</code>, <a href="https://github.com/litlfred/qou/commit/3849d3633186444056f013bfbcda743be84b0a9c"><code>3849d3633186444056f013bfbcda743be84b0a9c</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8221, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-10: "qou-s16e: T5's target is a data lookup, not a closed term — taxonomy row 50"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8221">#8221</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-10: "<a href="./">qou-s16e</a>: T5's target is a data lookup, not a closed term — taxonomy row 50"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

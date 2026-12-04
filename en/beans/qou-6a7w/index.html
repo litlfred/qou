@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while starting the general-n Gram determinant (the Schur-element product
-formula), which is the binding constraint left after bricks 1-4 of qou-s7z2. I
+formula), which is the binding constraint left after bricks 1-4 of <a href="../qou-s7z2/">qou-s7z2</a>. I
 went to build ON the corpus's Schur-element work and found the content-block
 copy is hollow.</p>
 <h2>Measured, in Lean, not by reading</h2>
@@ -1321,8 +1321,8 @@ the ref resolving where it already resolves.</li>
 </ol>
 <p>Route 4 is what I am attempting. If the type bridge does not hold up, route 2
 (honest sorry + Ref) is the fallback -- NOT a return to zero.</p>
-<p>Corrected on PR #5857, in the coordination ledger, and on the one sibling PR
-(#5352) where the wrong advice was load-bearing:
+<p>Corrected on <a href="https://github.com/litlfred/qou/pull/5857">PR #5857</a>, in the coordination ledger, and on the one sibling PR
+(<a href="https://github.com/litlfred/qou/issues/5352">#5352</a>) where the wrong advice was load-bearing:
 <a href="https://github.com/litlfred/qou/pull/5352#issuecomment-5430258333">https://github.com/litlfred/qou/pull/5352#issuecomment-5430258333</a></p>
 <h2>ROUTE 4 ATTEMPTED AND IT FAILS -- informatively. The theorem is 0 = 0.</h2>
 <p>Delegated <code>wenzlSchurElement</code> to the real library <code>schurElement</code> (the type
@@ -1368,7 +1368,7 @@ unformalised object.</li>
 worth attempting precisely because its failure narrows the choice to these two
 and shows why neither is avoidable.</p>
 <h3>2026-08-26 — (P)'s bookkeeping is complete; (P) itself is not</h3>
-<p>PR #5857, twelve commits.</p>
+<p><a href="https://github.com/litlfred/qou/pull/5857">PR #5857</a>, twelve commits.</p>
 <p><strong>The hook-length update rule is proved</strong> (<code>hookLength_addBoxRow_of_ne_corner</code>):
 adding a box to row <code>r</code> raises the hook length by exactly 1 on the arm cells of
 row <code>r</code> and the leg cells of column <code>λ_r</code> above row <code>r</code>, and leaves every other
@@ -1385,7 +1385,7 @@ interior index, via <code>Finset.mul_prod_erase</code>; stated division-free bec
 <p><strong>What is left is (P) itself</strong>: the sum over addable corners. Everything above
 is its bookkeeping. Do not read "all three cases proved" as "(P) proved" — the
 per-shape ratio is in place, the identity is not.</p>
-<p>Corpus-grep before claiming this open: <code>udmw</code> is a <em>different</em> telescope
+<p>Corpus-grep before claiming this open: <a href="../udmw/"><code>udmw</code></a> is a <em>different</em> telescope
 (AJFigureEight / Andersen–Kashaev), not this one.</p>
 <h3>CORRECTION to the entry above — "every ingredient of the per-shape ratio is</h3>
 <h3>now in place" was WRONG</h3>
@@ -1410,7 +1410,7 @@ share and is complete; the denominators are not.</p>
 later agent greps, and "all the ingredients are in place" would send them in
 expecting an assembly job.</p>
 <h3>CORRECTION TO THE CORRECTION — measured, 2026-08-26</h3>
-<p>I over-corrected the entry above. <code>computations/y_lambda_pieri_step_probe.py</code>
+<p>I over-corrected the entry above. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_pieri_step_probe.py"><code>computations/y_lambda_pieri_step_probe.py</code></a>
 (exact sympy, no floats, no witness) measures what I had been asserting:</p>
 <ul>
 <li><strong>(P) holds with X FREE</strong> at eight shapes, up to <code>(3,2,1)</code> with four addable
@@ -1470,12 +1470,12 @@ is in Lean, and the statement now has two independent confirmations there.</p>
 <p><strong>Discipline note, second instance this session.</strong> I wrote <code>−4/7</code> for the total
 from memory, into a theorem whose entire purpose is to check a constant.
 <code>norm_num</code> rejected it; the computed value is <code>20/7</code>. Compute, do not recall.</p>
-<h3>CLOSED — PR #5857 merged 2026-08-27 05:15 (6f4d0d2a3a)</h3>
+<h3>CLOSED — <a href="https://github.com/litlfred/qou/pull/5857">PR #5857</a> merged 2026-08-27 05:15 (6f4d0d2a3a)</h3>
 <p>Everything this bean tracked is on main: the prefactor bug and its fix, the
 telescope at n=1,2,3 with two degeneracy guards, the hook-length update rule,
 schurElement as a product, all three row-factor cases, addBoxNewRow, and (P)
 at (1) and (2,1).</p>
-<p>Follow-up work continues on PR #5871 (a NEW PR — a merged PR is finished):
+<p>Follow-up work continues on <a href="https://github.com/litlfred/qou/pull/5871">PR #5871</a> (a NEW PR — a merged PR is finished):
 addableCorners plus (P) stated in general, with both proved cases shown to be
 instances of it. What remains is the induction over corners, tracked there.</p>
 

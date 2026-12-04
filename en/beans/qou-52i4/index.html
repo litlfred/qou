@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Claimed 2026-08-08 — branch <code>claude/sorry-audit-joo5</code>, PR #4785</h2>
+<h2>Claimed 2026-08-08 — branch <code>claude/sorry-audit-joo5</code>, <a href="https://github.com/litlfred/qou/pull/4785">PR #4785</a></h2>
 <p>This container holds exactly what 9h6x says the reseed needs: a tree produced by
 real <code>lake build</code> runs, so the <code>.trace</code> files exist.</p>
 <p><code>lake-cache.sh status</code> here:</p>
@@ -1272,13 +1272,13 @@ above is not actually enforced. The script stops short of pushing by design:</p>
 destructive and should be a deliberate act.</p>
 </blockquote>
 <p><strong>Incumbent backed up before anything destructive:</strong>
-<code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> → <code>3068be7b23</code> (2026-08-07 00:11,
+<code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> → <a href="https://github.com/litlfred/qou/commit/3068be7b23"><code>3068be7b23</code></a> (2026-08-07 00:11,
 18 parts). The reseed is now reversible with a single <code>git push -f</code> back.</p>
 <h3>Why I did NOT push yet — a loss the "reseed" framing hides</h3>
 <p>Seeding from the tree as it stood would have shrunk mathlib <strong>6990 → 3312</strong>
 oleans. For <code>lake build</code> consumers that costs nothing (untraced oleans are
 evicted anyway, so the incumbent's extra 3678 are dead weight). But the
-<strong>sibling verifier does not use <code>lake</code></strong> — <code>scripts/lean-verify-siblings.sh</code>
+<strong>sibling verifier does not use <code>lake</code></strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-siblings.sh"><code>scripts/lean-verify-siblings.sh</code></a>
 runs <code>lean</code> directly against a LEAN_PATH into the restored oleans, and <code>lean</code>
 does not check traces. For <em>that</em> consumer the incumbent's untraced mathlib
 oleans are perfectly usable, and shrinking the cone would turn working
@@ -1286,7 +1286,7 @@ verifications into "cache-cone miss" neutral-skips (bean 2ti7 documents that
 skip path).</p>
 <p>So the naive reseed trades one consumer's breakage for another's.</p>
 <h3>The fix: drain first, seed second</h3>
-<p>The wide-glob build (bean qou-rc7b) compiles 785 previously-unbuilt QOU modules,
+<p>The wide-glob build (bean <a href="../qou-rc7b/">qou-rc7b</a>) compiles 785 previously-unbuilt QOU modules,
 and their mathlib dependencies come along with it — with traces, since it is a
 real <code>lake build</code>. Sequencing the drain before the seed produces a cache that is
 better on <strong>both</strong> axes (more mathlib <em>and</em> more QOU <em>and</em> 100% traced) instead
@@ -1296,7 +1296,7 @@ the seeder deletes its <code>mktemp -d</code> on exit, so the parts do not survi
 the final seed must be the one that pushes.</p>
 <hr>
 <h2>Seeded and verified 2026-08-09 — NOT yet promoted</h2>
-<p>Seeded from the fully-drained tree (bean qou-rc7b: <code>lake build</code> exit 0,
+<p>Seeded from the fully-drained tree (bean <a href="../qou-rc7b/">qou-rc7b</a>: <code>lake build</code> exit 0,
 1681/1681 modules).</p>
 <pre><code>branch:  lake-cache/qou-v4-24-0-test
 oleans:  5267  (3590 deps + 1677 own)
@@ -1332,8 +1332,8 @@ manual size comparison above is what actually establishes no regression.</p>
 <p>Incumbent backed up at <code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> -> 3068be7b23.</p>
 <hr>
 <h2>Re-seeded from merged main 2026-08-09 — verified, still not promoted</h2>
-<p>The earlier candidate predated PR #4785's merge, so it was re-seeded from
-<code>main</code> @ <code>258d802ed6</code> after a clean build:</p>
+<p>The earlier candidate predated <a href="https://github.com/litlfred/qou/pull/4785">PR #4785</a>'s merge, so it was re-seeded from
+<code>main</code> @ <a href="https://github.com/litlfred/qou/commit/258d802ed6"><code>258d802ed6</code></a> after a clean build:</p>
 <pre><code>build:   exit 0, 1728/1728 modules
 branch:  lake-cache/qou-v4-24-0-test
 oleans:  5319  (3591 deps + 1728 own)
@@ -1354,18 +1354,18 @@ passes vacuously. The size comparison recorded here is what actually
 establishes no regression — not the guard.</p>
 <p>Verify itself only started working today: phase 5 had been parsing a status
 format <code>lake-cache.sh</code> no longer prints, so it read 0% on a 100% tree and
-<code>die</code>d. Fixed in folio-assistant PR #88 (<code>46febe3</code>). Before that, promotion was
+<code>die</code>d. Fixed in folio-assistant <a href="https://github.com/litlfred/qou/pull/88">PR #88</a> (<a href="https://github.com/litlfred/qou/commit/46febe3"><code>46febe3</code></a>). Before that, promotion was
 unreachable regardless of permissions.</p>
 <p>Incumbent still backed up at <code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> ->
-<code>3068be7b23</code>.</p>
+<a href="https://github.com/litlfred/qou/commit/3068be7b23"><code>3068be7b23</code></a>.</p>
 <hr>
-<h3>Note from another session (2026-08-15, <code>qou-xz6t</code> / branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>) — NOT a takeover</h3>
+<h3>Note from another session (2026-08-15, <a href="../qou-xz6t/"><code>qou-xz6t</code></a> / branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>) — NOT a takeover</h3>
 <p>Not claiming or resolving this bean; leaving one measured fact that bears directly on it, because the mistake it prevents is easy to make.</p>
-<p><strong>A <code>lean-direct</code> corpus build is NOT a cache-seeding candidate.</strong> While surveying the tree with <code>scripts/lean-direct-cone.sh --all -k</code> (for <code>qou-kljb</code>), this container accumulated ~1,490 QOU oleans. Measured in the same build dir:</p>
+<p><strong>A <code>lean-direct</code> corpus build is NOT a cache-seeding candidate.</strong> While surveying the tree with <code>scripts/lean-direct-cone.sh --all -k</code> (for <a href="../qou-kljb/"><code>qou-kljb</code></a>), this container accumulated ~1,490 QOU oleans. Measured in the same build dir:</p>
 <pre><code>oleans: 1493
 traces: 0          # zero, and 0/50 sampled newly-built oleans have a .trace sibling
 </code></pre>
-<p><code>scripts/lean_cone_build.py</code> contains no trace handling at all — by design, since its whole purpose is to bypass Lake. So those oleans are exactly the artifact class this bean's own table calls worthless: untraced oleans that Lake treats as stale and evicts (bean <code>02kc</code>), which is the incumbent cache's recorded defect (775/7268 traced, ~11 %).</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean_cone_build.py"><code>scripts/lean_cone_build.py</code></a> contains no trace handling at all — by design, since its whole purpose is to bypass Lake. So those oleans are exactly the artifact class this bean's own table calls worthless: untraced oleans that Lake treats as stale and evicts (bean <code>02kc</code>), which is the incumbent cache's recorded defect (775/7268 traced, ~11 %).</p>
 <p>The distinction this bean turns on therefore still stands: <strong>only a real <code>lake build</code> run produces the traced set</strong> described in the claim above (4459/4459, 100 %). A future agent who sees a container with a mostly-built QOU tree should check <code>find … -name '*.trace' | wc -l</code> before treating it as a reseed candidate — a full-looking olean count is not evidence of a seedable cache.</p>
 <p>The <code>would_shrink()</code> decision recorded above is untouched and still needs the owner's call.</p>
 <h2>Reasons for Scrapping</h2>

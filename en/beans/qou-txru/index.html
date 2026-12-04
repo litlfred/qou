@@ -1215,16 +1215,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-26 while merging 124 commits of main into PR #5843. <strong>Not that
+<p>Found 2026-08-26 while merging 124 commits of main into <a href="https://github.com/litlfred/qou/pull/5843">PR #5843</a>. <strong>Not that
 branch's regression</strong> — established below.</p>
 <h2>The red</h2>
-<p><code>scripts/precision-gates.sh</code> → <strong>RED: float64-padding ratchet</strong></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> → <strong>RED: float64-padding ratchet</strong></p>
 <pre><code>padded occurrences : 59
 distinct values    : 38
 baseline           : 13
 NEW (not baselined): 46
 </code></pre>
-<p>Offender is <code>computations/chi-sym-alt-closed-form.witness.json</code>:</p>
+<p>Offender is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-sym-alt-closed-form.witness.json"><code>computations/chi-sym-alt-closed-form.witness.json</code></a>:</p>
 <pre><code>assertions[2].computed
     claims  -1.0558397672668704547760398781974799931049346923828...
     really  -1.0558397672668705
@@ -1234,14 +1234,14 @@ claimed, ~17 real.</p>
 <h2>Established as main's, not the PR's</h2>
 <ul>
 <li>The witness is <strong>byte-identical to <code>origin/main</code></strong>.</li>
-<li>PR #5843 does not touch it (<code>git diff --name-only origin/main...HEAD</code> → 0 hits).</li>
+<li><a href="https://github.com/litlfred/qou/pull/5843">PR #5843</a> does not touch it (<code>git diff --name-only origin/main...HEAD</code> → 0 hits).</li>
 <li>Run on a <strong>pristine <code>origin/main</code> checkout</strong>: same 59 padded / 46 NEW.</li>
 </ul>
-<p>Last touched by <code>187aa0242d</code> — <em>"chi_sym_alt_closed_form: 36 raw float64 fields
+<p>Last touched by <a href="https://github.com/litlfred/qou/commit/187aa0242d"><code>187aa0242d</code></a> — <em>"chi_sym_alt_closed_form: 36 raw float64 fields
 → 0, and the noise was ours"</em> — main's own float64 drain, ~1 h before this
 measurement.</p>
 <h2>Root cause, traced to the line</h2>
-<p><code>computations/chi_sym_alt_closed_form.py:148</code>, inside <code>chi_in_shape</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_sym_alt_closed_form.py#L148"><code>computations/chi_sym_alt_closed_form.py:148</code></a>, inside <code>chi_in_shape</code>:</p>
 <pre><code>M[i, j] = mp.mpmathify(sp.N(e.subs(q_sym, Q0), dps))
 </code></pre>
 <p><code>Q0</code> is imported at line 59 as <code>from q_parameter import Q as Q0</code> — <strong>the
@@ -1262,8 +1262,8 @@ the fix must introduce <code>mp.mpf(Q_50_DIGIT_STR)</code> and thread it through
 <code>mass_at_3A_proper</code> (which also feeds <code>_cached_seminormal</code>). That is a shared
 module, so this is a tranche, not a drive-by — which is why this bean records
 the diagnosis instead of a patch.</p>
-<h2>Not a duplicate of <code>qou-5sg8</code> — same class, different instance</h2>
-<p><code>qou-5sg8</code> (in-progress since <strong>2026-08-16</strong>) is the identical mechanism on
+<h2>Not a duplicate of <a href="../qou-5sg8/"><code>qou-5sg8</code></a> — same class, different instance</h2>
+<p><a href="../qou-5sg8/"><code>qou-5sg8</code></a> (in-progress since <strong>2026-08-16</strong>) is the identical mechanism on
 <code>categorical-bypass-volmatch-demo.witness.json</code>, 4 padded fields, traced to the
 same <code>mp.mpf(&#x3C;float>)</code>-serialised-at-full-dps signature. Ten days open, and the
 class has produced a fresh 46-field instance in the meantime.</p>
@@ -1316,7 +1316,7 @@ than the float64's decimal expansion. All 16 assertions still pass.</p>
 <h3>Why the existing gates missed it</h3>
 <p>The <code>mp.dps no-op</code> gate reports <em>"clean — no no-op precision assignments in
 gated paths"</em>: it looks for an assignment that has no effect, not for a producer
-that <strong>never assigns at all</strong>. <code>computations/never_raises_dps_audit.py</code> exists
+that <strong>never assigns at all</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/never_raises_dps_audit.py"><code>computations/never_raises_dps_audit.py</code></a> exists
 for exactly that second case, so the check is written — this producer is simply
 not in its gated set. That gap is worth closing and is not done here.</p>
 <h3>Method note, which is the reusable part</h3>
@@ -1351,8 +1351,8 @@ surfaced no other findings on the current tree, because the one file it was
 hiding is the one already fixed. The correction is free.</p>
 <h2>CORRECTION 2026-08-26 — a sibling landed the same fix on main first</h2>
 <p>The "FIXED" section above is written as though I fixed this. During the
-prepare-merge rebase, <code>computations/chi_sym_alt_closed_form.py</code> conflicted with
-<strong><code>18bb011854</code> on main — "fix(chi-sym-alt): the padding red was a producer that
+prepare-merge rebase, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_sym_alt_closed_form.py"><code>computations/chi_sym_alt_closed_form.py</code></a> conflicted with
+<strong><a href="https://github.com/litlfred/qou/commit/18bb011854"><code>18bb011854</code></a> on main — "fix(chi-sym-alt): the padding red was a producer that
 never raised its precision"</strong>. Same diagnosis, same root cause, same
 <code>set_compute_dps()</code> call.</p>
 <p><strong>Resolved by taking main's version wholesale</strong>, and my code change was then

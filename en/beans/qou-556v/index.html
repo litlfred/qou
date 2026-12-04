@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>. Generalises the chain
-result merged in PR #6777.</p>
+result merged in <a href="https://github.com/litlfred/qou/pull/6777">PR #6777</a>.</p>
 <h2>The claim</h2>
 <p><code>qbeta_chain_cannot_carry_coulomb_or_surface_probe.py</code> showed a chain carries
 <code>2/Z</code> of the proton pairs and so cannot produce <code>a_C Z(Z-1)/A^(1/3)</code>. That proof
@@ -1242,13 +1242,13 @@ has built is degree-bounded:</p>
 <td>max-contact convex deltahedra</td>
 <td><code>3A-6</code></td>
 <td>5</td>
-<td>GAP-1 / <code>qou-lzoh</code></td>
+<td>GAP-1 / <a href="../qou-lzoh/"><code>qou-lzoh</code></a></td>
 </tr>
 <tr>
 <td>bounded-degree packing</td>
 <td><code>kA/2</code></td>
 <td><code>k &#x3C;= 12</code></td>
-<td><code>qou-kqdn</code> (completed 2026-09-05)</td>
+<td><a href="../qou-kqdn/"><code>qou-kqdn</code></a> (completed 2026-09-05)</td>
 </tr>
 </tbody>
 </table>
@@ -1265,11 +1265,11 @@ right — Coulomb is <code>1/r</code> long-range, not contact.</p>
 linear (<code>t^n</code> vs <code>s*n</code>), not quadratic vs linear. Different growth classes.</li>
 <li><code>QOU/Mass/UniformBondSimpleGraphExclusion.lean</code> <code>b3Uniform_nonpos</code> — 3-body
 uniform bonds, a sign result on <code>e3 - 3*e2</code>.</li>
-<li><code>QOU/Mass/CoordinationSurfaceDeficit.lean</code> (<code>qou-kqdn</code>) — the SURFACE term
+<li><code>QOU/Mass/CoordinationSurfaceDeficit.lean</code> (<a href="../qou-kqdn/"><code>qou-kqdn</code></a>) — the SURFACE term
 from the same bounded-degree model, closed today by a sibling. Complementary:
 the boundary deficit is what a degree bound <em>gives</em> you; this bean is what it
 <em>forbids</em>. Not redoing it.</li>
-<li><code>qou-nial</code> — the root-cause bean this generalises. Will be appended on close.</li>
+<li><a href="../qou-nial/"><code>qou-nial</code></a> — the root-cause bean this generalises. Will be appended on close.</li>
 </ul>
 <h2>THE ESCAPE HATCH, stated up front</h2>
 <p>The theorem bites only for a per-bond energy that does not itself grow with <code>Z</code>.
@@ -1289,7 +1289,7 @@ there is an <code>N</code> past which EVERY graph with that degree bound has
 <code>eps*E &#x3C; c*(n(n-1)/2)</code>.</li>
 <li><code>bond_sum_lt_pair_target</code> — the same on the graph itself.</li>
 </ul>
-<p><strong>Probe:</strong> <code>computations/qbeta/qbeta_bounded_degree_cannot_carry_coulomb_probe.py</code>
+<p><strong>Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_bounded_degree_cannot_carry_coulomb_probe.py"><code>computations/qbeta/qbeta_bounded_degree_cannot_carry_coulomb_probe.py</code></a>
 (7/7, 30 dps, float64-guard clean, 2548-nuclide AME selection).</p>
 <p>Share of proton pairs covered, <code>d/(Z-1)</code>:</p>
 <table>
@@ -1335,7 +1335,7 @@ corpus's letters <code>b_pp</code>, <code>b_pn</code>, <code>b_nn</code> are NUM
 nucleus, so the hatch is a different form of law, not a re-tuning.</p>
 <p>At 208Pb the omitted SEMF Coulomb term is <strong>47.7 %</strong> of the total binding
 (781.3 of 1636.4 MeV), so it is not something the law can carry in its error bar.</p>
-<h2>Correction to GAP-1 (<code>qou-lzoh</code>) — <code>3A-6</code> is degree-5-admissible only to A=12</h2>
+<h2>Correction to GAP-1 (<a href="../qou-lzoh/"><code>qou-lzoh</code></a>) — <code>3A-6</code> is degree-5-admissible only to A=12</h2>
 <p>A triangulated sphere has average degree <code>2E/A = 6 - 12/A</code>, so max degree exceeds
 5 exactly when <code>A > 12</code>; and there are exactly eight convex deltahedra, the
 largest the icosahedron at 12 vertices. GAP-1's table is A=5,6,7 and correct
@@ -1348,7 +1348,7 @@ assertion in the probe so it cannot drift back.</p>
 bond-graph FORM. Physically right — Coulomb is <code>1/r</code>, a contact graph is not.</p>
 <p>Does NOT touch the surface term, and the contrast is the useful part: the SAME
 degree bound <em>supplies</em> the surface term (<code>QOU/Mass/CoordinationSurfaceDeficit.lean</code>,
-<code>qou-kqdn</code>, completed by a sibling session earlier today) because a boundary
+<a href="../qou-kqdn/"><code>qou-kqdn</code></a>, completed by a sibling session earlier today) because a boundary
 deficit is what bounded degree gives you. One bound, two opposite consequences:
 fix the edge set and the surface term appears; fix it and Coulomb still does not.</p>
 <h2>🛑 REFRAMED 2026-09-05 (owner) — it is the FALLOFF, not the coupling</h2>
@@ -1425,7 +1425,7 @@ bond-graph form truncates range, and Coulomb does not.</p>
 <p>Landed on all four surfaces: this bean, the Lean docstring, the probe (with two
 new assertions pinning the 1587 %/73.1 % crossing so it cannot drift into a
 docstring-only figure), and the synthesis audit. Corrects the framing shipped in
-PR #6783 — the theorem and every number in it stand unchanged.</p>
+<a href="https://github.com/litlfred/qou/pull/6783">PR #6783</a> — the theorem and every number in it stand unchanged.</p>
 <h2>2026-09-05 (owner) — the three channels, their decay rates, and the options</h2>
 <p><em>"There are several channels — EM, strong, weak. They each have their own decay
 rate, potentially visible in the perturbation theory. Those three rates are not
@@ -1532,8 +1532,8 @@ Coulomb repair.</p>
 constraint, and no positive <code>mu</code> reaches quadratic growth.</p>
 <p>Artifacts: <code>QOU/Hecke/ChannelRangeGrowthClass.lean</code> (5 decls, axiom-clean,
 <code>lean</code>-direct exit 0) and
-<code>computations/qbeta/qbeta_channel_range_growth_class_probe.py</code> (7/7).</p>
-<h2>2026-09-05 — option (a) TESTED and NOT ADOPTED (<code>qou-adr0</code>)</h2>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_channel_range_growth_class_probe.py"><code>computations/qbeta/qbeta_channel_range_growth_class_probe.py</code></a> (7/7).</p>
+<h2>2026-09-05 — option (a) TESTED and NOT ADOPTED (<a href="../qou-adr0/"><code>qou-adr0</code></a>)</h2>
 <p>Summing <code>b^(d-1)</code> over all pairs at the derived letters, no new parameter.
 Result: <strong>the truncation is not what the residual is made of.</strong></p>
 <ul>
@@ -1545,11 +1545,11 @@ isospin structure at all.</li>
 (<strong>+6.94 %</strong>), against -0.26 % to -0.97 % in every other bin. That is where a
 contact law is worst, and it is the one piece worth keeping.</li>
 <li>It also washes out the layout: segregated-vs-alternating p5-p95 gap
-0.4589 % -> -0.03037 %, 15x smaller. An independent route to <code>qou-48is</code>.</li>
+0.4589 % -> -0.03037 %, 15x smaller. An independent route to <a href="../qou-48is/"><code>qou-48is</code></a>.</li>
 </ul>
 <p>So option (a) is retired as a repair. Options (b) and (c) stand as written: EM
 needs its own <code>mu = 0</code> term because a different growth class cannot be a bond
-letter, and re-tuning a letter is excluded twice over. Full detail: <code>qou-adr0</code>.</p>
+letter, and re-tuning a letter is excluded twice over. Full detail: <a href="../qou-adr0/"><code>qou-adr0</code></a>.</p>
 
 
 </section>

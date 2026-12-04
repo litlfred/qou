@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T10:08:09Z">2026-09-07 10:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:15:59Z">2026-10-04 15:15 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-09-07, after the orphan drain (#7029) closed the <em>invisible</em> population.
+<p>Measured 2026-09-07, after the orphan drain (<a href="https://github.com/litlfred/qou/issues/7029">#7029</a>) closed the <em>invisible</em> population.
 These are the opposite failure: <strong>greppable but not citable</strong>. <code>library/</code> holds them, they
 have <code>sections/</code>, <code>summarize-library.py</code> gives them an INDEX row — but no
 <code>content/schema/references.ts</code> entry, so <strong>no content block can cite them</strong>.</p>
 <h2>Measured</h2>
-<p><code>scripts/library-propose-references.py</code> on <code>main</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/library-propose-references.py"><code>scripts/library-propose-references.py</code></a> on <code>main</code>:</p>
 <pre><code>198 unregistered:  high 161  |  medium 27  |  low 7   (3 already registered)
 </code></pre>
 <h2>Bulk registration is UNSAFE, and the tool's own author says why</h2>
@@ -1289,13 +1289,13 @@ particular is scans and mojibake and cannot be done from the text at all.</li>
 </ol>
 <h2>Default if nothing is done</h2>
 <p>Nothing breaks. The documents stay greppable via corpus-grep path 5 tiers 1–4 — the drain in
-#7029 guaranteed that much — they simply cannot be <em>cited</em> by a content block, so a proof or
+<a href="https://github.com/litlfred/qou/issues/7029">#7029</a> guaranteed that much — they simply cannot be <em>cited</em> by a content block, so a proof or
 remark that wants one has to fall back to prose. That is a real but bounded cost, and it is
-strictly better than the pre-#7029 state where they could not even be found.</p>
+strictly better than the pre-<a href="https://github.com/litlfred/qou/issues/7029">#7029</a> state where they could not even be found.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-b9c3</code> — the orphan drain (invisible → greppable). Completed; this is the next tier up.</li>
-<li><code>qou-cvx9</code> — the write-path guard, plus <code>scripts/library-orphan-audit.py</code> (#7041) which
+<li><a href="../qou-b9c3/"><code>qou-b9c3</code></a> — the orphan drain (invisible → greppable). Completed; this is the next tier up.</li>
+<li><a href="../qou-cvx9/"><code>qou-cvx9</code></a> — the write-path guard, plus <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/library-orphan-audit.py"><code>scripts/library-orphan-audit.py</code></a> (<a href="https://github.com/litlfred/qou/issues/7041">#7041</a>) which
 checks the <em>invariant</em> so no write path can reintroduce orphans.</li>
 </ul>
 

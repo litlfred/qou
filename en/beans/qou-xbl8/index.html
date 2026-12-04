@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-11T08:20:00Z">2026-10-11 08:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:07Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>QOU/MassTheory/XbotBottomEdgeLemmas.lean</code> (PR #7715) formalises sorry-free the shift identity
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/XbotBottomEdgeLemmas.lean"><code>QOU/MassTheory/XbotBottomEdgeLemmas.lean</code></a> (<a href="https://github.com/litlfred/qou/pull/7715">PR #7715</a>) formalises sorry-free the shift identity
 (<code>frameObjective_shift</code>), the wall inequality (<code>frameObjective_bottom_raise_lt</code>, <code>frame_succ_le</code>),
 and the structural half of the tail lemma: a move's gain is exactly <code>Σ_{j∈H} rowGain</code>
 (<code>pairObjective_move_gain</code>), and if each high row's <code>rowGain ≤ β &#x3C; 0</code> then the high part never
@@ -1233,22 +1233,22 @@ with that lattice, and (iii) monotonicity in <code>j</code> making row <code>N</
 <code>bracket &#x3C; 0</code> is still the numeric check M7 of <code>rev_e_infinity_xbot_lnatural_probe.py</code>, and
 enters Lean only as the hypothesis <code>β &#x3C; 0</code>. The L♮ optimality criterion (Murota 2003, Ch. 7)
 is cited, not formalised.</p>
-<h2>Round 47 Implementation (PR #8153, <code>status: in-progress</code>)</h2>
+<h2>Round 47 Implementation (<a href="https://github.com/litlfred/qou/pull/8153">PR #8153</a>, <code>status: in-progress</code>)</h2>
 <ul>
-<li><strong>Lean formalization (<code>folio/quantum-observable-universe/lean/QOU/MassTheory/XbotBottomEdgeLemmas.lean</code>, wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>)</strong>:
+<li><strong>Lean formalization (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/XbotBottomEdgeLemmas.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/XbotBottomEdgeLemmas.lean</code></a>, wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>)</strong>:
 <ul>
 <li><strong>(i) Gap-2 lattice cancellation</strong>: <code>latticeKernel</code>, <code>latticeKernel_antisymm</code>, <code>latticeKernel_sum_self_eq_zero</code>, <code>latticeKernel_sum_sdiff_eq</code>, <code>symmetric_gap2_lattice_sum_eq_zero</code>, and <code>matched_lower_upper_sum_nonpos</code> formalize the signed lattice kernel cancellation and matched lower/upper gap-2 domination.</li>
 <li><strong>(ii) Frame comparison below <code>N</code></strong>: <code>pminus</code>, <code>pplus</code>, <code>crossChange_framePsi_of_lt</code>, <code>crossChange_framePsi_of_gt</code>, <code>crossChange_moveBy_le_pminus</code>, <code>activeLowerRows</code>, <code>cbarAt</code>, <code>rowBracket</code>, <code>activeCross_le_cbarAt</code>, and <code>rowGain_le_rowBracket</code> prove <code>rowGain j ≤ rowBracket eps pe w c N j</code> at any zero-padded tail row <code>j ≥ N ≥ pe</code>.</li>
 <li><strong>(iii) Monotonicity in <code>j ≥ N</code> and discharging <code>hrow</code></strong>: <code>rowBase_of_ge</code>, <code>rowBase_mono</code>, <code>rowBase_strictMono_of_ge</code>, <code>cbarAt_antitone</code>, <code>rowBracket_antitone</code>, <code>rowGain_le_rowBracket_N</code>, <code>frame_tail_never_helps</code>, and <code>frame_tail_move_lt_zero</code> prove that row <code>N</code> is the worst case (<code>rowBracket eps pe w c N j ≤ rowBracket eps pe w c N N</code>) and discharge <code>hrow</code> in <code>tail_never_helps</code> / <code>tail_move_lt_zero</code>.</li>
 </ul>
 </li>
-<li><strong>L♮ optimality criterion</strong>: proved in <code>QOU/BraidKnot/LNaturalOptimality.lean</code> (<code>global_of_local_boxDiffDomain</code>, PR #8044, bean <code>qou-r9a6</code>).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8153">https://github.com/litlfred/qou/pull/8153</a> (<code>95e28f261d9c08b118bd02c63a82c44dafe6174c</code>).</li>
+<li><strong>L♮ optimality criterion</strong>: proved in <code>QOU/BraidKnot/LNaturalOptimality.lean</code> (<code>global_of_local_boxDiffDomain</code>, <a href="https://github.com/litlfred/qou/pull/8044">PR #8044</a>, bean <a href="../qou-r9a6/"><code>qou-r9a6</code></a>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8153">https://github.com/litlfred/qou/pull/8153</a> (<a href="https://github.com/litlfred/qou/commit/95e28f261d9c08b118bd02c63a82c44dafe6174c"><code>95e28f261d9c08b118bd02c63a82c44dafe6174c</code></a>).</li>
 </ul>
 <h2>2026-11-22: where the work is (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>The Round 47 Lean (rowBracket, frame_tail_never_helps, frame_tail_move_lt_zero, …) is NOT on main: main's XbotBottomEdgeLemmas.lean is still the 2026-10-11 version (commit 9bab779ee9; tail_never_helps / tail_move_lt_zero still take hrow as a hypothesis). It sits in open PR #8153 (labels ready-to-merge, release; a 6-bean batch also carrying qou-ckyw/x3u6/q621/amf8/g937). Merging is the coordinator's call; not re-verified here. Status unchanged.</p>
+<p>The Round 47 Lean (rowBracket, frame_tail_never_helps, frame_tail_move_lt_zero, …) is NOT on main: main's XbotBottomEdgeLemmas.lean is still the 2026-10-11 version (commit 9bab779ee9; tail_never_helps / tail_move_lt_zero still take hrow as a hypothesis). It sits in open <a href="https://github.com/litlfred/qou/pull/8153">PR #8153</a> (labels ready-to-merge, release; a 6-bean batch also carrying <a href="../qou-ckyw/">qou-ckyw</a>/x3u6/q621/amf8/g937). Merging is the coordinator's call; not re-verified here. Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

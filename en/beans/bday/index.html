@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T01:35:00Z">2026-08-10 01:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T14:35:24Z">2026-11-28 14:35 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Follows from the finding proved in <code>QOU/AppendixSurreals/HyperrealLimitTransfer.lean</code>
-(bean <code>hypr</code>):</p>
+(bean <a href="../hypr/"><code>hypr</code></a>):</p>
 <blockquote>
 <p><code>flatBirthday x := if x = 0 then 0 else 1</code> — <strong>two-valued</strong> — satisfies <strong>all six</strong>
 birthday axioms of <code>SurrealField</code> (<code>QOU/AppendixSurreals/Basic.lean:54</code>).
@@ -1341,7 +1341,7 @@ should be labelled a placeholder, not an open conjecture, because a reader canno
 the difference and the comment actively misleads.</p>
 <hr>
 <p><strong>2026-08-10 (later) — reconciled with the sibling vacuity campaign.</strong></p>
-<p>Merging <code>origin/main</code> brought in <code>docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md</code>
+<p>Merging <code>origin/main</code> brought in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md"><code>docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md</code></a>
 (branch <code>claude/issue-2472-analysis-qgqk7u</code>), which is directly on point and <strong>sharpens
 the <code>DiophantineBirthday</code> finding above rather than contradicting it</strong>. Its conclusion:</p>
 <blockquote>
@@ -1359,11 +1359,11 @@ the same shape their ledger marks <code>genuine</code> for
 the label is false" — inhabitation alone is a weak discriminator, which is their point.
 It is: <em>the only available instance is degenerate (stipulates the answer), so withholding
 it encodes nothing.</em></p>
-<p><strong>Checked: <code>DiophantineBirthday</code> is NOT in <code>docs/audits/lean-vacuity-review-ledger.json</code></strong>
+<p><strong>Checked: <code>DiophantineBirthday</code> is NOT in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a></strong>
 (178 entries, 0 birthday/diophantine hits). The campaign's queue is reported drained
 (<code>--check-ledger</code> exits 0), so this is a <strong>new entry</strong>, not a duplicate — and it suggests
 the campaign's scan did not reach <code>AppendixSurreals/</code>. Worth checking whether
-<code>scripts/lean-carrier-inhabitation-scan.mjs</code> covers that directory at all; if it does not,
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-carrier-inhabitation-scan.mjs"><code>scripts/lean-carrier-inhabitation-scan.mjs</code></a> covers that directory at all; if it does not,
 the "drained" status is scoped narrower than it reads.</p>
 <hr>
 <p><strong>2026-08-10 — the recommended fix, built and its independence PROVED.</strong></p>
@@ -1600,7 +1600,7 @@ halves.</p>
 against, which is exactly what the trajectory statement needed.</p>
 <h3>⚠ Non-vacuity, because everything above is conditional on <code>Bracketed</code></h3>
 <p>If no reachable state satisfied <code>Bracketed</code>, all of it would be vacuously true — the
-degeneracy <code>docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md</code> catalogues, and
+degeneracy <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md"><code>docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md</code></a> catalogues, and
 the same failure this bean already found in <code>DiophantineBirthday</code> and in
 <code>slowApproximation_vacuous_at_one</code>. <strong>Three times now in one bean's territory</strong>, so it is
 checked rather than assumed:</p>
@@ -1953,9 +1953,9 @@ decoupling and left the conclusion implicit.</p>
 <p><strong>The formal lane is complete.</strong> What remains is Thue–Siegel–Roth, which is a formalisation
 project of its own, not an increment here.</p>
 <hr>
-<p><strong>2026-08-16 — the <code>DiophantineBirthday</code> sub-finding is CLOSED upstream, by <code>qou-ffwk</code>.</strong></p>
-<p>Merging <code>origin/main</code> (<code>cbb49a1a35</code>) into <code>claude/fivetwo-level7-ladder-numerators</code>
-brought in <code>f92876c99c</code> (<em>"ffwk: make DiophantineBirthday assert something"</em>, #5238),
+<p><strong>2026-08-16 — the <code>DiophantineBirthday</code> sub-finding is CLOSED upstream, by <a href="../qou-ffwk/"><code>qou-ffwk</code></a>.</strong></p>
+<p>Merging <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cbb49a1a35"><code>cbb49a1a35</code></a>) into <code>claude/fivetwo-level7-ladder-numerators</code>
+brought in <a href="https://github.com/litlfred/qou/commit/f92876c99c"><code>f92876c99c</code></a> (<em>"ffwk: make DiophantineBirthday assert something"</em>, <a href="https://github.com/litlfred/qou/issues/5238">#5238</a>),
 which is the <em>"Fix required (not done here)"</em> named above, done. The class is now</p>
 <pre><code class="language-lean">class DiophantineBirthday (trajectory : ℝ → ℕ → ℕ) : Prop where
   algebraic_logarithmic :
@@ -1979,13 +1979,13 @@ untouched and stays <code>in-progress</code>.</p>
 <p>Stale prose corrected in the same integration: <code>DiophantineBirthdayScope.lean</code> §1 and
 <code>DiophantineBirthdayTrajectory.lean</code> §3 both described the old field schema in the
 present tense.</p>
-<h2>2026-09-04 — four more instances, from the sibling compile sweep (qou-e7xv)</h2>
+<h2>2026-09-04 — four more instances, from the sibling compile sweep (<a href="../qou-e7xv/">qou-e7xv</a>)</h2>
 <p>The degenerate-model method here generalises past the birthday axioms. Four
-members found while repairing content-block siblings (PR #6540), listed because
+members found while repairing content-block siblings (<a href="https://github.com/litlfred/qou/pull/6540">PR #6540</a>), listed because
 this bean is the right home for the class and a separate bean would fragment it:</p>
 <ul>
 <li><strong><code>QOU.transfer_matrix_level_independence</code></strong> — the same mechanism as
-<code>qou-k4ul</code>'s <code>operator_selection_lp</code>: <code>CategoricalTransferMatrix</code> carries
+<a href="../qou-k4ul/"><code>qou-k4ul</code></a>'s <code>operator_selection_lp</code>: <code>CategoricalTransferMatrix</code> carries
 <code>base</code>, <code>filtration</code>, <code>vertex_volume</code> as pure data, and the axiom asserted
 <code>T₁.base = T₂.base → T₁.vertex_volume = T₂.vertex_volume</code>. Refuted by
 <code>⟨(), trivialFiltration, 0⟩</code> vs <code>⟨(), trivialFiltration, 1⟩</code>;
@@ -2012,14 +2012,14 @@ target). Both restated over named objects so they are false if an input is
 wrong. The degenerate model for these is "any two numbers with that product".</p>
 <p><strong>Suggested scope extension for this bean</strong>, not acted on: the test is
 mechanical for any <code>structure</code>/<code>class</code> whose fields are pure data — construct
-the degenerate instance and see what survives. <code>bday</code> names 11 modules for the
+the degenerate instance and see what survives. <a href="./"><code>bday</code></a> names 11 modules for the
 surreals; the class is corpus-wide.</p>
 <p>Audit: docs/audits/2026-09-03-sibling-lean-compile-sweep.md §"Precedent check".</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (2026-11-16 — Round 47, PR #8147)</h2>
+<h2>Progress Update (2026-11-16 — Round 47, <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a>)</h2>
 <ul>
-<li>Extended <code>folio/quantum-observable-universe/lean/QOU/AppendixSurreals/BirthdayFaithful.lean</code> (<code>0</code> <code>sorry</code>, PR <code>litlfred/qou#8147</code>, commit <code>94984f6696056c5cbe6d700149fbb37894d29ad5</code>) with §4 (<code>StrictBirthdayHierarchy</code>):
+<li>Extended <code>folio/quantum-observable-universe/lean/QOU/AppendixSurreals/BirthdayFaithful.lean</code> (<code>0</code> <code>sorry</code>, PR <a href="https://github.com/litlfred/qou/issues/8147"><code>litlfred/qou#8147</code></a>, commit <a href="https://github.com/litlfred/qou/commit/94984f6696056c5cbe6d700149fbb37894d29ad5"><code>94984f6696056c5cbe6d700149fbb37894d29ad5</code></a>) with §4 (<code>StrictBirthdayHierarchy</code>):
 <ul>
 <li><code>StrictBirthdayHierarchy (K : Type u) [SurrealField K] := BirthdayFaithful K</code></li>
 <li><code>birthday_natCast_strictMono [BirthdayFaithful K] {m n : ℕ} (hmn : m &#x3C; n) : birthday ((m : ℕ) : K) &#x3C; birthday ((n : ℕ) : K)</code></li>
@@ -2027,16 +2027,16 @@ surreals; the class is corpus-wide.</p>
 <li><code>no_finite_birthday_bound_of_faithful [BirthdayFaithful K] (B : ℕ) : ¬ (∀ x : K, birthday x ≤ (B : Ordinal))</code> (proving that <code>[BirthdayFaithful K]</code> rules out not only the 2-valued <code>flatBirthday ≤ 1</code> model, but every finite <code>B</code>-bounded birthday model).</li>
 </ul>
 </li>
-<li>Kept at <code>status: in-progress</code> pending PR #8147 merge and owner verification.</li>
+<li>Kept at <code>status: in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a> merge and owner verification.</li>
 </ul>
 <h2>2026-11-22 — the two mixins are independent of each other (wave-2 analytic sibling)</h2>
-<p>Commit <code>4793cf6f7</code> (branch <code>claude/analytic-conjectures-drain-2026-11-22</code>), <code>QOU/AppendixSurreals/DyadicBirthdayHyperreal.lean</code>: one <code>SurrealField</code> structure on ℝ* that is <code>BirthdayFaithful</code> and fails <code>ConwaySimplicity</code> (<code>birthdayFaithful_not_imp_conwaySimplicity</code>, sorry-free). Also: the Round 47 note above cites PR #8147 for <code>StrictBirthdayHierarchy</code>; #8147 closed unmerged and that section is not on main.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/4793cf6f7"><code>4793cf6f7</code></a> (branch <code>claude/analytic-conjectures-drain-2026-11-22</code>), <code>QOU/AppendixSurreals/DyadicBirthdayHyperreal.lean</code>: one <code>SurrealField</code> structure on ℝ* that is <code>BirthdayFaithful</code> and fails <code>ConwaySimplicity</code> (<code>birthdayFaithful_not_imp_conwaySimplicity</code>, sorry-free). Also: the Round 47 note above cites <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a> for <code>StrictBirthdayHierarchy</code>; <a href="https://github.com/litlfred/qou/issues/8147">#8147</a> closed unmerged and that section is not on main.</p>
 <h2>2026-11-22T21:42:00Z: PR opened</h2>
-<p>Draft PR litlfred/qou#9135 (issue #9134) carries this work. Not merged; the owner merges.</p>
-<h2>2026-11-22T22:05:00Z: PR #9135 merged</h2>
+<p>Draft PR <a href="https://github.com/litlfred/qou/issues/9135">litlfred/qou#9135</a> (<a href="https://github.com/litlfred/qou/issues/9134">issue #9134</a>) carries this work. Not merged; the owner merges.</p>
+<h2>2026-11-22T22:05:00Z: <a href="https://github.com/litlfred/qou/pull/9135">PR #9135</a> merged</h2>
 <p>Merged by rebase on the owner instruction "Merge those that are ready" (main 5167911a6).</p>
 <ul>
-<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10031</code> (<code>claude/bday-genuine-dyadic-birthday-and-audit-20261128</code> @ <code>32c827f98fa6</code>) onto <code>origin/main</code> at <code>728497a6c4f13f75a44eb7c406a9b96d8212b06b</code> (<code>MISSING: 0</code>, <code>GenuineDyadicBirthday.lean</code> + <code>BirthdayAxiomAudit.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</li>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10031"><code>#10031</code></a> (<code>claude/bday-genuine-dyadic-birthday-and-audit-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/32c827f98fa6"><code>32c827f98fa6</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/728497a6c4f13f75a44eb7c406a9b96d8212b06b"><code>728497a6c4f13f75a44eb7c406a9b96d8212b06b</code></a> (<code>MISSING: 0</code>, <code>GenuineDyadicBirthday.lean</code> + <code>BirthdayAxiomAudit.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</li>
 </ul>
 
 

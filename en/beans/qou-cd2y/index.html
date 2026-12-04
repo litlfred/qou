@@ -1184,7 +1184,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1210,7 +1210,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T22:20:58Z">2026-11-28 22:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:20:58Z">2026-11-28 22:20 UTC</time></td></tr>
     </tbody></table>
@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-fiiz/">GAP: nuclear Coulomb E_EM in mass_table_comprehensive is conditional — r_rms coefficient on ħc/m_π and A^(1/3) law not derived</a> <code>qou-fiiz</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-fiiz/">GAP: nuclear Coulomb E_EM in mass_table_comprehensive is conditional — r_rms coefficient on ħc/m_π and A^(1/3) law not derived</a> <a href="../qou-fiiz/"><code>qou-fiiz</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1226,14 +1226,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Found 2026-11-28 by the precision-gates drain (branch <code>claude/precision-gates-green-20261128*</code>).</strong> Gate: <code>scripts/precision-gates.sh</code>, the q0-anchor stamp check on <code>computations/probes/beta_stability_line_probe.witness.json</code> (stem declared <code>physical_proton</code> in <code>computations/q0_anchor_manifest.json</code>, #10181). The gate stays RED on purpose: regenerating the witness flips its physics result, and the new result rests on a non-canonical input (see qou-fiiz). The committed (unstamped) witness was NOT replaced.</p>
+<p><strong>Found 2026-11-28 by the precision-gates drain (branch <code>claude/precision-gates-green-20261128*</code>).</strong> Gate: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, the q0-anchor stamp check on <code>computations/probes/beta_stability_line_probe.witness.json</code> (stem declared <code>physical_proton</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>, <a href="https://github.com/litlfred/qou/issues/10181">#10181</a>). The gate stays RED on purpose: regenerating the witness flips its physics result, and the new result rests on a non-canonical input (see <a href="../qou-fiiz/">qou-fiiz</a>). The committed (unstamped) witness was NOT replaced.</p>
 <h2>What the probe computes</h2>
-<p>Sign agreement of the model Q_β(Z,A→Z+1) with AME β⁻ Q-values over 2240 isobar pairs, using <code>m_ruled_em_MeV</code> (falling back to <code>m_ruled_MeV</code>) from <code>computations/mass-table-comprehensive.witness.json</code>.</p>
+<p>Sign agreement of the model Q_β(Z,A→Z+1) with AME β⁻ Q-values over 2240 isobar pairs, using <code>m_ruled_em_MeV</code> (falling back to <code>m_ruled_MeV</code>) from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass-table-comprehensive.witness.json"><code>computations/mass-table-comprehensive.witness.json</code></a>.</p>
 <h2>Diagnosis (no math or model changed)</h2>
 <ul>
 <li><strong>Committed witness (pre-E_EM):</strong> Q_model ≡ 0.3254 MeV (= the ruled-base Q_β cell, m_n − m_p − m_e style constant) for every pair. <code>B_ruled</code> (<code>binding_ruled_tz_even</code>, <code>mass_table_comprehensive.py</code> ~l.521) is <strong>isobar-flat</strong>: it does not depend on Z at fixed A (only A=5 differs). So every pair reads β⁻; 1009/1009 β⁻ agreement is trivial, the correlation with Q_exp is 0.0026, and there is no stability line.</li>
 <li><strong>Regenerated (with E_EM wired, <code>mass_table_comprehensive.py</code> ~l.733–743):</strong> Q = 0.3254 − ε(A)·Z, ranging −0.944 … −22.6 MeV. Every pair reads β⁺; correlation 0.406.</li>
-<li>The sign is physically right (Coulomb raises the proton-richer daughter) and E_EM is subtracted exactly once from the T_z-even binding: <strong>not a sign error, not a double count.</strong> The change is real but one-sided, because no Z-dependent attractive term opposes Coulomb: there is no wired symmetry (asymmetry) energy. <code>B_twist_MeV</code> is absent from the table; the G2 T(T+1) term is exactly 0 on γγ words (qou-o8lo); the multiplicity term is unwired. Symmetry-energy derivation is tracked in qou-qve5 / qou-y2np, the q-integer assignment in qou-nxvg.</li>
+<li>The sign is physically right (Coulomb raises the proton-richer daughter) and E_EM is subtracted exactly once from the T_z-even binding: <strong>not a sign error, not a double count.</strong> The change is real but one-sided, because no Z-dependent attractive term opposes Coulomb: there is no wired symmetry (asymmetry) energy. <code>B_twist_MeV</code> is absent from the table; the G2 T(T+1) term is exactly 0 on γγ words (<a href="../qou-o8lo/">qou-o8lo</a>); the multiplicity term is unwired. Symmetry-energy derivation is tracked in <a href="../qou-qve5/">qou-qve5</a> / <a href="../qou-y2np/">qou-y2np</a>, the q-integer assignment in <a href="../qou-nxvg/">qou-nxvg</a>.</li>
 <li>Both readings are degenerate, single-signed results. Neither is a valid stability-line test.</li>
 </ul>
 <h2>Done when</h2>

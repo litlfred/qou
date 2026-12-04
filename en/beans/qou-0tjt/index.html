@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while checking whether the substrate's <code>x*</code>/<code>y₀*</code> satisfy the hypotheses
-added in <code>k4ul</code> (#5216). They may not, and the reason is a <strong>model mismatch</strong>
+added in <code>k4ul</code> (<a href="https://github.com/litlfred/qou/issues/5216">#5216</a>). They may not, and the reason is a <strong>model mismatch</strong>
 between the narrative and the formalisation.</p>
 <h2>The two programs differ</h2>
 <p><code>operator-selection-lp.md</code> states the primal with a box constraint <code>xᵢ ≥ -M</code>
@@ -1242,7 +1242,7 @@ requires <code>xⱼ ≥ 0</code>, which the Lean model does not assume.</p>
 <h2>Why this matters</h2>
 <p>Anyone instantiating the class from the narrative's dual certificate will
 supply a <code>≤</code> witness and <strong>fail to satisfy</strong> <code>dual_feasible</code>. The proof in
-#5216 is sound; the risk is that the substrate's actual certificate does not
+<a href="https://github.com/litlfred/qou/issues/5216">#5216</a> is sound; the risk is that the substrate's actual certificate does not
 meet its hypotheses, in which case the claimed optimum is unproved for the
 program the paper states.</p>
 <p>Three ways out, and they are not equivalent:</p>
@@ -1313,7 +1313,7 @@ are wrong with that, found while working <code>qou/8na1</code>.</p>
 <p><strong>1. "The box is non-binding" is false at the optimum the corpus actually
 committed.</strong> This bean ended saying no computation or witness pins the concrete
 <code>x*</code>, <code>y₀*</code>, <code>t</code>, <code>G</code>, <code>M</code>. One does, and did at the time:
-<code>computations/a-K-via-lp-dual-hecke-basis.witness.json</code> reports, for both
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/a-K-via-lp-dual-hecke-basis.witness.json"><code>computations/a-K-via-lp-dual-hecke-basis.witness.json</code></a> reports, for both
 atoms,</p>
 <pre><code>x*₀ = -1000000.0 = -M   exactly.
 </code></pre>

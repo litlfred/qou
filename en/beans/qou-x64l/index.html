@@ -1323,7 +1323,7 @@ and prove the two bases correspond under it — the 6 differing words need
 ~6.5k generated lines. <code>QOU/Machinery/H4AsciiPresentation.lean</code> goes with it —
 it is the Hecke presentation on the ASCII actions, and its subscript-basis
 counterparts are already proved in <code>HeckeH4StabilizationRung</code>. (It replaced
-<code>QOU/Hecke/InstanceH4.lean</code>, retired in qou-ti7p; <code>H4BasisBridge</code> imports it
+<code>QOU/Hecke/InstanceH4.lean</code>, retired in <a href="../qou-ti7p/">qou-ti7p</a>; <code>H4BasisBridge</code> imports it
 for <code>mulσ_farcomm02</code>, so that import goes at the same time.)</li>
 </ol>
 <h2>Why this is worth doing beyond tidiness</h2>
@@ -1540,7 +1540,7 @@ definitionally equal. <code>show traceMap K q z (b K q 1 * s1 K q) = z * z</code
 <p>The blocker recorded above was <em>"what remains is identifying the Markov weights.
 Not attempted."</em> They are now identified, exactly, and verified.</p>
 <p>Producer: <a href="../computations/h4_markov_weights_closed_form.py"><code>computations/h4_markov_weights_closed_form.py</code></a>
-→ <code>computations/h4-markov-weights-closed-form.witness.json</code>.</p>
+→ <a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4-markov-weights-closed-form.witness.json"><code>computations/h4-markov-weights-closed-form.witness.json</code></a>.</p>
 <p>With <code>A = q²+1</code>, <code>B = q⁴+q²+1</code>, <code>C = q⁴+1</code>:</p>
 <table>
 <thead>
@@ -1600,7 +1600,7 @@ precisely the <code>hdecomp</code> hypothesis of <code>gram_symm_of_rep_decomp</
 <p>Arithmetic is exact (sympy <code>Rational</code> + symbolic <code>z</code>); no float64 in the
 derivation.</p>
 <h3>Independent confirmation, and a label correction</h3>
-<p><code>computations/alpha-k-jones-markov-h4.witness.json</code> already carried these five
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-k-jones-markov-h4.witness.json"><code>computations/alpha-k-jones-markov-h4.witness.json</code></a> already carried these five
 weights as <strong>floats</strong> at the substrate anchor, from a different method (a
 numerical constraint system, <code>status: exploratory</code>). The closed forms reproduce
 all five to ≤ 2.1e-14 relative, and <code>Σ_λ w_λ d_λ = 1 = tr_M(1)</code> exactly.</p>
@@ -1804,9 +1804,9 @@ edge is a clean single-term product <code>σᵢ · b_inner = b_j</code>, no quad
 </code></pre>
 <hr>
 <h2>2026-08-10 — the two step-4 routes converge, and re-verification on a moved main</h2>
-<p>PR #4915 sat with <code>mergeable_state: dirty</code> against a <code>main</code> that had advanced
+<p><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> sat with <code>mergeable_state: dirty</code> against a <code>main</code> that had advanced
 <strong>346 commits</strong>. Rebased; the <em>only</em> conflict was this bean file, where two
-sections had been appended at the same place — #4911's weights section and this
+sections had been appended at the same place — <a href="https://github.com/litlfred/qou/issues/4911">#4911</a>'s weights section and this
 branch's claim. Both kept, in date order.</p>
 <h3>The routes did not collide, and both stand</h3>
 <p><a href="https://github.com/litlfred/qou/pull/4911">#4911</a> (merged) identified the five
@@ -1816,7 +1816,7 @@ target — <code>trM4_cyclic</code>, sorry-free, axiom-clean — by a different 
 needs <strong>none</strong> of it: the trace-central elements form a subalgebra, so cyclicity
 is a 72-fact check on generators. The overlap was productive rather than wasted:</p>
 <ul>
-<li>#4911 verified <strong>Gram symmetry on all 576 basis pairs</strong> symbolically with <code>h</code>
+<li><a href="https://github.com/litlfred/qou/issues/4911">#4911</a> verified <strong>Gram symmetry on all 576 basis pairs</strong> symbolically with <code>h</code>
 and <code>z</code> free — an independent confirmation that the theorem this branch proves
 in Lean is true, arrived at by an unrelated method.</li>
 <li>The weights remain the input to <code>gram_symm_of_rep_decomp</code>, which is still the
@@ -1837,7 +1837,7 @@ the skill's cache-gap note describes):</p>
 <tr>
 <th>module</th>
 <th>this session</th>
-<th>PR #4915 recorded</th>
+<th><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> recorded</th>
 </tr>
 </thead>
 <tbody>
@@ -1893,10 +1893,10 @@ these modules claim to be about. A sorry-free file enumerating the wrong 72
 facts is the only failure mode it closes.</p>
 <hr>
 <h2>2026-08-11 — the ASCII chain is deleted; the blocker was a direction, not a missing permutation</h2>
-<p>PR #4915 merged (<code>8e94953</code>), and this bean's remaining step is done in
+<p><a href="https://github.com/litlfred/qou/pull/4915">PR #4915</a> merged (<a href="https://github.com/litlfred/qou/commit/8e94953"><code>8e94953</code></a>), and this bean's remaining step is done in
 <a href="https://github.com/litlfred/qou/pull/4974">#4974</a>.</p>
 <h3>Correction: the permutation was never missing</h3>
-<p>Both this bean and #4915 recorded the remaining work as <em>"needs the ASCII↔subscript
+<p>Both this bean and <a href="https://github.com/litlfred/qou/issues/4915">#4915</a> recorded the remaining work as <em>"needs the ASCII↔subscript
 relabelling permutation to carry the consumers onto <code>trM4_cyclic</code>."</em> <strong>That
 permutation already existed</strong> — <code>H4BasisBridge</code> has carried <code>piIdx</code>, <code>invIdx</code>,
 <code>piEquiv</code>, <code>phi</code>/<code>psi</code>, the 24 <code>phi_word_*</code>, <code>phi_mulNF</code> and <code>trM4_phi</code>, all
@@ -1907,7 +1907,7 @@ have gone off to rebuild machinery that was sitting in the tree.</p>
 on <code>gram_symm</code>. So the bridge consumed the Gram chain rather than replacing it —
 which is exactly why the chain stayed load-bearing through every previous
 attempt to retire it.</p>
-<p>With <code>H4.trM4_cyclic</code> proved independently (#4915), the arrow reverses and the
+<p>With <code>H4.trM4_cyclic</code> proved independently (<a href="https://github.com/litlfred/qou/issues/4915">#4915</a>), the arrow reverses and the
 chain is dead weight:</p>
 <pre><code>before   gram_symm (576 entries) → H4.trM_cyclic → transport → trM4_cyclic
 after    3 generators + subalgebra → H4.trM4_cyclic → transport → H4.trM_cyclic
@@ -2021,7 +2021,7 @@ killed the first consumer verification silently: 0-byte log, no error, no OOM
 <tbody>
 <tr>
 <td><code>trM4_cyclic</code></td>
-<td>proved from the three generators, no Gram closure (#4915)</td>
+<td>proved from the three generators, no Gram closure (<a href="https://github.com/litlfred/qou/issues/4915">#4915</a>)</td>
 </tr>
 <tr>
 <td><code>trM_cyclic</code> (ASCII)</td>

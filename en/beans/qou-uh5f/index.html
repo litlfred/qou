@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-15T20:01:59Z">2026-09-15 20:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:13Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1274,11 +1274,11 @@ mathematics (AGENTS.md §13a). The scoping edit is a body-append, not a
 completion.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-pzsi</code> — the arc this came out of (no map from a braid word to a curve).</li>
-<li><code>qou-6xt9</code> — knot-energy literature ingest (O'Hara, FHW). Route 1 above needs
+<li><a href="../qou-pzsi/"><code>qou-pzsi</code></a> — the arc this came out of (no map from a braid word to a curve).</li>
+<li><a href="../qou-6xt9/"><code>qou-6xt9</code></a> — knot-energy literature ingest (O'Hara, FHW). Route 1 above needs
 <code>E(round circle) = 4</code> cited from held text, and FHW's Theorem B is already
 established as inapplicable to the scored elements (all 2-component links).</li>
-<li><code>qou-15oa</code> / <code>vta3</code> / <code>ne0m</code> — the Frobenius–Hopf kernel, which route 2 needs
+<li><a href="../qou-15oa/"><code>qou-15oa</code></a> / <a href="../vta3/"><code>vta3</code></a> / <a href="../ne0m/"><code>ne0m</code></a> — the Frobenius–Hopf kernel, which route 2 needs
 explicitly.</li>
 </ul>
 <h2>2026-10-10 — regulator universality proved (sorry-free); constant is a scheme datum</h2>
@@ -1288,7 +1288,7 @@ explicitly.</li>
 declarations: <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>.</p>
 <ul>
 <li><code>bfhw_regularization_integral</code>: <code>∫₀^l 2∫_ε^{l/2} v⁻² = 2l/ε − 4</code> (l, ε > 0).
-<strong>Sign checked against <code>library/arxiv-math-9301212v1</code> eqs. (1),(3):</strong> the
+<strong>Sign checked against <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-math-9301212v1"><code>library/arxiv-math-9301212v1</code></a> eqs. (1),(3):</strong> the
 integral as printed equals <code>2l/ε − 4</code>; BFHW's "<code>= 4 − 2l/ε</code>" is the signed
 contribution of the subtracted <code>−∬D⁻²</code> term (<code>bfhw_regularization_term</code>).</li>
 <li><code>regulator_difference</code> / <code>regEnergy_sub</code> / <code>regEnergy_sub_indep</code>: if
@@ -1307,10 +1307,10 @@ part and by nothing in the energy density — the classical-side counterpart of
 <code>CategoricalMobiusEnergy</code>: that still needs the categorical side to <em>supply</em> a
 regulator (route 2: is the antipode/diagonal subtraction exactly <code>R_BFHW</code>, or
 <code>R_BFHW</code> up to a constant?). Bean stays open.</p>
-<h2>Round 68 Formalization Progress (PR #8285)</h2>
+<h2>Round 68 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8285">PR #8285</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.MobiusRegulator.bfhwRegulator_sub_msRegulator_eq_neg_four</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code>, Commit 2 / Witness <code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, PR <code>litlfred/qou#8285</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/70bec575bb493c7f91cf1b39cb54e58ef8343777"><code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/250465c60a6cea44d9f569e88cc79ee2c8d8051b"><code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8285"><code>litlfred/qou#8285</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

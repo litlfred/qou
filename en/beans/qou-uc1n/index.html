@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T07:55:29Z">2026-08-29 07:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:07Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while migrating this file from convention C to convention D (owner directive 2026-08-29, PR #5972).</p>
+<p>Found while migrating this file from convention C to convention D (owner directive 2026-08-29, <a href="https://github.com/litlfred/qou/pull/5972">PR #5972</a>).</p>
 <p>The migration itself is done: <code>z</code> is now <code>q**3/(q**2+1)</code> and the emitted
 symbolic forms are rational (<code>f_nn = 1/(q**3+q)</code>), so the half-integer powers
 of q the file used to carry are gone with the square root rather than
@@ -1230,7 +1230,7 @@ changes no convention: the archimedean block (<code>main()</code>, roughly lines
 is float64 end to end. <code>q0 = float(Q0)</code>, <code>me = float(M_E_MEV)</code>, every
 <code>arch[...]</code> and <code>e_bond[...]</code> entry is <code>float(...)</code> of a sympy subs, and the
 witness carries 10 raw float64 fields. The file is already in
-<code>computations/raw-float64-baseline.json</code>, so this is recorded, not new.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>, so this is recorded, not new.</p>
 <p>Sharp edge for whoever drains it: a HALF migration is worse than none. The
 first attempt at the assertion comparand here wrote <code>mp.mpf(str(Q0))</code>, and
 <code>precision-gates.sh</code> failed it on two counts at once -- <code>q_parameter.Q</code> is
@@ -1242,16 +1242,16 @@ is at the IMPORT: read q0 as mpf (<code>q_at(dps)</code>), call <code>set_comput
 module scope, and carry mpf through the whole block and into <code>_precision.fmt</code>
 on serialization -- all of it or none of it. Expect the published per-bond
 energies to move in the last digits when it lands.</p>
-<h2>Progress Update (Round 50 — PR #8178)</h2>
+<h2>Progress Update (Round 50 — <a href="https://github.com/litlfred/qou/pull/8178">PR #8178</a>)</h2>
 <ul>
-<li>Lifted the archimedean evaluation block in <code>computations/prearchimedean_bond_factor.py</code> from <code>float64</code> to <code>mpmath.mpf</code> at <code>compute_dps=70</code> (<code>set_compute_dps()</code>, <code>Q_50_DIGIT_STR</code>), serialized via <code>_precision.fmt</code>, added <code>--self-test</code>, and regenerated <code>computations/prearchimedean-bond-factor.witness.json</code> (<code>10 -> 0</code> raw float64 fields).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code>)</li>
+<li>Lifted the archimedean evaluation block in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/prearchimedean_bond_factor.py"><code>computations/prearchimedean_bond_factor.py</code></a> from <code>float64</code> to <code>mpmath.mpf</code> at <code>compute_dps=70</code> (<code>set_compute_dps()</code>, <code>Q_50_DIGIT_STR</code>), serialized via <code>_precision.fmt</code>, added <code>--self-test</code>, and regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/prearchimedean-bond-factor.witness.json"><code>computations/prearchimedean-bond-factor.witness.json</code></a> (<code>10 -> 0</code> raw float64 fields).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<a href="https://github.com/litlfred/qou/commit/6465362ef2e7902778c4f8796f81286e3aeb81bc"><code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8178 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>2eb92b6a36</code> ("port #8178: ..."), which names this bean. Verified on main: <code>prearchimedean-bond-factor.witness.json</code> holds 0 JSON floats; the archimedean block runs in mpf.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8178">#8178</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/2eb92b6a36"><code>2eb92b6a36</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8178">#8178</a>: ..."), which names this bean. Verified on main: <code>prearchimedean-bond-factor.witness.json</code> holds 0 JSON floats; the archimedean block runs in mpf.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The precision fix stands. The bond factor this producer evaluates is on the single-crossing interface letters superseded 2026-11-15, so its outputs are records, not canonical numbers.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T18:13:09Z">2026-10-12 18:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:13Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Needed to instantiate the KZ Step 2 ribbon lemma at D_ℏ (θ = e^{iπℏC}). No Lean construction of D_ℏ as a MonoidalCategory with the KZ associator exists; pentagon/hexagon are matrix identities in QOU/KZ/KZPentagon, KZHexagon (#7706), not yet packaged as BraidedCategory with twist and duals. Do not close while open.</p>
-<h2>2026-10-12 — what instantiating the Step-2 ribbon lemma at D_ℏ still requires (from qou-xyxc)</h2>
+<p>Needed to instantiate the KZ Step 2 ribbon lemma at D_ℏ (θ = e^{iπℏC}). No Lean construction of D_ℏ as a MonoidalCategory with the KZ associator exists; pentagon/hexagon are matrix identities in QOU/KZ/KZPentagon, KZHexagon (<a href="https://github.com/litlfred/qou/issues/7706">#7706</a>), not yet packaged as BraidedCategory with twist and duals. Do not close while open.</p>
+<h2>2026-10-12 — what instantiating the Step-2 ribbon lemma at D_ℏ still requires (from <a href="../qou-xyxc/">qou-xyxc</a>)</h2>
 <p>The abstract lemma is proved: QOU.MathlibExt.ribbon_hecke_dimension / ribbon_hecke_qDim_eq_qint_two (QOU/MathlibExt/RibbonHeckeDimension.lean, sorry-free). Its hypotheses, which D_ℏ must supply:
 [Category C] [MonoidalCategory C] [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C] (QOU.MathlibExt.Ribbon: BalancedCategory twist + twist_dual), [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C], and for V = ℂ²: (i) β−β⁻¹ = (q−q⁻¹)•𝟙 on V⊗V, (ii) θ_V = q²•𝟙, (iii) qDimTwistedWith V Vᘁ is a scalar d•𝟙 (true if End(𝟙)=k), (iv) 𝟙_V ≠ 0, q²≠1.
 What exists: QOU/KZ/KZPentagon.pentagon and QOU/KZ/KZHexagon.hexagon are identities in a Banach algebra R for KZ associators Φ / phiKZ of residue data (t12, t23, …; A, B, C=−A−B), with eπ the half-monodromy; QOU.Mass.KohnoTwoPoint.exchange_eq_classical gives the two-strand Hecke eigenvalues for the KZ transport. None of these is stated as a MonoidalCategory.
 Missing, in order: (1) the category D_ℏ itself: objects = fin-dim gl2-reps (or a skeletal model V^{⊗n}), hom = gl2-equivariant maps, ⊗ = vector tensor, associator α_{X,Y,Z} = Φ_KZ(ℏ t_{XY}, ℏ t_{YZ}) acting on X⊗Y⊗Z — requires Φ as a natural iso for ARBITRARY objects (current Φ is for fixed residue matrices), naturality in X,Y,Z, and the Mathlib pentagon in the form (α ▷ W) ≫ α ≫ (X ◁ α) = α ≫ α, translated from the matrix pentagon (needs: Φ functorial under equivariant maps; coproduct identities Φ(t12+t13, t23) etc. — the 'Res.Rel' data must be instantiated from actual Casimir tensors and the infinitesimal braid relations proved for them); unitors trivial (Φ(0,·) = 1). (2) Braiding β_{X,Y} = flip ∘ e^{iπℏ t_{XY}} and Mathlib's two hexagons from KZHexagon.hexagon (with the sign/convention matching Mathlib's braiding_tensor_right/left). (3) Duals: RightRigidCategory needs ExactPairing (η, ε) for each X with zigzags <em>with respect to the KZ associator</em> — the classical ev/coev do not satisfy the zigzag in D_ℏ; they must be corrected by a scalar/element built from Φ (Drinfeld's ν = Φ-contraction), and that ν must be shown invertible. (4) Twist θ_X = e^{iπℏ C_X} (C = Casimir), with BalancedCategory.twist_tensor (θ_{X⊗Y} = β β (θ⊗θ): Casimir identity C_{X⊗Y} = C_X + C_Y + 2 t_{XY} plus the monodromy β_{Y,X}β_{X,Y} = e^{2πiℏ t} conjugated by associators) and twist_dual (C_{Xᘁ} = C_X, plus compatibility with the corrected ε). (5) Linear structure over ℂ and End(𝟙) = ℂ. Steps (3)–(4) are the substantive missing mathematics; (1)–(2) are packaging of existing matrix identities but still need the infinitesimal braid relations for actual gl2 Casimir tensors stated as Res.Rel. Still open; do not close.</p>
-<h2>2026-10-12 — progress, PR #7743 (branch claude/drinfeld-category-dhbar-2026-10-12). Everything below is sorry-free, compiled lean-direct, and #print axioms gives [propext, Classical.choice, Quot.sound].</h2>
+<h2>2026-10-12 — progress, <a href="https://github.com/litlfred/qou/pull/7743">PR #7743</a> (branch claude/drinfeld-category-dhbar-2026-10-12). Everything below is sorry-free, compiled lean-direct, and #print axioms gives [propext, Classical.choice, Quot.sound].</h2>
 <p><strong>S1 — done.</strong></p>
 <ul>
 <li>GLnResidues.casimirLeg_eq_flipP: the split gl_n Casimir on legs i≠j is P_ij.</li>
@@ -1269,7 +1269,7 @@ Missing, in order: (1) the category D_ℏ itself: objects = fin-dim gl2-reps (or
 <p>(S5) Twist e^{iπℏC}, twist_tensor and twist_dual depend on S4.</p>
 <p>(S6) Blocked on S4.</p>
 <p>Do not close.</p>
-<h2>2026-10-12 (later) — S4 done on |ℏ| ≤ 1/12 by the small-ℏ route (PR #7743, commit 2a5bb23674). Sorry-free; #print axioms gives [propext, Classical.choice, Quot.sound].</h2>
+<h2>2026-10-12 (later) — S4 done on |ℏ| ≤ 1/12 by the small-ℏ route (<a href="https://github.com/litlfred/qou/pull/7743">PR #7743</a>, commit 2a5bb23674). Sorry-free; #print axioms gives [propext, Classical.choice, Quot.sound].</h2>
 <p><strong>SmallHbar.lean — explicit bound on ‖Φ − 1‖.</strong></p>
 <ul>
 <li>The bound: ‖Φ_KZ(A,B) − 1‖ ≤ (1+δₑ)²(1 + a/(1−3a))(1 + a/(1−4a)) − 1, where ‖A‖, ‖B‖ ≤ a and δₑ = e^{a·log 2} − 1.</li>
@@ -1297,7 +1297,7 @@ Missing, in order: (1) the category D_ℏ itself: objects = fin-dim gl2-reps (or
 <li>S6: the ribbon_hecke application.</li>
 </ul>
 <p>Do not close.</p>
-<h2>2026-10-12 (later) — S2 DONE (PR #7743, head 84dca08885). D_ℏ is a Mathlib MonoidalCategory.</h2>
+<h2>2026-10-12 (later) — S2 DONE (<a href="https://github.com/litlfred/qou/pull/7743">PR #7743</a>, head 84dca08885). D_ℏ is a Mathlib MonoidalCategory.</h2>
 <p><strong>Hypothesis.</strong> instance MonoidalCategory (QOU.KZ.Drinfeld.DH c) for [Fact (Transcendental ℚ c)]. Sorry-free; #print axioms gives [propext, Classical.choice, Quot.sound].</p>
 <p><strong>Construction.</strong></p>
 <ul>
@@ -1326,7 +1326,7 @@ Missing, in order: (1) the category D_ℏ itself: objects = fin-dim gl2-reps (or
 <li>Braiding β_{X,Y} = reidx(swap)·exp(iπℏ t^{sl}_{X,Y}) (Drinfeld/Braiding.lean): equivariant, invertible, natural. sl₂ residue required (gl₂ scalar ½|X||Y| breaks naturality across word lengths).</li>
 <li>Block hexagon hexagon_sl (Drinfeld/Hexagon.lean) from BlockResidues.hexagon_blocks via KZHexagonCentral.hexagon_rearranged; gl₂/sl₂ scalars central and cancel.</li>
 <li>Matrix hexagons hexagon_fwd_mat / hexagon_rev_mat (reverse = forward block identity with blocks reversed); instance in Drinfeld/Braided.lean.</li>
-<li>#print axioms instBraidedCategoryDH = [propext, Classical.choice, Quot.sound]. Commits 0fa2667266, 3f4d77881f (PR #7743).</li>
+<li>#print axioms instBraidedCategoryDH = [propext, Classical.choice, Quot.sound]. Commits 0fa2667266, 3f4d77881f (<a href="https://github.com/litlfred/qou/pull/7743">PR #7743</a>).</li>
 <li>OPEN: S4 rigidity for all objects (ν ≠ 0 currently only for ‖ℏ‖ ≤ 1/12, ZigZag.lean; transcendental ∧ small needed jointly); S5 twist/ribbon; S6.</li>
 </ul>
 <h3>2026-10-13 — S5 + S6 DONE (sorry-free), RibbonDH.lean</h3>
@@ -1337,12 +1337,12 @@ Missing, in order: (1) the category D_ℏ itself: objects = fin-dim gl2-reps (or
 <li>Still open (stream goal): identification of the KZ braid rep with Jimbo's (β on V^{⊗n} vs Jimbo R-matrix) — this bean's dimension result is one input.</li>
 </ul>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>qou-xhci</code> → <code>qou-59vq</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>qou-xhci</code> → <a href="../qou-59vq/"><code>qou-59vq</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <ul>
-<li>Round 72 (<code>lane-e667</code>): Formalized <code>qou-sx5r</code>, <code>qou-slck</code>, <code>qou-dgsw</code>, <code>qou-jfr8</code>, <code>qou-zoyv</code> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code> -> <code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <code>litlfred/qou#8390</code> (<code>status: in-progress</code>).</li>
+<li>Round 72 (<code>lane-e667</code>): Formalized <a href="../qou-sx5r/"><code>qou-sx5r</code></a>, <a href="../qou-slck/"><code>qou-slck</code></a>, <a href="../qou-dgsw/"><code>qou-dgsw</code></a>, <a href="../qou-jfr8/"><code>qou-jfr8</code></a>, <a href="./"><code>qou-zoyv</code></a> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c95261a9c444144dd0cc07d50ddaabb0b496a13f"><code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code></a> -> <a href="https://github.com/litlfred/qou/commit/c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10"><code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code></a>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8390"><code>litlfred/qou#8390</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-22 — close candidate (wave-2 drain), left open for the owner</h2>
-<p>The title is delivered on main: <code>QOU.KZ.Drinfeld.ribbon</code> (a RibbonCategory instance on DH) and <code>qDim_V_eq_qint_two</code>, verified this session with lean-direct, axioms [propext, Classical.choice, Quot.sound]. Not closed only because the last section names a 'stream goal' (KZ braid rep vs Jimbo R-matrix) as still open; that goal is tracked by <code>qou-gzsp</code> and <code>qou-dgsw</code>. If the owner reads the stream goal as outside this bean, it can be completed.</p>
+<p>The title is delivered on main: <code>QOU.KZ.Drinfeld.ribbon</code> (a RibbonCategory instance on DH) and <code>qDim_V_eq_qint_two</code>, verified this session with lean-direct, axioms [propext, Classical.choice, Quot.sound]. Not closed only because the last section names a 'stream goal' (KZ braid rep vs Jimbo R-matrix) as still open; that goal is tracked by <a href="../qou-gzsp/"><code>qou-gzsp</code></a> and <a href="../qou-dgsw/"><code>qou-dgsw</code></a>. If the owner reads the stream goal as outside this bean, it can be completed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

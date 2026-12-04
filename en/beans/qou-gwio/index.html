@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T01:00:00Z">2026-08-07 01:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:42Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What changed (PR #4647)</h2>
+<h2>What changed (<a href="https://github.com/litlfred/qou/pull/4647">PR #4647</a>)</h2>
 <p>The Chern–Simons correction tower for <code>α_em</code> was shipped as an order-2
 truncation <code>1 + c₁ + c₁²κ</code>. It is geometric with ratio <code>c₁κ</code>, so it sums
 exactly:</p>
@@ -1297,7 +1297,7 @@ reported, not discarded.</p>
 <p>Note the residual is ~468 ppb while the L2 target for a 100× pass on a
 CODATA-precision observable is far tighter — so this is not a near-miss to
 be polished, it is a real structural gap.</p>
-<h2>Round 50 Formalization &#x26; 50-dps Witness (PR #8177)</h2>
+<h2>Round 50 Formalization &#x26; 50-dps Witness (<a href="https://github.com/litlfred/qou/pull/8177">PR #8177</a>)</h2>
 <ul>
 <li><strong>Lean 4 Module (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>):</strong> <code>folio/quantum-observable-universe/lean/QOU/AlphaEM/ChernSimonsTowerAndT35Linchpin.lean</code>
 <ul>
@@ -1306,22 +1306,22 @@ be polished, it is a real structural gap.</p>
 </ul>
 </li>
 <li><strong>50-dps Witness:</strong> <code>computations/probes/round50-zeta4-bridge-and-alpha-em-cs-tower.witness.json</code> (<code>scriptHash: e7bf4a93b887</code>, <code>scriptCommitSha: cf283b8e199f4643fb9e0259ec0a2702096bdd9b</code>).</li>
-<li><strong>PR:</strong> <code>litlfred/qou#8177</code> (<code>https://github.com/litlfred/qou/pull/8177</code>, head SHA <code>3fdbeeb87a6b1821ff8d57a95f95d4d20cf72628</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8177"><code>litlfred/qou#8177</code></a> (<code>https://github.com/litlfred/qou/pull/8177</code>, head SHA <a href="https://github.com/litlfred/qou/commit/3fdbeeb87a6b1821ff8d57a95f95d4d20cf72628"><code>3fdbeeb87a6b1821ff8d57a95f95d4d20cf72628</code></a>).</li>
 <li><strong>Status:</strong> Kept at <code>status: in-progress</code> per reviewer-separated closure discipline.</li>
 </ul>
-<h2>2026-11-20 (PR #8562, bean qou-q0pl)</h2>
+<h2>2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8562">PR #8562</a>, bean <a href="../qou-q0pl/">qou-q0pl</a>)</h2>
 <p>Four alpha functionals measured side by side at the one-term proton / two-term
-(#8554) / muon pins (docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md):
+(<a href="https://github.com/litlfred/qou/issues/8554">#8554</a>) / muon pins (docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md):
 form B -0.365/+75.970/+78.998 ppb; form A +0.994/+77.329/+80.357; CS tower
 -467.636/-390.982/-387.942; ruled-out 45[3]_q +2.588/+5.885/+6.016. Form B and
 the CS tower are different functions of q (additive term 8/(12 pi) constant vs
 pi^2(98/45)[2]_q/2 hbar_q^2), coincident only at q0 — not truncations of one
 another. The gram_kappa_numerical_value sorry was a false statement and is
 replaced by a sorry-free refutation; kappa = 1.7216 is det G_cl/det G_q and
-never used gramKappa (bean qou-wkgp). Status unchanged: the CS-tower conjecture
+never used gramKappa (bean <a href="../qou-wkgp/">qou-wkgp</a>). Status unchanged: the CS-tower conjecture
 class still has no instance.</p>
-<h2>2026-11-27 — Seifert κ at the convention-D Alexander variable (PR #9626)</h2>
-<p>Not previously recorded here: the 16-reading [m]<em>q family all miss (alpha_em_kappa_qdeformation_family_probe.py) and the 8×8 Seifert pairing κ(u) = 1/(u⁸Δ₂₉(u)Δ₃₅(u)) at u = q⁻¹ gives −24.53 ppb proton / +55.16 muon (alpha_em_seifert_kappa_pairing_probe.py, 2026-11-24). Convention D fixes the Burau variable at t = q^{∓2} (eigenvalue ratio −q⁻², same variable as AlphaEmT35Linchpin.lean Δ</em>{T(3,5)}(q²)). Pre-registered u = q⁻²: closed form κ_D = q¹⁶[2][9][3][5]/([18][15]) (exact sympy); result +1726.8 ppb proton / +1806.5 muon. Scope-limited negative (a). The −24.5 ppb figure is one of four members u ∈ {q^{±1}, q^{±2}} and uses a variable convention D does not supply: selection until t = q is derived. Pin floor: every member moves ≈80 ppb between pins, so sub-80-ppb closure waits on qou-2002. Audit docs/audits/2026-11-27-alpha-em-kappa-alexander-variable.md. Status unchanged.</p>
+<h2>2026-11-27 — Seifert κ at the convention-D Alexander variable (<a href="https://github.com/litlfred/qou/pull/9626">PR #9626</a>)</h2>
+<p>Not previously recorded here: the 16-reading [m]<em>q family all miss (alpha_em_kappa_qdeformation_family_probe.py) and the 8×8 Seifert pairing κ(u) = 1/(u⁸Δ₂₉(u)Δ₃₅(u)) at u = q⁻¹ gives −24.53 ppb proton / +55.16 muon (alpha_em_seifert_kappa_pairing_probe.py, 2026-11-24). Convention D fixes the Burau variable at t = q^{∓2} (eigenvalue ratio −q⁻², same variable as AlphaEmT35Linchpin.lean Δ</em>{T(3,5)}(q²)). Pre-registered u = q⁻²: closed form κ_D = q¹⁶[2][9][3][5]/([18][15]) (exact sympy); result +1726.8 ppb proton / +1806.5 muon. Scope-limited negative (a). The −24.5 ppb figure is one of four members u ∈ {q^{±1}, q^{±2}} and uses a variable convention D does not supply: selection until t = q is derived. Pin floor: every member moves ≈80 ppb between pins, so sub-80-ppb closure waits on <a href="../qou-2002/">qou-2002</a>. Audit docs/audits/2026-11-27-alpha-em-kappa-alexander-variable.md. Status unchanged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

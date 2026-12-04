@@ -1253,7 +1253,7 @@ directly against the renderer, not inferred:</p>
 </tr>
 </tbody>
 </table>
-<p>This is exactly what <code>AGENTS.md</code> §"TeX authoring patterns for agents" rule 3
+<p>This is exactly what <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §"TeX authoring patterns for agents" rule 3
 already says ("Never use raw TeX commands in prose outside <code>$...$</code>"), so the
 renderer is behaving as documented. The defect is that ~64 files do not follow
 it and nothing catches them.</p>
@@ -1302,14 +1302,14 @@ targets must be checked to resolve (<code>run-validate</code> does <strong>not</
 <code>](#anchor)</code> targets; verify against the corpus label set separately).
 Do the eightfold-way chapter first: it is the epicentre, and it is the
 chapter where a reader now sees a clean block (<code>prop:baryon-octet-decomposition</code>,
-PR #5075) sitting next to broken siblings.</p>
+<a href="https://github.com/litlfred/qou/pull/5075">PR #5075</a>) sitting next to broken siblings.</p>
 <p>Worth adding alongside the fix: a render-QA criterion that fails on
 <code>textbackslash</code>/<code>textasciitilde</code> in rendered output, so this cannot recur.</p>
-<p>Found 2026-08-15 while authoring the baryon-octet block (bean qou-wd07,
-PR #5075). Deliberately NOT fixed in that PR — the new block is clean, the
+<p>Found 2026-08-15 while authoring the baryon-octet block (bean <a href="../qou-wd07/">qou-wd07</a>,
+<a href="https://github.com/litlfred/qou/pull/5075">PR #5075</a>). Deliberately NOT fixed in that PR — the new block is clean, the
 sweep is separate work.</p>
 <hr>
-<h2>Progress (PR #5075)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/5075">PR #5075</a>)</h2>
 <p>The <strong>eightfold-way chapter is done</strong> — 15/15 blocks clean, 0 escaping
 defects, 0 dead anchors. Corpus <strong>575 -> 204</strong> (53 files remain).</p>
 <p>Per-file, all markup-only:</p>
@@ -1388,7 +1388,7 @@ redundant edges each.</li>
 <h2>CORRECTION (2026-08-15): most of the remainder is BROKEN MATH, not raw LaTeX</h2>
 <p>This bean was opened describing the defect as <em>"raw LaTeX in <code>.md</code> prose is
 escaped, not passed through"</em> — an authoring error against AGENTS.md rule 3.
-That is accurate for the eightfold-way chapter (fixed, PR #5075). It is
+That is accurate for the eightfold-way chapter (fixed, <a href="https://github.com/litlfred/qou/pull/5075">PR #5075</a>). It is
 <strong>not</strong> accurate for the rest, and the rest is worse.</p>
 <p><strong>The dominant remaining class is a markdown LIST-PARSER HIJACK of valid
 math.</strong> A multi-line inline <code>$...$</code> span whose continuation line begins with
@@ -1426,7 +1426,7 @@ OUTPUT lines, and read back to the source. <code>where.ts</code> in the session
 scratchpad does exactly this and is worth re-creating: it prints each
 escaped output line, which makes the cause obvious in one look.</p>
 <h3>One file needs a different repair</h3>
-<p><code>mass-theory/phi-q-tower-algebraic-stratification-proof.md</code> (17) is <strong>not</strong> a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/phi-q-tower-algebraic-stratification-proof.md"><code>mass-theory/phi-q-tower-algebraic-stratification-proof.md</code></a> (17) is <strong>not</strong> a
 line-wrap case. Its <strong>source</strong> is already corrupted, carrying escaped <code>\$</code> and
 <code>\_</code> from some earlier bad pass:</p>
 <pre><code>   \$\bigl\lvert\prod\_i \hat V\_i\bigr\rvert + \sum\_{i} \Phi\_q(|\hat V\_i|)
@@ -1446,7 +1446,7 @@ signature — it implies a bad escaping pass ran over the corpus at some point.<
 <p>Note also: <code>lean/.lake/...</code> appears in the raw scan and is a <strong>build
 artifact</strong>, not corpus content — exclude <code>-not -path '*/.lake/*'</code> so it is
 not in the denominator.</p>
-<h2>Closed 2026-08-15 — drained to zero (PR #5138)</h2>
+<h2>Closed 2026-08-15 — drained to zero (<a href="https://github.com/litlfred/qou/pull/5138">PR #5138</a>)</h2>
 <p>Re-measured against the renderer over the whole corpus rather than by
 regex. Every <code>.md</code> with a <code>.ts</code> sibling was rendered through
 <code>renderBlock</code> and the output searched for <code>\textbackslash{}</code>:</p>
@@ -1465,7 +1465,7 @@ the largest (17 in <code>recursive-atom-knot-atlas-registry</code>) are footnote
 markers like <code>Helium$^{\diamond\star}$</code>, which render as
 <code>Potassium\allowbreak{}$^{\star}$</code>. That is the pipeline's ordinary
 math/text seam handling working, not a backlog.</p>
-<p>Last repairs, all on PR #5138:</p>
+<p>Last repairs, all on <a href="https://github.com/litlfred/qou/pull/5138">PR #5138</a>:</p>
 <ul>
 <li><code>phi-q-tower-algebraic-stratification-proof</code> — the corrupted mass
 formula, reconstructed from the parent proposition (a list parser had
@@ -1474,7 +1474,7 @@ turned the middle <code>+</code> into a <code>*</code>, making it read as a prod
 <li><code>mass-tower-syt-cells</code> — a bare <code>Φ\_q</code></li>
 </ul>
 <p>Spun out of the same corpus render: five blocks whose manifest the
-pipeline cannot load at all (bean <code>qou-6y28</code>), and
+pipeline cannot load at all (bean <a href="../qou-6y28/"><code>qou-6y28</code></a>), and
 <code>content/pipeline/block-manifest-audit.ts</code> to keep that class closed.</p>
 
 

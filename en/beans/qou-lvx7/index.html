@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T08:08:02Z">2026-08-30 08:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:37Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the qou-zzwm survey (owner question: "investigate 2.4 accuracy
+<p>Surfaced by the <a href="../qou-zzwm/">qou-zzwm</a> survey (owner question: "investigate 2.4 accuracy
 loss -- some other related issues?"). Filed separately because it is a
 MISSING-PRODUCER defect, not a convention one.</p>
 <p>THE CLAIM: folio/quantum-observable-universe/observations/mass-formula-validation.md:41
@@ -1233,7 +1233,7 @@ That script solves for q0 to 50 digits. It cannot produce a mass table, and no
 other producer for this block resolves.</p>
 <p>WHY IT MATTERS BEYOND BOOKKEEPING: 0.04 % is roughly 5x TIGHTER than the table
 this repo just adopted (convention D, mean 0.1827 %, max 0.3214 % over Z=1..20,
-PR #6043). Two published accuracy claims about overlapping nuclei differ by 5x
+<a href="https://github.com/litlfred/qou/pull/6043">PR #6043</a>). Two published accuracy claims about overlapping nuclei differ by 5x
 and only one of them has a producer. A reader comparing them has no way to tell
 which is current.</p>
 <p>NOT ESTABLISHED, do not write it down as if it were: whether the 0.04 % figure
@@ -1245,7 +1245,7 @@ the status is earned), or downgrade the status and mark the figure as carried
 from an unrecoverable prior computation. Do NOT fit a producer to reproduce
 0.04 % -- that would be manufacturing provenance for a number whose origin is
 unknown, which is worse than the missing producer.</p>
-<h2>Addressed in PR #6532 (branch claude/mass-formula-validation-scope-2026-09-03)</h2>
+<h2>Addressed in <a href="https://github.com/litlfred/qou/pull/6532">PR #6532</a> (branch claude/mass-formula-validation-scope-2026-09-03)</h2>
 <p>Both halves done as the bean specified, and the one thing it forbade was
 not done.</p>
 <p><strong>1. False producer attribution removed.</strong> <code>computation</code> is OPTIONAL on
@@ -1257,7 +1257,7 @@ it is convention-C, and where it came from are all open, and absence of a
 producer is not evidence about a convention. The figure is LEFT STANDING.</p>
 <p><strong>No producer written</strong>, per the bean's explicit prohibition.</p>
 <p><strong>2. A second defect, not in the original bean.</strong> <code>Delta/M</code> in Table 5
-divides by the ATOMIC MASS, which the 2026-08-11 owner ruling (<code>qou-exam</code>)
+divides by the ATOMIC MASS, which the 2026-08-11 owner ruling (<a href="../qou-exam/"><code>qou-exam</code></a>)
 excised as a prediction target — absolute mass is <code>m_e</code> x ratio and <code>m_e</code>
 fixes the MeV scale by fiat. So the table divides a binding-scale residual
 by a nucleon-scale mass and the percentage is small for that reason.</p>
@@ -1283,9 +1283,9 @@ absent, 2 authorNotes); <code>check-sidecars.sh</code> clean.
 pre-existing qou/platform version skew, not this change. Reported as
 un-run rather than as green.</p>
 <hr>
-<h2>Earlier record of the same finding (from PR #6388, 2026-08-31)</h2>
+<h2>Earlier record of the same finding (from <a href="https://github.com/litlfred/qou/pull/6388">PR #6388</a>, 2026-08-31)</h2>
 <p>Kept alongside the section above rather than replaced: that one records
-the finding as ADDRESSED (#6532, merged); this one records it as FOUND,
+the finding as ADDRESSED (<a href="https://github.com/litlfred/qou/issues/6532">#6532</a>, merged); this one records it as FOUND,
 three days earlier. The two overlap substantially by construction.</p>
 <h2>2026-08-31 — the "5x tighter" is BACKWARDS, and the missing producer is the least of it</h2>
 <p>Measured with the repo's own AME2020 accessor (<code>ame_2020_binding_energies._binding_mev_exact</code>,
@@ -1316,7 +1316,7 @@ question "which of these two is current?" was malformed — they measure
 different things.</p>
 <h3>(b) It publishes ABSOLUTE MASSES IN MeV as predictions</h3>
 <p>Table 5 is an <code>M_QOU</code> column with error bars for 1H through 238U. The owner
-ruling of 2026-08-11 (bean <code>qou-exam</code>, AGENTS.md) excised exactly this: the
+ruling of 2026-08-11 (bean <a href="../qou-exam/"><code>qou-exam</code></a>, AGENTS.md) excised exactly this: the
 framework no longer claims, targets or scores absolute nucleon/atomic mass in
 MeV as a prediction, because m_e (CAL-1) fixes the MeV scale by fiat and the
 number double-counts the calibration. This is a standing-ruling conflict, and
@@ -1341,14 +1341,14 @@ ruling. The binding content is already carried, correctly, by the D table.</li>
 <li>Mark the 1H row as an anchor round-trip, not a prediction.</li>
 </ol>
 <p>Then the producer question dissolves: what is left to produce is a binding
-table, and #6043 already produces one.</p>
+table, and <a href="https://github.com/litlfred/qou/issues/6043">#6043</a> already produces one.</p>
 <p><strong>NOT DONE HERE.</strong> No content edited; this entry is the measurement and the
 recommendation only. Awaiting the owner's word, since (b) touches published
 claims across a whole block.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8378">#8378</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-11T06:45:00Z">2026-10-11 06:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:04Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor of <code>qou-opjb</code> (closed 2026-10-11 on owner pick 1: its two defects, the
+<p>Successor of <a href="../qou-opjb/"><code>qou-opjb</code></a> (closed 2026-10-11 on owner pick 1: its two defects, the
 p*(A) / n_pred(p) display and the SEMF-fitted c = 0.01497, are fixed). What
 remains is the derivation of the two coefficients that now fix
 c = lambda_C / (2 a_asym) ~= 0.0145158337 in <code>prop:neutron-prediction-comparison</code>
@@ -1228,14 +1228,14 @@ and <code>prop:beta-stability</code>.</p>
 <p>The assignments are stated in <code>conj:q-integer-mass-formula</code> (Ch 11 §8) and in
 <code>mass-formula-regime-switching-table1-data</code>; the Lean (<code>QOU/Interactions/QIntegerMassFormula.lean</code>)
 only defines them (<code>def lambda_C</code>, <code>def a_asym</code>) and proves <code>a_asym = (3/2) lambda_V</code>
-by <code>ring</code>. <code>qou-orjl</code> (completed) showed neither is a q-hook product.</p>
+by <code>ring</code>. <a href="../qou-orjl/"><code>qou-orjl</code></a> (completed) showed neither is a q-hook product.</p>
 <h2>Corpus search, 2026-10-11 (what exists)</h2>
 <ol>
-<li><code>computations/DERIVATION-STATUS.md</code> rows 3-4 label Coulomb <code>[2,1] pp excess</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/DERIVATION-STATUS.md"><code>computations/DERIVATION-STATUS.md</code></a> rows 3-4 label Coulomb <code>[2,1] pp excess</code>
 and Asymmetry <code>[2,1] h^1 Casimir</code> as <strong>DERIVED</strong>. No artifact in docs/, folio/,
 computations/ or beans/ carries a derivation under either label: the string
 "h¹ Casimir" occurs only in that table row. The label disagrees with the block
-(which calls the assignments stated) and with <code>qou-orjl</code>.</li>
+(which calls the assignments stated) and with <a href="../qou-orjl/"><code>qou-orjl</code></a>.</li>
 <li><code>prop:eigenvalue-product-expansion</code> (Lean <code>QOU.BraidKnot.eigenvalue_product_expansion</code>, no <code>sorry</code> in the file) gives the
 only derived isospin-quadratic term in the corpus:
 ln|Lambda_sym| = l2 A^2/4 + l T A - l T - l2 T^2, with l = ln q, l2 = ln([2]_q/2),
@@ -1292,7 +1292,7 @@ excluded.</strong> Recorded as a scope-(a) negative for this construction alone.
 <li><strong>The corpus's step-7 functional is not ln|Lambda_sym|.</strong> The map
 trace -> MeV is <code>S = -alpha * sum_{bonds} log mu_e</code>, summed over the
 chain's <code>A-1</code> interfaces (<code>binding_functional_extensivity_prune_probe.py</code>,
-bean <code>qou-y0mc</code>). <code>Lambda_sym</code> is a product over <strong>all</strong> pairs:
+bean <a href="../qou-y0mc/"><code>qou-y0mc</code></a>). <code>Lambda_sym</code> is a product over <strong>all</strong> pairs:
 <code>ln|Lambda| = l(n_pp - n_nn) + l2*n_pn</code> with <code>n_pn = ZN</code>, which is
 complete-graph coordination.</li>
 <li><strong>Taken unnormalised it is the excluded complete-graph law.</strong>
@@ -1303,7 +1303,7 @@ rescaling (pair strength ~ 1/A). The corpus already labels the
 <code>(N-Z)^2/A</code> power as needing "a well-mixed assignment, which is a
 mean-field model and is labelled as one", with the canonical segregated
 layout giving no symmetry term at all
-(<code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code> section 6a).</li>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-binding-law-arc-synthesis.md"><code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code></a> section 6a).</li>
 <li><strong>Even granting /A, the ratio is fixed by counting and matches neither
 formula.</strong> <code>ln|Lambda|/A = (l2/4)[A - (N-Z)^2/A] + l*T(A-1)/A</code>, so
 volume : asymmetry = 1 : 1 per <code>(N-Z)^2/A</code>, for every q. The corpus
@@ -1313,7 +1313,7 @@ coefficients give 3/2 (beta-stability normalisation, <code>(N-Z)^2/A</code>) and
 settle the normalisation conflict.</li>
 <li><strong>The one derived 1/A route in the corpus is the Wigner term</strong>,
 <code>-Delta_W T(T+1)/A</code> from the (2,2) self-conjugate shadow price
-(<code>unified-iterative-correction-proof.md</code>); <code>qou-a5jk</code>/<code>qou-w06d</code> cap it
+(<code>unified-iterative-correction-proof.md</code>); <a href="../qou-a5jk/"><code>qou-a5jk</code></a>/<a href="../qou-w06d/"><code>qou-w06d</code></a> cap it
 at k = 4 and leave open whether (2,2) alone reproduces it. Note
 <code>T(T+1)/A ~ (N-Z)^2/(4A)</code> is the seven-term normalisation's shape. Not
 assessed further here.</li>
@@ -1336,14 +1336,14 @@ seven-term asymmetry shape plus a linear cusp. But the seven-term formula keeps
 asymmetry (term 4) and Wigner (term 9) as separate terms, so identifying them
 would double-count. The lead does not settle the normalisation conflict.</p>
 <p>Side finding, not acted on: the <code>[5]_q!</code> block puts the Wigner scale at level
-k = 5, where (qou-a5jk / qou-w06d, sorry-free) no self-conjugate shape has
+k = 5, where (<a href="../qou-a5jk/">qou-a5jk</a> / <a href="../qou-w06d/">qou-w06d</a>, sorry-free) no self-conjugate shape has
 l &#x3C;= 2, so under convention D a level-5 self-conjugate shadow price is zero.
 Its proof asserts the k = 5 scale and cites agreement with a fitted 68.9 MeV.</p>
-<h2>Progress Update (Round 55 — PR #8185)</h2>
+<h2>Progress Update (Round 55 — <a href="https://github.com/litlfred/qou/pull/8185">PR #8185</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized non-vacuous Lean 4 theorems (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 6 static audits) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean</code> and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py</code> and 2-commit stamped witness <code>computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json</code> (<code>scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd</code>, <code>HEAD: ea791bb906663eb37105b3486abd6e07818699ed</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Opened <code>litlfred/qou#8185</code> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened <a href="https://github.com/litlfred/qou/issues/8185"><code>litlfred/qou#8185</code></a> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

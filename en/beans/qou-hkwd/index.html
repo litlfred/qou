@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T12:25:33Z">2026-09-06 12:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:13Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner instruction 2026-09-06: "do a separate rename tranche. coordinate with all
 open PRS relevant."</p>
-<p>ROOT (issue #6941 §10). atom_braid_word_3A returns (c, d, gen_idx) and d takes
+<p>ROOT (<a href="https://github.com/litlfred/qou/issues/6941">issue #6941</a> §10). atom_braid_word_3A returns (c, d, gen_idx) and d takes
 FOUR values at the proton q0:
 d = 0                     -> sigma       positive crossing        BRAID
 d = -h  = -0.2090602988   -> sigma_inv   negative crossing        BRAID
@@ -1244,25 +1244,25 @@ mass-theory/conj-atom-braid-exterior-algebra.md:2  "T_w(Z,N) in B_{3A}"
 mass-theory/sigma-shell-from-beta-chain-derivation.md:1
 mass-endomorphism/conj-rho-k-pair-gen-canonical-form.md:2
 1 SIBLING-OWNED, not touched
-mass-endomorphism/atomic-mass-gb-nf.md:3  -> PR #6821
+mass-endomorphism/atomic-mass-gb-nf.md:3  -> <a href="https://github.com/litlfred/qou/pull/6821">PR #6821</a>
 24 lines / 7 files VERIFIED CORRECT and left alone</p>
 <p>DETECTOR BLIND SPOT, found and fixed before shipping: v1 keyed on the word
 "atom" and missed graded-hecke-energy-truncation-bound, which says
 "the closure of $\mathcal{B}_K \in B_n$" and never says "atom". The symbol IS
 the subject. 4 -> 5 defects after the fix.</p>
-<p>COORDINATION: #6821 owns the strand-count question on the same object and has a
+<p>COORDINATION: <a href="https://github.com/litlfred/qou/issues/6821">#6821</a> owns the strand-count question on the same object and has a
 three-way decision with the owner. Braid-vs-Hecke is PRIOR to it: whichever
 count wins, "in B_n" is wrong on the GROUP.</p>
 <h2>2026-09-06 SELF-CORRECTION — this is a DRAIN, not a discovery</h2>
 <p>The producer's own docstring has carried the correction since 2026-08-25
-(PR #5765), verbatim:</p>
+(<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>), verbatim:</p>
 <pre><code>NAME IS A MISNOMER - this does NOT return a braid word (2026-08-25, PR #5765).
 A rename was considered and rejected: 685 call sites across 382 files.
 </code></pre>
 <p>So: the corpus already knew; the rename was already weighed at 685/382 -- close
-to my independent 672 -- and already REJECTED; and PR #6359 already acted on it,
+to my independent 672 -- and already REJECTED; and <a href="https://github.com/litlfred/qou/pull/6359">PR #6359</a> already acted on it,
 correcting "the closure" out of its body, its probe and a Lean docstring.</p>
-<p>I framed this as a root-level discovery in #6941 §10 and did not run corpus-grep
+<p>I framed this as a root-level discovery in <a href="https://github.com/litlfred/qou/issues/6941">#6941</a> §10 and did not run corpus-grep
 path 3 on the producer docstring before doing so. I read canonical_braid_crossings
 and never read atom_braid_word_3A's own header.</p>
 <p>WHAT SURVIVES, and it is the only real contribution here:</p>
@@ -1272,7 +1272,7 @@ and never read atom_braid_word_3A's own header.</p>
 the docstring fixed the PRODUCER, nobody drained the BLOCKS</li>
 <li>the detector, so it does not re-spread</li>
 </ul>
-<p>REFINEMENT I had wrong, from #6359: the branch count is 2^(2A+1), not my 2^k,
+<p>REFINEMENT I had wrong, from <a href="https://github.com/litlfred/qou/issues/6359">#6359</a>: the branch count is 2^(2A+1), not my 2^k,
 and it is NOT a free choice in the way I implied -- an averaged letter and BOTH
 its resolutions project to the SAME transposition, so the component partition,
 non-interaction and strand blocks are branch-INDEPENDENT. Some topology is
@@ -1280,12 +1280,12 @@ readable; volumes, crossing numbers and genus are not.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M9 (qou-jgg0) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-11-21 — expo-chapter drain (session <a href="https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN">https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN</a>, issue #8826)</h2>
-<p>Re-measured on main 2ae54ab40. The detector <code>computations/audits/braid_vs_hecke_word_audit.py</code> grepped <code>content/</code>, which no longer exists after the content/ -> folio/ move, so on main it reported 0 defects and 0 correct sites (1/3 assertions): a silent gate, not a clean one. Pointed at <code>folio/</code> it found 3 lines. One was real and new since 2026-09-06: <code>mass-theory/rho-k-h3a-refinement.md:3</code> ("braid word B_K in B_{3A}"). Two are the notation-register A vs B_K entry, which states B_K in H_{3A}(q) and quotes the old B_{3A+Z} wording only as history (adjudicated correct). PR #6821 has merged, so <code>atomic-mass-gb-nf.md:6</code> is no longer sibling-owned; it still said "nuclear-core braid B_K in B_n" and is fixed too. Both now read "nuclear-core Hecke word B_K in H_n(q)", per the register. Branch <code>claude/expo-chapter-drain-2026-11-21</code> (269b643c0, 1ae09428d); detector now 3/3, 0 defects, 10 correct files. Residual, not done: <code>rho-k-h3a-refinement.lean:55</code> docstring says <code>β_K ∈ B_{3A}</code> (needs lean-direct). Status stays todo until the PR merges.</p>
-<p>2026-11-21 (expo-chapter, 36f528e0e, PR #8889): Lean residue done. rho-k-h3a-refinement.lean docstring now says H_{3A}(q) Hecke word; lean-direct exit 0. Stays todo until #8889 merges.</p>
+<p>Tracked under carrier M9 (<a href="../qou-jgg0/">qou-jgg0</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-11-21 — expo-chapter drain (session <a href="https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN">https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN</a>, <a href="https://github.com/litlfred/qou/issues/8826">issue #8826</a>)</h2>
+<p>Re-measured on main 2ae54ab40. The detector <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/braid_vs_hecke_word_audit.py"><code>computations/audits/braid_vs_hecke_word_audit.py</code></a> grepped <code>content/</code>, which no longer exists after the content/ -> folio/ move, so on main it reported 0 defects and 0 correct sites (1/3 assertions): a silent gate, not a clean one. Pointed at <code>folio/</code> it found 3 lines. One was real and new since 2026-09-06: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/rho-k-h3a-refinement.md#L3"><code>mass-theory/rho-k-h3a-refinement.md:3</code></a> ("braid word B_K in B_{3A}"). Two are the notation-register A vs B_K entry, which states B_K in H_{3A}(q) and quotes the old B_{3A+Z} wording only as history (adjudicated correct). <a href="https://github.com/litlfred/qou/pull/6821">PR #6821</a> has merged, so <code>atomic-mass-gb-nf.md:6</code> is no longer sibling-owned; it still said "nuclear-core braid B_K in B_n" and is fixed too. Both now read "nuclear-core Hecke word B_K in H_n(q)", per the register. Branch <code>claude/expo-chapter-drain-2026-11-21</code> (269b643c0, 1ae09428d); detector now 3/3, 0 defects, 10 correct files. Residual, not done: <code>rho-k-h3a-refinement.lean:55</code> docstring says <code>β_K ∈ B_{3A}</code> (needs lean-direct). Status stays todo until the PR merges.</p>
+<p>2026-11-21 (expo-chapter, 36f528e0e, <a href="https://github.com/litlfred/qou/pull/8889">PR #8889</a>): Lean residue done. rho-k-h3a-refinement.lean docstring now says H_{3A}(q) Hecke word; lean-direct exit 0. Stays todo until <a href="https://github.com/litlfred/qou/issues/8889">#8889</a> merges.</p>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #8889 (<code>a4bdf12e08</code> / <code>e9c041992b</code> / <code>00c382ce62</code>): Nuclear core <code>B_K</code> renamed from braid word to Hecke word in <code>H_{3A}(q)</code> across <code>.md</code>/<code>.lean</code> and <code>braid_vs_hecke_word_audit.py</code> repaired (<code>3/3</code>, <code>0</code> defects).</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/8889">PR #8889</a> (<a href="https://github.com/litlfred/qou/commit/a4bdf12e08"><code>a4bdf12e08</code></a> / <a href="https://github.com/litlfred/qou/commit/e9c041992b"><code>e9c041992b</code></a> / <a href="https://github.com/litlfred/qou/commit/00c382ce62"><code>00c382ce62</code></a>): Nuclear core <code>B_K</code> renamed from braid word to Hecke word in <code>H_{3A}(q)</code> across <code>.md</code>/<code>.lean</code> and <code>braid_vs_hecke_word_audit.py</code> repaired (<code>3/3</code>, <code>0</code> defects).</p>
 
 
 </section>

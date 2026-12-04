@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>1 of 1 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-ib3g/">GAP-2: missing additive extensive term - B_sym/A saturates at 2.998 MeV/nucleon vs nature's 8.790</a> <code>qou-ib3g</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-ib3g/">GAP-2: missing additive extensive term - B_sym/A saturates at 2.998 MeV/nucleon vs nature's 8.790</a> <a href="../qou-ib3g/"><code>qou-ib3g</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Session state 2026-08-25 (PR #5765)</h2>
+<h2>Session state 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>)</h2>
 <h3>Delivered</h3>
 <ul>
 <li><strong>Dashboard run fresh</strong> (<code>--group low</code>, exit 0). The checked-in
@@ -1227,10 +1227,10 @@ details.bb-more > .bb-log-list {
 dated by arithmetic attribution to <strong>pre-2026-08-08</strong> (its header
 <code>pp=0.695 pn=0.534 nn=1.237</code> matches z_C + Reeb-override + no-writhe exactly,
 3/3; live matches z_D + writhe + trace-pn exactly). Blast radius downstream: zero.</li>
-<li><strong><code>docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md</code></strong></li>
-<li><strong><code>docs/audits/2026-08-25-cheat-sheet-paper-alignment.md</code></strong></li>
-<li><strong><code>docs/workplans/2026-08-25-mass-binding-compute-update-workplan.md</code></strong> (5 tiers)</li>
-<li><strong>Tier 0 mechanical fixes</strong> to <code>docs/canonical-derivation-cheat-sheet.md</code>: the
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md"><code>docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md</code></a></strong></li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-cheat-sheet-paper-alignment.md"><code>docs/audits/2026-08-25-cheat-sheet-paper-alignment.md</code></a></strong></li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/workplans/2026-08-25-mass-binding-compute-update-workplan.md"><code>docs/workplans/2026-08-25-mass-binding-compute-update-workplan.md</code></a></strong> (5 tiers)</li>
+<li><strong>Tier 0 mechanical fixes</strong> to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-derivation-cheat-sheet.md"><code>docs/canonical-derivation-cheat-sheet.md</code></a>: the
 <code>beats_100x_count</code> STRICT violation, four numerics recomputed at >=40 dps, three
 dead labels.</li>
 <li><strong>Tier 0.1</strong>: Step 2 downgraded from "proved" with the <code>§2a</code> substantiation.</li>
@@ -1248,23 +1248,23 @@ target by 27-40 %.</p>
 (d_req/h = -0.119453446, reproduced to 9 digits) but closing it by choosing <code>d</code>
 is a fit, and <code>content_keyed_interface_refuted</code> + the exact flavour-only
 3S1/1S0 degeneracy (<code>mu(3S1) = mu(1S0) = 0.18614164195799085217</code>, verified)
-bar the route. Full correction in <code>qou-5d6k</code>.</li>
-<li><strong>Tier 2 "11 sites to migrate" - RE-SCOPED.</strong> #5767 measured the same 11
+bar the route. Full correction in <a href="../qou-5d6k/"><code>qou-5d6k</code></a>.</li>
+<li><strong>Tier 2 "11 sites to migrate" - RE-SCOPED.</strong> <a href="https://github.com/litlfred/qou/issues/5767">#5767</a> measured the same 11
 independently and showed it is a <strong>floor</strong>: 9 are in the qbeta/decay cone where a
-z-swap is invalid (<code>decayLadder_zC_threeRow_ne_zero</code>), needing <code>qou-cds1</code>.</li>
-<li><strong>Tier 1.4 "ADJUDICATE, do not flip" - WRONG.</strong> #5767 found
+z-swap is invalid (<code>decayLadder_zC_threeRow_ne_zero</code>), needing <a href="../qou-cds1/"><code>qou-cds1</code></a>.</li>
+<li><strong>Tier 1.4 "ADJUDICATE, do not flip" - WRONG.</strong> <a href="https://github.com/litlfred/qou/issues/5767">#5767</a> found
 <code>binding_canonical.py</code>'s convention line was the <em>symptom</em>; its symbolic path had
 no branch at all for the weighted interface. Leaving it alone would have been the
 error my caution invited.</li>
 </ol>
 <p>Also qualified my own <strong><code>Q0_FLIP = 0</code></strong> reading: it does not establish a witness was
 <em>computed</em> at its stamped anchor (the audit compares stamp fields to each other).
-Verified against <code>q0_anchor_consistency_audit.py</code>; the instance #5500 named is closed
+Verified against <code>q0_anchor_consistency_audit.py</code>; the instance <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> named is closed
 on the current tree, so cite the mechanism not the example.</p>
 <h3>Coordination</h3>
-<p>Posted on <strong>#5767</strong> (mutual convention-C findings), <strong>#4804</strong> (deuteron + K_A
-pairwise ceiling), <strong>#5755</strong> (the Q0_OK mechanism), <strong>#5500</strong> (two asks, no reply),
-<strong>#5770</strong> (confirmed no file overlap - different cheat sheet).</p>
+<p>Posted on <strong><a href="https://github.com/litlfred/qou/issues/5767">#5767</a></strong> (mutual convention-C findings), <strong><a href="https://github.com/litlfred/qou/issues/4804">#4804</a></strong> (deuteron + K_A
+pairwise ceiling), <strong><a href="https://github.com/litlfred/qou/issues/5755">#5755</a></strong> (the Q0_OK mechanism), <strong><a href="https://github.com/litlfred/qou/issues/5500">#5500</a></strong> (two asks, no reply),
+<strong><a href="https://github.com/litlfred/qou/issues/5770">#5770</a></strong> (confirmed no file overlap - different cheat sheet).</p>
 <h3>Open, needing the owner</h3>
 <ol>
 <li>Ordering: remaining Tier 0 items vs Tier 3.1 vs Tier 4.</li>
@@ -1272,8 +1272,8 @@ pairwise ceiling), <strong>#5755</strong> (the Q0_OK mechanism), <strong>#5500</
 the only route past the 3S1/1S0 degeneracy, and a substantial build.</li>
 </ol>
 <h3>Child beans</h3>
-<p><code>qou-fdjp</code>, <code>qou-ahbz</code>, <code>qou-04cj</code>, <code>qou-5d6k</code> (carries the GAP-1 retraction),
-<code>qou-ib3g</code>.</p>
+<p><a href="../qou-fdjp/"><code>qou-fdjp</code></a>, <a href="../qou-ahbz/"><code>qou-ahbz</code></a>, <a href="../qou-04cj/"><code>qou-04cj</code></a>, <a href="../qou-5d6k/"><code>qou-5d6k</code></a> (carries the GAP-1 retraction),
+<a href="../qou-ib3g/"><code>qou-ib3g</code></a>.</p>
 <h2>2026-09-07 — the blocking q0-anchor gate is RED on main, and re-running one witness surfaced a 45 % drift</h2>
 <p>Re-measured this bean's <code>Q0_FLIP</code> reading. Live: <strong><code>Q0_OK 1429</code>, <code>Q0_FLIP 1</code>,
 <code>Q0_ANCHOR_UNRECOGNISED 4</code></strong> — and <code>q0_anchor_consistency_audit.py --strict</code>
@@ -1286,8 +1286,8 @@ thing and fails the gate.</p>
 <p><strong>Two wrong hypotheses of mine, recorded because the shape recurs.</strong> I first
 supposed <code>stamp_staleness_metadata</code> concatenated anchor+reason — it writes the
 argument verbatim. Then that a payload <code>q0Anchor</code> won — no such key exists in
-the producers. <code>git log</code> settled it: at <code>2e68bb647d</code> (09-03) two producers
-literally passed <code>q0_anchor="proton (experimental pin)"</code>, and <code>c415d81fe7</code>
+the producers. <code>git log</code> settled it: at <a href="https://github.com/litlfred/qou/commit/2e68bb647d"><code>2e68bb647d</code></a> (09-03) two producers
+literally passed <code>q0_anchor="proton (experimental pin)"</code>, and <a href="https://github.com/litlfred/qou/commit/c415d81fe7"><code>c415d81fe7</code></a>
 (09-04, <em>"fix the 13 producers, not the witnesses"</em>) fixed those two and
 <strong>missed the other two</strong>, which still passed <code>physical_proton</code>. That miss is
 why the drain refilled.</p>
@@ -1329,7 +1329,7 @@ by 45–52 % — <code>witness_tr_M_at_q0</code> proton <code>1.1457596924573008
 <code>3.622 → 2.015</code>. <strong>My edit was one line of metadata and cannot do that.</strong> So
 the committed witness (computed 2026-09-06) disagrees with today's import cone
 — textbook <code>cosmetic_import_cone_drift</code>, the one bucket measured growing 4 → 9
-this same session (<code>qou-e9pp</code>).</p>
+this same session (<a href="../qou-e9pp/"><code>qou-e9pp</code></a>).</p>
 <p>Worse, the witness's own assertion prose is hardcoded: it still reads <em>"Not a
 rounding question: <strong>507 % and 362 %</strong>"</em> beside recomputed values of <strong>359.6 %
 and 201.5 %</strong>. The qualitative conclusion survives; the quoted figures do not.</p>
@@ -1372,29 +1372,29 @@ Corrected on the PR before it could mislead.</p>
 <p>I recorded the residual <code>Q0_FLIP: 1</code> as <em>"<code>hadron-knot-table.witness.json</code> on
 the retired muon anchor; AGENTS.md records that producer takes > 50 min for one
 bound atom of nineteen and will not finish."</em> <strong>The conclusion (do not re-run
-it) is right. Both halves of the reason are wrong</strong>, and <code>qou-i7ju</code> had already
+it) is right. Both halves of the reason are wrong</strong>, and <a href="../qou-i7ju/"><code>qou-i7ju</code></a> had already
 established that.</p>
 <ol>
-<li><strong>The anchor attribution is refuted.</strong> <code>qou-i7ju</code> §"RESOLVED 2026-09-05":
+<li><strong>The anchor attribution is refuted.</strong> <a href="../qou-i7ju/"><code>qou-i7ju</code></a> §"RESOLVED 2026-09-05":
 <em>"the anchor hypothesis is REFUTED. It is a stale extension build."</em> The
 11.6 ppb anchor move does not explain the disagreement; a stale
 <code>pyhecke_native</code> kernel does.</li>
-<li><strong>"Cannot finish" is obsolete.</strong> <code>0c957c179b</code> (2026-09-05) made the producer
+<li><strong>"Cannot finish" is obsolete.</strong> <a href="https://github.com/litlfred/qou/commit/0c957c179b"><code>0c957c179b</code></a> (2026-09-05) made the producer
 <strong>checkpoint per atom</strong> — its own message names my reason and retires it:
 <em>"The witness was written ONCE, after all 19 atoms, so a run that did not
 reach the end produced NOTHING … That — not the difficulty of the numbers —
 is why it sat stale on main."</em></li>
 </ol>
-<p><strong>And the real reason not to touch it is stronger than either.</strong> <code>qou-i7ju</code>
+<p><strong>And the real reason not to touch it is stronger than either.</strong> <a href="../qou-i7ju/"><code>qou-i7ju</code></a>
 records that the producer currently yields a quantity <strong>of the wrong sign</strong>, at
 ~840 s per bound atom, so a bounded run would replace a <strong>complete</strong> committed
 table — verified today: 19 atoms, 23 assertions, <code>computedAt 2026-06-17</code> — with
 a partial one flagged <code>NON-CANONICAL ROSTER</code>, publishing <em>"19 wrong-signed
 numbers that look freshly computed."</em></p>
-<p>So: <strong>not mine to drain, and not drainable by re-running.</strong> <code>qou-i7ju</code> (high,
+<p>So: <strong>not mine to drain, and not drainable by re-running.</strong> <a href="../qou-i7ju/"><code>qou-i7ju</code></a> (high,
 todo) owns it; this is settled mechanical work with one owner and I am recording
 the correction, not duplicating the analysis.</p>
-<p>Live counts on <code>main</code> <code>2a6e0828b2</code> after the session's merges plus sibling
+<p>Live counts on <code>main</code> <a href="https://github.com/litlfred/qou/commit/2a6e0828b2"><code>2a6e0828b2</code></a> after the session's merges plus sibling
 drain: <code>Q0_OK</code> <strong>1451</strong>, <code>Q0_ANCHOR_UNRECOGNISED</code> <strong>1</strong>, <code>Q0_FLIP</code> <strong>1</strong>.</p>
 <h2>Summary of Changes</h2>
 <p>Session log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T10:48:07Z">2026-08-25 10:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:47Z">2026-11-22 21:30 UTC</time></td></tr>
     </tbody></table>
@@ -1230,7 +1230,7 @@ far   : ∀ i j, i + 1 &#x3C; j → σ i * σ j = σ j * σ i
 <p>That is the STABLE algebra H_∞(q). H_∞ has no nontrivial finite-dimensional
 representations, so <strong>no finite-dimensional rep can be an instance</strong> — and therefore
 <code>IsJMWeight</code> (HeckeSeminormalWeight.lean) cannot be discharged at <code>dim V_λ > 1</code>.</p>
-<p>This is why the non-vacuity witness that shipped with #5746 is the ONE-DIMENSIONAL
+<p>This is why the non-vacuity witness that shipped with <a href="https://github.com/litlfred/qou/issues/5746">#5746</a> is the ONE-DIMENSIONAL
 <code>scalarGenerators</code>. That was not a choice of convenience; it is the only shape the class
 admits.</p>
 <h2>Padding does not work — checked, not assumed</h2>
@@ -1257,11 +1257,11 @@ on the bounded class. Then <code>stdRep3</code> instantiates it directly and the
 at n = 3 without any seminormal construction.</p>
 <p>Estimated small: a class variant plus re-parameterising the existing proofs by the bound.</p>
 <h2>Do NOT start a parallel Hecke seminormal form</h2>
-<p>See bean <code>sv8b</code> (priority HIGH) and <code>QOU/BraidKnot/JucysMurphy.lean</code> (830 lines, "brick 5
+<p>See bean <a href="../sv8b/"><code>sv8b</code></a> (priority HIGH) and <code>QOU/BraidKnot/JucysMurphy.lean</code> (830 lines, "brick 5
 of the Okounkov–Vershik tower"): the corpus already has the CLASSICAL (q = 1) seminormal /
 Gelfand–Zetlin construction with Specht modules, SYT adjacent-swap and entry-monotonicity
-infrastructure, and three honestly-stubbed <code>sorry</code> + <code>-- Ref:</code> cores. <code>sv8b</code> has a
-division of labour agreed on PR #4702. Building a second one from scratch would duplicate
+infrastructure, and three honestly-stubbed <code>sorry</code> + <code>-- Ref:</code> cores. <a href="../sv8b/"><code>sv8b</code></a> has a
+division of labour agreed on <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a>. Building a second one from scratch would duplicate
 mechanical, settled work — which the AGENTS.md overlap rule permits only for open-outcome
 research, not for this.</p>
 <hr>
@@ -1305,9 +1305,9 @@ inductions in <code>run_push</code> / <code>delta_pow_run</code> carry indices u
 bookkeeping is not mechanical. Call it a day of careful work with real risk of the bounds
 failing to line up — not an afternoon.</p>
 <p>Whether that is worth it for one <code>dim = 2</code> witness at <code>n = 3</code> is now a genuine question, and
-I do not think the answer is obviously yes. <code>sv8b</code> may be the better use of the same effort.</p>
+I do not think the answer is obviously yes. <a href="../sv8b/"><code>sv8b</code></a> may be the better use of the same effort.</p>
 <hr>
-<h2>The Schur cascade is now MACHINE-CHECKED (2026-08-25, PR #5766)</h2>
+<h2>The Schur cascade is now MACHINE-CHECKED (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5766">PR #5766</a>)</h2>
 <p>The caveat above — <em>"This argument is reasoning, not machine-checked ... It should be
 Lean-proved before anyone relies on it"</em> — is discharged. New library file
 <code>QOU/BraidKnot/HeckeStableScalarCascade.lean</code>, 13 declarations, no <code>sorry</code>:</p>
@@ -1339,8 +1339,8 @@ shrink the refactor, it only removes the possibility of avoiding it.</p>
 <p>The cost question above — <em>"whether that is worth it for one dim=2 witness at n=3"</em> — is
 now a cleaner decision: the alternative of finding some other instantiation is provably
 empty, so the choice is the refactor or no <code>dim > 1</code> witness at all.</p>
-<h2>SHARPNESS — the exclusion does NOT reach reducible reps (2026-08-25, #5766 d9deb89ac)</h2>
-<p>Raised from sibling PR #5764 (Sym2 gate), where an irrep-level exclusion was being read as
+<h2>SHARPNESS — the exclusion does NOT reach reducible reps (2026-08-25, <a href="https://github.com/litlfred/qou/issues/5766">#5766</a> d9deb89ac)</h2>
+<p>Raised from sibling <a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a> (Sym2 gate), where an irrep-level exclusion was being read as
 covering arbitrary objects. Answered with a proof, not a caveat:</p>
 <pre><code>constGenerators                  any Hecke-quadratic unit gives an instance
 existsNonscalar_heckeGenerators  a HeckeGenerators on 2x2 matrices with
@@ -1356,14 +1356,14 @@ can instantiate it" is refuted a second time, and from the opposite direction (t
 refutation was <code>scalarGenerators</code>, dimension 1; this one is dimension 2 and non-scalar).
 What H_infinity cannot host is an IRREDUCIBLE action, not a big one.</p>
 <p>All 23 declarations re-checked: [propext, Classical.choice, Quot.sound], no sorryAx.</p>
-<h2>BOUNDED CLASS BUILT + JM SPECTRAL HALF HAS ITS FIRST INSTANCE (2026-08-25, PR #5778)</h2>
+<h2>BOUNDED CLASS BUILT + JM SPECTRAL HALF HAS ITS FIRST INSTANCE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5778">PR #5778</a>)</h2>
 <pre><code>HeckeGeneratorsBelow R A q n   relations only for i + 1 &#x3C; n
 stdTwoBelow3                   the 2-dim (2,1) rep AS AN INSTANCE at n = 3
 stdTwoBelow3_jm_content        L_k act on e0 = (1,0) by q^(2c), c = 0, 1, -1
 </code></pre>
 <p>At n = 3 the bounded class collapses to two Hecke-quadratic generators plus one
 braid relation; far-commutation is VACUOUS (needs i+1 &#x3C; j with j+1 &#x3C; 3). All three
-obligations were already proved by #5766, so the instance assumes nothing new. The
+obligations were already proved by <a href="https://github.com/litlfred/qou/issues/5766">#5766</a>, so the instance assumes nothing new. The
 two results are exactly complementary: the unbounded class CANNOT admit this pair,
 the bounded class DOES.</p>
 <p><strong>The prize did not require the full port.</strong> The eigenvalues q^0, q^2, q^-2 are
@@ -1376,14 +1376,14 @@ exactly as open as before.</p>
 <p><code>hecke_mul_sub_eq_one</code> / <code>sub_mul_hecke_eq_one</code> derive sigma^-1 = sigma - (q-q^-1)
 from the Hecke relation alone (scalars are central; no invertibility hypothesis).
 So <code>HeckeGenerators.sigma_inv</code> / <code>mul_sigma_inv</code> / <code>sigma_inv_mul</code> are derivable
-data, not axioms. NOT changed in #5778 — removing them touches every downstream
+data, not axioms. NOT changed in <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> — removing them touches every downstream
 instance. Worth a separate scoped pass.</p>
 <h3>STILL OPEN — the ~1-day estimate is UNCHANGED</h3>
 <p>The full port (jmRaw_comm, jmProd_eq_delta_pow, fullTwist_smul_eq_theta_sq
-re-proved on the bounded class, ~700 lines / 8 files) is NOT done. #5778 took the
+re-proved on the bounded class, ~700 lines / 8 files) is NOT done. <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> took the
 minimum path to the dim>1 content-spectrum realisation, which turned out not to
 need the general theory ported first. That port remains this bean's actual scope.</p>
-<h2>THE PORT IS SUBSTANTIALLY DONE (2026-08-25, PR #5778, 4 files / 780 lines / 63 decls)</h2>
+<h2>THE PORT IS SUBSTANTIALLY DONE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5778">PR #5778</a>, 4 files / 780 lines / 63 decls)</h2>
 <p>The dim>1 IsJMWeight witness THIS BEAN EXISTS FOR now exists:</p>
 <pre><code>stdTwoBelow3_isJMWeight   e0 = (1,0) is a JM weight vector of the 2-dim (2,1)
                           rep of H_3(q), eigenvalues q^(2c), c = 0, 1, -1
@@ -1415,7 +1415,7 @@ specialization to theta_lambda^2 is not ported.</li>
 <p>HeckeGenerators.sigma_inv / mul_sigma_inv / sigma_inv_mul are DERIVABLE from the
 Hecke relation (hecke_mul_sub_eq_one). Removing them touches every downstream
 instance -- wants its own scoped pass, not a rider on this one.</p>
-<h2>THETA TIE-IN DONE (2026-08-25, PR #5786) -- only jmRaw_comm remains</h2>
+<h2>THETA TIE-IN DONE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5786">PR #5786</a>) -- only jmRaw_comm remains</h2>
 <pre><code>fullTwistB_smul_eq_theta_sq   twist acts by theta_lambda^2
 twistB_scalar_eq_theta_sq     that scalar is PINNED
 stdTwo_fullTwist_eq_one       (s0 s1)^3 = 1, direct matrix computation
@@ -1435,7 +1435,7 @@ HeckeJucysMurphyCommutation (263) + HeckeJucysMurphyAdjacentNormalForm (210) =
 ~1035 lines. NOT attempted. Both headline results (the dim>1 IsJMWeight witness
 and the twist) landed WITHOUT it, so whether it is worth porting is a genuine
 open judgement call, not an obvious yes.</p>
-<h2>jmRaw_comm PORTED — every item of this bean is now done (2026-08-25, PR #5791)</h2>
+<h2>jmRaw_comm PORTED — every item of this bean is now done (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5791">PR #5791</a>)</h2>
 <pre><code>jmRawB_comm              L_i L_k = L_k L_i for all i, k &#x3C; n
 stdTwoBelow3_jmRaw_comm  ...on the 2-DIMENSIONAL (2,1) rep of H_3(q)
 jmRaw_comm_of_below      recovers the unbounded theorem via the downcast
@@ -1463,9 +1463,9 @@ j &#x3C; m vs j > m and the branches constrain different indices.</li>
 expansion A_k = d.sum T_(i,k) -- the conceptual heart of Jucys's argument does
 not touch the Hecke presentation.</li>
 </ul>
-<h3>THIS BEAN IS COMPLETE pending the merge of #5791</h3>
-<p>#5766 obstruction proved; #5778 bounded class + dim>1 IsJMWeight witness; #5786
-theta tie-in; #5791 JM commutativity. Close on merge.</p>
+<h3>THIS BEAN IS COMPLETE pending the merge of <a href="https://github.com/litlfred/qou/issues/5791">#5791</a></h3>
+<p><a href="https://github.com/litlfred/qou/issues/5766">#5766</a> obstruction proved; <a href="https://github.com/litlfred/qou/issues/5778">#5778</a> bounded class + dim>1 IsJMWeight witness; <a href="https://github.com/litlfred/qou/issues/5786">#5786</a>
+theta tie-in; <a href="https://github.com/litlfred/qou/issues/5791">#5791</a> JM commutativity. Close on merge.</p>
 <hr>
 <h2>Navigation note (2026-08-29) — read §SHARPNESS before the cascade paragraph above</h2>
 <p>The paragraph above ("The ACTUAL obstruction, stated correctly") ends <em>"forcing <strong>σ_1 scalar</strong> —
@@ -1479,14 +1479,14 @@ and the exclusion never reaches it. <code>dim > 1</code> instances exist. Machin
 <p>Both statements are left standing per the retract-visibly convention, but they sit ~75 lines
 apart and a reader hitting the earlier one first gets the wrong claim. This pointer is here so
 that does not happen.</p>
-<p>Successors: <code>qou-0o6j</code> (bridge the arc onto the real H_n(q)), <code>qou-ayyi</code> (the <code>Quotient.lean</code>
+<p>Successors: <a href="../qou-0o6j/"><code>qou-0o6j</code></a> (bridge the arc onto the real H_n(q)), <a href="../qou-ayyi/"><code>qou-ayyi</code></a> (the <code>Quotient.lean</code>
 header defect found while scoping it).</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1495,13 +1495,13 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 75 (<code>lane-e667</code>): Formalized <code>qou-sh62</code>, <code>qou-ss88</code>, <code>qou-t1kv</code>, <code>qou-csgy</code>, <code>qou-fq1i</code> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code> -> <code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <code>litlfred/qou#8402</code> (<code>status: in-progress</code>).</li>
+<li>Round 75 (<code>lane-e667</code>): Formalized <a href="../qou-sh62/"><code>qou-sh62</code></a>, <a href="../qou-ss88/"><code>qou-ss88</code></a>, <a href="./"><code>qou-t1kv</code></a>, <a href="../qou-csgy/"><code>qou-csgy</code></a>, <a href="../qou-fq1i/"><code>qou-fq1i</code></a> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6"><code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code></a> -> <a href="https://github.com/litlfred/qou/commit/6d8ea219d4427f09f7950c85f1a067b42a3dd728"><code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code></a>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <a href="https://github.com/litlfred/qou/issues/8402"><code>litlfred/qou#8402</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "beans(qou-t1kv): COMPLETED -- every item proved and merged"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8402">#8402</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "beans(<a href="./">qou-t1kv</a>): COMPLETED -- every item proved and merged"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22 — completed (wave-2 drain): the "close on merge" condition is met</h2>
-<p>The body says "THIS BEAN IS COMPLETE pending the merge of #5791" (JM commutativity). That work is on main: <code>QOU.BraidKnot.Hecke.jmRaw_comm</code> (<code>BraidKnot/HeckeTranspositionExpansion.lean</code>) and the dim>1 witness <code>stdTwoBelow3_isJMWeight</code> (<code>BraidKnot/HeckeBoundedSeminormalWeight.lean</code>), both verified this session with lean-direct on <code>main</code> 3c4c98fcc, axioms [propext, Classical.choice, Quot.sound]. The navigation note's correction (the cascade contradicts irreducibility, not dimension) stands and is not an open item. Successors named in the body: <code>qou-0o6j</code>, <code>qou-ayyi</code>.</p>
+<p>The body says "THIS BEAN IS COMPLETE pending the merge of <a href="https://github.com/litlfred/qou/issues/5791">#5791</a>" (JM commutativity). That work is on main: <code>QOU.BraidKnot.Hecke.jmRaw_comm</code> (<code>BraidKnot/HeckeTranspositionExpansion.lean</code>) and the dim>1 witness <code>stdTwoBelow3_isJMWeight</code> (<code>BraidKnot/HeckeBoundedSeminormalWeight.lean</code>), both verified this session with lean-direct on <code>main</code> 3c4c98fcc, axioms [propext, Classical.choice, Quot.sound]. The navigation note's correction (the cascade contradicts irreducibility, not dimension) stands and is not an open item. Successors named in the body: <a href="../qou-0o6j/"><code>qou-0o6j</code></a>, <a href="../qou-ayyi/"><code>qou-ayyi</code></a>.</p>
 <h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note).</h2>
 
 

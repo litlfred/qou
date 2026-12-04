@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T20:59:37Z">2026-08-24 20:59 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:09Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Status Update (PR <code>litlfred/qou#8140</code>, <code>468e210bfac6c8438bd4b6331f2fa807f91853e8</code>)</h2>
-<p>Claimed <code>in-progress</code> under <code>Q-8LXD-1</code> alongside <code>qou-q6lw</code> and <code>qou-tekm</code> (<code>ColorVsCharmAdditiveSector.lean</code> + <code>charm_vs_color_sector_additive_term_probe.py</code> verify the inter-nucleon gluon color-averaged Hecke generator $\sigma_{\text{avg}} = \sigma - (h_q/2)\cdot 1$ on the 9 color-sheet pairs). Kept <code>in-progress</code> pending owner decision on the gluon operator objective (<code>min cr(K)</code> vs <code>min |tr_M|</code>).</p>
-<p>Found while closing qou-1ngr, 2026-08-24. Separate from qou-jqjx (trace convention); this one is about the objective, not the weights.</p>
+<h2>Status Update (PR <a href="https://github.com/litlfred/qou/issues/8140"><code>litlfred/qou#8140</code></a>, <a href="https://github.com/litlfred/qou/commit/468e210bfac6c8438bd4b6331f2fa807f91853e8"><code>468e210bfac6c8438bd4b6331f2fa807f91853e8</code></a>)</h2>
+<p>Claimed <code>in-progress</code> under <code>Q-8LXD-1</code> alongside <a href="../qou-q6lw/"><code>qou-q6lw</code></a> and <a href="../qou-tekm/"><code>qou-tekm</code></a> (<code>ColorVsCharmAdditiveSector.lean</code> + <code>charm_vs_color_sector_additive_term_probe.py</code> verify the inter-nucleon gluon color-averaged Hecke generator $\sigma_{\text{avg}} = \sigma - (h_q/2)\cdot 1$ on the 9 color-sheet pairs). Kept <code>in-progress</code> pending owner decision on the gluon operator objective (<code>min cr(K)</code> vs <code>min |tr_M|</code>).</p>
+<p>Found while closing <a href="../qou-1ngr/">qou-1ngr</a>, 2026-08-24. Separate from <a href="../qou-jqjx/">qou-jqjx</a> (trace convention); this one is about the objective, not the weights.</p>
 <p>The same quantity — which operator step 4 of def:derived-atom selects as the proton's gluon — is stated four times and comes out three ways:</p>
 <p>def:universal-ilp-algorithm, prose instantiation table : sigma_0 sigma_0, 2 crossings
 computations/universal-ilp.witness.json (its OWN witness): sigma_1,        1 crossing
@@ -1237,14 +1237,14 @@ neutron: cr=2 L_+     |tr_M|=0.3873 ; cr=3 L_+->sigma_1   0.1441 ; cr=4 L_+->L_-
 <p>Under min-cr-first the proton takes 1 gluon crossing and the neutron 2 — not 2 and 4. The 2-versus-4 asymmetry, which is what makes the neutron heavier and feeds Q_beta = m_n - m_p - m_e (CAL-2), exists only under pure min-|tr_M|.</p>
 </li>
 <li>
-<p><code>computations/universal-ilp.witness.json</code> is self-certifying. Its assertions compare each computed operator against an <code>expected</code> value baked into <code>universal-ilp.py</code>, so allPassed=true and status "verified" say nothing about the corpus. It records confinement as sigma_1 at 1 crossing against B_3's 6, and the gluon as sigma_1 at 1 crossing against the blocks' 2 — i.e. the live witness for def:universal-ilp-algorithm does not reproduce a single crossing count the definition's own prose table asserts.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.witness.json"><code>computations/universal-ilp.witness.json</code></a> is self-certifying. Its assertions compare each computed operator against an <code>expected</code> value baked into <code>universal-ilp.py</code>, so allPassed=true and status "verified" say nothing about the corpus. It records confinement as sigma_1 at 1 crossing against B_3's 6, and the gluon as sigma_1 at 1 crossing against the blocks' 2 — i.e. the live witness for def:universal-ilp-algorithm does not reproduce a single crossing count the definition's own prose table asserts.</p>
 </li>
 </ol>
 <p>Task: pick one objective, state it once, re-witness the gluon selection against it, and reconcile the four statements. Until then rem:gluon-stabiliser-ledger records the discrepancy in prose rather than resolving it.</p>
-<p>Related: qou-jqjx (the trace weight the retired producer used), qou-1ngr (closed - the feasible set itself is fine).</p>
+<p>Related: <a href="../qou-jqjx/">qou-jqjx</a> (the trace weight the retired producer used), <a href="../qou-1ngr/">qou-1ngr</a> (closed - the feasible set itself is fine).</p>
 <hr>
 <h2>Correction 2026-08-24 — this bean's own crossing-shell table is retired-convention</h2>
-<p><code>qou-jqjx</code> closed, and it invalidates the numbers above. The table in item 1 was
+<p><a href="../qou-jqjx/"><code>qou-jqjx</code></a> closed, and it invalidates the numbers above. The table in item 1 was
 computed on the deprecated producer's <code>tr_M(e-) = z^3</code>. Recomputed on live
 convention D (<code>z = q^3/(q^2+1)</code>, <code>tr_M(e-) = h z^2 + z</code>):</p>
 <pre><code>proton   cr=0 (none) 0.5444  cr=1 s0 0.3391  cr=2 s0.s0 0.6153  cr=3 s0.s0.s0 0.4678
@@ -1259,7 +1259,7 @@ and 0.218). So the two objectives no longer pick different <em>counts</em> per
 nucleon — 0:0 and 1:1 respectively.</li>
 <li><strong>The 2-versus-4 asymmetry is gone under either objective</strong>, so item 1's
 framing ("the asymmetry exists only under pure min-|tr_M|") is too weak: it
-exists under neither. That is <code>qou-jqjx</code>'s finding, not this bean's, and the
+exists under neither. That is <a href="../qou-jqjx/"><code>qou-jqjx</code></a>'s finding, not this bean's, and the
 proton and neutron blocks now carry the withdrawal.</li>
 </ol>
 <p><strong>What survives and is now the whole of this bean:</strong> the objectives still
@@ -1280,12 +1280,12 @@ was guaranteed regardless of what the script produced.</p>
 <p>Two further facts found while fixing it, either of which alone sinks the
 <code>verified</code> status:</p>
 <ul>
-<li><strong>The producer cannot finish.</strong> <code>computations/universal-ilp.py</code> raises at
+<li><strong>The producer cannot finish.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.py"><code>computations/universal-ilp.py</code></a> raises at
 Level 4: <code>NameError: apply_atom_nf is not defined</code>. That function exists
 nowhere in the repository. The script never reaches <code>w.save()</code>. Confirmed
 pre-existing by stashing my edit and re-running the unmodified file.</li>
 <li><strong>The witness is four months old.</strong> <code>computedAt: 2026-04-14</code>,
-<code>commitSha: 95eb85e4</code> — predating the 2026-05-19 trace fix that <code>qou-jqjx</code>
+<code>commitSha: 95eb85e4</code> — predating the 2026-05-19 trace fix that <a href="../qou-jqjx/"><code>qou-jqjx</code></a>
 turns on, among much else.</li>
 </ul>
 <p><strong>Landed.</strong> <code>def:universal-ilp-algorithm</code> demoted to
@@ -1302,10 +1302,10 @@ NF, and nothing in the tree records what that composition was. Guessing would
 fabricate the molecular levels rather than restore them, so levels 4 and 4b
 (H-H, C-C bonds) have no live producer and this is now the blocking item for
 re-witnessing anything here.</p>
-<p><strong>Spun out: <code>qou-26f2</code>.</strong> The tautology is not local — an AST census of 3,253
+<p><strong>Spun out: <a href="../qou-26f2/"><code>qou-26f2</code></a>.</strong> The tautology is not local — an AST census of 3,253
 files found <strong>266 of 3,482</strong> <code>add_assertion</code> calls (7.6%, 195 files) passing
 the same expression on both sides. Census script kept at
-<code>scripts/tautological-assertion-census.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/tautological-assertion-census.py"><code>scripts/tautological-assertion-census.py</code></a>.</p>
 <h2>What remains on THIS bean</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Item 2 — the self-certifying witness. Resolved as above.</li>
@@ -1318,8 +1318,8 @@ the definition and a retired script, not between two live ones — which
 makes this smaller than it looked, but it still cannot be re-witnessed
 until <code>apply_atom_nf</code> is recovered.</li>
 </ul>
-<h2>2026-11-15 — γγ-built nucleon (PR #7741, <code>h2_gg_atom/</code>, <code>h2_gg_electron/</code>; owner decision C)</h2>
-<p>On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (#7896). Scope (a). Bearing on this bean: under the γγ rule the gluon merges into the power of V; only the total m matters.</p>
+<h2>2026-11-15 — γγ-built nucleon (<a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a>, <code>h2_gg_atom/</code>, <code>h2_gg_electron/</code>; owner decision C)</h2>
+<p>On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-built nucleon is V^m. Pre-registered and measured: only V³ and V⁶ pass reading 3 at every level (m = 3…7); proton and neutron are then the same word, so there is no flavour on three strands. With a γγ electron (V³ or V⁶) H₂ passes every level and the only passing bond is V³. Every γγ word has χ_(1³) = 1 (<a href="https://github.com/litlfred/qou/issues/7896">#7896</a>). Scope (a). Bearing on this bean: under the γγ rule the gluon merges into the power of V; only the total m matters.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

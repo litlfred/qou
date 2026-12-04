@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T20:58:52Z">2026-11-18 20:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T21:15:24Z">2026-11-18 21:15 UTC</time></td></tr>
     </tbody></table>
@@ -1226,12 +1226,12 @@ details.bb-more > .bb-log-list {
 <li>Prove <code>trace_e3p_borromeanV3 : trace (e3p q * borromeanV3A q) = 1</code> and <code>trace_e3n_borromeanV3 : trace (e3n q * borromeanV3B q) = 1</code> (the <code>I=3/2</code> decuplet trace on the Borromean link is identically <code>1</code> for all <code>q</code>).</li>
 <li>Prove <code>trace_e21p_borromeanV3</code> and <code>trace_e21n_borromeanV3</code>: on the pure 2D <code>I=1/2</code> nucleon sector <code>e_(2,1)</code>, <code>trace (e21p q * borromeanV3A q) = -(q^4 - q^2 + 1)*(q^8 - 2*q^6 - 2*q^2 + 1) / q^6</code> (<code>= 2</code> at <code>q=1</code>, so <code>(q - q⁻¹) * tr(e_(2,1) V³) = 2h + O(h³) ≈ 4 ln q</code>).</li>
 <li>Prove the exact <code>e_(2,1)</code>-projected electromagnetic adjacent-crossing traces <code>trace_e21p_QAdjp_borromeanV3</code>, <code>trace_e21n_QAdjn_borromeanV3</code>, and <code>trace_e21_QAdj_diff_borromeanV3</code>.</li>
-<li>Verify with <code>scripts/lean-verify.sh</code> and strict vacuity audits, then submit to adversarial review.</li>
+<li>Verify with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a> and strict vacuity audits, then submit to adversarial review.</li>
 </ol>
 <h2>Completion Record (2026-11-18)</h2>
 <ul>
 <li>Formalized Section 7 (Central Idempotent Projections e_(3) and e_(2,1) on Borromean V^3) and Section 8 (Gröbner Normal-Form Channel Collapse L_- = L_+^T and c_{L_+} + c_{L_-} = h^4) in <code>NucleonWeightSpaceTwoTerm.lean</code> (774 lines, <code>0 sorry</code>, <code>0 warnings</code>).</li>
-<li>Adversarially verified (<code>qou-kyfx</code>, <code>lane-7b4f</code>): PASS (<code>0</code> vacuity defects).</li>
+<li>Adversarially verified (<a href="../qou-kyfx/"><code>qou-kyfx</code></a>, <code>lane-7b4f</code>): PASS (<code>0</code> vacuity defects).</li>
 </ul>
 
 

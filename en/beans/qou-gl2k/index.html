@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:44Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-05T11:28:35Z">2026-10-05 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1226,14 +1226,14 @@ details.bb-more > .bb-log-list {
 <p>2026-10-05 — implemented on claude/tools-t9-lean-regen-2026-10-05.</p>
 <ul>
 <li>scripts/check-generated-lean.py regenerates both texts in memory and writes nothing. Exit 0 identical, 1 drift (with a unified diff), 2 unknown (a generator could not run; never a pass).</li>
-<li>Measured on main 6ac75615f0 + #7514: GeneratedGluing.lean, all 19 knot blocks, BYTE-IDENTICAL to gen-gluing-lean.py output (the 52-line header and the closing end are hand-written and excluded). HeckeCompletion.lean BokutShiaoCornerDepth3 (§4ae) verbatim equal to gen-hecke-corner-column.py 3. About 9 s.</li>
+<li>Measured on main 6ac75615f0 + <a href="https://github.com/litlfred/qou/issues/7514">#7514</a>: GeneratedGluing.lean, all 19 knot blocks, BYTE-IDENTICAL to gen-gluing-lean.py output (the 52-line header and the closing end are hand-written and excluded). HeckeCompletion.lean BokutShiaoCornerDepth3 (§4ae) verbatim equal to gen-hecke-corner-column.py 3. About 9 s.</li>
 <li>NOT checked, by design: §4ad (BokutShiaoCorner) was hand-written first, and the script's docstring says it was checked by re-deriving, not by text. The two differ on 964 lines.</li>
 <li>Failure paths tested: a SnapPy stub gives exit 2; a one-space edit in a scratch worktree gives exit 1 with the diff.</li>
 <li>Tool lean-regenerate-check (satisfies lean-generation); process processes/content/lean-regenerate-and-diff.bpmn (strict; drift goes to the author as a userTask). loadProcessModel parses it (7 nodes); discoverTools(qou) = 206, 0 failures.</li>
 <li>Content parity: index sha over computations/folio/lean unchanged.</li>
 <li>Needs SnapPy (pip install snappy) for the gluing half; without it the check says unknown.</li>
 </ul>
-<p>2026-10-05 — merged as litlfred/qou#7516 (rebase-merge, 0de344046a). Done-when met: regenerated GeneratedGluing.lean is byte-identical (all 19 knot blocks), and the process is modelled on atomic-mass-drift-check.bpmn.</p>
+<p>2026-10-05 — merged as <a href="https://github.com/litlfred/qou/issues/7516">litlfred/qou#7516</a> (rebase-merge, 0de344046a). Done-when met: regenerated GeneratedGluing.lean is byte-identical (all 19 knot blocks), and the process is modelled on atomic-mass-drift-check.bpmn.</p>
 
 
 </section>

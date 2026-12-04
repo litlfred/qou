@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T07:07:35Z">2026-09-04 07:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:38Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Measured 2026-09-04 on 2548 AME nuclides with MEASURED binding energies
-(<code>computations/qbeta/qbeta_tower_log_z_and_roast_probe.py</code>, 9/9).</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_tower_log_z_and_roast_probe.py"><code>computations/qbeta/qbeta_tower_log_z_and_roast_probe.py</code></a>, 9/9).</p>
 <p><strong>The structure.</strong> At <code>q = 1</code> all five closed-form factors equal exactly <code>z = 1/2</code>
 (verified symbolically), so the additive law degenerates to a pure bond count.
 Expanding in <code>e = q - 1</code>: <code>b_pp = 1/2 + e</code>, <code>b_pn = 1/2 + 0.e</code>, <code>b_nn = 1/2 - e</code>
@@ -1232,7 +1232,7 @@ symmetrically. Hence</p>
 <p><strong>(a) The asymmetry has the wrong sign.</strong> Derived <code>+2e = +0.2200</code>; scanning
 <code>kappa</code> in <code>B ~ ln2(A-1) + kappa(N-Z)</code> the data optimum is <code>kappa ~ -0.15</code>.
 Adding the derived term makes p5-p95 WORSE, 1.1809 -> 1.2230.</p>
-<p><strong>RETRACTION.</strong> <code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code>
+<p><strong>RETRACTION.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-binding-law-options-decision-frame.md"><code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code></a>
 read <code>b_pp > b_nn</code> as "the sign Coulomb repulsion would give ... a prediction,
 not a fit". Correct as ALGEBRA, wrong as EVIDENCE: in aggregate the splitting
 pushes the wrong way. Corrected in that note and in
@@ -1247,9 +1247,9 @@ all, which Option A did not; and the closed form itself, whose <code>q=1</code> 
 <p><strong>Open.</strong> Is the deformation wrong, or is it right and being read through the
 wrong edge set / the wrong observable? Note (c) below says the edge set is not
 the culprit. The live suspect is that <code>-ln b</code> is not the per-bond energy.</p>
-<p><strong>(c) The ordering gap barely touches B</strong> -> see <code>qou-48is</code>.
+<p><strong>(c) The ordering gap barely touches B</strong> -> see <a href="../qou-48is/"><code>qou-48is</code></a>.
 <strong>(d) The missing term is the symmetry energy</strong> — measured at -0.804, and
-the route I pointed it at is CLOSED. <strong>CORRECTED 2026-09-04, same day.</strong> <code>qou-ubsl</code> is <strong>completed and closed</strong>,
+the route I pointed it at is CLOSED. <strong>CORRECTED 2026-09-04, same day.</strong> <a href="../qou-ubsl/"><code>qou-ubsl</code></a> is <strong>completed and closed</strong>,
 and I promoted it off its title without reading its body. It is closed twice
 over, and the first reason is <em>this arc's own Lean result</em>: the trace annihilates
 every partition with <code>ℓ(λ) > 2</code> (<code>QOU/Hecke/RowCap.lean</code>), so the SU(4)-
@@ -1264,7 +1264,7 @@ dominant shape IS the symmetry energy (−0.804). What is <em>not</em> true is t
 points at a live route: the natural algebraic source is structurally forbidden.
 That is worse news than "top lead", not better — the symmetry energy is a named
 gap with <strong>no available route</strong>, and the tractable open item is back to the
-2.656 scale factor (<code>qou-59j5</code>).</p>
+2.656 scale factor (<a href="../qou-59j5/"><code>qou-59j5</code></a>).</p>
 <blockquote>
 <p>🛑 <strong>SUPERSEDED 2026-09-05.</strong> There IS a route — the p-n interface count — and
 it is <strong>sign-locked</strong> rather than absent. A bond sum is additive in
@@ -1274,11 +1274,11 @@ sign is backwards structurally. <code>√(b_pp·b_nn) = 1/[2]_q</code> exactly, 
 is <code>h²/(2[2]_q)</code> (the Hecke parameter itself), and the crossing weight
 <code>1/(q²+1)</code> is <code>½</code> only at <code>q = 1</code> — the corpus sits <strong>11.7 %</strong> above it.
 <code>QOU/Hecke/SymmetrySignAmGm.lean</code> (7 decls),
-<code>qbeta_symmetry_sign_is_am_gm_locked_probe.py</code>, bean <code>qou-i01a</code>. A repair must
+<code>qbeta_symmetry_sign_is_am_gm_locked_probe.py</code>, bean <a href="../qou-i01a/"><code>qou-i01a</code></a>. A repair must
 move ONE quantity: the convex weight <code>w</code> below <code>1/(q²+1)</code>.</p>
 </blockquote>
 <h2>Independent corroboration from main — <code>pn-bond-cannot-be-extremal</code> (merged 2026-09-04)</h2>
-<p>A sibling landed <code>folio/quantum-observable-universe/mass-theory/pn-bond-cannot-be-extremal.md</code>
+<p>A sibling landed <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/pn-bond-cannot-be-extremal.md"><code>folio/quantum-observable-universe/mass-theory/pn-bond-cannot-be-extremal.md</code></a>
 reaching the same defect from <code>A = 2</code> instead of from 2548 nuclides, with the
 same numbers: <code>L_pp = 0.489899</code>, <code>L_pn = 0.676822</code>, <code>L_nn = 0.907262</code>, and
 <code>alpha = 2.0507 MeV</code> — which is exactly this arc's <code>E_0.|ln z|</code>, so the two
@@ -1299,12 +1299,12 @@ sign. Structural at <code>A = 2</code>; measured at <code>-0.15</code> vs <code>
 from unbound — but that does not excuse the ORDER, which comes from the
 averaging convention and would survive into a spin-resolved theory keeping the
 same letter.</p>
-<h2>2026-09-04 (qou-hfjc) — the wrong-signed asymmetry has a derived explanation: it is the writhe factor nu^e of the UN-normalised trace. The forced link-invariant normalisation (nu = q⁻², mu = [2]_q, both from the two Markov moves) gives every single-crossing bond the weight q/(q²+1), so κ_derived = 0 identically and the law is pure bond counting — the shape this bean measured as empirically best (p5–p95 1.1809, reproduced to 5 figures). Lean sorry-free; see docs/audits/2026-09-04-forced-link-normalisation-bond-counting.md.</h2>
+<h2>2026-09-04 (<a href="../qou-hfjc/">qou-hfjc</a>) — the wrong-signed asymmetry has a derived explanation: it is the writhe factor nu^e of the UN-normalised trace. The forced link-invariant normalisation (nu = q⁻², mu = [2]_q, both from the two Markov moves) gives every single-crossing bond the weight q/(q²+1), so κ_derived = 0 identically and the law is pure bond counting — the shape this bean measured as empirically best (p5–p95 1.1809, reproduced to 5 figures). Lean sorry-free; see docs/audits/2026-09-04-forced-link-normalisation-bond-counting.md.</h2>
 <h2>2026-09-05 — synthesis landed</h2>
-<p><code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code> §6 item 2 carries this
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-binding-law-arc-synthesis.md"><code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code></a> §6 item 2 carries this
 bean's result: the derived isospin asymmetry has the wrong sign and layout-free
 bond counting beats every isospin-resolved variant. Recorded there alongside the
-route the corpus has already CLOSED for the symmetry energy (<code>qou-ubsl</code>: the
+route the corpus has already CLOSED for the symmetry energy (<a href="../qou-ubsl/"><code>qou-ubsl</code></a>: the
 <code>l(lambda) > 2</code> row cap gives SU(4) labels zero weight), which is why the
 dominant missing term has no obvious algebraic source. That is the honest
 headline of what remains.</p>
@@ -1324,10 +1324,10 @@ net-negative as built and net-POSITIVE swapped, and this bean's headline needs
 that qualifier.</p>
 <p>Also corrected: this bean's asymmetry coefficient <code>2(q_0-1) = 0.21996</code> is the
 FIRST-ORDER value. The exact one is <code>2 ln q_0 = 0.2086814</code> — from
-<code>b_pp = q^2/[2]_q</code>, <code>b_nn = q^-2/[2]_q</code> (<code>qou-xf14</code>), the bond energies are
+<code>b_pp = q^2/[2]_q</code>, <code>b_nn = q^-2/[2]_q</code> (<a href="../qou-xf14/"><code>qou-xf14</code></a>), the bond energies are
 <code>ln[2]_q -/+ 2 ln q</code> identically. Use the exact value.</p>
-<p>Full working and the unpinnedness result: <code>qou-y2np</code>.</p>
-<h2>2026-09-04 (qou-yau0) — one row revised on the artifact-free law: the residual's asymmetry correlation is −0.6965 (not −0.804) and the surface correlation is −0.298 (not −0.178) once the writhe artifact is removed; 'wrong by 4×' becomes 2.3×, and the surface term is a live lead again. Control reproduces the un-normalised numbers to 3 dp. docs/audits/2026-09-04-normalised-law-residual-shape.md.</h2>
+<p>Full working and the unpinnedness result: <a href="../qou-y2np/"><code>qou-y2np</code></a>.</p>
+<h2>2026-09-04 (<a href="../qou-yau0/">qou-yau0</a>) — one row revised on the artifact-free law: the residual's asymmetry correlation is −0.6965 (not −0.804) and the surface correlation is −0.298 (not −0.178) once the writhe artifact is removed; 'wrong by 4×' becomes 2.3×, and the surface term is a live lead again. Control reproduces the un-normalised numbers to 3 dp. docs/audits/2026-09-04-normalised-law-residual-shape.md.</h2>
 <h2>2026-09-05 (later) — SECOND supersession: the corpus already HAS a T(T+1)/A term</h2>
 <p>Independent of the AM-GM finding above. <code>mass-theory</code> carries the Wigner energy
 <code>-Delta_W . T(T+1)/A</code>, built from SELF-CONJUGATE shadow prices
@@ -1339,7 +1339,7 @@ the mechanism.</p>
 cap <code>l &#x3C;= 2</code> leaves exactly three self-conjugate shapes -- <code>(1)</code>, <code>(2,1)</code>,
 <code>(2,2)</code>, none at any level >= 5. Of the two the mechanism names, <code>(2,2)</code>
 survives and <code>(3,1,1)</code> has zero Markov weight. <strong>Whether <code>y_lambda = 0</code> forces
-<code>C_lambda = 0</code> is NOT established</strong> and is not assumed. <code>qou-a5jk</code>.</p>
+<code>C_lambda = 0</code> is NOT established</strong> and is not assumed. <a href="../qou-a5jk/"><code>qou-a5jk</code></a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

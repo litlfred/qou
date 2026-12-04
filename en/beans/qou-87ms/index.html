@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T21:20:58Z">2026-08-08 21:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:35Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The gap</h2>
-<p><code>scripts/check-sidecars.sh</code> builds its file list from the <strong>working tree only</strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> builds its file list from the <strong>working tree only</strong>:</p>
 <pre><code class="language-bash">mapfile -t files &#x3C; &#x3C;( { git diff --name-only HEAD; git diff --cached --name-only; } | sort -u )
 [ "${#files[@]}" -eq 0 ] &#x26;&#x26; { echo "check-sidecars: no changed files."; exit 0; }
 </code></pre>
@@ -1235,11 +1235,11 @@ working tree, not about the branch.</p>
 agent's own verification the merge gate (CI auto-triggers are disabled
 repo-wide), and <code>check-sidecars</code> is one of the three legs named there.</p>
 <h2>Observed instance</h2>
-<p>PR #4791 (<code>qou-qint</code>) reported <code>check-sidecars.sh</code> → <em>clean</em> in its description.
+<p><a href="https://github.com/litlfred/qou/pull/4791">PR #4791</a> (<a href="../qou-qint/"><code>qou-qint</code></a>) reported <code>check-sidecars.sh</code> → <em>clean</em> in its description.
 Checking the sidecars directly instead showed <strong>4 of 4</strong> affected content-block
 sidecars were stale — <code>source_hashes.lean</code> still recorded main's hashes, and the
 same hashes were verifiably <em>fresh</em> on <code>origin/main</code>, so the branch really had
-staled them. Fixed there in <code>1f671248</code>; the checker had not been wrong, it had
+staled them. Fixed there in <a href="https://github.com/litlfred/qou/commit/1f671248"><code>1f671248</code></a>; the checker had not been wrong, it had
 simply never been asked about those files.</p>
 <h2>Suggested fix</h2>
 <p>Give the script an explicit range mode so it can gate a branch, e.g.</p>
@@ -1253,18 +1253,18 @@ says "sidecars clean" means it.</p>
 that anything else complies</em>:</p>
 <ul>
 <li>
-<p><code>qou-q7cm</code> — §7c mixing in <code>GaugeFieldFluidDynamics</code> / <code>MassComputationChainRoadmap</code>,
+<p><a href="../qou-q7cm/"><code>qou-q7cm</code></a> — §7c mixing in <code>GaugeFieldFluidDynamics</code> / <code>MassComputationChainRoadmap</code>,
 pre-existing but only surfaced when the files were touched.</p>
 </li>
 <li>
-<p><code>qou-orph</code> / <code>qou-k448</code> — orphan library Lean modules nothing checks
-(e.g. <code>braids-and-knots/chi-std-pernucleon-closed-form.lean</code>, red on main).</p>
+<p><a href="../qou-orph/"><code>qou-orph</code></a> / <a href="../qou-k448/"><code>qou-k448</code></a> — orphan library Lean modules nothing checks
+(e.g. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean"><code>braids-and-knots/chi-std-pernucleon-closed-form.lean</code></a>, red on main).</p>
 </li>
 <li>
-<p><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</p>
+<p><strong>Round 97 (<a href="https://github.com/litlfred/qou/issues/8432"><code>litlfred/qou#8432</code></a>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/e883e42fdde30a6d22e385b72041c6f52899312f"><code>e883e42fdde30a6d22e385b72041c6f52899312f</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/56d66b28962228fdc58ad152218bdd3754f7c059"><code>56d66b28962228fdc58ad152218bdd3754f7c059</code></a>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</p>
 </li>
 </ul>
-<p>Verified on origin/main (8ec51e68547): scripts/check-sidecars.sh (via scripts/lib/changed-files.sh, 5731038f3bc &#x26; #5495) unions merge-base diff origin/main...HEAD with working-tree diffs and reports explicit scope.</p>
+<p>Verified on origin/main (8ec51e68547): scripts/check-sidecars.sh (via scripts/lib/changed-files.sh, 5731038f3bc &#x26; <a href="https://github.com/litlfred/qou/issues/5495">#5495</a>) unions merge-base diff origin/main...HEAD with working-tree diffs and reports explicit scope.</p>
 
 
 </section>

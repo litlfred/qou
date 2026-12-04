@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-20T11:53:39Z">2026-07-20 11:53 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:10Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1224,10 +1224,10 @@ details.bb-more > .bb-log-list {
 <p><strong>Progress 2026-07-20 (reduction):</strong> residue_logDeriv_eq_order reduced from a full sorry to ONE residual sorry (the global closed-disc factorization). 3 new sorry-free analytic bricks: logDeriv_zpow_sub_mul_split, inv_two_pi_I_mul_integral_nat_sub_center_inv, circleIntegral_logDeriv_eq_zero_of_analyticOnNhd. Residue-computation tail (split + integrate + cancel) is sorry-free. lean-direct exit 0 (3 intended sorries). Commit 63b97ba4.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — Full Sorry-Free Verification &#x26; Cleared-Denominator LogDeriv Order Split (PR #8157)</h2>
+<h2>2026-11-16 — Full Sorry-Free Verification &#x26; Cleared-Denominator LogDeriv Order Split (<a href="https://github.com/litlfred/qou/pull/8157">PR #8157</a>)</h2>
 <ul>
 <li>Verified that <code>QOU.Mathlib.ArgumentPrinciple</code> (<code>residue_logDeriv_eq_order</code>, <code>argument_principle</code>, <code>entire_zero_count</code>) is 100% sorry-free on <code>main</code> via <code>MeromorphicOn.extract_zeros_poles</code>, and added the generic-ring cleared-denominator Leibniz logarithmic-derivative order decomposition <code>logDeriv_factor_cleared_identity</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/FrobeniusHopfMarkovBridge.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>, generic <code>CommRingOps R</code> per §7c).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <code>16f8c01498462170d1ad98f5b5426233d3feea7d</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <a href="https://github.com/litlfred/qou/commit/16f8c01498462170d1ad98f5b5426233d3feea7d"><code>16f8c01498462170d1ad98f5b5426233d3feea7d</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

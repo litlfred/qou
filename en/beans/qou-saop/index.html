@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 depth of <strong>15</strong>. Its committed witness (2026-06-02) recorded the first
 differing u-exponent as 15 and the verdict
 <code>FIRST-DIFFERING-EXPONENT (Test F)</code>.</p>
-<p>Its upstream <code>habiro/habiro-coefficients-atomic.witness.json</code> was regenerated
-on 2026-08-26 by <code>126edfa8929</code> ("fix(precision): a float64 q_0 in the Habiro
+<p>Its upstream <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>habiro/habiro-coefficients-atomic.witness.json</code></a> was regenerated
+on 2026-08-26 by <a href="https://github.com/litlfred/qou/commit/126edfa8929"><code>126edfa8929</code></a> ("fix(precision): a float64 q_0 in the Habiro
 witness"). The downstream was never re-run. Re-running it now:</p>
 <table>
 <thead>
@@ -1265,14 +1265,14 @@ by the drain.</p>
 <p>The witness's <strong>only</strong> assertion was
 <code>depth15_interpretation_tests_completed: computed=6, expected=6</code>. A constant
 cannot contradict a conclusion, so <code>allPassed</code> stayed <code>true</code> across a complete
-reversal of the probe's finding. This is the sharpest instance of <code>qou-26f2</code>
+reversal of the probe's finding. This is the sharpest instance of <a href="../qou-26f2/"><code>qou-26f2</code></a>
 found so far: elsewhere the tautology concealed a number, here it concealed
 the verdict.</p>
-<p>It is also a second instance of <code>qou-2364</code>'s class — a witness stale against a
-regenerated upstream — and of <code>qou-5k8x</code>'s mechanism, since nothing declared
+<p>It is also a second instance of <a href="../qou-2364/"><code>qou-2364</code></a>'s class — a witness stale against a
+regenerated upstream — and of <a href="../qou-5k8x/"><code>qou-5k8x</code></a>'s mechanism, since nothing declared
 the edge that would have flagged it.</p>
 <h2>Fixed already</h2>
-<p>The assertion is drained (commit <code>0e196b9cfd6</code>) and replaced by two genuinely
+<p>The assertion is drained (commit <a href="https://github.com/litlfred/qou/commit/0e196b9cfd6"><code>0e196b9cfd6</code></a>) and replaced by two genuinely
 disjoint routes: tests recorded in witness data against <code>test_*</code> functions
 defined, and Test A's min-degree against Test F's first-differing exponent
 ("equal by linearity; computed by disjoint code paths"). The regenerated
@@ -1295,7 +1295,7 @@ them.</p>
 <p>The bean left two readings live. It is the first: <strong>u^4 is right; u^15 was the
 convention-C answer.</strong> Established by matching the polynomial, not by argument.</p>
 <h3>First, a correction to this bean's own attribution</h3>
-<p>It blamed <code>126edfa8929</code> (2026-08-26, "fix(precision): a float64 q_0 in the
+<p>It blamed <a href="https://github.com/litlfred/qou/commit/126edfa8929"><code>126edfa8929</code></a> (2026-08-26, "fix(precision): a float64 q_0 in the
 Habiro witness"). <strong>That commit did not change a single coefficient.</strong> Its
 entire diff to the upstream witness is:</p>
 <pre><code>timestamp, scriptHash, scriptCommitSha, commitSha, computedAt
@@ -1307,7 +1307,7 @@ and the witness was recording a float64 where the exact decimal belonged. It is
 provenance-only. Characterising it as a "convention C→D regeneration" was
 wrong, and it came from reading the subject line instead of the diff.</p>
 <h3>What actually changed it</h3>
-<p><code>f392d75408e</code> (2026-08-18): <strong>"regen(D-only): atomic witness unmixed, family
+<p><a href="https://github.com/litlfred/qou/commit/f392d75408e"><code>f392d75408e</code></a> (2026-08-18): <strong>"regen(D-only): atomic witness unmixed, family
 migrated — and Φ_k structure does not survive"</strong>, under the owner directive
 <em>"no C family. D only."</em> That commit records the p−n difference under D:</p>
 <pre><code>u^4(u^2-u+1)(u^2+u+1)(u^4-u^2+1)(u^32+3u^20-2u^16+3u^12-4u^8+3u^4-2)
@@ -1322,7 +1322,7 @@ was stale. The probe was simply never re-run.</p>
 migration broke anything: that commit anticipated exactly this, saying the Φ_k
 mirror structure does not survive under D and that the differences "carry no
 cyclotomic content".</p>
-<h3>A third species of the qou-26f2 defect, fixed here</h3>
+<h3>A third species of the <a href="../qou-26f2/">qou-26f2</a> defect, fixed here</h3>
 <p>Beyond the drained assertion, the probe <strong>hardcoded its own conclusion into
 its output</strong>. <code>interpretation_categorical</code> was a fixed string asserting u^15,
 returned in the same dict as <code>first_differing_exponent: 4</code> and
@@ -1358,13 +1358,13 @@ print, the QA sidecar's five self-references, <code>q0-anchor-missing-baseline.j
 clean: 2 assertions, both passing, witness at the new path with
 <code>computation: qbeta-habiro-pn-split-depth</code>.</p>
 <h2>What was deliberately NOT renamed</h2>
-<p><code>docs/audits/2026-05-31-qbeta-habiro-depth15-interpretation.md</code> keeps its
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-31-qbeta-habiro-depth15-interpretation.md"><code>docs/audits/2026-05-31-qbeta-habiro-depth15-interpretation.md</code></a> keeps its
 filename. It is a <strong>dated record of what was true on that date under
 convention C</strong>, and renaming a dated audit falsifies history — the finding was
 correct when made. Three sibling audits link to it by that filename and those
 links stay valid.</p>
 <p>Instead it gained a superseded banner at the top: the u^4 polynomial, the
-provenance (<code>f392d75408e</code>, "no C family. D only."), the verdict change to
+provenance (<a href="https://github.com/litlfred/qou/commit/f392d75408e"><code>f392d75408e</code></a>, "no C family. D only."), the verdict change to
 UNCLEAR, and two further C-only statements flagged — the cyclotomic reading
 <code>(u−1)(u+1) = Φ_1·Φ_2</code> (the same migration found all four Φ_k multiplicities
 are 0 on all seven pairs) and the seven candidate interpretations, which

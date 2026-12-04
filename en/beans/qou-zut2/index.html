@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T20:05:49Z">2026-08-24 20:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:40Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1272,7 +1272,7 @@ corpus already carries, not merely from an assertion.</p>
 </li>
 <li>
 <p><strong>Resolution 1 (root of unity) is forbidden by axiom, twice over.</strong>
-<code>fluid-dynamics/root-of-unity-truncation.md:24</code>: "The governing QOU axiom
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/root-of-unity-truncation.md#L24"><code>fluid-dynamics/root-of-unity-truncation.md:24</code></a>: "The governing QOU axiom
 rigorously demands that q remains <strong>not</strong> a root of unity."
 <code>def:substrate-parameter</code>'s authorNote carries "not a root of unity" as an
 archimedean predicate on <code>ArchimedeanSubstrateField</code>. And there is no q to
@@ -1350,9 +1350,9 @@ contradiction. Resolution (a) of the three listed above, confirmed by
 computation rather than chosen.</p>
 <p>No CategoryTheory.Abelian.Ext needed — the direct computation also sidesteps
 ProjectiveResolution being absent from this Mathlib.</p>
-<p>CAVEAT SPLIT OUT to bean qou-oyty: the answer is normalisation-dependent. The
+<p>CAVEAT SPLIT OUT to bean <a href="../qou-oyty/">qou-oyty</a>: the answer is normalisation-dependent. The
 corpus carries two Hecke relations and the other one gives Z[i], not Z. Do not
-quote "= Z" without saying which relation is meant. qou-oyty option 3 is the one
+quote "= Z" without saying which relation is meant. <a href="../qou-oyty/">qou-oyty</a> option 3 is the one
 that could change a physics claim.</p>
 <hr>
 <h2>CORRECTION 2026-08-24 — the "dissolves" verdict above does not hold for this block</h2>
@@ -1368,7 +1368,7 @@ under A. The block that <em>defines</em> H_n(R,q) for this corpus,
 proposition — names the channels "symmetric, eigenvalue q" and "antisymmetric,
 eigenvalue -q^-1". That is convention B. Under B the ideal is
 (q + q^-1) = (q^2 + 1) and the answer is Z[i], not Z. This is exactly
-<code>qou-oyty</code> option 3, and the answer to it is: yes, the mixed-channel argument
+<a href="../qou-oyty/"><code>qou-oyty</code></a> option 3, and the answer to it is: yes, the mixed-channel argument
 needs B, so the value is Z[i] and the pi_3(S^2) = Z generator claim fails —
 Z[i] is Z^2 as a group with no distinguished generator.</p>
 <p><strong>2. Ring.</strong> Even granting A, the "different fibres" defence relocates the
@@ -1427,15 +1427,15 @@ that Ext^1 supplies no obstruction. Four content files in total:
 <code>composite-crossing-sublimation-criteria.{md,ts}</code>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h3>Progress Update (Round 68 — PR litlfred/qou#8356)</h3>
+<h3>Progress Update (Round 68 — PR <a href="https://github.com/litlfred/qou/issues/8356">litlfred/qou#8356</a>)</h3>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<code>2c058b5e380e076d0aec9233aad57fa6af43d018</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<a href="https://github.com/litlfred/qou/commit/2c058b5e380e076d0aec9233aad57fa6af43d018"><code>2c058b5e380e076d0aec9233aad57fa6af43d018</code></a>)</li>
 <li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</li>
 <li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8356, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "beans: record the Hecke-normalisation caveat (qou-oyty) and resolve qou-zut2"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8356">#8356</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "beans: record the Hecke-normalisation caveat (<a href="../qou-oyty/">qou-oyty</a>) and resolve <a href="./">qou-zut2</a>"). The work may be partly or fully done. Read the bean before you close it.</p>
 <p>Verified on origin/main (8ec51e68547): heckeSES_isSplit proved sorry-free in information-theory/phase-transition-boundary.lean and synced across phase-transition blocks in 268c2963a59, b113bc920e1, f7e8f7f71e7.</p>
 
 

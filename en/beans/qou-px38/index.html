@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T22:56:20Z">2026-09-12 22:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:21Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The finding</h2>
 <p><code>hecke_core_legacy.unified_iterative_correction_jet</code> still applies the sign gate
-that #7253 removed from <code>unified_iterative_correction</code>, in two places:</p>
+that <a href="https://github.com/litlfred/qou/issues/7253">#7253</a> removed from <code>unified_iterative_correction</code>, in two places:</p>
 <ul>
 <li>the linear terms — <code>tight = (tr_sign &#x3C;= 0)</code>, <code>gated = cumul if tight else 0.0</code>;</li>
 <li>the conjugate-pair cross terms — <code>if tight</code> / <code>if tight_either</code>, gating both
@@ -1230,13 +1230,13 @@ the self-conjugate <code>h/2</code> coupling and the pair-sum <code>h</code> cou
 </ul>
 <p>Its own docstring states the mechanism as <em>"complementary slackness gate on
 final trace sign"</em>. That justification is <strong>refuted sorry-free</strong> in
-<code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (PR #7251) — four
-mismatches plus a scope-(b) invariant; see bean <code>qou-21oc</code>.</p>
+<code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (<a href="https://github.com/litlfred/qou/pull/7251">PR #7251</a>) — four
+mismatches plus a scope-(b) invariant; see bean <a href="../qou-21oc/"><code>qou-21oc</code></a>.</p>
 <h2>Why it was NOT changed</h2>
 <p><strong>Zero code callers tree-wide.</strong> Measured 2026-09-12 across the whole repo
 (excluding sibling agent worktrees): the only occurrences of the name outside
 its own definition are in <code>.beans/</code>, one audit doc, and
-<code>docs/audits/2026-05-24-hecke-core-canonical-audit.md</code>, which classifies it at
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-24-hecke-core-canonical-audit.md"><code>docs/audits/2026-05-24-hecke-core-canonical-audit.md</code></a>, which classifies it at
 row 63 as <strong>EXPLORATORY</strong> with <em>"no canonical caller"</em> (rows 8, 59 and 61 name
 <code>partition_jet_depth</code>, <code>_jet_witness_path</code> and <code>_contrib_single_partition</code> as
 utilities of it, all likewise EXPLORATORY).</p>
@@ -1248,16 +1248,16 @@ bean, so the gate's survival there is not read as evidence it is justified.</p>
 produces is published; or (b) the function is retired outright, which is the
 likelier disposition given the 2026-05-24 audit's classification. <strong>Do not close
 this by deleting the function without checking (a) first.</strong></p>
-<p>Related: <code>qou-ai7v</code> (the q-Gaussian tier, same argument, also unchanged),
-<code>qou-21oc</code> (the gate drop).</p>
-<h2>Progress Update (PR #8336)</h2>
+<p>Related: <a href="../qou-ai7v/"><code>qou-ai7v</code></a> (the q-Gaussian tier, same argument, also unchanged),
+<a href="../qou-21oc/"><code>qou-21oc</code></a> (the gate drop).</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>03d44f353473173a3c5099bb1c73d25e13571021</code> -> <code>ece176bc167f5646b3158b046f0540fa97d681a7</code>) in PR #8336.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/03d44f353473173a3c5099bb1c73d25e13571021"><code>03d44f353473173a3c5099bb1c73d25e13571021</code></a> -> <a href="https://github.com/litlfred/qou/commit/ece176bc167f5646b3158b046f0540fa97d681a7"><code>ece176bc167f5646b3158b046f0540fa97d681a7</code></a>) in <a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>.</li>
 </ul>
 <h2>Round 77 Progress (2026-11-17T12:34:08Z)</h2>
 <ul>
-<li>Advanced in PR <code>litlfred/qou#8342</code> (branch <code>feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1</code>, head <code>5cf054672f4eaf9dc177beab1666e1bca45dbc19</code>).</li>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8342"><code>litlfred/qou#8342</code></a> (branch <code>feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/5cf054672f4eaf9dc177beab1666e1bca45dbc19"><code>5cf054672f4eaf9dc177beab1666e1bca45dbc19</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:24:54Z">2026-08-21 21:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:31:33Z">2026-11-22 21:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while draining the small-category vacuity tranche (qou-h3ly) in PR #5408 — NOT one of the 22 ledger defects; a separate, worse problem in the same file.</p>
-<p><strong>The file did not compile on main.</strong> <code>git show origin/main:...c-equals-bar-iff-all-1dim.lean</code> + lean-direct gives <strong>5 errors</strong>, all pre-existing. Four were tactic failures (<code>omega</code> cannot see <code>Nat.factorial</code> or <code>^</code>) and were repaired in #5408:</p>
+<p>Found while draining the small-category vacuity tranche (<a href="../qou-h3ly/">qou-h3ly</a>) in <a href="https://github.com/litlfred/qou/pull/5408">PR #5408</a> — NOT one of the 22 ledger defects; a separate, worse problem in the same file.</p>
+<p><strong>The file did not compile on main.</strong> <code>git show origin/main:...c-equals-bar-iff-all-1dim.lean</code> + lean-direct gives <strong>5 errors</strong>, all pre-existing. Four were tactic failures (<code>omega</code> cannot see <code>Nat.factorial</code> or <code>^</code>) and were repaired in <a href="https://github.com/litlfred/qou/issues/5408">#5408</a>:</p>
 <ul>
 <li><code>h2_all_one_dim</code>, <code>h3_has_multidim</code> -> <code>decide</code></li>
 <li><code>two_only_unit_squares</code> -> bound <code>a,b &#x3C;= 1</code> by <code>nlinarith</code>, then <code>omega</code></li>
@@ -1229,7 +1229,7 @@ details.bb-more > .bb-log-list {
 </ul>
 <p><strong>The fifth is a false statement.</strong> <code>c_equals_bar_on_one_dim_eigenvalue_neg_q_inv (q h : ℤ) (hdef : h = q - (-q)) : (-q) - h = q</code>. From <code>hdef</code>, <code>h = 2q</code>; LHS <code>= -3q</code>; <code>-3q = q</code> iff <code>q = 0</code>. False for every non-zero q. Removed with the arithmetic recorded at the site (not weakened — Strict Lean Discipline §10).</p>
 <p><strong>Root cause is the model.</strong> The file encodes multiplicative Hecke eigenvalues additively over ℤ with <code>q⁻¹</code> as <code>-q</code>. Then <code>q</code> and <code>-q⁻¹</code> BOTH map to <code>q</code>, so the second eigenvalue case is not expressible as a claim distinct from the first. No sign fix works.</p>
-<p><strong>Real fix:</strong> restate both eigenvalue cases in the genuine multiplicative setting — <code>q : Rˣ</code> over <code>[CommRing R]</code>, as <code>mass-theory/meson-kaon-pion-hecke-seifert.lean</code> does with <code>chi_21</code> — and derive <code>C = bar</code> on the two eigenvalues <code>{q, -q⁻¹}</code> there. Then re-check whether the surviving <code>_eigenvalue_q</code> companion is saying what it appears to.</p>
+<p><strong>Real fix:</strong> restate both eigenvalue cases in the genuine multiplicative setting — <code>q : Rˣ</code> over <code>[CommRing R]</code>, as <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/meson-kaon-pion-hecke-seifert.lean"><code>mass-theory/meson-kaon-pion-hecke-seifert.lean</code></a> does with <code>chi_21</code> — and derive <code>C = bar</code> on the two eigenvalues <code>{q, -q⁻¹}</code> there. Then re-check whether the surviving <code>_eigenvalue_q</code> companion is saying what it appears to.</p>
 <p><strong>Wider signal:</strong> a content-block Lean sibling sat broken on main with 5 errors. Nothing caught it — library/sibling Lean has no <code>.qa.json</code> and CI is dispatch-only, so per AGENTS 'QA is agent-owned' this is exactly the class the agent-side gate exists to catch.</p>
 <h2>2026-08-22 — REAL FIX LANDED: both eigenvalue cases restated multiplicatively</h2>
 <p>The "real fix" this bean specified is done. Added a <code>Multiplicative</code> section to
@@ -1245,7 +1245,7 @@ prescribed (following mass-theory/meson-kaon-pion-hecke-seifert.lean):</p>
 which is why the second case could not be stated there and why a false theorem slipped in. In the
 multiplicative setting the two are provably distinct exactly when q² ≠ -1, so the two C = bar claims
 are genuinely separate statements — and both hold.</p>
-<p>Verified: lean-direct <strong>exit 0</strong> on the whole file (the four #5408 tactic repairs still hold);
+<p>Verified: lean-direct <strong>exit 0</strong> on the whole file (the four <a href="https://github.com/litlfred/qou/issues/5408">#5408</a> tactic repairs still hold);
 sorry-free; <code>#print axioms</code> on all three new decls gives only [propext] / [propext, Quot.sound] —
 no sorryAx, no Classical.choice. Sidecar refreshed via qa-sweep: md/ts/lean hashes in sync,
 0 stale criteria.</p>
@@ -1258,7 +1258,7 @@ it just does not apply to a content-block sibling like this one.</p>
 encoding) but is now superseded by the multiplicative section, and is marked as such at the site.</p>
 <h2>2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>, main 3c4c98fcc.
-Done on main: the false theorem <code>c_equals_bar_on_one_dim_eigenvalue_neg_q_inv</code> is absent from <code>knots-particles-confinement/c-equals-bar-iff-all-1dim.lean</code> (and from every <code>.lean</code> file), as is the superseded additive toy. Nothing left to do.</p>
+Done on main: the false theorem <code>c_equals_bar_on_one_dim_eigenvalue_neg_q_inv</code> is absent from <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/c-equals-bar-iff-all-1dim.lean"><code>knots-particles-confinement/c-equals-bar-iff-all-1dim.lean</code></a> (and from every <code>.lean</code> file), as is the superseded additive toy. Nothing left to do.</p>
 <h2>2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>. Checked against docs/coordination/owner-rulings.md on origin/main.</p>
 <p>Verdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings.</p>

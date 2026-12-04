@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T10:15:38Z">2026-09-06 10:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:18Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the qou-hu1f regeneration pass. Pre-existing: fails identically under both intra orderings.</p>
+<p>Surfaced by the <a href="../qou-hu1f/">qou-hu1f</a> regeneration pass. Pre-existing: fails identically under both intra orderings.</p>
 <h2>Measured</h2>
 <pre><code>proton (Z=1, N=0, n=3, |word|=11, |partitions|=3)
   ord_min  = -18    (λ_min = (2,1))
@@ -1296,16 +1296,16 @@ once every atom runs rather than stopping at the first mismatch.)</p>
 <p>The top-level assertion still fails, correctly — the two laws do disagree.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 47 Execution Update (2026-11-16, PR #8152)</h2>
+<h2>Round 47 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8152">https://github.com/litlfred/qou/pull/8152</a> (<a href="https://github.com/litlfred/qou/commit/d0d9e522bf023310f599b4d6724b0703e39ccbd4"><code>d0d9e522bf023310f599b4d6724b0703e39ccbd4</code></a>)</li>
 <li><strong>Verification &#x26; self-test:</strong>
 <ul>
 <li>Confirmed the 2026-09-07 updates (<code>measured_law_fit</code> <code>16Z + 20N + 2</code> vs <code>18Z + 21N + 1</code> with gap <code>2Z + N - 1</code>, <code>n=15, 18</code> <code>KeyError</code> diagnostics, and string-formatted <code>elapsed_sec</code> / <code>computed</code>) are live on <code>main</code>.</li>
-<li>Added <code>--self-test</code> / <code>--selftest</code> to <code>computations/per_irrep_pole_atom_crystal.py</code> verifying proton (<code>pole_u = 18</code> vs <code>19</code>) and deuteron (<code>pole_u = 38</code> vs <code>40</code>) without overwriting the witness.</li>
+<li>Added <code>--self-test</code> / <code>--selftest</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_irrep_pole_atom_crystal.py"><code>computations/per_irrep_pole_atom_crystal.py</code></a> verifying proton (<code>pole_u = 18</code> vs <code>19</code>) and deuteron (<code>pole_u = 38</code> vs <code>40</code>) without overwriting the witness.</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8152 merge and owner decision on the <code>16Z + 20N + 2</code> vs <code>18Z + 21N + 1</code> convention.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8152">PR #8152</a> merge and owner decision on the <code>16Z + 20N + 2</code> vs <code>18Z + 21N + 1</code> convention.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

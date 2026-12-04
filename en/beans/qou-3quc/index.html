@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:13:18Z">2026-08-21 21:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:36Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1235,8 +1235,8 @@ its smallest exact form, and is what makes the identities non-vacuous.</p>
 NO hook lengths, arms, legs, standard/semistandard tableaux, or hook-length
 formula (probed by name, all absent). This corpus supplies Partition.hookLength
 and qDim itself, so the missing piece is the SYT count and its hook formula --
-already tracked by qou-8dhg (numSYT_mul_hookProduct), qou-phl4
-(YoungTableauStandard 3 cited sorries) and qou-apqw. DO NOT duplicate those;
+already tracked by <a href="../qou-8dhg/">qou-8dhg</a> (numSYT_mul_hookProduct), <a href="../qou-phl4/">qou-phl4</a>
+(YoungTableauStandard 3 cited sorries) and <a href="../qou-apqw/">qou-apqw</a>. DO NOT duplicate those;
 this bean depends on them.</li>
 <li>The graded decomposition of the coinvariant algebra (Chevalley/Steinberg) --
 the actual content of the identity. Nothing in Mathlib or the corpus.</li>
@@ -1250,7 +1250,7 @@ not scale to general n -- it is per-partition -- but it is the right shape for
 extending the concrete range cheaply (n = 5, 6 are mechanical).</p>
 <p>DISCARDED APPROACH, recorded so it is not retried: an earlier draft introduced its
 own balQInt/balQFact. Discarded on finding qBracket is DEFINITIONALLY the same
-object. A second q-bracket would be exactly the divergence surface qou-m7py removed
+object. A second q-bracket would be exactly the divergence surface <a href="../qou-m7py/">qou-m7py</a> removed
 from the Rust engine.</p>
 <p>SIDE OBSERVATION (not fixed here): qDim/qBracket are R-specialised upstream in
 QPartitionCombinatorics although purely algebraic -- AGENTS.md section 7c would
@@ -1278,14 +1278,14 @@ a genuinely decidable finite computation).</p>
 which is the actual mathematical content of the identity. Nothing in Mathlib
 or the corpus.</li>
 <li>an induction over Finset-many partitions of n.
-The dependency on qou-8dhg / qou-phl4 / qou-apqw is therefore WEAKER than stated:
+The dependency on <a href="../qou-8dhg/">qou-8dhg</a> / <a href="../qou-phl4/">qou-phl4</a> / <a href="../qou-apqw/">qou-apqw</a> is therefore WEAKER than stated:
 those sharpen the SYT layer, but the general-n proof is not waiting on them.</li>
 </ul>
 <p>PATTERN WORTH RECORDING: three times this arc I wrote 'the corpus lacks X' after
 checking only the obvious upstream -- the Webster-Williamson citation (it was
 cited), qBracket (it existed, definitionally identical to my draft's balQInt),
 and now #SYT. Grep content/**/*.lean before writing a scope note.</p>
-<h2>2026-08-29 — n=3 template established (qou-sf1t / PR pending)</h2>
+<h2>2026-08-29 — n=3 template established (<a href="../qou-sf1t/">qou-sf1t</a> / PR pending)</h2>
 <p>The Molien&#x3C;->Jones-Markov identification is now EXACT for n=3: y_lambda =
 M_nu(u=q^2, t=qz/(q^2-qz-1)) * (q^2-qz-1)^2, u=q^2 FORCED by an overdetermined
 elimination (not fitted). General-n is the open target this bean names. The n=4
@@ -1350,22 +1350,22 @@ exit 0; axioms [propext, Classical.choice, Quot.sound], no sorryAx). Confirmatio
 and remains a multi-week Mathlib project via coinvariant-algebra Poincare OR maj-Mahonian+q-RSK,
 neither in Mathlib v4.24.0.</li>
 </ul>
-<p>2026-08-29: general-n gap SHARPENED via induction route (qou-x4zl). normalizedSum n q=1 reduced (sorry-free, MolienFakeDegreeInduction.lean) to the one-step recursion normalizedSum(n+1)=normalizedSum(n), then to the addable-box hook identity (B) [verified n&#x3C;=6] + SYT branching (A) [corpus infra exists]. (B) is more elementary than the coinvariant/maj-RSK routes -- no rep theory. Remaining: prove (B) in Lean (q-JM contents) + the Nat.Partition addable-box reindexing.</p>
+<p>2026-08-29: general-n gap SHARPENED via induction route (<a href="../qou-x4zl/">qou-x4zl</a>). normalizedSum n q=1 reduced (sorry-free, MolienFakeDegreeInduction.lean) to the one-step recursion normalizedSum(n+1)=normalizedSum(n), then to the addable-box hook identity (B) [verified n&#x3C;=6] + SYT branching (A) [corpus infra exists]. (B) is more elementary than the coinvariant/maj-RSK routes -- no rep theory. Remaining: prove (B) in Lean (q-JM contents) + the Nat.Partition addable-box reindexing.</p>
 <p>2026-08-29 CLOSED (math) via corpus telescope, NOT open: normalizedSum n q = 1 follows from MacdonaldTelescopeGeneralX.telescope_generalX at X=0. Convention bridge (exact n&#x3C;=5): q^-kappa/hookProd_q(lam) = jonesMarkovCoeff(q^2,0,lam) = schurElement(q^2,0,lam)*(1-q^2)^n; telescope@X=0: Sum f schurElement(q^2,0) = (1/(1-q^2))^n; chain = 1. Per-cell 1-q^2h = -q^h(q-q^-1)[h]_q; n-stat identity kappa = Sum h - n - 2 n(lam). Probe fake_degree_via_telescope_probe.py 3/3. So NOT multi-week coinvariant/maj-RSK. Remaining = MECHANICAL Lean bridging (convention foldl + Nat.Partition&#x3C;->YoungDiagram carrier). Audit 2026-08-29-normalizedsum-closes-via-telescope.md.</p>
-<p>UPDATE 2026-08-29 (PR #6011): the telescope closure is now assembled and VERIFIED
+<p>UPDATE 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/6011">PR #6011</a>): the telescope closure is now assembled and VERIFIED
 sorry-free in Lean. normalizedSum_eq_one_of_convBridge (NormalizedSumClosure.lean)
 compiles lean-direct exit 0; #print axioms = [propext, Classical.choice, Quot.sound],
 no sorryAx. Carrier reindex (CarrierReindexBridge.lean) + per-cell brick
-(one_sub_qsq_pow_eq, #5975) also sorry-free.</p>
+(one_sub_qsq_pow_eq, <a href="https://github.com/litlfred/qou/issues/5975">#5975</a>) also sorry-free.</p>
 <p>The general-n statement's three original blockers (#SYT, coinvariant grading,
 q-RSK) are BYPASSED: the corpus general-X Macdonald telescope (telescope_generalX,
-#5970) closes it at X=0 via the (Q=q^2, X=0) convention bridge. Math CLOSED (probe
+<a href="https://github.com/litlfred/qou/issues/5970">#5970</a>) closes it at X=0 via the (Q=q^2, X=0) convention bridge. Math CLOSED (probe
 exact n&#x3C;=5). The ONE remaining unproved Lean input is that per-lambda convention
 bridge hconv itself (q^(-kappa)/hookProd = schurElement(q^2,0)*(1-q^2)^n), carried
 as an explicit hypothesis (NOT a sorry). It reduces to the n-statistic identity
 kappa = sum h - n - 2 n(lambda) + foldl chaining of the per-cell brick -- mechanical,
 no open combinatorics. Follow-up bean for hconv if pursued.</p>
-<p>UPDATE 2026-09-03 (PR #6447, branch claude/hconv-convention-bridge-2026-09-03):
+<p>UPDATE 2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6447">PR #6447</a>, branch claude/hconv-convention-bridge-2026-09-03):
 the ENTIRE COMBINATORIAL CORE of hconv is now proved sorry-free in
 QOU/MathlibExt/ContentSumNStatistic.lean. Two milestones:</p>
 <ol>
@@ -1386,7 +1386,7 @@ schurElement/hookProd + (1-q^2)/(q-q^-1) = -q; then substitute the n-statistic
 identity to get q^{-contentSum}/hookProd = hconv. This is the laborious nested-
 foldl product bookkeeping over R (signs (-1)^n, q^{Sum h}, (q-q^-1)^n powers);
 no open combinatorics remain, only mechanical algebra.</p>
-<p>UPDATE 2026-09-03 (PR #6447) -- LEAN SIDE CLOSED, UNCONDITIONALLY.
+<p>UPDATE 2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6447">PR #6447</a>) -- LEAN SIDE CLOSED, UNCONDITIONALLY.
 Piece 3 (the sign/monomial foldl aggregation) is proved sorry-free, and wired in:</p>
 <ul>
 <li>
@@ -1400,14 +1400,14 @@ cell-by-cell with the per-cell brick one_sub_qsq_pow_eq), schurElement_zero_eq,
 <p>NormalizedSumUnconditional.normalizedSum_eq_one (new, sorry-free):
 (n : Nat) (q : R) (hq : 1 &#x3C; q) : normalizedSum n q = 1
 Discharges the last hypothesis of NormalizedSumClosure.normalizedSum_eq_one_of_convBridge
-(#6011) with hconv on the sorted carrier toList p; supplies hq2, hgen from 1 &#x3C; q.</p>
+(<a href="https://github.com/litlfred/qou/issues/6011">#6011</a>) with hconv on the sorted carrier toList p; supplies hq2, hgen from 1 &#x3C; q.</p>
 </li>
 </ul>
 <p>#print axioms normalizedSum_eq_one = [propext, Classical.choice, Quot.sound] (no sorryAx).
 The general-n q-analogue fake-degree identity normalizedSum n q = 1 is now
 machine-verified for every n, every 1 &#x3C; q, with NO hypotheses beyond the substrate
 regime. The math (probe exact n&#x3C;=5) AND the Lean are both closed. Nothing open remains
-on qou-3quc's Lean side; the induction/(B) route (qou-x4zl/qou-ognw) remains an
+on <a href="./">qou-3quc</a>'s Lean side; the induction/(B) route (<a href="../qou-x4zl/">qou-x4zl</a>/<a href="../qou-ognw/">qou-ognw</a>) remains an
 independent second proof.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
@@ -1422,15 +1422,15 @@ via normalizedSum_eq_one and molienSum_eq_qFactorial_iff; source grep finds no <
 import cone (MolienFakeDegreeGeneralN, WenzlSchurElement hits are docstring words only). Not
 lean-direct verified in this session, so the bean is NOT closed here -- the next step is a
 lean-direct run on NormalizedSumUnconditional.lean, then close. AGENTS.md updated to say proved.</p>
-<h2>Progress 2026-11-17 (Round 66 — PR #8340)</h2>
+<h2>Progress 2026-11-17 (Round 66 — <a href="https://github.com/litlfred/qou/pull/8340">PR #8340</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
 <li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json</code> (<code>scriptHash = 0309390e769d</code>, <code>scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea</code>, <code>HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8340">https://github.com/litlfred/qou/pull/8340</a> (<code>ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-03: "chore(beans): qou-3quc -- Lean side CLOSED, normalizedSum n q = 1 unconditional (PR #6447)"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8340">#8340</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-03: "chore(beans): <a href="./">qou-3quc</a> -- Lean side CLOSED, normalizedSum n q = 1 unconditional (<a href="https://github.com/litlfred/qou/pull/6447">PR #6447</a>)"). The work may be partly or fully done. Read the bean before you close it.</p>
 <p>Verified on origin/main (8ec51e68547): general-n Molien/fake-degree identity molienSum_eq_qFactorial and normalizedSum_eq_one proved sorry-free in QOU/MathlibExt/NormalizedSumUnconditional.lean (a347c0e7a4f, 1f602bd22b6, 2e7823052a6).</p>
 
 

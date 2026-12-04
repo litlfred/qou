@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <code>claude/fivetwo-level7-ladder-numerators</code> before proposing a merge.</p>
 <h2>What happens</h2>
 <p><code>content/pipeline/lean-vacuity-axiom-audit.ts</code> writes its report to
-<code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> <strong>unconditionally</strong>, including when
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> <strong>unconditionally</strong>, including when
 invoked in diff mode on a handful of files. Running the gate exactly as
 <code>.github/workflows/lean-content-siblings.yml</code> does —</p>
 <pre><code class="language-sh">bun run content/pipeline/lean-vacuity-axiom-audit.ts &#x3C;changed .lean files> \
@@ -1255,7 +1255,7 @@ alone.</li>
 out rather than write. Guards the general case, not just diff mode.</li>
 </ol>
 <p>⚠ Also worth checking whether other <code>--diff</code>-capable pipeline scripts share the pattern.
-<code>computations/audits/q0_anchor_consistency_audit.py</code> likewise rewrote
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_consistency_audit.py"><code>computations/audits/q0_anchor_consistency_audit.py</code></a> likewise rewrote
 <code>q0-anchor-consistency-audit.witness.json</code> on a read-only <code>--strict</code> run (9 insertions,
 4 deletions — timestamps and counts, not a clobber, but the same write-on-read shape).</p>
 <hr>
@@ -1317,7 +1317,7 @@ are two newly flagged files, <strong>both arriving from <code>main</code></stron
 arc's eleven modules is flagged.</strong> Stated here because committing the refresh alongside
 the fix would otherwise make the PR look like it introduced five defects.</p>
 <h3>Still open, deliberately</h3>
-<p><code>computations/audits/q0_anchor_consistency_audit.py</code> rewrites its witness on a read-only
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_consistency_audit.py"><code>computations/audits/q0_anchor_consistency_audit.py</code></a> rewrites its witness on a read-only
 <code>--strict</code> run. Not a clobber (counts and timestamps, not a truncation) but the same
 write-on-read shape, and it was <strong>not</strong> touched here — a separate script, a separate
 decision about whether a <code>--strict</code> check should be side-effecting at all.</p>

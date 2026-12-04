@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T13:34:53Z">2026-08-24 13:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:59Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ follows while its stamp does not move.</p>
 copied verbatim from <code>binding-bar-even-odd-probe.witness.json</code> which main
 re-pinned. The value reaches the arithmetic (<code>gamma_q_gt1(x, q0)</code>, line 92,
 read at line 67); there is no <code>add_parameter</code> in the file, so this is <strong>not</strong>
-the stamp-only class the aK retraction (<code>83de3b847c</code>) covers.</p>
+the stamp-only class the aK retraction (<a href="https://github.com/litlfred/qou/commit/83de3b847c"><code>83de3b847c</code></a>) covers.</p>
 <h2>Five gates, none of which can see it — measured, not reasoned</h2>
 <table>
 <thead>
@@ -1250,7 +1250,7 @@ the stamp-only class the aK retraction (<code>83de3b847c</code>) covers.</p>
 <td><code>Q0_OK</code></td>
 </tr>
 <tr>
-<td><code>anchor_flip_straddle_audit</code> (BLOCKING, <code>fa2794159b</code>)</td>
+<td><code>anchor_flip_straddle_audit</code> (BLOCKING, <a href="https://github.com/litlfred/qou/commit/fa2794159b"><code>fa2794159b</code></a>)</td>
 <td>does output move under <code>QOU_Q0_ANCHOR</code>? a q read from a FILE does not</td>
 <td><strong>clean</strong></td>
 </tr>
@@ -1282,7 +1282,7 @@ row disagreeing with its own input — not a layer-policy choice.</p>
 <p>Manifest → <code>physical_proton</code>, witness regenerated <strong>in the same commit</strong>
 (AGENTS.md constraint 4: do not split the change). The regeneration moved
 <code>q0Anchor</code>, <code>q0Value</code> and the environment record and <strong>nothing else</strong> — the
-<code>qou-bdkx</code> (b) signature: payload right, declaration wrong.</p>
+<a href="../qou-bdkx/"><code>qou-bdkx</code></a> (b) signature: payload right, declaration wrong.</p>
 <h2>Detector</h2>
 <p><a href="computations/audits/inherited_q0_pin_audit.py"><code>computations/audits/inherited_q0_pin_audit.py</code></a>.
 Full tree after the fix: <strong>MISLABEL=0, agrees=3, undetermined=17</strong>.</p>
@@ -1419,13 +1419,13 @@ say about a producer whose witness is sitting right there.</p>
 </tr>
 </tbody>
 </table>
-<p>The <code>unstamped</code> five are <strong><code>qou-veu1</code>'s mechanism and this bean's,
+<p>The <code>unstamped</code> five are <strong><a href="../qou-veu1/"><code>qou-veu1</code></a>'s mechanism and this bean's,
 intersecting</strong> — measured on one population for the first time. One of them,
 <code>mu3_target_frame_robustness</code>, inherits a <strong>muon</strong> pin: the layer-straddle
 AGENTS.md documents at 11.54 ppb, reached here from a third angle.</p>
 <h2>PR hygiene, and one coupling a reviewer should know</h2>
 <p>Rebased onto main: the PR showed <strong>57 commits / 34 files / +3399</strong> because
-rebase-merge rewrote #5519's SHAs, so already-merged content read as new. Now
+rebase-merge rewrote <a href="https://github.com/litlfred/qou/issues/5519">#5519</a>'s SHAs, so already-merged content read as new. Now
 <strong>4 commits / 4 files / +487</strong> — the same content, actually reviewable.</p>
 <p>Adding a witness-<strong>reading</strong> script moves <code>witness-provenance-audit</code>:
 <code>prov_exempt_no_reader</code> 224 → 223, <code>prov_missing</code> 75 → 76. Real and
@@ -1479,7 +1479,7 @@ and are still unstamped</strong>, which was the opposite of my hypothesis.</p>
 fixed, and its detector hardened through three wrong upstreams and one wrong
 oracle.</strong> The residue is ordinary. I am not building further on it.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): The bean's own standing conclusion: 'one live MISLABEL, found, fixed, and its detector hardened ... The residue is ordinary. I am not building further on it.' The 5 unstamped inheritors turned out to be indistinguishable from the corpus base rate (their unstamped state belongs to the qou-po7i population). No open action is left in the body.
+<p>Evidence (checked on main 84c93f9fc): The bean's own standing conclusion: 'one live MISLABEL, found, fixed, and its detector hardened ... The residue is ordinary. I am not building further on it.' The 5 unstamped inheritors turned out to be indistinguishable from the corpus base rate (their unstamped state belongs to the <a href="../qou-po7i/">qou-po7i</a> population). No open action is left in the body.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

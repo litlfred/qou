@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:55Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent epic: qou-08a2. Records the 2026-09-12 finding that the growing+h!=0 BraidedTower instance (qou-301d's remaining gap) is a WIRING job, not a from-scratch build -- the two halves already exist and are unconnected.</p>
+<p>Parent epic: qou-08a2. Records the 2026-09-12 finding that the growing+h!=0 BraidedTower instance (<a href="../qou-301d/">qou-301d</a>'s remaining gap) is a WIRING job, not a from-scratch build -- the two halves already exist and are unconnected.</p>
 <h2>The two halves (both on main / in flight)</h2>
 <ul>
-<li>ABSTRACT theorem (PR #7153, open, bean qou-301d): class BraidedTower (quad/far/braid) => sandwichReduces_all => towerSpan_of_braided => disjointBlock_of_braided. The q!=1 rewriting SandwichReduces is PROVED, generic in the tower. Its own caveat: "no BraidedTower instance with a growing filtration + h!=0 is constructed."</li>
-<li>CONCRETE algebra (QOU/IwahoriHecke/, 20 files, 1 axiom): Defn.lean has IwahoriHecke W R q with T_quadratic + T_braid PROVED over Mathlib Coxeter (GroupTheory/Coxeter/{Basic,Length,Inversion,Matrix}); qou-uoal (COMPLETED) gave the coset basis finrank(Hecke) &#x3C;= (n+1)! sorry-free (HeckeCoset.lean = the Hn+1 = Hn (+) Hn gn Hn structure #7153 said "Mathlib does not supply"); BraidTower.lean has braidTower : BraidGroupN m ->* BraidGroupN(m+1) + braidTrace_peel (the Markov recursion); MarkovTrace.lean has GradedMarkovTraceExistence + markovTrace_cyclic.</li>
+<li>ABSTRACT theorem (<a href="https://github.com/litlfred/qou/pull/7153">PR #7153</a>, open, bean <a href="../qou-301d/">qou-301d</a>): class BraidedTower (quad/far/braid) => sandwichReduces_all => towerSpan_of_braided => disjointBlock_of_braided. The q!=1 rewriting SandwichReduces is PROVED, generic in the tower. Its own caveat: "no BraidedTower instance with a growing filtration + h!=0 is constructed."</li>
+<li>CONCRETE algebra (QOU/IwahoriHecke/, 20 files, 1 axiom): Defn.lean has IwahoriHecke W R q with T_quadratic + T_braid PROVED over Mathlib Coxeter (GroupTheory/Coxeter/{Basic,Length,Inversion,Matrix}); <a href="../qou-uoal/">qou-uoal</a> (COMPLETED) gave the coset basis finrank(Hecke) &#x3C;= (n+1)! sorry-free (HeckeCoset.lean = the Hn+1 = Hn (+) Hn gn Hn structure <a href="https://github.com/litlfred/qou/issues/7153">#7153</a> said "Mathlib does not supply"); BraidTower.lean has braidTower : BraidGroupN m ->* BraidGroupN(m+1) + braidTrace_peel (the Markov recursion); MarkovTrace.lean has GradedMarkovTraceExistence + markovTrace_cyclic.</li>
 <li>The gap (measured): grep of IwahoriHecke/ for OcneanuTrace/MarkovTrace R A/BraidedTower/TowerSpan is EMPTY. The concrete algebra is not wired to the abstract framework.</li>
 </ul>
 <h2>Multi-session steps (the "all mathlib infra" to bean)</h2>
 <p>S1 (child): a single R-algebra A carrying g:N->A and a growing H:N->Subalgebra (the abstract MarkovTrace tower shape), built from the IwahoriHecke type-A tower / BraidTower.braidTower colimit. h = q - q^-1 != 0. This is the main construction gap.
-S2 (links qou-g8i1): package the Ocneanu/Markov trace as the abstract MarkovTrace.tr : A ->L R with z, zinv and the markov / markov_inv axioms. qou-g8i1 (the z_d bond rule tr(x sigma_i)=z_d tr x) IS this axiom; IwahoriHecke/MarkovTrace + BraidTower.braidTrace_peel supply the peel. Do not duplicate g8i1.
+S2 (links <a href="../qou-g8i1/">qou-g8i1</a>): package the Ocneanu/Markov trace as the abstract MarkovTrace.tr : A ->L R with z, zinv and the markov / markov_inv axioms. <a href="../qou-g8i1/">qou-g8i1</a> (the z_d bond rule tr(x sigma_i)=z_d tr x) IS this axiom; IwahoriHecke/MarkovTrace + BraidTower.braidTrace_peel supply the peel. Do not duplicate g8i1.
 S3: prove far (distant generators commute) on the N-indexed generators, from the Coxeter/braid structure.
-S4 (child): instantiate #7153 BraidedTower (T_quadratic->quad h!=0, T_braid->braid, S3->far) and fire disjointBlock_of_braided => discharge qou-301d's instance UNCONDITIONALLY.</p>
+S4 (child): instantiate <a href="https://github.com/litlfred/qou/issues/7153">#7153</a> BraidedTower (T_quadratic->quad h!=0, T_braid->braid, S3->far) and fire disjointBlock_of_braided => discharge <a href="../qou-301d/">qou-301d</a>'s instance UNCONDITIONALLY.</p>
 <h2>Discipline</h2>
-<p>No fit (the whole point is derivation). Per rule 13a this arc and its children stay open until the math closes; the instance is the honest remaining gap. #7203 (rank-2 H2 functional, MERGED e0c10a77) is the h!=0 base object but single-generator (cannot grow); the symmetric-group tower #7131 is growing but h=0 -- S1 must supply the missing growing+h!=0 quadrant.</p>
-<p>Links: qou-08a2 (epic), qou-301d/#7153 (theorem), qou-uoal (coset basis DONE), qou-g8i1 (Markov bond rule), qou-mbm9 (IwahoriHecke 36-axiom build), qou-nkd8 (class strengthening), qou-1ty8/#7203 (rank-2 base, merged).</p>
+<p>No fit (the whole point is derivation). Per rule 13a this arc and its children stay open until the math closes; the instance is the honest remaining gap. <a href="https://github.com/litlfred/qou/issues/7203">#7203</a> (rank-2 H2 functional, MERGED e0c10a77) is the h!=0 base object but single-generator (cannot grow); the symmetric-group tower <a href="https://github.com/litlfred/qou/issues/7131">#7131</a> is growing but h=0 -- S1 must supply the missing growing+h!=0 quadrant.</p>
+<p>Links: qou-08a2 (epic), <a href="../qou-301d/">qou-301d</a>/#7153 (theorem), <a href="../qou-uoal/">qou-uoal</a> (coset basis DONE), <a href="../qou-g8i1/">qou-g8i1</a> (Markov bond rule), <a href="../qou-mbm9/">qou-mbm9</a> (IwahoriHecke 36-axiom build), <a href="../qou-nkd8/">qou-nkd8</a> (class strengthening), <a href="../qou-1ty8/">qou-1ty8</a>/#7203 (rank-2 base, merged).</p>
 <hr>
 <p><strong>2026-09-12, MAJOR RE-SCOPE: S2 is NOT open. Jones' existence theorem is PROVED in the corpus, with uniqueness — in a DIFFERENT Markov-trace abstraction that nothing bridges.</strong></p>
-<p>This plan scoped S2 (qou-g8i1) as "package the Ocneanu/Markov trace ... Jones'
+<p>This plan scoped S2 (<a href="../qou-g8i1/">qou-g8i1</a>) as "package the Ocneanu/Markov trace ... Jones'
 existence theorem is open here". Measured on main (cb2d1f765), that is wrong.</p>
 <p>QOU/SchurWeyl/MarkovTraceInstance.lean   (200 lines, CODE-sorry 0, axiom-decls 0)
 wtrace          x |-> sum_{|nu|=n+1} W_nu * tr(rho_nu x), bundled ->L[R]
@@ -1272,17 +1272,17 @@ algebra containing every level -- i.e. the colimit -- and then:</p>
 <li>the TRACE descends for FREE. tr_incl IS exactly the colimit-compatibility
 condition; that is what it is for. No new trace mathematics is needed.</li>
 <li>the FILTRATION needs heckeIncl INJECTIVE, which is ALSO what strict growth
-(qou-p8yg) needs.</li>
+(<a href="../qou-p8yg/">qou-p8yg</a>) needs.</li>
 </ul>
 <p>So the epic's remaining work is not four steps. It is one construction (the
 colimit / or the identification twH n ~= Hecke (n-1)) plus one lemma (heckeIncl
-injective), and both S2 and qou-p8yg fall out of it.</p>
+injective), and both S2 and <a href="../qou-p8yg/">qou-p8yg</a> fall out of it.</p>
 <p>Measured NOT-present, so do not assume: heckeIncl injectivity does not exist
 anywhere (the only "inject" hits alongside heckeIncl are my own docstrings in
 HeckeTowerWitness), and there is no DirectLimit of Hecke in the corpus.</p>
 <hr>
-<p><strong>2026-09-13 (measured from <code>qou-301d</code> / PR #7258): <code>heckeIncl</code> injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.</strong></p>
-<p><code>qou-ejde</code> says injectivity is <em>"the single input to the colimit bridge"</em> and lists
+<p><strong>2026-09-13 (measured from <a href="../qou-301d/"><code>qou-301d</code></a> / <a href="https://github.com/litlfred/qou/pull/7258">PR #7258</a>): <code>heckeIncl</code> injectivity is the keystone for STRICT GROWTH, not for the colimit bridge. The bridge is not gated on it.</strong></p>
+<p><a href="../qou-ejde/"><code>qou-ejde</code></a> says injectivity is <em>"the single input to the colimit bridge"</em> and lists
 three things it buys. Measured against the <strong>pinned</strong> Mathlib (v4.24.0, the
 restored <code>lake-cache/qou-v4-24-0</code>), only the third needs it:</p>
 <pre><code>$ lean -DautoImplicit=false -s 65536   # import Mathlib.Algebra.Colimit.DirectLimit
@@ -1303,7 +1303,7 @@ injectivity of the canonical maps is the extra part.</li>
 condition"</em> — <strong>correct, and independent of injectivity</strong>: descent is the
 universal property, which needs compatibility only.</li>
 <li><em>"the FILTRATION is strict"</em> — <strong>this is the one that needs it</strong>, and it is
-<code>qou-p8yg</code>'s question.</li>
+<a href="../qou-p8yg/"><code>qou-p8yg</code></a>'s question.</li>
 </ol>
 <p><strong>Consequence for the plan.</strong> <code>OcneanuTrace.MarkovTrace</code> requires
 <code>H_mono : Monotone H</code> and <strong>not</strong> strictness (checked field by field:
@@ -1313,7 +1313,7 @@ injectivity or strict inclusion). Taking <code>H n := (DirectLimit.Ring.of _ _ n
 gives a monotone filtration unconditionally, and <code>MarkovTraceInstance.wtrace_incl</code>
 descends the trace. <strong>So the bridge
 <code>HeckeCoset.MarkovTraceFamily → OcneanuTrace.MarkovTrace</code> can be built today,
-without <code>qou-ejde</code></strong> — and it is what would let <code>DisjointBlockTraceLaw</code> /
+without <a href="../qou-ejde/"><code>qou-ejde</code></a></strong> — and it is what would let <code>DisjointBlockTraceLaw</code> /
 <code>TowerSpanReduction</code> / <code>HeckeSandwichReduces</code> consume the genuine Ocneanu trace
 rather than <code>HeckeTowerWitness</code>'s collapse functional.</p>
 <p><strong>Two caveats on this measurement, stated because they bound it.</strong></p>
@@ -1324,21 +1324,21 @@ construct the bridge. An obstruction could still surface in the <code>MarkovTrac
 fields themselves (most plausibly in <code>ginv</code>, which needs <code>σ⁻¹</code> in the colimit —
 available from the quadratic relation, but unchecked).</li>
 <li><strong><code>DirectLimit.of_injective</code> does not exist under that name in the pinned
-Mathlib.</strong> <code>qou-ejde</code> cites <em>"Mathlib's Algebra/Colimit/Ring.lean has
+Mathlib.</strong> <a href="../qou-ejde/"><code>qou-ejde</code></a> cites <em>"Mathlib's Algebra/Colimit/Ring.lean has
 DirectLimit.of_injective"</em>. In v4.24.0 the namespace is unified
 (<code>DirectLimit.Ring.of</code>, <code>DirectLimit.Ring.lift</code>, …), <code>Mathlib.Algebra.Colimit.Ring</code>
 is not even in the restored cache (its olean is missing — the documented
 cache-gap class), and the injectivity lemmas that DO exist are
 <code>DirectLimit.lift_injective</code> and <code>DirectLimit.mk_injective</code>. Whoever works
-<code>qou-ejde</code> should re-target the citation before building on it.</li>
+<a href="../qou-ejde/"><code>qou-ejde</code></a> should re-target the citation before building on it.</li>
 </ul>
-<p>Not taken — <code>qou-ejde</code> / <code>qou-p8yg</code> are a live arc. Handing the measurement over.</p>
+<p>Not taken — <a href="../qou-ejde/"><code>qou-ejde</code></a> / <a href="../qou-p8yg/"><code>qou-p8yg</code></a> are a live arc. Handing the measurement over.</p>
 <hr>
-<p><strong>2026-09-13 — INTENT (from <code>qou-301d</code>, branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>): taking the colimit bridge, with the route named.</strong></p>
+<p><strong>2026-09-13 — INTENT (from <a href="../qou-301d/"><code>qou-301d</code></a>, branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>): taking the colimit bridge, with the route named.</strong></p>
 <p>No live branch on this arc and both beans are <code>todo</code>; the last commits landed
 straight to <code>main</code> 11 h ago. Taking it rather than leaving it, per the
 stalled-claim rule. Say so and I will hand it straight back.</p>
-<p><strong>Why now.</strong> Since <code>qou-301d</code> and <code>qou-gr3t</code> merged
+<p><strong>Why now.</strong> Since <a href="../qou-301d/"><code>qou-301d</code></a> and <a href="../qou-gr3t/"><code>qou-gr3t</code></a> merged
 (<code>HeckeSandwichReduces.disjointBlock_of_braided</code>,
 <code>InteriorMarkovOfBraidedTower.tr_bondWord_of_braided</code>), this bridge is the
 <strong>single blocker for both arcs</strong>: the bond product and the disjoint-block law
@@ -1353,10 +1353,10 @@ by <code>Nat.leRec</code> over <code>SchurWeyl.heckeIncl</code>, with <code>Dire
 <code>Nat.leRec_self</code> / <code>Nat.leRec_succ</code>.</li>
 <li><strong>Carrier.</strong> <code>A := DirectLimit (Hecke K q qi) f</code>. Per the measurement already
 in these beans, <code>@DirectLimit</code> and <code>@DirectLimit.Ring.of</code> carry <strong>no
-injectivity hypothesis</strong>, so this step does not wait on <code>qou-ejde</code>.</li>
+injectivity hypothesis</strong>, so this step does not wait on <a href="../qou-ejde/"><code>qou-ejde</code></a>.</li>
 <li><strong>Filtration.</strong> <code>H n := (DirectLimit.Ring.of … n).range</code>; <code>H_mono</code> from
 <code>DirectLimit.Ring.of_f</code>. Only <code>Monotone</code> is required — <strong>not</strong> strictness,
-which is <code>qou-p8yg</code>.</li>
+which is <a href="../qou-p8yg/"><code>qou-p8yg</code></a>.</li>
 <li><strong>Trace.</strong> descends by the universal property; <code>MarkovTraceFamily.tr_incl</code>
 IS the compatibility condition (<code>DirectLimit.Module.lift</code>).</li>
 <li><strong>Generators.</strong> <code>g n := of (n+1) (σ …)</code>, <code>ginv n := of (n+1) (σInv …)</code>;
@@ -1371,12 +1371,12 @@ requires <code>q * qi = 1</code>, which <code>ocneanuMarkovTrace</code> supplies
 <code>qi = q⁻¹</code> over <code>ℝ</code>. Step 4 needs a <em>linear</em> lift, not the ring lift. If either
 blocks, I will say which and leave the gap rather than axiomatise it.</p>
 <p><strong>Scope I am NOT claiming.</strong> This bridges the abstractions; it does not make
-<code>heckeTowerMarkovTrace</code> faithful, prove strict growth (<code>qou-p8yg</code>), or derive
+<code>heckeTowerMarkovTrace</code> faithful, prove strict growth (<a href="../qou-p8yg/"><code>qou-p8yg</code></a>), or derive
 the bond product for the production atom word. Nothing here closes either bean
 on its own.</p>
 <hr>
 <p><strong>2026-09-14 — DONE, all six steps, sorry-free. And read the scope line: this is the SCHUR-WEYL tower, not <code>QOU/IwahoriHecke/</code>.</strong></p>
-<p>Branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>, PR #7274. Every step of
+<p>Branch <code>claude/markovtrace-colimit-bridge-2026-09-13</code>, <a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>. Every step of
 the route in the INTENT block above landed as written, and both hazards I
 flagged in advance resolved the way I guessed:</p>
 <table>
@@ -1439,7 +1439,7 @@ built out of material that already exists; the <code>IwahoriHecke/</code> route 
 its own trace first. Whether the two algebras are isomorphic is not established
 anywhere I could find, and I did not assume it.</p>
 <p><strong>What IS now closed, and it is the thing both arcs were blocked on.</strong>
-<code>TowerSpan</code> and <code>DisjointBlockMultiplicative</code> were proved abstractly in #7153
+<code>TowerSpan</code> and <code>DisjointBlockMultiplicative</code> were proved abstractly in <a href="https://github.com/litlfred/qou/issues/7153">#7153</a>
 but inhabited only on <code>heckeTowerMarkovTrace</code> (a free carrier whose trace
 factors through a rank-2 quotient — not faithful) and on the symmetric group
 (<code>h = 0</code>). They now hold on a tower carrying the <strong>genuine Ocneanu trace at
@@ -1470,15 +1470,15 @@ diamond against the colimit's own scalar action.</li>
 <p><strong><code>zinv</code> is derived, not posited:</strong> <code>σ⁻¹ = σ - (q - q⁻¹)·1</code>, so
 <code>tr(a σ⁻¹) = tr(a σ) - (q - q⁻¹) tr a</code>, giving <code>zinv = q³/(q²+1) - (q - q⁻¹)</code>.
 <code>z</code> is inherited from <code>wtrace_markov</code>. No parameter is chosen.</p>
-<p><strong>Still open, assumed nowhere:</strong> injectivity of <code>ofLim n</code> (<code>qou-ejde</code>) — so
+<p><strong>Still open, assumed nowhere:</strong> injectivity of <code>ofLim n</code> (<a href="../qou-ejde/"><code>qou-ejde</code></a>) — so
 <code>H n</code> is the <em>image</em> of level <code>n</code>, not a copy of it; strict growth
-(<code>qou-p8yg</code>); faithfulness of <code>trLim</code>; the bond product for the production atom
+(<a href="../qou-p8yg/"><code>qou-p8yg</code></a>); faithfulness of <code>trLim</code>; the bond product for the production atom
 word; and the <code>IwahoriHecke/</code> wiring this bean is titled for.</p>
 <p><strong>Staying <code>todo</code></strong> — the titled subject is not done, and per AGENTS.md §13a a
 bean whose subject is open is not closed by recording progress on it.</p>
 <hr>
 <p><strong>2026-09-14 — CORRECTION to my own figure above: the "99 of 102 stale" was measured with a criterion this repo records as UNSOUND. The sound number is 102 of 102, and the verification is unaffected.</strong></p>
-<p><strong>What I asserted.</strong> The DONE entry above, PR #7274's body, and a coordination
+<p><strong>What I asserted.</strong> The DONE entry above, <a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>'s body, and a coordination
 comment on that PR all say <em>"99 of the 102 modules in this PR's import cone are
 stale"</em>.</p>
 <p><strong>How it was measured, and why that was wrong.</strong> I compared each olean's
@@ -1490,7 +1490,7 @@ the <em>extraction</em> time, so an olean built from an old source looks fresh. 
 therefore <strong>under</strong>-reports staleness. The sound criterion in the same entry is
 the <strong>seed commit</strong> — dirty = source changed since the cache's seed, or olean
 missing, or an import dirty.</p>
-<p><strong>Re-measured with the sound criterion.</strong> Seed <code>bbb4127145</code> (2026-08-23 17:00Z,
+<p><strong>Re-measured with the sound criterion.</strong> Seed <a href="https://github.com/litlfred/qou/commit/bbb4127145"><code>bbb4127145</code></a> (2026-08-23 17:00Z,
 the last <code>main</code> commit before the oldest QOU olean in this container):
 <strong>102 of 102 dirty</strong>, with <strong>99 root causes</strong> (source changed since seed) and
 the remaining 3 dirty because they are new on this branch. So the mtime
@@ -1512,13 +1512,13 @@ spread</strong> inside a cache whose branch describes it as a single 2026-09-06 
 Too-old a seed <strong>over</strong>-reports staleness, which is the safe direction; the
 mtime criterion under-reports, which is not. Recorded in the <code>lean-verifier</code>
 memory's dirty-closure entry, whose own seed baseline was stale
-(<code>19e299946a</code> / 2026-08-16) and is now re-measured per container.</p>
+(<a href="https://github.com/litlfred/qou/commit/19e299946a"><code>19e299946a</code></a> / 2026-08-16) and is now re-measured per container.</p>
 <p><strong>Contamination check, since a wrong figure in this corpus has repeatedly
 survived in five other places after being fixed in one.</strong> The figure appears
 in exactly three artifacts, all mine and all from this session: this bean,
-PR #7274's body, and one comment on #7274. All three are corrected. It reached
+<a href="https://github.com/litlfred/qou/pull/7274">PR #7274</a>'s body, and one comment on <a href="https://github.com/litlfred/qou/issues/7274">#7274</a>. All three are corrected. It reached
 no audit doc, no content block and no witness.</p>
-<p><strong>Separate finding, NOT acted on: <code>lean-verifier/MEMORY.md</code> is 734 lines
+<p><strong>Separate finding, NOT acted on: <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/lean-verifier/MEMORY.md"><code>lean-verifier/MEMORY.md</code></a> is 734 lines
 against the 200-line cap AGENTS.md states for it</strong> (the cap exists to bound
 what an agent must read; the file is 3.7x over). Restructuring it is a change
 I have not made — per §ASK THE OWNER it is neither a precision fix nor
@@ -1536,8 +1536,8 @@ three legs of the isomorphism route existed:</p>
 at <code>Q = q²</code>). <strong>Neither crosses the INDEX PRESENTATION</strong>, and that was the real gap:
 <code>QOU.Hecke.IwahoriHecke</code> states its braid content as two explicit clauses on <code>Fin n</code>,
 while <code>MathlibExt.HeckeAlgebra</code> states it as one <code>altProd</code> clause against a Coxeter
-matrix quantified over all pairs. That is <code>qou-img9</code>'s defect in a specific instance.</p>
-<p><strong>Landed (PR #7395), sorry-free:</strong></p>
+matrix quantified over all pairs. That is <a href="../qou-img9/"><code>qou-img9</code></a>'s defect in a specific instance.</p>
+<p><strong>Landed (<a href="https://github.com/litlfred/qou/pull/7395">PR #7395</a>), sorry-free:</strong></p>
 <pre><code>coxeterCarrierEquiv : QOU.Hecke.IwahoriHecke K Q n ≃ₐ[K] HeckeAlgebra K Q (Aₙ n)
 skeinBalancedEquiv  : SchurWeyl.Hecke K q q⁻¹ n ≃ₐ[K] Balanced.BalancedHecke (Aₙ n) q
 </code></pre>
@@ -1566,8 +1566,8 @@ subtraction), and anything about the <code>Set.univ</code>-indexed <code>Defn.Iw
 Paths 1–6 are greps and share the blind spot path 0 covers, so "nothing connected
 them" rests on lexical search plus reading both files.</p>
 <hr>
-<p><strong>2026-10-12 — the <code>IwahoriHecke/</code> TRACE is now wired to <code>BraidedTower</code>, over ANY field. The Coxeter-side ALGEBRA tower is still not.</strong> Branch <code>claude/braided-tower-hecke-wiring-2026-10-12</code>, commit <code>1b6dbbe2fb</code>, new file <code>QOU/IwahoriHecke/HeckeColimitTensorTrace.lean</code>.</p>
-<p>Survey first, so nothing is duplicated: S1-S4 on the SchurWeyl side were already done (#7274, <code>heckeColimitMarkovTrace</code>, <code>braidedTower_heckeColimit</code>, <code>disjointBlock_heckeColimit</code>) — but only over <code>ℝ</code>, and only for <code>q</code> not a root of unity, because its trace <code>wtrace</code> is a seminormal-character sum needing semisimplicity. This file builds a SECOND trace on the SAME carrier <code>HeckeLim K q q⁻¹</code> from <code>IwahoriHecke.TensorMarkovModel</code> (the normalised quantum trace on <code>End(V^{⊗(n+1)})^W</code>), so the hypotheses drop to <code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code> (§7c generic ring; no ordering, no genericity).</p>
+<p><strong>2026-10-12 — the <code>IwahoriHecke/</code> TRACE is now wired to <code>BraidedTower</code>, over ANY field. The Coxeter-side ALGEBRA tower is still not.</strong> Branch <code>claude/braided-tower-hecke-wiring-2026-10-12</code>, commit <a href="https://github.com/litlfred/qou/commit/1b6dbbe2fb"><code>1b6dbbe2fb</code></a>, new file <code>QOU/IwahoriHecke/HeckeColimitTensorTrace.lean</code>.</p>
+<p>Survey first, so nothing is duplicated: S1-S4 on the SchurWeyl side were already done (<a href="https://github.com/litlfred/qou/issues/7274">#7274</a>, <code>heckeColimitMarkovTrace</code>, <code>braidedTower_heckeColimit</code>, <code>disjointBlock_heckeColimit</code>) — but only over <code>ℝ</code>, and only for <code>q</code> not a root of unity, because its trace <code>wtrace</code> is a seminormal-character sum needing semisimplicity. This file builds a SECOND trace on the SAME carrier <code>HeckeLim K q q⁻¹</code> from <code>IwahoriHecke.TensorMarkovModel</code> (the normalised quantum trace on <code>End(V^{⊗(n+1)})^W</code>), so the hypotheses drop to <code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code> (§7c generic ring; no ordering, no genericity).</p>
 <table>
 <thead>
 <tr>
@@ -1602,14 +1602,14 @@ them" rests on lexical search plus reading both files.</p>
 </tr>
 <tr>
 <td><code>towerSpan_tensorColimit</code>, <code>disjointBlock_tensorColimit</code></td>
-<td>#7153 fired</td>
+<td><a href="https://github.com/litlfred/qou/issues/7153">#7153</a> fired</td>
 </tr>
 </tbody>
 </table>
 <p>Verification: lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, 0 warnings, against a shadow in which all 24 QOU modules of the import cone were rebuilt from this branch's source (the restored cache lacked 8 of them). <code>#print axioms</code> on all 19 decls: <code>[propext, Classical.choice, Quot.sound]</code>. 0 sorry.</p>
 <p><strong>Still open, assumed nowhere:</strong> (1) the Coxeter-side tower — there is still no inclusion <code>HeckeAlgebra K Q (Aₙ n) → HeckeAlgebra K Q (Aₙ (n+1))</code> commuting with <code>skeinBalancedEquiv</code>, so the instance is not transported onto <code>Defn.IwahoriHecke</code>/<code>BalancedHecke</code>; (2) faithfulness — the tensor model is the two-row (TL) quotient, so this trace kills the radical; (3) the identification <code>trT = trLim</code> over <code>ℝ</code> at generic <code>q</code> (should follow from uniqueness, but <code>wtrace</code>'s Markov property at levels <code>k &#x3C; n</code> in <code>HeckeFamily</code> form is not available; not stated). Bean stays <code>todo</code> (§13a: the titled Coxeter-side wiring is not complete).</p>
 <hr>
-<p><strong>2026-10-12 (later) — the Coxeter-side tower is BUILT and the braided Markov trace is on it.</strong> Commit <code>9d2b8bfd78</code>, PR #7771.</p>
+<p><strong>2026-10-12 (later) — the Coxeter-side tower is BUILT and the braided Markov trace is on it.</strong> Commit <a href="https://github.com/litlfred/qou/commit/9d2b8bfd78"><code>9d2b8bfd78</code></a>, <a href="https://github.com/litlfred/qou/pull/7771">PR #7771</a>.</p>
 <ul>
 <li><code>QOU/MathlibExt/AlgebraTowerColimit.lean</code> (generic): colimit <code>Lim G f</code> of an ℕ-tower of K-algebras, <code>inclLE</code>, <code>DirectedSystem</code>, <code>Algebra.ofModule</code> instance (no SMul diamond), <code>ofₐ</code>, <code>ofₐ_comp</code>, range filtration <code>H</code> / <code>H_mono</code>.</li>
 <li><code>QOU/IwahoriHecke/CoxeterTower.lean</code>:
@@ -1624,9 +1624,9 @@ them" rests on lexical search plus reading both files.</p>
 </li>
 </ul>
 <p>Hypotheses <code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code>. lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, 0 warnings, against a shadow with every cone module rebuilt from branch source (27 + the 3 new). <code>#print axioms</code> on 28 decls: ⊆ <code>[propext, Classical.choice, Quot.sound]</code>; 0 sorry.</p>
-<p><strong>What this does NOT close, so the bean stays <code>todo</code> (§13a):</strong> (1) faithfulness — the trace is the tensor-model (two-row TL) trace, not faithful; (2) the level maps into <code>CoxLim</code> are not shown injective (<code>H n</code> is an image; cf. qou-ejde); (3) the <code>Set.univ</code>-indexed <code>Defn.IwahoriHecke</code> / <code>TypeA.IwahoriHeckeOfSn</code> are not touched — the Coxeter tower here is the <code>HeckeAlgebra K Q (Aₙ n)</code> family. If the owner reads the title as satisfied by the <code>HeckeAlgebra (Aₙ n)</code> tower, the remaining items are (1)–(2), which are the subjects of other beans.</p>
+<p><strong>What this does NOT close, so the bean stays <code>todo</code> (§13a):</strong> (1) faithfulness — the trace is the tensor-model (two-row TL) trace, not faithful; (2) the level maps into <code>CoxLim</code> are not shown injective (<code>H n</code> is an image; cf. <a href="../qou-ejde/">qou-ejde</a>); (3) the <code>Set.univ</code>-indexed <code>Defn.IwahoriHecke</code> / <code>TypeA.IwahoriHeckeOfSn</code> are not touched — the Coxeter tower here is the <code>HeckeAlgebra K Q (Aₙ n)</code> family. If the owner reads the title as satisfied by the <code>HeckeAlgebra (Aₙ n)</code> tower, the remaining items are (1)–(2), which are the subjects of other beans.</p>
 <ul>
-<li>Round 73 (<code>lane-e667</code>): Formalized <code>qou-0fmb</code>, <code>qou-4lft</code>, <code>qou-avt2</code>, <code>qou-cf3m</code>, <code>qou-g6vb</code> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code> -> <code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <code>litlfred/qou#8394</code> (<code>status: in-progress</code>).</li>
+<li>Round 73 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-0fmb</code></a>, <a href="../qou-4lft/"><code>qou-4lft</code></a>, <a href="../qou-avt2/"><code>qou-avt2</code></a>, <a href="../qou-cf3m/"><code>qou-cf3m</code></a>, <a href="../qou-g6vb/"><code>qou-g6vb</code></a> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/98224baac4097812a7a075b15a3d78cd7d6d0f26"><code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code></a> -> <a href="https://github.com/litlfred/qou/commit/57db1e21b3add3a8efd73f5cd0f4cff40a2a1827"><code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code></a>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <a href="https://github.com/litlfred/qou/issues/8394"><code>litlfred/qou#8394</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1231,13 +1231,13 @@ details.bb-more > .bb-log-list {
 <p>STILL BLOCKED — live canonical_braid(). Not a vendoring gap; two path assumptions in the UPSTREAM computations/ modules:</p>
 <ul>
 <li>the parent.parent witness convention above (worked around, not fixed);</li>
-<li>computations/substrate/codata_constants.py:187 builds _WITNESS_DIR.parent / 'qou-mass' / 'src' / 'qou_mass' / 'data' / 'ame2020.json' — the compute layer reaching INTO the package layer by repo-relative path. Vendored, that doubles to .../qou-mass/src/qou-mass/src/... This is a layering inversion and fixing it means giving those modules a package-aware resolver, i.e. editing computations/, not the vendor script.</li>
+<li>computations/substrate/codata_constants.py:187 builds _WITNESS_DIR.parent / '<a href="../qou-mass/">qou-mass</a>' / 'src' / 'qou_mass' / 'data' / 'ame2020.json' — the compute layer reaching INTO the package layer by repo-relative path. Vendored, that doubles to .../<a href="../qou-mass/">qou-mass</a>/src/<a href="../qou-mass/">qou-mass</a>/src/... This is a layering inversion and fixing it means giving those modules a package-aware resolver, i.e. editing computations/, not the vendor script.</li>
 </ul>
 <p>So the vendor is complete and current; the live path needs a resolver change upstream. Recommend keeping canonical_braid() on the bundled shard until that lands.</p>
 <h2>CLOSED 2026-08-15 — live path works; the blocker was ONE upstream layering inversion</h2>
 <p>Owner said go. The remaining blocker turned out to be a single real defect, not the two I had estimated:</p>
 <ul>
-<li>computations/substrate/codata_constants.py located ame2020.json as _WITNESS_DIR.parent / 'qou-mass' / 'src' / 'qou_mass' / 'data' -- the COMPUTE layer reaching into the PACKAGE layer that vendors it, by repo-relative path. In-repo it resolves; vendored, _WITNESS_DIR is qou_mass/ and the repo segment appears twice, so every AME lookup raised FileNotFoundError. Replaced with a layout candidate search that raises naming every path tried. In-repo resolution is byte-identical (verified: same file, same 4He entry).</li>
+<li>computations/substrate/codata_constants.py located ame2020.json as _WITNESS_DIR.parent / '<a href="../qou-mass/">qou-mass</a>' / 'src' / 'qou_mass' / 'data' -- the COMPUTE layer reaching into the PACKAGE layer that vendors it, by repo-relative path. In-repo it resolves; vendored, _WITNESS_DIR is qou_mass/ and the repo segment appears twice, so every AME lookup raised FileNotFoundError. Replaced with a layout candidate search that raises naming every path tried. In-repo resolution is byte-identical (verified: same file, same 4He entry).</li>
 <li>The parent.parent witness convention needed no code change after all -- placing vendored witnesses at the package root satisfies it, which the sync script already does and documents.</li>
 <li>qou_substrate turned out to be a genuine missing INSTALL DEP, not a path bug. Added with pyhecke to pyproject dependencies, with a comment that they are hard requirements of the live path (the vendored modules are shims that re-export from them), not accelerators.</li>
 </ul>

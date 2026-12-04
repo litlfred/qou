@@ -1217,12 +1217,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Claimed and finished on <code>claude/vacuity-anon-rfl-witness-2026-08-08</code>.</p>
 <h2>The gap</h2>
-<p><code>scripts/lean-vacuous-existential-audit.py</code> flags ten <code>rfl-witness</code>
-declarations, and <code>docs/audits/2026-08-07-lean-vacuous-existential-audit.json</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuous-existential-audit.py"><code>scripts/lean-vacuous-existential-audit.py</code></a> flags ten <code>rfl-witness</code>
+declarations, and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-lean-vacuous-existential-audit.json"><code>docs/audits/2026-08-07-lean-vacuous-existential-audit.json</code></a>
 records them. The <strong>live detector</strong> — <code>content/pipeline/lean-vacuity-axiom-audit.ts</code>,
 the one CI runs and the QA sidecars derive from — flagged <strong>none of the ten</strong>.</p>
 <p>Verified by running it, not by grepping the audit docs (the method note in
-<code>qou-z3k1</code> is right, and it is why that check was done this way).</p>
+<a href="../qou-z3k1/"><code>qou-z3k1</code></a> is right, and it is why that check was done this way).</p>
 <p>The mechanism is one regex. <code>detectUnusedHypothesisRfl</code> opens with</p>
 <pre><code>if (!RFL_BODY.test(body)) return undefined;
 </code></pre>
@@ -1248,7 +1248,7 @@ is a no-op for the <code>rfl</code> shapes and necessary for this one.</p>
 <code>rfl-witness-with-underscored-hypothesis</code>, so the two shapes stay
 distinguishable in the ledger.</p>
 <h2>Measured — exactly four, nothing lost</h2>
-<p>The committed audit JSON is badly stale (see <code>vaud</code>), so the delta was measured
+<p>The committed audit JSON is badly stale (see <a href="../vaud/"><code>vaud</code></a>), so the delta was measured
 against a <strong>freshly regenerated baseline</strong> rather than the committed file:</p>
 <table>
 <thead>

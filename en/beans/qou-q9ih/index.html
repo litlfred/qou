@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T02:49:30Z">2026-08-15 02:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:48Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1249,7 +1249,7 @@ Any quiver whose only credential is matching the datum = labeled CANDIDATE.</p>
 Session-scale. Either outcome is progress: no hit -> bounded negative
 (">= N vertices required"); many hits -> datum underdetermines (Q,W),
 sharpening why only derivation counts. Expect many hits (2-integer target is
-weak — the #4534 two-knot-linear-fit guard); say so in the docstring.
+weak — the <a href="https://github.com/litlfred/qou/issues/4534">#4534</a> two-knot-linear-fit guard); say so in the docstring.
 No dependencies; parallel-safe.</p>
 <h3>D1-b — Jacobi algebra from certified character-variety / spectral data</h3>
 <p>Nodes per connection (3 / 4 incl. abelian, certified in
@@ -1296,7 +1296,7 @@ q0-derivation untouched (forever-gated).</li>
 Two landings feed it, both verified sorry-free and read directly:</p>
 <ol>
 <li>
-<p><strong><code>QOU/QBeta/LadderPhaseMirrorCovariance.lean</code></strong> (<code>fa03077a7</code>, generic
+<p><strong><code>QOU/QBeta/LadderPhaseMirrorCovariance.lean</code></strong> (<a href="https://github.com/litlfred/qou/commit/fa03077a7"><code>fa03077a7</code></a>, generic
 <code>CommRing</code>/field): <code>phaseTwice_bar_odd_iff_z_bar_fixed</code>, <code>zC_bar_fixed</code>,
 <code>phaseTwiceD_bar_anomaly</code>, and — the D1-relevant one — under convention D
 <strong>bar EXCHANGES the two Markov loop values</strong>, which is what a mirror must do
@@ -1317,7 +1317,7 @@ in D1-a as a filter on candidate (Q,W) spectra: any knot-independent core
 forces a remainder of exactly 1.</p>
 </li>
 </ol>
-<p><strong>Coordination (do this before D1-b or D1-c).</strong> Bean <code>qou-m3ad</code> (sibling,
+<p><strong>Coordination (do this before D1-b or D1-c).</strong> Bean <a href="../qou-m3ad/"><code>qou-m3ad</code></a> (sibling,
 in-progress, high, <code>parent: qou-rtec</code> — inside my own parent programme)
 reframed the M3 target from "build a CoHA" to "derive the index set Ω", on M2's
 abelian finding, and pins the (3,3)-vs-(3,4) remainder with two adversarial
@@ -1330,12 +1330,12 @@ building on it.</p>
 <p>Sequencing unchanged (D1-e → D1-a → D1-b, D1-c as a sibling's parallel angle),
 but D1-a is now cheaper: two proved filters instead of an unconstrained scan.</p>
 <p>── Assessment 2026-08-22 (branch n24484): no bounded high-value move; O4 stands ──
-Read the arc-status (qou-arc1, COMPLETED): the A_ω/Route-C arc RESOLVED to O4
+Read the arc-status (<a href="../qou-arc1/">qou-arc1</a>, COMPLETED): the A_ω/Route-C arc RESOLVED to O4
 (pivot away) on 2026-08-15 — O2 refuted, physics connection ESTABLISHED ABSENT,
 recommendation = bank standing results and stop investing; M1/M3 remain 'pure-math,
 no physics payoff'. Assessed each bounded D1 entry against that:
 • D1-a (small-quiver two-ray DT scan): its predicted outcome — 'datum underdetermines
-(Q,W)' — is ALREADY anticipated by the corpus ('2-integer target is weak, #4534
+(Q,W)' — is ALREADY anticipated by the corpus ('2-integer target is weak, <a href="https://github.com/litlfred/qou/issues/4534">#4534</a>
 two-knot-linear-fit guard'). Running it reproduces a known negative; low marginal value.
 • D1-e (formalize-first vertex bound): given the imported M2 abelian premise (stable
 classes = vertex simples, #simples = V) the vertex lower bound V≥4 from ray-count 4 is
@@ -1355,7 +1355,7 @@ feeds D1-a/e — phaseTwice_eq_counit_sub_trace added there, no overlap with M1 
 <p>── 2026-08-31: D1-f item (3) is DONE — the third-knot test was never blocked ──</p>
 <p>Owner directive to work this programme (the explicit pure-math directive the
 2026-08-22 assessment named as its own gate — that gate is now satisfied).</p>
-<p><code>computations/qbeta/dt_third_knot_trefoil_count_probe.py</code>, <strong>7/7</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_third_knot_trefoil_count_probe.py"><code>computations/qbeta/dt_third_knot_trefoil_count_probe.py</code></a>, <strong>7/7</strong>.</p>
 <p><strong>The blocker was true of 6₁ only.</strong> The certified probe's docstring and witness
 both record the third-knot test as needing "the ptolemy DB or magma". But
 D1-f names <strong>"a 6_1 (or 3_1) DT spectrum"</strong> as the target, and
@@ -1420,7 +1420,7 @@ list puts <code>3_1__*</code> first, exactly where the truncation cut. (2) A bar
 <code>None</code>, i.e. a tool refusal reported as a measured absence. Same shape as the
 detector-blindness class this corpus catalogues.</p>
 <p>── 2026-09-03: D1-a RUN. The datum underdetermines, and the trefoil cuts NOTHING ──</p>
-<p><code>computations/qbeta/dt_d1a_small_quiver_two_ray_scan_probe.py</code>, <strong>6/6</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1a_small_quiver_two_ray_scan_probe.py"><code>computations/qbeta/dt_d1a_small_quiver_two_ray_scan_probe.py</code></a>, <strong>6/6</strong>.</p>
 <h3>Result 0 (formalize-first, and it is the D1-e deliverable — a DELETION)</h3>
 <p>D1-a's filter reads "(4,3) <strong>+ bar split (7,1)</strong>", i.e. four constraints. <strong>It is
 two.</strong> <code>AomegaM2BPSCohomology</code> defines</p>
@@ -1444,7 +1444,7 @@ cut by the trefoil's third point                    0  (exactly zero)
 <p><strong>64 of 74 hit. The datum underdetermines <code>(Q,W)</code></strong> — the bean's own prediction,
 now measured rather than expected.</p>
 <h3>🛑 Result 2 — this REFUTES my own claim, and that is the useful part</h3>
-<p>On merging PR #6391 I wrote that D1-a was "now better posed — a 3-element linear
+<p>On merging <a href="https://github.com/litlfred/qou/pull/6391">PR #6391</a> I wrote that D1-a was "now better posed — a 3-element linear
 family rather than two integers, which is a materially stronger filter". <strong>It is
 not stronger. It is exactly as strong: the cut is 0.</strong> Every quiver reaching
 <code>{3,4}</code> also reaches <code>{2,3,4}</code>, because count 2 is available at some ray of
@@ -1453,7 +1453,7 @@ nearly any quiver.</p>
 too small to reach 4 stables at any ray.</strong> So the filter is a <strong>SIZE</strong> condition
 — "has ≥ 4 stable objects at some ray" — not a structural one. A size condition
 cannot discriminate <code>(Q,W)</code>, and adding more integers of the same kind never
-will. So the third knot's value is where PR #6391 put it (killing the
+will. So the third knot's value is where <a href="https://github.com/litlfred/qou/pull/6391">PR #6391</a> put it (killing the
 triangulation reading of R1), <strong>not</strong> in strengthening this scan.</p>
 <h3>🛑 An artifact of mine that nearly read as a strong negative</h3>
 <p>The first version required <code>θ·d = 0</code> for every counted root — King's numerical
@@ -1477,7 +1477,7 @@ labeled CANDIDATES only, per this bean's anti-laundering instruction.</p>
 entries are unaffected: D1-c is still the only route whose success would be a
 derivation, and it is still under-specified. Nothing here derives <code>A_ω</code>.</p>
 <p>── 2026-09-03 (2): D1-c's stated VERTEX ASSIGNMENT is excluded ──</p>
-<p><code>computations/qbeta/dt_d1c_hecke_block_vertex_bound_probe.py</code>, <strong>6/6</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1c_hecke_block_vertex_bound_probe.py"><code>computations/qbeta/dt_d1c_hecke_block_vertex_bound_probe.py</code></a>, <strong>6/6</strong>.</p>
 <p>D1-c is the only D1 route whose success would be a <strong>derivation</strong>, and the
 2026-08-22 assessment called its two inputs under-specified: the exact <code>(7,1)</code>
 bar-split target, and the blocks→spectrum "natural pairing" dictionary.</p>
@@ -1543,7 +1543,7 @@ proved, over the stated ranges with the numerical King proxy. A <code>V = 5</cod
 extension was attempted and <strong>timed out</strong> (exit 124); it was not load-bearing —
 <code>V = 2,3,4</code> carry the result. Nothing derives <code>A_ω</code>.</p>
 <p>── 2026-09-03 (3): the V=4 repair CLEARS the bound and FAILS the bar-ray stipulation ──</p>
-<p><code>computations/qbeta/dt_d1c_v4_blocks_plus_abelian_bar_ray_probe.py</code>, <strong>6/6</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1c_v4_blocks_plus_abelian_bar_ray_probe.py"><code>computations/qbeta/dt_d1c_v4_blocks_plus_abelian_bar_ray_probe.py</code></a>, <strong>6/6</strong>.</p>
 <p>The previous entry proposed the repair — vertices = the three <code>H₃</code> blocks
 <strong>together with the abelian connection</strong>, <code>V = 4</code>, from the corpus's own
 <code>total = irreducible + abelian</code>. Tested.</p>
@@ -1552,7 +1552,7 @@ extension was attempted and <strong>timed out</strong> (exit 124); it was not lo
 vertices are <code>H₃</code> blocks, so <strong>bar acts on them as partition conjugation</strong>
 <code>(3) ↔ (1³)</code> fixing <code>(2,1)</code> and the abelian vertex — <code>σ = (0 2)</code>, and <em>not a
 free choice</em>, since <code>bar χ^(3)(Δ) = χ^(1³)(Δ)</code> is exact and convention-free
-(entry 15 of <code>qou-cds1</code>, on main) — and "<strong>rays from the bar involution on
+(entry 15 of <a href="../qou-cds1/"><code>qou-cds1</code></a>, on main) — and "<strong>rays from the bar involution on
 stability</strong>", so the two rays are <code>θ</code> and <code>σ·θ</code>.</p>
 <h3>The dichotomy</h3>
 <pre><code>bar-symmetric quivers on the 4 vertices                        128
@@ -1665,8 +1665,8 @@ route is declared refuted, nothing is wired, and <code>A_ω</code> remains under
 "no live derivation-tier route" statement is a claim about <strong>this ledger's</strong>
 entries, not about the framework.</p>
 <p>── 2026-09-03 (5): D1-b entry test — the NZ datum's SNF is a function of N alone ──</p>
-<p><code>computations/qbeta/dt_d1b_nz_gluing_invariant_entry_probe.py</code>, <strong>10/10</strong>
-(PR #6509). Formalize-first, run BEFORE the multi-session NZ → Q dictionary
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1b_nz_gluing_invariant_entry_probe.py"><code>computations/qbeta/dt_d1b_nz_gluing_invariant_entry_probe.py</code></a>, <strong>10/10</strong>
+(<a href="https://github.com/litlfred/qou/pull/6509">PR #6509</a>). Formalize-first, run BEFORE the multi-session NZ → Q dictionary
 assembly the ledger calls for, and it asks the prior question: <strong>can that
 datum carry the information at all?</strong></p>
 <h3>The measurement</h3>
@@ -1761,8 +1761,8 @@ precedent — is <strong>NOT held</strong> in <code>library/</code>; it appears 
 reference lists. DGG (<code>arxiv-1108.4389</code>, <code>arxiv-1112.5179</code>), KS
 (<code>arxiv-0811.2435</code>) and Davison–Meinhardt (<code>arxiv-1601.02479</code>) <strong>are</strong> held.
 So the dictionary assembly needs an outbound fetch, not a corpus read.</p>
-<h3>A methodology finding from running the checklist (PR #6510)</h3>
-<p>Path 5's tier 1 — <code>library/INDEX.md</code> — was <strong>missing 33 real documents</strong>, and
+<h3>A methodology finding from running the checklist (<a href="https://github.com/litlfred/qou/pull/6510">PR #6510</a>)</h3>
+<p>Path 5's tier 1 — <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a> — was <strong>missing 33 real documents</strong>, and
 AGENTS.md explained the directories-minus-rows gap by the duplicate copies, so
 the shortfall read as accounted for. Among the 33: the volume conjecture, the
 oriented skein category, affine-Hecke Plancherel, knot polynomials on braid
@@ -1779,8 +1779,8 @@ firewalled). Exact integer arithmetic throughout; volumes printed for
 orientation and never computed with. Nothing is wired, nothing is fitted, and
 <code>A_ω</code> remains underived.</p>
 <p>── 2026-09-03 (6): D1-b part 2 — the pincer closes, and the needle is threadable ──</p>
-<p><code>computations/qbeta/dt_d1b_nz_triangulation_invariance_pincer_probe.py</code>,
-<strong>7/7</strong> (same PR #6509). Part 1 concluded the dictionary must be
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1b_nz_triangulation_invariance_pincer_probe.py"><code>computations/qbeta/dt_d1b_nz_triangulation_invariance_pincer_probe.py</code></a>,
+<strong>7/7</strong> (same <a href="https://github.com/litlfred/qou/pull/6509">PR #6509</a>). Part 1 concluded the dictionary must be
 polarization-dependent and deliberately left that open. This closes it.</p>
 <h3>The bracket</h3>
 <table>
@@ -1805,7 +1805,7 @@ polarization-dependent and deliberately left that open. This closes it.</p>
 <strong>strictly finer than the Smith normal form, yet triangulation-invariant.</strong></p>
 <h3>The constructive half — that class is non-empty</h3>
 <p>The corpus already holds a verified member: the <strong>Dimofte–Garoufalidis 1-loop
-invariant <code>τ</code></strong> (<code>computations/one_loop_torsion.py</code>). Measured here it is
+invariant <code>τ</code></strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/one_loop_torsion.py"><code>computations/one_loop_torsion.py</code></a>). Measured here it is
 triangulation-invariant (spread <code>0.0</code> / <code>1.4e-40</code> at 40 dps) and it
 <strong>separates all five N=5 knots the SNF collided</strong>, smallest pairwise gap
 <code>0.555</code>:</p>
@@ -1936,7 +1936,7 @@ returns <code>0.5</code> <strong>without raising</strong>, although <code>soluti
 excludes by an explicit <code>solution_type()</code> test, never by trusting an
 exception — and any other consumer of <code>one_loop</code> should do the same.</p>
 <p>── 2026-09-03 (8): the node count is ARITHMETIC — a single trace-field degree — and my prediction was WRONG ──</p>
-<p><code>computations/qbeta/dt_d1b_connection_count_galois_orbit_hypothesis_probe.py</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1b_connection_count_galois_orbit_hypothesis_probe.py"><code>computations/qbeta/dt_d1b_connection_count_galois_orbit_hypothesis_probe.py</code></a>,
 <strong>7/7</strong>. Entry (7) concluded D1-b needs <strong>a hypothesis stated before looking</strong>,
 not more data. This is that hypothesis, stated in the docstring before the
 measurement, with a prediction recorded so it could be refuted.</p>
@@ -2041,7 +2041,7 @@ extra components beyond the geometric one; this sample is small and uniformly
 well-behaved. Do not treat 6/6 as a theorem.</p>
 <p>Nothing wired, nothing fitted, <code>A_ω</code> underived.</p>
 <p>── 2026-09-03 (9): the bar grading of the node set, and a wrong consequence I caught by reading the Lean ──</p>
-<p><code>computations/qbeta/dt_d1b_trace_field_bar_grading_probe.py</code>, <strong>8/8</strong>, same PR
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1b_trace_field_bar_grading_probe.py"><code>computations/qbeta/dt_d1b_trace_field_bar_grading_probe.py</code></a>, <strong>8/8</strong>, same PR
 as entry (8). Entry (8) closed the <strong>node</strong> question and left the <strong>arrow</strong>
 question open. Arrows in a bar-graded quiver need the bar grading <em>of the node
 set</em>, and the single-orbit result says exactly where to read it: the nodes are
@@ -2129,7 +2129,7 @@ degree here), so neither is a parsing artifact.</p>
 error.</p>
 </blockquote>
 <p>── 2026-09-04 (10, as written): the ARROW count is FORCED — 0 or 1, by Gabriel, not by a fit ──</p>
-<p><code>computations/qbeta/dt_d1b_arrow_count_forced_by_gabriel_probe.py</code>, <strong>8/8</strong>.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/dt_d1b_arrow_count_forced_by_gabriel_probe.py"><code>computations/qbeta/dt_d1b_arrow_count_forced_by_gabriel_probe.py</code></a>, <strong>8/8</strong>.
 Entry (8) closed the node question; entries (8)–(9) left the arrows open and I
 reported having no lead. The lead was a counting argument, not a search.</p>
 <h3>The lever</h3>
@@ -2277,7 +2277,7 @@ to <code>{0,1,2}</code> with <code>V</code> unpinned. <strong>Both are void, and
 touched:</strong> they apply Gabriel's theorem to a datum Gabriel's theorem cannot
 describe. <code>dt_d1b_gabriel_route_void_source_verified_probe.py</code> (6/6).</p>
 <p><strong>The source, read for the first time.</strong> GGM <code>arXiv:2012.00062v3</code> is held in
-this repo (<code>library/arxiv-2012.00062v3/</code>). Immediately under eq (96)/(97) it
+this repo (<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2012.00062v3"><code>library/arxiv-2012.00062v3/</code></a>). Immediately under eq (96)/(97) it
 says, verbatim:</p>
 <blockquote>
 <p>"where the non-vanishing off-diagonal entry of <code>S_{σi,σj}</code> is the Stokes
@@ -2332,7 +2332,7 @@ The corpus turns out to carry exactly the right scaffolding and it is <strong>de
 <code>QOU/Mathlib/WallCrossing.lean</code> declares <code>ChargeLattice</code> (with an antisymmetric
 integral Euler pairing), <code>CentralCharge</code>, <code>BPSState</code>, <code>BPSSpectrum</code>, <code>Wall</code> and
 <code>KSWallCrossing</code> — and has <strong>0 instances, 0 importers, and 0 mentions anywhere
-else in <code>folio/quantum-observable-universe/</code></strong> (grep 2026-09-04, excluding
+else in <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe/</code></a></strong> (grep 2026-09-04, excluding
 <code>.lake/</code>). It compiles only because the QOU library is glob-declared. So the
 test is blocked on <em>data</em>, not on infrastructure, and that is now a measurement
 rather than my assertion.</p>
@@ -2365,7 +2365,7 @@ never imported anywhere            866   (33.8 %)
 </code></pre>
 <p>A third of the library is unimported. It is a long-tracked class with its own
 detector — <a href="content/pipeline/lean-orphan-audit.ts"><code>content/pipeline/lean-orphan-audit.ts</code></a>,
-beans <code>qou-orph</code> / <code>qou-kljb</code>, which measured 761 of 1598 (47.6 %) on
+beans <a href="../qou-orph/"><code>qou-orph</code></a> / <a href="../qou-kljb/"><code>qou-kljb</code></a>, which measured 761 of 1598 (47.6 %) on
 2026-08-07 — and the module compiles regardless, because the QOU library is
 glob-declared (<code>globs = ["QOU", "QOU.+"]</code>). Being unimported makes
 <code>WallCrossing.lean</code> <strong>ordinary</strong>, not notable, and quoting it alongside the
@@ -2378,12 +2378,12 @@ blocks the Dirac-pairing test. Quote the instance count; drop the importer
 count.</p>
 <p>Nothing else in (12) or the addendum moves: the Gabriel exclusion, F2, F3 and
 C7 are untouched, and the test is still blocked on data.</p>
-<h2>2026-09-04 (13) — (12) merged as #6597; the lattice rung is <code>qou-rutm</code>, and H is UNSTATED</h2>
-<p>The Gabriel-void result merged to <code>main</code> (<code>a46ddb84a7</code>, rebase). PR #6566 was
-recreated as <strong>#6597</strong> via the all-REST route — GitHub's GraphQL draft toggle
+<h2>2026-09-04 (13) — (12) merged as <a href="https://github.com/litlfred/qou/issues/6597">#6597</a>; the lattice rung is <a href="../qou-rutm/"><code>qou-rutm</code></a>, and H is UNSTATED</h2>
+<p>The Gabriel-void result merged to <code>main</code> (<a href="https://github.com/litlfred/qou/commit/a46ddb84a7"><code>a46ddb84a7</code></a>, rebase). <a href="https://github.com/litlfred/qou/pull/6566">PR #6566</a> was
+recreated as <strong><a href="https://github.com/litlfred/qou/issues/6597">#6597</a></strong> via the all-REST route — GitHub's GraphQL draft toggle
 was rate-limited ~40 min while REST stayed live, the split recorded in
 <code>merge-coordinator</code> memory; recreating beat waiting it out, 1st try.</p>
-<p><strong>The lattice rung is opened as <code>qou-rutm</code> and its first pass closes three
+<p><strong>The lattice rung is opened as <a href="../qou-rutm/"><code>qou-rutm</code></a> and its first pass closes three
 routes.</strong> The short version, because it changes what "blocked" means here:</p>
 <ul>
 <li><strong>R1.</strong> GGM <code>arXiv:2012.00062v3</code> — the paper that produced the datum — contains
@@ -2404,15 +2404,15 @@ not yet denote anything: the missing object is a map <code>{σ₁,σ₂,σ₃} �
 carrying an antisymmetric integral pairing, which would come from the 3d-3d
 flavour lattice of <code>T[5₂]</code> — not held in <code>library/</code>, not computable here. The
 next step is <strong>acquiring a source</strong>, not another probe against what is held.</p>
-<p>Detail and the 6/6 probe: <code>qou-rutm</code>, PR #6599.</p>
+<p>Detail and the 6/6 probe: <a href="../qou-rutm/"><code>qou-rutm</code></a>, <a href="https://github.com/litlfred/qou/pull/6599">PR #6599</a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Round 69 Formalization Progress (PR #8293)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Round 69 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8293">PR #8293</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.QBeta.AdjointIndexSetM3.pkSize_and_floorRemainder_three_knot_totals</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <code>9b139cda51963d9af6817b576a80c90bb2f74d00</code>, Commit 2 / Witness <code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code>, PR <code>litlfred/qou#8293</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/9b139cda51963d9af6817b576a80c90bb2f74d00"><code>9b139cda51963d9af6817b576a80c90bb2f74d00</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/474ee8c61ef5b687f244b6a129aeb23ef9956372"><code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8293"><code>litlfred/qou#8293</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

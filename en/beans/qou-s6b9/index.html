@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T15:05:13Z">2026-08-15 15:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The key rename is in both the producer (50c8eb422f) and the regenerated witness (2026-09-15, line 107). The witness's red c3 assertion belongs to qou-v6wz, not to this bean.</p>
-<p>Evidence: The producer label was fixed by <code>50c8eb422f</code> (2026-08-18, "zdz5: drain the 2 genuine Vol(4_1) naming defects"). <code>computations/probes/qbeta_ck_basis_constrained_pslq.py:372</code> emits <code>"Vol(4_1)=2*Cl_2(pi/3)=6*Lambda(pi/3)"</code>. The committed witness <code>qbeta-ck-basis-constrained-pslq.witness.json:107</code> carries that key, value 2.029883212819307… = Vol(4₁) (computedAt 2026-09-15). The witness is honestly red: <code>allPassed false</code>, <code>extraction_chain_reproduces_cache_c3</code> fails with c3 = −974.38. That is the qou-v6wz defect, not this bean's. Blocker qou-u6cz was scrapped as a duplicate of qou-v6wz.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The key rename is in both the producer (50c8eb422f) and the regenerated witness (2026-09-15, line 107). The witness's red c3 assertion belongs to <a href="../qou-v6wz/">qou-v6wz</a>, not to this bean.</p>
+<p>Evidence: The producer label was fixed by <a href="https://github.com/litlfred/qou/commit/50c8eb422f"><code>50c8eb422f</code></a> (2026-08-18, "zdz5: drain the 2 genuine Vol(4_1) naming defects"). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_ck_basis_constrained_pslq.py#L372"><code>computations/probes/qbeta_ck_basis_constrained_pslq.py:372</code></a> emits <code>"Vol(4_1)=2*Cl_2(pi/3)=6*Lambda(pi/3)"</code>. The committed witness <code>qbeta-ck-basis-constrained-pslq.witness.json:107</code> carries that key, value 2.029883212819307… = Vol(4₁) (computedAt 2026-09-15). The witness is honestly red: <code>allPassed false</code>, <code>extraction_chain_reproduces_cache_c3</code> fails with c3 = −974.38. That is the <a href="../qou-v6wz/">qou-v6wz</a> defect, not this bean's. Blocker <a href="../qou-u6cz/">qou-u6cz</a> was scrapped as a duplicate of <a href="../qou-v6wz/">qou-v6wz</a>.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T01:10:50Z">2026-08-01 01:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:49Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1229,25 +1229,25 @@ doc scoped are already PROVED sorry-free on main:</p>
 <li><strong>"brick #7"</strong> (Newton-polygon slope yes/no, C1 slope-½ vs GGM Stokes {−1,+1}): <code>QOU/Mass/ThetaSlopeArithmetic.lean</code> (<code>ggm_anisoclinic</code>, <code>pullback_cannot_reach_ggm</code>, <code>sinhcosh_reaches_ggm</code>).</li>
 <li>Supporting: <code>ColorSpectralCubicGeometry.lean</code> (discriminant = −branchSextic, palindromic), <code>ColorCubicPowerSums.lean</code> (power sums q-free), <code>sw-classical-jet-exactness.lean</code> (classical-jet residues = 0).</li>
 </ul>
-<p><strong>Residual = irreducibly open geometry (W1–W3, per <code>docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md</code>):</strong></p>
+<p><strong>Residual = irreducibly open geometry (W1–W3, per <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md"><code>docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md</code></a>):</strong></p>
 <ul>
 <li>W1: construct the q-difference prolongation <code>D_q</code> <em>from Σ</em> (no q-jet-bundle / q-D-module symbol calculus in Mathlib or corpus).</li>
 </ul>
 <blockquote>
-<p>🛑 <strong>Scope correction (2026-09-06, bean <code>qou-p6m1</code>).</strong> The claim above bundles two objects. The <strong>q-D-module symbol calculus is PRESENT</strong> — <code>QOU.Machinery.QuantumTorusSymbol</code> (QDM-1/2, 19 decls, sorry-free, on <code>main</code> by 2026-07-24) and <code>QOU.Mathlib.RamifiedShiftCalculus</code> (the same calculus at the ramified pole <code>z = z_c + t²</code>, sorry-free, 2026-09-03, and it <em>imports</em> <code>RamificationParityMonodromy</code>, the file that declared it absent). Only the <strong>q-jet bundle over <code>Σ</code></strong> is absent. <strong>W1 (construct <code>D_q</code> from <code>Σ</code>) still stands</strong> — this is a scoping split, not a downgrade.</p>
+<p>🛑 <strong>Scope correction (2026-09-06, bean <a href="../qou-p6m1/"><code>qou-p6m1</code></a>).</strong> The claim above bundles two objects. The <strong>q-D-module symbol calculus is PRESENT</strong> — <code>QOU.Machinery.QuantumTorusSymbol</code> (QDM-1/2, 19 decls, sorry-free, on <code>main</code> by 2026-07-24) and <code>QOU.Mathlib.RamifiedShiftCalculus</code> (the same calculus at the ramified pole <code>z = z_c + t²</code>, sorry-free, 2026-09-03, and it <em>imports</em> <code>RamificationParityMonodromy</code>, the file that declared it absent). Only the <strong>q-jet bundle over <code>Σ</code></strong> is absent. <strong>W1 (construct <code>D_q</code> from <code>Σ</code>) still stands</strong> — this is a scoping split, not a downgrade.</p>
 </blockquote>
 <ul>
 <li>W2: extract its principal symbol at a ramified pole (Ramis–Sauloy–Zhang local classification — cited only for the obstruction).</li>
 <li>W3: anti-fit obligation — symbol must be computed from Σ without target-matching C1.</li>
 </ul>
 <p>Verdict: multi-month geometric-analysis program; NOT closeable by a probe or short
-Lean lemma. Not a finite sub-brick. Sibling <code>qCubicGradedSplit</code> (PR #4140, off-main)
+Lean lemma. Not a finite sub-brick. Sibling <code>qCubicGradedSplit</code> (<a href="https://github.com/litlfred/qou/pull/4140">PR #4140</a>, off-main)
 is the same class of open geometry.</p>
-<h2>Progress (PR #8191)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8191">PR #8191</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/ResurgenceCasoratianAndBarSymmetrization.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/resurgence-casoratian-and-bar-symmetrization.witness.json</code> (<code>scriptHash: 2c8e09c0d6af</code>, <code>scriptCommitSha: e9de8818430aa7aa5b7c9bf66d2b0bab443b968f</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8191 (<code>8351218487c53d0f60e66b9d4c335ccaab315d98</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8191">PR #8191</a> (<a href="https://github.com/litlfred/qou/commit/8351218487c53d0f60e66b9d4c335ccaab315d98"><code>8351218487c53d0f60e66b9d4c335ccaab315d98</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-18T21:00:00Z">2026-08-18 21:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:46:35Z">2026-10-04 15:46 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 2 work items</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 2 closed · 0 in progress · 2 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../dgpc/">Tier C: family chains — one chain drains many witnesses</a> <code>dgpc</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../dgpd/">Tier D: singleton chains — per-compute authoring (the bulk)</a> <code>dgpd</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../dgpc/">Tier C: family chains — one chain drains many witnesses</a> <a href="../dgpc/"><code>dgpc</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../dgpd/">Tier D: singleton chains — per-compute authoring (the bulk)</a> <a href="../dgpd/"><code>dgpd</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Program: docs/coordination/derivation-chain-drain-program.md
 Tool:    computations/audits/derivation_gap_categorize.py  (re-run; do not quote stale numbers)</p>
-<p>The validator reported ONE number (~2.6k after the #5269 recursive-scan fix). True but not
+<p>The validator reported ONE number (~2.6k after the <a href="https://github.com/litlfred/qou/issues/5269">#5269</a> recursive-scan fix). True but not
 workable: it mixed QA-tool outputs, exploratory probes and production compute, which need
 completely different work. Tiered by the work each witness actually needs:</p>
 <p>A audit-only  737  EXEMPT (landed) — declares auditOnly; chaining a sorry-counter's output
 is a category error. Reported as its own <code>audit-only-exempt</code> bucket in
 the summary line, never dropped (hiding a gap inside the measurement is
-the exact defect #5269 fixed).
+the exact defect <a href="https://github.com/litlfred/qou/issues/5269">#5269</a> fixed).
 B probe       287  exploratory scope-(a), low priority
 C family       66  ONE chain drains the whole family (audit matches producers by basename)
 D singleton  1233  per-compute authoring — the irreducible bulk

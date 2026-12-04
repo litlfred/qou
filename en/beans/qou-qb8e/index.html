@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T10:15:00Z">2026-08-08 10:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:30Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,12 +1227,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-qb8b + qou-qb8d, which between them settled the PARITY channel
+<p>Successor to <a href="../qou-qb8b/">qou-qb8b</a> + <a href="../qou-qb8d/">qou-qb8d</a>, which between them settled the PARITY channel
 for the HH^1 fibre-level c_3 carrier:</p>
 <ul>
-<li>qou-qb8b: bar-parity of the outer CLASS is normalization-dependent
+<li><a href="../qou-qb8b/">qou-qb8b</a>: bar-parity of the outer CLASS is normalization-dependent
 (Hilbert 90 over Q(zeta)/Q(zeta)^+) -- carries no information.</li>
-<li>qou-qb8d: bar-parity of the tr_M-PAIRED NUMBER is well defined against
+<li><a href="../qou-qb8d/">qou-qb8d</a>: bar-parity of the tr_M-PAIRED NUMBER is well defined against
 structural pins (He-Nie generator + Ocneanu trace), is NOT trace-blind, and
 is MIXED with a NONZERO bar-ODD component.</li>
 </ul>
@@ -1256,8 +1256,8 @@ that assembly is the real content and is not started.</p>
 </li>
 <li>
 <p><strong>The Bring case.</strong> n=3 is the mechanism; the Bring fibre is H_5 at zeta_5
-(bean qou-jcmw, for the DIMENSION count -- explicitly NOT its parity leg,
-see qou-qb8b).</p>
+(bean <a href="../qou-jcmw/">qou-jcmw</a>, for the DIMENSION count -- explicitly NOT its parity leg,
+see <a href="../qou-qb8b/">qou-qb8b</a>).</p>
 </li>
 <li>
 <p><strong>A falsifiable magnitude prediction BEFORE looking at the target.</strong>
@@ -1279,7 +1279,7 @@ it. <strong>The c_3 front is ~20 probes deep. Read the ledger + the capstone FIR
 SWING". That framing is superseded. The swing is UNDERSTOOD:</p>
 <ul>
 <li>the extractor is c_3 = (Q_beta/Q_N2 - 1)/u^3; S'(q*) = 2.37 x (1/u^3) is a
-SMOOTH O(1) prefactor over a tiny u^3 (2026-07-12 capstone result 3, #3636)</li>
+SMOOTH O(1) prefactor over a tiny u^3 (2026-07-12 capstone result 3, <a href="https://github.com/litlfred/qou/issues/3636">#3636</a>)</li>
 <li>capstone verdict: "the wall was never physical". It has an explicit
 "what NOT to re-chase" section.</li>
 <li>the swing is the 1/u^3 extractor acting on experimental Q_beta -- it is NOT
@@ -1347,7 +1347,7 @@ same pipeline does ORD 403 in 53 s and matches the exact Q(sqrt3) ladder to
 covered the sqrt branch points, the u~'=0 folds, the Q_A zeros and the
 cos(alpha_eff) zeros -- but not the zeros of <strong>Q_b</strong>. The three nearest
 singularities in the u~ plane are all Q_b zeros (0.14280, 0.25754, 0.25754).
-The original PR #3716 Domb-Sykes "rho ~ 0.143" was RIGHT.</p>
+The original <a href="https://github.com/litlfred/qou/pull/3716">PR #3716</a> Domb-Sykes "rho ~ 0.143" was RIGHT.</p>
 <p>Every published diagnostic reproduces exactly and is re-explained by the
 convergent law -- root test 5.91@21 / 6.08@27, log|d|/(k log k)=0.4963972525@41,
 log|d|/k^2=0.04496114563@41, C=0.077/0.062/0.048 (the SAME C comes out of
@@ -1438,7 +1438,7 @@ dk, KMAX, valid_top, odd_ok = P.build_d_ladder()                # line 136
 reference count: the three genuine group-D probes (deformed-meridian,
 deformed-rungs, borel-pade-resummation) have <strong>0</strong> refs to <code>build_d_ladder</code>;
 this one has <strong>4</strong>.</p>
-<p>That also settles whether its re-scope in PR #5050 over-reached: it did not.
+<p>That also settles whether its re-scope in <a href="https://github.com/litlfred/qou/pull/5050">PR #5050</a> over-reached: it did not.
 Its own data corroborates convergence (Gevrey order drifts DOWN 0.08->0.05;
 Borel-Leroy pole 0.147 at s=0.02, ~3% from rho, trending toward it as s->0).
 Scope-(a): consistency with the radius, NOT a derivation of rho. Its method
@@ -1475,7 +1475,7 @@ and not any magnitude comparison, is the real content of "S = h*D(u~) is
 schematic, not a tight identity".</p>
 <p><strong>RESTATED GATE (checkable):</strong> the fibre carrier must reproduce the <strong>zero
 location <code>q*_S</code></strong>, not a magnitude.</p>
-<p><strong>CORRECTION 2026-08-15 (<code>qou-kh7e</code>, PR #5074).</strong> An earlier revision of this
+<p><strong>CORRECTION 2026-08-15 (<a href="../qou-kh7e/"><code>qou-kh7e</code></a>, <a href="https://github.com/litlfred/qou/pull/5074">PR #5074</a>).</strong> An earlier revision of this
 paragraph closed with <em>"This also fits <code>q*_S</code>'s independent standing as the
 third, decay-sector determination of q0."</em> <strong>Withdraw that sentence.</strong> <code>q*_S</code> is
 root-found on <code>S = c_3 + Vol(4_1)</code> where <code>c_3 = (Q_beta^exp/Q_N2 - 1)/u^3</code> is
@@ -1500,7 +1500,7 @@ bar to clear is <code>q*_S</code> to a precision better than the window sweeps �
 <code>Vol(4_1)</code> sits 80.2961% from the proton end, so an in-window hit is the
 null result, not the signal.</li>
 </ul>
-<p><code>qou-qb8g</code>'s third correction (PR #5061) restores "c_3's bar-parity is
+<p><a href="../qou-qb8g/"><code>qou-qb8g</code></a>'s third correction (<a href="https://github.com/litlfred/qou/pull/5061">PR #5061</a>) restores "c_3's bar-parity is
 undetermined" and names the live route: parity read off the FIBRE object, not
 inferred from two archimedean anchors that cannot see it. <strong>qb8e and qb8g close
 together or not at all — but the target is the zero.</strong></p>
@@ -1511,7 +1511,7 @@ because the quantity has no scale content to match.</p>
 on this ladder; do NOT fit a normalisation to land on -2.0202.</p>
 <hr>
 <h1>ITEM 1 IS ILL-POSED AT q0 — and the restated gate has no test power yet</h1>
-<h1>(2026-08-15, PR #5084; formalize-first, no scan run)</h1>
+<h1>(2026-08-15, <a href="https://github.com/litlfred/qou/pull/5084">PR #5084</a>; formalize-first, no scan run)</h1>
 <p>Item 1 above asks for "a HABIRO-RING element whose archimedean evaluation at
 q0 ~ 1.10998 reproduces c_3 at THAT anchor". Two structural facts settle it
 before any assembly is attempted. Neither needed a search.</p>
@@ -1552,7 +1552,7 @@ infinite branch  -> not evaluable at q0 at all; needs an ANALYTIC
                     ONLY member of the bar-pair inside the unit disc
 </code></pre>
 <p>That last point inverts the framing and is the actionable part: the bar
-involution <code>q -> 1/q</code> that qou-qb8g needs for the parity read-off is not an
+involution <code>q -> 1/q</code> that <a href="../qou-qb8g/">qou-qb8g</a> needs for the parity read-off is not an
 extra step to arrange, it IS the map between the two convergence regimes.
 <strong>Evaluate the carrier at 1/q0, not q0.</strong></p>
 <h2>FACT B — neither channel of the gate currently resolves anything</h2>
@@ -1582,12 +1582,12 @@ analytic (state integral / convergent q-series), not the formal Habiro series.</
 <p><strong>Added:</strong> do NOT report a carrier candidate as a hit on the strength of landing
 between the anchors. That is the null result — 7/7 unrelated constants do it,
 and the whole window is narrower than one error bar on q*_S.</p>
-<p>Probe: <code>computations/qbeta/qbeta_habiro_evaluation_dichotomy_and_test_power.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_habiro_evaluation_dichotomy_and_test_power.py"><code>computations/qbeta/qbeta_habiro_evaluation_dichotomy_and_test_power.py</code></a>
 (exit 0, 7/7 assertions, experimental/proton pin).</p>
 <hr>
-<h1>FRONT (a) — <code>1/q0</code> DOES NOT RESCUE THE CARRIER (2026-08-15, PR #5096)</h1>
-<h1>This CORRECTS the closing framing of PR #5084, written hours earlier.</h1>
-<p>#5084 concluded: <em>"1/q0 = 0.9009 is the only member of the bar-pair inside the
+<h1>FRONT (a) — <code>1/q0</code> DOES NOT RESCUE THE CARRIER (2026-08-15, <a href="https://github.com/litlfred/qou/pull/5096">PR #5096</a>)</h1>
+<h1>This CORRECTS the closing framing of <a href="https://github.com/litlfred/qou/pull/5084">PR #5084</a>, written hours earlier.</h1>
+<p><a href="https://github.com/litlfred/qou/issues/5084">#5084</a> concluded: <em>"1/q0 = 0.9009 is the only member of the bar-pair inside the
 unit disc, which is exactly where a state integral / q-series converges.
 Evaluate the carrier at 1/q0, not q0."</em> Right for a GENERIC q-series. <strong>Wrong
 for the object actually wanted.</strong></p>
@@ -1602,23 +1602,23 @@ declarations, axioms clean). Measured at the substrate pair: max relative
 <code>-(q^j-1)^2/q^j</code> matches to <strong>1.6e-50</strong>; growth root |T_n|^(2/(n(n+1))) rises
 monotonically toward q0 (0.766 -> 0.985 -> 1.048 -> 1.074).</p>
 <h2>Why this is a correction, not a restatement</h2>
-<p><code>HabiroEvaluationTrichotomy</code> (#5084) showed the BUILDING BLOCK <code>(q;q)_n</code> is
+<p><code>HabiroEvaluationTrichotomy</code> (<a href="https://github.com/litlfred/qou/issues/5084">#5084</a>) showed the BUILDING BLOCK <code>(q;q)_n</code> is
 asymmetric — diverges above 1, tends to a nonzero limit below.
-<code>BarInvolutionDomainObstruction</code> (#5093) showed the unit ball is not bar-stable.
+<code>BarInvolutionDomainObstruction</code> (<a href="https://github.com/litlfred/qou/issues/5093">#5093</a>) showed the unit ball is not bar-stable.
 Both are true and both survive. But <code>J(4_1)</code> MULTIPLIES the two branches, and
 the asymmetry <strong>cancels exactly</strong>. So the substrate pair is not "one good side
 and one bad side" for the figure-eight invariant — it is two equally bad sides.</p>
 <h2>Net effect on front (a)</h2>
 <p>A <strong>state integral</strong> — an integral, convergent on <code>C \ R</code>, not a series in q —
 is not one route among several. It is the <strong>ONLY</strong> route. The corpus already has
-<code>computations/qbeta/phi_b_evaluator.py</code>, so the machinery exists.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/phi_b_evaluator.py"><code>computations/qbeta/phi_b_evaluator.py</code></a>, so the machinery exists.</p>
 <p><strong>Standing prohibition, added:</strong> do NOT attempt to make <code>J(4_1)</code>'s series
 converge by choosing an evaluation point. No point in a bar-pair is better than
 its partner; the invariant is bar-symmetric by construction.</p>
 <h2>And read this with front (e)</h2>
 <p>Even a successful state-integral carrier <strong>cannot be validated at present
-precision</strong>. Per PR #5093: sigma(c_3) = +/-1.262 (61% of |c_3|), so the magnitude
-channel is 0.03-sigma — no evidence either way; and per #5084 the zero-location
+precision</strong>. Per <a href="https://github.com/litlfred/qou/pull/5093">PR #5093</a>: sigma(c_3) = +/-1.262 (61% of |c_3|), so the magnitude
+channel is 0.03-sigma — no evidence either way; and per <a href="https://github.com/litlfred/qou/issues/5084">#5084</a> the zero-location
 channel is 25.7x short of separating Vol(4_1) from 7/7 unrelated constants.
 Build it because it is the right mathematics, not because it can be tested yet.</p>
 <p>Scope-(b) for the SERIES route (invariant: the involution fixes each factor).
@@ -1639,20 +1639,20 @@ q*_S" is hitting a convention-C-conditional target — say so when reporting.</l
 <li><strong>The gate's structural walls are convention-immune</strong> (swing D/C = 1.0052;
 the 1/u^3 result, the entropy bound, and the (q;q)_n domain trichotomy do
 not involve z).</li>
-<li>Settle-the-convention is bean qou-b3nk; until it lands, carrier work should
+<li>Settle-the-convention is bean <a href="../qou-b3nk/">qou-b3nk</a>; until it lands, carrier work should
 state "C-frame" on every value-level comparison.</li>
 </ul>
 <h2>2026-08-29 — workflow (both lenses survive): OPEN, blocked upstream on cds1; convention-agnostic braid-exclusion handle</h2>
-<p>|c3| gate untouched; -974 is a z-swap artifact not a D target (blocked on cds1). CONVENTION-AGNOSTIC scope-(b) prune: the magnitude carrier CANNOT be a braid-word image -- alpha is unbounded/non-constant in BOTH frames (alpha_C->-inf, alpha_D->+inf), so any polynomial relation forces all coeffs zero (BraidImageEigenphase{Exclusion,Algebraic}.lean, sorry-free, char + eigenvalue-pair; the proof never reads z). This is the |c3| analog of the avt1 affine-transport convention-agnostic handle. Sole surviving carrier = branch (3) KZ/Kohno-Drinfeld holonomy on V_(2,1), hbar=2ln q -- but red-team flags qou-pdix precision obstruction (0.579% NF ambiguity > 0.160% target effect, 3.6x). Also: D residual N2/N1~0.89 = NO rung convergence, so c3 may not be a convergent-ladder coeff under D. Audit 2026-08-29-convention-d-qbeta-front.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: BLOCKED.</strong> Blocked on qou-cds1. Even if it unblocks, the zero-location gate is about 26× short of experimental resolution (C-frame). The prohibitions (no Borel/Stokes on the D-ladder, no q0 Habiro assembly, no magnitude matching) are backed by sorry-free Lean and stand.</p>
-<p>Evidence: Blocked on <code>qou-cds1</code> (in-progress): the gate target q*_S is C-frame, and there is no S-zero between the anchors under D (<code>qou-iax1</code>). <code>qbeta_habiro_evaluation_dichotomy_and_test_power.py</code> re-run exits 0, 7/7 (σ(q*_S)=3.29e-7, ratio 25.679). Lean, all sorry-free by grep: <code>HabiroEvaluationTrichotomy</code>, <code>Fig8CyclotomicBarInvariance</code>, <code>BraidImageEigenphaseExclusion</code>/<code>Algebraic</code>. The D-ladder convergence (ρ=0.14280) is recorded in <code>docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md</code>. That was not re-run here.</p>
+<p>|c3| gate untouched; -974 is a z-swap artifact not a D target (blocked on cds1). CONVENTION-AGNOSTIC scope-(b) prune: the magnitude carrier CANNOT be a braid-word image -- alpha is unbounded/non-constant in BOTH frames (alpha_C->-inf, alpha_D->+inf), so any polynomial relation forces all coeffs zero (BraidImageEigenphase{Exclusion,Algebraic}.lean, sorry-free, char + eigenvalue-pair; the proof never reads z). This is the |c3| analog of the avt1 affine-transport convention-agnostic handle. Sole surviving carrier = branch (3) KZ/Kohno-Drinfeld holonomy on V_(2,1), hbar=2ln q -- but red-team flags <a href="../qou-pdix/">qou-pdix</a> precision obstruction (0.579% NF ambiguity > 0.160% target effect, 3.6x). Also: D residual N2/N1~0.89 = NO rung convergence, so c3 may not be a convergent-ladder coeff under D. Audit 2026-08-29-convention-d-qbeta-front.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: BLOCKED.</strong> Blocked on <a href="../qou-cds1/">qou-cds1</a>. Even if it unblocks, the zero-location gate is about 26× short of experimental resolution (C-frame). The prohibitions (no Borel/Stokes on the D-ladder, no q0 Habiro assembly, no magnitude matching) are backed by sorry-free Lean and stand.</p>
+<p>Evidence: Blocked on <a href="../qou-cds1/"><code>qou-cds1</code></a> (in-progress): the gate target q*_S is C-frame, and there is no S-zero between the anchors under D (<a href="../qou-iax1/"><code>qou-iax1</code></a>). <code>qbeta_habiro_evaluation_dichotomy_and_test_power.py</code> re-run exits 0, 7/7 (σ(q*_S)=3.29e-7, ratio 25.679). Lean, all sorry-free by grep: <code>HabiroEvaluationTrichotomy</code>, <code>Fig8CyclotomicBarInvariance</code>, <code>BraidImageEigenphaseExclusion</code>/<code>Algebraic</code>. The D-ladder convergence (ρ=0.14280) is recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"><code>docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md</code></a>. That was not re-run here.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>Progress Update (Round 65 — PR #8267)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Progress Update (Round 65 — <a href="https://github.com/litlfred/qou/pull/8267">PR #8267</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8267"><code>litlfred/qou#8267</code></a> (branch <code>feat/round65-radical-branching-bond-habiro-cusp-43c1</code>, Commit 1 <code>20143712c434683951cbe6f568953fd4a98454bc</code>, Commit 2 / Head <code>1ee46ede72413597113d706dd733554a25e327d5</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8267"><code>litlfred/qou#8267</code></a> (branch <code>feat/round65-radical-branching-bond-habiro-cusp-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/20143712c434683951cbe6f568953fd4a98454bc"><code>20143712c434683951cbe6f568953fd4a98454bc</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/1ee46ede72413597113d706dd733554a25e327d5"><code>1ee46ede72413597113d706dd733554a25e327d5</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/HabiroEvaluationTrichotomy.lean (</code>qPoch_one_two_and_eval_one<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/radical_branching_bond_habiro_cusp_probe.py</code> (<code>scriptHash: 949a90321cd5</code>) + <code>test/results/witnesses/radical-branching-bond-habiro-cusp.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

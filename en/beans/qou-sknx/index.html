@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to <code>qou-6sts</code> (completed, 2026-08-31). Same failure mode, larger.</p>
+<p>Successor to <a href="../qou-6sts/"><code>qou-6sts</code></a> (completed, 2026-08-31). Same failure mode, larger.</p>
 <h2>Measured</h2>
 <p><code>python3 computations/witness_raw_float64_audit.py</code> on this branch's head
-<code>a69d5e9d04</code> (= <code>origin/main</code> <code>c29e0752bb</code> merged in, 151 commits):</p>
+<a href="https://github.com/litlfred/qou/commit/a69d5e9d04"><code>a69d5e9d04</code></a> (= <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/c29e0752bb"><code>c29e0752bb</code></a> merged in, 151 commits):</p>
 <pre><code>dirty_witnesses      1042      (was 1040 in the committed witness)
 total_fields        34100      (was 34107)
 new_not_baselined       5      (was 0 in the committed witness)
@@ -1236,24 +1236,24 @@ arrivals that were never baselined.</p>
 </code></pre>
 <p>All five landed on <code>main</code>. <strong>None is from this branch</strong> — <code>git diff origin/main...HEAD -- computations/</code> is empty; this session touched zero
 <code>computations/</code> files. Flagging, not claiming.</p>
-<p><code>arc-count-diagnostic-degeneracy</code> is the SAME file <code>qou-6sts</code> flagged on
+<p><code>arc-count-diagnostic-degeneracy</code> is the SAME file <a href="../qou-6sts/"><code>qou-6sts</code></a> flagged on
 2026-08-31 (then 4 fields, still 4). It was never drained; its owning arc is
-<code>qou-0c19</code>.</p>
+<a href="../qou-0c19/"><code>qou-0c19</code></a>.</p>
 <p><code>bpp-higher-a-sparse</code> also <strong>changed category</strong>: it was carried under
 <code>ephemeral_duration_carved_out</code> (43 → 42 fields) and is now counted as new
 dirty. Worth checking whether the producer's duration field was renamed, or
 whether the two raw floats are genuinely new.</p>
 <h2>The recurring meta-defect: the committed audit witness lies</h2>
-<p><code>qou-6sts</code> recorded it in these words — <em>"the committed audit witness on main
+<p><a href="../qou-6sts/"><code>qou-6sts</code></a> recorded it in these words — <em>"the committed audit witness on main
 said <code>new_not_baselined: 0</code>, so do not trust it -- same staleness family as
-<code>qou-82ur</code>"</em>. <strong>It happened again, identically.</strong> The witness committed on main
+<a href="../qou-82ur/"><code>qou-82ur</code></a>"</em>. <strong>It happened again, identically.</strong> The witness committed on main
 said <code>0</code>; running the producer says <code>5</code>.</p>
 <p>So the ratchet is only as live as its last run, and nothing re-runs it on a
 push (<code>witness-staleness.yml</code> is <code>workflow_dispatch</code>-only under the 2026-06-30
 Actions-billing directive, reaffirmed 2026-08-09). The warn-only PreToolUse
-commit hook (<code>scripts/precommit-precision-warn.sh</code>) is what re-ran it here — it
+commit hook (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a>) is what re-ran it here — it
 fired because this session committed, not because anything checked the tree.</p>
-<p><strong>That is the third recorded instance</strong> (<code>qou-mnrd</code>, <code>qou-82ur</code>, <code>qou-6sts</code>) of
+<p><strong>That is the third recorded instance</strong> (<a href="../qou-mnrd/"><code>qou-mnrd</code></a>, <a href="../qou-82ur/"><code>qou-82ur</code></a>, <a href="../qou-6sts/"><code>qou-6sts</code></a>) of
 "dirty witnesses land, get drained, and are replaced by different dirty
 witnesses, each arriving the way the last did".</p>
 <h2>What was done here</h2>
@@ -1263,7 +1263,7 @@ a stale <code>0</code> to a true <code>5</code> is the opposite of laundering. D
 adding them to the baseline — fix at the producer (carry <code>mpmath.mpf</code> from the
 source, serialize with <code>_precision.fmt</code>), then re-run it.</p>
 <h2>Not done, and why</h2>
-<p>Four of the five belong to other agents' live arcs (<code>qou-0c19</code> among them).
+<p>Four of the five belong to other agents' live arcs (<a href="../qou-0c19/"><code>qou-0c19</code></a> among them).
 Draining someone else's producer mid-arc is the "never touch a sibling's claim"
 case, and re-running probes I have not read risks moving numbers I cannot
 verify. Raised here for their owners.</p>
@@ -1280,61 +1280,61 @@ verify. Raised here for their owners.</p>
 </thead>
 <tbody>
 <tr>
-<td>qou-6d9w</td>
-<td>scrapped (parent qou-1nvh)</td>
+<td><a href="../qou-6d9w/">qou-6d9w</a></td>
+<td>scrapped (parent <a href="../qou-1nvh/">qou-1nvh</a>)</td>
 <td>08-10</td>
-<td>handed off to qou-oflu / PR #4945; a-K-via-lp-dual-full 395→867</td>
+<td>handed off to <a href="../qou-oflu/">qou-oflu</a> / <a href="https://github.com/litlfred/qou/pull/4945">PR #4945</a>; a-K-via-lp-dual-full 395→867</td>
 </tr>
 <tr>
-<td>qou-xgbe</td>
+<td><a href="../qou-xgbe/">qou-xgbe</a></td>
 <td>completed</td>
 <td>08-11</td>
 <td>a-K-via-lp-dual-full drained below baseline; LESSON: run the gate, do not read the committed witness</td>
 </tr>
 <tr>
-<td>qou-7kq3</td>
+<td><a href="../qou-7kq3/">qou-7kq3</a></td>
 <td>in-progress</td>
 <td>08-14</td>
-<td>4 new + 1 regressed inherited from main; half drained, other half a different class (PR #5025) — the only other OPEN one</td>
+<td>4 new + 1 regressed inherited from main; half drained, other half a different class (<a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>) — the only other OPEN one</td>
 </tr>
 <tr>
-<td>qou-6sts</td>
+<td><a href="../qou-6sts/">qou-6sts</a></td>
 <td>completed</td>
 <td>08-31</td>
 <td>arc-count-diagnostic-degeneracy + braid-encoding-audit; two measuring traps recorded</td>
 </tr>
 <tr>
-<td>qou-m549</td>
+<td><a href="../qou-m549/">qou-m549</a></td>
 <td>completed</td>
 <td>09-03</td>
-<td>5 witnesses drained at the producer (PR #6453); four TRAPs incl. "ratchet does not self-perturb"</td>
+<td>5 witnesses drained at the producer (<a href="https://github.com/litlfred/qou/pull/6453">PR #6453</a>); four TRAPs incl. "ratchet does not self-perturb"</td>
 </tr>
 <tr>
-<td>qou-sknx</td>
+<td><a href="./">qou-sknx</a></td>
 <td>todo</td>
 <td>09-04</td>
 <td>5 NEW un-baselined; committed audit witness again said 0 (this tracker)</td>
 </tr>
 <tr>
-<td>qou-1u56</td>
+<td><a href="../qou-1u56/">qou-1u56</a></td>
 <td>completed</td>
 <td>09-06</td>
 <td>4 regressed from bulk regeneration (9b009da0e6e, 3cc4b2aab10); resolved 09-07 as a downstream symptom of an owner-ruled change</td>
 </tr>
 </tbody>
 </table>
-<p><code>qou-n5kp</code> (PR #7161) does not exist on this branch. Root cause is settled policy, not an open item: nothing runs the ratchet on a push (<code>witness-staleness.yml</code> dispatch-only, reaffirmed 2026-08-09; <code>qou-mnrd</code>). Future occurrences: append here rather than opening an eighth bean.</p>
+<p><a href="../qou-n5kp/"><code>qou-n5kp</code></a> (<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a>) does not exist on this branch. Root cause is settled policy, not an open item: nothing runs the ratchet on a push (<code>witness-staleness.yml</code> dispatch-only, reaffirmed 2026-08-09; <a href="../qou-mnrd/"><code>qou-mnrd</code></a>). Future occurrences: append here rather than opening an eighth bean.</p>
 <blockquote>
-<p><strong>Merge note (2026-09-13):</strong> the line above reading <em>"<code>qou-n5kp</code> (PR #7161)
+<p><strong>Merge note (2026-09-13):</strong> the line above reading <em>"<a href="../qou-n5kp/"><code>qou-n5kp</code></a> (<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a>)
 does not exist on this branch"</em> was written on <code>main</code> on 2026-09-08 and is
-superseded — #7161 is merged. Its resolution follows immediately below; the
+superseded — <a href="https://github.com/litlfred/qou/issues/7161">#7161</a> is merged. Its resolution follows immediately below; the
 tracker role this section claims is unaffected.</p>
 </blockquote>
 <hr>
-<h2>RESOLVED — verified 2026-09-11 from <code>qou-n5kp</code> (PR #7161), on <code>main</code> +31</h2>
+<h2>RESOLVED — verified 2026-09-11 from <a href="../qou-n5kp/"><code>qou-n5kp</code></a> (<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a>), on <code>main</code> +31</h2>
 <p>All five are clean, and <strong>none was laundered into the baseline</strong>. Checked
 against the real 1004-entry file map inside
-<code>computations/raw-float64-baseline.json</code> (the top level is a wrapper —
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> (the top level is a wrapper —
 <code>note</code>/<code>enforced_rule</code>/<code>drain_owner</code>/<code>files_count</code>/<code>fields_count</code>/<code>files</code>/… —
 so a naive <code>len(json.load(...))</code> reads 15 and tells you nothing):</p>
 <table>
@@ -1374,32 +1374,32 @@ so a naive <code>len(json.load(...))</code> reads 15 and tells you nothing):</p>
 </tbody>
 </table>
 <p>Drained at the producer, which is the only admissible route. The baseline's
-own history names the work: <code>a4fcd0bbf6</code> and <code>656e37bb8b</code> (<code>qou-r47m</code>),
-<code>b7f9bee43d</code> (<code>qou-1u56</code>).</p>
+own history names the work: <a href="https://github.com/litlfred/qou/commit/a4fcd0bbf6"><code>a4fcd0bbf6</code></a> and <a href="https://github.com/litlfred/qou/commit/656e37bb8b"><code>656e37bb8b</code></a> (<a href="../qou-r47m/"><code>qou-r47m</code></a>),
+<a href="https://github.com/litlfred/qou/commit/b7f9bee43d"><code>b7f9bee43d</code></a> (<a href="../qou-1u56/"><code>qou-1u56</code></a>).</p>
 <p>Live gate on the same head: <code>witness_raw_float64_audit.py --strict</code> → exit 0,
 <strong>NEW 0, REGRESSED 0</strong>.</p>
 <h3>Your <code>bpp-higher-a-sparse</code> sub-question — answered, and the hypothesis is wrong</h3>
 <p>This bean asks <em>"worth checking whether the producer's duration field was
 renamed"</em> to explain that file leaving <code>ephemeral_duration_carved_out</code> for
 the new-dirty bucket. <strong>It was not renamed.</strong> <code>git log -S</code> on
-<code>computations/probes/bpp_higher_a_sparse_probe.py</code> finds <strong>zero</strong> commits
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bpp_higher_a_sparse_probe.py"><code>computations/probes/bpp_higher_a_sparse_probe.py</code></a> finds <strong>zero</strong> commits
 ever touching <code>wall_sec</code>; <code>elapsed_sec</code> — already a declared name — was
-introduced by <code>6c5bb855a9</code> (<em>"chore(qou-6sts): drain raw-float64 at two NEW
+introduced by <a href="https://github.com/litlfred/qou/commit/6c5bb855a9"><code>6c5bb855a9</code></a> (<em>"chore(<a href="../qou-6sts/">qou-6sts</a>): drain raw-float64 at two NEW
 probes (4+2 -> 0)"</em>), i.e. the file was <strong>drained</strong>, and it happens to spell
 its duration field correctly.</p>
 <p><strong>What I did NOT reconstruct:</strong> what the category transition looked like on
 2026-09-04 itself. I established the current state and ruled out the rename
 in that producer; I did not replay the 2026-09-04 tree. If the bucket
 movement still matters to someone, that replay is the missing step.</p>
-<h3>The name question is real, just not here — see <code>qou-n5kp</code></h3>
+<h3>The name question is real, just not here — see <a href="../qou-n5kp/"><code>qou-n5kp</code></a></h3>
 <p>The rename hypothesis is a live class even though it is not this file's
 story. <code>chi-free-via-lr</code> was REGRESSED 3 → 4 purely because its four
 <code>time.time() - t0</code> fields were spelled <strong><code>wall_sec</code></strong>, which is in neither
 <code>_EPHEMERAL_META_FIELDS</code> nor the <code>/dur|elapsed/</code> filter the ratchet applies
 to it — so a wall-clock duration was counted as a precision finding. Fixed in
-PR #7161 by renaming to the declared <code>elapsed_sec</code>, deliberately <strong>not</strong> by
+<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> by renaming to the declared <code>elapsed_sec</code>, deliberately <strong>not</strong> by
 widening the mask (<code>witness_raw_float64_audit.py:216</code> names <code>wall_sec</code> as the
-case that fails <em>silently</em> under a one-sided edit; <code>qou-ywee</code> / <code>qou-hhm3</code>
+case that fails <em>silently</em> under a one-sided edit; <a href="../qou-ywee/"><code>qou-ywee</code></a> / <a href="../qou-hhm3/"><code>qou-hhm3</code></a>
 own that widening, and ~411 timing-shaped fields under ~65 undeclared names
 remain).</p>
 <h3>One more thing worth carrying forward</h3>
@@ -1407,7 +1407,7 @@ remain).</p>
 again on 2026-09-11, in the other direction: <code>main</code>'s committed
 <code>witness-raw-float64-audit.witness.json</code> recorded <code>regressed: 0</code> while <code>main</code>
 was REGRESSED <strong>3</strong>. <strong>A clean-looking committed audit witness is not
-evidence of a clean tree</strong>, in either direction. PR #7161 regenerates it
+evidence of a clean tree</strong>, in either direction. <a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> regenerates it
 (<code>dirty 1009 → 992</code>, <code>drained_files 0 → 16</code>).</p>
 
 

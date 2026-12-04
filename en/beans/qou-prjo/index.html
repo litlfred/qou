@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T19:09:10Z">2026-08-02 19:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:06Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>State (PR #4615, 2026-08-02)</h2>
+<h2>State (<a href="https://github.com/litlfred/qou/pull/4615">PR #4615</a>, 2026-08-02)</h2>
 <p>The deuteron binding magnitude is the Δ_λ Track-A gate. <code>B(K) = m_e·Σ_λ y_λ χ^λ Δ_λ</code>
 with the derived fragment <code>Δ_λ = (−1)^{n(λ)}·dim V_λ</code> gives <code>B(D) = 0.380 MeV</code> (−82.9%);
-the closing <code>C_knot = 5.853</code> is FITTED and is NOT a DT count (#4601).</p>
+the closing <code>C_knot = 5.853</code> is FITTED and is NOT a DT count (<a href="https://github.com/litlfred/qou/issues/4601">#4601</a>).</p>
 <h3>What is now excluded (this PR + prior)</h3>
 <ul>
 <li><strong>naive per-pair <code>z = 1/[2]_v</code> dead across A</strong> (this PR, Lean-proved): scope-(b)
@@ -1232,11 +1232,11 @@ EXCLUDED at A=4 (<code>5z²>1 ⟹ det&#x3C;0</code>) AND insufficient at A=2 whe
 master-Σ dressing needs non-integer exponent k=6.16). <code>g_reeb</code> same (k≈7.94 near-8 is a
 numerology trap, not chased). A=2 is not a <code>[1^A]</code> singlet (rank C(4,2)=6), so the
 He4-local <code>−ln det</code> cumulant has no reason to transfer.</li>
-<li>prior walls: single-universal <code>C_knot</code> / single scale (#4556); level-only rescale
-(Lean <code>mirror_cross_ne</code>); weight <code>y_λ</code> (Markov, #4543); dimension <code>f^λ</code>; writhe/framing
-(Lean <code>no_writhe_only_framing</code>); coordination-edge 3/2 (#4472); brane-tower LEVEL/WIDTH
-(three-walls 2026-07-26); geometric <code>W_λ</code> (#4392, ~30× overshoot); jet-order valuation
-(#4574); DT-count/concentration (external Springer geometry, Rossmann-CC/#4581/#4601);
+<li>prior walls: single-universal <code>C_knot</code> / single scale (<a href="https://github.com/litlfred/qou/issues/4556">#4556</a>); level-only rescale
+(Lean <code>mirror_cross_ne</code>); weight <code>y_λ</code> (Markov, <a href="https://github.com/litlfred/qou/issues/4543">#4543</a>); dimension <code>f^λ</code>; writhe/framing
+(Lean <code>no_writhe_only_framing</code>); coordination-edge 3/2 (<a href="https://github.com/litlfred/qou/issues/4472">#4472</a>); brane-tower LEVEL/WIDTH
+(three-walls 2026-07-26); geometric <code>W_λ</code> (<a href="https://github.com/litlfred/qou/issues/4392">#4392</a>, ~30× overshoot); jet-order valuation
+(<a href="https://github.com/litlfred/qou/issues/4574">#4574</a>); DT-count/concentration (external Springer geometry, Rossmann-CC/#4581/#4601);
 6 original ansätze; KL-positivity PROBE-4 prune.</li>
 </ul>
 <h3>Surviving direction (next honest step)</h3>
@@ -1254,7 +1254,7 @@ until it exists the deuteron magnitude stays open.</p>
 <p>Any single-scale / per-pair / level / edge / dimension / writhe / DT-count closure — all
 walled. A <code>Δ_λ</code> fitted to <code>B(D)</code> is the forbidden 7th ansatz.</p>
 <hr>
-<h2>Update 2026-08-08 — LEAD 1 attempt (PR #4817, branch claude/deltalambda-3body-extensive-2026-08-08)</h2>
+<h2>Update 2026-08-08 — LEAD 1 attempt (<a href="https://github.com/litlfred/qou/pull/4817">PR #4817</a>, branch claude/deltalambda-3body-extensive-2026-08-08)</h2>
 <p>Built the q0-free >=3-row extensive cumulant FORWARD from the proved Delta_lambda.
 s_k = Sum_{lam|-k, ell(lam)>=3} (-1)^{n(lam)} f^lam = {1:0, 2:0, 3:-1, 4:-2}, fed into
 the derived C(A,k) coordination-simplex cluster basis (same basis as
@@ -1268,7 +1268,7 @@ independent of the graded-ladder self-reference, no q0. The deuteron carries no
 </blockquote>
 </li>
 <li>NEGATIVE (sign): forward (nu3,nu4) = (-1,+2) -- the OPPOSITE sign order to the
-derived (mu3,mu4) = (+0.4708,-4.591) i.e. the #4316 (+,-) window is reversed.
+derived (mu3,mu4) = (+0.4708,-4.591) i.e. the <a href="https://github.com/litlfred/qou/issues/4316">#4316</a> (+,-) window is reversed.
 Delta_lambda chirality parity does NOT supply the many-body sign-change.</li>
 <li>NEGATIVE (magnitude): |nu4/nu3| = 2 vs derived ~9.75; extensive AME ratio
 B_ext(4)/B_ext(3) = 6.0 vs AME 3.336 (+80%); single-algebra reading = 2.0 (-40%).
@@ -1292,7 +1292,7 @@ Python-checked and independently re-derived by hook length, NOT a Lean-proved pa
 sum -- cite as "the table sRow3 gives (-,+)", never "Lean proves the >=3-row stratum");
 computations/deltalambda/threerow_extensive_cumulant_forward_probe.py (+witness).</p>
 <hr>
-<h2>LEAD-2 geometric surface-curvature route (PR #4818, 2026-08-08)</h2>
+<h2>LEAD-2 geometric surface-curvature route (<a href="https://github.com/litlfred/qou/pull/4818">PR #4818</a>, 2026-08-08)</h2>
 <p>Formalize-first attack on the transverse pairing Ω₂=½P∮∮[𝓕,𝓕]. Does NOT close
 the magnitude (scope-(a)); localizes it and Lean-proves a diagonal dead-end.</p>
 <ul>
@@ -1317,37 +1317,37 @@ braid word (corpus lacks it; only the deuteron trefoil is pinned).</li>
 </ul>
 <p>Audit: docs/audits/2026-08-08-nastokes-transverse-surface-curvature-geometric-route.md</p>
 <hr>
-<h2>SIGN sub-question RESOLVED (PR #4829, 2026-08-08) — bean stays OPEN (magnitude unclosed)</h2>
+<h2>SIGN sub-question RESOLVED (<a href="https://github.com/litlfred/qou/pull/4829">PR #4829</a>, 2026-08-08) — bean stays OPEN (magnitude unclosed)</h2>
 <blockquote>
-<p>SUPERSEDED ON TWO POINTS by #4832/#4836 (see the later entries): (a) the n=9
+<p>SUPERSEDED ON TWO POINTS by <a href="https://github.com/litlfred/qou/issues/4832">#4832</a>/#4836 (see the later entries): (a) the n=9
 "no crossing" is correct only on (1,q₀] — a crossing exists but sits ABOVE the
 Wenzl pole q*=1.27845 where the effective level r is COMPLEX, so it is not a
 member of the same trend; (b) the ⁴He "compute-limit / disk quota" was a
 MISDIAGNOSIS — the cause was a dense np.eye densifying the sparse seminormal
 matrices; fixed, ⁴He crosses on the physical interval at q=1.02092.</p>
 </blockquote>
-<p>Ran #4817 §5's exact next unit: does sign(Σ_{λ⊢3A, ℓ≥3} y_λ(q)·χ^λ(β_K;q)·Δ_λ) cross zero on (1,q₀]?</p>
+<p>Ran <a href="https://github.com/litlfred/qou/issues/4817">#4817</a> §5's exact next unit: does sign(Σ_{λ⊢3A, ℓ≥3} y_λ(q)·χ^λ(β_K;q)·Δ_λ) cross zero on (1,q₀]?</p>
 <p>VERDICT: <strong>YES for the deuteron</strong>. F_D = +8.05e-5 at q→1⁺ → −0.1950 at q₀, zero-crossing at <strong>q≈1.05365</strong> ∈ (1,q₀). T/³He (n=9) monotone negative, no crossing (scope-(a)). ⁴He (n=12) documented compute-limit (f64 seminormal, no mpfr kernel; disk quota). Char-free companion G=Σ y_λ·Δ_λ also crosses at n=6 (q≈1.024); n=9,12 don't.</p>
 <p>Structural cause: 3-row block overtake — (4,1,1)[Δ=−10, +term near q=1] overtaken by (3,2,1)[Δ=+16, largest |Δ| in ℓ≥3, −term at q₀]; sgn F_D(q₀)=sgn(y·χ·Δ)_{(3,2,1)}&#x3C;0.</p>
-<p>CLOSES the sub-question 'where does the deuteron ≥3-row sign live' → the archimedean/q₀-dependent trace weighting (q₀-USE not q₀-derivation; derived not fitted; free_parameters=0; proton anchor; layer-pure). Confirms #4817 §5 / #4818 §5.</p>
+<p>CLOSES the sub-question 'where does the deuteron ≥3-row sign live' → the archimedean/q₀-dependent trace weighting (q₀-USE not q₀-derivation; derived not fitted; free_parameters=0; proton anchor; layer-pure). Confirms <a href="https://github.com/litlfred/qou/issues/4817">#4817</a> §5 / <a href="https://github.com/litlfred/qou/issues/4818">#4818</a> §5.</p>
 <p>Does NOT close the MAGNITUDE (Δ_λ value-only; super-pairwise extensive term still open). Also NOT the cross-isotope (μ₃,μ₄)=(+,−) cumulant window (distinct surviving unit, §6.1). Files: docs/audits/2026-08-08-deltalambda-threerow-sign-crossing-probe.md; computations/deltalambda/threerow_sign_crossing_probe.py + witness.</p>
-<h2>Follow-up (PR #4832, 2026-08-08) — sign structure sharpened; MAGNITUDE STILL OPEN</h2>
+<h2>Follow-up (<a href="https://github.com/litlfred/qou/pull/4832">PR #4832</a>, 2026-08-08) — sign structure sharpened; MAGNITUDE STILL OPEN</h2>
 <p>Three units on the ≥3-row signed trace <code>F_K(q) = Σ_{λ⊢3A, ℓ≥3} y_λ(q)·χ^λ(β_K;q)·Δ_λ</code>.
 Bean stays <strong>OPEN</strong> — <code>F_K</code> is value-only and none of this touches the extensive
 super-pairwise term.</p>
-<p><strong>1. The deuteron crossing is A-DEPENDENT, not special.</strong> #4829 swept only
+<p><strong>1. The deuteron crossing is A-DEPENDENT, not special.</strong> <a href="https://github.com/litlfred/qou/issues/4829">#4829</a> swept only
 <code>(1,q₀]</code> and called n=9 "no crossing". On a beyond-substrate diagnostic ray the
 n=9 crossing IS there, at q ≈ 1.4617 (T) / 1.4285 (³He) — just above q₀. The
 ladder is non-monotone: D 1.0537 (below q₀) · T,³He ~1.43–1.46 (above) · ⁴He
 ~1.019 (below). q₀ ≈ 1.10998 sits INSIDE the light-nucleus crossing band.</p>
-<p><strong>2. ⁴He was never compute-limited.</strong> #4829 blamed a missing <code>pyhecke_native</code>.
+<p><strong>2. ⁴He was never compute-limited.</strong> <a href="https://github.com/litlfred/qou/issues/4829">#4829</a> blamed a missing <code>pyhecke_native</code>.
 The real cause: <code>chi_atom</code> added a dense <code>np.eye(dim)</code> to an already-sparse CSR
 Hoefsmit operator, densifying it and forcing O(dim³) per braid-word letter
 (Σdim³ = 2.1e12 over the ℓ≥3 stratum of 12, L=47). Keeping the identity sparse +
 accumulating <code>Tr(∏M_j)</code> column-batch-wise gives O(L·dim²): largest n=12 partition
 3.5 s, full 70-partition sum ~32 s/grid point, pure Python. Bit-identical to the
 dense path (rel 1.4e-15). <strong>No truncation was taken</strong> — all 70 partitions summed.
-Reusable kernel: <code>computations/deltalambda/threerow_chi_sparse.py</code>.</p>
+Reusable kernel: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/threerow_chi_sparse.py"><code>computations/deltalambda/threerow_chi_sparse.py</code></a>.</p>
 <p><strong>3. Lean, sorry-free</strong> (<code>QOU/BraidsAndKnots/ThreeRowSignCrossing.lean</code>,
 <code>lean</code>-direct exit 0, <code>#print axioms</code> = [propext, Classical.choice, Quot.sound]):
 <code>sign_crossing_of_block_dominance_exchange</code> (dominance exchange ⟹ zero, by IVT),
@@ -1361,7 +1361,7 @@ plus a structural reason before it is anything.</p>
 puts the n=12 crossing ABOVE q₀ (1.597) while the full character object puts it
 BELOW (~1.019). Any route modelling the ≥3-row sign from the <code>y_λ</code> weighting
 alone gets n=12 wrong.</p>
-<p>Audit: <code>docs/audits/2026-08-08-threerow-sign-crossing-a-dependence-4he-and-lean.md</code></p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-threerow-sign-crossing-a-dependence-4he-and-lean.md"><code>docs/audits/2026-08-08-threerow-sign-crossing-a-dependence-4he-and-lean.md</code></a></p>
 <h3>⁴He completed + a correction to how the deuteron result should be read</h3>
 <p>⁴He (n=12) ran to completion — full 70-partition ℓ≥3 sum, no truncation, no
 native kernel. It crosses at <strong>q = 1.02092, BELOW q₀</strong>, so the ladder is
@@ -1372,13 +1372,13 @@ qualitatively DIFFERENT mechanisms, measured as leading-term/total at q₀:</p>
 <p>n=6   ~1.2×   two-block overtake — one block sets the total
 n=9   4–11×   multi-block cancellation — total is a small residue
 n=12  0.34×   broad constructive accumulation — total EXCEEDS its largest term</p>
-<p>So #4829 §2's (4,1,1)→(3,2,1) overtake describes <strong>n=6 and only n=6</strong>, and the
+<p>So <a href="https://github.com/litlfred/qou/issues/4829">#4829</a> §2's (4,1,1)→(3,2,1) overtake describes <strong>n=6 and only n=6</strong>, and the
 Lean lemma modelled on it is an n=6 statement (the theorems are true for a
 generic split; the empirical premise that one block dominates holds only for the
 deuteron). <strong>Do not generalise the deuteron block story to larger A</strong> — that is
 generalising the wrong object.</p>
 <hr>
-<h2>q_cross(n) trend + fixed-n isospin control — PR #4836 (2026-08-09)</h2>
+<h2>q_cross(n) trend + fixed-n isospin control — <a href="https://github.com/litlfred/qou/pull/4836">PR #4836</a> (2026-08-09)</h2>
 <p><strong>Bean STAYS OPEN.</strong> Nothing here touches the binding magnitude; this is SIGN
 structure of the value-only ≥3-row trace only.</p>
 <p><strong>Three negative answers, and the negatives are the result.</strong></p>
@@ -1404,7 +1404,7 @@ bound over its full plausible range gives 41–81 % and 0.31–1.28 bits.</li>
 (root of <code>−u⁶−u⁴+u³+u²+1</code>, <code>u=√q</code>); above it the effective level <code>r</code> is
 <strong>COMPLEX</strong> (<code>r(1.45)=0.81+4.23i</code>). The n=9 crossings at q≈1.4285/1.4617 sit
 there, so they are not comparable to <code>q_cross(6)=1.054</code> as one trend. On the
-real-level branch T/³He have no crossing — which <em>extends</em> #4829's original
+real-level branch T/³He have no crossing — which <em>extends</em> <a href="https://github.com/litlfred/qou/issues/4829">#4829</a>'s original
 scope-(a) statement rather than overturning it.</li>
 <li><strong>(B)</strong> The <strong>Z=N / Z≠N isospin pattern is an n-effect</strong>, falsified by a fixed-n
 control at BOTH n=6 and n=12. In {D,T,³He,⁴He} isospin and strand count are
@@ -1423,7 +1423,7 @@ removed a dim³→dim² factor, not the factorial. <strong>Do not queue those ru
 cell has <code>r + c(x) = 0</code>, so at integer level <code>r=k</code> every λ with <code>ℓ(λ)>k</code> drops out.
 Ladder <code>r(q_k)=k</code> solves <code>Σ_{j&#x3C;k}u^{4j+3} = u^{4k}+u^{4k+2}</code>: <code>q_2 = 1</code> exactly,
 <code>q_3 = 1.15416065…</code>, increasing, accumulating at <code>q*</code>. Since <code>r→2⁺</code> as <code>q→1⁺</code> this
-explains the O(10⁻⁵) values #4829 saw near q=1. <strong><code>r(q₀) = 2.5995</code> — on no rung.</strong></p>
+explains the O(10⁻⁵) values <a href="https://github.com/litlfred/qou/issues/4829">#4829</a> saw near q=1. <strong><code>r(q₀) = 2.5995</code> — on no rung.</strong></p>
 <p><strong>Lean (sorry-free):</strong> <code>QOU/BraidsAndKnots/WenzlLevelStratum.lean</code> — a partition
 with >k rows has a cell of content −k, hence the specialisation numerator vanishes
 for the whole <code>ℓ>k</code> stratum. Generic <code>Field K</code> (§7c, no ℝ); <code>lean</code>-direct exit 0;
@@ -1431,12 +1431,12 @@ for the whole <code>ℓ>k</code> stratum. Generic <code>Field K</code> (§7c, no
 hypothesis is load-bearing.</p>
 <p><strong>Cross-validation</strong> via an independent normaliser path (dual-Cauchy closed form
 <code>Z=((1−Q^r)/(1−Q))^n</code>, verified to 2.8e-41 — never <code>y_lambda_at_q0_mpmath</code>):
-D 1.053650 vs #4829's 1.05365; character-free n=6 1.024447 vs 1.02445; ⁴He 1.020923
-vs #4832's 1.02092; D's far diagnostic crossing 3.4101 vs #4832's late fix. ⁴He
+D 1.053650 vs <a href="https://github.com/litlfred/qou/issues/4829">#4829</a>'s 1.05365; character-free n=6 1.024447 vs 1.02445; ⁴He 1.020923
+vs <a href="https://github.com/litlfred/qou/issues/4832">#4832</a>'s 1.02092; D's far diagnostic crossing 3.4101 vs <a href="https://github.com/litlfred/qou/issues/4832">#4832</a>'s late fix. ⁴He
 additionally has a <strong>second</strong> on-branch crossing at <strong>1.207893</strong>.</p>
 <p>Scope-(a) throughout; <strong>no scope-(b) exclusion claimed anywhere</strong>.</p>
 <hr>
-<h2>NA-Stokes trefoil discretization BUILT — route resolves NEGATIVE (PR #4798, 2026-08-08)</h2>
+<h2>NA-Stokes trefoil discretization BUILT — route resolves NEGATIVE (<a href="https://github.com/litlfred/qou/pull/4798">PR #4798</a>, 2026-08-08)</h2>
 <p>Cherry-picked onto main 2026-08-09 (the PR's own branch carried a STALE copy of this
 bean, pre-dating the LEAD-1/LEAD-2/sign-crossing records, so only its two content
 files were taken and this record was written fresh).</p>
@@ -1458,10 +1458,10 @@ s₁,s₁²) → 0; (q-deriv; s₁,s₂) → 897; (log; s₁,s₂) → 617.</li>
 fix: the germ normalization plus the two H₁ handle holonomies.</li>
 </ul>
 <p>CONVERGENCE (why this matters beyond its own negative): this is the NUMERIC counterpart
-of #4818's Lean wall <code>transverse_nonzero_needs_noncommuting_curvature</code> — the Lean says a
-nonzero pairing forces position-dependent transported curvature; #4798 measures exactly
-how underdetermined that transport is. Same wall, two languages. Together with #4818's
-<code>listPairing_trace_zero</code> (and #4619's tr[A,B]=0), the picture is: the missing term is
+of <a href="https://github.com/litlfred/qou/issues/4818">#4818</a>'s Lean wall <code>transverse_nonzero_needs_noncommuting_curvature</code> — the Lean says a
+nonzero pairing forces position-dependent transported curvature; <a href="https://github.com/litlfred/qou/issues/4798">#4798</a> measures exactly
+how underdetermined that transport is. Same wall, two languages. Together with <a href="https://github.com/litlfred/qou/issues/4818">#4818</a>'s
+<code>listPairing_trace_zero</code> (and <a href="https://github.com/litlfred/qou/issues/4619">#4619</a>'s tr[A,B]=0), the picture is: the missing term is
 invisible to the scalar trace AND its transverse realization is gauge-underdetermined.</p>
 <p>REVIVING THE ROUTE needs a NEW PRINCIPLE fixing the germ + the two handle holonomies —
 not another discretization sweep. A c₂ selected because it lands near g₂ would be the
@@ -1471,20 +1471,20 @@ prove no discretization works (no invariant proved ⇒ scope-(a), not scope-(b))
 <p>Files: docs/audits/2026-08-08-nastokes-surface-curvature-trefoil-negative.md;
 computations/probes/nastokes_surface_curvature_trefoil_probe.py.</p>
 <hr>
-<h2>GAUGE QUESTION ANSWERED — the transverse route closes NEGATIVE (PR #4848, 2026-08-09)</h2>
-<p>Ran the one question #4798 left: <em>is there a derived principle fixing the germ
+<h2>GAUGE QUESTION ANSWERED — the transverse route closes NEGATIVE (<a href="https://github.com/litlfred/qou/pull/4848">PR #4848</a>, 2026-08-09)</h2>
+<p>Ran the one question <a href="https://github.com/litlfred/qou/issues/4798">#4798</a> left: <em>is there a derived principle fixing the germ
 normalization and the two H₁ handle holonomies?</em> <strong>YES — and it determines c₂ = 0,
 not the c₂ ≈ 1 that would close the deuteron.</strong> Bean stays <strong>OPEN</strong> (magnitude untouched).</p>
 <p><strong>Phase 0 (the corpus already pinned BOTH gauges — no new principle needed):</strong></p>
 <ul>
 <li><em>Transport</em>: <code>QOU.MathlibExt.YekutieliIntegration.holonomy = List.prod</code> in path order
 (+ <code>holonomy_append</code>) fixes the ordering; Seifert's algorithm on a braid closure puts
-discs↔strands, bands↔letters (<code>seifertBettiOne = c−s+1</code>, #4818). Together these make the
+discs↔strands, bands↔letters (<code>seifertBettiOne = c−s+1</code>, <a href="https://github.com/litlfred/qou/issues/4818">#4818</a>). Together these make the
 transport to band k the ORDERED PARTIAL PRODUCT — so on the deuteron word σ₁³ <strong>every</strong>
-admissible transport is a power of ρ(σ₁). ρ(σ₂) is not in the word ⇒ #4798's <code>s1,s2</code> and
+admissible transport is a power of ρ(σ₁). ρ(σ₂) is not in the word ⇒ <a href="https://github.com/litlfred/qou/issues/4798">#4798</a>'s <code>s1,s2</code> and
 <code>s2,s1s2</code> rows are INADMISSIBLE, not alternative gauges.</li>
 <li><em>Germ</em>: <code>def:germ-commutator-q-curvature</code> defines δq as a germ-level increment <strong>of q</strong>,
-i.e. the logarithmic q-derivative. #4798's competing "log σ" is the braid-direction
+i.e. the logarithmic q-derivative. <a href="https://github.com/litlfred/qou/issues/4798">#4798</a>'s competing "log σ" is the braid-direction
 CONNECTION 1-form, not a q-germ (and is not a root vector — defect 14.48), so its
 294/617/251 column measures the wrong object.</li>
 <li>Negative Phase-0 findings (don't re-search): no corpus block assigns holonomies to
@@ -1502,7 +1502,7 @@ containing ρ(σ₁), i.e. to everything σ₁³ can build.</p>
 <p><strong>SCOPE-(b) structural exclusion, RESTRICTED to single-generator (2,L)-torus channels.</strong>
 Cited invariant: the Ad(ρ(σ₁))-eigenvector property (Lean-proved). <strong>Multi-generator words
 (A ≥ 3) are explicitly NOT excluded</strong> — there the eigenvector property fails and the object
-is generically large (#4798's 896.71 is evidence of that); that stays scope-(a) open.</p>
+is generically large (<a href="https://github.com/litlfred/qou/issues/4798">#4798</a>'s 896.71 is evidence of that); that stays scope-(a) open.</p>
 <p><strong>Consequence — the σ₁³ channel is order-2 STERILE in BOTH directions:</strong> longitudinal
 inter-crossing Magnus tower = 0 (N2, single generator) AND transverse surface curvature = 0
 (this PR). So the deuteron −9.2% / bar-even g₂·h² residual is <strong>not a second-order NA-Stokes
@@ -1513,7 +1513,7 @@ deuteron with a named invariant, instead of parking it behind an unmeasurable ga
 channel, under any germ normalization or handle convention — the vanishing is
 gauge-independent.</p>
 <p>Lean (sorry-free, <code>lean</code>-direct exit 0, <code>#print axioms</code> clean on all 16 decls —
-[propext, Classical.choice, Quot.sound], no sorryAx): <code>QOU/MassTheory/GermRootVectorGaugeFixing.lean</code>
+[propext, Classical.choice, Quot.sound], no sorryAx): <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/GermRootVectorGaugeFixing.lean"><code>QOU/MassTheory/GermRootVectorGaugeFixing.lean</code></a>
 (abstract layer generic CommRing/Ring per §7c; concrete layer generic Field; braid + Hecke
 relations proved, so the matrices are certified Hecke generators). Seam recorded: the step
 ∂_q σ_i = ds_i is by-hand entrywise differentiation (sympy checks it independently) — cite
@@ -1528,26 +1528,26 @@ computations/probes/nastokes_germ_root_vector_gauge_probe.py (+witness, 7/7 asse
 question); (2) g₂'s origin, now unexplained; (3) the super-pairwise extensive term, the
 actual magnitude gate, untouched.</p>
 <hr>
-<h2>Multi-generator (A >= 3) transverse pairing — PR #4849 (2026-08-09)</h2>
-<p><strong>Bean STAYS OPEN.</strong> Runs the case #4848 explicitly left open. Supplies one input
+<h2>Multi-generator (A >= 3) transverse pairing — <a href="https://github.com/litlfred/qou/pull/4849">PR #4849</a> (2026-08-09)</h2>
+<p><strong>Bean STAYS OPEN.</strong> Runs the case <a href="https://github.com/litlfred/qou/issues/4848">#4848</a> explicitly left open. Supplies one input
 to the >= 3-body term; closes no magnitude.</p>
 <p><strong>1. The canonical A >= 3 words ALREADY EXIST</strong> — <code>mass_at_3A_proper.atom_braid_word_3A(Z,N)</code>.
-#4818's "the corpus lacks the canonical multi-nucleon Seifert braid word" is
+<a href="https://github.com/litlfred/qou/issues/4818">#4818</a>'s "the corpus lacks the canonical multi-nucleon Seifert braid word" is
 superseded. D 6 strands/23 letters/gens 0-4; T,3He 9/35/0-7; 4He 12/47/0-10.</p>
-<p><strong>2. SCOPING: every atom word is MULTI-generator, including the deuteron.</strong> #4848's
+<p><strong>2. SCOPING: every atom word is MULTI-generator, including the deuteron.</strong> <a href="https://github.com/litlfred/qou/issues/4848">#4848</a>'s
 scope-(b) is stated (correctly) for single-generator channels and covers the reduced
 pn-CHANNEL word sigma_1^3 / trefoil. The 6-strand deuteron ATOM word that the
 mass/binding compute consumes is a different corpus object and is NOT covered. Do not
 transfer "the deuteron channel is order-2 sterile" from one to the other.</p>
-<p><strong>3. VERDICT: SUPER-PAIRWISE (scope-(a)+).</strong> With #4848's pinned conventions
+<p><strong>3. VERDICT: SUPER-PAIRWISE (scope-(a)+).</strong> With <a href="https://github.com/litlfred/qou/issues/4848">#4848</a>'s pinned conventions
 (Yekutieli ordered partial products; Seifert bands&#x3C;->crossings; log q-derivative germ)
 in the corpus seminormal rep of H_12(q) (all A=2,3,4 words in ONE algebra):
 Omega != 0; Moebius cluster residuals ||R3|| in [8.3, 2.0e4] and ||R4|| in [83, 2.3e4]
 over 81/30 coupled readings. He4 cluster budget (band-local): 1-body 20.7%,
-2-body 82.0%, <strong>3-body 49.2%</strong>, 4-body 0.0% of ||Omega||. So it clears #4818's
+2-body 82.0%, <strong>3-body 49.2%</strong>, 4-body 0.0% of ||Omega||. So it clears <a href="https://github.com/litlfred/qou/issues/4818">#4818</a>'s
 pairwise cap -- a NECESSARY property of the missing term.</p>
 <p><strong>4. But the LEAN says that content is TRANSPORT, not curvature.</strong>
-<code>QOU/MassTheory/TransversePairingClusterDecomposition.lean</code> (sorry-free, generic Ring,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TransversePairingClusterDecomposition.lean"><code>QOU/MassTheory/TransversePairingClusterDecomposition.lean</code></a> (sorry-free, generic Ring,
 #print axioms &#x3C;= [propext, Quot.sound] on all 11 decls): listPairing is BILINEAR, so
 <code>listPairing_append</code> decomposes it exactly into 1-block + 2-block terms and
 <code>moebius3_eq_zero</code> / <code>moebius4_eq_zero</code> vanish IDENTICALLY at fixed curvature lists.
@@ -1569,11 +1569,11 @@ axis where it IS robust.</li>
 <p><strong>6. Two facts worth carrying forward.</strong></p>
 <ul>
 <li>The germ is <strong>q-DEPENDENT for A >= 3</strong>. delta q is q-free only where every axial
-distance is +-1 (the 2-dim case #4848 worked in); at |rho|=2 it is manifestly
+distance is +-1 (the 2-dim case <a href="https://github.com/litlfred/qou/issues/4848">#4848</a> worked in); at |rho|=2 it is manifestly
 q-dependent. He4 R3/||Om|| = 0.528 at q0 vs 0.185 at q=1.25.</li>
 <li><strong>The germ transforms like a CONNECTION, not a tensor</strong>, under a q-DEPENDENT basis
 change: dq -> B dq B^-1 + (1 - Ad sigma)(q (d_q B) B^-1). The seminormal basis is
-q-dependent; the reduced-Burau basis of #4798/#4848 is a different gauge. #4848's
+q-dependent; the reduced-Burau basis of <a href="https://github.com/litlfred/qou/issues/4798">#4798</a>/#4848 is a different gauge. <a href="https://github.com/litlfred/qou/issues/4848">#4848</a>'s
 conclusion is unaffected (0 in every gauge) but any NONZERO value inherits this.</li>
 </ul>
 <p><strong>Revival needs two PRINCIPLES, not another sweep:</strong> (i) which two germ observers
@@ -1586,9 +1586,9 @@ QOU/MassTheory/TransversePairingClusterDecomposition.lean;
 computations/probes/nastokes_multigen_cluster_additivity_probe.py (+witness, 16
 assertions all passing, 40 s wall).</p>
 <hr>
-<h2>Principle (i) RESOLVED — dissolved, not solved (PR #4850, 2026-08-09)</h2>
+<h2>Principle (i) RESOLVED — dissolved, not solved (<a href="https://github.com/litlfred/qou/pull/4850">PR #4850</a>, 2026-08-09)</h2>
 <p>Branch <code>claude/nastokes-orbit-symmetric-readout-2026-08-09</code>. Bean stays <strong>OPEN</strong>.</p>
-<p>#4849 named two principles as the price of reviving the transverse route:
+<p><a href="https://github.com/litlfred/qou/issues/4849">#4849</a> named two principles as the price of reviving the transverse route:
 (i) a nucleon-symmetric readout, (ii) which germ observer pair. <strong>(i) is now
 answered, and the answer removes the blocker rather than satisfying it.</strong></p>
 <p><strong>1. Is orbit-symmetry FORCED?  YES — and it is VACUOUS.</strong>
@@ -1606,9 +1606,9 @@ reordering.</p>
 <p><strong>2. Does R survive?  YES — trivially, by derivation.</strong> The derived readout IS
 the readout on the canonical word. The NON-derived S_A counterfactual average
 does not cancel either: ||||/mean = 0.9858 / 0.9957 / 0.9998 (T) and
-0.9746 / 0.9854 (He4) across all three of #4849's germ readings. He4 band-local
-4-body level reproduces #4849's empty result (1.5e-11).</p>
-<p><strong>3. #4849 section 5.1's ordering disqualifier is VOID.</strong> The permutations it
+0.9746 / 0.9854 (He4) across all three of <a href="https://github.com/litlfred/qou/issues/4849">#4849</a>'s germ readings. He4 band-local
+4-body level reproduces <a href="https://github.com/litlfred/qou/issues/4849">#4849</a>'s empty result (1.5e-11).</p>
+<p><strong>3. <a href="https://github.com/litlfred/qou/issues/4849">#4849</a> section 5.1's ordering disqualifier is VOID.</strong> The permutations it
 varied (pnn/npn/nnp) are CROSS-SPECIES: not in <code>S_Z x S_N</code>, not covered by any
 corpus identity, and not a symmetry at all (p and n are distinguishable).
 DECISIVE CONTROL — the corpus's OWN scalar observable is cross-species
@@ -1617,7 +1617,7 @@ ordering-DEPENDENT:</p>
 He3 tr_M(ppn) = tr_M(npp) = 0.20658   tr_M(pnp) = 0.16336   -> -20.9 %
 D   tr_M(pn)  = tr_M(np)                                    -> 1.5e-41 (null control)
 </code></pre>
-<p>i.e. THREE TIMES the 13 % that #4849 treated as disqualifying. tr_M tracks the
+<p>i.e. THREE TIMES the 13 % that <a href="https://github.com/litlfred/qou/issues/4849">#4849</a> treated as disqualifying. tr_M tracks the
 interface multiset exactly (bit-identical within a class). Computed from the
 certified Frobenius pairing sum_lambda y_lambda chi^lambda: tr_M(1) = 1, Markov
 M1 to 4e-16, and a CONSTANT M2 stabilisation ratio z = 0.499320334184 to 6e-16
@@ -1626,8 +1626,8 @@ as Jones-Markov weights). D is the null control — its two orderings share one
 interface multiset, so invariance there is required, and it holds to 1.5e-41 at
 40 dps: the machinery does not manufacture spurious ordering differences.</p>
 <p><strong>4. NET: blocker (i) is GONE; blocker (ii) is UNTOUCHED and STILL BINDING</strong> —
-which two germ observers (16.4x spread, #4849 s4.4) plus the unpinned
-representation gauge of the connection-like germ (#4849 s2.3). The transverse
+which two germ observers (16.4x spread, <a href="https://github.com/litlfred/qou/issues/4849">#4849</a> s4.4) plus the unpinned
+representation gauge of the connection-like germ (<a href="https://github.com/litlfred/qou/issues/4849">#4849</a> s2.3). The transverse
 route is STILL BLOCKED, now on one principle instead of two. No magnitude, no
 Delta_lambda, nothing wired, free_parameters = 0, no AME quantity and no g_2 in
 the compute, q0 = experimental proton anchor with live y_lambda_at_q0_mpmath
@@ -1646,18 +1646,18 @@ clean on all 8 decls, purely combinatorial — no ring, no R);
 computations/probes/nastokes_orbit_symmetric_readout_probe.py (+witness, 17
 assertions all passing, 162 s wall).</p>
 <hr>
-<h2>Cross-reference 2026-08-09 — the #4850 §7 fallout item is resolved far enough to report (qou-48is / PR #4851)</h2>
+<h2>Cross-reference 2026-08-09 — the <a href="https://github.com/litlfred/qou/issues/4850">#4850</a> §7 fallout item is resolved far enough to report (<a href="../qou-48is/">qou-48is</a> / <a href="https://github.com/litlfred/qou/pull/4851">PR #4851</a>)</h2>
 <p>The ordering item spun out of this bean is now traced. Two results relevant here:</p>
 <ol>
 <li>
 <p><strong>The deuteron is EXACTLY ordering-independent</strong>, and provably so for every
 weight function: A=2 has a single interface class, so the interface product is
 arrangement-invariant (<code>ifaceProd_deuteron_ordering_independent</code>, sorry-free in
-<code>QOU/MassTheory/CanonicalOrderingSaddle.lean</code>). The ordering ambiguity does NOT
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/CanonicalOrderingSaddle.lean"><code>QOU/MassTheory/CanonicalOrderingSaddle.lean</code></a>). The ordering ambiguity does NOT
 reach the deuteron magnitude. Nothing in this bean needs an arrangement caveat.</p>
 </li>
 <li>
-<p><strong>#4849's ordering disqualifier is doubly void.</strong> The 36% swing #4850 measured
+<p><strong><a href="https://github.com/litlfred/qou/issues/4849">#4849</a>'s ordering disqualifier is doubly void.</strong> The 36% swing <a href="https://github.com/litlfred/qou/issues/4850">#4850</a> measured
 on T is structural, not noise: the production interface product factorises as
 P(o)/P(canonical) = (f_pn/f_pp)^(b_p-1) (f_pn/f_nn)^(b_n-1) over p-/n-block
 counts, verified on all 3140 arrangements with Z,N&#x3C;=6 to 8e-51, and reproduced
@@ -1671,11 +1671,11 @@ reported at A>=3 must state which arrangement it used. See
 docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md.</p>
 <p>This bean (deuteron Delta_lambda magnitude) stays OPEN and is unaffected.</p>
 <hr>
-<h2>Update 2026-08-09 — Ω₂ IS NOT GAUGE-COVARIANT (PR #4856, branch claude/germ-gauge-covariance-2026-08-09)</h2>
-<p>Ran the question #4849 §2.3 left open. <strong>VERDICT: not covariant.</strong> The transverse
+<h2>Update 2026-08-09 — Ω₂ IS NOT GAUGE-COVARIANT (<a href="https://github.com/litlfred/qou/pull/4856">PR #4856</a>, branch claude/germ-gauge-covariance-2026-08-09)</h2>
+<p>Ran the question <a href="https://github.com/litlfred/qou/issues/4849">#4849</a> §2.3 left open. <strong>VERDICT: not covariant.</strong> The transverse
 NA-Stokes route is closed at the level of the OBSERVABLE, not of its value.</p>
 <p><strong>The algebra</strong> (Lean sorry-free, generic <code>Ring R</code>, <code>#print axioms</code> clean on all 48
-decls, umbrella-registered — <code>QOU/MassTheory/GermConnectionGaugeCovariance.lean</code>):</p>
+decls, umbrella-registered — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/GermConnectionGaugeCovariance.lean"><code>QOU/MassTheory/GermConnectionGaugeCovariance.lean</code></a>):</p>
 <ul>
 <li><code>germ_mul</code> — the germ <code>α(u) = (Du)u⁻¹</code> is a <strong>1-COCYCLE</strong>: <code>α(uv) = α(u) + Ad(u)α(v)</code>.
 So it is defined only modulo the <strong>coboundary</strong> <code>(1 − Ad u)Θ</code> — that IS the gauge.</li>
@@ -1689,7 +1689,7 @@ square <code>⟦α(u), Ad(u)α(v)⟧</code> is EXACTLY <code>−∂β</code> wit
 <li><code>trace_germ_conj</code> — <code>τ(α(w)) = q∂_q log det ρ(w)</code> IS gauge-invariant, but abelian:
 pure writhe/framing, already walled by <code>no_writhe_only_framing</code>.</li>
 </ul>
-<p><strong>The measurement</strong> (<code>computations/probes/nastokes_germ_gauge_covariance_probe.py</code>,
+<p><strong>The measurement</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nastokes_germ_gauge_covariance_probe.py"><code>computations/probes/nastokes_germ_gauge_covariance_probe.py</code></a>,
 15/15 assertions, 4.4 s; witness <code>nastokes-germ-gauge-covariance.witness.json</code>):</p>
 <ul>
 <li>exact over ℚ(q) in the 2-dim rep: connection law verified both-sides-independently;
@@ -1702,13 +1702,13 @@ equality 1.7e-15 on 40 random words) give <strong>different conjugation-invarian
 </ul>
 <p><strong>Consequences.</strong></p>
 <ol>
-<li>#4849's 16.4× germ-observer spread is <strong>VOID, not open</strong> — nothing to choose between.
+<li><a href="https://github.com/litlfred/qou/issues/4849">#4849</a>'s 16.4× germ-observer spread is <strong>VOID, not open</strong> — nothing to choose between.
 ‖Ω₂‖ was never invariant on two counts (object not a tensor; Frobenius norm not
 invariant under non-unitary B).</li>
-<li><strong>Retro-narrows #4848</strong>: its <code>Ω₂ = 0</code> on <code>σ₁³</code> is itself gauge-dependent (in the gauge
+<li><strong>Retro-narrows <a href="https://github.com/litlfred/qou/issues/4848">#4848</a></strong>: its <code>Ω₂ = 0</code> on <code>σ₁³</code> is itself gauge-dependent (in the gauge
 diag(1,q) the curvature is no longer an Ad(σ₁)-eigenvector and <code>Ω₂ ≠ 0</code>). Its algebra
 is correct; its "every gauge" ranged over J and handle exponents, not over
-q-DEPENDENT regaugings. #4849 §2.3's "zero in every gauge" parenthetical is too strong.</li>
+q-DEPENDENT regaugings. <a href="https://github.com/litlfred/qou/issues/4849">#4849</a> §2.3's "zero in every gauge" parenthetical is too strong.</li>
 <li>Structural reason the route was never going to work: <code>q</code> is ONE direction and a
 curvature needs TWO; the generator indices i,j are group elements, not base
 directions. The "transverse surface curvature" was never a curvature.</li>
@@ -1725,12 +1725,12 @@ with the class <code>[α] ∈ H¹</code> itself — noting its cup square vanish
 linear functional is the already-walled writhe.</p>
 <p><code>free_parameters = 0</code>; no AME, no g₂, no binding number in the compute. q₀ = experimental
 proton anchor (germ is q-dependent at A≥3, so the pin is material). Nothing wired.
-Audit: <code>docs/audits/2026-08-09-germ-gauge-covariance-verdict.md</code>.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-germ-gauge-covariance-verdict.md"><code>docs/audits/2026-08-09-germ-gauge-covariance-verdict.md</code></a>.</p>
 <p><strong>The ≥3-body binding MAGNITUDE gate is untouched. Bean stays OPEN.</strong></p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 90 (<code>https://github.com/litlfred/qou/pull/8410</code>, head <code>507a878f2b14ab11470e7af5019207b486d15e86</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 90 (<code>https://github.com/litlfred/qou/pull/8410</code>, head <a href="https://github.com/litlfred/qou/commit/507a878f2b14ab11470e7af5019207b486d15e86"><code>507a878f2b14ab11470e7af5019207b486d15e86</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

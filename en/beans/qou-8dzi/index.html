@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-27, fixed in <code>5a6afef6f3</code> (PR #7477)</h2>
+<h2>Measured 2026-09-27, fixed in <a href="https://github.com/litlfred/qou/commit/5a6afef6f3"><code>5a6afef6f3</code></a> (<a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a>)</h2>
 <p><strong>The claim.</strong> AGENTS.md §"Precision goals" (the convention-C / detector-blindness
 paragraph) said the taxonomy
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>
 <em>"catalogues <strong>forty-six</strong> rows"</em>. It is <strong>47</strong>.</p>
 <p><strong>The evidence.</strong></p>
 <ul>
@@ -1226,7 +1226,7 @@ paragraph) said the taxonomy
 <strong>1..47 with no gaps and no duplicates</strong> (checked by extracting and sorting).</li>
 <li>The taxonomy <strong>self-reports its own count</strong> at line 994: <em>"The table is at 47
 rows as of 2026-09-26."</em></li>
-<li>Row 47 landed on <code>main</code> as <strong><code>f75b27e70f</code></strong> (2026-09-26, a sibling's commit:
+<li>Row 47 landed on <code>main</code> as <strong><a href="https://github.com/litlfred/qou/commit/f75b27e70f"><code>f75b27e70f</code></a></strong> (2026-09-26, a sibling's commit:
 <em>"docs(taxonomy): row 47 — <code>find &#x3C;symlink></code> traverses nothing, and this is the
 SECOND time it cost a wrong conclusion"</em>), and AGENTS.md's count was not moved
 with it.</li>
@@ -1242,7 +1242,7 @@ twenty-two (at 26), thirty-five (at 39), forty-five (at 46), now forty-six (at 4
 So the failure is structural rather than anyone's lapse: a row lands in the
 taxonomy and the summary line in the file every agent actually reads does not move.</p>
 <h2>What was changed, and what was deliberately NOT</h2>
-<p>Changed (3 edits, <code>AGENTS.md</code> only):</p>
+<p>Changed (3 edits, <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> only):</p>
 <ol>
 <li><code>forty-six</code> → <code>forty-seven</code>, with the re-count method and the landing sha.</li>
 <li><code>**Rows 35-46 are NOT in this list**</code> → <code>35-47</code>, so the
@@ -1258,7 +1258,7 @@ Only the total and the not-in-list range moved.</p>
 <h2>Row 47 itself — worth reading before your next <code>find</code></h2>
 <p><code>find &#x3C;path></code> where <code>&#x3C;path></code> is a <strong>symlink</strong> traverses <strong>nothing</strong> without <code>-L</code>.
 <code>folio-assistant/</code> in this repo is one (<code>-> ../folio-assistant</code>, created by
-<code>scripts/setup-folio-assistant.sh</code>), so</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>), so</p>
 <pre><code>find folio-assistant -name X        -> 0 hits, silently, exit 0
 find -L folio-assistant -name X     -> the hit
 cd folio-assistant &#x26;&#x26; find . -name X -> the hit
@@ -1267,7 +1267,7 @@ cd folio-assistant &#x26;&#x26; find . -name X -> the hit
 asymmetry is what makes it dangerous: <code>os.path.exists</code> and <code>grep -r</code> <strong>do</strong>
 resolve the symlink, so a Python audit and a shell <code>find</code> over the same path give
 opposite answers, and the <code>find</code> is the one that reads as corroboration.</p>
-<p>Second instance. The first cost the <strong>retracted</strong> bean <code>qou-7br7</code>; the repeat read
+<p>Second instance. The first cost the <strong>retracted</strong> bean <a href="../qou-7br7/"><code>qou-7br7</code></a>; the repeat read
 the same silence as evidence that <code>gen-block-jsonld</code> / <code>gen-library-jsonld</code> — the
 generators AGENTS.md's corpus-grep <strong>path 0</strong> names — had been dropped in the
 platform restructure. Both were present the whole time.</p>
@@ -1286,9 +1286,9 @@ no conjecture is involved, so rule 13a does not apply.</p>
 <p>Opened <strong>after</strong> the work landed, and recorded as such: this was unclaimed durable
 work, which is exactly the omission AGENTS.md §3 asks agents to surface rather than
 quietly absorb.</p>
-<h2>2026-11-27: moved here from closed PR #7477</h2>
-<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (PR #7477), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
-<p><strong>Superseded.</strong> The 46 → 47 correction lived only in #7477's <code>5a6afef6f3</code>, which did not land. <code>main</code>'s AGENTS.md has been edited many times since then, so replaying the old edit would put in another stale number. If the row count needs fixing again, re-measure it on current <code>main</code> under a new bean.</p>
+<h2>2026-11-27: moved here from closed <a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a></h2>
+<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (<a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a>), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
+<p><strong>Superseded.</strong> The 46 → 47 correction lived only in <a href="https://github.com/litlfred/qou/issues/7477">#7477</a>'s <a href="https://github.com/litlfred/qou/commit/5a6afef6f3"><code>5a6afef6f3</code></a>, which did not land. <code>main</code>'s AGENTS.md has been edited many times since then, so replaying the old edit would put in another stale number. If the row count needs fixing again, re-measure it on current <code>main</code> under a new bean.</p>
 
 
 </section>

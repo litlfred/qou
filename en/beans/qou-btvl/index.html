@@ -1244,8 +1244,8 @@ chain (DT_max = #connections = 5) is recorded as PREDICTION — the
 independent resurgence DT count for 6_1 is still the missing piece of
 the third-knot test (full=geom+1 is by construction, not a test).</p>
 <h2>2026-08-19 — a sibling used this output and got r(6₁)=4 three independent ways</h2>
-<p>PR #5293 (<code>qou-gz37</code>, <code>claude/gz-third-knot-rank-grading-2026-08-19</code>, draft)
-reads BOTH this bean's census A-polynomial output and <code>qou-6ort</code>'s ki6c
+<p><a href="https://github.com/litlfred/qou/pull/5293">PR #5293</a> (<a href="../qou-gz37/"><code>qou-gz37</code></a>, <code>claude/gz-third-knot-rank-grading-2026-08-19</code>, draft)
+reads BOTH this bean's census A-polynomial output and <a href="../qou-6ort/"><code>qou-6ort</code></a>'s ki6c
 extraction, and credits them. Result: <code>r(6₁) = 4</code> by three independent routes —
 DG §6's algebraic number field (<code>x⁴−2x³+x²+3x+1</code>, disc 257), this bean's Newton
 polygon (geometric A-poly L-degree of K4_1), and ki6c's stationary-phase gluing
@@ -1265,20 +1265,20 @@ the R1 <em>shadow</em>, not the count.</p>
 The lesson generalises the corpus-grep discipline: <em>a sweep keyed on the
 vocabulary of the answer you expect will miss the paper that answers in
 different words.</em> Re-sweeping on structural vocabulary matched 94/371.</p>
-<p>Coordination posted on #5293; <code>r</code>, the field identification, and the
+<p>Coordination posted on <a href="https://github.com/litlfred/qou/issues/5293">#5293</a>; <code>r</code>, the field identification, and the
 9₁₂ / (−2,3,9) predictions are theirs. Do not re-derive.</p>
 <h2>2026-08-19/21 — the 6₁ DT count is now a DISCRIMINATOR, not just a test</h2>
-<p>A third sibling (<code>qou-xpgq</code>, PR #5294) proposed indexing the Stokes constant
+<p>A third sibling (<a href="../qou-xpgq/"><code>qou-xpgq</code></a>, <a href="https://github.com/litlfred/qou/pull/5294">PR #5294</a>) proposed indexing the Stokes constant
 set by the braid index via the Wedderburn pair <code>(p(n), I(n))</code> — <code>(3,4)</code> at n=3 —
-then <strong>retracted most of it</strong> (duplicated PR #4567; misstated 5₂ as carrying
-<code>{3,4}</code> flat when it SPLITS across chirality; and #4567 had already found the
+then <strong>retracted most of it</strong> (duplicated <a href="https://github.com/litlfred/qou/pull/4567">PR #4567</a>; misstated 5₂ as carrying
+<code>{3,4}</code> flat when it SPLITS across chirality; and <a href="https://github.com/litlfred/qou/issues/4567">#4567</a> had already found the
 contrary result that no single scalar clones across the two knots).</p>
 <p>What survives, at their own stated low confidence — a bare guess, not a corpus
 candidate — still raises this bean's value:</p>
 <pre><code>R1 (DT_max = #connections)          predicts 6₁ → {5}
 Wedderburn at the braid index       predicts 6₁ → {5, 10}   [p(4)=5, I(4)=10]
 </code></pre>
-<p><strong>The 10 is the discriminator</strong>; R1 cannot produce it. So if <code>qou-btvl</code> ever
+<p><strong>The 10 is the discriminator</strong>; R1 cannot produce it. So if <a href="./"><code>qou-btvl</code></a> ever
 lands a 6₁ DT count it <em>decides between two readings</em>, rather than only testing
 the DT correspondence. Worth the extra weight when prioritising.</p>
 <p><strong>Braid-index caveat I verified for them (honest negative).</strong> They flagged that
@@ -1288,7 +1288,7 @@ TRAP: <code>snappy.Link(K).braid_word()</code> returns a NON-minimal representat
 5₂ gives 4 strands where the true braid index is 3. 4₁ gives 3 (coincidence),
 6₁ gives 5, 9₁₂ gives 6. Morton–Franks–Williams would settle it but this SnapPy
 build ships no HOMFLY (<code>Link</code> exposes only alexander/jones; spherogram exports
-none). Needs KnotInfo or a HOMFLY implementation. Posted on #5293.</p>
+none). Needs KnotInfo or a HOMFLY implementation. Posted on <a href="https://github.com/litlfred/qou/issues/5293">#5293</a>.</p>
 <h2>2026-08-21 — RESIDUAL CLOSED. 6_1 = 5 boundary-parabolic connections.</h2>
 <p>This bean's handoff said the 6_1 count 'is NOT hardenable in this sandbox'
 because ptolemy.unhyperbolic.org 403s and magma/sage are absent, and the
@@ -1322,13 +1322,13 @@ resurgence/Borel DT count for 6_1, absent from the corpus. That is now the
 ONLY missing piece.</p>
 <p>But the test is live in a way it was not: both candidates are definite --
 R1 -> {5} against Wedderburn-at-the-braid-index -> {5,10}, the latter definite
-only because braid index(6_1) = 4 is now DERIVED (qou-dr8m, MFW + explicit
+only because braid index(6_1) = 4 is now DERIVED (<a href="../qou-dr8m/">qou-dr8m</a>, MFW + explicit
 4-strand word) rather than recalled. This bean's own note said 'two knots of
 equal braid index test a braid-index rule not at all' -- 4_1 and 5_2 are both
 index 3, 6_1 is 4, so 6_1 is the first point where it is testable.</p>
 <h3>CORRECTION to the note above (same day, before it stood)</h3>
 <p>I wrote '&#x3C;- the missing input', implying the 4 was new. It is NOT. Re-reading
-this bean's own 2026-08-19 entry: PR #5293 (qou-gz37) already derived
+this bean's own 2026-08-19 entry: <a href="https://github.com/litlfred/qou/pull/5293">PR #5293</a> (<a href="../qou-gz37/">qou-gz37</a>) already derived
 r(6_1) = 4 THREE independent ways, one of them 'DG §6's algebraic number field
 (x^4-2x^3+x^2+3x+1, disc 257)'. That is character-for-character the polynomial
 and discriminant my Groebner basis produced.</p>
@@ -1349,7 +1349,7 @@ obtained WITHOUT the A-polynomial, and the '+1 abelian' step is flagged as the
 same definitional move this bean already flags for 'full = geom + 1' — so the
 computed content is the 4, and the 5 remains one convention away from it.</p>
 <p>UNCHANGED: the third-knot test still needs an independent resurgence/Borel DT
-count for 6_1. That is #5293's open item 1 and it is still open. r is the R1
+count for 6_1. That is <a href="https://github.com/litlfred/qou/issues/5293">#5293</a>'s open item 1 and it is still open. r is the R1
 shadow, not the count.</p>
 
 

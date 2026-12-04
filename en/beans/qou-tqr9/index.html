@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T21:20:00Z">2026-08-19 21:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:39Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ generated output, let <code>qa-sweep</code> regenerate it against the merged tre
 (<code>local/integration-audit</code>). That is right for <strong>script</strong> criteria and
 wrong for <strong>agent-adjudicated</strong> ones, and nothing in the tooling marks
 the difference at the point where an agent is choosing a resolution.</p>
-<p>Measured instance. The #5103 takeover (<code>0afc0097f</code>) resolved 742 sidecar
+<p>Measured instance. The <a href="https://github.com/litlfred/qou/issues/5103">#5103</a> takeover (<a href="https://github.com/litlfred/qou/commit/0afc0097f"><code>0afc0097f</code></a>) resolved 742 sidecar
 conflicts to main's side, stating "the honest sidecar state is whatever
 qa-sweep produces against the merged tree, which the QA pipeline
 regenerates on its next pass." No pass can produce those entries: the
@@ -1233,7 +1233,7 @@ regenerates on its next pass." No pass can produce those entries: the
 high-recall SCRIPT candidates and never the verdicts. 7381 agent verdicts
 over 738 blocks — each one an agent having read a block in full across
 ten categories — went back to reading as never-audited. Restored in
-<code>a89de3169</code> by re-validating each entry's <code>field_hash.md</code> against live
+<a href="https://github.com/litlfred/qou/commit/a89de3169"><code>a89de3169</code></a> by re-validating each entry's <code>field_hash.md</code> against live
 main and porting only the 97 % that still certify the current source.</p>
 <p>The exposure is not limited to <code>trap-*</code>. Every agent-adjudicated axis has
 the same shape: <code>da-*</code> (devils-advocate), <code>clarity-*</code>, <code>q-usage-*</code>, and
@@ -1265,7 +1265,7 @@ removes the judgement call:
 <p>It unions the agent-kind entries of every <code>.qa.json</code> at <code>&#x3C;ref></code> into the
 working tree, carrying an entry over only when its <code>field_hash.md</code> still
 matches the live <code>.md</code> — the same per-entry validation the hand
-restoration in <code>a89de3169</code> did, generalised to any axis, since nothing
+restoration in <a href="https://github.com/litlfred/qou/commit/a89de3169"><code>a89de3169</code></a> did, generalised to any axis, since nothing
 in it is <code>trap-*</code>-specific. It is additive: it never deletes an entry,
 so it cannot itself cause the loss it exists to prevent. <code>--check</code> exits
 1 when the tree is missing a live-valid entry the ref carries.</p>
@@ -1291,13 +1291,13 @@ flag: with Actions auto-triggers disabled repo-wide, wiring it into a
 workflow buys nothing today, so the honest home for it is the
 agent-side merge pipeline.</p>
 <h2>2026-08-22 — why the filter key is <code>field_hash.md</code> and not <code>field_hash</code></h2>
-<p>Raised by the #5367 sibling on PR #5419: the standing advice as worded in the
-#5103 note — <em>"keep the union, drop entries whose <code>field_hash</code> no longer
+<p>Raised by the <a href="https://github.com/litlfred/qou/issues/5367">#5367</a> sibling on <a href="https://github.com/litlfred/qou/pull/5419">PR #5419</a>: the standing advice as worded in the
+<a href="https://github.com/litlfred/qou/issues/5103">#5103</a> note — <em>"keep the union, drop entries whose <code>field_hash</code> no longer
 matches"</em> — <strong>degenerates when a block's <code>.ts</code> is rewritten.</strong> <code>field_hash</code>
 covers the <code>.ts</code> as well as the <code>.md</code>, so a manifest rewrite makes <em>both</em>
 sides' entries stale at the same instant and a whole-object filter deletes all
 of them. Their worked case: <code>mass-theory/atomic-q-reeb-universal-rho</code>, where
-#5367 rewrites the <code>.ts</code> and the sidecar carries 67 criteria that exist nowhere
+<a href="https://github.com/litlfred/qou/issues/5367">#5367</a> rewrites the <code>.ts</code> and the sidecar carries 67 criteria that exist nowhere
 else.</p>
 <p><strong>The implemented script is not affected</strong>, and the reason is worth keeping if
 it is ever rewritten. <a href="../scripts/qa-sidecar-agent-union.py"><code>scripts/qa-sidecar-agent-union.py:180</code></a>
@@ -1315,12 +1315,12 @@ correctness improvement and is the failure mode described above.</p>
 <p>Separately, and one layer up from the sidecars: <code>content/pipeline/qa-agent-drain-queue.ts</code>
 — the script that <em>builds</em> the audit queue — has two unresolvable imports,
 <code>./qa-utils</code> and <code>./qa-criteria-registry</code>, neither of which exists anywhere in
-the tree. Same silent-failure shape as the unloadable manifests #5367 found: if
+the tree. Same silent-failure shape as the unloadable manifests <a href="https://github.com/litlfred/qou/issues/5367">#5367</a> found: if
 the queue builder cannot run, "not in the queue" and "already audited" are
 indistinguishable from outside. Not part of this bean's fix; recorded here
 because it is the same class and the same blast radius.</p>
 <h2>2026-08-22 — CORRECTION to item 2: the filter was dropping 56% of what it protects</h2>
-<p>Found while building the <code>qou-supr</code> checker. The union script's staleness test
+<p>Found while building the <a href="../qou-supr/"><code>qou-supr</code></a> checker. The union script's staleness test
 read:</p>
 <pre><code class="language-python">if live_md is not None and entry_md != live_md:
     stale += 1; continue
@@ -1373,7 +1373,7 @@ dropped, and a genuinely stale hash is still dropped:</p>
 stale hash   md=deadbeef0000  OLD drops: True   NEW drops: True
 </code></pre>
 <p>This is the direction the bean already argued for and the direction I described
-to #5367 as deliberate — <em>stale-but-present is recoverable, deleted is not</em>. The
+to <a href="https://github.com/litlfred/qou/issues/5367">#5367</a> as deliberate — <em>stale-but-present is recoverable, deleted is not</em>. The
 code did not match the argument. It does now.</p>
 <p><strong>What was NOT wrong</strong>: the script is still additive and still never deletes
 from the working tree, so it never <em>caused</em> a loss. It was incomplete as a
@@ -1381,8 +1381,8 @@ recovery tool, which is a different failure and a quieter one.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-22: "qa: pre-resolve the two sidecar conflicts with main — script from main, agent unioned [qou-tqr9]"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8411">#8411</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-22: "qa: pre-resolve the two sidecar conflicts with main — script from main, agent unioned [<a href="./">qou-tqr9</a>]"). The work may be partly or fully done. Read the bean before you close it.</p>
 <p>Verified on origin/main (8ec51e68547): scripts/qa-sidecar-agent-union.py + local merge/audit skills + hash-less entry fix landed in 851ebdaf4ef, 325164034ea, c43a49c0aed.</p>
 
 

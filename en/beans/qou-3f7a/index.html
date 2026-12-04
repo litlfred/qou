@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:13:12Z">2026-08-29 02:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <hr>
-<h2>A commit from this bean's own drain STRIPPED a q0 stamp (found 2026-09-04, session on qou-y98b)</h2>
-<p><code>9c2058f0bd</code> (<em>"drain(qou-3f7a): q0 drift NEW 10 -> 5"</em>) removed <strong>both</strong>
-<code>q0Anchor</code> and <code>q0Value</code> from <code>computations/chi-neutron-h3.witness.json</code>,
+<h2>A commit from this bean's own drain STRIPPED a q0 stamp (found 2026-09-04, session on <a href="../qou-y98b/">qou-y98b</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> (<em>"drain(<a href="./">qou-3f7a</a>): q0 drift NEW 10 -> 5"</em>) removed <strong>both</strong>
+<code>q0Anchor</code> and <code>q0Value</code> from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>,
 leaving it unstamped. It is now a NEW entry on the sibling
-<strong>q0-anchor refill ratchet</strong> (<code>computations/audits/q0_anchor_ratchet.py</code>).</p>
+<strong>q0-anchor refill ratchet</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_ratchet.py"><code>computations/audits/q0_anchor_ratchet.py</code></a>).</p>
 <p><strong>Net effect of that commit on the anchor gate: +2.</strong> It touched 10 files,
 <strong>added</strong> <code>q0Anchor</code> to 3 witnesses and <strong>stripped</strong> it from 1. So this is one
 file, not a systematic problem with the drain — recorded because the direction
@@ -1252,14 +1252,14 @@ live work. My judgement (not a finding): whoever owns this tranche should
 re-run it as part of the next pass rather than have a passing branch reach into
 it. The no-op is safe: the ratchet keeps reporting it, and the number it costs
 is 1.</p>
-<p>Cross-reference: <code>qou-q0rf</code> (the refill is the arrival rate). This is a
+<p>Cross-reference: <a href="../qou-q0rf/"><code>qou-q0rf</code></a> (the refill is the arrival rate). This is a
 mechanism that bean does not record — its data is <em>new witnesses arriving
 unstamped</em>, whereas this is <em>an existing stamp being removed by a drain</em>.</p>
 <hr>
 <h2>🛑 RETRACTION of the section above — I named the wrong producer and the wrong story (2026-09-04, same session)</h2>
-<p>The section immediately above says <code>9c2058f0bd</code> <strong>stripped</strong> a q0 stamp from
+<p>The section immediately above says <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> <strong>stripped</strong> a q0 stamp from
 <code>chi-neutron-h3.witness.json</code> and calls it a regression. <strong>Three of its claims
-are wrong.</strong> Corrected here; PR #6591 carries the fix.</p>
+are wrong.</strong> Corrected here; <a href="https://github.com/litlfred/qou/pull/6591">PR #6591</a> carries the fix.</p>
 <p><strong>1. The producer.</strong> I named
 <a href="computations/delta_lambda_empirical_tabulation.py"><code>computations/delta_lambda_empirical_tabulation.py</code></a>
 and cited its line 93 <code>from q_parameter import Q_MP</code> as proof the <code>proton</code>
@@ -1269,10 +1269,10 @@ which finds readers exactly as readily as writers, and took the first hit.</p>
 <p>The real writer is <strong><code>per_irrep_pole_atom._write_chi_cache</code></strong>. What I should
 have done first: read the witness's own provenance — it has <strong>none</strong>, no
 <code>scriptFile</code>, no <code>witness</code> block, which is itself the diagnosis.</p>
-<p><strong>2. It was not a strip; it was a re-run of a BARE producer.</strong> <code>9c2058f0bd</code>'s
+<p><strong>2. It was not a strip; it was a re-run of a BARE producer.</strong> <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a>'s
 own commit message says so: <em>"chi-neutron-h3 is a sibling witness the per_irrep
 producer writes; it is legitimate output of that run, not churn."</em> The
-<code>q0Anchor: proton</code> it erased had been <strong>hand-added downstream</strong> by <code>a4d9906659</code>
+<code>q0Anchor: proton</code> it erased had been <strong>hand-added downstream</strong> by <a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a>
 (2026-08-10), not written by any producer. This is the <strong>bare-producer</strong> class
 AGENTS.md names verbatim: <em>"Some producers never emit provenance… Re-running
 one deletes the field this audit keys on. Fix the producer to emit provenance
@@ -1281,36 +1281,36 @@ first."</em></p>
 Measured: <code>chi_lambda_symbolic</code> returns <code>q_character_on_braid_word(shape, crossings, Q)</code> with <code>Q</code> a <strong>sympy Symbol</strong>, and no field in the
 <code>_write_chi_cache</code> payload references <code>Q0_FLOAT</code> / <code>q_parameter</code> / <code>q0</code>. The
 cache is q0-INDEPENDENT. <code>proton</code> asserted a pin it does not have — the exact
-failure <code>qou-q0rf</code> warns about. The re-run replaced a false assertion with
+failure <a href="../qou-q0rf/"><code>qou-q0rf</code></a> warns about. The re-run replaced a false assertion with
 silence, which is better, though <code>independent</code> + reason is better still.</p>
 <p><strong>Two more chi caches carry the same wrong <code>proton</code></strong>: <code>chi-proton-h3</code> and
-<code>chi-helium-3-h9</code>. Fixed at the producer in #6591.</p>
-<p><strong>Nothing here is <code>qou-3f7a</code>'s to repair.</strong> The prior section asked this
+<code>chi-helium-3-h9</code>. Fixed at the producer in <a href="https://github.com/litlfred/qou/issues/6591">#6591</a>.</p>
+<p><strong>Nothing here is <a href="./"><code>qou-3f7a</code></a>'s to repair.</strong> The prior section asked this
 tranche to re-run a producer; that was based on the misidentification. Drop it.</p>
 <hr>
 <h2>MEASURED 2026-09-07, and DELIBERATELY NOT DRAINED — the producer belongs to a live sibling</h2>
-<p>Worked from litlfred/qou#6971. Fresh gate numbers, because the ones in this bean's
+<p>Worked from <a href="https://github.com/litlfred/qou/issues/6971">litlfred/qou#6971</a>. Fresh gate numbers, because the ones in this bean's
 audit are from 2026-08-29:</p>
 <pre><code>q0-anchor refill ratchet    baseline 1677    drained since 188    NEW 97
 q0-value drift ratchet      2781 q0-bearing fields
                             stale 207        baseline 329         NEW 5
 </code></pre>
 <p>Note the shape on the anchor gate: <strong>188 drained and 97 refilled</strong>. That is the
-revolving door <code>qou-mnrd</code> names, not a monotone drain, and it is the reason a
+revolving door <a href="../qou-mnrd/"><code>qou-mnrd</code></a> names, not a monotone drain, and it is the reason a
 bulk pass here is worth less than it looks.</p>
 <p>The 5 drift NEW are all −0.0769 / −0.0798 ppb, i.e. the muon re-pin delta this
 bean exists for. One of them, <code>hadron-knot-table.witness.json</code>, is named in
 AGENTS.md as the last file on the retired pin.</p>
 <h3>The named regression is still live, and the fix is NOT mine to make</h3>
-<p>This bean records that <code>9c2058f0bd</code> stripped <code>q0Anchor</code>/<code>q0Value</code> from
-<code>computations/chi-neutron-h3.witness.json</code>. Confirmed still stripped today — the
+<p>This bean records that <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> stripped <code>q0Anchor</code>/<code>q0Value</code> from
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>. Confirmed still stripped today — the
 witness has neither key. The prior agent's judgement ("whoever owns this tranche
 should re-run it") is correct, and there is now a concrete reason:</p>
 <p><strong><code>origin/claude/anchor-followups-2026-08-08</code> is actively editing the very
 producer.</strong> Its diff to <code>delta_lambda_empirical_tabulation.py</code> (+12/−5, last
 commit 35 h ago) replaces <code>q0_float = float(Q_MP)</code> with <code>q0_mp = mp.mpf(Q_MP)</code>
 and lifts the breakdown strings before arithmetic — the same float64-laundering
-class as <code>qou-1evu</code> on my own branch.</p>
+class as <a href="../qou-1evu/"><code>qou-1evu</code></a> on my own branch.</p>
 <p>So re-running that producer from here would emit a witness from the OLD producer
 version, which their change supersedes. That is worse than the no-op.</p>
 <h3>The cross-branch finding neither bean carries</h3>
@@ -1318,10 +1318,10 @@ version, which their change supersedes. That is worse than the no-op.</p>
 comes back for free</strong> — the producer reads <code>Q_MP</code> at line 93, so <code>q0Anchor: proton</code> was correct and nothing replaced it. One q0-anchor-ratchet entry closes
 as a side effect of a float64 fix, and neither bean mentions the other. Posting
 this to their PR.</p>
-<h3>Why the bulk drain is not on #6971</h3>
+<h3>Why the bulk drain is not on <a href="https://github.com/litlfred/qou/issues/6971">#6971</a></h3>
 <p>83 <code>Q0_FLIP</code> + 165 drift sites is a sweep in a different theme from that PR
 (hardcoded constants), and AGENTS.md forbids widening a PR on the agent's own
-initiative. It stays this bean's, on its own branch. What #6971 does carry is the
+initiative. It stays this bean's, on its own branch. What <a href="https://github.com/litlfred/qou/issues/6971">#6971</a> does carry is the
 establishment that <strong>none</strong> of the q0 gates' NEW findings intersect its diff —
 checked file by file, empty intersection on all three gates.</p>
 <hr>
@@ -1329,8 +1329,8 @@ checked file by file, empty intersection on all three gates.</p>
 <p>I recorded the prior agent's reading on 2026-09-07 without checking it. Checked
 now, it does not hold.</p>
 <h3>The witness has NO producer, so "re-run the producer" was never the fix</h3>
-<p>This bean says <code>9c2058f0bd</code> stripped <code>q0Anchor</code>/<code>q0Value</code> from
-<code>computations/chi-neutron-h3.witness.json</code>, that the stamp was correct, and that
+<p>This bean says <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> stripped <code>q0Anchor</code>/<code>q0Value</code> from
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>, that the stamp was correct, and that
 the remedy is to re-run <code>delta_lambda_empirical_tabulation.py</code> because "line 93
 is <code>from q_parameter import Q_MP</code> -- it <em>does</em> read the proton q0."</p>
 <p>Two errors in that:</p>
@@ -1390,9 +1390,9 @@ unmerged work is a separate decision from this bean's drain, and I have not take
 it.</p>
 <hr>
 <h2>2026-09-07 — the chi-neutron-h3 finding above is WRONG, and 45 % of the refill has no producer to fix</h2>
-<p>Worked under PR #7061. Two corrections and one sizing, all measured.</p>
+<p>Worked under <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a>. Two corrections and one sizing, all measured.</p>
 <h3>1. CORRECTION: <code>q0Anchor: proton</code> on <code>chi-neutron-h3.witness.json</code> was NOT right</h3>
-<p>The section above states that the stamp's removal by <code>9c2058f0bd</code> "is a
+<p>The section above states that the stamp's removal by <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> "is a
 regression", establishing it from the <em>consumer</em>: <code>delta_lambda_empirical_tabulation.py</code>
 line 93 is <code>from q_parameter import Q_MP</code>, so it reads the proton q0.</p>
 <p><strong>That is a consumer's property, not the file's.</strong> Read the file itself and it
@@ -1404,7 +1404,7 @@ holds nothing but symbolic rational functions in <code>q</code>:</p>
 <p>Its field is <code>chi_lambda_symbolic</code>; <code>partial: False</code>. The whole blob contains
 <strong>no</strong> <code>1.10997</code>, <strong>no</strong> <code>q0</code>, <strong>no</strong> <code>mpf</code>, <strong>no</strong> <code>50dps</code>. It is symbolic in
 <code>q</code> and does not evaluate at any pin.</p>
-<p>So the correct token is <strong><code>independent</code></strong>, not <code>proton</code>, and <code>9c2058f0bd</code>
+<p>So the correct token is <strong><code>independent</code></strong>, not <code>proton</code>, and <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a>
 removed a <strong>wrong</strong> stamp. It was incomplete only in writing nothing in its
 place. The direction of the earlier finding is inverted: this was not a
 regression to revert, it was a half-finished correction to complete.</p>
@@ -1419,7 +1419,7 @@ still has NO q0 keys afterwards. That script only <strong>reads</strong> the chi
 (<code>_load_chi_cache</code>, and a config table at lines 117-139 naming the files to
 load).</p>
 <p>Nothing in live <code>computations/</code> writes it. Every writer is under
-<code>_deprecated/</code>. <code>hecke/hecke_character_symbolic.py</code> also only reads it
+<code>_deprecated/</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_character_symbolic.py"><code>hecke/hecke_character_symbolic.py</code></a> also only reads it
 (<code>_load_chi_witness</code>). It is a committed symbolic-character cache with no live
 producer.</p>
 <h3>3. SIZING: the ratchet's instruction is unfollowable for 45 % of its own queue</h3>
@@ -1465,26 +1465,26 @@ for scoping such files out rather than stamping them.</p>
 <h3>What is NOT done here, and why</h3>
 <p>Nothing was hand-edited and no exemption was added. Both are scope decisions
 about what the ratchet is <em>for</em>, and they move a number other agents read.
-Framed for the owner on PR #7061.</p>
+Framed for the owner on <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a>.</p>
 <h3>Not to be confused with the sibling gate</h3>
 <p><code>q0_anchor_consistency_audit.py</code> is a <strong>different</strong> gate and is live work on
-PR #7048 (<code>qou-9ot5</code>) as of today. Independently re-measured here, agreeing
+<a href="https://github.com/litlfred/qou/pull/7048">PR #7048</a> (<a href="../qou-9ot5/"><code>qou-9ot5</code></a>) as of today. Independently re-measured here, agreeing
 with theirs exactly: <code>Q0_FLIP 1</code> (<code>hadron-knot-table</code>, documented not-drainable
 — >50 min for one bound atom of nineteen) and <code>Q0_ANCHOR_UNRECOGNISED 4</code> (all
 four in their scope, two already fixed on their branch). <strong>Nothing in that gate
 was touched here</strong>, per the one-owner rule for mechanical work.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The q0 ANCHOR axis (ruling R2, proton pin), not the convention axis (R1). Both
 landed in the same 2026-08-15 ruling, which is why they share a milestone, but
 they are independent surfaces with independent audits. Keep open, re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean <code>qou-am5t</code>)</h2>
+<h2>RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The 2026-10-10 verdict above says <strong>REPARENT</strong>, on the reasoning that this is the
 q0/colour axis rather than the convention axis and therefore the wrong milestone.
-<strong>That reasoning is wrong, and <code>qou-cdx1</code>'s own title says so</strong>:</p>
+<strong>That reasoning is wrong, and <a href="../qou-cdx1/"><code>qou-cdx1</code></a>'s own title says so</strong>:</p>
 <blockquote>
 <p><code>MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</code></p>
 </blockquote>
@@ -1495,18 +1495,18 @@ q0-pin bean (R2) or a colour-weight bean (R3) sits under it by design.</p>
 <p>My §9 paragraph calling the shared milestone an artefact of the two rulings
 "landing in the same message" had it backwards: they share a milestone because
 the milestone was scoped to cover all three, deliberately.</p>
-<p><strong>This bean stays under <code>qou-cdx1</code>. It is not re-parented, and the REPARENT
+<p><strong>This bean stays under <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. It is not re-parented, and the REPARENT
 verdict above is withdrawn.</strong> Everything else in that verdict — that it is live
 and worth doing — stands.</p>
 <p>Third correction of this session, and the same class each time: a claim about a
 bean made without reading that bean's own primary text closely enough. The first
-was <code>qou-m7py</code> (called satisfied off one grepped line), the second was the
+was <a href="../qou-m7py/"><code>qou-m7py</code></a> (called satisfied off one grepped line), the second was the
 66-unscoped paper classifier.</p>
-<h2>Round 86 Progress (PR #8398)</h2>
+<h2>Round 86 Progress (<a href="https://github.com/litlfred/qou/pull/8398">PR #8398</a>)</h2>
 <ul>
 <li>Branch: <code>feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1</code></li>
-<li>Commit 1 (code + probe): <code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></li>
-<li>Commit 2 (witness): <code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/b5de63778dc1a1dd5f06089955f845fb94bba20f"><code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></a></li>
+<li>Commit 2 (witness): <a href="https://github.com/litlfred/qou/commit/cda43c1b21fb03c917cb1d6c4ebc184aeff1e706"><code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code></a> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

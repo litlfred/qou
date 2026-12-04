@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:11:09Z">2026-08-01 23:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:25Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is open</h2>
-<p>The A=4 (⁴He) Δ_λ binding magnitude. SIGN is settled (#4378: τ_L₄>1 ⇒ c₄&#x3C;0 compatible
+<p>The A=4 (⁴He) Δ_λ binding magnitude. SIGN is settled (<a href="https://github.com/litlfred/qou/issues/4378">#4378</a>: τ_L₄>1 ⇒ c₄&#x3C;0 compatible
 with μ₄=−4.591&#x3C;0). MAGNITUDE is open: no 0-fit construction supplies it.</p>
 <h2>What was tried (this branch, PR TBD)</h2>
 <p>Option-E PROBE 2 = A=4 interface operator + <code>conj:s5-so3-fiber-action</code>. The s5-so3 fiber
 action supplies a NORMALIZED color-tube weight (Σ W_λ=1); geometric measure W_geom=d_q²/D²
-(Beasley–Witten, same as #4392 at A=3). Forward 0-fit on the canonical b0vf ⁴He H₁₂
+(Beasley–Witten, same as <a href="https://github.com/litlfred/qou/issues/4392">#4392</a> at A=3). Forward 0-fit on the canonical b0vf ⁴He H₁₂
 per-block table (chi-helium-4-h12-at-q0-50dps, 77 λ⊢12), E₀=4.18598 MeV:</p>
 <ul>
 <li>production E₀·Σ y_λ|χ_λ| = 0.243 MeV  → undershoots B(⁴He)=28.30 by 117×</li>
@@ -1242,7 +1242,7 @@ derived per-block coefficient — NOT a tuned intermediate (that would be a fit)
 (i) an interface-operator block-diagonal compression A^λ_{ξν}(I) that fixes the per-block
 weight from the bridge generator I=c·σ_{n-4}+d·𝟙 (InterfaceOperatorBlockDiagonal.lean is
 proved but the c,d and the resulting weight are not pinned for ⁴He);
-(ii) the bare cabled-H₁₂ Brunnian deficit route (#4378: c₄=−0.0582, 79× short of μ₄) —
+(ii) the bare cabled-H₁₂ Brunnian deficit route (<a href="https://github.com/litlfred/qou/issues/4378">#4378</a>: c₄=−0.0582, 79× short of μ₄) —
 a DIFFERENT object (deficit-vs-unlink, not full-trace reweight), also short.
 Both are 0-fit endpoints on opposite sides; the derivation that pins the physical weight is open.</p>
 <h2>Artifacts</h2>
@@ -1252,9 +1252,9 @@ Both are 0-fit endpoints on opposite sides; the derivation that pins the physica
 <li>lean QOU/MassTheory/GeometricWLambdaA4Helium.lean (sorry-free, lean-direct exit 0)</li>
 <li>option-e.md ledger row 2026-08-01</li>
 </ul>
-<h2>Round 62 Update (PR #8255)</h2>
+<h2>Round 62 Update (<a href="https://github.com/litlfred/qou/pull/8255">PR #8255</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code>, Commit 1 <code>c715790dad2efe16f1713c8a17825e912524e641</code>, <code>scriptHash: e2eb499467fc</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <a href="https://github.com/litlfred/qou/commit/b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa"><code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/c715790dad2efe16f1713c8a17825e912524e641"><code>c715790dad2efe16f1713c8a17825e912524e641</code></a>, <code>scriptHash: e2eb499467fc</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

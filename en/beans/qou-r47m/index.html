@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding, stated as a negative</h2>
-<p><code>computations/raw-float64-baseline.json</code> tolerates <strong>33,702 raw-float64 fields
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> tolerates <strong>33,702 raw-float64 fields
 across 1,015 witnesses</strong> (after this session's drain of 1,091 → 1,015 /
 35,225 → 33,702). The obvious question is whether one central change drains a
 large fraction of it. <strong>Measured: no.</strong> No lever above ~10 % exists, and the
 two candidates that looked like levers are both refuted below.</p>
 <p>Producer: <a href="computations/audits/raw_float64_backlog_structure.py"><code>computations/audits/raw_float64_backlog_structure.py</code></a>;
-witness <code>computations/audits/raw-float64-backlog-structure.witness.json</code>.</p>
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/raw-float64-backlog-structure.witness.json"><code>computations/audits/raw-float64-backlog-structure.witness.json</code></a>.</p>
 <h2>Refuted candidate 1 — the assertion API is 1.6 %, not a lever</h2>
 <p><code>WitnessBuilder.add_assertion</code> writes <code>expected</code> / <code>computed</code> / <code>tolerance</code> on
 every assertion, and <code>_tolerance_literal</code> already serializes the tolerance leg
@@ -1319,7 +1319,7 @@ line that misfiled the 377 — so a future narrowing cannot silently pass.</p>
 <p>This is AGENTS.md's detector-blindness class verbatim — keying on how an author
 <em>spelled</em> something rather than on what it binds — committed inside an audit
 whose entire subject is a precision detector.</p>
-<p><strong>Corrected table</strong> (files / fields, from <code>computations/raw-float64-baseline.json</code>):</p>
+<p><strong>Corrected table</strong> (files / fields, from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>):</p>
 <table>
 <thead>
 <tr>

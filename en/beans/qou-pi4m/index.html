@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The site</h2>
-<p><code>computations/_li_2_q_util.py</code> ~line 770, in the Yekutieli / Family-A
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a> ~line 770, in the Yekutieli / Family-A
 Borromean h^2 extraction helper:</p>
 <pre><code>sq   = mp.sqrt(q)
 sqi  = mpf(1) / sq
@@ -1225,7 +1225,7 @@ norm = (sq + sqi) ** 2
 return jones / norm
 </code></pre>
 <p>Found while migrating this module's two <code>z</code> definitions to convention D
-(PR #5738). <strong>Not migrated — the intent is genuinely ambiguous, and
+(<a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a>). <strong>Not migrated — the intent is genuinely ambiguous, and
 guessing would move a published number on a coin flip.</strong></p>
 <h2>Why it is ambiguous</h2>
 <p><code>(sqrt(q) + 1/sqrt(q))^2</code> has two readings that are numerically
@@ -1252,7 +1252,7 @@ They cannot both be the intent.</p>
 <li>The audit's own "C-SPECIALISED CLOSED FORMS" pass — which exists for
 precisely this failure mode ("a square root in one is z_C showing
 through") — flags only
-<code>computations/probes/qbeta_5two_categorical_markov_volume_probe.py:133</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_categorical_markov_volume_probe.py#L133"><code>computations/probes/qbeta_5two_categorical_markov_volume_probe.py:133</code></a>
 and misses this one.</li>
 </ul>
 <p>So a clean detector run is not evidence about this site, in either
@@ -1278,7 +1278,7 @@ guarantees this question gets re-asked.</p>
 <h2>Blast radius</h2>
 <p><code>per_knot_density_borromean</code> / <code>vol_density_borromean</code> and the
 <code>linking_weight_family_a</code> path. Note this is a DIFFERENT cone from the
-<code>load_q_50dps</code> <code>z</code> migrated on PR #5738 — measured there, the
+<code>load_q_50dps</code> <code>z</code> migrated on <a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a> — measured there, the
 <code>vol_density_*</code> functions take <code>q</code>/<code>q_inv</code> and never touch that <code>z</code>. This
 helper is how a convention question could still reach the mass-density
 path, which is what makes it worth settling rather than leaving.</p>

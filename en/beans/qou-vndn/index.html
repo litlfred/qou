@@ -1251,7 +1251,7 @@ approximation to one under D, because the latter does not exist.</p>
 <code>pairing_descends</code> + <code>mem_radical_of_pairing_zero</code>, both already proved. This
 matches prop:markov-trace-frobenius-selection (iii): (TL_n, tr_M), not
 (H_n, tr_M), is the symmetric Frobenius algebra.</p>
-<h2>Consequence for the WenzlTowerStep work (PR #5842)</h2>
+<h2>Consequence for the WenzlTowerStep work (<a href="https://github.com/litlfred/qou/pull/5842">PR #5842</a>)</h2>
 <p>That PR discharges <code>WenzlTowerStep</code> at general rank for the REGULAR trace, and
 records the Markov-trace version as "still open". That is understated in the
 wrong direction: on H_n the Markov version is not merely unproved, it is
@@ -1260,11 +1260,11 @@ continuation is the same class over the quotient TL_n -- which is real work,
 not a rename, since the tower inclusion and the presentation both have to be
 restated for the quotient.</p>
 <h2>How this was found</h2>
-<p>By running the corpus grep this bean's sibling (qou-kzjl) skipped: <code>grep -rli "gram determinant|schur element|markov.*nondegener" content/</code> returns
+<p>By running the corpus grep this bean's sibling (<a href="../qou-kzjl/">qou-kzjl</a>) skipped: <code>grep -rli "gram determinant|schur element|markov.*nondegener" content/</code> returns
 gram-matrix-h3-symbolic.md in the first ten hits, and the Lean grep returns
 GramNondegenerate / RegTraceGram / HeckeGramFactorial / MarkovGramDegenerate.
 The answer was four greps away the whole time.</p>
-<h2>Superseded by qou-s7z2</h2>
+<h2>Superseded by <a href="../qou-s7z2/">qou-s7z2</a></h2>
 <p>The live route is <code>WenzlTowerStep</code> at the Markov trace over the TL_n quotient.
 Status set to scrapped rather than todo: this bean's title asks for something
 false at the canonical convention, and leaving it actionable sends the next

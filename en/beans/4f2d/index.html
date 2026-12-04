@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-24T01:21:09Z">2026-06-24 01:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T17:23:42Z">2026-11-28 17:23 UTC</time></td></tr>
     </tbody></table>
@@ -1222,11 +1222,11 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>2026-08-08 — this milestone appears finished; every child is closed</h2>
 <p>Picked up as live work (owner: "ok to overlap"). It is not live, as far as the
-record shows. <strong>Every child bean is <code>completed</code></strong> — <code>0voz</code>, <code>3pe5</code>, <code>ki79</code>,
-<code>stv9</code>, <code>x5az</code> — as is the session bean <code>zeu7</code>, which records the milestone
-superseded by the 2026-06-24 owner ruling and closed in #3340. This bean itself
+record shows. <strong>Every child bean is <code>completed</code></strong> — <a href="../0voz/"><code>0voz</code></a>, <a href="../3pe5/"><code>3pe5</code></a>, <a href="../ki79/"><code>ki79</code></a>,
+<a href="../stv9/"><code>stv9</code></a>, <a href="../x5az/"><code>x5az</code></a> — as is the session bean <a href="../zeu7/"><code>zeu7</code></a>, which records the milestone
+superseded by the 2026-06-24 owner ruling and closed in <a href="https://github.com/litlfred/qou/issues/3340">#3340</a>. This bean itself
 is <code>in-progress</code> <strong>with an empty body</strong>, so nothing here says otherwise.</p>
-<p>Re-verified in the corpus rather than trusting the beans (PR #4822):</p>
+<p>Re-verified in the corpus rather than trusting the beans (<a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a>):</p>
 <ul>
 <li><code>vol_density_borromean</code> and <code>mass_vol_density</code> both emit <code>DeprecationWarning</code>;
 <code>vol_density_borromean_spectral</code> calls the former, so it inherits it.</li>
@@ -1239,23 +1239,23 @@ is <code>in-progress</code> <strong>with an empty body</strong>, so nothing here
 which guardrail §3 permits. Recorded as known-empty, not fixed — a warning
 there would fire only in legitimate exploratory use.</li>
 </ul>
-<p>One real defect found and fixed in #4822: <code>mass_table_comprehensive.py</code>'s
+<p>One real defect found and fixed in <a href="https://github.com/litlfred/qou/issues/4822">#4822</a>: <code>mass_table_comprehensive.py</code>'s
 docstrings still advertised the removed λ_A form as "the current production
 infrastructure" while the code below used the <code>canonical_mass</code> facade. Compute
 was correct; the prose was two years of drift. Guard extension + the <code>\bNOT\b</code>
-regex bug that hid it are in the same PR; the untriaged remainder is <code>qou-efcv</code>.</p>
+regex bug that hid it are in the same PR; the untriaged remainder is <a href="../qou-efcv/"><code>qou-efcv</code></a>.</p>
 <p><strong>Status left <code>in-progress</code> deliberately — closing is the owner's call.</strong> If the
 axis is done, this is a candidate to close.</p>
-<h3>For <code>qou-3wc5</code></h3>
+<h3>For <a href="../qou-3wc5/"><code>qou-3wc5</code></a></h3>
 <p>Fourth instance of the stale-summary pattern, and one the proposed <code>status:</code>
 check would miss: this bean's own status is <code>in-progress</code>; it is the <strong>parent</strong>
 that is stale relative to its children. Suggested extra rule — <em>a milestone with
 no open children and no body is a candidate stale parent.</em></p>
 <h2>2026-08-08 — closed by the owner</h2>
-<p>Owner authorised the close against the #4822 evidence above. Status
+<p>Owner authorised the close against the <a href="https://github.com/litlfred/qou/issues/4822">#4822</a> evidence above. Status
 <code>in-progress</code> → <code>completed</code>. The axis is done: the compute carries the
 2026-06-24 canonical-mass ruling, the last stale prose is fixed, and the
-remaining untriaged guard hits are tracked separately as <code>qou-efcv</code>.</p>
+remaining untriaged guard hits are tracked separately as <a href="../qou-efcv/"><code>qou-efcv</code></a>.</p>
 
 
 </section>

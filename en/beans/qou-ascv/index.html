@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T17:39:55Z">2026-11-28 17:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1222,19 +1222,19 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Branch <code>claude/repin-platform-20261128</code>. Re-pin qou to the platform main commits that carry the merged fixes:</p>
 <ul>
-<li>cat-harness-tools 21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281 (#2526 QA refresh decide-job; #2528 exports/pandoc install, root prune, chapter split)</li>
-<li>folio-assistant-sci 2c9c322caff5583604e39f22d280ac2efabb4d9d (#228 re-pin; #230 lean publishedByBuild)</li>
-<li>folio-assistant-core bd9f4d3a2d73b95a0e8853489674b55d92adc4f9 (#879 re-pin to eda30ab; #880 bibliography base)</li>
+<li>cat-harness-tools 21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281 (<a href="https://github.com/litlfred/qou/issues/2526">#2526</a> QA refresh decide-job; <a href="https://github.com/litlfred/qou/issues/2528">#2528</a> exports/pandoc install, root prune, chapter split)</li>
+<li>folio-assistant-sci 2c9c322caff5583604e39f22d280ac2efabb4d9d (<a href="https://github.com/litlfred/qou/issues/228">#228</a> re-pin; <a href="https://github.com/litlfred/qou/issues/230">#230</a> lean publishedByBuild)</li>
+<li>folio-assistant-core bd9f4d3a2d73b95a0e8853489674b55d92adc4f9 (<a href="https://github.com/litlfred/qou/issues/879">#879</a> re-pin to eda30ab; <a href="https://github.com/litlfred/qou/issues/880">#880</a> bibliography base)</li>
 </ul>
 <p>Written with <code>mount:remote --seed ... --consent-by litlfred</code> and <code>WORKFLOW_PINS_WRITE=1 mount:remote</code>. Merge after qou#10058 (site.build.keep papers), which the site thread owns.</p>
 <p>Owner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme ("Open qou PRs and merge all", 2026-11-28T17:33:28Z).</p>
-<p>PR: litlfred/qou#10100 (draft).</p>
+<p>PR: <a href="https://github.com/litlfred/qou/issues/10100">litlfred/qou#10100</a> (draft).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 <h2>2026-12-03 — closed: landed (Stability migration sweep)</h2>
 <p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a></p>
 <ul>
-<li>PR #10100 merged on 2026-11-28T17:49:55Z. Commit ecb5a05a26e is an ancestor of main (GitHub compare API: status ahead, behind_by=0). It touches index.config.json, index.lock.json, compute-qa.yml and site-publish.yml.</li>
+<li><a href="https://github.com/litlfred/qou/pull/10100">PR #10100</a> merged on 2026-11-28T17:49:55Z. Commit ecb5a05a26e is an ancestor of main (GitHub compare API: status ahead, behind_by=0). It touches index.config.json, index.lock.json, compute-qa.yml and site-publish.yml.</li>
 <li>Since superseded: main's index.lock.json (pinnedAt 2026-12-02T10:59:05Z) pins cat-harness-tools 5908e5d0, folio-assistant-core bebd361f and folio-assistant-sci 5497739b, all newer than this bean's targets.</li>
 </ul>
 

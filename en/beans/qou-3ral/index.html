@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T21:23:12Z">2026-09-04 21:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:24Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1244,11 +1244,11 @@ far sits on exactly one of them:</p>
 <p><code>save(extra)</code> is three statements — <code>witness = self.build()</code>, <code>if extra: witness.update(extra)</code>, then write the file. There is no validation of any kind
 in it, and it is not a back door: the <code>witness.py</code> module header <strong>documents</strong>
 <code>save({"q0Anchor": "comparison", ...})</code> and <code>save({"q0Anchor": "independent", ...})</code> as the intended route for the two tokens that cannot be resolved from
-<code>computations/q0_anchor_manifest.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>.</p>
 <p>So a producer can be scrupulous on the guarded path and still emit whatever it
 likes on the unguarded one, and no detector keyed on the guarded path can see it.</p>
 <h2>Measured twice, in two unrelated fields, by two sessions that did not know</h2>
-<p><strong>Instance A — the assertion-tolerance guard (not mine; PR #6453, <code>qou-9tqx</code>).</strong>
+<p><strong>Instance A — the assertion-tolerance guard (not mine; <a href="https://github.com/litlfred/qou/pull/6453">PR #6453</a>, <a href="../qou-9tqx/"><code>qou-9tqx</code></a>).</strong>
 That session's own words: <em>"every tolerance guard here keys on the construction
 path. A producer that writes its payload by hand is invisible to it however
 careful it is elsewhere."</em> Their measurement: the float64 drain holds for 489 of
@@ -1257,7 +1257,7 @@ carrying a float-literal <code>"tolerance":</code> hand-build their witness with
 and never construct an <code>Assertion</code>. Ten have already reverted. Cited as theirs,
 not re-measured here.</p>
 <p><strong>Instance B — the <code>q0Anchor</code> token vocabulary (mine).</strong> Measured on
-<code>origin/main</code> at <code>6b5df361ea5</code>:</p>
+<code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/6b5df361ea5"><code>6b5df361ea5</code></a>:</p>
 <pre><code class="language-sh"># unguarded route: "q0Anchor": written as a dict-literal key
 git grep -l '"q0Anchor":' origin/main -- 'computations/**/*.py' | grep -v /audits/ | wc -l
 #   161
@@ -1271,8 +1271,8 @@ git grep -l 'q0_anchor *='  origin/main -- 'computations/**/*.py' | wc -l
 <code>independent</code>, <code>comparison</code>) and is <strong>enforced on neither route</strong> — the guarded
 one at least rejects the boolean <code>q0_anchor=True</code>; <code>save(extra)</code> rejects nothing.</p>
 <h2>Why this is not merely tidiness: the refill is total</h2>
-<p><code>qou-eggf</code> was filed against 17 witnesses that put prose in the token field. Set
-difference over <code>*.witness.json</code> between <code>8ddfeaf1b7</code> (the commit it was filed
+<p><a href="../qou-eggf/"><code>qou-eggf</code></a> was filed against 17 witnesses that put prose in the token field. Set
+difference over <code>*.witness.json</code> between <a href="https://github.com/litlfred/qou/commit/8ddfeaf1b7"><code>8ddfeaf1b7</code></a> (the commit it was filed
 against) and <code>origin/main</code> today, on the dominant string
 <code>'proton (experimental pin)'</code>:</p>
 <pre><code>15 out, 12 in, ZERO persisted
@@ -1285,8 +1285,8 @@ tokens that must be typed by hand at the stamp site: <code>comparison</code> 5 -
 (+540 %), <code>independent</code> 90 -> 136 (+51 %), against <code>proton</code> at +16 %. So the
 refill rate should be expected to <strong>rise</strong> as stamping adoption completes.</p>
 <h2>Proposed detector-blindness taxonomy row</h2>
-<p><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> had 26 rows at
-<code>6b5df361ea5</code>; PR #6693 adds six more (27–32), all of which key on the <em>shape of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> had 26 rows at
+<a href="https://github.com/litlfred/qou/commit/6b5df361ea5"><code>6b5df361ea5</code></a>; <a href="https://github.com/litlfred/qou/pull/6693">PR #6693</a> adds six more (27–32), all of which key on the <em>shape of
 the data around a field</em>. None of the 32 is this class — the closest is row 21
 (<em>the GUARD's TYPE</em>), which is explicitly scoped to one measured mpmath-vs-sympy
 site and is about a helper a caller cannot invoke, not about a second write path
@@ -1303,31 +1303,31 @@ that bypasses the helper entirely. Checked before writing this.</p>
 <tr>
 <td><strong>the WRITE PATH</strong> — the guard is installed at one of <code>WitnessBuilder</code>'s two entry points</td>
 <td>a producer using the <strong>other</strong> entry point, however careful it is elsewhere — and for two of the five <code>q0Anchor</code> tokens the unguarded route is the <em>documented</em> one</td>
-<td>tolerance: 26 of 33 producers hand-build, drain structurally undoable (#6453); <code>q0Anchor</code>: <code>save(extra)</code> is a bare <code>dict.update</code>, 124 producers use it exclusively</td>
+<td>tolerance: 26 of 33 producers hand-build, drain structurally undoable (<a href="https://github.com/litlfred/qou/issues/6453">#6453</a>); <code>q0Anchor</code>: <code>save(extra)</code> is a bare <code>dict.update</code>, 124 producers use it exclusively</td>
 </tr>
 </tbody>
 </table>
 <h2>Scope — what this bean deliberately does NOT do</h2>
 <ul>
-<li><strong>It does not add the guard.</strong> PR #6654 owns the <code>q0Anchor</code> producer drain and
+<li><strong>It does not add the guard.</strong> <a href="https://github.com/litlfred/qou/pull/6654">PR #6654</a> owns the <code>q0Anchor</code> producer drain and
 states explicitly that <em>"whether to add a write-time guard is a real design
 question"</em> and is not smuggling it in. That call is theirs. The blast radius
 datum is posted on that PR: after their drain, a hard raise breaks one test
 that asserts verbatim pass-through of <code>""</code> plus three runtime-computed sites.</li>
-<li><strong>It does not edit the taxonomy.</strong> PR #6693 is renumbering that file right now
+<li><strong>It does not edit the taxonomy.</strong> <a href="https://github.com/litlfred/qou/pull/6693">PR #6693</a> is renumbering that file right now
 and is clean; a second PR touching the row count is a guaranteed conflict. The
 row above is written to be landed by whoever holds the file next — them in
-#6693, or me once it merges.</li>
+<a href="https://github.com/litlfred/qou/issues/6693">#6693</a>, or me once it merges.</li>
 <li><strong>It does not touch <code>witness.py</code>.</strong> Two live PRs are working its neighbourhood.</li>
 </ul>
 <p><strong>Default if nothing is done:</strong> nothing breaks today. The <code>q0Anchor</code> gate stays
-red-on-arrival (which is <code>qou-z23u</code>'s thesis for why it gets skipped), the
+red-on-arrival (which is <a href="../qou-z23u/"><code>qou-z23u</code></a>'s thesis for why it gets skipped), the
 tolerance drain stays structurally undoable, and both classes keep refilling at
 a rate that rises with adoption.</p>
 <h2>UPDATE 2026-09-04 22:40 — the drain merged, a guard landed, and it is TWO paths short</h2>
 <p>Three things changed within the hour, and one of them corrects this bean.</p>
-<h3>1. #6654 merged, and it ANSWERED the design question rather than deferring it</h3>
-<p>This bean recorded that #6654 <em>"states outright that whether to add a write-time
+<h3>1. <a href="https://github.com/litlfred/qou/issues/6654">#6654</a> merged, and it ANSWERED the design question rather than deferring it</h3>
+<p>This bean recorded that <a href="https://github.com/litlfred/qou/issues/6654">#6654</a> <em>"states outright that whether to add a write-time
 guard is a real design question"</em> and left it. It merged, and it <strong>added the
 guard</strong>: <code>_warn_unmappable_anchor</code> + <code>Q0_ANCHOR_VOCABULARY</code> in <code>witness.py</code>. The
 decision it reached is <strong>warn, never raise</strong>, for a reason worth preserving —
@@ -1338,7 +1338,7 @@ same question already settled once.</p>
 <p><strong>So the design question is closed and it is not mine to re-open.</strong> What follows
 applies their decision; it does not revisit it.</p>
 <h3>2. Their drain worked: off-vocabulary witnesses 14 → 3</h3>
-<p>Re-measured on <code>main</code> at <code>6a9c2c44fb9</code> with the same command:</p>
+<p>Re-measured on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/6a9c2c44fb9"><code>6a9c2c44fb9</code></a> with the same command:</p>
 <table>
 <thead>
 <tr>
@@ -1383,7 +1383,7 @@ out why turned up a route this bean did not know about:</p>
 <tr>
 <td>1</td>
 <td><code>stamp_staleness_metadata(payload, q0_anchor=…)</code></td>
-<td><strong>yes</strong> — <code>_warn_unmappable_anchor</code>, added by #6654</td>
+<td><strong>yes</strong> — <code>_warn_unmappable_anchor</code>, added by <a href="https://github.com/litlfred/qou/issues/6654">#6654</a></td>
 </tr>
 <tr>
 <td>2</td>
@@ -1422,11 +1422,11 @@ file write):</p>
 wrap_legacy   bad -> WARN            good / absent -> silent
 </code></pre>
 <p>In every case the token is written to disk <strong>unchanged</strong> — the guards warn, they
-do not mutate, matching #6654's decision exactly.</p>
+do not mutate, matching <a href="https://github.com/litlfred/qou/issues/6654">#6654</a>'s decision exactly.</p>
 <h3>Still true, and still the point</h3>
 <p>The taxonomy row stands and is strengthened: the count in it should read <strong>three
-entry points</strong>, not two. <code>#6693</code> still holds
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, so the row is still
+entry points</strong>, not two. <a href="https://github.com/litlfred/qou/issues/6693"><code>#6693</code></a> still holds
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, so the row is still
 offered rather than added.</p>
 <h2>ENUMERATED, not inspected — and there is a FOURTH route the library cannot reach</h2>
 <p>The correction above was found by inspection, which is how the two-vs-three
@@ -1444,7 +1444,7 @@ than believed, which is the whole point of redoing it this way.</p>
 <p>Producers that write <code>"q0Anchor"</code> and never import or mention <code>WitnessBuilder</code>
 — they build a dict and <code>json.dump</code> it themselves. <strong>No library guard can ever
 reach these</strong>, because the library is not in the call path at all.</p>
-<p>Measured on <code>main</code> at <code>6a9c2c44fb9</code>, and the narrowing matters:</p>
+<p>Measured on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/6a9c2c44fb9"><code>6a9c2c44fb9</code></a>, and the narrowing matters:</p>
 <table>
 <thead>
 <tr>
@@ -1493,7 +1493,7 @@ because none of the three is this branch's scope and the last is defensible.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 93 (<code>litlfred/qou#8421</code>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code>, Commit 2 <code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
+<li><strong>Round 93 (<a href="https://github.com/litlfred/qou/issues/8421"><code>litlfred/qou#8421</code></a>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/53341df5af4d7e77e4fbee34d9b0bead3b0b6187"><code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/2f40c0d2d071ec6bb42d20002fb53171245df01c"><code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code></a>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
 </ul>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): All three library write routes are now guarded: witness.py save() normalises and warns on q0Anchor (<del>:2382-2391), wrap_legacy too (</del>:1810-1830). Route 4 (23 producers bypassing the library) is recorded as latent with zero off-vocabulary tokens; the bean judges that defensible.

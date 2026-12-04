@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <a href="../qou-o9ge/"><code>qou-o9ge</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <a href="../qou-o9ge/"><code>qou-o9ge</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:29Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Residual gap from bean <code>rtrb</code> (RT-1 ribbon extension), branch
+<p>Residual gap from bean <a href="../rtrb/"><code>rtrb</code></a> (RT-1 ribbon extension), branch
 <code>claude/rtrb-ribbon-dual-2026-08-02</code>, file
 <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/KeystoneRibbonCategory.lean</code>.</p>
 <h2>What is closed (this branch, sorry-free)</h2>
@@ -1258,11 +1258,11 @@ conclusion <code>qDimObj (Xᘁ) = qDimObj X</code> as a field (that would be a s
 <li>Under <code>[PivotalStructure C]</code>, derive <code>qDimObj (Xᘁ) = qDimObj X</code> from the pivotal iso +
 the mate lemmas (<code>comp_rightAdjointMate</code>, <code>rightAdjointMate_comp</code>) + braiding naturality.
 This is the real coherence content; it is a conditional (<code>§3b-cond</code>) theorem, not a closure
-of <code>bwse</code>.</li>
+of <a href="../bwse/"><code>bwse</code></a>.</li>
 <li>Either build the pivotal class here or check whether a later Mathlib bump adds
 <code>PivotalCategory</code> upstream (probe <code>rightPivotal</code> / <code>Monoidal.Rigid</code> on bump).</li>
 </ol>
-<p>Does NOT close <code>bwse</code>; nothing wired; L2 unchanged (2/7).</p>
+<p>Does NOT close <a href="../bwse/"><code>bwse</code></a>; nothing wired; L2 unchanged (2/7).</p>
 <hr>
 <p>2026-08-11 PROGRESS (branch claude/rtqd-pivotal-infra-2026-08-11) — infra BUILT per the standing
 rule "build needed Mathlib infra instead of beaning it". File: KeystonePivotalSpherical.lean,
@@ -1358,7 +1358,7 @@ know the FGModuleCat one begins with subcategory plumbing rather than with duali
 <h2>The pivotal structure now EXISTS (2026-08-26)</h2>
 <p><code>QOU.MathlibExt.pivotalOfBraided</code>: every braided right-rigid category is pivotal,
 unconditional and sorry-free, pivotor = drinfeldIso, naturality =
-drinfeldIso_naturality. See qou-knsx for why my "Whitney move" estimate was wrong.</p>
+drinfeldIso_naturality. See <a href="../qou-knsx/">qou-knsx</a> for why my "Whitney move" estimate was wrong.</p>
 <p><strong>This bean is NOT closed by that.</strong> What it needs is the pivotal TRANSPORT identity
 qDimObj (Xdual) = leftQDim X, which is a statement about the two TRACES. Having the
 pivotor is a prerequisite for stating and proving it, not a proof of it. The
@@ -1394,18 +1394,18 @@ qDimWith_rightDual   both duals of Xdual give the same dimension; against the sw
 it is qDim(X).</p>
 <h3>What is NOT closed</h3>
 <p>The pivotal TRANSPORT identity qDimObj (Xdual) = leftQDim X is still unproved and stays a
-hypothesis of KeystonePivotalSpherical's conditional theorems (bean qou-we9a). Sphericality
+hypothesis of KeystonePivotalSpherical's conditional theorems (bean <a href="../qou-we9a/">qou-we9a</a>). Sphericality
 is a separate condition, untouched. Those conditional theorems remain valid -- a conditional
 result is not invalidated by an unconditional proof of its conclusion.</p>
 <h3>What this bean got RIGHT and should be copied</h3>
 <p>Refusing to sorry it, and refusing to axiomatise it as a class field. Both correct. The
 error was the impossibility claim, not the discipline around it.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1414,11 +1414,11 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 80 (<code>lane-e667</code>): Formalized <code>bwrt</code>, <code>bwse</code>, <code>rtkb</code>, <code>rtqd</code>, <code>rtrb</code> in <code>QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>9665213be334ca01449913d997dcaa05341cba29</code> -> <code>bbf00cfbf597a3ca40051aee20f1eda6cf87da89</code>, <code>scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967</code>) in PR <code>litlfred/qou#8433</code> (<code>status: in-progress</code>).</li>
+<li>Round 80 (<code>lane-e667</code>): Formalized <a href="../bwrt/"><code>bwrt</code></a>, <a href="../bwse/"><code>bwse</code></a>, <a href="../rtkb/"><code>rtkb</code></a>, <a href="./"><code>rtqd</code></a>, <a href="../rtrb/"><code>rtrb</code></a> in <code>QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/9665213be334ca01449913d997dcaa05341cba29"><code>9665213be334ca01449913d997dcaa05341cba29</code></a> -> <a href="https://github.com/litlfred/qou/commit/bbf00cfbf597a3ca40051aee20f1eda6cf87da89"><code>bbf00cfbf597a3ca40051aee20f1eda6cf87da89</code></a>, <code>scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967</code>) in PR <a href="https://github.com/litlfred/qou/issues/8433"><code>litlfred/qou#8433</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
 <p><strong>Verdict: APPLIES.</strong> Needs a pivotal structure Mathlib lacks; still the honest next step after rtrb, and still feeds bwrt.</p>
-<p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.</p>
+<p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (<a href="https://github.com/litlfred/qou/issues/8283">#8283</a>, <a href="https://github.com/litlfred/qou/issues/8298">#8298</a> closed unmerged; <a href="https://github.com/litlfred/qou/issues/8300">#8300</a>, <a href="https://github.com/litlfred/qou/issues/8382">#8382</a>, <a href="https://github.com/litlfred/qou/issues/8409">#8409</a>, <a href="https://github.com/litlfred/qou/issues/8433">#8433</a>, <a href="https://github.com/litlfred/qou/issues/8437">#8437</a>, <a href="https://github.com/litlfred/qou/issues/8487">#8487</a> open, part of the W4 batch triage, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>) and whose modules are not on main, so they are not evidence of progress.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

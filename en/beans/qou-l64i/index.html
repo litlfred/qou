@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-djk4 (PR #5866, QOU/MathlibExt/TwistedQuantumDimension.lean).</p>
+<p>Parent: <a href="../qou-djk4/">qou-djk4</a> (<a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a>, QOU/MathlibExt/TwistedQuantumDimension.lean).</p>
 <p>TARGET, stated and TYPE-CHECKED (the instances resolve; only the proof is missing):</p>
 <pre><code>theorem qDimTwistedWith_tensor [BalancedCategory C] (X X' Y Y' : C)
     [ExactPairing X X'] [ExactPairing Y Y'] :
@@ -1252,7 +1252,7 @@ hide it. <code>monoidal</code> can never reach it on its own, because the move r
 LAW, not coherence.</p>
 <p>TOOLS ALREADY IN THE TREE, built for exactly this kind of step:</p>
 <ul>
-<li><code>QOU.MathlibExt.BraidedSlide</code> (PR #5848) — <code>braiding_slide_cap_right</code> and its inverse form slide
+<li><code>QOU.MathlibExt.BraidedSlide</code> (<a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a>) — <code>braiding_slide_cap_right</code> and its inverse form slide
 a braiding past a cap. This is the tool for pushing the closure's braiding through the nested
 ε's.</li>
 <li><code>QOU.MathlibExt.RigidTensorDual</code> — <code>tensorExactPairing</code>, <code>tensorDoubleDualIso</code>.</li>
@@ -1315,9 +1315,9 @@ without it is not realistic.</p>
 <p>BUILD NOTE: <code>lean</code>-direct cannot <code>import QOU.MathlibExt.TwistedQuantumDimension</code> because that
 module has no committed olean. To experiment against it, append the scratch to the module file
 itself and restore afterwards; do NOT <code>lake build</code>, which evicts the restored olean cache
-(bean qou-r13s).</p>
+(bean <a href="../qou-r13s/">qou-r13s</a>).</p>
 <p>2026-08-27 — ROUTE 1 STEP 1 IS DONE AND LANDED; the crux is now ISOLATED to one lemma.</p>
-<p>Landed on PR #5866 (QOU/MathlibExt/TwistedQuantumDimension.lean, sorry-free, lean-direct exit 0):</p>
+<p>Landed on <a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a> (QOU/MathlibExt/TwistedQuantumDimension.lean, sorry-free, lean-direct exit 0):</p>
 <pre><code>qTrWith (A B : C) [ExactPairing A B] (f : A ⟶ A) : (𝟙_ C ⟶ 𝟙_ C)
   := η_ A B ≫ (f ▷ B) ≫ (β_ A B).hom ≫ ε_ A B
 qTrWith_id     : qTrWith A B (𝟙 A) = qDimWith A B
@@ -1534,7 +1534,7 @@ X-past-Y'. The cancellation goes THROUGH A CAP: <code>β_{X,Y'}</code> and <code
 <code>Y'</code> and <code>Y</code> of the Y-cap <code>ε_ Y Y' : Y' ⊗ Y ⟶ 𝟙</code>, and a strand passing both legs of a cap is the
 R2-through-a-cap move. Symmetrically <code>β_{Y,X'}</code> pairs with <code>β_{Y,X}</code> across the X-cap. So it is two
 absorptions, not two cancellations, and the parity objection evaporates.</p>
-<p>THE MECHANISM IS A LEMMA WE ALREADY HAVE. <code>QOU.MathlibExt.braiding_slide_cap_right</code> (PR #5848) is
+<p>THE MECHANISM IS A LEMMA WE ALREADY HAVE. <code>QOU.MathlibExt.braiding_slide_cap_right</code> (<a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a>) is
 exactly this move:</p>
 <pre><code>braiding_slide_cap_right (c : A ⊗ B ⟶ 𝟙_ C) :
   𝟙 _ ⊗≫ (β_ W A).hom ▷ B ⊗≫ A ◁ (β_ W B).hom ⊗≫ c ▷ W ⊗≫ 𝟙 W
@@ -1542,7 +1542,7 @@ exactly this move:</p>
 </code></pre>
 <p>Instantiate <code>W := X</code>, <code>A := Y'</code>, <code>B := Y</code>, <code>c := ε_ Y Y'</code> for the first absorption, and
 <code>W := Y</code>, <code>A := X'</code>, <code>B := X</code>, <code>c := ε_ X X'</code> for the second. It was proved for precisely this kind
-of step and has been sitting unused since #5848.</p>
+of step and has been sitting unused since <a href="https://github.com/litlfred/qou/issues/5848">#5848</a>.</p>
 <p>CONFIDENCE, stated honestly: the OBJECT-MATCHING is verified — the lemma's shape and the goal's
 braidings line up on <code>W, A, B, c</code> as above. What is NOT yet verified is the ORDERING: the goal
 presents the monodromy BEFORE the cross terms (<code>β_{X,Y}</code> … then <code>β_{X,Y'}</code>), whereas the lemma wants
@@ -1705,7 +1705,7 @@ located subterm, i.e. <code>slice_lhs</code>/<code>conv</code> work, not a tacti
 tactic fires, mechanism unknown" to "prefix verified, mechanism identified, obstruction named and
 diagnosed, required tool confirmed present". Still NOT PROVED, and no <code>sorry</code> committed.</p>
 <p>🛑 CORRECTION — MY SLIDE-2 INSTANTIATION WAS WRONG. It is a CUP slide, not a cap slide.</p>
-<p>I published "slide 2: W = X, A = Y', B = Y, c = ε_Y" in this bean and in PR #5879. It is wrong, and
+<p>I published "slide 2: W = X, A = Y', B = Y, c = ε_Y" in this bean and in <a href="https://github.com/litlfred/qou/pull/5879">PR #5879</a>. It is wrong, and
 the reason is simple enough that it should have been caught before publishing: <strong>X does not survive
 to ε_Y.</strong> Read the position trace above — <code>Y' ◁ ε_X ▷ Y</code> contracts X'(2) with X(3), so the X strand
 is CONSUMED BY ε_X. <code>braiding_slide_cap_right</code> requires W to survive past the cap (its conclusion is
@@ -1713,7 +1713,7 @@ is CONSUMED BY ε_X. <code>braiding_slide_cap_right</code> requires W to survive
 <p>WHAT ACTUALLY HANDLES β_{X,Y'} AND β_{X,Y}: the Y-<strong>CUP</strong>, not the Y-cap. Y and Y' are the two legs
 of <code>η_Y : 𝟙 ⟶ Y ⊗ Y'</code>, and X crosses both, so this is a strand sliding across a CUP — the mirror
 move. <code>QOU.MathlibExt.braiding_slide_cup_right</code> already exists in BraidedSlide.lean (I wrote it in
-#5848 and had forgotten it; the file has FOUR slide lemmas — cap right/left, cup right/left — plus
+<a href="https://github.com/litlfred/qou/issues/5848">#5848</a> and had forgotten it; the file has FOUR slide lemmas — cap right/left, cup right/left — plus
 the cap inverse form):</p>
 <pre><code>braiding_slide_cup_right (u : 𝟙_ C ⟶ A ⊗ B) :
   u ▷ W = W ◁ u ≫ (β_ W A).hom ▷ B ≫ A ◁ (β_ W B).hom          (⊗≫-padded)
@@ -1967,7 +1967,7 @@ plainly for whoever picks this up: my predictions about WHICH REWRITE WILL FIRE 
 essentially every time, while my measurements of what DID fire have all held. Trust the printed goal;
 do not trust a plan — including this entry's.</p>
 <h2>CLOSED 2026-08-30 — <code>qTrWith_tensor_monodromy</code> proved, sorry-free</h2>
-<p>Commit <code>85f590a1a8</code> on <code>claude/qtr-tensor-monodromy-2026-08-27</code>. The lemma is
+<p>Commit <a href="https://github.com/litlfred/qou/commit/85f590a1a8"><code>85f590a1a8</code></a> on <code>claude/qtr-tensor-monodromy-2026-08-27</code>. The lemma is
 proved unconditionally (braided + two exact pairings; no rigidity, no balancing),
 and <code>qDimTwistedWith_tensor_of_monodromy</code> is now discharged into the
 unconditional <code>qDimTwistedWith_tensor</code> — multiplicativity of the twisted quantum
@@ -2011,7 +2011,7 @@ made the earlier <code>ptrWith</code> factorisation false, and that retraction s
 <ul>
 <li><code>lean</code>-direct on <code>QOU/MathlibExt/TwistedQuantumDimension.lean</code>: <strong>exit 0</strong>, no warnings.</li>
 <li><code>#print axioms</code> on both new declarations: <code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>.</li>
-<li><code>scripts/check-sidecars.sh</code>: clean; no §7c flags (file stays generic over <code>C</code>, no <code>ℝ</code>).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>: clean; no §7c flags (file stays generic over <code>C</code>, no <code>ℝ</code>).</li>
 <li>Only consumer is the <code>QOU.lean</code> aggregator; nothing downstream to re-verify.</li>
 </ul>
 <h3>Standing caveat, re-confirmed</h3>

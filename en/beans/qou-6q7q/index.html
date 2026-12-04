@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:37:53Z">2026-08-23 13:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:40Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim that needs qualifying</h2>
-<p>PR #5519 says its verdicts are measured <strong>on main</strong>. The branch is behind
+<p><a href="https://github.com/litlfred/qou/pull/5519">PR #5519</a> says its verdicts are measured <strong>on main</strong>. The branch is behind
 main, so that is true of the tree the sweep ran against, not of main today.
 Measured rather than assumed: of the <strong>111</strong> in-scope paths (55 producers +
 their witnesses), <strong>108 are byte-identical to current <code>origin/main</code></strong> and their
@@ -1236,26 +1236,26 @@ verdicts transfer unchanged. <strong>3 do not:</strong></p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-anchor-consistency-audit.witness.json"><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></a></td>
 <td>witness</td>
-<td><code>59b27bfc6d</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/59b27bfc6d"><code>59b27bfc6d</code></a></td>
 </tr>
 <tr>
-<td><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding_qgaussian_ell1_ceiling_measurement.py"><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></a></td>
 <td><strong>producer</strong></td>
-<td><code>bc96793e5d</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a></td>
 </tr>
 <tr>
-<td><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_bond_dilog_probe.py"><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></a></td>
 <td><strong>producer</strong></td>
-<td><code>bc96793e5d</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>This branch has <strong>zero</strong> commits touching any of the three — all three moved
 under it.</p>
 <h2>Why the two producers matter more than the count suggests</h2>
-<p><code>bc96793e5d</code> is <em>"q0 literals: migrate the 5 unblocked sites"</em> — it changes
+<p><a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a> is <em>"q0 literals: migrate the 5 unblocked sites"</em> — it changes
 where those producers read q₀ from. That is exactly the class of change that
 can move a staleness verdict, so these are not incidental drift: an
 <code>UNCHANGED</code> measured against the pre-migration producer says nothing about the
@@ -1263,20 +1263,20 @@ migrated one.</p>
 <h2>The cheap fix, enabled by the checkpointing</h2>
 <p>Do <strong>not</strong> rebase mid-sweep — it invalidates the run in flight. After the sweep
 completes: rebase, delete just these three producers' entries from
-<code>docs/audits/2026-08-23-q0-muon-staleness-sweep.json</code>, and re-run with
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-q0-muon-staleness-sweep.json"><code>docs/audits/2026-08-23-q0-muon-staleness-sweep.json</code></a>, and re-run with
 <code>--resume</code>. The other 52 are skipped, so re-measurement costs only what those
 producers cost. Selective re-measurement is free precisely because verdicts are
 now per-producer records rather than one end-of-run dump.</p>
 <h2>Standing hazard</h2>
 <p>Main moves during a multi-hour sweep. Any verdict file should record the commit
 it was measured at, so this comparison is mechanical next time rather than
-reconstructed by hand. Related to <code>qou-cdjd</code> (the run records nothing about
+reconstructed by hand. Related to <a href="../qou-cdjd/"><code>qou-cdjd</code></a> (the run records nothing about
 what it ran against — there, the environment; here, the tree).</p>
 <h2>Re-measured at main +98 (was +88): still exactly 3, the same 3</h2>
 <p>Ten further commits landed on <code>main</code> and the in-scope drift did <strong>not</strong> grow —
 same three paths, same attribution. So the "108 of 111 transfer" figure is not
 decaying commit-by-commit; the exposure is concentrated in the q0-literal
-migration (<code>bc96793e5d</code>) rather than accumulating from ordinary traffic.</p>
+migration (<a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a>) rather than accumulating from ordinary traffic.</p>
 <p>Worth re-running this check at rebase time rather than trusting it then — but
 it means the sweep's currency is holding up better than the raw
 commits-behind number (98) suggests. Commits-behind is the wrong metric here;
@@ -1315,15 +1315,15 @@ definition. 94 vs 111 is two different denominators, not a shrinking set.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-anchor-consistency-audit.witness.json"><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></a></td>
 <td><strong>real</strong> — differs from main; its producer <em>is</em> in <code>results</code>, verdict <code>SUBSTANTIVE</code></td>
 </tr>
 <tr>
-<td><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding_qgaussian_ell1_ceiling_measurement.py"><code>computations/probes/binding_qgaussian_ell1_ceiling_measurement.py</code></a></td>
 <td>not in the sweep — no verdict exists</td>
 </tr>
 <tr>
-<td><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_bond_dilog_probe.py"><code>computations/probes/flavor_split_alpha_bond_dilog_probe.py</code></a></td>
 <td>not in the sweep — no verdict exists</td>
 </tr>
 </tbody>
@@ -1332,7 +1332,7 @@ definition. 94 vs 111 is two different denominators, not a shrinking set.</p>
 carries main's versions), so even the tree-level difference this bean opened on
 is gone for them.</p>
 <p>One further path differs from main — <code>parabolic-cylinder-channel-mixing-probe.witness.json</code>
-— which is <strong>this branch's own commit</strong> (<code>qou-ircb</code>), not drift.</p>
+— which is <strong>this branch's own commit</strong> (<a href="../qou-ircb/"><code>qou-ircb</code></a>), not drift.</p>
 <p>So the re-measurement scope is <strong>1 producer, not 3</strong>, and it is running via the
 <code>--resume</code> path this bean prescribed — which is the part of the plan that does
 work, and the checkpointing is what makes it cost one producer instead of 47.</p>
@@ -1376,10 +1376,10 @@ way to see they were computed over different populations.</li>
 <h2>Status</h2>
 <p>The re-run is left going: it is checkpointed per producer, so nothing is lost if
 it dies, and the partial record self-describes with <code>partial: true</code>. It will hit
-the four confirmed long producers from <code>qou-uz7q</code> and burn a timeout on each;
+the four confirmed long producers from <a href="../qou-uz7q/"><code>qou-uz7q</code></a> and burn a timeout on each;
 that is expected, not a fault.</p>
 <h2>RESOLVED — the one real path re-measures <code>UNCHANGED</code></h2>
-<p><code>--resume</code> re-measured <code>computations/audits/q0_anchor_consistency_audit.py</code>:
+<p><code>--resume</code> re-measured <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_consistency_audit.py"><code>computations/audits/q0_anchor_consistency_audit.py</code></a>:
 <strong>verdict <code>UNCHANGED</code>, no <code>changed_fields</code>.</strong> The committed witness reproduces
 exactly when the producer is re-run on this tree, so there is no stale verdict
 to correct. Combined with the scope correction above (the other two paths were
@@ -1428,15 +1428,15 @@ is exactly what <code>UNCHANGED</code> reports.</p>
 direction to the 47 → 142 finding: comparing counts across two trees without
 naming the tree is meaningless, and here it would have produced a false
 staleness report. That is precisely why <code>tree_commit</code> now sits beside the tally
-(<code>75a0dce00d</code>).</p>
+(<a href="https://github.com/litlfred/qou/commit/75a0dce00d"><code>75a0dce00d</code></a>).</p>
 <h2>Sweep status</h2>
 <p>Left at <strong>62 / 142, <code>partial: true</code></strong> — my outer <code>timeout 900</code> killed it, not a
 fault. Checkpointed, so <code>--resume</code> continues from there. Its <code>TIMEOUT</code> count has
-reached <strong>7</strong>, one beyond <code>qou-uz7q</code>'s six; per that bean's result a <code>TIMEOUT</code>
+reached <strong>7</strong>, one beyond <a href="../qou-uz7q/"><code>qou-uz7q</code></a>'s six; per that bean's result a <code>TIMEOUT</code>
 verdict is not evidence of a slow producer, so the seventh needs the same
 measurement before anyone treats it as one.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8396">#8396</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): Body records that the only real path re-measured UNCHANGED via --resume and the other two were never in the sweep. docs/audits/2026-08-23-q0-muon-staleness-sweep.json present (partial, 62/142). Nothing left in this bean's scope.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:50:00Z">2026-08-16 12:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:23Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follows <code>k4ul</code> (#5216, theorem proved) and <code>0tjt</code> (#5231, box shown
+<p>Follows <code>k4ul</code> (<a href="https://github.com/litlfred/qou/issues/5216">#5216</a>, theorem proved) and <code>0tjt</code> (<a href="https://github.com/litlfred/qou/issues/5231">#5231</a>, box shown
 non-binding by the paper's own text). Those establish that
 <code>operator_selection_lp</code> holds <strong>given</strong> a dual certificate. This bean asks
 whether one exists.</p>
@@ -1263,10 +1263,10 @@ the sign condition can change across <code>q</code>. This corpus has a <code>q-u
 precisely because pinning <code>q</code> early hides that.</p>
 <h2>Starting points</h2>
 <ul>
-<li><code>computations/aK_via_lp_dual_hecke_basis.py</code> + its witness
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/aK_via_lp_dual_hecke_basis.py"><code>computations/aK_via_lp_dual_hecke_basis.py</code></a> + its witness
 <code>a-K-via-lp-dual-hecke-basis.witness.json</code> — the closest existing artifact,
 and it is <strong>live</strong>, not deprecated. Read before writing anything new.</li>
-<li><code>computations/alpha-k-jones-markov-h3.witness.json</code>,
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-k-jones-markov-h3.witness.json"><code>computations/alpha-k-jones-markov-h3.witness.json</code></a>,
 <code>alpha-k-jones-markov-h4.witness.json</code> — Markov traces for <code>H₃</code>, <code>H₄</code>
 already computed. These may already contain <code>t</code> for <code>n = 3, 4</code>.</li>
 <li><code>computations/_deprecated/symbolic-lp.py</code> — deprecated; check what replaced it
@@ -1314,7 +1314,7 @@ constraint inactive (<code>sᵢ = 0</code>) or tight (<code>(Gx)ᵢ = 0</code>).
 whole data becomes <code>d</code> independent scalar equations. That is what makes the
 certificate checkable rather than merely stateable.</p>
 <h2>Stage 2 DONE (2026-08-16) — and the answer is not the expected one</h2>
-<p><code>computations/operator_selection_lp_symbolic_qq.py</code>, exact in ℚ(q),
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/operator_selection_lp_symbolic_qq.py"><code>computations/operator_selection_lp_symbolic_qq.py</code></a>, exact in ℚ(q),
 <code>fractions.Fraction</code> throughout, <strong>no floating point anywhere</strong>. 18/18 checks.
 Stdlib only — deliberately: <code>numpy</code>/<code>mpmath</code>/<code>pyhecke</code> are all unimportable
 here, but more to the point, the whole question turns on whether <code>det G</code> is
@@ -1396,7 +1396,7 @@ the result depends on that environment.</p>
 <h2>Correction 2026-08-22 — <code>pyhecke</code> IS importable, and the Gram is confirmed numerically</h2>
 <p>Two lines in this bean are wrong and have been carried forward since.</p>
 <p><strong>"<code>pyhecke</code> is not importable in this sandbox as of 2026-08-16"</strong> — it is. It
-lives at <code>tools/pyhecke/python/pyhecke</code> and needs its siblings on the path:</p>
+lives at <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke/python/pyhecke"><code>tools/pyhecke/python/pyhecke</code></a> and needs its siblings on the path:</p>
 <pre><code class="language-sh">PYTHONPATH=tools/pyhecke/python:tools/qou-substrate/python:computations/substrate:computations
 </code></pre>
 <p>The same shape of error as the numpy/mpmath blocker recorded further up: a
@@ -1422,7 +1422,7 @@ certificate — including <code>frobenius-repose</code>, whose Gram is <strong>i
 (<code>gram_rank 6</code>). So the identity, not the radical, is the widespread mechanism.
 See <code>qou/augu</code>.</p>
 <h2>2026-08-22 — witness registered, and the block now cites it</h2>
-<p><code>computations/operator-selection-lp-symbolic-qq.witness.json</code>, 18/18
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/operator-selection-lp-symbolic-qq.witness.json"><code>computations/operator-selection-lp-symbolic-qq.witness.json</code></a>, 18/18
 assertions, <code>allPassed: true</code>. The <code>.results.json</code> is deleted; nothing read it
 but this script.</p>
 <p><strong><code>q0Anchor: "independent"</code>.</strong> <code>resolve_q0_anchor</code> cannot infer that from a
@@ -1460,11 +1460,11 @@ dies on import without that path. Worth generalising: <strong>before recording a
 capability as absent, check whether it is merely unrouted.</strong></p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h3>Progress Update (2026-11-16, PR #8179)</h3>
+<h3>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8179">PR #8179</a>)</h3>
 <ul>
 <li>Formalized <code>DualCertificateExists</code>, <code>dualMultiplierOfInverse</code>, <code>dualCertificateExists_of_inverse_cone</code>, and <code>strong_duality_of_dualCertificate</code> in <code>QOU/Shared/OperatorSelectionLP.lean</code> (<code>0</code> <code>sorry</code>).</li>
 <li>Evaluated the $H_2$ ($d = 2$) normal-form Markov trace vector $t$ and symmetric Frobenius Gram matrix $G$ under canonical convention D at $q_0$ to 80 dps in <code>computations/probes/tail_d6_lp_dual_altchar_vlevel_probe.py</code>.</li>
-<li>Opened PR <code>litlfred/qou#8179</code> (<code>bf3902040cf206123f8aa0b5dc2b79c176dd9ce1</code>). Keeping status <code>in-progress</code> pending owner review.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/issues/8179"><code>litlfred/qou#8179</code></a> (<a href="https://github.com/litlfred/qou/commit/bf3902040cf206123f8aa0b5dc2b79c176dd9ce1"><code>bf3902040cf206123f8aa0b5dc2b79c176dd9ce1</code></a>). Keeping status <code>in-progress</code> pending owner review.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>

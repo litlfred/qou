@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-09-05 — measured, Lean-carried, PR #6820</h2>
-<p>Producer <code>computations/markov/skein_normalisation_two_conventions_audit.py</code> 8/8;
+<h2>2026-09-05 — measured, Lean-carried, <a href="https://github.com/litlfred/qou/pull/6820">PR #6820</a></h2>
+<p>Producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/skein_normalisation_two_conventions_audit.py"><code>computations/markov/skein_normalisation_two_conventions_audit.py</code></a> 8/8;
 Lean <code>QOU/Braiding/SkeinNormalisation.lean</code> 7 decls, lean-direct exit 0,
 sorry-free, generic <code>{K} [Field K]</code>; audit doc
-<code>docs/audits/2026-09-05-two-skein-normalisations-are-live.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-two-skein-normalisations-are-live.md"><code>docs/audits/2026-09-05-two-skein-normalisations-are-live.md</code></a>.</p>
 <p><strong>The two relations are NOT rescalings.</strong> Weight ratio on <code>(L_+ : L_-)</code> is <code>1</code>
 in (H) and <code>q^2</code> in (J); a rescaling <code>[L] -> c[L]</code> fixes that ratio, so they
 agree only at <code>q^2 = 1</code>. Lean <code>no_rescaling_of_skein_weights</code>. This is the part
@@ -1227,7 +1227,7 @@ that matters — the natural reading "one relation, bracket normalised
 differently" is measurably false.</p>
 <p><strong>Bridge (exact):</strong> <code>h_1 = s*(q^1/2 + q^-1/2)</code>; <code>h_1^2 = [2]_q^2 - 4 = s^2*([2]_q + 2)</code>; ratio <code>[2]_q + 2 = 4.0108968667071222998</code> at the proton pin.
 The factorisation itself is ALREADY in the corpus
-(<code>braids-and-knots/bar-involution-c5-algebraic-identities.md</code>) — the finding is
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/bar-involution-c5-algebraic-identities.md"><code>braids-and-knots/bar-involution-c5-algebraic-identities.md</code></a>) — the finding is
 the live inequivalence, not the identity.</p>
 <p><strong>Why it hid:</strong> the cofactor <code>[2]_q + 2</code> is bar-EVEN while <code>s</code> is bar-ODD, so
 bar parity — the usual separator here — cannot see the split.</p>
@@ -1237,12 +1237,12 @@ amplitude as <code>|skein_amp|^2</code>, <code>skein_amp = q^(1/2) - q^(-1/2)</c
 <code>prf:hadron-half-life</code> item 1 REPLACES that <code>s^2</code> with <code>tr_Markov((s1 s2)^5)</code>
 computed under the (H) Hecke relation. So the substitution changes the
 CONVENTION as well as the coupling, and neither block says so.</p>
-<p><strong>qou-ix74 unaffected:</strong> <code>|W|^2/s^2 = 129.40510740356669955</code> (J) and
+<p><strong><a href="../qou-ix74/">qou-ix74</a> unaffected:</strong> <code>|W|^2/s^2 = 129.40510740356669955</code> (J) and
 <code>|W|^2/h_1^2 = 32.263384401056933328</code> (H). Both far too large for a 10-17 %
 correction. Register defect, not magnitude defect — stated explicitly because
-the two preceding corrections in this arc (qou-xql6's s^4 power, qou-q2l7's
+the two preceding corrections in this arc (<a href="../qou-xql6/">qou-xql6</a>'s s^4 power, <a href="../qou-q2l7/">qou-q2l7</a>'s
 withdrawn order argument) WERE magnitude defects.</p>
-<p><strong>Closes qou-q2l7's open remainder:</strong> the <code>{1/2,1/2}</code> exponent pair is FORCED
+<p><strong>Closes <a href="../qou-q2l7/">qou-q2l7</a>'s open remainder:</strong> the <code>{1/2,1/2}</code> exponent pair is FORCED
 by (J), not chosen.</p>
 <p><strong>Surface:</strong> 8 blocks, 5 chapters, all live at measurement.</p>
 <h3>Two self-corrections</h3>
@@ -1251,7 +1251,7 @@ by (J), not chosen.</p>
 measured 8 (witness key was named <code>J_seven_content_blocks</code>). Fixed at the
 producer.</li>
 <li>I nearly retracted a CORRECT claim. <code>grep skein_amp</code> returns hits only under
-<code>computations/_deprecated/</code>, and I read that as the citation pointing at
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>, and I read that as the citation pointing at
 dead code. The Python VARIABLE NAME is deprecated; the SYMBOL is live in a
 live content block. Conflating a variable name with a content-block symbol
 by shape was the error — the same class as the arity conflations AGENTS.md
@@ -1268,10 +1268,10 @@ two-convention framing is not read as exhaustive.</p>
 <p>Restate the rate in (H) to match §7a, or amend §7a to record (J) as the
 physics-sector convention. Nothing measured forces either. No content block and
 no AGENTS.md line edited on this branch.</p>
-<h2>2026-09-05 — the third weighting is RESOLVED (by #6823, not by me)</h2>
+<h2>2026-09-05 — the third weighting is RESOLVED (by <a href="https://github.com/litlfred/qou/issues/6823">#6823</a>, not by me)</h2>
 <p>I flagged <code>prf:hadron-half-life</code> item 4's pair Skein mass
 <code>S_ab = (q*mu_a + q^-1*mu_b)/(q^(1/2)+q^(-1/2))</code> as a possible THIRD weighting
-with three readings open. The #6823 sibling answered it the same day and the
+with three readings open. The <a href="https://github.com/litlfred/qou/issues/6823">#6823</a> sibling answered it the same day and the
 answer is <strong>scope (b)</strong>: the bar-even denominator is <strong>FORCED</strong>, on two proved
 invariants, neither numerical.</p>
 <ol>
@@ -1287,13 +1287,13 @@ Adopting it would break an existing corpus claim.</li>
 <li><strong>Corroborating role split.</strong> Bar-ODD <code>s</code> in amplitude NUMERATORS (-> 0 at
 q=1); bar-EVEN cofactor in mass DENOMINATORS (finiteness).</li>
 </ol>
-<p>Probe <code>computations/qbeta/pair_skein_mass_bar_parity_probe.py</code> (5/5), on #6823.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/pair_skein_mass_bar_parity_probe.py"><code>computations/qbeta/pair_skein_mass_bar_parity_probe.py</code></a> (5/5), on <a href="https://github.com/litlfred/qou/issues/6823">#6823</a>.</p>
 <p><strong>Net effect on my finding: it STRENGTHENS it.</strong> The pair Skein mass is not a
 third live convention — it is a mass-sector normalisation whose denominator is
 forced, sitting alongside (H) and (J) rather than adding to the split. So the
 two-convention framing IS exhaustive for skein AMPLITUDES, which is the
 opposite of what my audit section originally warned. Folded into the audit doc
-with attribution; #6823 confirmed my items 1 and 3 unchanged.</p>
+with attribution; <a href="https://github.com/litlfred/qou/issues/6823">#6823</a> confirmed my items 1 and 3 unchanged.</p>
 <h2>Also caught on the rebase re-verification (my own defect)</h2>
 <p>I renamed the witness key <code>J_seven_content_blocks</code> -> <code>J_eight_content_blocks</code>
 in the producer and did NOT re-run it, so the committed witness carried a key
@@ -1301,7 +1301,7 @@ the producer no longer emits plus a stale <code>scriptHash</code> (0ea8045427b7 
 live 666aedc35bd5). Regenerated, 8/8, no substantive field moved.</p>
 <p>And my first <code>lean</code>-direct exit 0 on this file did NOT count: it was a BARE
 <code>lean</code> run, and <code>autoImplicit</code> defaults true in <code>lean</code> while the lakefile sets
-it false (AGENTS.md, <code>qou-56qy</code>). Re-verified the whole four-file QOU cone with
+it false (AGENTS.md, <a href="../qou-56qy/"><code>qou-56qy</code></a>). Re-verified the whole four-file QOU cone with
 <code>lean -DautoImplicit=false -s 65536</code>: all four EXIT=0, zero diagnostic bytes.</p>
 
 

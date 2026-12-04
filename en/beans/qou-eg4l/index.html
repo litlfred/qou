@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T19:29:11Z">2026-08-24 19:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:26Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding, and it CORRECTS a stated mechanism</h2>
-<p>Main's <code>17bf432f9e</code> fixed <code>wedderburn_pair_volumes.py</code> crashing on an <code>mpf</code>
+<p>Main's <a href="https://github.com/litlfred/qou/commit/17bf432f9e"><code>17bf432f9e</code></a> fixed <code>wedderburn_pair_volumes.py</code> crashing on an <code>mpf</code>
 reaching an f-string <code>:.4f</code>, and gave the mechanism as:</p>
 <blockquote>
 <p>"mpf has no <code>__format__</code> for the float presentation types, so <code>:.4f</code> raises
@@ -1260,7 +1260,7 @@ genuinely unwrapped mpf              1     &#x3C;- the site above
 <p><strong>My first detector returned 0 against a true 5646.</strong> It was an over-clever
 character class that matched nothing. A null result from a hand-written regex
 is not evidence of absence — this is entry N+1 in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, and it happened in the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, and it happened in the
 same session where I quoted that taxonomy at a subagent.</p>
 <p><strong>6 of the surviving 7 were false positives</strong>, all matching on <code>mpfr</code> in the
 <em>filename</em> or a nearby string while the formatted value was a float timing
@@ -1273,14 +1273,14 @@ statically decidable without type inference, and the 5646 -> 7 -> 1 funnel
 shows why a grep-driven sweep would be almost entirely false positives. The
 runtime signal — a producer that exits 1 — is the reliable detector, and it
 already caught the only instance that mattered.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Not a convention question. An <code>mpf</code> reaching an f-string <code>:.4f</code> crashes on
 mpmath 1.3.0 and not 1.4.1 -- an environment/serialization defect. Keep open,
 re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>Round 52 Progress</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<code>523155d5604cc384f307eb1cb22785f1fded85da</code>): replaced <code>mpf.__format__</code> (<code>:.10f</code>, <code>:.2e</code>) sites with <code>mp.nstr(...)</code> in <code>computations/markov/markov_pipeline_cross_validator.py</code>, wired <code>record_upstream</code> + <code>w.add_upstream_records</code>, and regenerated <code>markov-pipeline-cross-validation.witness.json</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<a href="https://github.com/litlfred/qou/commit/523155d5604cc384f307eb1cb22785f1fded85da"><code>523155d5604cc384f307eb1cb22785f1fded85da</code></a>): replaced <code>mpf.__format__</code> (<code>:.10f</code>, <code>:.2e</code>) sites with <code>mp.nstr(...)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_pipeline_cross_validator.py"><code>computations/markov/markov_pipeline_cross_validator.py</code></a>, wired <code>record_upstream</code> + <code>w.add_upstream_records</code>, and regenerated <code>markov-pipeline-cross-validation.witness.json</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

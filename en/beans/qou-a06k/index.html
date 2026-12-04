@@ -1237,7 +1237,7 @@ which is the quickest way to see that nothing asymptotic is happening: the
 "phenomenological constants map to A=2, B~12.13, C=-22" is decoration on a
 statement that holds for every <code>A</code>, <code>B</code>, <code>C</code>.</p>
 <h2>The defect being fixed here is disclosure, not the stub</h2>
-<p>The stub itself is legitimate and already tracked: <strong><code>qou-p3pl</code></strong> carries
+<p>The stub itself is legitimate and already tracked: <strong><a href="../qou-p3pl/"><code>qou-p3pl</code></a></strong> carries
 <code>liouville_green_weber_limit</code> as a cited sorry, tier P, "blocked on in-repo
 scaffolding (not Mathlib) ... do NOT weaken the statement". That bean stays
 open and this one does not replace it.</p>
@@ -1254,16 +1254,16 @@ said "the ... ODE" with no hint that the body is <code>True</code>.</p>
 <h2>Fixed 2026-08-24 (branch <code>claude/mt7r-archimedean-eval-2026-08-24</code>)</h2>
 <p>Docstrings on <code>ToroidalHarmonicODE</code>, <code>WeberODE</code> and <code>liouville_green_weber_limit</code>
 now state that the bodies are <code>True</code>, that the equivalence is <code>Iff.rfl</code>, that
-<code>hA</code>/<code>hC</code> are unused, and that <code>qou-p3pl</code> carries the real obligation. <strong>No code
+<code>hA</code>/<code>hC</code> are unused, and that <a href="../qou-p3pl/"><code>qou-p3pl</code></a> carries the real obligation. <strong>No code
 changed</strong> — the stubs, the theorem statement and the proof are untouched, so
-<code>qou-p3pl</code> is unaffected and the statement was not weakened.</p>
+<a href="../qou-p3pl/"><code>qou-p3pl</code></a> is unaffected and the statement was not weakened.</p>
 <p>Gates: <code>scripts/lean-direct-cone.sh QOU.QBeta.ToroidalHarmonicsBasis</code> exit 0;
 <code>bun run scripts/run-validate.ts</code> <strong>Valid — 26 issues, 0 errors</strong> (baseline,
 unchanged).</p>
 <h2>Left alone deliberately</h2>
 <p>The unused <code>let V</code> binding is a real smell (it is the only trace of the intended
 potential) but removing it is a code change to a stub whose replacement is
-<code>qou-p3pl</code>'s job, and the unused-variable sweep <code>qou-tb7c</code> already lists this
+<a href="../qou-p3pl/"><code>qou-p3pl</code></a>'s job, and the unused-variable sweep <a href="../qou-tb7c/"><code>qou-tb7c</code></a> already lists this
 file. Left for whoever does either.</p>
 
 

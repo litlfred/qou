@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T02:08:08Z">2026-09-04 02:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:50:36Z">2026-11-24 09:50 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-pdg9 (c1 derived, PR #6492) and qou-i719 (PR #6541). The derived closed form c1(Z,N) = (21Z+16N)(2^-(A+1) - 4^-A) - 4(I_pp - I_nn) 4^-A gives an EXACT mirror difference c1(Z,N) - c1(N,Z) = (Z-N)(5<em>2^-(A+1) - 13</em>4^-A), positive for Z>N whenever A>=3 (the bracket is 4^-A(5*2^(A-1) - 13), negative only at A=2). So the trace channel says the PROTON-RICH mirror binds MORE. AME says the opposite in all 230 mirror pairs with A>=3: 0/230 sign agreement. Parameter-free (no fit anywhere) and SCALE-FREE (any positive energy scale preserves a sign), so this survives the unpinned-E_0 problem qou-59j5 documents -- unlike every magnitude claim in this lane. Localises what is missing as a charge-dependent REPULSIVE term, i.e. the Coulomb term the corpus records as nowhere derived (CoulombFromCrossingCounts scope: 'a_C is nowhere').</p>
+<p>Successor to <a href="../qou-pdg9/">qou-pdg9</a> (c1 derived, <a href="https://github.com/litlfred/qou/pull/6492">PR #6492</a>) and <a href="../qou-i719/">qou-i719</a> (<a href="https://github.com/litlfred/qou/pull/6541">PR #6541</a>). The derived closed form c1(Z,N) = (21Z+16N)(2^-(A+1) - 4^-A) - 4(I_pp - I_nn) 4^-A gives an EXACT mirror difference c1(Z,N) - c1(N,Z) = (Z-N)(5<em>2^-(A+1) - 13</em>4^-A), positive for Z>N whenever A>=3 (the bracket is 4^-A(5*2^(A-1) - 13), negative only at A=2). So the trace channel says the PROTON-RICH mirror binds MORE. AME says the opposite in all 230 mirror pairs with A>=3: 0/230 sign agreement. Parameter-free (no fit anywhere) and SCALE-FREE (any positive energy scale preserves a sign), so this survives the unpinned-E_0 problem <a href="../qou-59j5/">qou-59j5</a> documents -- unlike every magnitude claim in this lane. Localises what is missing as a charge-dependent REPULSIVE term, i.e. the Coulomb term the corpus records as nowhere derived (CoulombFromCrossingCounts scope: 'a_C is nowhere').</p>
 <hr>
-<h2>Round 48 Execution Update (2026-11-16, PR #8181)</h2>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8181">PR #8181</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<a href="https://github.com/litlfred/qou/commit/e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d"><code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code></a>)</li>
 <li><strong>Lean 4 Formalisation (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, wired into <code>QOU.lean</code>):</strong>
 <ul>
-<li>Wired <code>QOU.MassTheory.MirrorAsymmetrySign</code> into <code>folio/quantum-observable-universe/lean/QOU.lean</code> (fixing its orphan status).</li>
+<li>Wired <code>QOU.MassTheory.MirrorAsymmetrySign</code> into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a> (fixing its orphan status).</li>
 <li>Added <code>folio/quantum-observable-universe/lean/QOU/MassTheory/MirrorAsymmetryGapInvariance.lean</code> (wired into <code>QOU.lean</code>), proving:
 <ul>
 <li><code>c1Scaled_mirror_diff_general</code>: <code>c1Scaled P Q Z N A - c1Scaled P Q N Z A = (Z - N) * ((P - Q) * (2^A - 2) - 16)</code> for arbitrary <code>(P, Q : Int)</code>.</li>
@@ -1247,10 +1247,10 @@ details.bb-more > .bb-log-list {
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending owner review and PR merge.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "science(qou-z4ba): the derived c1 mirror asymmetry is WRONG IN SIGN — 0/230 against AME, and it is scale-free"). The work may be partly or fully done. Read the bean before you close it.</p>
-<p>Verified 100% landed on origin/main via PR #6555 (f0dab71510b, MirrorAsymmetrySign.lean EXIT=0 + c1_mirror_asymmetry_sign_probe.py 4/4) and hadron-line Coulomb formalization (#9123, #9211).</p>
-<p>Closed post-merge: verified 100% landed on origin/main in PR #6555 (f0dab71510b) &#x26; Batch 5 PR #9261 (1a1c18ecb56).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8181">#8181</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "science(<a href="./">qou-z4ba</a>): the derived c1 mirror asymmetry is WRONG IN SIGN — 0/230 against AME, and it is scale-free"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Verified 100% landed on origin/main via <a href="https://github.com/litlfred/qou/pull/6555">PR #6555</a> (f0dab71510b, MirrorAsymmetrySign.lean EXIT=0 + c1_mirror_asymmetry_sign_probe.py 4/4) and hadron-line Coulomb formalization (<a href="https://github.com/litlfred/qou/issues/9123">#9123</a>, <a href="https://github.com/litlfred/qou/issues/9211">#9211</a>).</p>
+<p>Closed post-merge: verified 100% landed on origin/main in <a href="https://github.com/litlfred/qou/pull/6555">PR #6555</a> (f0dab71510b) &#x26; Batch 5 <a href="https://github.com/litlfred/qou/pull/9261">PR #9261</a> (1a1c18ecb56).</p>
 
 
 </section>

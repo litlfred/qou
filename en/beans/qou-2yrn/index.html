@@ -1240,7 +1240,7 @@ corpus says so consistently at every layer. All four corpus-grep paths run.</p>
 <td><strong>zero</strong> hits for any P≠NP claim. The compute layer makes no complexity claim at all.</td>
 </tr>
 <tr>
-<td><code>docs/audits/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a></td>
 <td><code>2026-08-01-pneqnp-in-qou-two-axis-wall-inventory.md</code> names <code>res ≠ 0 ⟹ P≠NP</code> as "the single open link" and states outright: <em>"The value of the program is the localization, not a proof."</em></td>
 </tr>
 <tr>
@@ -1249,7 +1249,7 @@ corpus says so consistently at every layer. All four corpus-grep paths run.</p>
 </tr>
 </tbody>
 </table>
-<p>The prior laundering was real but is <strong>already fixed</strong>: PR #4687 (bean <code>qou-ex7j</code>, which
+<p>The prior laundering was real but is <strong>already fixed</strong>: <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> (bean <a href="../qou-ex7j/"><code>qou-ex7j</code></a>, which
 names this audit as its motivation) removed a fabricated <code>⟨0, rfl⟩</code> instance and a named
 <code>axiom conj_qou_p_neq_np_faithful</code>, and concretized <code>PNeqNPInQOU</code> from an opaque nullary
 <code>Prop</code> to <code>¬ FamilyPolyBounded decisionCost</code>.</p>
@@ -1273,18 +1273,18 @@ side of the wall.</p>
 <h3>Defect found and fixed (the actual deliverable)</h3>
 <p>The verdict is clean, but the audit surfaced three <strong>stale artifacts still instructing
 agents to rebuild the removed instance</strong> — an attractive nuisance, since doing so is
-exactly the laundering #4687 undid:</p>
+exactly the laundering <a href="https://github.com/litlfred/qou/issues/4687">#4687</a> undid:</p>
 <ol>
-<li><code>docs/coordination/cited-sorry-formalization-catalog.md</code> row for
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/cited-sorry-formalization-catalog.md"><code>docs/coordination/cited-sorry-formalization-catalog.md</code></a> row for
 <code>instance:QouPNeqNp</code> at <code>QouPNeqNp.lean:111</code> — indexes a <code>sorry</code> that no longer
 exists, in a catalog whose standing instruction is "prove it". Struck through with a
 DO-NOT-PROVE warning (not deleted, so a future cataloguing pass does not re-mint it).
 Header total left at 80 and flagged as a known-high snapshot rather than silently
 decremented to a number nobody re-measured.</li>
-<li>Bean <code>qou-b7j7</code>, titled <em>"PROVE(lean): instance:QouPNeqNp — noncomputable instance :
+<li>Bean <a href="../qou-b7j7/"><code>qou-b7j7</code></a>, titled <em>"PROVE(lean): instance:QouPNeqNp — noncomputable instance :
 QouPNeqNp chiResidual where faithful"</em> — <strong>scrapped and retitled</strong>
 <code>RETIRED — DO NOT PROVE</code>.</li>
-<li>Bean <code>cj2b6</code> — its located shape (<code>instance : QouPNeqNp := sorry</code> at line 75) is
+<li>Bean <a href="../cj2b6/"><code>cj2b6</code></a> — its located shape (<code>instance : QouPNeqNp := sorry</code> at line 75) is
 stale; corrected. Its do-not-fabricate warning is right and it is now the primary live
 tracker for the conjecture.</li>
 </ol>

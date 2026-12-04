@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T10:57:22Z">2026-08-15 10:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-19T15:51:48Z">2026-08-19 15:51 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by a full <code>scripts/precision-gates.sh</code> run, 2026-08-15, while
-working <code>qou-6ixs</code>. The regenerated audit witness is committed in
-<code>afff724830</code> with the count named.</p>
+<p>Found by a full <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> run, 2026-08-15, while
+working <a href="../qou-6ixs/"><code>qou-6ixs</code></a>. The regenerated audit witness is committed in
+<a href="https://github.com/litlfred/qou/commit/afff724830"><code>afff724830</code></a> with the count named.</p>
 <pre><code>audits/q0-anchor-consistency-audit.witness.json
   Q0_ANCHOR_MISSING  1882 -> 1885
 </code></pre>
@@ -1244,11 +1244,11 @@ A witness with no anchor recorded is exactly the state in which that
 defect is undetectable by inspection.</p>
 <p>Not this branch's landings. Fix at each producer by recording the anchor,
 not by backfilling the audit.</p>
-<p>Claimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session qou-pq8k). Dispatched to a background agent; work lands in a worktree and is integrated onto the session branch by the parent.</p>
+<p>Claimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session <a href="../qou-pq8k/">qou-pq8k</a>). Dispatched to a background agent; work lands in a worktree and is integrated onto the session branch by the parent.</p>
 <h2>RESOLVED 2026-08-15</h2>
-<p><strong>The third witness, read off the list rather than guessed.</strong> <code>afff724830</code> no
+<p><strong>The third witness, read off the list rather than guessed.</strong> <a href="https://github.com/litlfred/qou/commit/afff724830"><code>afff724830</code></a> no
 longer exists (rewritten by the "second rebase"); the same regeneration is
-<code>965a7ceec5</code> on <code>claude/agent-discussions-queue-gibk4e</code>. Diffing its
+<a href="https://github.com/litlfred/qou/commit/965a7ceec5"><code>965a7ceec5</code></a> on <code>claude/agent-discussions-queue-gibk4e</code>. Diffing its
 <code>Q0_ANCHOR_MISSING</code> name list against its predecessor gives exactly three
 additions:</p>
 <ul>
@@ -1261,7 +1261,7 @@ The two <code>qns_phase_*</code> probes' <code>q = 1.0 + eps</code> is the Sabra
 ratio, not the substrate modulus — <code>eps = 1e-1</code> lands on 1.1, next to
 q₀ ≈ 1.10998, which is coincidence and the reason to say so explicitly. The
 qbeta b4 probe is π, √3, the exact Ohtsuki rungs and the 4₁ geometry; its one
-non-trivial import (<code>probes/sdeformed_channel_signflip_probe.py</code>) imports only
+non-trivial import (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/sdeformed_channel_signflip_probe.py"><code>probes/sdeformed_channel_signflip_probe.py</code></a>) imports only
 json/subprocess/datetime/pathlib/mpmath, so <code>y_lambda_at</code>'s muon-cache straddle
 is unreachable.</p>
 <p><strong>The bean's instruction could not be followed as written, because the
@@ -1280,14 +1280,14 @@ Q0_INDEPENDENT        0 -> 3          7377d6624 added four more after filing)
 Q0_FLIP               0    unchanged</p>
 <p>Each producer re-run, not hand-edited; all three exit 0 with byte-identical
 numeric payloads.</p>
-<p>Commits: <code>b4b293fc</code> (audit vocabulary) · <code>e6cc6ac5</code> (witness.py + 3 tests) ·
-<code>aec323d3</code> (producers + witnesses) · <code>eb384e92</code> (audit witnesses).</p>
-<p><strong>Carried forward.</strong> <code>qou-pin1</code> hit this same wall on <code>chi-deuteron-h6</code>
+<p>Commits: <a href="https://github.com/litlfred/qou/commit/b4b293fc"><code>b4b293fc</code></a> (audit vocabulary) · <a href="https://github.com/litlfred/qou/commit/e6cc6ac5"><code>e6cc6ac5</code></a> (witness.py + 3 tests) ·
+<a href="https://github.com/litlfred/qou/commit/aec323d3"><code>aec323d3</code></a> (producers + witnesses) · <a href="https://github.com/litlfred/qou/commit/eb384e92"><code>eb384e92</code></a> (audit witnesses).</p>
+<p><strong>Carried forward.</strong> <a href="../qou-pin1/"><code>qou-pin1</code></a> hit this same wall on <code>chi-deuteron-h6</code>
 (purely symbolic), settled for "manifest <code>ambiguous</code>, drop the stamp", and that
 witness is still unstamped — it is now expressible as <code>independent</code>. The four
-witnesses <code>7377d6624</code> added remain missing; <code>qbeta-ohtsuki-nz-bridge-b6</code> is the
+witnesses <a href="https://github.com/litlfred/qou/commit/7377d6624"><code>7377d6624</code></a> added remain missing; <code>qbeta-ohtsuki-nz-bridge-b6</code> is the
 b4 sibling and the obvious next one.</p>
-<h2>Closed 2026-08-19 — resolved, partly by others (PR #5312)</h2>
+<h2>Closed 2026-08-19 — resolved, partly by others (<a href="https://github.com/litlfred/qou/pull/5312">PR #5312</a>)</h2>
 <p>All three named witnesses now read <code>q0Anchor: "independent"</code> on main.</p>
 <p><strong>The bean's premise did not hold for these three.</strong> It said "Fix at each
 producer by recording the anchor" — but tracing all three producers shows
@@ -1308,10 +1308,10 @@ protects. The right answer was a third token, and the audit has since
 grown exactly that (<code>Q0_INDEPENDENT</code>, requiring a <code>q0AnchorReason</code>).
 I reached this independently before finding it already built; recording
 the reasoning because the bean text still points the wrong way.</p>
-<p><strong>Residue I did fix</strong> (PR #5312): two witnesses claimed <code>independent</code>
+<p><strong>Residue I did fix</strong> (<a href="https://github.com/litlfred/qou/pull/5312">PR #5312</a>): two witnesses claimed <code>independent</code>
 with no reason — <code>markov-identity-symbolic</code> (reason in the producer, but
 the committed witness predated it) and <code>qbeta-d-frame-markov-weights</code>
-(reason present only as a source comment — the <code>qou-mw1p</code> shape, missed
+(reason present only as a source comment — the <a href="../qou-mw1p/"><code>qou-mw1p</code></a> shape, missed
 by its drain). <code>Q0_INDEPENDENT_NO_REASON</code> 2 → 0.</p>
 <p>Also corrected <code>markov-identity-symbolic</code>'s reason, which opened "No q0
 is read" while its own producer hardcodes both pins as sample points.

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:30:55Z">2026-08-21 15:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:22Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1225,16 +1225,16 @@ details.bb-more > .bb-log-list {
 <p>Scope-(b) structural exclusion on a proved invariant: the number of components of a braid closure is a permutation invariant, hence independent of every crossing sign and every convention. A 2-component closure cannot be a knot. Needs no determinant table.</p>
 <p>BLAST RADIUS (c), small. max_grade and filtered_basis_size are computed FROM the word, so they are correct facts about the word; the NAME is what is wrong. Risk is a reader taking 'max_grade = 3' as a jet-order fact about 6_2.</p>
 <p>Measured with computations/probes/deuteron_braid_closure_identification.py (exact: permutation cycle count + reduced Burau over Z[t,t^-1]; no floats). SnapPy is not installed in this container, so nothing was checked against the census programmatically.</p>
-<p>Found while amending docs/audits/2026-08-21-deuteron-knot-assignment-adjudication.md §8.2 (bean qou-e5jf, PRs #5350 / #5363). Distinct from qou-r0dn, which is wrong NUMBERS under right names; this is a wrong WORD under a right name.</p>
-<h2>Progress Update (Round 50 — PR #8178)</h2>
+<p>Found while amending docs/audits/2026-08-21-deuteron-knot-assignment-adjudication.md §8.2 (bean <a href="../qou-e5jf/">qou-e5jf</a>, <a href="https://github.com/litlfred/qou/pull/5350">PRs #5350</a> / <a href="https://github.com/litlfred/qou/issues/5363">#5363</a>). Distinct from <a href="../qou-r0dn/">qou-r0dn</a>, which is wrong NUMBERS under right names; this is a wrong WORD under a right name.</p>
+<h2>Progress Update (Round 50 — <a href="https://github.com/litlfred/qou/pull/8178">PR #8178</a>)</h2>
 <ul>
-<li>Added exact $S_n$ permutation cycle counter <code>closure_component_count(n, word)</code> to <code>computations/gb_filtration_jet_tracker.py</code>.</li>
+<li>Added exact $S_n$ permutation cycle counter <code>closure_component_count(n, word)</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/gb_filtration_jet_tracker.py"><code>computations/gb_filtration_jet_tracker.py</code></a>.</li>
 <li>Fixed the <code>deuteron 6_2</code> 3-braid word from <code>[-1, 2, -1, 2, 2]</code> (2-component link, det 8) to <code>[-1, 2, -1, 2, 2, 2]</code> (<code>\sigma_1^{-1} \sigma_2 \sigma_1^{-1} \sigma_2^3</code>, 1-component knot $6_2$, det 11) and relabelled the 2-component <code>\sigma_1^{-1} \sigma_2 \sigma_1^{-2} \sigma_2^3</code> row honestly so it no longer claims to be the 1-component knot $8_{11}$.</li>
 <li>Added <code>gb_filtration_knot_named_rows_have_single_component</code> / <code>gb_reader_knot_named_rows_have_single_component</code> assertions and <code>--self-test</code> to both <code>gb_filtration_jet_tracker.py</code> and <code>gb_filtration_jet_order_reader.py</code>, lifted <code>speedup_estimate</code> to <code>mpmath.mpf</code> serialized via <code>_precision.fmt</code>, and regenerated <code>gb-filtration-jet-order.witness.json</code> and <code>gb-filtration-jet-order-reader.witness.json</code> (<code>0</code> raw float64 fields).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<a href="https://github.com/litlfred/qou/commit/6465362ef2e7902778c4f8796f81286e3aeb81bc"><code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code></a>)</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>2eb92b6a369</code> (port #8178): Exact <code>closure_component_count</code> check added, <code>deuteron 6_2</code> and 2-component rows fixed in <code>gb_filtration_jet_tracker.py</code> &#x26; reader, and witnesses regenerated (<code>0</code> raw float64).</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/2eb92b6a369"><code>2eb92b6a369</code></a> (port <a href="https://github.com/litlfred/qou/issues/8178">#8178</a>): Exact <code>closure_component_count</code> check added, <code>deuteron 6_2</code> and 2-component rows fixed in <code>gb_filtration_jet_tracker.py</code> &#x26; reader, and witnesses regenerated (<code>0</code> raw float64).</p>
 
 
 </section>

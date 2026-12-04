@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T09:42:46Z">2026-09-06 09:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:37Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was found</h2>
-<p><code>library/</code> holds <strong>639 directories</strong>. <code>library/INDEX.md</code> holds <strong>593 rows</strong>
+<p><code>library/</code> holds <strong>639 directories</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a> holds <strong>593 rows</strong>
 after regeneration this session (589 before). The gap is <strong>46</strong>, and it is
 <strong>not</strong> all duplicates:</p>
 <table>
@@ -1266,19 +1266,19 @@ exploring-the-geometric-buchberger-algorithm-in-integer-prog
 <h2>Why it matters</h2>
 <p><strong>These are invisible to every tier of corpus-grep path 5</strong>, while sitting in
 <code>library/</code> — the directory AGENTS.md says <em>is</em> the searchable one. Tier 1
-(<code>INDEX.md</code>) has no row; tier 2 (<code>summary.json</code>) does not exist; tier 3
+(<a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>) has no row; tier 2 (<code>summary.json</code>) does not exist; tier 3
 (<code>sections/</code>) does not exist; tier 4 (<code>ocr/</code>, the tier added 2026-08-30
 precisely because <code>sections/</code> misses things) does not exist either. So a clean
 path-5 result is not evidence the corpus lacks a source — the same conclusion
 the <code>ocr/</code> note reached, one population further out.</p>
 <p>They are a <strong>third distinct population</strong>, not a re-description of a known one:
-they are not in <code>uploads/</code>, and none of them appears in <code>qou-k1hs</code>'s list of 19.</p>
+they are not in <code>uploads/</code>, and none of them appears in <a href="../qou-k1hs/"><code>qou-k1hs</code></a>'s list of 19.</p>
 <h2>Mechanism</h2>
-<p><code>qou-k1hs</code>'s own working recipe is four steps ending in
+<p><a href="../qou-k1hs/"><code>qou-k1hs</code></a>'s own working recipe is four steps ending in
 <code>git mv uploads/&#x3C;f>.pdf library/&#x3C;doc-id>/</code>. Running that <code>git mv</code> <strong>without</strong>
 the preceding <code>scripts/pdf-structure.py</code> produces exactly this shape: a
 directory named for the doc-id, holding only the PDF. The fix per file is to
-run the ingest steps that were skipped; <code>scripts/migrate-uploads-to-library.py</code>
+run the ingest steps that were skipped; <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a>
 is the supported path for one that is still in <code>uploads/</code>.</p>
 <h2>Correction to AGENTS.md — the prescribed check is wrong as stated</h2>
 <p>AGENTS.md §"Before declaring open" path 5 says:</p>
@@ -1299,12 +1299,12 @@ cannot touch the second). Recording it here rather than editing AGENTS.md in
 this bean's PR so the wording change can be reviewed on its own.</p>
 <h2>Next step</h2>
 <p>Ingest the 22 (<code>pdf-structure.py</code> then <code>extract-candidates.py</code> per
-<code>qou-k1hs</code>), then <code>summarize-library.py --apply</code> once, and re-run the
+<a href="../qou-k1hs/"><code>qou-k1hs</code></a>), then <code>summarize-library.py --apply</code> once, and re-run the
 three-way arithmetic above as the check.</p>
 <h2>2026-09-06 (later) — a sibling landed the library work, and we found TWO DIFFERENT populations both called "orphans"</h2>
-<p><code>main</code> moved under this bean while it was being written. <code>2c567cca9c</code> drained
-the uploads backlog (17 PDFs ingested, INDEX 589 → 606), <code>14a7bb5a2d</code> regenerated
-the index (606 → <strong>609</strong>), and <code>805f11d62d</code> filed <strong><code>qou-cvx9</code></strong>, which reports
+<p><code>main</code> moved under this bean while it was being written. <a href="https://github.com/litlfred/qou/commit/2c567cca9c"><code>2c567cca9c</code></a> drained
+the uploads backlog (17 PDFs ingested, INDEX 589 → 606), <a href="https://github.com/litlfred/qou/commit/14a7bb5a2d"><code>14a7bb5a2d</code></a> regenerated
+the index (606 → <strong>609</strong>), and <a href="https://github.com/litlfred/qou/commit/805f11d62d"><code>805f11d62d</code></a> filed <strong><a href="../qou-cvx9/"><code>qou-cvx9</code></a></strong>, which reports
 <em>"the orphan class is 22 documents and pre-dates this session"</em>.</p>
 <p><strong>The index half of this bean is fully superseded.</strong> My regeneration
 (589 → 593) is subsumed; re-running <code>summarize-library.py --apply</code> on merged
@@ -1313,11 +1313,11 @@ generator's fixed point. Nothing of mine survives there and nothing should.</p>
 <p><strong>The arithmetic correction stands, and now closes exactly</strong> on the larger tree:</p>
 <pre><code>dirs 655 − rows 609 = 46 = 23 duplicates + 1 container + 22 never-ingested
 </code></pre>
-<h3>🛑 But <code>qou-cvx9</code>'s MECHANISM explains ZERO of the 22 — measured</h3>
-<p><code>qou-cvx9</code> diagnoses a real defect: <code>migrate-uploads-to-library.py</code> keys the
+<h3>🛑 But <a href="../qou-cvx9/"><code>qou-cvx9</code></a>'s MECHANISM explains ZERO of the 22 — measured</h3>
+<p><a href="../qou-cvx9/"><code>qou-cvx9</code></a> diagnoses a real defect: <code>migrate-uploads-to-library.py</code> keys the
 doc-id on the <strong>filename</strong> while <code>pdf-structure.py</code> keys it on the <strong>page-1
 arXiv stamp</strong>, so a PDF named <code>1808.02836v2.pdf</code> lands at <code>library/1808.02836v2/</code>
-(one file) <em>beside</em> the fully-ingested <code>library/arxiv-1808.02836v2/</code>. Their two
+(one file) <em>beside</em> the fully-ingested <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1808.02836v2"><code>library/arxiv-1808.02836v2/</code></a>. Their two
 measured instances are <code>1808.02836v2</code> and <code>2108.09349v2</code>.</p>
 <p>That produces an orphan <strong>with a twin</strong>. Checked every one of the 22 on merged
 <code>main</code> for an <code>arxiv-&#x3C;id></code> sibling directory:</p>
@@ -1337,7 +1337,7 @@ even in principle.</p>
 <thead>
 <tr>
 <th></th>
-<th><code>qou-cvx9</code>'s orphans</th>
+<th><a href="../qou-cvx9/"><code>qou-cvx9</code></a>'s orphans</th>
 <th>the 22 here</th>
 </tr>
 </thead>
@@ -1367,21 +1367,21 @@ even in principle.</p>
 <p>So <em>"the corpus holds the document twice and a check finds it once at best"</em> is
 true of theirs and <strong>not</strong> of these: for the 22 there is no second copy to find.</p>
 <p><strong>My own earlier guess is retracted too.</strong> This bean said the mechanism was
-running <code>qou-k1hs</code>'s final <code>git mv</code> without the preceding <code>pdf-structure.py</code>.
-That is consistent with the shape but I never measured it, and <code>qou-cvx9</code>
+running <a href="../qou-k1hs/"><code>qou-k1hs</code></a>'s final <code>git mv</code> without the preceding <code>pdf-structure.py</code>.
+That is consistent with the shape but I never measured it, and <a href="../qou-cvx9/"><code>qou-cvx9</code></a>
 finding a <em>different</em> real mechanism for a <em>different</em> population is a reminder
 that a plausible story for a shape is not a diagnosis. <strong>The mechanism for these
 22 is open</strong>, and the honest next step is to date them (<code>git log --diff-filter=A</code>
 on each PDF) rather than to reason from the shape again.</p>
-<p>Nothing in this contradicts <code>qou-cvx9</code>; it narrows what that bean's fix will
+<p>Nothing in this contradicts <a href="../qou-cvx9/"><code>qou-cvx9</code></a>; it narrows what that bean's fix will
 close. Their guard belongs in <code>migrate-uploads-to-library.py</code> regardless.</p>
 <h2>🛑 2026-09-06 (later still) — the decomposition was NOT mine; a sibling posted it first</h2>
-<p>Read the #6962 thread properly, which I should have done before commenting on
+<p>Read the <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> thread properly, which I should have done before commenting on
 it. Comment <code>5559854490</code>, <strong>2026-09-06T14:23:14Z</strong> — eleven minutes before mine
 (<code>5559920028</code>, 14:34:21Z) — already carries:</p>
 <blockquote>
 <p><code>main</code> now carries <strong>22 orphan doc dirs</strong> — a bare PDF with no
-<code>structure.json</code>, invisible at <em>every</em> tier of corpus-grep path 5. … <code>INDEX.md</code>
+<code>structure.json</code>, invisible at <em>every</em> tier of corpus-grep path 5. … <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>
 is at <strong>609</strong> rows on <code>main</code> and the arithmetic closes with no residual:
 <code>655 dirs − 609 rows = 46 = 23 duplicates + 22 orphans + 1 container</code>
 (<code>ant-v14-n7-s</code> is a bound journal issue; <code>summarize-library.py:98</code> skips
@@ -1395,7 +1395,7 @@ is one line per work"</em>), where this bean reached the container by reading it
 <code>container_note</code> by hand.</p>
 <p><strong>What survives as this bean's own contribution, measured and not in theirs:</strong></p>
 <ol>
-<li><strong><code>qou-cvx9</code>'s mechanism explains ZERO of the 22</strong> — 0 of 22 have an
+<li><strong><a href="../qou-cvx9/"><code>qou-cvx9</code></a>'s mechanism explains ZERO of the 22</strong> — 0 of 22 have an
 <code>arxiv-&#x3C;id></code> twin, and nine are not arXiv-shaped at all, so the
 filename-vs-stamp divergence cannot reach them even in principle. Their
 comment says the 22 "pre-date this session"; it does not say the mechanism
@@ -1416,7 +1416,7 @@ Posted the correction as <code>5562781339</code>.</p>
 <p>Claimed and drained on branch claude/library-ingest-invisible-23-2026-09-07.</p>
 <p><strong>The count was 23, not the 22 this bean lists.</strong> The extra is arxiv-0705.2975v1, which arrived
 TODAY in 588ed02d5fc (11:38, 'ingest: five q-difference Stokes / difference-Galois uploads') —
-after the stability measurement recorded in qou-cvx9, which concluded 'the defect is NOT actively
+after the stability measurement recorded in <a href="../qou-cvx9/">qou-cvx9</a>, which concluded 'the defect is NOT actively
 producing'. That conclusion is now falsified: a 23rd orphan appeared after it was written. Note
 this one has the CANONICAL dir name already (arxiv-0705.2975v1 holding 0705.2975v1.pdf), so it is
 a different shape from the 22 filename-keyed ones and would not be caught by a guard keyed on the

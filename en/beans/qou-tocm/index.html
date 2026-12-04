@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ufju/">UI and site presentation</a> <code>qou-ufju</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <code>qou-ufju</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-30T23:55:00Z">2026-11-30 23:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T15:30:00Z">2026-12-03 15:30 UTC</time></td></tr>
     </tbody></table>
@@ -1238,14 +1238,14 @@ and leaf entries keep their a/b/c counters. Not pushed, because
 folio-assistant-core is outside the qou session's GitHub scope. Platform PR
 needed, then a re-pin of core in qou.</p>
 <p>Reported by the front-matter sibling of the M_tower lead
-(session_01EucfRosd83tRSqn9uD9X2X); related qou PRs #10549 (introduction) and
-#10544 (abstract).</p>
+(session_01EucfRosd83tRSqn9uD9X2X); related qou <a href="https://github.com/litlfred/qou/pull/10549">PRs #10549</a> (introduction) and
+<a href="https://github.com/litlfred/qou/issues/10544">#10544</a> (abstract).</p>
 <h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>(none)</code> -> <code>qou-5vkl</code>. It was an orphan; it is a platform CSS bug, under the platform tooling milestone <code>qou-5vkl</code>. Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
+<p>Parent <code>(none)</code> -> <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. It was an orphan; it is a platform CSS bug, under the platform tooling milestone <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. Same rule as the owner-approved 2026-11-22 cleanup in <a href="../qou-w3yy/"><code>qou-w3yy</code></a> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
 <h2>2026-12-03 — moved to the UI milestone; platform PR open (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>qou-5vkl</code> -> <code>qou-ufju</code> ("UI and site presentation"), the milestone the
+<p>Parent <a href="../qou-5vkl/"><code>qou-5vkl</code></a> -> <a href="../qou-ufju/"><code>qou-ufju</code></a> ("UI and site presentation"), the milestone the
 owner asked for to collect UI items. Fix opened as
-litlfred/folio-assistant-core#929 (issue #923): in <code>CONTENTS_CARD_STYLE</code>,
+<a href="https://github.com/litlfred/folio-assistant-core/issues/929">litlfred/folio-assistant-core#929</a> (<a href="https://github.com/litlfred/qou/issues/923">issue #923</a>): in <code>CONTENTS_CARD_STYLE</code>,
 <code>.fa-contents ol > li::before { content: none; display: none; }</code> plus
 <code>counter-increment: none</code>, scoped under <code>.fa-doc</code> so it outranks the
 just-the-docs <code>step-counter</code> rule. Before/after screenshots in

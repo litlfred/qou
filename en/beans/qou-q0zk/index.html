@@ -1215,16 +1215,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>PR #4899 excised convention C from the producer layer ("178 sites -> 0") and
+<p><a href="https://github.com/litlfred/qou/pull/4899">PR #4899</a> excised convention C from the producer layer ("178 sites -> 0") and
 reported "witnesses regenerated across 68 producers". <strong>Two witnesses it missed
 were found independently, by two sessions, from different directions:</strong></p>
 <ul>
-<li><code>qou-580o</code> — a <code>qbeta</code> witness, found auditing the c_3 ladder (PR #5265).</li>
-<li><code>qou-h4ab</code> — <code>wedderburn-lp-ew-wiring</code>, found porting that producer off
+<li><a href="../qou-580o/"><code>qou-580o</code></a> — a <code>qbeta</code> witness, found auditing the c_3 ladder (<a href="https://github.com/litlfred/qou/pull/5265">PR #5265</a>).</li>
+<li><a href="../qou-h4ab/"><code>qou-h4ab</code></a> — <code>wedderburn-lp-ew-wiring</code>, found porting that producer off
 float64; <code>t_legacy_matrix_entries</code> moved 13-21%.</li>
 </ul>
 <p>Two independent hand-finds of one class is the signal the class is not two
-items long. New scanner: [<code>computations/convention_frame_staleness_audit.py</code>].</p>
+items long. New scanner: [<a href="https://github.com/litlfred/qou/blob/HEAD/computations/convention_frame_staleness_audit.py"><code>computations/convention_frame_staleness_audit.py</code></a>].</p>
 <h2>Measured</h2>
 <pre><code>producers with a D-form bound to a Markov-named variable : 137
 their witnesses                                          : 138
@@ -1289,7 +1289,7 @@ new <code>_check_environment_regression</code> caught it). A 99-file sweep in th
 container would import that damage wholesale. Each item needs: decisive test
 -> confirm -> regenerate in an environment that matches the recorded one ->
 check the raw-float64 ratchet did not grow.</p>
-<p>Related: <code>qou-1c4y</code> (the muon->proton witness migration) has the same
+<p>Related: <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (the muon->proton witness migration) has the same
 "large tracked sweep, needs scoped sign-off" shape.</p>
 <h2>2026-08-23 — re-measured after merging main, and RANKED</h2>
 <p><strong>73, down from 99.</strong> Main drained 26 of the candidates during the four days
@@ -1380,7 +1380,7 @@ D's 0.68 is a 13% gap. The run only settled the pin question.</li>
 <p>Regenerating this one moves a <strong>content-cited</strong> number by 13%, which stales
 the block's <code>.qa.json</code> sidecar and may contradict figures quoted in the <code>.md</code>.
 That is the drain itself, not a ride-along fix, and it needs a scope decision
-before it runs — same standing as <code>qou-1c4y</code>.</p>
+before it runs — same standing as <a href="../qou-1c4y/"><code>qou-1c4y</code></a>.</p>
 <h2>2026-08-24 — 63 now; CONFIRMED #4, and its mechanism is NOT the producer</h2>
 <p>Re-ran the detector on current <code>main</code>: <strong>63</strong>, down from 73 (2026-08-23) and 99
 (2026-08-19). Main keeps draining; the trend is the third independent sign the
@@ -1396,7 +1396,7 @@ computations/alpha/alpha-k-jones-markov-h3.witness.json  z = 0.6126880371464652 
 structure. <strong>Confirmed count 4 of 4 attempted.</strong></p>
 <h3>The mechanism is different from #1-#3, and that matters</h3>
 <p>For the first three the producer emitted C. Here the producer emits <strong>D</strong> —
-<code>computations/alpha/alpha_k_jones_markov_h3.py</code> is proton-pinned, current
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_k_jones_markov_h3.py"><code>computations/alpha/alpha_k_jones_markov_h3.py</code></a> is proton-pinned, current
 <code>scriptHash</code>, and writes <em>next to itself</em> under <code>alpha/</code>. The C values live in
 a 2026-05-30 orphan at the top level that <strong>no producer writes any more</strong>, and
 that orphan is the copy consumers read.</p>
@@ -1407,24 +1407,24 @@ re-run.</p>
 <p><strong>But it explains 1 of 63, not the class.</strong> Tested corpus-wide: exactly one
 candidate has a live (non-<code>_deprecated</code>) same-basename twin. That makes this
 the fourth consecutive time in this arc that a plausible shared mechanism
-turned out to have single-file scope — the same pattern <code>qou-pvem</code> records for
+turned out to have single-file scope — the same pattern <a href="../qou-pvem/"><code>qou-pvem</code></a> records for
 the DEAD_TOL sub-class.</p>
-<h3>REDISCOVERY, not a find — <code>qou-kcii</code> already owns this</h3>
-<p><code>qou-kcii</code> measured <strong>25 duplicated witness stems</strong> in <code>computations/</code>, all 25
+<h3>REDISCOVERY, not a find — <a href="../qou-kcii/"><code>qou-kcii</code></a> already owns this</h3>
+<p><a href="../qou-kcii/"><code>qou-kcii</code></a> measured <strong>25 duplicated witness stems</strong> in <code>computations/</code>, all 25
 with differing payloads, and lists <code>alpha-k-jones-markov-h3  None vs proton</code>
 explicitly. I ran the corpus-grep after finding this rather than before, which
-is the wrong order and exactly the mistake <code>qou-nr8y</code> records one bean over.</p>
-<p>What is <strong>new</strong> on top of <code>qou-kcii</code>, and worth carrying back to it:</p>
+is the wrong order and exactly the mistake <a href="../qou-nr8y/"><code>qou-nr8y</code></a> records one bean over.</p>
+<p>What is <strong>new</strong> on top of <a href="../qou-kcii/"><code>qou-kcii</code></a>, and worth carrying back to it:</p>
 <ol>
 <li>For this stem the payload difference <strong>is a convention frame</strong> (C vs D), not
-just the anchor label <code>qou-kcii</code> records. For the h4 twin it is <em>both</em>: C
+just the anchor label <a href="../qou-kcii/"><code>qou-kcii</code></a> records. For the h4 twin it is <em>both</em>: C
 <strong>and</strong> the muon pin (<code>q_0 = 1.10997859555418</code> vs proton
 <code>1.10997858275138</code>), with nonzero 3+-row weights <code>(1,1,1,1) = -8.4e-4</code>,
 <code>(2,1,1) = 2.4e-2</code> against D's ~1e-17.</li>
-<li><strong>A confirmed live instance.</strong> <code>qou-kcii</code> scopes its consumer finding
+<li><strong>A confirmed live instance.</strong> <a href="../qou-kcii/"><code>qou-kcii</code></a> scopes its consumer finding
 carefully — <em>"this is the capability to pick wrong; I have NOT established
 that any of the six currently resolves one of the 25 ambiguous stems"</em>.
-<code>computations/codata_reconciliation.py</code> did, and it is a <strong>seventh</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_reconciliation.py"><code>computations/codata_reconciliation.py</code></a> did, and it is a <strong>seventh</strong>
 mechanism its list does not cover: not <code>rglob</code>, a <strong>hardcoded path</strong>.</li>
 </ol>
 <h3>What was actually fixed here, stated precisely</h3>
@@ -1439,14 +1439,14 @@ fixes, and it should not be described as a numerical correction.</p>
 claims are the symbolic <code>alpha_2 = z^2</code>, <code>alpha_3 = h z^2 + z</code>, which hold for
 any <code>z</code> by the Markov axioms. Repointing its link costs nothing downstream.</p>
 <h3>NOT changed, and this is the important half</h3>
-<p><code>computations/h4_markov_weights_closed_form.py</code> reads the <strong>top-level (C-frame,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4_markov_weights_closed_form.py"><code>computations/h4_markov_weights_closed_form.py</code></a> reads the <strong>top-level (C-frame,
 muon)</strong> h4 witness and looks like the identical defect. It is not. It hardcodes
 <code>XCHECK_Z = "0.49932033403359827"</code> and <code>XCHECK_WEIGHTS</code> transcribed from that
 witness, and evaluates its symbolic closed forms at <em>that</em> <code>(q_0, z)</code> to show
 they reproduce the published record — then evaluates at the proton anchor
 separately. It is a <strong>reproduction cross-check</strong>: it uses C deliberately.
 Repointing it would have broken a working control.</p>
-<p>That is precisely the hazard <code>qou-a6yh</code> names, and I walked up to it one file
+<p>That is precisely the hazard <a href="../qou-a6yh/"><code>qou-a6yh</code></a> names, and I walked up to it one file
 after concluding the control-arm caution did not apply here. <strong>My intersection
 test was at the wrong layer</strong>: I compared the 63 candidate <em>witnesses</em> against
 the fingerprint detector's control arms (intersection empty, correctly) and
@@ -1457,7 +1457,7 @@ will break controls that no witness-level test can see.</p>
 <p><code>wedderburn-pair-volumes</code> (confirmed #3) still moves a content-cited number by
 13% and still needs the scope decision. Unchanged from 2026-08-23.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-eea0</code> (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 6 main commits
+<p>Duplicate of <a href="../qou-eea0/"><code>qou-eea0</code></a> (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 6 main commits
 Content is untouched; only this work item is closed.</p>
 
 

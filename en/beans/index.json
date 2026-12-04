@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1816,
+      "count": 1822,
       "unit": "open beans"
     }
   },
@@ -10733,7 +10733,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-02T06:10:54Z",
+      "updatedAt": "2026-12-04T09:41:05Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -14276,6 +14276,21 @@
       "preview": "## What the audit recommends, and why its Path A is not available\n\n`docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md` recommends **Path A**:\n\"Fix `pyhecke/atom.py` to compute Wedderburn weights dynamically from\n`partitions_of(3A)` → 15+ callers fixed automatically. Path A is much cleaner.\"\n\nPath A is not reachable. The H_{3A} Wedderburn sum runs over p(3A):\n\n     A     3A          p(3A)\n     1",
       "file": "beans/defs/qou-2tuv--h-3-vs-h-3a-the-proper-sum-is-infeasible-past-a12.md",
       "page": "qou-2tuv/"
+    },
+    {
+      "id": "qou-2tzh",
+      "title": "Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:40:22Z",
+      "updatedAt": "2026-12-04T09:40:22Z",
+      "preview": "Campaign lead thread 'Run research campaign on accuracy and beta decay gaps'. Ranked gap table: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/project-thread-0y7yza). Child threads: E0 scale, extensive many-body term, shell+Coulomb shape, n-p/Q_beta, asymmetry+pairing, composite beta, error attribution (issue #11256).",
+      "file": "beans/defs/qou-2tzh--campaign-2026-12-04-strangle-the-accuracy-and-beta.md",
+      "page": "qou-2tzh/"
     },
     {
       "id": "qou-2u26",
@@ -27403,7 +27418,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T08:55:31Z",
-      "updatedAt": "2026-12-04T09:19:03Z",
+      "updatedAt": "2026-12-04T09:45:06Z",
       "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R1. Gap qou-b7w0: E0 needs an electron weight vanishing to first order at q=1; static traces cannot. Dynamical observables (currents, drift) of the Hecke/ASEP chain vanish at q=1. Exact check (e0_current.out.txt): no natural current equals q(q-1). Next: exact stationary current of sigma0 sigma1 sigma0 on 3 sites under Bernoulli(rho_D),",
       "file": "beans/defs/qou-8pt8--probe-e0-from-the-stationary-current-of-the-electr.md",
       "page": "qou-8pt8/"
@@ -34133,14 +34148,14 @@
     {
       "id": "qou-b7w0",
       "title": "GAP: E0 energy scale underived, three sites call it derived",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-04T08:06:52Z",
+      "updatedAt": "2026-12-04T10:00:00Z",
       "preview": "E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (PR #11213, 37c64c239): Nega",
       "file": "beans/defs/qou-b7w0--gap-e0-energy-scale-underived-three-sites-call-it.md",
       "page": "qou-b7w0/"
@@ -42921,6 +42936,21 @@
       "page": "qou-ewc4/"
     },
     {
+      "id": "qou-ewhv",
+      "title": "ACCURACY.md section 5.1 frontier table is stale (binding 4.48 % mean predates the corpus Coulomb)",
+      "status": "todo",
+      "type": "bug",
+      "priority": "",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:40:22Z",
+      "updatedAt": "2026-12-04T09:40:22Z",
+      "preview": "Row 4 quotes 4.48 % / 3.61 % binding and 59.9 % composite beta from the lattice-Coulomb model; production is 29.7 % mean since PR 11205. Replace with the ranked gap table from docs/audits/2026-12-04-accuracy-gap-campaign.md. Template scripts/templates/accuracy-scorecard.md.tmpl; owner approval needed (reader-facing).",
+      "file": "beans/defs/qou-ewhv--accuracymd-section-51-frontier-table-is-stale-bind.md",
+      "page": "qou-ewhv/"
+    },
+    {
       "id": "qou-ewsb",
       "title": "SM/Eightfold Worker Pkg 3 (Q-Gap-9): Categorical Higgs Mechanism, EWSB Scale v_EW & m_H, and UV-to-M_Z RG Thresholds (sin^2 theta_W, alpha_s)",
       "status": "completed",
@@ -47723,7 +47753,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-04T09:50:00Z",
+      "updatedAt": "2026-12-04T09:53:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-h1e0--gap-production-strong-part-is-short-once-the-coulo.md",
       "page": "qou-h1e0/"
@@ -51925,6 +51955,21 @@
       "page": "qou-ishr/"
     },
     {
+      "id": "qou-isow",
+      "title": "Scorecard: composite beta row uses lattice-Coulomb binding (B_3d_beta), production uses corpus Coulomb",
+      "status": "todo",
+      "type": "bug",
+      "priority": "high",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:40:22Z",
+      "updatedAt": "2026-12-04T09:40:22Z",
+      "preview": "Probe computations/probes/composite_beta_error_split (commit 037d5d833): on the 1009 measured beta- transitions the row's 59.9 % median is computed on B_3d_beta; on production B_pred (PR 11205 corpus Coulomb) the median is 176 %. The page shows a binding row and a beta row from two different binding models. Fix = rescore the row on B_pred (number gets worse) or label the row as the lattice-Coulomb",
+      "file": "beans/defs/qou-isow--scorecard-composite-beta-row-uses-lattice-coulomb.md",
+      "page": "qou-isow/"
+    },
+    {
       "id": "qou-isps",
       "title": "5 content-block .lean siblings still RED on current main (re-verified 2026-09-04 14:5xZ) — 4 outside qou-e7xv's sweep list + its survivor qou-0xrn",
       "status": "completed",
@@ -52268,6 +52313,21 @@
       "preview": "## Round 73 Progress (PR #8503)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8503` (C1 `7012166c0cf66b2883aa7183a77bd000b539ef13`, C2 `d9fae15d67f0d833c14c2b32b05fb5476e3d714f`, 80-dps mpmath witness verified, 0 static audit findings).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z",
       "file": "beans/defs/qou-j0kz--open-path-p-vs-np-faithfulness-leg-the-chia-residu.md",
       "page": "qou-j0kz/"
+    },
+    {
+      "id": "qou-j0m5",
+      "title": "g_A / V_ud / mu_p/mu_n comparison scheme: literature verdict",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:49:27Z",
+      "updatedAt": "2026-12-04T09:49:27Z",
+      "preview": "Thread: Settle g_A and V_ud comparison (project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg). Campaign epic qou-2tzh; related qou-jbnv (no imported Delta_R in the model).\n\n## Literature first (2026-12-04)\n- Cirigliano, de Vries, Hayen, Mereghetti, Walker-Loud, PRL 129 (2022) 121801, arXiv:2202.10439, eq. (12)-(15): the measured lambda = g_A^QCD (1 + delta_RC^(lambda)), delta_RC^(lam",
+      "file": "beans/defs/qou-j0m5--g-a-v-ud-mu-pmu-n-comparison-scheme-literature-ver.md",
+      "page": "qou-j0m5/"
     },
     {
       "id": "qou-j0tj",
@@ -53883,14 +53943,14 @@
     {
       "id": "qou-jn4w",
       "title": "GAP: no shell term in production binding (residual ~ -0.6 MeV per unit distance to magic)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:22Z",
-      "updatedAt": "2026-12-04T06:50:22Z",
+      "updatedAt": "2026-12-04T10:10:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-jn4w--gap-no-shell-term-in-production-binding-residual-0.md",
       "page": "qou-jn4w/"
@@ -64287,14 +64347,14 @@
     {
       "id": "qou-o16c",
       "title": "GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-04T06:50:21Z",
+      "updatedAt": "2026-12-04T09:53:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-o16c--gap-binding-asymmetry-term-is-about-half-the-textb.md",
       "page": "qou-o16c/"
@@ -72834,14 +72894,14 @@
     {
       "id": "qou-r6r0",
       "title": "GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:22Z",
-      "updatedAt": "2026-12-04T06:50:22Z",
+      "updatedAt": "2026-12-04T09:53:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md",
       "page": "qou-r6r0/"
@@ -91412,6 +91472,21 @@
       "page": "qou-ym48/"
     },
     {
+      "id": "qou-ymc9",
+      "title": "GAP: constant ~+3 MeV per beta- transition in the binding-difference residual",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:40:22Z",
+      "updatedAt": "2026-12-04T09:40:22Z",
+      "preview": "Diagnostic regression of the composite beta- dDB residual (1009 transitions, production B_pred) on asymmetry, pairing and Coulomb shape differences leaves a constant +3.0 MeV per transition (asym +14.0, pairing -9.2/sqrt(A), Coulomb ~0). A per-conversion constant is what a strong part that treats pn and like-nucleon edges differently (like edge = 0.788 x pn) would give. Preregister: compute the mo",
+      "file": "beans/defs/qou-ymc9--gap-constant-3-mev-per-beta-transition-in-the-bind.md",
+      "page": "qou-ymc9/"
+    },
+    {
       "id": "qou-yn6b",
       "title": "DP-6 Formal Borel transform as divided-power change of basis over R",
       "status": "completed",
@@ -93253,6 +93328,21 @@
       "preview": "AUDITED 2026-09-05 (corpus-grepper subagent, read-only, branch/gating resolved\nper call site rather than read off grep). Follows origin/main 30b3568404, which\nwarned that \"any probe reasoning from build_atom_nf_mp to a claim about the\nframework's binding is reasoning about the wrong object\". THE WARNING IS\nDIAGNOSTIC, NOT PROSPECTIVE: it has already happened, four times.\n\n## THE META-DEFECT FIRST ",
       "file": "beans/defs/qou-zgg2--build-atom-nf-misuse-four-genuine-plus-the-no-dura.md",
       "page": "qou-zgg2/"
+    },
+    {
+      "id": "qou-zghj",
+      "title": "Ingest the nuclear-structure literature the binding leads need (library has none)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T09:40:23Z",
+      "updatedAt": "2026-12-04T09:40:23Z",
+      "preview": "library/INDEX.md has 0 hits for Weizsacker, Bethe-Bacher, Wigner supermultiplet, Bohr-Mottelson-Pines pairing, Strutinsky, Mayer/Haxel-Jensen-Suess, FCC lattice models. Verified references: Wigner, Phys. Rev. 51 (1937) 106, doi:10.1103/PhysRev.51.106; Bohr, Mottelson, Pines, Phys. Rev. 110 (1958) 936, doi:10.1103/PhysRev.110.936; Strutinsky, Nucl. Phys. A95 (1967) 420; FCC lattice: arXiv:1101.4251",
+      "file": "beans/defs/qou-zghj--ingest-the-nuclear-structure-literature-the-bindin.md",
+      "page": "qou-zghj/"
     },
     {
       "id": "qou-zgod",
@@ -99924,15 +100014,15 @@
         "title": "Compute & accuracy",
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
-        "epics": 25,
-        "total": 896,
+        "epics": 26,
+        "total": 902,
         "closed": 319,
-        "open": 577,
-        "inProgress": 20,
-        "todo": 557,
+        "open": 583,
+        "inProgress": 22,
+        "todo": 561,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3560267857142857,
+        "share": 0.35365853658536583,
         "page": "qou-10v9/"
       },
       {
@@ -100065,8 +100155,8 @@
       }
     ],
     "orphanOpen": 46,
-    "openTotal": 1816,
-    "coveredOpen": 1762,
+    "openTotal": 1822,
+    "coveredOpen": 1768,
     "duplicateIds": 0
   }
 }

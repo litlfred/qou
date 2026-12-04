@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T19:33:08Z">2026-08-02 19:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:37Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <code>qou-0h5k</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <a href="../qou-0h5k/"><code>qou-0h5k</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1233,10 +1233,10 @@ details.bb-more > .bb-log-list {
 <p>Nothing in the tree touches U_q(gl_N) or a double centralizer. Recon finding
 still holds: no Jacobson density / bicommutant in Mathlib v4.24.0
 (<code>Subalgebra.centralizer</code> exists, <code>centralizer_centralizer</code> does not). Confirmed
-that SW-8/R2-inst was reachable without this (<code>qou-tpl5</code> closed at n=3), so this
+that SW-8/R2-inst was reachable without this (<a href="../qou-tpl5/"><code>qou-tpl5</code></a> closed at n=3), so this
 remains a separate Phase-3 goal rather than a blocker for the Wedderburn arc.</p>
 <h2>2026-09-05 — the centralizer half is now USED, and the gap is exactly where this bean says</h2>
-<p>Branch <code>claude/hecke-cyclicity-markov-2026-09-05</code> (PR #6845) is the first thing
+<p>Branch <code>claude/hecke-cyclicity-markov-2026-09-05</code> (<a href="https://github.com/litlfred/qou/pull/6845">PR #6845</a>) is the first thing
 in the corpus to actually use <code>Subalgebra.centralizer</code> on the Hecke action, so
 the recon finding in this bean can be sharpened from "Mathlib has the
 definition" to "the definition is enough for one direction and the missing
@@ -1264,12 +1264,12 @@ the kernel is <code>ker(H_n ↠ TL_n)</code>, dimension <code>n! − Catalan(n)<
 4611, 38890 at n = 3…8). So a <code>Fin 2</code> attempt proves the Temperley–Lieb
 statement, not the general one; the general one wants <code>N ≥ n</code>.</p>
 <h2>Re-scoped 2026-11-15 (owner tap, E1 bean triage)</h2>
-<p>Generic q over an ordered field is done: <code>range_jimbo_eq_commutant</code> / <code>_cartan</code> (#7864), plus the Jantzen coproduct identification (#7898). <strong>Still open:</strong> the any-field case, tracked as issue #7874 (O2–O6). This bean now tracks only that.</p>
-<h2>Round 90 Lean 4 + 80-dps Witness Formalization (PR #8481)</h2>
+<p>Generic q over an ordered field is done: <code>range_jimbo_eq_commutant</code> / <code>_cartan</code> (<a href="https://github.com/litlfred/qou/issues/7864">#7864</a>), plus the Jantzen coproduct identification (<a href="https://github.com/litlfred/qou/issues/7898">#7898</a>). <strong>Still open:</strong> the any-field case, tracked as <a href="https://github.com/litlfred/qou/issues/7874">issue #7874</a> (O2–O6). This bean now tracks only that.</p>
+<h2>Round 90 Lean 4 + 80-dps Witness Formalization (<a href="https://github.com/litlfred/qou/pull/8481">PR #8481</a>)</h2>
 <ul>
 <li>Module: <code>QOU.Foundations.MachineryConjectureCarrierRegistryThreeBatchDefectDrainDoubleCentralizerBalanceLongExactSequencePayoffParallelogramArgumentPrinciple</code></li>
-<li>Commit 1 (code + probe): <code>a9f0f1224d140032ab84905edb79a825b0ec07fe</code></li>
-<li>Commit 2 (<code>.witness.json</code>): <code>2e6c78442e063cad6ad9aa9c49b55c365f4be789</code></li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/a9f0f1224d140032ab84905edb79a825b0ec07fe"><code>a9f0f1224d140032ab84905edb79a825b0ec07fe</code></a></li>
+<li>Commit 2 (<code>.witness.json</code>): <a href="https://github.com/litlfred/qou/commit/2e6c78442e063cad6ad9aa9c49b55c365f4be789"><code>2e6c78442e063cad6ad9aa9c49b55c365f4be789</code></a></li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8481">https://github.com/litlfred/qou/pull/8481</a></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

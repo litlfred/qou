@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T15:15:21Z">2026-08-08 15:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:02Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1236,7 +1236,7 @@ satisfiable by a constant, so they carry no content.</p>
 (e.g. <code>VacuumEpsilon</code>: "Geom(unknot) = 0"), which the schema does not
 encode — the <code>proof-claims-unencoded</code> shape exactly.</p>
 <h2>Why this matters for the de-laundering work</h2>
-<p>The axiom-and-global-instance de-laundering (PRs #4743, #4750, and the
+<p>The axiom-and-global-instance de-laundering (<a href="https://github.com/litlfred/qou/pull/4743">PRs #4743</a>, <a href="https://github.com/litlfred/qou/issues/4750">#4750</a>, and the
 <code>TorusKnotMass</code> / <code>VacuumEpsilon</code> / <code>TwoFiltrationBridge</code> batch) is
 <strong>necessary but not sufficient</strong> for these ten. Removing
 <code>axiom c : C</code> + <code>instance : C := c</code> restores the <em>no-instance</em> open
@@ -1308,7 +1308,7 @@ with no axiom and no <code>sorry</code> to show up in <code>#print axioms</code>
 </tr>
 </tbody>
 </table>
-<p>The four with instances remaining are on bean <code>qou-up56</code> (consumers do
+<p>The four with instances remaining are on bean <a href="../qou-up56/"><code>qou-up56</code></a> (consumers do
 not declare <code>[C]</code>, so removing the instance breaks them).</p>
 <h2>The fix, per file</h2>
 <p>Refine the fields to the claim the docstring already states. Worked
@@ -1325,7 +1325,7 @@ further gaps rather than close cleanly. <strong>Do not batch-process.</strong></
 <p><code>grep -rl "residual_eq_zero" QOU --include=*.lean</code> catches this exact
 shape. A general detector for "class whose fields are jointly
 satisfiable by a constant" belongs in
-<code>scripts/lean-definition-collapsed-audit.py</code> alongside the existing
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-definition-collapsed-audit.py"><code>scripts/lean-definition-collapsed-audit.py</code></a> alongside the existing
 signal-A/signal-B logic — currently it only flags collapsed <em>proofs</em>,
 not collapsed <em>carriers</em>.</p>
 <h2>FINDING (2026-08-08) — field refinement is NOT sufficient; the blocker is one level down</h2>
@@ -1348,7 +1348,7 @@ conjecture. Read the <code>.md</code>, not the Lean docstring.</p>
 <p><code>QOU/AppendixSurreals/Conjectures.lean:394</code> declares <code>class VacuumEpsilon'</code>,
 "factored out of the original <code>VacuumEpsilon</code>", with a narrowing audit and an
 <code>st</code>-image theorem. So the conjecture has <strong>two</strong> carriers: the legacy
-placeholder (de-laundered in #4750) and this one. Consolidating them is its
+placeholder (de-laundered in <a href="https://github.com/litlfred/qou/issues/4750">#4750</a>) and this one. Consolidating them is its
 own task; refining the legacy one in isolation would deepen the split.</p>
 <h3>3. And <code>VacuumEpsilon'</code> is <em>also</em> trivially inhabited</h3>
 <pre><code class="language-lean">instance (K : Type) [SurrealField K] : VacuumEpsilon' K where
@@ -1419,7 +1419,7 @@ the coordination failure AGENTS.md warns about. Worth a note to whoever owns
 <p>Branch <code>claude/ffwk-archimedean-agreement-carriers-2026-08-16</code>. Two of the ten
 done, deliberately not batched, per this bean's own instruction.</p>
 <h3>The two <code>archimedean_agreement</code> carriers</h3>
-<p>PR <strong>#3793</strong> proposed exactly this fix in July and was <strong>closed unmerged</strong>
+<p>PR <strong><a href="https://github.com/litlfred/qou/issues/3793">#3793</a></strong> proposed exactly this fix in July and was <strong>closed unmerged</strong>
 (2026-08-03). Half of it had landed by another route — the fabricated
 <code>axiom</code> + global <code>instance</code> pair is gone — but the contentless class body
 survived, and the file's own comment recorded that it was inhabited by the
@@ -1538,7 +1538,7 @@ stated against, not part of what it asserts. Encoding it would over-claim.</p>
 <code>conj:gb-depth-period-correspondence</code>"</em>. That is exactly the §3b-cond instance-
 parameter shape — and it <strong>cannot be written</strong>, because the corresponding class
 <code>QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence</code> exists only as a
-<strong>co-located stub</strong> (<code>mass-theory/gb-depth-period-correspondence.lean</code>), which
+<strong>co-located stub</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-depth-period-correspondence.lean"><code>mass-theory/gb-depth-period-correspondence.lean</code></a>), which
 per <code>QOU.GroundRingAnnotations</code> is documentation that <code>lake</code> does not compile.
 A library module under <code>lean/QOU/</code> cannot import one.</p>
 <p>So an instance of <code>BringFigureEightDepth2Witness</code> does <strong>not</strong> discharge the
@@ -1689,7 +1689,7 @@ inventory omits.</p>
 each checked against this build, so the next attempt starts from a
 specification instead of from scratch. Docstring-only change to
 <code>Asymptotics.lean</code>.</p>
-<p>Context: <code>SpectralNormalForm</code> (merged, #5233) records that its satisfiability is
+<p>Context: <code>SpectralNormalForm</code> (merged, <a href="https://github.com/litlfred/qou/issues/5233">#5233</a>) records that its satisfiability is
 untested in either direction because <code>OmegaOrder</code> has no instance anywhere.
 Mathlib's Hahn-series valuation is the obvious source. It is not usable here.</p>
 <p><strong>1. No degenerate model is available — this is a hard obstruction.</strong>
@@ -1764,7 +1764,7 @@ index: <code>local_variation</code> cannot hold where there is nowhere to vary. 
 it is exactly the sense in which the conjecture says more than the existing
 global <code>ε</code> — under the old schema the trivial term closed the class even for a
 one-point scheme, so "the substrate fluctuates" had nothing to fail against.
-Non-emptiness is not shown, for the reason recorded in #5244: it needs a
+Non-emptiness is not shown, for the reason recorded in <a href="https://github.com/litlfred/qou/issues/5244">#5244</a>: it needs a
 <code>SurrealField</code> instance and only <code>surrealFieldHyperreal</code> (a <code>def</code>) exists.</p>
 <p>Verification: compiles (ok=1); <code>#print axioms</code> <code>[propext, Classical.choice, Quot.sound]</code> on all four, no <code>sorryAx</code>; base-ring PASS; wall-side PASS; both
 siblings gates exit 0; orphan gate exit 0; run-validate exit 0. No instance
@@ -1832,7 +1832,7 @@ the placeholder … fix that and the correct ring follows from it."</em> It did,
 the ring is <code>ℚ</code>, not the <code>ℝ</code> the placeholder used. The new note records that the
 prediction was right.</p>
 <p><strong>Also:</strong> the module was an <strong>orphan</strong> — imported by neither <code>QOU.lean</code> nor
-<code>QOU/AppendixSurreals.lean</code>. Pre-existing, so the diff-scoped orphan gate never
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/AppendixSurreals.lean"><code>QOU/AppendixSurreals.lean</code></a>. Pre-existing, so the diff-scoped orphan gate never
 saw it. Registered in the appendix umbrella.</p>
 <p>Detector count <strong>10 → 9</strong>.</p>
 <h3>Running total</h3>
@@ -1871,27 +1871,27 @@ correct pattern is <code>[A-Za-z_]*residual[A-Za-z_]*_eq_zero</code>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>mass-endomorphism/hecke-algebra-type-scaffold.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/hecke-algebra-type-scaffold.lean"><code>mass-endomorphism/hecke-algebra-type-scaffold.lean</code></a></td>
 <td align="right">4</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td><code>mass-theory/ck-extraction-from-algebraic-rules.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/ck-extraction-from-algebraic-rules.lean"><code>mass-theory/ck-extraction-from-algebraic-rules.lean</code></a></td>
 <td align="right">4</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td><code>mass-endomorphism/markov-trace-operator-construction.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/markov-trace-operator-construction.lean"><code>mass-endomorphism/markov-trace-operator-construction.lean</code></a></td>
 <td align="right">3</td>
 <td align="right">0</td>
 </tr>
 <tr>
-<td><code>braids-and-knots/markov-trace-inductive-limit.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/markov-trace-inductive-limit.lean"><code>braids-and-knots/markov-trace-inductive-limit.lean</code></a></td>
 <td align="right">1</td>
 <td align="right"><strong>1</strong></td>
 </tr>
 <tr>
-<td><code>mass-endomorphism/phi-d-syt-count-conjecture.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/phi-d-syt-count-conjecture.lean"><code>mass-endomorphism/phi-d-syt-count-conjecture.lean</code></a></td>
 <td align="right">1</td>
 <td align="right"><strong>3</strong></td>
 </tr>
@@ -1906,7 +1906,7 @@ correct pattern is <code>[A-Za-z_]*residual[A-Za-z_]*_eq_zero</code>.</p>
 <td align="right">0</td>
 </tr>
 <tr>
-<td><code>mass-theory/typed-b3-sub-braid-extraction.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/typed-b3-sub-braid-extraction.lean"><code>mass-theory/typed-b3-sub-braid-extraction.lean</code></a></td>
 <td align="right">1</td>
 <td align="right">0</td>
 </tr>
@@ -1934,7 +1934,7 @@ That is exactly the pattern AGENTS.md §3b-tax forbids and that the
 de-laundering PRs were supposed to have removed. <code>markov-trace-inductive-limit.lean</code>
 has a fourth. <strong>This file is not in this bean's inventory at all.</strong></p>
 <p>I did not fix them here: removing a global instance breaks whatever resolves
-through it, and that consumer analysis is <code>qou-up56</code>'s scope, not a drive-by.</p>
+through it, and that consumer analysis is <a href="../qou-up56/"><code>qou-up56</code></a>'s scope, not a drive-by.</p>
 <h3><code>HyperbolicVolumeIndependence</code> — a false positive, remove the row</h3>
 <p>Zero placeholder fields, zero fabricated witnesses. Its placeholder class was
 <strong>removed on 2026-06-10</strong> (recorded in the file's own history note), and the
@@ -1946,7 +1946,7 @@ exact false-positive mode the seven rewritten carriers were written to avoid.</p
 discharged by <code>sorry</code>. Per §3b that is the sanctioned encoding of an open
 conjecture (a <code>sorry</code> surfaces as <code>sorryAx</code>, unlike an <code>axiom</code>), so it is not
 obviously a defect — but it is a <em>global</em> instance, so it still resolves
-downstream for free. <code>qou-up56</code>.</p>
+downstream for free. <a href="../qou-up56/"><code>qou-up56</code></a>.</p>
 <h3>Revised remaining work</h3>
 <p>Not "3 of 10 carriers left". It is:</p>
 <ol>
@@ -1963,7 +1963,7 @@ splitting, since <code>tau_identity_eq_one</code> is already substantive.</li>
 </ol>
 <p><strong>Update the inventory's detection line</strong> to the corrected pattern before the
 next pass, or the next agent re-derives this.</p>
-<h2>SCOPE WIDENED 2026-08-30 (bean <code>qou-1nv0</code>, PR #6133) — an 11th instance this bean cannot see</h2>
+<h2>SCOPE WIDENED 2026-08-30 (bean <a href="../qou-1nv0/"><code>qou-1nv0</code></a>, <a href="https://github.com/litlfred/qou/pull/6133">PR #6133</a>) — an 11th instance this bean cannot see</h2>
 <p>A carrier with the same defect was found outside both of this bean's boundaries. Recorded here
 because it means the "10" is a count of one spelling in one surface, not of the defect.</p>
 <p><strong>Different schema.</strong> This bean keys on <code>residual : ℝ; residual_eq_zero : residual = 0</code>,
@@ -1983,17 +1983,17 @@ says so in as many words. So a reader of the paper met a vacuous carrier that no
 Lean tree would report. <strong>The count of live trivially-inhabited carriers is not bounded by the
 count in <code>.lean</code></strong> — the <code>.md</code> narrative blocks are a second, unscanned surface, and they are
 the ones a referee actually reads.</p>
-<p>The instance itself is fixed in PR #6133 (the <code>.md</code> re-synced to the <code>.lean</code>). What is <em>not</em>
+<p>The instance itself is fixed in <a href="https://github.com/litlfred/qou/pull/6133">PR #6133</a> (the <code>.md</code> re-synced to the <code>.lean</code>). What is <em>not</em>
 done, and belongs to this bean: re-running the search under both generalisations — any field
 whose conjunction admits a witness, not just a constant; and across <code>.md</code> lean blocks as well
 as <code>.lean</code> files.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under related carrier M10 of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<p>Tracked under related carrier M10 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
 <h2>2026-11-19</h2>
-<p>The four fabricated <code>PhiD4FConjecture</code> / <code>GeneralPhiD4FConjecture</code> instances are removed in #8523 (port of #7551). The classes now have no instances. The placeholder residual field is still not tied to a character difference, so this bean stays open.</p>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)</h2>
+<p>The four fabricated <code>PhiD4FConjecture</code> / <code>GeneralPhiD4FConjecture</code> instances are removed in <a href="https://github.com/litlfred/qou/issues/8523">#8523</a> (port of <a href="https://github.com/litlfred/qou/issues/7551">#7551</a>). The classes now have no instances. The placeholder residual field is still not tied to a character difference, so this bean stays open.</p>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, <a href="https://github.com/litlfred/qou/pull/8819">PR #8819</a>)</h2>
 <ul>
-<li>Re-read to the 2026-11-19 entry (#8523 removed the four fabricated <code>PhiD4FConjecture</code> instances). Open as stated there: the placeholder residual field is not yet tied to a character difference, and the 2026-08-30 widening (any field whose conjunction admits a witness, and <code>.md</code> lean blocks as a second surface) was not re-run. Not re-run here either: it is a corpus-wide search and needs elaborated Lean, which this session does not have.</li>
+<li>Re-read to the 2026-11-19 entry (<a href="https://github.com/litlfred/qou/issues/8523">#8523</a> removed the four fabricated <code>PhiD4FConjecture</code> instances). Open as stated there: the placeholder residual field is not yet tied to a character difference, and the 2026-08-30 widening (any field whose conjunction admits a witness, and <code>.md</code> lean blocks as a second surface) was not re-run. Not re-run here either: it is a corpus-wide search and needs elaborated Lean, which this session does not have.</li>
 <li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): none found.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

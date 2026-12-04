@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T14:18:01Z">2026-10-04 14:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:23Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1232,7 +1232,7 @@ helium-3:</p>
 </code></pre>
 <p><strong>Not a regression from the convention-D migration</strong> — the old committed
 values were equal too. It is a pre-existing property of this path, surfaced
-by regenerating it (<code>qou-lt8x</code>).</p>
+by regenerating it (<a href="../qou-lt8x/"><code>qou-lt8x</code></a>).</p>
 <h2>Why it matters</h2>
 <p><code>Δ = tr_M(n) − tr_M(p)</code> is not incidental. It is the quantity the
 operator-valued split uses to set the energy scale — cf.
@@ -1287,7 +1287,7 @@ field advertises <code>"sign-only-crossings"</code>.</p>
 (<code>classify_crossing</code> → <code>sign_for_ctype</code>) would restore σ vs σ⁻¹ — but
 <code>sign_for_ctype</code> sends <em>averaged</em> to <code>0</code>, and <code>0</code> is not a braid generator.
 The <code>(sign, gen)</code> wire format has nowhere to put an averaged crossing. That
-is precisely the open representation question in <code>qou-gdtb</code>: a
+is precisely the open representation question in <a href="../qou-gdtb/"><code>qou-gdtb</code></a>: a
 <code>(gen_idx, ctype)</code> pair cannot express an operator-valued interface.</p>
 <p>So the answer to step 3 is: <strong>this family cannot carry the p–n split</strong>, and
 should say so rather than let a reader take Δ = 0 for physics. Recorded in
@@ -1297,7 +1297,7 @@ the producer's witness description rather than left to inference.</p>
 a <strong>sign</strong> per crossing. <code>canonical_braid_crossings.sign_for_ctype</code> maps
 BOTH averaged interfaces — colour-blind <code>averaged</code> and colour-weighted
 <code>averaged_weighted</code> — to <code>0</code>, because a sign cannot carry a magnitude. That
-projection is documented (<code>qou-gdtb</code>, <code>qou-8zjd</code>) and is exactly where the
+projection is documented (<a href="../qou-gdtb/"><code>qou-gdtb</code></a>, <a href="../qou-8zjd/"><code>qou-8zjd</code></a>) and is exactly where the
 p–n colour weighting <code>-h(1/2 - δ/4)</code> is unrepresentable.</p>
 <p>But that alone does not explain it: the proton and neutron braid words differ
 in their σ / σ⁻¹ counts (measured: p <code>{σ:6, avg:2, σ⁻¹:3}</code>, n <code>{σ:5, avg:2, σ⁻¹:4}</code>), so even a sign-only encoding should distinguish them. Either this
@@ -1314,22 +1314,22 @@ marshalling is the first suspect.</li>
 sign wire format genuinely cannot, say so in the witness description
 rather than letting a reader infer that Δ = 0 is physics.</li>
 <li>Cross-check against a path that does carry it (the bridge / exact-triple
-route, which matches markov_peel to 3.6e-51 per <code>qou-gdtb</code>).</li>
+route, which matches markov_peel to 3.6e-51 per <a href="../qou-gdtb/"><code>qou-gdtb</code></a>).</li>
 </ol>
-<p>Related: <code>qou-gdtb</code> (representation decision still open — a <code>(gen_idx, ctype)</code>
-pair cannot express an operator-valued interface), <code>qou-pb4c</code> (downstream
+<p>Related: <a href="../qou-gdtb/"><code>qou-gdtb</code></a> (representation decision still open — a <code>(gen_idx, ctype)</code>
+pair cannot express an operator-valued interface), <a href="../qou-pb4c/"><code>qou-pb4c</code></a> (downstream
 sweep of this family).</p>
-<h2>2026-11-16 — All 4 diagnostic steps executed, verified at 50 dps, and stamped on all 11 matrix-m witnesses (PR #8145)</h2>
-<p>Probe <a href="../computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py"><code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code></a> (<code>computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json</code>, 7/7 assertions passed, PR #8145 at <code>ed78b60a0ffe233f132df45a37bb1456ec237832</code>):</p>
+<h2>2026-11-16 — All 4 diagnostic steps executed, verified at 50 dps, and stamped on all 11 matrix-m witnesses (<a href="https://github.com/litlfred/qou/pull/8145">PR #8145</a>)</h2>
+<p>Probe <a href="../computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py"><code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code></a> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json"><code>computations/probes/chi-matrix-m-isospin-degeneracy-diagnostic-probe.witness.json</code></a>, 7/7 assertions passed, <a href="https://github.com/litlfred/qou/pull/8145">PR #8145</a> at <a href="https://github.com/litlfred/qou/commit/ed78b60a0ffe233f132df45a37bb1456ec237832"><code>ed78b60a0ffe233f132df45a37bb1456ec237832</code></a>):</p>
 <ol>
 <li><strong>Step 1 (Word diff):</strong> <code>_word_for_braid_word_3a(1, 0) == _word_for_braid_word_3a(0, 1)</code> (<code>n=3</code>, 11 crossings, <code>diff_count == 0</code>) and <code>_word_for_braid_word_3a(1, 2) == _word_for_braid_word_3a(2, 1)</code> (<code>n=9</code>, 35 crossings, <code>diff_count == 0</code>).</li>
 <li><strong>Step 2 (Root cause in <code>(c, d, gen) -> (sign, gen)</code>):</strong> <code>atom_braid_word_3A(Z, N)</code> returns <code>(c, d, gen_0based)</code> triples with <code>c == +1.0</code> across all crossings of all nuclei, while the crossing type (<code>sigma</code>: <code>d=0</code>, <code>sigma_inv</code>: <code>d=-h</code>, <code>averaged</code>: <code>d=-h/2</code>, <code>averaged_weighted</code>: <code>d=-h*(1/2 - delta/4)</code>) is carried in <code>d</code> (proton vs neutron differ at 2 crossing indices <code>[6, 8]</code>; tritium vs helium-3 differ at 4 indices <code>[11, 18, 20, 23]</code>). Because <code>_word_for_braid_word_3a</code> reads <code>1 if c >= 0 else -1</code> off the constant <code>c == +1</code> field and discards <code>d</code>, every word collapses to an all-positive braid word whose generator sequence depends on <code>A = Z + N</code> alone.</li>
 <li><strong>Step 3 (50-dps verification &#x26; witness stamping):</strong> Verified <code>tr_M_sign(p) == tr_M_sign(n) == 1.54087323577941695436552...</code> and <code>tr_M_sign(T) == tr_M_sign(3He) == 1.37334463951319234744119...</code> (borromean) / <code>2.51155334090576511198573...</code> (grouped) to all 50 digits (<code>Delta == 0</code> identically). Stamped <code>ISOSPIN_DEGENERACY_NOTE</code> (<code>isospinDegeneracyNote</code>), <code>pn_split_carried: false</code>, and <code>pn_split_note</code> across <code>derived_chi_catalogue_matrix_m.py</code>, <code>chi_at_q0_via_matrix_m_mpfr.py</code>, <code>chi_via_rust_lossless.py</code>, <code>chi_4he_via_rust_lossless.py</code>, and all 11 <code>chi*matrix-m*.witness.json</code> files.</li>
 <li><strong>Step 4 (Exact-triple cross-check):</strong> Verified against the exact-triple Hoefsmit (<code>chi-{atom}-h{n}-at-q0-50dps.witness.json</code>) and closed-form Wenzl bridge (<code>closed_form_tau_M.py</code>) routes where <code>Delta tr_M(n - p) = -0.1541948850472397056592555...</code> and <code>Delta tr_M(3He - T) = +0.0294522112934643148617025...</code>, matching <code>closed_form_tau_M</code> to <code>&#x3C; 3e-51</code>.</li>
 </ol>
-<p>Status kept <code>in-progress</code> pending owner review / merge of PR #8145.</p>
+<p>Status kept <code>in-progress</code> pending owner review / merge of <a href="https://github.com/litlfred/qou/pull/8145">PR #8145</a>.</p>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>c902ae566f6</code> (port #8145): All 4 <code>chi-matrix-m</code> isospin-degeneracy diagnostic steps verified at 50 dps (<code>7/7</code> assertions) and <code>isospinDegeneracyNote</code> stamped across all 11 <code>matrix-m</code> witnesses.</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/c902ae566f6"><code>c902ae566f6</code></a> (port <a href="https://github.com/litlfred/qou/issues/8145">#8145</a>): All 4 <code>chi-matrix-m</code> isospin-degeneracy diagnostic steps verified at 50 dps (<code>7/7</code> assertions) and <code>isospinDegeneracyNote</code> stamped across all 11 <code>matrix-m</code> witnesses.</p>
 
 
 </section>

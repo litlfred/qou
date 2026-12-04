@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. <strong>Blocked on <code>qou-cds2</code></strong> — decide what <code>pyhecke.gram.z</code>
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. <strong>Blocked on <a href="../qou-cds2/"><code>qou-cds2</code></a></strong> — decide what <code>pyhecke.gram.z</code>
 becomes before containing it.</p>
-<h2>Measured (<code>scripts/convention-c-producer-audit.py</code>, AST-verified, 2026-08-15)</h2>
+<h2>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a>, AST-verified, 2026-08-15)</h2>
 <p>The registry exempts the convention-C <code>z</code> <strong>inside its module</strong>
-(<code>tools/pyhecke/python/pyhecke/gram.py</code>). Nothing kept it there.</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>tools/pyhecke/python/pyhecke/gram.py</code></a>). Nothing kept it there.</p>
 <p><strong>13 modules re-export it; 13 further consumers import it from them.</strong></p>
 <pre><code>computations/confinement-operator-selection.py:30      -> _PG_Z
 computations/gram-matrix-dual.py:40                    -> z
@@ -1237,25 +1237,25 @@ qou-mass/src/qou_mass/_internal/hecke_core.py:60       -> z
 </code></pre>
 <p><code>--list</code> gives the 13 downstream consumers.</p>
 <h2>Hazard</h2>
-<p><code>qou-mass/src/qou_mass/_internal/</code> is <strong>generated</strong> by
-<code>scripts/sync-qou-mass-vendor.py</code>. Never hand-edit it; it moves when
-<code>computations/substrate/hecke_core.py</code> moves. Run <code>--check</code> after.</p>
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/_internal"><code>qou-mass/src/qou_mass/_internal/</code></a> is <strong>generated</strong> by
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-qou-mass-vendor.py"><code>scripts/sync-qou-mass-vendor.py</code></a>. Never hand-edit it; it moves when
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>computations/substrate/hecke_core.py</code></a> moves. Run <code>--check</code> after.</p>
 <h2>Why hygiene</h2>
 <p>Containment only — the symbol's <em>value</em> does not change in this tranche. What
 changes is that the registry exemption starts meaning what it says, so the
 producer audit's "blocked by design" count stops understating reach.</p>
 <hr>
-<h2>⚠ PREMISE CORRECTION (2026-08-16, <code>qou-cdh1</code>) — READ BEFORE STARTING</h2>
+<h2>⚠ PREMISE CORRECTION (2026-08-16, <a href="../qou-cdh1/"><code>qou-cdh1</code></a>) — READ BEFORE STARTING</h2>
 <p><strong>The 26 sites in this bean are not a convention-C leak.</strong> They import
 <code>pyhecke.gram.z</code>, and <code>gram.py:175</code> reads <code>z = q0 ** 3 / (q0 ** 2 + 1)</code> —
 <strong>convention D</strong>. They re-export the <em>canonical</em> value. Verified against source,
 not against the registry.</p>
 <p>This bean and the audit's §3.1 inherit the premise from the registry's
 <code>blocked_migrations[0]</code> row ("gram.py::z stays C by design"), which was <strong>stale
-when the audit was written</strong>: commit <code>6086572c4</code> (2026-08-15) migrated <code>z</code> to D
+when the audit was written</strong>: commit <a href="https://github.com/litlfred/qou/commit/6086572c4"><code>6086572c4</code></a> (2026-08-15) migrated <code>z</code> to D
 <em>and</em> deleted <code>G_INV</code> outright — explicitly "not a rename" (<code>gram.py:20,91,401</code>),
 the inverse now taken on the quotient <code>H₃/rad</code>. That commit <strong>precedes</strong> the
-audit's own commit <code>c8796c283</code>; <code>git show c8796c283:tools/pyhecke/python/pyhecke/gram.py</code>
+audit's own commit <a href="https://github.com/litlfred/qou/commit/c8796c283"><code>c8796c283</code></a>; <code>git show c8796c283:tools/pyhecke/python/pyhecke/gram.py</code>
 already carries the D line. The row has since been moved to
 <code>resolved_migrations</code>, where the full correction is recorded under
 <code>premise_correction</code>.</p>
@@ -1271,7 +1271,7 @@ one. <code>R10</code> reports this split as a warning (waived, <code>intra_modul
 <p><strong>The inventory keyed on the symbol name <code>z</code>, so it enumerated 26 sites of a D
 value and could not see 2 sites of a C value under a different name</strong> — a detector is
 blind to the shape it keys on.</p>
-<p><strong>Suggested re-scope:</strong> this tranche is <em>unblocked</em> (its stated blocker <code>qou-cds2</code>
+<p><strong>Suggested re-scope:</strong> this tranche is <em>unblocked</em> (its stated blocker <a href="../qou-cds2/"><code>qou-cds2</code></a>
 names a repair that already shipped) and its target is the two mpmath consumers,
 not the 26 <code>z</code> re-exporters.</p>
 <hr>
@@ -1283,14 +1283,14 @@ neither was containment:</p>
 <ol>
 <li>
 <p><strong>The leak never existed as scoped.</strong> <code>gram.py:175</code> has read
-<code>z = q0**3 / (q0**2 + 1)</code> — convention <strong>D</strong> — since <code>6086572c4</code>
+<code>z = q0**3 / (q0**2 + 1)</code> — convention <strong>D</strong> — since <a href="https://github.com/litlfred/qou/commit/6086572c4"><code>6086572c4</code></a>
 (2026-08-15), which <em>precedes</em> the audit that inventoried this tranche. All
 26 sites re-export the <strong>canonical</strong> value. The inventory was measured from
 the registry's stale <code>blocked_migrations</code> row rather than from source; see
 <code>resolved_migrations[0].premise_correction</code>.</p>
 </li>
 <li>
-<p><strong>The real C surface — the 50-dps mpmath path — is now D</strong> (<code>qou-cds2</code>,
+<p><strong>The real C surface — the 50-dps mpmath path — is now D</strong> (<a href="../qou-cds2/"><code>qou-cds2</code></a>,
 2026-08-16). <code>z_mp</code>, <code>tr_m_mp</code>, <code>tr_m_mp_strings</code> and <code>gram_matrix_mp</code> were
 the actual convention-C exports, reachable through the same single import,
 and they are migrated. <code>z_mp()</code> and the float64 <code>z</code> agree to 4.1e-18.</p>
@@ -1299,10 +1299,10 @@ and they are migrated. <code>z_mp()</code> and the float64 <code>z</code> agree 
 <p>So the module exports one convention. <code>intra_module_split_waivers</code> is <strong>empty</strong>
 rather than waived, the R10 warning is gone (validator 23 → 22 warnings), and
 the producer audit's pyhecke ACTIONABLE count is <strong>4 → 1</strong>.</p>
-<p><strong>One site remains, and it is NOT this tranche's:</strong> <code>pyhecke/atom.py:691</code> binds
+<p><strong>One site remains, and it is NOT this tranche's:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L691"><code>pyhecke/atom.py:691</code></a> binds
 a float64 convention-C <code>z_mark</code>, consumed at <code>:713</code> inside
 <code>atom_per_generator_volumes</code>. Different module (<code>pyhecke.atom</code>, which no waiver
-ever covered), different symbol, and it reaches the shipped <code>qou-mass</code> path via
+ever covered), different symbol, and it reaches the shipped <a href="../qou-mass/"><code>qou-mass</code></a> path via
 <code>gram.py</code>'s <code>__all__</code> and the Python fallback at <code>:888-891</code> — so migrating it is
 a production change, not hygiene. Left open and visible: the producer audit
 reports it as <code>1 site / 1 file, tools/pyhecke — C with NO registry row (unexplained)</code>, ACTIONABLE.</p>

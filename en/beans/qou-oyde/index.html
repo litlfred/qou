@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-08T04:25:11Z">2026-09-08 04:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:10Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>FOUND 2026-09-08 by triage, then verified independently. Priority: the CLASS is latent; ONE member has already fired and is RED on main.</p>
 <h2>The instance that fired (FIXED in this PR)</h2>
-<p>computations/qbeta/qbeta-chain-closed-form.witness.json is <strong>0 BYTES on main</strong> and is the ONLY unparseable witness of 3702 (verified: json.load over the whole tree, exactly 1 JSONDecodeError). Byte history on that path: 5930 -> 6016 -> 6018 -> <strong>0</strong>, truncated by 36501d7b01 (2026-09-07, 'sweep(qou-4383): re-run all 74 candidate producers'), whose own --numstat records it as pure deletion (0+ 176-) while the message asserts no regression. The loss was not noticed.</p>
+<p>computations/qbeta/qbeta-chain-closed-form.witness.json is <strong>0 BYTES on main</strong> and is the ONLY unparseable witness of 3702 (verified: json.load over the whole tree, exactly 1 JSONDecodeError). Byte history on that path: 5930 -> 6016 -> 6018 -> <strong>0</strong>, truncated by 36501d7b01 (2026-09-07, 'sweep(<a href="../qou-4383/">qou-4383</a>): re-run all 74 candidate producers'), whose own --numstat records it as pure deletion (0+ 176-) while the message asserts no regression. The loss was not noticed.</p>
 <h2>Mechanism</h2>
 <p>open(path, 'w') TRUNCATES AT OPEN. The producer did the import and the provenance stamp INSIDE the with-block:</p>
 <pre><code>with open(out_p, 'w') as f:          # &#x3C;- truncates here
@@ -1240,7 +1240,7 @@ details.bb-more > .bb-log-list {
 <li>The canonical writer already does it correctly: WitnessBuilder.save runs its checks BEFORE the open and puts only json.dump inside. This producer deviated from house style.</li>
 </ul>
 <h2>The corpus PREDICTED this and chose the wrong remedy</h2>
-<p>Bean qou-m549 (status: <strong>completed</strong>, 2026-09-04) records it verbatim as a TRAP: the producer 'crashed ... and TRUNCATED its own witness (175 lines -> nothing) on the way out ... Restore the witness from git before re-running, or the crash looks like a drain.' That is an instruction to the AGENT instead of a fix to the PRODUCER. Three days later a sweep hit it and committed the zero to main. This bean is the fix that was declined.</p>
+<p>Bean <a href="../qou-m549/">qou-m549</a> (status: <strong>completed</strong>, 2026-09-04) records it verbatim as a TRAP: the producer 'crashed ... and TRUNCATED its own witness (175 lines -> nothing) on the way out ... Restore the witness from git before re-running, or the crash looks like a drain.' That is an instruction to the AGENT instead of a fix to the PRODUCER. Three days later a sweep hit it and committed the zero to main. This bean is the fix that was declined.</p>
 <h2>Why it reached main unseen (also fixed in this PR)</h2>
 <p>computations/audits/q0_anchor_consistency_audit.py tallied Q0_PARSE_ERROR into the counter table and did NOTHING else: no print block naming the file (unlike Q0_FLIP and Q0_ANCHOR_UNRECOGNISED), and the --strict gate was 'if args.strict and (n_flip or n_unrec)' -- parse errors could not fail it. An unparseable witness was a bare integer on a console with no filename and a green gate.</p>
 <h2>THE CLASS -- DO NOT SWEEP IT</h2>
@@ -1254,7 +1254,7 @@ details.bb-more > .bb-log-list {
 <li>Consider a shared helper in qou_substrate so the fix is one import rather than 252 edits, then migrate incrementally.</li>
 </ol>
 <h2>Coordination</h2>
-<p>The truncating commit belongs to qou-4383 (in-progress, idle >24 h at the time of writing). Its SUBJECT is grouped-era |tr_M| by fingerprint, not witness I/O, and it did not notice the loss -- so scope does not overlap. But its sweep RE-RUNS PRODUCERS, so a re-run before this fix lands would re-truncate. Flagged on that PR.</p>
+<p>The truncating commit belongs to <a href="../qou-4383/">qou-4383</a> (in-progress, idle >24 h at the time of writing). Its SUBJECT is grouped-era |tr_M| by fingerprint, not witness I/O, and it did not notice the loss -- so scope does not overlap. But its sweep RE-RUNS PRODUCERS, so a re-run before this fix lands would re-truncate. Flagged on that PR.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

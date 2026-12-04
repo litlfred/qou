@@ -1248,12 +1248,12 @@ details.bb-more > .bb-log-list {
 <td><strong>absent</strong></td>
 </tr>
 <tr>
-<td>own <code>INDEX.md</code> row</td>
+<td>own <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row</td>
 <td><strong>yes</strong> (line 666)</td>
 <td><strong>yes</strong> (line 667)</td>
 </tr>
 <tr>
-<td>in <code>docs/audits/library-duplicate-ledger.json</code> (5 entries)</td>
+<td>in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/library-duplicate-ledger.json"><code>docs/audits/library-duplicate-ledger.json</code></a> (5 entries)</td>
 <td><strong>no</strong></td>
 <td><strong>no</strong></td>
 </tr>
@@ -1266,7 +1266,7 @@ corpus-grep <strong>path 5</strong> is the check an agent runs before declaring 
 open, and its own rule is <em>"Do not read two hits on one work as two sources."</em>
 The three mechanisms that enforce that rule — <code>duplicate_of</code> in the
 front-matter, the adjudication ledger, and the one-row-per-work property of
-<code>INDEX.md</code> — <strong>all three miss this pair.</strong> So a tier-1 scan returns two
+<a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> — <strong>all three miss this pair.</strong> So a tier-1 scan returns two
 adjacent rows and a full-text grep returns two directories, and both read as
 two independent sources. This is not an obscure document: NZ 1985 is the
 corpus's most-cited hyperbolic-volume source, upstream of <code>Vol(4₁)</code> and
@@ -1281,18 +1281,18 @@ copies (<code>hyperbolicandneumann</code>,
 <code>duplicate_of</code> correctly. It is the only work in the library with more than one
 extra copy.</p>
 <p>So the sentence pointed at a <em>correctly handled</em> case using a name that made a
-<em>mishandled</em> case look covered. Corrected in <code>105f45b017</code>.</p>
+<em>mishandled</em> case look covered. Corrected in <a href="https://github.com/litlfred/qou/commit/105f45b017"><code>105f45b017</code></a>.</p>
 <h2>Decision for the library arc — NOT taken here</h2>
 <p><strong>What is being decided:</strong> whether the <code>-co</code> copy is marked as a duplicate of
-the other (or vice versa), and <code>INDEX.md</code> regenerated so one row remains.</p>
+the other (or vice versa), and <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> regenerated so one row remains.</p>
 <ul>
 <li><strong>What it means.</strong> Set <code>duplicate_of</code> in one <code>structure.json</code>, add a row to
-<code>docs/audits/library-duplicate-ledger.json</code>, run
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/library-duplicate-ledger.json"><code>docs/audits/library-duplicate-ledger.json</code></a>, run
 <code>python3 scripts/summarize-library.py --apply</code>. The extra copy keeps its text
 on disk (that is by design), it simply stops presenting as a second source.</li>
 <li><strong>What it costs.</strong> Three small edits plus one offline, model-free producer
 run. The producer is extractive and preserves agent-written summaries.</li>
-<li><strong>What it risks.</strong> <code>INDEX.md</code> is a generated file with 693 rows; regenerating
+<li><strong>What it risks.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> is a generated file with 693 rows; regenerating
 it touches a contended artifact, and the run rewrites rows for every
 document, so it collides with any sibling mid-ingest. Choosing the <em>wrong</em>
 survivor is the other risk — the two differ only by OCR pass, so whichever is
@@ -1308,10 +1308,10 @@ or an agent over-counting the evidence for a volume claim.</p>
 stem, and let the next scheduled <code>summarize-library.py --apply</code> pick it up
 rather than running a regeneration for one row. I did <strong>not</strong> do it because
 AGENTS.md's own rule on this paragraph is that <em>a proposal is not a verdict</em>,
-and <code>scripts/library-find-duplicates.py</code>'s same-work and different-work score
+and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/library-find-duplicates.py"><code>scripts/library-find-duplicates.py</code></a>'s same-work and different-work score
 ranges overlap — so adjudication belongs to whoever owns that ledger, not to an
 agent passing through on a count refresh.</p>
-<h2>Also measured in the same pass (all landed in <code>105f45b017</code>)</h2>
+<h2>Also measured in the same pass (all landed in <a href="https://github.com/litlfred/qou/commit/105f45b017"><code>105f45b017</code></a>)</h2>
 <p>Every figure in the path-5 block had drifted; the block's own instruction is
 <em>"re-count, do not quote"</em>:</p>
 <pre><code>ingested chars    24.7 M   ->  69.0 M sections/ + 1.1 M ocr/   (2.8x)
@@ -1325,7 +1325,7 @@ ocr/ tier         25 of 576 -> 26 of 715
 <p>The character count is the load-bearing one: it is the whole argument for the
 cheapest-first tier order, so understating it 2.8× understates the advice it
 justifies.</p>
-<p><strong><code>INDEX.md</code> is CURRENT</strong> — the block's invariant balances exactly,
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> is CURRENT</strong> — the block's invariant balances exactly,
 <code>715 − 693 = 22 = 21 duplicates + 1 container</code>. So a clean tier-1 scan today is
 evidence about the index, not about the library. Note this is <em>not</em> in tension
 with the NZ finding: the pair is unmarked, so both copies are <em>correctly</em>
@@ -1343,11 +1343,11 @@ because the count makes it concrete and an un-ingested paper is exactly how a
 held source gets re-derived.</p>
 <p>Left <strong><code>todo</code></strong>: the counts are corrected but the adjudication above is open,
 and a bean whose first item is unresolved is not completed.</p>
-<h2>2026-11-27: moved here from closed PR #7477</h2>
-<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (PR #7477), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
-<p><strong>Owner ruling 2026-11-27: adjudicate it.</strong> Re-checked on <code>main</code> the same day: both directories are still there, neither carried <code>duplicate_of</code>, and both had an <code>INDEX.md</code> row. #7477's closing note said <code>references.bib</code> holds a single NZ entry. That is true, but it is a different file and did not fix this.</p>
-<p>The fix is litlfred/qou#9463. It marks the <code>-co</code> copy (source <code>…-copy-b.pdf</code>, a re-save of the same scan) as <code>duplicate_of</code> the bare stem, adds a ledger entry, and regenerates <code>INDEX.md</code> with <code>--index-only</code> (782 → 781 rows; <code>--check</code> reports up to date). Close this bean when #9463 merges.</p>
-<p><strong>Closed 2026-11-27: #9463 merged</strong> (<code>-co</code> copy now <code>duplicate_of</code> the bare stem, ledger entry added, <code>INDEX.md</code> 781 rows).</p>
+<h2>2026-11-27: moved here from closed <a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a></h2>
+<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (<a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a>), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
+<p><strong>Owner ruling 2026-11-27: adjudicate it.</strong> Re-checked on <code>main</code> the same day: both directories are still there, neither carried <code>duplicate_of</code>, and both had an <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> row. <a href="https://github.com/litlfred/qou/issues/7477">#7477</a>'s closing note said <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> holds a single NZ entry. That is true, but it is a different file and did not fix this.</p>
+<p>The fix is <a href="https://github.com/litlfred/qou/issues/9463">litlfred/qou#9463</a>. It marks the <code>-co</code> copy (source <code>…-copy-b.pdf</code>, a re-save of the same scan) as <code>duplicate_of</code> the bare stem, adds a ledger entry, and regenerates <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> with <code>--index-only</code> (782 → 781 rows; <code>--check</code> reports up to date). Close this bean when <a href="https://github.com/litlfred/qou/issues/9463">#9463</a> merges.</p>
+<p><strong>Closed 2026-11-27: <a href="https://github.com/litlfred/qou/issues/9463">#9463</a> merged</strong> (<code>-co</code> copy now <code>duplicate_of</code> the bare stem, ledger entry added, <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> 781 rows).</p>
 
 
 </section>

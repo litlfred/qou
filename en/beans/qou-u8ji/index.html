@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T06:47:34Z">2026-09-14 06:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>OWNER CALL. Do not resolve this mechanically.</h2>
-<p><code>probes/b_pred_mirror_slope_closed_form.py</code> is one of the 18 sites in
-<code>qou-t29k</code> that assemble the grouped intra-nucleon word by construction. I went
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/b_pred_mirror_slope_closed_form.py"><code>probes/b_pred_mirror_slope_closed_form.py</code></a> is one of the 18 sites in
+<a href="../qou-t29k/"><code>qou-t29k</code></a> that assemble the grouped intra-nucleon word by construction. I went
 to switch it to <code>nucleon_word_letters</code> as a mechanical drain and stopped,
 because the switch does not preserve the result — it destroys it.</p>
 <h2>Measured, both orderings, same entry point (Wenzl bridge, H_3, 50 dps)</h2>
@@ -1276,7 +1276,7 @@ quantity attributed to experiment changes character entirely.</p>
 <h2>Why I did not pick the ordering that works</h2>
 <p>Because that is the failure AGENTS.md names as "Selection against the target",
 and it sits directly against the standing owner directive of no fitting outside
-CAL-1/2/3. The ordering was ruled on 2026-09-05 (<code>qou-hu1f</code>) on structural
+CAL-1/2/3. The ordering was ruled on 2026-09-05 (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) on structural
 grounds — sigma_0 and sigma_1 are adjacent and do not commute, and the
 confinement core is <code>(sigma_0 sigma_1^-1)^3</code> — with no reference to this
 observable. Re-opening that ruling <em>because</em> the legacy frame matches a
@@ -1300,15 +1300,15 @@ object for this slope, and the near-match under grouped was pointing at a
 different identity. This is the only branch that would rescue a derivation.</li>
 </ol>
 <h2>Status</h2>
-<p>Left <strong>as committed</strong> (grouped), unswitched, and excluded from the qou-t29k
+<p>Left <strong>as committed</strong> (grouped), unswitched, and excluded from the <a href="../qou-t29k/">qou-t29k</a>
 drain until this is decided. The probe is marked "Not wired" in its own
 docstring, so nothing in production consumes it — this is a claim problem, not
 a pipeline problem.</p>
-<p>Parent: <code>16ax</code> (derive b_pred A->inf closed form). Mechanism: <code>qou-t29k</code>.</p>
+<p>Parent: <a href="../16ax/"><code>16ax</code></a> (derive b_pred A->inf closed form). Mechanism: <a href="../qou-t29k/"><code>qou-t29k</code></a>.</p>
 <h2>Progress 2026-11-17 (lane-e925)</h2>
-<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8321 (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8321">PR #8321</a> (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8321">#8321</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

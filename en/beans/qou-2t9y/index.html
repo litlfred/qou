@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T07:02:45Z">2026-09-13 07:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:02Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-09-13 from an unrelated direction — an AST scan for decimal literals
-carrying more digits than the parse can keep (bean <code>qou-gqt5</code>). Two of the hits
+carrying more digits than the parse can keep (bean <a href="../qou-gqt5/"><code>qou-gqt5</code></a>). Two of the hits
 were the substrate anchors in this probe, and running it to verify the fix is
 what surfaced the crash.</p>
 <h2>The probe does not run, on <code>main</code>, unmodified</h2>
 <pre><code>thread '&#x3C;unnamed>' panicked at tools/hecke-engine/src/seminormal.rs:379:13:
 chi_lambda_braid: invalid generator index 0 for n = 3 (valid range: 1..=2)
 </code></pre>
-<p><code>computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py"><code>computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py</code></a>,
 at its first <code>chi_lambda_braid</code> call. <strong>Verified against pristine <code>origin/main</code></strong>
 (<code>git show origin/main:&#x3C;path></code> run from a scratch copy), so it is not my edit and
 not a tree artifact. It panics before writing anything, so the probe emits no
@@ -1238,7 +1238,7 @@ refusals AGENTS.md warns against mistaking for a defect — the engine is
 rejecting the word, not declining to compute. <code>electron_word = [(1, 0), (1, 1), (1, 0)]</code> and the engine wants generator indices in <code>1..=2</code> for <code>n = 3</code>, so the
 word format the probe uses is stale against the engine's current contract.</p>
 <h2>The committed witness is a 70-day-old PASS carrying a wrong number</h2>
-<p><code>computations/qbeta/qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe.witness.json</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe.witness.json"><code>computations/qbeta/qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe.witness.json</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1253,7 +1253,7 @@ word format the probe uses is stale against the engine's current contract.</p>
 </tr>
 <tr>
 <td><code>commitSha</code></td>
-<td><code>ce39b659e64f</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/ce39b659e64f"><code>ce39b659e64f</code></a></td>
 </tr>
 <tr>
 <td><code>anchors.q_proton</code></td>
@@ -1300,23 +1300,23 @@ the anchors being exact does not make the comparison exact. The casts are now
 written out at each call site rather than hidden behind a truncated literal;
 that is visibility, not precision.</li>
 </ol>
-<h2>Why this belongs to <code>qou-58zw</code> Class 2 as well</h2>
+<h2>Why this belongs to <a href="../qou-58zw/"><code>qou-58zw</code></a> Class 2 as well</h2>
 <p>Class 2 is "the producer SHRANK" — a committed witness whose producing code can
 no longer generate it. This is a cleaner instance than any of the 15 that
 <code>witness_producer_resolution_audit.py</code> lists, because those are <em>unresolvable</em>
 records while this one is a <strong>reproducibly-false</strong> one: the producer exists, is
 named correctly, resolves correctly, and panics.</p>
-<h2>Progress Update — 2026-11-16 (PR litlfred/qou#8182)</h2>
+<h2>Progress Update — 2026-11-16 (PR <a href="https://github.com/litlfred/qou/issues/8182">litlfred/qou#8182</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean</code> (wired into <code>QOU.lean</code>) proves:
 <ul>
-<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<code>qou-2t9y</code>)</li>
-<li><code>detector_union_and_truncation_secant</code> (<code>qou-2whe</code>)</li>
-<li><code>operator_input_straddle_residual_and_amplification</code> (<code>qou-qyef</code>)</li>
-<li><code>env_diff_confound_and_true_pin_swing</code> (<code>qou-o922</code>)</li>
-<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<code>qou-tekx</code>)</li>
+<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<a href="./"><code>qou-2t9y</code></a>)</li>
+<li><code>detector_union_and_truncation_secant</code> (<a href="../qou-2whe/"><code>qou-2whe</code></a>)</li>
+<li><code>operator_input_straddle_residual_and_amplification</code> (<a href="../qou-qyef/"><code>qou-qyef</code></a>)</li>
+<li><code>env_diff_confound_and_true_pin_swing</code> (<a href="../qou-o922/"><code>qou-o922</code></a>)</li>
+<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<a href="../qou-tekx/"><code>qou-tekx</code></a>)</li>
 </ul>
 </li>
 </ul>
@@ -1326,7 +1326,7 @@ named correctly, resolves correctly, and panics.</p>
 <li><code>computations/probes/cross_anchor_straddle_and_self_certification_probe.py</code> -> <code>computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json</code> (<code>allPassed: true</code>, 5/5 assertions, <code>scriptHash: ccf81d198aee</code>, <code>scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a</code>).</li>
 </ul>
 </li>
-<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <code>litlfred/qou#8182</code> (<code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <a href="https://github.com/litlfred/qou/issues/8182"><code>litlfred/qou#8182</code></a> (<a href="https://github.com/litlfred/qou/commit/e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b"><code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

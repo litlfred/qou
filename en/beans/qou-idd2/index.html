@@ -1239,7 +1239,7 @@ what the constraint is there to catch. The correct fix is to give
 constraint or add a token citation.</p>
 <h2>The awkward part</h2>
 <p><code>Δ_λ</code> is the standing open gate. The <em>value</em> is proved
-(<code>dtEuler_eq_deltaLambda_unconditional</code>, PR #4580) but the many-body <strong>magnitude</strong> is open, so
+(<code>dtEuler_eq_deltaLambda_unconditional</code>, <a href="https://github.com/litlfred/qou/pull/4580">PR #4580</a>) but the many-body <strong>magnitude</strong> is open, so
 "which provable does the closure algorithm descend from" is not purely clerical — it is a
 question about what the algorithm is actually claiming. Candidates to check before picking:</p>
 <ul>
@@ -1256,7 +1256,7 @@ bun run scripts/run-validate.ts content/quantum-observable-universe
 <ol>
 <li><code>alg:delta-lambda-closure</code> cites a real upstream provable that it genuinely descends from.</li>
 <li><code>mba-sidecar-mirror-cancellation</code> resolves as a consequence (confirm, don't assume).</li>
-<li><code>run-validate</code> error count drops 2 → 0. Warnings tracked separately in <code>qou-k520</code>.</li>
+<li><code>run-validate</code> error count drops 2 → 0. Warnings tracked separately in <a href="../qou-k520/"><code>qou-k520</code></a>.</li>
 </ol>
 <h2>DIAGNOSIS (2026-08-07) — the gap is a MISSING PROPOSITION BLOCK, not a missing citation</h2>
 <p>Searched for the genuine upstream provable. <strong>There isn't one</strong>, and that is the actual defect:</p>
@@ -1265,7 +1265,7 @@ bun run scripts/run-validate.ts content/quantum-observable-universe
 <li>Its own <code>.md</code> states the output as <code>Δ_λ = (−1)^{n(λ)}·dim V_λ</code> (signed Springer dimension)
 and labels it <strong>PROVED</strong>.</li>
 <li>The proof is real: <code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code>
-(<code>lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean:41</code>), <strong>sorry-free</strong>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean#L41"><code>lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean:41</code></a>), <strong>sorry-free</strong>
 (0 occurrences in the file).</li>
 <li><strong>No content block anywhere references that theorem.</strong> <code>grep -rl "dtEuler_eq_deltaLambda" content --include='*.ts'</code> returns nothing.</li>
 </ul>

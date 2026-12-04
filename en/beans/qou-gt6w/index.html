@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T19:52:24Z">2026-11-18 19:52 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T20:19:51Z">2026-11-18 20:19 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Adversarial red-team check on every Lean 4 module produced under Epic qou-7xl8 (<code>qou-qmoh</code>, <code>qou-zhjs</code>, <code>qou-dl1k</code>):</p>
+<p>Adversarial red-team check on every Lean 4 module produced under Epic <a href="../qou-7xl8/">qou-7xl8</a> (<a href="../qou-qmoh/"><code>qou-qmoh</code></a>, <a href="../qou-zhjs/"><code>qou-zhjs</code></a>, <a href="../qou-dl1k/"><code>qou-dl1k</code></a>):</p>
 <ol>
 <li>Verify each file imports the real <code>QOU.*</code> and <code>Mathlib.*</code> modules (zero import-free <code>Int</code>/<code>Bool</code> wrapper structs).</li>
-<li>Run <code>scripts/lean-verify.sh &#x3C;file.lean></code> (<code>-DautoImplicit=false</code>), <code>#print axioms</code> (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), <code>scripts/lean-borrowed-name-audit.py --strict</code>, <code>scripts/lean-definition-collapsed-audit.py --strict</code>, <code>scripts/lean-vacuous-theorem-scan.py</code>, and <code>scripts/lean-self-assuming-audit.py</code>.</li>
+<li>Run <code>scripts/lean-verify.sh &#x3C;file.lean></code> (<code>-DautoImplicit=false</code>), <code>#print axioms</code> (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), <code>scripts/lean-borrowed-name-audit.py --strict</code>, <code>scripts/lean-definition-collapsed-audit.py --strict</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuous-theorem-scan.py"><code>scripts/lean-vacuous-theorem-scan.py</code></a>, and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a>.</li>
 <li>Check every theorem statement line-by-line against the narrative claim and the cited <code>library/&#x3C;doc-id>/blocks/&#x3C;block-id></code> node to ensure zero <code>X - X = 0</code> definitional-subtraction laundering or self-assuming projections.</li>
 <li>If any proof has an open step, verify that it fails honestly (<code>sorry</code> with <code>-- Ref:</code> + complete handoff note on the bean with exact <code>lean_goal</code> state).</li>
 </ol>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <blockquote>
-<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: producer imports CODATA-2022 (<code>binding_alpha_shift_witness.py:50</code>) AND the witness is baked with <code>0.51099895069</code> (<code>binding-alpha-shift-witness.witness.json:8</code>). Remaining <code>0.5109989461</code> literals are <code>_deprecated/</code> only. Audit: <code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code>.</p>
+<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: producer imports CODATA-2022 (<code>binding_alpha_shift_witness.py:50</code>) AND the witness is baked with <code>0.51099895069</code> (<code>binding-alpha-shift-witness.witness.json:8</code>). Remaining <code>0.5109989461</code> literals are <code>_deprecated/</code> only. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md"><code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code></a>.</p>
 </blockquote>
 <h2>Finding (surfaced 2026-06-28, Δ_λ ℓ¹-ceiling session, while triaging the data-integrity queue)</h2>
 <p><a href="../computations/binding_alpha_shift_witness.py"><code>computations/binding_alpha_shift_witness.py:45</code></a>
@@ -1225,7 +1225,7 @@ hardcodes the <strong>CODATA-2018</strong> electron mass</p>
 M_E_MEV = 0.5109989461
 </code></pre>
 <p>The canonical anchor is <strong>CODATA-2022</strong> <code>0.51099895069</code> (per <code>codata_2022_source.py</code>,
-and the ct80-fixed <code>substrate/experimental_constants.py</code>). This is <strong>not a
+and the ct80-fixed <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>substrate/experimental_constants.py</code></a>). This is <strong>not a
 truncation</strong> (the me3r class) — it is the <strong>wrong vintage</strong>: 0.5109989461 (2018)
 vs 0.51099895069 (2022), differing in the 8th significant figure.</p>
 <h2>Why deferred (not fixed in the surfacing session)</h2>

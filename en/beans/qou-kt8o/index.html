@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T01:22:39Z">2026-08-29 01:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:52:48Z">2026-11-22 21:52 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ ROUTE 2  2.37/u³ at u = 0.00852    dc_3/dq = 3.832e6
 </code></pre>
 <p>Route 2 reproduces AGENTS.md exactly, and my <code>u = 0.0079595</code> needed to reach
 4.7e6 matches theirs. Route 1 differs slightly (3.812e6 vs 3.8375e6) <strong>because
-the muon anchor moved to CODATA 2022</strong> in <code>fca08de7d</code> since that figure was
+the muon anchor moved to CODATA 2022</strong> in <a href="https://github.com/litlfred/qou/commit/fca08de7d"><code>fca08de7d</code></a> since that figure was
 written — so AGENTS.md's own corrected number is now itself ~0.7 % stale. No
 conclusion turns on it.</p>
 <p><strong>Where 4.6e6 comes from is now certain.</strong> <code>qbeta_qbessel_crossanchor_smoothness_refutation</code>
@@ -1239,15 +1239,15 @@ computes BOTH and prints them side by side:</p>
 <pre><code>[authoritative] c_3: -2.0693 -> -2.0097   dc_3/dq₀ = 4.6552e+6
 [scope_phi2   ] c_3: -2.0693 -> -2.0202   dc_3/dq₀ = 3.8351e+6
 </code></pre>
-<p><code>-2.0097</code> is the <strong>pre-#1422 superseded</strong> muon c_3; <code>-2.0202</code> is live (registry
+<p><code>-2.0097</code> is the <strong>pre-<a href="https://github.com/litlfred/qou/issues/1422">#1422</a> superseded</strong> muon c_3; <code>-2.0202</code> is live (registry
 §3 records <code>−2.06934258 / −2.02020024</code>). So 4.6e6 is exactly the stale-c₃ twin
 AGENTS.md says it is — confirmed by the corpus's own probe.</p>
 <h2>Three live defects (not prose)</h2>
 <ol>
 <li>
-<p><strong><code>docs/coordination/ck-dk-registry.json</code></strong> still says <code>dc_3/dq ~ 4.6e6</code>.
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-registry.json"><code>docs/coordination/ck-dk-registry.json</code></a></strong> still says <code>dc_3/dq ~ 4.6e6</code>.
 Its <code>.md</code> twin <code>ck-dk-canonical-registry.md</code> §3 <strong>was corrected</strong> on
-2026-08-25 (PR #5765), with the correction written out in full. The JSON is
+2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>), with the correction written out in full. The JSON is
 the machine-readable authoritative form and it now contradicts the document
 it twins. <strong>Nothing catches this:</strong> <code>kernel_constraints_registry_validate.py</code>
 validates <code>kernel-constraints-registry.json</code> (§9), a <em>different</em> file.
@@ -1277,14 +1277,14 @@ needs its own deliberate commit with the blast radius measured.</p>
 <h2>Scope</h2>
 <p>55 files carry the stale figure in prose (7 .json, 3 .lean, 29 .md, 16 .py) —
 far more than AGENTS.md's "five other sites". Most are <strong>dated audit docs</strong>,
-which <code>qou-3nva</code> explicitly decided to leave as historical records of the
+which <a href="../qou-3nva/"><code>qou-3nva</code></a> explicitly decided to leave as historical records of the
 analysis; that decision stands and I am not overriding it. This bean covers the
 machine-readable and live-code sites only.</p>
 <hr>
-<h2>RESOLVED for the machine-readable + live-code + Lean sites (PR #5942)</h2>
+<h2>RESOLVED for the machine-readable + live-code + Lean sites (<a href="https://github.com/litlfred/qou/pull/5942">PR #5942</a>)</h2>
 <p><strong>Landed:</strong></p>
 <ol>
-<li><code>docs/coordination/ck-dk-registry.json</code> — the c_3 rung note now reads
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-registry.json"><code>docs/coordination/ck-dk-registry.json</code></a> — the c_3 rung note now reads
 <code>-2.375%</code> / <code>3.84e6</code> with the correction's provenance inline. Its <code>.md</code>
 twin had carried the fix since 2026-08-25; the JSON had not.</li>
 <li><code>qbeta_qbessel_crossanchor_smoothness_refutation.py</code> — the inverted
@@ -1311,7 +1311,7 @@ Question closed in place.</p>
 <li><strong>Root cause, untouched:</strong> <code>qbeta_eigenphase_taylor_in_u.py:91</code> carries
 <code>C3_EMP_MUON = mpf("-2.0097")</code>. Changing it MOVES NUMBERS, so it needs its
 own commit with the blast radius measured — not a currency fix.</li>
-<li><strong>~50 prose sites</strong> remain, mostly dated audit docs that <code>qou-3nva</code>
+<li><strong>~50 prose sites</strong> remain, mostly dated audit docs that <a href="../qou-3nva/"><code>qou-3nva</code></a>
 deliberately preserves as historical records. Not overriding that.</li>
 <li><strong>AGENTS.md's own site list is wrong</strong> (<em>"five other sites … audit docs and
 <code>local/compute-author</code> §precedent-table"</em>) — measured 55 files: 7 .json,
@@ -1323,7 +1323,7 @@ again. <code>kernel_constraints_registry_validate.py</code> covers a different f
 </ul>
 <h2>A second-order note</h2>
 <p>AGENTS.md's corrected <code>3.8375e6</code> (route 1, secant) is now itself ~0.7 % stale:
-the muon anchor moved to CODATA 2022 in <code>fca08de7d</code>, so the live secant gives
+the muon anchor moved to CODATA 2022 in <a href="https://github.com/litlfred/qou/commit/fca08de7d"><code>fca08de7d</code></a>, so the live secant gives
 <strong>3.812e6</strong>. Route 2 (<code>2.37/u³</code>) is unaffected at <strong>3.832e6</strong> and reproduces
 AGENTS.md exactly. Nothing turns on it; recorded so the next person re-deriving
 does not think they have found a third figure.</p>
@@ -1351,14 +1351,14 @@ coincidental prefixes (0.05968895…, 0.05963573…) in unrelated witnesses. The
 figure has three spellings — 4.6e6, 4.66e6, Delta c_3 = 0.0596 — and only the
 first two are safely greppable on their own.</p>
 <p>Corrected AGENTS.md accordingly, including an explicit 'do not sweep the
-remainder blind': most survivors are dated audit docs (qou-3nva's standing
+remainder blind': most survivors are dated audit docs (<a href="../qou-3nva/">qou-3nva</a>'s standing
 decision, not overridden) or witness description fields that cannot be fixed
 without re-running their producer.</p>
-<p>Also fixed the #5942 PR body, which still asserted the route-1 3.812e6 and the
+<p>Also fixed the <a href="https://github.com/litlfred/qou/issues/5942">#5942</a> PR body, which still asserted the route-1 3.812e6 and the
 'AGENTS.md is ~0.7% stale' claim I had already retracted in a comment. A
 retracted claim left standing in a PR body is the same defect class this bean
 exists to drain.</p>
-<h2>The twin guard, and the claim it corrected — 2026-08-29 (PR #5942)</h2>
+<h2>The twin guard, and the claim it corrected — 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5942">PR #5942</a>)</h2>
 <p>MY OWN CLAIM WAS WRONG. This bean and the PR body said ck-dk-registry.json
 "has no validator at all". It has one, ck_dk_registry_validate.py. The real
 defect is narrower and more interesting: the validator opens ONE file. All
@@ -1400,7 +1400,7 @@ convention D" further along and the substring matched that prose. These cells
 are paragraphs citing other tiers by name. Fixed: leading <strong>...</strong> verdict
 token only.</li>
 <li>The forbidden-field check fired on the note EXPLAINING the ban — the same
-tripwire #5923 rebuilt, where writing the correct thing down failed the check
+tripwire <a href="https://github.com/litlfred/qou/issues/5923">#5923</a> rebuilt, where writing the correct thing down failed the check
 that it had not been done. Fixed: ignore blockquotes (this doc annotation
 register), both directions pinned in selftest.</li>
 </ul>
@@ -1414,7 +1414,7 @@ where I predicted.</p>
 JSON-internal validator that never opens its .md twin". CHECKED IT FIRST rather
 than assuming — which is precisely the mistake I had just made about ck-dk one
 commit earlier — and it does NOT have that gap. R6 twin-drift has been in
-kernel_constraints_registry_validate.py since 2026-08-15 (bean qou-ungx), it is
+kernel_constraints_registry_validate.py since 2026-08-15 (bean <a href="../qou-ungx/">qou-ungx</a>), it is
 ALWAYS ON, and it is finer-grained than my T1-T5: R6a forbids the JSON
 restating text the MD row struck through, R6b requires a WITHDRAWN marker to
 reach the JSON, R6c warns in the other direction. Nothing to add there.</p>
@@ -1444,22 +1444,22 @@ under computations/. It is at docs/coordination/.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-22 — RESCOPED: original scope landed; the guard this bean added is now red on a new divergence (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
-<p><strong>Applicability review.</strong> The c₃ ladder is convention-C frame and awaits re-derivation under D (qou-cds1), so every c₃ figure here is C-conditional. That does not affect this bean, which is about registry/twin consistency.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a>.</p>
+<p><strong>Applicability review.</strong> The c₃ ladder is convention-C frame and awaits re-derivation under D (<a href="../qou-cds1/">qou-cds1</a>), so every c₃ figure here is C-conditional. That does not affect this bean, which is about registry/twin consistency.</p>
 <p><strong>What landed (all four "Still open" items):</strong></p>
 <ul>
-<li>Root cause: <code>qbeta_eigenphase_taylor_in_u.py:104</code> now reads <code>C3_EMP_MUON = mpf("-2.02020023502")</code>, not <code>-2.0097</code> (<code>1ee9666f7d</code>, 2026-08-31). Note this is the CODATA-2018-era muon extraction; AGENTS.md records the CODATA-2022 pin as <code>-2.0198603119</code>. That is a currency question for the c₃ owners, not this bean.</li>
-<li>The JSON twin note now reads 3.84e6 (<code>docs/coordination/ck-dk-registry.json:50</code>).</li>
+<li>Root cause: <code>qbeta_eigenphase_taylor_in_u.py:104</code> now reads <code>C3_EMP_MUON = mpf("-2.02020023502")</code>, not <code>-2.0097</code> (<a href="https://github.com/litlfred/qou/commit/1ee9666f7d"><code>1ee9666f7d</code></a>, 2026-08-31). Note this is the CODATA-2018-era muon extraction; AGENTS.md records the CODATA-2022 pin as <code>-2.0198603119</code>. That is a currency question for the c₃ owners, not this bean.</li>
+<li>The JSON twin note now reads 3.84e6 (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-registry.json#L50"><code>docs/coordination/ck-dk-registry.json:50</code></a>).</li>
 <li>AGENTS.md's site count was corrected (§Formalize-first, the 2026-08-29 block).</li>
-<li>The twin validator exists (<code>3419cf199a</code>) and is wired into <code>scripts/check-sidecars.sh</code>.</li>
-<li>The ~50 prose sites are deliberately preserved (qou-3nva).</li>
+<li>The twin validator exists (<a href="https://github.com/litlfred/qou/commit/3419cf199a"><code>3419cf199a</code></a>) and is wired into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>.</li>
+<li>The ~50 prose sites are deliberately preserved (<a href="../qou-3nva/">qou-3nva</a>).</li>
 </ul>
 <p><strong>New, and why this stays open.</strong> <code>python3 docs/coordination/ck_dk_registry_validate.py --twin</code> is <strong>FAIL</strong> on main today:</p>
 <pre><code>T5 JSON: production.dashboard_{beats_100x,total} = 1/5, but the witness scores 1/6
 </code></pre>
-<p>The denominator moved to 6 when the α_em⁻¹ row was added (<code>d626761a34</code>, 2026-09-07), and the JSON was not updated. The fix is corpus-derived (the witness decides it) and mechanical, but it is a repo change needing a PR. Restating this bean to that one item rather than opening a new one, since the failing check is the one this bean built.</p>
-<h2>2026-11-22 — CLOSED: fixed by PR #9146 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. PR #9146 merged by rebase as <code>2656dcf976</code> (owner-approved). Verified before merge: <code>ck_dk_registry_validate.py --twin</code> exit 0 and <code>sync-qou-mass-vendor.py --check</code> exit 0. Issue #9145.</p>
+<p>The denominator moved to 6 when the α_em⁻¹ row was added (<a href="https://github.com/litlfred/qou/commit/d626761a34"><code>d626761a34</code></a>, 2026-09-07), and the JSON was not updated. The fix is corpus-derived (the witness decides it) and mechanical, but it is a repo change needing a PR. Restating this bean to that one item rather than opening a new one, since the failing check is the one this bean built.</p>
+<h2>2026-11-22 — CLOSED: fixed by <a href="https://github.com/litlfred/qou/pull/9146">PR #9146</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. <a href="https://github.com/litlfred/qou/pull/9146">PR #9146</a> merged by rebase as <a href="https://github.com/litlfred/qou/commit/2656dcf976"><code>2656dcf976</code></a> (owner-approved). Verified before merge: <code>ck_dk_registry_validate.py --twin</code> exit 0 and <code>sync-qou-mass-vendor.py --check</code> exit 0. <a href="https://github.com/litlfred/qou/issues/9145">Issue #9145</a>.</p>
 
 
 </section>

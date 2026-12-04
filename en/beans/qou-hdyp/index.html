@@ -1223,7 +1223,7 @@ that does not build — or that carries an uncited <code>sorry</code>, or conclu
 <h2>What to state</h2>
 <p>Two theorems, the first strictly weaker and already symbolically confirmed.</p>
 <p><strong>1. Markov normalisation</strong> (verified symbolically, n = 2..6, exactly and
-identically in q — see <code>qou-8x1l</code>):</p>
+identically in q — see <a href="../qou-8x1l/"><code>qou-8x1l</code></a>):</p>
 <pre><code>∑ λ ⊢ n, y_λ(q) * dim V_λ = 1
 </code></pre>
 <p><strong>2. The trace identity</strong> (the real gate; NOT yet verified):</p>
@@ -1252,7 +1252,7 @@ that specific braid.</p>
 <h2>Note on process</h2>
 <p>The pre-create existence check returned a non-zero match count and I created
 the bean before inspecting it. The two matches turned out to be unrelated
-(<code>qou-78pt</code> A1 volume term, <code>qou-840k</code> float64 excision — my grep hit body
+(<a href="../qou-78pt/"><code>qou-78pt</code></a> A1 volume term, <a href="../qou-840k/"><code>qou-840k</code></a> float64 excision — my grep hit body
 text, not titles), so this is not a duplicate. Wrong order all the same; the
 check exists to be read, not counted.</p>
 <h2>Build infra RESTORED and verified (2026-08-10)</h2>
@@ -1317,7 +1317,7 @@ branch's version, and the third actively needs main's — upstream migrated it
 to D while this branch still carries the stale C. Taking "mine" there would
 <em>regress</em> a witness main already fixed.</p>
 <p>Note the first two are still convention C on <strong>both</strong> sides: they are not
-resolved by the merge, only un-conflicted. They belong to the <code>qou-eea0</code>
+resolved by the merge, only un-conflicted. They belong to the <a href="../qou-eea0/"><code>qou-eea0</code></a>
 regeneration backlog, not to this PR.</p>
 <p>During a rebase, main is <code>--ours</code> and the replayed commit is <code>--theirs</code>, so
 the resolution is <code>git checkout --ours &#x3C;file></code> — easy to invert under time
@@ -1337,7 +1337,7 @@ for a single Frobenius-pulled-back weight — not a sum over partitions. So
 <code>markov_normalisation_two</code>/<code>_three</code> and both bridge lemmas stand as new.</li>
 </ul>
 <h2>CLOSED — the identity holds identically in q, 2/2 atoms</h2>
-<p><code>computations/markov/markov_identity_symbolic_probe.py</code> + witness
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_identity_symbolic_probe.py"><code>computations/markov/markov_identity_symbolic_probe.py</code></a> + witness
 (<code>markov-identity-symbolic.witness.json</code>, <code>q0Anchor: independent</code>).</p>
 <table>
 <thead>
@@ -1383,7 +1383,7 @@ interface.</p>
 so an <code>averaged_weighted</code> crossing arrived as
 <code>-0.499656072298243*q + 0.499656072298243/q</code>. <strong>Every symbolic <code>χ^λ</code> for an
 A ≥ 2 word held δ frozen at one anchor while presenting as a function of q.</strong>
-PR #5209.</p>
+<a href="https://github.com/litlfred/qou/pull/5209">PR #5209</a>.</p>
 <h3>A retraction worth keeping</h3>
 <p>The first deuteron run reported "residual not identically zero" after 25
 minutes. That was <strong>my bug</strong>: <code>sp.sympify</code> reading <code>y_λ</code> from the witness mints

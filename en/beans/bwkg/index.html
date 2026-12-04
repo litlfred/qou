@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Surfaced 2026-06-23 by the build-frontier hunt (claude/lean-broken-file-fixes-2,
-PR #2652). These 3 frontier files are multi-error / structural — NOT bounded
-single-fix red→green (unlike SDPRankEquality #2637, WenzlSchurElement +
-HeckeLogDecomposition #2647, DimStandardRepS3 #2652). lean-lsp now available for
+<a href="https://github.com/litlfred/qou/pull/2652">PR #2652</a>). These 3 frontier files are multi-error / structural — NOT bounded
+single-fix red→green (unlike SDPRankEquality <a href="https://github.com/litlfred/qou/issues/2637">#2637</a>, WenzlSchurElement +
+HeckeLogDecomposition <a href="https://github.com/litlfred/qou/issues/2647">#2647</a>, DimStandardRepS3 <a href="https://github.com/litlfred/qou/issues/2652">#2652</a>). lean-lsp now available for
 deliberate debugging. Details:</p>
 <ul>
 <li>
@@ -1261,7 +1261,7 @@ imported here; Instanton exposes dq/dq_classical/proj_H). Needs: import Instanto
 the theorem to the current structure API (the "Function expected at L66" residual).
 Both remaining = genuine deep structural work; best as a focused lean-lsp pass.</li>
 </ul>
-<h2>Progress 2026-06-23 (#2663)</h2>
+<h2>Progress 2026-06-23 (<a href="https://github.com/litlfred/qou/issues/2663">#2663</a>)</h2>
 <ul>
 <li>✅ <strong>CategoricalDqSquared</strong> — fixed red→green, sorry-free (library-critical:
 QOU.lean imports it). Section ordering + imports (Instanton/Preadditive/Linear)
@@ -1290,7 +1290,7 @@ per-proof debugging — a focused follow-up, not a mechanical sweep.
 <strong>NOTE (reconcile vs sibling REFINED TRIAGE above):</strong> my 46-error count was
 vs a stale olean cache (+31 behind main); the sibling reports QHookBound
 ALREADY GREEN on current main. Re-verifying against current main before
-acting — see #2663 follow-up.</li>
+acting — see <a href="https://github.com/litlfred/qou/issues/2663">#2663</a> follow-up.</li>
 </ol>
 </li>
 </ul>
@@ -1329,8 +1329,8 @@ breaker)</strong> — safe to leave until a session with lean-lsp + web can fini
 <h2>RESOLVED 2026-06-24 (#bwkg branch claude/bwkg-fix-broken-lean-2026-06-24)</h2>
 <p>All 3 files green sorry-free (lean-direct vs restored v4.24.0 oleans, exit 0):</p>
 <ul>
-<li>✅ CategoricalDqSquared — already green on main (#2663)</li>
-<li>✅ MarkovPeel — already green on main (#2663)</li>
+<li>✅ CategoricalDqSquared — already green on main (<a href="https://github.com/litlfred/qou/issues/2663">#2663</a>)</li>
+<li>✅ MarkovPeel — already green on main (<a href="https://github.com/litlfred/qou/issues/2663">#2663</a>)</li>
 <li>✅ QHookBound — <strong>fixed this session</strong>. lean-lsp was disconnected (loogle/leansearch
 web-403), so the residual 20 proof-repairs were closed using lean-direct's own
 goal-state output + Mathlib <strong>source</strong> grep (replaces loogle). Two commits:

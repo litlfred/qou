@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T19:55:48Z">2026-08-30 19:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:30Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-30 draining <code>qou-58zw</code>'s tolerance-floor audit. The producer
-<code>computations/atom_mass_full_hecke_qdeformed.py</code> is fixed (<code>f61deb33bf</code>); the
+<p>Found 2026-08-30 draining <a href="../qou-58zw/"><code>qou-58zw</code></a>'s tolerance-floor audit. The producer
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_mass_full_hecke_qdeformed.py"><code>computations/atom_mass_full_hecke_qdeformed.py</code></a> is fixed (<a href="https://github.com/litlfred/qou/commit/f61deb33bf"><code>f61deb33bf</code></a>); the
 <strong>content blocks are not</strong>, and one part of the fix is not available to me.</p>
 <h2>What is wrong</h2>
 <p>The reader-facing block
@@ -1234,7 +1234,7 @@ $\hat y_{\mathrm{std}} \approx 0.56$, and $\hat y_{\mathrm{alt}} \approx 0.02$.<
 <p>All three are <strong>convention-C</strong> values. Under the derived two-row cap the live
 producer gives <strong>0.5054 / 0.4946 / 0 exactly</strong> — <code>y_lambda_at(3, Q)</code> routes to
 <code>y_lambda_su_n(n, q, 2)</code>, the SU(2) specialisation, whose rank cap <em>is</em> the cap
-(<code>FibreDimensionForcesTL.lean</code>, <code>qou-n1dj</code>).</p>
+(<code>FibreDimensionForcesTL.lean</code>, <a href="../qou-n1dj/"><code>qou-n1dj</code></a>).</p>
 <p>Its "Key observations" §2 says the alternating block is <strong>suppressed</strong>. Under D
 it is <strong>absent</strong>: identically zero, not small. That is an interpretive claim,
 not just a number.</p>
@@ -1310,7 +1310,7 @@ Measured shift, committed witness (C, 2026-06-22) vs the regenerated one (D):</p
 <h2>Why I did not update the blocks</h2>
 <p>The table's <strong><code>B/A_Skein</code></strong> and <strong><code>Δ (MeV)</code></strong> columns are derived from
 <code>tr_full</code>, and I could find <strong>no live producer</strong> for them — every grep hit is
-under <code>computations/_deprecated/</code>. So I can regenerate one of the table's three
+under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>. So I can regenerate one of the table's three
 number columns and not the other two. Updating <code>tr_full</code> alone would leave the
 table internally inconsistent in a way that reads as correct, which is worse
 than the present state where all three columns are consistently stale.</p>
@@ -1334,14 +1334,14 @@ observations block. The producer is fixed either way, so the witness and the
 prose now disagree.</li>
 </ol>
 <h2>Related but distinct</h2>
-<p><code>qou-5ll9</code> hits the <strong>same block</strong> from the other input: <code>atomic-tr-m-helium4</code>
+<p><a href="../qou-5ll9/"><code>qou-5ll9</code></a> hits the <strong>same block</strong> from the other input: <code>atomic-tr-m-helium4</code>
 is 7.55 % stale pre-C→D, feeding the per-channel <code>|tr_M|</code> traces. That is the
 <em>trace</em> leg; this is the <em>weights</em> leg. Both would have to land for the table to
 be right, which is an argument for doing them together under option 3.</p>
 <hr>
 <h2>RE-SCOPED 2026-08-30 — main fixed the prose half, and better than my option 1</h2>
 <p>Rebasing onto <code>origin/main</code> brought in a sibling's fix to
-<code>observations/atom-mass-full-hecke.md</code>. It does more than correct the numbers:
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/atom-mass-full-hecke.md"><code>observations/atom-mass-full-hecke.md</code></a>. It does more than correct the numbers:
 it gives a <strong>two-convention table</strong> (D <code>0.5054 / 0.4946 / 0</code> beside C
 <code>0.42 / 0.56 / 0.02</code>), states that the alternating weight is <em>exactly zero</em>
 under the canonical convention rather than small, names a nonzero
@@ -1358,7 +1358,7 @@ high to normal: the block no longer <em>misstates</em> anything, it declares its
 frame.</p>
 <h2>What is left, and it is now genuinely optional</h2>
 <p>The table's <code>tr_full</code> column is still convention C, correctly labelled as such.
-<strong>I have the D values</strong> (regenerated in <code>f61deb33bf</code>, producer fixed and
+<strong>I have the D values</strong> (regenerated in <a href="https://github.com/litlfred/qou/commit/f61deb33bf"><code>f61deb33bf</code></a>, producer fixed and
 re-run):</p>
 <table>
 <thead>
@@ -1432,7 +1432,7 @@ the remaining choice is only between:</p>
 <ol start="3">
 <li><strong>Rebuild the <code>B/A_Skein</code> producer and regenerate the whole table.</strong> The
 only option that ends with a coherent D table. Unknown cost; the formula's
-provenance is not in the live tree. <code>qou-5ll9</code> hits the same block from the
+provenance is not in the live tree. <a href="../qou-5ll9/"><code>qou-5ll9</code></a> hits the same block from the
 trace leg (<code>atomic-tr-m-helium4</code> 7.55 % stale pre-C→D), so both would have
 to land together.</li>
 <li><strong>Leave it.</strong> Now the <em>reasonable</em> default rather than a silent defect: the
@@ -1441,22 +1441,22 @@ block declares its frame, the D weights are on the page, and the D
 whoever does option 3.</li>
 </ol>
 <p><strong>Recommendation (judgement, not finding): 4 for now, 3 bundled with
-<code>qou-5ll9</code></strong> when someone takes the trace leg. Half-migrating a three-column
+<a href="../qou-5ll9/"><code>qou-5ll9</code></a></strong> when someone takes the trace leg. Half-migrating a three-column
 table is the one move worth avoiding.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Convention-C weights surviving in the READER-FACING three-channel H_3 table
 (alt weight 0.02 vs 0.0x). The producer is fixed; the content blocks are not.
 Live, and it is reader-facing, which ranks it above most of this list.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <hr>
 <h2>2026-10-10 — the prose half was NOT fully fixed: §2 still asserted the word this block's own line 27 names as a convention-C signature. FIXED.</h2>
-<p>Re-audit of the C→D migration tracker (session epic <code>qou-am5t</code>). The
+<p>Re-audit of the C→D migration tracker (session epic <a href="../qou-am5t/"><code>qou-am5t</code></a>). The
 RE-SCOPED note above is right that a sibling's two-convention table is option 1
 done better than I proposed it. <strong>But it credits the sibling with the whole of
 option 1, and option 1 had two halves.</strong> The weights half landed; the
 "suppressed" half did not.</p>
 <h3>The self-contradiction, in one reader-facing block</h3>
-<p><code>observations/atom-mass-full-hecke.md</code>, as it stood on <code>main</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/atom-mass-full-hecke.md"><code>observations/atom-mass-full-hecke.md</code></a>, as it stood on <code>main</code>:</p>
 <ul>
 <li><strong>line 27</strong> — <em>"Any statement that the alternating block is <strong>suppressed</strong>
 describes convention C; under convention D that channel does not contribute
@@ -1484,7 +1484,7 @@ all — "absent", not "small". The final sentence keeps the true part: the
 apparent sign variation <em>in the total</em> was a classical-weighting artifact.</p>
 <p>Independently corroborated inside the corpus, which is what makes this
 exemption 2 rather than my judgement:
-<code>braids-and-knots/jones-markov-trace.md:29</code> already states the same thing for a
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.md#L29"><code>braids-and-knots/jones-markov-trace.md:29</code></a> already states the same thing for a
 reader — <em>"Under convention D that scalar <strong>vanishes</strong> precisely when
 <code>ℓ(λ) ≥ 3</code>… The degeneracy is not a defect convention D introduced; it is what
 convention D means"</em> — citing <code>TemperleyLiebTower.lean</code>, sorry-free. Two
@@ -1501,8 +1501,8 @@ already correct, and it is the same class as every other row in the
 detector-blindness taxonomy — the checker reporting about itself. Guard with
 <code>s and s[0] in '+-*'</code>.</p>
 <h3>Verification actually run (not "CI will catch it" — there is no CI)</h3>
-<p>Platform <code>folio-assistant</code> at the pin <code>717aa19a6</code>, cloned via
-<code>scripts/setup-folio-assistant.sh</code>:</p>
+<p>Platform <code>folio-assistant</code> at the pin <a href="https://github.com/litlfred/qou/commit/717aa19a6"><code>717aa19a6</code></a>, cloned via
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1530,7 +1530,7 @@ detector-blindness taxonomy — the checker reporting about itself. Guard with
 </tbody>
 </table>
 <p><strong>What I did NOT do, and it is not an oversight.</strong> <code>source_hashes.md</code> in
-<code>atom-mass-full-hecke.qa.json</code> is now stale (<code>760156a395ce</code> → <code>277d3a409be7</code>)
+<code>atom-mass-full-hecke.qa.json</code> is now stale (<a href="https://github.com/litlfred/qou/commit/760156a395ce"><code>760156a395ce</code></a> → <a href="https://github.com/litlfred/qou/commit/277d3a409be7"><code>277d3a409be7</code></a>)
 and <strong>qa-sweep did not re-stamp it</strong> — it wrote nothing, and no <code>.qa.json</code>
 anywhere in the tree is dirty after the sweep. The in-repo sidecars are frozen
 at <code>updated_at: 2026-08-30</code>; the derived QA corpus moved to the cat-harness
@@ -1550,13 +1550,13 @@ Hecke/Skein-<em>relation</em> code and audit scripts, no <code>B/A</code> produc
 formula has no implementation in the tree under any of those names, and option
 3's cost is genuinely unknown rather than merely unmeasured.</p>
 <p>The <code>tr_full</code> D values are still recorded in the table above and in the
-regenerated witness for whoever takes option 3 with <code>qou-5ll9</code>.</p>
+regenerated witness for whoever takes option 3 with <a href="../qou-5ll9/"><code>qou-5ll9</code></a>.</p>
 <p><strong>Status: staying <code>todo</code></strong>, priority unchanged. The interpretive defect this
 bean's first half was about is now closed; what is left is the three-column
-table, which is <code>qou-5ll9</code>'s arc as much as this one's.</p>
-<h3>Progress (Round 73 — PR litlfred/qou#8318)</h3>
+table, which is <a href="../qou-5ll9/"><code>qou-5ll9</code></a>'s arc as much as this one's.</p>
+<h3>Progress (Round 73 — PR <a href="https://github.com/litlfred/qou/issues/8318">litlfred/qou#8318</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8318</code> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code>, Head <code>e58aca150b7054a3222889e8bb9937602e515ca4</code>, <code>scriptHash: 19f0b8589c79</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8318"><code>litlfred/qou#8318</code></a> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d5360fac6f1464f5fd03c06ef76e726e30c785fd"><code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code></a>, Head <a href="https://github.com/litlfred/qou/commit/e58aca150b7054a3222889e8bb9937602e515ca4"><code>e58aca150b7054a3222889e8bb9937602e515ca4</code></a>, <code>scriptHash: 19f0b8589c79</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

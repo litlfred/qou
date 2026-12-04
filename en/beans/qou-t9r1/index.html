@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>THE FINDING behind PR #5972. <code>scripts/convention-c-producer-audit.py</code> reports 9
+<p>THE FINDING behind <a href="https://github.com/litlfred/qou/pull/5972">PR #5972</a>. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> reports 9
 actionable convention-C sites in computations/ (7 of them registry-blocked on
-qou-cds1) plus 61 deliberate. Those numbers are correct FOR WHAT IT CAN SEE, and
+<a href="../qou-cds1/">qou-cds1</a>) plus 61 deliberate. Those numbers are correct FOR WHAT IT CAN SEE, and
 it cannot see the sqrt-variable spelling: <code>z = 1/(sq + 1/sq)</code> or <code>u/(u^2+1)</code>
 where the variable is sqrt(q). Both equal sqrt(q)/(q+1) = z_C exactly.</p>
-<p><code>scripts/convention-c-value-audit.py</code> (new, this PR) EVALUATES each binding at
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-value-audit.py"><code>scripts/convention-c-value-audit.py</code></a> (new, this PR) EVALUATES each binding at
 two sample points instead of matching its shape, and finds 90 confirmed
 convention-C bindings in computations/. Cross-referenced against the shape
 audit's own 71 rows, TWENTY-ONE are reported by it NOWHERE -- not actionable,
@@ -1238,13 +1238,13 @@ y_lambda_su_n.main() quotes
 qbeta/qbeta_utils.py:248           inside a <code>convention == "C"</code> dispatcher
 probes/casimir_phi_q_markov_probe.py:125   "multiple conventions; tabulate"
 probes/gram_ylambda_sign_check.py:74       "# convention C"</p>
-<p>MIGRATED IN PR #5972 (5, with per-field deltas in the commits):
+<p>MIGRATED IN <a href="https://github.com/litlfred/qou/pull/5972">PR #5972</a> (5, with per-field deltas in the commits):
 prearchimedean_bond_factor.py:68
 deltalambda/deuteron_coupling_s00_probe.py:108
 deltalambda/nuclear_quotient_jones_torus_link_probe.py:56
 probes/b4_antisym_hecke_exchange_derivation.py:68
 probes/pn_pair_two_sector_split.py:81</p>
-<p>BLOCKED, cannot be migrated by substitution -- see bean qou-pmkh (4):
+<p>BLOCKED, cannot be migrated by substitution -- see bean <a href="../qou-pmkh/">qou-pmkh</a> (4):
 gram_h3_det_factorization.py:55, gram_h3_symbolic_regression.py:72
 deltalambda/deltalambda_bareven_b4_magnitude_probe.py:131,137
 qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py:86
@@ -1277,7 +1277,7 @@ z_D/z_C - 1 crossing signature and confirms a real convention crossing rather
 than a re-spelling; anything else needs explaining. Watch for a SECOND spelling
 of z in the same file -- prearchimedean_bond_factor.py had one in its assertion
 comparand, and migrating only the first sent the assertion 5.55e-17 -> 0.1134.</p>
-<h2>RESOLVED 2026-08-30 (PR #6110)</h2>
+<h2>RESOLVED 2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6110">PR #6110</a>)</h2>
 <p>All enumerated sites dispositioned. <strong>The header said 8; the list held 7.</strong></p>
 <table>
 <thead>
@@ -1289,7 +1289,7 @@ comparand, and migrating only the first sent the assertion 5.55e-17 -> 0.1134.</
 <tbody>
 <tr>
 <td><code>compound_shift_nf.py:256</code></td>
-<td>migrated to D <strong>with</strong> the TR_M[5] fix (qou-ssex) — NOT a clean z-swap: the trace bug was masking the D Gram singularity</td>
+<td>migrated to D <strong>with</strong> the TR_M[5] fix (<a href="../qou-ssex/">qou-ssex</a>) — NOT a clean z-swap: the trace bug was masking the D Gram singularity</td>
 </tr>
 <tr>
 <td><code>markov_trace_weights_wenzl.py:254,:457</code></td>
@@ -1300,7 +1300,7 @@ comparand, and migrating only the first sent the assertion 5.55e-17 -> 0.1134.</
 <td>migrated; 4/4 pass under D, symbolic cancellation still exact in ℚ(q)</td>
 </tr>
 <tr>
-<td><code>probes/markov_stab_trace_axis_probe.py:130</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_stab_trace_axis_probe.py#L130"><code>probes/markov_stab_trace_axis_probe.py:130</code></a></td>
 <td>migrated; its cited authority <code>hecke_symbolic.py</code> had <strong>already</strong> moved to D on 2026-08-09</td>
 </tr>
 <tr>
@@ -1309,24 +1309,24 @@ comparand, and migrating only the first sent the assertion 5.55e-17 -> 0.1134.</
 </tr>
 <tr>
 <td><code>deltalambda_bareven_b4_magnitude_probe.py:137</code></td>
-<td><strong>BLOCKED</strong>, registered (qou-pmkh)</td>
+<td><strong>BLOCKED</strong>, registered (<a href="../qou-pmkh/">qou-pmkh</a>)</td>
 </tr>
 </tbody>
 </table>
 <h2>Two findings beyond the migration</h2>
 <ol>
 <li><strong>A live layer straddle</strong>, pre-existing, now removed: <code>markov_stab_trace_axis_probe</code> hardcoded the frozen MUON literal while reading a PROTON-anchored y-lambda cache, and the two met in one quantity (<code>y_lam * f_lam</code>). Same shape as the μ₃ Fréchet incident.</li>
-<li><strong>The D radical, independently confirmed</strong>: under D exactly the ℓ(λ) ≥ 3 Wenzl weights vanish, in exact rational arithmetic at every sampled s. Matches qou-fu8c by a completely different route.</li>
+<li><strong>The D radical, independently confirmed</strong>: under D exactly the ℓ(λ) ≥ 3 Wenzl weights vanish, in exact rational arithmetic at every sampled s. Matches <a href="../qou-fu8c/">qou-fu8c</a> by a completely different route.</li>
 </ol>
 <h2>CLOSED 2026-08-30 — 0 blocking, 0 unresolved, 99 adjudicated</h2>
-<p>Drained across three PRs: #6058 (86 → 16), #6169 (16 → 11), #6224 (11 → 0).</p>
+<p>Drained across three PRs: <a href="https://github.com/litlfred/qou/issues/6058">#6058</a> (86 → 16), <a href="https://github.com/litlfred/qou/issues/6169">#6169</a> (16 → 11), <a href="https://github.com/litlfred/qou/issues/6224">#6224</a> (11 → 0).</p>
 <p><strong>What "0" means, precisely.</strong> Every live convention-C binding the value audit
 can see is accounted for with a written reason. It does <strong>not</strong> mean convention C
 is gone from the corpus. Most of the surface persists <strong>by design</strong>:</p>
 <ul>
 <li>the C arm of two-arm comparisons (deleting them deletes the evidence <em>for</em> the
 D ruling);</li>
-<li>C-frame ladder work, which <code>qou-cds1</code> blocks from migrating until the c_k
+<li>C-frame ladder work, which <a href="../qou-cds1/"><code>qou-cds1</code></a> blocks from migrating until the c_k
 ladder is re-derived under D — and that is a re-derivation, not a z-swap
 (<code>decayLadder_zC_threeRow_ne_zero</code> proves the C-frame ladder and the mass
 channel's three-row forcing are mutually exclusive).</li>
@@ -1372,8 +1372,8 @@ is to resolve each variable at its binding.</li>
 <p><strong>Three live bugs found while reading, none of them convention issues:</strong></p>
 <ul>
 <li><strong>TR_M[5] = z³ instead of h·z² + z</strong>, three instances — <code>compound_shift_nf</code>
-(<code>qou-looi</code>) and <code>qbeta_c3_barodd_hs_matrix_resolvent</code> (<code>qou-dbau</code>), after
-<code>pyhecke/gram.py</code> was fixed 2026-05-19. The second <strong>invalidates a recorded
+(<a href="../qou-looi/"><code>qou-looi</code></a>) and <code>qbeta_c3_barodd_hs_matrix_resolvent</code> (<a href="../qou-dbau/"><code>qou-dbau</code></a>), after
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> was fixed 2026-05-19. The second <strong>invalidates a recorded
 scope-(a) refutation</strong>: correcting it flips <code>pairing_is_bar_even</code> to FALSE,
 which is what that probe's conclusion rests on.</li>
 <li><strong>a vacuous assertion</strong> in <code>deltalambda_bareven_b4</code> that cannot fail (labelled,
@@ -1382,13 +1382,13 @@ non-vacuous).</li>
 <li><strong>6 raw float64 fields</strong> landing in a witness that the raw-float64 ratchet does
 not flag; cause left undetermined rather than guessed.</li>
 </ul>
-<p><strong>Successors:</strong> <code>qou-dbau</code> (redo the bar-parity argument on the corrected Gram
-matrix), <code>qou-cds1</code> (the D-frame ladder re-derivation), and the binding-site
+<p><strong>Successors:</strong> <a href="../qou-dbau/"><code>qou-dbau</code></a> (redo the bar-parity argument on the corrected Gram
+matrix), <a href="../qou-cds1/"><code>qou-cds1</code></a> (the D-frame ladder re-derivation), and the binding-site
 variable resolver.</p>
 <p>Three entries are marked as resting on <strong>inferred</strong> rather than declared C-frame
 status (<code>eval_map_bar_decomposition</code>, <code>eta_singularity</code>, <code>t3_carrier</code>) so they can
 be re-examined specifically rather than trusted equally with the rest.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 
 
 </section>

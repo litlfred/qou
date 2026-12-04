@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:54:24Z">2026-08-21 15:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED 2026-08-21 (found while draining the library registration backlog, bean qou-kqbk).</p>
+<p>MEASURED 2026-08-21 (found while draining the library registration backlog, bean <a href="../qou-kqbk/">qou-kqbk</a>).</p>
 <p>Three citation paths exist; only one is checked.</p>
 <p>.md  \cite{}      0 dangling   &#x3C;- this is what the existing gate measures
 .lean -- Ref: []  40 dangling
@@ -1243,7 +1243,7 @@ Most are well-known works, so most are a bibliography entry away from
 resolving — this is a drain, not a research task.</p>
 <p>Full list: reproduce with the three greps above; not pasted here to keep the
 bean readable.</p>
-<p>NOT fixed in qou-kqbk: adding ~68 entries is its own tranche, and that branch
+<p>NOT fixed in <a href="../qou-kqbk/">qou-kqbk</a>: adding ~68 entries is its own tranche, and that branch
 was scoped to registering library documents.</p>
 <p>CORRECTION 2026-08-21 — my own count above was WRONG, and over-reported.</p>
 <p>The bean says '68 dangling citation keys ... 40 in .lean -- Ref: [], 28 in
@@ -1290,7 +1290,7 @@ against three different entries).</p>
 keys'. The union is <strong>49</strong>, not 48 — 24 on lean-ref plus 25 on ts-cites, with
 no key appearing on both paths, so the two add rather than overlap. The 69
 site count and the per-path figures are right; only the union was mis-added.</p>
-<p>PROGRESS 2026-08-21 (PR #5384): 69 -> 66 sites.</p>
+<p>PROGRESS 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5384">PR #5384</a>): 69 -> 66 sites.</p>
 <p>Landed: check-citation-keys.py (the durable half — the two unchecked paths
 are now checkable, --strict for a gate); 14 keys repointed over 29 sites; 10
 author lists filled on fallback-id entries; one entry renamed so a proof's
@@ -1311,7 +1311,7 @@ murakami2013, frenkel2020, zagier2007, ohtsuki2002, bridgeland2007,
 sauzin2014, rsz2013, costin2020 similar. Each needs the citing block
 read to see which result is being invoked. Doable here, one at a time;
 not mechanical.</p>
-<p>Also filed from this work: qou-3vgs (run-validate reports Valid on a
+<p>Also filed from this work: <a href="../qou-3vgs/">qou-3vgs</a> (run-validate reports Valid on a
 references.ts that does not parse — confirmed by controlled test).</p>
 <p>EGRESS 2026-08-21/22: the owner opened arxiv / Google Scholar / Semantic
 Scholar, but THIS session cannot reach them. Every request returns
@@ -1342,7 +1342,7 @@ Lusztig around 1989', and Lusztig published a great deal in
 <p>Run: scripts/enrich-dangling-citations.py --tier identifier   (start there)</p>
 <hr>
 <h2>2026-08-23 — drained 40 -> 16 keys / 54 -> 17 sites (branch claude/rag-document-ingestion-options-orasrw)</h2>
-<p>Measured with <code>scripts/check-citation-keys.py</code>, before and after, not estimated:</p>
+<p>Measured with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-citation-keys.py"><code>scripts/check-citation-keys.py</code></a>, before and after, not estimated:</p>
 <table>
 <thead>
 <tr>
@@ -1374,7 +1374,7 @@ deduplicated it.</p>
 <p>Egress is still closed — re-probed this session, all four hosts answer
 <code>connect_rejected</code> (gateway 403 to CONNECT):
 <code>export.arxiv.org</code>, <code>api.crossref.org</code>, <code>api.semanticscholar.org</code>, <code>arxiv.org</code>.
-So <code>scripts/enrich-dangling-citations.py</code> still cannot run, and this bean
+So <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/enrich-dangling-citations.py"><code>scripts/enrich-dangling-citations.py</code></a> still cannot run, and this bean
 should NOT be re-blocked on that alone.</p>
 <p><strong>What actually worked needed no network at all: read the citing site.</strong>
 Six keys carry an identifier the author wrote beside the citation —</p>
@@ -1461,10 +1461,10 @@ on a corpus with 54 dangling keys. <code>check-citation-keys.py</code> is the on
 and it is not wired into anything. Wiring <code>--strict</code> in would stop this
 backlog regrowing. (Validate's other 32 issues are pre-existing and touch none
 of the files changed here.)</p>
-<p>Commits: <code>13617cfa5a</code> (21 entries), <code>8170180ca5</code> (4 retargets), on
-<code>claude/rag-document-ingestion-options-orasrw</code> / PR #5502.</p>
+<p>Commits: <a href="https://github.com/litlfred/qou/commit/13617cfa5a"><code>13617cfa5a</code></a> (21 entries), <a href="https://github.com/litlfred/qou/commit/8170180ca5"><code>8170180ca5</code></a> (4 retargets), on
+<code>claude/rag-document-ingestion-options-orasrw</code> / <a href="https://github.com/litlfred/qou/pull/5502">PR #5502</a>.</p>
 <h2>Re-measured 2026-09-06 — 68 → 11, and the gate that would catch the rest CANNOT RUN</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (8th of 284 artifact beans).</p>
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (8th of 284 artifact beans).</p>
 <h3>The count drained hard</h3>
 <table>
 <thead>
@@ -1515,7 +1515,7 @@ bibliographic metadata from memory into <code>references.ts</code> is exactly th
 unverified content the citation rules exist to prevent, and a wrong citation is
 worse than a missing one. They want a source check, not a guess.</p>
 <h3>🔴 "Neither path is checked" is STALE — but the truth is worse</h3>
-<p><code>scripts/run-validate-references.ts</code> <strong>does</strong> cover the Lean path; its own
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate-references.ts"><code>scripts/run-validate-references.ts</code></a> <strong>does</strong> cover the Lean path; its own
 output reaches <em>"Cross-checking Lean -- Ref: citations…"</em>. <strong>And it cannot
 complete, by construction, in this repo.</strong></p>
 <pre><code>Cross-checking Lean -- Ref: citations...
@@ -1568,7 +1568,7 @@ the next run:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>src/bin/v6.rs</code>, <code>src/bin/v8.rs</code> — live generators</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/bin/v6.rs"><code>src/bin/v6.rs</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/bin/v8.rs"><code>src/bin/v8.rs</code></a> — live generators</td>
 <td>2</td>
 </tr>
 <tr>
@@ -1581,8 +1581,8 @@ the next run:</p>
 </tr>
 </tbody>
 </table>
-<p>Measured with <code>scripts/check-citation-keys.py</code> before and after:
-<strong>9 → 8 distinct keys, 48 → 16 sites.</strong> Commit <code>153acfeb5a</code>.</p>
+<p>Measured with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-citation-keys.py"><code>scripts/check-citation-keys.py</code></a> before and after:
+<strong>9 → 8 distinct keys, 48 → 16 sites.</strong> Commit <a href="https://github.com/litlfred/qou/commit/153acfeb5a"><code>153acfeb5a</code></a>.</p>
 <h3>The remaining 8, and what each actually needs</h3>
 <pre><code>4  lean-ref   kassel1995quantum
 4  md+ts      milnor1950
@@ -1616,14 +1616,14 @@ exist to prevent. <code>bokut1978</code>, <code>faddeev1996</code>, <code>milnor
 against multiple works by the same author, as recorded above.</p>
 <p><strong>Egress re-probed this session and is still closed</strong> — <code>api.crossref.org</code>,
 <code>export.arxiv.org</code>, <code>api.semanticscholar.org</code> all return <code>000</code> (no
-connection). <code>scripts/enrich-dangling-citations.py</code> still cannot run.</p>
+connection). <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/enrich-dangling-citations.py"><code>scripts/enrich-dangling-citations.py</code></a> still cannot run.</p>
 <p><strong>The <code>requirePaper()</code> blocker recorded above is unchanged</strong>; it is a one-line
 fix in <code>folio-assistant</code> and outside this repo's scope.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10201 (<code>check-citation-keys.py --strict</code> driven 70 -> 0 across all 11,280 sites) (<code>c8098e80d022952c7c4890fb633afa0a52aa61fc</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10201">PR #10201</a> (<code>check-citation-keys.py --strict</code> driven 70 -> 0 across all 11,280 sites) (<a href="https://github.com/litlfred/qou/commit/c8098e80d022952c7c4890fb633afa0a52aa61fc"><code>c8098e80d022952c7c4890fb633afa0a52aa61fc</code></a>).</li>
 </ul>
 
 

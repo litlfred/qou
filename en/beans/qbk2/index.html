@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-20T11:30:00Z">2026-06-20 11:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:39:07Z">2026-06-21 19:39 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <blockquote>
 <p><strong>GATE RUN 2026-06-20 (PR pending).</strong> Formalize-first gate executed
 (<a href="../docs/audits/2026-06-20-qbessel-second-kind-quadratic-action-gate.md"><code>docs/audits/2026-06-20-qbessel-second-kind-quadratic-action-gate.md</code></a>,
-<code>computations/qbeta/qbessel_second_kind_quadratic_action_gate.py</code>, ALL PASSED).
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbessel_second_kind_quadratic_action_gate.py"><code>computations/qbeta/qbessel_second_kind_quadratic_action_gate.py</code></a>, ALL PASSED).
 Result: the 2nd-kind solution <code>g₂ = w^{-ν}Σd_k w^k</code> is parameter-free (q-Casoratian
 q-Abel <code>D·w^ν = const</code>, gate 1 ✓) but <code>~w^{-ν}</code>-SINGULAR at the substrate origin, so
 regularity EXCLUDES it from the on-shell regular-rep binding sum — the 2nd-kind
@@ -1233,7 +1233,7 @@ on-shell binding scan. Any continuation must be off-shell (resolvent + explicit
 source) and still clear the cross-anchor gate. Owner closes (§4a).</p>
 <p><strong>OFF-SHELL FOLLOW-UP 2026-06-20 (PR pending).</strong>
 (<a href="../docs/audits/2026-06-20-qbessel-offshell-resolvent-quadratic-correction.md"><code>docs/audits/2026-06-20-qbessel-offshell-resolvent-quadratic-correction.md</code></a>,
-<code>computations/qbeta/qbessel_offshell_resolvent_quadratic_correction.py</code>, ALL PASSED).
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbessel_offshell_resolvent_quadratic_correction.py"><code>computations/qbeta/qbessel_offshell_resolvent_quadratic_correction.py</code></a>, ALL PASSED).
 Result: the coincidence-limit propagator <code>G(w)=g₁g₂/D</code> is REGULAR at the origin
 (finite limit <code>1/(q^{-ν}-1)</code>) — the <code>w^{-ν}</code> singularities of <code>g₂</code> and the Casoratian
 <code>D</code> cancel. So the QUADRATIC (bilinear) 2nd-kind object IS origin-admissible though
@@ -1243,9 +1243,9 @@ propagator distinct + admissible). STILL OPEN for a binding number: needs (i) th
 physical source the propagator contracts against, (ii) the cross-anchor gate; and
 bar-parity of <code>G</code> is ν-DEPENDENT (mixed sector — gate 2 caveat). No fit; nothing
 wired. Owner closes (§4a).</p>
-<p><strong>WIRING GATE 2026-06-20 — VERDICT: DO NOT WIRE (PR #2536).</strong>
+<p><strong>WIRING GATE 2026-06-20 — VERDICT: DO NOT WIRE (<a href="https://github.com/litlfred/qou/pull/2536">PR #2536</a>).</strong>
 (<a href="../docs/audits/2026-06-20-qbessel-quadratic-binding-wiring-gate.md"><code>docs/audits/2026-06-20-qbessel-quadratic-binding-wiring-gate.md</code></a>,
-<code>computations/qbeta/qbessel_quadratic_binding_wiring_gate.py</code>). Ran the one-loop
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbessel_quadratic_binding_wiring_gate.py"><code>computations/qbeta/qbessel_quadratic_binding_wiring_gate.py</code></a>). Ran the one-loop
 correction <code>δB=Σ_λ y_λ[G(w_atom)-G(w_free)]</code> on the real deuteron per-block characters.
 Four obstructions: (1) DECISIVE — <code>δB</code> swings 3.89..17.15 (63% spread) across equally-
 natural <code>(ν_λ,w_λ)</code> choices ⇒ the order+argument map is a free functional knob ⇒
@@ -1261,31 +1261,31 @@ owner closes (§4a).</p>
 <blockquote>
 <p><strong>UNBLOCKER REFUTED 2026-06-20 — binding direction CLOSED (PR pending).</strong>
 (<a href="../docs/audits/2026-06-20-qbessel-unblocker-forced-order-refutation.md"><code>docs/audits/2026-06-20-qbessel-unblocker-forced-order-refutation.md</code></a>,
-<code>computations/qbeta/qbessel_unblocker_forced_order_refutation.py</code>). Attempted the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbessel_unblocker_forced_order_refutation.py"><code>computations/qbeta/qbessel_unblocker_forced_order_refutation.py</code></a>). Attempted the
 substrate-forcing of <code>(ν_λ, w_λ)</code>. (R1, computed): the only rep-theoretic order
-<code>ν_λ=dim_λ-1</code> is INTEGER for every block ⇒ Neumann log-resonance where the #2533
+<code>ν_λ=dim_λ-1</code> is INTEGER for every block ⇒ Neumann log-resonance where the <a href="https://github.com/litlfred/qou/issues/2533">#2533</a>
 power-series <code>g₂</code> is SINGULAR (verified, deuteron). (R2, structural): the genuine
 integer-order log-Neumann <code>Y_n~J_n log(x)+reg</code> needs the RADIAL <code>x</code>, but the Markov
 trace fixes only the ANGULAR <code>θ_λ</code>; angular/radial are independent E_q(2) coordinates,
-so <code>x</code> is the SAME free knob that gave #2536's 63% swing — now named (the missing
+so <code>x</code> is the SAME free knob that gave <a href="https://github.com/litlfred/qou/issues/2536">#2536</a>'s 63% swing — now named (the missing
 radial coordinate). A parameter-free correction needs a NEW substrate datum (canonical
-per-block radial coordinate) the trace cannot supply. The admissible object (#2530/#2533)
+per-block radial coordinate) the trace cannot supply. The admissible object (<a href="https://github.com/litlfred/qou/issues/2530">#2530</a>/#2533)
 stays real; its use as a parameter-free binding correction is refuted. qbk2 binding
 direction CLOSED; owner closes the bean (§4a).</p>
 </blockquote>
 <blockquote>
 <p><strong>REOPENED 2026-06-20 by owner Reeb-flow steer (PR pending).</strong>
 (<a href="../docs/audits/2026-06-20-qbessel-reeb-flow-radial-argument.md"><code>docs/audits/2026-06-20-qbessel-reeb-flow-radial-argument.md</code></a>,
-<code>computations/qbeta/qbessel_reeb_flow_radial_forced.py</code>). Owner: "did you use the Reeb
-bundle? there is a rotational flow on knot operations." #2538-R2 was incomplete — the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbessel_reeb_flow_radial_forced.py"><code>computations/qbeta/qbessel_reeb_flow_radial_forced.py</code></a>). Owner: "did you use the Reeb
+bundle? there is a rotational flow on knot operations." <a href="https://github.com/litlfred/qou/issues/2538">#2538</a>-R2 was incomplete — the
 Reeb FLOW supplies the radial datum: the rotation/growth split IS the angular/radial
 split (growth <code>θ_λ=arccosh</code> is a flow length, RADIAL). So <code>x_λ=θ_λ</code> is substrate-FORCED
-(no map freedom) and with <code>ν_λ=dim-1</code> BOTH order+argument are fixed ⇒ #2536's decisive
+(no map freedom) and with <code>ν_λ=dim-1</code> BOTH order+argument are fixed ⇒ <a href="https://github.com/litlfred/qou/issues/2536">#2536</a>'s decisive
 63%-swing obstruction is RESOLVED. Classical first pass (deuteron): (F) forced YES, (S)
 survives free→atom YES (δ=-0.172≠0), (C) scale ~25× small (crude: uniform weights +
 classical q→1 Bessel + large-order ν=15 suppression). Honest status: FORCED + SURVIVING,
 scale OPEN. Next forced test: q-deformed Hahn-Exton log-Neumann Y_ν(x;q) + real y_λ
-weights (NOT a tuned prefactor). #2538 "closed" was premature; direction LIVE again.</p>
+weights (NOT a tuned prefactor). <a href="https://github.com/litlfred/qou/issues/2538">#2538</a> "closed" was premature; direction LIVE again.</p>
 </blockquote>
 <p>Owner-seeded exploration (2026-06-20): "2nd kind has a quadratic action that can be used in
 mass/binding as corrections." Queued, NOT started.</p>
@@ -1293,7 +1293,7 @@ mass/binding as corrections." Queued, NOT started.</p>
 <p>The Hahn–Exton q-Bessel q-difference equation is <strong>second order</strong>, so it has a second linearly
 independent solution — the q-analogue of the Bessel <strong>second kind</strong> (Neumann <code>Y_ν</code> / the singular
 partner). The existing corpus q-Bessel work
-(<code>docs/audits/2026-06-13-reeb-phase-qbessel-identification.md</code>) develops only the <strong>first kind</strong>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-13-reeb-phase-qbessel-identification.md"><code>docs/audits/2026-06-13-reeb-phase-qbessel-identification.md</code></a>) develops only the <strong>first kind</strong>
 <code>J_ν</code> (rotation regime) and the <strong>modified</strong> <code>I_ν</code> (growth regime). The second-kind / singular
 solution is undeveloped. The owner's conjecture: its contribution enters mass/binding as a
 <strong>correction quadratic</strong> in the relevant coupling (a second-order / <code>|Y|²</code>-type term beyond the
@@ -1313,14 +1313,14 @@ Before running any sweep it MUST clear:</p>
 <ol>
 <li><strong>Refuted-class check.</strong> Is this a disguised 7th Δ_λ ansatz? The six failed closures +
 GAP-A-4's 22 no-fit closures are CLOSED — a 2nd-kind term must NOT reintroduce a fitted
-per-partition multiplier (<code>docs/audits/2026-05-18-delta-lambda-gating-context.md</code>,
+per-partition multiplier (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-18-delta-lambda-gating-context.md"><code>docs/audits/2026-05-18-delta-lambda-gating-context.md</code></a>,
 <code>2026-06-05-gap-a4-final-retrospective.md</code>).</li>
 <li><strong>Bar-parity.</strong> Which bar sector (even=cosh/c_2, odd=sinh/c_3) does the 2nd-kind term live in?
 State it before computing (cf. the Jacobi–Anger bar-grading in the 2026-06-13 audit).</li>
 <li><strong>Cross-anchor gate.</strong> A single substrate-fixed coupling must reproduce the correction at the
 proton AND muon anchors with NO per-anchor refit (a refit = refutation, not a result).</li>
 <li><strong>q-holonomic, not C-finite.</strong> The 2nd-kind coefficients are q-holonomic (q-shift-dependent),
-matching the #1839 "no low-order constant recurrence" finding — verify, don't assume C-finite.</li>
+matching the <a href="https://github.com/litlfred/qou/issues/1839">#1839</a> "no low-order constant recurrence" finding — verify, don't assume C-finite.</li>
 <li><strong>Im(q)/regime explicit.</strong> Rotation (real η, J/Y) vs growth (imag η, I/K); never silently
 <code>.real</code>.</li>
 </ol>
@@ -1333,22 +1333,22 @@ Owner closes (humans close beans per AGENTS.md §4a).</p>
 <blockquote>
 <p><strong>REOPENED + q-DEFORMED SCALE (2026-06-20, owner Reeb-flow steer).</strong>
 Owner: "did you use the Reeb bundle? there is a rotational flow on knot operations."
-The unblocker refutation (#2538) was INCOMPLETE — the Reeb FLOW supplies the radial
+The unblocker refutation (<a href="https://github.com/litlfred/qou/issues/2538">#2538</a>) was INCOMPLETE — the Reeb FLOW supplies the radial
 datum: growth <code>θ_λ=arccosh(|r|)</code> is a flow length (radial), so <code>x_λ=θ_λ</code> is
-substrate-FORCED (#2541, PR merged) ⇒ #2536's 63%-swing obstruction RESOLVED;
+substrate-FORCED (<a href="https://github.com/litlfred/qou/issues/2541">#2541</a>, PR merged) ⇒ <a href="https://github.com/litlfred/qou/issues/2536">#2536</a>'s 63%-swing obstruction RESOLVED;
 correction forced + surviving but ~25× small at the classical first pass.
-q-DEFORMED scale test (#2545): Hahn-Exton <code>J_ν(x;q)</code> ≠ classical at fixed x, so done
-in the #2533 <code>G_q</code> convention — <code>|δ_q|/(B(D)/m_e)=6.16</code> vs classical 0.04 (~150× q-
+q-DEFORMED scale test (<a href="https://github.com/litlfred/qou/issues/2545">#2545</a>): Hahn-Exton <code>J_ν(x;q)</code> ≠ classical at fixed x, so done
+in the <a href="https://github.com/litlfred/qou/issues/2533">#2533</a> <code>G_q</code> convention — <code>|δ_q|/(B(D)/m_e)=6.16</code> vs classical 0.04 (~150× q-
 enhancement, into the binding ballpark, cross-anchor stable 3.3%). BUT critical-distance
 diagnostics DISQUALIFY it as forced: 43% swing under the ±0.5 half-integer proxy + 64%
 single-block domination by a dim=1 block at unphysical ν=−0.5. Status: PROMISING LEAD,
 proxy-limited — SUGGESTIVE not established. GATING next step: the genuine integer-order
 log-Neumann <code>Y_n</code> (ν→n limit, no ±0.5 proxy) + real <code>y_λ</code> weights + bar-parity. Matching
 B(D) by choosing the offset/prefactor would be a fit. No fit; nothing wired. (Direction
-is LIVE again; #2538 "closed" was premature.)</p>
+is LIVE again; <a href="https://github.com/litlfred/qou/issues/2538">#2538</a> "closed" was premature.)</p>
 </blockquote>
 <blockquote>
-<p><strong>INTEGER-ORDER PROXY-FREE TEST (2026-06-20, PR pending).</strong> #2545's 6× was a
+<p><strong>INTEGER-ORDER PROXY-FREE TEST (2026-06-20, PR pending).</strong> <a href="https://github.com/litlfred/qou/issues/2545">#2545</a>'s 6× was a
 resonance-POLE artifact: G_q has a SIMPLE POLE at every forced integer ν≥1 (Neumann
 resonance) AND a CONFLUENT double-root at ν=0 (dim=1; indicial roots coincide,
 Casoratian→0). The ν±0.5 proxy sat 0.5 from these. Proxy-free PV (finite part of the
@@ -1360,12 +1360,12 @@ constructions gate any claim. Reeb-flow argument (forced, surviving) stands; sca
 plausible but not honestly closed. No fit; nothing wired.</p>
 </blockquote>
 <blockquote>
-<p><strong>RIGOROUS (reduction-of-order) + LEAN (2026-06-20, PR #2549).</strong> Resolved BOTH #2547
+<p><strong>RIGOROUS (reduction-of-order) + LEAN (2026-06-20, <a href="https://github.com/litlfred/qou/pull/2549">PR #2549</a>).</strong> Resolved BOTH <a href="https://github.com/litlfred/qou/issues/2547">#2547</a>
 gates with one construction: reduction of order recovers g2 from g1 + Casoratian
 (Jackson sum), resonance-free, finite at every integer order INCLUDING the ν=0
 confluent case. Self-checks pass (L[g2]~1e-30, Cas=w^-ν). Deuteron δ_rig=9.72,
 ratio 2.23× B(D)/m_e, un-dominated (25%), dim=1 finite, cross-anchor 5.9%. Progression:
-#2545 6.16 (proxy artifact) → #2547 1.27 (PV dim≥2 only) → #2549 2.23 (rigorous, all
+<a href="https://github.com/litlfred/qou/issues/2545">#2545</a> 6.16 (proxy artifact) → <a href="https://github.com/litlfred/qou/issues/2547">#2547</a> 1.27 (PV dim≥2 only) → <a href="https://github.com/litlfred/qou/issues/2549">#2549</a> 2.23 (rigorous, all
 blocks). LEAN: QOU/QBeta/QCasoratianAbel.lean (casoratian_abel + qbessel_casoratian_qabel,
 the q-Abel backbone, sorry-free, generic CommRing) — a q-Bessel MACHINERY lemma, NOT a
 binding claim. Honest: strongest evidence yet that the direction is real (rigorous,
@@ -1375,12 +1375,12 @@ forced y_λ, NOT a tuned prefactor. No fit; nothing wired.</p>
 </blockquote>
 <blockquote>
 <p><strong>GAP-NARROWING = DEFLATION (2026-06-20, forced y_λ weights).</strong> Applied the canonical
-Markov weights y_lambda_at to the rigorous #2549 correction (binding sum is
+Markov weights y_lambda_at to the rigorous <a href="https://github.com/litlfred/qou/issues/2549">#2549</a> correction (binding sum is
 m_e Σ y_λ χ_λ Δ_λ; y_λ substrate-fixed → no knob). The 2.23× COLLAPSES: (A) Σ y·ΔG =
 -0.013×, (B) Σ y·χ·ΔG = -0.056× — both ~1-6% of B(D), i.e. ~20-80× TOO SMALL. The
 Markov measure concentrates on low blocks ([6],[5,1], y≈0.059, small ΔG) while the
 large-ΔG blocks driving the unweighted 2.23× carry tiny weight (y≈0.007). So the
-on-scale appearance (#2545/#2547/#2549) was an UNWEIGHTED-sum artifact. VERDICT: the
+on-scale appearance (<a href="https://github.com/litlfred/qou/issues/2545">#2545</a>/#2547/#2549) was an UNWEIGHTED-sum artifact. VERDICT: the
 q-Bessel "quadratic action" does NOT supply the binding correction — refuted as a
 binding mechanism by its own forced weighting (no fit could close 20-80× without
 abandoning the forced weights). STANDS: Reeb-flow radial (forced, real), reduction-of-

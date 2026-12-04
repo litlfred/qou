@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T12:36:18Z">2026-08-30 12:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:59Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1236,13 +1236,13 @@ them as input) and, for <code>keystone-schurweyl-dual-sides</code>, nothing at a
 <p>So these are <strong>hand-transcribed records of printed output</strong>, not generated
 artifacts.</p>
 <h2>Correcting my own earlier claim</h2>
-<p>The <code>qou-tekx</code> triage put these in a "producer not found" bucket on the strength
+<p>The <a href="../qou-tekx/"><code>qou-tekx</code></a> triage put these in a "producer not found" bucket on the strength
 of <code>scriptFile: None</code>. <strong>That read the wrong field.</strong> The provenance was there
 all along in <code>computation</code>. What is actually missing is not the producer's
 identity but the <em>generation path</em>: <code>scriptFile</code>, <code>scriptHash</code> and <code>q0Anchor</code>
 cannot be populated by re-running, because re-running writes nothing.</p>
 <p>Also recorded so the next agent does not repeat it: <strong>git cannot attribute these
-in an agent clone.</strong> <code>git log --diff-filter=A</code> names <code>df5a7ee4e5a</code> for all five,
+in an agent clone.</strong> <code>git log --diff-filter=A</code> names <a href="https://github.com/litlfred/qou/commit/df5a7ee4e5a"><code>df5a7ee4e5a</code></a> for all five,
 and <code>git rev-list --count df5a7ee4e5a</code> is <strong>1</strong> — it is a grafted shallow-boundary
 root, so everything looks new there. The attribution is an artifact of the
 shallow clone, exactly the hazard AGENTS.md records for <code>scriptCommitSha</code>.</p>
@@ -1250,19 +1250,19 @@ shallow clone, exactly the hazard AGENTS.md records for <code>scriptCommitSha</c
 <p>All five carry <strong>B</strong> (CODATA-2018 muon, <code>1.1099785955541805</code>), and they are
 <strong>read as inputs by live probes</strong>. <code>keystone_wrt_schurweyl_plancherel_4count_probe.py</code>
 hardcodes <code>WRT</code>/<code>CANON_W</code> read off <code>keystone-wrt-color-schurweyl.witness.json</code>
-(the "#2603 witness") — which is why PR #6202 deliberately did NOT migrate that
+(the "<a href="https://github.com/litlfred/qou/issues/2603">#2603</a> witness") — which is why <a href="https://github.com/litlfred/qou/pull/6202">PR #6202</a> deliberately did NOT migrate that
 probe's <code>Q0</code>. The chain closes: an un-produced, hand-written, B-pinned witness
 is the reason a live probe cannot move to the canonical pin.</p>
 <h2>The fix, and why it is its own tranche</h2>
 <p>Teach the five probes to emit their own witness via <code>WitnessBuilder</code>, which
 stamps <code>scriptFile</code>/<code>scriptHash</code>/<code>q0Anchor</code> for free. Then they are reproducible,
 the audits can see them, and <code>plancherel_4count</code> can migrate once its input does.</p>
-<p><strong>This moves numbers</strong> — the probes now read the proton pin (PR #6202) while the
+<p><strong>This moves numbers</strong> — the probes now read the proton pin (<a href="https://github.com/litlfred/qou/pull/6202">PR #6202</a>) while the
 committed witnesses hold B, so a generated witness will differ from the
 hand-written one by ~11.5 ppb, and any difference beyond that is a transcription
 error worth knowing about. That comparison is the whole value of doing it, and
 it needs its own PR with a field-by-field diff, not a side effect of a pin fix.</p>
-<h2>First regeneration check found one bad witness (2026-08-30) — see <code>qou-j3u0</code></h2>
+<h2>First regeneration check found one bad witness (2026-08-30) — see <a href="../qou-j3u0/"><code>qou-j3u0</code></a></h2>
 <p>Before writing emitters, the five were checked by re-running each producer
 pinned to the witness's own q₀ and comparing. Result:</p>
 <ul>
@@ -1274,12 +1274,12 @@ number each, both reproduce.</li>
 <strong>unchecked</strong>, the scan over-reports across precisions.</li>
 <li><code>keystone-qdeform-projector-shift</code> — <strong>CONTRADICTS its producer at the same
 pin</strong>: T_electron differs by 16 orders of magnitude, δ by 47 %, and the
-bar-parity conclusion flips. Bean <code>qou-j3u0</code>.</li>
+bar-parity conclusion flips. Bean <a href="../qou-j3u0/"><code>qou-j3u0</code></a>.</li>
 </ul>
 <p>This changes the emitter plan: do <strong>not</strong> regenerate that one into a committed
 witness until it is established which computation is correct. Emitting would
 silently overwrite a recorded conclusion with a different one.</p>
-<p>In-progress in Round 101 PR litlfred/qou#8450.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

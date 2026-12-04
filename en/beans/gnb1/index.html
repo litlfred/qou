@@ -1215,15 +1215,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <blockquote>
-<p><strong>CLOSED 2026-06-30</strong> — both halves resolved. (1) IndentationError: fixed on main by the 3-input-purge (<code>ca475e2f</code>/<code>1e22e4e0</code>); producer parses. (2) tr_M cross-validation: fixed in PR #3143 (<code>28ea745e</code>) — the reference was a hardcoded value from the now-deprecated <code>wenzl_n6_closed_form.witness.json</code>; the script's own Frobenius sum agrees with the canonical markov-peel tr_M to 4.8e-8. Reference now loads dynamically from <code>markov-peel-atomic-tr-m.witness.json</code>; assertion passes (allPassed=true).</p>
+<p><strong>CLOSED 2026-06-30</strong> — both halves resolved. (1) IndentationError: fixed on main by the 3-input-purge (<a href="https://github.com/litlfred/qou/commit/ca475e2f"><code>ca475e2f</code></a>/<a href="https://github.com/litlfred/qou/commit/1e22e4e0"><code>1e22e4e0</code></a>); producer parses. (2) tr_M cross-validation: fixed in <a href="https://github.com/litlfred/qou/pull/3143">PR #3143</a> (<a href="https://github.com/litlfred/qou/commit/28ea745e"><code>28ea745e</code></a>) — the reference was a hardcoded value from the now-deprecated <code>wenzl_n6_closed_form.witness.json</code>; the script's own Frobenius sum agrees with the canonical markov-peel tr_M to 4.8e-8. Reference now loads dynamically from <code>markov-peel-atomic-tr-m.witness.json</code>; assertion passes (allPassed=true).</p>
 </blockquote>
 <h2>Re-scoped 2026-06-29 — IndentationError FIXED; only the cross-validation remains</h2>
-<p>The un-runnable blocker is gone: <code>computations/iterative_lp_dual_h6_deuteron.py</code> parses cleanly
+<p>The un-runnable blocker is gone: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/iterative_lp_dual_h6_deuteron.py"><code>computations/iterative_lp_dual_h6_deuteron.py</code></a> parses cleanly
 (the broken 3-input anomaly-fixer block that raised <code>IndentationError</code> was removed by the purge,
-<code>ca475e2f</code>/<code>1e22e4e0</code>). Remaining open item (research-grade, NOT mechanical): the witness assertion
+<a href="https://github.com/litlfred/qou/commit/ca475e2f"><code>ca475e2f</code></a>/<a href="https://github.com/litlfred/qou/commit/1e22e4e0"><code>1e22e4e0</code></a>). Remaining open item (research-grade, NOT mechanical): the witness assertion
 <code>tr_M_cross_validation_within_1e-6</code> fails — computed <code>0.00018235144298500055</code> vs the <code>1e-6</code> threshold
 (~1.8e-4 cross-method tr_M disagreement on the deuteron H₆ frame), pre-existing and independent of the
-purge. Audit: <code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code>.</p>
+purge. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md"><code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code></a>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:10:14Z">2026-08-01 23:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1222,14 +1222,14 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What is proved (branch claude/milnor-exact-order-coefficient-proof-2026-08-01)</h2>
 <p><code>MilnorMagnusCoefficient.lean</code> (sorry-free, lean-direct exit 0): the length-A
-Milnor/Magnus coefficient <code>μ̄(12…A) = ±1 ≠ 0</code>, derived by evaluating #4471's Lie
+Milnor/Magnus coefficient <code>μ̄(12…A) = ±1 ≠ 0</code>, derived by evaluating <a href="https://github.com/litlfred/qou/issues/4471">#4471</a>'s Lie
 iterated-commutator tower on the elementary matrices <code>E_{i,i+1}</code> (faithful
 nilpotent rep) → <code>iterCommTower magnusGen n = (−1)ⁿ • E_{0,n+1}</code>. The surviving
 coefficient is the off-diagonal <code>(0,A)</code> matrix coordinate (a NON-cyclic
 functional); its cyclic trace is 0 (<code>trace_magnusGen_realization_eq_zero</code>),
-matching #4480's Route-B <code>cyclic_trace_kills_iterCommTower</code>.</p>
+matching <a href="https://github.com/litlfred/qou/issues/4480">#4480</a>'s Route-B <code>cyclic_trace_kills_iterCommTower</code>.</p>
 <h2>What stays OPEN (this GAP)</h2>
-<p><code>MilnorExactOrderConjecture</code> (#4471) — the QOU <strong>Markov-trace</strong> deficit
+<p><code>MilnorExactOrderConjecture</code> (<a href="https://github.com/litlfred/qou/issues/4471">#4471</a>) — the QOU <strong>Markov-trace</strong> deficit
 <code>D_A(h) = 1 − τ_A</code> leading coefficient ≠ 0 — is NOT closed. The proved Magnus
 coefficient lives in the off-diagonal <code>(0,A)</code> coordinate; the QOU deficit uses a
 <strong>cyclic Markov trace</strong>, which annihilates that off-diagonal element (Route B).
@@ -1256,8 +1256,8 @@ degree-<code>2(A−1)</code> weight on the A-component Brunnian diagram and show
 Magnus coefficient (large), or (b) leave <code>MilnorExactOrderConjecture</code> /
 <code>BrunnianVassilievBridge</code> instance-less and keep the honest conditional results.
 Do NOT fabricate an instance; do NOT wire <code>μ̄_A = (3/4)(−2)^{A−3}</code> as canonical
-(it is MEASURED, #4480).</p>
-<p>--- 2026-08-29/30 A=5 CONFIRMS the recursion (PR #6077) ---
+(it is MEASURED, <a href="https://github.com/litlfred/qou/issues/4480">#4480</a>).</p>
+<p>--- 2026-08-29/30 A=5 CONFIRMS the recursion (<a href="https://github.com/litlfred/qou/pull/6077">PR #6077</a>) ---
 A=4 tight slice PROVED in Lean (borromean4_tight_slice, lean-direct exit 0, axiom-clean;
 convention D, cofactor(0)=-3/2). Candidate recursion D_{A+1}=-h^2(h^2+2)D_A read off A=3,A=4.
 NOW: exact convention-D A=5 computed (milnor_a5_a6_recursion_test.py) — D_5 == -h^2(h^2+2)*D_4
@@ -1277,7 +1277,7 @@ This REDUCES MilnorExactOrderConjecture nonvanishing from 'needs weight-system b
 deficit obeys this 1-line recursion' (4-pt verified). REMAINING OPEN (the instance): structural
 TL/Jones-Wenzl derivation of the -h^2(h^2+2)=-h^2</em>(q^2+q^-2) strand-addition factor. Not
 fabricated; conditional result only.</p>
-<p>--- 2026-08-30 operator-level derivation of -h^2(h^2+2) (PR #6077) ---
+<p>--- 2026-08-30 operator-level derivation of -h^2(h^2+2) (<a href="https://github.com/litlfred/qou/pull/6077">PR #6077</a>) ---
 Derived the recursion MECHANISM in the spin-1/2 rep (= convention D, verified C0). Verified as
 matrices (C2): rho(w_{A+1}) = 1 + q^2 h e_A - h q^-2 We_AW^-1 - h^2 We_AW^-1 e_A; the SOLE
 w_A-dependent term carries coeff exactly -h^2. qtr of it reproduces D_{A+1}=-h^2(h^2+2)D_A
@@ -1287,10 +1287,10 @@ REFUTED by the probe (messy rational, not affine) - the recursion is the full 4-
 Caught pre-durable; Lean+PR unaffected. STATUS: -h^2 derived at operator level; the (h^2+2)
 trace-assembly + forall-A Brunnian induction (a concrete TL statement, NOT the weight-system
 bridge) remain open. No instance.</p>
-<p>--- 2026-08-30 MERGED (#6077 f50bd72b03) + ∀A reduction ---
-PR #6077 rebase-merged to main: A=4 slice PROVED, recursion verified A=3-6, reduction Lean
+<p>--- 2026-08-30 MERGED (<a href="https://github.com/litlfred/qou/issues/6077">#6077</a> f50bd72b03) + ∀A reduction ---
+<a href="https://github.com/litlfred/qou/pull/6077">PR #6077</a> rebase-merged to main: A=4 slice PROVED, recursion verified A=3-6, reduction Lean
 (recursion=>∀A tight slice) proved, operator-level -h^2(h^2+2) derivation (A=3). Also carried
-the dp32 Magnus commits (MagnusPairingSignStructure.lean) -> #6057 now redundant (noted there).</p>
+the dp32 Magnus commits (MagnusPairingSignStructure.lean) -> <a href="https://github.com/litlfred/qou/issues/6057">#6057</a> now redundant (noted there).</p>
 <p>∀A PROOF PROGRESS (milnor_recursion_forall_A_reduction_probe.py, verified A=3,4): 3 of 4 qtr-terms
 proven A-INDEPENDENT ([2]^A): T1 loop-closure, T2 via [rho(braid),mu]=0, T3 scalar q^2h-hq^-2=h^2[2].
 Recursion collapses EXACTLY to ONE identity (star-star): qtr_{A+1}(W e_A W^-1 e_A)=[2]^{A+1}(1-u)+u[2]qtr_A(W0),
@@ -1298,7 +1298,7 @@ u=q^2+q^-2. HONEST: an earlier conditional-expectation reduction of star-star's 
 (verification caught it); star-star is for the DIRECT 4th-term qtr. Recursive handle
 E_A(w_A^-1)=E_A(b w_{A-1} b^-1)w_{A-1}^-1 verified (A=4). REMAINING: prove star-star ∀A (the single
 open step). NOT yet ∀A-proven; no instance fabricated.</p>
-<h2>2026-08-30 (merged #6135, 3dd1ba12fb) — cap-cup weight corrected to μ⁻¹; (★★) pinned to trace level</h2>
+<h2>2026-08-30 (merged <a href="https://github.com/litlfred/qou/issues/6135">#6135</a>, 3dd1ba12fb) — cap-cup weight corrected to μ⁻¹; (★★) pinned to trace level</h2>
 <p>The ∀A recursion D_{A+1}=−h²(h²+2)D_A is reduced to ONE identity and no further:</p>
 <ul>
 <li>3 of 4 qtr-terms A-independent ∀A (qtr(e_A)=qtr(We_AW⁻¹)=[2]^A; scalar q²h−hq⁻²=h²[2]).</li>
@@ -1348,12 +1348,12 @@ exit 0, axioms {propext,Classical.choice,Quot.sound}):</p>
 ∀A induction composes. STILL OPEN for the instance: the ∀n tensor-power quantum trace, ρ(w_n), and
 the composing induction. No instance fabricated.</p>
 <h2>2026-08-31 — Lean formalization of the instance: bricks landed</h2>
-<p>The ∀A recursion is PROVED mathematically (#6217) and being formalized toward the
+<p>The ∀A recursion is PROVED mathematically (<a href="https://github.com/litlfred/qou/issues/6217">#6217</a>) and being formalized toward the
 BrunnianDeficitRecursion instance (no instance fabricated). Progress:</p>
 <ul>
-<li>#6228 DeficitRecursionReduction (merged): field-algebra core — (I)+Q-recursion ⇒ D-recursion,
+<li><a href="https://github.com/litlfred/qou/issues/6228">#6228</a> DeficitRecursionReduction (merged): field-algebra core — (I)+Q-recursion ⇒ D-recursion,
 sorry-free, generic field.</li>
-<li>#6268 TemperleyLiebSpinHalf (merged): BRICK 1 — concrete spin-½ TL relations (e=q−R, e²=[2]e,
+<li><a href="https://github.com/litlfred/qou/issues/6268">#6268</a> TemperleyLiebSpinHalf (merged): BRICK 1 — concrete spin-½ TL relations (e=q−R, e²=[2]e,
 ptr_{μ⁻¹}(e)=1 the cap-cup crux, ptr_μ(e)=diag(q⁻²,q²), band σ²=q²−he + inverse). sorry-free.</li>
 <li>BRICK 2 (in progress, this branch): the ∀n weighted quantum trace — Kronecker multiplicativity
 qtr_{D₁⊗D₂}(X₁⊗X₂)=qtr(X₁)·qtr(X₂) and the loop tower qtr(1)=[2]^n. These are the two
@@ -1388,16 +1388,16 @@ connect to HeckeRep/MarkovTrace; brick2 qtr_kron OVERLAPS MarkovTraceMultiplicat
 forced (my model vs HeckeRep).</li>
 </ul>
 <p>Verdict: brick 3 crux ≈ 'formalise the TL/Hecke Markov-trace REPRESENTATION on tensor powers' — a
-multi-session project buying assurance not new math (recursion already proved+certified #6217). DEFER.
+multi-session project buying assurance not new math (recursion already proved+certified <a href="https://github.com/litlfred/qou/issues/6217">#6217</a>). DEFER.
 Bank bricks 1-2. If pursued: (3a) pick track + bridge qtr_kron↔markovTrace_kronecker; (3b) e_i on
-V^⊗n ∀n (R2 crux); (3c) w_n tower; (3d) (I)+cap-cup+induction, close via #6228 glue. Instance stays
+V^⊗n ∀n (R2 crux); (3c) w_n tower; (3d) (I)+cap-cup+induction, close via <a href="https://github.com/litlfred/qou/issues/6228">#6228</a> glue. Instance stays
 unfabricated (honest open state).</p>
 <h2>Brick-3 RE-ROAST (2026-09-03) — DEFER stands, gap sharpened</h2>
-<p>Re-ran the 2026-08-31 brick-3 roast against machinery landed since (TwoRowStratum, TwoRowCapDerived, MagnusHookExteriorPower, MarkovWeightValueTransport, R5 qtr_kron→trace_kron #6425). Audit: docs/audits/2026-09-03-milnor-brick3-reroast.md.</p>
-<p>VERDICT: DEFER still stands. R2 crux (concrete evaluable ρ(w_n) on V^⊗n + μ-weighted qtr) NOT filled — TwoRowStratum is a surjection STATEMENT (pre-Archimedean stub, no Mathlib Partition API); MagnusHookExteriorPower explicitly disclaims the concrete word rep ('outside Mathlib, numerical'); grep for a concrete reduced-Burau matrix def / two-row→2-dim sl2 evaluable rep returned EMPTY. BrunnianDeficitRecursion instance stays UNFABRICATED (honest open state; recursion proved+certified #6217, only Lean witness deferred).</p>
-<p>BUT landscape shifted: (1) TwoRowCapDerived shrinks target to ≤2-row characters (exact ≥3-row vanishing), which reduce to 2-dim sl2; (2) lighter route now exists — reduced-Burau exterior-power character columns + landed esymm generating function (MagnusHookExteriorPower.prod_one_add_mul_eq_sum_esymm) + ≤2-row cap, avoiding the full 2^n V^⊗n operator; (3) R5 retired (#6425).</p>
-<p>SHARPENED RESIDUAL GAP: Lean-derive w_n's two-row/reduced-Burau surviving spectrum ∀n, feed through esymm gen-fn + cap to reconstruct Q_n, close via DeficitRecursionReduction (#6228) glue. Upstream: qou-o6ov two-row character machinery (tr_{(k,1^{n-k})}=q^{L(1-j)}e_j). Smaller than 'all of R2'; still real work (position-indexed e_{n-1} on reduced space ∀n + Brunnian-word spectrum recursion).</p>
-<h2>Brick 3 MINIMAL WEDGE landed (2026-09-03, PR #6466)</h2>
+<p>Re-ran the 2026-08-31 brick-3 roast against machinery landed since (TwoRowStratum, TwoRowCapDerived, MagnusHookExteriorPower, MarkovWeightValueTransport, R5 qtr_kron→trace_kron <a href="https://github.com/litlfred/qou/issues/6425">#6425</a>). Audit: docs/audits/2026-09-03-milnor-brick3-reroast.md.</p>
+<p>VERDICT: DEFER still stands. R2 crux (concrete evaluable ρ(w_n) on V^⊗n + μ-weighted qtr) NOT filled — TwoRowStratum is a surjection STATEMENT (pre-Archimedean stub, no Mathlib Partition API); MagnusHookExteriorPower explicitly disclaims the concrete word rep ('outside Mathlib, numerical'); grep for a concrete reduced-Burau matrix def / two-row→2-dim sl2 evaluable rep returned EMPTY. BrunnianDeficitRecursion instance stays UNFABRICATED (honest open state; recursion proved+certified <a href="https://github.com/litlfred/qou/issues/6217">#6217</a>, only Lean witness deferred).</p>
+<p>BUT landscape shifted: (1) TwoRowCapDerived shrinks target to ≤2-row characters (exact ≥3-row vanishing), which reduce to 2-dim sl2; (2) lighter route now exists — reduced-Burau exterior-power character columns + landed esymm generating function (MagnusHookExteriorPower.prod_one_add_mul_eq_sum_esymm) + ≤2-row cap, avoiding the full 2^n V^⊗n operator; (3) R5 retired (<a href="https://github.com/litlfred/qou/issues/6425">#6425</a>).</p>
+<p>SHARPENED RESIDUAL GAP: Lean-derive w_n's two-row/reduced-Burau surviving spectrum ∀n, feed through esymm gen-fn + cap to reconstruct Q_n, close via DeficitRecursionReduction (<a href="https://github.com/litlfred/qou/issues/6228">#6228</a>) glue. Upstream: <a href="../qou-o6ov/">qou-o6ov</a> two-row character machinery (tr_{(k,1^{n-k})}=q^{L(1-j)}e_j). Smaller than 'all of R2'; still real work (position-indexed e_{n-1} on reduced space ∀n + Brunnian-word spectrum recursion).</p>
+<h2>Brick 3 MINIMAL WEDGE landed (2026-09-03, <a href="https://github.com/litlfred/qou/pull/6466">PR #6466</a>)</h2>
 <p>The R2 crux (concrete evaluable ρ(w_n)) is now supplied at the base case n=3, lean-direct exit 0 + axiom-clean. File QOU.MassTheory.BrunnianWordN3TwoRow (generic Field, sorry-free):</p>
 <ul>
 <li>w₃ = [A₀₁,A₁₂] = [σ₁²,σ₂²] in B₃, evaluated in the 2-dim reduced-Burau / (2,1) two-row irrep (the sorry-free heckeGen1/2 of GermRootVectorGaugeFixing) — the FIRST concrete ρ(w) in the arc.</li>
@@ -1405,10 +1405,10 @@ unfabricated (honest open state).</p>
 <li>deficitA3_eq_closed_form: Schur–Weyl reconstruction [4]·χ^{(3)}+[2]·χ^{(2,1)} + D₃=1−qtr/[2]³ reproduces EXACTLY the certified D₃=h⁴(h²+3)/(h²+4). The concrete word closes to the certified recursion at A=3.</li>
 </ul>
 <p>HONEST SEAM: Schur–Weyl duality itself ([4],[2] qdim weights, χ^{(3)}=1) is CITED as the def of survivingQTrace, not proved in Lean (Mathlib has no ribbon cat / quantum trace). BrunnianDeficitRecursion instance stays UNFABRICATED.</p>
-<p>REMAINING (∀n body, still open): position-indexed e_{n-1} on the reduced (≤2-row) space ∀n + the Brunnian-word spectrum recursion. Upstream: qou-o6ov two-row character machinery. Blocked on the same categorical-trace infra gap as R2 (Jones/quantum-trace not in Mathlib) for the general-n closure.</p>
-<h2>Note from qou-y98b (PR #6493, 2026-09-03) — your A=4 producer hardcodes the q0 pin</h2>
+<p>REMAINING (∀n body, still open): position-indexed e_{n-1} on the reduced (≤2-row) space ∀n + the Brunnian-word spectrum recursion. Upstream: <a href="../qou-o6ov/">qou-o6ov</a> two-row character machinery. Blocked on the same categorical-trace infra gap as R2 (Jones/quantum-trace not in Mathlib) for the general-n closure.</p>
+<h2>Note from <a href="../qou-y98b/">qou-y98b</a> (<a href="https://github.com/litlfred/qou/pull/6493">PR #6493</a>, 2026-09-03) — your A=4 producer hardcodes the q0 pin</h2>
 <p>Not a request for action; a finding this arc should own the decision on.</p>
-<p><strong>What I found.</strong> <code>computations/deltalambda/milnor_a4_deficit_h_form.py</code>
+<p><strong>What I found.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/milnor_a4_deficit_h_form.py"><code>computations/deltalambda/milnor_a4_deficit_h_form.py</code></a>
 (08bcf2524f, "exact A=4 Brunnian deficit in convention-D h-form") sets its
 substrate modulus from a literal rather than from <code>q_parameter</code>:</p>
 <pre><code>Q0 = sp.Rational("2584370278640139188197914756009",
@@ -1428,11 +1428,11 @@ probe's own comparison resolution — it checks against
 <code>producer_tauL4 = sp.Rational(1000145898, 1000000000)</code>, nine digits. Everything
 downstream of the substitution is exact sympy. I could not construct a way for
 this to move the A=3 validation or the A=4 outcome.</p>
-<p><strong>What I did, and deliberately did not do.</strong> PR #6493 adds a producer-side
+<p><strong>What I did, and deliberately did not do.</strong> <a href="https://github.com/litlfred/qou/pull/6493">PR #6493</a> adds a producer-side
 <code>q0Anchor: "proton"</code> with the above as its <code>q0AnchorReason</code>, so the witness
 stops being unstamped and records its own provenance honestly. I did <strong>not</strong>
 route the file through <code>q_parameter</code>, because that would move a committed number
-inside your live arc and #6493 has no mandate here.</p>
+inside your live arc and <a href="https://github.com/litlfred/qou/issues/6493">#6493</a> has no mandate here.</p>
 <p><strong>The decision, and it is yours:</strong></p>
 <ul>
 <li><strong>Leave it.</strong> Costs nothing, changes nothing, and the declaration now says
@@ -1444,14 +1444,14 @@ re-checking it by hand at the next re-pin.</li>
 <code>Q0 = sp.Rational(Q_50_DIGIT_STR)</code> or the exact rational of it). Costs one
 line plus a re-run of this producer; the recorded numbers shift by ~1e-16 at
 most and no assertion of yours is near that. Buys immunity to re-pinning and
-matches what qou-aj91 is doing across the corpus. Risk: it does perturb a
+matches what <a href="../qou-aj91/">qou-aj91</a> is doing across the corpus. Risk: it does perturb a
 committed witness in an arc under active development, which is why I am not
 doing it unasked.</li>
 <li><strong>Rename the field</strong> <code>q0_pin_exact_rational</code> -> <code>q0_pin_rational_16dp</code>, with
 or without either of the above. Nearly free; removes the only genuinely
 misleading part.</li>
 </ul>
-<p><strong>Default if you do nothing:</strong> the declaration from #6493 stands, the witness is
+<p><strong>Default if you do nothing:</strong> the declaration from <a href="https://github.com/litlfred/qou/issues/6493">#6493</a> stands, the witness is
 stamped <code>proton</code> with the provenance spelled out, and nothing else changes.</p>
 <p><strong>My judgement (not a finding):</strong> route it, on the next occasion you touch this
 producer for a substantive reason rather than as a separate errand. The
@@ -1464,11 +1464,11 @@ artifact, and grep finds no other producer or content block reading it.</p>
 <h2>Progress Update (Round 93 — lane-cf11)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/FaithfulWindowAndPretzelWronskianBrick.lean</code> with 80-dps probe <code>computations/probes/faithful_window_and_pretzel_wronskian_brick_probe.py</code> and witness <code>computations/probes/faithful-window-and-pretzel-wronskian-brick.witness.json</code>.</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8353">https://github.com/litlfred/qou/pull/8353</a> (<code>feat/qou-b9cj-uir6-upbq-v1eu-v4in-v7ro</code>, HEAD <code>026764a8eae99d01d2339d820089a669110ba022</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8353">https://github.com/litlfred/qou/pull/8353</a> (<code>feat/qou-b9cj-uir6-upbq-v1eu-v4in-v7ro</code>, HEAD <a href="https://github.com/litlfred/qou/commit/026764a8eae99d01d2339d820089a669110ba022"><code>026764a8eae99d01d2339d820089a669110ba022</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8353, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-03: "beans(qou-v7ro): brick 3 minimal wedge landed — first concrete ρ(w₃), closes to certified D₃"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8353">#8353</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-03: "beans(<a href="./">qou-v7ro</a>): brick 3 minimal wedge landed — first concrete ρ(w₃), closes to certified D₃"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

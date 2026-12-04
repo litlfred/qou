@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:35:00Z">2026-08-08 09:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:17Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ the corpus since 2026-08-01 and drove a staged attack plan. Reading RSZ §3.3
 showed the pivotal step inverts the meaning of the central parameter: RSZ p.38
 defines <code>d := mu_2 - mu_1 in N</code> (the DIFFERENCE of two consecutive slopes), not
 the denominator of one slope, and §3.3 is titled "in the case of INTEGRAL
-SLOPES". See <code>qou-qbp5</code>.</p>
+SLOPES". See <a href="../qou-qbp5/"><code>qou-qbp5</code></a>.</p>
 <p><strong>Prose citations do not typecheck. Typed statements do.</strong> Had the cited
 assertions been Lean declarations with their hypotheses as binders, applying them
 to a single non-integral slope would have failed to elaborate. That is the point
@@ -1243,7 +1243,7 @@ DEFINITION <code>rszIsoformalDim</code>, plus the theorem that it is <strong>0 w
 lemma, not a remark.</li>
 <li><code>rszLevel mu1 mu2 := mu2 - mu1</code> as a def with the two-slope arity visible in
 the signature. A single slope simply cannot be supplied to it.</li>
-<li>The kernel recurrence + growth -- <strong>ALREADY DONE</strong> (<code>qou-qbk1</code>,
+<li>The kernel recurrence + growth -- <strong>ALREADY DONE</strong> (<a href="../qou-qbk1/"><code>qou-qbk1</code></a>,
 <code>QBorelKernelLevel</code>). Cross-reference rather than redo.</li>
 </ol>
 <p><strong>Tier B — external results, §3b conditional classes.</strong> RSZ's classification
@@ -1267,16 +1267,16 @@ class, because it would have passed the very misuse this bean exists to prevent.
 RSZ. Start with the four above (three Tier A, plus the §3.3 hypothesis class),
 since those are exactly the ones the C1 chain leaned on.</p>
 <h2>Cross-refs</h2>
-<p><code>qou-qbp5</code> (the objection this came from), <code>qou-qbk1</code> (S0, done),
-<code>qou-qbg2</code> (S1, interpretation withdrawn), <code>qou-qbq6</code> (A1,A2, blocked).
-Plan: <code>docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md</code>.</p>
-<h2>Progress Update (2026-11-16 — Round 48, PR #8165)</h2>
+<p><a href="../qou-qbp5/"><code>qou-qbp5</code></a> (the objection this came from), <a href="../qou-qbk1/"><code>qou-qbk1</code></a> (S0, done),
+<a href="../qou-qbg2/"><code>qou-qbg2</code></a> (S1, interpretation withdrawn), <a href="../qou-qbq6/"><code>qou-qbq6</code></a> (A1,A2, blocked).
+Plan: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md"><code>docs/audits/2026-08-08-w2-stokes-qborel-attack-plan.md</code></a>.</p>
+<h2>Progress Update (2026-11-16 — Round 48, <a href="https://github.com/litlfred/qou/pull/8165">PR #8165</a>)</h2>
 <ul>
 <li>Extended <code>folio/quantum-observable-universe/lean/QOU/MathlibExt/RSZIsoformalInterface.lean</code> with Tier A positivity lemmas <code>rszLevel_pos_of_integralSlopeSetting</code> and <code>rszIsoformalDim_two_pos</code> plus the Tier B §3b conditional class <code>RSZIsoformalClassification</code> (<code>extends IntegralSlopeSetting k μ</code>) and <code>rszIsoformalDim_pos_of_classification_two</code> (<code>0</code> <code>sorry</code>).</li>
-<li>Opened PR <code>litlfred/qou#8165</code> (<code>cf010d07bb34f2e3118733212559b61ede4b8cc4</code>) with <code>ready-to-merge</code> + <code>release</code> labels.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/issues/8165"><code>litlfred/qou#8165</code></a> (<a href="https://github.com/litlfred/qou/commit/cf010d07bb34f2e3118733212559b61ede4b8cc4"><code>cf010d07bb34f2e3118733212559b61ede4b8cc4</code></a>) with <code>ready-to-merge</code> + <code>release</code> labels.</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>9dd5e021cb</code> (port #8165): Cited RSZ assertions and <code>RSZIsoformalClassification</code> encoded with Tier A positivity lemmas (<code>0 sorry</code>) in <code>QOU/MathlibExt/RSZIsoformalInterface.lean</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/9dd5e021cb"><code>9dd5e021cb</code></a> (port <a href="https://github.com/litlfred/qou/issues/8165">#8165</a>): Cited RSZ assertions and <code>RSZIsoformalClassification</code> encoded with Tier A positivity lemmas (<code>0 sorry</code>) in <code>QOU/MathlibExt/RSZIsoformalInterface.lean</code>.</p>
 
 
 </section>

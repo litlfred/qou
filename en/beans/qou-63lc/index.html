@@ -1216,12 +1216,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The measurement</h2>
-<p><code>computations/f64_into_mpmath_audit.py</code> on <code>origin/main</code> (2026-09-03):</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> on <code>origin/main</code> (2026-09-03):</p>
 <pre><code>LAUNDERED — mpf(str(&#x3C;f64>)): 34 file(s), 38 site(s). These are defects.
 </code></pre>
 <p><strong>It was ZERO earlier the same day.</strong> The last site
-(<code>em_selfenergy_coupling_target_probe.py:65</code>) was drained in <code>01de469085</code>,
-merged to main in #6282 (<code>e2f6a1a76d</code>), and the audit printed
+(<code>em_selfenergy_coupling_target_probe.py:65</code>) was drained in <a href="https://github.com/litlfred/qou/commit/01de469085"><code>01de469085</code></a>,
+merged to main in <a href="https://github.com/litlfred/qou/issues/6282">#6282</a> (<a href="https://github.com/litlfred/qou/commit/e2f6a1a76d"><code>e2f6a1a76d</code></a>), and the audit printed
 <code>LAUNDERED — none.</code> immediately after.</p>
 <h3>When the 34 arrived</h3>
 <pre><code>first-added date    files
@@ -1231,7 +1231,7 @@ merged to main in #6282 (<code>e2f6a1a76d</code>), and the audit printed
 2026-09-02              4
 </code></pre>
 <p><strong>33 of 34 landed in the last three days.</strong> 23 of 34 are in
-<code>computations/probes/</code>.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>.</p>
 <h3>Verified real, not a detector artifact</h3>
 <p>Checked a sample by hand rather than trusting the count — twice today a
 detector in this repo has mis-fired on me:</p>
@@ -1244,7 +1244,7 @@ mpf(str(Q))  = 1.1099785827513808              17 real digits
 q_at(40)     = 1.109978582751380807591669095610768879874
 </code></pre>
 <p>At <code>dps = 40</code> that is <strong>23 fabricated zeros</strong> presented as significant. The fix
-is one line at the import — <code>q_at(mp.dps)</code> — exactly as in <code>01de469085</code>.</p>
+is one line at the import — <code>q_at(mp.dps)</code> — exactly as in <a href="https://github.com/litlfred/qou/commit/01de469085"><code>01de469085</code></a>.</p>
 <h3>Why this is the specific pattern a standing directive exists for</h3>
 <p>AGENTS.md §"PROBES ARE NOT EXEMPT" (STRICT, <strong>owner directive 2026-08-18</strong>):</p>
 <blockquote>
@@ -1271,12 +1271,12 @@ any conclusion moves.</li>
 </ul>
 <h3>How it was found</h3>
 <p>Incidentally, running <code>precision-gates.sh --changed</code> as the pre-commit preflight
-on an unrelated <code>qou-cds1</code> commit. The gate is doing its job; nothing on my
+on an unrelated <a href="../qou-cds1/"><code>qou-cds1</code></a> commit. The gate is doing its job; nothing on my
 branch is implicated (neither new file appears in any red section). Worth noting
 that the gate is <code>workflow_dispatch</code>-only per the 2026-06-30 Actions directive,
 so <strong>nothing runs it on a push</strong> — these 34 landed without it firing once.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-b7cf</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same title/measurement; qou-b7cf in-progress carries PR #6489
+<p>Duplicate of <a href="../qou-b7cf/"><code>qou-b7cf</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] same title/measurement; <a href="../qou-b7cf/">qou-b7cf</a> in-progress carries <a href="https://github.com/litlfred/qou/pull/6489">PR #6489</a>
 Content is untouched; only this work item is closed.</p>
 
 

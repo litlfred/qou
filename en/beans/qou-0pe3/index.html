@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:17:07Z">2026-08-21 15:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:12Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the TL-arc Lean infrastructure survey, PR #5352, branch claude/tl-arc-lean-infra-2026-08-21. Ledger: docs/audits/2026-08-21-tl-arc-lean-infra-ledger.md, gap F2-b.</p>
+<p>Found by the TL-arc Lean infrastructure survey, <a href="https://github.com/litlfred/qou/pull/5352">PR #5352</a>, branch claude/tl-arc-lean-infra-2026-08-21. Ledger: docs/audits/2026-08-21-tl-arc-lean-infra-ledger.md, gap F2-b.</p>
 <p>An assumption stands where a proof is two files away, and a type collision is the
 only thing in between.</p>
 <p>THE ASSUMPTION.
@@ -1262,16 +1262,16 @@ an assumed one. Discharging SpechtDimension converts one of the front's four
 ingredients from ASSUMED to PROVED. This is legitimate -- supplying a genuine
 instance from a proved definition -- and is the opposite of the anti-laundering
 concern, which forbids manufacturing a class to close a gap.</p>
-<p>RELATED, and check before starting: qou-9ojy ('WIRE: burnside bridge (1)
+<p>RELATED, and check before starting: <a href="../qou-9ojy/">qou-9ojy</a> ('WIRE: burnside bridge (1)
 dimIrrep=numSYT') may be stale -- dimIrrep_eq_numSYT is proved on main as of
-9c6e9834cb. qou-r0jg / qou-oh6k carry the OTHER burnside half, Σ dimIrrep² = n!,
+9c6e9834cb. <a href="../qou-r0jg/">qou-r0jg</a> / <a href="../qou-oh6k/">qou-oh6k</a> carry the OTHER burnside half, Σ dimIrrep² = n!,
 which front 2 also needs and which is still open.</p>
-<p>Ported 2026-11-15, when PR #5352 was closed on the owner's decision. It is still live on <code>main</code> <code>0d3ee898f</code>: <code>class SpechtDimension</code> is still at <code>QOU/Hecke/Wedderburn.lean:58</code>. The ledger it cites came along as a dated record. Its paths say <code>content/…</code>, which is now <code>folio/…</code>. The sibling bean <code>qou-a4dr</code> (PUnit global instances) was NOT ported, because <code>main</code> fixed it on 2026-08-23 (<code>triv_hecke</code> is now a <code>def</code>, see <code>QOU/Mathlib/HeckeAlgebra.lean</code>).</p>
+<p>Ported 2026-11-15, when <a href="https://github.com/litlfred/qou/pull/5352">PR #5352</a> was closed on the owner's decision. It is still live on <code>main</code> <a href="https://github.com/litlfred/qou/commit/0d3ee898f"><code>0d3ee898f</code></a>: <code>class SpechtDimension</code> is still at <code>QOU/Hecke/Wedderburn.lean:58</code>. The ledger it cites came along as a dated record. Its paths say <code>content/…</code>, which is now <code>folio/…</code>. The sibling bean <code>qou-a4dr</code> (PUnit global instances) was NOT ported, because <code>main</code> fixed it on 2026-08-23 (<code>triv_hecke</code> is now a <code>def</code>, see <code>QOU/Mathlib/HeckeAlgebra.lean</code>).</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-1oif</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<h3>Progress (Round 71 — PR litlfred/qou#8300)</h3>
+<p>Parent <code>(none)</code> → <a href="../qou-1oif/"><code>qou-1oif</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h3>Progress (Round 71 — PR <a href="https://github.com/litlfred/qou/issues/8300">litlfred/qou#8300</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8300</code> (<code>feat/round71-deltalambda-idempotent-ajtrefoil-n5-gbdepth-43c1</code>, Commit 1 <code>a2b0ac0a51416e015d2c71b026de5cf8836daab0</code>, Head <code>432940fd4ad329afd23f7d920528ba787ac8691a</code>, <code>scriptHash: 06c965f4587d</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8300"><code>litlfred/qou#8300</code></a> (<code>feat/round71-deltalambda-idempotent-ajtrefoil-n5-gbdepth-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/a2b0ac0a51416e015d2c71b026de5cf8836daab0"><code>a2b0ac0a51416e015d2c71b026de5cf8836daab0</code></a>, Head <a href="https://github.com/litlfred/qou/commit/432940fd4ad329afd23f7d920528ba787ac8691a"><code>432940fd4ad329afd23f7d920528ba787ac8691a</code></a>, <code>scriptHash: 06c965f4587d</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

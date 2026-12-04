@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a1lw/">Session: drain the OLD-MUON (CODATA 2018) B-population witnesses</a> <code>qou-a1lw</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a1lw/">Session: drain the OLD-MUON (CODATA 2018) B-population witnesses</a> <a href="../qou-a1lw/"><code>qou-a1lw</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-a1lw/">Session: drain the OLD-MUON (CODATA 2018) B-population witnesses</a> <code>qou-a1lw</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-a1lw/">Session: drain the OLD-MUON (CODATA 2018) B-population witnesses</a> <a href="../qou-a1lw/"><code>qou-a1lw</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T15:43:19Z">2026-08-28 15:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T17:27:33Z">2026-08-30 17:27 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>computations/probes/lambda_scale_homflypt_skein_recursion_probe.py fails with ModuleNotFoundError: No module named 'lambda_scale_alt_g_skein_polynomial_direct'. Verified: that module exists NOWHERE in the tree; the only occurrences of the name are three docstring mentions inside the failing file itself, describing it as the 'Strategy G predecessor'. Either it was deleted or it was never committed. Its witness carries the OLD-MUON value B and cannot be drained until this is resolved. Found by the B-population sweep, PR #5889.</p>
+<p>computations/probes/lambda_scale_homflypt_skein_recursion_probe.py fails with ModuleNotFoundError: No module named 'lambda_scale_alt_g_skein_polynomial_direct'. Verified: that module exists NOWHERE in the tree; the only occurrences of the name are three docstring mentions inside the failing file itself, describing it as the 'Strategy G predecessor'. Either it was deleted or it was never committed. Its witness carries the OLD-MUON value B and cannot be drained until this is resolved. Found by the B-population sweep, <a href="https://github.com/litlfred/qou/pull/5889">PR #5889</a>.</p>
 <h2>2026-08-30 — CLOSED. Rebuilt from in-repo compute; the muon-B witness drained</h2>
-<p><code>homflypt_borromean_at_az</code> now lives in <code>computations/homflypt_engine.py</code>
-(<code>b4e2be5517</code>) and the probe imports it from there.</p>
+<p><code>homflypt_borromean_at_az</code> now lives in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/homflypt_engine.py"><code>computations/homflypt_engine.py</code></a>
+(<a href="https://github.com/litlfred/qou/commit/b4e2be5517"><code>b4e2be5517</code></a>) and the probe imports it from there.</p>
 <p><strong>Derived, not transcribed.</strong> <code>homflypt_from_braid</code> refuses <code>n_strands >= 3</code> by
 design and names its own replacement in the refusal message, so the new function
 delegates to <code>homfly_skein_braid.homfly([1,-2,1,-2,1,-2], 3)</code>:</p>

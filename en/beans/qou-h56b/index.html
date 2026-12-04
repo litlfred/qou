@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:25:51Z">2026-08-21 15:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while scoping the TL_n route for the Wenzl 1988 discharge (PR #5358).
+<p>Found while scoping the TL_n route for the Wenzl 1988 discharge (<a href="https://github.com/litlfred/qou/pull/5358">PR #5358</a>).
 Not on the Wenzl path, so not fixed there.</p>
 <p>Three distinct objects share the name:</p>
 <table>
@@ -1239,7 +1239,7 @@ Not on the Wenzl path, so not fixed there.</p>
 </tr>
 <tr>
 <td><code>Mathlib.WedderburnDecomposition</code></td>
-<td><code>Mathlib/HeckeAlgebra.lean:118</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean#L118"><code>Mathlib/HeckeAlgebra.lean:118</code></a></td>
 <td>class with Prop-VARIABLE fields</td>
 </tr>
 <tr>
@@ -1269,14 +1269,14 @@ corpus's only algebra-attached Ocneanu weight — is an unconstructed class fiel
 statable: the idempotents and the carrier are already in scope), and drop
 <code>triv_wedderburn</code>. Renaming at least one of the three is a separate call.</p>
 <h2>2026-08-30 — the "registered global trivial instance" half is FIXED; the class shape is not</h2>
-<p>Re-measured while answering a #6097 coordination comment on PR #6053.</p>
+<p>Re-measured while answering a <a href="https://github.com/litlfred/qou/issues/6097">#6097</a> coordination comment on <a href="https://github.com/litlfred/qou/pull/6053">PR #6053</a>.</p>
 <p><strong>Stale:</strong> <em>"<code>instance triv_wedderburn</code> … discharges it globally with <code>True</code> over
 <code>carrier := PUnit</code>. So the class … is found automatically by typeclass search."</em>
 Both <code>triv_hecke</code> and <code>triv_wedderburn</code> have been <strong>demoted from <code>instance</code> to
 <code>def</code></strong>, and the demotion is documented in the file itself with a measured blast
 radius — <em>"<strong>one</strong> error, <code>triv_wedderburn</code> below, fixed in place. Nothing else in
 the corpus depended on the global resolution"</em> — plus a probe at
-<code>docs/audits/2026-08-23-trivial-global-instance-probe.lean</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-trivial-global-instance-probe.lean"><code>docs/audits/2026-08-23-trivial-global-instance-probe.lean</code></a>.</p>
 <p>Verified: <code>grep -rnE "^\s*(noncomputable )?instance.*(IwahoriHeckeAlgebra|WedderburnDecomposition)"</code>
 over <code>content/</code> returns <strong>no live instance</strong> of either. So <code>#synth</code> no longer
 finds a trivial witness, and the specific inertness this bean was opened for is
@@ -1299,7 +1299,7 @@ there is no <code>sorry</code>, no <code>axiom</code>, no <code>: True := trivia
 vacuity audit to catch. This is §3b-cond point 5 (the class must axiomatise
 <em>hypotheses</em>, not carry its conclusion as a field) and §3b-tax
 <code>proof-claims-unencoded</code>, at the level of a whole file.</p>
-<p><strong>Cross-reference.</strong> #6097 machine-checked the same disease one class over, in
+<p><strong>Cross-reference.</strong> <a href="https://github.com/litlfred/qou/issues/6097">#6097</a> machine-checked the same disease one class over, in
 <code>QOU.Hecke.WedderburnDecomp</code>: <code>yLambda_not_pinned</code> exhibits, for every nonzero
 rational <code>c</code>, an instance with <code>y_lambda lam = c</code> at every partition — because
 <code>block_scaling</code> constrains a <em>product</em> of two free fields, <code>χ^λ</code> being a field
@@ -1307,9 +1307,9 @@ rather than a computed trace. That one is <strong>live</strong>; this one's live
 already drained.</p>
 <p><strong>What would actually fix it, and its prerequisite.</strong> <code>χ^λ</code> has to become
 <code>Matrix.trace (ρ_λ x)</code> for <code>ρ_λ : H_n(q) → M_{f^λ}(R)</code>, and the Hoefsmit /
-seminormal construction of <code>ρ_λ</code> is given by the action on <code>T_w</code>. PR #6053's
+seminormal construction of <code>ρ_λ</code> is given by the action on <code>T_w</code>. <a href="https://github.com/litlfred/qou/pull/6053">PR #6053</a>'s
 <code>basisTwOfField</code> is that prerequisite, now available over a field. Two cautions
-recorded by #6097 and worth keeping: Mathlib's
+recorded by <a href="https://github.com/litlfred/qou/issues/6097">#6097</a> and worth keeping: Mathlib's
 <code>exists_algEquiv_pi_matrix_divisionRing</code> gives an <strong>unindexed</strong> existential
 product of matrix rings and supplies none of the <code>Partition n</code> indexing that is
 the whole difficulty; and <code>QOU.Hecke.SpechtDimension</code> is
@@ -1317,10 +1317,10 @@ the whole difficulty; and <code>QOU.Hecke.SpechtDimension</code> is
 hook-length formula only in its docstring, so <code>f^λ</code> would need tying to <code>λ</code>
 before <code>M_{f^λ}</code> means anything.</p>
 <ul>
-<li>Round 74 (<code>lane-e667</code>): Formalized <code>qou-gd90</code>, <code>qou-gzsp</code>, <code>qou-h56b</code>, <code>qou-hah4</code>, <code>qou-luq7</code> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code> -> <code>ae44845094878bbd65a4bf4b8065339b39d10e57</code>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <code>litlfred/qou#8399</code> (<code>status: in-progress</code>).</li>
+<li>Round 74 (<code>lane-e667</code>): Formalized <a href="../qou-gd90/"><code>qou-gd90</code></a>, <a href="../qou-gzsp/"><code>qou-gzsp</code></a>, <a href="./"><code>qou-h56b</code></a>, <a href="../qou-hah4/"><code>qou-hah4</code></a>, <a href="../qou-luq7/"><code>qou-luq7</code></a> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/90a852e5501c98f68c32c2d227ae5dc2719d5bb6"><code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code></a> -> <a href="https://github.com/litlfred/qou/commit/ae44845094878bbd65a4bf4b8065339b39d10e57"><code>ae44845094878bbd65a4bf4b8065339b39d10e57</code></a>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <a href="https://github.com/litlfred/qou/issues/8399"><code>litlfred/qou#8399</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8399">#8399</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

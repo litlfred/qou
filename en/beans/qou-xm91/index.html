@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured (PR #5082, <code>computations/q0_provenance_audit.py</code>)</h2>
+<h2>Measured (<a href="https://github.com/litlfred/qou/pull/5082">PR #5082</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_provenance_audit.py"><code>computations/q0_provenance_audit.py</code></a>)</h2>
 <p><strong>Do not quote a count from this bean.</strong> Run it:</p>
 <pre><code>python3 computations/q0_provenance_audit.py --json
 </code></pre>
@@ -1259,7 +1259,7 @@ manifest + env. So the mechanism works — the 2453 are witnesses that either
 predate it or are written by a path that bypasses the builder. Which of those,
 per file, is unmeasured and is the first thing to establish.</p>
 <h2>Why it matters more than the muon/proton split</h2>
-<p>The <code>qou-1c4y</code> migration is scoped as "move the ~840 muon witnesses". But for
+<p>The <a href="../qou-1c4y/"><code>qou-1c4y</code></a> migration is scoped as "move the ~840 muon witnesses". But for
 78% of the corpus the anchor is not recorded at all, so "is this muon?" cannot
 be answered from the file — only from its producer. A sweep scoped to the
 labelled ones leaves the large majority in an unknown state, and the unknown
@@ -1277,19 +1277,19 @@ alone. The label must come from a run.</li>
 </ol>
 <h2>Related</h2>
 <ul>
-<li>PR #5082 — the audit, and the derived-label fix that stopped a live
+<li><a href="https://github.com/litlfred/qou/pull/5082">PR #5082</a> — the audit, and the derived-label fix that stopped a live
 flip-flop (the muon label was read from a stale witness whose producer now
 computes the PROTON value).</li>
-<li><code>qou-1c4y</code> — the migration this re-scopes.</li>
-<li>AGENTS.md §"Migration posture" cited bean <code>tnjb</code> for that migration; <code>tnjb</code>
-is a completed dashboard bean. Corrected in #5082.</li>
+<li><a href="../qou-1c4y/"><code>qou-1c4y</code></a> — the migration this re-scopes.</li>
+<li>AGENTS.md §"Migration posture" cited bean <a href="../tnjb/"><code>tnjb</code></a> for that migration; <a href="../tnjb/"><code>tnjb</code></a>
+is a completed dashboard bean. Corrected in <a href="https://github.com/litlfred/qou/issues/5082">#5082</a>.</li>
 </ul>
 <h2>CORRECTION — my framing above was wrong on the central point</h2>
 <p>A dispatched agent measured the split. The headline finding contradicts this
 bean's premise, so read the correction before acting on anything above.</p>
 <h3>The auto-stamp is NOT unconditional. The 78% is mostly BY DESIGN.</h3>
 <p><code>build()</code> stamps <code>q0Anchor</code> only when the producer stem is declared in
-<code>computations/q0_anchor_manifest.json</code> (or <code>QOU_Q0_ANCHOR</code> is set). The code
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> (or <code>QOU_Q0_ANCHOR</code> is set). The code
 says so deliberately:</p>
 <blockquote>
 <p><em>"Undeclared producers are still left unstamped: Q0_ANCHOR_MISSING is a
@@ -1321,11 +1321,11 @@ not a family bug. A per-producer sweep is ~643 edits for ~674 files.</p>
 <h3>Other corrections</h3>
 <ul>
 <li><strong>Cause (a) is 10 files, not the bulk.</strong> The auto-stamp and the manifest
-landed in the SAME commit <code>a4d9906659</code> on <strong>2026-08-10 — five days ago</strong>.
+landed in the SAME commit <a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> on <strong>2026-08-10 — five days ago</strong>.
 Nearly everything predates it, but predating alone does not heal: only a
 declared producer gets stamped on re-run.</li>
 <li><strong>120 files are stale vendored package data</strong> under
-<code>qou-mass/src/qou_mass/data/</code>. Re-running the producer NEVER fixes them —
+<a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/data"><code>qou-mass/src/qou_mass/data/</code></a>. Re-running the producer NEVER fixes them —
 it writes to <code>computations/</code>. Verified: one is frozen at 2026-05-19 while
 its <code>computations/</code> twin was regenerated 2026-07-11 and carries the anchor.</li>
 <li><strong>My count does not reproduce.</strong> Agent measures 3142 tracked / 2458 missing
@@ -1345,14 +1345,14 @@ output (<code>classB_producers.txt</code>, <code>classE_producers.txt</code>,
 <code>q0anchor_missing_classified.json</code>).</p>
 <hr>
 <h2>2026-09-08 — NOT closeable (the revised item is a large open task). Both headline numbers re-measured with their definitions PINNED, as this bean asks.</h2>
-<p>Read for the <code>qou-bstl</code> queue. The tool flagged this on
-<code>b57252a4bd3</code>, <em>"fix(qou-xm91): the false-precision check was comparing strings,
+<p>Read for the <a href="../qou-bstl/"><code>qou-bstl</code></a> queue. The tool flagged this on
+<a href="https://github.com/litlfred/qou/commit/b57252a4bd3"><code>b57252a4bd3</code></a>, <em>"fix(<a href="./">qou-xm91</a>): the false-precision check was comparing strings,
 not numbers"</em> — a commit about a <strong>different</strong> defect in the same area, so the
 flag is cause 2/3 and says nothing about this bean's subject. What follows is the
 measurement it explicitly asks for: <em>"the exact definition needs pinning before
 either number is quoted as a baseline."</em></p>
 <h3>Witness side — real progress, ~18 points</h3>
-<p>Measured two ways on <code>main</code> <code>a61496dbc82</code>, and they agree:</p>
+<p>Measured two ways on <code>main</code> <a href="https://github.com/litlfred/qou/commit/a61496dbc82"><code>a61496dbc82</code></a>, and they agree:</p>
 <table>
 <thead>
 <tr>
@@ -1378,7 +1378,7 @@ either number is quoted as a baseline."</em></p>
 </tbody>
 </table>
 <p>The ±1 is explained rather than noise: it is
-<code>computations/qbeta/qbeta-chain-closed-form.witness.json</code>, which is <strong>0 bytes on
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-chain-closed-form.witness.json"><code>computations/qbeta/qbeta-chain-closed-form.witness.json</code></a>, which is <strong>0 bytes on
 <code>main</code></strong> and restored in this same PR.</p>
 <p><strong>Against this bean's 2453 of 3138 (78.2 %)</strong>: the corpus grew by 564 witnesses
 and the missing count <em>fell</em> by 234, so the rate improved from <strong>78.2 % → 59.9 %</strong>.
@@ -1391,7 +1391,7 @@ NEITHER field                   1974   53.3 %
 </code></pre>
 <p>So the bulk is <strong>neither field</strong>, not a half-populated pair — which matters for
 the fix, because those files were never stamped at all rather than stamped badly.
-(The 239 anchor-without-value are further split in <code>qou-ns02</code>: most are
+(The 239 anchor-without-value are further split in <a href="../qou-ns02/"><code>qou-ns02</code></a>: most are
 <code>independent</code> / <code>comparison</code> / <code>ambiguous</code>, which correctly carry no single
 value; <strong>18</strong> declare a single named pin and omit the value.)</p>
 <h3>Manifest coverage — also improved, and my first count was wrong</h3>
@@ -1426,7 +1426,7 @@ value; <strong>18</strong> declare a single named pin and omit the value.)</p>
 <p><strong>I first reported 3207 / 29.2 % and that is wrong</strong> — it counted every <code>.py</code>
 containing the string, including audits, probes and files that merely name it in
 a comment. Same mention-vs-use error as the <code>sorry</code> counting corrected on
-<code>qou-w0zn</code> today, fifth instance of the class this session. The defensible line
+<a href="../qou-w0zn/"><code>qou-w0zn</code></a> today, fifth instance of the class this session. The defensible line
 is import-plus-call: <strong>2029</strong>, against this bean's 1897 three weeks ago, and
 coverage <strong>21 % → 33.9 %</strong>.</p>
 <p>One thing the old framing does not capture: <strong>253 declared stems are not
@@ -1442,7 +1442,7 @@ under the 2026-09-07 ask-first override it needs owner sign-off before anyone
 starts. What has changed is only that the baseline is now current and its
 definitions are stated.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-6irj</code> (work-plan reorganisation 2026-10-04). Evidence: [B] same defect class: witnesses carry no q0Anchor (2453/78% vs 1924/55%); 6irj names the cause (wrap_legacy never stamps)
+<p>Duplicate of <a href="../qou-6irj/"><code>qou-6irj</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] same defect class: witnesses carry no q0Anchor (2453/78% vs 1924/55%); 6irj names the cause (wrap_legacy never stamps)
 Content is untouched; only this work item is closed.</p>
 
 

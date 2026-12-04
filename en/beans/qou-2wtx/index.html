@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T18:49:51Z">2026-08-24 18:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:23Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1234,10 +1234,10 @@ witness -> cross-check-trM-cw-seminormal.witness.json  allPassed: False
 <p><strong>The committed witness says <code>allPassed: True</code>.</strong> So the producer no longer
 reproduces its own committed result, and the direction is <strong>pass → fail</strong>.</p>
 <h2>The magnitude, and why it is not rounding</h2>
-<p>The witness was last <em>regenerated</em> by <code>6647e7e4ed</code>, whose message records
+<p>The witness was last <em>regenerated</em> by <a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a>, whose message records
 <strong>"all 6 atoms 1ppQ-confirmed (worst 7.28e-49)"</strong>. Today's worst is
 <strong>1.91e+00</strong> — forty-nine orders of magnitude. The two commits that touched the
-witness since (<code>d106e6bad9</code>, <code>4101909790</code>) only stamped provenance; they did not
+witness since (<a href="https://github.com/litlfred/qou/commit/d106e6bad9"><code>d106e6bad9</code></a>, <code>4101909790</code>) only stamped provenance; they did not
 recompute values.</p>
 <h2>Candidate cause — NAMED, NOT ESTABLISHED</h2>
 <p>The producer's code changed after the witness was last regenerated:</p>
@@ -1251,17 +1251,17 @@ recompute values.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>6647e7e4ed</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a></td>
 <td>2026-07-18</td>
 <td>witness regenerated, worst 7.28e-49</td>
 </tr>
 <tr>
-<td><code>9df06e0fbe</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/9df06e0fbe"><code>9df06e0fbe</code></a></td>
 <td>2026-07-18</td>
 <td><code>mp.fsum</code> for the tr_M sum</td>
 </tr>
 <tr>
-<td><strong><code>34b2a75d43</code></strong></td>
+<td><strong><a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a></strong></td>
 <td><strong>2026-08-23</strong></td>
 <td><strong><code>fix(qou-fl9i)</code>: raise 822 sub-canonical <code>mp.dps</code> sites to <code>set_compute_dps()</code></strong></td>
 </tr>
@@ -1278,7 +1278,7 @@ measuring.</p>
 producer returns TIMEOUT; it needs 996 s. So the verdict that looked like "too
 slow to measure" was concealing a live <strong>pass → fail regression</strong> in a
 cross-check between two independent routes to <code>tr_M</code>.</p>
-<p>That sharpens <code>qou-uz7q</code>'s conclusion. I closed that bean's step 2 as "the two
+<p>That sharpens <a href="../qou-uz7q/"><code>qou-uz7q</code></a>'s conclusion. I closed that bean's step 2 as "the two
 fast ones need no budget; the four long ones need a long-compute plan." This
 case adds the missing half: <strong>the cost of a too-low budget is not merely
 <code>UNMEASURED</code> — it can be a hidden regression.</strong> A budget that lets a 996 s
@@ -1286,14 +1286,14 @@ producer finish would have surfaced this weeks ago.</p>
 <p><strong>And the population growth is what surfaced it at all.</strong> This producer only
 entered scope because main's <code>4101909790</code> ("label 229 witnesses from their own
 payload") stamped its witness muon, which is the same event behind the 47 → 142
-denominator growth in <code>qou-6q7q</code>. The two findings are one event seen twice.</p>
+denominator growth in <a href="../qou-6q7q/"><code>qou-6q7q</code></a>. The two findings are one event seen twice.</p>
 <h2>Cross-links</h2>
 <ul>
-<li><code>qou-dau6</code> / <code>qou-3zby</code> — the same <em>family</em> (<code>cross_check_trM_1ppb</code>), a
+<li><a href="../qou-dau6/"><code>qou-dau6</code></a> / <a href="../qou-3zby/"><code>qou-3zby</code></a> — the same <em>family</em> (<code>cross_check_trM_1ppb</code>), a
 <strong>different script</strong>, and a different diagnosis (C/D convention straddle +
 muon/proton pin mismatch). Not assumed to be the same cause here.</li>
-<li><code>qou-uz7q</code> — the TIMEOUT-verdict work this came out of.</li>
-<li><code>qou-6q7q</code> — the population growth that brought it into scope.</li>
+<li><a href="../qou-uz7q/"><code>qou-uz7q</code></a> — the TIMEOUT-verdict work this came out of.</li>
+<li><a href="../qou-6q7q/"><code>qou-6q7q</code></a> — the population growth that brought it into scope.</li>
 </ul>
 <hr>
 <h2>Reproduced — and BOTH named suspects are now REFUTED</h2>
@@ -1308,7 +1308,7 @@ cheap case too, test on the cheap case.</p>
 <p><strong>2. mpmath version — REFUTED.</strong> Downgraded to the sweep's recorded <code>1.3.0</code>,
 re-ran, restored <code>1.4.1</code>. Output <strong>byte-identical</strong> (<code>1.20e+00</code> / <code>9.55e-01</code>).
 The environment is exonerated.</p>
-<p><strong>3. <code>34b2a75d43</code> — REFUTED, and it was my leading suspect.</strong> It <em>does</em> touch
+<p><strong>3. <a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a> — REFUTED, and it was my leading suspect.</strong> It <em>does</em> touch
 this producer directly (3 insertions, 1 deletion):</p>
 <pre><code class="language-diff">-mp.mp.dps = 50
 +import _path_bridge
@@ -1325,13 +1325,13 @@ not mechanism.</p>
 <h2>Where it actually has to be</h2>
 <p>The producer is unchanged in effect; the environment is exonerated. So the cause
 is in a <strong>dependency</strong> that changed between the last witness regeneration
-(<code>6647e7e4ed</code>, 2026-07-18, worst 7.28e-49) and now. Commit counts in the import
+(<a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a>, 2026-07-18, worst 7.28e-49) and now. Commit counts in the import
 cone since that point:</p>
 <table>
 <thead>
 <tr>
 <th>module</th>
-<th>commits since <code>6647e7e4ed</code></th>
+<th>commits since <a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -1340,7 +1340,7 @@ cone since that point:</p>
 <td>22</td>
 </tr>
 <tr>
-<td><code>pyhecke/gram.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a></td>
 <td>18</td>
 </tr>
 <tr>
@@ -1356,7 +1356,7 @@ cone since that point:</p>
 <p><strong>Candidate, explicitly untested:</strong> an O(1) relative shift is the signature of a
 <strong>convention change</strong>, and the C → D Markov-parameter migration
 (<code>z = √q/(q+1)</code> → <code>z = q³/(q²+1)</code>) is exactly that shape and was live across this
-window. <code>pyhecke/gram.py</code> — which carries <code>z</code> — has 18 commits in it. Do not
+window. <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> — which carries <code>z</code> — has 18 commits in it. Do not
 record that as the cause without bisecting; I have now named two suspects on
 plausibility and both were wrong.</p>
 <p><strong>Next step is a bisect over the cone, not more reasoning.</strong> The 2-second A=3
@@ -1366,7 +1366,7 @@ case makes it affordable: ~5 steps over 18 <code>gram.py</code> commits.</p>
 <p><code>git bisect run</code> over 4445 revisions between the last good witness regeneration
 and HEAD, using the 2-second A=3 case as the test:</p>
 <blockquote>
-<p><strong>first bad commit: <code>2c35a52e08</code> — <em>"tnjb: finish the remaining 16 — the
+<p><strong>first bad commit: <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> — <em>"tnjb: finish the remaining 16 — the
 'environment limit' was solvable"</em></strong> (2026-08-08)</p>
 </blockquote>
 <p><strong>It is a pure witness-regeneration commit.</strong> 19 files, all <code>*.witness.json</code>
@@ -1375,15 +1375,15 @@ source changed</strong> — which is why all three of my source-level suspects m
 <h2>The mechanism, verified end to end</h2>
 <p>The producer's own docstring, line 30:</p>
 <blockquote>
-<p><em>reference is loaded from <code>markov/markov-peel-atomic-tr-m.witness.json</code></em></p>
+<p><em>reference is loaded from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>markov/markov-peel-atomic-tr-m.witness.json</code></a></em></p>
 </blockquote>
-<p>read at line 76. And <code>computations/markov/markov-peel-atomic-tr-m.witness.json</code>
-is <strong>one of the 19 files <code>2c35a52e08</code> rewrote</strong> (80 lines changed).</p>
+<p>read at line 76. And <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>computations/markov/markov-peel-atomic-tr-m.witness.json</code></a>
+is <strong>one of the 19 files <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> rewrote</strong> (80 lines changed).</p>
 <p>So: <strong>the tnjb migration regenerated the reference the cross-check compares
 against, and the cross-check was never re-run to match.</strong> It has been failing
 since 2026-08-08 — sixteen days.</p>
 <h2>This is NOT a bad commit — it is a missed downstream</h2>
-<p><code>2c35a52e08</code> did the right thing: <code>tnjb</code>'s scope is witnesses whose recorded q₀
+<p><a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> did the right thing: <a href="../tnjb/"><code>tnjb</code></a>'s scope is witnesses whose recorded q₀
 their producer can no longer reproduce, and regenerating those is a correction.
 What was missed is that one of them is a <strong>reference input to a cross-check</strong>,
 so regenerating it silently moved the goalposts for a consumer that nobody
@@ -1405,7 +1405,7 @@ re-ran. Blame the dependency edge, not the commit.</p>
 </tr>
 <tr>
 <td>2</td>
-<td><code>34b2a75d43</code>, the <code>mp.dps</code> → <code>set_compute_dps()</code> change to this very file</td>
+<td><a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a>, the <code>mp.dps</code> → <code>set_compute_dps()</code> change to this very file</td>
 <td>ran the pre-commit file — identical</td>
 </tr>
 <tr>
@@ -1423,7 +1423,7 @@ before naming a suspect at all.</strong></p>
 <p>The producer needs <strong>996 s</strong>; the sweep's per-producer budget is <strong>300 s</strong>, so
 its verdict was <code>TIMEOUT</code> — which reads as "too slow to measure" and is in fact
 "a live pass → fail regression nobody has looked at". That is the concrete cost
-of the budget, and it is the strongest argument in <code>qou-uz7q</code> for raising it —
+of the budget, and it is the strongest argument in <a href="../qou-uz7q/"><code>qou-uz7q</code></a> for raising it —
 stronger than any of the timing evidence there.</p>
 <h2>Fix</h2>
 <p>Re-run <code>cross_check_trM_cw_seminormal_leg</code> and commit the regenerated witness —
@@ -1532,15 +1532,15 @@ comparison of the two legs' ingredients can.</p>
 <h2>The observation that reframes it</h2>
 <p>The re-pin moved leg A's neutron value by <strong>8 significant figures</strong>
 (<code>0.92323329718…</code> → <code>0.92323322991…</code>), while leg B differs by <strong>7 %</strong>. An
-un-changed leg B would therefore have been ~7 % off <em>before</em> <code>2c35a52e08</code> too,
+un-changed leg B would therefore have been ~7 % off <em>before</em> <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> too,
 and the assertion would already have been red. It was green.</p>
-<p><strong>So leg B must have changed at that commit as well</strong> — and <code>2c35a52e08</code> touched
+<p><strong>So leg B must have changed at that commit as well</strong> — and <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> touched
 exactly one non-witness file: <code>q0_anchor_manifest.json</code>, <strong>+17 stems</strong>. Adding a
 stem changes what <code>q_parameter</code> resolves for producers in leg B's cone. That is
 a mechanism that would move <em>both</em> legs, and it is the first hypothesis in this
 list that is not a curve fit.</p>
 <p><strong>Next, and it is a measurement not an argument:</strong> compute leg B's neutron value
-at <code>2c35a52e08^</code> and at <code>2c35a52e08</code>. If it moves, the manifest entries are the
+at <code>2c35a52e08^</code> and at <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a>. If it moves, the manifest entries are the
 carrier and the fix is a scope question about those 17 stems. If it does not
 move, the bisect's "first bad" is an artifact of leg A alone and the 7 % predates
 the window entirely — which would mean this cross-check has been wrong for far
@@ -1549,7 +1549,7 @@ longer than sixteen days.</p>
 second.</p>
 <hr>
 <h2>SOLVED — leg A is convention C, leg B is convention D</h2>
-<p>Injecting the two weight sets that <code>33a6c7aa4d</code> records for <code>n = 3</code>
+<p>Injecting the two weight sets that <a href="https://github.com/litlfred/qou/commit/33a6c7aa4d"><code>33a6c7aa4d</code></a> records for <code>n = 3</code>
 (C = <code>(0.4153958, 0.2809296, 0.0227449)</code>, D = <code>(0.5054042, 0.2472979, 0)</code>) into
 leg B's assembly, everything else held fixed:</p>
 <table>
@@ -1577,7 +1577,7 @@ leg B's assembly, everything else held fixed:</p>
 </tbody>
 </table>
 <p><strong>The peel reference is still in the excised convention C.</strong> Leg B has computed
-in D since <code>33a6c7aa4d</code>. That mismatch <em>is</em> the O(1) discrepancy, and it grows
+in D since <a href="https://github.com/litlfred/qou/commit/33a6c7aa4d"><code>33a6c7aa4d</code></a>. That mismatch <em>is</em> the O(1) discrepancy, and it grows
 with A because more crossings accumulate more of the weight difference.</p>
 <h2>Two stacked defects, both now quantified</h2>
 <table>
@@ -1594,13 +1594,13 @@ with A because more crossings accumulate more of the weight difference.</p>
 <td>1</td>
 <td><strong>convention</strong>: leg A = C, leg B = D</td>
 <td><strong>O(1)</strong>, 7 % → 191 %</td>
-<td><code>33a6c7aa4d</code> (2026-08-09)</td>
+<td><a href="https://github.com/litlfred/qou/commit/33a6c7aa4d"><code>33a6c7aa4d</code></a> (2026-08-09)</td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong>pin straddle</strong>: leg A proton, leg B muon-by-assert</td>
 <td><strong>7.1e-8</strong></td>
-<td><code>2c35a52e08</code> (2026-08-08)</td>
+<td><a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> (2026-08-08)</td>
 </tr>
 </tbody>
 </table>
@@ -1613,13 +1613,13 @@ with A because more crossings accumulate more of the weight difference.</p>
 the corpus has abandoned.</p>
 <p>So the fix is ordered and non-arbitrary:</p>
 <ol>
-<li><strong>Regenerate <code>markov/markov-peel-atomic-tr-m.witness.json</code> under convention D.</strong>
+<li><strong>Regenerate <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>markov/markov-peel-atomic-tr-m.witness.json</code></a> under convention D.</strong>
 That removes the O(1) term.</li>
 <li><strong>Then</strong> settle the pin — both legs at proton per the standing directive,
 which means dropping leg B's <code>assert q.startswith("1.109978595557")</code> and its
 <code>QOU_Q0_ANCHOR=ideal</code> default. That removes the 7.1e-8.</li>
 <li>The 1ppQ assertion should then return to the ~1e-50 it recorded at
-<code>6647e7e4ed</code>.</li>
+<a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a>.</li>
 </ol>
 <p><strong>Do not do step 2 first.</strong> With the O(1) term still present a pin fix changes
 nothing visible and would look like it failed.</p>
@@ -1628,11 +1628,11 @@ nothing visible and would look like it failed.</p>
 it right:</p>
 <ol>
 <li><strong>Named</strong> it on plausibility — an O(1) shift is convention-shaped.</li>
-<li><strong>Refuted</strong> it because <code>git bisect</code> landed on <code>2c35a52e08</code> instead. Wrong
+<li><strong>Refuted</strong> it because <code>git bisect</code> landed on <a href="https://github.com/litlfred/qou/commit/2c35a52e08"><code>2c35a52e08</code></a> instead. Wrong
 reason: the assert tolerance is <code>1e-15</code>, so defect 2's 1e-8 flipped the test
 first and <strong>masked</strong> defect 1 a day later. <em>A bisect on a boolean assert
 finds the first flip, not the dominant cause.</em></li>
-<li><strong>Rehabilitated</strong> it on reading <code>33a6c7aa4d</code>'s docstring.</li>
+<li><strong>Rehabilitated</strong> it on reading <a href="https://github.com/litlfred/qou/commit/33a6c7aa4d"><code>33a6c7aa4d</code></a>'s docstring.</li>
 <li><strong>"Refuted" it again</strong> by calling <code>_y_lambda_at_convention_C_HISTORICAL</code> and
 getting output identical to the live function — then checked the weights
 themselves and found that function <strong>returns D</strong>. It is dead code, exactly as
@@ -1720,13 +1720,13 @@ It is the same scale as the 7.1e-8 measured by injecting C weights, from the
 other direction.</p>
 <h2>The fix is now verified end to end, in order</h2>
 <ol>
-<li><strong>Regenerate <code>markov/markov-peel-atomic-tr-m.witness.json</code></strong> — measured:
+<li><strong>Regenerate <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>markov/markov-peel-atomic-tr-m.witness.json</code></a></strong> — measured:
 removes the O(1) term, 7 % → 6.7e-8. 134 s.</li>
 <li><strong>Then</strong> drop leg B's <code>assert q.startswith("1.109978595557")</code> and its
 <code>QOU_Q0_ANCHOR=ideal</code> default so both legs sit at proton — should remove the
 remaining 6.5e-8.</li>
 <li>The 1ppQ assertion should then return toward the ~1e-50 recorded at
-<code>6647e7e4ed</code>.</li>
+<a href="https://github.com/litlfred/qou/commit/6647e7e4ed"><code>6647e7e4ed</code></a>.</li>
 </ol>
 <p>Step 1 alone is a <strong>10⁶× improvement</strong> and is a pure regeneration — no source
 change, no judgement about which leg is right, and the engine already
@@ -1734,12 +1734,12 @@ implements the canonical convention.</p>
 <h2>NOT COMMITTED</h2>
 <p>The regenerated witness was captured to <code>/tmp/peel_after.json</code> and the tree
 restored. <code>markov-peel-atomic-tr-m.witness.json</code> is a canonical reference behind
-the L1 certification; committing it belongs to the owner or to #5722's C→D
-migration, not to a drive-by from this branch. #5722 was offered it and has not
+the L1 certification; committing it belongs to the owner or to <a href="https://github.com/litlfred/qou/issues/5722">#5722</a>'s C→D
+migration, not to a drive-by from this branch. <a href="https://github.com/litlfred/qou/issues/5722">#5722</a> was offered it and has not
 replied.</p>
 <hr>
 <h2>Cross-link: main's <code>reference_anchor_straddle_audit</code> finds the OTHER axis</h2>
-<p><code>c16f82a1d9</code> landed a corpus-wide straddle audit — <strong>120 straddles, 11 on the
+<p><a href="https://github.com/litlfred/qou/commit/c16f82a1d9"><code>c16f82a1d9</code></a> landed a corpus-wide straddle audit — <strong>120 straddles, 11 on the
 <code>atomic-tr-m-mpfr-50dps</code> pattern</strong> — generalising the same class this bean's
 <em>defect 2</em> belongs to. Worth being precise about the relationship, because the
 two look similar and are not:</p>
@@ -1774,13 +1774,13 @@ in the Wedderburn weights, not the anchor. Measured: <code>grep -cE 'convention|
 <p>So the two are complementary, and the corpus currently has a detector for the
 1e-8 axis and none for the O(1) one. That asymmetry is worth closing — the
 cheaper defect is the one that is now caught.</p>
-<p>Also on main: <code>9c87a54569</code> ("the 3-way tr_M check was running ONE pair — 3 of 3
+<p>Also on main: <a href="https://github.com/litlfred/qou/commit/9c87a54569"><code>9c87a54569</code></a> ("the 3-way tr_M check was running ONE pair — 3 of 3
 diverging was really 12 of 12"). Same neighbourhood, independently found.</p>
 <p><strong>The peel witness is still not regenerated on main</strong> as of +165 commits, so this
 bean's step 1 remains open and unclaimed.</p>
 <hr>
 <h2>The wenzl degradation: my "also C-era" hypothesis is REFUTED, and my staleness test was a FALSE POSITIVE</h2>
-<p>#5734's survey found <code>cross_check_trM_wenzl_lr_1ppb</code> widening 0.7977 → 0.9223
+<p><a href="https://github.com/litlfred/qou/issues/5734">#5734</a>'s survey found <code>cross_check_trM_wenzl_lr_1ppb</code> widening 0.7977 → 0.9223
 under the D peel, and offered two readings. Chased both.</p>
 <p><strong>Reading 1 — the Wenzl/LR leg is also C-era: REFUTED.</strong> It does not compute a
 convention at all; it <strong>loads a third stored witness</strong>,
@@ -1807,14 +1807,14 @@ dead-code control. The shared shape: <strong>a comparison is only evidence once 
 confirm both sides actually ran.</strong> A diff is not a verdict.</p>
 <h2>Status</h2>
 <p>The 0.7977 → 0.9223 widening is <strong>unexplained</strong>, and both of the explanations
-#5734 offered are now closed off:</p>
+<a href="https://github.com/litlfred/qou/issues/5734">#5734</a> offered are now closed off:</p>
 <ul>
 <li>not C-era staleness in the Wenzl/LR leg (refuted by code and date);</li>
 <li>not measured-stale (the probe was degraded, so unmeasured).</li>
 </ul>
 <p>Deciding it needs the Rust binary built
 (<code>cargo build --release --bin hecke-tr-m-wenzl-lr</code>) and the producer re-run in a
-capable environment. <strong>#5734's wording remains accurate</strong> — it says "which of
+capable environment. <strong><a href="https://github.com/litlfred/qou/issues/5734">#5734</a>'s wording remains accurate</strong> — it says "which of
 those it is, is NOT established" — so no correction is owed there, only this
 narrowing.</p>
 <p>Worth noting for whoever picks it up: since both legs are D, a genuine
@@ -1882,7 +1882,7 @@ one — it carries inter-nucleon arc crossings the disjoint product omits.
 <code>rho_k_full_via_wenzl_lr.py</code> states this in its docstring, dated <strong>2026-05-17</strong>,
 including the expected magnitude (<em>"~80 % relative on D, T, ³He"</em>). A <code>1e-9</code>
 tolerance was being applied across a known inequality.</p>
-<p>Closed on <code>main</code> by <code>7823271e66</code> (bean <code>qou-u6n2</code>, a different session), which
+<p>Closed on <code>main</code> by <a href="https://github.com/litlfred/qou/commit/7823271e66"><code>7823271e66</code></a> (bean <a href="../qou-u6n2/"><code>qou-u6n2</code></a>, a different session), which
 marks those pair-types <code>compares_same_object: false</code> and excludes them from
 <code>any_diverge</code>.</p>
 <p><strong>What my reasoning did wrong.</strong> The two candidate readings I formed — C-era leg,
@@ -1901,12 +1901,12 @@ defects chain, and the peel regeneration itself are all independent of this and
 stand. <code>main</code> reproduced the identical regenerated values from a different
 diagnosis and a different environment.</p>
 <hr>
-<h2>STEP 1 LANDED ON MAIN — and step 2's residual is now measured (PR #5962)</h2>
+<h2>STEP 1 LANDED ON MAIN — and step 2's residual is now measured (<a href="https://github.com/litlfred/qou/pull/5962">PR #5962</a>)</h2>
 <p>This bean's step 1 ("regenerate the peel witness under convention D") was
 recorded as <em>"still not regenerated on main as of +165 commits, unclaimed"</em>.
-<strong>It has since landed</strong>: <code>cfe73b8eb5</code> ("drain(q0): re-run the flip producers at
+<strong>It has since landed</strong>: <a href="https://github.com/litlfred/qou/commit/cfe73b8eb5"><code>cfe73b8eb5</code></a> ("drain(q0): re-run the flip producers at
 the derived anchor") regenerated
-<code>computations/markov/markov-peel-atomic-tr-m.witness.json</code>, and its values match
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>computations/markov/markov-peel-atomic-tr-m.witness.json</code></a>, and its values match
 this bean's predicted regeneration <strong>to every digit</strong>:</p>
 <pre><code>proton    1.1457596924573008696890
 neutron   0.9877436881158095716340
@@ -1946,7 +1946,7 @@ step 1 alone is a ~10^6× improvement was right.</p>
 <p><strong>The ~1e-7 residual is defect 2 exactly as this bean scoped it</strong> — the pin
 straddle, peel stamped <code>proton</code> against a leg resolving <code>ideal_muon</code>. Corroborated
 from the other side: the L1 cross-check independently reports <code>rel_delta_max</code>
-2.9066e-07 for helium-4 (see <code>qou-wgaw</code>). Same scale, same cause.</p>
+2.9066e-07 for helium-4 (see <a href="../qou-wgaw/"><code>qou-wgaw</code></a>). Same scale, same cause.</p>
 <p><code>allPassed</code> moves True → False. That is the pass→fail regression this bean
 found, now landed <strong>with its dominant cause removed</strong> rather than concealed.</p>
 <h2>Budget correction — 1501 s, not 996 s</h2>
@@ -1963,10 +1963,10 @@ legs sit at proton is NOT done here. It is a pin-policy change on an L1
 reference, and this PR's subject is the A→C repin. Its expected value is the
 remaining ~1e-7.</p>
 <ul>
-<li><strong>Round 93 (<code>litlfred/qou#8421</code>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code>, Commit 2 <code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
+<li><strong>Round 93 (<a href="https://github.com/litlfred/qou/issues/8421"><code>litlfred/qou#8421</code></a>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/53341df5af4d7e77e4fbee34d9b0bead3b0b6187"><code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/2f40c0d2d071ec6bb42d20002fb53171245df01c"><code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code></a>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
 </ul>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): Step 1 (D peel) landed: worst 1.91 to 2.99e-7. Step 2 landed under qou-aj91: the QOU_Q0_ANCHOR=ideal setdefault was removed 2026-08-30 (computations/cross_check_trM_cw_seminormal_leg.py:42). Witness q0Anchor proton, allPassed True, computedAt 2026-09-13. Leftover: stale label q_pin.used 'canonical muon (QOU_Q0_ANCHOR=ideal)' at line 204.
+<p>Evidence (checked on main 84c93f9fc): Step 1 (D peel) landed: worst 1.91 to 2.99e-7. Step 2 landed under <a href="../qou-aj91/">qou-aj91</a>: the QOU_Q0_ANCHOR=ideal setdefault was removed 2026-08-30 (computations/cross_check_trM_cw_seminormal_leg.py:42). Witness q0Anchor proton, allPassed True, computedAt 2026-09-13. Leftover: stale label q_pin.used 'canonical muon (QOU_Q0_ANCHOR=ideal)' at line 204.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

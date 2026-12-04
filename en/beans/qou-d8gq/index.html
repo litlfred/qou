@@ -1229,17 +1229,17 @@ q as mpf : build 0.01s  dim=162  dtype=float64  entry type=float64   &#x3C;-- de
 </code></pre>
 <h2>Why it is worse than a plain precision loss</h2>
 <p><code>mass_at_3A_proper.per_generator_V_hat_3A</code> multiplies these matrices against an
-<strong>mpf braid word</strong> (19 of 35 steps carry an mpf since <code>efcaf79ed</code>):</p>
+<strong>mpf braid word</strong> (19 of 35 steps carry an mpf since <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a>):</p>
 <pre><code>M = M @ (c * sigmas[i] + d * I_lam)
 </code></pre>
 <p><code>c * float64_array + mpf</code> promotes the RESULT to <code>dtype=object</code>, so the matmul
 leaves BLAS for Python-level mpmath. Measured at dim=162:</p>
 <pre><code>3 matmuls:  as-is 18.928s   forced float64 0.0295s   ratio 642x
 </code></pre>
-<p>That is bean <strong>qou-5qwb</strong>'s failure mode. The computation was paying full
+<p>That is bean <strong><a href="../qou-5qwb/">qou-5qwb</a></strong>'s failure mode. The computation was paying full
 mpmath cost while carrying only float64 information — laundered precision AND
 the slow path. It is why <code>per_generator_V_hat_3A</code> cannot reach 3A = 9
-(qou-2tuv) while 3A = 6 takes 0.6 s.</p>
+(<a href="../qou-2tuv/">qou-2tuv</a>) while 3A = 6 takes 0.6 s.</p>
 <h2>The fix, and the direction it deliberately does NOT take</h2>
 <p>The tempting fix — cast the braid word down to f64 at the matrix boundary —
 would remove the leak and give a 642x speedup. <strong>It is the forbidden
@@ -1270,9 +1270,9 @@ decision, and it is the owner's.</p>
 <p><code>numpy_mpmath_dtype_leak_audit.py</code> is blocking and reported <strong>0 candidates</strong>
 throughout, including with the leak live. Its scope is <code>d_for_ctype</code> consumers
 and <code>hoefsmit_numpy.py</code>; it does not look for <code>np.zeros(...)</code> allocations that
-later receive mpf. <code>computations/f64_into_mpmath_audit.py</code> DOES name this shape
+later receive mpf. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> DOES name this shape
 in prose — "<code>BlockCache(float(Q0), float(HA_VAL))</code> seeds a cache with doubles"
-— but it is <strong>not wired into <code>scripts/precision-gates.sh</code></strong>, so nothing ran it.
+— but it is <strong>not wired into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a></strong>, so nothing ran it.
 Two separate gaps, both worth their own item.</p>
 
 

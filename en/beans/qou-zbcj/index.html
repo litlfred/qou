@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-26T12:23:35Z">2026-07-26 12:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:44:25Z">2026-11-24 09:44 UTC</time></td></tr>
     </tbody></table>
@@ -1222,17 +1222,17 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (2026-11-16 — Owner Ruling <code>Q-WP3H-1 = 1</code>, PR #8143)</h2>
+<h2>Progress Update (2026-11-16 — Owner Ruling <code>Q-WP3H-1 = 1</code>, <a href="https://github.com/litlfred/qou/pull/8143">PR #8143</a>)</h2>
 <ul>
-<li>Added <code>folio/quantum-observable-universe/lean/QOU/Torsion/MultiplicativeIntegralCurvature.lean</code> (<code>0</code> <code>sorry</code>, wired into <code>QOU/Torsion.lean</code> and <code>QOU.lean</code>, plus <code>QOU.Archimedean.DilogNaStokesHolonomyOrdering</code> in <code>QOU.lean</code>, PR <code>litlfred/qou#8143</code>, commit <code>7df80d1c2e228518b2ca15ec1d314be46da8e524</code>):
+<li>Added <code>folio/quantum-observable-universe/lean/QOU/Torsion/MultiplicativeIntegralCurvature.lean</code> (<code>0</code> <code>sorry</code>, wired into <code>QOU/Torsion.lean</code> and <code>QOU.lean</code>, plus <code>QOU.Archimedean.DilogNaStokesHolonomyOrdering</code> in <code>QOU.lean</code>, PR <a href="https://github.com/litlfred/qou/issues/8143"><code>litlfred/qou#8143</code></a>, commit <a href="https://github.com/litlfred/qou/commit/7df80d1c2e228518b2ca15ec1d314be46da8e524"><code>7df80d1c2e228518b2ca15ec1d314be46da8e524</code></a>):
 <ul>
 <li><code>iteratedHolonomy_eq_commutatorDefect_mul</code>, <code>commutatorHolonomyDefect_eq_one_iff</code>, <code>iteratedHolonomy_eq_iff_commute</code>: proves that for any group <code>G</code> and step transports <code>g_ρ, g_q : G</code>, the two iterated 2-step holonomies <code>holonomy [g_ρ, g_q]</code> and <code>holonomy [g_q, g_ρ]</code> differ by left multiplication by <code>commutatorHolonomyDefect g_ρ g_q = g_ρ * g_q * (g_q * g_ρ)⁻¹</code>, which is <code>1</code> iff <code>g_ρ * g_q = g_q * g_ρ</code>.</li>
 <li><code>bch_first_order_commutator_defect</code>: proves <code>(1 + A_ρ) * (1 + B_q) - (1 + B_q) * (1 + A_ρ) = A_ρ * B_q - B_q * A_ρ</code> over any non-commutative ring <code>R</code>.</li>
 <li><code>phiN_eq_yekutieli_holonomy</code>: identifies $\Phi_n(x; q) = \prod_{k &#x3C; n} (1 - x q^k)^{-1}$ with the discrete Yekutieli holonomy <code>partBHolonomy x q n</code>.</li>
 </ul>
 </li>
-<li>Added 50+ dps <code>mpmath</code> probe <code>computations/probes/yekutieli_multiplicative_integral_curvature_probe.py</code> and witness <code>computations/probes/yekutieli-multiplicative-integral-curvature.witness.json</code> (registered in <code>computations/q0_anchor_manifest.json</code> under <code>physical_proton</code>).</li>
-<li>Kept at <code>status: in-progress</code> pending PR #8143 merge and owner verification.</li>
+<li>Added 50+ dps <code>mpmath</code> probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/yekutieli_multiplicative_integral_curvature_probe.py"><code>computations/probes/yekutieli_multiplicative_integral_curvature_probe.py</code></a> and witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/yekutieli-multiplicative-integral-curvature.witness.json"><code>computations/probes/yekutieli-multiplicative-integral-curvature.witness.json</code></a> (registered in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> under <code>physical_proton</code>).</li>
+<li>Kept at <code>status: in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8143">PR #8143</a> merge and owner verification.</li>
 </ul>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T18:40:00Z">2026-08-25 18:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:41Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-on to <code>qou-j6gb</code> (PR #5763), which closed both trunk reds and named this
+<p>Follow-on to <a href="../qou-j6gb/"><code>qou-j6gb</code></a> (<a href="https://github.com/litlfred/qou/pull/5763">PR #5763</a>), which closed both trunk reds and named this
 residue but did not work it.</p>
 <h2>The 20 position-risky import-time dps sites are ALL SAFE — none needs an edit</h2>
 <p><code>mpf_import_time_dps_audit</code> reports 20 sites / 11 files, 0 proven-lossy, gate
-green. <code>qou-j6gb</code> recorded them as "baselined backlog needing per-site
+green. <a href="../qou-j6gb/"><code>qou-j6gb</code></a> recorded them as "baselined backlog needing per-site
 judgement". Judged, all 20:</p>
 <ul>
 <li><strong>15</strong> — a dps-raise precedes them at module scope, frequently as an IMPORT
@@ -1261,8 +1261,8 @@ scope AST walk cannot see a raise that happens three frames deep inside a
 function the <code>__main__</code> block calls. So the honest disposition is to leave all
 20 baselined with this rationale recorded, NOT to edit 11 files and not to
 re-litigate them next pass.</p>
-<h2>qou-wlaf: the blind spot #5775 named is 72% closable</h2>
-<p>PR #5775 measured the dependency-staleness class (106-witness upper bound; of
+<h2><a href="../qou-wlaf/">qou-wlaf</a>: the blind spot <a href="https://github.com/litlfred/qou/issues/5775">#5775</a> named is 72% closable</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5775">PR #5775</a> measured the dependency-staleness class (106-witness upper bound; of
 those, exactly one — gram-norm itself — is settleable from stored data, the
 other 105 needing producer re-runs). <strong>That measurement is theirs and is not
 re-done here.</strong> What they flagged as their own gap: witnesses recording no
@@ -1286,7 +1286,7 @@ staleness.</p>
 <p><strong>Attribution is NOT staleness.</strong> It makes a witness eligible for the walk;
 it says nothing about whether any number moved. Do not quote 256 as a count of
 stale witnesses.</p>
-<h3>My counts differ from #5775's, and theirs are probably the older method</h3>
+<h3>My counts differ from <a href="https://github.com/litlfred/qou/issues/5775">#5775</a>'s, and theirs are probably the older method</h3>
 <p>They report 3088 witnesses / 490 without provenance; I get 2966 / 356. The gap
 is method, not disagreement: their post-mortem says the first pass "read a
 nested <code>witness.scriptFile</code> while provenance in these files is top-level". This
@@ -1299,10 +1299,10 @@ the script <strong>refuses to report</strong> until it has confirmed on the real
 it reads provenance in both shapes, that the corpus does not read as empty, and
 that a known-attributable witness verifies. A false zero here reads exactly
 like a clean tree.</p>
-<h2>Correction from <code>qou-82ur</code>: my item 3 is a treadmill step, not a fix</h2>
-<p><code>qou-82ur</code> landed on main while this branch was open. A sibling independently
+<h2>Correction from <a href="../qou-82ur/"><code>qou-82ur</code></a>: my item 3 is a treadmill step, not a fix</h2>
+<p><a href="../qou-82ur/"><code>qou-82ur</code></a> landed on main while this branch was open. A sibling independently
 found the same three stale audit witnesses, refreshed <code>q0-anchor-consistency</code>
-in <code>1d201bd24a</code>, and reached the conclusion I had missed:</p>
+in <a href="https://github.com/litlfred/qou/commit/1d201bd24a"><code>1d201bd24a</code></a>, and reached the conclusion I had missed:</p>
 <blockquote>
 <p>this artifact is <strong>stale the moment any producer emits a witness</strong>. It was 9
 days stale when the bean opened, and it went stale again <strong>in under 20
@@ -1316,20 +1316,20 @@ environment — worth doing once, and the merge required it anyway — but it is
 NOT a fix and the counts in it must not be quoted without re-running.</p>
 <p><strong>The durable item is the absent enforcement</strong>: nothing regenerates these on a
 push, because CI is <code>workflow_dispatch</code>-only. Same missing-enforcement
-conclusion <code>qou-mnrd</code> reached from the other side. Out of scope here; recorded
+conclusion <a href="../qou-mnrd/"><code>qou-mnrd</code></a> reached from the other side. Out of scope here; recorded
 so the next agent does not mistake another refresh for progress.</p>
 <p><strong>It applies to my own item-4 numbers too.</strong> The attribution audit's
 356/256 became 357/257 across a single main merge. Re-run it; do not cite it.</p>
 <h2>Duplication, visible rather than silent</h2>
-<p><code>qou-ntz0</code> on main records a sibling drain of the same five float64 witnesses
-that <code>qou-j6gb</code> / PR #5763 drained. Their note says the merge correctly took
-#5763's version, because it evaluates <code>F_q(1)</code> at the exact classical Young
+<p><a href="../qou-ntz0/"><code>qou-ntz0</code></a> on main records a sibling drain of the same five float64 witnesses
+that <a href="../qou-j6gb/"><code>qou-j6gb</code></a> / <a href="https://github.com/litlfred/qou/pull/5763">PR #5763</a> drained. Their note says the merge correctly took
+<a href="https://github.com/litlfred/qou/issues/5763">#5763</a>'s version, because it evaluates <code>F_q(1)</code> at the exact classical Young
 form rather than an <code>eps=1e-30</code> offset, verified the ninths to 22 digits, and
 separated the pin question. Closed by them; no action. Recorded because two
 agents drained the same mechanical item concurrently, which the one-owner rule
 exists to prevent.</p>
 <h2>Merge, 2026-08-25</h2>
-<p>Merged <code>origin/main</code> at <code>da5a308d75</code>. Two conflicts, both in GENERATED audit
+<p>Merged <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/da5a308d75"><code>da5a308d75</code></a>. Two conflicts, both in GENERATED audit
 witnesses (<code>q0-anchor-consistency-audit</code>, <code>witness-raw-float64-audit</code>) —
 resolved by regenerating from the merged tree with the repo's own tooling,
 never hand-merged.</p>
@@ -1341,7 +1341,7 @@ audit directly. <code>precision-gates.sh</code> exits 0 on the merged tree.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8384, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8384">#8384</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

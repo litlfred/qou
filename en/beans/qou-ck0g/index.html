@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T19:02:23Z">2026-08-10 19:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:46Z">2026-11-22 21:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why</h2>
-<p><code>qou-8vt2</code> needs the per-mode rates <code>μ_λ(q)</code> of the q-heat kernel over the Hecke
+<p><a href="../qou-8vt2/"><code>qou-8vt2</code></a> needs the per-mode rates <code>μ_λ(q)</code> of the q-heat kernel over the Hecke
 modules. Everything upstream of them is now forced (owner ruling on
 <code>ℤ[q^{±1/2}]</code>, the bar-parity law, the refutation of the <code>Σ q^c</code> convention), and
 everything downstream is proved (the depth-1 Jackson kernel and two-mode depth-2
@@ -1242,7 +1242,7 @@ indexed by a standard tableau, <code>c</code> the content of the cell holding <c
 and conventions differ by <code>q ↔ q²</code> and by sign across the literature.</li>
 <li>Commutativity, and that symmetric functions of the <code>L_k</code> are central.</li>
 <li>The bar-symmetrised sum <code>Σ_k (L_k + L_k⁻¹)</code>, whose block eigenvalue is
-<code>Σ_{c∈λ} (q^{2c} + q^{−2c})</code> — the bar-even ("cosh") form <code>qou-8vt2</code> requires.</li>
+<code>Σ_{c∈λ} (q^{2c} + q^{−2c})</code> — the bar-even ("cosh") form <a href="../qou-8vt2/"><code>qou-8vt2</code></a> requires.</li>
 </ol>
 <p>Refs to use: Dipper–James (Hecke algebras of type A), Murphy (the JM basis), Ram
 (seminormal / Hoefsmit forms). Every <code>sorry</code> gets a <code>-- Ref:</code> per AGENTS.md §1.</p>
@@ -1250,11 +1250,11 @@ and conventions differ by <code>q ↔ q²</code> and by sign across the literatu
 <p>Build on <code>QOU/SchurWeyl/HoefsmitRep.lean</code> (SW-4, seminormal reps — 1-dim and the
 (2,1) 2×2 braid sorry-free; general-λ is a Ref'd gap) and
 <code>QOU/SchurWeyl/HeckeAlgebra.lean</code> (SW-1, <code>H_n(q)</code> + universal property,
-sorry-free). Both landed 2026-08-10. Coordinate with the <code>qou-59vq</code> SW epic
+sorry-free). Both landed 2026-08-10. Coordinate with the <a href="../qou-59vq/"><code>qou-59vq</code></a> SW epic
 before starting — this is plausibly SW-10 rather than a separate lane.</p>
 <h2>Base ring</h2>
 <p>Keep it generic: <code>{R : Type*} [CommRing R]</code> with <code>q : R</code> (§7c). No <code>ℝ</code> — nothing
-here is archimedean. Note <code>qou-8vt2</code> needs <code>q^{±1/2}</code>, so the eventual rate lives
+here is archimedean. Note <a href="../qou-8vt2/"><code>qou-8vt2</code></a> needs <code>q^{±1/2}</code>, so the eventual rate lives
 over a ring where that exists; the JM family itself does not need it.</p>
 <h2>One free identity, already checked</h2>
 <p><code>q^{2c} + q^{−2c} = (q − q⁻¹)²·[c]_q² + 2</code> per cell, hence over λ with <code>n</code> cells</p>
@@ -1264,7 +1264,7 @@ over a ring where that exists; the JM family itself does not need it.</p>
 bar-even brackets are the same object up to a bar-even scalar and a
 λ-independent shift.</p>
 <h2>2026-08-10 — QJucysMurphy.lean delivered (new agent session)</h2>
-<p>New agent session picked up this task from the stalled #4954 PR.</p>
+<p>New agent session picked up this task from the stalled <a href="https://github.com/litlfred/qou/issues/4954">#4954</a> PR.</p>
 <h3>Delivered: QOU/SchurWeyl/QJucysMurphy.lean (SW-10)</h3>
 <p>Builds clean (3095 jobs, 0 errors). Wired into QOU.lean aggregate.</p>
 <p><strong>Sorry-free:</strong></p>
@@ -1286,15 +1286,15 @@ bar-even brackets are the same object up to a bar-even scalar and a
 </ul>
 <p>Status: in-progress (need to push and close).</p>
 <hr>
-<h2>2026-08-16 — a second consumer, and a Mathlib check that came back empty (#5205)</h2>
+<h2>2026-08-16 — a second consumer, and a Mathlib check that came back empty (<a href="https://github.com/litlfred/qou/issues/5205">#5205</a>)</h2>
 <p><strong>Item 2 of this bean now has a named downstream dependent.</strong>
 <code>QOU.BraidKnot.SeminormalEigenvalue</code> in
 <code>QOU/BraidKnot/TwoFiltrationBridge.lean</code> is a §3b-cond class carrying exactly
 item 2's content as <em>hypotheses</em> — the assignment <code>c ↦ q^{2c}</code> and its
 injectivity — with no instance. Discharging item 2 discharges that class, and
 with it <code>card_eigen_image</code> / <code>gbDepth_eq_card_eigen</code>, which are the partition
-side of bean <code>wpdb</code> stated inside the algebra. So this bean is not only
-upstream of <code>qou-8vt2</code>'s heat-kernel rates; it is also the single remaining
+side of bean <a href="../wpdb/"><code>wpdb</code></a> stated inside the algebra. So this bean is not only
+upstream of <a href="../qou-8vt2/"><code>qou-8vt2</code></a>'s heat-kernel rates; it is also the single remaining
 partition-side debt of the word-depth/partition-depth bridge.</p>
 <p><strong>"Add the Mathlib Hecke seminormal representation" is not available.</strong>
 Checked against the pinned Mathlib (<code>rev f897ebcf72</code>, Lean 4.24.0):</p>
@@ -1329,25 +1329,25 @@ throughout SchurWeyl is QOU's own (<code>QOU/SchurWeyl/YoungTableaux.lean</code>
 <code>QOU/Hecke/Hoefsmit.lean</code>'s structure) — and is itself defined <strong>four separate
 times</strong> in the tree (<code>QOU/Mathlib/</code>, <code>QOU/BraidKnot/</code>, <code>QOU/Hecke/</code>, plus the
 <code>SYT</code> abbrev), which is the <code>qou-cdup</code> pattern one level up from cell contents.</p>
-<p><strong>Coordination: this is PR #5076's work, not mine.</strong> #5076
+<p><strong>Coordination: this is <a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a>'s work, not mine.</strong> <a href="https://github.com/litlfred/qou/issues/5076">#5076</a>
 (<code>claude/seminormal-quadratic-2026-08-15</code>) builds
 <code>seminormalRep : Hecke ℝ q q⁻¹ n →ₐ[ℝ] Matrix (SYT μ) (SYT μ) ℝ</code> with all three
 Hecke relations proved unconditionally and sorry-free — which is the substrate
 item 2 needs. Its own notes flag the convention point that matters here: the JM
 eigenvalue <code>q^{2c}</code> is a per-cell <em>content</em> while <code>genMat</code>'s diagonal is a
-content <em>difference</em>. I am <strong>not</strong> attempting item 2; #5205 stops at the
+content <em>difference</em>. I am <strong>not</strong> attempting item 2; <a href="https://github.com/litlfred/qou/issues/5205">#5205</a> stops at the
 conditional class and says so.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 64 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-7xt3</code>, <code>qou-ck0g</code>, <code>qou-em1j</code>, <code>qou-kbjc</code>, <code>qou-w0zn</code> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-7xt3/"><code>qou-7xt3</code></a>, <a href="./"><code>qou-ck0g</code></a>, <a href="../qou-em1j/"><code>qou-em1j</code></a>, <a href="../qou-kbjc/"><code>qou-kbjc</code></a>, <a href="../qou-w0zn/"><code>qou-w0zn</code></a> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = 13e718201144523610e11912018cdb123e6155b3</code>, <code>COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979</code>, <code>scriptHash = 01e1202f7b26</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8323">https://github.com/litlfred/qou/pull/8323</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 06940a10b90934e8a8d7233d592147be01aa5979</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8323">#8323</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-22 — completed: all four items are on main (wave-2 drain, thread "Build Hecke and Schur–Weyl in Lean")</h2>
 <p>Verified this session with lean-direct against the restored cache (<code>main</code> 3c4c98fcc), <code>#print axioms</code> = [propext, Classical.choice, Quot.sound] or smaller, no sorryAx:</p>
 <ol>
@@ -1355,7 +1355,7 @@ conditional class and says so.</p>
 <li>Seminormal eigenvalue <code>q^{2c}</code>: <code>QOU.SchurWeyl.SeminormalRep.seminormalRep_qJM</code>, <code>seminormalRep_qJMInv</code> (<code>SchurWeyl/QJucysMurphyEigen.lean</code>).</li>
 <li>Commutativity and centrality: <code>qJM_commute</code> ([propext, Quot.sound]), <code>qJM_sum_comm_sigma'</code>, <code>qJMInv_sum_comm_sigma</code>.</li>
 <li>Bar-symmetrised sum and its block eigenvalue: <code>barSymJMSum</code>, <code>seminormalRep_barSymJMSum</code>, <code>barSymJMSum_block_eigenvalue_of_pos</code>; cosh identity <code>cosh_eq_sq_bracket_add_two</code>.
-The 2026-11-20 reset concerned the lane-e667 batch claim (#8323), not this work. Downstream <code>qou-8vt2</code> can cite these.</li>
+The 2026-11-20 reset concerned the lane-e667 batch claim (<a href="https://github.com/litlfred/qou/issues/8323">#8323</a>), not this work. Downstream <a href="../qou-8vt2/"><code>qou-8vt2</code></a> can cite these.</li>
 </ol>
 <h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note).</h2>
 

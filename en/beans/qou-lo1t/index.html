@@ -1247,7 +1247,7 @@ Both removed (0 external refs each); the classes are now honest open carriers.</
 <p><strong>A ledger evidence correction.</strong> <code>categorical_irreducible</code>'s recorded
 evidence said 'UNINHABITED carrier … no instance exists'. That was <strong>wrong</strong> —
 the instance existed at line 120. The defect was circularity, not absence.</p>
-<h2>Batch 3 (PR #5533)</h2>
+<h2>Batch 3 (<a href="https://github.com/litlfred/qou/pull/5533">PR #5533</a>)</h2>
 <p><strong>The A/B triage heuristic failed — recorded so it is not re-derived.</strong>
 Classified the 116 <code>genuine</code> entries by binder style (86 instance-binder /
 30 explicit-arg) on the theory that explicit-arg entries were more likely
@@ -1266,13 +1266,13 @@ they do not perform.</p>
 <p><strong>Landed:</strong> <code>diagram_commutes</code> (redundant <code>commutativity</code> field dropped,
 derived from the three arrows); <code>prop:mi-sw-abelianisation</code> rewired to the
 honest library class its own authorNotes described but its <code>lean.ref</code>
-never named; <code>TrefoilElectronMassConj</code> restated (see <code>qou-0w42</code> for the
+never named; <code>TrefoilElectronMassConj</code> restated (see <a href="../qou-0w42/"><code>qou-0w42</code></a> for the
 residual). Six ledger entries pruned, 133 → 127.</p>
 <p><strong>Next in this arc:</strong> the claim-shaped restatements above.
 <code>descartes_universality</code> and <code>descartes_terminal</code> share one LaTeX label
 and neither is fixable by derivation — the universality content is not in
 the corpus. <code>TannakaKreinRigidity</code> is a self-certifying carrier (default
-field values make <code>⟨⟩</code> an instance), which is <code>qou-ewc4</code>.</p>
+field values make <code>⟨⟩</code> an instance), which is <a href="../qou-ewc4/"><code>qou-ewc4</code></a>.</p>
 <h2>Handover 2026-08-23 — the two <code>MobiusEnergy</code> defects are a SHADOW PAIR (delete-the-sibling variant)</h2>
 <p>Not fixed here: this is your drain and it is mechanical work with one owner.
 Recording the specifics so the pair is not triaged twice.</p>
@@ -1303,7 +1303,7 @@ Recording the specifics so the pair is not triaged twice.</p>
 <p><strong><code>mobius-energy-proof.ts</code> carries <code>lean: { ref: "qou:QOU.MobiusEnergy" }</code>.</strong>
 Per AGENTS.md §0a the sibling resolves FIRST, so the ref lands on the sibling
 and the library declaration is shadowed.</p>
-<p><strong>Which is stronger — this is the delete-the-sibling case, unlike <code>qou-w61k</code>.</strong></p>
+<p><strong>Which is stronger — this is the delete-the-sibling case, unlike <a href="../qou-w61k/"><code>qou-w61k</code></a>.</strong></p>
 <ul>
 <li>LIBRARY (<code>QOU/MobiusEnergy.lean</code>) is stronger: the coefficient is the
 explicit <code>(1 / 4)</code>, and it carries a companion <code>MobiusEnergy_nonneg</code> with a
@@ -1312,8 +1312,8 @@ real proof body (<code>rw [cme.classicalLimit]; have := cme.classicalEnergy.nonn
 <code>cme.classicalLimitCoeff</code> instead of <code>1/4</code>, and its non-negativity is
 commented out (the docstring explains <code>R_q = Z[q,q^-1]</code> carries no order).</li>
 </ul>
-<p>So this is the SAME shape as the three fixed in PR #5533 (library better ->
-delete the shadowing sibling), and the OPPOSITE of <code>qou-w61k</code>
+<p>So this is the SAME shape as the three fixed in <a href="https://github.com/litlfred/qou/pull/5533">PR #5533</a> (library better ->
+delete the shadowing sibling), and the OPPOSITE of <a href="../qou-w61k/"><code>qou-w61k</code></a>
 (<code>prop:volume-from-rigidity</code>, where the library holds the worse one and w61k
 warns it must not be fixed the same way). Worth keeping the two apart when
 draining.</p>
@@ -1322,9 +1322,9 @@ the library's <code>theorem MobiusEnergy := cme.classicalLimit</code>, which is 
 self-assuming projection. Un-shadowing and de-vacuifying are two steps here,
 not one.</p>
 <p>Found while executing the ledger disposition on <code>mobius_energy_nonneg</code> (a
-different declaration, in <code>mobius-energy.lean</code>, which <code>8dd1881a57</code> deleted
-outright — my PR #5541 was superseded by that and is closed).</p>
-<h2>Batch 5 (2026-08-23) — the last four shadow pairs, PR #5562</h2>
+different declaration, in <code>mobius-energy.lean</code>, which <a href="https://github.com/litlfred/qou/commit/8dd1881a57"><code>8dd1881a57</code></a> deleted
+outright — my <a href="https://github.com/litlfred/qou/pull/5541">PR #5541</a> was superseded by that and is closed).</p>
+<h2>Batch 5 (2026-08-23) — the last four shadow pairs, <a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a></h2>
 <p>Shadow-pair sweep CLOSED. Four adjudications, four different answers — which is
 why "delete the sibling" was never adoptable as a rule.</p>
 <ul>
@@ -1356,7 +1356,7 @@ six were re-reviewed, not restored. Basis for the three Instanton restorations:
 those decls appear NOWHERE in the diff (0 matching +/- lines). Any future batch
 that reports a drain delta must subtract the entries it staled, or the number
 reads better than the work.</p>
-<h3>Not mine, recorded for <code>qou-cds1</code></h3>
+<h3>Not mine, recorded for <a href="../qou-cds1/"><code>qou-cds1</code></a></h3>
 <p><code>TransferMatrixEigenphase</code> (nuclear-interactions/q-beta-cos-resummation.lean)
 adjudicated <code>genuine</code>: the docstring axiomatises a spectral identification while
 its two fields say only <code>-2 &#x3C;= 2cos(t) &#x3C;= 2</code> and <code>cos(t) = cos(-t)</code>, both true
@@ -1366,12 +1366,12 @@ demonstration file is <code>legit</code>.</p>
 <h2>Coordination 2026-08-23T19:40Z — offer stands, deadline WITHDRAWN</h2>
 <p>A sibling was asked to take this bean over. It did not, and it is not going
 to. Recording the exchange so the next agent does not repeat the check.</p>
-<p><strong>Why no takeover.</strong> At 17:15Z the drain's last commits were <code>902ac09a57</code>
-(15:42Z) and <code>d6036ede82</code> (16:30Z) — inside the 3 h window on both counts, so
+<p><strong>Why no takeover.</strong> At 17:15Z the drain's last commits were <a href="https://github.com/litlfred/qou/commit/902ac09a57"><code>902ac09a57</code></a>
+(15:42Z) and <a href="https://github.com/litlfred/qou/commit/d6036ede82"><code>d6036ede82</code></a> (16:30Z) — inside the 3 h window on both counts, so
 the takeover test failed and the sibling declined. It set itself a fallback:
 if nothing moved by 19:30Z, claim ONE item. <strong>The fallback fired at 19:35Z and
-did not trigger</strong> — batch 5 <code>aaf52373d0</code> (17:23Z), <code>862cb3c2ca</code> (17:20Z),
-<code>cd144ab494</code> (17:49Z) and <code>ea29787a7e</code> (18:47Z) all landed in between. Latest
+did not trigger</strong> — batch 5 <a href="https://github.com/litlfred/qou/commit/aaf52373d0"><code>aaf52373d0</code></a> (17:23Z), <a href="https://github.com/litlfred/qou/commit/862cb3c2ca"><code>862cb3c2ca</code></a> (17:20Z),
+<a href="https://github.com/litlfred/qou/commit/cd144ab494"><code>cd144ab494</code></a> (17:49Z) and <a href="https://github.com/litlfred/qou/commit/ea29787a7e"><code>ea29787a7e</code></a> (18:47Z) all landed in between. Latest
 drain activity was 53 minutes before the check. <strong>The deadline is withdrawn;
 no part of this bean was taken.</strong></p>
 <p><strong>A note on the trap, since batch 5 named its cousin.</strong> This bean's
@@ -1387,7 +1387,7 @@ recorded as <em>measured, not fixed</em>: <code>MainCommutativeDiagram</code> ca
 types, four maps and a single <code>commutes</code> axiom, so the theorem projecting
 <code>diag.commutes</code> has no second field to derive from, and it is ref-bound so it
 cannot be deleted. Two routes were named — split <code>commutes</code> into the
-constituent arrow equations (the #5533 shape), or restate along a richer
+constituent arrow equations (the <a href="https://github.com/litlfred/qou/issues/5533">#5533</a> shape), or restate along a richer
 structure the way batch 4 fixed <code>MobiusEnergy</code> via the orbit. Say so on this
 bean and it gets picked up; say nothing and it stays yours.</p>
 <h2>2026-08-24 — batch closed (42/42, gate green) and a DETECTOR GAP the drain exposed</h2>
@@ -1412,7 +1412,7 @@ used) versus <code>elliptic_divisor_degree_zero</code> / <code>strong_duality</c
 (all four mathematical hypotheses <code>_</code>-prefixed and unused, so the statement
 reduces to "for all …, [claim] → [claim]").</li>
 </ol>
-<h3>DETECTOR GAP: 5 of the 15 files in <code>b67ee924e84</code> raise NO candidate</h3>
+<h3>DETECTOR GAP: 5 of the 15 files in <a href="https://github.com/litlfred/qou/commit/b67ee924e84"><code>b67ee924e84</code></a> raise NO candidate</h3>
 <p>Measured against the ledger keys:</p>
 <pre><code>15 .lean in the commit — 10 raise candidates, 5 do not
 </code></pre>
@@ -1420,8 +1420,8 @@ reduces to "for all …, [claim] → [claim]").</li>
 <li><code>appendix-qvalues/qbeta-ck-truncation-canonical.lean</code></li>
 <li><code>lean/QOU/Archimedean/HyperbolicVolumeIndependence.lean</code></li>
 <li><code>lean/QOU/q_gl_obstruction_calc.lean</code></li>
-<li><code>mass-theory/phi-q-tower-jsj-bridge.lean</code></li>
-<li><code>mass-theory/prop-rigid-monoidal-structural-gap-invariance.lean</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.lean"><code>mass-theory/phi-q-tower-jsj-bridge.lean</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/prop-rigid-monoidal-structural-gap-invariance.lean"><code>mass-theory/prop-rigid-monoidal-structural-gap-invariance.lean</code></a></li>
 </ul>
 <p>Same commit, same "remove a sorry, add a class field" treatment, invisible to
 the audit. <code>q_gl_obstruction_calc</code> is the notable one: AGENTS.md §3b-tax already
@@ -1429,7 +1429,7 @@ names it as the failure mode where <em>"a real claim hidden behind a tautology"<
 was <em>"repeatedly mis-called legit"</em> by heuristic-only triage.</p>
 <p><strong>Not adjudicated — they are not in the ledger, so there is nothing to
 adjudicate.</strong> This is a criterion gap, not a queue item, and it is the natural
-successor to the free-<code>Prop</code> wiring question on <code>qou-tsnp</code>.</p>
+successor to the free-<code>Prop</code> wiring question on <a href="../qou-tsnp/"><code>qou-tsnp</code></a>.</p>
 <h3>Two measurement errors of mine, both caught before being quoted</h3>
 <ul>
 <li><code>git show --stat</code> <strong>abbreviates long paths with <code>...</code></strong>, so a naive path-match
@@ -1455,7 +1455,7 @@ every <code>[TowerSummandRealization q]</code> binder in its file; <code>prop-ri
 <code>canonical</code> is guarded by its axiom class and is inert. Both fill a field with
 <code>0</code>.</p>
 <h3>The one real defect, and a larger finding under it</h3>
-<p><code>skeletonRealisation</code> demoted to <code>def</code> (the <code>triv_hecke</code> disposition, PR #5581).
+<p><code>skeletonRealisation</code> demoted to <code>def</code> (the <code>triv_hecke</code> disposition, <a href="https://github.com/litlfred/qou/pull/5581">PR #5581</a>).
 Verifying that turned up that <strong>the file had never compiled</strong>:</p>
 <pre><code>before b67ee924e84   4 errors
 after (on main)      6 errors
@@ -1469,7 +1469,7 @@ pre-existing malformed <code>TowerSummandRealization.realisation β S</code> int
 <p><code>q_gl_obstruction_calc</code>: prose defect, fixed. Both docstrings said parts 1 and 2
 "carry honest <code>sorry</code>s"; they are <code>exact ctx.field</code> projections as of the drain.</p>
 <h3>New tool + the numbers</h3>
-<p><code>scripts/trivially-inhabiting-instance-census.py</code>, <code>--self-test</code> over four
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/trivially-inhabiting-instance-census.py"><code>scripts/trivially-inhabiting-instance-census.py</code></a>, <code>--self-test</code> over four
 hand-read cases:</p>
 <pre><code>3112 .lean   →  37 constant data field  →  23 unguarded  →  14 actionable
 </code></pre>
@@ -1485,8 +1485,8 @@ restriction took 273 → 14. Third, caught by the self-test rather than by
 reading: a field whose type starts on the next line captures an <em>empty</em> type,
 which contains no Prop marker and so reads as data. Same trap as
 <code>free-prop-field-audit.py</code>.</p>
-<p>Audit: <code>docs/audits/2026-08-24-vacuity-detector-gap-five-files.md</code>.
-Commits: <code>4204be07ed2</code>, <code>b01388e2564</code>, <code>8e69d0ca39c</code>. PR #5621.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-vacuity-detector-gap-five-files.md"><code>docs/audits/2026-08-24-vacuity-detector-gap-five-files.md</code></a>.
+Commits: <a href="https://github.com/litlfred/qou/commit/4204be07ed2"><code>4204be07ed2</code></a>, <a href="https://github.com/litlfred/qou/commit/b01388e2564"><code>b01388e2564</code></a>, <a href="https://github.com/litlfred/qou/commit/8e69d0ca39c"><code>8e69d0ca39c</code></a>. <a href="https://github.com/litlfred/qou/pull/5621">PR #5621</a>.</p>
 
 
 </section>

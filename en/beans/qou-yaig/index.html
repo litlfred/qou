@@ -1216,23 +1216,23 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What this takes over, and from whom</h2>
-<p>PR #6931 (merged <code>fb13d307c7</code>) refuted the CENTRAL FINDING of #6559 — that the
+<p><a href="https://github.com/litlfred/qou/pull/6931">PR #6931</a> (merged <a href="https://github.com/litlfred/qou/commit/fb13d307c7"><code>fb13d307c7</code></a>) refuted the CENTRAL FINDING of <a href="https://github.com/litlfred/qou/issues/6559">#6559</a> — that the
 ratio <code>c2.h^2 / c1.h</code> is monotone through 1 across <code>A</code> — and deliberately left
-two things unsettled, both flagged as <code>qou-pdg9</code>'s call on their probe rather
+two things unsettled, both flagged as <a href="../qou-pdg9/"><code>qou-pdg9</code></a>'s call on their probe rather
 than done unilaterally:</p>
 <ol>
 <li><strong><code>c2(4He)</code></strong> — the committed <code>P_OF["4He"] = 3</code>. One series order is lost to
 the 0/0 seminormal quotients, so <code>d.p = 2</code> and <code>d.coeff(2)</code> is unavailable.
-Every other case already has its <code>c2</code>. Without this one number, #6559's
+Every other case already has its <code>c2</code>. Without this one number, <a href="https://github.com/litlfred/qou/issues/6559">#6559</a>'s
 surviving claim <em>"the expansion crosses over between A = 3 and A = 4"</em> is
 <strong>untested, not disproved</strong>.</li>
-<li><strong><code>c3</code></strong> — not re-measured at all under Borromean, so #6607 is
+<li><strong><code>c3</code></strong> — not re-measured at all under Borromean, so <a href="https://github.com/litlfred/qou/issues/6607">#6607</a> is
 grouped-CONDITIONAL rather than refuted.</li>
 </ol>
 <p>Owner instruction 2026-09-06 13:2x: <em>"Take over derivation and keep going."</em></p>
 <h2>Measured before running anything: <code>c2</code> has NO closed form</h2>
 <p><code>c1</code> HAS one — <code>(a.Z + b.N)(2^-(A+1) - 2^-2A) - 4(i_pp - i_nn)2^-2A</code> — which is
-how <code>c1(4He) = 7/128</code> was PREDICTED and then confirmed twice over (#6931). The
+how <code>c1(4He) = 7/128</code> was PREDICTED and then confirmed twice over (<a href="https://github.com/litlfred/qou/issues/6931">#6931</a>). The
 obvious move was to predict <code>c2(4He)</code> the same way. <strong>It does not work, and this
 was established rather than assumed.</strong></p>
 <p>Exhaustive search over subsets of a 15-function basis
@@ -1240,7 +1240,7 @@ was established rather than assumed.</strong></p>
 requiring an exact fit to <strong>all six</strong> grouped values AND <strong>all five</strong> known
 Borromean values: <strong>ZERO subsets up to size 5.</strong></p>
 <p>The quadratic terms were in the basis on purpose, not as padding. <code>tr_M</code>
-factorises across the two nucleons (disjoint strand sets, #6919), which makes
+factorises across the two nucleons (disjoint strand sets, <a href="https://github.com/litlfred/qou/issues/6919">#6919</a>), which makes
 the <strong>log</strong>-derivative additive at first order — so second order was expected to
 carry a <code>phi_p.phi_n</code> cross term. <strong>It does not fit either.</strong> So <code>c1</code>'s
 per-letter additivity is special to first order, there is nothing to predict
@@ -1250,7 +1250,7 @@ closed form does NOT propagate up the h_q expansion.</p>
 <h2>Scope</h2>
 <p>Scope-(a) throughout: a statement about a series ordering in one braid-word
 convention, not about the physics. And note that no value of <code>c2(4He)</code> restores
-#6559's ARGUMENT — the Borromean column is <code>0.8174, 1.2385, INFINITE, 4.9045, 0.9722</code>, neither monotone nor ordered by <code>A</code>. Only its <code>A = 4</code> CONCLUSION is in
+<a href="https://github.com/litlfred/qou/issues/6559">#6559</a>'s ARGUMENT — the Borromean column is <code>0.8174, 1.2385, INFINITE, 4.9045, 0.9722</code>, neither monotone nor ordered by <code>A</code>. Only its <code>A = 4</code> CONCLUSION is in
 question here.</p>
 <h2>Route for <code>c3</code>, once <code>c2</code> lands</h2>
 <p>Same producer, one order further: <code>c3</code> needs <code>a3</code>, hence <code>d.p > 3</code>. The five
@@ -1261,7 +1261,7 @@ expensive one. So <code>c3</code> at <code>A = 2, 3</code> is cheap and <code>c3
 <pre><code>c2(4He) borromean = 439/512      a0 = 7/128   a1 = 7/128   a2 = 411/512
 ratio c2.h^2 / c1.h = 1.5535     (295 s at P = 4, d.p = 3)
 </code></pre>
-<p><strong>The endpoint SURVIVES; the location does NOT.</strong> #6559 said the expansion
+<p><strong>The endpoint SURVIVES; the location does NOT.</strong> <a href="https://github.com/litlfred/qou/issues/6559">#6559</a> said the expansion
 "crosses over BETWEEN A = 3 and A = 4", which asserts two things:</p>
 <ul>
 <li><strong>ratio > 1 at A = 4</strong> — TRUE, 1.5535, and by MORE than under grouped (1.4639).</li>
@@ -1269,17 +1269,17 @@ ratio c2.h^2 / c1.h = 1.5535     (295 s at P = 4, d.p = 3)
 (A = 3) and 1.2385 at <code>pn</code> (A = 2). There is no crossing THERE.</li>
 </ul>
 <p>So the conclusion is right at its endpoint and wrong about where the crossing
-happens, and the argument stays refuted (#6931). The full Borromean column:</p>
+happens, and the argument stays refuted (<a href="https://github.com/litlfred/qou/issues/6931">#6931</a>). The full Borromean column:</p>
 <pre><code>pp 0.8174   pn 1.2385   nn INFINITE   T 4.9045   3He 0.9722   4He 1.5535
 </code></pre>
 <p><strong>I caught my own over-claim in the probe's own output.</strong> Its first verdict
-printed "#6559's crossover CLAIM survives" — too generous, since it decides only
+printed "<a href="https://github.com/litlfred/qou/issues/6559">#6559</a>'s crossover CLAIM survives" — too generous, since it decides only
 one of the two conjuncts. Fixed in the probe before the result was written up
 anywhere else.</p>
 <h2>The controls matter as much as the number</h2>
 <p>Three passed before the new value was trusted: <code>a0 = 7/128</code> against the derived
-floor two ways, and <code>a1 = 7/128</code> against the <code>c1(4He)</code> measured in #6931.</p>
-<p>That second one is worth naming: <strong>#6931's own probe could only assert
+floor two ways, and <code>a1 = 7/128</code> against the <code>c1(4He)</code> measured in <a href="https://github.com/litlfred/qou/issues/6931">#6931</a>.</p>
+<p>That second one is worth naming: <strong><a href="https://github.com/litlfred/qou/issues/6931">#6931</a>'s own probe could only assert
 <code>c1(4He) = 7/128</code> circularly</strong> — it was the closed-form prediction fed back in as
 its own target, and the PR body said so. This run reaches it by an independent
 route (exact series at P = 4, no closed form involved) and gets the same value.
@@ -1292,7 +1292,7 @@ small cases already sit at committed <code>P</code> that reach it; only <code>4H
 Given P = 4 cost 295 s and the per-order growth here is steep (the [8,4] and
 [7,5] blocks alone were 50 s and 59 s at P = 4), P = 5 at n = 12 is the expensive
 one and should be launched with the long-compute logging discipline.</p>
-<h2>ITEM 2 MEASURED — and #6607's conclusion SURVIVES</h2>
+<h2>ITEM 2 MEASURED — and <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>'s conclusion SURVIVES</h2>
 <pre><code>case  A   c1     c2       c3       c2h²/c1h    c3h³/c2h²
 pp    2   1/8    33/32    67/16      0.8174      0.4023
 pn    2   1/16   25/32    43/8       1.2385      0.6817
@@ -1307,8 +1307,8 @@ order overtakes (four of five finite ratios at or above 1). Second -> third does
 NOT (four of five well below 1). So this is not a divergent expansion with each
 order beating the last — it has ONE BAD ORDER, the second, after which terms
 resume shrinking.</p>
-<p>That is exactly the shape #6607 concluded from the grouped word (its 4He ratio
-was 247.98·h/29.8965 = 0.8219, likewise below 1). <strong>So #6607's conclusion
+<p>That is exactly the shape <a href="https://github.com/litlfred/qou/issues/6607">#6607</a> concluded from the grouped word (its 4He ratio
+was 247.98·h/29.8965 = 0.8219, likewise below 1). <strong>So <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>'s conclusion
 survives the ordering change at the A reached here.</strong></p>
 <p>Three documents, three different fates, which is worth keeping straight:</p>
 <pre><code>#6559  argument REFUTED (#6931); crossover LOCATION false; ENDPOINT survives
@@ -1320,7 +1320,7 @@ survives the ordering change at the A reached here.</strong></p>
 orders to be measured against — read it out of the trend, not into it.</p>
 <h2>What stays open</h2>
 <ul>
-<li><strong><code>c3</code> at A = 4</strong>, which is where #6607's interest lies. Needs <code>P = 5</code> against
+<li><strong><code>c3</code> at A = 4</strong>, which is where <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>'s interest lies. Needs <code>P = 5</code> against
 a committed <code>P_OF</code> of 3 — a separate long-compute run, deliberately not buried
 in a five-case sweep.</li>
 <li><strong><code>c4</code></strong>, which <code>pp/pn/nn</code> could supply at their committed <code>P = 6</code>, was not
@@ -1337,7 +1337,7 @@ T     3   1/64   99/128   101/16    (P=6)      4.9045    0.8087    —
 </code></pre>
 <p>30 controls across four probes; every case reproduced every already-recorded
 coefficient before its new one was read.</p>
-<p><strong>#6607's conclusion HOLDS at its own headline case.</strong> <code>c3(4He) = 1329/256</code>,
+<p><strong><a href="https://github.com/litlfred/qou/issues/6607">#6607</a>'s conclusion HOLDS at its own headline case.</strong> <code>c3(4He) = 1329/256</code>,
 ratio 0.5999 &#x3C; 1 (352 s at P = 5). Its grouped 4He ratio was 0.8219, likewise
 below 1 — so the conclusion is robust to the convention change even though the
 numbers moved.</p>
@@ -1392,11 +1392,11 @@ three A. What remains unbounded by anything here is c5 and beyond, which would
 need P >= 7 throughout.</p>
 <h2>🛑 RETRACTION 2026-09-07 — "nothing to predict from" was WRONG</h2>
 <p>This bean concluded, from a zero-fit exhaustive search, that <code>c2</code>'s per-letter
-additivity does not propagate and "the number has to be computed". PR #6966
+additivity does not propagate and "the number has to be computed". <a href="https://github.com/litlfred/qou/pull/6966">PR #6966</a>
 carried that further: "c1's per-letter additivity is special to first order and
 does not propagate up the expansion."</p>
 <p><strong>A closed form for <code>c2</code> exists.</strong> <code>atom_bond_product_closed_form_probe.py</code>
-(bean <code>qou-qqm4</code>, <code>369f4bb0a7</code>, landed while #6966 was open) gives</p>
+(bean <a href="../qou-qqm4/"><code>qou-qqm4</code></a>, <a href="https://github.com/litlfred/qou/commit/369f4bb0a7"><code>369f4bb0a7</code></a>, landed while <a href="https://github.com/litlfred/qou/issues/6966">#6966</a> was open) gives</p>
 <pre><code>tr(atom) = PROD_nucleons a(1 + r.e + q.e^2)
          * PROD_bonds  (1/2)(1 + rho_b.e + tau_b.e^2)
 </code></pre>
@@ -1418,7 +1418,7 @@ their 9/9 covers 4He. Two routes, same number.</p>
 proved. So <code>c2</code> is not "solved" — but it is decisively more than "nothing to
 predict from".</p>
 <h2>THE PRODUCT REACHES c3 TOO (2026-09-07) — 8/8</h2>
-<p>The retraction above asked the obvious next question: qou-qqm4's block-and-bond
+<p>The retraction above asked the obvious next question: <a href="../qou-qqm4/">qou-qqm4</a>'s block-and-bond
 product stops at order 2 because each factor is a quadratic. Does it carry <code>c3</code>?</p>
 <p><strong>It does.</strong> Add one cubic per factor and change nothing else:</p>
 <pre><code>nucleon   a(1 + r.e + q.e^2 + s.e^3)      s_p = 75/4    s_n = 19
@@ -1444,11 +1444,11 @@ same bean by a 352 s exact series at P = 5, before this form was extended, and
 4He contributes to no input here. Two completely different routes, same rational.</p>
 <p><strong>A cross-check that the extension is honest</strong>: my order-3 bond measurement gives
 <code>bond pp = (1/2)(1, 2, 1/2, -1/2)</code>, whose first three entries reproduce
-qou-qqm4's recorded <code>(1/2)(1, 2, 1/2)</code> exactly. I am extending their object, not
+<a href="../qou-qqm4/">qou-qqm4</a>'s recorded <code>(1/2)(1, 2, 1/2)</code> exactly. I am extending their object, not
 re-parameterising it.</p>
 <h2>What this settles about my retracted claim</h2>
-<p>#6966 said multiplicativity is "special to first order and does not propagate up
-the expansion". It propagates to order 2 (qou-qqm4) and now to order 3 (here).
+<p><a href="https://github.com/litlfred/qou/issues/6966">#6966</a> said multiplicativity is "special to first order and does not propagate up
+the expansion". It propagates to order 2 (<a href="../qou-qqm4/">qou-qqm4</a>) and now to order 3 (here).
 The claim was not merely mis-scoped — it was wrong in the direction that matters,
 and each order measured since has made it more wrong. Worth recording plainly.</p>
 <h2>Scope — inherited, and NOT weakened here</h2>
@@ -1463,7 +1463,7 @@ factor, and nothing here indicates whether the pattern continues or stops.</p>
 pn   (1,  0, 3/2, -3/2, 31/12)
 nn   (1, -2, 5/2, -5/2, ?)      &#x3C;- chi still measuring
 </code></pre>
-<p><code>rho = p_b - n_b</code> and <code>tau = 1/2 + n_b</code> hold in all three (qou-qqm4's pattern).
+<p><code>rho = p_b - n_b</code> and <code>tau = 1/2 + n_b</code> hold in all three (<a href="../qou-qqm4/">qou-qqm4</a>'s pattern).
 <code>ups = -tau</code> holds in all three — three hits, no freedom left, and NOT predicted
 by that description.</p>
 <p><strong>The falsifiable part.</strong> Fitting <code>chi</code> on the two bonds that have it:</p>
@@ -1510,7 +1510,7 @@ yesterday, reintroduced one commit later in code I wrote to avoid it.</p>
 compares the FULL coefficient vector (<code>if d_pred != d_live</code>), so an order-4
 disagreement is still caught — it is the display and the per-row flag that were
 wrong, not the test. Fixed to derive both indices from <code>K</code>; <code>K = 3</code> is unchanged
-(<code>K-1, K</code> = 2, 3), so #7002's merged result is untouched.</p>
+(<code>K-1, K</code> = 2, 3), so <a href="https://github.com/litlfred/qou/issues/7002">#7002</a>'s merged result is untouched.</p>
 <p>The nn row is now in the <code>K = 4</code> input cache, so the corrected table can be
 regenerated without re-earning the 2.7 h of bond measurement — which is exactly
 what that cache was added for, one commit before it was needed.</p>
@@ -1518,7 +1518,7 @@ what that cache was added for, one commit before it was needed.</p>
 <p>Owner asked to try deriving the recursion. It derives, and what it shows is that
 there was less there than I said.</p>
 <p><strong>k=1 is an algebraic identity.</strong> A bond joins exactly TWO nucleons, so
-<code>p_b + n_b = 2</code> always. With qou-qqm4's <code>rho = p - n</code> and <code>tau = 1/2 + n</code>:</p>
+<code>p_b + n_b = 2</code> always. With <a href="../qou-qqm4/">qou-qqm4</a>'s <code>rho = p - n</code> and <code>tau = 1/2 + n</code>:</p>
 <pre><code>n = 1 - rho/2   =>   tau = 1/2 + (1 - rho/2) = 3/2 - rho/2
 </code></pre>
 <p>and the measured k=1 rung is <code>tau = -1/2*rho + 3/2</code>. The same statement. Nothing
@@ -1534,7 +1534,7 @@ c4  [1/4, 31/12, 9/4]      2nd diff -8/3     NOT affine
 <p>If three coefficients are all affine in <code>n</code>, the three bonds are COLLINEAR in
 that 3-space and a 2-term relation exists AUTOMATICALLY. <strong>The third equation is
 not independent of the other two</strong>, so "3 equations, 2 unknowns, overdetermined,
-therefore a real test" was wrong. I wrote that in commit <code>8bf62d2ad6</code> and it is
+therefore a real test" was wrong. I wrote that in commit <a href="https://github.com/litlfred/qou/commit/8bf62d2ad6"><code>8bf62d2ad6</code></a> and it is
 corrected before merge.</p>
 <p>It also explains the break for free: k=3 fails because <code>c4</code> is the FIRST
 non-affine coefficient. Not a surprise to investigate — a consequence.</p>
@@ -1544,7 +1544,7 @@ k=2   NOT derived — equivalent to  ups = -tau  — still OPEN
 k=3   REFUTED — c4 is the first non-affine coefficient
 </code></pre>
 <p><code>ups = -tau</code> is the one real fact. <code>c3</code> being affine in <code>n</code> at all is a genuine
-constraint on three measured rationals, and it is NOT supplied by qou-qqm4's
+constraint on three measured rationals, and it is NOT supplied by <a href="../qou-qqm4/">qou-qqm4</a>'s
 description, which covers <code>rho</code> and <code>tau</code> only — correctly called there "three
 values with one spare dof". This is a relation with none.</p>
 <p><strong>A guess that fails, recorded so it is not re-tried.</strong> <code>tau, -tau</code> at orders 2
@@ -1584,11 +1584,11 @@ Guidance written mid-arc goes stale inside the same session.</p>
 c3           product   #7002, 8/8
 c4           product   here, 7/7 live + 6/6 recorded
 </code></pre>
-<p>The c2 claim retracted in #6983 — "c1's per-letter additivity is special to first
+<p>The c2 claim retracted in <a href="https://github.com/litlfred/qou/issues/6983">#6983</a> — "c1's per-letter additivity is special to first
 order and does not propagate" — is now wrong at FOUR consecutive orders.</p>
 <h2>Scope, with one caveat now weaker than the probe's own text</h2>
 <p>The probe still says "SORTED orderings only; pnp remains the discriminating
-untested case". <strong>Stale as of <code>2aa6959078</code></strong> (sibling), which parameterised the
+untested case". <strong>Stale as of <a href="https://github.com/litlfred/qou/commit/2aa6959078"><code>2aa6959078</code></a></strong> (sibling), which parameterised the
 inter-nucleon ordering and tested pnp at orders 0-2: 6/6, with a control that pnp
 and ppn genuinely differ. Partly discharged.</p>
 <p>Remaining: A &#x3C;= 5 (A=5 unverified); NOT PROVED — the disjoint-block trace law has

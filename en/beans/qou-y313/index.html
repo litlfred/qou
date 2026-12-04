@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by <code>computations/audits/pin_straddle_unguarded_audit.py</code> stage 2 (PR #6104),
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/pin_straddle_unguarded_audit.py"><code>computations/audits/pin_straddle_unguarded_audit.py</code></a> stage 2 (<a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a>),
 which reads the producer's anchor from <code>q0_anchor_manifest.json</code> and the artifact's
 recorded q0 off disk and compares them. All four hand-verified at the load site.</p>
 <table>
@@ -1235,7 +1235,7 @@ recorded q0 off disk and compares them. All four hand-verified at the load site.
 <td><code>atomic-tr-m-mpfr-50dps.witness.json</code></td>
 </tr>
 <tr>
-<td><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py"><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></a></td>
 <td>74</td>
 <td>proton</td>
 <td><code>binding-single-pipeline-comparison.witness.json</code></td>
@@ -1273,7 +1273,7 @@ comparison is not running.</li>
 proton and neutron and SQUARES both, so the layer error enters at fourth
 power in <code>tr_p**2 * tr_n**2</code>.</li>
 </ul>
-<p>NOT DONE IN #6104 ON PURPOSE: each fix needs a producer re-run and a witness
+<p>NOT DONE IN <a href="https://github.com/litlfred/qou/issues/6104">#6104</a> ON PURPOSE: each fix needs a producer re-run and a witness
 refresh, which is a separate tranche from landing the detector.</p>
 <h2>CORRECTION 2026-08-30 — two of the four were mine, not the corpus's</h2>
 <p>The table above listed four. <strong>Two are RETRACTED</strong>, both because I wrote the
@@ -1284,13 +1284,13 @@ OWN q (<code>q_val = mp.mpf(table.get("q") or ...)</code>) and evaluates the clo
 there. It checks the witness against theory at the witness's own pin. NOT a
 straddle. My note above speculating that its 1e-30 assertion was "skipped
 rather than passing" was answering the wrong question entirely.</li>
-<li><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code> — same:
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py"><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></a> — same:
 <code>q0 = mp.mpf(str(w["parameters"]["q_0"]))</code>. NOT a straddle.</li>
 </ul>
 <p>This is a seventh false-positive mechanism, and the subtlest: reconciliation by
 USING the artifact's pin rather than by comparing against it. Stage 2's
 "producer anchor != artifact stamp" test cannot distinguish it from a real
-straddle by the numbers alone. Closed in <code>c036ca4cca</code>.</p>
+straddle by the numbers alone. Closed in <a href="https://github.com/litlfred/qou/commit/c036ca4cca"><code>c036ca4cca</code></a>.</p>
 <h2>The two that stand</h2>
 <p><strong><code>y_lambda_symbolic_validate.py:102</code></strong> — CONFIRMED, and it is the sharp
 contrast case: it reads the SAME file as macdonald_telescope but
@@ -1324,7 +1324,7 @@ n=6               1.31e-9        n=11  2.75e-10
 which is what localises the defect to the witness comparison rather than to
 the bridge.</p>
 <h3>The committed witness is also STALE, and in an instructive way</h3>
-<p><code>computations/y-lambda-symbolic-validation.json</code> on main records
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/y-lambda-symbolic-validation.json"><code>computations/y-lambda-symbolic-validation.json</code></a> on main records
 <code>all_passed: true</code> and exactly one q value: <strong><code>1.1099785955541805</code></strong>.</p>
 <p>Two things wrong with that string. It is a MUON value, so the record was
 produced when this stem resolved to muon -- which is why it passed. And it is
@@ -1338,8 +1338,8 @@ a third q that is neither of the two live anchors.</p>
 <code>load_mpfr_witness</code> at <code>y-lambda-mpfr-proton-witness.json</code>, or key it by
 anchor the way <code>tr_m_q_hecke_seminormal.py:103</code> does), THEN regenerate.</p>
 <p>Not done here: the regenerated file was a diagnostic side-effect and was
-restored, per the contended-witness rule (qou-v0t8).</p>
-<h2>FIXED (1 of 2): y_lambda_symbolic_validate — 45dbc808f4, PR #6104</h2>
+restored, per the contended-witness rule (<a href="../qou-v0t8/">qou-v0t8</a>).</p>
+<h2>FIXED (1 of 2): y_lambda_symbolic_validate — 45dbc808f4, <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a></h2>
 <p><code>load_mpfr_witness</code> now selects the reference by the artifact's OWN recorded
 <code>q</code> rather than by a hardcoded path or via the manifest. Reconciles against the
 stamp instead of trusting a filename, and degrades honestly: an unmatched pin
@@ -1353,7 +1353,7 @@ coverage 11 -> 17 values of n (the proton table is the more complete one)
 moves 42 orders, and <code>pin_straddle_unguarded_audit</code> stage 2 — written before
 this fix — stops flagging the module (2 mismatches -> 1).</p>
 <h3>WITNESS REGENERATION IS STILL OPEN, and it is a LONG COMPUTE</h3>
-<p><code>computations/y-lambda-symbolic-validation.json</code> on main is still the stale
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/y-lambda-symbolic-validation.json"><code>computations/y-lambda-symbolic-validation.json</code></a> on main is still the stale
 record (<code>all_passed: true</code> at <code>1.1099785955541805</code>). Do not commit a partial
 regeneration: the producer writes incrementally per-n, so a killed run leaves a
 witness carrying TWO different q values at once — measured, n=11 and n=12 still
@@ -1381,7 +1381,7 @@ tr_p^2 * tr_n^2                                       rel 2.96e-7 = 296 ppb
 <p>The fourth-power amplification is explicit in the arithmetic:
 (1+e)^2(1+f)^2 - 1 = 2e + 2f = 2(7.84e-8) + 2(6.96e-8) = 2.96e-7. So the
 per-factor 78 ppb becomes 296 ppb on the product.</p>
-<p>INDEPENDENT CONFIRMATION. These are the same numbers the <code>93888aa431</code> fix
+<p>INDEPENDENT CONFIRMATION. These are the same numbers the <a href="https://github.com/litlfred/qou/commit/93888aa431"><code>93888aa431</code></a> fix
 comment records for <code>canonical_tr_m_via_chi_cache</code> -- "7.84e-8 on the proton,
 2.9e-7 at 4He" -- reached here by a different route entirely (differencing the
 two committed witnesses rather than instrumenting the combiner). Two unrelated
@@ -1393,7 +1393,7 @@ line 133 hardcodes the muon basename; the proton twin
 <code>atomic-tr-m-mpfr-50dps-proton.witness.json</code> carries identical structure and
 the same five atoms. <code>tr_m_q_hecke_seminormal.py:103</code> already picks between
 them with a ternary.</p>
-<p>Deferred off PR #6104 for regeneration cost (DIRECT_BUDGET_SEC = 480 per
+<p>Deferred off <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a> for regeneration cost (DIRECT_BUDGET_SEC = 480 per
 trace), NOT for difficulty. The load-path change itself is one line.</p>
 <h2>CORRECTION 2026-08-30 (second) — the "coverage 11 -> 17" claim is WRONG</h2>
 <p>I wrote, in this bean and in the PR body, that the witness regeneration is
@@ -1435,12 +1435,12 @@ decision to restore rather than commit the partial.</p>
 <td><strong>RETRACTED</strong> — reads the artifact's own <code>q</code>. Never a straddle.</td>
 </tr>
 <tr>
-<td><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py"><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></a></td>
 <td><strong>RETRACTED</strong> — same.</td>
 </tr>
 <tr>
 <td><code>y_lambda_symbolic_validate.py</code></td>
-<td><strong>FIXED</strong> in PR #6104 (<code>45dbc808f4</code> + <code>3e03eff95c</code>)</td>
+<td><strong>FIXED</strong> in <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a> (<a href="https://github.com/litlfred/qou/commit/45dbc808f4"><code>45dbc808f4</code></a> + <a href="https://github.com/litlfred/qou/commit/3e03eff95c"><code>3e03eff95c</code></a>)</td>
 </tr>
 <tr>
 <td><code>atomic_tr_m_helium4.py</code></td>
@@ -1466,10 +1466,10 @@ fixed. The detector could not see its own recommended remedy: RECONCILIATION 2
 tracked derivation on the stamp side (<code>_stamp_derived</code>) and demanded a literal
 on the runtime-pin side, while both fixes bind the pin first
 (<code>want = mp.mpf(Q_50_DIGIT_STR)</code>).</p>
-<p>That is not cosmetic — the #6104 PR body states "candidate list triaged to
+<p>That is not cosmetic — the <a href="https://github.com/litlfred/qou/issues/6104">#6104</a> PR body states "candidate list triaged to
 zero" as the precondition for making this gate blocking, and a detector blind
 to its own fix can never reach zero.</p>
-<p>Fixed in the same tranche (<code>2861f0a73f</code>): added the mirror <code>_pin_derived</code>,
+<p>Fixed in the same tranche (<a href="https://github.com/litlfred/qou/commit/2861f0a73f"><code>2861f0a73f</code></a>): added the mirror <code>_pin_derived</code>,
 iterated to a fixed point (a module-level alias plus an in-loader conversion is
 two hops, and one hop left <code>y_lambda_symbolic_validate</code> flagged), and added
 <code>"q"</code> to <code>STAMP_KEYS</code> — which looks too generic and is not: <strong>5 of 5</strong>

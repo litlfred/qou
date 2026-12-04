@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while triaging the provenance-COMPLETENESS audit (PR #5373, bean
-qou-7aum). It is the audit's single <code>PROV_PARSE_ERROR</code>, verdict
+<p>Found while triaging the provenance-COMPLETENESS audit (<a href="https://github.com/litlfred/qou/pull/5373">PR #5373</a>, bean
+<a href="../qou-7aum/">qou-7aum</a>). It is the audit's single <code>PROV_PARSE_ERROR</code>, verdict
 "root is not an object" — a category the 55 PROV_MISSING did not include and
 which nobody had surfaced.</p>
 <h2>What it is</h2>
-<p><code>computations/iterative-knot-builder.witness.json</code> is a <strong>bare JSON array of 5
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/iterative-knot-builder.witness.json"><code>computations/iterative-knot-builder.witness.json</code></a> is a <strong>bare JSON array of 5
 rows</strong>, with no witness envelope at all:</p>
 <pre><code class="language-json">[ { "Z": 1, "N": 0, "A": 1, "initial_braid_length": 11,
     "volume": 7816850.323077447, "reduced_knot_name": "q-clt-proxy" }, ... ]
@@ -1229,16 +1229,16 @@ rows</strong>, with no witness envelope at all:</p>
 <code>precisionMetadata</code>, no <code>environment</code>. It carries the <code>.witness.json</code> suffix
 and is not a witness.</p>
 <h2>It is load-bearing, and the workaround is codified</h2>
-<p>Produced by <code>computations/iterative_knot_builder.py</code>; <strong>read</strong> by
-<code>computations/derivation_chain_validator.py</code>, which special-cases it by name:</p>
+<p>Produced by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/iterative_knot_builder.py"><code>computations/iterative_knot_builder.py</code></a>; <strong>read</strong> by
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain_validator.py"><code>computations/derivation_chain_validator.py</code></a>, which special-cases it by name:</p>
 <pre><code class="language-python"># Some witnesses are top-level JSON arrays (e.g. iterative-knot-builder),
 # not objects; tolerate them. Prefer scriptFile from the first dict element
 </code></pre>
 <p>So the shape defect has a consumer-side workaround naming this exact file
 rather than a producer-side fix. It is also already listed in
-<code>computations/raw-float64-baseline.json</code> — the float64 <code>volume</code> values are
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> — the float64 <code>volume</code> values are
 baselined, not drained.</p>
-<h2>Why it was not fixed in #5373</h2>
+<h2>Why it was not fixed in <a href="https://github.com/litlfred/qou/issues/5373">#5373</a></h2>
 <p>Two coupled parts, on a load-bearing producer:</p>
 <ol>
 <li><strong>Envelope.</strong> Move the producer to <code>WitnessBuilder</code> so the payload sits
@@ -1260,7 +1260,7 @@ producer can actually justify. <code>q-clt-proxy</code> volumes in the 1e6–1e7
 extrapolation proxies, not hyperbolic volumes — verify what precision is
 meaningful before serializing 50 digits of it.</p>
 <p>CLAIMED 2026-09-04 (session cool-johnson). Most of this is ALREADY DONE by prior work: the witness is now a proper dict envelope (engine/assertions/commitSha present), carries NO float64 (volumes drained), and is NOT in raw-float64-baseline. The ONLY remaining piece is the bean's explicit ask: retire the stale isinstance(data,list) tolerance + 'top-level JSON array (e.g. iterative-knot-builder)' comment in derivation_chain_validator.py (lines 408-424). Verified corpus-wide: ZERO bare-array witnesses remain (glob scan of computations/**/*.witness.json), so the branch is dead code. Removing it surfaces any future bare array as computational-only rather than silently tolerating it.</p>
-<p>MERGED 2026-09-04 (PR #6623, main HEAD d89535efddb). Dead isinstance(data,list) tolerance retired from derivation_chain_validator.py; behavior-preserving (zero bare-array witnesses corpus-wide). Envelope/float64/baseline were already fixed by prior work.</p>
+<p>MERGED 2026-09-04 (<a href="https://github.com/litlfred/qou/pull/6623">PR #6623</a>, main HEAD d89535efddb). Dead isinstance(data,list) tolerance retired from derivation_chain_validator.py; behavior-preserving (zero bare-array witnesses corpus-wide). Envelope/float64/baseline were already fixed by prior work.</p>
 
 
 </section>

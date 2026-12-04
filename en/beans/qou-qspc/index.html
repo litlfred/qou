@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <code>qou-4fqg</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <a href="../qou-4fqg/"><code>qou-4fqg</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <code>qou-4fqg</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <a href="../qou-4fqg/"><code>qou-4fqg</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T17:00:00Z">2026-08-29 17:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1246,7 +1246,7 @@ branch, then <code>spectral_coord</code> becomes a lemma rather than a hypothesi
 <code>α i ≠ 0</code>, which <code>LocalQZetaFunction.eigenvalues_ne_zero</code> already gives).
 Prove <code>Re(ρ)</code> is branch-independent separately.</li>
 <li><strong>Name it as an assumption</strong>, in the <code>IsWeilZeta</code> style introduced by
-<code>qou-hwax</code>: a hypothesis class <code>HasReebSpectralCoords Z</code> carrying the map and
+<a href="../qou-hwax/"><code>qou-hwax</code></a>: a hypothesis class <code>HasReebSpectralCoords Z</code> carrying the map and
 its compatibility with the Reeb derivation, with an inhabited witness so the
 class is not vacuous. This is the right shape if the tie to <code>ξ_q</code> is the part
 that is genuinely open — and it probably is.</li>
@@ -1291,14 +1291,14 @@ the same set, and no result in the corpus relates them.</em></p>
 does not exist in the corpus</strong>, and that is a more precise statement of the gap
 than "nothing relates them".</p>
 <p>Corpus-grep, all <code>.lean</code> under <code>content/</code>: the identifier <code>ReebEigenvalue</code>
-occurs in <strong>exactly one file</strong> — <code>q-geometric-langlands/explicit-formula.lean</code> —
+occurs in <strong>exactly one file</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean"><code>q-geometric-langlands/explicit-formula.lean</code></a> —
 which is a content-block sibling, i.e. outside the package globs and therefore
 <strong>not importable by any module</strong>. The library's Reeb infrastructure
 (<code>ReebEpsilon</code> over a monoidal category, <code>QReebFlow</code>, <code>ReebDecomposition</code>,
 <code>ReebVectorField</code>) carries no spectrum with complex eigenvalues.</p>
 <p>So a <code>HasReebSpectralCoords Z</code> class would have to take the Reeb side as an
 opaque parameter — which is precisely the <code>holds : Prop</code> shape filed as
-<code>qou-hprp</code> in the same session. Writing it would look like progress and assert
+<a href="../qou-hprp/"><code>qou-hprp</code></a> in the same session. Writing it would look like progress and assert
 nothing. Not written.</p>
 <p><strong>Blocker, stated for whoever unblocks it:</strong> a ℂ-valued Reeb spectrum as a
 library module — something of the shape <code>QOU.AlgebraicSubstrate.ReebSpectrum</code>
@@ -1379,7 +1379,7 @@ recording the bean as closed: it is not.</strong></p>
 <code>op : H →ₗ[ℂ] H</code>, eight modes, eight complex eigenvalues, and the two facts that
 make it content-bearing — <code>mode_ne_zero</code> and <code>is_eigen : ∀ i, op (mode i) = spec i • mode i</code>. The earlier attempt was abandoned because it would have taken
 the Reeb side as an opaque parameter, "the <code>holds : Prop</code> shape filed as
-<code>qou-hprp</code>". This one does not: an instance has to produce an operator and
+<a href="../qou-hprp/"><code>qou-hprp</code></a>". This one does not: an instance has to produce an operator and
 vectors satisfying a real equation, which <code>⟨True⟩</code> cannot discharge.</p>
 <p><code>HasReebSpectralCoords Z R</code> carries the identification — <code>∀ i, Z.eigenvalues i = (Z.q : ℂ) ^ (R.spec i)</code> — as a <code>Prop</code> class <strong>with no instance</strong>. That is the
 honest open state (§3b-tax), not an omission.</p>
@@ -1468,7 +1468,7 @@ structurally likely and no existing checker looks for: the per-block sidecars
 audit blocks in isolation, and neither file is wrong by itself. Worth a detector
 — hypotheses of a content-block theorem that match, up to renaming, the
 <em>conclusion</em> of a theorem in a sibling block of the same chapter. Filed as
-<code>qou-sibdup</code>.</p>
+<a href="../qou-sibdup/"><code>qou-sibdup</code></a>.</p>
 <hr>
 <h2>2026-08-31 — what the FUNCTIONAL EQUATION alone forces. Bean stays OPEN.</h2>
 <p>Four new declarations in <code>spectral-half-line.lean</code>, all <code>lean</code>-direct exit 0
@@ -1618,7 +1618,7 @@ its hypothesis is explicit. What was wrong was my characterisation of what
 remained: <em>"a question with a computable answer"</em> is false while
 <code>CategoricalReebDerivation</code> is uninhabited. <strong>Inhabiting it is the prerequisite,
 and that is separate work.</strong></p>
-<h3>And the attempt turned up something worse — bean <code>qou-9iwt</code></h3>
+<h3>And the attempt turned up something worse — bean <a href="../qou-9iwt/"><code>qou-9iwt</code></a></h3>
 <p><code>Ω_q</code> denotes <strong>at least three genuinely distinct objects</strong> in the corpus:</p>
 <ol>
 <li>the smallest positive <strong>integer</strong> with <code>ξ_q^{Ω_q} = id_A</code> (the Lean
@@ -1643,7 +1643,7 @@ cause"</em>.</p>
 <p>Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10077 (<code>3101af674955f2d805aad2fd1761ef0b8a030326</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10077">PR #10077</a> (<a href="https://github.com/litlfred/qou/commit/3101af674955f2d805aad2fd1761ef0b8a030326"><code>3101af674955f2d805aad2fd1761ef0b8a030326</code></a>).</li>
 </ul>
 
 

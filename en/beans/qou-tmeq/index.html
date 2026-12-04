@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ncxf/">EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean&lt;-&gt;English Stmt, RT-2 Narrative Proof&lt;-&gt;Lean, RT-3 Thm Stmt&lt;-&gt;Narrative Proof)</a> <code>qou-ncxf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ncxf/">EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean&lt;-&gt;English Stmt, RT-2 Narrative Proof&lt;-&gt;Lean, RT-3 Thm Stmt&lt;-&gt;Narrative Proof)</a> <a href="../qou-ncxf/"><code>qou-ncxf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ncxf/">EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean&lt;-&gt;English Stmt, RT-2 Narrative Proof&lt;-&gt;Lean, RT-3 Thm Stmt&lt;-&gt;Narrative Proof)</a> <code>qou-ncxf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ncxf/">EPIC: Three-Way Blind Multi-Agent Semantic Round-Trip Audits (RT-1 Lean&lt;-&gt;English Stmt, RT-2 Narrative Proof&lt;-&gt;Lean, RT-3 Thm Stmt&lt;-&gt;Narrative Proof)</a> <a href="../qou-ncxf/"><code>qou-ncxf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T16:45:00Z">2026-11-20 16:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1220,26 +1220,26 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened by tm on owner approval of D3 (2026-11-20, relayed by the coordinator on #8526). Do NOT close while the equality is open.</p>
+<p>Opened by tm on owner approval of D3 (2026-11-20, relayed by the coordinator on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>). Do NOT close while the equality is open.</p>
 <p><code>lem:topological-mass-eigenspace-decomp</code> stated <code>m(ϱ) = ‖MI∫ τ̂(α)‖ + ‖MI∫ (α − τ̂(α))‖</code>, justified by Killing-form orthogonality. Branch <code>claude/topological-mass-ray-followup-2026-11-20</code> restates it as <code>≤</code>, granted the factorisation <code>MI∫α = MI∫τ̂(α) · MI∫(α − τ̂(α))</code>. The Lean is <code>QOU.LiftingDescent.tm_eigenspace_decomp_norm_le</code> (content sibling, sorry-free). This bean holds the equality.</p>
 <p>Known facts:</p>
 <ul>
-<li>Orthogonality cannot give it. Two non-zero orthogonal vectors satisfy the triangle inequality strictly: <code>QOU.Torsion.norm_add_lt_of_inner_eq_zero</code> (PR #8581).</li>
-<li>In a strictly convex normed space, equality holds iff the two pieces lie on a common ray: <code>QOU.Torsion.mass_decomposition_eq_iff</code> / <code>norm_sum_eq_sum_norm_iff</code> (PR #8581). For values in <code>Multiplicative ℝ</code> this means their logarithms share a sign: <code>transient_norm_equality_mult_iff</code>.</li>
-<li>The library conditional <code>QOU.LiftingDescent.tm_eigenspace_decomp</code> (in <code>lean/QOU/LiftingDescent/tm_eigenspace_decomp.lean</code>) carries a class field <code>mi_additive</code>, which makes MI additive on Killing-orthogonal pairs. No actual inner-product norm satisfies it on non-zero orthogonal pairs, so that class has no honest instance with <code>MI = norm</code>.</li>
+<li>Orthogonality cannot give it. Two non-zero orthogonal vectors satisfy the triangle inequality strictly: <code>QOU.Torsion.norm_add_lt_of_inner_eq_zero</code> (<a href="https://github.com/litlfred/qou/pull/8581">PR #8581</a>).</li>
+<li>In a strictly convex normed space, equality holds iff the two pieces lie on a common ray: <code>QOU.Torsion.mass_decomposition_eq_iff</code> / <code>norm_sum_eq_sum_norm_iff</code> (<a href="https://github.com/litlfred/qou/pull/8581">PR #8581</a>). For values in <code>Multiplicative ℝ</code> this means their logarithms share a sign: <code>transient_norm_equality_mult_iff</code>.</li>
+<li>The library conditional <code>QOU.LiftingDescent.tm_eigenspace_decomp</code> (in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_eigenspace_decomp.lean"><code>lean/QOU/LiftingDescent/tm_eigenspace_decomp.lean</code></a>) carries a class field <code>mi_additive</code>, which makes MI additive on Killing-orthogonal pairs. No actual inner-product norm satisfies it on non-zero orthogonal pairs, so that class has no honest instance with <code>MI = norm</code>.</li>
 <li>The factorisation <code>MI∫(x+y) = MI∫x · MI∫y</code> itself is also unproved for non-commuting pieces. It is a hypothesis of the ≤ form.</li>
 </ul>
 <p>Next honest step: decide whether the two multiplicative integrals share a ray (a phase) for the actual integrand, or show that they generically do not (scope (a), numerical) or provably cannot (scope (b), needs an invariant).</p>
 <h2>2026-11-20 W11, option 2 (attack co-directionality): a fork on WHAT the descent map is</h2>
-<p>Step 0 now runs: <code>scripts/corpus-search.ts</code>, PR #8603. Queries "conditional expectation", "descent homomorphism", "transient trace", "Frobenius positivity", plus "descent" with <code>--search-text</code>. None returned a positivity result for the descended or transient pieces; this adds to the six-path grep (see qou-wuxx).</p>
+<p>Step 0 now runs: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/corpus-search.ts"><code>scripts/corpus-search.ts</code></a>, <a href="https://github.com/litlfred/qou/pull/8603">PR #8603</a>. Queries "conditional expectation", "descent homomorphism", "transient trace", "Frobenius positivity", plus "descent" with <code>--search-text</code>. None returned a positivity result for the descended or transient pieces; this adds to the six-path grep (see <a href="../qou-wuxx/">qou-wuxx</a>).</p>
 <p>The corpus fixes two different descent maps, and the transient trace behaves oppositely under them:</p>
 <ol>
-<li><strong>Trace-preserving conditional expectation</strong>, the Hecke/Markov reading. <code>hecke-markov-interpretation-table-data.md:7</code> calls the vertex volume a "one-step conditional expectation", and the Markov property tr(xσ_n) = z·tr(x) makes tr_{n+1} = tr_n ∘ E hold on the WHOLE algebra by construction. Then <code>transient_trace_eq_zero_of_global_compat</code> (PR #8593) gives tr_trans ≡ 0. The equality of conj:topological-mass holds TRIVIALLY, but then no Φ_q(z_i) transient term can come from a trace. That contradicts <code>lem:topological-mass-dilogarithm</code> / <code>cor:quantum-dilogarithm</code> as written.</li>
+<li><strong>Trace-preserving conditional expectation</strong>, the Hecke/Markov reading. <code>hecke-markov-interpretation-table-data.md:7</code> calls the vertex volume a "one-step conditional expectation", and the Markov property tr(xσ_n) = z·tr(x) makes tr_{n+1} = tr_n ∘ E hold on the WHOLE algebra by construction. Then <code>transient_trace_eq_zero_of_global_compat</code> (<a href="https://github.com/litlfred/qou/pull/8593">PR #8593</a>) gives tr_trans ≡ 0. The equality of conj:topological-mass holds TRIVIALLY, but then no Φ_q(z_i) transient term can come from a trace. That contradicts <code>lem:topological-mass-dilogarithm</code> / <code>cor:quantum-dilogarithm</code> as written.</li>
 <li><strong>Surjective algebra homomorphism</strong>, the categorical reading: <code>lem:descent</code>, <code>def:descent-involution</code>. Trace-compatibility holds only on the image, so the transient trace can be nonzero. But no concrete realisation of τ̂ in H_n is given, so the reading-3 positivity route (<code>trM_nonneg_of_reading3</code>) has no element to act on. It cannot be attempted until τ̂ is made concrete.</li>
 </ol>
 <p>Next honest step: decide or derive which map 𝔡_{n+1} is in the Hecke realisation. If it is (1), the conjecture is trivially true and the dilogarithm identification must move off the trace. If it is (2), construct τ̂ in H_n and test reading 3 on τ̂α and α − τ̂α. Stays open.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-ncxf</code>: old parent <code>qou-27ys</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-ncxf/"><code>qou-ncxf</code></a>: old parent <a href="../qou-27ys/"><code>qou-27ys</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 
 
 </section>

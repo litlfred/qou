@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T19:21:07Z">2026-08-08 19:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:39Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1239,19 +1239,19 @@ current.</strong></p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-wgnx</code> top summary, headed <em>"read this first"</em></td>
+<td><a href="../qou-wgnx/"><code>qou-wgnx</code></a> top summary, headed <em>"read this first"</em></td>
 <td>Stokes multipliers open, item #1</td>
 <td>its <strong>own entries 21–23</strong> concluded trivial</td>
-<td>PR #4790: full re-derivation + a wrong "still open" claim published to a merged PR</td>
+<td><a href="https://github.com/litlfred/qou/pull/4790">PR #4790</a>: full re-derivation + a wrong "still open" claim published to a merged PR</td>
 </tr>
 <tr>
-<td><code>qou-c1ln</code> row 2</td>
+<td><a href="../qou-c1ln/"><code>qou-c1ln</code></a> row 2</td>
 <td>needs "the argument principle, and nothing else"</td>
-<td>both halves landed in #4770 (<code>argument_principle</code>, <code>qThetaC_eq_zero_iff</code>)</td>
+<td>both halves landed in <a href="https://github.com/litlfred/qou/issues/4770">#4770</a> (<code>argument_principle</code>, <code>qThetaC_eq_zero_iff</code>)</td>
 <td>a session-recommendation aimed at closed work</td>
 </tr>
 <tr>
-<td><code>qou-c1wr</code></td>
+<td><a href="../qou-c1wr/"><code>qou-c1wr</code></a></td>
 <td>recommended by me as the live follow-on</td>
 <td><code>status: done</code>, both actions discharged</td>
 <td>a wrong recommendation to the owner</td>
@@ -1260,7 +1260,7 @@ current.</strong></p>
 </table>
 <p>Rough cost: about two sessions.</p>
 <h2>Why the existing discipline does not catch it</h2>
-<p><code>qou-wgnx</code> entry 23 already records the standing lesson — <em>"grep the corpus
+<p><a href="../qou-wgnx/"><code>qou-wgnx</code></a> entry 23 already records the standing lesson — <em>"grep the corpus
 first, especially when the target is phrased as 'open'"</em> — written by the agent
 who had just been bitten. <strong>That lesson has a hole, and all three instances fall
 in it:</strong> grepping first does not help when the thing you find is itself the
@@ -1287,7 +1287,7 @@ exactly this and would have been caught by a name lookup.</li>
 <p>Whether this belongs in <code>beans check</code>, in a watcher skill
 (<code>local/todo-manager</code>, <code>local/bean-coordination</code>), or as a session-start hook.
 All three touch shared tooling, which is why this is paused rather than started.</p>
-<p>Relates: <code>qou-wgnx</code>, <code>qou-c1ln</code>, <code>qou-c1wr</code>, <code>qou-vkg5</code>.</p>
+<p>Relates: <a href="../qou-wgnx/"><code>qou-wgnx</code></a>, <a href="../qou-c1ln/"><code>qou-c1ln</code></a>, <a href="../qou-c1wr/"><code>qou-c1wr</code></a>, <a href="../qou-vkg5/"><code>qou-vkg5</code></a>.</p>
 <h2>Measurement 2026-09-14 — a THIRD angle, and it sizes the population</h2>
 <p>Contributed as data only. <strong>The pause is respected: nothing was built and
 nothing was swept.</strong> The shape below is not covered by items 1-3 above — item 1
@@ -1296,7 +1296,7 @@ on <code>## Achieved</code> / <code>## Open</code> blocks which this bean itself
 rule'. This one keys on nothing but the front-matter and a heading.</p>
 <p><strong>The shape:</strong> a bean whose <code>status:</code> is <code>todo</code>/<code>in-progress</code> while its own
 body carries a heading saying RESOLVED / FIXED / CLOSED / DONE / COMPLETED.
-It is the sibling of qou-sxyr's finding (6 of 10 sp00 bricks open while proved)
+It is the sibling of <a href="../qou-sxyr/">qou-sxyr</a>'s finding (6 of 10 sp00 bricks open while proved)
 with the evidence inside the bean rather than in the Lean tree — so it needs no
 environment, no oleans, and no resolution step.</p>
 <p><strong>Measured over all of <code>.beans/</code>:</strong></p>
@@ -1311,11 +1311,11 @@ environment, no oleans, and no resolution step.</p>
 naive scan reports — the same over-match the detector-blindness taxonomy
 catalogues. 87 is still a CANDIDATE count, not a defect count: each one needs a
 per-bean check that the fix is actually on main. Known non-defects already
-visible in the 87: <code>mlnr</code> is an EPIC (stays open by design while sub-items
-close), and <code>qou-mnrd</code> ('main is red on its own float64 ratchet') is a class
+visible in the 87: <a href="../mlnr/"><code>mlnr</code></a> is an EPIC (stays open by design while sub-items
+close), and <a href="../qou-mnrd/"><code>qou-mnrd</code></a> ('main is red on its own float64 ratchet') is a class
 AGENTS.md records as recurring, so a resolved instance does not close it.</p>
-<p><strong>One verified and closed, as the calibration case:</strong> <code>qou-rfhj</code> said RESOLVED
-in its body on 2026-09-11 with <code>status: todo</code>. Checked <code>dee94bf5bf</code> is an
+<p><strong>One verified and closed, as the calibration case:</strong> <a href="../qou-rfhj/"><code>qou-rfhj</code></a> said RESOLVED
+in its body on 2026-09-11 with <code>status: todo</code>. Checked <a href="https://github.com/litlfred/qou/commit/dee94bf5bf"><code>dee94bf5bf</code></a> is an
 ancestor of main and that the probe's only remaining mention of the stale
 premise is a comment describing the fix. Closed. That is 1 of 87 checked; it
 says the class is real, not that the other 86 are.</p>
@@ -1324,7 +1324,7 @@ and sweeping 87 beans is not exempt under the 2026-09-07 ASK-THE-OWNER
 directive. The value of this entry is that when the pause lifts, the scope is
 already sized.</p>
 <ul>
-<li><strong>Round 93 (<code>litlfred/qou#8421</code>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code>, Commit 2 <code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
+<li><strong>Round 93 (<a href="https://github.com/litlfred/qou/issues/8421"><code>litlfred/qou#8421</code></a>)</strong>: Advanced in <code>feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/53341df5af4d7e77e4fbee34d9b0bead3b0b6187"><code>53341df5af4d7e77e4fbee34d9b0bead3b0b6187</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/2f40c0d2d071ec6bb42d20002fb53171245df01c"><code>2f40c0d2d071ec6bb42d20002fb53171245df01c</code></a>, probe sha256 <code>3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

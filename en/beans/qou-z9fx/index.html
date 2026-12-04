@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T21:41:57Z">2026-08-26 21:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:18Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1229,10 +1229,10 @@ mine."</em> Agreed — this is that bean.</p>
 <p>A declaration whose <strong>docstring states a specific value or formula</strong> that its
 <strong>body does not compute</strong>. Distinct from every detector currently shipped:</p>
 <ul>
-<li><code>dsm1</code> / <code>proof-docstring-sorry-mismatch</code> — doc claims a result, body has a
+<li><a href="../dsm1/"><code>dsm1</code></a> / <code>proof-docstring-sorry-mismatch</code> — doc claims a result, body has a
 <code>sorry</code>. Here there is <strong>no <code>sorry</code></strong>; the body computes, just not what the
 doc says.</li>
-<li><code>zero-placeholder</code> (<code>lean-borrowed-name-audit.py</code>, shipped by #5856) — body
+<li><code>zero-placeholder</code> (<code>lean-borrowed-name-audit.py</code>, shipped by <a href="https://github.com/litlfred/qou/issues/5856">#5856</a>) — body
 is identically <code>0</code> or discards its argument. Catches <code>hookDim</code>; does <strong>not</strong>
 catch <code>schurElement</code>, whose body is a full, correct-shaped computation with
 one wrong exponent.</li>
@@ -1245,9 +1245,9 @@ and has consumers that build on it.</li>
 <code>Q ^ contentSum lam</code>. Different quantities (<code>contentSum = n(λ′) − n(λ)</code>),
 agreeing only for a single row of length ≤ 1. <strong>The docstring was right and
 the code was wrong</strong>, and the error made the Macdonald hook telescope FALSE
-from n=2 upward. Fixed on #5857; <code>old_contentSum_prefactor_breaks_telescope</code>
+from n=2 upward. Fixed on <a href="https://github.com/litlfred/qou/issues/5857">#5857</a>; <code>old_contentSum_prefactor_breaks_telescope</code>
 proves the old form is not equal to the target.</li>
-<li><strong><code>hookDim</code></strong> in <code>mass-theory/y-lambda-closed-form-wenzl-bridge.lean</code> —
+<li><strong><code>hookDim</code></strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean"><code>mass-theory/y-lambda-closed-form-wenzl-bridge.lean</code></a> —
 docstring states the hook-length formula, body discards its argument. This
 one IS caught by <code>zero-placeholder</code>, which is why it is the easy end of the
 class.</li>
@@ -1269,24 +1269,24 @@ mismatch, no prose understanding needed.</li>
 expression over declarations already in the environment, elaborate it and
 compare on small inputs. <code>decide</code>-level evidence, not a proof — a candidate.</li>
 <li><strong>Deliberately narrow beats deliberately complete.</strong> The <code>defeq_collapse</code>
-calibration from #5856 applies: fire only where the doc names a constant the
+calibration from <a href="https://github.com/litlfred/qou/issues/5856">#5856</a> applies: fire only where the doc names a constant the
 body does not use, and accept the recall loss.</li>
 </ul>
 <p>Coordinate with the sibling before building: <code>lean-borrowed-name-audit.py</code> on
 <code>main</code> is the natural home if the check can be made narrow enough, and the
-kernel pass (<code>scripts/lean/audit-driver.sh</code>, single-pass since #5856) already
+kernel pass (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean/audit-driver.sh"><code>scripts/lean/audit-driver.sh</code></a>, single-pass since <a href="https://github.com/litlfred/qou/issues/5856">#5856</a>) already
 resolves constants by declaration rather than by string, which is what
 distinguishes the overloaded <code>hookDim</code> / <code>wenzlSchurElement</code> names.</p>
 <h2>Measured 2026-09-04 — one real defect found; the DETECTOR is a negative</h2>
 <h3>The real defect, and it has a MECHANISM</h3>
-<p><code>hookDim</code> in <code>mass-theory/y-lambda-closed-form-wenzl-bridge.lean:109</code> —
+<p><code>hookDim</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean#L109"><code>mass-theory/y-lambda-closed-form-wenzl-bridge.lean:109</code></a> —
 docstring said <strong>"Concrete model: returns <code>1</code>"</strong>, body is <strong><code>n.factorial</code></strong>.</p>
 <p>The git history of that one line settles how:</p>
 <pre><code>7e2abe75ce4  2026-05-09  def hookDim … : ℕ := 1              doc CORRECT
 62c6091353e  2026-05-09  def hookDim … : ℕ := 1  -- noqa: one_def
 a754f12ab36  2026-05-09  def hookDim … : ℕ := n.factorial    doc NOT updated
 </code></pre>
-<p><code>a754f12ab36</code> is <em>"Genuine sharpening: 9 noqa-exempted placeholders →
+<p><a href="https://github.com/litlfred/qou/commit/a754f12ab36"><code>a754f12ab36</code></a> is <em>"Genuine sharpening: 9 noqa-exempted placeholders →
 content-bearing values via structural fields"</em>. <strong>A pass whose purpose was to
 satisfy the <code>one_def</code> vacuity detector invalidated the docstring's declared
 placeholder value and left it standing for four months.</strong> That is a
@@ -1344,11 +1344,11 @@ maintained; <code>hookDim</code> is what happens when a later pass edits the bod
 it.</p>
 <h2>2026-11-15 — PR opened (<code>Q-6QBV-1 = 1</code>)</h2>
 <ul>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8001">https://github.com/litlfred/qou/pull/8001</a> (<code>claude/qou-z3k1-ajfl-z9fx-2026-11-15</code>, head <code>dc257cfe44475b4d418b26d8e48c2b5566459344</code>)</li>
-<li>Wired real <code>cellContent</code>, <code>cellHook</code>, <code>nLambda</code>, <code>hookDim</code> (<code>n! / ∏ cellHook</code>), <code>wenzlSchurElement</code> (<code>Q^{n(λ)} · ∏ (1 - X Q^c)/(1 - Q^h)</code>), and non-vacuous <code>MarkovTraceFamilyOneDim.unique</code> in <code>folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8001">https://github.com/litlfred/qou/pull/8001</a> (<code>claude/qou-z3k1-ajfl-z9fx-2026-11-15</code>, head <a href="https://github.com/litlfred/qou/commit/dc257cfe44475b4d418b26d8e48c2b5566459344"><code>dc257cfe44475b4d418b26d8e48c2b5566459344</code></a>)</li>
+<li>Wired real <code>cellContent</code>, <code>cellHook</code>, <code>nLambda</code>, <code>hookDim</code> (<code>n! / ∏ cellHook</code>), <code>wenzlSchurElement</code> (<code>Q^{n(λ)} · ∏ (1 - X Q^c)/(1 - Q^h)</code>), and non-vacuous <code>MarkovTraceFamilyOneDim.unique</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean"><code>folio/quantum-observable-universe/mass-theory/y-lambda-closed-form-wenzl-bridge.lean</code></a>.</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #8001 (<code>b67ed293ec</code> / <code>dc257cfe44</code>): Real <code>cellContent</code>, <code>cellHook</code>, <code>nLambda</code>, <code>hookDim</code>, and <code>wenzlSchurElement</code> wired in <code>y-lambda-closed-form-wenzl-bridge.lean</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/8001">PR #8001</a> (<a href="https://github.com/litlfred/qou/commit/b67ed293ec"><code>b67ed293ec</code></a> / <a href="https://github.com/litlfred/qou/commit/dc257cfe44"><code>dc257cfe44</code></a>): Real <code>cellContent</code>, <code>cellHook</code>, <code>nLambda</code>, <code>hookDim</code>, and <code>wenzlSchurElement</code> wired in <code>y-lambda-closed-form-wenzl-bridge.lean</code>.</p>
 
 
 </section>

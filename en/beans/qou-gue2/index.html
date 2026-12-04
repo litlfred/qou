@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
 the omission the end-of-turn reporting rule exists to catch. Opening it so the
 work is visible rather than backdating a claim.</p>
 <h2>Done (<a href="https://github.com/litlfred/qou/pull/5847">PR #5847</a>)</h2>
-<p>Two loose ends from #5833 that turned out to be one thing:</p>
+<p>Two loose ends from <a href="https://github.com/litlfred/qou/issues/5833">#5833</a> that turned out to be one thing:</p>
 <ul>
 <li><code>chi_sym_alt_closed_form.py</code> declared <code>set_content_block("rem:chi-sym-alt-closed-form")</code>
 for a block that did not exist anywhere in <code>content/</code>.</li>
@@ -1231,8 +1231,8 @@ sibling. Made it a proposition rather than the <code>remark</code> the dead labe
 the Lean proves it sorry-free, and a remark would need an <code>interprets</code> target
 that does not exist.</p>
 <h2>Two things worth carrying forward</h2>
-<p><strong>The corpus already knew.</strong> <code>docs/audits/2026-05-06-orphan-witness-characterization.md</code>
-catalogued this exact orphan in May and I presented it as a new finding in #5833.
+<p><strong>The corpus already knew.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-06-orphan-witness-characterization.md"><code>docs/audits/2026-05-06-orphan-witness-characterization.md</code></a>
+catalogued this exact orphan in May and I presented it as a new finding in <a href="https://github.com/litlfred/qou/issues/5833">#5833</a>.
 Its row is resolved rather than deleted, recording that its guess (<code>remark</code>)
 differs from the kind chosen and why. Corpus-grep before writing up a finding.</p>
 <p><strong>A clean validate run does not prove a new file was read.</strong> <code>run-validate.ts</code>
@@ -1246,7 +1246,7 @@ detector is not a detector", which bit twice earlier in this arc.</p>
 dirty 0 / REGRESSED 0; render preflight clean; sidecars generated (99 criteria,
 0 critical / 0 major / 0 minor, 41 <code>needs-agent</code> — the designed state for a fresh
 block).</p>
-<h2>Completed 2026-08-26 — merged as <code>ff53a41ba</code> (<a href="https://github.com/litlfred/qou/pull/5847">PR #5847</a>)</h2>
+<h2>Completed 2026-08-26 — merged as <a href="https://github.com/litlfred/qou/commit/ff53a41ba"><code>ff53a41ba</code></a> (<a href="https://github.com/litlfred/qou/pull/5847">PR #5847</a>)</h2>
 <p>Rebase-merge, 5 commits linear on main, branch preserved.</p>
 <p><code>prop:chi-sym-alt-closed-form</code> exists, with <code>.ts</code> + <code>.md</code> + <code>.qa.json</code>, and
 <code>chi-sym-alt-closed-form.lean</code> is no longer an orphan Lean file in a content
@@ -1256,7 +1256,7 @@ time since it was written.</p>
 <p><code>/prepare-merge-auto</code> <strong>stopped at Phase 3</strong> rather than merging. Phase 0 found
 <a href="https://github.com/litlfred/qou/pull/5849">#5849</a> touching the same two files —
 <code>git merge-tree</code> reported 4 conflict markers — and that PR was fixing a defect I
-introduced in #5833:</p>
+introduced in <a href="https://github.com/litlfred/qou/issues/5833">#5833</a>:</p>
 <ul>
 <li><code>set_compute_dps</code> imported and never called → the producer ran at mpmath's
 default <strong>dps=15</strong> while <code>fmt</code> serialised at 50.</li>
@@ -1268,7 +1268,7 @@ digits however large <code>dps</code> was.</li>
 <strong>same error</strong> retracted an hour earlier about the braid word, committed in a
 different place at the same time. Two instances, one root cause: checking the
 arithmetic and not the inputs.</p>
-<p>The owner chose to hold #5847 and let #5849 land first. Correct on the merits:
+<p>The owner chose to hold <a href="https://github.com/litlfred/qou/issues/5847">#5847</a> and let <a href="https://github.com/litlfred/qou/issues/5849">#5849</a> land first. Correct on the merits:
 their diff touched the function they had rewritten; mine touched a comment and a
 string literal.</p>
 <h3>What the rebase actually needed</h3>
@@ -1277,7 +1277,7 @@ changes sat in different regions and git took both. Verified rather than
 assumed: their precision fix present in full, both float64 imports gone, my
 block reference and <code>n_pn</code> / exact-prediction additions intact.</p>
 <p>The witness was <strong>regenerated, not hand-merged</strong>. Hand-resolving a generated
-file is how a precision fix gets silently reverted. It reproduced #5849's
+file is how a precision fix gets silently reverted. It reproduced <a href="https://github.com/litlfred/qou/issues/5849">#5849</a>'s
 numbers exactly (<code>rel_error_exact</code> 1.31e-14 / 1.99e-14 / 2.67e-14,
 <code>compute_dps: 70</code>) with the new fields on top.</p>
 <h3>Verification at merge</h3>
@@ -1287,7 +1287,7 @@ dirty 0 / REGRESSED 0 · <code>check-sidecars</code> clean · <code>validate</co
 were checked and came back byte-identical, so nothing was committed blind.</p>
 <h3>Two lessons, both the same one</h3>
 <ul>
-<li><code>docs/audits/2026-05-06-orphan-witness-characterization.md</code> had catalogued this
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-06-orphan-witness-characterization.md"><code>docs/audits/2026-05-06-orphan-witness-characterization.md</code></a> had catalogued this
 orphan in <strong>May</strong>. I presented it as a new finding. Corpus-grep first.</li>
 <li>A clean <code>validate</code> run does not prove a new file was <strong>read</strong>. Breaking the
 label prefix on purpose and confirming exit 1 is what made the pass mean

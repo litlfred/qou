@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Surfaced while merging main into claude/cds3-muon-proton-drain-2026-08-29
-(PR #5989). <strong>This is main's failure, not that PR's</strong> — verified on a pristine
+(<a href="https://github.com/litlfred/qou/pull/5989">PR #5989</a>). <strong>This is main's failure, not that PR's</strong> — verified on a pristine
 origin/main worktree, which reproduces the identical six and exit 1.</p>
 <h2>What fails</h2>
 <pre><code>python3 computations/audits/q0_anchor_ratchet.py --strict
@@ -1229,7 +1229,7 @@ origin/main worktree, which reproduces the identical six and exit 1.</p>
 + computations/qbeta/molien-jones-markov-n3-identification.witness.json
 + computations/qbeta/molien-wenzl-weight-identity.witness.json
 </code></pre>
-<p>Five of the six are the molien / fake-degree cluster (qou-3quc territory),
+<p>Five of the six are the molien / fake-degree cluster (<a href="../qou-3quc/">qou-3quc</a> territory),
 landed 2026-08-29. The tree has DRAINED 48 since the baseline and refilled 6 —
 so the ratchet is working; this is the refill it exists to catch.</p>
 <h2>Why I did not fix it</h2>
@@ -1243,16 +1243,16 @@ undetermined   -> 'ambiguous' + a reason naming what is undetermined
 <p>Deciding between those requires reading each producer's IMPORT CONE, not
 grepping it for "q0". <strong>I got exactly this wrong earlier in the same session</strong>:
 counted <code>q0</code> occurrences across nine producers, concluded they "use q0", added
-them to the manifest — and a sibling's <code>qou-4un2</code> had already done the real
+them to the manifest — and a sibling's <a href="../qou-4un2/"><code>qou-4un2</code></a> had already done the real
 cone analysis and marked them q0-independent. Reverted. A wrong manifest
 declaration is worse than an unstamped witness: it asserts a layer the numbers
 may not belong to, which is the straddle AGENTS.md forbids regardless of size.</p>
 <p>So: whoever owns the molien / fake-degree producers should declare these,
 since they know whether the compute is q-symbolic (very likely <code>independent</code>
 for Molien-series / fake-degree combinatorics) or evaluates at the substrate.</p>
-<p>Reported on PR #5989 rather than guessed at.</p>
+<p>Reported on <a href="https://github.com/litlfred/qou/pull/5989">PR #5989</a> rather than guessed at.</p>
 <h2>2026-08-29 — RESOLVED. All six are genuinely q0-independent</h2>
-<p>Fixed in PR #5989, ported to #5992. Both gates green on both branches.</p>
+<p>Fixed in <a href="https://github.com/litlfred/qou/pull/5989">PR #5989</a>, ported to <a href="https://github.com/litlfred/qou/issues/5992">#5992</a>. Both gates green on both branches.</p>
 <p>I reported these rather than fixing them a few hours earlier, on the grounds
 that choosing between a manifest declaration and <code>independent</code> needs each
 producer's import cone rather than a grep. Right about METHOD, wrong about

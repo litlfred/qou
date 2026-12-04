@@ -1239,9 +1239,9 @@ q-sweep in one process is not silently frozen.</p>
 <p>It is still a live hazard for any process that evaluates at two <code>q</code> values reachable
 with equal <code>ab</code> — and the cache is module-level, so it persists for the life of the
 interpreter across unrelated callers.</p>
-<h2>This is NOT the cause of qou-v1cp</h2>
+<h2>This is NOT the cause of <a href="../qou-v1cp/">qou-v1cp</a></h2>
 <p>Stated explicitly because the two look alike and conflating them would send the next
-agent down a closed path. <code>qou-v1cp</code> is the eta &#x3C; 1e-10 flavour collapse in
+agent down a closed path. <a href="../qou-v1cp/"><code>qou-v1cp</code></a> is the eta &#x3C; 1e-10 flavour collapse in
 <code>tr_m_atom_zn</code>. This cache does not explain it:</p>
 <ul>
 <li>the <code>pp</code>/<code>nn</code> key collision is present at <strong>every</strong> eta INCLUDING 1e-3, where
@@ -1270,7 +1270,7 @@ at 50 dps and reused at 90 is the same silent staleness one level down, and it
 was measurably happening: pre-fix, a 90-dps call on the same <code>q</code> was served the
 50-dps block byte-identically.</p>
 <h3>Verification</h3>
-<p>Guard: <code>computations/audits/h3_transition_cache_q_key_audit.py</code>. It does not
+<p>Guard: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/h3_transition_cache_q_key_audit.py"><code>computations/audits/h3_transition_cache_q_key_audit.py</code></a>. It does not
 wait for a natural collision -- it FORCES one, calling <code>get_h3_transitions</code>
 twice with identical <code>(ab, shape, c)</code> and different <code>q</code>, which is precisely the
 state the old key could not distinguish.</p>
@@ -1287,7 +1287,7 @@ variation, so the key is NOT hoisted out of <code>get_h3_transitions</code> -- k
 it at the point of use is what makes it impossible to bypass.</li>
 </ul>
 <h3>Standing negative, unchanged</h3>
-<p>This is still NOT the cause of <code>qou-v1cp</code> (see the section above). That was an
+<p>This is still NOT the cause of <a href="../qou-v1cp/"><code>qou-v1cp</code></a> (see the section above). That was an
 absolute <code>_TOL</code> in <code>chi_monotone_transfer.word_to_mpfr</code> applied to templates
 that all scale with <code>h = q - 1/q</code>; fixed separately in the same PR. The two
 were tested for a causal link twice -- by key-collision analysis and then by

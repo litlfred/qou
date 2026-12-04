@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Not a contradiction — a collision. Retracting my own call.</h2>
-<p>I reported on PR #5210 that <code>qbeta_alpha_eff_ladder_reconciliation_probe</code>'s
+<p>I reported on <a href="https://github.com/litlfred/qou/pull/5210">PR #5210</a> that <code>qbeta_alpha_eff_ladder_reconciliation_probe</code>'s
 <code>c_2 = -9/8</code> and the committed extraction's <code>c_2 = -1</code> were "two different
 ladders" and "a live contradiction". <strong>That was wrong.</strong> They are the same
 model, expanded two ways. Symbolically, <code>cos(alpha - u/2)*(1 - u^2)</code> divided
@@ -1228,7 +1228,7 @@ u^2 coefficient = -9/8          &#x3C;-- = -1  +  (-1/8)
 <p>The <code>-1</code> is the coefficient of the <strong>explicit multiplicative factor</strong>
 <code>(1 + c_2 u^2)</code>. The <code>-1/8</code> falls out of expanding the cosine. Their sum is
 the total <code>u^2</code> coefficient of the normalised series. No number is wrong.</p>
-<p>The <code>c_1 = tan(alpha)/2 != 0</code> vs the #1887 reframe's <code>c_1 = 0</code> is the SAME
+<p>The <code>c_1 = tan(alpha)/2 != 0</code> vs the <a href="https://github.com/litlfred/qou/issues/1887">#1887</a> reframe's <code>c_1 = 0</code> is the SAME
 issue, not a second one: the two parameterisations do not share a base point
 (<code>Phi(0) = cos(alpha) != 1</code>), so their <code>c_k</code> are not the same coefficients.</p>
 <h2>Three live meanings of <code>c_2</code></h2>
@@ -1254,7 +1254,7 @@ issue, not a second one: the two parameterisations do not share a base point
 <tr>
 <td><code>-8.00641</code></td>
 <td>bar-even part, exact in Q[sqrt 3]</td>
-<td><code>qbeta_c3even_exact_sseries_probe</code>, bean <code>8we6</code></td>
+<td><code>qbeta_c3even_exact_sseries_probe</code>, bean <a href="../8we6/"><code>8we6</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1269,7 +1269,7 @@ symbols. This is that, three ways, in one channel.</p>
 series — <strong>the <code>u^2</code> coefficient is <code>-9/8</code>, not <code>-1</code></strong>. <code>-1</code> is the
 coefficient of the explicit factor, which is <em>hardcoded</em> in the extractor
 (<code>qbeta_utils.py</code>: <code>Q_N2 = Q_N1 * (1 + c_2 u^2)</code>, <code>c_2 = -1</code>), i.e.
-definitional rather than derived. And per PR #5187 the Lean lemma about it is
+definitional rather than derived. And per <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a> the Lean lemma about it is
 a renaming: <code>1 - b^2 hbar^4 = 1 - (b hbar^2)^2</code> is <code>ring</code>-true, with the
 substantive identification <code>asserted</code>, proved nowhere.</p>
 <p>So the phrase is wrong on both halves: not "Taylor" (wrong coefficient) and
@@ -1290,7 +1290,7 @@ unilateral edit (it is a STRICT banner and a contested channel):
 construction, not derived; the normalised series' <code>u^2</code> coefficient is
 <code>-9/8</code>."</em></li>
 <li><strong>Withdraw the "contradiction" framing</strong> wherever I put it — done here;
-also stated on #5210.</li>
+also stated on <a href="https://github.com/litlfred/qou/issues/5210">#5210</a>.</li>
 </ol>
 <h2>Scope</h2>
 <p>No fit, nothing wired, no value changed. This is a naming/provenance defect,
@@ -1325,7 +1325,7 @@ carries <code>w_lambda</code> vs <code>\tilde w_lambda</code> for exactly this s
 <tr>
 <td><code>c_2^even</code></td>
 <td><code>-8.00641</code></td>
-<td>bar-even part, exact in Q[sqrt 3] (bean <code>8we6</code>)</td>
+<td>bar-even part, exact in Q[sqrt 3] (bean <a href="../8we6/"><code>8we6</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1399,7 +1399,7 @@ AGENTS.md already names as the permanent fix ("the Q_beta Habiro element").</p>
 Garoufalidis-Le, Gevrey series in quantum topology; Habiro, unified quantum
 SO(3) invariant; Garoufalidis-Scholze-Wheeler-Zagier, The Habiro ring of a
 number field.</p>
-<h2>T2 landed (2026-08-16, PR #5258) — naming registered, backed by a theorem</h2>
+<h2>T2 landed (2026-08-16, <a href="https://github.com/litlfred/qou/pull/5258">PR #5258</a>) — naming registered, backed by a theorem</h2>
 <p>Item 1 (do not change any number): honoured — no number changed.</p>
 <p>Item 2 (register the three meanings): DONE, with SHORT names per the owner
 ruling rather than my proposed superscripts:</p>
@@ -1417,7 +1417,7 @@ is -cos A / 4, quadratic Taylor coefficient -cos A / 8.  The A-dependence
 CANCELS in the normalisation, which is the part worth a theorem -- the offset
 is a clean rational, not an anchor-dependent quantity.  That is what makes the
 two names legitimate rather than a papered-over discrepancy.</p>
-<p>Item 4 (withdraw the 'contradiction' framing): done here, on #5210, and now in
+<p>Item 4 (withdraw the 'contradiction' framing): done here, on <a href="https://github.com/litlfred/qou/issues/5210">#5210</a>, and now in
 the registry §9i itself.</p>
 <h2>Item 3 (AGENTS.md line 1062) — STILL OPEN, owner sign-off</h2>
 <p>Not applied.  It is a STRICT banner in a contested channel.</p>

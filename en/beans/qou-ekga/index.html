@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T08:33:27Z">2026-09-05 08:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:03Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was found</h2>
-<p><code>scripts/lean-vacuous-existential-audit.py</code> reported <strong>0 candidates in 0 files</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuous-existential-audit.py"><code>scripts/lean-vacuous-existential-audit.py</code></a> reported <strong>0 candidates in 0 files</strong>
 on a tree holding <strong>eight</strong> live instances of the shape it exists to find.</p>
 <p>Cause: <code>EXISTS_EQ</code> bound the variable with <code>[A-Za-z_][A-Za-z0-9_']*</code> — ASCII-only
 — in a corpus that names its mathematical variables κ, δ, λ, τ, ρ by convention.
 Every Greek-bound existential was structurally invisible. Fixed on
 <code>claude/gram-kappa-laundered-axiom-2026-09-05</code> (Unicode pattern + a
 <code>--self-test</code>, 10 fixtures, so a future narrowing cannot report zero silently).</p>
-<p>Same class as <code>qou-r0ih</code> ("three Lean audits reported 0 candidates when handed
+<p>Same class as <a href="../qou-r0ih/"><code>qou-r0ih</code></a> ("three Lean audits reported 0 candidates when handed
 a single file") — an absent check indistinguishable from a passing one — by a
 different mechanism.</p>
 <h2>The 8 (detector fixed; DRAIN NOT DONE)</h2>
@@ -1285,7 +1285,7 @@ different mechanism.</p>
 <td><code>exact ⟨…, rfl⟩</code></td>
 </tr>
 <tr>
-<td><code>observations/cp-violation-spectral-form.lean:48</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean#L48"><code>observations/cp-violation-spectral-form.lean:48</code></a></td>
 <td><code>cp_violation_spectral_form</code></td>
 <td><code>∃ δ, δ = (W.chiAlt / W.chiSym).im</code></td>
 <td><code>⟨…, rfl⟩</code></td>
@@ -1320,7 +1320,7 @@ not <code>∃</code>, so it is outside <code>EXISTS_EQ</code> even after the Uni
 instance, found by reading rather than by scanning.</strong></p>
 <h2>Blast radius: SMALLER than the docstring implies — check before alarm</h2>
 <p><code>MarkovDisjointStabilisation</code> is a real content-bearing class
-(<code>mass-endomorphism/categorical-chain-convergence-mechanisms.lean:105</code>, field
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.lean#L105"><code>mass-endomorphism/categorical-chain-convergence-mechanisms.lean:105</code></a>, field
 <code>stab_spec</code>) with live consumers (<code>stabIter</code>, <code>stabIter_spec</code>,
 <code>inter_knot_decoupling</code>). But <code>MarkovTraceAxioms_implies_disjoint_stabilisation</code>
 is a <strong>theorem, not an <code>instance</code></strong>, and has <strong>zero consumers</strong> — so the
@@ -1368,11 +1368,11 @@ tau_stab_factor : R                           -- a scalar
 tau_stab_factor_eq_z : tau_stab_factor = markovZax u   -- pinned to z
 </code></pre>
 <p>Both scalars are pinned by their own equations, so the class has exactly one
-inhabitant per <code>u</code>. <strong>Verified, not argued</strong> — <code>docs/audits/2026-09-05-markov-trace-axioms-triviality-probe.lean</code>,
+inhabitant per <code>u</code>. <strong>Verified, not argued</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-markov-trace-axioms-triviality-probe.lean"><code>docs/audits/2026-09-05-markov-trace-axioms-triviality-probe.lean</code></a>,
 <code>lean</code>-direct <strong>exit 0</strong>: <code>instance … : MarkovTraceAxioms u := ⟨1, rfl, markovZax u, rfl⟩</code>
 type-checks for ANY <code>u</code> in ANY field, and a <code>[MarkovTraceAxioms u]</code>-conditional
 theorem is then obtained with only that trivial instance in scope. So the
-conditionality is decorative — the <code>qou-7yj0</code> shape ("conditional-on-conjecture
+conditionality is decorative — the <a href="../qou-7yj0/"><code>qou-7yj0</code></a> shape ("conditional-on-conjecture
 is decorative"), here on a class calling itself <em>axioms</em> in its own name.</p>
 <h3>🛑 SCOPE — three classes share this name; only ONE is trivial</h3>
 <p>I nearly attributed the triviality across the shared name, which is the
@@ -1431,7 +1431,7 @@ definition — plus a §3b carrier taking the physical δ_CP as a PARAMETER, wit
 no instance, because the corpus has no independent δ_CP to identify against.
 Detector 9 → 8.</p>
 <h3>🛑 It was NOT a discovery — it was listed 2026-08-08</h3>
-<p><code>docs/audits/2026-08-08-triviality-sweep-corpus-wide.md</code> already names
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-triviality-sweep-corpus-wide.md"><code>docs/audits/2026-08-08-triviality-sweep-corpus-wide.md</code></a> already names
 <code>cp_violation_spectral_form</code> under "<strong>New — not in that audit</strong>". So the widened
 detector RE-found a known item. What the widening genuinely added is that the
 <em>machine</em> audit could never see it, so it was never in the enforceable queue —
@@ -1490,10 +1490,10 @@ superseded code inside a docstring</strong>, which starts at column 0. The detec
 strips comments; the grep did not. Same class as the <code>orellana1998</code> false
 duplicate earlier in this session: a scan over raw source where the question
 was about parsed content.</p>
-<h2>2026-09-05 (4) — 🛑 PRIOR ART: <code>qou-z3k1</code> enumerated this class in August, with a BETTER method</h2>
+<h2>2026-09-05 (4) — 🛑 PRIOR ART: <a href="../qou-z3k1/"><code>qou-z3k1</code></a> enumerated this class in August, with a BETTER method</h2>
 <p>This bean reads as a discovery. It is mostly not one, and the correction matters
 for how much weight the detector fix should carry.</p>
-<p><strong><code>qou-z3k1</code></strong> (2026-08-08, priority high, still <code>todo</code>) already enumerated
+<p><strong><a href="../qou-z3k1/"><code>qou-z3k1</code></a></strong> (2026-08-08, priority high, still <code>todo</code>) already enumerated
 <strong>12 vacuous existentials</strong> corpus-wide, 8 of them absent from the
 2026-08-07 audit — including <code>cp_violation_spectral_form</code> (its item 3, verified
 NOT FLAGGED by the live detector at the time) and <code>explicit_alpha_k_h3</code>.</p>
@@ -1508,20 +1508,20 @@ the elaborator."</em></p>
 reporting <code>0</code> on a tree with 8 live instances. That zero was not a narrow
 miss; it was total blindness to Greek-bound existentials.</li>
 <li>Two drains carried through to honest statements (<code>cp_violation_spectral_form</code>
-here, feeding <code>qou-z3k1</code> item 3).</li>
+here, feeding <a href="../qou-z3k1/"><code>qou-z3k1</code></a> item 3).</li>
 <li>The <code>MarkovTraceAxioms</code> triviality and the three-way name overload — that part
-IS new; <code>qou-z3k1</code> does not cover <code>MarkovAxiomsPrimitive.lean</code> at all.</li>
+IS new; <a href="../qou-z3k1/"><code>qou-z3k1</code></a> does not cover <code>MarkovAxiomsPrimitive.lean</code> at all.</li>
 </ul>
 <p><strong>What it does NOT contribute</strong>: the enumeration of the class. That was done in
 August, more completely, by an oracle. A static detector will keep missing the
-multi-binder, conjunct and nested-<code>∀</code> shapes <strong>by design</strong>, and <code>qou-z3k1</code>
+multi-binder, conjunct and nested-<code>∀</code> shapes <strong>by design</strong>, and <a href="../qou-z3k1/"><code>qou-z3k1</code></a>
 measured exactly that.</p>
 <p>Practical consequence for anyone extending this: <strong>run the elaborating oracle
 before widening regexes.</strong> The regex route has now been widened twice (ASCII→
 Unicode, then <code>∀</code>-prefix) for a combined 9 findings, of which the oracle had
 already listed several a year earlier.</p>
-<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
-<p>Defined recursive <code>k</code>-fold stabilisation <code>iteratedStab</code> in <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovAxiomsPrimitive.lean</code> and replaced the 7 vacuous existential declarations with genuine equality proofs (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
+<h2>Round 55 Update (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>)</h2>
+<p>Defined recursive <code>k</code>-fold stabilisation <code>iteratedStab</code> in <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovAxiomsPrimitive.lean</code> and replaced the 7 vacuous existential declarations with genuine equality proofs (<a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>, commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962518083f27bc0a2ce60447359b28381"><code>cf8ca11962518083f27bc0a2ce60447359b28381</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

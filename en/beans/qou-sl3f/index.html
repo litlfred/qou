@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T09:00:00Z">2026-11-15 09:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:35Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1244,17 +1244,17 @@ are touched, including the convention-D decay channel. So it must not be applied
 observables without a separate ruling.</p>
 <p><strong>Hypothesis only, not tested:</strong> the stripped u1 factor q^(1/N) per crossing reads as charge
 (1/N)(1/N)·N, i.e. baryon number 1/N per quark.</p>
-<p><strong>2026-11-15 update: owner ruling G5 = (a)</strong>, relayed by the qou-qs0e coordinator (session_01M5GA1LmsEf8tSMxFjMkmnn). I did not see it first-hand.
+<p><strong>2026-11-15 update: owner ruling G5 = (a)</strong>, relayed by the <a href="../qou-qs0e/">qou-qs0e</a> coordinator (session_01M5GA1LmsEf8tSMxFjMkmnn). I did not see it first-hand.
 Ruling: adopt the SU(N) frame for colour observables ONLY. z, convention D and the writhe-normalised tr_M stay as ruled.
-Implemented on PR #7830:</p>
+Implemented on <a href="https://github.com/litlfred/qou/pull/7830">PR #7830</a>:</p>
 <ul>
 <li>Lean is verified at 9225bee9d.</li>
 <li>New blocks in eightfold-way sec:color-algebra: prop:sl-n-color-framing (lean.ref forced_framing_eq_inv) and rem:sl-n-color-frame-scope, which holds the scoped convention, the det T re-scope and the 33.7 -> 3 fact.</li>
 <li>level_three_colour_channel_probe: re-scope note at the top of the docstring, plus a caveat. Its producer was re-run; values are unchanged.
 Remaining: owner merge go. Sidecars (.qa.json / .jsonld) were not generated, because the folio-assistant pipeline is not available in this container.</li>
 </ul>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-qs0e</code>: old parent <code>qou-qs4c</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-qs0e/"><code>qou-qs0e</code></a>: old parent <a href="../qou-qs4c/"><code>qou-qs4c</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

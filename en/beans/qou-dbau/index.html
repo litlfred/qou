@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T12:46:31Z">2026-08-30 12:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T17:33:10Z">2026-11-15 17:33 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1229,8 +1229,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What was found</h2>
 <p><code>qbeta_c3_barodd_hs_matrix_resolvent_probe.py</code> carried the <strong>2026-05-19 TR_M[5]
-Markov bug</strong> — the third instance found, after <code>pyhecke/gram.py</code> (fixed
-2026-05-19) and <code>compound_shift_nf</code> (fixed on #6058, <code>qou-looi</code>).</p>
+Markov bug</strong> — the third instance found, after <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> (fixed
+2026-05-19) and <code>compound_shift_nf</code> (fixed on <a href="https://github.com/litlfred/qou/issues/6058">#6058</a>, <a href="../qou-looi/"><code>qou-looi</code></a>).</p>
 <pre><code>NF_BASIS = [(), (0,), (1,), (0,1), (1,0), (0,1,0)]     # identical to gram.py
 TR_M[5] was  z**3        &#x3C;- wrong
 TR_M[5] is   h*z**2 + z  &#x3C;- Markov recursion, any z
@@ -1362,15 +1362,15 @@ header now carries the full re-analysis and says what the next agent should
 change.</p>
 <h3>Worth relating to another open item</h3>
 <p>The near-singular Gram eigenvalue (<strong>2.717e-71</strong>) may be the same phenomenon as
-the convention-D Gram singularity tracked in <code>qou-cds2</code>. Not asserted — the
+the convention-D Gram singularity tracked in <a href="../qou-cds2/"><code>qou-cds2</code></a>. Not asserted — the
 frames differ and I have not checked whether the mechanism is shared. Flagged
 because two independent near-singular Gram reports in the same corpus should not
 sit unconnected.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> mu</p>
-<p>Evidence: <code>computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py</code>: the TR_M[5] fix is in, and the witness has <code>allPassed: False</code>. The probe's own text is now self-contradictory. The header (dbau re-analysis) says "the scope-(a) negative SURVIVES" on leg 1. The later docstring (lines ~110–122) and the <code>RESULT</code> print path say "THE SCOPE-(a) NEGATIVE IS WITHDRAWN". It adds that z is still convention C (<code>sub = substrate_ladder_quantities(q, convention="C")</code>, z = 1/(√q+1/√q)) and that the resolvent is "inverted in float64 near a now-SINGULAR Gram, so the large-</p>
+<p>Evidence: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py"><code>computations/qbeta/qbeta_c3_barodd_hs_matrix_resolvent_probe.py</code></a>: the TR_M[5] fix is in, and the witness has <code>allPassed: False</code>. The probe's own text is now self-contradictory. The header (dbau re-analysis) says "the scope-(a) negative SURVIVES" on leg 1. The later docstring (lines ~110–122) and the <code>RESULT</code> print path say "THE SCOPE-(a) NEGATIVE IS WITHDRAWN". It adds that z is still convention C (<code>sub = substrate_ladder_quantities(q, convention="C")</code>, z = 1/(√q+1/√q)) and that the resolvent is "inverted in float64 near a now-SINGULAR Gram, so the large-</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

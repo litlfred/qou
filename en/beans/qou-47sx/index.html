@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:34:42Z">2026-08-16 12:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:58Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1236,7 +1236,7 @@ is tainted iff it calls a name resolving to the seed; modules propagate through
 <tbody>
 <tr>
 <td>definition sites</td>
-<td>1 live (<code>tools/pyhecke/python/pyhecke/atom.py</code>)</td>
+<td>1 live (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>tools/pyhecke/python/pyhecke/atom.py</code></a>)</td>
 </tr>
 <tr>
 <td><strong>live modules reaching the symbol</strong></td>
@@ -1293,7 +1293,7 @@ separately, since my first resolver would have missed them: the only sites are t
 <td><strong>2 / 12</strong> (<code>mass_table_comprehensive</code>, <code>paper_six_term_isotope_sweep</code>)</td>
 </tr>
 <tr>
-<td>witness-owning callers in the qou-lt8x complement <code>.work/convention-c-complement.json</code></td>
+<td>witness-owning callers in the <a href="../qou-lt8x/">qou-lt8x</a> complement <code>.work/convention-c-complement.json</code></td>
 <td><strong>0 / 12</strong></td>
 </tr>
 <tr>
@@ -1302,7 +1302,7 @@ separately, since my first resolver would have missed them: the only sites are t
 </tr>
 </tbody>
 </table>
-<p>This is qou-lt8x's defect one level further out. The blast radius asks <em>which
+<p>This is <a href="../qou-lt8x/">qou-lt8x</a>'s defect one level further out. The blast radius asks <em>which
 producers READ a moved witness</em>; the complement asks <em>which witnesses ARE
 structurally C</em>. A producer whose numbers move because a <strong>library function</strong>
 changed satisfies neither predicate — it reads nothing that moved and its
@@ -1426,12 +1426,12 @@ restored by <code>git checkout --</code> on kill so no half-written file could l
 <td><strong>timeout at 900.1 s</strong> — cost is a lower bound, not a value</td>
 </tr>
 <tr>
-<td><code>sweeps/paper_six_term_isotope_sweep.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py"><code>sweeps/paper_six_term_isotope_sweep.py</code></a></td>
 <td>1</td>
 <td><strong>timeout at 900.1 s</strong></td>
 </tr>
 <tr>
-<td><code>probes/adjacent_vs_full_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/adjacent_vs_full_probe.py"><code>probes/adjacent_vs_full_probe.py</code></a></td>
 <td>4</td>
 <td><strong>timeout at 900.1 s</strong></td>
 </tr>
@@ -1453,19 +1453,19 @@ ratchet.</strong> Exactly one entry, and it is not mine:</p>
 REGRESSED (count increased)    : 1
        3 -> 4       computations/rho-k-co-casimir-extended.witness.json
 </code></pre>
-<p>That is the known pre-existing qou-mnrd failure (needs a ≥24 GiB host). <strong>Zero
+<p>That is the known pre-existing <a href="../qou-mnrd/">qou-mnrd</a> failure (needs a ≥24 GiB host). <strong>Zero
 NEW dirty witnesses and zero regressions attributable to this work</strong> — the one I
 did cause (catalan-binding 35→47) was reverted rather than baselined.</p>
 <p>Also still red/advisory and pre-existing, named so this is not read as a green run:
 the no-free-parameter cert has 1 UNTRACEABLE literal (<code>qbeta_t4_stokes3_crux_probe.py:60</code>,
 <code>A_omega = 3</code>), and the advisory audits-tree scan has 6 dirty witnesses under
-<code>docs/audits/scripts/</code> — none touched here.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> — none touched here.</p>
 <h2>Two audit self-outputs committed because COUNTS moved</h2>
 <p>The gate run regenerates its own witnesses and asks for the count to be named:</p>
 <ul>
 <li><code>q0-value-drift-audit.witness.json</code> — <code>STALE</code> <strong>314 → 313</strong>, <code>proton-pin</code>
 <strong>801 → 802</strong>. The witness that moved class is
-<code>computations/multi-level-jet-sum.witness.json</code>, whose q0 went from the stale
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/multi-level-jet-sum.witness.json"><code>computations/multi-level-jet-sum.witness.json</code></a>, whose q0 went from the stale
 <code>1.1099785955541805</code> to the canonical <code>1.1099785827513808</code>. Regenerating it
 drained a STALE q0 anchor — a side benefit of the convention work, measured, not hoped for.</li>
 <li><code>witness-raw-float64-audit.witness.json</code> — <code>total_fields</code> <strong>533,831 → 533,812</strong>
@@ -1477,10 +1477,10 @@ drained a STALE q0 anchor — a side benefit of the convention work, measured, n
 Of the other 8: 1 blocked on a raw-float64 conflict (catalan-binding), 1 blocked
 on a pre-existing producer crash (brane-tower-isospin-diagnosis, 3 witness
 copies), 3 exceed 900 s, 1 parked by owner decision (mass-table-comprehensive,
-qou-53p1), and 2 measured convention-invariant and deliberately not regenerated
+<a href="../qou-53p1/">qou-53p1</a>), and 2 measured convention-invariant and deliberately not regenerated
 (li2q-fbor-expansion-probe, r5-full-canonical-knot-solver).</p>
 <h2>2026-09-06 — the "pre-existing producer crash" is the LEAST of that producer's problems</h2>
-<p>Re-measured while descending <code>scripts/bean-staleness-triage.py</code> (13th of 291
+<p>Re-measured while descending <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (13th of 291
 artifact beans). The final tally above lists <code>brane-tower-isospin-diagnosis</code>
 (3 witness copies) as <em>"blocked on a pre-existing producer crash"</em>. It still
 crashes, and the crash is real — but <strong>fixing it would be the wrong move</strong>, so
@@ -1499,7 +1499,7 @@ AGENTS.md's own discriminator this is a crash and not a refusal.</p>
 <h3>But the producer sits on a function documented as WRONG for exactly its inputs</h3>
 <p><code>pyhecke.atom.atom_per_generator_volumes</code> opens with</p>
 <blockquote>
-<p>⚠️ KNOWN BUG (audit 2026-05-25, PR #1238): This function uses HARDCODED H_3
+<p>⚠️ KNOWN BUG (audit 2026-05-25, <a href="https://github.com/litlfred/qou/pull/1238">PR #1238</a>): This function uses HARDCODED H_3
 Wedderburn weights regardless of atom size A. For A > 1 (deuteron, ⁴He, ⁶Li,
 …), the braid lives in H_{3A}(q), not H_3(q), and the H_3 weights are
 systematically wrong. The CANONICAL replacement is
@@ -1532,39 +1532,39 @@ the kernel — and re-derive. That is a real piece of work and changes every
 number it prints.</li>
 <li><strong>Retire it</strong>, with the witness marked superseded.</li>
 </ol>
-<p>The wider H_3-vs-H_3A question already has a carrier in <strong><code>qou-2tuv</code></strong> (<em>"the
+<p>The wider H_3-vs-H_3A question already has a carrier in <strong><a href="../qou-2tuv/"><code>qou-2tuv</code></a></strong> (<em>"the
 proper sum is infeasible past A=12"</em>), so this is not a new front; <strong>27 live
 non-deprecated modules</strong> still reach <code>atom_per_generator_volumes</code>, and this one
 is simply the instance this bean's tally happened to name.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M7 (qou-g16t) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Tracked under carrier M7 (<a href="../qou-g16t/">qou-g16t</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p><code>atom_per_generator_volumes</code> caller sweep is its own migration (a shape
 change), reached via the convention work but not a convention-C site. Keep
 open, re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>Progress Update (2026-11-16, PR #8190)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8190">PR #8190</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<a href="https://github.com/litlfred/qou/commit/345a3f9ff4ba913bb465b8884e861bfccde997ca"><code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code></a>).</li>
 </ul>
-<h2>2026-11-20 — W2: #8521 measured blast radius of the convention-D volume switch</h2>
-<p>Owner ruled D for the per-generator volumes on 2026-11-18 (#8520). PR #8521 switched the Python. I added the same switch to the Rust crate (<code>hecke-engine/src/gram.rs</code>, <code>051d0c5a4d</code>). Before that, the native wheel silently returned the retired mixture through <code>pyhecke.gram</code>'s dispatch, and 6 pyhecke tests failed once the wheel was built.
-Method: 31 direct consumers that have witnesses, each run on main and on the branch with <code>QOU_DISABLE_NATIVE=1</code> on both, normalised witness diff. <strong>6 witnesses move because of the PR</strong>: brane-tower-isospin-diagnosis, catalan-binding, iterative-knot-builder, per-atom-hyperbolic-volume, tower-vhat-markov-parameter, vhat-per-crossing-chain. All 6 were re-run on #8521. <strong>1 moves but was not refreshed</strong>: sweeps/paper-six-term-isotope-sweep, whose assertion <code>non_proton_max_err_finite</code> fails under D (t2 = -2.43e15 MeV); that one is an owner decision. 5 consumers crash on main and on the branch alike: the mpf <code>__format__</code> TypeError in alpha_blend_tower, entanglement_orders, mass_table_comprehensive and adjacent_vs_full_probe, and the li2q divergence in mass_formula_6term_mpfr_50dps. Not run: pyhecke_h3_vs_h3a_impact_comparison (its seminormal cache filled the disk, >7 GB) and ground_state_ordering_a3_probe (hecke-engine error on main too). (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
-<h2>2026-11-20 — PR #8590: the W2 crash list was an mpmath-version defect</h2>
-<p>The five <code>mpf __format__</code> crashes are mpmath 1.3 vs 1.4 (<code>mpf.__format__</code> arrived in 1.4; qou-substrate and qou-mass declare <code>mpmath>=1.3,&#x3C;1.5</code>). Fixed in #8590: mass_formula_6term (Q0 -> Q_MP, FROB_N3 and the Sigma_(3A) table built after set_compute_dps(); the table had been cut to 53 bits), entanglement_orders, alpha_blend_tower, adjacent_vs_full_probe, mass_table_comprehensive (its witness serialiser _fmt6 now Decimal-quantizes the full nstr). Witnesses: mass-formula-6term, entanglement-orders and adjacent-vs-full-probe refreshed. three-term-wedderburn and mass-table-comprehensive were NOT, because a regen here downgrades the recorded mpmath 1.4.1 -> 1.3.0; re-run them in a 1.4 environment. paper-six-term-isotope-sweep still needs an owner decision (Phi_q pole under D, qou-2tuv).</p>
-<h2>2026-11-20 — #8590 follow-up: 1.4 re-runs done; entanglement_orders calibrates on the target</h2>
+<h2>2026-11-20 — W2: <a href="https://github.com/litlfred/qou/issues/8521">#8521</a> measured blast radius of the convention-D volume switch</h2>
+<p>Owner ruled D for the per-generator volumes on 2026-11-18 (<a href="https://github.com/litlfred/qou/issues/8520">#8520</a>). <a href="https://github.com/litlfred/qou/pull/8521">PR #8521</a> switched the Python. I added the same switch to the Rust crate (<a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs"><code>hecke-engine/src/gram.rs</code></a>, <a href="https://github.com/litlfred/qou/commit/051d0c5a4d"><code>051d0c5a4d</code></a>). Before that, the native wheel silently returned the retired mixture through <code>pyhecke.gram</code>'s dispatch, and 6 pyhecke tests failed once the wheel was built.
+Method: 31 direct consumers that have witnesses, each run on main and on the branch with <code>QOU_DISABLE_NATIVE=1</code> on both, normalised witness diff. <strong>6 witnesses move because of the PR</strong>: brane-tower-isospin-diagnosis, catalan-binding, iterative-knot-builder, per-atom-hyperbolic-volume, tower-vhat-markov-parameter, vhat-per-crossing-chain. All 6 were re-run on <a href="https://github.com/litlfred/qou/issues/8521">#8521</a>. <strong>1 moves but was not refreshed</strong>: sweeps/paper-six-term-isotope-sweep, whose assertion <code>non_proton_max_err_finite</code> fails under D (t2 = -2.43e15 MeV); that one is an owner decision. 5 consumers crash on main and on the branch alike: the mpf <code>__format__</code> TypeError in alpha_blend_tower, entanglement_orders, mass_table_comprehensive and adjacent_vs_full_probe, and the li2q divergence in mass_formula_6term_mpfr_50dps. Not run: pyhecke_h3_vs_h3a_impact_comparison (its seminormal cache filled the disk, >7 GB) and ground_state_ordering_a3_probe (hecke-engine error on main too). (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/pull/8590">PR #8590</a>: the W2 crash list was an mpmath-version defect</h2>
+<p>The five <code>mpf __format__</code> crashes are mpmath 1.3 vs 1.4 (<code>mpf.__format__</code> arrived in 1.4; qou-substrate and <a href="../qou-mass/">qou-mass</a> declare <code>mpmath>=1.3,&#x3C;1.5</code>). Fixed in <a href="https://github.com/litlfred/qou/issues/8590">#8590</a>: mass_formula_6term (Q0 -> Q_MP, FROB_N3 and the Sigma_(3A) table built after set_compute_dps(); the table had been cut to 53 bits), entanglement_orders, alpha_blend_tower, adjacent_vs_full_probe, mass_table_comprehensive (its witness serialiser _fmt6 now Decimal-quantizes the full nstr). Witnesses: mass-formula-6term, entanglement-orders and adjacent-vs-full-probe refreshed. three-term-wedderburn and mass-table-comprehensive were NOT, because a regen here downgrades the recorded mpmath 1.4.1 -> 1.3.0; re-run them in a 1.4 environment. paper-six-term-isotope-sweep still needs an owner decision (Phi_q pole under D, <a href="../qou-2tuv/">qou-2tuv</a>).</p>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/issues/8590">#8590</a> follow-up: 1.4 re-runs done; entanglement_orders calibrates on the target</h2>
 <ul>
-<li><strong>Correction to the commit messages bd65f2785c and 5ec0b686e9</strong> (not rewritten): they say the producers "crash on main" and that the committed witness "predates the crash and is stale". Both are wrong. The crash is <code>mpf.__format__</code>, which mpmath 1.3 lacks and 1.4 has, while the packages declare <code>mpmath>=1.3,&#x3C;1.5</code>. On a 1.4.1 environment, where these witnesses were written, nothing crashes. The witnesses were stale for ordinary upstream reasons (the #8521 D volumes and earlier drift), and the crash only stopped this container from noticing. The entry above states the cause correctly.</li>
+<li><strong>Correction to the commit messages bd65f2785c and 5ec0b686e9</strong> (not rewritten): they say the producers "crash on main" and that the committed witness "predates the crash and is stale". Both are wrong. The crash is <code>mpf.__format__</code>, which mpmath 1.3 lacks and 1.4 has, while the packages declare <code>mpmath>=1.3,&#x3C;1.5</code>. On a 1.4.1 environment, where these witnesses were written, nothing crashes. The witnesses were stale for ordinary upstream reasons (the <a href="https://github.com/litlfred/qou/issues/8521">#8521</a> D volumes and earlier drift), and the crash only stopped this container from noticing. The entry above states the cause correctly.</li>
 <li><strong>1.4 re-runs:</strong> three-term-wedderburn (alpha_blend_tower) refreshed under mpmath 1.4.1 in a scratch venv (commit 529cd21520). The five E₀ witnesses that 68cf6abfe6 had written under 1.3.0 were re-run under 1.4.1. Their payloads are byte-identical, so the version does not move them. mass-table-comprehensive: see the PR body.</li>
 <li><strong>Target calibration, flagged and not changed:</strong> <code>entanglement_orders.py:143-145</code> sets <code>E_0 = m_p_CODATA / proton_total_cat</code>, which calibrates the MeV scale on the proton mass it then "predicts". So its proton row is a round-trip, and every other row is a ratio to the proton dressed in MeV. Under §NO FITTING this counts as a fit, and only CAL-1/2/3 may calibrate. Changing it is an owner call. It also carries <code>total</code> and <code>calib</code> as float64 (<code>'total': float(total)</code>). Not touched.</li>
 </ul>
 <h2>2026-11-20 — W2 cross-workstream briefing (owner: "make sure they know")</h2>
-<p>Full briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
+<p>Full briefing: <a href="https://github.com/litlfred/qou/pull/8526">PR #8526</a> comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
 Key points: Q_beta = (h[2]/2)<em>y3</em>E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n&#x3C;->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling ("3 2"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

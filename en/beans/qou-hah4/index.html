@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T16:32:36Z">2026-08-21 16:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch <code>claude/wedderburn-instance-artin-2026-08-21</code>, PR #5387. Answers item 3
-of bean <code>qou-luq7</code> ("the class still has no instance ... that is the larger
+<p>Branch <code>claude/wedderburn-instance-artin-2026-08-21</code>, <a href="https://github.com/litlfred/qou/pull/5387">PR #5387</a>. Answers item 3
+of bean <a href="../qou-luq7/"><code>qou-luq7</code></a> ("the class still has no instance ... that is the larger
 debt"): <strong>do not build the instance yet — it would prove nothing.</strong></p>
 <h2>MACHINE-CHECKED FINDING</h2>
 <p><code>QOU/Hecke/WedderburnRankDegeneracy.lean</code> (new, this branch) constructs a
@@ -1236,7 +1236,7 @@ Quot.sound]. lean-direct exit 0.</p>
 <h2>MECHANISM</h2>
 <p><code>WedderburnDecomp</code> takes <code>[HeckeAlgebra R n q A]</code>, and
 <code>QOU.Hecke.InstanceH2.rankOneModel</code> inhabits THAT class at every n with
-A = R = Q, q = 1, embed := fun _ => 1. PR #4857 found this degeneracy and
+A = R = Q, q = 1, embed := fun _ => 1. <a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a> found this degeneracy and
 repaired it for <code>HeckeAlgebra</code> by adding the companion predicate
 <code>IsHeckeOfFullRank</code> (<code>QOU/Hecke/FullRank.lean</code>), whose entire purpose is to
 exclude the rank-one model. <code>WedderburnDecomp</code> never picked that companion up,
@@ -1250,7 +1250,7 @@ proves the same thing inside the defining file).</p>
 <p>[ ] 1. Pair the class with the rank predicate at every hypothesis site:
 <code>variable [HeckeAlgebra R n q A] [IsHeckeOfFullRank R n A]                 [WedderburnDecomp n q A]</code>
 -- or make <code>WedderburnDecomp</code> extend it.
-[ ] 2. Add the <code>block_scaling</code> field per <code>qou-luq7</code> items 1-2 and delete
+[ ] 2. Add the <code>block_scaling</code> field per <a href="../qou-luq7/"><code>qou-luq7</code></a> items 1-2 and delete
 <code>trace_decomp</code>, so <code>y_lambda</code> is pinned by
 <code>tr(x * pi_lambda) = y_lambda * chi lam x</code>.
 [ ] 3. ONLY THEN is an instance worth constructing.</p>
@@ -1275,7 +1275,7 @@ own docstring calls "the one thing the concrete Iwahori-Hecke construction
 must still supply". That is the Schur-element / Gram-determinant identity.</li>
 </ol>
 <h2>CORRECTION TO A CLAIM IN CIRCULATION</h2>
-<p>"PR #4857 proved finrank H_n(q) = n!" is FALSE. #4857 added <code>IsHeckeOfFullRank</code>
+<p>"<a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a> proved finrank H_n(q) = n!" is FALSE. <a href="https://github.com/litlfred/qou/issues/4857">#4857</a> added <code>IsHeckeOfFullRank</code>
 as a PREDICATE (a hypothesis), proved <code>finrank_of_rank_recursion</code> (pure
 arithmetic: d 0 = 1 and d(n+1) = (n+1) d n implies d n = n!), and discharged
 full rank concretely at n = 2, 3, 4 ONLY -- its body says n = 4 is "the last
@@ -1289,10 +1289,10 @@ supported. Over <code>content/**/lean/QOU</code>, exactly 4 files mention
 docstring mentions), and ZERO carry it as a hypothesis binder outside the
 defining file.</p>
 <ul>
-<li>Round 74 (<code>lane-e667</code>): Formalized <code>qou-gd90</code>, <code>qou-gzsp</code>, <code>qou-h56b</code>, <code>qou-hah4</code>, <code>qou-luq7</code> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code> -> <code>ae44845094878bbd65a4bf4b8065339b39d10e57</code>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <code>litlfred/qou#8399</code> (<code>status: in-progress</code>).</li>
+<li>Round 74 (<code>lane-e667</code>): Formalized <a href="../qou-gd90/"><code>qou-gd90</code></a>, <a href="../qou-gzsp/"><code>qou-gzsp</code></a>, <a href="../qou-h56b/"><code>qou-h56b</code></a>, <a href="./"><code>qou-hah4</code></a>, <a href="../qou-luq7/"><code>qou-luq7</code></a> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/90a852e5501c98f68c32c2d227ae5dc2719d5bb6"><code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code></a> -> <a href="https://github.com/litlfred/qou/commit/ae44845094878bbd65a4bf4b8065339b39d10e57"><code>ae44845094878bbd65a4bf4b8065339b39d10e57</code></a>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <a href="https://github.com/litlfred/qou/issues/8399"><code>litlfred/qou#8399</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8399">#8399</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

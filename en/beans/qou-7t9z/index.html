@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T09:03:34Z">2026-09-07 09:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:43:46Z">2026-11-24 13:43 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-07 during the corpus-grep for <code>qou-17mq</code>. Verified directly
+<p>Found 2026-09-07 during the corpus-grep for <a href="../qou-17mq/"><code>qou-17mq</code></a>. Verified directly
 against the committed tree, not taken on report.</p>
 <p>Two <strong>different works</strong> sit in directories whose names differ only by a <code>v3</code>
 suffix, which reads as a version pair and is not one:</p>
@@ -1245,7 +1245,7 @@ suffix, which reads as a version pair and is not one:</p>
 <td>39</td>
 </tr>
 <tr>
-<td><code>library/arxiv-2111.06645v3/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2111.06645v3"><code>library/arxiv-2111.06645v3/</code></a></td>
 <td><code>2111.06645v3.pdf</code></td>
 <td>2111.06645v3</td>
 <td><code>id: 2111.06645, version: 3</code> ✓</td>
@@ -1266,14 +1266,14 @@ provenance defect, not a live mis-citation.</p>
 is the INVERSE of the duplicate trap AGENTS.md already documents — that one
 warns that <em>two hits on one work are not two sources</em>; here <strong>one doc-id
 spelling covers two works</strong>. Neither directory is <code>duplicate_of</code>-marked and
-neither is in <code>docs/audits/library-duplicate-ledger.json</code>, correctly, because
+neither is in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/library-duplicate-ledger.json"><code>docs/audits/library-duplicate-ledger.json</code></a>, correctly, because
 they are not duplicates. So no existing guard sees this.</p>
 <p>Both are live sources on the knot side: the 87-page one is where the
 "only their product is canonically defined" precedent cited in
-<code>docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md"><code>docs/audits/2026-09-07-em-linking-kernel-and-exponent-are-degenerate.md</code></a>
 comes from.</p>
 <h2>Fix</h2>
-<p>Rename <code>library/arxiv-2111.06645/</code> to <code>library/arxiv-2304.09377v2/</code>, correct
+<p>Rename <code>library/arxiv-2111.06645/</code> to <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2304.09377v2"><code>library/arxiv-2304.09377v2/</code></a>, correct
 its <code>structure.json</code> metadata.arxiv stamp, and update
 <code>references.ts:6698-6704</code> (<code>docId</code>, <code>dir</code>, <code>pdf</code>, <code>library.arxiv</code>). Mechanical
 and low-risk; no content block cites the directory path directly.</p>
@@ -1284,7 +1284,7 @@ presumably carries a stale or cited stamp on its first page. A cheap guard:
 assert that <code>metadata.arxiv.id</code> is consistent with the PDF <strong>filename</strong> where
 the filename itself looks like an arXiv id, and flag the mismatch rather than
 silently preferring one. Nothing in the corpus checks this.</p>
-<p>Closed post-merge: landed on origin/main in PR #9342 (74429fd5f00).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9342">PR #9342</a> (74429fd5f00).</p>
 
 
 </section>

@@ -1215,20 +1215,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-08-29 while running /prepare-merge-auto on PR #6009. Not caused by
+<p>Measured 2026-08-29 while running /prepare-merge-auto on <a href="https://github.com/litlfred/qou/pull/6009">PR #6009</a>. Not caused by
 that PR -- established, not assumed: <code>beans check</code> produces the IDENTICAL 13
-issues in a clean tree extracted from origin/main (<code>git archive origin/main .beans .beans.yml</code> into a temp dir), and #6009's diff touched none of the 13.</p>
+issues in a clean tree extracted from origin/main (<code>git archive origin/main .beans .beans.yml</code> into a temp dir), and <a href="https://github.com/litlfred/qou/issues/6009">#6009</a>'s diff touched none of the 13.</p>
 <p>WHAT FAILS. <code>beans check</code> exits 1 with 13 broken parent links, against exactly
 two missing parent IDs:</p>
 <p>parent 0yqu  (11 children)
-qou-abel  completed     qou-g2wr  completed     qou-b7cy  in-progress
-qou-rstq  todo          qou-clx8  completed     qou-mlbg  todo
-qou-8v3k  in-progress   qou-rhyp  completed     qou-fivt  completed
-qou-trns  in-progress   qou-r7ml  completed
+<a href="../qou-abel/">qou-abel</a>  completed     <a href="../qou-g2wr/">qou-g2wr</a>  completed     <a href="../qou-b7cy/">qou-b7cy</a>  in-progress
+<a href="../qou-rstq/">qou-rstq</a>  todo          <a href="../qou-clx8/">qou-clx8</a>  completed     <a href="../qou-mlbg/">qou-mlbg</a>  todo
+<a href="../qou-8v3k/">qou-8v3k</a>  in-progress   <a href="../qou-rhyp/">qou-rhyp</a>  completed     <a href="../qou-fivt/">qou-fivt</a>  completed
+<a href="../qou-trns/">qou-trns</a>  in-progress   <a href="../qou-r7ml/">qou-r7ml</a>  completed
 parent krvm  (2 children)
 m015      in-progress   rvnc      in-progress</p>
-<p>SEVEN OF THE THIRTEEN ARE STILL LIVE (todo / in-progress): qou-b7cy, qou-rstq,
-qou-mlbg, qou-8v3k, qou-trns, m015, rvnc. That is what makes this more than
+<p>SEVEN OF THE THIRTEEN ARE STILL LIVE (todo / in-progress): <a href="../qou-b7cy/">qou-b7cy</a>, <a href="../qou-rstq/">qou-rstq</a>,
+<a href="../qou-mlbg/">qou-mlbg</a>, <a href="../qou-8v3k/">qou-8v3k</a>, <a href="../qou-trns/">qou-trns</a>, m015, rvnc. That is what makes this more than
 cosmetic -- those seven are invisible to any roll-up that walks children by
 parent, so a milestone view will under-report open work.</p>
 <p>WHAT I COULD NOT ESTABLISH, AND WHY. <code>git log --all --diff-filter=A/D</code> over
@@ -1244,14 +1244,14 @@ fix is to restore them.</p>
 This is the same shallow-boundary trap AGENTS.md records for the ~49 % of
 witnesses whose <code>commitSha</code> "resolves to nothing": 46 of 376 were confirmed
 rewritten and 330 were cause-undetermined for exactly this reason.</p>
-<p>NOT FIXED HERE, DELIBERATELY. #6009 was a four-line status-flip PR; repairing 13
+<p>NOT FIXED HERE, DELIBERATELY. <a href="https://github.com/litlfred/qou/issues/6009">#6009</a> was a four-line status-flip PR; repairing 13
 orphaned links would have widened it, and the fix is not yet determined (see
 above). Filed rather than fixed.</p>
 <p>CHEAPEST NEXT STEP: on a full clone, <code>git log --all -- '.beans/0yqu--*'</code>. If
 empty there too, (a) holds and the 13 <code>parent:</code> fields are simply wrong -- decide
 per child whether it belongs to a live parent or to none.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-2cyi</code> (work-plan reorganisation 2026-10-04). Evidence: [B] both: 13 broken parent links to two never-existing IDs (0yqu, krvm)
+<p>Duplicate of <a href="../qou-2cyi/"><code>qou-2cyi</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] both: 13 broken parent links to two never-existing IDs (0yqu, krvm)
 Content is untouched; only this work item is closed.</p>
 
 

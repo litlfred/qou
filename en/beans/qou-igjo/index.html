@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Branch <code>claude/q407-self-assuming-projections-2026-08-21</code>.
-Probe: <code>computations/qbeta/qbeta_covariance_kernel_class_basis_probe.py</code> (18 assertions, all pass).</p>
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_covariance_kernel_class_basis_probe.py"><code>computations/qbeta/qbeta_covariance_kernel_class_basis_probe.py</code></a> (18 assertions, all pass).</p>
 <h2>The answer to "is there a quadratic twist?" — yes, and it is <em>diagonal</em></h2>
 <p>For \mu |- k with class size |C_mu|, set <code>e_mu(lam) := sqrt(|C_mu|) chi^lam(mu)/f^lam</code>.
 Column orthogonality says exactly that <strong>{e_mu} is an orthonormal basis of
@@ -1233,7 +1233,7 @@ mode has mean zero.</p>
 <ul>
 <li><code>Sigma_p</code> is the single mode <code>mu = (p,1^{k-p})</code> rescaled, <code>|C_mu| = (k)_p/p</code>, so
 <code>Var_P(Sigma_p) = p(k)_p</code> and <code>E_P[Sigma_p Sigma_q] = 0</code> are <strong>one line of
-Parseval</strong> — <code>qou-ml0m</code> derived both directly; they are corollaries.</li>
+Parseval</strong> — <a href="../qou-ml0m/"><code>qou-ml0m</code></a> derived both directly; they are corollaries.</li>
 <li>Expanding the omega-even observable f^lam: <code>a_mu = sqrt(|C_mu|) S_mu/k!</code> with
 <code>S_mu = SUM_lam (f^lam)^2 chi^lam(mu)</code>. <strong>The conjecture T_3(k) &#x3C;= 0 is the
 statement that ONE named Fourier coefficient of f^lam is non-positive</strong>, and
@@ -1258,16 +1258,16 @@ climbs monotonically to 62% of -1/6 with residual ~k^{-0.64} (95% would need
 k ~ 10^3). Verdict: <strong>untestable for p >= 5 in reachable k, and consistent
 with every datum</strong>. The earlier call was an artifact of the k-range.</li>
 <li><strong>g'(0) is not monotone and it crosses -1/4</strong> — a correction to merged
-<code>qou-f4ye</code>, landed there and in the tempering probe. See that bean.</li>
+<a href="../qou-f4ye/"><code>qou-f4ye</code></a>, landed there and in the tempering probe. See that bean.</li>
 </ol>
 <p>Also exact: <code>c_p = 0</code> for <strong>even p</strong>, decided on integers (0 violations, k=4..12).
 Not subsumed by orthogonality, which needs both arguments to be characters — and
 log f is not one.</p>
-<p><strong>Landed</strong> <code>565e51c07b</code> on <code>claude/q407-self-assuming-projections-2026-08-21</code>.
+<p><strong>Landed</strong> <a href="https://github.com/litlfred/qou/commit/565e51c07b"><code>565e51c07b</code></a> on <code>claude/q407-self-assuming-projections-2026-08-21</code>.
 18 assertions, all pass. Precision gates: baseline (HEAD~1) RED on 12 gates; this
 commit RED on the same 12 <strong>minus <code>raw-float64 ratchet</code></strong>, which this change turns
 green by draining both witnesses (98 -> 0 new, 25 -> 0 tempering). Verified by
-running <code>scripts/precision-gates.sh</code> in a detached worktree at the parent commit,
+running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> in a detached worktree at the parent commit,
 so 'pre-existing' is measured rather than assumed.</p>
 
 

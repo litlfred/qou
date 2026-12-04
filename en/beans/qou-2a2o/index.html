@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T19:30:20Z">2026-10-12 19:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:10:02Z">2026-11-24 11:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,32 +1220,32 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Route 1 of qou-lx8f (owner, 2026-10-12: pursue the Z/2 and Z readings in parallel, final band deferred).</p>
+<p>Route 1 of <a href="../qou-lx8f/">qou-lx8f</a> (owner, 2026-10-12: pursue the Z/2 and Z readings in parallel, final band deferred).</p>
 <p><strong>Reading.</strong> The band is the centre Z/2 of SU(2), and the lift is SU(2) -> SO(3) (or Spin(2) -> SO(2) for a frame). The obstruction is a w_2-type bit in H^2(Sigma_4, Z/2) = Z/2.</p>
 <p><strong>Next honest step.</strong></p>
 <ol>
 <li>Identify WHICH principal bundle on Bring the tower lifts. Corpus candidates: the frame bundle, "SU_q(2) frame bundles" (archimedean-lifting-intro.md), and Z(Aut A_n) (brings-is-qou-proof.md).</li>
-<li>For the tangent frame, w_2 = chi mod 2 = 0, so it lifts (Bring is spin; 2^8 theta characteristics, a unique S_5-invariant one per bean qou-9l0d).</li>
+<li>For the tangent frame, w_2 = chi mod 2 = 0, so it lifts (Bring is spin; 2^8 theta characteristics, a unique S_5-invariant one per bean <a href="../qou-9l0d/">qou-9l0d</a>).</li>
 </ol>
 <p><strong>Lean.</strong> T1 (QOU.CentralExtension) gives the group-level criterion. Instantiating it with Z/2 -> SU(2) -> SO(3) needs those groups as Mathlib GroupExtension values. Mathlib has no Stiefel-Whitney classes, so the sheaf-level statement waits on T2-T4.</p>
 <p><strong>Consequence if adopted.</strong> The <code>persistence</code> / perpetual-obstruction claims are false on Bring for the frame bundle.</p>
-<h2>Progress (2026-11-16, PR <code>litlfred/qou#8150</code> — <code>status: in-progress</code>)</h2>
+<h2>Progress (2026-11-16, PR <a href="https://github.com/litlfred/qou/issues/8150"><code>litlfred/qou#8150</code></a> — <code>status: in-progress</code>)</h2>
 <ul>
 <li><strong>Lean 4 formalization (<code>0</code> <code>sorry</code>, <code>0</code> custom axioms):</strong> Added <code>folio/quantum-observable-universe/lean/QOU/Brings/BringLiftingObstructionRoutes.lean</code> (wired into <code>QOU.lean</code>, verified with Lean v4.24.0 <code>-DautoImplicit=false</code>), proving:
 <ul>
 <li><code>w2_tangent_vanishes_all_genera</code>: for every closed orientable genus-<code>g</code> surface <code>Σ_g</code>, <code>χ(Σ_g) = 2 - 2g</code> is even so <code>w₂(TΣ_g) = (2 - 2g) % 2 = 0</code> vanishes identically (in particular at Bring's curve <code>g = 4</code>, <code>χ(Σ₄) = -6</code> and <code>w₂(TΣ₄) = 0</code>, <code>bring_w2_tangent_zero</code>), whereas odd-degree circle bundles <code>d = 2k + 1</code> (such as the Hopf bundle <code>d = -1</code>) have <code>w₂(2k + 1) = 1 ≠ 0</code> (<code>w2_odd_degree_bundle_one</code>).</li>
-<li><code>theta_characteristic_partition</code> and <code>bring_theta_counts_and_s5_orbits</code>: proves <code>N₊(g) + N₋(g) = 2^(2g)</code> and <code>N₊(g) - N₋(g) = 2^g</code> for all <code>g ≥ 1</code>, and at <code>g = 4</code> certifies <code>256 = 136 + 120</code>, <code>136 - 120 = 16</code>, <code>136 % 5 = 1</code> (<code>136 = 1 + 15 + 60 + 60</code>, unique <code>S₅</code>-fixed even spin structure), and <code>120 = |S₅| = 60 + 60</code> (<code>qou-9l0d</code>).</li>
+<li><code>theta_characteristic_partition</code> and <code>bring_theta_counts_and_s5_orbits</code>: proves <code>N₊(g) + N₋(g) = 2^(2g)</code> and <code>N₊(g) - N₋(g) = 2^g</code> for all <code>g ≥ 1</code>, and at <code>g = 4</code> certifies <code>256 = 136 + 120</code>, <code>136 - 120 = 16</code>, <code>136 % 5 = 1</code> (<code>136 = 1 + 15 + 60 + 60</code>, unique <code>S₅</code>-fixed even spin structure), and <code>120 = |S₅| = 60 + 60</code> (<a href="../qou-9l0d/"><code>qou-9l0d</code></a>).</li>
 </ul>
 </li>
-<li><strong>50-dps / Exact Probe + Witness:</strong> <code>computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py</code> and <code>.witness.json</code> (12/12 assertions passed).</li>
+<li><strong>50-dps / Exact Probe + Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py"><code>computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py</code></a> and <code>.witness.json</code> (12/12 assertions passed).</li>
 </ul>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-Open PR #8150 (Antigravity, 'ready' since 2026-11-16, mergeable clean) carries this bean's Lean. Re-verified here: BringLiftingObstructionRoutes.lean lean-direct exit 0, no sorry; probe re-run 12/12 assertions pass, no float literals or float() in it (precision-gates.sh could not resolve a merge base in a shallow clone, so the gate itself was not run). Caveat for review: the declarations are integer arithmetic named as cohomology (mod2StiefelWhitney e := e % 2, tangentW2 g := (2 − 2g) % 2). This is the lemma qou-lx8f (2026-10-12) deliberately declined to add, and PNeqNpEquivalence.chi_mod_vanishes_iff already covers the arithmetic. '136 % 5 = 1' does not prove a unique S₅-fixed even theta characteristic. The PR also bundles unrelated Hecke MTC (S,T) data. The bean's real next step, identifying WHICH principal bundle the tower lifts, is untouched. Merge decision raised to the coordinator.</p>
+Open <a href="https://github.com/litlfred/qou/pull/8150">PR #8150</a> (Antigravity, 'ready' since 2026-11-16, mergeable clean) carries this bean's Lean. Re-verified here: BringLiftingObstructionRoutes.lean lean-direct exit 0, no sorry; probe re-run 12/12 assertions pass, no float literals or float() in it (precision-gates.sh could not resolve a merge base in a shallow clone, so the gate itself was not run). Caveat for review: the declarations are integer arithmetic named as cohomology (mod2StiefelWhitney e := e % 2, tangentW2 g := (2 − 2g) % 2). This is the lemma <a href="../qou-lx8f/">qou-lx8f</a> (2026-10-12) deliberately declined to add, and PNeqNpEquivalence.chi_mod_vanishes_iff already covers the arithmetic. '136 % 5 = 1' does not prove a unique S₅-fixed even theta characteristic. The PR also bundles unrelated Hecke MTC (S,T) data. The bean's real next step, identifying WHICH principal bundle the tower lifts, is untouched. Merge decision raised to the coordinator.</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
 <p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Unchanged since 2026-11-21. The real next step (which principal bundle the tower lifts) is still untouched; '136 % 5 = 1' still does not prove a unique S₅-fixed even theta characteristic.</p>
-<p>BringThetaCharacteristicsSymplectic.lean (08dfe533aaa) + 80-dps witness (ef51559461b) prove exact Sp(8,F_2) spin uniqueness &#x26; true BDH orbits [1,5,5,5,10,10,10,30,30,30] / [20,20,20,60]; #8150 flagged DO-NOT-MERGE.</p>
-<p>Closed post-merge: landed on origin/main in PR #9267 (9b85d847b6d).</p>
+<p>BringThetaCharacteristicsSymplectic.lean (08dfe533aaa) + 80-dps witness (ef51559461b) prove exact Sp(8,F_2) spin uniqueness &#x26; true BDH orbits [1,5,5,5,10,10,10,30,30,30] / [20,20,20,60]; <a href="https://github.com/litlfred/qou/issues/8150">#8150</a> flagged DO-NOT-MERGE.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9267">PR #9267</a> (9b85d847b6d).</p>
 
 
 </section>

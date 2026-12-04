@@ -1219,19 +1219,19 @@ details.bb-more > .bb-log-list {
 deleted so the wrong version does not get rediscovered and re-filed — it was
 asserted in a pushed commit message and a PR body before being checked.</p>
 <h2>What I claimed</h2>
-<p>That <code>scripts/refresh-authors-note.ts</code> had diverged from the committed file:
-the script emitting <strong>670/704 (95.2%)</strong> while #4862 had <strong>hand-corrected</strong>
+<p>That <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/refresh-authors-note.ts"><code>scripts/refresh-authors-note.ts</code></a> had diverged from the committed file:
+the script emitting <strong>670/704 (95.2%)</strong> while <a href="https://github.com/litlfred/qou/issues/4862">#4862</a> had <strong>hand-corrected</strong>
 <code>authors-note.md</code> to <strong>661/704 (93.9%)</strong> without touching the script — making
 <code>check-sidecars.sh</code>'s "run the refresh script" hint a booby trap that silently
 reverts a landed correction.</p>
 <h2>Why it is wrong</h2>
-<p>#4862 did <strong>not</strong> hand-edit anything. Its own commit message says so plainly:</p>
+<p><a href="https://github.com/litlfred/qou/issues/4862">#4862</a> did <strong>not</strong> hand-edit anything. Its own commit message says so plainly:</p>
 <blockquote>
 <p>Scope is the two generated files only. No prose was hand-edited; both are
 <code>refresh-authors-note.ts</code> output.</p>
 </blockquote>
 <p>The stale, overclaiming value was the <strong>committed</strong> one (684/704, 97.2%);
-#4862 ran the script and committed its output (661/704). It even records that
+<a href="https://github.com/litlfred/qou/issues/4862">#4862</a> ran the script and committed its output (661/704). It even records that
 the script returned <strong>670/704 at an earlier commit</strong> and 661 at its own — and
 attributes the movement to the corpus growing, having explicitly ruled out a
 platform path-resolution change by running two platform versions.</p>
@@ -1257,7 +1257,7 @@ platform path-resolution change by running two platform versions.</p>
 <p>The script tracks the corpus. There is no generator/file disagreement, and
 never was. My 670 was simply the same script run against an older tree.</p>
 <h2>The one real (mild) residue</h2>
-<p>Dropping the chore commit from PR #4846 was still right, but for a duller
+<p>Dropping the chore commit from <a href="https://github.com/litlfred/qou/pull/4846">PR #4846</a> was still right, but for a duller
 reason than claimed: <strong>a regenerated statistic committed on a feature branch
 goes stale against <code>main</code>, and rebasing produces no conflict</strong>, so a
 stale-but-later-looking number can quietly overwrite a fresher one.</p>
@@ -1269,12 +1269,12 @@ It is a whole-corpus statistic; a branch is the wrong place to snapshot it.</li>
 expected background noise from corpus movement — <strong>ignore it</strong> unless the
 note is your PR's actual subject.</li>
 <li>Refreshing it deserves its own small PR off current <code>main</code>, exactly as
-#4862 did.</li>
+<a href="https://github.com/litlfred/qou/issues/4862">#4862</a> did.</li>
 </ul>
 <h2>Lesson</h2>
-<p>Same shape as the <code>qou-kljb</code> miss earlier the same day: I inferred a mechanism
+<p>Same shape as the <a href="../qou-kljb/"><code>qou-kljb</code></a> miss earlier the same day: I inferred a mechanism
 from circumstantial evidence (two numbers differing) instead of reading the
-source of record (#4862's commit message, which answered it in one line).
+source of record (<a href="https://github.com/litlfred/qou/issues/4862">#4862</a>'s commit message, which answered it in one line).
 Read the rationale before theorising about it.</p>
 
 

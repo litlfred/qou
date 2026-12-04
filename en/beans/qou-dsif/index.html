@@ -1215,15 +1215,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to <code>qou-6a7w</code>, which is completed (PR #5857 merged <code>6f4d0d2a3a</code>).
-Live on PR #5871.</p>
+<p>Successor to <a href="../qou-6a7w/"><code>qou-6a7w</code></a>, which is completed (<a href="https://github.com/litlfred/qou/pull/5857">PR #5857</a> merged <a href="https://github.com/litlfred/qou/commit/6f4d0d2a3a"><code>6f4d0d2a3a</code></a>).
+Live on <a href="https://github.com/litlfred/qou/pull/5871">PR #5871</a>.</p>
 <h2>The goal</h2>
 <p><code>QOU.MathlibExt.MacdonaldTelescope.PieriStep Q X lam</code>, i.e.</p>
 <pre><code>Σ_{μ ∈ addableCorners λ}  s_μ(Q,X)  =  ((1 − X)/(1 − Q)) · s_λ(Q,X)
 </code></pre>
 <p>for general <code>λ</code>. Everything it needs to be <em>stated</em> exists; the induction is
 what is missing.</p>
-<h2>What is already in Lean (all on main or #5871, all sorry-free)</h2>
+<h2>What is already in Lean (all on main or <a href="https://github.com/litlfred/qou/issues/5871">#5871</a>, all sorry-free)</h2>
 <ul>
 <li><code>hookLength_addBoxRow_of_ne_corner</code> — the per-cell update rule, every cell
 but the new box. The corner is excluded because its hook is <code>1</code> only under
@@ -1241,7 +1241,7 @@ one interior index (<code>Finset.mul_prod_erase</code>), stated division-free.</
 to be instances of the general proposition.</li>
 </ul>
 <h2>What is measured, and where</h2>
-<p><code>computations/y_lambda_pieri_step_probe.py</code> (exact sympy, no floats, no
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_pieri_step_probe.py"><code>computations/y_lambda_pieri_step_probe.py</code></a> (exact sympy, no floats, no
 witness) establishes three things, each of which I had previously asserted
 wrongly from memory:</p>
 <ol>
@@ -1263,7 +1263,7 @@ convenience.</p>
 fraction identity over the corners that makes the sum term-by-term, or does it
 genuinely need all corners at once? Measure before formalising — that is what
 the three corrections above cost.</p>
-<h3>THE REDUCTION — measured 2026-08-27, PR #5871</h3>
+<h3>THE REDUCTION — measured 2026-08-27, <a href="https://github.com/litlfred/qou/pull/5871">PR #5871</a></h3>
 <p>The open question this bean posed ("is there a partial-fraction identity that
 makes the sum term-by-term, or does it need all corners at once?") is answered,
 and better than expected. Exact sympy, eleven shapes up to <code>(4,3,1,1)</code>.</p>
@@ -1344,8 +1344,8 @@ that works will have to move all corners at once — inclusion–exclusion over 
 corner's hook, in the shape of the Greene–Nijenhuis–Wilf hook-walk argument,
 is the obvious candidate and is a research-scale build in Lean, not a brick.</p>
 <h3>(P) AND (F) ARE ONE STATEMENT — and the corpus already had q=1 (2026-08-27)</h3>
-<p>PR #5876. Audit: <code>docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md</code>.</p>
-<p><strong>Framing correction.</strong> #5857 §4 and #5871 both said the telescope follows from
+<p><a href="https://github.com/litlfred/qou/pull/5876">PR #5876</a>. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md"><code>docs/audits/2026-08-27-pieri-and-branching-are-one-statement.md</code></a>.</p>
+<p><strong>Framing correction.</strong> <a href="https://github.com/litlfred/qou/issues/5857">#5857</a> §4 and <a href="https://github.com/litlfred/qou/issues/5871">#5871</a> both said the telescope follows from
 <strong>two</strong> elementary statements, (P) and (F). It does not. (F) is the <code>q → 1</code>
 shadow of (P): each factor <code>(1−Q^h)/(1−Q^{h+1}) → h/(h+1)</code>, the update rule
 gives <code>∏_{c∈μ} h_μ = ∏_{c∈λ} h_λ · ∏ (h+1)/h</code>, and FRT turns that into
@@ -1360,14 +1360,14 @@ after the reductions landed turns up:</p>
 <code>YoungDiagram</code></strong> with the <code>q=1</code> specialisation proved, <strong>sorry-free
 throughout</strong></li>
 </ul>
-<p>The Pieri tower here is a <strong>parallel development on a bare <code>List ℕ</code></strong>. <code>sp09</code>
+<p>The Pieri tower here is a <strong>parallel development on a bare <code>List ℕ</code></strong>. <a href="../sp09/"><code>sp09</code></a>
 (completed) already sizes the bridge: ~40 lines per-cell hook agreement,
 ~120–150 for the SYT-count encoding bridge. <strong>Not done, and not recommended
 now</strong> — recorded so the choice is deliberate. <strong>Any further Pieri work must
 check <code>QOU/Mathlib/</code> first.</strong></p>
 <h3>Revised sizing — this is not a brick</h3>
 <p>Only the <strong>q-deformation</strong> is open; the <code>q=1</code> case is reachable from corpus
-material plus the update rule already proved. But <code>sp09</code> records that (F) — the
+material plus the update rule already proved. But <a href="../sp09/"><code>sp09</code></a> records that (F) — the
 <code>q=1</code> case — was believed to need Greene–Nijenhuis–Wilf or
 Novelli–Pak–Stoyanovskii, and is "multi-week, a plausible Mathlib contribution
 in its own right". <strong>The q-deformation is at least that hard.</strong> Treat this as a
@@ -1378,7 +1378,7 @@ the pole exponents are <code>{3,5,7}</code> and zeros <code>{1,4,6}</code>: the 
 against the <code>(1−Q⁶)</code> zero, both vanishing at a primitive cube root. Exponent
 matching reports a spurious pole.</p>
 <h2>2026-08-30 — the node-level identity is PROVED, and my sizing was wrong</h2>
-<p>PR #6098. <code>QOU.Mathlib.sum_prod_qratio_corner</code>, sorry-free, axiom-clean, generic <code>[Field F]</code>:</p>
+<p><a href="https://github.com/litlfred/qou/pull/6098">PR #6098</a>. <code>QOU.Mathlib.sum_prod_qratio_corner</code>, sorry-free, axiom-clean, generic <code>[Field F]</code>:</p>
 <pre><code>Sum_{i in s} (prod_{j != i} (Q v_i - v_j)/(v_i - v_j)) * (Q-1)/(Q v_i - v_b) = 1   (v_b = 1)
 </code></pre>
 <p>That is (P1) after the coordinate change <code>b_i = q^{beta_i}</code>. It mentions no partition.</p>
@@ -1402,7 +1402,7 @@ gap. The proof here is that file's divX residue argument.</li>
 STRUCTURALLY, not by preference: <code>abbrev Partition := List N</code> carries no
 weakly-decreasing invariant (<code>grep -c Sorted</code> = 0 across all three of my files), so the
 beta-numbers need not be distinct and the Lagrange step is false as stated on that type.
-Separately <code>qou-j7ln</code> (completed) proved my hook-update rule on YoungDiagram, cleaner
+Separately <a href="../qou-j7ln/"><code>qou-j7ln</code></a> (completed) proved my hook-update rule on YoungDiagram, cleaner
 ("one <code>if</code>, not two cases"). That tower is superseded.</p>
 <p>Option B (YoungDiagram) is the partition layer: q-hook product, addable corners, FRT,
 hook-under-addCell, all sorry-free. Option A (the sorted-list layer) is the beta home.</p>
@@ -1415,8 +1415,8 @@ k-independent, sign-free and power-free:</p>
 <p>Classical shadow <code>prodHooks_mul_betaProdGap</code> already proved on the list layer, so this is
 a q-deformation of an existing proof. NOT giving a schedule: the last one I gave was
 wrong by a large factor and I am not replacing it with a confident number the other way.</p>
-<p>Probe: <code>computations/pieri_corner_node_identity_probe.py</code> (6 facts, exact sympy).
-Audit: <code>docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/pieri_corner_node_identity_probe.py"><code>computations/pieri_corner_node_identity_probe.py</code></a> (6 facts, exact sympy).
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md"><code>docs/audits/2026-08-30-pieri-corner-identity-and-the-substrate-question.md</code></a>.</p>
 <h2>2026-08-30 (later) — RETRACTION: the q-FRT bridge was never open</h2>
 <p>My entry above named the q-analogue of Frame-Robinson-Thrall as the one open piece. <strong>It is proved,
 sorry-free, on main, and was before I wrote that.</strong> Chain:</p>
@@ -1428,12 +1428,12 @@ SYTBetaGapVandermonde.prodHooksF_one_sub_pow_pair        the q-case, f n = 1 - Q
 five files in that chain have ZERO sorry tokens.</p>
 <h3>Why I got it wrong, and the pattern</h3>
 <p>I trusted <code>LagrangeCoeffSum</code>'s docstring, which names the q-FRT identity as its own open input and
-points at bean qou-j7ln. That docstring is stale -- qou-j7ln is completed and the identity landed
+points at bean <a href="../qou-j7ln/">qou-j7ln</a>. That docstring is stale -- <a href="../qou-j7ln/">qou-j7ln</a> is completed and the identity landed
 after it was written. AGENTS.md's rule that a source file's <code>## Status</code> note is not authoritative
 applies to docstrings verbatim; I suspended it for a file whose Lean I had just read closely. Same
 failure mode as trusting a sibling's bean, one artifact type over.</p>
 <p>THREE TIMES this session the corpus already held what I was about to build: sum_eval_div_prod_eq_coeff,
-the hook-update rule (qou-j7ln), and the whole q-FRT chain. Common cause: my grep ran on TOPIC words
+the hook-update rule (<a href="../qou-j7ln/">qou-j7ln</a>), and the whole q-FRT chain. Common cause: my grep ran on TOPIC words
 (Pieri, telescope, Macdonald) while these files are named for their METHOD (SYTBetaGapVandermonde,
 LagrangeCoeffSum). None surfaces on a topic grep; all three surface on the SHAPE of the statement.</p>
 <h3>Landed this turn</h3>
@@ -1473,7 +1473,7 @@ schurPrincipal_addCell_eq as the <code>hw</code> I twice named as the open remai
 <p>telescope_generalX had ZERO sorry tokens and was NOT VERIFIABLE. Its import cone was RED on
 main: QOU/Mass/QIntegerBarParity.lean:53 does <code>open QOU.Mass.QHookDimension (qIntPoly)</code> and
 that namespace HAS NEVER EXISTED -- QHookDimension.lean declares <code>QOU.Mass</code> only. Measured
-across history: the file was red on the day it landed (PR #5745), and QHookDimension has
+across history: the file was red on the day it landed (<a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>), and QHookDimension has
 since dropped its own <code>def qIntPoly</code> as well, breaking QIntegerCanonical:117 the same way.</p>
 <p>One error blocked SIX modules: QIntegerCanonical, QPartitionCombinatorics, WenzlSchurElement,
 WenzlSchurElementBridge, WenzlJonesMarkovNormalisation, MacdonaldTelescopeGeneralX. Both
@@ -1482,14 +1482,14 @@ consumers now point at QOU.Mass.QHookDimensionBalanced.qIntPoly -- the identical
 <p><code>grep -c sorry</code> is a screen; the proof term is the verdict. Here the screen said 0 and the
 verdict could not be taken at all.</p>
 <h2>Six duplications in one session</h2>
-<p>sum_eval_div_prod_eq_coeff; the hook-update rule (qou-j7ln); the whole q-FRT chain;
+<p>sum_eval_div_prod_eq_coeff; the hook-update rule (<a href="../qou-j7ln/">qou-j7ln</a>); the whole q-FRT chain;
 betaR_addCell (same name I chose, in QRatioBetaFactors); schurPrincipal_addCell_eq (the <code>hw</code>);
 and finally the telescope itself. My grep ran on TOPIC words -- Pieri, telescope, Macdonald --
 while these files are named for their METHOD: SYTBetaGapVandermonde, LagrangeCoeffSum,
 QRatioBetaFactors, VandermondeUpdateRatio, BranchingGenericity. Not one surfaces on a topic
 grep. Grep the SHAPE of the statement, and grep it BEFORE writing, not after compiling.</p>
 <h2>What my two PRs are worth now</h2>
-<p>#6098's sum_prod_qratio_corner and #6108's QHookVandermonde are a PARALLEL route, not the
+<p><a href="https://github.com/litlfred/qou/issues/6098">#6098</a>'s sum_prod_qratio_corner and <a href="https://github.com/litlfred/qou/issues/6108">#6108</a>'s QHookVandermonde are a PARALLEL route, not the
 critical path. They are new statements (nothing else sums the corner q-ratio to 1, and nothing
 else converts the pair product to a genuine Vandermonde), and AGENTS.md explicitly permits
 measured research overlap. But they do not close anything this bean needed, and the bean's

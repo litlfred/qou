@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><strong>Roth's Lemma is proved</strong> — <code>MvPolynomial.index_le_rothBound</code>, every arity, no hypotheses
-beyond <code>Γ_m</code> itself, no <code>sorry</code>, standard axioms. Merged to main as PR #5737.</p>
-<p>Child of <code>qou-br3w</code>. Successor to <code>qou-sq3h</code>, which is complete.</p>
+beyond <code>Γ_m</code> itself, no <code>sorry</code>, standard axioms. Merged to main as <a href="https://github.com/litlfred/qou/pull/5737">PR #5737</a>.</p>
+<p>Child of <a href="../qou-br3w/"><code>qou-br3w</code></a>. Successor to <a href="../qou-sq3h/"><code>qou-sq3h</code></a>, which is complete.</p>
 <p>⚠ This summary read "what remains is the m=1 base case, blocked on height theory" until
 2026-08-29 — a stale claim the arc carried for five days while landing twenty-six corrections,
 three of which were <em>about</em> stale prose. The bean's own header was the last instance and the
@@ -1341,7 +1341,7 @@ the Mahler-measure bridges upstream or to route around them with a bare-hands Ge
 inequality on ℤ[X].</p>
 <hr>
 <h2>Progress, 2026-08-21 — the algebra is done; only the analytic half remains</h2>
-<p>Thirteen declarations landed (<code>086d15e0a7</code>).</p>
+<p>Thirteen declarations landed (<a href="https://github.com/litlfred/qou/commit/086d15e0a7"><code>086d15e0a7</code></a>).</p>
 <p><strong><code>RothIndex.lean</code></strong> gained the direction it lacked. Every index result in the file bounded
 the index from <em>above</em>; Roth's lemma also needs the other way, because the auxiliary
 polynomial is <strong>constructed</strong> to vanish to high order and the index is what that buys.</p>
@@ -1381,7 +1381,7 @@ group" is a statement about <code>vars</code> rather than a side condition threa
 </tr>
 <tr>
 <td>bounded-order independence certificate</td>
-<td>done (<code>qou-sq3h</code>)</td>
+<td>done (<a href="../qou-sq3h/"><code>qou-sq3h</code></a>)</td>
 </tr>
 <tr>
 <td>Wronskian degree bound</td>
@@ -2606,7 +2606,7 @@ that measurement can only <em>detect</em>, not <em>fix</em>.</p>
 <p>Verification: all eighteen arc modules rebuilt with <code>.olean</code>s deleted — exit 0, no linter
 output.</p>
 <hr>
-<h2>⚠ 2026-08-23 — THE SOURCE ARRIVED (commit <code>ca1ae1a2eb</code>), and it diagnoses the sixth correction</h2>
+<h2>⚠ 2026-08-23 — THE SOURCE ARRIVED (commit <a href="https://github.com/litlfred/qou/commit/ca1ae1a2eb"><code>ca1ae1a2eb</code></a>), and it diagnoses the sixth correction</h2>
 <p>Four PDFs uploaded to <code>uploads/</code>. <strong>They are not all about the same theorem</strong>, and the
 distinction matters enough to record first.</p>
 <h3>⚠ Two different "Roth's theorems"</h3>
@@ -3588,8 +3588,8 @@ iterate. Then <code>c_m = 2^m − 3</code>, still unasserted since §14 is unrea
 <p>Verification: twenty-three arc modules rebuilt with <code>.olean</code>s deleted — exit 0, no errors, no
 linter output. Four declarations <code>#print axioms</code>-clean.</p>
 <hr>
-<h2>2026-08-24 — #5316 merged; follow-up restarted from main</h2>
-<p>PR #5316 merged as <code>dd6565ba51</code>. Verified on the remote, not from the merge response: our
+<h2>2026-08-24 — <a href="https://github.com/litlfred/qou/issues/5316">#5316</a> merged; follow-up restarted from main</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5316">PR #5316</a> merged as <a href="https://github.com/litlfred/qou/commit/dd6565ba51"><code>dd6565ba51</code></a>. Verified on the remote, not from the merge response: our
 commit is an ancestor of <code>origin/main</code> and all 23 arc modules are present there. Branch
 restarted from the merged main per the merged-PR rule — a merged PR cannot track new work.</p>
 <p><strong>The gate that had been withheld all along now passes.</strong> Whole-library <code>lake build QOU</code>:
@@ -5146,7 +5146,7 @@ artifact" was true about the restriction and false about the remedy.</li>
 directions. Prose that names what is open is a claim about the whole file.</li>
 </ul>
 <h2>Summary of Changes</h2>
-<p><strong>Roth's Lemma is proved and merged.</strong> PR #5737 → <code>bf0b7f63ae</code>. Rebuilt against main
+<p><strong>Roth's Lemma is proved and merged.</strong> <a href="https://github.com/litlfred/qou/pull/5737">PR #5737</a> → <a href="https://github.com/litlfred/qou/commit/bf0b7f63ae"><code>bf0b7f63ae</code></a>. Rebuilt against main
 (2065 jobs, no errors, no warnings, no <code>sorry</code>). Main has since touched one line in the arc —
 a correct path update, <code>uploads/roth_lemma.pdf</code> → <code>library/roth-lemma/roth_lemma.pdf</code>.</p>
 <p>Headline: <code>MvPolynomial.index_le_rothBound</code> (<code>QOU/Mathlib/RothRealLadder.lean</code>) — under <code>Γ_m</code>
@@ -5159,7 +5159,7 @@ never propagated to its consumers).</p>
 <h2>Reassessment against main — 2026-08-29</h2>
 <p>Main moved 1993 commits. Two things in it change how this arc should be read.</p>
 <h3>1. The new detector suite reports the Roth corpus clean — and that is blindness</h3>
-<p>Seventeen audit scripts landed, and <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>
+<p>Seventeen audit scripts landed, and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>
 now carries a 17-row table of what each was blind to. Two of the new detectors are the exact
 two axes this arc's corrections fall on:</p>
 <ul>
@@ -5185,7 +5185,7 @@ This is taxonomy row 14 one level down: not a language never scanned, a <em>decl
 never scanned.</li>
 </ul>
 <h3>2. Roth's <strong>Lemma</strong> is not Roth's <strong>Theorem</strong> — the parent bean is not dischargeable</h3>
-<p><code>qou-br3w</code> wants <code>RothExponent : ∀ α, IsAlgebraic ℚ α → Irrational α → ∀ p > 2, ¬ LiouvilleWith p α</code>, which discharges <code>roth_separates</code>. Roth's Lemma is one of five steps:</p>
+<p><a href="../qou-br3w/"><code>qou-br3w</code></a> wants <code>RothExponent : ∀ α, IsAlgebraic ℚ α → Irrational α → ∀ p > 2, ¬ LiouvilleWith p α</code>, which discharges <code>roth_separates</code>. Roth's Lemma is one of five steps:</p>
 <table>
 <thead>
 <tr>

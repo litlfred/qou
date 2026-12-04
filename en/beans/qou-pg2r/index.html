@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T21:11:00Z">2026-08-15 21:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:40:39Z">2026-11-22 21:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The trap</h2>
 <p><code>_EPHEMERAL_META_FIELDS</code>
-(<code>tools/qou-substrate/python/qou_substrate/witness.py:1291</code>) contains
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L1291"><code>tools/qou-substrate/python/qou_substrate/witness.py:1291</code></a>) contains
 <strong><code>durationMs</code></strong> and <strong>not</strong> <code>durationSec</code>.</p>
 <p>A producer that records its wall-clock as <code>durationSec</code> — especially
 serialized as a <em>string</em> to dodge the raw-float64 ratchet — makes that field
@@ -1232,11 +1232,11 @@ stale.</p>
 <p>The two spellings look interchangeable. Only one is masked.</p>
 <h2>Evidence</h2>
 <p>Corpus agrees strongly with <code>durationMs</code>: <strong>55 uses vs 2</strong>.</p>
-<p>Discovered when <code>main</code> and PR #5123 <strong>independently</strong> drained the same float64
-duration leak in the #5107 probe — <code>main</code> as <code>durationMs</code>, the branch as
+<p>Discovered when <code>main</code> and <a href="https://github.com/litlfred/qou/pull/5123">PR #5123</a> <strong>independently</strong> drained the same float64
+duration leak in the <a href="https://github.com/litlfred/qou/issues/5107">#5107</a> probe — <code>main</code> as <code>durationMs</code>, the branch as
 <code>durationSec</code>. Main's form is the correct one; the branch commit was dropped as
 superseded on rebase. The branch's <em>own new</em> probe had copied the bad form and
-was fixed in #5123.</p>
+was fixed in <a href="https://github.com/litlfred/qou/issues/5123">#5123</a>.</p>
 <p>Proof the fix works: consecutive no-op re-runs of the corrected probe now
 differ <strong>only</strong> in <code>computedAt</code> / <code>commitSha</code> / <code>durationMs</code> — all masked.</p>
 <h2>What to do</h2>
@@ -1254,8 +1254,8 @@ policing every future producer, though converting to the canonical spelling
 is still preferable.</li>
 </ol>
 <h2>Provenance</h2>
-<p>Surfaced by the <code>/prepare-merge-auto</code> pipeline for PR #5123 (bean
-<code>qou-kc21im</code>), during a convergent-fix conflict resolution.</p>
+<p>Surfaced by the <code>/prepare-merge-auto</code> pipeline for <a href="https://github.com/litlfred/qou/pull/5123">PR #5123</a> (bean
+<a href="../qou-kc21im/"><code>qou-kc21im</code></a>), during a convergent-fix conflict resolution.</p>
 <hr>
 <h2>2026-08-15 (later) — the field name in this bean is wrong, and it matters</h2>
 <p>Worked the item. Both the count <em>and the field name</em> above are wrong, and the
@@ -1300,7 +1300,7 @@ name being wrong is not cosmetic: it would have made the recommended fix a
 <p>So "<strong>55 uses vs 2</strong>" decayed exactly as this bean predicted it would — the
 real ratio is 2423 vs 5, split across <strong>two</strong> seconds spellings, neither of
 which is the one named here.</p>
-<p>The misspelling is traceable. <code>computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py:480</code>
+<p>The misspelling is traceable. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py#L480"><code>computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py:480</code></a>
 explains the trap in prose — <em>"A <code>durationSec</code> is therefore compared as
 SUBSTANTIVE content"</em> — and this bean took the shorthand from that comment
 rather than from an emitted key. The probe itself is correct; it emits
@@ -1316,8 +1316,8 @@ nothing at all, closed the bean, and left the actual keys unmasked.</p>
 and <code>sdeformed_channel_signflip_probe.py</code> — <strong>all three write with plain
 <code>json.dump</code> / <code>Path.write_text</code></strong>, never <code>WitnessBuilder.save()</code>.
 <code>_witnesses_substantively_equal</code> is called in only three places
-(<code>witness.py:1267</code>, <code>computations/audits/e0_calibration_audit.py:303</code>,
-<code>computations/cross_check_trM_1ppb.py:447</code>), none of which these probes touch.</p>
+(<code>witness.py:1267</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/e0_calibration_audit.py#L303"><code>computations/audits/e0_calibration_audit.py:303</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/cross_check_trM_1ppb.py#L447"><code>computations/cross_check_trM_1ppb.py:447</code></a>), none of which these probes touch.</p>
 <p>So even <strong>correctly spelled</strong>, the mask changes the behaviour of zero existing
 witnesses. Their re-run churn has a different cause — they overwrite
 unconditionally, with no preserve-if-unchanged path to consult a mask at all.
@@ -1333,8 +1333,8 @@ and <code>duration_sec</code> to <code>_EPHEMERAL_META_FIELDS</code>, mirrored t
 <code>test_ephemeral_mask_contains_required_fields</code>, and recorded the
 no-<code>durationSec</code> finding in the comment block so the next reader measures
 before adding a third spelling. Both mirrors
-(<code>qou-mass/src/qou_mass/_internal/witness_base.py</code>,
-<code>computations/substrate/witness_base.py</code>) are re-export shims over the
+(<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/witness_base.py"><code>qou-mass/src/qou_mass/_internal/witness_base.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/witness_base.py"><code>computations/substrate/witness_base.py</code></a>) are re-export shims over the
 canonical set, so the one edit propagates; <code>test_ephemeral_mask_sync</code> passes.</p>
 <p>Deliberately <strong>not</strong> done — steps 2 and 3 above (convert producers to
 <code>durationMs</code> + re-run):</p>
@@ -1345,7 +1345,7 @@ since they bypass the mask.</li>
 which is the re-run this bean's own discipline warns against.</li>
 </ul>
 <p><code>duration_sec</code> is worth calling out separately: in
-<code>computations/m-tau-complex-volume-search.witness.json</code> it is serialized as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/m-tau-complex-volume-search.witness.json"><code>computations/m-tau-complex-volume-search.witness.json</code></a> it is serialized as
 the <strong>string</strong> <code>"1.728"</code> — precisely the "seconds-as-a-string dodges the
 raw-float64 ratchet" workaround the kc21 comment describes. It is now masked,
 so the dodge no longer costs a false drift.</p>
@@ -1367,8 +1367,8 @@ not findable by anyone grepping for <code>json.dump</code> or <code>WitnessBuild
 computations/probes/qbeta_sdeformed_leading_bound_probe.py
 computations/probes/sdeformed_channel_signflip_probe.py
 </code></pre>
-<p>(all three confirmed present under <code>computations/probes/</code> at merge
-<code>36080a4e21</code>)</p>
+<p>(all three confirmed present under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> at merge
+<a href="https://github.com/litlfred/qou/commit/36080a4e21"><code>36080a4e21</code></a>)</p>
 <p>write with plain <code>json.dump</code> / <code>Path.write_text</code> and never call
 <code>WitnessBuilder.save()</code>. They therefore never reach
 <code>_witnesses_substantively_equal</code> and <strong>overwrite unconditionally</strong>. Routing
@@ -1380,21 +1380,21 @@ them through <code>WitnessBuilder</code> — so they gain the preserve-if-unchan
 <strong>future-proofing</strong> for producers that <em>do</em> use <code>WitnessBuilder</code>. It changes
 the behaviour of <strong>zero</strong> existing witnesses, because these three bypass the
 mask entirely. Worth having; not a repair of these probes.</p>
-<h3>Cross-reference — <code>qou-pin5</code> is the general case</h3>
-<p><code>qou-pin5</code> measured <strong>436 producers</strong> writing witnesses via raw <code>json.dump</code>,
+<h3>Cross-reference — <a href="../qou-pin5/"><code>qou-pin5</code></a> is the general case</h3>
+<p><a href="../qou-pin5/"><code>qou-pin5</code></a> measured <strong>436 producers</strong> writing witnesses via raw <code>json.dump</code>,
 of which <strong>14 pinned witnesses are one rerun away</strong> from losing their
 <code>q0Anchor</code>. These three probes are three of those 436, seen from the
 churn side rather than the pin-loss side. <strong>Same root cause, one fix.</strong></p>
-<p>Do not work this item and <code>qou-pin5</code> independently — whoever routes these
+<p>Do not work this item and <a href="../qou-pin5/"><code>qou-pin5</code></a> independently — whoever routes these
 three through <code>WitnessBuilder</code> should say whether the same move generalises
-to the other 433, and <code>qou-pin5</code> now carries a pointer back here.</p>
+to the other 433, and <a href="../qou-pin5/"><code>qou-pin5</code></a> now carries a pointer back here.</p>
 <p><em>(Routed 2026-08-16 by an agent that could not reach the <code>beans</code> CLI.)</em></p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-22 — CLOSED: the mask fix landed; the remainder is qou-pin5 (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<h2>2026-11-22 — CLOSED: the mask fix landed; the remainder is <a href="../qou-pin5/">qou-pin5</a> (bean-hygiene wave 2, pass 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a>.</p>
 <p><strong>Applicability:</strong> witness tooling, no physics premise.</p>
-<p>The bean's fix is on main: <code>e5858db3e0</code> (2026-08-15) added <code>durationSeconds</code> and <code>duration_sec</code> to <code>_EPHEMERAL_META_FIELDS</code>, now at <code>tools/qou-substrate/python/qou_substrate/witness.py:2684</code>, with the no-<code>durationSec</code> finding in the comment at 2542-2552. The one item left, routing the three probes through <code>WitnessBuilder</code>, is the general case owned by <strong>qou-pin5</strong> (todo), which this bean already cross-references and which says not to work them separately. Closing here so the work has one carrier.</p>
+<p>The bean's fix is on main: <a href="https://github.com/litlfred/qou/commit/e5858db3e0"><code>e5858db3e0</code></a> (2026-08-15) added <code>durationSeconds</code> and <code>duration_sec</code> to <code>_EPHEMERAL_META_FIELDS</code>, now at <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L2684"><code>tools/qou-substrate/python/qou_substrate/witness.py:2684</code></a>, with the no-<code>durationSec</code> finding in the comment at 2542-2552. The one item left, routing the three probes through <code>WitnessBuilder</code>, is the general case owned by <strong><a href="../qou-pin5/">qou-pin5</a></strong> (todo), which this bean already cross-references and which says not to work them separately. Closing here so the work has one carrier.</p>
 
 
 </section>

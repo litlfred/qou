@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T14:57:07Z">2026-08-08 14:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>CORRECTION (2026-08-08, same session) — 29 files, not 8</h2>
 <p>The "8 files" in the title came from the same loose grep that produced
-the wrong consumer counts in <code>qou-up56</code>. A proper scan (regex for
+the wrong consumer counts in <a href="../qou-up56/"><code>qou-up56</code></a>. A proper scan (regex for
 <code>^axiom\s+NAME</code> across <code>QOU/**/*.lean</code>, minus files where the axiom
 feeds a discharging instance) gives:</p>
 <p><strong>29 files, 59 axioms.</strong></p>
@@ -1389,7 +1389,7 @@ Mathlib-gap class (Wenzl, Jones, Kassel, Geck–Pfeiffer, Lang, Schrijver).</li>
 <code>slater_strict_complementarity_kernel_axiom</code>, <code>canonicalScaleAxiom</code>.</p>
 <p><strong>The discriminator is a sort, not a verdict.</strong> <code>weierstrass_diff_eq_axiom</code>
 carried a perfectly good Lang DOI and was still a provable triviality that
-never mentioned the function it claimed to constrain (PR #4774). A correct
+never mentioned the function it claimed to constrain (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>). A correct
 citation says the <em>intent</em> was sound; it says nothing about whether the
 Lean matches it.</p>
 <h2>Read so far (18 of 55)</h2>
@@ -1403,7 +1403,7 @@ Lean matches it.</p>
 <tbody>
 <tr>
 <td><code>HeckeAlgebra/MarkovTrace.lean</code> (9)</td>
-<td><strong>2 defects, fixed</strong> (PR #4774) — <code>∀</code>-bound <code>z</code> collapsed <code>tr_M</code> to zero; <code>wenzlBridge</code>'s <code>∀ q</code> made the block-sum q-independent. Other 7 are Wenzl/Kassel/Jones citations + <code>partitions_as_finset</code> (a genuine Mathlib-API gap: <code>Nat.Partition n</code> has no <code>Finset</code> enumeration). Cleared.</td>
+<td><strong>2 defects, fixed</strong> (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — <code>∀</code>-bound <code>z</code> collapsed <code>tr_M</code> to zero; <code>wenzlBridge</code>'s <code>∀ q</code> made the block-sum q-independent. Other 7 are Wenzl/Kassel/Jones citations + <code>partitions_as_finset</code> (a genuine Mathlib-API gap: <code>Nat.Partition n</code> has no <code>Finset</code> enumeration). Cleared.</td>
 </tr>
 <tr>
 <td><code>HeckeAlgebra/Formal.lean</code> (5)</td>
@@ -1411,7 +1411,7 @@ Lean matches it.</p>
 </tr>
 <tr>
 <td><code>Archimedean/WeierstrassProjection.lean</code> (1)</td>
-<td><strong>Defect, fixed</strong> (PR #4774) — was provable from nothing.</td>
+<td><strong>Defect, fixed</strong> (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — was provable from nothing.</td>
 </tr>
 <tr>
 <td><code>MathlibExt/SDPRealUniqueness.lean</code> (2)</td>
@@ -1473,7 +1473,7 @@ priority guidance must not be followed as written:</p>
 <td>1</td>
 </tr>
 <tr>
-<td><code>HeckeAlgebra/Hoefsmit.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeAlgebra/Hoefsmit.lean"><code>HeckeAlgebra/Hoefsmit.lean</code></a></td>
 <td>3</td>
 <td>2</td>
 </tr>
@@ -1493,7 +1493,7 @@ is the only named file actually gone.</p>
 manuscript's own <code>prop:operator-selection-lp</code>, so that clearance plausibly
 covered each file's <em>other</em> (Alizadeh–Haeberly–Overton / Boyd–Vandenberghe)
 axiom rather than these. Re-read before trusting the clearance.</p>
-<h2>aeon_recycling — VACUOUS, removed (PR #6859)</h2>
+<h2>aeon_recycling — VACUOUS, removed (<a href="https://github.com/litlfred/qou/pull/6859">PR #6859</a>)</h2>
 <p><code>axiom aeon_recycling (cmb : CMBFunctorValue) : PlanckStepResult</code> <strong>never
 mentions <code>cmb</code> in its result type</strong>, so its statement is discharged by a
 constant function. Now two theorems in <code>JetHorizon.lean</code>:</p>
@@ -1522,7 +1522,7 @@ is not a "should have been a class" case.</p>
 <tbody>
 <tr>
 <td><code>aeon_recycling</code></td>
-<td><strong>VACUOUS — removed</strong> (PR #6859)</td>
+<td><strong>VACUOUS — removed</strong> (<a href="https://github.com/litlfred/qou/pull/6859">PR #6859</a>)</td>
 </tr>
 <tr>
 <td><code>affine_slater_rigidity</code></td>
@@ -1590,7 +1590,7 @@ still present, so re-read), <code>ParallelogramContour</code> (1, Ahlfors), <cod
 Todd), <code>SDPRankEquality</code>/<code>SDPRealUniqueness</code> (1 each, AHO).</li>
 </ul>
 <h2><code>weierstrass_diff_eq_axiom</code> — legitimate, and I misread this bean</h2>
-<p>This bean records it as <em>"Defect, fixed (PR #4774) — was provable from nothing"</em>,
+<p>This bean records it as <em>"Defect, fixed (<a href="https://github.com/litlfred/qou/pull/4774">PR #4774</a>) — was provable from nothing"</em>,
 yet the axiom is still present. I flagged that as a contradiction and offered
 two explanations — "the fix re-cited it, or the record is wrong". <strong>Both wrong.</strong>
 The fix was a <strong>restatement</strong>. The old form was</p>
@@ -1769,10 +1769,10 @@ published-citation: <code>Hecke/MarkovTrace</code> (Jones), <code>Formal</code> 
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 85 (<code>lane-e667</code>): Formalized <code>qou-ep4e</code>, <code>qou-fpjy</code>, <code>qou-i6bn</code>, <code>qou-i6cn</code>, <code>qou-mkm8</code> in <code>QOU.Foundations.TableauSquareSumPromotionBinderObligationVisibilityLogDeterminantBoundaryStandaloneAxiomDistributionNonHyperbolicVolumeVanishing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>dfc69944cbe55f3b2622843a90dea18c98e576d7</code> -> <code>cbb6c21aa01988c4135bc7451f24b559c8179f67</code>, <code>scriptHash=0e68280fe3476a3f8543bf6de4770766624506d689b2ae34edd201278173e989</code>) in PR <code>litlfred/qou#8455</code> (<code>status: in-progress</code>).</li>
+<li>Round 85 (<code>lane-e667</code>): Formalized <a href="../qou-ep4e/"><code>qou-ep4e</code></a>, <a href="../qou-fpjy/"><code>qou-fpjy</code></a>, <a href="../qou-i6bn/"><code>qou-i6bn</code></a>, <a href="./"><code>qou-i6cn</code></a>, <a href="../qou-mkm8/"><code>qou-mkm8</code></a> in <code>QOU.Foundations.TableauSquareSumPromotionBinderObligationVisibilityLogDeterminantBoundaryStandaloneAxiomDistributionNonHyperbolicVolumeVanishing</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/dfc69944cbe55f3b2622843a90dea18c98e576d7"><code>dfc69944cbe55f3b2622843a90dea18c98e576d7</code></a> -> <a href="https://github.com/litlfred/qou/commit/cbb6c21aa01988c4135bc7451f24b559c8179f67"><code>cbb6c21aa01988c4135bc7451f24b559c8179f67</code></a>, <code>scriptHash=0e68280fe3476a3f8543bf6de4770766624506d689b2ae34edd201278173e989</code>) in PR <a href="https://github.com/litlfred/qou/issues/8455"><code>litlfred/qou#8455</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8455, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8455">#8455</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

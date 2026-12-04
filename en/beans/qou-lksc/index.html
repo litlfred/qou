@@ -1239,7 +1239,7 @@ different mathematics. It fails late, at proof-checking rather than at elaborati
 reference, and it would fail SILENTLY (compile green, mean the wrong thing) on any statement
 where the two conventions happen to agree. Here they disagree at n=2 and the proof caught it;
 that is luck, not a guard.</p>
-<p><code>1646b5d6d3</code> is now known to have broken FOUR modules by three different mechanisms:</p>
+<p><a href="https://github.com/litlfred/qou/commit/1646b5d6d3"><code>1646b5d6d3</code></a> is now known to have broken FOUR modules by three different mechanisms:</p>
 <ul>
 <li>QIntegerBarParity     — <code>open</code> of a namespace that was removed  (fixed 5479e2141a9, sibling)</li>
 <li>QIntegerCanonical      — a qualified path to a def that was removed (fixed 68dc39ba729, mine)</li>
@@ -1257,7 +1257,7 @@ the post-merge whole-corpus run: blocked 210 -> 3, error 1 -> 2. Nothing "regres
 converted two invisible errors into two visible ones.</p>
 <h2>2026-08-30 — fixed, and a THIRD defect in the same chain</h2>
 <p>Both qInt shadowings fixed by full qualification (<code>QOU.MathlibExt.qInt</code>) plus a
-disambiguation note per file. PR #6140.</p>
+disambiguation note per file. <a href="https://github.com/litlfred/qou/pull/6140">PR #6140</a>.</p>
 <p>Whole-corpus after that fix: up-to-date 2128, ok 210, <strong>blocked 0</strong>, error 1. The 179
 sorry-free-but-unverifiable modules are FULLY DRAINED.</p>
 <h3>The remaining error was the next layer down</h3>
@@ -1282,11 +1282,11 @@ future sweep of this class should expect to iterate, not to measure once.</p>
 <h3>A correction on my own diagnosis</h3>
 <p>My first hand-run of QOU.lean reported <code>unknown module prefix 'UGB'</code> and I nearly recorded
 that as the defect. It was my LEAN_PATH omitting the sibling path-packages (ugb, fred2005)
-that <code>scripts/lean-direct-cone.sh</code> adds from <code>content/*/lean/.lake/build/lib/lean</code>. Wrong
+that <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> adds from <code>content/*/lean/.lake/build/lib/lean</code>. Wrong
 environment, not wrong code. Use the script, or copy its WHOLE path construction — the
 fetched-packages loop alone is not enough.</p>
 <h2>2026-08-30 — the finding is now a standing measurement, and my count was off by one</h2>
-<p>Added the <strong>sorry-free illusion</strong> cross-check to <code>scripts/lean_cone_triage.py</code> — the tool
+<p>Added the <strong>sorry-free illusion</strong> cross-check to <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean_cone_triage.py"><code>scripts/lean_cone_triage.py</code></a> — the tool
 that already summarises a <code>lean-direct-cone.sh --all -k --report</code> run into measured-red vs
 blocked vs env-gap. Corpus-grepped BEFORE writing this time; the tool existed and was better
 than my ad-hoc analysis (it separates environment olean gaps from genuine corpus reds, which
@@ -1317,10 +1317,10 @@ would have rebuilt.</p>
 <code>QOU/Mass/QDiffProlongationBaseOperator.lean</code> now fully qualify
 <code>QOU.MathlibExt.qInt</code> with a disambiguation note; <code>QOU/Archimedean/ParticleKnots.lean</code>
 dropped its duplicate <code>abbrev R_q</code> and imports <code>QOU.Archimedean.GroundRing</code>
-(PR #6140, <code>6e771d6f7ce</code>). <code>lean QOU.lean</code> exits 0; the corpus went from 180
+(<a href="https://github.com/litlfred/qou/pull/6140">PR #6140</a>, <a href="https://github.com/litlfred/qou/commit/6e771d6f7ce"><code>6e771d6f7ce</code></a>). <code>lean QOU.lean</code> exits 0; the corpus went from 180
 modules reading sorry-free while never type-checked, to 0.</p>
 <p>The generalisation — 26 further module pairs that can never both be imported —
-is measured and guarded in <code>qou-kfcl</code> / PR #6191, not here.</p>
+is measured and guarded in <a href="../qou-kfcl/"><code>qou-kfcl</code></a> / <a href="https://github.com/litlfred/qou/pull/6191">PR #6191</a>, not here.</p>
 
 
 </section>

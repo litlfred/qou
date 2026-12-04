@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T05:54:26Z">2026-09-06 05:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Mechanism (measured 2026-09-06)</h2>
-<p><code>computations/bar_pairing_binding_observable.py</code> opens by declaring itself a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/bar_pairing_binding_observable.py"><code>computations/bar_pairing_binding_observable.py</code></a> opens by declaring itself a
 READER:</p>
 <pre><code>Reads two parallel chi-cache witnesses per atom:
   - `chi-{atom}-h{n}-at-q0-50dps.witness.json`    (substrate anchor)
@@ -1267,10 +1267,10 @@ two payloads have different shapes:</p>
 <p>Three <code>None</code> fields is the tell: the write is a partial record, not a
 different-but-equal one.</p>
 <h2>How it surfaced</h2>
-<p>I hit it from the side. PR #6857's verification pass re-ran 189 producers to
+<p>I hit it from the side. <a href="https://github.com/litlfred/qou/pull/6857">PR #6857</a>'s verification pass re-ran 189 producers to
 check they still imported; that executed this script, which silently
 overwrote <code>chi-deuteron-h6-at-q0-50dps.witness.json</code>. The damage reached main
-and a sibling caught it (qou-16yn), not my verification — I checked that
+and a sibling caught it (<a href="../qou-16yn/">qou-16yn</a>), not my verification — I checked that
 values were CORRECTED and environments GREW, never that anything DISAPPEARED.</p>
 <h2>Scope — this is NOT specific to me</h2>
 <p>Anyone who runs <code>bar_pairing_binding_observable.py</code> clobbers the chi-cache
@@ -1279,14 +1279,14 @@ sibling path. Measured on main 2026-09-06: <code>chi-deuteron-h6-at-q0-50dps</co
 STILL gutted there (<code>tr_M_at_q0</code> absent); no commit has touched it since
 70ae502091.</p>
 <h2>NOT fixed here, deliberately</h2>
-<p>Which payload should own that path is exactly the open question in qou-49vn,
+<p>Which payload should own that path is exactly the open question in <a href="../qou-49vn/">qou-49vn</a>,
 which belongs to another session. Deciding it by editing the script would
 settle their question silently. What is reportable without deciding anything:
 the script's stated contract says READS and its code WRITES, and the write
-loses a computed value. Restoring the owner's content (PR #6904) fixes the
+loses a computed value. Restoring the owner's content (<a href="https://github.com/litlfred/qou/pull/6904">PR #6904</a>) fixes the
 instance; the collision needs the owning session's call.</p>
 <hr>
-<h2>SUPERSEDED by <code>qou-w8rv</code> — which found the ROOT CAUSE (2026-09-06)</h2>
+<h2>SUPERSEDED by <a href="../qou-w8rv/"><code>qou-w8rv</code></a> — which found the ROOT CAUSE (2026-09-06)</h2>
 <p>A sibling filed <em>"bar_pairing_binding_observable silently CLOBBERS three
 canonical chi caches on every run — its cache-key guard reads a field name that
 does not exist"</em>.</p>
@@ -1295,25 +1295,25 @@ script's docstring calls the path an input and its code writes it) and measured
 the shape (the two payloads have DISJOINT key sets — mine <code>tr_M_at_q0</code>/<code>N</code>/<code>Z</code>/
 <code>convention</code>/<code>description</code>/<code>producer</code>/<code>q_0_50dps</code>, theirs <code>_provenance</code>/<code>kind</code>/
 <code>q_str</code>/<code>scriptFile</code>/<code>pr_*</code>/<code>rust_fn</code> — so two producers share one path rather
-than one being a stale copy). <code>qou-w8rv</code> explains WHY: the guard that should
+than one being a stale copy). <a href="../qou-w8rv/"><code>qou-w8rv</code></a> explains WHY: the guard that should
 prevent the write tests a field that is not there, so it never fires.</p>
-<p><strong>NOT closed.</strong> <code>qou-w8rv</code> is <code>todo</code>, so the defect is live, and AGENTS.md
+<p><strong>NOT closed.</strong> <a href="../qou-w8rv/"><code>qou-w8rv</code></a> is <code>todo</code>, so the defect is live, and AGENTS.md
 forbids closing a bean whose subject is still open. Work it there; this one is
 the symptom record and the payload-shape measurement.</p>
-<p>The restore of <code>chi-deuteron-h6-at-q0-50dps.witness.json</code> (PR #6904, on main)
+<p>The restore of <code>chi-deuteron-h6-at-q0-50dps.witness.json</code> (<a href="https://github.com/litlfred/qou/pull/6904">PR #6904</a>, on main)
 fixed the one instance. Anyone re-running that producer re-breaks it until
-<code>qou-w8rv</code> lands.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8273)</h2>
+<a href="../qou-w8rv/"><code>qou-w8rv</code></a> lands.</p>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8273">PR #8273</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code>), PR: <code>litlfred/qou#8273</code></li>
+<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<a href="https://github.com/litlfred/qou/commit/f56a97d3d6ca66bf63033f62ab41236e038a488a"><code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8273"><code>litlfred/qou#8273</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py</code> -> <code>computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8273">#8273</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: this is a cache-guard code defect, basis-independent.</p>
-<p><strong>Completed, verified on main today.</strong> The root cause was fixed under <code>qou-w8rv</code> (completed): <code>bar_pairing_binding_observable._cached_q(w, q_tag)</code> at line 151. <code>python3 bar_pairing_binding_observable.py --self-test</code> -> <code>cache-key self-test passed (8/8)</code>, run 2026-11-21 on main <code>2ae54ab40</code>.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: this is a cache-guard code defect, basis-independent.</p>
+<p><strong>Completed, verified on main today.</strong> The root cause was fixed under <a href="../qou-w8rv/"><code>qou-w8rv</code></a> (completed): <code>bar_pairing_binding_observable._cached_q(w, q_tag)</code> at line 151. <code>python3 bar_pairing_binding_observable.py --self-test</code> -> <code>cache-key self-test passed (8/8)</code>, run 2026-11-21 on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a>.</p>
 
 
 </section>

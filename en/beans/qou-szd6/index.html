@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T02:56:27Z">2026-07-19 02:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:19Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Census 2026-08-16 — the vacuous-carrier class, measured</h2>
 <p>This bean was title-only. Filling it with what is actually there, because the
-sub-item "de-fabricate vacuous carriers (#3793 needs reconcile vs current
+sub-item "de-fabricate vacuous carriers (<a href="https://github.com/litlfred/qou/issues/3793">#3793</a> needs reconcile vs current
 main)" is still true and now has numbers.</p>
 <h3>The class, and why the existing detectors cannot see it</h3>
 <p>Three vacuity detectors exist and all three look at <strong>theorems</strong>:</p>
@@ -1235,16 +1235,16 @@ main)" is still true and now has numbers.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/lean-self-assuming-audit.py</code></td>
-<td><code>theorem … (h : P) : P := h</code> (<code>qou-q407</code>)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a></td>
+<td><code>theorem … (h : P) : P := h</code> (<a href="../qou-q407/"><code>qou-q407</code></a>)</td>
 </tr>
 <tr>
 <td><code>content/pipeline/lean-vacuity-axiom-audit.ts</code></td>
-<td><code>sorry</code>, axioms, <code>: True</code> conclusions (<code>qou-6qbv</code>), <code>proof-no-self-assuming-projection</code></td>
+<td><code>sorry</code>, axioms, <code>: True</code> conclusions (<a href="../qou-6qbv/"><code>qou-6qbv</code></a>), <code>proof-no-self-assuming-projection</code></td>
 </tr>
 <tr>
 <td>folio-assistant triviality probe</td>
-<td>semantically-vacuous theorem statements (<code>qou-z3k1</code>)</td>
+<td>semantically-vacuous theorem statements (<a href="../qou-z3k1/"><code>qou-z3k1</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1313,7 +1313,7 @@ nothing consumes them, they are not mentioned even in their own file:</p>
 </tbody>
 </table>
 <p>Spot-verified 5/5 by independent per-name count. <code>MassIdentityC</code> corroborates
-<code>qou-puwe</code>, which found it zero-consumer by a different route.</p>
+<a href="../qou-puwe/"><code>qou-puwe</code></a>, which found it zero-consumer by a different route.</p>
 <p><strong>Caveat on the counter, stated because it bit this scan.</strong> Reference counts
 are <strong>name-based</strong>, not resolution-based, so they <em>over</em>-count: <code>YoungDiagram</code>
 scored 881 because there are <strong>two</strong> distinct <code>YoungDiagram</code> structures
@@ -1327,7 +1327,7 @@ carrier is legitimate, and <code>MassTraceIsFibreCategorical</code> is a good ex
 that neither constrains the objects its label names nor is consumed by
 anything.</p>
 <h3>Three hand-verified instances in the foundational definitions</h3>
-<p>Found while working <code>qou-n1dj</code>; these are the worst placement, since everything
+<p>Found while working <a href="../qou-n1dj/"><code>qou-n1dj</code></a>; these are the worst placement, since everything
 downstream cites them.</p>
 <ol>
 <li><strong><code>QuantumObservableUniverse.volumeForm</code></strong> (<code>CategoricalFoundations.lean</code>) —
@@ -1359,9 +1359,9 @@ discharged by <code>fun emg g => emg.det_one g</code> — the field projected ve
 a structure with no SU(2) content. The file already has the disclosure habit
 (it caveats pillars 3–4 in a "Canonical-accuracy note"); pillar 1 has no such
 note. That is a gap in an otherwise careful file, not a systemic problem.</p>
-<h3>#3793 did not land, and exactly half the fix is missing</h3>
-<p>The sub-item above says "#3793 needs reconcile vs current main". Checked: PR
-<strong>#3793 is closed, never merged</strong> (closed 2026-08-03). On current main,
+<h3><a href="https://github.com/litlfred/qou/issues/3793">#3793</a> did not land, and exactly half the fix is missing</h3>
+<p>The sub-item above says "<a href="https://github.com/litlfred/qou/issues/3793">#3793</a> needs reconcile vs current main". Checked: PR
+<strong><a href="https://github.com/litlfred/qou/issues/3793">#3793</a> is closed, never merged</strong> (closed 2026-08-03). On current main,
 <code>QOU/BraidKnot/HabiroResidueSumEquivalence/archimedean_agreement.lean</code> still
 has</p>
 <pre><code class="language-lean">class archimedean_agreement where
@@ -1370,21 +1370,21 @@ has</p>
 </code></pre>
 <p>The <strong>fabricated instance is gone</strong> ("No instance is provided — that is the
 honest open state") — that half landed. The <strong>contentless class body remains</strong>,
-and the file's own comment says it "is inhabited by <code>⟨0, rfl⟩</code>". #3793's
+and the file's own comment says it "is inhabited by <code>⟨0, rfl⟩</code>". <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s
 replacement (<code>class archimedean_agreement (traceEval gbMass ε : ℝ) where agree : |traceEval − gbMass| ≤ ε</code>) is content-bearing and parameter-quantified, and is
 still worth landing.</p>
 <h3>Disposition — not fixed here, deliberately</h3>
-<p>Per <code>qou-q407</code>: rewriting a claim's Lean changes what the corpus claims, so each
+<p>Per <a href="../qou-q407/"><code>qou-q407</code></a>: rewriting a claim's Lean changes what the corpus claims, so each
 of these needs an owner-level call (prove / state-with-<code>sorry</code>+Ref / demote to
 conjecture / delete as never-cited). This entry is the census and the detector
 gap; the dispositions are separate work.</p>
 <p><strong>Suggested order</strong>, cheapest and least contentious first:</p>
 <ol>
-<li>Land #3793's class body (already written, reviewed, and content-bearing).</li>
+<li>Land <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s class body (already written, reviewed, and content-bearing).</li>
 <li>Add a disclosure note to <code>LightningPath</code> pillar 1, matching the pillars 3–4 note.</li>
 <li>Adjudicate the nine zero-reference carriers — several may simply be deletable.</li>
 <li>Strengthen <code>QuantumObservableUniverse</code> condition (v). Blocked on the editorial
-question in <code>qou-n1dj</code> item 2 (does "non-degenerate epimorphism" mean iso?);
+question in <a href="../qou-n1dj/"><code>qou-n1dj</code></a> item 2 (does "non-degenerate epimorphism" mean iso?);
 answering it makes this well-posed.</li>
 <li>Only then consider a detector. A carrier-vacuity criterion is not obviously
 mechanisable — "the fields do not constrain the objects the label names" is
@@ -1392,7 +1392,7 @@ semantic — but <em>zero references across the tree</em> is trivially mechanisa
 and would have surfaced all nine.</li>
 </ol>
 <h2>2026-08-21 — the nine adjudicated, and a correction to my own census</h2>
-<p>Re-measured on <code>main @ 78e3872b</code>. <strong>Correcting the census I wrote in PR #5226</strong>:
+<p>Re-measured on <code>main @ 78e3872b</code>. <strong>Correcting the census I wrote in <a href="https://github.com/litlfred/qou/pull/5226">PR #5226</a></strong>:
 it said the nine are "referenced nowhere in the tree" and "not mentioned even in
 their own file". The scan behind that walked <strong><code>lean/</code> only</strong>. Re-run over the
 whole corpus, three of the nine <em>are</em> referenced — from co-located <code>.lean</code>
@@ -1517,7 +1517,7 @@ and <code>def:ns-regular-qou</code>): the block has a co-located sibling
 checker audited the stub and passed while the library ref sat dead. Found by the
 label test, not by any gate. That is now three independent confirmations that
 <strong>a sibling stub hides a broken library ref from every gate we run</strong> — see
-<code>qou-2u26</code>.</p>
+<a href="../qou-2u26/"><code>qou-2u26</code></a>.</p>
 <h3>Recommended, not done</h3>
 <p>Removing the four stale <code>\label</code> lines so each label has exactly one owner.
 Low risk — it is attribution, not a claim rewrite — but it edits four library
@@ -1545,7 +1545,7 @@ competing claim. Removing it may well be wrong too. <strong>Left alone.</strong>
 <h3>Done: <code>prop:leray-profile</code> moved</h3>
 <p>Best-evidenced of the three, and the only one changed here:</p>
 <ul>
-<li>the block <code>fluid-dynamics/leray-profile.ts</code> references
+<li>the block <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/leray-profile.ts"><code>fluid-dynamics/leray-profile.ts</code></a> references
 <code>QOU.FluidDynamics.leray_profile</code>;</li>
 <li>that theorem's docstring <strong>already named the block in prose</strong>
 (<code>**Leray-profile reconstruction** ([prop:leray-profile])</code>) — it simply

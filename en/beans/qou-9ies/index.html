@@ -1216,14 +1216,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while hand-reading the 13 witness-copy findings whose source is a RETIRED
-<code>_deprecated/</code> witness (bean <code>qou-psjm</code>). Four of those 13 are <code>Vol(4_1)</code> at 31
+<code>_deprecated/</code> witness (bean <a href="../qou-psjm/"><code>qou-psjm</code></a>). Four of those 13 are <code>Vol(4_1)</code> at 31
 digits, which looked like the easy drain -- "just import the canonical constant".
 Measuring the canonical first is what turned that around.</p>
 <h2>NOT mine -- credit where it belongs</h2>
-<p><code>qou-f8lit</code> (todo, high) already owns the <code>Vol(4_1)</code> truncation arc: the Lean
+<p><a href="../qou-f8lit/"><code>qou-f8lit</code></a> (todo, high) already owns the <code>Vol(4_1)</code> truncation arc: the Lean
 sites, the <code>...0115970029</code> WRONG-TAIL variant across six <code>computations/</code> sites
 plus a witness, and the refutation of
-<code>docs/audits/2026-06-21-constant-consistency-axis2-clean.md</code>. I re-derived its
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-21-constant-consistency-axis2-clean.md"><code>docs/audits/2026-06-21-constant-consistency-axis2-clean.md</code></a>. I re-derived its
 figures independently and they hold:</p>
 <pre><code>exact  2*Cl2(pi/3)   2.02988321281930725004240510854904
 Lean carrier         ...25001159780499     rel 1.52e-20   (f8lit: "wrong from sig fig 21")
@@ -1295,7 +1295,7 @@ written.</li>
 sites stay in the witness-copy baseline, and the L1 budget keeps paying 15% for
 a constant that could be free. The audit sentence stays wrong in the record.</p>
 <h2>Blast radius</h2>
-<p><code>qou_substrate/__init__.py</code> exports it, so any external reader of that package
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/__init__.py"><code>qou_substrate/__init__.py</code></a> exports it, so any external reader of that package
 gets the float. In-repo, <code>mass-from-q-symbolic.py</code> feeds the muon-ratio
 cross-check and <code>probe_topological_mass_formula.py</code> the topological mass formula
 -- both quantities a reader sees.</p>
@@ -1319,7 +1319,7 @@ would be cosmetic.</p>
 <p><strong>Unlike <code>Vol(4_1)</code>, this constant has no closed form and no more digits to
 recover. Closing that half; the bean's <code>Vol(4_1)</code> subject is unaffected.</strong></p>
 <h3>Two real defects in the adjacent rationale probe, both fixed</h3>
-<p><code>computations/audits/experimental_constants_float64_rationale_probe.py</code> exited 1
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/experimental_constants_float64_rationale_probe.py"><code>computations/audits/experimental_constants_float64_rationale_probe.py</code></a> exited 1
 on a live FAIL, and the FAIL could not say what it caught:</p>
 <pre><code>try:
     _ = x * 3.0, 3.0 / x, x &#x3C; 1.0, f"{x:.6f}"
@@ -1335,7 +1335,7 @@ format(x, ".6f")  same
 <p>So <strong>the docstring's claim -- "mpf interoperates with float for arithmetic,
 comparison and f-string formatting" -- is wrong on the last clause</strong>, and it is
 the clause that bites: <code>{x:.3f}</code> in a table column is exactly the shape that made
-three producers un-runnable (qou-9q4h, #6971). The same wrong sentence is in
+three producers un-runnable (<a href="../qou-9q4h/">qou-9q4h</a>, <a href="https://github.com/litlfred/qou/issues/6971">#6971</a>). The same wrong sentence is in
 <code>experimental_constants.py</code>'s own header comment. Both corrected, and the check
 is now 6 named rows instead of 1 anonymous boolean.</p>
 <p><strong>A near-miss worth recording.</strong> <code>"%.6f" % x</code> works, and I nearly filed it as a

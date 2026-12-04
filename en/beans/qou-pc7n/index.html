@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T17:40:00Z">2026-11-27 17:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T15:38:06Z">2026-11-29 15:38 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ zeta = e^{2 pi i/N} from a Hermitian-square (sum-of-squares) certificate in
 Q(zeta_N)+ on H_n(q) modulo the trace radical. Each certificate is finite
 algebra; no analysis per N. Only the N -> infinity limit (the volume
 conjecture proper) is a coev claim, stated on [Coev E] from
-QOU/Core/LawvereCut.lean (PR #9487).</p>
+QOU/Core/LawvereCut.lean (<a href="https://github.com/litlfred/qou/pull/9487">PR #9487</a>).</p>
 <p>Caveats to carry:</p>
 <ul>
 <li>Jones unitarity holds only at zeta = e^{+-2 pi i/N}, not at Galois
@@ -1241,16 +1241,16 @@ Cone towers in D^b) once Mathlib support allows. Handed to the knot-volume
 thread.</p>
 <p>This bean tracks an open conjecture and must not be closed until the
 mathematics closes.</p>
-<h2>2026-11-27 stage 1 (knot-volume thread, PR #9547)</h2>
+<h2>2026-11-27 stage 1 (knot-volume thread, <a href="https://github.com/litlfred/qou/pull/9547">PR #9547</a>)</h2>
 <p>4_1 done for every N: QOU/Core/KashaevHermitianCertificate.lean writes
 &#x3C;4_1>_N = sum_k star((q;q)_k)(q;q)_k (sum of norms Q(zeta_N) -> Q(zeta_N)^+),
 gives each term as a nonnegative certificate in any star-ordered field, and
 &#x3C;4_1>_N >= 1 + N^2 at every primitive N-th root in C (total positivity).
 No unitarity is used, so the embedding caveat does not bite for 4_1.
 Open: sharper per-N bounds from the middle terms k ~ 5N/6; knots whose
-state sum is not a sum of norms (8_18: c_1 &#x3C; 0 at the Kashaev point, PR #9456);
+state sum is not a sum of norms (8_18: c_1 &#x3C; 0 at the Kashaev point, <a href="https://github.com/litlfred/qou/pull/9456">PR #9456</a>);
 the N -> infinity limit on [Coev E]. Bean stays open.</p>
-<h2>2026-11-27 stage 2 (knot-volume thread, PR #9568)</h2>
+<h2>2026-11-27 stage 2 (knot-volume thread, <a href="https://github.com/litlfred/qou/pull/9568">PR #9568</a>)</h2>
 <p>Reflection identity (q;q)<em>k * star((q;q)</em>{N-1-k}) = N at every primitive N-th
 root with star q = q^-1 (algebraic form of sum_log_two_sin_reflect). Each pair of
 Hermitian-square terms is 2N + a further Hermitian square, giving
@@ -1266,14 +1266,14 @@ Hermitian-square certificates exist for those N (Siegel). Open: a uniform-in-N
 certificate for 8_18, total positivity for N > 14 (needs c_k, k > 13), and the
 N -> infinity limit on [Coev E]. Exponential growth at e^{2 pi i/N} for 4_1 is
 already proved analytically (KashaevAsymptoticBounds). Bean stays open.</p>
-<p>2026-11-27 stage 3b (PR #9749): Kashaev values of 4_1, 8_18 and 10_123 are positive at every Galois conjugate for N &#x3C;= 20 (state-sum probe galois_conjugate_state_sum_probe.py; controls agree). The Habiro c_k route was abandoned past k = 15 as too slow. Uniform-in-N certificate still open.</p>
+<p>2026-11-27 stage 3b (<a href="https://github.com/litlfred/qou/pull/9749">PR #9749</a>): Kashaev values of 4_1, 8_18 and 10_123 are positive at every Galois conjugate for N &#x3C;= 20 (state-sum probe galois_conjugate_state_sum_probe.py; controls agree). The Habiro c_k route was abandoned past k = 15 as too slow. Uniform-in-N certificate still open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 <h2>2026-11-29 — gap drain</h2>
-<p>4_1 all-N positivity at every Galois conjugate is already proved on main (kashaev_complex_ge, KashaevHermitianCertificate.lean; kashaev_complex_ge_sq_add_sq, KashaevReflection.lean), re-verified lean-direct exit 0, standard axioms only. 8_18 / 10_123 uniform-in-N still open. New, numeric only (branch claude/gap-pc7n-positivity-2026-11-29, 802de572372): eigenvalue-only transfer-matrix certificate fails (N=6 gives −3.86 vs true 89; matrix not diagonalisable, Jordan blocks). Next: exact Jordan structure over Q(ζ_N) for N=3..7, or pair 8_18 Habiro terms as the 4_1 reflection identity does. Report: /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report.md.</p>
+<p>4_1 all-N positivity at every Galois conjugate is already proved on main (kashaev_complex_ge, KashaevHermitianCertificate.lean; kashaev_complex_ge_sq_add_sq, KashaevReflection.lean), re-verified lean-direct exit 0, standard axioms only. 8_18 / 10_123 uniform-in-N still open. New, numeric only (branch claude/gap-pc7n-positivity-2026-11-29, 802de572372): eigenvalue-only transfer-matrix certificate fails (N=6 gives −3.86 vs true 89; matrix not diagonalisable, Jordan blocks). Next: exact Jordan structure over Q(ζ_N) for N=3..7, or pair 8_18 Habiro terms as the 4_1 reflection identity does. Report: /mnt/project-files/gap-drain-2026-11-29/<a href="./">qou-pc7n</a>/report.md.</p>
 <h2>2026-11-29 round 2</h2>
-<p>Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report-round2.md): unit part sign varies across conjugates and non-unit spectrum has unit-modulus eigenvalues. N=3 is exact: λ^m+λ^{-m}−2−2m² with λ+1/λ=5. Next: dominance bound; small Lean target = positivity of that N=3 formula for all m.</p>
-<p>2026-11-29 round 3: N=3 unit-part reduction PROVED sorry-free (QOU.BraidsAndKnots.two_add_two_sq_le_lucas5, strict for m>=1, bridge over generic Field). Merged #10354 (22c9561a97). Full 8_18/10_123 positivity still OPEN; next: lift beyond N=3 (dominance bound) or Habiro regrouping.</p>
+<p>Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-files/gap-drain-2026-11-29/<a href="./">qou-pc7n</a>/report-round2.md): unit part sign varies across conjugates and non-unit spectrum has unit-modulus eigenvalues. N=3 is exact: λ^m+λ^{-m}−2−2m² with λ+1/λ=5. Next: dominance bound; small Lean target = positivity of that N=3 formula for all m.</p>
+<p>2026-11-29 round 3: N=3 unit-part reduction PROVED sorry-free (QOU.BraidsAndKnots.two_add_two_sq_le_lucas5, strict for m>=1, bridge over generic Field). Merged <a href="https://github.com/litlfred/qou/issues/10354">#10354</a> (22c9561a97). Full 8_18/10_123 positivity still OPEN; next: lift beyond N=3 (dominance bound) or Habiro regrouping.</p>
 
 
 </section>

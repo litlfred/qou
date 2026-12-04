@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:57:44Z">2026-10-10 07:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-19T17:42:00Z">2026-11-19 17:42 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-10-10 (PR #7546) while unblocking <code>qou-3kni</code>'s producer half. <strong>Nothing
+<p>Found 2026-10-10 (<a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>) while unblocking <a href="../qou-3kni/"><code>qou-3kni</code></a>'s producer half. <strong>Nothing
 in <code>computations/</code> was edited</strong> — see "Why no fix is proposed" below; it is not
 caution, it is that three of the four have no mechanical answer.</p>
 <h2>The finding</h2>
@@ -1244,13 +1244,13 @@ two sit inside a function and fire only when that path is taken.</p>
 <td>renamed to <code>IM_PERTURBATION_STR</code> (NO-FLOAT64, 2026-09-13)</td>
 </tr>
 <tr>
-<td><code>probes/qbeta_g3_annihilator_certification.py:52</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_g3_annihilator_certification.py#L52"><code>probes/qbeta_g3_annihilator_certification.py:52</code></a></td>
 <td><code>tet_norm</code></td>
 <td><code>probes/qbeta_g3_fourone_index_assembly</code></td>
 <td>module defines <code>tet_abs</code>; rename plausible, <strong>unconfirmed</strong></td>
 </tr>
 <tr>
-<td><code>probes/qbeta_g3_annihilator_certification.py:52</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_g3_annihilator_certification.py#L52"><code>probes/qbeta_g3_annihilator_certification.py:52</code></a></td>
 <td><code>_dense_mul</code></td>
 <td>same</td>
 <td><strong>no candidate of any name</strong></td>
@@ -1268,29 +1268,29 @@ exist (line 152) — so that import statement is half-valid, which is why the fi
 reads as maintained.</p>
 <h2>Why no detector fires, and this is the reusable half</h2>
 <p><strong>The consumer's own file hash does not change.</strong> <code>snappy_cusp_seeding.py</code>'s
-<code>scriptHash</code> is <code>f4733c216049</code> and its witness records <code>f4733c216049</code> — <strong>IN
+<code>scriptHash</code> is <a href="https://github.com/litlfred/qou/commit/f4733c216049"><code>f4733c216049</code></a> and its witness records <a href="https://github.com/litlfred/qou/commit/f4733c216049"><code>f4733c216049</code></a> — <strong>IN
 SYNC</strong> — with <code>computedAt 2026-08-28</code>, three weeks before the dependency was
 renamed. So the witness claims currency with a producer that <strong>cannot be
 imported</strong>, and every <code>scriptHash</code>-keyed staleness path reports it healthy.</p>
-<p>This is <code>AGENTS.md</code>'s <strong>import-cone drift</strong> class, but one step worse than the
+<p>This is <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a>'s <strong>import-cone drift</strong> class, but one step worse than the
 case that class was written for. There, a byte-stable producer's <em>number</em> moves
 because a numeric module in its cone changed. Here the cone change does not move
 a number — it stops the producer running at all, which no staleness metric can
 express.</p>
 <p><code>witness_import_cone_staleness_audit.py</code> does <strong>not</strong> catch it. Run here, its
-output is dominated by one mover (<code>substrate/experimental_constants.py</code>,
+output is dominated by one mover (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>substrate/experimental_constants.py</code></a>,
 <strong>2135</strong> witnesses) and ranks by <em>"a cone module changed more recently than the
 witness"</em> — a recency heuristic. It never asks whether the import resolves, and
 <code>snappy_cusp_seeding</code> does not appear in its report.</p>
 <p><strong>And <code>import snappy</code> fails first</strong>, which is how this stayed hidden: every
 container that tried to run the script died at line 42 before reaching line 47.
-<code>qou-3kni</code> recorded the <code>ModuleNotFoundError</code> and stopped there, reasonably. The
+<a href="../qou-3kni/"><code>qou-3kni</code></a> recorded the <code>ModuleNotFoundError</code> and stopped there, reasonably. The
 second, deeper breakage is only visible once SnapPy is installed — and it is
 (see below).</p>
 <h2>The audit, and what it cost to calibrate</h2>
 <p><a href="computations/audits/local_import_resolution_audit.py"><code>computations/audits/local_import_resolution_audit.py</code></a>.
 Pure AST: nothing is imported or executed, so <strong>no producer writes a witness</strong>
-while it runs — which matters, because <code>AGENTS.md</code> records that producers write
+while it runs — which matters, because <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> records that producers write
 <em>sibling</em> witnesses and a sweep that imports them leaves a dirty tree reading as
 real work. Exits 1 when anything is unresolved, so it can be a gate.
 <code>--selftest</code> asserts the one known true positive is found and four known-good
@@ -1305,7 +1305,7 @@ enumeration of their own AST finds neither <code>set_compute_dps</code> nor
 <code>WitnessBuilder</code>. Now: a module whose exports cannot be fully enumerated is
 <strong>UNDECIDABLE and skipped</strong>, never guessed at. 8 modules.</li>
 <li><strong>Ambiguous stems.</strong> <code>witness_provenance_audit.py</code> exists in BOTH
-<code>computations/</code> and <code>computations/audits/</code>, and <code>setdefault</code> over
+<code>computations/</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a>, and <code>setdefault</code> over
 <code>sorted()</code> silently read the wrong one — 7 false positives against a module
 whose names (<code>written_filenames:224</code>, <code>builder_names:270</code>) are plainly
 there. Which file a bare-name import resolves to depends on <code>sys.path</code>
@@ -1332,21 +1332,21 @@ value are not the same function in general.</li>
 a replacement for a dense multiply is inventing mathematics.</li>
 <li><code>hook_length_dim_lambda</code> likewise has no candidate in <code>hecke_characters</code>.</li>
 </ul>
-<p>Per <code>AGENTS.md</code> §ASK THE OWNER and the owner's standing <em>"do not can with any
+<p>Per <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §ASK THE OWNER and the owner's standing <em>"do not can with any
 code changes that are speculation"</em>, three of these are speculation. Proposing a
 patch for one and leaving three would also misrepresent the state.</p>
 <h2>What it means for the corpus</h2>
 <ul>
 <li><code>snappy-cusp-seeding.witness.json</code> <strong>cannot be regenerated</strong> until this is
-fixed, so <code>qou-3kni</code> item 1 has a second blocker its text does not name.</li>
+fixed, so <a href="../qou-3kni/"><code>qou-3kni</code></a> item 1 has a second blocker its text does not name.</li>
 <li>The two <code>probes/</code> scripts have <strong>no witness</strong>, so nothing claims currency —
 but per §"PROBES ARE NOT EXEMPT", a probe's conclusion is written into beans,
 audit docs and PR bodies where <em>nothing re-derives it</em>. A probe that cannot
 run is a conclusion that can never be re-checked. Treat any recorded
 <code>qbeta_g3_annihilator_certification</code> finding as unverifiable until it runs.</li>
-<li>Same family as <code>qou-n7ue</code> (two producers that crash and cannot be
+<li>Same family as <a href="../qou-n7ue/"><code>qou-n7ue</code></a> (two producers that crash and cannot be
 regenerated) but a <strong>different mechanism</strong>: those raise in logic, these fail
-to resolve a name. And <code>qou-m6gp</code> is the same <em>silent</em>-failure shape one level
+to resolve a name. And <a href="../qou-m6gp/"><code>qou-m6gp</code></a> is the same <em>silent</em>-failure shape one level
 over — an <code>ImportError</code> read as a refutation.</li>
 </ul>
 <h2>Options</h2>
@@ -1356,8 +1356,8 @@ boundary and on what replaced <code>_dense_mul</code> and <code>hook_length_dim_
 Then re-run <code>snappy_cusp_seeding</code> and commit the refreshed witness in the
 same commit (<code>durationMs</code> recorded as <strong>45</strong>, so the run is free).</li>
 <li><strong>Fix only <code>IM_PERTURBATION</code></strong>, as the one with a known replacement, and
-leave the rest flagged. Unblocks <code>qou-3kni</code> item 1 and nothing else.</li>
-<li><strong>Wire the audit into <code>scripts/precision-gates.sh</code></strong> so the class cannot
+leave the rest flagged. Unblocks <a href="../qou-3kni/"><code>qou-3kni</code></a> item 1 and nothing else.</li>
+<li><strong>Wire the audit into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a></strong> so the class cannot
 recur, without fixing the four. Cheap, and the four stay visible.</li>
 <li><strong>Do nothing.</strong> The audit exists and reports them; a reader who runs it sees
 the list. Default.</li>
@@ -1369,9 +1369,9 @@ half that stops the next rename doing this again. The four fixes want the owner
 per site.</p>
 <h2>A taxonomy row</h2>
 <p>This is a detector blind spot of the kind
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> catalogues: the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> catalogues: the
 staleness metric is a <strong>file hash of the consumer</strong>, and the defect is in the
-<em>dependency's</em> namespace. Not added to the table in #7546 — that PR had already
+<em>dependency's</em> namespace. Not added to the table in <a href="https://github.com/litlfred/qou/issues/7546">#7546</a> — that PR had already
 corrected the table's row count once and this is a different arc. The two
 calibration failures above (star re-export shims; ambiguous bare-name stems)
 are candidate rows in their own right.</p>
@@ -1380,7 +1380,7 @@ are candidate rows in their own right.</p>
 python3 -I computations/audits/local_import_resolution_audit.py
 </code></pre>
 <h2>2026-10-10 — 1 of the 4 is FIXED by a sibling session; 3 remain</h2>
-<p><code>915e5a28c7</code> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, merged into
+<p><a href="https://github.com/litlfred/qou/commit/915e5a28c7"><code>915e5a28c7</code></a> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, merged into
 <code>claude/triangulation-citation-chain-2026-10-10</code>) fixes
 <code>snappy_cusp_seeding.py</code> and re-runs both producers. Independent convergence:
 that work and this measurement happened in parallel, which is the dynamic
@@ -1402,7 +1402,7 @@ later. It also restores the pre-rename behaviour exactly rather than changing
 the computed object. The NO-FLOAT64 question for this arc is whether the
 <em>pipeline</em> should be mpf, which is a different and larger change.</p>
 <p>They also marked both dead labels <code>[no carrier]</code> in the Manuscript-references
-block with a pointer to <code>qou-3kni</code>, and noted in the prose that the producer
+block with a pointer to <a href="../qou-3kni/"><code>qou-3kni</code></a>, and noted in the prose that the producer
 "once named" the carrier-less conjecture rather than deleting the history.</p>
 <h3>The 3 that remain, unchanged</h3>
 <table>
@@ -1415,7 +1415,7 @@ block with a pointer to <code>qou-3kni</code>, and noted in the prose that the p
 </thead>
 <tbody>
 <tr>
-<td><code>probes/qbeta_g3_annihilator_certification.py:52</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_g3_annihilator_certification.py#L52"><code>probes/qbeta_g3_annihilator_certification.py:52</code></a></td>
 <td><code>tet_norm</code></td>
 <td>module defines <code>tet_abs</code>; rename <strong>plausible, unverified</strong> — a norm and an absolute value are not the same function</td>
 </tr>
@@ -1439,38 +1439,38 @@ easier.</p>
 rename to — something was removed, and inventing a dense multiply is inventing
 mathematics.</p>
 <h3>The audit and the gate question are untouched</h3>
-<p><code>computations/audits/local_import_resolution_audit.py</code> stands, and re-running it
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/local_import_resolution_audit.py"><code>computations/audits/local_import_resolution_audit.py</code></a> stands, and re-running it
 after the merge is the way to confirm the count moved 4 → 3 rather than taking
 it from this note. The recommendation above (option 3: wire it into
-<code>scripts/precision-gates.sh</code> so the class cannot recur) is unaffected by any of
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> so the class cannot recur) is unaffected by any of
 the four being fixed — a gate is about the next rename, not this one.</p>
-<h2>2026-11-15 — #7584 ported onto main (branch <code>claude/qou2cz1-port-2026-11-15</code>)</h2>
-<p>#7584 conflicted with main, which had already fixed the HA literal its own way
+<h2>2026-11-15 — <a href="https://github.com/litlfred/qou/issues/7584">#7584</a> ported onto main (branch <code>claude/qou2cz1-port-2026-11-15</code>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/7584">#7584</a> conflicted with main, which had already fixed the HA literal its own way
 (889cb04f4: HA derived from <code>Q_50_DIGIT_STR</code> at 60 dps, chi via
 <code>chi_lambda_braid_mpf</code>, errors recorded instead of swallowed). What landed on top:</p>
 <ol>
 <li><code>atom_braid_active_partitions.py</code>: the identity branch imports <code>specht_dim</code>
-(<code>hecke/hecke_characters.py:874</code>), not the absent <code>hook_length_dim_lambda</code>.
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py#L874"><code>hecke/hecke_characters.py:874</code></a>), not the absent <code>hook_length_dim_lambda</code>.
 The branch is dead on the committed witness (0 chi errors), so no number moves.</li>
 <li>Same file: <code>match</code> now also requires zero chi errors. <strong>Found while porting,
-not in #7584</strong>: without <code>pyhecke_native</code> every partition raises
+not in <a href="https://github.com/litlfred/qou/issues/7584">#7584</a></strong>: without <code>pyhecke_native</code> every partition raises
 <code>NotImplementedError</code> (mpfr_60dps needs the Rust kernel), observed = 0, and
 the headline assertion still PASSED. Recording the errors was half the fix;
 the bound itself was still vacuous.</li>
-<li><code>probes/qbeta_g3_annihilator_certification.py</code>: reduced to
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_g3_annihilator_certification.py"><code>probes/qbeta_g3_annihilator_certification.py</code></a>: reduced to
 <code>trefoil_calibrate()</code> per the 2026-10-10 relayed ruling, taken verbatim from
-#7584 (ac520bba3b). Witness regenerated: 1 assertion, passes; the two
+<a href="https://github.com/litlfred/qou/issues/7584">#7584</a> (ac520bba3b). Witness regenerated: 1 assertion, passes; the two
 retired FAILs are gone.</li>
 </ol>
 <p><code>local_import_resolution_audit.py</code> on this branch: <strong>UNRESOLVED: 0</strong> (5998
 bindings checked). Stays <code>todo</code> until merged.</p>
 <ul>
-<li><strong>Round 92 (<code>litlfred/qou#8416</code>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <code>b85484a2b9309c11a8832becee2e728a03219677</code>, Commit 2 <code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
+<li><strong>Round 92 (<a href="https://github.com/litlfred/qou/issues/8416"><code>litlfred/qou#8416</code></a>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/b85484a2b9309c11a8832becee2e728a03219677"><code>b85484a2b9309c11a8832becee2e728a03219677</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9"><code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code></a>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
 </ul>
 <h2>Progress Update (2026-11-19)</h2>
-<p>Actively fixing all 4 missing local module imports across <code>snappy_cusp_seeding.py</code>, <code>qbeta_g3_annihilator_certification.py</code>, and <code>atom_braid_active_partitions.py</code> (<code>1f1e86e9</code>).</p>
+<p>Actively fixing all 4 missing local module imports across <code>snappy_cusp_seeding.py</code>, <code>qbeta_g3_annihilator_certification.py</code>, and <code>atom_braid_active_partitions.py</code> (<a href="https://github.com/litlfred/qou/commit/1f1e86e9"><code>1f1e86e9</code></a>).</p>
 <h2>Resolution (2026-11-19)</h2>
-<p>Completed: Resolved all 4 broken local imports in <code>computations/atom_braid_active_partitions.py</code> and <code>computations/hecke/hecke_characters.py</code> (<code>local_import_resolution_audit.py</code>: 6,341 bindings checked, 0 unresolved).</p>
+<p>Completed: Resolved all 4 broken local imports in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_braid_active_partitions.py"><code>computations/atom_braid_active_partitions.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py"><code>computations/hecke/hecke_characters.py</code></a> (<code>local_import_resolution_audit.py</code>: 6,341 bindings checked, 0 unresolved).</p>
 
 
 </section>

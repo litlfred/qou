@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by fixing the <code>qou-pag7</code> dimension loop: with that 67 h loop out of
+<p>Surfaced by fixing the <a href="../qou-pag7/"><code>qou-pag7</code></a> dimension loop: with that 67 h loop out of
 the way the producer runs in 2 s, and what it does in those 2 s is nothing.</p>
 <pre><code>Path A loaded from F1 cache: 0 λ ⊢ 12
 Processing 8 / 77 λ ⊢ 12 (dim ≤ 80)
@@ -1266,7 +1266,7 @@ instead of returning <code>{}</code>, and make the producer refuse to write a pa
 witness when the comparison set is empty. A 0/0 pass is the defect that hid
 this.</p>
 <h2>Note for the audit doc</h2>
-<p><code>docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md</code> lists this
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md"><code>docs/audits/2026-08-23-pr5517-downstream-witness-attribution.md</code></a> lists this
 producer as writing <code>he4-canonical-tr-m-block-fingerprint.witness.json</code>. It does
 not — it <strong>reads</strong> that one and writes
 <code>sublemma-2-1-h12-he4-phase25-verify.witness.json</code>, which is <strong>untracked</strong>. Same
@@ -1276,9 +1276,9 @@ further on. Correcting it there.</p>
 <p>Both halves were fixed on <code>main</code> by other sessions while this bean sat at
 <code>todo</code>:</p>
 <ul>
-<li><code>ab096db895</code> fix(qou-poi1) — the loader RAISES instead of returning <code>{}</code>;
+<li><a href="https://github.com/litlfred/qou/commit/ab096db895"><code>ab096db895</code></a> fix(<a href="../qou-poi1/">qou-poi1</a>) — the loader RAISES instead of returning <code>{}</code>;
 the producer refuses to emit a witness when the comparison set is empty.</li>
-<li><code>55338e43f0</code> phase25 — the schema drift: it now reads <code>per_block_ranked</code> /
+<li><a href="https://github.com/litlfred/qou/commit/55338e43f0"><code>55338e43f0</code></a> phase25 — the schema drift: it now reads <code>per_block_ranked</code> /
 <code>chi_lambda</code>, newest shape first, falling back to the old one.</li>
 </ul>
 <h3>The retraction</h3>
@@ -1288,7 +1288,7 @@ landed and is correct. That warning was wrong and would have cost someone real
 time.</p>
 <p>The measurement was real: on 2026-08-23 the repointing gave O(1) disagreement
 with sign flips at every <code>dim > 1</code>. <strong>The inference blamed the wrong side.</strong> It
-was Path B that was broken — <code>1a8f3f5f80</code> (qou-oppb) repaired
+was Path B that was broken — <a href="https://github.com/litlfred/qou/commit/1a8f3f5f80"><code>1a8f3f5f80</code></a> (<a href="../qou-oppb/">qou-oppb</a>) repaired
 <code>he4_braid_canonical</code> to delegate to the corpus braid word, and the same
 comparison now gives <strong>5e-9 … 4.8e-8</strong> on all eight shapes.</p>
 <p>The clue was in my own table. Agreement held <strong>only at rank 1</strong> — and rank-1

@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What</h2>
 <p>Two probes change their computed output when a stem is added to
-<code>computations/q0_anchor_manifest.json</code> — <strong>a file neither of them references</strong>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> — <strong>a file neither of them references</strong>,
 directly or through any visible import.</p>
 <p>Isolated properly, one stem at a time on an otherwise clean tree:</p>
 <pre><code>ideal_muon += {"xi_ell_phi_q_probe"}      # nothing else changed
@@ -1251,7 +1251,7 @@ and ~1e8 × the 1 ppQ L1 compute-precision target. Large enough that any
 conclusion drawn from these probes depends on a manifest entry nobody would
 think to check when reading them.</p>
 <h2>Not fixed here, deliberately</h2>
-<p>The guard in the <code>qou-bdkx</code> re-bucketing run caught this and <strong>reverted</strong> both
+<p>The guard in the <a href="../qou-bdkx/"><code>qou-bdkx</code></a> re-bucketing run caught this and <strong>reverted</strong> both
 (the rule being: keep a manifest move only if the stamp moved and no
 mathematical field did). Both stems stay out of <code>ideal_muon</code>. Re-bucketing them
 would be a <em>migration</em> — it changes numbers — not the label correction the rest
@@ -1337,7 +1337,7 @@ probe, and makes <code>xi_ell_phi_q_probe</code> cleanly muon.</li>
 <li><strong>The canonical proton pin</strong> — the 2026-08-07 default for compute, but then
 the probe's own inline derivation is the thing that is wrong.</li>
 </ol>
-<p>Option 2 arguably makes the inline re-derivation (<code>qou-5le1</code> Mode A) the real
+<p>Option 2 arguably makes the inline re-derivation (<a href="../qou-5le1/"><code>qou-5le1</code></a> Mode A) the real
 defect across all 9 files that do it. Option 1 keeps them and fixes the call
 site. That is a scope call about the muon layer, not a bug fix.</p>
 <p>Secondary, and separate: <code>mass_at_3A_proper</code>'s <code>Q0</code> is the <strong>float64</strong> <code>Q</code>,
@@ -1358,7 +1358,7 @@ and diff its witnesses with ephemeral fields <em>and the q₀ stamp</em> masked.
 whose <strong>only</strong> q is the manifest one <em>should</em> move — it is following the
 anchor, correctly. A producer with its <strong>own</strong> q that also moves is mixing two
 sources. So the audit is run over producers that derive or hardcode a q of
-their own (<code>--candidates</code> = the inline-derivation set, <code>qou-5le1</code> Mode A).</p>
+their own (<code>--candidates</code> = the inline-derivation set, <a href="../qou-5le1/"><code>qou-5le1</code></a> Mode A).</p>
 <h3>Result over the 9</h3>
 <table>
 <thead>
@@ -1402,7 +1402,7 @@ call, so one call-site fix closes all three — which is why the option-1-vs-2
 decision below governs three producers, not one.</p>
 <p>The audit restores every witness it touches and exits 1 when any straddle is
 found, so it can gate.</p>
-<h2>The named carrier is WRONG — measured 2026-08-24 (PR #5634)</h2>
+<h2>The named carrier is WRONG — measured 2026-08-24 (<a href="https://github.com/litlfred/qou/pull/5634">PR #5634</a>)</h2>
 <p>This bean names a defaulted <code>_cached_seminormal</code> as the carrier of the 113 ppb.
 It is not. Three hypotheses tested and refuted in order:</p>
 <ol>
@@ -1417,7 +1417,7 @@ the cone: the shim rebinds ~<strong>20</strong> derived constants (HA, Q_INV, HB
 E_CROSS + _MP/_ERR variants), so every module importing ANY of them tracks the
 entry point. <code>hecke_core</code> alone carries a dozen that move —
 ALPHA_EM_INV_DERIVED 137.03593509 -> 137.03594594, E_HARTREE_EV, E_MOL,
-FIG8_A_BULK. That is <strong>qou-1c4y territory</strong> with its sign-off gate.</p>
+FIG8_A_BULK. That is <strong><a href="../qou-1c4y/">qou-1c4y</a> territory</strong> with its sign-off gate.</p>
 <p><strong>Blanket 'default to proton' is wrong for a muon producer.</strong> Forcing proton at
 <code>vhat_per_crossing_chain</code> flipped its internal <code>scalar_vs_matrix_agree</code>
 True -> False (17 fields). Both muon producers now pass their own q; re-measured,
@@ -1437,7 +1437,7 @@ existing call sites are unaffected), and <code>per_generator_V_hat_general</code
 <p><strong>Measured after:</strong></p>
 <pre><code>anchor-flip straddle audit --candidates:  clean=8, STRADDLE=0
 </code></pre>
-<p>versus 3 of 8 before. The blocking gate added in PR #5636 is fully drained.
+<p>versus 3 of 8 before. The blocking gate added in <a href="https://github.com/litlfred/qou/pull/5636">PR #5636</a> is fully drained.
 Re-running the shared producer moves <strong>0</strong> non-ephemeral fields, so the fix is
 inert under normal (proton) operation.</p>
 <p><strong>Still open, and now sized:</strong> <code>qfac</code>/<code>dim_q</code> have <strong>135 defaulted call sites

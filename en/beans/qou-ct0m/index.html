@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T08:19:50Z">2026-11-19 08:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:46Z">2026-12-01 14:59 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Scope &#x26; Audit Metrics (<code>M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS</code>)</h2>
 <ul>
-<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Source Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json"><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></a></li>
 <li><strong>Mathlib4 Target Surface:</strong> Hyperbolic 2D/3D manifolds, Fuchsian/Kleinian triangle groups Delta(p,q,r) &#x26; Poincare uniformization, Thurston hyperbolization &#x26; Mostow rigidity, Casson–Rivin constrained angle-structure concavity, SL(2,C) Chern–Simons invariant, and Ohtsuki stationary-phase / steepest-descent saddle-point asymptotics</li>
-<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-5gai</code>, <code>qou-322e</code>, <code>qou-h2mb</code>, <code>qou-i0sr</code>, <code>qou-m8xt</code>, <code>qou-sd8y</code>, <code>qou-6x4m</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Cross-Linked Existing Beans:</strong> <a href="../qou-5gai/"><code>qou-5gai</code></a>, <a href="../qou-322e/"><code>qou-322e</code></a>, <a href="../qou-h2mb/"><code>qou-h2mb</code></a>, <a href="../qou-i0sr/"><code>qou-i0sr</code></a>, <a href="../qou-m8xt/"><code>qou-m8xt</code></a>, <a href="../qou-sd8y/"><code>qou-sd8y</code></a>, <a href="../qou-6x4m/"><code>qou-6x4m</code></a>, <a href="../qou-c8p8/"><code>qou-c8p8</code></a>, <a href="../qou-rtxm/"><code>qou-rtxm</code></a></li>
 <li><strong>Uninstantiated / Toy Carriers:</strong> <strong>60</strong> (<code>41</code> uninstantiated <code>class</code>es, <code>16</code> uninstantiated <code>structure</code>s, <code>3</code> <code>TOY_ONLY_INSTANCE</code>) across <code>53</code> <code>.lean</code> files</li>
 <li><strong>Total <code>Prop</code> Fields:</strong> <code>119</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>116</code></li>
 <li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>0</code> <code>axiom</code>, <code>1</code> <code>opaque</code></li>
@@ -1232,8 +1232,8 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>Concrete Mathlib4 / QOU Build Plan</h2>
 <ol>
-<li><strong>Hyperbolic 2D/3D Metric &#x26; Fuchsian Triangle Groups $\Delta(p,q,r)$:</strong> Re-base <code>QOU/Archimedean/HyperbolicMetric.lean</code> on Mathlib's <code>UpperHalfPlane</code> Riemannian metric (<code>qou-sd8y</code>, <code>qou-m8xt</code>) and construct concrete Fuchsian $\Delta(2,3,5) / \Delta(2,4,5)$ fundamental domains &#x26; Poincaré uniformization.</li>
-<li><strong>Casson–Rivin Constrained Angle-Structure Concavity &#x26; Gluing Completeness:</strong> Prove strict concavity of $\sum \Lambda(\theta_i)$ on the affine gluing subspace (<code>AngleStructure</code>, <code>mlgp</code> Gap 3) and bridge <code>IdealTriangulation</code> to cusped 3-manifold volume invariance (<code>HyperbolicVolumeBridge</code>, Thurston/Mostow interface).</li>
+<li><strong>Hyperbolic 2D/3D Metric &#x26; Fuchsian Triangle Groups $\Delta(p,q,r)$:</strong> Re-base <code>QOU/Archimedean/HyperbolicMetric.lean</code> on Mathlib's <code>UpperHalfPlane</code> Riemannian metric (<a href="../qou-sd8y/"><code>qou-sd8y</code></a>, <a href="../qou-m8xt/"><code>qou-m8xt</code></a>) and construct concrete Fuchsian $\Delta(2,3,5) / \Delta(2,4,5)$ fundamental domains &#x26; Poincaré uniformization.</li>
+<li><strong>Casson–Rivin Constrained Angle-Structure Concavity &#x26; Gluing Completeness:</strong> Prove strict concavity of $\sum \Lambda(\theta_i)$ on the affine gluing subspace (<code>AngleStructure</code>, <a href="../mlgp/"><code>mlgp</code></a> Gap 3) and bridge <code>IdealTriangulation</code> to cusped 3-manifold volume invariance (<code>HyperbolicVolumeBridge</code>, Thurston/Mostow interface).</li>
 <li><strong>1D/3D Saddle-Point / Stationary-Phase Estimates for Ohtsuki &#x26; Kashaev:</strong> Formalize quantitative Euler–Maclaurin with constant term + quadratic saddle-point bounds to instantiate <code>OhtsukiAsymptotic</code> (<code>FiveTwoOhtsukiBridge.lean</code>) and <code>VolumeConjecture</code> on concrete knots.</li>
 </ol>
 <hr>
@@ -1321,7 +1321,7 @@ details.bb-more > .bb-log-list {
 <td align="right">4</td>
 <td align="right">2</td>
 <td align="right">2</td>
-<td><code>mass-theory/kashaev-volume-conjecture.lean:51</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean#L51"><code>mass-theory/kashaev-volume-conjecture.lean:51</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1436,18 +1436,18 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>Standalone <code>axiom</code> / <code>opaque</code> Declarations in <code>M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS</code> (Sample up to 15)</h2>
 <ul>
-<li><code>opaque QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.Hyperbolic3Manifold</code> (<code>mass-theory/gb-depth-period-correspondence.lean:130</code>)</li>
+<li><code>opaque QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.Hyperbolic3Manifold</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-depth-period-correspondence.lean#L130"><code>mass-theory/gb-depth-period-correspondence.lean:130</code></a>)</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws3-l2-physics (<code>d24ec6e1</code>)</li>
+<li><strong>Holder:</strong> ws3-l2-physics (<a href="https://github.com/litlfred/qou/commit/d24ec6e1"><code>d24ec6e1</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-ct0m-hurwitz-84-triangle-groups-20261128</code></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 
-<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Hurwitz 84(g-1) bound, Von Dyck triangle groups &#x26; g=4 Bring 120 optimality slice landed in PR #10247 (22d5bbba7ac); remaining M3 hyperbolic/Mostow/Ohtsuki carriers stay open.</p>
+<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Hurwitz 84(g-1) bound, Von Dyck triangle groups &#x26; g=4 Bring 120 optimality slice landed in <a href="https://github.com/litlfred/qou/pull/10247">PR #10247</a> (22d5bbba7ac); remaining M3 hyperbolic/Mostow/Ohtsuki carriers stay open.</p>
 </li></ul></div>
 </section>
 </div>

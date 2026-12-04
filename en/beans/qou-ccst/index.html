@@ -1184,7 +1184,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1210,7 +1210,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T08:24:51Z">2026-11-15 08:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1219,32 +1219,32 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qs2u/">Test: chirality unit u in S^2 is the photon polarization point [v1:v2]</a> <code>qou-qs2u</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qs2u/">Test: chirality unit u in S^2 is the photon polarization point [v1:v2]</a> <a href="../qou-qs2u/"><code>qou-qs2u</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>From qou-qs2u (owner D1 item 3), PR #7825, computations/probes/breit_wheeler_qed_linear_polarization_probe.py. Exact spin-summed tree |M|^2 for gamma gamma -> e+e- (m=1, E=5/4, rational on-shell momenta) is NONZERO for parallel linear polarizations at every point tested (e.g. along z: par 9/2, perp 25/2; x-z plane: par(x,x) 1590912/231361). So the selection rule &#x3C;v_ee, sigma_i sigma_i>_F = 0 in mass-theory/breit-wheeler-vertex.md fails at the comparison point if its sigma_i sigma_i is read as parallel linear polarization. Only the near-threshold dominance of the perpendicular channel is consistent with QED (para-positronium 1S0). Content NOT edited (owner decision). Options: scope the rule to a model statement, re-read sigma_i sigma_i as something other than parallel linear polarization, or record it as a failed comparison.</p>
-<h2>2026-11-15: owner F1 = (a), explore (b) (PR #7825)</h2>
+<p>From <a href="../qou-qs2u/">qou-qs2u</a> (owner D1 item 3), <a href="https://github.com/litlfred/qou/pull/7825">PR #7825</a>, computations/probes/breit_wheeler_qed_linear_polarization_probe.py. Exact spin-summed tree |M|^2 for gamma gamma -> e+e- (m=1, E=5/4, rational on-shell momenta) is NONZERO for parallel linear polarizations at every point tested (e.g. along z: par 9/2, perp 25/2; x-z plane: par(x,x) 1590912/231361). So the selection rule &#x3C;v_ee, sigma_i sigma_i>_F = 0 in mass-theory/breit-wheeler-vertex.md fails at the comparison point if its sigma_i sigma_i is read as parallel linear polarization. Only the near-threshold dominance of the perpendicular channel is consistent with QED (para-positronium 1S0). Content NOT edited (owner decision). Options: scope the rule to a model statement, re-read sigma_i sigma_i as something other than parallel linear polarization, or record it as a failed comparison.</p>
+<h2>2026-11-15: owner F1 = (a), explore (b) (<a href="https://github.com/litlfred/qou/pull/7825">PR #7825</a>)</h2>
 <p>(a) done; the paper no longer claims agreement:</p>
 <ul>
-<li><code>mass-theory/breit-wheeler-vertex.md</code>: selection rule re-scoped as a model statement; QED comparison added (9/2 vs 25/2); the horizontal/vertical labels are qualified as model names (Bloch 120°, no automorphism to an orthogonal pair). The labels are not replaced, because F2 is open.</li>
-<li><code>observations/breit-wheeler-observation.md</code>: the "consistent with / follows from" claim is removed; the STAR datum is corrected to cos 4Δφ = (16.8 ± 2.5) % (lowest-order QED 16.5 %); the false decomposition E₀ = 2m_e + ℏ_q·(1.25 MeV) is removed (ℏ_q ≈ 0.0991 is dimensionless).</li>
-<li><code>mass-theory/calibration-inputs.md</code>: the "prediction" entry is qualified.</li>
-<li>Grepped and left unchanged (internal model, no comparison with nature): <code>computations/breit_wheeler_filtration_chain_probe.py</code>, <code>predicted-spectra/breit-wheeler-pair-production-derivation.md</code>, <code>mass-theory/breit-wheeler-vertex-literature.md</code>. No Lean docstring states the rule.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/breit-wheeler-vertex.md"><code>mass-theory/breit-wheeler-vertex.md</code></a>: selection rule re-scoped as a model statement; QED comparison added (9/2 vs 25/2); the horizontal/vertical labels are qualified as model names (Bloch 120°, no automorphism to an orthogonal pair). The labels are not replaced, because F2 is open.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/breit-wheeler-observation.md"><code>observations/breit-wheeler-observation.md</code></a>: the "consistent with / follows from" claim is removed; the STAR datum is corrected to cos 4Δφ = (16.8 ± 2.5) % (lowest-order QED 16.5 %); the false decomposition E₀ = 2m_e + ℏ_q·(1.25 MeV) is removed (ℏ_q ≈ 0.0991 is dimensionless).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/calibration-inputs.md"><code>mass-theory/calibration-inputs.md</code></a>: the "prediction" entry is qualified.</li>
+<li>Grepped and left unchanged (internal model, no comparison with nature): <a href="https://github.com/litlfred/qou/blob/HEAD/computations/breit_wheeler_filtration_chain_probe.py"><code>computations/breit_wheeler_filtration_chain_probe.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production-derivation.md"><code>predicted-spectra/breit-wheeler-pair-production-derivation.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/breit-wheeler-vertex-literature.md"><code>mass-theory/breit-wheeler-vertex-literature.md</code></a>. No Lean docstring states the rule.</li>
 <li>QA sidecars NOT refreshed: qa-sweep at the pinned folio-assistant fails (<code>Cannot find module ../../cat-harness/schemas/kg/cat-harness</code>). Render QA was a grep battery only (balanced $, braces, no list hijack); not machine-validated.</li>
 </ul>
 <p>(b) explored as a derivation: σᵢσᵢ = hσᵢ + 1 is diagonal in σᵢ's own eigenline pair, so "same-letter helicity content" means a photon pair of definite helicity in one circular basis. <code>breit_wheeler_qed_circular_polarization_probe.py</code> shows QED is nonzero for both J_z = 0 and J_z = ±2. J_z = 2 is suppressed toward threshold (ratio 0.106 at β = 5/13 vs 0.279 at β = 3/5, beam-x-z point). So reading (b) also fails as a strict vanishing rule. It survives only as a threshold suppression, and only if σᵢσᵢ is the J_z = ±2 pair.</p>
 <p>Side findings, not fixed:</p>
 <ul>
-<li><code>predicted-spectra/breit-wheeler-pair-production-derivation.md</code> fixes φ by "setting E_pair = 2m_e". That is a fit.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production-derivation.md"><code>predicted-spectra/breit-wheeler-pair-production-derivation.md</code></a> fixes φ by "setting E_pair = 2m_e". That is a fit.</li>
 <li>The <code>star2021bw</code> title may not match PRL 127, 052302.</li>
 <li>The ATLAS sentence was not re-checked against the paper.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8472, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8472">#8472</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

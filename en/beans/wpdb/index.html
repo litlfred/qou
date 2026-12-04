@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T02:30:00Z">2026-08-16 02:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:44Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced in #5183 as an open question, investigated and confirmed. Full
+<p>Surfaced in <a href="https://github.com/litlfred/qou/issues/5183">#5183</a> as an open question, investigated and confirmed. Full
 evidence:
 <a href="../docs/audits/2026-08-16-word-depth-vs-partition-depth-bridge-is-unstated.md"><code>2026-08-16-word-depth-vs-partition-depth-bridge-is-unstated.md</code></a>.</p>
 <p><strong>The gap.</strong> Five sites assume</p>
@@ -1234,10 +1234,10 @@ proposition states <code>J^r/J^{r+1} = {T_w : r(T_w) = r}</code> — a statement
 relates the two — verified by an exhaustive pass over <code>QOU/**/*.lean</code> for a
 declaration mentioning both.</p>
 <p><strong>Sites:</strong> <code>prf:phi-q-categorical-truncation</code> Step 3;
-<code>prf:quantum-dilogarithm-stratified</code> Step 3(b) (corrected in #5183);
+<code>prf:quantum-dilogarithm-stratified</code> Step 3(b) (corrected in <a href="https://github.com/litlfred/qou/issues/5183">#5183</a>);
 <code>prf:unified-curvature-rank-mass-formula</code>; <code>conj:two-filtration-bridge</code> (which
 <em>presupposes</em> the grading rather than supplying it); and
-<code>computations/gb_depth_period_bring_fig8.py</code>, which flags the two filtrations as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/gb_depth_period_bring_fig8.py"><code>computations/gb_depth_period_bring_fig8.py</code></a>, which flags the two filtrations as
 "SEPARATE" with an open relationship <em>and</em> attributes the partition one to the
 word proposition in the same sentence.</p>
 <p><strong>Scope-(a).</strong> Unstated, not false. It may be true and provable. Two reasons to
@@ -1310,7 +1310,7 @@ well-defined on <code>H_n(R,q)</code> — as a filtration by <em>ideals</em> of 
 rewrite counts on representatives. Until then the bridge has no well-formed
 statement, which is a sharper diagnosis than "unproved".</p>
 <hr>
-<h2>2026-08-16 — partition side closed to one named GAP; the free word-side route is dead (#5205)</h2>
+<h2>2026-08-16 — partition side closed to one named GAP; the free word-side route is dead (<a href="https://github.com/litlfred/qou/issues/5205">#5205</a>)</h2>
 <p><strong>Partition side — done, and localised.</strong></p>
 <ul>
 <li><code>content_image_eq_range</code> / <code>card_content_image</code> (unconditional, sorry-free):
@@ -1323,8 +1323,8 @@ eigenvalue theorem as <em>hypotheses</em>. <code>card_eigen_image</code> /
 in the statement.</li>
 </ul>
 <p>So the whole remaining partition-side debt is one named class, and it is an
-<em>existing</em> corpus GAP, not a new one: bean <code>qou-ck0g</code> item 2, whose substrate
-(the sorry-free <code>seminormalRep</code>) is landing in PR #5076.</p>
+<em>existing</em> corpus GAP, not a new one: bean <a href="../qou-ck0g/"><code>qou-ck0g</code></a> item 2, whose substrate
+(the sorry-free <code>seminormalRep</code>) is landing in <a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a>.</p>
 <p><strong>Word side — the free route is provably not it.</strong>
 <code>QOU/BraidKnot/WordFiltrationObstruction.lean</code>: since <code>H_n(R,q) = R⟨σ⟩/I</code>, the
 tempting reading of <code>J^r</code> is the r-th power of the image of <code>I</code>. But that image
@@ -1349,14 +1349,14 @@ selector, rather than to keep asserting the filtration exists.</p>
 <p>Also worth noting for whoever picks this up: <code>n = 4</code> is now the first testable
 case from <em>both</em> directions — the partition grading is degenerate at <code>n = 3</code>
 (<code>gbDepth_const_on_H3</code>) and separates at <code>n = 4</code>, and <code>(2,2)</code> is independently
-the cell <code>computations/gb_depth_period_bring_fig8.py</code> flags as where the two
+the cell <a href="https://github.com/litlfred/qou/blob/HEAD/computations/gb_depth_period_bring_fig8.py"><code>computations/gb_depth_period_bring_fig8.py</code></a> flags as where the two
 filtrations were observed to disagree.</p>
 <hr>
 <h2>2026-08-16 (later) — read the PROOF block, not just the statement. Three findings, two of them corrections to me.</h2>
 <p>Reading <code>curvature-rank-gb-stratification-proof.md</code> and
 <code>mba-step07-gb-filtration.md</code> changes this bean's finding. <code>J^•</code> is <strong>three
 inequivalent objects under one symbol</strong>, and two of the three are excluded.
-Full write-up: <code>docs/audits/2026-08-16-three-gb-filtrations-one-name.md</code>.</p>
+Full write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-three-gb-filtrations-one-name.md"><code>docs/audits/2026-08-16-three-gb-filtrations-one-name.md</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -1407,7 +1407,7 @@ normal form as data, not just a rank function.)</p>
 <p>With <code>r = ℓ</code> pinned the comparison is pure counting — the <code>e_λ</code> are independent,
 the <code>T_w</code> are a basis, so <code>Z^{(k)} ⊆ gr_k</code> needs
 <code>#{λ ⊢ n : gbDepth λ = k} ≤ #{w ∈ S_n : ℓ(w) = k}</code>.
-Measured (<code>docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.py</code>):</p>
+Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.py"><code>docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.py</code></a>):</p>
 <ul>
 <li><strong>n = 2 — FAILS.</strong> needs <code>dim gr_2 ≥ 2</code>; <code>gr_2</code> is empty.</li>
 <li><strong>n = 3 — FAILS.</strong> gbDepth ≡ 3 on all three partitions, so needs
@@ -1527,7 +1527,7 @@ Seiberg-Witten period; the GB filtration enters only the indexing. Fixing
 <p>Also note <code>gbDepth_const_on_H3</code> lands directly on the light isotopes: the atom
 word sits in <code>H_{3A}(q)</code>, so at A = 1 the grading this chain reads off is
 constant, separating first at n = 4.</p>
-<p>Analysis: <code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code> §4.</p>
+<p>Analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md"><code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code></a> §4.</p>
 <h2>2026-08-26 — attempted the bridge. NOT closed. The obstruction is now sharper, and the last reading is dead.</h2>
 <p>Full write-up:
 <a href="../docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md"><code>docs/audits/2026-08-26-no-shift-rescues-the-word-partition-bridge.md</code></a>.
@@ -1558,7 +1558,7 @@ filtration degree 0; <code>gbDepth > 0</code> (Lean <code>gbDepth_pos</code>, so
 <code>phi-q-categorical-truncation-proof</code> writes the sum starting at <code>k = 0</code>
 explicitly. It also says what the repair has to be: a shift.</p>
 <h3>Result 2 — the sharp measurement (exact, three backends)</h3>
-<p><code>docs/audits/scripts/centre_length_filtration_vs_gbdepth.py</code>. Builds <code>H_n(q)</code> in
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/centre_length_filtration_vs_gbdepth.py"><code>docs/audits/scripts/centre_length_filtration_vs_gbdepth.py</code></a>. Builds <code>H_n(q)</code> in
 the <code>T_w</code> basis, solves for the centre, intersects with each <code>F_k</code>. <strong>No
 floating point anywhere.</strong> <code>Fraction</code> over QQ, <code>F_p</code> with p = 2^61-1, and
 symbolic <code>QQ(q)</code> for n &#x3C;= 4 — three exact backends agreeing. <code>dim Z = p(n)</code> at
@@ -1685,7 +1685,7 @@ filtration, or <strong>put a second central element in <code>F_1</code></strong>
 the Coxeter one cannot. That is the next thing to test, and it is a much
 narrower target than "find the bridge".</p>
 <h3>Housekeeping</h3>
-<p>PR #5799 was CLOSED unmerged at 2026-08-26T03:19Z, mid-session — after this bean
+<p><a href="https://github.com/litlfred/qou/pull/5799">PR #5799</a> was CLOSED unmerged at 2026-08-26T03:19Z, mid-session — after this bean
 was created. All four commits are pushed to
 <code>claude/isotope-mass-binding-dashboard-kdvhz6</code> and are safe, but the tranche
 currently has no open PR. Did not reopen or duplicate it: the close looks like a
@@ -1693,15 +1693,15 @@ deliberate act and re-opening someone else's closed thread is not mine to do.</p
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under related carrier M12 of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>Round 53 Progress (PR #8193)</h2>
+<p>Tracked under related carrier M12 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Round 53 Progress (<a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>partitionCornerHook</code>, <code>partitionCornerHook_bounds</code> (<code>1 ≤ h(0,0) ≤ n</code>), <code>n_three_corner_hook_degenerate</code>, <code>n_four_corner_hook_stratification</code>, <code>WordPartitionDepthBridge</code>, <code>partDepth_unique_of_wordPartitionDepthBridge</code>, and <code>no_unshifted_degree_zero_stratum</code> to <code>folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.lean</code> (<code>0 sorry</code>, <code>0</code> vacuity hits).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Verified corner-hook bounds and <code>n = 3, 4</code> stratification in <code>computations/probes/route89_staircase_wpdb_stargram_probe.py</code> (<code>computations/probes/route89-staircase-wpdb-stargram.witness.json</code>, Commit 1 <code>f3d7f0a51d31a6d9fa4e53d717fcd6d96c6ad0de</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of PR #8193 (<code>9d88b10b75877699bcfe0134c2f9a3d95a32edf4</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>partitionCornerHook</code>, <code>partitionCornerHook_bounds</code> (<code>1 ≤ h(0,0) ≤ n</code>), <code>n_three_corner_hook_degenerate</code>, <code>n_four_corner_hook_stratification</code>, <code>WordPartitionDepthBridge</code>, <code>partDepth_unique_of_wordPartitionDepthBridge</code>, and <code>no_unshifted_degree_zero_stratum</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.lean"><code>folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.lean</code></a> (<code>0 sorry</code>, <code>0</code> vacuity hits).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Verified corner-hook bounds and <code>n = 3, 4</code> stratification in <code>computations/probes/route89_staircase_wpdb_stargram_probe.py</code> (<code>computations/probes/route89-staircase-wpdb-stargram.witness.json</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/f3d7f0a51d31a6d9fa4e53d717fcd6d96c6ad0de"><code>f3d7f0a51d31a6d9fa4e53d717fcd6d96c6ad0de</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a> (<a href="https://github.com/litlfred/qou/commit/9d88b10b75877699bcfe0134c2f9a3d95a32edf4"><code>9d88b10b75877699bcfe0134c2f9a3d95a32edf4</code></a>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; the bridge is open per the 2026-08-26 note. The latest note above points at batch PR #8193, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; the bridge is open per the 2026-08-26 note. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

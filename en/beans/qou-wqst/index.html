@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Open, statement pinned, route identified (2026-08-26)</h2>
-<p>The statement typechecks (see qou-ezas). No cheap tactic reaches it: simp with
+<p>The statement typechecks (see <a href="../qou-ezas/">qou-ezas</a>). No cheap tactic reaches it: simp with
 the definitions unfolded, aesop_cat, monoidal, and a rightDualIso extensionality
 guess all fail. Expected -- this is the substantive content of the tranche.</p>
 <h3>The route to try (not yet attempted)</h3>
@@ -1230,7 +1230,7 @@ Function.Injective (fun g : A -> B => (g |> B') >> eps_ B' B)
 <pre><code>tensorExactPairing (Ydual) (Ydd) (Xdual) (Xdd)
   : ExactPairing (Ydual tensor Xdual) (Xdd tensor Ydd)
 </code></pre>
-<p>i.e. supplied by the module qou-l8az just closed. So the ingredients all exist;
+<p>i.e. supplied by the module <a href="../qou-l8az/">qou-l8az</a> just closed. So the ingredients all exist;
 what remains is computing both sides against eps, which is string-diagram work
 of the same genre as the snakes.</p>
 <h3>Why this is the last hard step</h3>
@@ -1287,7 +1287,7 @@ because the balancing axiom <code>θ_{X⊗Y} = β β (θ_X ⊗ θ_Y)</code> is e
 <code>θ_X ⊗ θ_Y</code> commutes with it by braiding naturality.</p>
 <p><strong>Do NOT add the monoidality field to <code>PivotalCategory</code> while <code>pivotalOfBraided</code> is an
 instance</strong> — the field would be unprovable there, and it is unprovable because it is false.
-This supersedes bean <code>qou-ezas</code> as scoped.</p>
+This supersedes bean <a href="../qou-ezas/"><code>qou-ezas</code></a> as scoped.</p>
 <p>Landed this pass: <code>rightDualIso_tensorExactPairing</code> (the formal half — the dual comparison of
 a tensor is the tensor of the comparisons, order reversed), sorry-free, lean-direct exit 0.</p>
 <p>Remaining gap: in a braided rigid category, <code>β_{X, Yᘁ}</code> is the bent-round <em>inverse</em> braiding
@@ -1314,7 +1314,7 @@ with <code>M ≠ 𝟙</code>; exhibiting one is not formalised here (FGModuleCat
 <code>rightDualIso_tensorExactPairing</code> into the monoidality of <code>θ ≫ drinfeldIso</code>, using
 <code>twist_tensor</code> to cancel the monodromy.  The sign is now known, so the direction is
 determined: the balancing axiom supplies <code>β β</code>, the comparison supplies its inverse.</p>
-<h2>LANDED 2026-08-26 — PR #5848 merged as bfdedc68e6</h2>
+<h2>LANDED 2026-08-26 — <a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a> merged as bfdedc68e6</h2>
 <p>Target retracted, replaced, and both halves proved:</p>
 <ul>
 <li><code>rightDualIso_swap_tensor</code> — the comparison is the INVERSE monodromy</li>
@@ -1324,7 +1324,7 @@ determined: the balancing axiom supplies <code>β β</code>, the comparison supp
 <code>drinfeldIso (X ⊗ Y) ≫ tensorDoubleDualIso</code>.  Needs a pairing transported along
 <code>tensorRightDualIso</code> (Mathlib's <code>exactPairingCongrLeft</code>) plus a <code>rightDualIso</code>
 compatibility lemma nobody has written.  Until then a <code>PivotalCategory</code> monoidality
-field cannot be phrased — see qou-ezas, which stays blocked for that reason.</p>
+field cannot be phrased — see <a href="../qou-ezas/">qou-ezas</a>, which stays blocked for that reason.</p>
 
 
 </section>

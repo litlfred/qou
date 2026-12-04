@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:55:47Z">2026-08-16 12:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>This is the RESIDUE of PR #5229, not a duplicate of it</h2>
-<p>PR #5229 (<code>claude/wenzl-level-family-2026-08-16</code>) owns the <strong>numerical /
+<h2>This is the RESIDUE of <a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a>, not a duplicate of it</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a> (<code>claude/wenzl-level-family-2026-08-16</code>) owns the <strong>numerical /
 symbolic / expository</strong> side of the level-family question and states four
 items: is <code>z_C</code> any level; the <code>z_r(q)</code> family for <code>r = 1..4</code>; which QOU trace
 channel sits at which level; and whether "level 3 = SU(3) = colour" survives
 contact with evidence (its own wording quarantines that as speculation with a
 named test). As of filing it is a stub — an audit-doc plan, +20 lines, no
 results — and it touches only
-<code>docs/audits/2026-08-16-wenzl-level-family.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-wenzl-level-family.md"><code>docs/audits/2026-08-16-wenzl-level-family.md</code></a>.</p>
 <p><strong>Do not re-run its scope here.</strong> This bean is the part its plan does not name:
-the <strong>Lean</strong> side, plus one obligation the algebra of PR #5230 makes precise.</p>
-<h2>The obligation #5230 makes precise: uniqueness is not existence</h2>
-<p>PR #5230 added, unconditional and sorry-free:</p>
+the <strong>Lean</strong> side, plus one obligation the algebra of <a href="https://github.com/litlfred/qou/pull/5230">PR #5230</a> makes precise.</p>
+<h2>The obligation <a href="https://github.com/litlfred/qou/issues/5230">#5230</a> makes precise: uniqueness is not existence</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5230">PR #5230</a> added, unconditional and sorry-free:</p>
 <ul>
 <li><code>pow_level_mul_eq_of_markovParameter : Q^r * (1 - Q + z) = z</code> — pure ring, no
 hypotheses at all. The inversion <code>Q^r = z/(1 - Q + z)</code>, denominator-free.</li>
@@ -1250,7 +1250,7 @@ condition holds vacuously and uniqueness genuinely fails, which is why <code>hQ0
 an explicit argument rather than derived.</p>
 <h2>Tasks</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" disabled> <strong>Formalise the <code>z_C</code> verdict, whatever #5229 measures it to be.</strong> If
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Formalise the <code>z_C</code> verdict, whatever <a href="https://github.com/litlfred/qou/issues/5229">#5229</a> measures it to be.</strong> If
 <code>z_C</code> is at no integer level, state and prove
 <code>¬ ∃ r : ℕ, z_C * (1 - Q^r) = Q^r * (1 - Q)</code> at <code>Q = q²</code>. This is a
 genuinely different shape from anything in the file — every existing
@@ -1260,21 +1260,21 @@ substrate→archimedean wall (§7c) unlike the rest of the file.</li>
 <li class="task-list-item"><input type="checkbox" disabled> <strong>Generalise <code>level_eq_two_of_conventionD</code> to a <code>level_eq_of_markovParameter</code>
 taking the target level as a parameter</strong>, so <code>r = 1, 3, 4</code> are corollaries
 rather than copy-paste. The current proof is already <code>level_unique_…</code>
-plus one <code>field_simp; ring</code>; the generalisation is cheap and stops #5229's
+plus one <code>field_simp; ring</code>; the generalisation is cheap and stops <a href="https://github.com/litlfred/qou/issues/5229">#5229</a>'s
 level family from landing as four near-identical lemmas.</li>
 <li class="task-list-item"><input type="checkbox" disabled> <strong>The row cap at general <code>r</code> is already proved — wire it, do not redo it.</strong>
 <code>schurPrincipal_eq_zero_iff</code> is stated for <strong>all</strong> <code>r</code>, so "level <code>r</code> caps
 at <code>r</code> rows" needs no new mathematics; the level-<code>r</code> quotient dimension
 claim is the only new part.</li>
-<li class="task-list-item"><input type="checkbox" disabled> <strong>Only if #5229 finds evidence:</strong> a Lean statement of any
+<li class="task-list-item"><input type="checkbox" disabled> <strong>Only if <a href="https://github.com/litlfred/qou/issues/5229">#5229</a> finds evidence:</strong> a Lean statement of any
 level ↔ gauge-sector correspondence. Filed here so it has a home, NOT as
-an endorsement — treat as speculation until #5229 reports, and do not
+an endorsement — treat as speculation until <a href="https://github.com/litlfred/qou/issues/5229">#5229</a> reports, and do not
 write it into a durable artifact before then.</li>
 </ul>
 <h2>Coordination</h2>
-<p>Post intent on #5229 before starting, naming this as the Lean-side split. The
+<p>Post intent on <a href="https://github.com/litlfred/qou/issues/5229">#5229</a> before starting, naming this as the Lean-side split. The
 natural collision is <code>WenzlWeightVanishing.lean</code>: it is the home of
-<code>wenzlLevel_conventionD</code>, so if #5229 lands level-family lemmas it will want
+<code>wenzlLevel_conventionD</code>, so if <a href="https://github.com/litlfred/qou/issues/5229">#5229</a> lands level-family lemmas it will want
 that file too. Agree ownership first.</p>
 <h2>Guard</h2>
 <p>Do not let a measured non-integer <code>r</code> for <code>z_C</code> be written up as "convention C
@@ -1286,21 +1286,21 @@ proved non-existence over all <code>r : ℕ</code> licenses the stronger phrasin
 then only for the type-A Wenzl relation as stated.</p>
 <h2>Related</h2>
 <ul>
-<li>PR #5229 — owns the numerics/audit; this bean is its Lean complement.</li>
-<li>PR #5230 / <code>docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md</code> — the
+<li><a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a> — owns the numerics/audit; this bean is its Lean complement.</li>
+<li><a href="https://github.com/litlfred/qou/pull/5230">PR #5230</a> / <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md"><code>docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md</code></a> — the
 uniqueness lemma and the axiomatised Wenzl input.</li>
-<li>PR #5217 — the all-<code>n</code>, all-<code>r</code> vanishing criterion.</li>
-<li><code>qou-25k5</code> (completed) — a prior convention collision where a Wenzl-Schur
+<li><a href="https://github.com/litlfred/qou/pull/5217">PR #5217</a> — the all-<code>n</code>, all-<code>r</code> vanishing criterion.</li>
+<li><a href="../qou-25k5/"><code>qou-25k5</code></a> (completed) — a prior convention collision where a Wenzl-Schur
 specialisation capped <strong>columns</strong> rather than rows. Read before assuming
 which of row/column a level caps in a given normalisation.</li>
 </ul>
-<h2>2026-11-16 — General-<code>r</code> Wenzl Level Pinning &#x26; <code>z_C</code> Non-Existence Criterion in Lean (PR #8162)</h2>
+<h2>2026-11-16 — General-<code>r</code> Wenzl Level Pinning &#x26; <code>z_C</code> Non-Existence Criterion in Lean (<a href="https://github.com/litlfred/qou/pull/8162">PR #8162</a>)</h2>
 <ul>
 <li>Formalized <code>pow_level_mul_one_add_z_eq</code>, <code>level_eq_of_markovParameter</code> (general target level <code>r₀</code> parameter, specializing to <code>r₀ = 1, 2, 3, 4</code> without copy-paste), and <code>no_integer_wenzl_level_of_strict_bracket</code> / <code>zC_bracket_nonexistence_witness</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/WenzlTemperleyLiebH4Keystone.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>, generic <code>CommRingOps R</code> per §7c).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <a href="https://github.com/litlfred/qou/commit/f3dcbfe5fb51a67f3233319674c13a3791ba91d2"><code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8162, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8162">#8162</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T00:45:42Z">2026-08-07 00:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T10:54:55Z">2026-11-22 10:54 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p>Hit while running the μ₃ per-block Fréchet probe (PR #4657). A fresh session
+<p>Hit while running the μ₃ per-block Fréchet probe (<a href="https://github.com/litlfred/qou/pull/4657">PR #4657</a>). A fresh session
 container could not run <strong>any</strong> <code>computations/deltalambda/*</code> probe because the
 Hecke character engine is unavailable:</p>
 <pre><code>ModuleNotFoundError: No module named 'pyhecke_native'
@@ -1240,7 +1240,7 @@ failed launch (<code>mass_at_3A_proper</code> imports numpy at module scope).</p
 environment those were produced in — the gap is environment provisioning, not the
 package.</p>
 <h2>Why it matters</h2>
-<p>Every idle-time drain that touches <code>computations/deltalambda/</code>, <code>computations/</code>
+<p>Every idle-time drain that touches <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a>, <code>computations/</code>
 mass-table work, or witness regeneration pays this ~4-minute tax <strong>per fresh
 container</strong>, and pays it as a confusing <code>ModuleNotFoundError</code> rather than a
 documented setup step. It also silently pushes agents toward "the probe can't run"
@@ -1249,10 +1249,10 @@ instead of "the probe needs a build".</p>
 <ol>
 <li><strong>Publish <code>pyhecke-native</code> wheels to PyPI</strong> (manylinux + macOS, cp311+). Cleanest;
 matches how <code>pyhecke</code> / <code>qou-substrate</code> / <code>witness-schema</code> are already packaged.
-<code>AGENTS.md</code> already lists it as a "PyPI wheel", which is currently aspirational.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> already lists it as a "PyPI wheel", which is currently aspirational.</li>
 <li><strong>Add a <code>scripts/setup-compute.sh</code></strong> alongside <code>setup-folio-assistant.sh</code> that
 installs the Python deps and builds/install the wheel, and reference it from
-<code>AGENTS.md</code> §compute so agents run it once instead of rediscovering the failure.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §compute so agents run it once instead of rediscovering the failure.</li>
 <li><strong>Bake it into the container image</strong> (same argument as the <code>lake-cache/*</code> orphan
 branches for Lean oleans — a prebuilt artifact beats a 3.5-min rebuild).</li>
 <li><strong>Cheapest stopgap:</strong> a <code>-- Ref:</code>-style note in
@@ -1266,8 +1266,8 @@ shortfall was hit in this arc — every Lean obligation for <code>Mu3SlotExclusi
 with existing Mathlib (<code>Finset.exists_lt_of_sum_lt</code>, <code>Finset.sum_nonneg</code>,
 <code>nlinarith</code>). This is purely a Python/Rust environment-provisioning gap.</p>
 <h2>2026-11-21 (thread "Fix Lean tooling beans")</h2>
-<p>Owner 2026-11-21: "Cache wheel on a branch", then "Use cat-harness infra for repo branch cache". Done on PR #8928 (commit 7f4614f82c): qou.json <code>wheel-cache</code> family (cat/qou/wheel-cache/, keyedBy family), kind in qou typologies/, scripts/wheel-cache.sh, build-pyhecke-native.sh restores first (1.9 s vs ~2.5 min) and seeds after a gated build. Seeded pyhecke-native-0.9.0-cp313-linux_x86_64-e4aa6f046952. Close when #8928 merges.</p>
-<p>Merged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
+<p>Owner 2026-11-21: "Cache wheel on a branch", then "Use cat-harness infra for repo branch cache". Done on <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (commit 7f4614f82c): qou.json <code>wheel-cache</code> family (cat/qou/wheel-cache/, keyedBy family), kind in qou typologies/, scripts/wheel-cache.sh, build-pyhecke-native.sh restores first (1.9 s vs ~2.5 min) and seeds after a gated build. Seeded pyhecke-native-0.9.0-cp313-linux_x86_64-e4aa6f046952. Close when <a href="https://github.com/litlfred/qou/issues/8928">#8928</a> merges.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
 
 
 </section>

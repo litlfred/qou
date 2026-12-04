@@ -1219,9 +1219,9 @@ details.bb-more > .bb-log-list {
 <p>I previously reported the law of sines as "genuinely uncovered — nothing on main
 cites norm_eq_sin_div_sin". <strong>That was wrong on the content half.</strong> Measured:</p>
 <ul>
-<li><code>mass-theory/ideal-tetrahedron-relabelling-invariance.md:32</code> carries a whole
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-relabelling-invariance.md#L32"><code>mass-theory/ideal-tetrahedron-relabelling-invariance.md:32</code></a> carries a whole
 <code>## The law of sines</code> section, and its <code>.ts:11</code> <code>defines: ["law-of-sines"]</code>.</li>
-<li><code>mass-theory/kummer-bloch-wigner-identity.md:18</code> states the identity
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/kummer-bloch-wigner-identity.md#L18"><code>mass-theory/kummer-bloch-wigner-identity.md:18</code></a> states the identity
 <code>‖z‖ = sin θ₂ / sin θ₃</code> and explains its role in the radial argument.</li>
 </ul>
 <p>So the law of sines HAS paper presence. Authoring a new block for it would
@@ -1244,7 +1244,7 @@ to every per-block checker — nothing but an agent will notice it drift.</p>
 rather than assuming it — <code>KummerRadial.lean:41</code> imports the module and its
 docstring names <code>log_sin_sub_log_sin</code> as the mechanism.</p>
 <p>Enforcement added instead of a block: all 9 declarations pinned in
-<code>scripts/lean-axiom-guard.py</code>, measured by <code>#print axioms</code> against a
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a>, measured by <code>#print axioms</code> against a
 lean-direct build of the 3-module cone. All return
 <code>[propext, Classical.choice, Quot.sound]</code> — zero <code>sorryAx</code>.
 <code>--filter IdealTet</code> green.</p>

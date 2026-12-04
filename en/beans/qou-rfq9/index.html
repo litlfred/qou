@@ -1217,8 +1217,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Measured 2026-08-27. Two text-level detectors now exist for the same defect
 FAMILY, built ~3 weeks apart, and I did not find the first before writing the
-second — a corpus-grep failure on my part (bean qou-0avp; the existing one is
-bean qou-k9yt, still at <code>todo</code>).</p>
+second — a corpus-grep failure on my part (bean <a href="../qou-0avp/">qou-0avp</a>; the existing one is
+bean <a href="../qou-k9yt/">qou-k9yt</a>, still at <code>todo</code>).</p>
 <pre><code>scripts/lean-definition-collapsed-audit.py   (2026-08-08, qou-k9yt)
 scripts/lean-borrowed-name-audit.py          (2026-08-26, qou-0avp)
 </code></pre>
@@ -1230,7 +1230,7 @@ its 1 CRITICAL flagged by mine at any tier               :  0 of 1
 <p>The discriminating signals are different and find near-disjoint populations:</p>
 <ul>
 <li>definition-collapsed keys on docstring-says-OPEN + proof-is-definitional.
-Its CRITICAL count is 1 because the corpus was drained of that shape in #4741.</li>
+Its CRITICAL count is 1 because the corpus was drained of that shape in <a href="https://github.com/litlfred/qou/issues/4741">#4741</a>.</li>
 <li>borrowed-name keys on a name invoking a MATHEMATICIAN + local-only defs +
 cheap proof, with OVERCLAIM (docstring OVER-claims) as the mirror signal.</li>
 </ul>
@@ -1247,7 +1247,7 @@ independently and it is the same rule.</li>
 discriminating signals as separate front-ends. Do NOT merge the front-ends —
 their populations barely overlap, and collapsing them would bury one tier's
 signal in the other's ~1880/~1030 advisory noise.</p>
-<h2>The Lean-side sharpening qou-k9yt asked for now EXISTS</h2>
+<h2>The Lean-side sharpening <a href="../qou-k9yt/">qou-k9yt</a> asked for now EXISTS</h2>
 <p>That bean's "Caveat / future work" says the advisory tier could only be sharpened
 by "a Lean-side check (does the statement still hold with the defs made
 opaque?)". scripts/lean/BorrowedNameKernel.lean does exactly that, via
@@ -1259,14 +1259,14 @@ its docstring says "The two are definitionally the same object, so the
 consolidation here is this equation — checked, not asserted", i.e. a
 compatibility lemma that SHOULD be <code>rfl</code>. Good calibration: defeq_collapse is a
 candidate, never a verdict.</p>
-<p>Blocked on nothing. Whoever takes it should also decide whether qou-k9yt's
+<p>Blocked on nothing. Whoever takes it should also decide whether <a href="../qou-k9yt/">qou-k9yt</a>'s
 <code>--strict</code> CRITICAL gate belongs in the (currently dispatch-only) CI.</p>
 <hr>
 <h2>2026-08-27 — done, and the unification CORRECTED a published count</h2>
 <p>Branch <code>claude/lean-vacuity-detector-shared-machinery-2026-08-27</code>.
-Shared module: <code>scripts/lib/lean_decl_scan.py</code>. Selftest:
-<code>scripts/lib/test_lean_decl_scan.py</code> (12 regression cases, all from bugs
-actually hit). Full measured delta: <code>scripts/lib/lean_decl_scan_delta.md</code>.</p>
+Shared module: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/lean_decl_scan.py"><code>scripts/lib/lean_decl_scan.py</code></a>. Selftest:
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/test_lean_decl_scan.py"><code>scripts/lib/test_lean_decl_scan.py</code></a> (12 regression cases, all from bugs
+actually hit). Full measured delta: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/lean_decl_scan_delta.md"><code>scripts/lib/lean_decl_scan_delta.md</code></a>.</p>
 <p>Both front-ends kept separate, as this bean proposed — only the substrate is
 shared (comment blanking, decl spans, docstring lookup, binder extraction,
 the binder-field exclusion).</p>
@@ -1274,7 +1274,7 @@ the binder-field exclusion).</p>
 <pre><code>lean-definition-collapsed   1 CRITICAL / 2047 adv  ->  1 CRITICAL / 2100 adv
 lean-borrowed-name         19 CRITICAL /  115 maj  -> 25 CRITICAL /  145 maj
 </code></pre>
-<p>The borrowed-name figures 19/115, published in PR #5875 (merged), were
+<p>The borrowed-name figures 19/115, published in <a href="https://github.com/litlfred/qou/pull/5875">PR #5875</a> (merged), were
 UNDER-COUNTS from a real bug: a declaration body ran to the next declaration
 head, so <code>end Foo</code> and <code>omit [...] in</code> lines were read as part of the proof.
 <code>:= by decide</code> became <code>by decide\n\nend Trefoil</code>, which fails every
@@ -1306,7 +1306,7 @@ it. That would move the <code>definition-collapsed</code> CRITICAL count, the on
 published tier this change leaves untouched, so it deserves its own decision.</p>
 <p>Still open from this bean: whether <code>--strict</code> belongs in CI. CI is
 dispatch-only here, so it would not fire on push anyway.</p>
-<h2>Follow-up 1 closed 2026-08-30 (PR #6168) — and its diagnosis was half wrong</h2>
+<h2>Follow-up 1 closed 2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6168">PR #6168</a>) — and its diagnosis was half wrong</h2>
 <p>The recorded follow-up said signal B should read <code>--</code> comment blocks, naming
 <code>b3_nf_wedderburn_uniqueness</code> as the miss. Implemented and measured:</p>
 <table>
@@ -1346,17 +1346,17 @@ of the 2252 advisory cones and hand-adjudicating all 29 gives <strong>0</strong>
 absence admissions — all ordinary prose about hypotheses. 29 FP for 0 TP.</p>
 <p><strong>The +1 is corroboration, not new coverage.</strong> That declaration is already in
 the review ledger under <code>proof-borrowed-name</code>, verdict <code>genuine</code>, <code>file_sha</code>
-<code>2f1fc03ae00a</code> still current. Borrowed-name reads the NAME against the proof;
+<a href="https://github.com/litlfred/qou/commit/2f1fc03ae00a"><code>2f1fc03ae00a</code></a> still current. Borrowed-name reads the NAME against the proof;
 definition-collapsed reads the PROSE against the proof. Two independent signals,
 one verdict, one ledger row.</p>
 <p>Follow-up 2 (<code>--strict</code> in CI) remains moot while CI is <code>workflow_dispatch</code>-only.</p>
-<p>Merged 2026-08-30 as <code>7123c5b47</code>..<code>26fd0bf71</code> (PR #6168, rebase). Post-merge on
+<p>Merged 2026-08-30 as <a href="https://github.com/litlfred/qou/commit/7123c5b47"><code>7123c5b47</code></a>..<a href="https://github.com/litlfred/qou/commit/26fd0bf71"><code>26fd0bf71</code></a> (<a href="https://github.com/litlfred/qou/pull/6168">PR #6168</a>, rebase). Post-merge on
 main: <code>lean_decl_scan selftest OK (17 regression cases)</code>,
 <code>definition-collapsed audit: 3 CRITICAL, 2257 advisory</code> — CRITICAL is the
 published tier and is the 2 -> 3 this PR argues for; the advisory denominator
 moved 2252 -> 2257 from main gaining Lean files, not from this change.</p>
 <p>Follow-up 2 (<code>--strict</code> in CI) stays open and stays moot while CI is
-<code>workflow_dispatch</code>-only (<code>qou-gwe9</code>).</p>
+<code>workflow_dispatch</code>-only (<a href="../qou-gwe9/"><code>qou-gwe9</code></a>).</p>
 
 
 </section>

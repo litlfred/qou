@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:56:18Z">2026-08-30 14:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T09:45:00Z">2026-11-15 09:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Three producers cannot run, and none can be repaired mechanically</h2>
-<p>Found by cost-checking the <code>qou-tekx</code> "merely stale" bucket. All three now
+<p>Found by cost-checking the <a href="../qou-tekx/"><code>qou-tekx</code></a> "merely stale" bucket. All three now
 <strong>fail with an honest message</strong> instead of a bare crash; the disposition below
 is the owner's.</p>
 <h3>1-2. <code>compound_binding_via_differences.py</code>, <code>neutron_error_diagnostic.py</code></h3>
 <p>Both need <code>atomic-braid-mass-table.witness.json</code>, <strong>deleted 2026-05-19 by commit
-<code>7f30a57924d</code> on an explicit owner directive</strong> — <em>"get rid of/fix what led you
+<a href="https://github.com/litlfred/qou/commit/7f30a57924d"><code>7f30a57924d</code></a> on an explicit owner directive</strong> — <em>"get rid of/fix what led you
 astray. it should be removed."</em> It was one of 11 legacy mass-compute artifacts
 removed together <strong>because they misled</strong>: that witness carried the six-term
 formula at <strong>24–54 % error</strong> and an off-main commitSha, and agents were citing
@@ -1244,7 +1244,7 @@ six-term structure"</em> and <em>"All are legacy-only"</em>.</p>
 <p>So they are <strong>dead by construction</strong>: the only possible input was removed on
 purpose, and reconstructing it means resurrecting the 24–54 %-error table the
 owner ordered removed. <strong>Do not do that.</strong></p>
-<h3>3. <code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code></h3>
+<h3>3. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lambda_scale_homflypt_skein_recursion_probe.py"><code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code></a></h3>
 <p>Imports <code>homflypt_borromean_at_az</code> from
 <code>lambda_scale_alt_g_skein_polynomial_direct</code>, which was moved to
 <code>_deprecated/strategy-spikes/</code> and then <strong>deleted from there too</strong>.
@@ -1275,7 +1275,7 @@ and judging whether it was deleted for cause.</p>
 <td>nothing; reversible</td>
 </tr>
 <tr>
-<td><strong>B. move to <code>computations/_deprecated/</code></strong></td>
+<td><strong>B. move to <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong></td>
 <td>follows the repo's existing convention for retired compute</td>
 <td>~3 file moves + import checks</td>
 <td><code>_deprecated</code> is excluded from several audits, so they stop being counted</td>
@@ -1303,13 +1303,13 @@ honestly, cost nothing, and mislead no one.</p>
 <li><strong>1-2 → B.</strong> <code>compound_binding_via_differences.py</code> and <code>neutron_error_diagnostic.py</code>,
 with their witnesses and <code>script-qa/neutron_error_diagnostic.script-qa.json</code>, are
 parked byte-identical on the store branch <code>cat/cat-harness/fsh-guts</code> under
-<code>fsh-guts/deprecated/computations/</code> (commit <code>b48da959ae8</code>, same layout as the
-2026-10-10 cut-over, bean <code>qou-6u3n</code>) and removed from main. Read them with
-<code>scripts/mount-fsh-guts.sh</code>.</li>
-<li><strong>3 → A.</strong> <code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code> stays on main as a
+<code>fsh-guts/deprecated/computations/</code> (commit <a href="https://github.com/litlfred/qou/commit/b48da959ae8"><code>b48da959ae8</code></a>, same layout as the
+2026-10-10 cut-over, bean <a href="../qou-6u3n/"><code>qou-6u3n</code></a>) and removed from main. Read them with
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/mount-fsh-guts.sh"><code>scripts/mount-fsh-guts.sh</code></a>.</li>
+<li><strong>3 → A.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lambda_scale_homflypt_skein_recursion_probe.py"><code>probes/lambda_scale_homflypt_skein_recursion_probe.py</code></a> stays on main as a
 tombstone; its deleted input has no recorded rationale, so the question stays visible.</li>
 </ul>
-<p>A fourth script with the same deleted input, <code>audits/deuteron_delta_i_audit.py</code>, was
+<p>A fourth script with the same deleted input, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/deuteron_delta_i_audit.py"><code>audits/deuteron_delta_i_audit.py</code></a>, was
 not in this bean. Owner chose option C for it the same day: rewritten as a probe of
 Δ_I(D) = tr_M(D)/(tr_M(p)·tr_M(n)) = 0.50823 = z_D + d_pn on canonical traces.</p>
 

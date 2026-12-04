@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while working <code>qou-mtcx</code> (PR #4756). Not fixed there — fixing it needs
+<p>Surfaced while working <a href="../qou-mtcx/"><code>qou-mtcx</code></a> (<a href="https://github.com/litlfred/qou/pull/4756">PR #4756</a>). Not fixed there — fixing it needs
 new structure, not a re-typing, so it is filed rather than guessed at.</p>
 <h2>The gap</h2>
 <p>Three descendants of <code>QOU.Shared.MarkovTraceContext</code> correctly live on the
@@ -1237,7 +1237,7 @@ archimedean side of the §7c wall and correctly declare a <code>q_real : ℝ</co
 <td><code>Real.sqrt q_real</code> in the <code>P_{7,7}</code> closed form</td>
 </tr>
 <tr>
-<td><code>QOU/Observations/strangelet_crossing_energy.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/strangelet_crossing_energy.lean"><code>QOU/Observations/strangelet_crossing_energy.lean</code></a></td>
 <td><code>0 &#x3C; q_real</code> hypotheses, <code>inv_pos</code>, <code>linarith</code></td>
 </tr>
 </tbody>
@@ -1251,9 +1251,9 @@ vacuously-consistently.</p>
 <p>So the claims are archimedean statements about <em>a</em> real number, not about
 <em>this</em> universe's substrate parameter. This is the same defect class as the
 dead shadows removed in <code>mobius_energy</code> / <code>wedderburn_bratteli_recursion</code> under
-<code>qou-mtcx</code> — except that in those two the field was unused, so deleting it was
+<a href="../qou-mtcx/"><code>qou-mtcx</code></a> — except that in those two the field was unused, so deleting it was
 the whole fix. Here the field is load-bearing and cannot simply be dropped.</p>
-<h2>Why it was not fixed under qou-mtcx</h2>
+<h2>Why it was not fixed under <a href="../qou-mtcx/">qou-mtcx</a></h2>
 <p>The honest tie is an <strong>archimedean evaluation</strong> <code>R → ℝ</code> — the <code>τ</code> fibre functor
 / Archimedean functor of the canonical derivation chain — carried as a context
 field with <code>eval q = q_real</code> as its coherence law. <code>MarkovTraceContext</code> does
@@ -1268,7 +1268,7 @@ dressed as structure.</p>
 (<code>class ArchimedeanEval extends MarkovTraceContext where eval : R →+* ℝ</code>),
 and have the three archimedean descendants extend <em>that</em> instead, replacing
 <code>q_real</code> with <code>eval q</code>. Cleanest; touches the shared parent, so it needs the
-blast-radius check <code>qou-mtcx</code> taught (read the parent before costing it).</li>
+blast-radius check <a href="../qou-mtcx/"><code>qou-mtcx</code></a> taught (read the parent before costing it).</li>
 <li><strong>Per-file coherence field</strong> — keep <code>q_real</code> but add
 <code>q_real_eq : eval q = q_real</code> with a per-file <code>eval</code>. Cheaper, duplicates
 the functor three times.</li>
@@ -1277,17 +1277,17 @@ carries a §7c note naming this bean. Acceptable only as an interim state.</li>
 </ol>
 <h2>Verification note for whoever takes this</h2>
 <p><code>-DautoImplicit=false</code> is mandatory (it is hardcoded in
-<code>scripts/lean_cone_build.py</code>, and <code>LEAN_CONE_EXTRA_ARGS</code> is appended to it, not
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean_cone_build.py"><code>scripts/lean_cone_build.py</code></a>, and <code>LEAN_CONE_EXTRA_ARGS</code> is appended to it, not
 a substitute). Without it a field mentioning <code>R</code> auto-binds a fresh implicit
 and a no-op change compiles green. Never <code>lake build</code>.</p>
 <h2>Summary of Changes — 2026-08-24</h2>
 <p>Route 1, varied: a <strong>sibling mixin</strong> <code>QOU/Shared/ArchimedeanEval.lean</code> rather
 than extending <code>MarkovTraceContext</code>. It carries <code>eval : R →+* ℝ</code> and <em>derives</em>
 <code>q_real := eval q</code>; the independent field is deleted from all three
-descendants. Commit <code>de221f5f64</code>.</p>
+descendants. Commit <a href="https://github.com/litlfred/qou/commit/de221f5f64"><code>de221f5f64</code></a>.</p>
 <p><code>ctx.q_real</code> reads identically at every call site — dot notation resolves
 through the parent exactly as it resolved to the field, the same trick
-<code>qou-6ome</code> used for <code>field_pos</code>.</p>
+<a href="../qou-6ome/"><code>qou-6ome</code></a> used for <code>field_pos</code>.</p>
 <h3>What the tie buys, machine-checked</h3>
 <p><code>ArchimedeanEval.q_real_one_of_q_one : q = 1 → q_real = 1</code>. One line from
 <code>eval</code> being a ring hom, and <strong>not provable at all</strong> before. It bites hardest in
@@ -1312,17 +1312,17 @@ not claim <code>eval</code> <em>is</em> the archimedean evaluation. It claims <c
 ring-homomorphic image of <code>q</code>, which is strictly more than "an unrelated real"
 and strictly less than the functor.</p>
 <h3>Not a second parallel mechanism</h3>
-<p>The bean warns the τ should be shared with <code>qou-6ome</code>, not duplicated. It is:
+<p>The bean warns the τ should be shared with <a href="../qou-6ome/"><code>qou-6ome</code></a>, not duplicated. It is:
 the mechanism is <code>RingHom _ ℝ</code>, already in Mathlib, and <code>ArchimedeanEval</code> is
 <code>MarkovTraceContext</code> plus one. Recorded in the docstring for whoever does the
-<code>qou-6ome</code> side, together with the asymmetry that matters there — <code>R_q</code> is
+<a href="../qou-6ome/"><code>qou-6ome</code></a> side, together with the asymmetry that matters there — <code>R_q</code> is
 <code>LaurentPolynomial ℤ</code>, so evaluation at a nonzero real is <strong>constructible</strong>, not
 assumed. Here <code>R</code> is an opaque <code>CommRing</code> and <code>eval</code> must be a hypothesis.</p>
 <h3>Residue</h3>
 <ul>
 <li><strong><code>eval</code> is still assumed.</strong> The τ-functor that would supply it with
 provenance is open, and remains THE wall (<code>QOU/Archimedean/TauFunctorTargetSpec.lean</code>).</li>
-<li><strong><code>qou-6ome</code>'s side is untouched.</strong> <code>SubstrateParameter</code> /
+<li><strong><a href="../qou-6ome/"><code>qou-6ome</code></a>'s side is untouched.</strong> <code>SubstrateParameter</code> /
 <code>ArchimedeanSubstrateField</code> are still untied. That is the follow-up, and it is
 the easier half because <code>eval</code> is constructible there.</li>
 </ul>

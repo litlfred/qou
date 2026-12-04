@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T23:10:57Z">2026-11-27 23:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:35:25Z">2026-11-29 10:35 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Thread 'Audit the q-Bessel special-function dictionary' 2026-11-27. After PR #9804 + #9812 (L = X₊X₋ lower bidiagonal with eigenbasis on all four PBW quadrants alpha^a beta^m, alpha^a gamma^m, delta^a beta^m, delta^a gamma^m times K[zeta]).</p>
+<p>Thread 'Audit the q-Bessel special-function dictionary' 2026-11-27. After <a href="https://github.com/litlfred/qou/pull/9804">PR #9804</a> + <a href="https://github.com/litlfred/qou/issues/9812">#9812</a> (L = X₊X₋ lower bidiagonal with eigenbasis on all four PBW quadrants alpha^a beta^m, alpha^a gamma^m, delta^a beta^m, delta^a gamma^m times K[zeta]).</p>
 <p>MEASURED (exact sympy, PBW model, eigenvectors n,n' &#x3C;= 3, (a,m) in {(1,0),(1,1),(2,1)}): for the dual pairs (alpha^a beta^m &#x3C;-> delta^a gamma^m) and (alpha^a gamma^m &#x3C;-> delta^a beta^m), the bilinear Haar Gram matrix h(u p_n(zeta) * v p_n'(zeta)) is DIAGONAL with nonzero diagonal, in both orders, 12/12 cases. The paired eigenvalues are NOT equal (e.g. aB (1,0): 1, [2]^2/q^2 ...; dG (1,0): 0, q^-2[3]...), so this is biorthogonality, not plain L-symmetry. Script: scratchpad orth.py (not committed).</p>
 <p>Not established: any Lean proof. Candidate route: h o X± = 0 (q_ns_haar_field_invariance_full) gives twisted integration by parts h(x L y) = h(L' x y) with L' ~ X₋X₊; on each torus weight X₊X₋ - q^2 X₋X₊ is a scalar [n]_{q^-2} (checked in model, not formalized), so L' is affine in L and shares its eigenbases. Then distinct cdiag eigenvalues give orthogonality via cdiag_injective. Algebraic, no empirical values.</p>
-<p>2026-11-27: PR #9829 proves Haar biorthogonality (n != n') for both dual pairs (alpha^a beta^m &#x3C;-> delta^a gamma^m, alpha^a gamma^m &#x3C;-> delta^a beta^m), sorry-free, via h(x L y) = h((L x - S x) R^2 y). Still open: diagonal h(x_n y_n) != 0 (sympy-checked a,m,n&#x3C;=3 only) and assembly of quadrants into one Peter-Weyl decomposition.</p>
+<p>2026-11-27: <a href="https://github.com/litlfred/qou/pull/9829">PR #9829</a> proves Haar biorthogonality (n != n') for both dual pairs (alpha^a beta^m &#x3C;-> delta^a gamma^m, alpha^a gamma^m &#x3C;-> delta^a beta^m), sorry-free, via h(x L y) = h((L x - S x) R^2 y). Still open: diagonal h(x_n y_n) != 0 (sympy-checked a,m,n&#x3C;=3 only) and assembly of quadrants into one Peter-Weyl decomposition.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<h2>2026-11-29 — closed after merge of #10284 (Stability drain check)</h2>
+<h2>2026-11-29 — closed after merge of <a href="https://github.com/litlfred/qou/issues/10284">#10284</a> (Stability drain check)</h2>
 <p>q_ns_peter_weyl_haar_complete.lean: haarState diag ne_zero, peterWeylBasis, dual biorthogonality (assumes q non-torsion). Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

@@ -1226,7 +1226,7 @@ E_infinity, does not mention a filtration, and <strong>never uses its own
 turn on. The docstring immediately above states the E_infinity result, so the
 gap is docstring-vs-type, the §3b-cond item-5 self-assuming shape.</p>
 <p>The block's <code>.ts</code> carries <code>validation: "not_checked"</code>.</p>
-<p><strong>It is not in <code>docs/audits/lean-vacuity-review-ledger.json</code></strong> — grepped
+<p><strong>It is not in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a></strong> — grepped
 2026-08-25, no entry — so no agent verdict has ever been recorded against it.
 That is the actionable part: it is a library-adjacent declaration whose shape is
 exactly what the ledger exists to catch, and it has never been seeded.</p>
@@ -1243,12 +1243,12 @@ framework (the file says so), and — separately and more fundamentally — the
 filtration whose collapse is asserted is not defined: all three corpus readings
 of <code>J^bullet</code> are excluded (<code>2026-08-16-three-gb-filtrations-one-name.md</code>). There
 is no spectral sequence here yet to collapse.</p>
-<p>Analysis: <code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code> §2.</p>
+<p>Analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md"><code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code></a> §2.</p>
 <h2>THIS WAS FOUND IN JUNE AND CLOSED ON A MISREADING (2026-08-25)</h2>
 <p>My original entry said this was a new finding, "not in the vacuity review
 ledger", with "no agent verdict ever recorded". <strong>That framing was too narrow and
 the real story is worse.</strong></p>
-<p><strong>1. It was found on 2026-06-07.</strong> <code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code>
+<p><strong>1. It was found on 2026-06-07.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-12-qa-drain-r5r6-findings.md"><code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code></a>
 §2.3 carries the row verbatim: <em>"Lean only proves <code>e*e=e</code> idempotency"</em>.</p>
 <p><strong>2. It was closed as stale, and the section is headed "Superseded by <code>main</code>
 (do NOT re-file)".</strong> So the record actively instructed future agents not to look
@@ -1266,7 +1266,7 @@ declaration's NAME AND NEIGHBOURS ARE NOT ITS CONTENT — only its type and body
 are. This is the repo's own "Axiomatization is NOT a Proof" / "sorry-free !=
 derived" rule, failing from the inside of a QA drain.</p>
 <p><strong>4. A machine signal agreed with the finding the whole time.</strong>
-<code>docs/audits/lean-triviality.json</code> carries the declaration with
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-triviality.json"><code>docs/audits/lean-triviality.json</code></a> carries the declaration with
 <code>"closed": false</code>, last checked <code>2026-08-07</code>. The audit never accepted the
 staleness verdict. So the correct statement is not "no verdict was ever
 recorded" — it is that a HUMAN-READABLE verdict said stale while the MACHINE
@@ -1311,7 +1311,7 @@ authorNote so the block carries its own question.</p>
 semisimple at generic q, so Whitehead gives HH^k = 0 for k >= 1. Only the Lean
 statement is missing, and (1) and (2) above block writing one.</p>
 <h2>✅ RESOLVED by this bean's own option 1 (checked 2026-09-06)</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (7th of 284 artifact beans).</p>
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (7th of 284 artifact beans).</p>
 <p><code>spectral-sequence-collapse.lean:95</code> now declares <strong><code>centralIdempotent_idem</code></strong>,
 not <code>spectral_sequence_collapses_to_centre</code>. That is precisely the disposition
 this bean listed first and preferred: <em>"Rename to what it proves
@@ -1321,9 +1321,9 @@ this bean listed first and preferred: <em>"Rename to what it proves
 <blockquote>
 <p><em>"…and a theorem <strong>named</strong> <code>spectral_sequence_collapses_to_centre</code>. All true;
 none of it changed what the theorem proves. Corrected in
-<code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code>; rediscovered
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-12-qa-drain-r5r6-findings.md"><code>docs/audits/2026-06-12-qa-drain-r5r6-findings.md</code></a>; rediscovered
 independently in
-<code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code>."</em></p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md"><code>docs/audits/2026-08-25-spectral-sequence-is-a-no-go-not-a-tool.md</code></a>."</em></p>
 </blockquote>
 <p><strong>The two consequences the bean asked about both follow, and both check out.</strong></p>
 <ul>

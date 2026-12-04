@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while answering "any other uses of C convention that need to migrate to D?"
-(PR #5510). The SOURCE migration is essentially done; the OUTPUTS are not.</p>
+(<a href="https://github.com/litlfred/qou/pull/5510">PR #5510</a>). The SOURCE migration is essentially done; the OUTPUTS are not.</p>
 <h2>The gap</h2>
 <pre><code>scripts/convention-c-producer-audit.py   ->   1 actionable source site
 witnesses carrying z_C = 0.4993203340...  ->  58
@@ -1235,7 +1235,7 @@ cannot hide in a committed witness.</p>
 <p><code>terms-2-3-atom-per-gen-mpfr-50dps.witness.json</code> -- re-running <strong>main's
 unmodified source</strong> reproduces the same C->D move, so it is genuinely a
 stale witness of an already-migrated producer, not something my branch did.
-Refreshed in #5510; q0-value-drift-audit followed, STALE 305 -> 304.</p>
+Refreshed in <a href="https://github.com/litlfred/qou/issues/5510">#5510</a>; q0-value-drift-audit followed, STALE 305 -> 304.</p>
 </li>
 <li>
 <p><code>hadron-knot-table.witness.json</code> -- <strong>unverified.</strong> Its producer crashed
@@ -1254,7 +1254,7 @@ Only (a) is mechanical. Do not mass-regenerate.</p>
 historical value</em> inside a comparison, which is exactly case (b). The
 detector reporting 1 actionable site is consistent with the source being
 right and the outputs merely old. That is the hypothesis, on one confirmation.</p>
-<h2>TRIAGE DONE (2026-08-23, PR #5510)</h2>
+<h2>TRIAGE DONE (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5510">PR #5510</a>)</h2>
 <p>Full result: <a href="../docs/audits/2026-08-23-convention-c-witness-triage.md"><code>docs/audits/2026-08-23-convention-c-witness-triage.md</code></a>
 plus a per-witness JSON twin.</p>
 <pre><code>z-parameter-echo   40   C only in z/markov-named fields
@@ -1284,7 +1284,7 @@ indistinguishable from one that re-emitted C.</li>
 <p>The committed classification is therefore <strong>static</strong>. Both sweeps were stopped
 and the tree restored; neither produced a verdict that survived.</p>
 <hr>
-<h2>Reconciled against a second, independent triage (2026-08-23, PR #5543)</h2>
+<h2>Reconciled against a second, independent triage (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5543">PR #5543</a>)</h2>
 <p>Two sessions triaged these 58 in parallel. <strong>Each found a live-C producer the
 other missed; the union is 3, not 2.</strong></p>
 <table>

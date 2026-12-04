@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Status: PRE-EXISTING on <code>main</code> — verified 2026-08-07</h2>
 <p>Same 10 warnings on a clean <code>origin/main</code> checkout as on feature branches. Non-blocking
-(<code>run-validate</code> fails on the 2 errors in <code>qou-idd2</code>, not on these), but they are real and
+(<code>run-validate</code> fails on the 2 errors in <a href="../qou-idd2/"><code>qou-idd2</code></a>, not on these), but they are real and
 they are the kind of rot that accumulates silently.</p>
 <h2>Grouped by root cause — 4 groups, not 10 problems</h2>
 <h3>G1 — <code>chap:particle-interactions</code> does not exist (5 warnings, ONE cause)</h3>
@@ -1375,17 +1375,17 @@ a refresh on a clean HEAD gives 690/704 (98.0%) against the committed
 <p>Do not re-do these — folio-assistant branch <code>claude/agent-4673-validation-9hffrd</code>,
 three commits, no PR opened yet.</p>
 <ul>
-<li><code>ca574e0</code> — <code>depends_on</code> conflated <em>applicability</em> with <em>freshness</em>. Added
+<li><a href="https://github.com/litlfred/qou/commit/ca574e0"><code>ca574e0</code></a> — <code>depends_on</code> conflated <em>applicability</em> with <em>freshness</em>. Added
 <code>also_invalidated_by</code> (freshness only) + <code>freshnessKeys()</code>; wired the four
 <code>entryIsFresh</code> call sites; <code>voice-scholarly-default</code> now invalidates on
 <code>lean</code> without gating on it. The naive fix (adding <code>lean</code> to <code>depends_on</code>)
 would have <code>n/a</code>-ed every prose-only block — tested against.</li>
-<li><code>1b82747</code> — <code>q-usage-audit.ts</code> now resolves the CONTENT repo via the
+<li><a href="https://github.com/litlfred/qou/commit/1b82747"><code>1b82747</code></a> — <code>q-usage-audit.ts</code> now resolves the CONTENT repo via the
 existing <code>repo-root.ts</code> helpers instead of its own file location, drops the
 hardcoded paper name (<code>--paper</code>, else <code>findPapers()</code>), and EXITS 2 on a
 zero-block sweep instead of 0. Verified on qou: 0 blocks → 3017 across 40
 chapters, surfacing 8 fails / 729 warns invisible since the split.</li>
-<li><code>753bdba</code> — third defect, found via the dirty-tree symptom: <code>qa-sweep</code>
+<li><a href="https://github.com/litlfred/qou/commit/753bdba"><code>753bdba</code></a> — third defect, found via the dirty-tree symptom: <code>qa-sweep</code>
 stamped the CONTENT repo's HEAD into the PLATFORM's script sidecars
 (<code>gitHeadSha()</code> has no <code>-C</code>), and rewrote all 76 unconditionally because
 <code>last_run_at</code> is a fresh timestamp. Both fixed; carries the overdue
@@ -1397,8 +1397,8 @@ becomes refreshable and <code>check-sidecars</code> can be driven to silence aga
 a script criterion, so no sweep refreshes it.</p>
 <p>Suite there: 228 pass / 29 fail against a 201/29 baseline (+27 new tests,
 identical failure set). Those 29 are the SAME split-repo defect class —
-platform tests looking for content-repo files (<code>proof-objects.json</code>,
-<code>lean-toolchain</code>, <code>lakefile.toml</code>) at the platform root. Unclaimed.</p>
+platform tests looking for content-repo files (<a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a>,
+<code>lean-toolchain</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a>) at the platform root. Unclaimed.</p>
 
 
 </section>

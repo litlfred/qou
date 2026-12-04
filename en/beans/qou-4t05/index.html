@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T13:05:38Z">2026-09-26 13:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:18:53Z">2026-10-04 15:18 UTC</time></td></tr>
     </tbody></table>
@@ -1238,11 +1238,11 @@ workflows there; measured 2026-09-26).</p>
 <strong>location attribution</strong> and the sentence "Three workflows deploy" stated of this repo.</p>
 <h2>Why this is worth a bean rather than a shrug</h2>
 <p>It produced the exact false conclusion it invites, in the session that filed it. Working
-<code>qou-w5av</code> (deprecate qou rendering) I grepped <code>.github/workflows/</code>, found nothing, and
+<a href="../qou-w5av/"><code>qou-w5av</code></a> (deprecate qou rendering) I grepped <code>.github/workflows/</code>, found nothing, and
 reported to the owner that "all three workflows AGENTS.md documents are ABSENT" and "the whole
 gh-pages section describes workflows that don't exist" — i.e. I read a relocation as an
 excision, and told the owner the render pipeline was gone when it is one <code>uses:</code> line away.
-Retracted in <code>qou-w5av</code> in the same PR.</p>
+Retracted in <a href="../qou-w5av/"><code>qou-w5av</code></a> in the same PR.</p>
 <p>This is the repo's own detector-blindness class one level up: <strong>the surface I measured was the
 wrong tree, and an empty result read as an absence.</strong> AGENTS.md is the file every agent loads
 first, so the mis-attribution is maximally reachable.</p>
@@ -1269,15 +1269,15 @@ a folio asset, passed in so the platform pipeline stays folio-agnostic. It is co
 it as the platform's. The other 23 read as references to a local file. Discriminated by
 whether the reference is prose or code:</p>
 <ul>
-<li><strong>Nothing executes a dead reference.</strong> All hits in <code>computations/run_pipeline.py</code> (2),
-<code>scripts/make-all-tables.py</code> (1), <code>paper-builder-image.yml</code> (6) and <code>build-lean-mcp.yml</code> (2)
+<li><strong>Nothing executes a dead reference.</strong> All hits in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/run_pipeline.py"><code>computations/run_pipeline.py</code></a> (2),
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/make-all-tables.py"><code>scripts/make-all-tables.py</code></a> (1), <code>paper-builder-image.yml</code> (6) and <code>build-lean-mcp.yml</code> (2)
 are in comments/docstrings. So there is <strong>no functional breakage</strong> — this is a
 documentation-currency defect only, and saying otherwise would overstate it.</li>
-<li><strong>Live instruction surfaces</strong> (worth fixing): <code>AGENTS.md</code> (10 hits), <code>docs/ARCHITECTURE.md</code>
+<li><strong>Live instruction surfaces</strong> (worth fixing): <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> (10 hits), <a href="https://github.com/litlfred/qou/blob/HEAD/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>
 (7), <code>.claude/skills/local/docs-generation.md</code> (8 — a <em>routed</em> skill, so an agent is sent
-there), <code>CONTRIBUTING.md</code> (2), <code>README.md</code> (1), two more <code>local/</code> skills (1 each).</li>
+there), <a href="https://github.com/litlfred/qou/blob/HEAD/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> (2), <a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a> (1), two more <code>local/</code> skills (1 each).</li>
 <li><strong>Dated audit / workplan docs</strong> — deliberately NOT in scope. Same decision as the <code>4.66e6</code>
-drain (<code>qou-3nva</code>): they are records of their own analyses at their own dates.</li>
+drain (<a href="../qou-3nva/"><code>qou-3nva</code></a>): they are records of their own analyses at their own dates.</li>
 </ul>
 <h2>Proposed fix (small, and it is a doc change — ASK-THE-OWNER applies)</h2>
 <ol>
@@ -1285,16 +1285,16 @@ drain (<code>qou-3nva</code>): they are records of their own analyses at their o
 branch" with a sentence naming the platform as their home and <code>build.yml</code>'s <code>uses:</code> line as
 the entry point. Keep both tables — they still describe the artifacts correctly.</li>
 <li>Delete the <code>home_page/</code> row from the project-structure table.</li>
-<li>Same relocation note in <code>docs/ARCHITECTURE.md</code> and <code>local/docs-generation.md</code>.</li>
+<li>Same relocation note in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/skills/local/docs-generation.md"><code>local/docs-generation.md</code></a>.</li>
 </ol>
 <p>Not exempt under either ASK-THE-OWNER carve-out (it raises no precision), so it waits — except
 the <code>home_page/</code> row, which is exemption 2 (the corpus decides it: the directory is absent and
 the platform never names it).</p>
-<p><strong>Interaction with <code>qou-w5av</code>:</strong> if that bean's just-the-docs adoption lands, this section gets
+<p><strong>Interaction with <a href="../qou-w5av/"><code>qou-w5av</code></a>:</strong> if that bean's just-the-docs adoption lands, this section gets
 rewritten anyway. Fixing it first is still worth it, because it is what mis-led the analysis
-<em>of</em> <code>qou-w5av</code>.</p>
+<em>of</em> <a href="../qou-w5av/"><code>qou-w5av</code></a>.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-9olr</code> (work-plan reorganisation 2026-10-04). Evidence: [B] both about AGENTS.md gh-pages section mis-attributing workflows; 9olr carries the corrected 3-way measurement
+<p>Duplicate of <a href="../qou-9olr/"><code>qou-9olr</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] both about AGENTS.md gh-pages section mis-attributing workflows; 9olr carries the corrected 3-way measurement
 Content is untouched; only this work item is closed.</p>
 
 

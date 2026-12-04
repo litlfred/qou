@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>computations/habiro-coefficients-oxygen-14.witness.json</code> carries</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro-coefficients-oxygen-14.witness.json"><code>computations/habiro-coefficients-oxygen-14.witness.json</code></a> carries</p>
 <pre><code>reconstruction_matches: false
 n_nonzero:              34
 all_integral:           true
@@ -1254,7 +1254,7 @@ consumer never sees the flag.</p>
 <p>So the decision is not only "is false expected", it is "should <code>load_a_m</code> refuse,
 or at least warn, on a witness whose own reconstruction check failed". A
 published <code>false</code> that every reader ignores is the same shape as the
-<code>Q0_ANCHOR_MISSING</code> problem on <code>qou-po7i</code>: the file records the caveat and
+<code>Q0_ANCHOR_MISSING</code> problem on <a href="../qou-po7i/"><code>qou-po7i</code></a>: the file records the caveat and
 nothing downstream consults it.</p>
 <h2>Suggested order</h2>
 <ol>
@@ -1265,7 +1265,7 @@ sufficient, and record the answer in the witness rather than the flag alone;</li
 <li>decide whether the two readers should guard on it.</li>
 </ol>
 <p>Not investigated here — it surfaced during the oxygen-14 regeneration
-(bean <code>qou-mnrd</code>) and is deliberately not that arc's to answer.</p>
+(bean <a href="../qou-mnrd/"><code>qou-mnrd</code></a>) and is deliberately not that arc's to answer.</p>
 <h2>Step 1 done — the survey, and it refutes the framing above</h2>
 <p>Ran the cheap survey. <strong><code>false</code> is the NORM, not the exception: 21 false, 4 true</strong>
 across the 25 habiro witnesses that carry the flag.</p>
@@ -1285,7 +1285,7 @@ member of that same list. Everything produced from
 producing RUN, not any property of the polynomial: same function
 (<code>analyse_atom</code>), same code path, opposite answers.</p>
 <h2>A real bug found on the way, though it is NOT the explanation</h2>
-<p><code>computations/_habiro_coefficient_extract.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_habiro_coefficient_extract.py"><code>computations/_habiro_coefficient_extract.py</code></a>:</p>
 <pre><code>197:  coeffs = cyclotomic_expansion(p_u, u, max_m=max_m)    # 48 … 224
 205:  recon  = reconstruct(coeffs, u)                       # ← no max_m
 </code></pre>
@@ -1350,7 +1350,7 @@ mislead — they read as "verified" when today's code would not verify them.</p>
 and fits the large atoms; the small-atom failure needs its own look. Fixing the
 check must come before re-running any of the 25, or the regeneration just
 rewrites <code>false</code> everywhere and buries the four remaining pieces of evidence.</p>
-<h2>SOLVED — and it is <code>qou-0ndb</code>'s bug, biting the verifier</h2>
+<h2>SOLVED — and it is <a href="../qou-0ndb/"><code>qou-0ndb</code></a>'s bug, biting the verifier</h2>
 <p><code>habiro_coefficients_atomic.reconstruct</code> sympified with <strong>one</strong> name:</p>
 <pre><code>a_m = sp.sympify(entry["a_m"], locals={"check_q": check_q})
 </code></pre>
@@ -1397,7 +1397,7 @@ boron-9 − beryllium-9           9      8         8
 carbon-10 − beryllium-10       10      8         8
 </code></pre>
 <p>Five for five against <strong>the repo's own refined scaling law</strong> (see
-<code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md"><code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code></a> and
 <code>extend_even_a_mirror_pair_test.py</code>'s docstring). The published witness reports 0
 for the quantity that law is about.</p>
 <p>Why nobody caught it: <code>extend_even_a_mirror_pair_test.py</code> and
@@ -1416,12 +1416,12 @@ Marked as such in the code.</p>
 <p><code>habiro-coefficients-mass-table-summary.witness.json</code> still publishes the zeros.
 Regenerating it means running the full ATOMS table (proton … carbon-10, max_m up
 to 160) — a deliberate producer run, and one that now also has to absorb the
-padding-ratchet consequence recorded on <code>qou-j6gb</code> (68 producers build their
+padding-ratchet consequence recorded on <a href="../qou-j6gb/"><code>qou-j6gb</code></a> (68 producers build their
 constants at 50 dps, so latent float64 becomes visible padding). Sequence that
 deliberately; do not fold it into an unrelated change.</p>
 <hr>
 <h2>REGENERATED — the zeros are gone, and the coefficients never moved</h2>
-<p>PR #4926, stacked on #4903. The full ATOMS run took 513 s / 0 failures.</p>
+<p><a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a>, stacked on <a href="https://github.com/litlfred/qou/issues/4903">#4903</a>. The full ATOMS run took 513 s / 0 failures.</p>
 <p>Φ_8 now matches <code>2⌊(A−1)/2⌋</code> on <strong>all seven</strong> mirror pairs (was 0 on all
 seven):</p>
 <pre><code>A    pair                            Φ_8   2⌊(A−1)/2⌋
@@ -1440,7 +1440,7 @@ stayed 0.0 throughout.</p>
 never corrected mathematics — which is also why nothing downstream of the
 coefficients needs re-litigating.</p>
 <p>Φ_2 came back 1 at A=1, matching the value
-<code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md"><code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code></a>
 recorded independently from the two standalone scripts. An independent
 source agreeing on a value the witness had zeroed is the strongest
 confirmation available that the regenerated numbers are the real ones.</p>
@@ -1451,7 +1451,7 @@ not have when it wrote that Φ_2 is "specific to A = 1". Present pattern:
 A=1", but three even-A points are not a scaling claim and it has not been
 tested. Do not cite it as one; the doc's A=1-specific wording is now known
 to be incomplete, which is a different statement from knowing the rule.</p>
-<h2>The qou-j6gb prediction was right, in its function-scope form</h2>
+<h2>The <a href="../qou-j6gb/">qou-j6gb</a> prediction was right, in its function-scope form</h2>
 <p><code>main()</code> had <code>q0_mp = mp.mpf(str(_Q_CANONICAL))</code> at the default 15 dps.
 <code>analyse_atom</code> then raised dps to 50 and built <code>sp.Rational(str(q0))</code> — an
 <em>exact</em> rational from a value whose last 34 digits were the binary64
@@ -1472,14 +1472,14 @@ witnesses moved in the right direction — <code>Q0_OK</code> 581 → 602,
 <p>It is the <strong>only</strong> remaining <code>reconstruction_matches: false</code> in the family,
 and the reason is ordering, not anything about A=14. Its producer is
 <code>extend_even_a_mirror_pair_test.py</code> (its own <code>EVEN_A_OPEN</code> list, not
-<code>ATOMS</code>), and it was regenerated at <code>64b1389eb</code> — <em>before</em> the <code>reconstruct</code>
-fix landed at <code>a417b821e</code>. So it missed the fix by two commits.</p>
+<code>ATOMS</code>), and it was regenerated at <a href="https://github.com/litlfred/qou/commit/64b1389eb"><code>64b1389eb</code></a> — <em>before</em> the <code>reconstruct</code>
+fix landed at <a href="https://github.com/litlfred/qou/commit/a417b821e"><code>a417b821e</code></a>. So it missed the fix by two commits.</p>
 <p>The remaining question this bean opened — "should <code>load_a_m</code> refuse, or at
 least warn, on a witness whose own reconstruction check failed" — is
 untouched and still live. It is now a smaller question (0 or 1 offenders
 rather than 21), but the structural point stands: a published caveat that
-every reader ignores is the <code>qou-po7i</code> shape.</p>
-<h2>Landed on main (c16eb6dcb, via PR #4926)</h2>
+every reader ignores is the <a href="../qou-po7i/"><code>qou-po7i</code></a> shape.</p>
+<h2>Landed on main (c16eb6dcb, via <a href="https://github.com/litlfred/qou/pull/4926">PR #4926</a>)</h2>
 <p>Everything above is on <code>main</code>. Φ_8 matches the law on all seven pairs,
 <code>reconstruction_matches</code> is True on all 26 witnesses, and oxygen-14 — this
 bean's original subject — is fixed.</p>
@@ -1496,7 +1496,7 @@ and closing this bean on the strength of the count would quietly convert an
 open decision into a decision nobody made. Left for the owner.</p>
 <hr>
 <h2>Summary of Changes — COMPLETED</h2>
-<p>Verified on <code>main</code> at <code>ebc21d1ae</code>, measured rather than assumed:</p>
+<p>Verified on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/ebc21d1ae"><code>ebc21d1ae</code></a>, measured rather than assumed:</p>
 <pre><code>reconstruction_matches across the habiro family:  true=25  false=0
     (was true=4, false=21)
 
@@ -1520,7 +1520,7 @@ question. <code>reconstruct</code> sympified the <code>a_m</code> strings with o
 <code>locals</code>, so every <code>u</code>-rendered string resolved to a fresh <code>Symbol('u')</code> carrying
 no assumptions — not the caller's <code>Symbol('u', positive=True, real=True)</code> — and
 <code>diff == 0</code> was false for every atom regardless of size. Root cause is bean
-<code>qou-0ndb</code>; this was its fourth and most expensive instance, because the same
+<a href="../qou-0ndb/"><code>qou-0ndb</code></a>; this was its fourth and most expensive instance, because the same
 <code>reconstruct</code> feeds <code>mirror_pair_diff</code>, which then divided by cyclotomic
 polynomials in the caller's symbol and returned multiplicity 0 for everything.</p>
 <p>The published witness reported <code>phi_8_mult: 0</code> across the board for the quantity
@@ -1533,13 +1533,13 @@ beside a summary publishing zeros.</p>
 are not re-run:</strong> that the split was A=14-specific (it was not — <code>false</code> was the
 norm at 21 of 25), and that <code>reconstruct</code>'s <code>max_m=20</code> truncated the check (it
 does not — <code>max_m</code> is vestigial, the loop iterates <code>coeffs_data</code>).</p>
-<p>Regeneration landed via #4926; the fix itself via #4903's commits, content-merged
+<p>Regeneration landed via <a href="https://github.com/litlfred/qou/issues/4926">#4926</a>; the fix itself via <a href="https://github.com/litlfred/qou/issues/4903">#4903</a>'s commits, content-merged
 into the same PR.</p>
 <h2>Follow-ups deferred, not dropped</h2>
 <p>Both live on other beans rather than here: retiring the two-name <code>locals</code>
-workaround once every witness has been regenerated (<code>qou-0ndb</code>), and the second
+workaround once every witness has been regenerated (<a href="../qou-0ndb/"><code>qou-0ndb</code></a>), and the second
 <code>to_u_polynomial</code> copy that emits canonical text by luck rather than by
-construction (<code>qou-0ndb</code>).</p>
+construction (<a href="../qou-0ndb/"><code>qou-0ndb</code></a>).</p>
 
 
 </section>

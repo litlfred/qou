@@ -1238,10 +1238,10 @@ corpus has H_n(q). It does not — the quadratic-only quotient is a strictly lar
 anything asserting the braid relations hold in it would be false. This is what sent this
 session checking; a reader with less reason to be suspicious would not have.</p>
 <p>Fix: correct the header to match <code>heckeIdeal</code>'s own docstring, or land the braid generators
-(that is <code>qou-phir</code>, not this bean). <strong>The doc fix should not wait on the code fix</strong> — an
+(that is <a href="../qou-phir/"><code>qou-phir</code></a>, not this bean). <strong>The doc fix should not wait on the code fix</strong> — an
 inaccurate header is worse than an acknowledged gap.</p>
 <hr>
-<h2>Fixed 2026-08-29 (PR #6055) — and there were FOUR errors, not one</h2>
+<h2>Fixed 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/6055">PR #6055</a>) — and there were FOUR errors, not one</h2>
 <p>This bean reported the braid-relation claim. Reading the whole header found
 three more, one of them structural:</p>
 <ol>
@@ -1259,12 +1259,12 @@ quotient the file does not build.</p>
 <p>Also found: <strong><code>heckeIdeal</code> is dead code.</strong> Defined once, referenced only from
 docstrings, used by no construction in the tree. Labelled vestigial rather than
 deleted — removing it is a behaviour-neutral cleanup but belongs with whoever
-reworks the quotient (<code>qou-phir</code>), not as a drive-by here.</p>
+reworks the quotient (<a href="../qou-phir/"><code>qou-phir</code></a>), not as a drive-by here.</p>
 <p>Header rewritten to match the body, with the scope stated as a blockquote so it
 cannot be skimmed past. <code>Quotient.lean</code> re-verified <code>lean</code>-direct: compiles with
 only the two pre-existing <code>unusedSectionVars</code> warnings on <code>[DecidableEq W]</code>.</p>
 <p><strong>Not done here:</strong> adding the braid relations to <code>heckeRel</code>. Ten files consume
-<code>IwahoriHeckeQuot</code>, so changing that quotient is <code>qou-phir</code>'s scope.</p>
+<code>IwahoriHeckeQuot</code>, so changing that quotient is <a href="../qou-phir/"><code>qou-phir</code></a>'s scope.</p>
 
 
 </section>

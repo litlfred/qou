@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Evidence (PR #5260)</h2>
+<h2>Evidence (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>)</h2>
 <p>Re-running <code>wedderburn_lp_ew_wiring.py</code> on current main moves:</p>
 <pre><code>t_legacy_matrix_entries_min/max  0.6003377241833765 -> 0.6803696974650493
 (a second pair moves from 0.3727036271108378)
 </code></pre>
-<p>~13 %. <strong>Verified pre-existing</strong>, not caused by the y_λ layer fix on #5260: the
+<p>~13 %. <strong>Verified pre-existing</strong>, not caused by the y_λ layer fix on <a href="https://github.com/litlfred/qou/issues/5260">#5260</a>: the
 same move reproduces with this branch's changes stashed. A 13 % shift is ~7
 orders too large to be the 1.85e-9 straddle, so it is a different cause.</p>
 <p>Not diagnosed. Candidates worth checking first: the committed witness predates a
@@ -1318,7 +1318,7 @@ orders too large to be the y_lambda straddle" was right to exclude that
 cause and had no candidate to replace it.</li>
 <li><strong>Regenerating this witness is a C -> D frame migration, and must be
 labelled as one.</strong> It is the same class as the Q_beta <code>c_k</code> ladder
-(bean <code>qou-cds1</code>), which AGENTS.md flags as C-conditional pending
+(bean <a href="../qou-cds1/"><code>qou-cds1</code></a>), which AGENTS.md flags as C-conditional pending
 re-derivation. The regenerated values are not "corrections" to the old
 ones — both are correct in their own frame.</li>
 </ol>

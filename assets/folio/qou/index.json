@@ -49868,6 +49868,11 @@
           "size": "7.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/PauliLadderSymmetry.lean",
+          "bytes": 2418,
+          "size": "2.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/PauliLockSpinIsospinDiagnostic.lean",
           "bytes": 16232,
           "size": "15.9 KB"
@@ -55981,6 +55986,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/DiophantineBirthdayReal.lean",
           "bytes": 3870,
           "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/E0PlanckReading.lean",
+          "bytes": 5269,
+          "size": "5.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Observations/EnergyScaleMap.lean",

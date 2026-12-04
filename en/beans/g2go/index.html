@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Swarm triage: the block's lean.ref (qou:QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact) resolves to an EXISTING sorry-free §3b-cond proof, but compute-prop-has-probe/-consumer false-flag NOT-WIRED (no sibling .lean + lean.validation:not_checked; resolveCanonicalLean/library-decl not credited by the compute checkers). Fix: make the compute-prop checkers credit the resolved library .lean (or set lean.validation), then re-sweep. DO NOT add a numeric probe (Mobius-kernel diagonal compute is not written down). No fabrication.</p>
 <h2>Root-cause diagnosis (2026-07-06)</h2>
-<p>Not a per-block issue — a corpus-wide infra bug. folio's <code>schemas/lean-packages.ts</code>
+<p>Not a per-block issue — a corpus-wide infra bug. folio's <a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>
 is a dependency-injected registry (<code>configureLeanPackages</code>), but nothing calls it in
 the <strong>qa-sweep runtime</strong> (only <code>scripts/tests/lean-ref-coverage.test.ts</code> does). So
 <code>LEAN_PACKAGES</code> is empty at runtime, <code>leanPackageByName('qou')</code> → undefined, and
@@ -1227,7 +1227,7 @@ them. Both target library Leans are confirmed sorry-free.</p>
 <p>FIX (focused PR + corpus regression check):</p>
 <ol>
 <li>Bootstrap <code>configureLeanPackages()</code> in the folio pipeline runtime (qou still ships
-the static qou/ugb/fred2005 list w/ lakeRoots in <code>schemas/lean-packages.ts</code>).</li>
+the static qou/ugb/fred2005 list w/ lakeRoots in <a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>).</li>
 <li><code>qa-utils.ts resolveCanonicalLean</code> REPO_ROOT → <code>findContentRepoRoot()</code> (drafted on
 branch <code>claude/qa-utils-resolve-lean-content-root-2026-07-06</code>; do NOT ship alone —
 inert without part 1).</li>

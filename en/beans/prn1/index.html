@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T04:30:00Z">2026-08-10 04:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Audit: <code>docs/audits/2026-08-10-transitive-prune-overreach.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-10-transitive-prune-overreach.md"><code>docs/audits/2026-08-10-transitive-prune-overreach.md</code></a>.</p>
 <p>Two commits pruned <code>uses[]</code> edges in bulk on the rule <em>if A→B and B→C, drop
 A→C</em>. That is a valid transitive reduction <strong>only when B→C survives the same
 pass</strong>. Where both were dropped together, the dependency was removed rather
@@ -1236,13 +1236,13 @@ than deduplicated, and the reader loses the path entirely.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>aa07f51383</code> "transitive-prune (1797 edges)"</td>
+<td><a href="https://github.com/litlfred/qou/commit/aa07f51383"><code>aa07f51383</code></a> "transitive-prune (1797 edges)"</td>
 <td>1796</td>
 <td>1259</td>
 <td><strong>537</strong></td>
 </tr>
 <tr>
-<td><code>d2dcd93ebf</code> "prune 764 transitive deps"</td>
+<td><a href="https://github.com/litlfred/qou/commit/d2dcd93ebf"><code>d2dcd93ebf</code></a> "prune 764 transitive deps"</td>
 <td>764</td>
 <td>445</td>
 <td><strong>319</strong></td>
@@ -1257,11 +1257,11 @@ for every edge present before and absent after, ask whether the target is still
 reachable from the source through the post-commit graph. Repeated against
 current <code>main</code>.</p>
 <h2>Why this matters beyond the count</h2>
-<p><strong>It explains the empty-<code>uses[]</code> population.</strong> <code>fwr10</code> treated ~510 blocks
+<p><strong>It explains the empty-<code>uses[]</code> population.</strong> <a href="../fwr10/"><code>fwr10</code></a> treated ~510 blocks
 declaring no prerequisites as an editorial question. A large part of it is
 prune damage.</p>
 <p><strong>It invalidates sibling parity as evidence, and that is the methodological
-finding.</strong> Two independent readers in <code>fwr10</code> judged the five-member
+finding.</strong> Two independent readers in <a href="../fwr10/"><code>fwr10</code></a> judged the five-member
 surreal-bound family "deliberately empty" because <em>all</em> of them declare
 nothing — a well-reasoned inference from uniformity. Every member lost 8-10
 edges to the same commit:</p>
@@ -1317,13 +1317,13 @@ error in the opposite direction — a mechanical rule applied across a corpus
 without reading. Some of these edges may be genuinely unwanted for reasons the
 prune never considered, and at least one deliberate removal is already known
 (<code>def:adelic-substrate</code> lost <code>def:classical-limit-functor</code> by owner decision in
-<code>78a570365d</code>, to break a mutual pair; restoring it re-opens a cycle).</p>
+<a href="https://github.com/litlfred/qou/commit/78a570365d"><code>78a570365d</code></a>, to break a mutual pair; restoring it re-opens a cycle).</p>
 <p>The audit document lists every block and edge so restoration can be reviewed in
 tranches, under the two-reader standard the <code>uses-editorial-review</code> skill now
 carries.</p>
 <h2>2026-08-15 — re-driven against today's corpus: 785 → 692, and the parity family split</h2>
-<p>Audit: <code>docs/audits/2026-08-15-prune-damage-redrive.md</code>. Script:
-<code>scripts/prune-damage-redrive.ts</code> (editorial edges only — the graph accessors
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-prune-damage-redrive.md"><code>docs/audits/2026-08-15-prune-damage-redrive.md</code></a>. Script:
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/prune-damage-redrive.ts"><code>scripts/prune-damage-redrive.ts</code></a> (editorial edges only — the graph accessors
 default to the union, which would count Lean paths no reader can follow).</p>
 <p>The 2026-08-10 figures were the state of a corpus five days gone, and tranches
 were going to be reviewed against them. Re-read now:</p>
@@ -1355,16 +1355,16 @@ were going to be reviewed against them. Re-read now:</p>
 </table>
 <p>93 repaired: 39 edges re-declared, 27 reachable again by a new path, 27 targets
 deleted. Nothing restored by this pass.</p>
-<h3>It shrinks <code>fwr10</code> rather than confirming it</h3>
+<h3>It shrinks <a href="../fwr10/"><code>fwr10</code></a> rather than confirming it</h3>
 <p>21 of those 39 re-declarations landed on the surreal-bound family — every one an
-edge the prune removed. Three of <code>fwr10</code>'s four parity-compromised blocks have
+edge the prune removed. Three of <a href="../fwr10/"><code>fwr10</code></a>'s four parity-compromised blocks have
 since been re-populated (<code>yang-mills</code> 6, <code>rh</code> 4, <code>bsd</code> 3), so their
 <code>correctly-empty</code> verdicts are moot rather than pending.</p>
 <p><strong>And the asymmetry reversed.</strong> <code>rem:ns-surreal-bound</code> declares nothing while
 five siblings now declare 2–6 each. When the family was uniformly empty,
 "deliberately empty" was a fair reading; with five restored and one at zero the
 same argument now says the opposite. It is the strongest candidate in the file.
-<code>rem:archimedean-stpart-strategy</code> — <code>fwr10</code>'s remaining fourth block, still
+<code>rem:archimedean-stpart-strategy</code> — <a href="../fwr10/"><code>fwr10</code></a>'s remaining fourth block, still
 zero, 7 lost — is second.</p>
 <h3>Tranche by TARGET, not by source</h3>
 <p>The audit lists damage per source, i.e. 320 questions. By target it collapses:
@@ -1382,7 +1382,7 @@ did not get it back. One question, seven applications.</p>
 <p>Still not a licence to restore in bulk, and the two-reader standard still
 governs what is applied.</p>
 <h2>2026-08-15 — tranche 1 evidence assembled (not applied)</h2>
-<p><code>docs/audits/2026-08-15-tranche-1-jones-markov-trace.md</code>, from
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-tranche-1-jones-markov-trace.md"><code>docs/audits/2026-08-15-tranche-1-jones-markov-trace.md</code></a>, from
 <code>scripts/prune-tranche-sheet.ts &#x3C;target></code>. Nothing restored.</p>
 <p><code>thm:jones-markov-trace</code> was stripped from 21 blocks in one pass, so this is one
 editorial question with 21 applications. The sheet gives a reader, per source:
@@ -1412,7 +1412,7 @@ say so.</p>
 <p>Two counts in the first draft of the write-up were wrong (nine/six for what is
 six/ten). Corrected against the table before commit.</p>
 <h2>2026-08-15 — tranches 2-4 assembled, and the caveat that gates all of them</h2>
-<p>Index: <code>docs/audits/2026-08-15-tranche-index.md</code>. Sheets for
+<p>Index: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-tranche-index.md"><code>docs/audits/2026-08-15-tranche-index.md</code></a>. Sheets for
 <code>def:hecke-normal-form</code> (20), <code>def:borromean-baryon</code> (16),
 <code>def:crossing-energy</code> (12). Nothing applied.</p>
 <p>Across the first four tranches: <strong>69 sources, 6 with a prose link to the target
@@ -1451,7 +1451,7 @@ can silently undo a different piece of correct work.</p>
 <code>loadChapterGraph</code>, private to <code>qa-checkers-extended.ts</code>, so a consumer asking
 "where is this block?" has no accessor and would have to hand-roll a second
 manifest parser — the exact duplication <code>fsl7</code> exists to prevent and
-folio-assistant #116 just finished undoing. The fix is an exported accessor,
+folio-assistant <a href="https://github.com/litlfred/qou/issues/116">#116</a> just finished undoing. The fix is an exported accessor,
 not a second parser here.</p>
 <h2>2026-08-15 — the forward-reference check is automated, and it reorders the queue</h2>
 <p><code>pointsForward</code> is now exported from <code>qa-checkers-extended.ts</code>
@@ -1507,7 +1507,7 @@ so it should not be done early merely for being large.</p>
 cannot be read as "it is fine". That is the same lesson as <code>9giz</code> and <code>mcp1</code>,
 applied before it could bite here.</p>
 <h2>2026-08-15 — twelve tranches, and the earlier restoration pass has a systematic gap</h2>
-<p><code>docs/audits/2026-08-15-tranche-index.md</code> now covers the twelve largest targets:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-tranche-index.md"><code>docs/audits/2026-08-15-tranche-index.md</code></a> now covers the twelve largest targets:
 <strong>153 of the 692 still-lost edges, 22 with a prose link to the target the block
 omits, 10 that would point forward if restored.</strong> Totals re-derived from the
 sheets rather than carried forward by hand. Nothing applied.</p>
@@ -1548,7 +1548,7 @@ not what was missing.</p>
 <ul>
 <li><code>def:q-from-epsilon</code> uses only <code>def:reeb-epsilon</code> and cannot reach any of the
 five, so no cycle is created. Editorial graph still <strong>acyclic corpus-wide</strong>,
-preserving what #4881 established.</li>
+preserving what <a href="https://github.com/litlfred/qou/issues/4881">#4881</a> established.</li>
 <li><strong>None of the five points forward</strong> — the restored edges cannot regress
 <code>detangler-no-forward-ref</code>.</li>
 <li><code>run-validate</code> ✓ Valid, <strong>42 issues, unchanged</strong>.</li>
@@ -1568,7 +1568,7 @@ prose links a target its <code>uses[]</code> omitted, each cleared of forward-re
 cycle refusals, each linking sentence read and confirmed a prerequisite use.
 18 restored under this bean now. <code>run-validate</code> ✓ Valid, 42 issues, unchanged;
 editorial graph still acyclic.</p>
-<p><code>scripts/prune-structural-candidates.ts</code> is committed: it finds these
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/prune-structural-candidates.ts"><code>scripts/prune-structural-candidates.ts</code></a> is committed: it finds these
 corpus-wide, refuses the forward and cycle cases mechanically, and prints the
 linking sentence so the one judgement left is made on one sentence.</p>
 <h3>Three candidates withdrawn: the dependency was declared via <code>interprets</code></h3>
@@ -1592,14 +1592,14 @@ been possible — and the author was right.</p>
 previous field's comma and its <code>uses:</code> key, so <strong>its whole array was invisible</strong>
 and it appeared to declare nothing. Corpus-wide: <strong>27 blocks, 53 declared edges</strong>
 that no ordering, cone or reachability metric could see. Fixed in
-folio-assistant (#117); still-lost drops <strong>679 → 666</strong>.</p>
+folio-assistant (<a href="https://github.com/litlfred/qou/issues/117">#117</a>); still-lost drops <strong>679 → 666</strong>.</p>
 <p><strong>A correction to my own reporting.</strong> I called <code>rem:archimedean-stpart-strategy</code>
 the second-strongest candidate on the grounds that it declares nothing. It
 declares <code>conj:classical-limit-stpart</code>; the graph could not see it. Any
 "declares nothing" figure in the tranche sheets predating the fix is suspect and
 the sheets need regenerating.</p>
 <h2>2026-08-15 — sheets regenerated on the fixed graph; the structural pass is finished</h2>
-<p>All twelve sheets and the index regenerated after folio-assistant #117. Earlier
+<p>All twelve sheets and the index regenerated after folio-assistant <a href="https://github.com/litlfred/qou/issues/117">#117</a>. Earlier
 revisions were wrong in the <code>declares now</code> column for any block with a comment
 before its <code>uses:</code> key, and the index now says so at the top rather than quietly
 superseding them.</p>
@@ -1618,14 +1618,14 @@ whether an edge belongs, not an answer — so the rest needs readers, and that i
 a budget decision rather than a technical one.</p>
 <h2>2026-08-15 — regenerated on the union graph; the structural pass is CLOSED</h2>
 <p>All twelve sheets and the index rebuilt after <code>i8ad</code> made <code>interprets</code> an
-editorial edge. That plus the <code>extractUses</code> fix (#117) shrinks the queue again,
+editorial edge. That plus the <code>extractUses</code> fix (<a href="https://github.com/litlfred/qou/issues/117">#117</a>) shrinks the queue again,
 both times by revealing declared dependencies the graph could not see:</p>
 <table>
 <thead>
 <tr>
 <th></th>
 <th>at audit</th>
-<th>after #117</th>
+<th>after <a href="https://github.com/litlfred/qou/issues/117">#117</a></th>
 <th>after <code>i8ad</code></th>
 </tr>
 </thead>
@@ -1693,7 +1693,7 @@ rediscover that "1 cycle" was a snapshot rather than a property.</p>
 <p>Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Progress Update (2026-11-28)</h2>
 <ul>
-<li>Landed <code>+240</code> direct <code>uses[]</code> edges (<code>STILL LOST: 525 -> 190</code>, <code>0</code> cycles, <code>0</code> forward refs) via PR #10233 (<code>505619b45889a2a380c9c770e41834537beca13c</code>).</li>
+<li>Landed <code>+240</code> direct <code>uses[]</code> edges (<code>STILL LOST: 525 -> 190</code>, <code>0</code> cycles, <code>0</code> forward refs) via <a href="https://github.com/litlfred/qou/pull/10233">PR #10233</a> (<a href="https://github.com/litlfred/qou/commit/505619b45889a2a380c9c770e41834537beca13c"><code>505619b45889a2a380c9c770e41834537beca13c</code></a>).</li>
 </ul>
 
 

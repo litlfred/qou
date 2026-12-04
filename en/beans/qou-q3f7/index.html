@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T20:01:37Z">2026-08-28 20:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:28:10Z">2026-11-24 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The measurement</h2>
-<p>Found while draining this witness's float64 (PR #5918). The drain itself is
+<p>Found while draining this witness's float64 (<a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a>). The drain itself is
 NOT the cause — that was established by running the pristine <code>origin/main</code>
 producer and the drained one <strong>in the same process</strong> on the same isotopes,
 rather than comparing either to the committed artifact.</p>
@@ -1287,7 +1287,7 @@ vs what <code>main</code>'s own producer emits today:</p>
 <h2>Why this cannot be float64 rounding, and cannot be alpha</h2>
 <p><strong>Constant in ABSOLUTE terms across a column spanning 4.4 -> 180.6 MeV.</strong>
 Float64 error would scale with the value (and would be ~1e-14 here, which is
-in fact exactly what the PR #5918 drain moves these numbers by: 2.8e-16 at D
+in fact exactly what the <a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a> drain moves these numbers by: 2.8e-16 at D
 to 5.5e-14 at 40Cl).</p>
 <p><code>B_qCLT = -alpha * sum_log_V</code> with <code>alpha = m_e * 8 * Catalan</code> constant per
 row. A change in <code>alpha</code> of relative size d gives <code>dB = d * B</code>, which scales
@@ -1317,23 +1317,23 @@ window to name the commit.</li>
 simply never regenerated) or a regression (then the producer is wrong and
 the witness was right).</li>
 </ol>
-<p>PR #5918 regenerates this witness for the float64 drain, so <strong>the -7.92e-4
+<p><a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a> regenerates this witness for the float64 drain, so <strong>the -7.92e-4
 will land in that regeneration</strong>. It is called out in that PR's Attribution
 section so the movement is not misread as the drain's doing. Whichever way
-step 2 goes, the number in the witness after #5918 is what <code>main</code>'s producer
+step 2 goes, the number in the witness after <a href="https://github.com/litlfred/qou/issues/5918">#5918</a> is what <code>main</code>'s producer
 currently computes.</p>
 <h2>CAUSE IDENTIFIED — and it is not staleness-by-neglect, it is a DEFERRED</h2>
 <h2>regeneration that this witness was always going to take</h2>
 <p>The hypothesis above (inter-nucleon term) is confirmed as to <em>mechanism</em>, and
 the commit is named. <code>git log --since=2026-08-25 -- tools/pyhecke/.../atom.py computations/hecke_core*.py</code> returns exactly two commits, and the first is:</p>
-<p><strong><code>543e30adfd</code> "flip: route the p-n bond through one canonical colour-weighted
-offset"</strong> (2026-08-26 13:35Z, bean <code>qou-cblw</code>) — the R3 colour-weighting
+<p><strong><a href="https://github.com/litlfred/qou/commit/543e30adfd"><code>543e30adfd</code></a> "flip: route the p-n bond through one canonical colour-weighted
+offset"</strong> (2026-08-26 13:35Z, bean <a href="../qou-cblw/"><code>qou-cblw</code></a>) — the R3 colour-weighting
 ruling. Its own message states:</p>
 <pre><code>f_pn  before   0.5081578877486455981370624
 f_pn  after    0.5082297893767389669218554
 gap            7.190163e-05,  relative 1.415e-04
 </code></pre>
-<p>and names <code>atom_per_generator_volumes</code> as one of its three <code>pyhecke/atom.py</code>
+<p>and names <code>atom_per_generator_volumes</code> as one of its three <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a>
 sites — the exact function the q-CLT proxy calls. The p-n bond enters once per
 atom irrespective of A, which is the constant-offset signature.</p>
 <p>It also says, explicitly:</p>
@@ -1342,7 +1342,7 @@ atom irrespective of A, which is the constant-offset signature.</p>
 It is metered separately.
 </code></pre>
 <p>So <code>mass-table-comprehensive</code> is one of those deferred regenerations, and
-PR #5918's re-run is that meter arriving. The new number is the INTENDED one.</p>
+<a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a>'s re-run is that meter arriving. The new number is the INTENDED one.</p>
 <h2>What is NOT reconciled</h2>
 <p>The naive prediction does not match, and this is recorded rather than
 smoothed over. <code>B = -alpha * sum_log_V</code> with <code>alpha = m_e*8*Catalan = 3.74417</code>, so the observed <code>dB = 7.92e-4</code> implies</p>
@@ -1355,25 +1355,25 @@ which is close to 3/2 but is NOT 3/2 — exact 3/2 would need <code>2.12246e-4</
 <ul>
 <li>the p-n factor enters the volume product with a multiplicity, and the
 <code>f_pn</code> gap quoted in the commit is not the same quantity that enters;</li>
-<li>the second commit in the window, <code>879419b0ac</code> (<code>hecke_core_legacy.py</code>,
+<li>the second commit in the window, <a href="https://github.com/litlfred/qou/commit/879419b0ac"><code>879419b0ac</code></a> (<code>hecke_core_legacy.py</code>,
 "migrate the bridge, defaults and legacy branches"), also contributes.</li>
 </ul>
 <p>Do not quote 3/2. Either measure it, or leave it open.</p>
 <h2>Disposition</h2>
-<p>The value in the witness after PR #5918 is what <code>main</code>'s producer computes
+<p>The value in the witness after <a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a> is what <code>main</code>'s producer computes
 under the canonical colour-weighted convention. Cross-referenced on
-<code>qou-cblw</code>. This bean can close once the 1.4949 is reconciled or judged not
+<a href="../qou-cblw/"><code>qou-cblw</code></a>. This bean can close once the 1.4949 is reconciled or judged not
 worth reconciling.</p>
-<h2>Progress Update (PR #8336)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>03d44f353473173a3c5099bb1c73d25e13571021</code> -> <code>ece176bc167f5646b3158b046f0540fa97d681a7</code>) in PR #8336.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/03d44f353473173a3c5099bb1c73d25e13571021"><code>03d44f353473173a3c5099bb1c73d25e13571021</code></a> -> <a href="https://github.com/litlfred/qou/commit/ece176bc167f5646b3158b046f0540fa97d681a7"><code>ece176bc167f5646b3158b046f0540fa97d681a7</code></a>) in <a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8336, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8336">#8336</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). Premise: the B_qCLT channel is the colour-weighted q-CLT route, not the interface letters, so the γγ rescope does not obviously apply; the offset was traced to a deferred regeneration (see Disposition). Remaining: reconcile the 1.4949, owned with qou-cblw. Not touched.</p>
-<p>Closed post-merge: landed on origin/main in PR #9321 (ee59e6b514c).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). Premise: the B_qCLT channel is the colour-weighted q-CLT route, not the interface letters, so the γγ rescope does not obviously apply; the offset was traced to a deferred regeneration (see Disposition). Remaining: reconcile the 1.4949, owned with <a href="../qou-cblw/">qou-cblw</a>. Not touched.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9321">PR #9321</a> (ee59e6b514c).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T13:04:28Z">2026-10-10 13:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:40:00Z">2026-11-22 21:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-10-10 while verifying <code>QOU/BraidKnot/PenaltyFamilyCeiling.lean</code> (bean
-<code>qou-as81</code>, PR #7579).</p>
+<a href="../qou-as81/"><code>qou-as81</code></a>, <a href="https://github.com/litlfred/qou/pull/7579">PR #7579</a>).</p>
 <h2>The finding</h2>
 <p><code>scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling --jobs 2</code> returns a <strong>different verdict on repeated runs with no source change</strong>,
 and when it reports <code>UNVERIFIED</code> it names a <strong>different package each time</strong> —
@@ -1241,7 +1241,7 @@ every one of which is present on disk in both olean trees:</p>
 <td><code>Batteries.Data.Array.Merge</code> (genuinely absent from the paper tree)</td>
 </tr>
 <tr>
-<td>2 (after <code>scripts/lean-sync-olean-trees.sh</code>)</td>
+<td>2 (after <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sync-olean-trees.sh"><code>scripts/lean-sync-olean-trees.sh</code></a>)</td>
 <td><strong>1 ok, 0 RED</strong></td>
 <td>—</td>
 </tr>
@@ -1285,9 +1285,9 @@ reports nothing was verified; neither is wrong about what it saw.</p>
 <p>Note the sweep's own message says <code>(build order)</code>, i.e. it is reporting its
 shadow's construction rather than the corpus — so it is almost certainly a
 shadow-linking or <code>LEAN_PATH</code>-ordering effect inside the sweep, not a missing
-olean. <code>scripts/lean-sync-olean-trees.sh</code>'s own header documents that both
+olean. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sync-olean-trees.sh"><code>scripts/lean-sync-olean-trees.sh</code></a>'s own header documents that both
 orderings (PAPER-first and ROOT-first) have been measured to fail in opposite
-directions (beans <code>qou-4h26</code>, <code>qou-tpdg</code>), which is the neighbourhood.</p>
+directions (beans <a href="../qou-4h26/"><code>qou-4h26</code></a>, <a href="../qou-tpdg/"><code>qou-tpdg</code></a>), which is the neighbourhood.</p>
 <h2>Not done, deliberately</h2>
 <p>Not investigated or fixed here — under §🟥 ASK THE OWNER this is neither a
 precision fix nor corpus-derived, and chasing sweep plumbing was not the task.
@@ -1301,12 +1301,12 @@ link or the path order, and the fix is in <code>lean-shadow-verify.sh</code> /
 <code>lean-library-sweep.py</code>, not in the olean trees.</p>
 <h2>2026-11-15 — PR opened (<code>Q-3E6W-1 = 1</code>)</h2>
 <ul>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8000">https://github.com/litlfred/qou/pull/8000</a> (<code>claude/qou-fo7l-zx9y-2026-11-15</code>, head <code>59133917a93a808efb21853b8dfef6b8cd35880e</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8000">https://github.com/litlfred/qou/pull/8000</a> (<code>claude/qou-fo7l-zx9y-2026-11-15</code>, head <a href="https://github.com/litlfred/qou/commit/59133917a93a808efb21853b8dfef6b8cd35880e"><code>59133917a93a808efb21853b8dfef6b8cd35880e</code></a>)</li>
 <li>Fixed <code>find_oleans()</code> to pick by largest non-empty <code>.olean</code> count, deterministically sorted <code>siblings</code> and <code>pkg_roots</code> (ordering <code>PKG</code> and <code>ROOT</code> package roots ahead of other <code>folio/*</code> roots and filtering out incomplete package roots), sorted <code>missing</code> diagnostics by module name before reporting <code>UNVERIFIED</code>, and classified Mathlib dependency packages (<code>Qq</code>, <code>Batteries</code>, <code>LeanSearchClient</code>, <code>Aesop</code>, <code>Plausible</code>, <code>ImportGraph</code>, <code>ProofWidgets</code>) as <code>mathlib dep cache</code>.</li>
 <li>Verified with 5 consecutive runs of <code>python3 scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling --jobs 2</code> -> 5/5 <code>1 ok, 0 RED, 0 UNVERIFIED</code>.</li>
 </ul>
 <h2>2026-11-22: completed (wave-2 covariance-kernel-revn, session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Evidence: PR #8000 merged; commit 59133917a9 on main ("deterministic olean roots and Ghat_bot frame assembly") changes scripts/lean-library-sweep.py find_oleans() (line 135 on main 3c4c98fcc) to choose by non-empty .olean count with sorted roots and sorted missing-module reporting. The bean's own 2026-11-15 entry records 5/5 identical runs after the fix. Not re-run here (no Lean cache restored in this session).</p>
+<p>Evidence: <a href="https://github.com/litlfred/qou/pull/8000">PR #8000</a> merged; commit 59133917a9 on main ("deterministic olean roots and Ghat_bot frame assembly") changes scripts/lean-library-sweep.py find_oleans() (line 135 on main 3c4c98fcc) to choose by non-empty .olean count with sorted roots and sorted missing-module reporting. The bean's own 2026-11-15 entry records 5/5 identical runs after the fix. Not re-run here (no Lean cache restored in this session).</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
 <p>Verdict: ALREADY-DONE (completed earlier today with evidence). Tooling bean; no math premise.</p>
 

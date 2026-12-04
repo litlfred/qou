@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-04 on PR #6519, by running <code>derivation_chain_validator.py</code> after
+<p>Found 2026-09-04 on <a href="https://github.com/litlfred/qou/pull/6519">PR #6519</a>, by running <code>derivation_chain_validator.py</code> after
 merging 72 commits of <code>origin/main</code> into <code>claude/standard-model-terms-status-ftoejr</code>.
 The validator exits <strong>2</strong> and writes <code>allPassed: False</code>. The failure is <strong>not
 numerical and not this branch's</strong> — see the attribution below before treating
@@ -1256,16 +1256,16 @@ absent on <code>origin/main</code>, absent on this branch, and <code>git log --a
 returns <strong>no commit that ever touched it</strong>. So this is not a file someone
 deleted; the chain has cited a path that has never existed in this repository.</p>
 <h2>Why <code>main</code> looks green: its audit witness is STALE, provably</h2>
-<p><code>origin/main</code>'s committed <code>computations/derivation-chain-audit.witness.json</code>
+<p><code>origin/main</code>'s committed <a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation-chain-audit.witness.json"><code>computations/derivation-chain-audit.witness.json</code></a>
 records <code>allPassed: True</code> — measured against a tree that no longer exists.
 Compare <code>origin/main</code> against itself:</p>
 <pre><code>markov-trace-assembly-deuteron.derivation.json  (on main)  value = 0.5751722439177719
 derivation-chain-audit.witness.json             (on main)  leaf  = 0.3882864240747888
 </code></pre>
 <p>The witness records a leaf value the derivation JSON beside it has not held
-since <code>9b00d47036</code> / <code>aec2eaa7cf</code> (the <code>qou-1ucq</code> fix, 2026-08-30..09-04),
+since <a href="https://github.com/litlfred/qou/commit/9b00d47036"><code>9b00d47036</code></a> / <a href="https://github.com/litlfred/qou/commit/aec2eaa7cf"><code>aec2eaa7cf</code></a> (the <a href="../qou-1ucq/"><code>qou-1ucq</code></a> fix, 2026-08-30..09-04),
 which rewrote five derivation JSONs. Those commits did not regenerate this
-audit, and the audit's own last regeneration (<code>038faafb73</code>) predates them.
+audit, and the audit's own last regeneration (<a href="https://github.com/litlfred/qou/commit/038faafb73"><code>038faafb73</code></a>) predates them.
 So <strong><code>allPassed: True</code> on main is an artifact, not a passing run.</strong></p>
 <h2>Attribution — measured, not assumed</h2>
 <ul>
@@ -1273,11 +1273,11 @@ So <strong><code>allPassed: True</code> on main is an artifact, not a passing ru
 (<code>git diff --name-only &#x3C;merge-base> &#x3C;branch-head> -- '*.derivation.json'</code> is empty).</li>
 <li><code>origin/main</code> changed <strong>5</strong>, and they are exactly the five involved here.</li>
 <li>The audit witness at <code>origin/main</code> <strong>and</strong> at this branch's pre-merge head
-(<code>47a5aca7f7</code>) both read <code>allPassed: True</code> with zero failing assertions; the
+(<a href="https://github.com/litlfred/qou/commit/47a5aca7f7"><code>47a5aca7f7</code></a>) both read <code>allPassed: True</code> with zero failing assertions; the
 failures appear only once main's derivation JSONs and a fresh validator run
 are in the same tree.</li>
 </ul>
-<h2>Disposition on PR #6519</h2>
+<h2>Disposition on <a href="https://github.com/litlfred/qou/pull/6519">PR #6519</a></h2>
 <p>The freshly-computed witness is committed <strong>as it stands, red</strong>, rather than
 reverted to main's stale green one. Restoring the stale artifact would be the
 "make a red run green by widening a baseline" move AGENTS.md forbids, one
@@ -1292,19 +1292,19 @@ should cite the real producer or say the step is narrative.</li>
 <li>Regenerate <code>derivation-chain-audit.witness.json</code> on <code>main</code> in the same
 commit as either fix, so the artifact stops disagreeing with its own tree.</li>
 </ol>
-<p>Related: <code>qou-1ucq</code> (completed — the 73×/122× numerical contradiction whose fix
-rewrote these JSONs), <code>qou-rm57</code> (the convention-frame scoping of the same
+<p>Related: <a href="../qou-1ucq/"><code>qou-1ucq</code></a> (completed — the 73×/122× numerical contradiction whose fix
+rewrote these JSONs), <a href="../qou-rm57/"><code>qou-rm57</code></a> (the convention-frame scoping of the same
 documents).</p>
 <h2>CLOSED 2026-09-05 — headline resolved; all three "next honest steps" checked individually</h2>
-<p>Verified in a session that picked this bean off <code>scripts/bean-completion-candidates.py</code>
-(bean <code>qou-bstl</code>). Each item was measured, not assumed.</p>
+<p>Verified in a session that picked this bean off <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a>
+(bean <a href="../qou-bstl/"><code>qou-bstl</code></a>). Each item was measured, not assumed.</p>
 <p><strong>Headline — RESOLVED.</strong> The bean claims <em>"Four derivation chains fail chain_valid on
 main, and main's committed audit witness says allPassed:T"</em>. Fresh run of
-<code>computations/derivation_chain_validator.py</code> on <code>main</code> <code>c1a61ec8b2a</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain_validator.py"><code>computations/derivation_chain_validator.py</code></a> on <code>main</code> <a href="https://github.com/litlfred/qou/commit/c1a61ec8b2a"><code>c1a61ec8b2a</code></a>:</p>
 <pre><code>✓ Witness: derivation-chain-audit.witness.json (103 assertions, all passed)
 derivation_chain_validator: PASS
 </code></pre>
-<p>Fixed by <code>29ea25f485b</code> (<em>"derivation_chain_validator goes GREEN — two mechanical
+<p>Fixed by <a href="https://github.com/litlfred/qou/commit/29ea25f485b"><code>29ea25f485b</code></a> (<em>"derivation_chain_validator goes GREEN — two mechanical
 defects, 4 failures to 0"</em>). Run twice this session, hours apart, both PASS.</p>
 <p><strong>Item 1 — NOT a defect, and the count was wrong (3 -> 5).</strong> Measured over every
 <code>computations/*.derivation.json</code>: <strong>9</strong> steps name <code>T_w(...)</code>, and <strong>5</strong> carry no
@@ -1318,7 +1318,7 @@ note are the Hecke-element / braid-word steps, which are script-backed. Nothing 
 <p><strong>Item 2 — RESOLVED, and it was STALE WHEN WRITTEN.</strong> The item reads <em>"Decide what
 <code>hecke_character_symbolic.py</code> was meant to name. The Hoefsmit character route does exist
 in the corpus under other filenames."</em> The file <strong>exists</strong>, at
-<code>computations/hecke/hecke_character_symbolic.py</code>, added by merge <code>b831ff34c3d</code> on
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_character_symbolic.py"><code>computations/hecke/hecke_character_symbolic.py</code></a>, added by merge <a href="https://github.com/litlfred/qou/commit/b831ff34c3d"><code>b831ff34c3d</code></a> on
 <strong>2026-08-29 09:44</strong> — <strong>six days before this bean's own updated_at
 (2026-09-04T11:15:59Z)</strong>. And every citing chain uses <strong>exactly that path</strong>:
 <code>n-tr-M-q0</code>, <code>p-tr-M-q0</code>, <code>D-tr-M-q0</code>, <code>D-tau-M-q0</code> and
@@ -1336,9 +1336,9 @@ to a fresh run — the disagreement this bean was about was the <code>allPassed<
 and that is gone. The regenerated witness was <strong>reverted rather than committed</strong>: it is a
 tree-measuring audit output, and committing it from a feature branch records this
 branch's tree, not main's.</p>
-<h2>Cross-reference for <code>qou-bstl</code></h2>
+<h2>Cross-reference for <a href="../qou-bstl/"><code>qou-bstl</code></a></h2>
 <p>This bean is a candidate the audit surfaced, and it closes — but item 2 is a finding
-<code>qou-bstl</code> does not yet carry: <strong>a bean's own remediation list can be stale on arrival</strong>.
+<a href="../qou-bstl/"><code>qou-bstl</code></a> does not yet carry: <strong>a bean's own remediation list can be stale on arrival</strong>.
 An agent following item 2 would have hunted for a producer that had existed for six days,
 at the very path the chains already cite.</p>
 

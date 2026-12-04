@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T00:00:00Z">2026-08-15 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:40Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. <strong>This bean exists to stop a re-scoring that has not earned
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. <strong>This bean exists to stop a re-scoring that has not earned
 its target yet.</strong></p>
 <h2>The claim, as relayed — NOT independently confirmed</h2>
 <p>Relayed into the ruling session: <code>r* ≈ 1.585</code> is a <strong>convention-C</strong> number, and
-<strong>PR #4766</strong> measured <strong>2.04–2.16 under D</strong>; the <strong>six Δ_λ closure ansätze</strong> were
+<strong><a href="https://github.com/litlfred/qou/pull/4766">PR #4766</a></strong> measured <strong>2.04–2.16 under D</strong>; the <strong>six Δ_λ closure ansätze</strong> were
 all tested against the C value.</p>
-<p><strong>I could not locate the #4766 D-frame band in the tree</strong> while writing
+<p><strong>I could not locate the <a href="https://github.com/litlfred/qou/issues/4766">#4766</a> D-frame band in the tree</strong> while writing
 <a href="../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"><code>2026-08-15-owner-ruling-convention-d-proton-color.md</code></a>.
 It is recorded there as relayed, explicitly not as a corpus measurement. <strong>Step 1
 of this bean is to confirm or refute it.</strong></p>
@@ -1260,9 +1260,9 @@ proved exclusion, not a scope gate.</li>
 anti-fit discipline is orthogonal and unchanged.</li>
 </ul>
 <hr>
-<h2>Round 48 Execution Update — Step 1 Resolved (2026-11-16, PR #8181)</h2>
+<h2>Round 48 Execution Update — Step 1 Resolved (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8181">PR #8181</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<a href="https://github.com/litlfred/qou/commit/e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d"><code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code></a>)</li>
 <li><strong>Lean 4 Formalisation (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, wired into <code>QOU.lean</code>):</strong>
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/DeltaLambdaRStarConventionD.lean</code>
@@ -1283,11 +1283,11 @@ anti-fit discipline is orthogonal and unchanged.</li>
 </li>
 <li><strong>Step 1 Resolution Summary:</strong>
 <ol>
-<li><strong>Provenance of <code>[2.04, 2.16]</code>:</strong> PR #4766 (<code>docs/audits/2026-08-08-binding-channel-convention-exposure.md</code>, opened 2026-08-08 and merged 2026-08-25, ten days after the 2026-08-15 ruling doc) measured the <strong>uncabled pairwise supermodularity door</strong> <code>c₃^door = -E₀(χ_ab - χ_a - χ_b + χ_∅)</code> (<code>-1.768775 MeV</code> for <code>³H</code>, <code>-1.405424 MeV</code> for <code>³He</code> under C; <code>-1.372331 MeV</code> for <code>³H</code>, <code>-1.033836 MeV</code> for <code>³He</code> under D), giving C-to-D door ratios <code>1.288883</code> (<code>³H</code>) and <code>1.359427</code> (<code>³He</code>). Multiplying the cabled-Borromean C-frame ratio <code>r*_C = 1.585412</code> by those uncabled door ratios produced <code>[2.043411, 2.155251] ≈ [2.04, 2.16]</code>.</li>
-<li><strong>Direct 50-dps Convention-D measurement of the <code>#4364</code> cabled-Borromean cluster <code>c₃^cabled(y_λ) = E₀(g₀ - g_B)</code>:</strong>
+<li><strong>Provenance of <code>[2.04, 2.16]</code>:</strong> <a href="https://github.com/litlfred/qou/pull/4766">PR #4766</a> (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-binding-channel-convention-exposure.md"><code>docs/audits/2026-08-08-binding-channel-convention-exposure.md</code></a>, opened 2026-08-08 and merged 2026-08-25, ten days after the 2026-08-15 ruling doc) measured the <strong>uncabled pairwise supermodularity door</strong> <code>c₃^door = -E₀(χ_ab - χ_a - χ_b + χ_∅)</code> (<code>-1.768775 MeV</code> for <code>³H</code>, <code>-1.405424 MeV</code> for <code>³He</code> under C; <code>-1.372331 MeV</code> for <code>³H</code>, <code>-1.033836 MeV</code> for <code>³He</code> under D), giving C-to-D door ratios <code>1.288883</code> (<code>³H</code>) and <code>1.359427</code> (<code>³He</code>). Multiplying the cabled-Borromean C-frame ratio <code>r*_C = 1.585412</code> by those uncabled door ratios produced <code>[2.043411, 2.155251] ≈ [2.04, 2.16]</code>.</li>
+<li><strong>Direct 50-dps Convention-D measurement of the <a href="https://github.com/litlfred/qou/issues/4364"><code>#4364</code></a> cabled-Borromean cluster <code>c₃^cabled(y_λ) = E₀(g₀ - g_B)</code>:</strong>
 <ul>
-<li>On the <code>#4364</code> <code>grouped</code> word: <code>c₃^cabled</code> increases from <code>0.296958 MeV</code> (C) to <code>0.303867 MeV</code> (D), so <code>r*_D(grouped) = 0.4708 / 0.303867 = 1.549361</code> (per-isotope <code>[1.414661, 1.712412]</code>), moving <strong>down</strong> by <code>-2.27%</code> (strictly below <code>[2.04, 2.16]</code>).</li>
-<li>On the canonical <code>borromean</code> word (<code>qou-hu1f</code>): <code>c₃^cabled(D) = 0.191529 MeV</code>, giving <code>r*_D(borromean) = 2.458116</code> (per-isotope <code>[2.213893, 2.762901]</code>, strictly above <code>[2.04, 2.16]</code>).</li>
+<li>On the <a href="https://github.com/litlfred/qou/issues/4364"><code>#4364</code></a> <code>grouped</code> word: <code>c₃^cabled</code> increases from <code>0.296958 MeV</code> (C) to <code>0.303867 MeV</code> (D), so <code>r*_D(grouped) = 0.4708 / 0.303867 = 1.549361</code> (per-isotope <code>[1.414661, 1.712412]</code>), moving <strong>down</strong> by <code>-2.27%</code> (strictly below <code>[2.04, 2.16]</code>).</li>
+<li>On the canonical <code>borromean</code> word (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>): <code>c₃^cabled(D) = 0.191529 MeV</code>, giving <code>r*_D(borromean) = 2.458116</code> (per-isotope <code>[2.213893, 2.762901]</code>, strictly above <code>[2.04, 2.16]</code>).</li>
 </ul>
 </li>
 <li><strong>Fate of <code>r_both</code> and the six <code>Δ_λ</code> ansaetze:</strong> Under Convention D, <code>∑_λ y_λ^D = 0.062025</code> is <code>1.953×</code> larger than <code>∑_λ y_λ^C = 0.031752</code>, so <code>r_both^D = r_geom^D · ∑_λ y_λ^D = 2.871237</code> overshoots <code>r*_D(grouped) = 1.549361</code> by <code>+85.32%</code> (refuting the C-frame <code>1.504 vs 1.585</code> near-miss as a normalization artifact). None of the six pruned <code>Δ_λ</code> ansaetze is rescued.</li>
@@ -1296,10 +1296,10 @@ anti-fit discipline is orthogonal and unchanged.</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending owner review and PR merge.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8181">#8181</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Convention-D r* band &#x26; Lean order separation proved at 891eef314f7 / 90b9a30e666.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): QOU/MassTheory/DeltaLambdaRStarOrderBounds.lean (0 sorry) and classical-floor-and-rstar-d-band-80dps.witness.json (allPassed: true) landed in PR #9269 (e98a03a8f37, fdf96e2c9f8).</p>
+<p>Verified on origin/main (acb646cc6fe): QOU/MassTheory/DeltaLambdaRStarOrderBounds.lean (0 sorry) and classical-floor-and-rstar-d-band-80dps.witness.json (allPassed: true) landed in <a href="https://github.com/litlfred/qou/pull/9269">PR #9269</a> (e98a03a8f37, fdf96e2c9f8).</p>
 
 
 </section>

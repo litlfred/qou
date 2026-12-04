@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-atsd/">Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2</a> <code>qou-atsd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-atsd/">Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2</a> <a href="../qou-atsd/"><code>qou-atsd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-atsd/">Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2</a> <code>qou-atsd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-atsd/">Atomicity from self-duality — derive TensorGenerationFree (rank-one) from the volume-form axiom + dim V=2</a> <a href="../qou-atsd/"><code>qou-atsd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-26T12:30:00Z">2026-07-26 12:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-07-26T12:30:00Z">2026-07-26 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1282,7 +1282,7 @@ TIER-B ASSEMBLY (all Mathlib-supported): H nilpotent subalgebra of 𝔤⊆𝔰�
 non_trivial_center_of_isNilpotent ⇒ ∃ X∈Z(H), X≠0 ⇒ H ⊆ ker(ad_𝔰𝔩₂ X) ⇒ finrank H ≤ 1.
 rank 𝔤 = finrank(engel_𝔤 x*) [engel of regular = Cartan, nilpotent] ⇒ rank 𝔤 ≤ 1.
 STATUS: math complete + API pinned; NOT transcribed/verified (blind ~2.5min compile loop, lsp down).</p>
-<p>--- LANDED 2026-07-26 (#4285, AtomicityLieRank.lean, all sorry-free, lean-direct exit 0) ---</p>
+<p>--- LANDED 2026-07-26 (<a href="https://github.com/litlfred/qou/issues/4285">#4285</a>, AtomicityLieRank.lean, all sorry-free, lean-direct exit 0) ---</p>
 <ul>
 <li>sl2_ker_ad_le_span (KEYSTONE): ker(ad X) ≤ K∙X for X ≠ 0 — the hard core; cross-product /
 pivot-case-split coordinate proof, exactly as the worked proof above.</li>
@@ -1291,7 +1291,7 @@ pivot-case-split coordinate proof, exactly as the worked proof above.</li>
 finrank A ≤ 1 (the Tier-B bridge).</li>
 <li>sl2_abelian_finrank_le_one: abelian subalgebra of 𝔰𝔩₂ (Nontrivial) has finrank ≤ 1.</li>
 </ul>
-<p>CLOSED 2026-07-26 (#4285): sl2_subalgebra_rank_le_one — rank 𝔤 ≤ 1 for every 𝔤 ⊆ 𝔰𝔩₂,
+<p>CLOSED 2026-07-26 (<a href="https://github.com/litlfred/qou/issues/4285">#4285</a>): sl2_subalgebra_rank_le_one — rank 𝔤 ≤ 1 for every 𝔤 ⊆ 𝔰𝔩₂,
 sorry-free. Final wiring landed via exists_isCartanSubalgebra_engel + rank_le_finrank_engel +
 non_trivial_center_of_isNilpotent + the inclusion ι:H↪𝔰𝔩₂ range ⊆ ker(ad (ιZ)) + the keystone.
 Needed generous heartbeat limits (maxHeartbeats 1.6M / synthInstance 400k) for the nested-type

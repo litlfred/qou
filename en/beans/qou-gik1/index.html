@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T06:21:19Z">2026-09-13 06:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The measurement</h2>
-<p><code>computations/probe-9b-perlambda-brane-tower.witness.json</code> carries <code>allPassed: false</code> <strong>on <code>main</code> today</strong> — this is pre-existing, not introduced by the raw-float64 drain that found it. One of its nine assertions fails:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe-9b-perlambda-brane-tower.witness.json"><code>computations/probe-9b-perlambda-brane-tower.witness.json</code></a> carries <code>allPassed: false</code> <strong>on <code>main</code> today</strong> — this is pre-existing, not introduced by the raw-float64 drain that found it. One of its nine assertions fails:</p>
 <pre><code>trace_convention_gap_recorded
   computed  0.0
   expected  1.9554e-4
@@ -1241,12 +1241,12 @@ details.bb-more > .bb-log-list {
 <li><strong>Leave it red</strong> and banner the probe as superseded. Costs nothing, keeps <code>allPassed: false</code> on <code>main</code> indefinitely — which is what has been happening.</li>
 </ol>
 <p>I would take <strong>2</strong>: the gap being exactly zero is a stronger and more useful statement than the 1.96e-4 it replaces, and a probe whose stated finding is "these two conventions differ" is worth keeping as "these two conventions agree" once they do. Marked as my judgement, not a finding.</p>
-<p>Also worth noting for whoever takes it: the docstring's finding #1 states the 1.96e-4 gap in prose as well as in the assertion, so fixing only the assertion would leave the same stale claim in the file's own documentation — the pattern <code>qou-3x8x</code> records one probe over.</p>
+<p>Also worth noting for whoever takes it: the docstring's finding #1 states the 1.96e-4 gap in prose as well as in the assertion, so fixing only the assertion would leave the same stale claim in the file's own documentation — the pattern <a href="../qou-3x8x/"><code>qou-3x8x</code></a> records one probe over.</p>
 <h2>Not in scope</h2>
 <p>Whether <code>τ_W ≈ 0.998367</code> is still the right Wenzl value, and whether the collapse to zero is correct rather than a symptom of both paths now calling the same function. Both need someone who knows what the two traces are supposed to be.</p>
 <hr>
 <h2>The SAME stale premise sits in a SECOND probe — green, and vacuously so (2026-09-13)</h2>
-<p>Found while draining <code>probes/borromean_per_lambda_fr_probe.py</code> of raw float64.
+<p>Found while draining <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/borromean_per_lambda_fr_probe.py"><code>probes/borromean_per_lambda_fr_probe.py</code></a> of raw float64.
 It carries the identical 1.96e-4 claim, in two places:</p>
 <ul>
 <li><code>add_data("wedderburn_lift_note", …)</code> — <em>"y-lambda-at-q0 × proved chi closed
@@ -1292,13 +1292,13 @@ outside its own producer</strong> (grep over <code>.py</code>/<code>.md</code>/<
 witness itself).</p>
 <h2>Round 52 Progress</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<code>523155d5604cc384f307eb1cb22785f1fded85da</code>): updated <code>trace_convention_gap_recorded</code> in <code>probe_9b_perlambda_brane_tower.py</code> to <code>expected="0", tolerance="1e-40"</code> (<code>allPassed: true</code>, 0 raw float64) and tightened <code>wedderburn_lift_consistent_to_2em4</code> tolerance in <code>borromean_per_lambda_fr_probe.py</code> to <code>1e-40</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8226">https://github.com/litlfred/qou/pull/8226</a> (<a href="https://github.com/litlfred/qou/commit/523155d5604cc384f307eb1cb22785f1fded85da"><code>523155d5604cc384f307eb1cb22785f1fded85da</code></a>): updated <code>trace_convention_gap_recorded</code> in <code>probe_9b_perlambda_brane_tower.py</code> to <code>expected="0", tolerance="1e-40"</code> (<code>allPassed: true</code>, 0 raw float64) and tightened <code>wedderburn_lift_consistent_to_2em4</code> tolerance in <code>borromean_per_lambda_fr_probe.py</code> to <code>1e-40</code>.</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8226 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>adb97b5d36</code> ("port #8226: ..."), which names this bean. Verified on main: <code>probe_9b_perlambda_brane_tower.py:507-510</code> asserts <code>trace_convention_gap_recorded</code> with <code>expected="0", tolerance="1e-40"</code>, matching the convention-D result this bean measured.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8226">#8226</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/adb97b5d36"><code>adb97b5d36</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8226">#8226</a>: ..."), which names this bean. Verified on main: <code>probe_9b_perlambda_brane_tower.py:507-510</code> asserts <code>trace_convention_gap_recorded</code> with <code>expected="0", tolerance="1e-40"</code>, matching the convention-D result this bean measured.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE.</strong> The fix enforces convention D (the gap closed to zero under D), consistent with current rulings.</p>
 
 

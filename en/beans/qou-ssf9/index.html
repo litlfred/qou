@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-24T21:01:22Z">2026-11-24 21:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,20 +1221,20 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-11-24 trace (agent, session 01Eucf)</h2>
-<p>Full trace posted on #9395: <a href="https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562">https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562</a>. Summary: (a) gram-matrix-dual: G byte-identical; np.linalg.eigvals unsorted; spectrum {4.2303,0.7527x3,~0,-0.7527} both before and after, so it was never PSD. Separate finding: the bilinear tr_M(b_i b_j) form has signature (3,1) on the (2,1) block, which contradicts the 'positive definite' wording in categorical-mass-markov-proof §1 (owner decision). (b) a-K u* x1e-4 only on y_lambda=0 rows (dual not identified, qou-fu8c); likely trigger is the Clarabel fork bump 0b5b85fbaf6. (c) unified-low-isotope and (d) atom-level-tower: word ruling 7db032fb482 (qou-hu1f, beta_Bor interleaved), plus the Plancherel self-normalisation fe861ef2e87 for (c). (d) reproduces bit-for-bit with intra_order=grouped. New values are correct per the corpus.</p>
+<p>Full trace posted on <a href="https://github.com/litlfred/qou/issues/9395">#9395</a>: <a href="https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562">https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562</a>. Summary: (a) gram-matrix-dual: G byte-identical; np.linalg.eigvals unsorted; spectrum {4.2303,0.7527x3,~0,-0.7527} both before and after, so it was never PSD. Separate finding: the bilinear tr_M(b_i b_j) form has signature (3,1) on the (2,1) block, which contradicts the 'positive definite' wording in categorical-mass-markov-proof §1 (owner decision). (b) a-K u* x1e-4 only on y_lambda=0 rows (dual not identified, <a href="../qou-fu8c/">qou-fu8c</a>); likely trigger is the Clarabel fork bump 0b5b85fbaf6. (c) unified-low-isotope and (d) atom-level-tower: word ruling 7db032fb482 (<a href="../qou-hu1f/">qou-hu1f</a>, beta_Bor interleaved), plus the Plancherel self-normalisation fe861ef2e87 for (c). (d) reproduces bit-for-bit with intra_order=grouped. New values are correct per the corpus.</p>
 <h2>2026-11-24 owner rulings (cards, relayed by coordinator)</h2>
-<p>1 'A: switch' -> eigvalsh done (PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a>, 50f8ecc64d7). 2 'A: Hermitian form' -> NOT applied: section 1 of categorical-mass-markov-proof defines the Frobenius object via the bilinear pairing, so the ruling's stop condition fired. Reported on <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> with options; recommendation is 'non-degenerate' plus a positivity sentence for the Hermitian form. 3 'A: revert' -> done (qou-mi15). 4 #9395 merged by the coordinator. All four rows are in docs/coordination/owner-rulings.md.</p>
+<p>1 'A: switch' -> eigvalsh done (PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a>, 50f8ecc64d7). 2 'A: Hermitian form' -> NOT applied: section 1 of categorical-mass-markov-proof defines the Frobenius object via the bilinear pairing, so the ruling's stop condition fired. Reported on <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> with options; recommendation is 'non-degenerate' plus a positivity sentence for the Hermitian form. 3 'A: revert' -> done (<a href="../qou-mi15/">qou-mi15</a>). 4 <a href="https://github.com/litlfred/qou/issues/9395">#9395</a> merged by the coordinator. All four rows are in docs/coordination/owner-rulings.md.</p>
 <h2>2026-11-25</h2>
-<p>PR #9401 merged (by the coordinator) with commits 82643b15227..31756fa8fe0. Ruling 2 (Hermitian rewording) is still unapplied by design (stop condition); it awaits the owner's choice between A (non-degenerate + Hermitian positivity sentence) and B.</p>
+<p><a href="https://github.com/litlfred/qou/pull/9401">PR #9401</a> merged (by the coordinator) with commits 82643b15227..31756fa8fe0. Ruling 2 (Hermitian rewording) is still unapplied by design (stop condition); it awaits the owner's choice between A (non-degenerate + Hermitian positivity sentence) and B.</p>
 <h2>2026-11-25 §1 applied (<a href="https://github.com/litlfred/qou/pull/9404">https://github.com/litlfred/qou/pull/9404</a>, 0f6c2441a62)</h2>
 <p>Owner 'A: non-degenerate': the word is replaced and the positivity sentence for the sesquilinear form is added.</p>
 <h2>2026-11-25 exact dual face (PR <a href="https://github.com/litlfred/qou/pull/9420">https://github.com/litlfred/qou/pull/9420</a>)</h2>
 <p>Pre-registered (076ab8fb4ff), then solved the a-K LP in exact rationals and min/maxed each coordinate over the optimal face. Rows with c=y*chi=0 (= y=0, all l>=3): u in [0,+inf), NOT identified; c!=0 rows u=1 exactly; y0=0, w=0, opt=0. Holds on p,n,d,t,3He; so the x1e-4 move is a solver picking another point. Also unidentified: active_set/n_active, chirality_dual_sum (5 atoms), self_conjugate_dual_sum (d,t,3He), x_star on zero rows when >=2. Exception 4He: chi cache has 1e-73..1e-149 residue not exact 0, so exact LP identifies all (y0=1.45e-149, u=1-y0/|c|) and published 4He u=6.3288 lies outside; exact-zero arm restores the structure. Why 4He did not move in the refresh is not explained. Owner decision framed in RESULTS.md (1 intervals [rec] / 2 canonical min-norm u=0 / 3 re-pose on support / 4 no-op default). Producer unchanged.</p>
-<h2>2026-11-25 — owner ruling implemented (intervals), PR #9438</h2>
-<p>Owner ruling card 3 / answer "1 intervals" implemented on branch <code>claude/ak-lp-dual-intervals-20261125</code>, draft PR #9438 (commit 0b0f7f8a0).</p>
+<h2>2026-11-25 — owner ruling implemented (intervals), <a href="https://github.com/litlfred/qou/pull/9438">PR #9438</a></h2>
+<p>Owner ruling card 3 / answer "1 intervals" implemented on branch <code>claude/ak-lp-dual-intervals-20261125</code>, draft <a href="https://github.com/litlfred/qou/pull/9438">PR #9438</a> (commit 0b0f7f8a0).</p>
 <ul>
 <li><code>aK_via_lp_dual_full.py</code>: c=0 rows publish <code>u_lambda_star: null</code>, <code>u_lambda_star_interval: ["0","+inf"]</code>, <code>u_identified: false</code>, <code>is_active: null</code>; row <code>y_star</code>/<code>y_star_str</code> masked + same-length <code>y_star_interval</code>. <code>x_star</code> null with <code>[-M, n+M(k-1)]</code> (M=1e6, now passed explicitly) when k>=2 zero-cost rows. <code>active_set</code>, <code>n_active</code>, both dual sums over identified rows only, labelled <code>*_scope</code>.</li>
-<li>Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (qou-u2jg); dropped residue published (<code>l3_residue_max_abs</code>), guard 1e-40. He-4 now has the same face structure as the other five.</li>
+<li>Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (<a href="../qou-u2jg/">qou-u2jg</a>); dropped residue published (<code>l3_residue_max_abs</code>), guard 1e-40. He-4 now has the same face structure as the other five.</li>
 <li><code>lp_dual_witness_validator.py</code>: <code>check_unidentified_intervals()</code> accepts null only with a valid interval (exact comparison). Validator totals unchanged (5/31 WARN, pre-existing).</li>
 <li>Determined fields (y0_star ~0, degeneracy flag, a_K null) unchanged in meaning; no consumer moves.</li>
 <li>Still open (not done here): the He-4 chi-cache producer computing at 50 dps vs 80 (data hygiene), and re-posing the LP on the two-row quotient (this bean).</li>
@@ -1244,8 +1244,8 @@ details.bb-more > .bb-log-list {
 <h2>2026-12-03 — closed: trace complete, all four movers explained (Stability migration sweep)</h2>
 <p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a></p>
 <ul>
-<li>Evidence: the trace is posted on #9395 (comment 7144386562). Every ruling it raised is applied and merged: #9401 (eigvalsh), #9404 (§1 'non-degenerate' plus the positivity sentence), #9420 (exact dual face) and #9438 (intervals). All four PRs were re-checked as <code>merged=true</code> via the GitHub API today.</li>
-<li>The two residuals (He-4 chi-cache at 50 dps, and the LP re-pose on the two-row quotient) move to <code>qou-kvs7</code>, so they stay visible after this trace bean closes.</li>
+<li>Evidence: the trace is posted on <a href="https://github.com/litlfred/qou/issues/9395">#9395</a> (comment 7144386562). Every ruling it raised is applied and merged: <a href="https://github.com/litlfred/qou/issues/9401">#9401</a> (eigvalsh), <a href="https://github.com/litlfred/qou/issues/9404">#9404</a> (§1 'non-degenerate' plus the positivity sentence), <a href="https://github.com/litlfred/qou/issues/9420">#9420</a> (exact dual face) and <a href="https://github.com/litlfred/qou/issues/9438">#9438</a> (intervals). All four PRs were re-checked as <code>merged=true</code> via the GitHub API today.</li>
+<li>The two residuals (He-4 chi-cache at 50 dps, and the LP re-pose on the two-row quotient) move to <a href="../qou-kvs7/"><code>qou-kvs7</code></a>, so they stay visible after this trace bean closes.</li>
 </ul>
 
 

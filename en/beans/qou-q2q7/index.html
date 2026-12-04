@@ -1234,7 +1234,7 @@ word chosen to present it.</li>
 <h2>Against, and it is real</h2>
 <p>Discards the entire ≥3-row sector: 62 % of the A=2 contribution, 70 of 77 shapes
 at A=4. Defensible only because the row cap is a corpus-wide commitment already —
-if it is wrong it is wrong everywhere, which is <code>qou-fq0f</code>'s question, not this
+if it is wrong it is wrong everywhere, which is <a href="../qou-fq0f/"><code>qou-fq0f</code></a>'s question, not this
 probe's. ⁴He magnitude nearly doubles.</p>
 <h2>Work</h2>
 <ul class="contains-task-list">
@@ -1250,8 +1250,8 @@ cross-atom assert holds.</li>
 <strong>2026-09-13</strong>, 7 sites, plus 4 more the fix exposed (below).</li>
 </ul>
 <p>Option from the decision analysis in <a href="../docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md"><code>docs/audits/2026-09-07-magnus-omega2-weight-family-analysis.md</code></a>.
-Parent question: <code>qou-za3q</code>. Sibling options: <code>qou-q2q7</code> (A), <code>qou-94yt</code> (B),
-<code>qou-smvw</code> (C), <code>qou-ia4w</code> (D), <code>qou-gba1</code> (E).</p>
+Parent question: <a href="../qou-za3q/"><code>qou-za3q</code></a>. Sibling options: <a href="./"><code>qou-q2q7</code></a> (A), <a href="../qou-94yt/"><code>qou-94yt</code></a> (B),
+<a href="../qou-smvw/"><code>qou-smvw</code></a> (C), <a href="../qou-ia4w/"><code>qou-ia4w</code></a> (D), <a href="../qou-gba1/"><code>qou-gba1</code></a> (E).</p>
 <p><strong>Shared measured context</strong> (none of this is fitted):</p>
 <ul>
 <li>
@@ -1261,7 +1261,7 @@ normalised trace and its scale grows ~600× from A=2 to A=4.</p>
 </li>
 <li>
 <p>Plancherel puts <strong>81.8 %</strong> of its H₆ mass on ≥3-row shapes; the Wenzl row cap
-(level r = 2, <code>qou-fq0f</code>) puts <strong>0 %</strong> there. <strong>62.4 %</strong> of the Plancherel
+(level r = 2, <a href="../qou-fq0f/"><code>qou-fq0f</code></a>) puts <strong>0 %</strong> there. <strong>62.4 %</strong> of the Plancherel
 |contribution| at A=2 comes from shapes Wenzl annihilates.</p>
 </li>
 <li>
@@ -1269,7 +1269,7 @@ normalised trace and its scale grows ~600× from A=2 to A=4.</p>
 &#x3C; 0 under both, on all three atoms". THAT IS FALSE</strong>, and it is the premise
 every option below was weighed against. It was measured on 2026-09-07 from a
 robustness run whose triton and ⁴He sources predated the 2026-09-05 ordering
-ruling (<code>qou-hu1f</code>). Regenerated on the canonical borromean word:</p>
+ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>). Regenerated on the canonical borromean word:</p>
 <pre><code>atom      Plancherel      Wenzl (headline)     agree?
 deuteron   -15.095          -6.921              yes
 triton      +2.470         -13.931              NO
@@ -1333,7 +1333,7 @@ already committed, measured independently, in
 each probe's own witness.</p>
 <p>Whoever picks this up should run the two with a multi-hour budget rather than a
 session's tail — or, better, profile them first: a 40-minute H₉ probe is itself
-worth a look, and <code>qou-4383</code> independently found <code>atomic_tr_m_helium4.py</code> and
+worth a look, and <a href="../qou-4383/"><code>qou-4383</code></a> independently found <code>atomic_tr_m_helium4.py</code> and
 <code>binding_combiner_markov_peel_fallback.py</code> exceeding 1200 s, so slow producers
 in this tree are a pattern rather than a one-off.</p>
 <h2>CLOSED 2026-09-13 — a948fb50789</h2>
@@ -1348,7 +1348,7 @@ Correcting them surfaced:</p>
 "leaves the sign of P_total unchanged". True at A=2, <strong>false at A=3 and A=4</strong>
 — written when the first robustness run reported all-atoms robustness off a
 pre-ruling triton source. Now ONE shared module,
-<code>computations/deltalambda/magnus_weight_family_note.py</code>, whose per-atom
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/magnus_weight_family_note.py"><code>computations/deltalambda/magnus_weight_family_note.py</code></a>, whose per-atom
 agree/disagree clause is <strong>computed from the run</strong>. Three copies of a claim
 is how two of them stay wrong.</p>
 </li>
@@ -1406,13 +1406,13 @@ since it is a statement about a commutator's trace pairing. Type-checks at
 were fixed by siblings before this session; triton completed <strong>twice</strong> here at
 ~40 min, and its witness now carries the headline arm. Two things worth knowing:</p>
 <ul>
-<li><strong>The cache stamp hashes the whole source file</strong> (deliberately — <code>qou-z3q9</code>),
+<li><strong>The cache stamp hashes the whole source file</strong> (deliberately — <a href="../qou-z3q9/"><code>qou-z3q9</code></a>),
 so <em>every</em> edit to the triton probe, comment-only included, costs a full
 30/30 recompute. Batch edits before re-running.</li>
 <li><strong>The sparse route is ~87× faster on the same H₉ sweep</strong>: <code>he4 --gate</code> does
 all 30 partitions in <strong>27.5 s</strong> against the dense probe's ~40 min, exact to
 9.08e-60. The dense triton probe is a slow producer with a drop-in
-replacement already in the tree. Worth a bean under <code>qou-4383</code>; not opened
+replacement already in the tree. Worth a bean under <a href="../qou-4383/"><code>qou-4383</code></a>; not opened
 here because it is a performance change, not this bean's correctness one.</li>
 </ul>
 <h3>⁴He is NOT regenerated</h3>

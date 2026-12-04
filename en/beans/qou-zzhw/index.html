@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T21:40:00Z">2026-08-08 21:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:11:06Z">2026-11-28 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Surfaced while draining <code>QOU/QuantumBloch/PentagonUvCommutation.lean</code> (bean
-qou-rc7b). Flagging rather than silently greening it.</p>
+<a href="../qou-rc7b/">qou-rc7b</a>). Flagging rather than silently greening it.</p>
 <h2>The issue</h2>
 <p><code>pentagon_uv_commutation_inter_level_placeholder</code> concludes</p>
 <pre><code>u * v = q • (v * u) ∨ True
@@ -1255,24 +1255,24 @@ carry an honest cited gap. Turns a content-free theorem into a tracked one.</li>
 scanner records it as exempt-but-tracked rather than flagging it every run.</li>
 </ul>
 <p>Recommend recipe 3: the statement the docstring describes is precise, and a
-cited <code>sorry</code> is strictly more informative than <code>∨ True</code>. Per qou-2tkh §8, run
+cited <code>sorry</code> is strictly more informative than <code>∨ True</code>. Per <a href="../qou-2tkh/">qou-2tkh</a> §8, run
 the small-instance check on it first — a placeholder that has never been
 evaluated is exactly where a false statement hides.</p>
 <h2>Not done here</h2>
 <p>The drain commit fixes only the three <em>compile</em> defects. The vacuity is
 untouched, deliberately: changing what a theorem asserts is a claim change and
 belongs to the author, not to a build-drain pass.</p>
-<h2>Round 51 Progress (PR #8206)</h2>
+<h2>Round 51 Progress (<a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Removed vacuous <code>u * v = q • (v * u) ∨ True := by exact Or.inr trivial</code> placeholder in <code>QOU/QuantumBloch/PentagonUvCommutation.lean</code> (PR #8206, HEAD <code>aecfe3f528c442bfb5e105f53d801fa139604119</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Removed vacuous <code>u * v = q • (v * u) ∨ True := by exact Or.inr trivial</code> placeholder in <code>QOU/QuantumBloch/PentagonUvCommutation.lean</code> (<a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>, HEAD <a href="https://github.com/litlfred/qou/commit/aecfe3f528c442bfb5e105f53d801fa139604119"><code>aecfe3f528c442bfb5e105f53d801fa139604119</code></a>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Proved Step 1 (<code>hatV_pair_commutes_of_farCommuting</code>), Step 3 (<code>hatV_braid_quadratic_swap</code>), Step 4 (<code>PentagonInterLevelDescent</code>, <code>pentagon_uv_commutation_on_transient</code>, <code>pentagon_uv_commutation_inter_level</code>), and concrete <code>2 × 2</code> Weyl-pair model (<code>weylU_mul_weylV_eq_q_smul</code>, <code>weylU_mul_weylV_ne_comm</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified 80-dps <code>mpmath</code> witness <code>round51-devacuify-6qbv.witness.json</code> (<code>allPassed: true</code>, <code>0</code> float64 values) and <code>0</code> findings across all 6 vacuity audits.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8206.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>.</li>
 </ul>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, branch claude/honesty-audits-2026-11-21)</h2>
 <ul>
 <li>
-<p>Verified on main 2ae54ab40: the <code>∨ True</code> placeholder is gone from <code>QOU/QuantumBloch/PentagonUvCommutation.lean</code> (only the module docstring quotes it). PR #8206 itself was closed unmerged; the replacement is on main.</p>
+<p>Verified on main 2ae54ab40: the <code>∨ True</code> placeholder is gone from <code>QOU/QuantumBloch/PentagonUvCommutation.lean</code> (only the module docstring quotes it). <a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a> itself was closed unmerged; the replacement is on main.</p>
 </li>
 <li>
 <p><strong>New finding on the replacement (disclosure, not changed):</strong> <code>pentagon_uv_commutation_inter_level</code> concludes <code>u * v = q • (v * u)</code> from the structure field <code>residual_in_descended</code> (τ̂ R_q = R_q) plus the hypothesis <code>hker</code> (τ̂ R_q = 0). Together these say R_q = 0, which is the conclusion restated, so the headline theorem derives nothing beyond its inputs (§3b-cond item 5 shape, carried by a hypothesis rather than a class field). <code>pentagon_uv_commutation_on_transient</code> is the same: it holds because the residual is assumed to lie in the image of τ̂. Steps 1 and 3 (<code>hatV_pair_commutes_of_farCommuting</code>, <code>hatV_braid_quadratic_swap</code>) and the 2×2 Weyl model are genuine. Not touched: changing what the theorem asserts is a claim change.</p>
@@ -1281,7 +1281,7 @@ belongs to the author, not to a build-drain pass.</p>
 <p>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10039</code> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <code>76620063e877</code>) onto <code>origin/main</code> at <code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10039"><code>#10039</code></a> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/76620063e877"><code>76620063e877</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/a5ab6bcab40795fc95bf31d1769c43497e3c939c"><code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code></a> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

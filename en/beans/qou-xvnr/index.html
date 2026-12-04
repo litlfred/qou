@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Exposed 2026-08-23 re-running the <code>load_q_50dps</code> callers (PR #5494).</p>
+<p>Exposed 2026-08-23 re-running the <code>load_q_50dps</code> callers (<a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>).</p>
 <pre><code>I1_polynomial_identity            0.0 -> 7.2445e-71   expected 0.0, tolerance=None
 I2_g_equals_inverse_deformed_eig  0.0 -> 4.5278e-72   expected 0.0, tolerance=None
 </code></pre>
@@ -1229,7 +1229,7 @@ tolerance at the precision floor (the sibling assertions in this corpus use
 <code>tolerance=1e-40</code>).</p>
 <p>Fix: give both a tolerance rather than 'fixing' the number. Do <strong>not</strong> widen
 anything else — the value is correct, the comparison is what is wrong.</p>
-<h2>DONE 2026-08-23 — fixed at the producer, PR #5494 (<code>0d97cb2c</code>)</h2>
+<h2>DONE 2026-08-23 — fixed at the producer, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a> (<a href="https://github.com/litlfred/qou/commit/0d97cb2c"><code>0d97cb2c</code></a>)</h2>
 <p>Confirmed the diagnosis by reading <code>Assertion.passed</code>: with <code>tolerance=None</code>
 it falls through to <strong>string equality</strong> (<code>self.computed == self.expected</code>),
 so <code>"7.2445e-71" == "0.0"</code> is False. I1/I2 passed only while the residual
@@ -1253,10 +1253,10 @@ and re-running did <strong>not</strong> repair it: the builder refreshed
 the payload was unchanged, and the guard compares against what is on
 disk — so it went <strong>silent</strong> rather than re-flagging the weak record it
 had just warned about. Only deleting the witness and re-running restored
-the true block. Opened as <code>qou-dc0n</code>.</li>
+the true block. Opened as <a href="../qou-dc0n/"><code>qou-dc0n</code></a>.</li>
 <li><strong>This bean's own id is doubly claimed</strong> — <code>qou-a9li--em-linking- crossing-number-minimisation-crux-from.md</code> and this file. Appending by
 <code>ls .beans | grep ^qou-a9li -- | head -1</code> landed in the WRONG one and
-had to be reverted. A live instance of <code>qou-uoad</code>, hit minutes after
+had to be reverted. A live instance of <a href="../qou-uoad/"><code>qou-uoad</code></a>, hit minutes after
 writing that bean up.</li>
 <li><code>pyhecke_native</code> 0.9.0 <strong>is</strong> importable in this container, and cargo +
 maturin are both present. AGENTS.md's project-structure note implies a

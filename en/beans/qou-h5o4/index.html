@@ -1216,18 +1216,18 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Done</h2>
-<p><code>computations/test_homfly_skein_vs_ocneanu_su2.py</code>. The production engine
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/test_homfly_skein_vs_ocneanu_su2.py"><code>computations/test_homfly_skein_vs_ocneanu_su2.py</code></a>. The production engine
 <code>homfly_ocneanu_trace.homfly_signed_su2</code> was validated only against the
 2-strand torus family plus the figure-eight (its own <code>_spanning_set</code> /
 <code>_holdout_set</code>). The exact two-variable engine <code>homfly_skein_braid.homfly</code> is
 defined on arbitrary words. Nothing compared them -- the same omission that
-produced <code>qou-7ue5</code>.</p>
+produced <a href="../qou-7ue5/"><code>qou-7ue5</code></a>.</p>
 <p><strong>Specialisation</strong>: <code>s = sqrt(q0)</code>, <code>v = a = s^2</code>, <code>z = s - 1/s</code>.
 <code>P(v,z)</code> at that point == <code>homfly_signed_su2(..., framed=False)</code>.</p>
 <p><strong>Result: 17 words agree, worst |delta| = 5.554e-40</strong> at 70 dps working
 precision (mpmath end to end, so that tracks the arithmetic, not a float64
 floor). Coverage now includes 3-, 4- and 5-strand mixed-sign words and the
-<code>6_1</code> word from <code>qou-dr8m</code> -- the region the engine is used in and its own
+<code>6_1</code> word from <a href="../qou-dr8m/"><code>qou-dr8m</code></a> -- the region the engine is used in and its own
 validation never reached.</p>
 <p>Parts: A specialisation agreement; B the engine's own framing relation
 <code>unframed = a^w * framed</code> (exact, 0.0 -- pins the writhe convention that
@@ -1258,7 +1258,7 @@ only even z-degrees; odd ones need multi-component links (parity c-1).
 Added Hopf+/Hopf-/(2,4) torus link, and the assertion now demands >= 3.</li>
 </ul>
 <h2>Merged</h2>
-<p>PR #5898, rebase-merged to main 2026-08-28 as 115e860ea. Three commits land
+<p><a href="https://github.com/litlfred/qou/pull/5898">PR #5898</a>, rebase-merged to main 2026-08-28 as 115e860ea. Three commits land
 as a linear sequence per AGENTS.md rule 8.</p>
 <p>Re-verified on the post-rebase head (68936891c) before merging — the earlier
 run predated a 12-commit rebase onto main, so the checklist would otherwise

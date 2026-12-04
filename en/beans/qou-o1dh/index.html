@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Re-analysis through the GB filtration and the jet tower</h2>
-<p>Probe: <code>computations/probes/alpha_residual_gb_jet_bodyorder_probe.py</code> (4
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/alpha_residual_gb_jet_bodyorder_probe.py"><code>computations/probes/alpha_residual_gb_jet_bodyorder_probe.py</code></a> (4
 assertions, all passing). Owner steer: redo the α-residual analysis on the full
 tower with the Gröbner-base filtration and the jet.</p>
 <h3>How the two filtrations meet</h3>
@@ -1230,13 +1230,13 @@ length <code>ℓ(w)</code>, with</p>
 the GB grade are locked mod 2. Verified against the corpus's own certificate for
 <code>σ₁³ ∈ H₂</code>: grade 1 carries <code>q²−1+q⁻² = h²+1</code> (even, <code>g+L = 4</code>), grade 0 carries
 <code>h</code> (odd, <code>g+L = 3</code>).</p>
-<p><strong>So the ℏ_q expansion of <code>qou-zrx2</code> IS the GB filtration read by grade.</strong> At
+<p><strong>So the ℏ_q expansion of <a href="../qou-zrx2/"><code>qou-zrx2</code></a> IS the GB filtration read by grade.</strong> At
 <code>q = 1</code>, <code>h = 0</code>, every descending term dies, <code>H_n(q) → ℂ[S_n]</code>, and the trace
 becomes a permutation character — which is exactly the derived floor
 <code>c₀(A) = 2^{−A} − 2^{1−2A}</code>. The floor is the top-grade associated graded,
 nothing more exotic. That closes the conceptual gap between the two beans.</p>
 <p><em>(<code>GBFiltrationCollapsesAtE2</code> is now a <code>def</code>, not an <code>instance</code> — fixed
-2026-08-24 under <code>qou-fngs</code> — so downstream theorems taking it are genuinely
+2026-08-24 under <a href="../qou-fngs/"><code>qou-fngs</code></a> — so downstream theorems taking it are genuinely
 conditional. Checked, not assumed.)</em></p>
 <p><strong>Jet tower</strong> (<code>binding_manybody_jet_filtration.py</code>):</p>
 <pre><code>B(K) = Σ_{n=2}^{A} m_e·a_D^{(n)}·w_n(K),   a_D^{(n)} = lw(n−1) = (1/n)Σ_{λ⊢n} dim_q V_λ
@@ -1302,7 +1302,7 @@ reproduce ⁴He.</p>
 distinguish ⁴He from any other 4-body cluster.</li>
 <li>The GB filtration grades a <strong>word</strong> by Coxeter length; its <code>q→1</code> graded piece
 is a permutation character whose floor depends <strong>only on <code>A</code></strong> — ³H and ³He
-agree exactly, as do ⁵Li and ⁵He (<code>qou-zrx2</code>).</li>
+agree exactly, as do ⁵Li and ⁵He (<a href="../qou-zrx2/"><code>qou-zrx2</code></a>).</li>
 <li>So <strong>every isotope- and α-specific fact lives entirely in <code>w_n(K)</code></strong>, the
 undetermined factor. The filtrations organise the expansion; they do not
 populate it.</li>
@@ -1327,7 +1327,7 @@ test.</p>
 derives it.</strong> What it <em>can</em> be held to is the <strong>shape</strong>: a body-order profile
 peaking at <code>n = 3</code>. That is a check the jet tower currently fails at unit weight,
 and the <code>w₄/w₃</code> bound turns it into a target.</p>
-<h2>Consequences for <code>t7qv</code></h2>
+<h2>Consequences for <a href="../t7qv/"><code>t7qv</code></a></h2>
 <ol>
 <li>The "4-body α-unit magnitude" gate is aimed at ~21 MeV; the four-body term is
 ~4.8 MeV. <strong>The gate's target should be restated</strong>, and most of what it was

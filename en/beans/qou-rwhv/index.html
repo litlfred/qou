@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:39:42Z">2026-08-30 09:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:21Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Where this came from</h2>
-<p>The owner uploaded six cluster-expansion PDFs on 2026-08-30 (commit <code>a12f83c4cd</code>)
-after being asked whether the b3 question needed literature. Ingested by PR #6152.</p>
+<p>The owner uploaded six cluster-expansion PDFs on 2026-08-30 (commit <a href="https://github.com/litlfred/qou/commit/a12f83c4cd"><code>a12f83c4cd</code></a>)
+after being asked whether the b3 question needed literature. Ingested by <a href="https://github.com/litlfred/qou/pull/6152">PR #6152</a>.</p>
 <h2>The finding</h2>
-<p><code>library/s10955-022-02992-6/</code> (Jansen &#x26; Kolesnikov, <em>Cluster Expansions:
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/library/s10955-022-02992-6"><code>library/s10955-022-02992-6/</code></a> (Jansen &#x26; Kolesnikov, <em>Cluster Expansions:
 Necessary and Sufficient Convergence Conditions</em>, J. Stat. Phys. 189:33, 2022)
 carries in §3.1 the classical <strong>alternating-sign property of the Ursell
 functions</strong>, <code>phi^T_n = (-1)^n |phi^T_n|</code>, valid for a <strong>non-negative (purely
@@ -1268,9 +1268,9 @@ That identification is the concrete next measurement.</p>
 </blockquote>
 <h2>Scope</h2>
 <p>Scope-(a). A literature identification and a question. No derivation, no
-refutation, no magnitude — the 6-14x gap on <code>b3_sym</code> (qou-9v7t) is untouched.</p>
-<p>Audit: <code>docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md</code>
-Parent question: <code>qou-brng</code> (the linking-vs-self-energy amplitude assignment).</p>
+refutation, no magnitude — the 6-14x gap on <code>b3_sym</code> (<a href="../qou-9v7t/">qou-9v7t</a>) is untouched.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md"><code>docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md</code></a>
+Parent question: <a href="../qou-brng/"><code>qou-brng</code></a> (the linking-vs-self-energy amplitude assignment).</p>
 <hr>
 <h1>🛑 RESOLVED, AND THE SIGN ABOVE IS WRONG (same day, 2026-08-30)</h1>
 <p><strong>Everything above this line asserted <code>phi^T_3 &#x3C;= 0</code> and is retracted.</strong> The
@@ -1306,7 +1306,7 @@ obstruction.</strong> Restoring the alternation gives <code>b3 = +phi^T_3 > 0</c
 chi      0.6126880371        2.2511              1.578              1.245
 probe-2  0.5082297894        2.7439              1.924              1.518
 </code></pre>
-<p>Right sign, within <strong>1.25x-1.92x</strong>. The chirality-weighted-trace family (qou-9v7t)
+<p>Right sign, within <strong>1.25x-1.92x</strong>. The chirality-weighted-trace family (<a href="../qou-9v7t/">qou-9v7t</a>)
 sits <strong>6-14x short</strong> on the same quantity. This is a <strong>postdiction of a magnitude,
 not a derivation</strong>, and the over-shoot is real (25% against the triton anchor at
 the chi typing).</p>
@@ -1321,23 +1321,23 @@ relation. <code>rebenko2022virial</code> is the relevant setting note — it wor
 <strong>canonical</strong> (fixed particle number) ensemble, which is what matches a nucleus.</p>
 <p>Nothing here refutes <code>MayerThreeBodySign</code> or <code>PairwiseCumulantVanishing</code>; every
 statement in both remains true of the object it is about.</p>
-<p>Producer: <code>computations/probes/ursell_alternation_sign_identity_probe.py</code>, 6/6.
-Audit rewritten: <code>docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md</code></p>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ursell_alternation_sign_identity_probe.py"><code>computations/probes/ursell_alternation_sign_identity_probe.py</code></a>, 6/6.
+Audit rewritten: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md"><code>docs/audits/2026-08-30-ursell-alternating-sign-and-the-b3-obstruction.md</code></a></p>
 <hr>
 <p><strong>Takeover 2026-09-12</strong> (session claude/ursell-partition-function-b3-2026-09-12). Attacking §"What would settle it": exhibit (or refute) the trace-side partition function whose Mayer expansion has the corpus b3 as its third Ursell coefficient — polymer set, weight g = mu_bond − 1, compatibility, canonical ensemble. Formalize-first Lean under QOU/MassTheory/, then an exact probe under computations/, then audit doc 2026-09-12-ursell-partition-function-for-b3.md.</p>
 <hr>
-<h1>🛑 RESOLVED AGAIN 2026-09-12 — the partition function exists, and it REVERSES the sign reading above (PR #7198)</h1>
+<h1>🛑 RESOLVED AGAIN 2026-09-12 — the partition function exists, and it REVERSES the sign reading above (<a href="https://github.com/litlfred/qou/pull/7198">PR #7198</a>)</h1>
 <p><strong>The answer to §"What would settle it".</strong> Polymer set = the nucleons of one fixed nucleus; hard-core activity <code>z_i</code> per site; pair weight <code>mu_e = z_D + d_e</code> = the interface-letter trace (0.61269 pp / 0.50823 pn / 0.40363 nn, proton pin, convention D); Mayer variable <code>g = mu − 1</code>; compatibility = the Mayer graph expansion on the word's bond set; ensemble = <strong>grand canonical over the sub-clusters</strong> of the fixed nucleus:
 <code>Xi_S(z) = SUM_{T ⊆ S} z^T PROD_{e ⊆ T} mu_e</code>, with <code>PROD mu = tr_M(atom)/tr_M(free)</code> re-measured on the LIVE alternating-core word to 2.5e-60 at A = 2,3,4. <code>ln Xi = SUM z^T phi^T_T</code> verified symbolically through n = 4. The corpus cumulants are Boolean-lattice inversions of <code>1 − Z</code> (= minus the no-isolated-vertex graph sum); the Ursell functions are partition-lattice inversions of <code>Z</code> (connected graphs); they coincide iff n ≤ 3, and at n = 4 differ by exactly the three perfect matchings (<code>b4corpus_eq</code>). That is the closed form of the 400/400 + 200/200 above.</p>
 <p><strong>The sign.</strong> <code>B = −alpha ln(Xi/Xi_free)</code> has Mayer coefficients <code>−phi^T_T</code> at EVERY order, so the corpus's <code>b2 = −phi2 > 0</code>, <code>b3 = −phi3 &#x3C; 0</code> <strong>is the Mayer expansion</strong>. <code>phi^T_3 > 0</code> on (0,1)³ strictly (<code>phi3_pos</code>), hence <code>b3 &#x3C; 0</code> for every triple — <strong>no 2/3 threshold</strong> (<code>b3(f,f,f) = −(1−f)²(f+2)</code>). The "restore (−1)^(n−1)" prescription in the section above is EXACTLY the same expansion at negative activity <code>z → −z</code> (<code>restored_eq_neg_activity</code>) and names no ensemble; it chose one sign per order against the data. <strong>§"The consequence" above is withdrawn.</strong> The fixed-A (canonical) partition function is the top coefficient <code>Z_S</code>, whose log is exactly pairwise (ln-cumulant 1e-60) — <code>PairwiseCumulantVanishing</code> and <code>MayerThreeBodySign</code> are the canonical / grand-canonical faces of one lattice gas, neither with a sign error.</p>
 <p><strong>Magnitudes, no fit, sign WRONG at both:</strong> Mayer 3rd coefficient at the live chain bonds, alpha-scaled: <strong>−1.2277 MeV (3H)</strong> vs AME +1.8081; <strong>−0.7973 MeV (3He)</strong> vs AME +1.0443 (68–83 % in magnitude). The 2.2511 / 2.7439 MeV above reproduce exactly and are negative-activity coefficients.</p>
 <p><strong>Scope (b), invariant = Ursell alternation on (0,1).</strong> Not excluded (scope a): an attractive Mayer channel (a letter with trace > 1 — none in the production word, measured), or a non-Mayer assembly. Per-block <code>chi_lambda</code> ratios are NOT the bond factor (worst dev 1.45 on 2H): the identification is tr_M-only.</p>
-<p>Lean <code>QOU/MassTheory/UrsellPartitionFunctionB3.lean</code> — lean-direct exit 0, 13 decls, no sorryAx. Probe <code>computations/probes/ursell_partition_function_for_b3_probe.py</code> 11/11. Audit <code>docs/audits/2026-09-12-ursell-partition-function-for-b3.md</code>. <code>MayerThreeBodySign.lean</code> docstring re-scoped on the same branch; AGENTS.md bullet 4 wording proposed in the PR body.</p>
-<p><strong>Still open:</strong> the extensive term itself (<code>qou-brng</code>) — this closes the vocabulary question, not the magnitude.</p>
+<p>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/UrsellPartitionFunctionB3.lean"><code>QOU/MassTheory/UrsellPartitionFunctionB3.lean</code></a> — lean-direct exit 0, 13 decls, no sorryAx. Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ursell_partition_function_for_b3_probe.py"><code>computations/probes/ursell_partition_function_for_b3_probe.py</code></a> 11/11. Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-ursell-partition-function-for-b3.md"><code>docs/audits/2026-09-12-ursell-partition-function-for-b3.md</code></a>. <code>MayerThreeBodySign.lean</code> docstring re-scoped on the same branch; AGENTS.md bullet 4 wording proposed in the PR body.</p>
+<p><strong>Still open:</strong> the extensive term itself (<a href="../qou-brng/"><code>qou-brng</code></a>) — this closes the vocabulary question, not the magnitude.</p>
 <h2>2026-09-13 — cluster-expansion primary literature is now HELD; state what it is precisely</h2>
 <p>This bean's scope-(b) exclusion rests on <em>"invariant = Ursell alternation on
 (0,1)"</em>, sourced to a 2022 survey. The <code>library/</code> ingestion of merge
-<code>3cb26d4b9f8</code> adds primary sources in that lineage, now reachable by
+<a href="https://github.com/litlfred/qou/commit/3cb26d4b9f8"><code>3cb26d4b9f8</code></a> adds primary sources in that lineage, now reachable by
 corpus-grep path 5. <strong>Measured per document (files containing the name, not hit
 counts):</strong></p>
 <table>
@@ -1352,14 +1352,14 @@ counts):</strong></p>
 </thead>
 <tbody>
 <tr>
-<td><code>library/arxiv-1303.6444v3/</code> (<em>Virial Expansion Bounds</em>)</td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1303.6444v3"><code>library/arxiv-1303.6444v3/</code></a> (<em>Virial Expansion Bounds</em>)</td>
 <td>14</td>
 <td>2</td>
 <td><strong>0</strong></td>
 <td>14</td>
 </tr>
 <tr>
-<td><code>library/arxiv-math-ph-0605041v2/</code> (Fernández–Procacci)</td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-math-ph-0605041v2"><code>library/arxiv-math-ph-0605041v2/</code></a> (Fernández–Procacci)</td>
 <td>3</td>
 <td>2</td>
 <td>1</td>
@@ -1374,25 +1374,25 @@ appears in exactly <strong>one</strong> file across both. The alternation itself
 located here and this note does not claim it was. A triage pass characterised
 these as carrying "Groeneveld and Ursell"; on measurement that is true of one
 document, not both.</p>
-<p>Separately, <code>library/arxiv-nucl-th-0507033v2/</code> (<em>Cluster Formation and the
+<p>Separately, <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-nucl-th-0507033v2"><code>library/arxiv-nucl-th-0507033v2/</code></a> (<em>Cluster Formation and the
 Virial EOS of Low-Density Nuclear Matter</em>, 19 sections) was flagged as on-point
 for the canonical-ensemble setting. It is topically adjacent and carries
 <strong>none</strong> of Groeneveld / Ursell / Penrose — useful for the nuclear-matter
 framing, not for the invariant.</p>
 <p><strong>Also correcting a claim of mine from earlier in this session</strong>, which the
-scheduled check-in for #7255 still carried in its standing prompt: I said
+scheduled check-in for <a href="https://github.com/litlfred/qou/issues/7255">#7255</a> still carried in its standing prompt: I said
 Groeneveld <em>"is not in <code>library/</code>"</em> and made that the precondition for attacking
-<code>qou-q8vl</code>'s remaining item. It was wrong then (I had run only the <code>INDEX.md</code>
+<a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s remaining item. It was wrong then (I had run only the <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>
 tier, which is one line per <strong>document</strong> — a body-text term can never appear
 there, so that tier structurally cannot answer the question), and there are now
 two more holdings besides. <code>UrsellPartitionFunctionB3.lean:73</code> already cited
 Jansen–Kolesnikov by DOI the whole time.</p>
 <p>Holding a source is a <strong>citation, not a derivation.</strong> §13a: stays open; the
-residual this bean names is still <code>qou-brng</code>, the extensive term.</p>
+residual this bean names is still <a href="../qou-brng/"><code>qou-brng</code></a>, the extensive term.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

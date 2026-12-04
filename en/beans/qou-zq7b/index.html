@@ -1216,21 +1216,21 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is open</h2>
-<p><code>computations/audits/tolerance_guard_bypass_audit.py</code> pass 2 runs
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/tolerance_guard_bypass_audit.py"><code>computations/audits/tolerance_guard_bypass_audit.py</code></a> pass 2 runs
 <code>ast.literal_eval</code> on the token after <code>"tolerance":</code> and skips anything that is
 not a literal. A producer whose assertion helper takes <code>tolerance</code> as a
 <strong>parameter</strong> is therefore invisible to it, however many floats reach it.</p>
 <h2>Why this is not hypothetical</h2>
-<p>On 2026-09-05, <code>3277607d39</code> re-ran <code>qbeta_ck_qholonomic_recurrence_test.py</code> on
+<p>On 2026-09-05, <a href="https://github.com/litlfred/qou/commit/3277607d39"><code>3277607d39</code></a> re-ran <code>qbeta_ck_qholonomic_recurrence_test.py</code> on
 <code>main</code>; its <code>gate(name, passed, computed, expected, tolerance, source)</code> helper
-re-emitted <code>1e-45</code>, <code>1e-12</code> and <code>1.1</code> as floats, undoing PR #5910's drain for
+re-emitted <code>1e-45</code>, <code>1e-12</code> and <code>1.1</code> as floats, undoing <a href="https://github.com/litlfred/qou/pull/5910">PR #5910</a>'s drain for
 that file. <strong>Pass 2 had reported the corpus LATENT-free at the time.</strong></p>
 <p>Pass 1 (the artifact scan) caught it — LIVE-DIRTY 1 — as did the raw-float64
 ratchet independently, REGRESSED <code>65 -> 67</code>. That is the division of labour the
 two passes exist for: the artifact check is the guarantee, the source check is
 only the early warning, and the early warning is the half that failed.</p>
-<p>Producer + artifact fixed in #6760 (<code>9ad50d8d9c</code>). This bean is the DETECTOR.</p>
-<h2>Measured surface (2026-09-05, <code>main</code> after #6760)</h2>
+<p>Producer + artifact fixed in <a href="https://github.com/litlfred/qou/issues/6760">#6760</a> (<a href="https://github.com/litlfred/qou/commit/9ad50d8d9c"><code>9ad50d8d9c</code></a>). This bean is the DETECTOR.</p>
+<h2>Measured surface (2026-09-05, <code>main</code> after <a href="https://github.com/litlfred/qou/issues/6760">#6760</a>)</h2>
 <p><strong>16</strong> hand-building files (<code>json.dump</code>, no <code>declared_tolerance</code> import) pass a
 non-literal tolerance. Most are already safe and must not be flagged:</p>
 <ul>
@@ -1245,20 +1245,20 @@ reports all five clean today</strong>, so this is prevention, not a live dirty c
 <h2>The trap to avoid building</h2>
 <p>A detector that flags all 16 would add eleven false positives to the one number
 this audit exists to keep honest — the same failure the taxonomy catalogues, and
-the reason it was deliberately NOT built inside #6760. It must key on what the
+the reason it was deliberately NOT built inside <a href="https://github.com/litlfred/qou/issues/6760">#6760</a>. It must key on what the
 helper's call sites actually pass (resolve the parameter to its arguments, and
 recognise the string-producing wrappers), not on "the token is not a literal".</p>
 <h2>Also to fix here</h2>
 <p><code>tolerance_guard_bypass_audit.py</code>'s new blind-spot section says <em>"Tracked in
-bean <code>qou-9tqx</code>"</em>. That bean is <strong>completed</strong>, so an open item points at a
+bean <a href="../qou-9tqx/"><code>qou-9tqx</code></a>"</em>. That bean is <strong>completed</strong>, so an open item points at a
 closed bean. Retarget it to this one.</p>
-<h2>BASELINE (2026-09-05, main <code>9ad50d8d9c</code>)</h2>
+<h2>BASELINE (2026-09-05, main <a href="https://github.com/litlfred/qou/commit/9ad50d8d9c"><code>9ad50d8d9c</code></a>)</h2>
 <pre><code>PYTHONPATH=computations:tools/qou-substrate/python \
   python3 computations/audits/tolerance_guard_bypass_audit.py --strict
 </code></pre>
 <p>-> exit 0; 3250 witnesses; LIVE-DIRTY 0; LATENT 0; UNRESOLVED 4.</p>
 <hr>
-<h2>CLOSED — <code>_source_unguarded_param</code>, PR #6816</h2>
+<h2>CLOSED — <code>_source_unguarded_param</code>, <a href="https://github.com/litlfred/qou/pull/6816">PR #6816</a></h2>
 <p>The detector resolves rather than pattern-matches, in three steps: an f-string
 or a call to a stringifier (<code>str</code>/<code>repr</code>/<code>format</code>/<code>mp.nstr</code>) is SAFE; a
 parameter is resolved to its function's <strong>call sites</strong> and each argument
@@ -1281,11 +1281,11 @@ measured only that. So the detector is calibrated against the real defect:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qbeta_ck_qholonomic_recurrence_test.py</code> at <code>3277607d39</code> (pre-fix)</td>
+<td><code>qbeta_ck_qholonomic_recurrence_test.py</code> at <a href="https://github.com/litlfred/qou/commit/3277607d39"><code>3277607d39</code></a> (pre-fix)</td>
 <td><strong>4</strong></td>
 </tr>
 <tr>
-<td>the same file after #6760</td>
+<td>the same file after <a href="https://github.com/litlfred/qou/issues/6760">#6760</a></td>
 <td><strong>0</strong></td>
 </tr>
 <tr>
@@ -1304,8 +1304,8 @@ fact pass guard-changing floats. That is prevention working, not a silent
 detector.</p>
 <h2>Also done</h2>
 <p><code>tolerance_guard_bypass_audit.py</code>'s blind-spot note said <em>"Tracked in bean
-<code>qou-9tqx</code>"</em> — completed — so an open item pointed at a closed bean. Retargeted.</p>
-<h2>BASELINE (2026-09-05, PR #6816 head <code>b3097ae73e</code>)</h2>
+<a href="../qou-9tqx/"><code>qou-9tqx</code></a>"</em> — completed — so an open item pointed at a closed bean. Retargeted.</p>
+<h2>BASELINE (2026-09-05, <a href="https://github.com/litlfred/qou/pull/6816">PR #6816</a> head <a href="https://github.com/litlfred/qou/commit/b3097ae73e"><code>b3097ae73e</code></a>)</h2>
 <pre><code>PYTHONPATH=computations:tools/qou-substrate/python \
   python3 computations/audits/tolerance_guard_bypass_audit.py --strict
 ... --selftest

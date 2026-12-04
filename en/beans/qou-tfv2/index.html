@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T11:05:30Z">2026-08-24 11:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found at BASELINE while converting <code>hecke_core_symbolic</code> to convention D
-(<code>qou-cds1</code>, PR #5622). <strong>Not caused by that conversion</strong> — the run below is on
+(<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a>). <strong>Not caused by that conversion</strong> — the run below is on
 an unmodified tree, before any edit.</p>
 <h2>The failure</h2>
 <pre><code>python3 computations/probes/ground_state_ordering_argmin_sweep.py
@@ -1276,23 +1276,23 @@ three, which suggests the disagreement scales with word length or with the
 number of <code>n</code>/<code>e</code> letters rather than being a flat factor.</p>
 <h2>Why it matters</h2>
 <p>The probe is one of the witness-emitting consumers of
-<code>computations/substrate/hecke_core_symbolic.py</code>, so it sits in the cone of the
-<code>qou-cds1</code> migration and could not be measured through it — it aborts before
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py"><code>computations/substrate/hecke_core_symbolic.py</code></a>, so it sits in the cone of the
+<a href="../qou-cds1/"><code>qou-cds1</code></a> migration and could not be measured through it — it aborts before
 producing anything to compare. It is currently contributing nothing.</p>
 <h2>Next honest step</h2>
 <p>Determine which side is wrong. The <code>corpus</code> side reads committed values; the
-<code>closed</code> side evaluates the closed form in-file. Given <code>qou-5t68</code> (a committed
+<code>closed</code> side evaluates the closed form in-file. Given <a href="../qou-5t68/"><code>qou-5t68</code></a> (a committed
 upstream 17–23% stale) the corpus side is not automatically the reference —
 establish which is authoritative before "fixing" either to match the other.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8407">#8407</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
 <h2>2026-11-28 — re-measured (session_01Qmmkt91SEt3Ws59KCeuxmR); code side fixed, witness refresh needs the owner</h2>
 <p>Fixed on main: the cross-check passes, worst rel 2.355e-55. Cause: before a24fdac8a1 ('excise C in the symbolic Hecke core', 2026-08-24 11:04Z), computations/substrate/hecke_core_symbolic.py still used convention C for z, which sets the TR_M_SYM weights [1,z,z,z^2,z^2,z^3] read by _phi1_from_ordering_sym; the probe's closed form had already moved to D (ground_state_ordering_argmin_sweep.py:93). At a24fdac8a1~1 the probe reproduces this bean's table exactly (worst 0.283831 FAIL); at a24fdac8a1, 9934a13 and main it passes. This bean was filed 96 s after that commit, against the tree just before it. Its 'not the convention' conclusion was wrong: the weights depend on word length, not one flat power of z.
 Still open: computations/ground-state-ordering-argmin-sweep.witness.json holds the old C-frame values (pn -0.92940 vs -0.67696 fresh), has no provenance stamp, and was run with max_A=16 (default 14). A fresh run moves every phi value and the A>=4 argmin/argmax tallies. Not committed; refreshing it is the owner's call. Claim released.</p>
 <h2>2026-12-03 — re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Unchanged since 2026-11-28. <code>computations/ground-state-ordering-argmin-sweep.witness.json</code> on main <code>7d3442341</code> still carries the C-frame <code>pn</code> closed_form <code>-0.92940083296317…</code>, <code>max_A 16</code> and no <code>scriptHash</code>. Its last commit (<code>de1c1558e</code>, 2026-12-02) was an unrelated bulk commit, not a refresh. Refreshing it moves every phi value, so it stays the owner's call. Stays <code>todo</code>.</p>
+<p>Unchanged since 2026-11-28. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ground-state-ordering-argmin-sweep.witness.json"><code>computations/ground-state-ordering-argmin-sweep.witness.json</code></a> on main <a href="https://github.com/litlfred/qou/commit/7d3442341"><code>7d3442341</code></a> still carries the C-frame <code>pn</code> closed_form <code>-0.92940083296317…</code>, <code>max_A 16</code> and no <code>scriptHash</code>. Its last commit (<a href="https://github.com/litlfred/qou/commit/de1c1558e"><code>de1c1558e</code></a>, 2026-12-02) was an unrelated bulk commit, not a refresh. Refreshing it moves every phi value, so it stays the owner's call. Stays <code>todo</code>.</p>
 
 
 </section>

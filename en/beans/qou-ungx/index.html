@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T04:32:25Z">2026-08-15 04:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:50Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-15 while chasing the <code>q*</code> blast radius (<code>qou-kh7e</code>, PR #5074).</p>
+<p>Found 2026-08-15 while chasing the <code>q*</code> blast radius (<a href="../qou-kh7e/"><code>qou-kh7e</code></a>, <a href="https://github.com/litlfred/qou/pull/5074">PR #5074</a>).</p>
 <h2>The gap</h2>
-<p><code>docs/coordination/ck-dk-canonical-registry.md</code> carries the human-readable rows;
-<code>docs/coordination/kernel-constraints-registry.json</code> is its machine-readable twin
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a> carries the human-readable rows;
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/kernel-constraints-registry.json"><code>docs/coordination/kernel-constraints-registry.json</code></a> is its machine-readable twin
 (the JSON even names the MD in an <code>authoritative_markdown</code> key). The validator
 <code>kernel_constraints_registry_validate.py</code> loads <strong>only the JSON</strong> and lints
 <code>docs/**/*.md</code> for conditional-decl citations. It <strong>never compares a row's JSON
@@ -1251,7 +1251,7 @@ details.bb-more > .bb-log-list {
 </tbody>
 </table>
 <p>KC22 is the worse one: that correction landed <strong>six days</strong> earlier and the JSON
-kept the withdrawn claim the whole time. Both are fixed in PR #5074 by hand.</p>
+kept the withdrawn claim the whole time. Both are fixed in <a href="https://github.com/litlfred/qou/pull/5074">PR #5074</a> by hand.</p>
 <p>This is the same failure mode the <code>q*</code> chase is about — a correction lands at one
 site and never reaches the consumers that restate it — but here the consumer is
 <strong>machine-readable and named authoritative</strong>, so an agent reading the JSON gets
@@ -1275,7 +1275,7 @@ wrong and requiring similarity would be noisy.</p>
 <h2>Implemented (2026-08-15, branch <code>claude/registry-r6-twin-drift-2026-08-15</code>)</h2>
 <p>R6 landed in <code>kernel_constraints_registry_validate.py</code>, split into three
 sub-checks because the scoped design needed one refinement: the <em>current</em>
-(post-#5074) JSON rows legitimately quote the withdrawn text inside the
+(post-<a href="https://github.com/litlfred/qou/issues/5074">#5074</a>) JSON rows legitimately quote the withdrawn text inside the
 <code>previously read here as established: "..."</code> idiom, so a bare substring
 assert would false-positive on the correct twin. Resolution: <strong>mention vs
 assertion</strong> — double-quoted segments of the JSON statement are masked
@@ -1294,30 +1294,30 @@ recorded).</li>
 violation. Option (b) taken: the idiom (strikethrough <strong>plus</strong> marker) is
 now stated in the §9 header, and KC21's row was brought into compliance.</li>
 </ul>
-<p>Regression-tested against reconstructed pre-#5074 KC21/KC22 statements
+<p>Regression-tested against reconstructed pre-<a href="https://github.com/litlfred/qou/issues/5074">#5074</a> KC21/KC22 statements
 (KC21→R6b; KC22→R6a+R6b) and the current twin (0 errors, 0 R6 warnings).
-Also fixed the one live missed §9f site the #5107 scoping found: the §9a
+Also fixed the one live missed §9f site the <a href="https://github.com/litlfred/qou/issues/5107">#5107</a> scoping found: the §9a
 glyph-table "what it is" cell still called <code>q*_S</code> "a third, decay-sector
 determination of q₀ (μ–p–Q_β three-way)"; now (H1)-conditional per §9f.</p>
 <p>Validator: default 0 errors / 3 pre-existing R5 warnings; <code>--lint-docs</code>
 adds 6 pre-existing doc-lint warnings (2026-06-05 scope doc); <code>--strict</code>
 fails on those 9 pre-existing warnings exactly as it did before R6 (R6
 contributes zero warnings on the current corpus).</p>
-<p>Left open here: nothing from this bean's scope. PR #4767 (unmerged) also
+<p>Left open here: nothing from this bean's scope. <a href="https://github.com/litlfred/qou/pull/4767">PR #4767</a> (unmerged) also
 uses the name "R6" for a different check (<code>doc_claims</code>) on its own branch;
 whichever lands second renumbers.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<a href="https://github.com/litlfred/qou/commit/38bc15fe7214bb6951d6acb18fa8c8d7d32d5225"><code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code></a>)</li>
 <li><strong>Action taken:</strong>
 <ul>
-<li>Verified R6 (<code>R6a</code>, <code>R6b</code>, <code>R6c</code> in <code>check_twin_drift</code>) is live in <code>docs/coordination/kernel_constraints_registry_validate.py</code> (<code>22 rows, 0 error(s), 0 R6 warning(s)</code>).</li>
-<li>Added <code>--self-test</code> / <code>--selftest</code> to <code>docs/coordination/kernel_constraints_registry_validate.py</code> regression-testing <code>check_twin_drift</code> on reconstructed pre-#5074 <code>KC21</code>/<code>KC22</code> drift cases, <code>R6c</code> idiom warning, quoted-withdrawal exemption, and the live registry, and excluded <code>.claude</code> from <code>docs_dir.rglob("*.md")</code>.</li>
+<li>Verified R6 (<code>R6a</code>, <code>R6b</code>, <code>R6c</code> in <code>check_twin_drift</code>) is live in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/kernel_constraints_registry_validate.py"><code>docs/coordination/kernel_constraints_registry_validate.py</code></a> (<code>22 rows, 0 error(s), 0 R6 warning(s)</code>).</li>
+<li>Added <code>--self-test</code> / <code>--selftest</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/kernel_constraints_registry_validate.py"><code>docs/coordination/kernel_constraints_registry_validate.py</code></a> regression-testing <code>check_twin_drift</code> on reconstructed pre-<a href="https://github.com/litlfred/qou/issues/5074">#5074</a> <code>KC21</code>/<code>KC22</code> drift cases, <code>R6c</code> idiom warning, quoted-withdrawal exemption, and the live registry, and excluded <code>.claude</code> from <code>docs_dir.rglob("*.md")</code>.</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a> merge and owner review.</li>
 </ul>
 <p>Verified on origin/main (8ec51e68547): R6a/R6b/R6c twin-drift validator and --self-test landed in docs/coordination/kernel_constraints_registry_validate.py (b9416b82d03; live --self-test exits 0).</p>
 

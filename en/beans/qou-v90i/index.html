@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while re-baselining <code>qou-1c4y</code>; measurement +
+<p>Found while re-baselining <a href="../qou-1c4y/"><code>qou-1c4y</code></a>; measurement +
 <code>computations/audits/q0_muon_population_partition.py --list-contradictions</code>,
-audit <code>docs/audits/2026-08-22-q0-migration-worklist-partition.md</code>.</p>
+audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-22-q0-migration-worklist-partition.md"><code>docs/audits/2026-08-22-q0-migration-worklist-partition.md</code></a>.</p>
 <p>Five producers are declared <code>physical_proton</code> in <code>q0_anchor_manifest.json</code>
 yet bind q0 straight out of the <strong>muon-anchored</strong>
 <code>q-pinning-50-digit.witness.json</code>, never importing <code>q_parameter</code>. Confirmed
@@ -1263,7 +1263,7 @@ recording the muon value.</p>
 <h2>Why this matters beyond the five</h2>
 <p>A mechanical "re-pin everything declared <code>physical_proton</code>" would have
 <strong>broken</strong> <code>q_beta_form_a_n1_extension</code>, which deliberately wants the
-ideal CAL-2 pin. That is the same class of failure as <code>qou-m9xp</code> (the
+ideal CAL-2 pin. That is the same class of failure as <a href="../qou-m9xp/"><code>qou-m9xp</code></a> (the
 first sweep attempt, which broke main for 208 producers). Two of five
 here need the <em>manifest</em> changed or a human call, not the code — so the
 per-file read is load-bearing, not ceremony.</p>
@@ -1364,22 +1364,22 @@ against the anchor-defining witness:</p>
 </thead>
 <tbody>
 <tr>
-<td>08-11 <code>c3a7e16856</code></td>
+<td>08-11 <a href="https://github.com/litlfred/qou/commit/c3a7e16856"><code>c3a7e16856</code></a></td>
 <td><strong>muon</strong></td>
 <td>stamp muon, data muon — consistent</td>
 </tr>
 <tr>
-<td>08-15 <code>9a9c6b31c7</code></td>
+<td>08-15 <a href="https://github.com/litlfred/qou/commit/9a9c6b31c7"><code>9a9c6b31c7</code></a></td>
 <td><strong>proton</strong> ← <em>re-pinned</em></td>
 <td>stamp proton, data proton — <em>looks migrated</em></td>
 </tr>
 <tr>
-<td>08-19 <code>2e4745448d</code></td>
+<td>08-19 <a href="https://github.com/litlfred/qou/commit/2e4745448d"><code>2e4745448d</code></a></td>
 <td><strong>muon</strong> restored</td>
 <td>—</td>
 </tr>
 <tr>
-<td>08-19 <code>da2968cc33</code></td>
+<td>08-19 <a href="https://github.com/litlfred/qou/commit/da2968cc33"><code>da2968cc33</code></a></td>
 <td>muon</td>
 <td>stamp proton, data <strong>muon again</strong> — contradiction</td>
 </tr>
@@ -1387,8 +1387,8 @@ against the anchor-defining witness:</p>
 </table>
 <p>The 08-15 sweep appeared to migrate them correctly <strong>only because it re-pinned
 <code>q-pinning-50-digit.witness.json</code> itself</strong> — the move AGENTS.md constraint 1
-forbids, and the one that broke main for 208 producers (<code>qou-m9xp</code>). When
-<code>2e4745448d</code> restored the muon anchor, every direct reader reverted to muon
+forbids, and the one that broke main for 208 producers (<a href="../qou-m9xp/"><code>qou-m9xp</code></a>). When
+<a href="https://github.com/litlfred/qou/commit/2e4745448d"><code>2e4745448d</code></a> restored the muon anchor, every direct reader reverted to muon
 data on its next run while the migration kept stamping <code>proton</code>.</p>
 <p><strong>General statement:</strong></p>
 <blockquote>
@@ -1399,8 +1399,8 @@ stamping it proton from the manifest always manufactures a contradiction.
 <strong>The only fix is to change the read.</strong></p>
 </blockquote>
 <p>Three of the five were flipped to <code>proton</code> <strong>by the migration batches
-themselves</strong> (<code>1fead8dd49</code> "batch to 172/254", <code>a718727acd</code> "batch to
-192/254") with muon data already in place. <code>a718727acd</code> moved <code>computedAt</code>,
+themselves</strong> (<a href="https://github.com/litlfred/qou/commit/1fead8dd49"><code>1fead8dd49</code></a> "batch to 172/254", <a href="https://github.com/litlfred/qou/commit/a718727acd"><code>a718727acd</code></a> "batch to
+192/254") with muon data already in place. <a href="https://github.com/litlfred/qou/commit/a718727acd"><code>a718727acd</code></a> moved <code>computedAt</code>,
 <code>durationMs</code>, <code>q0Anchor</code> muon->proton and <code>q0Value</code> to the proton string, while
 the producer's own <code>q_0_50dps</code> stayed muon. Label and data are written by
 independent paths.</p>
@@ -1410,12 +1410,12 @@ independent paths.</p>
 anchor-consistency audit exempts <code>-audit</code>/<code>-scan</code> suffixes, and the flip-risk
 audit keys on <code>muon</code>-stamped witnesses, which these are not.</p>
 <p><strong>Attribution.</strong> All four commits in the trace above — the 08-15 anchor re-pin
-(<code>9a9c6b31c7</code>, the <code>qou-m9xp</code> cause), <code>da2968cc33</code>, <code>1fead8dd49</code>,
-<code>a718727acd</code> — carry <code>session_011Xe8o5r85SzhndKso9hXVK</code>, <strong>this session</strong>. I
+(<a href="https://github.com/litlfred/qou/commit/9a9c6b31c7"><code>9a9c6b31c7</code></a>, the <a href="../qou-m9xp/"><code>qou-m9xp</code></a> cause), <a href="https://github.com/litlfred/qou/commit/da2968cc33"><code>da2968cc33</code></a>, <a href="https://github.com/litlfred/qou/commit/1fead8dd49"><code>1fead8dd49</code></a>,
+<a href="https://github.com/litlfred/qou/commit/a718727acd"><code>a718727acd</code></a> — carry <code>session_011Xe8o5r85SzhndKso9hXVK</code>, <strong>this session</strong>. I
 wrote the sweep; it reported progress toward 254; for the direct-reader class
 that progress was partly fictitious. Recording it as mine, not as a critique of
 someone else's mechanism.</p>
-<h2>3 of 5 FIXED (2026-08-22, PR #5494)</h2>
+<h2>3 of 5 FIXED (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>)</h2>
 <p><code>path4_rho_K_at_h3A</code> and <code>q_beta_form_a_n1_extension</code> re-pointed to
 <code>q_parameter.Q_MP</code>. <strong>Neither was dual-purpose</strong> — that classification came from
 a substring-matching bug in my own detector (21 -> 3 when measured by dict-key
@@ -1440,7 +1440,7 @@ mine to make unilaterally.</li>
 </ul>
 <h2>CLOSED 2026-08-28 — contradictions are ZERO on main</h2>
 <p><code>q0_muon_population_partition.py --list-contradictions</code> exits <strong>0</strong> with an empty
-list. Was 11 when the class was first correctly measured, 2 when PR #5494 merged.
+list. Was 11 when the class was first correctly measured, 2 when <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a> merged.
 The remaining two (<code>q1_mass_gap_probe</code>, <code>aK_via_lp_dual_hecke_basis</code>) have since
 been resolved on main.</p>
 

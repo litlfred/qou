@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What this is</h2>
-<p><code>scripts/convention-c-producer-audit.py</code> classifies the Markov-parameter
-binding at <code>computations/probes/he4_body_order_shortfall_location_probe.py:102</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> classifies the Markov-parameter
+binding at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/he4_body_order_shortfall_location_probe.py#L102"><code>computations/probes/he4_body_order_shortfall_location_probe.py:102</code></a>
 as ACTIONABLE, in the "probes / exploratory" bucket. Measured on main
 2026-08-29 it is not a defect: the enclosing function takes a <code>convention</code>
 parameter and branches,</p>
@@ -1231,19 +1231,19 @@ comparisons, not defects" bucket. The docstring says the difference is
 <h2>Why it matters (small, but it is the count everyone quotes)</h2>
 <p>ACTIONABLE is the number the convention-C drain arc reports as remaining
 work. It reads 9 on main today. One of those 9 is this false positive, and
-7 of the rest are registry-blocked on <code>qou-cds1</code>. So the count overstates
+7 of the rest are registry-blocked on <a href="../qou-cds1/"><code>qou-cds1</code></a>. So the count overstates
 the drainable surface by more than it looks: the genuinely drainable
 figure is ~0-1, not 9.</p>
 <h2>Fix</h2>
 <p>Register the site in the audit's deliberate-comparison registry (the same
-mechanism <code>qou-ze9n</code> used for <code>markov_reduction_h3_to_h4_verify</code>, landed in
-PR #5754), so it moves out of ACTIONABLE and into the labelled-comparison
+mechanism <a href="../qou-ze9n/"><code>qou-ze9n</code></a> used for <code>markov_reduction_h3_to_h4_verify</code>, landed in
+<a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a>), so it moves out of ACTIONABLE and into the labelled-comparison
 bucket. Do NOT edit the probe — the C branch is load-bearing for the
 comparison it exists to make.</p>
 <h2>Caution</h2>
 <p>Verify by RUNNING the audit, not by reading it. This detector has a
 documented history of blind spots in both directions
-(<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, thirteen
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, thirteen
 spellings), and the file already carries one entry annotated
 "[detector false positive -- MEASURED, not argued]" for a different site
 in the same probe family.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T03:16:39Z">2026-08-26 03:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:27Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1242,7 +1242,7 @@ take Vol from one object and tr from another.</li>
 <p>THIRD READING (C), which the evidence supports and I had not considered: the
 framework intends ONE K per atom, being the atom's own braid word (cheat sheet:
 'proton B_3, deuteron beta_D via atom_braid_word_3A(1,1)'). That object is NOT a
-link (PR #5765, measured), so it has no volume, and production substitutes the
+link (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>, measured), so it has no volume, and production substitutes the
 Borromean one. The pairing is the SYMPTOM of an unsatisfiable spec, not a design.</p>
 <p>Note the inconsistency inside that one parenthesis: the proton's K is a genuine
 LINK, the deuteron's is a HECKE ELEMENT. Different kinds of object; only one has
@@ -1251,11 +1251,11 @@ a volume.</p>
 'Therefore (B)' does NOT follow -- (C) was always available and is better
 supported. Corrected in the audit.</p>
 <p>2026-08-26: Lean-proved the per-letter spectral fact (AveragedLetterSpectrum.lean, 6 decls, sorry-free, axiom-clean) — averaged letter is ([2]_q/2)*eps with eps^2=1; a scaled generator matches +/-t only at Q=1. Addendum 12 unpacks the satellite vocabulary and audits my 'one move gives three things' claim: closed-braid SURVIVES (pure topology), satellite carrier is a TARGET not a construction, bar-invariance-by-construction WITHDRAWN (rested on the type-B fold that 11b falsified). Open: a pattern that is a closed braid, has Z+N JSJ pieces, AND is bar-invariant structurally. No candidate mechanism for the third.</p>
-<p>2026-08-26 addendum 13: COLOUR averaging splits the 2A+1 letters into 2A symmetric (Q=1) + exactly ONE colour-weighted p-n interface (Q=1.0000715145). 11b's count objection is wrong; type B has one T_0 and there is one such letter. Route still pruned, now by a sorry-free invariant: exteriorSquareDim N = 1 &#x3C;-> N = 2 (VolumeConstraintForcesFibreTwo.lean, on main) pins the fibre dimension, so no single-algebra fold reaches a third row. weak_volume_reading_admits_three shows N=3 IS admitted by the weak reading. deuteron-real-sdp's indefinite Gram is convention C (11 nonzero entries; D gives 4 positive + 7 zero, no negatives at n=3,6,9,12) -> singularity not indefiniteness, qou-cds2. Third channel = third ROW; bar-fixed sector leaves the D support exactly at A=2 (deuteron), which is also the first isotope with a colour letter. Groupoid reading is the corpus's own open item (su5-hypercharge-n3-gate, conj:sm-gauge-truncation). No route claimed.</p>
+<p>2026-08-26 addendum 13: COLOUR averaging splits the 2A+1 letters into 2A symmetric (Q=1) + exactly ONE colour-weighted p-n interface (Q=1.0000715145). 11b's count objection is wrong; type B has one T_0 and there is one such letter. Route still pruned, now by a sorry-free invariant: exteriorSquareDim N = 1 &#x3C;-> N = 2 (VolumeConstraintForcesFibreTwo.lean, on main) pins the fibre dimension, so no single-algebra fold reaches a third row. weak_volume_reading_admits_three shows N=3 IS admitted by the weak reading. deuteron-real-sdp's indefinite Gram is convention C (11 nonzero entries; D gives 4 positive + 7 zero, no negatives at n=3,6,9,12) -> singularity not indefiniteness, <a href="../qou-cds2/">qou-cds2</a>. Third channel = third ROW; bar-fixed sector leaves the D support exactly at A=2 (deuteron), which is also the first isotope with a colour letter. Groupoid reading is the corpus's own open item (su5-hypercharge-n3-gate, conj:sm-gauge-truncation). No route claimed.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-v2om/"><code>qou-v2om</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <ul>
-<li><strong>Round 88 (<code>https://github.com/litlfred/qou/pull/8405</code>, head <code>094b162d955cf25f57c026bb5dce25006b9627d4</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 88 (<code>https://github.com/litlfred/qou/pull/8405</code>, head <a href="https://github.com/litlfred/qou/commit/094b162d955cf25f57c026bb5dce25006b9627d4"><code>094b162d955cf25f57c026bb5dce25006b9627d4</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

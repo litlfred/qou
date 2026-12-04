@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:10:00Z">2026-08-08 09:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:35Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1223,11 +1223,11 @@ details.bb-more > .bb-log-list {
 <h2>Why this bean exists</h2>
 <p>There are <strong>four</strong> separate beans about float64 leaking into high-precision work:</p>
 <ul>
-<li><code>j0th</code> — float64 and curve fitting in confinement LPMD</li>
-<li><code>qou-gqt5</code> — 452 float64-padded witness values (fake precision)</li>
-<li><code>qou-ny4j</code> — the committed <code>z</code> in the q-beta spectral bridge, 73.6 ppQ off,
+<li><a href="../j0th/"><code>j0th</code></a> — float64 and curve fitting in confinement LPMD</li>
+<li><a href="../qou-gqt5/"><code>qou-gqt5</code></a> — 452 float64-padded witness values (fake precision)</li>
+<li><a href="../qou-ny4j/"><code>qou-ny4j</code></a> — the committed <code>z</code> in the q-beta spectral bridge, 73.6 ppQ off,
 cause diagnosed as a stale/under-converged <code>q0</code></li>
-<li><code>qou-t0rf</code> — float64 entry point in Whitehead <code>c_sigma</code> torsion</li>
+<li><a href="../qou-t0rf/"><code>qou-t0rf</code></a> — float64 entry point in Whitehead <code>c_sigma</code> torsion</li>
 </ul>
 <p>Four beans, one recurring failure, and <strong>no gate</strong>. Every instance was found by
 someone noticing a suspicious digit. Noticing does not scale.</p>
@@ -1240,7 +1240,7 @@ exactly <code>4.3e-16</code> because an off-arc test point was written <code>1 +
 complex literal — instead of <code>mpf(1) + 1j*mpf("0.4")</code>. Same session, the Route 22
 probe also used <code>round(float(...))</code> three times to pull integers out of mpfs.</p>
 <h2>The gate</h2>
-<p><code>scripts/probe-float64-guard.py</code> + <code>.github/workflows/probe-float64-gate.yml</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a> + <code>.github/workflows/probe-float64-gate.yml</code>.</p>
 <pre><code class="language-sh">python3 scripts/probe-float64-guard.py                    # survey, exit 0
 python3 scripts/probe-float64-guard.py --strict           # survey, exit 1 if any
 python3 scripts/probe-float64-guard.py --diff &#x3C;files...>  # GATE, exit 1 on a hit
@@ -1324,7 +1324,7 @@ real gate today</strong>.</p>
 </tbody>
 </table>
 <p>A whole-tree gate would block every PR on that. Do <strong>not</strong> turn it on before the
-backlog is worked — same argument as <code>qou-orph</code> step 3, and for the same reason:
+backlog is worked — same argument as <a href="../qou-orph/"><code>qou-orph</code></a> step 3, and for the same reason:
 converting a silent, survivable problem into a red default build is worse than
 the status quo until someone has actually looked.</p>
 <h3>The 12 sharpest — immediately actionable, each almost certainly a real defect</h3>
@@ -1374,21 +1374,21 @@ minutes and timed out. Slicing pre-split lines: 13.7 s.</li>
 saying why.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>j0th</code>, <code>qou-gqt5</code>, <code>qou-ny4j</code>, <code>qou-t0rf</code> — the four prior beans</li>
-<li><code>qou-orph</code> — the same diff-scoped-gate-plus-measured-backlog shape</li>
-<li><code>qou-trns</code> — where the Route 22 instance surfaced</li>
+<li><a href="../j0th/"><code>j0th</code></a>, <a href="../qou-gqt5/"><code>qou-gqt5</code></a>, <a href="../qou-ny4j/"><code>qou-ny4j</code></a>, <a href="../qou-t0rf/"><code>qou-t0rf</code></a> — the four prior beans</li>
+<li><a href="../qou-orph/"><code>qou-orph</code></a> — the same diff-scoped-gate-plus-measured-backlog shape</li>
+<li><a href="../qou-trns/"><code>qou-trns</code></a> — where the Route 22 instance surfaced</li>
 </ul>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
 <li><strong>Landed on <code>origin/main</code>:</strong>
 <ol>
-<li>Both unparseable <code>.py</code> files are fixed (<code>ast.parse</code> across all <code>5,062</code> <code>computations/**/*.py</code> files on <code>e330ab6aa04</code> reports <code>0</code> <code>SyntaxError</code>s).</li>
-<li>Blocking gates wired in <code>scripts/precision-gates.sh</code>: <code>mpf_float_source_audit.py --strict</code> (line 72), <code>numpy_mpmath_dtype_leak_audit.py</code> (line 233), <code>mpf_mixed_arithmetic_audit.py --strict</code> (line 398), plus advisory <code>f64_into_mpmath_audit.py</code> (line 241, which already separates benign <code>F64_DISPLAY</code> print/format casts from <code>F64_CAST</code>/<code>LAUNDERED</code>/<code>F64_ENGINE_ENTRY</code>).</li>
+<li>Both unparseable <code>.py</code> files are fixed (<code>ast.parse</code> across all <code>5,062</code> <code>computations/**/*.py</code> files on <a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a> reports <code>0</code> <code>SyntaxError</code>s).</li>
+<li>Blocking gates wired in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>: <code>mpf_float_source_audit.py --strict</code> (line 72), <code>numpy_mpmath_dtype_leak_audit.py</code> (line 233), <code>mpf_mixed_arithmetic_audit.py --strict</code> (line 398), plus advisory <code>f64_into_mpmath_audit.py</code> (line 241, which already separates benign <code>F64_DISPLAY</code> print/format casts from <code>F64_CAST</code>/<code>LAUNDERED</code>/<code>F64_ENGINE_ENTRY</code>).</li>
 </ol>
 </li>
-<li><strong>Surviving open sub-problem:</strong> Drain the real <code>LAUNDERED</code>, <code>F64_CAST</code>, and <code>F64_ENGINE_ENTRY</code> tiers in <code>computations/f64_into_mpmath_audit.py</code> and flip the high-precision tiers to blocking in <code>scripts/precision-gates.sh</code>.</li>
+<li><strong>Surviving open sub-problem:</strong> Drain the real <code>LAUNDERED</code>, <code>F64_CAST</code>, and <code>F64_ENGINE_ENTRY</code> tiers in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> and flip the high-precision tiers to blocking in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

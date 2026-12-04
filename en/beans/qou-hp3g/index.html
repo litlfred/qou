@@ -1239,19 +1239,19 @@ DRIFTED from source (9):
 <tbody>
 <tr>
 <td><code>_precision</code></td>
-<td><code>computations/substrate/_precision.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/_precision.py"><code>computations/substrate/_precision.py</code></a></td>
 <td><strong>2026-08-18</strong></td>
 <td>2026-08-14</td>
 </tr>
 <tr>
 <td><code>markov_peel</code></td>
-<td><code>computations/markov/markov_peel.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_peel.py"><code>computations/markov/markov_peel.py</code></a></td>
 <td><strong>2026-08-16</strong></td>
 <td>2026-08-14</td>
 </tr>
 <tr>
 <td><code>codata_constants</code></td>
-<td><code>computations/substrate/codata_constants.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/codata_constants.py"><code>computations/substrate/codata_constants.py</code></a></td>
 <td><strong>2026-08-16</strong></td>
 <td>2026-08-14</td>
 </tr>
@@ -1268,26 +1268,26 @@ defect</strong>: <code>test_ephemeral_mask_sync</code> exists to detect mirror d
 green only because the mirror was stale. A stale mirror here does not merely
 lag; it can silence the test written to catch it.</p>
 <p>Two of the ten drifted entries are <code>*.witness.json</code>, so this is also a
-NO-FLOAT64-adjacent surface: <code>qou-mass/src</code> holds <strong>156</strong> witnesses that the
+NO-FLOAT64-adjacent surface: <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src"><code>qou-mass/src</code></a> holds <strong>156</strong> witnesses that the
 raw-float64 ratchet does not scan (its root is <code>computations/</code>), and 124 of the
 150 with same-named twins there differ from those twins.</p>
 <h2>Fix</h2>
 <pre><code>python3 scripts/sync-qou-mass-vendor.py --apply
 </code></pre>
 <p>then <code>--check</code> to confirm exit 0. Not done here: this is a different package
-from the arc in flight (qou-irzg), the diff spans ~10 generated files, and no
+from the arc in flight (<a href="../qou-irzg/">qou-irzg</a>), the diff spans ~10 generated files, and no
 one directed it. Cheap for whoever owns it.</p>
 <h2>A measurement trap, recorded because it nearly became a false report</h2>
 <p>I first read this gate as "detects drift but exits 0" — which would have made
 it a broken gate of exactly the class this session has been fixing. It was my
 error: <code>cmd | tail; echo $?</code> reports <strong><code>tail</code>'s</strong> status, not the command's.
 Re-measured without the pipe, <code>--check</code> correctly exits <strong>1</strong>. Same shape as
-the <code>pgrep -f</code> self-match trap in qou-9br4: the monitoring construct lied, not
+the <code>pgrep -f</code> self-match trap in <a href="../qou-9br4/">qou-9br4</a>: the monitoring construct lied, not
 the thing being monitored. Check the exit code of the process you mean.</p>
 <hr>
 <h2>CORRECTION 2026-08-21 — the title was wrong, and the real defect is elsewhere</h2>
 <p><strong>"drifted on main" was my error.</strong> I measured on my own branch at
-<code>8ba73cc915a</code> and reported it as a state of <code>main</code>. It was not:</p>
+<a href="https://github.com/litlfred/qou/commit/8ba73cc915a"><code>8ba73cc915a</code></a> and reported it as a state of <code>main</code>. It was not:</p>
 <pre><code>8ba73cc915a  2026-08-19 21:20:57   (my branch commit)
 e4906af5a4c  2026-08-19 21:31:30   chore(vendor): regenerate the mirror
 </code></pre>
@@ -1301,7 +1301,7 @@ one line into the vendored <code>_precision.py</code> → <code>exit 1, DRIFTED 
 <p><code>--check</code>/<code>--apply</code> iterate <code>cone</code> and compare <code>VENDOR / f"{mod}.py"</code>
 (script line ~255). <strong>Only Python modules.</strong> It prints
 <code>vendored copies are in sync (42 modules)</code> while <strong>157 <code>*.witness.json</code> files
-under <code>qou-mass/src</code> are compared to nothing.</strong> All 157 are tracked and
+under <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src"><code>qou-mass/src</code></a> are compared to nothing.</strong> All 157 are tracked and
 committed. <code>required_witnesses()</code> already exists (line 195) and computes
 exactly which witnesses the vendored modules load at runtime — but its result
 feeds a reporting path, not the comparison.</p>
@@ -1336,15 +1336,15 @@ success without examining the thing that drifted.</strong></p>
 </tbody>
 </table>
 <p>The float64 half is NOT the sync introducing error — it is staleness.
-<code>canonical-mass-table-extended.witness.json</code>: mirror frozen at <code>1af7d4b7a04</code>
-(2026-08-15, "qou-mass v1.0.0"), source at <code>da2968cc335</code> (2026-08-19,
+<code>canonical-mass-table-extended.witness.json</code>: mirror frozen at <a href="https://github.com/litlfred/qou/commit/1af7d4b7a04"><code>1af7d4b7a04</code></a>
+(2026-08-15, "<a href="../qou-mass/">qou-mass</a> v1.0.0"), source at <a href="https://github.com/litlfred/qou/commit/da2968cc335"><code>da2968cc335</code></a> (2026-08-19,
 "migration: first witnesses at the proton pin"). Source 0 float64, mirror 33.</p>
 <p><strong>The q₀ half is the serious one.</strong> That same file is <strong>proton at source and
 muon in the mirror</strong> — the canonical mass table, in the facade package, at the
 anchor the 2026-08-07 owner directive superseded (reaffirmed as R2 on
 2026-08-15).</p>
 <h2>Blast radius — stated narrowly, on purpose</h2>
-<p><code>qou-mass</code> is <strong>not published</strong> (AGENTS.md: 404 on PyPI, no <code>dist/</code>, no
+<p><a href="../qou-mass/"><code>qou-mass</code></a> is <strong>not published</strong> (AGENTS.md: 404 on PyPI, no <code>dist/</code>, no
 publish step). There are <strong>no external consumers</strong> and this must not be
 described as shipping wrong numbers to researchers. The exposure is the <strong>5
 in-repo importers</strong>.</p>
@@ -1352,7 +1352,7 @@ in-repo importers</strong>.</p>
 <p>Sync-drift half: <strong>resolved by e4906af5a4c</strong>, not by me.
 Unchecked-data half: <strong>open</strong>, and is the actual work. Split to its own bean.</p>
 <hr>
-<h2>Follow-up measurement 2026-08-25 (PR #5750) — <code>--apply</code> IS still mechanical and low-risk</h2>
+<h2>Follow-up measurement 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a>) — <code>--apply</code> IS still mechanical and low-risk</h2>
 <p>A relayed report claimed this bean's "<code>--apply</code> is mechanical and low-risk"
 advice had gone stale, on the grounds that the vendor cone <em>declares</em>
 <code>closed_form_tau_M</code>, <code>canonical_braid_marshalling</code> and <code>y_lambda_wenzl_bridge</code>
@@ -1398,8 +1398,8 @@ mirror; it is not a module and cannot raise <code>ModuleNotFoundError</code>.</p
 artifact of the harness</strong>, not a defect — a sweep over all 42 mirror modules
 gives 30 importable and 12 failing solely on the absent external <code>pyhecke</code>,
 which is not on PyPI and so absent by default (AGENTS.md).</p>
-<p>The 23 is not a new alarm: it is <code>qou-cdj8</code>'s extended witness comparison
-working as designed. See <code>qou-cdj8</code> for the live scope.</p>
+<p>The 23 is not a new alarm: it is <a href="../qou-cdj8/"><code>qou-cdj8</code></a>'s extended witness comparison
+working as designed. See <a href="../qou-cdj8/"><code>qou-cdj8</code></a> for the live scope.</p>
 
 
 </section>

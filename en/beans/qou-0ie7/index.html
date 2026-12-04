@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T18:06:40Z">2026-09-07 18:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:50Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,18 +1220,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>PR #7093 (branch claude/rev-pair-term-even-gap-minimizer-2026-09-07, 3 commits, awaiting merge permission) closed the (ℓ,W) route: Jensen is optimal per distance class, and the inter-class coupling factor SHRINKS with ℓ (1.208 at ℓ=8 → 1.072 at ℓ=60; 1.128 at the maximizer's ℓ=22, 8.2 % of B against a ~3× gap). The only remaining relaxation of size is the dropped constraint Σβ = n + ℓ(ℓ−1)/2, which ties the β's to n directly rather than through two summary integers. Task: formulate the bound WITH that constraint (fresh formulation, not another bound on the same object), measure against the exact REV_n (n ≤ 44 available from rev_free_energy_over_shapes_probe), and say whether the 3/4 exponent is sharp. REV_n is the free energy over partition shapes: energy = excess hook length, entropy = shape multiplicity. Exact / mpmath, no float64.</p>
-<p><strong>ROAST 2026-09-07 (qou-pbwj) — verdict: CONTINUE, conditional on a budget measurement first.</strong> Strongest objection: 'the dropped Σβ = n + ℓ(ℓ−1)/2 constraint is the only remaining relaxation of size' is asserted, not measured. The over-statement at the n = 40 argmax is 3.09× (#7081); PR #7093 prices the Jensen inter-class coupling at only 1.21× and shrinking with ℓ; ~2.5× is unattributed, and (III) is a restriction on the feasible set, not a term in the bound — it cannot reduce the per-configuration slack of the one-body term Σ_i F(β_i) ≤ ℓC, where F(k) saturates at C = 6.1714 only as k → ∞ and the maximiser's β's are O(√n) with W/ℓ ≈ 1.7. Before formulating: at n ∈ {16,24,32,40} and the maximiser's own (ℓ,W), split the 3× into (one-body slack) × (Jensen) × (what (III) removes). Formulate only if (III) owns the majority. Fit exposure: none in the forbidden sense (a bound is valid or not), but the live hazard is reading n ≤ 44 numerics as sharpness — rev_sharpness_discriminator_control_probe shows a provably √n object is flat at 1.20–1.23 on the n^{3/4} column over exactly the reachable range; no 'tracks √n / n^{3/4}' claim below n ~ 150. Arity: the proved bounds are ∀n with constants; sharpness is ∃c ∀N ∃n > N — undecidable from any finite table; and REV_n is a one-parameter family in q evaluated at one archimedean point (say so). L2 relevance: none — qou-hok7 itself records the resummation route to B_D as negative since 2026-08-21; REV's asymptotics is a statement about the object. Full frame: docs/audits/2026-09-07-takeover-fronts-roast.md §Front 4.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7093">PR #7093</a> (branch claude/rev-pair-term-even-gap-minimizer-2026-09-07, 3 commits, awaiting merge permission) closed the (ℓ,W) route: Jensen is optimal per distance class, and the inter-class coupling factor SHRINKS with ℓ (1.208 at ℓ=8 → 1.072 at ℓ=60; 1.128 at the maximizer's ℓ=22, 8.2 % of B against a ~3× gap). The only remaining relaxation of size is the dropped constraint Σβ = n + ℓ(ℓ−1)/2, which ties the β's to n directly rather than through two summary integers. Task: formulate the bound WITH that constraint (fresh formulation, not another bound on the same object), measure against the exact REV_n (n ≤ 44 available from rev_free_energy_over_shapes_probe), and say whether the 3/4 exponent is sharp. REV_n is the free energy over partition shapes: energy = excess hook length, entropy = shape multiplicity. Exact / mpmath, no float64.</p>
+<p><strong>ROAST 2026-09-07 (<a href="../qou-pbwj/">qou-pbwj</a>) — verdict: CONTINUE, conditional on a budget measurement first.</strong> Strongest objection: 'the dropped Σβ = n + ℓ(ℓ−1)/2 constraint is the only remaining relaxation of size' is asserted, not measured. The over-statement at the n = 40 argmax is 3.09× (<a href="https://github.com/litlfred/qou/issues/7081">#7081</a>); <a href="https://github.com/litlfred/qou/pull/7093">PR #7093</a> prices the Jensen inter-class coupling at only 1.21× and shrinking with ℓ; ~2.5× is unattributed, and (III) is a restriction on the feasible set, not a term in the bound — it cannot reduce the per-configuration slack of the one-body term Σ_i F(β_i) ≤ ℓC, where F(k) saturates at C = 6.1714 only as k → ∞ and the maximiser's β's are O(√n) with W/ℓ ≈ 1.7. Before formulating: at n ∈ {16,24,32,40} and the maximiser's own (ℓ,W), split the 3× into (one-body slack) × (Jensen) × (what (III) removes). Formulate only if (III) owns the majority. Fit exposure: none in the forbidden sense (a bound is valid or not), but the live hazard is reading n ≤ 44 numerics as sharpness — rev_sharpness_discriminator_control_probe shows a provably √n object is flat at 1.20–1.23 on the n^{3/4} column over exactly the reachable range; no 'tracks √n / n^{3/4}' claim below n ~ 150. Arity: the proved bounds are ∀n with constants; sharpness is ∃c ∀N ∃n > N — undecidable from any finite table; and REV_n is a one-parameter family in q evaluated at one archimedean point (say so). L2 relevance: none — <a href="../qou-hok7/">qou-hok7</a> itself records the resummation route to B_D as negative since 2026-08-21; REV's asymptotics is a statement about the object. Full frame: docs/audits/2026-09-07-takeover-fronts-roast.md §Front 4.</p>
 <h2>2026-09-11 — first attempt LOST to a rate limit; the recovered progress block claims O(√n)</h2>
 <p>The dispatched agent died at step 3 (API 429, 2026-09-07 ~18:45 UTC) with its worktree uncommitted; the worktree was reclaimed. What survives is its last progress block, verbatim in the parent session:</p>
-<p>(a) β_i = λ_i + ℓ − i (first-column hook lengths, strictly decreasing, β_ℓ = λ_ℓ ≥ 1); (I') R_λ = Σ_i F(β_i) − Σ_{i&#x3C;j} ε(β_i−β_j) − F(n); (II) H = Σ β_i(β_i+1)/2 − Σ_{i&#x3C;j}(β_i−β_j); (III) n = Σβ_i − ℓ(ℓ−1)/2. #7070's bound B(ℓ,W) = ℓC − J(ℓ,W) − F(n) replaces every one-body F(β_i) by its saturation C — that step discards the β values, and (III) is exactly what fixes them; #7081's Hhat (Cauchy–Schwarz) is the second place.
-(b) Constrained bound via exact-sum knapsack transfer matrix over (rank k, partial sum s) per (ℓ, β₁=t): B_Σ = 16.11/26.14/34.25/40.04/42.24 at n=16,24,32,40,44 vs true M_n = 8.08/12.41/16.28/19.75/21.15 vs #7081's 35.07/46.30/54.96/61.13. B_Σ/REV_n = 1.50 at n=40.
+<p>(a) β_i = λ_i + ℓ − i (first-column hook lengths, strictly decreasing, β_ℓ = λ_ℓ ≥ 1); (I') R_λ = Σ_i F(β_i) − Σ_{i&#x3C;j} ε(β_i−β_j) − F(n); (II) H = Σ β_i(β_i+1)/2 − Σ_{i&#x3C;j}(β_i−β_j); (III) n = Σβ_i − ℓ(ℓ−1)/2. <a href="https://github.com/litlfred/qou/issues/7070">#7070</a>'s bound B(ℓ,W) = ℓC − J(ℓ,W) − F(n) replaces every one-body F(β_i) by its saturation C — that step discards the β values, and (III) is exactly what fixes them; <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s Hhat (Cauchy–Schwarz) is the second place.
+(b) Constrained bound via exact-sum knapsack transfer matrix over (rank k, partial sum s) per (ℓ, β₁=t): B_Σ = 16.11/26.14/34.25/40.04/42.24 at n=16,24,32,40,44 vs true M_n = 8.08/12.41/16.28/19.75/21.15 vs <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s 35.07/46.30/54.96/61.13. B_Σ/REV_n = 1.50 at n=40.
 (c) Rate scan to n=200: B_Σ/√n = 6.42 → 6.08 (falling); B_Σ/n^{3/4} = 2.31 → 1.62.
 (d) CLAIMED short proof that the exponent is 1/2: row form H(λ) = Σ_i λ_i(λ_i+2i−1)/2 (from existing Lean lemmas sum_hookZ_eq, sum_fst_eq_bStat, two_mul_sum_snd); expanding around the min-hook shape λ⁺ (staircase δ_k with first r rows extended, n = T_k + r) gives H(λ) − H(λ⁺) ≥ (ℓ−k)₊²/2 − r/2 for every λ ⊢ n with ℓ rows; with R_λ ≤ Cℓ this yields M_n ≤ (C + ln q₀/2)√(2n) + C²/(2 ln q₀), so REV_n ≤ 8.80√n + 182.6 + log p(n) = O(√n). Numerically: U*(n)/√n = 29.7 (n=44) → 8.92 (n=10⁶), converging to C√2 = 8.727; the H lower bound held on all partitions n ≤ 22 (exact).</p>
-<p>NOTHING of this is committed or verified. It is a claim by a dead agent. If (d) holds, REV_n = Θ(√n) (the Ω(√n) lower bound is prior) and the 3/4 exponent is NOT sharp — that settles qou-hok7's sharpness question. Re-dispatched 2026-09-11 on branch claude/rev-sqrt-n-upper-bound-2026-09-11 with this block as the starting point; the first task is to re-derive (d) and prove the H lower bound in Lean, not to trust it.</p>
-<h2>2026-09-11 — second attempt: (d) HOLDS. REV_n = Θ(√n); the 3/4 is not sharp (PR #7185)</h2>
-<p>Branch <code>claude/rev-sqrt-n-upper-bound-2026-09-11</code>, commits <code>f50c51b04bc</code> (probe + Lean),
-<code>d0a7d8d9b77</code> (witness). Nothing here was taken from the dead agent's block on trust; each
+<p>NOTHING of this is committed or verified. It is a claim by a dead agent. If (d) holds, REV_n = Θ(√n) (the Ω(√n) lower bound is prior) and the 3/4 exponent is NOT sharp — that settles <a href="../qou-hok7/">qou-hok7</a>'s sharpness question. Re-dispatched 2026-09-11 on branch claude/rev-sqrt-n-upper-bound-2026-09-11 with this block as the starting point; the first task is to re-derive (d) and prove the H lower bound in Lean, not to trust it.</p>
+<h2>2026-09-11 — second attempt: (d) HOLDS. REV_n = Θ(√n); the 3/4 is not sharp (<a href="https://github.com/litlfred/qou/pull/7185">PR #7185</a>)</h2>
+<p>Branch <code>claude/rev-sqrt-n-upper-bound-2026-09-11</code>, commits <a href="https://github.com/litlfred/qou/commit/f50c51b04bc"><code>f50c51b04bc</code></a> (probe + Lean),
+<a href="https://github.com/litlfred/qou/commit/d0a7d8d9b77"><code>d0a7d8d9b77</code></a> (witness). Nothing here was taken from the dead agent's block on trust; each
 item was re-derived from the definitions the corpus computes with.</p>
 <p><strong>The claimed inequality is a tangent-line bound, and it is exact where it matters.</strong> With
 <code>m_i = λ_i − 1</code> the row form <code>2H = Σ_{i&#x3C;ℓ} λ_i(λ_i + 2i + 1)</code> (rows 0-indexed; from
@@ -1244,18 +1244,18 @@ the polynomial identity <code>2(H − H⁺) ≥ (ℓ−k)² − r</code>, <code>
 block's <code>(ℓ−k)₊²/2 − r/2</code>, and it needs NO <code>ℓ ≥ k</code> hypothesis (for <code>ℓ &#x3C; k</code> the correction is a
 sub-sum of <code>P_{k−1}</code>; the sharper form there is <code>−r + (k−ℓ)(2k+1−2ℓ)(k+1−ℓ)/6</code>).</p>
 <p><strong>The rest of the chain.</strong> <code>R_λ = Σ_c ε_{h(c)} − F(n)</code> exactly (every <code>ln q₀</code>, <code>ln(t−1)</code> cancels;
-this is #7070's (I') before the β change of variables); <code>N_m ≤ ℓ</code> (hooks strictly decrease along
-a row, #7018) gives <code>R_λ ≤ (ℓ−1)C</code>. Hence</p>
+this is <a href="https://github.com/litlfred/qou/issues/7070">#7070</a>'s (I') before the β change of variables); <code>N_m ≤ ℓ</code> (hooks strictly decrease along
+a row, <a href="https://github.com/litlfred/qou/issues/7018">#7018</a>) gives <code>R_λ ≤ (ℓ−1)C</code>. Hence</p>
 <pre><code>M_n ≤ (C + L/2)√(2n) + C²/(2L) − C = 8.80√n + 176.3,
 REV_n ≤ M_n + log p(n) ≤ (C + L/2 + π/√3)√(2n) + C²/(2L) − C = 11.37√n + 176.3,
 </code></pre>
 <p>(<code>L = ln q₀</code>, <code>C = 6.1714</code>, <code>log p(n) &#x3C; π√(2n/3)</code> elementary, Apostol Thm 14.5). With the prior
-Ω(√n) (#7014): <strong>REV_n = Θ(√n).</strong> The quadratic's maximiser is <code>x = ℓ − k = C/L = 59</code> rows above
-the staircase — the argmax drift #7081 measured (<code>ℓ = 151</code> at <code>n = 4000</code>, <code>√(2n) = 89</code>) and
+Ω(√n) (<a href="https://github.com/litlfred/qou/issues/7014">#7014</a>): <strong>REV_n = Θ(√n).</strong> The quadratic's maximiser is <code>x = ℓ − k = C/L = 59</code> rows above
+the staircase — the argmax drift <a href="https://github.com/litlfred/qou/issues/7081">#7081</a> measured (<code>ℓ = 151</code> at <code>n = 4000</code>, <code>√(2n) = 89</code>) and
 could not explain.</p>
 <p><strong>Where the flaw was looked for.</strong> (i) <code>(ℓ−1)C</code> vs <code>C·min(ℓ,λ₁)</code>: weakens only R, and is what
-lets the energy be indexed by ℓ. (ii) The block's <code>r</code> is <code>n − T_k</code>, not #7070's <code>min(ℓ,λ₁)</code> —
-overloaded letter, never the same object in one line. (iii) #7081's relaxation RISING above
+lets the energy be indexed by ℓ. (ii) The block's <code>r</code> is <code>n − T_k</code>, not <a href="https://github.com/litlfred/qou/issues/7070">#7070</a>'s <code>min(ℓ,λ₁)</code> —
+overloaded letter, never the same object in one line. (iii) <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s relaxation RISING above
 <code>n^{3/4}</code> to n = 4000: its Cauchy–Schwarz <code>Ĥ</code> is <strong>48.9 % of <code>H_min(4000)</code></strong> at its own argmax
 <code>(151, 357)</code> — the column half spreads <code>n − ℓ</code> cells evenly over <code>λ₁ − 1</code> columns, which no
 151-row partition can — so the maximiser fed on a negative energy no shape has. Its 99–100 %
@@ -1283,24 +1283,24 @@ formalisation step if anyone wants the constant in Lean too.</p>
 <p><strong>Gates.</strong> <code>precision-gates.sh --changed</code> RED on tree-wide ratchets only (tree 16 behind main;
 <code>Q0_FLIP: 1</code> = <code>hadron-knot-table</code>, <code>Q0_ANCHOR_UNRECOGNISED: 1</code> = <code>qbeta-derived-w-overdetermined-test</code>,
 verified by running the anchor audit alone); the ten contended audit witnesses it regenerated
-were reverted (bean <code>qou-v0t8</code>).</p>
+were reverted (bean <a href="../qou-v0t8/"><code>qou-v0t8</code></a>).</p>
 <h2>Reorganisation 2026-10-10 — now A4 of the REV_n asymptotics arc</h2>
-<p>Re-parented from the PROGRAM root <code>qou-10v9</code> (where it hung as one of ~70 direct task children)
-to the arc's new epic <code>qou-3e6w</code>. Read <code>qou-hok7</code> for the arc's ledger and <code>qou-fxym</code> (A3) for
+<p>Re-parented from the PROGRAM root <a href="../qou-10v9/"><code>qou-10v9</code></a> (where it hung as one of ~70 direct task children)
+to the arc's new epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>. Read <a href="../qou-hok7/"><code>qou-hok7</code></a> for the arc's ledger and <a href="../qou-fxym/"><code>qou-fxym</code></a> (A3) for
 the headline bound this task's answer discriminates: A3 asks whether <code>REV_n = O(√n)</code> can be
 <em>proved</em>; this bean asks whether the 3/4 exponent is <em>sharp</em>, which the data at <code>n ≤ 44</code> cannot
 decide. The two are siblings, not sequential.</p>
-<h2>Progress Update (Round 64 — PR #8263)</h2>
+<h2>Progress Update (Round 64 — <a href="https://github.com/litlfred/qou/pull/8263">PR #8263</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code>, Commit 2 / Head <code>545135545dc8e721846ea1fb0e54556f69a5a166</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/30d0d4f4e437e19904cd4438468a9ecf56eadd3a"><code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/545135545dc8e721846ea1fb0e54556f69a5a166"><code>545135545dc8e721846ea1fb0e54556f69a5a166</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/HookSumRowTangentBound.lean (</code>six_mul_hminClosed<code>, </code>hminClosed_step_continuity<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/hooksum_formality_charge_ocneanu_coupling_probe.py</code> (<code>scriptHash: dae747aae6b4</code>) + <code>test/results/witnesses/hooksum-formality-charge-ocneanu-coupling.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>
 <h2>2026-11-22: landed part (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>six_mul_hminClosed and hminClosed_step_continuity are on main (HookSumRowTangentBound.lean:257, :270), via commit 6d4a4df62a "port #8263 (Lean only)"; #8263 itself was closed unmerged. The sharpness question (is the 3/4 exponent sharp?) is untouched. Status unchanged.</p>
+<p>six_mul_hminClosed and hminClosed_step_continuity are on main (HookSumRowTangentBound.lean:257, :270), via commit 6d4a4df62a "port <a href="https://github.com/litlfred/qou/issues/8263">#8263</a> (Lean only)"; <a href="https://github.com/litlfred/qou/issues/8263">#8263</a> itself was closed unmerged. The sharpness question (is the 3/4 exponent sharp?) is untouched. Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

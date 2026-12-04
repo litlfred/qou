@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-27T15:06:31Z">2026-07-27 15:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:19Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Re-scope (2026-08-01, qou-fs0m) — corrected framing after Fantini–Wheeler</h2>
+<h2>Re-scope (2026-08-01, <a href="../qou-fs0m/">qou-fs0m</a>) — corrected framing after Fantini–Wheeler</h2>
 <p>Reading Fantini–Wheeler 2024 (arXiv:2410.20973) onto this gap corrects two
 framings that made the problem look harder than it is. See
-<code>docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md"><code>docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md</code></a>.</p>
 <ol>
 <li>
 <p><strong>The "off-lattice ϑ" is NOT the obstruction it seemed — category error.</strong>
@@ -1246,10 +1246,10 @@ the <em>extended</em> matrix (+ trivial σ₀). The AK state integral is the
 <p><strong>Restated open problem:</strong> not "which single integer (m,ℓ)/A_ω does a braid
 word pick" but <strong>which entry/row of the GL_{max{A,B}}(Z[q^±]) Stokes matrix a
 given braid closure selects, and how c₃ reads off it.</strong> This is route 2 of the
-original analysis, now literature-supported. Follow-ups: qou-3xug (5₂ AK
-integral), qou-6yf7 (4₁ Stokes series), qou-cm6a (Lean conditional bridge).
+original analysis, now literature-supported. Follow-ups: <a href="../qou-3xug/">qou-3xug</a> (5₂ AK
+integral), <a href="../qou-6yf7/">qou-6yf7</a> (4₁ Stokes series), <a href="../qou-cm6a/">qou-cm6a</a> (Lean conditional bridge).
 Still OPEN — no fit, nothing wired.</p>
-<h2>Cusp-shape fork (2026-08-01, qou-iyf6 finding B) — the premise needs a choice</h2>
+<h2>Cusp-shape fork (2026-08-01, <a href="../qou-iyf6/">qou-iyf6</a> finding B) — the premise needs a choice</h2>
 <p>This bean's framing ("different particles = different ϑ_K") silently assumes a
 <strong>free, per-particle</strong> cusp datum <em>on a fixed knot</em>. That is <strong>forbidden by the
 geometric invariant</strong>: the complete-hyperbolic-structure cusp shape is a <em>fixed
@@ -1288,7 +1288,7 @@ continuous ϑ.</p>
 The bean must commit to one (or explicitly keep both live) rather than assume a
 free same-knot per-particle ϑ, which the geometric invariant rules out. Still
 OPEN — no fit, nothing wired.</p>
-<h2>Target sharpening (PR #4554, 2026-08-02, A_omega=3 leg)</h2>
+<h2>Target sharpening (<a href="https://github.com/litlfred/qou/pull/4554">PR #4554</a>, 2026-08-02, A_omega=3 leg)</h2>
 <p>The A_omega = 3 closing condition is the <strong>q-EXACT symmetry constant</strong> (GGM eq 65,
 S12+S21 = 3*S11), q-independent (StokesSymmetryConstant.symmetryConstant_const,
 sorry-free). A q-independent quantity equals its own q-to-0 value, so there is no
@@ -1307,7 +1307,7 @@ co-occurs); single-knot count-matching stays a trap (5_2 block is 3x3).</p>
 the spectrum {3,4}, so a scalar internal invariant for the constant alone may re-open,
 subject to a cross-knot test on 5_2, unchecked.</p>
 <p>Audit: docs/audits/2026-08-02-aomega-internal-derivation-symmetry-constant-target.md</p>
-<h2>Bridge-derivation test + unification (PR #4599, 2026-08-02)</h2>
+<h2>Bridge-derivation test + unification (<a href="https://github.com/litlfred/qou/pull/4599">PR #4599</a>, 2026-08-02)</h2>
 <p>Owner directive: derive Stokes=DT (the bridge's first equality) from a QOU
 structure, getting the DT count 3 as a QOU-computable graded Euler characteristic
 ("Euler = -6"). RESULT (honest negative, machine-checked sorry-free):</p>
@@ -1339,16 +1339,16 @@ the character variety / T[K] BPS Hilbert space) - external per DT-categorificati
 literature; not a QOU wiring gap.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR litlfred/qou#8222)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8222">litlfred/qou#8222</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code>, scriptCommitSha <code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<a href="https://github.com/litlfred/qou/commit/95ddc04a72f67a43b1ccf1d77e08572625847a9b"><code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/4ed1888aba96f0c3e837a57c93b666bdd892604e"><code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>stokes_unipotent_trace_inv</code>, <code>stokes_unipotent_det_one</code>, and <code>stokes_multiplier_add</code> in <code>QOU/TraceFormula/BorelSummability.lean</code>, verified by 80-dps mpmath probe <code>keystone_writhe_ramified_stokes_ladder_probe.py</code> (<code>scriptHash: 75539ba8f436</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; open. The latest note above points at batch PR #8222, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; open. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8222">PR #8222</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
-<p><strong>Verdict: RESCOPE.</strong> RESCOPE. Two premises are stale. (1) The listed values ϑ_{4₁}(proton) = 0.203 and ϑ_{4₁}(muon) = 0.059 are T4-inverted from the two q₀ pins, so they are data-conditioned (the bean's own 2026-08-01 note and qou-offl correction 1 say so); one knot giving two values at two pins is the signature. (2) The physical role, "surviving DOF in the Δ_λ magnitude chain", rests on a per-knot volume reading of binding: the Δ_λ value is proved (PR #4580), the magnitude is a separate extensive many-body term (2026-08-02 audit), Ruling A (2026-08-29) says the deuteron binding is not a hyperbolic-volume term, and the owner dropped "nucleon energy = sum of crossing values" (2026-11-21). Corrected question, formal mathematics only: which row of the GL_{max(A,B)}(ℤ[q^±]) Stokes matrix a braid closure selects (the 2026-08-01 restatement). No physical role until a binding chain that uses ϑ_K is re-established. Open-question bean, stays open.</p>
+<p><strong>Verdict: RESCOPE.</strong> RESCOPE. Two premises are stale. (1) The listed values ϑ_{4₁}(proton) = 0.203 and ϑ_{4₁}(muon) = 0.059 are T4-inverted from the two q₀ pins, so they are data-conditioned (the bean's own 2026-08-01 note and <a href="../qou-offl/">qou-offl</a> correction 1 say so); one knot giving two values at two pins is the signature. (2) The physical role, "surviving DOF in the Δ_λ magnitude chain", rests on a per-knot volume reading of binding: the Δ_λ value is proved (<a href="https://github.com/litlfred/qou/pull/4580">PR #4580</a>), the magnitude is a separate extensive many-body term (2026-08-02 audit), Ruling A (2026-08-29) says the deuteron binding is not a hyperbolic-volume term, and the owner dropped "nucleon energy = sum of crossing values" (2026-11-21). Corrected question, formal mathematics only: which row of the GL_{max(A,B)}(ℤ[q^±]) Stokes matrix a braid closure selects (the 2026-08-01 restatement). No physical role until a binding chain that uses ϑ_K is re-established. Open-question bean, stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

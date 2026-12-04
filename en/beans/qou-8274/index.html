@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T07:39:47Z">2026-09-12 07:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:46Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,16 +1220,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Residual of <code>qou-w6x3</code> (option 2 of <code>qou-hxz4</code>, PR #7202). Nothing is enacted;
+<p>Residual of <a href="../qou-w6x3/"><code>qou-w6x3</code></a> (option 2 of <a href="../qou-hxz4/"><code>qou-hxz4</code></a>, <a href="https://github.com/litlfred/qou/pull/7202">PR #7202</a>). Nothing is enacted;
 the default is a safe no-op. Framed here so it can be read cold.</p>
 <h2>The decision, in one paragraph</h2>
 <p>The <strong>binding producer</strong> — <code>hecke_core_legacy.unified_iterative_correction</code>,
 reached from <code>binding_energy(Z, N)</code> — builds, for each atom, a word of Hecke
 letters whose Markov trace gives the binding energy. That word currently lives
 in a <strong>fixed <code>H_k</code></strong> (<code>k &#x3C;= 11</code>, chosen by the partition table, not by the
-atom's size), and #7173 measured that it is therefore not "level-local", so the
-fast dimension-free path sum of #7160 cannot be used on it.</p>
-<p><code>qou-w6x3</code> asked whether re-laying the word on <strong><code>3A</code> strands</strong> (three per
+atom's size), and <a href="https://github.com/litlfred/qou/issues/7173">#7173</a> measured that it is therefore not "level-local", so the
+fast dimension-free path sum of <a href="https://github.com/litlfred/qou/issues/7160">#7160</a> cannot be used on it.</p>
+<p><a href="../qou-w6x3/"><code>qou-w6x3</code></a> asked whether re-laying the word on <strong><code>3A</code> strands</strong> (three per
 nucleon, the layout the MASS word uses) fixes that. Answer: <strong>no for A >= 3</strong>,
 for a structural reason now proved in Lean — but <strong>yes for the deuteron</strong>,
 where it also runs 7.8x faster. <strong>The question for the owner is whether the
@@ -1245,7 +1245,7 @@ of them, the path <code>P_A</code> (proved general-A:
 <code>QOU/Hecke/ContiguousCouplingGraph.lean::complete_coupling_forces_A_le_two</code>).
 At <code>A = 2</code> those coincide — one pair, one adjacency — so the deuteron word
 re-embeds exactly. From <code>A = 3</code> it does not, and every escape route was
-measured and costs more than it buys (details in <code>qou-w6x3</code>).</p>
+measured and costs more than it buys (details in <a href="../qou-w6x3/"><code>qou-w6x3</code></a>).</p>
 <h2>What is at stake numerically</h2>
 <p>At <code>A = 2</code> both words live in the <strong>same <code>H_6</code></strong>, carry the <strong>same 23 letters</strong>
 with the same coefficients, and differ <strong>only</strong> in which generator each letter
@@ -1256,9 +1256,9 @@ this is not a refactor; the deuteron binding number would move.</p>
 <h3>1. Do nothing (THE DEFAULT)</h3>
 <ul>
 <li><strong>What it means.</strong> The binding producer keeps the fixed-<code>H_k</code> embedding for
-every atom including the deuteron. <code>qou-w6x3</code> stands as a recorded negative.</li>
+every atom including the deuteron. <a href="../qou-w6x3/"><code>qou-w6x3</code></a> stands as a recorded negative.</li>
 <li><strong>What it costs.</strong> Nothing. The deuteron stays at the measured 942 s
-kernel-live cost recorded in <code>qou-hxz4</code>.</li>
+kernel-live cost recorded in <a href="../qou-hxz4/"><code>qou-hxz4</code></a>.</li>
 <li><strong>What it risks.</strong> Nothing moves. The 118x / 7.8x figures stay as
 measurements nobody acted on.</li>
 <li><strong>What it commits to.</strong> Nothing. Re-openable at any time; the probe, the
@@ -1269,7 +1269,7 @@ witness and the Lean are on <code>main</code> and re-runnable.</li>
 <li><strong>What it means.</strong> <code>binding_energy(1, 1)</code> computes a different Hecke element
 than <code>binding_energy(Z, N)</code> for every other atom.</li>
 <li><strong>What it costs.</strong> A new producer path plus the partition table redefined on
-<code>lambda |- 6</code> rather than <code>lambda |- k</code>; <code>qou-hxz4</code> also flags the <code>C_lambda</code>
+<code>lambda |- 6</code> rather than <code>lambda |- k</code>; <a href="../qou-hxz4/"><code>qou-hxz4</code></a> also flags the <code>C_lambda</code>
 / Pass-2 gate as needing re-definition. The deuteron binding number is
 regenerated.</li>
 <li><strong>What it risks.</strong> A <strong>per-case dispatch</strong> — one rule for A = 2, another for
@@ -1286,8 +1286,8 @@ the chain coupling the layout can carry — i.e. change the physics of the
 model, not its indexing.</li>
 <li><strong>What it costs.</strong> A full re-derivation. Every recorded binding number moves
 (the A-series -7.27...-8.14, <code>hadron-knot-table</code>).</li>
-<li><strong>What it risks.</strong> The all-pairs coupling may be the content: <code>qou-ib3g</code> and
-<code>qou-556v</code> already record that the <em>coordination</em> structure is where the
+<li><strong>What it risks.</strong> The all-pairs coupling may be the content: <a href="../qou-ib3g/"><code>qou-ib3g</code></a> and
+<a href="../qou-556v/"><code>qou-556v</code></a> already record that the <em>coordination</em> structure is where the
 binding's extensive term is being sought, and dropping to a chain is a
 substantive claim about that, not a reindexing.</li>
 <li><strong>What it commits to.</strong> The chain coupling as the binding model.</li>
@@ -1301,23 +1301,23 @@ anti-fit directive names. If the 3A embedding is right it should be right for a
 reason about the coupling, and that reason would have to explain why <code>K_A</code>
 should become <code>P_A</code>, which is option 3's question.</p>
 <h2>Blast radius if option 2 or 3 were taken</h2>
-<p><code>binding_energy</code> (<code>computations/hecke_core_legacy.py:2987</code>) feeds
-<code>computations/canonical_mass_table_extended.py</code> and the external-researcher
-facade <code>qou-mass</code> (<code>src/qou_mass/api.py</code>, <code>prediction.py</code>, <code>__init__.py</code>), plus
-four <code>computations/deltalambda/</code> probes.
+<p><code>binding_energy</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py#L2987"><code>computations/hecke_core_legacy.py:2987</code></a>) feeds
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass_table_extended.py"><code>computations/canonical_mass_table_extended.py</code></a> and the external-researcher
+facade <a href="../qou-mass/"><code>qou-mass</code></a> (<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/api.py"><code>src/qou_mass/api.py</code></a>, <code>prediction.py</code>, <code>__init__.py</code>), plus
+four <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a> probes.
 <code>unified_iterative_correction</code> has nine importers, one of which
-(<code>computations/audits/lp_accumulator_kernel_gate.py</code>) is a gate.</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lp_accumulator_kernel_gate.py"><code>computations/audits/lp_accumulator_kernel_gate.py</code></a>) is a gate.</p>
 <h2>Evidence</h2>
 <ul>
-<li>Probe: <code>computations/probes/binding_word_3A_reembedding_probe.py</code> (18/18)</li>
-<li>Witness: <code>computations/probes/binding-word-3A-reembedding.witness.json</code></li>
+<li>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding_word_3A_reembedding_probe.py"><code>computations/probes/binding_word_3A_reembedding_probe.py</code></a> (18/18)</li>
+<li>Witness: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding-word-3A-reembedding.witness.json"><code>computations/probes/binding-word-3A-reembedding.witness.json</code></a></li>
 <li>Lean: <code>QOU/Hecke/ContiguousCouplingGraph.lean</code> (sorry-free)</li>
-<li>Audit: <code>docs/audits/2026-09-12-binding-word-3A-reembedding.md</code></li>
+<li>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-binding-word-3A-reembedding.md"><code>docs/audits/2026-09-12-binding-word-3A-reembedding.md</code></a></li>
 </ul>
-<h2>Progress Update (Round 64 — PR #8263)</h2>
+<h2>Progress Update (Round 64 — <a href="https://github.com/litlfred/qou/pull/8263">PR #8263</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code>, Commit 2 / Head <code>545135545dc8e721846ea1fb0e54556f69a5a166</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/30d0d4f4e437e19904cd4438468a9ecf56eadd3a"><code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/545135545dc8e721846ea1fb0e54556f69a5a166"><code>545135545dc8e721846ea1fb0e54556f69a5a166</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/Hecke/ContiguousCouplingGraph.lean (</code>isCoupling_of_ne_iff_boundary_strand<code>, </code>coupled_consecutive_pair<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/hooksum_formality_charge_ocneanu_coupling_probe.py</code> (<code>scriptHash: dae747aae6b4</code>) + <code>test/results/witnesses/hooksum-formality-charge-ocneanu-coupling.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

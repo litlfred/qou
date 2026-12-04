@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T23:58:15Z">2026-08-24 23:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:30Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-24 while resolving <code>qou-v5fp</code>, which had flagged
-<code>computations/universal-ilp.witness.json</code> as "self-certifying — its assertions
+<p>Found 2026-08-24 while resolving <a href="../qou-v5fp/"><code>qou-v5fp</code></a>, which had flagged
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.witness.json"><code>computations/universal-ilp.witness.json</code></a> as "self-certifying — its assertions
 compare the script to its own <code>expected</code> values". That description was too
 generous, and the shape is not local to that producer.</p>
 <h2>The measurement</h2>
-<p><code>scripts/tautological-assertion-census.py</code> (added with this bean). AST, not
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/tautological-assertion-census.py"><code>scripts/tautological-assertion-census.py</code></a> (added with this bean). AST, not
 regex: parse every <code>.py</code> under <code>computations/</code>, <code>scripts/</code>, <code>tools/</code>, find each
 <code>add_assertion</code> call, and compare the <code>computed</code> and <code>expected</code> argument ASTs
 with <code>ast.dump</code>. Identical dump = the assertion holds by construction.</p>
@@ -1275,7 +1275,7 @@ assertions are tautological, <code>verified</code> means the script ran, not tha
 it produced was checked. 215 blocks in this corpus carry
 <code>status: "verified"</code>.</p>
 <h2>What was done here, and what was NOT</h2>
-<p>Fixed exactly one site, <code>computations/universal-ilp.py</code>, as part of <code>qou-v5fp</code>.
+<p>Fixed exactly one site, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.py"><code>computations/universal-ilp.py</code></a>, as part of <a href="../qou-v5fp/"><code>qou-v5fp</code></a>.
 Its block <code>def:universal-ilp-algorithm</code> is demoted to <code>status: "failed"</code>.</p>
 <p><strong>That repair is not a template.</strong> It happened to be a case where no honest
 <code>expected</code> exists yet — which operator each level should select is open — so
@@ -1336,7 +1336,7 @@ on <code>allPassed: true</code> from an assertion that cannot fail.</p>
 <tr>
 <td>4</td>
 <td><code>conj:schwinger-measure-computational-time</code></td>
-<td><code>probes/r2core_schwinger_measure_explore_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/r2core_schwinger_measure_explore_probe.py"><code>probes/r2core_schwinger_measure_explore_probe.py</code></a></td>
 </tr>
 <tr>
 <td>3</td>
@@ -1356,7 +1356,7 @@ on <code>allPassed: true</code> from an assertion that cannot fail.</p>
 <tr>
 <td>1</td>
 <td><code>prop:t-beta-markov-frobenius-collapse</code></td>
-<td><code>qbeta/qbeta_markov_trace_norm_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_markov_trace_norm_probe.py"><code>qbeta/qbeta_markov_trace_norm_probe.py</code></a></td>
 </tr>
 <tr>
 <td>1</td>
@@ -1381,7 +1381,7 @@ on <code>allPassed: true</code> from an assertion that cannot fail.</p>
 <tr>
 <td>1</td>
 <td><code>prop:bar-involution-invariance</code></td>
-<td><code>audits/brundan_kleshchev_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/brundan_kleshchev_audit.py"><code>audits/brundan_kleshchev_audit.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1408,7 +1408,7 @@ criteria registry and the script sweep). 202 hits corpus-wide, 98% precision /
 backlog is now machine-visible and regressions are caught at the gate.</p>
 <h2>Batch 1 landed 2026-08-25 — 3 blocks, 6 assertions</h2>
 <ul>
-<li><strong><code>prop:bar-involution-invariance</code></strong> (<code>audits/brundan_kleshchev_audit.py</code>, 5
+<li><strong><code>prop:bar-involution-invariance</code></strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/brundan_kleshchev_audit.py"><code>audits/brundan_kleshchev_audit.py</code></a>, 5
 assertions). Read <code>computed=pn, expected=pn</code> for <code>pn = len(partitions_of(n))</code>.
 Now <code>expected=KNOWN_P_N[n]</code> — p(2..6) = 2, 3, 5, 7, 11, independent of the
 enumerator, so it can fail. <strong>Test 1 in the same file already had the right
@@ -1474,7 +1474,7 @@ actually the only honest option.</li>
 <p>All five files now pass <code>assertions_are_falsifiable</code>.</p>
 <h2>Batch 3 landed 2026-08-25 — 2 blocks, 5 assertions, and a fourth remedy</h2>
 <p><strong><code>conj:schwinger-measure-computational-time</code></strong>
-(<code>probes/r2core_schwinger_measure_explore_probe.py</code>, 4) exposed a pattern worth
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/r2core_schwinger_measure_explore_probe.py"><code>probes/r2core_schwinger_measure_explore_probe.py</code></a>, 4) exposed a pattern worth
 naming, because it looks like the <em>opposite</em> of a vacuity problem.</p>
 <p>The script does the real mathematics and checks it — with bare Python
 <code>assert</code>s:</p>
@@ -1608,7 +1608,7 @@ fail.</strong> That was the whole point of triaging by impact rather than by cou
 <h3>The two survivors that touch a block, and why neither is urgent</h3>
 <ul>
 <li>
-<p><code>conj:casimir-epsilon-vacuum</code> — <code>probes/casimir_hoefsmit_additivity_probe.py:190</code>,
+<p><code>conj:casimir-epsilon-vacuum</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/casimir_hoefsmit_additivity_probe.py#L190"><code>probes/casimir_hoefsmit_additivity_probe.py:190</code></a>,
 block status <code>experimental</code>. An experimental status over an exploratory probe
 is not a false claim.</p>
 </li>
@@ -1652,7 +1652,7 @@ exploratory probe is not a false claim.</p>
 <hr>
 <h2>Drain resumed 2026-08-30 — 228 → 159</h2>
 <p>Two classes cleared mechanically. Tool kept at
-<code>scripts/drain-tautological-assertions.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/drain-tautological-assertions.py"><code>scripts/drain-tautological-assertions.py</code></a>.</p>
 <p><strong>Class: <code>computed=len(X), expected=len(X)</code> — 16 sites.</strong> Names ending
 <code>_completed</code> / <code>_scan</code> / <code>_prescreen</code>, passing when the scan found nothing,
 which is the one outcome those names exist to exclude. Now <code>len(X) > 0</code> against
@@ -1683,7 +1683,7 @@ applying replacements right-to-left within a line.</p>
 </li>
 <li>
 <p><strong>Test fixtures are not tautologies.</strong> The first run rewrote
-<code>tools/qou-substrate/tests/test_declared_tolerance_literal.py</code>, where
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/tests/test_declared_tolerance_literal.py"><code>tools/qou-substrate/tests/test_declared_tolerance_literal.py</code></a>, where
 <code>add_assertion("b", computed="1", expected="1")</code> is deliberately constructed
 to exercise tolerance serialisation. Worse, <code>_ok.append</code> landed <em>after</em> the
 call, so <code>all([])</code> → <code>True</code> silently changed what the test asserts.
@@ -1703,7 +1703,7 @@ assertions by name (every <code>.assertions</code> hit is inside <code>witness.p
 converting an assertion to data breaks no reader. That was checked, not assumed.</p>
 <p>Still zero blocks claim <code>verified</code> on any of them.</p>
 <h2>2026-08-30 — DRAIN COMPLETE, and a git hazard worth not repeating</h2>
-<p><code>scripts/tautological-assertion-census.py</code>: <strong>TAUTOLOGICAL 0 of 3939, across 0
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/tautological-assertion-census.py"><code>scripts/tautological-assertion-census.py</code></a>: <strong>TAUTOLOGICAL 0 of 3939, across 0
 files</strong> (3 remain in test fixtures, where the shape is deliberate). Verified by
 re-running the census independently of the agents that reported it. Down from
 263 at the start of this arc.</p>
@@ -1716,7 +1716,7 @@ git commit -F - &#x3C;&#x3C;'EOF' ...
 </code></pre>
 <p>No <code>git add -A</code> anywhere. But a sibling had already <strong>staged</strong> 14 files in the
 shared index, and <code>git commit</code> without a pathspec commits <em>the whole index</em>.
-So commit <code>1717c95e6cd</code>, whose message describes four beans, actually carries
+So commit <a href="https://github.com/litlfred/qou/commit/1717c95e6cd"><code>1717c95e6cd</code></a>, whose message describes four beans, actually carries
 four beans plus a sibling's entire seven-producer drain — 18 files, 2469
 insertions.</p>
 <p>Content was unharmed (the sibling re-ran every producer and confirmed payloads
@@ -1732,7 +1732,7 @@ necessary and not sufficient.</p>
 <p>Better still: don't share a checkout. This arc also lost an edit and stranded
 agent work when another session switched branches under <code>/workspace/qou</code>; the
 isolated worktree <code>/workspace/qou-mt7r</code> fixed that and should be the default.</p>
-<h2>The unconditional description has now caused a downstream error (2026-09-07, qou-17mq)</h2>
+<h2>The unconditional description has now caused a downstream error (2026-09-07, <a href="../qou-17mq/">qou-17mq</a>)</h2>
 <p>Recording a realised cost, because it raises this bean's priority above
 "cosmetic wording".</p>
 <p>binding_volume_difference_probe.py fires exactly the failure this bean names:
@@ -1742,7 +1742,7 @@ on ImportError, indistinguishable at the call site from a genuine
 non-hyperbolic result, and vol_free is null in the committed witness -- but the
 module DESCRIPTION still asserts a "triple refutation" with C as one leg,
 unconditionally.</p>
-<p>A corpus-grep run today on bean qou-17mq read the description, not the caveat,
+<p>A corpus-grep run today on bean <a href="../qou-17mq/">qou-17mq</a> read the description, not the caveat,
 and reported the triple refutation to me as an established structural fact:
 "SnapPy on the derived braid closures returns ~0 at every A -- closures are
 non-hyperbolic". Acting on that, I would have written into a bean and a PR
@@ -1758,13 +1758,13 @@ caveat already is -- state a DOUBLE refutation (observables A and B, which did
 run and do stand) and name C as not evaluated. Not done here: it would
 regenerate that probe's witness on a PR about something else. Flagging rather
 than widening.</p>
-<p>Cross-ref: qou-17mq carries the full correction and the verification, including
+<p>Cross-ref: <a href="../qou-17mq/">qou-17mq</a> carries the full correction and the verification, including
 that observables A (log-volume, kappa spans 313%) and B (cosh-inversion
 degenerate, all |tr_M| &#x3C; 2, elliptic) are unaffected and stand.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 92 (<code>litlfred/qou#8416</code>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <code>b85484a2b9309c11a8832becee2e728a03219677</code>, Commit 2 <code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
+<li><strong>Round 92 (<a href="https://github.com/litlfred/qou/issues/8416"><code>litlfred/qou#8416</code></a>)</strong>: Advanced in <code>feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/b85484a2b9309c11a8832becee2e728a03219677"><code>b85484a2b9309c11a8832becee2e728a03219677</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9"><code>de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9</code></a>, probe sha256 <code>7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

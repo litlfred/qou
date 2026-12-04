@@ -9,7 +9,7 @@
 <a href=#7 id=7 data-nosnippet>7</a>//! preserving $A u$. Orienting a Conti–Traverso / Graver test set by a linear cost vector
 <a href=#8 id=8 data-nosnippet>8</a>//! $c \in K^m$ (with lexicographic tie-breaking on cost ties) yields terminating normal-form
 <a href=#9 id=9 data-nosnippet>9</a>//! reduction to fiber-optimal configurations, together with Dantzig–Wolfe reduced costs
-<a href=#10 id=10 data-nosnippet>10</a>//! $\bar{c}_j(y) = c_j - (A^\top y)_j$ and functorial column promotion $A_{\text{next}} = A\,M$.
+<a href=#10 id=10 data-nosnippet>10</a>//! $\bar{c}_j(y) = c_j - (A^\top y)_j$ and functorial column promotion $A_{\text{next}} = A\\,M$.
 <a href=#11 id=11 data-nosnippet>11</a>
 <a href=#12 id=12 data-nosnippet>12</a></span><span class="kw">use </span>std::cmp::Ordering;
 <a href=#13 id=13 data-nosnippet>13</a><span class="kw">use </span>std::collections::BTreeSet;
@@ -167,7 +167,7 @@
 <a href=#165 id=165 data-nosnippet>165</a>        <span class="prelude-val">Some</span>(<span class="self">Self </span>{ u_minus, u_plus })
 <a href=#166 id=166 data-nosnippet>166</a>    }
 <a href=#167 id=167 data-nosnippet>167</a>
-<a href=#168 id=168 data-nosnippet>168</a>    <span class="doccomment">/// Orient a kernel vector $g \in \mathbb{Z}^m \setminus \{0\}$ so the step strictly decreases
+<a href=#168 id=168 data-nosnippet>168</a>    <span class="doccomment">/// Orient a kernel vector $g \in \mathbb{Z}^m \setminus \\{0\\}$ so the step strictly decreases
 <a href=#169 id=169 data-nosnippet>169</a>    /// linear objective $\sum_j c_j u_j$ (breaking exact cost ties by lexicographic decrease
 <a href=#170 id=170 data-nosnippet>170</a>    /// $u^- &gt;_{\text{lex}} u^+$ to guarantee termination).
 <a href=#171 id=171 data-nosnippet>171</a>    </span><span class="kw">pub fn </span>orient_by_cost&lt;K: RingScalar + Ord&gt;(g: <span class="kw-2">&amp;</span>[i64], costs: <span class="kw-2">&amp;</span>[K]) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>&gt; {
@@ -296,9 +296,9 @@
 <a href=#294 id=294 data-nosnippet>294</a>        .all(|(<span class="kw-2">&amp;</span>uj, <span class="kw-2">&amp;</span>vj)| (uj <span class="kw">as </span>i128) * (vj <span class="kw">as </span>i128) &gt;= <span class="number">0 </span>&amp;&amp; uj.abs() &lt;= vj.abs())
 <a href=#295 id=295 data-nosnippet>295</a>}
 <a href=#296 id=296 data-nosnippet>296</a>
-<a href=#297 id=297 data-nosnippet>297</a><span class="doccomment">/// Compute the symmetric Graver basis $\mathcal{G}(A) \subset \ker(A) \setminus \{0\}$ from a
+<a href=#297 id=297 data-nosnippet>297</a><span class="doccomment">/// Compute the symmetric Graver basis $\mathcal{G}(A) \subset \ker(A) \setminus \\{0\\}$ from a
 <a href=#298 id=298 data-nosnippet>298</a>/// lattice basis of $\ker_{\mathbb{Z}}(A)$ via Pottier's conformal S-vector algorithm, returning
-<a href=#299 id=299 data-nosnippet>299</a>/// one canonical sign representative (first non-zero entry $&gt; 0$) per $\{\pm g\}$ pair.
+<a href=#299 id=299 data-nosnippet>299</a>/// one canonical sign representative (first non-zero entry $&gt; 0$) per $\\{\pm g\\}$ pair.
 <a href=#300 id=300 data-nosnippet>300</a></span><span class="kw">pub fn </span>pottier_graver_basis(kernel_basis: <span class="kw-2">&amp;</span>[Vec&lt;i64&gt;]) -&gt; Vec&lt;Vec&lt;i64&gt;&gt; {
 <a href=#301 id=301 data-nosnippet>301</a>    <span class="kw">let </span><span class="kw-2">mut </span>g_set: BTreeSet&lt;Vec&lt;i64&gt;&gt; = BTreeSet::new();
 <a href=#302 id=302 data-nosnippet>302</a>    <span class="kw">for </span>b <span class="kw">in </span>kernel_basis {

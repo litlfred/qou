@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:55:28Z">2026-08-23 16:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T10:40:00Z">2026-10-10 10:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while checking whether the C-frame alpha in QBetaQStarClosedFormExclusion.lean (qou-um5h) endangers the q* exclusion argument. IT DOES NOT -- but it does move q*.</p>
+<p>Found while checking whether the C-frame alpha in QBetaQStarClosedFormExclusion.lean (<a href="../qou-um5h/">qou-um5h</a>) endangers the q* exclusion argument. IT DOES NOT -- but it does move q*.</p>
 <p>WHAT MOVES. The closed-form shape Phi(q) = Q_A_over_me * cos(alpha - b<em>hbar^2/2) * (1-u^2) * (1 - Vol41</em>u^3) carries alpha = (z-1)h/2, and z is convention-dependent. At q0: z_C = 0.49932 -> alpha = -0.052336; z_D = 0.61269 -> alpha = -0.040487, a 23% shift. Rooting Phi(q) = Q_codata/m_e:</p>
 <pre><code>conv C   q* = 1.10997859340   INSIDE the [proton, muon] anchor interval
 conv D   q* = 1.11023370740   19,921 ANCHOR-GAPS OUTSIDE it
@@ -1251,7 +1251,7 @@ conv D   q* = 1.110233707395498707329   1992234.6 %   19921.3 gaps OUTSIDE</p>
 <p>SECOND FINDING -- THE BLOCK FIGURE IS ALSO STALE, independently of convention. The shipped c3_target_at roots at 1.1099785934034; the block states 1.10997859303152. That is 3.35e-10 relative, which is 2.9% OF THE 1.281e-8 ANCHOR GAP. So today producer puts the landmark at 83.2%, not the block 80.3%. Constant vintages, presumably. Any percentage quoted in this interval is hypersensitive at the 1e-10 level and should carry that warning.</p>
 </li>
 </ol>
-<p>WHAT IS NOT CLAIMED: the D column is NOT "q* under convention D". Substituting z_D into a C-frame relation is the move AGENTS.md forbids for the c_k ladder, and the objection applies here. The D column measures SENSITIVITY, which is all that is needed to scope one sentence. A real D-frame q* needs the ladder re-derived (qou-cds1).</p>
+<p>WHAT IS NOT CLAIMED: the D column is NOT "q* under convention D". Substituting z_D into a C-frame relation is the move AGENTS.md forbids for the c_k ladder, and the objection applies here. The D column measures SENSITIVITY, which is all that is needed to scope one sentence. A real D-frame q* needs the ladder re-derived (<a href="../qou-cds1/">qou-cds1</a>).</p>
 <p>BLOCK ARGUMENT UNAFFECTED and arguably strengthened -- its point is that the position was never evidence because every constant in a 0.0491-wide window places a zero between the anchors; under D it is not even in the window.</p>
 <p>ACTION REMAINING: re-scope the one sentence AND refresh the 80.3 -> 83.2 figure, or state the figure with its sensitivity. Not applied here.</p>
 <p>RETRACTION 2026-08-19, same day. MY "SECOND FINDING" WAS WRONG.</p>
@@ -1263,19 +1263,19 @@ conv D   q* = 1.110233707395498707329   1992234.6 %   19921.3 gaps OUTSIDE</p>
 conv C   q* = 1.109978593031523288402   80.276273 %   INSIDE
 conv D   q* = 1.110233707021087740936   1992231.7 %   19921.3 gaps OUTSIDE
 C->D displacement 2.551e-4 = 19921.5 gaps, which is 690,000x the constant-choice artifact. The block sentence placing the landmark between the anchors remains CONVENTION-C-FRAME.</p>
-<p>REMAINING ACTION is now SMALLER than I said: no figure refresh is needed. Only the convention scoping, and that still wants a D re-derivation (qou-cds1) rather than a z-swap.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> Done: the block now scopes the 80.3 % placement as convention C (683febd8ee). A genuine D-frame q* waits on qou-cds1 and is not this bean's task.</p>
-<p>Evidence: Commit 683febd8ee scoped the sentence. <code>rem-qstar-decay-sector-q0.md</code> lines 7 and 15–41 carry "convention-C-frame placement" plus a Convention note with a C/D table. Probe <code>computations/qbeta/qstar_anchor_interval_convention_probe.py</code> exists. The bean's own retraction (80.3 % is faithful) stands.</p>
+<p>REMAINING ACTION is now SMALLER than I said: no figure refresh is needed. Only the convention scoping, and that still wants a D re-derivation (<a href="../qou-cds1/">qou-cds1</a>) rather than a z-swap.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> Done: the block now scopes the 80.3 % placement as convention C (683febd8ee). A genuine D-frame q* waits on <a href="../qou-cds1/">qou-cds1</a> and is not this bean's task.</p>
+<p>Evidence: Commit 683febd8ee scoped the sentence. <code>rem-qstar-decay-sector-q0.md</code> lines 7 and 15–41 carry "convention-C-frame placement" plus a Convention note with a C/D table. Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qstar_anchor_interval_convention_probe.py"><code>computations/qbeta/qstar_anchor_interval_convention_probe.py</code></a> exists. The bean's own retraction (80.3 % is faithful) stands.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <code>qou-avtq</code>)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p>q* reproduces, but the cited witness <code>qbeta-c3-imq-qstar-ladder-amplification.witness.json</code> (2026-08-29, no q0Anchor) fails its own <code>anchors_reproduced_exactly</code> (0 vs 1). That fits the bean's C-frame scoping, but do not quote the witness as green.</p>
-<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+<h2>2026-10-10 — follow-up review (re-check of the <a href="../qou-avtq/"><code>qou-avtq</code></a> sweep flags)</h2>
 <p><strong>Cause R2 — the muon pin moved from CODATA 2018 to 2022.</strong> <code>q_muon_at</code> is now 1.10997859564274 (was …5557, Δ = 8.5e-11), which moves S(muon) by 3.399e-4 — exactly the miss of <code>anchors_reproduced_exactly</code> against the literal at <code>qbeta_c3_imq_qstar_ladder_amplification_probe.py:82</code>. Stale reference value, not a mathematical defect.</p>
 <p>Re-run gives q* = 1.109978593031523 at 79.744 %. <code>rem-qstar-decay-sector-q0.md</code> still says 80.3 %, its table (lines 26–27) prints 1.10997859340… and 1.11023370740… (values this bean retracted), and its interval width 1.281e-8 and gap count 19,921 are CODATA-2018 figures.</p>
 <p><strong>Open steps:</strong> fix the block values; refresh the muon literal (code, needs owner OK).</p>
-<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<p>Checked read-only against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/aa914b606a"><code>aa914b606a</code></a>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
 
 
 </section>

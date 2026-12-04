@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T19:16:41Z">2026-08-01 19:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:42:09Z">2026-11-22 21:42 UTC</time></td></tr>
     </tbody></table>
@@ -1223,11 +1223,11 @@ details.bb-more > .bb-log-list {
 <h2>What is open</h2>
 <p>The EXACT Milnor order law <code>order(D_A) = 2(A−1)</code> for the A-component Brunnian
 trace deficit <code>D_A = 1 − τ_A</code> — equivalently the length-A Milnor invariant
-μ̄(12…A) ≠ 0 (nonzero leading coefficient). #4471 proved only the <strong>lower bound</strong>
+μ̄(12…A) ≠ 0 (nonzero leading coefficient). <a href="https://github.com/litlfred/qou/issues/4471">#4471</a> proved only the <strong>lower bound</strong>
 <code>order ≥ 2(A−1)</code> and left this as <code>MilnorExactOrderConjecture</code> (instance-less).</p>
-<h2>What was tried (#4480, 2026-08-01)</h2>
+<h2>What was tried (<a href="https://github.com/litlfred/qou/issues/4480">#4480</a>, 2026-08-01)</h2>
 <ul>
-<li><strong>Route B (inductive leading-coefficient tracking) — PROVED SUB-WALL.</strong> #4471's
+<li><strong>Route B (inductive leading-coefficient tracking) — PROVED SUB-WALL.</strong> <a href="https://github.com/litlfred/qou/issues/4471">#4471</a>'s
 order engine <code>iterCommTower</code> is a <em>Lie</em> (ring) commutator; any cyclic Markov
 trace kills it (<code>cyclic_trace_kills_iterCommTower</code>, sorry-free in
 <code>MilnorExactCoefficient.lean</code>). So the leading coefficient is provably NOT
@@ -1243,7 +1243,7 @@ of the Jones trace at degree 2(A−1) is ±μ̄(12…A) = ±1. <strong>Mathlib h
 finite-type / Vassiliev theory.</strong> Next honest step: either (i) formalize enough
 finite-type invariant theory to state μ̄(12…A) = ±1 (large), or (ii) derive the
 measured closed form μ̄_A = (3/4)(−2)^{A−3} symbolically (exact Markov trace of
-w_A in q; sympy Hoefsmit) and PROVE the A=5/A=6 tight slices like #4471's
+w_A in q; sympy Hoefsmit) and PROVE the A=5/A=6 tight slices like <a href="https://github.com/litlfred/qou/issues/4471">#4471</a>'s
 <code>borromean_tight_slice</code> — that upgrades "measured" to "proved" per A but does not
 give the all-A law.</p>
 <p>Do NOT fabricate a <code>MilnorExactOrderConjecture</code> instance.</p>
@@ -1253,17 +1253,17 @@ give the all-A law.</p>
 <ul>
 <li>order(D_A) >= 2(A-1) is PROVED, but only as a LOWER BOUND.</li>
 <li>order(D_3) = 4 is proved exactly (cofactor(0) = 3/4 != 0).</li>
-<li>order(D_4) = 6 is MEASURED, NOT PROVED (tauL4MeasuredOrder, #4378).</li>
+<li>order(D_4) = 6 is MEASURED, NOT PROVED (tauL4MeasuredOrder, <a href="https://github.com/litlfred/qou/issues/4378">#4378</a>).</li>
 <li>The exact law for all A is MilnorExactOrderConjecture — instance-less by design.</li>
 </ul>
 <p>So the only two points available are A=3 (proved) and A=4 (measured), and MilnorOrderLawGeneral.lean says directly that 'fabricating an instance of MilnorExactOrderConjecture would launder the two-point pattern into a universal claim (anti-laundering discipline)'. Two further files record the same refusal: MilnorExactCoefficient.lean ('No new instance ... is fabricated here') and MilnorMagnusCoefficient.lean ('left instance-less'). Verified: zero instances anywhere in the Lean tree.</p>
 <p>A cofactor-growth trend fitted through two points, one of which is itself only measured, IS the two-point pattern those three files refuse to launder. Reporting it as evidence for or against a growth law would be the same move under a different name.</p>
 <p>CONSEQUENCE FOR THIS BEAN. The scope-(a) -> scope-(b) upgrade is not gated on a measurement at all; it is gated on THIS bean — the leading-coefficient conjecture. Anyone who wants the upgrade needs mubar_A != 0 for general A (Route-A finite-type theory, cited in MilnorExactCoefficient.lean:66 as Mathlib-inaccessible), not more numerics at A=3,4. Do not re-derive the cofactor ratio expecting it to decide anything.</p>
-<h2>2026-08-31 — SUPERSEDED at the math level by the recursion proof (qou-v7ro, #6217)</h2>
+<h2>2026-08-31 — SUPERSEDED at the math level by the recursion proof (<a href="../qou-v7ro/">qou-v7ro</a>, <a href="https://github.com/litlfred/qou/issues/6217">#6217</a>)</h2>
 <p>The exact-order law this bean calls OPEN — order(D_A)=2(A−1) ∀A ⟺ leading μ̄ coefficient ≠ 0 ∀A —
 is now PROVED MATHEMATICALLY, by a DIFFERENT route than the leading-coefficient-tracking (Route B)
 described above. The convention-D deficit recursion D_{A+1}=−h²(h²+2)D_A is proved ∀A by TL
-structural induction (#6217, certified; probe milnor_recursion_forall_A_proof_probe.py all_verified;
+structural induction (<a href="https://github.com/litlfred/qou/issues/6217">#6217</a>, certified; probe milnor_recursion_forall_A_proof_probe.py all_verified;
 audit docs/audits/2026-08-30-milnor-recursion-forall-A-PROVED.md). Its closed-form solution from the
 proved A=3 base is D_A=(−1)^{A−3}h^{2(A−1)}(h²+2)^{A−3}(h²+3)/(h²+4), whose leading coefficient is
 (3/4)(−2)^{A−3} ≠ 0 ∀A — exactly the nonvanishing this bean needed. Lean tight_slice_of_recursion
@@ -1273,22 +1273,22 @@ nonvanishing.</p>
 route hit the cyclic-trace-kills-commutator sub-wall and is superseded. The ONLY residual is the
 LEAN INSTANCE (formalize the TL Markov-trace representation on tensor powers to discharge
 BrunnianDeficitRecursion), which is DEFERRED with a documented feasibility roast: bricks 1-2 landed
-(#6268, #6326), brick 3 roasted #6334 (docs/audits/2026-08-31-milnor-brick3-roast.md) — the instance
-stays unfabricated (anti-laundering). Track the Lean side under qou-v7ro.</p>
+(<a href="https://github.com/litlfred/qou/issues/6268">#6268</a>, <a href="https://github.com/litlfred/qou/issues/6326">#6326</a>), brick 3 roasted <a href="https://github.com/litlfred/qou/issues/6334">#6334</a> (docs/audits/2026-08-31-milnor-brick3-roast.md) — the instance
+stays unfabricated (anti-laundering). Track the Lean side under <a href="../qou-v7ro/">qou-v7ro</a>.</p>
 <h2>Round 82 Execution Note (2026-11-17T10:13:44Z)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <code>22907bca8b5dd626221c15ea2658a1f14545c5be</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <a href="https://github.com/litlfred/qou/commit/22907bca8b5dd626221c15ea2658a1f14545c5be"><code>22907bca8b5dd626221c15ea2658a1f14545c5be</code></a>).</li>
 <li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/PretzelSymmetryAdaptedGradingAndSubstrateBranchBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/pretzel_symmetry_adapted_grading_and_substrate_branch_brick_probe.py</code> &#x26; <code>computations/probes/pretzel-symmetry-adapted-grading-and-substrate-branch-brick.witness.json</code> (<code>scriptCommitSha = caec3a2639d9338bfaf9aa9d455a0ab97b427071</code>, <code>scriptHash = 428700c5c7bd</code>, <code>outputHash = 27ee54e84b99cf035202cc1272490bd167d1f4ad8e861ae3bd043848cca760e3</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8294, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-31: "beans(qou-ck2w): cross-ref the recursion proof — math gap CLOSED, only Lean instance remains"). The work may be partly or fully done. Read the bean before you close it.</p>
-<h2>2026-11-22 — SCRAPPED: superseded by qou-v7ro (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8294">#8294</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-31: "beans(<a href="./">qou-ck2w</a>): cross-ref the recursion proof — math gap CLOSED, only Lean instance remains"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-22 — SCRAPPED: superseded by <a href="../qou-v7ro/">qou-v7ro</a> (bean-hygiene wave 2, pass 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a>.</p>
 <p><strong>Applicability review.</strong> Premises: the convention-D deficit recursion <code>D_{A+1} = −h²(h²+2) D_A</code> on the Temperley–Lieb side. Convention D is current. No retired premise (no σ₀σ₁ photon, convention C, census selection or absolute mass). The question still matters, but it no longer lives here.</p>
-<p><strong>Verdict: SUPERSEDED-BY qou-v7ro.</strong> As the 2026-08-31 section records, the nonvanishing of the leading coefficient follows from the recursion's closed form (leading coefficient <code>(3/4)(−2)^{A−3}</code>), argued in <code>docs/audits/2026-08-30-milnor-recursion-forall-A-PROVED.md</code> (on main). The Lean side is conditional: <code>tight_slice_of_recursion</code> (<code>QOU/MassTheory/BrunnianDeficitRecursion.lean:128</code>) takes <code>[BrunnianDeficitRecursion D]</code> as a class hypothesis, and that instance is not discharged (brick-3 roast, <code>docs/audits/2026-08-31-milnor-brick3-roast.md</code>). That open instance is tracked by <strong>qou-v7ro (todo)</strong>, which stays open per rule 13a. Scrapping this duplicate carrier does not close the conjecture. The "Round 82" note above (PR #8294) is a vacuous batch PR closed 2026-11-20.</p>
+<p><strong>Verdict: SUPERSEDED-BY <a href="../qou-v7ro/">qou-v7ro</a>.</strong> As the 2026-08-31 section records, the nonvanishing of the leading coefficient follows from the recursion's closed form (leading coefficient <code>(3/4)(−2)^{A−3}</code>), argued in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-milnor-recursion-forall-A-PROVED.md"><code>docs/audits/2026-08-30-milnor-recursion-forall-A-PROVED.md</code></a> (on main). The Lean side is conditional: <code>tight_slice_of_recursion</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/BrunnianDeficitRecursion.lean#L128"><code>QOU/MassTheory/BrunnianDeficitRecursion.lean:128</code></a>) takes <code>[BrunnianDeficitRecursion D]</code> as a class hypothesis, and that instance is not discharged (brick-3 roast, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-milnor-brick3-roast.md"><code>docs/audits/2026-08-31-milnor-brick3-roast.md</code></a>). That open instance is tracked by <strong><a href="../qou-v7ro/">qou-v7ro</a> (todo)</strong>, which stays open per rule 13a. Scrapping this duplicate carrier does not close the conjecture. The "Round 82" note above (<a href="https://github.com/litlfred/qou/pull/8294">PR #8294</a>) is a vacuous batch PR closed 2026-11-20.</p>
 
 
 </section>

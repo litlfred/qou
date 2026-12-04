@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <p>Found 2026-08-26 while answering "are the low-isotope dashboard's witnesses
 updated?". Not the question that was asked, and worse than the answer.</p>
 <h2>The finding</h2>
-<p><code>computations/probe-term4-conventions.witness.json</code> <strong>has never existed in this
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe-term4-conventions.witness.json"><code>computations/probe-term4-conventions.witness.json</code></a> <strong>has never existed in this
 repository</strong>, and <strong>no producer in the tree writes it.</strong></p>
 <pre><code>git log --oneline --diff-filter=AD --all -- '*probe-term4-conventions*'
 (empty)
@@ -1256,7 +1256,7 @@ fallback comment says plainly that it is taken for every A. The docstrings that
 claimed coverage are corrected.</p>
 <p><strong>The table is deliberately not reconstructed.</strong> <code>Σ_{λ⊢3A} 1/dim_q(λ)</code> is
 computable — but there are <strong>ten LIVE <code>dim_q</code> implementations</strong> under
-<code>computations/</code> with differing signatures (<code>phase5/phase5_n8_dim_q_table.py</code>,
+<code>computations/</code> with differing signatures (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase5/phase5_n8_dim_q_table.py"><code>phase5/phase5_n8_dim_q_table.py</code></a>,
 <code>delta_lambda_empirical_tabulation.dim_q_at_q0</code>, <code>term7_chi5_basis.dim_q</code>,
 <code>chirality_avg_content_atomic.dim_q</code>, four under <code>deltalambda/</code>, ...), so
 building it is a <strong>choice among conventions</strong>, not a computation. Picking one
@@ -1274,13 +1274,13 @@ confident conclusion — check the whole listing.</p>
 <li><code>term4_frobenius</code> returned a Python float literal <code>2.05</code>; now <code>mp.mpf("2.05")</code>.
 This is the NO-FLOAT64 discipline at the one site the fix touched — it does
 <strong>not</strong> address the producer's other 70 raw-float64 payload fields, which are
-<code>qou-syit</code>.</li>
+<a href="../qou-syit/"><code>qou-syit</code></a>.</li>
 </ul>
 <h2>Not in scope</h2>
 <p>Whether <code>B_pred_MeV = -261780</code> for deuterium means anything. It does not, but
 that is the producer's physics, and the k>=3 tail rather than term 4.</p>
 <h2>RESOLVED 2026-08-26 — the table is built, and the convention was measured not chosen</h2>
-<p><code>computations/probe_term4_conventions.py</code> now produces
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe_term4_conventions.py"><code>computations/probe_term4_conventions.py</code></a> now produces
 <code>probe-term4-conventions.witness.json</code>, and both consumers read it. T4 in
 <code>unified_low_isotope_predictor</code> varies with A again — 1.6363 / 1.2999 / 1.1507
 / 1.0670 / 1.0526 MeV at A = 2,3,4,6,7 — instead of the flat 1.0475.</p>
@@ -1372,7 +1372,7 @@ before and after.</p>
 (31.9946 vs 31.9940 AME), which is <strong>not</strong> a result: in a predictor that misses
 deuterium by 10⁷ %, one isotope landing on target is noise finding a target, and
 its T1 is 0.0000 there. Do not quote it. The predictor's stale witness
-(<code>qou-syit</code>) is now <em>more</em> stale, and still cannot be refreshed until its 70
+(<a href="../qou-syit/"><code>qou-syit</code></a>) is now <em>more</em> stale, and still cannot be refreshed until its 70
 raw-float64 payload fields are fixed at the producer.</p>
 
 

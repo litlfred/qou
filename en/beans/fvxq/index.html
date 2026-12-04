@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-20T00:58:14Z">2026-06-20 00:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:16:07Z">2026-06-21 19:16 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>PR #2510 / branch lucid-curie. 7 files routed in #2349 (merged). ~60 live offenders remain (/tmp/codata_offenders.txt). Registry: computations/substrate/codata_constants.py (M_*_MEV_VALIDATION).</p>
-<p>Progress (PR #2510): +3 files routed (compound_binding_via_differences, mass_table_l1_full_crosscheck, m_p_borromean_verification_50dps). Total 10/~67 (7 in #2349 merged + 3 here). ~57 live offenders remain — long mechanical tail.</p>
-<h2>Progress (PR #2546, 2026-06-20) — +3 value-preserving routes + tail triage</h2>
+<p><a href="https://github.com/litlfred/qou/pull/2510">PR #2510</a> / branch lucid-curie. 7 files routed in <a href="https://github.com/litlfred/qou/issues/2349">#2349</a> (merged). ~60 live offenders remain (/tmp/codata_offenders.txt). Registry: computations/substrate/codata_constants.py (M_*_MEV_VALIDATION).</p>
+<p>Progress (<a href="https://github.com/litlfred/qou/pull/2510">PR #2510</a>): +3 files routed (compound_binding_via_differences, mass_table_l1_full_crosscheck, m_p_borromean_verification_50dps). Total 10/~67 (7 in <a href="https://github.com/litlfred/qou/issues/2349">#2349</a> merged + 3 here). ~57 live offenders remain — long mechanical tail.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/2546">PR #2546</a>, 2026-06-20) — +3 value-preserving routes + tail triage</h2>
 <p>Routed (value-preserving; each runs exit 0, witness refreshed):</p>
 <ul>
 <li><code>proton_mu_mass_ratio_substrate_identity.py</code>: m_μ → M_MU_MEV_VALIDATION</li>
@@ -1263,23 +1263,23 @@ So the compound-mass literals must NOT be routed to <code>M_*_MEV_VALIDATION</co
 </ul>
 <p>⇒ The genuine value-preserving routable set is the exact-match hardcoded-mpf
 registry constants (M_π / M_K / M_μ) used as validation comparisons — largely
-exhausted by #2349 + #2510 + #2546. The remaining "~57" are classes 1–4 (mostly
+exhausted by <a href="https://github.com/litlfred/qou/issues/2349">#2349</a> + <a href="https://github.com/litlfred/qou/issues/2510">#2510</a> + <a href="https://github.com/litlfred/qou/issues/2546">#2546</a>. The remaining "~57" are classes 1–4 (mostly
 non-routable). Recommend re-scoping fvxq: the easy mechanical tail is done;
 class-4 needs an atomic↔nuclear registry decision (add atomic-mass exports?) and
 class-3 needs the 3-cal input-discipline fix — both are NOT mechanical.</p>
-<h2>RECONCILIATION (PR #2540 ↔ #2546, 2026-06-20)</h2>
-<p>PR #2540 (branch intelligent-pasteur) routed ~57 probe/phase5/ocneanu files
-in parallel with #2546's triage. #2546's class-1–4 analysis above SUPERSEDES
-#2540's simpler "just route the probes" framing. #2540 matched only the EXACT
+<h2>RECONCILIATION (<a href="https://github.com/litlfred/qou/pull/2540">PR #2540</a> ↔ <a href="https://github.com/litlfred/qou/issues/2546">#2546</a>, 2026-06-20)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/2540">PR #2540</a> (branch intelligent-pasteur) routed ~57 probe/phase5/ocneanu files
+in parallel with <a href="https://github.com/litlfred/qou/issues/2546">#2546</a>'s triage. <a href="https://github.com/litlfred/qou/issues/2546">#2546</a>'s class-1–4 analysis above SUPERSEDES
+<a href="https://github.com/litlfred/qou/issues/2540">#2540</a>'s simpler "just route the probes" framing. <a href="https://github.com/litlfred/qou/issues/2540">#2540</a> matched only the EXACT
 hardcoded literals (e.g. nuclear 1875.61294257, NOT atomic 1876.124), so it
 did NOT hit the class-4 atomic↔nuclear semantic trap, and each route was
 verified <code>mpf(M_X_MEV_VALIDATION) == mpf("&#x3C;literal>")</code> True in its container.
-Open risk per #2546 class-4: witness-loaded M_P/M_N_MEV_VALIDATION may carry
-more digits than the 938.27208816/939.56542052 literals on main/CI ⇒ #2540's
+Open risk per <a href="https://github.com/litlfred/qou/issues/2546">#2546</a> class-4: witness-loaded M_P/M_N_MEV_VALIDATION may carry
+more digits than the 938.27208816/939.56542052 literals on main/CI ⇒ <a href="https://github.com/litlfred/qou/issues/2540">#2540</a>'s
 p/n probe routes could be a precision-BUMP, not strictly value-preserving.
-ACTION (post-rebase): re-verify every #2540-routed literal against main's
+ACTION (post-rebase): re-verify every <a href="https://github.com/litlfred/qou/issues/2540">#2540</a>-routed literal against main's
 witness state; revert any p/n route where registry != literal.</p>
-<p>RE-CHECK RESOLVED (2026-06-20, PR #2540 prepare-merge): the precision-bump risk flagged in RECONCILIATION was tested at the ACTUAL script runtime dps (set_compute_dps → 70): all 7 routed constants (M_P/M_N/M_D/M_T/M_MU/M_PI_PM/M_K_PM_MEV_VALIDATION) give rel_diff = 0.0 vs their former string literals → exactly value-preserving at runtime. (The apparent dps=60 mismatch was a binary-mpf precision-of-creation artifact, not a real value change; the witness m_p IS exactly 938.27208816 in this repo state.) #2540's routes confirmed safe. Also: reverted 2 witness files that import-test side-effects had regenerated (kaon-pion restored, meson-lepton-dict removed). Branch diff vs main = .py routing + audit .md + beans only (no witness/lean diffs).</p>
+<p>RE-CHECK RESOLVED (2026-06-20, <a href="https://github.com/litlfred/qou/pull/2540">PR #2540</a> prepare-merge): the precision-bump risk flagged in RECONCILIATION was tested at the ACTUAL script runtime dps (set_compute_dps → 70): all 7 routed constants (M_P/M_N/M_D/M_T/M_MU/M_PI_PM/M_K_PM_MEV_VALIDATION) give rel_diff = 0.0 vs their former string literals → exactly value-preserving at runtime. (The apparent dps=60 mismatch was a binary-mpf precision-of-creation artifact, not a real value change; the witness m_p IS exactly 938.27208816 in this repo state.) <a href="https://github.com/litlfred/qou/issues/2540">#2540</a>'s routes confirmed safe. Also: reverted 2 witness files that import-test side-effects had regenerated (kaon-pion restored, meson-lepton-dict removed). Branch diff vs main = .py routing + audit .md + beans only (no witness/lean diffs).</p>
 <p>Substantive routing done. The remainder (classes 1-4) are deferred as they require semantic design decisions (atomic vs nuclear registry, 3-cal input discipline) rather than mechanical routing.</p>
 
 

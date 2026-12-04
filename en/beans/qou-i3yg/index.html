@@ -1227,14 +1227,14 @@ expression).</p>
 <p>7 legit: two hardcoded-<strong>False</strong> recordings of genuine negative results, and
 five outright false positives.</p>
 <p><strong><code>circ-anchor-inverted-roundtrip</code> fired 5 FPs of 6 candidates (~83%).</strong> Filed
-as <strong>qou-yfsp</strong> with both defects specified: it matches confirmation language
+as <strong><a href="../qou-yfsp/">qou-yfsp</a></strong> with both defects specified: it matches confirmation language
 inside DOCSTRINGS, and "inverted to define" is really just "used downstream"
 with no direction check (it calls an mpmath DPS knob an anchor inversion).</p>
 <p>Applied here: <code>circ-vacuous-check</code> now splits severity by direction — a literal
 False cannot launder a pass (advisory), a literal True can (critical). Verified
 it does not suppress the genuine T4 cases.</p>
 <p>Not fixed here, belongs with the T4 probe's other literals: <code>q0 = 1.11020</code> is
-untraceable AND wrong vs canonical ~1.1099786 (surfaced by qou-skum).</p>
+untraceable AND wrong vs canonical ~1.1099786 (surfaced by <a href="../qou-skum/">qou-skum</a>).</p>
 
 
 </section>

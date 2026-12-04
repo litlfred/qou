@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T04:14:19Z">2026-08-26 04:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cds1</code>. The highest-value Q_beta vector, and it is already in the
+<p>Parent: <a href="../qou-cds1/"><code>qou-cds1</code></a>. The highest-value Q_beta vector, and it is already in the
 corpus rather than speculative.</p>
 <p>THE IDENTITY (exact, any z):    eps(Delta) - tr_M(Delta) = h(z-1) = 2*alpha</p>
 <p>So the ladder's phase is EXACTLY HALF THE COUNIT-MINUS-TRACE GAP: the precision
@@ -1236,7 +1236,7 @@ QOU.Interactions.QBetaCosResummation, which is AXIOMATISED, so DROPPING IT COSTS
 NOTHING PROVED. This is a far more specific target than "derive a different
 functional form".</p>
 <p>DISCIPLINE -- READ BEFORE RUNNING ANYTHING. Do NOT hunt combinations landing
-near F_required = 0.998325. That is the fit qou-cds1 forbids, and the bare
+near F_required = 0.998325. That is the fit <a href="../qou-cds1/">qou-cds1</a> forbids, and the bare
 transport ratios were already measured once and deliberately not pursued
 (C: trM/eps = 0.44087, odd(trM)/eps = 0.55761; D: 0.56748 / 0.68421). The move
 is FORMALIZE-FIRST: state what a counit->trace transport must satisfy
@@ -1308,7 +1308,7 @@ quadratic alpha^2 correction.</p>
 <p>CONVENTION-AGNOSTIC. This is a statement about functional FORM in alpha, not about
 z. It holds for any z (C or D) -- evalMap is over a generic field and alpha is a
 free parameter. So unlike the numerical w* (C/D-dependent), the G2 form-clash does
-NOT wait on qou-cds1's D re-derivation. (The cos file's own markovZ is C and cannot
+NOT wait on <a href="../qou-cds1/">qou-cds1</a>'s D re-derivation. (The cos file's own markovZ is C and cannot
 migrate to D -- its bar-antisymmetry needs z bar-even -- but the even-part clash is
 upstream of that.)</p>
 <p>LEAN PLAN (queued for verification when the reseed build lands; drafted, sorry-free
@@ -1328,11 +1328,11 @@ hand two ways.</li>
 <p>QOU/QBeta/LadderCosClash.lean committed (0f4df6eed6), sorry-free, verified lean-direct (axioms={propext,Classical.choice,Quot.sound}): transport_even_sum (affine even part =1), evalMap_ratio_eq_transportFactor (KC19 ratio = 1-4a/(h(h-2))), cos_correction_ne_affine_even_part (cos a != affine even part on (0,2pi)). The cosine is the SOLE carrier of the O(a^2) term. Still open: the fork bean (does a bar-odd alpha_D exist reproducing the H3 V_(2,1) spectrum) + C-scope/drop BOTH cosine carriers (QBetaCosResummation + V21Eigenphase).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: CLOSED-REFUTED.</strong> Refuted, with exact algebra that reproduces: the data wants w* = 0.9985, about 0.3–0.4% of the counit→trace distance. The full transport is exactly the ruled tr_M(z_D) base, which is 43% low. The leftover "drop both cosine carriers" item is cleanup and belongs with qou-pdix (carrier already proved vacuous, <code>EigenphaseCarrierVacuity.lean</code>).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: CLOSED-REFUTED.</strong> Refuted, with exact algebra that reproduces: the data wants w* = 0.9985, about 0.3–0.4% of the counit→trace distance. The full transport is exactly the ruled tr_M(z_D) base, which is 43% low. The leftover "drop both cosine carriers" item is cleanup and belongs with <a href="../qou-pdix/">qou-pdix</a> (carrier already proved vacuous, <code>EigenphaseCarrierVacuity.lean</code>).</p>
 <p>Evidence: Re-ran <code>qbeta_counit_trace_transport_overshoot_probe.py</code>: exit 0, 6/6, reproduces w* = 0.99850030441134736542, overshoot 333.8542× (C) and 258.26039× (D). This is exact affine algebra at 60 dps. Independent corroboration: <code>qbeta_ruled_base_affine_solve_probe.py</code> (re-run, exit 0, 2/2) gives z_required = 0.99850030441113, the same number. G2 form clash is Lean: <code>L/QBeta/LadderCosClash.lean</code> <code>transport_even_sum</code>, <code>cos_correction_ne_affine_even_part</code> (textually sorry-free).</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>qou-9ep0</code> recorded the library backlog as <strong>drained to zero</strong>: "every library
+<p><a href="../qou-9ep0/"><code>qou-9ep0</code></a> recorded the library backlog as <strong>drained to zero</strong>: "every library
 document now has a references.ts entry". That is no longer true. Five PDFs sit
 in <code>uploads/</code>, <strong>none</strong> in <code>library/</code> (381 entries) and <strong>none</strong> referenced from
 any <code>.ts</code>.</p>
@@ -1230,7 +1230,7 @@ any <code>.ts</code>.</p>
 <tbody>
 <tr>
 <td><code>0105186v2.pdf</code></td>
-<td><strong>Seidel, <em>A long exact sequence for symplectic Floer cohomology</em></strong>, arXiv:math/0105186v2 [math.SG], 71pp — added 2026-08-24 (<code>94594bf</code>)</td>
+<td><strong>Seidel, <em>A long exact sequence for symplectic Floer cohomology</em></strong>, arXiv:math/0105186v2 [math.SG], 71pp — added 2026-08-24 (<a href="https://github.com/litlfred/qou/commit/94594bf"><code>94594bf</code></a>)</td>
 </tr>
 <tr>
 <td><code>2111.12409v4.pdf</code></td>
@@ -1260,7 +1260,7 @@ Dolce–Zucconi. Roth's <em>Lemma</em> is the polynomial-index lemma from that p
 <p>Same surname, unrelated statements. Any <code>references.ts</code> entry or citation that
 says only "Roth's theorem" is ambiguous and should name which.</p>
 <h2>Why they are not ingested</h2>
-<p><code>scripts/migrate-uploads-to-library.py</code> is the <strong>one-shot historical migration</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a> is the <strong>one-shot historical migration</strong>
 that renamed the whole intake tree; it is not the per-file route. The ongoing
 path is folio-assistant <code>scripts/pdf-structure.py</code> → <code>library/&#x3C;doc-id>/</code>
 (<code>structure.json</code>, <code>sections/*.md</code>, <code>candidates.json</code>) → <code>references.ts</code> entry
@@ -1286,7 +1286,7 @@ step is blocked in every fresh container.</p>
 <p>Each has library// with all five artefacts (PDF moved by git mv so history survives, structure.json, sections/, candidates.json, summary.json); INDEX.md regenerated; summarize-library.py --check exits 0. 460 formalisation candidates extracted across the nine.</p>
 <p><strong>Your Seidel identification is confirmed</strong> — and it was nearly lost. pdf-structure.py extracted its title as "Along exact sequence for symplectic Floer cohomology Paul Seidel": the space in "A long" was eaten and the byline ran into the title, so the paper the LES arc most wants would not have been found by searching INDEX.md for "long exact sequence". 8 of the 9 titles were wrong the same way — one predicate, folio-assistant bean gx86 has the taxonomy. All nine corrected as data against page 1; a pdf-structure.py re-run reverts them until gx86 is fixed.</p>
 <p><strong>Still open, and it is the half this bean names:</strong> none of the nine has a references.ts entry yet, so the library↔bib join is still broken for them. Ingestion makes them greppable and citable; it does not register them as sources.</p>
-<p>Assessment of the four Floer papers for the qou-fngs arc is in docs/curved-dq-and-the-floer-cluster.md — the cluster is method, not content, and acting on it produced QOU.DqTwist.dq_sq_eq_curvature the same day.</p>
+<p>Assessment of the four Floer papers for the <a href="../qou-fngs/">qou-fngs</a> arc is in docs/curved-dq-and-the-floer-cluster.md — the cluster is method, not content, and acting on it produced QOU.DqTwist.dq_sq_eq_curvature the same day.</p>
 <hr>
 <h2>Both halves now verified done — closing 2026-08-24</h2>
 <p>The body above closed the ingestion half and left the registration half open:

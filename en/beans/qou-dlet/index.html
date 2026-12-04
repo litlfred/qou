@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-04T01:29:46Z">2026-08-04 01:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1224,20 +1224,20 @@ details.bb-more > .bb-log-list {
 <p>Phase 5: detangler validation across the three new chapters. <strong>Not verified
 either way here</strong> — I did not run the detangler, and a clean run is the only
 thing that closes this.</p>
-<p><strong>Read #5023's measurement first, because the expected finding is inverted.</strong>
+<p><strong>Read <a href="https://github.com/litlfred/qou/issues/5023">#5023</a>'s measurement first, because the expected finding is inverted.</strong>
 Its detangler pass found <strong>20 of 21 sections already BELOW the 3-18 complexity
-band</strong>, and that result withdrew its own restructure proposal. #5023 reports its
+band</strong>, and that result withdrew its own restructure proposal. <a href="https://github.com/litlfred/qou/issues/5023">#5023</a> reports its
 additions as intra-section only, moving <code>sec:meson-octet</code> 2 -> 3 and
 <code>sec:baryon-multiplets</code> 2 -> 3 — <em>into</em> the band, every <code>uses[]</code> edge backward.</p>
 <p>So expect <strong>under-complexity, not over-</strong>: most sections too thin rather than too
 tangled. An agent expecting the usual "too tangled" verdict will misread the
-output and may propose exactly the split #5023 withdrew.</p>
-<h2>Round 68 Update (PR #8247)</h2>
+output and may propose exactly the split <a href="https://github.com/litlfred/qou/issues/5023">#5023</a> withdrew.</p>
+<h2>Round 68 Update (<a href="https://github.com/litlfred/qou/pull/8247">PR #8247</a>)</h2>
 <ul>
-<li>Formalized in <code>DetanglerDagFinkelsteinNucleonThreeChapterShellFillingAndBringsScoping.lean</code> and verified via 80-dps <code>mpmath</code> witness in PR #8247.</li>
+<li>Formalized in <code>DetanglerDagFinkelsteinNucleonThreeChapterShellFillingAndBringsScoping.lean</code> and verified via 80-dps <code>mpmath</code> witness in <a href="https://github.com/litlfred/qou/pull/8247">PR #8247</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8247, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8247">#8247</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

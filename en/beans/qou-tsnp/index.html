@@ -1350,9 +1350,9 @@ elaborate. Anything touching Hecke braid words must fully qualify.</li>
 <p><strong>11 remain.</strong> Each needs the same treatment: read the <code>.md</code>, state the
 actual claim, prove what is unconditional, carry only the genuinely open
 part as a class field.</p>
-<h2>2026-08-23 — census WIDENED 9x, from PR #5562 (branch bring-surface-categorical-trace)</h2>
+<h2>2026-08-23 — census WIDENED 9x, from <a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a> (branch bring-surface-categorical-trace)</h2>
 <p>Contribution from another branch, not a takeover of this bean.</p>
-<p><strong>A re-runnable detector now exists</strong>: <code>scripts/free-prop-field-audit.py</code>
+<p><strong>A re-runnable detector now exists</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a>
 (<code>--self-test</code>, 4 hand-read cases). Worth having because this bean's own count
 history (18 -> 16 -> 12) is the hand-count decay problem.</p>
 <pre><code>free `: Prop` fields: 166 in 113 carrier(s), 101 file(s)
@@ -1407,17 +1407,17 @@ not conjecture stubs:</p>
 asserting it (<code>hP : P</code>) or using it as an antecedent (<code>impl : P → X</code>) does not —
 the antecedent case is its own weaker defect where the CONDITIONALITY is fake
 while the consequents may still carry content.</p>
-<p><strong>Verified, not asserted</strong>: <code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code>,
+<p><strong>Verified, not asserted</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-triviality-probe.lean"><code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code></a>,
 <code>lean</code> exit 0 — three carriers instantiated as <code>⟨True, …⟩</code>, and a
 <code>[HabiroFlowSolution]</code>-conditional theorem shown unconditional.</p>
 <p><strong>Scope</strong>: a claim about Lean ENCODINGS, not the mathematics. That
 <code>IwahoriHeckeAlgebra</code>'s Lean does not encode the Hecke relation says nothing
 about whether the relation holds.</p>
-<p>Full write-up: <code>docs/audits/2026-08-23-free-prop-field-census.md</code>.</p>
+<p>Full write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-census.md"><code>docs/audits/2026-08-23-free-prop-field-census.md</code></a>.</p>
 <h3>2026-08-23 (2) — units correction, and the wiring decision this needs</h3>
 <p><strong>Units.</strong> The census bucket table counts <strong>FIELDS</strong>; a drain queue is
 <strong>CARRIERS</strong>. 109 <code>UNPINNED-EMPTY</code> fields sit in <strong>77</strong> carriers; 39 <code>FAKE-IF</code>
-fields in 32. I wrote "109 ... carriers" in PR #5562's body — corrected there and
+fields in 32. I wrote "109 ... carriers" in <a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a>'s body — corrected there and
 in the audit doc. Quoting the field count as a carrier count overstates the
 queue by 40%.</p>
 <p><strong>The wiring decision.</strong> Adding this as a criterion to
@@ -1453,7 +1453,7 @@ verdict, so wiring it seeds a large <code>needs-agent</code> batch and turns the
 </tbody>
 </table>
 <p>That is a sequencing call for the owner, not something to land quietly — so it
-is recorded here rather than done. <code>scripts/free-prop-field-audit.py</code> is the
+is recorded here rather than done. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a> is the
 interim: it measures the class without gating anyone.</p>
 <h2>2026-09-03 — the population is 24, and the defect is an INVERTED IMPLICATION</h2>
 <p>This bean opened on <code>class C where holds : Prop</code> — a carrier that names a
@@ -1509,13 +1509,13 @@ bulk pass would be AGENTS.md §1a audit-dodging. It is not detector-destroying
 shape — 11 corpus-wide, over 8 files disjoint from these), so it is defensible
 as a <em>legibility</em> fix, but it must never be reported as progress on derivation.</p>
 <p><strong>What actually closes one: a proved upstream lemma to build on.</strong> That is what
-made <code>tm_eigenspace_decomp</code> tractable (PR #6543) — the splitting it had been
+made <code>tm_eigenspace_decomp</code> tractable (<a href="https://github.com/litlfred/qou/pull/6543">PR #6543</a>) — the splitting it had been
 assuming is <code>JetChain.decomposition</code>, proved in <code>JetProlongation</code>, so the class
 was left carrying only the two genuinely-open inputs, as equations in its own
 data.</p>
 <p>Checked and REJECTED as targets, so the next agent does not re-open them:
 <code>NonAbelianStokes</code> (its own docstring says the carrier is self-certifying and
-genuine models await a Mathlib Lie-valued-forms library that #6512 established
+genuine models await a Mathlib Lie-valued-forms library that <a href="https://github.com/litlfred/qou/issues/6512">#6512</a> established
 does not exist); <code>MassGap</code> (<code>impl_witness</code> already forces a content-bearing
 <code>YangMillsMassGap</code>, so collapsing is logically identical); <code>qou_ns_in_qou</code>
 (scrupulously scoped under an owner directive — reported, not reshaped).</p>
@@ -1538,12 +1538,12 @@ only reading the file stopped it.</p>
 parameters so the class is refutable, refutability discharged as a theorem, <strong>no
 instance</strong> provided:</p>
 <ul>
-<li><code>IsospinFromCanonicalBowtie</code> (D9) — PR #6671. Content is the block's
+<li><code>IsospinFromCanonicalBowtie</code> (D9) — <a href="https://github.com/litlfred/qou/pull/6671">PR #6671</a>. Content is the block's
 <code>Δm/M_N = ℏ_q²·h·[2]_q·(1+ℏ_q³)/3</code>; conventions <strong>read from the producer</strong>
 <code>verify_isospin_bar_anomaly.py</code>, and one would have been wrong if guessed —
 <code>[2]_q</code> there is the <strong>symmetric</strong> <code>q + q⁻¹</code>, not <code>QGenericBase.qBracket</code>'s
 unbalanced <code>1 + q</code>.</li>
-<li><code>SpinFromSo3Fiber</code> (D10) — PR #6683. Content is the block's own named missing
+<li><code>SpinFromSo3Fiber</code> (D10) — <a href="https://github.com/litlfred/qou/pull/6683">PR #6683</a>. Content is the block's own named missing
 object, the level → Wedderburn-coefficient map, constrained at <code>h² = 0</code> and
 <code>h⁴ = −3/4</code>. The block's Family-A identity is <strong>derived as a theorem</strong>, not
 axiomatised. Guard case applied: the functor's <em>construction</em> is left unstated
@@ -1566,13 +1566,13 @@ carrier. <strong>The defect is the ref, not the encoding.</strong></p>
 <p>Blast radius measured: <strong>zero consumers</strong> of either class. The ref repoint is left
 as an author decision (§0a prefers candidate-2 resolution, which would need a
 namespace alignment in a directory that has no single convention). Finding:
-<code>docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md"><code>docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md</code></a>.</p>
 <p><strong>Net for this queue:</strong> two closed, one re-classified. The syntax count is right;
 for D11 the implied action is not.</p>
 <h2>2026-09-05 — re-measured: the repair queue is FIVE, and my matcher was wrong five times</h2>
 <p>Read every one of the twelve declarations directly (not matched). Result:</p>
-<p><strong>Already repaired (6):</strong> <code>IsospinFromCanonicalBowtie</code> (#6671, this session),
-<code>SpinFromSo3Fiber</code> (#6683, this session), <code>PoincareLefschetzBorromean</code> (3 fields,
+<p><strong>Already repaired (6):</strong> <code>IsospinFromCanonicalBowtie</code> (<a href="https://github.com/litlfred/qou/issues/6671">#6671</a>, this session),
+<code>SpinFromSo3Fiber</code> (<a href="https://github.com/litlfred/qou/issues/6683">#6683</a>, this session), <code>PoincareLefschetzBorromean</code> (3 fields,
 someone else), <code>BorromeanBlochGroupElement</code> (<code>{B : Type*} [AddCommGroup B]</code>),
 <code>LusztigCanonicalBasisQEq1</code> (<code>(R : Type u) [CommRing R] (q : R)</code>), and
 <code>TFromTraceCyclicity</code> — the last <strong>done differently</strong>: stub deleted, <code>.ts</code> ref
@@ -1592,13 +1592,13 @@ docstrings <code>/-! … -/</code>, so it read a <em>quoted example of the old c
 class and <strong>reported D9 and D10 as unrepaired one hour after I repaired them</strong>;
 (4) required <code>where</code> on the declaration line, so it called two repaired carriers
 MISSING because their signatures are multi-line. Only direct reading was right.</p>
-<p>Trap 3 is the one that stings: <code>qou-hprp</code> had already written it down — <em>"a grep
+<p>Trap 3 is the one that stings: <a href="../qou-hprp/"><code>qou-hprp</code></a> had already written it down — <em>"a grep
 that reads comments as code would have sent an agent to fix the one file in the
 chapter that is already correct"</em> — and I did exactly that, to two files, in a
 session that had read that bean. The control that would have caught 1, 3 and 4 is
 the same each time: <strong>a carrier known to be repaired must not come back as
 unrepaired.</strong></p>
-<p>Full detail: <code>docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md</code>.</p>
+<p>Full detail: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md"><code>docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md</code></a>.</p>
 <h2>2026-09-05 (final) — all five open carriers repaired; what is left is two author decisions</h2>
 <p>The five from the re-measurement above are closed. Each in the prescribed shape:
 content encoded as <strong>caller-supplied parameters</strong> (per <code>ConditionalClasses.lean</code>'s
@@ -1618,56 +1618,56 @@ theorem</strong> rather than claimed in a docstring, and <strong>no instance</st
 <tbody>
 <tr>
 <td><code>PFromBraidMirror</code></td>
-<td>#6728</td>
+<td><a href="https://github.com/litlfred/qou/issues/6728">#6728</a></td>
 <td><code>involutive</code>, <code>writhe_neg</code>, <code>fixes_q</code> — the third is what separates <code>P</code> from bar</td>
 <td><code>p_fixed_point_writhe_zero</code></td>
 <td><code>bar = P·C·T</code>; needs one braid-word type carrying <code>P</code>, <code>C</code>, <code>T</code> at once</td>
 </tr>
 <tr>
 <td><code>DimMasterPentagon</code></td>
-<td>#6731</td>
+<td><a href="https://github.com/litlfred/qou/issues/6731">#6731</a></td>
 <td>master identity + specialisation</td>
 <td>the transport</td>
 <td>—</td>
 </tr>
 <tr>
 <td><code>KashaevDensityEqualsSdpMultiplicity</code></td>
-<td>#6734</td>
+<td><a href="https://github.com/litlfred/qou/issues/6734">#6734</a></td>
 <td>the prefactor identity</td>
 <td>—</td>
 <td>the density half; said plainly rather than fabricated</td>
 </tr>
 <tr>
 <td><code>Mirror3d3dCorrespondence</code></td>
-<td>#6737</td>
+<td><a href="https://github.com/litlfred/qou/issues/6737">#6737</a></td>
 <td><code>four_loop_matches</code>, <code>borromean_h4 = −3/4</code></td>
 <td><code>mirror3d3d_four_loop_value</code></td>
 <td>a 3d <code>N=2</code> partition-function type with a loop-order expansion</td>
 </tr>
 <tr>
 <td><code>TypeBFoldingCpt</code></td>
-<td>#6741</td>
+<td><a href="https://github.com/litlfred/qou/issues/6741">#6741</a></td>
 <td><code>fold_reverses</code>, <code>foldAct_involutive</code>, <code>stable_iff_fixed</code>, <code>anti_iff_moved</code></td>
 <td><strong>four</strong> theorems, incl. <code>typeBFold_no_global_chirality_grading</code></td>
-<td><code>CPT = C⊗P⊗T</code> (same missing object #6728 names); the type-<code>B</code>-<em>specifically</em> label needs a root-system/Cartan type</td>
+<td><code>CPT = C⊗P⊗T</code> (same missing object <a href="https://github.com/litlfred/qou/issues/6728">#6728</a> names); the type-<code>B</code>-<em>specifically</em> label needs a root-system/Cartan type</td>
 </tr>
 </tbody>
 </table>
 <p>Three properties of this batch worth keeping:</p>
 <ol>
-<li><strong>Two carriers independently named the same missing object.</strong> #6728 and #6741
+<li><strong>Two carriers independently named the same missing object.</strong> <a href="https://github.com/litlfred/qou/issues/6728">#6728</a> and <a href="https://github.com/litlfred/qou/issues/6741">#6741</a>
 both stopped at <code>bar = P·C·T</code> / <code>CPT = C⊗P⊗T</code> for the same reason — no single
 type carries <code>C</code>, <code>P</code>, <code>T</code> and the fold action simultaneously. Two agents
 reaching the same boundary from different blocks is evidence the boundary is
 real, not a convenience.</li>
-<li><strong>#6741 re-derives a corpus result from its own repaired fields.</strong>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6741">#6741</a> re-derives a corpus result from its own repaired fields.</strong>
 <code>typeBFold_no_global_chirality_grading</code> entails
 <code>StandardModel.Chirality.stable_matter_and_global_chirality_incompatible</code>.
 That is the strongest available check that a repaired carrier asserts enough:
 it now implies a known non-trivial fact about its own subject, and with the
 sign the right way round.</li>
 <li><strong>The D11 lesson was applied prospectively, twice.</strong> A library-twin check ran
-before #6737 and #6741 and came back empty for the first; for the second it
+before <a href="https://github.com/litlfred/qou/issues/6737">#6737</a> and <a href="https://github.com/litlfred/qou/issues/6741">#6741</a> and came back empty for the first; for the second it
 came back <strong>non-empty</strong> — <code>QOU.BraidKnot.SymmetricCrystalPairProduction</code>
 already carries the bar-invariance leg — so that leg was deliberately <strong>not</strong>
 restated. D11's failure mode (a second carrier competing with a real one) was
@@ -1686,7 +1686,7 @@ which turns <code>--check-ledger</code> red corpus-wide until ~77 carriers are r
 </ul>
 <p>Both are framed with evidence, options, defaults and blast radius in
 <a href="../docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md"><code>docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md</code></a>
-(PR #6740).</p>
+(<a href="https://github.com/litlfred/qou/pull/6740">PR #6740</a>).</p>
 <h3>One defect found — it was in FOUR merged PRs, not two, and it is now fixed</h3>
 <p><code>voice-scholarly-default</code>'s <code>SECOND_PERSON_RE</code>
 (<a href="../folio-assistant/content/pipeline/qa-checkers-voice.ts"><code>qa-checkers-voice.ts:873</code></a>)
@@ -1695,14 +1695,14 @@ Lean docstrings when a <code>.lean</code> is present (<code>qa-criteria-registry
 <code>also_invalidated_by: ["lean"]</code>). Every carrier that quoted
 <code>ConditionalClasses.lean</code>'s design rule <strong>verbatim</strong> therefore contains a
 matching string, and each read <code>pass</code> <strong>only because its sidecar predates the
-repair</strong>. Measured on <code>spin-from-so3-fiber</code> (#6683): recorded lean hash
-<code>01a66001ac03</code> against a live <code>dc3554e7761d</code>; <code>p-from-braid-mirror</code> (#6728),
-<code>828d9508850d</code> against <code>8c59ae7dbda4</code>.</p>
-<p><strong>The count needed correcting, and the correction is the point.</strong> #6741's report
+repair</strong>. Measured on <code>spin-from-so3-fiber</code> (<a href="https://github.com/litlfred/qou/issues/6683">#6683</a>): recorded lean hash
+<a href="https://github.com/litlfred/qou/commit/01a66001ac03"><code>01a66001ac03</code></a> against a live <a href="https://github.com/litlfred/qou/commit/dc3554e7761d"><code>dc3554e7761d</code></a>; <code>p-from-braid-mirror</code> (<a href="https://github.com/litlfred/qou/issues/6728">#6728</a>),
+<a href="https://github.com/litlfred/qou/commit/828d9508850d"><code>828d9508850d</code></a> against <a href="https://github.com/litlfred/qou/commit/8c59ae7dbda4"><code>8c59ae7dbda4</code></a>.</p>
+<p><strong>The count needed correcting, and the correction is the point.</strong> <a href="https://github.com/litlfred/qou/issues/6741">#6741</a>'s report
 named <strong>two</strong> siblings. Re-measured by running the actual regex over every
 sidecar'd content-block <code>.lean</code> in the tree — rather than over the two files
-named — the answer is <strong>four</strong>: #6683, #6728, #6734 (<code>kashaev-…</code>) and #6737
-(<code>mirror-3d-3d-…</code>). #6671 and #6731 never carried the quote; #6741 paraphrased.
+named — the answer is <strong>four</strong>: <a href="https://github.com/litlfred/qou/issues/6683">#6683</a>, <a href="https://github.com/litlfred/qou/issues/6728">#6728</a>, <a href="https://github.com/litlfred/qou/issues/6734">#6734</a> (<code>kashaev-…</code>) and <a href="https://github.com/litlfred/qou/issues/6737">#6737</a>
+(<code>mirror-3d-3d-…</code>). <a href="https://github.com/litlfred/qou/issues/6671">#6671</a> and <a href="https://github.com/litlfred/qou/issues/6731">#6731</a> never carried the quote; <a href="https://github.com/litlfred/qou/issues/6741">#6741</a> paraphrased.
 A report naming instances is not a measurement of the population, even when the
 instances it names are real.</p>
 <p><strong>Fixed</strong> on the decision-brief branch under the adjacent-bug rule: all four
@@ -1750,13 +1750,13 @@ sweep of <code>p-from-braid-mirror</code> printed <code>0 critical, 0 major, 0 m
 would have gone into a PR body as "all seven blocks clean". Read the sidecar entry, not the
 summary. Same lesson as the stale sidecars one entry up, one level higher: the artifact that
 reports the verdict is not the verdict.</p>
-<h2>2026-09-12 — contribution from <code>claude/w1-route3-…</code> (PR #7208), plus three corrections I owe this bean</h2>
+<h2>2026-09-12 — contribution from <code>claude/w1-route3-…</code> (<a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>), plus three corrections I owe this bean</h2>
 <p>Not a takeover. I found this bean <strong>after</strong> doing four repairs, which is itself the finding.</p>
 <h3>Corrections to what I published before reading this bean</h3>
 <ol>
 <li>
 <p><strong>"The right population query is a detector run over the tree, not a ledger query — that
-has not been done here."</strong> <strong>Wrong.</strong> <code>scripts/free-prop-field-audit.py</code> has existed
+has not been done here."</strong> <strong>Wrong.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a> has existed
 since 2026-08-23 and this bean carries its census. I reached the 2026-08-23 <em>probe</em> by
 corpus-grep and never asked whether a <em>detector</em> had followed it.</p>
 </li>
@@ -1778,7 +1778,7 @@ applies to <code>WenzlPositivityImpliesSubstratePositivity</code> and <code>OSRe
 carriers in <code>content/…/QOU/ProofHygiene/SelfAssumingContexts.lean</code>, which the audit
 globs. I then said "only <code>PropUniverseWithConjunction</code> pollutes" — that grep was against
 a <strong>truncated log</strong>. Measured properly it was <strong>both</strong> carriers: 3 fields, 2 carriers.
-Both are now moved to <code>docs/audits/2026-09-12-prop-universe-carrier-shape.lean</code>,
+Both are now moved to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-prop-universe-carrier-shape.lean"><code>docs/audits/2026-09-12-prop-universe-carrier-shape.lean</code></a>,
 alongside the 2026-08-23 probe, which is where such demonstrations belong precisely
 because the audit globs <code>content/**</code> only.</p>
 </li>
@@ -1817,7 +1817,7 @@ because the audit globs <code>content/**</code> only.</p>
 <h3><code>--self-test</code> reports 3/4, and it is a STALE TEST, not a regression</h3>
 <p><code>CoreLeviFormContext.levi_form_regular: (carrier not found)</code>. The carrier was <strong>removed
 deliberately</strong> as part of this very drain —
-<code>QOU/FluidDynamics/core_levi_form.lean</code> now opens <em>"This module used to hold
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/core_levi_form.lean"><code>QOU/FluidDynamics/core_levi_form.lean</code></a> now opens <em>"This module used to hold
 <code>CoreLeviFormContext</code> together with a projection that … <strong>Why the declaration was
 empty.</strong>"</em> So the test case was fixed out of existence. Left alone here because retargeting
 another bean's detector is that bean's call, but worth knowing: a future agent reading
@@ -1825,11 +1825,11 @@ another bean's detector is that bean's call, but worth knowing: a future agent r
 <h3>The one that is NOT like the others</h3>
 <p><code>prop:brings-smoothness-resolution</code> is a <strong><code>proposition</code></strong>, not a conjecture sibling, and
 its cited Lean proof was <code>⟨⟨True, True, True⟩, trivial, trivial, trivial⟩</code> — the triviality
-<em>cashed into a claimed proof of a paper proposition</em>. Separate bean <code>qou-c46w</code>, priority
+<em>cashed into a claimed proof of a paper proposition</em>. Separate bean <a href="../qou-c46w/"><code>qou-c46w</code></a>, priority
 high, awaiting an owner decision on the block kind. Scanned the other live carriers for
 that shape (self-tested against this known positive): <strong>no others</strong>.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-hprp</code> (work-plan reorganisation 2026-10-04). Evidence: both: carriers shaped <code>holds : Prop</code> [B]; tsnp(12) likely subset of hprp(23) — verify; STALLED claim (in-progress, last update 2026-09-12)
+<p>Duplicate of <a href="../qou-hprp/"><code>qou-hprp</code></a> (work-plan reorganisation 2026-10-04). Evidence: both: carriers shaped <code>holds : Prop</code> [B]; tsnp(12) likely subset of hprp(23) — verify; STALLED claim (in-progress, last update 2026-09-12)
 Content is untouched; only this work item is closed.</p>
 
 

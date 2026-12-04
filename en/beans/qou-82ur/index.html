@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by running scripts/precision-gates.sh on a clean checkout of main (PR #5229 branch, no relevant changes of my own — my new file is not even scanned; 'wenzl' appears 0 times in the diff). So this is PRE-EXISTING staleness on main, not branch drift.</p>
+<p>Surfaced by running scripts/precision-gates.sh on a clean checkout of main (<a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a> branch, no relevant changes of my own — my new file is not even scanned; 'wenzl' appears 0 times in the diff). So this is PRE-EXISTING staleness on main, not branch drift.</p>
 <p>Three committed audit witnesses regenerate differently from their committed copies:
 computations/audits/q0-anchor-consistency-audit.witness.json
 computations/q0-value-drift-audit.witness.json
@@ -1230,7 +1230,7 @@ reclassification)</p>
 <p>The two entries that moved are chi-tritium-h9.witness.json — which LOSES
 "class": "proton-pin" and its ppb_vs_canonical: -11.537117889987831 — and
 markov-identity-symbolic.witness.json, which is newly listed.</p>
-<p>DELIBERATELY NOT FIXED on PR #5229. That PR is a science PR the owner is
+<p>DELIBERATELY NOT FIXED on <a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a>. That PR is a science PR the owner is
 reviewing (Wenzl level family); landing an unexplained q0-anchor
 RECLASSIFICATION inside it would be noise at best and a hidden change at worst.
 The chi-tritium-h9 line in particular touches the muon/proton pin bookkeeping
@@ -1240,14 +1240,14 @@ than riding along in a diff about Hecke traces.</p>
 classification, confirm the new counts are correct, then commit the regenerated
 witnesses as a chore(witness) commit naming the counts.</p>
 <h2>Re-measured 2026-08-25 on <code>main</code> @ 5483aa95f — and the "confirm the counts" blocker is partly discharged</h2>
-<p>Reached independently while merge-verifying #5754, before finding this bean.
+<p>Reached independently while merge-verifying <a href="https://github.com/litlfred/qou/issues/5754">#5754</a>, before finding this bean.
 The staleness persists nine days on, and the corpus has moved underneath it, so
 the 2026-08-16 figures above are themselves stale — do not chase them:</p>
 <pre><code>2026-08-16 (this bean)  Q0_OK  653 -> 652    total scanned 2543 -> 2544
 2026-08-25 (today)      Q0_OK  963 -> 970    total scanned ~2758
 </code></pre>
 <h3>The next step asks to "confirm the new counts are correct". Here is that confirmation, for one dimension.</h3>
-<p>A sibling agent on PR #5770 reached <code>Q0_OK = 970</code> from an unrelated branch and
+<p>A sibling agent on <a href="https://github.com/litlfred/qou/pull/5770">PR #5770</a> reached <code>Q0_OK = 970</code> from an unrelated branch and
 <strong>reverted</strong> the regenerated witnesses, on the reading that a bare container had
 contaminated them (no <code>numpy</code>/<code>scipy</code>/<code>sympy</code>/<code>clarabel</code> installed, <code>mpmath 1.4.1</code> against the corpus's <code>1.3.0</code>).</p>
 <p>That reading is right about the <code>environment</code> block and <strong>wrong about the
@@ -1281,7 +1281,7 @@ the original finding is untouched and remains the substantive part of this
 bean — the environment argument above says the counts are trustworthy, not
 that the reclassification is understood.</p>
 <h2>CLOSED 2026-08-25 — and the original premise was wrong</h2>
-<p>Regenerated and committed on <code>main</code> @ <code>4399ec0a3</code>. All three of this bean's
+<p>Regenerated and committed on <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/4399ec0a3"><code>4399ec0a3</code></a>. All three of this bean's
 strands are now settled, and the headline one is settled by <strong>refutation</strong>.</p>
 <h3>1. There is no reclassification. There never was one, today.</h3>
 <p>The entry above frames this as an anchor RECLASSIFICATION and sets the next
@@ -1309,7 +1309,7 @@ seen on 2026-08-16, none of these is moving now, so there is no upstream commit
 to hunt. The file does carry no <code>q0Anchor</code>/<code>q0Value</code> — a separate, static
 condition, not a reclassification.</p>
 <h3>3. Regenerated from an environment-matched container</h3>
-<p>The remaining actionable step. The sibling warning on #5768 was that a bare
+<p>The remaining actionable step. The sibling warning on <a href="https://github.com/litlfred/qou/issues/5768">#5768</a> was that a bare
 container writes a lying <code>environment</code> block. Checked rather than assumed: this
 container was missing <code>clarabel</code> (committed <code>0.11.1</code>, mine absent), so
 <code>clarabel</code> was installed to <code>0.11.1</code> before the run that produced the committed
@@ -1327,10 +1327,10 @@ the build hash. <code>allPassed</code> stays true; the audit's only assertion,
 passes, so it is informational, not a defect verdict. I had suspected the five
 witnesses drained earlier that day had lost their q0 provenance to the drain;
 they had not — <code>q0Anchor</code> is absent in <strong>all</strong> their revisions including
-original creation (<code>f618127f3</code>), so the drain removed nothing. Recorded because
+original creation (<a href="https://github.com/litlfred/qou/commit/f618127f3"><code>f618127f3</code></a>), so the drain removed nothing. Recorded because
 it is the more interesting-sounding hypothesis and it is false.</p>
 <h3>Addendum — the refresh went stale inside 20 minutes, and that is the real lesson</h3>
-<p>Rebased to <code>main</code> @ <code>13fa0e0e3</code> before merge and re-ran. One witness had landed
+<p>Rebased to <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/13fa0e0e3"><code>13fa0e0e3</code></a> before merge and re-ran. One witness had landed
 in the interval (<code>qbeta-route76-strategy-matrix</code>, no <code>q0Anchor</code>), so:</p>
 <pre><code>total              2758 -> 2759
 Q0_ANCHOR_MISSING  1638 -> 1639
@@ -1345,12 +1345,12 @@ pathspec found it immediately.</p>
 witness.</strong> It was 9 days stale when the bean opened, and it went stale again in
 under 20 minutes here. So "regenerate the audit witness" is a treadmill, not a
 fix, and the count in a committed audit witness should never be quoted without
-re-running — which is the same conclusion <code>qou-mnrd</code> reached from the other
+re-running — which is the same conclusion <a href="../qou-mnrd/"><code>qou-mnrd</code></a> reached from the other
 side, and the same missing enforcement: nothing regenerates this on a push
 because CI is <code>workflow_dispatch</code>-only.</p>
 <p>Closing this bean anyway. Its three stated strands are answered; what remains
 is not a q0-anchor question at all, it is the absent-enforcement item.</p>
-<h2>2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with qou-5380 as a byte-identical pair. Diffed: NOT identical — 5380 records the single-count staleness (gswz_program_convention_immunity lacks a q0 anchor, 08-18); this bean records the general staleness of the q0-anchor-consistency audit witness and its 08-25 re-measurement. Same defect family (<code>qou-6sts</code>/<code>qou-sknx</code> cite it as such); both completed; cross-referenced, neither scrapped.</h2>
+<h2>2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with <a href="../qou-5380/">qou-5380</a> as a byte-identical pair. Diffed: NOT identical — 5380 records the single-count staleness (gswz_program_convention_immunity lacks a q0 anchor, 08-18); this bean records the general staleness of the q0-anchor-consistency audit witness and its 08-25 re-measurement. Same defect family (<a href="../qou-6sts/"><code>qou-6sts</code></a>/<a href="../qou-sknx/"><code>qou-sknx</code></a> cite it as such); both completed; cross-referenced, neither scrapped.</h2>
 
 
 </section>

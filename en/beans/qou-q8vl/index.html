@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T12:28:23Z">2026-09-12 12:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Resolved as far as it goes: ONE root, and the stated escape is insufficient</h2>
-<p>Branch <code>claude/b3-sign-one-root-2026-09-12</code>, PR #7226.
-Lean <code>QOU/MassTheory/B3SignOneRoot.lean</code> (13 decls, sorry-free, <code>lake build</code> exit 0).
-Probe <code>computations/probes/b3_sign_one_root_probe.py</code> (10/10, exit 0, 60 dps).
-Audit <code>docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md</code>.</p>
+<p>Branch <code>claude/b3-sign-one-root-2026-09-12</code>, <a href="https://github.com/litlfred/qou/pull/7226">PR #7226</a>.
+Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/B3SignOneRoot.lean"><code>QOU/MassTheory/B3SignOneRoot.lean</code></a> (13 decls, sorry-free, <code>lake build</code> exit 0).
+Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/b3_sign_one_root_probe.py"><code>computations/probes/b3_sign_one_root_probe.py</code></a> (10/10, exit 0, 60 dps).
+Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md"><code>docs/audits/2026-09-12-b3-sign-one-root-and-the-insufficient-escape.md</code></a>.</p>
 <h3>The finding</h3>
-<p>The three wrong-sign routes (#7193 count channel, #7198 Ursell, #7200 dominant
+<p>The three wrong-sign routes (<a href="https://github.com/litlfred/qou/issues/7193">#7193</a> count channel, <a href="https://github.com/litlfred/qou/issues/7198">#7198</a> Ursell, <a href="https://github.com/litlfred/qou/issues/7200">#7200</a> dominant
 summand) are ONE failure. Every production interface letter is <code>σ + d·1</code> with
 <code>d ≤ 0</code> — <code>pp = (1,0)</code> bare σ, <code>nn = (1,−h)</code> which IS σ⁻¹ (<code>μ_nn = 1/(q(q²+1))</code>,
 <code>|dev| 0.0</code> at 50 dps), <code>pn</code> colour-weighted between them — so every bond factor
@@ -1256,10 +1256,10 @@ attractive channel forces its partner to <code>μ &#x3C; 0</code> where the log 
 <code>m = 2,4,5,6,7,8</code> — <strong>+5 and +7 are odd</strong>. A two-data-point extrapolation from
 <code>μ(σ²) > 1 > μ(σ³)</code>. Reproduces the corpus's stacked-bond table independently.</li>
 <li><strong>"a bond above 1 is the only escape" is FALSE.</strong> <code>b3Agg_nonneg_of_convexOn</code>
-(<code>qou-82mc</code>) gives <code>b₃ ≥ 0</code> with every bond still inside <code>(0,1)</code>.</li>
+(<a href="../qou-82mc/"><code>qou-82mc</code></a>) gives <code>b₃ ≥ 0</code> with every bond still inside <code>(0,1)</code>.</li>
 </ul>
-<h3>Status: this bean stays OPEN, and <code>qou-brng</code> is untouched</h3>
-<p>σ² is NOT proposed — <code>qou-kj4v</code> records that the topological argument selecting it
+<h3>Status: this bean stays OPEN, and <a href="../qou-brng/"><code>qou-brng</code></a> is untouched</h3>
+<p>σ² is NOT proposed — <a href="../qou-kj4v/"><code>qou-kj4v</code></a> records that the topological argument selecting it
 runs backwards (binds the diproton, unbinds the deuteron), and adopting it because
 it yields <code>b₃ > 0</code> is selection against the target. Magnitude is untouched. What
 is open: a THIRD bond family that supplies the sign-mixed pattern by derivation,
@@ -1279,14 +1279,14 @@ pair of like-pair offsets, whatever their values.</p>
 moving letters above 1. It must break the AVERAGING of the pn letter, or break
 AFFINENESS of the interface law. Those are the only two hypotheses used, and neither
 mentions a numerical value.</p>
-<p>Lean <code>QOU/MassTheory/PnBetweennessBlocksSignMixed.lean</code> (6 decls, sorry-free,
+<p>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PnBetweennessBlocksSignMixed.lean"><code>QOU/MassTheory/PnBetweennessBlocksSignMixed.lean</code></a> (6 decls, sorry-free,
 lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, zero warnings, axioms
 propext/Classical.choice/Quot.sound only). Probe
-<code>computations/probes/pn_betweenness_blocks_sign_mixed_probe.py</code> 8/8, 70 dps, proton
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pn_betweenness_blocks_sign_mixed_probe.py"><code>computations/probes/pn_betweenness_blocks_sign_mixed_probe.py</code></a> 8/8, 70 dps, proton
 pin, convention D, no float64 — including a CONTROL row showing the pattern becomes
 satisfiable the moment <code>mu_pn</code> is unpinned from the average, which is what
 establishes that the hypothesis and not the values carries the exclusion. Audit
-<code>docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md"><code>docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md</code></a>.</p>
 <p>Scope (b); invariant = strict convexity + affineness. NOT claimed: that no third
 family exists. Magnitude untouched. Composes with the existing
 <code>the_pn_bond_is_an_average_and_cannot_be_extremal_probe</code>, which established the
@@ -1295,8 +1295,8 @@ specifically, which that probe predates.</p>
 <h2>2026-09-13 — the escape wording here is now WRONG, and a sibling PR is building on it</h2>
 <p>This bean records the escape as <em>"It must break the AVERAGING of the pn letter,
 or break AFFINENESS of the interface law."</em> Both halves are superseded by
-<code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code> (on <code>main</code>, merge
-<code>3cb26d4b9f8</code>):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean"><code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code></a> (on <code>main</code>, merge
+<a href="https://github.com/litlfred/qou/commit/3cb26d4b9f8"><code>3cb26d4b9f8</code></a>):</p>
 <ul>
 <li><strong>Affineness is the wrong invariant — MONOTONICITY is.</strong>
 <code>pn_not_strict_max_of_monotone</code> holds for <strong>any monotone interface law, affine
@@ -1311,24 +1311,24 @@ is: <strong>a third bond family must put <code>d_pn</code> OUTSIDE the interval 
 <code>d_pp</code> and <code>d_nn</code>, or use a NON-MONOTONE interface law.</strong> The narrowing is sharp
 — <code>nonmonotone_escape_exists</code> exhibits <code>f d = 1 − (d−1)²</code> — so this is a real
 door, not a disguised impossibility.</p>
-<p><strong>Urgency:</strong> PR #7287 (<code>qou-ix0x</code> Option 1, γγ junction) quotes the old wording
+<p><strong>Urgency:</strong> <a href="https://github.com/litlfred/qou/pull/7287">PR #7287</a> (<a href="../qou-ix0x/"><code>qou-ix0x</code></a> Option 1, γγ junction) quotes the old wording
 and rests its escape on <em>"a length-6 word is not <code>σ + d·1</code>, so it breaks
 affineness."</em> That step does not escape. Flagged on that PR
-(<code>#7287</code> comment, 2026-09-13).</p>
+(<a href="https://github.com/litlfred/qou/issues/7287"><code>#7287</code></a> comment, 2026-09-13).</p>
 <p><strong>Still OPEN and NOT closeable</strong> (§13a): the third bond family is an open
 derivation. Only the <em>escape question</em> is closed, as a question.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> (<code>ready: b3288da132ea8d0d185d184a5e18432c89e4858e</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8278">#8278</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

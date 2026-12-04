@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:03:20Z">2026-08-21 15:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T03:52:51Z">2026-11-24 03:52 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>computations/m_tau_knot_prediction.py:91 carries <code>"6_2": "4.0597664956578801590"</code> in KNOT_VOL_TABLE. The canonical census value (computations/substrate/knot_volumes.py:144, SnapPy HP 50-dps) is 4.40083251612304610144... The literal is 7.75% low and agrees to 8 digits with 2*Vol(4_1) = 4.05976642..., suggesting a doubled-figure-eight substitution. Separate from the knot-identity question in qou-e5jf; this is a wrong number under a right name.</p>
+<p>computations/m_tau_knot_prediction.py:91 carries <code>"6_2": "4.0597664956578801590"</code> in KNOT_VOL_TABLE. The canonical census value (computations/substrate/knot_volumes.py:144, SnapPy HP 50-dps) is 4.40083251612304610144... The literal is 7.75% low and agrees to 8 digits with 2*Vol(4_1) = 4.05976642..., suggesting a doubled-figure-eight substitution. Separate from the knot-identity question in <a href="../qou-e5jf/">qou-e5jf</a>; this is a wrong number under a right name.</p>
 <p>Also note computations/vol_density_deuteron_perknot_probe.py:39 carries 4.40083298054544839393, which diverges from the census value at the 8th significant digit.</p>
-<p>Found while adjudicating qou-e5jf (PR #5350).</p>
+<p>Found while adjudicating <a href="../qou-e5jf/">qou-e5jf</a> (<a href="https://github.com/litlfred/qou/pull/5350">PR #5350</a>).</p>
 <p>SHARPENED (2026-08-21, second agent, re-verified from the tree):</p>
 <p>The -7.75% disagreement with the census value is MEASURED and is what makes this bean actionable. Exact figures:</p>
 <p>literal (m_tau_knot_prediction.py:91)  4.059766495657880159
@@ -1235,16 +1235,16 @@ relative to census                                        +1.05531e-7</p>
 literal      4.059766495657880159
 difference   7.00193e-8   (relative 1.72471e-8)</p>
 <p>The literal differs from 2*Vol(4_1) in the 9th significant figure. It agrees to 8 digits, which is suggestive of a substitution but does not establish one. Provenance: undetermined.</p>
-<h2>2026-11-16 — Vol(6_2) Census Agreement &#x26; Volume Scaling Verified (PR #8169)</h2>
+<h2>2026-11-16 — Vol(6_2) Census Agreement &#x26; Volume Scaling Verified (<a href="https://github.com/litlfred/qou/pull/8169">PR #8169</a>)</h2>
 <ul>
-<li><strong>Lean 4 formalization</strong> (<code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code>, <code>0</code> <code>sorry</code>):
+<li><strong>Lean 4 formalization</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code></a>, <code>0</code> <code>sorry</code>):
 <ul>
 <li><code>perKnotMass_ratio_and_rel_err</code>: proves that in <code>m(K) = m_e · (Vol(K)/ℏ_q²) · tr_M(K)</code>, the prediction ratio equals <code>V_sub / V_true</code> and the relative substitution error equals <code>(V_sub - V_true) / V_true</code> independently of <code>(m_e, ℏ_q, tr_M)</code>.</li>
 </ul>
 </li>
-<li><strong>50-dps AST &#x26; numerical audit</strong> (<code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code>, PR <code>litlfred/qou#8169</code>, head <code>32d6039de208cfa3dab898932c88023a55ef3267</code>):
+<li><strong>50-dps AST &#x26; numerical audit</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_normalisation_and_scale_bounds_probe.py"><code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8169"><code>litlfred/qou#8169</code></a>, head <a href="https://github.com/litlfred/qou/commit/32d6039de208cfa3dab898932c88023a55ef3267"><code>32d6039de208cfa3dab898932c88023a55ef3267</code></a>):
 <ul>
-<li>Confirms <code>KNOT_VOL_TABLE['6_2']</code> in <code>computations/m_tau_knot_prediction.py</code> (<code>4.4008325161230461014</code>, rel err <code>9.36e-21</code>) and <code>VOL_6_2</code> in <code>computations/vol_density_deuteron_perknot_probe.py</code> (<code>4.40083251612304610144120386564</code>, rel err <code>0.0</code>) both match the 50-dps SnapPy census, and records the exact <code>-7.750034%</code> and <code>+1.055306e-7</code> shifts of the retired literals.</li>
+<li>Confirms <code>KNOT_VOL_TABLE['6_2']</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_tau_knot_prediction.py"><code>computations/m_tau_knot_prediction.py</code></a> (<code>4.4008325161230461014</code>, rel err <code>9.36e-21</code>) and <code>VOL_6_2</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/vol_density_deuteron_perknot_probe.py"><code>computations/vol_density_deuteron_perknot_probe.py</code></a> (<code>4.40083251612304610144120386564</code>, rel err <code>0.0</code>) both match the 50-dps SnapPy census, and records the exact <code>-7.750034%</code> and <code>+1.055306e-7</code> shifts of the retired literals.</li>
 </ul>
 </li>
 </ul>

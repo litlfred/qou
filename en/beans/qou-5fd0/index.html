@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T10:57:22Z">2026-08-15 10:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:02:44Z">2026-10-10 07:02 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The bean this came from was stale</h2>
-<p><code>qou-6ixs</code> names four raw-float64-dirty witnesses (qns-backscatter,
+<p><a href="../qou-6ixs/"><code>qou-6ixs</code></a> names four raw-float64-dirty witnesses (qns-backscatter,
 gswz_epsm x2, qbeta-g3-aomega). <strong>None is dirty now</strong> — other sessions
 drained 12 files / +2,333 fields since baseline, and the audit reports
 <code>NEW dirty witnesses: 0</code>. <code>qns-backscatter</code> was never a drain target at
@@ -1229,9 +1229,9 @@ all: it sits under the <strong>declared</strong> float64-integrator carve-out (1
 fields, <code>precision_tier='float64-integrator'</code>), which is the correct
 disposition rather than something to fix.</p>
 <p>The one live red on the raw-float64 ratchet is a different witness that
-<code>qou-6ixs</code> predates.</p>
+<a href="../qou-6ixs/"><code>qou-6ixs</code></a> predates.</p>
 <h2>What the regression actually is</h2>
-<p><code>computations/rho-k-co-casimir-extended.witness.json</code> REGRESSED 3 -> 4.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-co-casimir-extended.witness.json"><code>computations/rho-k-co-casimir-extended.witness.json</code></a> REGRESSED 3 -> 4.
 All four fields are <code>compute_wall_sec</code> — wall-clock telemetry, not
 physics, and incapable of propagating into a derivation:</p>
 <pre><code>.data.per_atom[2].compute_wall_sec = 0.34
@@ -1240,9 +1240,9 @@ physics, and incapable of propagating into a derivation:</p>
 .data.per_atom[5].compute_wall_sec = 2533.2
 </code></pre>
 <p><strong>The producer is already correct.</strong> <code>rho_k_co_casimir_extended.py:354</code>
-emits <code>f"{t1 - t0:.2f}"</code> — a string — fixed in <code>29b209ce93</code> ("float64:
+emits <code>f"{t1 - t0:.2f}"</code> — a string — fixed in <a href="https://github.com/litlfred/qou/commit/29b209ce93"><code>29b209ce93</code></a> ("float64:
 four timing fields serialised as strings"). The witness simply predates
-it: recorded <code>scriptHash</code> <code>6b46797533d4</code> vs producer <code>aa4e42c6f2da</code>.</p>
+it: recorded <code>scriptHash</code> <a href="https://github.com/litlfred/qou/commit/6b46797533d4"><code>6b46797533d4</code></a> vs producer <a href="https://github.com/litlfred/qou/commit/aa4e42c6f2da"><code>aa4e42c6f2da</code></a>.</p>
 <p>The witness is built by an <strong>incremental accumulator</strong>
 (<code>_save_incremental</code>, <code>add_data("per_atom", results_so_far)</code>), so it
 carries entries from three producer generations: <code>[0],[1]</code> predate the
@@ -1250,7 +1250,7 @@ field entirely, <code>[2]-[5]</code> hold the old float form, none carry the cur
 string form. The "regression" is a fourth stale entry surfacing, not new
 dirt.</p>
 <h2>Why regenerating is worth it anyway</h2>
-<p>Not cosmetic. The witness also predates <code>3da4539d45</code> ("serialize chi at
+<p>Not cosmetic. The witness also predates <a href="https://github.com/litlfred/qou/commit/3da4539d45"><code>3da4539d45</code></a> ("serialize chi at
 the precision it actually carries — 148 fields"), so it is currently
 carrying under-precision values. Regeneration propagates two real fixes.</p>
 <h2>Why it is NOT done — compute, and an unexplained slowdown</h2>
@@ -1292,7 +1292,7 @@ tens of hours.</p>
 <ol>
 <li><em>Precision was raised.</em> NO. <code>mp.mp.dps = 60</code> at module level and the
 worker path are <strong>byte-identical</strong> between the witness's recorded
-commit <code>c37cbd50ef</code> and HEAD.</li>
+commit <a href="https://github.com/litlfred/qou/commit/c37cbd50ef"><code>c37cbd50ef</code></a> and HEAD.</li>
 <li><em>Machine contention.</em> PARTIAL ONLY. Load average 9.34 on 4 CPUs
 (~2.3x oversubscribed, no cgroup quota), workers pinned at ~48% CPU
 each. That accounts for roughly 2x, not 50x.</li>
@@ -1311,8 +1311,8 @@ land near 9.28 s there, the ~50x slowdown is real and is itself the
 finding — a producer that silently got orders of magnitude more expensive
 matters more than four telemetry floats.</p>
 <p>Do not drain by hand-editing the four values, and do not baseline them.</p>
-<h2>2026-10-10 — completed (survey for epic <code>qou-d8c7</code>, issue litlfred/qou#7547)</h2>
-<p>Checked on <code>main</code> 2026-10-10: <code>computations/rho-k-co-casimir-extended.witness.json</code> was regenerated by its producer in <code>b23b96cdf</code> (2026-10-05, "Re-run the rho_k H3a chain under the ruled β_Bor word"). All six atoms are present, including helium-4, and every <code>compute_wall_sec</code> is now a serialised string, so the raw-float64 regression this bean tracked is gone.</p>
+<h2>2026-10-10 — completed (survey for epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a>, issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>)</h2>
+<p>Checked on <code>main</code> 2026-10-10: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-co-casimir-extended.witness.json"><code>computations/rho-k-co-casimir-extended.witness.json</code></a> was regenerated by its producer in <a href="https://github.com/litlfred/qou/commit/b23b96cdf"><code>b23b96cdf</code></a> (2026-10-05, "Re-run the rho_k H3a chain under the ruled β_Bor word"). All six atoms are present, including helium-4, and every <code>compute_wall_sec</code> is now a serialised string, so the raw-float64 regression this bean tracked is gone.</p>
 <p>Not resolved by that run, and recorded here so it is not lost: the slowdown question in "Why it is NOT done". Helium-4 took 733.73 s in that run; whether that is the ~50x slowdown or ordinary cost was not measured. Open a new bean if it matters.</p>
 
 

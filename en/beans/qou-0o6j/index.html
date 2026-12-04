@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this exists</h2>
-<p>The JM / full-twist / seminormal arc (<code>qou-u9o1</code>, <code>sv8b</code>, <code>qou-t1kv</code> — all completed) proves
+<p>The JM / full-twist / seminormal arc (<a href="../qou-u9o1/"><code>qou-u9o1</code></a>, <a href="../sv8b/"><code>sv8b</code></a>, <a href="../qou-t1kv/"><code>qou-t1kv</code></a> — all completed) proves
 ~40 theorems, every one of the form:</p>
 <blockquote>
 <p><em>in any ring <code>A</code> carrying elements satisfying the Hecke/braid/far relations, …</em></p>
@@ -1228,7 +1228,7 @@ They do <strong>not construct</strong> H_n(q). So <code>jmRaw_comm</code>, <code
 <p>Non-vacuity is real and now includes a <code>dim > 1</code> witness (<code>stdTwoBelow3_isJMWeight</code>), but a
 witness is not a construction.</p>
 <h2>What this task is</h2>
-<p>Once <code>qou-phir</code> (B2: H_n(q) as field-algebra via quadratic+braid relations) lands, exhibit it
+<p>Once <a href="../qou-phir/"><code>qou-phir</code></a> (B2: H_n(q) as field-algebra via quadratic+braid relations) lands, exhibit it
 as a <code>HeckeGeneratorsBelow R A q n</code> instance at <code>W = S_n</code>. That single instance promotes every
 theorem in the arc to a statement about <strong>the</strong> Hecke algebra.</p>
 <h2>The two obstacles — named, not hand-waved</h2>
@@ -1238,7 +1238,7 @@ theorem in the arc to a statement about <strong>the</strong> Hecke algebra.</p>
 <strong>quadratic relations only</strong>. The braid relations are NOT imposed (the <code>heckeIdeal</code> docstring
 says so explicitly: "Sprint 2 scope… braid relations… added in the Sprint 2 follow-up once the
 Coxeter order accessor stabilises"). So <code>IwahoriHecke</code> as built cannot satisfy the class's
-<code>braid</code> field. This is <code>qou-phir</code>'s job; do not duplicate it here.</p>
+<code>braid</code> field. This is <a href="../qou-phir/"><code>qou-phir</code></a>'s job; do not duplicate it here.</p>
 <p><strong>2. Convention mismatch — the part specific to this bridge.</strong> <code>IwahoriHecke</code> uses
 <code>(T_s − q)(T_s + 1) = 0</code>, i.e. eigenvalues <code>q, −1</code>. The corpus convention (AGENTS.md §7a) is
 <code>σᵢ² = (q − q⁻¹)σᵢ + 1</code>, i.e. eigenvalues <code>q, −q⁻¹</code>. These differ by the rescaling
@@ -1249,9 +1249,9 @@ picking the wrong one forces <code>ℝ</code> and would breach §7c.</p>
 <p>All <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>:
 <code>jmRawB_comm</code>, <code>stdTwoBelow3_isJMWeight</code>, <code>sigma_eq_of_succ_scalar</code>, <code>sigma_scalar_of_schur</code>,
 <code>stdTwo_no_stable_extension</code>, <code>existsNonscalar_heckeGenerators</code>.</p>
-<p>Blocked on: <code>qou-phir</code>. Related: <code>qou-ml0e</code>, <code>qou-mbm9</code>, <code>qou-hnhg</code> Track 2 (B2f).</p>
+<p>Blocked on: <a href="../qou-phir/"><code>qou-phir</code></a>. Related: <a href="../qou-ml0e/"><code>qou-ml0e</code></a>, <a href="../qou-mbm9/"><code>qou-mbm9</code></a>, <a href="../qou-hnhg/"><code>qou-hnhg</code></a> Track 2 (B2f).</p>
 <hr>
-<h2>Obstacle 2 is RESOLVED, and this bean was WRONG about it (2026-08-29, PR #6055)</h2>
+<h2>Obstacle 2 is RESOLVED, and this bean was WRONG about it (2026-08-29, <a href="https://github.com/litlfred/qou/pull/6055">PR #6055</a>)</h2>
 <p>The "Convention mismatch" section above says the bridge <em>"needs √q in the base
 ring — either a <code>[∃ r, r*r = q]</code> hypothesis, a base change to <code>R[√q]</code>, or
 restating one side"</em>, and warns that picking wrong forces <code>ℝ</code> and breaches §7c.
@@ -1302,15 +1302,15 @@ attempts here and had already broken one earlier on <code>HeckeSeminormalWeight<
 <code>module</code> tactic closes scalar-coefficient goals that <code>abel</code> cannot.</p>
 <h2>What is left</h2>
 <p>Obstacle 1 only — the corpus still has no H_n(q) with braid relations imposed.
-That is <code>qou-phir</code>. When it lands, <code>heckeGeneratorsBelow_of_iwahori</code> is the
+That is <a href="../qou-phir/"><code>qou-phir</code></a>. When it lands, <code>heckeGeneratorsBelow_of_iwahori</code> is the
 instance and nothing further is needed from this bean.</p>
-<p>One note for <code>qou-phir</code> recorded in <code>Quotient.lean</code>'s header: the cited blocker
+<p>One note for <a href="../qou-phir/"><code>qou-phir</code></a> recorded in <code>Quotient.lean</code>'s header: the cited blocker
 is the Coxeter order accessor being "in flux in Mathlib's <code>CoxeterSystem</code> API",
 but <code>m_{st}</code> is just <code>orderOf (s * t : W)</code> — plain Mathlib group theory, no
 accessor — and <code>altProduct</code> already exists in <code>Defn.lean</code>. Worth checking that
 route before waiting.</p>
 <h2>Corollary worth keeping: the bridge rules out one explanation of the OTHER √q</h2>
-<p>Raised by a sibling on #6033, which found <code>√q</code> in the Toffoli information-theory
+<p>Raised by a sibling on <a href="https://github.com/litlfred/qou/issues/6033">#6033</a>, which found <code>√q</code> in the Toffoli information-theory
 closed forms (<code>P₇₇</code>, <code>Φ</code>) and traced it to the excised convention-C Markov
 parameter <code>z_C = √q/(q+1)</code>. Their four reconstructions verify symbolically to
 exact zeros (checked here, sympy, not taken on trust).</p>
@@ -1339,7 +1339,7 @@ not by <code>Fin (n-1)</code>.</strong> <code>typeAMatrix i j</code> is 3 for ad
 diagonal, over all of <code>ℕ</code>. The relations then hold at every index, so one object
 serves every <code>n</code> at once and all the <code>Fin</code> bookkeeping disappears.</p>
 <p>Obstacle 1 (the corpus had no H_n(q) with braid relations) is gone: see the
-<code>qou-phir</code> note. Obstacle 2 was already resolved and is recorded above.</p>
+<a href="../qou-phir/"><code>qou-phir</code></a> note. Obstacle 2 was already resolved and is recorded above.</p>
 <p><code>typeA_jmRaw_comm</code> is the payoff in one line — Jucys–Murphy elements commute <strong>in
 the type-A Hecke algebra</strong>, not merely in a ring that happens to carry the
 relations. The rest of the arc composes the same way.</p>

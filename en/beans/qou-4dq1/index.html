@@ -1227,62 +1227,62 @@ details.bb-more > .bb-log-list {
 </thead>
 <tbody>
 <tr>
-<td>#4673</td>
+<td><a href="https://github.com/litlfred/qou/issues/4673">#4673</a></td>
 <td>(was) 0, but rebase-red</td>
 <td>convention C→D shift, see below</td>
 <td><strong>MERGED</strong></td>
 </tr>
 <tr>
-<td>#4766</td>
+<td><a href="https://github.com/litlfred/qou/issues/4766">#4766</a></td>
 <td>1</td>
 <td>docs/coordination/trace-convention-registry.json</td>
 <td>resolved, verifying</td>
 </tr>
 <tr>
-<td>#4619</td>
+<td><a href="https://github.com/litlfred/qou/issues/4619">#4619</a></td>
 <td>1</td>
-<td>.beans/qou-3q7t bean, append-only</td>
+<td>.beans/<a href="../qou-3q7t/">qou-3q7t</a> bean, append-only</td>
 <td>trivial</td>
 </tr>
 <tr>
-<td>#5249</td>
+<td><a href="https://github.com/litlfred/qou/issues/5249">#5249</a></td>
 <td>2</td>
 <td>rho_k_h3a_refinement.py + its witness</td>
 <td>producer re-run needed</td>
 </tr>
 <tr>
-<td>#4868</td>
+<td><a href="https://github.com/litlfred/qou/issues/4868">#4868</a></td>
 <td>2</td>
 <td>delta_lambda_k_star_variance_phase5d_5b.py + witness</td>
 <td>producer re-run needed</td>
 </tr>
 <tr>
-<td>#4718</td>
+<td><a href="https://github.com/litlfred/qou/issues/4718">#4718</a></td>
 <td>4</td>
 <td>2 lepton producers + 2 witnesses</td>
 <td>producer re-run needed</td>
 </tr>
 <tr>
-<td>#4925</td>
+<td><a href="https://github.com/litlfred/qou/issues/4925">#4925</a></td>
 <td>8</td>
 <td>4 add/add content blocks + references.ts + mass-theory.ts</td>
 <td>main has later edited copies</td>
 </tr>
 <tr>
-<td>#5500</td>
+<td><a href="https://github.com/litlfred/qou/issues/5500">#5500</a></td>
 <td>2</td>
 <td>SKIP — its own body says "DO NOT MERGE YET, knowingly red"</td>
 <td></td>
 </tr>
 <tr>
-<td>#5352, #5402</td>
+<td><a href="https://github.com/litlfred/qou/issues/5352">#5352</a>, <a href="https://github.com/litlfred/qou/issues/5402">#5402</a></td>
 <td>—</td>
 <td>SKIP — author said do not merge</td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<h2>The finding that came out of #4673</h2>
+<h2>The finding that came out of <a href="https://github.com/litlfred/qou/issues/4673">#4673</a></h2>
 <p>Rebasing moved two probes' numbers 22 % / 26 % and turned the convention audit's
 own gate red. Attributed by running the UNMODIFIED producer in a worktree at the
 pre-rebase merge-base: it reproduces the old numbers there and the new ones on
@@ -1291,7 +1291,7 @@ level collapses to r = 2, so y_lambda = 0 exactly for every partition with three
 or more rows (25 of 30 at n = 9). Already Lean-proved on main
 (<code>wenzlLevel_conventionD</code>, <code>schurPrincipal_eq_zero_iff</code>) and measured by
 <code>two_row_support_recount.py</code>; nothing re-derived.</p>
-<p>Two consequences that were live in #4673 and are now fixed there:</p>
+<p>Two consequences that were live in <a href="https://github.com/litlfred/qou/issues/4673">#4673</a> and are now fixed there:</p>
 <ol>
 <li>Its headline "7.7 % undeclared systematic from the |chi|-vs-signed choice" was
 ALL of the measured spread and is a convention-C artifact — the ten negative-
@@ -1309,30 +1309,30 @@ several reason explicitly about three-row or negative-weight structure
 Any of them written pre-2026-08-09 may be measuring an object D sets to zero, or
 dividing by round-off. Not swept here — separate bean when someone picks it up.</p>
 <h2>Progress 2026-08-25</h2>
-<p>MERGED: #4673, #4766, #4619, #5249, #4868, #4718. Remaining: #4925 (8 conflicts).
-SKIPPED, deliberately: #5500 (its own body says DO NOT MERGE, knowingly red),
-#5352 and #5402 (author said do not merge).</p>
+<p>MERGED: <a href="https://github.com/litlfred/qou/issues/4673">#4673</a>, <a href="https://github.com/litlfred/qou/issues/4766">#4766</a>, <a href="https://github.com/litlfred/qou/issues/4619">#4619</a>, <a href="https://github.com/litlfred/qou/issues/5249">#5249</a>, <a href="https://github.com/litlfred/qou/issues/4868">#4868</a>, <a href="https://github.com/litlfred/qou/issues/4718">#4718</a>. Remaining: <a href="https://github.com/litlfred/qou/issues/4925">#4925</a> (8 conflicts).
+SKIPPED, deliberately: <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> (its own body says DO NOT MERGE, knowingly red),
+<a href="https://github.com/litlfred/qou/issues/5352">#5352</a> and <a href="https://github.com/litlfred/qou/issues/5402">#5402</a> (author said do not merge).</p>
 <p>All six used a merge-of-main rather than a rebase, because the resolution has to
 live in a commit and GitHub then refuses <code>rebase</code>. Merge method <code>merge</code>, never
 squash. Each merge commit records which side each hunk went to and why.</p>
 <p>Resolutions worth remembering, because three of them went AGAINST the branch:</p>
 <ul>
-<li>#4868, both hunks -> MAIN. The branch's <code>K_atom_chis.get(..., mp.mpf(0))</code>
+<li><a href="https://github.com/litlfred/qou/issues/4868">#4868</a>, both hunks -> MAIN. The branch's <code>K_atom_chis.get(..., mp.mpf(0))</code>
 raised TypeError on the first atom (the witnesses store chi_lambda as
 strings), and its <code>M_E_MEV = 0.51099895</code> was a hand-typed truncated m_e whose
 binary64 expansion was being serialized as 50 digits.</li>
-<li>#5249 -> BRANCH, but only for the named constant; main had already converged
+<li><a href="https://github.com/litlfred/qou/issues/5249">#5249</a> -> BRANCH, but only for the named constant; main had already converged
 on the fix independently. What the branch still contributes is the root-cause
-record and the retraction of bean qou-8x1l.</li>
-<li>#4718 -> BRANCH on both, but carrying main's precision fix INTO the branch's
+record and the retraction of bean <a href="../qou-8x1l/">qou-8x1l</a>.</li>
+<li><a href="https://github.com/litlfred/qou/issues/4718">#4718</a> -> BRANCH on both, but carrying main's precision fix INTO the branch's
 shared module rather than dropping it. See below.</li>
 </ul>
 <h2>Two defects found by re-running, both fixed at the producer</h2>
 <ol>
-<li><code>wlambda_covariance_epic_A3_transfer_bound_extension</code> (#4868) emitted three
+<li><code>wlambda_covariance_epic_A3_transfer_bound_extension</code> (<a href="https://github.com/litlfred/qou/issues/4868">#4868</a>) emitted three
 raw float64 fields into a witness the branch ADDS — so not in the baseline,
 so a genuine NEW dirty witness. <code>mp.nstr</code>, baseline untouched.</li>
-<li><code>lepton_tower_core</code> (#4718) binds M_E / M_MU / M_TAU as module-scope
+<li><code>lepton_tower_core</code> (<a href="https://github.com/litlfred/qou/issues/4718">#4718</a>) binds M_E / M_MU / M_TAU as module-scope
 <code>mpf("...")</code> while its docstring says precision is the caller's business.
 True of the functions, false of the constants: they bind at IMPORT time at
 mpmath's default dps 15. Measured, <code>mpf("0.51099895000")</code> ->
@@ -1344,12 +1344,12 @@ measure, do not reason about it.</li>
 <ul>
 <li><code>qbeta-habiro-integrality-kill-test.witness.json</code>: recomputing it gives
 <code>4.703e-4</code> against a committed <code>-8.657e-52</code>. Forty-eight orders of magnitude,
-in a producer whose name is a kill test. Found incidentally, because #4718
+in a producer whose name is a kill test. Found incidentally, because <a href="https://github.com/litlfred/qou/issues/4718">#4718</a>
 makes 59 previously-uncollected test files collectible and one of them runs
 that producer at IMPORT time -- so <code>pytest --collect-only</code> now writes a
 witness. Both halves want an owner: the staleness, and the side-effecting
 import.</li>
-<li>#4925 is the last conflicted PR and the only hard one. Its four content
+<li><a href="https://github.com/litlfred/qou/issues/4925">#4925</a> is the last conflicted PR and the only hard one. Its four content
 blocks landed on main separately (commit a1fcca562d) and main has since
 edited both -- the \operatorname drain and the nq_01 trap-drain -- so the
 add/add conflicts must resolve toward main. Its <code>references.ts</code> predates
@@ -1360,18 +1360,18 @@ ideal-tetrahedron-volume-well-defined, kummer-identity-radial-reduction) plus
 a new probe, so it is worth landing rather than closing.</li>
 </ul>
 <h2>Closed out 2026-08-25</h2>
-<p>SEVEN merged: #4673, #4766, #4619, #5249, #4868, #4718, #4925. Zero conflicting
+<p>SEVEN merged: <a href="https://github.com/litlfred/qou/issues/4673">#4673</a>, <a href="https://github.com/litlfred/qou/issues/4766">#4766</a>, <a href="https://github.com/litlfred/qou/issues/4619">#4619</a>, <a href="https://github.com/litlfred/qou/issues/5249">#5249</a>, <a href="https://github.com/litlfred/qou/issues/4868">#4868</a>, <a href="https://github.com/litlfred/qou/issues/4718">#4718</a>, <a href="https://github.com/litlfred/qou/issues/4925">#4925</a>. Zero conflicting
 PRs remain that are mine to touch.</p>
 <p>Two left alone, both deliberately:</p>
 <ul>
-<li><strong>#5500</strong> — its own body says "DO NOT MERGE YET, knowingly red" (Q0_FLIP 53).</li>
-<li><strong>#5746</strong> — conflicts, but ALL 15 of its non-bean files are byte-identical to
+<li><strong><a href="https://github.com/litlfred/qou/issues/5500">#5500</a></strong> — its own body says "DO NOT MERGE YET, knowingly red" (Q0_FLIP 53).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/5746">#5746</a></strong> — conflicts, but ALL 15 of its non-bean files are byte-identical to
 main; only the bean differs, and main's version is the LATER one (closed the
-item, opened qou-t1kv). Merging would revert a bean. Its last commit is ~2 h
+item, opened <a href="../qou-t1kv/">qou-t1kv</a>). Merging would revert a bean. Its last commit is ~2 h
 old, inside the 3 h stall window, so not a takeover target. Commented on the
 PR with the measurement and two dispositions rather than pushing to it.</li>
 </ul>
-<h2>#4925 — the resolution worth remembering</h2>
+<h2><a href="https://github.com/litlfred/qou/issues/4925">#4925</a> — the resolution worth remembering</h2>
 <p>Two of its four new content blocks were DUPLICATES of blocks main already
 carries under different labels, and the Lean is what proved it rather than my
 reading of the prose: <code>kummer-identity-radial-reduction</code> and
@@ -1388,7 +1388,7 @@ present at the merge-base, so main DELETED them. Resolving toward main gives an
 id set byte-identical to main's. A stale branch's apparent additions can be
 someone else's deletions.</p>
 <h2>CORRECTION 2026-08-25 — six reached main, not seven</h2>
-<p>The close-out above says SEVEN merged. <strong>Six reached <code>main</code>. #4925 did not</strong>, and the
+<p>The close-out above says SEVEN merged. <strong>Six reached <code>main</code>. <a href="https://github.com/litlfred/qou/issues/4925">#4925</a> did not</strong>, and the
 reason is my error: I merged it without checking its base. Its base is
 <code>claude/fivetwo-level7-ladder-numerators</code>, not <code>main</code> — the PR body says so in its
 second line.</p>
@@ -1398,50 +1398,50 @@ second line.</p>
 <li>I resolved its conflicts against <code>origin/main</code>, which were <strong>not</strong> that PR's
 actual conflicts. The resolution is sound as a main-targeted one — which is why
 it was salvageable — but it was not the resolution the PR needed.</li>
-<li>I pushed two commits (<code>353847c13e</code>, <code>0e2eddcfec</code>) onto a branch whose last commit
+<li>I pushed two commits (<a href="https://github.com/litlfred/qou/commit/353847c13e"><code>353847c13e</code></a>, <a href="https://github.com/litlfred/qou/commit/0e2eddcfec"><code>0e2eddcfec</code></a>) onto a branch whose last commit
 was <strong>2 h old</strong>, i.e. live. Nothing force-pushed, nothing lost, but not mine to
-add to — and an hour earlier I had declined to touch #5746 on exactly that
+add to — and an hour earlier I had declined to touch <a href="https://github.com/litlfred/qou/issues/5746">#5746</a> on exactly that
 ground. The rule I applied to a sibling I failed to apply to a base.</li>
 </ul>
-<p>Remedy: <strong>PR #5761</strong>, from #4925's head retargeted at <code>main</code>. Zero conflicts against
+<p>Remedy: <strong><a href="https://github.com/litlfred/qou/pull/5761">PR #5761</a></strong>, from <a href="https://github.com/litlfred/qou/issues/4925">#4925</a>'s head retargeted at <code>main</code>. Zero conflicts against
 current main, 11 files, run-validate exit 0. Draft; not merged.</p>
 <p><strong>The check that was missing, for next time: read the PR's <code>base.ref</code> before
 resolving anything.</strong> <code>merge-tree origin/main &#x3C;head></code> answers a question about main;
 if the base is not main, it is answering the wrong question, and it will do so
 silently and produce a plausible-looking resolution.</p>
 <h2>Closed out 2026-08-25T18:52Z — the seventh landed, and the red it exposed is fixed</h2>
-<p>The correction above says six of seven reached <code>main</code>. That is now resolved: <strong>#4925's
-content reached <code>main</code> via the retarget PR #5761</strong>, merged as <code>41389ea6bf</code>. All seven
+<p>The correction above says six of seven reached <code>main</code>. That is now resolved: <strong><a href="https://github.com/litlfred/qou/issues/4925">#4925</a>'s
+content reached <code>main</code> via the retarget <a href="https://github.com/litlfred/qou/pull/5761">PR #5761</a></strong>, merged as <a href="https://github.com/litlfred/qou/commit/41389ea6bf"><code>41389ea6bf</code></a>. All seven
 are on <code>main</code>; only the route differed.</p>
 <p>Two things came out of the merge that were not visible when the correction was written.</p>
-<p><strong>#5761's own "run-validate exit 0" had gone stale, and re-verifying it found <code>main</code>
+<p><strong><a href="https://github.com/litlfred/qou/issues/5761">#5761</a>'s own "run-validate exit 0" had gone stale, and re-verifying it found <code>main</code>
 broken.</strong> Against the moved <code>main</code> the merged tree gave 36 issues / 9 errors — but
 pristine <code>origin/main</code> gave <em>the identical</em> 36 and 9, so none of it was the branch's.
 All nine were one cascade: <code>lean.validation: "lean_direct_exit_0"</code> is not a member of
 <code>LeanValidation</code>, so <code>gauge-coupling-uniqueness</code> was rejected on import,
 <code>cor:gauge-coupling-uniqueness</code> never registered as a label, and eight consumers failed
-to resolve. Landed via #5745; only occurrence in a chapter of 68. Fixed to <code>leanok</code> in
-#5761. Confirmed on a pristine worktree at the merged tip: <strong><code>✓ Valid — 24 issue(s)</code>,
-0 errors.</strong> Recorded on <code>qou-mln9</code>, whose own diagnosis item 2 is this exact class.</p>
+to resolve. Landed via <a href="https://github.com/litlfred/qou/issues/5745">#5745</a>; only occurrence in a chapter of 68. Fixed to <code>leanok</code> in
+<a href="https://github.com/litlfred/qou/issues/5761">#5761</a>. Confirmed on a pristine worktree at the merged tip: <strong><code>✓ Valid — 24 issue(s)</code>,
+0 errors.</strong> Recorded on <a href="../qou-mln9/"><code>qou-mln9</code></a>, whose own diagnosis item 2 is this exact class.</p>
 <p><strong>A Phase-0 collision that a file-level check found and a prose-level one would not.</strong>
-<code>qbeta_route76_ptolemy_singular_probe.py</code> was in both #5761 and the live sibling #5772,
+<code>qbeta_route76_ptolemy_singular_probe.py</code> was in both <a href="https://github.com/litlfred/qou/issues/5761">#5761</a> and the live sibling <a href="https://github.com/litlfred/qou/issues/5772">#5772</a>,
 and both independently corrected the <em>same</em> G6 claim to the <em>same</em> conclusion. Stood
-down in #5772's favour — it keeps the original claim text under a
+down in <a href="https://github.com/litlfred/qou/issues/5772">#5772</a>'s favour — it keeps the original claim text under a
 <code>[HEADLINE SUPERSEDED]</code> marker rather than overwriting it, names the error class
 (scope-(a)-stated-as-(b)), retains <code>beats_route_75_reach</code> for consumer compatibility
 with explicit scope keys, and separates 11a1 (still walled) from 10_100 (rescued).
-#5761 still lands its independent evidence for the same correction: gate G7c's probe
+<a href="https://github.com/litlfred/qou/issues/5761">#5761</a> still lands its independent evidence for the same correction: gate G7c's probe
 and witness, neither of which was on <code>main</code>.</p>
 <p><strong>Method note worth keeping, alongside the <code>base.ref</code> one above.</strong> Rebase was
-<em>infeasible</em> on #5761's branch and the failure was loud but misleading: <code>git rebase origin/main</code> reported 3423 conflicted files on commit <strong>1 of 22928</strong>, while the
+<em>infeasible</em> on <a href="https://github.com/litlfred/qou/issues/5761">#5761</a>'s branch and the failure was loud but misleading: <code>git rebase origin/main</code> reported 3423 conflicted files on commit <strong>1 of 22928</strong>, while the
 merge-base was only five hours old and the net diff was 13 files. The branch had been
 built by repeated merge-of-main, and a linear replay flattens every merged-in commit.
 The number to trust is <code>git diff --name-only origin/main...HEAD</code>, not the rebase's
-commit count. Merged with <code>merge_method: "merge"</code> on that measured ground; #5762 and
-#5760 rebased normally.</p>
-<p>CLOSED 2026-08-29. All six merged (#4673, #4766, #4619, #5249, #4868, #4718), plus
-#5761 which retargeted the seventh (#4925) after I merged it into its stacking base
-by not reading base.ref. #5760 and #5762 also merged. The bean sat in-progress for
+commit count. Merged with <code>merge_method: "merge"</code> on that measured ground; <a href="https://github.com/litlfred/qou/issues/5762">#5762</a> and
+<a href="https://github.com/litlfred/qou/issues/5760">#5760</a> rebased normally.</p>
+<p>CLOSED 2026-08-29. All six merged (<a href="https://github.com/litlfred/qou/issues/4673">#4673</a>, <a href="https://github.com/litlfred/qou/issues/4766">#4766</a>, <a href="https://github.com/litlfred/qou/issues/4619">#4619</a>, <a href="https://github.com/litlfred/qou/issues/5249">#5249</a>, <a href="https://github.com/litlfred/qou/issues/4868">#4868</a>, <a href="https://github.com/litlfred/qou/issues/4718">#4718</a>), plus
+<a href="https://github.com/litlfred/qou/issues/5761">#5761</a> which retargeted the seventh (<a href="https://github.com/litlfred/qou/issues/4925">#4925</a>) after I merged it into its stacking base
+by not reading base.ref. <a href="https://github.com/litlfred/qou/issues/5760">#5760</a> and <a href="https://github.com/litlfred/qou/issues/5762">#5762</a> also merged. The bean sat in-progress for
 four days after its work landed -- my own stale bookkeeping, and the exact omission
 the end-of-turn bean report exists to catch.</p>
 

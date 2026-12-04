@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:22:26Z">2026-08-16 13:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>WALL REPORT (PR #5242). No Delta_lambda number proposed; nothing inverted from CODATA.</p>
+<p>WALL REPORT (<a href="https://github.com/litlfred/qou/pull/5242">PR #5242</a>). No Delta_lambda number proposed; nothing inverted from CODATA.</p>
 <p>W1 PROVED, scope-(b): the VOLUME leg of the extended-Bloch regulator is identically zero at
 the deuteron, at ANY tetrahedron count, flattening-independent.
 Invariant: Bloch-Wigner is conjugation-odd, D(zbar) = -D(z); a real is its own conjugate.
@@ -1233,23 +1233,23 @@ Lean: QOU.MassTheory.BlochVolumeLeg, sorry-free, #print axioms clean.</p>
 in A.  A=2 6_2 4.400833 | A=3 8_11 8.286317 | A=4 L6a4 7.327725.
 Vol(A=4) &#x3C; Vol(A=3). The 4He term's extensivity comes from an explicit A factor written
 into B_4 = 2<em>m_e</em>A*Vol(L6a4), not from the geometry.</p>
-<p>W3 BLOCKING -> bean qou-e5jf. Three inconsistent deuteron knot assignments differing by the
+<p>W3 BLOCKING -> bean <a href="../qou-e5jf/">qou-e5jf</a>. Three inconsistent deuteron knot assignments differing by the
 whole of Vol(6_2). Cannot derive a knot invariant while the knot is undetermined.</p>
 <p>W4 SURVIVING: the CS leg. Untouched by W1, and flattening is load-bearing there. But
 admissible_correction (FiveTwoSaddleSumRule.lean 7g) gives R-hat valued in C/pi^2 Z, so CS
 is determined only mod pi^2. An additive MeV term needs a definite real. Fixing that branch
 by what matches AME is the forbidden fit.
 OPEN QUESTION: can CS be pinned to a definite real by the gluing and parity equations alone?</p>
-<p>BRIEF CORRECTIONS: bean qou-wojw does not exist (real one is qou-985x, todo);
+<p>BRIEF CORRECTIONS: bean qou-wojw does not exist (real one is <a href="../qou-985x/">qou-985x</a>, todo);
 docs/coordination/2026-08-08-main-review-workplan.md never existed (meant
-2026-08-07-l2-volume-binding-cluster.md); PR #4798's O(100x) gauge freedom is ALREADY CLOSED
-by #4848 with answer zero, Lean-proved -- it was offered as the live hook and is not live.</p>
-<p>CHEAPEST NEXT FOOTHOLD: bean qou-fl4t (restore the DG flattening monomial dropped in
-whitehead_c_sigma_torsion.py). Not a per-lambda ansatz, so it escapes #5234's scaling wall,
+2026-08-07-l2-volume-binding-cluster.md); <a href="https://github.com/litlfred/qou/pull/4798">PR #4798</a>'s O(100x) gauge freedom is ALREADY CLOSED
+by <a href="https://github.com/litlfred/qou/issues/4848">#4848</a> with answer zero, Lean-proved -- it was offered as the live hook and is not live.</p>
+<p>CHEAPEST NEXT FOOTHOLD: bean <a href="../qou-fl4t/">qou-fl4t</a> (restore the DG flattening monomial dropped in
+whitehead_c_sigma_torsion.py). Not a per-lambda ansatz, so it escapes <a href="https://github.com/litlfred/qou/issues/5234">#5234</a>'s scaling wall,
 and one-loop-triangulation-invariance.witness.json:248 records that the c=1 calibration used
 to justify dropping it cannot detect its absence.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8287, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8287">#8287</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

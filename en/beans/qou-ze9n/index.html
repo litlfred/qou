@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was found</h2>
-<p><code>computations/probes/markov_reduction_h3_to_h4_verify.py</code> carries two defects,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_reduction_h3_to_h4_verify.py"><code>computations/probes/markov_reduction_h3_to_h4_verify.py</code></a> carries two defects,
 and its conclusion is quoted in <code>QOU/Machinery/MarkovTraceOnHecke.lean</code> as the
 evidence for keystone ingredient 2 (the <code>Ind_{H3}^{H4}</code> Markov stabilization).</p>
 <p><strong>1. Convention C, after the 2026-08-15 ruling excised it.</strong> Line 60:</p>
@@ -1245,9 +1245,9 @@ it."</em> Here the argument was written into a <strong>Lean docstring</strong>, 
 for a keystone ingredient, and has sat there since.</p>
 <h2>Done under this bean</h2>
 <ul>
-<li>Extended <code>scripts/convention-c-producer-audit.py</code> with <code>unwrap_casts()</code> so
-the cast-wrapped spelling is matchable at all — it was blind spelling #14,
-recorded in <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> §7.
+<li>Extended <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> with <code>unwrap_casts()</code> so
+the cast-wrapped spelling is matchable at all — it was blind spelling <a href="https://github.com/litlfred/qou/issues/14">#14</a>,
+recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> §7.
 Self-test battery 50 -> 58, all pre-existing cases still pass.</li>
 <li>Re-measured: the fix moves the actionable count <strong>1 -> 2</strong>, not 0 -> 2. The
 other site (<code>qbeta_h_frame_rungs_probe.py:73</code>) was already detected.</li>
@@ -1257,7 +1257,7 @@ other site (<code>qbeta_h_frame_rungs_probe.py:73</code>) was already detected.<
 alter what the keystone evidence says, and the Markov law
 <code>tr_M4(x*sigma_2) = z*tr_M3(x)</code> contains <code>z</code> explicitly, so a C -> D swap can
 change whether it holds. That is a re-derivation, not a migration — the same
-distinction AGENTS.md draws for the c_k ladder under <code>qou-cds1</code> ("not a
+distinction AGENTS.md draws for the c_k ladder under <a href="../qou-cds1/"><code>qou-cds1</code></a> ("not a
 z-swap, and that is proved").</p>
 <p>Next honest step: re-derive under D in exact arithmetic and report whether the
 stabilization law survives. If it does, the keystone evidence is upgraded from
@@ -1265,7 +1265,7 @@ float64/C to exact/D. If it does not, <code>MarkovTraceOnHecke.lean</code>'s ing
 paragraph needs rewriting, and that is the more valuable outcome.</p>
 <h2>ANSWERED (2026-08-22) — the conclusion is convention-robust</h2>
 <p>Re-ran the same over-determination test at <strong>50 dps under both conventions</strong>
-(<code>computations/probes/markov_reduction_h3_to_h4_conventions.py</code>):</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_reduction_h3_to_h4_conventions.py"><code>computations/probes/markov_reduction_h3_to_h4_conventions.py</code></a>):</p>
 <pre><code>z_C = 0.499320334184     worst |tr4(x.s2) - z*tr3(x)| = 1.336e-51
 z_D = 0.612688037146     worst |tr4(x.s2) - z*tr3(x)| = 4.009e-51
                          worst |tr4(x)     - tr3(x)|  = 2.673e-51  (both)
@@ -1285,8 +1285,8 @@ valuable one did not occur. Docstring updated to carry the three caveats and
 point at the companion probe.</p>
 <h2>Also fixed: the cited probe did not run</h2>
 <p>Third defect, found while trying to reproduce it. Bootstrap omitted
-<code>tools/qou-substrate/python</code> entirely and added
-<code>tools/pyhecke/python/pyhecke</code> — the package directory — where the qou-mass
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate/python"><code>tools/qou-substrate/python</code></a> entirely and added
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke/python/pyhecke"><code>tools/pyhecke/python/pyhecke</code></a> — the package directory — where the <a href="../qou-mass/">qou-mass</a>
 shim's <code>from pyhecke.syt_prefix_cache import *</code> needs the parent. Neither
 package is installable (both 404 on PyPI), so this was fatal, not fragile.
 Fixed; the probe now runs unaided.</p>
@@ -1296,8 +1296,8 @@ the Lean docstring cites, with both facts now stated in its own docstring. New
 work should use the companion. Porting the original would rewrite cited
 evidence for no gain now that the conclusion is known to be robust.</p>
 <h2>2026-08-25 — LEFT ON C DELIBERATELY in the probe drain, and the detector still lists it</h2>
-<p>The probe/derived-tower convention-C drain (PR #5739) had
-<code>computations/probes/markov_reduction_h3_to_h4_verify.py:84</code> in its assigned
+<p>The probe/derived-tower convention-C drain (<a href="https://github.com/litlfred/qou/pull/5739">PR #5739</a>) had
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_reduction_h3_to_h4_verify.py#L84"><code>computations/probes/markov_reduction_h3_to_h4_verify.py:84</code></a> in its assigned
 file set and <strong>did not migrate it</strong>. Recording why, so the next drain does not
 spend the same time re-deriving the decision.</p>
 <p>The file's own docstring (added by this bean, 2026-08-22) already declares it
@@ -1308,14 +1308,14 @@ the weight solve rather than an output, points at the 50-dps companion
 (worst residual ~1e-51 against a 1e-30 tolerance), and states the float64 is
 kept deliberately as "the historical record of what the Lean docstring cites".
 Migrating it would destroy that record. So: left alone, correctly.</p>
-<p><strong>But <code>scripts/convention-c-producer-audit.py</code> still counts it ACTIONABLE</strong>, so
+<p><strong>But <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> still counts it ACTIONABLE</strong>, so
 it will be handed to every future drain as work. The detector decides
 "deliberate" from the <em>variable name</em> —</p>
 <pre><code>DELIBERATE = re.compile(r"(_c\b|_C\b|C_|_c_|zc$|z_c)", re.I)   # :93
 </code></pre>
 <p>— and this file's variable is plain <code>z</code>. A docstring declaration, however
 explicit, is invisible to it. The intended channel is the registry
-(<code>docs/coordination/trace-convention-registry.json</code>), via <code>blocked_migrations</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a>), via <code>blocked_migrations</code>
 or <code>intra_module_split_waivers</code>.</p>
 <p><strong>Both of those lists are currently EMPTY (<code>[]</code>).</strong> So nothing in the corpus is
 registered as deliberately-C today, and adding the first row is a policy move
@@ -1326,7 +1326,7 @@ it, or (b) teach the detector to honour an explicit in-file marker. Until
 either lands, this file re-surfaces as actionable on every run and each drain
 has to re-read the docstring to find out it is fine.</p>
 <h3>Addendum 2026-08-25 — the basis for leaving it was the DOCSTRING, not the classifier</h3>
-<p>Recording this explicitly because <code>qou-4bq3</code> has since shown the audit's
+<p>Recording this explicitly because <a href="../qou-4bq3/"><code>qou-4bq3</code></a> has since shown the audit's
 <code>deliberate</code> column is unreliable (its <code>re.I</code> regex case-folds <code>C_</code> to <code>c_</code>, so
 ordinary identifiers like <code>qfac_3</code>, <code>c_k</code> and <code>c_mp</code> match), and a reader could
 otherwise assume this file was skipped on that column's say-so.</p>
@@ -1338,9 +1338,9 @@ measures the over-determination test under both at 50 dps. That is a genuine
 comparison record; the classifier's opinion was not consulted and would not
 have changed it.</p>
 <p>For completeness, this file's <code>deliberate</code> verdict was NOT among the seven
-collisions <code>qou-4bq3</code> measured — but six other files in the same drain's set
+collisions <a href="../qou-4bq3/"><code>qou-4bq3</code></a> measured — but six other files in the same drain's set
 were, and all six were migrated anyway because each was read.</p>
-<p>Closed 2026-08-29: landed in PR #5754. markov_reduction_h3_to_h4_verify::z is registered blocked-on-C-by-design; verified on main today — it is the one row the audit excludes from ACTIONABLE.</p>
+<p>Closed 2026-08-29: landed in <a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a>. markov_reduction_h3_to_h4_verify::z is registered blocked-on-C-by-design; verified on main today — it is the one row the audit excludes from ACTIONABLE.</p>
 
 
 </section>

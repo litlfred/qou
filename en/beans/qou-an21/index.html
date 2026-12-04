@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Measured and partly repaired on <code>claude/rag-document-ingestion-options-orasrw</code>
-(qou f7e948d825). Detector: <code>scripts/cited-source-availability-audit.py</code>.</p>
+(qou f7e948d825). Detector: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/cited-source-availability-audit.py"><code>scripts/cited-source-availability-audit.py</code></a>.</p>
 <p><strong>Started from "is Wenzl/Jones ingested?" and the answer was a whole join
 nobody had computed.</strong> 464 bibliography keys are cited across the corpus (346
 via block <code>cites[]</code>, 303 via Lean <code>-- Ref:</code>, union 464). Before this change
@@ -1225,12 +1225,12 @@ via block <code>cites[]</code>, 303 via Lean <code>-- Ref:</code>, union 464). B
 <p><em>Recorded absent, actually held — 30 keys, now re-pointed (<code>reachable</code> 54 ->
 84).</em> This is the class that costs a session: corpus-grep path 5 asks "do we
 hold this", gets no, and the agent re-derives instead of citing.
-<code>thurston1978</code> 105 citations (<code>library/thurston</code>); <code>jones1985</code> 87 — and it is
+<code>thurston1978</code> 105 citations (<a href="https://github.com/litlfred/qou/tree/HEAD/library/thurston"><code>library/thurston</code></a>); <code>jones1985</code> 87 — and it is
 one of the 25 OCR-tier docs the documented <code>sections/</code> grep cannot see, i.e.
 AGENTS.md's own fourth-tier warning biting on the exact source in question;
 <code>codata2022</code> 25 — the constants table every empirical comparison here is made
 against, recorded as a vanished <code>uploads/*.txt</code> while
-<code>library/revmodphys97025002pdf</code> holds the paper; <code>milnor1982</code> 37.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/library/revmodphys97025002pdf"><code>library/revmodphys97025002pdf</code></a> holds the paper; <code>milnor1982</code> 37.</p>
 <p><em>Held and triaged but UNCITABLE — 212 entries with <code>id: null</code></em>, of which
 <strong>51 are relevance <code>core</code></strong> and 91 <code>supporting</code>. In the repo, read, judged, and
 no block can cite them, so the corpus cannot tell them from a source we lack.
@@ -1248,7 +1248,7 @@ the fix is to obtain them or mark them external deliberately.</p>
 already carried an earlier agent's diagnosis that the PDF "only ever existed on
 the machine that ran that pass". I confirmed all 44 were never committed
 (<code>git log --all</code> empty for each) and found 16 undiagnosed; I did not find the
-class. Related bean <code>qou-f4el</code> proposed the discriminated <code>source</code> union this
+class. Related bean <a href="../qou-f4el/"><code>qou-f4el</code></a> proposed the discriminated <code>source</code> union this
 measures against.</p>
 <p><strong>Instrument note.</strong> My first Lean-citation count was <strong>0 of 6221</strong> because
 <code>grep -- '-- Ref:' content --include=*.lean</code> makes <code>--include</code> a PATH, not a
@@ -1271,14 +1271,14 @@ unreachable from the text.</p>
 prior agent had already diagnosed: an entire 330-page journal issue of ten
 unrelated articles, so "which work is this" is not well posed and there is
 nothing to cite.</p>
-<p><strong>This is the same failure class as the two generator defects in <code>qou-uhzk</code>
+<p><strong>This is the same failure class as the two generator defects in <a href="../qou-uhzk/"><code>qou-uhzk</code></a>
 and as the whole detector-blindness taxonomy: a checker that sees one spelling
 of the thing it is checking.</strong> Third instance this session, and the one I
 reported most confidently.</p>
 <p><strong>What actually changed.</strong> All 194 ids backfilled, each row recording whether
 the key came from the <code>library</code> block or from its primary copy. The audit now
 reads both sides, which recovered 3 further cited keys as held — notably
-<code>mathas1999</code> (26 citations, <code>library/hecke-alg</code>), the Iwahori-Hecke / Schur
+<code>mathas1999</code> (26 citations, <a href="https://github.com/litlfred/qou/tree/HEAD/library/hecke-alg"><code>library/hecke-alg</code></a>), the Iwahori-Hecke / Schur
 algebra text this corpus leans on, which the ledger had as external.
 <code>reachable</code> 84 -> 87 keys.</p>
 <p><strong>Duplicate-id count corrected in the same direction.</strong> Raw count went 15 -> 29

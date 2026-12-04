@@ -1216,12 +1216,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>tools/pyhecke/python/pyhecke/gram.py:121</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L121"><code>tools/pyhecke/python/pyhecke/gram.py:121</code></a></p>
 <pre><code>z = 1.0 / (q0 ** 0.5 + qi ** 0.5)
 </code></pre>
 <p>That is convention C — <code>z = 1/(√q + 1/√q)</code> — hardcoded in the <strong>published
 <code>pyhecke</code> package</strong>, and in float64 (<code>1.0</code>, <code>** 0.5</code>), not mpmath.</p>
-<p><code>computations/substrate/hecke_core.py:61</code> re-exports it (<code>from pyhecke.gram import z, …</code>), and 7 in-repo producers import it from there. Verified at
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py#L61"><code>computations/substrate/hecke_core.py:61</code></a> re-exports it (<code>from pyhecke.gram import z, …</code>), and 7 in-repo producers import it from there. Verified at
 runtime:</p>
 <pre><code>hecke_core.z = 0.4993203341836945     &#x3C;- C
 D would be   = 0.6126880371464652
@@ -1232,7 +1232,7 @@ while <code>pyhecke.gram.z</code> is <strong>C</strong>. Same repo, same package
 one Python, opposite conventions.</p>
 <h2>Why this is the answer to the remaining work list</h2>
 <p>The convention-C surface is now 25 witnesses, <strong>all roots, zero derived</strong> —
-siblings drained the derived layer, which confirmed the <code>qou-lt8x</code> sequencing.
+siblings drained the derived layer, which confirmed the <a href="../qou-lt8x/"><code>qou-lt8x</code></a> sequencing.
 "All roots" was read as "25 separate producers each carrying C in their own
 code". At least a large share of them do not: they import one shared constant
 that is C. <code>entanglement-orders.witness.json</code> records <code>"z": 0.4993203341836945</code> as its own top-level field for exactly this reason.</p>
@@ -1244,7 +1244,7 @@ two structural detectors ("3_2_1" parsing)         -> delegate to audit
 pyhecke.gram.z (C) vs pyhecke_native.markov_z (D)  -> THIS
 </code></pre>
 <h2>Why I did not just change it</h2>
-<p><code>tools/pyhecke/</code> is a published PyPI package with 19 in-repo direct importers
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke/</code></a> is a published PyPI package with 19 in-repo direct importers
 (AGENTS.md §Project structure). Flipping a shared constant there changes every
 consumer at once, and I cannot verify that blast radius in the context I have
 left. The one-line edit is the easy part; knowing which consumers <em>depend</em> on
@@ -1258,10 +1258,10 @@ canonical <code>z</code> (fix by the change) from those deliberately comparing C
 (must pin C explicitly, not inherit it).</li>
 <li>Change <code>gram.py:121</code> to <code>z = q0**3 / (q0**2 + 1)</code> and carry it as mpmath
 from source, not float64 — the float64 form also trips the NO-FLOAT64
-family (<code>qou-j6gb</code> territory).</li>
+family (<a href="../qou-j6gb/"><code>qou-j6gb</code></a> territory).</li>
 <li>Re-run the 7 <code>hecke_core</code> importers, re-test each witness individually.
 Never batch: a sweep reports green without migrating anything, which is
-the <code>qou-eea0</code> failure this arc already paid for once.</li>
+the <a href="../qou-eea0/"><code>qou-eea0</code></a> failure this arc already paid for once.</li>
 <li>Consider making <code>pyhecke.gram.z</code> delegate to the Rust <code>markov_z</code> so the two
 halves cannot drift again — the <code>d_for_ctype</code> remedy applied here.</li>
 </ol>
@@ -1339,10 +1339,10 @@ hazard even though neither value is wrong.</li>
 <h2>CLOSED — redundant. The registry already owns this.</h2>
 <p>Ran the corpus-grep checklist (AGENTS.md §Before declaring "open") <em>after</em>
 opening this bean rather than before, which is the wrong order and is why this
-exists at all. <code>docs/coordination/trace-convention-registry.md</code> — the
+exists at all. <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.md"><code>docs/coordination/trace-convention-registry.md</code></a> — the
 authoritative ledger — already carries every part of it:</p>
 <ul>
-<li><strong>Convention C is <code>EXCISED</code> as of 2026-08-09</strong> (bean <code>qou-wgta</code>); D is
+<li><strong>Convention C is <code>EXCISED</code> as of 2026-08-09</strong> (bean <a href="../qou-wgta/"><code>qou-wgta</code></a>); D is
 <code>PRODUCTION</code>. The excision is done, not pending.</li>
 <li><code>pyhecke/gram.py::z</code> is a <strong>registered <code>blocked_migrations</code> entry</strong> in the
 JSON twin, with the exact mechanism I "found": <em>"switching it silently
@@ -1372,7 +1372,7 @@ those producers are already D.</p>
 <h3>Process note</h3>
 <p>Three corrections on one bean: scope (25 → 2), status (defect → load-bearing),
 and now existence (novel → already registered). All three were avoidable by
-reading <code>docs/coordination/</code> first. The checklist exists precisely because a
+reading <a href="https://github.com/litlfred/qou/tree/HEAD/docs/coordination"><code>docs/coordination/</code></a> first. The checklist exists precisely because a
 plausible mechanism found in code reads as a discovery when it is a
 rediscovery.</p>
 

@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>✅ DONE 2026-08-10 — and this bean's own diagnosis was wrong</h2>
-<p>Fix on <strong>#4777</strong>, which owns the guard (<code>2f8631197f</code>); this bean and the probe
-repair are on #4701. Measured in place on the gates branch at <code>c9078fbcb7</code>,
-against <code>origin/main</code> <strong><code>1b8b30758b</code></strong>.</p>
+<p>Fix on <strong><a href="https://github.com/litlfred/qou/issues/4777">#4777</a></strong>, which owns the guard (<a href="https://github.com/litlfred/qou/commit/2f8631197f"><code>2f8631197f</code></a>); this bean and the probe
+repair are on <a href="https://github.com/litlfred/qou/issues/4701">#4701</a>. Measured in place on the gates branch at <a href="https://github.com/litlfred/qou/commit/c9078fbcb7"><code>c9078fbcb7</code></a>,
+against <code>origin/main</code> <strong><a href="https://github.com/litlfred/qou/commit/1b8b30758b"><code>1b8b30758b</code></a></strong>.</p>
 <p><strong>D1 was already implemented.</strong> <code>visit_Constant</code> has a <code>complex</code> branch: <code>0.1j</code>
 is flagged, <code>1j</code> / <code>2j</code> / <code>0.25j</code> are allowed because they are <em>exactly
 representable</em> — a documented decision, not an oversight. This bean's headline
@@ -1243,7 +1243,7 @@ the exact analogue of <code>float(...)</code> one type up).</p>
 </thead>
 <tbody>
 <tr>
-<td>baseline <code>c9078fbcb7</code></td>
+<td>baseline <a href="https://github.com/litlfred/qou/commit/c9078fbcb7"><code>c9078fbcb7</code></a></td>
 <td>17,607</td>
 <td>2,192</td>
 </tr>
@@ -1316,12 +1316,12 @@ wrong answer — and the fragile comparison was the real defect.</li>
 <p>No false positives: clean on both branches' diffs and on Routes 36–39, and the
 four control paths (clean / dirty / missing / empty) all still behave.</p>
 <h2>What</h2>
-<p><code>scripts/probe-float64-guard.py</code> (PR #4777) flags <code>float(...)</code> calls, float
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a> (<a href="https://github.com/litlfred/qou/pull/4777">PR #4777</a>) flags <code>float(...)</code> calls, float
 literals feeding <code>mpf</code> arithmetic, and <code>round()</code> on an <code>mpf</code>. It does <strong>not</strong>
 flag Python <strong>complex literals</strong> — <code>1j</code>, <code>2j</code>, <code>0.5j</code> — which are float64
 entry points exactly as much as <code>1.0</code> is.</p>
 <p>Found 2026-08-08 during <code>/prepare-merge</code> on
-<code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code>, which
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route19_transport_repaired_probe.py"><code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code></a>, which
 contained <strong>seven</strong> float64 entry points. The gate reported <strong>one</strong>:</p>
 <pre><code>line 89   round(float(im(prev - s) / (2*pi)))      &#x3C;- FLAGGED
 line 85   exp(1j * ph)                             &#x3C;- missed
@@ -1353,9 +1353,9 @@ place as the existing float-literal rule. This is the whole fix.</p>
 <h3>D2 — Decide the annotation story before turning it on</h3>
 <p>There are ~3200 Python files under <code>computations/</code>. Turning D1 on will add hits
 to the measured backlog (currently 17596 in 2186 files at <code>origin/main</code>
-<code>ee66f30102</code>). Since the gate is <code>--diff</code>-scoped, that does <strong>not</strong> block work —
+<a href="https://github.com/litlfred/qou/commit/ee66f30102"><code>ee66f30102</code></a>). Since the gate is <code>--diff</code>-scoped, that does <strong>not</strong> block work —
 but the survey number will jump and should be re-quoted with its base sha, per
-<code>qou-mfst</code>'s format rule. Measure before and after and say which part of the
+<a href="../qou-mfst/"><code>qou-mfst</code></a>'s format rule. Measure before and after and say which part of the
 jump is the new rule.</p>
 <h3>D3 — Check for sibling classes while in there</h3>
 <p>Worth one pass for other unflagged entry points: <code>complex(...)</code> calls,
@@ -1368,10 +1368,10 @@ in the PR should be that the gate previously reported clean on files containing
 this class — including one of this lane's own probes.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-f64g</code> (parent — the gate itself), <code>qou-brkp</code></li>
-<li>Gate: <code>scripts/probe-float64-guard.py</code>, PR #4777</li>
-<li>Found in: <code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code>,
-fixed on PR #4701 (witness bit-identical, so a hardening not a correction)</li>
+<li><a href="../qou-f64g/"><code>qou-f64g</code></a> (parent — the gate itself), <a href="../qou-brkp/"><code>qou-brkp</code></a></li>
+<li>Gate: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a>, <a href="https://github.com/litlfred/qou/pull/4777">PR #4777</a></li>
+<li>Found in: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route19_transport_repaired_probe.py"><code>computations/probes/qbeta_5two_route19_transport_repaired_probe.py</code></a>,
+fixed on <a href="https://github.com/litlfred/qou/pull/4701">PR #4701</a> (witness bit-identical, so a hardening not a correction)</li>
 </ul>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 

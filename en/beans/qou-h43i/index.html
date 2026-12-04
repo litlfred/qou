@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while landing #5239, then <strong>reproduced independently</strong> rather than taken
+<p>Found while landing <a href="https://github.com/litlfred/qou/issues/5239">#5239</a>, then <strong>reproduced independently</strong> rather than taken
 on report.</p>
 <h2>Reproduction</h2>
 <p><code>.github/workflows/lean-content-siblings.yml:66</code> documents this as the gate,
@@ -1229,7 +1229,7 @@ gate exit=0
 scanned_files AFTER  = 1
 ARTIFACT WAS REWRITTEN
 </code></pre>
-<p><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> — a committed
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> — a committed
 corpus-wide scan — is overwritten with the results of the one-file run. The
 gate <strong>exits 0</strong>. Nothing warns.</p>
 <h2>Why it matters</h2>
@@ -1258,7 +1258,7 @@ invoked without an explicit file list. Smallest change, keeps both uses.</li>
 corpus regeneration job passes it. Most explicit, touches the regeneration
 caller.</li>
 <li><strong>Write to a path derived from the scope</strong>, e.g. a scoped run writes
-nothing to <code>docs/audits/</code> and prints where it would have gone.</li>
+nothing to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> and prints where it would have gone.</li>
 </ol>
 <p>(1) is the least disruptive and fixes the reported harm; (2) is the one that
 makes the write intentional at every call site, which is the property that was
@@ -1267,12 +1267,12 @@ missing here.</p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> Owner ruling between the three dispositions</li>
 <li class="task-list-item"><input type="checkbox" disabled> Implement, and add a regression check that a file-scoped run leaves
-<code>docs/audits/</code> untouched</li>
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> untouched</li>
 <li class="task-list-item"><input type="checkbox" disabled> Check whether the committed artifact on <code>main</code> is currently a full scan
 or already a truncated one from someone's local run</li>
 </ul>
 <h2>RESOLVED 2026-08-19 (verified on current main @ 5b158ef0)</h2>
-<p>Duplicate of <code>qou-c7jp</code> (completed), which landed disposition (1): the guard <code>if (roots.length > 0 &#x26;&#x26; !jsonExplicit)</code> in lean-vacuity-axiom-audit.ts:2342 refuses to write the default corpus artifact for a file-scoped run.</p>
+<p>Duplicate of <a href="../qou-c7jp/"><code>qou-c7jp</code></a> (completed), which landed disposition (1): the guard <code>if (roots.length > 0 &#x26;&#x26; !jsonExplicit)</code> in lean-vacuity-axiom-audit.ts:2342 refuses to write the default corpus artifact for a file-scoped run.</p>
 <p>Reproduced the bean's exact repro today — the documented per-file gate on ONE file (<code>--quiet --fail-on …</code>) now prints '(partial scan — no report written)', exits 0, and leaves docs/audits/2026-06-17-…json <strong>byte-identical</strong> (git hash-object before==after). Fix confirmed live.</p>
 <p>Added the missing regression test (the one open sub-item): content/pipeline/lean-vacuity-axiom-audit.guard.test.ts — asserts a file-scoped run leaves the corpus artifact untouched (fail-safe: restores it if a regression rewrites it) + that an explicit --json still writes. <code>bun test</code> green (2 pass).</p>
 

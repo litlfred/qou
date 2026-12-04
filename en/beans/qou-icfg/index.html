@@ -1216,14 +1216,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Recorded while triaging the q0-anchor refill (150 unstamped witnesses; the
-refill itself is <code>qou-q0rf</code>, carried on PR #6456, unmerged at the time of
+refill itself is <a href="../qou-q0rf/"><code>qou-q0rf</code></a>, carried on <a href="https://github.com/litlfred/qou/pull/6456">PR #6456</a>, unmerged at the time of
 writing).</p>
 <h2>The trap</h2>
 <p><code>q0Anchor: "independent"</code> is a <strong>producer-declared assertion</strong> that no
 substrate pin enters the computation. The obvious way to decide it is to grep
 the producer for <code>q_at</code> / <code>q_muon_at</code> / <code>Q_50_DIGIT_STR</code> / <code>q_parameter</code> /
 <code>resolve_q0_anchor</code>. <strong>That test is wrong, and it is wrong most of the time.</strong></p>
-<p>Measured on the 150-witness refill, 2026-09-03, <code>main</code> <code>62c0f17dead</code>:</p>
+<p>Measured on the 150-witness refill, 2026-09-03, <code>main</code> <a href="https://github.com/litlfred/qou/commit/62c0f17dead"><code>62c0f17dead</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1281,9 +1281,9 @@ import-cone walk, 2026-09-03). The probe computes: …"</p>
 </blockquote>
 <h2>Related</h2>
 <ul>
-<li><code>qou-q0rf</code> — the refill itself (PR #6456).</li>
-<li><code>qou-fl0a</code> — manifest <code>ambiguous</code> declarations whose stamp is discarded.</li>
-<li><code>qou-5le1</code> — the q0 classifier is blind to inline q0 re-derivation.</li>
+<li><a href="../qou-q0rf/"><code>qou-q0rf</code></a> — the refill itself (<a href="https://github.com/litlfred/qou/pull/6456">PR #6456</a>).</li>
+<li><a href="../qou-fl0a/"><code>qou-fl0a</code></a> — manifest <code>ambiguous</code> declarations whose stamp is discarded.</li>
+<li><a href="../qou-5le1/"><code>qou-5le1</code></a> — the q0 classifier is blind to inline q0 re-derivation.</li>
 </ul>
 
 

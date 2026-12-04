@@ -1238,7 +1238,7 @@ and nothing in the file says so.</p>
 <p>Carrying the p-n letter as itself, <code>f_ud^(2A) · f_pn</code> instead of
 <code>f_ud^(2A+1)</code>, takes <code>chi_sym_alt_closed_form</code>'s residual from <strong>5.1139e-9 to
 1.2e-14</strong> (the float64 floor of the inputs). Fixed on the Python side in
-<code>6dd79a2a9</code>; the Lean still states only the colour-blind form.</p>
+<a href="https://github.com/litlfred/qou/commit/6dd79a2a9"><code>6dd79a2a9</code></a>; the Lean still states only the colour-blind form.</p>
 <p>The mechanism is worth carrying into the Lean: <code>f(d) = d² - 1 + d·h</code> has
 <code>f'(d) = 2d + h</code>, which <strong>vanishes identically at <code>d = -h/2</code></strong>. The <code>udHalf</code>
 letter sits at a stationary point of the per-factor product, so the colour
@@ -1253,16 +1253,16 @@ With exactly one such letter it is <code>… · f_pn</code>.</li>
 <li>The stationarity lemma <code>∀ h, (deriv f)(-h/2) = 0</code> is a one-liner and is the
 substantive content.</li>
 <li>The <code>.md</code> sibling and <code>rem:chi-sym-alt-closed-form</code> need the same correction;
-<code>docs/chi-sym-alt-theorem.md</code> is cited as the <code>-- Ref:</code> and states the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/chi-sym-alt-theorem.md"><code>docs/chi-sym-alt-theorem.md</code></a> is cited as the <code>-- Ref:</code> and states the
 colour-blind form.</li>
 </ul>
 <h3>Not done here</h3>
-<p>Content-block + Lean change, and PR #5833 is already large. Also worth deciding
+<p>Content-block + Lean change, and <a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a> is already large. Also worth deciding
 first whether the corpus wants the colour-blind form kept as the headline (it is
 the simpler statement and is exactly true for <code>pn_convention="strict_averaged"</code>)
 with the colour-weighted one as a corollary, or the reverse. That is an
 expository call, not a measurement.</p>
-<h2>Closed 2026-08-26 (PR #5833, commits <code>f9799f9a2</code>, <code>09a5d5bbb</code>)</h2>
+<h2>Closed 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a>, commits <a href="https://github.com/litlfred/qou/commit/f9799f9a2"><code>f9799f9a2</code></a>, <a href="https://github.com/litlfred/qou/commit/09a5d5bbb"><code>09a5d5bbb</code></a>)</h2>
 <p>Additive throughout — nothing that was proved changed.</p>
 <h3>The fix</h3>
 <p>A <strong>new</strong> inductive <code>ColourFactorType</code> rather than a fourth constructor on
@@ -1308,7 +1308,7 @@ alone against <code>5.11395e-9</code> measured on all four atoms.</p>
 <code>#print axioms</code> on all six new declarations → <code>[propext, Classical.choice, Quot.sound]</code>, <strong>no <code>sorryAx</code></strong>. <code>check-sidecars.sh</code> clean. Render preflight on
 the <code>.md</code> clean (22 <code>$$</code>, braces balanced, no <code>\operatorname</code>).</p>
 <h3>Doc annotated, not rewritten</h3>
-<p><code>docs/chi-sym-alt-theorem.md</code> — the <code>-- Ref:</code> this file cites — has a scope
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/chi-sym-alt-theorem.md"><code>docs/chi-sym-alt-theorem.md</code></a> — the <code>-- Ref:</code> this file cites — has a scope
 banner and two inline corrections. Its Step 4 asserted the p-n boundary "uses
 (1, −H_A/2) = ud-half", which is where the entire <code>2A+1</code> derivation comes from
 and is true only in the colour-blind convention. The derivation is correct under
@@ -1326,7 +1326,7 @@ and that block does not exist anywhere in <code>content/</code>.</strong> Dangli
 was in this bean's scope.</p>
 <h2>Correction 2026-08-26 — the float64 tail item is RETRACTED</h2>
 <p>This bean's closing item repeated the claim that both ⁴He braid constructors emit
-float64 offsets. It is false and is retracted in full on <code>qou-oppb</code>:
+float64 offsets. It is false and is retracted in full on <a href="../qou-oppb/"><code>qou-oppb</code></a>:
 <code>atom_braid_word_3A</code> is exact (relative error 0.0 at 60 dps against the closed
 form), the float64 belonged only to a since-deleted local rebuild, and
 <code>he4_braid_canonical</code> now delegates so there is one constructor. The 1.2e-14

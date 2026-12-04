@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T19:14:41Z">2026-10-12 19:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:36Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 <p>The brane-tower lifting obstruction kappa_n on Bring's surface Sigma_4 is written with three different coefficient groups in the corpus:</p>
 <ul>
 <li><strong>Z</strong>: the Euler class e(xi) = -6 in H^2(Sigma_4, Z) (fluid-dynamics/ns-obstruction-*.md). Also the <code>persistence</code> field and <code>perpetual_obstruction</code> in lifting-and-descent/yekutieli-lifting.lean.</li>
-<li><strong>Z/2 = centre(SU_q(2))</strong>: QOU/BringsSurface.lean <code>yekutieli_lifting</code>. Its docstring falsely said H^2(Sigma_4, Z/2) = 0; corrected in PR #7747.</li>
+<li><strong>Z/2 = centre(SU_q(2))</strong>: QOU/BringsSurface.lean <code>yekutieli_lifting</code>. Its docstring falsely said H^2(Sigma_4, Z/2) = 0; corrected in <a href="https://github.com/litlfred/qou/pull/7747">PR #7747</a>.</li>
 <li><strong>O_M^x</strong>: yekutieli-lifting.md and the archimedean band.</li>
 </ul>
 <h2>The tension</h2>
@@ -1249,7 +1249,7 @@ details.bb-more > .bb-log-list {
 <li>The ℤ-valued κ₀ = e = −6 cannot live in H²(𝒪^×). It is naturally an element of H²(Σ, ℤ) ≅ ℤ, which receives Pic = H¹(Σ, 𝒪^×) via c₁ — one degree lower than H²(𝒪^×). The corpus mixes the degree.</li>
 <li>Also: <code>yekutieli-lifting-su2.md</code> writes H²(ℂP¹, 𝒪^×) ≅ H²(ℂP¹, ℤ) ≅ ℤ. Wrong: it is 0; the ℤ is Pic = H¹(𝒪^×).</li>
 <li>Also: <code>ns-obstruction-computation.md:30</code> says Bring "possesses real dimension 4"; it is 2.
-These are corpus-content corrections and wait on the owner (AGENTS.md §ASK THE OWNER). Tracked in bean qou-v1np.</li>
+These are corpus-content corrections and wait on the owner (AGENTS.md §ASK THE OWNER). Tracked in bean <a href="../qou-v1np/">qou-v1np</a>.</li>
 </ul>
 <p><strong>ℤ vs ℤ/2.</strong></p>
 <ul>
@@ -1261,7 +1261,7 @@ These are corpus-content corrections and wait on the owner (AGENTS.md §ASK THE 
 <p><strong>Theorem hypothesis dropped.</strong> Yekutieli Thm 4.17 assumes the obstruction class "is defined". The corpus drops that everywhere.</p>
 <p><strong>Status:</strong> the coefficient question is answered <em>negatively</em>. The corpus has no consistent band, and the 𝒪^× reading makes the obstruction identically zero on Bring. The live Bring-specific question is therefore "which band", not "does it vanish". That is an owner decision about the framework's definition of 𝓑. Bean stays open.</p>
 <h2>2026-10-12: band-construction audit (option 1, owner)</h2>
-<p><code>docs/audits/2026-10-12-jet-tower-band-construction.md</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-jet-tower-band-construction.md"><code>docs/audits/2026-10-12-jet-tower-band-construction.md</code></a>.</p>
 <p><strong>The definitions do not fix B.</strong> The gerbes G_n, the downward functor F and the site are never constructed. If F is descent, the globally built J^1(A_n) is itself a lift, so kappa_n = 0 in every band (Yekutieli "Obstruction to lifting objects").</p>
 <p><strong>Per band on Sigma_4.</strong></p>
 <ul>
@@ -1279,7 +1279,7 @@ A fourth reason, Hom(divisible, Z) = 0, holds only for divisible R. I scoped it 
 <p><strong>Open and promising:</strong> the Atiyah class a(T Sigma_4) in H^1(Sigma, K) = C, proportional to the degree. -6 genuinely enters the jet tower there, but in degree 1 and holomorphically only.</p>
 <p><strong>The same claim recurs</strong> in kummer-tower.md:25-29, ns-obstruction-tower.md:40-47, ns-singularity-descartes-proof.md:16 and vertex-algebra-relations.md:475.</p>
 <h2>2026-10-12: Atiyah route (owner option 1, second round)</h2>
-<p><code>docs/audits/2026-10-12-atiyah-jet-classes-bring.md</code>. The holomorphic n-jet extension class of a degree-d line bundle on a genus-g curve lives in Ext^1 = H^1(K) = C for every n, and equals c·n·(d + (n−1)(g−1)). This is a hand derivation with an exact symbolic check for n = 1..5. It matches three classical results: the Atiyah class at n = 1, projective structures at n = 2, and Bol operators on the vanishing locus.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-atiyah-jet-classes-bring.md"><code>docs/audits/2026-10-12-atiyah-jet-classes-bring.md</code></a>. The holomorphic n-jet extension class of a degree-d line bundle on a genus-g curve lives in Ext^1 = H^1(K) = C for every n, and equals c·n·(d + (n−1)(g−1)). This is a hand derivation with an exact symbolic check for n = 1..5. It matches three classical results: the Atiyah class at n = 1, projective structures at n = 2, and Bol operators on the vanishing locus.</p>
 <p><strong>On Σ₄:</strong></p>
 <ul>
 <li>T Σ₄ (d = −6): e_n ∝ 3n(n−3), which is <strong>zero at n = 3</strong>, so not perpetual.</li>
@@ -1289,8 +1289,8 @@ A fourth reason, Hom(divisible, Z) = 0, holds only for divisible R. I scoped it 
 <p><strong>Verdict:</strong> no reading built on T Σ₄ yields a perpetual obstruction. The surviving L = K reading would restate item 3 as a condition on d, which is an owner decision. Not Lean-checked; the closed-form arithmetic is a one-line <code>ring</code>.</p>
 <h2>2026-11-15 — owner decision: item 3 is the degree condition</h2>
 <p>Owner chose "restate item 3 of thm:qu-to-qou as a degree condition" in the project thread "Settle open-problem leftovers". On this branch item 3 already reads (since 2026-10-12): ξ has an n-th root iff n | χ(S), obstruction χ mod n ∈ H²(S, μ_n); for Bring n ∈ {1,2,3,6}. So the statement needs no further edit.</p>
-<p><strong>Open, owner call:</strong> 66 files under <code>folio/</code> still say "perpetual obstruction", including <code>thm:motivic-perpetual-obstruction</code> and <code>axiom yekutieli_perpetual</code> (<code>climax-volume-mass/vertex-algebra-jet-relations.lean:146</code>, an <code>axiom</code>). Not swept: AGENTS.md §ASK THE OWNER.</p>
-<h2>2026-11-15 — "perpetual obstruction" re-scope applied (owner option 1, PR #7747)</h2>
+<p><strong>Open, owner call:</strong> 66 files under <code>folio/</code> still say "perpetual obstruction", including <code>thm:motivic-perpetual-obstruction</code> and <code>axiom yekutieli_perpetual</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.lean#L146"><code>climax-volume-mass/vertex-algebra-jet-relations.lean:146</code></a>, an <code>axiom</code>). Not swept: AGENTS.md §ASK THE OWNER.</p>
+<h2>2026-11-15 — "perpetual obstruction" re-scope applied (owner option 1, <a href="https://github.com/litlfred/qou/pull/7747">PR #7747</a>)</h2>
 <p>Audit: /mnt/project-files/qou-leftovers/perpetual-obstruction-audit.md (66 files; 24 flagged, 42 left).
 Lean (commit 0e71fb90d): axiom yekutieli_perpetual removed; qu-to-qou field perpetual -> kummer_persistence
 (+ qu_to_qou_obstruction_persists_iff, qu_to_qou_chi_neg_six); BringsObstruction now carries the degree
@@ -1303,13 +1303,13 @@ Old text of blocks whose schema drops authorNotes (prose/table) is recorded here
 <li>climax-volume-mass/vertex-algebra-relations-table3-data: "\neq 0$ | Perpetual obstruction |"</li>
 <li>introduction/chapter-overview: "revealing a perpetual obstruction $\kappa_0$ that blocks infinite jet refinement."</li>
 </ul>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-State on main: PR #7747 merged 2026-11-15 (perpetual obstruction scoped, axiom yekutieli_perpetual removed). The cohomological side of route R3 has advanced since the last note: PR #7969 (merged 2026-11-15 22:09) proves Čech H² of S² over ALL open covers equals the coefficient group (CechSphereGood.hemiComputesCech, kummerSurfaceData_sphere', sorry-free). So KummerSurfaceData is now inhabited unconditionally for g = 0. Bring (g = 4) still needs a cover of Σ₄ and Ȟ²(Σ₄, G) ≅ G; no Σ_g model exists in Mathlib or the repo. The 'which band' question remains the owner's; nothing in this bean is closable today.</p>
+State on main: <a href="https://github.com/litlfred/qou/pull/7747">PR #7747</a> merged 2026-11-15 (perpetual obstruction scoped, axiom yekutieli_perpetual removed). The cohomological side of route R3 has advanced since the last note: <a href="https://github.com/litlfred/qou/pull/7969">PR #7969</a> (merged 2026-11-15 22:09) proves Čech H² of S² over ALL open covers equals the coefficient group (CechSphereGood.hemiComputesCech, kummerSurfaceData_sphere', sorry-free). So KummerSurfaceData is now inhabited unconditionally for g = 0. Bring (g = 4) still needs a cover of Σ₄ and Ȟ²(Σ₄, G) ≅ G; no Σ_g model exists in Mathlib or the repo. The 'which band' question remains the owner's; nothing in this bean is closable today.</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. No ruling or landed result since 2026-11-21 changes it; the band 𝓑 is still defined nowhere, so the coefficient group stays an owner call. PR #8150 still open; the caveat recorded 2026-11-21 (its lemmas are integer arithmetic named as cohomology, the lemma this bean declined to add) still stands.</p>
-<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
-<p>Reviewed for the χ = −6 chain thread. No change: the band question is still an owner definition, and PR #9726 does not touch κ₀. Stays open.</p>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. No ruling or landed result since 2026-11-21 changes it; the band 𝓑 is still defined nowhere, so the coefficient group stays an owner call. <a href="https://github.com/litlfred/qou/pull/8150">PR #8150</a> still open; the caveat recorded 2026-11-21 (its lemmas are integer arithmetic named as cohomology, the lemma this bean declined to add) still stands.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a>)</h2>
+<p>Reviewed for the χ = −6 chain thread. No change: the band question is still an owner definition, and <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a> does not touch κ₀. Stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

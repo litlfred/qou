@@ -76222,6 +76222,209 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "What is wrong, in one sentence, naming both ends of the broken join."
+        },
+        {
+          "name": "content",
+          "type": "KgFindingContent",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The content the finding is about: its source file and where it renders."
+        },
+        {
+          "name": "source",
+          "type": "KgFindingSource",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The test that produced it: the tool, the check id and the skill that defines the check."
+        },
+        {
+          "name": "run",
+          "type": "KgFindingRun",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The run that recorded it: the report file, the commit, the time and the log."
+        },
+        {
+          "name": "fix",
+          "type": "KgFindingFix",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Where the fix is made: a one-line hint, the process and the skill to follow."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource"
+      ],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+      "name": "KgFindingContent",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "path",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Repository-relative path of the source file."
+        },
+        {
+          "name": "rendered",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the rendered page, anchored to the finding where possible."
+        },
+        {
+          "name": "view",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the source file on its forge."
+        },
+        {
+          "name": "edit",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL that opens the source file in an editor."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+      "name": "KgFindingFix",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "What to change, in one sentence."
+        },
+        {
+          "name": "process",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The process (BPMN id or path) in which the fix is made."
+        },
+        {
+          "name": "skill",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The skill to follow while fixing."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+      "name": "KgFindingRun",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "report",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path or URL of the report file holding this finding."
+        },
+        {
+          "name": "commit",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Commit the run checked."
+        },
+        {
+          "name": "at",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "ISO time of the run."
+        },
+        {
+          "name": "log",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "URL of the run log."
         }
       ],
       "extendsNames": [],
@@ -76259,16 +76462,98 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "content",
+          "type": "optionalLinks([\"path\", \"rendered\", \"view\", \"edit\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"path\", \"rendered\", \"view\", \"edit\"] as const)"
+        },
+        {
+          "name": "source",
+          "type": "optionalLinks([\"tool\", \"check\", \"skill\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"tool\", \"check\", \"skill\"] as const)"
+        },
+        {
+          "name": "run",
+          "type": "optionalLinks([\"report\", \"commit\", \"at\", \"log\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"report\", \"commit\", \"at\", \"log\"] as const)"
+        },
+        {
+          "name": "fix",
+          "type": "optionalLinks([\"hint\", \"process\", \"skill\"] as const).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "optionalLinks([\"hint\", \"process\", \"skill\"] as const)"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource",
+      "name": "KgFindingSource",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "tool",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Repository-relative path or URL of the tool that ran the check."
+        },
+        {
+          "name": "check",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The check (criterion) id, when it differs from the entry it sits in."
+        },
+        {
+          "name": "skill",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The skill that defines what the check means."
         }
       ],
       "extendsNames": [],
       "values": [],
       "refs": [],
       "unresolved": [],
-      "external": [
-        "z"
-      ],
-      "source": "zod",
+      "external": [],
+      "source": "typescript",
       "exported": true
     },
     {
@@ -76635,6 +76920,21 @@
       "external": [],
       "source": "typescript",
       "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "name": "optionalLinks",
+      "module": "cat-harness-tools/schemas/sdlc/kg-qa.ts",
+      "kind": "undetermined",
+      "note": "<K extends string>(keys: readonly K[]) => z.object(Object.fromEntries(keys.map((k) => [k, z.string().min(1).optional()])) as Record<K, z.ZodOptional<z.ZodStrin…",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "zod",
+      "exported": false
     },
     {
       "id": "cat-harness-tools/schemas/sdlc/kg-qa.ts#OrphanSidecar",
@@ -153869,6 +154169,70 @@
       "kind": "field",
       "optional": true,
       "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingContent",
+      "via": "content",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingFix",
+      "via": "fix",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingRun",
+      "via": "run",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFinding",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSource",
+      "via": "source",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "content",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "fix",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "run",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgFindingSchema",
+      "to": "cat-harness-tools/schemas/sdlc/kg-qa.ts#optionalLinks",
+      "via": "source",
+      "kind": "field",
+      "optional": true,
+      "array": false
     },
     {
       "from": "cat-harness-tools/schemas/sdlc/kg-qa.ts#KgQaManifest",

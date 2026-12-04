@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>2026-09-27 — FIXED. The <code>f64_into_mpmath</code> LAUNDERED tier is drained 1 -> 0.</h2>
 <p>Found by mining the full <code>precision-gates.sh</code> log from clean <code>origin/main</code>
-(already paid for while attributing #7464's reds), which named exactly one site
+(already paid for while attributing <a href="https://github.com/litlfred/qou/issues/7464">#7464</a>'s reds), which named exactly one site
 and called it a defect in its own words:</p>
 <pre><code>LAUNDERED — mpf(str(&#x3C;f64>)): 1 file(s), 1 site(s). These are defects.
   computations/audits/trace_id_quantum_dimension_probe.py:75  &#x3C;- qou_substrate.constants.Q
@@ -1258,9 +1258,9 @@ them.</p>
 <p>The same gate reports <code>F64_CAST — float(&#x3C;f64>) in a value position: 104 file(s), 184 site(s). These are defects.</code> That is a corpus-wide sweep and is
 <strong>not</strong> covered by either exemption under the 2026-09-07 override; it needs the
 owner. Unmeasured by me beyond the gate's own count.</p>
-<h2>2026-11-27: moved here from closed PR #7477</h2>
-<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (PR #7477), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
-<p><strong>Fixed on <code>main</code> by a different route.</strong> On <code>main</code>, <code>computations/audits/trace_id_quantum_dimension_probe.py</code> now binds <code>Q0 = mp.mpf(Q_50_DIGIT_STR)</code> at :77 (imported at :55) instead of <code>mp.mpf(str(Q))</code> from the float64 <code>Q</code>. This was verified 2026-11-27 by reading the file on <code>main</code>. The float64 laundering this bean records is gone. #7477's <code>q_at(50)</code> route was not needed.</p>
+<h2>2026-11-27: moved here from closed <a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a></h2>
+<p>This bean was written on branch <code>claude/bk-crossing-coordination-woiqj3</code> (<a href="https://github.com/litlfred/qou/pull/7477">PR #7477</a>), which was closed unmerged in the 2026-11-27 old-PR cleanup. It never reached the beans store, so it is copied here unchanged above this note. The branch is kept.</p>
+<p><strong>Fixed on <code>main</code> by a different route.</strong> On <code>main</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/trace_id_quantum_dimension_probe.py"><code>computations/audits/trace_id_quantum_dimension_probe.py</code></a> now binds <code>Q0 = mp.mpf(Q_50_DIGIT_STR)</code> at :77 (imported at :55) instead of <code>mp.mpf(str(Q))</code> from the float64 <code>Q</code>. This was verified 2026-11-27 by reading the file on <code>main</code>. The float64 laundering this bean records is gone. <a href="https://github.com/litlfred/qou/issues/7477">#7477</a>'s <code>q_at(50)</code> route was not needed.</p>
 
 
 </section>

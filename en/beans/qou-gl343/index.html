@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T10:20:00Z">2026-11-15 10:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:51Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1224,29 +1224,29 @@ details.bb-more > .bb-log-list {
 <p>Owner ruling via coordinator 2026-11-15: "work G3.4, dispatch siblings". Direct highest-weight route (session 7a).</p>
 <h2>Progress 2026-11-15</h2>
 <ul>
-<li>Done (PR stacked on #7870): <code>finrank_hwSpace_le_numSYT</code> — for dominant μ, dim HW_μ ≤ #SYT(rowDiagram μ).
+<li>Done (PR stacked on <a href="https://github.com/litlfred/qou/issues/7870">#7870</a>): <code>finrank_hwSpace_le_numSYT</code> — for dominant μ, dim HW_μ ≤ #SYT(rowDiagram μ).
 Route: branching bound (peel the last site; first nonzero slice is HW of weight μ − e_x) +
 dominance + SYT branching rule. This is the inequality (★) needed by stream 14's double-centraliser
-argument (#7864). Sorry-free, standard axioms.</li>
+argument (<a href="https://github.com/litlfred/qou/issues/7864">#7864</a>). Sorry-free, standard axioms.</li>
 <li>Open: the bridge <code>rowDiagram μ = partitionShape λ</code> (sorted nonzero parts), so the bound reads
 with the <code>Fintype.card (StandardYoungTableau (partitionShape λ))</code> used in <code>finrank_range_jimbo</code>.</li>
 <li>Open (the "=" and HW_λ ≅ S_λ halves): follow from G3.4 itself once the sandwich closes.</li>
 </ul>
-<h2>2026-11-15: the "=" half proved (merged #7933)</h2>
+<h2>2026-11-15: the "=" half proved (merged <a href="https://github.com/litlfred/qou/issues/7933">#7933</a>)</h2>
 <p><code>QuantumGLHWDim.lean</code>, sorry-free, standard axioms only:</p>
 <ul>
 <li><code>sum_sq_finrank_hwSpace_eq</code>: Σ_μ (dim HW_μ)² = Σ_{λ ⊢ m+1, ℓ(λ) ≤ d} (f^λ)².</li>
 <li><code>finrank_hwSpace_eq_numSYT</code>: dim HW_μ = f^μ for every dominant μ of total weight m+1.</li>
 </ul>
 <p>Both hold over a linearly ordered field at q not a root of unity. The proof squeezes G3.4 (<code>range_jimbo_eq_commutant</code>), <code>finrank_range_jimbo</code> and <code>hstar_occWeights</code> together.</p>
-<p>Still open: HW_λ ≅ S_λ as H-modules, and the any-field case (#7874).</p>
+<p>Still open: HW_λ ≅ S_λ as H-modules, and the any-field case (<a href="https://github.com/litlfred/qou/issues/7874">#7874</a>).</p>
 <h2>2026-11-22 — identification at the level of characters (branch claude/gl343-hw-specht-identification-2026-11-22, 017b3df6fa6)</h2>
 <p><code>QOU.SchurWeyl.QuantumGL.hwCharStatement_all</code> (QuantumGLHWSpechtId.lean): for every dominant μ with Σμ = m+1 and every z ∈ H_{m+1}(q), tr(z | HW_μ) = tr(ρ_{rowDiagram μ}(z)) (seminormal rep). Ordered field, q not a root of unity. Sorry-free; axioms propext, Classical.choice, Quot.sound; lean-direct -DautoImplicit=false exit 0. Proof: induction on m via corner restriction + density injectivity; base m=1 separates row/column by the σ₀ eigenvalue (q vs −q⁻¹, using q² ≠ −1).
 Still open: module isomorphism HW_μ ≅ S_λ as H-modules (follows from characters + semisimplicity; not yet written). Bean stays open.</p>
-<h2>2026-11-22 — module isomorphism proved (PR #9026)</h2>
-<p><code>exists_hwSpace_equiv_specht</code>: HW_μ ≅ S_{λ(μ)} as H_{m+1}(q)-modules, via generic <code>exists_linearEquiv_of_trace_eq</code> (surjective reps + equal traces + equal dim ⇒ iso). Sorry-free, standard axioms. G3.4c identification is complete over an ordered field; remaining open: any-field case (#7874).</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-qs0e</code>: old parent <code>qou-gl34</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 — module isomorphism proved (<a href="https://github.com/litlfred/qou/pull/9026">PR #9026</a>)</h2>
+<p><code>exists_hwSpace_equiv_specht</code>: HW_μ ≅ S_{λ(μ)} as H_{m+1}(q)-modules, via generic <code>exists_linearEquiv_of_trace_eq</code> (surjective reps + equal traces + equal dim ⇒ iso). Sorry-free, standard axioms. G3.4c identification is complete over an ordered field; remaining open: any-field case (<a href="https://github.com/litlfred/qou/issues/7874">#7874</a>).</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-qs0e/"><code>qou-qs0e</code></a>: old parent <a href="../qou-gl34/"><code>qou-gl34</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

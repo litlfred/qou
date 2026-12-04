@@ -1217,14 +1217,14 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>State: PRE-EXISTING on main, not introduced by the convention-D work</h2>
 <p>Reproduced in a clean <code>origin/main</code> worktree, so this is not fallout from
-PR #5055. Found while draining the pyhecke suite for the C → D migration;
+<a href="https://github.com/litlfred/qou/pull/5055">PR #5055</a>. Found while draining the pyhecke suite for the C → D migration;
 beaned rather than folded into that diff because it is unrelated to the
 trace convention.</p>
 <pre><code>tools/pyhecke/tests/test_lp_dual_null_hardening.py::test_empty_active_set_fails
 E   assert True is False
 </code></pre>
 <h2>The contradiction</h2>
-<p><code>verify_dual_present</code> (<code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code>
+<p><code>verify_dual_present</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/lp_dual_solver.py"><code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code></a>
 ~L525) deliberately accepts an empty <code>active_set</code>, with a documented
 mathematical rationale:</p>
 <blockquote>
@@ -1278,8 +1278,8 @@ test is stale."</em></p>
 <p>Both halves are now settled, and the answer to the literal question is <strong>yes on
 one axis and no on another</strong> — the dichotomy as posed had a third case.</p>
 <h3>The fix on <code>main</code></h3>
-<p><code>57db289fdff</code> resolved it exactly as the bean's step 3 asks — the losing claim
-deleted rather than both weakened. <code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/commit/57db289fdff"><code>57db289fdff</code></a> resolved it exactly as the bean's step 3 asks — the losing claim
+deleted rather than both weakened. <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_lp_dual_null_hardening.py"><code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code></a>:</p>
 <ul>
 <li><code>test_empty_active_set_fails</code> → <strong>renamed</strong> <code>test_empty_active_set_with_nonzero_y_star_fails</code>,
 and its docstring says why: <em>"Emptiness alone is not the defect … The two
@@ -1333,8 +1333,8 @@ them. The implementation's carve-out is not laundering. And class C does not
 reopen the hole the null-hardening file exists to close, because the <code>y_star</code>
 hollowness check catches those independently — verified by running
 <code>verify_dual_present</code> rather than reading the prose.</p>
-<h3>The measurement also turned up something neither side predicted — filed as <code>qou-ff4b</code></h3>
-<p><strong>Class B is live.</strong> All six are in <code>computations/lp-confinement-nf-forcing.witness.json</code>,
+<h3>The measurement also turned up something neither side predicted — filed as <a href="../qou-ff4b/"><code>qou-ff4b</code></a></h3>
+<p><strong>Class B is live.</strong> All six are in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp-confinement-nf-forcing.witness.json"><code>computations/lp-confinement-nf-forcing.witness.json</code></a>,
 <code>max|y*| = 1.1160</code>, and <code>verify_dual_present</code> returns <strong><code>ok: False</code></strong> on it today
 with <code>missing: []</code> and six <code>inconsistent</code> records. The repaired guard catches a
 real defect on <code>main</code>.</p>
@@ -1342,7 +1342,7 @@ real defect on <code>main</code>.</p>
 witnesses, 14 carry an empty active set and ALL 14 pair it with an absent or
 all-zero <code>y_star</code>"</em>. True when written; <strong>the corpus is now 52 empty sets of
 which 6 violate it.</strong> Do not read that docstring figure as a current all-clear.
-Tracked in <code>qou-ff4b</code>, not here — this bean's subject is the test-vs-implementation
+Tracked in <a href="../qou-ff4b/"><code>qou-ff4b</code></a>, not here — this bean's subject is the test-vs-implementation
 contradiction, which is resolved.</p>
 
 

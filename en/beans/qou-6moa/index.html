@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T14:15:29Z">2026-09-26 14:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:50:35Z">2026-11-24 09:50 UTC</time></td></tr>
     </tbody></table>
@@ -1251,9 +1251,9 @@ equations gives <code>y₁₃ = 0</code>. This is the forward direction.</li>
 <li>and for general <code>n</code> on the actual weight,
 <code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code>
 (<code>OcneanuWeight.lean:142</code>), unconditional over any field with <code>q²+1 ≠ 0</code> —
-which is what PR #7458 uses.</li>
+which is what <a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a> uses.</li>
 </ul>
-<h2>Why this is not fixed in #7458</h2>
+<h2>Why this is not fixed in <a href="https://github.com/litlfred/qou/issues/7458">#7458</a></h2>
 <p>It is a citation swap inside a STRICT document, and the standing rule is to ask
 the owner before changing things unless the change increases precision or is
 corpus-derived. It <em>is</em> corpus-derived (the Lean signature decides it and a
@@ -1262,7 +1262,7 @@ document is where a wrong edit costs the most, so it was raised in the PR body
 with the signature quoted rather than swept. <strong>Blast radius</strong>: the report that
 found it counted ~35 corpus sites citing this declaration; whether any of them
 repeat the reversal is NOT measured and is the first thing to do here.</p>
-<p>Found by the corpus-grep for PR #7458 (bean <code>qou-r7kp</code>), 2026-09-26.</p>
+<p>Found by the corpus-grep for <a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a> (bean <a href="../qou-r7kp/"><code>qou-r7kp</code></a>), 2026-09-26.</p>
 <h2>MEASURED 2026-09-26 — it is a CLASS, 14 reversed across 9 files</h2>
 <p>Population: <strong>81 line hits / 56 files</strong> excluding <code>__pycache__</code>. (My first figure
 of 82/57 counted the stale <code>computations/__pycache__/wedderburn_jones_markov.cpython-311.pyc</code>.
@@ -1271,11 +1271,11 @@ Both are right about different populations — say which.) The bean's own origin
 <p><strong>Tally: REVERSED 14 · HFAITH-DROPPED 2 · UNCLEAR 2 · CORRECT 49 · NEUTRAL 14.</strong></p>
 <p><strong>The corpus is overwhelmingly RIGHT about this</strong> — 49 correct against 14
 reversed, and four sites explicitly warn against exactly this reversal
-(<code>docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md:73</code>,
-<code>MassTheory/TwoRowCapDerived.lean:256</code>, <code>FibreDimensionForcesTL.lean:165</code>,
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md#L73"><code>docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md:73</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TwoRowCapDerived.lean#L256"><code>MassTheory/TwoRowCapDerived.lean:256</code></a>, <code>FibreDimensionForcesTL.lean:165</code>,
 <code>qbeta_cap_is_jointly_determined_probe.py:9</code>). <strong>Nothing reader-facing
 (<code>content/**/*.md</code>) is affected, and no validator's verdict changes.</strong></p>
-<h3>FIXED (this bean's PR #7459)</h3>
+<h3>FIXED (this bean's <a href="https://github.com/litlfred/qou/pull/7459">PR #7459</a>)</h3>
 <table>
 <thead>
 <tr>
@@ -1285,7 +1285,7 @@ reversed, and four sites explicitly warn against exactly this reversal
 </thead>
 <tbody>
 <tr>
-<td><code>AGENTS.md</code> §q₀-anchor PSD-reading block</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §q₀-anchor PSD-reading block</td>
 <td>fixed + 🛑 note</td>
 </tr>
 <tr>
@@ -1300,28 +1300,28 @@ backed by one probe.</p>
 <p>Spelling A, <em>"that vanishing IS convention D"</em>:</p>
 <ul>
 <li><code>computations/qbeta/qbeta_ecat_block_cost_vector_probe.py:46,259</code> → witness</li>
-<li><code>computations/qbeta/qbeta-ecat-block-cost-vector.witness.json:19</code> (<code>checks[].source</code>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-ecat-block-cost-vector.witness.json#L19"><code>computations/qbeta/qbeta-ecat-block-cost-vector.witness.json:19</code></a> (<code>checks[].source</code>)</li>
 <li><code>computations/qbeta/qbeta_reading3_does_not_constrain_the_budget_probe.py:35,224</code> → witness
 — <strong>this probe is the SOURCE of the AGENTS.md paragraph</strong></li>
-<li><code>computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json:12</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json#L12"><code>computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json:12</code></a></li>
 </ul>
 <p>Spelling B, asserted as an <strong>iff</strong> and used in the ⟸ direction (wrong in <em>both</em>
 halves — ⟸ is a different lemma, ⟹ is false without <code>hfaith</code>):</p>
 <ul>
 <li><code>computations/deltalambda/wlambda_qbeta_d_ladder_attack_options.py:31,110</code> → witness</li>
-<li><code>computations/deltalambda/qbeta-d-ladder-attack-options.witness.json:24</code> (<code>checks[].detail</code>)</li>
-<li><code>docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md:31-32</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/qbeta-d-ladder-attack-options.witness.json#L24"><code>computations/deltalambda/qbeta-d-ladder-attack-options.witness.json:24</code></a> (<code>checks[].detail</code>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md#L31"><code>docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md:31-32</code></a>
 — <strong>also carries two stale line numbers</strong>: cites <code>MarkovTraceTLUniqueness.lean:97</code>
 and <code>:147</code>; the declarations are at <strong>119</strong> and <strong>169</strong>.</li>
 </ul>
 <p>Spelling C, D ⟹ TL as an explicit inference chain:</p>
 <ul>
-<li><code>docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md:45</code> — reasons
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md#L45"><code>docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md:45</code></a> — reasons
 <em>from</em> <code>z_D·[2]_q = q²</code> <em>to</em> the TL weight vector. The cleanest instance of the
 error, and it is a <strong>state synthesis</strong> (written to be read as the current
 position, not a dated snapshot).</li>
 </ul>
-<p>Beans (append, never rewrite — <code>scripts/bean-append-merge.py</code> at merge time):
+<p>Beans (append, never rewrite — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> at merge time):
 <code>.beans/qou-99qc:2523</code>, <code>.beans/qou-cds1:4972</code>. <strong>Correction notes appended
 2026-09-26.</strong></p>
 <h3>🛑 The claim SURVIVES a citation-keyed sweep</h3>
@@ -1331,8 +1331,8 @@ named at all</strong> — invisible to any grep on the identifier:
 <code>qbeta_ecat_lp_radical_pairing_probe.py:30,207</code> (the last → witness). Found with
 <code>grep -rn "vanishing IS convention D\|vanishing \*is\* convention D\|two-row truncation that defines convention D"</code>.
 <strong>Grep the phrase, not the identifier</strong> — detector-blindness class, worth a row in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>.</p>
-<h3>The <code>qou-3nva</code> audit-doc precedent does NOT cleanly apply</h3>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>.</p>
+<h3>The <a href="../qou-3nva/"><code>qou-3nva</code></a> audit-doc precedent does NOT cleanly apply</h3>
 <p><code>qou-3nva:2771</code> leaves dated audit docs as <em>"historical records of that
 analysis"</em>. That protects a <strong>superseded number</strong> — <em>"we measured 4.66e6 that
 day"</em> is a true statement about a past measurement. <em>"Lemma X proves P"</em> is not:
@@ -1384,13 +1384,13 @@ keys on decimal literals and cannot see a lemma name.</p>
 "faithful" — and "uniquely" is exactly what <code>hfaith</code> buys. The <strong>file</strong> covers
 itself: <code>:173</code>, 26 lines above, spells out both roots (<code>z = q</code> degenerate and
 <code>z = z_D</code>) and is <strong>the corpus's single best citation of this lemma</strong>. Left as-is.</p>
-<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code>)</h2>
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <a href="https://github.com/litlfred/qou/commit/11d9d9a0016ff7aacd751e96586ecbf5f1217753"><code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code></a>)</h2>
 <ul>
 <li>Added <code>threeRow_eq_zero_of_conventionD</code> directly in <code>QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean</code> proving the converse direction <code>D ⟹ TL</code> (<code>z * (q + qi) = q ^ 2 ⟹ y₁₃ = 0</code> when <code>[2]_q ≠ 0</code> and <code>[3]_q = [2]_q² − 1 ≠ 0</code>, sorry-free via <code>linear_combination</code>) side-by-side with <code>markovWeights_eq_jones_of_threeRow_eq_zero</code> (<code>TL + faithful ⟹ D</code>).</li>
-<li>Updated <code>docs/coordination/trace-convention-registry.json</code> (<code>:199</code> and <code>:362</code>) to explicitly state <code>FibreDimensionForcesTL.twoDimFibre_pins_h3_weights</code> and the faithfulness requirement (<code>hfaith : y_(2,1) != 0</code> on <code>TL_3</code>).</li>
+<li>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a> (<code>:199</code> and <code>:362</code>) to explicitly state <code>FibreDimensionForcesTL.twoDimFibre_pins_h3_weights</code> and the faithfulness requirement (<code>hfaith : y_(2,1) != 0</code> on <code>TL_3</code>).</li>
 </ul>
 <p>Last live reversed citation witness regenerated on origin/claude/backlog-drain-batch3-20261123 (a1ff1d0f8fc).</p>
-<p>Closed post-merge: landed on origin/main in PR #9259 (807970855e4).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9259">PR #9259</a> (807970855e4).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <a href="../qou-3fjn/"><code>qou-3fjn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <a href="../qou-3fjn/"><code>qou-3fjn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T16:48:45Z">2026-11-19 16:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:15:00Z">2026-11-21 12:15 UTC</time></td></tr>
     </tbody></table>
@@ -1226,12 +1226,12 @@ details.bb-more > .bb-log-list {
 <li>Proved 4-loop MSbar SU(3)_c beta coefficients, 3-loop Chetyrkin-Kniehl-Steinhauser decoupling consistency/inversion, and 1- &#x26; 2-loop Machacek-Vaughn SM gauge RGE with Bring 3/8 Weinberg boundary in <code>folio/quantum-observable-universe/lean/QOU/StandardModel/FourLoopQCDRunningAndWeinbergRGE.lean</code> (538 lines, 0 sorry, 0 axiom, 0 warnings).</li>
 <li>Verified at 80 dps (0 float64) in <code>computations/probes/four_loop_qcd_running_and_weinberg_rge_probe.py</code> (<code>four-loop-qcd-running-and-weinberg-rge.witness.json</code>, 5/5 assertions passed to 1.71e-89).</li>
 </ul>
-<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
-<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Note: this bean was not in the qou-w12g reopen list but has the same missing-file pattern. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
+<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Note: this bean was not in the <a href="../qou-w12g/">qou-w12g</a> reopen list but has the same missing-file pattern. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-21-physics-claim-scope-recheck.md"><code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code></a> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
 <h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
 <p>Superseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).</p>
-<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; issue #8810)</h2>
-<p>Nothing survives the re-scope: every item is a running coupling (defined by loops) or an imported loop coefficient (van Ritbergen–Vermaseren–Larin β₀..β₃, Chetyrkin–Kniehl–Steinhauser decoupling, Machacek–Vaughn RGE). The only pure-math piece, the UV value 3/8, lives in qou-txc1. Scrapped as subsumed by qou-txc1 under the owner's re-scope choice; the Lean/probe this bean's resolution names never existed on main.</p>
+<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
+<p>Nothing survives the re-scope: every item is a running coupling (defined by loops) or an imported loop coefficient (van Ritbergen–Vermaseren–Larin β₀..β₃, Chetyrkin–Kniehl–Steinhauser decoupling, Machacek–Vaughn RGE). The only pure-math piece, the UV value 3/8, lives in <a href="../qou-txc1/">qou-txc1</a>. Scrapped as subsumed by <a href="../qou-txc1/">qou-txc1</a> under the owner's re-scope choice; the Lean/probe this bean's resolution names never existed on main.</p>
 
 
 </section>

@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-08-31 — <code>computations/probes/bond_marginal_and_neutron_chain_probe.py</code> (6/6)</h2>
-<p>Follow-on to <code>qou-gcmn</code> (answered, #6336). Two things that probe left open.</p>
+<h2>Measured 2026-08-31 — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bond_marginal_and_neutron_chain_probe.py"><code>computations/probes/bond_marginal_and_neutron_chain_probe.py</code></a> (6/6)</h2>
+<p>Follow-on to <a href="../qou-gcmn/"><code>qou-gcmn</code></a> (answered, <a href="https://github.com/litlfred/qou/issues/6336">#6336</a>). Two things that probe left open.</p>
 <h3>1. The AVERAGE understated the decline; the MARGINAL is what moves</h3>
 <p><code>B_tot(A)/(A-1)</code> is a running mean. The marginal bond <code>dB(A) = B_tot(A) - B_tot(A-1)</code>
 is what an assembly model needs, and it moves much faster:</p>
@@ -1230,7 +1230,7 @@ is what an assembly model needs, and it moves much faster:</p>
 </code></pre>
 <p>pp: average drops 13.0 %, marginal drops <strong>23.79 %</strong> by A=4.
 nn: average drops 49.05 %, marginal drops <strong>85.8 %</strong>.</p>
-<p>The 13.0 % figure reported in #6336 is correct as an average and understates
+<p>The 13.0 % figure reported in <a href="https://github.com/litlfred/qou/issues/6336">#6336</a> is correct as an average and understates
 the underlying quantity by ~1.8x.</p>
 <h3>2. The decline is CHARGE-BEARING — the cheap explanation is excluded</h3>
 <p><code>atom_canonical_crossings(A,0)</code> vs <code>(0,A)</code>: same 23/35/47 crossings, same A-1
@@ -1265,7 +1265,7 @@ counterexample: <code>r_k = (k+1)/(k+2)</code> is strictly increasing, lies stri
 <code>(0,1)</code>, has <code>1 - r_k = 1/(k+2) -> 0</code>, and its partial products are <strong>exactly
 <code>1/(n+1)</code></strong> — which go to zero. Rising-to-1 is NECESSARY, not SUFFICIENT.</p>
 <h3>And the corpus already had the answer</h3>
-<p><code>docs/audits/2026-06-02-binding-intensive-vs-extensive-derivation.md</code>:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-02-binding-intensive-vs-extensive-derivation.md"><code>docs/audits/2026-06-02-binding-intensive-vs-extensive-derivation.md</code></a>:
 <em>"<code>B = E_0*Delta tr_M</code> is an <strong>intensive</strong> observable: <code>|tr_M|</code> is a bounded
 trace, and its free-atom difference saturates"</em>. My <code>B_tot = E0*(S_off - S_on)</code>
 IS that difference. <code>card_large_marginals_le</code> turns a bounded total into "at

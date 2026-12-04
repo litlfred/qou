@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T18:32:11Z">2026-09-14 18:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-12T19:19:18Z">2026-10-12 19:19 UTC</time></td></tr>
     </tbody></table>
@@ -1225,16 +1225,16 @@ details.bb-more > .bb-log-list {
 what I had just relayed to them found this, which is not bad compute but bad
 citation — the same failure class one level up.</p>
 <h3>The defect</h3>
-<p>Four sites in <code>docs/canonical-derivation-cheat-sheet.md</code> (lines 51, 63, 371, 385)
+<p>Four sites in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-derivation-cheat-sheet.md"><code>docs/canonical-derivation-cheat-sheet.md</code></a> (lines 51, 63, 371, 385)
 read <em>"the +2.89-3.86% absolute-mass gap was the lambda_A FIT ARTIFACT"</em>, citing
-<code>docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md"><code>docs/audits/2026-06-24-lambda-a-refutation-artifact-audit.md</code></a>.</p>
 <p><strong>Citation defect.</strong> That audit is about whether lambda_A-baselined REFUTATIONS
 were artifacts — the owner's 2026-06-24 hypothesis, <em>"Lots of refutations of
 binding / shell quadratic corrections [were reached] bc using the wrong
 density."</em> It closes with <em>"This audit does not yet claim any refutation is an
 artifact — it localizes the 7 candidates and sets the re-run protocol."</em></p>
-<p>The re-runs DID land: 2026-07-17, bean <code>qou-sqgf</code>, 7 scripts + 7 witnesses
-committed, <code>docs/audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md</code>.
+<p>The re-runs DID land: 2026-07-17, bean <a href="../qou-sqgf/"><code>qou-sqgf</code></a>, 7 scripts + 7 witnesses
+committed, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md"><code>docs/audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md</code></a>.
 Verdict <strong>6 of 7 ROBUST, 1 partially artifact</strong> (the additive <code>S(K)</code> refutation,
 whose sign-flip disappears on the per-knot base). So the hypothesis the cited
 audit was testing LARGELY DID NOT HOLD, and a reader following the link lands on
@@ -1248,25 +1248,25 @@ per-knot tr_M(K)            m_p 406  m_n 352   -57 % / -62 %
  the true density sits ~2.46 between them."
 </code></pre>
 <p>Removing the fit makes the miss ~20x LARGER in the other direction.</p>
-<h3>The fix (PR #7389, issue #7388)</h3>
+<h3>The fix (<a href="https://github.com/litlfred/qou/pull/7389">PR #7389</a>, <a href="https://github.com/litlfred/qou/issues/7388">issue #7388</a>)</h3>
 <p>The half that was right is kept — the number is produced by a fitted form
 (<code>Vol(B3).lambda_A/hbar_q^2</code>, lambda_A CODATA-implied), deprecated for absolute
 mass 2026-06-24, and is not a live discrepancy a wire-up would close. Added: the
 per-knot swap does not fix it (-57 %), and the refutation-artifact question is
 separate and measured 6/7 robust. Citations re-pointed at
-<code>docs/canonical-mass-formula-guardrail.md</code> (the actual resolution doc), with the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-mass-formula-guardrail.md"><code>docs/canonical-mass-formula-guardrail.md</code></a> (the actual resolution doc), with the
 2026-07-17 execution audit named where the 6/7 is quoted.</p>
 <h3>NOT touched — measured, not assumed</h3>
 <ul>
-<li><strong><code>AGENTS.md</code> does NOT carry this claim.</strong> Zero hits for the phrase. I had told
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> does NOT carry this claim.</strong> Zero hits for the phrase. I had told
 the owner it was live there; <strong>that was wrong.</strong> What AGENTS.md carries at 2406
 is a different (and separately superseded) sentence about the "2.89% m_p gap"
 vs a <code>lambda_scale</code> closure.</li>
-<li><strong><code>docs/canonical-mass-formula-guardrail.md</code> is CORRECT as written</strong> —
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-mass-formula-guardrail.md"><code>docs/canonical-mass-formula-guardrail.md</code></a> is CORRECT as written</strong> —
 <em>"DEPRECATED Vol(B3).lambda_A/hbar_q^2 wrong form — a purged fit. Not a real
 discrepancy"</em>, citing the audit as a <em>resolution</em> audit. Misstates nothing.</li>
 <li><strong>Dated audit docs keep the old figures</strong> as records of their own analyses,
-per the <code>qou-3nva</code> precedent.</li>
+per the <a href="../qou-3nva/"><code>qou-3nva</code></a> precedent.</li>
 </ul>
 <h3>The trap worth carrying</h3>
 <p><strong>A citation is a claim, and it decays independently of the sentence it
@@ -1282,14 +1282,14 @@ quoting its size, including when the surface is prose.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-12 — closed, premise re-verified on today's main</h2>
-<p>Salvaged from PR #7392 (opened 2026-09-14, never merged; its base <code>316eafa36eb</code>
+<p>Salvaged from <a href="https://github.com/litlfred/qou/pull/7392">PR #7392</a> (opened 2026-09-14, never merged; its base <a href="https://github.com/litlfred/qou/commit/316eafa36eb"><code>316eafa36eb</code></a>
 is 4 weeks and one tree reorg behind). <strong>The status flip is all that was in it,
-and the flip is still correct</strong> — re-measured on <code>main</code> <code>f2540d77366</code> rather
+and the flip is still correct</strong> — re-measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/f2540d77366"><code>f2540d77366</code></a> rather
 than taken from the stalled PR:</p>
 <table>
 <thead>
 <tr>
-<th>what #7392 asserted</th>
+<th>what <a href="https://github.com/litlfred/qou/issues/7392">#7392</a> asserted</th>
 <th>measured today</th>
 </tr>
 </thead>
@@ -1300,7 +1300,7 @@ than taken from the stalled PR:</p>
 </tr>
 <tr>
 <td>the replacement carries the 6-of-7-ROBUST figure</td>
-<td>present, line 51, citing <code>audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md</code></td>
+<td>present, line 51, citing <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md"><code>audits/2026-07-17-perknot-density-rerun-execution-and-frame-reassessment.md</code></a></td>
 </tr>
 <tr>
 <td>citations re-pointed at the resolution doc</td>
@@ -1319,8 +1319,8 @@ than taken from the stalled PR:</p>
 <p><strong>§13a does not block this.</strong> The rule forbids closing a bean whose subject is
 an open conjecture. This bean's subject is a <strong>citation defect</strong> — a link
 pointing at an audit whose measured conclusion ran the other way — which is
-mechanical, and the fix landed in #7389. The three beans #7392 named as staying
-open for §13a reasons (<code>qou-hjs8</code>, <code>qou-fi93</code>, <code>qou-brng</code>) are untouched here.</p>
+mechanical, and the fix landed in <a href="https://github.com/litlfred/qou/issues/7389">#7389</a>. The three beans <a href="https://github.com/litlfred/qou/issues/7392">#7392</a> named as staying
+open for §13a reasons (<a href="../qou-hjs8/"><code>qou-hjs8</code></a>, <a href="../qou-fi93/"><code>qou-fi93</code></a>, <a href="../qou-brng/"><code>qou-brng</code></a>) are untouched here.</p>
 <p>The "Claim reset 2026-10-04" note above is superseded by this entry.</p>
 
 

@@ -1231,7 +1231,7 @@ those witnesses, so <code>cached_q</code> is <code>None</code>, and three things
 <li>the miss fell through to recompute-and-persist, <strong>overwriting</strong> the canonical
 witness with this consumer's own payload shape.</li>
 </ol>
-<p>A guard added (Copilot review, #1748) to stop a <em>stale</em> witness being loaded was
+<p>A guard added (Copilot review, <a href="https://github.com/litlfred/qou/issues/1748">#1748</a>) to stop a <em>stale</em> witness being loaded was
 silently destroying the <em>fresh</em> one instead.</p>
 <h3>Measured, not reasoned</h3>
 <p>Running the ORIGINAL producer on <code>deuteron</code> with the 20 chi witnesses hashed
@@ -1257,7 +1257,7 @@ now keyed on <code>q_tag</code>:</p>
 </code></pre>
 <h3>Verification</h3>
 <ul>
-<li><code>--self-test</code> / <code>--selftest</code> (both spellings, per <code>qou-7u0d</code>): <strong>8/8</strong>, including
+<li><code>--self-test</code> / <code>--selftest</code> (both spellings, per <a href="../qou-7u0d/"><code>qou-7u0d</code></a>): <strong>8/8</strong>, including
 the regression case — a qinv witness carrying both fields — and both real
 committed witnesses, so it cannot pass on toy data alone.</li>
 <li>Producer re-run on <code>deuteron</code>: <strong>all 20 chi witnesses unchanged, zero cache
@@ -1266,13 +1266,13 @@ misses, every cache hit.</strong></li>
 <p>Taking this unclaimed <code>todo</code> because no branch was on it (checked the last 20
 <code>claude/*</code> for <code>bar_pairing_binding_observable</code>) and it is the same class as the
 two findings already on my PR: a guard that cannot say it is off. Landed on
-litlfred/qou#6971.</p>
+<a href="https://github.com/litlfred/qou/issues/6971">litlfred/qou#6971</a>.</p>
 <hr>
 <h2>Earlier independent pass, 2026-09-06 (session <code>rag-document-ingestion-options-orasrw</code>)</h2>
 <p>Reached the same defect and the same mechanism a day earlier, on a branch that had not yet seen the fix above. <strong>The code fix in that pass was the ordered fallback the section above names as its own regression</strong> — it is superseded, and <code>_cached_q(w, q_tag)</code> is the right shape. What survives is the measurement, which the section above does not carry: the per-producer field census, the enumeration of the four clobbered files, and the downstream consumers of the fields the clobber destroys.</p>
 <h2>FIXED 2026-09-06. And the title undercounts: it is FOUR caches, not three.</h2>
-<p>Probe: <code>computations/probes/chi_cache_guard_reads_a_field_that_exists_probe.py</code>
-(7/7). Fix in <code>computations/bar_pairing_binding_observable.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_cache_guard_reads_a_field_that_exists_probe.py"><code>computations/probes/chi_cache_guard_reads_a_field_that_exists_probe.py</code></a>
+(7/7). Fix in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/bar_pairing_binding_observable.py"><code>computations/bar_pairing_binding_observable.py</code></a>.</p>
 <h3>The defect</h3>
 <p>Four producers write files matching <code>chi-&#x3C;atom>(-free)-h&#x3C;n>-at-&#x3C;tag>-50dps</code>,
 and each spells the q value differently:</p>
@@ -1314,7 +1314,7 @@ and each spells the q value differently:</p>
 cache from the Hoefsmit producer <code>cached_q</code> was <code>None</code>, the hit condition
 <code>cached_q == q_str</code> could never hold, and the file was recomputed and
 overwritten with the consumer's schema.</p>
-<p>The guard itself was right to exist — a Copilot review added it on PR #1748 so
+<p>The guard itself was right to exist — a Copilot review added it on <a href="https://github.com/litlfred/qou/pull/1748">PR #1748</a> so
 a q re-pin could not silently load a stale witness. It was reading the wrong
 names.</p>
 <h3>Measured, 2026-09-06, over all 16 on-disk caches</h3>
@@ -1325,7 +1325,7 @@ chi-helium-3-h9-at-q0-50dps.witness.json
 chi-helium-4-h12-at-q0-50dps.witness.json
 </code></pre>
 <p>All four <code>producer: chi_at_q0_via_hoefsmit_mpfr.py</code> — <strong>the four canonical
-at-q0 caches, and the four just regenerated under <code>qou-92u9</code>.</strong> The other
+at-q0 caches, and the four just regenerated under <a href="../qou-92u9/"><code>qou-92u9</code></a>.</strong> The other
 twelve carried a recognised field and hit correctly. The title says three;
 four is right.</p>
 <h3>What the clobber destroys</h3>
@@ -1376,7 +1376,7 @@ canonical cache trips it instead of quietly reinstating the bug.</p>
 <h3>Why this blocked the sweep</h3>
 <p>The 22-producer refresh sweep after the chi regeneration halted at 1/22 on
 this. Running it would have recomputed and overwritten the four caches the
-regeneration had just produced — undoing the owner-ruled <code>qou-92u9</code> work
+regeneration had just produced — undoing the owner-ruled <a href="../qou-92u9/"><code>qou-92u9</code></a> work
 inside the pass meant to consolidate it. The remaining 21 producers are now
 unblocked.</p>
 

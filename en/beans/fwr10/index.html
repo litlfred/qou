@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T03:35:00Z">2026-08-10 03:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:17:59Z">2026-10-04 15:17 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch <code>claude/fwr10-completeness-pass-2026-08-10</code>. <code>fwr6</code> item 6.</p>
+<p>Branch <code>claude/fwr10-completeness-pass-2026-08-10</code>. <a href="../fwr6/"><code>fwr6</code></a> item 6.</p>
 <p>The forward-reference arc was about edges that exist and point the wrong way.
 This is the opposite defect: dependencies a reader needs that <code>uses[]</code> never
 declares. It is the <code>uses-editorial-completeness</code> axis.</p>
@@ -1256,11 +1256,11 @@ remark, 22 proposition, 7 definition, 5 proof. A <code>-proof</code> block with 
 <p><strong>The prose-reference count prioritises a reading. It is never a source to
 populate from.</strong> Inferring <code>uses[]</code> from prose mentions is the failure the axis
 exists to prevent, and a mention is a weaker claim than "the reader must go read
-that first". <code>fwr5</code> rejected two of its eight candidates on exactly that
+that first". <a href="../fwr5/"><code>fwr5</code></a> rejected two of its eight candidates on exactly that
 distinction — relatedness is not dependency.</p>
-<p>Standard of evidence, from <code>fwr5</code> and <code>fwr7</code>: adding an edge asserts a reader
+<p>Standard of evidence, from <a href="../fwr5/"><code>fwr5</code></a> and <a href="../fwr7/"><code>fwr7</code></a>: adding an edge asserts a reader
 must go elsewhere first, so it carries a real burden, and one reading is not the
-bar. <code>fwr7</code>'s two independent readers overturned eight of eight proposals that a
+bar. <a href="../fwr7/"><code>fwr7</code></a>'s two independent readers overturned eight of eight proposals that a
 single earlier reader had reported.</p>
 <hr>
 <p><strong>Status 2026-08-15: readings done, verification incomplete, nothing applied.</strong></p>
@@ -1271,8 +1271,8 @@ that would create a forward reference, 0 already transitively reachable.</p>
 through. So every proposed addition has exactly one reading behind it, which is
 below the standard <code>uses-editorial-review</code> now carries, and <strong>nothing was
 applied</strong>. That is the correct state, not a stalled one.</p>
-<h2><code>prn1</code> compromises four of the correctly-empty verdicts</h2>
-<p><code>prn1</code> established that two bulk prunes destroyed reachability for 856 edges,
+<h2><a href="../prn1/"><code>prn1</code></a> compromises four of the correctly-empty verdicts</h2>
+<p><a href="../prn1/"><code>prn1</code></a> established that two bulk prunes destroyed reachability for 856 edges,
 785 still lost. Sibling parity — "every member of this family declares nothing,
 so declaring here would be the anomaly" — cannot survive that, because a bulk
 edit produces parity by construction.</p>
@@ -1310,17 +1310,17 @@ edit produces parity by construction.</p>
 </tbody>
 </table>
 <p>The fifth, <code>def:adelic-substrate</code>, <strong>stands</strong>. Its reader did not use parity —
-it found the owner decision in <code>78a570365d</code> that removed the edge deliberately
+it found the owner decision in <a href="https://github.com/litlfred/qou/commit/78a570365d"><code>78a570365d</code></a> that removed the edge deliberately
 to break a mutual pair, and noted that restoring it re-opens a cycle. Right
 answer, for a reason the prune cannot undermine.</p>
 <p><strong>17 of 22 are untouched</strong>, so the readings were mostly sound and the damage is
-concentrated exactly where <code>prn1</code> predicted it would be.</p>
+concentrated exactly where <a href="../prn1/"><code>prn1</code></a> predicted it would be.</p>
 <h2>What remains</h2>
 <ol>
 <li>Re-verify the 37 additions with two readers who cannot see each other.</li>
 <li>Re-read the four blocks above <strong>without</strong> the parity argument, checking the
 family's history first.</li>
-<li>Only then apply. <code>prn1</code>'s restoration is the larger, separate question.</li>
+<li>Only then apply. <a href="../prn1/"><code>prn1</code></a>'s restoration is the larger, separate question.</li>
 </ol>
 
 

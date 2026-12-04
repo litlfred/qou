@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T21:40:00Z">2026-08-08 21:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1256,8 +1256,8 @@ witness now reads <code>q0Anchor: proton</code> <strong>written by the producer<
 regeneration.</p>
 <p>Implementation note for whoever does the rest: import
 <code>from qou_substrate.witness import WitnessBuilder</code>, <strong>not</strong> the <code>witness_base</code>
-shim — many subdirectory producers put only <code>tools/qou-substrate/python</code> on
-<code>sys.path</code>, so the shim in <code>computations/substrate/</code> is not importable from
+shim — many subdirectory producers put only <a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate/python"><code>tools/qou-substrate/python</code></a> on
+<code>sys.path</code>, so the shim in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a> is not importable from
 them. The first attempt here failed exactly that way.</p>
 <h2>Next step</h2>
 <p>Identify the remaining <strong>14</strong> (the scan in this bean's history: pinned witnesses
@@ -1268,8 +1268,8 @@ not need converting unless and until someone wants them audited. Do <strong>not<
 convert: the point is that a pin should be <em>produced</em> by whatever writes it, not
 that every witness needs a pin.</p>
 <hr>
-<h2>2026-08-16 — three of the 436, tracked from the churn side on <code>qou-pg2r</code></h2>
-<p><code>qou-pg2r</code> now carries a named work item for three specific probes in this
+<h2>2026-08-16 — three of the 436, tracked from the churn side on <a href="../qou-pg2r/"><code>qou-pg2r</code></a></h2>
+<p><a href="../qou-pg2r/"><code>qou-pg2r</code></a> now carries a named work item for three specific probes in this
 bean's 436:</p>
 <pre><code>computations/probes/qbeta_nz_even_series_fourone_probe.py
 computations/probes/qbeta_sdeformed_leading_bound_probe.py
@@ -1277,7 +1277,7 @@ computations/probes/sdeformed_channel_signflip_probe.py
 </code></pre>
 <p>Same root cause, seen from the other end. This bean measures the <strong>pin-loss</strong>
 consequence of raw <code>json.dump</code> (14 pinned witnesses one rerun from losing
-<code>q0Anchor</code>); <code>qou-pg2r</code> measures the <strong>overwrite-churn</strong> consequence (no
+<code>q0Anchor</code>); <a href="../qou-pg2r/"><code>qou-pg2r</code></a> measures the <strong>overwrite-churn</strong> consequence (no
 <code>_witnesses_substantively_equal</code>, so every re-run rewrites and every re-run
 looks like drift).</p>
 <p><strong>One fix serves both</strong> — routing a producer through <code>WitnessBuilder.save()</code>
@@ -1286,7 +1286,7 @@ path. Whoever works either bean should say whether the move generalises
 across the 436 rather than fixing three and closing.</p>
 <p><em>(Cross-linked 2026-08-16.)</em></p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8384, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8384">#8384</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

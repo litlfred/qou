@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T18:04:28Z">2026-08-29 18:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:40Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while running <code>/prepare-merge</code> on PR #6026. <strong>Inherited from <code>main</code>, not
+<p>Found while running <code>/prepare-merge</code> on <a href="https://github.com/litlfred/qou/pull/6026">PR #6026</a>. <strong>Inherited from <code>main</code>, not
 introduced by that branch</strong> — established rigorously, see Evidence.</p>
 <h2>The RED</h2>
 <p><code>computations/audits/q0_anchor_ratchet.py --strict</code> exits 1 with <code>NEW (not in baseline): 3</code>:</p>
@@ -1230,7 +1230,7 @@ introduced by that branch</strong> — established rigorously, see Evidence.</p>
 <li>computations/qbeta/qbeta-primitive-basis-overcomplete.witness.json</li>
 </ul>
 <h2>The cause — the SAME trap for the third time today</h2>
-<p>All three stems ARE declared in <code>computations/q0_anchor_manifest.json</code>
+<p>All three stems ARE declared in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>
 (grep count 1 each, identical on <code>main</code> and on the branch). The declaration is
 <strong>inert</strong>, because all three construct their builder with a name and no script
 path:</p>
@@ -1245,7 +1245,7 @@ script path. No script path, no lookup, no stamp — whatever the manifest says.
 ignore both the manifest AND <code>resolve_q0_anchor</code>, which agreed with each
 other and with nothing that reached the file. Fixed at the producer.</li>
 <li><code>aK_via_lp_dual_hecke_basis</code> — a hardcoded <code>{"q0Anchor": "muon"}</code> literal
-over a proton value; fixed by #6017 as a LABEL change (re-running it at
+over a proton value; fixed by <a href="https://github.com/litlfred/qou/issues/6017">#6017</a> as a LABEL change (re-running it at
 the muon pin, which is what a naive flip-drain does, would have moved real
 numbers to satisfy an error).</li>
 <li>these three.</li>
@@ -1256,7 +1256,7 @@ is INERT"</em> — but that wording names the WRONG condition. All three of thes
 use <code>WitnessBuilder</code>. The discriminator is not builder-vs-json.dump, it is
 <strong>whether the builder was given a script path</strong>. Worth correcting in the
 ratchet's message, because as written it clears exactly the files that fail.</p>
-<h2>Proposed patch (not applied — would widen #6026)</h2>
+<h2>Proposed patch (not applied — would widen <a href="https://github.com/litlfred/qou/issues/6026">#6026</a>)</h2>
 <p>Per producer, either:</p>
 <ul>
 <li>pass the script path to <code>WitnessBuilder</code> so the manifest stem resolves; or</li>
@@ -1266,10 +1266,10 @@ which is what the corpus does for <code>independent</code> / <code>comparison</c
 <p>For these three the second is likely right — <code>mpmath-version-staleness</code> is an
 environment audit and <code>qbeta-nl84-provenance</code> is provenance bookkeeping;
 neither plausibly evaluates at a substrate pin. <code>qbeta-primitive-basis-overcomplete</code>
-needs checking: PR #5958 declared it <code>ambiguous</code> in the manifest, which is a
+needs checking: <a href="https://github.com/litlfred/qou/pull/5958">PR #5958</a> declared it <code>ambiguous</code> in the manifest, which is a
 different claim from <code>independent</code> and would not be satisfied by a producer-side
 <code>independent</code>.</p>
-<h2>Evidence that it is not #6026's</h2>
+<h2>Evidence that it is not <a href="https://github.com/litlfred/qou/issues/6026">#6026</a>'s</h2>
 <p>witness blobs   all three byte-identical to origin/main (git rev-parse equal)
 manifest        identical to origin/main
 ratchet baseline  q0-anchor-missing-baseline.json identical to origin/main
@@ -1289,7 +1289,7 @@ provided"</em>. All three producers have a script path and their stems resolve.<
 <p>Measured, not reasoned: <code>resolve_q0_anchor()</code> on all three returns
 <code>'ambiguous'</code>, so the lookup demonstrably works.</p>
 <h2>The ACTUAL cause</h2>
-<p>All three are declared under <strong><code>ambiguous</code></strong> in the manifest (PR #5958's
+<p>All three are declared under <strong><code>ambiguous</code></strong> in the manifest (<a href="https://github.com/litlfred/qou/pull/5958">PR #5958</a>'s
 declarations). And <code>WitnessBuilder.build()</code> writes the stamp only here:</p>
 <pre><code>if _a in ("muon", "proton"):
     witness["q0Anchor"] = _a
@@ -1361,7 +1361,7 @@ modulus)" (:105); computes
 <p><strong><code>proton</code> (1) — and this is the one that would have been mislabelled:</strong></p>
 <p>qbeta_ck_basis_constrained_pslq      has NO Q0_MUON, no q0_mu, no pin loop. What
 it has is C3_EMP_MUON_HOPF, a c_3 readout
-explicitly marked SUPERSEDED (pre-#1422) and
+explicitly marked SUPERSEDED (pre-<a href="https://github.com/litlfred/qou/issues/1422">#1422</a>) and
 "retained ... spread only", plus
 PIN_REL_MUON = 22e-9, a PRECISION FIGURE.
 It computes at proton and compares against
@@ -1381,10 +1381,10 @@ WITH, not the canonical constants, so the audit's per-leg re-check stays a real
 test rather than a tautology. The fifth moves manifest ambiguous ->
 physical_proton.</p>
 <p>That would take <code>ambiguous</code> 16 -> 11. Left as its own change rather than widened
-into #6062, whose body states these five are excluded.</p>
-<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
-<p>Stamped <code>q0_comparison</code> on <code>computations/probes/tau_dictionary_fricke_spin_probe.py</code> and <code>computations/probes/qbeta_habiro_integrality_kill_test.py</code>, drained raw float64 assertion/print arguments to <code>mpf</code>/<code>mp.nstr</code>, and regenerated both witnesses with <code>q0Anchor: "comparison"</code> and <code>0</code> raw float64 numbers (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+into <a href="https://github.com/litlfred/qou/issues/6062">#6062</a>, whose body states these five are excluded.</p>
+<h2>Round 55 Update (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>)</h2>
+<p>Stamped <code>q0_comparison</code> on <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/tau_dictionary_fricke_spin_probe.py"><code>computations/probes/tau_dictionary_fricke_spin_probe.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_integrality_kill_test.py"><code>computations/probes/qbeta_habiro_integrality_kill_test.py</code></a>, drained raw float64 assertion/print arguments to <code>mpf</code>/<code>mp.nstr</code>, and regenerated both witnesses with <code>q0Anchor: "comparison"</code> and <code>0</code> raw float64 numbers (<a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>, commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962518083f27bc0a2ce60447359b28381"><code>cf8ca11962518083f27bc0a2ce60447359b28381</code></a>).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

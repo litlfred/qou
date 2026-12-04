@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T18:42:38Z">2026-08-10 18:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The question this answers</h2>
-<p>From <code>qou-y6h7</code>: <em>is the <code>1e-40</code> shadow-price identity supposed to hold under
+<p>From <a href="../qou-y6h7/"><code>qou-y6h7</code></a>: <em>is the <code>1e-40</code> shadow-price identity supposed to hold under
 convention D at all, given it was established under C where every channel is
 live?</em></p>
 <p><strong>Yes — it is not a convention-C artifact, it is the definition.</strong>
@@ -1238,7 +1238,7 @@ hold for whichever weights are correct, under any convention.</p>
 convention-dependent — it is the trace with parameter <code>z</code> — so under D it must
 be recomputed at <code>z_D = q³/(q²+1)</code>. It has not been:</p>
 <ul>
-<li>last touched by an unrelated commit; <strong>never regenerated</strong> in PR #4928;</li>
+<li>last touched by an unrelated commit; <strong>never regenerated</strong> in <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>;</li>
 <li>producer <code>atomic_tr_m_mpfr_50dps.py</code> exists, so it is regenerable;</li>
 <li><strong>it is not in the convention-C work list at all</strong>.</li>
 </ul>
@@ -1267,7 +1267,7 @@ convention-C quantity that is not a <code>y_λ</code> table is invisible:</p>
 <tr>
 <td><code>y_λ</code> table, symbolic strings</td>
 <td>yes</td>
-<td>only after the PR #4928 fix</td>
+<td>only after the <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> fix</td>
 </tr>
 <tr>
 <td><code>tr_M(β)</code> — trace at parameter <code>z</code></td>
@@ -1299,9 +1299,9 @@ it from a witness — if the latter, follow it up the chain as was done for
 <li><strong>Re-run <code>rho_k_h3a_lp_dual</code> afterwards.</strong> If <code>sw_err</code> returns below <code>1e-40</code>,
 that is a <em>strong per-weight confirmation</em> of the shipped convention-D
 weights — far stronger than <code>tr(1) = 1</code>, which is one scalar per <code>n</code> and
-cannot separate individual weights (<code>qou-smtg</code> item 4 asks for exactly this
+cannot separate individual weights (<a href="../qou-smtg/"><code>qou-smtg</code></a> item 4 asks for exactly this
 kind of check).
-If it does <strong>not</strong> return, the weights are implicated and <code>qou-smtg</code> becomes
+If it does <strong>not</strong> return, the weights are implicated and <a href="../qou-smtg/"><code>qou-smtg</code></a> becomes
 urgent rather than tidy-up.</li>
 <li><strong>Extend the detector</strong> to trace/scalar quantities, or accept and document
 that the work list bounds only the <code>y_λ</code> layer.</li>
@@ -1315,8 +1315,8 @@ does not.</p>
 <p><code>atomic_tr_m_mpfr_50dps.py</code> has two paths, and they differ in convention status:</p>
 <p><strong>The symbolic / legacy path is ALREADY convention D.</strong> It calls
 <code>tr_M_element(elem, n, Z_SYMB, H_SYMB)</code> from
-<code>computations/markov/markov_trace_canonical.py</code>, and
-<code>hecke/hecke_symbolic.py:56</code> reads</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_trace_canonical.py"><code>computations/markov/markov_trace_canonical.py</code></a>, and
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_symbolic.py#L56"><code>hecke/hecke_symbolic.py:56</code></a> reads</p>
 <pre><code class="language-python">z_markov = q**3 / (q**2 + 1)             # convention D
 </code></pre>
 <p>so <code>Z_SYMB</code> is not an independent symbol — it is the convention-D expression in
@@ -1329,7 +1329,7 @@ which would set <code>z := q₀</code> — the <em>trivial</em> branch — if <c
 <code>tr_M(W) = Σ_λ y_λ(q) · χ_λ(W)</code> reading <strong><code>y-lambda-mpfr-witness.json</code></strong> — the
 <strong>muon/ideal</strong> table. That table is <em>still convention C</em>, because
 <code>regenerate_y_lambda_mpfr.py</code> defaulted to <code>--anchor proton</code> and refreshed only
-the proton cache (fixed in PR #4928, <strong>not yet re-run</strong>).</p>
+the proton cache (fixed in <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>, <strong>not yet re-run</strong>).</p>
 <p>So the Schur–Weyl failure is fully explained without implicating the shipped
 weights: <code>rho_k_h3a_lp_dual</code> forms <code>Σ_λ y_λ χ^λ</code> from the migrated table and
 compares it against a <code>tr_M</code> built from the un-migrated muon one. Two
@@ -1363,7 +1363,7 @@ is measuring a narrower thing than its name suggests.</p>
 <pre><code class="language-python">historical_markov_at_braid * (z ** (n_0 - n_braid))
 </code></pre>
 <p>and <code>historical_markov_at_braid</code> is exactly the <em>preserved historical field</em>
-<code>qou-eea0</code> already documented in this witness (alongside
+<a href="../qou-eea0/"><code>qou-eea0</code></a> already documented in this witness (alongside
 <code>stabilization_z: 0.4993203341836945</code>). Scaling a historical convention-C value
 by the convention-C stabilization factor may be precisely correct — history is
 allowed to stay convention C provided it says so.</p>
@@ -1401,7 +1401,7 @@ already takes <code>z</code> as a parameter. Since <code>χ^λ(W)</code> is conv
 re-weighting at <code>z_D</code> gives <code>0.15196833920423160759266569775107</code> against the
 bridge's own <code>0.151968339204231607592665697751</code> — every digit. <code>z_C</code> then gives
 the convention-C canonical deuteron <code>0.064431075366695342301985361229836</code>.
-<code>z_C = 0.499320334184</code> matches the value <code>qou-98g5</code> states for convention C.</p>
+<code>z_C = 0.499320334184</code> matches the value <a href="../qou-98g5/"><code>qou-98g5</code></a> states for convention C.</p>
 <p><strong>So no <code>Z_MARKOV</code> parameterisation was needed.</strong> I had proposed that as the
 route and it was the wrong one — the weight function was already parameterised.</p>
 <h3>A SECOND structural reason for the blindness, not in the original list</h3>
@@ -1420,10 +1420,10 @@ deliberate     3 ->  8
 </code></pre>
 <p>Twelve convention-C hits. Eight are the five <code>*-c-vs-d-*</code> probes whose SUBJECT
 is the convention gap — registered in <code>DELIBERATE</code>, listed <strong>explicitly rather
-than by a shared-stem regex</strong>, because <code>qou-4bq3</code> records a DELIBERATE regex
+than by a shared-stem regex</strong>, because <a href="../qou-4bq3/"><code>qou-4bq3</code></a> records a DELIBERATE regex
 over-blocking 8 of 24 B3 verdicts.</p>
 <h3>The one net finding, verified</h3>
-<p><code>computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json"><code>computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json</code></a>
 (2026-08-10), classified <code>neither: hardcodes, or computes inline</code>:</p>
 <pre><code>tr_M_p_q0            1.0653061442544502   &#x3C;- convention-C proton
 tr_M_n_q0            0.9232332299116376   &#x3C;- convention-C neutron
@@ -1432,7 +1432,7 @@ tr_M_D_q0_witness    0.3882864240747888   &#x3C;- convention-C DEUTERON
 tr_M_D_q0_phase5q    0.6025946342765165
 ratio_phase5q_over_witness  1.5519333072547734
 </code></pre>
-<p>Corroborated against <code>qou-mass/CHANGELOG.md</code>'s convention-C column: proton
+<p>Corroborated against <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/CHANGELOG.md"><code>qou-mass/CHANGELOG.md</code></a>'s convention-C column: proton
 <code>1.06530622859239</code>, neutron <code>0.92323329716958</code>, deuteron <code>0.38828647154771</code> —
 all matching to the q₀-pin digit. Detector says C+grouped; the changelog agrees
 independently.</p>
@@ -1457,7 +1457,7 @@ covered it.</p>
 <pre><code>proton     z_C = 0.49932033418369445241   (z_D = 0.61268803714646525160)
 muon-live  z_C = 0.49932033403256001689   (z_D = 0.61268805063827241522)
 </code></pre>
-<p>The proton value matches the figure <code>qou-98g5</code> states for convention C, whose
+<p>The proton value matches the figure <a href="../qou-98g5/"><code>qou-98g5</code></a> states for convention C, whose
 subject is the corpus conflating it with <code>1/δ = 0.497290545</code>. Those differ in
 the third decimal, so at this audit's 15-digit threshold the conflation is not
 a detector hazard — worth saying, since the bean makes it sound like one.</p>
@@ -1478,8 +1478,8 @@ the strict threshold, not looser matching.</p>
 <code>/conventions/C_sqrt_q_over_q_plus_1</code>, <code>/parameters/z_C_for_comparison</code>,
 <code>/data/conventions/C/z_at_q0</code>. That is the author declaring what the field
 holds, and it is a better discriminator here than the <code>DELIBERATE</code> registry:
-<code>qou-ztee</code> records that this family has "no way to mark a deliberate
-comparison" and a registry does not scale to 41 entries, while <code>qou-4bq3</code>
+<a href="../qou-ztee/"><code>qou-ztee</code></a> records that this family has "no way to mark a deliberate
+comparison" and a registry does not scale to 41 entries, while <a href="../qou-4bq3/"><code>qou-4bq3</code></a>
 records a DELIBERATE stem regex over-blocking 8 of 24 verdicts. A path label is
 narrower than either — it exempts the one FIELD the author labelled, not the
 whole file.</p>
@@ -1494,18 +1494,18 @@ definition, so a verification block is verifying against the C parameter.</p>
 <p>Not a registered gate and it exits 0 by design, so nothing turns red on this.</p>
 <h3>What remains on this bean</h3>
 <p>Only the last row: derived quantities (ρ, Δρ, binding, mass). Those are the hard
-case and <code>qou-u5z0</code> already warns a C dependency "can survive as a derived
+case and <a href="../qou-u5z0/"><code>qou-u5z0</code></a> already warns a C dependency "can survive as a derived
 IDENTITY — invisible to every detector". <code>tr_M</code> and <code>z</code> were tractable because
 each has a value you can compute and match; a derived identity has neither.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The detector is blind to non-<code>y_lambda</code> convention-C quantities (<code>tr_M</code>, <code>z</code>
 as recorded values). Live, and corroborated today: the value audit catches <code>z</code>
 BINDINGS; a recorded <code>tr_M</code> is a number, not a binding.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-10-10: the field exists on 1.3 % of witnesses, in 23 spellings — and its one consumer could not parse 10 of 11 D-stamps</h2>
-<p>Measured on <code>main</code> <code>ac111c1814</code> while re-reading <code>qou-5h5x</code>, whose done-when #1
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a> while re-reading <a href="../qou-5h5x/"><code>qou-5h5x</code></a>, whose done-when #1
 is <em>"<code>markov_convention</code> provenance on every witness a producer writes (turns
 the lower bound into a total)"</em> and names this bean as the owner.</p>
 <p><strong>Coverage.</strong> All <strong>3510</strong> non-<code>_deprecated</code> <code>computations/**/*.witness.json</code>:</p>
@@ -1546,9 +1546,9 @@ distinct spellings for <strong>4</strong> states —</p>
 </table>
 <p>Only <strong>13 of 44</strong> stamps are a bare <code>"D"</code>.</p>
 <h3>Why that matters more than the coverage number</h3>
-<p><code>qou-5h5x</code> asks this field to <em>"turn the lower bound into a total"</em>. <strong>A
+<p><a href="../qou-5h5x/"><code>qou-5h5x</code></a> asks this field to <em>"turn the lower bound into a total"</em>. <strong>A
 free-text field cannot</strong>, and the proof is its one live consumer.
-<code>computations/per_observable_100x_status.py</code> — the L2 dashboard AGENTS.md
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_observable_100x_status.py"><code>computations/per_observable_100x_status.py</code></a> — the L2 dashboard AGENTS.md
 directs readers to quote — compared the stamp character-for-character:</p>
 <pre><code>matched = str(conv).strip().upper() == CANONICAL_MARKOV_CONVENTION   # "D"
 </code></pre>
@@ -1559,7 +1559,7 @@ convention, on the headline dashboard, in the dangerous direction.</p>
 carries the bare <code>"C"</code>, which the old check happened to get right. That is
 taxonomy row 34 exactly — <em>zero hits is not the same as verified sound</em>: the
 check had never met a non-bare spelling, so the defect was latent. The moment
-<code>qou-cds1</code> lands and <code>qbeta-ck-cache.witness.json</code> is re-stamped with anything
+<a href="../qou-cds1/"><code>qou-cds1</code></a> lands and <code>qbeta-ck-cache.witness.json</code> is re-stamped with anything
 longer than one character, the dashboard calls the ruled result convention C.</p>
 <h3>Fixed at the consumer; the producer side is what remains</h3>
 <p><code>_normalise_markov_convention</code> maps a stamp to <code>D</code> / <code>C</code> / <code>both</code> / <code>n/a</code>, with
@@ -1574,9 +1574,9 @@ payload field <code>cache_convention_normalised</code>, live verdict correctly u
 <li><strong>A controlled vocabulary first, coverage second.</strong> Stamping 3466 more
 witnesses in free text would multiply the parsing problem by 80. The
 normaliser's four states are a de-facto vocabulary; promoting them to the
-witness schema (<code>witness-schema</code>, under <code>schemas/witness-schema/</code>) is the
+witness schema (<code>witness-schema</code>, under <a href="https://github.com/litlfred/qou/tree/HEAD/schemas/witness-schema"><code>schemas/witness-schema/</code></a>) is the
 structural fix, and <code>WitnessBuilder</code> is where it would be enforced.</li>
-<li><strong>Then coverage</strong> — and note <code>qou-3ral</code>'s finding applies: <code>WitnessBuilder</code>
+<li><strong>Then coverage</strong> — and note <a href="../qou-3ral/"><code>qou-3ral</code></a>'s finding applies: <code>WitnessBuilder</code>
 has <strong>three</strong> write paths into the anchor vocabulary, and a guard installed
 on one of them is not installed. Any convention-stamp enforcement has the
 same shape and the same trap.</li>
@@ -1585,8 +1585,8 @@ same shape and the same trap.</li>
 producer provenance fixes it. Nothing above changes that.</li>
 </ol>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-15: "excise(qou-ng7j): the z row closes too — 16 convention-C z values in unlabelled fields"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8378">#8378</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-15: "excise(<a href="./">qou-ng7j</a>): the z row closes too — 16 convention-C z values in unlabelled fields"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

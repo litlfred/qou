@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p>The 2026-08-25 non-B2 drain (PR #5754) migrated 2 of its 8 assigned B4 sites.
+<p>The 2026-08-25 non-B2 drain (<a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a>) migrated 2 of its 8 assigned B4 sites.
 A third turned out to be a mis-binned B2 (fixed in the triage matcher, same PR).
 The remaining <strong>5 are blocked, and all for one reason</strong>: the probe's own
 SUBJECT — the thing it asserts and concludes — is an analytic property that
@@ -1268,7 +1268,7 @@ At the substrate proton pin: z_C = 0.49932033418, z_D = 0.61268803715 (+22.70%).
 <h2>The five, with what each would lose</h2>
 <ol>
 <li>
-<p><strong><code>computations/qbeta/qbeta_z_bar_parity_fmap_class_probe.py:72</code></strong>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_z_bar_parity_fmap_class_probe.py#L72"><code>computations/qbeta/qbeta_z_bar_parity_fmap_class_probe.py:72</code></a></strong>
 Assertion is literally named <code>z_bar_even_twist_1</code>. Whole conclusion (the
 "z-alone exclusion" narrowing the z -> c_k f-map class) is that a scalar
 functional of z is bar-even and so can never source the bar-odd a_1.
@@ -1276,21 +1276,21 @@ Has a <strong>sorry-free Lean companion, <code>QOU/QBeta/ZBarParity.lean</code><
 Under D: assertion 1 is false and the exclusion argument is gone.</p>
 </li>
 <li>
-<p><strong><code>computations/qbeta/qbeta_eval_map_bar_decomposition_probe.py:48</code></strong>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_eval_map_bar_decomposition_probe.py#L48"><code>computations/qbeta/qbeta_eval_map_bar_decomposition_probe.py:48</code></a></strong>
 Claims the evaluation map splits EXACTLY into bar-even h^2/2 plus bar-odd
 -h<em>z. That exactness needs z bar-fixed. Confirms sorry-free Lean lemmas
 <code>epsNP_decomp</code> / <code>epsNP_bar_image</code> / <code>trMNP_decomp</code>.
 Under D: -h</em>z_D is neither, so there is no exact split to confirm.</p>
 </li>
 <li>
-<p><strong><code>computations/qbeta/qbeta_t3_carrier_q1_order_preflight_probe.py:68</code></strong>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_t3_carrier_q1_order_preflight_probe.py#L68"><code>computations/qbeta/qbeta_t3_carrier_q1_order_preflight_probe.py:68</code></a></strong>
 Kill criterion T3-1 is "z is CRITICAL at q=1: dz/dq|_1 = 0, so rational
 functions of z realize only EVEN vanishing orders at q=1" — hence the
 odd-total-order parity argument excluding the f(z)*kappa sub-class.
 Under D: dz/dq(1) = 1, both parities are realizable, the exclusion evaporates.</p>
 </li>
 <li>
-<p><strong><code>computations/qbeta/qbeta_prearchimedean_z_recursion.py:103</code></strong>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_prearchimedean_z_recursion.py#L103"><code>computations/qbeta/qbeta_prearchimedean_z_recursion.py:103</code></a></strong>
 Entire subject is the holonomic structure of z: "z^2 = q/(1+q)^2 in Q(q), so
 every z^k reduces to A_k + B_k<em>z ... the ONLY non-rational ingredient is
 z(q); its coefficients carry all the holonomic structure." It then verifies
@@ -1299,7 +1299,7 @@ Under D: z is already rational, A + B</em>z collapses, the ODE is false, and the
 probe has no subject at all.</p>
 </li>
 <li>
-<p><strong><code>computations/probes/qbeta_fmap_power_class_prune.py:89</code></strong>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_fmap_power_class_prune.py#L89"><code>computations/probes/qbeta_fmap_power_class_prune.py:89</code></a></strong>
 Builds the EXPLICIT <code>CanonicalMarkovWeightsH3</code> instance to record that it is
 a different inhabitant from the bridge object. That Lean instance is titled
 and documented as "an explicit <strong>sqrt(q)-bearing</strong> inhabitant"
@@ -1311,12 +1311,12 @@ Under D: the probe stops reproducing the instance it exists to compare against.<
 <h2>Why this is not a judgement call</h2>
 <p>All five sit in the Q_beta c_k ladder cone, and AGENTS.md already rules on that
 cone directly: it is "convention-C-frame throughout and has not been
-re-derived" (bean <code>qou-cds1</code>), and — in terms — "<strong>the ladder must be RE-DERIVED
+re-derived" (bean <a href="../qou-cds1/"><code>qou-cds1</code></a>), and — in terms — "<strong>the ladder must be RE-DERIVED
 under D, and that is NOT a z-swap</strong>", because
 <code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code> (sorry-free) makes the C-frame
 ladder and the mass channel's three-row forcing mutually exclusive. So
 substituting z_D into these is already forbidden.</p>
-<p>The correct disposition is the D-frame re-derivation under <code>qou-cds1</code>, not a
+<p>The correct disposition is the D-frame re-derivation under <a href="../qou-cds1/"><code>qou-cds1</code></a>, not a
 migration. Until then every c_k conclusion downstream stays C-conditional,
 which is what AGENTS.md already says.</p>
 <h2>What to do</h2>
@@ -1324,23 +1324,23 @@ which is what AGENTS.md already says.</p>
 <li><strong>Do not hand these to another drain as B4.</strong> They need a triage bin
 distinguishing "substituting z changes a number" from "substituting z
 falsifies the file's own assertions". The B2 bin ("re-derivation, not
-substitution", already pointing at <code>qou-cds1</code>) is the right semantics — the
+substitution", already pointing at <a href="../qou-cds1/"><code>qou-cds1</code></a>) is the right semantics — the
 B2 <em>detector</em> just keys on the ladder-phase shape and these do not carry it.
 Cheapest correct fix: extend the B2 test to also fire when the flagged z
 feeds a committed assertion whose name or docstring asserts a z property
 (bar-parity, criticality, vanishing order, rationality).</li>
 <li>Alternatively register them in
-<code>docs/coordination/trace-convention-registry.json</code> under
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a> under
 <code>blocked_migrations</code> with <code>stays: "C"</code> and a <code>superseded_by</code> pointing at the
-<code>qou-cds1</code> re-derivation, exactly as PR #5754 did for
+<a href="../qou-cds1/"><code>qou-cds1</code></a> re-derivation, exactly as <a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a> did for
 <code>markov_reduction_h3_to_h4_verify::z</code> — that route is proven to move a site
 out of the ACTIONABLE count.</li>
 </ol>
 <h2>Provenance</h2>
-<p>Measured on branch <code>claude/convention-c-drain-b4-2026-08-25</code> (PR #5754),
+<p>Measured on branch <code>claude/convention-c-drain-b4-2026-08-25</code> (<a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a>),
 2026-08-25. The z_C-vs-z_D table is exact sympy, reproducible in a few lines;
 no float64 was used anywhere in producing it.</p>
-<p>Closed 2026-08-29: landed in PR #5754 (merged 2026-08-25). The five remaining B4 sites and WHY each cannot be z-swapped are recorded in the probe.</p>
+<p>Closed 2026-08-29: landed in <a href="https://github.com/litlfred/qou/pull/5754">PR #5754</a> (merged 2026-08-25). The five remaining B4 sites and WHY each cannot be z-swapped are recorded in the probe.</p>
 
 
 </section>

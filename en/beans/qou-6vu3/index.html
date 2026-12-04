@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Tests <code>qou-brng</code>'s <strong>surviving route</strong> — <code>QOU.Mass.BrunnianBindingChannel</code>'s
+<p>Tests <a href="../qou-brng/"><code>qou-brng</code></a>'s <strong>surviving route</strong> — <code>QOU.Mass.BrunnianBindingChannel</code>'s
 unsigned count channel — against the number <code>b₃</code> pins it to. It fails, and the
 way it fails is specific enough to be useful.</p>
 <h2>The result</h2>
@@ -1257,7 +1257,7 @@ which vanishes <strong>iff <code>μ_t = 3·μ_p</code></strong> — the pair-loc
 states for general <code>A</code>: <em>"one coordination unit per bonded pair, <code>C(A,2)</code> for a
 cluster"</em> is <code>μ(A) = C(A,2)·μ_pair</code>, pair-local by construction. It is also the
 second site of the defect already recorded against
-<code>CoordinationBinding.BondExtensiveBinding</code> in <code>qou-w6vh</code>.</p>
+<code>CoordinationBinding.BondExtensiveBinding</code> in <a href="../qou-w6vh/"><code>qou-w6vh</code></a>.</p>
 <h2>A negative I nearly reported and had to withdraw</h2>
 <p>The first thing that suggests itself is a <strong>quantisation obstruction</strong>: <code>μ</code> is a
 half-integer, the required ratio <code>μ_t/μ_p = 3.6411239316</code> is not, so no carrier
@@ -1303,7 +1303,7 @@ caveats.</p>
 That makes the remaining burden <em>sharper</em>, not lighter: the channel has ample
 freedom, so two free crossing integers matched against one measured ratio is a
 <strong>fit</strong>. A carrier that reaches <code>b₃</code> earns nothing unless its crossing numbers are
-<strong>derived</strong>. That is exactly <code>qou-brng</code>'s open item, now stated as a one-line test
+<strong>derived</strong>. That is exactly <a href="../qou-brng/"><code>qou-brng</code></a>'s open item, now stated as a one-line test
 (<code>carrier_must_break_three_to_one</code>): <em>any</em> replacement must break <code>μ_t = 3·μ_p</code>.</p>
 <h2>Scope — (a), and it excludes no ingredient</h2>
 <p>The count channel survives. <code>brunnian_binding_survives</code> is untouched, and the
@@ -1318,12 +1318,12 @@ it is why a derived carrier assignment could in principle escape.</p>
 <ul>
 <li><code>QOU/Mass/CountChannelCarrierLocus.lean</code> — 7 declarations, sorry-free,
 <code>lean</code>-direct exit 0, axioms <code>[propext, Classical.choice, Quot.sound]</code>.</li>
-<li><code>computations/probes/count_channel_carrier_locus_probe.py</code> — 5/5, exact
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/count_channel_carrier_locus_probe.py"><code>computations/probes/count_channel_carrier_locus_probe.py</code></a> — 5/5, exact
 <code>Fraction</code> arithmetic for every ratio, zero free parameters in the verdict.</li>
 </ul>
 <h2>Related</h2>
-<p><code>qou-brng</code> (the parent), <code>qou-w6vh</code> (pair-locality, the theorem this leans on),
-<code>qou-82mc</code> (the convexity dichotomy), <code>qou-bsfg</code>.</p>
+<p><a href="../qou-brng/"><code>qou-brng</code></a> (the parent), <a href="../qou-w6vh/"><code>qou-w6vh</code></a> (pair-locality, the theorem this leans on),
+<a href="../qou-82mc/"><code>qou-82mc</code></a> (the convexity dichotomy), <a href="../qou-bsfg/"><code>qou-bsfg</code></a>.</p>
 <hr>
 <p><strong>STRENGTHENED same session — the other reading fails too, in the opposite direction.</strong></p>
 <p>Applying the <em>count channel</em> to the deuteron is already a stretch, and I should have

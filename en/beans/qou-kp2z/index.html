@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to <code>qou-usol</code>, which built <code>wedderburnEmbedOf</code> but left the <code>opaque</code>
+<p>Follow-up to <a href="../qou-usol/"><code>qou-usol</code></a>, which built <code>wedderburnEmbedOf</code> but left the <code>opaque</code>
 it replaced standing. <code>opaque</code> is not free notation: it is irreducible <em>and</em> it
 reports in <code>#print axioms</code>, so the declaration stood as a fourth standing axiom
 in the Hecke layer for as long as it existed.</p>
 <h2>What was measured before touching anything</h2>
-<p>On merged <code>main</code> at <code>7e75622</code>, comment-stripped scan of every non-<code>.lake</code> Lean
+<p>On merged <code>main</code> at <a href="https://github.com/litlfred/qou/commit/7e75622"><code>7e75622</code></a>, comment-stripped scan of every non-<code>.lake</code> Lean
 source: <strong>zero</strong> term-level uses of <code>wedderburnEmbed</code>. The sole occurrence was
-the declaration itself. <code>scripts/lean-axiom-guard.py</code> never names it, so there
+the declaration itself. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a> never names it, so there
 was no allow-list entry to retire. The axiom was being paid for by nobody —
 the cheapest case to remove, and the easiest to leave standing forever.</p>
 <p>A second thing fell out of that scan. <code>MarkovTrace.lean</code>'s module doc
@@ -1236,9 +1236,9 @@ matrix algebra to the block sum) that is proved nowhere. Corrected in place.</p>
 <p>Deleted the <code>opaque</code> and repointed seven surfaces: the two Lean prose sites in
 <code>MarkovTrace.lean</code>, the module doc and open-port note in <code>Wedderburn.lean</code>, the
 intro and docstring in <code>WedderburnConstruction.lean</code>, the <code>QOU.lean</code>
-registration comment, <code>docs/audits/2026-08-21-wedderburn-instance-artin-scoping.md</code>,
+registration comment, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-wedderburn-instance-artin-scoping.md"><code>docs/audits/2026-08-21-wedderburn-instance-artin-scoping.md</code></a>,
 and the reader-facing block <code>unified-iterative-correction-proof.md</code>.</p>
-<p>The block is the one that mattered. <code>qou-qb7p</code> gave <strong>three</strong> reasons the
+<p>The block is the one that mattered. <a href="../qou-qb7p/"><code>qou-qb7p</code></a> gave <strong>three</strong> reasons the
 <code>(2,1)</code> clause could not be discharged; two are now retired (opaque,
 fourth-axiom) and <strong>one is untouched</strong>: the constructed map has the same type
 <code>⊕_λ M_{f^λ} → M_{n!}</code>, assembling blocks into one matrix rather than splitting
@@ -1271,11 +1271,11 @@ the opaque and the change would have had to be a migration. It did not fire.</li
 olean snapshot: 21 errors, all "already been declared". The cause is snapshot
 staleness, not a source defect — <code>JonesMarkovWenzl.olean</code> is dated 2026-07-02
 and was built when that module still imported <code>MarkovTrace</code>; the source (last
-changed 2026-08-26, <code>22013eb256</code>) no longer does, and a BFS over source imports
+changed 2026-08-26, <a href="https://github.com/litlfred/qou/commit/22013eb256"><code>22013eb256</code></a>) no longer does, and a BFS over source imports
 finds no cycle. My edits there are comment-only and provably inert: the
 line/column-normalised error set is byte-identical, 21 messages before and
-after. Same class as the <code>seminormalDim_pos'</code> staleness hit during <code>qou-usol</code>.</p>
-<h2>Correction to PR #6848</h2>
+after. Same class as the <code>seminormalDim_pos'</code> staleness hit during <a href="../qou-usol/"><code>qou-usol</code></a>.</p>
+<h2>Correction to <a href="https://github.com/litlfred/qou/pull/6848">PR #6848</a></h2>
 <p>That PR's body said "Two doc-comment references remain (both in
 <code>MarkovTrace.lean</code>)". Wrong — stated from memory rather than from a grep.
 There were seven non-bean surfaces, one of which was a live gate. An agent

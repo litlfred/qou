@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-27T13:09:47Z">2026-06-27 13:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T15:20:54Z">2026-11-21 15:20 UTC</time></td></tr>
     </tbody></table>
@@ -1272,7 +1272,7 @@ sandbox-DX only. QuaternionFromHecke's own λ-reds are the only real bug here
 (handle under red-drain, not cache infra).</p>
 <h2>Update (2026-06-28) — scope reduced to 2 leaves</h2>
 <ul>
-<li><strong><code>Quaternion</code> leaf MOOTED.</strong> <code>QuaternionFromHecke</code> (PR #2927, merged) had a
+<li><strong><code>Quaternion</code> leaf MOOTED.</strong> <code>QuaternionFromHecke</code> (<a href="https://github.com/litlfred/qou/pull/2927">PR #2927</a>, merged) had a
 <em>dead</em> <code>import Mathlib.Algebra.Quaternion</code> (the only non-comment "Quaternion"
 mentions were its own title + class name). Dropping it red-drained the file to
 green AND removed its cache-artifact dependency — so the <code>Quaternion</code> leaf is
@@ -1304,7 +1304,7 @@ are egress-BLOCKED (403); the R2 origin returns 400 (reachable, needs auth). So
 <code>lake exe cache get</code> cannot pull prebuilt oleans — but a per-leaf source build
 works because the deps are cached.</li>
 <li><strong>Proven 1-command build</strong> (needs a mathlib source clone at the pinned rev
-<code>f897ebcf</code> in <code>../mathlib4</code> + <code>elan override set lean-v4.24.0</code> there):
+<a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a> in <code>../mathlib4</code> + <code>elan override set lean-v4.24.0</code> there):
 <pre><code>LP=$(bash -c 'source scripts/lib/lean-env.sh; lean_leanpath')
 CONE=.lake/packages/mathlib/.lake/build/lib/lean
 env LEAN_PATH="$LP" lean --root=../mathlib4 \
@@ -1315,8 +1315,8 @@ env LEAN_PATH="$LP" lean --root=../mathlib4 \
 <li><strong>Recommendation unchanged:</strong> prioritise <code>Exponential</code> (above <code>Trigonometric.Complex</code>)
 for the next full cache refresh; still NOT a piecemeal 852 MB reseed.</li>
 </ul>
-<h2>Update (2026-06-30, PR #3167 finding) — add NormCast + Omega to the refresh leaf-set</h2>
-<p>The orphan-drain PR #3167 surfaced two MORE missing-from-cone leaves while
+<h2>Update (2026-06-30, <a href="https://github.com/litlfred/qou/pull/3167">PR #3167</a> finding) — add NormCast + Omega to the refresh leaf-set</h2>
+<p>The orphan-drain <a href="https://github.com/litlfred/qou/pull/3167">PR #3167</a> surfaced two MORE missing-from-cone leaves while
 addressing a Gemini import-narrowing review:</p>
 <ul>
 <li><strong><code>Mathlib.Tactic.NormCast</code></strong> — needed by <code>polynomial-bar-involution</code> if it
@@ -1328,7 +1328,7 @@ if narrowed (uses <code>omega</code>).</li>
 (the umbrella <code>Mathlib/Tactic.olean</code> IS present, but these leaves are not
 separately resolvable). Consequence: narrowing those two files from
 <code>import Mathlib.Tactic</code> to the specific tactics turned a fully-compiled
-<code>pass</code> into an unverifiable <code>neutral-skip</code> — so PR #3167 KEPT the umbrella
+<code>pass</code> into an unverifiable <code>neutral-skip</code> — so <a href="https://github.com/litlfred/qou/pull/3167">PR #3167</a> KEPT the umbrella
 import there (coverage > import hygiene for orphan siblings outside the
 lake build). Fold <code>Tactic.NormCast</code> + <code>Tactic.Omega</code> into the same next
 full cache refresh as <code>Data.Complex.Exponential</code> / <code>Trigonometric.Complex</code>
@@ -1342,9 +1342,9 @@ separate <code>lake-cache/qou-v4-24-0-repthy-wedderburn</code> addon branch is r
 restores from this seed onward (kept per the never-delete-branches directive).
 Skill note updated. Bean goal achieved; closing is the owner's call.</p>
 <ul>
-<li><strong>Round 94 PR (<code>litlfred/qou#8500</code>)</strong>: Formalized <code>LeafOleanConeBatchingLedger</code>, <code>canonicalLeafOleanConeBatchingLedger</code>, <code>leaf_cone_parallelogram_identity</code>, <code>leaf_cone_discrepancy_sq_nonneg</code>, and <code>leaf_cone_positive_leverage_and_recovery</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>, <code>scriptCommitSha = 79b2648932653702ea6a8cbefa5ff6493ff25e46</code>, <code>scriptHash = 310095425a857ae1cba47494cdbd7491b7846f82f292c4df8b8288ba0a130fe0</code>).</li>
+<li><strong>Round 94 PR (<a href="https://github.com/litlfred/qou/issues/8500"><code>litlfred/qou#8500</code></a>)</strong>: Formalized <code>LeafOleanConeBatchingLedger</code>, <code>canonicalLeafOleanConeBatchingLedger</code>, <code>leaf_cone_parallelogram_identity</code>, <code>leaf_cone_discrepancy_sq_nonneg</code>, and <code>leaf_cone_positive_leverage_and_recovery</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>, <code>scriptCommitSha = 79b2648932653702ea6a8cbefa5ff6493ff25e46</code>, <code>scriptHash = 310095425a857ae1cba47494cdbd7491b7846f82f292c4df8b8288ba0a130fe0</code>).</li>
 </ul>
-<p>2026-11-21 (lean-build-red drain, issue #8817): closed. Body says goal achieved: the 2026-07-02 reseed folded the leaf oleans into the base branch. Gap addon fe9ce69 adds 66 more.</p>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): closed. Body says goal achieved: the 2026-07-02 reseed folded the leaf oleans into the base branch. Gap addon fe9ce69 adds 66 more.</p>
 
 
 </section>

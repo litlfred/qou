@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Evidence (PR #5260, found while refuting bean qou-5axo)</h2>
+<h2>Evidence (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>, found while refuting bean <a href="../qou-5axo/">qou-5axo</a>)</h2>
 <p>Four witnesses record <code>q0Anchor: "muon"</code> and <code>parameters.q0</code> = the muon value,
 while their producer computes at <strong>proton</strong>:</p>
 <p>binding-canonical, ame-2020-binding-energies   (binding_canonical.py)
@@ -1230,7 +1230,7 @@ the bridge calls pass <code>Q_50_DIGIT_STR</code>. Yet a <strong>fresh</strong> 
 <code>parameters.q0 = 1.10997859555733471989976322048322…</code> (muon) and
 <code>q0Anchor: muon</code>. So the stamp is not merely stale-on-disk — the producer
 re-emits it.</p>
-<p><strong>Why nothing caught it.</strong> <code>audits/q0_anchor_consistency_audit.py</code> classifies
+<p><strong>Why nothing caught it.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_consistency_audit.py"><code>audits/q0_anchor_consistency_audit.py</code></a> classifies
 <code>Q0_FLIP</code> by checking <code>q0Anchor</code> against <code>q0Value</code> — i.e. <em>internal</em> coherence.
 Here both say muon, so the pair is self-consistent and the audit is satisfied;
 it never compares either against the q the producer actually evaluated at.
@@ -1243,13 +1243,13 @@ the first step for whoever picks this up.</p>
 <p><strong>Why it matters.</strong> If the numbers are proton and the label says muon, then any
 consumer selecting inputs by the label — including the layer guard
 <code>load_y_lambda_for_q0</code>, which is keyed on exactly this — will pair them with
-muon-layer data. That is the straddle mechanism of bean qou-tzsp, inverted, and
+muon-layer data. That is the straddle mechanism of bean <a href="../qou-tzsp/">qou-tzsp</a>, inverted, and
 sitting behind a provenance field that vouches for it.</p>
 <hr>
 <h2>REFUTED — the stamps are CORRECT; my measurement was the artifact (2026-08-17)</h2>
 <p>There is no mis-stamp. <code>q_parameter</code> <strong>auto-selects the anchor by the running
 producer's stem</strong>, looked up in <code>q0_anchor_manifest.json</code>
-(<code>substrate/q_parameter.py:88-103</code>):</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L88"><code>substrate/q_parameter.py:88-103</code></a>):</p>
 <pre><code>_stem = Path(sys.argv[0]).stem
 if _stem in manifest["ideal_muon"]: _anchor = "ideal"      # -> muon
 </code></pre>

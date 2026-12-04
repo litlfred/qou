@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:10:31Z">2026-08-21 15:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:50:19Z">2026-10-10 07:50 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>q407 converted the vacuous 'theorem (h:P):P:=h' Lean siblings of these two blocks to honest 'def : Prop' (Pattern C), clearing the self-assuming-projection flag. But the .ts block kinds are still 'proposition' (defect-legendrian-knot) and 'theorem' (topological-charge-quantization), while their claims are NOT Lean-provable at this abstraction (the docstrings admit this — the geometric content needs the q-torsion leaf / Reeb-derivation substrate). A proposition/theorem block whose Lean only NAMES the claim will read as a proof-statement-integrity gap on the next qa-sweep.</p>
 <p>Recommended: demote both blocks to 'conjecture' (kind conjecture, label conj:… , or §3b-cond conditional class if the geometric setup can be packaged as hypotheses and the claim derived). Only external label refs are in the auto-generated definition-index.md. Requires folio-assistant set up (setup-folio-assistant.sh) to run validate + qa-sweep + rebuild the index. Also refresh the 4 q407 content-block sidecars (left stale for theorem→def) once qa-sweep can run.</p>
-<p>Blocks: content/quantum-observable-universe/brings-surface/defect-legendrian-knot.{ts,md,lean}; content/quantum-observable-universe/brings-surface/topological-charge-quantization.{ts,md,lean}. Parent: qou-q407.</p>
+<p>Blocks: content/quantum-observable-universe/brings-surface/defect-legendrian-knot.{ts,md,lean}; content/quantum-observable-universe/brings-surface/topological-charge-quantization.{ts,md,lean}. Parent: <a href="../qou-q407/">qou-q407</a>.</p>
 <h2>ENACTED and COMPLETED 2026-10-10 — the recommended demotion, with one correction</h2>
 <p>Both blocks demoted to <code>conjecture</code>, per this bean's own recommendation:</p>
 <table>
@@ -1293,7 +1293,7 @@ identical count and content to before the change.</li>
 <li><code>qa-sweep</code> on both demoted blocks: <strong>0 critical, 0 major, 0 minor</strong>.</li>
 <li><code>definition-index.md</code> regenerated via the platform generator (note: it takes a
 path <em>relative to the folio root</em>, <code>quantum-observable-universe</code>, not
-<code>folio/quantum-observable-universe</code> — the latter double-prefixes and errors).</li>
+<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe</code></a> — the latter double-prefixes and errors).</li>
 <li>Old labels: <strong>0</strong> occurrences left anywhere in <code>folio/</code> outside derived
 <code>.qa.json</code> / <code>.jsonld</code>.</li>
 </ul>
@@ -1303,12 +1303,12 @@ path <em>relative to the folio root</em>, <code>quantum-observable-universe</cod
 it 1287 -> 1297. Relabelling two blocks cannot add ten, so the index had
 drifted before this change. Now current.</li>
 <li><strong>The in-tree <code>.qa.json</code> sidecars appear orphaned at this platform pin</strong> —
-qa-sweep wrote only to <code>test/results/</code> and <code>test/attestations/</code>, leaving both
+qa-sweep wrote only to <a href="https://github.com/litlfred/qou/tree/HEAD/test/results"><code>test/results/</code></a> and <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a>, leaving both
 sidecars recording the OLD labels with stale <code>source_hashes</code>. Recorded on
-<code>qou-99fk</code> with the scope of what was actually measured. Not hand-patched:
+<a href="../qou-99fk/"><code>qou-99fk</code></a> with the scope of what was actually measured. Not hand-patched:
 they are derived files, and faking one field would not make them current.</li>
 </ol>
-<p>The bean's "refresh the 4 <code>qou-q407</code> content-block sidecars once qa-sweep can
+<p>The bean's "refresh the 4 <a href="../qou-q407/"><code>qou-q407</code></a> content-block sidecars once qa-sweep can
 run" item is <strong>superseded by finding 2</strong> — qa-sweep no longer writes them.</p>
 
 

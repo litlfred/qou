@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T14:02:16Z">2026-08-16 14:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found running <code>prepare-merge</code> Step 4 on PR #5205. The <strong>only</strong> build errors in
+<p>Found running <code>prepare-merge</code> Step 4 on <a href="https://github.com/litlfred/qou/pull/5205">PR #5205</a>. The <strong>only</strong> build errors in
 the whole <code>QOU</code> library are in one file, and it is not mine — zero overlap with
-#5205's diff.</p>
+<a href="https://github.com/litlfred/qou/issues/5205">#5205</a>'s diff.</p>
 <h2>Where it came from</h2>
 <p><code>folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicGeodesicZAxis.lean</code>,
 landed on main by:</p>
 <ul>
-<li><code>5cd0e901f0</code> — WALL-3 upper bound (bean <code>qou-6eco</code>)</li>
-<li><code>611fa218b3</code> — WALL-2 partial (bean <code>qou-0a0z</code>)</li>
+<li><a href="https://github.com/litlfred/qou/commit/5cd0e901f0"><code>5cd0e901f0</code></a> — WALL-3 upper bound (bean <code>qou-6eco</code>)</li>
+<li><a href="https://github.com/litlfred/qou/commit/611fa218b3"><code>611fa218b3</code></a> — WALL-2 partial (bean <a href="../qou-0a0z/"><code>qou-0a0z</code></a>)</li>
 </ul>
 <h2>The four errors, and what they actually are</h2>
 <pre><code>:89:56  Unknown identifier `b`
@@ -1259,7 +1259,7 @@ own <code>lean</code>-direct run was the gate — and a per-file <code>lean</cod
 <em>different</em> file would not have caught it. Whole-library breakage is exactly the
 class that has no automated catcher right now.</p>
 <h2>Scope</h2>
-<p><strong>Not fixed here.</strong> Wrong domain for #5205 (hyperbolic geometry vs Hecke/Young),
+<p><strong>Not fixed here.</strong> Wrong domain for <a href="https://github.com/litlfred/qou/issues/5205">#5205</a> (hyperbolic geometry vs Hecke/Young),
 and folding it in would muddy a clean review. Flagged rather than silently
 absorbed. The two implicit-binder fixes are unambiguous and safe for whoever
 picks this up; the timeout is not.</p>
@@ -1308,7 +1308,7 @@ claim was right; the way I checked it was not.</p>
 build green (the timeout remains), so a partial fix unblocks nobody and just
 splits ownership of a file mid-repair.</p>
 <hr>
-<h2>FIXED in PR #5261 — and this bean's own diagnosis was wrong (2026-08-16)</h2>
+<h2>FIXED in <a href="https://github.com/litlfred/qou/pull/5261">PR #5261</a> — and this bean's own diagnosis was wrong (2026-08-16)</h2>
 <p>Branch <code>claude/wngo-hyperbolic-zaxis-2026-08-16</code>. <strong>The fix is four tokens.</strong>
 <code>autoImplicit</code> is off, so these never auto-bound:</p>
 <pre><code>heightProfile_zero {a : ℝ}  →  {a b : ℝ}
@@ -1320,7 +1320,7 @@ vseg_one           {b : ℝ}  →  {a b : ℝ}
 warnings. PR diff: 1 file, +4/−4.</p>
 <h3>🔻 Correcting this bean</h3>
 <p>It said <em>"the <code>whnf</code> heartbeat timeout at <code>:131</code> is the real work"</em>, and I
-repeated that in PR #5205's body. <strong>Wrong.</strong> The timeout was <strong>fallout</strong>: <code>:131</code>
+repeated that in <a href="https://github.com/litlfred/qou/pull/5205">PR #5205</a>'s body. <strong>Wrong.</strong> The timeout was <strong>fallout</strong>: <code>:131</code>
 is <code>admissiblePath_vseg</code>, whose structure fields are <code>vseg_zero ha</code> and
 <code>vseg_one hb</code> — the two broken lemmas. With their types metavariable-laden the
 instance elaboration blew up. Fix the signatures and the timeout disappears,
@@ -1342,8 +1342,8 @@ breakage is the class with no automated catcher</strong>, and this is what that 
 a four-token defect, live on <code>main</code>, invisible to every gate.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Completed.</strong> Fixed on main by <code>30c17e3d3f</code> (four <code>{a b : ℝ}</code> binders). Re-verified at main <code>2ae54ab401</code>: <code>lean-direct-cone.sh QOU.Archimedean.HyperbolicGeodesicZAxis -B</code> forced rebuild of the cone, ok, 0 errors.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> Fixed on main by <a href="https://github.com/litlfred/qou/commit/30c17e3d3f"><code>30c17e3d3f</code></a> (four <code>{a b : ℝ}</code> binders). Re-verified at main <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a>: <code>lean-direct-cone.sh QOU.Archimedean.HyperbolicGeodesicZAxis -B</code> forced rebuild of the cone, ok, 0 errors.</p>
 
 
 </section>

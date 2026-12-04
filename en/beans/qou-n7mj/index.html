@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T14:15:16Z">2026-08-10 14:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:07:50Z">2026-11-28 19:07 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was found</h2>
-<p>Surfaced as an <code>exit1</code> in the <code>qou-eea0</code> pass-2 regeneration run (PR #4928):</p>
+<p>Surfaced as an <code>exit1</code> in the <a href="../qou-eea0/"><code>qou-eea0</code></a> pass-2 regeneration run (<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>):</p>
 <pre><code>File "computations/probes/q_hecke_seminormal_character_closure_probe.py"
     from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr
 ModuleNotFoundError: No module named 'probe_staircase_ew_k3_categorical'
@@ -1238,21 +1238,21 @@ top-level, not under <code>computations/</code>. Three <em>live</em> probes impo
 </thead>
 <tbody>
 <tr>
-<td><code>computations/probes/q_hecke_seminormal_character_closure_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/q_hecke_seminormal_character_closure_probe.py"><code>computations/probes/q_hecke_seminormal_character_closure_probe.py</code></a></td>
 <td>40</td>
 </tr>
 <tr>
-<td><code>computations/probes/knot_factor_borromean_composite_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/knot_factor_borromean_composite_probe.py"><code>computations/probes/knot_factor_borromean_composite_probe.py</code></a></td>
 <td>50</td>
 </tr>
 <tr>
-<td><code>computations/probes/knot_factor_amphicheiral_BD_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/knot_factor_amphicheiral_BD_probe.py"><code>computations/probes/knot_factor_amphicheiral_BD_probe.py</code></a></td>
 <td>56</td>
 </tr>
 </tbody>
 </table>
-<h2>Why this is the same defect class as qou-rohl</h2>
-<p><code>qou-rohl</code> is a witness whose producer was retired; this is a producer whose
+<h2>Why this is the same defect class as <a href="../qou-rohl/">qou-rohl</a></h2>
+<p><a href="../qou-rohl/"><code>qou-rohl</code></a> is a witness whose producer was retired; this is a producer whose
 <em>dependency</em> was retired. Both are a deprecation carried out without following
 the consumers, and both are invisible until something actually executes the
 downstream file — which, for probes nothing runs routinely, is close to never.</p>
@@ -1267,8 +1267,8 @@ regeneration harness explicitly refuses <code>_deprecated/</code> as a producer
 resolution for the same reason.</p>
 <h2>Options</h2>
 <ol>
-<li><strong>Un-deprecate the module</strong> into <code>computations/probes/</code> (or a shared
-<code>computations/hecke/</code> home) if <code>build_hoefsmit_mpfr</code> is still canonical.
+<li><strong>Un-deprecate the module</strong> into <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> (or a shared
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/hecke"><code>computations/hecke/</code></a> home) if <code>build_hoefsmit_mpfr</code> is still canonical.
 Cheapest, but only correct if the deprecation was of the <em>probe</em>, not of
 the construction.</li>
 <li><strong>Repoint the three probes</strong> at whatever superseded it —
@@ -1283,7 +1283,7 @@ history of the move is the place to start.</p>
 <p>The three probes either import from a live module or are themselves retired.
 Not closed by making the import resolve to <code>_deprecated/</code>.</p>
 <h2>Re-measured 2026-08-19 — it is 11 producers, not 3, and a second module</h2>
-<p>Measured with <code>computations/audits/producer_importability_audit.py</code> (imports
+<p>Measured with <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/producer_importability_audit.py"><code>computations/audits/producer_importability_audit.py</code></a> (imports
 every witness-emitting producer in a subprocess) after draining the
 sys.path class of failures around it. The count in the title understates it:</p>
 <table>
@@ -1316,16 +1316,16 @@ computations/probes/q_hecke_seminormal_character_closure_probe.py
 computations/probes/symbolic_character_table_probe.py
 computations/probes/three_parameters_wedderburn_probe.py
 </code></pre>
-<p>The eleventh is <code>computations/probes/lambda_scale_homflypt_skein_recursion_probe.py</code>,
+<p>The eleventh is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lambda_scale_homflypt_skein_recursion_probe.py"><code>computations/probes/lambda_scale_homflypt_skein_recursion_probe.py</code></a>,
 importing <code>lambda_scale_alt_g_skein_polynomial_direct</code> — same shape, same
 cause: <code>_deprecated/strategy-spikes/lambda_scale_alt_g_skein_polynomial_direct.py</code>,
-untracked by the same commit <code>0763606e4</code>.</p>
+untracked by the same commit <a href="https://github.com/litlfred/qou/commit/0763606e4"><code>0763606e4</code></a>.</p>
 <p>Both modules are confirmed gone from the working tree, and
 <code>git log --diff-filter=D</code> names <code>0763606e4 chore: untrack the five root-level agent-scratch dirs (2,344 files)</code> as the deletion for each.</p>
 <p><strong>These 11 are now the entire residual <code>in-repo-wiring</code> backlog.</strong> The rest of
 that class — 72 producers when first measured — was sys.path wiring and is
-drained on <code>claude/convention-d-tranche-2026-08-18</code> (<code>a6e5c4496</code>, <code>b048328fe</code>,
-<code>e9324f29f</code>): 72 -> 40 by wiring <code>tools/pyhecke</code> into <code>_path_bridge</code>, 40 -> 15
+drained on <code>claude/convention-d-tranche-2026-08-18</code> (<a href="https://github.com/litlfred/qou/commit/a6e5c4496"><code>a6e5c4496</code></a>, <a href="https://github.com/litlfred/qou/commit/b048328fe"><code>b048328fe</code></a>,
+<a href="https://github.com/litlfred/qou/commit/e9324f29f"><code>e9324f29f</code></a>): 72 -> 40 by wiring <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke</code></a> into <code>_path_bridge</code>, 40 -> 15
 by bootstrapping 25 producers, 15 -> 11 by four targeted fixes. Nothing left in
 the class is reachable by a path entry, so this bean is the whole remainder and
 needs the real decision: restore the two modules to a live location, or retire
@@ -1334,10 +1334,10 @@ the 11 producers and their witnesses.</p>
 importers but never the modules they want — the dependency crosses a boundary
 the tooling deliberately does not.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8403">#8403</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
-<h2>2026-11-28 — already fixed via qou-ti1n (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<h2>2026-11-28 — already fixed via <a href="../qou-ti1n/">qou-ti1n</a> (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
 <p>All 10 probes import build_hoefsmit_mpfr from the live computations/hecke/hoefsmit_mpfr.py and import cleanly (an 11th, lambda_scale_homflypt, too). The 3 named probes run exit 0 in ~2 s each; re-run witnesses differ only in metadata and a ~1e-71 identity residual, not committed.</p>
 
 

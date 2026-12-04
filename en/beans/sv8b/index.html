@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Priority escalation (2026-08-08) — this blocks BOTH PlancherelSnData axioms</h2>
-<p>Originally filed as the blocker on axiom (ii) (the <code>ω = Σ c²</code> labelling). #4710
-(merged, <code>b10c689e</code>) landed <code>BurnsideDischarge.lean</code>, deriving <code>Σ_λ (f^λ)² = n!</code>
+<p>Originally filed as the blocker on axiom (ii) (the <code>ω = Σ c²</code> labelling). <a href="https://github.com/litlfred/qou/issues/4710">#4710</a>
+(merged, <a href="https://github.com/litlfred/qou/commit/b10c689e"><code>b10c689e</code></a>) landed <code>BurnsideDischarge.lean</code>, deriving <code>Σ_λ (f^λ)² = n!</code>
 from the roadmap bridges and replacing the <code>BurnsideContext</code> self-assuming
 projection with a real instance. Its <code>burnside_proved</code> carries a residual
 <code>sorryAx</code> tracing to exactly two lemmas: <code>SnWedderburnPartitionBridge:234</code> and
@@ -1227,7 +1227,7 @@ are in place. <strong>This is now the single highest-value open lemma in the Ide
 chain</strong>, not merely the <code>ω</code>-side blocker.</p>
 <h2>Inputs that landed since this bean was filed</h2>
 <ul>
-<li><strong>The column-superstandard tableau now exists</strong> (#4716, 10 decls, sorry-free) —
+<li><strong>The column-superstandard tableau now exists</strong> (<a href="https://github.com/litlfred/qou/issues/4716">#4716</a>, 10 decls, sorry-free) —
 the sub-task this bean flagged as missing (<code>grep colSuperstandard</code> was empty).
 It is <code>Finset.orderIsoOfFin</code> for the column-then-row lex order, since
 <code>Specht.Tableau μ</code> is definitionally <code>Fin (nOf μ) ≃ μ.cells</code>.
@@ -1246,7 +1246,7 @@ lemmas resolve <code>LE</code> to the ambient instance and mismatch. Instance-le
 <li><strong><code>swap_mem_colStab_iff</code></strong> — the converse of <code>colStab_swap_mem</code> (which gave only
 same-column ⟹ in <code>colStab</code>). This is what turned the count into an exact equality.</li>
 </ul>
-<p>Division of labour (agreed on PR #4702, per the measured-research-overlap rule):
+<p>Division of labour (agreed on <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a>, per the measured-research-overlap rule):
 the sibling took the tableau construction and the <code>−i</code> half and is deliberately
 staying off steps 2–5 below; <strong>steps 2–5 are this bean's</strong>.</p>
 <h2>The gap</h2>
@@ -1254,7 +1254,7 @@ staying off steps 2–5 below; <strong>steps 2–5 are this bean's</strong>.</p>
 (<a href="../content/quantum-observable-universe/lean/QOU/BraidKnot/JucysMurphy.lean"><code>JucysMurphy.lean:850</code></a>)
 is an honest, cited <code>sorry</code> — <code>-- Ref: [vershik-kerov1977]</code> (Young's seminormal
 form, existence of the explicit seminormal <strong>base</strong> vector in <code>S^λ</code>).</p>
-<p>After PR #4702 this is the <strong>single remaining live <code>sorry</code> in the whole
+<p>After <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a> this is the <strong>single remaining live <code>sorry</code> in the whole
 partition-labelling chain</strong>. Everything above it is assembled from it:</p>
 <ul>
 <li><code>seminormalVector_data_exists</code> (JucysMurphy.lean:1218) — consumes it directly
@@ -1265,7 +1265,7 @@ partition-labelling chain</strong>. Everything above it is assembled from it:</p
 "unconditional modulo the assembled OV bricks" results.</li>
 </ul>
 <h2>Why it matters (the precise consumer)</h2>
-<p>The s5-so3 ledger (2026-07-02, #3193/#3220) records that after
+<p>The s5-so3 ledger (2026-07-02, <a href="https://github.com/litlfred/qou/issues/3193">#3193</a>/#3220) records that after
 <code>identityB_via_wedderburn_unconditional</code>, the residual content of the two
 <code>PlancherelSnData</code> axioms is <strong>exactly the partition labelling</strong> of the abstract
 Wedderburn blocks (blocks ↔ <code>λ⊢n</code>, <code>d = #SYT</code>, <code>ω = Σc²</code>) — i.e. the brick-5 OV
@@ -1273,7 +1273,7 @@ cores, <em>not</em> the trace/block/center machinery.</p>
 <p>Of that labelling:</p>
 <ul>
 <li><strong><code>d = #SYT</code> side: CLOSED.</strong> <code>specht_finrank_eq_numSYT</code> (<code>dim_k S^μ = #SYT(μ)</code>)
-verifies sorry-free after PR #4702 — the Garnir straightening core
+verifies sorry-free after <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a> — the Garnir straightening core
 <code>straightening_step_colMax</code> and the spanning half <code>standardPolytabloid_span</code>
 were already proved in source; the file merely did not elaborate, and its
 status tables were stale.</li>
@@ -1286,21 +1286,21 @@ general-<code>n</code> — axiom (i) <code>Σ_λ dim² = n!</code> needs its own
 named blocker on the <code>ω</code> side.</p>
 <h2>What was attempted</h2>
 <p>Nothing on the proof itself this session. The gap was <em>localised</em>, not attacked:
-the session's Lean work went into repairing <code>SpechtStandardBasis</code> (PR #4702),
+the session's Lean work went into repairing <code>SpechtStandardBasis</code> (<a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a>),
 which is what made it possible to see that brick-4 was already done and that
 brick-5 reduces to this single lemma.</p>
 <h2>Next honest step — now reduced to ONE identity</h2>
 <p>Two findings sharpen this considerably.</p>
 <p><strong>(a) The stated blocker was stale.</strong> The decl's docstring said the construction
 "needs the polytabloid straightening machinery not yet built here". False:
-<code>JucysMurphy.lean</code> imports <code>QOU.BraidKnot.SpechtStandardBasis</code>, and after #4702
+<code>JucysMurphy.lean</code> imports <code>QOU.BraidKnot.SpechtStandardBasis</code>, and after <a href="https://github.com/litlfred/qou/issues/4702">#4702</a>
 that machinery (<code>standardPolytabloid_straightening</code>, <code>standardPolytabloid_span</code>,
 Garnir core <code>straightening_step_colMax</code>) is <strong>proved sorry-free</strong>. Docstring
 corrected. What remains is the eigen-computation, not missing infrastructure.</p>
 <p><strong>(b) The reduction is already built and sorry-free.</strong>
 <a href="../content/quantum-observable-universe/lean/QOU/BraidKnot/OVBaseSeminormalVector.lean"><code>OVBaseSeminormalVector.lean</code></a>
 (0 sorries; imports <code>JucysMurphy</code>, so the residual must land there or in a leaf —
-the same import-direction constraint that forced #4692's <code>HookProductHLF</code> layout).
+the same import-direction constraint that forced <a href="https://github.com/litlfred/qou/issues/4692">#4692</a>'s <code>HookProductHLF</code> layout).
 Its <code>jm_polytabloid_split</code> gives, for any tableau <code>t</code>:</p>
 <pre><code>X_s · e_t = #{j &#x3C; s : (j s) ∈ colStab t} · (−e_t)
             + Σ_{j &#x3C; s, (j s) ∉ colStab t} e_{(j s)·t}
@@ -1411,11 +1411,11 @@ competing general instance would make <code>h.parts</code> / <code>h.dim</code> 
 </ul>
 <h3>Corrected as durable artifacts</h3>
 <ul>
-<li><code>docs/coordination/s5-so3-keystone.md</code> — "only the general-<code>n</code> discharge remains open" struck
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/s5-so3-keystone.md"><code>docs/coordination/s5-so3-keystone.md</code></a> — "only the general-<code>n</code> discharge remains open" struck
 and replaced with the measurement.</li>
-<li><code>docs/coordination/2026-06-29-ov-standard-basis-brick4.md</code> — its <code>identityB_general</code> axiom
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-06-29-ov-standard-basis-brick4.md"><code>docs/coordination/2026-06-29-ov-standard-basis-brick4.md</code></a> — its <code>identityB_general</code> axiom
 record (<code>sorryAx</code> present) annotated as accurate-when-written but superseded.</li>
-<li><code>docs/audits/2026-08-25-ov-general-n-chain-is-closed.md</code> — the measurement.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-ov-general-n-chain-is-closed.md"><code>docs/audits/2026-08-25-ov-general-n-chain-is-closed.md</code></a> — the measurement.</li>
 </ul>
 <p><strong>The lesson:</strong> a HIGH-priority bean pointing at closed work costs the next agent a session.
 This one nearly did. Beans go stale exactly as source-file <code>## Status</code> notes do, and the same

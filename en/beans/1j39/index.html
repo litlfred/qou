@@ -1215,26 +1215,26 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>DUPLICATE of <code>cmiy</code> — DEFERRED (dedup 2026-06-28)</h2>
-<p>This bean and <code>cmiy</code> ("canonical watcher - P30 WitnessBuilder rollup") are
-the <strong>same work</strong> (the P30 WitnessBuilder port, ~133 scripts). <strong><code>cmiy</code> is
+<h2>DUPLICATE of <a href="../cmiy/"><code>cmiy</code></a> — DEFERRED (dedup 2026-06-28)</h2>
+<p>This bean and <a href="../cmiy/"><code>cmiy</code></a> ("canonical watcher - P30 WitnessBuilder rollup") are
+the <strong>same work</strong> (the P30 WitnessBuilder port, ~133 scripts). <strong><a href="../cmiy/"><code>cmiy</code></a> is
 the canonical bean</strong>; see its body for the deferral rationale (high collision
 with the active compute-PR storm — <code>/coordinate</code> 2026-06-28). Owner-close
 this duplicate when convenient (resolve is human-only).</p>
 <blockquote>
-<p><strong>Investigated 2026-07-05 (swarm 2, PR #3344) — DUPLICATE of cmiy; kept OPEN pending owner close.</strong> Same P30 WitnessBuilder scope; compute-blocked.</p>
+<p><strong>Investigated 2026-07-05 (swarm 2, <a href="https://github.com/litlfred/qou/pull/3344">PR #3344</a>) — DUPLICATE of cmiy; kept OPEN pending owner close.</strong> Same P30 WitnessBuilder scope; compute-blocked.</p>
 </blockquote>
 <h2>2026-08-25 — MEASURED: this is the only unstamped class regeneration cannot fix</h2>
-<p>Found while retracting a wrong recommendation on <code>qou-1c4y</code> (see its
+<p>Found while retracting a wrong recommendation on <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (see its
 2026-08-25-later entry). Relevant to this bean's scope:</p>
 <p><code>WitnessBuilder.build()</code> has called <code>resolve_q0_anchor_payload_first</code> since
-<code>9d52483f5</code> (on <code>main</code> 2026-08-25T10:20 UTC), and it always sets <code>q0Anchor</code>.
+<a href="https://github.com/litlfred/qou/commit/9d52483f5"><code>9d52483f5</code></a> (on <code>main</code> 2026-08-25T10:20 UTC), and it always sets <code>q0Anchor</code>.
 So every WitnessBuilder producer stamps itself on its next run — the ~157
 unstamped-but-single-pin witnesses in the corpus are simply stale and will
 resolve on regeneration.</p>
 <p><strong>Hand-rolled <code>json.dump</code> producers never reach <code>build()</code>, so they never
 stamp — and re-running them never will.</strong> Measured instance: four witnesses
-computed 16:52 UTC / committed 16:54 (<code>58db04f28</code>), 6.5 h after the fix was on
+computed 16:52 UTC / committed 16:54 (<a href="https://github.com/litlfred/qou/commit/58db04f28"><code>58db04f28</code></a>), 6.5 h after the fix was on
 <code>main</code>, all four unstamped. I verified that commit's own tree carried the fix
 rather than assuming it, so this is not a dating artifact:</p>
 <pre><code>computations/qbeta/birkhoff_barodd_pythagoras_bridge_probe.py
@@ -1250,7 +1250,7 @@ to any number.</p>
 the difference between a witness that becomes verifiable on its next run and
 one that stays unverifiable permanently.</p>
 <hr>
-<h2>2026-08-28 — the 4 are ported; the CLASS is measured; <code>cmiy</code> still owns the full port</h2>
+<h2>2026-08-28 — the 4 are ported; the CLASS is measured; <a href="../cmiy/"><code>cmiy</code></a> still owns the full port</h2>
 <h3>What landed</h3>
 <p>The four named producers now stamp, via a new shared helper
 <a href="../computations/_witness_q0_stamp.py"><code>computations/_witness_q0_stamp.py</code></a>
@@ -1259,20 +1259,20 @@ witness gained <strong>exactly two keys</strong> and nothing else:</p>
 <pre><code>+ "q0Anchor": "muon"
 + "q0Value": "1.10997859555733471989976322048322502665620840878015368660798114614493"
 </code></pre>
-<p>All four resolve <strong>muon</strong> — a <code>qou-1c4y</code> datum in itself: these were invisible to
+<p>All four resolve <strong>muon</strong> — a <a href="../qou-1c4y/"><code>qou-1c4y</code></a> datum in itself: these were invisible to
 every anchor audit and belong to the population that migration has to move.
 Measured after re-running all four: 16 insertions / 8 deletions across the four
 witnesses, and <strong>0</strong> changed lines outside <code>computedAt</code> / <code>notes</code> / the two new
 keys. Assertions still pass, exit 0 on all four.</p>
 <h3>A stamp, deliberately, NOT the WitnessBuilder port</h3>
 <p>This bean proposes porting to <code>WitnessBuilder</code>; that is still the right end state
-and is still <code>cmiy</code>. But a hand-rolled payload is an arbitrary dict, so the port
+and is still <a href="../cmiy/"><code>cmiy</code></a>. But a hand-rolled payload is an arbitrary dict, so the port
 reshapes each witness file — a large per-file diff, 120 times. The stamp adds the
 two provenance keys and touches nothing else, so it applies uniformly across the
 class where the port does not. A stamped hand-rolled witness still lacks
-<code>environment</code> / <code>scriptHash</code> / <code>commitSha</code> / <code>precisionMetadata</code>. <strong><code>cmiy</code> is not
+<code>environment</code> / <code>scriptHash</code> / <code>commitSha</code> / <code>precisionMetadata</code>. <strong><a href="../cmiy/"><code>cmiy</code></a> is not
 discharged by this.</strong></p>
-<h3>The class, measured on <code>main</code> (this is the number <code>cmiy</code> needs to size itself)</h3>
+<h3>The class, measured on <code>main</code> (this is the number <a href="../cmiy/"><code>cmiy</code></a> needs to size itself)</h3>
 <pre><code>witnesses carrying q0Anchor                          1103
 unstamped, no resolvable pin                         1897
 UNSTAMPED but carrying a resolvable pin at depth &#x3C;=3  169
@@ -1303,11 +1303,11 @@ injecting <code>stamp_q0(witness, …)</code> where <code>witness</code> is unde
 mine, not pre-existing.</li>
 </ol>
 <h3>Still true</h3>
-<p>This bean remains a DUPLICATE of <code>cmiy</code> and is still owner-close-when-convenient.</p>
+<p>This bean remains a DUPLICATE of <a href="../cmiy/"><code>cmiy</code></a> and is still owner-close-when-convenient.</p>
 <hr>
-<h2>2026-08-28 (later) — CORRECTION to my own entry above; the 2026-08-25 entry was right (PR #5923)</h2>
+<h2>2026-08-28 (later) — CORRECTION to my own entry above; the 2026-08-25 entry was right (<a href="https://github.com/litlfred/qou/pull/5923">PR #5923</a>)</h2>
 <h3>What was wrong</h3>
-<p><code>computations/_witness_q0_stamp.py</code> shipped this morning asserting</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_witness_q0_stamp.py"><code>computations/_witness_q0_stamp.py</code></a> shipped this morning asserting</p>
 <blockquote>
 <p>"Every one of the 169 is from a hand-rolled producer."
 "That is the one unstamped class regeneration cannot fix."</p>
@@ -1347,7 +1347,7 @@ closed by a re-run, and <code>stamp_q0</code> is the right tool for a minority.<
 <p>I hit both in a single session, in opposite directions, and each looked like a
 finding before it looked like a bug.</p>
 <h3>The number is now computed, not written down</h3>
-<p><code>computations/audits/unstamped_q0_portability_split.py</code> splits the class by
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/unstamped_q0_portability_split.py"><code>computations/audits/unstamped_q0_portability_split.py</code></a> splits the class by
 <strong>what closes each bucket</strong>:</p>
 <pre><code>RESOLVABLE BUT UNSTAMPED   180   (of 3406 tracked witnesses)
   A-producer-gone     41   nothing to port — producer deleted/renamed
@@ -1359,17 +1359,17 @@ finding before it looked like a bug.</p>
 <code>stamp_q0</code> worklist. Do not restate these figures from any prose — the last
 docstring constant was stale within one day of being written.</p>
 <h3>Also corrected: the "45 unattributed" figure</h3>
-<p>Quoted in this bean, in PR #5899, and in <code>qou-uilp</code>. It was <strong>correct when
+<p>Quoted in this bean, in <a href="https://github.com/litlfred/qou/pull/5899">PR #5899</a>, and in <a href="../qou-uilp/"><code>qou-uilp</code></a>. It was <strong>correct when
 measured</strong> (169 resolvable / 124 named / 45 unnamed); today the same query
 gives 180 / 124 / 56, because <code>main</code> moved. The <code>124</code> is stable. A separate
 figure of "40" that appeared mid-session came from a filter that also admitted
 falsy-stem rows and should be ignored.</p>
 <h3>Not done here</h3>
-<p><code>cmiy</code> still owns the full port. The 16-producer <code>stamp_q0</code> worklist is
+<p><a href="../cmiy/"><code>cmiy</code></a> still owns the full port. The 16-producer <code>stamp_q0</code> worklist is
 tractable but each application needs its producer re-run and diffed for
 byte-stability, which is the next step rather than this one.</p>
 <hr>
-<h2>2026-08-28 (later still) — BUCKET C IS NOT UNIFORMLY STAMPABLE. Measured 14/14 (PR #5923)</h2>
+<h2>2026-08-28 (later still) — BUCKET C IS NOT UNIFORMLY STAMPABLE. Measured 14/14 (<a href="https://github.com/litlfred/qou/pull/5923">PR #5923</a>)</h2>
 <p>The split script names 16 live hand-rolled producers as the <code>stamp_q0</code>
 worklist. <strong>That list is a candidate set, not a worklist.</strong> I ran 14 of them
 (skipping <code>regenerate_y_lambda_orphans_conventionD</code>, which rewrites the
@@ -1429,7 +1429,7 @@ deletes the field this audit keys on"</em>), and it means the split script's
 emit its provenance first</strong> — then stamp. Not a two-line change.</p>
 <h3>The other non-stampables are real findings, filed where they belong</h3>
 <ul>
-<li>The four numeric movers are <code>qou-fl9i</code>'s: its <code>mp.dps = 50</code> ->
+<li>The four numeric movers are <a href="../qou-fl9i/"><code>qou-fl9i</code></a>'s: its <code>mp.dps = 50</code> ->
 <code>set_compute_dps()</code> fix landed in the producers and the witnesses were
 never regenerated. Recorded there with the ruled-out alternatives
 (nondeterminism: no, self-reproducible; environment: no, identical under
@@ -1465,14 +1465,14 @@ deleted.</p>
 the provenance fix but no stamp: a re-run moves <strong>92 lines of numbers</strong>,
 <code>value_re</code> shifting in the <strong>4th significant digit</strong> (1.00544843… ->
 1.00552033…) and <code>max_relative_residual</code> 25.3556 -> 25.5245, a ~7e-5 relative
-change. That is <strong>two orders above</strong> the <code>qou-fl9i</code> dps class and has a
-different, unidentified cause — <code>34b2a75d43</code> did not touch this file. Stamping
+change. That is <strong>two orders above</strong> the <a href="../qou-fl9i/"><code>qou-fl9i</code></a> dps class and has a
+different, unidentified cause — <a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a> did not touch this file. Stamping
 forces a regeneration, so it would have rewritten those values under a commit
 message about provenance. Its witness is byte-identical; the producer carries
 the reason. <strong>Open: what moves it.</strong></p>
 <p><strong>A rake I walked into, recorded because this bean's own text warns of it.</strong> My
 first import insertion landed inside a multi-line <code>from x import (...)</code> block
-and broke two producers — exactly <code>qou-fl9i</code>'s <em>"import insertion is
+and broke two producers — exactly <a href="../qou-fl9i/"><code>qou-fl9i</code></a>'s <em>"import insertion is
 AST-located; a regex lands inside multi-line blocks"</em>. Redone with
 <code>ast.end_lineno</code>, which is the only thing that sees the block's true extent.</p>
 <p><strong>Generalisation for whoever takes the rest:</strong> "not stampable" was usually a
@@ -1486,7 +1486,7 @@ port</strong>, and the committed values are the OLD ones:</p>
 <pre><code>witness computedAt   2026-08-24T08:06:59
 253e2ffaf5 landed    2026-08-24T08:10:43     &#x3C;- 3 min 44 s later
 </code></pre>
-<p><code>253e2ffaf5</code> (<em>"sublemma alpha-shift solves in mpmath, and the FIRST fix was
+<p><a href="https://github.com/litlfred/qou/commit/253e2ffaf5"><code>253e2ffaf5</code></a> (<em>"sublemma alpha-shift solves in mpmath, and the FIRST fix was
 wrong"</em>) swapped <code>chi_lambda_fast</code> -> <code>chi_lambda_fast_mp</code> and <code>Q</code> (a Python
 float) -> <code>Q_MP</code> (an mpf). The committed numbers came out of the float64
 producer <strong>minutes before it stopped existing</strong>; a fresh run is the mpmath one.
@@ -1499,7 +1499,7 @@ signature as §0 of
 values dropped ~55 orders once the rep was fixed upstream.</p>
 <p><strong>A near-miss worth recording.</strong> §2 of that same audit attributes a <strong>1.745e-7</strong>
 move in this exact witness to a <strong>muon -> proton re-pin</strong> on regeneration
-(<code>qou-b3l8</code>). That is a real finding, it is about the right file, and it is
+(<a href="../qou-b3l8/"><code>qou-b3l8</code></a>). That is a real finding, it is about the right file, and it is
 <strong>not</strong> what I measured — the re-pin has since happened (<code>parameters.q_0</code> now
 reads the proton pin <code>1.10997858275138…</code>) and 7.19e-5 is ~400x that effect.
 Two different causes, five days apart, in one witness. Reaching the audit and
@@ -1508,7 +1508,7 @@ stopping at §2 would have produced a confident wrong attribution.</p>
 values are now known to be better: stamping forces a regeneration, and rewriting
 92 lines of values under a provenance commit is the substantive-change-smuggled-
 past-a-reviewer that AGENTS.md forbids <em>regardless of the direction</em>. It is now
-a justified deliberate refresh for whoever picks up <code>qou-b3l8</code>, on its own
+a justified deliberate refresh for whoever picks up <a href="../qou-b3l8/"><code>qou-b3l8</code></a>, on its own
 commit, citing the 3m44s window.</p>
 <h3>8 of 16 stamped — and one bucket-C blocker was a DETECTOR bug, not a producer bug</h3>
 <p><code>qbeta_cal3_anchor_table_impact</code> was on the blocked list as "now fails its own
@@ -1541,7 +1541,7 @@ substantive change</strong> — it already recorded them passing. The producer h
 regressed away from a correct witness, not the reverse. Then stamped: two q0
 keys, zero numbers moved, anchor self-consistent.</p>
 <p><strong>Running total: 8 of 16 live bucket-C producers stamped.</strong> Remaining 8 are
-4 <code>qou-fl9i</code> numeric movers, 1 <code>qou-b3l8</code> (float64→mpmath, identified),
+4 <a href="../qou-fl9i/"><code>qou-fl9i</code></a> numeric movers, 1 <a href="../qou-b3l8/"><code>qou-b3l8</code></a> (float64→mpmath, identified),
 1 content drift (<code>qbeta_habiro_p8</code>, <code>check_q</code>→<code>u</code> rename), 1 that writes
 nothing (<code>binding_additive_linked_cluster_probe</code>), and the y_λ regenerator I
 will not run.</p>
@@ -1551,7 +1551,7 @@ which AGENTS.md corrects to <strong>3.84e6</strong>. Measured <strong>~18 live s
 <code>ThetaLipschitzObstruction</code>) and this production module — broader than
 AGENTS.md's own list (<em>"audit docs and <code>local/compute-author</code> §precedent-table"</em>),
 which names neither Lean nor <code>computations/</code>. A sibling already flagged the
-discrepancy in <code>docs/audits/2026-08-25-cheat-sheet-paper-alignment.md</code>. Left
+discrepancy in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-cheat-sheet-paper-alignment.md"><code>docs/audits/2026-08-25-cheat-sheet-paper-alignment.md</code></a>. Left
 alone: corpus-wide doc-currency in a different domain.</p>
 <h3>9 of 16. <code>qbeta_habiro_p8_identification_probe</code> — NOT stamped, and the reason is a notation collision</h3>
 <p>Its re-run rewrites <strong>14 recorded polynomial strings</strong>, every one
@@ -1590,12 +1590,12 @@ owner:</p>
 <tr>
 <td>3 × <code>option_e_*</code> + <code>he3_pairknot_composite_lp_probe</code></td>
 <td>dps 50 -> canonical; witnesses never regenerated</td>
-<td><code>qou-fl9i</code></td>
+<td><a href="../qou-fl9i/"><code>qou-fl9i</code></a></td>
 </tr>
 <tr>
 <td><code>sublemma_2_1_alpha_shift_extract</code></td>
 <td>float64 -> mpmath by 3m44s; provenance fixed, regeneration deferred</td>
-<td><code>qou-b3l8</code></td>
+<td><a href="../qou-b3l8/"><code>qou-b3l8</code></a></td>
 </tr>
 <tr>
 <td><code>qbeta_habiro_p8_identification_probe</code></td>
@@ -1609,13 +1609,13 @@ owner:</p>
 </tr>
 </tbody>
 </table>
-<p>None of the remaining eight is blocked on <code>1j39</code> infrastructure. The
+<p>None of the remaining eight is blocked on <a href="./"><code>1j39</code></a> infrastructure. The
 <code>stamp_q0</code> mechanism is done for everything it can reach.</p>
-<h2>2026-09-03 — this bean's worked example is DONE; see <code>cmiy</code> for the fresh measurement</h2>
+<h2>2026-09-03 — this bean's worked example is DONE; see <a href="../cmiy/"><code>cmiy</code></a> for the fresh measurement</h2>
 <p>The four producers named above as the measured never-stamps instance are all
 <strong>ported and stamped</strong> now (<code>scriptHash</code>, <code>commitSha</code>, <code>engine</code>, <code>q0Anchor</code>
 present on each witness). Do not re-do them.</p>
-<p>The canonical bean <code>cmiy</code> carries the 2026-09-03 re-measurement: <strong>347</strong> witnesses
+<p>The canonical bean <a href="../cmiy/"><code>cmiy</code></a> carries the 2026-09-03 re-measurement: <strong>347</strong> witnesses
 with missing provenance, of which only <strong>23 (7 %)</strong> are hand-rolled and need the
 port — <strong>255 (73 %)</strong> are ordinary staleness that self-heals on the next run. The
 "~133 scripts" figure in this bean's header is superseded.</p>

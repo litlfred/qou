@@ -1215,23 +1215,23 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-08-29, branch claude/tower-gap-lean-and-infra-2026-08-29 (PR
-#5978). Probe computations/probes/tower_z_convention_pole_sensitivity_probe.py,
+<p>Measured 2026-08-29, branch claude/tower-gap-lean-and-infra-2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5978">PR
+#5978</a>). Probe computations/probes/tower_z_convention_pole_sensitivity_probe.py,
 witness computations/tower-z-convention-pole-sensitivity.witness.json.
 5 checks, all passing; mpmath 50 dps, cross-checked against the f64 producer at
 1.07e-16.</p>
-<p>CONTEXT. Companion to bean qou-zloi. There are two tower producers and they take
+<p>CONTEXT. Companion to bean <a href="../qou-zloi/">qou-zloi</a>. There are two tower producers and they take
 their Markov parameter from different places:</p>
 <p>mass_at_3A_proper.per_generator_V_hat_3A   Z pinned at h/2 = 0.10453 by weight
 symmetry; NO convention reaches it
 (proved: markov_param_eq_half_h)
 mass_endomorphism.additive_wedderburn_vol  reads z_mark = q^3/(q^2+1) directly
 -> convention D IS live here</p>
-<p>This bean is about the second one, which is where the qou-dchz C->D question
+<p>This bean is about the second one, which is where the <a href="../qou-dchz/">qou-dchz</a> C->D question
 actually applies.</p>
 <p>FINDING 1 -- it does NOT diverge under D. Max |V_hat|/q across electron, proton
 and neutron is 0.97318561755 (proton gen 0). No generator is at or past the
-pole. So the +inf in qou-dchz item 1 belongs to convergence_safe_vhat_tower, a
+pole. So the +inf in <a href="../qou-dchz/">qou-dchz</a> item 1 belongs to convergence_safe_vhat_tower, a
 THIRD producer, and does not generalise to this one.</p>
 <p>FINDING 2 -- but "not divergent" is not "not close", and the headroom is small.
 V_hat is affine in z (vHat_sub_vHat), so vHat_eq_iff gives the unique z landing

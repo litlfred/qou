@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T03:18:55Z">2026-08-31 03:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:49Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>SUCCESSOR to qou-ahu3 question (b), which was VACUOUS as posed.</p>
+<p>SUCCESSOR to <a href="../qou-ahu3/">qou-ahu3</a> question (b), which was VACUOUS as posed.</p>
 <p>WHY THE OLD QUESTION DIED. I asked "is there ANY relation between the 8x8
 ordering-indexed entries and the LP cone condition?" Measured: the entries
 include M33 = q(q^2+1)/4, M44 = (q^2+1)/(4q^3), M00, M77, and</p>
@@ -1262,7 +1262,7 @@ the 8x8 and the NF cone are genuinely different objects; a positive one would
 supply the map the proposition always lacked.</p>
 <hr>
 <h2>ANSWERED 2026-08-31 — item (iii) is POSITIVE, and the codimension is what makes it a result</h2>
-<p>Probe: <code>computations/probes/toffoli_cone_in_entry_subring.py</code>, <strong>8/8</strong>, exact
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/toffoli_cone_in_entry_subring.py"><code>computations/probes/toffoli_cone_in_entry_subring.py</code></a>, <strong>8/8</strong>, exact
 sympy over Q(q); the one numeric step is an mpmath-60dps agreement check of the
 symbolic Gram against <code>pyhecke.gram.gram_matrix_mp</code> (max |diff| 2.77e-54 over
 q = 0.7, the proton q0, 1.7). No float64.</p>
@@ -1315,7 +1315,7 @@ part of this question left. Denominators 9, 36, 18, 3 are suggestive of nothing
 so far.</p>
 <hr>
 <h2>RE-SCOPED 2026-08-31 — the open item was posed in the WRONG BASIS, and is now answered</h2>
-<p>Probe: <code>computations/probes/toffoli_cone_in_markov_hecke_parameters.py</code>, <strong>13/13</strong>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/toffoli_cone_in_markov_hecke_parameters.py"><code>computations/probes/toffoli_cone_in_markov_hecke_parameters.py</code></a>, <strong>13/13</strong>,
 exact sympy over Q(q). Lean: <code>cone_eq_markov_hecke_polynomial</code>,
 <code>toffoliDiagonal_eq_markov</code>, both sorry-free, axioms
 <code>[propext, Classical.choice, Quot.sound]</code>; file now 34 theorems / 0 sorries.</p>
@@ -1360,7 +1360,7 @@ basis -- is retired, not answered.</p>
 <hr>
 <h2>CORRECTION 2026-08-31, ~1h after the entry above — the question I left open was ILL-POSED</h2>
 <p>Probe (corrected in place, not superseded):
-<code>computations/probes/toffoli_cone_in_markov_hecke_parameters.py</code>, now <strong>18/18</strong>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/toffoli_cone_in_markov_hecke_parameters.py"><code>computations/probes/toffoli_cone_in_markov_hecke_parameters.py</code></a>, now <strong>18/18</strong>.
 Lean: <code>markov_hecke_relation</code>, sorry-free; file now 35 theorems / 0 sorries.</p>
 <p><strong>WHAT I ASSERTED.</strong> That the constraint's expression in (z, hbar) has integer
 coefficients <strong>(1, 2, 3, 1, 1)</strong>, and that the surviving open item was "does
@@ -1407,7 +1407,7 @@ representatives reduce to it:</p>
 <p><strong>CONTAMINATION SWEPT.</strong> The wrong framing reached four places, all corrected
 on branch claude/toffoli-zhbar-relation-2026-08-31: the probe docstring, the
 <code>cone_eq_markov_hecke_polynomial</code> Lean docstring, the
-<code>prop:toffoli-lp-stability</code> .md block, and this bean. PR #6341's body (merged)
+<code>prop:toffoli-lp-stability</code> .md block, and this bean. <a href="https://github.com/litlfred/qou/pull/6341">PR #6341</a>'s body (merged)
 is edited too. Nothing else in the corpus quoted the string.</p>
 <p><strong>REMAINING, re-posed a THIRD time.</strong> Ask (b) first -- it is the only one whose
 subject is not an artifact of a choice I made:</p>
@@ -1418,14 +1418,14 @@ should have consequences well outside this arc.
 (c) does the grevlex normal form mean anything, given that order?</p>
 <hr>
 <h2>ITEM (b) ANSWERED 2026-08-31 — the relation is a statement about CROSSING LOOP VALUES, and it separates convention D from C</h2>
-<p>Probe: <code>computations/probes/markov_loop_value_product_and_framing_ratio.py</code>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_loop_value_product_and_framing_ratio.py"><code>computations/probes/markov_loop_value_product_and_framing_ratio.py</code></a>,
 <strong>13/13</strong>. Lean: <code>markovZNeg_eq</code>, <code>markov_loop_value_product</code>,
 <code>markov_framing_ratio_eq</code>, <code>markovZ_eq_qsq_div_qDimTwo</code>,
 <code>qDimTwo_sq_sub_hbar_sq</code> -- all sorry-free, axioms
 <code>[propext, Classical.choice, Quot.sound]</code>. File now 40 theorems / 0 sorries.</p>
 <p><strong>THE CORPUS ALREADY NAMES BOTH SIDES</strong>, and the six-path grep found it:
 <code>prop:markov-z-reconciliation</code>
-(<code>folio/quantum-observable-universe/mass-endomorphism/markov-z-reconciliation.md</code>)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/markov-z-reconciliation.md"><code>folio/quantum-observable-universe/mass-endomorphism/markov-z-reconciliation.md</code></a>)
 defines the NEGATIVE-crossing loop value <code>z_- = z - (q - 1/q) = z - hbar</code>,
 forced by the Hecke quadratic relation from the one-sided stabilisation rule,
 and calls <code>a^2 = z/z_-</code> the Ocneanu FRAMING RATIO. So <code>z - hbar</code>, which the
@@ -1468,7 +1468,7 @@ that have consequences for the Ocneanu weight formula the block quotes, e.g. do
 the D weights <code>w_lambda</code> have a closed form in <code>q</code> alone that C's do not?</p>
 <hr>
 <h2>ITEM (b) SUCCESSOR ANSWERED 2026-08-31 — the framing ratio CLASSIFIES the convention: D is the sl_2 point</h2>
-<p>Probe: <code>computations/probes/ocneanu_weights_are_sl_n_quantum_dimensions.py</code>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ocneanu_weights_are_sl_n_quantum_dimensions.py"><code>computations/probes/ocneanu_weights_are_sl_n_quantum_dimensions.py</code></a>,
 <strong>13/13</strong>. Lean: <code>qIntSym_two</code>, <code>markovZAt_framing</code>, <code>markovZAt_two_eq_markovZ</code>,
 <code>ocneanu_numerator_collapse</code> -- sorry-free, axioms
 <code>[propext, Classical.choice, Quot.sound]</code>. File now 44 theorems / 0 sorries.</p>
@@ -1526,7 +1526,7 @@ established which, and am not declaring it refuted -- it needs the block's own
 normalisation pinned down first. Successor bean material.</p>
 <hr>
 <h2>FLAG RESOLVED 2026-09-02 — the Wenzl-bridge premise is FALSE, and my flag was right for the wrong reason</h2>
-<p>Probe: <code>computations/probes/wenzl_bridge_self_conjugate_premise_is_false.py</code>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/wenzl_bridge_self_conjugate_premise_is_false.py"><code>computations/probes/wenzl_bridge_self_conjugate_premise_is_false.py</code></a>,
 <strong>10/10</strong>. Lean: <code>ocneanu_numerator_vanishes_at_content_neg</code>, sorry-free.</p>
 <p><strong>MY FLAG SAID</strong> the two blocks disagreed on the self-conjugate stratum, and
 that I might be misreading <code>wedderburn-weight-canonical</code>'s normalisation. Two
@@ -1582,19 +1582,19 @@ Citation replaced with the live probe.</p>
 lambda = (1), drop it, or demote the block to a conjecture. Weakening the class
 to make it inhabitable would be laundering. Recorded in the <code>.md</code> and the Lean
 docstring; the field is left standing.</p>
-<h2>2026-09-03 — LANDED on main via REST route-around (PR #6487)</h2>
-<p>#6440 and #6467 stayed draft for ~5 h because the un-draft mutation is GraphQL-only and the account was rate-limited (6 attempts). Same two commits rebased onto main 7091dcca94, pushed as claude/canonical-sl2-weights-landing-2026-09-03, opened NON-draft over REST (#6487), rebase-merged: c6d514251d (canonical inhabitant) + a8307f0775 (promotion + rfl guard). #6440/#6467 closed as superseded — not close/reopen, not an empty-commit kick. Re-verified after rebase: lean-direct exit 0 on all 5 class-mentioning files, 0 sorries, probe 11/11, run-validate exit 0 (9 pre-existing).</p>
-<h2>2026-09-03 — 3y is PRIOR ART; self-correction (bean qou-c35w)</h2>
-<p>Corpus-grep for 'push the sl2 family into the mass channel' found it proved, sorry-free, general n: TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl / twoRow_share_eq_one_of_wenzl (#5242), WenzlWeightVanishing.level_eq_two_of_conventionD, SchurWeyl/OcneanuWeight (#5575: z_D is the k=2 member of z = q^{2k+1}/(1+..+q^{2k}); C in no member), OcneanuWeightWenzl.ocneanuWeight_conventionD_eq_schurPrincipal (the bridge), WenzlWeightLevelR.wenzlMarkovParam (the family), MarkovTraceInstance. So the 'Ocneanu family z_N' classification in #6370 and the 'derived from the trace' claim in #6440 re-derived Lean prior art from 2026-08-16..24 without credit. What is mine: the framing-ratio per-cell mechanism, the real-exponent (log-derivative) C exclusion, the Toffoli cone algebra, and the H3 class instance + promotion + rfl guard. Credit notes added to markov-z-reconciliation.md, explicit-instance-proof.md, the probe docstring and toffoli-lp-stability.lean; #6370/#6440 to get comments. New: QBetaCanonicalMarkovWeightsDerived.lean proves canonical_y3/y21/0 = HeckeMarkov3.markovWeight0/2/1 at z_D (derived weights), so the default instance no longer rests on a probe.</p>
+<h2>2026-09-03 — LANDED on main via REST route-around (<a href="https://github.com/litlfred/qou/pull/6487">PR #6487</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/6440">#6440</a> and <a href="https://github.com/litlfred/qou/issues/6467">#6467</a> stayed draft for ~5 h because the un-draft mutation is GraphQL-only and the account was rate-limited (6 attempts). Same two commits rebased onto main 7091dcca94, pushed as claude/canonical-sl2-weights-landing-2026-09-03, opened NON-draft over REST (<a href="https://github.com/litlfred/qou/issues/6487">#6487</a>), rebase-merged: c6d514251d (canonical inhabitant) + a8307f0775 (promotion + rfl guard). <a href="https://github.com/litlfred/qou/issues/6440">#6440</a>/#6467 closed as superseded — not close/reopen, not an empty-commit kick. Re-verified after rebase: lean-direct exit 0 on all 5 class-mentioning files, 0 sorries, probe 11/11, run-validate exit 0 (9 pre-existing).</p>
+<h2>2026-09-03 — 3y is PRIOR ART; self-correction (bean <a href="../qou-c35w/">qou-c35w</a>)</h2>
+<p>Corpus-grep for 'push the sl2 family into the mass channel' found it proved, sorry-free, general n: TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl / twoRow_share_eq_one_of_wenzl (<a href="https://github.com/litlfred/qou/issues/5242">#5242</a>), WenzlWeightVanishing.level_eq_two_of_conventionD, SchurWeyl/OcneanuWeight (<a href="https://github.com/litlfred/qou/issues/5575">#5575</a>: z_D is the k=2 member of z = q^{2k+1}/(1+..+q^{2k}); C in no member), OcneanuWeightWenzl.ocneanuWeight_conventionD_eq_schurPrincipal (the bridge), WenzlWeightLevelR.wenzlMarkovParam (the family), MarkovTraceInstance. So the 'Ocneanu family z_N' classification in <a href="https://github.com/litlfred/qou/issues/6370">#6370</a> and the 'derived from the trace' claim in <a href="https://github.com/litlfred/qou/issues/6440">#6440</a> re-derived Lean prior art from 2026-08-16..24 without credit. What is mine: the framing-ratio per-cell mechanism, the real-exponent (log-derivative) C exclusion, the Toffoli cone algebra, and the H3 class instance + promotion + rfl guard. Credit notes added to markov-z-reconciliation.md, explicit-instance-proof.md, the probe docstring and toffoli-lp-stability.lean; <a href="https://github.com/litlfred/qou/issues/6370">#6370</a>/#6440 to get comments. New: QBetaCanonicalMarkovWeightsDerived.lean proves canonical_y3/y21/0 = HeckeMarkov3.markovWeight0/2/1 at z_D (derived weights), so the default instance no longer rests on a probe.</p>
 <h2>2026-09-04 — y_eq_self_conjugate DROPPED (owner ruling A)</h2>
 <p>The line above ('is a Lean CLASS FIELD — assumed, not proved — so nothing…') is now historical: the field and its projection theorem were removed from wedderburn-weight-canonical.lean on the owner's ruling (branch claude/drop-y-eq-self-conjugate-2026-09-04). Nothing here depended on it.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M8 (qou-n1dj) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h3>Progress (Round 72 — PR litlfred/qou#8311)</h3>
+<p>Tracked under carrier M8 (<a href="../qou-n1dj/">qou-n1dj</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h3>Progress (Round 72 — PR <a href="https://github.com/litlfred/qou/issues/8311">litlfred/qou#8311</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8311</code> (<code>feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1</code>, Commit 1 <code>120f8595e20646e98de0e5ba129245b973aa1574</code>, Head <code>be2282b84c903a928b1e78fc59abcd496c8ceea5</code>, <code>scriptHash: 3cfc48bf2b24</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8311"><code>litlfred/qou#8311</code></a> (<code>feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/120f8595e20646e98de0e5ba129245b973aa1574"><code>120f8595e20646e98de0e5ba129245b973aa1574</code></a>, Head <a href="https://github.com/litlfred/qou/commit/be2282b84c903a928b1e78fc59abcd496c8ceea5"><code>be2282b84c903a928b1e78fc59abcd496c8ceea5</code></a>, <code>scriptHash: 3cfc48bf2b24</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

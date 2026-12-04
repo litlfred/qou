@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T18:48:29Z">2026-08-25 18:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-17T23:20:00Z">2026-11-17 23:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>19 of the 26 PDFs in uploads/ remain un-ingested, i.e. invisible to corpus-grep path 5. The 7 from commit 21ae4db28 were done 2026-08-25 (PR #5764). Remaining stems: 0105186v2, 1006.1099v3, 1103.4815v3, 1109.3255v2, 1211.1812v5, 1409.4073v1, 1901.08945v2, 2010.12445v1, 2111.12409v4, 2301.08311v4, 2311.14221v2, 2508.03145v1, 2601.07042v1, 2605.19310v1, 2607.10525v1, 978-3-98547-562-9-volume-4-chapter-5483, noniterativeroth2, roth_lemma.
+<p>19 of the 26 PDFs in uploads/ remain un-ingested, i.e. invisible to corpus-grep path 5. The 7 from commit 21ae4db28 were done 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a>). Remaining stems: 0105186v2, 1006.1099v3, 1103.4815v3, 1109.3255v2, 1211.1812v5, 1409.4073v1, 1901.08945v2, 2010.12445v1, 2111.12409v4, 2301.08311v4, 2311.14221v2, 2508.03145v1, 2601.07042v1, 2605.19310v1, 2607.10525v1, 978-3-98547-562-9-volume-4-chapter-5483, noniterativeroth2, roth_lemma.
 RECIPE (works, do not re-derive): pip install --upgrade cffi (pypdf's import panics in cryptography's rust bindings without it), then
 python3 ~/folio-assistant/scripts/pdf-structure.py uploads/.pdf -o library/
 python3 ~/folio-assistant/scripts/extract-candidates.py library/
@@ -1228,11 +1228,11 @@ git mv uploads/.pdf library//
 python3 scripts/summarize-library.py --apply   # REQUIRED: without it there is no INDEX.md line, and INDEX.md is the FIRST tier of corpus-grep path 5
 Check for shared doc_id before moving -- two of the 8 collided (same paper, two PDFs).</p>
 <p>SCOPE CHANGE 2026-08-25: the owner uploaded a further batch (commit e505ecfa,
-11 PDFs) and told me sibling PR #5770 is ingesting THAT batch. Mechanical work
-has one owner -- #5770 owns e505ecfa, this bean does not. Coordination comment
+11 PDFs) and told me sibling <a href="https://github.com/litlfred/qou/pull/5770">PR #5770</a> is ingesting THAT batch. Mechanical work
+has one owner -- <a href="https://github.com/litlfred/qou/issues/5770">#5770</a> owns e505ecfa, this bean does not. Coordination comment
 posted there with the three traps (cffi, the summarize-library step, shared
 doc_id). uploads/ is now 29 PDFs; this bean covers only the pre-existing
-un-ingested backlog, not #5770's batch.</p>
+un-ingested backlog, not <a href="https://github.com/litlfred/qou/issues/5770">#5770</a>'s batch.</p>
 <h2>COUNT IS STALE — it is 10, not 19 (measured 2026-10-10)</h2>
 <p><code>ls uploads/*.pdf | wc -l</code> -> <strong>10</strong>; <code>ls -d library/*/ | wc -l</code> -> 662. The
 title says "the remaining 19", so the queue has <strong>drained by 9</strong>, not grown.</p>
@@ -1245,9 +1245,9 @@ truth. Re-measure on the live tree, not on a stale clone.)</p>
 "has the corpus got this?" check — which is how a held source gets re-derived.
 Several <code>CITE:</code>-class beans say "source X is not held"; some of those sources may
 be sitting in <code>uploads/</code>. Run this before buying such a citation.</p>
-<p>Mover: <code>scripts/migrate-uploads-to-library.py</code>.</p>
+<p>Mover: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate-uploads-to-library.py"><code>scripts/migrate-uploads-to-library.py</code></a>.</p>
 <h2>Completed 2026-11-17</h2>
-<p>Every stem listed above now has a <code>library/</code> entry on main (checked by name; <code>roth_lemma</code> is <code>library/roth-lemma</code>). The list holds 18 stems, not 19. <code>uploads/</code> holds no PDFs. The last leftover there, a section-only copy of <code>arxiv-astro-ph-0203462v1</code>, is removed by PR #8368.</p>
+<p>Every stem listed above now has a <code>library/</code> entry on main (checked by name; <code>roth_lemma</code> is <a href="https://github.com/litlfred/qou/tree/HEAD/library/roth-lemma"><code>library/roth-lemma</code></a>). The list holds 18 stems, not 19. <code>uploads/</code> holds no PDFs. The last leftover there, a section-only copy of <code>arxiv-astro-ph-0203462v1</code>, is removed by <a href="https://github.com/litlfred/qou/pull/8368">PR #8368</a>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wb99/">Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)</a> <code>qou-wb99</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wb99/">Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)</a> <a href="../qou-wb99/"><code>qou-wb99</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wb99/">Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)</a> <code>qou-wb99</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wb99/">Isolate Zorn on the algebraic side (896 declarations without ℝ or ℂ)</a> <a href="../qou-wb99/"><code>qou-wb99</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T19:40:00Z">2026-11-29 19:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T19:40:00Z">2026-11-29 19:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>The owner chose option A on 2026-11-29 ("A... but keep going on analysis and derivation").</p>
 <p>Mathlib defines <code>Module.finrank</code> through <code>Cardinal</code>, so any declaration whose statement names <code>finrank</code> reaches Zorn whatever its proof does. Of the 184 algebraic Zorn roots through <code>Module.finrank</code>, 134 name it in the statement. Leave those as they are: restating them with basis counts is option B and needs the owner.</p>
-<p>About 10 roots use <code>finrank</code> only inside the proof. Replace it there with <code>Fintype.card</code> of an explicit basis, following slices 1 and A (#10413, #10417):</p>
+<p>About 10 roots use <code>finrank</code> only inside the proof. Replace it there with <code>Fintype.card</code> of an explicit basis, following slices 1 and A (<a href="https://github.com/litlfred/qou/issues/10413">#10413</a>, <a href="https://github.com/litlfred/qou/issues/10417">#10417</a>):</p>
 <ul>
 <li>QOU/MassTheory/brings_euler_characteristic.lean: hochschildEulerChar, hochschild_euler_eq_two_sub_two_genus</li>
 <li>BraidKnotOctonion/OVTopAssembly.lean: snSpectralData</li>
@@ -1232,11 +1232,11 @@ details.bb-more > .bb-log-list {
 <li>BraidKnotOctonion/OctonionicSu3RankObstruction.lean: no_faithful_generator_identification</li>
 <li>MathlibExt/EulerCharacteristic.lean: imRank</li>
 </ul>
-<p>Then record <code>finrank</code> as the Zorn boundary in the strata report. The root list is /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json. The build-and-measure tooling is in scripts/lean/axiom-strata/, and an import-cone driver is described in #10417.</p>
+<p>Then record <code>finrank</code> as the Zorn boundary in the strata report. The root list is /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json. The build-and-measure tooling is in scripts/lean/axiom-strata/, and an import-cone driver is described in <a href="https://github.com/litlfred/qou/issues/10417">#10417</a>.</p>
 <h2>Done when</h2>
 <p>The proof-only roots above are S2 in an AxiomStrata scan, all affected cone modules build, and the PR is merged.</p>
 <h2>2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>PR #10945, issue #10941, branch claude/project-thread-k2pl0g. Moved from S3 to S2 (AxiomStrata, axioms [propext, Classical.choice, Quot.sound], no sorryAx): <code>hochschildEulerChar</code> (Fintype.card of the <code>curveHochschildBasis</code> index type, bridge <code>finrank_curveHochschildSpace_eq_card</code>), <code>hochschild_euler_eq_two_sub_two_genus</code>, and <code>no_faithful_generator_identification</code> (<code>le_of_fin_injective</code>). The whole import cone of the only importer rebuilds in an overlay (24 modules).
+<p><a href="https://github.com/litlfred/qou/pull/10945">PR #10945</a>, <a href="https://github.com/litlfred/qou/issues/10941">issue #10941</a>, branch claude/project-thread-k2pl0g. Moved from S3 to S2 (AxiomStrata, axioms [propext, Classical.choice, Quot.sound], no sorryAx): <code>hochschildEulerChar</code> (Fintype.card of the <code>curveHochschildBasis</code> index type, bridge <code>finrank_curveHochschildSpace_eq_card</code>), <code>hochschild_euler_eq_two_sub_two_genus</code>, and <code>no_faithful_generator_identification</code> (<code>le_of_fin_injective</code>). The whole import cone of the only importer rebuilds in an overlay (24 modules).
 Left alone because finrank reaches them through the STATEMENT: <code>snSpectralData</code> and <code>SnWedderburnSpectralData.rank</code> (the structure field <code>rank</code> names finrank; it lives in RegularRepBlockTrace.lean, not MajStandardization.lean), <code>trace_centralC2_regular_rep</code>, <code>matrixSplit_centralC2</code>, <code>matrixSplit_centralC2_sub_eq_zero</code>, and <code>instSnIsotypicSpechtSplit</code> (whose class field has type <code>Matrix (Fin (finrank …))</code>). <code>imRank</code> is defined as the finrank of a range, which has no explicit basis. These all need option B. I recorded the Zorn boundary in scripts/lean/axiom-strata/README.md, because the /mnt strata report is not reachable here. Still open: the merge.</p>
 
 

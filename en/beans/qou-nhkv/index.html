@@ -1216,15 +1216,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The orphan</h2>
-<p><code>computations/markov-trace-assembly-proton.derivation.json</code> is consumed by LIVE
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov-trace-assembly-proton.derivation.json"><code>computations/markov-trace-assembly-proton.derivation.json</code></a> is consumed by LIVE
 code — <code>applied_uniqueness_mass_table.py</code> (which takes <code>tr_M[proton]</code> straight
-from it) and <code>markov/assembly_chain_11_letter_recompute_probe.py</code> — but <strong>no
+from it) and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/assembly_chain_11_letter_recompute_probe.py"><code>markov/assembly_chain_11_letter_recompute_probe.py</code></a> — but <strong>no
 live producer writes it.</strong> Its only builder is
 <code>computations/_deprecated/build_markov_trace_assembly_chain.py</code>.</p>
 <p>Its neutron and deuteron siblings both have live builders
 (<code>build_markov_trace_assembly_{neutron,deuteron}_chain.py</code>), and both were
 migrated to <code>canonical_trm_reference</code> and regenerated canonical on 2026-09-13
-(<code>ff7b290798d</code>). The proton did not move, so the cluster is now <strong>mixed-frame</strong>:</p>
+(<a href="https://github.com/litlfred/qou/commit/ff7b290798d"><code>ff7b290798d</code></a>). The proton did not move, so the cluster is now <strong>mixed-frame</strong>:</p>
 <pre><code>atom      assembly chain target_value        frame
 proton    1.14575969245730086968…            GROUPED    &#x3C;- orphan
 neutron   0.4751335171556822                 canonical
@@ -1235,7 +1235,7 @@ deuteron  0.1519683392042316                 canonical
 <p>That builder computes a <strong>different object</strong>. Its own docstring says the proton
 word is "6-crossing, all positive sigma" and reports <code>tr_M(p, q_0) ≈ 2.12258</code> —
 which is the FIFTH claimant in <code>trm_proton_five_values_census</code> (bean
-<code>qou-soj6</code>), listed there as UNEXPLAINED. The canonical proton element is
+<a href="../qou-soj6/"><code>qou-soj6</code></a>), listed there as UNEXPLAINED. The canonical proton element is
 eleven letters with {6 σ, 3 σ⁻¹, 2 averaged}, and
 <code>assembly_chain_11_letter_recompute_probe</code> already measures the correct value
 from it: <strong>0.62932840220292191817</strong>.</p>
@@ -1259,11 +1259,11 @@ prints a per-atom <code>⚠ FRAME MISMATCH</code> line. <strong>Red on arrival, 
 a mixed-frame mass table is not a result to lock at its measured value, it is
 something to fix, and a gate that tolerates it teaches the next reader it is
 fine. It goes green when this bean lands.</p>
-<p>Found under <code>qou-4383</code>. Related: <code>qou-soj6</code> (the five proton values),
-<code>qou-y4gi</code> (the ordering guard on the reference).</p>
+<p>Found under <a href="../qou-4383/"><code>qou-4383</code></a>. Related: <a href="../qou-soj6/"><code>qou-soj6</code></a> (the five proton values),
+<a href="../qou-y4gi/"><code>qou-y4gi</code></a> (the ordering guard on the reference).</p>
 <hr>
-<h2>DONE 2026-09-13 — <code>851751ee7fe</code></h2>
-<p><code>computations/build_markov_trace_assembly_proton_chain.py</code>, written against the
+<h2>DONE 2026-09-13 — <a href="https://github.com/litlfred/qou/commit/851751ee7fe"><code>851751ee7fe</code></a></h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/build_markov_trace_assembly_proton_chain.py"><code>computations/build_markov_trace_assembly_proton_chain.py</code></a>, written against the
 canonical 11-letter element as this bean specified.</p>
 <p><strong>It does not carry the siblings' premise across</strong>, which this bean asked for
 explicitly. The neutron and deuteron chains evaluate χ^λ from n₊/n₋ of a legacy

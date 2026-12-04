@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-18T01:30:00Z">2026-07-18 01:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:25Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Context</h2>
-<p>The Geck–Pfeiffer cyclic-shift completion (bean <code>qou-b2ie</code>, merged) fixed
+<p>The Geck–Pfeiffer cyclic-shift completion (bean <a href="../qou-b2ie/"><code>qou-b2ie</code></a>, merged) fixed
 <code>chi_lambdas_via_gp</code> / <code>chi_q_via_gp</code>, which previously returned WRONG χ on
 some long braid words (stalled reduction). Witnesses produced by the pre-fix
 GP path should be regenerated to confirm/replace their values.</p>
@@ -1233,10 +1233,10 @@ are unaffected.</p>
 <p><strong>At-risk = exploratory only (regenerate to confirm).</strong> Committed
 GP-derived witnesses, none wired to a dashboard:</p>
 <ul>
-<li><code>computations/deltalambda/he4-binding-k-averaged-interface.witness.json</code></li>
-<li><code>computations/deltalambda/he4-binding-k-fingerprint-stage1.witness.json</code></li>
-<li><code>computations/deltalambda/he4-binding-k-presentation-correction.witness.json</code></li>
-<li><code>computations/deltalambda/he4-binding-k-stage2.witness.json</code>  (this probe
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4-binding-k-averaged-interface.witness.json"><code>computations/deltalambda/he4-binding-k-averaged-interface.witness.json</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4-binding-k-fingerprint-stage1.witness.json"><code>computations/deltalambda/he4-binding-k-fingerprint-stage1.witness.json</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4-binding-k-presentation-correction.witness.json"><code>computations/deltalambda/he4-binding-k-presentation-correction.witness.json</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4-binding-k-stage2.witness.json"><code>computations/deltalambda/he4-binding-k-stage2.witness.json</code></a>  (this probe
 already CAUGHT the bug and rebuilt on seminormal; low risk)</li>
 <li><code>derived-chi-catalogue*.witness.json</code> set (exploratory χ catalogue)</li>
 </ul>
@@ -1247,7 +1247,7 @@ in this sandbox. Run in a dev/CI env: rebuild the wheel, re-run each producer
 diff the witness. Each GP result can be pre-screened for free with the new
 <code>pyhecke_native.chi_gp_trivial_rep_consistent(n, word)</code> (χ_[n]=q^writhe).</p>
 <ul>
-<li><strong>Round 95 PR (<code>litlfred/qou#8505</code>)</strong>: Formalized <code>CyclicShiftExploratoryWitnessLedger</code>, <code>canonicalCyclicShiftExploratoryWitnessLedger</code>, <code>cyclic_shift_witness_quadratic_balance</code>, <code>cyclic_shift_witness_diff_sq_nonneg</code>, and <code>cyclic_shift_exploratory_recovery</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>, <code>scriptCommitSha = d704f443921c13d8784b9596ab759935d4d924a5</code>, <code>scriptHash = 4eb2afa633ca8746d20ab0222a78a41d73e277dc6132a4d1b3d4f66a6a76f479</code>).</li>
+<li><strong>Round 95 PR (<a href="https://github.com/litlfred/qou/issues/8505"><code>litlfred/qou#8505</code></a>)</strong>: Formalized <code>CyclicShiftExploratoryWitnessLedger</code>, <code>canonicalCyclicShiftExploratoryWitnessLedger</code>, <code>cyclic_shift_witness_quadratic_balance</code>, <code>cyclic_shift_witness_diff_sq_nonneg</code>, and <code>cyclic_shift_exploratory_recovery</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>, <code>scriptCommitSha = d704f443921c13d8784b9596ab759935d4d924a5</code>, <code>scriptHash = 4eb2afa633ca8746d20ab0222a78a41d73e277dc6132a4d1b3d4f66a6a76f479</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

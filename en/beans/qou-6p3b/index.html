@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:15:32Z">2026-08-24 14:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Scoped 2026-08-24 — full analysis in docs/audits/2026-08-24-qfac-dimq-threading-scope.md</h2>
-<p>Follow-on to <code>qou-wee5</code> (closed, #5646). <strong>The site count is the wrong unit.</strong></p>
+<p>Follow-on to <a href="../qou-wee5/"><code>qou-wee5</code></a> (closed, <a href="https://github.com/litlfred/qou/issues/5646">#5646</a>). <strong>The site count is the wrong unit.</strong></p>
 <h3>Measured (main @ b134176d93)</h3>
 <pre><code>191 call sites; 47 already pass q; 144 defaulted
 -11 generated qou-mass mirror (regenerated, never hand-edited)
@@ -1240,7 +1240,7 @@ of the 114 producer sites.</strong> Those edits change no number today.</p>
 <p><strong>So editing 133 call sites would leave the 11 exactly as they are.</strong></p>
 <h3>Known failure mode, already paid for</h3>
 <p>Forcing proton on a deliberately-muon producer creates a NEW straddle. Measured
-in #5634: <code>vhat_per_crossing_chain</code> moved 17 fields and flipped its own
+in <a href="https://github.com/litlfred/qou/issues/5634">#5634</a>: <code>vhat_per_crossing_chain</code> moved 17 fields and flipped its own
 <code>scalar_vs_matrix_agree</code> True -> False. It and <code>he3_tritium_cosh_asymmetry_diagnosis</code>
 were reverted to their own q, then moved 0. <strong>2 of the 12 are confirmed
 deliberately muon; the other 10 are unadjudicated.</strong></p>
@@ -1248,10 +1248,10 @@ deliberately muon; the other 10 are unadjudicated.</strong></p>
 <ul>
 <li><strong>B (API):</strong> optional forwarding <code>q</code> on <code>mass_at_3A_proper</code> /
 <code>hecke_characters</code> entry points, using the backwards-compatible shape proven
-in #5646. Required before A is even expressible for the 11.</li>
+in <a href="https://github.com/litlfred/qou/issues/5646">#5646</a>. Required before A is even expressible for the 11.</li>
 <li><strong>A (12 decisions):</strong> per producer — deliberately muon (pass its own q) or
 accidentally muon (migrate + regenerate)? 14 witnesses in scope. ALL the
-judgement lives here. <strong>Sequence behind #5500</strong> (muon anchor -> CODATA 2022,
+judgement lives here. <strong>Sequence behind <a href="https://github.com/litlfred/qou/issues/5500">#5500</a></strong> (muon anchor -> CODATA 2022,
 audit red, 53 witnesses) — it collides directly.</li>
 <li><strong>C (113 inert sites):</strong> mechanical, expect 0 fields moved, batch-sweep
 exception applies. <strong>Buys no correctness today</strong> — purely preventative against
@@ -1269,7 +1269,7 @@ run by design</strong>: <code>atomic_tr_m_mpfr_50dps</code> (dual-layer, one wit
 anchor-defining witness), <code>cross_check_trM_1ppb</code> ("L1 cross-check must run under
 the MUON q0 pin"). An independent evidence scan flagged the same three before I
 read that passage.</p>
-<p>Plus the two measured deliberate in #5634 (<code>vhat_per_crossing_chain</code>,
+<p>Plus the two measured deliberate in <a href="https://github.com/litlfred/qou/issues/5634">#5634</a> (<code>vhat_per_crossing_chain</code>,
 <code>he3_tritium_cosh_asymmetry_diagnosis</code>). <strong>5 of 12 settled; 7 open.</strong></p>
 <h3>The 7, measured under an anchor flip — RUN TWICE, identical both times</h3>
 <table>
@@ -1328,11 +1328,11 @@ muon or cross-anchor comparison, and binding is scale-cancelling. Measurement
 says <code>aoperator_a5_crosscheck</code> flips <code>/allPassed</code>, a BOOLEAN ASSERTION, under
 the anchor. That is the <code>vhat_per_crossing_chain</code> signature exactly.</p>
 <p><strong>Header silence is not evidence of accidental listing.</strong> Migrating it would
-have broken a producer's own consistency check — the same failure #5634 already
+have broken a producer's own consistency check — the same failure <a href="https://github.com/litlfred/qou/issues/5634">#5634</a> already
 paid for once.</p>
 <h3>Defensible action</h3>
 <p><strong>Migrate 2, hold 2, measure 3</strong> — not "migrate 6". Still sequenced behind
-PR #5500 (muon anchor -> CODATA 2022, audit red, 53 witnesses), which touches the
+<a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a> (muon anchor -> CODATA 2022, audit red, 53 witnesses), which touches the
 same witnesses.</p>
 <h2>CORRECTION: the anchor-flip verdicts on 5 of the 7 were UNSOUND (2026-08-24)</h2>
 <p>I ran all seven through <code>anchor_flip_straddle_audit</code> <strong>by explicit path</strong>, which
@@ -1416,7 +1416,7 @@ independent q, so the instrument does not apply to them. Killed the run.</p>
 none has a second layer. <code>aoperator_a5_crosscheck</code> should still be held for its
 assertion. The other four are free to migrate on the directive alone, with the
 usual per-producer witness diff.</p>
-<p>TRANCHE A — PR #5755 (draft), branch claude/tranche-a-proton-assertion-check-2026-08-25.</p>
+<p>TRANCHE A — <a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> (draft), branch claude/tranche-a-proton-assertion-check-2026-08-25.</p>
 <p>TWO COMMITS</p>
 <ol>
 <li>
@@ -1424,7 +1424,7 @@ usual per-producer witness diff.</p>
 what the anchor-flip test cannot: does this producer's OWN assertions
 still pass at the proton pin? Sound regardless of whether the producer
 carries a q of its own (the precondition 5 of my 7 earlier anchor-flip
-verdicts violated, #5721). Verdicts PASSES-AT-PROTON / FAILS-AT-PROTON /
+verdicts violated, <a href="https://github.com/litlfred/qou/issues/5721">#5721</a>). Verdicts PASSES-AT-PROTON / FAILS-AT-PROTON /
 NO-WITNESS / UNKNOWN; a timeout reports UNKNOWN, never a pass.</p>
 </li>
 <li>
@@ -1472,7 +1472,7 @@ that cannot run buys nothing. (Also corrects my earlier claim that one leg
 exceeded 1700s; on current main it exits in 2s.)</li>
 <li>block_swap_binding, gram_norm_binding_probe: UNKNOWN, >1500s. Need a real
 budget, not a verdict.</li>
-<li>Remainder of Tranche A sequenced behind #5500.
+<li>Remainder of Tranche A sequenced behind <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>.
 VERDICT 1 of 2 — block_swap_binding: UNKNOWN at 7200.33s (2026-08-25T12:40:30Z)</li>
 </ul>
 <p>Recorded in the checkpoint with elapsed seconds, so the next budget is chosen
@@ -1513,7 +1513,7 @@ row on its own, before spending another multi-hour block.</p>
 re-run at 4 h and lose another half day.</p>
 <p>=== ARC REVIEW after 1603 commits on main (2026-08-29) ===</p>
 <p>WHERE THE ARC STANDS</p>
-<p>PR #5755 is still OPEN and draft. Nothing in it has landed. Measured against
+<p><a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> is still OPEN and draft. Nothing in it has landed. Measured against
 main, not assumed:</p>
 <ul>
 <li>proton_pin_assertion_check.py is NOT on main (only anchor_flip_straddle_audit).</li>
@@ -1521,7 +1521,7 @@ main, not assumed:</p>
 <li>ideal_muon 35 -> 32 (siblings migrated 3), physical_proton -> 689.</li>
 <li>block_swap_binding, gram_norm_binding_probe: both still ideal_muon.</li>
 </ul>
-<p>So the cds3 drain (#5989, #5992, 18 producers) did NOT subsume Tranche A; it
+<p>So the cds3 drain (<a href="https://github.com/litlfred/qou/issues/5989">#5989</a>, <a href="https://github.com/litlfred/qou/issues/5992">#5992</a>, 18 producers) did NOT subsume Tranche A; it
 worked a disjoint set. No duplication, nothing of mine superseded.</p>
 <p>THE FINDING GOT SHARPER, NOT STALER</p>
 <p>Main ran a q0Anchor BACKFILL over 573 witnesses plus a flip-detector audit for
@@ -1534,17 +1534,17 @@ proton, allPassed True, 4/4 assertions. Reproduces.</p>
 <p>FIVE SIBLING COMMENTS LANDED. THREE CHANGED THE TOOL.</p>
 <ol>
 <li>
-<p>#5792 — ENV-BYPASS, the serious one. QOU_Q0_ANCHOR is only read by
+<p><a href="https://github.com/litlfred/qou/issues/5792">#5792</a> — ENV-BYPASS, the serious one. QOU_Q0_ANCHOR is only read by
 q_parameter. A producer that loads q-pinning-50-digit.witness.json itself
 gets MUON regardless, so the check would run it at muon, pass its muon-tuned
 assertions, and report PASSES-AT-PROTON. MEASURED: 17 of 32 ideal_muon stems.
-(#5792 says 7 of 13 — a different subset, not a disagreement.)
+(<a href="https://github.com/litlfred/qou/issues/5792">#5792</a> says 7 of 13 — a different subset, not a disagreement.)
 FIXED: new verdict UNSOUND-ENV-BYPASS, decided from source BEFORE running,
 0 s, cannot dirty the tree. Verified on cross_check_trM_1ppb.
 MY THREE VERDICTS ARE UNAFFECTED — all group A, checked not assumed.</p>
 </li>
 <li>
-<p>#5805 — read the VALUE not the DELTA. True->False, True->null and the field
+<p><a href="https://github.com/litlfred/qou/issues/5805">#5805</a> — read the VALUE not the DELTA. True->False, True->null and the field
 going absent are three findings in one shape. <code>is False</code> silently passed the
 last two. FIXED: <code>is not True</code>, splitting FAILS-AT-PROTON from UNCLEAR. Added
 NO-ASSERTIONS: a producer that writes a witness but asserts nothing
@@ -1552,20 +1552,20 @@ established nothing, and calling that PASSES was the same false reassurance
 one layer down.</p>
 </li>
 <li>
-<p>#5765 — asked for a citable artifact. My verdicts were in /tmp, which the
+<p><a href="https://github.com/litlfred/qou/issues/5765">#5765</a> — asked for a citable artifact. My verdicts were in /tmp, which the
 container reclaim duly took. FIXED: committed at
 computations/audits/proton-pin-assertion-verdicts.json with a READ_THIS_FIRST
 stating the soundness precondition, so it cannot be quoted without it.</p>
 </li>
 </ol>
 <p>ONE SIBLING INFERENCE IS WRONG, AND IT IS LOAD-BEARING</p>
-<p>#5765 reads <code>_PINS = {muon, proton}</code> in aoperator_a5_crosscheck as a two-pin
+<p><a href="https://github.com/litlfred/qou/issues/5765">#5765</a> reads <code>_PINS = {muon, proton}</code> in aoperator_a5_crosscheck as a two-pin
 COMPARISON PATH and asks whether this PR's migration broke it. There is no
 comparison path. _PINS is a reverse-lookup that DERIVES the stamp from the q
 the run actually used; the comment directly above it says "DERIVE the anchor
 label from the q0 this run actually used — never assert it." Two consequences:
-the migration breaks nothing, and this producer already does what #5699 is
-generalising, so it is on the RIGHT side of the stamp-vs-arithmetic gap #5765
+the migration breaks nothing, and this producer already does what <a href="https://github.com/litlfred/qou/issues/5699">#5699</a> is
+generalising, so it is on the RIGHT side of the stamp-vs-arithmetic gap <a href="https://github.com/litlfred/qou/issues/5765">#5765</a>
 raises rather than an instance of it.</p>
 <p>LONG-RUN STATE — the resumability earned itself</p>
 <p>The container was reclaimed mid-run. /tmp/qou-proton-pin-check/checkpoint.json
@@ -1575,11 +1575,11 @@ gram_norm is recorded PENDING, not UNKNOWN — it was interrupted at ~2100s whil
 on 3H, and an interrupted run measured nothing.</p>
 <p>NEXT, in the order I would take it:</p>
 <ol>
-<li>Land #5755. It is now even with main (merge resolved: main's manifest +
+<li>Land <a href="https://github.com/litlfred/qou/issues/5755">#5755</a>. It is now even with main (merge resolved: main's manifest +
 my one move; main's witness + a real re-run). Blocked only on merge
 permission.</li>
 <li>The 17 group-B stems are the REAL Tranche A blocker, not the two slow
-producers. Until they route through q_parameter (qou-aj91 mechanism 5)
+producers. Until they route through q_parameter (<a href="../qou-aj91/">qou-aj91</a> mechanism 5)
 their manifest entry is decorative and no assertion check can measure them.
 That is a bigger and more tractable target than another multi-hour run.</li>
 <li>gram_norm_binding_probe: restart from the checkpoint. Its per-isotope log
@@ -1588,7 +1588,7 @@ will pin the wall at a specific n, which block_swap's could not.</li>
 unfinished at 7181s (>378x). Instrument per-row timing or cost one
 non-identity row first.</li>
 </ol>
-<p>=== LANDED 2026-08-29 — PR #5755 merged to main as 8176c8270747 ===</p>
+<p>=== LANDED 2026-08-29 — <a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a> merged to main as 8176c8270747 ===</p>
 <p>Rebase-merged (AGENTS.md rule 8), 8 commits, 7 files. Live on main:</p>
 <ul>
 <li>aoperator_a5_crosscheck is in physical_proton (verified on the merged tree).</li>
@@ -1627,7 +1627,7 @@ quoting; the 17-of-32 env-bypass figure recorded above is a 2026-08-29
 measurement against a list that is moving.</p>
 <p>NEXT, unchanged in priority:</p>
 <ol>
-<li>The group-B env-bypass stems (qou-aj91) — until they route through
+<li>The group-B env-bypass stems (<a href="../qou-aj91/">qou-aj91</a>) — until they route through
 q_parameter their manifest entry is decorative and no assertion check can
 measure them. Bigger and more tractable than either slow producer.</li>
 <li>gram_norm_binding_probe — restart from the checkpoint; it is PENDING, not
@@ -1637,12 +1637,12 @@ unfinished at 7181s (>378x). Instrument per-row timing first.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>qfac/dim_q threading is q-deformation plumbing, not the Markov parameter. Keep
 open, re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8292, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8292">#8292</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

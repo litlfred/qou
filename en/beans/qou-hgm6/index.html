@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T02:45:28Z">2026-09-04 02:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:39Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while draining <code>qou-3f7a</code>'s q0-value drift (2026-09-04).</p>
+<p>Found while draining <a href="../qou-3f7a/"><code>qou-3f7a</code></a>'s q0-value drift (2026-09-04).</p>
 <h2>The finding</h2>
 <p>Five of the ten NEW-stale q0 sites were <strong>not stale witnesses at all</strong> — they are
 <strong>hardcoded retired-pin literals in the producers</strong>. The drift audit's own
@@ -1239,7 +1239,7 @@ still flagged the same files.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>probes/rho_f_categorical_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_f_categorical_probe.py"><code>probes/rho_f_categorical_probe.py</code></a></td>
 <td>145</td>
 <td><code>_mp.mpf("1.1099785955573347")</code></td>
 <td>mpmath — <strong>fixed</strong></td>
@@ -1251,7 +1251,7 @@ still flagged the same files.</p>
 <td>mpmath — <strong>fixed</strong></td>
 </tr>
 <tr>
-<td><code>probes/rho_binding_constancy_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_binding_constancy_probe.py"><code>probes/rho_binding_constancy_probe.py</code></a></td>
 <td>25</td>
 <td><code>1.10997859555733471</code></td>
 <td><strong>float64</strong></td>
@@ -1263,7 +1263,7 @@ still flagged the same files.</p>
 <td><strong>float64</strong></td>
 </tr>
 <tr>
-<td><code>probes/saddle_offset_zero_location_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/saddle_offset_zero_location_probe.py"><code>probes/saddle_offset_zero_location_probe.py</code></a></td>
 <td>80</td>
 <td>60-digit literal</td>
 <td><strong>float64</strong></td>
@@ -1299,7 +1299,7 @@ each needs its verdict re-checked, not just a green gate.</p>
 <h2>Not decided here</h2>
 <p>Two of them stamp <code>q0Anchor: independent</code> (<code>a3-magnitude-berezinian-crossterm</code>,
 <code>rho-f-categorical-probe</code>) while demonstrably carrying a q0 into their witness.
-That label is the subject of bean <code>qou-324i</code> (in-progress, sibling claim) and is
+That label is the subject of bean <a href="../qou-324i/"><code>qou-324i</code></a> (in-progress, sibling claim) and is
 deliberately left alone.</p>
 <h2>Also blocked, for different reasons</h2>
 <ul>
@@ -1307,16 +1307,16 @@ deliberately left alone.</p>
 measured >7200 s reaching atom 4 of 19, deuterium alone ≥7170 s.</li>
 <li><code>_deprecated/alpha-high-precision</code> — deprecated tree.</li>
 </ul>
-<h2>2026-11-16 — 50-dps Saddle-Offset Quadratic Root, Berezinian Lift, &#x26; rho_binding Constancy Formalized (PR #8169)</h2>
+<h2>2026-11-16 — 50-dps Saddle-Offset Quadratic Root, Berezinian Lift, &#x26; rho_binding Constancy Formalized (<a href="https://github.com/litlfred/qou/pull/8169">PR #8169</a>)</h2>
 <ul>
-<li><strong>Lean 4 formalization</strong> (<code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code>, <code>0</code> <code>sorry</code>):
+<li><strong>Lean 4 formalization</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code></a>, <code>0</code> <code>sorry</code>):
 <ul>
 <li><code>discriminant_193_rational_bracket</code> &#x26; <code>saddleQuadPoly_at_qQuadRoot_and_bounds</code>: proves <code>q_quad = (-9 + √193)/56 ∈ (0.087, 0.088)</code> is an exact root of <code>1 - 9q - 28q² = 0</code>.</li>
 <li><code>berezinianEvenLift_fit_and_residual</code>: proves zero-mixing lift <code>= 1</code>, exact surjectivity fit witness <code>B* = A(1 - r*)D C⁻¹</code>, and residual formula.</li>
 <li><code>rho_binding_mirror_mismatch_zero_of_universal</code>: proves mirror ratio cancellation under a single universal <code>α_M</code>.</li>
 </ul>
 </li>
-<li><strong>50-dps verification probe</strong>: <code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code> and <code>computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json</code> (PR <code>litlfred/qou#8169</code>, head <code>32d6039de208cfa3dab898932c88023a55ef3267</code>).</li>
+<li><strong>50-dps verification probe</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_normalisation_and_scale_bounds_probe.py"><code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json"><code>computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json</code></a> (PR <a href="https://github.com/litlfred/qou/issues/8169"><code>litlfred/qou#8169</code></a>, head <a href="https://github.com/litlfred/qou/commit/32d6039de208cfa3dab898932c88023a55ef3267"><code>32d6039de208cfa3dab898932c88023a55ef3267</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

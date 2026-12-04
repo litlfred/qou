@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T17:21:11Z">2026-08-09 17:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:52Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1265,7 +1265,7 @@ weighted sum of representation traces, and <code>wedderburn₄</code> supplies t
 representations. The blocker is that the weights live on <code>H4Carrier</code> over <code>ℝ</code>
 while <code>trM4</code> and <code>H4A</code> are over a generic <code>[CommRing R]</code> / <code>[Field K]</code> — a base-ring
 mismatch, not a mathematical one. Lifting the weights removes it.</p>
-<p>(Note qou-x64l offers a cheaper route to that same trace — transporting the
+<p>(Note <a href="../qou-x64l/">qou-x64l</a> offers a cheaper route to that same trace — transporting the
 proved ASCII cyclicity along the basis permutation. This bean is worth doing
 regardless: the <code>ℝ</code> pin is a §7c violation on its own terms, and every downstream
 <code>y_λ</code> result inherits it.)</p>
@@ -1311,7 +1311,7 @@ they only use squares-non-negative and positive coefficients.</p>
 <code>(0 : ℚ) &#x3C; H4.poincare (-3/7 : ℚ)</code>, the <code>ℝ</code> counterpart still working, and
 <code>H4.blockSym4</code> over both <code>ℚ</code> and <code>ℝ</code>.</p>
 <h3>Correction 1 — <code>LinearOrderedField</code> does not exist any more</h3>
-<p>This bean recommended <code>[LinearOrderedField K]</code>. In Mathlib rev <code>f897ebcf</code> that is
+<p>This bean recommended <code>[LinearOrderedField K]</code>. In Mathlib rev <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a> that is
 <strong>deprecated and no longer a class</strong>, so <code>[LinearOrderedField K]</code> is an invalid
 binder annotation. The spelling is</p>
 <pre><code class="language-lean">{K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -1334,10 +1334,10 @@ examples.</p>
 still worth doing where the genericity is load-bearing: <code>P</code> genuinely vanishes at
 roots of unity, so the hypothesis is real, and it is the shape <code>wedderburn₃/₄</code>
 already carry.</p>
-<h2>2026-11-17 — Generic-Ring H_4(q) Poincaré Factorisation &#x26; Block Projectors (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, PR #8223)</h2>
+<h2>2026-11-17 — Generic-Ring H_4(q) Poincaré Factorisation &#x26; Block Projectors (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, <a href="https://github.com/litlfred/qou/pull/8223">PR #8223</a>)</h2>
 <ul>
 <li>Formalized <code>qInt2</code>, <code>qInt3</code>, <code>qInt4</code>, <code>h4PoincareFactored</code>, <code>h4_poincare_invertible_of_qint_invertible</code>, and <code>h4_normalized_projector_idempotent</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
-<li>Commit: <code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></li>
+<li>Commit: <a href="https://github.com/litlfred/qou/commit/71263060fde5e0d5c09fecd66cf05ada5b6cd208"><code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></li>
 <li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

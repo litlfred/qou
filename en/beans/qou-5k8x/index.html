@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:26:32Z">2026-08-30 09:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>The mechanism behind qou-2364</h2>
-<p><code>qou-2364</code> found a witness recording a number no state of the repository
+<h2>The mechanism behind <a href="../qou-2364/">qou-2364</a></h2>
+<p><a href="../qou-2364/"><code>qou-2364</code></a> found a witness recording a number no state of the repository
 produces, and the cause turned out to be that its <strong>upstream inputs</strong> were
 regenerated while it was not. The obvious follow-up question is why no gate
 saw it. This is why.</p>
-<p><code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code> reads its upstream with a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_markov_trace_steps_4_5.py"><code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code></a> reads its upstream with a
 bare <code>json.load</code> and never calls <code>record_upstream</code> / <code>add_upstream</code>:</p>
 <pre><code>$ grep -cE "record_upstream|add_upstream" qbeta_markov_trace_steps_4_5.py
 0
@@ -1253,7 +1253,7 @@ fire here, because the value is a <em>string</em> by the time it lands.</p>
 witness without declaring it — <code>grep -l "json.load"</code> over <code>computations/</code>
 against the set that calls <code>record_upstream</code> would size it. Both halves are
 mechanical to detect; neither is currently detected.</p>
-<p>Found while draining <code>qou-26f2</code>: the tautology in this file was
+<p>Found while draining <a href="../qou-26f2/"><code>qou-26f2</code></a>: the tautology in this file was
 <code>computed=str(S_at_q0), expected=str(S_at_q0)</code>, which is what made a value
 loaded verbatim from an unrecorded upstream look like a verified computation.</p>
 <h2>RESOLVED 2026-08-30 — with an important correction to this bean's framing</h2>
@@ -1282,7 +1282,7 @@ has an edge to declare:</p>
 consume a witness without declaring it, and for each of those
 <code>witness_dependency_drift.py</code> is correct and blind simultaneously.</p>
 <h2>The consequence, which is the part worth keeping</h2>
-<p>This is the mechanism behind <code>qou-2364</code>. That witness recorded a number no
+<p>This is the mechanism behind <a href="../qou-2364/"><code>qou-2364</code></a>. That witness recorded a number no
 state of the repository produces, because its <strong>inputs</strong> were regenerated while
 it was not — and no gate saw it. <code>witness_staleness_triage.py</code> catches
 producers whose own <code>scriptHash</code> moved, which is a different axis and misses
@@ -1314,13 +1314,13 @@ question worth deciding: it would go red on 56% of the relevant corpus today.</p
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 51 Progress</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code>): replaced bare <code>json.load(open(...))</code> in <code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code> with <code>record_upstream</code> + <code>wb.add_upstream_records</code>, removed false-precision <code>sp.Float(..., 50)</code> padding on <code>tau_M_at_q0</code>, and regenerated <code>qbeta-markov-trace-steps-4-5.witness.json</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<a href="https://github.com/litlfred/qou/commit/fb4f6926d3f96fd99209ef3cb58128ff0ce2701b"><code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code></a>): replaced bare <code>json.load(open(...))</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_markov_trace_steps_4_5.py"><code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code></a> with <code>record_upstream</code> + <code>wb.add_upstream_records</code>, removed false-precision <code>sp.Float(..., 50)</code> padding on <code>tau_M_at_q0</code>, and regenerated <code>qbeta-markov-trace-steps-4-5.witness.json</code>.</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8186 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>7bdbcf1724</code> ("port #8186: ..."), which names this bean. Verified on main: <code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code> now calls <code>record_upstream</code>/<code>add_upstream</code> (3 sites), so the witness has its drift edge.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8186">#8186</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/7bdbcf1724"><code>7bdbcf1724</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8186">#8186</a>: ..."), which names this bean. Verified on main: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_markov_trace_steps_4_5.py"><code>computations/qbeta/qbeta_markov_trace_steps_4_5.py</code></a> now calls <code>record_upstream</code>/<code>add_upstream</code> (3 sites), so the witness has its drift edge.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

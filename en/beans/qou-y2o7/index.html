@@ -1225,7 +1225,7 @@ word = [(mpf(c), mpf(d), 0) for c, d in g0] + \
 </code></pre>
 <p>The comment states the cause outright. <code>chi_monotone_transfer.chi_all_lambda</code>
 is the <strong>monotone-only</strong> transfer kernel, so the word has to be monotone, so
-the generators are emitted grouped. The 2026-09-05 owner ruling (<code>qou-hu1f</code>)
+the generators are emitted grouped. The 2026-09-05 owner ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>)
 says the canonical intra-nucleon core is <strong>borromean</strong>, <code>(σ₀σ₁⁻¹)³</code>, which is
 non-monotone by construction:</p>
 <pre><code>grouped   (as built here)   gen sequence [0,0,0,0,0,0,0,1,1,1,1]
@@ -1279,7 +1279,7 @@ docstring validates against — <code>habiro-coefficients-atomic.witness.json</c
 τ_p = 1.14575969245730087 — is itself grouped-era, so the whole cluster is
 <em>internally consistent</em> in the superseded ordering. That is why no
 cross-check caught it.</p>
-<h2>Why the qou-hu1f sweep missed all of it</h2>
+<h2>Why the <a href="../qou-hu1f/">qou-hu1f</a> sweep missed all of it</h2>
 <p>Same selector gap as <code>binding_canonical</code>: the sweep selected witnesses whose
 producers reference <code>atom_braid_word_3A</code> by name. This subsystem reaches the
 nucleon braid through <code>hecke_core._PROTON_G0/_G1</code> instead, so it was invisible.
@@ -1290,7 +1290,7 @@ rather than obtained from its producer — but the gate looks for literal intege
 lists and this is assembled from named constants, so it does not fire.</p>
 <h2>Independent confirmation that borromean is the right target</h2>
 <p>Three structurally independent routes to canonical |tr_M(⁴He)| agree exactly
-once borromean nucleon inputs are used (<code>qou-hft3</code>):</p>
+once borromean nucleon inputs are used (<a href="../qou-hft3/"><code>qou-hft3</code></a>):</p>
 <pre><code>Wenzl bridge on atom_braid_word_3A(2,2)   0.0112374176597674215641995493744
 markov_trace_canonical (binding_canonical) 0.011237417659767421564199549374…
 closed_form_tau_M, bring_color_weighted    0.0112374176597674215641995493744
@@ -1332,19 +1332,19 @@ own word.</p>
 <code>habiro-coefficients-atomic.witness.json</code> carries the whole grouped chain
 (p 1.14575969, n 0.98774369, D 0.57517224, T 0.22931010, ³He 0.40376704) as
 <strong>symbolic <code>tr_M_in_q</code> polynomials</strong>, which looked like a hand re-derivation.
-It is not: its producer <code>habiro/habiro_coefficients_atomic.py</code> goes through
+It is not: its producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>habiro/habiro_coefficients_atomic.py</code></a> goes through
 <code>atom_canonical_crossings</code>, which defaults to borromean. The witness is dated
 <strong>2026-08-26</strong>, ten days before the ruling. It is a re-run, not a rewrite.</p>
 <p><strong>3. The published-content exposure is one file, and it quotes nothing.</strong>
 Of 17 consumers, 13 emit witnesses and exactly <strong>one</strong> is cited from a content
 block — <code>mass_table_comprehensive.py</code> from
-<code>brings-surface/inter-nucleon-channel-color-tube.md</code>, and that citation is a
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md"><code>brings-surface/inter-nucleon-channel-color-tube.md</code></a>, and that citation is a
 link in a source list. The block quotes no τ or mass figure that would move.
 The blast radius on the paper is, as far as this measurement goes, <strong>nil</strong>.</p>
 <h2>The one thing that will break, and it is not a bug</h2>
-<p><code>probes/nucleon_h3_marshalling_divergence_probe.py</code> asserts that
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py"><code>probes/nucleon_h3_marshalling_divergence_probe.py</code></a> asserts that
 <code>compute_tau_M_nucleon_H3</code> agrees with the habiro witness. That agreement is
-the 2026-08-26 fix (<code>qou-qu2w</code>) and it is an agreement between <strong>two grouped
+the 2026-08-26 fix (<a href="../qou-qu2w/"><code>qou-qu2w</code></a>) and it is an agreement between <strong>two grouped
 sources</strong>. Repoint one without the other and this probe goes red — correctly,
 but for the wrong reason, and it is the regression guard for a real earlier
 defect. Whichever option is chosen must move both together or give this probe a
@@ -1368,7 +1368,7 @@ surface as a diff — that is the sweep's job, but it is 13 diffs to read.</li>
 historical grouped value asks for it.</p>
 <ul>
 <li><strong>Everything A gets</strong>, plus: <code>nucleon_h3_marshalling_divergence_probe</code> passes
-<code>intra_order="grouped"</code> and keeps documenting the <code>qou-qu2w</code> agreement as a
+<code>intra_order="grouped"</code> and keeps documenting the <a href="../qou-qu2w/"><code>qou-qu2w</code></a> agreement as a
 live, green, <em>explicitly historical</em> check instead of becoming a false alarm.</li>
 <li><strong>Migration is reviewable per caller</strong> rather than all-at-once, and a caller
 that must not move can say so at its own call site with a reason.</li>
@@ -1384,7 +1384,7 @@ that without weakening the outcome.</li>
 <ul>
 <li><strong>Slowest, most individually revertible.</strong></li>
 <li><strong>Risk I would weigh heavily:</strong> two near-identical trace helpers coexisting is
-<em>exactly</em> the configuration that produced this bean's predecessor. <code>qou-qu2w</code>
+<em>exactly</em> the configuration that produced this bean's predecessor. <a href="../qou-qu2w/"><code>qou-qu2w</code></a>
 was a silent 15.3 % / 27.3 % divergence between two paths to the same nucleon
 trace that nobody compared for months. C recreates that shape deliberately.</li>
 </ul>
@@ -1394,7 +1394,7 @@ trace that nobody compared for months. C recreates that shape deliberately.</li>
 <li>I could not construct one. The nucleon word's core is <code>(σ₀σ₁⁻¹)³</code>; the
 non-commutation argument applies verbatim.</li>
 <li>Leaves production contradicting the ruling, and leaves the ⁴He result
-(<code>qou-hft3</code>) — where three independent routes agree only on borromean inputs —
+(<a href="../qou-hft3/"><code>qou-hft3</code></a>) — where three independent routes agree only on borromean inputs —
 contradicting the nucleon blocks feeding the rest of the mass table.</li>
 <li>Listed for completeness; I do not think it is defensible on the evidence.</li>
 </ul>
@@ -1410,7 +1410,7 @@ motivation, but it is evidence that the rest of the pipeline is already
 borromean and this helper is the odd one out.</p>
 <hr>
 <h2>Tested the habiro re-run — two things the options must account for</h2>
-<p>I ran <code>habiro/habiro_coefficients_atomic.py</code> to find out whether habiro is a
+<p>I ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py"><code>habiro/habiro_coefficients_atomic.py</code></a> to find out whether habiro is a
 re-run or a re-derivation, then reverted the output. It is a re-run, and it
 works — but not cleanly.</p>
 <p><strong>Good: the ordering change does not break the cyclotomic structure.</strong> Proton
@@ -1481,8 +1481,8 @@ reconcile two copies, then run 13 producers". Option C's staged migration looks
 worse under this finding, not better: a per-caller migration would hold the
 corpus in exactly this mixed state for the duration.</p>
 <hr>
-<h2>Precedent from <code>qou-cvky</code> (PR #6940, same day) — and why its sweep missed this</h2>
-<p>A sibling ran the 19 at-risk files from #6864 and found <strong>14 genuinely broken</strong>
+<h2>Precedent from <a href="../qou-cvky/"><code>qou-cvky</code></a> (<a href="https://github.com/litlfred/qou/pull/6940">PR #6940</a>, same day) — and why its sweep missed this</h2>
+<p>A sibling ran the 19 at-risk files from <a href="https://github.com/litlfred/qou/issues/6864">#6864</a> and found <strong>14 genuinely broken</strong>
 by the 2026-09-05 ordering ruling, via the same mechanism as this bean: a
 monotone-only χ kernel meeting a non-monotone canonical word. Their fix, in both
 breakage routes (4 callers of <code>chi_all_lambda_reduced_block</code>, 7 of bare
@@ -1511,7 +1511,7 @@ plausible-looking 50-dps number that is simply the superseded ordering.</p>
 <p>That inverts the sibling's lesson rather than contradicting it. Their prior
 ("symptom counts over-count") failed there because the symptom was the failure.
 Here there is no symptom, so a symptom-driven sweep undercounts to zero — the
-same blind spot that hid this from the <code>qou-hu1f</code> witness sweep and from
+same blind spot that hid this from the <a href="../qou-hu1f/"><code>qou-hu1f</code></a> witness sweep and from
 <code>binding_canonical</code>. Three sweeps, three different selectors, all blind to a
 producer that quietly builds its own word.</p>
 <p><strong>The general lesson for the remaining audit:</strong> a selector keyed on <em>breakage</em>
@@ -1558,19 +1558,19 @@ as a historical escape hatch, not a choice.</p>
 <p>Routing to the dispatcher is also <strong>faster</strong>, not a cost: at H₃ the general path
 is <code>d_λ ≤ 2</code> and needs no transfer set-up (steady-state 0.7 ms per nucleon).</p>
 <h2>The probe that had to keep its historical question</h2>
-<p><code>probes/nucleon_h3_marshalling_divergence_probe.py</code> passes
-<code>intra_order="grouped"</code> explicitly. Its subject is the <code>qou-qu2w</code> marshalling
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py"><code>probes/nucleon_h3_marshalling_divergence_probe.py</code></a> passes
+<code>intra_order="grouped"</code> explicitly. Its subject is the <a href="../qou-qu2w/"><code>qou-qu2w</code></a> marshalling
 defect and its target is a grouped-era habiro artifact; its own <code>chain</code> is built
 monotone and traced with the monotone-only kernel. Taking the new default would
 have swung <code>marshalled</code> to 0.629/0.475 against a 1.146/0.988 target and reported
 a 45 % divergence — a false alarm on a regression guard. It still agrees at
 <strong>1.4e-50</strong>.</p>
-<p>This is exactly the case option B existed for, and the same pattern <code>qou-cvky</code>
+<p>This is exactly the case option B existed for, and the same pattern <a href="../qou-cvky/"><code>qou-cvky</code></a>
 applied to <code>reduced_block_kernel</code>.</p>
 <h3>A stale assertion that re-run surfaced</h3>
 <p>While there, the probe's third assertion was <code>he4_ratio_matches_the_observed_2p157</code>,
 <code>expected="2.157"</code> — the ratio between the <strong>broken</strong> marshalled path and the
-correct one. <code>qou-qu2w</code> fixed that marshalling on 2026-08-26, so the ratio has
+correct one. <a href="../qou-qu2w/"><code>qou-qu2w</code></a> fixed that marshalling on 2026-08-26, so the ratio has
 been 1.0 ever since and the assertion has been <em>failing on success</em>. The
 committed witness recorded 2.1566 with <code>passed: true</code> and the producer has not
 reproduced it for eleven days.</p>
@@ -1583,7 +1583,7 @@ red when the defect is fixed. Worth a standing note somewhere.)</p>
 <p>A default run recomputes only p and n and <strong>merge-preserves</strong> D/T/³He, which
 produces the mixed-ordering witness this bean warned about. The merge-preserve
 is not a bug — it exists because a numpy-less container once replaced all three
-atoms with error stubs (<code>qou-lrnd</code>) — so it must not be removed. Forced full
+atoms with error stubs (<a href="../qou-lrnd/"><code>qou-lrnd</code></a>) — so it must not be removed. Forced full
 scope instead:</p>
 <pre><code>HABIRO_WITH_DEUTERON=1 HABIRO_WITH_A3=1 python3 habiro/habiro_coefficients_atomic.py
 </code></pre>
@@ -1643,14 +1643,14 @@ Habiro coefficients stay exact integers (up to 17 of them) and
 integrality broken, it would have been evidence against applying the ruling
 here. D/T/³He now match the canonical chain exactly.</p>
 <h2>The duplicate witness</h2>
-<p><code>qou-mass/src/qou_mass/habiro-coefficients-atomic.witness.json</code> is a byte
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/habiro-coefficients-atomic.witness.json"><code>qou-mass/src/qou_mass/habiro-coefficients-atomic.witness.json</code></a> is a byte
 duplicate that the producer does not write; <code>_path_bridge.witness_path</code> resolves
-to <code>computations/habiro/</code>. Synced so it cannot become a stale grouped fork
+to <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a>. Synced so it cannot become a stale grouped fork
 (sha256 now identical again). Left in place rather than deleted — removing it is
 a separate call about that package's data layout.</p>
 <hr>
 <h2>Summary of Changes</h2>
-<p>Option B implemented, swept, and landed (<code>a4909014a56</code>, <code>016ca698caa</code>).</p>
+<p>Option B implemented, swept, and landed (<a href="https://github.com/litlfred/qou/commit/a4909014a56"><code>a4909014a56</code></a>, <a href="https://github.com/litlfred/qou/commit/016ca698caa"><code>016ca698caa</code></a>).</p>
 <ul>
 <li><strong><code>compute_tau_M_nucleon_H3</code></strong> takes its word from <code>atom_braid_word_3A</code> and
 its characters from <code>chi_all_lambda_any</code>, with
@@ -1658,10 +1658,10 @@ its characters from <code>chi_all_lambda_any</code>, with
 historical escape hatch. Verified against both frames to every digit.</li>
 <li><strong>Three call sites legitimately ask for <code>grouped</code></strong>, each because its whole
 comparison lives in that frame: <code>nucleon_h3_marshalling_divergence_probe</code>
-(guards the <code>qou-qu2w</code> fix against a grouped-era habiro target),
+(guards the <a href="../qou-qu2w/"><code>qou-qu2w</code></a> fix against a grouped-era habiro target),
 <code>qbeta_delta_vs_deltaTbeta_settled_probe</code> (its own word, its pre/post-fix pin,
 and its paper closed forms are all grouped), and — from the sibling arc —
-<code>reduced_block_kernel</code> (<code>qou-cvky</code>). That is precisely what B was chosen for.</li>
+<code>reduced_block_kernel</code> (<a href="../qou-cvky/"><code>qou-cvky</code></a>). That is precisely what B was chosen for.</li>
 <li><strong>habiro</strong> forced to full scope (<code>HABIRO_WITH_DEUTERON=1 HABIRO_WITH_A3=1</code>):
 all five entries fresh and uniformly borromean, Habiro coefficients still
 exact integers (9/9/14/17/17), reconstruction identity still closing. The
@@ -1677,7 +1677,7 @@ it computes. Before this, <code>deuteron_from_scratch_ledger</code> said 0.57517
 <p>Three things fixed that were not the task but blocked or falsified it:</p>
 <ol>
 <li><code>nucleon_h3_marshalling_divergence_probe</code> asserted <code>== 2.157</code>, the ratio of
-the <strong>broken</strong> path to the correct one — it asserted the defect <code>qou-qu2w</code>
+the <strong>broken</strong> path to the correct one — it asserted the defect <a href="../qou-qu2w/"><code>qou-qu2w</code></a>
 fixed on 2026-08-26, so it had been failing on success and its committed
 green witness had been unreproducible for eleven days. Re-pointed to verify
 the fix holds (<code>== 1.0</code>), with 2.157 kept as the historical symptom.</li>
@@ -1689,7 +1689,7 @@ an inlined copy of a shared computation is how the two paths drift apart.</li>
 </ol>
 <h2>Follow-ups opened</h2>
 <ul>
-<li><strong><code>qou-eddc</code></strong> — exactly one of the three per-block χ closed forms, <code>(2,1)</code>,
+<li><strong><a href="../qou-eddc/"><code>qou-eddc</code></a></strong> — exactly one of the three per-block χ closed forms, <code>(2,1)</code>,
 is ordering-dependent, and it is the only 2-dimensional block. The <code>(q²−1)</code>
 vanishing and its leading coefficient −1/2 survive, so nothing downstream is
 affected; one polynomial needs restating.</li>
@@ -1701,10 +1701,10 @@ never raised because it built its own word. A value-keyed selector (a
 grouped-era τ_p is recognisable, as <code>y_lambda_convention_c_fingerprint_audit</code>
 argues for conventions) is the thing that would find any remaining siblings.
 Not attempted here.</p>
-<h2>The selector this bean asks for now exists — PR #6960</h2>
+<h2>The selector this bean asks for now exists — <a href="https://github.com/litlfred/qou/pull/6960">PR #6960</a></h2>
 <p>The closing section names the general lesson: a selector keyed on BREAKAGE
 finds the loud cases, and the ordering ruling's silent cases construct their
-own input. <code>computations/audits/self_built_braid_word_audit.py</code> keys on
+own input. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_built_braid_word_audit.py"><code>computations/audits/self_built_braid_word_audit.py</code></a> keys on
 provenance instead — for every chi-kernel call site it resolves where the word
 argument came from.</p>
 <pre><code>62 call sites:  43 CANONICAL   3 SELF_BUILT   6 INHERITED   10 OTHER
@@ -1715,7 +1715,7 @@ ordering, since the ruling's word is non-monotone by construction.</p>
 <p><strong>It finds nothing this bean did not already name, and that is the point.</strong>
 The two distinct source files are <code>closed_form_tau_M</code> (this bean's subject)
 and <code>nucleon_h3_marshalling_divergence_probe</code> (which this bean already says
-needs the explicit grouped pin); the third is the generated qou-mass mirror of
+needs the explicit grouped pin); the third is the generated <a href="../qou-mass/">qou-mass</a> mirror of
 the first. So the useful output is the NEGATIVE: <strong>there is no fourth silent
 case.</strong> Previously unmeasured, and an unmeasured 'probably nothing else' is
 what let this class survive three sweeps.</p>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-cds3. Surfaced by the proton migration (PR #5992), which had to
+<p>Parent: <a href="../qou-cds3/">qou-cds3</a>. Surfaced by the proton migration (<a href="https://github.com/litlfred/qou/pull/5992">PR #5992</a>), which had to
 DEFER two producers because of it.</p>
 <h2>What is wrong</h2>
 <p>Two producers compute in float64 and it is not a display cast:</p>
@@ -1263,7 +1263,7 @@ ratchet on such a field as evidence the arithmetic is exact.</p>
 <code>chi_lambda_braid_mpf(shape, signed_word, q_value=None, dps=None)</code> returning
 an mpmath.mpf directly. For the determinants, an mpmath det over the exact
 seminormal matrices replaces np.linalg.det.</p>
-<h2>Why it was NOT done in PR #5992</h2>
+<h2>Why it was NOT done in <a href="https://github.com/litlfred/qou/pull/5992">PR #5992</a></h2>
 <p>It changes the COMPUTE PATH, so every value in both witnesses moves — not just
 the three at the boundary. That is a larger and scientifically different change
 than an anchor re-pin, and mixing it into the migration diff would make the
@@ -1273,12 +1273,12 @@ blast-radius check.</p>
 <h2>What unblocks when this lands</h2>
 <p>chi_lambda_he4_full_partition_table and gram_matrix_seminormal_h6 can then
 migrate to physical_proton, completing the direct-reader set (18 of 20 landed
-in #5992).</p>
+in <a href="https://github.com/litlfred/qou/issues/5992">#5992</a>).</p>
 <p>Downstream care: chi_lambda_he4_full_partition_table sorts and takes ratios on
 <code>abs_chi</code> (lines 185-192) and prints with <code>:>+18.6f</code>, so an mpf conversion must
 keep a sortable numeric internally and serialize with <code>_precision.fmt</code> at write
 time rather than casting at the point of use.</p>
-<h2>2026-08-29 — FIXED (PR #6001), and it completed the cds3 direct-reader set</h2>
+<h2>2026-08-29 — FIXED (<a href="https://github.com/litlfred/qou/pull/6001">PR #6001</a>), and it completed the cds3 direct-reader set</h2>
 <h3>The fix</h3>
 <p><code>mp.det</code> is LU-based and runs directly on the mpmath matrices these already
 are — the determinants never needed the numpy round trip. The h6 site's comment
@@ -1317,16 +1317,16 @@ consumer <code>probe_option_e_h6_entry_point.py</code> also needed <code>mp.mpf(
 <h3>What it unblocked, and a finding in its own right</h3>
 <p>Both deferred producers migrated to proton: <strong>20 of 20 direct readers done.</strong></p>
 <p>And the migration exposed that <strong>the source edit for
-chi_lambda_he4_full_partition_table had been on main since #5992 doing
+chi_lambda_he4_full_partition_table had been on main since <a href="https://github.com/litlfred/qou/issues/5992">#5992</a> doing
 NOTHING</strong> — the stem sat in <code>ideal_muon</code>, so <code>q_parameter</code> resolved muon and
-the witness kept stamping muon under migrated source. This is #5992's
+the witness kept stamping muon under migrated source. This is <a href="https://github.com/litlfred/qou/issues/5992">#5992</a>'s
 "half the change is a no-op" finding, observed live rather than reasoned about.</p>
 <p><code>gram_matrix_seminormal_h6</code> was the mirror: in NEITHER list, so correct by the
 runtime DEFAULT rather than by declaration. Now declared explicitly.</p>
 <h2>FOLLOW-UP LANDED 2026-08-29 — the condition numbers, and my own incomplete report</h2>
 <p>Closed as 'dets + characters drained' with the h6 condition numbers deferred as
 "needs an mpmath SVD, a genuinely separate change". mpmath has <code>svd_r</code>; it was a
-small change. Commit <code>6e08f1f570</code>.</p>
+small change. Commit <a href="https://github.com/litlfred/qou/commit/6e08f1f570"><code>6e08f1f570</code></a>.</p>
 <p><strong>h6 residue 59 -> 2.</strong> The 2 are <code>compute_time_s</code> at h3 and h6 and STAY: wall-clock
 is a genuine float64 measurement, and padding it to 50 digits with <code>fmt</code> is exactly
 what the float64-padding ratchet forbids. Draining them trades one gate for another.</p>

@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <li><code>specht_gram_diag</code> (diagonal Gram entry = |C_T|): <strong>PROVED</strong> (sorry-free candidate,
 hand-audit; LSP not available in sandbox). Lines 716–790.</li>
 <li><code>specht_gram_orthogonal</code> (off-diagonal = 0): <strong>one honest sorry</strong> (Sagan 2.4.7 gap).
-Tracked separately in bean <code>qou-tup9</code>.</li>
+Tracked separately in bean <a href="../qou-tup9/"><code>qou-tup9</code></a>.</li>
 <li><code>specht_form_nondegenerate</code> (full Gram argument): <strong>fully written</strong> (lines 823–892),
 depends on both gram lemmas. Once <code>specht_gram_orthogonal</code> is proved, the whole
 chain becomes sorry-free.</li>
@@ -1278,8 +1278,8 @@ no dominance core, no <code>standardBasis</code>.</li>
 coordinate matrix <code>Mz</code> is an integer matrix
 (<code>SpechtBaseChange.polytabloid_apply_eq_intCast</code>).</li>
 <li><strong><code>det (Mz Mzᵀ) ≠ 0</code> in <code>k</code>.</strong> <code>RankMinor.exists_selector_det_ne_zero</code>
-(bean qou-ut3p) turns ℚ-independence of the rows into a nonzero maximal
-minor; <code>CauchyBinet.det_gram_map_ne_zero</code> (bean qou-8yph) turns that into
+(bean <a href="../qou-ut3p/">qou-ut3p</a>) turns ℚ-independence of the rows into a nonzero maximal
+minor; <code>CauchyBinet.det_gram_map_ne_zero</code> (bean <a href="../qou-8yph/">qou-8yph</a>) turns that into
 the Gram determinant being nonzero in <code>k</code>. <strong>This is the step that reaches
 ℂ</strong>: Cauchy–Binet writes <code>det (Mz Mzᵀ) = Σ_f (det Mz_f)²</code>, a sum of squares
 of <em>integers</em>, so the positivity lives in ℤ and <code>k</code> is never ordered.</li>
@@ -1307,12 +1307,12 @@ machinery step (iii) called for. The hypothesis stays <code>[Field k] [CharZero 
 <tr>
 <td><code>QOU.MathlibExt.CauchyBinet</code></td>
 <td>rectangular Cauchy–Binet + the ℤ→k Gram transfer</td>
-<td>qou-8yph</td>
+<td><a href="../qou-8yph/">qou-8yph</a></td>
 </tr>
 <tr>
 <td><code>QOU.MathlibExt.RankMinor</code></td>
 <td>independent rows ⇒ nonzero maximal minor</td>
-<td>qou-ut3p</td>
+<td><a href="../qou-ut3p/">qou-ut3p</a></td>
 </tr>
 <tr>
 <td><code>QOU.MathlibExt.GramNondegenerate</code></td>

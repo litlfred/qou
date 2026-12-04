@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T09:08:06Z">2026-09-06 09:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:05Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1251,7 +1251,7 @@ verdict, and it does not set the failure flag. I misread it as a failure for
 several turns; the discriminator is the <code>⚠</code> lines and the exit code.</li>
 </ol>
 <h2>NINTH false axiom — <code>KnotOperatorEnergy.shadowPrice_canonical</code> (same class, refactored)</h2>
-<p><code>climax-volume-mass/knot-operator-energy-unique.lean</code>. Plain structure with
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean"><code>climax-volume-mass/knot-operator-energy-unique.lean</code></a>. Plain structure with
 <code>shadowPrice : R</code> free; the axiom asserted two records agreeing on
 <code>partition</code> and <code>q</code> share it. Refuted by <code>⟨[],0,0,none⟩</code> vs <code>⟨[],0,1,none⟩</code>.
 <strong>Third docstring in this family to name its own defect</strong> — <em>"requires ... a
@@ -1278,18 +1278,18 @@ zero axioms; check-sidecars exit 0.</p>
 not an open-ended class. That is a cheaper and far more specific detector than
 the over-quantification rules, because it keys on the author having ALREADY
 noticed the defect and written it down.</p>
-<h2>The class surface (2026-09-07, PR #6987)</h2>
+<h2>The class surface (2026-09-07, <a href="https://github.com/litlfred/qou/pull/6987">PR #6987</a>)</h2>
 <p>Two measurements, opposite directions, both new.</p>
-<p><strong>Vacuity — clean negative.</strong> <code>scripts/lean-class-hypothesis-vacuity-probe.py</code>
+<p><strong>Vacuity — clean negative.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-class-hypothesis-vacuity-probe.py"><code>scripts/lean-class-hypothesis-vacuity-probe.py</code></a>
 deletes the instance binder and asks Lean for the conclusion unaided:
 <strong>0 of 27 scored provable</strong> (FAIL=27, SKIP=14, NOBASE=0). The same question on
-the axiom surface found 8 of 112 (#6933). So the conditional-class surface is
+the axiom surface found 8 of 112 (<a href="https://github.com/litlfred/qou/issues/6933">#6933</a>). So the conditional-class surface is
 not vacuous — its problem is visibility.</p>
 <p><code>NOBASE=0</code> is what makes that usable: every probe compiles the file UNCHANGED
 first, since a red baseline fails in the direction that reads as "the class is
 load-bearing". The 14 SKIPs are the explicit-structure-argument idiom, which
 has no instance binder and is also the idiom that does not hide.</p>
-<p><strong>Reach — 8 paper claims.</strong> <code>scripts/lean-self-assuming-content-join.py</code> joins
+<p><strong>Reach — 8 paper claims.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-content-join.py"><code>scripts/lean-self-assuming-content-join.py</code></a> joins
 the 41 self-assuming declarations against every <code>lean.ref</code> in <code>content/</code>:
 8 blocks of provable kind (1 theorem, 6 propositions, 1 corollary, <strong>zero
 conjectures</strong>); 7 carry no §3b-cond item-3 banner signal.</p>
@@ -1302,23 +1302,23 @@ three shows honest §3b-cond carriers. Field count does not decide it.</p>
 honesty — <code>sw-period-residue-sum</code> scores NO BANNER over the most scrupulous
 narrative in the set, and <code>prop:quantum-observable-universe-exists</code> turned out
 to carry a worked narrative proof over four cited axiom lemmas.</p>
-<p>Audit: <code>docs/audits/2026-09-07-self-assuming-projection-reaches-the-paper.md</code></p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-self-assuming-projection-reaches-the-paper.md"><code>docs/audits/2026-09-07-self-assuming-projection-reaches-the-paper.md</code></a></p>
 <p><strong>Still open:</strong> the opaque-operator disposition (now five, spanning
 <code>IwahoriHeckeAPI.lean</code> and the vertex-algebra file) needs an author decision.
 Follow-up tranche: read the seven no-banner blocks one at a time and add
 §3b-cond item-3 banners where genuinely absent — a <code>.md</code> repair, not Lean.</p>
-<h2>The banner tranche (2026-09-07, PR #7011)</h2>
+<h2>The banner tranche (2026-09-07, <a href="https://github.com/litlfred/qou/pull/7011">PR #7011</a>)</h2>
 <p>Read the eight projection-backed paper claims one at a time. <strong>Five repaired,
 three deliberately left.</strong></p>
 <p><strong>The discriminator the corpus already had, and I should have used first.</strong>
-<code>qou-z9ws</code> / <code>2026-08-30-sizing-the-self-assuming-projection-drain.md</code>: a
+<a href="../qou-z9ws/"><code>qou-z9ws</code></a> / <code>2026-08-30-sizing-the-self-assuming-projection-drain.md</code>: a
 projection is the legitimate Mathlib accessor idiom ONLY when something BUILDS
 the bundle. Measured on all eight carriers: <strong>0 builders, every one</strong>. So none
 is the accessor idiom — each is a paper claim of provable kind resting on a
 hypothesis nothing in the corpus has ever witnessed.</p>
 <p><strong>41 vs 112 reconciled</strong>, neither correcting the other: 112 = <code>genuine</code>
 verdicts in the vacuity review ledger (of 191) on 2026-08-30; 41 = raw scanner
-candidates today, post-<code>e674c94003</code>. Different populations, different dates.</p>
+candidates today, post-<a href="https://github.com/litlfred/qou/commit/e674c94003"><code>e674c94003</code></a>. Different populations, different dates.</p>
 <p><strong>Repaired:</strong> <code>thm:strong-multiplicativity</code> (the <code>.md</code> asserted, verbatim, the
 claim its own Lean docstring says the accessor does not establish — seven
 weeks side by side); <code>prop:categorical-self-duality</code> (and its Lean docstring's
@@ -1337,15 +1337,15 @@ line-anchored inhabitation grep returns 0 for EVERY carrier including the
 known-inhabited controls — this corpus writes instance headers across four
 lines with the result type last — and a 0 reads as "uninhabited", the
 interesting answer. Caught by a control on <code>SkeinMultisetInvariant</code>, read by
-hand an hour earlier. <code>scripts/lean-carrier-inhabited-check.py</code> scans
+hand an hour earlier. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-carrier-inhabited-check.py"><code>scripts/lean-carrier-inhabited-check.py</code></a> scans
 declarations, and refuses to report if its control goes missing.</p>
-<h3>Census + ledger triage (same tranche, PR #7011)</h3>
-<p><strong>Census replaces the sample.</strong> <code>qou-z9ws</code> checked 12 of 112 and found 0
+<h3>Census + ledger triage (same tranche, <a href="https://github.com/litlfred/qou/pull/7011">PR #7011</a>)</h3>
+<p><strong>Census replaces the sample.</strong> <a href="../qou-z9ws/"><code>qou-z9ws</code></a> checked 12 of 112 and found 0
 legitimate, stating a 25 % ceiling at 95 %. Checking a carrier takes seconds,
 so: <strong>41 candidates, 37 carriers, 11 inhabited / 26 uninhabited = 30 %.</strong> Its
 caution was well calibrated; its sample's zero was not representative.</p>
 <p><strong>But 30 % is an UPPER BOUND, not the legitimate rate</strong> — inhabitation is
-necessary, not sufficient, and <code>qou-z9ws</code>'s adjudicator exists to separate
+necessary, not sufficient, and <a href="../qou-z9ws/"><code>qou-z9ws</code></a>'s adjudicator exists to separate
 Fact-wrappers and degenerate slices from substantive instances. The <strong>0/8</strong> on
 the paper-facing subset is untouched: an uninhabited carrier fails the
 necessary condition outright.</p>
@@ -1357,10 +1357,10 @@ and are pending only on a moved file sha. Split: <strong>9 uninhabited</strong> 
 <code>genuine</code> needs only the byte-identity check), <strong>2 inhabited</strong>
 (<code>shell_closure_monotone</code>, <code>he4_strong_duality_value</code> — real adjudication),
 <strong>3</strong> the <code>:= ivar.field</code> resolver cannot reach.</p>
-<h3>Ledger drain (PR #7036) — queue to zero, and my cost estimate was wrong in KIND</h3>
+<h3>Ledger drain (<a href="https://github.com/litlfred/qou/pull/7036">PR #7036</a>) — queue to zero, and my cost estimate was wrong in KIND</h3>
 <p><code>proof-no-self-assuming-projection</code>: <strong>41 genuine / 20 legit / 0 needs-agent.</strong></p>
 <p><code>file_sha</code> is <code>sha256(whole file)[:12]</code>, so any edit anywhere expires every
-verdict in the file. <code>scripts/lean-vacuity-ledger-reverify.py</code> compares the
+verdict in the file. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuity-ledger-reverify.py"><code>scripts/lean-vacuity-ledger-reverify.py</code></a> compares the
 DECLARATION at the recorded revision against HEAD: <strong>14/14 IDENTICAL</strong>, 0
 changed. Every expiry was collateral, so all fourteen prior readings are
 restored with a dated RE-VERIFIED line.</p>
@@ -1369,7 +1369,7 @@ signal was the wrong tool: the question was never "what is the verdict" but
 "does the old verdict still apply".</p>
 <p><strong>Tension flagged, not overturned.</strong> Four restored <code>legit</code> verdicts sit on
 carriers with ZERO builders (<code>sdp_lp_projection</code>, both <code>CatDescendedInputs</code>
-ones, <code>jet_prolongation_C</code>) while qou-z9ws's rule says legitimate ONLY when
+ones, <code>jet_prolongation_C</code>) while <a href="../qou-z9ws/">qou-z9ws</a>'s rule says legitimate ONLY when
 something builds the bundle. One-directional: <code>genuine</code> on an inhabited carrier
 is fine (necessary, not sufficient); <code>legit</code> on an uninhabited one is not.</p>
 <p><strong>Author decision, framed in Addendum 5</strong> with options/costs/risks and a
@@ -1379,7 +1379,7 @@ that <code>Group</code> has instances and <code>JetProlongationQOU</code> has no
 nothing is decided: the flags stay and nothing moves. My judgement: narrow the
 rule to hypothesis carriers — but it changes another agent's measured
 criterion, so it is not mine to make.</p>
-<h2>HeckeAnyonicSubstrate — both carriers closed (PR #7357, 2026-09-14)</h2>
+<h2>HeckeAnyonicSubstrate — both carriers closed (<a href="https://github.com/litlfred/qou/pull/7357">PR #7357</a>, 2026-09-14)</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 7</strong>; <code>total_defects</code> 70 -> 68; review ledger 321 -> 319.
 Grepping the audit run for <code>HeckeAnyonic</code> now returns nothing.</p>
 <p><strong>Four defects, two of them not in the ledger.</strong></p>
@@ -1391,7 +1391,7 @@ equation <code>(T_{s_i} - q)(T_{s_i} + 1) = 0</code>, and CONSUMED by
 field's own docstring had already named as the blocker.</li>
 <li><strong>The <code>.ts</code> lean.ref pointed at a DELETED declaration.</strong> Not flagged
 anywhere. <code>qou:QOU.IwahoriHecke.Tw.HeckeAnyonicSubstrate</code> was removed
-2026-09-05 by the <code>qou-k4oq</code> retraction; the manifest was never updated.</li>
+2026-09-05 by the <a href="../qou-k4oq/"><code>qou-k4oq</code></a> retraction; the manifest was never updated.</li>
 <li>Content stub deleted (§0a shadowing stub) — also the same-namespace
 duplicate the sibling-divergence audit reports.</li>
 <li>File header enumerated "observation-functor compatibility", which no field
@@ -1407,7 +1407,7 @@ q, already in local/lean-generation). Encoding more fields will not change it:
 the conjecture's content is EXHAUSTION, and exhaustion cannot be stated by a
 class whose INSTANCE chooses <code>NormalForm</code>. Fixing it means making
 <code>NormalForm</code>/<code>braidAction</code> caller-supplied parameters — the <code>DimMasterPentagon</code>
-shape from #6671 — a class-arity change reaching <code>KazhdanLusztigClassicalLimit</code>,
+shape from <a href="https://github.com/litlfred/qou/issues/6671">#6671</a> — a class-arity change reaching <code>KazhdanLusztigClassicalLimit</code>,
 <code>RootOfUnityMTCTruncation</code> and <code>lusztig-canonical-basis-q-eq-1</code>.</p>
 <p><strong>Two TRAPs measured this session, both about the tooling, not the corpus:</strong></p>
 <ul>
@@ -1424,9 +1424,9 @@ shrink (350 -> 321) was an explicit <code>33 deleted</code> commit. Prune by han
 <p><strong>Remaining 7:</strong> HadronFibreEmbedding, DegreeZeroDatum, RungRule,
 TransferMatrixEigenphase (ledger <code>legit</code> — leave), KnotOperator,
 BringPeriodSublattice, TannakaKreinReconstruction.</p>
-<h2>BringPeriodSublattice / magic-numbers-bring (PR #7359, 2026-09-14)</h2>
+<h2>BringPeriodSublattice / magic-numbers-bring (<a href="https://github.com/litlfred/qou/pull/7359">PR #7359</a>, 2026-09-14)</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 8</strong> on main's base (the 8 still holds BOTH
-HeckeAnyonicSubstrate carriers, fixed on #7357 and not yet in main). Combined
+HeckeAnyonicSubstrate carriers, fixed on <a href="https://github.com/litlfred/qou/issues/7357">#7357</a> and not yet in main). Combined
 once both land: <strong>6</strong>.</p>
 <p><strong>The ledger flagged the SMALLER half again.</strong> It flags
 <code>structure BringPeriodSublattice</code>'s two universe-<code>Prop</code> fields
@@ -1458,15 +1458,15 @@ file and its <code>.ts</code>/<code>.jsonld</code>, not just the flagged field.<
 because <code>rank</code> is a free <code>Nat</code> field. A conditional theorem can be vacuous
 for a reason that has nothing to do with the conjecture it cites.</p>
 <p><strong>Branch hygiene note:</strong> I cut this branch from the HeckeAnyonicSubstrate
-branch by mistake, so #7359 initially carried #7357's six commits.
+branch by mistake, so <a href="https://github.com/litlfred/qou/issues/7359">#7359</a> initially carried <a href="https://github.com/litlfred/qou/issues/7357">#7357</a>'s six commits.
 Rebased <code>--onto origin/main</code> and force-pushed before any review. Check
 <code>git diff --name-only origin/main...HEAD</code> after <code>git checkout -b</code>.</p>
 <p><strong>Remaining 6</strong> (post-both-merges): HadronFibreEmbedding, DegreeZeroDatum,
 RungRule, TransferMatrixEigenphase (ledger <code>legit</code> — leave), KnotOperator,
 TannakaKreinReconstruction.</p>
-<h2>KnotOperator / universal-ilp-algorithm (PR #7359, 2026-09-14)</h2>
+<h2>KnotOperator / universal-ilp-algorithm (<a href="https://github.com/litlfred/qou/pull/7359">PR #7359</a>, 2026-09-14)</h2>
 <p><code>proof-claims-unencoded</code> <strong>8 -> 7</strong> on this branch (PR running total 9 -> 7;
-combined with #7357 once both land: <strong>5</strong>).</p>
+combined with <a href="https://github.com/litlfred/qou/issues/7357">#7357</a> once both land: <strong>5</strong>).</p>
 <p><strong>THIRD time the flagged field was the smaller half.</strong> And this one shows why
 "is the field consumed?" is the WRONG test: <code>is_knot : Prop</code> WAS read —
 <code>universal_ilp</code> had <code>K.is_knot AND ...</code> — but reading a field whose value the
@@ -1488,7 +1488,7 @@ choice. Author's call.</p>
 <p><strong>Remaining 5</strong> (post-both-merges): HadronFibreEmbedding, DegreeZeroDatum,
 RungRule, TransferMatrixEigenphase (ledger <code>legit</code> — leave),
 TannakaKreinReconstruction.</p>
-<h2>HadronFibreEmbedding (PR #7360, 2026-09-14) — the ledger said FIXED and it was not</h2>
+<h2>HadronFibreEmbedding (<a href="https://github.com/litlfred/qou/pull/7360">PR #7360</a>, 2026-09-14) — the ledger said FIXED and it was not</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 8</strong> on main's base. With all three PRs landed: <strong>4</strong>.</p>
 <p><strong>A ledger entry saying <code>FIXED</code> is not evidence the carrier is clean.</strong> This
 entry read <code>FIXED 2026-09-07</code> / <code>dead-field-removed</code> and the carrier kept
@@ -1520,7 +1520,7 @@ still gets no constraint.</li>
 data and encodes NONE of the four conditions it advertises.</p>
 <p><strong>Remaining 3</strong> (post-all-three-merges): DegreeZeroDatum, RungRule,
 TannakaKreinReconstruction. (<code>TransferMatrixEigenphase</code> is ledger <code>legit</code>.)</p>
-<h2>DegreeZeroDatum (PR #7360, 2026-09-14) — the capstone proved nothing, and I was wrong about it</h2>
+<h2>DegreeZeroDatum (<a href="https://github.com/litlfred/qou/pull/7360">PR #7360</a>, 2026-09-14) — the capstone proved nothing, and I was wrong about it</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 7</strong> on this branch. With all three PRs landed: <strong>3</strong>.</p>
 <p><strong>I had called this carrier "a legitimate use". The ledger was right; I was
 wrong.</strong> Machine-checked before touching it:</p>
@@ -1561,7 +1561,7 @@ is the only thing that distinguished a real result from a stale-olean artifact
 here.</p>
 <p><strong>Remaining 2</strong> (post-all-three-merges): RungRule, TannakaKreinReconstruction.
 (TransferMatrixEigenphase is ledger <code>legit</code>.)</p>
-<h2>RungRule (PR #7360, 2026-09-14) — the property is NOT expressible in Lean</h2>
+<h2>RungRule (<a href="https://github.com/litlfred/qou/pull/7360">PR #7360</a>, 2026-09-14) — the property is NOT expressible in Lean</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 6</strong> on this branch. With all three PRs: <strong>2</strong>.</p>
 <p><code>substrate_derived : Prop</code> was dead (written once as <code>True</code> by
 <code>depthBasedRule</code>, read nowhere). But the interesting part is WHY it was
@@ -1575,20 +1575,20 @@ wearing the same name.</p>
 <p><strong>Generalisable test before reaching for the parameterise hammer: is the
 property EXTENSIONAL?</strong> If it is about the definition/provenance/syntax rather
 than the value, no Lean encoding exists and the honest home is a source audit.
-This corpus already runs that shape — <code>scripts/precision-gates.sh</code> carries a
+This corpus already runs that shape — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> carries a
 no-free-parameter certificate. Recorded in the docstring so nobody "restores"
 the field.</p>
 <p><strong>Scope discipline, stated for consistency:</strong> removal keeps <code>RungRule n</code>s
 arity, so <code>DeltaLambda</code>, <code>DeuteronVerification</code> and <code>CrystalDeltaLambdaScaffold</code>
 are untouched. Parameterising would have reached all three — which is exactly
-why I DECLINED to parameterise <code>HeckeAnyonicSubstrate</code> on #7357. Same boundary,
+why I DECLINED to parameterise <code>HeckeAnyonicSubstrate</code> on <a href="https://github.com/litlfred/qou/issues/7357">#7357</a>. Same boundary,
 applied the same way: in-file removal of a measured-dead field is corpus-derived
 (the <code>HadronFibreEmbedding</code> precedent); a 3-consumer arity change is the
 authors call.</p>
 <p>Consumers verified, not assumed: shadow sweep <code>rebuild=3</code>, 3x EXIT=0.</p>
 <p><strong>Remaining 1</strong>: TannakaKreinReconstruction. (TransferMatrixEigenphase is
 ledger <code>legit</code> and stays.)</p>
-<h2>TannakaKreinReconstruction (PR #7360, 2026-09-14) — I predicted wrong, and the LEDGER was the defect</h2>
+<h2>TannakaKreinReconstruction (<a href="https://github.com/litlfred/qou/pull/7360">PR #7360</a>, 2026-09-14) — I predicted wrong, and the LEDGER was the defect</h2>
 <p><code>proof-claims-unencoded</code> <strong>9 -> 5</strong> on this branch. With all three PRs: <strong>1</strong>
 (TransferMatrixEigenphase, ledger <code>legit</code>, stays).</p>
 <p><strong>I predicted this would follow the arc pattern (flagged field = smaller half).
@@ -1625,10 +1625,10 @@ makes an already-written justification machine-readable. Audit label: "honestly
 framed; tracked not counted".</p>
 <p>SCOPE: verified Mathlib Rep needs [Monoid G]; did NOT exhaustively establish
 that no other Mathlib route states terminality.</p>
-<p><strong>qou-9yt9 proof-claims-unencoded arc is now COMPLETE</strong> at 1 remaining, which
+<p><strong><a href="./">qou-9yt9</a> proof-claims-unencoded arc is now COMPLETE</strong> at 1 remaining, which
 is ledger-<code>legit</code> and correctly stays.</p>
 <h2>MEASURED: 52 of 318 ledger verdicts predate the revision they cite (2026-09-14)</h2>
-<p>New script <code>scripts/lean-vacuity-ledger-freshness-audit.py</code>. MEASUREMENT ONLY —
+<p>New script <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuity-ledger-freshness-audit.py"><code>scripts/lean-vacuity-ledger-freshness-audit.py</code></a>. MEASUREMENT ONLY —
 the re-verify tool is not changed and the ledger is not edited.</p>
 <p>Invariant: <code>reviewed_at >= authored-time of the earliest revision whose content hashes to file_sha</code>. A verdict cannot have been made against a revision that did
 not yet exist.</p>
@@ -1654,8 +1654,8 @@ file at 21bac468c6 is exactly f5b88ba3250d.</p>
 <p><strong>OPEN DECISION (owner).</strong> Whether <code>lean-vacuity-ledger-reverify.py</code> should
 enforce this invariant, and what to do with the 52 + 174. Not taken here — it is
 someone elses tool and a re-adjudication sweep is a change, not a measurement.</p>
-<h2>Sibling coordination with #7361 — verified non-collision (2026-09-14)</h2>
-<p>A different agent's PR #7361 (<code>claude/vh1o-second-arm-verdicts-2026-09-14</code>) widens the
+<h2>Sibling coordination with <a href="https://github.com/litlfred/qou/issues/7361">#7361</a> — verified non-collision (2026-09-14)</h2>
+<p>A different agent's <a href="https://github.com/litlfred/qou/pull/7361">PR #7361</a> (<code>claude/vh1o-second-arm-verdicts-2026-09-14</code>) widens the
 audit script's second <code>exempt_reason</code> arm (<code>"derivation pending"</code> alongside
 <code>"triage pending"</code>) and writes 13 adjudications. It flagged possible overlap on all
 three of my PRs. <strong>Measured, both directions, no collision:</strong></p>
@@ -1670,15 +1670,15 @@ promotes under their change.</li>
 added/changed, <strong>0</strong> touching my four carriers. Theirs are the q-NS / vortex /
 root-of-unity / cosimplicial family; mine are the seven <code>Prop</code>-carrier keys. Clean union.</li>
 </ol>
-<p>Replied once on #7361 with the measurement and the merge protocol (re-run the audit,
+<p>Replied once on <a href="https://github.com/litlfred/qou/issues/7361">#7361</a> with the measurement and the merge protocol (re-run the audit,
 never hand-merge the generated witness).</p>
 <p><strong>One stale figure left uncorrected, deliberately.</strong> My own auto-<code>/coordinate</code> comment on
-#7357 quotes the combined <code>proof-claims-unencoded</code> residual as <strong>4</strong>; it is now <strong>1</strong>
+<a href="https://github.com/litlfred/qou/issues/7357">#7357</a> quotes the combined <code>proof-claims-unencoded</code> residual as <strong>4</strong>; it is now <strong>1</strong>
 (TannakaKrein closed afterwards). The three PR bodies — the read-first durable artifacts —
 carry the live figures, so three correction comments would be noise.</p>
 <h2>ARC LANDED — all three PRs merged 2026-09-14, and the predicted figure held exactly</h2>
-<p>Owner gave the merge word; #7357, #7359, #7360 are on <code>main</code> as <code>42f9215581</code>,
-<code>a73425a3f4</code>, <code>d45e2686ce</code>.</p>
+<p>Owner gave the merge word; <a href="https://github.com/litlfred/qou/issues/7357">#7357</a>, <a href="https://github.com/litlfred/qou/issues/7359">#7359</a>, <a href="https://github.com/litlfred/qou/issues/7360">#7360</a> are on <code>main</code> as <a href="https://github.com/litlfred/qou/commit/42f9215581"><code>42f9215581</code></a>,
+<a href="https://github.com/litlfred/qou/commit/a73425a3f4"><code>a73425a3f4</code></a>, <a href="https://github.com/litlfred/qou/commit/d45e2686ce"><code>d45e2686ce</code></a>.</p>
 <p><strong><code>proof-claims-unencoded</code> 9 → 1</strong>, verified by running the audit <strong>on <code>main</code> itself</strong>
 after merging rather than trusting the pre-merge runs. The surviving 1 is
 <code>TransferMatrixEigenphase</code> (<code>QOU/QBeta/EigenphaseCarrierVacuity.lean</code>), verdict <code>legit</code> —
@@ -1697,20 +1697,20 @@ was identical three times: three-way diff against the merge base with a HARD ASS
 zero intersection in del/del, mod/mod, ourmod/theirdel, ourdel/theirmod and add/add, then
 apply ours onto theirs. 330 → 328 → 325. The assertion never fired — but it is what makes
 the union a verification rather than a hope, and it is cheap.</p>
-<p><strong>3. A new conflict class: the shared bean itself.</strong> #7359 and #7360 both conflicted on
-THIS file, because #7357 carried its own appends into <code>main</code> first. Resolved as a
+<p><strong>3. A new conflict class: the shared bean itself.</strong> <a href="https://github.com/litlfred/qou/issues/7359">#7359</a> and <a href="https://github.com/litlfred/qou/issues/7360">#7360</a> both conflicted on
+THIS file, because <a href="https://github.com/litlfred/qou/issues/7357">#7357</a> carried its own appends into <code>main</code> first. Resolved as a
 chronological append-union (theirs, then ours), with the section list printed and checked
-after each resolve — 16 sections, none dropped. <code>scripts/bean-append-merge.py</code> exists for
-this but is on the unmerged #7350, so it was done by hand.</p>
+after each resolve — 16 sections, none dropped. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> exists for
+this but is on the unmerged <a href="https://github.com/litlfred/qou/issues/7350">#7350</a>, so it was done by hand.</p>
 <p><strong>4. The audit dirties a witness that is not yours.</strong> Every run of
-<code>lean-vacuity-axiom-audit.ts</code> rewrites <code>computations/witness-raw-float64-audit.witness.json</code>
+<code>lean-vacuity-axiom-audit.ts</code> rewrites <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a>
 (ratchet 981 → 978 dirty). That is another arc's drain — restore it, never commit it. A
 blanket <code>git checkout -- computations/</code> was safe ONLY because these branches own nothing
 there, confirmed before each use; on a branch that owns files there it deletes them.</p>
 <h3>Status: this bean stays IN-PROGRESS</h3>
 <p>The three PRs are landed and verified, but this bean is a long-running arc covering more
 than them, and two decisions raised during the arc are still open and recorded on
-<code>qou-a30t</code> (another agent's bean, deliberately not taken over):</p>
+<a href="../qou-a30t/"><code>qou-a30t</code></a> (another agent's bean, deliberately not taken over):</p>
 <ul>
 <li><strong>(a)</strong> the ledger-freshness invariant <code>reviewed_at >= commit-time(file_sha)</code> — 52 of 318
 verdicts predate the revision they cite, 174 carry no <code>reviewed_at</code> at all;</li>
@@ -1722,21 +1722,21 @@ only to <code>k = 3</code>.</li>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <hr>
-<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — PR #8154)</h2>
+<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8154">PR #8154</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<a href="https://github.com/litlfred/qou/commit/ffb527fcd5e3aac0c7b00570fecb3e6dded50749"><code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code></a>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
 <li><strong>New sorry-free Lean 4 module <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/ConfinementLevelFiltration.lean</code>:</strong>
 <ul>
 <li>Formalises anti-monotonicity (<code>FiltrationMinLevel.le_of_imp</code>) and equivalence invariance (<code>FiltrationMinLevel.eq_of_iff</code>) of the minimum valid <code>ConfinementLevel</code> under filtration inclusion ($V_1 \subseteq V_2 \implies \ell_{\min}(V_2) \le \ell_{\min}(V_1)$), upward-closure characterisation (<code>FiltrationMinLevel.valid_iff_level_le</code>), functional-parameter shadow-price uniqueness (<code>IndexedShadowPrice.shadowPrice_unique</code>) vs the explicit counterexample for an unconstrained field (<code>unconstrainedShadowPrice_not_canonical</code>), and multi-step <code>DressedParticle</code> shell-chain level invariance (<code>LevelPreservingChain.level_eq</code>).</li>
 </ul>
 </li>
-<li><strong>Wired all orphaned sorry-free arc modules into <code>folio/quantum-observable-universe/lean/QOU.lean</code>:</strong>
+<li><strong>Wired all orphaned sorry-free arc modules into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>:</strong>
 <ul>
 <li>Added <code>QOU.Information.GeometryOfIncompleteness</code>, <code>QOU.OptionE.RungSelection</code>, <code>QOU.BraidKnot.HeckeAnyonicSubstrate</code>, and <code>QOU.BraidKnot.ConfinementLevelFiltration</code> to <code>QOU.lean</code> so all 12 modules in the <code>ConfinementLevel</code> / <code>DressedParticle</code> arc are reachable from the top-level umbrella and verified 100% sorry-free and axiom-free (<code>qou_9yt9_all_12_modules_sorry_and_axiom_free</code> and <code>qou_9yt9_all_12_modules_wired_in_QOU_umbrella</code> PASS).</li>
 </ul>
 </li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #7382 (0a5a2486ae5).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/7382">PR #7382</a> (0a5a2486ae5).</p>
 
 
 </section>

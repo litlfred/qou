@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T06:38:32Z">2026-09-05 06:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T08:32:31Z">2026-11-20 08:32 UTC</time></td></tr>
     </tbody></table>
@@ -1274,7 +1274,7 @@ reproduce exactly (<code>+1.090306...</code>, <code>-0.155601...</code>, <code>-
 — a genuine pre-existing float64 leak landing in <code>prediction_MeV_50dps</code>
 for the p/n rows (hence <code>938.2720894273243</code>, 16 digits, in a 50dps
 column). It feeds the L2 dashboard and the p/n route has an open
-adjudication (<code>qou-khue</code>). NOT silenced with a false <code>float64-ok</code>; the
+adjudication (<a href="../qou-khue/"><code>qou-khue</code></a>). NOT silenced with a false <code>float64-ok</code>; the
 gate still reports it.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Truncating the emitted <code>tr_M</code> digits to what is real (D publishes 60 from
 a 14-digit computation). Witness/schema change, one code consumer, no
@@ -1289,18 +1289,18 @@ which has no markers; the live AUTO block is in
 <code>recursive-atom-knot-atlas-registry.md</code>. Its dry-run footer also disagrees
 with the committed .md on method and link prefix.</li>
 </ul>
-<h2>2026-11-15 — 50-dps D-row transfer routing, p/n 50-dps lift, and atlas renderer fix (<code>litlfred/qou#7995</code>)</h2>
+<h2>2026-11-15 — 50-dps D-row transfer routing, p/n 50-dps lift, and atlas renderer fix (<a href="https://github.com/litlfred/qou/issues/7995"><code>litlfred/qou#7995</code></a>)</h2>
 <ul>
 <li>Per owner ruling <code>Q-AVTQ-1 = 1</code>:
 <ul>
-<li>Routed the <code>D</code> (<code>A = 2</code>) row in <code>computations/canonical_mass_table_extended.py</code> through the 50-dps transfer-matrix path <code>tr_m_atom_zn</code> (matching <code>A >= 3</code>), lifting <code>tr_M_q0_canonical_50dps</code> on the <code>D</code> row from 16-digit <code>complex128</code> (<code>0.1519683392042316303185...</code>) to 50+ dps (<code>0.151968339204231607592665697751066141271240964655247542840855</code>).</li>
+<li>Routed the <code>D</code> (<code>A = 2</code>) row in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass_table_extended.py"><code>computations/canonical_mass_table_extended.py</code></a> through the 50-dps transfer-matrix path <code>tr_m_atom_zn</code> (matching <code>A >= 3</code>), lifting <code>tr_M_q0_canonical_50dps</code> on the <code>D</code> row from 16-digit <code>complex128</code> (<code>0.1519683392042316303185...</code>) to 50+ dps (<code>0.151968339204231607592665697751066141271240964655247542840855</code>).</li>
 <li>Removed the <code>float(...)</code> truncation on <code>nucleon_mass_mev(species)</code> (eliminating the I8 float64 leak in <code>canonical_mass_table_extended.py</code>) and formatted <code>prediction_MeV_50dps</code> on <code>p, n</code> at 50 dps via <code>fmt(pred, dps=50)</code>.</li>
-<li>Repointed <code>ATLAS_MD</code> in <code>computations/atlas_render_canonical_table.py</code> to <code>recursive-atom-knot-atlas-registry.md</code>, stripped the obsolete <code>/folio-assistant/</code> URL prefix, updated the nucleon mass footer attribution to <code>canonical_mass.nucleon_mass_mev()</code>, and re-rendered the table.</li>
+<li>Repointed <code>ATLAS_MD</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atlas_render_canonical_table.py"><code>computations/atlas_render_canonical_table.py</code></a> to <code>recursive-atom-knot-atlas-registry.md</code>, stripped the obsolete <code>/folio-assistant/</code> URL prefix, updated the nucleon mass footer attribution to <code>canonical_mass.nucleon_mass_mev()</code>, and re-rendered the table.</li>
 </ul>
 </li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/7995"><code>litlfred/qou#7995</code></a> (commit <code>4552d3620d0f14bf058a5a7031606034f7a2a6be</code>, signed <code>ready:</code> comment <a href="https://github.com/litlfred/qou/pull/7995#issuecomment-6901100726"><code>#issuecomment-6901100726</code></a>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/7995"><code>litlfred/qou#7995</code></a> (commit <a href="https://github.com/litlfred/qou/commit/4552d3620d0f14bf058a5a7031606034f7a2a6be"><code>4552d3620d0f14bf058a5a7031606034f7a2a6be</code></a>, signed <code>ready:</code> comment <a href="https://github.com/litlfred/qou/pull/7995#issuecomment-6901100726"><code>#issuecomment-6901100726</code></a>).</li>
 </ul>
-<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch A):</strong> in-progress → completed. Work commit 4552d3620d0 is on main.</p>
+<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, <a href="https://github.com/litlfred/qou/pull/8542">PR #8542</a> batch A):</strong> in-progress → completed. Work commit 4552d3620d0 is on main.</p>
 
 
 </section>

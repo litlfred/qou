@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why the current pair factor cannot be repaired by convention</h2>
-<p>From <code>qou-1pig</code>: the isovector term <code>f_pp - f_nn = h</code> is forced EXACTLY by the
+<p>From <a href="../qou-1pig/"><code>qou-1pig</code></a>: the isovector term <code>f_pp - f_nn = h</code> is forced EXACTLY by the
 Hecke skein relation <code>sigma - sigma^-1 = q - 1/q</code> under the identification
 <code>p |-> positive crossing, n |-> negative crossing</code>. No <code>pn_convention</code> touches
 it. So the thing to revisit is the identification itself.</p>
@@ -1229,7 +1229,7 @@ Isospin is an <strong>SU(2) doublet</strong>, and pair states decompose as</p>
 <p>The triplet members are DEGENERATE under isospin symmetry -- that is what makes
 <code>f_pp = f_nn</code> -- and the singlet is the distinguished channel. A Z/2 grading
 cannot produce a triplet/singlet decomposition; it produces exactly the wrong
-parity, which is what qou-1pig measures (isovector / isoscalar = 1454).</p>
+parity, which is what <a href="../qou-1pig/">qou-1pig</a> measures (isovector / isoscalar = 1454).</p>
 <h2>The machinery is already in the file, one function above the bug</h2>
 <p><code>closed_form_tau_M.wenzl_weights_h2</code> gives the H_2(q) Wedderburn decomposition
 <code>2 (x) 2 = (2) (+) (1,1)</code> -- literally the isospin <code>3 (+) 1</code>:</p>
@@ -1269,12 +1269,12 @@ evidence.</li>
 Then A=3 and A=4 with the AME targets held out until the assignment is fixed --
 tuning the assignment against the anchors would be a fit, and the three-calibration
 discipline review will catch it.</p>
-<p>Parent: qou-1pig (the parity defect), qou-brng (the extensive term).</p>
+<p>Parent: <a href="../qou-1pig/">qou-1pig</a> (the parity defect), <a href="../qou-brng/">qou-brng</a> (the extensive term).</p>
 <hr>
 <h1>🛑 REFUTED, and by the corpus's own charge conjugation (2026-08-30)</h1>
 <p>Owner: <em>"derive the irrep-isospin assignment"</em>. It cannot be derived, because
 <strong>it cannot exist</strong>. Lean, sorry-free, lean-direct exit 0:
-<code>QOU/MassTheory/PairIsospinAssignment.lean</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairIsospinAssignment.lean"><code>QOU/MassTheory/PairIsospinAssignment.lean</code></a>.</p>
 <h2>The argument</h2>
 <p><code>shell-schur-weyl-self-duality-proof.md</code> <strong>step 4</strong> fixes what charge
 conjugation IS on the Hecke side, in the corpus's own words:</p>
@@ -1305,7 +1305,7 @@ and <code>f_nn = z - h</code>:</p>
 <pre><code>tr(Phi(sigma)) = h - z = -0.40362773835082593616 = **-f_nn**
 </code></pre>
 <p><strong>So C(f_pp) = -f_nn, not +f_nn.</strong> Residual exactly 0.0. That missing sign is
-the whole of the pair layer's parity defect measured in qou-1pig.</p>
+the whole of the pair layer's parity defect measured in <a href="../qou-1pig/">qou-1pig</a>.</p>
 <p>And <code>charge_symmetric_iff</code>: <code>f_pp = f_nn</code> <strong>iff h = 0</strong>, i.e. iff <code>q = 1/q</code>.
 <strong>The framework buys its q-deformation and its charge asymmetry with the same
 parameter and cannot have one without the other.</strong></p>
@@ -1343,7 +1343,7 @@ C sends <code>sigma |-> h - sigma</code>, whose trace is <code>-f_nn</code>, not
 <p>A repair has to change that identification, and the corpus's architecture says
 where the isospin SU(2) actually lives: <strong>level 4</strong>. Whether a level-3 quantity
 can inherit charge symmetry from a level-4 structure is the open question, and
-it is qou-brng's neighbour, not its duplicate.</p>
+it is <a href="../qou-brng/">qou-brng</a>'s neighbour, not its duplicate.</p>
 <h2>Strengthened: the refutation now lives INSIDE the corpus's own carrier</h2>
 <p>Corpus-grepped my own new file and found <code>QOU/BraidKnot/ShellSchurWeylSelfDuality.lean</code>
 already formalises the proof I was arguing from -- a <code>structure</code> with

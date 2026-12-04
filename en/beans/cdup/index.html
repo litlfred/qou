@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T11:00:00Z">2026-08-16 11:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:11:06Z">2026-11-28 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while adding a sixth — caught in review of my own PR (#5205, bean <code>wpdb</code>).</p>
+<p>Found while adding a sixth — caught in review of my own PR (<a href="https://github.com/litlfred/qou/issues/5205">#5205</a>, bean <a href="../wpdb/"><code>wpdb</code></a>).</p>
 <p><code>(c.2 : ℤ) - (c.1 : ℤ)</code> — the content / diagonal index of a Young-diagram cell —
 is defined <strong>verbatim</strong> in five places under four names:</p>
 <table>
@@ -1249,7 +1249,7 @@ is defined <strong>verbatim</strong> in five places under four names:</p>
 </tr>
 <tr>
 <td><code>QOU.BraidKnot.cellContent</code></td>
-<td><code>BraidKnot/TwoFiltrationBridge.lean</code> (mine, #5205)</td>
+<td><code>BraidKnot/TwoFiltrationBridge.lean</code> (mine, <a href="https://github.com/litlfred/qou/issues/5205">#5205</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1271,7 +1271,7 @@ existing names as deprecated aliases. Low priority — nothing is wrong, it is
 duplicated effort — but it will keep growing: this arc added one copy without
 anybody noticing until a grep for something else turned it up.</p>
 <hr>
-<h2>2026-08-16 — corrected: nine copies, not five, and one is a real clash (#5205)</h2>
+<h2>2026-08-16 — corrected: nine copies, not five, and one is a real clash (<a href="https://github.com/litlfred/qou/issues/5205">#5205</a>)</h2>
 <p><strong>I undercounted and mis-named.</strong> The list above covers only the tuple form
 <code>(c : ℕ × ℕ)</code>. The same arithmetic also appears <strong>curried</strong> as <code>(i j : _)</code> in
 four more places, and two of the five names above are wrong.</p>
@@ -1312,10 +1312,10 @@ four more places, and two of the five names above are wrong.</p>
 fully-qualified name</em> — <code>QOU.BraidKnot.cellContent</code> — at incompatible
 signatures (<code>ℕ × ℕ → ℤ</code> vs <code>ℤ → ℤ → ℤ</code>): the library file
 <code>BraidKnot/TwoFiltrationBridge.lean</code> and the standalone content-block sibling
-<code>mass-theory/jucys-murphy-central-elements-qou.lean</code>. They compile today only
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.lean"><code>mass-theory/jucys-murphy-central-elements-qou.lean</code></a>. They compile today only
 because the sibling is never co-imported; anything importing both is a <strong>hard
 duplicate-declaration error</strong>, not a shadowing nuisance. My rename in
-<code>84a9aefdc</code> created that while dodging the milder problem — I traded down.</p>
+<a href="https://github.com/litlfred/qou/commit/84a9aefdc"><code>84a9aefdc</code></a> created that while dodging the milder problem — I traded down.</p>
 <h2>Drain progress</h2>
 <ul>
 <li><strong>Home built.</strong> <code>QOU.MathlibExt.YoungDiagramCells</code> — <code>content</code>, <code>arm</code>, <code>leg</code>,
@@ -1343,7 +1343,7 @@ over-claim. The <code>StandardYoungTableau</code> divergence is tracked as <em>"
 numSYT(BraidKnot) = numStandardYoungTableaux — the two StandardYoungTableau
 structures differ (BraidKnot 0-indexed entry+zero_off+inj_on; SSYT-wrapper BijOn
 Icc 1 card). Needs an SYT-type equiv (index shift + SSYT wrap), ~50-100 lines.
-Blocks numSYT=numSYTenum∘rowLens (qou-ftmf)"</em>, plus several neighbours. Do not
+Blocks numSYT=numSYTenum∘rowLens (<a href="../qou-ftmf/">qou-ftmf</a>)"</em>, plus several neighbours. Do not
 open a second one.</p>
 <p><strong>Naming trap worth recording.</strong> That bean's phrase "Mathlib SSYT-wrapper" means
 <code>QOU/Mathlib/StandardYoungTableau.lean</code> — the <strong>in-repo</strong> namespace that mimics
@@ -1480,7 +1480,7 @@ file then — the bridges make it a rewrite rather than a re-proof.</p>
 <h3>The one thing that WAS worth fixing, and is fixed</h3>
 <p>The genuine hazard was never the duplication — it was the <strong>same-name /
 incompatible-signature clash</strong> on <code>QOU.BraidKnot.cellContent</code>, which I created
-in <code>84a9aefdc</code>. <strong>Verified resolved:</strong> that name is now declared exactly once
+in <a href="https://github.com/litlfred/qou/commit/84a9aefdc"><code>84a9aefdc</code></a>. <strong>Verified resolved:</strong> that name is now declared exactly once
 in the tree (the standalone sibling <code>jucys-murphy-central-elements-qou.lean</code>);
 the library-side copy went when <code>TwoFiltrationBridge</code> migrated onto
 <code>YoungDiagramCells</code>. The other two <code>cellContent</code>s sit in
@@ -1489,7 +1489,7 @@ clash.</p>
 <p>So: hazard fixed, lemma-sharing delivered, cosmetic dedup declined with the
 numbers on the table.</p>
 <hr>
-<h2>2026-08-24 — the claim "no name clash" is now falsified, one level up (bean <code>qou-j7ln</code>)</h2>
+<h2>2026-08-24 — the claim "no name clash" is now falsified, one level up (bean <a href="../qou-j7ln/"><code>qou-j7ln</code></a>)</h2>
 <p>The <code>content</code> duplication propagates to <strong><code>axialDistance</code></strong>, and there it does
 bite. Two constants:</p>
 <table>
@@ -1537,7 +1537,7 @@ have to cover <code>axialDistance</code> too, and the failure mode is now a conf
 silent <code>rw</code> failure rather than only duplicated effort.</p>
 <hr>
 <h2>2026-08-24 (drain, part 4) — re-measured from the tree; the count was understated a THIRD time</h2>
-<p>PR #5704. I measured the duplication myself rather than reading it off this
+<p><a href="https://github.com/litlfred/qou/pull/5704">PR #5704</a>. I measured the duplication myself rather than reading it off this
 record, per the standing instruction not to trust it. Good thing: <strong>ten</strong>
 reachable <code>content</code> copies in the library tree, not eight.</p>
 <h3>Four copies were never recorded anywhere</h3>
@@ -1589,7 +1589,7 @@ unrecorded <code>content</code> copy above, and it bridges — one lemma per bra
 <code>dite</code>, plus a lemma showing the <code>+1</code> index shift cancels (it is a translation of
 both cells, so the difference is unchanged). Different shape, same duplication.
 Signature-shape is not a scope test.</p>
-<h3>What landed (PR #5704, additive only)</h3>
+<h3>What landed (<a href="https://github.com/litlfred/qou/pull/5704">PR #5704</a>, additive only)</h3>
 <ul>
 <li><code>axialDistance</code> in <code>QOU.MathlibExt.YoungDiagramCells</code> with <code>_apply</code>, <code>_self</code>,
 <code>_antisymm</code>, <code>_same_row</code>, <code>_same_col</code>, <code>_trans</code>.</li>
@@ -1609,13 +1609,13 @@ a changed file (<code>TwoFiltrationBridge</code>, <code>WardFiltrationCounting</
 it is structurally excluded: the single <code>open QOU.MathlibExt.YoungDiagramCells</code>
 in the tree (<code>TwoFiltrationBridge.lean:266</code>) is a <strong>selective</strong> open naming
 <code>content sup_content inf_content …</code>, so it cannot pick up a new name.</p>
-<h3>Not done, and why — <code>qou-m8zb</code></h3>
+<h3>Not done, and why — <a href="../qou-m8zb/"><code>qou-m8zb</code></a></h3>
 <p>The <code>@[deprecated]</code>-alias half of the disposition and the call-site migration are
-<strong>not</strong> in #5704. Aliasing ten declarations fires warnings at 80+ call sites
+<strong>not</strong> in <a href="https://github.com/litlfred/qou/issues/5704">#5704</a>. Aliasing ten declarations fires warnings at 80+ call sites
 across eight files whose dependent cones are not verifiable here (restored olean
 cache, no CI); the migration was already declined with numbers in part 3, and
 that measurement predates these four copies, so 80+ is a floor. Both are in
-<code>qou-m8zb</code>.</p>
+<a href="../qou-m8zb/"><code>qou-m8zb</code></a>.</p>
 <h3>Where part 3's verdict stands</h3>
 <p>Part 3 said "hazard fixed, lemma-sharing delivered, cosmetic dedup declined".
 The first clause was <strong>premature</strong> — it was written about the same-name clash on
@@ -1626,7 +1626,7 @@ did not. Worth remembering that this record has now been corrected in every one
 of its four passes, and three of those corrections were of the <em>previous</em>
 correction.</p>
 <h3>Correction to part 4, same day — my own count was sloppy twice</h3>
-<p>The part-4 entry above and the commit message of <code>90bdba5</code> say "13 new
+<p>The part-4 entry above and the commit message of <a href="https://github.com/litlfred/qou/commit/90bdba5"><code>90bdba5</code></a> say "13 new
 declarations" and "the seven pure-<code>rfl</code> bridges depend on no axioms at all".
 Measured off <code>git diff origin/main</code>:</p>
 <ul>
@@ -1644,10 +1644,10 @@ plausible is exactly what this bean has been wrong about in all four of its
 passes -- and this time it was wrong in the entry correcting the previous three.</p>
 <ul>
 <li>
-<p>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</p>
+<p>Round 83 (<code>lane-e667</code>): Formalized <a href="../qou-xc8t/"><code>qou-xc8t</code></a>, <a href="./"><code>cdup</code></a>, <a href="../qdzu/"><code>qdzu</code></a>, <a href="../qou-9e7p/"><code>qou-9e7p</code></a>, <a href="../qou-c98z/"><code>qou-c98z</code></a> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/aa00fee380c7d4aad9c2a05a9bab09078a582bd9"><code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code></a> -> <a href="https://github.com/litlfred/qou/commit/36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a"><code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code></a>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8446"><code>litlfred/qou#8446</code></a> (<code>status: in-progress</code>).</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10040</code> (<code>claude/drain-0bt9-hook-length-and-cdup-content-bridge-20261128</code> @ <code>bae80a340168</code>) onto <code>origin/main</code> at <code>e8c9a97154c2256e71fa925f668e7aa5b99d5c17</code> (<code>MISSING: 0</code>, <code>HookLengthAndContentCompleteBridges.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10040"><code>#10040</code></a> (<code>claude/drain-0bt9-hook-length-and-cdup-content-bridge-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/bae80a340168"><code>bae80a340168</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/e8c9a97154c2256e71fa925f668e7aa5b99d5c17"><code>e8c9a97154c2256e71fa925f668e7aa5b99d5c17</code></a> (<code>MISSING: 0</code>, <code>HookLengthAndContentCompleteBridges.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

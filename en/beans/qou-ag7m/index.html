@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <code>qou-ahxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <a href="../qou-ahxm/"><code>qou-ahxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <code>qou-ahxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <a href="../qou-ahxm/"><code>qou-ahxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T05:45:00Z">2026-11-21 05:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <p>Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
 time/resource limitation in a bean for Antigravity.</p>
 <h2>What failed, and why</h2>
-<p>A full <code>lake build QOU UGB Fred2005</code> at main <code>2d317625f88</code> (2026-11-20) rebuilt the
+<p>A full <code>lake build QOU UGB Fred2005</code> at main <a href="https://github.com/litlfred/qou/commit/2d317625f88"><code>2d317625f88</code></a> (2026-11-20) rebuilt the
 whole workspace (Mathlib from scratch; the old cache's traces no longer matched).
 Five QOU modules were killed by the container's memory cgroup (exit 137, ~6 GB
 limit), <strong>each one even when built ALONE</strong> with <code>lake build &#x3C;Module></code>. Measured peak
@@ -1282,7 +1282,7 @@ defect: file a bean per module.</li>
 </ol>
 <p>Logs from the run that found this: <code>/tmp/lake-full.log</code>, <code>/tmp/lake-full2.log</code>,
 <code>/tmp/lb-QOU.*.log</code> in the coordinator container (ephemeral).</p>
-<h2>2026-11-25 update: steps 1-2 done by lean-direct; step 3 not done (bean qou-om0t)</h2>
+<h2>2026-11-25 update: steps 1-2 done by lean-direct; step 3 not done (bean <a href="../qou-om0t/">qou-om0t</a>)</h2>
 <p>The five modules were renamed by 559a7210b (the 83 -> 12 chapter consolidation),
 so look them up under their new names:</p>
 <table>
@@ -1342,9 +1342,9 @@ lean-direct consumers. A Lake consumer still rebuilds them from the base.
 The base reseed still needs a lake build. That build risks evicting the
 restored tree (bean 02kc), so this session left it.</li>
 </ul>
-<h2>2026-12-03 — reparented qou-c20n -> qou-ahxm (Stability migration sweep)</h2>
+<h2>2026-12-03 — reparented <a href="../qou-c20n/">qou-c20n</a> -> <a href="../qou-ahxm/">qou-ahxm</a> (Stability migration sweep)</h2>
 <p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a>
-Session epic <code>qou-c20n</code> (coordinator 2026-11-20) is being closed. Steps 1-2 are done (2026-11-25: all 17 modules green by lean-direct). Step 3 (reseeding the Lake-traced base cache) is still open: base head <code>7c61a1ba876</code> is dated 2026-11-21, before the 559a7210b rename. It belongs with the Lean-as-content migration (L3 <code>qou-1f1w</code>).</p>
+Session epic <a href="../qou-c20n/"><code>qou-c20n</code></a> (coordinator 2026-11-20) is being closed. Steps 1-2 are done (2026-11-25: all 17 modules green by lean-direct). Step 3 (reseeding the Lake-traced base cache) is still open: base head <a href="https://github.com/litlfred/qou/commit/7c61a1ba876"><code>7c61a1ba876</code></a> is dated 2026-11-21, before the 559a7210b rename. It belongs with the Lean-as-content migration (L3 <a href="../qou-1f1w/"><code>qou-1f1w</code></a>).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:21:18Z">2026-08-30 14:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:02:07Z">2026-11-28 19:02 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while draining <code>qou-srvu</code> slice C. Not drained — deliberately LEFT, and
+<p>Found while draining <a href="../qou-srvu/"><code>qou-srvu</code></a> slice C. Not drained — deliberately LEFT, and
 the witness reverted to its <code>main</code> state, because refreshing it would land
 numbers that contradict a documented, corpus-recorded regularity.</p>
 <h2>The measurement</h2>
-<p>Re-running <code>computations/topic2_mirror_pair_phi8_boundary_scan.py</code> on current
-<code>main</code> (<code>bce13f8046</code>), with <strong>zero source changes</strong>, does not reproduce its own
+<p>Re-running <a href="https://github.com/litlfred/qou/blob/HEAD/computations/topic2_mirror_pair_phi8_boundary_scan.py"><code>computations/topic2_mirror_pair_phi8_boundary_scan.py</code></a> on current
+<code>main</code> (<a href="https://github.com/litlfred/qou/commit/bce13f8046"><code>bce13f8046</code></a>), with <strong>zero source changes</strong>, does not reproduce its own
 committed witness. Isolated deliberately: I first ran it with an added
 assertion, saw the drift, then reverted the producer to <code>main</code> and re-ran — the
 drift is identical, so it is not my edit.</p>
@@ -1310,14 +1310,14 @@ drift is identical, so it is not my edit.</p>
 <h2>Why the committed values are the ones to keep</h2>
 <p><strong>The committed column matches the documented scaling law on all 9 rows; the
 fresh column matches it on 0.</strong> The law is
-<code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code>:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md"><code>docs/audits/2026-06-01-qbeta-habiro-phi8-mirror-multiplicity-scaling.md</code></a>:
 <code>mult(Φ_8) = A − 1</code> for odd A, <code>2⌊(A−1)/2⌋ = A − 2</code> for even A.</p>
 <p>Sharper: the law forces an <strong>even</strong> multiplicity for even A, and four of the
 fresh values are <strong>odd</strong> (9, 13, 17, 21, 25). Those cannot be <code>2⌊(A−1)/2⌋</code> for
 any A. This is not a small numerical shift, it is a parity violation of the
 stated form.</p>
 <p>The committed witness is also already POST-correction. The ⁶He−⁶Be row reads 2
-in the table of <code>docs/audits/2026-06-01-mirror-pair-phi8-universal-boundaries.md</code>
+in the table of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-mirror-pair-phi8-universal-boundaries.md"><code>docs/audits/2026-06-01-mirror-pair-phi8-universal-boundaries.md</code></a>
 and 4 in the committed witness, which is exactly what that doc's own banner
 says to expect: <em>"Only the <code>mult(Φ_8)</code> column below is superseded"</em> after the
 2026-08-18 a_m-differencing normalisation fix
@@ -1326,7 +1326,7 @@ committed witness reflects the corrected differencing, and re-running today
 breaks it again.</p>
 <h2>What survives, and it matters</h2>
 <p><code>M_first_Φ_8 = 7</code> on <strong>every</strong> row, unchanged, in both the committed witness and
-the fresh re-run. So the probe's headline claim — the PR #1625 Wenzl-annihilator
+the fresh re-run. So the probe's headline claim — the <a href="https://github.com/litlfred/qou/pull/1625">PR #1625</a> Wenzl-annihilator
 universal boundary, extended from atomic-step pairs to mirror pairs — is NOT
 affected, and neither is <code>M_first_Φ_8² = 15</code>. Only the multiplicity column moved.
 Both audit docs' surviving claims stand.</p>
@@ -1343,7 +1343,7 @@ they differ by a factor of 4 and every multiplicity collapses to 0."</em></p>
 </blockquote>
 <p>A factor-of-2 move in the multiplicity, in a file whose own comment says a
 convention change moves the same object by a factor of 4, wants a
-convention-aware reader before anything is refreshed. <code>qou-cds1</code> is the
+convention-aware reader before anything is refreshed. <a href="../qou-cds1/"><code>qou-cds1</code></a> is the
 convention-D re-derivation tranche.</p>
 <h2>Why this is not being fixed here</h2>
 <p>Three reasons, in order of weight:</p>
@@ -1352,7 +1352,7 @@ convention-D re-derivation tranche.</p>
 Landing them would put law-violating multiplicities into a witness cited by
 two audit docs.</li>
 <li><strong>The upstream is a multi-slice producer.</strong> <code>_habiro_coefficient_extract.py</code>
-writes 26 witnesses spread across all five <code>qou-srvu</code> agents' slices, so
+writes 26 witnesses spread across all five <a href="../qou-srvu/"><code>qou-srvu</code></a> agents' slices, so
 whoever adjudicates this owns the whole family, not 6 of it.</li>
 <li>It is a data-correctness question, not a witness-hygiene one. The drain task
 is the wrong vehicle.</li>
@@ -1367,11 +1367,11 @@ assertion, written and verified to pass, is:</p>
   guarded on n_phi8_pairs > 0, so it cannot itself be vacuous
 </code></pre>
 <p>Patch kept at <code>/tmp/srvu-c-topic2-patched.py</code> for the session; trivial to
-rewrite. The entry stays in <code>computations/audits/vacuous-green-baseline.json</code>
+rewrite. The entry stays in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/vacuous-green-baseline.json"><code>computations/audits/vacuous-green-baseline.json</code></a>
 until then.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-31: "research(qou-wc8f) SETTLED: the fresh column is correct -- and my own leading hypothesis was wrong"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8407">#8407</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-31: "research(<a href="./">qou-wc8f</a>) SETTLED: the fresh column is correct -- and my own leading hypothesis was wrong"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
 <h2>2026-11-28 — re-run on main (session_01Qmmkt91SEt3Ws59KCeuxmR): already settled</h2>

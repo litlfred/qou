@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T18:13:10Z">2026-10-12 18:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:48Z">2026-11-22 21:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner order: (1) gcd>1 torus links, (2) Schur–Weyl trace split under q not a root of unity, (3) W_{r,j}.</p>
-<h2>2026-10-12: torus links PROVED (branch claude/rosso-jones-torus-links-2026-10-12, PR #7737)</h2>
-<p>The torus-link formula holds for every gcd(r,s). Proof in QOU/Archimedean/RossoJonesTorusLink.lean, sorry-free; the only axioms are propext, Classical.choice and Quot.sound. Full details are in the 2026-10-12 append on qou-q425. Main declarations: T_gam_eq_sum, card_fixSet, T_gam_pow, rossoJones_torusLink, markov_rossoJones_torusLink. The probe computations/probes/rj_torus_link_periodic_probe.py runs 1350 exact checks and all pass.
+<h2>2026-10-12: torus links PROVED (branch claude/rosso-jones-torus-links-2026-10-12, <a href="https://github.com/litlfred/qou/pull/7737">PR #7737</a>)</h2>
+<p>The torus-link formula holds for every gcd(r,s). Proof in QOU/Archimedean/RossoJonesTorusLink.lean, sorry-free; the only axioms are propext, Classical.choice and Quot.sound. Full details are in the 2026-10-12 append on <a href="../qou-q425/">qou-q425</a>. Main declarations: T_gam_eq_sum, card_fixSet, T_gam_pow, rossoJones_torusLink, markov_rossoJones_torusLink. The probe computations/probes/rj_torus_link_periodic_probe.py runs 1350 exact checks and all pass.
 Item (1) is done. Items (2), the Schur–Weyl trace split, and (3), the modules W_{r,j}, are still open.</p>
-<h2>2026-10-12 (later): items (2) and (3) PROVED, except the full-twist scalar (PR #7737, commit 4b3439b86d)</h2>
+<h2>2026-10-12 (later): items (2) and (3) PROVED, except the full-twist scalar (<a href="https://github.com/litlfred/qou/pull/7737">PR #7737</a>, commit 4b3439b86d)</h2>
 <p>File: QOU/Archimedean/SchurWeylTrace.lean. Sorry-free; axioms are only propext, Classical.choice and Quot.sound. The hypothesis is QIntNonzero q r, i.e. [k]_q ≠ 0 for 1 ≤ k ≤ r. It covers q = 1 in characteristic 0.</p>
 <ul>
 <li>(2) trace_split: tr(X|V_m) = Σ_{j≤min(m,r−m)} tr(X|W_{r,j}), with W_{r,j} := ker E ∩ V_{r−j} (Wmod). It holds for every weight-preserving X with XE = EX.
@@ -1240,7 +1240,7 @@ Item (1) is done. Items (2), the Schur–Weyl trace split, and (3), the modules 
 <li>Probe computations/probes/rj_schur_weyl_trace_split_probe.py: 22504/22504 exact checks pass.</li>
 <li>STILL OPEN: the full twist γ^r acts on W_{r,j} by a scalar. The probe finds the scalar q^{r(r−1) − 2j(r−j+1)} for r ≤ 6. The proof needs the ribbon element (Δ² as a function of the quantum Casimir via Jucys–Murphy elements) or irreducibility of W_{r,j} under B_r. Neither is formalised.</li>
 </ul>
-<h2>2026-10-12 (later still): full-twist scalar PROVED (PR #7737, commit d4678e2306)</h2>
+<h2>2026-10-12 (later still): full-twist scalar PROVED (<a href="https://github.com/litlfred/qou/pull/7737">PR #7737</a>, commit d4678e2306)</h2>
 <ul>
 <li>SchurWeylTrace.lean §10–11, sorry-free; axioms are only propext, Classical.choice and Quot.sound. The hypothesis is QIntNonzero q r.</li>
 <li>gamW_fullTwist: γ^{rt} acts on W_{r,j} (for 2j ≤ r) as (twistScalar)^t, where twistScalar = q^{r(r−1)−2j(r−j+1)}.
@@ -1255,7 +1255,7 @@ Item (1) is done. Items (2), the Schur–Weyl trace split, and (3), the modules 
 <li>The probe's exact checks now also compare the scalar with the Lean twistScalar and the dims with the binomial formula: 22624/22624 pass.</li>
 <li>Not done: per-module Rosso–Jones for general s, not a multiple of r. That needs the action of γ (not only γ^r) on W_{r,j}, e.g. its eigenvalues. The torus-link formula itself is already proved in RossoJonesTorusLink.</li>
 </ul>
-<h2>2026-10-12: per-module trace of γ^p for EVERY p, PROVED (PR #7737, commit 61b4fc2a10)</h2>
+<h2>2026-10-12: per-module trace of γ^p for EVERY p, PROVED (<a href="https://github.com/litlfred/qou/pull/7737">PR #7737</a>, commit 61b4fc2a10)</h2>
 <p>SchurWeylTrace §12, sorry-free.</p>
 <ul>
 <li>trace_gamW (2j ≤ r): tr(γ^p|W_{r,0}) = q^{np}. For j ≥ 1, tr(γ^p|W_{r,j}) = rhoTr q n p j − rho'Tr q n p (j−1), where rhoTr and rho'Tr are the periodic-state closed forms. Proof: invert the triangular system T_gam_pow_split at m = j and m = j−1, then apply T_gam_succ.</li>
@@ -1263,15 +1263,15 @@ Item (1) is done. Items (2), the Schur–Weyl trace split, and (3), the modules 
 <li>Probe check (f) added: 22932/22932 exact checks pass.</li>
 </ul>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>qou-xhci</code> → <code>qou-59vq</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>qou-xhci</code> → <a href="../qou-59vq/"><code>qou-59vq</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <ul>
-<li>Round 74 (<code>lane-e667</code>): Formalized <code>qou-gd90</code>, <code>qou-gzsp</code>, <code>qou-h56b</code>, <code>qou-hah4</code>, <code>qou-luq7</code> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code> -> <code>ae44845094878bbd65a4bf4b8065339b39d10e57</code>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <code>litlfred/qou#8399</code> (<code>status: in-progress</code>).</li>
+<li>Round 74 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-gd90</code></a>, <a href="../qou-gzsp/"><code>qou-gzsp</code></a>, <a href="../qou-h56b/"><code>qou-h56b</code></a>, <a href="../qou-hah4/"><code>qou-hah4</code></a>, <a href="../qou-luq7/"><code>qou-luq7</code></a> in <code>QOU.Foundations.PeriodicStateTriangularInversionWeightSpaceEquivarianceBlockScalingWeightedDecomposition</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/90a852e5501c98f68c32c2d227ae5dc2719d5bb6"><code>90a852e5501c98f68c32c2d227ae5dc2719d5bb6</code></a> -> <a href="https://github.com/litlfred/qou/commit/ae44845094878bbd65a4bf4b8065339b39d10e57"><code>ae44845094878bbd65a4bf4b8065339b39d10e57</code></a>, <code>scriptHash=0a79a20314ed167467fce31136d40aeaf330204cb85b728199138a30d69455e2</code>) in PR <a href="https://github.com/litlfred/qou/issues/8399"><code>litlfred/qou#8399</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8399, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-12: "qou-gd90/qou-q425: bean appends — full-twist scalar proved"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8399">#8399</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-12: "<a href="./">qou-gd90</a>/<a href="../qou-q425/">qou-q425</a>: bean appends — full-twist scalar proved"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22: closed completed (hecke-schur-weyl-lean drain)</h2>
 <p>All three owner items are on main. Re-verified this session at main 3c4c98fcc with lean-direct exit 0 and #print axioms = propext, Classical.choice, Quot.sound for: QOU.Archimedean.RossoJonesGeneral.rossoJones_torusLink (item 1), QOU.Archimedean.SchurWeylTrace.trace_gamW and markov_gam_pow_explicit (items 2 and 3, per-module trace of gamma^p for every p, which also resolves the 'general s' residue noted in the full-twist append). No open conjecture in this bean's scope.</p>
 <h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): ALREADY-DONE. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Closed with lean-direct + #print axioms evidence (see earlier note).</h2>

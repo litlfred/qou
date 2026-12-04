@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T16:43:39Z">2026-08-25 16:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:17Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-08-25 (PR #5765) — REACHABLE is not DERIVABLE. Downgrading my own recommendation.</h2>
+<h2>2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>) — REACHABLE is not DERIVABLE. Downgrading my own recommendation.</h2>
 <p>I proposed this as "the cheapest genuine derivation item in the corpus". That was
 <strong>too optimistic</strong> and I am correcting it. The reachability result is real; the
 conclusion I drew from it was not.</p>
 <h3>What IS confirmed (reproduced independently, 50 dps)</h3>
-<p>Bean <code>qou-kj4v</code>'s convention-D reachability numbers reproduce to 9 digits:</p>
+<p>Bean <a href="../qou-kj4v/"><code>qou-kj4v</code></a>'s convention-D reachability numbers reproduce to 9 digits:</p>
 <pre><code>required mu = 0.587715064111    (bean: 0.5877150637)
 required d  = -0.0249729730357  (bean: -0.02497297346)
 d_req / h   = -0.119453446      (bean: -0.119453)
@@ -1282,7 +1282,7 @@ barred by the anti-fit discipline and by <code>content_keyed_interface_refuted</
 <p>So GAP-1 is <strong>not</strong> a cheap tuning item. It is: <em>the target is now inside the band
 (D gain), and there is a proved obstruction to reaching it for the right reason with
 a flavour-only interface.</em></p>
-<p><code>qou-kj4v</code> also records that nature's T=1 sits at -0.066 MeV from an unnaturally
+<p><a href="../qou-kj4v/"><code>qou-kj4v</code></a> also records that nature's T=1 sits at -0.066 MeV from an unnaturally
 large scattering length (a_s ~ -23.7 fm) — a near-critical fixed point, i.e.
 fine-tuning rather than symmetry. <strong>Both halves of the residual are dynamical, not
 representational.</strong></p>
@@ -1303,10 +1303,10 @@ not the deuteron.</p>
 <p>Note: <code>InterfaceScalar.lean</code> carries 1 <code>sorry</code>; I did not check whether it is on this
 chain. Lean compilation UNVERIFIED (no build in this container; the QOU target's last
 recorded status is FAIL, 79 days old).</p>
-<h2>Progress Update (PR litlfred/qou#8238)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8238">litlfred/qou#8238</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8238">https://github.com/litlfred/qou/pull/8238</a> (<code>dcfad8a84dddbefde9a4efb59eba72ba663b1d84</code>, scriptCommitSha <code>2b4b5612016793df004e2f2990d7681285f78653</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8238">https://github.com/litlfred/qou/pull/8238</a> (<a href="https://github.com/litlfred/qou/commit/dcfad8a84dddbefde9a4efb59eba72ba663b1d84"><code>dcfad8a84dddbefde9a4efb59eba72ba663b1d84</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/2b4b5612016793df004e2f2990d7681285f78653"><code>2b4b5612016793df004e2f2990d7681285f78653</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>mu_singlet_closed_form_conventionD</code>, <code>mu_triplet_closed_form_conventionD</code>, and <code>stacked_crossing_trace_conventionD</code> in <code>QOU/QBeta/InterfaceScalar.lean</code>, verified by 80-dps mpmath probe <code>interface_kappa_geodesic_em_connsum_probe.py</code> (<code>scriptHash: 5c337ec3fbc3</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

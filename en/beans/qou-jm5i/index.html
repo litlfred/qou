@@ -1223,11 +1223,11 @@ details.bb-more > .bb-log-list {
 where <code>z = q0**3 / (q0**2 + 1)</code> = 0.6126880 — convention <strong>D</strong>, migrated
 2026-08-15. The local recomputation shadowed the import.</p>
 <p>So every caller of <code>atom_per_generator_volumes</code> — <strong>31 files</strong>, including
-<code>canonical_tower.py</code>, <code>substrate/hecke_core.py</code>, <code>pn_alpha_lp_dual.py</code>,
+<code>canonical_tower.py</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>substrate/hecke_core.py</code></a>, <code>pn_alpha_lp_dual.py</code>,
 <code>mass_table_comprehensive.py</code> and the brane-tower probes — was still running
-convention C, eight days after <code>33a6c7aa4</code> ("the trace is now D everywhere").</p>
+convention C, eight days after <a href="https://github.com/litlfred/qou/commit/33a6c7aa4"><code>33a6c7aa4</code></a> ("the trace is now D everywhere").</p>
 <h2>Why the migration missed it</h2>
-<p><code>docs/coordination/trace-convention-registry.json</code> lists exactly three C
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a> lists exactly three C
 implementations:</p>
 <pre><code>computations/schur_principal_mpmath.py::_wenzl_constants_convention_C_HISTORICAL
 computations/schur_principal_mpmath.py::y_lambda_at_q0_mpmath_convention_C_HISTORICAL
@@ -1235,7 +1235,7 @@ tools/pyhecke/python/pyhecke/gram.py::z   (BLOCKED, qou-wgta item 11)
 </code></pre>
 <p><code>atom.py::z_mark</code> is not among them. It was never registered, so no sweep, no
 blast-radius queue and no audit ever visited it. This is the same shape as
-qou-lt8x one level further out: that bean found 31 <em>witnesses</em> that are C on
+<a href="../qou-lt8x/">qou-lt8x</a> one level further out: that bean found 31 <em>witnesses</em> that are C on
 their own; this is a C <em>source</em> site upstream of some of them.</p>
 <p>Also worth noting for the registry: it still records <code>gram.py::z</code> as BLOCKED
 and staying at C, but <code>gram.py</code> line 175 has been D since 2026-08-15. The
@@ -1260,14 +1260,14 @@ that measured the symbolic channel, which had already moved; this one had not.</
 <h2>Blast radius — NOT regenerated here</h2>
 <p>31 callers change value. Their committed witnesses are now stale in the same
 way <code>mass-table-comprehensive</code> was, and they belong on the same queue
-(qou-lt8x / qou-c6xo), not in this commit. Naming them is the next step.</p>
+(<a href="../qou-lt8x/">qou-lt8x</a> / <a href="../qou-c6xo/">qou-c6xo</a>), not in this commit. Naming them is the next step.</p>
 <h2>Bonus find, not fixed: the mpf braid word is laundered here anyway</h2>
 <p><code>atom.q0</code>, <code>atom.qi</code>, <code>atom.h</code> are all <strong>Python floats</strong> (q0 =
 1.1099785827513808 — and that is the <em>proton-pin</em> anchor, not the canonical
-one). <code>efcaf79ed</code> made the braid-word coefficients mpf, but they are multiplied
+one). <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> made the braid-word coefficients mpf, but they are multiplied
 against a float64 q0 one line later, so the result is an mpf carrying f64
 information. That is laundering, in the file the NO-FLOAT64 campaign touched —
-and it is why that commit cost 11.5x (qou-53p1) for precision it does not
+and it is why that commit cost 11.5x (<a href="../qou-53p1/">qou-53p1</a>) for precision it does not
 deliver. Fixing it is an owner call because it changes 31 callers again.</p>
 
 

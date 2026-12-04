@@ -1219,14 +1219,14 @@ details.bb-more > .bb-log-list {
 <strong>This one piece of infrastructure is the sole remaining blocker on both.</strong></p>
 <h2>Who is blocked</h2>
 <ul>
-<li><code>qou-krvm</code> hypothesis <strong>(iv)</strong> — the hyperbolic volume functional is CONCAVE
+<li><a href="../qou-krvm/"><code>qou-krvm</code></a> hypothesis <strong>(iv)</strong> — the hyperbolic volume functional is CONCAVE
 and symmetry-INVARIANT on the angle-structure polytope (Rivin). With (i)-(iii)
-now Lean-proved for both anchors (PR #4513 m004, PR #4725 L6a4), (iv) is the
-ONLY thing between qou-krvm and closure.</li>
-<li><code>qou-7y3g</code> — <code>Vol(4_1) = 2*Cl_2(pi/3)</code> and <code>Vol(B_3) = 8*Catalan</code> are
+now Lean-proved for both anchors (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> m004, <a href="https://github.com/litlfred/qou/pull/4725">PR #4725</a> L6a4), (iv) is the
+ONLY thing between <a href="../qou-krvm/">qou-krvm</a> and closure.</li>
+<li><a href="../qou-7y3g/"><code>qou-7y3g</code></a> — <code>Vol(4_1) = 2*Cl_2(pi/3)</code> and <code>Vol(B_3) = 8*Catalan</code> are
 numerical only.</li>
 </ul>
-<p>Both also feed <code>qou-skum</code>: if the volumes are FORCED by the cell decomposition
+<p>Both also feed <a href="../qou-skum/"><code>qou-skum</code></a>: if the volumes are FORCED by the cell decomposition
 rather than measured, they reclassify from untraceable literals to <code>structural</code>
 in the no-free-parameter certificate. That reclassification currently rests on
 numerics.</p>
@@ -1248,22 +1248,22 @@ much better-posed target than "hyperbolic volume theory".</p>
 identities, on top of the existing Clausen filler.
 T2  Ideal-tetrahedron volume <code>Vol(alpha,beta,gamma) = Lambda(alpha)+Lambda(beta)+Lambda(gamma)</code>
 for a positive angle triple summing to pi.
-T3  <strong>Concavity of T2 in the angles</strong> — this alone discharges <code>qou-krvm</code> (iv)
+T3  <strong>Concavity of T2 in the angles</strong> — this alone discharges <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv)
 for the tetrahedral case, since invariance is immediate once the volume is
 a symmetric function of the angle triple. T3 IS THE PRIZE; T1-T2 are means.
 T4  The regular triple maximises T2 (gives <code>Vol(4_1) = 2*Lambda(pi/3)*...</code>
-forms and feeds <code>qou-7y3g</code>).</p>
+forms and feeds <a href="../qou-7y3g/"><code>qou-7y3g</code></a>).</p>
 <p>T3 is worth attempting on its own: concavity of a sum of <code>Lambda</code> over the
 simplex <code>alpha+beta+gamma = pi</code> is a real-analysis statement, not a geometry one,
 and does not need any manifold theory.</p>
 <h2>GUARD — this bean exists BECAUSE of the laundering rule</h2>
 <p>Do NOT axiomatise "the volume functional is concave" as a Lean class and consume
-it downstream to close <code>qou-krvm</code>. AGENTS.md: "Axiomatization is NOT a Proof."
+it downstream to close <a href="../qou-krvm/"><code>qou-krvm</code></a>. AGENTS.md: "Axiomatization is NOT a Proof."
 A <code>class RivinConcavity</code> with a <code>sorry</code>-ed instance would make (iv) look
 discharged while proving nothing. Either prove T3 or leave (iv) open and
-labelled. <code>qou-7y3g</code> carries the same guard for the volume identity.</p>
+labelled. <a href="../qou-7y3g/"><code>qou-7y3g</code></a> carries the same guard for the volume identity.</p>
 <h2>Note on scale</h2>
-<p>This is infra-scale, not session-scale, as <code>qou-7y3g</code> says. But T3 alone may be
+<p>This is infra-scale, not session-scale, as <a href="../qou-7y3g/"><code>qou-7y3g</code></a> says. But T3 alone may be
 session-scale, and it is the piece that actually unblocks a downstream result.
 Attack T3 first; do not start by building hyperbolic geometry.</p>
 <hr>
@@ -1290,12 +1290,12 @@ was not needed.</p>
 point (<code>L6a4AngleStructure.unique_symmetric_point</code>) — <code>cot γ = 0</code>, the
 off-diagonal vanishes, and the matrix looks degenerate. <code>det_eq_one_at_octahedron</code>
 shows the determinant is still exactly 1 there. Since that is precisely the point
-<code>qou-krvm</code> cares about, it is the case that had to work.</p>
+<a href="../qou-krvm/"><code>qou-krvm</code></a> cares about, it is the case that had to work.</p>
 <p><strong>Non-vacuity proved</strong>: <code>regularTetrahedron</code> (m004's optimum) and
 <code>regularOctahedron</code> (L6a4's) are exhibited, so <code>AngleTriple</code> is inhabited and the
 universally-quantified theorems are not empty.</p>
 <h2>WHAT THIS DOES NOT DO — read before citing</h2>
-<p>It does <strong>not</strong> close <code>qou-krvm</code> (iv), and the file says so. What is missing:</p>
+<p>It does <strong>not</strong> close <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv), and the file says so. What is missing:</p>
 <ol>
 <li><code>Λ</code> itself (T1) and <code>Vol = Λ(α)+Λ(β)+Λ(γ)</code> (T2). The corpus has <code>Cl_2</code> in
 <code>ClausenFunctionMathlibFiller</code> but no Lobachevsky function.</li>
@@ -1308,7 +1308,7 @@ remaining part is plumbing.</strong> T3 was mis-scoped in this bean as depending
 T1-T2 — it is the other way round for the <em>core</em>, though the plumbing does need
 them.</p>
 <p>Revised tiering: T1 (Lobachevsky on top of <code>Cl_2</code>) → T2 (<code>Vol</code> as the sum) →
-<strong>T3-core DONE</strong> → T3-plumbing (second-derivative test) ⇒ <code>qou-krvm</code> (iv).</p>
+<strong>T3-core DONE</strong> → T3-plumbing (second-derivative test) ⇒ <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv).</p>
 <hr>
 <h2>2026-08-08 (later) — T1 IS DONE. Two claims in this bean were stale.</h2>
 <p><code>QOU/Archimedean/LobachevskyDerivative.lean</code> + <code>IdealTetrahedronShapeBridge.lean</code>,
@@ -1341,7 +1341,7 @@ concave" is the plausible false next step, and the octahedral point
 no link. <code>AngleTriple.ofShape (z) (hz : 0 &#x3C; z.im)</code> is the missing constructor;
 concavity and the exact <code>det = 1</code> now transport to shape coordinates.</p>
 <p>Its hypothesis is settled too:
-<code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code> shows the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/descartes_lambda_shape_upper_half_plane.py"><code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code></a> shows the
 Descartes cubic has NEGATIVE discriminant (−18.948) at both anchors, so
 <code>z_q = λ(𝓔_q)</code> is necessarily non-real — a sign fact, no fit. (Two side
 findings there, both scope-(a) and unwired: <code>D(z_q) = 0.91496</code> sits 0.11% off
@@ -1350,14 +1350,14 @@ contradicts <code>conj:crossing-graded-mass-expansion</code>'s own "perturbative
 <code>ξ → 0</code>" framing.)</p>
 <p><strong>Revised tiering — 2 of 4 closed:</strong>
 T1 <strong>DONE</strong> → T2 (<code>Vol</code> = the Λ-sum; GEOMETRIC, still open) → T3-core <strong>DONE</strong>
-→ T3-plumbing (<code>C²</code> second-derivative test, still open) ⇒ <code>qou-krvm</code> (iv).</p>
+→ T3-plumbing (<code>C²</code> second-derivative test, still open) ⇒ <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv).</p>
 <p>Still NOT closed, and not axiomatised anywhere per this bean's GUARD: T2 and
 T3-plumbing. Bean stays open.</p>
 <hr>
-<h2>2026-08-15 (PR #5142) — T2 packaged as a §3b-cond conditional class; STILL OPEN</h2>
+<h2>2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5142">PR #5142</a>) — T2 packaged as a §3b-cond conditional class; STILL OPEN</h2>
 <p>New file QOU/Archimedean/MostowIdealTetVolume.lean (lean-direct exit 0,
 #print axioms = [propext, Classical.choice, Quot.sound], NO sorryAx).
-Does NOT close T2 and does NOT close qou-krvm (iv). It records the exact
+Does NOT close T2 and does NOT close <a href="../qou-krvm/">qou-krvm</a> (iv). It records the exact
 remaining gap and packages it honestly.</p>
 <p><strong>Sharpened gap statement.</strong> The bean's older notes framed T2 as "Vol =
 the Λ-sum (GEOMETRIC, still open)". Measured against the corpus, the
@@ -1370,7 +1370,7 @@ done (Milnor circumcentre subdivision, OrthoschemeLambdaSum + Tiling).
 The ONE remaining piece is Milnor's geometric identification: that the
 chimney over the inscribed triangle IS the ideal tetrahedron of dihedral
 angles (α,β,γ). Mathlib has no ideal simplices — that cannot yet be
-stated, let alone proved (qou-5gai H-tier).</p>
+stated, let alone proved (<a href="../qou-5gai/">qou-5gai</a> H-tier).</p>
 <p><strong>What the class does (§3b-cond, non-laundering).</strong></p>
 <ul>
 <li>class MostowIdealTetVolume — PRIMARY conjecture; content field
@@ -1385,15 +1385,15 @@ stays conditional and cannot fire on any real ideal tetrahedron.</li>
 <li>NO instance for the framework's genuine ideal tetrahedron — the honest
 open state. region_eq_chimney_is_restrictive gives §3b-tax non-degen.</li>
 </ul>
-<p><strong>qou-krvm (iv) is now conditional-on-class, not proved.</strong> Its analytic
+<p><strong><a href="../qou-krvm/">qou-krvm</a> (iv) is now conditional-on-class, not proved.</strong> Its analytic
 half (concavity+invariance of the Λ-sum) was already done
 (tetVol_strictConcaveOn); T2 was the geometric half, now conditional.</p>
 <p>Bean STAYS OPEN. The GUARD holds: no instance discharges the geometric
 input; the class is the labelled open conjecture, not a close.</p>
 <hr>
-<h2>2026-08-15 (PR #5157) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.</h2>
+<h2>2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5157">PR #5157</a>) — T2 attempt: region_eq_chimney NOT dischargeable; verdict OPEN. Unconditional volume bridge added.</h2>
 <p>ATTEMPT to discharge <code>MostowIdealTetVolume.region_eq_chimney</code> and provide the
-real instance (which would close T2 + qou-krvm (iv)).</p>
+real instance (which would close T2 + <a href="../qou-krvm/">qou-krvm</a> (iv)).</p>
 <p><strong>VERDICT: region_eq_chimney is NOT provable on main; NO genuine instance is
 possible.</strong> Sharpened reason: <em>the subject does not exist as a defined object.</em>
 <code>tetRegion</code> is an ABSTRACT class field, so not even a single <code>⊆</code> containment is
@@ -1421,10 +1421,10 @@ and the ideal-vertex/dihedral-angle notions are the missing Mathlib
 infrastructure. NOTE: decomposing the chimney into its four bounding half-spaces
 is trivial unfolding and is NOT progress — calling those pieces "geodesic" is
 unbacked naming (that IS the missing metric content).</p>
-<p><strong>qou-krvm (iv): unchanged — conditional-on-class, NOT proved.</strong> Analytic half
+<p><strong><a href="../qou-krvm/">qou-krvm</a> (iv): unchanged — conditional-on-class, NOT proved.</strong> Analytic half
 (concavity+invariance of the Λ-sum) already done (<code>tetVol_strictConcaveOn</code>);
 geometric half is T2, conditional via <code>idealTetVolume_eq_lambda_sum</code>.</p>
-<p><strong>GENUINE PARTIAL added</strong> (PR #5157, <code>IdealTetVolumeChimneyBridge.lean</code>;
+<p><strong>GENUINE PARTIAL added</strong> (<a href="https://github.com/litlfred/qou/pull/5157">PR #5157</a>, <code>IdealTetVolumeChimneyBridge.lean</code>;
 lean-direct exit 0; <code>#print axioms</code> = [propext, Classical.choice, Quot.sound],
 NO sorryAx / NO added axiom): <code>blochWigner_lob_eq_hypVolume_chimney</code> — for acute
 shapes, <code>hypVolume(chimney(inscribedTriangle 1 t (α z)(β z)(γ z)) 1) = ENNReal.ofReal (BlochWigner_lob z)</code>. The Bloch–Wigner ideal-tet volume D(z) (=
@@ -1438,7 +1438,7 @@ volume ≠ equal set — it does NOT prove the ideal tetrahedron IS the chimney;
 region_eq_chimney (T2) stays OPEN; (iv) not discharged; no instance/axiom.</p>
 <p>Bean STAYS OPEN.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-5gai</code> (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] "the single blocker behind qou-idvt T2" — same gap | STALLED: in-progress, last update 2026-08-16
+<p>Duplicate of <a href="../qou-5gai/"><code>qou-5gai</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B 5gai] "the single blocker behind <a href="./">qou-idvt</a> T2" — same gap | STALLED: in-progress, last update 2026-08-16
 Content is untouched; only this work item is closed.</p>
 
 

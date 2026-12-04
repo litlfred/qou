@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T15:13:34Z">2026-08-01 15:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T18:52:58Z">2026-11-20 18:52 UTC</time></td></tr>
     </tbody></table>
@@ -1242,23 +1242,23 @@ justify integrability, evaluate the shifted Gaussian), not a citation. That
 is a Mathlib-contribution-sized piece of work, not a one-liner.</p>
 <p><strong>Recommendation.</strong> Leave this OPTIONAL and unstarted unless a Lean chain
 actually needs to consume the SW identification as a <em>measure</em> statement.
-Nothing in the merged tranche (PR #4446) does: the factorization, the
+Nothing in the merged tranche (<a href="https://github.com/litlfred/qou/pull/4446">PR #4446</a>) does: the factorization, the
 SW-core Jacobi closed form, and the tropical transport are all moment-level
 algebra and are complete without it. If it is picked up, budget it as a
 Mathlib PR (<code>mgf_gaussianReal</code>), not as repo infra.</p>
-<p>Sibling leg: <code>qou-x1rm</code> (compact-support ⇒ StieltjesDeterminate via
+<p>Sibling leg: <a href="../qou-x1rm/"><code>qou-x1rm</code></a> (compact-support ⇒ StieltjesDeterminate via
 Stone–Weierstrass) — same optional status, likewise not on any critical path.</p>
 <h2>Round 63 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-ipsl/"><code>qou-ipsl</code></a>, <a href="./"><code>qou-jbo8</code></a>, <a href="../qou-n4pv/"><code>qou-n4pv</code></a>, <a href="../qou-vspi/"><code>qou-vspi</code></a>, <a href="../qou-xidi/"><code>qou-xidi</code></a> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-20 — DONE (PR #8651)</h2>
-<p><code>QOU/Archimedean/SWGaussianLogNormalMoments.lean</code>, sorry-free. <strong>Correction:</strong> <code>mgf_gaussianReal</code> IS in pinned Mathlib f897ebc; the 2026-08-01 probe failed because the restored olean cache lacks <code>Mathlib.Probability.Distributions.Gaussian.Real</code> (41-module cone, built from source with <code>scripts/lean-build-mathlib-gap-cone.py</code> in 165 s). It was a wrapper, not a Mathlib PR.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8320">#8320</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-20 — DONE (<a href="https://github.com/litlfred/qou/pull/8651">PR #8651</a>)</h2>
+<p><code>QOU/Archimedean/SWGaussianLogNormalMoments.lean</code>, sorry-free. <strong>Correction:</strong> <code>mgf_gaussianReal</code> IS in pinned Mathlib f897ebc; the 2026-08-01 probe failed because the restored olean cache lacks <code>Mathlib.Probability.Distributions.Gaussian.Real</code> (41-module cone, built from source with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-mathlib-gap-cone.py"><code>scripts/lean-build-mathlib-gap-cone.py</code></a> in 165 s). It was a wrapper, not a Mathlib PR.</p>
 
 
 </section>

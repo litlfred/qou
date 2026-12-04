@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:51:30Z">2026-08-24 14:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:40Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1223,12 +1223,12 @@ details.bb-more > .bb-log-list {
 <h2>The path 13 sites point at does not exist</h2>
 <p><code>computations/_deprecated/hecke_core_legacy.py</code> is referenced in <strong>13 places
 across 8 files</strong> and has never existed. The live file is
-<code>computations/hecke_core_legacy.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py"><code>computations/hecke_core_legacy.py</code></a>.</p>
 <p>The cause is not rot — it is a <strong>stalled plan documented as though it had
 landed</strong>. From
 <a href="docs/coordination/2026-05-24-library-reuse-production-readiness.md"><code>docs/coordination/2026-05-24-library-reuse-production-readiness.md:46</code></a>:</p>
 <blockquote>
-<p><strong>PR #1072 hecke_core split implementation</strong> — the audit is done; the actual
+<p><strong><a href="https://github.com/litlfred/qou/pull/1072">PR #1072</a> hecke_core split implementation</strong> — the audit is done; the actual
 move-to-<code>_deprecated/hecke_core_legacy.py</code> for 29 EXPLORATORY + 12
 utility-of-exploratory functions is the next branch
 (<code>claude/hecke-core-split-2026-05-24</code> or similar). <strong>Blocked on owner OK of
@@ -1247,7 +1247,7 @@ not been lifted.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>docs/audits</code>, <code>docs/coordination</code>, <code>docs/workplans</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/docs/coordination"><code>docs/coordination</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/docs/workplans"><code>docs/workplans</code></a></td>
 <td>5</td>
 <td><strong>historically accurate</strong> — they describe a proposed destination. Leave them.</td>
 </tr>
@@ -1269,23 +1269,23 @@ shipped <code>pyhecke</code> package</strong>: <code>partition.py:15</code>, <co
 <li><code>wedderburn.py</code> mentions it only in comments — I nearly counted that as a
 dependency, which is the prose-vs-code error this corpus keeps re-learning.</li>
 </ul>
-<h2>What this settles for <code>qou-n7ue</code></h2>
+<h2>What this settles for <a href="../qou-n7ue/"><code>qou-n7ue</code></a></h2>
 <p>That bean floats <em>"the cheapest fix may be retargeting the consumer rather than
 repairing the legacy path."</em> <strong>That option does not exist.</strong> <code>binding_energy</code>
 (:2314) and <code>classify_nuclear_knot</code> (:165) are defined <strong>only</strong> in
-<code>hecke_core_legacy</code>; neither <code>computations/substrate/hecke_core.py</code> nor the
+<code>hecke_core_legacy</code>; neither <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>computations/substrate/hecke_core.py</code></a> nor the
 generated <code>qou-mass/_internal/hecke_core.py</code> has them. There is nothing to
 retarget to, and repairing the path — which is what landed — was the only
 route.</p>
 <h2>Do NOT just do the move</h2>
 <p>It is blocked on <strong>owner OK of a classification table</strong>, not on someone finding
 the time. The tractable, unblocked piece is the 8 code-side references: correct
-them to <code>computations/hecke_core_legacy.py</code> so the shipped package stops
+them to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py"><code>computations/hecke_core_legacy.py</code></a> so the shipped package stops
 pointing at a file that does not exist. That is a documentation fix and does not
 touch the classification question.</p>
-<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
-<p>Updated the module docstrings and comments in <code>tools/pyhecke/python/pyhecke/{partition,tower,trace,wedderburn}.py</code> from the nonexistent <code>_deprecated/hecke_core_legacy.py</code> path to <code>computations/hecke_core_legacy.py</code> (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<h2>Round 55 Update (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>)</h2>
+<p>Updated the module docstrings and comments in <code>tools/pyhecke/python/pyhecke/{partition,tower,trace,wedderburn}.py</code> from the nonexistent <code>_deprecated/hecke_core_legacy.py</code> path to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py"><code>computations/hecke_core_legacy.py</code></a> (<a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>, commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962518083f27bc0a2ce60447359b28381"><code>cf8ca11962518083f27bc0a2ce60447359b28381</code></a>).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

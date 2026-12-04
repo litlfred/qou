@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T10:09:44Z">2026-08-23 10:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:42Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1241,7 +1241,7 @@ reports 1 NEW, naming <code>data.rows[*].hits[0].literal</code>.</p>
 <h2>Why it surfaced now</h2>
 <p>The row is absent from the witness at HEAD and appears after a re-run. Neither
 <code>witness_float64_padding_audit.py</code> nor <code>strip_float64_padding.py</code> was modified by
-the dps sweep (bean qou-fl9i) that prompted the re-run, so the trigger is the
+the dps sweep (bean <a href="../qou-fl9i/">qou-fl9i</a>) that prompted the re-run, so the trigger is the
 re-run itself rather than a source change — the committed witness simply predates
 the fixture, or predates a change in what the literal scan covers. Worth pinning
 down before fixing, since it decides whether other audit witnesses are similarly
@@ -1255,15 +1255,15 @@ for exactly this class), or teach it to skip any file under a <code>*_audit.py</
 <p>Do NOT silence it by adding the witness to the padding baseline — both gates say
 so in their own output, and the finding would then be hidden rather than fixed.</p>
 <h2>Interim state</h2>
-<p><code>computations/audits/hardcoded-literal-audit.witness.json</code> was reverted to HEAD so
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded-literal-audit.witness.json"><code>computations/audits/hardcoded-literal-audit.witness.json</code></a> was reverted to HEAD so
 the blocking gate stays green. That witness is therefore knowingly stale against
 its producer until this is fixed.</p>
-<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
-<p>Excluded <code>witness_float64_padding_audit.py</code> and <code>strip_float64_padding.py</code> in <code>computations/audits/hardcoded_literal_audit.py</code> so the audit does not harvest the float64-padding audit's own documentation/test fixture strings (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
+<h2>Round 55 Update (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>)</h2>
+<p>Excluded <code>witness_float64_padding_audit.py</code> and <code>strip_float64_padding.py</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded_literal_audit.py"><code>computations/audits/hardcoded_literal_audit.py</code></a> so the audit does not harvest the float64-padding audit's own documentation/test fixture strings (<a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>, commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962518083f27bc0a2ce60447359b28381"><code>cf8ca11962518083f27bc0a2ce60447359b28381</code></a>).</p>
 <h2>2026-11-22 — note (bean-hygiene wave 2): the fix is NOT on main</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The Round 55 entry cites PR #8307 (commit <code>cf8ca11962</code>), a batch PR. <code>computations/audits/hardcoded_literal_audit.py</code> on main does not mention <code>witness_float64_padding_audit.py</code> or <code>strip_float64_padding.py</code>, so the exclusion did not land. Left open.</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The Round 55 entry cites <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a> (commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962"><code>cf8ca11962</code></a>), a batch PR. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded_literal_audit.py"><code>computations/audits/hardcoded_literal_audit.py</code></a> on main does not mention <code>witness_float64_padding_audit.py</code> or <code>strip_float64_padding.py</code>, so the exclusion did not land. Left open.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

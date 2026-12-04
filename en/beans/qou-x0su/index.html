@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T03:09:04Z">2026-08-31 03:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding (branch <code>claude/binding-channel-arity-2026-08-31</code>)</h2>
-<p>Following <code>qou-brng</code>'s claim that both live bond sets are excluded from opposite
-directions. The chain half checks out (measured, merged in #6304). <strong>The
+<p>Following <a href="../qou-brng/"><code>qou-brng</code></a>'s claim that both live bond sets are excluded from opposite
+directions. The chain half checks out (measured, merged in <a href="https://github.com/litlfred/qou/issues/6304">#6304</a>). <strong>The
 complete-graph half does not apply to the producer it is cited against.</strong></p>
 <h3>The arity gap</h3>
 <p><code>QOU.Mass.CoordinationSaturation.complete_graph_no_saturation</code> is about</p>
@@ -1275,7 +1275,7 @@ with <code>c = |tr_p·tr_n| = 1.13171690432</code>, whose minimum is at <code>A*
 <code>B/A ≤ Q_β|tr_free|/A</code> universally, and a plateau needs <code>|tr_free| ~ A</code> — an
 exponential is asymptotically linear only at <code>c = 1</code>, where it is constant and
 <code>B/A → 0</code>. Measured <code>ln c = 0.1237 ≠ 0</code>, so <code>B/A</code> diverges. Bound, not a search.</p>
-<h3>Consequence for <code>qou-brng</code></h3>
+<h3>Consequence for <a href="../qou-brng/"><code>qou-brng</code></a></h3>
 <p>The saturation constraint driving the bond-set search is, <strong>in the channel the
 canonical producer uses</strong>, a constraint on the constituent term <code>tr_p^Z tr_n^N</code>
 rather than on coordination. Searching bond sets against it cannot succeed there.</p>
@@ -1297,7 +1297,7 @@ the log-like form and labels it REFUTED". Read at <code>binding_canonical.py:522
 over bonds. Its <code># refuted: small/neg/shrinks</code> note says nothing about the
 free-energy channel.</p>
 <p><strong>2. The free-energy channel is LIVE, and my Channel 1 duplicates it.</strong>
-<code>computations/derived_bond_graph_binding.py:170-171</code> computes
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_bond_graph_binding.py#L170"><code>computations/derived_bond_graph_binding.py:170-171</code></a> computes
 <code>B_chain = E0*sum(log(1/f[b]) for b in cb)</code> and <code>B_complete</code> over <code>C(A,2)</code> — the
 same three factors, the same comparison, against AME. I first grepped <code>mp.log</code>
 and concluded the channel existed "only in <code>_deprecated/</code>"; that producer uses
@@ -1323,7 +1323,7 @@ no bond set can plateau there.</li>
 <ul>
 <li><strong>Stale docstring convention.</strong> Line 18 declares <code>z = 1/(q^½+q^{-½})</code>
 (convention C); line 78 computes <code>q0**3/(q0**2+1)</code> (convention D). The body is
-right. Same defect class as the <code>markovZc</code> docstring (bean <code>qou-961o</code>).</li>
+right. Same defect class as the <code>markovZc</code> docstring (bean <a href="../qou-961o/"><code>qou-961o</code></a>).</li>
 <li><strong>NO-FLOAT64 violation in a live witness-emitting producer.</strong> Line 77 is
 <code>q0, h, me = float(q0), float(h), float(me)</code> and the binding is accumulated
 with <code>math.log</code> — float64 end to end, and it writes
@@ -1331,14 +1331,14 @@ with <code>math.log</code> — float64 end to end, and it writes
 </ul>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8284 — <code>status: in-progress</code>)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8284">PR #8284</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/PhiQTowerConvexityAndGramRankFive.lean</code>, <code>QOU/MassTheory/ChainOrderingSpreadAndOneRowUrsellIdentity.lean</code>, <code>QOU/MassTheory/CoordinationChannelAritySeparation.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/phi_q_convexity_gram_rank_chain_ursell_arity_probe.py</code> and 2-commit stamped witness <code>computations/probes/phi-q-convexity-gram-rank-chain-ursell-arity-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8284">PR #8284</a> (<code>ready: d9d87101718b841adc62a2d83ad74df6ff4798e4</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8284, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8284">#8284</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

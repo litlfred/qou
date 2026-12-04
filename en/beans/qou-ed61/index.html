@@ -1221,14 +1221,14 @@ this bean's title over-claims one of its two "proved" constants.</strong></p>
 <p>Owner asked to try this route. Answer came from the corpus-grep checklist, not a
 probe. Scope (a); nothing refuted, nothing wired, no compute run.</p>
 <p><strong>1. The inversion is already in the corpus and is why an audit class exists.</strong>
-<code>computations/qbeta/qbeta_t4_stokes3_crux_probe.py</code> fixes <code>A_omega = 3</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_t4_stokes3_crux_probe.py"><code>computations/qbeta/qbeta_t4_stokes3_crux_probe.py</code></a> fixes <code>A_omega = 3</code> and
 defines <code>theta2 = ln2_q0 - S/(A_omega*kappa)</code> at each anchor, reporting real
 theta as confirmation. <code>content/pipeline/circular-anchor-audit.ts</code> was written
 BECAUSE of that probe and names it in its history: <em>"Recovering A from those
 theta returns 3 BY CONSTRUCTION; the cited 0.6% two-anchor consistency is
 rounding in the 8-digit theta values, not independent agreement."</em> Detector class
 <code>circ-anchor-inverted-roundtrip</code>; analysis in
-<code>docs/scope/2026-08-01-t4-anchor-circularity.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/scope/2026-08-01-t4-anchor-circularity.md"><code>docs/scope/2026-08-01-t4-anchor-circularity.md</code></a>.</p>
 <p>The mirror-series version has the same shape: theta_A would be DEFINED by the
 residual, so "the residual drift may BE the theta_K(A) profile" holds for ANY
 residual. It is the inversion restated, not a finding about theta.</p>
@@ -1243,11 +1243,11 @@ A_omega restated, not a measurement of theta.</li>
 evidence for any particular A"</em>.</li>
 <li>MONOTONE: <code>thetaSq_nonneg_mono</code> already characterises it; an identity, not data.</li>
 </ul>
-<p><strong>3. What survives, and it is blocked on qou-gcmn.</strong> Exactly one non-circular
+<p><strong>3. What survives, and it is blocked on <a href="../qou-gcmn/">qou-gcmn</a>.</strong> Exactly one non-circular
 quantity: the tightest lower bound on A_omega the mirror series supports,
 <code>max_A S_A/(kappa*ln^2 q0)</code> over pairs with <code>S_A > 0</code>. Genuinely falsifiable —
 if it exceeded 3, <code>A_omega = 3</code> would be refuted by the mirror data. It cannot be
-computed today: it needs a per-pair <code>S_A</code> across the series, and <code>qou-gcmn</code>
+computed today: it needs a per-pair <code>S_A</code> across the series, and <a href="../qou-gcmn/"><code>qou-gcmn</code></a>
 (todo) IS the statement that this does not exist ("the per-pair Coulomb unit is
 held at its A=3 H_6 value across the whole A=3..41 series … the single biggest
 blocker"). Running the inversion on the A=3-held unit reproduces the circularity
@@ -1262,15 +1262,15 @@ argument should carry that conditionality explicitly"</em>. This is the
 conditional-proved ≠ premise-established failure, sitting in a COMPLETED bean —
 the status a later agent is most likely to read as settled. (<code>cuspModulus = √3/4</code>
 is not disputed here.)</p>
-<p><strong>5. SYMBOL COLLISION.</strong> <code>A_ω</code> in <code>computations/deltalambda/</code> is
+<p><strong>5. SYMBOL COLLISION.</strong> <code>A_ω</code> in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a> is
 <code>4√2·e^{−3/8} = 3.888</code>, a Bridge Stokes datum — NOT the <code>A_ω = 3</code> of the qbeta
 arc. Two objects, one name, ~0.9 apart. Same class as markovZ/markovZC/markovZc.
 Resolve any <code>A_ω</code> to its definition before using its value.</p>
 <p><strong>Recommendation (judgement):</strong> leave this bean closed with the correction; treat
-<code>qou-gcmn</code> as the actual prerequisite — it blocks this and <code>qou-o6ml</code> both.
+<a href="../qou-gcmn/"><code>qou-gcmn</code></a> as the actual prerequisite — it blocks this and <a href="../qou-o6ml/"><code>qou-o6ml</code></a> both.
 Nothing here refutes the <code>S_K</code> FORM; what is refuted is that this inversion is
 evidence for it.</p>
-<p>Audit: <code>docs/audits/2026-08-31-ed61-theta-inversion-is-the-circular-anchor-pattern.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-ed61-theta-inversion-is-the-circular-anchor-pattern.md"><code>docs/audits/2026-08-31-ed61-theta-inversion-is-the-circular-anchor-pattern.md</code></a>.</p>
 
 
 </section>

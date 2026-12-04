@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T16:40:00Z">2026-08-07 16:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:31Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,8 +1222,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Result: a REDUCTION, not a proof. The sum rule is equivalent to a 7th-root-of-unity identity.</h2>
 <p>Routes 1–7 all attacked the sum rule <strong>at</strong> <code>x = 1</code>. This one moves in <code>x</code>.</p>
-<p>Probe <code>computations/probes/qbeta_5two_route8_envelope_deformation_cyclotomic_probe.py</code>,
-witness <code>computations/qbeta-5two-route8-envelope-deformation-cyclotomic.witness.json</code>,
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route8_envelope_deformation_cyclotomic_probe.py"><code>computations/probes/qbeta_5two_route8_envelope_deformation_cyclotomic_probe.py</code></a>,
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta-5two-route8-envelope-deformation-cyclotomic.witness.json"><code>computations/qbeta-5two-route8-envelope-deformation-cyclotomic.witness.json</code></a>,
 7 gates at 40 dps, all pass.</p>
 <h2>The statement</h2>
 <blockquote>
@@ -1276,7 +1276,7 @@ reshuffling transformations at a fixed point.</p>
 <li>At <code>x = 1</code> the trace field is the <strong>complex</strong> cubic of disc −23. Bloch–Wigner
 <code>D ≠ 0</code> there, and every classical ladder result for that field computes
 <code>ζ_F(2)</code> via <code>D</code> — the <strong>volume/imaginary</strong> side. That mismatch is the caveat
-recorded in <code>qou-0yqu</code> and confirmed by the full GGM/GGMW read (<code>qou-g2wr</code>):
+recorded in <a href="../qou-0yqu/"><code>qou-0yqu</code></a> and confirmed by the full GGM/GGMW read (<a href="../qou-g2wr/"><code>qou-g2wr</code></a>):
 it is what has blocked every literature route.</li>
 <li>At <code>x = −1</code> the field is <strong>totally real and abelian</strong> (ℚ(ζ₇)⁺). All embeddings
 are real, so <code>D ≡ 0</code> <em>identically</em> — the volume side carries nothing, and
@@ -1297,19 +1297,19 @@ vanishes at <code>x ≈ 0.235344</code>, <code>4.24909</code> — GGM eq 236), w
 than one boundary condition.</p>
 <h2>Refs</h2>
 <ul>
-<li>parent <code>qou-0yqu</code>; siblings <code>qou-r7ml</code> (refuted), <code>qou-g2wr</code> (lit closed)</li>
+<li>parent <a href="../qou-0yqu/"><code>qou-0yqu</code></a>; siblings <a href="../qou-r7ml/"><code>qou-r7ml</code></a> (refuted), <a href="../qou-g2wr/"><code>qou-g2wr</code></a> (lit closed)</li>
 <li><code>QOU/QBeta/FiveTwoSaddleCurve.lean</code> — the curve, sorry-free, already on <code>main</code></li>
 <li>GGM <code>library/arxiv-2012.00062v3/2012.00062v3.pdf</code> §6.1, eq (234)–(236), eq (306) palindromy</li>
-<li>PR #4658</li>
+<li><a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></li>
 </ul>
 <hr>
 <h2>Lean status — NONE of this is Lean-proved</h2>
 <p>Stated plainly because the reduction above is numerical throughout, and the
 corpus's discipline is that "verified" and "proved" are different words.</p>
 <p><strong>Not Lean-proved:</strong> every step of Route 8. Also not Lean-proved: Route 7's
-refutation (<code>qou-r7ml</code>) and the GGM/GGMW read (<code>qou-g2wr</code>). <strong>No Lean was written
+refutation (<a href="../qou-r7ml/"><code>qou-r7ml</code></a>) and the GGM/GGMW read (<a href="../qou-g2wr/"><code>qou-g2wr</code></a>). <strong>No Lean was written
 in this session at all</strong> — the toolchain is unavailable here (<code>elan</code>/<code>lake</code>
-absent, <code>release.lean-lang.org:443</code> denied by network policy, see <code>qou-clx8</code>).</p>
+absent, <code>release.lean-lang.org:443</code> denied by network policy, see <a href="../qou-clx8/"><code>qou-clx8</code></a>).</p>
 <p><strong>Already Lean-proved and reused, sorry-free:</strong> <code>FiveTwoSaddleCurve.lean</code> on
 <code>main</code> gives <code>curve_at_one</code>, <code>u0_cubic_discriminant</code> (= −23),
 <code>curve_pair_certificate</code>, <code>curve_palindromic</code> — so the deformed curve and its
@@ -1325,7 +1325,7 @@ palindromy (G5) are formal. The PR's eleven theorems are likewise sorry-free.</p
 <tbody>
 <tr>
 <td>(1) <code>∂V/∂y = 0</code> ⟺ the curve</td>
-<td><strong>algebraic half is a <code>ring</code> one-liner</strong> — <code>x·[(1−y)(1−xy)(1−y/x) − y²] = −(xy³−(x²+1)y²+(x²+x+1)y−x)</code>. The <em>derivative</em> half needs the complex <code>Li₂</code> derivative → blocked on <code>qou-clx8</code>.</td>
+<td><strong>algebraic half is a <code>ring</code> one-liner</strong> — <code>x·[(1−y)(1−xy)(1−y/x) − y²] = −(xy³−(x²+1)y²+(x²+x+1)y−x)</code>. The <em>derivative</em> half needs the complex <code>Li₂</code> derivative → blocked on <a href="../qou-clx8/"><code>qou-clx8</code></a>.</td>
 </tr>
 <tr>
 <td>(2) the two Vieta products</td>
@@ -1333,7 +1333,7 @@ palindromy (G5) are formal. The PR's eleven theorems are likewise sorry-free.</p
 </tr>
 <tr>
 <td>(3) envelope theorem</td>
-<td>needs differentiability of <code>V</code> in both variables → <strong>blocked on <code>qou-clx8</code>/<code>qou-ph1k</code></strong>, same gap as everything else.</td>
+<td>needs differentiability of <code>V</code> in both variables → <strong>blocked on <a href="../qou-clx8/"><code>qou-clx8</code></a>/<a href="../qou-ph1k/"><code>qou-ph1k</code></a></strong>, same gap as everything else.</td>
 </tr>
 <tr>
 <td>(4) integrate the ODE + branch tracking</td>
@@ -1370,28 +1370,28 @@ moved the difficulty; it did not remove it.</p>
 discriminant <strong>vanishes</strong> on <code>|x| = 1</code> at <code>θ = 137.9206708879635°</code>, where two of
 the three <code>y</code>-branches collide. Proved in integer arithmetic (palindromic
 reduction <code>Q(u) = u⁴−6u³+7u²+6u−31</code>, <code>Q(−2) = +49 > 0 > Q(−1) = −23</code>, IVT).</p>
-<p>See <code>qou-trns</code> and <code>qbeta_5two_route16_discriminant_vanishes_probe.py</code>. The
+<p>See <a href="../qou-trns/"><code>qou-trns</code></a> and <code>qbeta_5two_route16_discriminant_vanishes_probe.py</code>. The
 transport is <strong>open</strong> again: the branch-labelled formulation presumes a labelling
 that does not survive the arc. <code>Σⱼ Vⱼ</code> is symmetric in the roots, so the repair
 is probably to work symmetrically or deform off the circle — neither is written.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>Round 53 Progress (PR #8193)</h2>
+<h2>Round 53 Progress (<a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Added <code>saddle_critical_eq_deformed_curve</code>, <code>envelope_ratio_cleared_identity</code>, and <code>deformed_curve_at_neg_one_eq_cyclotomic_cubic</code> to <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoCyclotomicBloch.lean</code> (<code>0 sorry</code>, <code>0</code> vacuity hits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified 80-dps Route 8 Vieta products and <code>x = -1</code> cyclotomic degeneration in <code>computations/probes/route89_staircase_wpdb_stargram_probe.py</code> (<code>computations/probes/route89-staircase-wpdb-stargram.witness.json</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of PR #8193 (<code>9d88b10b75877699bcfe0134c2f9a3d95a32edf4</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await CI verification and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a> (<a href="https://github.com/litlfred/qou/commit/9d88b10b75877699bcfe0134c2f9a3d95a32edf4"><code>9d88b10b75877699bcfe0134c2f9a3d95a32edf4</code></a>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change. The latest note above points at batch PR #8193, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8193">PR #8193</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
-<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<h2>2026-11-23 — WS4 Consolidation Update (<a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a>)</h2>
 <ul>
-<li>Consolidated <code>#9151</code> (<code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+<li>Consolidated <a href="https://github.com/litlfred/qou/issues/9151"><code>#9151</code></a> (<code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<a href="https://github.com/litlfred/qou/commit/b5d39499b04"><code>b5d39499b04</code></a>).</li>
 </ul>
 <h2>2026-11-23 Merge Update (Rule 13a Guard)</h2>
-<p>PR #9189 (<code>bdb0f07969a</code>) merged <code>FiveTwoCyclotomicBloch.lean</code> algebraic Vieta/cyclotomic steps; kept open per Rule 13a pending analytic envelope transport proof (<code>qou-trns</code>).</p>
+<p><a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (<a href="https://github.com/litlfred/qou/commit/bdb0f07969a"><code>bdb0f07969a</code></a>) merged <code>FiveTwoCyclotomicBloch.lean</code> algebraic Vieta/cyclotomic steps; kept open per Rule 13a pending analytic envelope transport proof (<a href="../qou-trns/"><code>qou-trns</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

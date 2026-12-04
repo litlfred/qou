@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:02:55Z">2026-08-21 15:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:59Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>DIAGNOSTIC DONE (2026-08-21). Confirmed the full-transseries negative resummed a_D^(n)=I(n)/n (q=1 telephone period) with classical Gamma(n/2+1) Borel; substrate object Z_n(q0) is q-Gevrey (log Z_n ~ Theta(n^2), lever1 order q0^{n^2/2}). classical Gamma-Borel coeff q0^{n^2/2}/Gamma(n/2+1) DIVERGES (1.15->7.3e17, n&#x3C;=40) => wrong transform. Deuteron-wall resummation REOPENED. OPEN next step: q-Borel-Laplace resummation of Z_n(q0) (divisor ~q0^{n^2/2}); q-Borel machinery exists (qborel-ecalle-resum-barodd, qbeta_habiro_tail_util) but not pointed at the deuteron. Probe: deuteron_wall_wrong_transform_diagnostic.py; audit: 2026-08-21-deuteron-wall-resummation-wrong-transform.md</p>
-<h2>🛑 CORRECTION 2026-09-06 — the divisor in this bean is wrong by a square root (<code>qou-p6m1</code> session)</h2>
+<h2>🛑 CORRECTION 2026-09-06 — the divisor in this bean is wrong by a square root (<a href="../qou-p6m1/"><code>qou-p6m1</code></a> session)</h2>
 <p>This bean's open step reads "q-Borel-Laplace resummation of Z_n(q0) (divisor
 ~q0^{n^2/2})". <strong>Measured: the divisor is <code>q0^{n^2}</code>.</strong> An agent building the
 transform on <code>q0^{n^2/2}</code> divides away only half the growth, is left with
 <code>q0^{n^2/2}</code> still undivided, fails to converge — and would likely read that
 failure as a fact about the deuteron rather than about the divisor.</p>
-<p><strong>Probe:</strong> <code>computations/deltalambda/deuteron_qborel_kernel_level_probe.py</code> (7/7,
+<p><strong>Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/deuteron_qborel_kernel_level_probe.py"><code>computations/deltalambda/deuteron_qborel_kernel_level_probe.py</code></a> (7/7,
 witness <code>deuteron-qborel-kernel-level.witness.json</code>).</p>
 <p><strong>Method.</strong> <code>log Z_n / n^2</code> is still falling at n=30, so it cannot decide this by
 eye. Second differences can, with no fit and no tolerance on the limit:
@@ -1263,14 +1263,14 @@ right <code>d</code>, or a level-1 kernel applied twice, or the ramified level-2
 that <code>QBorelKernelLevel.lean:24-27</code> already names as open;</li>
 <li><code>B_D</code> is NOT reached here and nothing is wired. scope-(a).</li>
 </ul>
-<h2>The missing object is SHARED with <code>qou-odh5</code> (2026-09-06)</h2>
-<p>The kernel this bean needs and the one <code>qou-odh5</code> is blocked on are the same object.</p>
+<h2>The missing object is SHARED with <a href="../qou-odh5/"><code>qou-odh5</code></a> (2026-09-06)</h2>
+<p>The kernel this bean needs and the one <a href="../qou-odh5/"><code>qou-odh5</code></a> is blocked on are the same object.</p>
 <ul>
-<li><strong><code>qou-hok7</code> (here).</strong> <code>Z_n ~ q0^{n^2}</code> needs exponent <code>n(n-1) = 2*C(n,2)</code> — twice
+<li><strong><a href="./"><code>qou-hok7</code></a> (here).</strong> <code>Z_n ~ q0^{n^2}</code> needs exponent <code>n(n-1) = 2*C(n,2)</code> — twice
 the level-1 exponent. <code>qBorelExp d n ~ n^2/(2d)</code> is DECREASING in <code>d</code>, so no
 integer level in the corpus family supplies it; what is required is a <strong>half
 level</strong>. Lean: <code>QOU.MathlibExt.QBorelKernel.two_mul_qBorelExp_one</code> (sorry-free).</li>
-<li><strong><code>qou-odh5</code>.</strong> "C1 infinity: extract the two Stokes multipliers." Its own body
+<li><strong><a href="../qou-odh5/"><code>qou-odh5</code></a>.</strong> "C1 infinity: extract the two Stokes multipliers." Its own body
 records the lower hull at infinity as the single edge <code>(0,0) -> (2,-1)</code>,
 <strong>slope −1/2</strong>, and the open residue as the ramification square roots <code>B_1,B_2</code>.</li>
 <li><strong><code>QBorelKernelLevel.lean:24-27</code></strong> already names the <strong>ramified level-2 family</strong>
@@ -1280,9 +1280,9 @@ as the open item, for exactly the slope-1/2 case.</li>
 family. <strong>Constructing it once unblocks both beans.</strong> That is a statement about
 the work plan, not a new mathematical result — but it means these should not be
 attacked as two separate tranches.</p>
-<h2><code>qou-odh5</code> is a STALLED CLAIM, not live work (measured 2026-09-06)</h2>
+<h2><a href="../qou-odh5/"><code>qou-odh5</code></a> is a STALLED CLAIM, not live work (measured 2026-09-06)</h2>
 <p>I reported it as "in-progress right now" earlier this session on the strength of
-its <code>status:</code> field. Measured: its last commit <code>2ce063f238</code> is <strong>2026-08-07,
+its <code>status:</code> field. Measured: its last commit <a href="https://github.com/litlfred/qou/commit/2ce063f238"><code>2ce063f238</code></a> is <strong>2026-08-07,
 30.6 days ago</strong>, and it is <strong>NOT on main</strong> — the work never landed. Under the
 AGENTS.md stalled-claim policy (>3h without a commit on the branch backing a live
 in-progress bean) it is available for takeover, following the protocol: re-claim
@@ -1407,7 +1407,7 @@ hmin_closed_form_and_rev_sublinearity_probe.py (5/5). Exact integer / 60-dps mpm
 so the next agent does not re-walk it.</p>
 <h3>The gap has a specific cause</h3>
 <p>The upper bound composes two facts: R_lambda &#x3C;= C*r (from L1) and r &#x3C;= sqrt(H) (from L2, proved in
-Lean as H >= r^2, PR #7018). The second is TIGHT for hook shapes — the hook (m,1^{m-1}) has
+Lean as H >= r^2, <a href="https://github.com/litlfred/qou/pull/7018">PR #7018</a>). The second is TIGHT for hook shapes — the hook (m,1^{m-1}) has
 H = m^2+m-1 against r = m — but very LOOSE where it is actually used, at H = H_min, because
 minimal-H shapes are staircase-like with r ~ sqrt(2n) while sqrt(H_min) ~ 0.97 n^{3/4}.</p>
 <h3>Measured: max r as a function of the energy budget D = H - H_min</h3>
@@ -1450,10 +1450,10 @@ decade — probably still not enough. The structural route is a bound on R_lambd
 N_m(lambda) that uses more than N_m &#x3C;= r; the two moment constraints (sum N_m = n, sum m N_m = H)
 are NOT enough on their own, since the LP relaxation over those alone has supremum n*eps_1, which is
 linear and useless.</p>
-<p>Status unchanged: Omega(sqrt n) &#x3C;= REV &#x3C;= O(n^{3/4}) both proved (#7014, #7018); tightness open.</p>
-<h2>2026-09-07 — the structural handle this bean asked for: beta-coordinates (PR #7070)</h2>
+<p>Status unchanged: Omega(sqrt n) &#x3C;= REV &#x3C;= O(n^{3/4}) both proved (<a href="https://github.com/litlfred/qou/issues/7014">#7014</a>, <a href="https://github.com/litlfred/qou/issues/7018">#7018</a>); tightness open.</p>
+<h2>2026-09-07 — the structural handle this bean asked for: beta-coordinates (<a href="https://github.com/litlfred/qou/pull/7070">PR #7070</a>)</h2>
 <p>The "What would decide it" section above has now been answered on both halves.</p>
-<p><strong>The enumeration half is CLOSED, not merely hard</strong> (#7065). It guessed "feasible to n ~ 60,
+<p><strong>The enumeration half is CLOSED, not merely hard</strong> (<a href="https://github.com/litlfred/qou/issues/7065">#7065</a>). It guessed "feasible to n ~ 60,
 probably still not enough". Measured: n = 76 was reached (p = 9,289,091, 17 min) and the answer is
 that the statistic itself does not discriminate there. A provably Theta(sqrt n) control — the
 staircase — has an n^{3/4} ratio that RISES to a peak at n = 55 and only then falls, so over
@@ -1475,7 +1475,7 @@ R &#x3C;~ l*C, i.e. L1 recovered with nothing gained. On the staircase every gap
 term is sum_d (k-d) eps_{2d} -> k * sum_d eps_{2d}, and</p>
 <pre><code>R_{delta_k} / k  ->  C - sum_d eps_{2d}  =  sum_{m odd} eps_m  =  A = 3.6034
 </code></pre>
-<p>which is EXACTLY the constant proved in #7010. Richardson on k = 64,128 agrees with A to 1.4e-13.
+<p>which is EXACTLY the constant proved in <a href="https://github.com/litlfred/qou/issues/7010">#7010</a>. Richardson on k = 64,128 agrees with A to 1.4e-13.
 So the interaction is precisely what makes the staircase A and not C. At the other extreme (single
 column, all gaps 1) it takes R to exactly 0. The identity is tight at both ends.</p>
 <h3>Two things I predicted and got wrong</h3>
@@ -1506,7 +1506,7 @@ at every n, with no scan.</p>
 <p>One lossy step stands in the way and should be attacked first: the bound currently applies Jensen
 at the mean of each distance class, which is what leaves it ~1.8x above the truth at the argmax.</p>
 <p>Status unchanged: Omega(sqrt n) &#x3C;= REV &#x3C;= O(n^{3/4}) both proved; <strong>tightness OPEN</strong>.</p>
-<h2>2026-09-07 (later) — the (l,W) reduction is TIGHT, so the beta-bound is the weak step (PR #7081)</h2>
+<h2>2026-09-07 (later) — the (l,W) reduction is TIGHT, so the beta-bound is the weak step (<a href="https://github.com/litlfred/qou/pull/7081">PR #7081</a>)</h2>
 <p>The section above proposed the (l, W) reduction as "the route". It was tried. <strong>The transfer does
 not fire, and sharpness stays open</strong> — but the negative locates the loss precisely, which the
 previous section could not.</p>
@@ -1529,7 +1529,7 @@ measurement refutes it. At the maximizer's OWN (l, W), Hhat reaches the true min
 partitions with exactly that (l, W) to 99.3-100% — exact at n = 24 and 32 — and the whole
 relaxation overshoots the ENUMERATED max(B - E) by at most 0.15 over n = 16..40.</p>
 <p>So passing from a partition to two integers costs essentially nothing. The relaxation is a
-<strong>faithful instrument</strong>, and what it faithfully reports is that the beta-bound of #7070 is itself
+<strong>faithful instrument</strong>, and what it faithfully reports is that the beta-bound of <a href="https://github.com/litlfred/qou/issues/7070">#7070</a> is itself
 too weak. The lossy step is <strong>Jensen on the pair term</strong>: at the mean of each distance class it
 under-counts badly for gap sequences of mostly 1s with a few large jumps — exactly what the
 maximizer selects (W/l ~ 1.7 at every n).</p>
@@ -1540,7 +1540,7 @@ first attempt used the crude n^2/lambda_1 on the columns, which assumes equal co
 catastrophic for one long row plus many short ones. Fixing it moved n=4000 from 17,309 to 13,337
 and the argmax l from 333 to 151. There is now under 1% left in H — <strong>do not spend more on it</strong>.</p>
 <h3>Anti-caveat</h3>
-<p>This is NOT the #7065 situation. There a statistic could not discriminate because the range sat
+<p>This is NOT the <a href="https://github.com/litlfred/qou/issues/7065">#7065</a> situation. There a statistic could not discriminate because the range sat
 below its resolving point. Here the reading is a clear RISE across two orders of magnitude in n,
 not a flat column being over-read, so the negative does not depend on where that control's peak
 sits.</p>
@@ -1552,7 +1552,7 @@ n = 4000 in polynomial time against an instrument calibrated to the truth at n &
 <p>Status unchanged: Omega(sqrt n) &#x3C;= REV &#x3C;= O(n^{3/4}) both proved; <strong>tightness OPEN</strong>.</p>
 <hr>
 <hr>
-<h1>qou-hok7</h1>
+<h1><a href="./">qou-hok7</a></h1>
 <p>title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
 status: in-progress
 type: task
@@ -1566,9 +1566,9 @@ updated_at: 2026-11-22T21:40:00Z</p>
 used a month ago.</p>
 <h2>The run exists, on <code>main</code>, since 2026-08-21</h2>
 <ul>
-<li>audit <code>docs/audits/2026-08-21-deuteron-wall-qborel-resummation.md</code></li>
-<li>probe <code>computations/deltalambda/deuteron_wall_qborel_resummation_probe.py</code></li>
-<li>commit <code>d19014bb4f</code>, verified an ancestor of <code>origin/main</code></li>
+<li>audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-deuteron-wall-qborel-resummation.md"><code>docs/audits/2026-08-21-deuteron-wall-qborel-resummation.md</code></a></li>
+<li>probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/deuteron_wall_qborel_resummation_probe.py"><code>computations/deltalambda/deuteron_wall_qborel_resummation_probe.py</code></a></li>
+<li>commit <a href="https://github.com/litlfred/qou/commit/d19014bb4f"><code>d19014bb4f</code></a>, verified an ancestor of <code>origin/main</code></li>
 </ul>
 <p>It resummed the <strong>right object</strong> (<code>Z_n(q₀)</code>) with a <strong>q-Gevrey-matched divisor</strong>, and got:</p>
 <blockquote>
@@ -1584,10 +1584,10 @@ labelled, and has been for a month.</strong></p>
 (the <strong>diagnostic</strong>) <strong>once</strong>, and <code>2026-08-21-deuteron-wall-**qborel-resummation**.md</code>
 (the <strong>run</strong>) <strong>zero</strong> times. Two audits, same day, adjacent names; I read the one that
 says "this had never been run" and never checked whether it had been run <em>since</em>.</p>
-<p>That is the second prior-art miss today, after <code>qou-qbg2</code> recorded the growth-budget
+<p>That is the second prior-art miss today, after <a href="../qou-qbg2/"><code>qou-qbg2</code></a> recorded the growth-budget
 table a month before I re-derived it — <strong>and I made this one after being burned by that
 one.</strong></p>
-<h2>What my #6968 R1 actually was</h2>
+<h2>What my <a href="https://github.com/litlfred/qou/issues/6968">#6968</a> R1 actually was</h2>
 <p>R1 said the divisor is <code>q₀^{n²}</code>, not the <code>q₀^{n²/2}</code> this bean specified. <strong>True, and
 already known</strong>: the 08-21 run had measured and used it. R1 corrected <em>this bean's stale
 text</em>, not the corpus's understanding. That is a much smaller claim than the PR made.</p>
@@ -1602,7 +1602,7 @@ would <strong>diverge</strong>. I checked rather than accepting; <strong>the pre
 <code>x ≈ 1.12</code> where the run reaches <code>B_D</code>. <strong>So: not divergent, but materially worse, and
 the advice is withdrawn.</strong> Recording the direction because the sibling's prediction and
 mine were both wrong in different ways, and only the measurement settles it.</p>
-<h2>What genuinely survives from #6968</h2>
+<h2>What genuinely survives from <a href="https://github.com/litlfred/qou/issues/6968">#6968</a></h2>
 <p>The derivations, which are new and are untouched by any of this:</p>
 <ul>
 <li><code>d²(deg Z_n) = 2 − 𝟙[n triangular]</code>, exceptions exactly 3,6,10,15,21,28,36, zero
@@ -1621,8 +1621,8 @@ question this bean previously got backwards.</p>
 <p><strong>This bean is NOT closed</strong> — but its open item is no longer "run the resummation." It is
 run and negative. What remains genuinely open is <code>REV</code>'s asymptotics, which is a
 statement about the <em>object</em>, not about a route to <code>B_D</code>.</p>
-<p>Taken over 2026-09-07 by claude/stalled-agents-em-linking-jilmbv; the #7093 session ended awaiting merge permission (last c0704640e2e). Child task qou-0ie7 attacks the Σβ constraint on the same branch; nothing force-pushed.</p>
-<h2>2026-09-07 (later still) — the Jensen step attacked; three refutations and a price (PR #7093)</h2>
+<p>Taken over 2026-09-07 by claude/stalled-agents-em-linking-jilmbv; the <a href="https://github.com/litlfred/qou/issues/7093">#7093</a> session ended awaiting merge permission (last c0704640e2e). Child task <a href="../qou-0ie7/">qou-0ie7</a> attacks the Σβ constraint on the same branch; nothing force-pushed.</p>
+<h2>2026-09-07 (later still) — the Jensen step attacked; three refutations and a price (<a href="https://github.com/litlfred/qou/pull/7093">PR #7093</a>)</h2>
 <p>The section above says: "Replace the Jensen step, not the H bound." Done. It is <strong>not replaced</strong>,
 and the reason is now specific enough to be worth more than the attempt.</p>
 <p><strong>The reformulation, which is right and is kept.</strong> Write the beta's by their partial gap sums,
@@ -1664,12 +1664,12 @@ P_min     4.0481   6.8906   9.2128  11.5733  13.9448
 ratio     1.1905   1.2157   1.2216   1.2162   1.2054
 </code></pre>
 <p><strong>But priced against the BOUND rather than the pair term, ~1.21x buys little.</strong> The pair term is
-one part of B = l*C - P - F(n). At #7081's own n=40 argmax (l, W) = (22, 37):</p>
+one part of B = l*C - P - F(n). At <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s own n=40 argmax (l, W) = (22, 37):</p>
 <pre><code>l*C - F(n) = 129.60054      J = 50.81003
 B with Jensen               78.790513
 B with the full 1.21x       68.125789      (13.54% smaller)
 </code></pre>
-<p>Against the ~3x over-statement #7081 measured, closing the pair term COMPLETELY at this strength
+<p>Against the ~3x over-statement <a href="https://github.com/litlfred/qou/issues/7081">#7081</a> measured, closing the pair term COMPLETELY at this strength
 moves the bound by about a tenth. So solving the 1-D gas exactly would likely still not settle
 sharpness, and <strong>the (l, W) route is close to exhausted rather than merely unfinished.</strong></p>
 <p><strong>Caveat, and it is the thing to check first.</strong> That projection applies a factor measured at
@@ -1687,14 +1687,14 @@ convex-duality — is the only way to improve the pair term further. No further 
 inequality can help; that is what refutation 3 establishes.</li>
 </ul>
 <p>Status unchanged: Omega(sqrt n) &#x3C;= REV &#x3C;= O(n^{3/4}) both proved; <strong>tightness OPEN</strong>.</p>
-<h2>2026-09-11 — SHARPNESS SETTLED: REV_n = Θ(√n); the 3/4 exponent is NOT sharp (PR #7185)</h2>
+<h2>2026-09-11 — SHARPNESS SETTLED: REV_n = Θ(√n); the 3/4 exponent is NOT sharp (<a href="https://github.com/litlfred/qou/pull/7185">PR #7185</a>)</h2>
 <p>The one open piece of this bean since 2026-09-07 — "is the 3/4 sharp?" — is closed on the
 side the (ℓ,W)-route sections above refused to read off their flat columns. Not by a sharper
 bound on <code>R_λ</code> (which "What would decide it" asked for) but by a sharper bound on the ENERGY
 as a function of the number of rows, which every prior route threw away when it passed to
 <code>r ≤ √H</code>.</p>
 <p><strong>The mechanism.</strong> <code>R_λ = Σ_c ε_{h(c)} − F(n) ≤ (ℓ−1)C</code> (hooks strictly decrease along a row,
-#7018). And with the row form <code>2H = Σ_{i&#x3C;ℓ} λ_i(λ_i + 2i + 1)</code>, tangent lines on the convex row
+<a href="https://github.com/litlfred/qou/issues/7018">#7018</a>). And with the row form <code>2H = Σ_{i&#x3C;ℓ} λ_i(λ_i + 2i + 1)</code>, tangent lines on the convex row
 terms give, for <code>n = T_k + r</code>, the polynomial identity</p>
 <pre><code>2(H(λ) − H⁺) ≥ (ℓ − k)² − r,      H⁺ = P_k + r(k+1) = H(λ⁺),   for EVERY λ ⊢ n, every ℓ.
 </code></pre>
@@ -1702,25 +1702,25 @@ terms give, for <code>n = T_k + r</code>, the polynomial identity</p>
 <pre><code>M_n ≤ (C + L/2)√(2n) + C²/(2L) − C = 8.80√n + 176.3,
 REV_n ≤ M_n + log p(n) ≤ 11.37√n + 176.3.
 </code></pre>
-<p>With #7014's Ω(√n): <strong>Θ(√n).</strong> Lean: <code>QOU/BraidKnot/HookSumRowTangentBound.lean</code>,
+<p>With <a href="https://github.com/litlfred/qou/issues/7014">#7014</a>'s Ω(√n): <strong>Θ(√n).</strong> Lean: <code>QOU/BraidKnot/HookSumRowTangentBound.lean</code>,
 <code>two_mul_sum_hookZ_sub_hminClosed_ge</code>, sorry-free, axioms <code>propext, Classical.choice, Quot.sound</code>. Probe <code>rev_sqrt_n_upper_bound_probe.py</code> 7/7: every step exact on all partitions
-n ≤ 30; every link of the chain at n = 2..44 (60 dps). Details and the flaw hunt on <code>qou-0ie7</code>.</p>
+n ≤ 30; every link of the chain at n = 2..44 (60 dps). Details and the flaw hunt on <a href="../qou-0ie7/"><code>qou-0ie7</code></a>.</p>
 <p><strong>What this corrects in the sections above.</strong></p>
 <ul>
 <li>2026-09-07 "the data cannot yet distinguish": correct at the time; the discriminator was
 never going to be data — the route is a two-line convexity argument the enumerations could
 not see because they never grouped by ℓ.</li>
-<li>#7070 / #7081 "the lossy step is Jensen on the pair term" and #7093 "the (ℓ,W) route is close
+<li><a href="https://github.com/litlfred/qou/issues/7070">#7070</a> / <a href="https://github.com/litlfred/qou/issues/7081">#7081</a> "the lossy step is Jensen on the pair term" and <a href="https://github.com/litlfred/qou/issues/7093">#7093</a> "the (ℓ,W) route is close
 to exhausted": both right about the β-bound and both beside the point. The pair term was
 never needed; <code>(ℓ−1)C</code> with the row-indexed energy suffices.</li>
-<li><strong>#7081's relaxation RISING above <code>n^{3/4}</code> to n = 4000 is an instrument artefact</strong>, not a
+<li><strong><a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s relaxation RISING above <code>n^{3/4}</code> to n = 4000 is an instrument artefact</strong>, not a
 fact about REV. Its Cauchy–Schwarz <code>Ĥ</code> is <strong>48.9 % of <code>H_min(4000)</code></strong> at its own argmax
 <code>(ℓ,W) = (151, 357)</code>: the column half spreads <code>n − ℓ</code> cells evenly over <code>λ₁ − 1</code> columns,
 impossible with 151 rows, so the maximiser fed on a negative energy no partition has. Its
 99–100 % calibration was at n ≤ 40 where <code>ℓ − k</code> is small. The "anti-caveat" in that section
 ("a clear RISE ... not a flat column being over-read") is therefore withdrawn: it was a rise
 in a quantity that is not an upper bound on anything at that n. Reproduced at n = 44 (R5b).</li>
-<li>#7081's argmax drift <code>ℓ = 151</code> vs <code>√(2n) = 89</code> is explained: the bound's maximiser sits
+<li><a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s argmax drift <code>ℓ = 151</code> vs <code>√(2n) = 89</code> is explained: the bound's maximiser sits
 <code>x = C/L = 59</code> rows above the staircase at every n.</li>
 </ul>
 <p><strong>Still open on this bean</strong> (unchanged, and none of it is the sharpness question): the
@@ -1728,11 +1728,11 @@ substrate-side reading of REV's Θ(√n) coefficient — the bound's <code>(C + 
 upper constant, the true <code>M_n/√n</code> is 3.19 at n = 44 and still rising toward its limit, which
 is not identified; and the q-Borel resummation negative (2026-08-21) stands. <strong>Do not close
 this bean.</strong></p>
-<h2>2026-09-13 — #7081 repaired at the source; TWO defects, not one; and an independent check of #7185</h2>
-<p>The 2026-09-11 append correctly identified #7081's rise as an instrument artefact. The probe
+<h2>2026-09-13 — <a href="https://github.com/litlfred/qou/issues/7081">#7081</a> repaired at the source; TWO defects, not one; and an independent check of <a href="https://github.com/litlfred/qou/issues/7185">#7185</a></h2>
+<p>The 2026-09-11 append correctly identified <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>'s rise as an instrument artefact. The probe
 itself still asserted the false conclusion in its docstring, R3, R4 and R6 — a producer that
 gets re-run and quoted — so it is repaired here rather than only annotated. 6/6.</p>
-<p><strong>Defect 1 (as #7185 reported), reproduced independently.</strong> <code>Hhat/H_min(n)</code> at this probe's own
+<p><strong>Defect 1 (as <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> reported), reproduced independently.</strong> <code>Hhat/H_min(n)</code> at this probe's own
 argmax: 1.7051 (n=40) -> 0.7005 (250) -> 0.5658 (1600) -> <strong>0.48947</strong> (4000, argmax (151,357)),
 matching the reported 48.9 %. The missing energy at n=4000 is 12,705.8 against the 13,337 the
 probe reported — i.e. essentially the entire figure. Every partition has <code>H >= H_min(n)</code>, so a
@@ -1749,10 +1749,10 @@ reported figure was neither an upper nor a lower bound on anything.</p>
 <p><strong>The methodological error is the reusable part.</strong> R6 calibrated <code>Hhat</code> against the true minimum
 <code>H</code> at that exact <code>(l,W)</code> and got 99.3-100 % — at n &#x3C;= 40, where brute force reaches and <code>l - k</code>
 is small — then read the RATE at n = 4000. The calibration was sound; extrapolating it was not.
-Same shape as #7093's even-gap conjecture, whose two hand-checks both had all-equal gaps.
+Same shape as <a href="https://github.com/litlfred/qou/issues/7093">#7093</a>'s even-gap conjecture, whose two hand-checks both had all-equal gaps.
 Sharper still: R6 was written to test <em>"the weak link is Hhat"</em>, which was RIGHT, and inverted it
 on that measurement.</p>
-<h3>Independent confirmation of #7185, and a refinement of its constant</h3>
+<h3>Independent confirmation of <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>, and a refinement of its constant</h3>
 <p>Swapping the row-tangent floor <code>2(H - H^+) >= (l-k)^2 - r</code> into this probe's own maximiser, with
 no other change (same eps table, same entropy term, same search):</p>
 <pre><code>n            40      250     1600     4000    10000    40000
@@ -1769,11 +1769,11 @@ exactly gives <code>(k-1)C + C^2/(2L) + rL/2</code>, so the ratio oscillates wit
 envelope, attained only when <code>n</code> sits just below a triangular number; Richardson's 8.7462 is
 inside the band. This bears on the open coefficient question below — it is an upper band for the
 BOUND, still well above the true <code>M_n/sqrt n</code> (3.19 at n=44).</p>
-<p>Also checked, since #7185 names it as its one honest Lean gap: <code>H^+ = P_k + r(k+1)</code> equals
+<p>Also checked, since <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> names it as its one honest Lean gap: <code>H^+ = P_k + r(k+1)</code> equals
 <code>H_min_closed(n)</code> at all eight test n. Numerically confirmed, not proved.</p>
 <p><strong>Withdrawn from this bean's 2026-09-07 sections:</strong> "the (l,W) relaxation is faithful", "the loss
 is the Jensen step", the "anti-caveat" defending the rise, and the impact arithmetic computed
-against the inflated ~3x. <strong>Surviving:</strong> R1/R2 of #7081; #7093's three refutations about <code>P_min</code>
+against the inflated ~3x. <strong>Surviving:</strong> R1/R2 of <a href="https://github.com/litlfred/qou/issues/7081">#7081</a>; <a href="https://github.com/litlfred/qou/issues/7093">#7093</a>'s three refutations about <code>P_min</code>
 (brute-forced, independent of <code>Hhat</code>); and the coupling factor shrinking with <code>l</code>.</p>
 <p>Status unchanged: <strong>do not close.</strong> The Theta(sqrt n) coefficient and the q-Borel negative stay open.</p>
 <h2>2026-09-13 — the Θ(√n) coefficient is near the STAIRCASE end; the bracket's width is bound slack</h2>
@@ -1806,14 +1806,14 @@ bracket is mostly SLACK IN THE ROW-TANGENT BOUND, not headroom in <code>M_n</cod
 tightening the bound, not in searching harder for shapes.</li>
 </ol>
 <p><strong>Why the excess is readable at n where the ratios are not.</strong> The <code>/sqrt(n)</code> column is still
-climbing (2.96 → 4.67) exactly as #7065 measured for the staircase alone (4.466 at n = 435 against
+climbing (2.96 → 4.67) exactly as <a href="https://github.com/litlfred/qou/issues/7065">#7065</a> measured for the staircase alone (4.466 at n = 435 against
 its proved 5.0959), so a finite-n ratio below 5.096 is expected and is NOT evidence against the
 limit. The excess is a RATIO of two such sequences, in which that common slow convergence largely
 cancels — which is the whole reason this measurement works at n ≤ 630.</p>
 <p><strong>Limits, stated.</strong> A projection from five points, not a limit. n = 1275 was attempted and cut: the
 search recomputes the value in full (<code>O(l^2)</code>) per move rather than incrementally, so it did not
 finish in ~9 min; making it incremental is the cheap way to extend the table.</p>
-<p><strong>Discipline check (owner request, same day).</strong> Verified across the whole <code>qou-hok7</code> cone —
+<p><strong>Discipline check (owner request, same day).</strong> Verified across the whole <a href="./"><code>qou-hok7</code></a> cone —
 <code>rev_beta_bound_polynomial_max</code>, <code>rev_pair_term_even_gap</code>, <code>rev_coupling_factor_growth</code>,
 <code>rev_sharpness_discriminator_control</code>, <code>rev_max_large_n_scan</code>, <code>hmin_closed_form_…</code>,
 <code>zn_hook_length_closed_form</code>, and the sibling's <code>rev_sqrt_n_upper_bound</code>:</p>
@@ -1828,7 +1828,7 @@ and is simply not a degree of freedom here.</li>
 </ul>
 <p>Status unchanged: <strong>do not close.</strong> The coefficient is narrowed, not identified; the q-Borel
 negative (2026-08-21) is untouched.</p>
-<h3>2026-09-13 — the arc's assertions are now Lean, and (I') was already in the corpus (PR #7282)</h3>
+<h3>2026-09-13 — the arc's assertions are now Lean, and (I') was already in the corpus (<a href="https://github.com/litlfred/qou/pull/7282">PR #7282</a>)</h3>
 <p><strong>Claim.</strong> The three identities this arc runs on are proved sorry-free, and the
 central one cost four lines because the corpus already had it in a different
 register.</p>
@@ -1876,16 +1876,16 @@ for a sum over <code>betaNum</code>/<code>betaR</code> returns nothing. That gap
 <code>2Σ_h = p₂(λ) + p₂(λ')</code> (a reflection argument over the cells) plus a termwise
 polynomial identity and the vanishing <code>−3Σm² + (2L−1)Σm = 0</code> that <em>is</em> the
 padding-independence; the other through the hook multiset, needing no column
-bound <code>M</code>. Agreement checks both, and checks the numerical probe (#7070, all
+bound <code>M</code>. Agreement checks both, and checks the numerical probe (<a href="https://github.com/litlfred/qou/issues/7070">#7070</a>, all
 partitions of <code>n ≤ 16</code>) that motivated them.</p>
 <p><strong>Implications for this bean.</strong> This formalizes the <strong>foundation</strong>, not the open
-question. The Θ(√n) coefficient is still open: #7270 brackets it from the bound
-side at <code>[8.7277, 8.8015]</code> and #7279 puts the achievable side near ≈5.22, so most
+question. The Θ(√n) coefficient is still open: <a href="https://github.com/litlfred/qou/issues/7270">#7270</a> brackets it from the bound
+side at <code>[8.7277, 8.8015]</code> and <a href="https://github.com/litlfred/qou/issues/7279">#7279</a> puts the achievable side near ≈5.22, so most
 of that 1.7× width is slack in the <em>bound</em>. Tightening it is an argument about
 <code>Σ_i F(β_i) − Σ_{i&#x3C;j} ε(β_i − β_j)</code> — and that expression is now a Lean theorem
 rather than a numerical observation, so a Lean-side bound on it is a route that
 did not exist yesterday.</p>
-<h3>2026-09-13 — the 1.71× bracket is ONE term, and it has a name (PR #7286)</h3>
+<h3>2026-09-13 — the 1.71× bracket is ONE term, and it has a name (<a href="https://github.com/litlfred/qou/pull/7286">PR #7286</a>)</h3>
 <p><strong>Claim.</strong> The <code>[A√2, C√2] = [5.0959, 8.7277]</code> bracket on the Θ(√n) coefficient has
 ratio <strong>exactly <code>C/A = 1.71267243954</code></strong> — no <code>√2</code>, no <code>n</code> — because</p>
 <pre><code>C = A + E_2,      E_2 := Σ_{d≥1} ε(2d)
@@ -1935,10 +1935,10 @@ exactly when <code>H</code> (hence <code>E</code>) is large. Any nontrivial pair
 <p><strong>New exact fact (R4).</strong> <code>H(δ_k) = H_min(T_k) = P_k</code> (square-pyramidal) at all 9
 triangular <code>n</code> tested, exact integers. <strong>The staircase pays zero energy</strong>, so its value
 IS its <code>R</code> — which is why <code>A√2</code> is a floor on <code>M_n</code> and not merely one shape's <code>R</code>.</p>
-<p><strong>Correction to my own #7279 reading.</strong> That PR's "achievable ≈ 5.22" invites reading
+<p><strong>Correction to my own <a href="https://github.com/litlfred/qou/issues/7279">#7279</a> reading.</strong> That PR's "achievable ≈ 5.22" invites reading
 the excess over the staircase as converging to ~1.02. R5 declines it: <code>excess/√n</code> runs
 0.0236, 0.0783, 0.1043, 0.1129, <strong>0.0947</strong> — it <strong>peaks at n=300 and FALLS at n=630</strong>.
-#7279's own header says a failure to find a better shape does not lower the upper
+<a href="https://github.com/litlfred/qou/issues/7279">#7279</a>'s own header says a failure to find a better shape does not lower the upper
 bound, so a turnover at the <em>largest</em> n is more likely the heuristic search weakening
 than a fact. Five points, all triangular, cannot separate a multiplicative excess from
 an additive one. <strong>Do not quote ≈5.22 as the coefficient.</strong></p>
@@ -1949,7 +1949,7 @@ one ulp. The identity was testing my threshold, not itself. Fixed at the <em>pre
 (dps 40 → 80, residual exactly 0) against a <strong>derived</strong> <code>3·N·ulp</code> bound, not by
 widening the tolerance.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h3>2026-09-13 — the energy trade-off priced; a model refuted, a claim corrected (PR #7286, 2nd commit)</h3>
+<h3>2026-09-13 — the energy trade-off priced; a model refuted, a claim corrected (<a href="https://github.com/litlfred/qou/pull/7286">PR #7286</a>, 2nd commit)</h3>
 <p><strong>Claim (the reusable one).</strong> Mean-gap <strong>rigidity</strong>. With <code>φ(g) = g/√(g−1)</code>,</p>
 <pre><code>H − H_min ≈ (2n)^{3/2}·[φ(ḡ) − 2]/6 ,   E = (H − H_min)·ln q₀
 φ(2) = 2, φ'(2) = 0, φ''(2) = 1/2   ⟹   E ≈ ln q₀·(2n)^{3/2}·(ḡ − 2)²/24
@@ -1966,10 +1966,10 @@ H</strong>: ratio to the formula 0.9988 → 0.99999 as ℓ 40→160 at g = 3,4,5
 <li><strong>Model refuted.</strong> Rigidity predicts the excess should <em>shrink</em> like <code>1/k</code>. Measured:
 <code>excess·k</code> spreads <strong>73×</strong>, and the model over-predicts by 10–160×. Cause — the extra
 rows sit at small β where <code>F(β) ≪ C</code>, so they do not each contribute <code>A</code>. R1 untouched.</li>
-<li><strong>My #7286-R5 explanation WITHDRAWN.</strong> I blamed the <code>excess/√n</code> turnover at n=630 on
+<li><strong>My <a href="https://github.com/litlfred/qou/issues/7286">#7286</a>-R5 explanation WITHDRAWN.</strong> I blamed the <code>excess/√n</code> turnover at n=630 on
 "the search weakening". This is an <strong>independent</strong> search (different move set:
 <code>β_i+=1 / β_j−=1</code> at fixed n AND ℓ; different seeds) and it reproduces <strong>all five</strong> of
-#7279's values to the 1e-5 their printed 6-dp figures resolve. Two independent searches
+<a href="https://github.com/litlfred/qou/issues/7279">#7279</a>'s values to the 1e-5 their printed 6-dp figures resolve. Two independent searches
 agreeing is evidence the values are RIGHT. Recomputed at full precision the turnover is
 still there. <strong>R5's numbers stand; my explanation was wrong.</strong></li>
 <li><strong>Assumption falsified.</strong> I wrote "the ℓ=k search reproduces the staircase" as a
@@ -1982,17 +1982,17 @@ maximiser keeps a pair term within ~10 % of the staircase's. Necessary for a pai
 be non-vacuous; not a proof that any shape must.</p>
 <p><strong>Still open, and better constrained:</strong> the pair-term lower bound. Rigidity supplies the
 half that was missing (βs cannot spread); what is not proved is that a mean-gap-2
-configuration must carry <code>P ≳ ℓ·E₂</code>. Note #7093 already refuted the obvious route — the
+configuration must carry <code>P ≳ ℓ·E₂</code>. Note <a href="https://github.com/litlfred/qou/issues/7093">#7093</a> already refuted the obvious route — the
 uniform/even gap multiset is NOT the pair-term minimiser at fixed (ℓ,W) — so this needs a
 different argument, not a Jensen step.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h3>2026-09-13 — the Θ(√n) COEFFICIENT IS IDENTIFIED: <code>A√2</code>. I withdraw my own #7286 verdict (PR #7294)</h3>
+<h3>2026-09-13 — the Θ(√n) COEFFICIENT IS IDENTIFIED: <code>A√2</code>. I withdraw my own <a href="https://github.com/litlfred/qou/issues/7286">#7286</a> verdict (<a href="https://github.com/litlfred/qou/pull/7294">PR #7294</a>)</h3>
 <p><strong>Claim.</strong> <code>lim M_n/√n = A√2 = 5.09594565</code>, and the bracket <code>[A√2, C√2]</code> — whose whole
-1.71× width #7286 showed to be the single discarded term <code>E₂</code> — <strong>collapses to its
+1.71× width <a href="https://github.com/litlfred/qou/issues/7286">#7286</a> showed to be the single discarded term <code>E₂</code> — <strong>collapses to its
 lower end</strong>.</p>
 <p><strong>Evidence.</strong> Three results, two Lean and one measured:</p>
 <ol>
-<li><strong>Rigidity, exact</strong> (<code>HookSumCompletedSquare.lean</code>, #7294, 3 decls, 0 sorry).
+<li><strong>Rigidity, exact</strong> (<code>HookSumCompletedSquare.lean</code>, <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>, 3 decls, 0 sorry).
 Completing the square in the β-coordinates:
 <code>8H = Σᵢ(2βᵢ − aᵢ)² − Σᵢaᵢ²</code>, <code>aᵢ = 2L−3−4i</code>. The hook sum is a <strong>positive-definite
 quadratic</strong>. <code>hookDev_sub_succ</code>: <code>dᵢ − dᵢ₊₁ = 2(βᵢ − βᵢ₊₁) − 4</code>, so the deviations
@@ -2006,10 +2006,10 @@ n = 3916, 2284 s, 6/6). Excess 2.3764 → 2.4393 over n = 630 → 3916; the last
 change requires. Converging to ≈ 2.43930.</li>
 <li>⟹ <code>M_n = A√(2n) + O(1)</code>.</li>
 </ol>
-<p><strong>WITHDRAWN — my own verdict in #7286.</strong> That PR said <em>"A√2 is the staircase's rate,
+<p><strong>WITHDRAWN — my own verdict in <a href="https://github.com/litlfred/qou/issues/7286">#7286</a>.</strong> That PR said <em>"A√2 is the staircase's rate,
 not the optimum's, and the coefficient is strictly above it"</em>. The staircase IS beaten
 at its own row count (reconfirmed 11/11 here) — but that inference needs the excess to
-be <code>Θ(√n)</code>, and <strong>#7286 never checked it</strong>. A bounded difference of two <code>Θ(√n)</code>
+be <code>Θ(√n)</code>, and <strong><a href="https://github.com/litlfred/qou/issues/7286">#7286</a> never checked it</strong>. A bounded difference of two <code>Θ(√n)</code>
 quantities is subleading and changes no coefficient.</p>
 <p><strong>The maximiser's SHAPE</strong> (<code>rev_optimal_gap_profile_probe.py</code>, 5/5): the staircase with
 a <strong>top block of 3-gaps</strong>, a bulk of 2s, a <strong>matching bottom block of 1-gaps</strong>, and
@@ -2024,12 +2024,12 @@ with explicit 1-gaps.</p>
 n = 78/136/210 — those three are censored downward; every point from n = 300 up is
 interior, and the exponent is set by the tail. (b) One-sidedness: a heuristic search that
 under-performs at large n depresses the excess and biases α <strong>downward, toward this very
-conclusion</strong>. <code>R1</code> guards the evaluator (5/5 vs #7286's independent search), not search
+conclusion</strong>. <code>R1</code> guards the evaluator (5/5 vs <a href="https://github.com/litlfred/qou/issues/7286">#7286</a>'s independent search), not search
 quality at n the earlier probes never reached.</p>
 <p><strong>STILL OPEN — and it is now the only thing between this and a theorem:</strong> the
 <strong>pair-term lower bound</strong>, that a mean-gap-2 configuration must carry <code>P ≳ ℓ·E₂</code>. The
 target is far smaller than it was: gaps within 1 of 2, bounded deviation per position,
-sparse. #7093 refuted the Jensen route (the uniform/even multiset is not the pair
+sparse. <a href="https://github.com/litlfred/qou/issues/7093">#7093</a> refuted the Jensen route (the uniform/even multiset is not the pair
 minimiser at fixed (ℓ,W)), so it needs a different argument.</p>
 <p><strong>Do not close this bean.</strong></p>
 <hr>
@@ -2047,7 +2047,7 @@ against current library source, axioms <code>[propext, Classical.choice, Quot.so
 <p>The right-hand side is indexed by <strong>cells</strong> and carries no <code>L</code> at all. At <code>g = ε</code> the
 left-hand side <em>is</em> this arc's β-side; <code>H = Σ_c h(c)</code> is likewise cell-indexed; so <code>V</code> is
 padding-invariant. Two lines (<code>rw</code>, <code>abel</code>) from <strong>(I')</strong>, which has been in that file
-since #7282 — I read past it four times. Companion <code>betaSide_padding_invariant</code> states the
+since <a href="https://github.com/litlfred/qou/issues/7282">#7282</a> — I read past it four times. Companion <code>betaSide_padding_invariant</code> states the
 same over a mere monoid, subtraction-free.</p>
 <p><strong>Measured, and the decisive test is the precision one</strong> — a residual that is arithmetic
 shrinks with <code>dps</code>, a real dependence sits still
@@ -2086,7 +2086,7 @@ shrinks with <code>dps</code>, a real dependence sits still
 <p>Each 20-dps step divides it by ~1e20. The exact value is <strong>0</strong>. <code>H</code> is invariant as an
 <em>integer</em>. Tolerances elsewhere are <strong>derived</strong> from the summation's operation count
 <code>(L + L(L−1)/2)·|value|·10^{−dps}</code>, never fitted to the observed residual.</p>
-<p><strong>Consequences</strong>, under an ℓ-scan 4× wider than #7294's window:</p>
+<p><strong>Consequences</strong>, under an ℓ-scan 4× wider than <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>'s window:</p>
 <ul>
 <li>the three "censored" excesses <strong>do not move</strong> (agree to 1e-12) — they were never
 censored, and the caveat predicted a rise the theorem forbids;</li>
@@ -2104,7 +2104,7 @@ matching bottom block of 1s"</em> — the 2026-09-13 gap-profile result recorded
 statement about a <strong>hook-equivalence class</strong>, and a search that reports one representative
 is not evidence the others were rejected. That result is not refuted; its <strong>scope</strong> was
 over-stated, and re-reading it as a class statement is the honest form.</p>
-<p><strong>Untouched:</strong> the <code>A√2 = 5.09594565</code> identification. No excess in #7294's table changes,
+<p><strong>Untouched:</strong> the <code>A√2 = 5.09594565</code> identification. No excess in <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>'s table changes,
 so neither the exponent slopes nor the excess/√n turnover move at all. Caveat (b) —
 one-sidedness — stands exactly as written: every value in this arc remains a <strong>lower
 bound</strong> on <code>M_n</code>. Padding invariance removes one spurious source of doubt about those
@@ -2122,7 +2122,7 @@ staircase's hook multiset is elementary — <strong><code>2j−1</code> with mul
 length at all</strong> — so the sum telescopes:</p>
 <p>$$V(\delta_k) ;=; \sum_{j=1}^{k}(k+1-j),\varepsilon(2j-1) ;-; F(n)
 ;=; A,k ;-; B ;-; F(n) ;+; \mathrm{rem}_k$$</p>
-<p>with <code>A = Σ_j ε(2j−1) = 3.6033777</code> (the arc's constant) and <strong><code>B = Σ_j (j−1)ε(2j−1) = 5.1893691</code></strong>, new. The series form reproduces #7294's committed <code>V_staircase</code> column at <strong>all 11
+<p>with <code>A = Σ_j ε(2j−1) = 3.6033777</code> (the arc's constant) and <strong><code>B = Σ_j (j−1)ε(2j−1) = 5.1893691</code></strong>, new. The series form reproduces <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>'s committed <code>V_staircase</code> column at <strong>all 11
 points to 1e-19</strong> — computed from hooks, with no β anywhere, so it checks <code>betaSide_eq_hookSum</code>
 as much as it checks the multiset.</p>
 <p><strong>And it is an IDENTITY, not an asymptotic.</strong> At triangular <code>n</code>, <code>k + 1/2 = √(2n + 1/4)</code> exactly:</p>
@@ -2135,7 +2135,7 @@ n = 3916</strong>. From <code>n = 990</code> up the residual <em>is</em> the exc
 about <strong>1e13×</strong> the residual it would be explaining. The constant term is only well-defined in
 the <code>√(2n+1/4)</code> form, and my first pass used the loose one.</p>
 <p><strong>What this does to the open problem.</strong> The entire gap between this and a closed asymptotic is
-the single sequence <code>e_n</code>. Not the coefficient (settled, #7294). Not the staircase baseline
+the single sequence <code>e_n</code>. Not the coefficient (settled, <a href="https://github.com/litlfred/qou/issues/7294">#7294</a>). Not the staircase baseline
 (exact as of here). <strong>One number</strong> — and it is the same number the pair-term lower bound is
 about. That bound's target is now stated in its sharpest form: <code>e_∞ ≈ 2.43929</code>.</p>
 <p>Two corroborations that do not reuse each other: the predicted multiset's total is
@@ -2167,7 +2167,7 @@ that <strong>is</strong> the staircase's β-side.</p>
 <p><a href="folio/quantum-observable-universe/lean/QOU/BraidKnot/StaircaseHookMultiset.lean"><code>StaircaseHookMultiset.lean</code></a>,
 0 <code>sorry</code>, axioms <code>[propext, Classical.choice, Quot.sound]</code>, shadow-verified against current
 library source (32 modules had changed since the olean snapshot, so a bare-<code>lean</code> green would
-have been a claim about the snapshot — <code>qou-56qy</code>).</p>
+have been a claim about the snapshot — <a href="../qou-56qy/"><code>qou-56qy</code></a>).</p>
 <p><strong>What the corpus already had, and why it did not cover this.</strong> Checked before writing:
 <code>QOU.StaircaseCornerHook.staircase_corner_hook_eq_two_k_sub_one</code> proves the <strong>corner</strong> hook is
 <code>2k−1</code> — the <code>s = 0</code> case and nothing more; the rest of that file is the EW-residual conjecture.
@@ -2186,7 +2186,7 @@ excess 0). The correct statement of the family is the constraint</p>
 <p>with the objective also position-dependent. Structured and far smaller than "all partitions",
 but not two-parameter. Recorded so the next attempt does not re-make the guess.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>2026-09-13 — M_n is EXACT at small k, and the cost term is a quadratic form (PR #7305)</h2>
+<h2>2026-09-13 — M_n is EXACT at small k, and the cost term is a quadratic form (<a href="https://github.com/litlfred/qou/pull/7305">PR #7305</a>)</h2>
 <p><strong>The claim.</strong> Two results, one measured and one proved.</p>
 <ol>
 <li>
@@ -2201,7 +2201,7 @@ published came from <code>rev_max_large_n_scan.py</code> searching a neighbourho
 <li>
 <p><strong><code>H − H_min = ½ Σ u_i²</code> exactly</strong>, where <code>u_i = β_i(ν) − β_i(δ_k)</code>. Proved, sorry-free,
 <code>QOU/BraidKnot/HookSumElasticity.lean</code> (8 declarations, axioms <code>[propext, Classical.choice, Quot.sound]</code>). No new combinatorial input: <code>two_mul_sum_hookZ_betaForm</code>
-and <code>sum_pair_betaR_sub</code> have both been in the corpus since #7282, and composing them
+and <code>sum_pair_betaR_sub</code> have both been in the corpus since <a href="https://github.com/litlfred/qou/issues/7282">#7282</a>, and composing them
 leaves <code>2H = Σ_i [β_i(β_i+1) − 2(L−1−2i)β_i]</code> — separable, quadratic, <strong>no pair term</strong>.</p>
 </li>
 </ol>
@@ -2233,7 +2233,7 @@ arc cares about.</p>
 changed is that the question is now a <strong>lattice ground-state problem with an exactly known
 cost</strong>, not a β-space pair-term estimate.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>2026-09-13 (later) — the window class is REFUTED; the compensating −1 run is why (PR #7323)</h2>
+<h2>2026-09-13 (later) — the window class is REFUTED; the compensating −1 run is why (<a href="https://github.com/litlfred/qou/pull/7323">PR #7323</a>)</h2>
 <p><strong>The claim.</strong> <code>e_k</code> is not searchable by confining the displacement to two end windows. The
 class reproduces the exhaustive maximum <strong>exactly</strong> for <code>k = 7..12</code> and is <strong>3.16 % short</strong> at
 <code>k = 16</code> with a window already covering 18 of 23 rows; the deficit grows. So the failure is
@@ -2260,15 +2260,15 @@ free and a window pinning the middle has nowhere to put it.</p>
 version framed at <code>L = k+1</code>, where the staircase β-set is an arithmetic progression and the cost
 is a bare <code>½Σu²</code>. The exhaustive maximiser at <code>k = 12</code> has <strong>fourteen</strong> rows against the
 staircase's twelve, so that frame cannot express it and the probe reported <code>0.5995</code> against the
-true <code>0.6912</code>. Using the general-frame Lean identity (<code>staircase_two_mul_hookSum_sub</code>, #7305) —
-<code>ΔH = Σ_{i>k}(i−k)uᵢ + ½Σuᵢ²</code> — fixes it to 1e-40. The generalisation I made in #7305 on the
+true <code>0.6912</code>. Using the general-frame Lean identity (<code>staircase_two_mul_hookSum_sub</code>, <a href="https://github.com/litlfred/qou/issues/7305">#7305</a>) —
+<code>ΔH = Σ_{i>k}(i−k)uᵢ + ½Σuᵢ²</code> — fixes it to 1e-40. The generalisation I made in <a href="https://github.com/litlfred/qou/issues/7305">#7305</a> on the
 strength of that same <code>k = 12</code> observation was load-bearing within a day.</p>
 <p><strong>Next, and it is concrete:</strong> search <code>(top edge) × (bottom edge) × (position of the −1 run)</code>
 with the run length forced by <code>Σu = 0</code>. Small, exact, and it reaches any <code>k</code>. Recorded in the
 probe docstring so the next attempt does not simply re-widen the window.</p>
 <p><code>e_∞ ≈ 2.4393</code> remains open. <strong>Do not close this bean.</strong></p>
-<h2>2026-09-13 (later still) — additivity over the two edges is REFUTED (PR #7331)</h2>
-<p><strong>The conjecture.</strong> #7323's shape (top block + bottom block + a <code>−1</code> run of forced length
+<h2>2026-09-13 (later still) — additivity over the two edges is REFUTED (<a href="https://github.com/litlfred/qou/pull/7331">PR #7331</a>)</h2>
+<p><strong>The conjecture.</strong> <a href="https://github.com/litlfred/qou/issues/7323">#7323</a>'s shape (top block + bottom block + a <code>−1</code> run of forced length
 <code>ℓ = S_top + S_bot</code>) makes the <strong>cost exactly separable</strong>: substituting <code>ℓ</code>,
 <code>Σuᵢ² = (Σ_top u² + S_top) + (Σ_bot u² + S_bot)</code> — no cross term at any <code>k</code>. If the gain
 separated too, <code>e_∞ = max E_top + max E_bot</code> would be a <strong>closed number</strong>.</p>
@@ -2287,7 +2287,7 @@ independently; only the value fails to add.</p>
 impossibility is what exposed the under-search; searching it gives <code>2.4141</code>, correctly
 between <code>e_35</code> and <code>e_88 = 2.4393</code>. Padding is free only when the frame is what is being
 varied; here it bounds which partitions the class can express.</li>
-<li><strong>A tolerance tighter than the recording it compared against</strong> — #7323's values are 22-digit
+<li><strong>A tolerance tighter than the recording it compared against</strong> — <a href="https://github.com/litlfred/qou/issues/7323">#7323</a>'s values are 22-digit
 renderings, so ~1e-22 is the floor. Derived now, not picked.</li>
 </ul>
 <p><strong>One structural fact handed over by the search:</strong> <code>max E_top = max E_bot</code> <strong>exactly</strong>, equal as
@@ -2299,15 +2299,15 @@ shortcut fails; what is now known exactly is the cost side, the argmax structure
 two edges are one object. Best in class at <code>k = 40</code> is <code>2.41409064417390445671</code>.</p>
 <p><strong>Do not close this bean.</strong></p>
 <hr>
-<h2>2026-09-13 — <code>e_∞</code> is a sum of <strong>three</strong> k-free pieces, and it has a value (PR #7335)</h2>
+<h2>2026-09-13 — <code>e_∞</code> is a sum of <strong>three</strong> k-free pieces, and it has a value (<a href="https://github.com/litlfred/qou/pull/7335">PR #7335</a>)</h2>
 <p><code>e_∞</code> was the one number left: <code>κ = −A/2 − B − C + e_∞</code> with the first three explicit convergent
-series, and #7294 says so in its own words — <em>"e_inf is measured at a single n rather than proved
+series, and <a href="https://github.com/litlfred/qou/issues/7294">#7294</a> says so in its own words — <em>"e_inf is measured at a single n rather than proved
 to be a limit."</em> That single reading was <code>2.4392948082722254204</code> at <code>n = 3916</code> (<code>k = 88</code>).</p>
 <p><strong>The resolution of the previous entry's non-additivity is one sentence: the run belongs to one
 edge, not to both.</strong> The entry above stopped at "the residual is an interface count". It is, and
 what that means is that the isolated single-edge shapes each carried their <strong>own</strong> run, so their
 sum double-counts one run's interface. Put the run in neither edge and make it its <strong>own</strong> piece.</p>
-<p><strong>The load-bearing step is #7323's "the run's position is free."</strong> A displaced row interacts with
+<p><strong>The load-bearing step is <a href="https://github.com/litlfred/qou/issues/7323">#7323</a>'s "the run's position is free."</strong> A displaced row interacts with
 another only through <code>ε</code>, which decays geometrically — so a free position is a position that goes
 to <strong>infinity</strong>. Measured, not asserted (E3b): the block-plus-run value rises monotonically with
 separation, <code>−0.0532</code> adjacent → <code>0.4739</code> at separation 250, reaching <code>Xblock + Xrun</code> <strong>exactly</strong>.
@@ -2322,13 +2322,13 @@ energies are <strong>equal as exact integers</strong> (E7):</p>
 </code></pre>
 <p>with <code>E_edge</code> on <code>[3,2,1,1,1]</code> (top) and <code>[1,1,1,1,2,1,1]</code> (bottom), <code>s = 8</code>, run length 16,
 extension <code>P = 2</code>. <strong>One edge energy, one run.</strong></p>
-<p><strong>🛑 Correction to the entry above, and to #7331's witness.</strong> That entry says the two shapes
-"are that [conjugate] pair" and #7331's <code>S5</code> detail says the same. <strong>They are not conjugate
+<p><strong>🛑 Correction to the entry above, and to <a href="https://github.com/litlfred/qou/issues/7331">#7331</a>'s witness.</strong> That entry says the two shapes
+"are that [conjugate] pair" and <a href="https://github.com/litlfred/qou/issues/7331">#7331</a>'s <code>S5</code> detail says the same. <strong>They are not conjugate
 partitions.</strong> Measured: <code>(3,2,1,1,1)ᵀ = (5,2,1)</code>, which is not <code>(1,1,1,1,2,1,1)</code>; <code>(3,2,1,1)ᵀ = (4,2,1)</code>, which is not <code>(1,1,1,2,1,1)</code>. The <strong>equality of the energies is measured</strong> and holds
 to the last of 40 digits, twice, by evaluators sharing no code path. The transpose invariance of
 the hook multiset remains the likely <em>mechanism</em> — but the correspondence between these
-particular tuples is <strong>not identified</strong>, and I repeated #7331's claim before checking it.
-Contaminated: #7331's witness <code>edge_energy</code> detail, the bean entry above, and the first draft of
+particular tuples is <strong>not identified</strong>, and I repeated <a href="https://github.com/litlfred/qou/issues/7331">#7331</a>'s claim before checking it.
+Contaminated: <a href="https://github.com/litlfred/qou/issues/7331">#7331</a>'s witness <code>edge_energy</code> detail, the bean entry above, and the first draft of
 this one.</p>
 <p><strong>Where the sequence stops moving is measured, not guessed.</strong> The finite-<code>k</code> shortfall is nonzero
 exactly where a pair still crosses between groups, and both switch off at the same rung — <code>k = 520</code>
@@ -2346,12 +2346,12 @@ displacement to one group" an exact summand in any <code>AddCommMonoid</code>; <
 cross part by <code>|A|·|B|·g R</code> for an antitone kernel at separation <code>R</code>; <code>cross_sum_le_geom</code> is the
 archimedean specialisation that sends it to zero geometrically.</p>
 <p><strong>What is NOT established.</strong> That the limit <strong>exists</strong>. <code>e_k</code> here is exhaustive over a shape
-class, so every value is a rigorous <strong>lower</strong> bound; the class is the shape #7305's full
-enumeration independently found at every <code>k ≤ 12</code> (E1) and reaches #7331's own <code>k = 40</code> maximum
+class, so every value is a rigorous <strong>lower</strong> bound; the class is the shape <a href="https://github.com/litlfred/qou/issues/7305">#7305</a>'s full
+enumeration independently found at every <code>k ≤ 12</code> (E1) and reaches <a href="https://github.com/litlfred/qou/issues/7331">#7331</a>'s own <code>k = 40</code> maximum
 (E2), but an upper bound on <code>M_n</code> is still the arc's open item and nothing here supplies one.</p>
 <p><strong>A defect this session introduced three times, now fixed.</strong> The raw-float64 ratchet reported
 three NEW dirty witnesses, all from this session's own merged PRs — <code>rev-excess-scaling-exponent</code>
-(#7294 re-run), <code>rev-edge-relaxation-window</code> (#7323), <code>rev-exact-maximiser-small-n</code> (#7305). Every
+(<a href="https://github.com/litlfred/qou/issues/7294">#7294</a> re-run), <code>rev-edge-relaxation-window</code> (<a href="https://github.com/litlfred/qou/issues/7323">#7323</a>), <code>rev-exact-maximiser-small-n</code> (<a href="https://github.com/litlfred/qou/issues/7305">#7305</a>). Every
 one of the 30 raw floats is a wall-clock <code>"seconds"</code> field. <code>witness_raw_float64_audit.py</code> carves
 out runtime durations <strong>by field name</strong>, and its own self-test at line 699 asserts that
 <code>"seconds"</code> is <em>counted</em> — the carve-out covers only names containing <code>dur</code> or <code>elapsed</code>. So the
@@ -2395,7 +2395,7 @@ refresh. The witness stays self-consistent, so nothing downstream fails; only a 
 counts rows can see it.</p>
 <p><strong>Do not close this bean.</strong></p>
 <hr>
-<h2>2026-09-14 — both pieces of <code>e_∞</code> are CLOSED FORMS in <code>q₀</code> (PR #7349)</h2>
+<h2>2026-09-14 — both pieces of <code>e_∞</code> are CLOSED FORMS in <code>q₀</code> (<a href="https://github.com/litlfred/qou/pull/7349">PR #7349</a>)</h2>
 <p>The previous entry left <code>e_∞ = 2·E_edge + Xrun(2s)</code> with both terms <code>k</code>-free but obtained by
 <strong>search</strong>. Both values are now explicit convergent series; only the argmax <em>shape</em> is still a
 search result.</p>
@@ -2412,8 +2412,8 @@ gap alone and moves only the straddling pairs. Collecting by distance and re-ind
 <p><strong>The edge.</strong> Same expansion. Every block-to-bulk tail is
 <code>Σ_{d≥m}[ε(2d) − ε(2d+u)] = Σ_r (1/r)(1 − q^{−2ur})·q^{−4mr}/(1 − q^{−4r})</code>, so <code>E_edge</code> is a
 finite sum of Lambert series plus finitely many <code>ε</code> values — no lattice sum at all.</p>
-<p><strong>Assembled</strong>, the two closed forms reproduce #7335's <em>independently searched</em> <code>e_∞</code> to the 30
-digits its witness records. #7335 searched in scaled integers; this evaluates two series.
+<p><strong>Assembled</strong>, the two closed forms reproduce <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s <em>independently searched</em> <code>e_∞</code> to the 30
+digits its witness records. <a href="https://github.com/litlfred/qou/issues/7335">#7335</a> searched in scaled integers; this evaluates two series.
 Nothing is shared but the argmax shape.</p>
 <p><strong>The asymptote is NOT a shortcut.</strong> At <code>ℓ = 16</code> — the length <code>e_∞</code> uses — the exact <code>min(d,ℓ)</code>
 form and the linear asymptote <code>C − (ln q₀/2)ℓ</code> differ by <strong>3.1e-4</strong>, four orders above anything
@@ -2429,7 +2429,7 @@ as failing at 1e-30. The depth was short; the mathematics was fine.</li>
 The bound is now computed from the same <code>T</code>.</li>
 </ol>
 <p>Both fixed at the derivation, neither by widening a tolerance.</p>
-<p><strong>What is NOT closed.</strong> The <strong>search</strong>: <code>[3,2,1,1,1]</code> and <code>ℓ = 16</code> are inputs from #7335 and
+<p><strong>What is NOT closed.</strong> The <strong>search</strong>: <code>[3,2,1,1,1]</code> and <code>ℓ = 16</code> are inputs from <a href="https://github.com/litlfred/qou/issues/7335">#7335</a> and
 nothing here proves them optimal. And the <strong>existence of the limit</strong> — still the upper bound on
 <code>M_n</code>.</p>
 <p><strong>Next:</strong> two targets, and the first is much smaller than it was. (a) Close the <em>search</em> — with
@@ -2533,9 +2533,9 @@ per step at merely linear cost.</p>
 — and over all 696,616 blocks the join with <code>Xbot := Xblock</code> is maximised at</p>
 <pre><code>(s_t, s_b) = (8, 8),   value = 2.43929645512078402706542884314
 </code></pre>
-<p>reproducing #7335's independently searched <code>e_inf</code> to <code>-2.4e-30</code>. A second run widened to
+<p>reproducing <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s independently searched <code>e_inf</code> to <code>-2.4e-30</code>. A second run widened to
 24/12 over <code>s &#x3C;= 26</code> agrees at <strong>every</strong> <code>s &#x3C;= 23</code>; its argmax profiles reach length 18 and
-entry 4, both inside their caps. #7335's published caps were 8/6 and this is the check it could
+entry 4, both inside their caps. <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s published caps were 8/6 and this is the check it could
 not make, its enumeration being over profiles rather than incremental.</p>
 <h3>A structural fact worth keeping</h3>
 <p><code>Xblock</code> peaks at <code>s = 14</code> (2.15980) but the join puts the top block at <code>s = 8</code> (1.96544) —
@@ -2544,7 +2544,7 @@ not make, its enumeration being over profiles rather than incremental.</p>
 search is over pairs. Relatedly, <code>Xblock</code> and <code>Xrun</code> share the same asymptotic slope
 <code>-ln q0/2</code>, so the join is coercive in <code>s_t</code> at rate <code>ln q0</code>.</p>
 <h3>The two gaps, now sharp enough to name</h3>
-<p><strong>G1.</strong> <code>Xbot(s) &#x3C;= Xblock(s)</code> for every <code>s</code>. #7335's E7 measured the two tables EQUAL for
+<p><strong>G1.</strong> <code>Xbot(s) &#x3C;= Xblock(s)</code> for every <code>s</code>. <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s E7 measured the two tables EQUAL for
 <code>s &#x3C;= 12</code> and the top higher by 0.01982 at <code>s = 13</code>; beyond that unmeasured. The join above
 substitutes <code>Xblock</code> for <code>Xbot</code>, which is an upper bound <strong>only if G1 holds</strong>.</p>
 <p><strong>G2.</strong> <code>sup_s Xblock(s) = 2.15980237611828596160353</code>. Measured over <code>s &#x3C;= 26</code> with caps
@@ -2624,7 +2624,7 @@ at every <code>T</code>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>B_sharp</code> (#7349)</td>
+<td><code>B_sharp</code> (<a href="https://github.com/litlfred/qou/issues/7349">#7349</a>)</td>
 <td>3.9213992302</td>
 <td>90</td>
 <td>~1e10 — hopeless</td>
@@ -2665,14 +2665,14 @@ returned <code>w</code>, with boundary coordinates (<code>u_i = 1</code>) carryi
 values between are compute, not insight.</li>
 </ul>
 <p>Until both are done the cut of 27 is NOT usable and the practical cut stays at 23 on the
-measured <code>B</code>. Validation: <code>F([4,3,2,2,1,1,1])</code> reproduces #7349's enumerated maximum to
+measured <code>B</code>. Validation: <code>F([4,3,2,2,1,1,1])</code> reproduces <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s enumerated maximum to
 <strong>3.5e-21</strong>, and the Lambert tail resummation agrees with the direct sum to 1e-22 at 5 points —
 both matter, since the relaxation is only a relaxation of the right problem if the extended
 function restricts correctly.</p>
 <p><strong>G1 unchanged.</strong> Nothing here touches <code>Xbot &#x3C;= Xblock</code>, nor the arc's headline open problem,
 the upper bound on <code>M_n</code>.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>🟩 G2 is CLOSED — <code>e_inf</code> is now a MAXIMUM over a proved window, not a search result (2026-09-14, PR #7349)</h2>
+<h2>🟩 G2 is CLOSED — <code>e_inf</code> is now a MAXIMUM over a proved window, not a search result (2026-09-14, <a href="https://github.com/litlfred/qou/pull/7349">PR #7349</a>)</h2>
 <p>Gap <strong>G2</strong> was the last conditionality on <code>e_inf</code> that came from the <em>search</em>
 rather than from the mathematics: the <code>Xbot := Xblock</code> join was run over a window
 chosen because <code>sup_s Xblock</code> had been <em>measured</em> at 2.1598, not because anything
@@ -2747,7 +2747,7 @@ bound at <strong><code>T0 = 40</code></strong>. No block longer than 40 can reac
 added row, the rows past 6 contributing no gain. At <code>T0</code> the value is <strong>3.33× below
 the peak</strong>, so <code>T = 7</code> is the maximiser over the <em>whole</em> admissible range, not over
 the range that happened to be convenient.</p>
-<h3>The payoff: the join at the certified cut reproduces #7335 exactly</h3>
+<h3>The payoff: the join at the certified cut reproduces <a href="https://github.com/litlfred/qou/issues/7335">#7335</a> exactly</h3>
 <p>Certified <code>B_cert = 2.2537355670</code> ⇒ cut <code>s_t + s_b ≤ 27</code> (was 90 on <code>B_sharp</code>,
 ~1e10 blocks and hopeless). <strong>6,325,875 blocks</strong>, 19 s:</p>
 <pre><code>e_inf  = 2.43929645512078402706542883973   at (s_t, s_b) = (8, 8), top block [3,2,1,1,1]
@@ -2760,7 +2760,7 @@ comfortably under <code>B_cert</code>, so the cut is not merely large enough by 
 marginal dips below <code>ln q₀/2</code> at <code>s = 9</code> (0.02854) and <code>s = 10</code> (0.03538), comes
 back <strong>above</strong> at <code>s = 11</code> (0.07983), then falls for good. That refutation stands
 and is why the window had to be proved rather than walked.</p>
-<p><strong>So #7335's <code>e_inf</code> was a search result and is now a maximum.</strong></p>
+<p><strong>So <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s <code>e_inf</code> was a search result and is now a maximum.</strong></p>
 <h3>What is left, stated precisely</h3>
 <ul>
 <li><strong>G1 is the ONLY remaining conditionality on <code>e_inf</code></strong>: <code>Xbot(s) ≤ Xblock(s)</code> for
@@ -2770,11 +2770,11 @@ it. Untouched by any of this.</li>
 <li><strong>The arc's headline problem — the upper bound on <code>M_n</code> — is untouched.</strong> None of
 G2's closure bears on it.</li>
 </ul>
-<p>Artifacts: <code>computations/deltalambda/rev_e_infinity_block_sup_relaxation_probe.py</code>
+<p>Artifacts: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_block_sup_relaxation_probe.py"><code>computations/deltalambda/rev_e_infinity_block_sup_relaxation_probe.py</code></a>
 (9/9, checks P8 and P9 are new), witness
 <code>rev-e-infinity-block-sup-relaxation.witness.json</code>.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>🛑 CORRECTION — G1's only recorded supporting evidence is an ARTIFACT (2026-09-14, PR #7349)</h2>
+<h2>🛑 CORRECTION — G1's only recorded supporting evidence is an ARTIFACT (2026-09-14, <a href="https://github.com/litlfred/qou/pull/7349">PR #7349</a>)</h2>
 <p>The entry above says G1's evidence is <em>"measured EQUAL for <code>s ≤ 12</code>; top higher by 0.01982 at
 <code>s = 13</code>"</em>, and treats that second clause as a data point in G1's favour — the one place the
 inequality is strict, and strict in the right direction. <strong>It is not a data point.</strong></p>
@@ -2851,9 +2851,9 @@ another, so whatever makes <code>Xbot = Xblock</code> it is <strong>not</strong>
 whole window <code>s_b ≤ 27</code>.</li>
 </ul>
 <h3>Where the stale sentence still lives</h3>
-<p>The quoted figure appears in #7335's E7, in three witness <code>description</code>s, in two probe headers,
-in this bean above, and in #7349's body. #7349's body is corrected. The rest are dated records of
-their own analyses and are left as such — the same decision as the <code>4.66e6</code> drain (<code>qou-3nva</code>).</p>
+<p>The quoted figure appears in <a href="https://github.com/litlfred/qou/issues/7335">#7335</a>'s E7, in three witness <code>description</code>s, in two probe headers,
+in this bean above, and in <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s body. <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s body is corrected. The rest are dated records of
+their own analyses and are left as such — the same decision as the <code>4.66e6</code> drain (<a href="../qou-3nva/"><code>qou-3nva</code></a>).</p>
 <h3>Lean</h3>
 <p><code>QOU/BraidKnot/SupergradientCertificate.lean</code>, six sorry-free declarations (<code>propext / Classical.choice / Quot.sound</code> only):</p>
 <ul>
@@ -2871,15 +2871,15 @@ the true one.</li>
 <li><code>capped_gt_is_sufficient</code> — the direction that <em>is</em> valid: only <strong>exceeding</strong> a bound refutes.</li>
 </ul>
 <h3>What would actually settle G1</h3>
-<p>An <strong>upper</strong> bound on <code>Xbot</code> of the kind #7349 built for <code>Xblock</code> — a per-row coercivity bound on
+<p>An <strong>upper</strong> bound on <code>Xbot</code> of the kind <a href="https://github.com/litlfred/qou/issues/7349">#7349</a> built for <code>Xblock</code> — a per-row coercivity bound on
 the bottom edge's own evaluator, then a certificate. Or <strong>bypass it</strong>: the join needs a certified
 cut, not a pointwise inequality, so a certified bound on <code>Xbot</code> plus an honest enumeration of the
 bottom class inside that cut removes G1 from the argument rather than proving it. My judgement is
 that the bypass is the better target — it is the same machinery already built for the top edge,
 and it retires the conditionality instead of discharging it.</p>
-<p>Probe: <code>computations/deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py"><code>computations/deltalambda/rev_e_infinity_g1_bottom_edge_cap_probe.py</code></a> (5/5).</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>🛑 CORRECTION TO MY OWN CORRECTION — the one-sided sweep was half the story, and the missing half nearly produced a false G1 REFUTATION (2026-09-14, PR #7349)</h2>
+<h2>🛑 CORRECTION TO MY OWN CORRECTION — the one-sided sweep was half the story, and the missing half nearly produced a false G1 REFUTATION (2026-09-14, <a href="https://github.com/litlfred/qou/pull/7349">PR #7349</a>)</h2>
 <p>The entry above diagnoses the <code>s = 13</code> figure as the <strong>bottom</strong> enumeration running out of rows,
 and demonstrates it by raising <code>BMAX</code> 8 → 9 → 10 → 11 against the committed <code>TMAX = 8</code>. That
 diagnosis is <strong>correct and is confirmed below</strong>. The <em>method</em> is not sound, and pushing it one
@@ -2970,8 +2970,8 @@ argmax <code>s_b = 8</code> comfortably; it does not cover the full window <code
 corrected, and the witness field is renamed <code>agreement_widest_cap_ONE_SIDED</code> with a <code>_note</code>
 saying it is not a G1 verdict — so the next agent cannot read the one-sided number as one.</p>
 <p><strong>Do not close this bean.</strong></p>
-<h2>🟩 G2 CLOSED AND MERGED; the Xbot coercivity transfers but is 9.6× too loose (2026-09-15, #7349 merged / #7419 open)</h2>
-<p><strong>#7349 is merged</strong> — <code>05eaebd6b2f</code>, rebase-merge, <strong>11/11 commits replayed</strong> (patch-id verified
+<h2>🟩 G2 CLOSED AND MERGED; the Xbot coercivity transfers but is 9.6× too loose (2026-09-15, <a href="https://github.com/litlfred/qou/issues/7349">#7349</a> merged / <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> open)</h2>
+<p><strong><a href="https://github.com/litlfred/qou/issues/7349">#7349</a> is merged</strong> — <a href="https://github.com/litlfred/qou/commit/05eaebd6b2f"><code>05eaebd6b2f</code></a>, rebase-merge, <strong>11/11 commits replayed</strong> (patch-id verified
 with <code>verify-merge-replay.py</code>, not <code>git diff</code>, which after a rebase-merge compares a commit to
 itself and can never fail). Verification on the final rebased head: Lean sweep
 <code>--only QOU.BraidKnot</code> <strong>528 ok / 0 RED / 0 TIMEOUT / 0 UNVERIFIED</strong>, with all four changed Lean
@@ -2987,7 +2987,7 @@ Taken at face value that reads as a pass.</li>
 <p>The closure was 1710 modules only because rebasing onto 163 commits of <code>main</code> marks most of the
 library's sources newer than their oleans. What scoped it honestly: <strong>all three of my changed
 Lean files import only Mathlib — zero QOU imports</strong>, so the hazard the sweep guards against (a
-<em>QOU</em> signature moving under a file that calls it, #6751) cannot touch them; the only changed
+<em>QOU</em> signature moving under a file that calls it, <a href="https://github.com/litlfred/qou/issues/6751">#6751</a>) cannot touch them; the only changed
 file that depends on QOU is the aggregator <code>QOU.BraidKnot</code>, and <code>--only QOU.BraidKnot</code> covers it,
 its subtree and all three files.</p>
 <p><strong>Container hygiene, worth recording as a recurring cost.</strong> Disk was at <strong>305 M free</strong> — near the
@@ -2995,11 +2995,11 @@ point where the Bash harness cannot write its own output capture and every comma
 <strong>7.4 G</strong>, all regenerable: two stale ~2.5 G <code>lean-*-sweep</code> shadow trees from earlier sessions,
 the <strong>1.7 G leaked <code>/tmp/tmp.*</code> lake-cache restore tarball</strong> (the exact leak AGENTS.md documents —
 the <code>trap</code> in the restore recipe is load-bearing and something bypassed it), and a 697 M
-already-extracted toolchain zip. Passed on to #7318, whose scope makes it the next likely victim.</p>
-<h3>The Xbot upper bound — #7419, the gate on the G1 bypass</h3>
+already-extracted toolchain zip. Passed on to <a href="https://github.com/litlfred/qou/issues/7318">#7318</a>, whose scope makes it the next likely victim.</p>
+<h3>The Xbot upper bound — <a href="https://github.com/litlfred/qou/issues/7419">#7419</a>, the gate on the G1 bypass</h3>
 <p>No enumeration can settle G1 (a capped maximum is a lower bound; a lower bound can only refute).
 The needed object is an <strong>upper</strong> bound on <code>Xbot</code>, which also <strong>bypasses</strong> G1 since the join needs
-a certified cut, not a pointwise inequality. So: does #7349's per-row coercivity transfer?</p>
+a certified cut, not a pointwise inequality. So: does <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s per-row coercivity transfer?</p>
 <p><strong>It was not a formality.</strong> <code>staircase_beta</code> is <strong>two environments glued at a wall</strong> — rows
 <code>i ≤ k</code> an AP of <strong>gap 2</strong>, rows <code>i > k</code> consecutive <strong>gap 1</strong> — and the bottom block straddles
 them (measured: every gap above the wall is 2, every gap below is 1; <code>b0</code> reads <code>…7,5,3,2,1,0…</code>
@@ -3048,10 +3048,10 @@ concave relaxation that took the top edge 1.82× → 1.04× is the next step, no
 look four times more hopeless than it is. The probe now prints both and labels the cross-frame sum
 wrong in its own output; the witness carries the per-frame breakdown.</p>
 <h3>Status</h3>
-<p><strong>G1 is UNTOUCHED</strong> — neither closed nor refuted. #7419 measures whether one already-formalised
+<p><strong>G1 is UNTOUCHED</strong> — neither closed nor refuted. <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> measures whether one already-formalised
 tool reaches the bottom edge, which is the gate on the bypass route, not the bypass. The arc's
 headline problem, the upper bound on <code>M_n</code>, is untouched as throughout.</p>
-<p><strong>Next:</strong> the concave relaxation on <code>Ghat_bot</code>, mirroring #7349 Part 3 — the bottom edge's
+<p><strong>Next:</strong> the concave relaxation on <code>Ghat_bot</code>, mirroring <a href="https://github.com/litlfred/qou/issues/7349">#7349</a> Part 3 — the bottom edge's
 objective should be concave in <code>u</code> for the same second-derivative reason, so maximising over real
 <code>u ≥ 1</code> is again a relaxation, and the supergradient certificate of
 <code>SupergradientCertificate.sup_le_of_supergradient</code> applies verbatim (it is stated for an arbitrary
@@ -3060,7 +3060,7 @@ objective should be concave in <code>u</code> for the same second-derivative rea
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-09-15 — the concave relaxation reaches the bottom edge, and the two edges differ in KIND</h2>
-<p>PR #7419, continued.  #7349 closed G2 by certifying the TOP edge (concave relaxation +
+<p><a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a>, continued.  <a href="https://github.com/litlfred/qou/issues/7349">#7349</a> closed G2 by certifying the TOP edge (concave relaxation +
 supergradient certificate, slack 6.4e-12, 1.04x the integer maximum).  The sibling coercivity
 probe showed the per-row linearisation reaches the bottom edge but caps it 9.6x too high.  This
 session carried the concave route across.  Three things are established and two bugs were caught
@@ -3077,7 +3077,7 @@ analytic gradient agree with direct sums to 6.2e-25 / 4.2e-16.</p>
 The block rows above <code>j</code> and the undisplaced tail above the block are one sum split at an
 arbitrary place.  So a length-T program is the restriction of ONE program to its first T
 coordinates, and a certificate at a zero-padded ascent point bounds every length at once.</p>
-<p><strong>#7349's block-length bound does NOT transfer, and the reason is the class, not the analysis.</strong>
+<p><strong><a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s block-length bound does NOT transfer, and the reason is the class, not the analysis.</strong>
 Its blocks have every entry <code>>= 1</code>, so a row whose tangent slope falls below <code>ln q0 / 2</code>
 contributes a strictly NEGATIVE cap and the cumulative cap eventually drops below the certified
 bound.  The bottom class permits zero entries (<code>bot_profiles</code> requires only the leading one
@@ -3120,22 +3120,22 @@ it, because that is what a geometrically decaying tail permits and a vanishing o
 <p><strong>G1 is untouched.</strong>  It is neither proved nor refuted; what the arc is doing is removing it from
 the argument, since the join needs a finite window and that follows from SEPARATE certified caps
 on the two edges.</p>
-<p>Probe: <code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code>.
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code></a>.
 Lean: <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/SupergradientCertificate.lean</code>.</p>
 <p><strong>Do not close this bean.</strong></p>
 <blockquote>
 <p><strong>Provenance of the section above.</strong> It was written on 2026-09-15 and committed to
-<code>.beans/qou-hok7--….md</code> on branch <code>claude/xbot-upper-bound-2026-09-15</code> (<code>5df5d36f943</code>), i.e.
-to the bean store's <strong>old path</strong>. The store moved to <code>beans/defs/</code> in <code>58a1f3231c</code>
-(bean <code>qou-utbr</code>), so PR #7419 went un-mergeable on a path rename and the arc's latest state
+<code>.beans/qou-hok7--….md</code> on branch <code>claude/xbot-upper-bound-2026-09-15</code> (<a href="https://github.com/litlfred/qou/commit/5df5d36f943"><code>5df5d36f943</code></a>), i.e.
+to the bean store's <strong>old path</strong>. The store moved to <code>beans/defs/</code> in <a href="https://github.com/litlfred/qou/commit/58a1f3231c"><code>58a1f3231c</code></a>
+(bean <a href="../qou-utbr/"><code>qou-utbr</code></a>), so <a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a> went un-mergeable on a path rename and the arc's latest state
 sat stranded on a dirty PR for a month. Re-applied verbatim here on 2026-10-10. <strong>The
-corresponding hunk in #7419 should be DROPPED on rebase, not re-resolved</strong> — see <code>qou-jz80</code>.</p>
+corresponding hunk in <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> should be DROPPED on rebase, not re-resolved</strong> — see <a href="../qou-jz80/"><code>qou-jz80</code></a>.</p>
 </blockquote>
 <h2>Reorganisation 2026-10-10 — this bean is now the arc's LEDGER, not its work queue</h2>
 <p>Owner instruction: <em>"reorganize this Arc within the bean reorg."</em> This file is 1,967 lines and
 ~20 session appendices covering at least five separable problems; it was <code>parent: qou-v2om</code>
-(EPIC: low-isotope binding defect) while a sibling arc task, <code>qou-0ie7</code>, hung directly off the
-PROGRAM root <code>qou-10v9</code> — two parents at two different depths and no epic of its own.</p>
+(EPIC: low-isotope binding defect) while a sibling arc task, <a href="../qou-0ie7/"><code>qou-0ie7</code></a>, hung directly off the
+PROGRAM root <a href="../qou-10v9/"><code>qou-10v9</code></a> — two parents at two different depths and no epic of its own.</p>
 <p><strong>New shape.</strong> <code>PROGRAM qou-10v9 (L2 at 1 ppQ)</code> → <strong><code>EPIC qou-3e6w</code> (REV_n asymptotics — the
 upper bound on M_n)</strong> → the six beans below. <code>qou-3e6w --blocking qou-v2om</code> records the gate
 (the deuteron leg needs the q-Borel resummation of <code>Z_n</code>, which needs the <code>M_n</code> bound) as an
@@ -3150,33 +3150,33 @@ upper bound on M_n)</strong> → the six beans below. <code>qou-3e6w --blocking 
 </thead>
 <tbody>
 <tr>
-<td><code>qou-as81</code></td>
+<td><a href="../qou-as81/"><code>qou-as81</code></a></td>
 <td><strong>A1 (live)</strong> — certify an UPPER bound on <code>Xbot</code> so the join needs no G1</td>
 <td>todo, high</td>
 </tr>
 <tr>
-<td><code>qou-o7c0</code></td>
+<td><a href="../qou-o7c0/"><code>qou-o7c0</code></a></td>
 <td><strong>A2</strong> — G1 itself (<code>Xbot(s) ≤ Xblock(s)</code>); open, and no enumeration can settle it</td>
 <td>todo, low</td>
 </tr>
 <tr>
-<td><code>qou-fxym</code></td>
+<td><a href="../qou-fxym/"><code>qou-fxym</code></a></td>
 <td><strong>A3 (headline)</strong> — prove <code>REV_n = O(√n)</code>; the β-bound is the weak step</td>
 <td>todo, high</td>
 </tr>
 <tr>
-<td><code>qou-0ie7</code></td>
+<td><a href="../qou-0ie7/"><code>qou-0ie7</code></a></td>
 <td><strong>A4</strong> — the dropped <code>Σβ = n + ℓ(ℓ−1)/2</code> constraint; the √n vs n^{3/4} discriminator</td>
 <td>todo (pre-existing, re-parented)</td>
 </tr>
 <tr>
-<td><code>qou-zx9y</code></td>
+<td><a href="../qou-zx9y/"><code>qou-zx9y</code></a></td>
 <td><strong>A5</strong> — formalize the <code>Ghat_bot</code> frame assembly (17,534 pairs measured, 0 proved)</td>
 <td>todo, normal</td>
 </tr>
 <tr>
-<td><code>qou-jz80</code></td>
-<td><strong>A6</strong> — land PR #7419; the conflicts are two PATH migrations</td>
+<td><a href="../qou-jz80/"><code>qou-jz80</code></a></td>
+<td><strong>A6</strong> — land <a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a>; the conflicts are two PATH migrations</td>
 <td>todo, normal</td>
 </tr>
 </tbody>
@@ -3189,9 +3189,9 @@ record and the first thing to read before picking up any child. <strong>Nothing 
 problem they bear on; only arc-wide reframings come back here.</p>
 <p><strong>Do not close this bean</strong> — its subject is an open conjecture (owner directive 2026-09-06).</p>
 <h2>🛑 CORRECTION 2026-10-10 — four figures in this bean are stale against the committed probe, and one is INVERTED</h2>
-<p>Re-ran <code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code> from the branch
-<code>claude/xbot-upper-bound-2026-09-15</code> (#7419) on <code>main</code> + that branch. R1–R4 complete, R5
-7 of 9 frames; <strong>R5/R6 did not finish</strong> — see the budget finding on <code>qou-as81</code>. Everything
+<p>Re-ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code></a> from the branch
+<code>claude/xbot-upper-bound-2026-09-15</code> (<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>) on <code>main</code> + that branch. R1–R4 complete, R5
+7 of 9 frames; <strong>R5/R6 did not finish</strong> — see the budget finding on <a href="../qou-as81/"><code>qou-as81</code></a>. Everything
 below is from that run, not from memory.</p>
 <p><strong>The three stale figures.</strong> Each was written in the 2026-09-15 section <em>before</em> the
 probe's final edit landed in <code>39329828903</code>, so they describe an earlier version of the
@@ -3258,7 +3258,7 @@ safety net that is never exercised. The 2026-09-15 entry calls the latter <em>"t
 form, which bounds the padded block instead of deleting it, because that is what a
 geometrically decaying tail permits and a vanishing one would not"</em> — written on the
 strength of the 2.4707. The tail does not merely decay; it is <strong>exactly zero</strong>, so the
-all-T certificate is tight rather than tail-bounded. PR #7419's body carries the same
+all-T certificate is tight rather than tail-bounded. <a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a>'s body carries the same
 inverted claim and is corrected there.</p>
 <p><strong>Nothing in the Lean changes.</strong> All nine declarations are sorry-free and
 <code>#print axioms</code>-clean, verified 2026-10-10 by <code>lean</code>-direct at the file's post-rename path
@@ -3268,22 +3268,22 @@ counterexamples compiled showing both hypotheses of <code>box_charge_eq_zero_of_
 load-bearing). <code>sum_charge_extend_le</code> stays — a lemma that proves the weaker thing is not
 wrong for being unneeded, and nothing yet proves the charge is zero at <em>every</em> admissible
 ascent point rather than at the nine measured ones.</p>
-<p><strong>One caveat on <code>SearchCoercivity</code>, also from that verification.</strong> This bean and #7419 both
+<p><strong>One caveat on <code>SearchCoercivity</code>, also from that verification.</strong> This bean and <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> both
 say the probe's <code>delta(m)</code> is <em>"precisely the object <code>SearchCoercivity.sub_le_mul_of_antitone_step</code>
 is stated over, so the probe and the formalisation are testing the same thing."</em> The
 mathematical claim stands, but <code>SupergradientCertificate.lean</code> <strong>imports only Mathlib</strong> and
 names <code>SearchCoercivity</code> in prose alone — so that correspondence is a reading, not a
 machine-checked fact.</p>
-<p><strong>2026-11-15 update (Round 44, PR #8044, commit <code>704fca1db0eda5cb6a4a400ce4fd936a3248f86e</code>):</strong>
+<p><strong>2026-11-15 update (Round 44, <a href="https://github.com/litlfred/qou/pull/8044">PR #8044</a>, commit <a href="https://github.com/litlfred/qou/commit/704fca1db0eda5cb6a4a400ce4fd936a3248f86e"><code>704fca1db0eda5cb6a4a400ce4fd936a3248f86e</code></a>):</strong>
 Discharged the prose-only caveat above: <code>QOU/BraidKnot/SupergradientCertificate.lean</code> now imports <code>QOU.BraidKnot.SearchCoercivity</code> and proves <code>antitone_step_box_bound</code> (composing <code>SearchCoercivity.sub_le_mul_of_antitone_step</code> with <code>SupergradientCertificate.box_mul_sub_le</code>) and <code>sup_ghatBot_frame_certificate</code> (composing <code>SearchCoercivity.sum_ghatBot_frame_bound</code> and <code>SearchCoercivity.ghatBot</code> with <code>SupergradientCertificate.box_mul_sub_le</code>), sorry-free (<code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>).</p>
 <p><strong>Do not close this bean.</strong></p>
 <ul>
-<li><strong>Round 89 (<code>https://github.com/litlfred/qou/pull/8408</code>, head <code>10a16c52a2f1ad211bfb233927428389e8e4dd3e</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 89 (<code>https://github.com/litlfred/qou/pull/8408</code>, head <a href="https://github.com/litlfred/qou/commit/10a16c52a2f1ad211bfb233927428389e8e4dd3e"><code>10a16c52a2f1ad211bfb233927428389e8e4dd3e</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>The newest Round entries here cite a PR that is open and unmerged (#8408); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
+<p>The newest Round entries here cite a PR that is open and unmerged (<a href="https://github.com/litlfred/qou/issues/8408">#8408</a>); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

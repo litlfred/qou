@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T10:01:14Z">2026-08-24 10:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:54:26Z">2026-11-24 11:54 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while converting <code>probe_9b_perlambda_brane_tower.py</code> for the convention-C
-excision (<code>qou-cds1</code>, PR #5622). The conversion broke an assertion, and chasing
+excision (<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a>). The conversion broke an assertion, and chasing
 why produced this instead.</p>
 <h2>The measurement</h2>
-<p><code>computations/borromean_binding_recompute.py</code> re-run with <strong>NO source change</strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/borromean_binding_recompute.py"><code>computations/borromean_binding_recompute.py</code></a> re-run with <strong>NO source change</strong>:</p>
 <pre><code>isotopes[0].B_can0            committed 2.0898131  ->  fresh 1.6166217   (-23%)
 isotopes[0].B_tower           committed 2.4802963  ->  fresh 2.0630769   (-17%)
 isotopes[0].delta_K_residual  committed 0.8968981  ->  fresh 1.0782792
@@ -1301,7 +1301,7 @@ is noise — nearly every probe <em>mentions</em> a committed witness. Resolving
 <tr>
 <td><code>qbeta_dladder_ecalle_acceleration_probe.py:591</code></td>
 <td>symbolically <strong>rebuilds</strong> the ladder (~1-2 min) and compares exact ℚ pairs</td>
-<td>genuine recomputation; C-frame scoping is a <code>qou-cds1</code> question, not staleness</td>
+<td>genuine recomputation; C-frame scoping is a <a href="../qou-cds1/"><code>qou-cds1</code></a> question, not staleness</td>
 </tr>
 <tr>
 <td><code>qbeta_5two_barodd_antisym_offdiagonal_probe.py:164</code></td>
@@ -1339,7 +1339,7 @@ contraction"</em>. It shows no such thing; it shows <code>Bm = Bm^T</code>. Cosm
 number moves, not worth a commit on this branch — noted here so the next reader
 of that probe does not inherit the stronger reading.</p>
 <h2>Two notes for whoever unblocks this (2026-08-24)</h2>
-<p><strong>1. probe_9b is NOT entangled with <code>_li_2_q_util</code> / <code>qou-37xc</code>.</strong> It calls
+<p><strong>1. probe_9b is NOT entangled with <code>_li_2_q_util</code> / <a href="../qou-37xc/"><code>qou-37xc</code></a>.</strong> It calls
 <code>load_q_50dps()</code> at line 241, but the <code>z_loaded</code> it binds occurs <strong>exactly
 once</strong> in the file — at that binding — and is never read. Its live z is the
 local site at line 204 inside <code>make_tower</code>, verified used (<code>z2 = z*z</code>,
@@ -1347,7 +1347,7 @@ local site at line 204 inside <code>make_tower</code>, verified used (<code>z2 =
 the call site). So this converts independently once the stale upstream is
 resolved; it does not have to wait for the <code>_li_2_q_util</code> campaign.</p>
 <p>I got this wrong once in the other direction — see the correction on
-<code>qou-37xc</code>. The live call made it look anchored to the helper; the dead result
+<a href="../qou-37xc/"><code>qou-37xc</code></a>. The live call made it look anchored to the helper; the dead result
 means it isn't.</p>
 <p><strong>2. Expect the conversion to IMPROVE the structure here, not just move
 numbers.</strong> Line 208 is <code>f_nn = z - h</code>, so this producer carries the swap ratio
@@ -1361,10 +1361,10 @@ the excision makes a result <em>cleaner</em> rather than merely different. Worth
 checking whether the deuteron/³He ratios in this tower pick up the <code>q^4</code> when
 it is converted.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8282">#8282</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the witness and its producer straddle the convention-C excision. Regeneration is a witness refresh that the brief routes through the precision gates and the precision thread. Not touched.</p>
-<p>Closed post-merge: landed on origin/main in PR #9325 (62a45d6ca1c).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the witness and its producer straddle the convention-C excision. Regeneration is a witness refresh that the brief routes through the precision gates and the precision thread. Not touched.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9325">PR #9325</a> (62a45d6ca1c).</p>
 
 
 </section>

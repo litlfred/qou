@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <code>c7vs</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <a href="../c7vs/"><code>c7vs</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <code>c7vs</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <a href="../c7vs/"><code>c7vs</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-20T03:21:57Z">2026-07-20 03:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:52:52Z">2026-11-22 21:52 UTC</time></td></tr>
     </tbody></table>
@@ -1224,13 +1224,13 @@ details.bb-more > .bb-log-list {
 <p>Was in-progress with no bean update since 2026-07-20 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: Lean formalization of Nguyen–Tran strong AJ for 4₁ (library/arxiv-2006.02042v1/2006.02042v1.pdf) — q-Weyl/q-holonomy infra reusable for keystone q-lift identification + q-difference connections corpus-wide</p>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change in status. Blocked on the same defect as <code>qou-y7o7</code>: the corpus's <code>TransferLemmas</code> encoding is uninhabitable (<code>not_transferLemmas</code>), so a Nguyen–Tran formalization would first need the class restated with the L-length order. Owner decision requested 2026-11-22.</p>
+<p>No change in status. Blocked on the same defect as <a href="../qou-y7o7/"><code>qou-y7o7</code></a>: the corpus's <code>TransferLemmas</code> encoding is uninhabitable (<code>not_transferLemmas</code>), so a Nguyen–Tran formalization would first need the class restated with the L-length order. Owner decision requested 2026-11-22.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-22 — TransferLemmas restated (owner card "Restate with L-length")</h2>
-<p>Done on PR #9141, commit f6b5788f1. TransferLemmas (Machinery/StrongAJFigureEight.lean) now measures order by lLength = top − bottom of the L-support. strong_aj_figure_eight_of_transfer derives I = span {Â} via principal_of_length_division_minimality (sorry-free, standard axioms), and a non-vacuity example (I = ⊤, Â = 1) shows the class is inhabited. The old topDeg class is kept as TransferLemmasTopDeg with not_transferLemmasTopDeg. Still open for a 4₁ instance: division for the length (skew-Laurent Euclidean property; NOT brick B3, which divides topDeg) and minimality (plain AJ content; AJMinimality.lean shows [Tr4] L3.1–3.3 do not supply it). aj_mem is corpus-proved.</p>
+<p>Done on <a href="https://github.com/litlfred/qou/pull/9141">PR #9141</a>, commit f6b5788f1. TransferLemmas (Machinery/StrongAJFigureEight.lean) now measures order by lLength = top − bottom of the L-support. strong_aj_figure_eight_of_transfer derives I = span {Â} via principal_of_length_division_minimality (sorry-free, standard axioms), and a non-vacuity example (I = ⊤, Â = 1) shows the class is inhabited. The old topDeg class is kept as TransferLemmasTopDeg with not_transferLemmasTopDeg. Still open for a 4₁ instance: division for the length (skew-Laurent Euclidean property; NOT brick B3, which divides topDeg) and minimality (plain AJ content; AJMinimality.lean shows [Tr4] L3.1–3.3 do not supply it). aj_mem is corpus-proved.</p>
 <h2>2026-11-22 — merged</h2>
-<p>PR #9141 merged to main (3a1a9e87e).</p>
+<p><a href="https://github.com/litlfred/qou/pull/9141">PR #9141</a> merged to main (3a1a9e87e).</p>
 
 
 </section>

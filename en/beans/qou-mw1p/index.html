@@ -1216,15 +1216,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Where it came from</h2>
-<p>Design advice from the #5124 owner, comment 5304560893 (2026-08-15 22:37),
-given in reply to my intent note on <code>qou-rw91</code> and offered as "scar tissue
+<p>Design advice from the <a href="https://github.com/litlfred/qou/issues/5124">#5124</a> owner, comment 5304560893 (2026-08-15 22:37),
+given in reply to my intent note on <a href="../qou-rw91/"><code>qou-rw91</code></a> and offered as "scar tissue
 rather than review" from having built the same shape twice that week. I did
 not act on it because I never saw it: my read of that thread was truncated by
 pagination and I reported the truncation as "no reply". The advice had two
 points.</p>
 <p><strong>Point 1 — a positive declaration must be visible in the COUNT, not just the
 record. Already satisfied, partly by luck.</strong> <code>Q0_INDEPENDENT</code> is emitted and
-counted beside <code>Q0_ANCHOR_MISSING</code> (5 vs 1885 as of <code>dad40261</code>), so declaring
+counted beside <code>Q0_ANCHOR_MISSING</code> (5 vs 1885 as of <a href="https://github.com/litlfred/qou/commit/dad40261"><code>dad40261</code></a>), so declaring
 independence does not shrink the inventory into silence. Their warning was
 that if it did, "the next person to add a genuinely-forgotten anchor will
 reach for it."</p>
@@ -1245,8 +1245,8 @@ next reader; <code>true</code> doesn't.</p>
 where "the marker is worth almost nothing; the text after the colon is the
 whole value."</p>
 <h2>Scope</h2>
-<p>Five witnesses currently carry the bare token (3 from <code>qou-rw91</code>, 2 from
-<code>qou-kx04</code>), all on <code>main</code> as of <code>dad40261</code>:</p>
+<p>Five witnesses currently carry the bare token (3 from <a href="../qou-rw91/"><code>qou-rw91</code></a>, 2 from
+<a href="../qou-kx04/"><code>qou-kx04</code></a>), all on <code>main</code> as of <a href="https://github.com/litlfred/qou/commit/dad40261"><code>dad40261</code></a>:</p>
 <ul>
 <li><code>qbeta-ohtsuki-nz-bridge-b4</code> / <code>-b6</code> — free parameter <code>u</code>; π, √3, exact
 Ohtsuki rungs, 4₁ geometry</li>
@@ -1260,9 +1260,9 @@ whether <code>q0Anchor</code> should itself accept a string, is open. A separate
 keeps the token machine-checkable (the audit's <code>classify()</code> matches on exact
 tokens and maps anything unrecognised to <code>Q0_FLIP</code>, so widening the token to
 free text would need care). The audit + <code>WitnessBuilder</code> guard added in
-<code>b4b293fc</code> / <code>e6cc6ac5</code> are the touch points.</p>
+<a href="https://github.com/litlfred/qou/commit/b4b293fc"><code>b4b293fc</code></a> / <a href="https://github.com/litlfred/qou/commit/e6cc6ac5"><code>e6cc6ac5</code></a> are the touch points.</p>
 <p>Not urgent — nothing is wrong on main. This makes a correct record legible.</p>
-<h2>RESOLVED 2026-08-16 (PR #5194)</h2>
+<h2>RESOLVED 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5194">PR #5194</a>)</h2>
 <p><code>q0AnchorReason</code> (free text) now rides beside <code>q0Anchor</code>, and all five
 witnesses carrying the bare token have been re-run with a reason specific to
 that producer — a generic string would have reproduced the same emptiness.</p>

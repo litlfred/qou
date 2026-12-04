@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T18:40:00Z">2026-08-07 18:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:44Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why</h2>
-<p><code>computations/whitehead_c_sigma_torsion.py</code> computes a 1-loop determinant and
-takes <code>|tau| = |det J|</code>. PR #4691 (merged) shows that quantity is <strong>not a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/whitehead_c_sigma_torsion.py"><code>computations/whitehead_c_sigma_torsion.py</code></a> computes a 1-loop determinant and
+takes <code>|tau| = |det J|</code>. <a href="https://github.com/litlfred/qou/pull/4691">PR #4691</a> (merged) shows that quantity is <strong>not a
 topological invariant</strong>: retriangulating the same manifold gives 8 distinct
 values for <code>5_2</code>, 15 for <code>6_2</code>, 4 for <code>L5a1</code>, 8 for <code>L6a4</code>, while every
 2-tetrahedron case (<code>4_1</code>, <code>m003</code>, <code>m004</code>) is invariant. Controls verified —
@@ -1237,7 +1237,7 @@ cannot detect what is missing.</p>
 <ol>
 <li>Restore the flattening monomial and the 1/2:
 <code>tau_DG = +- (1/2) det(A D_{z''} + B D_{z'}) / prod( z''^{f''} z'^{f'} )</code>.</li>
-<li>Re-run <code>computations/probes/one_loop_triangulation_invariance_probe.py</code>.
+<li>Re-run <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_triangulation_invariance_probe.py"><code>computations/probes/one_loop_triangulation_invariance_probe.py</code></a>.
 The gate is: <code>5_2</code>, <code>6_2</code>, <code>L5a1</code>, <code>L6a4</code> must each collapse to ONE value.
 <code>4_1</code>/<code>m003</code>/<code>m004</code> staying invariant proves nothing — they already are.</li>
 <li>Only THEN re-derive the per-cusp factor <code>2^{(c-1)/2}</code> against the corrected
@@ -1249,7 +1249,7 @@ having been fitted against the ambiguity.</li>
 <li>Do not calibrate on a 2-tetrahedron manifold alone. <code>5_2</code> costs nothing and
 is the cheapest case that discriminates.</li>
 <li>Do not re-assert <code>c_sigma = 2^{-3/4}</code> as DERIVED until step 2 passes. It is
-back to IDENTIFICATION (bean <code>qou-pn5j</code>, reopened).</li>
+back to IDENTIFICATION (bean <a href="../qou-pn5j/"><code>qou-pn5j</code></a>, reopened).</li>
 <li>Do not "fix" this by absorbing the discrepancy into a per-cusp constant.
 The observed spread is a sqrt(2) ladder of exactly the magnitude of
 <code>2^{(c-1)/2}</code>, so any c-dependence is unidentifiable until the underlying
@@ -1260,7 +1260,7 @@ quantity is well-defined. That is the trap this bean exists to prevent.</li>
 pure mpmath, no SnapPy, no det J) is untouched. This is about the derivation.</p>
 <hr>
 <h2>2026-08-07 — the ambiguity GROUP is identified. Two readings killed.</h2>
-<p>New probe: <code>computations/probes/one_loop_ambiguity_group_probe.py</code>.
+<p>New probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_ambiguity_group_probe.py"><code>computations/probes/one_loop_ambiguity_group_probe.py</code></a>.
 Rather than guess the DG flattening formula, measure which group <code>|det J|</code>
 varies in — that constrains the repair without risking a wrong formula.</p>
 <p>Two natural readings, both FALSE:</p>
@@ -1279,13 +1279,13 @@ L6a4   3 cusp,  8 tet    7 values       generator sqrt(2)
 <p>rho is the real root of <code>x^3 = x + 1</code>; the <code>5_2</code> identification is exact to the
 probe's tolerance (1e-25 relative). <strong><code>disc(x^3 - x - 1) = -23</code>, which is
 <code>5_2</code>'s trace-field discriminant</strong> — the field the corpus identified
-independently in PR #4658.</p>
+independently in <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>.</p>
 <h3>Why this CONFIRMS the flattening diagnosis rather than just describing it</h3>
 <p>The DG 1-loop invariant divides by <code>prod z_i''^{f_i''} z_i'^{f_i'}</code>. The shapes
 <code>z_i</code> are units in the trace field, so that monomial lives in exactly the group
 measured above. Dropping it leaves the answer well-defined precisely up to
 those units — which is what is observed, per-manifold, with the right generator
-each time. The diagnosis was a hypothesis in PR #4691; it now has direct
+each time. The diagnosis was a hypothesis in <a href="https://github.com/litlfred/qou/pull/4691">PR #4691</a>; it now has direct
 evidence.</p>
 <h3>Consequence for the per-cusp factor — stronger than "unproved"</h3>
 <p><code>2^{(c-1)/2}</code> is <strong>UNIDENTIFIABLE</strong>, not merely unproved. No universal
@@ -1425,7 +1425,7 @@ triangulation has a flattening.</p>
 <p>Entry-wise that is <code>A_kj z''_j + B_kj / z_j</code>.
 <code>whitehead_c_sigma_torsion.py</code> builds <code>A_kj - B_kj z_j/(1-z_j)</code>. <strong>Different
 matrix</strong>, not a normalisation of the same one. This is exactly the bound I
-flagged as untested in PR #4700: searching <em>corrections</em> could never have found
+flagged as untested in <a href="https://github.com/litlfred/qou/pull/4700">PR #4700</a>: searching <em>corrections</em> could never have found
 it, because the object being corrected was wrong.</p>
 <p>Note also DG's <code>A</code>, <code>B</code> are exponents of <code>(z, z'')</code> — their gluing equations are
 <code>z^A z''^B = (-1)^nu</code> — whereas SnapPy's <code>gluing_equations('rect')</code> is in
@@ -1436,7 +1436,7 @@ right entry point.</p>
 </code></pre>
 <p>i.e. <code>z</code> carries <code>f''</code> and <code>z''</code> carries <code>-f</code>. I tested <code>z''^f'' z'^f'</code>,
 <code>z''^f'' z'^-f'</code>, <code>z^f z'^f' z''^f''</code>, and the three single factors. The actual
-pairing is not among them. The negative in PR #4700 is therefore explained, not
+pairing is not among them. The negative in <a href="https://github.com/litlfred/qou/pull/4700">PR #4700</a> is therefore explained, not
 merely bounded.</p>
 <h3>4. The factor of 2 the script dropped is real — DG's worked 4_1 example</h3>
 <p>Section 3.1 computes the figure-eight directly and gets</p>
@@ -1451,7 +1451,7 @@ very factor being dropped.</p>
 <p>Section 3: independence of quad type, of edge choice, of meridian path, of the
 flattening, and invariance under 2-3 moves (3.6). So the correct object IS
 invariant. That vindicates the whole line of attack: the non-invariance measured
-in PR #4691 is a property of the implementation, not of the invariant, and
+in <a href="https://github.com/litlfred/qou/pull/4691">PR #4691</a> is a property of the implementation, not of the invariant, and
 "restore the flattening" was too weak a diagnosis — the determinant needs
 rebuilding too.</p>
 <h3>Next — now a bounded implementation task, not a search</h3>
@@ -1469,8 +1469,8 @@ c-dependence would actually live.</li>
 </ol>
 <hr>
 <h2>2026-08-07 (fifth pass) — impact analysis. A CORRECT implementation is already in-repo.</h2>
-<p>Full analysis: <code>docs/audits/2026-08-07-one-loop-fix-impact-analysis.md</code>.</p>
-<p><code>computations/probes/one_loop_vs_nu_sdp_probe.py</code> (bean qou-r307) already
+<p>Full analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-one-loop-fix-impact-analysis.md"><code>docs/audits/2026-08-07-one-loop-fix-impact-analysis.md</code></a>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_vs_nu_sdp_probe.py"><code>computations/probes/one_loop_vs_nu_sdp_probe.py</code></a> (bean <a href="../qou-r307/">qou-r307</a>) already
 implements DG/GY Def 2.1 — with the 1/2, the flattening (f+f'+f''=1, edges=2:
 the convention this bean recorded), and the monomial. Tested here over ~19
 retriangulations each:</p>
@@ -1489,9 +1489,9 @@ entirely in the regime the correct formula (as implemented) does not cover.</p>
 fix c=1 first (cheap, gives a trusted base), then implement DG Sec 4.5, and only
 then touch c_sigma.</p>
 <p>Blast radius checked, not assumed: no content .ts, no Lean, no production. 5
-probes + 3 audits + 4 beans. #4671's "audit-only" claim HOLDS.</p>
+probes + 3 audits + 4 beans. <a href="https://github.com/litlfred/qou/issues/4671">#4671</a>'s "audit-only" claim HOLDS.</p>
 <p>Also surfaced: <code>borromean_cusp_framing_factor.py</code> already recorded |det| varying
-over framings ({64,128,256,512}); PR #4691 found the same object varying over
+over framings ({64,128,256,512}); <a href="https://github.com/litlfred/qou/pull/4691">PR #4691</a> found the same object varying over
 retriangulations. Two explanations for one phenomenon, and DG says neither is
 the cause. That script is also where the 2^c framing count — the apparent origin
 of the per-cusp factor — comes from.</p>
@@ -1501,7 +1501,7 @@ neither. one_loop_vs_nu_sdp_probe.py explicitly warns "Do NOT read the tau
 values here as the adjoint torsion" — which is what the c_sigma script did.</p>
 <hr>
 <h2>2026-08-07 (sixth pass) — CORRECTION: the multi-cusp formula is NOT in DG.</h2>
-<p>Earlier passes of this bean, and PR #4706's audit, said the multi-cusp case is
+<p>Earlier passes of this bean, and <a href="https://github.com/litlfred/qou/pull/4706">PR #4706</a>'s audit, said the multi-cusp case is
 "DG Section 4.5". <strong>Wrong.</strong> Section 4.5 is the CHARACTER-VARIETY
 generalization — still one cusp, deformed representations with meridian
 eigenvalue m. The multi-cusp formula is not in the paper.</p>
@@ -1524,14 +1524,14 @@ Cusp shape is per-cusp, so that is where a genuine c-dependence would enter —
 and the place to look before inventing one. Note this is also the honest
 setting in which to ask whether anything like 2^{(c-1)/2} exists at all.</p>
 <p>Status unchanged: c=1 is fixed and trusted (computations/one_loop_torsion.py,
-PR #4707). c>=2 is open and now correctly characterised as a derivation task,
+<a href="https://github.com/litlfred/qou/pull/4707">PR #4707</a>). c>=2 is open and now correctly characterised as a derivation task,
 not an implementation task.</p>
 <hr>
 <h2>2026-08-07 (seventh pass) — DERIVED. c >= 2 implemented and validated.</h2>
 <p>And the blocker asserted in the sixth pass above is WITHDRAWN.</p>
 <p>That pass said the identity <code>sum_I G_Ii = sum_I G'_Ii = sum_I G''_Ii = 2</code>
 "fails for c >= 2". <strong>It does not.</strong> Measured directly on 13 manifolds
-(<code>probes/one_loop_multicusp_derivation_probe.py</code>, section A): it holds at every
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_multicusp_derivation_probe.py"><code>probes/one_loop_multicusp_derivation_probe.py</code></a>, section A): it holds at every
 cusp number. It is not a cusp statement at all — each tetrahedron has six edges
 in three opposite pairs, one pair per shape type, each glued into exactly one
 edge class, so the column sum is 2 with no reference to cusps. I turned a
@@ -1570,7 +1570,7 @@ The old claims were |tau(L5a1)| = 2^{5/2} and |tau(L6a4)| = 2^6.</p>
 cannot see a factor depending only on c, and the change-of-curve law is a ratio,
 so <code>2^{alpha(c-1)} * 1/2</code> passes every test above. That is the shape of the
 per-cusp factor 2^{(c-1)/2}. So this derivation does NOT revive it, and
-c_sigma = 2^{-3/4} stays at IDENTIFICATION (bean qou-pn5j). Pinning it needs an
+c_sigma = 2^{-3/4} stays at IDENTIFICATION (bean <a href="../qou-pn5j/">qou-pn5j</a>). Pinning it needs an
 external multi-cusp reference value; nothing in library/ has one —
 Garoufalidis-Yoon prove 1-loop = adjoint torsion for TWO-BRIDGE knots.</p>
 <p>Do NOT close this bean by declaring c_sigma derived. Step 3 of "Do" above is
@@ -1639,7 +1639,7 @@ theorem).</p>
 <hr>
 <h2>2026-08-08 (tenth pass) — downstream chain reconciled; the framing sweep EXPLAINED.</h2>
 <p>Items 3 and 4 of the impact analysis's change table, closed.</p>
-<p><code>probes/borromean_cusp_framing_factor.py</code> — its framing sweep is CONFIRMED
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/borromean_cusp_framing_factor.py"><code>probes/borromean_cusp_framing_factor.py</code></a> — its framing sweep is CONFIRMED
 EXACTLY and is now explained rather than observed. It is the CHANGE-OF-CURVE
 LAW: replacing cusp k's meridian row by that cusp's longitude row multiplies tau
 by conj(cusp shape of cusp k), and every Borromean cusp shape has modulus exactly
@@ -1658,27 +1658,27 @@ meridian integration per extra cusp". Its DECISIVE THIRD DATA POINT — the 2-cu
 Whitehead Kashaev tower — already existed in the corpus and PASSES
 (c_sigma(L5a1) = 2^{-3/4} to 20 digits => exp(2c0) = 1/(2 sqrt 2), its exact
 prediction) — and passes equally for the c-free law, which is the point.</p>
-<p><code>probes/borromean_jones_1loop_torsion.py</code> — the bounded follow-up it names
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/borromean_jones_1loop_torsion.py"><code>probes/borromean_jones_1loop_torsion.py</code></a> — the bounded follow-up it names
 ("compute tau(B3) from the octahedral NZ data") is delivered: |tau_DG(L6a4)| = 8.
 Predicted exp(2c0) = 1/16 = 0.0625 vs measured 0.06294 (0.7%). Recorded as
 SUPPORTING, not a match: its two fits bracket the prediction (spread 0.0093 vs
 deviation 0.0035) and its own witness flags a normalization+cusp offset.</p>
-<p><code>probes/jones_1loop_c0_calibration_fig8.py</code> — not superseded; it is the anchor.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/jones_1loop_c0_calibration_fig8.py"><code>probes/jones_1loop_c0_calibration_fig8.py</code></a> — not superseded; it is the anchor.
 Added the normalization note: its |tau_adj| = 1/sqrt(3) is 1/T with T = 2|tau_DG|,
 so its relation reads exp(2c0) = 1/(2|tau_DG|), which carries no per-cusp factor.</p>
 <p>STILL OPEN on this bean: item 5, draining float64 from
-whitehead_c_sigma_torsion.py and borromean_nz_adjoint_torsion.py (bean qou-t0rf's
+whitehead_c_sigma_torsion.py and borromean_nz_adjoint_torsion.py (bean <a href="../qou-t0rf/">qou-t0rf</a>'s
 class) — independent of everything above.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR litlfred/qou#8231)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8231">litlfred/qou#8231</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8231">https://github.com/litlfred/qou/pull/8231</a> (<code>513987e80ae041a6d8bc835ffbdda5371ccac289</code>, scriptCommitSha <code>9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8231">https://github.com/litlfred/qou/pull/8231</a> (<a href="https://github.com/litlfred/qou/commit/513987e80ae041a6d8bc835ffbdda5371ccac289"><code>513987e80ae041a6d8bc835ffbdda5371ccac289</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc"><code>9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>zeta_elementary_symm_two</code>, <code>zeta_cubes_sum_eq_three_prod</code>, and <code>det_sublattice_index_cross_eq</code> in <code>QOU/OneLoopEdgeLattice.lean</code>, verified by 80-dps mpmath probe <code>hyperbolic_planck_oneloop_qint_dilog_probe.py</code> (<code>scriptHash: 83d59661279d</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; repair done through the tenth pass. The latest note above points at batch PR #8231, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; repair done through the tenth pass. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8231">PR #8231</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

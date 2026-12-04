@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-08T04:08:11Z">2026-09-08 04:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:03Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1223,16 +1223,16 @@ details.bb-more > .bb-log-list {
 <h2>Summary (2026-09-07/08, branch claude/chi-scaling-wall-symmetry-symbolic-2026-09-07)</h2>
 <p>Owner ask: "Investigate why slow — can we optimize / get rid of bottlenecks / use symmetry / use symbolic forms?"</p>
 <p><strong>Bottleneck, measured.</strong> <code>pyhecke_native.chi_q_via_gp</code> = T_w expansion → <code>reduce_basis_to_minimal_length_complete</code> → q-MN. The expansion support of the atom word is exactly 6^A (36/216/1296/7776/46656 at n=6..18), so it is NOT the cost; at n=12, λ=[12]: expansion+Hoefsmit-per-T_w 62 ms, direct seminormal &#x3C;1 ms, chi_q_via_gp 7385 ms → >99 % is the minimal-length reduction (Hecke conjugation leaves the 6^A chain and spreads toward n!, BFS cyclic-shift completion, O(|support|) rescan per step).</p>
-<p><strong>Symmetry that removes it.</strong> The borromean atom word touches every seminormal level in exactly one contiguous factor, so χ^λ(T_β) = Σ_{T∈SYT(λ)} Π_j ⟨T|F_j|T⟩ — a transfer-matrix contraction over shapes, dim-free. Implemented in <code>computations/chi_path_sum_seminormal.py</code> (mpmath 70 dps, proton pin). Cross-checks: all λ of n=6/9 vs Rust <code>chi_lambdas_braid_mpfr</code> ≤1.2e-49 (sign-only and mixed σ/σ⁻¹/averaged words); ⁴He cache 4.7e-50.</p>
-<p><strong>Timings (all partitions):</strong> D 17 ms, T 131 ms, ⁴He 0.66 s, ⁵Li 2.5 s (176 λ), ⁶Li 8.5 s (385 λ). Rust route: 5.6 s per single λ at n=12; ⁵Li did not finish 40/176 λ in 3 h 35 m (qou-d9wf).</p>
+<p><strong>Symmetry that removes it.</strong> The borromean atom word touches every seminormal level in exactly one contiguous factor, so χ^λ(T_β) = Σ_{T∈SYT(λ)} Π_j ⟨T|F_j|T⟩ — a transfer-matrix contraction over shapes, dim-free. Implemented in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_path_sum_seminormal.py"><code>computations/chi_path_sum_seminormal.py</code></a> (mpmath 70 dps, proton pin). Cross-checks: all λ of n=6/9 vs Rust <code>chi_lambdas_braid_mpfr</code> ≤1.2e-49 (sign-only and mixed σ/σ⁻¹/averaged words); ⁴He cache 4.7e-50.</p>
+<p><strong>Timings (all partitions):</strong> D 17 ms, T 131 ms, ⁴He 0.66 s, ⁵Li 2.5 s (176 λ), ⁶Li 8.5 s (385 λ). Rust route: 5.6 s per single λ at n=12; ⁵Li did not finish 40/176 λ in 3 h 35 m (<a href="../qou-d9wf/">qou-d9wf</a>).</p>
 <p><strong>Second finding.</strong> D/T/³He/⁵Li/⁶Li matrix-m caches on main were on the pre-2026-09-05 GROUPED word (match it at 1e-49…1e-41; borromean off by O(1)); only ⁴He was borromean. Grouped word = single-generator segments ⇒ GP reduction has nothing to do — which is why the Aug caches took 69 s and why the "20 ms/λ dim-independent" docstring was believed. All five regenerated on the borromean word (D/T/³He in a separate revertible commit).</p>
-<p>Audit: docs/audits/2026-09-07-chi-scaling-wall-level-local-path-sum.md. Not established: complexity class of the reduction; whether the four deltalambda/ consumers' conclusions move; whether the binding producer (qou-sv7h) words are level-local.</p>
+<p>Audit: docs/audits/2026-09-07-chi-scaling-wall-level-local-path-sum.md. Not established: complexity class of the reduction; whether the four deltalambda/ consumers' conclusions move; whether the binding producer (<a href="../qou-sv7h/">qou-sv7h</a>) words are level-local.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <hr>
-<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — PR #8154)</h2>
+<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8154">PR #8154</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<a href="https://github.com/litlfred/qou/commit/ffb527fcd5e3aac0c7b00570fecb3e6dded50749"><code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code></a>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
 <li><strong>Resolved Open Question #1 (Are all producer words in the binding sweep level-local?):</strong>
 <ul>
 <li>Audited all 32 <code>(intra_order, include_inter, isotope)</code> binding producer words emitted by <code>atom_braid_word_3A</code> across all 8 isotopes ($A = 1..6$) for both <code>intra_order="borromean"</code> and <code>intra_order="grouped"</code> and both <code>W_atom</code> (<code>include_inter=True</code>) and <code>W_free</code> (<code>include_inter=False</code>).</li>

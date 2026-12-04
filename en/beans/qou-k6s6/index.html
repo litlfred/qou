@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T20:54:16Z">2026-08-19 20:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:59Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1221,19 +1221,19 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Where this comes from</h2>
-<p>The closing line of bean <code>qou-m9xp</code>, left unclaimed:</p>
+<p>The closing line of bean <a href="../qou-m9xp/"><code>qou-m9xp</code></a>, left unclaimed:</p>
 <blockquote>
-<p><strong>The general lesson for the tnjb / qou-1c4y sweeps:</strong> a witness that
+<p><strong>The general lesson for the tnjb / <a href="../qou-1c4y/">qou-1c4y</a> sweeps:</strong> a witness that
 some piece of infrastructure reads as <em>the definition of an anchor</em> is
 not a migratable witness. Re-pinning it does not move a value to the
 other layer, it removes the layer. Worth an exclusion list before the
 next batch runs.</p>
 </blockquote>
-<p><code>qou-1c4y</code> (the muon → proton migration) is <strong>in-progress</strong> and the
+<p><a href="../qou-1c4y/"><code>qou-1c4y</code></a> (the muon → proton migration) is <strong>in-progress</strong> and the
 remaining muon population is ~1906 witnesses, so the next batch will run
 against a tree that has no guard against repeating this.</p>
 <h2>What happened without one</h2>
-<p><code>9a9c6b31c7</code> regenerated <code>computations/q-pinning-50-digit.witness.json</code>
+<p><a href="https://github.com/litlfred/qou/commit/9a9c6b31c7"><code>9a9c6b31c7</code></a> regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a>
 at the proton pin as batch item 1 of 25. That file is not an instance of
 the muon layer — it <em>is</em> the muon layer's definition. The result:</p>
 <ul>
@@ -1244,8 +1244,8 @@ number, so the flip detector could not tell the pins apart</li>
 <li><code>q0_anchor_manifest.json</code> still filed the producer under <code>ideal_muon</code>,
 so the repo's two records of its anchor disagreed for four days</li>
 </ul>
-<p>Fixed by <code>2e4745448d</code> / <code>1f25060f2</code> (restore, not re-pin). Two agents
-found it independently — <code>qou-m9xp</code> and <code>qou-cezp</code> — which is a sign of
+<p>Fixed by <a href="https://github.com/litlfred/qou/commit/2e4745448d"><code>2e4745448d</code></a> / <a href="https://github.com/litlfred/qou/commit/1f25060f2"><code>1f25060f2</code></a> (restore, not re-pin). Two agents
+found it independently — <a href="../qou-m9xp/"><code>qou-m9xp</code></a> and <a href="../qou-cezp/"><code>qou-cezp</code></a> — which is a sign of
 how visible the <em>symptom</em> was and how invisible the <em>cause</em>.</p>
 <h2>The work</h2>
 <p>An explicit exclusion list the sweep driver consults, plus the mechanism
@@ -1253,7 +1253,7 @@ to keep it honest. Sketch, not a prescription:</p>
 <ol>
 <li><strong>Enumerate the anchor-defining files.</strong> Start from what infra reads:
 <code>qou_substrate.witness._q0_value_for_anchor</code>,
-<code>substrate/q_parameter.py</code>, and anything in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>substrate/q_parameter.py</code></a>, and anything in
 <code>q0_anchor_manifest.json</code>. Grep for witnesses read by <em>name</em> from
 library code rather than by glob — that is the signature.</li>
 <li><strong>Make the driver refuse them</strong>, with the reason in the refusal, not
@@ -1261,10 +1261,10 @@ a silent skip.</li>
 <li><strong>Prefer a derived guard to a hand list.</strong> A hand-maintained list
 decays exactly like the importer counts in AGENTS.md did. If the set
 can be computed (a witness imported by name from <code>tools/</code> or
-<code>computations/substrate/</code>), compute it.</li>
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>), compute it.</li>
 </ol>
 <h2>Not claimed by me</h2>
-<p><code>qou-1c4y</code> has an owner and this is squarely its scope. Filed so the
+<p><a href="../qou-1c4y/"><code>qou-1c4y</code></a> has an owner and this is squarely its scope. Filed so the
 lesson does not live only in the closing paragraph of a completed bean.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): computations/q0_repin_sweep.py:108,138,144 has the ANCHOR_DEFINING (stems) and ANCHOR_DEFINITIONS (filenames) exclusions. The superseded q0_repin_regen_batch.py:117-152 refuses to run. The rule is in AGENTS.md:4199 ('NEVER re-pin an anchor-DEFINING witness'). It is a hand list, not the derived guard the bean suggested.

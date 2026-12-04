@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T14:00:03Z">2026-08-23 14:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:25Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p>Commit <code>a0ee2ac5e</code> regenerated 563 witnesses. I verified it with
+<p>Commit <a href="https://github.com/litlfred/qou/commit/a0ee2ac5e"><code>a0ee2ac5e</code></a> regenerated 563 witnesses. I verified it with
 <code>precision-gates.sh</code>, saw "All blocking precision gates green", and shipped it.</p>
 <p>It flipped <strong>29 assertions from PASS to FAIL</strong> (2 went the other way; net <strong>-27</strong>)
 across 20 witnesses.</p>
 <h2>Why the gates did not catch it</h2>
-<p><code>scripts/precision-gates.sh:118</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L118"><code>scripts/precision-gates.sh:118</code></a>:</p>
 <pre><code>"witness failed-assertion ratchet|computations/witness_failed_assertion_audit.py|--strict|yes|no"
 </code></pre>
 <p>The last field is <code>blocking</code> — and it is <strong>no</strong>. That ratchet is ADVISORY. Every
@@ -1268,8 +1268,8 @@ into failures.</li>
 </ol>
 <hr>
 <h1>ROOT CAUSE FOUND — and it reverses my conclusion. The sweep caused none of it.</h1>
-<p>I reported that commit <code>a0ee2ac5e</code> "flipped 29 assertions PASS -> FAIL" and
-restored 20 witnesses in <code>3d3928331</code> to undo it. <strong>That was wrong.</strong> The sweep
+<p>I reported that commit <a href="https://github.com/litlfred/qou/commit/a0ee2ac5e"><code>a0ee2ac5e</code></a> "flipped 29 assertions PASS -> FAIL" and
+restored 20 witnesses in <a href="https://github.com/litlfred/qou/commit/3d3928331"><code>3d3928331</code></a> to undo it. <strong>That was wrong.</strong> The sweep
 caused zero of them.</p>
 <h2>The bisect</h2>
 <p>For each regressed witness, I ran its producer at the <strong>pre-sweep source</strong>
@@ -1289,14 +1289,14 @@ producer is deterministic — five consecutive runs, identical <code>[0,0]</code
 <h2>So what was actually wrong</h2>
 <p><strong>The committed witnesses were stale.</strong> They recorded <code>passed: True</code> for
 assertions their own producers no longer satisfy. <code>chi_convention_trM_ratio_probe</code>
-is the clean example: witness last generated <code>d156e8d50</code> (2026-08-02), source
-changed by <code>7768c9d26</code> (2026-08-22, <em>"per_knot_density_</em> is now canonical — owner
+is the clean example: witness last generated <a href="https://github.com/litlfred/qou/commit/d156e8d50"><code>d156e8d50</code></a> (2026-08-02), source
+changed by <a href="https://github.com/litlfred/qou/commit/7768c9d26"><code>7768c9d26</code></a> (2026-08-22, <em>"per_knot_density_</em> is now canonical — owner
 ruling"*), witness never regenerated after. It kept asserting a property the
 owner ruling had already invalidated, for three weeks.</p>
 <p>Regeneration did not break these assertions. <strong>It stopped the corpus from lying
 about them.</strong></p>
 <h2>Corrected here</h2>
-<p><code>3d3928331</code> is undone — the 20 witnesses are back to their regenerated content,
+<p><a href="https://github.com/litlfred/qou/commit/3d3928331"><code>3d3928331</code></a> is undone — the 20 witnesses are back to their regenerated content,
 recording the failures that are actually there. The advisory ratchet returns to
 136 witnesses / 177 failed assertions against a baseline of 111.</p>
 <p>Those 25-over-baseline are <strong>not new breakage</strong>. They are pre-existing failures
@@ -1305,7 +1305,7 @@ reports 136 real failures is in better shape than one reporting 111 while 25 mor
 are hidden.</p>
 <h2>What still stands from the original finding</h2>
 <p>The gate observation is unchanged and still worth acting on:
-<code>scripts/precision-gates.sh:118</code> registers the failed-assertion ratchet with
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L118"><code>scripts/precision-gates.sh:118</code></a> registers the failed-assertion ratchet with
 <code>blocking=no</code>. Nothing blocking watches assertion outcomes. That is how a
 three-week-stale PASS survived — and equally how a genuine regression would.</p>
 <h2>What I got wrong, and why</h2>
@@ -1315,7 +1315,7 @@ see whether the failure predates the change. Reverting on suspicion put 15 stale
 passes back into the tree for one commit.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<p>In-progress in Round 99 PR <a href="https://github.com/litlfred/qou/issues/8444">litlfred/qou#8444</a>.</p>
 <h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
 <p>Evidence (checked on main 84c93f9fc): The remaining ask is to make the failed-assertion ratchet blocking (scripts/precision-gates.sh:208, blocking=no). Owner ruling 2026-11-27 (owner-rulings.md:216): no red pre-merge gates except KG JSON-LD; all QA runs after merge.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

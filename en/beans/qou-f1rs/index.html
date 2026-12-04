@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T20:19:49Z">2026-08-28 20:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:58Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Context</h2>
-<p><code>scripts/migrate_bare_producer_provenance.py</code> stamps provenance on the bare
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/migrate_bare_producer_provenance.py"><code>scripts/migrate_bare_producer_provenance.py</code></a> stamps provenance on the bare
 producers by inserting, immediately before the write statement:</p>
 <pre><code>WitnessBuilder.stamp_staleness_metadata(
     &#x3C;payload>, script_path=__file__, q0_anchor=&#x3C;None|False>)
@@ -1260,11 +1260,11 @@ learn it and the fix is one more case in the planner rather than two manual
 edits. The BinOp case earlier in this migration was exactly that, and modelling
 it recovered 78 files.</p>
 <p><strong><code>per_irrep_pole_proton_h3.py</code> is a special case regardless</strong>: it is one of the
-two producers bean <code>qou-okl8</code> is about (two producers writing one witness name
+two producers bean <a href="../qou-okl8/"><code>qou-okl8</code></a> is about (two producers writing one witness name
 with different schemas), and <code>_check_producer_takeover</code> guards it. Read that
 bean before touching it -- a naive stamp could interact with the takeover guard.</p>
 <h2>Why this is not urgent</h2>
-<p>The guard merged in #5883 already prevents a re-run of any of these five from
+<p>The guard merged in <a href="https://github.com/litlfred/qou/issues/5883">#5883</a> already prevents a re-run of any of these five from
 DELETING provenance a downstream pass added, because it keys on the file rather
 than the producer. What is missing is only that they do not yet emit their own.
 So this is drain, not containment.</p>
@@ -1282,16 +1282,16 @@ it has two write sites.</li>
 does not model" and suggested extending the planner. <strong>That diagnosis was a
 guess and it is wrong.</strong> Neither file writes a witness at all:</p>
 <ul>
-<li><code>computations/derived_masses.py</code> has <strong>no</strong> <code>json.dump</code> / <code>write_text</code> to a
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_masses.py"><code>computations/derived_masses.py</code></a> has <strong>no</strong> <code>json.dump</code> / <code>write_text</code> to a
 witness. It READS three (<code>_Q_PINNING_WITNESS</code>, <code>_BETA_DECAY_WITNESS</code>,
 <code>_FREE_NEUTRON_WITNESS</code>) and prints a summary to stdout. It entered the
 population because <code>free-neutron-decay.witness.json</code> records
 <code>scriptFile: derived_masses.py</code> -- naming a <strong>consumer</strong>. The real producer is
-<code>computations/free-neutron-decay.py</code>, a bare <code>json.dump</code> at line 535.</li>
-<li><code>computations/per_irrep_pole_proton_h3.py</code> has <strong>zero</strong> write calls of any
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/free-neutron-decay.py"><code>computations/free-neutron-decay.py</code></a>, a bare <code>json.dump</code> at line 535.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_irrep_pole_proton_h3.py"><code>computations/per_irrep_pole_proton_h3.py</code></a> has <strong>zero</strong> write calls of any
 kind. It is a 98-line shim that delegates to <code>per_irrep_pole_atom.run_atom</code>,
 and <code>per_irrep_pole_atom.py</code> does use <code>WitnessBuilder</code>. The witness's
-<code>scriptFile</code> is the attribution from before the <code>qou-okl8</code> consolidation. Its
+<code>scriptFile</code> is the attribution from before the <a href="../qou-okl8/"><code>qou-okl8</code></a> consolidation. Its
 own docstring says the two witnesses now record
 <code>scriptFile: per_irrep_pole_atom.py</code>.</li>
 </ul>

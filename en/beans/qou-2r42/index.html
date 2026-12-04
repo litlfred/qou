@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-21 while sweeping duplicate witness stems (qou-kcii).</p>
+<p>Found 2026-08-21 while sweeping duplicate witness stems (<a href="../qou-kcii/">qou-kcii</a>).</p>
 <h2>Two DIFFERENT audits share the name witness_provenance_audit.py</h2>
 <p>computations/witness_provenance_audit.py         529 lines  exit 0
 computations/audits/witness_provenance_audit.py  292 lines  exit 1</p>
 <p>Not a fork of one script -- they check different things:
 computations/  -> provenance CORRECTNESS: does a witness's scriptFile
 actually WRITE that witness? (wired blocking in
-precision-gates.sh 2026-08-16, bean qou-w9s3)
+precision-gates.sh 2026-08-16, bean <a href="../qou-w9s3/">qou-w9s3</a>)
 audits/        -> provenance COMPLETENESS: does a witness carry the
 required engine / scriptFile / commitSha at all? (I14)</p>
 <p>precision-gates.sh runs the computations/ one by full path, so the gate is
@@ -1234,7 +1234,7 @@ another and flip the gate red for an unrelated reason.</p>
 completeness ratio  : 0.979</p>
 <p>Grepped every .sh / .yml / .json / .py: it appears in no gate array and no
 workflow. Only references are a watcher-queue entry and its own script-qa
-sidecar. That is a THIRD instance of the qou-j6gb pattern precision-gates.sh
+sidecar. That is a THIRD instance of the <a href="../qou-j6gb/">qou-j6gb</a> pattern precision-gates.sh
 warns about at the top of the file ('A GATE OUTSIDE THIS ARRAY IS A GATE
 NOBODY RUNS') -- after mpf_import_time_dps_audit and
 witness_provenance_audit(correctness) itself.</p>
@@ -1258,7 +1258,7 @@ audits-tree raw-float64 entry was.</p>
 fix for whoever takes it.</p>
 <h2>RE-MEASURED 2026-08-30 — the count nearly doubled, and two claims above are now stale</h2>
 <p>Measured by running <code>scripts/precision-gates.sh --changed</code> on a tree synced to
-<code>main</code> and diffing the regenerated <code>computations/audits/witness-provenance-audit.witness.json</code>
+<code>main</code> and diffing the regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness-provenance-audit.witness.json"><code>computations/audits/witness-provenance-audit.witness.json</code></a>
 against its committed copy (ephemeral fields masked).</p>
 <table>
 <thead>
@@ -1411,7 +1411,7 @@ entry is the diagnosis, and wiring a new check is a decision about gate policy
 that belongs with whoever owns <code>precision-gates.sh</code>, given this repo's record
 with gates that arrive red.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-7aum</code> (work-plan reorganisation 2026-10-04). Evidence: [B] both: witness provenance COMPLETENESS audit red at 55 and in no gate array
+<p>Duplicate of <a href="../qou-7aum/"><code>qou-7aum</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] both: witness provenance COMPLETENESS audit red at 55 and in no gate array
 Content is untouched; only this work item is closed.</p>
 
 

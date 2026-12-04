@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T22:04:32Z">2026-08-09 22:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1241,8 +1241,8 @@ PIVOTS IDENTICAL ACROSS TRUNCATION ORDER: True
 rank of the full order-5 Jacobian (3 x 6) = 3
 </code></pre>
 <p>So feeding <code>ofPivots</code> from higher truncation hands it <strong>the same triple at every
-order</strong> — i.e. a constant extension, which is precisely the defect <code>qou-1n7g</code>
-records and PR #4884 removed. Route 1 as written re-commits it with extra steps.</p>
+order</strong> — i.e. a constant extension, which is precisely the defect <a href="../qou-1n7g/"><code>qou-1n7g</code></a>
+records and <a href="https://github.com/litlfred/qou/pull/4884">PR #4884</a> removed. Route 1 as written re-commits it with extra steps.</p>
 <p><strong>Stated precisely, because the literal statement is weaker than "impossible".</strong>
 <code>rank ≥ 3</code> follows from <em>any</em> non-singular <code>3×3</code> minor, so one could in principle
 choose a <strong>different</strong> minor at each order (columns <code>h^1,h^2,h^3</code> at <code>N=3</code>, and so
@@ -1301,7 +1301,7 @@ producer</strong>:</p>
 <p>Both sets are internally consistent (each det equals its own pivot product), so
 this is a genuine data change, not an arithmetic slip on either side.</p>
 <p><strong>It is ordinary producer drift, not import-cone drift.</strong> <code>jet_order_pivots.py</code>'s
-own <code>scriptHash</code> is <code>1eadd3f17d76</code> against the witness's <code>380671554d5b</code> — the
+own <code>scriptHash</code> is <a href="https://github.com/litlfred/qou/commit/1eadd3f17d76"><code>1eadd3f17d76</code></a> against the witness's <a href="https://github.com/litlfred/qou/commit/380671554d5b"><code>380671554d5b</code></a> — the
 source changed. The witness is from <strong>2026-06-08</strong>, three months old.</p>
 <p><strong>The braid words are NOT the cause.</strong> <code>braid_word_for_knot</code> today returns
 <code>(σ₁σ₂⁻¹)²</code>, <code>σ₁⁻¹σ₂σ₁⁻¹σ₂²</code>, <code>(σ₁σ₂⁻¹)³</code> — exactly the words the Lean docstring
@@ -1309,7 +1309,7 @@ names. And the <code>h^0</code> column is unchanged for all three knots; only <c
 moved, and only for <code>4_1</code> and <code>5_2</code>. That is the signature of a change in the
 trace's normalisation or expansion, not in which knots are being traced.</p>
 <p><strong>What did change is not established.</strong> The witness's <code>scriptCommitSha</code>
-<code>9ce80195f72c</code> is not in this shallow clone (6079 boundary commits), so the
+<a href="https://github.com/litlfred/qou/commit/9ce80195f72c"><code>9ce80195f72c</code></a> is not in this shallow clone (6079 boundary commits), so the
 producer cannot be diffed against the version that wrote the witness — the exact
 limitation AGENTS.md records as <em>"diff the producer first is unrunnable for half
 the queue"</em>. <strong>I am not asserting which of the two number sets is correct.</strong></p>
@@ -1362,13 +1362,13 @@ Establishing <em>what</em> changed is cheap relative to a wrong adoption. <stron
 done either</strong>: both are changes to another arc's published artifact, which the
 2026-09-07 ASK-THE-OWNER directive does not exempt.</p>
 <p><strong>This bean stays open</strong> (rule 13a — its subject is the open conjecture).
-Measurement only; no repo file touched but this bean and <code>qou-1n7g</code>.</p>
+Measurement only; no repo file touched but this bean and <a href="../qou-1n7g/"><code>qou-1n7g</code></a>.</p>
 <ul>
-<li>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</li>
+<li>Round 83 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-xc8t</code></a>, <a href="../cdup/"><code>cdup</code></a>, <a href="../qdzu/"><code>qdzu</code></a>, <a href="../qou-9e7p/"><code>qou-9e7p</code></a>, <a href="../qou-c98z/"><code>qou-c98z</code></a> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/aa00fee380c7d4aad9c2a05a9bab09078a582bd9"><code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code></a> -> <a href="https://github.com/litlfred/qou/commit/36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a"><code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code></a>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8446"><code>litlfred/qou#8446</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10102 (<code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10102">PR #10102</a> (<a href="https://github.com/litlfred/qou/commit/65f0ae8b0e9234b65b1a9ff883fee1026614fc08"><code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code></a>).</li>
 </ul>
 
 

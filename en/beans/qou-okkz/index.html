@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:10:58Z">2026-08-24 14:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>MEASURED on main, 2026-08-24 (PR #5669, branch claude/consumer-control-arm-detector-2026-08-24)</h2>
+<h2>MEASURED on main, 2026-08-24 (<a href="https://github.com/litlfred/qou/pull/5669">PR #5669</a>, branch claude/consumer-control-arm-detector-2026-08-24)</h2>
 <p>The control arm is a <strong>CONSUMER</strong>, not a witness. My earlier intersection test
 ran at the witness layer -- candidate witnesses against the fingerprint
 detector's control arms, intersection genuinely empty -- and concluded there
 were no control arms in scope. The arithmetic was right; the layer was wrong.</p>
-<p>New: <code>computations/audits/consumer_control_arm_audit.py</code> + its witness.</p>
+<p>New: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/consumer_control_arm_audit.py"><code>computations/audits/consumer_control_arm_audit.py</code></a> + its witness.</p>
 <table>
 <thead>
 <tr>
@@ -1274,7 +1274,7 @@ were no control arms in scope. The arithmetic was right; the layer was wrong.</p
 </table>
 <p><strong>The 229 is the blast radius; the 1 is what is provable. The other 228 are
 <code>unmeasured</code>, NOT clear.</strong> The detector only sees a control arm that
-TRANSCRIBES its reference values into its own source. PR #5616's own edit moved
+TRANSCRIBES its reference values into its own source. <a href="https://github.com/litlfred/qou/pull/5616">PR #5616</a>'s own edit moved
 <code>published_q0</code> in the known positive from a transcription to a run-time read;
 had it moved XCHECK_Z and XCHECK_WEIGHTS too, this would report nothing.</p>
 <h2>How it keys, and why not by name</h2>
@@ -1299,12 +1299,12 @@ set. <code>_path_bridge.witness_path</code> RESOLVES a path and is overwhelmingl
 READ helper (324 sites). It suppressed 300+ pairs and would have made the
 audit blind to the class it exists to find.</li>
 <li><strong>The audit flagged ITSELF</strong> -- it names the known positive's witness as a
-string constant. Self-excluded, citing qou-a6yh: "a detector that flags its
+string constant. Self-excluded, citing <a href="../qou-a6yh/">qou-a6yh</a>: "a detector that flags its
 own control arm trains the reader to ignore it."</li>
 </ol>
 <p>Also: 197.3269804 in b_over_a is hbar-c. Specificity is necessary, not
 sufficient -- rarity is not provenance.</p>
-<h2>Verification (CI is dispatch-only; Copilot does not arrive, qou-gwe9)</h2>
+<h2>Verification (CI is dispatch-only; Copilot does not arrive, <a href="../qou-gwe9/">qou-gwe9</a>)</h2>
 <ul>
 <li>--selftest PASS (25 s full scan).</li>
 <li>MUTATION-TESTED: SPECIFICITY_MAX->0, MIN_SIG_DIGITS->30, and disabling the
@@ -1322,7 +1322,7 @@ convention axis and the pin axis wrong INDEPENDENTLY, so each edge now carries
 <p>h4_markov_weights_closed_form.py is DELIBERATELY ON C, and NOT deliberately
 on muon.</p>
 <p>z_C in consumer source      True   -> a convention fix breaks it LOUDLY
-muon q0 in consumer source  False  -> PR #5616 moved that to a run-time read
+muon q0 in consumer source  False  -> <a href="https://github.com/litlfred/qou/pull/5616">PR #5616</a> moved that to a run-time read
 specifically to avoid embedding a stale
 q0 literal
 payload reproduced          5      -> frame INHERITED from the artifact</p>
@@ -1330,7 +1330,7 @@ payload reproduced          5      -> frame INHERITED from the artifact</p>
 numbers this control reproduces and nothing in the consumer objects</strong>, whereas
 changing the convention breaks visibly. The silent one is the dangerous one and
 is invisible to any check that only asks "does this file mention convention C".
-This overlaps qou-a6yh's audit/check-context class -- both classes co-occur here.</p>
+This overlaps <a href="../qou-a6yh/">qou-a6yh</a>'s audit/check-context class -- both classes co-occur here.</p>
 <h2>The self-poisoning census (the better catch)</h2>
 <p>The audit's own witness records every transcribed value verbatim, so each run
 added itself to the corpus-wide specificity census: the known positive's five
@@ -1348,16 +1348,16 @@ self-witness exclusion disabled PASS (exit 0)  &#x3C;- CORRECT, not a gap</p>
 <p>The fourth passes because with the self-witness counted the census is exactly 3
 and <code>3 &#x3C;= 3</code> still reads specific. The poisoning is LATENT: the tree is one such
 artifact away from it firing. Recorded rather than tuned away.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>A consumer-side detector for deliberate convention-C control arms. Live and
 now more load-bearing, not less: today's pass added SIX ledger adjudications,
 so the population of declared control arms grew 137 -> 143 and the risk this
 bean names -- a deliberate C object cited as though it were D -- grew with it.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>2026-10-10 re-measure on <code>main</code> <code>ac111c1814</code>: the blast radius is down 29×</h2>
+<h2>2026-10-10 re-measure on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>: the blast radius is down 29×</h2>
 <p><code>computations/audits/consumer_control_arm_audit.py --selftest</code> <strong>PASSES</strong> on
 <code>main</code> — the known positive is still detected, with the same five transcribed
 weights. The detector is delivered. What moved is the population it scans:</p>
@@ -1481,7 +1481,7 @@ verdicts, listed above. The detector half of the title is <strong>delivered</str
 is the drain-safety verdict on those 7. Nothing here is an open conjecture, so
 13a is not what holds it open — the measurement simply has not been done.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8381, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8381">#8381</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

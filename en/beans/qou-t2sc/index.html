@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T19:45:02Z">2026-08-01 19:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:10Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1241,7 +1241,7 @@ and the (2n+1)χ weighting.</li>
 </ul>
 <p>Target: a WhiteheadVolumeConjecture class (or sorry-free limit theorem)
 mirroring VolumeConjecture41. Multi-session; needs live Lean/LSP. Not started.</p>
-<p>Status: TODO (ready to start — gate qou-x76e is CLOSED).</p>
+<p>Status: TODO (ready to start — gate <a href="../qou-x76e/">qou-x76e</a> is CLOSED).</p>
 <h2>Progress (2026-08-01) — first bricks landed sorry-free</h2>
 <p>QOU/Knot/WhiteheadVolumeConjecture.lean (registered in QOU.lean; verified via
 lean-direct, exit 0):</p>
@@ -1254,7 +1254,7 @@ lean-direct, exit 0):</p>
 <p>Remaining (mirror 4₁ E1-E5d / Borromean B1-B5): reduce log whiteheadInnerSum to
 the landed Clausen/log(2 sin) Riemann-sum machinery + a whiteheadS max-term
 saddle-location lemma. Still in-progress.</p>
-<h2>Update 2 (2026-08-01) — squeeze reduction fully machine-verified (#4532)</h2>
+<h2>Update 2 (2026-08-01) — squeeze reduction fully machine-verified (<a href="https://github.com/litlfred/qou/issues/4532">#4532</a>)</h2>
 <p>Ten sorry-free bricks now (lean-direct verified, Mathlib-only). The entire
 squeeze REDUCTION is proved; the only remaining sorry is the unconditional
 VC target:</p>
@@ -1273,17 +1273,17 @@ saddle-TERM value (sorry-free)</li>
 saddle-term value with 4G (van der Veen's Clausen/Lobachevsky max-value
 evaluation). This needs the QOU.Infra.Clausen import → a QOU-library build
 to verify (no longer Mathlib-only). Deferred to avoid lake-build collision
-while the #4394 prepare-merge agent is active on the shared workspace.</p>
+while the <a href="https://github.com/litlfred/qou/issues/4394">#4394</a> prepare-merge agent is active on the shared workspace.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-01 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR litlfred/qou#8244)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8244">litlfred/qou#8244</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8244">https://github.com/litlfred/qou/pull/8244</a> (<code>457d28e500f11a4249f57fd33fcd18112faef23b</code>, scriptCommitSha <code>1086b0ae6f630df61ca513a195514ef5d6137b5c</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8244">https://github.com/litlfred/qou/pull/8244</a> (<a href="https://github.com/litlfred/qou/commit/457d28e500f11a4249f57fd33fcd18112faef23b"><code>457d28e500f11a4249f57fd33fcd18112faef23b</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/1086b0ae6f630df61ca513a195514ef5d6137b5c"><code>1086b0ae6f630df61ca513a195514ef5d6137b5c</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>whiteheadLinkPhase_fresnel_symm</code> and <code>whiteheadLinkPhase_arg_at_half_even</code> in <code>QOU/Knot/WhiteheadPhaseAlgebra.lean</code>, verified by 80-dps mpmath probe <code>frust_cubic_tower_jhopf_whitehead_probe.py</code>.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p><strong>Closed with evidence.</strong> The bricks this bean asked for are all on <code>main</code>, and the one input the 2026-08-01 note left open (<code>hsaddle</code>, the saddle term → 4G) is discharged: <code>QOU.Knot.WhiteheadSaddle.whiteheadS_explicit_saddle_tendsto</code> at <code>(n*,k*) = (⌊N/2⌋,⌊N/4⌋)</code>, giving <code>whitehead_vc_innerSum_half</code> (inner sum at <code>⌊N/2⌋</code> → 4G, unconditional). What remains of the Whitehead volume conjecture is the phased OUTER sum (<code>VdVWhiteheadLemma4</code>, epic <code>qou-u1b5</code>) and the general statement (bean <code>qou-r75d</code>); neither is a squeeze brick.</p>
+<p><strong>Closed with evidence.</strong> The bricks this bean asked for are all on <code>main</code>, and the one input the 2026-08-01 note left open (<code>hsaddle</code>, the saddle term → 4G) is discharged: <code>QOU.Knot.WhiteheadSaddle.whiteheadS_explicit_saddle_tendsto</code> at <code>(n*,k*) = (⌊N/2⌋,⌊N/4⌋)</code>, giving <code>whitehead_vc_innerSum_half</code> (inner sum at <code>⌊N/2⌋</code> → 4G, unconditional). What remains of the Whitehead volume conjecture is the phased OUTER sum (<code>VdVWhiteheadLemma4</code>, epic <a href="../qou-u1b5/"><code>qou-u1b5</code></a>) and the general statement (bean <a href="../qou-r75d/"><code>qou-r75d</code></a>); neither is a squeeze brick.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: ALREADY-DONE.</strong> Confirmed on review: the result is on main (see the note above) and none of its premises is on the retired list in owner-rulings.md.</p>
 

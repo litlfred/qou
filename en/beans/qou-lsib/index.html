@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T20:45:00Z">2026-08-22 20:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T15:20:53Z">2026-11-21 15:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured while fixing <code>qou-rhax</code>, which was one instance of this population.
+<p>Measured while fixing <a href="../qou-rhax/"><code>qou-rhax</code></a>, which was one instance of this population.
 Audit: <a href="../docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md"><code>docs/audits/2026-08-22-inconsistent-axioms-and-unbuilt-lean-siblings.md</code></a> §4.
 Per-file data: <a href="../docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv"><code>docs/audits/2026-08-22-unbuilt-lean-siblings-triage.tsv</code></a>.</p>
 <h2>The population</h2>
@@ -1342,7 +1342,7 @@ with the full QOU olean set built.</li>
 <li><strong>Bring the population under a gate.</strong> Either widen the package globs
 to reach <code>content/&#x3C;paper>/&#x3C;chapter>/*.lean</code>, or extend
 <code>lean-content-siblings.yml</code> to <code>lean</code>-direct every sibling. Without
-this, the count regrows. Precedent: bean <code>qou-rc7b</code> widened
+this, the count regrows. Precedent: bean <a href="../qou-rc7b/"><code>qou-rc7b</code></a> widened
 <code>QOU.lean</code>-root → <code>QOU</code>/<code>QOU.+</code> and recovered 785 unbuilt modules
 <em>inside</em> <code>lean/</code>; these 958 are the population that widening did not
 reach.</li>
@@ -1354,30 +1354,30 @@ failed on an unresolvable module. Adding the three paper build dirs moved
 224 of the 297 to exit 0. Anyone re-running this must include
 <code>content/*/lean/.lake/build/lib/lean</code> or they will overstate by ~4x.</p>
 <h2>Update 2026-08-28 — 73 → 34, and the gate half is still open</h2>
-<p>Re-swept all 944 siblings on <code>main</code> @ <code>cdbdc84af1</code> + the 2026-08-28 tranche:
+<p>Re-swept all 944 siblings on <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/cdbdc84af1"><code>cdbdc84af1</code></a> + the 2026-08-28 tranche:
 <strong>907 pass / 34 fail / 3 neutral-skip</strong>. Per-file TSV:
-<code>docs/audits/2026-08-28-unbuilt-lean-siblings-resweep.tsv</code>. Audit §5.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-28-unbuilt-lean-siblings-resweep.tsv"><code>docs/audits/2026-08-28-unbuilt-lean-siblings-resweep.tsv</code></a>. Audit §5.</p>
 <p>All four named residuals are closed. Three here; <code>frobenius-codim-universal</code> by
-a <strong>sibling agent</strong> on <code>main</code> (<code>d16f2b6273</code>), not by this bean.</p>
+a <strong>sibling agent</strong> on <code>main</code> (<a href="https://github.com/litlfred/qou/commit/d16f2b6273"><code>d16f2b6273</code></a>), not by this bean.</p>
 <p>Three findings beyond the count:</p>
 <ul>
 <li><strong>A third axiom proving <code>False</code></strong> — <code>eigenvalue_norm_sq_axiom</code> in
 <code>hasse-weil-bound.lean</code>, missing <code>αᵢ ≠ 0</code>. Machine-checked artifact at
-<code>docs/audits/artifacts/2026-08-28-eigenvalue-norm-sq-axiom-refutation.lean</code>.
-Discharged with a real proof, not deleted. The class from <code>qou-rhax</code> is not
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/artifacts/2026-08-28-eigenvalue-norm-sq-axiom-refutation.lean"><code>docs/audits/artifacts/2026-08-28-eigenvalue-norm-sq-axiom-refutation.lean</code></a>.
+Discharged with a real proof, not deleted. The class from <a href="../qou-rhax/"><code>qou-rhax</code></a> is not
 closed, and a file that cannot compile is where these survive.</li>
 <li><strong><code>LocalQZetaFunction.q</code> was formal where it had to be real</strong>, which made both
 its consumers <em>unstatable</em> rather than unproved. Its <code>q_pos</code> had been
 commented out as "not meaningful over R_q" — a prior author at the same wall.</li>
-<li><strong>The structural fix wired nothing into the build.</strong> Both modules #5505 added
-were <code>qou-orph</code> orphans until 2026-08-28.</li>
+<li><strong>The structural fix wired nothing into the build.</strong> Both modules <a href="https://github.com/litlfred/qou/issues/5505">#5505</a> added
+were <a href="../qou-orph/"><code>qou-orph</code></a> orphans until 2026-08-28.</li>
 </ul>
 <p><strong>Remaining work — the half that stops it regrowing.</strong> Remedy 2 is untouched:
 widen the gate. <code>lean-content-siblings.yml</code> already compiles content siblings,
 but diff-scoped and <code>workflow_dispatch:</code>-only, so it reaches neither the 34 nor
 anything on a push. Widening it — not re-enabling it — is what closes this.</p>
 <hr>
-<h2>Note from <code>qou-eddc</code> / <code>qou-ox7y</code> (2026-09-07): "nothing builds them" ≠ "they do not build"</h2>
+<h2>Note from <a href="../qou-eddc/"><code>qou-eddc</code></a> / <a href="../qou-ox7y/"><code>qou-ox7y</code></a> (2026-09-07): "nothing builds them" ≠ "they do not build"</h2>
 <p>Not a resolution — a correction to the premise, from a session that was
 <strong>blocked by the stronger reading of this bean</strong> and should not have been.</p>
 <p><code>qbeta-per-block-chi-closed-forms.lean</code> is one of this population. It compiles
@@ -1393,7 +1393,7 @@ lean -D autoImplicit=false --root="$PWD" ../mass-endomorphism/&#x3C;block>.lean
 package globs, so <code>lake build QOU</code> never touches them and nothing in CI does
 either. What does not follow — and what a reader takes away — is that they are
 broken. At least one is not.</p>
-<p>This mattered concretely. <code>qou-eddc</code> recorded itself as blocked on Lean, citing
+<p>This mattered concretely. <a href="../qou-eddc/"><code>qou-eddc</code></a> recorded itself as blocked on Lean, citing
 this bean, and left a definition unmigrated across three attempts. Both halves
 of that were wrong: <code>lake</code> was on disk the whole time at <code>~/.elan/bin</code>, and the
 sibling built.</p>
@@ -1423,7 +1423,7 @@ the assignment's status is the pipeline's and the pipeline ends in <code>tr</cod
 downstream step was <code>if: files != ''</code>. <strong>Both jobs skipped everything and
 reported green, on every run they were ever capable of.</strong></p>
 <p>Fixed by a <code>scope</code> input (all | changed, default all) resolved through a new
-<code>scripts/lib/ci-lean-scope.sh</code>. Against this checkout the old idiom yields 0
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/ci-lean-scope.sh"><code>scripts/lib/ci-lean-scope.sh</code></a>. Against this checkout the old idiom yields 0
 files; the new one yields 938 siblings. Auto-triggers stay off — this widens
 what a dispatch covers, it re-enables nothing.</p>
 <p>The shared function is not there for DRY. It is there because an <em>unresolvable</em>
@@ -1436,7 +1436,7 @@ original defect against the old idiom, so the fix is measured against the bug.</
 pre-existing import-order defects exist tree-wide, so a whole-tree <code>--fail-on</code>
 would be red for unrelated reasons. It prints them; it does not pretend to gate.</p>
 <h3>The same green-no-op one layer down</h3>
-<p><code>scripts/lean-verify-siblings.sh</code> <code>exit 0</code>'d when the olean cache could not be
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-siblings.sh"><code>scripts/lean-verify-siblings.sh</code></a> <code>exit 0</code>'d when the olean cache could not be
 restored, printing only a <code>::warning</code>. Caught live: re-running the 34 through it
 today, <code>lean-cache-restore.sh</code> died (<code>tar: Unexpected EOF in archive</code>) and the
 script <strong>reported success over 32 files it never opened</strong>, in a run whose whole
@@ -1450,9 +1450,9 @@ nothing was verified.</p>
 <h3>Re-measuring the 34</h3>
 <p>Direct <code>lean</code> sweep against the paper's own olean tree (the invocation that
 works in this container), then the script's own stale-import disambiguation
-against <code>scripts/data/mathlib-modules.txt</code> — whose rev matches the manifest
+against <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/data/mathlib-modules.txt"><code>scripts/data/mathlib-modules.txt</code></a> — whose rev matches the manifest
 pin, so the check is valid. Per-file:
-<code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-known-failing-siblings-recheck.tsv"><code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -1490,7 +1490,7 @@ Confirming them needs the wider cone, which this container does not have.</p>
 2026-08-28 measurement and is what sent me down a redundant path.</li>
 <li><strong>Verify the 20</strong> under a full olean cone.</li>
 <li><strong>Nothing dispatches the widened workflow.</strong> With Actions billing off, the
-practical enforcement is an agent running <code>scripts/lean-content-sweep.sh</code>
+practical enforcement is an agent running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a>
 (source-based, stronger than the cache-based CI check) — <code>/prepare-merge</code>
 already names it at step 375. That is the honest state: the gate is now
 correct <em>when run</em>, and what runs it is discipline, not CI.</li>
@@ -1501,7 +1501,7 @@ correct <em>when run</em>, and what runs it is discipline, not CI.</li>
 </code></pre>
 <p>They were neutral-skipped because I ran them against the <em>paper's</em> olean tree
 (<code>folio/quantum-observable-universe/lean/.lake</code>), whose cone does not cover
-their imports. <code>scripts/lean-verify-siblings.sh</code> uses the <strong>root</strong> <code>.lake</code>, and
+their imports. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-siblings.sh"><code>scripts/lean-verify-siblings.sh</code></a> uses the <strong>root</strong> <code>.lake</code>, and
 the root cache is in fact fine here: 3480 mathlib oleans, above the ~2900
 "complete" mark. Re-running <code>lean-cache-restore.sh</code> now prints <em>"3480 mathlib
 oleans already present — skipping"</em> and exits 0.</p>
@@ -1535,14 +1535,14 @@ find out why, not to assume the worst.</p>
 </tr>
 </tbody>
 </table>
-<p>Per-file: <code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code>.</p>
+<p>Per-file: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-known-failing-siblings-recheck.tsv"><code>docs/audits/2026-09-07-known-failing-siblings-recheck.tsv</code></a>.</p>
 <p>The repair backlog this bean opened with is empty. What remains is entirely the
 wiring half: nothing in CI builds these, and with Actions billing off the
-enforcement is an agent running <code>scripts/lean-content-sweep.sh</code> (source-based,
+enforcement is an agent running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> (source-based,
 stronger than the cache check) — which <code>/prepare-merge</code> already names.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>2026-11-21 (lean-build-red drain, issue #8817): closed. The repair backlog was already empty (32 clean, 2 deleted). Enforcement is lean-content-sweep.sh under /prepare-merge, because CI is dispatch-only by owner directive. Today's full QOU sweep agrees.</p>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): closed. The repair backlog was already empty (32 clean, 2 deleted). Enforcement is lean-content-sweep.sh under /prepare-merge, because CI is dispatch-only by owner directive. Today's full QOU sweep agrees.</p>
 
 
 </section>

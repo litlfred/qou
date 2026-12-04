@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Splits off the remaining half of <code>qou-f8lit</code> item 3. The <strong>non-strict</strong> <code>0 ≤ D(z)</code> landed
-in #6234 (<code>QOU/Archimedean/BlochWignerNonneg.lean</code>). This bean is the <strong>strict</strong> one, and
+<p>Splits off the remaining half of <a href="../qou-f8lit/"><code>qou-f8lit</code></a> item 3. The <strong>non-strict</strong> <code>0 ≤ D(z)</code> landed
+in <a href="https://github.com/litlfred/qou/issues/6234">#6234</a> (<code>QOU/Archimedean/BlochWignerNonneg.lean</code>). This bean is the <strong>strict</strong> one, and
 strict is the half that matters: it is what <code>MathlibExt/ManifoldVolumeBridge.lean</code>
 declines to assume as a class field, and what a general <code>vol_ne_zero_of_realises</code> would
 need. <code>Encounter/FiveTwoVolumeBridge</code> gets <code>≠ 0</code> at its own shape only via the chord
@@ -1260,7 +1260,7 @@ should be checked first; if it does, it is likely the cheaper route.</p>
 <hr>
 <h2>2026-08-30 — CLOSED, and the route this bean predicted was the expensive one</h2>
 <p><code>QOU/Archimedean/BlochWignerPositive.lean</code> and <code>QOU/MathlibExt/ManifoldVolumePositive.lean</code>
-(#6263), all six declarations <code>lean</code>-direct exit 0 and axiom-clean:</p>
+(<a href="https://github.com/litlfred/qou/issues/6263">#6263</a>), all six declarations <code>lean</code>-direct exit 0 and axiom-clean:</p>
 <pre><code>lob_sum_pos             0 &#x3C; Λα + Λβ + Λγ
 volume_pos              0 &#x3C; T.volume
 blochWigner_lob_pos     0 &#x3C; D(z)  for  0 &#x3C; z.im
@@ -1290,7 +1290,7 @@ load-bearing input — is <strong>not used at all</strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-f8lit</code> item 2 "blocked on 16-digit bounds", then "blocked by the method"</td>
+<td><a href="../qou-f8lit/"><code>qou-f8lit</code></a> item 2 "blocked on 16-digit bounds", then "blocked by the method"</td>
 <td>the bean</td>
 <td>the chord route never approximates a constant; no digit bound needed</td>
 </tr>

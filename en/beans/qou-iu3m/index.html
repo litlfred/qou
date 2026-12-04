@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while fixing <code>qou-qu2w</code> (the 2.157x nucleon-trace divergence), and it is
+<p>Found while fixing <a href="../qou-qu2w/"><code>qou-qu2w</code></a> (the 2.157x nucleon-trace divergence), and it is
 the reason that defect survived as long as it did.</p>
 <h2>The hazard</h2>
 <p><code>canonical_braid_marshalling.marshal_to_chi_lambda_braid</code> drops the crossing
@@ -1237,13 +1237,13 @@ constit_factor_varying_q_phase5k2.py        full-atom-word marshalling,
 <p>Two of them were named after the canonical helper while returning different
 numbers, with nothing saying so. <code>marshal_intra</code> was byte-identical in the
 first two (verified by <code>inspect.getsource</code>).</p>
-<p><strong>That invisibility is the root of <code>qou-qu2w</code>.</strong> The canonical helper had the
+<p><strong>That invisibility is the root of <a href="../qou-qu2w/"><code>qou-qu2w</code></a>.</strong> The canonical helper had the
 same bug; because there was no single place saying "this frame is lossy",
 fixing one copy told you nothing about the others, and nothing flagged that a
 fourth would be equally silent.</p>
 <h2>Fix</h2>
 <ul>
-<li>New <code>computations/legacy_marshalled_frame.py</code> — one named, documented home
+<li>New <a href="https://github.com/litlfred/qou/blob/HEAD/computations/legacy_marshalled_frame.py"><code>computations/legacy_marshalled_frame.py</code></a> — one named, documented home
 for the frame, with the divergence stated in numbers and an explicit
 "do NOT re-point these callers at the canonical helper" warning.</li>
 <li>phase5q and rho_constit: local copies DELETED, re-pointed at
@@ -1251,7 +1251,7 @@ for the frame, with the divergence stated in numbers and an explicit
 than merely documented.</li>
 <li>constit_factor: declares the frame in-file (it marshals the full atom
 word, a different use, so it keeps its direct call).</li>
-<li>New <code>computations/test_legacy_frame_no_new_copies.py</code> — a guard that does
+<li>New <a href="https://github.com/litlfred/qou/blob/HEAD/computations/test_legacy_frame_no_new_copies.py"><code>computations/test_legacy_frame_no_new_copies.py</code></a> — a guard that does
 NOT forbid the legacy frame, only forbids using it WITHOUT SAYING SO: a
 file calling the raw marshaller must either be baselined with a reason or
 name <code>legacy_marshalled_frame</code>. Keyed on an AST <em>call</em>, not a substring,
@@ -1264,11 +1264,11 @@ substring check would flag the explanations.</li>
 tau_n 1.2575579046963118128   identical
 </code></pre>
 <p>Bit-identical, so every legacy-frame comparison still compares what it did.</p>
-<h2>CLOSED 2026-08-26 — landed on main (PR #5821 cone, merge 0bc2794da9)</h2>
-<p><code>computations/legacy_marshalled_frame.py</code> is the one named home;
+<h2>CLOSED 2026-08-26 — landed on main (<a href="https://github.com/litlfred/qou/pull/5821">PR #5821</a> cone, merge 0bc2794da9)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/legacy_marshalled_frame.py"><code>computations/legacy_marshalled_frame.py</code></a> is the one named home;
 <code>test_legacy_frame_no_new_copies.py</code> guards it (AST Call node, not substring
 — every such file discusses the marshaller in prose);
-<code>probes/nucleon_h3_marshalling_divergence_probe.py</code> pins the root cause.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py"><code>probes/nucleon_h3_marshalling_divergence_probe.py</code></a> pins the root cause.
 All three verified present on origin/main. The guard does not forbid the
 legacy frame — it forbids using it WITHOUT saying so.</p>
 

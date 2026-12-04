@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-30T18:27:40Z">2026-06-30 18:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:33Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,12 +1222,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-06-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8158"><code>litlfred/qou#8158</code></a>, commit <code>75b6b451ceab7004d7b1dbd5350d3c71eff04c1c</code>)</h2>
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8158"><code>litlfred/qou#8158</code></a>, commit <a href="https://github.com/litlfred/qou/commit/75b6b451ceab7004d7b1dbd5350d3c71eff04c1c"><code>75b6b451ceab7004d7b1dbd5350d3c71eff04c1c</code></a>)</h2>
 <ul>
 <li><strong>Verdict: NO (scope-(b) falsification of Path A without an asymmetric $\hbar_q^{-2}$ grading).</strong></li>
-<li>Measured in <code>computations/xi_ell_phi_q_probe.py</code> (<code>computations/xi-ell-phi-q-probe.witness.json</code>) and verified in <code>computations/probes/substrate_parameter_locality_varying_constants_probe.py</code>:
+<li>Measured in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/xi_ell_phi_q_probe.py"><code>computations/xi_ell_phi_q_probe.py</code></a> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/xi-ell-phi-q-probe.witness.json"><code>computations/xi-ell-phi-q-probe.witness.json</code></a>) and verified in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/substrate_parameter_locality_varying_constants_probe.py"><code>computations/probes/substrate_parameter_locality_varying_constants_probe.py</code></a>:
 <ul>
-<li>Additive $\log \Phi_q$ tower gives <code>1.847</code> on <code>muon T(2,5) / electron T(2,3)</code> and <code>10.637</code> on <code>muon 4_1 / electron T(2,3)</code> (vs CODATA <code>206.7683</code>) because the $1/\hbar_q$ enhancement in $\log \Phi_q(z) \sim \mathrm{Li}_2(z)/\hbar_q$ multiplies both numerator and denominator and cancels in the ratio (<code>homogeneous_hbar_scaling_cancels</code> in <code>QOU/Observations/SubstrateParameterLocality.lean</code>, <code>0</code> <code>sorry</code>).</li>
+<li>Additive $\log \Phi_q$ tower gives <code>1.847</code> on <code>muon T(2,5) / electron T(2,3)</code> and <code>10.637</code> on <code>muon 4_1 / electron T(2,3)</code> (vs CODATA <code>206.7683</code>) because the $1/\hbar_q$ enhancement in $\log \Phi_q(z) \sim \mathrm{Li}_2(z)/\hbar_q$ multiplies both numerator and denominator and cancels in the ratio (<code>homogeneous_hbar_scaling_cancels</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean"><code>QOU/Observations/SubstrateParameterLocality.lean</code></a>, <code>0</code> <code>sorry</code>).</li>
 <li>Direct $\Phi_q$ tower gives <code>13.990</code> on $T(2,5)/T(2,3)$ and <code>124,860.88</code> on $4_1/T(2,3)$ (and <code>9.978</code> / <code>13,207.14</code> when rescaled by $1/q_0$).</li>
 <li>Hence the <code>206.77</code> scale separation requires an asymmetric $\hbar_q^{-2}$ grading between the hyperbolic $4_1$ ($\mathrm{Vol}(4_1) > 0$) and torus-knot $T(2,3)$ ($\mathrm{Vol}_{\mathrm{hyp}} = 0$).</li>
 </ul>

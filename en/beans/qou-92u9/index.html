@@ -1218,16 +1218,16 @@ details.bb-more > .bb-log-list {
 <h2>The fact</h2>
 <p>The six <code>chi-&#x3C;atom>-h&#x3C;n>-at-q0-50dps.witness.json</code> caches were computed
 <strong>2026-08-10</strong>.  <code>atom_braid_word_3A</code>'s intra-nucleon ordering changed
-<strong>2026-09-05</strong> (bean <code>qou-hu1f</code>, owner ruling, commits <code>7db032fb48</code> /
-<code>deb9ff5728</code>): each nucleon's confinement core is now ALTERNATING
+<strong>2026-09-05</strong> (bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>, owner ruling, commits <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> /
+<a href="https://github.com/litlfred/qou/commit/deb9ff5728"><code>deb9ff5728</code></a>): each nucleon's confinement core is now ALTERNATING
 (<code>intra_order="borromean"</code>, the default) where it was GROUPED.</p>
 <p>Their producer is <code>chi_at_q0_via_hoefsmit_mpfr.py</code>, which calls
 <code>atom_braid_word_3A(Z, N)</code> at <strong>line 96 with no <code>intra_order</code></strong> — so a fresh run
 today produces the borromean word and the committed caches do not.
 <strong>🛑 CORRECTED — I first wrote "import-cone staleness: the producer's own source
 is byte-stable".  It is not.</strong>  <code>chi_at_q0_via_hoefsmit_mpfr.py</code> changed <strong>three
-times</strong> after the caches were built — <code>52c68267f2</code> (2026-08-15), <code>41f517bf17</code>
-(2026-08-23) and <code>d151898dd6</code> (2026-08-30, <em>"fix(L1): pin-specific numerical chi
+times</strong> after the caches were built — <a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> (2026-08-15), <a href="https://github.com/litlfred/qou/commit/41f517bf17"><code>41f517bf17</code></a>
+(2026-08-23) and <a href="https://github.com/litlfred/qou/commit/d151898dd6"><code>d151898dd6</code></a> (2026-08-30, <em>"fix(L1): pin-specific numerical chi
 caches — 5/6 atoms certified 1 ppQ"</em>), the last a fix <strong>about these caches</strong> that
 did not regenerate them.  So this is <strong>both</strong> self-staleness and import-cone
 staleness.</p>
@@ -1238,7 +1238,7 @@ emitting <code>scriptFile</code> as a cheap independent fix.</p>
 <p>The observations were right; the inference was not.  <code>save_witness</code> writes a
 <strong><code>producer</code></strong> field, and every stale cache carried
 <code>producer: chi_at_q0_via_hoefsmit_mpfr.py</code> — resolvable — beside
-<code>scriptHash c36a8a393fcd</code> against the producer's then-current <code>815a026e9591</code>.
+<code>scriptHash c36a8a393fcd</code> against the producer's then-current <a href="https://github.com/litlfred/qou/commit/815a026e9591"><code>815a026e9591</code></a>.
 <strong>The drift was plainly visible to ordinary detection keyed on the field these
 tools use.</strong>  It was not undetectable; it was <em>undetected</em> — nothing ran the
 check, which is what the dispatch-only workflow posture predicts.</p>
@@ -1261,17 +1261,17 @@ that change — that half is real.</p>
 committed cache vs BORROMEAN   1.318             , 1.215        RELATIVE
 </code></pre>
 <p>Not a drift — a different number.</p>
-<h2>It is NOT a per-atom rescale, so <code>qou-hu1f</code>'s R_quark does not cover it</h2>
+<h2>It is NOT a per-atom rescale, so <a href="../qou-hu1f/"><code>qou-hu1f</code></a>'s R_quark does not cover it</h2>
 <p><code>|chi_borromean / chi_grouped|</code> spans <strong>12.04x</strong> (tritium) and <strong>11.29x</strong>
 (helium-3) across the two-row partitions, and <strong><code>[8,1]</code> and <code>[5,4]</code> CHANGE SIGN</strong>
-in both.  <code>qou-hu1f</code> measured the ordering change's blast radius carefully and
+in both.  <a href="../qou-hu1f/"><code>qou-hu1f</code></a> measured the ordering change's blast radius carefully and
 split it — log-ratio routes provably immune, difference routes scaling by one
 per-atom factor <code>R_quark</code> (3.785x–14.325x) — but <strong>it does not mention these
 caches or <code>chi_at_q0_via_hoefsmit_mpfr</code> at all</strong> (grepped: 0 hits).  A single
 scalar per atom cannot describe a surface with sign flips in it.</p>
 <h2>🛑 It refutes a published result</h2>
 <p><code>argmin(t) == argmin(w)</code> — the O3' selection's atom-independence, measured 6/6
-and merged in <strong>#6841</strong> and <strong>#6847</strong> — holds under grouped and <strong>fails</strong> under
+and merged in <strong><a href="https://github.com/litlfred/qou/issues/6841">#6841</a></strong> and <strong><a href="https://github.com/litlfred/qou/issues/6847">#6847</a></strong> — holds under grouped and <strong>fails</strong> under
 borromean:</p>
 <pre><code>tritium    grouped    argmin(t) = [5,4] = argmin(w)          AGREE
 tritium    borromean  argmin(t) = [7,2], argmin(w) = [5,4]   DIFFER
@@ -1293,7 +1293,7 @@ computed from it.</p>
 <h2>The decision, which is the OWNER'S and is deliberately not taken here</h2>
 <p>Regenerate the caches, or not.  Cost: 84 consumers move, plus a <strong>22.5-minute</strong>
 helium-4 recompute (<code>compute_time_sec</code> 1352.39 in its own witness; A≤3 is under
-a second each).  This is the same boundary <code>qou-hu1f</code> reached on the same day,
+a second each).  This is the same boundary <a href="../qou-hu1f/"><code>qou-hu1f</code></a> reached on the same day,
 in its own words: a change of this size <em>"needs an owner ruling, not a probe"</em>.</p>
 <p>The probe establishes the fix is NEEDED and measures what it would move.  It
 does not make it, and it writes nothing — <code>incremental=False</code> returns without
@@ -1408,7 +1408,7 @@ helium-4   0.160974 -> 0.011237       14.3248     14.325
 
 a_K^C (the quantity that producer exists to report):  ZERO change, all six.
 </code></pre>
-<p>So <code>qou-hu1f</code>'s split is confirmed on a producer that bean never examined:
+<p>So <a href="../qou-hu1f/"><code>qou-hu1f</code></a>'s split is confirmed on a producer that bean never examined:
 <strong>ratio routes are immune; the aggregate trace scales by R_quark exactly.</strong></p>
 <p><strong>🛑 BUT THE RULE DOES NOT EXTEND TO PER-PARTITION QUANTITIES, and I nearly said
 it did.</strong>  Re-running <code>delta_lambda_2row_stratum_analysis.py</code> (24 ms) moved 181
@@ -1450,7 +1450,7 @@ a 77! enumeration (a process I later found had been burning CPU for 3h17m).</li>
 <li><code>ak_lp_dual_quotient_probe</code> — reported <code>degen</code> on every atom, which READS
 as "O3' is degenerate" and actually meant the line had stopped separating
 two populations.  I nearly reported it as a finding.</li>
-<li><code>o3prime_quotient_lp_solve_probe</code> — the #6752 probe itself.</li>
+<li><code>o3prime_quotient_lp_solve_probe</code> — the <a href="https://github.com/litlfred/qou/issues/6752">#6752</a> probe itself.</li>
 </ul>
 <p>All three now on the library.  Also fixed in <code>ak_lp_dual_quotient_probe</code>: a
 <code>max(abs(r["_ppm"]))</code> with no None guard, while the line two above it and the
@@ -1459,11 +1459,11 @@ serialization line both guard for exactly that case.</p>
 <code>o3prime_quotient_lp_solve_probe</code> is <strong>5/5 against the regenerated data</strong>, and
 <code>ak_lp_dual_quotient_probe</code> gives <code>y0*_quot</code> nonzero on all six atoms where the
 ambient is 0 (0.0694 / 0.0920 / 0.0108 / 0.00315 / 0.00619 / 0.000296).  So
-<strong>O3''s pricing of the net constraint — the defect #6752 was chosen to repair —
+<strong>O3''s pricing of the net constraint — the defect <a href="https://github.com/litlfred/qou/issues/6752">#6752</a> was chosen to repair —
 SURVIVES the ordering change.</strong>  The selection claims built on top of it did
 not; the pricing repair did.  All four of <code>ak_lp_dual_quotient</code>'s assertions are
 invariant across the regeneration.</p>
-<p><strong>Recorded on <code>qou-hu1f</code> instead of here</strong>, being that ruling's consequence: the
+<p><strong>Recorded on <a href="../qou-hu1f/"><code>qou-hu1f</code></a> instead of here</strong>, being that ruling's consequence: the
 alternating word is non-monotone for EVERY atom where the grouped word was
 monotone for every atom, so <code>reduced_block_kernel.chi_all_lambda_reduced_block</code>
 refuses it outright.  That is the executable form of the "each generator's
@@ -1479,10 +1479,10 @@ while it was still running.  It was not.</strong>  Two were; this one needs <str
 and was killed mid-table, so it is working, not broken — but it is not cheap
 either, and my 180 s ceiling was never the binding constraint for it.</p>
 <p>It wrote <strong>nothing</strong>: its witness still carries <code>computedAt 2026-09-03T06:32:21</code>
-from commit <code>2e68bb647d</code> (<em>"qou-bmz8: the interface route is CLOSED — the
+from commit <a href="https://github.com/litlfred/qou/commit/2e68bb647d"><code>2e68bb647d</code></a> (<em>"<a href="../qou-bmz8/">qou-bmz8</a>: the interface route is CLOSED — the
 deciding test is negative"</em>).  So that witness is the one remaining piece of the
 chi-cache downstream that this regeneration has <strong>not</strong> refreshed.</p>
-<p><strong>What that means for <code>qou-bmz8</code>.</strong>  Its negative verdict was computed on the
+<p><strong>What that means for <a href="../qou-bmz8/"><code>qou-bmz8</code></a>.</strong>  Its negative verdict was computed on the
 pre-regeneration caches.  Whether "the interface route is closed" survives the
 new ordering is <strong>untested</strong> — and the O3′ arc is a live demonstration that a
 verdict of that shape can invert.  Not asserted either way here; flagged so it
@@ -1527,7 +1527,7 @@ instead of assumed.</p>
 producer, so no cone can be walked for them at all. That is a genuine remaining
 blind spot and it is now reported as one instead of being invisible.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 5f106338e5 2026-09-06: 'close(qou-92u9): the third timeout is genuinely long, not a budget artifact — and I said otherwise while it was still ru'; bean not touched after</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 5f106338e5 2026-09-06: 'close(<a href="./">qou-92u9</a>): the third timeout is genuinely long, not a budget artifact — and I said otherwise while it was still ru'; bean not touched after</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T10:24:44Z">2026-08-29 10:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:40:00Z">2026-12-03 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Standing obligation created by <code>qou-j5jq</code>, not a scheduled task.</p>
+<p>Standing obligation created by <a href="../qou-j5jq/"><code>qou-j5jq</code></a>, not a scheduled task.</p>
 <p>The eight MEMORY.md files decay the way any hand-kept record here decays. Two
 rules, both stated in AGENTS.md §"Subagents with persistent memory":</p>
 <ol>
@@ -1236,18 +1236,18 @@ into sibling files the agent reads on demand;
 <code>.claude/agent-memory/compute-precision-auditor/producer-health.md</code> is the
 worked example.</p>
 <p><strong>First firing, 2026-08-29</strong> — one turn after this bean was created.</p>
-<p><code>qou-961o</code> landed (<code>ae8098c3</code>), renaming the three convention-C <code>markovZ</code>.
+<p><a href="../qou-961o/"><code>qou-961o</code></a> landed (<a href="https://github.com/litlfred/qou/commit/ae8098c3"><code>ae8098c3</code></a>), renaming the three convention-C <code>markovZ</code>.
 That staled <code>convention-auditor</code>'s markovZ BASELINE exactly as designed. Re-ran
-<code>scripts/lean-markov-convention-audit.py</code> rather than copying main's prose, and
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-markov-convention-audit.py"><code>scripts/lean-markov-convention-audit.py</code></a> rather than copying main's prose, and
 the re-measurement found something the rename's own resolution note missed:</p>
 <p><strong><code>markovZC</code> (upper C) is convention C; <code>markovZc</code> (lower c) is convention D.</strong>
 One letter's case, opposite meanings, <code>0.4993203342</code> vs <code>0.6126880371</code> at the
-proton q₀. <code>AGENTS.md</code> line 2060 claimed "one convention, no collision" — that
+proton q₀. <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> line 2060 claimed "one convention, no collision" — that
 is measurably false and is corrected on this branch.</p>
 <p>Recorded as a TRAP; baseline refreshed; <code>q0-pin-migration.md</code> split out to keep
 MEMORY.md inside the 200-line injection cap.</p>
-<p>Merged as #6010 (5ed07e4). Bean returns to <code>todo</code> — this is a standing obligation, not a task that completes.</p>
-<p>Left open for the author: whether <code>markovZc</code> or <code>markovZC</code> is the one to rename. Flagged on #5999, not actioned.</p>
+<p>Merged as <a href="https://github.com/litlfred/qou/issues/6010">#6010</a> (5ed07e4). Bean returns to <code>todo</code> — this is a standing obligation, not a task that completes.</p>
+<p>Left open for the author: whether <code>markovZc</code> or <code>markovZC</code> is the one to rename. Flagged on <a href="https://github.com/litlfred/qou/issues/5999">#5999</a>, not actioned.</p>
 <p>── 2026-09-03: measured — FOUR of FIVE MEMORY.md exceed the 200-line rule, and I cannot tell whether that loses anything ──</p>
 <p>Two TRAPs added this session (below) pushed me to check the caps. Measured
 directly on <code>.claude/agent-memory/*/MEMORY.md</code>:</p>
@@ -1309,7 +1309,7 @@ nearly half its memory — and two more agents lose ~36 each;</li>
 <li>if the <strong>byte</strong> limit binds, nothing is lost and 200 lines is a soft
 authoring convention.</li>
 </ul>
-<p><code>merge-coordinator/MEMORY.md</code> line 5 asserts the strong reading — <em>"line 201+
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/merge-coordinator/MEMORY.md"><code>merge-coordinator/MEMORY.md</code></a> line 5 asserts the strong reading — <em>"line 201+
 is silently dropped"</em> — but that is an agent's claim, not a verified
 observation of the injector, and I did not verify it either. <strong>I am recording
 the measurement and the ambiguity, not a defect</strong>, because guessing which
@@ -1342,7 +1342,7 @@ measurement.</strong> The corpus said <em>"the ptolemy DB is firewalled; only
 list wrong — <strong>seven</strong> manifolds ship, nobody had run <code>ls</code>. The shape to
 watch: a claim bundling an <strong>environment</strong> fact with a <strong>corpus</strong> fact.</li>
 <li><code>merge-coordinator</code> — <strong><code>git diff --stat</code> omits untracked files.</strong> Reported
-PR #6510 as "601 files, +616/−1"; it is <strong>634 files, +4223/−1</strong>. Detail in
+<a href="https://github.com/litlfred/qou/pull/6510">PR #6510</a> as "601 files, +616/−1"; it is <strong>634 files, +4223/−1</strong>. Detail in
 the new sibling <code>diff-stat-omits-untracked.md</code>.</li>
 </ul>
 <p>Both are the same root, which is why they are worth keeping together: <strong>a
@@ -1356,7 +1356,7 @@ moved). The over-cap files are <strong>accreting</strong>, not draining, so what
 answer to the line-vs-byte question, the trend is the wrong way. It is now
 <strong>+219 over</strong> the documented rule and 22.5 KB — still under 25 KB, so the
 ambiguity is unchanged.</li>
-<li><strong>A sibling independently treated the cap as binding</strong>: <code>ec96d89b1a</code>
+<li><strong>A sibling independently treated the cap as binding</strong>: <a href="https://github.com/litlfred/qou/commit/ec96d89b1a"><code>ec96d89b1a</code></a>
 <em>"memory(merge-coordinator): tighten the draft-toggle correction back under
 the 200-line cap"</em> — 4 insertions, 7 deletions, purely to fit. So two
 sessions today have paid the cap cost. <strong>That is agreement about practice,
@@ -1391,7 +1391,7 @@ prompt going straight past where the section sits on disk. So agent definitions
 appear <strong>snapshotted</strong> (committed <code>HEAD</code>, or cached at session start). Test
 after commit: relaunch and ask a subagent to quote the heading back. <strong>Until
 one does, this is not done.</strong></p>
-<p><strong><code>AGENTS.md</code> is therefore the load-bearing carrier</strong> — both agents quoted it
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> is therefore the load-bearing carrier</strong> — both agents quoted it
 back in full — so the instruction lives there too.</p>
 <h3>Three corrections the consuming agent made to me</h3>
 <ol>
@@ -1410,12 +1410,12 @@ resolved-topic row would never reach anyone. Read-when-relevant fails the
 same way: deciding a TRAP is irrelevant requires already knowing it.</li>
 </ol>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
-<li>Ongoing by nature. This session added TRAP entries to <code>merge-coordinator/</code> and <code>compute-precision-auditor/MEMORY.md</code> on branch <code>claude/agent-ops-traps-2026-11-21</code> (PR pending owner approval).</li>
+<li>Ongoing by nature. This session added TRAP entries to <code>merge-coordinator/</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/compute-precision-auditor/MEMORY.md"><code>compute-precision-auditor/MEMORY.md</code></a> on branch <code>claude/agent-ops-traps-2026-11-21</code> (PR pending owner approval).</li>
 </ul>
 <h2>2026-12-03 — caps re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p><code>wc -l .claude/agent-memory/*/MEMORY.md</code> on main <code>7d3442341</code>: compute-precision-auditor <strong>846</strong>, lean-verifier <strong>837</strong>, corpus-grepper <strong>353</strong>, convention-auditor <strong>268</strong>, merge-coordinator <strong>198</strong>. Four of five are over the 200-line convention, two by about 4x (they were 237 and 374 on 2026-09-03). Nothing is injected (AGENTS.md), so nothing is truncated, but an agent told to read MEMORY.md first now reads 800+ lines. Splitting them into sibling files, as <code>producer-health.md</code> does, is the next honest step; not done here (it rewrites another arc's records). Stays <code>todo</code> (standing obligation).</p>
+<p><code>wc -l .claude/agent-memory/*/MEMORY.md</code> on main <a href="https://github.com/litlfred/qou/commit/7d3442341"><code>7d3442341</code></a>: compute-precision-auditor <strong>846</strong>, lean-verifier <strong>837</strong>, corpus-grepper <strong>353</strong>, convention-auditor <strong>268</strong>, merge-coordinator <strong>198</strong>. Four of five are over the 200-line convention, two by about 4x (they were 237 and 374 on 2026-09-03). Nothing is injected (AGENTS.md), so nothing is truncated, but an agent told to read MEMORY.md first now reads 800+ lines. Splitting them into sibling files, as <code>producer-health.md</code> does, is the next honest step; not done here (it rewrites another arc's records). Stays <code>todo</code> (standing obligation).</p>
 
 
 </section>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The escalation was half right, and the half that is wrong matters more</h2>
-<p>The LP-hunt agent (<code>qou-8urh</code>) flagged <code>hecke_core_legacy.py:397-400</code> as a live
+<p>The LP-hunt agent (<a href="../qou-8urh/"><code>qou-8urh</code></a>) flagged <code>hecke_core_legacy.py:397-400</code> as a live
 anti-fit violation: it calls <code>K = 6</code> the <em>"OPTIMAL partition cutoff"</em> on the
 strength of an <em>"Empirical sweep with q-heat resolvent damping"</em>, and AGENTS.md
 §"NO FITTING" names <em>"Sweeping a discrete parameter for accuracy"</em> verbatim as
@@ -1230,7 +1230,7 @@ fitting.</p>
 <li>The docstring at <code>:1790</code> confirms the live default: <em>"defaults (k_exact =
 k_max = K_PARTITION_MAX = 11)"</em>.</li>
 <li><strong>No production caller truncates at 6.</strong> The only two live <code>k_*=6</code> call sites
-are <code>probes/uic_per_block_log_valley_scan_probe.py:167-168</code>, which pass
+are <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_per_block_log_valley_scan_probe.py#L167"><code>probes/uic_per_block_log_valley_scan_probe.py:167-168</code></a>, which pass
 <code>k_max=6</code> and <code>k_max=11</code> side by side <em>precisely to compare them</em> (this
 session's class-D valley scan), and <code>_deprecated/heavy_atom_opts.py:280</code>.</li>
 <li>The accuracy figures the comment cites — <em>"40Ca: 0.001 at K=6 -> 0.012 at
@@ -1294,7 +1294,7 @@ because accuracy is not the ranking criterion" is exactly the kind of honest
 negative AGENTS.md calls the corpus's most reusable output, and it is currently
 only half-written, in a comment that reads as an endorsement.</p>
 <hr>
-<h2>DONE 2026-09-12 — PR #7253, riding the gate-drop tranche as planned</h2>
+<h2>DONE 2026-09-12 — <a href="https://github.com/litlfred/qou/pull/7253">PR #7253</a>, riding the gate-drop tranche as planned</h2>
 <p>The comment at <code>hecke_core_legacy.py:389-404</code> is rewritten. It now:</p>
 <ul>
 <li><strong>states the live cap first</strong> (<code>K_PARTITION_MAX = 11</code>, <code>Σ_{k=2}^{11} p(k) = 193</code>
@@ -1327,7 +1327,7 @@ from <code>:404</code> because the comment grew).</p>
 sweep should be <em>recorded</em> as a negative result — is <strong>closed by the rewrite</strong>:
 it is recorded, in the comment, at the site where the misreading happened.</p>
 <p>Re-verified while editing: no production caller truncates at 6; the only live
-<code>k = 6</code> sites remain <code>probes/uic_per_block_log_valley_scan_probe.py:167-168</code>
+<code>k = 6</code> sites remain <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_per_block_log_valley_scan_probe.py#L167"><code>probes/uic_per_block_log_valley_scan_probe.py:167-168</code></a>
 (passing 6 and 11 side by side to compare them) and
 <code>_deprecated/heavy_atom_opts.py:280</code> (a different parameter).</p>
 

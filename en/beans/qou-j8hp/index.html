@@ -1217,8 +1217,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Resolved 2026-09-06 — the framework's own geometry fits BETTER than the Euclidean import, against a pre-registered expectation of worse</h2>
 <p>Lean <code>QOU/Mass/HyperbolicSurfaceLaw.lean</code> (14 decls, sorry-free, axiom-clean) + probe
-<code>computations/probes/hyperbolic_surface_law_probe.py</code> (21/21). Audit:
-<code>docs/audits/2026-09-06-hyperbolic-surface-law.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/hyperbolic_surface_law_probe.py"><code>computations/probes/hyperbolic_surface_law_probe.py</code></a> (21/21). Audit:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-hyperbolic-surface-law.md"><code>docs/audits/2026-09-06-hyperbolic-surface-law.md</code></a>.</p>
 <p><strong>The fact (proved).</strong> In H^3, S - 2V = 2 pi (e^(-2R) + 2R - 1) >= 0 by e^(-x) >= 1 - x alone, so
 S/V >= 2 for every R. The surface fraction never vanishes: a hyperbolic-ball cluster fails HasBulk
 under ANY radius assignment (hyperbolic_not_hasBulk), its "surface term" is a constant shift of the
@@ -1237,11 +1237,11 @@ improving with m, so the hyperbolic point is the best PREDICTED shape, not a glo
 the surface term is the singular locus, one dimension down. Bridged to HasBulk as StokesSurfaceTerm;
 affine_over_affine_not_surfaceTerm shows an affine singular count over an affine kite count tends to
 a nonzero constant — the same volume-renormalisation the hyperbolic ball gives. The A-scaling of the
-singular count is computed NOWHERE; opened as qou-yc1m.</p>
+singular count is computed NOWHERE; opened as <a href="../qou-yc1m/">qou-yc1m</a>.</p>
 <p><strong>Literature.</strong> Nothing needed. Optional: Martelli (arXiv:1610.02592, free) for a held area /
-isoperimetry statement; Bezdek-Reid (arXiv:1210.5756) to make #6886's contact-number citations held.</p>
+isoperimetry statement; Bezdek-Reid (arXiv:1210.5756) to make <a href="https://github.com/litlfred/qou/issues/6886">#6886</a>'s contact-number citations held.</p>
 <h2>Next (my judgement, overrule freely)</h2>
-<p>qou-yc1m — compute the Stokes singular count's A-scaling on the spanning surface of the canonical
+<p><a href="../qou-yc1m/">qou-yc1m</a> — compute the Stokes singular count's A-scaling on the spanning surface of the canonical
 closure, starting from YekutieliTrefoilDiscretization.lean. The only route on the board whose
 COEFFICIENT could be derived rather than fitted; both outcomes are useful.</p>
 

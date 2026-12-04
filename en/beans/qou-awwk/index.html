@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-26 while landing qou-1oxx (PR #5830), by auditing my OWN change
+<p>Found 2026-08-26 while landing <a href="../qou-1oxx/">qou-1oxx</a> (<a href="https://github.com/litlfred/qou/pull/5830">PR #5830</a>), by auditing my OWN change
 rather than the corpus.</p>
 <h2>The gap</h2>
 <p><code>chi_convention_audit.PRODUCER_CONVENTION</code> accepts BOTH conventions for a
 producer that emits both, on the stated grounds that "the discrimination is
 left to <code>chi_convention_from_values_audit</code>, which measures rather than
 asserts". That is true for the Hoefsmit q0 producer. It is NOT true for
-<code>chi_at_q_inv_via_native_mpfr.py</code>, which I widened the same way in #5830.</p>
+<code>chi_at_q_inv_via_native_mpfr.py</code>, which I widened the same way in <a href="https://github.com/litlfred/qou/issues/5830">#5830</a>.</p>
 <p><code>chi_convention_from_values_audit.main()</code> hardcodes</p>
 <pre><code>p = HERE / f"chi-{atom}-h{n}-at-q0-50dps.witness.json"
 </code></pre>
@@ -1249,7 +1249,7 @@ that MUST NOT be done is to carry <code>d</code> across the bar — <code>h(1/q0
 the q0 coefficients are wrong at the bar point. <code>chi_at_q_inv_via_native_mpfr. _avg_shifts_at</code> already does this correctly and can be reused.</p>
 <p>Cost is the reason it is filed: two more H_12 kernel runs per atom, ~22 min
 for helium-4 alone, on top of what the audit already pays for the q0 family.
-Doing it inside #5830 would have meant a ~45 min compute I could not validate
+Doing it inside <a href="https://github.com/litlfred/qou/issues/5830">#5830</a> would have meant a ~45 min compute I could not validate
 without a further ~20 min, on a machine already running the helium-4 pair.</p>
 <h2>Do not "fix" this by narrowing the acceptance instead</h2>
 <p>Reverting <code>PRODUCER_CONVENTION</code> to a single constant would flag every

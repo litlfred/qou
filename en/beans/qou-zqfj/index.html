@@ -1266,7 +1266,7 @@ this, which is what I should have done before filing.</p>
 <p>RIGHT, and now fixed: the DISK triple-copy. The --push loop <code>cp</code>s each part from $tmp into the
 worktree, so the tarball is on disk twice for the whole loop, plus the worktree checkout, plus the
 objects. Measured: 2.34 + 1.3 + 2.34 + 2.34 ~= 8.2 GB peak against 7.3 GB free. Changed to <code>mv</code>
-(folio-assistant PR #159): peak ~6.0 GB, which fits. Dry path untouched.</p>
+(folio-assistant <a href="https://github.com/litlfred/qou/pull/159">PR #159</a>): peak ~6.0 GB, which fits. Dry path untouched.</p>
 <p>NOT TAKEN: streaming via <code>split --filter='git hash-object -w --stdin'</code> (~2.3 GB peak, verified
 end-to-end against this cache). Larger change to a CI-critical path I cannot exercise from here;
 recorded in the comment and pointing at scripts/lake-cache-stage-push.sh.</p>

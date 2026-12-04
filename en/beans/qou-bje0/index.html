@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-11T07:33:48Z">2026-10-11 07:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-10-11 while closing <code>qou-cxon</code>, whose own Lean citation was dead.</p>
+<p>Found 2026-10-11 while closing <a href="../qou-cxon/"><code>qou-cxon</code></a>, whose own Lean citation was dead.</p>
 <h2>The defect</h2>
 <p><code>content/</code> <strong>does not exist</strong>. The <code>content/</code> → <code>folio/</code> rename landed as
-<code>qou-yqko</code> (#7485 / #7487, merged 2026-09-29) and that bean is <strong><code>completed</code></strong> —
+<a href="../qou-yqko/"><code>qou-yqko</code></a> (<a href="https://github.com/litlfred/qou/issues/7485">#7485</a> / <a href="https://github.com/litlfred/qou/issues/7487">#7487</a>, merged 2026-09-29) and that bean is <strong><code>completed</code></strong> —
 correctly, for the tree. It closed without sweeping the work-plan's own
 citations, so the beans directory now points at a directory that is gone.</p>
 <pre><code>beans naming `folio/quantum-observable-universe` : 544 files
@@ -1263,8 +1263,8 @@ files; read the 76 non-resolvers individually.</li>
 <li><strong>What it costs.</strong> The 789 are mechanical and scriptable in one pass. The 76
 are ~an hour of reading. Beans are append-only ledgers, so per
 AGENTS.md this would collide with <code>main</code> on essentially every landing — the
-measured rate is <code>qou-brng</code> going un-mergeable about every 2.7 h — so it wants
-<code>scripts/bean-append-merge.py</code> at merge time and ideally one commit.</li>
+measured rate is <a href="../qou-brng/"><code>qou-brng</code></a> going un-mergeable about every 2.7 h — so it wants
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> at merge time and ideally one commit.</li>
 <li><strong>What it risks.</strong> Touching 544 files in the tracker buries any real finding
 landing the same day under a mechanical diff — the exact cost §🟥 ASK THE
 OWNER names. And the 76 risk a wrong path that <em>looks</em> right.</li>
@@ -1281,10 +1281,10 @@ never</strong>, or at least not as a tranche. The 76 are where the information i
 that is worth knowing — while the 789 are legible to any reader who knows about
 the rename, which a one-line note at the top of the migration status doc would
 tell them more cheaply than 544 edited files.</p>
-<p><strong>Precedent, and it is close:</strong> <code>qou-utbr</code> is the same shape one directory over
+<p><strong>Precedent, and it is close:</strong> <a href="../qou-utbr/"><code>qou-utbr</code></a> is the same shape one directory over
 (<code>.beans/</code> → <code>beans/defs/</code>) — the store moved, the instructions pointing at it
 did not. It is <strong><code>completed</code></strong>, and its own closing note records the residue as
-sitting in <strong>open PR #7484</strong>; measured today, <strong>16</strong> skill files still carry a
+sitting in <strong>open <a href="https://github.com/litlfred/qou/pull/7484">PR #7484</a></strong>; measured today, <strong>16</strong> skill files still carry a
 <code>.beans/</code> path. So two renames closed on the tree while their citation surfaces
 stayed behind, and in that case somebody opened a PR for it.</p>
 <p>🛑 <strong>Corrected before shipping:</strong> this paragraph first said <em>"its ~168-file
@@ -1352,7 +1352,7 @@ First, I built the library path by <code>tr '.' '/'</code> on the whole <code>le
 turns the <em>declaration name</em> into a path segment — that reported 5 of 6 as
 "library file ABSENT too", pure artifact. Fixed by trying each dotted <strong>prefix</strong>
 as the module. Second, even then <code>confinement-topological</code> read as missing,
-because the prefix search found the <code>QOU/Interactions.lean</code> aggregator and
+because the prefix search found the <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Interactions.lean"><code>QOU/Interactions.lean</code></a> aggregator and
 stopped; the declaration is in <code>QOU/Interactions/GramIndefinite.lean</code>. One grep
 settled it. Had I reported either, I would have filed a dangling-<code>lean.ref</code>
 defect against a corpus that is correct.</p>
@@ -1364,7 +1364,7 @@ their historical paths, and most of the rest are prose in bean bodies that no
 tool reads. <strong>Status: <code>todo</code></strong>, holding only the 789 question, which nothing
 depends on.</p>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Unchanged: only the 789-path question remains, which this bean already recommends leaving. Nothing depends on it.</li>
 </ul>

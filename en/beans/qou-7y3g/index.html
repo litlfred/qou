@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T17:10:12Z">2026-08-07 17:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:39Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>NOT LEAN-PROVED, and NOT REALISTICALLY CLOSABLE SOON — a large Mathlib gap.
 Recorded so the numerical status is not mistaken for a proof.</p>
-<p>CLAIM (PR #4513, qbeta_sdp_angle_offset_theta_probe.py, R1 section):
+<p>CLAIM (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>, qbeta_sdp_angle_offset_theta_probe.py, R1 section):
 Vol(4_1)  = 2 x volume of the regular ideal TETRAHEDRON
 Vol(B_3)  = 2 x volume of the regular ideal OCTAHEDRON
 verified numerically to 9.5e-12 and 3.1e-13 relative (SnapPy vs closed forms
@@ -1230,7 +1230,7 @@ Im Li_2(e^{i<em>pi/3}) and 4</em>Catalan).</p>
 <p>CONSEQUENCE BEING CLAIMED ON THIS BASIS: neither volume is a measured input —
 both are FORCED by the cell decomposition. That reclassifies them from
 untraceable literals to <code>structural</code> for the no-free-parameter certificate
-(bean qou-skum). That reclassification currently rests on NUMERICS.</p>
+(bean <a href="../qou-skum/">qou-skum</a>). That reclassification currently rests on NUMERICS.</p>
 <p>WHY IT IS HARD: Mathlib has no hyperbolic-volume theory for ideal tetrahedra —
 no Lobachevsky function, no ideal-simplex volume, no Mostow rigidity. Proving
 this in Lean means building that infrastructure first. This is infra-scale, not
@@ -1238,7 +1238,7 @@ a session-scale task.</p>
 <p>HONEST DISPOSITION: leave numerical, labelled numerical. Do NOT axiomatise the
 volume identity as a Lean <code>class</code> and consume it downstream — that would be
 exactly the laundering AGENTS.md forbids ("Axiomatization is NOT a Proof"). If
-qou-skum wants <code>structural</code> classification, the justification is the cited
+<a href="../qou-skum/">qou-skum</a> wants <code>structural</code> classification, the justification is the cited
 literature fact plus this numeric check, stated as such.</p>
 <hr>
 <h1>ATTACK VECTORS (2026-08-08)</h1>
@@ -1249,7 +1249,7 @@ literature fact plus this numeric check, stated as such.</p>
 the MeV observable</strong>. So it is not decorative — it is load-bearing for absolute
 mass, which is why "numerical only" is worth tracking rather than shrugging at.</p>
 <h2>AV1 — this bean is now BLOCKED ON, and unblocked by, one shared piece of infra</h2>
-<p>The same missing Mathlib theory blocks <code>qou-krvm</code> hypothesis (iv) (Rivin volume
+<p>The same missing Mathlib theory blocks <a href="../qou-krvm/"><code>qou-krvm</code></a> hypothesis (iv) (Rivin volume
 concavity). Both need ideal-simplex volume in Lean. Split out as its own
 infra bean so the two consumers stop each carrying the same "large Mathlib gap"
 note: see the ideal-tetrahedron-volume bean.</p>
@@ -1270,7 +1270,7 @@ narrower than this bean assumed when it was filed.</p>
 the closed form as a Lean-level statement; what is missing is the bridge from
 "the closed form" to "the hyperbolic volume of the manifold". Name that bridge
 precisely — it is a smaller target than "hyperbolic volume theory".</p>
-<h2>AV4 — an EXACT appearance of the octahedral shape (added 2026-08-08, PR #4769)</h2>
+<h2>AV4 — an EXACT appearance of the octahedral shape (added 2026-08-08, <a href="https://github.com/litlfred/qou/pull/4769">PR #4769</a>)</h2>
 <p>Relevant to the <code>Vol(B_3) = 2 x V_oct</code> half, and NOT numerical. The Descartes
 cubic at the classical point <code>q = 1</code> factors over Q:</p>
 <pre><code>27x^3 + 18x + 20 = (3x + 2)(9x^2 - 6x + 10)   -> roots -2/3, 1/3 +- i
@@ -1295,18 +1295,18 @@ AV4 above is an exact fact about a SHAPE PARAMETER; it is not the volume
 identity and must not be cited as if it were.</p>
 <h3>Progress Update (2026-11-17, Round 59 — lane-e667)</h3>
 <ul>
-<li><strong>PR:</strong> <code>litlfred/qou#8291</code> (<code>https://github.com/litlfred/qou/pull/8291</code>), head <code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code> (<code>COMMIT1 = 9f95671d31537da41246588ea9801b300607f995</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 97f9ffaed50b1b3971470d9bc651293cd4f935e3</code> (<code>https://github.com/litlfred/qou/pull/8291#issuecomment-6944908884</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8291"><code>litlfred/qou#8291</code></a> (<code>https://github.com/litlfred/qou/pull/8291</code>), head <a href="https://github.com/litlfred/qou/commit/97f9ffaed50b1b3971470d9bc651293cd4f935e3"><code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code></a> (<code>COMMIT1 = 9f95671d31537da41246588ea9801b300607f995</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 97f9ffaed50b1b3971470d9bc651293cd4f935e3</code> (<code>https://github.com/litlfred/qou/pull/8291#issuecomment-6944908884</code>).</li>
 <li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/HyperbolicScalingDescartesCubicFarkasDuality.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
 <ul>
-<li><code>qou-322e</code>: <code>chordal_step_symmetry_diagonal_and_concatenation</code> over <code>CommRingCarrier R</code>.</li>
-<li><code>qou-4tsl</code>: <code>alternating_two_wedge_antisym_and_three_wedge_vanishing</code> and <code>alternating_two_wedge_ring_antisym_and_diag</code> over <code>Int</code> and <code>CommRingCarrier R</code>.</li>
-<li><code>qou-5gai</code>: <code>dilation_cube_jacobian_density_cancellation</code> over <code>CommRingCarrier R</code>.</li>
-<li><code>qou-7y3g</code>: <code>classical_av4_cubic_factorization_and_complex_roots</code> over <code>Int</code>.</li>
-<li><code>qou-9h4t</code>: <code>primal_dual_slack_gap_and_complementary_slackness</code> over <code>Int</code>.</li>
+<li><a href="../qou-322e/"><code>qou-322e</code></a>: <code>chordal_step_symmetry_diagonal_and_concatenation</code> over <code>CommRingCarrier R</code>.</li>
+<li><a href="../qou-4tsl/"><code>qou-4tsl</code></a>: <code>alternating_two_wedge_antisym_and_three_wedge_vanishing</code> and <code>alternating_two_wedge_ring_antisym_and_diag</code> over <code>Int</code> and <code>CommRingCarrier R</code>.</li>
+<li><a href="../qou-5gai/"><code>qou-5gai</code></a>: <code>dilation_cube_jacobian_density_cancellation</code> over <code>CommRingCarrier R</code>.</li>
+<li><a href="./"><code>qou-7y3g</code></a>: <code>classical_av4_cubic_factorization_and_complex_roots</code> over <code>Int</code>.</li>
+<li><a href="../qou-9h4t/"><code>qou-9h4t</code></a>: <code>primal_dual_slack_gap_and_complementary_slackness</code> over <code>Int</code>.</li>
 </ul>
 </li>
 <li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/hyperbolic_scaling_descartes_cubic_farkas_duality_probe.py</code> + <code>computations/probes/hyperbolic-scaling-descartes-cubic-farkas-duality.witness.json</code> (<code>scriptHash = 9b07010b5e8c</code>, <code>scriptCommitSha = 9f95671d31537da41246588ea9801b300607f995</code>, <code>allPassed = True</code>).</li>
-<li><strong>Adversarial Cross-Review (Round 59):</strong> Verified <code>litlfred/qou#8276</code> (<code>1909a7bd3bec6ebbdc594cc42f836c8a59fb6451</code>, <code>0</code> advisories) and remediated <code>3 major, 2 advisory</code> borrowed-name findings on sibling PR <code>litlfred/qou#8261</code>, pushing <code>77aeb5c622eb2876245d1628c2f107b5f85999f8</code> and posting <code>ready: 77aeb5c622eb2876245d1628c2f107b5f85999f8</code> (<code>https://github.com/litlfred/qou/pull/8261#issuecomment-6942739479</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 59):</strong> Verified <a href="https://github.com/litlfred/qou/issues/8276"><code>litlfred/qou#8276</code></a> (<a href="https://github.com/litlfred/qou/commit/1909a7bd3bec6ebbdc594cc42f836c8a59fb6451"><code>1909a7bd3bec6ebbdc594cc42f836c8a59fb6451</code></a>, <code>0</code> advisories) and remediated <code>3 major, 2 advisory</code> borrowed-name findings on sibling PR <a href="https://github.com/litlfred/qou/issues/8261"><code>litlfred/qou#8261</code></a>, pushing <a href="https://github.com/litlfred/qou/commit/77aeb5c622eb2876245d1628c2f107b5f85999f8"><code>77aeb5c622eb2876245d1628c2f107b5f85999f8</code></a> and posting <code>ready: 77aeb5c622eb2876245d1628c2f107b5f85999f8</code> (<code>https://github.com/litlfred/qou/pull/8261#issuecomment-6942739479</code>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

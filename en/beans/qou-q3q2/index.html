@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Open, not attempted to closure (session 2026-10-10, PR #7596).</p>
+<p>Open, not attempted to closure (session 2026-10-10, <a href="https://github.com/litlfred/qou/pull/7596">PR #7596</a>).</p>
 <p>Statement: for λ ⊢ n, [n]_Q! / c_λ(Q) = Q^{n(λ)} [n]_Q! / ∏_x [h(x)]_Q is a polynomial in Q with
 nonnegative integer coefficients, where c_λ = <code>QOU.SchurWeyl.schurElt</code> (= 1 / molienWeight).</p>
 <p>Why open: this is the q-hook-length formula / fake-degree polynomiality,
@@ -1229,7 +1229,7 @@ QOU/Mathlib/QHookVandermonde, beans/defs (no polynomiality statement found).</p>
 Greene–Nijenhuis–Wilf-style q-hook walk; (2) graded coinvariant algebra (heavy);
 (3) Krattenthaler bijection. Not needed for Schur orthogonality, which is proved without it
 (<code>QOU.SchurWeyl.HeckeSchurOrthogonality</code>).</p>
-<h2>Update 2026-10-10 (PR #7630): integrality PROVED; nonnegativity still OPEN</h2>
+<h2>Update 2026-10-10 (<a href="https://github.com/litlfred/qou/pull/7630">PR #7630</a>): integrality PROVED; nonnegativity still OPEN</h2>
 <p>Proved sorry-free in <code>QOU/SchurWeyl/HookDivisibility.lean</code> (lean-direct -DautoImplicit=false exit 0; axioms propext/Classical.choice/Quot.sound only):</p>
 <ul>
 <li><code>hookProd_dvd_qFactorial</code>: ∏_x [h(x)] ∣ [n]! in R[X], any CommRing R.</li>
@@ -1240,7 +1240,7 @@ Greene–Nijenhuis–Wilf-style q-hook walk; (2) graded coinvariant algebra (hea
 <h2>Update 2026-10-10: (A) Stanley standardization PROVED (QOU/Mathlib/MajStandardization.lean)</h2>
 <p><code>stdEquivSigma μ : (Σ S : SYTe μ, DecSeq n) ≃ RSSYT μ</code> with <code>|T| = maj S + |b|</code> (<code>sum_stdEquivSigma</code>), sorry-free, lean-direct exit 0. Reverse orientation (rows weakly decreasing, columns strictly decreasing) so the shift is maj, not comaj.
 Remaining for the maj formula: (B) Σ_{RSSYT} q^{|T|} = q^{n(λ)}/∏(1−q^h); route pending owner card (bialternant/LGV vs Hillman–Grassl). Also bridge SYTe ↔ QOU.Mathlib.StandardYoungTableau. Bean stays open.</p>
-<h2>Update 2026-10-10 (PR #7640): maj formula and nonnegativity PROVED — bean complete</h2>
+<h2>Update 2026-10-10 (<a href="https://github.com/litlfred/qou/pull/7640">PR #7640</a>): maj formula and nonnegativity PROVED — bean complete</h2>
 <p>All sorry-free, lean-direct <code>-DautoImplicit=false</code> exit 0, axioms propext / Classical.choice / Quot.sound only:</p>
 <ul>
 <li><code>QOU/Mathlib/Bialternant.lean</code>: <code>alt_add_stair</code>, a_{ν+δ} = a_δ · s_ν (generic CommRing).</li>

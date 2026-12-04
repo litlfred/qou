@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T12:23:07Z">2026-09-05 12:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:24Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Finding, measured 2026-09-05 — <code>probes/beta_ew_weight_is_not_markov_probe.py</code> (4/4)</h2>
-<p>Follow-on from <code>qou-oots</code>. That bean's consumer audit named
+<h2>Finding, measured 2026-09-05 — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/beta_ew_weight_is_not_markov_probe.py"><code>probes/beta_ew_weight_is_not_markov_probe.py</code></a> (4/4)</h2>
+<p>Follow-on from <a href="../qou-oots/"><code>qou-oots</code></a>. That bean's consumer audit named
 <code>beta_ew_delta_I_321_and_wedderburn.py</code> as the ONE live non-harness file still
 on the superseded <code>dim_q^2/[n]_q!</code> weight, and the obvious next step was to
 migrate it to the now-canonical Molien. Reading it first turns up a PRIOR
@@ -1263,14 +1263,14 @@ to cover y_lam at N = 2 would be wrong.</p>
 readings are open and they are not equivalent: (a) it wants the Markov trace,
 and the weight is simply wrong; (b) it wants a Plancherel-weighted spectral
 aggregate and only the NAME 'Markov trace' is wrong; (c) it wants something
-else again. Under (b) the qou-oots migration to Molien applies and the six
+else again. Under (b) the <a href="../qou-oots/">qou-oots</a> migration to Molien applies and the six
 candidates move; under (a) they are replaced entirely.</p>
 <p><strong>Not fixed here, deliberately</strong> — picking among (a)/(b)/(c) changes a
 physics-facing cot(theta_W) search and is not mine to decide from the naming
 alone.</p>
 <h2>Corpus-grep found the corpus had ALREADY ADJUDICATED this (same day, later)</h2>
 <p>My (a)/(b)/(c) framing is SUPERSEDED.
-<code>appendix-standard-model/sm-params-gauge-couplings.md</code> already rules that the
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md"><code>appendix-standard-model/sm-params-gauge-couplings.md</code></a> already rules that the
 (3,2,1) block 'carries no states' at N=2 and that 'every route from such a block
 to a physical number is either a Markov trace, which the row cap sends to zero,
 or a spectrum, which has no states to act on'. It also states the resulting
@@ -1287,11 +1287,11 @@ already placed outside the carrier.</p>
 <li>both consumer files carry a docstring note (not a Markov trace; block
 unoccupied at N=2; deliberately not migrated; what stays open);</li>
 <li>user-visible labels no longer say 'Markov trace';</li>
-<li>audit doc <code>docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md</code>.</li>
+<li>audit doc <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md"><code>docs/audits/2026-09-05-beta-ew-321-weight-and-the-row-cap.md</code></a>.</li>
 </ul>
 <h2>Spun out</h2>
-<p><code>qou-yk03</code> — the N=3 second-trace route, with its first measurement attached.</p>
-<h2>A DEFECT IN MY OWN qou-oots AUDIT, found by this work</h2>
+<p><a href="../qou-yk03/"><code>qou-yk03</code></a> — the N=3 second-trace route, with its first measurement attached.</p>
+<h2>A DEFECT IN MY OWN <a href="../qou-oots/">qou-oots</a> AUDIT, found by this work</h2>
 <p><code>w_lambda_family_consumer_audit.py</code> reported the Molien blast radius as
 <strong>4 of 36</strong>. It is at least <strong>5</strong>. <code>close_321_weinberg_gap.py</code> builds
 <code>w_lam = d_q_lam ** 2 / fact_n</code> — the identical superseded weight — and my
@@ -1300,7 +1300,7 @@ pattern expected <code>dim_q**2</code> and the variable is named <code>d_q_lam</
 suffix defeated the match. NAME-ONLY is a LOWER BOUND on 'computes no weight',
 exactly as that audit's own limits section says, and this is the first measured
 instance. Do not quote the 4; re-derive it.</p>
-<h2>RE-DERIVED 2026-09-05 (PR #6840): it is 11 of 37, and 'at least 5' was far</h2>
+<h2>RE-DERIVED 2026-09-05 (<a href="https://github.com/litlfred/qou/pull/6840">PR #6840</a>): it is 11 of 37, and 'at least 5' was far</h2>
 <h2>too generous</h2>
 <p>Measured with a detector keyed on PROVENANCE — what each operand was assigned
 FROM — rather than on the local variable's spelling. SEVEN files build
@@ -1329,10 +1329,10 @@ containing the name that decided the match — a true positive reading as a fals
 one.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — Row-Capped Ocneanu/Markov vs Uncapped Plancherel Obstruction in Lean (PR #8157)</h2>
+<h2>2026-11-16 — Row-Capped Ocneanu/Markov vs Uncapped Plancherel Obstruction in Lean (<a href="https://github.com/litlfred/qou/pull/8157">PR #8157</a>)</h2>
 <ul>
 <li>Formalized <code>row_capped_contribution_vanishes</code>, <code>no_uniform_rescale_between_uncapped_and_row_capped</code>, and the concrete <code>n = 6, λ = (3,2,1)</code> witness <code>n6_partition_321_row_cap_obstruction</code> (<code>ℓ(3,2,1) = 3 > 2</code>, <code>f^{(3,2,1)} = 16</code>, <code>(f^{(3,2,1)})² = 256 ≠ 0</code>, full Burnside sum <code>720 = 6!</code>, <code>ℓ(λ) ≤ 2</code> row-capped sum <code>132</code>, killed <code>ℓ(λ) ≥ 3</code> sector <code>588</code>) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/FrobeniusHopfMarkovBridge.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>, generic <code>CommRingOps R</code> per §7c).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <code>16f8c01498462170d1ad98f5b5426233d3feea7d</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <a href="https://github.com/litlfred/qou/commit/16f8c01498462170d1ad98f5b5426233d3feea7d"><code>16f8c01498462170d1ad98f5b5426233d3feea7d</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

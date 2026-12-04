@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T04:15:44Z">2026-08-26 04:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:31Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED 2026-08-26, found while triaging CRASH verdicts in the <code>qou-wlaf</code>
+<p>MEASURED 2026-08-26, found while triaging CRASH verdicts in the <a href="../qou-wlaf/"><code>qou-wlaf</code></a>
 residue sweep.</p>
 <h2>The guard is NOT buggy — my first hypothesis was wrong</h2>
 <p><code>probe_canonical_braid_interface_composition</code> fails with</p>
@@ -1230,7 +1230,7 @@ residue sweep.</p>
 <p>I initially flagged this as a probable tolerance bug: the rejected value and
 the expected <code>-h/2</code> agree to four decimals, which reads like an exact
 comparison where a tolerance was meant. <strong>That was wrong.</strong> The guard at
-<code>computations/interface_composition.py:145-152</code> already has one:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/interface_composition.py#L145"><code>computations/interface_composition.py:145-152</code></a> already has one:</p>
 <pre><code>elif abs(d - (-h_val / 2)) &#x3C; 1e-9:
 </code></pre>
 <p>It rejects because the value really is outside it, by <strong>7.19e-5</strong> — five

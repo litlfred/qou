@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why now</h2>
-<p><code>QOU.QBeta.WenzlWeight.schurPrincipal_eq_zero_iff</code> (PR #5217, sorry-free, all
+<p><code>QOU.QBeta.WenzlWeight.schurPrincipal_eq_zero_iff</code> (<a href="https://github.com/litlfred/qou/pull/5217">PR #5217</a>, sorry-free, all
 <code>n</code> and all <code>r</code>) proves that at convention D the Markov trace annihilates
 exactly the <code>ℓ(λ) ≥ 3</code> blocks. <code>MarkovGramDegenerate</code> proves <code>det G = 0</code>. So
 the surviving quotient is <code>TL_n</code>, of dimension <code>Catalan(n)</code>, and the discarded
@@ -1271,7 +1271,7 @@ exactly the range where the mass/binding compute is currently painful. The
 ratio above is on the <em>dimension</em>; wherever cost is superlinear in dimension
 (Gram assembly, SDP, dense linear algebra) the saving is larger than the table.</p>
 <h2>Scope — this bean is the producer-side move</h2>
-<p>Deliberately NOT owned by <code>qou-y6h7</code>. That bean investigated a suspected LP
+<p>Deliberately NOT owned by <a href="../qou-y6h7/"><code>qou-y6h7</code></a>. That bean investigated a suspected LP
 degeneracy, concluded its own premise was wrong (a <code>_yc_floor</code> sentinel, not a
 symptom), and explicitly disowned this work:</p>
 <blockquote>
@@ -1280,7 +1280,7 @@ under D is C_n (2, 5, 14, 42). That claim is corrected in the content and
 proved in MarkovGramDegenerate, but no producer has yet been re-posed on the
 quotient. <strong>That is real work; it just is not what this witness shows.</strong></em></p>
 </blockquote>
-<p>This bean is that real work. <code>qou-y6h7</code> keeps its two sentinel/guard items.</p>
+<p>This bean is that real work. <a href="../qou-y6h7/"><code>qou-y6h7</code></a> keeps its two sentinel/guard items.</p>
 <h2>Tasks</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> Enumerate the consumers: every producer that builds a basis, Gram matrix,
@@ -1297,7 +1297,7 @@ posing: they must agree, since the dropped channels carry weight zero.
 A disagreement is a bug in the re-posing, not a discovery.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Remove the <code>_yc_floor</code>-style guards that only ever fire on the now-null
 channels; those channels should be <em>excluded</em>, not priced at 1e15
-(coordinate with <code>qou-y6h7</code>, which owns the sentinel-in-witness item).</li>
+(coordinate with <a href="../qou-y6h7/"><code>qou-y6h7</code></a>, which owns the sentinel-in-witness item).</li>
 <li class="task-list-item"><input type="checkbox" disabled> Benchmark before/after at n = 6 and n = 8 and record the <strong>measured</strong>
 speedup, not the table above.</li>
 </ul>
@@ -1309,16 +1309,16 @@ intermediate that is not trace-weighted. Check each call site for what it is
 actually summing before deleting an index.</p>
 <p>Second guard: the vanishing is proved <strong>at convention D</strong>. Convention C is a
 different Markov parameter and the survivor set there is not the same (see the
-level-family work, PR #5229). Do not apply this quotient to a C-frame producer.</p>
+level-family work, <a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a>). Do not apply this quotient to a C-frame producer.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-y6h7</code> — the disowning bean; owns the sentinel + guard-audit items.</li>
-<li><code>qou-8iru</code> (in-progress) — the D-is-TL identification itself.</li>
-<li>PR #5217 / <code>docs/audits/2026-08-16-tl-all-n-weight-vanishing.md</code> — the proof.</li>
-<li>PR #5230 — axiomatises the Wenzl input the proof rests on.</li>
+<li><a href="../qou-y6h7/"><code>qou-y6h7</code></a> — the disowning bean; owns the sentinel + guard-audit items.</li>
+<li><a href="../qou-8iru/"><code>qou-8iru</code></a> (in-progress) — the D-is-TL identification itself.</li>
+<li><a href="https://github.com/litlfred/qou/pull/5217">PR #5217</a> / <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-tl-all-n-weight-vanishing.md"><code>docs/audits/2026-08-16-tl-all-n-weight-vanishing.md</code></a> — the proof.</li>
+<li><a href="https://github.com/litlfred/qou/pull/5230">PR #5230</a> — axiomatises the Wenzl input the proof rests on.</li>
 </ul>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-y6h7</code> (work-plan reorganisation 2026-10-04). Evidence: both: re-pose LP/SDP/trace on TL_n = H_n/rad because Gram singular under D
+<p>Duplicate of <a href="../qou-y6h7/"><code>qou-y6h7</code></a> (work-plan reorganisation 2026-10-04). Evidence: both: re-pose LP/SDP/trace on TL_n = H_n/rad because Gram singular under D
 Content is untouched; only this work item is closed.</p>
 
 

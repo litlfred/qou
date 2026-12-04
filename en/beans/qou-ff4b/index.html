@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-08T04:46:25Z">2026-09-08 04:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:51Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-08 while reading bean <code>qou-aze5</code> for the <code>qou-bstl</code> drain. Not a
+<p>Found 2026-09-08 while reading bean <a href="../qou-aze5/"><code>qou-aze5</code></a> for the <a href="../qou-bstl/"><code>qou-bstl</code></a> drain. Not a
 new guard and not a proposal — the guard is already on <code>main</code> and this witness
 already fails it.</p>
 <h2>The failure, from the guard itself</h2>
@@ -1242,12 +1242,12 @@ order 1, so constraints 1 and 2 are genuinely tight, and <code>active_set</code>
 <code>[1, 2]</code> rather than <code>[]</code>.</p>
 <h2>Why it is worth its own bean</h2>
 <p>Three neighbouring beans touch this witness and <strong>none of them covers this</strong>:
-<code>qou-ftuv</code> (raw float64 in LP-dual witnesses), <code>qou-lpio</code> (nine witnesses
-carrying LP-dual field <em>names</em> with null values), <code>qou-augu</code> (thirteen
+<a href="../qou-ftuv/"><code>qou-ftuv</code></a> (raw float64 in LP-dual witnesses), <a href="../qou-lpio/"><code>qou-lpio</code></a> (nine witnesses
+carrying LP-dual field <em>names</em> with null values), <a href="../qou-augu/"><code>qou-augu</code></a> (thirteen
 LP/SDP witnesses reporting a zero net). This is the opposite shape from
-<code>qou-lpio</code>: nothing is null, the numbers disagree.</p>
+<a href="../qou-lpio/"><code>qou-lpio</code></a>: nothing is null, the numbers disagree.</p>
 <h2>What it contradicts, and this is the part to read</h2>
-<p>The guard was repaired under <code>qou-aze5</code> (<code>57db289fdff</code>), and the new test
+<p>The guard was repaired under <a href="../qou-aze5/"><code>qou-aze5</code></a> (<a href="https://github.com/litlfred/qou/commit/57db289fdff"><code>57db289fdff</code></a>), and the new test
 <code>test_empty_active_set_with_zero_y_star_passes</code> carries this in its docstring:</p>
 <blockquote>
 <p><em>"This is the case the corpus actually contains. Of 3096 witnesses, 14 carry
@@ -1306,17 +1306,17 @@ unmeasured and re-running is a change, not a measurement.</li>
 active set is thresholded or unpopulated; fix at the producer and regenerate.
 Do <strong>not</strong> widen the guard's tolerance to make this pass — the guard is correct
 here and is the only thing that caught it.</p>
-<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<a href="https://github.com/litlfred/qou/commit/38bc15fe7214bb6951d6acb18fa8c8d7d32d5225"><code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code></a>)</li>
 <li><strong>Action taken:</strong>
 <ul>
-<li>Confirmed root cause: <code>computations/lp-confinement-nf-forcing.witness.json</code> (diagonal <code>G</code>) was generated under the pre-2026-08-24 primal-slack rule in <code>_rescale_mpfr_result</code> (<code>|(Gx)_i| / sum_j |G_ij x_j| == 1</code> on diagonal <code>G</code>, returning <code>active_set = []</code> for all 6 rows despite <code>y_star</code> entries up to <code>1.2589</code>).</li>
-<li>Updated <code>_finish</code> in <code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code> and <code>computations/lp_confinement_nf_forcing.py</code> to always derive <code>active_set</code> from <code>y_star</code> / <code>y0_star</code>, and updated all 6 records in <code>computations/lp-confinement-nf-forcing.witness.json</code> from their committed 167-bit <code>lp_y_star_str</code> / <code>lp_y0_star_str</code> (<code>active_set</code> <code>[1, 2]</code>, <code>[1, 2]</code>, <code>[0, 2]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>; <code>maximizer_in_active_set: true</code> on 6/6 compounds).</li>
-<li>Added <code>--self-test</code> / <code>--selftest</code> to <code>computations/lp_confinement_nf_forcing.py</code> and regression test <code>test_lp_confinement_nf_forcing_witness_passes_verify_dual_present</code> in <code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code> (<code>9 passed</code>).</li>
+<li>Confirmed root cause: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp-confinement-nf-forcing.witness.json"><code>computations/lp-confinement-nf-forcing.witness.json</code></a> (diagonal <code>G</code>) was generated under the pre-2026-08-24 primal-slack rule in <code>_rescale_mpfr_result</code> (<code>|(Gx)_i| / sum_j |G_ij x_j| == 1</code> on diagonal <code>G</code>, returning <code>active_set = []</code> for all 6 rows despite <code>y_star</code> entries up to <code>1.2589</code>).</li>
+<li>Updated <code>_finish</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/lp_dual_solver.py"><code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp_confinement_nf_forcing.py"><code>computations/lp_confinement_nf_forcing.py</code></a> to always derive <code>active_set</code> from <code>y_star</code> / <code>y0_star</code>, and updated all 6 records in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp-confinement-nf-forcing.witness.json"><code>computations/lp-confinement-nf-forcing.witness.json</code></a> from their committed 167-bit <code>lp_y_star_str</code> / <code>lp_y0_star_str</code> (<code>active_set</code> <code>[1, 2]</code>, <code>[1, 2]</code>, <code>[0, 2]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>, <code>[1, 2, 3, 4]</code>; <code>maximizer_in_active_set: true</code> on 6/6 compounds).</li>
+<li>Added <code>--self-test</code> / <code>--selftest</code> to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp_confinement_nf_forcing.py"><code>computations/lp_confinement_nf_forcing.py</code></a> and regression test <code>test_lp_confinement_nf_forcing_witness_passes_verify_dual_present</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_lp_dual_null_hardening.py"><code>tools/pyhecke/tests/test_lp_dual_null_hardening.py</code></a> (<code>9 passed</code>).</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a> merge and owner review.</li>
 </ul>
 <p>Verified on origin/main (8ec51e68547): lp_confinement_nf_forcing.py and lp-confinement-nf-forcing.witness.json (allPassed: true) fixed + --self-test passing verify_dual_present (b9416b82d03, exit 0).</p>
 

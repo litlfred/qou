@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <code>m015</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <code>m015</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T07:00:00Z">2026-08-10 07:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T07:00:00Z">2026-08-10 07:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The successor to <code>glnl</code>, which delivered 312 Lean theorems across 19 manifolds at shape
+<p>The successor to <a href="../glnl/"><code>glnl</code></a>, which delivered 312 Lean theorems across 19 manifolds at shape
 field degrees 2–6 and is <strong>completed</strong> for that scope. Three things it deliberately did
 not do.</p>
 <h2>1. Degrees 7–14</h2>
@@ -1255,13 +1255,13 @@ not do.</p>
 </tr>
 </tbody>
 </table>
-<p><code>scripts/gen-gluing-lean.py</code> handles them in principle — the method does not care about
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/gen-gluing-lean.py"><code>scripts/gen-gluing-lean.py</code></a> handles them in principle — the method does not care about
 degree. What grows is the <strong>cofactor size</strong>: each edge equation's certificate is
 <code>(LHS − RHS)/P</code>, and at degree 14 with 16 equations the emitted <code>linear_combination</code>
 terms get large. Measure before committing to it; a file that takes an hour to compile is
 worse than no file.</p>
 <h2>2. Cusp equations</h2>
-<p><code>glnl</code> covered <strong>edge</strong> equations only, because those have non-negative exponents and
+<p><a href="../glnl/"><code>glnl</code></a> covered <strong>edge</strong> equations only, because those have non-negative exponents and
 clear to a polynomial identity. Cusp equations carry <strong>negative</strong> exponents — 5₂'s are
 <code>[-1,0,0, 0,0,1, 0,0,0]</code> and <code>[2,0,-3, 1,0,-2, 0,0,1]</code> — so they need each parameter's
 inverse as an explicit polynomial in <code>θ</code> (available: the parameters are units in
@@ -1269,20 +1269,20 @@ inverse as an explicit polynomial in <code>θ</code> (available: the parameters 
 plus <code>zpow</code> handling in the statement.</p>
 <p>Route 75 verifies all cusp equations symbolically in Python. Lean does not.</p>
 <h2>3. Wire the generated theorems to <code>SatisfiesEdgeEquations</code></h2>
-<p><code>glnl</code>'s own bean asked for this and it was not done: the generated theorems are
+<p><a href="../glnl/"><code>glnl</code></a>'s own bean asked for this and it was not done: the generated theorems are
 <strong>standalone</strong>, when <code>QOU/MathlibExt/IdealTriangulation.lean</code> already has <code>GluingData n e</code>
 and <code>SatisfiesEdgeEquations</code>. Landing them as instances of that structure turns the
 generated file from a parallel pile of identities into <strong>certification of the corpus's
 existing triangulation objects</strong>, which is what makes it compose with
 <code>FiveTwoVolumeConstant</code>, <code>FigureEightTriangulation</code> and the volume functor.</p>
-<p>Note the flat-shape generalisation from <code>m015</code>: <code>SatisfiesEdgeEquations</code> currently lives
+<p>Note the flat-shape generalisation from <a href="../m015/"><code>m015</code></a>: <code>SatisfiesEdgeEquations</code> currently lives
 on <code>IdealTriangulation</code>, which carries <code>im_pos</code>. <code>QOU/Knot/FlatTetrahedra.lean</code> added
 <code>ShapedTriangulation.SatisfiesEdgeEquations</code> over possibly-flat shapes. Wiring should
 target the <strong>weaker</strong> one — the generated identities hold for an arbitrary root of the
 minimal polynomial, which is exactly the flat-tolerant setting, and pinning them to
 <code>im_pos</code> would re-import a hypothesis the proofs do not use.</p>
 <h2>Method, unchanged and known to work</h2>
-<p>Verbatim from <code>glnl</code>, because it held up: state each identity for an <strong>arbitrary root</strong> of
+<p>Verbatim from <a href="../glnl/"><code>glnl</code></a>, because it held up: state each identity for an <strong>arbitrary root</strong> of
 the minimal polynomial (the verification lives in <code>ℚ[x]/(P)</code>, so it holds at every root,
 which sidesteps root selection); prove non-vanishing by Bézout certificate; prove each
 cleared edge equation by one <code>linear_combination</code> with a cofactor from exact polynomial
@@ -1293,7 +1293,7 @@ be code-generated.</p>
 <p>Sorry-free, standard axioms.</p>
 <h3>The bridge, proved once instead of per knot</h3>
 <p><code>GeneratedGluing</code> proves identities in <strong>cleared</strong> form; <code>SatisfiesEdgeEquations</code> is in
-<strong>product</strong> form. The passage between them is exactly the <code>field_simp</code> step <code>glnl</code>
+<strong>product</strong> form. The passage between them is exactly the <code>field_simp</code> step <a href="../glnl/"><code>glnl</code></a>
 refused to code-generate. Doing it <strong>once, generically</strong>, removes the problem entirely:</p>
 <table>
 <thead>
@@ -1391,8 +1391,8 @@ the generator can emit it. Recommend the <code>∏</code>-form change above firs
 <p><code>QOU/Knot/GeneratedCertified.lean</code> — <strong>16 <code>SatisfiesEdgeEquations</code> certifications</strong>,
 machine-generated from the <code>SixOneCertified</code> template, sorry-free on standard axioms:
 4₁ 5₂ 7₂ 6₂ 8₂₀ 9₄₂ 7₄ 12n242 v3227 s776 m371 7₇ 8₂₁ 6₃ 7₃ 8₁. Emitter added to
-<code>scripts/gen-gluing-lean.py</code> as <code>emit_certification</code>.</p>
-<p>The generated identities from <code>glnl</code> are no longer standalone: each now certifies a
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/gen-gluing-lean.py"><code>scripts/gen-gluing-lean.py</code></a> as <code>emit_certification</code>.</p>
+<p>The generated identities from <a href="../glnl/"><code>glnl</code></a> are no longer standalone: each now certifies a
 <code>ShapedTriangulation</code> the rest of the corpus can consume.</p>
 <h3>⚠ My proposed "generator improvement" was WRONG, and I checked before building on it</h3>
 <p>The previous entry recommended emitting the cleared identity as a <code>Finset</code> product to

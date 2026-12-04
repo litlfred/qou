@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T15:55:10Z">2026-08-02 15:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:23Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-qqlr/">W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier &amp; Delta_lambda Stokes A_omega=3</a> <code>qou-qqlr</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-qqlr/">W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier &amp; Delta_lambda Stokes A_omega=3</a> <a href="../qou-qqlr/"><code>qou-qqlr</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1235,9 +1235,9 @@ the title's diagnostic was its whole content, so this is most of it.</p>
 <p><strong>The citation does not match the witness.</strong> The title asserts <em>"per-isotope
 error ∝ inter-nucleon arc count R²=0.83 (vs signed-h R²=0.26) = the extensive
 ∝A signature"</em>. The same sentence is in
-<code>docs/audits/2026-08-02-deltalambda-value-proved-downstream-and-additive-term.md</code>
-§4 and in <code>brings-surface/inter-nucleon-channel-color-tube.md:34</code>, which names
-the source: <code>computations/low-isotope-sign-flip-diagnostic.witness.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-deltalambda-value-proved-downstream-and-additive-term.md"><code>docs/audits/2026-08-02-deltalambda-value-proved-downstream-and-additive-term.md</code></a>
+§4 and in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md#L34"><code>brings-surface/inter-nucleon-channel-color-tube.md:34</code></a>, which names
+the source: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/low-isotope-sign-flip-diagnostic.witness.json"><code>computations/low-isotope-sign-flip-diagnostic.witness.json</code></a>.</p>
 <p>Read it. The string <code>0.83</code> occurs <strong>zero</strong> times. What it records:</p>
 <table>
 <thead>
@@ -1302,7 +1302,7 @@ claim is about the witness as committed today, which is what a reader following
 the citation finds.</p>
 <p><strong>Re-scope.</strong> The premise "the missing object is an additive extensive term,
 localized to the inter-nucleon channel" is not supported by the evidence this
-bean cites. Companion finding the same day (PR #6271, bean <code>qou-brng</code>): for the
+bean cites. Companion finding the same day (<a href="https://github.com/litlfred/qou/pull/6271">PR #6271</a>, bean <a href="../qou-brng/"><code>qou-brng</code></a>): for the
 chain assembly the extensive framing does not apply at all — B_model is affine
 in (Z,N), B/A converges, and the shortfall is a SHAPE mismatch whose missing
 piece is the Z(Z−1) Coulomb multiplicity that
@@ -1311,7 +1311,7 @@ counts cannot supply. Retitle to the Z(Z−1) + A^{1/3} target, or close as
 superseded.</p>
 <p>Corrected in the same PR: the audit §4 paragraph (struck through, with what the
 source actually says) and the content block's claim. Probe:
-<code>computations/probes/arc_count_diagnostic_degeneracy_probe.py</code> (6/6, exact
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/arc_count_diagnostic_degeneracy_probe.py"><code>computations/probes/arc_count_diagnostic_degeneracy_probe.py</code></a> (6/6, exact
 rational arithmetic, no float64).</p>
 <h2>2026-09-04 — the colour tube now has a NUMBER, and a structural obstruction</h2>
 <p><code>qbeta_strand_multiplicity_probe.py</code> (7/7). Three crossings on three independent
@@ -1320,7 +1320,7 @@ supports), and the additive law's coefficient becomes <code>8.77274 MeV/nucleon<
 against a measured peak <code>B/A</code> of <code>8.79456</code> at <code>A = 62</code> — <strong>0.25 %</strong>. The required
 factor is 3.0075 and the strand count is 3.</p>
 <p>So this bean's conjecture, if true, closes the extensive-term magnitude gap
-(<code>qou-ib3g</code>) with no free parameter.</p>
+(<a href="../qou-ib3g/"><code>qou-ib3g</code></a>) with no free parameter.</p>
 <p><strong>Two obstructions, both new here:</strong></p>
 <ol>
 <li><strong>The existing <code>m_pp</code>/<code>m_pn</code>/<code>m_nn</code> parameter is NOT it.</strong> It repeats the same
@@ -1334,7 +1334,7 @@ apart; reaching them needs a braid, not the single <code>sigma_{3k+2}</code> emi
 That is checkable without building the tube, and it is what the <code>b -> b^3</code> claim
 rests on entirely.</p>
 <h2>2026-09-04 (later) — assumption (a) DISCHARGED: <code>tr_M</code> does factorise. The obstruction is now a LAYOUT CONFLICT.</h2>
-<p><code>computations/qbeta/qbeta_disjoint_support_factorisation_probe.py</code> (7/7), at
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_disjoint_support_factorisation_probe.py"><code>computations/qbeta/qbeta_disjoint_support_factorisation_probe.py</code></a> (7/7), at
 40 dps through <code>build_seminormal_matrices_mp</code> (the exact-precision builder, not
 the float64 <code>chi_lambda_of_word</code> kernel).</p>
 <p><strong>The result.</strong> With <code>W = s0 s1 s0</code> on block <code>{0,1}</code> and <code>W' = s3 s4 s3</code> on
@@ -1365,7 +1365,7 @@ three strands ADJACENT — <code>atom_braid_word_3A</code>'s <code>base_g0 = 3k<
 <p>That is sharper than the previous probe's "distance 3 apart", and it is a
 construction question with a definite answer rather than an open assumption.</p>
 <h2>2026-09-04 (third) — SETTLED: no strand ordering carries the colour tube</h2>
-<p><code>computations/qbeta/qbeta_layout_conflict_probe.py</code> (5/5), exhaustive — not
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_layout_conflict_probe.py"><code>computations/qbeta/qbeta_layout_conflict_probe.py</code></a> (5/5), exhaustive — not
 sampled — over all <code>(3A)!</code> orderings, plus
 <code>folio/quantum-observable-universe/lean/QOU/Hecke/LayoutConflict.lean</code> for
 general <code>A</code>.</p>
@@ -1396,10 +1396,10 @@ and <code>b -> b^3</code> is not exact). Both are larger constructions.</p>
 <p><strong>And the deficit is now one statement:</strong> the canonical layout realises one third
 of a colour-complete interface, and the missing scale factor against the peak
 <code>B/A</code> is 3.0075. Same 3 — a restatement, not a derivation. <code>E_0</code> is still CAL-1
-and <code>qou-59j5</code>'s normaliser family still spans 1.33x.</p>
+and <a href="../qou-59j5/"><code>qou-59j5</code></a>'s normaliser family still spans 1.33x.</p>
 <h2>2026-09-05 — synthesis landed; this bean is the surviving mechanism gap</h2>
 <p>The arc is written up at
-<code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code>. This bean is §6 item 4:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-binding-law-arc-synthesis.md"><code>docs/audits/2026-09-05-binding-law-arc-synthesis.md</code></a>. This bean is §6 item 4:
 the factor of 3 is the strand count, <code>tr_M</code> cooperates exactly, and no strand
 ordering carries the colour tube. Both escape routes remain named and untaken —
 drop contiguity (intra-nucleon crossings become conjugated braids), or drop
@@ -1409,7 +1409,7 @@ single-generator couplings (and <code>b -> b^3</code> stops being exact).</p>
 <ol>
 <li>
 <p><strong>"PR pending" is stale — both durable artifacts are corrected.</strong>
-<code>brings-surface/inter-nucleon-channel-color-tube.md:34</code> now reports
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md#L34"><code>brings-surface/inter-nucleon-channel-color-tube.md:34</code></a> now reports
 <code>R² = 0.2653</code> and <code>R² = 0.0018</code>, quotes the witness's own <strong>weak</strong> verdict,
 states in terms that it does <strong>not</strong> establish the per-arc claim, and adds
 both degeneracy cautions (arc count <code>= A − 1</code>, so the fit scores exactly
@@ -1417,7 +1417,7 @@ what bare <code>A</code> scores; and <code>R²(B ~ A−1) = 0.9943</code> over 2
 with no model at all). <code>docs/audits/2026-08-02-...-additive-term.md</code> carries
 its correction inline at :134 with the shallow-clone caveat at :157.
 Re-confirmed independently: <code>0.83</code> occurs <strong>zero</strong> times in
-<code>computations/low-isotope-sign-flip-diagnostic.witness.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/low-isotope-sign-flip-diagnostic.witness.json"><code>computations/low-isotope-sign-flip-diagnostic.witness.json</code></a>.</p>
 </li>
 <li>
 <p><strong>The TITLE still asserted the refuted diagnostic</strong>, as a positive finding
@@ -1426,9 +1426,9 @@ signed-h R²=0.26) = the extensive ∝A signature"</em>), with the refutation
 visible only after opening the body. Retitled.</p>
 </li>
 </ol>
-<p><strong>Why retitle here when <code>qou-e9pp</code>'s stale "~700" was deliberately left alone
+<p><strong>Why retitle here when <a href="../qou-e9pp/"><code>qou-e9pp</code></a>'s stale "~700" was deliberately left alone
 this same session</strong> — the two cases are not alike, and the distinction is the
-point. <code>qou-e9pp</code>'s figure is <strong>stale</strong> (700 against a decided population of
+point. <a href="../qou-e9pp/"><code>qou-e9pp</code></a>'s figure is <strong>stale</strong> (700 against a decided population of
 559–628); its title still points at a real thing. This one asserted numbers
 that <strong>do not exist in the source it cites</strong>, in support of a conclusion that
 source's own verdict contradicts. Staleness in a citation handle is tolerable;
@@ -1443,21 +1443,21 @@ the conjecture.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<code>cfc03c4131df1ea758c17554768f2274e708f38b</code>, Commit 1 <code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<a href="https://github.com/litlfred/qou/commit/cfc03c4131df1ea758c17554768f2274e708f38b"><code>cfc03c4131df1ea758c17554768f2274e708f38b</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd"><code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
 <p>Claimed by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, 2026-11-23)</p>
 <p>Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16, session ): formalizing ColourReconnectionStokesAssembly.lean + 80-dps probe w4_colour_reconn_stokes_aomega.</p>
-<h2>W4 Progress 2026-11-23 (Worker 16 — PR litlfred/qou#9221, Issue litlfred/qou#9220, head cc9bf82aa8b)</h2>
+<h2>W4 Progress 2026-11-23 (Worker 16 — PR <a href="https://github.com/litlfred/qou/issues/9221">litlfred/qou#9221</a>, Issue <a href="https://github.com/litlfred/qou/issues/9220">litlfred/qou#9220</a>, head cc9bf82aa8b)</h2>
 <ul>
-<li>Formalized the inter-nucleon hidden-colour / colour-reconnection carrier in <code>QOU/Nuclear/ColourReconnectionStokesAssembly.lean</code> (<code>0 sorry</code>, <code>0 custom axioms</code>):
+<li>Formalized the inter-nucleon hidden-colour / colour-reconnection carrier in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/ColourReconnectionStokesAssembly.lean"><code>QOU/Nuclear/ColourReconnectionStokesAssembly.lean</code></a> (<code>0 sorry</code>, <code>0 custom axioms</code>):
 <ul>
 <li>Exact $\mathrm{SU}(3)_c$-singlet subspace dimensions $\dim S^{[A,A,A]} = 1, 5, 42, 462$ (yielding $0, 4, 41, 461$ hidden-colour reconnection channels beyond $|\mathbf{1}^A\rangle$, <code>su3SingletDim_light_nuclei</code>).</li>
 <li>Exact $6q$ $\mathcal{U}_q(\mathfrak{sl}_3)$ braiding overlap $q^3/[3]_q$, hidden-colour norm-squared $v_q^2 = [2]_q[4]_q/[3]_q^2$, attractive $q$-Fierz eigenvalue $-[4]_q/(2[3]_q)$ (<code>sixQuark_R23_overlap</code>, <code>qFierz_charPoly_roots</code>), and strict multi-channel / $O(v^4)$ Schur-complement binding bounds (<code>multiChannel_schur_rayleigh_lt</code>, <code>colourReconnection_lowers_ground_energy</code>).</li>
 </ul>
 </li>
-<li>Pre-registered 80-dps evaluation in <code>computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json</code> (<code>q0Anchor = "proton"</code>):
+<li>Pre-registered 80-dps evaluation in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json"><code>computations/probes/w4_colour_reconn_stokes_aomega/w4_colour_reconn_stokes_aomega_probe.witness.json</code></a> (<code>q0Anchor = "proton"</code>):
 <ul>
 <li>Directly tests <code>OPEN Q</code> on $A=4$ scaling without degenerate arc-count fits: nearest-neighbour chain Fierz coupling (<code>V1</code>) scales strictly as $(A-1) = 1 : 2.003 : 3.006$, whereas complete-graph $K_A$ colour-exchange (<code>V2</code>) exhibits genuine multi-pair hidden-colour coherence in the $462\mathrm{D}$ $12q$ singlet space, reaching $1 : 2.564 : 7.293$ (<code>G1</code>) and $1 : 2.254 : 6.397$ (<code>G2</code>), exceeding naive pairwise $\binom{A}{2} = 1 : 3 : 6$ at $A=4$ (<code>7.293 > 6</code>, <code>6.397 > 6</code>) while still falling $\sim 1.75\text{–}1.99\times$ short of the empirical $12.72\times$ ${}^4\mathrm{He}/{}^2\mathrm{H}$ jump without $\mathrm{SU}(4)$ spin-isospin Wigner $[4]$ symmetry weighting.</li>
 </ul>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-28T06:54:32Z">2026-06-28 06:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:30:00Z">2026-11-15 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Progress 2026-06-28:</strong> young_qdim shared module merged (#2952). Migrated 3/7 probes to import from it, verified equivalent (lever1_binding_habiro_qexponential re-run → byte-identical L_m; lever1_qholonomic_kernel_fit + lever1_qholonomic_order3_fit use only q+S, proven-identical via S(3)=(q+1)²/q). Remaining 4 have per-probe quirks (lever1_qinvolution_kernel_test: qint_asym; binding_qaskey_product_probe: qpoch; wlambda_identity_i_structure_probe: classical f_lambda; lever1_lw_depth2: pre-existing) — partial migration (symmetric machinery only), follow-on.</p>
+<p><strong>Progress 2026-06-28:</strong> young_qdim shared module merged (<a href="https://github.com/litlfred/qou/issues/2952">#2952</a>). Migrated 3/7 probes to import from it, verified equivalent (lever1_binding_habiro_qexponential re-run → byte-identical L_m; lever1_qholonomic_kernel_fit + lever1_qholonomic_order3_fit use only q+S, proven-identical via S(3)=(q+1)²/q). Remaining 4 have per-probe quirks (lever1_qinvolution_kernel_test: qint_asym; binding_qaskey_product_probe: qpoch; wlambda_identity_i_structure_probe: classical f_lambda; lever1_lw_depth2: pre-existing) — partial migration (symmetric machinery only), follow-on.</p>
 <p><strong>2026-06-28:</strong> lever1_lw_depth2 migrated (lw via S). 4/7 probes now migrated; remaining 3 (qinvolution qint_asym, qaskey qpoch, wlambda f_lambda) are symmetric-only partials — follow-on.</p>
 <p><strong>2026-06-28 (cont.):</strong> lever1_qinvolution_kernel_test migrated — symmetric machinery (qint/qfact/dim_q/partitions/S) now imported from young_qdim; the probe-specific qint_asym (Gaussian) kept local. Verified: probe re-run → witness BYTE-IDENTICAL (stored values are q0 numeric evals + sp.factor canonical strings, form-independent). Source −35 lines (10 ins / 45 del). <strong>5/7 migrated</strong>; remaining 2 symmetric-only partials: binding_qaskey_product_probe (qpoch), wlambda_identity_i_structure_probe (classical f_lambda).</p>
 <p><strong>2026-06-28 (cont.):</strong> binding_qaskey_product_probe migrated — qint/qfact/dim_q/partitions/S from young_qdim; qpoch (q-Pochhammer) kept local. Witness BYTE-IDENTICAL (stores booleans + sp.factor strings). Source −35 lines. <strong>6/7 migrated</strong>; remaining 1: wlambda_identity_i_structure_probe (entangles classical f_lambda with partitions/hook — needs care, follow-on).</p>

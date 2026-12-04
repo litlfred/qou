@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T19:18:13Z">2026-08-25 19:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:26Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1392,7 +1392,7 @@ volume-conjecture result, and neither closes 8₁₁.</p>
 <p><strong>Ohtsuki &#x26; Takata</strong> (note <strong>both</strong> authors — the ingest's <code>structure.json</code>
 <code>authors_raw</code> named only Ohtsuki and has been corrected; <code>docinfo.Author</code> in
 the same file had both). Theorem 1.1, verbatim from
-<code>library/download-1/</code>:</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/library/download-1"><code>library/download-1/</code></a>:</p>
 <blockquote>
 <p>Let K be any two-bridge knot, and let D be an appropriate parameterized
 diagram of K. Then ω₂(D) = ± τ(K)/(2√−1), where τ(K) is the twisted
@@ -1447,12 +1447,12 @@ outside their search (their Remark D.14 still covers its geometric root).</p>
 by computer: proving the Andersen–Kashaev volume conjecture for 42,000 knots</em>
 (arXiv:2512.17437) proves its conjecture for all knots with ≤ 12 crossings,
 which nominally includes 8₁₁. It is the <strong>Andersen–Kashaev</strong> VC for the
-Teichmüller TQFT, not the coloured Jones at <code>e^{2πi/N}</code>. <code>references.bib</code>
+Teichmüller TQFT, not the coloured Jones at <code>e^{2πi/N}</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>
 already carries this scope warning for a neighbouring Chen–Yang result; it
 needs to be stated <em>at</em> the 8₁₁ row, or a future agent will close 8₁₁ wrongly
 off the headline.</p>
 <p><strong>Two side-findings that do land.</strong> (a) Garoufalidis–Yoon's worked 6₁ example
-validates <code>computations/one_loop_torsion.py</code> against published digits — the
+validates <a href="https://github.com/litlfred/qou/blob/HEAD/computations/one_loop_torsion.py"><code>computations/one_loop_torsion.py</code></a> against published digits — the
 corpus computes τ_DG(6₁) = −0.487465163217 + 1.73804539712i against their
 printed 0.487465 + 1.738045i, 6/6 digits, ±. (b) τ_DG and τ_OT are
 <strong>reciprocals</strong> (|τ_DG|·|τ_OT| = 1 to 11 digits), so the corpus's
@@ -1464,24 +1464,24 @@ Kashaev asymptotic prefactor for 8₁₁ is the part that stays open.</p>
 <p><strong>Status: unchanged. 8₁₁ remains the corpus's load-bearing open VC instance.</strong></p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (PR #8245, status: in-progress)</h2>
+<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (<a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a>, status: in-progress)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR #8245 (<code>dea5885f0b662330ff1d63757512b50427bbc370</code>): formalized <code>fermat_mod_nine_returns_pivot_on_units_and_zero_on_divisors</code>, <code>fermat_fails_on_non_pm_one_units_mod_nine_and_fifteen</code>, and <code>boundary_unit_self_inverse_identity</code> in <code>QOU/QBeta/CompositeModulusFermatAndFiveTwoChiralityFrame.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), proving why composite Fermat inversion fails at <code>N = 9, 15</code> on non-<code>+/-1</code> units while coinciding with extended-Euclid on <code>+/-1</code> Whitehead face-incidence pivots.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a> (<a href="https://github.com/litlfred/qou/commit/dea5885f0b662330ff1d63757512b50427bbc370"><code>dea5885f0b662330ff1d63757512b50427bbc370</code></a>): formalized <code>fermat_mod_nine_returns_pivot_on_units_and_zero_on_divisors</code>, <code>fermat_fails_on_non_pm_one_units_mod_nine_and_fifteen</code>, and <code>boundary_unit_self_inverse_identity</code> in <code>QOU/QBeta/CompositeModulusFermatAndFiveTwoChiralityFrame.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), proving why composite Fermat inversion fails at <code>N = 9, 15</code> on non-<code>+/-1</code> units while coinciding with extended-Euclid on <code>+/-1</code> Whitehead face-incidence pivots.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
-<h2>Round 71 Progress (<code>litlfred/qou#8246</code>)</h2>
+<h2>Round 71 Progress (<a href="https://github.com/litlfred/qou/issues/8246"><code>litlfred/qou#8246</code></a>)</h2>
 <ul>
 <li><strong>Lean module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/StrandNormalizationChiralityAndMagnusBridgeBrick.lean</code> (<code>eight_eleven_two_bridge_treewidth_and_strand_normalization_scaling</code>)</li>
 <li><strong>Summary</strong>: Proved planar strand-normalization recurrence <code>N_3 = w0^2 != 0</code> for <code>w0 != 0</code> and the <code>8_{11} = S(27, 10)</code> two-bridge continued-fraction identity <code>27 / 10 = 2 + 1 / (1 + 1 / (2 + 1 / 3))</code>.</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/strand_normalization_chirality_and_magnus_bridge_brick_probe.py</code> -> <code>computations/probes/strand-normalization-chirality-and-magnus-bridge-brick.witness.json</code> (<code>scriptCommitSha: bf27f37259a48fea2b98340ccf2912cea35c83cc</code>, PR head <code>641d009e3ad3b5a36bfab308cf07ceb158eb2c62</code>)</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/strand_normalization_chirality_and_magnus_bridge_brick_probe.py</code> -> <code>computations/probes/strand-normalization-chirality-and-magnus-bridge-brick.witness.json</code> (<code>scriptCommitSha: bf27f37259a48fea2b98340ccf2912cea35c83cc</code>, PR head <a href="https://github.com/litlfred/qou/commit/641d009e3ad3b5a36bfab308cf07ceb158eb2c62"><code>641d009e3ad3b5a36bfab308cf07ceb158eb2c62</code></a>)</li>
 <li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8246">https://github.com/litlfred/qou/pull/8246</a> (<code>status: in-progress</code> pending merge)</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8246 (<code>QOU/QBeta/StrandNormalizationChiralityAndMagnusBridgeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8246 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8246">PR #8246</a> (<code>QOU/QBeta/StrandNormalizationChiralityAndMagnusBridgeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8246">PR #8246</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability review (wave-2, owner instruction to review older beans against current rulings)</h2>
 <p>Title restated; old title: 'OPEN: 8_11 (triton knot-ID) KVC is not in Murakami 3.3 - Ohtsuki machinery stops at 6 crossings, this is a paper'</p>
-<p><strong>Restated: the physics motivation is obsolete; the mathematics is not.</strong> This bean was opened for 8_11 as the triton's knot. That assignment is <code>ATOM_ASSIGN</code> in <code>computations/mass_table_ppb.py</code> (3H -> 8_11, census-assigned), which the owner ruled out on 2026-09-05 ("NO knot-selection routes allowed", <code>docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md</code>: choosing a census knot whose volume matches B_AME is fitting by selection). The bean itself already said so (2026-08-25: "QOU BARELY NEEDS IT ... circular"). What survives is a pure question: the Kashaev volume conjecture for 8_11, with the convention problem (1184 distinct values over 1200 strand/face choices at N = 7) and the generalisation of <code>norm_weightblock</code> beyond 3 strands. No current ruling (strand colour, b = −qX, convention D, photon norm 1, block-level U(1)_em) touches it. It no longer has a QOU consumer, so it belongs with the volume-conjecture work at low priority. The PR #8246 note above does not discharge it.</p>
+<p><strong>Restated: the physics motivation is obsolete; the mathematics is not.</strong> This bean was opened for 8_11 as the triton's knot. That assignment is <code>ATOM_ASSIGN</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_table_ppb.py"><code>computations/mass_table_ppb.py</code></a> (3H -> 8_11, census-assigned), which the owner ruled out on 2026-09-05 ("NO knot-selection routes allowed", <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md"><code>docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md</code></a>: choosing a census knot whose volume matches B_AME is fitting by selection). The bean itself already said so (2026-08-25: "QOU BARELY NEEDS IT ... circular"). What survives is a pure question: the Kashaev volume conjecture for 8_11, with the convention problem (1184 distinct values over 1200 strand/face choices at N = 7) and the generalisation of <code>norm_weightblock</code> beyond 3 strands. No current ruling (strand colour, b = −qX, convention D, photon norm 1, block-level U(1)_em) touches it. It no longer has a QOU consumer, so it belongs with the volume-conjecture work at low priority. The <a href="https://github.com/litlfred/qou/pull/8246">PR #8246</a> note above does not discharge it.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>RESCOPE.</strong> triton = 8_11 is census selection, ruled out 2026-09-05 (no knot-selection); restated to the pure 8_11 KVC question, no QOU consumer.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

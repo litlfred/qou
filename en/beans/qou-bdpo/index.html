@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>OPEN, for the author. Now that BlochWignerD is typed UpperHalfPlane -> R (qou-rj44), the opaque can be discharged as</p>
+<p>OPEN, for the author. Now that BlochWignerD is typed UpperHalfPlane -> R (<a href="../qou-rj44/">qou-rj44</a>), the opaque can be discharged as</p>
 <pre><code>noncomputable def BlochWignerD (z : H) : R := QOU.Archimedean.BlochWigner_lob (z : C)
 </code></pre>
 <p>turning a permanent black box into a definition the corpus already owns. Under the OLD R -> R typing this was impossible: any such wiring hit BlochWigner_lob_ofReal and forced volume = 0.</p>
-<p>WHAT IT BUYS. The class stops being conditional on an uninterpreted symbol. It is non-vacuous: 3*D(y_+) = Vol(5_2) at the 5_2 saddle shape, matched to 20 digits (bean qou-ma3u), and D(y_+) = 0.9427073627769277209 is nonzero.</p>
+<p>WHAT IT BUYS. The class stops being conditional on an uninterpreted symbol. It is non-vacuous: 3*D(y_+) = Vol(5_2) at the 5_2 saddle shape, matched to 20 digits (bean <a href="../qou-ma3u/">qou-ma3u</a>), and D(y_+) = 0.9427073627769277209 is nonzero.</p>
 <p>WHAT IT COSTS. An import of QOU.Archimedean.BlochWignerLobachevsky into a file whose header says the siblings are built self-contained (that note is about cross-SIBLING content-block imports, not library modules - but the author set the policy). It also changes what the conjecture ASSERTS: pole_cusp_matched stops saying 'volume equals some opaque D at the shape' and starts saying 'volume equals Milnor's Lambda-sum at the shape', which is a stronger and more falsifiable claim.</p>
 <p>WHAT IT RISKS. Nothing computational - no witness, no number, no producer touches this file. The risk is definitional: if the intended D is not the Lobachevsky form (e.g. the deformed complex volume for the bar-odd leg, conj:binding-qbeta-complex-volume), pinning it here would be wrong.</p>
 <p>DEFAULT IF NOTHING IS DONE. The opaque stays; the class is correctly typed and honestly open, and the file's docstring already records the option. Nothing breaks.</p>

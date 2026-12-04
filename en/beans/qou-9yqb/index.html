@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <code>qou-mhj9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <a href="../qou-mhj9/"><code>qou-mhj9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <code>qou-mhj9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mhj9/">Session: binding magnitude attack vectors — vector triage, V1 depth prune, V0 alpha</a> <a href="../qou-mhj9/"><code>qou-mhj9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T03:16:24Z">2026-08-30 03:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T07:48:22Z">2026-08-30 07:48 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 "a_D^(n+d) = SUM_{j&#x3C;d} c_j a_D^(n+j), with <strong>n-independent</strong> kernel c, for
 every n", d &#x3C;= rank V &#x3C;= 2g = 8, derived by Cayley-Hamilton on the
 jet-prolongation operator M acting on the Gauss-Manin period space V.</p>
-<p>(2) PR #6052 branch claude/arithmetic-upgrade-pending-543abd,
+<p>(2) <a href="https://github.com/litlfred/qou/pull/6052">PR #6052</a> branch claude/arithmetic-upgrade-pending-543abd,
 QOU/Mass/SWPeriodSuperExponential.lean (sorry-free):
 involution_ratio_unbounded    -- I leaves EVERY geometric class
 factorial_le_involution_two_mul -- n! &#x3C;= I(2n)
@@ -1252,11 +1252,11 @@ c. the "n-independent" in (1).</p>
 <p>(2)'s ARITHMETIC is solid and elementary: involution_ratio_unbounded follows from
 the recurrence by omega. But (2)'s IDENTIFICATION is not proved -- their own
 docstring says Sum_{lam|-n} f^lam = I(n) (RSK) "is open in the corpus", beans
-qou-m3xr and qou-jlam, both todo, both blocked on the missing Mathlib
+<a href="../qou-m3xr/">qou-m3xr</a> and <a href="../qou-jlam/">qou-jlam</a>, both todo, both blocked on the missing Mathlib
 StandardYoungTableau layer. So route (a) is the cheapest suspect BY THEIR OWN
 SCOPE NOTE, not by my preference.</p>
 <h2>Relation to what already landed</h2>
-<p>Merged #6059 QOU/MassTheory/BodyOrderRecurrenceDepth.no_equivariant_prolongation
+<p>Merged <a href="https://github.com/litlfred/qou/issues/6059">#6059</a> QOU/MassTheory/BodyOrderRecurrenceDepth.no_equivariant_prolongation
 already recorded that something in this cluster must give, via a DIFFERENT route
 (Schur on H1(Bring) = W_(4,1)^+2 forces d &#x3C;= 2 against a proved d >= 3). This is
 a SECOND independent crack in the same proposition, arrived at from growth rather
@@ -1268,12 +1268,12 @@ in trouble.</p>
 and pair it with a super-exponential hypothesis to give False. That converts this
 bean from an argument into a machine-checked incompatibility. It does NOT decide
 which of (a)/(b)/(c) is wrong -- that is a corpus judgement.</p>
-<p>NOT MINE TO RESOLVE: (2) belongs to #6052. Flagged to them on that PR
+<p>NOT MINE TO RESOLVE: (2) belongs to <a href="https://github.com/litlfred/qou/issues/6052">#6052</a>. Flagged to them on that PR
 (issuecomment-5466412367); they were told explicitly I had not read their Lean at
 the time. This bean records the verification I have since done.</p>
 <h2>LANDED + a CORRECTION TO MY OWN ARGUMENT (2026-08-30)</h2>
 <blockquote>
-<p><strong>SUPERSEDED 2026-08-30 (PR #6088, Copilot review) — the artifacts named in
+<p><strong>SUPERSEDED 2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6088">PR #6088</a>, Copilot review) — the artifacts named in
 this block DO NOT EXIST.</strong> <code>QOU/MassTheory/FixedDepthGrowthBound.lean</code> and its
 <code>abs_le_geometric</code> / <code>not_factorial_growth</code> were DELETED, not merged — see the
 two sections below. The live artifacts are:</p>
@@ -1292,8 +1292,8 @@ two sections below. The live artifacts are:</p>
 <td><code>exists_exponential_bound</code>, <code>not_isConstKernelRec_of_superExponential</code>, <code>not_superExponential_of_isConstKernelRec</code></td>
 </tr>
 <tr>
-<td>factorial => super-exponential (the bridge #6101 withdrew)</td>
-<td><code>QOU/MassTheory/FactorialSuperExponential.lean</code></td>
+<td>factorial => super-exponential (the bridge <a href="https://github.com/litlfred/qou/issues/6101">#6101</a> withdrew)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/FactorialSuperExponential.lean"><code>QOU/MassTheory/FactorialSuperExponential.lean</code></a></td>
 <td><code>superExponential_of_factorial_le</code>, <code>not_isConstKernelRec_of_factorial_le</code></td>
 </tr>
 </tbody>
@@ -1321,7 +1321,7 @@ as well, which the ratio statement alone does not supply.</p>
 genuine lower bound and does contradict the geometric one. So the incompatibility
 is real, but it rests on the factorial bound, NOT on the ratio bound. The Lean
 proves the version that survives.</p>
-<p>This matters for what to tell #6052: the load-bearing half of their file, for
+<p>This matters for what to tell <a href="https://github.com/litlfred/qou/issues/6052">#6052</a>: the load-bearing half of their file, for
 this purpose, is factorial_le_involution_two_mul -- not involution_ratio_unbounded.</p>
 <h3>What is still NOT settled</h3>
 <p>Which premise is false. One of: the identification a_D^(n) = I(n)/n; that
@@ -1329,8 +1329,8 @@ a_D^(n) = phi(M^n v_0) for a FIXED finite-rank M; or the n-independence of the
 kernel. Note I(n+2) = I(n+1) + (n+1)I(n) is depth 2 with an n-DEPENDENT
 coefficient, consistent with everything here and inconsistent with the
 proposition. Corpus judgement, not mine to make unilaterally.</p>
-<h2>SUPERSEDED ON MAIN 2026-08-30 — #6101 landed a stronger version</h2>
-<p>My FixedDepthGrowthBound.lean was DELETED rather than merged. #6101 (merged
+<h2>SUPERSEDED ON MAIN 2026-08-30 — <a href="https://github.com/litlfred/qou/issues/6101">#6101</a> landed a stronger version</h2>
+<p>My FixedDepthGrowthBound.lean was DELETED rather than merged. <a href="https://github.com/litlfred/qou/issues/6101">#6101</a> (merged
 06:42) landed QOU/Mass/ConstantKernelGrowthBound.lean:
 exists_exponential_bound
 not_isConstKernelRec_of_superExponential
@@ -1338,18 +1338,18 @@ not_superExponential_of_isConstKernelRec</p>
 <p>Theirs is strictly more general: it quantifies over a SuperExponential predicate
 rather than my factorial instance (n! &#x3C;= a(2n)), and proves BOTH directions.
 Landing mine would have put a second copy of a general result into the corpus
-behind a weaker hypothesis -- the #3594 duplication class.</p>
+behind a weaker hypothesis -- the <a href="https://github.com/litlfred/qou/issues/3594">#3594</a> duplication class.</p>
 <p>The FINDING is unchanged and is now on main. The correction recorded above --
 that the contradiction rests on the factorial lower bound and NOT on
-involution_ratio_unbounded -- still stands and is still mine; #6101's own
+involution_ratio_unbounded -- still stands and is still mine; <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>'s own
 writeup reaches the same "does not decide which side gives" conclusion, and
 independently names the identification a_D^(n) = I(n)/n as the cheapest suspect.</p>
-<p>Coordination note: I flagged the duplicate to them at 04:24 on #6088 (their
-qou-9nt7). They had already written it. Flagging worked in the sense that the
+<p>Coordination note: I flagged the duplicate to them at 04:24 on <a href="https://github.com/litlfred/qou/issues/6088">#6088</a> (their
+<a href="../qou-9nt7/">qou-9nt7</a>). They had already written it. Flagging worked in the sense that the
 overlap is now visible and adjudicated; it did not arrive in time to prevent it.</p>
 <h2>CORRECTION TO MY OWN DEDUP DECISION 2026-08-30</h2>
-<p>I deleted FixedDepthGrowthBound.lean as "subsumed by #6101's more general
-version". That was too quick, and #6101's own comments (issuecomment-5467079264,
+<p>I deleted FixedDepthGrowthBound.lean as "subsumed by <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>'s more general
+version". That was too quick, and <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>'s own comments (issuecomment-5467079264,
 -5467208270) are what corrected it:</p>
 <ul>
 <li>They offered me priority -- mine landed ~40 min before theirs.</li>

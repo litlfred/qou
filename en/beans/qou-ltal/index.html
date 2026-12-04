@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T20:01:42Z">2026-08-29 20:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-tpt6</code> on 2026-08-29, during the merge of main into
+<p>Split out of <a href="../qou-tpt6/"><code>qou-tpt6</code></a> on 2026-08-29, during the merge of main into
 <code>claude/mt7r-archimedean-eval-2026-08-24</code>.</p>
 <h2>The situation</h2>
 <p>Two files declare the <strong>same fully-qualified name</strong> <code>QOU.Interactions. QIntegerMassFormula</code> — same namespace, same class name — and they are not the
@@ -1251,7 +1251,7 @@ same class.</p>
 </tr>
 <tr>
 <td>instance</td>
-<td><code>canonical</code>, demoted to a <code>def</code> on main 2026-08-28 (<code>eaebcc286c4</code>)</td>
+<td><code>canonical</code>, demoted to a <code>def</code> on main 2026-08-28 (<a href="https://github.com/litlfred/qou/commit/eaebcc286c4"><code>eaebcc286c4</code></a>)</td>
 <td><strong>none</strong>, so its conditional is genuinely conditional</td>
 </tr>
 <tr>
@@ -1269,9 +1269,9 @@ same class.</p>
 <p>So the compiled declaration has no consumers, and the declaration the corpus
 actually reads is the uncompiled sibling — which is also the honest one.</p>
 <h2>Why this is filed rather than acted on</h2>
-<p><code>qou-tpt6</code> (this branch) concluded the compiled file was not needed and deleted
+<p><a href="../qou-tpt6/"><code>qou-tpt6</code></a> (this branch) concluded the compiled file was not needed and deleted
 it. During the merge that deletion was <strong>reverted</strong>, deliberately:
-<code>eaebcc286c4</code> demoted its instance four days ago with a documented decision,
+<a href="https://github.com/litlfred/qou/commit/eaebcc286c4"><code>eaebcc286c4</code></a> demoted its instance four days ago with a documented decision,
 and overriding a fresh deliberate edit with a silent deletion inside a merge is
 the wrong move. Main's version is restored and intact.</p>
 <p>The deletion may still be right. It is a scoped decision for whoever owns that
@@ -1284,7 +1284,7 @@ reads.</p>
 <p>A block's <code>lean.ref</code> resolves to the sibling; <code>#print axioms</code> and <code>lake build</code>
 see only the compiled one. Any statement of the form "the Lean says X" is
 therefore ambiguous between two declarations that differ in exactly the field
-carrying the conjecture. That is the same hazard as <code>qou-znut</code>'s three distinct
+carrying the conjecture. That is the same hazard as <a href="../qou-znut/"><code>qou-znut</code></a>'s three distinct
 classes named <code>BorromeanQuark</code>, and the same hazard agent-B hit on
 <code>CrystalRMatrixSubLemma</code>.</p>
 <p><strong>The general question is the platform's, not QOU's:</strong> should a
@@ -1297,14 +1297,14 @@ today detects it.</p>
 </ul>
 <h2>Resolved 2026-08-30 — the sibling WAS known; the collision was not written down</h2>
 <p>The question this bean turned on is answered by the demotion commit itself,
-<code>eaebcc286c4</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/eaebcc286c4"><code>eaebcc286c4</code></a>:</p>
 <blockquote>
 <p>Measured: library file + <strong>content-block sibling</strong> +
 <code>wigner_coefficient_conditional</code> (the only outside consumer, binding the class
 as a HYPOTHESIS) all exit 0, 0 errors.</p>
 </blockquote>
 <p>So the sibling was known, compiled and measured. Keeping both is a <strong>standing
-decision, not an oversight</strong>, and the deletion <code>qou-tpt6</code> proposed would have
+decision, not an oversight</strong>, and the deletion <a href="../qou-tpt6/"><code>qou-tpt6</code></a> proposed would have
 overridden a considered call. Good that the merge reverted it.</p>
 <p>What was missing is not a decision — it is the <strong>note</strong>. Nothing in either file
 said the other existed, and nothing detects a <code>content/*.lean</code> sibling shadowing
@@ -1324,21 +1324,21 @@ the block resolves to, states <code>fits_AME</code> directly and supplies no ins
 manuscript sees the other.</strong></p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> Platform: a check for <code>content/*.lean</code> shadowing a compiled FQN — still
-open, and the general form of <code>qou-znut</code>'s three <code>BorromeanQuark</code> classes
+open, and the general form of <a href="../qou-znut/"><code>qou-znut</code></a>'s three <code>BorromeanQuark</code> classes
 and the <code>CrystalRMatrixSubLemma</code> case. Nothing detects this today.</li>
 </ul>
-<h2>Progress Update (PR litlfred/qou#8231)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8231">litlfred/qou#8231</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8231">https://github.com/litlfred/qou/pull/8231</a> (<code>513987e80ae041a6d8bc835ffbdda5371ccac289</code>, scriptCommitSha <code>9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8231">https://github.com/litlfred/qou/pull/8231</a> (<a href="https://github.com/litlfred/qou/commit/513987e80ae041a6d8bc835ffbdda5371ccac289"><code>513987e80ae041a6d8bc835ffbdda5371ccac289</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc"><code>9bd895c1b028c3d1abf67e3de52aeade9e9e5ccc</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>asym_minus_volume_eq_half_volume</code>, <code>shell_eq_cube_q2_mul_exchange</code>, and <code>pairing_volume_cross_relation</code> in <code>QOU/Interactions/QIntegerMassFormula.lean</code>, verified by 80-dps mpmath probe <code>hyperbolic_planck_oneloop_qint_dilog_probe.py</code> (<code>scriptHash: 83d59661279d</code>).</li>
 </ul>
 <h2>2026-11-22 — CLOSED: resolved as documented, notes present in both files (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The 2026-08-30 resolution (keep both declarations, document the collision) is on main: <code>folio/quantum-observable-universe/lean/QOU/Interactions/QIntegerMassFormula.lean:123-138</code> names the content-block sibling and <code>eaebcc286c4</code>, and <code>folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean:120-127</code> names the compiled module. The bean asked for no other action. The conjecture inside the file (<code>fits_AME</code>) is not this bean's subject; this bean tracked the duplicate declaration only.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The 2026-08-30 resolution (keep both declarations, document the collision) is on main: <code>folio/quantum-observable-universe/lean/QOU/Interactions/QIntegerMassFormula.lean:123-138</code> names the content-block sibling and <a href="https://github.com/litlfred/qou/commit/eaebcc286c4"><code>eaebcc286c4</code></a>, and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean#L120"><code>folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean:120-127</code></a> names the compiled module. The bean asked for no other action. The conjecture inside the file (<code>fits_AME</code>) is not this bean's subject; this bean tracked the duplicate declaration only.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
-<p><strong>Verdict: ALREADY-DONE for the declaration collision, NEEDS-OWNER flag on the object.</strong> The collision is documented in both files as the bean's resolution asked. Separately, the class carries a <code>fits_AME</code> field: a conjecture that a q-integer formula fits AME atomic masses. Under the absolute-mass excision (2026-08-11, qou-exam) and the no-fitting rule, whether that conjecture should still exist is open. Not acted on; flagged for the mass-theory owners.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p><strong>Verdict: ALREADY-DONE for the declaration collision, NEEDS-OWNER flag on the object.</strong> The collision is documented in both files as the bean's resolution asked. Separately, the class carries a <code>fits_AME</code> field: a conjecture that a q-integer formula fits AME atomic masses. Under the absolute-mass excision (2026-08-11, <a href="../qou-exam/">qou-exam</a>) and the no-fitting rule, whether that conjecture should still exist is open. Not acted on; flagged for the mass-theory owners.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T10:50:58Z">2026-08-09 10:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:39Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 <pre><code>kernelValue k = Σ_{λ⊢k} (f^λ)³ · (Σ_□ c(□)² − C(k,2))
 covariance_kernel_conjecture (k : ℕ) : kernelValue k ≤ 0
 </code></pre>
-<h2>Status: genuinely open, and the only survivor of the qou-octr sweep</h2>
+<h2>Status: genuinely open, and the only survivor of the <a href="../qou-octr/">qou-octr</a> sweep</h2>
 <p>Eight sibling <code>sorry</code>s in that sweep were refutable. This one is not: the §9
 small-instance check finds nothing. Evaluated in Lean —</p>
 <pre><code>k :      0  1  2   3    4     5      6        7         8           9            10
@@ -1255,10 +1255,10 @@ grow fast and smoothly, which suggests one.</li>
 <ul>
 <li>"Push the decidable range up" is already done on main: <code>YoungDiagramKernel.lean</code> has <code>kernelValue_nonpos_of_le_twenty</code> (3 ≤ k ≤ 20, kernel <code>decide</code>, no native_decide). The k ≤ 8 lemma above is the old floor.</li>
 <li>The Jucys–Murphy identity Σ_□ c² = C(k,2) + |C₃|·χ^λ(3-cycle)/f^λ (in that file's docstring) gives kernelValue(k) = |C₃|·a(k) with a(k) = Σ_λ (f^λ)² χ^λ(3-cycle). Exact values a(3..11) = −2, −2, −16, −260, −2336, −28792, −632972, −19676288, −536156728.</li>
-<li>Pre-registered probe (hypothesis: a(k) is P-recursive with order ≤ 3 and coefficient degree ≤ 3; pass = a recurrence fitted on k ≤ ~25 predicts every held-out k ≤ 40 exactly; exact integer arithmetic): FAIL, no recurrence in that range (the nullspace is empty for all 12 (order, degree) pairs). Scope (a): this rules out only a low-order holonomic closed form, not a closed form of another shape, and says nothing about the sign. The "hook-content closed form" lead is not supported. Probe: <code>computations/probes/covariance_kernel_precursive_probe.py</code> on branch <code>claude/hecke-gs-conj-drain-2026-11-21</code>.
+<li>Pre-registered probe (hypothesis: a(k) is P-recursive with order ≤ 3 and coefficient degree ≤ 3; pass = a recurrence fitted on k ≤ ~25 predicts every held-out k ≤ 40 exactly; exact integer arithmetic): FAIL, no recurrence in that range (the nullspace is empty for all 12 (order, degree) pairs). Scope (a): this rules out only a low-order holonomic closed form, not a closed form of another shape, and says nothing about the sign. The "hook-content closed form" lead is not supported. Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/covariance_kernel_precursive_probe.py"><code>computations/probes/covariance_kernel_precursive_probe.py</code></a> on branch <code>claude/hecke-gs-conj-drain-2026-11-21</code>.
 Conjecture unchanged, open.</li>
 </ul>
-<p>Premise check vs <code>docs/coordination/owner-rulings.md</code> (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise. kernelValue is pure S_k combinatorics (Plancherel, contents), independent of q, photon, trace convention or any fitted value.</p>
+<p>Premise check vs <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise. kernelValue is pure S_k combinatorics (Plancherel, contents), independent of q, photon, trace convention or any fitted value.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

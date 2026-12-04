@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T19:03:18Z">2026-08-01 19:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:47Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 cross-check) are running — the realness brick is in the same FW↔GGM Stokes
 territory and would collide. Launch on the second completion, own branch, own
 draft PR, base main. It builds on the realness lemma (if it lands) and the
-5₂ AK integral I_{0,0} (PR #4475).</p>
+5₂ AK integral I_{0,0} (<a href="https://github.com/litlfred/qou/pull/4475">PR #4475</a>).</p>
 <h2>Lit is IN HAND (do the corpus-grep + read these BEFORE any wide derivation)</h2>
 <ul>
 <li><strong>Primary source — GGM, <em>The resurgent structure of quantum knot invariants</em>,
@@ -1241,10 +1241,10 @@ elements and strange identities</em></strong> — Habiro elements ↔ the corpus
 Habiro-tower framing.</li>
 <li><strong>Read the existing corpus GGM-Stokes audits FIRST</strong> (corpus-grep discipline —
 a lot may be derived already):
-<code>docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md</code>,
-<code>docs/audits/2026-07-18-aomega-stokes3-is-dt-invariant-not-tracefield-disc.md</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md"><code>docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-18-aomega-stokes3-is-dt-invariant-not-tracefield-disc.md"><code>docs/audits/2026-07-18-aomega-stokes3-is-dt-invariant-not-tracefield-disc.md</code></a>,
 the <code>docs/audits/2026-07-20-qlift-*.md</code> set,
-<code>docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md</code>.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md"><code>docs/audits/2026-08-01-fantini-wheeler-summability-c3-borel-reframe.md</code></a>.</li>
 <li>FW (2410.20973) §4 gives the algorithm; note 5₂ = (A,B)=(2,3) (max 3, a 3×3
 Stokes matrix), while FW's fully-worked §4.2 example is a <em>different</em> (4,1)
 knot — take the 5₂ integers from GGM 2007.10190, not the §4.2 example.</li>
@@ -1252,15 +1252,15 @@ knot — take the 5₂ integers from GGM 2007.10190, not the §4.2 example.</li>
 <h2>Scope</h2>
 <p>Transcribe the explicit 5₂ (and 4₁ cross-check) <code>Z[q^±]</code> Stokes matrices from
 GGM 2007.10190, connect them to the median-Borel resummation of Φ_{5₂} and the
-FW↔GGM Jacobian R(τ) (the realness half is <code>qou-ri9w</code>'s companion in the
+FW↔GGM Jacobian R(τ) (the realness half is <a href="./"><code>qou-ri9w</code></a>'s companion in the
 realness brick), and emit a witness. This is a <strong>literature transcription +
 identification</strong>, not a QOU c₃ derivation — the c₃ read-off is downstream and
 stays honest (no fit, nothing wired).</p>
-<h2>Progress Note (2026-11-16, PR #8204)</h2>
+<h2>Progress Note (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8204">PR #8204</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/QGevreyCauchyAndFWGGMStokes.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL / 0 advisory</code> across all 8 Lean static vacuity/borrowed-name audits).</li>
 <li>Verified by 80-dps <code>mpmath</code> / exact rational probe <code>computations/probes/qgevrey_cauchy_and_fw_ggm_stokes_probe.py</code> and witness <code>computations/probes/qgevrey-cauchy-and-fw-ggm-stokes.witness.json</code> (<code>scriptCommitSha: 8ee650e779786706f931cf4f825d18b2810370eb</code>, <code>scriptHash: 7ed9e0953101</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8204">https://github.com/litlfred/qou/pull/8204</a> (<code>6b9e46ecf45f518a03c0a6fb1de251bf59b285da</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8204">https://github.com/litlfred/qou/pull/8204</a> (<a href="https://github.com/litlfred/qou/commit/6b9e46ecf45f518a03c0a6fb1de251bf59b285da"><code>6b9e46ecf45f518a03c0a6fb1de251bf59b285da</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

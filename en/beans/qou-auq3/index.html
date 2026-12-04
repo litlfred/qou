@@ -1230,14 +1230,14 @@ axiom, and this is it. Downstream, <code>heckeCost_well_defined</code> and
 <h2>Why this is the highest-value item on the Hecke roadmap</h2>
 <p>Every concrete rung — <code>H2</code>, <code>H3A</code>, <code>H4A</code> — is a hand-built or generated table at
 one <code>n</code>. The scoping answer in
-<code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code> is that <code>n = 4</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md"><code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code></a> is that <code>n = 4</code>
 is the last level worth building that way: <code>H₅</code> is 120 basis elements, <code>H₁₂</code> is
 479 001 600, and the manuscript's physics lives at <code>H₆</code>, <code>H₉</code>, <code>H₁₂</code>, <code>H₁₈</code> and
 up to <code>H₁₂₀</code>.</p>
 <p>A <strong>proved</strong> GS basis is the one route to general <code>n</code>. It gives normal forms and
 the <code>n!</code> count for all <code>n</code> at once, and it is the constructive substitute for
 Matsumoto / Coxeter word reduction, which Mathlib does not have (rev
-<code>f897ebcf</code>: <code>GroupTheory/Coxeter/{Basic,Inversion,Length,Matrix}</code> exist, Hecke
+<a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>: <code>GroupTheory/Coxeter/{Basic,Inversion,Length,Matrix}</code> exist, Hecke
 algebras do not — <code>find Mathlib -iname "*Hecke*"</code> returns nothing).</p>
 <p>With it, <code>QOU.Hecke.finrank_of_rank_recursion</code> and <code>isHeckeOfFullRank_succ</code>
 (<code>QOU/Hecke/FullRank.lean</code>) close the induction: the GS normal forms give the
@@ -1247,7 +1247,7 @@ rung, the tower law gives <code>n!</code>.</p>
 <code>HeckeH4AlgebraLaws</code> commits to that explicitly — "no axiom, no <code>sorry</code>, no
 conditional class, no <code>native_decide</code>". Importing <code>hecke_is_gs_basis</code> would put
 an unproved axiom underneath results that currently have none. <code>qou</code> does
-<code>require</code> the UGB package (<code>lakefile.toml:45</code>), and exactly one QOU module
+<code>require</code> the UGB package (<a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml#L45"><code>lakefile.toml:45</code></a>), and exactly one QOU module
 imports it (<code>QOU/PhotonThreading.lean</code>) — which reads as deliberate quarantine
 rather than oversight.</p>
 <h2>The work</h2>
@@ -1259,7 +1259,7 @@ is in the tree for exactly this purpose.</p>
 <p>Cross-check available for free: the GS normal forms at <code>n = 3, 4</code> must reproduce
 the 6- and 24-word bases already committed
 (<code>QOU.Machinery.MarkovTraceOnHecke</code>, <code>HeckeH4AlgebraLaws.wordAction</code>), which were
-computed as GB normal forms by <code>computations/markov/hecke_regular_nf_table.py</code>.
+computed as GB normal forms by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/hecke_regular_nf_table.py"><code>computations/markov/hecke_regular_nf_table.py</code></a>.
 Two independent derivations of the same word list is a real check on both.</p>
 <hr>
 <h2>2026-08-09 — the framework is repaired, and the target turns out to be <strong>false</strong></h2>
@@ -1476,7 +1476,7 @@ is imported by nothing in UGB — it is reached only because
 Hecke GS work has never been covered by UGB's own <code>lake build</code>, and
 <code>HeckeCompletion</code> would not be either. Measured: 26 modules, 24 reachable from
 the root, the 2 unreachable ones being exactly <code>HeckeGS</code> and <code>HeckeCompletion</code>.
-Same class of problem as qou-rc7b, and the same fix — <code>globs = ["UGB", "UGB.+"]</code>.</p>
+Same class of problem as <a href="../qou-rc7b/">qou-rc7b</a>, and the same fix — <code>globs = ["UGB", "UGB.+"]</code>.</p>
 <h2>2026-08-09 (later still) — step 2: the completed system's rules are classified</h2>
 <p><code>heckeCompletedRewritingSystem_lm_cases</code> — the analogue of
 <code>heckeRewritingSystem_lm_cases</code> for the completed system. Every rule is one of
@@ -1677,8 +1677,8 @@ needed there either: <code>lm = left ++ lm ++ right</code> forces both empty.</l
 context empty and the other not (<code>left = []</code> would make <code>a</code> a proper prefix of
 <code>b</code>). And indeed 13 + 45 = 58 exactly — the enumeration has no third kind.</p>
 <h2>Computational discharge of the whole n = 4 obligation set</h2>
-<p><code>computations/hecke_gs_confluence_n4.py</code> →
-<code>computations/hecke-gs-confluence-n4.witness.json</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_gs_confluence_n4.py"><code>computations/hecke_gs_confluence_n4.py</code></a> →
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke-gs-confluence-n4.witness.json"><code>computations/hecke-gs-confluence-n4.witness.json</code></a>.</p>
 <p>Exact over ℤ[h] with <code>h = q − q⁻¹</code> a free symbol; <strong>no float is formed anywhere</strong>
 (verified: 0 raw floats in the witness). Builds the 16 rules to mirror the Lean
 definitions one-for-one — the correspondence table is in the script docstring and
@@ -1719,7 +1719,7 @@ Bokut–Shiao rule.</li>
 <h2>Revised remaining work</h2>
 <p><em>Closed</em>: the inclusion half at n = 4 (structurally, down to the same covering
 claim as §4l), the 13 degenerate overlap shapes, and 1 of the 45 proper shapes
-(#4879's <code>refuting_overlap_resolves</code>).</p>
+(<a href="https://github.com/litlfred/qou/issues/4879">#4879</a>'s <code>refuting_overlap_resolves</code>).</p>
 <p><em>Open</em>: 44 proper overlap shapes at n = 4 ≈ 420 reduction steps, then the whole
 of general <code>n</code>.</p>
 <h2>§4n — the quadratic self-overlap, for every n</h2>
@@ -1794,8 +1794,8 @@ reusable for all 40 remaining shapes.</li>
 36  remaining
 </code></pre>
 <h2>CLAIM</h2>
-<p><code>in-progress</code>, branch <code>claude/gs-completed-lm-cases</code>, PR #4892.</p>
-<p>Claimed late: §4k–§4p and <code>computations/hecke_gs_confluence_n4.py</code> were all
+<p><code>in-progress</code>, branch <code>claude/gs-completed-lm-cases</code>, <a href="https://github.com/litlfred/qou/pull/4892">PR #4892</a>.</p>
+<p>Claimed late: §4k–§4p and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_gs_confluence_n4.py"><code>computations/hecke_gs_confluence_n4.py</code></a> were all
 written while this bean still said <code>todo</code>. Recorded here rather than quietly
 fixed — that gap is exactly what a sibling session would have collided with.</p>
 <h2>§4p — any two-term rule against the quadratic rule: 12 compositions, 3 steps</h2>
@@ -1875,14 +1875,14 @@ the rule-level count is the honest one.</p>
 chains: <code>Q × R</code> (the mirror of §4p, and <em>not</em> symmetric to it — the quadratic
 rule on the left produces a different chain), then BS × BS and BS × F at
 <code>j₀ ≥ j</code>.</p>
-<h2>RELEASED 2026-08-10 — PR #4892 merged, claim dropped</h2>
-<p>Merged to main as <code>1d3f71c43c</code> (rebase). Landed: §4k enumeration, §4l degenerate
+<h2>RELEASED 2026-08-10 — <a href="https://github.com/litlfred/qou/pull/4892">PR #4892</a> merged, claim dropped</h2>
+<p>Merged to main as <a href="https://github.com/litlfred/qou/commit/1d3f71c43c"><code>1d3f71c43c</code></a> (rebase). Landed: §4k enumeration, §4l degenerate
 shapes, §4m the inclusion half + the two structural facts, §4n quadratic
 self-overlap, §4o BS/YB × far-commutation, §4p cyclic × quadratic, and
-<code>computations/hecke_gs_confluence_n4.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_gs_confluence_n4.py"><code>computations/hecke_gs_confluence_n4.py</code></a>.</p>
 <p>Rule-level at n = 4: <strong>43 of 92 overlap compositions and 22 of 22 inclusion
 compositions proved.</strong> §4n/§4o/§4p are general in <code>n</code>.</p>
-<p>Back to <code>todo</code> — I stepped off to qou-x64l, so this is claimable. <strong>Next step,
+<p>Back to <code>todo</code> — I stepped off to <a href="../qou-x64l/">qou-x64l</a>, so this is claimable. <strong>Next step,
 for whoever takes it:</strong> <code>Q × R</code>, the mirror of §4p. It is <em>not</em> symmetric to
 §4p — the quadratic rule on the <strong>left</strong> gives a different chain (the surviving
 term is <code>[σₓ] ++ v</code> rather than <code>v ++ [σₓ]</code>), so it needs its own theorem, not a
@@ -1896,7 +1896,7 @@ place and are what make each such family mechanical.</p>
 <p><code>in-progress</code>, branch <code>claude/auq3-quad-left-family</code>. Re-claimed by the agent
 that released it on 2026-08-10; nothing advanced here in between
 (<code>HeckeCompletion.lean</code> is unchanged at 1550 lines, §4e–§4p).</p>
-<p>Context for the gap: I stepped off to qou-x64l, was away five days, and in that
+<p>Context for the gap: I stepped off to <a href="../qou-x64l/">qou-x64l</a>, was away five days, and in that
 time a sibling finished x64l from my pushed branch — <code>H4GeneratorAction.lean</code>
 landed verbatim, <code>H4WordAction.lean</code> and <code>H4Cyclicity.lean</code> completed the route,
 and the eight <code>MarkovTraceH4Gram*</code> modules are deleted. A stale claim should not
@@ -2017,8 +2017,8 @@ rebuild. It <strong>failed</strong>, on <code>QOU/SchurWeyl/QJucysMurphy.lean</c
 and contains <strong>no UGB module at all</strong>, while this branch's diff is one bean plus
 three UGB files. A module that does not import a changed file compiles
 identically, so the failure is main's.</p>
-<p>Filed as <strong>qou-yzl8</strong> rather than fixed: <code>QJucysMurphy.lean</code> belongs to
-<code>qou-ck0g</code>, in-progress under another session. Six <code>ring</code>-on-a-noncommutative-
+<p>Filed as <strong><a href="../qou-yzl8/">qou-yzl8</a></strong> rather than fixed: <code>QJucysMurphy.lean</code> belongs to
+<a href="../qou-ck0g/"><code>qou-ck0g</code></a>, in-progress under another session. Six <code>ring</code>-on-a-noncommutative-
 algebra sites — the same trap §6 hit twenty minutes earlier, which is why it was
 recognisable on sight. UGB itself is green (1212 jobs).</p>
 <h2>§4r — the braid self-overlap <code>σᵢσᵢ₋₁σᵢσᵢ₋₁σᵢ</code>: setup landed, chain derived</h2>
@@ -2176,19 +2176,19 @@ inclusion compositions    22   §4m   (all)
 <h2>Build-cache note (2026-08-15)</h2>
 <p>Checked the cache mechanism after being pointed at it. <code>lake-cache/qou-v4-24-0</code>
 is restored automatically on SessionStart by
-<code>scripts/lean-cache-restore.sh</code> — which is <strong>why</strong> the UGB rebuilds in this
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-cache-restore.sh"><code>scripts/lean-cache-restore.sh</code></a> — which is <strong>why</strong> the UGB rebuilds in this
 session cost 12–16 s rather than a Mathlib build. Nothing here needed reseeding
 for that reason.</p>
 <p>Two things worth recording:</p>
 <ul>
-<li><code>scripts/lean-olean-cache-seed.sh</code> <strong>excludes paper oleans by default</strong>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-olean-cache-seed.sh"><code>scripts/lean-olean-cache-seed.sh</code></a> <strong>excludes paper oleans by default</strong>
 (<code>SEED_PAPER=1</code> opts in) precisely because they go stale the moment Mathlib is
 rebuilt. So seeding this branch's UGB oleans would be wrong — they are branch
 state, not main.</li>
 <li>The expensive thing this session did that a sibling would repeat is <strong>not</strong>
 UGB: it is the <strong>full QOU rebuild</strong> (5407 modules, ~40 min), triggered because
 <code>QOU/PhotonThreading.lean</code> imports UGB, so any edit to
-<code>UGB/GrobnerShirshov/Basic.lean</code> or <code>Elem.lean</code> invalidates the whole QOU
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/Basic.lean"><code>UGB/GrobnerShirshov/Basic.lean</code></a> or <code>Elem.lean</code> invalidates the whole QOU
 tree. §6 touched both. Worth knowing before editing UGB's lower layers:
 a leaf-only change (<code>HeckeCompletion.lean</code>) costs 13 s, a <code>Basic.lean</code> change
 costs ~40 min downstream.</li>
@@ -3165,7 +3165,7 @@ regimes differ in kind — one uses the quadratic rule, the other never does. Th
 also explains, after the fact, why the four fixed-depth sections looked so
 unalike: <code>(2,2)</code> and <code>(3,3)</code> sit on the diagonal (<code>a = b</code>, quadratic used),
 <code>(3,2)</code> sits strictly below it (never used), and <code>(2,3)</code> above.</p>
-<p>New artifact: <code>computations/hecke_gs_confluence_range.py</code> and its witness, which
+<p>New artifact: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_gs_confluence_range.py"><code>computations/hecke_gs_confluence_range.py</code></a> and its witness, which
 asserts all five facts above and fails if any of them stops holding. It imports
 the <code>n = 4</code> engine unchanged rather than copying it, so the two cannot drift.</p>
 <h2>Where the arc stands</h2>
@@ -3265,7 +3265,7 @@ b = 3:  B₂₁ F₀₂ │ B₂₁ F₀₂ B₃₂ F₁₃ F₀₃ ⟨B₄₃ F
 </code></pre>
 <p>One block, inserted twice — once per term. Confirms the induction shape recorded
 above from the raw trace, now against the emitted Lean.</p>
-<p><strong>The generator</strong> is <code>scripts/gen-hecke-corner-column.py</code>, alongside the existing
+<p><strong>The generator</strong> is <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/gen-hecke-corner-column.py"><code>scripts/gen-hecke-corner-column.py</code></a>, alongside the existing
 <code>gen-gluing-lean.py</code>. It derives words, stages, rules and contexts from the
 confluence engine's trace, so nothing is transcribed. Two things it needed that
 the engine does not give:</p>
@@ -3320,7 +3320,7 @@ the first pass has <code>k = i</code> and no such index need exist. <code>blockS
 pass, and doubles as a witness that the hypotheses are satisfiable — worth having
 for a statement with this many parameters, since a wrong index relation would
 leave it true and unusable.</p>
-<p><strong>Validated before writing.</strong> <code>computations/hecke_corner_block_blueprint.py</code>
+<p><strong>Validated before writing.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_corner_block_blueprint.py"><code>computations/hecke_corner_block_blueprint.py</code></a>
 builds the block-decomposed chain from the invariant and checks every consecutive
 pair really is one rule applied in one context: 48 cases, <code>b = 2 … 7</code>,
 <code>a = b+1 … b+4</code>, no illegal step, endpoints meeting, lengths exactly
@@ -3506,7 +3506,7 @@ Lean was written.</li>
 </ol>
 <h2>The <code>a ≤ b</code> regime, measured — and it is not one loop</h2>
 <p>Same order of work as §4af's blueprint: measure before writing Lean. New artifact
-<code>computations/hecke_corner_le_regime.py</code> and its witness.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_corner_le_regime.py"><code>computations/hecke_corner_le_regime.py</code></a> and its witness.</p>
 <p><strong>The split.</strong></p>
 <pre><code>prefix(a)     a² + a + 5 steps, depending on `a` alone, containing both
               applications of the quadratic rule
@@ -3583,7 +3583,7 @@ that the quadratic rule is used exactly twice, at every <code>(a, b)</code> test
 <p>Last turn located the two quadratic steps and read off that everything else in
 the <code>a ≤ b</code> chain is a loop pass or a far-commutation. This turn measures the
 steps themselves and supplies the Lean lemma they need.</p>
-<p><strong>Measured</strong> (<code>computations/hecke_quad_pair_shape.py</code>, 36 occurrences over
+<p><strong>Measured</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_quad_pair_shape.py"><code>computations/hecke_quad_pair_shape.py</code></a>, 36 occurrences over
 <code>a = 2 … 7</code>, <code>b ∈ {a, a+1, a+3}</code>, none failing). Both occurrences apply the
 <strong>same</strong> rule, <code>heckeRelation j₁</code>, after the <strong>same</strong> step,
 <code>yangBaxterRelation j₁ (j₁+1)</code>; they differ only in their contexts:</p>
@@ -3636,7 +3636,7 @@ carries those commits plus this turn's, and opened
 <a href="https://github.com/litlfred/qou/pull/5247">#5247</a> over the whole arc. The
 sibling branch is untouched.</p>
 <h3>The far-commutation blocks — two corrections, and the transport lemma</h3>
-<p><code>computations/hecke_block_transport_shape.py</code> + witness. The earlier conjecture
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_block_transport_shape.py"><code>computations/hecke_block_transport_shape.py</code></a> + witness. The earlier conjecture
 that the blocks are "a nested application of <code>farComm_transport_left_sources</code>"
 is wrong twice over, and both corrections make the remaining work smaller.</p>
 <p><strong>Correction 1 — the direction.</strong> Within a level the <em>high</em> letter is fixed and
@@ -3688,9 +3688,9 @@ two blocks, and the closing steps, with the <code>OverlapComposition</code> and 
 identity at the end. Same wiring the <code>a > b</code> regime needed, over a longer list.
 No new <em>kind</em> of object is known to be missing; that claim is only as good as
 the measurements above, which cover <code>a ≤ 7</code> and a sample of <code>b</code>.</p>
-<h3>Landed — PR #5247 merged 2026-08-19</h3>
-<p>Rebase-merged, so the arc's commits sit on <code>main</code> individually (<code>895f5e07</code>
-… <code>114abbb1</code>). Verified on <code>main</code> after the merge: <code>quadStep</code> and
+<h3>Landed — <a href="https://github.com/litlfred/qou/pull/5247">PR #5247</a> merged 2026-08-19</h3>
+<p>Rebase-merged, so the arc's commits sit on <code>main</code> individually (<a href="https://github.com/litlfred/qou/commit/895f5e07"><code>895f5e07</code></a>
+… <a href="https://github.com/litlfred/qou/commit/114abbb1"><code>114abbb1</code></a>). Verified on <code>main</code> after the merge: <code>quadStep</code> and
 <code>farComm_transport_right_sources</code> both present in <code>HeckeCompletion.lean</code>, and
 both probes with their witnesses present under <code>computations/</code>.</p>
 <p>The bean stays <strong>in-progress</strong>: the merge landed the <em>infrastructure</em> for the
@@ -3797,7 +3797,7 @@ list. Caveat unchanged: the blueprint is measured over <code>a ≤ 7</code> and 
 <p>Started the assembly and found the arc's own description of it incomplete.
 "<code>MultiStepReduction.trans</code> over a longer list" assumes a fixed-shape term list.
 It is not fixed-shape.</p>
-<p><strong>Measured</strong> (<code>computations/hecke_chain_cancellation.py</code>, all 20 pairs
+<p><strong>Measured</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_chain_cancellation.py"><code>computations/hecke_chain_cancellation.py</code></a>, all 20 pairs
 <code>a = 2 … 6</code>, <code>b = a … a+3</code>): the two quadratic steps each add a term, so the
 element peaks at <strong>four</strong>; then <strong>two</strong> later steps remove two at once. No
 rewrite can do that — a far-commutation takes one term to one term — so each is
@@ -3833,12 +3833,12 @@ parameters. What remains is the prefix's own step-by-step composition — the
 measured over <code>a ≤ 7</code> and a sample of <code>b</code>, not proved.</p>
 <h3>Two scope defects in the merged <code>blockPass</code> — found, fixed</h3>
 <p>Started the prefix, asked whether <code>small(a)</code> could reuse <code>blockPass</code>, and the
-answer exposed two things wrong with what #5354 merged.</p>
+answer exposed two things wrong with what <a href="https://github.com/litlfred/qou/issues/5354">#5354</a> merged.</p>
 <p><strong>1. The diagonal was excluded.</strong> <code>blockPass</code> carried <code>hj₂ : j₂ ≤ j₁ − 1</code>, and
 <code>b = a</code> gives <code>j₂ = j₁</code>, so it could not be instantiated on the diagonal <em>at
 all</em>. But <code>a ≤ b</code> includes <code>b = a</code>, and the diagonal block is real — <code>a−1</code>
 levels rather than <code>a</code>, starting one level higher, which is why it doesn't fit:
-the first level is simply absent there. <strong>So #5354's claim that the block is
+the first level is simply absent there. <strong>So <a href="https://github.com/litlfred/qou/issues/5354">#5354</a>'s claim that the block is
 "closed at general depth" was too strong</strong> — it was closed for <code>b > a</code>.</p>
 <p><strong>2. The trailing word was hardcoded.</strong> Source and target both ended <code>++ [σ_i]</code>.
 Right for the top-level block; wrong for <code>small(a)</code>, where what sits to the
@@ -3869,7 +3869,7 @@ general depth". Every one was caught by measuring rather than by reasoning from
 the previous description. That is the working method for the rest of this arc,
 not a run of bad luck.</p>
 <h3>The prefix, read by term lineage — and it needs no new lemma kinds</h3>
-<p><code>computations/hecke_prefix_phases.py</code> + witness. The prefix's step list resists
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_prefix_phases.py"><code>computations/hecke_prefix_phases.py</code></a> + witness. The prefix's step list resists
 reading because the element is multi-term there and the engine interleaves the
 terms by deg-lex, so consecutive chain steps often belong to <em>different</em> terms.
 Tagging each step by term lineage makes it simple.</p>
@@ -3935,7 +3935,7 @@ is the one the arc has been wrong about before, so it should be attempted and
 allowed to fail rather than scheduled from the inventory.</p>
 <h3>First test of the inventory — <code>blockPass</code> does fit the chain</h3>
 <p>The prefix-phases result was an <em>inventory</em> ("every kind of step has a lemma"),
-explicitly not a schedule. <code>computations/hecke_tail_assembly_fit.py</code> is the
+explicitly not a schedule. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_tail_assembly_fit.py"><code>computations/hecke_tail_assembly_fit.py</code></a> is the
 first direct test of it.</p>
 <p>It takes <code>blockPass</code>'s <strong>actual Lean statement</strong> — source and target, written in
 the same <code>descWord</code> formulas the lemma uses — and asks whether they reproduce
@@ -3968,7 +3968,7 @@ T_end  0 terms                       ← blockPass on term 2, then the pair canc
 then <code>ofTerms_cancel_pair</code>. The second block drives term 2 onto term 1's word
 with the opposite coefficient, and that is the final annihilation.</p>
 <hr>
-<h2>The <code>a ≤ b</code> tail composes (2026-08-21, PR #5435, §4am)</h2>
+<h2>The <code>a ≤ b</code> tail composes (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5435">PR #5435</a>, §4am)</h2>
 <p>The inventory's untested hypothesis, tested — and the answer changed the fix.</p>
 <p><strong><code>hpark</code> fails, and it is the engine's fault.</strong> <code>blockPass</code> asks that no other
 term be an extension of the block's left context. That is a property of the
@@ -4257,7 +4257,7 @@ six: no <code>sorryAx</code>). Proved first attempt — the claim that this was 
 is now tested rather than asserted.</p>
 <p>Remaining to relax: <code>blockPassFromTwo</code>, <code>blockPass</code>, <code>loopTwoGen</code>.</p>
 <hr>
-<h2>PR #5435 merged (<code>f2875e72</code>); relaxations complete on #5454</h2>
+<h2><a href="https://github.com/litlfred/qou/pull/5435">PR #5435</a> merged (<a href="https://github.com/litlfred/qou/commit/f2875e72"><code>f2875e72</code></a>); relaxations complete on <a href="https://github.com/litlfred/qou/issues/5454">#5454</a></h2>
 <p><strong>All four bundled lemmas now have source-only forms</strong>, each keeping its
 original as a one-line corollary so no caller changed:</p>
 <table>
@@ -4277,7 +4277,7 @@ original as a one-line corollary so no caller changed:</p>
 <tr>
 <td><code>blockTransportRightSources</code></td>
 <td>4ai</td>
-<td>landed in #5435</td>
+<td>landed in <a href="https://github.com/litlfred/qou/issues/5435">#5435</a></td>
 </tr>
 <tr>
 <td><code>blockPassFromTwoSources</code></td>
@@ -4312,7 +4312,7 @@ call site rather than the conclusion.</p>
 <p><strong>Next:</strong> the opening-phase assembly (<code>a ≥ 4</code>, <code>loopTwoGen</code> measured to fit both
 lineages), then <code>a = 3</code> (no loop pass — needs its own treatment), then the
 closing phase, which now has every lemma it needs.</p>
-<h3>Opening-phase coverage, measured (#5454)</h3>
+<h3>Opening-phase coverage, measured (<a href="https://github.com/litlfred/qou/issues/5454">#5454</a>)</h3>
 <p><code>uHead</code> turned out to be <strong><code>loopTwoGen</code> at m = 0</strong> — I hand-proved a lemma the
 file had. Same reuse failure as <code>descWord_split</code>, but with a difference worth
 keeping: there the <em>name</em> collided and the compiler stopped me; here nothing
@@ -4380,7 +4380,7 @@ loop's endpoint at the <em>end</em> of the contiguous U run, which continues pas
 loop into those 3 steps. False negative in all six cases. Same wrong-index
 shape as the tail's collision check — twice now.</p>
 <p><strong>Next:</strong> the V-side loop (9/12/16 steps), then the closing phase.</p>
-<h3>Opening phase fully specified (#5454)</h3>
+<h3>Opening phase fully specified (<a href="https://github.com/litlfred/qou/issues/5454">#5454</a>)</h3>
 <p><strong>All five stretches have named lemmas; none is new.</strong></p>
 <table>
 <thead>
@@ -4437,7 +4437,7 @@ un-instantiable. And the earlier fit search's two-letter V context was a
 <code>k = i</code>).</p>
 <p><strong>Next:</strong> compose the five stretches into one <code>openingPhase</code> lemma under the
 loops-first schedule. Then <code>a = 3</code> (no loop) and the closing phase.</p>
-<h3>Opening phase CLOSED — <code>T0 →* TOpen</code>, sorry-free (#5454)</h3>
+<h3>Opening phase CLOSED — <code>T0 →* TOpen</code>, sorry-free (<a href="https://github.com/litlfred/qou/issues/5454">#5454</a>)</h3>
 <p><code>CornerLe.openingPhase</code> proves the whole <code>a²−3a+9</code> opening for <code>a ≥ 4</code>, from
 the S-polynomial to a four-term element. Five stretches, four lemma calls:</p>
 <pre><code>s1, s2  →  uLoop  →  vLoop  →  trio (U)  →  trio (V)
@@ -4533,7 +4533,7 @@ stays open and the <code>by omega</code> beside it is asked to prove something a
 metavariable. Every index is now pinned by name at those call sites.</p>
 <p><strong>Next:</strong> the region after <code>TOpen</code> — far-commutations at four terms — then
 <code>a = 3</code> (no loop pass: <code>m</code> would be −1) and the closing phase.</p>
-<h3>Closing phase measured — and the <code>2a</code> core is NOT a wall (#5454)</h3>
+<h3>Closing phase measured — and the <code>2a</code> core is NOT a wall (<a href="https://github.com/litlfred/qou/issues/5454">#5454</a>)</h3>
 <p><code>hecke_closing_from_topen.py</code>, 8/8 assertions, 6/6 cases. Measured from
 <code>TOpen</code>, which is where the next lemma has to start.</p>
 <p><strong><code>TOpen</code> is exact</strong> — the four-word element the Lean names, checked against
@@ -4606,7 +4606,7 @@ what the <code>F-run, B, B, F-run</code> shape says and I had not carried over.<
 <p><strong>Next in Lean:</strong> <code>fRun</code> (one <code>monicStep</code> + two transports), then the two
 <code>bsStep</code>s, then <code>fRun</code> again, then <code>ofTerms_cancel_pair</code>. Then <code>a = 3</code>.</p>
 <h3><code>fRun</code> landed; the closing phase's remaining contexts measured</h3>
-<p><code>CornerLe.fRun</code> is in (<code>bb64de7aaa</code>), sorry-free: <code>2a−3</code> engine steps as one
+<p><code>CornerLe.fRun</code> is in (<a href="https://github.com/litlfred/qou/commit/bb64de7aaa"><code>bb64de7aaa</code></a>), sorry-free: <code>2a−3</code> engine steps as one
 <code>monicStep</code> plus two <code>farComm_transport_left_sources</code>. Its hypotheses are in the
 <strong>source-only</strong> form deliberately — see below.</p>
 <p><strong>Why the <code>A</code>-prefix hypothesis is unavailable, confirmed at <code>TOpen</code>.</strong>
@@ -5202,7 +5202,7 @@ shipped.</strong> I first wrote the middle run as <code>descWord i₂ j₁</code
 exactly when <code>b = a−1</code> or <code>b = 1</code> — which is every case a quick eyeball lands
 on. Extending the sweep to <code>a = 6</code> broke it and the assertion fired. The
 formula is asserted in the probe rather than stated in prose <em>because</em> of this.</p>
-<h2>The <code>a > b</code> corner (2026-08-23, PR #5539, §4ao)</h2>
+<h2>The <code>a > b</code> corner (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5539">PR #5539</a>, §4ao)</h2>
 <p>Measured first, then proved. The shape, from <code>hecke_agtb_corner_shape.py</code> and
 <code>hecke_agtb_lineage_schedule.py</code>:</p>
 <ul>
@@ -5338,10 +5338,10 @@ removes every construction but one. <code>b = 2</code> was proved concretely fir
 deliberately, to check that <code>gtBlock</code> composes at a longer run before
 committing to a design for the induction — and that is what made the right
 statement visible.</p>
-<h2>The <code>a ≤ b</code> prefix and tail are JOINED (2026-08-23, PR #5586, §4ap)</h2>
+<h2>The <code>a ≤ b</code> prefix and tail are JOINED (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5586">PR #5586</a>, §4ap)</h2>
 <p><code>sPoly_le_resolves</code> (<code>a ≥ 4</code>) and <code>sPoly_le_resolves₃</code> (<code>a = 3</code>): the <code>a ≤ b</code>
 S-polynomial reduces to an element that is coefficientwise <strong>zero</strong>, for every
-<code>b ≥ a</code>, the diagonal included. With <code>sPoly_gt_resolves</code> (#5539) that is the
+<code>b ≥ a</code>, the diagonal included. With <code>sPoly_gt_resolves</code> (<a href="https://github.com/litlfred/qou/issues/5539">#5539</a>) that is the
 whole Bokut–Shiao corner except <code>a = 1, 2</code>.</p>
 <p>Every piece was already on <code>main</code>. What was missing was the join, and <strong>the join
 is not a <code>trans</code></strong>:</p>
@@ -5505,7 +5505,7 @@ corner closed, and only for <code>j₁ ≥ 1</code>.</li>
 <p>Verified lean-direct: HeckeGS exit 0 (4 s), HeckeCompletion exit 0 (100 s), 0
 errors and 0 warnings on both. <code>#print axioms</code> on both new declarations, both
 re-proved <code>lm_cases</code>, <code>_lm_ne_nil</code> and <code>bsbs_overlap_resolves</code>: propext,
-Classical.choice, Quot.sound only. PR #5626.</p>
+Classical.choice, Quot.sound only. <a href="https://github.com/litlfred/qou/pull/5626">PR #5626</a>.</p>
 <h2>The overlap of a proper composition is one letter (2026-08-24, §4au)</h2>
 <p><strong>The inventory that reframed the remaining work.</strong> Reading the ~20 composition
 namespaces in <code>HeckeCompletion.lean</code>, they are indexed by the <strong>shape</strong> of the
@@ -5586,11 +5586,11 @@ and the criterion's <code>∀ oc</code> is exactly the multi-letter overlaps —
 narrower thing than "the other fifteen rule-kind pairs", which is how §4at
 framed it.</p>
 <p><strong>Measured</strong> (<a href="../computations/hecke_overlap_length_probe.py"><code>hecke_overlap_length_probe.py</code></a>,
-PR #5627): at <code>n = 2 … 8</code>, <strong>1351</strong> compositions with both contexts non-empty,
+<a href="https://github.com/litlfred/qou/pull/5627">PR #5627</a>): at <code>n = 2 … 8</code>, <strong>1351</strong> compositions with both contexts non-empty,
 overlap-length histogram <code>len1</code> only, zero exceptions. The same probe reproduces
 §4k's shape counts independently — 16 rules → 13 distinct lms → 58 shapes = 45
 proper + 13 degenerate at <code>n = 4</code>.</p>
-<p><strong>Proved</strong> (PR #5629): the invariant is that every rule's leading monomial begins
+<p><strong>Proved</strong> (<a href="https://github.com/litlfred/qou/pull/5629">PR #5629</a>): the invariant is that every rule's leading monomial begins
 with its largest letter (<code>lm_head_is_max</code>, off the <em>leading-monomial</em> inversion —
 the one §4at said <code>spoly</code> cannot use, which is the right tool here because this
 claim is about leading monomials). Then <code>overlap_length_one_of_bs_left</code>: the
@@ -5781,7 +5781,7 @@ next tranche.</p>
 </table>
 <p>Two distinct errors, and they are not the same size.</p>
 <ol>
-<li><strong>§4au and PR #5627 framed "is any overlap multi-letter?" as an open
+<li><strong>§4au and <a href="https://github.com/litlfred/qou/pull/5627">PR #5627</a> framed "is any overlap multi-letter?" as an open
 question.</strong> It was decided at <code>n = 4</code> and the argument was written out in
 prose three sections up. Generalising a <code>decide</code>-at-one-<code>n</code> to all <code>n</code> is
 real content and stands — but it is a <em>generalisation</em>, not an answer to an
@@ -6484,8 +6484,8 @@ Yang–Baxter <code>lc = −1</code> sign that makes <code>wHi → wLo</code>.</
 <p><code>precision-gates.sh --changed</code> reported two stale committed audit witnesses
 (<code>q0-anchor-consistency-audit</code>, <code>witness-provenance-audit</code>). The movement is
 <strong>main's</strong>, not this branch's: the newly-listed witnesses are
-<code>gz-third-knot-rank-grading</code> (<code>749186133b</code>) and <code>aomega-m3-adjoint-index-set</code>
-(<code>683299faf7</code>). Counts would move <code>total_scanned</code> 2731 → 2732, <code>prov_ok</code>
+<code>gz-third-knot-rank-grading</code> (<a href="https://github.com/litlfred/qou/commit/749186133b"><code>749186133b</code></a>) and <code>aomega-m3-adjoint-index-set</code>
+(<a href="https://github.com/litlfred/qou/commit/683299faf7"><code>683299faf7</code></a>). Counts would move <code>total_scanned</code> 2731 → 2732, <code>prov_ok</code>
 2333 → 2335, <code>Q0_INDEPENDENT</code> 47 → 48. Tree restored; not swept into a Lean PR.
 All blocking precision gates green.</p>
 <h3>The shape of the induction, measured (rule census)</h3>
@@ -7140,7 +7140,7 @@ Diamond-Lemma axioms <code>local_confluence</code> and <code>reduction_well_foun
 criterion itself does <strong>not</strong>.</p>
 <p>Not in scope here, and the natural follow-on: using the basis to build
 <code>HeckeAlgebra</code> instances and the <code>n!</code> count at <code>n ≥ 5</code>, which is what the
-<code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code> ladder is
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md"><code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code></a> ladder is
 blocked on.</p>
 
 

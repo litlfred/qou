@@ -1231,7 +1231,7 @@ conjecture at LEADING order: <code>(2 pi/N) log(kashaev N) -> Vol(4_1)</code>. T
 <pre><code>s_k = (N/pi) Lambda(k pi/N) - (1/2) log(2 N sin(k pi/N)) + O(1/N)
 </code></pre>
 <p>and the correction term is ITSELF <code>O(log N)</code>. <strong>So the existing bound is exactly
-one order too coarse to see it.</strong> Sharpening it is (A) of <code>qou-mlgp</code>.</p>
+one order too coarse to see it.</strong> Sharpening it is (A) of <a href="../qou-mlgp/"><code>qou-mlgp</code></a>.</p>
 <p>This identity is the anchor of that sharpening: it is the exact endpoint value
 that pins the constant, and it is where the <code>N</code> inside <code>log(2 N sin)</code> comes
 from. Without it the refined expansion has an undetermined additive constant,
@@ -1307,7 +1307,7 @@ alternative worth trying first is differentiating <code>X^N - 1</code> at <code>
 <p>Not in qou: no theorem states this (<code>QOU/Knot/WhiteheadChainVolume.lean</code> has the
 PARTIAL product <code>prod_{j in Icc 1 M} 2 sin(j pi/N)</code> as <code>whiteheadDen</code>, with
 positivity but no closed form). Not in Mathlib. But grep again anyway —
-this session added four duplicates by not doing so; see <code>qou-mlgp</code>.</p>
+this session added four duplicates by not doing so; see <a href="../qou-mlgp/"><code>qou-mlgp</code></a>.</p>
 <h2>Definition of done</h2>
 <p>The theorem above, sorry-free, in <code>QOU/MathlibExt/</code> or beside
 <code>QOU/Knot/Clausen.lean</code>, wired into <code>QOU.lean</code>. It does NOT by itself close
@@ -1369,7 +1369,7 @@ matching (fixed with <code>simp only</code> and an explicit lemma list).</p>
 <p>DOES: the additive constant in the <code>s_k</code> expansion is now pinned rather than
 free — <code>s_{n-1} = -log n</code> is a theorem.</p>
 <p>DOES NOT: <code>c_sigma(4_1) = 3^{-1/4}</code> is still not Lean-proved. That needs
-<code>qou-mlgp</code> (A) the refined Euler-Maclaurin — sharpening
+<a href="../qou-mlgp/"><code>qou-mlgp</code></a> (A) the refined Euler-Maclaurin — sharpening
 <code>QOU.Knot.abs_deviation_le</code> from <code>O(log N)</code> to <code>O(1)</code>, which is the step that
 can actually SEE this constant — and (B) Laplace's method for a sum. This brick
 is a prerequisite for (A), not a substitute.</p>

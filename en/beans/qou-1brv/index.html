@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found running <code>/prepare-merge-auto</code> on PR #5477, which is the PR that <em>added</em>
+<p>Found running <code>/prepare-merge-auto</code> on <a href="https://github.com/litlfred/qou/pull/5477">PR #5477</a>, which is the PR that <em>added</em>
 these self-tests. The self-tests do what the PR claims — they never construct a
 <code>WitnessBuilder</code>, so they cannot pollute the witness, and that is verified. This
 is a second, smaller defect in the same file, in the same spirit.</p>
@@ -1239,7 +1239,7 @@ EXIT=0
 </code></pre>
 <p>It exits 0 while the gate it is testing is failing. The disagreement is printed
 for a human to read and has no effect on the exit code, which is the same shape
-as the defect #5477 fixed: an artifact whose content contradicts the state it
+as the defect <a href="https://github.com/litlfred/qou/issues/5477">#5477</a> fixed: an artifact whose content contradicts the state it
 reports.</p>
 <p>AGENTS.md, on the bare root <code>lake build</code>: <em>a gate that can report success
 without examining anything is not a gate.</em> Same class.</p>
@@ -1258,7 +1258,7 @@ looks like.</p>
 with the live count. That would duplicate <code>--strict</code> and conflate two questions —
 <code>--self-test</code> should assert the <em>mechanism</em> works, <code>--strict</code> asserts the <em>state</em>
 is within baseline. Worth an owner opinion before implementing either way.</p>
-<h2>Why it was not fixed in #5477</h2>
+<h2>Why it was not fixed in <a href="https://github.com/litlfred/qou/issues/5477">#5477</a></h2>
 <p>Editing the producer changes its <code>scriptHash</code>, which makes the committed witness
 self-stale and requires a re-run plus another commit — during a merge run whose
 explicit verification was that those witnesses stay byte-identical. Reported to
@@ -1285,7 +1285,7 @@ precisely a test that passed without testing anything, so a fix verified by
 <p><strong>Witnesses regenerated</strong>, because editing the producers moved their
 <code>scriptHash</code> (<code>68033e5348d3 -> c97056e5cad0</code>,
 <code>361fa9700275 -> cea037bf5055</code>) and would otherwise self-stale them. This is
-the reason the #5477 merge agent correctly declined to fix it in-flight.</p>
+the reason the <a href="https://github.com/litlfred/qou/issues/5477">#5477</a> merge agent correctly declined to fix it in-flight.</p>
 <p><strong>No count moved</strong> — 0 of 5 numeric fields across the two witnesses, which is
 the right outcome for a pure refactor. <code>hardcoded-q0-literal-families</code> stays
 <code>allPassed: false</code> at 72 vs baseline 71: that ratchet is still deliberately
@@ -1293,7 +1293,7 @@ red and this change does not touch it. Baselines drain, never grow.</p>
 <hr>
 <h2>2026-08-23 (second agent) — defect 1 landed by a sibling and VERIFIED; a second defect found</h2>
 <p>I worked this bean in parallel and a sibling landed the same fix first
-(<code>eadcb02e08</code> <em>"fix(qou-1brv): the ratchet self-test could not fail — one shared
+(<a href="https://github.com/litlfred/qou/commit/eadcb02e08"><code>eadcb02e08</code></a> <em>"fix(<a href="./">qou-1brv</a>): the ratchet self-test could not fail — one shared
 predicate"</em>, <code>ratchet_fires</code>). Re-scoped to verify rather than re-derive, per
 AGENTS.md §"Parallel exploration".</p>
 <p><strong>Verified independently</strong> with a mutation matrix against the landed code:</p>

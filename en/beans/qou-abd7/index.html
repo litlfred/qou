@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-13T00:00:00Z">2026-10-13 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:25Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Finding (2026-10-13, owner ruling D on the PR #7788 follow-up, branch
+<p><strong>Finding (2026-10-13, owner ruling D on the <a href="https://github.com/litlfred/qou/pull/7788">PR #7788</a> follow-up, branch
 <code>claude/stale-values-dgh-2026-10-13</code>).</strong></p>
-<p><code>computations/atom_braid_active_partitions.py</code> tests
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_braid_active_partitions.py"><code>computations/atom_braid_active_partitions.py</code></a> tests
 <code>conj:atom-braid-exterior-algebra</code>: the canonical atom braid
 <code>atom_braid_word_3A(Z, N)</code> should have at most <code>3A - Z + 1</code> partitions
 <code>lambda |- 3A</code> with nonzero character.</p>
@@ -1267,7 +1267,7 @@ partitions -> PASS. The PASS was vacuous: no character was ever computed.</p>
 <p>Smallest deuteron <code>|chi|</code> = 0.0367 at <code>(2,2,1,1)</code>, so the failure is not
 the 1e-6 activity threshold. <code>allPassed</code> True -> False.</p>
 <p><strong>This agrees with the corpus's own earlier record.</strong>
-<code>docs/audits/2026-05-25-exterior-algebra-lp-claim-falsified.md</code> (same probe,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-25-exterior-algebra-lp-claim-falsified.md"><code>docs/audits/2026-05-25-exterior-algebra-lp-claim-falsified.md</code></a> (same probe,
 2026-05-25) already reported "All p(n0) partitions have non-trivial chi_lambda"
 for D, T and 3He. So the committed PASS was a <em>regression into vacuity</em> after
 that audit, not a confirmation the audit missed: the FAIL restores agreement
@@ -1287,11 +1287,11 @@ definition because it passes would be selection against the target.</li>
 <code>grep -rn atom-braid-active-partitions content/ docs/</code> before quoting.</li>
 </ul>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-v2om/"><code>qou-v2om</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8313">#8313</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>; redo waits on the γγ-selected nucleon word, PR #7876). The vacuous-PASS repair (2026-10-13) stands as code hygiene; the D/T/3He active-partition counts are on the old word.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>; redo waits on the γγ-selected nucleon word, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). The vacuous-PASS repair (2026-10-13) stands as code hygiene; the D/T/3He active-partition counts are on the old word.</p>
 
 
 </section>

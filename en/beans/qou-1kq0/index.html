@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T03:08:49Z">2026-08-31 03:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-08-31 while draining convention-C residues from
-<code>computations/probes/path_b_defect_binding_probe.py</code> (PR #6330). <strong>Pre-existing
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/path_b_defect_binding_probe.py"><code>computations/probes/path_b_defect_binding_probe.py</code></a> (<a href="https://github.com/litlfred/qou/pull/6330">PR #6330</a>). <strong>Pre-existing
 on <code>main</code> — not introduced by that PR</strong>, which was verified explicitly (see
 "How I nearly mis-attributed it" below).</p>
 <h2>The defect</h2>
@@ -1277,14 +1277,14 @@ moved fields drops 53 -> 42.</p>
 <p><strong>Baseline from a fresh run of the unmodified code, never from the committed
 artifact.</strong> The committed artifact carries every drift since it was last
 regenerated, and attributes all of it to whatever you changed last.</p>
-<h2>Progress Update (PR #8215)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>FreeNucleonPrecisionStraddleDefect.lean</code>, <code>TowerPartitionGrowthAndWeightSubstitution.lean</code>, <code>InterfaceScaleFloorAndBandDisjointness.lean</code>, <code>SWaveAntisymmetryIsospinGrading.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact integer-partition DP probe (<code>computations/probes/free_nucleon_straddle_h3a_band_isospin_probe.py</code>) and stamped witness (<code>computations/probes/free-nucleon-straddle-h3a-band-isospin-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8215 (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a> (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8215">#8215</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <code>qou-5lsb</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <a href="../qou-5lsb/"><code>qou-5lsb</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <code>qou-5lsb</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <a href="../qou-5lsb/"><code>qou-5lsb</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:55Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T16:36:30Z">2026-10-04 16:36 UTC</time></td></tr>
     </tbody></table>
@@ -1222,18 +1222,18 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>From the CONTENT migration analysis (2026-10-04), story C4. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.</p>
 <ol start="4">
-<li>C4: Split the 3,653 sidecars (L; S1 declares <code>test/attestations</code> + <code>qa</code> storage; owner confirm for removal). - Derived: <code>qa:refresh</code> → <code>qa:publish</code> to qou's qa-reports branch. - Judgements: <code>qa:attestations:migrate</code>, verbatim. - Done when: the attestation store holds exactly 126,315 agent+human entries; the 128 null entries have an owner ruling; <code>qa:verify-moved</code> answers IDENTICAL; <code>qa:attestations:migrate:check</code> exits 0; P-C holds.</li>
+<li>C4: Split the 3,653 sidecars (L; S1 declares <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations</code></a> + <code>qa</code> storage; owner confirm for removal). - Derived: <code>qa:refresh</code> → <code>qa:publish</code> to qou's qa-reports branch. - Judgements: <code>qa:attestations:migrate</code>, verbatim. - Done when: the attestation store holds exactly 126,315 agent+human entries; the 128 null entries have an owner ruling; <code>qa:verify-moved</code> answers IDENTICAL; <code>qa:attestations:migrate:check</code> exits 0; P-C holds.</li>
 </ol>
 <p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
-<h2>2026-11-15 — evidence relayed from stream 10 (bean <code>qou-4jhp</code>), session 01Qmmkt8RPNkJLAu7MkUPE3f</h2>
-<p>Coordinator (qou-s4ws) asked for an owner-decision bean "In-tree .qa.json sidecars are
+<h2>2026-11-15 — evidence relayed from stream 10 (bean <a href="../qou-4jhp/"><code>qou-4jhp</code></a>), session 01Qmmkt8RPNkJLAu7MkUPE3f</h2>
+<p>Coordinator (<a href="../qou-s4ws/">qou-s4ws</a>) asked for an owner-decision bean "In-tree .qa.json sidecars are
 no longer the qa-sweep destination; retire or regenerate?" — this bean already is that
 question, so the evidence lands here instead of a duplicate.</p>
 <ul>
-<li>Measured: once <code>qa-sweep</code> loads (platform <code>a6e58846b</code>), it writes each verdict to
+<li>Measured: once <code>qa-sweep</code> loads (platform <a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a>), it writes each verdict to
 <code>test/results/block-qa/&#x3C;path>.qa.json</code> (gitignored, published to the qa-reports
 branch), NOT to the in-tree <code>&#x3C;block>.qa.json</code> beside the block.</li>
-<li>Meanwhile agents still COMMIT in-tree sidecars by hand: <code>f4756e775</code> (2026-11-15)
+<li>Meanwhile agents still COMMIT in-tree sidecars by hand: <a href="https://github.com/litlfred/qou/commit/f4756e775"><code>f4756e775</code></a> (2026-11-15)
 added <code>.qa.json</code> for <code>prop:sl-n-color-framing</code> / <code>rem:sl-n-color-frame-scope</code>,
 run against a locally patched platform. So the in-tree store keeps growing while
 nothing in the pipeline can refresh it; every such file is stale-by-construction
@@ -1246,7 +1246,7 @@ only QA store. Costs: the C4 migration as scoped above. Risks: loses nothing if
 <code>qa:verify-moved</code> is IDENTICAL; irreversible once deleted. Commits to: agents stop
 committing <code>.qa.json</code>.</li>
 <li><strong>Keep and regenerate in-tree</strong> — needs a platform option to write beside blocks;
-none was found at <code>a6e58846b</code>. Costs: platform work. Commits to: two stores.</li>
+none was found at <a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a>. Costs: platform work. Commits to: two stores.</li>
 <li><strong>Default (no ruling):</strong> nothing changes; in-tree files keep aging and agents keep
 hand-adding a few.
 Recommendation (judgement): 1, and in the meantime tell agents to stop committing new

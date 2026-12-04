@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T18:21:32Z">2026-08-30 18:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1299,9 +1299,9 @@ records. One such crossing per nucleus, so this is a ~7e-4-scale effect on one
 of 23–47 crossings — <strong>small, and not an explanation for the 42–85 % spread
 among the six tr_M(p) values</strong>. It is a correctness question, not a magnitude
 one.</p>
-<h2><code>qou-gdtb</code> is marked COMPLETED while its own named residual is live</h2>
+<h2><a href="../qou-gdtb/"><code>qou-gdtb</code></a> is marked COMPLETED while its own named residual is live</h2>
 <p><code>sign_for_ctype</code>'s docstring ends: <em>"The representational gap itself stays open
-under bean <code>qou-gdtb</code>."</em> That bean's status is <strong>completed</strong>. What it closed is
+under bean <a href="../qou-gdtb/"><code>qou-gdtb</code></a>."</em> That bean's status is <strong>completed</strong>. What it closed is
 real — <code>classify_crossing</code> now returns the two labels distinctly, which is what
 made this measurable — but the gap it names is demonstrably still there: the
 sign format still collapses both onto 0, in code I read today.</p>
@@ -1314,7 +1314,7 @@ missing is a path from <code>d_for_ctype</code> (which is exact, and carries the
 to a canonical trace for mixed nuclei. Closing it means either widening the wire
 format past a sign, or computing mixed-nucleus traces through the Python ctype
 route instead — a design choice, not a patch.</p>
-<h2>PRICED — 1.4149e-4 relative, and the corpus answers it both ways (2026-08-30, PR #6309)</h2>
+<h2>PRICED — 1.4149e-4 relative, and the corpus answers it both ways (2026-08-30, <a href="https://github.com/litlfred/qou/pull/6309">PR #6309</a>)</h2>
 <p>The gap above was established but not measured. It is now measured, on the
 deuteron at the proton pin, 50 dps.</p>
 <p><strong>Method.</strong> The trace is affine in the single shift the weighted crossing
@@ -1346,37 +1346,37 @@ the flavour weighting is a physical modelling question. The probe prices it; it
 does not settle it.</p>
 <p><strong>Scope-(a):</strong> deuteron only. The linear coefficient tr(A B) is word-specific —
 do NOT quote 1.41e-4 for T / 3He / 4He.</p>
-<p>Probe: <code>computations/probes/colour_weighting_trace_magnitude_probe.py</code> (5/5).</p>
-<h2>RETRACTED — the <code>qou-gdtb</code> section above is WRONG (2026-08-30, same day)</h2>
-<p>The section headed <em>"qou-gdtb IS MARKED COMPLETED WHILE ITS OWN NAMED RESIDUAL IS
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/colour_weighting_trace_magnitude_probe.py"><code>computations/probes/colour_weighting_trace_magnitude_probe.py</code></a> (5/5).</p>
+<h2>RETRACTED — the <a href="../qou-gdtb/"><code>qou-gdtb</code></a> section above is WRONG (2026-08-30, same day)</h2>
+<p>The section headed <em>"<a href="../qou-gdtb/">qou-gdtb</a> IS MARKED COMPLETED WHILE ITS OWN NAMED RESIDUAL IS
 LIVE"</em> is retracted. I read <code>sign_for_ctype</code>'s docstring — which ends <em>"The
-representational gap itself stays open under bean qou-gdtb"</em> — saw that gdtb is
+representational gap itself stays open under bean <a href="../qou-gdtb/">qou-gdtb</a>"</em> — saw that gdtb is
 <code>completed</code>, and concluded the bean closed early. I did not read the bean. It is
 closed, and closed CORRECTLY.</p>
 <p>Two different encodings, and only one is lossy:</p>
 <pre><code>pair form  (gen_idx, ctype)  -> d_for_ctype        EXACT (2.66e-16, f64 eps)
 sign wire  {-1, 0, +1}       -> both averaged -> 0  LOSSY, by construction
 </code></pre>
-<p><code>qou-gdtb</code> item 1 was the PAIR form. It closed on a measurement plus a scope-(b)
+<p><a href="../qou-gdtb/"><code>qou-gdtb</code></a> item 1 was the PAIR form. It closed on a measurement plus a scope-(b)
 exclusion with the invariant cited: <code>I = sigma_g - (h/2)*1</code> is of the form
 <code>c*sigma_g + d*1</code> with d SCALAR, so the pair names the generator and
 <code>d_for_ctype</code> supplies d — an algebraic identity, verified symbolically-exact
 over all 11 partitions of 6, independent of lambda and of the representation.
 Nothing about that is stale.</p>
 <p>The gap the docstring describes is the SIGN wire — a different encoding — and it
-is THIS bean, <code>qou-fv0s</code>. The docstring was pointing at the wrong bean, and I
+is THIS bean, <a href="./"><code>qou-fv0s</code></a>. The docstring was pointing at the wrong bean, and I
 followed the pointer instead of reading the target.</p>
-<p><strong>Do NOT reopen <code>qou-gdtb</code>.</strong> Three sites carried the wrong pointer
+<p><strong>Do NOT reopen <a href="../qou-gdtb/"><code>qou-gdtb</code></a>.</strong> Three sites carried the wrong pointer
 (<code>sign_for_ctype</code>, and two in <code>chi_via_rust_lossless</code>); all three retargeted to
-<code>qou-fv0s</code> in PR #6309, each with a note saying why, so the next reader does not
+<a href="./"><code>qou-fv0s</code></a> in <a href="https://github.com/litlfred/qou/pull/6309">PR #6309</a>, each with a note saying why, so the next reader does not
 correct it back.</p>
 <p>The rest of the section above stands — what gdtb closed IS what made this
 measurable, as it says.</p>
-<h2>UNIVERSAL — one number, and my #6309 caveat is RETRACTED (2026-08-30, PR #6319)</h2>
+<h2>UNIVERSAL — one number, and my <a href="https://github.com/litlfred/qou/issues/6309">#6309</a> caveat is RETRACTED (2026-08-30, <a href="https://github.com/litlfred/qou/pull/6319">PR #6319</a>)</h2>
 <p>The PRICED section above carries a scope-(a) caveat: <em>"the linear coefficient
 tr(A B) is word-specific — do NOT quote 1.41e-4 for T / 3He / 4He."</em> <strong>That is
 wrong.</strong> The coefficient is word-specific; the RATIO is not, and nothing in
-#6309 tested it.</p>
+<a href="https://github.com/litlfred/qou/issues/6309">#6309</a> tested it.</p>
 <p>Measured across all four mixed nuclei — H_6, H_9, H_12:</p>
 <pre><code>atom  H_n  contrib  maxdim     delta_rel    rust-vs-blind
 D       6        4       9   1.414947e-04      1.909e-18
@@ -1409,14 +1409,14 @@ arm is correct is a physical modelling question.</p>
 <p><strong>Scope narrowed, not widened:</strong> no claim for words where the interface
 generator repeats — the control shows it fails there, and no canonical nucleus
 has that shape.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8253)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8253">PR #8253</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code>), PR: <code>litlfred/qou#8253</code></li>
+<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<a href="https://github.com/litlfred/qou/commit/52305a7a1e7f9836f16e0d5d8d454bd72705f9b1"><code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8253"><code>litlfred/qou#8253</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py</code> -> <code>computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: ece5f27ee4a5</code>, <code>scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8253">#8253</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T19:33:50Z">2026-08-10 19:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1230,7 +1230,7 @@ kept in place with a clarifying rename or a <code>convention: C</code> label. It
 <strong>deprecated, moved out of the live corpus, and left alone</strong>. The only thing
 that may reference it afterwards is an audit.</p>
 <p>This supersedes the "minimum repair: rename it" recommendation recorded in
-<code>qou-ng7j</code>, which was mine and was wrong.</p>
+<a href="../qou-ng7j/"><code>qou-ng7j</code></a>, which was mine and was wrong.</p>
 <h2>Why it matters more than it looks — <code>binding_k_enumerator.py</code></h2>
 <p>The obvious reading is that this concerns stale fields. For that producer it
 does not: <strong>the historical convention-C value is its ranking criterion.</strong> From
@@ -1252,7 +1252,7 @@ convention-C numbers</strong>, in live compute, and publishes
 ranking measures agreement with history, not with the current convention.</p>
 <p>That is materially worse than a stale field: a stale number is wrong data, this
 is a wrong <em>selection criterion</em>, and the thing it selects is a canonical
-object (Issue #604 deliverable 3).</p>
+object (<a href="https://github.com/litlfred/qou/issues/604">Issue #604</a> deliverable 3).</p>
 <h2>The decision this forces — needs the owner, not me</h2>
 <p>The ruling is unambiguous about the material. It does not by itself say what
 happens to a producer whose <em>scoring function</em> is the historical material.
@@ -1269,7 +1269,7 @@ along with its witness.</li>
 <li><strong>Split it.</strong> Keep the PSD-feasibility enumeration (convention-independent)
 in the corpus; move the historical Markov-trace scoring into an audit.</li>
 </ol>
-<p>I have not applied any of these. Deleting or retiring an Issue #604 deliverable
+<p>I have not applied any of these. Deleting or retiring an <a href="https://github.com/litlfred/qou/issues/604">Issue #604</a> deliverable
 on my own reading of a one-line ruling is exactly the kind of scope call that
 should be confirmed, and option 1 depends on a convention-D <code>T_w</code> I have not
 established exists.</p>
@@ -1291,7 +1291,7 @@ convention-C material retained for historical reasons; the
 <code>binding_k_enumerator</code> question is answered by the owner and applied; and the
 three <code>y-lambda-*</code> witnesses have followed their deprecated producers.</p>
 <h2>Applied: <code>binding_k_enumerator</code> (owner chose option 2)</h2>
-<p>Producer and witness moved to <code>computations/_deprecated/</code>. Nothing imported the
+<p>Producer and witness moved to <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>. Nothing imported the
 module — all four apparent consumers referenced it in <strong>comments and
 docstrings</strong> only, and an earlier grep matched that prose and overstated the
 blast radius. Work list dropped 45 → 43 witnesses; future cascades no longer
@@ -1321,19 +1321,19 @@ live consumers, including <em>paper content</em>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/binding_a3plus_joint_ji_combiner.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_a3plus_joint_ji_combiner.py"><code>computations/binding_a3plus_joint_ji_combiner.py</code></a></td>
 <td>live producer</td>
 </tr>
 <tr>
-<td><code>mass-theory/alpha-k-derivation-procedure-proof.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/alpha-k-derivation-procedure-proof.md"><code>mass-theory/alpha-k-derivation-procedure-proof.md</code></a></td>
 <td>content block</td>
 </tr>
 <tr>
-<td><code>mass-theory/wedderburn-bratteli-recursion.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.lean"><code>mass-theory/wedderburn-bratteli-recursion.lean</code></a></td>
 <td>content block sibling</td>
 </tr>
 <tr>
-<td><code>mass-theory/wedderburn-bratteli-recursion-proof.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion-proof.md"><code>mass-theory/wedderburn-bratteli-recursion-proof.md</code></a></td>
 <td>content block</td>
 </tr>
 </tbody>
@@ -1341,18 +1341,18 @@ live consumers, including <em>paper content</em>:</p>
 <p>Moving it breaks content references, which is a different order of change from
 retiring an unused producer. The other two were not checked — the sweep timed
 out — so their status is unknown, not clear.</p>
-<p>This is the same shape as <code>qou-rohl</code> (a convention-C witness with no producer
+<p>This is the same shape as <a href="../qou-rohl/"><code>qou-rohl</code></a> (a convention-C witness with no producer
 feeding six live consumers): <strong>a witness whose producer is deprecated is not
 thereby unused.</strong> The ruling says history leaves the corpus; it does not say
 what to do when the corpus is still reading it. That needs answering per
 witness, with the content blocks in scope.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The owner ruling that historical convention-C material is deprecated and
 leaves the corpus, audit-only. A ruling to be ENACTED, not a site to measure.
 Live until the material moves.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8419, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8419">#8419</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

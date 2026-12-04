@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T17:17:11Z">2026-08-23 17:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:07Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1222,13 +1222,13 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Round 51 Progress</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code>): replaced <code>_dp</code> with <code>_precision.fmt</code>, evaluated <code>best</code> and <code>closable</code> directly on unrounded <code>mpmath.mpf</code> <code>miss</code> values, and regenerated <code>bond-edge-set-selection.witness.json</code> (0 raw float64).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<a href="https://github.com/litlfred/qou/commit/fb4f6926d3f96fd99209ef3cb58128ff0ce2701b"><code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code></a>): replaced <code>_dp</code> with <code>_precision.fmt</code>, evaluated <code>best</code> and <code>closable</code> directly on unrounded <code>mpmath.mpf</code> <code>miss</code> values, and regenerated <code>bond-edge-set-selection.witness.json</code> (0 raw float64).</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8186 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>7bdbcf1724</code> ("port #8186: ..."), which names this bean. Verified on main: <code>bond_edge_set_selection_probe.py:71</code> <code>_dp</code> now serializes through <code>_precision.fmt</code> at full precision, and <code>bond-edge-set-selection.witness.json</code> holds 0 JSON floats.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8186">#8186</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/7bdbcf1724"><code>7bdbcf1724</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8186">#8186</a>: ..."), which names this bean. Verified on main: <code>bond_edge_set_selection_probe.py:71</code> <code>_dp</code> now serializes through <code>_precision.fmt</code> at full precision, and <code>bond-edge-set-selection.witness.json</code> holds 0 JSON floats.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The fix (verdicts computed from mpf, not rounded float64) stands. The bond edge set it selects among rests on the pre-2026-11-15 interface letters, now superseded by the γγ rule, so its verdicts are records of that model.</p>
 
 

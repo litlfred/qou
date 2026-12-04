@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T22:25:50Z">2026-08-23 22:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T14:11:37Z">2026-11-24 14:11 UTC</time></td></tr>
     </tbody></table>
@@ -1243,7 +1243,7 @@ from he3_brane_tower_structural_gap import Q0, VHAT, Z_N, B_AME, …
 </code></pre>
 <p>The classifier is <strong>per-file</strong>, so a producer that imports <code>Q0</code> from another
 producer inherits its layer invisibly. Both upstreams here were re-bucketed to
-<code>ideal_muon</code> in #5588, so the two importers are muon — and both classified
+<code>ideal_muon</code> in <a href="https://github.com/litlfred/qou/issues/5588">#5588</a>, so the two importers are muon — and both classified
 <code>none</code>. Instances: <code>probes/deuteron_fpn_wlambda_wiring</code>,
 <code>probes/he3_tower_charge_asymmetry_probe</code>.</p>
 <h2>Why I did not just add a name</h2>
@@ -1254,7 +1254,7 @@ Mode A is compound — <em>imports the ratio</em> <strong>and</strong> <em>compu
 which is a shape check, not a name entry.</p>
 <p>This caution is not hypothetical. Promoting <code>y_lambda_at</code> to an identifier check
 in the same classifier reclassified <strong>56 producers</strong> <code>proton → BOTH</code>, and <code>BOTH</code>
-shields a producer from triage. Caught by a spot-check; see <code>qou-vu19</code>.</p>
+shields a producer from triage. Caught by a spot-check; see <a href="../qou-vu19/"><code>qou-vu19</code></a>.</p>
 <p>Mode B needs cross-module resolution — following a <code>from &#x3C;sibling> import Q0</code>
 to the sibling's own verdict. That is a real capability change, not a constant.</p>
 <h2>Next</h2>
@@ -1263,12 +1263,12 @@ to the sibling's own verdict. That is a real capability change, not a constant.<
 measured against the 9 candidates and inspected before landing.</li>
 <li>Mode B: resolve <code>Q0</code> imports one hop and inherit the source's verdict. One
 hop is probably enough; measure whether any chain is deeper.</li>
-<li>Re-run the <code>qou-bdkx</code> triage after each and report the delta, so the effect
+<li>Re-run the <a href="../qou-bdkx/"><code>qou-bdkx</code></a> triage after each and report the delta, so the effect
 is visible rather than assumed.</li>
 </ol>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8280, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p>Closed post-merge: landed on origin/main in PR #9348 (a9b52c5aa37).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8280">#8280</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9348">PR #9348</a> (a9b52c5aa37).</p>
 
 
 </section>

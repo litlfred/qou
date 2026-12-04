@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T12:04:07Z">2026-08-29 12:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:18:55Z">2026-10-04 15:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while verifying #6016, not caused by it.</p>
+<p>Surfaced while verifying <a href="https://github.com/litlfred/qou/issues/6016">#6016</a>, not caused by it.</p>
 <p><code>bun run folio-assistant/content/pipeline/qa-staleness.ts folio/quantum-observable-universe/mass-endomorphism</code>
 reports <strong>126 blocks; fresh=0, stale/partial=126</strong> on 2026-08-29. Pre-existing.
-#6016 refreshed exactly one sidecar — the block whose <code>.lean</code> it renamed — and
+<a href="https://github.com/litlfred/qou/issues/6016">#6016</a> refreshed exactly one sidecar — the block whose <code>.lean</code> it renamed — and
 reverted the other 127 so a rename PR did not become a chapter sweep.</p>
 <p><strong>Why this is a batch audit run, not idle-pass work.</strong> A chapter-scoped
 <code>qa-sweep</code> rewrites all 128 sidecars in one go, which AGENTS.md explicitly
@@ -1347,7 +1347,7 @@ anyone takes the detangler axis.</li>
 stalled-claim policy makes it a takeover candidate — but it reads to a sibling
 as active work, so the honest move is to release it rather than let someone
 route around a claim nobody is working.</p>
-<p><strong>Done, landed on <code>main</code> in #6021:</strong></p>
+<p><strong>Done, landed on <code>main</code> in <a href="https://github.com/litlfred/qou/issues/6021">#6021</a>:</strong></p>
 <ul>
 <li>Scoped: 3,130 stale criterion-occurrences over 98 criteria — <strong>36.9 %
 automated / 63.1 % agent-reviewed</strong>, 0 unresolved.</li>
@@ -1356,7 +1356,7 @@ which the real movement is <strong>-1,742</strong> masked by a <strong>+855</str
 artefact. 1,015 criteria newly evaluated, 129 sidecars, 5 genuine new
 <code>voice-author-notes-pollution</code> failures.</li>
 </ul>
-<p><strong>Re-measured today on <code>d502ed06ce9</code>, and it has drifted back:</strong></p>
+<p><strong>Re-measured today on <a href="https://github.com/litlfred/qou/commit/d502ed06ce9"><code>d502ed06ce9</code></a>, and it has drifted back:</strong></p>
 <pre><code>stale=3339  missing=1853  total=5192     (I left it at 3114/1853/4967)
 blocks: 126 PART, 0 fresh                 (unchanged)
 </code></pre>
@@ -1366,13 +1366,13 @@ for this chapter either; it erodes at roughly the rate of ordinary editing.</p>
 <ol>
 <li><strong>The agent 63 %</strong> — ~1,975 judgements over 39 criteria. A budget, not a
 task, and one chapter of ~36.</li>
-<li><strong>🛑 Do not start (1) until <code>qou-grph</code> is settled.</strong> An unknown slice of that
+<li><strong>🛑 Do not start (1) until <a href="../qou-grph/"><code>qou-grph</code></a> is settled.</strong> An unknown slice of that
 63 % is graph-invalidated and <strong>cannot be reported fresh no matter how many
 judgements are spent on it</strong> — <code>qa-staleness.ts</code> never computes the <code>graph</code>
 hash, so nine criteria are permanently stale by construction (re-verified on
 folio-assistant <code>origin/main</code> 2026-08-31: still zero occurrences). Spending
 ~2,000 judgements against a bucket with a structurally unclearable slice is
-the expensive form of the mistake <code>qou-grph</code> documents.</li>
+the expensive form of the mistake <a href="../qou-grph/"><code>qou-grph</code></a> documents.</li>
 </ol>
 <p>Unclaimed as of 2026-09-03. Whoever takes it should re-measure rather than
 quote the figures above — they moved 4.5 % in five days.</p>

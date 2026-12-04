@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Done — PR #6133, branch claude/watcher-queue-stale-and-md-vacuous-carrier-2026-08-30</h2>
+<h2>Done — <a href="https://github.com/litlfred/qou/pull/6133">PR #6133</a>, branch claude/watcher-queue-stale-and-md-vacuous-carrier-2026-08-30</h2>
 <p>Idle-backlog pass on the four integration-watcher queues (AGENTS.md §5 priority 3).
 Open items across all four: <strong>3 → 0</strong>.</p>
 <h3>All three open items were stale</h3>
 <p>Recorded against <code>source_sha 565be78e866d</code>; all three fixed since, verified on <code>main</code>
-<code>b7ebf991c0f</code>. <code>casimir-first-q-correction</code> (ref is now <code>FirstInteractingCasimirCorrection</code>,
+<a href="https://github.com/litlfred/qou/commit/b7ebf991c0f"><code>b7ebf991c0f</code></a>. <code>casimir-first-q-correction</code> (ref is now <code>FirstInteractingCasimirCorrection</code>,
 resolves), <code>lqg-entropy-qdim-partition-pole</code> (has both a ref and a sibling <code>.lean</code>, contrary
 to the entry), <code>conj-rho-k-pair-gen-canonical-form</code> (ref is now <code>PairGenCanonical</code>, resolves).
 Marked resolved with the evidence inline rather than deleted.</p>
@@ -1232,20 +1232,20 @@ Marked resolved with the evidence inline rather than deleted.</p>
 <p>The sibling <code>.lean</code> had already been fixed to a content-bearing field and its docstring says
 so explicitly; only the <code>.md</code> was unsynced. <strong>The vacuity audit cannot catch this class: it
 scans <code>.lean</code>, and the defect was in the <code>.md</code>.</strong></p>
-<h3>CROSS-REFERENCE — this widens live bean <code>qou-ffwk</code></h3>
-<p><code>qou-ffwk</code> ("10 conjecture carriers use a trivially-inhabited 'residual = 0' placeholder",
+<h3>CROSS-REFERENCE — this widens live bean <a href="../qou-ffwk/"><code>qou-ffwk</code></a></h3>
+<p><a href="../qou-ffwk/"><code>qou-ffwk</code></a> ("10 conjecture carriers use a trivially-inhabited 'residual = 0' placeholder",
 status <code>todo</code>) is the same defect class and does <strong>not</strong> cover this instance (grep: 0 mentions).
 Two reasons, both of which extend its scope:</p>
 <ol>
-<li><strong>Different schema.</strong> <code>qou-ffwk</code> keys on <code>residual : ℝ; residual_eq_zero : residual = 0</code>,
+<li><strong>Different schema.</strong> <a href="../qou-ffwk/"><code>qou-ffwk</code></a> keys on <code>residual : ℝ; residual_eq_zero : residual = 0</code>,
 inhabited by <code>⟨0, rfl⟩</code>. This one is <code>∀ M ≥ 0, ∃ M_rec, |M_rec − M| ≤ M/100</code>, inhabited by
 the identity witness. A scan for the first spelling cannot see the second — the same
 detector-blindness pattern AGENTS.md catalogues for convention-C.</li>
-<li><strong>Different surface.</strong> <code>qou-ffwk</code> is about the <code>.lean</code> library. This one was in the <code>.md</code>,
+<li><strong>Different surface.</strong> <a href="../qou-ffwk/"><code>qou-ffwk</code></a> is about the <code>.lean</code> library. This one was in the <code>.md</code>,
 where the <code>.lean</code> had <em>already been fixed</em>. So the count of live vacuous carriers a reader
 can encounter is not bounded by the count in the Lean tree.</li>
 </ol>
-<p>Recorded on <code>qou-ffwk</code> as well.</p>
+<p>Recorded on <a href="../qou-ffwk/"><code>qou-ffwk</code></a> as well.</p>
 <h3>The note I added was itself a §4d violation</h3>
 <p>The <code>> **Note on this block.**</code> blockquote I first used to explain the change flipped
 <code>voice-editorializing</code> and <code>voice-author-notes-pollution</code> from pass (2026-08-29) to fail —

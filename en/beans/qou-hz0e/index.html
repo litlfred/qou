@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T07:07:52Z">2026-08-10 07:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T12:53:10Z">2026-08-10 12:53 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Rebased <code>claude/algebraic-independence-obstruction-e8hiex</code> onto current <code>main</code>
-and force-with-lease pushed. Final head <code>a8677cb287c0f6</code>.</p>
+and force-with-lease pushed. Final head <a href="https://github.com/litlfred/qou/commit/a8677cb287c0f6"><code>a8677cb287c0f6</code></a>.</p>
 <p><strong>Outcome: clean.</strong> All 21 authoring commits replayed, <strong>zero conflicts</strong>, and
 the diff was preserved exactly — 57 files / +4924 / −1181, unchanged before and
 after. <code>mergeable_state</code> went <code>behind</code> → <code>clean</code>. No science claim was touched
@@ -1236,17 +1236,17 @@ and <code>MassGap.lean</code> later on 08-07, and then the rebase moved the bran
 across 381 further commits on top of that. <code>lean</code>-direct reads imports from
 oleans, so verifying against the restored cache would have re-run the exact
 error the authoring session had already caught and documented mid-branch
-(bean <code>qou-fjcd</code>). See <code>qou-rok2</code> for what was done instead.</li>
+(bean <a href="../qou-fjcd/"><code>qou-fjcd</code></a>). See <a href="../qou-rok2/"><code>qou-rok2</code></a> for what was done instead.</li>
 <li><em>Generated artifacts go stale from the base, not from your own edits.</em> Three
 audit witnesses and the authors-note coverage stats came back red purely
-because the base moved (<code>73090b045</code>, <code>5c7cac6fc</code>). The authors-note drift
+because the base moved (<a href="https://github.com/litlfred/qou/commit/73090b045"><code>73090b045</code></a>, <a href="https://github.com/litlfred/qou/commit/5c7cac6fc"><code>5c7cac6fc</code></a>). The authors-note drift
 is <strong>inherited</strong> — this branch adds no content blocks, so a +22 block delta
 cannot originate here — and saying so explicitly is what stops a later
 reader from attributing it to the branch.</li>
 </ol>
 <p><strong>Cost note.</strong> A rebase this far back is cheap in conflicts and expensive in
 re-verification: the zero-conflict replay took minutes, and the from-source
-Lean rebuild it forced took the better part of an hour (<code>qou-rok2</code>). Price the
+Lean rebuild it forced took the better part of an hour (<a href="../qou-rok2/"><code>qou-rok2</code></a>). Price the
 second one, not the first, when deciding whether to rebase or merge-forward.</p>
 
 

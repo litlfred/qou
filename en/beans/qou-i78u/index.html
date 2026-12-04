@@ -1214,9 +1214,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>alex-mcp exits at start unless OPENALEX_MAILTO is set. scripts/mcp-lazy.json declares it in requires_env, so <code>start</code> refuses with a clear message instead of crashing. OpenAlex asks for a contact email for its polite pool. The owner must choose which address to set and where (session env or a secret); an agent must not pick the owner's private email. Until then, use paper-search-mcp or folio/references/. Split from qou-q261.</p>
+<p>alex-mcp exits at start unless OPENALEX_MAILTO is set. scripts/mcp-lazy.json declares it in requires_env, so <code>start</code> refuses with a clear message instead of crashing. OpenAlex asks for a contact email for its polite pool. The owner must choose which address to set and where (session env or a secret); an agent must not pick the owner's private email. Until then, use paper-search-mcp or folio/references/. Split from <a href="../qou-q261/">qou-q261</a>.</p>
 <h2>2026-11-20 done (owner: "use the repo owner's email but pull it dynamically")</h2>
-<p>PR #8646, merged as 44c50925b1. <code>env_fallback</code> resolves OPENALEX_MAILTO from git history when <code>start</code> is called; nothing is stored in the repo. Verified: with the variable unset, alex-mcp starts with 2 tools. Real queries are blocked from this sandbox because api.openalex.org is not on the proxy allowlist. That is a network setting and does not affect other environments.</p>
+<p><a href="https://github.com/litlfred/qou/pull/8646">PR #8646</a>, merged as 44c50925b1. <code>env_fallback</code> resolves OPENALEX_MAILTO from git history when <code>start</code> is called; nothing is stored in the repo. Verified: with the variable unset, alex-mcp starts with 2 tools. Real queries are blocked from this sandbox because api.openalex.org is not on the proxy allowlist. That is a network setting and does not affect other environments.</p>
 
 
 </section>

@@ -1219,12 +1219,12 @@ details.bb-more > .bb-log-list {
 <p>The Step-9b FR-projector compute is now <strong>unblocked</strong> — adding <code>litlfred/Clarabel.rs</code>
 to session scope cleared the metadata-time 403; the <code>pyhecke_native</code> wheel builds
 (<code>maturin build --no-default-features</code>, rug builds GMP/MPFR from source) and imports.
-Recipe + κ-leg formalization landed on PR #3404
-(<code>docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md</code>).</p>
+Recipe + κ-leg formalization landed on <a href="https://github.com/litlfred/qou/pull/3404">PR #3404</a>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md"><code>docs/audits/2026-07-05-gap9b-frprojector-unblock-and-kappa-asymptote.md</code></a>).</p>
 <p>Two prerequisites remain before the <strong>H_{3A} Borromean per-partition FR test</strong> can
 produce a <em>committable</em> result:</p>
-<h3>Prereq 1 — producer→witness q₀ refactor (the real blocker; bean <code>tnjb</code>-adjacent)</h3>
-<p><code>computations/substrate/q_parameter.py</code> re-exports the <strong>proton-pinned</strong>
+<h3>Prereq 1 — producer→witness q₀ refactor (the real blocker; bean <a href="../tnjb/"><code>tnjb</code></a>-adjacent)</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> re-exports the <strong>proton-pinned</strong>
 <code>qou_substrate.constants</code>, but the ~840 committed <code>computations/*.witness.json</code> are
 <strong>muon-q₀ canonical</strong> (q₀ = 1.10997859555733471…, in <code>q-pinning-50-digit.witness.json</code>).
 Re-running any producer in this sandbox drifts its witness proton-ward by ~11.5 ppb.</p>
@@ -1246,22 +1246,22 @@ cross-checks).</p>
 <li>Compute unblocked (wheel builds + imports).</li>
 <li>k3 FR result is scientifically sound (partial FR support: 4_1 best 1.55×, paper's
 6_1 NOT best) — the variance ratios are q₀-insensitive at the 11.5 ppb level.
-<strong>AMENDED 2026-09-05 (qou-9b50): that line is family-relative and must not be
+<strong>AMENDED 2026-09-05 (<a href="../qou-9b50/">qou-9b50</a>): that line is family-relative and must not be
 read as a knot identification.</strong> "4_1 best 1.55×" is the ranking under the
 textbook weight w_λ = dim_q²/[n]_q!. The k=3 ranking is NOT weight-family-
 invariant: dim_q²/[n]_q! ranks 4_1 best; the self-normalised dim_q²/Σ_μ dim_q²
 ranks 6_1 best (so "paper's 6_1 NOT best" reverses under it); the Molien weight
 f^λ q^{−κ_λ} dim_q(λ)/[n]_q! ranks 5_2 best; and under y_λ the depth-3 stratum
 is identically zero (SU(N) row cap), so the test is vacuous. Which family Φ_k
-requires is OPEN (qou-oots). The q₀-insensitivity claim is unaffected — it is a
+requires is OPEN (<a href="../qou-oots/">qou-oots</a>). The q₀-insensitivity claim is unaffected — it is a
 statement about the anchor, not the weight.
 Ref: docs/audits/2026-09-05-phi-k-weight-family.md,
 docs/audits/2026-09-05-k3-weight-family-labelling.md</li>
-<li>κ-leg asymptote formalized sorry-free (<code>QOU/Mass/KappaWritheAsymptote.lean</code>, PR #3404).</li>
+<li>κ-leg asymptote formalized sorry-free (<code>QOU/Mass/KappaWritheAsymptote.lean</code>, <a href="https://github.com/litlfred/qou/pull/3404">PR #3404</a>).</li>
 </ul>
 <p><strong>Order:</strong> do Prereq 1 (owner sign-off) → Prereq 2 driver → run A≤4 → commit muon witness.</p>
 <h2>Investigation findings (2026-07-06) — de-risking Prereq 1</h2>
-<p>Design doc: <code>docs/audits/2026-07-06-q0-producer-muon-refactor-design.md</code>. Key traps found:</p>
+<p>Design doc: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-06-q0-producer-muon-refactor-design.md"><code>docs/audits/2026-07-06-q0-producer-muon-refactor-design.md</code></a>. Key traps found:</p>
 <ul>
 <li><strong>The canonical q₀ matches NEITHER current code path.</strong> Committed witnesses use
 <code>q-pinning-50-digit.witness.json</code> q = 1.10997859555733471…; <code>q_at()</code> is proton
@@ -1281,7 +1281,7 @@ the canonical layer. Focused-session task with the harness in the design doc.</p
 <p>Closed as <strong>superseded</strong>, not delivered-in-full. Both legs resolved, neither
 by this bean finishing its original scope.</p>
 <p><strong>Leg 1 — producer/witness q0 refactor (the ~72-producer prereq): DISSOLVED.</strong>
-load_q_50dps() flipped to the proton default on 2026-08-22 (bean qou-dkm2), so
+load_q_50dps() flipped to the proton default on 2026-08-22 (bean <a href="../qou-dkm2/">qou-dkm2</a>), so
 'witness q0' and 'runtime proton q' are now the same anchor and the
 inconsistency this leg existed to fix no longer exists. The bean's Prereq-1
 finding (committed atom-chi caches sat at the runtime proton q) was TRUE when
@@ -1289,7 +1289,7 @@ measured 2026-07-06 and is preserved as dated historical data in the driver's
 witness. Its assertion committed_atomchi_is_proton_q was RETIRED today: its
 second clause (visible drift at the witness q0) can no longer be satisfied by
 any input, so it could only ever FAIL. The broader migration continues under
-qou-1c4y / qou-6p3b.</p>
+<a href="../qou-1c4y/">qou-1c4y</a> / <a href="../qou-6p3b/">qou-6p3b</a>.</p>
 <p><strong>Leg 2 — H_3A Borromean FR driver: RAN, refuted-(a), now ABSORBED.</strong>
 The beta_Bor FR proxy trimmed the light-series spread only 1.190 -> 1.142 and
 lost to the 4_1 proxy (1.1355), so 'the nucleon's own knot supplies the weight'
@@ -1298,7 +1298,7 @@ Delta_lambda VALUE was proved 2026-08-02 (sorry-free), and the 2026-08-30
 cheat-sheet banner relocates the gate to the assembly functional — no per-block
 weight can turn an intensive quantity into an extensive one.</p>
 <p><strong>Why this sat in-progress for two months:</strong> the deliverables were committed to
-claude/cheat-sheet-derivation-gaps-0ykco4 AFTER PR #3440 merged, stranding four
+claude/cheat-sheet-derivation-gaps-0ykco4 AFTER <a href="https://github.com/litlfred/qou/pull/3440">PR #3440</a> merged, stranding four
 commits (tip 3409f9df39) that never reached main. Restored today, with
 supersession banners.</p>
 <p><strong>Live residue, tracked separately:</strong> the balanced-convention normalization

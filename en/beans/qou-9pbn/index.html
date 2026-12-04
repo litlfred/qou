@@ -1257,7 +1257,7 @@ ls -la .git/objects/pack/ | grep -v -E '\.pack$|\.idx$|\.rev$'
 </code></pre>
 <p>If the second command lists a <code>tmp_pack_*</code>, that is the whole of it.</p>
 <h2>SECOND-ORDER: A CONCURRENT <code>lake build</code> MAKES IT WORSE AND HIDES ITSELF</h2>
-<p><code>scripts/lean-build-bg.sh</code> re-fires on compaction, and it was running: writing
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-bg.sh"><code>scripts/lean-build-bg.sh</code></a> re-fires on compaction, and it was running: writing
 oleans into the paper mathlib tree while I was measuring, so the free-space
 figure moved between commands and <code>lean-shadow-verify.sh</code> warned its counts
 were "a snapshot of a MOVING target". Kill it by PID before measuring --

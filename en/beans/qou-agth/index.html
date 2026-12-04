@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-22T11:00:00Z">2026-11-22 11:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:07:00Z">2026-11-28 22:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-2hc7/">CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations</a> <code>qou-2hc7</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-2hc7/">CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations</a> <a href="../qou-2hc7/"><code>qou-2hc7</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1244,15 +1244,15 @@ from the index page. Prefer the whole set of chapter PDFs.</li>
 <p><code>library/thurston/Thurston.pdf</code> holds only Ch. 1-2 (33 pages). About 156 files
 cite <code>thurston1978</code>, mostly Lean <code>-- Ref:</code> locators to Ch. 7 and Ch. 4, which
 cannot be checked against the held excerpt. The <code>thurston1978</code> entry in
-<code>folio/references/</code> has a garbled <code>note</code> and some citing sites carry DOI
+<a href="https://github.com/litlfred/qou/tree/HEAD/folio/references"><code>folio/references/</code></a> has a garbled <code>note</code> and some citing sites carry DOI
 10.1007/978-1-4612-9903-6, which is unverified for these notes.</p>
 <h2>To do</h2>
 <ol>
 <li>Download the chapter PDFs (at least 4 and 7, ideally all 13).</li>
-<li>Ingest into <code>library/thurston/</code> (or a new doc-id) with the folio-assistant
+<li>Ingest into <a href="https://github.com/litlfred/qou/tree/HEAD/library/thurston"><code>library/thurston/</code></a> (or a new doc-id) with the folio-assistant
 <code>pdf-structure.py</code> + <code>extract-candidates.py</code> pipeline, then
 <code>python3 scripts/summarize-library.py --apply</code>.</li>
-<li>Hand back to bean <code>qou-2hc7</code>: verify each Ch. 4 / Ch. 7 locator, fix the
+<li>Hand back to bean <a href="../qou-2hc7/"><code>qou-2hc7</code></a>: verify each Ch. 4 / Ch. 7 locator, fix the
 <code>note</code> field, and confirm or drop the DOI.</li>
 </ol>
 <h2>Also ingest (owner OK 2026-11-22)</h2>
@@ -1260,18 +1260,18 @@ cannot be checked against the held excerpt. The <code>thurston1978</code> entry 
 <li>McPhail-Snyder 2025, <em>A quantization of the SL2(C) Chern-Simons invariant of
 tangle exteriors</em>, arXiv:2509.02365 (v3): <a href="https://arxiv.org/abs/2509.02365">https://arxiv.org/abs/2509.02365</a> ,
 PDF <a href="https://arxiv.org/pdf/2509.02365v3">https://arxiv.org/pdf/2509.02365v3</a> . Registered as <code>mcphail-snyder-2025</code>
-(PR #8861); cited by <code>QOU/QBeta/McPhailSnyderBridgeExclusion.lean</code>. After
-ingesting, add a <code>library</code> block to <code>folio/references/mcphail-snyder-2025.json</code>.</li>
+(<a href="https://github.com/litlfred/qou/pull/8861">PR #8861</a>); cited by <code>QOU/QBeta/McPhailSnyderBridgeExclusion.lean</code>. After
+ingesting, add a <code>library</code> block to <a href="https://github.com/litlfred/qou/blob/HEAD/folio/references/mcphail-snyder-2025.json"><code>folio/references/mcphail-snyder-2025.json</code></a>.</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 10 (<code>c2e3c1fb</code>)</li>
+<li><strong>Holder:</strong> Sibling 10 (<a href="https://github.com/litlfred/qou/commit/c2e3c1fb"><code>c2e3c1fb</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10180 (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (<code>5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10180">PR #10180</a> (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (<a href="https://github.com/litlfred/qou/commit/5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e"><code>5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e</code></a>).</li>
 </ul>
 
 

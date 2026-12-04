@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T10:35:13Z">2026-08-09 10:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:53Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED. From qou-4waf (Nolen-Schiffer).</p>
+<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED. From <a href="../qou-4waf/">qou-4waf</a> (Nolen-Schiffer).</p>
 <h2>RESULT 1 — the light-nucleus radius IS derivable, from binding not saturation</h2>
 <p><code>r0*A^(1/3)</code> assumes density SATURATION, which A&#x3C;=4 nuclei do not have: they are
 few-body quantum systems whose size is set by the separation energy, not by a
@@ -1272,7 +1272,7 @@ UNIFORM vs FACTORIZED B_qCLT variants. The q-Gaussian's f should be computed and
 compared to the three above.</p>
 <h2>RESULT 4 — "see if similar errors": YES, same class, at least two sites</h2>
 <ul>
-<li><code>deltalambda/mirror_split_continuum_em_probe.py:32</code> already flags
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_continuum_em_probe.py#L32"><code>deltalambda/mirror_split_continuum_em_probe.py:32</code></a> already flags
 "3/5 -> uniform-sphere electrostatic self-energy -- <strong>classical</strong>", and
 :167 confirms it deliberately does NOT use the empirical r0. So that probe
 fixed HALF the import (the radius) and kept the other half (the SHAPE).
@@ -1405,7 +1405,7 @@ classical ceiling)</li>
 <p>Went to compute f for the framework's q-deformed density and found there is no
 such object. Two checks:</p>
 <ul>
-<li><code>deltalambda/mirror_split_continuum_em_probe.py:34</code> tiers its own density as
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_continuum_em_probe.py#L34"><code>deltalambda/mirror_split_continuum_em_probe.py:34</code></a> tiers its own density as
 "MODEL ASSUMPTION (uniform charge density)" -- the corpus already knows this
 is assumed, not derived.</li>
 <li>the q-CLT is over BONDS / TRACE FACTORS, not position:
@@ -1455,15 +1455,15 @@ factor is an assumption and the 7.3 % shape ambiguity swamps the 7 %
 anomaly. This is the blocker for steps 3-5.</li>
 <li>QOU's LIGHT-NUCLEUS BINDING (currently 3He -30 %, 3H -28 %). The
 binding-length radius becomes usable the moment this is right, and it is
-the right physics for A&#x3C;=4. Downstream of the NN sector (qou-kj4v,
-qou-7zob), not of the EM sector.</li>
+the right physics for A&#x3C;=4. Downstream of the NN sector (<a href="../qou-kj4v/">qou-kj4v</a>,
+<a href="../qou-7zob/">qou-7zob</a>), not of the EM sector.</li>
 </ol>
 <p>Recommend this bean go to BLOCKED on those two rather than stay in-progress:
 every remaining EM-side step is gated on an object the framework does not have.</p>
 <h2>CORRECTION (sweep returned, 2026-08-09) — narrow the step-4 framing</h2>
 <p>Step 4 above says "the framework has never constructed a position-space geometry
 at all" and "no such density exists". The first clause is FALSE and the second
-is right for the wrong reason. Corrected in qou-mumr; summarised here so this
+is right for the wrong reason. Corrected in <a href="../qou-mumr/">qou-mumr</a>; summarised here so this
 bean is not read alone.</p>
 <p>WHAT EXISTS: a derived but DIMENSIONLESS Planck length (ell_P = hbar_q*t_P == 1
 over any field -- an ANGULAR Reeb displacement, carrying no scale), and several
@@ -1482,7 +1482,7 @@ it fails the 3H/3He mirror in DIRECTION (C_knot 1.35 vs rho 0.50, straddling 1).
 derived counterpart, and the EM line is blocked. Only the justification was
 overstated. Two cautions carried in: the q-CLT is trace-space, not a spatial
 distribution; and the corpus holds TWO incompatible Planck lengths differing by
-t_P ~ 10.1 (qou-adwi), so "convert a framework length to fm" is not yet
+t_P ~ 10.1 (<a href="../qou-adwi/">qou-adwi</a>), so "convert a framework length to fm" is not yet
 well-posed either.</p>
 <h2>A^(1/3) IS NOT REPAIRABLE FOR LIGHT NUCLEI — measured, 2026-08-09</h2>
 <p>With the length now CAL-3 (lambdabar_pi = 1.4138 fm, commit 9a1d7680), the
@@ -1514,25 +1514,25 @@ energies, currently 2H +27.3 %, 3He -30.4 %, 3H -27.6 %. There is no further EM
 work that does not wait on them.</p>
 <p>NEXT IS THE NN SECTOR, not this bean. The live handles there:</p>
 <ul>
-<li>qou-kj4v -- the deuteron is now REACHABLE under D (required d = -0.11945 h,
+<li><a href="../qou-kj4v/">qou-kj4v</a> -- the deuteron is now REACHABLE under D (required d = -0.11945 h,
 inside the Hecke range); the gap is that the derived colour weight
 t = 0.499656 is not the required t = 0.119453. ONE bond, no coordination
 freedom, so this is pure bond-energy error with nothing topological to
 blame. Cleanest target in the framework.</li>
-<li>qou-7zob -- the ell/space index, needed because Pauli locks spin to isospin
+<li><a href="../qou-7zob/">qou-7zob</a> -- the ell/space index, needed because Pauli locks spin to isospin
 and a flavour-only interface cannot split 3S1 from 1S0 at all.</li>
-<li>qou-h7mh -- the coordination/bond-count question for A >= 3.</li>
+<li><a href="../qou-h7mh/">qou-h7mh</a> -- the coordination/bond-count question for A >= 3.</li>
 </ul>
-<h2>Progress Checklist (Round 56 — PR #8192)</h2>
+<h2>Progress Checklist (Round 56 — <a href="https://github.com/litlfred/qou/pull/8192">PR #8192</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <code>litlfred/qou#8192</code> (<code>82fe2aa092fb7be41555f2084a2891bcea71c295</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <a href="https://github.com/litlfred/qou/issues/8192"><code>litlfred/qou#8192</code></a> (<a href="https://github.com/litlfred/qou/commit/82fe2aa092fb7be41555f2084a2891bcea71c295"><code>82fe2aa092fb7be41555f2084a2891bcea71c295</code></a>)</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-27 — claimed for the accuracy-scorecard Coulomb/mirror vector (epic qou-myts)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8192">#8192</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-27 — claimed for the accuracy-scorecard Coulomb/mirror vector (epic <a href="../qou-myts/">qou-myts</a>)</h2>
 <p>Thread "Fix the 3H–3He Coulomb and mirror rows", branch <code>claude/coulomb-mirror-honest-labels-2026-11-27</code>.
 Done on the branch (no number moved):</p>
 <ul>
@@ -1544,8 +1544,8 @@ witness description and assertion source. <code>coulomb_energy.R0_FM</code> has 
 Still open (this bean's goal): a radius that is derived, not selected. Ratio split/ΔE_C rises 0.90 (A=3) → 1.07
 (A=39), so <code>A^{1/3}</code> is the wrong shape for light nuclei. Paths put to the owner on a card.</li>
 </ul>
-<h2>2026-11-27 — path 1 probe result (owner card, recommended option; PR #9642)</h2>
-<p><code>computations/probes/coulomb_radius_from_model_separation_probe.py</code>, pre-registered in its own commit before the run.
+<h2>2026-11-27 — path 1 probe result (owner card, recommended option; <a href="https://github.com/litlfred/qou/pull/9642">PR #9642</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/coulomb_radius_from_model_separation_probe.py"><code>computations/probes/coulomb_radius_from_model_separation_probe.py</code></a>, pre-registered in its own commit before the run.
 Length from the model's own proton separation S = B_QOU(³H) − B_QOU(²H) = 3.443 MeV (AME 6.257), κ = √(2μS)/ℏc.</p>
 <ul>
 <li>Primary (zero-range tail, R_u = √(5/3)/(√2 κ)): ΔE_C = 0.6295 MeV, <strong>−17.6 %</strong> vs the 0.7638 MeV split.</li>
@@ -1556,7 +1556,7 @@ couples the Coulomb row to the ³H binding miss (−35 %). Not a derivation yet;
 tail-to-rms step (the model's own ³He wave-function shape) is what would close it. Bean stays in-progress.</li>
 </ul>
 <h2>2026-11-27 CORRECTION — the "exponential 0.454663" rows are wrong, and so is "required f above all classical shapes"</h2>
-<p>Flagged by a sibling thread (PR #9665) and checked here with mpmath, 30 dps.
+<p>Flagged by a sibling thread (<a href="https://github.com/litlfred/qou/pull/9665">PR #9665</a>) and checked here with mpmath, 30 dps.
 For a normalised exponential charge density ρ ∝ e^{−r/b}: self-energy
 (1/2)∬ρρ/r₁₂ = 5Q²/(32b), and r_rms = √12·b, so</p>
 <pre><code>f_exp = 5√3/16 = 0.541266   (NOT 0.454663)
@@ -1576,7 +1576,7 @@ required 0.5214134 lies between the Gaussian (0.937×) and the exponential
 (1.038×). A classical, exponential-like shape can close the CDE, so this bean
 cannot conclude "more peaked than any classical shape or strong CSB".</li>
 </ul>
-<p>Sibling result, not wired (PR #9665; audit docs/audits/2026-11-27-coulomb-shape-factor-qbessel.md):
+<p>Sibling result, not wired (<a href="https://github.com/litlfred/qou/pull/9665">PR #9665</a>; audit docs/audits/2026-11-27-coulomb-shape-factor-qbessel.md):
 the Hahn–Exton q-Bessel state J_{1/2}(p^k; p²) with p = 1/q₀ on the full Jackson
 lattice gives f = 0.520011, which is −0.27 % from the required value. Caveats from
 that thread: f is nearly flat in q (0.5224 at q = 1.05, 0.5168 at q = 1.2), so it
@@ -1584,27 +1584,27 @@ fixes a shape class, not q₀; convention alternates span 0.5165–0.5283; no ra
 is claimed. Combining that f with a DERIVED radius is still the open part of this
 bean. The path-1 binding-tail radius carries a ±20 % shape choice of its own and
 is not derived.</p>
-<h2>2026-11-27 — shape half wired (PR #9699), killswitch goes red</h2>
+<h2>2026-11-27 — shape half wired (<a href="https://github.com/litlfred/qou/pull/9699">PR #9699</a>), killswitch goes red</h2>
 <ul>
-<li>Lean <code>QOU/Nuclear/CoulombShellShapeFactor.lean</code> (sorry-free): f² = E²M₂/Q⁵ is invariant under dilation, charge rescale and the lattice shift p^k → p^(k+n).</li>
+<li>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombShellShapeFactor.lean"><code>QOU/Nuclear/CoulombShellShapeFactor.lean</code></a> (sorry-free): f² = E²M₂/Q⁵ is invariant under dilation, charge rescale and the lattice shift p^k → p^(k+n).</li>
 <li><code>coulomb_energy.shape_factor</code>: default <code>derived</code> uses the q-Hankel f = 0.520011 for A ≤ 4 and the uniform ball for A ≥ 5. <code>uniform_ball</code> reproduces the old value; <code>qhankel</code> is for comparison.</li>
 <li>A ≤ 4 follows from shell occupancy (0s holds 2 spin × 2 isospin = 4 nucleons). The ball at A ≥ 5 is an import, and E_C jumps by a factor of 1.119 between A = 4 and A = 5.</li>
 <li>Caveat: r_rms = √(3/5)·λ̄_π·A^{1/3} uses the uniform-ball moment relation, so the derived f is paired with a ball-converted, selected radius.</li>
 <li><strong>KNOWN RED after merge:</strong> <code>coulomb-mirror-killswitch-probe</code> assertion <code>derived_coulomb_reproduces_every_mirror_split_within_nolen_schiffer_scale</code> fails on the next run (worst case 17 % → 24 %; ³H/³He ΔB_AME/ΔE_C 0.901 → 0.806). It must NOT be relaxed. It is a finding about the radius.</li>
 <li>Pending after merge: regenerate the 17 coulomb_energy consumer witnesses (merge thread).</li>
 </ul>
-<h2>2026-11-27 Cross-reference — the n−p EM length thread (qou-mbfv, PR #9717)</h2>
+<h2>2026-11-27 Cross-reference — the n−p EM length thread (<a href="../qou-mbfv/">qou-mbfv</a>, <a href="https://github.com/litlfred/qou/pull/9717">PR #9717</a>)</h2>
 <p>The shared derived-length candidate is r = D·ħc/M, with D² = q/(2ε) and ε = E₁/M, so the Coulomb scale is √(M·E₁). Lean: NucleonSplitTwoScale.coulomb_sq_of_casimir.</p>
 <ul>
 <li>A=1: the Casimir gap gives r = 1.345 fm in the mass-formula unit or 11.28 fm in the trace unit. The electron weight w_e chooses between them, and that choice is not settled.</li>
 <li>A=3: there is no case yet. It needs a derived three-nucleon 0s gap E₁(A=3), and none is on record.
-So the ³He−³H radius stays CONDITIONAL. Next step for this bean: a derived E₁(A=3), which feeds that formula together with the q-Hankel f from #9699.</li>
+So the ³He−³H radius stays CONDITIONAL. Next step for this bean: a derived E₁(A=3), which feeds that formula together with the q-Hankel f from <a href="https://github.com/litlfred/qou/issues/9699">#9699</a>.</li>
 </ul>
-<h2>2026-11-28 — derived p-shell shape (PR #9870)</h2>
+<h2>2026-11-28 — derived p-shell shape (<a href="https://github.com/litlfred/qou/pull/9870">PR #9870</a>)</h2>
 <p>ν = 3/2 q-Hankel, f 0.514→0.509 for Z 3..8 (index alternates ≤0.5%); A=5 jump gone. Comparison (c=1): misses one-signed +7..+28%; lever is c (owner card). Not wired (17 witnesses).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<h2>2026-12-04 — PR #11173 (issue #11172)</h2>
+<h2>2026-12-04 — <a href="https://github.com/litlfred/qou/pull/11173">PR #11173</a> (<a href="https://github.com/litlfred/qou/issues/11172">issue #11172</a>)</h2>
 <p>Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital is smaller than 0s (0.954), radius shrinks, p-shell splits +41..+56 %. Scope (a) negative; brackets the truth with the volume law. n–p strong part vs literature: 2.12 cells (Cottingham) to 2.86 (lattice); ×2 stays a Reading; literature mechanism is one-body. Audit docs/audits/2026-12-04-coulomb-same-lattice-radius-and-np-unit-literature.md.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-06T22:48:21Z">2026-08-06 22:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:44Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Goal</h2>
 <p>Build the complex dilogarithm Mathlib lacks, in Mathlib style, so it can be
-offered upstream — and so the 5₂ saddle sum rule (<code>qou-0yqu</code>) stops being
+offered upstream — and so the 5₂ saddle sum rule (<a href="../qou-0yqu/"><code>qou-0yqu</code></a>) stops being
 blocked on a missing special function.</p>
 <p><strong>Mathlib has no polylogarithm at all</strong> (verified 2026-08-06: no <code>Polylog</code>,
 no <code>dilog</code>, no <code>Real.dilog</code>). This is a genuine gap in Mathlib, not just a
@@ -1274,7 +1274,7 @@ anyone else.</li>
 <li><code>QOU/MathlibExt/ComplexDilogarithm.lean</code> (this bean's landed brick)</li>
 <li><code>QOU/Archimedean/DilogReflection.lean</code> (the real exemplar to continue from)</li>
 <li><code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code> (the consumer; <code>hrefl</code> is what brick 3 discharges)</li>
-<li>beans <code>qou-ph1k</code> (the complex-Li₂ gap), <code>qou-0yqu</code> (the sum-rule proof)</li>
+<li>beans <a href="../qou-ph1k/"><code>qou-ph1k</code></a> (the complex-Li₂ gap), <a href="../qou-0yqu/"><code>qou-0yqu</code></a> (the sum-rule proof)</li>
 </ul>
 <h2>In-repo precedent — DO NOT build the continuation from scratch (2026-08-06)</h2>
 <p>A survey of the QOU lib for continuation/branch infrastructure turned up a
@@ -1318,10 +1318,10 @@ Reseed the cache branch against current <code>main</code> before relying on it.<
 <p>Upstreaming <code>cLiTwo</code> to Mathlib is premature until the continuation and
 reflection land; tracked here rather than as its own bean.</p>
 <h2>STATUS CHANGE 2026-08-06 — no longer blocks the 5₂ sum rule</h2>
-<p>This bean was scoped as <em>the</em> blocker for <code>qou-0yqu</code> (the 5₂ saddle sum rule):
+<p>This bean was scoped as <em>the</em> blocker for <a href="../qou-0yqu/"><code>qou-0yqu</code></a> (the 5₂ saddle sum rule):
 the reflection identity was needed at <code>y₁</code> with <code>|y₁| = 1.52 > 1</code>, hence a
 complex <code>Li₂</code> and analytic continuation past the unit disc.</p>
-<p><strong>Route 5 in <code>qou-0yqu</code> removes that dependency.</strong> The sum rule restates as</p>
+<p><strong>Route 5 in <a href="../qou-0yqu/"><code>qou-0yqu</code></a> removes that dependency.</strong> The sum rule restates as</p>
 <pre><code>−∫₀¹ log(1 − 2z + 3z² − z³)/z dz
     = −½·log²(y₃) + (2/3)·(θ−π)² − π²/6,
   θ = arccos((2−y₃)√y₃/2)
@@ -1341,7 +1341,7 @@ started and the upstreaming goal is live;</li>
 <li>the Clausen precedent and the two traps recorded above still apply.</li>
 </ul>
 <p>What changed is only its <strong>priority and its dependents</strong>: it is no longer on
-the critical path to <code>qou-0yqu</code>. Anyone picking it up for the sum rule's sake
+the critical path to <a href="../qou-0yqu/"><code>qou-0yqu</code></a>. Anyone picking it up for the sum rule's sake
 should read Route 5 first.</p>
 <h2>2026-08-07 — state, and the concrete next brick</h2>
 <h3>Landed so far (all sorry-free, lean-direct exit 0)</h3>
@@ -1381,10 +1381,10 @@ needs the inversion formula and is a separate step.</p>
 <h3>Literature status — none needed for this bean</h3>
 <p>The constructions here (power series, radius of convergence, identity theorem,
 inversion formula) are standard textbook material and Mathlib has the tools.
-The literature search was needed for the <em>sum-rule identity</em> (<code>qou-0yqu</code>), not
+The literature search was needed for the <em>sum-rule identity</em> (<a href="../qou-0yqu/"><code>qou-0yqu</code></a>), not
 for building <code>Li₂</code>. Do not spend search effort here.</p>
 <h3>Reminder on priority</h3>
-<p>Route 5 of <code>qou-0yqu</code> took this bean <strong>off the critical path</strong> for the 5₂ sum
+<p>Route 5 of <a href="../qou-0yqu/"><code>qou-0yqu</code></a> took this bean <strong>off the critical path</strong> for the 5₂ sum
 rule. It is worth doing for the general saddle machinery and for upstreaming,
 not because the sum rule is waiting on it.</p>
 <h2>2026-08-07 (b) — steps 1–2 LANDED; step 3 attempted and backed out</h2>
@@ -1454,7 +1454,7 @@ theorem <code>AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq</code> needs. 
 on the disc</strong> is now a connect-the-pieces step rather than an open one.</p>
 <p>It does <strong>not</strong> reach <code>y₁</code> (<code>|y₁| = 1.52 > 1</code>). That still needs the inversion
 formula <code>Li₂ z + Li₂(1/z) = −π²/6 − ½log²(−z)</code> to cross <code>|z| = 1</code>. And the
-priority caveat stands: Route 5 of <code>qou-0yqu</code> took all of this off the critical
+priority caveat stands: Route 5 of <a href="../qou-0yqu/"><code>qou-0yqu</code></a> took all of this off the critical
 path for the 5₂ sum rule.</p>
 <h2>2026-08-07 — step 4 domain: <code>ball(1/2, 1/2)</code>, not the unit ball</h2>
 <p>I had called "connect analyticity to the reflection identity" a
@@ -1466,8 +1466,8 @@ given by its power series there.</li>
 <li><code>Complex.log z</code> has its branch cut running straight through <code>ball(0,1)</code>.</li>
 </ul>
 <p>The natural domain is <code>Metric.ball (1/2 : ℂ) (1/2)</code> — the disc on <code>[0,1]</code> as
-diameter. Three lemmas (landed, <code>lean-direct exit 0</code>, commit <code>1030d7daa2</code>,
-PR #4658) are exactly the three facts that make the reflection statement
+diameter. Three lemmas (landed, <code>lean-direct exit 0</code>, commit <a href="https://github.com/litlfred/qou/commit/1030d7daa2"><code>1030d7daa2</code></a>,
+<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>) are exactly the three facts that make the reflection statement
 well-posed there:</p>
 <table>
 <thead>
@@ -1520,21 +1520,21 @@ it is <strong>not</strong> provable for <code>cLiTwo</code> as currently defined
 closed disc the <code>tsum</code> is junk-valued <code>0</code>. Crossing <code>|z| = 1</code> requires
 redefining <code>Li₂</code> by its integral <code>−∫₀¹ log(1−tz)/t dt</code> on <code>ℂ ∖ [1,∞)</code> and
 proving it agrees with the series on the disc.</p>
-<h3>Route 5 may make that unnecessary — see <code>qou-0yqu</code></h3>
+<h3>Route 5 may make that unnecessary — see <a href="../qou-0yqu/"><code>qou-0yqu</code></a></h3>
 <p>The real integral route does not need the continuation at all for the <strong>sum</strong>:
 <code>∏ⱼ(1 − yⱼz) = 1 − 2z + 3z² − z³</code> is a <em>real polynomial, positive on <code>[0,1]</code></em>,
 so <code>Σⱼ Li₂(yⱼ)</code> collapses to one real convergent integral. Three bricks of that
 landed the same day (<code>intervalIntegrable_log_recipCubic_div</code>,
 <code>LiTwo_eq_integral_unit</code>). Weigh that against the ℂ∖[1,∞) integral definition
 before picking the next step here.</p>
-<h2>Progress Update (PR #8233)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8233">PR #8233</a>)</h2>
 <ul>
-<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8233</code> at <code>0df1f54777395f7641371a1bd56d61fa352927af</code>).</li>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/issues/8233"><code>litlfred/qou#8233</code></a> at <a href="https://github.com/litlfred/qou/commit/0df1f54777395f7641371a1bd56d61fa352927af"><code>0df1f54777395f7641371a1bd56d61fa352927af</code></a>).</li>
 <li><strong>Lean Formalization</strong>: <code>QOU.QBeta.DilogCuspCancellationAndBorelProperTimeBrick.complex_dilog_reflection_and_inversion_compatibility</code> (Compatibility of Euler's dilogarithm reflection and inversion functional equations and self-inverse evaluation L(-1) = -pi^2/12.)</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/dilog-cusp-cancellation-and-borel-proper-time-brick.witness.json</code> (<code>scriptHash: 3bb3c88effd9</code>, <code>scriptCommitSha: 162d2914798b1189f0082f4e029eb8fed83ca8ee</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8233 (<code>QOU/QBeta/DilogCuspCancellationAndBorelProperTimeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8233 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8233">PR #8233</a> (<code>QOU/QBeta/DilogCuspCancellationAndBorelProperTimeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8233">PR #8233</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>RESCOPE.</strong> continuation landed (cLiTwoExt on ℂ∖[1,∞), MathlibExt/ComplexDilogarithm*.lean) and Rogers inversion (cRogersL_add_inv, ComplexRogersDilog.lean:229). Corrected question: reflection off the disc + upstream packaging.</p>

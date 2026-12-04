@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T17:29:43Z">2026-09-05 17:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T15:20:53Z">2026-11-21 15:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while trying to state the trace identity <code>qou-kp2z</code> showed the
+<p>Found while trying to state the trace identity <a href="../qou-kp2z/"><code>qou-kp2z</code></a> showed the
 <code>MarkovTrace.lean</code> module doc had been falsely advertising. The identity is now
 proved; this bean is the environment defect the attempt uncovered.</p>
 <h2>The measurement</h2>
@@ -1266,7 +1266,7 @@ side does not mention <code>q</code>.</p>
 <p>The <code>def → AXIOM</code> substitution is the dangerous one. It is silent, and it
 inverts the corpus's main hygiene check: <code>#print axioms</code> on anything reaching
 those constants listed them as axioms. The "baseline" footprint I recorded in
-PR #6851 —
+<a href="https://github.com/litlfred/qou/pull/6851">PR #6851</a> —
 <code>[propext, Classical.choice, Quot.sound, JonesMarkovCoefficient, markovTraceOnWedderburn, partitions_as_finset, wenzlBridge]</code> — had four entries
 that <strong>do not exist in source</strong>. I was comparing cache states and calling them
 proofs.</p>
@@ -1275,7 +1275,7 @@ proofs.</p>
 declared" errors. Not a source defect — a BFS over source imports finds no
 cycle. The cause was a <em>second</em> stale olean: <code>JonesMarkovWenzl.olean</code>
 (2026-07-02) still carried an <code>import QOU.HeckeAlgebra.MarkovTrace</code> that its
-source dropped on 2026-08-26 (<code>22013eb256</code>). Rebuilding that one module:</p>
+source dropped on 2026-08-26 (<a href="https://github.com/litlfred/qou/commit/22013eb256"><code>22013eb256</code></a>). Rebuilding that one module:</p>
 <pre><code>bash scripts/lean-direct-cone.sh QOU.HeckeAlgebra.JonesMarkovWenzl
 </code></pre>
 <p>made <code>MarkovTrace.lean</code> compile (exit 0), and <strong>every</strong> kind mismatch above
@@ -1283,7 +1283,7 @@ resolved: the 3 axiom-stubs became <code>def</code>s, the 5 absent theorems appe
 <code>wenzlBridge</code> took its corrected <code>q_0</code> form, and its footprint became
 <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <h2>Scope — it is not the Hecke layer</h2>
-<p><code>scripts/lean-olean-staleness-audit.py</code> (added here) measures it corpus-wide.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-olean-staleness-audit.py"><code>scripts/lean-olean-staleness-audit.py</code></a> (added here) measures it corpus-wide.
 On this container, 2026-09-05:</p>
 <ul>
 <li><strong>2669</strong> source modules</li>
@@ -1309,7 +1309,7 @@ and it should be a deliberate campaign rather than a side effect of this change.
 The audit makes the backlog visible and ranked; nothing here consumes it.</p>
 <h2>Partial drain, 2026-09-05 — 798 modules attempted, 798 ok</h2>
 <p>Ran <code>scripts/lean-direct-cone.sh --all -k -j3</code> for ~1h40m. Report preserved at
-<code>docs/audits/2026-09-05-lean-corpus-build-survey.tsv</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-lean-corpus-build-survey.tsv"><code>docs/audits/2026-09-05-lean-corpus-build-survey.tsv</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -1340,7 +1340,7 @@ The audit makes the backlog visible and ranked; nothing here consumes it.</p>
 ~1.6/min as it moved into heavier modules — extrapolating, the remaining 1871
 would take 20+ hours, which is not a sensible way to confirm what 798
 consecutive passes already indicate, especially while it was blocking a
-higher-value check (<code>qou-yos9</code>).</p>
+higher-value check (<a href="../qou-yos9/"><code>qou-yos9</code></a>).</p>
 <h2>The sample is biased, and the bias runs the wrong way for the conclusion</h2>
 <p><code>lean_cone_build.py</code> walks in <strong>topological order</strong>, so the first 798 are the
 <strong>shallowest</strong> modules — fewest QOU dependencies. Confirmed by the head of the
@@ -1354,7 +1354,7 @@ failure) concerns exactly the kind of module not yet reached — nothing under
 and still useful:</p>
 <ul>
 <li>For the shallowest 30 %, the never-built and stale populations measured in
-<code>qou-pdgc</code> are a <strong>cold cache</strong>, not broken files. Zero of 798 was a source
+<a href="./"><code>qou-pdgc</code></a> are a <strong>cold cache</strong>, not broken files. Zero of 798 was a source
 defect.</li>
 <li>The falsifier set when this started — "near-100 % ok means it is compute, not
 repair; stop rather than burn hours" — fired in that direction for this slice,
@@ -1369,8 +1369,8 @@ session; this added ~780 more. Any <code>#print axioms</code> taken against thos
 source rather than a months-old cache.</p>
 <h2>Surfaced at session start (2026-09-06)</h2>
 <p>A measurement nobody reads is the same defect this bean documents, one level up —
-the same reasoning <code>AGENTS.md</code> gives for the CI-health watchdog ("a report is only
-read by someone in the room"). <code>scripts/session-start-coord-sweep.sh</code> now prints
+the same reasoning <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> gives for the CI-health watchdog ("a report is only
+read by someone in the room"). <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/session-start-coord-sweep.sh"><code>scripts/session-start-coord-sweep.sh</code></a> now prints
 the five stalest modules and the repair command, with the "could not run" case
 rendered explicitly as <strong>not a pass</strong>.</p>
 <p>Freshness at the time of writing: <strong>616</strong> stale, down from 932 when this bean was
@@ -1396,10 +1396,10 @@ been built by an earlier target's cone in the same loop. In the other direction
 it labelled <code>BlochWignerLobachevsky</code> ok off a progress line whose <code>done:</code> was cut
 by a 160-character truncation.</p>
 <p>Reclassifying from the raw output rather than the label gives 6/6 ok. The general
-point is the one <code>AGENTS.md</code> makes about not taking agent output at face value,
+point is the one <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> makes about not taking agent output at face value,
 and it applies to one's own scripts: a status column is a claim, the captured
 output is the evidence.</p>
-<h2>Completed 2026-09-06 — subject fixed, remainder handed to <code>qou-8jjo</code></h2>
+<h2>Completed 2026-09-06 — subject fixed, remainder handed to <a href="../qou-8jjo/"><code>qou-8jjo</code></a></h2>
 <p>This bean's titled subject is resolved: <code>MarkovTrace.olean</code> was rebuilt, the three
 axiom-stubs became <code>def</code>s, the five absent theorems appeared, <code>wenzlBridge</code> took
 its corrected <code>q_0</code> form, and every footprint in that layer now reads source
@@ -1413,9 +1413,9 @@ targeted pass) <strong>no module failed to compile.</strong></p>
 findings: <code>done: up-to-date=N in 0s</code> has neither <code>ok=</code> nor <code>err=</code>, and the grep
 required <code>ok=</code>. Ground truth — does the olean exist — says all 40 built.</p>
 <p>The remaining 1089 never-built modules are a standing condition rather than this
-bean's task, and are carried by <code>qou-8jjo</code> with the method and the do-not-do
+bean's task, and are carried by <a href="../qou-8jjo/"><code>qou-8jjo</code></a> with the method and the do-not-do
 (no more <code>--all</code> sweeps).</p>
-<p>2026-11-21 (lean-build-red drain, issue #8817): closed. Body already records it as completed on 2026-09-06; the rest is carried by qou-8jjo. Today's full QOU lean-direct sweep found no red outside the QOU.lean root, which PR #8878 fixed.</p>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): closed. Body already records it as completed on 2026-09-06; the rest is carried by <a href="../qou-8jjo/">qou-8jjo</a>. Today's full QOU lean-direct sweep found no red outside the QOU.lean root, which <a href="https://github.com/litlfred/qou/pull/8878">PR #8878</a> fixed.</p>
 
 
 </section>

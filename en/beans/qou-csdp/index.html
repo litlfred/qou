@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Related: <code>qou-cds2</code> (S2 — the Gram singularity), <code>qou-8iru</code> (the TL
-identification), <code>qou-o3ta</code> / <code>qou-y6h7</code> / <code>qou-m7py</code> (all <strong>n = 3</strong> only).
-Sibling to the all-n vanishing lemma tracked as <code>qou-smtg</code> step 2.</p>
+<p>Related: <a href="../qou-cds2/"><code>qou-cds2</code></a> (S2 — the Gram singularity), <a href="../qou-8iru/"><code>qou-8iru</code></a> (the TL
+identification), <a href="../qou-o3ta/"><code>qou-o3ta</code></a> / <a href="../qou-y6h7/"><code>qou-y6h7</code></a> / <a href="../qou-m7py/"><code>qou-m7py</code></a> (all <strong>n = 3</strong> only).
+Sibling to the all-n vanishing lemma tracked as <a href="../qou-smtg/"><code>qou-smtg</code></a> step 2.</p>
 <h2>The measurement</h2>
 <p>Under convention D (<code>z_D = q³/(q²+1)</code>) the Markov–Gram form on <code>H_n(q)</code> has
 radical the Temperley–Lieb ideal, so <code>dim H_n/rad = Catalan(n)</code> and the
@@ -1264,18 +1264,18 @@ annihilated dimension is <code>n! − Catalan(n)</code>:</p>
 </tbody>
 </table>
 <p>At n = 6, <strong>81.7 % of <code>H_6</code> is annihilated.</strong> The four corank points
-<code>1 / 10 / 78 / 588</code> are exact (PR #5207, merge <code>05a3178ab9</code>); n = 6 was the
-discriminator named in PR #5187.</p>
+<code>1 / 10 / 78 / 588</code> are exact (<a href="https://github.com/litlfred/qou/pull/5207">PR #5207</a>, merge <a href="https://github.com/litlfred/qou/commit/05a3178ab9"><code>05a3178ab9</code></a>); n = 6 was the
+discriminator named in <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>.</p>
 <h2>Why this is a correctness question, not an efficiency note</h2>
 <p>The extra 588 dimensions are <strong>null, not slow.</strong> A consumer that treats <code>G</code>
 as a form on <code>H_n</code> is not doing more arithmetic than necessary — it is
 pairing against directions on which the form is identically zero. Any
 quantity it derives from those directions is meaningless rather than
 imprecise, and nothing in numpy or the Rust engine raises: the same failure
-mode <code>qou-cds2</code> measured at n = 3 (<code>det 3.998e-17</code>, <code>cond 4.9e16</code>,
+mode <a href="../qou-cds2/"><code>qou-cds2</code></a> measured at n = 3 (<code>det 3.998e-17</code>, <code>cond 4.9e16</code>,
 <code>‖G·G_INV − I‖ = 1.64</code>, <strong>numpy silent</strong>) gets worse monotonically in n.</p>
-<p>Every existing bean on this form is <strong>n = 3</strong>: <code>qou-cds2</code> is the <code>gram.py</code>
-6×6 singularity, <code>qou-m7py</code> the Rust <code>TR_M[5]</code> coupling, <code>qou-y6h7</code> the LP
+<p>Every existing bean on this form is <strong>n = 3</strong>: <a href="../qou-cds2/"><code>qou-cds2</code></a> is the <code>gram.py</code>
+6×6 singularity, <a href="../qou-m7py/"><code>qou-m7py</code></a> the Rust <code>TR_M[5]</code> coupling, <a href="../qou-y6h7/"><code>qou-y6h7</code></a> the LP
 sentinel. None of them looks at the high-n regime, where the fraction is the
 problem rather than the single null direction.</p>
 <h2>Status — this is a GUARD, not a live repair</h2>
@@ -1300,7 +1300,7 @@ if a re-survey contradicts S2's.</p>
 <li>Re-run the consumer survey rather than trusting S2's (per the repo's
 "measured, not maintained" discipline) — enumerate everything that pairs
 through <code>G</code> at any n, not just the <code>pyhecke.gram</code> re-exporters catalogued
-in <code>qou-cdh2</code>.</li>
+in <a href="../qou-cdh2/"><code>qou-cdh2</code></a>.</li>
 <li>For each, decide explicitly: does it need the form on <code>H_n</code>, or on
 <code>H_n/rad = TL_n</code>? Record the answer at the call site; "it happened to be
 fine at n = 3" is not an answer for n = 6.</li>
@@ -1309,11 +1309,11 @@ from the start, so the question does not recur per consumer.</li>
 </ol>
 <h2>Provenance</h2>
 <p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI
-(the binary is not shipped in cloud sandboxes; <code>scripts/install-beans.sh</code>
-is the fix). Measurements: PR #5207 / merge <code>05a3178ab9</code>; PR #5187's
-weight table; <code>qou-8iru</code>'s n = 2..7 sweep (worst residual 1.34e-51).</p>
+(the binary is not shipped in cloud sandboxes; <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/install-beans.sh"><code>scripts/install-beans.sh</code></a>
+is the fix). Measurements: <a href="https://github.com/litlfred/qou/pull/5207">PR #5207</a> / merge <a href="https://github.com/litlfred/qou/commit/05a3178ab9"><code>05a3178ab9</code></a>; <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>'s
+weight table; <a href="../qou-8iru/"><code>qou-8iru</code></a>'s n = 2..7 sweep (worst residual 1.34e-51).</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-ii3w</code> (work-plan reorganisation 2026-10-04). Evidence: [M] near-identical titles, same date 2026-08-16
+<p>Duplicate of <a href="../qou-ii3w/"><code>qou-ii3w</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] near-identical titles, same date 2026-08-16
 Content is untouched; only this work item is closed.</p>
 
 

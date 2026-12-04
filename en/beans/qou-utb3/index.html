@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-25T13:00:16Z">2026-07-25 13:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:58Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 3 work items</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>3 of 3 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-2017/">W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -&gt; H_n in Lean — build on the cyclicity bricks (#4126/#4110)</a> <code>qou-2017</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-o2dk/">W4: register the general-n instance; unblock TauFunctorReduction observationFrame_* consumers</a> <code>qou-o2dk</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xik5/">W1: audit MarkovTrace class fields — is Wenzl positivity actually needed, or surplus like PSD in #4151? (re-scope the gap before building)</a> <code>qou-xik5</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-2017/">W2: Ocneanu conditional-expectation tower E_n : H_{n+1} -&gt; H_n in Lean — build on the cyclicity bricks (#4126/#4110)</a> <a href="../qou-2017/"><code>qou-2017</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-o2dk/">W4: register the general-n instance; unblock TauFunctorReduction observationFrame_* consumers</a> <a href="../qou-o2dk/"><code>qou-o2dk</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xik5/">W1: audit MarkovTrace class fields — is Wenzl positivity actually needed, or surplus like PSD in #4151? (re-scope the gap before building)</a> <a href="../qou-xik5/"><code>qou-xik5</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: MarkovTrace general-n instance — Ocneanu tower route (unblocks TauFunctorReduction F-laws)</p>
 <h2>Round 57 Progress (lane-e667)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8254">https://github.com/litlfred/qou/pull/8254</a> (<code>e9795825b5e02ba1c5315e9cbd5d10db4bc08957</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8254">https://github.com/litlfred/qou/pull/8254</a> (<a href="https://github.com/litlfred/qou/commit/e9795825b5e02ba1c5315e9cbd5d10db4bc08957"><code>e9795825b5e02ba1c5315e9cbd5d10db4bc08957</code></a>)</li>
 <li><strong>Module:</strong> <code>QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean</code>), wired into <code>QOU.lean</code>.</li>
 <li><strong>Theorem:</strong> <code>tower_peel_two_step_and_tensor_flaw</code> — proves two-step strand-tower peel reduction <code>tr((x · g_{n+1}) · g_n) = z² · tr(x)</code> and tensor F-law multiplicativity <code>tr(x · g_n) · tr(y · g_m) = z² · (tr(x) · tr(y))</code> over generic <code>GenericRingOps R</code>, verified at 80 dps in <code>ocneanu-tower-convention-d-ribbon-clebsch-gordan.witness.json</code>.</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8689 (f54876aadbc).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8689">PR #8689</a> (f54876aadbc).</p>
 
 
 </section>

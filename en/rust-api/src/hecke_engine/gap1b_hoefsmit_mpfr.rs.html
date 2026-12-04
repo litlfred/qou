@@ -129,7 +129,7 @@
 <a href=#127 id=127 data-nosnippet>127</a>
 <a href=#128 id=128 data-nosnippet>128</a><span class="doccomment">/// Stack-allocated 364-bit signed fixed-point scalar (`6 × 52 = 312` fractional bits
 <a href=#129 id=129 data-nosnippet>129</a>/// + `52` signed integer bits; `0` heap allocations, `0` `f64`).
-<a href=#130 id=130 data-nosnippet>130</a>/// Represents $\sum_{k=0}^{6} d_k \, 2^{52(k - 6)}$ with $d_0 \dots d_5 \in [0, 2^{52})$
+<a href=#130 id=130 data-nosnippet>130</a>/// Represents $\sum_{k=0}^{6} d_k \\, 2^{52(k - 6)}$ with $d_0 \dots d_5 \in [0, 2^{52})$
 <a href=#131 id=131 data-nosnippet>131</a>/// and $d_6 \in [-2^{51}, 2^{51})$.
 <a href=#132 id=132 data-nosnippet>132</a></span><span class="attr">#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 <a href=#133 id=133 data-nosnippet>133</a></span><span class="kw">pub struct </span>Fx312(<span class="kw">pub </span>[i64; <span class="number">7</span>]);

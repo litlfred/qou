@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T02:00:00Z">2026-08-08 02:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:50:36Z">2026-11-24 09:50 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while looking for the <em>one</em> C1 result that has a downstream consumer.
-Per <code>qou-c1wr</code>, the connection matrix / divisor / <code>χ</code> arc is orphaned; what
+Per <a href="../qou-c1wr/"><code>qou-c1wr</code></a>, the connection matrix / divisor / <code>χ</code> arc is orphaned; what
 <strong>is</strong> consumed by <code>conj:qdifference-kernel-prolongation-symbol</code> (and through
-it by <code>predicted-spectra/schwinger-measure-computational-time.ts</code>) is route
+it by <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.ts"><code>predicted-spectra/schwinger-measure-computational-time.ts</code></a>) is route
 (A)/(B)/Door-i: the <strong>Newton-polygon slopes</strong> <code>{½,½}</code> for C1 versus <code>{−1,+1}</code>
 for GGM, and the isoclinicity obstruction built on them.</p>
 <p>So that chain is where Lean effort actually pays. It turns out to be thinner
@@ -1395,7 +1395,7 @@ with an index shift <code>k = n+1</code> on the <code>q²x·σ²</code> piece:</
 vanishes <strong>iff</strong> <code>c_{n+1} = c_n(1 + (q−1)qⁿ + (q−1)q^{2n})</code>. That the
 collection really <em>is</em> the coefficient — the one step that would otherwise be
 inspection — is machine-checked symbolically with symbolic <code>c_k</code> in
-<code>computations/qbeta/c3_w2_c1_inf_recursion_derivation.py</code> (4/4). Sorry-free,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_inf_recursion_derivation.py"><code>computations/qbeta/c3_w2_c1_inf_recursion_derivation.py</code></a> (4/4). Sorry-free,
 <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <p><strong>And an honest caveat that was not previously on the record</strong>: the ansatz
 does <strong>not</strong> satisfy <code>L1 f = 0</code>. Multiplying by <code>x</code> shifts <code>σ²f</code>'s <code>k = 0</code>
@@ -1419,7 +1419,7 @@ agree — which is precisely why a <code>½</code> sat unexamined here.</p>
 slope <code>k</code>; recursion <code>c_m = q^{m−k}c_{m−k}</code>; closed form
 <code>c_{jk} = q^{k j(j−1)/2}</code>; hence <strong>order <code>1/k</code>, level <code>k</code></strong>. The level tracks
 the slope. Checked symbolically for <code>k = 1,2,3</code> — polygon, recursion, closed
-form, order — in <code>computations/qbeta/c3_w2_newton_slope_is_qgevrey_level.py</code>
+form, order — in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_newton_slope_is_qgevrey_level.py"><code>computations/qbeta/c3_w2_newton_slope_is_qgevrey_level.py</code></a>
 (4/4). Lean carries the two decisive cases: <code>slopeOneCoeff_order_one</code> (the
 degenerate touchstone) and <code>slopeTwoCoeff_order_half</code> (the first case where
 order ≠ level), both sorry-free.</p>
@@ -1460,12 +1460,12 @@ no instance — the honest open state), and <code>prop:mi-sw-abelianisation</cod
 <p><code>ThetaSlopeArithmetic</code> now says in its docstring that <code>c1Slope</code> and <code>ggmSlopes</code>
 are stipulated and that the order/level identification is a premise, so nothing
 downstream reads as more derived than it is.</p>
-<h2>Why this matters more than <code>qou-c1ln</code> rows 4–6</h2>
-<p>Rows 4, 5, 6 of <code>qou-c1ln</code> serve the connection matrix / divisor / <code>χ</code>, which
-<code>qou-c1wr</code> established <strong>nothing consumes</strong>. This chain is the one that does.
+<h2>Why this matters more than <a href="../qou-c1ln/"><code>qou-c1ln</code></a> rows 4–6</h2>
+<p>Rows 4, 5, 6 of <a href="../qou-c1ln/"><code>qou-c1ln</code></a> serve the connection matrix / divisor / <code>χ</code>, which
+<a href="../qou-c1wr/"><code>qou-c1wr</code></a> established <strong>nothing consumes</strong>. This chain is the one that does.
 If there is Lean budget for exactly one more C1 thing, it should be item 3
 above, not row 4.</p>
-<p>Relates: <code>qou-c1ln</code>, <code>qou-c1wr</code>, <code>qou-wgnx</code>.</p>
+<p>Relates: <a href="../qou-c1ln/"><code>qou-c1ln</code></a>, <a href="../qou-c1wr/"><code>qou-c1wr</code></a>, <a href="../qou-wgnx/"><code>qou-wgnx</code></a>.</p>
 <h2>Two adjacent items closed the same day</h2>
 <p><strong><code>prop:mi-sw-abelianisation</code> — <code>not_checked</code> → <code>trivial</code>, and it is vacuous.</strong>
 One of the keystone's three <code>uses[]</code> premises had never been Lean-checked.
@@ -1495,24 +1495,24 @@ answerable in one <code>grep</code> of a PDF already sitting in <code>library/</
 escalating a citation question to the owner</strong> — the same lesson as the
 2026-08-07 corpus-grep miss, in a different drawer.</p>
 <h2>2026-08-08 — claim released</h2>
-<p>Landed with #4672. What remains open here is recorded in the sections above and
+<p>Landed with <a href="https://github.com/litlfred/qou/issues/4672">#4672</a>. What remains open here is recorded in the sections above and
 is not being worked on.</p>
 <p>Unclaimed. Status moved <code>in-progress</code> → <code>todo</code>.</p>
-<h2>Progress (PR #8457)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8457">PR #8457</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/PairingSpaceActionRetypeRuledOddProjectionLetterInvolutionPullbackQuotientKernelMultiplierSlope.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json</code> (<code>Commit 1</code> = <code>6615e05829d98e7dc8f3151a6136022620b0fa75</code>, <code>HEAD</code> = <code>87f824354a46b08a4af8436ed872967b2f3dfc59</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/6615e05829d98e7dc8f3151a6136022620b0fa75"><code>6615e05829d98e7dc8f3151a6136022620b0fa75</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/87f824354a46b08a4af8436ed872967b2f3dfc59"><code>87f824354a46b08a4af8436ed872967b2f3dfc59</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8457, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "lean(qou-slpd): the Newton slope is the q-Gevrey LEVEL — item 5, chain closed"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8457">#8457</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "lean(<a href="./">qou-slpd</a>): the Newton slope is the q-Gevrey LEVEL — item 5, chain closed"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
 <p>On main: natDegree_c1MultPoly, l1CoeffAt_eq_zero_iff, c1InfCoeff_order_two, newtonSlopes_c1_ne_ggm, and the sympy level probe. NOT on main: slopeOneCoeff_order_one / slopeTwoCoeff_order_half, and theta_eq_half_gs_bridge's docstring (QGevreyOrder.lean ~l.571) still cites 'the RSZ slope=order theorem'. Docstring fix is corpus-derived; proposed.</p>
 <p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>
 <p>Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.</p>
-<p>Fix applied on owner card (2026-11-21) in PR #8825 (branch claude/paper-structure-drain-2026-11-21). Close when it merges.</p>
-<p>Verified 100% merged on origin/main in PR #8825 (314ce7c5120 / 50e0af4c79a, QGevreyOrder.lean theta_eq_half_gs_bridge).</p>
-<p>Closed post-merge: verified 100% landed on origin/main in PR #8825 (eff74b7212b) &#x26; Batch 6 PR #9263 (5431ea4a839).</p>
+<p>Fix applied on owner card (2026-11-21) in <a href="https://github.com/litlfred/qou/pull/8825">PR #8825</a> (branch claude/paper-structure-drain-2026-11-21). Close when it merges.</p>
+<p>Verified 100% merged on origin/main in <a href="https://github.com/litlfred/qou/pull/8825">PR #8825</a> (314ce7c5120 / 50e0af4c79a, QGevreyOrder.lean theta_eq_half_gs_bridge).</p>
+<p>Closed post-merge: verified 100% landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8825">PR #8825</a> (eff74b7212b) &#x26; Batch 6 <a href="https://github.com/litlfred/qou/pull/9263">PR #9263</a> (5431ea4a839).</p>
 
 
 </section>

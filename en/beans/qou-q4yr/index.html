@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5tog/">Session: cited results in Lean (state 50 extracted, prove what can be proved)</a> <code>qou-5tog</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5tog/">Session: cited results in Lean (state 50 extracted, prove what can be proved)</a> <a href="../qou-5tog/"><code>qou-5tog</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5tog/">Session: cited results in Lean (state 50 extracted, prove what can be proved)</a> <code>qou-5tog</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5tog/">Session: cited results in Lean (state 50 extracted, prove what can be proved)</a> <a href="../qou-5tog/"><code>qou-5tog</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T18:00:55Z">2026-11-29 18:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T18:00:55Z">2026-11-29 18:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up from PR #10129 (merged 2026-11-29 by the owner). Owner ruling 2026-11-28 ("dont cite w/o proof. build out lean"): the topology behind the two-component generation filter is carried as explicit unproved hypotheses, not citations.</p>
+<p>Follow-up from <a href="https://github.com/litlfred/qou/pull/10129">PR #10129</a> (merged 2026-11-29 by the owner). Owner ruling 2026-11-28 ("dont cite w/o proof. build out lean"): the topology behind the two-component generation filter is carried as explicit unproved hypotheses, not citations.</p>
 <p>File: folio/quantum-observable-universe/lean/QOU/BringsSurface/EssentialSeparatingLinkCount.lean, section 5. Three hypothesis classes over the abstract <code>LinkData</code> structure, none with an instance:</p>
 <ol>
 <li><code>SubsurfaceClassification</code> (curves on surfaces): a two-component link's minimal Seifert surface embeds in Σ_g with weakly / strictly essential boundary iff <code>WeakAdmissible</code> / <code>StrictAdmissible g (genus)</code>. Includes the disk / annulus facts and the connected-or-split complement of Σ_{h,2}.</li>
@@ -1228,8 +1228,8 @@ details.bb-more > .bb-log-list {
 <li><code>AlternatingAlexanderGenus</code>: the ladder closures e, μ, τ are alternating with Δ_e = 1, Δ_μ = 1 + t₁t₂, Δ_τ = (t₁−1)(t₂−1), and the genus in orientation ε = ±1 is span Δ(t, t^ε)/2.</li>
 </ol>
 <p>Conditional theorems that consume them: <code>ladder_strict_embeds</code>, <code>ladder_weak_embeds</code>, <code>ladder_strict_both_orientations</code>.</p>
-<p>Proofs are being built on draft PR #10156 (topology-infrastructure thread, branch claude/topology-infra-2026-11-28). Already proved there: the Hopf band annulus (<code>QOU.MathlibExt.PL.closure_cobound</code>).</p>
-<p>Done when: each class has an instance proved from #10156's PL results (or the class is replaced by the theorem), so the three conditional theorems become unconditional; lean-direct exit 0; #print axioms standard only. Stays open while any of the three is unproved (AGENTS.md 13a).</p>
+<p>Proofs are being built on draft <a href="https://github.com/litlfred/qou/pull/10156">PR #10156</a> (topology-infrastructure thread, branch claude/topology-infra-2026-11-28). Already proved there: the Hopf band annulus (<code>QOU.MathlibExt.PL.closure_cobound</code>).</p>
+<p>Done when: each class has an instance proved from <a href="https://github.com/litlfred/qou/issues/10156">#10156</a>'s PL results (or the class is replaced by the theorem), so the three conditional theorems become unconditional; lean-direct exit 0; #print axioms standard only. Stays open while any of the three is unproved (AGENTS.md 13a).</p>
 <p>Generation-count result, unchanged by this: strict 2, weak unbounded, not 3.</p>
 
 

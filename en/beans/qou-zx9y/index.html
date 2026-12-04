@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:03:50Z">2026-10-10 07:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:42:58Z">2026-11-28 16:42 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent epic <code>qou-3e6w</code>.  The arc's Lean debt, split out 2026-10-10.</p>
+<p>Parent epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>.  The arc's Lean debt, split out 2026-10-10.</p>
 <h2>What is already Lean (sorry-free, on <code>main</code>)</h2>
 <table>
 <thead>
@@ -1240,7 +1240,7 @@ details.bb-more > .bb-log-list {
 </tr>
 </tbody>
 </table>
-<p>On the PR branch (#7419) three more, taking the file to <strong>nine</strong> declarations with
+<p>On the PR branch (<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>) three more, taking the file to <strong>nine</strong> declarations with
 <code>#print axioms</code> → <code>propext, Classical.choice, Quot.sound</code> only:</p>
 <ul>
 <li><code>box_charge_eq_zero_of_nonpos</code> — a padded coordinate with <code>g ≤ 0</code> and <code>w = lo</code> is charged zero
@@ -1277,16 +1277,16 @@ where one exists.</p>
 consuming claim.</strong></p>
 <h2>2026-11-15 — PR opened (<code>Q-3E6W-1 = 1</code>)</h2>
 <ul>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8000">https://github.com/litlfred/qou/pull/8000</a> (<code>claude/qou-fo7l-zx9y-2026-11-15</code>, head <code>59133917a93a808efb21853b8dfef6b8cd35880e</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8000">https://github.com/litlfred/qou/pull/8000</a> (<code>claude/qou-fo7l-zx9y-2026-11-15</code>, head <a href="https://github.com/litlfred/qou/commit/59133917a93a808efb21853b8dfef6b8cd35880e"><code>59133917a93a808efb21853b8dfef6b8cd35880e</code></a>)</li>
 <li>Formalised <code>one_body_sub_le_mul_of_antitone</code>, <code>ghatBot</code>, <code>ghatBot_frame_bound</code>, and <code>sum_ghatBot_frame_bound</code> sorry-free in <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/SearchCoercivity.lean</code>.</li>
 <li>Verified with <code>lean -DautoImplicit=false -s 65536</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>#print axioms</code> -> <code>[propext, Classical.choice, Quot.sound]</code>).</li>
 </ul>
 <h2>2026-11-22: main debt discharged on main; one small item left (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>The open debt named above (the Ghat_bot per-row assembly: one-body slope + rows below − rows above) is proved on main: SearchCoercivity.lean ghatBot_frame_bound and sum_ghatBot_frame_bound (commit 59133917a9, PR #8000 merged), composed into SupergradientCertificate.sup_ghatBot_frame_certificate (commit 704fca1db0, PR #8044 merged). The negative "rows above" block is kept, as asked. Caveat for whoever closes this: sum_ghatBot_frame_bound sums single-row bounds with every other row at b0, so it does not bound interactions between two simultaneously displaced rows; check that the consuming claim only needs single-row moves. Still not in Lean: the geometric tail bound on cap_sum (_TAIL_C), the "second item, smaller" (grep of QOU/BraidKnot finds no counterpart). Status unchanged.</p>
+<p>The open debt named above (the Ghat_bot per-row assembly: one-body slope + rows below − rows above) is proved on main: SearchCoercivity.lean ghatBot_frame_bound and sum_ghatBot_frame_bound (commit 59133917a9, <a href="https://github.com/litlfred/qou/pull/8000">PR #8000</a> merged), composed into SupergradientCertificate.sup_ghatBot_frame_certificate (commit 704fca1db0, <a href="https://github.com/litlfred/qou/pull/8044">PR #8044</a> merged). The negative "rows above" block is kept, as asked. Caveat for whoever closes this: sum_ghatBot_frame_bound sums single-row bounds with every other row at b0, so it does not bound interactions between two simultaneously displaced rows; check that the consuming claim only needs single-row moves. Still not in Lean: the geometric tail bound on cap_sum (_TAIL_C), the "second item, smaller" (grep of QOU/BraidKnot finds no counterpart). Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <ul>
-<li><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <code>#10063</code> (<code>9c5c5e6f92fc</code> -> <code>fa5511b0aa85d1c0af7af20936ca71067d7f1322</code>): <code>UqSl2HochschildComplex.lean</code> + 85-dps probe (<code>b9gl</code>), simultaneous multi-row <code>Ghat_bot</code> + <code>_TAIL_C</code> geometric tail bound (<code>qou-zx9y</code>), and all 5 second-year <code>ex:*-su2</code> running examples + <code>quantum-universe-su2.lean</code> (<code>qou-zq1r</code>).</li>
+<li><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <a href="https://github.com/litlfred/qou/issues/10063"><code>#10063</code></a> (<a href="https://github.com/litlfred/qou/commit/9c5c5e6f92fc"><code>9c5c5e6f92fc</code></a> -> <a href="https://github.com/litlfred/qou/commit/fa5511b0aa85d1c0af7af20936ca71067d7f1322"><code>fa5511b0aa85d1c0af7af20936ca71067d7f1322</code></a>): <code>UqSl2HochschildComplex.lean</code> + 85-dps probe (<a href="../b9gl/"><code>b9gl</code></a>), simultaneous multi-row <code>Ghat_bot</code> + <code>_TAIL_C</code> geometric tail bound (<a href="./"><code>qou-zx9y</code></a>), and all 5 second-year <code>ex:*-su2</code> running examples + <code>quantum-universe-su2.lean</code> (<a href="../qou-zq1r/"><code>qou-zq1r</code></a>).</li>
 </ul>
 
 

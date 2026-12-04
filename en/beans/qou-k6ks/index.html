@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T16:22:40Z">2026-08-09 16:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1260,8 +1260,8 @@ adding it everywhere.</li>
 <li><strong>Discharge it</strong> where the ground ring is concrete: over a field, and for the
 free associative algebra the GS framework works in.</li>
 </ol>
-<h2>Interaction with qou-auq3</h2>
-<p>qou-auq3 is the repair of <code>leadingMonomial</code> / <code>SingleStepReduction</code> /
+<h2>Interaction with <a href="../qou-auq3/">qou-auq3</a></h2>
+<p><a href="../qou-auq3/">qou-auq3</a> is the repair of <code>leadingMonomial</code> / <code>SingleStepReduction</code> /
 <code>OverlapComposition.spoly</code> needed before <code>hecke_is_gs_basis</code> can have a
 non-vacuous proof. This hypothesis belongs in the <em>same</em> repair: a corrected
 S-polynomial condition that is not degenerate is precisely where "no quasi-zeros"
@@ -1269,7 +1269,7 @@ starts doing work. Do not land the two separately — the corrected definitions
 should carry the hypothesis from the start.</p>
 <hr>
 <h2>2026-08-09 — stated, threaded, discharged; and where it genuinely bites</h2>
-<p>Landed together with the qou-auq3 repair, as this bean asked. The corrected
+<p>Landed together with the <a href="../qou-auq3/">qou-auq3</a> repair, as this bean asked. The corrected
 S-polynomial definitions carry the hypothesis from the start.</p>
 <h3>1. Check — what omitted it</h3>
 <p>The audit confirms the bean: before this change <strong>no</strong> UGB declaration carried
@@ -1289,7 +1289,7 @@ S-polynomial half of the composition lemma:</p>
 <tbody>
 <tr>
 <td><code>local_confluence</code></td>
-<td><code>GrobnerShirshov/CompositionLemma.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/CompositionLemma.lean"><code>GrobnerShirshov/CompositionLemma.lean</code></a></td>
 <td><strong>yes</strong> — this is the S-polynomial step itself</td>
 </tr>
 <tr>
@@ -1324,7 +1324,7 @@ S-polynomial half of the composition lemma:</p>
 </tr>
 <tr>
 <td><code>heckeCost_well_defined</code>, <code>threading_cost_unique</code></td>
-<td><code>GrobnerShirshov/HeckeGS.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeGS.lean"><code>GrobnerShirshov/HeckeGS.lean</code></a></td>
 <td>yes — discharged in place for the second</td>
 </tr>
 <tr>
@@ -1344,7 +1344,7 @@ S-polynomial half of the composition lemma:</p>
 </tr>
 <tr>
 <td><code>descended_gs_inherited</code>, <code>jet_stratified_gs_criterion</code></td>
-<td><code>GrobnerShirshov/JetOrder.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/JetOrder.lean"><code>GrobnerShirshov/JetOrder.lean</code></a></td>
 <td><strong>no</strong> (judgement call) — they assemble the GS predicate out of resolution conditions rather than invoking confluence</td>
 </tr>
 </tbody>
@@ -1400,14 +1400,14 @@ does real work. Threading it through the free-algebra statements is correct
 and is what the bean asked for; making it load-bearing requires the quotient,
 which is a separate and much larger piece of work — the same missing piece
 that keeps the "monomial basis of <code>A</code>" half of the main theorem informal.</p>
-<h3>6. Interaction with qou-auq3</h3>
+<h3>6. Interaction with <a href="../qou-auq3/">qou-auq3</a></h3>
 <p>Landed together, as required. Note the outcome there: with the repaired
 definitions the Hecke system is <strong>not</strong> a GS basis (<code>hecke_not_gs_basis_four</code>),
 so <code>heckeCost_well_defined</code>'s new <code>hgs</code> hypothesis is currently unsatisfiable
 at <code>n = 4</code> — the "no quasi-zeros" hypothesis is not what is blocking the Hecke
 route; the missing Bokut–Shiao completion is.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8467, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8467">#8467</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
 <p>Verified on main 2026-11-21: NoQuasiZeros/NoQuasiZerosFree in UGB/GrobnerShirshov/Basic.lean, threaded through local_confluence/buchberger/pbw_corollary/main_theorem_statement, discharged by noQuasiZerosFree_of_generator. Closing.</p>
 <p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T07:36:35Z">2026-08-25 07:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while working <code>qou-dhbr</code> on PR #5750. <strong>This is not the naming issue
-<code>qou-dhbr</code> describes — it is the reason that issue looked real.</strong></p>
+<p>Found while working <a href="../qou-dhbr/"><code>qou-dhbr</code></a> on <a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a>. <strong>This is not the naming issue
+<a href="../qou-dhbr/"><code>qou-dhbr</code></a> describes — it is the reason that issue looked real.</strong></p>
 <h2>The defect</h2>
-<p><code>computations/convergence_safe_vhat_tower.py</code> builds the bar image as</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/convergence_safe_vhat_tower.py"><code>computations/convergence_safe_vhat_tower.py</code></a> builds the bar image as</p>
 <pre><code>pg0, pg1 = nucleon_chains(("u","u","d"), h)      # chain built with +h
 ...
 z_bar = _markov_z(qi)
@@ -1233,7 +1233,7 @@ vhat_bar = _std_vhat(pg0, qi, q, z_bar, qi - q)  # recurrence given -h
 and <code>-h/2</code>, built from the <strong>unbarred</strong> <code>h</code>. The recurrence is then handed
 <code>qi - q = -h</code>. So a single evaluation carries <code>h</code> at <strong>both signs</strong>, and the
 result is not the bar image of anything.</p>
-<p>PR #5622 fixed <code>z_bar</code> — the Markov parameter — and that fix is correct. It was
+<p><a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> fixed <code>z_bar</code> — the Markov parameter — and that fix is correct. It was
 only <strong>half</strong> the bar image; the chain was never barred.</p>
 <h2>Measured at q0 (70 dps, mpmath end to end)</h2>
 <pre><code>vhat_bar(q) - vhat(1/q)           = -0.18083       &#x3C;- should be 0
@@ -1245,17 +1245,17 @@ gm(q) - gm(1/q)                   =  0.24498       &#x3C;- should be 0
 makes <strong>both</strong> differences <strong>exactly 0.0</strong>, and <code>gm</code> becomes
 <code>0.27820062359787614354</code> at both <code>q</code> and <code>1/q</code>. So the fix is known and
 one-line; it is the consequences that need a decision.</p>
-<h2>Why it was NOT fixed on PR 5750</h2>
+<h2>Why it was NOT fixed on <a href="https://github.com/litlfred/qou/pull/5750">PR 5750</a></h2>
 <p>Fixing it moves the <code>cand3_bar_sym</code> committed p/n signal, currently
 <code>+0.00994787345445912347545185569480548842428628224346213121885145</code>
-(+0.995 %) in <code>computations/convergence-safe-vhat-tower.witness.json</code>. That
+(+0.995 %) in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/convergence-safe-vhat-tower.witness.json"><code>computations/convergence-safe-vhat-tower.witness.json</code></a>. That
 figure backs a <strong>recorded refutation</strong> of candidate 3 —
-<code>docs/audits/2026-06-01-vhat-tower-im-cancellation.md:17</code> reads
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-vhat-tower-im-cancellation.md#L17"><code>docs/audits/2026-06-01-vhat-tower-im-cancellation.md:17</code></a> reads
 "Phi_q / reciprocal / bar-sym refuted". So the refutation of candidate 3 rests
 on numbers computed from a non-bar-image, and correcting the bar image may
 change that verdict. That is a research decision, not a cleanup.</p>
 <h2>The name <code>cand3_bar_sym</code> is CORRECT — do not rename it</h2>
-<p><code>qou-dhbr</code> proposes renaming it to <code>cand3_bar_image</code> because "under convention D
+<p><a href="../qou-dhbr/"><code>qou-dhbr</code></a> proposes renaming it to <code>cand3_bar_image</code> because "under convention D
 that object is not bar-symmetric". The object is not bar-symmetric, but the
 cause is this defect, not convention D. The module header defines candidate 3 as
 "Bar-symmetrization (q to 1/q) of the argument", and the geometric-mean
@@ -1269,13 +1269,13 @@ recorded refutation must be re-adjudicated against the new numbers, or (b) leave
 it and re-scope the audit doc's "bar-sym refuted" line to say the candidate was
 never evaluated on its intended argument. Either way the audit doc needs an
 edit; (a) additionally regenerates the witness.</p>
-<h2>Round 85 Progress (<code>litlfred/qou#8312</code>)</h2>
+<h2>Round 85 Progress (<a href="https://github.com/litlfred/qou/issues/8312"><code>litlfred/qou#8312</code></a>)</h2>
 <ul>
 <li><strong>Lean 4.24.0 Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/SurrealGradeSqueezeAndBarChainTorsionBrick.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings; <code>0</code> CRITICAL, <code>0</code> major, <code>0</code> advisory across all 7 static audits).</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/surreal_grade_squeeze_and_bar_chain_torsion_brick_probe.py</code> &#x26; <code>computations/probes/surreal-grade-squeeze-and-bar-chain-torsion-brick.witness.json</code> (<code>scriptCommitSha = 97adfc3139b01f6834713637c8c180e84b157659</code>, HEAD <code>788d96d10c679066e399232d2279c6981861a63b</code>, <code>allPassed = true</code>).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/surreal_grade_squeeze_and_bar_chain_torsion_brick_probe.py</code> &#x26; <code>computations/probes/surreal-grade-squeeze-and-bar-chain-torsion-brick.witness.json</code> (<code>scriptCommitSha = 97adfc3139b01f6834713637c8c180e84b157659</code>, HEAD <a href="https://github.com/litlfred/qou/commit/788d96d10c679066e399232d2279c6981861a63b"><code>788d96d10c679066e399232d2279c6981861a63b</code></a>, <code>allPassed = true</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8312, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8312">#8312</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

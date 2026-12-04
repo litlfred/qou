@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T10:42:07Z">2026-08-15 10:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:12:25Z">2026-10-04 15:12 UTC</time></td></tr>
     </tbody></table>
@@ -1251,10 +1251,10 @@ newly written blocks re-enter the queue and the count will not fall
 monotonically.</p>
 <p>Three things happened while this arc was idle:</p>
 <ol>
-<li><strong>#5103 was taken over</strong> (<code>0afc0097f</code>). Its 81 content fixes and 3
-beans landed on main; its sidecars did not. See <code>qou-tqr9</code> — the
+<li><strong><a href="https://github.com/litlfred/qou/issues/5103">#5103</a> was taken over</strong> (<a href="https://github.com/litlfred/qou/commit/0afc0097f"><code>0afc0097f</code></a>). Its 81 content fixes and 3
+beans landed on main; its sidecars did not. See <a href="../qou-tqr9/"><code>qou-tqr9</code></a> — the
 reasoning given ("qa-sweep regenerates it") cannot hold for an
-<code>automated: false</code> axis. Restored in <code>a89de3169</code>: 7381 verdicts over
+<code>automated: false</code> axis. Restored in <a href="https://github.com/litlfred/qou/commit/a89de3169"><code>a89de3169</code></a>: 7381 verdicts over
 738 blocks, each re-validated against live main.</li>
 <li><strong>The container was recycled.</strong> Chunk 17's audit (42 mass-endomorphism
 blocks, agent:q17) was complete but uncommitted and is gone; its
@@ -1262,8 +1262,8 @@ findings survive only in the session transcript. The <code>/tmp/tq_*</code> queu
 is gone and has been rebuilt from the corpus.</li>
 <li><strong>Main moved 1720 commits</strong>, including sibling work that overlaps this
 arc's findings: the χ(A) = −6 / g = 4 branch-point root cause
-(<code>derivation_claim_audit.py</code>, #5164), the convention-C excision sweep,
-and the q₀ anchor-corruption family (<code>qou-m9xp</code>, <code>qou-cezp</code>).</li>
+(<code>derivation_claim_audit.py</code>, <a href="https://github.com/litlfred/qou/issues/5164">#5164</a>), the convention-C excision sweep,
+and the q₀ anchor-corruption family (<a href="../qou-m9xp/"><code>qou-m9xp</code></a>, <a href="../qou-cezp/"><code>qou-cezp</code></a>).</li>
 </ol>
 <h3>Plan, in order</h3>
 <ol>
@@ -1272,7 +1272,7 @@ changed on main after their audit (their verdicts were correctly not
 ported) plus chunk 17's 42. List: the <code>changed</code> set from
 <code>restore_analysis.py</code>, and <code>/tmp/tq_17</code>'s membership rebuilt by
 chapter.</li>
-<li><strong>Reconcile <code>qou-3nva</code> against main's landings</strong> before draining
+<li><strong>Reconcile <a href="../qou-3nva/"><code>qou-3nva</code></a> against main's landings</strong> before draining
 further. ~120 anomalies were ledgered against a corpus that has since
 moved; some are already fixed by siblings. Re-checking is cheaper than
 a later agent acting on a stale item, and the corpus-grep discipline
@@ -1281,11 +1281,11 @@ requires it before any of them is re-declared open.</li>
 (mass-theory 776, quantum-observable-universes 314, predicted-spectra
 300). Flights of 2–3 high-rigor agents, ~45 blocks each, committed per
 batch.</li>
-<li><strong>Retitle #5103</strong> to what the branch now carries. Its original content
+<li><strong>Retitle <a href="https://github.com/litlfred/qou/issues/5103">#5103</a></strong> to what the branch now carries. Its original content
 is on main; leaving the old description invites a second landing of
 the same 81 fixes.</li>
 </ol>
-<h3>Defect of my own, corrected in <code>a89de3169</code></h3>
+<h3>Defect of my own, corrected in <a href="https://github.com/litlfred/qou/commit/a89de3169"><code>a89de3169</code></a></h3>
 <p>From chunk 06 the flight briefs named three criteria descriptively rather
 than copying the scanner's ids, so 419 blocks recorded verdicts under
 <code>trap-compulsive-triple</code> / <code>trap-superlative-inflation</code> /

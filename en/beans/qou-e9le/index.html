@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T06:46:25Z">2026-08-26 06:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:40Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim</h2>
-<p><code>QOU/MassTheory/TwoRowCapDerived.lean</code> is sorry-free, <code>#print axioms</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TwoRowCapDerived.lean"><code>QOU/MassTheory/TwoRowCapDerived.lean</code></a> is sorry-free, <code>#print axioms</code>
 clean, and proves — for arbitrary observable <code>χ</code> and arbitrary <code>Δ</code> —</p>
 <pre><code>traceSum_eq_twoRow_of_wenzl     restricting  Σ_λ y_λ χ_λ  to two-row λ
                                 IS AN IDENTITY
@@ -1268,12 +1268,12 @@ twice) and may be pathological relative to the producer's actual word.
 The per-character cost is the thing to re-measure, not to inherit.</p>
 <h2>Why it is worth doing anyway</h2>
 <p>This is the formalize-first discipline running in reverse. The invariant
-was proved on 2026-08-16 (PR #5242) and the compute never picked it up.
+was proved on 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5242">PR #5242</a>) and the compute never picked it up.
 An exact, proved prune that removes 90 % of the work in three producers
 is worth wiring whether or not it single-handedly rescues one timeout.</p>
 <h2>How it was found</h2>
 <p>Not by a targeted audit — by asking why <code>block_swap_binding</code> times out,
-which is the producer the original <code>qou-wlaf</code> stall investigation was
+which is the producer the original <a href="../qou-wlaf/"><code>qou-wlaf</code></a> stall investigation was
 about. Its sibling <code>gram_norm_binding_probe</code> got the object-dtype fix
 (3H 2131 s -> 0.45 s); this one never got anything.</p>
 <p>Note also a false start worth not repeating: a first screen reported one
@@ -1282,8 +1282,8 @@ of the four producers as already guarded (<code>rowguard=1</code>). That match w
 counts. None of them guards on <code>ell(lambda)</code>. Same substring-vs-meaning
 class as the <code>elapsed_reduce_sec</code> mask bug.</p>
 <h2>2026-08-26 — the trap is in the CACHED route; the COMPUTED route is already exact</h2>
-<p><code>computations/qbeta/qbeta_two_row_zeros_exact_on_computed_route_probe.py</code> (3/3),
-from PR #5864. Read-only: runs no producer, writes no cache.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_two_row_zeros_exact_on_computed_route_probe.py"><code>computations/qbeta/qbeta_two_row_zeros_exact_on_computed_route_probe.py</code></a> (3/3),
+from <a href="https://github.com/litlfred/qou/pull/5864">PR #5864</a>. Read-only: runs no producer, writes no cache.</p>
 <p><strong>Two distinct routes, not variants of one implementation.</strong></p>
 <table>
 <thead>
@@ -1323,9 +1323,9 @@ on the computed route a truthiness check is <em>already correct</em>. Worth know
 before rewriting three call sites around a new predicate.</p>
 <p><strong>Not claimed:</strong> that the cached witness is wrong. Its residues are ~1e-73 and
 move no number; the defect is only that they defeat a <code>None</code>/truthiness prune.</p>
-<h2>Round 55 Update (2026-11-17, PR #8307)</h2>
-<p>Applied the Convention-D two-row partition filter (<code>len(shape_t) &#x3C;= 2</code> per <code>QOU.MassTheory.TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl</code>) in <code>computations/chi_4he_via_rust_lossless.py</code> and <code>computations/chi_via_rust_lossless.py</code> (matching <code>computations/block_swap_binding.py</code>), and replaced <code>int(float(...))</code> with <code>int(mp.nint(mp.mpf(str(...))))</code> in <code>chi_via_rust_lossless.py</code> (PR #8307, commit <code>cf8ca11962518083f27bc0a2ce60447359b28381</code>).</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<h2>Round 55 Update (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>)</h2>
+<p>Applied the Convention-D two-row partition filter (<code>len(shape_t) &#x3C;= 2</code> per <code>QOU.MassTheory.TwoRowCapDerived.traceSum_eq_twoRow_of_wenzl</code>) in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_4he_via_rust_lossless.py"><code>computations/chi_4he_via_rust_lossless.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_via_rust_lossless.py"><code>computations/chi_via_rust_lossless.py</code></a> (matching <a href="https://github.com/litlfred/qou/blob/HEAD/computations/block_swap_binding.py"><code>computations/block_swap_binding.py</code></a>), and replaced <code>int(float(...))</code> with <code>int(mp.nint(mp.mpf(str(...))))</code> in <code>chi_via_rust_lossless.py</code> (<a href="https://github.com/litlfred/qou/pull/8307">PR #8307</a>, commit <a href="https://github.com/litlfred/qou/commit/cf8ca11962518083f27bc0a2ce60447359b28381"><code>cf8ca11962518083f27bc0a2ce60447359b28381</code></a>).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

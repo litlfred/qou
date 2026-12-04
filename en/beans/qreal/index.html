@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T13:30:00Z">2026-08-08 13:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:02Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the <code>qou-mtcx</code> base-ring refactor (PR #4756) as a side effect. It is
+<p>Surfaced by the <a href="../qou-mtcx/"><code>qou-mtcx</code></a> base-ring refactor (<a href="https://github.com/litlfred/qou/pull/4756">PR #4756</a>) as a side effect. It is
 <strong>not</strong> a base-ring nit — it is a soundness defect in the statements, and it
 should be triaged independently of that PR.</p>
 <h2>⚠ COUNT CORRECTED, and this bean is a DUPLICATE</h2>
@@ -1240,10 +1240,10 @@ lean/QOU/Torsion/antiparticle_crossing_reversal.lean
 </code></pre>
 <p>Always exclude <code>.lake/packages</code> when counting corpus-wide; the vendored Mathlib
 is in-tree and will inflate any bare <code>grep -r</code>.</p>
-<p>Three of the eight are already handled in <strong>PR #4756</strong> (<code>mobius_energy</code>,
+<p>Three of the eight are already handled in <strong><a href="https://github.com/litlfred/qou/pull/4756">PR #4756</a></strong> (<code>mobius_energy</code>,
 <code>wedderburn_bratteli_recursion</code>, <code>antiparticle_crossing_reversal</code> — the shadow
 <code>q_real</code> is dropped). So the genuinely open set is ~5 files, not a sweep.</p>
-<p><strong>DUPLICATE — prefer <code>qou-mt7r</code>.</strong> PR #4756 filed the same finding independently
+<p><strong>DUPLICATE — prefer <a href="../qou-mt7r/"><code>qou-mt7r</code></a>.</strong> <a href="https://github.com/litlfred/qou/pull/4756">PR #4756</a> filed the same finding independently
 and states it better. Its formulation:</p>
 <blockquote>
 <p><code>q_real</code> is called "the specialisation of the shared <code>q : R</code>" by its docstring
@@ -1254,7 +1254,7 @@ while the <em>type</em> relates it to that <code>q</code> not at all. An instanc
 is an <strong>archimedean-evaluation (τ) field with <code>eval q = q_real</code> as its law</strong> — a
 design change to the shared parent, not a per-file edit. Positing the coherence
 without the functor would be assumption dressed as structure.</p>
-<p><strong>Close this bean into <code>qou-mt7r</code>.</strong> It is kept only for the corrected count and
+<p><strong>Close this bean into <a href="../qou-mt7r/"><code>qou-mt7r</code></a>.</strong> It is kept only for the corrected count and
 file list above.</p>
 <h2>The defect</h2>
 <p>Several <code>MarkovTraceContext</code> descendants declare their own</p>
@@ -1267,10 +1267,10 @@ tying the two together</strong>. No field, no hypothesis, no coercion.</p>
 substrate parameter</strong>. The intended claim — "in the classical limit of the
 substrate" — is not what the Lean says. The hypothesis is discharged by picking
 any real, and the theorem holds for reasons unrelated to <code>q</code>.</p>
-<p>Known instances (from #4756's per-file pass): <code>Braiding/mobius_energy</code>,
+<p>Known instances (from <a href="https://github.com/litlfred/qou/issues/4756">#4756</a>'s per-file pass): <code>Braiding/mobius_energy</code>,
 <code>BraidsAndKnots/wedderburn_bratteli_recursion</code>,
 <code>Torsion/antiparticle_crossing_reversal</code>. <strong>The list is not known to be
-complete</strong> — #4756 only inspected the 15 <code>MarkovTraceContext</code> descendants. Sweep
+complete</strong> — <a href="https://github.com/litlfred/qou/issues/4756">#4756</a> only inspected the 15 <code>MarkovTraceContext</code> descendants. Sweep
 wider before closing:</p>
 <pre><code>grep -rn "q_real" --include=*.lean content/
 </code></pre>
@@ -1279,12 +1279,12 @@ wider before closing:</p>
 projection, and the file compiles. The defect is a <strong>semantic disconnection
 between two fields</strong>, which no syntactic checker in
 <code>content/pipeline/lean-vacuity-axiom-audit.ts</code> is shaped to see. Closest
-relative is the <code>LevelSufficiency</code> finding on <code>qou-z3k1</code> — <em>"<code>markovTrace</code> is
+relative is the <code>LevelSufficiency</code> finding on <a href="../qou-z3k1/"><code>qou-z3k1</code></a> — <em>"<code>markovTrace</code> is
 definitionally independent of its particle argument"</em> — the same shape: a
 hypothesis that decorates rather than constrains.</p>
 <h2>Dispositions, per block</h2>
 <ol>
-<li><strong>Drop <code>q_real</code> and state the hypothesis on the inherited <code>q</code></strong> — what #4756
+<li><strong>Drop <code>q_real</code> and state the hypothesis on the inherited <code>q</code></strong> — what <a href="https://github.com/litlfred/qou/issues/4756">#4756</a>
 did for <code>mobius_energy</code> (<code>ctx.q = 1</code>). Correct when the block's content is
 genuinely about the substrate parameter.</li>
 <li><strong>Keep <code>q_real</code> and TIE it</strong> — add a field relating it to <code>q</code> (a coercion, or
@@ -1299,21 +1299,21 @@ the block claims.</p>
 substrate anchor is a real number, and a block on the observable side of the
 §7c wall may want it. The defect is the <strong>missing tie</strong>, not the existence of a
 real. Read each before acting.</p>
-<h2>Resolution across all 8 files (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code>)</h2>
+<h2>Resolution across all 8 files (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <a href="https://github.com/litlfred/qou/commit/11d9d9a0016ff7aacd751e96586ecbf5f1217753"><code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code></a>)</h2>
 <ol>
 <li><code>folio/quantum-observable-universe/lean/QOU/Braiding/mobius_energy.lean</code>: shadow <code>q_real</code> dropped; classical limit stated directly on inherited <code>q : R</code> (<code>q = 1</code>).</li>
-<li><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/wedderburn_bratteli_recursion.lean</code>: vacuous duplicate context removed; formalisation lives in <code>mass-theory/wedderburn-bratteli-recursion.lean</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/wedderburn_bratteli_recursion.lean"><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/wedderburn_bratteli_recursion.lean</code></a>: vacuous duplicate context removed; formalisation lives in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.lean"><code>mass-theory/wedderburn-bratteli-recursion.lean</code></a>.</li>
 <li><code>folio/quantum-observable-universe/lean/QOU/Torsion/antiparticle_crossing_reversal.lean</code>: shadow <code>q_real</code> dropped; fields live over inherited <code>R</code>.</li>
 <li><code>folio/quantum-observable-universe/lean/QOU/Information/reeb_operations_per_planck.lean</code>: extends <code>QOU.Shared.ArchimedeanEval</code>, deriving <code>q_real := eval q</code> via <code>eval : R →+* ℝ</code>.</li>
 <li><code>folio/quantum-observable-universe/lean/QOU/Information/toffoli_transfer_matrix.lean</code>: extends <code>QOU.Shared.ArchimedeanEval</code>, deriving <code>q_real := eval q</code> via <code>eval : R →+* ℝ</code>.</li>
-<li><code>folio/quantum-observable-universe/lean/QOU/Observations/strangelet_crossing_energy.lean</code>: extends <code>QOU.Shared.ArchimedeanEval</code>, deriving <code>q_real := eval q</code> via <code>eval : R →+* ℝ</code>.</li>
-<li><code>folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean</code>: migrated <code>BraneTowerQLaplacianDecayContext</code> in PR #8151 to extend <code>QOU.Shared.ArchimedeanEval</code> so <code>q_real := eval q</code> is derived from the inherited <code>q : R</code> rather than posited as an independent <code>ℝ</code> field.</li>
-<li><code>folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean</code>: updated <code>default_q_real (q : ℂ) : ℂ := ((q.re : ℝ) : ℂ)</code> in PR #8151 so it projects <code>q : ℂ</code> onto the real axis rather than taking an untied <code>q_real : ℝ</code> parameter.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/strangelet_crossing_energy.lean"><code>folio/quantum-observable-universe/lean/QOU/Observations/strangelet_crossing_energy.lean</code></a>: extends <code>QOU.Shared.ArchimedeanEval</code>, deriving <code>q_real := eval q</code> via <code>eval : R →+* ℝ</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean"><code>folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean</code></a>: migrated <code>BraneTowerQLaplacianDecayContext</code> in <a href="https://github.com/litlfred/qou/pull/8151">PR #8151</a> to extend <code>QOU.Shared.ArchimedeanEval</code> so <code>q_real := eval q</code> is derived from the inherited <code>q : R</code> rather than posited as an independent <code>ℝ</code> field.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean"><code>folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean</code></a>: updated <code>default_q_real (q : ℂ) : ℂ := ((q.re : ℝ) : ℂ)</code> in <a href="https://github.com/litlfred/qou/pull/8151">PR #8151</a> so it projects <code>q : ℂ</code> onto the real axis rather than taking an untied <code>q_real : ℝ</code> parameter.</li>
 </ol>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>Mechanical <code>q_real</code> tie 100% landed on <code>origin/main</code>:</strong> PR #8151 was ported in commit <code>cecac49f8ef</code> (<code>QOU/Shared/ArchimedeanEval.lean</code>, <code>mobius_energy.lean</code>, <code>wedderburn_bratteli_recursion.lean</code>, <code>antiparticle_crossing_reversal.lean</code>, <code>reeb_operations_per_planck.lean</code>, <code>toffoli_transfer_matrix.lean</code>, <code>strangelet_crossing_energy.lean</code>, <code>brane_tower_q_laplacian_decay.lean</code>, <code>mass-theory/conj-im-q-physical-role.lean</code>); corpus grep confirms zero untied <code>q_real : ℝ</code> fields remain in <code>folio/</code>.</li>
-<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> <code>QOU.Observations.BraneTowerQLaplacianDecayContext</code> (<code>folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean:53</code>) remains a 0-instance conditional class on <code>origin/main</code> (<code>cfd526231ce</code>). Do not close until instantiated by a non-vacuous proof.</li>
+<li><strong>Mechanical <code>q_real</code> tie 100% landed on <code>origin/main</code>:</strong> <a href="https://github.com/litlfred/qou/pull/8151">PR #8151</a> was ported in commit <a href="https://github.com/litlfred/qou/commit/cecac49f8ef"><code>cecac49f8ef</code></a> (<code>QOU/Shared/ArchimedeanEval.lean</code>, <code>mobius_energy.lean</code>, <code>wedderburn_bratteli_recursion.lean</code>, <code>antiparticle_crossing_reversal.lean</code>, <code>reeb_operations_per_planck.lean</code>, <code>toffoli_transfer_matrix.lean</code>, <code>strangelet_crossing_energy.lean</code>, <code>brane_tower_q_laplacian_decay.lean</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean"><code>mass-theory/conj-im-q-physical-role.lean</code></a>); corpus grep confirms zero untied <code>q_real : ℝ</code> fields remain in <code>folio/</code>.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> <code>QOU.Observations.BraneTowerQLaplacianDecayContext</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean#L53"><code>folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean:53</code></a>) remains a 0-instance conditional class on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>). Do not close until instantiated by a non-vacuous proof.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

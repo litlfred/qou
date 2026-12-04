@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T19:40:03Z">2026-08-25 19:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:24Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-1c4y</code> (the tracked muon->proton migration) after re-measuring
-the manifest on 2026-08-25. Related: <code>qou-aj91</code> (85 producers read the
-anchor-defining witness directly), <code>qou-dkm2</code> (<code>load_q_50dps()</code> defaults muon),
-<code>qou-7vm4</code> (one producer whose manifest entry and code disagree).</p>
+<p>Split out of <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (the tracked muon->proton migration) after re-measuring
+the manifest on 2026-08-25. Related: <a href="../qou-aj91/"><code>qou-aj91</code></a> (85 producers read the
+anchor-defining witness directly), <a href="../qou-dkm2/"><code>qou-dkm2</code></a> (<code>load_q_50dps()</code> defaults muon),
+<a href="../qou-7vm4/"><code>qou-7vm4</code></a> (one producer whose manifest entry and code disagree).</p>
 <h2>The claim</h2>
-<p><code>computations/q0_anchor_manifest.json</code> lists <strong>35</strong> stems under <code>ideal_muon</code>.
-<code>qou-1c4y</code> justifies <strong>7</strong> of them:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> lists <strong>35</strong> stems under <code>ideal_muon</code>.
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a> justifies <strong>7</strong> of them:</p>
 <pre><code>3  refuse a proton run loudly   atomic_tr_m_mpfr_50dps, cross_check_trM_1ppb,
                                 he4_stage2_ranking_seminormal_xcheck
 2  straddle silently            chi_lambda_he4_full_partition_table,
@@ -1251,7 +1251,7 @@ computations/hadron_knot_table.py
 computations/he3_tritium_cosh_asymmetry_diagnosis.py
 </code></pre>
 <p><strong>B. read <code>q-pinning-50-digit.witness.json</code> directly (7) — the manifest entry is
-decorative.</strong> These are <code>qou-aj91</code> mechanism-5 producers: they bypass
+decorative.</strong> These are <a href="../qou-aj91/"><code>qou-aj91</code></a> mechanism-5 producers: they bypass
 <code>q_parameter</code> entirely, so they get muon from the file whether or not the stem
 is listed. Removing the stem changes nothing; the fix is to route them through
 <code>q_parameter</code>, and only then does the pin move.</p>
@@ -1264,14 +1264,14 @@ computations/qbeta/qbeta_symbolic_sdp_strict_complementarity.py
 computations/verify_isospin_bar_anomaly.py
 </code></pre>
 <p><strong>C. <code>load_q_50dps()</code> (1)</strong> — inherits the muon default; blocked behind
-<code>qou-dkm2</code>.</p>
+<a href="../qou-dkm2/"><code>qou-dkm2</code></a>.</p>
 <pre><code>computations/binding_via_interface_knot.py
 </code></pre>
 <h2>Two FALSE POSITIVES, recorded because the heuristic produced them</h2>
 <p>The scan keyed on muon-vocabulary in the source. That over-flags:</p>
 <ul>
 <li><code>chi_lambda_he4_full_partition_table</code> — zero muon words, but it is one of
-the two deliberately-kept silent straddlers; the reason lives in <code>qou-1c4y</code>,
+the two deliberately-kept silent straddlers; the reason lives in <a href="../qou-1c4y/"><code>qou-1c4y</code></a>,
 not in the file. <strong>Absence of a rationale in the source is not absence of a
 rationale.</strong></li>
 <li><code>terms_2_3_atom_per_gen_mpfr_50dps</code> — zero muon words, but its docstring
@@ -1292,7 +1292,7 @@ sweep — <code>ideal_muon</code> entries are numerical decisions one at a time.
 <h2>UPDATE 2026-09-04 — group A's "each needs a decision" is superseded for at least one member</h2>
 <p>This bean is dated 2026-08-25. The owner's ruling of <strong>2026-08-30</strong> (recorded
 in AGENTS.md §q₀ anchor convention, reaffirming the 2026-08-15 directive for
-the <code>qou-p77d</code> tranche) post-dates it and supplies exactly the decision rule
+the <a href="../qou-p77d/"><code>qou-p77d</code></a> tranche) post-dates it and supplies exactly the decision rule
 group A was waiting for:</p>
 <blockquote>
 <p><em>"it should be proton unless it is an explicit comparison / discussion on
@@ -1311,18 +1311,18 @@ evaluation — and its witness's <code>q0AnchorReason</code> is <strong><code>No
 it is a <strong>proton</strong> producer.</p>
 <p>What blocks acting on it is cost, not the decision: constraint 4 requires the
 manifest change and the re-pinned witness to land together, and this producer
-is the corpus's one that cannot finish (<code>qou-i7ju</code>, <code>qou-r4w5</code>). The other four
+is the corpus's one that cannot finish (<a href="../qou-i7ju/"><code>qou-i7ju</code></a>, <a href="../qou-r4w5/"><code>qou-r4w5</code></a>). The other four
 of group A are not known to have that problem and should be cheaper to settle
 the same way.</p>
 <p>The ~11.5 ppb this bean cites as the cost of removing a stem is still right and
 is still the reason not to sweep — but it is now the <em>size</em> of a change the
 ruling has already authorised for the non-exception cases, rather than a reason
 to hold each one for the author.</p>
-<h2>Progress Update (2026-11-16, PR #8184)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8184">PR #8184</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py</code> and stamped witness <code>computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<a href="https://github.com/litlfred/qou/commit/0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd"><code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T13:43:42Z">2026-08-19 13:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <h2>Why this exists</h2>
 <p>Every general-lambda result in the SchurWeyl tree carries <code>q != 0</code> and <code>q^2 != 1</code>
 — over R exactly <em>q is not a root of unity</em>, the genericity [ram1997] and
-[hoefsmit1974] presuppose. Filed 2026-08-19 when #5290 (<code>qou-t8qh</code>) closed the
+[hoefsmit1974] presuppose. Filed 2026-08-19 when <a href="https://github.com/litlfred/qou/issues/5290">#5290</a> (<a href="../qou-t8qh/"><code>qou-t8qh</code></a>) closed the
 last sorry in the tree, so that the excluded regime is a tracked item rather
 than an unremarked hypothesis.</p>
 <h2>This is NOT a hypothesis to relax by a better proof</h2>
@@ -1258,7 +1258,7 @@ regime unnamed is how a hypothesis quietly becomes an assumption.</p>
 <p>The §"Prerequisite check before anyone starts" above says <code>SpechtStandardBasisCore.lean</code>
 and <code>SpechtWedderburnCriterion.lean</code> "are substantial and may already carry the
 cellular-side infrastructure this needs". They are substantial. They do <strong>not</strong> carry it.</p>
-<p>Measured on main <code>4c8cc533b5</code> across all <strong>20</strong> <code>*Specht*</code> files, <strong>9,050 lines</strong>, all
+<p>Measured on main <a href="https://github.com/litlfred/qou/commit/4c8cc533b5"><code>4c8cc533b5</code></a> across all <strong>20</strong> <code>*Specht*</code> files, <strong>9,050 lines</strong>, all
 sorry-free:</p>
 <table>
 <thead>
@@ -1312,10 +1312,10 @@ one hit is a comment saying the stack is the q = 1 specialisation, which support
 but the number I gave was wrong, and the <code>(q :</code> binder count is the measurement that
 actually decides the question.</p>
 <ul>
-<li>Round 73 (<code>lane-e667</code>): Formalized <code>qou-0fmb</code>, <code>qou-4lft</code>, <code>qou-avt2</code>, <code>qou-cf3m</code>, <code>qou-g6vb</code> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code> -> <code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <code>litlfred/qou#8394</code> (<code>status: in-progress</code>).</li>
+<li>Round 73 (<code>lane-e667</code>): Formalized <a href="../qou-0fmb/"><code>qou-0fmb</code></a>, <a href="./"><code>qou-4lft</code></a>, <a href="../qou-avt2/"><code>qou-avt2</code></a>, <a href="../qou-cf3m/"><code>qou-cf3m</code></a>, <a href="../qou-g6vb/"><code>qou-g6vb</code></a> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/98224baac4097812a7a075b15a3d78cd7d6d0f26"><code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code></a> -> <a href="https://github.com/litlfred/qou/commit/57db1e21b3add3a8efd73f5cd0f4cff40a2a1827"><code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code></a>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <a href="https://github.com/litlfred/qou/issues/8394"><code>litlfred/qou#8394</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8394, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8394">#8394</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

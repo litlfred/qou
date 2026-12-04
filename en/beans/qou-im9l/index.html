@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T20:13:08Z">2026-08-02 20:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-19T07:36:21Z">2026-08-19 07:36 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <code>qou-rsbf</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <a href="../qou-rsbf/"><code>qou-rsbf</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1258,7 +1258,7 @@ the Yang-Baxter / axial-distance identity across three consecutive entries) is
 <strong>proved and merged</strong> — <code>SeminormalRep.genMat_braid</code>, unconditionally on all of
 <code>SYT μ</code>, dispatching over every orbit shape, alongside <code>genMat_quadratic</code> and
 <code>genMat_far_comm</code>, packaged as the algebra map <code>SeminormalRep.seminormalRep</code>
-(PR #5076, merged 0026a0e636). Items 1, 2, 3 and 5 of the roadmap are likewise
+(<a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a>, merged 0026a0e636). Items 1, 2, 3 and 5 of the roadmap are likewise
 done.</p>
 <p><strong>So this bean is no longer research-grade.</strong> What separates <code>seminormalRep</code>
 from the <code>hoefsmit_seminormal_rep</code> statement is exactly two things:</p>
@@ -1286,9 +1286,9 @@ construction picks a specific tableau on purpose.</p>
 <code>q ≠ 0</code> and <code>q ^ 2 ≠ 1</code> — over ℝ exactly "not a root of unity" — so there is
 NO hypothesis mismatch between them. An earlier note of mine said the
 construction needs <code>0 &#x3C; q ∧ q ≠ 1</code>; that was my misreading and it admits
-negative q. See the correction commit on #5076.</p>
+negative q. See the correction commit on <a href="https://github.com/litlfred/qou/issues/5076">#5076</a>.</p>
 <h2>SW-5 CLOSED, and gap (i) is NOT mechanical — correcting my own claim (2026-08-18)</h2>
-<p><strong>Landed, sorry-free and axiom-clean</strong> (<code>QOU/SchurWeyl/SytAdmissible.lean</code>, 7 theorems, PR #5266):
+<p><strong>Landed, sorry-free and axiom-clean</strong> (<code>QOU/SchurWeyl/SytAdmissible.lean</code>, 7 theorems, <a href="https://github.com/litlfred/qou/pull/5266">PR #5266</a>):
 <code>exists_swapAdmissible_of_one_lt_card</code> — a shape with <code>#SYT μ ≥ 2</code> has a tableau admitting an
 adjacent swap. That is gap (ii) / bean SW-5, and it is the substantive half.</p>
 <p><strong>The route was not the one I wrote into this bean before starting.</strong> I planned the geometric
@@ -1301,7 +1301,7 @@ cells adjacent and <code>i + j</code> rises by exactly one; a tableau admissible
 No shape classification, no tableau constructed.</p>
 <h2>🔻 Gap (i) is NOT mechanical. I said it was, twice, and it is wrong.</h2>
 <p>This bean's claim above — <em>"this is <code>Fintype.equivFin</code> + <code>Matrix.reindexAlgEquiv</code>"</em> — and the same
-word in PR #5076's body (<em>"Mechanical."</em>) are both <strong>wrong</strong>, and not by a little. The reindexing
+word in <a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a>'s body (<em>"Mechanical."</em>) are both <strong>wrong</strong>, and not by a little. The reindexing
 step itself is indeed two lines. Its <strong>precondition</strong> is not.</p>
 <p><code>seminormalRep</code> takes <code>(hN : μ.cells.card = n + 1)</code>. With <code>μ = partitionShape lam</code> and
 <code>n = N - 1</code> that is <code>(partitionShape lam).cells.card = N</code> — the statement that a partition's Young
@@ -1342,11 +1342,11 @@ empty at <code>N = 0</code> so the conclusion's <code>∃ i</code> is otherwise 
 claims <code>hoefsmit_seminormal_rep</code> is close to discharge — the remaining step is a real missing lemma,
 not plumbing, and calling it mechanical twice is exactly the kind of under-estimate this bean should
 not repeat a third time.</p>
-<h2>CLOSED 2026-08-19 — merged in #5279 (45817bf516), consolidated with sibling #5282</h2>
+<h2>CLOSED 2026-08-19 — merged in <a href="https://github.com/litlfred/qou/issues/5279">#5279</a> (45817bf516), consolidated with sibling <a href="https://github.com/litlfred/qou/issues/5282">#5282</a></h2>
 <p><code>hoefsmit_seminormal_rep</code> is PROVED, sorry-free and axiom-clean
 (<code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorryAx</code>).
 <code>HoefsmitRep.lean</code> is at <strong>0 real sorries</strong> — verified on main, not assumed.</p>
-<p><strong>Two agents solved this independently and collided.</strong> #5282
+<p><strong>Two agents solved this independently and collided.</strong> <a href="https://github.com/litlfred/qou/issues/5282">#5282</a>
 (<code>claude/hoefsmit-finish-2026-08-18</code>) proved the same theorem; the branches
 conflicted in three files. Owner ruled 'merge the best of both'. What landed:</p>
 <table>
@@ -1361,22 +1361,22 @@ conflicted in three files. Owner ruled 'merge the best of both'. What landed:</p
 <tr>
 <td>the discharge <code>hoefsmit_seminormal_rep</code></td>
 <td>—</td>
-<td>#5279</td>
+<td><a href="https://github.com/litlfred/qou/issues/5279">#5279</a></td>
 </tr>
 <tr>
 <td><code>card_shape</code> on <code>SpechtClassification.card_eq_rowLens_sum</code></td>
 <td>my <code>YoungDiagramCard.lean</code> (~100 lines)</td>
-<td><strong>#5282</strong></td>
+<td><strong><a href="https://github.com/litlfred/qou/issues/5282">#5282</a></strong></td>
 </tr>
 <tr>
-<td><code>SytAdmissible.lean</code> (merged #5266)</td>
-<td>#5282's <code>SytRigidity.lean</code> (291 lines)</td>
-<td>#5279</td>
+<td><code>SytAdmissible.lean</code> (merged <a href="https://github.com/litlfred/qou/issues/5266">#5266</a>)</td>
+<td><a href="https://github.com/litlfred/qou/issues/5282">#5282</a>'s <code>SytRigidity.lean</code> (291 lines)</td>
+<td><a href="https://github.com/litlfred/qou/issues/5279">#5279</a></td>
 </tr>
 <tr>
 <td><code>QOU.lean</code> umbrella imports</td>
 <td>—</td>
-<td><strong>#5282</strong></td>
+<td><strong><a href="https://github.com/litlfred/qou/issues/5282">#5282</a></strong></td>
 </tr>
 </tbody>
 </table>
@@ -1391,7 +1391,7 @@ all along, its docstring already saying 'Mathlib has no packaged bridge at this
 pin'. Right about Mathlib, wrong about the corpus — the exact failure the
 corpus-grep checklist exists to prevent, committed while being careful about the
 half of the question that was easier to check.</p>
-<p>Compounding it: I called gap (i) 'mechanical' twice (in this bean and in #5076's
+<p>Compounding it: I called gap (i) 'mechanical' twice (in this bean and in <a href="https://github.com/litlfred/qou/issues/5076">#5076</a>'s
 body) before measuring, then over-corrected into 'a missing upstream lemma'
 without finishing the search. Both framings were wrong in the same direction —
 asserting the shape of a gap before looking.</p>
@@ -1404,8 +1404,8 @@ umbrella. A coverage hole, not a defect.</p>
 <h3>Downstream — CLOSED by a sibling while this bean was in flight</h3>
 <p><code>barSymJMSum_block_eigenvalue</code> (<code>QJucysMurphy.lean</code>) needed the per-element JM
 eigenvalue <code>L_k ↦ q^{2·cellContent}</code> (Ram Thm 4.1), which this bean did not
-supply. <strong>That has since landed on main</strong> under bean <code>qou-t8qh</code>
-(<code>6a72c896ae</code>, <code>83d10c2180</code>): <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code> proves
+supply. <strong>That has since landed on main</strong> under bean <a href="../qou-t8qh/"><code>qou-t8qh</code></a>
+(<a href="https://github.com/litlfred/qou/commit/6a72c896ae"><code>6a72c896ae</code></a>, <a href="https://github.com/litlfred/qou/commit/83d10c2180"><code>83d10c2180</code></a>): <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code> proves
 <code>genMat_conj_jmDiagVal</code> and <code>barSymJMSum_block_eigenvalue_of_pos</code>, and
 <code>QJucysMurphy.lean</code> is at <strong>0 real sorries</strong> — the SchurWeyl tree has none left.</p>
 <p>The <code>of_pos</code> version also weakens the hypothesis to <code>q ≠ 0 ∧ q² ≠ 1</code> (admitting

@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-06T00:00:00Z">2026-08-06 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-wyy9/">G1-opt3 (flavour Cartan): flavour SU(3)/SU(4) eightfold-way weight lattice from the Bring/icosahedral SUBSTRATE geometry (qou-d7h1 #4600; Elliott SU(3) q=1 corner). S,C = weights in the framework's own geometry. Framework-native, harder.</a> <code>qou-wyy9</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-wyy9/">G1-opt3 (flavour Cartan): flavour SU(3)/SU(4) eightfold-way weight lattice from the Bring/icosahedral SUBSTRATE geometry (qou-d7h1 #4600; Elliott SU(3) q=1 corner). S,C = weights in the framework's own geometry. Framework-native, harder.</a> <a href="../qou-wyy9/"><code>qou-wyy9</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1267,7 +1267,7 @@ placing it inside <code>Aut^⊗(τ)</code> of one fibre contradicts a proved the
 non-self-dual triple, and the <code>3</code>/<code>3̄</code> of <code>PSL(2,7)</code> are complex conjugate as
 required.</p>
 <p><strong>Two gaps.</strong> (i) The <code>Sym²</code> gate "pass" is a literature decomposition; the Lean
-file proves only arithmetic (bean <code>qou-sym2</code>). (ii) <strong>This route produces
+file proves only arithmetic (bean <a href="../qou-sym2/"><code>qou-sym2</code></a>). (ii) <strong>This route produces
 colour, not flavour.</strong> Whether the octonionic <code>SU(3)</code> can also serve as flavour
 is item 4 of the chapter's open problems and is untested — and the chapter's own
 obstruction audit argues they cannot both come from the same construction, since
@@ -1282,7 +1282,7 @@ worth knowing.</p>
 <h2>Scope discipline</h2>
 <p>Scope-(a) throughout. No proved invariant forbids <code>N = 3</code>; it is simply not
 constructed.</p>
-<h2>PROGRESS 2026-08-26 — Route B's T_1-vs-G_2 comparison is now a COROLLARY (PR #5810)</h2>
+<h2>PROGRESS 2026-08-26 — Route B's T_1-vs-G_2 comparison is now a COROLLARY (<a href="https://github.com/litlfred/qou/pull/5810">PR #5810</a>)</h2>
 <p>This bean records the chapter's argument that the octonionic SU(3) and the
 icosahedral colour triple cannot both come from one construction, "since the
 Sym^2 gate excludes the icosahedral colour triple T_1 while the G_2 route
@@ -1318,7 +1318,7 @@ to argue about icosahedra at all -- it needs exactly one thing, that its triple
 is complex type. Everything else follows. Conversely any future candidate that
 is real or quaternionic is dead on arrival at dimension 3, without further
 analysis.</p>
-<h2>GAP (i) NARROWED 2026-08-26 — triality certifies complex type (PR #5810)</h2>
+<h2>GAP (i) NARROWED 2026-08-26 — triality certifies complex type (<a href="https://github.com/litlfred/qou/pull/5810">PR #5810</a>)</h2>
 <p>This bean records Route B gap (i) as: "the Sym^2 gate 'pass' is a literature
 decomposition; the Lean file proves only arithmetic". That gap is now SMALLER
 and, more usefully, SHARPER.</p>
@@ -1408,7 +1408,7 @@ built here either -- but the specification is now a theorem instead of "more
 structure", and a candidate can be screened before any Sym^2 decomposition.</p>
 <p>QOU/Eightfold/SelfDualSectorConfinement.lean (4 theorems, sorry-free,
 lean-direct exit 0 against the REAL import cone -- Sym2GateFSTrichotomy.olean
-exists from the merged PR #5810, so the import resolved against a genuine build,
+exists from the merged <a href="https://github.com/litlfred/qou/pull/5810">PR #5810</a>, so the import resolved against a genuine build,
 not a stub):</p>
 <p>selfDual_category_excludes_dim_three   in a category where every irrep is
 self-dual, no dim-3 object passes
@@ -1441,7 +1441,7 @@ non-self-dual object EXISTS at groupoid level. Route A stays OPEN. What is
 settled is a NECESSARY condition and the exact reason the single-fibre case
 fails it. Nor does any of it bear on flavour-vs-colour -- both invariants are
 still blind to that.</p>
-<h2>Route A specification, PR #5819 (2026-08-26)</h2>
+<h2>Route A specification, <a href="https://github.com/litlfred/qou/pull/5819">PR #5819</a> (2026-08-26)</h2>
 <p>Route A ('nothing has been built') is NOT closed. What is now settled is a
 NECESSARY condition on any candidate:</p>
 <p>SelfDualSectorConfinement.lean, 4 theorems, sorry-free.
@@ -1452,7 +1452,7 @@ property one fibre LACKS: non-self-duality.</p>
 own dual? If yes it is dead, with no Sym^2 decomposition needed.</p>
 <p>Still open: no construction, and no demonstration that a non-self-dual object
 EXISTS at groupoid level.</p>
-<h2>ROUTE B route-class narrowing 2026-08-26 (PR #5819)</h2>
+<h2>ROUTE B route-class narrowing 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5819">PR #5819</a>)</h2>
 <p>Gap (i) is unchanged: the Gunaydin-Gursey decomposition is still a CITATION
 (now properly registered as gunaydin-gursey1973 with the decomposition in its
 note, done 2026-08-25). Nothing here derives it.</p>
@@ -1486,7 +1486,7 @@ independent.</p>
 SU(3) Flavor Symmetry' -- exactly gap (ii)'s question -- and it does not answer
 it; its conclusion argues strong interactions. Worth flagging because a future
 agent grepping the question will land on that paper first.</p>
-<h2>GAP (ii) DISCRIMINATOR SEARCH 2026-08-26 (PR #5819)</h2>
+<h2>GAP (ii) DISCRIMINATOR SEARCH 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5819">PR #5819</a>)</h2>
 <p>Item 4 ended 'Whatever separates flavour from colour lies elsewhere'. This is
 the search for the elsewhere. Two results.</p>
 <p>RESULT 1 -- THE TWO KNOWN BLINDNESSES ARE ONE BLINDNESS, AND IT IS A CLASS.
@@ -1531,11 +1531,11 @@ zero axiom. THREE MUTATION TESTS, each expected to fail and each failing
 (octonion dim (7-1)/2 -> /3; flavour FS complex -> real; colourChannel
 antisymmetric -> symmetric) -- the decides compute rather than rubber-stamp.</p>
 <h2>COORDINATION SWEEP 2026-08-26 — Route A's requirement was ALREADY RECORDED</h2>
-<p>Ran /coordinate. One sibling overlaps: PR #5744 (Standard Model), same
+<p>Ran /coordinate. One sibling overlaps: <a href="https://github.com/litlfred/qou/pull/5744">PR #5744</a> (Standard Model), same
 QOU/Eightfold/ namespace and same N=3 surface. Posted intent there. No file
 conflict. No other open PR touches eightfold-way/ or QOU/Eightfold/.</p>
 <p>THE FINDING, AND IT CORRECTS THIS PR. Route A's requirement -- 'the groupoid
-must supply non-self-duality' -- is NOT new. Bean qou-dwsh (2026-08-03,
+must supply non-self-duality' -- is NOT new. Bean <a href="../qou-dwsh/">qou-dwsh</a> (2026-08-03,
 priority high, COMPLETED) states it verbatim in its body:</p>
 <p>'Need: a groupoid with inequivalent fibre objects carrying a 3-dim W whose
 fundamental is not self-dual.'</p>
@@ -1544,9 +1544,9 @@ SU(2), so dim V = 2, so partitions of at most two rows, so the (1^3) block
 drops at n=3. My route is the Sym^2 gate + FS trichotomy. Two independent
 derivations of one necessary condition -- which is worth having, and is worth
 less if presented as a discovery.</p>
-<p>Trail: qou-8pl3 -> qou-8p1i (SCRAPPED as duplicate of qou-dwsh) -> qou-dwsh.
-LIVE CARRIER for this surface is qou-y7vg (T3g, non-neutral Tannakian gerbe).
-qou-8pl3 Route A, qou-8p1i T3b, qou-dwsh, qou-y7vg T3g, and #5744's 'surviving
+<p>Trail: <a href="./">qou-8pl3</a> -> <a href="../qou-8p1i/">qou-8p1i</a> (SCRAPPED as duplicate of <a href="../qou-dwsh/">qou-dwsh</a>) -> <a href="../qou-dwsh/">qou-dwsh</a>.
+LIVE CARRIER for this surface is <a href="../qou-y7vg/">qou-y7vg</a> (T3g, non-neutral Tannakian gerbe).
+<a href="./">qou-8pl3</a> Route A, <a href="../qou-8p1i/">qou-8p1i</a> T3b, <a href="../qou-dwsh/">qou-dwsh</a>, <a href="../qou-y7vg/">qou-y7vg</a> T3g, and <a href="https://github.com/litlfred/qou/issues/5744">#5744</a>'s 'surviving
 direction' are ALL THE SAME OPEN PROBLEM under five names.</p>
 <p>THE PROCESS GAP, which is the more useful half. This is the SECOND prior-art
 miss in this PR (the first: the 2026-08-25 upload triage had the octonionic
@@ -1556,7 +1556,7 @@ Cartan collapse). The two have DIFFERENT causes:</p>
 <li>Tranche 1 -- the source was in .beans/, and the AGENTS.md corpus-grep
 checklist HAS NO BEANS PATH. Paths 1-5 are docs/audits, content,
 computations, docs/coordination, library. .beans/ is under none of them,
-and qou-dwsh's sentence exists NOWHERE ELSE.
+and <a href="../qou-dwsh/">qou-dwsh</a>'s sentence exists NOWHERE ELSE.
 Added .beans/ as path 6, with the note that COMPLETED and SCRAPPED are the
 two statuses that bite -- completed hides an answer, scrapped names the live
 carrier.</li>
@@ -1565,7 +1565,7 @@ carrier.</li>
 putting a dated work-plan reference into scholarly prose. Rewritten to state
 the row-cap derivation as mathematics with no provenance; provenance now lives
 in the Lean docstring and the coordination ledger, where it belongs.</p>
-<p>NOT A DEFECT, checked and clear: #5744's audit records that route 1's original
+<p>NOT A DEFECT, checked and clear: <a href="https://github.com/litlfred/qou/issues/5744">#5744</a>'s audit records that route 1's original
 argument ('every SU(2) irrep is self-dual, therefore no summand passes the
 gate') is INVALID, and that self_duality_does_not_decide_gate exists so it
 cannot be re-derived. SelfDualSectorConfinement is superficially that shape. It
@@ -1575,10 +1575,10 @@ but SU(2) is a self-dual category, and in a self-dual category parity excludes
 3'. The guard held.</p>
 <p>New ledger: docs/coordination/eightfold-n3-surface.md.</p>
 <hr>
-<p><strong>Cross-reference added 2026-08-29</strong> (from PR #5744, answering the ask posted on
-that PR from #5819). Route A here — <em>"construct a three-dimensional object in
+<p><strong>Cross-reference added 2026-08-29</strong> (from <a href="https://github.com/litlfred/qou/pull/5744">PR #5744</a>, answering the ask posted on
+that PR from <a href="https://github.com/litlfred/qou/issues/5819">#5819</a>). Route A here — <em>"construct a three-dimensional object in
 the multi-fibre groupoid"</em> — is not an unclaimed slot. It already has a bean
-cluster, under epic <strong><code>qou-8lxd</code></strong> (EPIC: eightfold way / SM derived from QOU):</p>
+cluster, under epic <strong><a href="../qou-8lxd/"><code>qou-8lxd</code></a></strong> (EPIC: eightfold way / SM derived from QOU):</p>
 <table>
 <thead>
 <tr>
@@ -1589,31 +1589,31 @@ cluster, under epic <strong><code>qou-8lxd</code></strong> (EPIC: eightfold way 
 </thead>
 <tbody>
 <tr>
-<td><code>qou-dwsh</code></td>
+<td><a href="../qou-dwsh/"><code>qou-dwsh</code></a></td>
 <td>T3b: distinct-fibre groupoid — does a non-self-dual 3-object exist?</td>
 <td><strong>completed</strong> (high)</td>
 </tr>
 <tr>
-<td><code>qou-y7vg</code></td>
+<td><a href="../qou-y7vg/"><code>qou-y7vg</code></a></td>
 <td>T3g: non-neutral Tannakian / gerbe — inter-universe flavour</td>
 <td>todo</td>
 </tr>
 <tr>
-<td><code>qou-8p1i</code></td>
+<td><a href="../qou-8p1i/"><code>qou-8p1i</code></a></td>
 <td>multi-fibre groupoid (T3b) — "the only untouched native route"</td>
 <td><strong>scrapped</strong></td>
 </tr>
 <tr>
-<td><code>qou-bldy</code></td>
+<td><a href="../qou-bldy/"><code>qou-bldy</code></a></td>
 <td>T3a: Lean the Sym² gate — SU(3) fundamental admits no invariant symmetric form</td>
 <td>completed</td>
 </tr>
 </tbody>
 </table>
-<p>So Route A (here), T3b (<code>qou-dwsh</code>) and T3g (<code>qou-y7vg</code>) are <strong>three names for
-one open problem</strong>, and <code>qou-8p1i</code> is the scrapped predecessor — its "only
-untouched native route" framing is superseded by <code>qou-dwsh</code>.</p>
-<p><strong>Read <code>qou-dwsh</code>'s <code>completed</code> carefully — it is a SPECIFICATION, not a
+<p>So Route A (here), T3b (<a href="../qou-dwsh/"><code>qou-dwsh</code></a>) and T3g (<a href="../qou-y7vg/"><code>qou-y7vg</code></a>) are <strong>three names for
+one open problem</strong>, and <a href="../qou-8p1i/"><code>qou-8p1i</code></a> is the scrapped predecessor — its "only
+untouched native route" framing is superseded by <a href="../qou-dwsh/"><code>qou-dwsh</code></a>.</p>
+<p><strong>Read <a href="../qou-dwsh/"><code>qou-dwsh</code></a>'s <code>completed</code> carefully — it is a SPECIFICATION, not a
 construction.</strong> Its body does not build the object; it states what the object
 must be:</p>
 <blockquote>
@@ -1623,23 +1623,23 @@ must be:</p>
 Need: a groupoid with inequivalent fibre objects carrying a 3-dim <code>W</code> whose
 fundamental is <strong>not self-dual</strong>.</p>
 </blockquote>
-<p>That is the same necessary condition #5819 reached from the Frobenius–Schur
+<p>That is the same necessary condition <a href="https://github.com/litlfred/qou/issues/5819">#5819</a> reached from the Frobenius–Schur
 trichotomy (<code>gate_forces_complex_of_dim_three</code>: a dim-3 object through the gate
 must supply a <strong>complex</strong>-type summand — and complex type is exactly
 "fundamental not self-dual"). Two routes, one condition, independently derived.</p>
-<p><strong>Its stated gate is discharged.</strong> <code>qou-dwsh</code> says "Gated on T3a"; T3a is
-<code>qou-bldy</code>, which is <code>completed</code>. So nothing upstream blocks the construction —
+<p><strong>Its stated gate is discharged.</strong> <a href="../qou-dwsh/"><code>qou-dwsh</code></a> says "Gated on T3a"; T3a is
+<a href="../qou-bldy/"><code>qou-bldy</code></a>, which is <code>completed</code>. So nothing upstream blocks the construction —
 what is missing is the construction itself.</p>
-<p>Anyone picking this up: read <code>qou-dwsh</code> first, then <code>qou-y7vg</code>. The setup is
+<p>Anyone picking this up: read <a href="../qou-dwsh/"><code>qou-dwsh</code></a> first, then <a href="../qou-y7vg/"><code>qou-y7vg</code></a>. The setup is
 written down; do not re-derive it.</p>
-<h2>Cross-reference 2026-09-03 (PR #6458) — the fibre-functor version of Route A is closed</h2>
+<h2>Cross-reference 2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6458">PR #6458</a>) — the fibre-functor version of Route A is closed</h2>
 <p>Route A asks for a 3-dim object at the groupoid level. The single-fibre variant
 "change the fibre functor so dim tau'(V) = 3" is now excluded scope-(b):
 such fibre functors exist (Bichon 2003, real at q0) and preserve fusion rules,
 so V^{x3} still has no singlet. Route A proper (a different category / object,
 not a summand of V^{x n} and not a re-fibred V) is untouched. See
 docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md §4.</p>
-<h2>Progress Update — 2026-11-16 (<code>litlfred/qou#8155</code>, <code>f3af82fd1d99fc5eb05c0bd46bbd812b46330432</code>)</h2>
+<h2>Progress Update — 2026-11-16 (<a href="https://github.com/litlfred/qou/issues/8155"><code>litlfred/qou#8155</code></a>, <a href="https://github.com/litlfred/qou/commit/f3af82fd1d99fc5eb05c0bd46bbd812b46330432"><code>f3af82fd1d99fc5eb05c0bd46bbd812b46330432</code></a>)</h2>
 <ul>
 <li><strong>Lean 4 formalization (<code>folio/quantum-observable-universe/lean/QOU/Eightfold/FlavourCartanOctetDecuplet.lean</code>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>)</strong>:
 <ul>
@@ -1649,7 +1649,7 @@ docs/audits/2026-09-03-fibre-functors-do-not-change-the-category.md §4.</p>
 <li><strong>Witness (<code>computations/probes/flavour-cartan-octet-decuplet-degeneration.witness.json</code>)</strong>: <code>allPassed: true</code> (<code>q0Anchor: "independent"</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8155, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8155">#8155</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

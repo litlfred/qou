@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T09:01:16Z">2026-08-07 09:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:32Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to qou-gqt5 (parent-less: beans disallows task-under-task).
+<p>Follow-up to <a href="../qou-gqt5/">qou-gqt5</a> (parent-less: beans disallows task-under-task).
 MEASURED, not assumed -- docs/audits/2026-08-07-producer-repadding-empirical-sweep.md
 Tool: computations/producer_repad_sweep.py (reproducible; detached worktree).</p>
 <p>Commit 4aa48b63 stripped 58 witnesses (452 -> 13 padded fields). The strip is
@@ -1230,7 +1230,7 @@ be measured at all and are NOT clean.</p>
 <p>Consequence, and why this is high priority: the strip drains the ratchet BASELINE
 while leaving the defect intact. The gate reads green, the producers still emit
 fake precision, and the next routine re-run silently re-pads with no signal. This
-is the hand-edit branch of what qou-gqt5 explicitly prescribed ("fix producers to
+is the hand-edit branch of what <a href="../qou-gqt5/">qou-gqt5</a> explicitly prescribed ("fix producers to
 carry values as strings then re-run -- never hand-edit").</p>
 <p>Clean (8, leave alone): binding_a3plus_joint_ji_combiner,
 binding_block_multiplicative, binding_depth_stratified, meson_gen3_eta_phi,
@@ -1245,10 +1245,10 @@ quantity is GENUINELY float64 (then stop promoting it to mpf) or was DOWNCAST
 upstream from full precision (then padding is a symptom and the real defect is the
 lost precision). Guessing wrong either fakes precision or hides a real loss. This
 is the part worth fanning out across agents; the strip was not.</p>
-<p>Blocked in part by qou-wu80 (stale folio-assistant path) and qou-dgkf
+<p>Blocked in part by <a href="../qou-wu80/">qou-wu80</a> (stale folio-assistant path) and <a href="../qou-dgkf/">qou-dgkf</a>
 (pyhecke_native has no wheel) -- both hide producers from measurement.</p>
-<h2>Measured at the source (PR #4677) — "NOT MECHANIZABLE" was half wrong</h2>
-<p>The localization IS mechanizable: <code>computations/float64_entry_tracer.py</code>
+<h2>Measured at the source (<a href="https://github.com/litlfred/qou/pull/4677">PR #4677</a>) — "NOT MECHANIZABLE" was half wrong</h2>
+<p>The localization IS mechanizable: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/float64_entry_tracer.py"><code>computations/float64_entry_tracer.py</code></a>
 patches mpmath's <code>from_float</code>/<code>from_npfloat</code> and reads off the source line
 where a float64 enters. The <em>judgment</em> above stays per-file; the hunting does
 not. Re-measured: RE_PADS 19 / 228 fields (was 20/229 — the delta is exactly
@@ -1257,7 +1257,7 @@ exceeds a 900s budget and is NOT measured.</p>
 <ul>
 <li><strong>A — float64 really enters (9 producers, 118 fields).</strong> Three idioms, not
 nine investigations: one shared library downcast
-(<code>hecke/hecke_characters.py:214</code>, hit 527310x by su4), <code>mpf(&#x3C;float out of JSON>)</code> across four producers, and <code>mpf(&#x3C;float-valued name>)</code> — including
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py#L214"><code>hecke/hecke_characters.py:214</code></a>, hit 527310x by su4), <code>mpf(&#x3C;float out of JSON>)</code> across four producers, and <code>mpf(&#x3C;float-valued name>)</code> — including
 the <code>binding_factor_f_sequence.py:76</code> instance this bean already names.
 The largest (chirality, 71) is DELIBERATE f64 — Rust kernel called with
 <code>precision="f64"</code>, witness records <code>kernel_precision: f64</code> — so the fix is
@@ -1286,7 +1286,7 @@ regenerated output, not the committed corpus. <code>git show HEAD:</code> shows 
 short form. That is the failure <code>producer_repad_sweep.py</code> warns about in
 capitals, committed while cataloguing the same habit in others.</p>
 <p>Measured properly with a committed tool
-(<code>computations/witness_padding_provenance.py</code>, indexes the COMMITTED corpus
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_padding_provenance.py"><code>computations/witness_padding_provenance.py</code></a>, indexes the COMMITTED corpus
 before anything runs, excludes the producer's own fresh output), over all 19
 re-padders / 218 padded fields:</p>
 <p>VERBATIM_UPSTREAM        0   &#x3C;- the exact-string result is CONFIRMED
@@ -1519,7 +1519,7 @@ what happens when a count outlives the run behind it.</p>
 <p>Also: the two matrix branches disagreed on the same input. Sparse crashed;
 <strong>dense did not</strong> — it silently built an object-dtype numpy array and ran the
 whole product in Python-level mpf arithmetic from 53-bit inputs, for no gain.</p>
-<h3>Fixed (PR #5623)</h3>
+<h3>Fixed (<a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>)</h3>
 <p><code>chi_lambda_of_word</code> is a float64 kernel and <code>-> float</code> is the contract: both
 branches end in <code>float(...)</code>, so no caller ever received >53 bits. Coerce the
 word coefficients on the way in. <strong>Measured: 8908 coerced, 2277 lossy, worst
@@ -1540,7 +1540,7 @@ l(lambda) &#x3C;= 2 — y_lambda is EXACTLY 0 at >=3 rows. A nonzero y_lambda on
 <p><strong>The probe's conclusion survives</strong>: verdict DOES-NOT, 3/3 assertions pass in
 BOTH frames. The numbers were wrong and the answer was not.</p>
 <h3>Generalised into a committed tool</h3>
-<p><code>computations/audits/y_lambda_convention_c_fingerprint_audit.py</code> tests the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/y_lambda_convention_c_fingerprint_audit.py"><code>computations/audits/y_lambda_convention_c_fingerprint_audit.py</code></a> tests the
 ANSWER rather than the source, since every existing convention detector keys on
 how <code>z</code> was written and the blindness taxonomy lists thirteen evasions.
 origin/main: <strong>15 live files / 267 fields</strong>. Two limits, both in its docstring:
@@ -1583,7 +1583,7 @@ NO scriptFile, so none of it is traceable from the witness.</p>
 computations/ the glob matched 0 files and the tool exited 0 saying "0 files
 with fingerprint". Now errors, exit 2 — "untested is not clean" applied to the
 scanner. I hit that cwd trap myself while measuring, which is how it surfaced.</p>
-<p>PR #5623, commit 50015f044.</p>
+<p><a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>, commit 50015f044.</p>
 <h3>The two h9 roots: STALE, not a live defect — and why they could not self-heal</h3>
 <p>Settled 2026-08-24. Answer is stale; the mechanism is the valuable part.</p>
 <p><code>chi_via_rust_lossless.py</code> (NOT <code>chi_at_q0_via_hoefsmit_mpfr.py</code> — I named the
@@ -1621,10 +1621,10 @@ upstream-first ordering rule.</p>
 <p>GENERALISABLE: audit every producer with a completeness-gated reuse branch. The
 gate answers "is this cache finished?" and is read as "is this cache current?".
 Those differ exactly when a convention or anchor changes underneath it — the
-case where being wrong is most expensive. PR #5623.</p>
+case where being wrong is most expensive. <a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>.</p>
 <h3>The self-caching class: measured, and it is a NEGATIVE result</h3>
 <p>Generalised the chi_via_rust_lossless incident into
-<code>computations/audits/self_caching_producer_audit.py</code>. Detects the SHAPE (an
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_caching_producer_audit.py"><code>computations/audits/self_caching_producer_audit.py</code></a>. Detects the SHAPE (an
 <code>if &#x3C;path>.exists()</code> branch that reads-and-returns, on a path the module also
 WRITES) rather than the wording. The write is what separates a self-cache from
 an ordinary upstream loader — without that filter the scan reports 27 instead
@@ -1647,8 +1647,8 @@ change but NOT on a convention change at the same q0. No cache in this corpus
 keys on the trace convention — which is precisely the hole the original
 incident fell through, and hashing Q0 would not have caught it. If the D
 cascade recurs for another convention, this class reopens.</p>
-<p>PR #5623, commit e6cc0c61d.</p>
-<h3>Downstream drained: 7 files/110 fields -> 1/5 (2026-08-24, PR #5623)</h3>
+<p><a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>, commit e6cc0c61d.</p>
+<h3>Downstream drained: 7 files/110 fields -> 1/5 (2026-08-24, <a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>)</h3>
 <p>mu3-frechet-perblock                     50 -> 0   VERDICT FLIPS
 delta-lambda-categorical-verification    35 -> 0
 gap-a1-binding-k-sdp-feasibility          7 -> 0   residual 4.2e-07 -> 2.4e-15
@@ -1696,7 +1696,7 @@ the expensive setup precedes its first print. Re-running with no timeout.</p>
 for <em>"the hypothesis 0 &#x3C;= w is the whole content, and it FAILS on the physical
 spectrum ... 10 of the 30 weights are negative"</em>. Measured: ZERO convention
 scoping in that file, and none in <code>YLambdaSignThreshold.lean</code> either.</p>
-<p><strong>The corpus already knew.</strong> <code>mass-theory/y-lambda-sign-pattern.md</code> was
+<p><strong>The corpus already knew.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/y-lambda-sign-pattern.md"><code>mass-theory/y-lambda-sign-pattern.md</code></a> was
 WITHDRAWN 2026-08-09 stating exactly the D fact, citing TemperleyLiebTower.lean.
 I nearly reported this as a discovery; the corpus-grep checklist caught it. What
 was live is narrower and real: two Lean files never got that memo, and one cites
@@ -1733,7 +1733,7 @@ stop promoting it to mpf) or was DOWNCAST upstream from full precision."</p>
 <code>qou_substrate.constants</code> AND that module also carries a higher-precision
 string twin. Then it was demonstrably not genuinely float64: the corpus holds
 a better value one import away and the site declined it.</p>
-<p><code>computations/audits/mpf_untokened_float_constant_audit.py</code> decides that slice.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_untokened_float_constant_audit.py"><code>computations/audits/mpf_untokened_float_constant_audit.py</code></a> decides that slice.
 It is strictly WEAKER than <code>float64_entry_tracer.py</code> at finding sites — static,
 named constants only, blind to JSON/numpy/library entries — and does not
 replace it. It answers a different question: not <em>where did a float enter</em> but
@@ -1773,17 +1773,17 @@ though the change is squarely exemption 1 (it removes a float64 path).</p>
 <p><code>casimir_macdonald_probe</code> is the safest single demonstration: its conclusion is
 a NULL RESULT (no sub-1% matches), which an 18th-digit move cannot touch.</p>
 <h3>How it surfaced</h3>
-<p>Not by looking for it. <code>scripts/precision-gates.sh</code> reports the float64-padding
+<p>Not by looking for it. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> reports the float64-padding
 ratchet at <strong>75 occurrences / 63 NEW / 13 files</strong> against a committed witness
 recording <strong>22 / 10 / 7</strong> — so that witness understates the live tree ~3.4x.
 Tracing the largest contributor
-(<code>sweeps/paper-six-term-isotope-sweep.witness.json</code>, 45 of the 75) reproduced
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper-six-term-isotope-sweep.witness.json"><code>sweeps/paper-six-term-isotope-sweep.witness.json</code></a>, 45 of the 75) reproduced
 its published field byte-for-byte as <code>fmt(mp.mpf(&#x3C;the float64>))</code>, which is
 this shape. Six of the eight live offending files were last written by
-precision-drain sweeps themselves (<code>qou-4383</code> x3, <code>qou-baye</code>) — consistent with
-what <code>qou-3jwy</code> already recorded, one drain tranche later.</p>
+precision-drain sweeps themselves (<a href="../qou-4383/"><code>qou-4383</code></a> x3, <a href="../qou-baye/"><code>qou-baye</code></a>) — consistent with
+what <a href="../qou-3jwy/"><code>qou-3jwy</code></a> already recorded, one drain tranche later.</p>
 <h2>The 18 are worked: 12 fixed, 6 adjudicated deliberate (2026-09-14)</h2>
-<p>The "10 defects" figure this bean carried from #7344 was wrong <strong>in both
+<p>The "10 defects" figure this bean carried from <a href="https://github.com/litlfred/qou/issues/7344">#7344</a> was wrong <strong>in both
 directions</strong>, and the tool was the reason. It matched a bare <code>Name</code> against
 <code>qou_substrate.constants</code> without asking what the file itself had bound that
 name to:</p>
@@ -1837,8 +1837,8 @@ returns the witness <strong>48 fields short</strong> — the whole
 candidate word) and <code>q0AnchorReason</code>. The source fix is correct and landed; the
 witness needs a container with snappy.</p>
 <p>Padding ratchet over the tranche: 75 -> 73 occurrences, 13 -> 12 files.
-PR #7383.</p>
-<h3>The float64 table — closed (2026-09-14, PR #7383)</h3>
+<a href="https://github.com/litlfred/qou/pull/7383">PR #7383</a>.</p>
+<h3>The float64 table — closed (2026-09-14, <a href="https://github.com/litlfred/qou/pull/7383">PR #7383</a>)</h3>
 <p>The target the previous entry named. <code>casimir_hoefsmit_additivity_probe</code> had
 <strong>two</strong> float64 tables, not one, and each had a gate sized to its own cast:</p>
 <table>
@@ -1895,7 +1895,7 @@ total_fields     25420 -> 25400   (-20)
 drained_files       33 -> 34      (+1)
 new_not_baselined    1 -> 1       (unchanged)
 </code></pre>
-<p><strong>Correction to my own commit message (<code>76a0e30d47</code>).</strong> It says <em>"the
+<p><strong>Correction to my own commit message (<a href="https://github.com/litlfred/qou/commit/76a0e30d47"><code>76a0e30d47</code></a>).</strong> It says <em>"the
 baseline's 20 was already short of the 30 actually present"</em>. That is wrong.
 Both numbers are right and they answer different questions: a naive
 "any JSON float" walk of the witness finds <strong>30</strong>, the ratchet's own field
@@ -1908,14 +1908,14 @@ floor and the audit computes the drain against it. Hand-editing it is the move
 the ratchet exists to prevent.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h3>Progress (Round 73 — PR litlfred/qou#8318)</h3>
+<h3>Progress (Round 73 — PR <a href="https://github.com/litlfred/qou/issues/8318">litlfred/qou#8318</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8318</code> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code>, Head <code>e58aca150b7054a3222889e8bb9937602e515ca4</code>, <code>scriptHash: 19f0b8589c79</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8318"><code>litlfred/qou#8318</code></a> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d5360fac6f1464f5fd03c06ef76e726e30c785fd"><code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code></a>, Head <a href="https://github.com/litlfred/qou/commit/e58aca150b7054a3222889e8bb9937602e515ca4"><code>e58aca150b7054a3222889e8bb9937602e515ca4</code></a>, <code>scriptHash: 19f0b8589c79</code>).</li>
 </ul>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
-<li><strong>Landed on <code>origin/main</code>:</strong> Mechanizable anchor slice (12 sites fixed, 6 adjudicated deliberate in <code>5aba37ae9c3</code>, <code>96b9f3548fd</code>, <code>5061528adc1</code>), <code>casimir-hoefsmit-additivity</code> (<code>0a34b360add</code>, <code>740b75df68c</code>), downstream convention-C drain (<code>b9ab5cece01</code>, <code>57b271dbc66</code>, <code>a9ff9ca0bf0</code>), and Lean ports (<code>7fe6c19d613</code>). Both <code>witness_float64_padding_audit.py --strict</code> and <code>mpf_mixed_arithmetic_audit.py --strict</code> pass GREEN on <code>origin/main</code> (<code>e330ab6aa04</code>).</li>
-<li><strong>Surviving open sub-problem:</strong> Per-producer remediation of the remaining un-drained <code>option_e_*</code> / <code>qbeta_*</code> producers from the 37/45 empirical sweep (<code>computations/producer_repad_sweep.py</code>) that still promote local <code>float</code> intermediates into <code>mpf</code> on fresh re-run.</li>
+<li><strong>Landed on <code>origin/main</code>:</strong> Mechanizable anchor slice (12 sites fixed, 6 adjudicated deliberate in <a href="https://github.com/litlfred/qou/commit/5aba37ae9c3"><code>5aba37ae9c3</code></a>, <a href="https://github.com/litlfred/qou/commit/96b9f3548fd"><code>96b9f3548fd</code></a>, <a href="https://github.com/litlfred/qou/commit/5061528adc1"><code>5061528adc1</code></a>), <code>casimir-hoefsmit-additivity</code> (<a href="https://github.com/litlfred/qou/commit/0a34b360add"><code>0a34b360add</code></a>, <a href="https://github.com/litlfred/qou/commit/740b75df68c"><code>740b75df68c</code></a>), downstream convention-C drain (<a href="https://github.com/litlfred/qou/commit/b9ab5cece01"><code>b9ab5cece01</code></a>, <a href="https://github.com/litlfred/qou/commit/57b271dbc66"><code>57b271dbc66</code></a>, <a href="https://github.com/litlfred/qou/commit/a9ff9ca0bf0"><code>a9ff9ca0bf0</code></a>), and Lean ports (<a href="https://github.com/litlfred/qou/commit/7fe6c19d613"><code>7fe6c19d613</code></a>). Both <code>witness_float64_padding_audit.py --strict</code> and <code>mpf_mixed_arithmetic_audit.py --strict</code> pass GREEN on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>).</li>
+<li><strong>Surviving open sub-problem:</strong> Per-producer remediation of the remaining un-drained <code>option_e_*</code> / <code>qbeta_*</code> producers from the 37/45 empirical sweep (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/producer_repad_sweep.py"><code>computations/producer_repad_sweep.py</code></a>) that still promote local <code>float</code> intermediates into <code>mpf</code> on fresh re-run.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

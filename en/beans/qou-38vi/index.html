@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T20:21:35Z">2026-11-27 20:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:40:00Z">2026-12-03 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Thread 'Construct the O_q(SU(2)) Haar state' reports that the Field binders and field_simp calls flagged by scripts/base-ring-audit.py in HaarMomentKernel, OqSU2HaarPositivity, OqSU2HaarState and PickKernelSOS are intrinsic: haarMoment = (-q)^k/[k+1]_{q^2}, the Pick kernel 1/(1-xy), and the q-Pick denominators are quotients, and positivity needs an ordered field. The division-free parts (zeroWeightFunctional, torus invariance, invHom) are already over CommRing. Reason: division by q-integers and Pick denominators is intrinsic; the division-free parts are already over CommRing. base-ring-audit.py only has --shrink and never raises a count, so these stay as warn-only GREW lines. Open question: does the audit need an accept-with-reason mechanism rather than a hand edit to the baseline? OqSU2BudgetHaar and OqSU2BudgetSign belong to another thread and are not covered here.</p>
-<h2>2026-12-03 — measured (PR #10918, docs/audits/2026-12-03-dk7p-volume-baseRing-triage.md)</h2>
+<h2>2026-12-03 — measured (<a href="https://github.com/litlfred/qou/pull/10918">PR #10918</a>, docs/audits/2026-12-03-dk7p-volume-baseRing-triage.md)</h2>
 <p>The intrinsic-division claim holds (q-integer and Pick denominators; positivity needs an order). New: base-ring-audit --check on main 7d3442341 is red far beyond these files: 712 NEW / 14 GREW; after a trial --shrink (not kept) still 600 entries over 399 files, Haar files among them as NEW. Owner options: (1) accepted-with-reason list in the baseline (recommended, ~30 lines); (2) restate Haar moments over CommRing with [k+1]_{q²} ∈ Rˣ (positivity parts still need an order); (3) do nothing (audit stays red). Not closed: waits on the choice.</p>
 
 

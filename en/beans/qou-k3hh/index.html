@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Verified</strong> by <code>docs/audits/2026-08-29-q-ns-conjecture-statement-strength-probe.lean</code>
+<p><strong>Verified</strong> by <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-29-q-ns-conjecture-statement-strength-probe.lean"><code>docs/audits/2026-08-29-q-ns-conjecture-statement-strength-probe.lean</code></a>
 (<code>lean</code>-direct, exit 0, no <code>sorryAx</code> on either witness).</p>
 <p>Two carriers state strictly less than their <code>.md</code>:</p>
 <ul>
@@ -1228,7 +1228,7 @@ defines it is never encoded.</li>
 Witness <code>noSingularityAtT</code> (<code>velocityProfile t x = max (-t) 0</code>, <code>T* = 1</code>) tends to
 0 at <code>T*</code> — no finite-time singularity — and inhabits the class.</li>
 </ul>
-<p><strong>This is NOT the <code>qou-hjf4</code> defect.</strong> That one is vacuity (fields that cannot be
+<p><strong>This is NOT the <a href="../qou-hjf4/"><code>qou-hjf4</code></a> defect.</strong> That one is vacuity (fields that cannot be
 false, discharged by unconditional instances, in <code>QOU.AlgebraicSubstrate</code>). These
 fields <em>can</em> be false and have no instance; they are conditional on the wrong
 proposition. A zero-inhabitability detector cannot find them.</p>
@@ -1239,7 +1239,7 @@ anywhere, and <code>ConditionalCorollaries.lean</code> binds the same five <em>n
 <p><code>conj:levi-degeneracy</code> recorded in the same audit as a lesser instance: <code>leviForm</code>
 and <code>leviForm_symm</code> are inert, never related to <code>degeneracySet</code>.</p>
 <p><strong>Follow-on audit complete (2026-08-29).</strong> All 51 conditional classes / 345
-fields in the chapter, via new <code>scripts/limit-claim-encoding-audit.py</code>
+fields in the chapter, via new <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/limit-claim-encoding-audit.py"><code>scripts/limit-claim-encoding-audit.py</code></a>
 (--selftest pins both known true positives).</p>
 <p>Corpus-wide: 11 candidates over 11,277 .lean files -> <strong>1 genuine</strong>, and it is
 NOT in this chapter.</p>
@@ -1261,7 +1261,7 @@ audit: '53 classes / 2 zero-field carriers' (an enumerator that did not strip
 block comments matched docstring PROSE -- real: 51 / 345 / 0), and '0 candidates
 over 2000 files' (scope artifact; the corpus is 11,277).</p>
 <p>COMPLETED. The two weaker-than-.md conjecture statements were strengthened in
-PR #6041 (merged, 5999bdbdae): p2-critical-exponent's enstrophy_diverges became
+<a href="https://github.com/litlfred/qou/pull/6041">PR #6041</a> (merged, 5999bdbdae): p2-critical-exponent's enstrophy_diverges became
 one-sided, and p5-counterexample's ns_counterexample_holds gained the
 singularityTime - eps &#x3C; t conjunct that puts the blow-up AT the singularity
 time rather than merely somewhere.</p>

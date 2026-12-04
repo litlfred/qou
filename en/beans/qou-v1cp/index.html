@@ -1258,7 +1258,7 @@ limit" — silently corrupts the answer</strong>, and the corrupted answer looks
 converged, not less, because it is stable to 12 digits across three decades.</p>
 <p>This nearly landed a wrong result: a re-check at <code>η = 1e-12/1e-13</code> reported <code>c₁</code>
 values 58–72 % away from the committed ones and, taken at face value, would have
-falsified <code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code>. The committed values
+falsified <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean"><code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code></a>. The committed values
 are the correct ones; the "higher precision" run was the artefact.</p>
 <h2>Safe practice, until this is fixed</h2>
 <ul>
@@ -1368,7 +1368,7 @@ is wrong but still flavour-dependent, so it does not announce itself.</p>
 within <code>_TOL</code>, via a new <code>_d_templates(q, h)</code> helper. Nearest-match is
 scale-free. The accept/reject set is unchanged — it still raises exactly when
 no template lies within <code>_TOL</code> — so genuine convention drift still fails loudly
-(the documented purpose of <code>_TOL</code>, bean <code>qou-j320</code>).</p>
+(the documented purpose of <code>_TOL</code>, bean <a href="../qou-j320/"><code>qou-j320</code></a>).</p>
 <h3>Verification</h3>
 <ul>
 <li><strong>Production is byte-identical.</strong> D / T / 3He / 4He <code>tr_M_atom</code> and
@@ -1378,7 +1378,7 @@ four orders above <code>_TOL</code>, so nearest-match and first-within-tolerance
 <li><strong>The flavour split is now linear over ten decades</strong>, <code>tr_M(pp) - tr_M(nn) = 1.125*eta</code> from eta = 1e-9 down to eta = 1e-20, where it was exactly 0 below
 the threshold before.</li>
 <li><strong>Regression guard:</strong>
-<code>computations/audits/word_to_mpfr_template_scale_audit.py</code>. Verified it
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/word_to_mpfr_template_scale_audit.py"><code>computations/audits/word_to_mpfr_template_scale_audit.py</code></a>. Verified it
 FAILS on the pre-fix classifier (exit 1, 11 findings, catching the partial
 stage at 5e-10 as well as the total collapse) and passes after. A guard that
 was never shown to fail is not a guard.</li>
@@ -1390,7 +1390,7 @@ was never shown to fail is not a guard.</li>
 <code>eta &#x3C; ~3.5e-3</code>. Production q0 has <code>eta ~ 0.104</code> and a separation of
 ~7.5e-5, so it is unaffected, but any small-eta study of the color split
 specifically needs a tighter <code>_TOL</code>. Not fixed here; separate concern.</li>
-<li><code>qou-h3qk</code> — the q-blind <code>_H3_TRANSITION_CACHE</code> — is a real, separate defect
+<li><a href="../qou-h3qk/"><code>qou-h3qk</code></a> — the q-blind <code>_H3_TRANSITION_CACHE</code> — is a real, separate defect
 and was <strong>tested for a causal link to this one and cleared</strong>: with the cache
 explicitly emptied between the pp and nn calls the collapse reproduces
 identically. Still open on its own bean.</li>
@@ -1404,8 +1404,8 @@ section below.</strong></li>
 </code></pre>
 <p>as a defect, on the grounds that it is not <code>abs(tF - tA)</code> and would be wrong if
 either trace crossed zero. <strong>That claim was wrong and is retracted.</strong> It was
-written into this bean, into PR #6586's body, into the commit message of
-<code>21b3fc5ac0f</code>, and stated twice in chat.</p>
+written into this bean, into <a href="https://github.com/litlfred/qou/pull/6586">PR #6586</a>'s body, into the commit message of
+<a href="https://github.com/litlfred/qou/commit/21b3fc5ac0f"><code>21b3fc5ac0f</code></a>, and stated twice in chat.</p>
 <p>Four things establish it, none of which I had checked before asserting it:</p>
 <ol>
 <li><strong>The field it feeds is named <code>delta_tr_M_abs</code></strong> — "difference of absolute

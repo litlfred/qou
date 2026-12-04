@@ -1222,10 +1222,10 @@ details.bb-more > .bb-log-list {
 at <strong>all roots of unity</strong> already forces agreement at <code>q₀</code>.</p>
 </blockquote>
 <p>So the archimedean-continuation step — the thing <code>HabiroDomainVanishing.lean</code>
-(#4957/#4962) showed a Habiro element structurally cannot do at real <code>q > 1</code> — is
+(<a href="https://github.com/litlfred/qou/issues/4957">#4957</a>/#4962) showed a Habiro element structurally cannot do at real <code>q > 1</code> — is
 <strong>not a separate obligation</strong>. It is free, <em>given rationality</em>.</p>
 <p>The Hecke side is manifestly rational: <code>d_q(λ)</code> is a Laurent polynomial (bean
-<code>qou-2v7k</code> item (i)), so <code>d_λ²/Σ_μ d_μ²</code> is a polynomial ratio after clearing the
+<a href="../qou-2v7k/"><code>qou-2v7k</code></a> item (i)), so <code>d_λ²/Σ_μ d_μ²</code> is a polynomial ratio after clearing the
 pole at <code>q = 0</code>.</p>
 <p><strong>Open: is the BW / path-integral side rational in q?</strong> That is the single
 hypothesis the reduction rests on, and it is NOT proved. It is carried as an
@@ -1235,16 +1235,16 @@ proving it.</p>
 <h2>What would close this</h2>
 <p>Either (a) exhibit the BW vacuum row as an explicit ratio of polynomials in <code>q</code>,
 or (b) show it is NOT rational — which would be a genuine scope-(b) obstruction
-to the reduction (not to <code>bwse</code> itself) and would send the route back to needing
+to the reduction (not to <a href="../bwse/"><code>bwse</code></a> itself) and would send the route back to needing
 a real analytic continuation.</p>
 <h2>What does NOT close it</h2>
-<p>Interpolation from the fibre data. <code>computations/probes/wlambda_rational_shadow_degree_probe.py</code>
+<p>Interpolation from the fibre data. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/wlambda_rational_shadow_degree_probe.py"><code>computations/probes/wlambda_rational_shadow_degree_probe.py</code></a>
 measures the shortfall: the n=5 vacuum row needs <strong>25..33</strong> values, the 9-node
 McKay <code>F_λ</code> needs <strong>31..41</strong>, and Σ(2,3,5) supplies <strong>5</strong> (three exceptional
 fibres, two flat connections with <code>ℓ₂ = ℓ₃ = 1</code>, plus <code>q = 1</code>). Shortfall
 20..36. The reduction needs agreement at <em>every</em> root of unity — a structural
 statement, not a finite table to extend.</p>
-<p>Related: <code>qou-2v7k</code> (FRONTIER B), PR #4969 (<code>bwse</code> MTC construction), PR #4973.</p>
+<p>Related: <a href="../qou-2v7k/"><code>qou-2v7k</code></a> (FRONTIER B), <a href="https://github.com/litlfred/qou/pull/4969">PR #4969</a> (<a href="../bwse/"><code>bwse</code></a> MTC construction), <a href="https://github.com/litlfred/qou/pull/4973">PR #4973</a>.</p>
 <h2>ANSWERED (2026-08-11) — yes, for the concrete RT/Seifert row; and it closes that route</h2>
 <p>The corpus already carried the concrete row (<code>BWVacuumRowConcrete.lean</code>):</p>
 <pre><code>bwS0Concrete(λ) = S_{0λ} · θ_λ^f ,   S_{0λ} = d_q(λ)/D ,   θ_λ = q^{c(λ)}
@@ -1287,7 +1287,7 @@ of the indeterminate is not <code>1</code> in <code>ℂ[X]</code> (degree). Excl
 RT/Seifert row with an integer-power twist. Does NOT exclude: other constructions
 of the BW vacuum row (non-monomial twist, λ-dependent or root-dependent framing,
 correction terms), <code>bwS0_eq_hecke</code> under such a construction, or the
-Beasley–Witten localization program (<code>bwse</code>, PR #4969) — untouched.</p>
+Beasley–Witten localization program (<a href="../bwse/"><code>bwse</code></a>, <a href="https://github.com/litlfred/qou/pull/4969">PR #4969</a>) — untouched.</p>
 <p>Probes: <code>keystone_framing_content_sum_probe.py</code> (premise bites, 6/7),
 <code>wlambda_rational_shadow_degree_probe.py</code> (the finite-data horn).</p>
 

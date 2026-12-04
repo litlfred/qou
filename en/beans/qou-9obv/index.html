@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Related: qou-q3dc (GAP progress notes) and qou-pa7n (Part A). This bean stays open while Part A is open.</p>
+<p>Related: <a href="../qou-q3dc/">qou-q3dc</a> (GAP progress notes) and <a href="../qou-pa7n/">qou-pa7n</a> (Part A). This bean stays open while Part A is open.</p>
 <p>This closed form is needed to turn <code>coupling_raise</code> (QOU/FluidDynamics/q_ns_triad_raising_coupling.lean) into a decay statement for the spin-raising triad coupling.</p>
 <p>Expected value, for monic P_n in zeta, with p = q^-2:</p>
 <pre><code>h(P_n^2) = q^(-2n) p^(n^2) (p;p)_n^4 (1-p) / ((p;p)_{2n} (p;p)_{2n+1})
@@ -1227,10 +1227,10 @@ details.bb-more > .bb-log-list {
 </code></pre>
 <p>At fixed q > 1 this decays like q^(-2r). As q -> 1 it grows like r, so the decay is not uniform in q. This is scope-(a) evidence for one triad family only, not a structural exclusion.</p>
 <p>Possible routes: a three-term recurrence or a Christoffel–Darboux identity for the jacobiPoly basis in OqSU2LittleQJacobiBasis, or a Rodrigues-type formula.</p>
-<h2>2026-11-28 — proved (PR #9947)</h2>
-<p><code>QOU/FluidDynamics/q_ns_qlegendre_norm.lean</code>, <code>H_eq_prod</code>, is sorry-free. The norm of the monic P_n is Π_{k&#x3C;n} P²z²(Pz−1)⁴/((Pz²−1)(P²z²−1)²(P³z²−1)), with P = q² and z = P^k. The route is the three-term recurrence plus closed forms for the top coefficients. Close this bean once #9947 merges. Still open: the C̃(r)² substitution as a Lean statement (small), positivity over an ordered field, and Part A (qou-pa7n).</p>
+<h2>2026-11-28 — proved (<a href="https://github.com/litlfred/qou/pull/9947">PR #9947</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_qlegendre_norm.lean"><code>QOU/FluidDynamics/q_ns_qlegendre_norm.lean</code></a>, <code>H_eq_prod</code>, is sorry-free. The norm of the monic P_n is Π_{k&#x3C;n} P²z²(Pz−1)⁴/((Pz²−1)(P²z²−1)²(P³z²−1)), with P = q² and z = P^k. The route is the three-term recurrence plus closed forms for the top coefficients. Close this bean once <a href="https://github.com/litlfred/qou/issues/9947">#9947</a> merges. Still open: the C̃(r)² substitution as a Lean statement (small), positivity over an ordered field, and Part A (<a href="../qou-pa7n/">qou-pa7n</a>).</p>
 <h2>2026-11-28 — closed</h2>
-<p>#9947 merged as afb7a37806. The norm closed form is proved (H_eq_prod). Follow-up PR #9951 adds coupling_raise_sq and corrects one slip: the SQUARE of the normalised coupling decays like q^{-4r}, and the amplitude like q^{-2r}. The open conjectures live in qou-pa7n and qou-q3dc, which stay open.</p>
+<p><a href="https://github.com/litlfred/qou/issues/9947">#9947</a> merged as afb7a37806. The norm closed form is proved (H_eq_prod). Follow-up <a href="https://github.com/litlfred/qou/pull/9951">PR #9951</a> adds coupling_raise_sq and corrects one slip: the SQUARE of the normalised coupling decays like q^{-4r}, and the amplitude like q^{-2r}. The open conjectures live in <a href="../qou-pa7n/">qou-pa7n</a> and <a href="../qou-q3dc/">qou-q3dc</a>, which stay open.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T01:15:27Z">2026-08-10 01:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:47:21Z">2026-10-10 07:47 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this exists</h2>
-<p>The producer layer is fully convention D (<code>qou-9xla</code>, 178 actionable → 0), but
+<p>The producer layer is fully convention D (<a href="../qou-9xla/"><code>qou-9xla</code></a>, 178 actionable → 0), but
 their committed outputs are not: <strong>84 witness JSONs still carry convention-C
 fingerprints</strong>. Code and data disagree. Until this closes, the repo is in a state
 where a reader cannot tell whether a given number is production or history.</p>
@@ -1296,15 +1296,15 @@ Two further resolution passes:</p>
 </tr>
 <tr>
 <td><code>binding-weight-markov-pinning</code></td>
-<td><code>deltalambda/binding_weight_markov_pinning_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/binding_weight_markov_pinning_probe.py"><code>deltalambda/binding_weight_markov_pinning_probe.py</code></a></td>
 </tr>
 <tr>
 <td><code>borromean-3body-cluster-sign</code></td>
-<td><code>deltalambda/borromean_3body_cluster_sign_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/borromean_3body_cluster_sign_probe.py"><code>deltalambda/borromean_3body_cluster_sign_probe.py</code></a></td>
 </tr>
 <tr>
 <td><code>mu4-rhoF-cluster-derivation</code></td>
-<td><code>deltalambda/mu4_rhoF_cluster_derivation_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mu4_rhoF_cluster_derivation_probe.py"><code>deltalambda/mu4_rhoF_cluster_derivation_probe.py</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1319,7 +1319,7 @@ Two further resolution passes:</p>
 <tbody>
 <tr>
 <td><code>alpha-k-jones-markov-h4</code></td>
-<td><code>alpha/alpha_k_jones_markov_h4.py</code> (already in the run)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_k_jones_markov_h4.py"><code>alpha/alpha_k_jones_markov_h4.py</code></a> (already in the run)</td>
 </tr>
 <tr>
 <td><code>e0-lambda-tryall</code></td>
@@ -1345,7 +1345,7 @@ history, and history is allowed to be convention C provided it says so.</li>
 <li><code>chi-*-h3-at-q0-50dps-matrix-m</code> (×2) — <code>producer: "rust-chi-q-via-gp-lossless"</code>,
 a <strong>Rust binary</strong>, not a Python script. Regenerating these needs the
 hecke-engine CLI, not this harness. Note the binary layer is exactly where
-<code>qou-j6il</code> found a stale artifact, so these want the convention gate applied
+<a href="../qou-j6il/"><code>qou-j6il</code></a> found a stale artifact, so these want the convention gate applied
 before they are trusted.</li>
 </ul>
 <p>So the harness's reach is 9 more producers than it first found, and 3 witnesses
@@ -1378,7 +1378,7 @@ mistaken for evidence.)</p>
 <h2>"Ran OK but the C fingerprint survived" — three different reasons</h2>
 <p>Not a single failure mode, and worth separating before the impact report treats
 them as one:</p>
-<p><strong>1. An audit OF convention C.</strong> <code>audits/weight-factor-audit.witness.json</code> holds</p>
+<p><strong>1. An audit OF convention C.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/weight-factor-audit.witness.json"><code>audits/weight-factor-audit.witness.json</code></a> holds</p>
 <pre><code class="language-json">"check": "C8",
 "name": "Markov parameter z = 1/(q^0.5 + q^-0.5) at q_0",
 "computed_z": "0.49932033418369445241344268025766630375194816404153194527617"
@@ -1463,7 +1463,7 @@ convention C — at any <code>n</code>, whatever numbers it contains.</p>
 </blockquote>
 <p>A property of the physics (Schur–Weyl on a two-dimensional fibre), not of a
 decimal expansion, so it needs no maintained list.
-<code>scripts/convention-c-witness-audit.py</code>, selftest 7/7, including the
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-witness-audit.py"><code>scripts/convention-c-witness-audit.py</code></a>, selftest 7/7, including the
 underscore-encoded partitions in <code>binding-a3plus-*</code> that a naive parse drops.</p>
 <p><code>work_list()</code> in the regeneration harness now applies both tests. Pass 2: 54
 producers, 22 not previously run.</p>
@@ -1500,19 +1500,19 @@ producers, 22 not previously run.</p>
 </tbody>
 </table>
 <p>The four Rust-produced ones matter more than their count: that is the layer where
-<code>qou-j6il</code> found a binary silently returning convention C while its source read
+<a href="../qou-j6il/"><code>qou-j6il</code></a> found a binary silently returning convention C while its source read
 D. They should not be regenerated until the convention gate has been applied to
 whatever binary produces them.</p>
 <h2>Orphan drain complete (2026-08-11)</h2>
 <p>Orphan <code>y_λ</code> witnesses: <strong>12 → 0</strong>.</p>
 <ul>
-<li><strong><code>chi-dineutron-h6</code> / <code>chi-diproton-h6</code></strong> re-derived in place (<code>14e8da5fd</code>).
+<li><strong><code>chi-dineutron-h6</code> / <code>chi-diproton-h6</code></strong> re-derived in place (<a href="https://github.com/litlfred/qou/commit/14e8da5fd"><code>14e8da5fd</code></a>).
 They have no producer — absent from <code>chi_at_q0_via_hoefsmit_mpfr</code>'s <code>ATOMS</code>,
 and nothing else writes them. Safe to redo from the file itself because
 <code>χ^λ_q(β)</code> is a <strong>character</strong>, independent of the Markov parameter <code>z</code>; so
 every <code>chi_lambda</code> survives the convention change and carries enough to redo
 <code>y_λ</code>, <code>contribution</code> and <code>tr_M_at_q0</code> consistently.</li>
-<li><strong><code>y-lambda-sdp</code></strong> migrated (<code>240b5e3e8</code>) after <em>proving</em> the positional
+<li><strong><code>y-lambda-sdp</code></strong> migrated (<a href="https://github.com/litlfred/qou/commit/240b5e3e8"><code>240b5e3e8</code></a>) after <em>proving</em> the positional
 <code>y_ls</code> pairing rather than assuming it: <code>tr(1) = Σ dim_λ y_λ = 1</code> on the
 <strong>stored</strong> convention-C values is order-sensitive (dims differ per partition)
 and true of any Markov trace. Passes at every <code>n ∈ 2..6</code> to 1e-16.</li>
@@ -1535,23 +1535,23 @@ independent-discovery case.</strong> Main found the <em>same</em> bug this branc
 <code>regenerate_y_lambda_mpfr.py</code> — the script <code>sympify</code>'d the convention-C symbolic
 witness — and fixed it <strong>better</strong>: it changed the <em>source</em>, calling the module's
 numeric entry point <code>y_lambda_wenzl_bridge_numeric</code> rather than opening the JSON
-directly. That matters because the guard (<code>_cached_symbolic_agrees</code>, <code>qou-wgta</code>)
+directly. That matters because the guard (<code>_cached_symbolic_agrees</code>, <a href="../qou-wgta/"><code>qou-wgta</code></a>)
 lives on that entry point and never ran for a caller that read the file itself.
 Took main's evaluation path; kept this branch's <code>--anchor both</code> default (the
 coverage defect: producer owns two caches, wrote one, exited 0) and re-applied
-the <code>qou-u2jg</code> pointer for why <code>z_D</code> is forced.</p>
+the <a href="../qou-u2jg/"><code>qou-u2jg</code></a> pointer for why <code>z_D</code> is forced.</p>
 <p><code>.gitignore</code>: main anchors every pattern with a leading slash, because an
 unanchored <code>_deprecated/</code> matches at <strong>every</strong> depth and was silently capturing
-<code>computations/_deprecated/</code> (1,449 tracked files). Directly relevant — this
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> (1,449 tracked files). Directly relevant — this
 branch deprecated <code>binding_k_enumerator</code> there. <strong>Checked rather than assumed:</strong>
-both files are tracked (<code>626f332b</code>); <code>git mv</code> preserves tracking and ignore
+both files are tracked (<a href="https://github.com/litlfred/qou/commit/626f332b"><code>626f332b</code></a>); <code>git mv</code> preserves tracking and ignore
 rules never untrack, so nothing was lost.</p>
 <p>32 witnesses took ours then re-derive. Every one declares a producer, so none is
 a hand-resolution — they are this campaign's D outputs against main's
 independent C regeneration, which the standing directive says to ignore.</p>
 <p><strong>The float64 red was stale tooling, not a regression.</strong> <code>a-K-via-lp-dual-full</code>
 measured 395 → 862 here. Main has since landed an owner-approved LP-dual
-carve-out (<code>0c1917b72</code>) naming that exact file: 801 of its 867 floats are solver
+carve-out (<a href="https://github.com/litlfred/qou/commit/0c1917b72"><code>0c1917b72</code></a>) naming that exact file: 801 of its 867 floats are solver
 output, f64 by construction, excused <strong>and counted</strong>. The ~66 the carve-out
 deliberately does NOT hide — the probe's own results — are the real residue and
 are still open.</p>
@@ -1564,7 +1564,7 @@ producer 2. Undiagnosed.</p>
 <h2><code>--impact-vs-main</code> — the gate, run 2026-08-15</h2>
 <p>12 witness files differ from <code>origin/main</code>. <code>delta kinds: q0_refresh=2, shift=166</code>.
 <code>convention-D collapse: 0</code> — expected, since none of the 12 is a <code>y_λ</code> table;
-the weights that collapse to exactly zero already landed via #4928.</p>
+the weights that collapse to exactly zero already landed via <a href="https://github.com/litlfred/qou/issues/4928">#4928</a>.</p>
 <p><strong>Provenance caveat, stated by the tool itself:</strong> 0 of 12 declare a
 <code>markov_convention</code> field, so the work-list count is a LOWER BOUND. A trace or a
 derived scalar looks identical under either convention; only the producer knows.</p>
@@ -1617,16 +1617,16 @@ is line 166, the <em>recorded</em> <code>z_mark</code> parameter; its compute (l
 convention D on <code>main</code>. The 46 deltas came from the upstream tables moving. So
 it is an independent signal from a probe that was not designed to test
 conventions.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Population drained 84 -> 1, and that 1 is not a convention-C weight.
 <code>y_lambda_convention_c_fingerprint_audit.py</code> (the detector this bean's class
 was filed from) reports ONE live file:
-<code>computations/probes/sdp-o3-falsifier.witness.json</code>, <code>lambda=(1,1,1) y=1.45e-17</code>. Under convention D <code>y_(1^3)</code> is exactly 0, so 1.45e-17 is a
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/sdp-o3-falsifier.witness.json"><code>computations/probes/sdp-o3-falsifier.witness.json</code></a>, <code>lambda=(1,1,1) y=1.45e-17</code>. Under convention D <code>y_(1^3)</code> is exactly 0, so 1.45e-17 is a
 float64 zero -- the DEAD_TOL float64-noise sub-class this bean's sibling
-<code>qou-a6yh</code> already names, not a C weight. <code>convention-c-witness-audit.py</code>
+<a href="../qou-a6yh/"><code>qou-a6yh</code></a> already names, not a C weight. <code>convention-c-witness-audit.py</code>
 reports 0 structural / 1 symbolic (<code>y-lambda-macdonald-telescope</code>). The
 campaign's premise ('code and data disagree') no longer holds.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>

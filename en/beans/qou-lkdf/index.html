@@ -1230,11 +1230,11 @@ details.bb-more > .bb-log-list {
 <tbody>
 <tr>
 <td>branch</td>
-<td><code>claude/fivetwo-level7-ladder-numerators</code> @ <strong><code>92cba32697</code></strong></td>
+<td><code>claude/fivetwo-level7-ladder-numerators</code> @ <strong><a href="https://github.com/litlfred/qou/commit/92cba32697"><code>92cba32697</code></a></strong></td>
 </tr>
 <tr>
 <td><code>origin/main</code> at the time</td>
-<td><strong><code>d8d22890c7</code></strong></td>
+<td><strong><a href="https://github.com/litlfred/qou/commit/d8d22890c7"><code>d8d22890c7</code></a></strong></td>
 </tr>
 <tr>
 <td>how far behind</td>
@@ -1260,7 +1260,7 @@ details.bb-more > .bb-log-list {
 </table>
 <p>⚠ <strong>THIS IS NOT A CLAIM ABOUT <code>main</code>.</strong> It is a claim about a branch 97 commits
 behind it. Recording the sha is the whole point of this bean's sibling
-(<code>qou-mfst</code>'s format rule), and the reason is <code>qou-lkrd</code>: a measured claim on a
+(<a href="../qou-mfst/"><code>qou-mfst</code></a>'s format rule), and the reason is <a href="../qou-lkrd/"><code>qou-lkrd</code></a>: a measured claim on a
 long-lived branch silently ages into a claim about <code>main</code> and is then wrong.</p>
 <h3>The finding that outlives the green: <strong>green ≠ sorry-free</strong></h3>
 <p>The default target exits 0 <strong>while its own import closure contains 11 <code>sorry</code>
@@ -1305,7 +1305,7 @@ declarations</strong>, in 7 modules:</p>
 </table>
 <p><strong>None is in the 5₂ lane</strong> — no <code>FiveTwo*</code>, no <code>MathlibExt</code> dilogarithm chain, no
 <code>ImplicitScalar</code>. Those remain sorry-free and axiom-audited.</p>
-<p>This sharpens what <code>qou-lkrd</code> left behind. That bean's surviving content was
+<p>This sharpens what <a href="../qou-lkrd/"><code>qou-lkrd</code></a> left behind. That bean's surviving content was
 <em>"'lake green' has usually meant targeted module builds, not the default
 target."</em> True — and now measured, the default target is green too. But a
 reviewer who hears "lake build passes" and infers "the library is proved" is
@@ -1313,7 +1313,7 @@ still wrong, for a <strong>different</strong> reason: <code>sorry</code> is a wa
 does not stop the build. Two distinct gaps between "lake green" and "verified",
 and closing the first does not close the second.</p>
 <p>⚠ Coordination: three of those files — <code>QGevreyOrder</code>, <code>HadamardFactorization</code>,
-<code>YoungTableauStandard</code> — are exactly what the sibling on <strong>#4785</strong> described
+<code>YoungTableauStandard</code> — are exactly what the sibling on <strong><a href="https://github.com/litlfred/qou/issues/4785">#4785</a></strong> described
 working on ("3 of the 12 cited sorries in my branch's base"). That lane's gate
 (<code>proof-no-false-cited-sorry</code>) is aimed at this class. Worth telling them the
 count is 11 in the <em>reachable</em> closure, which is a smaller and sharper number
@@ -1332,30 +1332,30 @@ seen it green.</p>
 <p>An attempt on 2026-08-08 was killed by a container restart at ~7200 log lines
 with no verdict. That is the entire state of knowledge: <strong>unknown</strong>, not green
 and not red.</p>
-<h2>Why this is a distinct bean from qou-lkrd and qou-orph</h2>
+<h2>Why this is a distinct bean from <a href="../qou-lkrd/">qou-lkrd</a> and <a href="../qou-orph/">qou-orph</a></h2>
 <ul>
-<li><code>qou-lkrd</code> claimed the default target was <strong>red</strong> on main with 22 errors in
+<li><a href="../qou-lkrd/"><code>qou-lkrd</code></a> claimed the default target was <strong>red</strong> on main with 22 errors in
 two modules. <strong>That claim is now false</strong> — re-measured, both modules build
 clean. It was recorded against a ~194-commit-stale base. Do not quote it.</li>
-<li><code>qou-orph</code> establishes that <code>lake build</code> compiles only <code>QOU.lean</code>'s import
-closure — 786 of 1644 modules (47.8%, at <code>origin/main</code> <code>ee66f30102</code>) are never
+<li><a href="../qou-orph/"><code>qou-orph</code></a> establishes that <code>lake build</code> compiles only <code>QOU.lean</code>'s import
+closure — 786 of 1644 modules (47.8%, at <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/ee66f30102"><code>ee66f30102</code></a>) are never
 built. True, and about the modules <strong>outside</strong> the closure.</li>
 </ul>
 <p>Neither answers the question here: <strong>does the closure itself build?</strong> That is
 what a reviewer hears when told "lake green", and it is not what has been
-verified. The scope lesson survived <code>qou-lkrd</code>'s retraction and belongs here.</p>
+verified. The scope lesson survived <a href="../qou-lkrd/"><code>qou-lkrd</code></a>'s retraction and belongs here.</p>
 <h2>Attack vectors</h2>
 <h3>E1 — Just run it, in the background, and record the result with its base sha</h3>
 <p><code>lake build</code> from <code>content/quantum-observable-universe/lean</code>, backgrounded, with
 a generous timeout, logging to a file. The only real requirement is that it
 <strong>survives the session</strong> — the last attempt died with the container. Record the
-verdict <em>and</em> the <code>origin/main</code> sha, per <code>qou-mfst</code>'s format rule; a bare
+verdict <em>and</em> the <code>origin/main</code> sha, per <a href="../qou-mfst/"><code>qou-mfst</code></a>'s format rule; a bare
 "green" ages into a false claim within a day at this repo's merge rate.</p>
 <h3>E2 — If red: triage by module, do not wire anything</h3>
 <p>Failures will be main-side and outside this lane (the closure is mostly other
 people's work). Produce a per-module list with the actual error, open a bean per
 owner-ish cluster, and <strong>do not fix them from a feature branch</strong> — that is how
-you collide with siblings. <code>qou-lkrd</code>'s original triage is the template; its
+you collide with siblings. <a href="../qou-lkrd/"><code>qou-lkrd</code></a>'s original triage is the template; its
 <em>method</em> was fine, only its base was stale.</p>
 <h3>E3 — If green: wire it into a gate, and make the gate say which target it ran</h3>
 <p>The point is not the one-off result, it is that "lake green" should stop being
@@ -1376,9 +1376,9 @@ command actually finishes — an empty log is not a pass, and a wrapper's exit
 code is not lake's.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-lkrd</code> (the retracted red claim, and the surviving scope lesson),
-<code>qou-orph</code> (the 47.8% outside the closure), <code>qou-mfst</code> (record the base sha)</li>
-<li>PRs #4776, #4777, #4701 — all three state their Lean verification as
+<li><a href="../qou-lkrd/"><code>qou-lkrd</code></a> (the retracted red claim, and the surviving scope lesson),
+<a href="../qou-orph/"><code>qou-orph</code></a> (the 47.8% outside the closure), <a href="../qou-mfst/"><code>qou-mfst</code></a> (record the base sha)</li>
+<li><a href="https://github.com/litlfred/qou/pull/4776">PRs #4776</a>, <a href="https://github.com/litlfred/qou/issues/4777">#4777</a>, <a href="https://github.com/litlfred/qou/issues/4701">#4701</a> — all three state their Lean verification as
 <em>targeted per-module builds</em>, deliberately</li>
 </ul>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T23:15:00Z">2026-11-29 23:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>#10474 proves truncated cumulant sums are affine (kap_affine_sharp); the passage to the full log of the transfer-matrix sum is open.</p>
+<p><a href="https://github.com/litlfred/qou/issues/10474">#10474</a> proves truncated cumulant sums are affine (kap_affine_sharp); the passage to the full log of the transfer-matrix sum is open.</p>
 <p>Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map <a href="https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx">https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx</a>, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.</p>
 <h2>Done when</h2>
 <p>Convergence proved or a counterexample given.</p>
 <h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>qou-qc3e</code> -> <code>qou-dk7p</code>. The old parent <code>qou-qc3e</code> is a task; walking up (<code>qou-e1uf</code>, task) reaches the epic <code>qou-dk7p</code>. Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
-<h2>2026-12-03 — convergence proved (PR #10949, issue #10948, branch claude/dk7p-qclt-conventions-2026-12-03, commit ca8e02a79)</h2>
+<p>Parent <a href="../qou-qc3e/"><code>qou-qc3e</code></a> -> <a href="../qou-dk7p/"><code>qou-dk7p</code></a>. The old parent <a href="../qou-qc3e/"><code>qou-qc3e</code></a> is a task; walking up (<a href="../qou-e1uf/"><code>qou-e1uf</code></a>, task) reaches the epic <a href="../qou-dk7p/"><code>qou-dk7p</code></a>. Same rule as the owner-approved 2026-11-22 cleanup in <a href="../qou-w3yy/"><code>qou-w3yy</code></a> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
+<h2>2026-12-03 — convergence proved (<a href="https://github.com/litlfred/qou/pull/10949">PR #10949</a>, <a href="https://github.com/litlfred/qou/issues/10948">issue #10948</a>, branch claude/dk7p-qclt-conventions-2026-12-03, commit ca8e02a79)</h2>
 <p>Lean, sorry-free (axioms: propext, Classical.choice, Quot.sound), under QOU/Transcendental/Observations/:</p>
 <ul>
 <li>QCltCumulantSeries.hasSum_cc_cgf: real |t| &#x3C; 1/(2eDA) ⇒ Σ κ_r t^r/r! = cgf t. This reads the existing QCltEsseenCharFun.complexMGF_eq_exp_ser on the real axis. It is not new analysis.</li>
 <li>QCltFreeEnergyDensity.hasSum_kap_cgf_lawS: under hann/hpos at level n, for |t| &#x3C; ρ = 1/(24eA), A = AB δ ε: Σ_r kap(mom T n) r t^r/r! = log ∫ e^{tx} d lawS_n. The radius is uniform in n.</li>
 <li>tendsto_density_series (no law needed): (1/n) Σ_r κ_r(S_n) t^r/r! → Σ_r c_r t^r/r!, with c_r the kap_affine slope. Proof: Tannery, with the tree-graph bound as the dominator.</li>
 <li>tendsto_cgf_div_lawS: with hann/hpos at every level, (1/n) log τ_n(e^{tS_n}) → the slope series. This is the free-energy density at t = −β.
-Done-when is met on the disc |t| &#x3C; 1/(24eA). Still open, NOT closed here: |t| ≥ ρ (the radius is not shown to be sharp); a closed form for the slope series (C1/(D) of qou-qc3e); wiring hann/hpos from QCltMarkovJonesFaithful (δ ≥ 2) into the density theorem. Status left for the owner to set after PR review.</li>
+Done-when is met on the disc |t| &#x3C; 1/(24eA). Still open, NOT closed here: |t| ≥ ρ (the radius is not shown to be sharp); a closed form for the slope series (C1/(D) of <a href="../qou-qc3e/">qou-qc3e</a>); wiring hann/hpos from QCltMarkovJonesFaithful (δ ≥ 2) into the density theorem. Status left for the owner to set after PR review.</li>
 </ul>
 
 

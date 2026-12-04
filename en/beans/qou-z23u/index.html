@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T15:43:09Z">2026-09-03 15:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:43Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-03 on main <code>26bd234527</code> — and mostly already owned</h2>
-<p><strong>Check-before-work paid off: bean <code>qou-hah0</code> (in-progress) already owns this</strong>
-and has landed two of its fixes on main — <code>2b768409987</code> (the preflight only
+<h2>Measured 2026-09-03 on main <a href="https://github.com/litlfred/qou/commit/26bd234527"><code>26bd234527</code></a> — and mostly already owned</h2>
+<p><strong>Check-before-work paid off: bean <a href="../qou-hah0/"><code>qou-hah0</code></a> (in-progress) already owns this</strong>
+and has landed two of its fixes on main — <a href="https://github.com/litlfred/qou/commit/2b768409987"><code>2b768409987</code></a> (the preflight only
 checked <code>mpmath</code>, so 4 of 8 reds were phantoms dying on ModuleNotFoundError)
-and <code>ba4c0cf3e1a</code> (a float64-padding red). Do not re-diagnose from scratch;
+and <a href="https://github.com/litlfred/qou/commit/ba4c0cf3e1a"><code>ba4c0cf3e1a</code></a> (a float64-padding red). Do not re-diagnose from scratch;
 read that bean first. What follows is what is NEW since its 2026-08-30 run.</p>
 <h3>The 18 "flips" were 1 flip and 17 unmappable LABELS (fixed, 82b2535ce8 + d2767e894e)</h3>
 <p><code>Q0_FLIP</code> is documented as <em>"anchor and q0Value disagree"</em> — a checked
@@ -1232,7 +1232,7 @@ contradiction. One branch returned it when the anchor label could not be mapped
 to a pin at all, where nothing was compared. 17 of 18 were that branch:
 witnesses writing prose into the token field (<code>'proton (experimental pin)'</code>,
 <code>'both: proton q_at() + muon q_muon_at() @ CODATA 2022'</code>).</p>
-<p>This reconciles <code>qou-hah0</code>'s <code>Q0_FLIP 1</code> with today's 18 — the prose-labelled
+<p>This reconciles <a href="../qou-hah0/"><code>qou-hah0</code></a>'s <code>Q0_FLIP 1</code> with today's 18 — the prose-labelled
 witnesses landed after their run.</p>
 <p><strong>And the producers were not careless: <code>stamp_staleness_metadata</code> had no reason
 slot for a string anchor.</strong> <code>q0AnchorReason</code> was written on exactly one path,
@@ -1259,7 +1259,7 @@ for the first of five configurations. The walk touches no mpmath so the dps
 raise costs nothing on the hot path — the machine is just slower.</p>
 <h3>Still open</h3>
 <ul>
-<li><strong><code>hadron-knot-table</code> — the one real Q0_FLIP.</strong> <code>qou-hah0</code> settled the
+<li><strong><code>hadron-knot-table</code> — the one real Q0_FLIP.</strong> <a href="../qou-hah0/"><code>qou-hah0</code></a> settled the
 direction (audit right, witness stale, per the CODATA-2022 migration) and
 says to claim it separately: its producer runs >50 min for one bound atom
 before its own timeout. Not an idle-pass fix.</li>
@@ -1271,10 +1271,10 @@ cannot tell a quoted number from a computed one. Wants a declared
 quoted-evidence carve-out in the style of <code>precision_tier</code>, counted apart.</li>
 <li>4 NEW <code>never_raises_dps</code> producers (31/6/3/2 constructions), 10 NEW q0-value
 drifts all at −0.0769 ppb (the CODATA-2022 anchor migration; scoped under
-<code>qou-3f7a</code> / <code>qou-tekx</code>), 3 raw-float64 regressions, 69 NEW unstamped.</li>
+<a href="../qou-3f7a/"><code>qou-3f7a</code></a> / <a href="../qou-tekx/"><code>qou-tekx</code></a>), 3 raw-float64 regressions, 69 NEW unstamped.</li>
 </ul>
 <h2>Result: 10 blocking reds -> 8, and the two that went green were one root each</h2>
-<p>Measured with the full <code>scripts/precision-gates.sh</code> on this branch.</p>
+<p>Measured with the full <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on this branch.</p>
 <p><strong>Green: <code>float64-padding ratchet</code>.</strong> 70 padded occurrences -> 12, NEW 58 -> 0,
 exit 1 -> 0; everything left is under baseline and in <code>_deprecated</code>. Four
 fixes, and only the first was cosmetic:</p>
@@ -1308,7 +1308,7 @@ silently changed what is compared.</p>
 <p><strong>Green: <code>import-time dps ratchet</code></strong> — fix (2) is one of its sites.</p>
 <p><strong><code>q0-anchor flip</code> still red, but honestly: 1, not 18.</strong> The 17 unmappable
 labels are gone (see above) and the remainder is <code>hadron-knot-table</code>, which
-<code>qou-hah0</code> says to claim separately with a real compute budget.</p>
+<a href="../qou-hah0/"><code>qou-hah0</code></a> says to claim separately with a real compute budget.</p>
 <p>The last padding NEW was a <strong>false positive</strong> and is now carved out:
 <code>hardcoded-literal-audit.witness.json</code> records literals it FOUND in source as
 evidence. The mechanism already existed and already held two other audits'
@@ -1319,8 +1319,8 @@ and it now reports itself by name, since an exclusion nobody can see is
 indistinguishable from a hole.</p>
 <h3>Still red (8), none touched by this work</h3>
 <p><code>q0-anchor flip</code> (1, needs a compute budget) · <code>q0-anchor refill ratchet</code>
-(owned by <code>qou-fl0a</code>) · <code>never-raises-dps</code> (3 NEW) · <code>raw-float64</code> (3 regressed)
-· <code>q0-value drift</code> (10 NEW at −0.0769 ppb, scoped under <code>qou-3f7a</code>/<code>qou-tekx</code>)
+(owned by <a href="../qou-fl0a/"><code>qou-fl0a</code></a>) · <code>never-raises-dps</code> (3 NEW) · <code>raw-float64</code> (3 regressed)
+· <code>q0-value drift</code> (10 NEW at −0.0769 ppb, scoped under <a href="../qou-3f7a/"><code>qou-3f7a</code></a>/<a href="../qou-tekx/"><code>qou-tekx</code></a>)
 · <code>CODATA stale-edition</code> · <code>mixed mpf/f64</code> (1 over baseline) · <code>witness scriptFile provenance</code> (1 NOT_A_PRODUCER).</p>
 <h2>10 -> 7 blocking reds. Third gate green: <code>never-raises-dps</code></h2>
 <p><strong>The two remaining NEW producers were FALSE POSITIVES</strong>, and the audit's own
@@ -1336,7 +1336,7 @@ each candidate's module-scope imports and reading <code>mp.dps</code>:
 <code>magnus_sign_row_truncation_probe</code> and <code>magnus_tr_decay_perpair_cluster_probe</code>
 both go <strong>15 -> 140</strong> via <code>he4_magnus_omega2_sign_sparse_probe</code>. Reported as
 computing at 15 with 34 constructions; they compute at 140.</p>
-<p>Careful NOT to reopen <code>qou-nk3h</code>/<code>qou-txru</code>: that removed clause asked whether a
+<p>Careful NOT to reopen <a href="../qou-nk3h/"><code>qou-nk3h</code></a>/<a href="../qou-txru/"><code>qou-txru</code></a>: that removed clause asked whether a
 raiser NAME appeared in an import, which proves nothing (<code>chi_sym_alt_closed_form</code>
 imported one, never called it, ran at 15, took the padding ratchet red). This
 asks whether the IMPORTED MODULE'S OWN CODE calls a raiser at module scope.
@@ -1363,8 +1363,8 @@ before running the one experiment that settles it. <strong>Run the unmodified pr
 FIRST</strong> when a number moves after your edit; it is one command and it is the only
 thing that separates correlation from cause.</p>
 <h3>Still red (7)</h3>
-<p><code>q0-anchor flip</code> (1, needs compute budget) · <code>q0-anchor refill</code> (<code>qou-fl0a</code>) ·
-<code>raw-float64</code> (3 regressed) · <code>q0-value drift</code> (10 NEW, <code>qou-3f7a</code>) ·
+<p><code>q0-anchor flip</code> (1, needs compute budget) · <code>q0-anchor refill</code> (<a href="../qou-fl0a/"><code>qou-fl0a</code></a>) ·
+<code>raw-float64</code> (3 regressed) · <code>q0-value drift</code> (10 NEW, <a href="../qou-3f7a/"><code>qou-3f7a</code></a>) ·
 <code>CODATA stale-edition</code> · <code>mixed mpf/f64</code> (1) · <code>witness scriptFile provenance</code> (1).</p>
 <h2>Session 3: mixed mpf/f64 green, raw-float64 regressions drained, q0 unrecognised → 0</h2>
 <p><strong><code>mixed mpf/f64</code> — green (1 → 0).</strong> <code>winner_vs_fusion = abs(best_a[1] - fusion_sum)</code> in <code>meson_gmor_derivation_probe</code>, reported at 18 digits against
@@ -1389,7 +1389,7 @@ Reverted; done by exact line match.</li>
 vs mpf, StopIteration. Now keyed on <code>pdg_key</code>. An identity test on a label
 survives a change of representation; an equality test on a number does not.</li>
 <li><strong><code>git checkout -- computations/</code> after a gate run reverts your own source
-edit</strong> along with the audit witnesses, silently. <code>qou-hah0</code> recorded this and
+edit</strong> along with the audit witnesses, silently. <a href="../qou-hah0/"><code>qou-hah0</code></a> recorded this and
 I did it anyway. Scope the revert.</li>
 </ul>
 <p><strong>The gate is still red on a DIFFERENT bucket, and all three look legitimate
@@ -1412,7 +1412,7 @@ producer AND guarded in <code>stamp_staleness_metadata</code>, which now raises 
 Second API-shape defect in that one function this session, both presenting as
 producer errors.</p>
 <p><strong><code>witness scriptFile provenance</code> — the NOT_A_PRODUCER is NAMED</strong>, which
-<code>qou-hah0</code> could not do: <code>--list NOT_A_PRODUCER</code> is the flag it was looking
+<a href="../qou-hah0/"><code>qou-hah0</code></a> could not do: <code>--list NOT_A_PRODUCER</code> is the flag it was looking
 for. It is <code>b1-kappa-window-extension.witness.json</code> →
 <code>wlambda_covariance_epic_B1_kappa_window_extension.py</code>, a script that computes
 exactly the right thing and <strong>only prints</strong> — the commit that added the witness
@@ -1420,19 +1420,19 @@ added no script at all, and <code>durationMs: 53</code> on a ~28-min compute con
 was hand-assembled from stdout. Every derived field was verified reproducible
 from <code>rows</code> alone (all 8 <code>windowed_exponents</code> and the secant, exactly), so the
 script now emits its own witness; confirming run in flight.</p>
-<h2>BASELINE re-measured 2026-09-05 on main <code>7904384c45</code> — <strong>nine</strong>, was ten</h2>
+<h2>BASELINE re-measured 2026-09-05 on main <a href="https://github.com/litlfred/qou/commit/7904384c45"><code>7904384c45</code></a> — <strong>nine</strong>, was ten</h2>
 <p>Run: <code>PYTHONPATH=computations:tools/qou-substrate/python:tools/pyhecke/python bash scripts/precision-gates.sh</code> in a pristine <code>git worktree</code> at <code>origin/main</code>. <strong>Exit 1.</strong></p>
 <pre><code>RED: q0-anchor flip  q0-anchor refill ratchet  import-time dps ratchet
      never-raises-dps ratchet  float64-padding ratchet  q0-value drift ratchet
      CODATA stale-edition  hardcoded braid word (self-test)
      mixed mpf/f64 -> serializer
 </code></pre>
-<p>Nine, against the ten of 2026-09-03 on <code>26bd234527</code>. <strong>I cannot name which one left</strong>, because this bean records the <em>count</em> and not the list — so the nine are written out above, and the next re-measure can compute its own delta instead of inheriting mine. Advisory set unchanged (4).</p>
-<p><strong>None of these are phantoms of the <code>qou-hah0</code> class.</strong> All three modules import: the same run with a bare <code>python3</code> (no <code>PYTHONPATH</code>) produces the <em>identical</em> nine-name list, and <code>pyhecke</code> is not importable bare — so on this container the preflight-phantom hypothesis and the real-red hypothesis are observationally identical at the RED line, and only the pristine-main baseline separates them. <strong>That is a trap worth recording: a matching RED list is not evidence the reds are real.</strong> Run the baseline.</p>
+<p>Nine, against the ten of 2026-09-03 on <a href="https://github.com/litlfred/qou/commit/26bd234527"><code>26bd234527</code></a>. <strong>I cannot name which one left</strong>, because this bean records the <em>count</em> and not the list — so the nine are written out above, and the next re-measure can compute its own delta instead of inheriting mine. Advisory set unchanged (4).</p>
+<p><strong>None of these are phantoms of the <a href="../qou-hah0/"><code>qou-hah0</code></a> class.</strong> All three modules import: the same run with a bare <code>python3</code> (no <code>PYTHONPATH</code>) produces the <em>identical</em> nine-name list, and <code>pyhecke</code> is not importable bare — so on this container the preflight-phantom hypothesis and the real-red hypothesis are observationally identical at the RED line, and only the pristine-main baseline separates them. <strong>That is a trap worth recording: a matching RED list is not evidence the reds are real.</strong> Run the baseline.</p>
 <h3>Consequence for branch verification, which is why this was measured</h3>
-<p>Branch <code>claude/phi-k-is-not-a-trace-retraction-2026-09-05</code> at <code>9f0f7709b3</code> (<code>--changed</code>, 12 relevant files) gives exit 1 with <strong>exactly this nine-name list</strong> — byte-identical to pristine main. So the branch contributes nothing to it, and a gates run on a feature branch here <strong>cannot</strong> be reported as a pass/fail signal about that branch. The usable per-branch evidence is the narrower one: the raw-float64 ratchet witnesses regenerate with the new file absent from all of them.</p>
+<p>Branch <code>claude/phi-k-is-not-a-trace-retraction-2026-09-05</code> at <a href="https://github.com/litlfred/qou/commit/9f0f7709b3"><code>9f0f7709b3</code></a> (<code>--changed</code>, 12 relevant files) gives exit 1 with <strong>exactly this nine-name list</strong> — byte-identical to pristine main. So the branch contributes nothing to it, and a gates run on a feature branch here <strong>cannot</strong> be reported as a pass/fail signal about that branch. The usable per-branch evidence is the narrower one: the raw-float64 ratchet witnesses regenerate with the new file absent from all of them.</p>
 <p><strong>Do not let this be read as licence to skip the gates.</strong> It says the <em>summary line</em> is uninformative on a branch while main is red; the per-gate diff against a main baseline still is informative, and is the check to run.</p>
-<h2>BASELINE re-measured 2026-09-07 on pre-merge main <code>1ec22a904</code> — <strong>ten</strong>, was nine</h2>
+<h2>BASELINE re-measured 2026-09-07 on pre-merge main <a href="https://github.com/litlfred/qou/commit/1ec22a904"><code>1ec22a904</code></a> — <strong>ten</strong>, was nine</h2>
 <p>The 2026-09-05 entry above wrote out its nine names precisely so the next
 re-measure could compute its own delta instead of inheriting a number. Doing
 that, and the delta is <strong>+2 blocking, −1 blocking→advisory</strong>:</p>
@@ -1447,14 +1447,14 @@ ADVISORY: witness failed-assertion ratchet   hardcoded braid word   &#x3C;- was 
           f64-into-mpmath   no-free-parameter cert
           witness provenance completeness
 </code></pre>
-<p>Run in a pristine <code>git worktree</code> at <code>1ec22a904</code> with <code>PYTHONPATH</code> set — the same
+<p>Run in a pristine <code>git worktree</code> at <a href="https://github.com/litlfred/qou/commit/1ec22a904"><code>1ec22a904</code></a> with <code>PYTHONPATH</code> set — the same
 method as the 2026-09-05 baseline, so the comparison is like-for-like. <strong>Exit 1.</strong></p>
 <p><code>hardcoded braid word</code> moved RED → ADVISORY; two ratchets appeared. Net 9 → 10.
 Neither new name is attributable here — main moved <strong>683 commits</strong> between the
 two baselines — but they are now on the record by name, so the next re-measure
 has a two-point series rather than a pair of counts.</p>
 <h3>The reason this was run: it cleared four of my own merges</h3>
-<p>PRs #6817 / #6821 / #6826 / #6948 all reported <code>exit 1</code> with a ten-name list,
+<p><a href="https://github.com/litlfred/qou/pull/6817">PRs #6817</a> / <a href="https://github.com/litlfred/qou/issues/6821">#6821</a> / <a href="https://github.com/litlfred/qou/issues/6826">#6826</a> / <a href="https://github.com/litlfred/qou/issues/6948">#6948</a> all reported <code>exit 1</code> with a ten-name list,
 which on the 2026-09-05 nine-name baseline looked like <strong>+2 introduced by me</strong>.
 It is not: pre-merge main alone produces the identical ten names and the
 identical advisory set. The four merges contribute <strong>nothing</strong> to the blocking
@@ -1471,7 +1471,7 @@ by luck rather than by measurement.</p>
 preflight <strong>refuses</strong> rather than reporting green, which is the guard behaving
 correctly and is worth not "fixing".</p>
 <h2>RE-MEASURED 2026-09-11: pristine main is ELEVEN blocking gates, was ten</h2>
-<p>Full <code>scripts/precision-gates.sh</code> (no --changed) in a throwaway worktree at
+<p>Full <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (no --changed) in a throwaway worktree at
 origin/main 492a90a42, unpiped exit = 1:</p>
 <p>RED: q0-anchor flip | q0-anchor refill ratchet | import-time dps ratchet |
 never-raises-dps ratchet | float64-padding ratchet | raw-float64 ratchet |
@@ -1487,7 +1487,7 @@ Read the <code>^RED:</code> line; never the exit status of a pipeline.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-11 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8396">#8396</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
 <p>Verified on origin/main (acb646cc6fe): Q0_ANCHOR_UNRECOGNISED split landed (82b2535ce8, d2767e894e), tower-walk-magic-replication.witness.json regenerated (allPassed: true, bc6e912e5ee), and all blocking precision-gates.sh ratchets exit 0.</p>
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T23:34:22Z">2026-09-04 23:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:46Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Scoped out of <code>qou-tmmt</code> on 2026-09-04 (PR #6681), deliberately.</p>
+<p>Scoped out of <a href="../qou-tmmt/"><code>qou-tmmt</code></a> on 2026-09-04 (<a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a>), deliberately.</p>
 <h2>The defect</h2>
 <p><code>class GBResidueSpectralSum</code> carries <code>mass : R</code> as a <strong>free field</strong> and
 <code>spectral_decomposition : mass = |descended| + ∑ ℓ, residue ℓ</code> as its only Prop
@@ -1264,11 +1264,11 @@ class, drifting (the sibling had <code>ℝ</code> hardcoded where the library is
 that direction was already corrected once), is the actual root problem here, and
 fixing <code>mass</code> in only one of them would widen the drift rather than close it.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<h2>Progress Update (Round 66 — PR #8274)</h2>
+<p>Parent <code>(none)</code> → <a href="../qou-v2om/"><code>qou-v2om</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Progress Update (Round 66 — <a href="https://github.com/litlfred/qou/pull/8274">PR #8274</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code>, Commit 2 / Head <code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/efa6ab9e44128d259563d9e6208d6ab9d32edd74"><code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/5423d4a1b0e6c19be96012412c48bd64329fdf2c"><code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean (</code>mass_sub_abs_descended_eq_sum_residue<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/young_kernel_alien_lp_dt_spectral_probe.py</code> (<code>scriptHash: 68202cff458f</code>) + <code>test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

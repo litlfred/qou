@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:01:38Z">2026-08-30 14:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:37Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1362,7 +1362,7 @@ times; reworded to plain statements. Final sweep is back to the pre-existing
 baseline of 10 failing axes, i.e. <strong>my change adds no new QA failure</strong>.</p>
 <h3>A third finding: 10 QA axes are failing on a deleted file</h3>
 <p>All 10 baseline failures on this block say a variant of "the Lean sibling
-<code>folio/quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.lean</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.lean"><code>folio/quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.lean</code></a>
 fails compilation / contains sorry". <strong>That file does not exist.</strong> Only two
 copies remain — <code>nuclear-interactions/…</code> and the lake-built
 <code>lean/QOU/ParticleInteractions/…</code> — and <strong>both are sorry-free</strong>. The block's
@@ -1377,7 +1377,7 @@ and it is the kind that trains readers to ignore red.</p>
 <p>The following extends the lake-built module. It is <strong>not</strong> in the tree: this
 container has <strong>no Mathlib oleans anywhere</strong> (<code>find / -name Mathlib.olean</code> is
 empty), <code>lake</code> is not installed, and no <code>lake-cache</code> branch carries them — so
-<code>scripts/lean-direct-cone.sh</code> fails at <code>unknown module prefix 'Mathlib'</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> fails at <code>unknown module prefix 'Mathlib'</code>.
 Pushing unverified proofs onto a branch three sessions share is not worth the
 convenience, so it is parked here until someone can compile it.</p>
 <p>Every proposition below is numerically verified (see above); what is unverified
@@ -1489,7 +1489,7 @@ so this Lean can elaborate but cannot link any executable. <code>lake exe cache 
 <li><strong>Source build</strong> of the <code>Mathlib.Tactic</code> closure is hours and is the
 forbidden <code>lake build</code> path.</li>
 </ol>
-<p><code>lake update</code> left <code>lake-manifest.json</code> untouched and wrote only into the
+<p><code>lake update</code> left <a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a> untouched and wrote only into the
 gitignored <code>.lake/</code>; working tree verified clean afterwards.</p>
 <h3>What IS verified</h3>
 <p>Every proposition, numerically, at <code>q ∈ {0.5, 1.11, 2, 3, 1+√2, 10}</code> and at
@@ -1516,7 +1516,7 @@ order. If CI reddens, those are the places to look first.</p>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 53 Formalization Update (2026-11-17)</h2>
 <ul>
-<li>Formalized in <code>QOU.MassTheory</code> (<code>ConventionDErrorShiftAndBrunnianShortfall.lean</code>, <code>IntensiveVsExtensiveBindingAndClosureArity.lean</code>, <code>CrossingEnergyQuadraticAndBoxDiscrepancy.lean</code>) with 50-dps probe <code>computations/probes/convention_d_brunnian_intensive_arity_silver_probe.py</code> and witness on PR #8251.</li>
+<li>Formalized in <code>QOU.MassTheory</code> (<code>ConventionDErrorShiftAndBrunnianShortfall.lean</code>, <code>IntensiveVsExtensiveBindingAndClosureArity.lean</code>, <code>CrossingEnergyQuadraticAndBoxDiscrepancy.lean</code>) with 50-dps probe <code>computations/probes/convention_d_brunnian_intensive_arity_silver_probe.py</code> and witness on <a href="https://github.com/litlfred/qou/pull/8251">PR #8251</a>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

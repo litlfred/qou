@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T22:05:54Z">2026-08-01 22:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-pvu4/">GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)</a> <code>qou-pvu4</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-pvu4/">GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)</a> <a href="../qou-pvu4/"><code>qou-pvu4</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1228,8 +1228,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Second pass, 2026-08-07 — generalised, and the premise corrected</h2>
-<p>Audit: <code>docs/audits/2026-08-07-lepton-linear-readout-rigidity.md</code>.
-Probe: <code>computations/lepton_linear_readout_rigidity.py</code>.
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-lepton-linear-readout-rigidity.md"><code>docs/audits/2026-08-07-lepton-linear-readout-rigidity.md</code></a>.
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/lepton_linear_readout_rigidity.py"><code>computations/lepton_linear_readout_rigidity.py</code></a>.
 Lean (sorry-free, lean-direct exit 0): <code>lepton_continuant_binet.lean</code>.</p>
 <p><strong>Closed (scope-(b)).</strong> Not just the net — EVERY <em>positive</em> linear
 readout of H_2(q). The algebra is 2-dimensional, so any functional is
@@ -1252,20 +1252,20 @@ the corpus's generation-count derivation (b_3 | b_9, sorry-free) is a
 count prediction -- comparing 3 against 2.984 needs no mass map. The
 no-4th-charged-lepton leg needs none either if the count is 3. The count
 prediction is gated on the PHYSICAL BRIDGE ("normal-form-independent
-winding => physical generation"), which is qou-x4qm's residual gap, NOT
+winding => physical generation"), which is <a href="../qou-x4qm/">qou-x4qm</a>'s residual gap, NOT
 on this bean. The mass map is still wanted for quantitative lepton-mass
 predictions; it is not the load-bearing gate on the falsification.</p>
-<p><strong>Still open.</strong> A mass map itself. Live direction is qou-htk4: a
+<p><strong>Still open.</strong> A mass map itself. Live direction is <a href="../qou-htk4/">qou-htk4</a>: a
 non-H_2-linear bridge (additive interface term, or linking/satellite
 coupling T(2,n) to the hyperbolic Higgs knot 4_1). Left <code>todo</code>
 deliberately -- a class was excluded, the goal was not achieved.</p>
-<h2>Progress (2026-11-16, PR #8196)</h2>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>twoStepReadout</code>, <code>nextRecurrenceTerm</code>, <code>two_step_recurrence_expansion</code>, <code>twoStepReadout_pos_of_nonneg_weights</code>, and <code>node_requires_negative_alpha</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_lsp9_two_step_readout_and_node_sign</code>) in PR #8196 (<code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>twoStepReadout</code>, <code>nextRecurrenceTerm</code>, <code>two_step_recurrence_expansion</code>, <code>twoStepReadout_pos_of_nonneg_weights</code>, and <code>node_requires_negative_alpha</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_lsp9_two_step_readout_and_node_sign</code>) in <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a> (<a href="https://github.com/litlfred/qou/commit/38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf"><code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-07: "lean(qou-lsp9): positivity closes the node escape the rigidity law leaves open"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8196">#8196</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-07: "lean(<a href="./">qou-lsp9</a>): positivity closes the node escape the rigidity law leaves open"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

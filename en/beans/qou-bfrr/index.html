@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ufju/">UI and site presentation</a> <code>qou-ufju</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <code>qou-ufju</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T15:30:00Z">2026-12-03 15:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner, 2026-12-01, verbatim: "lHS navbar collasped has invsibible chatpers.    need to condense  inset". Source: docs/coordination/owner-rulings.md, row 2026-12-01 "Site and paper presentation feedback (screenshots)".</p>
-<p>Measured on the published page: shut, the "On this page" rows keep their height and show only a 1-character "·" each, so a band of near-invisible marks sits between § and the Pages icon (before-navbar-collapsed.png). qou-ys57 removes the dots on folding rows, which leaves the band empty (after-navbar-collapsed.png).</p>
+<p>Measured on the published page: shut, the "On this page" rows keep their height and show only a 1-character "·" each, so a band of near-invisible marks sits between § and the Pages icon (before-navbar-collapsed.png). <a href="../qou-ys57/">qou-ys57</a> removes the dots on folding rows, which leaves the band empty (after-navbar-collapsed.png).</p>
 <p>Options for the owner:</p>
 <ol>
 <li>(recommended) Shut, the document index collapses to its § icon alone; opening the bar shows the rows. Cost: one CSS rule in cat-harness navbar-row.css. Risk: the reader cannot see their place in the paper while the bar is shut.</li>
 <li>Shut, each Vol keeps a short mark (0, I, II …) so the column shows the volumes. Cost: data change in cat-harness-tools (icons) plus CSS. Risk: more marks, which the owner has asked to reduce.
 Default if no answer: the empty band stays.</li>
 </ol>
-<p>2026-12-03 (session_0151ZZJy). Option 1 built as cat-harness PR <a href="https://github.com/litlfred/cat-harness/pull/1453">https://github.com/litlfred/cat-harness/pull/1453</a> (issue #1452). It is stacked on #1451 (qou-ugjg). With the rail shut, the document index shows only its § icon. The PR body says the owner's choice is still pending. Screenshots: /mnt/project-files/ui-milestone/ui2/{before,after}-navbar-shut-index-{1400,900}.png and after-navbar-shut-index-open.png. They come from the published page with the CSS swapped in, not from a rebuild. At 900 px there is no visible change, because the rail is a hamburger box there. Still needs the owner: pick 1 (this PR) or 2. If nobody decides, the PR stays unmerged and the band stays.</p>
+<p>2026-12-03 (session_0151ZZJy). Option 1 built as cat-harness PR <a href="https://github.com/litlfred/cat-harness/pull/1453">https://github.com/litlfred/cat-harness/pull/1453</a> (<a href="https://github.com/litlfred/qou/issues/1452">issue #1452</a>). It is stacked on <a href="https://github.com/litlfred/qou/issues/1451">#1451</a> (<a href="../qou-ugjg/">qou-ugjg</a>). With the rail shut, the document index shows only its § icon. The PR body says the owner's choice is still pending. Screenshots: /mnt/project-files/ui-milestone/ui2/{before,after}-navbar-shut-index-{1400,900}.png and after-navbar-shut-index-open.png. They come from the published page with the CSS swapped in, not from a rebuild. At 900 px there is no visible change, because the rail is a hamburger box there. Still needs the owner: pick 1 (this PR) or 2. If nobody decides, the PR stays unmerged and the band stays.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T22:13:38Z">2026-08-21 22:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:37Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-08-21 while fixing the wrap_legacy <code>computation</code> clobber (PR #5436).
-A concrete, end-to-end instance of bean qou-po7i's argv[0] finding.</p>
+<p>Measured 2026-08-21 while fixing the wrap_legacy <code>computation</code> clobber (<a href="https://github.com/litlfred/qou/pull/5436">PR #5436</a>).
+A concrete, end-to-end instance of bean <a href="../qou-po7i/">qou-po7i</a>'s argv[0] finding.</p>
 <h2>The two producers</h2>
 <p>computations/substrate/lever1_binding_core_characterization.py
 computations/substrate/lever1_binding_habiro_single_element_test.py</p>
@@ -1244,8 +1244,8 @@ dropped in the SAME step.</li>
 trail for the pin change disappears together. The anchor audit then reports
 Q0_ANCHOR_MISSING -- "pre-backfill; not a failure" -- for a witness whose pin
 just moved 11.5 ppb.</p>
-<h2>Not fixed in #5436, deliberately</h2>
-<p>#5436 regenerates four other producers affected by the clobber; these two were
+<h2>Not fixed in <a href="https://github.com/litlfred/qou/issues/5436">#5436</a>, deliberately</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5436">#5436</a> regenerates four other producers affected by the clobber; these two were
 REVERTED rather than committed, because landing their regenerated witnesses
 would commit a silent muon->proton flip inside a PR about a provenance key.</p>
 <h2>Next step</h2>
@@ -1258,7 +1258,7 @@ a candidate for the same silent flip on its next re-run. That intersection has
 not been measured.</p>
 <hr>
 <h2>MEASURED 2026-08-21 — it is 49, and my first number was wrong by 3.8x</h2>
-<p><code>computations/audits/undeclared_muon_pin_flip_risk_audit.py</code> (2/2, ratcheted at
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/undeclared_muon_pin_flip_risk_audit.py"><code>computations/audits/undeclared_muon_pin_flip_risk_audit.py</code></a> (2/2, ratcheted at
 49, --strict verified to fire).</p>
 <p><strong>49 witnesses / 49 distinct producers</strong> assert <code>q0Anchor: muon</code> with the muon
 <code>q0Value</code> while their producer is absent from <code>q0_anchor_manifest.json</code> — so
@@ -1288,7 +1288,7 @@ scoped. Answer: <strong>about half, cheaply; the rest need per-producer work.</s
 <p><strong>The slip, recorded because it is the third today.</strong> My first pass grepped
 each producer for <code>q_muon_at|q_at\(|q_parameter.Q|...</code> and found ZERO signals in
 5 of 8 sampled, which I was about to report as "intent is not recoverable".
-Checking one concretely — <code>a_operator/cyclic_intertwiner_verify.py</code> — it reads</p>
+Checking one concretely — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/a_operator/cyclic_intertwiner_verify.py"><code>a_operator/cyclic_intertwiner_verify.py</code></a> — it reads</p>
 <pre><code>q = aoa.q0_mp(dps)
 </code></pre>
 <p>i.e. through a module alias, a spelling my regex did not carry. The absence was
@@ -1379,7 +1379,7 @@ adjudicated rather than trusted.</p>
 <p>Budget it as hand work, not a sweep. The audit script remains the right
 artifact: it holds the register and ratchets it, and makes no claim about which
 class an entry is in.</p>
-<h2>DRAIN STARTED 2026-08-22 — 49 -> 47 (PR #5457)</h2>
+<h2>DRAIN STARTED 2026-08-22 — 49 -> 47 (<a href="https://github.com/litlfred/qou/pull/5457">PR #5457</a>)</h2>
 <p>Two class-(ii) producers dispositioned <code>independent</code>:
 <code>fitted_labelled_canonical_audit</code>, <code>compute_audit_scan</code>.</p>
 <p><strong>The disposition is the OPPOSITE of this bean's blanket rule, and that is the
@@ -1432,7 +1432,7 @@ eigenvalues, z_markov. Physics. Those producers DO depend on the pin.</p>
 any future re-run does — and diff against the COMMITTED witness. Class (ii) iff
 nothing but the label fields move. This compares the real before/after instead of
 two artificial states, and it is what caught the confound.</p>
-<p>Seven survive and are dispositioned <code>independent</code> (PR #5457):
+<p>Seven survive and are dispositioned <code>independent</code> (<a href="https://github.com/litlfred/qou/pull/5457">PR #5457</a>):
 chirality_topology_binding_probe, probe_he4_magic_baryeven_prune,
 lambda_scale_substrate_probe, qbeta_c3_rung_structure_analysis,
 qbeta_habiro_f_from_shape_collapse, qbeta_rung1_div25_framing_squared_test,
@@ -1514,7 +1514,7 @@ is a literal never resolves. Those 19 are not at risk of that flip at all --
 they need neither <code>independent</code> nor a manifest entry; they need to LEAVE the
 register, and the register needs to stop claiming them.</p>
 <h3>The corpus-wide finding (now its own audit + ratchet)</h3>
-<p><code>computations/audits/hardcoded_q0_literal_families_audit.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded_q0_literal_families_audit.py"><code>computations/audits/hardcoded_q0_literal_families_audit.py</code></a>:</p>
 <pre><code>clean (truncated or correctly rounded)   221 sites, lengths 14..70
 DIVERGENT                                 71 sites
   char 13   65   the `…5541805…` CODATA-stale family
@@ -1537,19 +1537,19 @@ filter, do not relabel the producers.</li>
 is the CODATA sweep's lesson one layer down and much larger than this bean.</li>
 </ol>
 <p>(3) should not ride on this bean. It wants its own arc, and it is gated on
-A-vs-C (bean qou-bred) since you cannot migrate sites to read a pin before
+A-vs-C (bean <a href="../qou-bred/">qou-bred</a>) since you cannot migrate sites to read a pin before
 ruling which pin.</p>
-<h2>Progress Update — 2026-11-16 (PR litlfred/qou#8182)</h2>
+<h2>Progress Update — 2026-11-16 (PR <a href="https://github.com/litlfred/qou/issues/8182">litlfred/qou#8182</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean</code> (wired into <code>QOU.lean</code>) proves:
 <ul>
-<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<code>qou-2t9y</code>)</li>
-<li><code>detector_union_and_truncation_secant</code> (<code>qou-2whe</code>)</li>
-<li><code>operator_input_straddle_residual_and_amplification</code> (<code>qou-qyef</code>)</li>
-<li><code>env_diff_confound_and_true_pin_swing</code> (<code>qou-o922</code>)</li>
-<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<code>qou-tekx</code>)</li>
+<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<a href="../qou-2t9y/"><code>qou-2t9y</code></a>)</li>
+<li><code>detector_union_and_truncation_secant</code> (<a href="../qou-2whe/"><code>qou-2whe</code></a>)</li>
+<li><code>operator_input_straddle_residual_and_amplification</code> (<a href="../qou-qyef/"><code>qou-qyef</code></a>)</li>
+<li><code>env_diff_confound_and_true_pin_swing</code> (<a href="./"><code>qou-o922</code></a>)</li>
+<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<a href="../qou-tekx/"><code>qou-tekx</code></a>)</li>
 </ul>
 </li>
 </ul>
@@ -1559,7 +1559,7 @@ ruling which pin.</p>
 <li><code>computations/probes/cross_anchor_straddle_and_self_certification_probe.py</code> -> <code>computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json</code> (<code>allPassed: true</code>, 5/5 assertions, <code>scriptHash: ccf81d198aee</code>, <code>scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a</code>).</li>
 </ul>
 </li>
-<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <code>litlfred/qou#8182</code> (<code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <a href="https://github.com/litlfred/qou/issues/8182"><code>litlfred/qou#8182</code></a> (<a href="https://github.com/litlfred/qou/commit/e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b"><code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

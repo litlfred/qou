@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Step 1 (auxiliary polynomial) is done in qou-qi0t. Step 2: if P has large index at (alpha,...,alpha) and p_h/q_h approximate alpha very well, then P has a substantial index at the rational point too. Mechanism: the Taylor coefficients of P at (p_1/q_1,...,p_m/q_m) have denominators dividing prod q_h^r_h, and are small because the index at alpha is large; small plus bounded denominator forces zero. RothHeightBound has the one-variable case and points the other way (vanishing implies height), so the multivariate denominator bound is new. Child of qou-br3w.</p>
+<p>Step 1 (auxiliary polynomial) is done in <a href="../qou-qi0t/">qou-qi0t</a>. Step 2: if P has large index at (alpha,...,alpha) and p_h/q_h approximate alpha very well, then P has a substantial index at the rational point too. Mechanism: the Taylor coefficients of P at (p_1/q_1,...,p_m/q_m) have denominators dividing prod q_h^r_h, and are small because the index at alpha is large; small plus bounded denominator forces zero. RothHeightBound has the one-variable case and points the other way (vanishing implies height), so the multivariate denominator bound is new. Child of <a href="../qou-br3w/">qou-br3w</a>.</p>
 <h2>2026-08-30 -- arithmetic half landed</h2>
 <p>QOU/Mathlib/RothRationalIndex.lean, seven declarations, all axiom-clean
 [propext, Classical.choice, Quot.sound], built with the .olean deleted first:</p>
@@ -1231,7 +1231,7 @@ into one scaling for the whole polynomial;</li>
 <li>coeff_translate_eq_zero_of_abs_lt -- small forces vanishing;</li>
 <li>le_index_of_abs_lt -- and enough vanishing is a lower bound on the index.</li>
 </ul>
-<p>The analytic half (Taylor smallness) is split out as qou-jm52 and is stated there in full,
+<p>The analytic half (Taylor smallness) is split out as <a href="../qou-jm52/">qou-jm52</a> and is stated there in full,
 including which normalisation it needs. Splitting first was deliberate: it gives the
 bookkeeping a fixed target instead of letting it be invented alongside its own consumer,
 which is how correction 26 (Theta-form halves that did not compose) got in.</p>
@@ -1245,11 +1245,11 @@ conjugates of beta as well. Not proved, not conflated with the Z case.</li>
 le_index_iff_coeff_eq_zero.</li>
 </ol>
 <h2>2026-08-30 -- the Z-coefficient case of step 2 is complete end to end</h2>
-<p>qou-jm52 delivered the analytic half and is closed. Composed with this bean's arithmetic half,
+<p><a href="../qou-jm52/">qou-jm52</a> delivered the analytic half and is closed. Composed with this bean's arithmetic half,
 step 2 now runs end to end FOR RATIONAL-INTEGER COEFFICIENTS:</p>
 <p>le_index_rational_of_taylor (RothIndexGap) : P over Z with large index at alpha, p_h/q_h close
 to alpha, and one numeric inequality  ==>  the index at the rational point is at least nu.</p>
-<p>Non-vacuity checked by le_index_rational_of_taylor_witness. The numeric inequality is qou-ujl8.</p>
+<p>Non-vacuity checked by le_index_rational_of_taylor_witness. The numeric inequality is <a href="../qou-ujl8/">qou-ujl8</a>.</p>
 <p>WHAT IS LEFT ON THIS BEAN is exactly the coefficient ring. Step 1's auxiliary polynomial has
 coefficients in O_K, and the denominator argument used here -- a non-zero rational integer has
 absolute value at least 1 -- becomes |N(x)| >= 1 for a non-zero algebraic integer, which needs
@@ -1288,7 +1288,7 @@ le_index_of_norm_lt is then step 2's index lower bound over O_K.</p>
 <li>ARITHMETIC HALF over Z (QOU/Mathlib/RothRationalIndex.lean): denominator dividing
 prod q_h^{r_h}, small implies zero, index lower bound. translateMatrix_half_witness shows the
 scaling is attained.</li>
-<li>ANALYTIC HALF (RothTaylorBound, RothIndexGap; bean qou-jm52, closed): Taylor about alpha, the
+<li>ANALYTIC HALF (RothTaylorBound, RothIndexGap; bean <a href="../qou-jm52/">qou-jm52</a>, closed): Taylor about alpha, the
 per-coordinate size bound after the single-G form proved true and useless, the height budget,
 and S = exp(-K(mu-nu)) from r_h T_h >= K. le_index_rational_of_taylor with a non-vacuity
 witness.</li>
@@ -1299,7 +1299,7 @@ le_index_of_norm_lt.</li>
 <p>le_index_of_norm_lt takes the per-embedding smallness as a hypothesis, exactly as its Z sibling
 takes |coeff| &#x3C; 1/prod q^r. Supplying it for the O_K case means running the Taylor estimate at
 phi_0 and the trivial house bound at the other conjugates -- mechanical given RothTaylorBound and
-norm_le_house, but it is assembly, and assembly is qou-br3w.</p>
+norm_le_house, but it is assembly, and assembly is <a href="../qou-br3w/">qou-br3w</a>.</p>
 
 
 </section>

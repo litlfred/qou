@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:45Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:30:00Z">2026-11-15 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,22 +1221,22 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>From the TOOLS migration analysis (2026-10-04), story T13. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.</p>
-<p>| T13 | Retire renderers and deploy into <code>fsh-guts/</code> (<code>deploy/</code>, <code>paper-builder-image</code>, <code>build-lean-mcp</code>, <code>docs-site.yml</code>, typedoc, <code>make-all-tables</code>, <code>split-pdf</code>) and move <code>computations/_deprecated</code> → <code>fsh-guts/</code> | pure renames; <code>convention-c-deprecated-citation-audit.py</code> shows 0 content citations into <code>_deprecated</code> before the move | S | owner ack on <code>_deprecated</code> |</p>
+<p>| T13 | Retire renderers and deploy into <code>fsh-guts/</code> (<code>deploy/</code>, <code>paper-builder-image</code>, <code>build-lean-mcp</code>, <code>docs-site.yml</code>, typedoc, <code>make-all-tables</code>, <code>split-pdf</code>) and move <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated</code></a> → <code>fsh-guts/</code> | pure renames; <code>convention-c-deprecated-citation-audit.py</code> shows 0 content citations into <code>_deprecated</code> before the move | S | owner ack on <code>_deprecated</code> |</p>
 <p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
 <h2>Progress 2026-10-04</h2>
 <p>Done (commit 46af43b18): docs-site.yml and docs/_config.yml parked in fsh-guts/deprecated by pure rename. Remaining: deploy/ (needs the owner to stop the live self-updating server first; its access lists are CODEOWNERS-protected), and computations/_deprecated (owner ack). The LaTeX/PDF path is out of scope (owner: ignore, not retire).</p>
 <p>2026-10-04 (session_01NdDGeP1SyShmoUssLuRZ91): TypeDoc retired. typedoc.json → fsh-guts/deprecated/docs-site/ (pure rename); build:docs script and typedoc devDependency removed; README points at the platform's gen-schema-docs. Still to do in T13: deploy/ (waits on the owner's server decision), paper-builder-image, build-lean-mcp.yml, make-all-tables, split-pdf, computations/_deprecated.</p>
 <h2>🛑 2026-10-10: the <code>_deprecated</code> half's stated EVIDENCE is false, and it cites the wrong audit</h2>
-<p>Found while re-measuring bean <code>qou-jyqd</code> (whose script is the one cited). This is
+<p>Found while re-measuring bean <a href="../qou-jyqd/"><code>qou-jyqd</code></a> (whose script is the one cited). This is
 the content-parity check the "Done-when" above asks for, run on the
-<code>computations/_deprecated</code> half only.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated</code></a> half only.</p>
 <p>The T13 row's evidence column reads</p>
 <blockquote>
 <p>pure renames; <code>convention-c-deprecated-citation-audit.py</code> shows 0 content
 citations into <code>_deprecated</code> before the move</p>
 </blockquote>
 <p>Both halves are wrong, and the second is the one that matters.</p>
-<p><strong>It does not show 0.</strong> Run on <code>main</code> <code>ac111c1814</code>, it shows <strong>3</strong>:</p>
+<p><strong>It does not show 0.</strong> Run on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>, it shows <strong>3</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -1251,11 +1251,11 @@ citations into <code>_deprecated</code> before the move</p>
 </tr>
 <tr>
 <td><code>protium-witness.py</code></td>
-<td><code>mass-theory/binding-scale-catalan.qa.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/binding-scale-catalan.qa.json"><code>mass-theory/binding-scale-catalan.qa.json</code></a></td>
 </tr>
 <tr>
 <td><code>transfer_matrix_symbolic.py</code></td>
-<td><code>mass-theory/markov-trace-factorization.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/markov-trace-factorization.md"><code>mass-theory/markov-trace-factorization.md</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1276,7 +1276,7 @@ reference?"</em>. T13 breaks on <strong>any</strong> reference. Measured directl
 <code>rho-k-pair-gen-v2-wedderburn.witness.json</code>, <code>schur-weyl-mn.witness.json</code>,
 <code>tau-leptonic-decay.witness.json</code>, <code>transfer_matrix_symbolic.py</code>.</p>
 <h3>One of the 27 is STRUCTURAL, and it is the only one a validator reads</h3>
-<p><code>folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.ts</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.ts"><code>folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.ts</code></a>:</p>
 <pre><code>computation: {
   engine: "python",
   script: "computations/_deprecated/bw_wenzl_shadow_equivalence.py",
@@ -1301,32 +1301,32 @@ the Wenzl-bridge field was dropped by owner ruling, so the <code>status: "verifi
 new path in the same commit as the move.</li>
 <li><strong>The 3-vs-27 gap is the reusable part.</strong> A narrow detector's count quoted as
 evidence for a wider claim is the detector-blindness failure one level up —
-the detector is correct, the citation is not. Recorded on <code>qou-jyqd</code> as well,
+the detector is correct, the citation is not. Recorded on <a href="../qou-jyqd/"><code>qou-jyqd</code></a> as well,
 since it is that bean's script being mis-cited.</li>
 </ul>
 <p>No change proposed here: the <code>_deprecated</code> move already waits on owner ack per
 the progress notes above, and this measurement is input to that decision rather
 than a reason to act.</p>
-<h2>2026-10-10: <code>computations/_deprecated</code> half DONE — and all of <code>fsh-guts/</code> with it (PR #7622, issue #7621)</h2>
+<h2>2026-10-10: <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated</code></a> half DONE — and all of <code>fsh-guts/</code> with it (<a href="https://github.com/litlfred/qou/pull/7622">PR #7622</a>, <a href="https://github.com/litlfred/qou/issues/7621">issue #7621</a>)</h2>
 <p>Owner, 2026-10-10: <em>"_deprecated is now branch cat/cat-harness/fsh-guts (or
 should be. migrate if not)"</em>, then <strong>option 2, full cut-over</strong>, chosen over a
 staged cut-over and over stopping at a seed. So this went further than the
 T13 row: <code>fsh-guts/</code> itself also left <code>main</code>.</p>
 <ul>
-<li><strong>Branch store</strong> <code>cat/cat-harness/fsh-guts</code> seeded at <code>ccd00c78050</code>, using the
-platform's layout (<code>README.md</code>, <code>manifest.json</code> <code>state-manifest/v1</code>
+<li><strong>Branch store</strong> <code>cat/cat-harness/fsh-guts</code> seeded at <a href="https://github.com/litlfred/qou/commit/ccd00c78050"><code>ccd00c78050</code></a>, using the
+platform's layout (<a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a>, <code>manifest.json</code> <code>state-manifest/v1</code>
 <code>keyedBy: tip</code>, <code>fsh-guts/**</code>). It holds 1944 files, verified tree-by-tree
-byte-identical to main <code>dc984ef780</code>:
+byte-identical to main <a href="https://github.com/litlfred/qou/commit/dc984ef780"><code>dc984ef780</code></a>:
 <ul>
 <li><code>fsh-guts/</code> (122)</li>
-<li><code>computations/_deprecated</code> → <code>fsh-guts/deprecated/computations</code> (1738)</li>
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated</code></a> → <code>fsh-guts/deprecated/computations</code> (1738)</li>
 <li><code>docs/audits/_deprecated</code> → <code>fsh-guts/deprecated/docs/audits</code> (66)</li>
 <li><code>qou-mass/src/qou_mass/data/_deprecated</code> → <code>fsh-guts/deprecated/qou-mass/src/qou_mass/data</code> (18)</li>
 </ul>
 </li>
-<li><strong>Declaration:</strong> <code>qou.json</code> now gives <code>fsh-guts</code> a <code>source: {kind: branch, …}</code>,
+<li><strong>Declaration:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> now gives <code>fsh-guts</code> a <code>source: {kind: branch, …}</code>,
 and <code>.gitignore</code> adds <code>/fsh-guts/**</code>.</li>
-<li><strong>Mounting:</strong> <code>scripts/mount-fsh-guts.sh</code> runs at SessionStart. It uses
+<li><strong>Mounting:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/mount-fsh-guts.sh"><code>scripts/mount-fsh-guts.sh</code></a> runs at SessionStart. It uses
 <code>state:mount</code> when the platform is present, and a read-only <code>git archive</code>
 copy otherwise.</li>
 <li><strong>Readers:</strong>

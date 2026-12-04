@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>q-geometric-langlands/explicit-formula.lean</code>. <code>thm:explicit-formula</code> is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean"><code>q-geometric-langlands/explicit-formula.lean</code></a>. <code>thm:explicit-formula</code> is
 <code>explicit_formula_axiom</code> restated as a theorem — the entire identity assumed,
 nothing derived:</p>
 <pre><code>ψ_q(X) = X − Σ_ρ X^ρ/[ρ]_q − ln_q(2πΩ_q) − ½ ln_q(1 − X^{−2})
@@ -1230,9 +1230,9 @@ function of a <strong>curve over 𝔽_q</strong>. The identity above is its <str
 <code>[ρ]_q</code>, <code>ln_q</code>, and the <code>Ω_q</code> term are the framework's own constructions and
 appear in none of the three cited works. The citation makes an assumed
 framework claim read as a settled classical one.</p>
-<p>This is <code>qou-rhax</code>'s finding in milder form (<em>"the caption attributes it to a
+<p>This is <a href="../qou-rhax/"><code>qou-rhax</code></a>'s finding in milder form (<em>"the caption attributes it to a
 paper that does not say it … the citation is what makes the axiom look
-load-bearing rather than arbitrary"</em>), and its sibling <code>qou-hwax</code> is the same
+load-bearing rather than arbitrary"</em>), and its sibling <a href="../qou-hwax/"><code>qou-hwax</code></a> is the same
 family. Three in one chapter cluster.</p>
 <h2>Disposition</h2>
 <p>Split it. The classical explicit formula for a curve over 𝔽_q <strong>can</strong> be cited
@@ -1247,7 +1247,7 @@ probably provable from Mathlib (<code>Real.log</code> continuity plus L'Hôpital
 and would be a clean win.</p>
 <p><strong>Corpus-grep run (all six paths):</strong> no derivation of the q-explicit formula
 exists. 7 audit hits are mass-theory or the rhax audit; 6 <code>computations/</code> hits
-are λ-scale / h4-drivers / figure-eight; 3 <code>library/INDEX.md</code> hits are
+are λ-scale / h4-drivers / figure-eight; 3 <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a> hits are
 Reidemeister torsion, holonomy R-matrix, Ohtsuki. The item is open.</p>
 <hr>
 <h2>UPGRADED AND RESOLVED 2026-08-29 — I under-called this bean</h2>
@@ -1255,14 +1255,14 @@ Reidemeister torsion, holonomy R-matrix, Ohtsuki. The item is open.</p>
 the caption, not the axiom</em>. <strong>That was wrong, and wrong in the safe direction.</strong>
 Both axioms in the file prove <code>False</code>. Machine-checked, <code>#print axioms</code> on each
 <code>False</code> reporting exactly its own axiom plus Lean's three.</p>
-<h3><code>explicit_formula_axiom</code> — the <code>qou-hwax</code> shape again</h3>
+<h3><code>explicit_formula_axiom</code> — the <a href="../qou-hwax/"><code>qou-hwax</code></a> shape again</h3>
 <p>It quantified over <code>ideals</code> and <code>spectrum</code> <strong>independently</strong>. The geometric side
 is determined by <code>ideals</code>, the spectral side by <code>spectrum</code>, and nothing tied
 them together — so the identity was asserted for every unrelated pair. With no
 ideals, no spectrum and <code>Ω_q = 1/(2π)</code> (killing the <code>ln_q(2πΩ_q)</code> term), the left
 side is <code>0</code> and the right side is <code>2 − ½·ln_q(3/4) > 2</code>.</p>
 <p>Third instance of one shape in this arc: <strong>a claim asserted for every inhabitant
-of a domain wider than the claim's subject.</strong> <code>qou-hwax</code> was a structure lacking
+of a domain wider than the claim's subject.</strong> <a href="../qou-hwax/"><code>qou-hwax</code></a> was a structure lacking
 its theorem's hypotheses; this is a pair of lists that are not the two faces of
 one geometry.</p>
 <h3><code>qLog_tendsto_log_axiom</code> — false on its own definition</h3>
@@ -1291,7 +1291,7 @@ universal form cannot be reinstated without tripping over it.</li>
 </ul>
 <p>Citation withdrawn: Rosen Thm 5.12 and Weil are the classical explicit formula
 over <code>𝔽_q</code>, which is theirs; the q-deformation is the framework's, now
-<code>[manuscript]</code>. Same disposition <code>qou-rhax</code> required.</p>
+<code>[manuscript]</code>. Same disposition <a href="../qou-rhax/"><code>qou-rhax</code></a> required.</p>
 <p><strong>Verification.</strong> <code>lean</code>-direct exit 0 (one pre-existing unused-variable
 warning); <code>#print axioms</code> clean on all five declarations; the withdrawn axiom
 name resolves to <code>Unknown constant</code>, confirming it survives only as prose in the

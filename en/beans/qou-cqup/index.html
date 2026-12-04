@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-31T20:27:29Z">2026-07-31 20:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:38Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1223,10 +1223,10 @@ details.bb-more > .bb-log-list {
 <h2>Progress Update (2026-11-16T22:11:55Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/dilog-part-b-joint-and-ohtsuki-saddle-brick.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8220">https://github.com/litlfred/qou/pull/8220</a> (<code>4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8220">https://github.com/litlfred/qou/pull/8220</a> (<a href="https://github.com/litlfred/qou/commit/4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a"><code>4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8220 (<code>QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8220 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8220">PR #8220</a> (<code>QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8220">PR #8220</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>

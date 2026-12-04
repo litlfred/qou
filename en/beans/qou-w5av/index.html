@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T11:21:37Z">2026-09-26 11:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:38Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>🟩 UNBLOCKED 2026-09-26 — the owner answered: "just the docs rendering pipeline"</h2>
 <p><strong><code>justthepages</code> is not a repo. It is literal: the <code>just-the-docs</code> Jekyll theme</strong>, i.e. the
-platform's docs rendering pipeline. Confirmed at platform main <code>42ccfb38b63</code>:</p>
+platform's docs rendering pipeline. Confirmed at platform main <a href="https://github.com/litlfred/qou/commit/42ccfb38b63"><code>42ccfb38b63</code></a>:</p>
 <pre><code>cat-harness/docs/_config.yml:
   remote_theme: just-the-docs/just-the-docs@v0.12.0     # PINNED
   title: folio-assistant
@@ -1300,7 +1300,7 @@ tree, and this is the one — which is <code>workflow_dispatch:</code>-only and 
 <code>diff-pdf</code>, <code>per-chapter-split</code>, <code>assemble</code>, <code>deploy</code>; ~15-20 min critical path) is <strong>already
 the platform's</strong>, reached by one <code>uses:</code> line. What is genuinely qou's own:</p>
 <ul>
-<li><code>main.tex</code>, <strong>964 lines</strong> of preamble + document structure</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/main.tex"><code>main.tex</code></a>, <strong>964 lines</strong> of preamble + document structure</li>
 <li><code>chapters/*.tex</code> — <strong>36 files, 0 tracked</strong>; <code>.gitignore</code> marks them "Generated LaTeX
 chapters (from content pipeline)", so the <code>.tex</code> layer is already a build artifact</li>
 <li><code>home_page/</code> — the one AGENTS.md row that IS dead, and dead on both sides. AGENTS.md calls
@@ -1308,7 +1308,7 @@ it "Jekyll landing page for GitHub Pages"; the directory <strong>does not exist<
 merely empty — <code>ls</code> fails, 0 tracked), and <code>home_page</code> appears <strong>nowhere</strong> in the
 platform's <code>publish.yml</code> either. There is no <code>_config.yml</code> anywhere in qou.</li>
 </ul>
-<p><strong>So the real lever is still the <code>uses:</code> line, which is <code>qou-pwp9</code></strong> — not a deprecation
+<p><strong>So the real lever is still the <code>uses:</code> line, which is <a href="../qou-pwp9/"><code>qou-pwp9</code></a></strong> — not a deprecation
 sweep. (That conclusion is unchanged by the correction above: whether the heavy render lives
 in an absent workflow or a present platform one, it is reached through that single line.) And adopting just-the-docs means <strong>creating</strong> a Jekyll site in qou, not migrating one:
 there is no existing surface to convert. qou does have <strong>3,070 markdown files under <code>docs/</code></strong>,
@@ -1334,11 +1334,11 @@ and is the current state.</p>
 <p><strong>Recommendation, marked as my judgement rather than a finding:</strong> adopt just-the-docs for the
 <code>docs/</code> corpus and the landing page — that is additive, it fills the empty <code>home_page/</code>, and it
 needs no decision about PDFs — and keep <code>publish.yml</code> for the paper PDF until there is a
-reason to drop it. Pin the <code>uses:</code> line first (<code>qou-pwp9</code>), because an unpinned platform
+reason to drop it. Pin the <code>uses:</code> line first (<a href="../qou-pwp9/"><code>qou-pwp9</code></a>), because an unpinned platform
 render is the thing that actually bites.</p>
-<h2>Not started. No workflow touched, no <code>main.tex</code> change.</h2>
+<h2>Not started. No workflow touched, no <a href="https://github.com/litlfred/qou/blob/HEAD/main.tex"><code>main.tex</code></a> change.</h2>
 <hr>
-<h2>The PDF measurement, sharpened — 79 days, with a date (from <code>qou-pwp9</code>, 2026-09-26)</h2>
+<h2>The PDF measurement, sharpened — 79 days, with a date (from <a href="../qou-pwp9/"><code>qou-pwp9</code></a>, 2026-09-26)</h2>
 <p>The decision above cites "38 of 40 chapters already render <code>—</code>" as evidence little is
 lost by dropping PDF output. A second, independent and sharper measurement of the same
 thing, found while pinning <code>build.yml</code>:</p>
@@ -1354,8 +1354,8 @@ and should be fixed" rather than "replaced". A dormant pipeline is evidence abou
 this work must stand up in a physics venue is a statement about the latter. Still the
 author's call.</p>
 <h2>2026-09-27 — your self-correction was over-broad too, and I repeated the original error</h2>
-<p>Recorded from the other side, in <code>qou-9olr</code>, after pushing the same wrong claim
-to <code>main</code> in #7480.</p>
+<p>Recorded from the other side, in <a href="../qou-9olr/"><code>qou-9olr</code></a>, after pushing the same wrong claim
+to <code>main</code> in <a href="https://github.com/litlfred/qou/issues/7480">#7480</a>.</p>
 <p><strong>Your first pass said all three workflows are ABSENT. You corrected that to
 <em>"they MOVED — all three exist in the platform"</em>. Measured a third time, both
 are wrong:</strong></p>
@@ -1395,15 +1395,15 @@ for one of them.</p>
 <p><strong>I then made your original mistake a day later</strong> — reported all three absent,
 in chat and in a durable AGENTS.md rewrite — <strong>because I did not read this
 bean, although my corpus-grep returned it.</strong> Retraction, contamination list and
-the reading-failure post-mortem are in <code>qou-9olr</code>.</p>
+the reading-failure post-mortem are in <a href="../qou-9olr/"><code>qou-9olr</code></a>.</p>
 <p><strong>Your PDF/<code>uses:</code>-line analysis is unaffected and remains the live framing</strong>;
-<code>build.yml:27</code> is confirmed pinned to <code>37a36ce9296</code>, so <code>qou-pwp9</code> landed.</p>
-<h2>2026-11-24 — in progress (litlfred/qou#9383, owner direct request)</h2>
-<p>Owner, 2026-11-24: "i expected <a href="https://litlfred.github.io/qou/">https://litlfred.github.io/qou/</a> to have the use folio assistnt landing page, including LHS navbar", "(simialrt to dth-hth)". Measured: dth-hrh is built by the platform's layer pipeline — <code>index.config.json</code> {"site":{"landing":"dth-hrh"}}, <code>index.lock.json</code> mounting the layers at the repo root, and <code>.github/workflows/site-publish.yml</code> calling cat-harness-tools <code>folio-site-publish.yml</code> -> <code>scripts/stage-local.ts</code> -> <code>build-instance-site.ts</code> (Jekyll, just-the-docs, rail). qou instead consumes the platform through the <code>folio-assistant/</code> symlink and builds with <code>scripts/build-site.sh</code> (build-folio-site.ts + rail-standalone-pages --foreign-site). Adopting the dth-hrh pipeline means giving qou its own index.config.json + index.lock.json, root-mounted layers and a workspaces package.json: a structural change to how qou consumes the platform, put to the owner in #9383 rather than made. Interim on #9383: a generated root page railed with the LHS navbar, Lean KG render from its store, /papers// -> interactive view.</p>
-<h2>2026-11-24 — fence crossed again on an owner ruling (litlfred/qou#9396)</h2>
-<p>Owner ruling 2026-11-24, "1 qou is platform later" (recorded in docs/coordination/owner-rulings.md). PR #9396 makes qou a platform layer as dth-hrh is: index.config.json (site.landing "qou") + index.lock.json mounting the layers at the root, workspaces package.json, and the site built by cat-harness-tools build-instance-site.ts (Documents landing with the LHS navbar, papers at en//, LaTeX PDF and Word as export links). It edits the fenced build-site.sh and publish-main-local.sh (both now run the platform route) and replaces #9383's build-site-landing.py with scripts/site-extras.py; README.md, CONTRIBUTING.md, CONTRIBUTORS.md and the authors' note are NOT touched. The owner ruled this directly, so the fence is crossed knowingly. #9383 is superseded (its commits are rebased into #9396); closing it is the owner's call. No gh-pages deploy was run.</p>
+<code>build.yml:27</code> is confirmed pinned to <a href="https://github.com/litlfred/qou/commit/37a36ce9296"><code>37a36ce9296</code></a>, so <a href="../qou-pwp9/"><code>qou-pwp9</code></a> landed.</p>
+<h2>2026-11-24 — in progress (<a href="https://github.com/litlfred/qou/issues/9383">litlfred/qou#9383</a>, owner direct request)</h2>
+<p>Owner, 2026-11-24: "i expected <a href="https://litlfred.github.io/qou/">https://litlfred.github.io/qou/</a> to have the use folio assistnt landing page, including LHS navbar", "(simialrt to dth-hth)". Measured: dth-hrh is built by the platform's layer pipeline — <a href="https://github.com/litlfred/qou/blob/HEAD/index.config.json"><code>index.config.json</code></a> {"site":{"landing":"dth-hrh"}}, <a href="https://github.com/litlfred/qou/blob/HEAD/index.lock.json"><code>index.lock.json</code></a> mounting the layers at the repo root, and <code>.github/workflows/site-publish.yml</code> calling cat-harness-tools <code>folio-site-publish.yml</code> -> <code>scripts/stage-local.ts</code> -> <code>build-instance-site.ts</code> (Jekyll, just-the-docs, rail). qou instead consumes the platform through the <code>folio-assistant/</code> symlink and builds with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-site.sh"><code>scripts/build-site.sh</code></a> (build-folio-site.ts + rail-standalone-pages --foreign-site). Adopting the dth-hrh pipeline means giving qou its own index.config.json + index.lock.json, root-mounted layers and a workspaces package.json: a structural change to how qou consumes the platform, put to the owner in <a href="https://github.com/litlfred/qou/issues/9383">#9383</a> rather than made. Interim on <a href="https://github.com/litlfred/qou/issues/9383">#9383</a>: a generated root page railed with the LHS navbar, Lean KG render from its store, /papers// -> interactive view.</p>
+<h2>2026-11-24 — fence crossed again on an owner ruling (<a href="https://github.com/litlfred/qou/issues/9396">litlfred/qou#9396</a>)</h2>
+<p>Owner ruling 2026-11-24, "1 qou is platform later" (recorded in docs/coordination/owner-rulings.md). <a href="https://github.com/litlfred/qou/pull/9396">PR #9396</a> makes qou a platform layer as dth-hrh is: index.config.json (site.landing "qou") + index.lock.json mounting the layers at the root, workspaces package.json, and the site built by cat-harness-tools build-instance-site.ts (Documents landing with the LHS navbar, papers at en//, LaTeX PDF and Word as export links). It edits the fenced build-site.sh and publish-main-local.sh (both now run the platform route) and replaces <a href="https://github.com/litlfred/qou/issues/9383">#9383</a>'s build-site-landing.py with scripts/site-extras.py; README.md, CONTRIBUTING.md, CONTRIBUTORS.md and the authors' note are NOT touched. The owner ruled this directly, so the fence is crossed knowingly. <a href="https://github.com/litlfred/qou/issues/9383">#9383</a> is superseded (its commits are rebased into <a href="https://github.com/litlfred/qou/issues/9396">#9396</a>); closing it is the owner's call. No gh-pages deploy was run.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): Done by #9396 (merged 2026-11-25; qou is a platform layer, index.config.json site landing 'qou') and #9440 (merged; site-publish.yml canonical). Owner-rulings rows 182 and 216. Interim PR #9383 is still OPEN.
+<p>Evidence (checked on main 84c93f9fc): Done by <a href="https://github.com/litlfred/qou/issues/9396">#9396</a> (merged 2026-11-25; qou is a platform layer, index.config.json site landing 'qou') and <a href="https://github.com/litlfred/qou/issues/9440">#9440</a> (merged; site-publish.yml canonical). Owner-rulings rows 182 and 216. Interim <a href="https://github.com/litlfred/qou/pull/9383">PR #9383</a> is still OPEN.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

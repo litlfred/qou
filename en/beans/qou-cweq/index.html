@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-11T22:07:45Z">2026-07-11 22:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:30Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1260,13 +1260,13 @@ chain is meant to be proton-anchored — contradicts current docs).</li>
 <ul>
 <li>Pre-existing on <code>main</code> (NOT introduced by any current branch — surfaced during the
 post-rebase witness-drift refresh on <code>claude/dilog-pole-cusp-phase-2026-07-11</code>).</li>
-<li>Related: bean <code>tnjb</code> (per-observable 100× status silent-flip), <code>b0vf</code> (χ He-4 q₀
+<li>Related: bean <a href="../tnjb/"><code>tnjb</code></a> (per-observable 100× status silent-flip), <a href="../b0vf/"><code>b0vf</code></a> (χ He-4 q₀
 data-integrity), AGENTS.md §"q₀ anchor convention — ideal CAL-2 (muon) vs experimental (proton)".</li>
 </ul>
-<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8158"><code>litlfred/qou#8158</code></a>, commit <code>75b6b451ceab7004d7b1dbd5350d3c71eff04c1c</code>)</h2>
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8158"><code>litlfred/qou#8158</code></a>, commit <a href="https://github.com/litlfred/qou/commit/75b6b451ceab7004d7b1dbd5350d3c71eff04c1c"><code>75b6b451ceab7004d7b1dbd5350d3c71eff04c1c</code></a>)</h2>
 <ul>
-<li><code>computations/c-q-q0.derivation.json</code> was repinned to the proton anchor <code>q_0 = 1.1099785827513808...</code> (<code>target_value = 9.0926794561502453911039703556573825637151463686661</code>) under the 2026-08-07 owner directive (<code>qou-ibcv</code>), matching <code>derivation_chain.Q_0</code> to <code>&#x3C; 10^{-48}</code>.</li>
-<li>Formalised <code>cq_hbarQ_cross_identity</code> and <code>cq_anchor_relative_shift</code> (<code>(c_q(q_p) - c_q(q_\mu)) / c_q(q_p) = (q_\mu - q_p) / (q_\mu - 1)</code>) in <code>folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean</code> (<code>0</code> <code>sorry</code>) and verified at 50 dps in <code>computations/probes/substrate_parameter_locality_varying_constants_probe.py</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/c-q-q0.derivation.json"><code>computations/c-q-q0.derivation.json</code></a> was repinned to the proton anchor <code>q_0 = 1.1099785827513808...</code> (<code>target_value = 9.0926794561502453911039703556573825637151463686661</code>) under the 2026-08-07 owner directive (<a href="../qou-ibcv/"><code>qou-ibcv</code></a>), matching <code>derivation_chain.Q_0</code> to <code>&#x3C; 10^{-48}</code>.</li>
+<li>Formalised <code>cq_hbarQ_cross_identity</code> and <code>cq_anchor_relative_shift</code> (<code>(c_q(q_p) - c_q(q_\mu)) / c_q(q_p) = (q_\mu - q_p) / (q_\mu - 1)</code>) in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean"><code>folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean</code></a> (<code>0</code> <code>sorry</code>) and verified at 50 dps in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/substrate_parameter_locality_varying_constants_probe.py"><code>computations/probes/substrate_parameter_locality_varying_constants_probe.py</code></a>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

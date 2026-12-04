@@ -1227,9 +1227,9 @@ it</strong> — measured: ran it (exit 0), re-ran validate, byte-identical failu
 <h2>Why it matters more than an ordinary tooling nit</h2>
 <p>Two open beans assert <code>main</code> is broken <strong>and neither can be checked</strong>:</p>
 <ul>
-<li><code>qou-mwmn</code> (<code>todo</code>) — <em>"main is currently INVALID: 4 eightfold-way
+<li><a href="../qou-mwmn/"><code>qou-mwmn</code></a> (<code>todo</code>) — <em>"main is currently INVALID: 4 eightfold-way
 unresolved-uses errors"</em></li>
-<li><code>qou-mln9</code> (<code>todo</code>) — <em>"main validate gate RED: 20 unresolved-ref errors"</em></li>
+<li><a href="../qou-mln9/"><code>qou-mln9</code></a> (<code>todo</code>) — <em>"main validate gate RED: 20 unresolved-ref errors"</em></li>
 </ul>
 <p>Both are claims about the validate gate's output. With the gate unable to run in
 a stock container, they can be neither confirmed nor cleared, and an agent that
@@ -1240,9 +1240,9 @@ never started</strong>, not that the corpus failed.</p>
 <ul>
 <li>Whether this is container-specific or reproduces for the owner. Not tested
 elsewhere.</li>
-<li>Whether it is the pinned platform. <code>.folio-assistant-pin</code> is <code>df28d02</code> and the
+<li>Whether it is the pinned platform. <code>.folio-assistant-pin</code> is <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> and the
 clone matches it, so this is the intended platform — but the pin note records
-<code>df28d02</code> measuring "3 issue(s)" against a 2026-09-07 corpus, i.e. the gate DID
+<a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> measuring "3 issue(s)" against a 2026-09-07 corpus, i.e. the gate DID
 run then. So either the container or something since has changed.</li>
 <li>Whether other bun entry points are affected. Only <code>run-validate.ts</code> was tried.</li>
 </ul>
@@ -1255,7 +1255,7 @@ So it is a resolver/packaging interaction, not a missing package — the package
 is present in the cache.</p>
 <p>Next honest step: materialise <code>node_modules</code> in the <strong><code>folio-assistant/</code> clone</strong>
 (not just <code>qou/</code>, which is where <code>bun install</code> was run) and retry; if that fixes
-it, the fix belongs in <code>scripts/setup-folio-assistant.sh</code>.</p>
+it, the fix belongs in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>.</p>
 <h2>RESOLVED 2026-09-13T12:0xZ — the gate runs, and my own "where the fix goes" was WRONG</h2>
 <p><strong>The fix.</strong> <code>bun install</code> in the <strong>folio-assistant clone</strong> (<code>/home/user/folio-assistant</code>),
 not in <code>qou/</code>. 335 packages, 3.6 s, exit 0. The gate then runs end to end.</p>
@@ -1268,13 +1268,13 @@ not in <code>qou/</code>. 335 packages, 3.6 s, exit 0. The gate then runs end to
 </code></pre>
 <p>Why <code>bun install</code> in <code>qou/</code> could not have worked: the remark/unified family that
 transitively pulls <code>unist-util-visit-parents@6</code> is declared in the <strong>platform's</strong>
-<code>package.json</code> (<code>remark ^15.0.1</code>, <code>remark-directive ^4.0.0</code>, <code>remark-html ^16.0.1</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/package.json"><code>package.json</code></a> (<code>remark ^15.0.1</code>, <code>remark-directive ^4.0.0</code>, <code>remark-html ^16.0.1</code>,
 <code>remark-math ^6.0.0</code>, <code>@unified-latex/unified-latex-util-parse ^1.8.4</code>) and nowhere
 in this repo. With no <code>node_modules</code> in the clone, bun resolved straight out of its
 global install cache, where it does not honour the <code>./do-not-use-color</code> conditional
 subpath export.</p>
 <h2>🛑 CORRECTION to this bean's own next-step: the fix does NOT belong in setup-folio-assistant.sh</h2>
-<p>This bean said <em>"if that fixes it, the fix belongs in <code>scripts/setup-folio-assistant.sh</code>"</em>.
+<p>This bean said <em>"if that fixes it, the fix belongs in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>"</em>.
 <strong>It is already there</strong> — lines 261-267 do exactly this <code>bun install</code>, documented at
 line 32 (<code>FOLIO_SKIP_INSTALL</code>). So "add the install step" is a no-op recommendation.</p>
 <p>What actually happened, measured rather than assumed:</p>
@@ -1287,7 +1287,7 @@ line 32 (<code>FOLIO_SKIP_INSTALL</code>). So "add the install step" is a no-op 
 </thead>
 <tbody>
 <tr>
-<td>clone <code>package.json</code> / <code>bun.lock</code> mtime</td>
+<td>clone <a href="https://github.com/litlfred/qou/blob/HEAD/package.json"><code>package.json</code></a> / <code>bun.lock</code> mtime</td>
 <td>Sep 13 <strong>08:40</strong> (this container's setup)</td>
 </tr>
 <tr>
@@ -1338,7 +1338,7 @@ can name in its error path. Under AGENTS.md §"ASK THE OWNER BEFORE CHANGING
 THINGS" (2026-09-07) this is neither a precision increase nor corpus-derived, so
 it waits.</p>
 <h2>Downstream: both beans this one blocked are now checkable — and both are GREEN</h2>
-<p>See <code>qou-mwmn</code> and <code>qou-mln9</code>. Main measures <strong>✓ Valid — 2 issue(s), 0 errors</strong>.</p>
+<p>See <a href="../qou-mwmn/"><code>qou-mwmn</code></a> and <a href="../qou-mln9/"><code>qou-mln9</code></a>. Main measures <strong>✓ Valid — 2 issue(s), 0 errors</strong>.</p>
 
 
 </section>

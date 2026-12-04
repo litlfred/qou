@@ -1218,10 +1218,10 @@ details.bb-more > .bb-log-list {
 <h2>Measured state (origin/main @ 0763606e4f, 3,125 beans)</h2>
 <p>Two IDs are used by more than one file:</p>
 <ul>
-<li><code>qou-x4qm</code> — <code>gap-three-generation-structure-why-three-copies-of</code>
+<li><a href="../qou-x4qm/"><code>qou-x4qm</code></a> — <code>gap-three-generation-structure-why-three-copies-of</code>
 and <code>cite-9504020v1pdf-at-qouqouqbetacyclicdilogpentago</code>.
 Two genuinely different beans that collided on a random ID.</li>
-<li><code>sp06</code> — <code>c-specht-exhausts-irreducibles-spechtclassification</code>
+<li><a href="../sp06/"><code>sp06</code></a> — <code>c-specht-exhausts-irreducibles-spechtclassification</code>
 and <code>...spechtclassificatio</code> (slug truncated one char shorter).
 Same bean re-slugged; one file is stale.</li>
 </ul>
@@ -1231,7 +1231,7 @@ Same bean re-slugged; one file is stale.</li>
 <code>PROVE(lean): instance:archimedean_agreement</code> / <code>KSEL2-ID follow-up</code>
 pairs. These predate the 2026-08-04 flood and are unrelated to it.</p>
 <h2>Correction to the number previously reported</h2>
-<p>PR #4922's body and the session chat said "64 further bean ID
+<p><a href="https://github.com/litlfred/qou/pull/4922">PR #4922</a>'s body and the session chat said "64 further bean ID
 collisions". That was <strong>inferred, not measured</strong> — 79 colliding IDs
 counted before the dedupe, minus the 15 known to involve a real bean.
 The inference was wrong: most of the 79 were collisions <em>between two
@@ -1240,14 +1240,14 @@ not 15. The real remaining count is <strong>2</strong>.</p>
 <p>Lesson worth keeping: a count carried forward by arithmetic across a
 mutation is not a measurement. Re-run the query against the new state.</p>
 <h2>Why this is low priority</h2>
-<p><code>sp06</code> is a stale-slug artifact with one file to delete. <code>qou-x4qm</code> needs
+<p><a href="../sp06/"><code>sp06</code></a> is a stale-slug artifact with one file to delete. <a href="../qou-x4qm/"><code>qou-x4qm</code></a> needs
 one of the two beans re-issued under a fresh ID. The empty-title beans
 are cosmetic unless something parses on title. None of it starves the
 idle-backlog policy the way the 14,688 duplicates did.</p>
 <hr>
 <h2>RESOLVED 2026-08-23 — and two of this bean's own claims were wrong</h2>
 <p>Both were wrong in the same direction: they under-stated the defect and, in the
-<code>sp06</code> case, the recommended action would have destroyed data.</p>
+<a href="../sp06/"><code>sp06</code></a> case, the recommended action would have destroyed data.</p>
 <h3>"Twelve beans have an empty <code>title:</code>" — no; twelve have NO FRONT-MATTER</h3>
 <p>Measured over 3833 files: empty <code>title:</code> = <strong>0</strong>. Files whose front-matter a
 parser cannot read = <strong>12</strong>. "Empty title" is what a lenient parser <em>reports</em>
@@ -1257,9 +1257,9 @@ status and no title, so they were invisible to <code>beans list</code> and there
 tracked beans.</p>
 <p>That makes this bean's closing judgement — <em>"cosmetic unless something parses on
 title"</em> — the wrong call. Between them the 12 held ~700 lines of real work:
-<code>qou-mpq5</code> (<code>status: todo</code>, a Mathlib Schur–Weyl gap assessment), <code>qou-pvem</code> (a
+<a href="../qou-mpq5/"><code>qou-mpq5</code></a> (<code>status: todo</code>, a Mathlib Schur–Weyl gap assessment), <a href="../qou-pvem/"><code>qou-pvem</code></a> (a
 measured, still-actionable <code>DEAD_TOL</code> precision fix), the 152-line s5-so3
-keystone probe record with a REFUTED finding, and the <code>sp06</code> record below.</p>
+keystone probe record with a REFUTED finding, and the <a href="../sp06/"><code>sp06</code></a> record below.</p>
 <p>Four distinct shapes, each needing a different repair:</p>
 <table>
 <thead>
@@ -1277,17 +1277,17 @@ keystone probe record with a REFUTED finding, and the <code>sp06</code> record b
 </tr>
 <tr>
 <td>front-matter present but body PREPENDED above it</td>
-<td>1 (<code>qou-mpq5</code>)</td>
+<td>1 (<a href="../qou-mpq5/"><code>qou-mpq5</code></a>)</td>
 <td>append landed at the top</td>
 </tr>
 <tr>
 <td>opening <code>---</code> missing, fields + closing <code>---</code> present</td>
-<td>1 (<code>s8ho</code>)</td>
+<td>1 (<a href="../s8ho/"><code>s8ho</code></a>)</td>
 <td>delimiter dropped</td>
 </tr>
 <tr>
 <td>never had front-matter</td>
-<td>2 (<code>xbz1</code>, <code>xbz2</code>)</td>
+<td>2 (<a href="../xbz1/"><code>xbz1</code></a>, <a href="../xbz2/"><code>xbz2</code></a>)</td>
 <td>notes dropped into <code>.beans/</code></td>
 </tr>
 </tbody>
@@ -1296,8 +1296,8 @@ keystone probe record with a REFUTED finding, and the <code>sp06</code> record b
 <code>placeholders/TODOs</code> → <code>placeholderstodos</code>, <code>n=2</code> → <code>n2</code>, <code>s5-so3</code> → <code>s5so3</code>. An
 agent reconstructing the path by hyphenating misses by one character, and
 <code>cat >></code> silently creates a new file beside the real bean. Nothing errors.</p>
-<h3>"<code>sp06</code>: same bean re-slugged; one file is stale" — no, and deleting one would have lost 327 lines</h3>
-<p>The two <code>sp06</code> files are not one bean re-slugged. One is the real bean (proper
+<h3>"<a href="../sp06/"><code>sp06</code></a>: same bean re-slugged; one file is stale" — no, and deleting one would have lost 327 lines</h3>
+<p>The two <a href="../sp06/"><code>sp06</code></a> files are not one bean re-slugged. One is the real bean (proper
 title, <code>status: todo</code>, <code>parent: sp00</code>, 14 lines). The other has an <strong>empty</strong>
 title and carries a 327-line session record of the whole
 <code>specht_exhausts_irreducibles</code> route — three <code>MathlibExt</code> modules, two dead ends
@@ -1311,15 +1311,15 @@ status corrected to <code>completed</code>.</p>
 <p>The lesson is the one this bean already states about counts, applied to
 dispositions: <strong>do not resolve a duplicate by picking the file that looks
 canonical.</strong> Read both. Here the canonical-looking one was the stale one.</p>
-<h3><code>qou-x4qm</code> — resolved as this bean recommended</h3>
+<h3><a href="../qou-x4qm/"><code>qou-x4qm</code></a> — resolved as this bean recommended</h3>
 <p>Two unrelated beans that collided on a random id. The older three-generation
-bean keeps <code>qou-x4qm</code>; the newer citation task re-issued as <code>qou-5isd</code>.</p>
+bean keeps <a href="../qou-x4qm/"><code>qou-x4qm</code></a>; the newer citation task re-issued as <a href="../qou-5isd/"><code>qou-5isd</code></a>.</p>
 <h3>Durable fix</h3>
 <p><a href="../scripts/check-beans.sh"><code>scripts/check-beans.sh</code></a> validates all four shapes
 plus duplicate ids, and exits 1 so it can gate a commit. It found three real
 problems beyond the 12 and, in writing, two bugs of its own — both recorded in
 its comments: a <code>[a-z0-9-]</code> id pattern that rejected the seven legitimate
-mixed-case ids (<code>qou-vdvE</code>, <code>qou-dodK</code>, …), and a <code>printf | grep -q</code> under
+mixed-case ids (<a href="../qou-vdvE/"><code>qou-vdvE</code></a>, <a href="../qou-dodK/"><code>qou-dodK</code></a>, …), and a <code>printf | grep -q</code> under
 <code>set -o pipefail</code> that reports FAILURE on a successful match, because <code>grep -q</code>
 exits at the first hit and <code>printf</code> takes SIGPIPE (141). The second is
 intermittent by construction and hit exactly 2 of 3825 files.</p>

@@ -1259,7 +1259,7 @@ unconditional one. Nothing downstream needs rewriting.</p>
 proving <strong>"Roth's theorem"</strong> on three-term arithmetic progressions. Unrelated result,
 same name. So <em>"is Roth in Mathlib?"</em> answers <strong>yes by name and no in fact</strong>.
 Thue–Siegel–Roth appears only as a docstring aside in <code>LiouvilleWith.lean</code>.</li>
-<li><strong>"Siegel" collides too.</strong> Beans <code>qou-8p1c</code> and <code>qou-k7ad</code> match a search for <em>Siegel</em>
+<li><strong>"Siegel" collides too.</strong> Beans <a href="../qou-8p1c/"><code>qou-8p1c</code></a> and <a href="../qou-k7ad/"><code>qou-k7ad</code></a> match a search for <em>Siegel</em>
 and are about the <strong>Siegel upper half-space</strong> — nothing to do with this. Checked while
 opening this bean, precisely so it would not be filed as a duplicate of one of them.</li>
 </ol>
@@ -1313,7 +1313,7 @@ Checked, against <strong>current Mathlib master</strong>, not only the pinned re
 <td>HTTP <strong>404</strong></td>
 </tr>
 <tr>
-<td>local pinned Mathlib <code>f897ebcf</code></td>
+<td>local pinned Mathlib <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a></td>
 <td>same — docstring aside only</td>
 </tr>
 </tbody>
@@ -1722,7 +1722,7 @@ existed in Mathlib.</p>
 </tr>
 <tr>
 <td>index under differentiation</td>
-<td>done — PR #5316</td>
+<td>done — <a href="https://github.com/litlfred/qou/pull/5316">PR #5316</a></td>
 </tr>
 <tr>
 <td>several-variable Wronskian converse</td>
@@ -1738,8 +1738,8 @@ existed in Mathlib.</p>
 </tr>
 </tbody>
 </table>
-<p>Merged in #4907: the general-<code>m</code> univariate converse and the multivariate Wronskian.
-In review as #5316: <code>index_le_index_pderiv_add</code> and its iterate.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/issues/4907">#4907</a>: the general-<code>m</code> univariate converse and the multivariate Wronskian.
+In review as <a href="https://github.com/litlfred/qou/issues/5316">#5316</a>: <code>index_le_index_pderiv_add</code> and its iterate.</p>
 <h3>Two recorded predictions this arc falsified — both mine</h3>
 <p><strong>The <code>RatFunc</code> route was avoidable.</strong> This file and <code>GenWronskian.lean</code> both recorded that
 the general-<code>m</code> converse "needs the ratio argument in the function field and is materially
@@ -1787,15 +1787,15 @@ itself and then the theorem.</p>
 </tr>
 <tr>
 <td>index under differentiation</td>
-<td>done — PR #5316</td>
+<td>done — <a href="https://github.com/litlfred/qou/pull/5316">PR #5316</a></td>
 </tr>
 <tr>
 <td>generalized Wronskians, univariate, <strong>both directions</strong></td>
-<td>done — merged #4907</td>
+<td>done — merged <a href="https://github.com/litlfred/qou/issues/4907">#4907</a></td>
 </tr>
 <tr>
 <td>generalized Wronskians, several variables, <strong>both directions</strong></td>
-<td>done — PR #5316</td>
+<td>done — <a href="https://github.com/litlfred/qou/pull/5316">PR #5316</a></td>
 </tr>
 <tr>
 <td>Roth's lemma</td>
@@ -1841,7 +1841,7 @@ opposite ways and the notes now say which is which.</li>
 declarations of Roth prerequisites</strong>, all sorry-free on the standard axiom set, none of
 which existed in Mathlib.</p>
 <h2>2026-08-30 -- the shortcut assembly would have been dishonest, so it was not taken</h2>
-<p>Steps 1-4 are individually done (qou-qi0t, qou-86j4 + qou-jm52, qou-4lbh, qou-ujl8). The obvious
+<p>Steps 1-4 are individually done (<a href="../qou-qi0t/">qou-qi0t</a>, <a href="../qou-86j4/">qou-86j4</a> + <a href="../qou-jm52/">qou-jm52</a>, <a href="../qou-4lbh/">qou-4lbh</a>, <a href="../qou-ujl8/">qou-ujl8</a>). The obvious
 next move was a theorem composing all four. I did not write it, and the reason is worth recording
 because the result would have LOOKED complete.</p>
 <p>THE TRAP. Step 2's O_K entry point, le_index_of_norm_lt, takes the per-embedding smallness of the
@@ -1900,7 +1900,7 @@ the d-1. A factor wasted in conjBound costs d-1 times as much as one wasted at p
 must not be tuned as if interchangeable.</p>
 <p>Over Z the asymmetry disappears because d = 1 and M^{d-1} = 1. That is a fact about the SHAPE of
 the two statements, not a route from one to the other -- the vanishing criteria remain different
-theorems with different hypotheses, as qou-86j4 recorded.</p>
+theorems with different hypotheses, as <a href="../qou-86j4/">qou-86j4</a> recorded.</p>
 <p>hidx is load-bearing here, which was the whole point of the previous entry: it is what restricts
 the sum in the phi_0 estimate. The draft that would have taken the smallness directly as a
 hypothesis is now definitively not what got built.</p>
@@ -2385,15 +2385,15 @@ already has the right convention -- a gate that cannot run is NOT RUN, never a p
 apply it. Also: my first watcher piped the build through head -40, which saturated on warnings, so
 "Build completed" was unreachable by construction and two waiters sat on a file that could not
 change.</p>
-<p>R5 -- filed as qou-9zh3: bun test rewrites a committed audit json whose content depends on build
-state. Related to qou-c7jp, which is marked completed for the --diff path; not mine to reopen.</p>
+<p>R5 -- filed as <a href="../qou-9zh3/">qou-9zh3</a>: bun test rewrites a committed audit json whose content depends on build
+state. Related to <a href="../qou-c7jp/">qou-c7jp</a>, which is marked completed for the --diff path; not mine to reopen.</p>
 <p>WHAT SURVIVES: the axiom result, the non-vacuity check, step 1 being genuinely load-bearing, and the
 rejection of slack_pos in favour of the product-form budget. Three of six findings are REPORTING
 defects, not proof defects -- the Lean is checked by a machine that cannot be talked into agreeing,
 and the prose around it is checked by nobody.</p>
-<h2>2026-08-30 -- MERGED to main as 9c5ee67c4b (PR #6096).</h2>
+<h2>2026-08-30 -- MERGED to main as 9c5ee67c4b (<a href="https://github.com/litlfred/qou/pull/6096">PR #6096</a>).</h2>
 <p>Roth's theorem for psi(alpha_0), in height form, steps 1-5, axiom-clean. Bean stays IN-PROGRESS: the
-general statement is not reached. Child qou-mjbr carries what is left, and it is construction, not
+general statement is not reached. Child <a href="../qou-mjbr/">qou-mjbr</a> carries what is left, and it is construction, not
 estimate -- not_approximable_of_nsmul_eq already does the analytic half.</p>
 <p>The roast's R0 is the reason this is not marked completed. "Roth's theorem is proved" was the claim
 I made; "Roth's theorem for psi(alpha_0), in height form" is what is true. Closing the bean on the
@@ -2404,9 +2404,9 @@ first sentence would bury the second.</p>
 </code></pre>
 <p>|x - p/q| &#x3C;= q^{-(2+eps)} has only FINITELY MANY rational solutions, for any real algebraic x and
 any eps > 0. Nothing in the cone is sorry'd, Roth's Lemma included.</p>
-<p>Steps 1-5 merged as 9c5ee67c4b (PR #6096) in HEIGHT form for psi(alpha_0); the three remaining
-distances to the classical statement closed on qou-mjbr (PR #6256).</p>
-<p>WHY THIS BEAN STAYED OPEN AFTER #6096 MERGED, and why it closes now. At the merge I reported "Roth's
+<p>Steps 1-5 merged as 9c5ee67c4b (<a href="https://github.com/litlfred/qou/pull/6096">PR #6096</a>) in HEIGHT form for psi(alpha_0); the three remaining
+distances to the classical statement closed on <a href="../qou-mjbr/">qou-mjbr</a> (<a href="https://github.com/litlfred/qou/pull/6256">PR #6256</a>).</p>
+<p>WHY THIS BEAN STAYED OPEN AFTER <a href="https://github.com/litlfred/qou/issues/6096">#6096</a> MERGED, and why it closes now. At the merge I reported "Roth's
 theorem is proved" and the roast (R0) found that overstated: it was Roth for psi(alpha_0), an
 algebraic INTEGER, in height form, and the height-vs-denominator gap had never appeared in any
 commit message. Closing then would have buried that. It is now actually true, so it closes.</p>
@@ -2437,7 +2437,7 @@ statements. fin_of_slack is the right one: t(16+5delta) &#x3C; delta.</p>
 were REPORTING defects, not proof defects -- an overclaimed headline, a gate reported green over the
 wrong repo, and a build reported "0 errors" when the honest status was NOT RUN. The Lean is checked
 by a machine that cannot be talked into agreeing; the prose around it is checked by nobody.</p>
-<p>Children: qou-qi0t, qou-86j4, qou-jm52, qou-ujl8, qou-4lbh, qou-mjbr -- all closed. qou-9zh3 (opened
+<p>Children: <a href="../qou-qi0t/">qou-qi0t</a>, <a href="../qou-86j4/">qou-86j4</a>, <a href="../qou-jm52/">qou-jm52</a>, <a href="../qou-ujl8/">qou-ujl8</a>, <a href="../qou-4lbh/">qou-4lbh</a>, <a href="../qou-mjbr/">qou-mjbr</a> -- all closed. <a href="../qou-9zh3/">qou-9zh3</a> (opened
 by the roast, fixed) is unrelated to Roth.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T01:05:26Z">2026-08-11 01:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-19T21:04:24Z">2026-08-19 21:04 UTC</time></td></tr>
     </tbody></table>
@@ -1265,7 +1265,7 @@ axial distances of an S₃-orbit, the two 6×6 generator matrices (each two
 identity, that is the true blocker to report.</p>
 <p>Env: lean-direct against main-repo oleans (worktree has none); NEVER
 <code>lake build</code>. Restore recipe in AGENTS.md / lean-environment-setup.md.</p>
-<h2>PROGRESS 2026-08-14 (PR #5020): step (i)/(ii) parameter IDENTIFIED and verified; step (iii) still open</h2>
+<h2>PROGRESS 2026-08-14 (<a href="https://github.com/litlfred/qou/pull/5020">PR #5020</a>): step (i)/(ii) parameter IDENTIFIED and verified; step (iii) still open</h2>
 <p>New sorry-free file QOU/SchurWeyl/SeminormalParam.lean.</p>
 <p>The axial-distance rational function the general construction needs is</p>
 <pre><code>a(d) = (q - q^-1) / (1 - q^(-2d))          [seminormalParam]
@@ -1298,7 +1298,7 @@ three variables. Remaining design step before the probe: fix the basis ordering 
 two DIFFERENT pairings (sigma_i pairs the 6 tableaux one way, sigma_{i+1} another) -- that
 is what makes it irreducible to 2x2 blocks, and getting it wrong makes the identity false
 rather than hard, so it must be derived, not guessed.</p>
-<h2>STEP (iii) CLOSED 2026-08-14 (PR #5020) — the size-6 orbit braid is PROVED</h2>
+<h2>STEP (iii) CLOSED 2026-08-14 (<a href="https://github.com/litlfred/qou/pull/5020">PR #5020</a>) — the size-6 orbit braid is PROVED</h2>
 <p>New sorry-free file QOU/SchurWeyl/Orbit6Braid.lean: genA_genB_braid proves
 ABA = BAB on a generic size-6 S_3-orbit. Axiom-clean.</p>
 <p>Two things made it tractable:</p>
@@ -1334,7 +1334,7 @@ bookkeeping over the tableau combinatorics, not new mathematics: the size-1 and
 size-2 orbit blocks are seminormalBlock (already proved), the size-6 braid is now
 proved, and the parameter is seminormalParam. hoefsmit_seminormal_rep is still a
 Ref'd sorry until that plumbing lands.</p>
-<h2>STEP (i) PARTIAL 2026-08-14 (PR #5020): entry->cell inverse + the two scalar cases</h2>
+<h2>STEP (i) PARTIAL 2026-08-14 (<a href="https://github.com/litlfred/qou/pull/5020">PR #5020</a>): entry->cell inverse + the two scalar cases</h2>
 <p>New sorry-free file QOU/SchurWeyl/TableauCells.lean, axiom-clean.</p>
 <p>The StandardYoungTableau structure carries bijOn (the entry map is a bijection from
 cells onto {1..|mu|}) but does not EXPOSE the inverse, and the whole construction needs
@@ -1360,7 +1360,7 @@ proof that it lands back in SYT lambda exactly in the non-adjacent case -- i.e. 
 size-2 orbit case, which is the remaining substance. Then step (ii), assembling the
 block-diagonal generator from the orbits, and only then does hoefsmit_seminormal_rep
 lose its Ref'd sorry.</p>
-<h2>STEP (i) ESSENTIALLY DONE 2026-08-14 (PR #5020): the s_k action lands</h2>
+<h2>STEP (i) ESSENTIALLY DONE 2026-08-14 (<a href="https://github.com/litlfred/qou/pull/5020">PR #5020</a>): the s_k action lands</h2>
 <p>TableauCells.lean extended, still sorry-free and axiom-clean:</p>
 <ul>
 <li>swapVal k -- the transposition of the VALUES k, k+1, an involution.</li>
@@ -1392,7 +1392,7 @@ discharging the branch explicitly with if_neg was the fix.</li>
 <p>STILL OPEN: step (ii) only -- assemble the block-diagonal generator matrix from the
 orbits (map Fin (dLambda lam) -> SYT lam, the orbit trichotomy as a decidable case split,
 and the block-diagonal assembly), then hoefsmit_seminormal_rep loses its Ref'd sorry.</p>
-<h2>CAVEAT CLOSED 2026-08-15 (PR #5020): admissibility of the swapped tableau is DERIVED</h2>
+<h2>CAVEAT CLOSED 2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5020">PR #5020</a>): admissibility of the swapped tableau is DERIVED</h2>
 <p>The hypothesis flagged in the previous entry is gone. cellOf_swapTableau_self and
 cellOf_swapTableau_succ compute cellOf of the swapped tableau (the swap exchanges the
 cells of k and k+1, both by cellOf_unique), so swapAdmissible_swapTableau derives
@@ -1507,7 +1507,7 @@ handles the scaling.</p>
 Orbit3Braid / Orbit6Braid.
 Every ORBIT-LOCAL identity is now proved: size 1 (scalars), size 2 (seminormalBlock),
 size 3 (this file), size 6 (Orbit6Braid).</p>
-<h2>SIZE-3 HYPOTHESES NOW DERIVED (same branch/PR #5062)</h2>
+<h2>SIZE-3 HYPOTHESES NOW DERIVED (same branch/<a href="https://github.com/litlfred/qou/pull/5062">PR #5062</a>)</h2>
 <p>The two hypotheses of genA_genB_braid are no longer merely stated -- Orbit3Braid.lean now
 discharges both for the actual seminormal parameters, the role seminormalParam_mul_rel
 plays for Orbit6Braid:</p>
@@ -1581,7 +1581,7 @@ correspondence after all). Anyone continuing should try far commutation next -- 
 quadratic it is likely column-local, since a far swap moves no cell the other generator
 looks at (cellOf_swapTableau_of_ne).</p>
 <hr>
-<h2>2026-08-16 — TAKEOVER of the branch backing PR #5076 (stalled-claim protocol)</h2>
+<h2>2026-08-16 — TAKEOVER of the branch backing <a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a> (stalled-claim protocol)</h2>
 <p>Owner instruction: <em>"take over 5076"</em>.</p>
 <p><strong>Staleness confirmed</strong> per AGENTS.md §2 stalled-claim takeover:</p>
 <table>
@@ -1598,11 +1598,11 @@ looks at (cellOf_swapTableau_of_ne).</p>
 </tr>
 <tr>
 <td>last commit SHA</td>
-<td><code>3a50fd4e7d6134ee9a2303fd2734f475a124b8b3</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/3a50fd4e7d6134ee9a2303fd2734f475a124b8b3"><code>3a50fd4e7d6134ee9a2303fd2734f475a124b8b3</code></a></td>
 </tr>
 <tr>
 <td>last commit</td>
-<td><em>"lean(qou-gjg6): connectivity step 3 — and the hook-length shortcut for step 4 is blocked"</em></td>
+<td><em>"lean(<a href="./">qou-gjg6</a>): connectivity step 3 — and the hook-length shortcut for step 4 is blocked"</em></td>
 </tr>
 <tr>
 <td>age</td>
@@ -1624,16 +1624,16 @@ rule the protocol is emphatic about.</p>
 commits of work against an unclaimed bean. Claiming it now.</p>
 <p><strong>Note on scope drift between bean and PR.</strong> This bean's title is the <em>size-6
 S₃-orbit Yang–Baxter identity</em>, described as the residual after the SW-4-gen
-pass. PR #5076 states that identity is <strong>done</strong> — the braid relation holds
+pass. <a href="https://github.com/litlfred/qou/pull/5076">PR #5076</a> states that identity is <strong>done</strong> — the braid relation holds
 unconditionally via three admissibility flags dispatching to seven shape
 theorems, sorry-free. So the bean title understates what the branch achieved,
 and the residual it names may already be closed. First task of the takeover is
 to establish what is actually left, rather than to resume against a stale
 description.</p>
-<p><strong>Downstream consumer, for whoever reads this next.</strong> #5205 added
+<p><strong>Downstream consumer, for whoever reads this next.</strong> <a href="https://github.com/litlfred/qou/issues/5205">#5205</a> added
 <code>QOU.BraidKnot.SeminormalEigenvalue</code>, a §3b-cond class with no instance,
 carrying the seminormal eigenvalue statement as hypotheses. Discharging it is
-<code>qou-ck0g</code> item 2, and its substrate is this branch's <code>seminormalRep</code>. So this
+<a href="../qou-ck0g/"><code>qou-ck0g</code></a> item 2, and its substrate is this branch's <code>seminormalRep</code>. So this
 work has a named dependent now.</p>
 <h2>FAR COMMUTATION PROVED GLOBALLY 2026-08-15 — two of three relations now hold</h2>
 <p>genMat_far_comm: rho(sigma_k) rho(sigma_l) = rho(sigma_l) rho(sigma_k) for |k-l| >= 2, all
@@ -1692,7 +1692,7 @@ for every row T':</p>
 <p>This is Orbit6Braid's 6x6 identity re-derived in TABLEAU indices -- which is the point:
 there is no basis correspondence to justify, so blocker 3 may be avoidable for the braid
 too, exactly as route (c) avoided it for the quadratic and far commutation.</p>
-<p>WHAT IS ACTUALLY BLOCKING, stated precisely: the ORBIT-SIZE CLASSIFICATION (bean qou-7xt3).
+<p>WHAT IS ACTUALLY BLOCKING, stated precisely: the ORBIT-SIZE CLASSIFICATION (bean <a href="../qou-7xt3/">qou-7xt3</a>).
 The row cases turn on which of s_kT, s_{k+1}T, s_{k+1}s_kT, s_ks_{k+1}T exist (each needs
 its own admissibility) and which COINCIDE. In particular s_{k+1}s_kT != s_ks_{k+1}T is
 precisely what makes an orbit size 6 rather than smaller, and the smaller orbits are the
@@ -2092,10 +2092,10 @@ s_k s_{k+1}.T     --                (c1,c2)</p>
 (hka, hla, hAl, ¬hBk) and (hka, hla, ¬hAl, hBk) are VACUOUS -- now proved, not assumed.
 (b) hDk &#x3C;-> hla and hEl &#x3C;-> hka. So genMat_braid_generic's two extra hypotheses are DERIVED
 from the leading flags; no restatement of the generic case is needed.</p>
-<p>This is also, essentially, the qou-7xt3 orbit-size classification: the orbit shape is
+<p>This is also, essentially, the <a href="../qou-7xt3/">qou-7xt3</a> orbit-size classification: the orbit shape is
 determined by which of the three pairwise conditions hold, i.e. by the comparability poset
 on {c1,c2,c3}. Three conditions true -> size 6; two -> size 3 (three positions by WHICH two);
-one -> size 2; none -> size 1. Worth folding back into qou-7xt3.</p>
+one -> size 2; none -> size 1. Worth folding back into <a href="../qou-7xt3/">qou-7xt3</a>.</p>
 <p>REMAINING: only the assembly now -- a single genMat_braid theorem dispatching on
 (hka, hla, hAl) via these iffs to the seven shape theorems, then Hecke.lift. No open
 mathematics.</p>
@@ -2301,7 +2301,7 @@ relations</strong> — it needs no representation at all. The comment names the
 seminormal-diagonalisation proof, which is <em>a</em> sufficient route, as if it were
 <em>the</em> route.</p>
 <p>Both ingredients the induction needs are already in the tree and sorry-free, in
-<code>SchurWeyl/HeckeAlgebra.lean</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SchurWeyl/HeckeAlgebra.lean"><code>SchurWeyl/HeckeAlgebra.lean</code></a>:</p>
 <ul>
 <li><code>σ_braid</code> (<code>:107</code>) — <code>σ_i σ_{i+1} σ_i = σ_{i+1} σ_i σ_{i+1}</code></li>
 <li><code>σ_commute</code> (<code>:115</code>) — far commutation, <code>j + 2 ≤ i</code></li>
@@ -2310,7 +2310,7 @@ seminormal-diagonalisation proof, which is <em>a</em> sufficient route, as if it
 #4, taking <strong>two of the four sorries off the hard root</strong> — and neither needs the
 general-λ construction, the index reindex, or any decision about <code>q</code>.</p>
 <p>This matters beyond bookkeeping: an agent reading the existing comment waits for
-the <em>harder</em> thing. Same shape as the mis-stated blockers found across <code>wpdb</code>
+the <em>harder</em> thing. Same shape as the mis-stated blockers found across <a href="../wpdb/"><code>wpdb</code></a>
 this session.</p>
 <p><strong>#3 is not provable as stated, and that is the PR's own finding.</strong> Its
 signature assumes only <code>(hq : q ≠ 0)</code>, while <code>seminormalRep</code> requires <code>0 &#x3C; q</code>
@@ -2394,7 +2394,7 @@ disjunct — and the structure needed is simply <strong>the previous adjacent in
 which any induction already holds. I had written that disjunct as a distant
 possibility rather than the obvious next thing to try, and it cost a turn.</p>
 <p><strong>The original GAP comment was wrong, as suspected.</strong> It read <em>"requires the
-seminormal diagonalisation (bean <code>qou-im9l</code> / SW-4 residual)"</em>. Nothing in the
+seminormal diagonalisation (bean <a href="../qou-im9l/"><code>qou-im9l</code></a> / SW-4 residual)"</em>. Nothing in the
 proof mentions a representation. An agent trusting it would have waited on
 <code>hoefsmit_seminormal_rep</code>, which is still open and much harder.</p>
 <p><strong>Also learned:</strong> <code>hi : i ≤ n</code> and <code>hj : j ≤ n</code> are unnecessary — the statement
@@ -2577,16 +2577,16 @@ file.</strong></li>
 </ul>
 <p>So the verification hole is closed — my changes cannot break a consumer,
 because there is none — but the same measurement <strong>tempers what the work
-buys</strong>. Nothing downstream currently consumes any of it. <code>qou-ck0g</code>'s stated
-purpose was to supply the per-mode rates <code>μ_λ(q)</code> to <code>qou-8vt2</code>'s q-heat
+buys</strong>. Nothing downstream currently consumes any of it. <a href="../qou-ck0g/"><code>qou-ck0g</code></a>'s stated
+purpose was to supply the per-mode rates <code>μ_λ(q)</code> to <a href="../qou-8vt2/"><code>qou-8vt2</code></a>'s q-heat
 kernel; that wiring <strong>does not exist yet</strong>.</p>
 <p>Concretely, this corrects an impression my own reporting could have left. When
 I wrote that closing <code>qJM_commute</code> "also closes <code>barSymJMSum_central</code> behind
 it", that was true — but both live in <em>this same file</em>, and neither reaches
 anything else in the tree. The theorems are correct, sorry-free, axiom-clean and
-compiled; their value is <strong>potential</strong>, contingent on the <code>qou-8vt2</code> wiring
+compiled; their value is <strong>potential</strong>, contingent on the <a href="../qou-8vt2/"><code>qou-8vt2</code></a> wiring
 being built.</p>
-<p>Not a defect and not a reason to stop — <code>qou-ck0g</code> explicitly framed this as
+<p>Not a defect and not a reason to stop — <a href="../qou-ck0g/"><code>qou-ck0g</code></a> explicitly framed this as
 formalisation groundwork. But "one GAP closed" should be read as <em>one GAP
 closed in a leaf module</em>, not as unblocking live compute.</p>
 <h3>Both under-hypothesised signatures answered by the owner (2026-08-17)</h3>
@@ -2644,25 +2644,25 @@ cellular/Specht theory. Nothing claims it true; nothing claims it false.</p>
 surviving only on <code>barSymJMSum_block_eigenvalue</code>. File sorries <strong>2 → 1</strong>.</p>
 <p><strong>What this does not buy.</strong> The module is still a leaf (imported only by
 <code>QOU.lean</code>); nothing consumes either theorem. Closing statement debt does not
-make the remaining gap smaller — <code>hoefsmit_seminormal_rep</code> (bean <code>qou-im9l</code>)
+make the remaining gap smaller — <code>hoefsmit_seminormal_rep</code> (bean <a href="../qou-im9l/"><code>qou-im9l</code></a>)
 is untouched and is still the blocker for the one surviving sorry.</p>
 <h2>CLOSED (2026-08-19) — residual discharged upstream</h2>
 <p>The stated residual (the general-lambda <code>hoefsmit_seminormal_rep</code> sorry, incl. the
 size-6 S3-orbit Yang-Baxter identity) is gone: <code>Orbit3Braid.lean</code> +
 <code>Orbit6Braid.lean</code> + <code>HoefsmitRepGeneral.lean</code> are all sorry-free on main
-(merged #5279 / #5282 under qou-im9l). Measured 2026-08-19: 0 sorries across all
+(merged <a href="https://github.com/litlfred/qou/issues/5279">#5279</a> / <a href="https://github.com/litlfred/qou/issues/5282">#5282</a> under <a href="../qou-im9l/">qou-im9l</a>). Measured 2026-08-19: 0 sorries across all
 22 SchurWeyl files.</p>
 <p>The two hypothesis-scoping findings this bean recorded were both acted on and
 one of them was superseded:</p>
 <ul>
 <li><code>barSymJMSum_central</code> += <code>q.qi = 1</code> — landed, still correct.</li>
 <li><code>barSymJMSum_block_eigenvalue</code>'s <code>q != 0</code> -> <code>0 &#x3C; q and q != 1</code> — landed, then
-<strong>narrowed further and partly reversed</strong> by #5290: the proved form takes
+<strong>narrowed further and partly reversed</strong> by <a href="https://github.com/litlfred/qou/issues/5290">#5290</a>: the proved form takes
 <code>q != 0 and q^2 != 1</code> (over R exactly <em>not a root of unity</em>), which is WEAKER
 than <code>0 &#x3C; q and q != 1</code> and admits negative q. The re-scope this bean made was
 sound but overshot.</li>
 <li>A defect this bean did NOT catch: the same statement was <strong>false at N = 0</strong>.
-See qou-t8qh / #5290, <code>barSymJMSum_block_eigenvalue_zero_false</code>.</li>
+See <a href="../qou-t8qh/">qou-t8qh</a> / <a href="https://github.com/litlfred/qou/issues/5290">#5290</a>, <code>barSymJMSum_block_eigenvalue_zero_false</code>.</li>
 </ul>
 <h2>Arc review 2026-08-19 — step 4 was built AFTER the arc closed, and is dropped</h2>
 <p>I resumed this branch 627 commits behind main and wrote connectivity <strong>step 4</strong>
@@ -2672,21 +2672,21 @@ re-baselining. It compiled, was sorry-free and axiom-clean — and was
 130 lines is in this session's scratchpad only.</p>
 <p><strong>What had already landed:</strong></p>
 <ul>
-<li><code>exists_swapAdmissible_of_one_lt_card</code> (#5266, <code>SytAdmissible.lean</code>) closes
+<li><code>exists_swapAdmissible_of_one_lt_card</code> (<a href="https://github.com/litlfred/qou/issues/5266">#5266</a>, <code>SytAdmissible.lean</code>) closes
 the same gap by an <strong>anti-diagonal</strong> argument: an inadmissible step keeps
 the cells adjacent, so <code>i + j</code> rises by exactly one, forcing
 <code>entry i j = i + j + 1</code>. No shape classification, no tableau constructed.
 That author explicitly considered and rejected my route — <em>"needs a proof
 that a single row/column has exactly one SYT ... both real work, and neither
 is needed."</em></li>
-<li><code>hoefsmit_seminormal_rep</code> is <strong>PROVED</strong> (#5279/#5282, moved to
+<li><code>hoefsmit_seminormal_rep</code> is <strong>PROVED</strong> (<a href="https://github.com/litlfred/qou/issues/5279">#5279</a>/#5282, moved to
 <code>HoefsmitRepGeneral.lean</code>). The sorry is gone, not relocated.</li>
 <li><strong>SchurWeyl now has ZERO code-level sorries.</strong></li>
 </ul>
-<p><strong>Mine was the third copy, and the second to be rejected as one.</strong> #5282 had
+<p><strong>Mine was the third copy, and the second to be rejected as one.</strong> <a href="https://github.com/litlfred/qou/issues/5282">#5282</a> had
 already shipped a <code>SytRigidity.lean</code> with a lemma of the <em>same name</em>
 (<code>exists_admissible_of_ne</code>); the consolidation commit (45817bf516) dropped it
-as duplicating #5266 by ~30 minutes. I reproduced that outcome a day later.</p>
+as duplicating <a href="https://github.com/litlfred/qou/issues/5266">#5266</a> by ~30 minutes. I reproduced that outcome a day later.</p>
 <p><strong>Correcting my own note in this bean.</strong> I recorded, at step 3: <em>"DO NOT try
 to get this from the hook-length formula — <code>dimHLF_single</code> gives the right
 NUMBER on the wrong SIDE of an open theorem; citing it would be
@@ -2705,8 +2705,8 @@ not the Lean — it was starting work from a 4-day-old branch state. Both the
 supersession <em>and</em> the stale HLF note would have been caught by one
 <code>git log origin/main -- &#x3C;dir></code> before the first edit. On resuming any branch,
 re-baseline against main <strong>before</strong> coding, not before pushing.</p>
-<p><strong>Where the arc actually stands:</strong> <code>qou-gjg6</code>, <code>qou-im9l</code>, <code>qou-t8qh</code> all
-completed. The one live item is <strong><code>qou-jfr8</code></strong> (irreducibility + pairwise
+<p><strong>Where the arc actually stands:</strong> <a href="./"><code>qou-gjg6</code></a>, <a href="../qou-im9l/"><code>qou-im9l</code></a>, <a href="../qou-t8qh/"><code>qou-t8qh</code></a> all
+completed. The one live item is <strong><a href="../qou-jfr8/"><code>qou-jfr8</code></a></strong> (irreducibility + pairwise
 inequivalence via <code>AlgHom.range = top</code>), claimed and actively moving — its
 last commit was ~1.4 h ago. Mechanical, single-owner; not an overlap
 candidate. Its remaining piece is pairwise inequivalence

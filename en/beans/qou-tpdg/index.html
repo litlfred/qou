@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T11:48:55Z">2026-09-05 11:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T10:54:55Z">2026-11-22 10:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-09-05 — measured, fixed, verified. PR #6827</h2>
-<p><code>scripts/lean-library-sweep.py</code> is the gate AGENTS.md adopted TODAY for any
+<h2>2026-09-05 — measured, fixed, verified. <a href="https://github.com/litlfred/qou/pull/6827">PR #6827</a></h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> is the gate AGENTS.md adopted TODAY for any
 branch touching <code>.lean</code>, and in this container it was measuring itself.</p>
 <p><strong>The mechanism (the reusable part).</strong> Lean commits to the FIRST <code>LEAN_PATH</code>
 root containing the module's TOP-LEVEL NAMESPACE DIRECTORY and never consults a
@@ -1253,15 +1253,15 @@ almost nothing while looking greener.</p>
 Safety verified not argued: the real tree's 2660 oleans snapshotted by inode,
 size and mtime before and compared after — IDENTICAL on all 2660.</p>
 <p><strong>Bonus:</strong> <code>QOU.Braiding.SkeinNormalisation</code> reports <code>ok</code>, an independent
-confirmation of the file merged in #6820.</p>
+confirmation of the file merged in <a href="https://github.com/litlfred/qou/issues/6820">#6820</a>.</p>
 <p><strong>Still open / not done.</strong> The AGENTS.md <code>lean</code>-direct recipe carries the same
 overlay-masking trap (<code>LEAN_PATH="$SP/oleans:$LP"</code>, overlay first) and is NOT
 edited here — changing the primary Lean verification guidance is not a passing
-change. And <code>scripts/lean-content-sweep.sh</code> was not audited for the same
+change. And <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> was not audited for the same
 LEAN_PATH defect.</p>
 <h2>2026-09-05 (cont.) — the SIBLING gate had the same pair, plus two more</h2>
-<p><code>scripts/lean-content-sweep.sh</code> delegates its whole LEAN_PATH + shadow build to
-<code>scripts/lean-shadow-verify.sh</code>, which carried BOTH defects (root-only package
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> delegates its whole LEAN_PATH + shadow build to
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a>, which carried BOTH defects (root-only package
 glob; real <code>cp -a</code>) plus two of its own:</p>
 <ol start="3">
 <li><strong>The documented <code>SHADOW=&#x3C;dir></code> reuse path never created its directory</strong> —
@@ -1286,7 +1286,7 @@ is new is the quantification, and that the Python sweep carries no such comment
 rebuilt, target clean; real tree's 2660 oleans IDENTICAL in inode, size and
 mtime before/after. Disk moved 1 MB across the run.</p>
 <h2>2026-09-05 — 🛑 REVIEW CORRECTION: my defect-1 claim was one container generalised</h2>
-<p>The sweep scripts' author reviewed #6827 and caught a real over-claim. On THEIR
+<p>The sweep scripts' author reviewed <a href="https://github.com/litlfred/qou/issues/6827">#6827</a> and caught a real over-claim. On THEIR
 container the ROOT mathlib tree is FINE:</p>
 <p>ROOT,  their container: Tactic.olean 68040 B, Data/Real/Basic 785328 B, 6990 oleans
 PAPER, their container: Tactic.olean 68040 B, Data/Real/Basic 785328 B, 3477 oleans</p>
@@ -1322,11 +1322,11 @@ BECAUSE they got it wrong first: their initial shell version wrote into a
 SPARSE shadow, Lean masked the real tree, and the comment is what they left
 after debugging it. So the credit note was right and the three-way measurement
 is the evidence that comment never had.</p>
-<p><strong>Overlap settled:</strong> main carries their LIB generalisation (#6830) plus 14
+<p><strong>Overlap settled:</strong> main carries their LIB generalisation (<a href="https://github.com/litlfred/qou/issues/6830">#6830</a>) plus 14
 content-block and 1 UGB fix; I have merged the LIB half and nothing further
-conflicts. They are explicitly NOT merging #6827 — it is mine to land.</p>
+conflicts. They are explicitly NOT merging <a href="https://github.com/litlfred/qou/issues/6827">#6827</a> — it is mine to land.</p>
 <h2>2026-09-06 — full content sweep run to completion: 938 swept, 8 RED, 0 corpus defects</h2>
-<p>Retires the 'Not claimed' line in #6827's body. Three separate results:</p>
+<p>Retires the 'Not claimed' line in <a href="https://github.com/litlfred/qou/issues/6827">#6827</a>'s body. Three separate results:</p>
 <ol>
 <li><strong>Scope</strong>: the sweep is <strong>938</strong> files, not 261. AGENTS.md carried the
 pre-coverage-fix population (the <code>import QOU</code> filter reaches 262 of 938).
@@ -1342,7 +1342,7 @@ scripts/lean-build-bg.sh, re-fired by this session's compaction, ran lake build
 concurrently. Read naively the diff accuses this PR's own fix of write-through.
 Methodology: quiesce the SessionStart build before trusting that invariant.</li>
 </ol>
-<p>BONUS: that background lake build <strong>independently confirms #6909</strong> from the
+<p>BONUS: that background lake build <strong>independently confirms <a href="https://github.com/litlfred/qou/issues/6909">#6909</a></strong> from the
 canonical path — sole failure in 6459 modules, same six source positions — on a
 branch carrying no .lean change.</p>
 <p>Also corrected: this PR's body called an earlier '8 REDs' set 'artifacts of that
@@ -1351,7 +1351,7 @@ is unestablished and most likely wrong.</p>
 <p>Audit: docs/audits/2026-09-06-full-content-sweep-938-and-the-cache-gap.md</p>
 <h2>2026-09-08 — first full QOU run since the fixes: 0 RED, and two things the summary line hides</h2>
 <p>Ran <code>scripts/lean-library-sweep.py --package QOU</code> on this container after editing
-nine <code>QOU/Archimedean/*</code> modules (bean <code>qou-w3eg</code>). Verdict line:</p>
+nine <code>QOU/Archimedean/*</code> modules (bean <a href="../qou-w3eg/"><code>qou-w3eg</code></a>). Verdict line:</p>
 <pre><code>=== library sweep: 539 ok, 0 RED, 0 TIMEOUT + 10 UNVERIFIED (NOT failing),
     31 skipped (dependency red), 961s ===
 library modules 2787 | source-changed 161 | never built (new) 276
@@ -1408,7 +1408,7 @@ audit:</p>
 </table>
 <p>Verified absent from <strong>every</strong> mathlib olean tree in the container (<code>find -path '*/mathlib/Mathlib/&#x3C;m>.olean'</code> → 0 copies each).</p>
 <p><strong>Do not read this as a retraction of that audit.</strong> Its three targets are also
-absent here, because <code>scripts/lean-restore-gap-oleans.sh</code> has not been run in
+absent here, because <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-restore-gap-oleans.sh"><code>scripts/lean-restore-gap-oleans.sh</code></a> has not been run in
 this container — so this run says nothing about whether the restore works. The
 correction is to the audit's <em>scope</em>, not its result: "closed" is closed for
 content blocks, and the library sweep needs four more targets nobody has seeded.</p>
@@ -1421,14 +1421,14 @@ exit 139 and zero output). Six more cones, not yet diagnosed to a specific
 truncated file. Container-scoped like everything else here.</p>
 <h2>2026-09-11 — RETRACTING two things from my 2026-09-08 entry above</h2>
 <p>Both are mine, both were inferred rather than measured, and a sibling session
-(<code>qou-ed8a</code> / <code>qou-g5sp</code>, commits <code>ef2e7d9d710</code>, <code>61d93c97ff0</code>, <code>9df38bc4548</code>)
+(<a href="../qou-ed8a/"><code>qou-ed8a</code></a> / <a href="../qou-g5sp/"><code>qou-g5sp</code></a>, commits <a href="https://github.com/litlfred/qou/commit/ef2e7d9d710"><code>ef2e7d9d710</code></a>, <a href="https://github.com/litlfred/qou/commit/61d93c97ff0"><code>61d93c97ff0</code></a>, <a href="https://github.com/litlfred/qou/commit/9df38bc4548"><code>9df38bc4548</code></a>)
 independently named the move on the same day: <em>"a property inferred from a
 neighbour instead of measured on the thing itself."</em></p>
 <h3>1. The six <code>signal 11</code> modules — attribution WITHDRAWN</h3>
 <p>I wrote that they are <em>"the truncated-olean class already on the record"</em>. I did
 not measure that on any of the six. I matched a symptom (SIGSEGV) to a cone I had
 diagnosed earlier in a different area and carried the attribution across.</p>
-<p>The sibling refuted the structurally identical inference the same day: <code>#7124</code>'s
+<p>The sibling refuted the structurally identical inference the same day: <a href="https://github.com/litlfred/qou/issues/7124"><code>#7124</code></a>'s
 audit had listed the <code>QOU.Hecke*</code> H4 cluster as <em>"the same H4 family a sibling
 measured as SIGSEGV"</em>, and both members then compiled <strong>clean</strong> — <code>HeckeH4BlockMap211</code>
 ok in 1049 s, <code>HeckeH4BlockMap31</code> ok in 974 s. Whatever was measured elsewhere did
@@ -1443,9 +1443,9 @@ distinguish it.</p>
 <p><strong>So the standing claim is only:</strong> six modules were killed by signal 11 under a
 3-job sweep in this container, cause unmeasured. Re-running them alone
 (<code>--jobs 1</code>) is what would settle it, and that is the sibling's in-flight work on
-<code>qou-ed8a</code> — not duplicated here.</p>
+<a href="../qou-ed8a/"><code>qou-ed8a</code></a> — not duplicated here.</p>
 <h3>2. "Four more targets nobody has seeded" — STALE, by hours</h3>
-<p>That clause was wrong when written. <code>beec4c420ef</code> landed
+<p>That clause was wrong when written. <a href="https://github.com/litlfred/qou/commit/beec4c420ef"><code>beec4c420ef</code></a> landed
 <a href="scripts/lean-build-mathlib-gap-cone.py"><code>scripts/lean-build-mathlib-gap-cone.py</code></a>
 the same day: it builds missing Mathlib oleans <strong>from source</strong> (79 modules,
 188 s, 57 MB for its cone) and is additive by construction. One of my four —
@@ -1467,7 +1467,7 @@ module into the <em>mathlib</em> destination tree; the Mathlib modules actually 
 <code>RingTheory.SimpleRing.Matrix</code>) are never reached. Same on all three.</p>
 <p>The premise is fine — Mathlib <strong>sources are present</strong> here (6996 <code>.lean</code> against
 3472 oleans), so these are buildable gaps, not container limits, exactly as
-<code>beec4c420ef</code> argues. The difference from the case it was written for is that my
+<a href="https://github.com/litlfred/qou/commit/beec4c420ef"><code>beec4c420ef</code></a> argues. The difference from the case it was written for is that my
 seeds have <strong>no olean of their own</strong> (they are in the sweep's dirty closure),
 which is what appears to put the seed into the missing set.</p>
 <p>Not fixed here: it is a sibling's script on a sibling's live bean, and the
@@ -1478,7 +1478,7 @@ repro.</p>
 and named a second hypothesis — <code>--jobs 3</code> contention under memory pressure —
 closing with <em>"my run cannot distinguish it."</em> This run distinguishes it, on two
 <strong>different</strong> modules, and the answer is neither hypothesis.</p>
-<p>Hit while verifying #7281 (<code>qou-qqm4</code>), <code>--only-exact QOU.Mass.ProductionChainBondProduct</code>:</p>
+<p>Hit while verifying <a href="https://github.com/litlfred/qou/issues/7281">#7281</a> (<a href="../qou-qqm4/"><code>qou-qqm4</code></a>), <code>--only-exact QOU.Mass.ProductionChainBondProduct</code>:</p>
 <pre><code>[2/12] UNVERIFIED  QOU.Mass.StrandLayoutForcesChain        (killed by signal 11)
 [5/12] UNVERIFIED  QOU.MathlibExt.DisjointBlockTraceLaw    (killed by signal 11)
 </code></pre>
@@ -1544,7 +1544,7 @@ module. That module was <strong>skipped</strong>, cascaded from the two segfault
 line reads <code>0 RED</code>. An agent quoting that summary as its Phase-4 Lean gate reports a
 green for a module the gate never looked at. That is a <strong>false-green channel in the
 documented gate</strong>, not merely a mislabel.</p>
-<p>Workaround used for #7281, and it is general: build the cone by hand into a
+<p>Workaround used for <a href="https://github.com/litlfred/qou/issues/7281">#7281</a>, and it is general: build the cone by hand into a
 persistent <code>--shadow</code>, in dependency order, with lean-direct <code>-o</code>. All seven cone
 modules exit 0, then the target compiles against them — exit 0, 0 errors, 0 warnings,
 and <code>#print axioms</code> clean on all four theorems.</p>
@@ -1553,8 +1553,8 @@ is an owner call under the 2026-09-07 ASK-BEFORE-CHANGING directive.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-21 (thread "Fix Lean tooling beans")</h2>
-<p>Label/cascade half done on PR #8928 (draft), commit b7b78c6e36: skipped split into SKIPPED (behind RED) and BLOCKED (not judged), VERDICT line, exit 8 = INCOMPLETE. Tested with a fake lean (RED / INCOMPLETE / GREEN). Owner-authorised via the coordinator dispatch "Both - dispatch siblings". Close when #8928 merges.</p>
-<p>Merged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
+<p>Label/cascade half done on <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (draft), commit b7b78c6e36: skipped split into SKIPPED (behind RED) and BLOCKED (not judged), VERDICT line, exit 8 = INCOMPLETE. Tested with a fake lean (RED / INCOMPLETE / GREEN). Owner-authorised via the coordinator dispatch "Both - dispatch siblings". Close when <a href="https://github.com/litlfred/qou/issues/8928">#8928</a> merges.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
 
 
 </section>

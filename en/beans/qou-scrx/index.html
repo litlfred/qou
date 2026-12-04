@@ -1225,7 +1225,7 @@ domain.</p>
 <li><code>content/quantum-observable-universe/lean/QOU/scratch_pmass.lean</code> (20 lines)</li>
 <li><code>content/quantum-observable-universe/lean/QOU/scratch_skein.lean</code> (29 lines)</li>
 </ul>
-<p>Both were added in the <strong>same</strong> commit, <code>b4a0dc7138</code> (2026-08-29,
+<p>Both were added in the <strong>same</strong> commit, <a href="https://github.com/litlfred/qou/commit/b4a0dc7138"><code>b4a0dc7138</code></a> (2026-08-29,
 <em>"fix(coulomb-charge): Q is the STRONG coefficient"</em>), which is not about
 either subject — the shape of a scratch file left behind rather than authored.</p>
 <h2>Why it matters</h2>
@@ -1334,13 +1334,13 @@ first (below), then delete the scratch, then lower the baseline.</p>
 <ol>
 <li><strong>Delete <code>scratch_pmass.lean</code></strong> — true duplicate, 0 importers. Removes 1 of
 the 6 collisions; baseline 57 → 56.</li>
-<li><strong>Do not touch <code>scratch_skein.lean</code></strong> until <code>qou-skgn</code> (filed separately) is
+<li><strong>Do not touch <code>scratch_skein.lean</code></strong> until <a href="../qou-skgn/"><code>qou-skgn</code></a> (filed separately) is
 resolved, because the canonical module it collides with has its own defect.</li>
 <li>The "lower the baseline toward 51" figure above assumed six safe deletions.
 Only one is safe today. <strong>51 is not reachable yet.</strong></li>
 </ol>
 <p>Still true and unchanged: 0 importers on both; both added in the same unrelated
-commit <code>b4a0dc7138</code>; the gate is red at 63 on <code>origin/main</code> itself, so no branch
+commit <a href="https://github.com/litlfred/qou/commit/b4a0dc7138"><code>b4a0dc7138</code></a>; the gate is red at 63 on <code>origin/main</code> itself, so no branch
 that merely rebases is responsible for it.</p>
 <hr>
 <h2>SECOND CORRECTION 2026-08-30 — it is 8 colliding FQNs, not 3, and both my errors were the same mistake</h2>
@@ -1420,7 +1420,7 @@ floor is <strong>55</strong>, not 51.</p>
 <p><strong>Unchanged, and still the reason not to delete <code>scratch_skein</code> yet:</strong> it states
 a <em>different</em> proposition from its twin (hadron-restricted, closer to the
 narrative), and the canonical module it collides with has its own defect —
-<code>qou-skgn</code>. Deleting <code>scratch_pmass</code> is safe now; <code>scratch_skein</code> waits on that
+<a href="../qou-skgn/"><code>qou-skgn</code></a>. Deleting <code>scratch_pmass</code> is safe now; <code>scratch_skein</code> waits on that
 bean.</p>
 <hr>
 <h2>2026-09-02 — RESOLVED, and this bean's count was stale by 4</h2>
@@ -1433,7 +1433,7 @@ both from <code>scratch_skein.lean</code>:</p>
 <li><code>QOU.Torsion.skein_generation</code></li>
 </ul>
 <p><strong><code>scratch_pmass.lean</code> no longer collides at all.</strong> It was namespaced one level
-deeper — <code>QOU.Substrate.ProtonMassSubstrateIdentity.Scratch</code> — by the <code>qou-kfcl</code>
+deeper — <code>QOU.Substrate.ProtonMassSubstrateIdentity.Scratch</code> — by the <a href="../qou-kfcl/"><code>qou-kfcl</code></a>
 fix, and its own header comment records why. So this bean's collision table is
 stale by 4: three FQNs × 2 files became one FQN pair.</p>
 <p>That changes the <em>justification</em> for deleting <code>scratch_pmass.lean</code>, not the
@@ -1442,21 +1442,21 @@ conclusion. It is still debris and still goes — a hardcoded
 <code>h_F : F_Bor q_0 = 4.469…</code> hypothesis hands it the very number it checks. But
 deleting it is <strong>hygiene, not a gate fix</strong>, and should not be reported as
 recovering collisions.</p>
-<h3>The conflict with <code>qou-skgn</code>, resolved by doing the work rather than choosing</h3>
-<p>This bean said <em>"Delete both files."</em> <code>qou-skgn</code> said <strong>do not</strong> delete
+<h3>The conflict with <a href="../qou-skgn/"><code>qou-skgn</code></a>, resolved by doing the work rather than choosing</h3>
+<p>This bean said <em>"Delete both files."</em> <a href="../qou-skgn/"><code>qou-skgn</code></a> said <strong>do not</strong> delete
 <code>scratch_skein.lean</code> — it was the corpus's only hadron-restricted statement of
 the claim.</p>
 <p>Both are now satisfied, because <code>scratch_skein.lean</code>'s content was <strong>preserved
 and upgraded</strong> before deletion. On inspection its <code>hadron_is_polynomial</code> field
 <em>was</em> the conclusion and <code>skein_generation</code> merely projected it — the same
-self-assuming defect <code>qou-skgn</code> is about, only hadron-restricted. The one thing
+self-assuming defect <a href="../qou-skgn/"><code>qou-skgn</code></a> is about, only hadron-restricted. The one thing
 worth keeping was the <code>Hadron : Skein → Prop</code> quantifier.</p>
 <p>So <code>QOU/Torsion/skein_generation.lean</code> now carries <code>HadronSkeinResolution</code> —
 hadron-relative <code>base</code> and <code>resolve</code> (the resolution must <em>produce</em> hadrons, or
 the induction could leave the class) — and derives <code>skein_generation_hadron</code>,
 the narrative's actual sentence: <em>"every <strong>hadron</strong> admits a terminal Skein
 resolution into a finite polynomial"</em>. Derived, not projected.</p>
-<p>That is route (3)'s hadron half from <code>qou-skgn</code>, and it makes the scratch file
+<p>That is route (3)'s hadron half from <a href="../qou-skgn/"><code>qou-skgn</code></a>, and it makes the scratch file
 strictly redundant.</p>
 <h3>Result</h3>
 <ul>
@@ -1467,9 +1467,9 @@ strictly redundant.</p>
 </ul>
 <h3>Still open</h3>
 <p>The <code>ℤ[q^{±1}]</code> coefficient ring — <code>R</code> is still an arbitrary <code>CommRing</code>. That
-is the remaining half of <code>qou-skgn</code> route (3), recorded in the module docstring.</p>
+is the remaining half of <a href="../qou-skgn/"><code>qou-skgn</code></a> route (3), recorded in the module docstring.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-cr3v</code> (work-plan reorganisation 2026-10-04). Evidence: same 6 FQN collisions from two scratch_*.lean files
+<p>Duplicate of <a href="../qou-cr3v/"><code>qou-cr3v</code></a> (work-plan reorganisation 2026-10-04). Evidence: same 6 FQN collisions from two scratch_*.lean files
 Content is untouched; only this work item is closed.</p>
 
 

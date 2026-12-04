@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What</h2>
 <p>Discharge the one open input of <code>QOU/Mass/LevelSelectionLogarithmic.lean</code>
-(formalized as the conditional GAP-A-3 result in PR #3568, open at time of
+(formalized as the conditional GAP-A-3 result in <a href="https://github.com/litlfred/qou/pull/3568">PR #3568</a>, open at time of
 seeding): the §3b conjecture class
 <code>TowerGeometricLowerBound</code> — a super-exponential (a fortiori geometric)
 <strong>lower bound</strong> on the branched tower weight</p>
@@ -1232,7 +1232,7 @@ outright.</p>
 <ul>
 <li><strong>Numerically verified, NOT proved.</strong> Exact-integer, k≤10: successive ratios
 strictly increasing (1.38→2.88, super-exponential / factorial class); q₀
-preserves the class. Witness: <code>computations/deltalambda/wlambda-wstd-growth-bound.witness.json</code>
+preserves the class. Witness: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda-wstd-growth-bound.witness.json"><code>computations/deltalambda/wlambda-wstd-growth-bound.witness.json</code></a>
 (probe <code>wlambda_wstd_growth_bound_probe.py</code>).</li>
 <li><strong>Faithful Lean proof = Mathlib gap.</strong> Needs SYT + skew-tableau (<code>f^{λ/μ}</code>) +
 Plancherel-measure infrastructure that is not in Mathlib in usable form —
@@ -1263,10 +1263,10 @@ version needs <code>d_q</code>/<code>[k]_q!</code>; but the downstream theorem i
 substrate.</p>
 <h2>Files / anchors</h2>
 <ul>
-<li>Lean (conditional, PR #3568 — open at seeding, not yet on <code>main</code>): <code>content/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean</code></li>
-<li>Structural note: <code>docs/audits/2026-07-11-wlambda-level-selection-log-structural.md</code></li>
-<li>Keystone cross-link (C8 gate): <code>docs/audits/2026-07-11-keystone-wlambda-superexp-necessary-condition.md</code></li>
-<li>Probe + witness: <code>computations/deltalambda/wlambda_wstd_growth_bound_probe.py</code></li>
+<li>Lean (conditional, <a href="https://github.com/litlfred/qou/pull/3568">PR #3568</a> — open at seeding, not yet on <code>main</code>): <code>content/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean</code></li>
+<li>Structural note: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-wlambda-level-selection-log-structural.md"><code>docs/audits/2026-07-11-wlambda-level-selection-log-structural.md</code></a></li>
+<li>Keystone cross-link (C8 gate): <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-keystone-wlambda-superexp-necessary-condition.md"><code>docs/audits/2026-07-11-keystone-wlambda-superexp-necessary-condition.md</code></a></li>
+<li>Probe + witness: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_wstd_growth_bound_probe.py"><code>computations/deltalambda/wlambda_wstd_growth_bound_probe.py</code></a></li>
 </ul>
 <h2>Definition of done</h2>
 <p><code>TowerGeometricLowerBound (w_std) r c</code> has a <strong>proved</strong> instance (sorry-free) for
@@ -1281,7 +1281,7 @@ genuine derivation; not a fit.</p>
 <p>and its right-hand side is exactly the Plancherel expectation <code>w_std(k)</code> this bean is about
 (weights <code>(f^λ)²/k!</code>). Until today that theorem carried an <code>[RSKIdentitiesContext]</code> hypothesis
 with <strong>no instance anywhere in the corpus</strong>, so it could not be applied at any concrete k.
-<code>QOU.Mathlib.SkewBranchingTwoOne.rskIdentitiesContextInstance</code> (bean <code>qou-b21r</code>, PR #6363)
+<code>QOU.Mathlib.SkewBranchingTwoOne.rskIdentitiesContextInstance</code> (bean <a href="../qou-b21r/"><code>qou-b21r</code></a>, <a href="https://github.com/litlfred/qou/pull/6363">PR #6363</a>)
 discharges that class, so <code>c8_superexp k hk</code> now applies for every k ≥ 3.</p>
 <p><strong>What I have NOT checked, and am not claiming:</strong> whether <code>k!/(9·I(k))</code> is super-exponential in
 the sense <code>TowerGeometricLowerBound</code> demands, and whether the algebra from there to
@@ -1298,7 +1298,7 @@ existed only in docstrings. <code>QOU.Mass.WStd.wStd</code> is now the definitio
 <p><strong>2. The square bound is unconditional.</strong> <code>BindingGevreyHalf.wstd_superexp_sq</code> proves
 <code>k!/(81·2^k) ≤ w_std(k)²</code> from two hypotheses its own docstring calls 'the open combinatorial
 core'. Both are now theorems: (A) <code>Σ f g = k!/3</code> is <code>branching_two_one_holds</code> (bean
-<code>qou-b21r</code>, PR #6363); (C) <code>Σ g ≤ I(k)</code> is <code>skew_le_straight</code> + <code>sum_dimSYT_eq_involution</code>,
+<a href="../qou-b21r/"><code>qou-b21r</code></a>, <a href="https://github.com/litlfred/qou/pull/6363">PR #6363</a>); (C) <code>Σ g ≤ I(k)</code> is <code>skew_le_straight</code> + <code>sum_dimSYT_eq_involution</code>,
 already unconditional. So <code>wStd_sq_lower k (hk : 3 ≤ k)</code> carries <strong>no hypotheses but k ≥ 3</strong>.</p>
 <p><strong>3. <code>TowerGeometricLowerBound wStd r c</code> is FALSE for every r, c — proved, not searched.</strong>
 <code>not_towerGeometricLowerBound_wStd</code>. The class demands <code>c·r^k ≤ w k</code> for EVERY k; at k = 0 that
@@ -1322,8 +1322,8 @@ it needs the six values w_std(3)…w_std(8), a finite computation not done here.
 <li><strong><code>LevelSelectionLogarithmic.lean</code>'s stated blocker is wrong.</strong> It says a faithful proof
 'needs SYT + skew-tableau + Plancherel-measure Mathlib infrastructure that does not yet exist
 (a multi-session build)'. It did not: the square bound was already in the corpus, waiting on
-two SYT identities that turned out not to need RSK. Same mis-diagnosis class as <code>qou-jlam</code>
-and <code>qou-b21r</code> — that is now three.</li>
+two SYT identities that turned out not to need RSK. Same mis-diagnosis class as <a href="../qou-jlam/"><code>qou-jlam</code></a>
+and <a href="../qou-b21r/"><code>qou-b21r</code></a> — that is now three.</li>
 </ul>
 <h2>2026-08-31 (later) — threshold lowered 9 → 3, and my own stated remedy was wrong</h2>
 <p><code>wStd_geometric_from_three</code>: <code>(1/30)·(√2)^k ≤ w_std(k)</code> for <strong>k ≥ 3</strong>, sorry-free, axioms clean.
@@ -1390,7 +1390,7 @@ that cannot be satisfied. Thresholding turns the conjecture into a theorem.</p>
 <tr>
 <td>beans / docs</td>
 <td>5</td>
-<td><code>wsxl</code>, <code>qou-x66y</code>, <code>qou-mcgt</code>, 2026-07-11 audit, 2026-07-13 coordination ledger</td>
+<td><a href="./"><code>wsxl</code></a>, <a href="../qou-x66y/"><code>qou-x66y</code></a>, <a href="../qou-mcgt/"><code>qou-mcgt</code></a>, 2026-07-11 audit, 2026-07-13 coordination ledger</td>
 </tr>
 </tbody>
 </table>

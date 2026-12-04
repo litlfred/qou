@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T01:38:04Z">2026-08-25 01:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:40Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found during the probe/derived-tower C→D drain (PR #5739), while acting on the
-warning in <code>qou-4bq3</code> that the detector's list is a floor rather than a census.
-Companion to <code>qou-4bq3</code> (the <code>re.I</code> <code>C_</code>→<code>c_</code> classifier collision) — that one
+<p>Found during the probe/derived-tower C→D drain (<a href="https://github.com/litlfred/qou/pull/5739">PR #5739</a>), while acting on the
+warning in <a href="../qou-4bq3/"><code>qou-4bq3</code></a> that the detector's list is a floor rather than a census.
+Companion to <a href="../qou-4bq3/"><code>qou-4bq3</code></a> (the <code>re.I</code> <code>C_</code>→<code>c_</code> classifier collision) — that one
 is about <em>false skips</em>, this one is about <em>sites never listed at all</em>.</p>
 <h2>Two distinct blind spots, both confirmed by hand</h2>
 <p><strong>1. The direct spelling <code>sqrt(q)/(q+1)</code> is not matched.</strong>
@@ -1238,8 +1238,8 @@ that "in a file still wholly on C a square root is expected and is <code>scan()<
 business". That reasoning has a hole: it assumes <code>scan()</code> SEES the file. When
 the file's <code>z</code> uses spelling 1, <code>scan()</code> misses it, <code>scan_closed_forms()</code> skips
 it by design, and the file is invisible to <strong>both</strong> halves of the audit.</p>
-<h2>Three instances, read and confirmed (none in PR #5739's assigned set)</h2>
-<p><code>computations/deltalambda/mirror_split_milnor_one_third_probe.py:127-131</code> —
+<h2>Three instances, read and confirmed (none in <a href="https://github.com/litlfred/qou/pull/5739">PR #5739</a>'s assigned set)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_milnor_one_third_probe.py#L127"><code>computations/deltalambda/mirror_split_milnor_one_third_probe.py:127-131</code></a> —
 the clearest case, and it demonstrates both blind spots at once:</p>
 <pre><code>z = mp.sqrt(q0) / (q0 + 1)                                    # unlabelled z_C
 f_nn = (q0 ** mp.mpf("1.5") - q0**3 - q0**2 + q0 + 1) / (q0 * (q0 + 1))
@@ -1248,7 +1248,7 @@ f_pn = (q0 ** mp.mpf("1.5") - (q0 + 1) * (q0**2 - 1) / 2) / (q0 * (q0 + 1))
 <p>Those <code>q0 ** 1.5</code> terms are <strong>exactly</strong> the half-integer fingerprint
 <code>scan_closed_forms</code> exists to catch, in <code>f_pp</code>/<code>f_pn</code>/<code>f_nn</code> bond weights. Both
 halves of the audit miss them. No comment names a convention anywhere.</p>
-<p><code>computations/probes/pauli_young_spin_isospin_delta_lambda_probe.py:301</code> —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pauli_young_spin_isospin_delta_lambda_probe.py#L301"><code>computations/probes/pauli_young_spin_isospin_delta_lambda_probe.py:301</code></a> —
 <code>z = mp.sqrt(q0) / (q0 + 1)</code>, unlabelled, feeding <code>f_pn = z - h*(0.5 - delta_cf/4)</code> in a deuteron pn-weight cross-check.</p>
 <p><code>computations/deltalambda/nuclear_quotient_jones_torus_link_probe.py:16,133</code> —
 a documentation defect rather than a computation one, but it propagates: the
@@ -1269,12 +1269,12 @@ off that number. The three above are the ones read individually and confirmed.</
 restriction from <code>scan_closed_forms()</code> (or gate it on <code>scan()</code> having actually
 proved the file D, rather than assuming). Then re-triage — expect the actionable
 count to RISE, which is the mechanism working, not a regression.</p>
-<p>Not fixed here deliberately: <code>qou-4bq3</code> owns the tooling and two drains were
+<p>Not fixed here deliberately: <a href="../qou-4bq3/"><code>qou-4bq3</code></a> owns the tooling and two drains were
 running against it live.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8403">#8403</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): scripts/convention-c-producer-audit.py:1454 adds 'Blind spelling #15 z = sqrt(q)/(q+1) (bean qou-l7j1)' and :587-600 adds the c_files second-tier bucket; the nuclear_quotient probe docstring (:16) now says convention D is canonical.
+<p>Evidence (checked on main 84c93f9fc): scripts/convention-c-producer-audit.py:1454 adds 'Blind spelling <a href="https://github.com/litlfred/qou/issues/15">#15</a> z = sqrt(q)/(q+1) (bean <a href="./">qou-l7j1</a>)' and :587-600 adds the c_files second-tier bucket; the nuclear_quotient probe docstring (:16) now says convention D is canonical.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

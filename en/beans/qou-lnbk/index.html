@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 7335</strong> files and every attempt fails</li>
 </ul>
 <p><code>github.com</code> <strong>is</strong> reachable (it is how the repo itself is cloned). That is the
-whole opening. Earlier beans (<code>qou-clx8</code>) recorded "Lean unavailable here" and
+whole opening. Earlier beans (<a href="../qou-clx8/"><code>qou-clx8</code></a>) recorded "Lean unavailable here" and
 that conclusion was <strong>wrong</strong> — it was a missing workaround, not a hard block.</p>
 <h2>Recipe (verified end-to-end 2026-08-07)</h2>
 <p><strong>1. Toolchain from the GitHub mirror.</strong> <code>lean-toolchain</code> pins
@@ -1252,8 +1252,8 @@ need:</p>
 <pre><code class="language-sh">lake build Mathlib.Tactic.LinearCombination     # 708 jobs, minutes
 </code></pre>
 <p><strong>3. Reuse the build across projects.</strong> The scratch project and this repo pin the
-<em>same</em> Mathlib rev (<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>, checked in both
-<code>lakefile.toml</code> and <code>lake-manifest.json</code>), so the packages hardlink straight in:</p>
+<em>same</em> Mathlib rev (<a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a>, checked in both
+<a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a>), so the packages hardlink straight in:</p>
 <pre><code class="language-sh">cp -al /path/to/scratch/.lake/packages content/quantum-observable-universe/lean/.lake/packages
 </code></pre>
 <p><code>content/*/lean/.lake/</code> is gitignored (<code>.gitignore:64</code>) — confirm with
@@ -1266,7 +1266,7 @@ with <code>#print axioms</code> clean. So a sandbox agent <em>can</em> write and
 <h2>Known snag</h2>
 <p>The in-tree build stops to clone <code>doc-gen4</code> because the lakefile's <code>[[require]]</code>
 for it is active despite its comment saying otherwise. Costly but not fatal.
-<strong>Tracked separately as <code>qou-dg4x</code>, which also explains why the obvious fix
+<strong>Tracked separately as <a href="../qou-dg4x/"><code>qou-dg4x</code></a>, which also explains why the obvious fix
 breaks the docs CI.</strong></p>
 <h2>What this does NOT solve</h2>
 <p>Only <em>targeted</em> builds are practical. A full <code>lake build</code> of <code>QOU</code> still means
@@ -1274,8 +1274,8 @@ compiling Mathlib from source with no cache — hours. If a session needs the wh
 library, it needs the cache host unblocked, not this recipe.</p>
 <h2>Refs</h2>
 <ul>
-<li>corrects <code>qou-clx8</code>'s "Lean is blocked here" note</li>
-<li><code>qou-dg4x</code> (doc-gen4 lakefile/CI bug), PR #4658</li>
+<li>corrects <a href="../qou-clx8/"><code>qou-clx8</code></a>'s "Lean is blocked here" note</li>
+<li><a href="../qou-dg4x/"><code>qou-dg4x</code></a> (doc-gen4 lakefile/CI bug), <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></li>
 </ul>
 
 

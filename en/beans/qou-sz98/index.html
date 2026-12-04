@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:12:24Z">2026-08-21 21:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:31:34Z">2026-11-22 21:31 UTC</time></td></tr>
     </tbody></table>
@@ -1220,32 +1220,32 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found draining the small-category vacuity tranche (qou-h3ly), PR #5408. NOT fixed there — deferred because it needs a content-block change plus validation the sandbox cannot run.</p>
-<p><strong>The defect.</strong> <code>QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code> contains</p>
+<p>Found draining the small-category vacuity tranche (<a href="../qou-h3ly/">qou-h3ly</a>), <a href="https://github.com/litlfred/qou/pull/5408">PR #5408</a>. NOT fixed there — deferred because it needs a content-block change plus validation the sandbox cannot run.</p>
+<p><strong>The defect.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean"><code>QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code></a> contains</p>
 <pre><code>class PlancherelViaRecipeContext where
   holds : (1 : ℝ) = 1
 theorem plancherel_via_recipe [ctx : PlancherelViaRecipeContext] : (1 : ℝ) = 1 := ctx.holds
 </code></pre>
 <p>Doubly vacuous: the class field is <code>rfl</code>-provable so it constrains nothing, and the conclusion is a tautology with or without an instance.</p>
-<p><strong>Why it is worse than an ordinary vacuity.</strong> A REAL <code>plancherel_via_recipe</code> already exists — <code>mass-theory/y-lambda-recipe-from-partition.lean:262</code>, stating the actual identity <code>Σ_λ (hookDim λ) · yLambdaRecipe λ q v = 1</code> (backed by <code>plancherel_via_recipe_axiom</code>). Both files open <code>namespace QOU.BraidsAndKnots</code>, so <strong>both declare <code>QOU.BraidsAndKnots.plancherel_via_recipe</code></strong> — a genuine name collision. This is exactly the shadowing-stub situation AGENTS §0a forbids keeping.</p>
-<p><strong>And a content block points at the wrong one.</strong> <code>mass-theory/wedderburn-trace-identity.ts:19</code> has
+<p><strong>Why it is worse than an ordinary vacuity.</strong> A REAL <code>plancherel_via_recipe</code> already exists — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/y-lambda-recipe-from-partition.lean#L262"><code>mass-theory/y-lambda-recipe-from-partition.lean:262</code></a>, stating the actual identity <code>Σ_λ (hookDim λ) · yLambdaRecipe λ q v = 1</code> (backed by <code>plancherel_via_recipe_axiom</code>). Both files open <code>namespace QOU.BraidsAndKnots</code>, so <strong>both declare <code>QOU.BraidsAndKnots.plancherel_via_recipe</code></strong> — a genuine name collision. This is exactly the shadowing-stub situation AGENTS §0a forbids keeping.</p>
+<p><strong>And a content block points at the wrong one.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.ts#L19"><code>mass-theory/wedderburn-trace-identity.ts:19</code></a> has
 <code>lean: { ref: "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe" }</code>, which resolves by path to the <strong>vacuous</strong> file. Line 49 of the same manifest already says '... to the true <code>plancherel_via_recipe</code>', so the mis-aim was half-noticed.</p>
 <p><strong>The fix (needs one session with the pipeline available):</strong></p>
 <ol>
 <li>Delete the stub class + theorem in <code>PlancherelViaRecipe.lean</code> (or the file).</li>
 <li>Retarget the <code>wedderburn-trace-identity.ts</code> <code>lean.ref</code> to the real declaration.</li>
-<li>Re-run content validation — this is why it was not done in #5408: changing a <code>.ts</code> ref without being able to run the validator risks landing a broken cross-reference.</li>
+<li>Re-run content validation — this is why it was not done in <a href="https://github.com/litlfred/qou/issues/5408">#5408</a>: changing a <code>.ts</code> ref without being able to run the validator risks landing a broken cross-reference.</li>
 <li>While there: the real one rests on <code>plancherel_via_recipe_axiom</code>, so check it against the anti-laundering rule (an axiom is not a proof).</li>
 </ol>
-<h2>Round 51 Progress (PR #8206)</h2>
+<h2>Round 51 Progress (<a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Defined <code>recipeWeight d s i = s i / ∑ j, d j * s j</code> and proved <code>recipe_plancherel_normalization : ∑ i, d i * recipeWeight d s i = 1</code> in <code>QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code>, constructed <code>canonicalH2PlancherelContext</code>, and added nested <code>QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe</code> matching <code>mass-theory/wedderburn-trace-identity.ts</code> (PR #8206, HEAD <code>aecfe3f528c442bfb5e105f53d801fa139604119</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Defined <code>recipeWeight d s i = s i / ∑ j, d j * s j</code> and proved <code>recipe_plancherel_normalization : ∑ i, d i * recipeWeight d s i = 1</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean"><code>QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code></a>, constructed <code>canonicalH2PlancherelContext</code>, and added nested <code>QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe</code> matching <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.ts"><code>mass-theory/wedderburn-trace-identity.ts</code></a> (<a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>, HEAD <a href="https://github.com/litlfred/qou/commit/aecfe3f528c442bfb5e105f53d801fa139604119"><code>aecfe3f528c442bfb5e105f53d801fa139604119</code></a>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified 80-dps <code>mpmath</code> witness <code>round51-devacuify-6qbv.witness.json</code> (<code>allPassed: true</code>, <code>0</code> float64 values) and <code>0</code> findings across all 6 vacuity audits.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8206.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8206">PR #8206</a>.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>, main 3c4c98fcc.
-Done on main: <code>lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code> no longer has <code>holds : (1 : ℝ) = 1</code>. <code>PlancherelViaRecipeContext</code> now carries <code>d</code>, <code>y</code> and the normalisation <code>∑ d·y = 1</code> (line 61), built from <code>recipe_plancherel_normalization</code>; <code>mass-theory/wedderburn-trace-identity.ts:19</code> points at the nested <code>QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe</code>. Nothing left to do.</p>
+Done on main: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean"><code>lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean</code></a> no longer has <code>holds : (1 : ℝ) = 1</code>. <code>PlancherelViaRecipeContext</code> now carries <code>d</code>, <code>y</code> and the normalisation <code>∑ d·y = 1</code> (line 61), built from <code>recipe_plancherel_normalization</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.ts#L19"><code>mass-theory/wedderburn-trace-identity.ts:19</code></a> points at the nested <code>QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe</code>. Nothing left to do.</p>
 <h2>2026-11-22 — applicability review (owner instruction 2026-11-22, retroactive)</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>. Checked against docs/coordination/owner-rulings.md on origin/main.</p>
 <p>Verdict: ALREADY-DONE (evidence in the closing note above). Premises checked: the bean and the fixed Lean name no retired object (no σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photon or SM-adopted quark charge). The fix is structural Lean hygiene, so it is independent of the physics rulings.</p>

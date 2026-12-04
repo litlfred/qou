@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESOLVED 2026-08-08 — fixed on main, not by me</h2>
-<p>Re-checked against <code>origin/main</code> at <code>ea0a74245e</code>:</p>
+<p>Re-checked against <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/ea0a74245e"><code>ea0a74245e</code></a>:</p>
 <pre><code class="language-sh">git show origin/main:content/quantum-observable-universe/lean/lake-manifest.json \
   | grep -c 'doc-gen4'      # 0
 </code></pre>
@@ -1229,7 +1229,7 @@ requirement that no unrelated pin churn was met.</p>
 <h2>⚠ Second instance of the same process failure — this is the lesson</h2>
 <p>This bean was about to ship in a PR with <code>status: todo</code>, describing a live
 problem that main had <strong>already fixed</strong>. That is the <em>second</em> time in one
-session; <code>qou-lkrd</code> did the same thing, asserting 22 <code>lake build</code> errors in two
+session; <a href="../qou-lkrd/"><code>qou-lkrd</code></a> did the same thing, asserting 22 <code>lake build</code> errors in two
 modules that current main compiles clean.</p>
 <p>Both have the same cause, and it is not "forgot to fetch". It is structural:</p>
 <blockquote>
@@ -1243,9 +1243,9 @@ reader has no way to know it is stale — and neither does the author.</p>
 any <code>todo</code> infra bean against fresh <code>main</code> immediately before it ships. Both
 beans corrected here now carry their measurement base explicitly.</p>
 <h2>What (as originally recorded — the drift it describes is now gone)</h2>
-<p><code>qou-dg4x</code> re-commented the <code>doc-gen4</code> <code>[[require]]</code> in
+<p><a href="../qou-dg4x/"><code>qou-dg4x</code></a> re-commented the <code>doc-gen4</code> <code>[[require]]</code> in
 <code>content/quantum-observable-universe/lean/lakefile.toml</code>, but left
-<code>lake-manifest.json</code> alone. The manifest still lists <code>«doc-gen4»</code> and its
+<a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a> alone. The manifest still lists <code>«doc-gen4»</code> and its
 transitive deps <code>UnicodeBasic</code>, <code>BibtexQuery</code>, <code>MD4Lean</code>, so lockfile and
 lakefile now disagree.</p>
 <h2>Why it was left</h2>
@@ -1263,7 +1263,7 @@ found on a PR about the 5₂ sum rule, where that would be scope creep.</li>
 doc-gen4 group moved. Do not do it as a side effect of another change.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-dg4x</code> (the fix that created this drift, and why it stopped there)</li>
+<li><a href="../qou-dg4x/"><code>qou-dg4x</code></a> (the fix that created this drift, and why it stopped there)</li>
 </ul>
 
 

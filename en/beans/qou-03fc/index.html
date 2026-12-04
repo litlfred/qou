@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:39:42Z">2026-08-16 12:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:17Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while running <code>scripts/precision-gates.sh --changed</code> as the pre-commit
-preflight on PR #5205, whose diff touched only a <code>.lean</code> and <code>docs/audits/</code>.</p>
+preflight on <a href="https://github.com/litlfred/qou/pull/5205">PR #5205</a>, whose diff touched only a <code>.lean</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>.</p>
 <h2>Two separate things, and they pull in opposite directions</h2>
 <p><strong>1. Two committed witnesses ARE genuinely stale on main.</strong> Regenerating moved
 real counts, not just metadata:</p>
@@ -1234,11 +1234,11 @@ real counts, not just metadata:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/q0-value-drift-audit.witness.json</code></td>
-<td><code>proton-pin</code> <strong>796 -> 797</strong> (new entry: <code>computations/qbeta/qbeta-decay-channel-convention-status.witness.json</code>, a recent main landing)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0-value-drift-audit.witness.json"><code>computations/q0-value-drift-audit.witness.json</code></a></td>
+<td><code>proton-pin</code> <strong>796 -> 797</strong> (new entry: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-decay-channel-convention-status.witness.json"><code>computations/qbeta/qbeta-decay-channel-convention-status.witness.json</code></a>, a recent main landing)</td>
 </tr>
 <tr>
-<td><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-anchor-consistency-audit.witness.json"><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></a></td>
 <td><code>Q0_OK</code> <strong>650 -> 651</strong>, <code>Q0_AMBIGUOUS</code> <strong>16 -> 15</strong> (<code>binding-alpha-shift-witness.witness.json</code> reclassified)</td>
 </tr>
 </tbody>
@@ -1265,7 +1265,7 @@ own advice to commit them will land the degradation without noticing.</p>
 <p>Two aggravating factors:</p>
 <ul>
 <li><strong><code>precision-gates.sh --changed</code> regenerated these even though nothing
-precision-relevant was in my diff</strong> (a <code>.lean</code> file and two <code>docs/audits/</code>
+precision-relevant was in my diff</strong> (a <code>.lean</code> file and two <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>
 files). Whatever selects producers to re-run is over-broad, so the hazard
 fires on PRs that never touch <code>computations/</code>.</li>
 <li><strong>The gate reported RED after mutating the tree</strong>, so the RED was partly about
@@ -1304,7 +1304,7 @@ mis-read. <strong>Do not go narrow <code>--changed</code></strong> — it is alr
 <h3>2. The real trigger was my own audit probe's witness.</h3>
 <p>The pattern is <code>(\.witness\.json$|^computations/.*\.py$)</code>. The <code>.py</code> half is
 anchored to <code>computations/</code>; <strong>the witness half is not anchored at all.</strong> So
-<code>docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.witness.json</code> —
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.witness.json"><code>docs/audits/scripts/curvature_rank_vs_gbdepth_dimension_count.witness.json</code></a> —
 an audit-probe output I had just written, nowhere near <code>computations/</code> —
 matched, passed the short-circuit, and the gates ran corpus-wide. That run then
 executed the q0 audits (<code>precision-gates.sh</code> is the <strong>only</strong> file in the repo
@@ -1335,7 +1335,7 @@ touching <code>computations/</code>:</p>
 regenerations that GAINED one                 : 2
 </code></pre>
 <p>The one drop is <strong><code>computations/q0-anchor-consistency-audit.witness.json</code> at
-<code>c415d81fe7a</code>, which lost <code>clarabel</code></strong> — a q0 audit witness, i.e. the same
+<a href="https://github.com/litlfred/qou/commit/c415d81fe7a"><code>c415d81fe7a</code></a>, which lost <code>clarabel</code></strong> — a q0 audit witness, i.e. the same
 family this bean was opened on, losing a different key by the same mechanism.
 So the class is not sympy-specific and not a one-off.</p>
 <h3>The corpus-wide shape</h3>
@@ -1354,7 +1354,7 @@ simply omitted"</em>, <code>witness.py:643-655</code>) <strong>a short key set i
 could mean the package was absent, or that the producer predates the key. The
 absence carries no information, which is the defect.</p>
 <p><strong>🛑 I cannot separate those two causes from the record, and my first attempt
-to was wrong.</strong> <code>git log -S</code> on each package name returns <code>b831ff34c3d</code> for all
+to was wrong.</strong> <code>git log -S</code> on each package name returns <a href="https://github.com/litlfred/qou/commit/b831ff34c3d"><code>b831ff34c3d</code></a> for all
 six, which reads as "the list was unified in one commit" — but that is a
 <strong>merge</strong> commit and <code>git show b831ff34c3d^:…</code> finds no <code>for pkg in</code> line at
 all, so the <code>-S</code> result is not evidence about when the list grew. Do not repeat
@@ -1381,7 +1381,7 @@ environments the owner declined to block on 2026-08-25.</p>
 <p>Recommendation 2 (refresh the two genuinely-stale q0 witnesses from a
 sympy-having container) is unchanged and independent of the above.</p>
 <ul>
-<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <a href="https://github.com/litlfred/qou/commit/1d95d75db1b41a96e3b4987d5771f9fd945187c9"><code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

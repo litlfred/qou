@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Proved and measured (branch <code>claude/nf-bonds-are-counts-not-graph-2026-08-31</code>, PR #6346)</h2>
-<p>Follows <code>qou-zryq</code>, which showed the NF word's inter-nucleon block encodes a bond
+<h2>Proved and measured (branch <code>claude/nf-bonds-are-counts-not-graph-2026-08-31</code>, <a href="https://github.com/litlfred/qou/pull/6346">PR #6346</a>)</h2>
+<p>Follows <a href="../qou-zryq/"><code>qou-zryq</code></a>, which showed the NF word's inter-nucleon block encodes a bond
 COUNT rather than a graph. This asks the same question of the <em>other</em> word, the
 one that does have strand geometry — and the answer is sharper.</p>
-<p><strong>Measured</strong> (<code>computations/bridge_generator_index_probe.py</code>, exit 0):
+<p><strong>Measured</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/bridge_generator_index_probe.py"><code>computations/bridge_generator_index_probe.py</code></a>, exit 0):
 diffing <code>atom_braid_word_3A(include_inter=False)</code> against <code>(=True)</code> gives the
 bridge generators directly off the producer:</p>
 <pre><code>2H  [2]                          4He [2,5,8]
@@ -1246,9 +1246,9 @@ Markov-removable position the same way.</p>
 <p><strong>The consequence worth carrying.</strong> The layout is a <strong>linear order on nucleons</strong>.
 So the chain bond set and the nucleon-ordering convention are the <em>same</em>
 unlicensed choice, not two independent ones — which merges this arc's bond-set
-question into <code>qou-48is</code>, where that ordering is measured to move <code>tr_M</code> by
+question into <a href="../qou-48is/"><code>qou-48is</code></a>, where that ordering is measured to move <code>tr_M</code> by
 O(10 %) at <code>A ≥ 3</code>.</p>
-<p>Combined with <code>qou-zryq</code>, the two live "bond sets" are now both explained and
+<p>Combined with <a href="../qou-zryq/"><code>qou-zryq</code></a>, the two live "bond sets" are now both explained and
 neither is a free modelling choice: the NF word's <code>C(A,2)</code> is a repeated scalar
 factor with no strand assignment, and the 3A word's <code>A−1</code> is forced by the strand
 layout. Comparing them as competing coordination hypotheses was a category error.</p>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The one thing left from qou-kgsx, and much smaller than what that bean started with.</p>
+<p>The one thing left from <a href="../qou-kgsx/">qou-kgsx</a>, and much smaller than what that bean started with.</p>
 <p>MEASURED RULE (16 nuclei numerically A=2..10 to 4.45e-31; 6 nuclei symbolically at n=6,9,12):</p>
 <pre><code>tr(x * (sigma_g + d*I)) = (z + d) * tr(x),    z = q^3/(q^2+1)
 </code></pre>
@@ -1248,7 +1248,7 @@ all follow from it in one line each, including nucleus-independence.</p>
 <p>LIT, narrowly: worth ONE look at whether Orellana / Geck-Lambropoulou / Birman / Webster-Williamson state the factorisation across an unused generator in this form, before deriving from scratch.</p>
 <p>Audit section 4g.</p>
 <p>BLOCKER FOR THE LEAN ROUTE (found 2026-08-19): QOU/Braiding/HnMarkovTrace.lean MarkovTraceTower carries z := 1/(Real.sqrt q + 1/Real.sqrt q) -- CONVENTION C, in a docstring calling it "the canonical Wenzl Markov parameter". My (z+d) bond rule is CONVENTION D (z = q^3/(q^2+1), matched to 4.45e-31 over 16 nuclei). Formalising the rule on top of MarkovTraceTower would silently make it a C-frame statement about a D-frame result.</p>
-<p>Use QOU/MathlibExt/MarkovNormalisation.lean instead -- it carries D and argues D is DERIVED (Wenzl r=2), not chosen -- or state z abstractly and instantiate. Lean C-surface measurement tracked as qou-um5h.</p>
+<p>Use QOU/MathlibExt/MarkovNormalisation.lean instead -- it carries D and argues D is DERIVED (Wenzl r=2), not chosen -- or state z abstractly and instantiate. Lean C-surface measurement tracked as <a href="../qou-um5h/">qou-um5h</a>.</p>
 <p>LEAN LANDED 2026-08-19: content/quantum-observable-universe/lean/QOU/MathlibExt/MarkovBondRule.lean -- lean-direct EXIT 0, no errors, no warnings, SORRY-FREE (all six declarations depend only on propext / Classical.choice / Quot.sound; no sorryAx). Built on MathlibExt/MarkovNormalisation (convention D), NOT on the C-frame MarkovTraceTower.</p>
 <p>PROVED UNCONDITIONALLY, generic [Field R], no R anywhere:</p>
 <ul>
@@ -1348,17 +1348,17 @@ non-generic q, a root of unity, or the rule at the level of the single-algebra
 OcneanuTrace.MarkovTrace rather than the level-indexed MarkovTraceFamily), say
 which -- the difference is the whole content.</p>
 <p>NOT closed here: per rule 13a I am not completing a bean I did not verify line
-by line, and the two abstractions are genuinely different objects (see qou-0fmb).
+by line, and the two abstractions are genuinely different objects (see <a href="../qou-0fmb/">qou-0fmb</a>).
 Whoever picks this up should first read MarkovTraceInstance.lean and decide
 whether this bean's subject is that theorem or its bridge.</p>
 <h2>2026-09-13 — the general-<code>A</code> shape this bean is cited for now exists (status unchanged: still <code>completed</code>)</h2>
-<p>Recording an artifact, not reopening. <code>MarkovBondFactor</code>'s header cites <code>qou-g8i1</code>
+<p>Recording an artifact, not reopening. <code>MarkovBondFactor</code>'s header cites <a href="./"><code>qou-g8i1</code></a>
 for the general-<code>A</code> gap, and the route-C plan
-(<code>docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md</code> §A step 4) costs
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md"><code>docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md</code></a> §A step 4) costs
 closing it at <strong>4–8 h, high risk</strong>. It is closed, and not by new mathematics:
-<code>interiorMarkov_of_braided</code> (#7265) discharges <code>InteriorMarkov</code> on every
+<code>interiorMarkov_of_braided</code> (<a href="https://github.com/litlfred/qou/issues/7265">#7265</a>) discharges <code>InteriorMarkov</code> on every
 <code>BraidedTower</code>, and <code>QOU/Hecke/PureBondChainProduct.tr_pureBondChain_of_braided</code>
-(PR #7337) states the resulting product in this bean's own shape —
+(<a href="https://github.com/litlfred/qou/pull/7337">PR #7337</a>) states the resulting product in this bean's own shape —
 <code>tr ((σ_{g₀}+d₀)·⋯) = ∏_k (z + d_k)</code>, strictly increasing bonds, sorry-free.</p>
 <p>The closing paragraph above asks whoever picks this up to <em>"decide whether this
 bean's subject is that theorem or its bridge"</em>. The answer is now sharper: the
@@ -1369,8 +1369,8 @@ bridges, and neither is this bean's.</p>
 single-algebra, <strong>no filtration</strong>, so it cannot state "<code>a</code> below the bond,
 <code>b</code> above it". "The class does not yet carry it" stays true of that class.</li>
 <li>The production Ocneanu trace is a <code>HeckeCoset.MarkovTraceFamily</code>, not an
-<code>OcneanuTrace.MarkovTrace</code> with a <code>BraidedTower</code> instance — <code>qou-gr3t</code>'s
-remaining item, <code>qou-0fmb</code>.</li>
+<code>OcneanuTrace.MarkovTrace</code> with a <code>BraidedTower</code> instance — <a href="../qou-gr3t/"><code>qou-gr3t</code></a>'s
+remaining item, <a href="../qou-0fmb/"><code>qou-0fmb</code></a>.</li>
 </ol>
 <p>Caveat on quoting: the proved shape is <code>∏_k (z + d_k)</code>, coefficient <code>1</code>, not
 <code>∏_k (c_k·z + d_k)</code>. All three production bond types carry <code>c = 1</code>, so this does

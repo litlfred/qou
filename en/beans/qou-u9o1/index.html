@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T22:13:51Z">2026-08-24 22:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T14:11:39Z">2026-11-28 14:11 UTC</time></td></tr>
     </tbody></table>
@@ -1260,7 +1260,7 @@ carry and Mathlib does not have. This is the half that actually discharges
 <p><strong>Do not read the n=3 result as "prod L_i = Delta^2 is proved."</strong> It is proved at two
 values of n. The honest summary is that the structural half now has a demonstrated
 proof route in Lean and the spectral half does not exist yet.</p>
-<p>Lit is available and is NOT the blocker: <code>library/hecke-alg</code>, plus
+<p>Lit is available and is NOT the blocker: <a href="https://github.com/litlfred/qou/tree/HEAD/library/hecke-alg"><code>library/hecke-alg</code></a>, plus
 <code>arxiv-math-0411647v2</code> and <code>arxiv-2607.03827v1</code>. The mathematics is standard; the gap
 is formalization effort.</p>
 <h2>2026-08-24 second pass — the adjacent case is REDUCED, not closed</h2>
@@ -1461,7 +1461,7 @@ multiplication table). Whoever does it: <strong>keep a control case whose answer
 per the harness bug recorded above.</p>
 <p>Do not record either candidate as established without that measurement.</p>
 <h2>Both leads above are REFUTED — measured in H_4, same session</h2>
-<p><code>computations/hecke/jm_adjacent_h4_structure_probe.py</code>. Regular representation of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/jm_adjacent_h4_structure_probe.py"><code>computations/hecke/jm_adjacent_h4_structure_probe.py</code></a>. Regular representation of
 H_4(q) (24-dim, FAITHFUL — an irrep can hide nothing here), exact Fractions at q=2,
 k=1 so u=s_1, v=s_2 and the true JM element is L_1 = s_0^2.</p>
 <p><strong>CONTROL passes</strong>: N = s_0^2, the real JM element, gives True — adjacent
@@ -1490,7 +1490,7 @@ reported False for every case INCLUDING the theorem. That is now twice in this s
 that caught it. <strong>A probe testing a claimed identity without a control case measures
 itself.</strong></p>
 <h2>Widened q and n — the k=1 pattern was an ARTIFACT, and the flip is now PROVED</h2>
-<p><code>computations/hecke/jm_adjacent_widen_q_and_n.py</code>. Regular reps of H_4 and H_5
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/jm_adjacent_widen_q_and_n.py"><code>computations/hecke/jm_adjacent_widen_q_and_n.py</code></a>. Regular reps of H_4 and H_5
 (faithful), exact Fractions, q in {2, 3, 5/2}, (n,k) in {(4,1), (5,2)}.</p>
 <p><strong>CONTROL passes at k=2 as well</strong> — N = L_2 = s_1 s_0 s_0 s_1 gives True. Adjacent
 commutativity is now numerically verified at k=1 AND k=2; Lean has only the k=0 shape,
@@ -1522,7 +1522,7 @@ commuting with u = s_2 (adjacent). And it does <strong>not</strong> apply to the
 adjacent to <code>s_k</code>. That is precisely why the real case is hard, and why this lemma
 explains the easy rows without touching the hard one.</p>
 <h2>Lead 2 (the recursion) is REFUTED in its naive form — all recorded leads now dead</h2>
-<p><code>computations/hecke/jm_adjacent_induction_step_probe.py</code>. H_5 regular rep (faithful),
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/jm_adjacent_induction_step_probe.py"><code>computations/hecke/jm_adjacent_induction_step_probe.py</code></a>. H_5 regular rep (faithful),
 exact Fractions, q=2, k=2 — so u=s_2, v=s_3, w=s_1, which is exactly the recursion's
 geometry (w adjacent to u, far from v).</p>
 <p>The obvious inductive step, given <code>L_k = w L_{k-1} w</code>, is</p>
@@ -1578,7 +1578,7 @@ direction, not evidence; do not fit a characterisation to it. Widen first.</p>
 but every proof route this session proposed has been measured and failed. The problem
 is well-posed and well-isolated — one word identity, one unknown — and genuinely open.</p>
 <h2>FOUND THE CLASSICAL PROOF — and my objects are NOT Mathas's JM elements</h2>
-<p>Source: <code>library/hecke-alg</code> (Mathas, <em>Iwahori-Hecke Algebras and Schur Algebras of the
+<p>Source: <a href="https://github.com/litlfred/qou/tree/HEAD/library/hecke-alg"><code>library/hecke-alg</code></a> (Mathas, <em>Iwahori-Hecke Algebras and Schur Algebras of the
 Symmetric Group</em>), <strong>Proposition 3.24</strong>, p.30 of the PDF. The ingested <code>sections/*.md</code>
 OCR is unusable (one char per line); <code>pypdf</code> extraction plus a de-mangling pass makes
 it readable. <strong><code>pypdf</code> had to be pip-installed — it is not in the image.</strong></p>
@@ -1855,7 +1855,7 @@ proved). That retrospectively explains why all five earlier "find the right prop
 of N" leads died: there is no such property, because the phenomenon is not a property
 of a single element.</p>
 <h3>Independent confirmation</h3>
-<p><code>computations/hecke/jm_commutativity_confirmation_probe.py</code> — faithful regular rep of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/jm_commutativity_confirmation_probe.py"><code>computations/hecke/jm_commutativity_confirmation_probe.py</code></a> — faithful regular rep of
 H_4/H_5, exact Fractions, q in {2,3,5/2}. All three identities True. Both controls
 fire: the L's are NOT central (so the True is not a broken comparison), and the
 identification FAILS at d = 1 (so the probe can see d).</p>
@@ -1893,7 +1893,7 @@ at <code>b+1</code>, not at <code>b</code>. A version stated only at <code>b = 0
 far-commutation bookkeeping. That is why the n=2/n=3 hand proofs looked like "one braid
 move on a six-letter word" — they were the base and first step of this induction.</p>
 <h3>Independent confirmation</h3>
-<p><code>computations/hecke/jm_full_twist_product_probe.py</code> — faithful regular rep, H_3..H_6,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/jm_full_twist_product_probe.py"><code>computations/hecke/jm_full_twist_product_probe.py</code></a> — faithful regular rep, H_3..H_6,
 exact Fractions, q in {2,3,5/2}. All three identities True; controls fire (the exponent is
 tight, the twist is not the identity). <strong>The probe caught a transcription error of mine on
 its first run</strong>: I wrote the step's left exponent as <code>m+1</code> when it is <code>m</code>. The delta index
@@ -1935,19 +1935,19 @@ That is a Wenzl/Hoefsmit-scale construction, larger than everything in this bean
 <p><code>jmRaw_comm</code> (commutativity, all i,k) and <code>jmProd_eq_delta_pow</code> (<code>prod L_i = Delta^2</code>,
 all n) are both on main, sorry-free. Closing this bean; the successor items are:</p>
 <ul>
-<li><strong><code>qou-t1kv</code></strong> — <code>HeckeGenerators</code> is H_∞, so no finite-dimensional rep can instantiate
+<li><strong><a href="../qou-t1kv/"><code>qou-t1kv</code></a></strong> — <code>HeckeGenerators</code> is H_∞, so no finite-dimensional rep can instantiate
 it and <code>IsJMWeight</code> cannot be discharged at <code>dim > 1</code>. Structural, not mathematical;
 a bounded-index class variant fixes it and lets the corpus's existing <code>stdRep3</code>
 (2-dim (2,1)-rep of H_3, relations already proved) close the gap at n = 3.</li>
-<li><strong><code>sv8b</code></strong> (HIGH, pre-existing) — the classical seminormal base vector, brick 5 of the
+<li><strong><a href="../sv8b/"><code>sv8b</code></a></strong> (HIGH, pre-existing) — the classical seminormal base vector, brick 5 of the
 Okounkov–Vershik tower. The general-lambda twist stays CONDITIONAL until that side lands.</li>
 </ul>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1955,19 +1955,19 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <p>Re-close it when the work its body names is actually done.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-17 — Jucys–Murphy Full-Twist Triangular Content Scaling (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, PR #8223)</h2>
+<h2>2026-11-17 — Jucys–Murphy Full-Twist Triangular Content Scaling (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, <a href="https://github.com/litlfred/qou/pull/8223">PR #8223</a>)</h2>
 <ul>
 <li>
 <p>Formalized <code>jm_normalized_product_scaling</code> and <code>jm_inductive_full_twist_step</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</p>
 </li>
 <li>
-<p>Commit: <code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></p>
+<p>Commit: <a href="https://github.com/litlfred/qou/commit/71263060fde5e0d5c09fecd66cf05ada5b6cd208"><code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></p>
 </li>
 <li>
 <p>Kept at <code>status: in-progress</code> per merge-manager protocol.</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10026</code> (<code>claude/untapped-jm-center-gns-lepton-order-20261128</code> @ <code>0f8975e63e59</code>) onto <code>origin/main</code> at <code>c55bbe317f335627f861a89662343ed905d57d78</code> (<code>MISSING: 0</code>, <code>bib_ledger --parity</code> &#x26; <code>check-references-bib</code> PASS). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10026"><code>#10026</code></a> (<code>claude/untapped-jm-center-gns-lepton-order-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/0f8975e63e59"><code>0f8975e63e59</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/c55bbe317f335627f861a89662343ed905d57d78"><code>c55bbe317f335627f861a89662343ed905d57d78</code></a> (<code>MISSING: 0</code>, <code>bib_ledger --parity</code> &#x26; <code>check-references-bib</code> PASS). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

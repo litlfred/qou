@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/chi_sym_alt_closed_form.py</code> asserts, for every atom, that the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_sym_alt_closed_form.py"><code>computations/chi_sym_alt_closed_form.py</code></a> asserts, for every atom, that the
 u-d factor count of <code>atom_braid_word_3A(A)</code> equals <code>2A + 1</code>, glossed in the
 producer's own <code>closed_form</code> data block as "2 per nucleon + 1 p->n transition".</p>
 <p>Measured (integer counts, <code>tolerance=0</code>, untouched by the 2026-08-26 mpmath
@@ -1278,10 +1278,10 @@ word.</p>
 <p>Next honest step: dump the factor list from <code>atom_braid_word_3A(2)</code> and read
 off which of the 4 (or 5) factors <code>classify_factor</code> labels, and what the fifth
 is if the word has five.</p>
-<p>Surfaced while draining this producer's 36 raw float64 fields (PR #5833,
+<p>Surfaced while draining this producer's 36 raw float64 fields (<a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a>,
 commit 544c49d8a). Not fixed there: out of scope (combinatorics, not
 precision) and the fix direction is not yet established.</p>
-<h2>Closed 2026-08-26 (PR #5833, commit <code>6dd79a2a9</code>)</h2>
+<h2>Closed 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a>, commit <a href="https://github.com/litlfred/qou/commit/6dd79a2a9"><code>6dd79a2a9</code></a>)</h2>
 <p>The "off by one" is real, and it is also this producer's 5.11e-9 residual —
 three things turned out to be one thing.</p>
 <h3>The count</h3>
@@ -1361,7 +1361,7 @@ as if it were a <code>2A+1</code>-th <code>ud</code> letter. Carrying it as itse
 </tr>
 </tbody>
 </table>
-<p>1.2e-14 is the float64 floor of the inputs (<code>qou-oppb</code> tail), not a residual.</p>
+<p>1.2e-14 is the float64 floor of the inputs (<a href="../qou-oppb/"><code>qou-oppb</code></a> tail), not a residual.</p>
 <h3>Why it was 5e-9 and not 7e-4 — the part worth keeping</h3>
 <p><code>f(d) = d² − 1 + d·h</code>, so <code>f'(d) = 2d + h</code>, which <strong>vanishes identically at
 <code>d = −h/2</code></strong>. The <code>ud</code> letter sits at a <em>stationary point</em> of the per-factor
@@ -1381,7 +1381,7 @@ colour-blind word (<code>pn_convention="strict_averaged"</code>) — it is simpl
 this producer builds. Both predictions ship; the exact one is asserted at 1e-12.</p>
 <p>16 assertions, all passed (was 8 with 4 failures). 0 raw float64 fields.</p>
 <h3>Follow-on</h3>
-<p><code>qou-cdqu</code> — the Lean sibling's <code>FactorType</code> has three constructors and the word
+<p><a href="../qou-cdqu/"><code>qou-cdqu</code></a> — the Lean sibling's <code>FactorType</code> has three constructors and the word
 has four letter types, so <code>chiPairProduct_eq</code> is sorry-free and true about a
 colour-blind alphabet, with nothing in the file saying so. Its <code>nUd</code> is the <code>2A</code>
 count, which agrees with this fix.</p>

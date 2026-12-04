@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-14 (PR #7369, while adding the Hopf antipode axiom)</h2>
+<h2>Measured 2026-09-14 (<a href="https://github.com/litlfred/qou/pull/7369">PR #7369</a>, while adding the Hopf antipode axiom)</h2>
 <p>Three DIFFERENT structures carry the name <code>FrobeniusHopfSubstrate</code>, in three
 files, with three different field sets. Same name, incompatible objects — the
-<code>markovZ</code> overload defect (<code>qou-961o</code>) one namespace over.</p>
+<code>markovZ</code> overload defect (<a href="../qou-961o/"><code>qou-961o</code></a>) one namespace over.</p>
 <table>
 <thead>
 <tr>
@@ -1232,11 +1232,11 @@ files, with three different field sets. Same name, incompatible objects — the
 <td>the real one: <code>obj, mul, unit, comul, counit, antipode, frobeniusForm, coevaluation</code> + 11 laws</td>
 </tr>
 <tr>
-<td><code>quantum-observable-universes/categorical-reeb-derivation.lean:38</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation.lean#L38"><code>quantum-observable-universes/categorical-reeb-derivation.lean:38</code></a></td>
 <td><code>obj, mul, unit</code></td>
 </tr>
 <tr>
-<td><code>quantum-observable-universes/substrate-self-duality.lean:32</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality.lean#L32"><code>quantum-observable-universes/substrate-self-duality.lean:32</code></a></td>
 <td><code>obj, comul, frobeniusForm</code></td>
 </tr>
 </tbody>
@@ -1246,7 +1246,7 @@ files, with three different field sets. Same name, incompatible objects — the
 <code>... extends FrobeniusHopfSubstrate C where</code>, extending its own local
 three-field copy rather than the eight-field block.</p>
 <h3>Why it matters, concretely</h3>
-<p>The 2026-09-14 antipode-axiom change (PR #7369, <code>ed78817432</code>) added eight law
+<p>The 2026-09-14 antipode-axiom change (<a href="https://github.com/litlfred/qou/pull/7369">PR #7369</a>, <a href="https://github.com/litlfred/qou/commit/ed78817432"><code>ed78817432</code></a>) added eight law
 fields including <code>antipode_left</code> / <code>antipode_right</code> to the REAL structure.
 Neither local copy carries an antipode at all, so neither was touched — which
 is correct, and is also exactly the failure mode: a reader or a later agent
@@ -1285,11 +1285,11 @@ and <code>definition-index.md</code>'s single mention is the canonical block's.<
 produced the collision: they are different structures with different
 obligations, so there is nothing to synchronise. Each docstring now states what
 its carrier is NOT -- in particular that the antipode axioms added on
-2026-09-14 (<code>qou-c64q</code>) do not reach it.</p>
+2026-09-14 (<a href="../qou-c64q/"><code>qou-c64q</code></a>) do not reach it.</p>
 <p>Verification: <code>lean</code> -DautoImplicit=false -s 65536, exit 0 zero warnings on
 both. One <code>structure FrobeniusHopfSubstrate</code> declaration remains in the tree;
 every other occurrence is prose.</p>
-<p>PR #7413, issue #7412. Completing under the AGENTS.md rule 13a carve-out: the
+<p><a href="https://github.com/litlfred/qou/pull/7413">PR #7413</a>, <a href="https://github.com/litlfred/qou/issues/7412">issue #7412</a>. Completing under the AGENTS.md rule 13a carve-out: the
 whole task was mechanical (a rename), and it touches no open conjecture.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T08:00:00Z">2026-11-15 08:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:15Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Formalize-first. State the definition over generic R (AGENTS.md 7c) and prove non-vacuity:
 (1) the degree-0 part of NF(gamma(phi) gamma(psi)) is the gamma-gamma core and carries no flavour;
-(2) the t^1 part carries flavour — re-derive <code>quark_template/results.md:9-13</code> as a theorem;
+(2) the t^1 part carries flavour — re-derive <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/quark_template/results.md#L9"><code>quark_template/results.md:9-13</code></a> as a theorem;
 (3) coordinates are bilinear in (phi, psi) — check against <code>trivial-knot-photon-interpretation-table{1..5}</code>.
 No fitting; a negative is a result. Conditional on nothing beyond proved lemmas, or name the class hypothesis (3b-cond).</p>
 <h2>Claimed 2026-11-15 (session_01Qmmkt6t98xYjpUCJgxoTnK)</h2>
@@ -1230,9 +1230,9 @@ No fitting; a negative is a result. Conditional on nothing beyond proved lemmas,
 generically (<code>QOU.Machinery.H3.mulNF</code>, <code>H3A</code>), and <code>QuarkAntiquarkProduction.lean</code> carries the
 φ₀₁ = 0 coordinates as structure fields (asserted, not computed). New file
 <code>QOU/QuarkState/PhotonPairNormalForm.lean</code> computes NF(γγ) from <code>mulNF</code> and tests the hypothesis.</p>
-<h2>Result 2026-11-15 (PR #7827): verified, sorry-free, OWNER DECISIONS PENDING</h2>
+<h2>Result 2026-11-15 (<a href="https://github.com/litlfred/qou/pull/7827">PR #7827</a>): verified, sorry-free, OWNER DECISIONS PENDING</h2>
 <p><code>lean -DautoImplicit=false -s 65536</code> exit 0. 25 declarations; <code>#print axioms</code> shows no <code>sorryAx</code>.
-Audit: <code>docs/audits/2026-11-15-quark-state-gamma-gamma-nf-test.md</code>.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-quark-state-gamma-gamma-nf-test.md"><code>docs/audits/2026-11-15-quark-state-gamma-gamma-nf-test.md</code></a>.</p>
 <ul>
 <li>(h-grading) NF(γγ) is exactly affine in h. N₁ = h-coefficient: word degree ≥ 1, bilinear, nonzero.</li>
 <li>(1) holds only modulo h. A flavour flip moves the degree-0 coordinate by −h on a witness (scope a).</li>
@@ -1241,7 +1241,7 @@ Audit: <code>docs/audits/2026-11-15-quark-state-gamma-gamma-nf-test.md</code>.</
 <li>Trap: H3 coordinate 3 is labelled L₊ but is σ₁σ₀; the remark's L₊ = σ₀σ₁ is coordinate 4.</li>
 </ul>
 <p>Stays in-progress: what to call "the quark state" is the owner's choice (D1–D3 in the PR).</p>
-<h2>2026-11-15, coordinator input (from sibling #7823): one strand or one channel?</h2>
+<h2>2026-11-15, coordinator input (from sibling <a href="https://github.com/litlfred/qou/issues/7823">#7823</a>): one strand or one channel?</h2>
 <p>Recorded as a scope-(a) negative in the audit, §4a. At level 2, the (2,1) channel is a three-strand,
 isospin-½ (nucleon) channel, so the hypothesis does not define a single-quark state. The template
 theorems already treat the quark as a single letter σ_g^ε and the (2,1) character as a nucleon
@@ -1259,8 +1259,8 @@ multiplication with concatenation; mulNF is the opposite product; no value moves
 </ul>
 <p>Verified with lean-direct: exit 0; MarkovTraceOnHecke, HeckeH3AlgebraLaws and HeckeH3AlgebraInstance all
 recompile; #print axioms is clean on 21 checked theorems.</p>
-<h2>2026-11-15 — owner: "try quark = strand, explore downstream" (PR #7823)</h2>
-<p><code>docs/audits/2026-11-15-quark-equals-strand-implications.md</code> + <code>QOU/SchurWeyl/QuarkStrandConsequences.lean</code> (lean-direct exit 0, std axioms). Proved: a factorised strand space (colour x spin x flavour) is not a Hecke rep at q>1 (crossing eigenvalues q^2,-1,q^-2 satisfy no quadratic) -> at most one factor is q-deformed; integer charge &#x3C;-> triality (imported charges). Matches the constituent quark model at q=1; at q0 the corpus deforms isospin (conv D) while physics gauges colour. Nuclear ratio 33.7 = B_d / virtual-state energy: one-crossing ratio is (N+1)/(N-1) &#x3C;= 3 in any SU(N) frame; owner decision (re-scope as ill-posed) framed in §4. Hypothesis, not a definition yet: quark = one strand's label.</p>
+<h2>2026-11-15 — owner: "try quark = strand, explore downstream" (<a href="https://github.com/litlfred/qou/pull/7823">PR #7823</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-quark-equals-strand-implications.md"><code>docs/audits/2026-11-15-quark-equals-strand-implications.md</code></a> + <code>QOU/SchurWeyl/QuarkStrandConsequences.lean</code> (lean-direct exit 0, std axioms). Proved: a factorised strand space (colour x spin x flavour) is not a Hecke rep at q>1 (crossing eigenvalues q^2,-1,q^-2 satisfy no quadratic) -> at most one factor is q-deformed; integer charge &#x3C;-> triality (imported charges). Matches the constituent quark model at q=1; at q0 the corpus deforms isospin (conv D) while physics gauges colour. Nuclear ratio 33.7 = B_d / virtual-state energy: one-crossing ratio is (N+1)/(N-1) &#x3C;= 3 in any SU(N) frame; owner decision (re-scope as ill-posed) framed in §4. Hypothesis, not a definition yet: quark = one strand's label.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

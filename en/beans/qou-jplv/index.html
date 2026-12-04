@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-25T03:17:08Z">2026-07-25 03:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:19Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1241,7 +1241,7 @@ squeeze to the q>1 "going up" partition [q^k, q^{k+1}] with widths q^k(1-q)&#x3C
 (sign flip) and the growing integrand near 1/x. This is the genuine analytic
 core; the survey (2026-07-25) mapped the ~8 reusable Part-A lemmas with the
 flipped positivity hypothesis <code>b &#x3C; 1/x</code>.</li>
-<li><strong>Assembly -> W-P1</strong> then <strong>V4</strong> (combine W-P1 + W-P2 (#4191, DONE) + #4173
+<li><strong>Assembly -> W-P1</strong> then <strong>V4</strong> (combine W-P1 + W-P2 (<a href="https://github.com/litlfred/qou/issues/4191">#4191</a>, DONE) + <a href="https://github.com/litlfred/qou/issues/4173">#4173</a>
 per-factor split into reg_n -> Li2(x)-pi^2/3).</li>
 </ol>
 <p>Unlike W-P2 (closed via Tannery, no improper integral), V3's improper branch-point
@@ -1249,11 +1249,11 @@ integral + variable term count is irreducible analytic work — a focused sessio
 <h2>2026-07-25 — W-P1 fully assembled; reduced to ONE non-uniform scalar limit</h2>
 <p>All W-P1 machinery is landed sorry-free (DilogPartBBranchPointSum.lean): interior</p>
 <ul>
-<li>improper target integral (#4210), going-up convexity/monotonicity (#4215),
-per-cell squeeze (#4219), the going-up telescoping bound riemann_error_bound_up
-(#4241), log-sum identity partialSum_up_eq (#4247), change of variables
-integral_one_to_c_eq_LiTwo_sub (#4257), and the assembly wp1_riemann_bound +
-error_up_eq (#4262).</li>
+<li>improper target integral (<a href="https://github.com/litlfred/qou/issues/4210">#4210</a>), going-up convexity/monotonicity (<a href="https://github.com/litlfred/qou/issues/4215">#4215</a>),
+per-cell squeeze (<a href="https://github.com/litlfred/qou/issues/4219">#4219</a>), the going-up telescoping bound riemann_error_bound_up
+(<a href="https://github.com/litlfred/qou/issues/4241">#4241</a>), log-sum identity partialSum_up_eq (<a href="https://github.com/litlfred/qou/issues/4247">#4247</a>), change of variables
+integral_one_to_c_eq_LiTwo_sub (<a href="https://github.com/litlfred/qou/issues/4257">#4257</a>), and the assembly wp1_riemann_bound +
+error_up_eq (<a href="https://github.com/litlfred/qou/issues/4262">#4262</a>).</li>
 </ul>
 <p>wp1_riemann_bound sandwiches (1-q)Sum_{k&#x3C;n} log(1-xq^k) against Li2(xq^n)-Li2(x)
 with an explicit boundary-decomposition error. As q->1+ with xq^n->1-,
@@ -1267,7 +1267,7 @@ no-resonance condition on x -- genuine analytic number theory, not a brick.
 Trivial bulk sub-case: xq^n &#x3C;= rho &#x3C; 1 gives delta >= 1-rho and the limit for
 free. Full proof needs sequence-indexed joint (n_j, q_j) scaling + t*log t -> 0.
 Coordination: docs/coordination/dilog-part-b-cusp-attack.md.</p>
-<h2>2026-07-25 — honest bricks landed (PR #4277), general limit STILL OPEN</h2>
+<h2>2026-07-25 — honest bricks landed (<a href="https://github.com/litlfred/qou/pull/4277">PR #4277</a>), general limit STILL OPEN</h2>
 <p>New module DilogPartBBranchPointLimit.lean (sorry-free, lean-direct exit 0),
 registered in QOU.lean (de-orphans the whole Part B chain into CI):</p>
 <ul>
@@ -1280,7 +1280,7 @@ discharges the hypothesis for free (non-vacuity witness).</li>
 </ul>
 <p>DID NOT close the general non-uniform limit: still Faddeev/Diophantine, still open.
 This is the honest reduction of W-P1 to exactly one named open scalar limit.</p>
-<h2>2026-07-25 — no-resonance capstone landed (PR #4277, commit d5537da0)</h2>
+<h2>2026-07-25 — no-resonance capstone landed (<a href="https://github.com/litlfred/qou/pull/4277">PR #4277</a>, commit d5537da0)</h2>
 <p>DilogPartBBranchPointLimit.lean now has 5 sorry-free theorems (lean-direct exit 0):</p>
 <ul>
 <li>wp1_bulkTerm_tendsto_zero, wp1_tendsto_of_boundary (opaque-hbdry conditional),
@@ -1348,14 +1348,14 @@ The general-x UNIFORM Diophantine statement (all x, all scalings) remains open.
 10 dilog theorems + 2 MathlibExt, all sorry-free.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8224)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8224">PR #8224</a>)</h2>
 <ul>
-<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8224</code> at <code>9725d15463b70fb5b273b6c495db79723640032c</code>).</li>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/issues/8224"><code>litlfred/qou#8224</code></a> at <a href="https://github.com/litlfred/qou/commit/9725d15463b70fb5b273b6c495db79723640032c"><code>9725d15463b70fb5b273b6c495db79723640032c</code></a>).</li>
 <li><strong>Lean Formalization</strong>: <code>QOU.QBeta.FaddeevHalvesSelectionAndQGevreyCauchyEnvelope.branch_point_scaling_gap_and_quadratic_power_bound</code> (Branch-point scaling gap identity 1 - x*q^n = 1/m, linear bound, and quadratic power-law lower bound in badly-approximable regime.)</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/faddeev-halves-selection-and-q-gevrey-cauchy-envelope.witness.json</code> (<code>scriptHash: cea527e5468d</code>, <code>scriptCommitSha: 9d85aecf9640ed04a9fa33fe94c3662500eae503</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8224 (<code>QOU/QBeta/FaddeevHalvesSelectionAndQGevreyCauchyEnvelope.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8224 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8224">PR #8224</a> (<code>QOU/QBeta/FaddeevHalvesSelectionAndQGevreyCauchyEnvelope.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8224">PR #8224</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>

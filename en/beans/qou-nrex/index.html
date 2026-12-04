@@ -1223,7 +1223,7 @@ continuing from there, not restarting.</p>
 <p><strong>Do not spend a session proving <code>rskPair</code> injective.</strong> That yields <code>n! ≤ Σ_λ (f^λ)²</code>, and that
 inequality is <em>already proved by an unrelated route</em>:
 <code>BraidKnot.SpechtActionInjective.factorial_le_sum_sq</code> (injectivity of the Specht action map,
-merged as PR #5189). Both programmes deliver the same direction. The non-redundant content is the
+merged as <a href="https://github.com/litlfred/qou/pull/5189">PR #5189</a>). Both programmes deliver the same direction. The non-redundant content is the
 <strong>inverse map</strong> — reverse bumping — which is what gives surjectivity and hence the identity.</p>
 <h2>Bricks</h2>
 <ol>
@@ -1241,7 +1241,7 @@ no <code>Classical.choice</code>, no <code>Quot.sound</code>. Pure constructive 
 <p><code>BraidKnot.SpechtWedderburnCriterion.spechtEquiv_of_sum_sq</code> turns it straight into the general
 Wedderburn split <code>k[S_n] ≃ₐ[k] ∏_μ End_k(S^μ)</code>, which is <code>sn_isotypic_specht_split</code> — the last
 open gap of the OV cone, and hence the <code>sorryAx</code> on <code>RSKBurnsideHolds</code>'s two downstream keystones.
-The <code>n ≤ 12</code> case of that split is already unconditional (PR #5197) via
+The <code>n ≤ 12</code> case of that split is already unconditional (<a href="https://github.com/litlfred/qou/pull/5197">PR #5197</a>) via
 <code>PartitionsOfBridge.rskBurnsideHolds_le12</code>, which uses <strong>no</strong> RSK at all.</p>
 <p>Also note <code>RSKBridge.RSK_substrate_axiom</code> is a real <code>axiom</code> asserting brick 5's statement. Closing
 brick 5 lets it be deleted; until then, check <code>#print axioms</code> on anything claiming the identity.</p>
@@ -1413,7 +1413,7 @@ one that can.</p>
 condition</strong> on <code>i</code> (row <code>i+1</code> strictly shorter than row <code>i</code>): removing the last cell of a
 non-corner row breaks column-strictness, so the statement is false without it. That hypothesis is
 the thing to get right before writing the proof.</p>
-<h2>Brick 10 — cascade right inverse, non-deleting branch (PR #5374, 2026-08-21)</h2>
+<h2>Brick 10 — cascade right inverse, non-deleting branch (<a href="https://github.com/litlfred/qou/pull/5374">PR #5374</a>, 2026-08-21)</h2>
 <p><code>insert (uninsert T i).1 z = T</code> under <code>2 ≤ (T.getD i []).length</code>. lean-direct exit 0;
 <code>#print axioms insert_uninsert</code> = [propext, Classical.choice, Quot.sound], no sorryAx.</p>
 <p><strong>The predicted hypothesis was wrong and is corrected in-file.</strong> Brick 9's PR body predicted a
@@ -1428,7 +1428,7 @@ hypothesis (weakly decreasing row lengths), which is the next brick, not a corne
 <li>word-level surjectivity (iterate brick 10+11 the way brick 3 iterates brick 2).</li>
 <li>RSKBurnsideHolds for general n → feeds spechtEquiv_of_sum_sq for the general Wedderburn split.</li>
 </ul>
-<h3>Brick 10 generalized (same PR #5374, 2026-08-21)</h3>
+<h3>Brick 10 generalized (same <a href="https://github.com/litlfred/qou/pull/5374">PR #5374</a>, 2026-08-21)</h3>
 <p>The <code>2 ≤ length</code> side condition is GONE. <code>insert_uninsert</code> now holds at every row of a
 row-sorted, column-strict tableau with no empty rows — the full cascade right inverse.</p>
 <p><strong>Correction to the note above:</strong> I wrote that the deleting branch 'needs a shape hypothesis
@@ -1443,7 +1443,7 @@ docstring and the PR body, not quietly dropped.</p>
 <ul>
 <li>word-level surjectivity: iterate insert_uninsert the way brick 3 iterates brick 2.</li>
 </ul>
-<h3>Brick 11 — uninsert invariants (PR #5383, 2026-08-21, branch claude/schensted-uninsert-invariants-2026-08-21)</h3>
+<h3>Brick 11 — uninsert invariants (<a href="https://github.com/litlfred/qou/pull/5383">PR #5383</a>, 2026-08-21, branch claude/schensted-uninsert-invariants-2026-08-21)</h3>
 <p>uninsert_rowsSorted + uninsert_noEmptyRows, unconditional at every row index. Both needed to
 ITERATE brick 10 (the IH re-applies insert_uninsert at each intermediate tableau).</p>
 <p><strong>The corner condition finally located.</strong> I looked for it in the wrong place across two bricks.
@@ -1466,7 +1466,7 @@ and the i+1 case is the reverse bumping lemma proper).</li>
 three preservation lemmas.</li>
 <li>RSKBurnsideHolds for general n -> spechtEquiv_of_sum_sq gives the general Wedderburn split.</li>
 </ul>
-<h3>Brick 12a — rowUninsert index characterization (PR #5390, branch claude/schensted-rowuninsert-index-2026-08-21)</h3>
+<h3>Brick 12a — rowUninsert index characterization (<a href="https://github.com/litlfred/qou/pull/5390">PR #5390</a>, branch claude/schensted-rowuninsert-index-2026-08-21)</h3>
 <p>rowUninsert_spec: the reverse mirror of the corpus's rowInsert_bump_eq_set. Existential form
 (k &#x3C; length, getD k = z, .1 = r.set k y, z &#x3C; y, and nothing right of k eligible). The maximality
 clause is the content.</p>
@@ -1483,13 +1483,13 @@ entries, takes the right-hand one; leftmost would give [3,2,4], not weakly incre
 <h3>Three PRs open simultaneously on this epic, no file overlap</h3>
 <ul>
 <li>
-<p>#5374 brick 10  SchenstedCascadeRightInverse.lean</p>
+<p><a href="https://github.com/litlfred/qou/issues/5374">#5374</a> brick 10  SchenstedCascadeRightInverse.lean</p>
 </li>
 <li>
-<p>#5383 brick 11  SchenstedUninsertInvariants.lean</p>
+<p><a href="https://github.com/litlfred/qou/issues/5383">#5383</a> brick 11  SchenstedUninsertInvariants.lean</p>
 </li>
 <li>
-<p>#5390 brick 12a SchenstedReverseRowIndex.lean
+<p><a href="https://github.com/litlfred/qou/issues/5390">#5390</a> brick 12a SchenstedReverseRowIndex.lean
 All three add one import line to QOU.lean in the same region; 2nd and 3rd to land need a one-line
 rebase there.</p>
 </li>
@@ -1498,7 +1498,7 @@ rebase there.</p>
 bump_findIdx_mono). May need a named uninsertIdx; rowUninsert_spec is the bridge.</p>
 </li>
 <li>
-<p>brick 12c: uninsert preserves ColStrict, under the corner hypothesis located in #5383.</p>
+<p>brick 12c: uninsert preserves ColStrict, under the corner hypothesis located in <a href="https://github.com/litlfred/qou/issues/5383">#5383</a>.</p>
 </li>
 <li>
 <p>word-level surjectivity; RSKBurnsideHolds for general n.</p>
@@ -1506,8 +1506,8 @@ bump_findIdx_mono). May need a named uninsertIdx; rowUninsert_spec is the bridge
 </ul>
 <h2>MERGED 2026-08-21 — bricks 10-15 all on main</h2>
 <p>All six landed via /prepare-merge-auto, rebase-merge, branches preserved:
-#5374 b10 bd39e875e0 | #5383 b11 fce013fecc | #5390 b12 715db19cfc
-#5398 b13 53286a5b6c | #5400 b14 3cd8bed694 | #5410 b15 87252c0d20</p>
+<a href="https://github.com/litlfred/qou/issues/5374">#5374</a> b10 bd39e875e0 | <a href="https://github.com/litlfred/qou/issues/5383">#5383</a> b11 fce013fecc | <a href="https://github.com/litlfred/qou/issues/5390">#5390</a> b12 715db19cfc
+<a href="https://github.com/litlfred/qou/issues/5398">#5398</a> b13 53286a5b6c | <a href="https://github.com/litlfred/qou/issues/5400">#5400</a> b14 3cd8bed694 | <a href="https://github.com/litlfred/qou/issues/5410">#5410</a> b15 87252c0d20</p>
 <p>Verified ON MAIN (not just per-branch): all six lean-direct exit 0 together; six imports registered
 in QOU.lean; zero sorryAx across every declaration. The one 'sorry' grep hit is the phrase
 'sorry-free' in a docstring.</p>
@@ -1518,7 +1518,7 @@ REBASE_HEAD version was the SUPERSEDED intermediate (pre-correction docstring) w
 final one. Blindly resolving would have REVERTED the brick-12 correction.
 Fix: rebuild each stacked branch on fresh origin/main and cherry-pick ONLY its unique commits
 (git log --oneline origin/main..BR, drop the ones already landed). Also: a stacked PR's BASE must be
-retargeted to main (#5398 failed to merge with '405 merge conflicts' until its base was changed off
+retargeted to main (<a href="https://github.com/litlfred/qou/issues/5398">#5398</a> failed to merge with '405 merge conflicts' until its base was changed off
 the parent branch).</p>
 <h3>What the epic now has on main</h3>
 <p>P side complete at the word level. insert/uninsert mutually inverse on column-strict tableaux
@@ -1530,7 +1530,7 @@ their hypotheses are inhabited.</p>
 insertion history. Different argument: the cell carrying the largest remaining entry of a standard
 tableau is a corner, because a cell below it would carry a larger entry. Brick 15 does NOT cover
 this and its docstring says so.</p>
-<h3>Brick 16 — Q-side keystone (PR #5426, based on main)</h3>
+<h3>Brick 16 — Q-side keystone (<a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>, based on main)</h3>
 <p>isCorner_of_max_in_row : ColStrict T -> NoEmptyRows T -> i &#x3C; T.length ->
 (last cell of row i >= every entry of T) -> IsCorner T i</p>
 <p>Classical one-line contradiction: not-a-corner + ColStrict's length half pins rows i and i+1 EQUAL
@@ -1549,7 +1549,7 @@ REMAINING entry, assemble CornersAlong for an arbitrary standard (P,Q).</li>
 <li>rskPair bijective.</li>
 <li>RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq gives the general Wedderburn split.</li>
 </ul>
-<h3>Brick 17 — the cascade IS shape-level corner removal (same PR #5426)</h3>
+<h3>Brick 17 — the cascade IS shape-level corner removal (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>tableauShape_uninsert : ColStrict T -> NoEmptyRows T -> IsCorner T i ->
 tableauShape (uninsert T i).1 = SYTEnum.removeCorner (tableauShape T) i</p>
 <p>uninsert changes exactly ONE row length (rows above the target are rewritten by rowUninsert, which
@@ -1571,7 +1571,7 @@ parallel shape operation.)</p>
 Then rskPair bijective; then RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq gives the general
 Wedderburn split (currently n &#x3C;= 12 only, via the unrelated rskBurnsideHolds_le12).</li>
 </ul>
-<h3>Brick 18 — CornersAlong reduces to SHAPES ALONE (same PR #5426)</h3>
+<h3>Brick 18 — CornersAlong reduces to SHAPES ALONE (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>uninsertSteps_shape_and_corners : ShapeCornersAlong (tableauShape T) is ->
 CornersAlong T is  AND  tableauShape (uninsertSteps T is).1 = removeCornerSteps (tableauShape T) is</p>
 <p><strong>The decoupling is the result.</strong> CornersAlong T is mentions the tableau at EVERY step, so
@@ -1585,14 +1585,14 @@ corner condition at every LATER step (else the cascade may not have succeeded), 
 step k needs the shape at step k. Brick 14's uninsertSteps_invariants does NOT break the circle — it
 TAKES CornersAlong as a hypothesis, which is what we are producing.</p>
 <h3>Epic status</h3>
-<p>P side: DONE, and now reduced to shapes. Bricks 10-15 on main; 16-18 open in #5426.
+<p>P side: DONE, and now reduced to shapes. Bricks 10-15 on main; 16-18 open in <a href="https://github.com/litlfred/qou/issues/5426">#5426</a>.
 Remaining for surjectivity is ONE statement about Q's shape alone:
 produce ShapeCornersAlong (tableauShape P) is + removeCornerSteps ... = []
 from Q standard, by reading positions off Q (bricks 4-6: qRowOf / qAppendSteps) and showing each
 step peels the corner carrying the largest REMAINING entry (brick 16 supplies that corner).
 Then rskPair bijective; then RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq gives the general
 Wedderburn split.</p>
-<h3>Brick 19 — the two run conditions COINCIDE (same PR #5426)</h3>
+<h3>Brick 19 — the two run conditions COINCIDE (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>cornersAlong_iff_shape : CornersAlong T is &#x3C;-> ShapeCornersAlong (tableauShape T) is
 (under RowsSorted + ColStrict + NoEmptyRows)</p>
 <p>Brick 18 gave shape -> tableau; this adds the converse. No circularity: the induction's own
@@ -1602,9 +1602,9 @@ into the shape at that point, so the shape is in hand before the current step's 
 hypotheses of insertWord_uninsertSteps_of_shape are inhabited (shapeCornersAlong_insertWord,
 removeCornerSteps_insertWord). Same anti-vacuity check brick 15 made, one level up — a reduction to
 a condition nothing satisfies is no reduction.</p>
-<h3>#5426 now carries bricks 16-19, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-19, all sorry-free and axiom-clean</h3>
 <p>16 isCorner_of_max_in_row | 17 tableauShape_uninsert | 18 the reduction | 19 the iff + inhabitation</p>
-<h3>Brick 20 — addable-cell sequences peel back as corners (same PR #5426)</h3>
+<h3>Brick 20 — addable-cell sequences peel back as corners (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>shapeCornersAlong_addCellSteps : YoungShape l -> AddableAlong l is ->
 ShapeCornersAlong (addCellSteps l is) is  AND  removeCornerSteps (addCellSteps l is) is = l</p>
 <p>A standard tableau IS a sequence of addable cells. This proves such a sequence, peeled in reverse,
@@ -1622,7 +1622,7 @@ adjacent step is, which is the form the addCell case analysis actually produces.
 --brick 14--> insertWord (uninsertSteps P is).2 = P
 Brick 21 = the only gap: standard Q gives an AddableAlong sequence whose addCellSteps [] is the
 shape of P. Everything downstream of that is proved.</p>
-<h3>Brick 21 — insertion acts on shapes as addCell (same PR #5426)</h3>
+<h3>Brick 21 — insertion acts on shapes as addCell (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>tableauShape_insert : tableauShape (insert T x) = addCell (tableauShape T) (newRowIndex T x)</p>
 <p>The MIRROR of brick 17 (tableauShape_uninsert = removeCorner). Corpus had neither this nor any
 newRowIndex lemma.</p>
@@ -1632,7 +1632,7 @@ out at the added index IS addability. I expected to need bump_findIdx_mono; I di
 <p>addableAlong_rowIndices closes the insertion-built case by a route INDEPENDENT of brick 19's iff —
 brick 20's machinery reaches the same conclusion brick 15 + 19 did. The forward and reverse shape
 pictures AGREE, not merely compose.</p>
-<h3>#5426 now carries bricks 16-21, four files, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-21, four files, all sorry-free and axiom-clean</h3>
 <p>16 isCorner_of_max_in_row | 17 tableauShape_uninsert | 18 the reduction | 19 the iff
 20 addable sequences peel as corners | 21 the forward shape law</p>
 <h3>The ONE remaining gap for surjectivity</h3>
@@ -1641,7 +1641,7 @@ Q standard --GAP--> AddableAlong --20--> ShapeCornersAlong --18/19--> CornersAlo
 --14--> insertWord (uninsertSteps P is).2 = P
 The gap needs a standardness predicate on List (List N) (corpus has none) plus the fact that reading
 positions off Q in timestamp order yields addable cells. Brick 16 already supplies the corner half.</p>
-<h3>Brick 22 — the built shape is the COUNT shape (same PR #5426)</h3>
+<h3>Brick 22 — the built shape is the COUNT shape (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>getD_addCellSteps : AddableAlong l is -> (addCellSteps l is).getD i 0 = l.getD i 0 + is.count i</p>
 <p>addCell increments one entry, so row i of the built shape holds exactly the cells whose position was
 i. No tableau appears. This is the tool the Q-bridge needs: it identifies addCellSteps [] is with
@@ -1654,7 +1654,7 @@ characterisation itself needs each step's index to be within the CURRENT shape, 
 what AddableAlong asserts. AddableAlong stays the primitive; the count form is its consequence, and
 that is the direction that composes.</p>
 <p>This also means the Q-bridge will NOT need a qTrunc construction — counting per row is enough.</p>
-<h3>Brick 23 — the counting bridge (same PR #5426)</h3>
+<h3>Brick 23 — the counting bridge (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>countLt_above : ColStrict Q -> rows strictly increasing -> entry at column c of row r+1 =>
 countLt (row r+1) k &#x3C; countLt (row r) k</p>
 <p>Brick 22 made the built shape a COUNT shape, so IsAddable reduces to a count comparison. This is it,
@@ -1673,7 +1673,7 @@ hypotheses actually consumed are 'rows strictly increasing' + ColStrict, written
 <p>Assemble: read rows off Q in timestamp order (qRowOf, brick 5) into a position list, and combine
 brick 23's count comparison with brick 22's count shape to get AddableAlong. Everything downstream
 is proved.</p>
-<h3>Brick 23b — the bridge fact keyed on MEMBERSHIP (same PR #5426)</h3>
+<h3>Brick 23b — the bridge fact keyed on MEMBERSHIP (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>countLt_above_mem : ColStrict Q -> rows strictly increasing -> k in row r+1 =>
 countLt (row r+1) k &#x3C; countLt (row r) k</p>
 <p><strong>Answers the open question from last turn.</strong> I flagged not knowing whether qRowOf's lemmas give the
@@ -1684,11 +1684,11 @@ its countLt.
 countLt_lt_length_and_getD : k in row -> countLt row k &#x3C; row.length
 AND row.getD (countLt row k) 0 = k
 Both halves in one induction (shared case analysis). countLt_above then restates on membership.</p>
-<h3>#5426 carries bricks 16-23b, five files, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> carries bricks 16-23b, five files, all sorry-free and axiom-clean</h3>
 <h3>Remaining: pure plumbing</h3>
 <p>Build the position list from qRowOf over the timestamp range, match (is.take k).count i against
 countLt (row i) k, apply 23b. Everything else proved.</p>
-<h3>Brick 24 — qRowOf correctness (same PR #5426)</h3>
+<h3>Brick 24 — qRowOf correctness (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>mem_of_qRowOf    : qRowOf Q t = some r -> t in Q.getD r []
 qRowOf_lt_length : qRowOf Q t = some r -> r &#x3C; Q.length
 countLt_above_qRowOf : qRowOf Q k = some (r+1) -> countLt (row r+1) k &#x3C; countLt (row r) k</p>
@@ -1699,14 +1699,14 @@ GIVEN rather than built by appending, there was nothing to appeal to. Two short 
 <p>That is now three flagged-then-confirmed gaps in a row (qRowOf gives no column; no standardness
 predicate needed; no qRowOf correctness lemma). Checking the input before building on it has been
 worth the minutes each time.</p>
-<h3>#5426 carries bricks 16-24, five files, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> carries bricks 16-24, five files, all sorry-free and axiom-clean</h3>
 <h3>The ONE remaining step, and it is a counting bijection not plumbing</h3>
 <p>(is.take k).count i  =  countLt (Q.getD i []) k
 LHS counts timestamps t &#x3C; k whose qRowOf row is i; RHS counts entries of row i below k. Equal when
 Q's entries are exactly 0..n-1 with no repeats. That needs a 'Q holds exactly the range' hypothesis
 (corpus has insertWordRec_snd_content / _nodup for the built case) plus the counting argument.
 Everything else in the chain is proved.</p>
-<h3>Brick 25 — qRowOf total and exact (same PR #5426)</h3>
+<h3>Brick 25 — qRowOf total and exact (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>qRowOf_isSome_of_mem_flatten : t in Q.flatten -> exists r, qRowOf Q t = some r
 qRowOf_eq_some_iff_mem : Q.flatten.Nodup -> i &#x3C; Q.length -> (qRowOf Q t = some i &#x3C;-> t in row i)</p>
 <p>Brick 24 gave one direction; this is the converse, and it is where cross-row DISTINCTNESS finally
@@ -1717,13 +1717,13 @@ already tracks it for the built case (insertWordRec_snd_content_nodup).</p>
 Option; a counting argument reading it with .getD 0 would silently score every ABSENT timestamp as
 row 0. Stating totality makes that visible instead of latent. Worth having found before writing the
 count, not after.</p>
-<h3>#5426 carries bricks 16-25, five files, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> carries bricks 16-25, five files, all sorry-free and axiom-clean</h3>
 <h3>Remaining: the count equality itself</h3>
 <p>(is.take k).count i = countLt (Q.getD i []) k
 Both sides now have their ingredients: exactness turns 'row of t is i' into 't in row i', totality
 rules out the none-trap, and the two sides then count the same set. Needs a 'Q holds exactly
 0..n-1' hypothesis to know every t &#x3C; k is present.</p>
-<h3>Brick 26 — THE COUNT EQUALITY (same PR #5426)</h3>
+<h3>Brick 26 — THE COUNT EQUALITY (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>count_qPositions : Q.flatten.Nodup -> i &#x3C; Q.length -> (all t below k are in Q) ->
 (qPositions Q k).count i = countLt (Q.getD i []) k</p>
 <p>The step the whole Q-side reduces to. Brick 22 phrased the built shape as a count over the POSITION
@@ -1740,12 +1740,12 @@ rows are not duplicate-free either.</li>
 timestamp reads as row 0 and is counted there. This is exactly the none-trap totality was stated
 to block. Predicting it one brick early is what made this one compile first try.</li>
 </ul>
-<h3>#5426 carries bricks 16-26, five files, all sorry-free and axiom-clean</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> carries bricks 16-26, five files, all sorry-free and axiom-clean</h3>
 <h3>Remaining: assemble AddableAlong from the pieces</h3>
 <p>All ingredients now proved. IsAddable at step k = (count comparison), which is brick 23b via
 countLt_above_qRowOf, transported across brick 26 to the position-list side, with brick 22 supplying
 the shape. What is left is threading them through the AddableAlong recursion.</p>
-<h3>Brick 27 — THE CHAIN CLOSES (same PR #5426)</h3>
+<h3>Brick 27 — THE CHAIN CLOSES (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>addableAlong_qPositions : Q column-strict + rows strictly increasing + flatten Nodup +
 all t below n present  ->  AddableAlong [] (qPositions Q n)</p>
 <p>insertWord_uninsertSteps_of_standard : P row-sorted/col-strict/no-empty-rows, Q standard, SAME SHAPE
@@ -1761,14 +1761,14 @@ means.</p>
 <p>Word-level surjectivity on the P side. NOT bijectivity of rskPair: nothing says the recovered word's
 RECORDING tableau is Q. RSKBurnsideHolds for general n STILL OPEN, still only n &#x3C;= 12 via the
 unrelated rskBurnsideHolds_le12 (no RSK in it).</p>
-<h3>#5426 carries bricks 16-27, five files, zero sorries, axiom-clean throughout</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> carries bricks 16-27, five files, zero sorries, axiom-clean throughout</h3>
 <h3>Next</h3>
 <ul>
 <li>recovered word's recording tableau is Q (the other half of bijectivity);</li>
 <li>then rskPair bijective; then RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq gives the general
 Wedderburn split.</li>
 </ul>
-<h3>Bricks 28-32 — THE Q SIDE CLOSES (same PR #5426)</h3>
+<h3>Bricks 28-32 — THE Q SIDE CLOSES (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>The gap named in brick 27's SCOPE note is closed. The recovered word's RECORDING tableau is Q.</p>
 <p>Brick 28-29 (SchenstedReinsertRow.lean) — the missing link:
 addCell_removeCorner   : adding a cell back at a corner returns the shape (two-case anatomy of
@@ -1809,14 +1809,14 @@ rskPair lands in <code>Σ μ : YoungDiagram, StandardYoungTableau μ × Standard
 type — so what remains is a REPRESENTATION BRIDGE (List (List ℕ) &#x3C;-> StandardYoungTableau μ, plus
 the +1 value shift wordOfPerm applies), not more combinatorics on the correspondence itself.
 RSKBurnsideHolds for general n STILL OPEN, still only n &#x3C;= 12 via rskBurnsideHolds_le12 (no RSK).</p>
-<h3>#5426 now carries bricks 16-32, eight files, zero sorries, axiom-clean throughout</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-32, eight files, zero sorries, axiom-clean throughout</h3>
 <h3>Next</h3>
 <ul>
 <li>the representation bridge to Mathlib's StandardYoungTableau (check SchenstedCellsBridge first);</li>
 <li>then rskPair bijective; then RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq gives the general
 Wedderburn split.</li>
 </ul>
-<h3>Bricks 33-34 — the representation bridge, other direction (same PR #5426)</h3>
+<h3>Bricks 33-34 — the representation bridge, other direction (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>listStandardYT (brick 10) already crossed List (List ℕ) -> StandardYoungTableau. These start back.</p>
 <p>Brick 33 (SchenstedListOfSYT.lean):
 toListTableau S        : rows of S read off its cells, (List.range rowLens.length).map ...</p>
@@ -1854,8 +1854,8 @@ the Sigma equality still has to be threaded through it.</li>
 cascade recovered. Need w's content = {1..n} => ∃ σ, wordOfPerm σ = w.
 RSKBurnsideHolds for general n STILL OPEN, still only n &#x3C;= 12 via rskBurnsideHolds_le12 (no RSK).</li>
 </ol>
-<h3>#5426 now carries bricks 16-34, ten files, zero sorries, axiom-clean throughout</h3>
-<h3>Bricks 35-37 — two of the three remaining gaps closed (same PR #5426)</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-34, ten files, zero sorries, axiom-clean throughout</h3>
+<h3>Bricks 35-37 — two of the three remaining gaps closed (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>Brick 35 (SchenstedSYTRoundTrip.lean) — THE ROUND TRIP, which I had flagged as the one gap whose
 proof shape I did not know:
 sigma_listStandardYT_toListTableau : ⟨_, listStandardYT (toListTableau S) …⟩ = ⟨μ, S⟩</p>
@@ -1891,8 +1891,8 @@ The <code>▸</code> transport plus the PAIR-valued sigma make this messier than
 brick 35 — sigma_ext_entry handles one tableau, not two under a shared diagram cast. Expect a
 pair-valued analogue plus lemmas identifying pShape w and recordingShape w with μ.
 RSKBurnsideHolds for general n STILL OPEN, still only n &#x3C;= 12 via rskBurnsideHolds_le12 (no RSK).</p>
-<h3>#5426 now carries bricks 16-37, thirteen files, zero sorries, axiom-clean throughout</h3>
-<h3>Brick 38 — rskPair IS SURJECTIVE (same PR #5426). The arc from brick 10 ends here.</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-37, thirteen files, zero sorries, axiom-clean throughout</h3>
+<h3>Brick 38 — rskPair IS SURJECTIVE (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>). The arc from brick 10 ends here.</h3>
 <p>exists_rskPair_eq : ∀ (μ : YoungDiagram) (SP SQ : StandardYoungTableau μ),
 ∃ σ : Equiv.Perm (Fin μ.cells.card), rskPair σ = ⟨μ, SP, SQ⟩</p>
 <p>Every ingredient was already proved. What was left was PLUMBING, and the plumbing is
@@ -1916,14 +1916,14 @@ word content&#x3C;- insertWord_content + content_toListTableau (brick 35)
 Perm (Fin n) ≃ Σ_{|μ|=n} SYT(μ)² is NOT done, and it is what RSKBurnsideHolds needs.
 RSKBurnsideHolds for general n STILL OPEN, still only n &#x3C;= 12 via rskBurnsideHolds_le12 (no RSK).
 Then SpechtWedderburnCriterion.spechtEquiv_of_sum_sq converts it to the general Wedderburn split.</p>
-<h3>#5426 now carries bricks 16-38, fourteen files, zero sorries, axiom-clean throughout</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-38, fourteen files, zero sorries, axiom-clean throughout</h3>
 <h3>Next</h3>
 <ul>
 <li>assemble the Equiv from injectivity (words) + surjectivity (this): the mismatch to bridge is that
 injectivity is stated for words and surjectivity for permutations;</li>
 <li>then RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq -> general Wedderburn split.</li>
 </ul>
-<h3>Bricks 39-40 — THE CORRESPONDENCE IS AN EQUIV (same PR #5426)</h3>
+<h3>Bricks 39-40 — THE CORRESPONDENCE IS AN EQUIV (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>Brick 39 (SchenstedRSKPairInjective.lean) — rskPair_injective.
 SchenstedRSKInjective proved injectivity ON WORDS, for LIST tableaux. rskPair is on PERMUTATIONS
 and valued in a Σ of Mathlib SYTs. That mismatch was the entire distance.</p>
@@ -1951,14 +1951,14 @@ Nat.card {X // X.1.cells.card = n} = ∑ p, (dimSYT p)^2          (THE WORK)
 and the second needs partitionShape : Nat.Partition n -> YoungDiagram to be a BIJECTION onto the
 diagrams with n cells, plus a Σ-card decomposition over that index. None of it is done.
 RSKBurnsideHolds general n STILL OPEN, still only n &#x3C;= 12 via rskBurnsideHolds_le12 (no RSK in it).</p>
-<h3>#5426 now carries bricks 16-40, sixteen files, zero sorries, axiom-clean throughout</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-40, sixteen files, zero sorries, axiom-clean throughout</h3>
 <h3>Next</h3>
 <ul>
 <li>partitionShape bijective onto {μ // μ.cells.card = n}  (the remaining obstacle)</li>
 <li>then the Σ-card decomposition -> RSKBurnsideHolds general n -> spechtEquiv_of_sum_sq -> general
 Wedderburn split.</li>
 </ul>
-<h3>Brick 41 — the INDEX bridge (same PR #5426)</h3>
+<h3>Brick 41 — the INDEX bridge (same <a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>partitionShapeEquiv n : Nat.Partition n ≃ {μ : YoungDiagram // μ.cells.card = n}</p>
 <p>Needed because RSKBurnsideHolds is indexed by Nat.Partition while rskEquiv's codomain is indexed by
 YoungDiagram. Until the index is identified the two statements do not meet.</p>
@@ -1984,8 +1984,8 @@ Nat.card {X // X.1.cells.card = n} = ∑ p, (dimSYT p)^2      (the Σ-card decom
 The second is now a decomposition over a KNOWN index (brick 41), so what remains is the card algebra
 itself: pull the Σ apart over the subtype of diagrams, recognise each fibre as SYT(μ)², and rewrite
 along partitionShapeEquiv. Needs finiteness instances on the Σ-subtype.</p>
-<h3>#5426 now carries bricks 16-41, seventeen files, zero sorries, axiom-clean throughout</h3>
-<h3>Brick 42 — RSKBurnsideHolds FOR GENERAL n. THE EPIC'S TARGET IS PROVED. (PR #5426)</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-41, seventeen files, zero sorries, axiom-clean throughout</h3>
+<h3>Brick 42 — RSKBurnsideHolds FOR GENERAL n. THE EPIC'S TARGET IS PROVED. (<a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>QOU.Mathlib.rskBurnsideHolds (n : ℕ) : RSKBurnsideHolds n
 i.e.  ∑ p : Nat.Partition n, (dimSYT p)^2 = n!</p>
 <p>#print axioms  ->  [propext, Classical.choice, Quot.sound].  NO sorryAx anywhere in the cone.
@@ -2029,7 +2029,7 @@ characterisation — the naive index-relabel argument does NOT go through termwi
 <code>i &#x3C; k</code> structure is not preserved by an arbitrary bijection), and (b) ambient-vs-restricted.
 Estimate: 3-5 bricks, not a one-liner. NOT attempted.</li>
 </ul>
-<h3>#5426 now carries bricks 16-42 + the general split, nineteen files, zero sorries</h3>
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries bricks 16-42 + the general split, nineteen files, zero sorries</h3>
 <h3>REBASE ONTO MAIN (+544 commits) — clean, and it changed the picture</h3>
 <p>git rebase origin/main: 49 commits replayed, ZERO conflicts. All 14 new Lean files still compile
 lean-direct exit 0 after the rebase. My cone's imports (SYTEncodingBridgeTwo, SpechtActionInjective,
@@ -2076,7 +2076,7 @@ B4  End k M ≃ₐ[k] Matrix (Fin (finrank k M)) … via algEquivMatrix (Module.
 an algebra hom sends c • 1 to c • 1
 B5  assemble  instance : SnIsotypicSpechtSplit ℚ  from SpechtWedderburnGeneral.spechtEquiv
 Landing B5 turns the ENTIRE cone above unconditional in one commit. 5 bricks, not attempted.</p>
-<h3>THE KEYSTONE IS CLOSED — SnIsotypicSpechtSplit ℚ IS INHABITED (PR #5426)</h3>
+<h3>THE KEYSTONE IS CLOSED — SnIsotypicSpechtSplit ℚ IS INHABITED (<a href="https://github.com/litlfred/qou/pull/5426">PR #5426</a>)</h3>
 <p>QOU.BraidKnot.SnIsotypicSpechtSplitInstance.instSnIsotypicSpechtSplitRat
 : SnWedderburnPartitionBridge.SnIsotypicSpechtSplit ℚ
 axioms [propext, Classical.choice, Quot.sound]. Sorry-free.</p>
@@ -2105,9 +2105,9 @@ then the class. Nothing in this chain assumes the identity it proves.</p>
 changed. SnWedderburnPartitionBridge's olean predated main's class-ification, so
 <code>SnIsotypicSpechtSplit</code> read as "unknown identifier" — which looks like a namespace error and is
 not. Rebuild the one olean (<code>lean --o=… file.lean</code>, ~8 s) before believing an identifier is missing.</p>
-<h3>#5426 now carries: RSK bricks 16-42, the general Wedderburn split, and the keystone instance</h3>
-<h3>POST-MERGE FOLLOW-UP (#5426 merged 2026-08-23; #5530 open)</h3>
-<p>#5530 = the sweep for what the keystone closure falsified or unlocked. TWO SUBSTANTIVE WINS, both
+<h3><a href="https://github.com/litlfred/qou/issues/5426">#5426</a> now carries: RSK bricks 16-42, the general Wedderburn split, and the keystone instance</h3>
+<h3>POST-MERGE FOLLOW-UP (<a href="https://github.com/litlfred/qou/issues/5426">#5426</a> merged 2026-08-23; <a href="https://github.com/litlfred/qou/issues/5530">#5530</a> open)</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5530">#5530</a> = the sweep for what the keystone closure falsified or unlocked. TWO SUBSTANTIVE WINS, both
 found by following stale PROSE to code that had quietly become improvable:</p>
 <ol>
 <li>RSKBridge.RSK_substrate_axiom  WAS A LIVE LEAN AXIOM  ->  now RSK_substrate_proved, a theorem.
@@ -2121,7 +2121,7 @@ ambiguity even when both supply dimSYT. Verified resolution at 3/5/7/12 AND 13/1
 <li>PartitionsOfBridge.sum_map_dimHLF_sq — the list-model dimension identity for every n.
 rskBurnsideHolds_le12 run BACKWARDS (that one lifts the decide-verified list identity UP to
 Nat.Partition; this pushes RSK DOWN to the list index, same two bridges).</li>
-<li>17 files of stale claims corrected — incl. THIRTEEN OF MY OWN Schensted files from #5426.</li>
+<li>17 files of stale claims corrected — incl. THIRTEEN OF MY OWN Schensted files from <a href="https://github.com/litlfred/qou/issues/5426">#5426</a>.</li>
 </ol>
 <h3>MEASURED NEGATIVE + THE EXACT BLOCKER (do not re-derive this)</h3>
 <p>PlancherelSnData n instances stop at n = 12. It does NOT generalise the way RSKBijection did.
@@ -2147,8 +2147,8 @@ cells_biUnion + rows_pairwiseDisjoint + row_eq_prod, from SchenstedCellsBridge, 
 general even though its headline theorem is stated only for a tableauShape. Estimate: 1 brick for
 (c), then (a)+(b)+(d) assemble PlancherelSnData for every n, which would lift the keystone's
 twoM = Identity-I bridge off its n = 3..12 cap.</p>
-<h2>2026-08-23 — the blocker is closed, and so is its consumer (PR #5538)</h2>
-<p>The blocker recorded after #5530 was: <code>PlancherelSnData</code> does not generalise the
+<h2>2026-08-23 — the blocker is closed, and so is its consumer (<a href="https://github.com/litlfred/qou/pull/5538">PR #5538</a>)</h2>
+<p>The blocker recorded after <a href="https://github.com/litlfred/qou/issues/5530">#5530</a> was: <code>PlancherelSnData</code> does not generalise the
 way <code>RSKBijection</code> did, because identity (ii) is stated with <code>sumSqContents</code>
 (row-length list) while the OV/JM layer proves it with <code>contentSqSum</code> (diagram
 cells), and nothing in the corpus related the two.</p>

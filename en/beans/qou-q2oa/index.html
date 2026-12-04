@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <a href="../qou-wxhi/"><code>qou-wxhi</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <code>qou-wxhi</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wxhi/">EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)</a> <a href="../qou-wxhi/"><code>qou-wxhi</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T11:40:16Z">2026-08-16 11:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:50Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent tranche: <code>qou-cds1</code> (S1 — re-derive the Q_β <code>c_k</code> ladder under D).
-This bean names <strong>where the S1 wall actually sits</strong> after PR #5187's
-retraction; <code>qou-cds1</code> predates that finding and does not enumerate it.</p>
+<p>Parent tranche: <a href="../qou-cds1/"><code>qou-cds1</code></a> (S1 — re-derive the Q_β <code>c_k</code> ladder under D).
+This bean names <strong>where the S1 wall actually sits</strong> after <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>'s
+retraction; <a href="../qou-cds1/"><code>qou-cds1</code></a> predates that finding and does not enumerate it.</p>
 <h2>The claim</h2>
 <p><strong>There is no derivation of the ladder's phase <code>α</code> from the actual
 Wedderburn weights — in either convention frame.</strong></p>
-<p>Stated as the wall by PR #5187 (merged <code>fdd58a4f39</code>), verbatim:</p>
+<p>Stated as the wall by <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a> (merged <a href="https://github.com/litlfred/qou/commit/fdd58a4f39"><code>fdd58a4f39</code></a>), verbatim:</p>
 <blockquote>
 <p>The D-frame weight vector is no longer open — S2 computed it, and
 <code>y_(1³) = 0</code> falls out. What <em>is</em> open is the <strong>phase</strong>: the relation
@@ -1242,7 +1242,7 @@ placed than this PR originally said.</p>
 (h2/h3). It is therefore not a weight vector of <code>H₃(q)</code> at all, and
 <code>1/2 − z_D</code> is simply not <code>y_(2,1)</code> — at <code>q ≈ 1.11</code> the two differ in sign
 as well as magnitude (<code>−0.1127</code> vs <code>+0.2473</code>).</p>
-<p>PR #5187 classes this as a <strong>symbol-collision / claim-shape failure</strong>: a
+<p><a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a> classes this as a <strong>symbol-collision / claim-shape failure</strong>: a
 formula was given the name of an object whose defining conditions it does
 not satisfy. A topic grep returned plenty and read as corroboration; the
 skipped step was checking the defining conditions. (AGENTS.md §"Grep the
@@ -1300,7 +1300,7 @@ ladder's phase formula does not transport to D by substituting the
 parameter.</li>
 <li><strong><code>−974.43</code> is a sensitivity measurement, not a proposed value.</strong> It is
 what the current extractor returns when fed <code>z_D</code>. Do not wire it
-anywhere. (Also recorded on <code>qou-cds1</code>.)</li>
+anywhere. (Also recorded on <a href="../qou-cds1/"><code>qou-cds1</code></a>.)</li>
 </ul>
 <h2>What to do</h2>
 <ol>
@@ -1308,7 +1308,7 @@ anywhere. (Also recorded on <code>qou-cds1</code>.)</li>
 determined by the weights alone — a clean negative is a result here.</li>
 <li><strong>Do not</strong> re-read a relation off an instance without first checking it
 satisfies the defining conditions of the object it is named for. That is
-the exact failure this bean records; PR #5187's probe A7r exists to stop
+the exact failure this bean records; <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>'s probe A7r exists to stop
 the specific conflation returning (asserts D weights PSD and
 <code>κ(z_D) = −0.1127 &#x3C; 0 &#x3C; 0.2473 = y_(2,1)</code>), but it guards one instance,
 not the habit.</li>
@@ -1318,13 +1318,13 @@ production as canonical.</li>
 </ol>
 <h2>Provenance</h2>
 <p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI. All
-quotations from PR #5187's merged body (<code>fdd58a4f39</code>, merged 2026-08-16);
-the D weight table is S2's, PR #5185 §3bis, cited there rather than
+quotations from <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>'s merged body (<a href="https://github.com/litlfred/qou/commit/fdd58a4f39"><code>fdd58a4f39</code></a>, merged 2026-08-16);
+the D weight table is S2's, <a href="https://github.com/litlfred/qou/pull/5185">PR #5185</a> §3bis, cited there rather than
 re-derived.</p>
 <hr>
-<h2>RESOLUTION (2026-08-21, PR #5353)</h2>
+<h2>RESOLUTION (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5353">PR #5353</a>)</h2>
 <p>Both halves of item 1 are settled, and they are consistent. Audit:
-<code>docs/audits/2026-08-21-ladder-phase-from-wedderburn-weights.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-ladder-phase-from-wedderburn-weights.md"><code>docs/audits/2026-08-21-ladder-phase-from-wedderburn-weights.md</code></a>.</p>
 <p><strong>NEGATIVE — the clean negative this bean invited, and the answer as posed.</strong>
 <code>α</code> is <strong>not a function of the weights</strong>. Scope-(b) structural exclusion whose
 named proved invariant is bar-parity: every D-frame weight is bar-EVEN
@@ -1371,18 +1371,18 @@ modules of the import cone; <code>#print axioms</code> clean on all 11 declarati
 <code>check-sidecars</code> clean; <code>precision-gates</code> exit 0, all blocking gates green;
 mathlib oleans 6990 before and after (read-only, no <code>lake build</code>).</p>
 <p><strong>Not closed by this</strong> — see audit §10: the ansatz <code>α = (z−1)h/2</code> is still
-asserted upstream and undrived; <code>qou-cds1</code> (the D-frame <code>c_k</code> ladder) is
+asserted upstream and undrived; <a href="../qou-cds1/"><code>qou-cds1</code></a> (the D-frame <code>c_k</code> ladder) is
 untouched; and whether the decay channel carries <code>α</code> or its mirror-covariant
 projection <code>α − h²/4</code> is a question about the framing, not the weights.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-21 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>2026-11-15: moved under epic <code>qou-wxhi</code> (c_k ladder under convention D). Previous parent kept in history.</p>
-<h2>Round 46 Update (2026-11-16 — PR <code>litlfred/qou#8142</code>)</h2>
+<p>2026-11-15: moved under epic <a href="../qou-wxhi/"><code>qou-wxhi</code></a> (c_k ladder under convention D). Previous parent kept in history.</p>
+<h2>Round 46 Update (2026-11-16 — PR <a href="https://github.com/litlfred/qou/issues/8142"><code>litlfred/qou#8142</code></a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (claimed and updated in Round 46; kept <code>in-progress</code> per strict non-closure rule).</li>
 <li><strong>Lean Formalization (<code>0</code> <code>sorry</code>, <code>#print axioms</code> clean)</strong>:
 <ul>
-<li>Extended <code>folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean</code> and <code>folio/quantum-observable-universe/lean/QOU/QBeta/DecayLadderConventionDPositivity.lean</code> with:
+<li>Extended <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean"><code>folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean</code></a> and <code>folio/quantum-observable-universe/lean/QOU/QBeta/DecayLadderConventionDPositivity.lean</code> with:
 <ul>
 <li><code>wedderburnMiddleWeightD</code> and <code>wedderburnMiddleWeightD_pos</code>: for every $q > 1$, the actual Convention-D $H_3(q)$ middle Wedderburn weight $y_{(2,1)}(z_D) = q^2 / (q^2 + 1)^2 > 0$ is strictly positive;</li>
 <li><code>ladderPhaseCoeff_zD_eq</code> and <code>ladderPhaseCoeff_neg_at_zD</code>: $\kappa(z_D) = 1/2 - z_D = (1 + q^2 - 2 q^3) / (2(q^2 + 1)) &#x3C; 0$ for every $q > 1$;</li>
@@ -1394,7 +1394,7 @@ projection <code>α − h²/4</code> is a question about the framing, not the we
 </li>
 </ul>
 </li>
-<li><strong>PR</strong>: <code>https://github.com/litlfred/qou/pull/8142</code> (<code>7ba86df415ad231cf6e834adee99dcb383115c6d</code>).</li>
+<li><strong>PR</strong>: <code>https://github.com/litlfred/qou/pull/8142</code> (<a href="https://github.com/litlfred/qou/commit/7ba86df415ad231cf6e834adee99dcb383115c6d"><code>7ba86df415ad231cf6e834adee99dcb383115c6d</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

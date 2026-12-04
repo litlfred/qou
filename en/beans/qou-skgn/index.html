@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T08:20:00Z">2026-08-30 08:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:04Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found on <code>origin/main</code> while diffing the <code>qou-scrx</code> collision pairs. Not a
+<p>Found on <code>origin/main</code> while diffing the <a href="../qou-scrx/"><code>qou-scrx</code></a> collision pairs. Not a
 q-RH-arc item; recorded because it is load-bearing and because §3b-cond names
 this exact shape.</p>
 <h2>The defect</h2>
@@ -1235,7 +1235,7 @@ theorem skein_generation … (h : Skein) :
   rw [ctx.generation_top]
   exact Algebra.mem_top
 </code></pre>
-<p>The narrative (<code>mass-theory/skein-generation.md</code>) opens: <em>"The Skein module
+<p>The narrative (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/skein-generation.md"><code>mass-theory/skein-generation.md</code></a>) opens: <em>"The Skein module
 <code>Sk_q</code> <strong>is generated</strong> as an algebra by the fundamental knot types and the Hopf
 link."</em> That sentence <strong>is</strong> <code>generation_top</code>. So the class carries the block's
 own conclusion as a field and the theorem projects it — the vacuous
@@ -1256,7 +1256,7 @@ resolution into a finite polynomial in these generators with coefficients in
 no hadron restriction, no finiteness, and no coefficient ring. Three of the
 four content words in the sentence are absent from the formalisation.</p>
 <p>Notably the <strong>scratch</strong> copy <code>QOU/scratch_skein.lean</code> — debris in every other
-respect, see <code>qou-scrx</code> — is closer here: it carries <code>Hadron : Skein → Prop</code> and
+respect, see <a href="../qou-scrx/"><code>qou-scrx</code></a> — is closer here: it carries <code>Hadron : Skein → Prop</code> and
 restricts the conclusion to hadrons. It is still a projection, but of the right
 proposition. <strong>Do not delete it before this bean is resolved</strong>, or the corpus
 loses its only hadron-restricted statement of the claim.</p>
@@ -1360,7 +1360,7 @@ Still absent:</p>
 <ul>
 <li><strong>hadron restriction</strong> — conclusion is for every <code>h : Skein</code>, prose says
 <em>"every <strong>hadron</strong>"</em>. <code>QOU/scratch_skein.lean</code> is still the corpus's only
-hadron-restricted statement; <strong>do not delete it</strong> (<code>qou-scrx</code>).</li>
+hadron-restricted statement; <strong>do not delete it</strong> (<a href="../qou-scrx/"><code>qou-scrx</code></a>).</li>
 <li><strong><code>ℤ[q^{±1}]</code> coefficients</strong> — <code>R</code> is an arbitrary <code>CommRing</code>.</li>
 </ul>
 <p>Both are now recorded in the module docstring under "What is still NOT
@@ -1382,15 +1382,15 @@ is. Nothing about the diagnosis changes; only where it sits.</p>
 (hadron-restricted, finite, <code>Z[q^{+-1}]</code> coefficients). The prior agent's
 recommendation — (1) now, (3) later — stands as the thing to approve or overrule.</p>
 <p>Also still live from the body: <strong>do not delete <code>QOU/scratch_skein.lean</code> before
-this resolves.</strong> It is debris in every other respect (<code>qou-scrx</code>) but it is the
+this resolves.</strong> It is debris in every other respect (<a href="../qou-scrx/"><code>qou-scrx</code></a>) but it is the
 corpus's only hadron-restricted statement of the claim.</p>
-<h2>Implementation Note (PR #8229)</h2>
+<h2>Implementation Note (<a href="https://github.com/litlfred/qou/pull/8229">PR #8229</a>)</h2>
 <ul>
-<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean</code> and <code>computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py</code> (witness <code>computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json</code>, <code>f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab</code>).</li>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/SkeinResolutionQuarkWritheBalanceWorpitzkyDecupletOrderedContentAndGenerationFilters.lean</code> and <code>computations/probes/skein_resolution_quark_writhe_balance_worpitzky_decuplet_ordered_content_and_generation_filters_probe.py</code> (witness <code>computations/probes/skein-resolution-quark-writhe-balance-worpitzky-decuplet-ordered-content-and-generation-filters.witness.json</code>, <a href="https://github.com/litlfred/qou/commit/f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab"><code>f1cdc284e299c69db7b5cdefc55f5ba3d747a9ab</code></a>).</li>
 </ul>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>):</strong> Route-(2) strong-induction de-vacuification (<code>skein_generation</code> / <code>skein_generation_top</code> over <code>complexity</code>/<code>base</code>/<code>resolve</code> in <code>folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean</code>, <code>dc12b128ccc</code>) is on <code>origin/main</code> (<code>QOU/scratch_skein.lean</code> is already removed on <code>origin/main</code>; unmerged PR #8229 does not touch <code>SkeinGenerationContext</code>).</li>
+<li><strong>Audited against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>):</strong> Route-(2) strong-induction de-vacuification (<code>skein_generation</code> / <code>skein_generation_top</code> over <code>complexity</code>/<code>base</code>/<code>resolve</code> in <code>folio/quantum-observable-universe/lean/QOU/Torsion/skein_generation.lean</code>, <a href="https://github.com/litlfred/qou/commit/dc12b128ccc"><code>dc12b128ccc</code></a>) is on <code>origin/main</code> (<code>QOU/scratch_skein.lean</code> is already removed on <code>origin/main</code>; unmerged <a href="https://github.com/litlfred/qou/pull/8229">PR #8229</a> does not touch <code>SkeinGenerationContext</code>).</li>
 <li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) 0-instance class <code>SkeinGenerationContext</code> (<code>0</code> instances on <code>origin/main</code>); (2) owner-gated route-(3) hadron restriction + <code>ℤ[q^{±1}]</code> coefficient ring specialization of <code>prop:skein-generation</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

@@ -1219,8 +1219,8 @@ details.bb-more > .bb-log-list {
 <p>The structural detector (test 2: nonzero <code>y_λ</code> on a 3+-row block) calls
 <code>float(v)</code> and <code>continue</code>s on <code>ValueError</code>, so a weight stored as a <strong>sympy
 expression</strong> never reaches the comparison. Same shape of blind spot as the
-decimal-fingerprint scan that reopened <code>qou-eea0</code>.</p>
-<p><strong>Test 3 (landed, PR #4924 <code>04cbe04c</code>):</strong> C is <code>z = 1/(q^{1/2} + q^{-1/2})</code>;
+decimal-fingerprint scan that reopened <a href="../qou-eea0/"><code>qou-eea0</code></a>.</p>
+<p><strong>Test 3 (landed, <a href="https://github.com/litlfred/qou/pull/4924">PR #4924</a> <a href="https://github.com/litlfred/qou/commit/04cbe04c"><code>04cbe04c</code></a>):</strong> C is <code>z = 1/(q^{1/2} + q^{-1/2})</code>;
 D is <code>z = q³/(q²+1)</code>, rational and sqrt-free. A half-integer power of <code>q</code> in a
 weight expression is convention C at any <code>n</code>. No maintained list.</p>
 <p>Two witnesses, and it is not "symbolic ⇒ suspect" — three of the five holding
@@ -1283,7 +1283,7 @@ re-run of the 54 does not touch them).</li>
 <li>Re-measure the residual against the anchor-straddle hypothesis above and
 record which cause it was.</li>
 </ol>
-<p>Blocks the <code>qou-eea0</code> convergence criterion (<code>--stale</code> empty).</p>
+<p>Blocks the <a href="../qou-eea0/"><code>qou-eea0</code></a> convergence criterion (<code>--stale</code> empty).</p>
 <h2>Producers identified — both are DEPRECATED, and that is the point</h2>
 <table>
 <thead>
@@ -1303,7 +1303,7 @@ record which cause it was.</li>
 </tr>
 </tbody>
 </table>
-<p><code>qou-eea0</code> already ruled on this class:</p>
+<p><a href="../qou-eea0/"><code>qou-eea0</code></a> already ruled on this class:</p>
 <blockquote>
 <p>their producers are in <code>_deprecated/</code>. The witness outlived the script.
 These cannot be regenerated without un-deprecating, and probably should be
@@ -1353,7 +1353,7 @@ and <code>tr_M</code> carry the convention. C's <code>y_λ</code> agreed with th
 stored <code>tr_M</code> is the <strong>C partner</strong>, and the original 4.75e-8 was never mostly
 convention — it is a separate, smaller defect (the anchor-straddle hypothesis
 is still live for it).</p>
-<p><code>computations/atomic-tr-m-mpfr-50dps.witness.json</code> is convention C <strong>by
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atomic-tr-m-mpfr-50dps.witness.json"><code>computations/atomic-tr-m-mpfr-50dps.witness.json</code></a> is convention C <strong>by
 construction</strong> — its own description says <code>tr_M</code> is computed "via the Hoefsmit</p>
 <ul>
 <li>
@@ -1414,7 +1414,7 @@ is decided, and that decision is above what I should take unilaterally —
 it changes the nucleon-mass inputs.</li>
 </ul>
 <h2>Provenance detector built (landed) — 695 suspect, not 55</h2>
-<p><code>scripts/convention-c-taint.py</code>. Seeds from the three content tests, then
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-taint.py"><code>scripts/convention-c-taint.py</code></a>. Seeds from the three content tests, then
 fixpoints "a producer that reads a tainted witness emits tainted witnesses".</p>
 <p>Three configurations, because the first two fail in opposite directions:</p>
 <table>
@@ -1492,7 +1492,7 @@ Flipping it is a decision with a blast radius, not a fix. Owner call.</p>
 <li>
 <p><strong>Downstream regeneration.</strong> tr_M moved +7.5% to +120% into the
 mass/binding layer. Every consumer needs re-running; the taint queue
-(<code>scripts/convention-c-taint.py</code>, 695 suspect) is how to enumerate them.</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-taint.py"><code>scripts/convention-c-taint.py</code></a>, 695 suspect) is how to enumerate them.</p>
 </li>
 </ol>
 <h2>Blast radius of the D migration: 146 producers, 188 witnesses</h2>
@@ -1504,7 +1504,7 @@ Every producer that reads one of the four witnesses moved to D
 affected field. But <code>tr_M</code> moved +7.5% to +120%, so the ones that do are
 materially wrong now.</p>
 <p>Not swept in this session: 146 producers is beyond what one session can run
-(one alone, <code>per_irrep_pole_atom</code>, times out at 1800s), and #4928 owns bulk
+(one alone, <code>per_irrep_pole_atom</code>, times out at 1800s), and <a href="https://github.com/litlfred/qou/issues/4928">#4928</a> owns bulk
 regeneration. Handing off the list rather than starting a sweep I cannot
 finish.</p>
 <h2>A blind spot in <code>--stale</code>, found by using it on my own change</h2>
@@ -1642,7 +1642,7 @@ belongs in Lean, not in a probe:</p>
 rather than numerical agreement at a pin. That it took eight refutations to
 notice the defining property was never checked is the argument for the policy.</p>
 <h2>CLOSED — the 8.71e-8 was bookkeeping, and three claims above are wrong</h2>
-<p><code>computations/markov/peel_anchor_identification_probe.py</code> (+ witness, 4/4
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/peel_anchor_identification_probe.py"><code>computations/markov/peel_anchor_identification_probe.py</code></a> (+ witness, 4/4
 assertions). The residual is not in the weights, not in <code>χ^λ</code>, and not in the
 peel recursion. It was a peel value read out of the <strong>muon</strong> witness and
 labelled proton.</p>
@@ -1695,7 +1695,7 @@ template and is discarded. The import is real; the inference from it is
 not. The peel is neither muon- nor proton-anchored — it is anchor-free.</li>
 <li><strong>"Both anchor tables regenerated" — one was.</strong>
 <code>atomic-tr-m-mpfr-50dps-proton.witness.json</code> was last computed 2026-08-09,
-a day <em>before</em> the migration commits <code>de9fd2521</code> / <code>e2295f00f</code>, which
+a day <em>before</em> the migration commits <a href="https://github.com/litlfred/qou/commit/de9fd2521"><code>de9fd2521</code></a> / <a href="https://github.com/litlfred/qou/commit/e2295f00f"><code>e2295f00f</code></a>, which
 touched only its muon sibling. It still carried C (proton 1.065306,
 deuteron 0.388357). Regenerated: 1.145760 / 0.575172, with <code>|bridge − peel|</code>
 ≈ 1e-50 on proton, neutron, deuteron, tritium and helium-3. So the anchor

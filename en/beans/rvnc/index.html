@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-krvm/">GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes</a> <code>qou-krvm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-krvm/">GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes</a> <a href="../qou-krvm/"><code>qou-krvm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-krvm/">GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes</a> <code>qou-krvm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-krvm/">GAP: discharge optima_coincide's hypotheses for the actual m004/L6a4 polytopes</a> <a href="../qou-krvm/"><code>qou-krvm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T19:15:46Z">2026-08-09 19:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:07:08Z">2026-09-26 11:07 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><code>M004AngleStructure.lean</code> lists four hypotheses of <code>SymmetricOptimum.optima_coincide</code>
-that bean <code>qou-krvm</code> needs discharged. (i) is settled for m004, (ii) was <strong>refuted
+that bean <a href="../qou-krvm/"><code>qou-krvm</code></a> needs discharged. (i) is settled for m004, (ii) was <strong>refuted
 as stated</strong> and repaired, (iii) is done. <strong>(iv) is untouched</strong>: "the volume functional
 is concave and invariant (Rivin; not in Mathlib)".</p>
 <p>This is the single gate on the Casson–Rivin route to <code>Vol(5₂) = 3·D(y₁)</code> — and it is
@@ -1272,7 +1272,7 @@ on which angle is obtuse — the SOS absorbs it.</li>
 <p>That is the negative-definiteness of the Hessian of <code>Λ(α)+Λ(β)+Λ(γ)</code> on the
 tangent space of the constraint, i.e. the mathematical content of Rivin
 concavity for one tetrahedron.</p>
-<p><strong>2026-08-09 later — the ANALYTIC half is done too</strong> (<code>mlgp</code> Gap 2 closed), in
+<p><strong>2026-08-09 later — the ANALYTIC half is done too</strong> (<a href="../mlgp/"><code>mlgp</code></a> Gap 2 closed), in
 the same file:</p>
 <ul>
 <li><code>hasDerivAt_Lob</code> — <code>Λ′(t) = −log(2 sin t)</code> on <code>(0, π)</code>, by chain rule on
@@ -1295,12 +1295,12 @@ angle-structure polytope". That wants a lemma about concavity on an affine
 slice; check <code>Mathlib.Analysis.Convex.*</code> before writing one. Remember the bound
 is pointwise and degenerates at the boundary, so anything wanting a uniform
 modulus will not apply.</p>
-<p>So <code>qou-krvm</code> (iv) is <strong>not</strong> discharged — but what remains is assembly, not the
+<p>So <a href="../qou-krvm/"><code>qou-krvm</code></a> (iv) is <strong>not</strong> discharged — but what remains is assembly, not the
 mathematical content, which is done.</p>
 <p>CLAIMED 2026-09-03 (session back-to-math). Plan: formalize single-ideal-tetrahedron concavity — Hessian on the slice gamma=pi-alpha-beta is [[-cotA-cotG,-cotG],[-cotG,-cotB-cotG]]; det = cotA cotB + cotB cotG + cotG cotA = 1 (triangle cotangent identity for A+B+G=pi), diagonal -cotA-cotG = -sinB/(sinA sinG) &#x3C; 0 => negative definite. Then block-diagonal over tets + restriction to gluing slice preserves NSD. Verifying against M004AngleStructure hypothesis (iv) + BlochWignerLobachevsky (has Lob, Cl_2, tetAngle).</p>
 <p>── UPDATE 2026-09-03 (session back-to-math), corpus-grep before writing new Lean ──</p>
 <p>(iv)'s CONCAVITY is ALREADY DISCHARGED in the corpus — this bean was stale. The
-qou-7425 / qou-idvt cluster did the multi-tet lift while this bean still called
+<a href="../qou-7425/">qou-7425</a> / <a href="../qou-idvt/">qou-idvt</a> cluster did the multi-tet lift while this bean still called
 (iv) 'untouched':</p>
 <p>• QOU.Archimedean.tetVol_strictConcaveOn — single ideal tet, the real Lobachevsky
 volume, StrictConcaveOn on the 2-D tetSimplex. Independent of my line-route
@@ -1321,7 +1321,7 @@ point at the cluster and name the corpus's own tetVol volume theory.</p>
 <p>WHAT GENUINELY REMAINS OPEN (NOT concavity — do not re-attack that): the GEOMETRIC
 IDENTIFICATION that the analytic totalVol IS the hyperbolic volume of the ideal
 simplex (Mostow/Thurston; Mathlib has no ideal-tet geometry). That is beans
-qou-7y3g / qou-idvt T2, a large geometric-realization item, out of rvnc's scope.
+<a href="../qou-7y3g/">qou-7y3g</a> / <a href="../qou-idvt/">qou-idvt</a> T2, a large geometric-realization item, out of rvnc's scope.
 rvnc (the Rivin CONCAVITY) is done.</p>
 
 

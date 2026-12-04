@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T07:05:14Z">2026-08-29 07:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T15:33:25Z">2026-11-24 15:33 UTC</time></td></tr>
     </tbody></table>
@@ -1228,14 +1228,14 @@ ruling R1 (2026-08-15) made convention D canonical.</p>
 now reads z=0.612688, |b4c|=1.17395, delivered x1.398, del/need 0.6664. The
 audit prose was not updated with it, so the doc and the witness it cites
 disagree.</p>
-<p>Re-measured on PR #5966 (computations/probes/he4_body_order_shortfall_location_probe.py):
+<p>Re-measured on <a href="https://github.com/litlfred/qou/pull/5966">PR #5966</a> (computations/probes/he4_body_order_shortfall_location_probe.py):
 the C branch reproduces the audit's numbers exactly (1.9614 / 3.63097 / 1.54019
 / 2.09252), confirming the table is C-frame rather than merely old.</p>
 <p>Under canonical D the shortfall is LARGER: 33.4% short, not 26%. Fix is a
 currency note on the audit doc naming the frame, not a recomputation — the
 C-frame numbers are correct for C and should be kept as recorded per the
 convention-D excision policy (scope them, do not 'fix' them).</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>A dated audit doc (2026-07-05) quoting C-frame PROBE-2 figures that are being
 cited as current. Dated audit docs are deliberately left as records of their
 own analysis (the <code>4.66e6</code> drain precedent); what is live is the CITATION of
@@ -1254,8 +1254,8 @@ four-row comparison, and states 33.4 % against 26.4 %. It was written
 work were done the same day and the bean never recorded that its own fix had
 landed.</p>
 <p>That is the third instance of this pattern found today, and the others are
-worse: <code>qou-wgta</code> item 1 was fixed on the day <em>it</em> was filed and never
-recorded, and <code>qou-4bq3</code> was fixed six weeks before a triage called it LIVE.
+worse: <a href="../qou-wgta/"><code>qou-wgta</code></a> item 1 was fixed on the day <em>it</em> was filed and never
+recorded, and <a href="../qou-4bq3/"><code>qou-4bq3</code></a> was fixed six weeks before a triage called it LIVE.
 <strong>A bean's own body is not evidence about the state of the tree</strong> — AGENTS.md
 path 6 says this of beans and this arc keeps proving it.</p>
 <p>Every external hit on the bare figures (<code>1.9614</code>, <code>3.6310</code>, <code>1.540</code>, <code>26%</code>) is
@@ -1338,25 +1338,25 @@ the <code>e_4[h_3]</code> plethysm <strong>failed their own calibration</strong>
 multiplicities, and a dimension check of <strong>1955987</strong> against the section's
 stated <strong>15400</strong> — so the Murnaghan–Nakayama implementation was wrong both
 times and no row-count claim follows. The calibration is what caught it, twice.
-Settling it needs <code>computations/probes/su4_1111_markov_trace_probe.py</code>, which is
+Settling it needs <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/su4_1111_markov_trace_probe.py"><code>computations/probes/su4_1111_markov_trace_probe.py</code></a>, which is
 one of the two genuinely broken producers on <code>main</code> (an <code>mpf</code> reaching a
 <code>scipy.sparse</code> matrix).</p>
 <h3>Witness</h3>
 <p>Re-running the probe left <code>he4-body-order-shortfall-location.witness.json</code> with
 <strong>every number byte-identical</strong> — the only payload change is two <code>content/</code> →
-<code>folio/</code> paths the tree rename (#7485) left stale. Committed as such; it is a
+<code>folio/</code> paths the tree rename (<a href="https://github.com/litlfred/qou/issues/7485">#7485</a>) left stale. Committed as such; it is a
 provenance repair, not a recomputation.</p>
 <p><strong>Re-scoped</strong>, not closed: the currency work is done and the open item is now
 PROBE 2b's <code>y_λ</code> support under D, which is blocked on the broken producer.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8273)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8273">PR #8273</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code>), PR: <code>litlfred/qou#8273</code></li>
+<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<a href="https://github.com/litlfred/qou/commit/f56a97d3d6ca66bf63033f62ab41236e038a488a"><code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8273"><code>litlfred/qou#8273</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py</code> -> <code>computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>Closed in PR #9356 (a2ad9a3b3d73, 2026-11-24)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8273">#8273</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Closed in <a href="https://github.com/litlfred/qou/pull/9356">PR #9356</a> (a2ad9a3b3d73, 2026-11-24)</h2>
 <p>Updated docs/audits/2026-07-05-delta-lambda-gate-status.md PROBE 2 and PROBE 2b tables, headers, and verdicts to report the regenerated canonical proton-pinned witnesses (su4-connected-1111-magnitude.witness.json: z=0.612688, |b4c|=1.17395, sum-g=2.95077, delivered x1.398, needed x2.097, del/need = 0.6664 / 33.4% short; and su4-1111-markov-trace.witness.json: unique surviving two-row partition (6,6) out of 10 in e_4[h_3], full tr_M = 0.1609741, T_[1^4] = 0.00468272 = 2.91%) alongside compact historical C-frame cross-references.</p>
 
 

@@ -1219,9 +1219,9 @@ details.bb-more > .bb-log-list {
 <p>A bridge between two results that landed on <code>main</code> the same day from <strong>different
 sessions</strong>, which had not been put together.</p>
 <ul>
-<li><code>QOU.Mass.SelfMutualPartition.binding_eq_neg_mutualEnergy</code> (<code>qou-brng</code>, #6145) —
+<li><code>QOU.Mass.SelfMutualPartition.binding_eq_neg_mutualEnergy</code> (<a href="../qou-brng/"><code>qou-brng</code></a>, <a href="https://github.com/litlfred/qou/issues/6145">#6145</a>) —
 binding <code>= −(mutual energy) = −Σ over inter-component crossings</code>.</li>
-<li><code>QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise</code> (<code>qou-bhzt</code>, #6101) —
+<li><code>QOU.Mass.PairwiseCumulantVanishing.b3_eq_zero_of_isPairwise</code> (<a href="../qou-bhzt/"><code>qou-bhzt</code></a>, <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>) —
 a pairwise-additive binding has <code>b₃ = 0</code> identically.</li>
 </ul>
 <p><strong>Every crossing joins exactly two components</strong>, so the first sum groups by
@@ -1280,7 +1280,7 @@ depend on <strong>no axioms at all</strong>; the rest on <code>[propext, Quot.so
 Brunnian link is precisely a maximal failure of pair-locality: every 2-sublink is
 trivial, so the pair weight measured in isolation is zero, while the assembled
 link is not. The corpus already establishes that the ³He/⁴He carrier <code>L6a4</code> is
-Brunnian (<code>QOU.Mass.BrunnianBindingChannel</code>, #6125) — and this says that is
+Brunnian (<code>QOU.Mass.BrunnianBindingChannel</code>, <a href="https://github.com/litlfred/qou/issues/6125">#6125</a>) — and this says that is
 exactly what saves <code>binding = −(mutual)</code> from an immediate <code>b₃ = 0</code> refutation.</p>
 <p>Read the other way: <strong>if the carrier were not Brunnian (or otherwise
 assembly-dependent), R2 together with the AME cumulant would be inconsistent.</strong></p>
@@ -1293,7 +1293,7 @@ excluded it because <code>B/A = ε(A−1)/2</code> is unbounded, and that argume
 <code>A</code> while this one bites at <code>A = 3</code>. The coordination-<em>count</em> idea survives; the
 uniform-ε-per-bond reading of it does not.</p>
 <h2>The measurement</h2>
-<p><code>computations/probes/pair_locality_shortfall_probe.py</code> — 6/6, mpmath end to end,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pair_locality_shortfall_probe.py"><code>computations/probes/pair_locality_shortfall_probe.py</code></a> — 6/6, mpmath end to end,
 zero free parameters, consumes no framework quantity.</p>
 <p>A pair-local assembly has <code>b₃ = b₄ = 0</code> <strong>forced</strong>, so its entire binding is
 <code>C(A,2)·b₂</code>:</p>
@@ -1346,11 +1346,11 @@ measured <code>b₃ > 0</code> therefore pins the three-body mutual energy to <s
 audit — agreeing to 0.18 % and 0.12 %.</p>
 <h2>What this does NOT do</h2>
 <ul>
-<li><strong>It does not close <code>qou-brng</code>.</strong> The bean's stated open item is the <em>mass</em>-side
+<li><strong>It does not close <a href="../qou-brng/"><code>qou-brng</code></a>.</strong> The bean's stated open item is the <em>mass</em>-side
 identification — the substrate mass observable with the crossing self-energy at
 full Markov-trace granularity (<code>self</code> closing to the q-dim self-trace <code>lw</code>, and
 the archimedean dressing <code>m = m_e·Vol·lw/ℏ_q²</code>). Nothing here touches it.</li>
-<li><strong>It does progress <code>#6125</code> sub-question 2, in the negative direction.</strong> That
+<li><strong>It does progress <a href="https://github.com/litlfred/qou/issues/6125"><code>#6125</code></a> sub-question 2, in the negative direction.</strong> That
 question asks why the surviving count channel enters as a <em>bare integer</em> while
 the self channel keeps the full q-dim trace. The answer is now partly
 constrained: it <strong>cannot</strong> enter as a bare integer <em>per pair</em>, because that is
@@ -1366,8 +1366,8 @@ theorems apply to the higher orders only.</li>
 <li><strong>Three body orders is three data points.</strong> The growth of the irreducible
 fraction with <code>A</code> is <em>consistent with</em> a Brunnian hierarchy; it does not
 establish one, and <code>A > 4</code> is untested here.</li>
-<li><strong>The ℏ_q² saturation question is untouched</strong> (<code>qou-brng</code> R3, separately measured
-numerology-suspect by #6145). Not revisited, not forced.</li>
+<li><strong>The ℏ_q² saturation question is untouched</strong> (<a href="../qou-brng/"><code>qou-brng</code></a> R3, separately measured
+numerology-suspect by <a href="https://github.com/litlfred/qou/issues/6145">#6145</a>). Not revisited, not forced.</li>
 </ul>
 <h2>Checked before claiming</h2>
 <p>Ran the corpus-grep. The genericity check I first intended — whether the
@@ -1380,20 +1380,20 @@ result; recorded so the next agent does not.</p>
 with <code>ρ_grad = [A]_q!/[2]_q!</code> (<code>M(2) = 0</code>, <code>M(3) = 0.470769</code>, <code>M(4) = −2.707972</code>),
 which is the <strong>same</strong> binomial inversion as the Ursell <code>b_k</code> applied to a
 <em>different sequence</em>. So <code>μ₄ = −4.591 &#x3C; 0</code> against <code>b₄ = +9.243 > 0</code> is two
-normalisations, not a discrepancy — the same separation recorded in <code>qou-82mc</code>,
+normalisations, not a discrepancy — the same separation recorded in <a href="../qou-82mc/"><code>qou-82mc</code></a>,
 now with the exact producer identified.</p>
 <h2>Related</h2>
-<p><code>qou-brng</code>, <code>qou-bhzt</code>, <code>qou-82mc</code> (the convexity dichotomy — this supplies the
-mechanism for the superadditivity it demands), <code>qou-zy94</code>, <code>qou-edt7</code>.</p>
+<p><a href="../qou-brng/"><code>qou-brng</code></a>, <a href="../qou-bhzt/"><code>qou-bhzt</code></a>, <a href="../qou-82mc/"><code>qou-82mc</code></a> (the convexity dichotomy — this supplies the
+mechanism for the superadditivity it demands), <a href="../qou-zy94/"><code>qou-zy94</code></a>, <a href="../qou-edt7/"><code>qou-edt7</code></a>.</p>
 <h2>Follow-on: the multiplicative face of the same constraint (same session)</h2>
-<p><code>QOU.Mass.ArchimedeanTraceBridge</code> landed on <code>main</code> after the <code>qou-brng</code> bean text
+<p><code>QOU.Mass.ArchimedeanTraceBridge</code> landed on <code>main</code> after the <a href="../qou-brng/"><code>qou-brng</code></a> bean text
 above was written, and it <strong>supersedes the "R2 mass-side is untouched" note</strong>: it
 derives the self/mutual partition at the Markov-trace level. If the assembly
 amplitude is <code>(∏ Tᵢ)·I</code> — constituent self-traces times an <strong>interaction factor</strong>
 <code>I</code> — then binding <code>= −log I</code> (<code>binding_eq_bindingFreeEnergy</code>), so the additivity
 <code>SelfMutualPartition</code> assumed is a consequence of trace multiplicativity rather
 than an assumption. Its two remaining named inputs are that the amplitude <em>is</em> the
-Markov trace (<code>qou-301d</code>: Jones multiplicativity under connected sum is not in
+Markov trace (<a href="../qou-301d/"><code>qou-301d</code></a>: Jones multiplicativity under connected sum is not in
 Mathlib) and the dressing <code>m = m_e·Vol·lw/ℏ_q²</code> (calibration + geometry).</p>
 <p>It leaves <code>I</code> unstructured, and there is one obvious way to structure it — give
 each pair its own factor and take a cluster's factor to be the product,

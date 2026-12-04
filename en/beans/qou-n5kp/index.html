@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured on <code>main</code> <code>a61496dbc8</code> (2026-09-08), 36466 commits</h2>
+<h2>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/a61496dbc8"><code>a61496dbc8</code></a> (2026-09-08), 36466 commits</h2>
 <pre><code>PYTHONPATH="computations:tools/qou-substrate/python:tools/pyhecke/python" \
   python3 computations/witness_raw_float64_audit.py --strict     # exit 1
 
@@ -1229,7 +1229,7 @@ details.bb-more > .bb-log-list {
 </code></pre>
 <p><code>NEW</code> is 0 — no witness became dirty from clean. All three were already
 dirty and got dirtier when their producer was re-run, which is the
-<code>qou-mnrd</code> / <code>qou-82ur</code> pattern: a drained witness is replaced by a
+<a href="../qou-mnrd/"><code>qou-mnrd</code></a> / <a href="../qou-82ur/"><code>qou-82ur</code></a> pattern: a drained witness is replaced by a
 differently-dirty one.</p>
 <h2>The three are NOT one defect — they are three, and one is not a defect at all</h2>
 <p>Field paths listed with the ratchet's own classification logic (same
@@ -1267,25 +1267,25 @@ deuteron AME binding, an experimental input).</p>
 <tbody>
 <tr>
 <td>chi-free-via-lr</td>
-<td><code>computations/chi_free_via_lr.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_free_via_lr.py"><code>computations/chi_free_via_lr.py</code></a></td>
 </tr>
 <tr>
 <td>binding-rotation-phase-lead</td>
-<td><code>computations/binding_rotation_phase_lead.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_rotation_phase_lead.py"><code>computations/binding_rotation_phase_lead.py</code></a></td>
 </tr>
 <tr>
 <td>bar-pairing-binding-observable-extension</td>
-<td><code>computations/bar_pairing_binding_observable.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/bar_pairing_binding_observable.py"><code>computations/bar_pairing_binding_observable.py</code></a></td>
 </tr>
 </tbody>
 </table>
 <h2>Corpus-grep before claiming this open</h2>
-<p>Beans naming these three witness stems: <code>qou-k54t</code> (todo — chi source
-straddle, not float64) and <code>qou-wlaf</code> (in-progress — a <em>different</em>
-witness's cross-check). <code>qou-43v0</code> (todo) and <code>qou-w8rv</code> (completed,
+<p>Beans naming these three witness stems: <a href="../qou-k54t/"><code>qou-k54t</code></a> (todo — chi source
+straddle, not float64) and <a href="../qou-wlaf/"><code>qou-wlaf</code></a> (in-progress — a <em>different</em>
+witness's cross-check). <a href="../qou-43v0/"><code>qou-43v0</code></a> (todo) and <a href="../qou-w8rv/"><code>qou-w8rv</code></a> (completed,
 fixed 2026-09-07) are about <code>bar_pairing_binding_observable</code> clobbering
 its own input cache, not about its float payload. Nothing claims the
-float64 regression. <code>qou-1u56</code> is the same <em>class</em> on four different
+float64 regression. <a href="../qou-1u56/"><code>qou-1u56</code></a> is the same <em>class</em> on four different
 witnesses and is completed.</p>
 <h2>What is NOT permitted here</h2>
 <p><code>--rebaseline</code>, and adding any of these to <code>raw-float64-baseline.json</code>.
@@ -1336,9 +1336,9 @@ filtered out of <code>qou_substrate.witness._EPHEMERAL_META_FIELDS</code> — an
 <p>Fixed by renaming the producer's field to <code>elapsed_sec</code>, which IS declared.
 <strong>Deliberately did NOT widen the mask</strong>: <code>witness_raw_float64_audit.py:216</code>
 names <code>wall_sec</code> as exactly the case that fails SILENTLY under a one-sided
-edit, and <code>qou-ywee</code> / <code>qou-hhm3</code> scope the widening as a wider change owned
+edit, and <a href="../qou-ywee/"><code>qou-ywee</code></a> / <a href="../qou-hhm3/"><code>qou-hhm3</code></a> scope the widening as a wider change owned
 by the declaring module. ~411 timing-shaped fields under ~65 undeclared
-names remain; that is <code>qou-ywee</code>'s follow-up, untouched here.</p>
+names remain; that is <a href="../qou-ywee/"><code>qou-ywee</code></a>'s follow-up, untouched here.</p>
 <h3>A SEPARATE finding the re-run exposed — <code>binding-rotation-phase-lead</code> was STALE</h3>
 <p>Established by running the <strong>unmodified</strong> producer from HEAD first: it
 reproduces the new numbers exactly, so this is not caused by the float fix.</p>
@@ -1380,10 +1380,10 @@ byte-identical: all four <code>A3_pair_spread_pct</code> (T,³He only) and both
 <code>DTHe3_spread_*</code> (D/T/³He only) reproduce to the last digit. Only the full
 spreads, the ones including ⁴He, moved.</p>
 <p>Cause, to the commit: <code>atom-chi-rust-4he.witness.json</code> regenerated at
-<code>8e52020e64</code> (2026-09-07 13:11) while this witness was last written at
-<code>500e283706</code> (2026-09-07 11:51) — 80 minutes earlier, same day, <strong>both under
-bean <code>qou-k54t</code></strong>. The input was refreshed and this downstream consumer was
-not re-run. Import-cone drift (<code>qou-e9pp</code> class); a file-local <code>git diff</code> on
+<a href="https://github.com/litlfred/qou/commit/8e52020e64"><code>8e52020e64</code></a> (2026-09-07 13:11) while this witness was last written at
+<a href="https://github.com/litlfred/qou/commit/500e283706"><code>500e283706</code></a> (2026-09-07 11:51) — 80 minutes earlier, same day, <strong>both under
+bean <a href="../qou-k54t/"><code>qou-k54t</code></a></strong>. The input was refreshed and this downstream consumer was
+not re-run. Import-cone drift (<a href="../qou-e9pp/"><code>qou-e9pp</code></a> class); a file-local <code>git diff</code> on
 the producer cannot see it.</p>
 <h3>Latent bug fixed on the way</h3>
 <p><code>best = min(..., key=lambda a: results[a]["spread_pct"])</code>. Once that field
@@ -1391,7 +1391,7 @@ is a serialized string, <code>min</code> is <strong>lexicographic</strong>: <cod
 before <code>"417.02…"</code>, so the string key would have named the WORST aggregation
 as the tightest. Ordering now runs on a separate <code>spread_mpf</code> dict.</p>
 <h3>Did NOT trade one gate for the other</h3>
-<p>The <code>qou-3jwy</code> failure mode (a float64 drain that pushes the padding ratchet
+<p>The <a href="../qou-3jwy/"><code>qou-3jwy</code></a> failure mode (a float64 drain that pushes the padding ratchet
 up) was checked explicitly: <strong>zero</strong> of the three witnesses appear anywhere
 in <code>witness_float64_padding_audit.py --strict</code> output.</p>
 <p><code>scripts/precision-gates.sh --changed</code> is RED on ten gates — q0-anchor flip,
@@ -1412,7 +1412,7 @@ from the committed witness.</li>
 hits on any of the three stems.</li>
 </ul>
 <p>Contended tree-measuring audit witnesses were reverted per the script's own
-instruction (<code>qou-v0t8</code>).</p>
+instruction (<a href="../qou-v0t8/"><code>qou-v0t8</code></a>).</p>
 
 
 </section>

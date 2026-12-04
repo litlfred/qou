@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>CLOSED 2026-09-05 — fixed in <code>0d0f1d8d539</code>, verified live; and the SIBLING survey is the more useful half</h2>
-<p>The named defect is gone. <code>computations/audits/q0_muon_witness_staleness_triage.py:145-161</code>
+<h2>CLOSED 2026-09-05 — fixed in <a href="https://github.com/litlfred/qou/commit/0d0f1d8d539"><code>0d0f1d8d539</code></a>, verified live; and the SIBLING survey is the more useful half</h2>
+<p>The named defect is gone. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_muon_witness_staleness_triage.py#L145"><code>computations/audits/q0_muon_witness_staleness_triage.py:145-161</code></a>
 now restores <strong>only modified NON-<code>.py</code> paths</strong>:</p>
 <pre><code class="language-python">out = subprocess.run(["git", "diff", "--name-only", "--", "computations/"], …)
 targets = [f for f in out if not f.endswith(".py")]
 </code></pre>
 <p>with a docstring naming the cost — a fix written, tested green, and gone from
-disk before <code>git add</code> ran, leaving commit <code>c10868ab92</code> carrying the message but
+disk before <code>git add</code> ran, leaving commit <a href="https://github.com/litlfred/qou/commit/c10868ab92"><code>c10868ab92</code></a> carrying the message but
 not the change.</p>
 <h3>The blanket form is NOT simply a bug, and that is why it survived elsewhere</h3>
 <p>Surveying the tree for the same shape found <strong>four other live blanket restores</strong>,
@@ -1238,27 +1238,27 @@ OPPOSITE failure</strong>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/q0_muon_reproduction_sweep.py:167</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_muon_reproduction_sweep.py#L167"><code>computations/q0_muon_reproduction_sweep.py:167</code></a></td>
 <td>deliberate</td>
 <td>a producer emits SIBLING witnesses; restoring only the diffed one "leaks a proton-drifted witness over a committed muon witness (the tnjb corruption)"</td>
 </tr>
 <tr>
-<td><code>computations/witness_assertion_replay_audit.py:90</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_assertion_replay_audit.py#L90"><code>computations/witness_assertion_replay_audit.py:90</code></a></td>
 <td>deliberate</td>
 <td><em>"Restore the WHOLE computations/ tree — producers write siblings."</em></td>
 </tr>
 <tr>
-<td><code>computations/audits/q0_pin_flip_test.py:90</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_pin_flip_test.py#L90"><code>computations/audits/q0_pin_flip_test.py:90</code></a></td>
 <td>deliberate, with the bug named</td>
 <td>its docstring records that <code>git checkout -- computations/</code> reverts <code>q0_anchor_manifest.json</code> too, producing "a vacuous pass that would have been reported as seven confirmed verdicts" — and it uses the blanket form anyway, then re-applies the patch</td>
 </tr>
 <tr>
-<td><code>computations/witness_regen_wave.py:162</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_regen_wave.py#L162"><code>computations/witness_regen_wave.py:162</code></a></td>
 <td>already narrowed</td>
 <td>its comment names the blanket form as what broke a previous run</td>
 </tr>
 <tr>
-<td><code>computations/audits/witness_dependency_residue_run.py:56</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_dependency_residue_run.py#L56"><code>computations/audits/witness_dependency_residue_run.py:56</code></a></td>
 <td><strong>undocumented one-liner</strong></td>
 <td>none — plus an unrestricted <code>git clean -fd</code></td>
 </tr>
@@ -1266,7 +1266,7 @@ OPPOSITE failure</strong>:</p>
 </table>
 <p>So there are two documented failures pulling in opposite directions: <strong>blanket
 reverts source</strong> (this bean); <strong>narrow leaks sibling witnesses</strong> (tnjb). The
-<code>qou-jtc6</code> form resolves both — excluding <code>.py</code> keeps every sibling-witness
+<a href="./"><code>qou-jtc6</code></a> form resolves both — excluding <code>.py</code> keeps every sibling-witness
 defence intact, because producers write data artifacts and never source. It is a
 safe drop-in at all five sites and is applied at one.</p>
 <h3>One fixed here; the three deliberate ones left alone</h3>

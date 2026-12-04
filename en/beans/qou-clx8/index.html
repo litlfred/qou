@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T15:20:00Z">2026-08-07 15:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:50:00Z">2026-11-15 13:50 UTC</time></td></tr>
     </tbody></table>
@@ -1232,9 +1232,9 @@ which matters because <code>‖y₁‖ = 1.52</code>, so the defining series div
 <h2>Why this is worth its own bean — one brick, two gaps</h2>
 <p>The integral converges for <strong>every</strong> <code>y ∉ [1,∞)</code> regardless of <code>|y|</code>, unlike the
 series. So proving this both closes this link <em>and</em> supplies the complex
-dilogarithm that <code>qou-ph1k</code> and <code>qou-gkco</code> are blocked on. Mathlib has no
+dilogarithm that <a href="../qou-ph1k/"><code>qou-ph1k</code></a> and <a href="../qou-gkco/"><code>qou-gkco</code></a> are blocked on. Mathlib has no
 polylogarithm at all (checked 2026-08-03), so this is a genuine Mathlib gap.</p>
-<h2>Two routes, from <code>qou-0yqu</code></h2>
+<h2>Two routes, from <a href="../qou-0yqu/"><code>qou-0yqu</code></a></h2>
 <ol>
 <li><strong>Termwise integration.</strong> <code>−Log(1−w) = Σₙ wⁿ/n</code>
 (<code>Complex.hasSum_taylorSeries_neg_log</code>, <code>‖w‖ &#x3C; 1</code>) → <code>Σₙ yⁿ/n²</code>. <strong>Already
@@ -1255,22 +1255,22 @@ that one input is not a Mathlib one-liner.</li>
 it does not move the number. Even with the whole chain closed one gets</p>
 <pre><code>Σⱼ Re Vⱼ = −3π²/2  ⟺  −∫₀¹ log P(z)/z dz = −π²/6 − ½log²y₃ + (2/3)(θ−π)²
 </code></pre>
-<p>with the RHS an <strong>unevaluated real integral</strong>. The outgoing agent on PR #4658
+<p>with the RHS an <strong>unevaluated real integral</strong>. The outgoing agent on <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>
 was explicit that eleven such theorems landed and none approached the hard part.
-Take this bean for the <strong>Mathlib gap it closes</strong> (<code>qou-ph1k</code>/<code>qou-gkco</code>), not
+Take this bean for the <strong>Mathlib gap it closes</strong> (<a href="../qou-ph1k/"><code>qou-ph1k</code></a>/<a href="../qou-gkco/"><code>qou-gkco</code></a>), not
 expecting sum-rule progress.</p>
 <h2>Also open, smaller</h2>
 <p>Integrability of <code>z ↦ Re log(1 − yⱼz)/z</code> on <code>[0,1]</code> per root was <strong>closed</strong> on
-PR #4658 by deriving it via <code>Integrable.re</code> (six hypotheses down to three).
+<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> by deriving it via <code>Integrable.re</code> (six hypotheses down to three).
 Nothing left there.</p>
 <h2>Refs</h2>
 <ul>
-<li>parent: <code>qou-0yqu</code>; siblings <code>qou-ph1k</code>, <code>qou-gkco</code></li>
+<li>parent: <a href="../qou-0yqu/"><code>qou-0yqu</code></a>; siblings <a href="../qou-ph1k/"><code>qou-ph1k</code></a>, <a href="../qou-gkco/"><code>qou-gkco</code></a></li>
 <li><code>QOU/MathlibExt/ComplexDilogarithm.lean</code>, <code>QOU/QBeta/FiveTwoSumRuleIntegrand.lean</code></li>
-<li>PR #4658</li>
+<li><a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></li>
 </ul>
 <hr>
-<h2>2026-08-07 (PR #4658 takeover) — groundwork done; Lean BLOCKED in this environment</h2>
+<h2>2026-08-07 (<a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> takeover) — groundwork done; Lean BLOCKED in this environment</h2>
 <h3>⚠ Lean could not be built or checked here</h3>
 <p><code>elan</code>/<code>lake</code> are absent and the environment's network policy <strong>denies
 <code>release.lean-lang.org:443</code> (403 on CONNECT)</strong>, so the <code>leanprover/lean4:v4.24.0</code>
@@ -1282,7 +1282,7 @@ no-stub discipline. A session with toolchain access should pick this up.</p>
 <p><code>cLiTwoExt y := −∫₀¹ Log(1 − yz)/z dz</code> (principal <code>Log</code>) equals <code>Li₂(y)</code>:</p>
 <ul>
 <li><strong>exactly (diff <code>0.0</code> at 40 dps) at all three 5₂ roots</strong> — including <code>y₁</code> with
-<code>‖y₁‖ = 1.52</code>, which is precisely the identification <code>qou-0yqu</code> lists as
+<code>‖y₁‖ = 1.52</code>, which is precisely the identification <a href="../qou-0yqu/"><code>qou-0yqu</code></a> lists as
 missing. So <code>cLiTwoExt(y₁) = Li₂(y₁)</code> is <em>true</em>; only the proof is open.</li>
 <li>on a 28-point grid off the real axis (<code>Re y ∈ [−4,6]</code>, <code>Im y ∈ [0.05,3]</code>):
 <strong>28/28 agree to <code>&#x3C; 1e-25</code>.</strong></li>
@@ -1460,7 +1460,7 @@ the disc equals <code>cLiTwoExt</code>. That follows from the identity theorem, 
 <strong>connectedness of <code>ℂ ∖ [1,∞)</code></strong>, which is not proved here. Agreement on the disc
 (<code>cLiTwoExt_eq_cLiTwo</code>) plus analyticity (this file) is what "analytic
 continuation" means; the uniqueness phrasing is one connectedness lemma away and
-is the natural follow-on, tracked with <code>qou-gkco</code>.</p>
+is the natural follow-on, tracked with <a href="../qou-gkco/"><code>qou-gkco</code></a>.</p>
 <p><strong>And the bean's own caveat stands, unchanged:</strong> this does not move the sum rule.
 Route 5 is a restatement; even the full chain leaves an unevaluated real
 integral. Taken for the Mathlib gap, as this bean instructed.</p>
@@ -1533,7 +1533,7 @@ so neither construction can be summing it.</li>
 off the cut the whole segment <code>{s·y}</code> stays off, and for <code>y</code> <em>on</em> the cut the
 segment does meet it — so the property is not vacuously true of everything.</li>
 </ul>
-<h3><code>qou-clx8</code> is now closed end to end</h3>
+<h3><a href="./"><code>qou-clx8</code></a> is now closed end to end</h3>
 <p>Sharp domain (<code>ℂ ∖ [1,∞)</code>, the half-plane <code>Re y ≥ 1</code> recovered), radial
 derivative by FTC, full analyticity by DUI, and uniqueness by the identity
 theorem. The <code>Honest labelling</code> paragraph in <code>ComplexDilogarithm.lean</code> has been
@@ -1542,12 +1542,12 @@ updated twice today and now says what is true.</p>
 Route 5 is a restatement; even the whole chain leaves an unevaluated real
 integral. Taken for the Mathlib gap, as this bean instructed.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is

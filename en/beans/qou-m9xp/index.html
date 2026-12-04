@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The contradiction</h2>
-<p><code>computations/q-pinning-50-digit.witness.json</code> states its anchor <strong>both ways</strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> states its anchor <strong>both ways</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -1257,7 +1257,7 @@ proton q0 = 1.1099785827513808
 relative  = 11.54 ppb
 </code></pre>
 <h2>Why it matters now</h2>
-<p><code>computations/alpha/alpha_k_jones_markov_h12.py</code> reads this witness for its
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_k_jones_markov_h12.py"><code>computations/alpha/alpha_k_jones_markov_h12.py</code></a> reads this witness for its
 substrate constants:</p>
 <pre><code class="language-python">Q_PIN  = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 q0_mpf = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
@@ -1271,7 +1271,7 @@ default for all agents and all production code, and the rest of the surface
 this producer sits in has moved: <code>y-lambda-at-q0.witness.json</code> now records
 <code>parameters.q_0 = 1.10997858275138080759…</code>, i.e. <strong>proton</strong>.</p>
 <p><code>alpha-k-jones-markov-h12</code> is also one of the remaining convention-C
-witnesses (<code>qou-lt8x</code>). Migrating its C→D convention <strong>without</strong> settling the
+witnesses (<a href="../qou-lt8x/"><code>qou-lt8x</code></a>). Migrating its C→D convention <strong>without</strong> settling the
 pin would produce a quantity that straddles: convention D evaluated at the
 muon anchor, feeding a corpus that is proton elsewhere. AGENTS.md
 §"q₀ anchor convention" is explicit that straddling is a defect regardless of
@@ -1305,7 +1305,7 @@ producer is the next one on that list and is not.</p>
 <p>I filed this as a self-contradiction to be resolved by re-running the
 producer. Measured: <strong>the re-run reproduces it exactly</strong>, and the mechanism
 is a deliberate design I had not read.</p>
-<p><code>computations/q0_anchor_manifest.json</code> (schema <code>q0-anchor-manifest/v1</code>)
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> (schema <code>q0-anchor-manifest/v1</code>)
 carries two lists, <code>ideal_muon</code> and the implicit proton remainder, and
 <a href="../computations/substrate/q_parameter.py"><code>substrate/q_parameter.py</code></a> L90-103
 auto-selects <strong>by the running producer's stem</strong>:</p>
@@ -1401,19 +1401,19 @@ read had <em>failed</em> instead of returning the wrong value, <code>classify</c
 anyway. Neither branch of that read can currently make the audit tell the
 truth about a muon witness.</p>
 <p>Reproduced in a clean <code>git worktree</code> at this branch's tip with no local edits,
-so it is not an artifact of in-flight work; <code>9a9c6b31c</code> is on main.</p>
+so it is not an artifact of in-flight work; <a href="https://github.com/litlfred/qou/commit/9a9c6b31c"><code>9a9c6b31c</code></a> is on main.</p>
 <h3>Not fixed here</h3>
 <p>Deliberately out of scope for <code>claude/convention-d-tranche-2026-08-18</code>, whose
 diff is import paths. Recording it rather than patching, because the fix is a
 ruling, not an edit: either the muon accessor needs a pin file that still holds
 the muon value, or the muon anchor is retired and the 262 witnesses plus the
-<code>muon</code> branch of <code>_q0_value_for_anchor</code> go with it. That is <code>qou-1c4y</code>
+<code>muon</code> branch of <code>_q0_value_for_anchor</code> go with it. That is <a href="../qou-1c4y/"><code>qou-1c4y</code></a>
 territory and needs the owner. Whichever way it goes, the LABEL and the
 COMPUTED VALUE have to move together — the same discipline this function's own
 docstring records having violated once already.</p>
 <h2>RESOLVED 2026-08-19 — and the blast radius was 208 producers, not an audit nit</h2>
 <p>The entry above stopped at "the audit compares muon witnesses against the
-proton pin". That understated it by a lot. <code>computations/substrate/q_parameter.py:113</code>
+proton pin". That understated it by a lot. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L113"><code>computations/substrate/q_parameter.py:113</code></a>
 guards the muon override on the same file:</p>
 <pre><code class="language-python">_d = _json.loads(_QPIN.read_text())["derived_50_digit"]
 if not _d["q"].startswith("1.109978595557"):
@@ -1460,7 +1460,7 @@ alone would have been enough:</p>
 <p><strong>The importability audit's own loader.</strong> It ran <code>python3 -c "&#x3C;loader>" &#x3C;file></code>, so <code>sys.argv[0]</code> was <code>-c</code>. <code>q_parameter</code> resolves the anchor from
 the argv <em>stem</em>, so no stem ever matched the manifest, every producer pinned
 to proton, and the muon branch was never executed. The audit reported all
-257 importable. Fixed in <code>5c1149565</code> — the loader now sets
+257 importable. Fixed in <a href="https://github.com/litlfred/qou/commit/5c1149565"><code>5c1149565</code></a> — the loader now sets
 <code>sys.argv = [&#x3C;producer filename>]</code>.</p>
 </li>
 <li>
@@ -1474,7 +1474,7 @@ changes.</p>
 </li>
 </ol>
 <h3>Fix</h3>
-<p><code>1f25060f2</code> restores the file's pre-sweep content from <code>9a9c6b31c^</code> — identical
+<p><a href="https://github.com/litlfred/qou/commit/1f25060f2"><code>1f25060f2</code></a> restores the file's pre-sweep content from <code>9a9c6b31c^</code> — identical
 key set, only values differ. This is a <strong>restore, not a re-pin</strong>: the proton
 50-digit string already exists as <code>qou_substrate.constants.Q_50_DIGIT_STR</code>, so
 regenerating this file at proton produced a duplicate of a constant we already
@@ -1483,14 +1483,14 @@ had and left nothing in the tree holding the muon value. It does not touch the
 not whether the muon anchor still has a definition.</p>
 <p>Result: pin-guard 208 -> 0, <code>Q0_FLIP</code> 262 -> 0, all blocking precision gates
 green.</p>
-<p><strong>The general lesson for the tnjb / qou-1c4y sweeps:</strong> a witness that some
+<p><strong>The general lesson for the tnjb / <a href="../qou-1c4y/">qou-1c4y</a> sweeps:</strong> a witness that some
 piece of infrastructure reads as <em>the definition of an anchor</em> is not a
 migratable witness. Re-pinning it does not move a value to the other layer, it
 removes the layer. Worth an exclusion list before the next batch runs.</p>
 <h2>2026-08-21 — NOT closeable: the restore reverted the prose fix, and a live consumer was straddling</h2>
 <p>Checked for closure and found item 2 alive again.</p>
 <h3>The restore undid the prose fix</h3>
-<p><code>1f25060f2</code> restored the pin file from <code>9a9c6b31c^</code> to recover the muon anchor
+<p><a href="https://github.com/litlfred/qou/commit/1f25060f2"><code>1f25060f2</code></a> restored the pin file from <code>9a9c6b31c^</code> to recover the muon anchor
 value. That worked — and it also reverted the §"Revised close" item 2 fix,
 because the restore predates it and only the <em>value</em> was verified afterwards.
 Measured on main before this commit: <code>q0Anchor: muon</code>,
@@ -1506,7 +1506,7 @@ checklist item.</p>
 witness, and re-run. The value is a fixed point, as this bean established —
 <code>derived_50_digit.q</code> is byte-identical across the re-run.</p>
 <h3>A live consumer was reading the contradiction and straddling on it</h3>
-<p><code>probes/qbeta_habiro_residual_probe.py:99</code> was commented
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_residual_probe.py#L99"><code>probes/qbeta_habiro_residual_probe.py:99</code></a> was commented
 <code># --- 1. CANONICAL q₀ (live, proton-pinned) ---</code> and then computed at the
 <strong>muon</strong> value, because it reads <code>calibration_inputs.anchor</code> (<code>m_p/m_e</code>, the
 derivation ROUTE) as though it named the emitted layer.</p>
@@ -1560,7 +1560,7 @@ asserting <code>_STRADDLE_TOL &#x3C; 1.15e-8</code> so it cannot regress that wa
 table (<code>qou_substrate.constants.MASS_RATIO_P_E_ERR = float(_P_E.uncertainty)</code>)
 carries <strong>0.017 ppb</strong>, and the committed witness plus this producer's own
 docstring were both stale at <strong>0.06 ppb</strong>. Docstring corrected.</p>
-<p><strong><code>AGENTS.md</code> repeats the stale 0.06 ppb figure</strong> (§q₀ anchor convention and
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> repeats the stale 0.06 ppb figure</strong> (§q₀ anchor convention and
 the canonical-chain cheat sheet). Not corrected here — that is a doc with an
 owner-facing framing and the edit should be deliberate, but it is stale and
 someone should take it.</p>
@@ -1578,13 +1578,13 @@ part that was a defect either way.</li>
 <p><strong>Do not re-file this as written.</strong> The fix this bean asks for is a
 <strong>regression</strong>, not a no-op. Everything needed to re-litigate is below.</p>
 <h2>What this bean claimed</h2>
-<p>That <code>computations/q-pinning-50-digit.witness.json</code> self-contradicts:
+<p>That <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> self-contradicts:
 <code>q0Anchor: muon</code> with muon numbers, while <code>calibration_inputs.anchor</code> and
 <code>physical_anchoring_bound.anchor</code> say <code>m_p/m_e</code> — <em>"Both cannot be true. A
 reader checking the anchor gets whichever answer they happen to grep for."</em></p>
 <h2>Why that is wrong: the three <code>anchor</code> fields have three different jobs</h2>
-<p><code>computations/probes/qbeta_habiro_residual_probe.py</code>, in the docstring of
-<code>_assert_anchor_matches_value</code> (lines 131–144 as of <code>ae571e445d</code>):</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_habiro_residual_probe.py"><code>computations/probes/qbeta_habiro_residual_probe.py</code></a>, in the docstring of
+<code>_assert_anchor_matches_value</code> (lines 131–144 as of <a href="https://github.com/litlfred/qou/commit/ae571e445d"><code>ae571e445d</code></a>):</p>
 <blockquote>
 <p>The q-pinning witness uses "anchor" for three different jobs — the layer
 it reports at (<code>q0Anchor</code>), the derivation route (<code>calibration_inputs</code>),
@@ -1635,14 +1635,14 @@ arranged, with a live guard built around them:</p>
 <ol>
 <li><strong>Fired <code>_assert_anchor_matches_value</code> on a correct file</strong> — the guard's
 docstring says so explicitly.</li>
-<li><strong>Risked the <code>qou-cezp</code> failure.</strong> This witness <em>defines</em> the muon anchor:
+<li><strong>Risked the <a href="../qou-cezp/"><code>qou-cezp</code></a> failure.</strong> This witness <em>defines</em> the muon anchor:
 <code>qou_substrate.witness._q0_value_for_anchor("muon")</code> reads it. Commit
-<code>9a9c6b31c7</code> re-pinned it and produced <strong>262 Q0_FLIPs</strong> plus a hard
+<a href="https://github.com/litlfred/qou/commit/9a9c6b31c7"><code>9a9c6b31c7</code></a> re-pinned it and produced <strong>262 Q0_FLIPs</strong> plus a hard
 <code>RuntimeError</code> on <code>QOU_Q0_ANCHOR=ideal|muon</code>, including on the producer
 that would regenerate the anchor. <code>q0_repin_sweep.py</code> now lists it under
 <code>ANCHOR_DEFINITIONS</code> for that reason.</li>
 </ol>
-<h2>The real defect, found while investigating — fixed in PR #5378</h2>
+<h2>The real defect, found while investigating — fixed in <a href="https://github.com/litlfred/qou/pull/5378">PR #5378</a></h2>
 <p><code>content/values/registry.ts:549</code> (<code>codata_rel_unc</code>) described its value as
 <em>"CODATA relative uncertainty on <strong>m_μ/m_e</strong>"</em>, while the witness field it
 reads is <strong>proton</strong>-derived:</p>
@@ -1673,7 +1673,7 @@ label. Corrected.</p>
 computed: <code>limited_by</code> <code>0.06 ppb</code> → <code>0.017 ppb</code>; <code>description</code>
 <code>2.85e-12 (2853 ppQ)</code> → <code>8.30e-13 (830 ppQ)</code>; and the bound comment.</p>
 <h2>Verification that this closure is not itself stale</h2>
-<p><code>ae571e445d</code> ("qbeta_habiro_residual -> PROTON, owner ruling") <strong>modified the
+<p><a href="https://github.com/litlfred/qou/commit/ae571e445d"><code>ae571e445d</code></a> ("qbeta_habiro_residual -> PROTON, owner ruling") <strong>modified the
 very file</strong> quoted above. The <code>_assert_anchor_matches_value</code> docstring is
 <strong>unchanged</strong> by that ruling — checked, not assumed. So the reasoning here
 survives the proton ruling.</p>
@@ -1697,8 +1697,8 @@ actually checks. They agree: <code>muon</code> / <code>1.10997859555733471989…
 </ol>
 <h2>Related</h2>
 <ul>
-<li><code>qou-cezp</code> (completed) — the 262 Q0_FLIPs this would have risked.</li>
-<li><code>qou-1c4y</code> — the tracked muon→proton witness migration. <strong>Distinct from
+<li><a href="../qou-cezp/"><code>qou-cezp</code></a> (completed) — the 262 Q0_FLIPs this would have risked.</li>
+<li><a href="../qou-1c4y/"><code>qou-1c4y</code></a> — the tracked muon→proton witness migration. <strong>Distinct from
 this</strong>: that is about which pin new compute uses, not how an
 anchor-defining witness labels its own route.</li>
 </ul>

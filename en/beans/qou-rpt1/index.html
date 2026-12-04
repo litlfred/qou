@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T17:51:02Z">2026-11-20 17:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T20:10:00Z">2026-11-20 20:10 UTC</time></td></tr>
     </tbody></table>
@@ -1222,18 +1222,18 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What is open</h2>
 <p>The electroweak vev formula in <code>ElectroweakVevFixedPointClass</code>
-(<code>QOU/StandardModel/ElectroweakBringSchwingerBridge.lean</code>) uses the tree term
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"><code>QOU/StandardModel/ElectroweakBringSchwingerBridge.lean</code></a>) uses the tree term
 <code>T_tree = q * ([2]_q/2) * [4]_q[6]_q[8]_q</code>.</p>
 <ul>
 <li><strong>Proved:</strong> the product <code>[4][6][8]</code> is the sigma1<em>sigma3</em>sigma5 coefficient of the
 carrier word sigma1^4 sigma3^6 sigma5^8 up to a fixed scale:
 <code>a4 a6 a8 [2]^3 = h^3 [4][6][8]</code> (<code>carrier_coeff_product_qInt</code>,
-<code>QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean</code>, sorry-free).</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean"><code>QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean</code></a>, sorry-free).</li>
 <li><strong>Not derived:</strong> the scale <code>q*[2]_q/2</code>. The carrier route gives <code>([2]/h)^3</code>. The
 "2-strand dressing" <code>[2]/2</code> is applied once, not once per carrier (<code>([2]/2)^3</code> misses by
 +4.2e4 sigma). It is also not applied to the 2-strand EM carrier T(2,9):
 <code>q([2]/2)[9][10] = 137.5687</code> vs 137.0360. The factor <code>q</code> is shared with the EM tree
-<code>q[9][10]</code>, whose own <code>[10]_q</code> is unverified (qou-15sj).</li>
+<code>q[9][10]</code>, whose own <code>[10]_q</code> is unverified (<a href="../qou-15sj/">qou-15sj</a>).</li>
 </ul>
 <p>Dropping the dressing moves N_v by -5.41e6 ppb (-2.1e4 sigma). The 29 ppb agreement
 depends on this choice.</p>
@@ -1242,11 +1242,11 @@ depends on this choice.</p>
 or the joint idempotent traces of <code>prop:weak-spectral-completeness</code>) whose value is
 <code>q([2]/2)[4][6][8]</code>, or record that none of these gives it. Do not choose the
 dressing by matching v/m_p.</p>
-<p>Audit: <code>docs/audits/2026-11-20-ew-vev-fixed-point-derivation.md</code>.
-Probe: <code>computations/probes/ew_vev_fixed_point_slot_sensitivity_probe.py</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-20-ew-vev-fixed-point-derivation.md"><code>docs/audits/2026-11-20-ew-vev-fixed-point-derivation.md</code></a>.
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ew_vev_fixed_point_slot_sensitivity_probe.py"><code>computations/probes/ew_vev_fixed_point_slot_sensitivity_probe.py</code></a>.</p>
 <h2>2026-11-20 derivation attempt (branch claude/ew-vev-gaps-2026-11-20, commit 0966480389)</h2>
-<p>Not derived. The bean stays open. Lean: <code>QOU/StandardModel/ElectroweakVevGaps.lean</code>, sorry-free.
-Audit: <code>docs/audits/2026-11-20-ew-vev-gaps.md</code> §1.</p>
+<p>Not derived. The bean stays open. Lean: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakVevGaps.lean"><code>QOU/StandardModel/ElectroweakVevGaps.lean</code></a>, sorry-free.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-20-ew-vev-gaps.md"><code>docs/audits/2026-11-20-ew-vev-gaps.md</code></a> §1.</p>
 <ul>
 <li><strong>Factor q (scope b, bar invariant).</strong> <code>ewTreeF_bar</code>: T(1/q)·q² = T(q). <code>ewTreeF_bar_invariant_imp</code>:
 T bar-invariant implies q²=1. So q cannot come from quantum integers or quantum dimensions.

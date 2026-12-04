@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/substrate/witness_constant_staleness.py</code> is the q₀-constant
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/witness_constant_staleness.py"><code>computations/substrate/witness_constant_staleness.py</code></a> is the q₀-constant
 staleness detector, run <code>--strict</code> as a <strong>blocking</strong> gate by
-<code>scripts/staleness-gates.sh</code>. Its docstring describes a corpus-wide detector:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a>. Its docstring describes a corpus-wide detector:</p>
 <blockquote>
 <p>"…leaving <strong>~390 witnesses</strong> carrying the pre-re-pin q₀ that
 <code>run_pipeline.py</code> happily reports as 'fresh'." / "Wire it into the
@@ -1228,7 +1228,7 @@ witnesses."</p>
 <p>Line 277 as shipped:</p>
 <pre><code class="language-python">for wf in sorted(glob.glob(str(HERE / "*.witness.json"))):
 </code></pre>
-<p><code>HERE</code> is <code>computations/substrate/</code>. One directory, <strong>non-recursive</strong>. It has
+<p><code>HERE</code> is <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>. One directory, <strong>non-recursive</strong>. It has
 never looked at the rest of the tree.</p>
 <h2>Measured, with the file's own predicates</h2>
 <p>Reusing this module's <code>Q0_SHAPE</code>, <code>AUDIT_SUFFIXES</code> and
@@ -1277,7 +1277,7 @@ scope.</p>
 <tr>
 <td><code>muon</code></td>
 <td>52</td>
-<td><strong>consistent.</strong> The gated <code>qou-1c4y</code> migration population. Leave them.</td>
+<td><strong>consistent.</strong> The gated <a href="../qou-1c4y/"><code>qou-1c4y</code></a> migration population. Leave them.</td>
 </tr>
 <tr>
 <td><code>proton</code></td>
@@ -1301,7 +1301,7 @@ scope.</p>
 </tr>
 </tbody>
 </table>
-<p>The 49 are the class bean <strong><code>qou-bdkx</code></strong> triages. <strong>That bean lists 2 of
+<p>The 49 are the class bean <strong><a href="../qou-bdkx/"><code>qou-bdkx</code></a></strong> triages. <strong>That bean lists 2 of
 them</strong>, because it was written from the 55-file scan — so its "4 witnesses
 declare one anchor and carry another" is 4 out of 55, not 4 in the corpus.
 Nothing in the bean says otherwise; the scope simply was not visible.</p>
@@ -1309,33 +1309,33 @@ Nothing in the bean says otherwise; the scope simply was not visible.</p>
 carry a muon value as a <em>deliberate comparison</em> — one of them is literally
 <code>low-isotope-binding-model-comparison.witness.json</code> — and at least one basin
 match, <code>1.109940825176</code>, is <strong>neither</strong> pin, so the basin regex <code>1\.1099\d{6,}</code>
-is catching something else entirely. <code>qou-bdkx</code> is right that this needs
+is catching something else entirely. <a href="../qou-bdkx/"><code>qou-bdkx</code></a> is right that this needs
 per-witness triage and must never be batch-fixed.</p>
 <h2>A fifth contradictory case, in the direction the bean has none of</h2>
 <p>Found while draining tier C of the derivation-chain gap:
-<code>computations/derived-chi-catalogue-matrix-m-mu-n-mpfr.witness.json</code> declared
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived-chi-catalogue-matrix-m-mu-n-mpfr.witness.json"><code>computations/derived-chi-catalogue-matrix-m-mu-n-mpfr.witness.json</code></a> declared
 <code>q0Anchor: "muon"</code> with the muon <code>q0Value</code>, while <code>data.q_0_substrate_str</code> and
 <strong>both</strong> code paths in its producer (<code>derived_chi_catalogue_matrix_m_mpfr.py</code>
 lines 523 and 692) use <code>Q_50_DIGIT_STR</code> — the <strong>proton</strong> pin.</p>
-<p>Every case in <code>qou-bdkx</code> runs the other way (declares proton / independent /
+<p>Every case in <a href="../qou-bdkx/"><code>qou-bdkx</code></a> runs the other way (declares proton / independent /
 none, carries muon). This one declares <strong>muon</strong> and carries <strong>proton</strong>, which
 is why the "muon basin" framing does not reach it.</p>
 <p>Resolved by re-running the producer, per the never-hand-edit rule. The diff is
 the evidence: masking ephemeral and timing fields, <strong>exactly two fields moved</strong>
 — <code>q0Anchor</code> muon→proton and <code>q0Value</code> — and <strong>zero</strong> mathematical fields. The
 computation was proton-pinned all along; only the label was wrong. Resolution
-class (b) from <code>qou-bdkx</code>: payload right, declaration wrong.</p>
-<h2>Done here (PR #5584)</h2>
+class (b) from <a href="../qou-bdkx/"><code>qou-bdkx</code></a>: payload right, declaration wrong.</p>
+<h2>Done here (<a href="https://github.com/litlfred/qou/pull/5584">PR #5584</a>)</h2>
 <p><code>--tree</code> added as an <strong>opt-in</strong> flag, with the scope note and these numbers in
 the source beside the glob. Default behaviour is byte-identical (55 scanned, 3
 stale, verified).</p>
-<p>Opt-in rather than a default flip because <code>scripts/staleness-gates.sh</code> runs
+<p>Opt-in rather than a default flip because <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a> runs
 this <code>--strict</code> as a blocking gate: changing the default turns a green
 blocking gate red with 454 findings in one commit, and 392 of those (340
-undeclared + 52 muon) are not actionable without the <code>qou-1c4y</code> sign-off.</p>
+undeclared + 52 muon) are not actionable without the <a href="../qou-1c4y/"><code>qou-1c4y</code></a> sign-off.</p>
 <h2>Next</h2>
 <ol>
-<li>Triage the 49 contradictory ones per <code>qou-bdkx</code>'s (a)/(b) rubric. Start
+<li>Triage the 49 contradictory ones per <a href="../qou-bdkx/"><code>qou-bdkx</code></a>'s (a)/(b) rubric. Start
 with the ones whose producer reads a named accessor — those settle fast,
 as the derived-chi case did.</li>
 <li>Decide what an undeclared anchor means for the 340. Probably: require
@@ -1343,10 +1343,10 @@ as the derived-chi case did.</li>
 backfill.</li>
 <li>Flip <code>--tree</code> to the default <strong>only</strong> after 1 and 2, or the blocking gate
 cannot be green.</li>
-<li>Update <code>qou-bdkx</code> to say its counts were 55-file-scoped.</li>
+<li>Update <a href="../qou-bdkx/"><code>qou-bdkx</code></a> to say its counts were 55-file-scoped.</li>
 </ol>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-6irj</code> (work-plan reorganisation 2026-10-04). Evidence: [B] q0 staleness gate scans 55/2848 because most witnesses carry no anchor - consequence of 6irj
+<p>Duplicate of <a href="../qou-6irj/"><code>qou-6irj</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] q0 staleness gate scans 55/2848 because most witnesses carry no anchor - consequence of 6irj
 Content is untouched; only this work item is closed.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T19:46:04Z">2026-11-27 19:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:57Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Accuracy-scorecard vector 5 (α-decay): derived Q_α is 585 % off (median 320 %) on 1,051 emitters; WKB half-lives at Q_exp are 0.35 dex. Goal: derive, no fitting; separate what Q_α inherits from the binding term (qou-brng / C2) from what is α-specific.</p>
+<p>Accuracy-scorecard vector 5 (α-decay): derived Q_α is 585 % off (median 320 %) on 1,051 emitters; WKB half-lives at Q_exp are 0.35 dex. Goal: derive, no fitting; separate what Q_α inherits from the binding term (<a href="../qou-brng/">qou-brng</a> / C2) from what is α-specific.</p>
 <h2>Finding 1 (2026-11-27, probe computations/probes/alpha_qalpha_inheritance/)</h2>
 <p>Q_α = B_α − ΔB, ΔB = B(Z,N) − B(Z−2,N−2) (Lean QOU.Nuclear.AlphaQInheritance, sorry-free, generic CommRing).</p>
 <ul>
 <li>Production mass table (mass-table-comprehensive, Q-CLT −8G m_e Σ ln|V|) has ONE alpha-line slope on all 1,051 pairs: ΔB_pred = 9.5366 MeV (2.384 MeV/nucleon). So Q_pred is a single number for every emitter and carries no information about which nuclei α-decay.</li>
 <li>Error split at medians: total +15.08 MeV = α-cluster +1.03 (M3a B_α 29.33 vs 28.30) + inherited +14.05 (ΔB 9.54 vs 23.59). Median row-wise inherited share 93 %.</li>
 <li>Model mixing: the scorecard pairs the M3a K4 ⁴He with the Q-CLT chain parent/daughter. The chain's own ⁴He (B(8Be) − ΔB = 6.84 MeV) gives Q_α = −2.70 MeV for every nucleus (no α emitters at all). Neither pairing is self-consistent; the 585 % number measures the mixture.</li>
-<li>Target for the binding term (comparison only, not an input): with the derived Coulomb slope ΔE_C (Form-B α_q, CAL-3 r0_FCC; median 34.82 MeV), the nuclear α-line slope must be ≈ 57.86 MeV = 14.47 MeV/nucleon (median). This is a sharp number for qou-brng / C2 in place of "A ≥ 5 underbound ~69 %".</li>
+<li>Target for the binding term (comparison only, not an input): with the derived Coulomb slope ΔE_C (Form-B α_q, CAL-3 r0_FCC; median 34.82 MeV), the nuclear α-line slope must be ≈ 57.86 MeV = 14.47 MeV/nucleon (median). This is a sharp number for <a href="../qou-brng/">qou-brng</a> / C2 in place of "A ≥ 5 underbound ~69 %".</li>
 </ul>
 <h2>α-specific remainder</h2>
 <ul>
@@ -1242,13 +1242,13 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>2026-11-27 update</h2>
 <ul>
-<li>Scorecard relabel: PR #9672. The mixed rows are labelled, and a chain-only row gives Q_alpha = -2.70 MeV for every nucleus (0/1051 exothermic).</li>
+<li>Scorecard relabel: <a href="https://github.com/litlfred/qou/pull/9672">PR #9672</a>. The mixed rows are labelled, and a chain-only row gives Q_alpha = -2.70 MeV for every nucleus (0/1051 exothermic).</li>
 <li>Preformation bound (Lean AlphaPreformationBound, sorry-free): since 0&#x3C;S&#x3C;=1, T = T_WKB/S >= T_WKB. Of the 7 bare-WKB emitters, 4 cannot be closed by any preformation (8Be, 222Rn, 226Ra, 238U, S_req 7.7/1.39/1.55/2.54). Their miss is on the barrier side: Q, radius or deformation. 3 can be closed (212Po S_req 0.447, 214Po 0.726, 210Po 0.0553, the last already matched by MJ 1/20).</li>
 <li>Scope (a) negative: reading the 210Po Mayer-Jensen rule literally for 212Po/214Po gives S=0.01 and dex +1.65/+1.86. That is worse than bare WKB. Open-shell pair coherence is missing from the counting rule.</li>
 <li>Still open: a derived open-shell (coherent-pair) preformation for 212Po/214Po, and the barrier-side miss for the deformed actinides.</li>
 </ul>
-<p>2026-11-27 note from the Coulomb (G3) thread, PR #9691: the 34.82 MeV α-line Coulomb slope used the uniform-ball f = (3/5)^{3/2} = 0.464758. With the derived q-Hankel f = 0.520011 (PR #9665) and the same CAL-3 length, every Coulomb energy scales by 1.118885, so the slope is about 38.96 MeV and the nuclear-part target shifts with it. The length is still conditional: its coefficient was selected and A^{1/3} was assumed. Re-derive the split once G3 lands.</p>
-<p>2026-11-28 (merge-steward): PR #10004 (<code>AlphaSeniorityPreformation.lean</code> 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on <code>origin/main</code> (<code>ef0b7571363f020ecc4cb69a0c66b14e42c96c88</code>).</p>
+<p>2026-11-27 note from the Coulomb (G3) thread, <a href="https://github.com/litlfred/qou/pull/9691">PR #9691</a>: the 34.82 MeV α-line Coulomb slope used the uniform-ball f = (3/5)^{3/2} = 0.464758. With the derived q-Hankel f = 0.520011 (<a href="https://github.com/litlfred/qou/pull/9665">PR #9665</a>) and the same CAL-3 length, every Coulomb energy scales by 1.118885, so the slope is about 38.96 MeV and the nuclear-part target shifts with it. The length is still conditional: its coefficient was selected and A^{1/3} was assumed. Re-derive the split once G3 lands.</p>
+<p>2026-11-28 (merge-steward): <a href="https://github.com/litlfred/qou/pull/10004">PR #10004</a> (<code>AlphaSeniorityPreformation.lean</code> 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/ef0b7571363f020ecc4cb69a0c66b14e42c96c88"><code>ef0b7571363f020ecc4cb69a0c66b14e42c96c88</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

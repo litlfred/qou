@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while running precision-gates for an unrelated probe (qou-unqc).</p>
+<p>Found while running precision-gates for an unrelated probe (<a href="../qou-unqc/">qou-unqc</a>).</p>
 <pre><code>computations/audits/q0_anchor_consistency_audit.py --strict   ->  exit 1
     Q0_FLIP      : 262      (anchor != value -- the flip-flop bug)
     Q0_AMBIGUOUS : 13
@@ -1232,12 +1232,12 @@ defect shape as the stale-audit-witness class already recorded elsewhere in the
 corpus, but on the anchor gate, which is the one AGENTS.md singles out as the
 recurring flip-flop hazard.</p>
 <p>NOT DIAGNOSED HERE. 262 flips across many arcs is not a drive-by fix, and the
-likely source is the convention-D / anchor-migration churn (qou-1c4y, qou-cds*).
+likely source is the convention-D / anchor-migration churn (<a href="../qou-1c4y/">qou-1c4y</a>, qou-cds*).
 Filed so it is visible and owned rather than silently red.</p>
-<p>The regenerated witness IS committed on the qou-unqc branch, so the false green
+<p>The regenerated witness IS committed on the <a href="../qou-unqc/">qou-unqc</a> branch, so the false green
 is at least corrected -- per the precision-gates rule that a moved COUNT means
 the committed witness was stale.</p>
-<h2>FIXED 2026-08-19 — one file, not 262. NO SWARM WAS NEEDED. (PR #5328, merged 11021cd62a)</h2>
+<h2>FIXED 2026-08-19 — one file, not 262. NO SWARM WAS NEEDED. (<a href="https://github.com/litlfred/qou/pull/5328">PR #5328</a>, merged 11021cd62a)</h2>
 <p>ROOT CAUSE, single commit: 9a9c6b31c7 'sweep(tnjb): first 25 witnesses
 regenerated at the proton pin' re-pinned
 computations/q-pinning-50-digit.witness.json to proton.</p>
@@ -1266,7 +1266,7 @@ consumer row. Verified both ways.</li>
 <p>Guard 2 is the one that matters: the audit could not distinguish '262 witnesses
 are wrong' from 'my definition of muon is wrong', and reported the first when the
 second was true -- output that invites fixing 262 correct files.</p>
-<h2>Residual taken to ZERO (2026-08-24, PR #5622 commit aefc2489cd)</h2>
+<h2>Residual taken to ZERO (2026-08-24, <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> commit aefc2489cd)</h2>
 <p>This bean closed at <strong>262</strong> flips. Re-measured today on the merged tree: <strong>3</strong>.
 Now <strong>0</strong>.</p>
 <pre><code>Q0_FLIP           3  ->  0
@@ -1285,7 +1285,7 @@ through. Hoisted the pop out of the branch.</p>
 <p><strong>A caution for anyone reading this gate's output.</strong> The audit's message —
 <em>"anchor=independent but a q0Value is recorded — the producer reads q₀ after
 all"</em> — is a <strong>false inference</strong>. All three producers had a deliberate
-<code>independent</code> declaration from <code>qou-o922</code> with a stated proof, so I re-verified
+<code>independent</code> declaration from <a href="../qou-o922/"><code>qou-o922</code></a> with a stated proof, so I re-verified
 rather than trusting either side: running <code>qbeta_c3_rung_structure_analysis</code>
 under <code>QOU_Q0_ANCHOR=muon</code> vs <code>=proton</code> and diffing gives <strong>one</strong> differing
 non-ephemeral leaf, <code>.q0Value</code> itself, everything else byte-identical. The

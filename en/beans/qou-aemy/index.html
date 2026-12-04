@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 4 work items</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>4 of 4 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-9n6z/">PR #4884: merge (rebase-merge) after gate + reviews</a> <code>qou-9n6z</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-f0dj/">PR #4884: request Copilot review + resolve comments</a> <code>qou-f0dj</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hz0e/">PR #4884: rebase 21 commits onto main (381 commits behind)</a> <code>qou-hz0e</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rok2/">PR #4884: verification gate — precision-gates, check-sidecars, lean-direct</a> <code>qou-rok2</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-9n6z/">PR #4884: merge (rebase-merge) after gate + reviews</a> <a href="../qou-9n6z/"><code>qou-9n6z</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-f0dj/">PR #4884: request Copilot review + resolve comments</a> <a href="../qou-f0dj/"><code>qou-f0dj</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hz0e/">PR #4884: rebase 21 commits onto main (381 commits behind)</a> <a href="../qou-hz0e/"><code>qou-hz0e</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rok2/">PR #4884: verification gate — precision-gates, check-sidecars, lean-direct</a> <a href="../qou-rok2/"><code>qou-rok2</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Merged as <code>5cc389cfe5</code> (rebase-merge, 25 commits, branch preserved).</p>
-<p>The authoring session stalled after the <code>qou-frch</code> commit with everything
+<p>Merged as <a href="https://github.com/litlfred/qou/commit/5cc389cfe5"><code>5cc389cfe5</code></a> (rebase-merge, 25 commits, branch preserved).</p>
+<p>The authoring session stalled after the <a href="../qou-frch/"><code>qou-frch</code></a> commit with everything
 pushed, so the science needed no change. The pickup found two genuine
 defects; both are recorded here because both are recurring classes, not
 one-offs.</p>
@@ -1232,7 +1232,7 @@ standalone, which is exactly why per-file <code>lean</code>-direct exit 0 hid th
 <p>Generalisable lesson: <strong>a per-file <code>lean</code>-direct pass does not prove a
 module is reachable.</strong> Grep for importers as a separate step. This same
 directory-scoped-<code>git add</code> slip is recorded three times in that branch's
-own commit messages, and PR #4846 is triaging 795 unbuilt modules — so the
+own commit messages, and <a href="https://github.com/litlfred/qou/pull/4846">PR #4846</a> is triaging 795 unbuilt modules — so the
 check belongs in the routine, not in one agent's habits.</p>
 <p><strong>2. The stale-olean trap fires again after any rebase.</strong>
 The <code>lake-cache</code> branch was seeded 2026-08-07; <code>HyperbolicVolumeTranscendence</code>
@@ -1249,10 +1249,10 @@ for cores — it respawns after <code>pkill</code>. It writes to a <em>different
 tree (<code>content/.../lean/.lake/packages/mathlib</code>) than <code>lean-verify.sh</code> reads
 (<code>/home/user/qou/.lake/packages/mathlib</code>), so it does not corrupt results,
 only slows them. That hook also errors on main: <code>lean-build-bg.sh: line 177: mathlib_local_available: command not found</code>.</p>
-<p><strong>Left open deliberately</strong> (named in the PR, not absorbed): <code>qou-5wuz</code>
+<p><strong>Left open deliberately</strong> (named in the PR, not absorbed): <a href="../qou-5wuz/"><code>qou-5wuz</code></a>
 (neither new witness records <code>q0Anchor</code>; <code>Q0_ANCHOR_MISSING</code> +2),
 <code>check-sidecars</code> P30 (both new producers bypass <code>WitnessBuilder</code> ⇒
-<code>PROV_MISSING</code>), and <code>qou-oflu</code> (the inherited <code>kappa-shell8</code> float64
+<code>PROV_MISSING</code>), and <a href="../qou-oflu/"><code>qou-oflu</code></a> (the inherited <code>kappa-shell8</code> float64
 offender, still the only thing holding §4b red repo-wide).</p>
 <p><strong>Not obtained:</strong> a Copilot review. Requested, nothing within the 15-minute
 cap. Merged on agent verification per the skill's timeout rule — stated

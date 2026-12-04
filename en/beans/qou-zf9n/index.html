@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T19:27:04Z">2026-08-23 19:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:58Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while dispositioning <code>qou-bm4i</code> block 5/12 (<code>prop:gram-matrix-h3-symbolic</code>).
+<p>Found while dispositioning <a href="../qou-bm4i/"><code>qou-bm4i</code></a> block 5/12 (<code>prop:gram-matrix-h3-symbolic</code>).
 Branch: claude/rag-document-ingestion-options-orasrw.</p>
 <h2>What already landed (do not redo)</h2>
 <p><code>GramMatrixH3Symbolic.lean</code> now carries BOTH frames, <code>lean</code>-direct exit 0, all
@@ -1237,7 +1237,7 @@ determinant factor, stated in Lean so a later relabel cannot silence it.</li>
 <p>The C declarations are untouched and now scoped in their docstrings. The
 regression guard compares D against D and passes at 2.27e-16; the C−D gap is
 retained in the witness as <code>data</code>. Derivation + six cross-checks:
-<code>computations/probes/gram_h3_convention_frame_probe.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram_h3_convention_frame_probe.py"><code>computations/probes/gram_h3_convention_frame_probe.py</code></a>.</p>
 <h2>What is LEFT, and why it was not done here</h2>
 <h3>1. Make <code>gramMatrix</code> mean D (the rename)</h3>
 <p><code>lean.ref</code> on the block still points at <code>qou:...GramMatrixH3Symbolic.gramMatrix</code>,
@@ -1286,16 +1286,16 @@ caught it. Any transformation of these 36 lines needs a re-verify, not an eye.</
 now corrected: <code>1.63315 -> 1.88432</code>, <code>rho_p 1124.3 -> 974.44</code>, denominator
 <code>q^{10}(q+1)^3 -> q^7(q^2+1)^2</code>).</p>
 <h3><code>prop:markov-trace-antipode-polynomial-symmetry</code> is unchecked, not checked</h3>
-<p>Its witness <code>computations/probes/poly-q-proof.witness.json</code> carries a q-sweep
+<p>Its witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/poly-q-proof.witness.json"><code>computations/probes/poly-q-proof.witness.json</code></a> carries a q-sweep
 of <code>tr_M_numeric</code> values, every one of them ~1.63 — the <strong>convention-C</strong> value
 for the same word. The block is <code>status: "verified"</code>.</p>
-<p>That status cannot be caught by <code>scripts/check-computation-status.py</code>, because
+<p>That status cannot be caught by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-computation-status.py"><code>scripts/check-computation-status.py</code></a>, because
 the witness has <strong>no assertions at all</strong> and therefore no top-level
 <code>allPassed</code> to disagree with. This is the gate's blind spot and it is the same
-unearned-<code>verified</code> class as <code>qou-vfy1</code>: a witness that asserts nothing can
+unearned-<code>verified</code> class as <a href="../qou-vfy1/"><code>qou-vfy1</code></a>: a witness that asserts nothing can
 never fail, so "verified" against it costs nothing to claim.</p>
 <p>Two of its recorded fields want a look, stated as pointers rather than
-verdicts — they are about a <em>different</em> object (PR #546's Plancherel form),
+verdicts — they are about a <em>different</em> object (<a href="https://github.com/litlfred/qou/pull/546">PR #546</a>'s Plancherel form),
 and the claim-shape discipline says not to carry a conclusion across:</p>
 <ul>
 <li><code>max_relative_diff_across_q: 7.8879</code> — a <strong>relative</strong> difference of 7.9,
@@ -1381,10 +1381,10 @@ was quoted as −1.33 vs −1.77 (~33%); it is now −0.95 vs −1.77 (~86%), an
 magnitude is not stable under input drift. That strengthens the existing
 "magnitude is NOT a single derivable number" verdict rather than weakening it.</p>
 <h2>CORRECTED: two different Gram matrices, and I conflated them (2026-08-23)</h2>
-<p>An earlier note here claimed main's <code>35b4923012</code> (qou-cds2) "generalises" the
+<p>An earlier note here claimed main's <a href="https://github.com/litlfred/qou/commit/35b4923012"><code>35b4923012</code></a> (<a href="../qou-cds2/">qou-cds2</a>) "generalises" the
 n=3 result proved on this branch, reading its corank 1 / 2 at n=3 / n=4 as
 rank = #{partitions with at most two rows}. <strong>The arithmetic in that commit is
-right; my reading of it as the same object was not.</strong> A sibling on #5592
+right; my reading of it as the same object was not.</strong> A sibling on <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>
 flagged it and the check confirms them.</p>
 <p>There are two Gram matrices here and they agree only at n=3:</p>
 <table>
@@ -1415,13 +1415,13 @@ topic ("Gram corank at n=3 is 1") without checking the object. That is the
 rather than a binder.</p>
 <p><strong>The unifying fact, which both measurements do support.</strong> The degenerate
 directions are exactly the Wedderburn blocks with >= 3 rows — the blocks where
-<code>y_lambda = 0</code> under D (qou-8iru). The partition-indexed Gram sees each such
+<code>y_lambda = 0</code> under D (<a href="../qou-8iru/">qou-8iru</a>). The partition-indexed Gram sees each such
 block once; the full NF Gram sees it with multiplicity (dim V_lambda)^2:</p>
 <pre><code>n=3:  1 = 1^2                    n=4:  10 = 3^2 + 1^2
 n=5: 78 = 6^2 + 5^2 + 4^2 + 1^2
 </code></pre>
 <p>and Sum_{lambda >= 3 rows} (dim V_lambda)^2 = n! - Catalan(n), verified for
-n = 3,4,5. So the radical of the full Gram is ker(H_n -> TL_n), matching #5592.</p>
+n = 3,4,5. So the radical of the full Gram is ker(H_n -> TL_n), matching <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>.</p>
 <p>At n=3 the branch's Lean radical (-q^3, q^2, q^2, -q, -q, 1) is the three-strand
 q-antisymmetriser, i.e. the single partition (1^3) — the one partition of 3 with</p>
 <blockquote>
@@ -1433,10 +1433,10 @@ over R (det = 0 with an explicit radical, full NF basis, n=3), sympy (exactly
 one degenerate direction, indefinite signature, same basis), and numpy general-n
 (corank = block count, partition-indexed). The third is a different matrix, not
 a generalisation of the first two.</p>
-<h2>Progress 2026-08-24 — item 1 of 4 done (PR #5618)</h2>
+<h2>Progress 2026-08-24 — item 1 of 4 done (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>)</h2>
 <p><strong>DONE: <code>prop:spectrahedral-phase-collapse</code> scoped to convention C.</strong> The
 threshold reading does not survive D; the theorem does, and stays. Probe
-<code>computations/probes/spectrahedral_phase_collapse_frame_probe.py</code> (7/7, exact
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/spectrahedral_phase_collapse_frame_probe.py"><code>computations/probes/spectrahedral_phase_collapse_frame_probe.py</code></a> (7/7, exact
 over Q(u)/Q(q), parses the Gram out of the committed .lean so it cannot drift).</p>
 <p>Two findings beyond the scoping:</p>
 <ul>
@@ -1453,8 +1453,8 @@ zeros are at or below 1, and the substrate u_0 = 1.0536 is above both.</li>
 declarations are scoped but still the default the file leads with).
 3. Untraced Delta_lambda residual drift.
 4. The A=3 mirror pair fails to cancel while A=7 cancels exactly.</p>
-<p>My judgement on order: item 2 is now the natural next — #5592 has the general-n
-TL picture and #5502 landed the n=3 anchor, so the migration has both ends
+<p>My judgement on order: item 2 is now the natural next — <a href="https://github.com/litlfred/qou/issues/5592">#5592</a> has the general-n
+TL picture and <a href="https://github.com/litlfred/qou/issues/5502">#5502</a> landed the n=3 anchor, so the migration has both ends
 pinned. Items 3 and 4 are independent of the convention work.</p>
 <h2>Item 2 — the migration target already exists, and the corpus mislabels it</h2>
 <p><strong>FOUND: <code>QOU.Machinery.H3.gramMatrix (z h : R)</code></strong> — the convention-AGNOSTIC
@@ -1462,7 +1462,7 @@ H_3 Gram over a generic CommRing, with <code>gramMatrix_eq</code> tying it to th
 <code>tr_M</code> pairing and a sorry-free closed-form determinant</p>
 <pre><code>det G = -(z^2 - hz - 1)^5 * ((h^2+4)z^2 - (h^3+4h)z - 1)
 </code></pre>
-<p><code>gramMatrix_det_ne_zero</code> already excludes <code>z = q^3/(q^2+1)</code> by name. So #5502's
+<p><code>gramMatrix_det_ne_zero</code> already excludes <code>z = q^3/(q^2+1)</code> by name. So <a href="https://github.com/litlfred/qou/issues/5502">#5502</a>'s
 <code>det G(q,z)</code> over Q(q,z) was a RE-DERIVATION. My corpus-grep missed it because
 three different declarations are called <code>gramMatrix</code> and I only looked at one.
 Recorded rather than glossed.</p>
@@ -1472,7 +1472,7 @@ SPECIALISATIONS of the general <code>(z,h)</code> form, so there is one determin
 place where a convention is chosen. That is a bridge lemma
 (<code>gramMatrixD q = QOU.Machinery.H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)</code>), not a
 mass rename — cheaper AND safer than what this bean originally proposed.</p>
-<p><strong>DONE: corrected a wrong identification in that file's docstring</strong> (PR #5618).
+<p><strong>DONE: corrected a wrong identification in that file's docstring</strong> (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>).
 It attributed the two quadratic zeros to the <code>(2,1)</code> block. Measured exactly
 over Q(q):</p>
 <pre><code>z = q^3/(q^2+1)     corank 1   sign (1^3)    radical = q-antisymmetriser
@@ -1481,13 +1481,13 @@ z = q, z = -1/q     corank 5   (quintic factor)
 </code></pre>
 <p><code>(2,1)</code> has dim 2, so it would cost corank 4, not 1. The theorem is TRUE and
 untouched — the proof never used the attribution. But the misreading severs the
-link to <code>y_lambda = 0</code> for >= 3-row partitions (qou-8iru): <code>(1^3)</code> has >= 3 rows
+link to <code>y_lambda = 0</code> for >= 3-row partitions (<a href="../qou-8iru/">qou-8iru</a>): <code>(1^3)</code> has >= 3 rows
 and <code>(2,1)</code> does not, so it makes one phenomenon look like two.</p>
 <p>The z_D radical from the general form is byte-identical to <code>gramRadicalD</code> from
 the 6x6 table — two routes, same vector.</p>
 <p>REMAINING: the bridge lemma above (item 2 proper); item 3 Delta_lambda drift;
 item 4 the A=3 mirror pair.</p>
-<h2>Item 2 DONE (PR #5618) — bridged, not renamed</h2>
+<h2>Item 2 DONE (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>) — bridged, not renamed</h2>
 <p>Three sorry-free theorems now tie both hand-written 6x6 tables to
 <code>QOU.Machinery.H3.gramMatrix (z h)</code>:</p>
 <pre><code>gramMatrixD_eq_general : gramMatrixD q = H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)
@@ -1520,7 +1520,7 @@ mirror pair that fails to cancel while A=7 cancels exactly). Neither touches the
 convention work, so this bean's convention thread is now closed.</p>
 <h2>Where the missing 83.5% can live — a structural bound (not an ansatz)</h2>
 <p>With <code>rho_w_crystal_vertex_trace</code> fixed (the 8.9e-7 residual was a hardcoded
-muon q; now 1.4e-49 — bean qou-2joi), the shortfall is a clean measurement and
+muon q; now 1.4e-49 — bean <a href="../qou-2joi/">qou-2joi</a>), the shortfall is a clean measurement and
 can be characterised.</p>
 <p><strong>The closure sum is supported on the Temperley-Lieb quotient.</strong> <code>y_lambda</code>
 vanishes on every partition with >= 3 rows, so those blocks enter
@@ -1547,12 +1547,12 @@ total   -0.717445
 alternating terms nearly cancelling and leaving a residue ~6x too small. Any
 reweighting of the four survivors fights that cancellation.</p>
 <p><strong>Same phenomenon as the Gram radical, seen from the weights.</strong>
-<code>gramMatrixD_det_eq_zero</code> (PR #5618, sorry-free) has the q-antisymmetriser —
+<code>gramMatrixD_det_eq_zero</code> (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>, sorry-free) has the q-antisymmetriser —
 the (1^3) block, the unique >= 3-row partition of 3 — spanning its radical. The
 general-n form <code>sum_(>=3 rows) dim^2 = n! - Catalan(n)</code> is verified exactly for
-n = 3,4,5,6 and matches PR #5592's TL_n rank. Four faces of one fact:
+n = 3,4,5,6 and matches <a href="https://github.com/litlfred/qou/pull/5592">PR #5592</a>'s TL_n rank. Four faces of one fact:
 Gram radical / y_lambda = 0 / TL quotient / closure support.</p>
-<p>Probe: <code>computations/probes/delta_lambda_closure_tl_support_probe.py</code>, 5/5.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/delta_lambda_closure_tl_support_probe.py"><code>computations/probes/delta_lambda_closure_tl_support_probe.py</code></a>, 5/5.</p>
 <h2>CORRECTION + root cause: all of it is N = 2</h2>
 <p>I framed the TL support as a discovered structural constraint on Delta_lambda.
 It is exact, but I had the CAUSE wrong, and the cause weakens the claim.</p>
@@ -1571,11 +1571,11 @@ not intrinsic — a materially weaker statement than the one I made.</p>
 <p>Convention D's Markov weight IS the SU(2) parameter. So these six, which I had
 been treating as related-but-distinct, are one statement:</p>
 <ol>
-<li>z_D is a root of the H_3 Gram determinant                  (PR #5618)</li>
+<li>z_D is a root of the H_3 Gram determinant                  (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>)</li>
 <li>the radical there is the q-antisymmetriser = the (1^3) block</li>
-<li>y_lambda = 0 for len(lambda) > 2                           (qou-8iru)</li>
+<li>y_lambda = 0 for len(lambda) > 2                           (<a href="../qou-8iru/">qou-8iru</a>)</li>
 <li>corank = sum_(>=3 rows) dim^2 = n! - Catalan(n)</li>
-<li>TL_n is the quotient                                       (PR #5592)</li>
+<li>TL_n is the quotient                                       (<a href="https://github.com/litlfred/qou/pull/5592">PR #5592</a>)</li>
 <li>the Delta_lambda closure is supported on &#x3C;= 2 rows</li>
 </ol>
 <p>All six = <strong>N = 2</strong>.</p>
@@ -1620,22 +1620,22 @@ not a defect: <code>B_pred = E_0*(tr_M(W_free) - tr_M(W_atom))</code> carries no
 at all, so its asymmetry is purely topological. What is new is the SIZE —
 negligible at A=3, dominant and wrong-signed at A=7.</p>
 <p>Scope (a). Does not bear on the A=3 mirror-split mechanism of
-<code>docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md</code>, which
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md"><code>docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md</code></a>, which
 targets the EM-active channel and records the derived Coulomb/strong ratio
 <code>tanh(ln q_0) ~ 0.10396</code>. That audit asks what should supply the missing piece;
 this measures what the penalty is made of.</p>
 <p>STRENGTHENS the existing "magnitude is NOT a single derivable number" verdict
 and sharpens it: the two penalties are not the same physical quantity, so no
 single derivation should be expected to produce both.</p>
-<p>Probe: <code>computations/probes/mirror_penalty_decomposition_probe.py</code>, 5/5.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/mirror_penalty_decomposition_probe.py"><code>computations/probes/mirror_penalty_decomposition_probe.py</code></a>, 5/5.</p>
 <p>Noted in passing, not chased: <code>delta_lambda_canonical_residual.py</code> does
 <code>float(r["B_MeV"])</code> and imports <code>math</code> — a float64 path in a producer, which
 the precision discipline forbids. It bounds the precision of everything above.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M6 (qou-2cof) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Tracked under carrier M6 (<a href="../qou-2cof/">qou-2cof</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>A content block of kind <code>theorem</code> whose statement opens 'Theorem (convention
 C).' with its own section saying the reading does not survive D. Honestly
 scoped, and the live question -- may a <code>theorem</code> block stand on an excised
@@ -1644,12 +1644,12 @@ scan flagged.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <hr>
 <h2>2026-10-10 — ITEM 3 SETTLED: the supergolden root IS a convention-C artefact, by exact division</h2>
-<p>Re-audit of the C→D migration tracker (session epic <code>qou-am5t</code>). This bean's
+<p>Re-audit of the C→D migration tracker (session epic <a href="../qou-am5t/"><code>qou-am5t</code></a>). This bean's
 item 3 said the question was <em>"answerable directly from the generic form"</em>. It
 is, and the answer is unambiguous. Probe:
 <a href="../../computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py"><code>computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py</code></a>
 — <strong>6/6 checks, exit 0</strong>, witness
-<code>computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json"><code>computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json</code></a>.</p>
 <h3>The answer</h3>
 <p>Taking the generic factorisation this bean records,
 <code>det = −(z−q)⁵(qz+1)⁵((q²+1)z − q³)(q³z + qz + 1)/q⁸</code>, and substituting each
@@ -1746,7 +1746,7 @@ closed with a probe and a witness.</p>
 </code></pre>
 <h2>Round 76 Progress (2026-11-17T12:02:46Z)</h2>
 <ul>
-<li>Advanced in PR <code>litlfred/qou#8337</code> (branch <code>feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1</code>, head <code>df1ab810bdd422f72dc74878dc341f5f55564271</code>).</li>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8337"><code>litlfred/qou#8337</code></a> (branch <code>feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/df1ab810bdd422f72dc74878dc341f5f55564271"><code>df1ab810bdd422f72dc74878dc341f5f55564271</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

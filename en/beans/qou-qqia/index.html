@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T10:32:26Z">2026-09-26 10:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:30:00Z">2026-11-21 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ saying six criteria have been unregistered since the rename. The config the
 pinned platform actually reads — <code>folio.config.json</code> — has <strong>no <code>qaAxes</code> key at
 all</strong>. But the consequence at the pin is NOT the one that comment describes.</p>
 <h2>What is actually true at the pin, measured</h2>
-<p><code>folioOptionalAxes()</code> exists at <code>df28d02</code>
+<p><code>folioOptionalAxes()</code> exists at <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>
 (<code>content/pipeline/qa-criteria-registry.ts:2009</code>) and reads:</p>
 <pre><code>const cfgPath = join(findContentRepoRoot(), "folio.config.json");
 </code></pre>
@@ -1239,13 +1239,13 @@ axis the pin gates on is <code>q-usage</code> (lines 2193, 2264). And
 <code>framework-canonical</code> / <code>wall-side-correct</code> are registered <strong>unconditionally</strong>
 at lines 307 / 329 and listed at 2306 / 2307.</p>
 <p>So at the pin: the six wall criteria are <strong>registered, not fenced</strong>, and adding
-<code>qaAxes: ["archimedean-wall"]</code> would be a <strong>no-op</strong>. The fencing (#523) is
+<code>qaAxes: ["archimedean-wall"]</code> would be a <strong>no-op</strong>. The fencing (<a href="https://github.com/litlfred/qou/issues/523">#523</a>) is
 post-pin.</p>
 <h2>What this means for the two claims in circulation</h2>
 <ul>
 <li><code>harness.config.json</code>'s comment — "all six criteria have been unregistered
 since" — describes <strong>platform main</strong>, and is false of what this repo runs. See
-sibling <code>qou-29i6</code>, which is about that class of statement generally.</li>
+sibling <a href="../qou-29i6/"><code>qou-29i6</code></a>, which is about that class of statement generally.</li>
 <li>The key is nonetheless <strong>load-bearing after a bump</strong>: on main the fencing is
 real, so a bumped qou without <code>qaAxes</code> loses all six.</li>
 </ul>
@@ -1255,17 +1255,17 @@ real, so a bumped qou without <code>qaAxes</code> loses all six.</li>
 <code>harness.config.json</code> deliberately omits it too — <em>"that is its own decision"</em> —
 so this is not an oversight to fix silently. Whether qou wants the q-usage axis
 registered is an owner call and is <strong>not</strong> proposed here; the <code>q-usage-watcher</code>
-skill exists and <code>AGENTS.md</code> routes to it, which is weak evidence the axis was
+skill exists and <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> routes to it, which is weak evidence the axis was
 meant to be on, but the config has never carried it and no measurement here says
 what turning it on would report.</p>
 <h2>Cost</h2>
 <p>Adding <code>qaAxes</code> to <code>folio.config.json</code>: one line, no-op at the pin, correct after
 a bump. Deciding <code>q-usage</code>: an owner call, unmeasured.</p>
 <h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>.</p>
 <ul>
-<li>The pin now reads <code>qou.config.json</code>, which carries <code>qaAxes</code> (line 19) and a correction comment (line 41) recording this bean's finding. The title's defect (<code>qaAxes</code> absent from the config the platform reads) is gone.</li>
-<li>Still open, and an owner question, not this bean's: whether the <code>q-usage</code> axis should be on. The comment at <code>qou.config.json:41</code> records it as undecided.</li>
+<li>The pin now reads <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a>, which carries <code>qaAxes</code> (line 19) and a correction comment (line 41) recording this bean's finding. The title's defect (<code>qaAxes</code> absent from the config the platform reads) is gone.</li>
+<li>Still open, and an owner question, not this bean's: whether the <code>q-usage</code> axis should be on. The comment at <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json#L41"><code>qou.config.json:41</code></a> records it as undecided.</li>
 </ul>
 
 

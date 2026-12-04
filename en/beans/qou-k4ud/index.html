@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T03:32:44Z">2026-07-19 03:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1223,8 +1223,8 @@ details.bb-more > .bb-log-list {
 <h2>SCOPING + ATTACK RESULT (2026-07-19)</h2>
 <p><strong>The magnitude is SETTLED, not open:</strong> Δ_λ = (−1)^{n(λ)}·dim_λ (sign=valuation, |Δ_λ|=classical q=1 dim). The single-trace form Σ_λ y_λ χ^λ(β_D)(−1)^{n(λ)}dim_λ = −0.7439 → B(D)=0.380 MeV vs AME 2.2246 (−82.9%, under-binds ×5.85). Witnesses: deltalambda-magnitude-graded-trace, binding_energy_categorical_deuteron.</p>
 <p><strong>The real wall = the He4-local ≥4-body cumulant b₄=−ln det(I+mS)</strong>, structure DERIVED (b4_slater_antisymmetrizer_exchange_sign 7/7; Lean SU4SupermultipletGate + ReebPnMagnitude): eig(S)={±√5,±1} ⇒ det=(1−5m²)(1−m²), binding for 0&#x3C;m&#x3C;1/√5; SU(4) [1⁴] rank=C(4,A) vanishes A>4 (⁴He-locality structural); pp→+1, nn→−1 derived. OPEN: the scalar m∈(0,1/√5) + the pn sign + E0→MeV dressing.</p>
-<p><strong>ATTACK on the icosahedral-m lead (Vector 2, docs/audits/2026-07-18-deltalambda-attack-vector-map.md):</strong> probe <code>computations/deltalambda/b4_icosahedral_m_ceiling_probe.py</code> (2/2, scope-a, NO AME fit). The 1/√5 ceiling is genuinely √5/binary-icosahedral, BUT the primary Σ(2,3,5) objects OVERSHOOT it: S_00=0.526, S_01=0.851, φ⁻¹=0.618 all >1/√5=0.447 (unphysical as m); only secondary powers fall below (φ⁻²=0.382, 1/D²=0.276, sin²π/5=0.345), none structurally forced. So the lead does NOT yet supply a forward parameter-free m; picking by AME is the forbidden fit.</p>
-<p><strong>KEY CROSS-LINK (Frontier A ↔ B):</strong> the Σ(2,3,5) S-matrix lives at the root-of-unity FIBRE (|q|=1, unitary); the physical m (and τ=tr B, Frontier B qou-2v7k) live at real q₀. Both frontiers share the SAME fibre→observable archimedean-continuation wall (AGENTS.md Im(q) table). The continuation is the common bottleneck.</p>
+<p><strong>ATTACK on the icosahedral-m lead (Vector 2, docs/audits/2026-07-18-deltalambda-attack-vector-map.md):</strong> probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/b4_icosahedral_m_ceiling_probe.py"><code>computations/deltalambda/b4_icosahedral_m_ceiling_probe.py</code></a> (2/2, scope-a, NO AME fit). The 1/√5 ceiling is genuinely √5/binary-icosahedral, BUT the primary Σ(2,3,5) objects OVERSHOOT it: S_00=0.526, S_01=0.851, φ⁻¹=0.618 all >1/√5=0.447 (unphysical as m); only secondary powers fall below (φ⁻²=0.382, 1/D²=0.276, sin²π/5=0.345), none structurally forced. So the lead does NOT yet supply a forward parameter-free m; picking by AME is the forbidden fit.</p>
+<p><strong>KEY CROSS-LINK (Frontier A ↔ B):</strong> the Σ(2,3,5) S-matrix lives at the root-of-unity FIBRE (|q|=1, unitary); the physical m (and τ=tr B, Frontier B <a href="../qou-2v7k/">qou-2v7k</a>) live at real q₀. Both frontiers share the SAME fibre→observable archimedean-continuation wall (AGENTS.md Im(q) table). The continuation is the common bottleneck.</p>
 <p>Status: magnitude sign+|Δ_λ| settled; b₄ structure derived; m/pn-sign open; icosahedral lead narrowed to "needs the archimedean continuation". Next = Frontier B (the shared wall).</p>
 <h2>RECONCILIATION with Frontier B (2026-07-19): the shared wall is CONSTRUCTION, not continuation</h2>
 <p>Frontier B found the fibre→observable CONTINUATION is trivial (well-posed). So the A↔B cross-link is
@@ -1238,10 +1238,10 @@ the identified S-matrix datum). Note the keystone's λ⊢5 Hecke S-matrix has su
 uniform b₄ magnitude — <code>QOU.MassTheory.ReebPnMagnitude.pn_sign_det_invariant</code> (sorry-free): conjugating
 the uniform [1⁴] complete-graph exchange matrix by D=diag(1,1,−1,−1) flips every pn sign while fixing
 pp/nn ⇒ det(1+S(a,w))=det(1+S(a,−w)). So NO determinant-class observable at uniform magnitude
-distinguishes the two pn signs — the "open pn sign" (PR #3426) is unobservable in this class. Only
+distinguishes the two pn signs — the "open pn sign" (<a href="https://github.com/litlfred/qou/pull/3426">PR #3426</a>) is unobservable in this class. Only
 per-pair NON-UNIFORM framings break it (a separate, harder item — the ³H/³He mirror split, distinct
 probes). So the only genuinely-open b₄ piece is the scalar m (Frontier A above), NOT the pn sign.</p>
-<h2>RE-SCOPE (2026-07-19, PR #4084) — the b₄ scalar m is FOUND; the pole regulator is the open object</h2>
+<h2>RE-SCOPE (2026-07-19, <a href="https://github.com/litlfred/qou/pull/4084">PR #4084</a>) — the b₄ scalar m is FOUND; the pole regulator is the open object</h2>
 <p><code>b4_deformed_sspole_sector_probe.py</code> (forward, no fit, 6/6). Two exact facts resolve "icosahedral
 overshoots the ceiling" and re-scope the open item:</p>
 <ul>
@@ -1256,7 +1256,7 @@ source either: the boundary equals the derived magnitude.</li>
 (carry the pole, factor 1−5m²); ±1 = Pauli intra-pair antisym (finite at g_reeb, factor 1−m²). The
 divergent factor is the NON-Pauli α-condensation mode.</li>
 <li><strong>Consequence.</strong> m=g_reeb is forward-derived (deuteron +0.41%); the single-scalar det(I+g_reeb·S)
-DIVERGES at the ss-pole — that IS the #3952 ⁴He 2.6–10.6× overshoot and the bareven ρ₄-forces-ρ₃
+DIVERGES at the ss-pole — that IS the <a href="https://github.com/litlfred/qou/issues/3952">#3952</a> ⁴He 2.6–10.6× overshoot and the bareven ρ₄-forces-ρ₃
 failure, seen through the classical ceiling. Open b₄ object re-scoped: NOT "the scalar", but the
 POLE REGULATOR of the α-condensation mode (the near-critical ss-mode → finite ⁴He binding, ρ₄=13).
 Fully projecting the pole out (Pauli sector only) undershoots (b=0.223, deuteron-scale), so the
@@ -1266,14 +1266,14 @@ regulator keeps the near-pole enhancement — a genuine open item, NOT to be fit
 as stated; the open magnitude object is now the α-condensation pole regulator. Attack map §4a updated.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-19 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 88 Progress (<code>litlfred/qou#8330</code>)</h2>
+<h2>Round 88 Progress (<a href="https://github.com/litlfred/qou/issues/8330"><code>litlfred/qou#8330</code></a>)</h2>
 <ul>
 <li><strong>Lean 4.24.0 Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/SelfConjugateMultiplicityAndProlongationKernelBrick.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings; <code>0</code> CRITICAL, <code>0</code> major, <code>0</code> advisory across all directory-mode static audits).</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/self_conjugate_multiplicity_and_prolongation_kernel_brick_probe.py</code> &#x26; <code>computations/probes/self-conjugate-multiplicity-and-prolongation-kernel-brick.witness.json</code> (<code>scriptCommitSha = b74bffb0d148592f3bcef84a6e80235048fdcaad</code>, HEAD <code>10687cdc1c1ca67ba352499264f665447671cbf9</code>, <code>allPassed = true</code>).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/self_conjugate_multiplicity_and_prolongation_kernel_brick_probe.py</code> &#x26; <code>computations/probes/self-conjugate-multiplicity-and-prolongation-kernel-brick.witness.json</code> (<code>scriptCommitSha = b74bffb0d148592f3bcef84a6e80235048fdcaad</code>, HEAD <a href="https://github.com/litlfred/qou/commit/10687cdc1c1ca67ba352499264f665447671cbf9"><code>10687cdc1c1ca67ba352499264f665447671cbf9</code></a>, <code>allPassed = true</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8330, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-07-19: "beans(qou-k4ud): b4 scalar m=g_reeb settled (deformed ss-pole); open object re-scoped to pole regulator"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8330">#8330</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-07-19: "beans(<a href="./">qou-k4ud</a>): b4 scalar m=g_reeb settled (deformed ss-pole); open object re-scoped to pole regulator"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

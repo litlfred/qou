@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T20:47:33Z">2026-09-12 20:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:43Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured surface and the residual (2026-09-12)</h2>
-<p>Owner directive, verbatim: <strong>excise float64</strong>. Follows PR #7237 / bean <code>qou-t6be</code>.</p>
-<p><strong>The surface was NINE sites, not the two #7237 cited</strong> — plus a tenth that is
+<p>Owner directive, verbatim: <strong>excise float64</strong>. Follows <a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a> / bean <a href="../qou-t6be/"><code>qou-t6be</code></a>.</p>
+<p><strong>The surface was NINE sites, not the two <a href="https://github.com/litlfred/qou/issues/7237">#7237</a> cited</strong> — plus a tenth that is
 not a line at all. <code>origin/main</code> line numbers:</p>
 <table>
 <thead>
@@ -1293,7 +1293,7 @@ first toucher was at — 70 under <code>unified_iterative_correction</code>'s ow
 <li>float64 eps is 2.22045e-16, so <strong>the totals DO exceed the floor</strong> — 3.8x
 gated, 30x ungated. Mechanism is <strong>cancellation</strong>, not error growth: ⁸Be's
 ungated total is 1.3e-3 MeV out of O(1) contributions and its absolute shift
-is 1.04e-17 MeV like everything else. So #7237's per-block bound is right
+is 1.04e-17 MeV like everything else. So <a href="https://github.com/litlfred/qou/issues/7237">#7237</a>'s per-block bound is right
 per block and does not transfer to a total.</li>
 <li>at k_exact 6 nothing exceeds 3e-16.</li>
 </ul>
@@ -1307,7 +1307,7 @@ witnesses</strong>. That is a corpus-wide sweep AGENTS.md excludes from the prec
 exemption, so it is put to the owner rather than run.</p>
 <p><strong>Second, smaller residual:</strong> <code>_Q_MP</code> is built from <code>Q_50_DIGIT_STR</code> and sits
 9.9102461e-52 from <code>q_at(90)</code> — ~50 digits, BELOW <code>OUTPUT_DPS = 60</code>.</p>
-<p>PR #7245; audit <code>docs/audits/2026-09-12-uic-float64-excision.md</code>.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7245">PR #7245</a>; audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-float64-excision.md"><code>docs/audits/2026-09-12-uic-float64-excision.md</code></a>.</p>
 <h2>The A-series witness staleness is NOT this change's (measured, both arms)</h2>
 <p><code>uic-binding-a-series-kernel-live.witness.json</code> carries
 <code>B_pred_MeV = -7.271102124876717</code> for 2H. Post-fix this container gives
@@ -1321,16 +1321,16 @@ at A = 3..5 against a 20-minute-per-atom floor at A = 2.</p>
 <code>binding_energy</code> returns <code>float(B)</code>, so both were compared after a cast to 53
 bits; the UIC leg's own move at A = 2 is 1.66e-17 MeV, about a fiftieth of a
 float64 ulp at 7.27. The public <code>float()</code> return ABSORBS this entire excision at
-this atom. That boundary is deliberate and documented (bean <code>qou-sv7h</code>, #6427:
+this atom. That boundary is deliberate and documented (bean <a href="../qou-sv7h/"><code>qou-sv7h</code></a>, <a href="https://github.com/litlfred/qou/issues/6427">#6427</a>:
 an mpf raises TypeError at <code>hadron_knot_table</code>'s <code>round(B, 4)</code>), so it is
 recorded here, not changed.</p>
 <h2>Two housekeeping notes</h2>
-<p><strong><code>qou-t6be</code> could not be appended to.</strong> Its bean FILE exists only on the
-unmerged branch <code>claude/uic-functional-resolution-2026-09-12</code> (PR #7237); it is
+<p><strong><a href="../qou-t6be/"><code>qou-t6be</code></a> could not be appended to.</strong> Its bean FILE exists only on the
+unmerged branch <code>claude/uic-functional-resolution-2026-09-12</code> (<a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a>); it is
 not on <code>origin/main</code>, so writing to it here would have created a conflicting
 copy. The cross-reference — including the correction that its 2.54432e-16
 per-block bound does not transfer to a per-atom total — was posted as a comment
-on #7237 instead. Intent was also posted on #7229 (<code>qou-sv7h</code>, same file).</p>
+on <a href="https://github.com/litlfred/qou/issues/7237">#7237</a> instead. Intent was also posted on <a href="https://github.com/litlfred/qou/issues/7229">#7229</a> (<a href="../qou-sv7h/"><code>qou-sv7h</code></a>, same file).</p>
 <p><strong>This container's clone is SHALLOW and a sibling process moved the graft
 boundary mid-session.</strong> <code>git log --oneline</code> locally shows 5 of this branch's 7
 commits and <code>git merge-base origin/main HEAD</code> returns EMPTY, while both missing
@@ -1340,27 +1340,27 @@ at <strong>7 commits / 11 files / +1238 -107</strong>. Nothing was lost; a local
 Verify against the API, not the walk.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>2026-11-20 — W2: main still carries the float64 q_int; #7443 brought up to date</h2>
-<p>Checked on main at <code>917b69399</code>: <code>qou_substrate/constants.py:190</code> and <code>substrate/q_parameter.py:169</code> are both still float64, and <code>_DPS_DEFAULT = 50</code>. #7443 now has main merged in (the one witness conflict was resolved by re-running its producer: gated_sum moves 1.8e-16 relative) and is ready for /prepare-merge. #7440's stage-1 content is already on main. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
-<h2>2026-11-20 -- #7443 MERGED; the fix is on main, and the W2 note above is stale by hours</h2>
-<p>The entry immediately above ("main still carries the float64 q_int ... #7443 is
+<h2>2026-11-20 — W2: main still carries the float64 q_int; <a href="https://github.com/litlfred/qou/issues/7443">#7443</a> brought up to date</h2>
+<p>Checked on main at <a href="https://github.com/litlfred/qou/commit/917b69399"><code>917b69399</code></a>: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py#L190"><code>qou_substrate/constants.py:190</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L169"><code>substrate/q_parameter.py:169</code></a> are both still float64, and <code>_DPS_DEFAULT = 50</code>. <a href="https://github.com/litlfred/qou/issues/7443">#7443</a> now has main merged in (the one witness conflict was resolved by re-running its producer: gated_sum moves 1.8e-16 relative) and is ready for /prepare-merge. <a href="https://github.com/litlfred/qou/issues/7440">#7440</a>'s stage-1 content is already on main. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
+<h2>2026-11-20 -- <a href="https://github.com/litlfred/qou/issues/7443">#7443</a> MERGED; the fix is on main, and the W2 note above is stale by hours</h2>
+<p>The entry immediately above ("main still carries the float64 q_int ... <a href="https://github.com/litlfred/qou/issues/7443">#7443</a> is
 ready for /prepare-merge", session_01VQDpPfkCTEiKEWdANj7rYB, same day) was
-correct when written and is now <strong>wrong in both halves</strong>. #7443 merged at
+correct when written and is now <strong>wrong in both halves</strong>. <a href="https://github.com/litlfred/qou/issues/7443">#7443</a> merged at
 09:02Z. Verified on <code>origin/main</code> rather than taken from the PR state:</p>
 <ul>
-<li><code>tools/qou-substrate/python/qou_substrate/constants.py</code> -- the float64 <code>q_int</code>
-is gone, replaced by the exact mpmath version carrying the <code>qou-oiz3</code> comment
-block (including the correction that PR #7245 mis-attributed the leak to
-<code>pyhecke/wedderburn.py</code>, and the n-growth table).</li>
-<li><code>computations/substrate/q_parameter.py</code> -- the second definition is gone too;
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>tools/qou-substrate/python/qou_substrate/constants.py</code></a> -- the float64 <code>q_int</code>
+is gone, replaced by the exact mpmath version carrying the <a href="./"><code>qou-oiz3</code></a> comment
+block (including the correction that <a href="https://github.com/litlfred/qou/pull/7245">PR #7245</a> mis-attributed the leak to
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/wedderburn.py"><code>pyhecke/wedderburn.py</code></a>, and the n-growth table).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> -- the second definition is gone too;
 the old body survives only as a comment explaining why fixing one site alone
 would have left the whole muon layer on float64.</li>
 <li><code>_DPS_DEFAULT = 70</code> (was 50).</li>
 </ul>
-<p>Landed commits: <code>83ede53aad7</code>, <code>14a9e822427</code>, <code>0218c9ba9ad</code>, <code>8d3d1af6a9a</code>,
-<code>cacbddcffb1</code>, <code>cbe26df665c</code>.</p>
+<p>Landed commits: <a href="https://github.com/litlfred/qou/commit/83ede53aad7"><code>83ede53aad7</code></a>, <a href="https://github.com/litlfred/qou/commit/14a9e822427"><code>14a9e822427</code></a>, <a href="https://github.com/litlfred/qou/commit/0218c9ba9ad"><code>0218c9ba9ad</code></a>, <a href="https://github.com/litlfred/qou/commit/8d3d1af6a9a"><code>8d3d1af6a9a</code></a>,
+<a href="https://github.com/litlfred/qou/commit/cacbddcffb1"><code>cacbddcffb1</code></a>, <a href="https://github.com/litlfred/qou/commit/cbe26df665c"><code>cbe26df665c</code></a>.</p>
 <h2>And the audit's section-3 residual -- the one bigger than the fix -- is CLOSED. Measured.</h2>
-<p><code>docs/audits/2026-09-12-uic-float64-excision.md</code> S3 records that
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-float64-excision.md"><code>docs/audits/2026-09-12-uic-float64-excision.md</code></a> S3 records that
 <code>q_hook_product</code> / <code>q_factorial</code> / <code>wedderburn_weight</code> were left <code>mpf</code>-typed and
 float64-<strong>valued</strong>, worst relative <strong>1.0212424e-15</strong> at lambda = (2,2) against
 <strong>2.4946976e-16</strong> removed -- "the residual is 4x what was removed" -- and defers
@@ -1371,7 +1371,7 @@ same arc gave each primitive an explicit precision context with a floor
 other half: mpmath rounds to the CONTEXT's precision, so an exact <code>q_int</code> into
 an <code>mp.mpf("1.0")</code> accumulator under a bare-import ambient <code>mp.dps</code> of 15 would
 still have thrown the exactness away one multiplication at a time.</p>
-<p>Measured on main at <code>cacbddcffb1</code>, python3.13 / mpmath 1.4.1, over <strong>125
+<p>Measured on main at <a href="https://github.com/litlfred/qou/commit/cacbddcffb1"><code>cacbddcffb1</code></a>, python3.13 / mpmath 1.4.1, over <strong>125
 quantities</strong> (every partition of n = 3, 6, 9, 12, plus the four <code>q_factorial</code>),
 as self-consistency across ambient precision -- which needs no reference <code>q</code> and
 so cannot be contaminated by the input question:</p>
@@ -1398,7 +1398,7 @@ in the same cone. So a value serialized at 60 digits out of these primitives
 still has ~10 digits nothing supplies.</p>
 <p><strong><code>qou-5eg1</code> is NOT re-created as a separate bean, deliberately.</strong> Its file is
 absent from the authoritative store (<code>cat/cat-harness/beans</code>) -- it existed only
-on the #7439 branch -- and its one surviving open item is exactly the line-60
+on the <a href="https://github.com/litlfred/qou/issues/7439">#7439</a> branch -- and its one surviving open item is exactly the line-60
 channel above. Minting a second bean for it would duplicate this one. The
 <code>_DPS_DEFAULT</code> half of <code>qou-5eg1</code> is landed and closed; the
 <code>mpf(Q_50_DIGIT_STR)</code> half lives here.</p>
@@ -1410,7 +1410,7 @@ the values a refresh would write, so refreshing first means refreshing twice.
 Option 2 (binding shape) touches none of the same files and runs in parallel.</p>
 <h3>Option 1 result (READ-ONLY; no producer run, no witness written)</h3>
 <p><a href="../computations/audits/exposed_witness_identification.py"><code>computations/audits/exposed_witness_identification.py</code></a>,
-write-up <code>docs/audits/2026-11-20-exposed-witness-identification.md</code>.</p>
+write-up <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-20-exposed-witness-identification.md"><code>docs/audits/2026-11-20-exposed-witness-identification.md</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -1465,7 +1465,7 @@ owner with the real figure rather than started.</p>
 <h3>Two things I had wrong about the ceiling itself</h3>
 <ul>
 <li><strong>The <code>*_MP</code> family is NOT truncated at 50.</strong> <code>Q_MP = q_at(_DPS_DEFAULT)</code> with
-<code>_DPS_DEFAULT = 70</code> since <code>14a9e822427</code>, and the other ten derive from it
+<code>_DPS_DEFAULT = 70</code> since <a href="https://github.com/litlfred/qou/commit/14a9e822427"><code>14a9e822427</code></a>, and the other ten derive from it
 inside <code>workdps(70)</code>. Referencing an <code>_MP</code> constant is the full-precision
 path. This bean's own line-60 item should be read as naming the
 <code>mpf(Q_50_DIGIT_STR)</code> channel specifically, not the <code>_MP</code> family.</li>
@@ -1495,16 +1495,16 @@ flagged any producer importing <code>q_parameter</code>, which DEFINES <code>q_i
 to the module rather than to the fix, 2463 of 4773 producers. Direct calls only.</p>
 <p>The calibration is a <strong>derived identity</strong>, not a band: the audit's "124 files"
 is whole-repo (132 = 23 fsh-guts/deprecated + 10 docs/audits prose + 99 live
-code), this scan excludes the qou-mass mirror (3) and tools/sage-examples (1),
+code), this scan excludes the <a href="../qou-mass/">qou-mass</a> mirror (3) and tools/sage-examples (1),
 so it must read exactly 95 -- asserted, exit 2 on a miss. Per taxonomy row 45,
 an audit that self-certifies its calibration cannot find its own blind spot;
 both of the above were caught by that assertion or by use.</p>
 <p>Bounded scope gap, stated because it is checkable: a second computations tree
-exists at <code>folio/quantum-observable-universe/computations/</code>, measured at <strong>2</strong>
+exists at <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/computations"><code>folio/quantum-observable-universe/computations/</code></a>, measured at <strong>2</strong>
 .py files and <strong>2</strong> witnesses. A gap, not a tree.</p>
 <h2>2026-11-20 -- option 3 CLASSIFIED, deliberately NOT swept</h2>
-<p><code>docs/audits/2026-11-20-q50-digit-cap-classification.md</code>,
-<code>computations/audits/q50_digit_cap_classify.py</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-20-q50-digit-cap-classification.md"><code>docs/audits/2026-11-20-q50-digit-cap-classification.md</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q50_digit_cap_classify.py"><code>computations/audits/q50_digit_cap_classify.py</code></a>.</p>
 <p><strong>The fix direction is proved.</strong> At mp.dps 120 against an independent
 <code>q_at(110)</code> solve: <code>mpf(Q_50_DIGIT_STR)</code> sits 1.91571e-50 away, <code>Q_MP</code> sits
 6.97057e-72 away -- strictly more correct by 2.75e21, so ASK-OWNER exemption 1.
@@ -1540,8 +1540,8 @@ fixable set EXCLUDING the 206, in reviewable batches, each with its witnesses
 refreshed in the same commit. The 206 keep their pin; any one of them being an
 accident is a per-file judgement, never a sweep.</p>
 <h2>2026-11-20 -- option 3 SWEPT (588 files) and PARTIALLY refreshed (97 of ~588)</h2>
-<p>Owner: "Fix any identified issues" / "Go". PR #8560, commits <code>e925b93b8fb</code>
-(source), <code>9381528d263</code> (witnesses).</p>
+<p>Owner: "Fix any identified issues" / "Go". <a href="https://github.com/litlfred/qou/pull/8560">PR #8560</a>, commits <a href="https://github.com/litlfred/qou/commit/e925b93b8fb"><code>e925b93b8fb</code></a>
+(source), <a href="https://github.com/litlfred/qou/commit/9381528d263"><code>9381528d263</code></a> (witnesses).</p>
 <p><strong>Applied.</strong> <code>mpf(Q_50_DIGIT_STR)</code> -> <code>Q_MP</code> in <strong>588</strong> consumers; the <strong>207
 deliberate</strong> pins left alone (159 emit an artifact whose own name says
 <code>50dps</code>); 1 refused (<code>borromean_convention_by_evaluation.py</code>, no ImportFrom to
@@ -1581,7 +1581,7 @@ trailing <code># noqa: E402</code> defeating a <code>$</code> anchor, hitting 53
 </ol>
 <h3>Environment, checked rather than waved past</h3>
 <p>The refresh records mpmath 1.4.1 / python 3.11.18. That is a CONVERGENCE, not a
-deviation: <code>tools/qou-substrate/pyproject.toml</code> declares <code>mpmath>=1.3,&#x3C;1.5</code> and
+deviation: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/pyproject.toml"><code>tools/qou-substrate/pyproject.toml</code></a> declares <code>mpmath>=1.3,&#x3C;1.5</code> and
 the committed corpus already records <strong>1.4.1 on 1505 witnesses against 976 at
 1.3.0</strong>. Payload figures mask the environment block, and the 50 % rate is
 attributable to the q change because both A/B arms ran under 1.4.1.</p>
@@ -1589,10 +1589,10 @@ attributable to the q change because both A/B arms ran under 1.4.1.</p>
 mpmath 1.3.0 too old, <code>pyhecke_native</code> not on PyPI (<code>maturin build --release</code>
 in <code>tools/pyhecke-native/</code> works; <strong>171</strong> capped producers need it).</p>
 <h2>2026-11-20 — the two ratchet regressions were NOT the sweep; both producers fixed</h2>
-<p>Both raw-float64 REGRESSED entries after the 70-digit q sweep are closed. Both gates green (ratchet exit 0, 0 NEW / 0 REGRESSED, drained 78 files / +7,548 fields; padding exit 0). Commits <code>568693ba12c</code> (producers) and <code>da44c4efb5a</code> (221 witnesses).</p>
+<p>Both raw-float64 REGRESSED entries after the 70-digit q sweep are closed. Both gates green (ratchet exit 0, 0 NEW / 0 REGRESSED, drained 78 files / +7,548 fields; padding exit 0). Commits <a href="https://github.com/litlfred/qou/commit/568693ba12c"><code>568693ba12c</code></a> (producers) and <a href="https://github.com/litlfred/qou/commit/da44c4efb5a"><code>da44c4efb5a</code></a> (221 witnesses).</p>
 <p><strong>The ratchet counts only NONZERO raw floats.</strong> In both files the float64 was always present and merely masked by the fields being exactly 0.0, so neither 'regression' was introduced by the sweep. A 3 -> 6 on this gate can mean 'three zeros became nonzero', not 'three new float64 paths'.</p>
 <h3>probe_d_dressing_is_proton_net</h3>
-<p>Five serializations used <code>float()</code> beside neighbours using <code>mp.nstr</code>; now <code>_precision.fmt</code>, and the assertions pass strings per <code>add_assertion</code>'s own docstring contract (qou-t0rf). Raw floats 7 -> 0.</p>
+<p>Five serializations used <code>float()</code> beside neighbours using <code>mp.nstr</code>; now <code>_precision.fmt</code>, and the assertions pass strings per <code>add_assertion</code>'s own docstring contract (<a href="../qou-t0rf/">qou-t0rf</a>). Raw floats 7 -> 0.</p>
 <p>TRAP, and I got this wrong first: the <code>binding_candidate_subpercent</code> failure is <strong>not</strong> the q fix. Control arm (pre-patch source, same container) fails identically. The cause is import-cone drift over 4.5 months — <code>Delta_tr</code> moved <strong>4.047x</strong> (0.59517 -> 0.14705) through <code>tr_m_atom_via_transfer</code> (the module AGENTS.md already names as THE drift culprit), carrying <code>B_cand</code> with the identical ratio while <code>h</code>, <code>net_p</code>, <code>net_n</code>, <code>abs_delta_net</code> are unchanged to the last digit. Comparing every recorded quantity by ratio is what isolated it: the two that moved share one factor, and the six that did not bound the cause.</p>
 <h3>habiro_q_difference_fourier — a provably-wrong pole classification</h3>
 <p><code>sp.simplify(den.subs(u, zeta)) == 0</code> is a heuristic zero-test that leans on mpmath, so its verdict flipped with 1.3.0 -> 1.4.1. It had the pole structure <strong>backwards</strong>: pole at d=4, none at d=8. <code>den_p = 4u^18(u^4+1)^2</code> gives <code>u^4 = +1</code> at zeta_4 (value 4, no pole) and <code>u^4 = -1</code> at zeta_8 (value 0, genuine pole). Replaced with <strong>exact cyclotomic divisibility over Q</strong> — zeta_d is a root of a rational polynomial iff the d-th cyclotomic polynomial divides it, by polynomial remainder. Deterministic, no floats, agrees with the hand factorisation. The refreshed witness is CORRECT; the committed one was WRONG.</p>
@@ -1600,26 +1600,26 @@ in <code>tools/pyhecke-native/</code> works; <strong>171</strong> capped produce
 <h3>8 near-match assertions do not reproduce — and the sweep is NOT the cause</h3>
 <p>Across the 221: 72 moved only below 1e-9 (the intended gain), 12 only in near-zero residuals, 38 material, <strong>8 flipped pass -> fail</strong>. All eight are tightness claims (<code>sub_ppm</code>, <code>residual_under_10ppm</code>, <code>S_near_1_plus_hsq</code>, <code>ratio_near_qfact5</code>, <code>gap_is_sub_ppm</code>, <code>deuteron_dressed_subpercent</code>), six under <code>habiro/</code> — the shape of a near-match holding only at 50 digits. Control armed all eight: <strong>7/7 testable fail identically without the patch</strong> (nastokes will not run pre-patch here; inconclusive). <strong>No anti-fit conclusion drawn.</strong> What stands: eight committed sub-ppm claims do not reproduce, for reasons predating this branch — container move (mpmath 1.4.1, python 3.11.18) and/or cone drift, not separated per-witness.</p>
 <p>METHOD NOTE (cost me two false claims this session): 'payload-changed' is a useless metric for a precision sweep — 93% of 221 changed, almost all at digit 51. And a relative diff on a residual whose baseline is ~1e-50 reads as 1e+8. Mask timing fields, exclude near-zero baselines, and count <strong>assertion flips</strong>; that is the signal.</p>
-<p><strong>Open decision handed to the owner:</strong> the content block <code>mass-theory/deuteron-binding-dressing-proton-net.md</code> asserts +0.12% of AME2020 twice and declares this producer's witness as its source; that witness now reads -75.25%. Not touched — a claim change is not a precision fix.</p>
+<p><strong>Open decision handed to the owner:</strong> the content block <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md"><code>mass-theory/deuteron-binding-dressing-proton-net.md</code></a> asserts +0.12% of AME2020 twice and declares this producer's witness as its source; that witness now reads -75.25%. Not touched — a claim change is not a precision fix.</p>
 <h2>2026-11-20 (C) — the 4.047x Delta_tr move is an OWNER-RULED CORRECTION, not drift</h2>
 <p>Answered, and it corrects two of my own claims from earlier today.</p>
-<p><strong>Retracted:</strong> I attributed the move to <code>806d5146227</code> (2026-11-15, weak chirality) on the strength of <code>--stat</code> showing '289 insertions, 0 deletions'. <strong>That commit is a SHALLOW BOUNDARY commit</strong> (it is in <code>.git/shallow</code>), so the whole-file-added diff is a fetch artifact. The file was not created then. TRAP: in this clone, <code>git show --stat &#x3C;boundary-sha></code> reports every file it touches as newly added. Check <code>.git/shallow</code> before reading an add as an add.</p>
-<p><strong>The real cause, from the module's own docstring and then the ruling commit:</strong> <code>atom_braid_word_3A</code> switched to the interleaved Borromean intra word on <strong>2026-09-05</strong> (<code>7db032fb48</code>, owner ruling, bean <code>qou-hu1f</code>). <code>nucleon_gen_chains</code> commented its B_3 confinement letters as <code>(sigma_0 . sigma_1^-1)^3</code> and returned them <strong>bucketed by generator</strong>, so consumers emitted <code>sigma_0^3 sigma_1^-3</code>. sigma_0 and sigma_1 do not commute, so that is a <strong>different element of H_3(q)</strong> — 82 % away at q0, where the interleaved word matches the Lean closed form to <strong>5e-60</strong>.</p>
+<p><strong>Retracted:</strong> I attributed the move to <a href="https://github.com/litlfred/qou/commit/806d5146227"><code>806d5146227</code></a> (2026-11-15, weak chirality) on the strength of <code>--stat</code> showing '289 insertions, 0 deletions'. <strong>That commit is a SHALLOW BOUNDARY commit</strong> (it is in <code>.git/shallow</code>), so the whole-file-added diff is a fetch artifact. The file was not created then. TRAP: in this clone, <code>git show --stat &#x3C;boundary-sha></code> reports every file it touches as newly added. Check <code>.git/shallow</code> before reading an add as an add.</p>
+<p><strong>The real cause, from the module's own docstring and then the ruling commit:</strong> <code>atom_braid_word_3A</code> switched to the interleaved Borromean intra word on <strong>2026-09-05</strong> (<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a>, owner ruling, bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>). <code>nucleon_gen_chains</code> commented its B_3 confinement letters as <code>(sigma_0 . sigma_1^-1)^3</code> and returned them <strong>bucketed by generator</strong>, so consumers emitted <code>sigma_0^3 sigma_1^-3</code>. sigma_0 and sigma_1 do not commute, so that is a <strong>different element of H_3(q)</strong> — 82 % away at q0, where the interleaved word matches the Lean closed form to <strong>5e-60</strong>.</p>
 <p>So the pre-2026-09-05 Delta_tr was computed on the <strong>wrong object</strong>, not merely an old one. The <code>grouped</code> intra_order path survives, so every published number stays reachable.</p>
 <p><strong>The live value is corpus-consistent, checked three ways rather than assumed:</strong></p>
 <ul>
 <li><code>tr_m_atom_via_transfer</code> cross-checks <code>tr_M^atom(D)</code> against the INDEPENDENT Hoefsmit witness (<code>atomic-tr-m-mpfr-50dps-proton</code>, <code>0.15196833920423160759266569775106</code>) and passes — and <em>refuses</em> a cross-pin reference (q0Value is the proton pin).</li>
-<li>16 witnesses carry the live Delta_tr against 1 straggler (refreshed in <code>e8eeb61cfe5</code>).</li>
+<li>16 witnesses carry the live Delta_tr against 1 straggler (refreshed in <a href="https://github.com/litlfred/qou/commit/e8eeb61cfe5"><code>e8eeb61cfe5</code></a>).</li>
 <li>The module's own two assertions are green.</li>
 </ul>
-<p><strong>Stale figure to not repeat:</strong> the module docstring still claims 'tr_M^atom(D) ~ 0.388 (matches the #2080 canonical_tr_m_via_branching value)'. Live is <strong>0.15196834</strong>. AGENTS.md records this quantity as having moved 0.388 -> 0.575; it has now moved again. The module's <em>assertion</em> is fine — it compares against a witness, not against the docstring — so the docstring is unguarded prose. 404 files reference <code>atom_braid_word_3A</code>.</p>
+<p><strong>Stale figure to not repeat:</strong> the module docstring still claims 'tr_M^atom(D) ~ 0.388 (matches the <a href="https://github.com/litlfred/qou/issues/2080">#2080</a> canonical_tr_m_via_branching value)'. Live is <strong>0.15196834</strong>. AGENTS.md records this quantity as having moved 0.388 -> 0.575; it has now moved again. The module's <em>assertion</em> is fine — it compares against a witness, not against the docstring — so the docstring is unguarded prose. 404 files reference <code>atom_braid_word_3A</code>.</p>
 <h2>2026-11-20 (B) — magnitude comparison withdrawn, no replacement asserted</h2>
-<p><code>e8d6c9d6374</code>. <code>mass-theory/deuteron-binding-dressing-proton-net</code>: the two <code>+0.12 %</code> sites and the <code>+11.99 %</code> beside them are withdrawn with the (C) evidence cited inline; a 2026-11-20 <code>authorNotes</code> status entry supersedes the 2026-07-04 one (kept as a dated record). The live chain reads <strong>-72.33 % undressed -> -75.22 % dressed</strong> — the dressing now makes the deuteron <em>worse</em> — recorded as a measurement, NOT adopted as the block's claim, because that is a re-derivation rather than a renumbering.</p>
+<p><a href="https://github.com/litlfred/qou/commit/e8d6c9d6374"><code>e8d6c9d6374</code></a>. <code>mass-theory/deuteron-binding-dressing-proton-net</code>: the two <code>+0.12 %</code> sites and the <code>+11.99 %</code> beside them are withdrawn with the (C) evidence cited inline; a 2026-11-20 <code>authorNotes</code> status entry supersedes the 2026-07-04 one (kept as a dated record). The live chain reads <strong>-72.33 % undressed -> -75.22 % dressed</strong> — the dressing now makes the deuteron <em>worse</em> — recorded as a measurement, NOT adopted as the block's claim, because that is a re-derivation rather than a renumbering.</p>
 <p><code>computation.status</code> <strong>verified -> failed</strong>; the schema is explicit ('script ran, witness does NOT match expected values') and <code>check-computation-status.py</code> went 1 disagreement -> 0. Unaffected: the proposition (stated for ANY Delta_tr) and its Lean.</p>
-<p>Render-QA preflight battery GREEN (11 checks). The pipeline render is <strong>unavailable</strong> here — the platform is a mounted copy, not a checkout — so the .md is NOT machine-render-validated; stated rather than implied. qa-sweep loads at pin <code>82b3899</code> (contra <code>qou-4jhp</code>, which reports it failing at <code>b61e856</code>) but cannot write sidecars in this container; the committed sidecar is now legitimately stale against the edit, and the attestations file it extracted carries only the OLD field hashes, so nothing attests the new prose.</p>
+<p>Render-QA preflight battery GREEN (11 checks). The pipeline render is <strong>unavailable</strong> here — the platform is a mounted copy, not a checkout — so the .md is NOT machine-render-validated; stated rather than implied. qa-sweep loads at pin <a href="https://github.com/litlfred/qou/commit/82b3899"><code>82b3899</code></a> (contra <a href="../qou-4jhp/"><code>qou-4jhp</code></a>, which reports it failing at <a href="https://github.com/litlfred/qou/commit/b61e856"><code>b61e856</code></a>) but cannot write sidecars in this container; the committed sidecar is now legitimately stale against the edit, and the attestations file it extracted carries only the OLD field hashes, so nothing attests the new prose.</p>
 <p><strong>next</strong> (D) refreshing the 62 sweep producers still stale by scriptHash — background, ~3.8 h ETA. Scope correction: I told the owner '~100'; the measured figure is <strong>62</strong>. Corpus-wide staleness is far larger (511 distinct stale producers, 472 of them outside the sweep) and is NOT in scope here.</p>
 <h2>2026-11-20 (D) — ENVIRONMENT PROVENANCE: a refreshed witness can move 8 orders unattributably</h2>
-<p><code>759b857c454</code> reverts <code>computations/fusion-process-joint-h15-lp.witness.json</code>, committed in <code>5428c9c053e</code>. This changes how the rest of D must be committed, so it is the entry to read.</p>
+<p><a href="https://github.com/litlfred/qou/commit/759b857c454"><code>759b857c454</code></a> reverts <a href="https://github.com/litlfred/qou/blob/HEAD/computations/fusion-process-joint-h15-lp.witness.json"><code>computations/fusion-process-joint-h15-lp.witness.json</code></a>, committed in <a href="https://github.com/litlfred/qou/commit/5428c9c053e"><code>5428c9c053e</code></a>. This changes how the rest of D must be committed, so it is the entry to read.</p>
 <p><strong>What happened.</strong> Three assertions flipped and my commit message said only 'gates green':</p>
 <pre><code>initial_split_multiplicativity   4.24682e-10 (tol 1e-8)  ->  0.127464
 final_split_multiplicativity     2.51527e-9  (tol 1e-8)  ->  0.509668
@@ -1629,9 +1629,9 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 <p><strong>The sweep is NOT the cause</strong> — control arm byte-identical (0.127464 / 0.509668, both failing). That is <strong>8 of 8</strong> control arms this session exonerating the q patch. The pattern is strong enough to state as a rule: <em>on this branch, assume a moved witness is NOT the patch until a control arm says otherwise.</em></p>
 <p><strong>RETRACTED diagnosis (mine).</strong> The producer tries clarabel (pyhecke_native) and falls back to scipy when absent, and clarabel was not importable — a textbook 'producer branches on what is installed'. I took that for the cause. Installed clarabel 0.11.1 and re-ran with the backend genuinely recorded <code>clarabel</code>/<code>clarabel-mpfr</code>: <strong>results UNCHANGED</strong>. Not the solver.</p>
 <p><strong>TRAP worth keeping:</strong> in this container <code>pip</code> is <strong>python3.13</strong>'s while <code>python3</code> is <strong>3.11.18</strong>. <code>pip install X</code> reports success and <code>python3 -c 'import X'</code> still fails; it also resolves cp313 wheels. Use <code>python3 -m pip</code>. This cost me a wrong 'not installable' conclusion on SnapPy too.</p>
-<p><strong>The residual cause is environment provenance.</strong> This container is python 3.11.18 / mpmath 1.4.1 against the witness's 3.11.15 / 1.3.0, and <code>pyhecke_native_build</code> moved <code>110b330d42788fa0</code> -> <code>930c010e26215e56</code> because I rebuilt the extension this session. mpmath cannot be downgraded to test while the refresh is mid-run and using it.</p>
+<p><strong>The residual cause is environment provenance.</strong> This container is python 3.11.18 / mpmath 1.4.1 against the witness's 3.11.15 / 1.3.0, and <code>pyhecke_native_build</code> moved <a href="https://github.com/litlfred/qou/commit/110b330d42788fa0"><code>110b330d42788fa0</code></a> -> <a href="https://github.com/litlfred/qou/commit/930c010e26215e56"><code>930c010e26215e56</code></a> because I rebuilt the extension this session. mpmath cannot be downgraded to test while the refresh is mid-run and using it.</p>
 <p><strong>Consequence for how D finishes — the commit gate.</strong> A refreshed value I cannot attribute, that moves a result materially, does not belong in the corpus. The remaining ~50 are to be committed only when the move is EITHER (a) below 1e-9 — the intended precision gain — OR (b) attributable, as probe_d's 4.047x was to the 2026-09-05 word ruling and cross-validated against the independent Hoefsmit witness. Anything else is flagged for a canonical-environment re-run, not committed. Bulk-committing D's output is no longer appropriate.</p>
-<p><strong>Scope, measured not assumed:</strong> exactly <strong>1</strong> of the 221 in <code>da44c4efb5a</code> carries LP/SDP dual fields — <code>probes/collision-gradient-lagrangian-probe</code> — and it is <strong>sound</strong>: every assertion passes both ways and its <code>primal_obj</code>/<code>dual_obj</code>/<code>y0_star</code> moved only at the ~50th digit (<code>…089723648607</code> -> <code>…088136197499</code>). No other committed witness is implicated.</p>
+<p><strong>Scope, measured not assumed:</strong> exactly <strong>1</strong> of the 221 in <a href="https://github.com/litlfred/qou/commit/da44c4efb5a"><code>da44c4efb5a</code></a> carries LP/SDP dual fields — <code>probes/collision-gradient-lagrangian-probe</code> — and it is <strong>sound</strong>: every assertion passes both ways and its <code>primal_obj</code>/<code>dual_obj</code>/<code>y0_star</code> moved only at the ~50th digit (<code>…089723648607</code> -> <code>…088136197499</code>). No other committed witness is implicated.</p>
 <p>Known D skips: <code>atomic_chirality_residue</code> (timeout 420s), <code>fitted_ideal_low_isotope_calibration</code> (rc=1, 'cannot create mpf from None' — real producer defect, pre-existing), <code>m_tau_complex_volume_search</code> (SnapPy absent).</p>
 <h2>2026-11-21 — D died TWICE at the turn boundary, not in a probe; relaunched harness-tracked</h2>
 <p><strong>The refresh was never 27/78-complete — it was 27/78-dead.</strong> Measured: no <code>python3</code> process, log silent for 39 minutes, no <code>/tmp/refresh4_result.json</code>. Relaunched over the remaining 52, and it <strong>died again at 6/52</strong>. Both deaths looked like probe failures, because the log's last line was mid-producer each time and on a <em>different</em> producer (<code>gamma_gamma_isospin_composition_rule_probe</code>, then <code>particle_gram_bond_locality_probe</code>).</p>
@@ -1658,9 +1658,9 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 </tbody>
 </table>
 <p>Cause: the driver was launched as <code>nohup python3 -u … &#x26;</code> <strong>inside</strong> a <code>run_in_background: true</code> Bash call. That forks and the launcher exits at once, so the harness tracked the <em>wrapper</em> and the real work was orphaned with nothing holding it through container idle. The completion notification arriving seconds later saying <code>exit code 0</code> was the wrapper succeeding — and reading that as "the refresh finished" is how 27/78 got recorded as a completion in the first place.</p>
-<p><strong>Relaunched correctly</strong>: the compute passed to <code>run_in_background: true</code> <strong>directly</strong>, no <code>nohup</code>, no <code>&#x26;</code>, so the harness owns it and the notification will be about the compute. Recorded as a TRAP in <code>.claude/agent-memory/compute-precision-auditor/measurement-hygiene-traps.md</code> (<code>d34f5008caa</code>) with a pointer in that agent's <code>MEMORY.md</code>.</p>
+<p><strong>Relaunched correctly</strong>: the compute passed to <code>run_in_background: true</code> <strong>directly</strong>, no <code>nohup</code>, no <code>&#x26;</code>, so the harness owns it and the notification will be about the compute. Recorded as a TRAP in <code>.claude/agent-memory/compute-precision-auditor/measurement-hygiene-traps.md</code> (<a href="https://github.com/litlfred/qou/commit/d34f5008caa"><code>d34f5008caa</code></a>) with a pointer in that agent's <code>MEMORY.md</code>.</p>
 <p><strong>What saved the run is that the driver is STATELESS.</strong> It baselines every candidate against <code>git show HEAD:&#x3C;file></code>, not an in-memory snapshot, so a resume re-derives verdicts rather than trusting the dead run's. Two deaths therefore cost coverage, not correctness. A driver holding its baseline in memory would have had to start over — or worse, would have committed verdicts computed against a reference that no longer existed.</p>
-<p><strong>MERGED MAIN FIRST, deliberately</strong> (<code>73854df6192</code>, 131 commits). The gate baselines against <code>HEAD</code>, and main had moved <strong>67 witnesses</strong> since the merge base, so running on the pre-merge reference would have produced verdicts against the wrong baseline. Measured before merging: main changed <strong>0</strong> of the 52 remaining producers, so the merge was safe for the refresh itself.</p>
+<p><strong>MERGED MAIN FIRST, deliberately</strong> (<a href="https://github.com/litlfred/qou/commit/73854df6192"><code>73854df6192</code></a>, 131 commits). The gate baselines against <code>HEAD</code>, and main had moved <strong>67 witnesses</strong> since the merge base, so running on the pre-merge reference would have produced verdicts against the wrong baseline. Measured before merging: main changed <strong>0</strong> of the 52 remaining producers, so the merge was safe for the refresh itself.</p>
 <h3>Landed this pass</h3>
 <table>
 <thead>
@@ -1671,29 +1671,29 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 </thead>
 <tbody>
 <tr>
-<td><code>86d22df14d6</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/86d22df14d6"><code>86d22df14d6</code></a></td>
 <td>3 witnesses past the gate (worst <code>2.81e-34</code>, <code>0</code>, <code>0</code>; no flips), each re-verified independently of the driver</td>
 </tr>
 <tr>
-<td><code>73854df6192</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/73854df6192"><code>73854df6192</code></a></td>
 <td>merge of main; 3 conflicts resolved — see below</td>
 </tr>
 <tr>
-<td><code>1d993f366ce</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/1d993f366ce"><code>1d993f366ce</code></a></td>
 <td><code>qbeta-mn-mixed-base-d-cells</code> re-run forced by that resolution; KEEP at worst <code>2.125e-49</code> over 19 fields</td>
 </tr>
 <tr>
-<td><code>960fdde658b</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/960fdde658b"><code>960fdde658b</code></a></td>
 <td><code>markov_normalisation_convention_span_probe</code> <strong>could not run at all</strong> — fixed</td>
 </tr>
 <tr>
-<td><code>d34f5008caa</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/d34f5008caa"><code>d34f5008caa</code></a></td>
 <td>the <code>nohup</code> TRAP in agent memory</td>
 </tr>
 </tbody>
 </table>
 <p><strong>The merge conflict worth recording.</strong> <code>qbeta_mn_mixed_base_d_cells_probe.py</code>: main renamed <code>derived_masses._q_0 → _q_0_muon</code> <strong>and</strong> switched the proton pin from <code>Q_MP</code> to <code>mp.mpf(Q_50_DIGIT_STR)</code>. Resolved by taking one half from each side, measured rather than guessed — <strong>both</strong> names still exist in <code>derived_masses</code>, so main's rename was a preference and not a break-fix, and it was taken; but <code>Q_MP</code> carries <strong>90</strong> significant digits against <code>Q_50_DIGIT_STR</code>'s <strong>50</strong>, agreeing only to <code>1.9e-50</code>, and with <code>OUTPUT_DPS = 60</code> a 50-digit input pads digits 51–60 of every serialized result — the float64-padding defect one order up. <code>Q_MP</code> kept under AGENTS.md exemption 1. The re-run's gate verdict confirms the reasoning quantitatively: worst move <code>2.125e-49</code>, which is the expected ~10× amplification of a <code>1.9e-50</code> input difference, so the diff is precision at digit 49–50 and touches no physics. <strong>Scoped to that one file — NOT swept corpus-wide</strong>, which needs the owner.</p>
-<p><strong>The producer that could not run.</strong> <code>markov_normalisation_convention_span_probe.py</code> raised <code>UnboundLocalError: cannot access local variable '_qbeta_e0'</code>. Root cause is a Python scoping trap, not anything numerical: <code>_qbeta_e0</code> is imported at module level (line 98), and #8590 added a <strong>function-local</strong> re-import at line 205 inside <code>main()</code> (lines 125–270). A local <code>import X as name</code> binds that name as a local of the <em>entire</em> enclosing function, not from the statement onward — so the use at line ~178, twenty-seven lines <em>earlier</em>, stopped resolving to the global. Confirmed by AST, not by eye. The line-205 statement was wholly redundant (line 98 already does the identical <code>sys.path</code> insert and import) and was removed.</p>
+<p><strong>The producer that could not run.</strong> <code>markov_normalisation_convention_span_probe.py</code> raised <code>UnboundLocalError: cannot access local variable '_qbeta_e0'</code>. Root cause is a Python scoping trap, not anything numerical: <code>_qbeta_e0</code> is imported at module level (line 98), and <a href="https://github.com/litlfred/qou/issues/8590">#8590</a> added a <strong>function-local</strong> re-import at line 205 inside <code>main()</code> (lines 125–270). A local <code>import X as name</code> binds that name as a local of the <em>entire</em> enclosing function, not from the statement onward — so the use at line ~178, twenty-seven lines <em>earlier</em>, stopped resolving to the global. Confirmed by AST, not by eye. The line-205 statement was wholly redundant (line 98 already does the identical <code>sys.path</code> insert and import) and was removed.</p>
 <p><strong>That fix changes no number, and that is measured.</strong> Re-running the repaired producer and gating against <code>HEAD</code> gives worst relative move <strong>0.000e+00 over ZERO moved fields</strong>, <code>allPassed</code> <code>True → True</code>. So the committed witness was correct all along: the bug made the producer <em>un-runnable</em> without invalidating its recorded output, which is why nothing downstream had noticed.</p>
 <h3>Still open</h3>
 <ul>
@@ -1716,7 +1716,7 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 <td>2026-11-20 <strong>19:59</strong></td>
 </tr>
 <tr>
-<td>the merge of main landed (<code>73854df6192</code>)</td>
+<td>the merge of main landed (<a href="https://github.com/litlfred/qou/commit/73854df6192"><code>73854df6192</code></a>)</td>
 <td>2026-11-21 <strong>02:29:50</strong></td>
 </tr>
 </tbody>
@@ -1727,7 +1727,7 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 <p><strong>Deliberately not run.</strong> Re-running the producer now would write a witness into the working tree, and the refresh driver scans <code>git status --porcelain</code> after every producer and would gate my file as its own output. Queued instead: re-measure <code>hbar_q_order_of_binding_observables_probe</code> against the <strong>post-merge</strong> baseline once D finishes, and only then diagnose.</p>
 <p>Also logged by D-r2 and subject to the same caveat going forward (it is post-merge, so this one is sound): <code>probe-d-symbolic-prospects</code> gated out at worst <code>1.81e-03</code>.</p>
 <h3>2026-11-21 — the value gate was BLIND to provenance regression; found by following a producer's refusal</h3>
-<p><code>97f6f00912e</code> — <a href="../../computations/audits/witness_environment_regression_check.py"><code>computations/audits/witness_environment_regression_check.py</code></a>, <code>--selftest</code> <strong>6/6</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/97f6f00912e"><code>97f6f00912e</code></a> — <a href="../../computations/audits/witness_environment_regression_check.py"><code>computations/audits/witness_environment_regression_check.py</code></a>, <code>--selftest</code> <strong>6/6</strong>.</p>
 <p><strong>The gap, and it is in my own gate rather than in the corpus.</strong> The refresh gate keeps a witness when nothing numeric moved, and to answer that question at all it must mask the fields that change every run — <code>computedAt</code>, <code>durationMs</code>, <code>commitSha</code>, and <strong><code>environment</code></strong>. Masking <code>environment</code> is correct for the <em>value</em> question and wrong for the <em>provenance</em> question: a witness regenerated in a weaker container can be numerically identical and still record <strong>less</strong> than the file it replaces, and the gate then says KEEP.</p>
 <p><code>qou_substrate.witness._check_environment_regression</code> already guards the write path, and its own message states the stakes — <em>"the numbers can be identical while the provenance silently degrades."</em> But it is <strong>warn-only by design</strong> and prints to stderr, and the driver reports only <code>last[-1][:110]</code> of a <strong>non-zero</strong> run, so the <code>bits</code> list is truncated away and a run that exits 0 never shows it at all. The new check reads the committed block out of git and compares directly, so the answer does not depend on catching a warning.</p>
 <p><strong>How it surfaced.</strong> <code>two_nucleon_binding_law_comparison_probe</code> exited rc=1 with <code>⚠ environment: … records LESS than the witness on disk</code>. First hypothesis — a missing library — was <strong>wrong</strong>: this container has clarabel 0.11.1, mpmath 1.4.1, numpy 2.4.6, scipy 1.17.1, sympy 1.14.0, pyhecke_native 0.9.0, and <code>cvxpy</code> is recorded <code>absent</code> in all 8 witnesses that mention it, so absent is <em>correct</em>. The real cause is a <strong>version downgrade</strong>: that witness was written under <strong>python 3.13.16 / numpy 2.5.3</strong> and this container runs <strong>3.11.18 / 2.4.6</strong>.</p>
@@ -1794,7 +1794,7 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 </table>
 <p><strong>All three provenance catches passed the value gate at <code>worst = 0.00e+00</code> or <code>6.17e-46</code></strong> — i.e. they were exemplary keeps by value and each recorded <strong>three</strong> libraries weaker than the file it replaced. They are 3 of the 7 this container was predicted to downgrade, so the check confirmed a measurement rather than finding an unrelated class.</p>
 <h4>Deferred item 1 — the <code>1.33e+01</code> gate-out: real cone drift, and my diagnosis had used the wrong window</h4>
-<p><code>5f5ffd55cc3</code>. Re-measured post-merge: <strong>still 1.33e+01</strong>, 36 fields, provenance an <em>upgrade</em> — so not environmental. <strong>My earlier "direct cone drift is ruled out" was an artifact of comparing against the MERGE BASE (yesterday).</strong> The committed witness was written <strong>2026-09-05</strong> (<code>commitSha 7082789bfa6</code>), two and a half months earlier. Over the correct window the whole cone moved: <code>tr_m_atom_via_transfer.py</code> <strong>+46/−11</strong>, <code>b_over_a_evaluator.py</code> <strong>+20/−4</strong>, the probe itself <strong>+8/−4</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/5f5ffd55cc3"><code>5f5ffd55cc3</code></a>. Re-measured post-merge: <strong>still 1.33e+01</strong>, 36 fields, provenance an <em>upgrade</em> — so not environmental. <strong>My earlier "direct cone drift is ruled out" was an artifact of comparing against the MERGE BASE (yesterday).</strong> The committed witness was written <strong>2026-09-05</strong> (<code>commitSha 7082789bfa6</code>), two and a half months earlier. Over the correct window the whole cone moved: <code>tr_m_atom_via_transfer.py</code> <strong>+46/−11</strong>, <code>b_over_a_evaluator.py</code> <strong>+20/−4</strong>, the probe itself <strong>+8/−4</strong>.</p>
 <p><strong>The refresh is more correct, which is why it lands</strong> under the gate's attributable clause: the producer confirms the derived floor <code>c₀(A) = 2^{−A} − 2^{1−2A}</code>, and the fresh run sits closer to the exact rational — <code>A=2</code> err <code>1.01e-09 → 6.25e-11</code> (16× tighter), <code>A=5</code> <code>9.41e-09 → 2.40e-10</code> (<strong>39× tighter</strong>). Closed form unchanged, <code>allPassed</code> still True.</p>
 <p><strong>The interpretive moves are large and are flagged, not buried</strong>: classical share at q₀ <code>4.88 % → 69.96 %</code> (⁴He) and <code>22.46 % → 85.01 %</code> (D). Consumers checked first: <strong>no content block</strong> reads this witness, and the two sibling probes naming <code>classical_share_percent</code> both <strong>recompute</strong> it rather than reading the file. But <code>classical_floor_derivation_probe</code>'s docstring <em>cites</em> the finding as <em>"confirming it at <code>A = 5</code> to 9e-9"</em> — exactly the figure the refresh tightens — so that was corrected to <code>2.4e-10</code> inline.</p>
 <h4>Deferred item 2 — <code>precision-gates.sh --changed</code>: exit 1, and it is NOT this branch's</h4>
@@ -1804,9 +1804,9 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 <li>the baseline file is <strong>untouched</strong> by my commits and <strong>byte-identical</strong> to <code>origin/main</code>'s;</li>
 <li><strong>zero</strong> of the 36 differ between this HEAD and <code>origin/main</code>.</li>
 </ul>
-<p>So main's ratchet reads the same baseline against the same live set and is red there too — the <em>"red on the base branch"</em> case. Attribution of the two resolvable ones points at <code>806d5146227</code>, the <strong>shallow-boundary</strong> commit, whose <code>--diff-filter=A</code> attribution is unreliable for exactly that reason; the rest lie beyond the shallow horizon.</p>
+<p>So main's ratchet reads the same baseline against the same live set and is red there too — the <em>"red on the base branch"</em> case. Attribution of the two resolvable ones points at <a href="https://github.com/litlfred/qou/commit/806d5146227"><code>806d5146227</code></a>, the <strong>shallow-boundary</strong> commit, whose <code>--diff-filter=A</code> attribution is unreliable for exactly that reason; the rest lie beyond the shallow horizon.</p>
 <p><strong>The baseline was NOT regenerated.</strong> The ratchet's own output invites it (<em>"regenerate the baseline to bank these"</em>), and doing so would bank the 36 NEW along with the 25 drains — growth. Baselines drain, never grow.</p>
-<p>Every other blocking gate reads 0 or PASS (<code>Q0_FLIP: 0</code>; both detector selftests pass). The 13 tree-measuring audit witnesses the run wrote were reverted per <code>qou-v0t8</code>, as the gate's own banner instructs.</p>
+<p>Every other blocking gate reads 0 or PASS (<code>Q0_FLIP: 0</code>; both detector selftests pass). The 13 tree-measuring audit witnesses the run wrote were reverted per <a href="../qou-v0t8/"><code>qou-v0t8</code></a>, as the gate's own banner instructs.</p>
 <h4>Still open</h4>
 <ul>
 <li><strong>8 value gate-outs undiagnosed</strong>, two of them large: <code>qbeta-habiro-tower-1ppq</code> at <strong>4.50e+04</strong> and <code>qbeta-sa-qa-chain-gamma</code> at <strong>4.70e+02</strong>. Both plausibly the same 2.5-month cone-drift class just established for the 13× — the correct window is each witness's <strong>own</strong> <code>commitSha</code>, not the merge base.</li>
@@ -1814,7 +1814,7 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 <li><strong>5 producers failed and 3 timed out</strong> at the 400 s budget; the timeouts may simply be long compute and need a real budget before any of them is called broken.</li>
 </ul>
 <h3>2026-11-21 — the 4.50e+04 gate-out IS the convention C → D switch, at 1.9e8 gain</h3>
-<p><code>d5cbc0146ee</code>, <a href="../../computations/qbeta/qbeta_c4_gate_out_is_the_convention_switch_probe.py"><code>qbeta_c4_gate_out_is_the_convention_switch_probe.py</code></a>, <strong>9/9</strong>, exit 0. Scope (a); nothing fitted, nothing wired, no witness refreshed.</p>
+<p><a href="https://github.com/litlfred/qou/commit/d5cbc0146ee"><code>d5cbc0146ee</code></a>, <a href="../../computations/qbeta/qbeta_c4_gate_out_is_the_convention_switch_probe.py"><code>qbeta_c4_gate_out_is_the_convention_switch_probe.py</code></a>, <strong>9/9</strong>, exit 0. Scope (a); nothing fitted, nothing wired, no witness refreshed.</p>
 <p><strong>The chain, reproduced rather than argued.</strong> <code>Q_N1</code> in the upstream witness <code>q-beta-operator-valued-N3.witness.json</code> is <code>Q_A·cos(α_eff)</code> with <code>α = (z−1)·h/2</code> — so it depends on <strong><code>z</code>, the Markov parameter</strong>, i.e. on the convention. The owner ruled convention D canonical on <strong>2026-08-15</strong>, after the committed witness was written on <strong>2026-06-28</strong>:</p>
 <table>
 <thead>
@@ -1847,11 +1847,11 @@ active_support_invariant         7, expected 7           ->  6, expected 8
 c_4 from the HEAD upstream    : -114136.1531   (the fresh run recorded -114136.0)
 </code></pre>
 <p><strong>Convention D reproduces the live <code>Q_N1</code> to 2.96e-52</strong>; convention C reproduces the committed one to <code>3.03e-8</code>, the residual being the <code>Q_A</code> precision difference between the two upstreams. So the move is neither drift, nor environment, nor precision — <strong>a 6.01e-4 move upstream becomes a 44867× move in a recorded "tower coefficient."</strong></p>
-<p><strong>What is already the corpus's.</strong> <code>docs/coordination/1ppq-qbeta.md</code> calls this producer <em>"form-fitting iterative peel"</em> (2026-05-31), and <code>qbeta_habiro_integrality_kill_test.py</code> states that <code>c_4</code>/<code>c_5</code> have <em>"NO scheme-independent empirical value … every recorded c_4/c_5 number presupposes a structural choice at a lower rung (extended-ck imposes c_3 = −2)"</em>. <strong>This producer is that variant.</strong> New here is the exact cause and the two defects below.</p>
+<p><strong>What is already the corpus's.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a> calls this producer <em>"form-fitting iterative peel"</em> (2026-05-31), and <code>qbeta_habiro_integrality_kill_test.py</code> states that <code>c_4</code>/<code>c_5</code> have <em>"NO scheme-independent empirical value … every recorded c_4/c_5 number presupposes a structural choice at a lower rung (extended-ck imposes c_3 = −2)"</em>. <strong>This producer is that variant.</strong> New here is the exact cause and the two defects below.</p>
 <p><strong>It is a measured case for a standing warning.</strong> AGENTS.md says the ladder <em>"must be RE-DERIVED under D, and that is NOT a z-swap"</em>. This is what a z-swap produces: <code>c_4 = −114136</code> where the C frame had <code>−2.54</code>, with the integrality claim gone vacuous.</p>
 <p><strong>Defect 1 — the integrality test is RELATIVE, so it goes vacuous as <code>c_k</code> grows.</strong> Not found in the corpus. <code>frac = |c − round(c)|/|c| · 100 &#x3C; 5</code> admits <strong>±0.127</strong> at <code>c_4 = −2.54</code> but <strong>±5706.8</strong> at <code>−114136</code>, so <em>"c_k is an integer"</em> carries no information there — and the producer then <strong>continues peeling with the rounded value</strong>, so the next rung absorbs the rounding error. The <code>1 ppQ ACHIEVED</code> banner is likewise unfalsifiable: <code>c_k := (R−1)/u^k</code> followed by <code>R /= (1 + c_k u^k)</code> gives <code>R/R = 1</code> exactly, so the residual is zero <strong>by construction</strong> at any anchor — the same inversion AGENTS.md records for <code>qbeta_ck_cache.py</code>.</p>
-<p><strong>Defect 2 — found by the probe failing its own first version.</strong> The witness's <code>commitSha</code> (<code>69f7ec22fef</code>) holds <code>c_4 = −1.14353678</code> while <strong>HEAD</strong> holds <code>−2.537865912</code>: it was re-committed after that sha was stamped, so <code>commitSha</code> does not identify the content at HEAD. AGENTS.md records this class for <code>scriptCommitSha</code>; it applies to <code>commitSha</code> too, and it is why a gate must baseline against <strong>HEAD</strong>, not the recorded sha. Asserted as a check so it cannot silently stop being true.</p>
-<p><strong>Attribution is NOT available, and saying so is part of the result.</strong> The only commit this clone's log attributes to the upstream witness in the window is <code>806d5146227</code>, which <strong>is</strong> a shallow boundary (checked against <code>.git/shallow</code>), so the log is truncated there. The values are reliable — both read out of git — but which commit moved <code>Q_N1</code> cannot be determined here. <strong>Do not quote <code>806d5146227</code> as the cause.</strong></p>
+<p><strong>Defect 2 — found by the probe failing its own first version.</strong> The witness's <code>commitSha</code> (<a href="https://github.com/litlfred/qou/commit/69f7ec22fef"><code>69f7ec22fef</code></a>) holds <code>c_4 = −1.14353678</code> while <strong>HEAD</strong> holds <code>−2.537865912</code>: it was re-committed after that sha was stamped, so <code>commitSha</code> does not identify the content at HEAD. AGENTS.md records this class for <code>scriptCommitSha</code>; it applies to <code>commitSha</code> too, and it is why a gate must baseline against <strong>HEAD</strong>, not the recorded sha. Asserted as a check so it cannot silently stop being true.</p>
+<p><strong>Attribution is NOT available, and saying so is part of the result.</strong> The only commit this clone's log attributes to the upstream witness in the window is <a href="https://github.com/litlfred/qou/commit/806d5146227"><code>806d5146227</code></a>, which <strong>is</strong> a shallow boundary (checked against <code>.git/shallow</code>), so the log is truncated there. The values are reliable — both read out of git — but which commit moved <code>Q_N1</code> cannot be determined here. <strong>Do not quote <a href="https://github.com/litlfred/qou/commit/806d5146227"><code>806d5146227</code></a> as the cause.</strong></p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

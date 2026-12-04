@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:40:48Z">2026-08-16 13:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:45Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner directive 2026-08-16: "Delta_lambda from inverted CODATA = NOT ALLOWED",
-"it should be excise from production". Audit run on PR #5241. Full writeup:
+"it should be excise from production". Audit run on <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a>. Full writeup:
 docs/audits/2026-08-16-colour-level-and-tln-compute.md (TASK 0).</p>
 <p>RESULT: <strong>nothing to excise.</strong> No experiment-inverted value is wired to
 production as canonical. Traced by CONSUMPTION from the production set (the
 definition in .claude/skills/local/production-vs-exploratory-discipline.md),
 not by name-matching. Did NOT use the circ-anchor-inverted-roundtrip detector
-(bean qou-yfsp measured it ~83% false positive).</p>
+(bean <a href="../qou-yfsp/">qou-yfsp</a> measured it ~83% false positive).</p>
 <p>The two sites that looked like production wirings and are not:</p>
 <ol>
 <li>qbeta-ck-cache.witness.json -> per_observable_100x_status.py (the 100x
@@ -1258,7 +1258,7 @@ does not even hit CODATA (2.533 vs the 2.46 that round-trips m_p, the
 INTERPRETATION — a selection-time fit, a real numerology exposure, but a
 DIFFERENT defect from an inverted value and not fixed by excision. As
 written the wording invites a future agent to excise an algebraic
-identity across ~13 consumers incl. qou-mass. NEEDS OWNER RULING on
+identity across ~13 consumers incl. <a href="../qou-mass/">qou-mass</a>. NEEDS OWNER RULING on
 whether the directive covers selection-time fitting; the wording should
 be corrected either way.
 b. delta_lambda_two_factor_phase2.py consumes the CODATA-inverted
@@ -1271,14 +1271,14 @@ is documentation, not machinery. Consider making it enforceable.</p>
 then HARDCODED as a bare numeric literal is invisible to this audit's method
 (name-shape + consumption tracing). The 4 and 29 in the Habiro tower are
 exactly that class and were findable only because the audit trail named them.</p>
-<h2>2026-11-16 — Algebraic Purity &#x26; Strict Lower Bound of linking_weight_family_a Formalized (PR #8169)</h2>
+<h2>2026-11-16 — Algebraic Purity &#x26; Strict Lower Bound of linking_weight_family_a Formalized (<a href="https://github.com/litlfred/qou/pull/8169">PR #8169</a>)</h2>
 <ul>
-<li><strong>Lean 4 formalization</strong> (<code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code>, <code>0</code> <code>sorry</code>):
+<li><strong>Lean 4 formalization</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code></a>, <code>0</code> <code>sorry</code>):
 <ul>
 <li><code>linkingWeightFamilyA_properties</code>: proves <code>λ_A(q) = 5/2 + (3/4)(q - 2 + q⁻¹)</code> is bar-symmetric (<code>λ_A(q⁻¹) = λ_A(q)</code>), has classical limit <code>λ_A(1) = 5/2</code>, satisfies <code>λ_A(q) - 5/2 = 3(q - 1)²/(4q) > 0</code>, and obeys <code>λ_A(q) > 5/2 > 2.461</code> for all <code>q > 0, q ≠ 1</code>, proving algebraically that <code>linking_weight_family_a</code> is a closed-form parameter-free expression and not an inverted-CODATA fit.</li>
 </ul>
 </li>
-<li><strong>50-dps verification probe</strong>: <code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code> (<code>λ_A(q_0) = 2.5081726500303417248143689835688971119169305613631</code>, PR <code>litlfred/qou#8169</code>, head <code>32d6039de208cfa3dab898932c88023a55ef3267</code>).</li>
+<li><strong>50-dps verification probe</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_normalisation_and_scale_bounds_probe.py"><code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code></a> (<code>λ_A(q_0) = 2.5081726500303417248143689835688971119169305613631</code>, PR <a href="https://github.com/litlfred/qou/issues/8169"><code>litlfred/qou#8169</code></a>, head <a href="https://github.com/litlfred/qou/commit/32d6039de208cfa3dab898932c88023a55ef3267"><code>32d6039de208cfa3dab898932c88023a55ef3267</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T15:42:49Z">2026-08-01 15:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:58:00Z">2026-11-22 21:58 UTC</time></td></tr>
     </tbody></table>
@@ -1224,13 +1224,13 @@ details.bb-more > .bb-log-list {
 <p>Was in-progress with no bean update since 2026-08-01 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 69 Update (2026-11-18T11:37:12Z)</h2>
 <ul>
-<li>Addressed in PR <code>litlfred/qou#8454</code> (HEAD <code>23a754272622fa31774e4f5d1455018224c86d36</code>, C1 <code>bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6</code>).</li>
+<li>Addressed in PR <a href="https://github.com/litlfred/qou/issues/8454"><code>litlfred/qou#8454</code></a> (HEAD <a href="https://github.com/litlfred/qou/commit/23a754272622fa31774e4f5d1455018224c86d36"><code>23a754272622fa31774e4f5d1455018224c86d36</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6"><code>bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6</code></a>).</li>
 </ul>
 <h2>Claim reset and applicability review 2026-11-22T21:40:00Z</h2>
 <p>Reset in-progress -> todo on owner card 2026-11-22 ("Do all three", analytic-conjectures drain thread). No bean update or main commit was carrying this claim. Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>Applicability check against the rulings in force on 2026-11-22 (docs/coordination/owner-rulings.md): strand colour states, the rescaled generator b = -qX, convention D, photon norm 1, block-level U(1)_em charge, the photon/electron words. Verdict: Still applies, with two corrections. (1) The 2026-11-18 note citing PR #8454 is void: it closed unmerged. (2) Item (2)'s joint q-Collatz + q-NS wall is restated: the q-NS side means regularity at fixed q > 1 only (2026-11-21 ruling), so one descent measure would not give a classical NS result. The named decls exist on main (QOU/Information/Skein*.lean). The skein length filtration is a word length, so b = -qX does not change it.</p>
+<p>Applicability check against the rulings in force on 2026-11-22 (docs/coordination/owner-rulings.md): strand colour states, the rescaled generator b = -qX, convention D, photon norm 1, block-level U(1)_em charge, the photon/electron words. Verdict: Still applies, with two corrections. (1) The 2026-11-18 note citing <a href="https://github.com/litlfred/qou/pull/8454">PR #8454</a> is void: it closed unmerged. (2) Item (2)'s joint q-Collatz + q-NS wall is restated: the q-NS side means regularity at fixed q > 1 only (2026-11-21 ruling), so one descent measure would not give a classical NS result. The named decls exist on main (QOU/Information/Skein*.lean). The skein length filtration is a word length, so b = -qX does not change it.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — RESCOPE</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. See the reset note: q-NS side is fixed-q regularity only; #8454 note void.</p>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. See the reset note: q-NS side is fixed-q regularity only; <a href="https://github.com/litlfred/qou/issues/8454">#8454</a> note void.</p>
 <p>Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.</p>
 
 

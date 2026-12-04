@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T09:27:59Z">2026-08-23 09:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:21Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What is open</h2>
 <p><code>QOU.Interactions.TrefoilCanonicalMassUnit.TrefoilElectronMassConj</code> is now
-parameterised (PR #5533) so the old <code>⟨2, 3, rfl, rfl, m_e_MeV_codata, rfl⟩</code>
+parameterised (<a href="https://github.com/litlfred/qou/pull/5533">PR #5533</a>) so the old <code>⟨2, 3, rfl, rfl, m_e_MeV_codata, rfl⟩</code>
 discharge no longer typechecks. It is <strong>not</strong> closed. Given any <code>T</code> with
 <code>markovTrace 2 T ≠ 0</code>:</p>
 <pre><code class="language-lean">example (T : HeckeElement 2) (h : markovTrace 2 T ≠ 0) :
@@ -1252,15 +1252,15 @@ did not remove it.</p>
 <p><code>markovTrace</code> is an <code>axiom</code> in <code>QOU/HeckeAlgebra/Common.lean:104</code>, so no
 concrete trace value is available to test against either. That is a
 separate limitation, not this gap.</p>
-<h2>Progress Update (2026-11-16 — PR #8160)</h2>
+<h2>Progress Update (2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8160">PR #8160</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8160"><code>litlfred/qou#8160</code></a> (<code>c0fb591249c67f13f6a77b40075589852babb011</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8160"><code>litlfred/qou#8160</code></a> (<a href="https://github.com/litlfred/qou/commit/c0fb591249c67f13f6a77b40075589852babb011"><code>c0fb591249c67f13f6a77b40075589852babb011</code></a>)</li>
 <li><strong>Resolution:</strong>
 <ul>
 <li>Defined the canonical cat-unit electron mass scale <code>m_e_cat_canonical : ℝ := 1</code> (<code>m_e_cat_canonical_pos</code>) and canonical $n=2$ Hecke-sector Wedderburn multiplicity <code>trefoil_multiplicity_canonical : ℕ := 1</code> (<code>trefoil_multiplicity_canonical_pos</code>) in <code>folio/quantum-observable-universe/lean/QOU/Interactions/TrefoilCanonicalMassUnit.lean</code>.</li>
 <li>Introduced the parameter-pinned primary conjecture class <code>TrefoilCanonicalElectronMassConj (T : HeckeElement 2) : Prop</code> extending <code>TrefoilElectronMassConj T trefoil_multiplicity_canonical m_e_cat_canonical</code>, and proved <code>trefoilCanonicalElectronMassConj_iff_absMarkovTrace_eq_one : TrefoilCanonicalElectronMassConj T ↔ absMarkovTrace 2 T = 1</code> and <code>trefoil_canonical_absMarkovTrace_eq_one</code> (<code>0</code> <code>sorry</code>, <code>0</code> self-assuming audit hits).</li>
-<li>Eliminates the <code>m_e_cat := 1 / |tr_M T|</code> free-parameter rescaling loophole noted in <code>qou-lo1t</code>.</li>
-<li>Status kept at <code>in-progress</code> pending PR #8160 merge and owner verification.</li>
+<li>Eliminates the <code>m_e_cat := 1 / |tr_M T|</code> free-parameter rescaling loophole noted in <a href="../qou-lo1t/"><code>qou-lo1t</code></a>.</li>
+<li>Status kept at <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8160">PR #8160</a> merge and owner verification.</li>
 </ul>
 </li>
 </ul>

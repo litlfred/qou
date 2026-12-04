@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>critical</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T00:00:00Z">2026-08-08 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to <code>qou-5nzf</code> (settled, PR #4513). That bean asked whether the T5
+<p>Successor to <a href="../qou-5nzf/"><code>qou-5nzf</code></a> (settled, <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>). That bean asked whether the T5
 channel's <code>u</code> is the substrate-matched Murakami meridian. The answer is <strong>no</strong>,
 and the reason reframes the whole ϑ arc:</p>
 <blockquote>
@@ -1324,7 +1324,7 @@ and the entire nine-reading search was chasing a glyph collision.</strong></p>
 both anchors? Needs the per-knot Q_beta(K) = Im frakV_cat(K), which the
 categorical side can compute. This is the single highest-value check on this bean.</p>
 <h2>AV2 (STRUCTURAL, and it follows from work already landed) — the anchors sit at u = 0</h2>
-<p>PR #4513 + #4725 proved both anchors sit at the REGULAR IDEAL CELL (m004 = 2
+<p><a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> + <a href="https://github.com/litlfred/qou/issues/4725">#4725</a> proved both anchors sit at the REGULAR IDEAL CELL (m004 = 2
 regular ideal tetrahedra; L6a4 = regular ideal octahedron), i.e. at the COMPLETE
 hyperbolic structure. In Neumann-Zagier coordinates the complete structure is
 <code>u = 0</code> — and <code>V_41(0) = Vol(4_1)</code> is real, so <code>Im V_41(0) = 0</code>.</p>
@@ -1333,16 +1333,16 @@ hyperbolic structure. In Neumann-Zagier coordinates the complete structure is
    CONTRADICTING the measured S_muon = +0.00968 and S_proton = -0.03946.
 </code></pre>
 <p>So <strong>the channel's <code>u</code> is NOT the anchor's own geometric deformation parameter.</strong>
-This is a second exclusion, independent of #4513's Murakami-meridian one, and it
+This is a second exclusion, independent of <a href="https://github.com/litlfred/qou/issues/4513">#4513</a>'s Murakami-meridian one, and it
 comes for free from the angle-structure work. It is one line to Lean-prove
 (<code>imV_41</code> at 0) and should be.</p>
-<p>Between AV2 and #4513's result, the "geometric reading" is now boxed in hard: u
+<p>Between AV2 and <a href="https://github.com/litlfred/qou/issues/4513">#4513</a>'s result, the "geometric reading" is now boxed in hard: u
 is neither the substrate-matched Murakami meridian NOR the anchor's own NZ
 deformation. Enumerate what is left before proposing anything new.</p>
 <h2>AV3 — derive BOTH parts of u, not just Im</h2>
 <p><code>Re u = ln q0</code> is the T5 hypothesis <code>hRe</code>, and it is UNDISCHARGED with a phantom
-citation (#4513). A candidate that pins only <code>Im u</code> and inherits <code>hRe</code> on a
-docstring's word repeats the exact error #4513 corrected. The bridge owes both
+citation (<a href="https://github.com/litlfred/qou/issues/4513">#4513</a>). A candidate that pins only <code>Im u</code> and inherits <code>hRe</code> on a
+docstring's word repeats the exact error <a href="https://github.com/litlfred/qou/issues/4513">#4513</a> corrected. The bridge owes both
 components.</p>
 <p>Note the tension AV2 sharpens: the complete structure has <code>u = 0</code>, so <code>Re u = 0</code>,
 but <code>hRe</code> demands <code>Re u = ln q0 != 0</code>. Any construction must say which structure
@@ -1357,7 +1357,7 @@ sides of |Re u| = |Im u|.</strong> Use it as an up-front filter, the way the sca
 filter was used.</p>
 <h2>GUARD (unchanged)</h2>
 <p>A <code>u</code> obtained by inverting the anchors is a fit, is covered by
-<code>ratio_attained</code>, and does not close this bean. Per <code>qou-qmnb</code>, any candidate
+<code>ratio_attained</code>, and does not close this bean. Per <a href="../qou-qmnb/"><code>qou-qmnb</code></a>, any candidate
 must yield theta ABSOLUTELY, per knot — not as a ratio.</p>
 <hr>
 <h1>AV1 RESOLVED — NEGATIVE. And the corpus already had the answer. (2026-08-08)</h1>
@@ -1402,13 +1402,13 @@ this bean was posed as if theta were a fresh unknown. It is not: the c_3 arc is
 substantially further along and carries structure this bean should inherit
 before proposing anything new:</p>
 <ul>
-<li><code>docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md"><code>docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md</code></a>
 — the CANONICAL framing. AGENTS.md says read it before any c_3 decision.</li>
-<li>The 6-entry flip-flop history in <code>docs/coordination/1ppq-qbeta.md</code>.</li>
+<li>The 6-entry flip-flop history in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>.</li>
 <li>AGENTS.md's own numbers corroborate the identification: it states c_3
 "swings up to 3.47% at m_p-pin q_0". My computed proton deviation from -2 is
 3.467%. Same quantity.</li>
-<li><code>docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md"><code>docs/audits/2026-06-03-l2-closure-habiro-3-q-25-universal-template.md</code></a>
 reports <strong>c_3 = -2.069348 vs target -2.069343, 2.65 ppm</strong> at proton-pinned
 q_0. If that holds up it is far closer to a c_3 closure than anything the
 theta arc produced in nine readings.</li>
@@ -1483,7 +1483,7 @@ formulae in Theorem 1A, so the constants there were not readable.</p>
 <h2>1. The 2.65 ppm Habiro result is FALSIFIED, not live</h2>
 <p>The bean said "check whether it is live or was retracted; the c_3 arc has a
 flip-flop history — do NOT assume." Correct caution: it was falsified <strong>the next
-day</strong>. <code>docs/coordination/ck-dk-canonical-registry.md</code> §c_3 records:</p>
+day</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a> §c_3 records:</p>
 <p>c_3 | EMPIRICAL — near-match, <strong>REFUTED as real-q fibre element</strong>
 | 2.65 ppm (<code>[3]_q/25</code> at proton <strong>ONLY</strong>)
 | cross-anchor: <strong>NO</strong> — swings −2.88% to muon; <code>dc_3/dq ≈ 4.6e6</code>
@@ -1581,7 +1581,7 @@ taken from this bean's own prose.</p>
 </table>
 <p>("real sorries" = <code>\bsorry\b</code> occurrences minus the phrase <em>"sorry-free"</em>, which
 otherwise inflates the count — the trap that made <code>SeminormalBaseExists</code> look
-sorry-bearing under <code>qou-2ryn</code>.)</p>
+sorry-bearing under <a href="../qou-2ryn/"><code>qou-2ryn</code></a>.)</p>
 <h2>Declaration-level check — 10 of 11 cited names resolve</h2>
 <p>Every filter lemma this bean tells a successor to apply exists:</p>
 <pre><code>✓ opposite_sides_of_diagonal          CompleteStructureExclusion:145
@@ -1787,7 +1787,7 @@ Not silently picking one: this is flagged for the owner. Per
 <h2>The prune — and it hits the obvious candidate</h2>
 <p>The natural first guess for an on-chain <code>μ_λ</code> is the <code>C₂</code> / Jucys–Murphy block
 scalar: <code>C₂ = Σ_k X_k²</code> acts on block λ as <code>contentSqSum λ · 1</code>. It is exactly
-the object PR #4876's residual item 4 names, and it is squarely on the chain.</p>
+the object <a href="https://github.com/litlfred/qou/pull/4876">PR #4876</a>'s residual item 4 names, and it is squarely on the chain.</p>
 <p>It is <strong>excluded</strong>, conditional on (a): <code>contentSqSum</code> is
 <code>(μ : YoungDiagram) : ℤ</code> (<code>QOU/BraidKnot/JucysMurphy.lean:175</code>) — a plain
 integer, entirely <code>q</code>-independent. A constant is bar-even, which is the <em>weak</em>
@@ -2038,22 +2038,22 @@ filter only on 2×2-box partitions. For broader λ, the content-Casimir has a
 richer bar-transformation that depends on the cell-content multiset.</p>
 <p><strong>Guard.</strong> This is a structural finding (exact symbolic identity + exhaustive
 numerical verification), not a fit. No anchor input used.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: OPEN.</strong> Still open: u is a free class field. Add that the sign-flip antecedent of two of its four filters is not established by data (sign_flip_resolved=False). Also, the Lipschitz filter is convention-C-conditional and is the extractor's 1/u³ amplification (see qou-4kr1). Its theorems hold; whether they apply is open.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: OPEN.</strong> Still open: u is a free class field. Add that the sign-flip antecedent of two of its four filters is not established by data (sign_flip_resolved=False). Also, the Lipschitz filter is convention-C-conditional and is the extractor's 1/u³ amplification (see <a href="../qou-4kr1/">qou-4kr1</a>). Its theorems hold; whether they apply is open.</p>
 <p>Evidence: The exclusions it relies on are sorry-free (real-sorry scan = 0): ChannelMeridianIdentification, CompleteStructureExclusion, ThetaLipschitzObstruction (folio/.../lean/QOU/QBeta/). The c3 arc check (2.65 ppm falsified) is consistent with ck-dk registry. Caveat: <code>no_sign_flip_of_theta_zero</code> and <code>opposite_sides_of_diagonal</code> take the anchor signs as hypotheses, and witness <code>sign_flip_resolved=False</code>. ThetaLipschitzObstruction's bite uses the swing, which is resolved but convention-C.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (PR #8245, status: in-progress)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (<a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a>, status: in-progress)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR #8245 (<code>dea5885f0b662330ff1d63757512b50427bbc370</code>): formalized <code>harmonic_sign_flip_forces_diagonal_straddle</code> and <code>murakami_colour_boost_forces_n_eq_one</code> in <code>QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), backed by 80-dps witness <code>round53-thetak-c3-barparity-habiro-fermat-fivetwo.witness.json</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a> (<a href="https://github.com/litlfred/qou/commit/dea5885f0b662330ff1d63757512b50427bbc370"><code>dea5885f0b662330ff1d63757512b50427bbc370</code></a>): formalized <code>harmonic_sign_flip_forces_diagonal_straddle</code> and <code>murakami_colour_boost_forces_n_eq_one</code> in <code>QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), backed by 80-dps witness <code>round53-thetak-c3-barparity-habiro-fermat-fivetwo.witness.json</code>.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8245, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "beans(qou-8vt2): AV1 resolved NEGATIVE — no glyph collision, and theta_K IS c_3"). The work may be partly or fully done. Read the bean before you close it.</p>
-<h2>2026-11-27 — fibre route: the infrastructure blocker is gone; μ_λ derived (PR #9736)</h2>
-<p>The "net position" above said the one thing missing was the q-JM family and its block eigenvalue. Both are on main: <code>qJM</code>, <code>barSymJMSum</code> (central), and <code>barSymJMSum_block_eigenvalue_of_pos</code> (<code>HeckeTemperleyLieb/QJucysMurphyEigen.lean</code>, all λ ⊢ N ≥ 1, generic q).</p>
-<p>PR <a href="https://github.com/litlfred/qou/pull/9736">#9736</a> adds <code>HeckeTemperleyLieb/QHeatKernelRate.lean</code> (sorry-free, standard axioms, lean-verify green):</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8245">#8245</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "beans(<a href="./">qou-8vt2</a>): AV1 resolved NEGATIVE — no glyph collision, and theta_K IS c_3"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-27 — fibre route: the infrastructure blocker is gone; μ_λ derived (<a href="https://github.com/litlfred/qou/pull/9736">PR #9736</a>)</h2>
+<p>The "net position" above said the one thing missing was the q-JM family and its block eigenvalue. Both are on main: <code>qJM</code>, <code>barSymJMSum</code> (central), and <code>barSymJMSum_block_eigenvalue_of_pos</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QJucysMurphyEigen.lean"><code>HeckeTemperleyLieb/QJucysMurphyEigen.lean</code></a>, all λ ⊢ N ≥ 1, generic q).</p>
+<p>PR <a href="https://github.com/litlfred/qou/pull/9736">#9736</a> adds <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHeatKernelRate.lean"><code>HeckeTemperleyLieb/QHeatKernelRate.lean</code></a> (sorry-free, standard axioms, lean-verify green):</p>
 <ul>
 <li><code>g_λ(q) = Σ_c (q^c − q^{−c})²</code> is the block eigenvalue of the central element <code>Θ − 2N</code> (<code>heatRate_block</code>), so g_λ is derived, not chosen;</li>
 <li><code>g_λ</code> is bar-even for <strong>every</strong> λ (<code>cellBracketSqSum_inv</code>);</li>
@@ -2061,10 +2061,10 @@ Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re
 <li>over ℝ, <code>g_λ = 0</code> iff all contents are 0 (<code>cellBracketSqSum_eq_zero_iff</code>), so the shift 2N is pinned by "vacuum has zero rate".</li>
 </ul>
 <p>Still open (unchanged guard: no anchor matching): the mode set Λ (hence d = |Λ| and a_j = e_j({(q−1)μ_λ})), then c₃, then ϑ_K via the AV5 reparametrisation. ϑ_K is <strong>still undefined</strong>. Status unchanged.</p>
-<h2>2026-11-27 (later) — mode set Λ: rates are blind to conjugation (PR #9751). #9736 merged.</h2>
+<h2>2026-11-27 (later) — mode set Λ: rates are blind to conjugation (<a href="https://github.com/litlfred/qou/pull/9751">PR #9751</a>). <a href="https://github.com/litlfred/qou/issues/9736">#9736</a> merged.</h2>
 <ul>
 <li>
-<p>Lean <code>HeckeTemperleyLieb/QHeatKernelModeSet.lean</code> (sorry-free): g_{λᵀ} = g_λ, so conjugate partitions share μ_λ, and the q-difference depth |Λ| (= number of distinct rates in Z_q(t) = Σ_λ d_λ exp_q(−μ_λ t)) is at most the number of partitions up to conjugation.</p>
+<p>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/QHeatKernelModeSet.lean"><code>HeckeTemperleyLieb/QHeatKernelModeSet.lean</code></a> (sorry-free): g_{λᵀ} = g_λ, so conjugate partitions share μ_λ, and the q-difference depth |Λ| (= number of distinct rates in Z_q(t) = Σ_λ d_λ exp_q(−μ_λ t)) is at most the number of partitions up to conjugation.</p>
 </li>
 <li>
 <p>Probe <code>qbeta_thetak_mode_set_depth_probe.py</code> (exact): for n ≤ 7 the bound is attained, |Λ| = 1,1,2,3,4,6,8. The first collision is at n = 8 (|Λ| = 10 &#x3C; 12). At n = 3 the depth is 2.</p>
@@ -2085,7 +2085,7 @@ Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10145 (<code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10145">PR #10145</a> (<a href="https://github.com/litlfred/qou/commit/39ddd9f8470d08cefc3e267c7412832b92f3afa4"><code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code></a>).</li>
 </ul>
 
 

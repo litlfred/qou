@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-15T08:45:13Z">2026-09-15 08:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:49Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Two loose ends from the 2026-09-15 antipode change (<code>qou-c64q</code>), both found by red-teaming it</h2>
+<h2>Two loose ends from the 2026-09-15 antipode change (<a href="../qou-c64q/"><code>qou-c64q</code></a>), both found by red-teaming it</h2>
 <h3>1. Independence of the six antipode axioms -- UNMEASURED</h3>
 <p><code>def:frobenius-hopf-substrate</code> axiom 2 now asserts six laws on <code>S</code>:
 anti-algebra, anti-coalgebra, <code>S(1) = 1</code>, <code>eps . S = eps</code>, <code>S^2 = id</code>,
 <code>lambda . S = lambda</code>.</p>
 <p>Classically the first two are THEOREMS derived from the convolution antipode
 axiom, not axioms. Here they are asserted, because the convolution axiom is
-gone (it has no models -- <code>qou-aawz</code>). Nobody has checked whether any of the
+gone (it has no models -- <a href="../qou-aawz/"><code>qou-aawz</code></a>). Nobody has checked whether any of the
 six follows from the others plus the Frobenius relation, the unit/counit laws
 and the snake identities.</p>
 <p>Asserting a redundant axiom is not a defect, but AGENTS.md's derive-then-check
@@ -1235,7 +1235,7 @@ discipline says measure it rather than assume it, and that was not done.</p>
 <p><strong>How to settle it:</strong> for each of the six, try to derive it in Lean from the
 other five plus the structure axioms; where that fails, exhibit a model
 satisfying five and violating the sixth. The <code>k[G]</code> probe harness
-(<code>computations/probes/frobenius_hopf_intermediate_axioms_probe.py</code>) already has
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/frobenius_hopf_intermediate_axioms_probe.py"><code>computations/probes/frobenius_hopf_intermediate_axioms_probe.py</code></a>) already has
 every check as a separate predicate, so the counterexample search is cheap --
 vary <code>S</code> over all <code>|G|^|G|</code> basis-permutation candidates for small <code>G</code> and look
 for one satisfying five of six.</p>
@@ -1255,9 +1255,9 @@ few seconds against the restored olean shadow. Files to check first are the six
 blanket-patched ones: <code>Instanton</code>, <code>ChannelSeparation</code>, <code>LightningPath</code>,
 <code>QDifferentialGeometry</code>, <code>Torsion/Descent</code>, <code>CategoricalDqSquared</code>.</p>
 <p>Both items are recorded in the red-team section of
-<code>docs/audits/2026-09-15-antipode-anti-automorphism-package.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-antipode-anti-automorphism-package.md"><code>docs/audits/2026-09-15-antipode-anti-automorphism-package.md</code></a>.</p>
 <h2>MEASURED 2026-09-15 — 1 of 6 independent</h2>
-<p><code>computations/probes/frobenius_hopf_axiom_independence_probe.py</code>. Semantic
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/frobenius_hopf_axiom_independence_probe.py"><code>computations/probes/frobenius_hopf_axiom_independence_probe.py</code></a>. Semantic
 counter-models on <code>k[G]</code>: the structure maps involve no <code>S</code>, so the six
 conditions are the only thing varying. Monomial candidates, exhaustive
 <code>|G|^|G|</code> up to <code>S_3</code> (46656); <code>D_4</code>'s 40320 bijections only.</p>
@@ -1308,9 +1308,9 @@ formalize-first target, not another search.</li>
 <li>The braiding-instance over-application (six blanket-patched consumer files)
 is untouched by this measurement.</li>
 </ul>
-<h2>Progress Update (Round 59 — PR #8316)</h2>
+<h2>Progress Update (Round 59 — <a href="https://github.com/litlfred/qou/pull/8316">PR #8316</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8316</code>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <code>53b4a670e74a8018b8da97a71f572d818338e732</code>, C1 <code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8316"><code>litlfred/qou#8316</code></a>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/53b4a670e74a8018b8da97a71f572d818338e732"><code>53b4a670e74a8018b8da97a71f572d818338e732</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03"><code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code></a>).</li>
 <li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/AntipodeIndependence.lean</code> + 80-dps witness <code>computations/probes/round59-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = 80c9bce8d43a</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
 <li><strong>Updated at:</strong> <code>2026-11-17T10:55:34Z</code>.</li>
 </ul>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T18:12:32Z">2026-08-30 18:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:38Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1247,8 +1247,8 @@ while its <code>computed</code> is produced by <code>float(...)</code>.</p>
 admits it — <em>"(self-consistent run)"</em>. <code>always_vacuous_assertion_scan</code> SHOULD
 catch this shape and did not report this file; worth checking why.</p>
 <h2>Class 2 — the producer SHRANK</h2>
-<p><code>computations/probes/delta_lambda_bar_involution_probe.py</code> (fixed today so it
-runs at all: two defects, <code>qou-cds2</code>). Its committed witness and what the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/delta_lambda_bar_involution_probe.py"><code>computations/probes/delta_lambda_bar_involution_probe.py</code></a> (fixed today so it
+runs at all: two defects, <a href="../qou-cds2/"><code>qou-cds2</code></a>). Its committed witness and what the
 current source produces:</p>
 <pre><code>keys only in the committed witness : 19
   /data/gap_decomposition/*   (formula, observed_gap, predicted_gap, miss_pct, ...)
@@ -1265,7 +1265,7 @@ committed key the current source cannot generate.</p>
 <p>I did NOT overwrite that witness. Doing so deletes 19 keys of recorded results
 to replace them with values whose change I cannot explain.</p>
 <h2>Bonus, from the same sweep — the float64 auditor leaks float64</h2>
-<p><code>computations/audits/float64_leak_audit.py</code> FAILS ITS OWN ASSERTION and emits
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/float64_leak_audit.py"><code>computations/audits/float64_leak_audit.py</code></a> FAILS ITS OWN ASSERTION and emits
 3 raw float64 fields into its own witness (<code>.assertions[0].computed</code>,
 <code>.expected</code>, <code>.tolerance</code>).</p>
 <h2>Where the 11 <code>i8_violation</code> scripts stand</h2>
@@ -1292,7 +1292,7 @@ worse than stale and is not what the "9 violations" count conveys on its own.</p
 <hr>
 <h2>Update 2026-08-30 — the detector had a false-positive class, and draining it found a live crash</h2>
 <h3>1. I published a wrong claim about my own detector, and corrected it</h3>
-<p>In <code>f5aa6e5ce9</code> I wrote <strong>"none of the 61 is an integer count"</strong>. False. It came
+<p>In <a href="https://github.com/litlfred/qou/commit/f5aa6e5ce9"><code>f5aa6e5ce9</code></a> I wrote <strong>"none of the 61 is an integer count"</strong>. False. It came
 from a grep for <code>float\((n_|len\(|count|num_|int\()</code>, which structurally cannot
 match</p>
 <pre><code>computed=float(result["int_burnside_sum_sq"]), expected=60.0, tolerance=1e-30
@@ -1305,7 +1305,7 @@ in <code>probes/gap_a4_T10_mckay_character_2I_probe.py:172,182,192</code>.</p>
 <p><strong>The criterion was too wide.</strong> The roundoff argument is about a RESIDUAL — a
 quantity whose exact value is 0, so float64 error lives exactly where the
 tolerance claims resolution. It does not bite on an exactly-representable value.
-The audit now splits (<code>a3369e3349</code>):</p>
+The audit now splits (<a href="https://github.com/litlfred/qou/commit/a3369e3349"><code>a3369e3349</code></a>):</p>
 <pre><code>flagged assertions   51
   RESIDUAL (gating)  39   expected == 0
   EQUALITY (advisory) 12  expected != 0 / non-literal
@@ -1347,7 +1347,7 @@ was 0.0228, and its assertion <strong>divided by it</strong>.</p>
 </tr>
 </tbody>
 </table>
-<p>The alt channel is not <em>suppressed</em>, it is <strong>absent</strong>. Fixed in <code>f61deb33bf</code>:
+<p>The alt channel is not <em>suppressed</em>, it is <strong>absent</strong>. Fixed in <a href="https://github.com/litlfred/qou/commit/f61deb33bf"><code>f61deb33bf</code></a>:
 the division is replaced by two assertions stating the cap itself; the
 normalisation compares as mpf (under a cast the 1e-25 tolerance did no work —
 any mpf residual below ~1e-16 rounds to exactly 1.0); channel traces serialize
@@ -1356,12 +1356,12 @@ through <code>_precision.fmt</code> (raw-float64 ratchet <strong>51 → 0</stron
 against <code>-1.0</code>, where <code>target_c[2] = sp.Integer(-1)</code> is a literal assigned 211
 lines earlier — an input compared to itself. Its <code>source</code> field also repeated
 the "Lean-proved Taylor-exact" claim AGENTS.md corrects. Both fixed in
-<code>d1e1f294fd</code>.</p>
+<a href="https://github.com/litlfred/qou/commit/d1e1f294fd"><code>d1e1f294fd</code></a>.</p>
 <h3>3. A 17th detector-blind spelling — a literal reaching an assertion via a LIST SLOT</h3>
 <p><code>assertion_on_literal_audit</code> misses the Wenzl site (confirmed by running it): no
 pattern over the call shape traces <code>target_c[2]</code> back to an assignment 211 lines
 up. Candidate row 17 for
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>.</p>
 <h3>4. Free finding — a stale muon witness drained by nothing but a re-run</h3>
 <p>Regenerating the Wenzl witness moved <code>target_c_k["3"]</code>:</p>
 <pre><code>committed  -2.020188128141   rel 6.0e-06 from AGENTS.md muon   c_3(mu) = -2.0202002328
@@ -1370,7 +1370,7 @@ fresh      -2.069342577115   rel 2.1e-09 from AGENTS.md proton c_3(p)  = -2.0693
 <p>One of the ~870 muon-fingerprint witnesses, re-pinned to proton by being run.</p>
 <hr>
 <h2>🛑 CORRECTION 2026-08-30 (second, and it INVERTS the first)</h2>
-<p><code>18c6898208</code>. Two corrections to this detector in one session; this one reverses
+<p><a href="https://github.com/litlfred/qou/commit/18c6898208"><code>18c6898208</code></a>. Two corrections to this detector in one session; this one reverses
 the split I recorded above. Both earlier versions were reasoned, neither
 measured, and the settling measurement is four lines of mpmath.</p>
 <h3>The fact I had not read</h3>
@@ -1426,12 +1426,12 @@ bean, untouched), the tolerance is not the problem.</p>
 <h3>The corrected detector</h3>
 <p><code>expected != 0</code> <strong>and</strong> <code>tolerance &#x3C; 2.22e-16·|expected|</code>: <strong>19 sites, 13
 files</strong>, sorted by shortfall. It sees sites the old version excluded by rule —
-worst is <code>probes/su4_casimir_beta_derivation_probe.py:156</code>, <code>expected="0.75"</code>,
+worst is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/su4_casimir_beta_derivation_probe.py#L156"><code>probes/su4_casimir_beta_derivation_probe.py:156</code></a>, <code>expected="0.75"</code>,
 <code>tolerance="1e-50"</code>, <strong>1.7e34× below</strong> the reachable floor; string bounds were
 previously skipped as "legitimate".</p>
 <p><code>_numeric</code> now unwraps a literal inside a numeric constructor (<code>mp.mpf(1)</code>,
 <code>sp.Integer(-1)</code>), because that is exactly the shape a first-pass fix produces —
-without it the audit went quiet on the two assertions <code>f61deb33bf</code> had just
+without it the audit went quiet on the two assertions <a href="https://github.com/litlfred/qou/commit/f61deb33bf"><code>f61deb33bf</code></a> had just
 written. 19 → 21, both extras mine. Fixed to residual-against-zero.</p>
 <h3>The call-site rule</h3>
 <pre><code># vacuous however `norm` is passed
@@ -1442,7 +1442,7 @@ add_assertion("normalised", computed=fmt(abs(norm - 1)), expected="0", tolerance
 <h3>Unaffected</h3>
 <p>Everything measured rather than inferred: the <code>atom_mass</code> <code>ZeroDivisionError</code> on
 main, <code>ŷ_alt = 0</code> exactly, the stale convention-C witness, the 8–90 % <code>tr_full</code>
-shift (<code>qou-enn6</code>), the <code>qbeta_wenzl</code> input-compared-to-itself, and the
+shift (<a href="../qou-enn6/"><code>qou-enn6</code></a>), the <code>qbeta_wenzl</code> input-compared-to-itself, and the
 list-slot blindness (row 17). What does not stand is calling the 39
 <code>expected == 0</code> sites a defect class.</p>
 <h3>Still open on this bean</h3>
@@ -1450,7 +1450,7 @@ list-slot blindness (row 17). What does not stand is calling the 39
 undrained.</p>
 <hr>
 <h2>DRAINED 2026-08-30 — 19 → 0, and a third broken producer</h2>
-<p><code>d3dca4631f</code>. Every site the corrected criterion flags, in two classes.</p>
+<p><a href="https://github.com/litlfred/qou/commit/d3dca4631f"><code>d3dca4631f</code></a>. Every site the corrected criterion flags, in two classes.</p>
 <p><strong>Class A (13 sites)</strong> — the quantity carries roundoff, so <code>abs(float(c) − float(e))</code> cancels at <code>~2.22e-16·|e|</code> and the bound was unreachable. Fixed to
 <strong>residual against 0</strong>. Worst and most telling: <code>su4_casimir_beta_derivation</code>
 had <code>expected="0.75"</code>, <code>tolerance="1e-50"</code> — <strong>1.7e34× below reachable</strong> — while
@@ -1480,7 +1480,7 @@ reading.</li>
 established as main's. 13 producer changes added none.</li>
 </ul>
 <h3>A THIRD BROKEN PRODUCER on main, not mine</h3>
-<p><code>habiro/habiro_q_difference_mode_solve.py</code> dies with</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_q_difference_mode_solve.py"><code>habiro/habiro_q_difference_mode_solve.py</code></a> dies with</p>
 <pre><code>sympy.polys.polyerrors.PolynomialError:
 1/(2*u**4 + 2) contains an element of the set of generators
 </code></pre>
@@ -1493,7 +1493,7 @@ witness — recorded rather than reverted.</p>
 <p>Class 1 (tolerance floor) is <strong>drained</strong>, after two criterion corrections.
 Class 2 (producers that SHRANK) remains <strong>untouched</strong>.</p>
 <hr>
-<h2>CLASS 2 CLOSED 2026-08-30 — <code>witness_key_orphan_audit.py</code> (<code>466aec0e5d</code>)</h2>
+<h2>CLASS 2 CLOSED 2026-08-30 — <code>witness_key_orphan_audit.py</code> (<a href="https://github.com/litlfred/qou/commit/466aec0e5d"><code>466aec0e5d</code></a>)</h2>
 <p>The check this bean specified — <em>"compare the key set a producer emits against
 the key set its committed witness holds"</em> — is built, static (no producer runs),
 and reports <strong>3 files / 11 keys</strong>, every one hand-verified.</p>
@@ -1532,7 +1532,7 @@ and reports <strong>3 files / 11 keys</strong>, every one hand-verified.</p>
 <h3>An 18th detector-blind spelling, introduced by this audit itself</h3>
 <p><strong>A key written as a keyword argument.</strong> <code>A_odd_preimage_positions_on_main_chain=v</code>
 is an identifier, invisible to every string-literal scan. Candidate row 18 for
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>, alongside row 17 (a
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>, alongside row 17 (a
 literal reaching an assertion through a list slot).</p>
 <h3>The 11 genuine orphans</h3>
 <pre><code>deuteron-binding-interface-closure     C_knot_fitted_deficit, interface_amplification
@@ -1557,7 +1557,7 @@ criterion corrections plus a serialization floor. Class 2 (producers that
 shrank) has a detector and 11 verified findings.</p>
 <p><strong>Not done here</strong>: draining the 11. Each is a decision about whether to
 regenerate a witness (deleting recorded analysis) or restore the producing code,
-and <code>qou-58zw</code> explicitly declined to overwrite one for that reason.</p>
+and <a href="./"><code>qou-58zw</code></a> explicitly declined to overwrite one for that reason.</p>
 <hr>
 <h2>Following the 11 — and a correction to my own framing</h2>
 <p>I wrote that <code>C_knot_fitted_deficit</code> "deserves its own look: a key with <em>fitted</em>
@@ -1573,7 +1573,7 @@ The genuine zero-parameter deuteron closure is the scalar endomorphism
 <p>The number is recorded <strong>as the evidence for a retraction</strong>, and the fit is
 named as a fit — the honest disposition AGENTS.md requires. Corroborated
 corpus-wide: <code>C_knot</code> / <code>5.852086</code> appears in <strong>81 files</strong> outside witnesses,
-and <code>docs/audits/2026-08-02-deuteron-symbolic-closed-form-trefoil-qinvariant.md</code>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-deuteron-symbolic-closed-form-trefoil-qinvariant.md"><code>docs/audits/2026-08-02-deuteron-symbolic-closed-form-trefoil-qinvariant.md</code></a>
 calls it <em>"the fitted <code>C_knot</code>"</em> and a <em>"categorical master-formula
 normalization artifact"</em>. Nothing is passing it off as derived.</p>
 <p><strong>What IS wrong is narrower and still real:</strong> the producer that computed the
@@ -1616,7 +1616,7 @@ retraction is much better than an unreproducible claim, and it is not nothing.</
 </tbody>
 </table>
 <p>The proton one is cited from reader-facing prose —
-<code>mass-theory/per-nucleon-shift-additive-linearity-proof.md:42</code> links the witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.md#L42"><code>mass-theory/per-nucleon-shift-additive-linearity-proof.md:42</code></a> links the witness
 directly.</p>
 <p>And that block's <code>.qa.json</code> sidecar <strong>already carries a MAJOR finding on the
 same two witnesses, reached from the other direction</strong>: an agent review recorded
@@ -1640,7 +1640,7 @@ and an existing MAJOR sidecar finding, so it is where the value is.</p>
 <hr>
 <h2>Class 1 DRAINED again 2026-09-13 — and the refill hypothesis I was about to publish is REFUTED</h2>
 <h3>The eight sites, and what they now record</h3>
-<p><code>computations/audits/tolerance_below_arithmetic_floor_audit.py</code> was <code>exit=1</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/tolerance_below_arithmetic_floor_audit.py"><code>computations/audits/tolerance_below_arithmetic_floor_audit.py</code></a> was <code>exit=1</code>,
 <strong>7 flagged assertions across 7 files</strong>. All seven are fixed by the remedy the
 audit prints in its own output — <em>"Fix by asserting the RESIDUAL against 0, not
 the value against a target"</em> — plus <strong>one eighth site the audit cannot see</strong>
@@ -1692,24 +1692,24 @@ byte-identical and <code>WitnessBuilder</code> correctly kept their on-disk prov
 so it fires, and the class still refilled 0 → 7 in eight days from ordinary
 probe authoring. That's the same shape AGENTS.md records for raw-float64:
 warn-only drains get refilled."</em> — and a proposal to put promoting the detector
-into <code>scripts/precision-gates.sh</code> to the owner.</p>
-<p><strong>Measured on pristine <code>origin/main</code> at <code>c9fd78b0ad</code>: still exactly 7 flagged,
+into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> to the owner.</p>
+<p><strong>Measured on pristine <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/c9fd78b0ad"><code>c9fd78b0ad</code></a>: still exactly 7 flagged,
 the same 7 files. Zero new sites.</strong> That is <strong>441 commits</strong> and <strong>8 days</strong>
-past the burst, including <strong>54 changed files under <code>computations/probes/</code></strong> —
+past the burst, including <strong>54 changed files under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a></strong> —
 precisely the authoring activity the "~1 site/day" reading predicted would
 refill it.</p>
 <p>So the 2026-08-30 → 09-05 accretion was a <strong>burst</strong>, and a six-day window is
-not a rate. <code>scripts/precommit-tolerance-floor-warn.sh</code> is still wired at
+not a rate. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-tolerance-floor-warn.sh"><code>scripts/precommit-tolerance-floor-warn.sh</code></a> is still wired at
 <code>.claude/settings.json:64</code>; the detector is still absent from
-<code>scripts/precision-gates.sh</code> (<code>grep -c</code> → 0). <strong>On this evidence the warn-only
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (<code>grep -c</code> → 0). <strong>On this evidence the warn-only
 hook is holding, and promoting it to a blocking gate is not worth the owner's
 attention.</strong> Recommendation withdrawn.</p>
 <h3>Free finding, NOT fixed here — a live scan gone red on a word, not a thing</h3>
 <p><code>em_linking_upper_bound_precision_budget.py</code>'s
 <code>no_ropelength_or_ideal_knot_source_in_the_repo</code> is <strong>red on re-run</strong> (<code>computed 3</code>, <code>expected 0</code>) and <strong>green in the witness committed on <code>main</code></strong>. Its three
 hits are all the same passing phrase — <em>"a Möbius-energy or ropelength
-minimiser"</em> — in <code>probes/the_torsion_half_is_not_an_invariant_probe.py</code> (+ its
-witness) and <code>mass-theory/frenet-framing-is-not-an-invariant.md</code>, each saying
+minimiser"</em> — in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/the_torsion_half_is_not_an_invariant_probe.py"><code>probes/the_torsion_half_is_not_an_invariant_probe.py</code></a> (+ its
+witness) and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/frenet-framing-is-not-an-invariant.md"><code>mass-theory/frenet-framing-is-not-an-invariant.md</code></a>, each saying
 what the framing is <em>not</em> an invariant of. <strong>No ropelength material has been
 acquired</strong>; <code>ACQUISITION_TERMS</code> matches the word.</p>
 <p>The producer's author anticipated the flip — <em>"Recorded as a LIVE scan so a
@@ -1721,7 +1721,7 @@ corpus-derived, so under the 2026-09-07 ASK-THE-OWNER directive it is reported
 rather than done.</p>
 <hr>
 <h2>Class 2 re-measured 2026-09-13 — the class DRAINED, and two of this bean's own claims were stale</h2>
-<p>Re-ran <code>computations/audits/witness_producer_resolution_audit.py</code> before starting
+<p>Re-ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_producer_resolution_audit.py"><code>computations/audits/witness_producer_resolution_audit.py</code></a> before starting
 Class 2 work, because the committed figure was two weeks and ~900 commits old.
 It had moved, and in the direction this bean did not predict.</p>
 <table>
@@ -1771,12 +1771,12 @@ cases, and in both cases only a re-measurement showed it. Selftest 7/7, <code>ex
 <h3>🛑 Two claims in this bean's own text do not survive the check</h3>
 <p><strong>1. The <code>per_irrep_pole_*</code> producers are NOT gone.</strong> This bean's closing section
 sends the next agent at that pair as "where the value is", on the reading that
-its producing code was lost. Measured: <code>computations/per_irrep_pole_proton_h3.py</code>
-and <code>computations/per_irrep_pole_deuteron_h6.py</code> are <strong>both in the tree</strong>, both
+its producing code was lost. Measured: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_irrep_pole_proton_h3.py"><code>computations/per_irrep_pole_proton_h3.py</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_irrep_pole_deuteron_h6.py"><code>computations/per_irrep_pole_deuteron_h6.py</code></a> are <strong>both in the tree</strong>, both
 witnesses <strong>resolve</strong>, and neither appears in the <code>ORPHAN</code> list.</p>
 <p>What the sidecar actually recorded is narrower and is still true: the <strong>script
 names</strong> were lost from the <em>block prose</em> by token substitution — <code>grep -c "the canonical formalism"</code> on
-<code>mass-theory/per-nucleon-shift-additive-linearity-proof.md</code> returns <strong>4</strong>, the
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/per-nucleon-shift-additive-linearity-proof.md"><code>mass-theory/per-nucleon-shift-additive-linearity-proof.md</code></a> returns <strong>4</strong>, the
 "four sites in one block" the sidecar named. A lost <em>name in prose</em> is not a lost
 <em>file</em>, and this bean's text runs the two together.</p>
 <p><strong>2. The deuteron figure is stale.</strong> This bean records the deuteron witness as
@@ -1788,7 +1788,7 @@ deuteron <strong>46 vs 40</strong> — while the reader-facing block at
 <code>per-nucleon-shift-additive-linearity-proof.md:42</code> links the proton witness
 directly and reports its numbers as confirmations.</p>
 <h3>What is left here, and why it is not done in this tranche</h3>
-<p>Two separable pieces, neither in the tolerance-floor scope of PR #7257:</p>
+<p>Two separable pieces, neither in the tolerance-floor scope of <a href="https://github.com/litlfred/qou/pull/7257">PR #7257</a>:</p>
 <ul>
 <li><strong>Restore the four substituted script names in the block prose.</strong> Corpus-derived
 — the witnesses name their own producers and the sidecar names the sites — but
@@ -1815,8 +1815,8 @@ weaker.</p>
 </blockquote>
 <p>So <code>ORPHAN</code> means <strong>"no script of that name exists anywhere"</strong>, not <strong>"no script
 writes to this path"</strong> — and Class 2 is about the second.</p>
-<p><strong>The second class is measured, by a sibling, at 21.</strong> Bean <code>qou-baye</code>
-(<code>b0472bbafd</code>, on <code>main</code>) reports <strong>21 dirty witnesses at a path no producer
+<p><strong>The second class is measured, by a sibling, at 21.</strong> Bean <a href="../qou-baye/"><code>qou-baye</code></a>
+(<a href="https://github.com/litlfred/qou/commit/b0472bbafd"><code>b0472bbafd</code></a>, on <code>main</code>) reports <strong>21 dirty witnesses at a path no producer
 writes</strong> — pre-refactor copies left at the <code>computations/</code> root when the producer
 moved into <code>probes/</code>, <code>substrate/</code> or <code>alpha/</code> in the 2026-06-02 subdirectory
 refactor. Each carries a <code>scriptFile</code> naming a script that <strong>does</strong> exist, one
@@ -1824,7 +1824,7 @@ directory over, so my audit correctly returns <code>RESOLVED</code> and they nev
 <code>ORPHAN</code> bucket.</p>
 <p>Verified on the live root copy: <code>pentagon-to-borromean-h4-probe.witness.json</code>
 carries <code>scriptFile: pentagon_to_borromean_h4_probe.py</code>, which exists at
-<code>computations/probes/</code> and writes there, never to the root path the witness sits
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> and writes there, never to the root path the witness sits
 at.</p>
 <p><strong>Measured disjointness — the two counts do not compete and no work was
 duplicated:</strong></p>
@@ -1843,7 +1843,7 @@ duplicated:</strong></p>
 <td>—</td>
 </tr>
 <tr>
-<td><code>qou-baye</code> (write path)</td>
+<td><a href="../qou-baye/"><code>qou-baye</code></a> (write path)</td>
 <td align="right">21</td>
 <td><strong>NONE</strong></td>
 </tr>
@@ -1854,7 +1854,7 @@ duplicated:</strong></p>
 <code>19 → 15</code> drain describes one of its two halves.</p>
 <p><strong>This is the same error the section above it documents</strong>, one turn later: a
 number quoted without the method that produced it. The tool prints its own scope
-and I did not carry it. <code>qou-baye</code> is the live carrier for the write-path half
+and I did not carry it. <a href="../qou-baye/"><code>qou-baye</code></a> is the live carrier for the write-path half
 and owns its three options (its author recommends repointing the two
 paper-visible citations, then deleting the orphans) — <strong>not duplicated here.</strong></p>
 <h2>2026-09-15 — Class 3: the green is about a REFERENCE that has since moved</h2>
@@ -1863,7 +1863,7 @@ question (whether <code>phi_k_weight_family_discriminator</code>'s witness could
 without the matching <code>pyhecke_native</code> binary). Same shape as classes 1 and 2:
 a witness records a green that no longer reproduces, no existing audit can see
 it, and the check that would catch it is one line.</p>
-<p><strong>The instance.</strong> <code>computations/probes/phi-k-weight-family-discriminator.witness.json</code>
+<p><strong>The instance.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/phi-k-weight-family-discriminator.witness.json"><code>computations/probes/phi-k-weight-family-discriminator.witness.json</code></a>
 records <code>8/8 ok</code>, <code>computedAt 2026-09-05T06:38:03</code>. A fresh run on this tree is
 <strong>7/8</strong>, and the failure is <code>reproduces_committed_producer_under_dq2_over_D2</code>:</p>
 <table>
@@ -1911,21 +1911,21 @@ elsewhere. So the coupling is one-way by design and the probe has no say in when
 its reference is regenerated.</p>
 <p><strong>The reference was regenerated 2h16m after the green was recorded.</strong>
 <code>fr-pullback-k3-test.witness.json</code> carries <code>computedAt 2026-09-05T08:54:32</code>
-against the phi-k witness's <code>06:38:03</code>. It now holds <code>1.5488 / 1.2308 / 1.2168 / 1.6067</code> — which is the <strong>molien</strong> row of <code>qou-oots</code>'s own record — where that
+against the phi-k witness's <code>06:38:03</code>. It now holds <code>1.5488 / 1.2308 / 1.2168 / 1.6067</code> — which is the <strong>molien</strong> row of <a href="../qou-oots/"><code>qou-oots</code></a>'s own record — where that
 bean records the d_q²/D² row this assertion compares against as
 <code>1.0659881 / 1.2425297 / 1.2911323 / 1.0478474</code>. So the reference appears to
 have been regenerated under a different weight family. <strong>Appears</strong>, not
 established: see the limitation below.</p>
 <p><strong>Ruled out: the producer's own source drift.</strong> The probe IS self-stale —
-witness <code>scriptHash 02567f2cea25</code>, live source <code>adb0a178178a</code>, drifted by
-<code>70ae502091</code> (<em>"drain(qou-psjm): route 372 AME/CODATA literals to the
+witness <code>scriptHash 02567f2cea25</code>, live source <a href="https://github.com/litlfred/qou/commit/adb0a178178a"><code>adb0a178178a</code></a>, drifted by
+<a href="https://github.com/litlfred/qou/commit/70ae502091"><code>70ae502091</code></a> (<em>"drain(<a href="../qou-psjm/">qou-psjm</a>): route 372 AME/CODATA literals to the
 registry"</em>), which replaced three hardcoded AME binding energies with registry
 constants. That is a real substantive-looking drift and it is <strong>not the cause</strong>.
 Measured both ways:</p>
 <ul>
 <li>the constants move by <code>5.84e-8</code> (D), <code>2.12e-7</code> (T), <code>1.92e-7</code> (³He),
 <code>4.10e-7</code> (⁴He) relative;</li>
-<li>checking the producer out at the pre-drain commit <code>53e53959d7</code> and re-running
+<li>checking the producer out at the pre-drain commit <a href="https://github.com/litlfred/qou/commit/53e53959d7"><code>53e53959d7</code></a> and re-running
 gives <code>2.10490760997 / 2.47527433214 / 1.92396634162</code> against today's
 <code>2.10490813661 / 2.47527495144 / 1.92396555287</code> — agreement to ~<code>2.5e-7</code>, the
 scale of the inputs, with <strong>no amplification</strong> and <strong>no ranking change</strong>
@@ -1938,18 +1938,18 @@ right next to a large discrepancy and the two are unrelated.</p>
 <p><strong>NOT established, and not establishable in this container.</strong> Whether the cause
 is the reference regeneration or the <code>pyhecke_native</code> rebuild. The witness
 records <code>pyhecke_native 0.9.0 / build e3fab84c4c1df76a</code>; this container has the
-same version at build <code>5df83fbc24b06f8a</code>, and the probe calls
+same version at build <a href="https://github.com/litlfred/qou/commit/5df83fbc24b06f8a"><code>5df83fbc24b06f8a</code></a>, and the probe calls
 <code>pyhecke_native.chi_lambda_braid_mpfr</code> (line 307) for the characters the whole
 discriminator is built on. The clean separation — check the reference witness
 out as it stood at the phi-k witness's own <code>commitSha</code> and re-run — is
-<strong>unavailable</strong>: both <code>69f29ec5219abc5d838e85f74d33a8fa0896313b</code> (phi-k) and
-<code>46bfe7fa5fc7b134698795411684dd2e61500f5b</code> (reference) fail <code>git cat-file -e</code>
+<strong>unavailable</strong>: both <a href="https://github.com/litlfred/qou/commit/69f29ec5219abc5d838e85f74d33a8fa0896313b"><code>69f29ec5219abc5d838e85f74d33a8fa0896313b</code></a> (phi-k) and
+<a href="https://github.com/litlfred/qou/commit/46bfe7fa5fc7b134698795411684dd2e61500f5b"><code>46bfe7fa5fc7b134698795411684dd2e61500f5b</code></a> (reference) fail <code>git cat-file -e</code>
 on this shallow clone, the ~55 % <code>rewritten</code> class AGENTS.md documents. So this
 entry establishes that the green is stale and that the AME drain is not why; it
 does not establish which of the two remaining causes it is.</p>
 <p><strong>Why nothing catches it.</strong> <code>witness_dependency_drift</code> keys self-staleness on
 the producer's own <code>scriptHash</code>, which here points at the wrong change.
-<code>ghost_value_sweep</code> catches a producer whose source changed. <code>qou-381n</code>'s
+<code>ghost_value_sweep</code> catches a producer whose source changed. <a href="../qou-381n/"><code>qou-381n</code></a>'s
 screen catches a <em>Lean literal</em> citing a producer whose witness moved. None of
 them look at a witness's assertions to see that they READ ANOTHER WITNESS. The
 check is as cheap as the other two classes': for any producer that opens a
@@ -1957,17 +1957,17 @@ sibling <code>*.witness.json</code>, compare that file's <code>computedAt</code>
 consuming witness's own <code>computedAt</code>, and flag every consumer whose reference is
 newer than the green it recorded.</p>
 <p><strong>Not fixed here, deliberately.</strong> Regenerating either witness belongs to the
-<code>qou-oots</code> / FR-pullback arc, not to this bean, and is outside the two
+<a href="../qou-oots/"><code>qou-oots</code></a> / FR-pullback arc, not to this bean, and is outside the two
 ask-first exemptions — it is neither a precision increase nor corpus-derived.
 The tree was restored after both runs (<code>git status</code> clean); nothing was
 committed but this note.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 57 Implementation (PR #8350)</h2>
+<h2>Round 57 Implementation (<a href="https://github.com/litlfred/qou/pull/8350">PR #8350</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <code>35175f892e4827e826a23a3d007073dd800ff733</code>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
+<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/35175f892e4827e826a23a3d007073dd800ff733"><code>35175f892e4827e826a23a3d007073dd800ff733</code></a>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

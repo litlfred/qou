@@ -1238,7 +1238,7 @@ derive one</strong>. Two different scales are in current corpus use and they dif
 <tr>
 <td><code>E₀ = m_e/(q₀(q₀−1))</code></td>
 <td>4.18598 MeV</td>
-<td><code>computations/b_over_a_evaluator.py</code> ("Hadronic energy unit", the scale of every B/A prediction there); the <code>B_sym</code> linear chain, where <code>α = E₀</code> is CAL-1; the ROAST's own <code>E₀ log N</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/b_over_a_evaluator.py"><code>computations/b_over_a_evaluator.py</code></a> ("Hadronic energy unit", the scale of every B/A prediction there); the <code>B_sym</code> linear chain, where <code>α = E₀</code> is CAL-1; the ROAST's own <code>E₀ log N</code></td>
 </tr>
 </tbody>
 </table>
@@ -1250,12 +1250,12 @@ extensive term means anything.</p>
 <p>This is the ROAST's own §A1 complaint — "choosing the member that lands on the
 target IS a fit" — one level up, applied to the units rather than to the
 normalisation convention. I made exactly the error I was auditing.</p>
-<p>⚠ <strong><code>E₀</code> is an overloaded name.</strong> <code>computations/atom_mass_derived.py</code> defines
+<p>⚠ <strong><code>E₀</code> is an overloaded name.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_mass_derived.py"><code>computations/atom_mass_derived.py</code></a> defines
 <code>E0_MEV = m_p / tr_M(proton) = 1662.7295 MeV</code>, a factor <strong>397.21</strong> away and a
 different object entirely (it belongs to the absolute-mass chain excised
-2026-08-11, bean <code>qou-exam</code>). Say which <code>E₀</code> you mean.</p>
+2026-08-11, bean <a href="../qou-exam/"><code>qou-exam</code></a>). Say which <code>E₀</code> you mean.</p>
 <h2>The numbers, corrected</h2>
-<p>Probe: <code>computations/probes/extensive_term_energy_scale_reconciliation_probe.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/extensive_term_energy_scale_reconciliation_probe.py"><code>computations/probes/extensive_term_energy_scale_reconciliation_probe.py</code></a>
 (4 assertions, all passing).</p>
 <p>At <code>E₀</code>, 3 strands/nucleon, over the normaliser convention family:</p>
 <pre><code>8.722 … 11.597 MeV/nucleon      (at m_e it was 1.065 … 1.416)
@@ -1265,7 +1265,7 @@ family span          →  1.33×,  the SAME SIZE as the deficit
 </code></pre>
 <h2>Two verdicts this overturns</h2>
 <ul>
-<li><strong><code>qou-78pt</code> — WITHDRAWN.</strong> "A1 REFUTED" rested on span 1.33× being two orders
+<li><strong><a href="../qou-78pt/"><code>qou-78pt</code></a> — WITHDRAWN.</strong> "A1 REFUTED" rested on span 1.33× being two orders
 of magnitude smaller than a 6–15× deficit. Corrected, span ≈ deficit, which is
 exactly the condition that makes choosing a member a fit. <strong>A1 reverts to
 "unfalsifiable as written"</strong> and the ROAST was right the first time: pinning
@@ -1277,7 +1277,7 @@ assertion is renamed <code>..._AT_THE_m_e_SCALE</code> and is <strong>false</str
 max 46.39 MeV/nucleon). The conclusion "the missing factor is neither a
 normalisation nor a counter" is withdrawn.</li>
 </ul>
-<p><strong><code>qou-imcd</code> survives.</strong> Its exponent test is scale-free — a constant multiplier
+<p><strong><a href="../qou-imcd/"><code>qou-imcd</code></a> survives.</strong> Its exponent test is scale-free — a constant multiplier
 cannot change a log–log slope — so <code>log Z(3A)</code> is still exactly linear in <code>A</code>
 and the braid→nucleus map is still not the defective step. Only its <code>6.906×</code>
 residual figure is withdrawn.</p>
@@ -1317,10 +1317,10 @@ the ratio <code>b_nn/b_pp = 1.78</code> is scale-free and is a real prediction.<
 settled either way.</p>
 <hr>
 <h2>2026-08-31 — ANSWERED: <strong>NO.</strong> And the problem is bigger than this bean said.</h2>
-<p>Probe: <code>computations/probes/e0_convention_ladder_probe.py</code> (3 assertions, all
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/e0_convention_ladder_probe.py"><code>computations/probes/e0_convention_ladder_probe.py</code></a> (3 assertions, all
 passing).</p>
 <h3>1. <code>E₀</code> is not derivable, and the corpus already established that</h3>
-<p><code>computations/derivation_chain.py</code> carries an <code>E_0_CONVENTIONS</code> registry.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain.py"><code>computations/derivation_chain.py</code></a> carries an <code>E_0_CONVENTIONS</code> registry.
 Convention A's own <code>derivation</code> field answers the question directly:</p>
 <blockquote>
 <p>"Closed-form algebraic substitution from CAL-1 m_e + CAL-2 q_0. … the existing
@@ -1412,10 +1412,10 @@ at m_e (mine)      1.231 MeV/nucleon   → 12.84× short of a_V
 magnitude deficits for it. What survives is scale-free and should be what the
 lane reports:</p>
 <ul>
-<li>the A-exponent of <code>log Z</code> is exactly 1, the SEMF volume exponent (<code>qou-imcd</code>);</li>
+<li>the A-exponent of <code>log Z</code> is exactly 1, the SEMF volume exponent (<a href="../qou-imcd/"><code>qou-imcd</code></a>);</li>
 <li>the four counters are exactly linear — <code>bonds A−1</code>, <code>averaged 2A+1</code>,
 <code>strands 3A</code>, <code>letters 12A−1</code> — and <code>letters = 4 × strands</code>;</li>
-<li>the framing factor <code>(1+q²)/(q+1/q) = q</code> exactly (<code>qou-78pt</code> assertion 1);</li>
+<li>the framing factor <code>(1+q²)/(q+1/q) = q</code> exactly (<a href="../qou-78pt/"><code>qou-78pt</code></a> assertion 1);</li>
 <li><code>b_nn/b_pp = 1.78</code> in the <code>B_sym</code> chain.</li>
 </ul>
 <h3>Successor question (do NOT reopen as "derive E₀")</h3>
@@ -1445,9 +1445,9 @@ criterion to search on. Two companions in the same category, also recorded not
 searched: <code>E_0.|ln z| = 2.0507 MeV</code> is the per-p-p-bond energy in Markov-weight
 units, and the residual ceiling sits at 3.00-3.01 across the iron peak with 4He
 alone above at 3.259.</p>
-<p>This is the surviving half of <code>qou-2pnv</code> (derive-or-retract): the DERIVE half
+<p>This is the surviving half of <a href="../qou-2pnv/"><code>qou-2pnv</code></a> (derive-or-retract): the DERIVE half
 landed 2026-09-04, the SCALE did not.</p>
-<h2>2026-09-04 (qou-hfjc) — re-measured on the normalised (bond-counting) law: median AME/B_norm = 2.8213 over 2548 nuclides, i.e. the data want ε ≈ 8.25 MeV per bond against the derived E_0·ln[2]_q = 2.924 MeV. The 2.656 on the un-normalised law becomes 2.82 here. Target, not criterion.</h2>
+<h2>2026-09-04 (<a href="../qou-hfjc/">qou-hfjc</a>) — re-measured on the normalised (bond-counting) law: median AME/B_norm = 2.8213 over 2548 nuclides, i.e. the data want ε ≈ 8.25 MeV per bond against the derived E_0·ln[2]_q = 2.924 MeV. The 2.656 on the un-normalised law becomes 2.82 here. Target, not criterion.</h2>
 <h2>🛑 CORRECTION 2026-09-05 — "E_0 is CAL-1" is a MISLABEL. NOT a re-opening.</h2>
 <p>This bean is completed and stays completed; the measurements above stand. But its
 closing inference does not, and the correction is recorded here because this is
@@ -1467,7 +1467,7 @@ leaves two derived forms, <code>E_0^(N=0) = 4.185981</code> and <code>E_0^full =
 spanning 0.99 % — and they BRACKET the measured peak at -0.248 % and +0.741 %. A
 freedom comparable to the residual, exactly as this bean warned, but ~1 % rather
 than 33 %.</p>
-<p>Full working and the convergence with <code>log_z</code>: <code>qou-qkbp</code>.</p>
+<p>Full working and the convergence with <code>log_z</code>: <a href="../qou-qkbp/"><code>qou-qkbp</code></a>.</p>
 
 
 </section>

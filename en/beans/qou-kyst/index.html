@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:10:00Z">2026-08-08 08:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:36Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1223,14 +1223,14 @@ details.bb-more > .bb-log-list {
 <p>The two things above the C1 chain that are open by nature rather than by
 neglect. Beaned so they are not mistaken for oversights.</p>
 <h2>1. <code>conj:qdifference-kernel-prolongation-symbol</code> — class with no instance</h2>
-<p><code>folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean"><code>folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean</code></a>
 declares <code>class QDifferenceKernelIsProlongationSymbol (R) [CommRing R]</code> and
 proves <code>kernel_is_prolongation_symbol</code> <strong>from the class field</strong>. There is no
 instance anywhere. That is the honest open state for a <code>conjecture</code> block
 (§3b-tax), not a defect — and <code>lean.validation: "validated"</code> is correct, since
 the schema defines it as <em>"built and type-checked successfully"</em>, a build-status
 field. (I flagged this as overstating on 2026-08-08 and retracted it; see
-<code>qou-slpd</code>.)</p>
+<a href="../qou-slpd/"><code>qou-slpd</code></a>.)</p>
 <p><strong>Discharging it means constructing an instance</strong>, i.e. proving the kernel <code>R</code>
 really is the jet-prolongation operator symbol. Per the block's own 2026-07-20
 notes the GGM clause is already <strong>refuted at module level</strong> (Door-i), and the
@@ -1262,7 +1262,7 @@ with the flag, which is where it is now, or (b) restate the block as a
 <em>definition</em> or an explicit <em>premise</em> rather than a proposition, so the corpus
 stops carrying a proposition whose Lean is a restatement. <strong>(b) is an owner
 call and is the cheap one.</strong></p>
-<p>Relates: <code>qou-slpd</code>, <code>qou-c1ln</code>, <code>qou-c1wr</code>.</p>
+<p>Relates: <a href="../qou-slpd/"><code>qou-slpd</code></a>, <a href="../qou-c1ln/"><code>qou-c1ln</code></a>, <a href="../qou-c1wr/"><code>qou-c1wr</code></a>.</p>
 <h2>2026-08-08 — owner said proceed; both items actioned as far as evidence allows</h2>
 <p><strong>Keystone — F2 taken, F1/F3 left open.</strong> Of the three re-scoping options, F2
 ("mark the GGM clause refuted") is the one already carried by evidence, so that
@@ -1321,21 +1321,21 @@ manuscript and carries no branch labels (C1, C2, GGM, Door-i…, Route A…);
 the surviving claim. <code>MISWAbelianisation</code> likewise. Neither F1 nor F3 was ever
 going to change that; the split only stops the block asserting something the
 corpus has refuted.</p>
-<h2>Progress Update (PR #8235)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a>)</h2>
 <ul>
-<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <code>litlfred/qou#8235</code> at <code>83fd5b4cb41e61d75f72ddd82bda505e34bd92f4</code>).</li>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/issues/8235"><code>litlfred/qou#8235</code></a> at <a href="https://github.com/litlfred/qou/commit/83fd5b4cb41e61d75f72ddd82bda505e34bd92f4"><code>83fd5b4cb41e61d75f72ddd82bda505e34bd92f4</code></a>).</li>
 <li><strong>Lean Formalization</strong>: <code>QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.qdifference_prolongation_symbol_commutator_obstruction_identity</code> (Decomposition of the q-difference prolongation symbol E_M - q*M_E, classical limit at q = 1, and nonvanishing obstruction on a commutative shadow.)</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json</code> (<code>scriptHash: e55db77fb2bb</code>, <code>scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8235 (<code>QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8235 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> (<code>QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>, including #9180..#9219):</strong> F2/F3 keystone split (<code>conj:qdifference-kernel-prolongation-symbol</code> + <code>conj:c1-ggm-bar-parity-faces</code> + <code>newtonSlopes_c1_ne_ggm</code>), <code>[MISWAbelianisation]</code> de-vacuification (<code>lean/QOU/BringsSurface.lean</code>), and W4 GGM <code>A_ω = 3</code> Stokes assembly (<code>fe4f1320214</code>, <code>cbcc435344f</code>) are on <code>origin/main</code>; open PR #8235 remains unmerged hollow scalar algebra.</li>
-<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> Non-vacuous instantiation of <code>QDifferenceKernelIsProlongationSymbol</code> (<code>mass-theory/qdifference-kernel-prolongation-symbol.lean</code>, <code>0</code> instances on <code>origin/main</code>) and constructive principal-bundle/multiplicative-integral proof of <code>MISWAbelianisation</code>.</li>
+<li><strong>Audited against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>, including <a href="https://github.com/litlfred/qou/issues/9180">#9180</a>..<a href="https://github.com/litlfred/qou/issues/9219">#9219</a>):</strong> F2/F3 keystone split (<code>conj:qdifference-kernel-prolongation-symbol</code> + <code>conj:c1-ggm-bar-parity-faces</code> + <code>newtonSlopes_c1_ne_ggm</code>), <code>[MISWAbelianisation]</code> de-vacuification (<code>lean/QOU/BringsSurface.lean</code>), and W4 GGM <code>A_ω = 3</code> Stokes assembly (<a href="https://github.com/litlfred/qou/commit/fe4f1320214"><code>fe4f1320214</code></a>, <a href="https://github.com/litlfred/qou/commit/cbcc435344f"><code>cbcc435344f</code></a>) are on <code>origin/main</code>; open <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> remains unmerged hollow scalar algebra.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> Non-vacuous instantiation of <code>QDifferenceKernelIsProlongationSymbol</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean"><code>mass-theory/qdifference-kernel-prolongation-symbol.lean</code></a>, <code>0</code> instances on <code>origin/main</code>) and constructive principal-bundle/multiplicative-integral proof of <code>MISWAbelianisation</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

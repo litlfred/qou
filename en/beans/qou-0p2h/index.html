@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T15:57:17Z">2026-09-14 15:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The blind spot, measured on the same file at two revisions</h2>
-<p><code>computations/never_raises_dps_audit.py</code> exists to catch exactly this class and
-does <strong>not</strong> see <code>computations/probes/casimir_epsilon_vacuum_probe.py</code>, which
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/never_raises_dps_audit.py"><code>computations/never_raises_dps_audit.py</code></a> exists to catch exactly this class and
+does <strong>not</strong> see <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/casimir_epsilon_vacuum_probe.py"><code>computations/probes/casimir_epsilon_vacuum_probe.py</code></a>, which
 computed its entire Casimir force table at mpmath's default <code>mp.dps = 15</code>.</p>
 <p>Verified by running the audit against the pre-fix file, not by reading its code:</p>
 <pre><code>$ git show HEAD~1:...casimir_epsilon_vacuum_probe.py > &#x3C;the file>
@@ -1253,14 +1253,14 @@ float64-padding   0 -> 9     `claims 0.100000000000000005551115123125...`
 <p><code>fmt</code> had serialized a 53-bit value to 60 digits. <code>_precision.py</code>'s own
 docstring predicts this verbatim. <strong>The two ratchets are not redundant:
 draining one while feeding the other is the failure mode, and only the second
-one sees it.</strong> Fixed in <code>6d620dfbcfc</code>; 12 -> 0 raw and 0 padding, 58 fields in
+one sees it.</strong> Fixed in <a href="https://github.com/litlfred/qou/commit/6d620dfbcfc"><code>6d620dfbcfc</code></a>; 12 -> 0 raw and 0 padding, 58 fields in
 / 58 out, max move 3.483e-15.</p>
 <h2>The live class: 5 files, and it is NOT 23</h2>
 <p>Narrowed by TYPE, not by name. A first pass looked for "arithmetic on a
 constant imported from a known constants module, never names mpmath, never
 raises dps" and returned <strong>23</strong> — but most import <code>Q</code> / <code>HBAR_Q</code> / <code>HBAR_Q_SQ</code>
 from <code>q_parameter</code>, and those are <strong>float64</strong> (<code>Q = float(_d["q"])</code>), so
-arithmetic on them is a plain float64 path, i.e. the qou-840k class, not this
+arithmetic on them is a plain float64 path, i.e. the <a href="../qou-840k/">qou-840k</a> class, not this
 one. Resolving each imported name's runtime type (<code>experimental_constants</code> has
 24 mpf exports, <code>q_parameter</code> 11, <code>knot_volumes</code> 7) leaves <strong>5</strong>:</p>
 <pre><code>computations/atom_mass_derived.py                      via M_P_MEV
@@ -1270,7 +1270,7 @@ computations/gap_a1_binding_k_sdp_feasibility.py        via M_E_MEV
 computations/probes/homflypt_operator_valued_probe.py  via Q_NEUTRON_MEV
 </code></pre>
 <p>Do not quote 23. It over-matches by ~4.6x on exactly the distinction that
-makes this a separate defect from qou-840k.</p>
+makes this a separate defect from <a href="../qou-840k/">qou-840k</a>.</p>
 <h2>Not yet done, and deliberately</h2>
 <p>Each of the 5 needs its own verified fix — run unmodified first, diff every
 field, check BOTH ratchets — because <code>set_compute_dps()</code> moves published
@@ -1285,15 +1285,15 @@ name. The detector change is the durable half — without it the next file of
 this shape is invisible again.</p>
 <h2>Related, and distinct from all three</h2>
 <ul>
-<li><code>qou-yh08</code> / <code>qou-fl9i</code> — files that set <code>mp.dps</code> <strong>too low</strong> (952 / 838
+<li><a href="../qou-yh08/"><code>qou-yh08</code></a> / <a href="../qou-fl9i/"><code>qou-fl9i</code></a> — files that set <code>mp.dps</code> <strong>too low</strong> (952 / 838
 sites at 50/40/30, sub-canonical). This bean is files that set it <strong>not at
 all</strong>, i.e. 15, and that the dedicated audit cannot see.</li>
-<li><code>qou-840k</code> — <code>float()</code>-casts and imports of float64 constants. Adjacent, and
+<li><a href="../qou-840k/"><code>qou-840k</code></a> — <code>float()</code>-casts and imports of float64 constants. Adjacent, and
 the reason the 23 over-matched.</li>
-<li><code>qou-j6gb</code> — <code>mpf_import_time_dps_audit</code> not wired into <code>precision-gates.sh</code>.
+<li><a href="../qou-j6gb/"><code>qou-j6gb</code></a> — <code>mpf_import_time_dps_audit</code> not wired into <code>precision-gates.sh</code>.
 A different audit; this one IS wired and still misses the file.</li>
 </ul>
-<p>Row 46 for <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> (45 rows as
+<p>Row 46 for <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> (45 rows as
 of 2026-09-14). Its family is 22/25/26 — <em>the interesting thing is assumed to
 appear syntactically at this site</em> — one level up: here the assumption is that
 a file computing in mpmath will MENTION mpmath.</p>
@@ -1344,7 +1344,7 @@ Measured across all five files:</p>
 <td align="right">0</td>
 </tr>
 <tr>
-<td><code>probes/homflypt_operator_valued_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/homflypt_operator_valued_probe.py"><code>probes/homflypt_operator_valued_probe.py</code></a></td>
 <td align="right"><strong>0</strong></td>
 <td align="right">0</td>
 <td align="right">0</td>
@@ -1357,7 +1357,7 @@ mpmath arithmetic in any of them for <code>mp.dps</code> to raise.</p>
 <p>This bean already records that the pre-fix file "names mpmath zero times" — it
 treats that as the <em>audit's</em> blind spot, which it is. What it does not say is
 that the same fact makes the dps fix <strong>inert</strong>.</p>
-<h3>What they actually are: the qou-840k class, and worse than the label</h3>
+<h3>What they actually are: the <a href="../qou-840k/">qou-840k</a> class, and worse than the label</h3>
 <p><strong>All five import a float64 <code>Q</code>, and none imports the <code>Q_MP</code> twin:</strong></p>
 <pre><code>atom_mass_derived            from q_parameter import Q as q0, Q_INV as qi0, HA as HA_val
 b_over_a_evaluator           from q_parameter import Q as Q0
@@ -1413,7 +1413,7 @@ on <code>claude/raw-float64-drain-2026-09-13</code>: a threshold sized to the ar
 sits on has to be re-derived when the arithmetic changes, and re-deriving it is a
 judgement, not a sweep.</p>
 <h3>Corrected recommendation</h3>
-<p><strong>This bean should be re-scoped or closed into <code>qou-840k</code>.</strong> Its five files are
+<p><strong>This bean should be re-scoped or closed into <a href="../qou-840k/"><code>qou-840k</code></a>.</strong> Its five files are
 float64 producers needing a real conversion plus a threshold re-derivation each —
 the same verdict my own earlier note reached for <code>jet_knot_invariants</code> (171
 fields) and <code>delta_q_decoration</code> (158): <em>"also lack the call but compute in float
@@ -1424,7 +1424,7 @@ import is incidental.</p>
 blind spot is real and worth keeping. It just does not follow that the files it
 misses are one-liners.</p>
 <h3>Correction to my own recommendation, one turn earlier</h3>
-<p>I told the author that <code>qou-0p2h</code> was higher-value than more serializer drains
+<p>I told the author that <a href="./"><code>qou-0p2h</code></a> was higher-value than more serializer drains
 because "a producer at dps 15 is COMPUTING wrong, not merely recording short."
 <strong>That reasoning does not apply to these five.</strong> They are not computing at dps 15
 — they are computing in float64, which is a larger problem with a different and
@@ -1437,18 +1437,18 @@ may well survive; the argument I gave for it does not.</p>
 current output is already <code>Δ = -100.0000%</code> against observed mass; that is
 pre-existing and not a precision artefact.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-9nnz</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<h2>Progress Update (Round 49 — PR #8170)</h2>
+<p>Parent <code>(none)</code> → <a href="../qou-9nnz/"><code>qou-9nnz</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Progress Update (Round 49 — <a href="https://github.com/litlfred/qou/pull/8170">PR #8170</a>)</h2>
 <ul>
-<li>Extended <code>mp_value_calls(tree)</code> in <code>computations/never_raises_dps_audit.py</code> with <code>MPF_CONST_MODULES</code> so scripts that never name <code>mpmath</code> directly but import an <code>mpf</code> constant (<code>HBAR_MEV_S</code>, <code>M_E_MEV</code>, etc.) without importing a float64 <code>Q</code> (<code>qou-840k</code> lane) and perform <code>ast.BinOp</code> arithmetic on it are detected by the audit.</li>
+<li>Extended <code>mp_value_calls(tree)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/never_raises_dps_audit.py"><code>computations/never_raises_dps_audit.py</code></a> with <code>MPF_CONST_MODULES</code> so scripts that never name <code>mpmath</code> directly but import an <code>mpf</code> constant (<code>HBAR_MEV_S</code>, <code>M_E_MEV</code>, etc.) without importing a float64 <code>Q</code> (<a href="../qou-840k/"><code>qou-840k</code></a> lane) and perform <code>ast.BinOp</code> arithmetic on it are detected by the audit.</li>
 <li>Added <code>.claude</code>, <code>.git</code>, <code>.lake</code>, <code>node_modules</code> to <code>SKIP_DIRS</code> and added 2 new self-test cases (15 total).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8170">https://github.com/litlfred/qou/pull/8170</a> (<code>8b83507c7e14547848b5b991bdd3396fc7f3a703</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8170">https://github.com/litlfred/qou/pull/8170</a> (<a href="https://github.com/litlfred/qou/commit/8b83507c7e14547848b5b991bdd3396fc7f3a703"><code>8b83507c7e14547848b5b991bdd3396fc7f3a703</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8170 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>ca6b5d6dd9</code> ("port #8170: ..."), which names this bean. Verified on main: <code>computations/never_raises_dps_audit.py</code> carries <code>MPF_CONST_MODULES</code> (3 sites), so a file that only imports an mpf constant is now seen.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8170">#8170</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/ca6b5d6dd9"><code>ca6b5d6dd9</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8170">#8170</a>: ..."), which names this bean. Verified on main: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/never_raises_dps_audit.py"><code>computations/never_raises_dps_audit.py</code></a> carries <code>MPF_CONST_MODULES</code> (3 sites), so a file that only imports an mpf constant is now seen.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

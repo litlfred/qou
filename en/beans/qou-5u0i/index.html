@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T03:27:53Z">2026-08-10 03:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:20Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,18 +1227,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> log10(1/u) = 2.0697 is correct arithmetic. The rule it "closes" is a property of the C-frame ladder, and its O(1) premise is untested under D. Re-check once a D-frame ladder exists (qou-cds1), or scrap with cds1.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> log10(1/u) = 2.0697 is correct arithmetic. The rule it "closes" is a property of the C-frame ladder, and its O(1) premise is untested under D. Re-check once a D-frame ladder exists (<a href="../qou-cds1/">qou-cds1</a>), or scrap with cds1.</p>
 <p>Evidence: Body is empty. Arithmetic checks: log10(1/0.008517234550156142) = 2.06970139. The "closes target" claim is conditional on c_k = O(1). That holds only for the C-frame coefficients; the hybrid z_D extraction gives c_3 ≈ -974 (the sensitivity witness above), and no D ladder exists.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>Progress (PR #8448)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8448">PR #8448</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/CuspLatticeUncertaintyTruncationDigitSlopeJetHorizonProjectionSubstrateModelScalarTrace.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json</code> (<code>Commit 1</code> = <code>03aab630aaf498438c097ced372d1b9624239334</code>, <code>HEAD</code> = <code>9712a8a7c54237632ba55faa0a1e31fdd3332e05</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/03aab630aaf498438c097ced372d1b9624239334"><code>03aab630aaf498438c097ced372d1b9624239334</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/9712a8a7c54237632ba55faa0a1e31fdd3332e05"><code>9712a8a7c54237632ba55faa0a1e31fdd3332e05</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8448">#8448</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

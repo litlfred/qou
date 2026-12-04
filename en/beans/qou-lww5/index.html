@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-08T05:16:03Z">2026-09-08 05:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1232,18 +1232,18 @@ details.bb-more > .bb-log-list {
 git rev-list --count --first-parent &#x3C;base>..origin/main           # the number you actually wanted
 </code></pre>
 <p>Measured here: ancestor check <strong>YES</strong> (so no rewrite), <code>.git/shallow</code> present with <strong>2</strong> cut points, first-parent distance <strong>20</strong>, and 32 commits genuinely landed on main in the preceding 3 hours. All normal.</p>
-<p><strong>Why this is worth a bean rather than a shrug.</strong> <code>scripts/session-start-coord-sweep.sh</code> prints the raw figure at the top of every session — it is the first number an agent reads. An agent that treats it as a main-advance count will either waste a turn diagnosing a non-event (what happened here) or, worse, take a destructive corrective action against a rewrite that did not occur. The honest reading is <em>"this number is only meaningful on a full clone"</em>.</p>
+<p><strong>Why this is worth a bean rather than a shrug.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/session-start-coord-sweep.sh"><code>scripts/session-start-coord-sweep.sh</code></a> prints the raw figure at the top of every session — it is the first number an agent reads. An agent that treats it as a main-advance count will either waste a turn diagnosing a non-event (what happened here) or, worse, take a destructive corrective action against a rewrite that did not occur. The honest reading is <em>"this number is only meaningful on a full clone"</em>.</p>
 <p><strong>Not fixed here.</strong> Changing the sweep script's reported figure to first-parent, or having it print the shallow caveat, is a change to shared session infrastructure that every agent sees — it is neither a precision increase nor corpus-derived, so under §"ASK THE OWNER BEFORE CHANGING THINGS" it waits. The cheap version is one line in the sweep output: use <code>--first-parent</code>, or append "(shallow clone — count may include merged side-branch history)".</p>
 <p><strong>Recommendation (my judgement, not a finding):</strong> make the sweep print the first-parent count. It is a one-line change to a script nothing else consumes, it makes the most-read number in the session correct rather than alarming, and the current figure has now demonstrably cost an agent turn. But it is the owner's call.</p>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Recorded as a TRAP in the agent-memory files on branch <code>claude/agent-ops-traps-2026-11-21</code> (commit 64a3e7902), PR pending owner approval. Close this bean when that PR merges. Any script or producer fix named above stays open here.</li>
 </ul>
 <h2>2026-11-22 — landed (session_01Qmmkt7b8yRZEmMY5Qwa33W)</h2>
-<p>Trap recorded in <code>agent-ops-traps.md</code> via PR #8812 (merged f9fa0bacd9b). Left open: changing what <code>scripts/session-start-coord-sweep.sh</code> prints is a script change that has not been made.</p>
+<p>Trap recorded in <code>agent-ops-traps.md</code> via <a href="https://github.com/litlfred/qou/pull/8812">PR #8812</a> (merged f9fa0bacd9b). Left open: changing what <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/session-start-coord-sweep.sh"><code>scripts/session-start-coord-sweep.sh</code></a> prints is a script change that has not been made.</p>
 <h2>2026-12-03 — proposal opened as a PR (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Re-measured: <code>scripts/session-start-coord-sweep.sh</code> on main <code>7d3442341</code> still prints <code>git log HEAD..origin/main | wc -l</code>. Under the 2026-12-03 standing ruling (a new proposal opens a PR), commit <code>f851bb078</code> on <code>claude/stability-integrity-2026-12-03</code> makes the headline the first-parent distance and appends a shallow-clone caveat with the all-history count. Ran in a shallow worktree: "2 first-parent commit(s) … (shallow clone: the all-history count, 8, …)". Issue #10902. Close when the PR merges.</p>
+<p>Re-measured: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/session-start-coord-sweep.sh"><code>scripts/session-start-coord-sweep.sh</code></a> on main <a href="https://github.com/litlfred/qou/commit/7d3442341"><code>7d3442341</code></a> still prints <code>git log HEAD..origin/main | wc -l</code>. Under the 2026-12-03 standing ruling (a new proposal opens a PR), commit <a href="https://github.com/litlfred/qou/commit/f851bb078"><code>f851bb078</code></a> on <code>claude/stability-integrity-2026-12-03</code> makes the headline the first-parent distance and appends a shallow-clone caveat with the all-history count. Ran in a shallow worktree: "2 first-parent commit(s) … (shallow clone: the all-history count, 8, …)". <a href="https://github.com/litlfred/qou/issues/10902">Issue #10902</a>. Close when the PR merges.</p>
 <h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
 <p>Closed as completed. The bean's own close condition ("Close when the PR merges", branch claude/stability-integrity-2026-12-03) is met: that branch is <a href="https://github.com/litlfred/qou/pull/10915">https://github.com/litlfred/qou/pull/10915</a>, merged 2026-12-03T13:42:43Z. It changes the coord-sweep headline to the first-parent count with a shallow-clone caveat, the script change this bean left open on 2026-11-22.</p>
 

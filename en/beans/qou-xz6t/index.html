@@ -1215,26 +1215,26 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>, PR #5113 (+ policy PR #5108).</p>
+<p>Branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>, <a href="https://github.com/litlfred/qou/pull/5113">PR #5113</a> (+ policy <a href="https://github.com/litlfred/qou/pull/5108">PR #5108</a>).</p>
 <p><strong>Opened late — recording unclaimed work.</strong> This session did durable work across two repos before a session milestone existed; per AGENTS.md §work-plan that omission is reported, not hidden. Beans touched are listed below.</p>
 <h2>Delivered</h2>
 <ul>
-<li><strong>Policy (PR #5108):</strong> standing <strong>stalled-claim takeover</strong> rule — a bean <code>in-progress</code> whose backing branch has had no commit for >3h is presumed abandoned and may be taken over. Scoped hard: applies ONLY to a branch backing a <em>live in-progress bean</em>, never to the ~4,400 long-idle <code>claude/*</code> branches. Guardrails: confirm staleness (no newer PR activity / no in-flight CI), re-claim with a handoff note + the stale branch's last SHA, continue from that tip or main, never force-push a sibling's branch. AGENTS.md §2 + <code>local/todo-manager</code> §Stalled-claim takeover.</li>
-<li><strong><code>qou-mtcx</code> closed</strong> (first application of the policy): stale a week, no live branch, 0 open PRs. All 15 MarkovTraceContext descendants verified — 4 already generic, 4 legitimately ℝ, 7 ports already landed. Compiles ok=5 / ok / ok.</li>
-<li><strong><code>qou-3bcc</code> closed:</strong> both §3b conjecture classes already generic (<code>[Ring R]</code>, <code>[CommRing R]</code>); compile ok=1.</li>
+<li><strong>Policy (<a href="https://github.com/litlfred/qou/pull/5108">PR #5108</a>):</strong> standing <strong>stalled-claim takeover</strong> rule — a bean <code>in-progress</code> whose backing branch has had no commit for >3h is presumed abandoned and may be taken over. Scoped hard: applies ONLY to a branch backing a <em>live in-progress bean</em>, never to the ~4,400 long-idle <code>claude/*</code> branches. Guardrails: confirm staleness (no newer PR activity / no in-flight CI), re-claim with a handoff note + the stale branch's last SHA, continue from that tip or main, never force-push a sibling's branch. AGENTS.md §2 + <code>local/todo-manager</code> §Stalled-claim takeover.</li>
+<li><strong><a href="../qou-mtcx/"><code>qou-mtcx</code></a> closed</strong> (first application of the policy): stale a week, no live branch, 0 open PRs. All 15 MarkovTraceContext descendants verified — 4 already generic, 4 legitimately ℝ, 7 ports already landed. Compiles ok=5 / ok / ok.</li>
+<li><strong><a href="../qou-3bcc/"><code>qou-3bcc</code></a> closed:</strong> both §3b conjecture classes already generic (<code>[Ring R]</code>, <code>[CommRing R]</code>); compile ok=1.</li>
 <li><strong>Triage tables</strong> written into the five empty cluster beans (<code>oc4v</code>, <code>r7qm</code>, <code>e4ri</code>, <code>xbyp</code>, <code>q7cm</code>) using the canonical folio-assistant content checkers — the gap that let two completed beans sit open.</li>
-<li><strong><code>QChebyshevFunction</code>:</strong> top CANDIDATE <strong>adjudicated and refuted</strong> — its ℝ is legitimately archimedean (Λ_q is a <code>Real.rpow</code> weight; the <code>N m ≤ X</code> cut-off is an ordering). Added the missing §7c banner instead of a wrong port; retracted my own CANDIDATE call in <code>qou-e4ri</code>.</li>
+<li><strong><code>QChebyshevFunction</code>:</strong> top CANDIDATE <strong>adjudicated and refuted</strong> — its ℝ is legitimately archimedean (Λ_q is a <code>Real.rpow</code> weight; the <code>N m ≤ X</code> cut-off is an ordering). Added the missing §7c banner instead of a wrong port; retracted my own CANDIDATE call in <a href="../qou-e4ri/"><code>qou-e4ri</code></a>.</li>
 <li><strong><code>DepthStratifiedFrobeniusReciprocity</code>:</strong> genuine MIXED → <strong>split</strong> per §7c. Algebraic half wall-side <strong>FAIL → PASS</strong>; new archimedean sibling holds the decimal variance records. Both compile ok=1.</li>
-<li><strong>Orphan-gate fix:</strong> prepare-merge caught that the split added a module nothing imported (<code>lean-orphan-gate</code> exit 1). Registered in <code>QOU.lean</code>; the sibling pulls the algebraic module in transitively, and <code>QChebyshevFunction</code> explicitly — so all three are now built, <strong>shrinking</strong> the qou-orph backlog rather than growing it.</li>
+<li><strong>Orphan-gate fix:</strong> prepare-merge caught that the split added a module nothing imported (<code>lean-orphan-gate</code> exit 1). Registered in <code>QOU.lean</code>; the sibling pulls the algebraic module in transitively, and <code>QChebyshevFunction</code> explicitly — so all three are now built, <strong>shrinking</strong> the <a href="../qou-orph/">qou-orph</a> backlog rather than growing it.</li>
 </ul>
 <h2>Environment note (useful to the next agent)</h2>
-<p>Lean is provisioned in this sandbox despite <code>release.lean-lang.org</code> returning 403: elan installed from the GitHub release <strong>asset</strong> CDN, compiler vendored via <code>scripts/lean-toolchain-cache-restore.sh</code>, Mathlib oleans via <code>scripts/lean-cache-restore.sh</code> (6990 mathlib + 942 QOU oleans). Any shell needs only <code>export PATH="$HOME/.elan/bin:$PATH"</code>. <strong>Never <code>lake build</code>/<code>env</code>/<code>update</code></strong> — <code>.lake/packages/mathlib</code> has no <code>.git</code>, so a dep-resolving lake call would wipe the restore. Use <code>scripts/lean-direct-cone.sh</code>.</p>
+<p>Lean is provisioned in this sandbox despite <code>release.lean-lang.org</code> returning 403: elan installed from the GitHub release <strong>asset</strong> CDN, compiler vendored via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-toolchain-cache-restore.sh"><code>scripts/lean-toolchain-cache-restore.sh</code></a>, Mathlib oleans via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-cache-restore.sh"><code>scripts/lean-cache-restore.sh</code></a> (6990 mathlib + 942 QOU oleans). Any shell needs only <code>export PATH="$HOME/.elan/bin:$PATH"</code>. <strong>Never <code>lake build</code>/<code>env</code>/<code>update</code></strong> — <code>.lake/packages/mathlib</code> has no <code>.git</code>, so a dep-resolving lake call would wipe the restore. Use <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a>.</p>
 <h2>Trap recorded</h2>
-<p><code>lean-vacuity-axiom-audit.ts</code> run <strong>diff-scoped rewrites</strong> <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> with only the scanned files (−3,743 lines), destroying the corpus record. Reverted here; do not commit that side effect.</p>
+<p><code>lean-vacuity-axiom-audit.ts</code> run <strong>diff-scoped rewrites</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> with only the scanned files (−3,743 lines), destroying the corpus record. Reverted here; do not commit that side effect.</p>
 <h2>Forward arc — NOT re-beaned (already covered)</h2>
-<p>The remaining work already has beans; no new ones were created (see the §Check-before-you-create history). Live options, each with the triage table now attached: <code>qou-q7cm</code> (2 large MIXED splits), <code>qou-e4ri</code> (<code>JonesMarkovWenzl</code> 26 codeℝ), <code>qou-xbyp</code> (<code>MagicNumbersFromQ</code> 24, highest false-positive risk — mass domain legitimately expects real-positive), <code>qou-oc4v</code> (2 remaining CANDIDATEs), <code>qou-r7qm</code> (smallest), and structurally <code>qou-kljb</code> (795 modules never built).</p>
+<p>The remaining work already has beans; no new ones were created (see the §Check-before-you-create history). Live options, each with the triage table now attached: <a href="../qou-q7cm/"><code>qou-q7cm</code></a> (2 large MIXED splits), <a href="../qou-e4ri/"><code>qou-e4ri</code></a> (<code>JonesMarkovWenzl</code> 26 codeℝ), <a href="../qou-xbyp/"><code>qou-xbyp</code></a> (<code>MagicNumbersFromQ</code> 24, highest false-positive risk — mass domain legitimately expects real-positive), <a href="../qou-oc4v/"><code>qou-oc4v</code></a> (2 remaining CANDIDATEs), <a href="../qou-r7qm/"><code>qou-r7qm</code></a> (smallest), and structurally <a href="../qou-kljb/"><code>qou-kljb</code></a> (795 modules never built).</p>
 <h2>2026-09-06 — COMPLETED: every deliverable verified landed, every successor owned</h2>
-<p>Checked while descending <code>scripts/bean-staleness-triage.py</code>. This milestone has
+<p>Checked while descending <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a>. This milestone has
 <code>updated_at == created_at</code> (2026-08-15) — never touched after it was opened —
 and has sat <code>in-progress</code> for three weeks. Verified rather than assumed:</p>
 <table>
@@ -1246,15 +1246,15 @@ and has sat <code>in-progress</code> for three weeks. Verified rather than assum
 </thead>
 <tbody>
 <tr>
-<td>stalled-claim takeover policy (PR #5108)</td>
-<td><strong>landed</strong> — <code>AGENTS.md</code> ×2, <code>.claude/skills/local/todo-manager.md</code> ×1</td>
+<td>stalled-claim takeover policy (<a href="https://github.com/litlfred/qou/pull/5108">PR #5108</a>)</td>
+<td><strong>landed</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> ×2, <code>.claude/skills/local/todo-manager.md</code> ×1</td>
 </tr>
 <tr>
-<td><code>qou-mtcx</code> closed</td>
+<td><a href="../qou-mtcx/"><code>qou-mtcx</code></a> closed</td>
 <td><strong><code>completed</code></strong></td>
 </tr>
 <tr>
-<td><code>qou-3bcc</code> closed</td>
+<td><a href="../qou-3bcc/"><code>qou-3bcc</code></a> closed</td>
 <td><strong><code>completed</code></strong></td>
 </tr>
 </tbody>
@@ -1269,7 +1269,7 @@ qou-oc4v  todo          qou-r7qm  todo
 disposition this milestone recorded. Nothing here is waiting on anything.</p>
 <p><strong>One caution in this bean is still current and worth keeping visible</strong> — the
 note that a diff-scoped <code>lean-vacuity-axiom-audit.ts</code> run <em>"rewrites
-<code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> with only the scanned
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> with only the scanned
 files (−3,743 lines), destroying the corpus record."</em> Independently confirmed
 today: a partial scan now <strong>refuses</strong> to write that file, printing <em>"a partial
 scan would overwrite it with a smaller count that reads as a clean corpus"</em>, so

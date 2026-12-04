@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T00:36:10Z">2026-08-11 00:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T18:10:00Z">2026-11-15 18:10 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ defined in FigureEightVolume.lean), not the Whitehead link.  So this epic is
 NOT redundant.</p>
 <p>But its MACHINERY is already on main, generically, in QOU/MathlibExt/: six
 Gaussian* files, CompositeEulerMaclaurin, CorrectedTrapezoid, TrapezoidRule.
-qou-shrp learned this the expensive way -- it rebuilt a weaker first-order
+<a href="../qou-shrp/">qou-shrp</a> learned this the expensive way -- it rebuilt a weaker first-order
 Euler-Maclaurin rule nine days after the composite one landed, and the lane had
 ALREADY applied it to the same function (logSinc = phi - log 2).</p>
 <p>STANDING RULE for every remaining brick, before writing a line:
@@ -1235,10 +1235,10 @@ grep -rln "" folio/quantum-observable-universe/lean/QOU/MathlibExt/ <br>
 folio/quantum-observable-universe/lean/QOU/Knot/
 "I checked what landed since my fork point" is NOT the corpus-grep checklist --
 it cannot see a file that has been on main for nine days.
-Audit: docs/audits/2026-08-19-qou-shrp-duplicated-corpus-euler-maclaurin.md</p>
+Audit: docs/audits/2026-08-19-<a href="../qou-shrp/">qou-shrp</a>-duplicated-corpus-euler-maclaurin.md</p>
 <p>CROSS-REFERENCE 2026-08-19 -- A SECOND WHITEHEAD-LINK VC PROGRAM EXISTS, and
 this epic is its natural partner rather than a duplicate.</p>
-<p>QOU/Knot/WhiteheadVolumeConjecture.lean   (beans qou-t2sc / qou-dw20 / qou-1gkf)
+<p>QOU/Knot/WhiteheadVolumeConjecture.lean   (beans <a href="../qou-t2sc/">qou-t2sc</a> / <a href="../qou-dw20/">qou-dw20</a> / <a href="../qou-1gkf/">qou-1gkf</a>)
 QOU/Knot/WhiteheadSaddleClausen.lean      (825 lines, SORRY-FREE)</p>
 <p>They take van der Veen's Lemma-1 POSITIVE-sum route and have the MAGNITUDE:
 whitehead_vc_innerSum_half -- the inner sum sum_k S_{n,k} at the slice
@@ -1249,11 +1249,11 @@ VdVWhiteheadLemma4 -- which still has NO INSTANCE anywhere in the corpus.</p>
 <p>THE GAP BETWEEN THE TWO ENDS IS EXACTLY LEMMA 4: non-cancellation of the phased
 outer sum sum_n (2n+1) chi_{N,n}^{-1} (sum_k S_{n,k}).  Discharging it joins the
 two halves into the VC for J_N(W) proper.  So this epic is OPEN and WORTH DOING;
-coordinate with qou-t2sc before extending either side.</p>
+coordinate with <a href="../qou-t2sc/">qou-t2sc</a> before extending either side.</p>
 <p>CAUTION for whoever picks this up: their theorem NAMED whitehead_volume_conjecture
 is not the VC for J_N(W).  It assumes hk : kashaev N = whiteheadInnerSum N ((N-1)/2),
 so it is about the inner sum at one slice.  Their docstring is honest about this
-("placeholder link", bean qou-1gkf tracks the fix); the name alone is not.
+("placeholder link", bean <a href="../qou-1gkf/">qou-1gkf</a> tracks the fix); the name alone is not.
 Audit: docs/audits/2026-08-19-volume-conjecture-work-overlap-sweep.md</p>
 <p>PROGRESS 2026-08-19 -- THE OPEN PROBLEM IS NARROWED (sorry-free, no proof claimed).</p>
 <p>QOU/Knot/WhiteheadLowerRate.lean.  The upper half of the VC is ALREADY CLOSED
@@ -1272,7 +1272,7 @@ vol_borromean_half_pos              -- via Cl_2_pi_div_two_pos</p>
 <p>All sorry-free; axioms [propext, Classical.choice, Quot.sound].</p>
 <p>NO INSTANCE EXISTS for either class.  This does not prove Lemma 4 and does not
 close the epic; it relocates the open problem to the weakest form that suffices,
-which is also the form the sibling programme (qou-t2sc, WhiteheadSaddleClausen)
+which is also the form the sibling programme (<a href="../qou-t2sc/">qou-t2sc</a>, WhiteheadSaddleClausen)
 is closest to -- it already has the inner sum at the saddle slice attaining 4G,
 and what remains there is non-cancellation of the outer phased n-sum.</p>
 <p>NEXT: the outer-sum non-cancellation.  The phase is QUADRATIC in n
@@ -1283,12 +1283,12 @@ GaussianTailBound, GaussianSumBound, GaussianTiltedSum, GaussianThetaSum,
 GaussianShearIntegral).  ASSEMBLE, do not build: grep MathlibExt/ first.
 Ledger: docs/coordination/whitehead-link-volume-conjecture-join.md</p>
 <p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: formalize vdV Lemma 4 (Fresnel/erfc non-cancellation) — discharge VdVWhiteheadLemma4</p>
-<p>CORRECTION 2026-08-19 to my own scoping note above.  I reported qou-vy77 as
+<p>CORRECTION 2026-08-19 to my own scoping note above.  I reported <a href="../qou-vy77/">qou-vy77</a> as
 "the only thing between the corpus and the Whitehead-link VC".  That is
 OVERSTATED.  The remaining bricks are THREE, not one:</p>
-<p>qou-vy77  L4-2  vdV Lemma 2a/2b -- the Gaussian window (sum -> integral)
-qou-kc8h  L4-3  far-sum kill
-qou-epy2  L4-5  Gaussian sum/integral cell comparison</p>
+<p><a href="../qou-vy77/">qou-vy77</a>  L4-2  vdV Lemma 2a/2b -- the Gaussian window (sum -> integral)
+<a href="../qou-kc8h/">qou-kc8h</a>  L4-3  far-sum kill
+<a href="../qou-epy2/">qou-epy2</a>  L4-5  Gaussian sum/integral cell comparison</p>
 <p>(L4-1 redundant, L4-4 landed, L4-6 supplied+obviated.)  What IS true is that the
 limit integral's VALUE, the majorant rate, the inner-sum saddle and the
 one-sided narrowing are all in hand; the three above are the sum-to-integral
@@ -1303,13 +1303,13 @@ LITERATURE; what is open HERE is its formalization.  Do not describe this epic
 as an open mathematical problem -- it is an open formalization of a published
 theorem, with three corrected-spec bricks remaining.</p>
 <h2>2026-11-15 — update (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
-<p>Reduction landed: <code>vdVWhiteheadLemma4_of_gaussianModel [WhiteheadOuterGaussianModel] : VdVWhiteheadLemma4</code> (p=2) in <code>QOU/Knot/WhiteheadLemma4Reduction.lean</code>, plus general <code>norm_tsum_cgaussTerm_ge</code> (Poisson, chirped Gaussian non-cancellation) in <code>QOU/MathlibExt/ComplexGaussianSumNonCancellation.lean</code>. Both sorry-free. Remaining open input is the phase-free carrier <code>WhiteheadOuterGaussianModel</code>: Σ_{n&#x3C;N}|w_N(n)−A_N e^{−π(n−N/2)²/(2N)}| ≤ A_N√N/4 with w_N(n)=(2n+1)Σ_k S_{n,k}. Numerically ratio 0.070→0.015 for N=20..320 (∝N^{-1/2}). Next: vdV Lemma 2a/2b window + log-concave tails (qou-vy77, qou-kc8h).</p>
+<p>Reduction landed: <code>vdVWhiteheadLemma4_of_gaussianModel [WhiteheadOuterGaussianModel] : VdVWhiteheadLemma4</code> (p=2) in <code>QOU/Knot/WhiteheadLemma4Reduction.lean</code>, plus general <code>norm_tsum_cgaussTerm_ge</code> (Poisson, chirped Gaussian non-cancellation) in <code>QOU/MathlibExt/ComplexGaussianSumNonCancellation.lean</code>. Both sorry-free. Remaining open input is the phase-free carrier <code>WhiteheadOuterGaussianModel</code>: Σ_{n&#x3C;N}|w_N(n)−A_N e^{−π(n−N/2)²/(2N)}| ≤ A_N√N/4 with w_N(n)=(2n+1)Σ_k S_{n,k}. Numerically ratio 0.070→0.015 for N=20..320 (∝N^{-1/2}). Next: vdV Lemma 2a/2b window + log-concave tails (<a href="../qou-vy77/">qou-vy77</a>, <a href="../qou-kc8h/">qou-kc8h</a>).</p>
 <h2>2026-11-15 — completed (owner tap "Close all four")</h2>
 <p>The Whitehead link volume conjecture is proved unconditionally in Lean:
 <code>QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture</code>
 (<code>QOU/Knot/WhiteheadVolumeConjectureUnconditional.lean</code>), via
 <code>instance vdVWhiteheadLemma4_holds</code> and <code>instance whiteheadInnerGaussianModel</code>
-(<code>QOU/Knot/WhiteheadInnerGaussianProof.lean</code>). Commit d67ea11bef, PR #7913.
+(<code>QOU/Knot/WhiteheadInnerGaussianProof.lean</code>). Commit d67ea11bef, <a href="https://github.com/litlfred/qou/pull/7913">PR #7913</a>.
 <code>#print axioms</code>: propext, Classical.choice, Quot.sound only. Scope: J_N(W) is
 van der Veen's Lemma 1 sum formula (cited). Deriving that formula is now open
 work, tracked separately (owner asked 2026-11-15T18:09Z).</p>

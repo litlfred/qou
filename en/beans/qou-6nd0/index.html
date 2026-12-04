@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T09:51:39Z">2026-08-09 09:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:27Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED. Follows qou-gjkv (wave5).
+<p>Branch: claude/anchor-followups-2026-08-08. CLAIMED. Follows <a href="../qou-gjkv/">qou-gjkv</a> (wave5).
 Adjudicating the 57 VALUES the wave classified and reverted. Sign flips first.</p>
 <h2>FLIP 1 of 3 — delta-lambda-jsj-phase3 — ADJUDICATED: not C->D at all</h2>
 <p>Regenerated, diffed, reverted (diff saved to scratchpad/flip1.diff). The move is
@@ -1253,7 +1253,7 @@ negligible."</p>
 <p>Meson EM correction switched from the 2-term truncation <code>(3q^2-1)/(2q^2)</code> (==
 <code>1 + hbar_q - hbar_q^2/2</code>) to the FULL series <code>1 + log(1+hbar_q)</code>.
 46.80 -> 102.86 ppb on ratio^2. Still MEETS L2 (target 263.6 ppb on the ratio,
-full series 51.43, margin 5.13x). qou-v6oz is DISSOLVED: <code>(3q^2-1)/(2q^2)</code> is
+full series 51.43, margin 5.13x). <a href="../qou-v6oz/">qou-v6oz</a> is DISSOLVED: <code>(3q^2-1)/(2q^2)</code> is
 not the physical object, it is where the series was stopped.</p>
 <h2>NEXT, in order</h2>
 <ol>
@@ -1263,7 +1263,7 @@ not the physical object, it is where the series was stopped.</p>
 <code>cross_anchor_analysis.candidate_swing_abs</code> moved 4.06e+03).</li>
 <li>The other 54, q0-field first per the lesson above.</li>
 <li><strong>WIRE THE WRITHE TERM</strong> — the second half of the owner directive. Bean
-qou-c6gx recorded it as "REAL but negligible ... should still be wired in for
+<a href="../qou-c6gx/">qou-c6gx</a> recorded it as "REAL but negligible ... should still be wired in for
 rigour": the normalisation <code>S_hat = S*(1-h)^((e-n)/2)</code>, Lean-proved SORRY-FREE
 in <code>QOU/QBeta/WritheNormalisation.lean</code> (<code>writhe_factor_sq</code>,
 <code>writhe_factor_unique_up_to_sign</code> — base AND exponent derived). VERIFIED
@@ -1273,10 +1273,10 @@ Negligible is exactly the case the directive covers.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR litlfred/qou#8222)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8222">litlfred/qou#8222</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code>, scriptCommitSha <code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<a href="https://github.com/litlfred/qou/commit/95ddc04a72f67a43b1ccf1d77e08572625847a9b"><code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/4ed1888aba96f0c3e837a57c93b666bdd892604e"><code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>calugareanu_self_linking_sub_twist_eq_writhe</code>, <code>calugareanu_twist_zero_iff_eq_writhe</code>, and <code>calugareanu_writhe_sign_flip_diff</code> in <code>QOU/Topological/RibbonWritheHolonomy.lean</code>, verified by 80-dps mpmath probe <code>keystone_writhe_ramified_stokes_ladder_probe.py</code> (<code>scriptHash: 75539ba8f436</code>).</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>

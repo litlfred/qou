@@ -1215,13 +1215,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Refines <code>qou-qpj9</code> (meson-binding braid gate)</h2>
-<p>The meson-binding braid gate (<code>qou-qpj9</code>, J/ψ attack PR #4608) was
+<h2>Refines <a href="../qou-qpj9/"><code>qou-qpj9</code></a> (meson-binding braid gate)</h2>
+<p>The meson-binding braid gate (<a href="../qou-qpj9/"><code>qou-qpj9</code></a>, J/ψ attack <a href="https://github.com/litlfred/qou/pull/4608">PR #4608</a>) was
 re-attacked on the <strong>D meson</strong> <code>c̄u</code> (1864.84 MeV) via the symbolic
 gg→c̄c operator-selection route (owner redirection). Result: <strong>honest
 negative</strong>, sharpened to a precise missing datum. Full analysis:
 <a href="../docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md"><code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code></a>,
-PR #4614, sorry-free Lean <code>MesonFluxTubeReduction.lean</code>.</p>
+<a href="https://github.com/litlfred/qou/pull/4614">PR #4614</a>, sorry-free Lean <code>MesonFluxTubeReduction.lean</code>.</p>
 <h2>The two obstructions found</h2>
 <ol>
 <li>
@@ -1261,9 +1261,9 @@ THEN check once against <code>m_D</code>. Do NOT hand-pick a braid to hit 1865.<
 <p>Live corpus inconsistency: charm assigned <strong>T(2,5)</strong>
 (<code>knot-formula-table-table2-data.md</code> row 11) vs <strong>T(2,7)</strong>
 (<code>knot-notation-convention-table1-data.md</code> row 9). Resolve independently.</p>
-<h2>2026-08-24 — one of the two obstructions you inherit is PHANTOM; and σ may be the grading (PR #5659)</h2>
+<h2>2026-08-24 — one of the two obstructions you inherit is PHANTOM; and σ may be the grading (<a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a>)</h2>
 <p>This bean inherits both obstructions from
-<code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code>. <strong>Obstruction 2's
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md"><code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code></a>. <strong>Obstruction 2's
 charm-ambiguity half is not real</strong>, and the "precise missing datum" may already be
 in the corpus.</p>
 <p><strong>1. There is no charm T(2,5)-vs-T(2,7) corpus inconsistency.</strong> Both tables say
@@ -1286,12 +1286,12 @@ projecting to <code>Multiset ℕ</code>.</p>
 — a pattern is not a derivation. But it reframes the work from <em>derive a missing
 grading</em> to <em>decide whether the existing one is it, and stop the dictionary
 dropping it</em>.</p>
-<p>Lean docstrings in <code>MesonFluxTubeReduction.lean</code> corrected on PR #5659;
+<p>Lean docstrings in <code>MesonFluxTubeReduction.lean</code> corrected on <a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a>;
 <code>D_charm7_crossing_collides_etaPhi</code> kept (true arithmetic, 7+3 = 5+5) but demoted
 from corpus-fact to counterfactual-robustness remark.</p>
 <h2>Correcting my own note from earlier today — σ CANNOT be T₃ as documented</h2>
 <p>The note above says σ "may be the grading" and treats the overload as undecided.
-<strong>Too generous; corrected on a second pass</strong> (same branch, PR #5659).</p>
+<strong>Too generous; corrected on a second pass</strong> (same branch, <a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a>).</p>
 <p><code>knot-notation-convention.md</code> states, two consecutive sentences apart:</p>
 <blockquote>
 <p>"The superscript distinguishes a particle from its antiparticle via <strong>mirror
@@ -1360,7 +1360,7 @@ flavour (charm number vs strangeness) — is what a global separation needs.
 <p><strong>Re-scope this bean to that third grade</strong>, or close it in favour of whichever
 bean owns <code>MesonOperatorSelectionT3</code>. Do not re-derive T₃.</p>
 <h3>Unaffected</h3>
-<p>The two other findings from PR #5659 stand and are independent of σ:
+<p>The two other findings from <a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a> stand and are independent of σ:
 <code>𝔡</code> is given two incompatible knots (<code>T_{2,3}^σ</code> vs "the three-twist knot <code>5₂</code>";
 <code>lepton-meson-torus-knot-dictionary.lean:27</code> <code>pion: ū(3)+d(3)=6</code> settles it at 3
 crossings), and <code>𝔎_μ</code> is called amphichiral when the cinquefoil <code>5₁</code> is chiral.</p>
@@ -1376,13 +1376,13 @@ the fifth instance of that error class this session, and the second in this bean
 <p>with the docstring: <em>"…but the ordered content IS injective. Keeping the
 quark/antiquark orientation (the 'bar' — itself topological strand-orientation
 data, not a fit) separates D̄⁰ (−5,+3) from K⁰ (+3,−5). The residual collision is
-an artefact of the <strong>symmetric-multiset</strong> content model of #4614, not of the
+an artefact of the <strong>symmetric-multiset</strong> content model of <a href="https://github.com/litlfred/qou/issues/4614">#4614</a>, not of the
 physics; the bar resolves it."</em></p>
 <p>Checked by hand over all five mesons — <code>π (−3,−3)</code>, <code>K (−3,−5)</code>,
 <code>η/φ (+5,−5)</code>, <code>D̄⁰ (−5,+3)</code>, <code>K⁰ (+3,−5)</code> — all distinct. The multiset forgets
 which constituent is the antiquark; the ordered pair does not, and that ordering
 is topological (strand orientation), not fitted.</p>
-<h2>So this bean is CLOSEABLE, and the one live gap is qou-qpj9's original one</h2>
+<h2>So this bean is CLOSEABLE, and the one live gap is <a href="../qou-qpj9/">qou-qpj9</a>'s original one</h2>
 <p>The selection problem is fully solved in Lean: <code>T3_charm_ne_strange</code>,
 <code>graded_D_kaon_distinct</code>, <code>gradedContent_injective_on_dictionary</code>, and
 <code>orderedContent_injective</code> for the full five-meson set.</p>
@@ -1399,9 +1399,9 @@ with <strong>deliberately no instance</strong> (§3b-tax):</p>
 </code></pre>
 <p>— <strong>the mass datum is provably not a function of <code>(n,T₃)</code>.</strong> The <code>(n,T₃)</code> content
 is <code>Vol = 0</code> torus-carrier data; the mass needs a genuinely hyperbolic braid at
-<code>H₃(q)</code>. That is Obstruction A of <code>qou-qpj9</code>, i.e. exactly where the whole
+<code>H₃(q)</code>. That is Obstruction A of <a href="../qou-qpj9/"><code>qou-qpj9</code></a>, i.e. exactly where the whole
 investigation started, now Lean-characterised instead of merely asserted.</p>
-<p><strong>Recommend closing this bean</strong> in favour of <code>qou-qpj9</code> (and whichever bean owns
+<p><strong>Recommend closing this bean</strong> in favour of <a href="../qou-qpj9/"><code>qou-qpj9</code></a> (and whichever bean owns
 <code>MesonOperatorSelectionT3</code>). Nothing in the T₃ direction is open. Do not
 re-derive T₃, and do not chase a third flavour grade.</p>
 <h3>Sharpening where Obstruction A actually lives (same session, precision note)</h3>
@@ -1425,9 +1425,9 @@ the braid whose volume the mass law reads.</p>
 missing invariant" (there is none missing) and must not be a search for a braid
 that lands on <code>m_D</code> (that is the per-state fit the J/ψ attack already recorded as
 worthless). It has to <em>derive</em> the content → braid map, then check once.</p>
-<p>2026-09-03 (qou-bsu0): own body recommends closing in favour of qou-qpj9. Closure left to the owner.</p>
-<p>Completed 2026-09-03 on owner decision (session qou-ggdk): own body — nothing in the T₃ direction is open; the live object is qou-qpj9 (content→hyperbolic-braid map).</p>
-<p>Closed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): nothing in the T3 direction is open; the live carrier is qou-qpj9.</p>
+<p>2026-09-03 (<a href="../qou-bsu0/">qou-bsu0</a>): own body recommends closing in favour of <a href="../qou-qpj9/">qou-qpj9</a>. Closure left to the owner.</p>
+<p>Completed 2026-09-03 on owner decision (session <a href="../qou-ggdk/">qou-ggdk</a>): own body — nothing in the T₃ direction is open; the live object is <a href="../qou-qpj9/">qou-qpj9</a> (content→hyperbolic-braid map).</p>
+<p>Closed 2026-09-03 on owner authorisation (session <a href="../qou-ggdk/">qou-ggdk</a>, <a href="https://github.com/litlfred/qou/pull/6519">PR #6519</a>): nothing in the T3 direction is open; the live carrier is <a href="../qou-qpj9/">qou-qpj9</a>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T22:05:00Z">2026-08-07 22:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:07:05Z">2026-09-26 11:07 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <h2>Why this bean exists</h2>
 <p><code>QOU/QBeta/FiveTwoLevelSevenLadder.lean</code> proves the three level-7 numerators
 <strong>from nine hypotheses</strong>, with <code>L</code> abstract. Those hypotheses were, until now,
-only prose inside <code>qou-fivt</code> — not a tracked gap. They are the concrete remaining
+only prose inside <a href="../qou-fivt/"><code>qou-fivt</code></a> — not a tracked gap. They are the concrete remaining
 Lean work, so they get their own bean.</p>
 <p><strong>All nine are verified true</strong> against the real Rogers <code>L</code> at the actual <code>wₖ</code>
 (residuals <code>≤ 3.4e-41</code>), so none is vacuous. What is missing is <em>proof</em>.</p>
@@ -1245,9 +1245,9 @@ after rewriting <code>1 − (1 − x) = x</code>. All four points lie in <code>(
 <h3>2. Inversion ×1 and Landen ×3 — real analysis, not yet in the corpus</h3>
 <p><code>hinv1</code>: <code>L x + L(1/x) = 2·L1</code> for <code>x > 1</code>.
 <code>hlan1/2/3</code>: <code>L x + L(x/(x−1)) = 0</code> for <code>x &#x3C; 0</code>.</p>
-<p>Verified on <strong>generic</strong> points (<code>qou-fivt</code>, gate G1), not just our <code>wₖ</code> — so they
+<p>Verified on <strong>generic</strong> points (<a href="../qou-fivt/"><code>qou-fivt</code></a>, gate G1), not just our <code>wₖ</code> — so they
 are the standard extensions, not coincidences. Neither is in Mathlib (see
-<code>qou-mlbg</code>: Mathlib has no <code>Li₂</code> at all). Each is a one-variable identity
+<a href="../qou-mlbg/"><code>qou-mlbg</code></a>: Mathlib has no <code>Li₂</code> at all). Each is a one-variable identity
 provable the same way <code>LiTwo_reflection'</code> is — constancy of a derivative — so the
 corpus's existing proof is the template.</p>
 <h3>3. The five-term relation ×3 — the real work</h3>
@@ -1272,7 +1272,7 @@ point. Keep the two facts separate when discharging.</li>
 <ul>
 <li><code>QOU/QBeta/FiveTwoLevelSevenLadder.lean</code> — the four theorems taking these hypotheses</li>
 <li><code>QOU/Archimedean/DilogReflection.lean</code> — <code>LiTwo_reflection'</code>, the template and the input</li>
-<li><code>qou-fivt</code> (Routes 10–11), <code>qou-mlbg</code> (Mathlib has no <code>Li₂</code>)</li>
+<li><a href="../qou-fivt/"><code>qou-fivt</code></a> (Routes 10–11), <a href="../qou-mlbg/"><code>qou-mlbg</code></a> (Mathlib has no <code>Li₂</code>)</li>
 </ul>
 <hr>
 <h2>⚠ CORRECTION 2026-08-07 — item 2 was wrong, and two of the hypotheses are FALSE</h2>
@@ -1402,7 +1402,7 @@ off <code>[−1,1]</code>.</strong> This lane found it; nobody has swept the res
 </ul>
 <hr>
 <h2>2026-08-07 (later) — the five-term instances are PROVED genuine, and the gap Route 13 created is closed on paper</h2>
-<h3>Roast item 1 (<code>qou-rstq</code>) — discharged</h3>
+<h3>Roast item 1 (<a href="../qou-rstq/"><code>qou-rstq</code></a>) — discharged</h3>
 <p><code>hA</code>, <code>hB</code>, <code>hC</code> <strong>are</strong> genuine five-term instances. Checked twice, independently:</p>
 <ul>
 <li><strong>exact arithmetic</strong> in <code>ℚ(w)</code> — <code>qbeta_5two_route14_fiveterm_arguments_exact_probe.py</code>,
@@ -1460,7 +1460,7 @@ Rogers <code>L</code>.</strong></p>
 ×3" for Rogers <code>L</code>. Those are now free by construction. But identifying <code>extend</code>
 with the analytic continuation owes <strong><code>Li₂</code> inversion and <code>Li₂</code> Landen</strong> — the
 same two classical facts, one level down, and Mathlib has no <code>Li₂</code> at all
-(<code>qou-mlbg</code>).</p>
+(<a href="../qou-mlbg/"><code>qou-mlbg</code></a>).</p>
 <p>That is a smaller and far better-defined debt than four unproved hypotheses. It
 is still a debt. <strong>Nothing downstream should read <code>extend</code> as "the dilogarithm".</strong></p>
 <h3>A gate that caught its own author</h3>
@@ -1572,8 +1572,8 @@ this session a side condition was added by reflex and turned out unnecessary</st
 <p><strong>Eleven of twelve are discharged. The level-7 numerators now rest on exactly one
 unproved input: Abel's five-term relation on <code>(0,1)</code>.</strong></p>
 <p>That is the whole remaining gap on this branch of the chain. It does not close
-the sum rule — <code>qou-trns</code>'s transport is still unformalized, and <code>extend</code> is
-still not identified with the analytic continuation in Lean (<code>qou-rstq</code> item 4,
+the sum rule — <a href="../qou-trns/"><code>qou-trns</code></a>'s transport is still unformalized, and <code>extend</code> is
+still not identified with the analytic continuation in Lean (<a href="../qou-rstq/"><code>qou-rstq</code></a> item 4,
 closed on paper by Route 15 but not in Lean).</p>
 <p><strong>Standing status, unchanged all session: the 5₂ sum rule is verified to 80 dps,
 unproved.</strong></p>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-on from PR #4822, which added <code>--scan-py</code> to
+<p>Follow-on from <a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a>, which added <code>--scan-py</code> to
 <a href="../computations/canonical_mass_status_guard.py"><code>computations/canonical_mass_status_guard.py</code></a>
 and left it <strong>opt-in</strong>.</p>
 <h2>Why opt-in rather than on</h2>
@@ -1228,7 +1228,7 @@ dated doc archive.</p>
 <h2>The work</h2>
 <p>Classify each hit below into one of:</p>
 <ol>
-<li><strong>stale live-status claim</strong> → fix the docstring (as #4822 did for
+<li><strong>stale live-status claim</strong> → fix the docstring (as <a href="https://github.com/litlfred/qou/issues/4822">#4822</a> did for
 <code>mass_table_comprehensive.py</code>);</li>
 <li><strong>legitimate §3 research / verification / deprecated-module self-description</strong>
 → add to <code>ALLOWLIST_SUBSTR</code>, or extend <code>NEGATED</code> / <code>COUNTERFACTUAL</code> if the
@@ -1246,29 +1246,29 @@ permitted. <strong>Do not rubber-stamp them from that audit alone</strong> — i
 <em>call sites</em>, and this is a different surface. Read each docstring.</p>
 <h2>Current hit list (2026-08-08)</h2>
 <ul>
-<li><code>computations/_li_2_q_util.py</code>:477 —  nucleon mass m_avg, and is +2.89 % high.  The correction is the</li>
-<li><code>computations/audit_delta_S_chain.py</code>:26 —  m_n/m_e = (Vol(ℬ_3)/ℏ_q²) · λ_scale_n + S(n)</li>
-<li><code>computations/audit_delta_S_chain.py</code>:27 —  m_p/m_e = (Vol(ℬ_3)/ℏ_q²) · λ_scale_p + S(p)</li>
-<li><code>computations/borromean_binding_recompute.py</code>:5 —  no m_e·Vol(𝓑₃)): every nucleus AND every nucleon mass flows from the same</li>
-<li><code>computations/borromean_volume_propagation_to_m_p.py</code>:20 —  If true → swapping in the correct Vol(𝓑₃) closes m_p entirely.</li>
-<li><code>computations/entanglement_emitted_energy.py</code>:15 —  Quantification. The proton mass is m_p = m_e · (Vol(𝓑₃)/ℏ_q²) · LW(q), where</li>
-<li><code>computations/gamma_gamma_pair_production_decomposition.py</code>:212 —  m_p = m_e · (Vol(𝓑₃)/ℏ_q²) · linking_weight_exact</li>
-<li><code>computations/lambda_scale_rd4_k_p_search.py</code>:5 —  so that <code>m_p/m_e = Vol(K_p)/ℏ_q²</code> directly (no λ_scale, no Skein).</li>
-<li><code>computations/lambda_scale_refinement_h4_correction_bring.py</code>:35 —  (a) canonical Wedderburn alone:         m_p ≈ 965 MeV  (+2.89%)</li>
-<li><code>computations/m_p_borromean_verification_50dps.py</code>:32 —  m_n^pred ≈ 966.71 MeV      (vs CODATA 939.57, ~2.9 % off)</li>
-<li><code>computations/m_p_borromean_verification_50dps.py</code>:110 —  (prop:flavor-split-substrate) then assigns m_p ≈ 965.4, m_n ≈ 966.7</li>
-<li><code>computations/m_p_borromean_verification_50dps.py</code>:111 —  (both +2.89 %), with the SPLIT ratio Δm/M_N matched to ~305 ppm.</li>
-<li><code>computations/m_qclt_approx.py</code>:22 —  The per-nucleon mass <code>m_e · vol_density_borromean</code> carries the **+2.89 %</li>
-<li><code>computations/mass_per_knot_density.py</code>:126 —  reading taken literally gives m_p ≈ 406 MeV (−56.7%); production's</li>
-<li><code>computations/mass_vol_density.py</code>:133 —  reading taken literally gives m_p ≈ 406 MeV (−56.7%); production's</li>
-<li><code>computations/per_knot_density_per_block_wiring.py</code>:38 —  of the +2.89 % m_p gap — RAW.  No tuning to m_p or B_AME.</li>
-<li><code>computations/qbeta/qbeta_ck_truncation_order_analysis.py</code>:17 —  3.47% m_p-pin swing, 2.98% cross-anchor</li>
-<li><code>computations/skein_proton_canonical.py</code>:11 —  m_p = m_e · [Vol(𝓑₃)/ℏ_q² · λ_p_scale + S(p)]</li>
-<li><code>computations/vol_density_per_block_wiring.py</code>:38 —  of the +2.89 % m_p gap — RAW.  No tuning to m_p or B_AME.</li>
-<li><code>computations/yekutieli_volume_join.py</code>:11 —  Production (m_p path):   m = m_e · Vol(𝓑₃)/ℏ_q² · linking_weight</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a>:477 —  nucleon mass m_avg, and is +2.89 % high.  The correction is the</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audit_delta_S_chain.py"><code>computations/audit_delta_S_chain.py</code></a>:26 —  m_n/m_e = (Vol(ℬ_3)/ℏ_q²) · λ_scale_n + S(n)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audit_delta_S_chain.py"><code>computations/audit_delta_S_chain.py</code></a>:27 —  m_p/m_e = (Vol(ℬ_3)/ℏ_q²) · λ_scale_p + S(p)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/borromean_binding_recompute.py"><code>computations/borromean_binding_recompute.py</code></a>:5 —  no m_e·Vol(𝓑₃)): every nucleus AND every nucleon mass flows from the same</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/borromean_volume_propagation_to_m_p.py"><code>computations/borromean_volume_propagation_to_m_p.py</code></a>:20 —  If true → swapping in the correct Vol(𝓑₃) closes m_p entirely.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/entanglement_emitted_energy.py"><code>computations/entanglement_emitted_energy.py</code></a>:15 —  Quantification. The proton mass is m_p = m_e · (Vol(𝓑₃)/ℏ_q²) · LW(q), where</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/gamma_gamma_pair_production_decomposition.py"><code>computations/gamma_gamma_pair_production_decomposition.py</code></a>:212 —  m_p = m_e · (Vol(𝓑₃)/ℏ_q²) · linking_weight_exact</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lambda_scale_rd4_k_p_search.py"><code>computations/lambda_scale_rd4_k_p_search.py</code></a>:5 —  so that <code>m_p/m_e = Vol(K_p)/ℏ_q²</code> directly (no λ_scale, no Skein).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lambda_scale_refinement_h4_correction_bring.py"><code>computations/lambda_scale_refinement_h4_correction_bring.py</code></a>:35 —  (a) canonical Wedderburn alone:         m_p ≈ 965 MeV  (+2.89%)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_borromean_verification_50dps.py"><code>computations/m_p_borromean_verification_50dps.py</code></a>:32 —  m_n^pred ≈ 966.71 MeV      (vs CODATA 939.57, ~2.9 % off)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_borromean_verification_50dps.py"><code>computations/m_p_borromean_verification_50dps.py</code></a>:110 —  (prop:flavor-split-substrate) then assigns m_p ≈ 965.4, m_n ≈ 966.7</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_borromean_verification_50dps.py"><code>computations/m_p_borromean_verification_50dps.py</code></a>:111 —  (both +2.89 %), with the SPLIT ratio Δm/M_N matched to ~305 ppm.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_qclt_approx.py"><code>computations/m_qclt_approx.py</code></a>:22 —  The per-nucleon mass <code>m_e · vol_density_borromean</code> carries the **+2.89 %</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_per_knot_density.py"><code>computations/mass_per_knot_density.py</code></a>:126 —  reading taken literally gives m_p ≈ 406 MeV (−56.7%); production's</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_vol_density.py"><code>computations/mass_vol_density.py</code></a>:133 —  reading taken literally gives m_p ≈ 406 MeV (−56.7%); production's</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_knot_density_per_block_wiring.py"><code>computations/per_knot_density_per_block_wiring.py</code></a>:38 —  of the +2.89 % m_p gap — RAW.  No tuning to m_p or B_AME.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_truncation_order_analysis.py"><code>computations/qbeta/qbeta_ck_truncation_order_analysis.py</code></a>:17 —  3.47% m_p-pin swing, 2.98% cross-anchor</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/skein_proton_canonical.py"><code>computations/skein_proton_canonical.py</code></a>:11 —  m_p = m_e · [Vol(𝓑₃)/ℏ_q² · λ_p_scale + S(p)]</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/vol_density_per_block_wiring.py"><code>computations/vol_density_per_block_wiring.py</code></a>:38 —  of the +2.89 % m_p gap — RAW.  No tuning to m_p or B_AME.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/yekutieli_volume_join.py"><code>computations/yekutieli_volume_join.py</code></a>:11 —  Production (m_p path):   m = m_e · Vol(𝓑₃)/ℏ_q² · linking_weight</li>
 </ul>
 <p>Regenerate with: <code>python3 computations/canonical_mass_status_guard.py --scan-py</code></p>
-<h2>2026-08-08 — triaged; pass is ON by default (PR #4826)</h2>
+<h2>2026-08-08 — triaged; pass is ON by default (<a href="https://github.com/litlfred/qou/pull/4826">PR #4826</a>)</h2>
 <p>All 20 hits read and classified. <strong>9 were stale live-status claims and were
 fixed</strong>; <strong>11 cleared by rule</strong>, never by <code>ALLOWLIST_SUBSTR</code> — an allowlist
 entry blinds the guard to <em>future</em> staleness in that file, which is the
@@ -1292,21 +1292,21 @@ immunity); <code>no &#x3C;deprecated-token></code> as an absence disclaimer; <co
 the status, so this rule must never reach the .md pass); <code>audit_</code>/<code>probe_</code>/
 <code>sweep_</code> filename prefixes, matching the existing directory exclusion; and
 <code>m_p-pin</code> out of <code>MASS_CONTEXT</code>, since there it names the q₀ anchor.</p>
-<p>Locked in by <code>computations/canonical_mass_status_guard_test.py</code> — fixture-driven,
+<p>Locked in by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass_status_guard_test.py"><code>computations/canonical_mass_status_guard_test.py</code></a> — fixture-driven,
 including the verbatim pre-fix <code>mass_table_comprehensive</code> docstring as the
 must-stay-red control (a live-tree test would pass by construction).</p>
 <p><strong>Remaining, deliberately not done:</strong></p>
 <ul>
 <li><strong>CI wiring.</strong> No workflow runs this guard, and repo CI auto-triggers are
 disabled (AGENTS.md), so there is nowhere to wire it right now.</li>
-<li><strong><code>--strict</code> is 2 hits short</strong>, both <code>docs/precision-goals.md</code> ("m_avg: 2.89 %
+<li><strong><code>--strict</code> is 2 hits short</strong>, both <a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a> ("m_avg: 2.89 %
 bare", "+2.89% open gap"). Both are <em>correct</em>, carefully-qualified prose.
 Clearing them means loosening the .md pass — the guard's primary surface, and
 the one where the recurrence actually happened. Buying green that way is the
 wrong trade; it needs its own decision.</li>
 </ul>
 <p>Separately, the triage turned up a live compute defect that no guard can see:
-<code>qou-7loj</code> (the canonical mass table's nucleon rows are read out of the
+<a href="../qou-7loj/"><code>qou-7loj</code></a> (the canonical mass table's nucleon rows are read out of the
 deprecated Vol·ρ witness, +2.89 %).</p>
 
 

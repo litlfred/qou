@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <h2>The claim, and why it does not stand</h2>
 <p>While fixing <code>su4_1111_markov_trace_probe</code>'s <code>q0Anchor</code> I found that its
 producer never emitted the field — main's committed witness carries it from the
-573-witness backfill <code>b8eb7d9e66d</code>, which wrote into <strong>files</strong>, not producers.
+573-witness backfill <a href="https://github.com/litlfred/qou/commit/b8eb7d9e66d"><code>b8eb7d9e66d</code></a>, which wrote into <strong>files</strong>, not producers.
 So a re-run drops it, and since that producer could not run at all, the latent
 regression had never fired.</p>
 <p><strong>That specific finding stands</strong> and is fixed: the producer now emits
@@ -1227,7 +1227,7 @@ regression had never fired.</p>
 <h3>The detector was measuring itself</h3>
 <p>It asked "does the producer's <em>source text</em> contain the string <code>q0Anchor</code>?"
 But the canonical <code>WitnessBuilder</code> handles the anchor —
-<code>tools/qou-substrate/python/qou_substrate/witness.py</code> has <strong>31</strong> occurrences.
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a> has <strong>31</strong> occurrences.
 A producer that goes through the builder therefore emits <code>q0Anchor</code> <strong>without
 the literal ever appearing in its own source</strong>, and my sweep counted every one
 of those as file-only.</p>
@@ -1255,7 +1255,7 @@ already catalogues thirteen such spellings for convention-C. Add this one:
 <em>a field written by a shared helper is invisible to a grep of the caller.</em></p>
 <p>The su4 fix is unaffected — it was found by the audit, not by this sweep.</p>
 <h2>Replaced with a measured figure: 38 %, not 88 %</h2>
-<p><code>computations/audits/q0_anchor_reproducibility_audit.py</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_reproducibility_audit.py"><code>computations/audits/q0_anchor_reproducibility_audit.py</code></a>.</p>
 <pre><code>manifest-declared producer stems : 651
 witnesses carrying q0Anchor      : 1032
 
@@ -1300,7 +1300,7 @@ onto main (+83 commits) in between. Same corpus question, larger corpus.</li>
 established by hand on this branch. Both pass. Without it this audit could be
 narrowed into reporting a clean tree, which is precisely how the grep failed.</p>
 <h2>Correction: "the 241 need a manifest entry — cheap" understates the work</h2>
-<p>I wrote that in three places — PR #5648's body and comments on #5623 and #5628 —
+<p>I wrote that in three places — <a href="https://github.com/litlfred/qou/pull/5648">PR #5648</a>'s body and comments on <a href="https://github.com/litlfred/qou/issues/5623">#5623</a> and <a href="https://github.com/litlfred/qou/issues/5628">#5628</a> —
 and the mechanism is right but the framing is not.</p>
 <p><strong>The mechanism checks out.</strong> Sampled that bucket: they do reach
 <code>WitnessBuilder.save</code>, they are not manifest-listed, and a manifest entry would
@@ -1356,7 +1356,7 @@ are not in tension — the sample used only the name-match fallback for locating
 producers, while the audit resolves via <code>scriptFile</code> / <code>computation</code> first.
 6 is a subset, not a competing count.</p>
 <h3>Still open</h3>
-<p>The 241 remain at risk and the number is unchanged by the <code>qou-1c4y</code> manifest
+<p>The 241 remain at risk and the number is unchanged by the <a href="../qou-1c4y/"><code>qou-1c4y</code></a> manifest
 migration (<code>ideal_muon</code> 120 → 37): re-measured after it landed, <strong>398 of 1040,
 still 38 %</strong> — the migration reshuffled <em>which</em> producers are declared while
 leaving the declared total at 651.</p>
@@ -1367,7 +1367,7 @@ not arbitrary — <code>q0_anchor_consistency_audit</code> classifies these witn
 <code>q0Value</code> matches that anchor's pin."</em> If the recorded value corroborates the
 label, copying it into the manifest looks well-founded after all.</p>
 <p><strong>It does not corroborate it.</strong> Measured over every witness the backfill
-<code>b8eb7d9e66d</code> touched:</p>
+<a href="https://github.com/litlfred/qou/commit/b8eb7d9e66d"><code>b8eb7d9e66d</code></a> touched:</p>
 <pre><code>witnesses touched by the backfill      : 574
   q0Anchor AND q0Value added together  : 573   &#x3C;- circular
   q0Anchor added, q0Value pre-existing :   0
@@ -1382,7 +1382,7 @@ entry asserts a pin — it is that the evidence which appears to support the
 assertion is self-referential. An agent doing the reasonable thing (<em>"the audit
 says OK, so the label is checked"</em>) gets a confirmation that was never a test.</p>
 <h3>Not to be confused with the other circular anchor</h3>
-<p><code>qou-yfsp</code> / <code>qou-i3yg</code> use "circular anchor" for something else — a producer
+<p><a href="../qou-yfsp/"><code>qou-yfsp</code></a> / <a href="../qou-i3yg/"><code>qou-i3yg</code></a> use "circular anchor" for something else — a producer
 <strong>inverting an observable to obtain q₀</strong>, which is a fit-versus-derivation
 question. This is a provenance question about two fields written by one pass.
 Same adjective, unrelated defect; the audit file itself contains <strong>zero</strong>
@@ -1392,12 +1392,12 @@ either.</p>
 <p>While measuring this I found <strong>44</strong> witnesses stamped <code>q0Anchor: muon</code> whose
 producers are no longer in <code>ideal_muon</code>, so <code>q_parameter</code> (<em>"ideal_muon ⇒ muon;
 anything else ⇒ proton"</em>) would give them <strong>proton</strong> on a re-run.</p>
-<p><strong>That is <code>qou-1c4y</code>'s tracked work, not a finding of mine.</strong> Its bean already
+<p><strong>That is <a href="../qou-1c4y/"><code>qou-1c4y</code></a>'s tracked work, not a finding of mine.</strong> Its bean already
 names the condition — <em>"witnesses stay muon-computed under a proton label"</em> —
 and records that <em>"the 36 remaining are the correct end state"</em>, which matches
 the 36 <code>ideal_muon</code> stems measured here. Reporting it as a defect would be
 treating a sibling's in-flight migration as a discovery, which is the mistake
-this session already made once with <code>qou-q7lf</code>.</p>
+this session already made once with <a href="../qou-q7lf/"><code>qou-q7lf</code></a>.</p>
 <p>Recorded only so the next reader knows the 44 were seen and deliberately left
 to that arc.</p>
 <h2>Remediation view: 93 producers, and a quarter of them cannot be fixed that way</h2>
@@ -1434,7 +1434,7 @@ producers is what avoids it.</p>
 <tr>
 <td align="right">11</td>
 <td align="right">11</td>
-<td><strong>INERT</strong> — reads the anchor witness directly (<code>qou-aj91</code>)</td>
+<td><strong>INERT</strong> — reads the anchor witness directly (<a href="../qou-aj91/"><code>qou-aj91</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1446,12 +1446,12 @@ established.</p>
 <p>So the shape of the work is now concrete: 48 producers where an entry is the
 right instrument (and one of them drains 120 witnesses), 23 where it is the
 wrong one, and 22 that need reading before either.</p>
-<p>The 11 direct-anchor readers are <code>qou-aj91</code>'s class — that bean says the fix
+<p>The 11 direct-anchor readers are <a href="../qou-aj91/"><code>qou-aj91</code></a>'s class — that bean says the fix
 belongs in <code>WitnessBuilder</code>, not in the producers, and this is a second reason
 to agree.</p>
 <h2>2026-08-24 — RESOLVED for the reachable bucket: 48 producers declared, 396 -> 200 at-risk</h2>
 <p><strong>The instrument is a RUNTIME NO-OP, which is what makes it safe.</strong> My own
-objection on #5696 was that a manifest entry "declares a pin the producer does
+objection on <a href="https://github.com/litlfred/qou/issues/5696">#5696</a> was that a manifest entry "declares a pin the producer does
 not obey". Measured, that is backwards for this bucket: an undeclared producer
 ALREADY resolves proton (<code>q_parameter.py:100-113</code>, <code>witness.py:324</code> — both
 default not-in-<code>ideal_muon</code> to proton). Verified directly by adding one stem and
@@ -1461,7 +1461,7 @@ AFTER   declared=True   resolve=proton
 </code></pre>
 <p>Only <code>q0_anchor_is_declared</code> flips. The entry does not re-pin anything; it
 RECORDS the pin the producer was already using. That is precisely why this is
-not the <code>qou-1c4y</code> bulk migration and does not need its sign-off — no witness is
+not the <a href="../qou-1c4y/"><code>qou-1c4y</code></a> bulk migration and does not need its sign-off — no witness is
 regenerated, no producer changes anchor, <code>ideal_muon</code> is untouched (598 -> 646
 in <code>physical_proton</code>, 48 insertions, additive only).</p>
 <p>MEASURED EFFECT: at-risk 396 -> 200 (38% -> 19%); builder-but-undeclared

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-05T15:07:33Z">2026-10-05 15:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:30:00Z">2026-11-21 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner 2026-10-05: "migratez qou". qou.json declares the lake-cache family (storage.branchPrefix cat/folio-assistant-sci/lake-cache/, keyedBy family); scripts/lib/lake-cache-family.sh reads it. Writes go to the declared name; reads prefer it and fall back to legacy lake-cache/. Legacy branches kept (AGENTS.md rule 9). Pin bumped to 483ed296b (family keying). Platform side: folio-assistant beans rva2 / j9cs, PR litlfred/folio-assistant#2192.</p>
+<p>Owner 2026-10-05: "migratez qou". qou.json declares the lake-cache family (storage.branchPrefix cat/folio-assistant-sci/lake-cache/, keyedBy family); scripts/lib/lake-cache-family.sh reads it. Writes go to the declared name; reads prefer it and fall back to legacy lake-cache/. Legacy branches kept (AGENTS.md rule 9). Pin bumped to 483ed296b (family keying). Platform side: folio-assistant beans rva2 / j9cs, PR <a href="https://github.com/litlfred/folio-assistant/issues/2192">litlfred/folio-assistant#2192</a>.</p>
 <h2>Done when</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> qou.json declares the family; parses at the new pin, fails at the old one (measured)</li>
@@ -1230,10 +1230,10 @@ details.bb-more > .bb-log-list {
 <li class="task-list-item"><input type="checkbox" disabled> first seed after merge creates a new-name branch (observed, not assumed)</li>
 </ul>
 <h2>2026-10-10 — cross-link: the payload is ALSO stale, independently of the name</h2>
-<p><code>qou-wu38</code> records that <code>lake-cache/qou-v4-24-0</code> (head <code>a792c46d01b</code>,
+<p><a href="../qou-wu38/"><code>qou-wu38</code></a> records that <code>lake-cache/qou-v4-24-0</code> (head <a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a>,
 2026-09-06) carries <strong>pre-rename</strong> tar prefixes: its QOU-own entries are
 <code>folio/quantum-observable-universe/lean/.lake/...</code>, three weeks older than the
-<code>content/</code> -> <code>folio/</code> move (<code>114b24ba5b</code>, 2026-09-27). Measured: <strong>2702 QOU
+<code>content/</code> -> <code>folio/</code> move (<a href="https://github.com/litlfred/qou/commit/114b24ba5b"><code>114b24ba5b</code></a>, 2026-09-27). Measured: <strong>2702 QOU
 oleans</strong> land where nothing reads them while <code>lean-cache-restore.sh</code> exits <strong>0</strong>,
 because its success check counts mathlib at the workspace root — the one path the
 rename did not touch.</p>
@@ -1244,10 +1244,10 @@ date) ever becomes dispatchable.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>.</p>
 <ul>
-<li><code>qou.json</code> declares <code>lake-cache</code> with <code>branchPrefix: cat/folio-assistant-sci/lake-cache/</code>, <code>keyedBy: family</code>; <code>scripts/lib/lake-cache-family.sh</code> is on main. Both open done-when items are met: the PR merged, and 17 new-name branches exist (<code>git ls-remote origin 'refs/heads/cat/folio-assistant-sci/lake-cache/*'</code>, including <code>qou-v4-24-0</code>).</li>
-<li>Noted, not acted on: the same ls-remote shows NO legacy <code>refs/heads/lake-cache/*</code> branches today, although this bean said they are kept. Who removed them was not checked. The payload staleness in <code>qou-wu38</code> is a separate bean.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> declares <code>lake-cache</code> with <code>branchPrefix: cat/folio-assistant-sci/lake-cache/</code>, <code>keyedBy: family</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/lake-cache-family.sh"><code>scripts/lib/lake-cache-family.sh</code></a> is on main. Both open done-when items are met: the PR merged, and 17 new-name branches exist (<code>git ls-remote origin 'refs/heads/cat/folio-assistant-sci/lake-cache/*'</code>, including <code>qou-v4-24-0</code>).</li>
+<li>Noted, not acted on: the same ls-remote shows NO legacy <code>refs/heads/lake-cache/*</code> branches today, although this bean said they are kept. Who removed them was not checked. The payload staleness in <a href="../qou-wu38/"><code>qou-wu38</code></a> is a separate bean.</li>
 </ul>
 
 

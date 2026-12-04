@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Last two survivors of the <code>wall-side-correct</code> WEAK-33 read (see
-<code>docs/audits/2026-08-08-lean-ref-molecular-namespace-and-weak-triage.md</code> §8).
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-lean-ref-molecular-namespace-and-weak-triage.md"><code>docs/audits/2026-08-08-lean-ref-molecular-namespace-and-weak-triage.md</code></a> §8).
 Both are <strong>compile-untested</strong> — deliberately, because parameterising a <code>class</code>
 rewrites every downstream instance binder, which is wider than a per-block fix.</p>
 <table>
@@ -1232,7 +1232,7 @@ rewrites every downstream instance binder, which is wider than a per-block fix.<
 <td><code>heckeEigenvalue : ℝ → ℝ → Prop</code>; <code>hecke_limit : ∀ T : ℝ, heckeEigenvalue 1 T → (T = 1 ∨ T = -1)</code></td>
 </tr>
 <tr>
-<td><code>nuclear-interactions/cpt-d6-d7-d8-closure.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure.lean"><code>nuclear-interactions/cpt-d6-d7-d8-closure.lean</code></a></td>
 <td><code>markovTrace : ClosedBraid → ℝ</code></td>
 </tr>
 </tbody>
@@ -1248,8 +1248,8 @@ was refuted only by attempting the port (<code>opaque</code> semantics) and a fi
 by an <code>extends</code> edge that a file-count actively hid. Attempt the port, then let
 the compiler decide.</p>
 <ul>
-<li>Verify with <code>scripts/lean-direct-cone.sh</code> (NOT <code>lake build</code> — it evicts the
-restored <code>lake-cache</code> oleans). <code>-DautoImplicit=false</code> per <code>qou-4r5y</code>.</li>
+<li>Verify with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> (NOT <code>lake build</code> — it evicts the
+restored <code>lake-cache</code> oleans). <code>-DautoImplicit=false</code> per <a href="../qou-4r5y/"><code>qou-4r5y</code></a>.</li>
 <li>Count the downstream instance binders BEFORE starting:
 <code>grep -rn "\[q_gl_classical_limit\]\|\[CPTD6D7D8Closure\]" --include=*.lean content/</code></li>
 <li>If the blast radius is wide, say so and stop rather than half-porting.</li>
@@ -1272,7 +1272,7 @@ refutation naming what forced <code>ℝ</code>.</p>
 <td><code>class q_gl_classical_limit (R : Type*) [Ring R]</code>; <code>heckeEigenvalue : R → R → Prop</code>; <code>hecke_limit : ∀ T : R, … → (T = 1 ∨ T = -1)</code>. Exactly the <code>[Ring R]</code> target this bean specified (weakest idiomatic class carrying <code>One</code> + <code>Neg</code>). Carries an explicit §7c base-ring rationale in the module docstring. Its single ℝ grep-hit is <strong>prose</strong> (line 26: "no <code>Real.*</code>"), not a type. <strong>COMPILE: <code>lean-direct-cone</code> → ok=1.</strong></td>
 </tr>
 <tr>
-<td><code>nuclear-interactions/cpt-d6-d7-d8-closure.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure.lean"><code>nuclear-interactions/cpt-d6-d7-d8-closure.lean</code></a></td>
 <td><code>class CPTClosure (R : Type*) [CommRing R]</code> with <code>markovTrace : ClosedBraid → R</code> and <code>cpt_trace_preserved</code> over <code>R</code>; <code>def cpt_closure {R : Type*} [CommRing R] [inst : CPTClosure R]</code>. The Jones-invariant Markov trace now lives over the generic ring, not ℝ — as this bean argued it should.</td>
 </tr>
 </tbody>

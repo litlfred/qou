@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T09:25:15Z">2026-08-07 09:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:21:42Z">2026-10-04 15:21 UTC</time></td></tr>
     </tbody></table>
@@ -1246,7 +1246,7 @@ symbol registry:</p>
 <td><strong>no</strong></td>
 </tr>
 <tr>
-<td>Borromean <strong>H9 magnitude lift</strong> (#4364)</td>
+<td>Borromean <strong>H9 magnitude lift</strong> (<a href="https://github.com/litlfred/qou/issues/4364">#4364</a>)</td>
 <td>+0.297</td>
 <td>MeV</td>
 <td><strong>no</strong></td>
@@ -1265,7 +1265,7 @@ parity-shadow incident as precedent.</p>
 <h2>Owner directive (2026-08-07)</h2>
 <p>Rename the <strong>non-Q_β</strong> <code>c_i</code> to an unused symbol. Q_β keeps <code>c_k</code> (it is the
 registry-governed sense with the most downstream wiring and the most history — the
-four-session wire/un-wire flip-flop, PRs #1452/#1479/#1580).</p>
+four-session wire/un-wire flip-flop, <a href="https://github.com/litlfred/qou/pull/1452">PRs #1452</a>/#1479/#1580).</p>
 <h2>Symbol selection — candidates the owner suggested are all TAKEN</h2>
 <ul>
 <li><strong><code>f_i</code></strong> — <code>f^λ</code> is the Frame–Robinson–Thrall dimension (number of SYT), used in
@@ -1273,7 +1273,7 @@ four-session wire/un-wire flip-flop, PRs #1452/#1479/#1580).</p>
 <code>YLambdaNormalizationSign.lean</code>). Also <code>f_bond</code>, the <code>f</code>-map, <code>f(Z,N)</code>.</li>
 <li><strong><code>m_i</code></strong> — mass, everywhere (<code>m_e</code>, <code>m_p</code>, <code>m_π</code>, <code>m_μ</code>).</li>
 <li><strong><code>p_i</code></strong> — <code>p</code> is the <em>brane point</em> per the notation-collision rules, and <code>p₁</code> is the
-power sum used in the <code>sign(Z)</code> proof (#4665).</li>
+power sum used in the <code>sign(Z)</code> proof (<a href="https://github.com/litlfred/qou/issues/4665">#4665</a>).</li>
 </ul>
 <p>Also unavailable: <code>y_λ</code> (Jones–Markov), <code>w_λ</code> (Plancherel), <code>u_λ</code> (LP shadow price) and
 <code>u</code> (the Q_β ladder variable <code>b·ℏ_q²</code>), <code>z</code> (<code>z_markov</code>), <code>b</code>, <code>t_i</code> (LP objective),
@@ -1288,18 +1288,18 @@ point.</p>
 <h2>Definition of done</h2>
 <ol>
 <li>Survey free symbols with the indexed search; pick one; record it in
-<code>notation/notation-register.md</code> <strong>and</strong> <code>notation/notation-collisions.md</code>.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-register.md"><code>notation/notation-register.md</code></a> <strong>and</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-collisions.md"><code>notation/notation-collisions.md</code></a>.</li>
 <li>Add <strong>all three</strong> <code>c_k</code> senses to <code>ck-dk-canonical-registry.md</code> §2 — including the
 two μ₃-side ones — so the disambiguation table is complete even for the renamed
 symbol.</li>
 <li>Rename across <code>computations/deltalambda/*</code>, the μ₃ audit docs, and any Lean
 docstrings that carry the cluster sense. <strong>Do not touch the Q_β ladder <code>c_k</code>.</strong></li>
-<li>Update <code>docs/audits/2026-08-07-mu3-door-status-consolidated.md</code>, which currently
+<li>Update <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-mu3-door-status-consolidated.md"><code>docs/audits/2026-08-07-mu3-door-status-consolidated.md</code></a>, which currently
 uses bare <code>c₃</code> for the cluster sense throughout.</li>
 </ol>
 <h2>Related</h2>
 <ul>
-<li>Convention question on the same objects: bean <code>qou-8jq2</code> (non-cyclic perblock vs
+<li>Convention question on the same objects: bean <a href="../qou-8jq2/"><code>qou-8jq2</code></a> (non-cyclic perblock vs
 canonical signed trace). These are independent — do not let one block the other.</li>
 </ul>
 <h2>RESOLVED: the symbol is <code>cl_k</code> (owner pick, 2026-08-07)</h2>

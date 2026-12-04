@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T07:32:44Z">2026-08-29 07:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:55Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1256,7 +1256,7 @@ corpus calls canonical for A >= 2. I concluded the opposite: two of the four
 are live inputs to a scored mass table. <strong>Module reachability is not code-path
 reachability</strong>, and I over-read it exactly as far in one direction as the grep
 had in the other.</p>
-<p><strong>The right instrument was reading the control flow</strong>, and bean <code>qou-8chw</code>
+<p><strong>The right instrument was reading the control flow</strong>, and bean <a href="../qou-8chw/"><code>qou-8chw</code></a>
 had already done it. Confirmed on TODAY's code rather than taken from the
 record:</p>
 <pre><code>n = 3 * A
@@ -1268,13 +1268,13 @@ extract = build_A_extract_at_q(n, iface, q_val)        # line ~584
 <p>The extract load is reached only when <code>A == 2</code>, so <code>n</code> is ALWAYS 6 there. <strong>No
 H_9 entry is reachable from <code>compute_tr_m_via_branching</code> at all</strong> — only the
 H_6 pn deuteron. The mass table cannot see these four.</p>
-<h2>qou-8chw's surviving item, now closed</h2>
+<h2><a href="../qou-8chw/">qou-8chw</a>'s surviving item, now closed</h2>
 <p>That bean left one thing open: <em>"the unstamped file IS consumed by
 <code>sublemma_2_1_h9_tritium_verify.py</code> and <code>sublemma_2_1_h12_helium_4_framework.py</code>.
 Whether either threads q or is anchor-only is unexamined."</em></p>
 <p>Measured: <strong>both are anchor-only.</strong> Neither file contains <code>q_val</code>, <code>q0</code>,
 <code>Q_MP</code> or <code>Q_50_DIGIT</code> anywhere — zero q-threading. They read <code>A_per_pair</code> and
-use it as stamped. So the hybrid-off-anchor failure mode <code>qou-8chw</code> fixed for
+use it as stamped. So the hybrid-off-anchor failure mode <a href="../qou-8chw/"><code>qou-8chw</code></a> fixed for
 the deuteron (+0.0332 vs the transfer's -0.00148, <em>"not even the same sign,
 and it degenerated to the right answer exactly at q_0, so it failed TOWARD
 agreement where it is tested"</em>) cannot arise in either consumer.</p>
@@ -1300,11 +1300,11 @@ live float64 fields and retire a known-bad frozen path.</p>
 interface, and the two real consumers are anchor-only, so extending the closed
 form would serve no reachable code path. Recorded so the next reader does not
 re-derive the idea and act on it.</p>
-<h2>Progress Update (2026-11-16, PR #8190)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8190">PR #8190</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<a href="https://github.com/litlfred/qou/commit/345a3f9ff4ba913bb465b8884e861bfccde997ca"><code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

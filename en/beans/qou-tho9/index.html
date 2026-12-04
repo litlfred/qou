@@ -1226,11 +1226,11 @@ then <code>μ = ν</code>.</p>
 by its diagonal lengths). Open <strong>in this corpus</strong>.</p>
 <h2>Why it matters, and exactly what it unblocks</h2>
 <p>It is the <strong>only</strong> step between <code>QOU.SchurWeyl.contentCount_eq_of_matRepEquiv</code>
-(landed, PR #5370, sorry-free) and the unconditional</p>
+(landed, <a href="https://github.com/litlfred/qou/pull/5370">PR #5370</a>, sorry-free) and the unconditional</p>
 <blockquote>
 <p><code>μ ≠ ν → ¬ MatRepEquiv (seminormalRep … μ) (seminormalRep … ν)</code></p>
 </blockquote>
-<p>i.e. the second half of SW-5 (<code>qou-jfr8</code>). Everything upstream is done: an
+<p>i.e. the second half of SW-5 (<a href="../qou-jfr8/"><code>qou-jfr8</code></a>). Everything upstream is done: an
 equivalence already forces the two shapes to agree on the number of cells of
 every content. Only the identification remains.</p>
 <h2>Corpus-grep (2026-08-21)</h2>
@@ -1239,7 +1239,7 @@ every content. Only the identification remains.</p>
 <code>cellContent</code>; none concludes a diagram equality from a content hypothesis.</p>
 <p><strong>One genuine lead, which supplies part of the statement.</strong>
 <a href="../content/quantum-observable-universe/lean/QOU/MathlibExt/TLContentStratification.lean"><code>QOU/MathlibExt/TLContentStratification.lean</code></a>
-(bean <code>qou-lcgj</code>) proves, for a genuine partition:</p>
+(bean <a href="../qou-lcgj/"><code>qou-lcgj</code></a>) proves, for a genuine partition:</p>
 <ul>
 <li><code>hasContentCell_iff_lt_numCols</code> — for <code>N ≥ 0</code>, the diagram has a cell of
 content <code>N</code> iff <code>N &#x3C; numCols</code>;</li>
@@ -1265,14 +1265,14 @@ before committing: the Frobenius arm/leg encoding may make this a two-line
 consequence rather than an induction, and the corpus may already carry Frobenius
 coordinates.</p>
 <h2>Discipline note</h2>
-<p>Do <strong>not</strong> close <code>qou-jfr8</code> on the strength of <code>contentCount_eq_of_matRepEquiv</code>.
+<p>Do <strong>not</strong> close <a href="../qou-jfr8/"><code>qou-jfr8</code></a> on the strength of <code>contentCount_eq_of_matRepEquiv</code>.
 That theorem is exactly what it says — equal content counts — and citing it as
 pairwise inequivalence would be the "conditional-proved ≠ premise-established"
 failure in its purest form.</p>
 <h2>CLOSED 2026-08-21, same session — and my route sketch above was wrong</h2>
 <p><code>youngDiagram_eq_of_contentCount_eq</code>, sorry-free, axiom-clean. With it,
 <code>seminormalRep_not_matRepEquiv_of_ne</code> makes pairwise inequivalence
-<strong>unconditional</strong>, closing the second half of <code>qou-jfr8</code>.</p>
+<strong>unconditional</strong>, closing the second half of <a href="../qou-jfr8/"><code>qou-jfr8</code></a>.</p>
 <p><strong>Retracting the route sketch above.</strong> It proposed recovering the rows greedily
 from the diagonal lengths (<code>λ₁ = max{d : mult d > 0} + 1</code>, induction on the
 peeled diagram) and flagged Frobenius coordinates as a possible shortcut worth

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lv2z/">Notation register</a> <code>qou-lv2z</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lv2z/">Notation register</a> <a href="../qou-lv2z/"><code>qou-lv2z</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-lv2z/">Notation register</a> <code>qou-lv2z</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-lv2z/">Notation register</a> <a href="../qou-lv2z/"><code>qou-lv2z</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T12:38:14Z">2026-08-30 12:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1263,30 +1263,30 @@ they are genuinely different objects, and the corpus carries a <em>proved</em> t
 between them — <code>QOU.Mass.QHookDimensionBalanced.qIntBal_eq_twist</code>:
 <code>[k]_q^bal = q^{-(k-1)} · [k]_{q²}^geo</code>. That identity is exactly the
 "unknown connection" the directive protects.</p>
-<p><code>qou-qint</code> (todo, high) already holds the plan and its guardrail: <strong>do not
+<p><a href="../qou-qint/"><code>qou-qint</code></a> (todo, high) already holds the plan and its guardrail: <strong>do not
 blanket-convert geometric → balanced</strong> — a geometric site is <em>correct</em> when
 its variable means <code>q²</code>, so converting it would introduce an error. The
 resolution there is to put the convention <strong>in the name</strong> (<code>qIntGeo</code> /
 <code>qIntBal</code>, never bare <code>qInt</code>), which is one-notation-per-<em>object</em> rather than
-one name for two objects. Do that work in <code>qou-qint</code>, not here.</p>
+one name for two objects. Do that work in <a href="../qou-qint/"><code>qou-qint</code></a>, not here.</p>
 <h2>Method note</h2>
 <p>Both halves were found by the same measurement: comparing declaration bodies
 across the library / block-sibling surfaces
-(<code>scripts/lean-name-surface-audit.py</code>). Sameness of <em>body</em> is what separates
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-name-surface-audit.py"><code>scripts/lean-name-surface-audit.py</code></a>). Sameness of <em>body</em> is what separates
 half one from half two — four equal bodies under four names is sprawl; two
 inequivalent bodies under one name is either a defect (<code>hbar</code>) or a
 literature distinction that must be named (<code>qInt</code>).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T22:15:00Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T22:15:00Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 2 (<code>96be6f9a</code>)</li>
+<li><strong>Holder:</strong> Sibling 2 (<a href="https://github.com/litlfred/qou/commit/96be6f9a"><code>96be6f9a</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-6bla-hbarq-consolidation-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10210 (<code>MathlibExt/HbarQCanonical.lean</code> + 38-file <code>hbarQ = 1 - q^-1</code> consolidation) (<code>7faea5a42bf5c60ea60fc95ab6c4527860e867ad</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10210">PR #10210</a> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/HbarQCanonical.lean"><code>MathlibExt/HbarQCanonical.lean</code></a> + 38-file <code>hbarQ = 1 - q^-1</code> consolidation) (<a href="https://github.com/litlfred/qou/commit/7faea5a42bf5c60ea60fc95ab6c4527860e867ad"><code>7faea5a42bf5c60ea60fc95ab6c4527860e867ad</code></a>).</li>
 </ul>
 
 

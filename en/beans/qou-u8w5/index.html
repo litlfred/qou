@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T20:08:58Z">2026-08-02 20:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:48Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What was attempted (branch <code>claude/deuteron-symbolic-closed-form-2026-08-02</code>, PR #4621)</h2>
+<h2>What was attempted (branch <code>claude/deuteron-symbolic-closed-form-2026-08-02</code>, <a href="https://github.com/litlfred/qou/pull/4621">PR #4621</a>)</h2>
 <p>Proof-tier symbolic/exact attempt: does a closed-form 0-parameter scalar q-invariant of the σ₁³
 trefoil at q₀ reproduce the deuteron <code>C_knot = 5.8528</code> (= B_D / (m_e·|S|), 0-fit, B_AME
 diagnostic-only)? DERIVE-THEN-CHECK, target locked before compute.</p>
@@ -1228,13 +1228,13 @@ diagnostic-only)? DERIVE-THEN-CHECK, target locked before compute.</p>
 <ul>
 <li>Exhaustive scan of canonical scalar q-invariants (Jones, Markov trace, quantum dims/factorials,
 torus-knot trace ratios, WRT/Verlinde, q₀ᵏ) + 2-factor composites at 50 dps: <strong>no 0-parameter hit</strong>
-within the exactness threshold. Nearest 0-knob = q₀¹⁷ (0.69%, ALREADY ruled-out numerology #4556 §4);
+within the exactness threshold. Nearest 0-knob = q₀¹⁷ (0.69%, ALREADY ruled-out numerology <a href="https://github.com/litlfred/qou/issues/4556">#4556</a> §4);
 nearest structural single <code>[3]_q!</code> (3.0%); only things within ~2.5% carry a free level knob (= fit).</li>
 <li><strong>Structural reason (Lean-proved, Mathlib-free, sorry-free):</strong>
-<code>computations/deltalambda/TrefoilSurfaceStateSum.lean</code> — H₂(q) (2-strand Hecke, one generator σ₁) is
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/TrefoilSurfaceStateSum.lean"><code>computations/deltalambda/TrefoilSurfaceStateSum.lean</code></a> — H₂(q) (2-strand Hecke, one generator σ₁) is
 <strong>commutative</strong> (<code>mul_comm</code>), so <strong>every commutator vanishes</strong> (<code>commutator_zero</code>). The trefoil
 scalar / handle-commutator channel is null <em>by abelianness</em>, independent of q₀. Independently
-confirms sibling #4619's <code>tr[A,B]=0</code> numerical null (0.136× ≠ 5.853×) by a different route.</li>
+confirms sibling <a href="https://github.com/litlfred/qou/issues/4619">#4619</a>'s <code>tr[A,B]=0</code> numerical null (0.136× ≠ 5.853×) by a different route.</li>
 </ul>
 <h2>Surviving candidate (the missing ingredient)</h2>
 <p>An <strong>eigenphase-weighted per-block handle-commutator charge</strong> on the <strong>non-abelian H₆ interface
@@ -1242,7 +1242,7 @@ braid</strong> (H₆ is genuinely non-commutative ⇒ commutators are non-zero),
 sum-to-zero — matching the PROBE-4 chirality-sign requirement that KL-positivity could not supply.
 The H₂ trefoil is abelian ⇒ handles collapse; the object is NOT in the corpus.</p>
 <h2>Framing caveat (not necessarily open physics)</h2>
-<p>Per sibling + <code>docs/audits/2026-07-26-g2-not-fitted-but-r-is-frame-artifact.md</code>: the deuteron is
+<p>Per sibling + <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-26-g2-not-fitted-but-r-is-frame-artifact.md"><code>docs/audits/2026-07-26-g2-not-fitted-but-r-is-frame-artifact.md</code></a>: the deuteron is
 separately closed to ~0.036% via fibre-level tiers, so <code>C_knot = 5.853</code> is likely a categorical
 master-formula <strong>normalization artifact</strong>, and the honest resolution may be the fibre→archimedean
 τ-transfer rather than any surface-term derivation. Weigh this before investing in the H₆-charge route.</p>
@@ -1250,13 +1250,13 @@ master-formula <strong>normalization artifact</strong>, and the honest resolutio
 <p>Either (a) construct the H₆-interface handle-commutator charge symbolically and check its
 eigenphase-weighted trace against 5.853 (0-fit, derive-then-check), or (b) pursue the fibre→τ-transfer
 normalization resolution. Do NOT re-attempt a scalar trefoil invariant — proved null.</p>
-<h2>Progress Update (PR #8344)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>291dd36ab34a42866efb444b586e05f0b621971e</code> -> <code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code>) in PR #8344.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/291dd36ab34a42866efb444b586e05f0b621971e"><code>291dd36ab34a42866efb444b586e05f0b621971e</code></a> -> <a href="https://github.com/litlfred/qou/commit/38f4a86a95df28f43dea57e331b0e3b812f7f526"><code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code></a>) in <a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8344, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8344">#8344</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

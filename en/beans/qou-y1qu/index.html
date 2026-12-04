@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <code>qou-uwyf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <a href="../qou-uwyf/"><code>qou-uwyf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <code>qou-uwyf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <a href="../qou-uwyf/"><code>qou-uwyf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-22T09:20:32Z">2026-11-22 09:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T09:59:45Z">2026-11-22 09:59 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>The 2026-11-21 sweep skips 156 blocks as decl-not-found (33 in August), because the probe reads only the sibling .lean and those 95 files now elaborate. For each: is the ref wrong, or does the declaration live in the library? Cross-check with computations/audits/lean-ref-resolution-audit.witness.json. Possibly teach the probe to follow the ref into the lake root.</p>
-<p>Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§4). Epic qou-uwyf.</p>
+<p>Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md (§4). Epic <a href="../qou-uwyf/">qou-uwyf</a>.</p>
 <h2>2026-11-22 — triaged (thread 'Make the triviality probe see library decls')</h2>
-<p>156 = 55 declared in own file under a qualified spelling (probe compared only the last component) + 77 declared in one library file (probe read only the sibling) + 24 unresolved refs (snapshot's refs). On current refs at #8977's head, 14 unresolved: 5 already covered (qou-mhzl, qou-02q4 x3, field), 9 new -> qou-5n04. Also found: the probe CLI never configured Lean packages, so 397 library-only blocks drop out of a bare CLI run unseen. Probe fix: litlfred/folio-assistant-sci#213. Record: docs/audits/2026-11-22-triviality-decl-not-found-triage.md. Lean-backed re-probe running.</p>
-<p>2026-11-22 Lean-backed re-probe of the 156 + mass_tower (157): 7 closed (trivial 1, omega 1, aesop 4, cases-decide 1), 126 open, 24 unresolved refs, 0 skipped. Closed: MassIdentity.exists, genus_maximal_descent, torus_knot_shell_binding, CategoricalAction.unique, minimal_z5_classification, MassIdentity.unique, mass_tower_coefficient_stratification. Remaining ref defects in qou-5n04 / qou-02q4 / qou-mhzl. Triage done; the snapshot itself is not regenerated here.</p>
+<p>156 = 55 declared in own file under a qualified spelling (probe compared only the last component) + 77 declared in one library file (probe read only the sibling) + 24 unresolved refs (snapshot's refs). On current refs at <a href="https://github.com/litlfred/qou/issues/8977">#8977</a>'s head, 14 unresolved: 5 already covered (<a href="../qou-mhzl/">qou-mhzl</a>, <a href="../qou-02q4/">qou-02q4</a> x3, field), 9 new -> <a href="../qou-5n04/">qou-5n04</a>. Also found: the probe CLI never configured Lean packages, so 397 library-only blocks drop out of a bare CLI run unseen. Probe fix: <a href="https://github.com/litlfred/folio-assistant-sci/issues/213">litlfred/folio-assistant-sci#213</a>. Record: docs/audits/2026-11-22-triviality-decl-not-found-triage.md. Lean-backed re-probe running.</p>
+<p>2026-11-22 Lean-backed re-probe of the 156 + mass_tower (157): 7 closed (trivial 1, omega 1, aesop 4, cases-decide 1), 126 open, 24 unresolved refs, 0 skipped. Closed: MassIdentity.exists, genus_maximal_descent, torus_knot_shell_binding, CategoricalAction.unique, minimal_z5_classification, MassIdentity.unique, mass_tower_coefficient_stratification. Remaining ref defects in <a href="../qou-5n04/">qou-5n04</a> / <a href="../qou-02q4/">qou-02q4</a> / <a href="../qou-mhzl/">qou-mhzl</a>. Triage done; the snapshot itself is not regenerated here.</p>
 
 
 </section>

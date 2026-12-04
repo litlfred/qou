@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T11:19:55Z">2026-09-26 11:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:10:46Z">2026-10-04 15:10 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 platform has already done it — so there is a concrete target rather than a
 design question.</strong></p>
 <h2>Measured: the platform migrated off <code>.beans/</code> entirely</h2>
-<p>Platform main <code>42ccfb38b63</code>:</p>
+<p>Platform main <a href="https://github.com/litlfred/qou/commit/42ccfb38b63"><code>42ccfb38b63</code></a>:</p>
 <pre><code>beans/beans.json          (config)
 beans/defs/               372 entries
 beans/defs/archive/       631 entries
@@ -1234,14 +1234,14 @@ beans/workflows/          per-workflow JSON
 <p>qou today: <strong><code>.beans/</code> flat, 5,341 files, no <code>archive/</code>, no <code>workflows/</code></strong>, config
 at <code>.beans.yml</code>.</p>
 <h2>Why this is the fix for the orphan/scale problem too</h2>
-<p><code>qou-63fo</code> records 2,039 of 2,446 open beans unparented and asks whether to build
+<p><a href="../qou-63fo/"><code>qou-63fo</code></a> records 2,039 of 2,446 open beans unparented and asks whether to build
 an epic layer. A large part of what makes that list unreadable is that
 <strong>2,738 completed beans sit in the same flat directory as the live ones</strong>. The
 platform's answer is <code>defs/archive/</code> — 631 of its 1,003 beans are archived, i.e.
 <strong>63 % of its tracker is out of the working set</strong>. Applying the same split to qou
 moves ~2,890 completed+scrapped beans out of <code>defs/</code>, leaving ~2,450 live.</p>
 <p>That is a <strong>mechanical</strong> change decided by status, with no per-bean judgement —
-which is exactly what <code>qou-63fo</code>'s option (D) is not. It does not reparent
+which is exactly what <a href="../qou-63fo/"><code>qou-63fo</code></a>'s option (D) is not. It does not reparent
 anything and does not need the ASK-THE-OWNER gate that mass-reparenting does.</p>
 <h2>Open questions to measure BEFORE moving anything</h2>
 <ol>
@@ -1288,7 +1288,7 @@ defs path because the <code>beans</code> binary is third-party; <code>bun run ch
 when they disagree."</em> Platform <code>.beans.yml</code> reads <code>path: beans/defs</code>.</p>
 <p><strong>A corroboration I could NOT get, stated as such.</strong> I tried to confirm the recursion on the
 platform's real 372-defs / 631-archive tracker and could not: the platform CHECKOUT is at the
-pin <code>df28d02</code> (2026-09-07), which predates its own beans migration, so <code>beans/defs</code> is
+pin <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> (2026-09-07), which predates its own beans migration, so <code>beans/defs</code> is
 empty there and <code>beans list</code> reported 94 beans out of the pinned <code>.beans/</code> instead. The
 372/631 figures are from <code>git ls-tree origin/main</code> and are correct for main; the recursion
 finding rests on the fixture alone, which is controlled and decisive but is not the platform's
@@ -1319,7 +1319,7 @@ data.</p>
 <td>145</td>
 </tr>
 <tr>
-<td><code>AGENTS.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a></td>
 <td>13 lines</td>
 </tr>
 <tr>
@@ -1328,7 +1328,7 @@ data.</p>
 </tr>
 </tbody>
 </table>
-<p>The 17 are what break: <code>scripts/bean-append-merge.py</code> (<code>path.startswith(".beans/")</code>),
+<p>The 17 are what break: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> (<code>path.startswith(".beans/")</code>),
 <code>bean-completion-candidates.py</code>, <code>bean-dangling-path-audit.py</code>, <code>bean-declaration-audit.py</code>,
 <code>bean-staleness-triage.py</code>, <code>bean-status-outlier-triage.py</code>, <code>check-beans.sh</code>,
 <code>install-beans.sh</code> and others. The ten <code>.beans/*-queue.json</code> watcher queues move with the
@@ -1341,8 +1341,8 @@ unusually low: <code>main</code> is 0 ahead of this branch and the newest siblin
 old. If this does not land in that window it should wait for another one.</p>
 <hr>
 <h2>2026-09-27 — the store moved; the WIRING did not, and it killed a documented gate</h2>
-<p>Found while doing repo-separation prep (<code>qou-n4r9</code> context). This bean is
-<code>in-progress</code>, and the reason is visible: <code>58a1f3231c</code> moved <code>.beans/</code> →
+<p>Found while doing repo-separation prep (<a href="../qou-n4r9/"><code>qou-n4r9</code></a> context). This bean is
+<code>in-progress</code>, and the reason is visible: <a href="https://github.com/litlfred/qou/commit/58a1f3231c"><code>58a1f3231c</code></a> moved <code>.beans/</code> →
 <code>beans/defs/</code>, and <strong>241 non-bean files still name the old path</strong>.</p>
 <h3>Measured</h3>
 <table>
@@ -1408,7 +1408,7 @@ have found them.</strong></p>
 <p>Corrected. Proof the gate was dead and is now live: <code>grep -rl "convention D"</code>
 returns <strong>0</strong> against <code>.beans/</code> and <strong>265</strong> against <code>beans/defs/</code>.</p>
 <h3>What was fixed, and what deliberately was not</h3>
-<p><strong>Fixed — 11 operative sites in <code>AGENTS.md</code></strong>: the store location, the two
+<p><strong>Fixed — 11 operative sites in <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a></strong>: the store location, the two
 append-collision file identities, the four integration-watcher queue paths (all
 four verified present at <code>beans/defs/</code>), path 6's command and its prose, and the
 two project-structure table rows.</p>
@@ -1422,13 +1422,13 @@ is a ~168-file change across files I was not sent to, which §🟥 ASK THE OWNER
 names as <em>not</em> exempt. Measured and reported; it waits.</p>
 <h3>Why this is the migration plan's own principle</h3>
 <p><code>cat-harness/docs/architecture/migration-plan.md:20</code> states it: <em><strong>"Move wiring
-and script together."</strong></em> Its evidence is qou commit <code>39fc90f6</code> and bean <code>dh4f</code> —
+and script together."</strong></em> Its evidence is qou commit <a href="https://github.com/litlfred/qou/commit/39fc90f6"><code>39fc90f6</code></a> and bean <code>dh4f</code> —
 30 scripts triaged, 23 broken, three silently passing over a corpus they could no
 longer read, and <em>"a green check is the symptom, not the reassurance."</em> This is
 the same shape at documentation scale: the store moved cleanly, and the
 instructions telling agents where to look did not move with it.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] qou/beans/{beans.json,defs} exist, no .beans/; residue (skills pointing at beans/defs) is in open PR #7484</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] qou/beans/{beans.json,defs} exist, no .beans/; residue (skills pointing at beans/defs) is in open <a href="https://github.com/litlfred/qou/pull/7484">PR #7484</a></p>
 
 
 </section>

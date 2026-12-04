@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-05T13:20:00Z">2026-07-05 13:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:35Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,18 +1221,18 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>§3b conjecture-class Lean carrier <code>instance : QCollatz := sorry</code> at folio/quantum-observable-universe/lean/QOU/AppendixSurreals/QCollatz.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: famous-open (aspirational §3b encoding). Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.</p>
-<h2>2026-11-18 — Round 67 PR #8429 (<code>claude/round67-devacuify-6qbv-b9cj</code>)</h2>
+<h2>2026-11-18 — Round 67 <a href="https://github.com/litlfred/qou/pull/8429">PR #8429</a> (<code>claude/round67-devacuify-6qbv-b9cj</code>)</h2>
 <ul>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8429">https://github.com/litlfred/qou/pull/8429</a> (<code>309fbd8f12dcf4d789f3437e4bedf0425965e331</code>, C1 <code>202ce0a6f5124bc5df548850fb8706709c33eae1</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8429">https://github.com/litlfred/qou/pull/8429</a> (<a href="https://github.com/litlfred/qou/commit/309fbd8f12dcf4d789f3437e4bedf0425965e331"><code>309fbd8f12dcf4d789f3437e4bedf0425965e331</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/202ce0a6f5124bc5df548850fb8706709c33eae1"><code>202ce0a6f5124bc5df548850fb8706709c33eae1</code></a>)</li>
 <li>Probe: <code>computations/probes/round67_devacuify_6qbv_b9cj_probe.py</code> (<code>scriptHash = scriptSha256 = 33016f917e977bd9e4a22e14e192b44ea617b7cd335221741598e8aee1a1a640</code>, <code>dps = 80</code>, <code>allPassed = true</code>)</li>
 <li>Directory-mode static audits: <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 scripts; <code>0</code> <code>sorry</code> and <code>0</code> <code>axiom</code>.</li>
 </ul>
 <h2>2026-11-21T12:09:57Z — location corrected; supersession check (bean drain, pnp-collatz sibling, <a href="https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3">https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3</a>)</h2>
 <p>Superseded-premise check (owner request 2026-11-21): rests on none of the superseded premises; pure algebra over ℤ[q^{±1}].</p>
-<p>The body's carrier description is stale. On main <code>2ae54ab40</code> there is <strong>no</strong> <code>instance : QCollatz := sorry</code>. <code>AppendixSurreals/QCollatz.lean:84</code> declares <code>class QCollatz (Skein : Type u) [CommRing Skein]</code>, and no instance exists. <strong>Read its docstring's vacuity banner (bean <code>qou-dx7g</code>, 2026-11-20):</strong> <code>pos</code> is a free field, so <code>pos := fun _ => False</code> satisfies the class; as written the class does not state the conjecture. Pinning it needs <code>Skein := LaurentPolynomial ℤ</code> and <code>pos</code> defined as the actual cone. That refactor touches ~15 consumers and is owner-gated.</p>
-<p>Related progress this session: a sorry-free classification of <strong>all</strong> periodic orbits of the Skein–Collatz map on ℤ[q^{±1}] is in progress (<code>AppendixSurreals/collatz_cycle_classification.lean</code>, bean <code>qcz8</code>). It addresses the cycle half of the conjecture, not <code>reaches_cycle</code>.</p>
+<p>The body's carrier description is stale. On main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> there is <strong>no</strong> <code>instance : QCollatz := sorry</code>. <code>AppendixSurreals/QCollatz.lean:84</code> declares <code>class QCollatz (Skein : Type u) [CommRing Skein]</code>, and no instance exists. <strong>Read its docstring's vacuity banner (bean <a href="../qou-dx7g/"><code>qou-dx7g</code></a>, 2026-11-20):</strong> <code>pos</code> is a free field, so <code>pos := fun _ => False</code> satisfies the class; as written the class does not state the conjecture. Pinning it needs <code>Skein := LaurentPolynomial ℤ</code> and <code>pos</code> defined as the actual cone. That refactor touches ~15 consumers and is owner-gated.</p>
+<p>Related progress this session: a sorry-free classification of <strong>all</strong> periodic orbits of the Skein–Collatz map on ℤ[q^{±1}] is in progress (<code>AppendixSurreals/collatz_cycle_classification.lean</code>, bean <a href="../qcz8/"><code>qcz8</code></a>). It addresses the cycle half of the conjecture, not <code>reaches_cycle</code>.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. QCollatz famous-open. The cycle classification (#8846, merged 2026-11-21) settles cycles on Z[q^+-1] only; convergence stays open.</p>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. QCollatz famous-open. The cycle classification (<a href="https://github.com/litlfred/qou/issues/8846">#8846</a>, merged 2026-11-21) settles cycles on Z[q^+-1] only; convergence stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

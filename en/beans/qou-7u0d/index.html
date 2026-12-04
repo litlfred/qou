@@ -1215,15 +1215,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found running the <code>precision-gates.sh</code> preflight on PR #6971.</p>
+<p>Found running the <code>precision-gates.sh</code> preflight on <a href="https://github.com/litlfred/qou/pull/6971">PR #6971</a>.</p>
 <h2>The defect</h2>
-<p><code>scripts/precision-gates.sh:564</code> ran every gate's self-test as</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L564"><code>scripts/precision-gates.sh:564</code></a> ran every gate's self-test as</p>
 <pre><code>python3 "$script" --self-test >/dev/null 2>&#x26;1
 </code></pre>
 <p>and treated ANY non-zero exit as</p>
 <pre><code>SELF-TEST FAILED — a detector that cannot be shown to fire is a no-op.
 </code></pre>
-<p><code>scripts/word-provenance-gate.py</code> declared only <code>--selftest</code> (no hyphen). So
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/word-provenance-gate.py"><code>scripts/word-provenance-gate.py</code></a> declared only <code>--selftest</code> (no hyphen). So
 argparse rejected the flag, exited 2, and the runner reported the braid-word
 gate as a no-op detector. <strong>Its self-test in fact passes 9/9</strong>:</p>
 <pre><code>python3 scripts/word-provenance-gate.py --selftest
@@ -1265,7 +1265,7 @@ still reported failed with its message shown.</p>
 <h2>Why it matters beyond the one gate</h2>
 <p>The message the runner prints is the strongest verdict it has — it says the
 detector is a no-op. Attaching that to a sound gate is worse than silence: it
-trains a reader to discount the message. Same family as <code>qou-1brv</code> (a self-test
+trains a reader to discount the message. Same family as <a href="../qou-1brv/"><code>qou-1brv</code></a> (a self-test
 whose verdict was a tautology and so could never fail), reached from the
 opposite direction — that one could not report failure, this one reported a
 failure that did not exist.</p>

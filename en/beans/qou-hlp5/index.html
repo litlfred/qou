@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T16:28:22Z">2026-08-14 16:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:34Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Found 2026-08-14 (side finding of PR #5022 / bean qou-u5l3) — NOT caused by that PR</h2>
+<h2>Found 2026-08-14 (side finding of <a href="https://github.com/litlfred/qou/pull/5022">PR #5022</a> / bean <a href="../qou-u5l3/">qou-u5l3</a>) — NOT caused by that PR</h2>
 <p><code>bash scripts/precision-gates.sh</code> on a <strong>clean tree</strong> (stash-verified, no local
 edits) reports:</p>
 <pre><code>ADVISORY (not gating): no-free-parameter cert
@@ -1244,7 +1244,7 @@ baseline. Per AGENTS.md the fix is AT THE PRODUCER — carry the value as
 <code>raw-float64-baseline.json</code> and do NOT <code>--rebaseline</code>; baselines drain, never
 grow. <code>drained_files = 2</code> is the good direction and should be committed once the
 4 are fixed.</p>
-<p>WHY NOT FIXED IN #5022: (a) out of that PR's scope (a c_3 registry adjudication),
+<p>WHY NOT FIXED IN <a href="https://github.com/litlfred/qou/issues/5022">#5022</a>: (a) out of that PR's scope (a c_3 registry adjudication),
 (b) the sandbox there lacked numpy/scipy/sympy/clarabel — visible as the
 dependency list SHRINKING in the regenerated
 <code>q0-anchor-consistency-audit.witness.json</code> — so any witness regenerated there
@@ -1254,7 +1254,7 @@ All three regenerated witnesses were therefore REVERTED, not committed.</p>
 the counts, (2) identify the 4 <code>new_not_baselined</code> witnesses, (3) fix each at
 its producer, (4) commit the regenerated audits naming which counts moved.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8349">#8349</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Verified on origin/main (8ec51e68547): stale q0/provenance audit witnesses refreshed in full-dependency environment in 426749c2733 and live witness_raw_float64_audit.py exits 0 with new_not_baselined = 0 and REGRESSED = 0.</p>
 
 

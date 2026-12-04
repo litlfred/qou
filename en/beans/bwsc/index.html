@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <a href="../qou-o9ge/"><code>qou-o9ge</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <code>qou-o9ge</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-o9ge/">Braided / ribbon / pivotal categories and the RT functor</a> <a href="../qou-o9ge/"><code>qou-o9ge</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-27T00:30:00Z">2026-07-27 00:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:25Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,13 +1222,13 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Parent: bws0. OPEN. Need bwS0(zeta_N) = d_{zeta_N}(lambda)/D for enough levels N to exceed the
 value-map polynomial degree (n=5 blocks: max mark-6 => degree 5 in t, so need >= 6 distinct fibre
-points, N >= 7). #4365 supplies only the Sigma(2,3,5) slice (2 flat connections). The full antecedent
+points, N >= 7). <a href="https://github.com/litlfred/qou/issues/4365">#4365</a> supplies only the Sigma(2,3,5) slice (2 flat connections). The full antecedent
 is the Habiro root-family agreement — the WRT invariant equals the modular datum at each fibre root
 across levels. Route: extend the LR/WRT amplitude identity to Sigma(2,3,q) / colored levels, OR use
 Habiro's unified-WRT root-family evaluation (habiro2008: bwS0 evaluated at each root = level-N WRT).
-This is the Habiro-injectivity content (#3681). Feeds <code>KeystoneHabiroRootFamily.eq_of_root_family_agreement</code>.</p>
+This is the Habiro-injectivity content (<a href="https://github.com/litlfred/qou/issues/3681">#3681</a>). Feeds <code>KeystoneHabiroRootFamily.eq_of_root_family_agreement</code>.</p>
 <hr>
-<h2>Corrected 2026-09-03 — the degree premise is false, and level 6 suffices (PR #6459)</h2>
+<h2>Corrected 2026-09-03 — the degree premise is false, and level 6 suffices (<a href="https://github.com/litlfred/qou/pull/6459">PR #6459</a>)</h2>
 <p>This bean sets the obligation at <code>N >= 7</code> by the reasoning <em>"max mark-6 => degree 5 in t, so need >= 6 distinct fibre points"</em>. <strong>The premise is wrong</strong>, and the corpus already held the counter-value in <code>KeystoneWLambdaContinuation.block_dims_explicit</code>.</p>
 <p>The mark-6 block is <code>d((3,1,1)) = [5] + 1 = t^4 - 3t^2 + 2</code> — the A5-split <code>3 + 3'</code> signature — <strong>not</strong> <code>[6] = t^5 - 4t^3 + 3t</code>.</p>
 <table>
@@ -1255,24 +1255,24 @@ This is the Habiro-injectivity content (#3681). Feeds <code>KeystoneHabiroRootFa
 <p>They agree at <code>t = 2</code>, which is what the mark <em>names</em>, and are different polynomials. Reading the mark as an index into the quantum integers is what put a degree-5 block into the <code>n = 5</code> list; there is none. <code>KeystoneN5ValueMapRigidity</code> had already <em>computed</em> the four degrees as <code>0, 3, 4, 4</code> — this bean's <code>n5_degrees_lt_six</code> bound was chosen to match the six level-7 fold points rather than the polynomials, so the discrepancy sat in plain sight.</p>
 <p><strong>Max degree 4 => five points suffice => level <code>N = 6</code> closes the <code>n = 5</code> case.</strong> Five fold points <code>2cos(k*pi/6)</code>, <code>k = 1..5</code>. That is one root fewer and one level lower than the standing obligation — a strictly smaller demand on the open WRT = modular-data agreement, which is what this bean is actually about and which is <strong>unchanged and still open</strong>.</p>
 <h3>The lower bracket was not about the number two</h3>
-<p><code>KeystoneHabiroInfiniteRigidity.two_roots_insufficient</code> brackets from below at 2. The sharp form is <code>no_finite_root_set_suffices</code>: <strong>without a degree bound no finite set of roots suffices at all</strong> — the same one-line witness <code>V + prod_{s in S}(X - s)</code> works for any finite <code>S</code>. That is precisely why <code>bwsd</code>'s dissolution had to go through the <em>infinite</em> family rather than a larger finite one.</p>
+<p><code>KeystoneHabiroInfiniteRigidity.two_roots_insufficient</code> brackets from below at 2. The sharp form is <code>no_finite_root_set_suffices</code>: <strong>without a degree bound no finite set of roots suffices at all</strong> — the same one-line witness <code>V + prod_{s in S}(X - s)</code> works for any finite <code>S</code>. That is precisely why <a href="../bwsd/"><code>bwsd</code></a>'s dissolution had to go through the <em>infinite</em> family rather than a larger finite one.</p>
 <p>With the measured degree bound the bracket then closes exactly: four roots fail, five succeed. Five is the threshold, not a sufficient-but-unsharp count.</p>
 <h3>What is NOT changed</h3>
-<p>The residual content of this bean — that the gauge row <code>bwS0</code> actually agrees with the value map at those roots (WRT = modular-data), of which <code>KeystoneLRAmplitudeReal</code> (#4365) supplies the <code>Sigma(2,3,5)</code> slice — is untouched and still open. Only the price moved.</p>
+<p>The residual content of this bean — that the gauge row <code>bwS0</code> actually agrees with the value map at those roots (WRT = modular-data), of which <code>KeystoneLRAmplitudeReal</code> (<a href="https://github.com/litlfred/qou/issues/4365">#4365</a>) supplies the <code>Sigma(2,3,5)</code> slice — is untouched and still open. Only the price moved.</p>
 <p>Landed in <code>QOU/BraidKnot/KeystoneN5LevelSixSuffices.lean</code>: <code>lean</code>-direct exit 0 (5/5, no warnings), <code>#print axioms</code> clean on all eight declarations.</p>
-<h2>Round 58 Update (PR #8298)</h2>
+<h2>Round 58 Update (<a href="https://github.com/litlfred/qou/pull/8298">PR #8298</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (PR <code>litlfred/qou#8298</code>, head <code>92f8a80b907a40e6db76eb1a8a85f081c5960913</code>, Commit 1 <code>df446885b17718b4f18e584a2765ba2e802adb68</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (PR <a href="https://github.com/litlfred/qou/issues/8298"><code>litlfred/qou#8298</code></a>, head <a href="https://github.com/litlfred/qou/commit/92f8a80b907a40e6db76eb1a8a85f081c5960913"><code>92f8a80b907a40e6db76eb1a8a85f081c5960913</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/df446885b17718b4f18e584a2765ba2e802adb68"><code>df446885b17718b4f18e584a2765ba2e802adb68</code></a>).</li>
 <li><strong>Lean 4.24.0 Modules:</strong> <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/N5LevelSixRootThresholdAndThreeLinkTriad.lean</code> and <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSaddleHessianAndFourOneStokesCrossCheck.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> advisories across all 5 static audits).</li>
 <li><strong>80-dps Probe &#x26; Witness:</strong> <code>computations/probes/round58_n5_level_six_ohtsuki_thimble_fourone_stokes_dilog_probe.py</code> and <code>computations/probes/round58-n5-level-six-ohtsuki-thimble-fourone-stokes-dilog.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 </ul>
-<h3>Progress (Round 71 — PR litlfred/qou#8300)</h3>
+<h3>Progress (Round 71 — PR <a href="https://github.com/litlfred/qou/issues/8300">litlfred/qou#8300</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8300</code> (<code>feat/round71-deltalambda-idempotent-ajtrefoil-n5-gbdepth-43c1</code>, Commit 1 <code>a2b0ac0a51416e015d2c71b026de5cf8836daab0</code>, Head <code>432940fd4ad329afd23f7d920528ba787ac8691a</code>, <code>scriptHash: 06c965f4587d</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8300"><code>litlfred/qou#8300</code></a> (<code>feat/round71-deltalambda-idempotent-ajtrefoil-n5-gbdepth-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/a2b0ac0a51416e015d2c71b026de5cf8836daab0"><code>a2b0ac0a51416e015d2c71b026de5cf8836daab0</code></a>, Head <a href="https://github.com/litlfred/qou/commit/432940fd4ad329afd23f7d920528ba787ac8691a"><code>432940fd4ad329afd23f7d920528ba787ac8691a</code></a>, <code>scriptHash: 06c965f4587d</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
 <p><strong>Verdict: APPLIES.</strong> Level-6 reduction on main; the WRT = modular-data agreement itself remains open.</p>
-<p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.</p>
+<p>The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (<a href="https://github.com/litlfred/qou/issues/8283">#8283</a>, <a href="https://github.com/litlfred/qou/issues/8298">#8298</a> closed unmerged; <a href="https://github.com/litlfred/qou/issues/8300">#8300</a>, <a href="https://github.com/litlfred/qou/issues/8382">#8382</a>, <a href="https://github.com/litlfred/qou/issues/8409">#8409</a>, <a href="https://github.com/litlfred/qou/issues/8433">#8433</a>, <a href="https://github.com/litlfred/qou/issues/8437">#8437</a>, <a href="https://github.com/litlfred/qou/issues/8487">#8487</a> open, part of the W4 batch triage, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>) and whose modules are not on main, so they are not evidence of progress.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

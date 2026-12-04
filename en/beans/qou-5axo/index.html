@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Origin (PR #5260, bean qou-tzsp)</h2>
+<h2>Origin (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>, bean <a href="../qou-tzsp/">qou-tzsp</a>)</h2>
 <p><code>tr_M_via_wenzl_bridge_mpfr</code> defaulted its y_λ table to the <strong>proton</strong> witness
 (<code>_Y_LAMBDA_DEFAULT</code>), so every caller evaluating at the <strong>muon</strong> pin combined
-proton y_λ with muon χ. Fixed at the producer on #5260 — the bridge now selects
+proton y_λ with muon χ. Fixed at the producer on <a href="https://github.com/litlfred/qou/issues/5260">#5260</a> — the bridge now selects
 the table by the layer of <code>q_str</code>.</p>
 <p><code>atomic-tr-m-mpfr-50dps.witness.json</code> was regenerated there and its
 bridge-vs-peel gap collapsed from ~1e-9 to the 50-dps floor on all five atoms.
@@ -1235,8 +1235,8 @@ absolute on tr_M, i.e. the 11.54 ppb μ–p tension propagated through y_λ. Tha
 is <strong>above</strong> the L1 1 ppQ compute-precision target, so these are not
 below-noise; whether any downstream <em>conclusion</em> moves is unmeasured and is the
 first thing to check per witness.</p>
-<p>Not done on #5260 because each needs its producer re-run and its own
-before/after diff read, and #5260 was already carrying three unrelated items.
+<p>Not done on <a href="https://github.com/litlfred/qou/issues/5260">#5260</a> because each needs its producer re-run and its own
+before/after diff read, and <a href="https://github.com/litlfred/qou/issues/5260">#5260</a> was already carrying three unrelated items.
 Not a blocker for it: the defect is fixed at the producer, so anything
 regenerated from here on is correct.</p>
 <p>Check the q₀-anchor stamp on each before assuming it is muon — the list came
@@ -1277,7 +1277,7 @@ did: <strong>no change, by construction.</strong></p>
 </tbody>
 </table>
 <p>So <code>atomic-tr-m-mpfr-50dps</code> was the <strong>only</strong> witness affected, and it was
-already regenerated on #5260. The corrected blast radius is <strong>1, not 5</strong>.</p>
+already regenerated on <a href="https://github.com/litlfred/qou/issues/5260">#5260</a>. The corrected blast radius is <strong>1, not 5</strong>.</p>
 <p>This is the same error shape I spent the session correcting elsewhere:
 trusting a recorded label over the computation it claims to describe.</p>
 <h2>Two real findings surfaced while refuting this one</h2>
@@ -1302,7 +1302,7 @@ it is not caused by the bridge fix. A 13 % move is far too large to be the
 <p>I wrote: "all three producers call the bridge with <code>Q_50_DIGIT_STR</code>, and that
 value is proton". <strong>False.</strong> <code>q_parameter</code> auto-selects by the running
 producer's stem, and all three are in the manifest's <code>ideal_muon</code>, so in a real
-producer run that constant is <strong>muon</strong> — see bean qou-l1wd, refuted for the
+producer run that constant is <strong>muon</strong> — see bean <a href="../qou-l1wd/">qou-l1wd</a>, refuted for the
 same reason.</p>
 <p>The actual reason those four witnesses are unaffected: <strong>the bridge is never
 called.</strong> <code>binding_canonical.py</code> reaches <code>tr_M_via_wenzl_bridge_mpfr</code> only

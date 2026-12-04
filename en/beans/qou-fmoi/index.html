@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T09:11:25Z">2026-08-24 09:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:32Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1236,7 +1236,7 @@ A=4 word: <strong>25 of 47</strong> crossings carry an <code>mpf</code> — 22 <
 and returns <code>float(...)</code>. It is a float64 routine by construction.</li>
 </ul>
 <p>So a precision upgrade upstream silently killed a downstream consumer. Same
-mechanism as the mpf-f-string class in <code>qou-geqa</code>, one layer up: there the
+mechanism as the mpf-f-string class in <a href="../qou-geqa/"><code>qou-geqa</code></a>, one layer up: there the
 <code>TypeError</code> was in formatting, here it is in the linear algebra.</p>
 <h2>Why the obvious fixes do not work</h2>
 <p><strong><code>float(c)</code></strong> makes it exit 0 in 0.01 s and emit entirely plausible numbers.
@@ -1350,7 +1350,7 @@ number reads as measured while carrying ~15 significant digits."</em> Neither
 omits <code>set_compute_dps()</code> silently benchmarks float64-grade arithmetic. At the
 real dps=70 it is <strong>81.2 s ⇒ ~705 h</strong>.</p>
 <h3>CORRECTION 2 — the conditioning claim is RETRACTED</h3>
-<p>This bean, the probe docstring and PR #5615 all said:</p>
+<p>This bean, the probe docstring and <a href="https://github.com/litlfred/qou/pull/5615">PR #5615</a> all said:</p>
 <blockquote>
 <p>at dim=132, against the 50-dps exact reference, the float64 character agrees
 to <strong>15 digits</strong> — so this word is well conditioned and float64 loses nothing
@@ -1435,11 +1435,11 @@ content blocks where nothing re-derives it.</li>
 </ul>
 <p>So the guard stays, and the sparse implementation remains the right fix. What
 changed is that we now know float64 was not <em>silently</em> wrong here — which is
-useful for triaging the OTHER float64-into-sparse sites (<code>qou-q7lf</code>,
+useful for triaging the OTHER float64-into-sparse sites (<a href="../qou-q7lf/"><code>qou-q7lf</code></a>,
 <code>hecke_core_legacy</code>), where the same question will come up and can now be asked
 the same cheap way.</p>
 <h2>Correction: the engine has 14 candidate consumers, not zero</h2>
-<p>I said on merging #5648 that "nothing currently needs it, since the case I built
+<p>I said on merging <a href="https://github.com/litlfred/qou/issues/5648">#5648</a> that "nothing currently needs it, since the case I built
 it for prunes to one cheap irrep". That was measured only against <code>su4</code>.</p>
 <p>Measured properly — producers that call <code>chi_lambda_of_word</code> <strong>and</strong> build their
 word with <code>atom_braid_word_3A</code>, which carries exact <code>mpf</code> offsets:</p>
@@ -1451,10 +1451,10 @@ he3_tritium_cosh_asymmetry_diagnosis term5_v2_chirality
 hoefsmit_mpmath                      canonical_brane_tower
 binding_per_bond_decomposition       mass_at_3A_proper
 </code></pre>
-<p><strong>14 producers are on the silent-coercion path</strong> after <code>qou-qrsp</code> made
+<p><strong>14 producers are on the silent-coercion path</strong> after <a href="../qou-qrsp/"><code>qou-qrsp</code></a> made
 <code>chi_lambda_of_word</code> coerce its word coefficients to <code>float</code> at the contract.</p>
 <h3>What that does and does not establish</h3>
-<p>It establishes the <em>set</em>, not the <em>need</em>. <code>qou-qrsp</code> measured the coercion at
+<p>It establishes the <em>set</em>, not the <em>need</em>. <a href="../qou-qrsp/"><code>qou-qrsp</code></a> measured the coercion at
 half an ulp per coefficient, and for <code>su4</code> the verdict was unaffected — all four
 metrics agreed with the exact route to ~16 digits. Whether any of the other 13
 has a conclusion sensitive to that loss is <strong>unmeasured</strong>, and the su4 result is
@@ -1463,7 +1463,7 @@ mild evidence they do not.</p>
 <code>chi_lambda_of_word_sparse_mp</code> and compare. That is what settled it for <code>su4</code>,
 and it is a per-caller question rather than a corpus sweep.</p>
 <h2>2026-08-24 — the engine HAS a consumer, and the corpus already named the blocker it retires</h2>
-<p><strong>CORRECTION FIRST.</strong> On merging #5648 I said "nothing currently needs the
+<p><strong>CORRECTION FIRST.</strong> On merging <a href="https://github.com/litlfred/qou/issues/5648">#5648</a> I said "nothing currently needs the
 engine", then corrected that to "14 producers on the silent-coercion path". BOTH
 figures were loose: they counted files that merely MENTION <code>chi_lambda_of_word</code>
 and <code>atom_braid_word_3A</code>, which sweeps in the engine module itself, its own test,
@@ -1522,7 +1522,7 @@ answer", which this bean's own notes already warn about. Third time.</p>
 <code>_precision.fmt</code> -- a producer rewrite whose numbers move, not a one-line
 substitution. Budget it accordingly.</p>
 <h3>The measurement: ~14 good digits, and the loss GROWS with word length</h3>
-<p><code>computations/probes/chi_lambda_float64_precision_loss_probe.py</code> (new, committed,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_lambda_float64_precision_loss_probe.py"><code>computations/probes/chi_lambda_float64_precision_loss_probe.py</code></a> (new, committed,
 writes no witness). Proton pin, exact side at dps 70:</p>
 <pre><code>deuteron  A=2, |word| = 23   worst rel gap 5.36e-15   24.1x the ulp floor
 helium-3  A=3, |word| = 35   worst rel gap 8.17e-15   36.8x the ulp floor
@@ -1580,7 +1580,7 @@ a rewrite, not a swap.</li>
 half of the fix, and is what stops 18 digits being written in the first place.</p>
 <h3>Cross-check against the raw-float64 ratchet — and a miscount of mine, caught before it shipped</h3>
 <p>All three float64-publishing consumers are already on the drain list in
-<code>computations/raw-float64-baseline.json</code>, with raw-float64 field counts:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>, with raw-float64 field counts:</p>
 <pre><code>native-5-strand-baryon        25
 rho-k-h3a-gg-trajectory       84
 tr-m-q-hecke-seminormal       65
@@ -1619,15 +1619,15 @@ string. They agreed because they share the blind spot, not because they
 independently confirmed anything.</p>
 <p><strong>Two detectors agreeing is not corroboration when they key on the same thing.</strong>
 That belongs in the detector-blindness taxonomy
-(<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>), which already records
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>), which already records
 that four of its thirteen blind spellings were found BY detectors written to
 catch the previous blind spot. This is a fifth, and it was caught only because I
 re-verified a negative by a different method before merging -- the negative is
 the result nobody re-checks.</p>
 <h2>2026-10-10 — second consumer hits the same wall</h2>
-<p><code>computations/brane_tower_isospin_diagnosis.py</code>, ported in issue litlfred/qou#7552 to <code>per_generator_V_hat_3A</code> with <code>QOU_H3A_MPF=1</code>, computes proton through helium-3 at mpf and fails at helium-4: <code>syt_prefix_cache</code> hands an object-dtype matrix to <code>scipy.sparse</code> (ValueError, mass_at_3A_proper.py:431 -> syt_prefix_cache.py:199). The witness records helium-4 as not computed rather than falling back to float64. Carrier for the port: <code>qou-g16t</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/brane_tower_isospin_diagnosis.py"><code>computations/brane_tower_isospin_diagnosis.py</code></a>, ported in issue <a href="https://github.com/litlfred/qou/issues/7552">litlfred/qou#7552</a> to <code>per_generator_V_hat_3A</code> with <code>QOU_H3A_MPF=1</code>, computes proton through helium-3 at mpf and fails at helium-4: <code>syt_prefix_cache</code> hands an object-dtype matrix to <code>scipy.sparse</code> (ValueError, mass_at_3A_proper.py:431 -> syt_prefix_cache.py:199). The witness records helium-4 as not computed rather than falling back to float64. Carrier for the port: <a href="../qou-g16t/"><code>qou-g16t</code></a>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8345">#8345</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

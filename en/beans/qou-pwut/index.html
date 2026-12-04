@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T06:14:19Z">2026-08-25 06:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:41Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ agent QA verdicts. It has <strong>one caller in the whole repo</strong> — a li
 <li><strong>none of the 287 handles <code>evidence</code> at all</strong> (<code>grep -l '"evidence"'</code> → 0).</li>
 </ul>
 <p>They are the source of the 301 <code>unhashed</code> empty-evidence entries measured in
-<code>qou-zsu6</code>.</p>
+<a href="../qou-zsu6/"><code>qou-zsu6</code></a>.</p>
 <h2>Why unhashed is worse than stale</h2>
 <p>An entry with no <code>field_hash</code> is neither live nor stale — it can never be
 resolved to a block version, so no consumer can decide whether it still
@@ -1239,8 +1239,8 @@ applies. And <code>qa-agent-drain-queue.ts:74</code> gates on
 <code>e.field_hash?.md === curmd</code>, so such an entry <strong>never suppresses the drain
 queue</strong>: its block is re-reviewed indefinitely, appending yet another entry
 each pass. That is a plausible mechanism for the duplicate-verdict problem
-tracked separately in <code>qou-supr</code>.</p>
-<h2>Consequence for the guard in PR #5745</h2>
+tracked separately in <a href="../qou-supr/"><code>qou-supr</code></a>.</p>
+<h2>Consequence for the guard in <a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a></h2>
 <p>The evidence guard lands on <code>qa-agent-entry.ts</code> and is correct, but it only
 covers the minority path. If the <code>da-*</code> adjudication (94% of the live backlog)
 runs through the ad-hoc scripts rather than the canonical writer, the guard
@@ -1254,25 +1254,25 @@ writer. They are tracked in git, so this needs a call, not a cleanup.</li>
 </ol>
 <h2>Limit</h2>
 <p>Shallow clone (51 commits) — <code>git log</code> shows all 287 first appearing in the
-graft commit <code>454abeb9</code>, which is an artifact of the boundary, NOT evidence
+graft commit <a href="https://github.com/litlfred/qou/commit/454abeb9"><code>454abeb9</code></a>, which is an artifact of the boundary, NOT evidence
 they landed together. <code>git fetch --deepen</code> times out against this remote. No
 claim is made about when or how they landed.</p>
 <hr>
 <p><strong>Correction (same session):</strong> the <code>unhashed</code> 301 tracked here are, like the
 rest, <strong>misfiled rather than silent</strong> — they record their reason under
-<code>notes</code>. See the retraction on <code>qou-zsu6</code>. The two defects this bean names
+<code>notes</code>. See the retraction on <a href="../qou-zsu6/"><code>qou-zsu6</code></a>. The two defects this bean names
 are unaffected and stand on their own: the 287 scripts emit <strong>no <code>field_hash</code></strong>
 (so their entries are permanently unadjudicable and never suppress the drain
 queue), and they bypass the canonical writer entirely.</p>
 <p>Also corrected: this bean previously said the live <code>da-*</code> verdicts might come
-from these scripts, making the PR #5745 guard insufficient. <strong>They do not.</strong>
+from these scripts, making the <a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a> guard insufficient. <strong>They do not.</strong>
 Live entries require a <code>field_hash</code>, which these scripts never emit. The live
 verdicts come from a <em>third</em> writer (<code>local/qa-agent-drain</code>) that emits
 <code>field_hash</code>, <code>verdict</code>, <code>referee_argument</code> and <code>agent_model</code> — none of which
 <code>qa-agent-entry.ts</code> writes either. So there are <strong>three</strong> writer families, not
 two, and identifying the third one's source is the open task.</p>
 <hr>
-<h2>ANSWER to OPEN 1 — the <code>da-*</code> writer, measured 2026-08-29 (bean <code>qou-aemx</code> tranche)</h2>
+<h2>ANSWER to OPEN 1 — the <code>da-*</code> writer, measured 2026-08-29 (bean <a href="../qou-aemx/"><code>qou-aemx</code></a> tranche)</h2>
 <p>OPEN 1 asked: <em>"Determine the writer behind the live <code>da-*</code> verdicts"</em>, and noted
 it <em>"gates whether the guard is sufficient"</em>. Measured across all <strong>3,617</strong>
 <code>content/**/*.qa.json</code> sidecars, <strong>279,830</strong> criterion entries:</p>
@@ -1345,13 +1345,13 @@ for 99.2 % of the gap:</p>
 <code>local/qa-agent-drain-heuristic</code></strong> — <em>not</em> the 287 root-level ad-hoc scripts this
 bean tracks, and <em>not</em> <code>qa-agent-entry.ts</code>. All 13 <code>da-*</code> criteria sit at ~2,577
 unhashed entries each, i.e. essentially every block's devils-advocate verdicts.</p>
-<p><strong>Consequence, which is the thing OPEN 1 was gating: the PR #5745 evidence guard
+<p><strong>Consequence, which is the thing OPEN 1 was gating: the <a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a> evidence guard
 is NOT sufficient.</strong> It lands on <code>qa-agent-entry.ts</code>, and the <code>da-*</code> adjudication
 does not go through it. Fixing the <code>da-*</code> path means fixing the two drain writers
 (or routing them through the canonical entry point), which is a different change
 from deciding the 287.</p>
 <p><strong>Scope note — do not merge these two numbers.</strong> This bean's <code>301 unhashed</code> is the
-<em>empty-evidence</em> population from <code>qou-zsu6</code>. The 53,293 here is every agent entry
+<em>empty-evidence</em> population from <a href="../qou-zsu6/"><code>qou-zsu6</code></a>. The 53,293 here is every agent entry
 lacking <code>field_hash</code>, a superset measured on a different axis. They are not the
 same count and neither supersedes the other.</p>
 <h3>Worked instance of the consequence</h3>
@@ -1420,7 +1420,7 @@ issue for the <code>da-*</code> path.</p>
 <p>Came back to fix the <code>qa-agent-drain</code> / <code>-heuristic</code> writers on owner
 instruction. Measured before changing anything: <strong>there is nothing left to fix.</strong></p>
 <p><strong>OPEN 2 — "Decide the 287: delete as scratch debris, or consolidate."</strong>
-<strong>Already decided: deleted.</strong> Commit <code>9ddf0ad9c0</code>, <em>"remove 316 unreferenced
+<strong>Already decided: deleted.</strong> Commit <a href="https://github.com/litlfred/qou/commit/9ddf0ad9c0"><code>9ddf0ad9c0</code></a>, <em>"remove 316 unreferenced
 root-level ad-hoc QA scratch scripts"</em>. <code>find</code> over the whole tree for
 <code>review_next_*.py</code>, <code>review_batch*.py</code>, <code>run_qa.py</code>, <code>info_seq*.py</code> returns <strong>0</strong>.</p>
 <p><strong>OPEN 1's writers — already correct.</strong> Only <strong>three</strong> files in the tree write an
@@ -1435,24 +1435,24 @@ agent verdict into a sidecar, and every one of them hashes all three siblings:</
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/reaudit_verdict.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/reaudit_verdict.py"><code>scripts/reaudit_verdict.py</code></a></td>
 <td><code>local/qa-agent-drain</code></td>
 <td><code>field_hash()</code> over md/ts/lean ✓</td>
 </tr>
 <tr>
-<td><code>scripts/reaudit-proof-deterministic.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/reaudit-proof-deterministic.py"><code>scripts/reaudit-proof-deterministic.py</code></a></td>
 <td><code>local/qa-agent-drain</code></td>
 <td><code>current_field_hash()</code> ✓</td>
 </tr>
 <tr>
-<td><code>scripts/reaudit-da-compile-claims.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/reaudit-da-compile-claims.py"><code>scripts/reaudit-da-compile-claims.py</code></a></td>
 <td><code>local/reaudit-da-compile-claims</code></td>
 <td><code>field_hash()</code> ✓</td>
 </tr>
 <tr>
 <td><code>content/pipeline/qa-agent-entry.ts</code></td>
 <td>(caller-supplied)</td>
-<td>fixed in #5946 ✓</td>
+<td>fixed in <a href="https://github.com/litlfred/qou/issues/5946">#5946</a> ✓</td>
 </tr>
 </tbody>
 </table>
@@ -1463,7 +1463,7 @@ fixed or deleted. This bean's premise — that the 287 are the live source — w
 true when written and is no longer.</p>
 <h3>What was actually missing, and is now fixed</h3>
 <p><strong>Nothing PREVENTED the class returning.</strong> The sibling guard test
-(<code>qa-agent-entry.guard.test.ts</code>, PR #5745) pins <code>evidence</code> only, and <code>field_hash</code>
+(<code>qa-agent-entry.guard.test.ts</code>, <a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>) pins <code>evidence</code> only, and <code>field_hash</code>
 is absent from the schema's <code>required</code> list — so the next writer added could
 reintroduce the whole thing in silence, exactly as it arose the first time.</p>
 <p>Added <code>content/pipeline/qa-agent-entry.fieldhash.test.ts</code>: five tests, each
@@ -1485,7 +1485,7 @@ writer to each historical defect:</p>
 <td>0 pass / 5 fail</td>
 </tr>
 <tr>
-<td>drop the <code>.lean</code> spread (the pre-#5946 defect)</td>
+<td>drop the <code>.lean</code> spread (the pre-<a href="https://github.com/litlfred/qou/issues/5946">#5946</a> defect)</td>
 <td>3 pass / 2 fail</td>
 </tr>
 <tr>
@@ -1507,7 +1507,7 @@ verdict in the corpus. That is a scope decision for the author, not a cleanup.</
 <p><strong>One piece of debris survived the purge:</strong> <code>run_agy.sh</code> writes unhashed
 <code>milnor-editor</code> verdicts (the 41 in the measurement) and clobbers whole
 sidecars. It is hardcoded to <code>/Users/litlfred/space_cats/qou/...</code> and cannot run
-anywhere in this repo, so it is inert. Deleting it is <code>qou-gljq</code>'s call.</p>
+anywhere in this repo, so it is inert. Deleting it is <a href="../qou-gljq/"><code>qou-gljq</code></a>'s call.</p>
 <hr>
 <h2>ARCHAEOLOGY, on full history — and they were never producers (2026-08-29)</h2>
 <p>Owner asked: we cannot have live content without producers; why were the
@@ -1518,9 +1518,9 @@ halves are stale. <code>--deepen=2000</code> took <strong>20 s</strong> (19 graf
 <code>--unshallow</code> took <strong>4 min</strong> (shallow file gone, 31,381 commits). The archaeology
 below was impossible when this bean was written and is routine now.</p>
 <p><strong>Two false attributions I nearly published</strong>, recorded because the tell is
-reusable. Blaming the largest sidecar-touching commit gave <code>230cdd1136</code>
+reusable. Blaming the largest sidecar-touching commit gave <a href="https://github.com/litlfred/qou/commit/230cdd1136"><code>230cdd1136</code></a>
 (<em>"decorating the Gram cannot break the confinement-LP degeneracy"</em>, 3,592
-sidecars <strong>A</strong>dded) and then, after one deepen, <code>635c73ad4d</code> (<em>"4_1 gluing"</em>,
+sidecars <strong>A</strong>dded) and then, after one deepen, <a href="https://github.com/litlfred/qou/commit/635c73ad4d"><code>635c73ad4d</code></a> (<em>"4_1 gluing"</em>,
 3,297 added). <strong>Both are shallow graft points</strong> — at a graft the parent is
 unresolvable, so every file reads as an addition. The tell both times was an
 implausible <code>A</code> count (the second was 25,599 files, i.e. the whole tree).
@@ -1532,7 +1532,7 @@ same question):</p>
                          proof criteria (full replace)
 </code></pre>
 <p>Self-describing and honest: a <strong>heuristic agentic redo</strong>, <strong>full replace</strong>.</p>
-<p><strong>Why the writers were deleted:</strong> <code>9ddf0ad9c0</code>, 2026-08-25 — <em>"Option 3 of the
+<p><strong>Why the writers were deleted:</strong> <a href="https://github.com/litlfred/qou/commit/9ddf0ad9c0"><code>9ddf0ad9c0</code></a>, 2026-08-25 — <em>"Option 3 of the
 three the author picked, <strong>approved explicitly</strong>."</em> Recorded reasoning: 0 of 316
 referenced anywhere; <strong>286 distinct hashes across 316 files</strong>; hardcoded
 <code>/Users/litlfred/...</code> paths; none emits <code>field_hash</code>.</p>
@@ -1597,8 +1597,8 @@ That is the author's call and nothing here presumes it.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "beans(qou-pwut): both OPEN items closed — the writers were already fixed, the guard was what was missing"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8407">#8407</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "beans(<a href="./">qou-pwut</a>): both OPEN items closed — the writers were already fixed, the guard was what was missing"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): Both OPEN items closed in the body and verified: 0 root-level review_next_<em>/review_batch</em>/run_qa.py files; guard test folio/pipeline/qa-agent-entry.fieldhash.test.ts on main.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

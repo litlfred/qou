@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T10:00:00Z">2026-11-15 10:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1224,10 +1224,10 @@ details.bb-more > .bb-log-list {
 choice.</p>
 <h2>The tension</h2>
 <ul>
-<li><code>rem:breit-wheeler-vertex</code> (<code>mass-theory/breit-wheeler-vertex.md:34-36</code>): e⁺ is the mirror
+<li><code>rem:breit-wheeler-vertex</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/breit-wheeler-vertex.md#L34"><code>mass-theory/breit-wheeler-vertex.md:34-36</code></a>): e⁺ is the mirror
 word σ₀⁻¹σ₁⁻¹σ₀⁻¹ of e⁻ = σ₀σ₁σ₀. So σ ↦ σ⁻¹ is particle ↦ antiparticle, i.e. C-like.</li>
 <li>Stream 6a (<code>QOU/QuarkState/PhotonPairNormalForm.lean</code>, <code>quarkLetter</code>) and
-<code>computations/probes/quark_template/</code>: the flavour bit is σ (u-type) vs σ⁻¹ (d-type). So
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/quark_template"><code>computations/probes/quark_template/</code></a>: the flavour bit is σ (u-type) vs σ⁻¹ (d-type). So
 σ ↦ σ⁻¹ is u ↦ d.</li>
 <li>Physical C sends u to ū, not to d, so one map cannot be C in both places.</li>
 <li>Proved context: σ ↦ σ⁻¹ keeps the eigenlines (<code>flip_Pp</code>) and is not a K-linear algebra map
@@ -1269,7 +1269,7 @@ the tension.</p>
 <p><strong>Recommendation (judgement):</strong> check (4) first against <code>conj:c-from-color-flavor-swap</code> in
 Lean, because it uses only existing corpus objects. No reading is chosen by reproducing a
 label or a number.</p>
-<h2>2026-11-15 what the colour-tube sign rule already says (PR #7952, issue #7951)</h2>
+<h2>2026-11-15 what the colour-tube sign rule already says (<a href="https://github.com/litlfred/qou/pull/7952">PR #7952</a>, <a href="https://github.com/litlfred/qou/issues/7951">issue #7951</a>)</h2>
 <p>A third corpus source bears on the tension. <code>conj:inter-nucleon-channel-color-tube</code> gives
 each colour-sheet contact a sign: +1 (σ) for the same flavour, −1 (σ⁻¹) for a flavour
 against its antiflavour, and 0 (the averaged crossing ½(σ+σ⁻¹)) for mixed flavours.
@@ -1280,12 +1280,12 @@ against its antiflavour, and 0 (the averaged crossing ½(σ+σ⁻¹)) for mixed 
 <li>proton and neutron contacts never carry σ⁻¹.</li>
 </ul>
 <p>So two sources (Breit–Wheeler, colour tube) read σ⁻¹ as the antiparticle contact, and only
-stream 6a's <code>quarkLetter</code> reads it as d. The colour tube's u–d element is the one #7948
+stream 6a's <code>quarkLetter</code> reads it as d. The colour tube's u–d element is the one <a href="https://github.com/litlfred/qou/issues/7948">#7948</a>
 showed the weak vertex is a scalar multiple of. Caveat: the sign rule is stated data of the
 upstream conjecture (its open question 2), so this counts sources and does not derive a
 reading. Option (1) gains corroboration; nothing is chosen. Status stays todo.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8439, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8439">#8439</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

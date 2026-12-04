@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <a href="../qou-xip2/"><code>qou-xip2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <a href="../qou-xip2/"><code>qou-xip2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:55:52Z">2026-11-23 20:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:37Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 <li>Fetch the target branch explicitly: <code>nice -n 15 git fetch origin &#x3C;headRefName></code> (NEVER bare <code>git fetch origin</code>, NEVER <code>lake build</code>).</li>
 <li>Diff against <code>origin/main</code> (<code>git diff origin/main...origin/&#x3C;headRefName> --stat</code>):
 <ul>
-<li>Check every claim against <code>docs/coordination/owner-rulings.md</code> (no retired <code>z_C</code>, no trefoil primary electron, no <code>L±</code> or virtual photons, no float64 in probes, zero fitting).</li>
+<li>Check every claim against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> (no retired <code>z_C</code>, no trefoil primary electron, no <code>L±</code> or virtual photons, no float64 in probes, zero fitting).</li>
 <li>Verify Lean files with single-thread <code>lean -DautoImplicit=false -s 65536</code> (<code>LEAN_NUM_THREADS=1</code>, <code>nice -n 15</code>) and static vacuity/axiom guards (<code>0 sorryAx</code>, <code>0</code> self-assuming projections).</li>
 </ul>
 </li>
@@ -1233,25 +1233,25 @@ details.bb-more > .bb-log-list {
 <code>gh pr close &#x3C;num> --repo litlfred/qou --comment "Consolidated onto main in #&#x3C;new_pr> (&#x3C;sha>); closing superseded PR while preserving branch &#x3C;headRefName> intact."</code></li>
 <li><strong>CRITICAL BRANCH GUARD:</strong> NEVER pass <code>--delete-branch</code> or <code>-d</code>! Preserve all remote and local branches intact.</li>
 </ol>
-<h2>PR-Drain-2: Round 48–60 Precision/Vacuity/QA Infrastructure Fix PRs (#8161..#8350) (<code>4</code> PRs)</h2>
+<h2>PR-Drain-2: Round 48–60 Precision/Vacuity/QA Infrastructure Fix PRs (<a href="https://github.com/litlfred/qou/issues/8161">#8161</a>..<a href="https://github.com/litlfred/qou/issues/8350">#8350</a>) (<code>4</code> PRs)</h2>
 <ul>
-<li><strong><code>#8350</code></strong> (<code>claude/round57-trd0-9nnz-fixes</code>, files=9, lean_mod=1, lean_new=0, py=6): fix(qou-381n,qou-1ccx,qou-coyy,qou-v5sr,qou-58zw): sync JetOrderIndependence pivots, detect anonymous instance binders, gate reproducibility check, update closure table, drain float64 tolerances</li>
-<li><strong><code>#8333</code></strong> (<code>claude/round56-trd0-9nnz-fixes</code>, files=8, lean_mod=0, lean_new=0, py=5): fix(qou-g5sp,qou-5t8y,qou-500d,qou-s63a,qou-zv2l): wire Bruhat modules, suffix-resolve q0 manifest, refine shape guard, add rename consumer guard, stamp canonical-ordering-dof</li>
-<li><strong><code>#8307</code></strong> (<code>claude/round55-trd0-9nnz-fixes</code>, files=12, lean_mod=1, lean_new=0, py=9): fix(lean,probes,audits): devacuify MarkovAxiomsPrimitive, stamp comparison witnesses, filter two-row chi shapes, and fix audit/docstring paths (qou-tknj, qou-fl0a, qou-i2q5, qou-e9le, qou-ekga)</li>
-<li><strong><code>#8290</code></strong> (<code>claude/round54-trd0-9nnz-fixes</code>, files=9, lean_mod=0, lean_new=0, py=6): fix(substrate,probes): raw-float64 locator shadow rules, nucleon docstrings, and mpf/assertion integrity (qou-i3wb, qou-7q56, qou-p77d, qou-hytc, qou-t0wm)</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/8350"><code>#8350</code></a></strong> (<code>claude/round57-trd0-9nnz-fixes</code>, files=9, lean_mod=1, lean_new=0, py=6): fix(<a href="../qou-381n/">qou-381n</a>,<a href="../qou-1ccx/">qou-1ccx</a>,<a href="../qou-coyy/">qou-coyy</a>,<a href="../qou-v5sr/">qou-v5sr</a>,<a href="../qou-58zw/">qou-58zw</a>): sync JetOrderIndependence pivots, detect anonymous instance binders, gate reproducibility check, update closure table, drain float64 tolerances</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a></strong> (<code>claude/round56-trd0-9nnz-fixes</code>, files=8, lean_mod=0, lean_new=0, py=5): fix(<a href="../qou-g5sp/">qou-g5sp</a>,<a href="../qou-5t8y/">qou-5t8y</a>,<a href="../qou-500d/">qou-500d</a>,<a href="../qou-s63a/">qou-s63a</a>,<a href="../qou-zv2l/">qou-zv2l</a>): wire Bruhat modules, suffix-resolve q0 manifest, refine shape guard, add rename consumer guard, stamp canonical-ordering-dof</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/8307"><code>#8307</code></a></strong> (<code>claude/round55-trd0-9nnz-fixes</code>, files=12, lean_mod=1, lean_new=0, py=9): fix(lean,probes,audits): devacuify MarkovAxiomsPrimitive, stamp comparison witnesses, filter two-row chi shapes, and fix audit/docstring paths (<a href="../qou-tknj/">qou-tknj</a>, <a href="../qou-fl0a/">qou-fl0a</a>, <a href="../qou-i2q5/">qou-i2q5</a>, <a href="../qou-e9le/">qou-e9le</a>, <a href="../qou-ekga/">qou-ekga</a>)</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/8290"><code>#8290</code></a></strong> (<code>claude/round54-trd0-9nnz-fixes</code>, files=9, lean_mod=0, lean_new=0, py=6): fix(substrate,probes): raw-float64 locator shadow rules, nucleon docstrings, and mpf/assertion integrity (<a href="../qou-i3wb/">qou-i3wb</a>, <a href="../qou-7q56/">qou-7q56</a>, <a href="../qou-p77d/">qou-p77d</a>, <a href="../qou-hytc/">qou-hytc</a>, <a href="../qou-t0wm/">qou-t0wm</a>)</li>
 </ul>
-<h2>2026-11-23 Backlog Drain Batch 2 Salvage (PR #9238, <code>claude/backlog-drain-batch2-20261123</code> @ <code>615ddf76c21</code>)</h2>
+<h2>2026-11-23 Backlog Drain Batch 2 Salvage (<a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a>, <code>claude/backlog-drain-batch2-20261123</code> @ <a href="https://github.com/litlfred/qou/commit/615ddf76c21"><code>615ddf76c21</code></a>)</h2>
 <ul>
-<li>Diffed all 4 legacy PRs (<code>#8290</code>, <code>#8307</code>, <code>#8333</code>, <code>#8350</code>) against <code>origin/main</code>:
+<li>Diffed all 4 legacy PRs (<a href="https://github.com/litlfred/qou/issues/8290"><code>#8290</code></a>, <a href="https://github.com/litlfred/qou/issues/8307"><code>#8307</code></a>, <a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a>, <a href="https://github.com/litlfred/qou/issues/8350"><code>#8350</code></a>) against <code>origin/main</code>:
 <ul>
-<li><strong>0/4 were 100%-superseded</strong> on <code>origin/main</code> (each carried genuine net-new QA/precision/witness/Lean fixes), while 3 individual hunks WERE already superseded on <code>origin/main</code> and omitted: <code>#8350</code> <code>qou-1ccx</code> (<code>0481eb62cbe</code> / PR #8919), <code>#8307</code> <code>MarkovAxiomsPrimitive.lean</code> (<code>88a6c011990</code> <code>OcneanuTrace.MarkovTrace</code>), and <code>#8333</code> <code>QOU.lean</code> Bruhat imports (<code>qou-g5sp</code> <code>completed</code> in <code>37ff8c582a7</code>).</li>
-<li><strong>Consolidated all 4/4 net-new payloads into PR #9238</strong> (<code>615ddf76c21</code>, 35 files: 26 code + 8 regenerated 50-80 dps witnesses + additive <code>q0_anchor_manifest.json</code>), fixing two latent regressions caught by verification: (1) <code>#8333</code> <code>witness_shape_guard.py</code> <code>isinstance(b, float)</code> bug on integer JSON <code>durationMs</code> (<code>12/12</code> self-tests green), and (2) <code>#8333</code> <code>gen_q0_anchor_manifest.py</code> dropping 17 curated <code>ideal_muon</code> entries (now additive: <code>ideal_muon</code> <code>18->19</code>, <code>physical_proton</code> <code>988->1635</code>, <code>ambiguous</code> <code>15->24</code>, <code>-0</code> removals).</li>
+<li><strong>0/4 were 100%-superseded</strong> on <code>origin/main</code> (each carried genuine net-new QA/precision/witness/Lean fixes), while 3 individual hunks WERE already superseded on <code>origin/main</code> and omitted: <a href="https://github.com/litlfred/qou/issues/8350"><code>#8350</code></a> <a href="../qou-1ccx/"><code>qou-1ccx</code></a> (<a href="https://github.com/litlfred/qou/commit/0481eb62cbe"><code>0481eb62cbe</code></a> / <a href="https://github.com/litlfred/qou/pull/8919">PR #8919</a>), <a href="https://github.com/litlfred/qou/issues/8307"><code>#8307</code></a> <code>MarkovAxiomsPrimitive.lean</code> (<a href="https://github.com/litlfred/qou/commit/88a6c011990"><code>88a6c011990</code></a> <code>OcneanuTrace.MarkovTrace</code>), and <a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a> <code>QOU.lean</code> Bruhat imports (<a href="../qou-g5sp/"><code>qou-g5sp</code></a> <code>completed</code> in <a href="https://github.com/litlfred/qou/commit/37ff8c582a7"><code>37ff8c582a7</code></a>).</li>
+<li><strong>Consolidated all 4/4 net-new payloads into <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a></strong> (<a href="https://github.com/litlfred/qou/commit/615ddf76c21"><code>615ddf76c21</code></a>, 35 files: 26 code + 8 regenerated 50-80 dps witnesses + additive <code>q0_anchor_manifest.json</code>), fixing two latent regressions caught by verification: (1) <a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a> <code>witness_shape_guard.py</code> <code>isinstance(b, float)</code> bug on integer JSON <code>durationMs</code> (<code>12/12</code> self-tests green), and (2) <a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a> <code>gen_q0_anchor_manifest.py</code> dropping 17 curated <code>ideal_muon</code> entries (now additive: <code>ideal_muon</code> <code>18->19</code>, <code>physical_proton</code> <code>988->1635</code>, <code>ambiguous</code> <code>15->24</code>, <code>-0</code> removals).</li>
 <li>Verified <code>JetOrderIndependence.lean</code> with single-thread <code>lean -DautoImplicit=false -s 65536</code> (<code>exit 0</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity); held for owner/coordinator OK before merge.</li>
-<li>Per <code>qou-chgy</code> Rule 3, <code>#8290</code>, <code>#8307</code>, <code>#8333</code>, <code>#8350</code> remain open (with cross-link comments to #9238 and all branches preserved intact) until #9238 merges onto <code>main</code>.</li>
+<li>Per <a href="./"><code>qou-chgy</code></a> Rule 3, <a href="https://github.com/litlfred/qou/issues/8290"><code>#8290</code></a>, <a href="https://github.com/litlfred/qou/issues/8307"><code>#8307</code></a>, <a href="https://github.com/litlfred/qou/issues/8333"><code>#8333</code></a>, <a href="https://github.com/litlfred/qou/issues/8350"><code>#8350</code></a> remain open (with cross-link comments to <a href="https://github.com/litlfred/qou/issues/9238">#9238</a> and all branches preserved intact) until <a href="https://github.com/litlfred/qou/issues/9238">#9238</a> merges onto <code>main</code>.</li>
 </ul>
 </li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

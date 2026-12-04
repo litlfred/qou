@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-08-29 on main (PR #5972). <code>grep -rn --include=*.lean "^\s*(noncomputable\s+)?(private\s+)?def\s+markovZ\b" content/</code> returns THIRTEEN declarations of the same name carrying two different functions:</p>
+<p>Measured 2026-08-29 on main (<a href="https://github.com/litlfred/qou/pull/5972">PR #5972</a>). <code>grep -rn --include=*.lean "^\s*(noncomputable\s+)?(private\s+)?def\s+markovZ\b" content/</code> returns THIRTEEN declarations of the same name carrying two different functions:</p>
 <p>CONVENTION D (10):
 mass-theory/markov-trace-factorization.lean:29                 markovZ (q, hq)
 mass-theory/y-lambda-recipe-from-partition.lean:143            markovZ {R} [Field R]
@@ -1237,7 +1237,7 @@ BOTH DIRECTIONS. It names markov-trace-factorization and
 QBetaCategoricalPrecisionLadder as two of the three C; both are now D. The true
 figure is 13 declarations, 3 C and 10 D. Correct AGENTS.md when this closes.</p>
 <p>WHY THIS IS NOT SIMPLY A DEFECT LIST. All three C sites ANNOUNCE THEMSELVES in
-their docstrings, so <code>scripts/lean-markov-convention-audit.py</code> correctly reports
+their docstrings, so <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-markov-convention-audit.py"><code>scripts/lean-markov-convention-audit.py</code></a> correctly reports
 the whole Lean surface as 14 C definitions / 0 actionable / 14 deliberate. Each
 has a reason to exist:</p>
 <ul>
@@ -1271,7 +1271,7 @@ cd content/quantum-observable-universe/lean &#x26;&#x26; LEAN_PATH="$LP" lean .l
 <p>Note the trailing <code>/lean</code> on each entry -- without it the path resolves to a
 directory containing only <code>lean/</code> and every import fails with "unknown module
 prefix". Verified: EigenphaseCarrierVacuity.lean exits 0 in 1m43s.</p>
-<p>NOT done in PR #5972 because a rename touching three files needs each one
+<p>NOT done in <a href="https://github.com/litlfred/qou/pull/5972">PR #5972</a> because a rename touching three files needs each one
 lean-verified and the session budget went to the computations/ surface, where
 the finding was larger. Deliberately left rather than half-done.</p>
 <p>SCOPED 2026-08-29 (session tender-keller): all 3 C markovZ are FILE-LOCAL (no cross-file refs) — safe to rename. Proposed: EigenphaseCarrierVacuity markovZ->markovZC (2 refs); q-beta-cos-resummation markovZ->markovZC (9 refs); HoefsmitV21CosSymmetrization markovZ->cosKernel (10 refs, it is the convention-neutral kernel u/(u²+1)). Leaves bare markovZ = convention D (10 sites, consistent). CAUTION: surgical word-boundary rename needed — bare replace_all corrupts substrings like markovZD_eq_sq_mul_kernel. Then correct AGENTS.md stale '5 decls/3C/2D'. Awaiting owner nod (touches deliberately-documented decls; audit says 0-actionable so hygiene not correctness).</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T21:03:40Z">2026-08-19 21:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:52:48Z">2026-11-22 21:52 UTC</time></td></tr>
     </tbody></table>
@@ -1235,7 +1235,7 @@ DRIFTED from source (9):
   markov_trace_canonical
   wedderburn_jones_markov
 </code></pre>
-<p>The ratchet was built (PR #5073) precisely because all 14 vendored copies had
+<p>The ratchet was built (<a href="https://github.com/litlfred/qou/pull/5073">PR #5073</a>) precisely because all 14 vendored copies had
 rotted by hand-copy, and because one of those rots was MASKING the defect a
 test existed to find. It is red again after four days, so nobody is running
 <code>--apply</code> when a cone module changes. The generator is not the problem — it
@@ -1253,19 +1253,19 @@ distance at which the last mask formed.</p>
 <p><code>data/hecke-character-symbolic.witness.json</code> is MISSING, not drifted: a new
 witness entered the 42-module cone and the mirror never got it.</p>
 <h2>Next step</h2>
-<p><code>--apply</code>, verify <code>qou-mass</code> still passes 20, commit. Then the real question:
+<p><code>--apply</code>, verify <a href="../qou-mass/"><code>qou-mass</code></a> still passes 20, commit. Then the real question:
 the ratchet is advisory — nothing runs it on a push. Either it joins
-<code>scripts/check-sidecars.sh</code> as a hand-run preflight with a named trigger
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> as a hand-run preflight with a named trigger
 (any edit under the cone), or it stays red on a four-day cycle. Recommend the
 former; the cone list is machine-derivable, so the trigger can be exact.</p>
 <hr>
-<h2>Note from qou-cdj8 (2026-08-21) — this is RESOLVED; status left for its owner</h2>
+<h2>Note from <a href="../qou-cdj8/">qou-cdj8</a> (2026-08-21) — this is RESOLVED; status left for its owner</h2>
 <p>The drift recorded here was fixed <strong>28 minutes after this bean was filed</strong>:</p>
 <pre><code>qou-wpp2 filed        2026-08-19 21:03:40
 e4906af5a4c           2026-08-19 21:31:30  chore(vendor): regenerate the mirror
 </code></pre>
 <p>On current main <code>--check</code> exits <strong>0</strong> (42 modules, 18 witness JSON). I hit the
-identical measurement independently on my own branch and filed <code>qou-hp3g</code> for
+identical measurement independently on my own branch and filed <a href="../qou-hp3g/"><code>qou-hp3g</code></a> for
 it, then had to retract that too — same cause, a checkout predating the fix.</p>
 <p>Verified the detector still fires rather than trusting exit 0: planted one line
 in the vendored <code>_precision.py</code> → <code>exit 1, DRIFTED (1): _precision</code> → restored
@@ -1275,26 +1275,26 @@ running <code>--apply</code> when a cone module changes" — I grepped every <co
 <code>.yml</code>: <strong>nothing invokes this script.</strong> It is in no gate array and no
 workflow, only in docs and beans, while AGENTS.md calls <code>--check</code> "the gate".
 That is why it went red again in four days and will again. Fourth instance of
-the qou-j6gb pattern.</p>
-<p>Also found, and split to <code>qou-cdj8</code>: the check covers 42 modules + 18
-witnesses, while <strong>122 further witness files</strong> under <code>qou-mass/src</code> are never
+the <a href="../qou-j6gb/">qou-j6gb</a> pattern.</p>
+<p>Also found, and split to <a href="../qou-cdj8/"><code>qou-cdj8</code></a>: the check covers 42 modules + 18
+witnesses, while <strong>122 further witness files</strong> under <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src"><code>qou-mass/src</code></a> are never
 compared, and <strong>17 witnesses exist in both the package root and <code>data/</code></strong> —
 2 of those pairs divergent, including <code>q-pinning-50-digit</code> (root 2026-08-21,
 data/ 2026-07-18), the substrate modulus record.</p>
 <p>Not touching this bean's status — it is yours.</p>
-<h2>Now 10, and the 10th is a DIFFERENT KIND of drift (2026-09-06, PR #6960)</h2>
+<h2>Now 10, and the 10th is a DIFFERENT KIND of drift (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6960">PR #6960</a>)</h2>
 <p><code>closed_form_tau_M</code> joined the drift list today. It is not another
 accumulated hand-copy divergence like the other nine — it appeared the moment
-the <code>qou-y2o7</code> option-B fix landed on the source without a vendor sync.</p>
+the <a href="../qou-y2o7/"><code>qou-y2o7</code></a> option-B fix landed on the source without a vendor sync.</p>
 <p><strong>What that means concretely.</strong> <code>compute_tau_M_nucleon_H3</code> on the source now
 takes its word from <code>atom_braid_word_3A</code> and produces the canonical ordering
 (tau_p 0.6293). The vendored mirror still carries the pre-fix body, which
 builds a grouped word inline and produces tau_p 1.1458 — a factor 1.82. So the
-shipped <code>qou-mass</code> package computes the SUPERSEDED physics while its own
-source computes the ruling's. That is the 'two copies fork' hazard <code>qou-y2o7</code>
+shipped <a href="../qou-mass/"><code>qou-mass</code></a> package computes the SUPERSEDED physics while its own
+source computes the ruling's. That is the 'two copies fork' hazard <a href="../qou-y2o7/"><code>qou-y2o7</code></a>
 flagged for the habiro witnesses, realised in code instead.</p>
-<p>Found independently by <code>computations/audits/self_built_braid_word_audit.py</code>
-(PR #6960), which flags the mirror as MONOTONE_LITERAL while correctly reading
+<p>Found independently by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_built_braid_word_audit.py"><code>computations/audits/self_built_braid_word_audit.py</code></a>
+(<a href="https://github.com/litlfred/qou/pull/6960">PR #6960</a>), which flags the mirror as MONOTONE_LITERAL while correctly reading
 the fixed source as MIXED — so the audit separates 'has a canonical path' from
 'does not', and the mirror does not.</p>
 <p><strong>Not fixed here, deliberately.</strong> <code>sync-qou-mass-vendor.py</code> has no per-module
@@ -1319,7 +1319,7 @@ helium-4     0.16097414544241 -> 0.01123741766155
 </code></pre>
 <p>One orphan reported not deleted: <code>canonical_braid_marshalling</code> is vendored but
 outside the cone; removing a shipped module is an API decision.</p>
-<h2>The drain does NOT make the package canonical — bean <code>qou-36i2</code></h2>
+<h2>The drain does NOT make the package canonical — bean <a href="../qou-36i2/"><code>qou-36i2</code></a></h2>
 <p>Measured after syncing: <code>canonical_braid(1,0).generators</code> is still
 <code>(0,0,0,0,0,0,0,1,1,1,1)</code> (grouped) and <code>compute_tr_M(1,0)</code> still returns
 1.1457 (superseded). Both APIs read
@@ -1327,17 +1327,17 @@ outside the cone; removing a shipped module is an API decision.</p>
 shard — <code>computedAt</code> 2026-08-28, a week before the ruling — stores the grouped
 word in a field named <code>braid_word_canonical</code>, for all 9 rows.</p>
 <p>So the mirror was one of THREE carriers, and the one this bean covers is now
-the only one closed by copying. Filed as <code>qou-36i2</code>; it needs producer work
-that should land with <code>qou-xwet</code> and <code>qou-3wqg</code>, which already say that file
+the only one closed by copying. Filed as <a href="../qou-36i2/"><code>qou-36i2</code></a>; it needs producer work
+that should land with <a href="../qou-xwet/"><code>qou-xwet</code></a> and <a href="../qou-3wqg/"><code>qou-3wqg</code></a>, which already say that file
 needs regenerating.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-22 — Re-measured: APPLIES, down to one file (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a>.</p>
 <p><strong>Applicability:</strong> tooling; no physics premise. Still applies.</p>
-<p><code>python3 scripts/sync-qou-mass-vendor.py --check</code> now reports <strong>1</strong> drifted file (was 9 + 1 missing): <code>data/canonical-mass-table-extended.witness.json</code>. Its source was re-run today on main (<code>b3d9e750da</code>, "re-run the m_n producer and its three consumers on the merged tree"), so this is fresh drift from that re-run, not the old backlog. The fix is <code>--apply</code> plus a commit, which needs a PR; not done in this tracker-only pass. The stored grouped word in that shard is separately qou-36i2 (todo).</p>
-<h2>2026-11-22 — CLOSED: fixed by PR #9146 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. PR #9146 merged by rebase as <code>2656dcf976</code> (owner-approved). Verified before merge: <code>ck_dk_registry_validate.py --twin</code> exit 0 and <code>sync-qou-mass-vendor.py --check</code> exit 0. Issue #9145.</p>
+<p><code>python3 scripts/sync-qou-mass-vendor.py --check</code> now reports <strong>1</strong> drifted file (was 9 + 1 missing): <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/data/canonical-mass-table-extended.witness.json"><code>data/canonical-mass-table-extended.witness.json</code></a>. Its source was re-run today on main (<a href="https://github.com/litlfred/qou/commit/b3d9e750da"><code>b3d9e750da</code></a>, "re-run the m_n producer and its three consumers on the merged tree"), so this is fresh drift from that re-run, not the old backlog. The fix is <code>--apply</code> plus a commit, which needs a PR; not done in this tracker-only pass. The stored grouped word in that shard is separately <a href="../qou-36i2/">qou-36i2</a> (todo).</p>
+<h2>2026-11-22 — CLOSED: fixed by <a href="https://github.com/litlfred/qou/pull/9146">PR #9146</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. <a href="https://github.com/litlfred/qou/pull/9146">PR #9146</a> merged by rebase as <a href="https://github.com/litlfred/qou/commit/2656dcf976"><code>2656dcf976</code></a> (owner-approved). Verified before merge: <code>ck_dk_registry_validate.py --twin</code> exit 0 and <code>sync-qou-mass-vendor.py --check</code> exit 0. <a href="https://github.com/litlfred/qou/issues/9145">Issue #9145</a>.</p>
 
 
 </section>

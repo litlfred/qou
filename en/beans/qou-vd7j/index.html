@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T13:56:51Z">2026-08-02 13:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:56Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1255,8 +1255,8 @@ beyond the 3 volume-matched atoms (6₂/8₁₁/L6a4).</li>
 </ol>
 <p>Anti-fit: hand-assigning knots to atoms by volume-match to hit B_AME is a FIT,
 not a derivation — must be labeled and NOT wired as canonical. The 1-loop
-torsion route (bean qou-r307) does NOT supply ν_SDP (refuted). ν_SDP as a
-spherical-partition-algebra dimension (bean qou-0rp2) is the remaining
+torsion route (bean <a href="../qou-r307/">qou-r307</a>) does NOT supply ν_SDP (refuted). ν_SDP as a
+spherical-partition-algebra dimension (bean <a href="../qou-0rp2/">qou-0rp2</a>) is the remaining
 derivational candidate for piece (3).</p>
 <h2>Cheap next step</h2>
 <p>Fix the AME path in <code>all_nuclides_sdp_admissibility.py</code> (parents[2]→ resolve
@@ -1264,7 +1264,7 @@ computations/data), and add a Frobenius-feasibility diagnostic that reports WHY
 each nucleus fails (which constraint / which neg-norm block) — turns "0/3558"
 into an actionable per-constraint breakdown.</p>
 <h2>DIAGNOSTIC (2026-08-02) — the 0/3558 is an OVER-DETERMINATION artifact, not an obstruction</h2>
-<p><code>computations/probes/frobenius_admissibility_diagnostic.py</code> decomposes the failure:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/frobenius_admissibility_diagnostic.py"><code>computations/probes/frobenius_admissibility_diagnostic.py</code></a> decomposes the failure:</p>
 <ul>
 <li><strong>Gram spectrum</strong> (H_3 NF basis [γ,σ₀,σ₁,L₊,L₋,e⁻]): [−0.855, 0.102, 0.855,
 0.855, 0.855, 3.477] — rank 6, <strong>exactly 1 neg-norm block</strong> (indefinite but
@@ -1286,16 +1286,16 @@ Gram/knot machinery can't select operators. The fix targets the net constraint
 (drop the redundant row, or use the consistent net), NOT the Gram. <strong>This does
 NOT derive ν_SDP</strong> — it removes a spurious "obstruction" reading and re-points
 the open R5 work at the net normalization + the mpfr overflow for heavy A.</p>
-<h2>2026-09-08 — re-activated by owner ruling (bean qou-ales): word selection goes through γγ production + the confinement SDP at q₀, no census. The 'cheap next step' (fix the net-row over-determination, per-constraint diagnostic) is now on the critical path.</h2>
-<h2>2026-09-08 (qou-ales step 2) — the cheap fix was run, and D changed the diagnosis</h2>
+<h2>2026-09-08 — re-activated by owner ruling (bean <a href="../qou-ales/">qou-ales</a>): word selection goes through γγ production + the confinement SDP at q₀, no census. The 'cheap next step' (fix the net-row over-determination, per-constraint diagnostic) is now on the critical path.</h2>
+<h2>2026-09-08 (<a href="../qou-ales/">qou-ales</a> step 2) — the cheap fix was run, and D changed the diagnosis</h2>
 <p>computations/probes/frobenius_admissibility_net_row_probe.py (proton pin, 60 dps, no AME): under convention D the H3 Gram is rank 5 (radical = q-antisymmetriser v) and 1'v = 0.0902 != 0, so the net row 1'x=A is ALWAYS satisfiable along the kernel whenever Gx=nf is — the over-determination above (a rank-6, convention-C diagnosis) is gone. The obstruction is now &#x3C;v, nf(W)> = eps(W), the alternating character of the word, a product of nonzero factors for every crossing type (S: -1/q, I: -q, C: -1/q+D_PN, gamma-gamma vertex: 1 exactly, Lean altChar_eq_one). Result: 0/4238 candidate words survive for p,n,2H,pp,nn,3H,3He,4He. Scope-(a): about the Gx=nf demand formulation, NOT the PSD confinement SDP. Audit: docs/audits/2026-09-08-gamma-gamma-word-selection-step1.md.</p>
-<h2>Progress Update (PR #8344)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>291dd36ab34a42866efb444b586e05f0b621971e</code> -> <code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code>) in PR #8344.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/291dd36ab34a42866efb444b586e05f0b621971e"><code>291dd36ab34a42866efb444b586e05f0b621971e</code></a> -> <a href="https://github.com/litlfred/qou/commit/38f4a86a95df28f43dea57e331b0e3b812f7f526"><code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code></a>) in <a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>.</li>
 </ul>
-<h2>2026-11-20 — PR #8564: the over-determination fix, in Lean</h2>
-<p>The 2026-08-02 net-row diagnosis was convention C. Under D (net_row_probe, on main: rank 5, 1'v = 0.0902) Lean now states both halves: net_row_satisfiable (once G x0 = nf, the net row is met along the radical) and demand_infeasible_of_radical (G x = nf fails iff &#x3C;v, nf> != 0). chi_(1^3)(V^k) = 1 for k = 0..10, so gammaGamma_demand_infeasible_of_pairing_eq_altChar (pairing = altChar carried as a hypothesis, measured) shows the G x = nf test admits NO gamma-gamma word, ever. That is a property of the test. The owner-ruled admissibility is reading 3; run per nucleus on #8564. Bean stays in-progress: items 1-3 of the R5 gap (finitude, SDP search bounds, K(H) identification) are not touched.</p>
+<h2>2026-11-20 — <a href="https://github.com/litlfred/qou/pull/8564">PR #8564</a>: the over-determination fix, in Lean</h2>
+<p>The 2026-08-02 net-row diagnosis was convention C. Under D (net_row_probe, on main: rank 5, 1'v = 0.0902) Lean now states both halves: net_row_satisfiable (once G x0 = nf, the net row is met along the radical) and demand_infeasible_of_radical (G x = nf fails iff &#x3C;v, nf> != 0). chi_(1^3)(V^k) = 1 for k = 0..10, so gammaGamma_demand_infeasible_of_pairing_eq_altChar (pairing = altChar carried as a hypothesis, measured) shows the G x = nf test admits NO gamma-gamma word, ever. That is a property of the test. The owner-ruled admissibility is reading 3; run per nucleus on <a href="https://github.com/litlfred/qou/issues/8564">#8564</a>. Bean stays in-progress: items 1-3 of the R5 gap (finitude, SDP search bounds, K(H) identification) are not touched.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

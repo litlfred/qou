@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T19:52:24Z">2026-11-18 19:52 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T20:19:51Z">2026-11-18 20:19 UTC</time></td></tr>
     </tbody></table>
@@ -1221,27 +1221,27 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <ol>
-<li>Audit every downstream Lean file, content block (<code>.md</code>/<code>.ts</code>), and Python producer/witness in <code>folio/quantum-observable-universe/</code> and <code>computations/</code> affected by separating <code>m_N = m_N^QCD + m_N^QED</code> and <code>Δm_np = Δm_QCD + Δm_QED</code>:
+<li>Audit every downstream Lean file, content block (<code>.md</code>/<code>.ts</code>), and Python producer/witness in <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe/</code></a> and <code>computations/</code> affected by separating <code>m_N = m_N^QCD + m_N^QED</code> and <code>Δm_np = Δm_QCD + Δm_QED</code>:
 <ul>
 <li><code>observations/neutron-proton-mass-splitting.{lean,md,ts}</code> and <code>mass-theory/neutron-proton-splitting.{md,ts}</code>,</li>
 <li><code>mass-theory/isospin-mass-split-em-localisation.{md,ts}</code> (<code>³H - ³He</code>),</li>
-<li><code>computations/canonical_mass.py</code>, <code>computations/m_p_substrate_identity_50dps.py</code>, <code>tools/qou-substrate/python/qou_substrate/constants.py</code> (<code>_solve_q_proton_f64</code>),</li>
-<li><code>computations/qbeta/</code> (<code>q_beta_predicted.py</code>, <code>qbeta_utils.py</code>, <code>c_k</code> ladder under Convention D),</li>
-<li><code>docs/coordination/1ppq-qbeta.md</code> and <code>docs/coordination/ck-dk-canonical-registry.md</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_substrate_identity_50dps.py"><code>computations/m_p_substrate_identity_50dps.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>tools/qou-substrate/python/qou_substrate/constants.py</code></a> (<code>_solve_q_proton_f64</code>),</li>
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a> (<code>q_beta_predicted.py</code>, <code>qbeta_utils.py</code>, <code>c_k</code> ladder under Convention D),</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a>.</li>
 </ul>
 </li>
-<li>Run a pre-registered 50-dps <code>mpmath</code>/<code>sympy</code> probe (<code>computations/probes/np_two_term_qed_mup_tension_probe.py</code>) that tracks <code>Δm_QED</code> and <code>M_p^QED</code> from the derived <code>α_EM(q)</code> and the 3-strand charge operators (<code>QSelf</code>, <code>QPair</code>, <code>Q12</code>, <code>Q23</code>, Cottingham self-energy) all the way through:
+<li>Run a pre-registered 50-dps <code>mpmath</code>/<code>sympy</code> probe (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/np_two_term_qed_mup_tension_probe.py"><code>computations/probes/np_two_term_qed_mup_tension_probe.py</code></a>) that tracks <code>Δm_QED</code> and <code>M_p^QED</code> from the derived <code>α_EM(q)</code> and the 3-strand charge operators (<code>QSelf</code>, <code>QPair</code>, <code>Q12</code>, <code>Q23</code>, Cottingham self-energy) all the way through:
 <ul>
 <li>What does separating <code>M_p^QED</code> do to the proton-pinned <code>q₀</code> and the <code>211 ppb</code> <code>μ–p</code> consistency tension (<code>m_μ/m_e = Vol(4₁)/ℏ_q²</code> vs <code>m_p/m_e</code>)?</li>
 <li>What does separating <code>Δm_QED</code> do to <code>Δm_np</code> and <code>Q_β = Δm_np - m_e</code> under Convention D (<code>z_D = q³/(q²+1)</code>) and the <code>c_3</code> cross-anchor swing?</li>
 </ul>
 </li>
-<li>Write a comprehensive audit document <code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code> with the exact workplan and Lean/compute migration table.</li>
+<li>Write a comprehensive audit document <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md"><code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code></a> with the exact workplan and Lean/compute migration table.</li>
 </ol>
 <h2>Completion Record (2026-11-18)</h2>
 <ul>
-<li><strong>50-dps Probe:</strong> <code>folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py</code> (mirrored at <code>computations/probes/np_two_term_qed_mup_tension_probe.py</code>)</li>
-<li><strong>Audit &#x26; Sequenced Workplan:</strong> <code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code></li>
+<li><strong>50-dps Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py"><code>folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py</code></a> (mirrored at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/np_two_term_qed_mup_tension_probe.py"><code>computations/probes/np_two_term_qed_mup_tension_probe.py</code></a>)</li>
+<li><strong>Audit &#x26; Sequenced Workplan:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md"><code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code></a></li>
 <li><strong>Key Findings:</strong>
 <ol>
 <li><code>211 ppb</code> <code>mu--p</code> Tension: Because <code>d ln(m_p^QCD/m_e) / d ln q = -21.007 &#x3C; 0</code>, <code>m_p^exp - m_p^QCD(q_muon) = +0.228807 keV > 0</code>, so a positive (repulsive) proton QED self-energy <code>M_p^QED > 0</code> moves <code>q_proton</code> upward toward <code>q_muon</code> (physically correct sign). Macroscopic <code>O(alpha_EM m_p hbar_q) ~ +0.68 MeV</code> is already absorbed in the <code>2 m_mu F_Bor - 12 m_e</code> substrate identity, whereas the 1-loop electron-scale quantum-group QED dressing sits right at <code>+0.17 to +0.24 keV</code>: <code>QOU-P12</code> (<code>+alpha_EM m_e tr_D(Q_pair^(p)) = +0.1732 keV</code>) shrinks the <code>211.21 ppb</code> (<code>9.49 sigma</code>) tension to <code>+51.29 ppb</code> (<code>2.31 sigma</code>), and <code>QOU-P13</code> (<code>+alpha_EM m_e hbar_q [2]_q/[3]_q = +0.2441 keV</code>) shrinks it to <code>-14.12 ppb</code> (<code>-0.63 sigma</code>, a 93.3% reduction inside 1 sigma CODATA uncertainty).</li>

@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Measured, and closed as a guard (PR pending, branch <code>claude/brng-coordination-plausibility-2026-08-31</code>)</h2>
 <p><strong>The tempting move this forecloses.</strong> <code>QOU.Mass.CoordinationSaturation.bounded_degree_saturates</code>
-gives <code>B/A = ε·k/2</code>, and after #6338 the corpus has <em>derived</em> per-bond energies
+gives <code>B/A = ε·k/2</code>, and after <a href="https://github.com/litlfred/qou/issues/6338">#6338</a> the corpus has <em>derived</em> per-bond energies
 <code>ε = E₀·log(1/f_bond)</code> trustworthy to 31 digits (ε_pp 2.0507, ε_pn 2.8332,
 ε_nn 3.7978 MeV). Invert the observed plateau for <code>k</code> with ε_pn against the
 Bethe–Weizsäcker volume coefficient and you get <strong>11.118</strong>, which is 7.3 % from
@@ -1246,10 +1246,10 @@ uninformative.</p>
 word's own geometry, or a packing argument inside the framework — and then
 compared to the plateau. Derive-then-check. The above is check-then-derive, the
 forbidden direction.</p>
-<p>Probe: <code>computations/bounded_degree_coordination_genericity_probe.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/bounded_degree_coordination_genericity_probe.py"><code>computations/bounded_degree_coordination_genericity_probe.py</code></a>
 (mpmath 50 dps, no float64, 50-digit proton pin, empirical values as exact
-decimal strings). Shape follows <code>qbeta/sleak_offset_genericity_check.py</code>.</p>
-<h2>2026-09-05 (qou-kqdn) — this guard's METHOD applied to a k-independent quantity, and it bites there too. The surface-to-volume ratio a_S/a_V = c(k−k')/k from a boundary-deficit bond count has both ε and k cancel (QOU/Mass/CoordinationSurfaceDeficit.lean, surfaceToVolume_ratio), so this guard does not apply verbatim. Applying its methodology anyway: 3 fcc facets × 2 shell treatments reach 0.571..1.250 = 67.9 % of the plausible window [0.5,1.5], against this guard's 73.7 % for k. So the apparent fcc(100) match to the measured 0.961 is generic and was NOT claimed. The guard generalises beyond the inversion it was written for.</h2>
+decimal strings). Shape follows <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/sleak_offset_genericity_check.py"><code>qbeta/sleak_offset_genericity_check.py</code></a>.</p>
+<h2>2026-09-05 (<a href="../qou-kqdn/">qou-kqdn</a>) — this guard's METHOD applied to a k-independent quantity, and it bites there too. The surface-to-volume ratio a_S/a_V = c(k−k')/k from a boundary-deficit bond count has both ε and k cancel (QOU/Mass/CoordinationSurfaceDeficit.lean, surfaceToVolume_ratio), so this guard does not apply verbatim. Applying its methodology anyway: 3 fcc facets × 2 shell treatments reach 0.571..1.250 = 67.9 % of the plausible window [0.5,1.5], against this guard's 73.7 % for k. So the apparent fcc(100) match to the measured 0.961 is generic and was NOT claimed. The guard generalises beyond the inversion it was written for.</h2>
 
 
 </section>

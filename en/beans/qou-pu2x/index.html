@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T12:00:00Z">2026-11-15 12:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Created from step (b) of issue #7783 / PR #7820. See <code>QOU/BringConeSplitChirality.lean</code>.</p>
+<p>Created from step (b) of <a href="https://github.com/litlfred/qou/issues/7783">issue #7783</a> / <a href="https://github.com/litlfred/qou/pull/7820">PR #7820</a>. See <code>QOU/BringConeSplitChirality.lean</code>.</p>
 <p>The split model of Bring's link <code>UT(Σ₄) = SL₂(ℝ)/Γ₄</code> carries an sl₂ triad. Proved there, sorry-free: the Hopf-model flip <code>M_j</code> has fixed rays; the fibre rotation <code>M_i</code> is the only ray-free Reeb operator; <code>M_j</code> is itself a grading that <code>M_i</code> flips. A left multiplication <code>L_u</code> commuting with a set whose span contains <code>i</code> and <code>j</code> is a scalar.</p>
 <p><strong>Open, exactly:</strong></p>
 <ol>
-<li><strong>Lattice spanning.</strong> <code>commutes_span_scalar</code> takes as a hypothesis that the ℝ-span of Bring's surface group <code>Γ₄ ⊂ SL₂(ℝ)</code> contains <code>i, j</code>. This follows from Borel density (a cocompact lattice is Zariski dense), which is neither in the corpus nor in <code>library/</code>. Grep <code>library/INDEX.md</code>, <code>sections/</code> and <code>ocr/</code> before formalising; cite or formalise it.</li>
+<li><strong>Lattice spanning.</strong> <code>commutes_span_scalar</code> takes as a hypothesis that the ℝ-span of Bring's surface group <code>Γ₄ ⊂ SL₂(ℝ)</code> contains <code>i, j</code>. This follows from Borel density (a cocompact lattice is Zariski dense), which is neither in the corpus nor in <code>library/</code>. Grep <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, <code>sections/</code> and <code>ocr/</code> before formalising; cite or formalise it.</li>
 <li><strong>What the states are.</strong> On points of <code>SL₂/Γ₄</code> only <code>M_i</code> (reduced norm +1) acts; right multiplication by <code>j</code> or <code>k</code> (norm −1) leaves <code>SL₂</code>. So the pair (grading <code>M_j</code>, flip <code>M_i</code>) is a statement about the module <code>M₂(R)</code> and its rays, not about points of the link. Which object V10's <code>State</code> should be on Bring's cone is not fixed anywhere: rays of the module, points of <code>UT(Σ₄)</code> (where <code>M_i</code>, right translation by the quarter-turn rotation in <code>SL₂</code>, should act as the fibre half-turn <code>v ↦ −v</code> under <code>PSL₂(ℝ) ≅ UT(ℍ²)</code>; that is standard, but NOT verified or formalised here), or sections over <code>Σ₄</code>. That is the CR-geometry step <code>archimedean-chirality.md</code> asserts without deriving.</li>
 </ol>
 <p>Do not choose (2) by which option reproduces the SM labels (NO FITTING).</p>
@@ -1238,14 +1238,14 @@ details.bb-more > .bb-log-list {
 <li><code>rnorm_comm_eq</code> gives the Fricke form of <code>N(xy − yx)</code>.</li>
 <li><code>pow_succ_eq</code> and <code>comm_affine</code> show that positive powers of hyperbolic elements keep the commutator nonzero (<code>seqB_succ_pos</code>). Ordered field.</li>
 </ul>
-<p><strong>Bring.</strong> No explicit Γ₄ matrices exist in the corpus. Explicit Δ(2,4,5) matrices exist only numerically, in <code>computations/probes/bring_route2/bring_route2_probe.py</code> ≈ l.241–246. The file does not use them. It works with trace data: <code>N s = N u = 1</code>, <code>T s = 0</code>, <code>T u = φ</code>, <code>T(su) = r</code>, <code>φ² = φ+1</code>, <code>r² = 2</code>.</p>
+<p><strong>Bring.</strong> No explicit Γ₄ matrices exist in the corpus. Explicit Δ(2,4,5) matrices exist only numerically, in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bring_route2/bring_route2_probe.py"><code>computations/probes/bring_route2/bring_route2_probe.py</code></a> ≈ l.241–246. The file does not use them. It works with trace data: <code>N s = N u = 1</code>, <code>T s = 0</code>, <code>T u = φ</code>, <code>T(su) = r</code>, <code>φ² = φ+1</code>, <code>r² = 2</code>.</p>
 <ul>
 <li><code>bring_relations</code>: these trace data force the (2,5,4) relations.</li>
 <li><code>bring_x_y</code>: <code>s·u²</code> and <code>u²·s</code> have <code>T = φr > 2</code> and <code>N[x,y] = 1 − φ ≠ 0</code>.</li>
 <li><code>bring_span_eq_top</code> / <code>bring_left_mul_scalar</code>: <code>commutes_span_scalar</code> now holds under the hypothesis <code>hS</code> (every word in <code>s, u</code> has a positive power in <code>S</code>) instead of a spanning hypothesis.</li>
 <li><code>bring_realisation</code>: an explicit realisation over ℝ, so the hypotheses are not vacuous.</li>
 </ul>
-<p><strong>Exact remaining gap for item 1.</strong> We still assume that the SL₂ lift of Bring's Γ₄ has finite index in the group generated by such <code>s, u</code>. That gives <code>hS</code> via <code>Subgroup.pow_index_mem</code>. This is Bring = ℍ/ker(Γ(2,5,4) → S₅), index 120 (Kattan–Singerman, <code>kattan2024</code>, <code>library/arxiv-2402.08782v1</code> §1) plus the Poincaré-polygon realisation. It is cited, not formalised, and the corpus has no matrix-group definition of Γ₄. Borel density is no longer needed. Not formalised: the standard equivalence "<code>N(xy−yx)=0</code> ⇔ common eigenvector".</p>
+<p><strong>Exact remaining gap for item 1.</strong> We still assume that the SL₂ lift of Bring's Γ₄ has finite index in the group generated by such <code>s, u</code>. That gives <code>hS</code> via <code>Subgroup.pow_index_mem</code>. This is Bring = ℍ/ker(Γ(2,5,4) → S₅), index 120 (Kattan–Singerman, <code>kattan2024</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2402.08782v1"><code>library/arxiv-2402.08782v1</code></a> §1) plus the Poincaré-polygon realisation. It is cited, not formalised, and the corpus has no matrix-group definition of Γ₄. Borel density is no longer needed. Not formalised: the standard equivalence "<code>N(xy−yx)=0</code> ⇔ common eigenvector".</p>
 <p>Item 2 (what the states are) is untouched. Stays <code>todo</code> (rule 13a).</p>
 <p>Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
 <h2>2026-11-15 — item 1: <code>hS</code> reduced to a finite-quotient kernel condition</h2>
@@ -1260,20 +1260,20 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>2026-11-15 — cross-link: item 2 is answered on the algebraic side, still open on the cone side</h2>
 <ul>
-<li><strong>Algebraic side, owner ruling, merged in #7827 (<code>137038b945</code>):</strong> the quark state is the h¹ part of a single letter, <code>quarkState g ε := hPart 1 (quarkLetter g ε)</code>, a pure flavour bit. The (2,1) projection of three letters is the <strong>nucleon</strong> state.</li>
-<li><strong>Chirality, #7825 (<code>598f63be0b</code>):</strong> the unit u is the Hopf image of the photon polarization point.</li>
-<li><strong>Still open:</strong> which object V10's <code>State</code> is <strong>on Bring's cone</strong>: rays of M₂(R), points of UT(Σ₄) = SL₂(ℝ)/Γ₄, or sections over Σ₄. These carry different flips. On rays the flip is M_j (#7820). On points only M_i acts (<code>BringConeSplitChirality.lean</code>).</li>
-<li><strong>Item 1</strong> rests only on Kattan–Singerman's definition of Γ₄ as the kernel of the map onto S₅ (#7829, #7838).</li>
+<li><strong>Algebraic side, owner ruling, merged in <a href="https://github.com/litlfred/qou/issues/7827">#7827</a> (<a href="https://github.com/litlfred/qou/commit/137038b945"><code>137038b945</code></a>):</strong> the quark state is the h¹ part of a single letter, <code>quarkState g ε := hPart 1 (quarkLetter g ε)</code>, a pure flavour bit. The (2,1) projection of three letters is the <strong>nucleon</strong> state.</li>
+<li><strong>Chirality, <a href="https://github.com/litlfred/qou/issues/7825">#7825</a> (<a href="https://github.com/litlfred/qou/commit/598f63be0b"><code>598f63be0b</code></a>):</strong> the unit u is the Hopf image of the photon polarization point.</li>
+<li><strong>Still open:</strong> which object V10's <code>State</code> is <strong>on Bring's cone</strong>: rays of M₂(R), points of UT(Σ₄) = SL₂(ℝ)/Γ₄, or sections over Σ₄. These carry different flips. On rays the flip is M_j (<a href="https://github.com/litlfred/qou/issues/7820">#7820</a>). On points only M_i acts (<code>BringConeSplitChirality.lean</code>).</li>
+<li><strong>Item 1</strong> rests only on Kattan–Singerman's definition of Γ₄ as the kernel of the map onto S₅ (<a href="https://github.com/litlfred/qou/issues/7829">#7829</a>, <a href="https://github.com/litlfred/qou/issues/7838">#7838</a>).</li>
 </ul>
 <p>Stays <code>todo</code> (rule 13a). Session: <a href="https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB">https://claude.ai/code/session_01A1NHnUY3QMcdoxDYQmLCXB</a></p>
-<h2>Implementation Note (PR #8221)</h2>
+<h2>Implementation Note (<a href="https://github.com/litlfred/qou/pull/8221">PR #8221</a>)</h2>
 <ul>
-<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean</code> and <code>computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py</code> (witness <code>computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json</code>, <code>3849d3633186444056f013bfbcda743be84b0a9c</code>).</li>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TorusZeroVolumeConnectedRankOneBringChiralityMassClosureAndJordanTwentySix.lean</code> and <code>computations/probes/torus_zero_volume_connected_rank_one_bring_chirality_mass_closure_and_jordan_twenty_six_probe.py</code> (witness <code>computations/probes/torus-zero-volume-connected-rank-one-bring-chirality-mass-closure-and-jordan-twenty-six.witness.json</code>, <a href="https://github.com/litlfred/qou/commit/3849d3633186444056f013bfbcda743be84b0a9c"><code>3849d3633186444056f013bfbcda743be84b0a9c</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8221, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-8lxd</code>: old parent <code>qou-wqto</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8221">#8221</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-8lxd/"><code>qou-8lxd</code></a>: old parent <a href="../qou-wqto/"><code>qou-wqto</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 
 
 </section>

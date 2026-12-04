@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What happened</h2>
 <p>On 2026-08-30, <code>main</code> silently lost <strong>83 adjudicated verdicts</strong> from
-<code>docs/audits/lean-vacuity-review-ledger.json</code> (368 -> 285 entries) in a sibling
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a> (368 -> 285 entries) in a sibling
 branch's rebase-conflict resolution. It sat on <code>main</code> roughly two hours and was
 found only because I happened to re-count.</p>
 <p>Nothing could have caught it:</p>
@@ -1227,16 +1227,16 @@ conflict resolution that drops entries wholesale;</li>
 <li><code>--check-ledger</code> PASSES on a shrunken ledger — deleting a verdict does not
 make the survivors stale.</li>
 </ul>
-<p><code>scripts/resolve-vacuity-ledger-conflict.py</code> (merged) is the repair and only
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/resolve-vacuity-ledger-conflict.py"><code>scripts/resolve-vacuity-ledger-conflict.py</code></a> (merged) is the repair and only
 helps someone who already knows to run it. This bean is the detection.</p>
 <h2>What landed</h2>
-<p>PR #6162, branch <code>claude/ledger-shrink-guard-2026-08-30</code>:</p>
+<p><a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a>, branch <code>claude/ledger-shrink-guard-2026-08-30</code>:</p>
 <ul>
-<li><code>scripts/lib/ledger_shrink_check.py</code> — HEAD's ledger vs staged/worktree,
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/ledger_shrink_check.py"><code>scripts/lib/ledger_shrink_check.py</code></a> — HEAD's ledger vs staged/worktree,
 keyed <code>&#x3C;file>::&#x3C;decl>::&#x3C;category></code></li>
-<li><code>scripts/lib/test_ledger_shrink_check.py</code> — 5 cases; case 2 replays the real
-event from git objects <code>6282b3dc5</code> -> <code>aaccccac3</code></li>
-<li><code>scripts/precommit-ledger-shrink-warn.sh</code> — <code>--check</code> mode + hook mode</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/test_ledger_shrink_check.py"><code>scripts/lib/test_ledger_shrink_check.py</code></a> — 5 cases; case 2 replays the real
+event from git objects <a href="https://github.com/litlfred/qou/commit/6282b3dc5"><code>6282b3dc5</code></a> -> <a href="https://github.com/litlfred/qou/commit/aaccccac3"><code>aaccccac3</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-ledger-shrink-warn.sh"><code>scripts/precommit-ledger-shrink-warn.sh</code></a> — <code>--check</code> mode + hook mode</li>
 <li><code>.claude/settings.json</code> — third <code>PreToolUse</code> Bash hook</li>
 </ul>
 <h2>TRAP recorded in the process</h2>
@@ -1245,7 +1245,7 @@ event from git objects <code>6282b3dc5</code> -> <code>aaccccac3</code></li>
 reported clean on a real shrink. Fixed via temp files, and an empty result is
 now <code>exit 2</code> / "DID NOT RUN" rather than OK. A guard that reports OK when it
 did not run is worse than no guard.</p>
-<p>Merged 2026-08-30 as <code>790dc4a04</code> + <code>8801e697d</code> (PR #6162, rebase). The guard is
+<p>Merged 2026-08-30 as <a href="https://github.com/litlfred/qou/commit/790dc4a04"><code>790dc4a04</code></a> + <a href="https://github.com/litlfred/qou/commit/8801e697d"><code>8801e697d</code></a> (<a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a>, rebase). The guard is
 live on main as a third <code>PreToolUse</code> Bash hook; verified post-merge with
 <code>ledger_shrink_check selftest OK (5 cases)</code> and <code>--check</code> returning
 <code>OK 385 -> 385</code>.</p>

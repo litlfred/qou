@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>scripts/precision-gates.sh</code> is RED on <code>main</code> (measured 2026-08-28, not
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is RED on <code>main</code> (measured 2026-08-28, not
 introduced by any branch of mine -- confirmed by <code>git diff --name-only</code>).</p>
 <pre><code>computations/audits/y_lambda_two_row_cap_gate.py
   L47: CAP_RATIO_MAX = mp.mpf("1e-30")     &#x3C;- module scope
@@ -1225,11 +1225,11 @@ introduced by any branch of mine -- confirmed by <code>git diff --name-only</cod
 then compared against 60-dps quantities. Counted as
 <code>literal_findings 0 -> 1</code> and <code>new_not_baselined 0 -> 1</code> by
 <code>mpf_import_time_dps_audit</code>; <code>files_with_findings</code> 11 -> 12.</p>
-<p>Landed 2026-08-27 in <code>25e8f8c1d9</code> ("gate(y_lambda): assert the convention-D
+<p>Landed 2026-08-27 in <a href="https://github.com/litlfred/qou/commit/25e8f8c1d9"><code>25e8f8c1d9</code></a> ("gate(y_lambda): assert the convention-D
 two-row cap at the TABLE, not per consumer").</p>
 <p><strong>Fix</strong> is the one the audit itself prescribes: an idempotent
 <code>set_compute_dps()</code> at module scope ABOVE the constant. Do NOT baseline it --
-<code>AGENTS.md</code> is explicit that baselines drain, never grow.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> is explicit that baselines drain, never grow.</p>
 <p>Not fixed here: different domain from the branch that found it
 (<code>claude/lean-orphan-sibling-drain-2026-08-28</code>, Lean siblings).</p>
 <h2>Also stale, same run</h2>
@@ -1270,23 +1270,23 @@ gate run to learn them:</p>
 <p>Regenerating them is clean and mechanical; it was deliberately not carried on
 the Lean branch.</p>
 <hr>
-<h2>FIXED on main 2026-08-28 — <code>ad65db8d49</code>, by a sibling</h2>
-<p><code>fix(y_lambda gate): raise dps before the module-scope mpf, draining the ratchet</code> (PR #5898) puts <code>set_compute_dps()</code> at module scope above
+<h2>FIXED on main 2026-08-28 — <a href="https://github.com/litlfred/qou/commit/ad65db8d49"><code>ad65db8d49</code></a>, by a sibling</h2>
+<p><code>fix(y_lambda gate): raise dps before the module-scope mpf, draining the ratchet</code> (<a href="https://github.com/litlfred/qou/pull/5898">PR #5898</a>) puts <code>set_compute_dps()</code> at module scope above
 <code>CAP_RATIO_MAX</code>, using the file's existing <code>_precision</code> import.</p>
 <p>Verified on main just now: <code>mpf_import_time_dps_audit</code> reports
 <code>literal 0 / expr 20</code>, <strong>NEW files (not baselined) 0</strong>, <strong>REGRESSED 0</strong> — the
 <code>new_not_baselined 0 -> 1</code> this bean names is back to 0. The gate itself still
 PASSes on all four rows.</p>
-<p>I independently wrote the same fix against <code>qou-stlw</code> and <strong>dropped it during a
+<p>I independently wrote the same fix against <a href="../qou-stlw/"><code>qou-stlw</code></a> and <strong>dropped it during a
 rebase</strong> in favour of this one, which is cleaner (it reuses the existing import
 rather than adding a second path to <code>qou_substrate</code>). Recorded so the two beans
-are not read as two separate fixes: there is one, and it is <code>ad65db8d49</code>.</p>
+are not read as two separate fixes: there is one, and it is <a href="https://github.com/litlfred/qou/commit/ad65db8d49"><code>ad65db8d49</code></a>.</p>
 <h2>Second half: ALSO not this branch's — main regenerates them on its own cadence</h2>
 <p>The sibling entry above is the record for the <strong>ratchet</strong> half; nothing below
 re-credits it.</p>
 <p>I picked this up intending to drain the <strong>witness</strong> half, did so, and then
 <strong>dropped it</strong> — a sibling had already established the better convention, in
-<code>ae0ef5dc1a</code> <em>("chore(diff hygiene): drop three audit witnesses this branch
+<a href="https://github.com/litlfred/qou/commit/ae0ef5dc1a"><code>ae0ef5dc1a</code></a> <em>("chore(diff hygiene): drop three audit witnesses this branch
 never meant to touch")</em>:</p>
 <blockquote>
 <p>All three are self-describing audit outputs that measure the whole tree, so
@@ -1299,7 +1299,7 @@ cadence.</p>
 <code>Q0_OK 1017→1027</code>, <code>total_scanned 2840→2842</code> and so on, measured against a base
 that moved 23 commits before the branch was ready — and the commit <strong>conflicted
 on its first rebase for exactly that reason</strong>, which is the symptom the sibling
-names. <code>main</code> does refresh them itself (<code>115e860ea3</code>, <em>"chore(audits): refresh
+names. <code>main</code> does refresh them itself (<a href="https://github.com/litlfred/qou/commit/115e860ea3"><code>115e860ea3</code></a>, <em>"chore(audits): refresh
 three stale audit …"</em>).</p>
 <p>So <strong>both halves of this bean were resolved elsewhere</strong>, and the correct action
 for a feature branch is to touch neither. Closing it as such.</p>
@@ -1331,7 +1331,7 @@ recorded because the numbers are the evidence the ratchet really is drained:</p>
 </tr>
 </tbody>
 </table>
-<p><code>scripts/precision-gates.sh</code> reports <strong>"All blocking precision gates green"</strong> —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> reports <strong>"All blocking precision gates green"</strong> —
 so the <em>second</em> RED this bean named (audits-tree raw-float64) has cleared too,
 which the sibling entry does not cover.</p>
 <p><strong>Lesson worth keeping.</strong> This bean was three hours old and <em>both</em> its findings

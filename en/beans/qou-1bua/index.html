@@ -1237,7 +1237,7 @@ occurs in no other <code>.lean</code>.</p>
 <p>Consequence: <code>conjectural-propagation-audit.ts</code> reads <code>uses[]</code>, so this block
 presents as a plain <code>proposition</code> with an empty conjectural cone. The Lean is
 honest; the manifest is not, and the audit cannot see the gap.</p>
-<h2>What was done in PR #6540</h2>
+<h2>What was done in <a href="https://github.com/litlfred/qou/pull/6540">PR #6540</a></h2>
 <ul>
 <li>The <code>(2,2)</code> specialisation was an <code>example</code> with no binders — it stated the
 idempotency UNCONDITIONALLY while proving it from the conditional theorem.
@@ -1264,7 +1264,7 @@ is satisfied and the conditional cone is auditable from the manifest.</p>
 <p><strong>Not done by copying the class into a second sibling.</strong> A sibling <code>.lean</code>
 cannot import another sibling, so a <code>conj:</code> sibling declaring the class would
 have produced two independent declarations of one name — the divergence shape
-recorded in <code>docs/audits/2026-09-03-sibling-lean-compile-sweep.md</code> §"A cost of
+recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-03-sibling-lean-compile-sweep.md"><code>docs/audits/2026-09-03-sibling-lean-compile-sweep.md</code></a> §"A cost of
 this sweep". Instead the carrier moved to the library module
 <code>QOU.BraidKnot.ExplicitCentralIdempotent</code> (<code>SYT</code>, <code>qContent</code>,
 <code>centralIdempotent</code>, <code>ExplicitCentralIdempotentConjecture</code>), registered in
@@ -1272,7 +1272,7 @@ this sweep". Instead the carrier moved to the library module
 theorems. The <code>conj:</code> block has NO sibling <code>.lean</code> (§0a "no shadowing stubs")
 — its <code>lean.ref</code> resolves to the library class.</p>
 <p><strong>Measured effect</strong>, clean before/after on the same post-merge tree
-(<code>scripts/conditional-on-class-hypothesis-audit.ts</code>, stash / re-run / pop):</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/conditional-on-class-hypothesis-audit.ts"><code>scripts/conditional-on-class-hypothesis-audit.ts</code></a>, stash / re-run / pop):</p>
 <table>
 <thead>
 <tr>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:51:49Z">2026-08-23 16:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-24T06:42:37Z">2026-08-24 06:42 UTC</time></td></tr>
     </tbody></table>
@@ -1266,11 +1266,11 @@ cross-checks that the weights were transcribed correctly.</li>
 combinations</strong> — exponent in {1,2}, q -> {q, q^2, -q, 1/q}, ten z-substitutions,
 both plausible targets (w_lam and d_lam.w_lam) — it NEVER reproduces the proved
 n=3 weights and NEVER sums to 1.</p>
-<p>Probe: <code>computations/schurweyl/ocneanu_weight_validation.py</code> (exact arithmetic).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_validation.py"><code>computations/schurweyl/ocneanu_weight_validation.py</code></a> (exact arithmetic).</p>
 <h3>Why nothing was formalised</h3>
 <p>The candidate is the only general formula in the corpus and it fails the one case
 that is Lean-proved. Formalising it would launder a fit. This area already
-produced a correction cycle (<code>qou-2tuv</code>) — a reason for more care, not less.</p>
+produced a correction cycle (<a href="../qou-2tuv/"><code>qou-2tuv</code></a>) — a reason for more care, not less.</p>
 <h3>Next honest step</h3>
 <p>DERIVE rather than recall: solve the defining conditions (trace property,
 <code>tr(x.sigma_n) = z tr(x)</code>, normalisation) at n=4 in exact arithmetic, read the
@@ -1278,7 +1278,7 @@ numerator structure off against the hook-product denominator that IS confirmed,
 and only then formalise.</p>
 <p><strong>Separable finding:</strong> the <code>jones_wenzl_weight</code> defect is a live bug in a
 production compute path, independent of SW-8.</p>
-<h2>Status 2026-08-23 — the weights at general n are DERIVED and partly Lean-proved (PR #5575)</h2>
+<h2>Status 2026-08-23 — the weights at general n are DERIVED and partly Lean-proved (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p>Closed form, derived in exact Q(q,z) rather than recalled:</p>
 <pre><code>W_lam(q,z) = prod_{(i,j) in lam} [ q^{2i}(q^2 - 1 - qz) + q^{2j+1} z ]
              / prod_{(i,j) in lam} [ q^{2h(i,j)} - 1 ]
@@ -1313,10 +1313,10 @@ implies trace-consistency across the tower; combined with the q-JM diagonal acti
 ever assembling a seminormal matrix.</p>
 <h3>Defects surfaced, beaned not fixed</h3>
 <ul>
-<li><code>qou-bsec</code> — <code>jones_wenzl_weight</code> is wrong and LIVE (mass_at_3A_proper.py:592).</li>
-<li><code>qou-pc7l</code> — <code>ocneanu_weights.py</code> docstring declares convention C, code runs D.</li>
+<li><a href="../qou-bsec/"><code>qou-bsec</code></a> — <code>jones_wenzl_weight</code> is wrong and LIVE (mass_at_3A_proper.py:592).</li>
+<li><a href="../qou-pc7l/"><code>qou-pc7l</code></a> — <code>ocneanu_weights.py</code> docstring declares convention C, code runs D.</li>
 </ul>
-<h2>Update — the bridge to <code>schurPrincipal</code> is proved (same PR #5575)</h2>
+<h2>Update — the bridge to <code>schurPrincipal</code> is proved (same <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p><code>OcneanuWeightWenzl.lean</code>, sorry-free, axiom-clean, generic <code>[Field R]</code>:</p>
 <pre><code>ocneanuWeight q (q^3/(q^2+1)) mu = schurPrincipal 2 (q^2) mu / (q^2+1)^|mu|
 </code></pre>
@@ -1350,7 +1350,7 @@ the normalisation <code>Sum_lam f^lam W_lam = 1</code> is the Schur expansion <c
 rational-function identity over addable corners is the hard road; it is Pieri in disguise, and
 at convention D it collapses further to a 2-term identity over &#x3C;=2-row partitions, since the
 third addable corner (2,0) contributes zero.</p>
-<h2>Update — branching at convention D is PROVED (same PR #5575)</h2>
+<h2>Update — branching at convention D is PROVED (same <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p><code>OcneanuWeightBranching.lean</code>, sorry-free, axiom-clean, generic <code>[Field R]</code>:</p>
 <pre><code>ocneanuWeight q z_D (twoRow m k)
   = ocneanuWeight q z_D (twoRow (m+1) k) + ocneanuWeight q z_D (twoRow m (k+1))
@@ -1382,7 +1382,7 @@ would discharge the corpus's only external citation (Wenzl) outright.</p>
 technique so much as the whole content of convention D — the >=3-row weights vanish, so &#x3C;=2 rows
 IS the trace. A general-convention branching identity would need the full corner sum and the
 hook-ratio-in-corner-contents identity; not attempted, and not needed for the canonical convention.</p>
-<h2>Update — the Markov condition has a route, and its arithmetic core is proved (PR #5575)</h2>
+<h2>Update — the Markov condition has a route, and its arithmetic core is proved (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p>Last update I recorded that I had no route to the general-n Markov condition I would defend.
 I have one now, and it changes the shape of what is left.</p>
 <h3>The reduction</h3>
@@ -1397,7 +1397,7 @@ REMOVABLE corner of mu. Hence</p>
 </code></pre>
 <p>— a finite identity in the corner contents of ONE partition. Tested exactly at SYMBOLIC z (not
 just convention D) for every partition of n = 1..6 and every removable corner:
-<code>computations/schurweyl/ocneanu_markov_corner_reduction.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_markov_corner_reduction.py"><code>computations/schurweyl/ocneanu_markov_corner_reduction.py</code></a>.</p>
 <h3>What is now proved in Lean</h3>
 <p><code>OcneanuWeightMarkovCorner.lean</code>, sorry-free, axiom-clean: <code>markov_corner_row0</code>,
 <code>markov_corner_row1</code>, <code>markov_corner_row1_diag</code>. At convention D the identity is two equations
@@ -1619,7 +1619,7 @@ half (fixing lam), not the exchange of the outer index;</li>
 mechanical given the transport lemmas; items 2 and 3 are where the remaining thought is.</p>
 <p>Note on <code>check-sidecars.sh</code>: it labels this file "archimedean construct present, ℝ justified". The
 file contains no ℝ and no ring — the flag comes from <code>≤</code> inside <code>Set.Icc</code>, the same weak-marker
-false positive measured under <code>qou-9e7p</code>.</p>
+false positive measured under <a href="../qou-9e7p/"><code>qou-9e7p</code></a>.</p>
 <h2>Update — step 1 done, step 2's first half done</h2>
 <p><code>SeminormalBlockEquality.lean</code>, sorry-free, axiom-clean.</p>
 <p><strong>Step 1</strong> — <code>genMat_insertMax</code>: a generator avoiding the top entry has, on the block of the corner
@@ -1968,7 +1968,7 @@ it — so the sum is <em>constant in <code>n</code></em> and equals its value at
 actually uses</em>. It is still an input for the word "<strong>the</strong>". Do not compress this to "Wenzl
 discharged" — the uniqueness step is a real statement and nobody has written it here.</p>
 <p>The natural next item is that uniqueness: a Markov trace is determined on <code>H_n</code> by the two
-properties plus cyclicity, by induction on reduced words. #5592's coset recursion
+properties plus cyclicity, by induction on reduced words. <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>'s coset recursion
 (<code>pyhecke.tl.markov_trace_basis</code>, <code>w = u·d</code> with <code>d</code> minimal in <code>S_{n-1}w</code>) is exactly that
 induction done computationally, and is the obvious thing to formalise against.</p>
 <h2>Scoping the uniqueness leg — two findings, one of them a trap</h2>
@@ -1981,7 +1981,7 @@ induction done computationally, and is the obvious thing to formalise against.</
 so cyclicity moves the tail across and the Markov property collapses it to <code>z · T_m(…)</code>.</li>
 </ul>
 <p>Then extend off the family by <code>Submodule.span_induction</code>. So the hard structural half — the coset
-decomposition — is <strong>not</strong> work I would have to do; #5592's <code>w = u·d</code> coset recursion is the same
+decomposition — is <strong>not</strong> work I would have to do; <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>'s <code>w = u·d</code> coset recursion is the same
 induction done computationally, and is the obvious cross-check.</p>
 <p><strong>2. <code>MarkovTraceTower</code> is NOT the axiomatisation its name suggests — do not build on it.</strong>
 <code>QOU/Braiding/HnMarkovTrace.lean:45</code> declares <code>class MarkovTraceTower (q : ℝ)</code> carrying <strong>only</strong>
@@ -2099,7 +2099,7 @@ needs <strong>no</strong> block-preserving hypothesis, which I had assumed it wo
 </tr>
 <tr>
 <td>Root-of-unity regime</td>
-<td><strong>out of scope by construction</strong> — <code>H_n(q)</code> is not semisimple there and partitions stop indexing the irreducibles; needs a different statement, not a better proof (cf. <code>qou-4lft</code>)</td>
+<td><strong>out of scope by construction</strong> — <code>H_n(q)</code> is not semisimple there and partitions stop indexing the irreducibles; needs a different statement, not a better proof (cf. <a href="../qou-4lft/"><code>qou-4lft</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -2164,7 +2164,7 @@ combined.</strong> It wants its own bean and its own branch, and the first brick
 Lean lemma for how <code>hookLength</code> changes under <code>addCell</code> — which does not exist in the corpus (I
 added <code>hook_twoRow_row0</code>/<code>row1</code> for the two-row case only). Nothing downstream is blocked on it:
 convention D is canonical per the 2026-08-15 ruling.</p>
-<h2>2026-11-20T21:28:46Z — arbitrary z is CLOSED, every n (PR #8689)</h2>
+<h2>2026-11-20T21:28:46Z — arbitrary z is CLOSED, every n (<a href="https://github.com/litlfred/qou/pull/8689">PR #8689</a>)</h2>
 <p>QOU/SchurWeyl/OcneanuMarkovTraceEveryZ.lean: SeminormalRep.ocneanuMarkovTraceEveryZ gives a
 MarkovTraceFamily at every z (field K, q and q² not roots of unity), and
 ocneanuMarkovTraceColimit the OcneanuTrace.MarkovTrace on H_∞(q). Route: interpolation in z,
@@ -2173,7 +2173,7 @@ z_r (ocneanuWeight_wenzlZ), the z_r are infinitely many, and normalisation / bra
 rep-level Markov condition are each linear in the weight with z-free coefficients. The standing
 "do not finish arbitrary z" note was about the Wenzl route; it does not apply to this one.
 Axioms: propext, Classical.choice, Quot.sound.</p>
-<h2>2026-11-21T04:10:22Z — faithfulness settled (PR #8709)</h2>
+<h2>2026-11-21T04:10:22Z — faithfulness settled (<a href="https://github.com/litlfred/qou/pull/8709">PR #8709</a>)</h2>
 <p>OcneanuTraceFaithful.lean: the weighted seminormal trace on H_{n+1}(q) is faithful iff every
 weight of size n+1 is nonzero (any weight, any characteristic, via heckeProductF); the Ocneanu
 weight vanishes only through its numerator; so the every-z trace is faithful for all z outside a

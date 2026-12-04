@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T19:45:00Z">2026-11-29 19:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 <ul>
 <li><strong>3D Kennelly lemma: proved.</strong> QOU/BraidsAndKnots/StellarTetrahedron.lean, PR to the merge train. <code>star_mesh_equal</code>: a star with n equal legs w reduces to a mesh of conductance w/n (n = 3 is Kennelly's rule, n = 4 the tetrahedron). <code>stellar_tet_exact</code>: the 1→4 refinement (centroid legs w, each of the six edges reduced by w/4) Kron-reduces exactly back to K4 with conductance g. <code>refined_positive</code>: the refinement stays positive for 0 &#x3C; w &#x3C; 4g.</li>
 <li><strong>Consequence.</strong> A q-ball is a triangulated sphere surface with inner tetrahedra. Refining it by 1→3 on faces (Kirchhoff thread, stellar_refine_exact) and 1→4 on cells gives a Kron-exact tower, so effective resistances between old vertices are the same at every level. The photon-to-photon transfer is then well defined at the limit, and the 2–3 move ambiguity is removed by fixing the refinement scheme. Still to check: doing both steps in one level. Cell centroids form an independent set, so eliminate them first, then the face centres. A shared face must be refined identically from both sides.</li>
-<li><strong>The braid-current to TL link exists in the corpus. The earlier "gap" was wrong.</strong> QOU/GrobnerShirshov/ElectricalTL.lean (#10381, thread "Explore braid relations as graph rewrites") shows that the Lam–Pylyavskyy electrical relation u1(a)u2(b)u1(c) = u2(bc/D)u1(D)u2(ab/D), which is the star–triangle (Kron) move, holds in TL3(d) exactly when d = 0, or on the locus D = b. For a = b = c that locus is 1 + d a + a^2 = 0, the uniform Kauffman-bracket crossing. MathlibExt/Electrical/NonabelianKron.lean has <code>electrical_braid</code> (#10404). The Kauffman–Lins recoupling behind the q-tetrahedron 6j lives in the same TL algebra, with d = −(A^2 + A^−2). So braid relation, star–triangle and one Kron step are the same relation on that locus. Next: state it for the QTet face, and check whether the photon colour-2 channel lies on that locus.</li>
+<li><strong>The braid-current to TL link exists in the corpus. The earlier "gap" was wrong.</strong> QOU/GrobnerShirshov/ElectricalTL.lean (<a href="https://github.com/litlfred/qou/issues/10381">#10381</a>, thread "Explore braid relations as graph rewrites") shows that the Lam–Pylyavskyy electrical relation u1(a)u2(b)u1(c) = u2(bc/D)u1(D)u2(ab/D), which is the star–triangle (Kron) move, holds in TL3(d) exactly when d = 0, or on the locus D = b. For a = b = c that locus is 1 + d a + a^2 = 0, the uniform Kauffman-bracket crossing. MathlibExt/Electrical/NonabelianKron.lean has <code>electrical_braid</code> (<a href="https://github.com/litlfred/qou/issues/10404">#10404</a>). The Kauffman–Lins recoupling behind the q-tetrahedron 6j lives in the same TL algebra, with d = −(A^2 + A^−2). So braid relation, star–triangle and one Kron step are the same relation on that locus. Next: state it for the QTet face, and check whether the photon colour-2 channel lies on that locus.</li>
 </ul>
 <h2>Review of an external analysis (owner-forwarded, 19:55Z), checked 20:00Z</h2>
 <ul>
@@ -1253,7 +1253,7 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>Progress 20:05Z</h2>
 <ul>
-<li>(a) proved, PR #10439: QOU/BraidsAndKnots/PhotonSixJ.lean. <code>F_sq</code> shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. <code>F_twentytwo_zero</code>: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: <a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md">https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md</a></li>
+<li>(a) proved, <a href="https://github.com/litlfred/qou/pull/10439">PR #10439</a>: QOU/BraidsAndKnots/PhotonSixJ.lean. <code>F_sq</code> shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. <code>F_twentytwo_zero</code>: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: <a href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md">https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md</a></li>
 </ul>
 <h2>Review of second external analysis (q-sphere triangulations, owner-forwarded 20:01Z)</h2>
 <ul>
@@ -1264,11 +1264,11 @@ details.bb-more > .bb-log-list {
 <li><strong>Case A</strong> is right once scaled: fine vertices are (1/z)ℤ[ω] for GC(z) and (1/z̄)ℤ[ω] for GC(z̄). Their intersection is (1/zz̄)(zℤ[ω] ∩ z̄ℤ[ω]) = ℤ[ω], so concentric chiral and mirror spheres share only the 12 icosahedral vertices, with no fine vertex, edge or facet. [L, elementary]</li>
 </ul>
 </li>
-<li><strong>Case B is correct and is the key point.</strong> Suppose two balls meet on a flat face whose fine pattern is chiral in the plane, that is, has no line-reflection symmetry. An isometry that swaps the two sides of the plane restricts to the plane either preserving its orientation (then the 3D map has det −1, so the second ball is the MIRROR) or reversing it (a 3D rotation, which mirrors the planar pattern, so the faces mismatch). Exact facet contact between chiral GC balls therefore forces chiral against anti-chiral, a geometric version of the orientation rule in #10435. For achiral patterns (1→3, 1→4 towers) both cases are allowed. To prove: a 2D lemma on the GC(2,1) face patch.</li>
+<li><strong>Case B is correct and is the key point.</strong> Suppose two balls meet on a flat face whose fine pattern is chiral in the plane, that is, has no line-reflection symmetry. An isometry that swaps the two sides of the plane restricts to the plane either preserving its orientation (then the 3D map has det −1, so the second ball is the MIRROR) or reversing it (a 3D rotation, which mirrors the planar pattern, so the faces mismatch). Exact facet contact between chiral GC balls therefore forces chiral against anti-chiral, a geometric version of the orientation rule in <a href="https://github.com/litlfred/qou/issues/10435">#10435</a>. For achiral patterns (1→3, 1→4 towers) both cases are allowed. To prove: a 2D lemma on the GC(2,1) face patch.</li>
 <li><strong>Wrong.</strong>
 <ul>
 <li>"GC(2,1) is the snub dodecahedron triangulation" is false. The snub dodecahedron has 60 vertices, 150 edges, 92 faces; the T = 7 geodesic sphere has 72 vertices, 210 edges, 140 triangles (its dual is the Goldberg GP(2,1)).</li>
-<li>The "1→4" of #10438 is the CELL centroid split, not the face-midpoint split (Loop subdivision). The midpoint split joins new midpoints to each other, and it is not known to be Kron-exact; check before use.</li>
+<li>The "1→4" of <a href="https://github.com/litlfred/qou/issues/10438">#10438</a> is the CELL centroid split, not the face-midpoint split (Loop subdivision). The midpoint split joins new midpoints to each other, and it is not known to be Kron-exact; check before use.</li>
 <li>The twist θ2 = q² again uses a variable equal to q² in the QOU convention; see the Conventions section of the options doc.</li>
 </ul>
 </li>
@@ -1288,7 +1288,7 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>Progress 20:18Z</h2>
 <ul>
-<li>#10442 (A, B, CommRing matrix) merged.</li>
+<li><a href="https://github.com/litlfred/qou/issues/10442">#10442</a> (A, B, CommRing matrix) merged.</li>
 <li><strong>(b) proved</strong>, QOU/BraidsAndKnots/ChiralTwistTransfer.lean. In the Hecke convention, T(q) = F diag(1, q^4, q^12) F has vacuum entry T00(q) = (1/D2)(1/D2 + q^4 + q^12 D4/D2). <code>vacuum_odd_pos</code> shows T00(q) - T00(1/q) > 0 for real q > 1: the transfer is not mirror-symmetric, and handedness passes through the twist.</li>
 <li><strong>Scalene chirality proved</strong>, <code>scalene_not_self_mirror</code>: three distinct edge conductances in cyclic order are not a rotation of their reverse. With <code>glue_cancels_iff</code>, balls whose faces all show the same cyclic labelling from outside can share a face only with their mirror. This gives Case B on an achiral mesh that the Kron tower can refine, which removes the need for GC(2,1).</li>
 <li><strong>Forwarded analysis 20:06Z.</strong>
@@ -1301,9 +1301,9 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>Progress 20:40Z: (c), the parity trap, the disphenoid, chiral rank 2</h2>
 <ul>
-<li><strong>(c) proved</strong> in QOU/BraidsAndKnots/PachnerInvariantCounts.lean (PR #10444). Take a linear count aV + bE + cF + dT. It is invariant under both the 2–3 move (0,1,2,1) and the 1–4 move (1,4,6,3) iff it equals (−s, s, t, −s−2t) (<code>invariant_iff</code>). So the invariant counts are spanned by the Euler characteristic and the boundary face count (<code>boundary_count</code>: 2(F − 2T) = F_bd). No count of interior tetrahedra is invariant (<code>tet_count_not_invariant</code>). <strong>Consequence:</strong> the photon interaction count must be the number of shared boundary facets, and the interior refinement is gauge.</li>
-<li><strong>Parity trap (forwarded 20:13Z): correct, and it corrects my 20:18Z claim.</strong> Suppose every face reads (l, l+1, l+2) anticlockwise. Then the spokes at a vertex step by 2 in ZMod 3, so 3 divides the degree (<code>vertex_parity</code>, PR #10445). The icosahedron (degree 5) and the Bring lift (degrees 5 and 10) admit <strong>no</strong> such labelling. <code>scalene_not_self_mirror</code> is still true, but on those spheres its "all faces same cyclic word" premise is empty. The "Case B on an achiral mesh" design from 20:18Z fails on the icosahedral tower.</li>
-<li><strong>Disphenoid works</strong> (PR #10445). Label each K4 edge by its perfect matching, so opposite edges are equal. Then all 4 outward faces read (0,1,2) and the mirror reads (0,2,1) on all 4 (<code>disphenoid_all_faces_same</code>, by decide). Every vertex has degree 3, as the parity rule requires. <strong>Chiral seed:</strong> a single disphenoidal q-tetrahedron with three distinct opposite-edge colours.</li>
+<li><strong>(c) proved</strong> in QOU/BraidsAndKnots/PachnerInvariantCounts.lean (<a href="https://github.com/litlfred/qou/pull/10444">PR #10444</a>). Take a linear count aV + bE + cF + dT. It is invariant under both the 2–3 move (0,1,2,1) and the 1–4 move (1,4,6,3) iff it equals (−s, s, t, −s−2t) (<code>invariant_iff</code>). So the invariant counts are spanned by the Euler characteristic and the boundary face count (<code>boundary_count</code>: 2(F − 2T) = F_bd). No count of interior tetrahedra is invariant (<code>tet_count_not_invariant</code>). <strong>Consequence:</strong> the photon interaction count must be the number of shared boundary facets, and the interior refinement is gauge.</li>
+<li><strong>Parity trap (forwarded 20:13Z): correct, and it corrects my 20:18Z claim.</strong> Suppose every face reads (l, l+1, l+2) anticlockwise. Then the spokes at a vertex step by 2 in ZMod 3, so 3 divides the degree (<code>vertex_parity</code>, <a href="https://github.com/litlfred/qou/pull/10445">PR #10445</a>). The icosahedron (degree 5) and the Bring lift (degrees 5 and 10) admit <strong>no</strong> such labelling. <code>scalene_not_self_mirror</code> is still true, but on those spheres its "all faces same cyclic word" premise is empty. The "Case B on an achiral mesh" design from 20:18Z fails on the icosahedral tower.</li>
+<li><strong>Disphenoid works</strong> (<a href="https://github.com/litlfred/qou/pull/10445">PR #10445</a>). Label each K4 edge by its perfect matching, so opposite edges are equal. Then all 4 outward faces read (0,1,2) and the mirror reads (0,2,1) on all 4 (<code>disphenoid_all_faces_same</code>, by decide). Every vertex has degree 3, as the parity rule requires. <strong>Chiral seed:</strong> a single disphenoidal q-tetrahedron with three distinct opposite-edge colours.</li>
 <li><strong>Chiral rank 2 proved</strong> (<code>chiral_odd_rank_two</code>): F diag(0, θ2−θ2⁻¹, θ4−θ4⁻¹) F has rank 2. The vacuum channel carries no chiral-odd part of its own.</li>
 <li><strong>Photon crossing eigenvalues (forwarded):</strong> λ_c = (−1)^{2−c/2} q^{c(c+2)/4 − 4}, which gives +q⁻⁴, −q⁻², +q² for c = 0, 2, 4. I checked these against the QOU twist θ_c = q^{c(c+2)/2}, and they are consistent. The c = 2 channel is odd and λ² > 0. [L, standard; not yet in Lean]</li>
 <li><strong>Still open:</strong> (d) the transfer on the coned Bring tower with cell-centroid steps; (e) ILP versus face positivity, testing counterexamples first; capped snub = GC(2,1) (needs a computation).</li>
@@ -1311,7 +1311,7 @@ details.bb-more > .bb-log-list {
 <h2>Progress 20:35Z: item (d), Architecture 1 (owner picked A)</h2>
 <p>The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), and every existing tetrahedron gets a 1->4 cell-centroid split.</p>
 <ul>
-<li><strong>General lemmas, PR #10449</strong> (QOU/BraidsAndKnots/ConedBallTransfer.lean):
+<li><strong>General lemmas, <a href="https://github.com/litlfred/qou/pull/10449">PR #10449</a></strong> (QOU/BraidsAndKnots/ConedBallTransfer.lean):
 <ul>
 <li><code>staircase_wall_diagonal</code>: a prism splits into 3 tetrahedra, and each wall x&#x3C;y gets the diagonal x–y'.</li>
 <li><code>symmetric_glue</code>: glue two balls on a face by any identification. The face sits at potential 1/2 and R = 2/S00, so the Kirchhoff transfer cannot see handedness. Chirality enters only through the twist.</li>
@@ -1319,7 +1319,7 @@ details.bb-more > .bb-log-list {
 <li><code>red_refinement_leak</code>: in 3D, 1->8 refinement couples the two apexes by −289/1386. The shape-regular tower is therefore not Kron-exact, and the Kron-exact tower is not shape-regular.</li>
 </ul>
 </li>
-<li><strong>On Bring, PR #10450</strong> (QOU/BringsSurface/BringOnionShell.lean):
+<li><strong>On Bring, <a href="https://github.com/litlfred/qou/pull/10450">PR #10450</a></strong> (QOU/BringsSurface/BringOnionShell.lean):
 <ul>
 <li><code>bring_prism_walls</code>: all 60 prisms agree on their walls.</li>
 <li><code>bring_cells</code>: 60(2·4^k − 1) cells.</li>
@@ -1329,7 +1329,7 @@ details.bb-more > .bb-log-list {
 </li>
 <li><strong>Scalene rescued with more values (owner's counterexample, 20:23Z): confirmed.</strong>
 <ul>
-<li>#10445 only rules out 3 values. With conductances {1,q,q²,q³}, every face of the Bring lift reads min->mid->max anticlockwise (<code>bring_scalene</code>).</li>
+<li><a href="https://github.com/litlfred/qou/issues/10445">#10445</a> only rules out 3 values. With conductances {1,q,q²,q³}, every face of the Bring lift reads min->mid->max anticlockwise (<code>bring_scalene</code>).</li>
 <li>The icosahedron needs {1..5} (<code>ico_scalene</code>). SAT finds 4 values insufficient there; this is not in Lean.</li>
 <li>So mirror forcing holds on both towers again. This supersedes my 20:40Z note that "the design fails on the icosahedral tower".</li>
 </ul>
@@ -1344,13 +1344,13 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 </ul>
-<h2>Progress 20:30Z: #10449 and #10450 merged; first pass on (e)</h2>
+<h2>Progress 20:30Z: <a href="https://github.com/litlfred/qou/issues/10449">#10449</a> and <a href="https://github.com/litlfred/qou/issues/10450">#10450</a> merged; first pass on (e)</h2>
 <ul>
-<li><strong>Merged by rebase:</strong> #10449 (04b9b0d) and #10450 (61eed81).</li>
+<li><strong>Merged by rebase:</strong> <a href="https://github.com/litlfred/qou/issues/10449">#10449</a> (04b9b0d) and <a href="https://github.com/litlfred/qou/issues/10450">#10450</a> (61eed81).</li>
 <li><strong>(e) first pass: ILP versus face positivity.</strong> The two conditions concern different objects.
 <ul>
 <li><strong>QTet face admissibility</strong> is local and carries no sign: triangle inequalities, even perimeter, and Δ_c > 0 for q > 1.</li>
-<li><strong>The #10301 bond-rule ILP</strong> is global: it asks for non-negative two-row Hecke characters of whole chain words. Its feasibility facts come from a probe evaluated at a fixed q pin; they enter only as named hypotheses and must stay out of proofs.</li>
+<li><strong>The <a href="https://github.com/litlfred/qou/issues/10301">#10301</a> bond-rule ILP</strong> is global: it asks for non-negative two-row Hecke characters of whole chain words. Its feasibility facts come from a probe evaluated at a fixed q pin; they enter only as named hypotheses and must stay out of proofs.</li>
 <li><strong>One direction is shown:</strong> a single photon crossing on c = 2 has eigenvalue −q⁻² &#x3C; 0 on an admissible face. So face admissibility does not imply a non-negative word character. The same already happens on H_2, where the sign block gives σ ↦ −q⁻¹. Odd powers are negative and even powers positive. [L, elementary]</li>
 <li><strong>Converse untested:</strong> whether every ILP-feasible chain word gives admissible QTet faces needs the word-to-triangulation map. Nobody has defined that map yet; it is the real open step.</li>
 <li><strong>[S] claim:</strong> "ILP coincides with face positivity on even-clasp words" is unproved and is not implied by the eigenvalue signs. A trace mixes channels.</li>
@@ -1366,9 +1366,9 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 <li><strong>Correction: R depends on the shared VERTEX set, not on m.</strong> By the swap symmetry the patch sits at potential 1/2, so edges inside the patch carry no current. For a disk patch with i interior vertices, V(P) = m + 2 − i. A 5-strip (7 vertices) and a 5-star (6 vertices) both have m = 5 but give different R. Monotonicity (Rayleigh) holds in the vertex set. [C, standard; not in Lean]</li>
-<li><strong>So two counts are in play.</strong> #10444 shows the Pachner-invariant combinatorial count is m (shared facets). The Kirchhoff transfer instead depends on which vertices are shared. The two agree only within one patch shape family.</li>
+<li><strong>So two counts are in play.</strong> <a href="https://github.com/litlfred/qou/issues/10444">#10444</a> shows the Pachner-invariant combinatorial count is m (shared facets). The Kirchhoff transfer instead depends on which vertices are shared. The two agree only within one patch shape family.</li>
 <li><strong>cross_betti (true, elementary).</strong> Join two connected dual graphs by m bridge edges and b1 rises by m − 1. [L-ready]</li>
-<li><strong>Causal-cone count m·4^k per side (true by definition).</strong> These are the descendants of the m cone cells. Exactly one cell touches each shared facet at every level, because centroid splits keep faces. By #10444 the descendant count is gauge.</li>
+<li><strong>Causal-cone count m·4^k per side (true by definition).</strong> These are the descendants of the m cone cells. Exactly one cell touches each shared facet at every level, because centroid splits keep faces. By <a href="https://github.com/litlfred/qou/issues/10444">#10444</a> the descendant count is gauge.</li>
 <li><strong>[S], not checked:</strong>
 <ul>
 <li>"m=1 allows only a connected sum; m=2 makes prime knots" needs a defined medial-knot convolution operator, and none exists yet.</li>
@@ -1382,38 +1382,38 @@ details.bb-more > .bb-log-list {
 <ul>
 <li><strong>Geometry of one q-ball (Architecture 1).</strong>
 <ul>
-<li>The ball grows by prism shells, which fit with no new vertices (#10449, #10450).</li>
-<li>Interior cells take 1->4 centroid splits, which are Kron-exact (#10438) and decouple cell by cell (#10450).</li>
-<li>Cell count is 60(2·4^k − 1) on Bring (#10450).</li>
-<li>The face-midpoint splits leak in 2D (−2/21, #10442) and in 3D (−289/1386, #10449), so they are excluded.</li>
-<li>Exactness needs the w/4 compensation. A geometric schedule keeps every edge positive (<code>budget</code>, #10453).</li>
+<li>The ball grows by prism shells, which fit with no new vertices (<a href="https://github.com/litlfred/qou/issues/10449">#10449</a>, <a href="https://github.com/litlfred/qou/issues/10450">#10450</a>).</li>
+<li>Interior cells take 1->4 centroid splits, which are Kron-exact (<a href="https://github.com/litlfred/qou/issues/10438">#10438</a>) and decouple cell by cell (<a href="https://github.com/litlfred/qou/issues/10450">#10450</a>).</li>
+<li>Cell count is 60(2·4^k − 1) on Bring (<a href="https://github.com/litlfred/qou/issues/10450">#10450</a>).</li>
+<li>The face-midpoint splits leak in 2D (−2/21, <a href="https://github.com/litlfred/qou/issues/10442">#10442</a>) and in 3D (−289/1386, <a href="https://github.com/litlfred/qou/issues/10449">#10449</a>), so they are excluded.</li>
+<li>Exactness needs the w/4 compensation. A geometric schedule keeps every edge positive (<code>budget</code>, <a href="https://github.com/litlfred/qou/issues/10453">#10453</a>).</li>
 </ul>
 </li>
 <li><strong>Chirality of the ball.</strong>
 <ul>
-<li>Faces have no orientation until glued, and glued faces cancel only mirror against chiral (#10435).</li>
-<li>Three labels force 3 | deg(v) (#10445).</li>
-<li>Four values {1,q,q²,q³} give all 60 Bring faces min->mid->max, and five do it on the icosahedron (#10450). So mirror forcing holds on both towers.</li>
-<li>The disphenoid (1,q,q²) is a chiral seed cell (#10445). Its metric window is q &#x3C; √φ (#10453).</li>
+<li>Faces have no orientation until glued, and glued faces cancel only mirror against chiral (<a href="https://github.com/litlfred/qou/issues/10435">#10435</a>).</li>
+<li>Three labels force 3 | deg(v) (<a href="https://github.com/litlfred/qou/issues/10445">#10445</a>).</li>
+<li>Four values {1,q,q²,q³} give all 60 Bring faces min->mid->max, and five do it on the icosahedron (<a href="https://github.com/litlfred/qou/issues/10450">#10450</a>). So mirror forcing holds on both towers.</li>
+<li>The disphenoid (1,q,q²) is a chiral seed cell (<a href="https://github.com/litlfred/qou/issues/10445">#10445</a>). Its metric window is q &#x3C; √φ (<a href="https://github.com/litlfred/qou/issues/10453">#10453</a>).</li>
 </ul>
 </li>
-<li><strong>Interaction count.</strong> Only χ and the number of shared facets survive the Pachner moves (#10444). Interior refinement is gauge.</li>
+<li><strong>Interaction count.</strong> Only χ and the number of shared facets survive the Pachner moves (<a href="https://github.com/litlfred/qou/issues/10444">#10444</a>). Interior refinement is gauge.</li>
 <li><strong>Scalar (Kirchhoff) transfer.</strong>
 <ul>
-<li>Exact values: 60/217, 100/413, 19/92 and 1/6 on the icosahedron (#10449, #10453); 0.15955 for a type-matched Bring pair (#10450).</li>
-<li>It depends on the shared vertex set, not on m (<code>disk_patch_vertices</code>), and falls as that set grows (<code>cond_mono</code>, #10453).</li>
+<li>Exact values: 60/217, 100/413, 19/92 and 1/6 on the icosahedron (<a href="https://github.com/litlfred/qou/issues/10449">#10449</a>, <a href="https://github.com/litlfred/qou/issues/10453">#10453</a>); 0.15955 for a type-matched Bring pair (<a href="https://github.com/litlfred/qou/issues/10450">#10450</a>).</li>
+<li>It depends on the shared vertex set, not on m (<code>disk_patch_vertices</code>), and falls as that set grows (<code>cond_mono</code>, <a href="https://github.com/litlfred/qou/issues/10453">#10453</a>).</li>
 <li>It is blind to handedness (<code>symmetric_glue</code>).</li>
 </ul>
 </li>
 <li><strong>Chiral transfer.</strong>
 <ul>
-<li>It lives only in the twist: T00(q) − T00(1/q) > 0 (#10443).</li>
-<li>The chiral-odd part has rank 2, on c = 2 and 4 only (#10445).</li>
-<li>The 6j matrix F is an involution (#10439, #10442).</li>
-<li>The crossing eigenvalues are +q⁻⁴, −q⁻², +q²; their squares are θ_c/θ₂², and λ₂ alternates in sign (#10453).</li>
+<li>It lives only in the twist: T00(q) − T00(1/q) > 0 (<a href="https://github.com/litlfred/qou/issues/10443">#10443</a>).</li>
+<li>The chiral-odd part has rank 2, on c = 2 and 4 only (<a href="https://github.com/litlfred/qou/issues/10445">#10445</a>).</li>
+<li>The 6j matrix F is an involution (<a href="https://github.com/litlfred/qou/issues/10439">#10439</a>, <a href="https://github.com/litlfred/qou/issues/10442">#10442</a>).</li>
+<li>The crossing eigenvalues are +q⁻⁴, −q⁻², +q²; their squares are θ_c/θ₂², and λ₂ alternates in sign (<a href="https://github.com/litlfred/qou/issues/10453">#10453</a>).</li>
 </ul>
 </li>
-<li><strong>Loops.</strong> Gluing across m facets adds m − 1 cycles to the dual graph (#10453).</li>
+<li><strong>Loops.</strong> Gluing across m facets adds m − 1 cycles to the dual graph (<a href="https://github.com/litlfred/qou/issues/10453">#10453</a>).</li>
 <li><strong>Capped snub = GC(2,1).</strong> Its 72 vertices (12 of degree 5, 60 of degree 6), 140 triangles and chiral icosahedral symmetry give T = 7. The T = 7 options are only (2,1) and its mirror (1,2), by Coxeter's classification of icosahedral 5/6 triangulations (1971). [C, by citation; no computation]</li>
 </ul>
 <h3>Open</h3>
@@ -1445,11 +1445,11 @@ details.bb-more > .bb-log-list {
 </ol>
 <h3>Next steps (recommended order)</h3>
 <ul>
-<li><strong>K:</strong> define the medial-knot state on a triangulated sphere: the darts σ0, σ1 of #10425, with edge states. Then define facet gluing as dart splicing. Prove by decide what 1 and 2 shared facets do to two unknots.</li>
+<li><strong>K:</strong> define the medial-knot state on a triangulated sphere: the darts σ0, σ1 of <a href="https://github.com/litlfred/qou/issues/10425">#10425</a>, with edge states. Then define facet gluing as dart splicing. Prove by decide what 1 and 2 shared facets do to two unknots.</li>
 <li><strong>T:</strong> compute the full twisted transfer on the coned icosahedron, with per-edge channels, and test its sign.</li>
 <li><strong>C:</strong> search for a refinement that is Kron-exact and has bounded aspect ratio, or prove that none exists.</li>
 </ul>
-<h2>Progress 21:10Z: K, T, C, E and the lazy model (PR #10455)</h2>
+<h2>Progress 21:10Z: K, T, C, E and the lazy model (<a href="https://github.com/litlfred/qou/pull/10455">PR #10455</a>)</h2>
 <p>Lean file: QOU/BringsSurface/GluedSphereKnotsTransfer.lean.</p>
 <ul>
 <li><strong>T, solved.</strong>
@@ -1494,7 +1494,7 @@ details.bb-more > .bb-log-list {
 </li>
 <li><strong>Still open:</strong> choice of knot model; the converse in (e); a full refinement no-go; positivity of word characters on Hermitian squares; the Gresnigt citation; a variational selection model with a perimeter cost, which is [S] until the cost is defined.</li>
 </ul>
-<h2>Progress 21:40Z: frames, hourglass, both knot models (PR #10456)</h2>
+<h2>Progress 21:40Z: frames, hourglass, both knot models (<a href="https://github.com/litlfred/qou/pull/10456">PR #10456</a>)</h2>
 <p>Lean: QOU/BringsSurface/IcosahedronFrames.lean, QOU/BringsSurface/GluedKnotModels.lean.</p>
 <ul>
 <li><strong>Solved.</strong>
@@ -1515,7 +1515,7 @@ details.bb-more > .bb-log-list {
 </li>
 <li><strong>Next.</strong> (a) m ≥ 2 divisor chain: Kron transfer of two adjacent terminal facets refined together. (b) E converse for Hermitian squares on weight one (s1, s2, s3 are symmetric). (c) wrap up G.</li>
 </ul>
-<h2>Progress 21:53Z: gap 1, Hermitian squares (PR #10459, merged); audit of the owner's forwarded review</h2>
+<h2>Progress 21:53Z: gap 1, Hermitian squares (<a href="https://github.com/litlfred/qou/pull/10459">PR #10459</a>, merged); audit of the owner's forwarded review</h2>
 <p>Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.</p>
 <ul>
 <li><strong>Solved (positive direction of E).</strong> Star = reverse the word, keep σᵢ (σᵢ† = σᵢ, real q).
@@ -1539,32 +1539,32 @@ details.bb-more > .bb-log-list {
 <li><strong>Amphichiral waist.</strong> T₊ ∪_Δ T₋ is mirror-symmetric by construction; the natural decomposition is the 2-tet bipyramid. "Planck-radius sphere" is undefined in the model. The two sides meet only in the patch and the outer shells only on ∂P, by definition of gluing (Lean lemma optional). In Model B knot type changes only on hinges, so it needs m ≥ 2.</li>
 <li><strong>Corrections to the forwarded text.</strong> The Hopf link is amphichiral (not chiral). The figure-eight came from [2,2], not w = 4. The channel reading "c = 0 pass, c = 2, 4 splice" is [S].</li>
 </ul>
-<h2>Progress 22:08Z: patch locality, octahedra check, E per irreducible (PR #10460, merged)</h2>
+<h2>Progress 22:08Z: patch locality, octahedra check, E per irreducible (<a href="https://github.com/litlfred/qou/pull/10460">PR #10460</a>, merged)</h2>
 <ul>
 <li><strong>(b) solved.</strong> <code>simplex_in_both_sides</code>: the two sides meet only in the patch. <code>supported_comm</code>: off-patch moves commute with any patch operator.</li>
 <li><strong>(a) hinge octahedra vs Thurston's crossing octahedra, checked by hand.</strong> Same octahedron with matching vertex roles: our A–B axis ↔ crossing arc, hinge ends {u, v} ↔ the two shaded regions, opposite corners {w₁, w₂} ↔ the two unshaded regions. Three differences: (1) our 4 tets share the hinge u–v, Thurston's share the crossing arc, so the two splittings differ by a 4–4 flip; (2) our hinge stars overlap (a triangle with two interior edges is in two stars), while Thurston's octahedra are disjoint, so the counts differ: 2m tets for us against 4c for Thurston (trefoil 8 vs 12 in a 4-strip, figure-eight 6 vs 16 in a 3-strip); (3) nothing is ideal or drilled. So we have the octahedra's shape, not the complement. The 2.0299 volume stays [S].</li>
 <li><strong>E per irreducible.</strong> <code>seminormal_word_pos</code>: χ_λ(w w†) > 0 in every seminormal block on main, given a positive symmetrizer G (no square roots). <code>pair_factor_pos</code>: the one ratio G must carry is positive for q > 1. Global existence of G (Hoefsmit–Ram norm) is cited, and probe seminormal_symmetrizer.py confirms it for every shape n ≤ 7 at q = 3/2, 2, 5. Open: Lean proof of global G. Converse: a positive character alone does not give a sum of squares (diag(5, 5, −1) on [3,1]).</li>
 <li><strong>Gap 6, Lam–Pylyavskyy checked against the paper.</strong> Theorem 3.1: el_{2n} ≅ sp_{2n}, with 2n generators acting on n + 1 boundary vertices. So 5 boundary vertices (5-star patch) give sp_8.</li>
 </ul>
-<h2>Progress 22:20Z: ILP pedigree (#10461) and fill-in no-go (#10462), both merged</h2>
+<h2>Progress 22:20Z: ILP pedigree (<a href="https://github.com/litlfred/qou/issues/10461">#10461</a>) and fill-in no-go (<a href="https://github.com/litlfred/qou/issues/10462">#10462</a>), both merged</h2>
 <ul>
-<li><strong>#10461 TraceRelaxation.lean.</strong> Paired sums and twisted pairs have trace ≥ 0; PSD ⇒ trace ≥ 0; <code>trace_not_psd</code> diag(5,5,−1); <code>central_iff</code>. So the character ILP is necessary for paired states and an outer relaxation of block PSD, exact on central blocks. Bridges [S]: bound state = paired state; occupation numbers = facet/hinge counts; linear cost (energy additivity) not derived.</li>
-<li><strong>#10462 FillInNoGo.lean.</strong> <code>elim_mono</code>, <code>elim_pos</code>, <code>path_fillin</code>: a path of eliminated new vertices between the two apexes of two face-sharing tets gives positive apex–apex fill-in, so no Kron-exact refinement has one. Open: the geometric half (shape regularity forces such a path).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/10461">#10461</a> TraceRelaxation.lean.</strong> Paired sums and twisted pairs have trace ≥ 0; PSD ⇒ trace ≥ 0; <code>trace_not_psd</code> diag(5,5,−1); <code>central_iff</code>. So the character ILP is necessary for paired states and an outer relaxation of block PSD, exact on central blocks. Bridges [S]: bound state = paired state; occupation numbers = facet/hinge counts; linear cost (energy additivity) not derived.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/10462">#10462</a> FillInNoGo.lean.</strong> <code>elim_mono</code>, <code>elim_pos</code>, <code>path_fillin</code>: a path of eliminated new vertices between the two apexes of two face-sharing tets gives positive apex–apex fill-in, so no Kron-exact refinement has one. Open: the geometric half (shape regularity forces such a path).</li>
 <li><strong>Write-up:</strong> <a href="https://claude.ai/artifact/U9Q3Ytw32F6SLJQYkCY3WU">https://claude.ai/artifact/U9Q3Ytw32F6SLJQYkCY3WU</a> (proved vs [S]). Paper exposition needs owner OK per block (detangle plan first).</li>
 <li><strong>Next:</strong> divisor chain probe (m = 2 at the waist); G wrap-up (capped snub = GC(2,1)); Lean global symmetrizer G.</li>
 </ul>
-<h2>Progress 22:25Z: G closed (#10465), divisor chain probe (#10463), write-up fixes</h2>
+<h2>Progress 22:25Z: G closed (<a href="https://github.com/litlfred/qou/issues/10465">#10465</a>), divisor chain probe (<a href="https://github.com/litlfred/qou/issues/10463">#10463</a>), write-up fixes</h2>
 <ul>
 <li><strong>G closed (probe).</strong> The capped snub dodecahedron is GC(2,1) (or GC(1,2) for the other hand): Coxeter's (2,1) walk lands on a degree-5 vertex from all 12 in every direction (capped_snub.py). Not Lean.</li>
 <li><strong>Divisor chain (probe divisor_chain.py).</strong> Hinge-anchored compensated narrowing saturates: m=1 0.2765, 0.3019, 0.3053, 0.3061; m=2 0.2421, 0.2803, 0.2862, then a negative weight at d=3 (shared radial edges compensated by both facets). So an m=2 chain can be refined Kron-exactly with w=1 only to depth 2.</li>
 <li><strong>Write-up fixes (owner 22:17Z).</strong> E_int = m − 1 + i for χ = 1 (in general m − χ + i). Linear cost attributed to trace linearity, not to additive resistance (patches between the same apexes share bulk).</li>
 <li><strong>Open.</strong> Lean global symmetrizer; geometric half of the no-go; paper bridge subsection (owner to choose structure).</li>
 </ul>
-<h2>Progress 22:32Z: Gram cone vs block cone (#10467, #10468 merged), bridge remark drafted, switch criterion</h2>
+<h2>Progress 22:32Z: Gram cone vs block cone (<a href="https://github.com/litlfred/qou/issues/10467">#10467</a>, <a href="https://github.com/litlfred/qou/issues/10468">#10468</a> merged), bridge remark drafted, switch criterion</h2>
 <ul>
-<li><strong>H₂ counterexample in Lean (#10467 GramConeMismatch.lean).</strong> <code>paired_blocks_nonneg</code>: a paired state is ≥ 0 on every block. <code>gram_row_negative</code>: x = q − σ (paired) has a negative Gram row tr_M(b_i x) &#x3C; 0. So the paper's Gram cone (prop:operator-selection-lp) and the block-wise cone differ.</li>
+<li><strong>H₂ counterexample in Lean (<a href="https://github.com/litlfred/qou/issues/10467">#10467</a> GramConeMismatch.lean).</strong> <code>paired_blocks_nonneg</code>: a paired state is ≥ 0 on every block. <code>gram_row_negative</code>: x = q − σ (paired) has a negative Gram row tr_M(b_i x) &#x3C; 0. So the paper's Gram cone (prop:operator-selection-lp) and the block-wise cone differ.</li>
 <li><strong>Hankel form, careful.</strong> The block cone equals PSD of H_x(v,w) = tr_M(v† x w) only when every Markov weight w_λ > 0. At q₀ under convention D, w_[1,1,1] = 0, so the Hankel/Gram form is blind to the sign block of H₃. The probe runs both variants (all 3 blocks; [3] and [2,1] only).</li>
-<li><strong>Impact on the universal ILP (#10468 gram_vs_block_cone.py).</strong> Selections change at every level: confinement σ₀⁻¹ → σ₁⁻¹σ₀⁻¹σ₁⁻¹ (all blocks) or σ₁⁻¹σ₁⁻¹ ([3],[2,1]); gluon σ₀⁻¹ → σ₀⁻² or σ₀⁻¹σ₁⁻¹; electron σ₁⁻¹ → σ₁⁻² or σ₀⁻¹; H–H bond σ₀⁻¹ → σ₀⁻² or σ₀. Words ≤ 4 from the quark state: 16 agree, Gram-only 324 (188), block-only 0. The block cone is strictly smaller here.</li>
+<li><strong>Impact on the universal ILP (<a href="https://github.com/litlfred/qou/issues/10468">#10468</a> gram_vs_block_cone.py).</strong> Selections change at every level: confinement σ₀⁻¹ → σ₁⁻¹σ₀⁻¹σ₁⁻¹ (all blocks) or σ₁⁻¹σ₁⁻¹ ([3],[2,1]); gluon σ₀⁻¹ → σ₀⁻² or σ₀⁻¹σ₁⁻¹; electron σ₁⁻¹ → σ₁⁻² or σ₀⁻¹; H–H bond σ₀⁻¹ → σ₀⁻² or σ₀. Words ≤ 4 from the quark state: 16 agree, Gram-only 324 (188), block-only 0. The block cone is strictly smaller here.</li>
 <li><strong>Paper bridge (owner cards 22:2xZ).</strong> <code>rem:waist-pairing-bridge</code> placed before operator-selection-lp; derives the block-wise cone and says beside it that it is not the Gram cone. Drafted, validated, uncommitted (branch claude/waist-pairing-bridge-2026-11-29). No existing block changed.</li>
 <li><strong>Owner criterion for switching (22:2xZ, verbatim).</strong> "If it keeps the low hadrons stable and or improve the calculations then we switch. If not then we investigate why."</li>
 <li><strong>Next.</strong> (1) Which scorecard numbers depend on the cone; redo those under the block cone and diff. (2) Low hadrons (p, n, π, light mesons) and Z = 1–20 under both cones. (3) Add options and impacts to the bridge remark; owner-rulings rows; PR. (4) Publish run: gates raw-float64, authors-note-coverage, lp-dual-backend failed (post-merge QA, not blocking); deploy status being checked.</li>
@@ -1583,11 +1583,11 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 <li><strong>Owner criterion applied.</strong> The switch does not keep the low hadrons stable (p and n fail even the 2-row cone), so: do not switch; investigate why.</li>
-<li><strong>Why (first reading, [L] facts plus one [S] question).</strong> The block cone is necessary for paired states x x† (#10461). The p and n normal forms are one-sided words, not of that form, so failing the block cone is no contradiction. Their pairings p p†, n n† pass it automatically. Open [S] question: is the bound nucleon the one-sided word (Gram test) or its paired closure (block test)?</li>
-<li><strong>Corrections to the forwarded 22:31Z text.</strong> (1) The 2-row column was already run in #10468 and still differs from Gram (confinement σ₁⁻², electron σ₀⁻¹, H–H σ₀), so the jump is not only [1,1,1] parity. (2) The closure of Δ₃ = σ₁σ₀σ₁ is the Hopf link, not the trefoil (conjugate to σ₁σ₁σ₀, destabilise). (3) The zero weight on [1,1,1] means tr_M factors through the TL₃ quotient (Jones), which is correct.</li>
+<li><strong>Why (first reading, [L] facts plus one [S] question).</strong> The block cone is necessary for paired states x x† (<a href="https://github.com/litlfred/qou/issues/10461">#10461</a>). The p and n normal forms are one-sided words, not of that form, so failing the block cone is no contradiction. Their pairings p p†, n n† pass it automatically. Open [S] question: is the bound nucleon the one-sided word (Gram test) or its paired closure (block test)?</li>
+<li><strong>Corrections to the forwarded 22:31Z text.</strong> (1) The 2-row column was already run in <a href="https://github.com/litlfred/qou/issues/10468">#10468</a> and still differs from Gram (confinement σ₁⁻², electron σ₀⁻¹, H–H σ₀), so the jump is not only [1,1,1] parity. (2) The closure of Δ₃ = σ₁σ₀σ₁ is the Hopf link, not the trefoil (conjugate to σ₁σ₁σ₀, destabilise). (3) The zero weight on [1,1,1] means tr_M factors through the TL₃ quotient (Jones), which is correct.</li>
 <li><strong>Plan.</strong> Keep the Gram LP as the primary rule; report the block cone beside it as a diagnostic in rem:waist-pairing-bridge with this table. Next: test p p† and n n† and the hadron table under "paired closure" to answer the [S] question.</li>
 </ul>
-<h2>Progress 22:45Z: nucleons, light nuclei and Z = 1–20 under the three cones (#10469 merged)</h2>
+<h2>Progress 22:45Z: nucleons, light nuclei and Z = 1–20 under the three cones (<a href="https://github.com/litlfred/qou/issues/10469">#10469</a> merged)</h2>
 <ul>
 <li><strong>Correction.</strong> χ_<a href="p">2,1</a> = −0.281 and χ_<a href="n">2,1</a> = −0.372 (earlier −2.81 / −3.72 was a misread exponent). The verdicts are unchanged.</li>
 <li><strong>Probe atoms_block_cone.py (q₀ = q_p).</strong>
@@ -1597,7 +1597,7 @@ details.bb-more > .bb-log-list {
 <li>So neither cone contains the other on physical states.</li>
 </ul>
 </li>
-<li><strong>Paper.</strong> rem:waist-pairing-bridge merged (#10469), with the three-choice comparison and two owner-rulings rows.</li>
+<li><strong>Paper.</strong> rem:waist-pairing-bridge merged (<a href="https://github.com/litlfred/qou/issues/10469">#10469</a>), with the three-choice comparison and two owner-rulings rows.</li>
 <li><strong>[S] readings, not in the paper.</strong> The block failures fall on odd-A and odd–odd nuclei and on isolated nucleons; every even–even nucleus passes. Reading that as "the [2,1] defect drives pairing" is a physics interpretation.</li>
 <li><strong>Next.</strong> Why Gram rejects every atom from Ne-20 up (12 of 20 unstable under the production rule). Lean: global symmetrizer.</li>
 </ul>
@@ -1608,19 +1608,19 @@ details.bb-more > .bb-log-list {
 <li><strong>Reading.</strong> For A ≥ 9 the Gram test is a test of the [2,1] matrix shape, not of positivity. That is a reason (L-level, from the Wedderburn decomposition) why the two cones diverge more as A grows.</li>
 <li><strong>Next.</strong> B: Lean global symmetrizer.</li>
 </ul>
-<h2>Progress 22:55Z: global symmetrizer proved in Lean (#10470 merged). Item E's positive direction is closed</h2>
+<h2>Progress 22:55Z: global symmetrizer proved in Lean (<a href="https://github.com/litlfred/qou/issues/10470">#10470</a> merged). Item E's positive direction is closed</h2>
 <ul>
 <li><strong>GlobalSymmetrizer.lean</strong> (sorry-free, standard axioms). g(T) = ∏_{i&#x3C;j} φ(c_j(T) − c_i(T)), φ(d) = 1 + a(d)a(−d) for d &#x3C; −1, else 1. <code>gsym_swap</code>: s_k permutes contents by (k k+1), so only the pair (k, k+1) changes and its difference flips. <code>gsym_symmetrizes</code>: diag g · genMat_k = genMat_kᵀ · diag g for all k, all shapes. <code>gsym_pos</code>: g > 0 for q > 1. <code>seminormal_word_pos'</code>: χ_λ(w w†) > 0 in every seminormal block, unconditionally.</li>
 <li>The Hoefsmit–Ram citation in rem:waist-pairing-bridge is replaced by the construction.</li>
 <li><strong>Central-idempotent identity (to add to the remark on OK).</strong> tr_M(p_λ x) = w_λ χ_λ(x): the 2-row block cone is the Gram-row test in the basis of central idempotents. L₋ = σ₁σ₀ has χ_[2,1] = −1 (the forwarded claim; check before use), which is why that row fails first for [2,1]-dominated atoms.</li>
 <li><strong>Still open.</strong> The converse of E (ILP → face map). The geometric half of the fill-in no-go. Known post-merge QA: base-ring-audit counts one [Field K] binder (genMat is over a field).</li>
 </ul>
-<h2>Progress 23:00Z: polish merged (#10471); d moved to qou-n93b</h2>
+<h2>Progress 23:00Z: polish merged (<a href="https://github.com/litlfred/qou/issues/10471">#10471</a>); d moved to <a href="../qou-n93b/">qou-n93b</a></h2>
 <ul>
-<li><strong>#10471 BlockConeIdempotents.lean.</strong> <code>trace_idempotent_mul</code>: tr(p_λ x) = w_λ χ_λ(x). <code>idempotent_rows_iff</code>: the idempotent rows ≥ 0 iff the block cone on the blocks with w_λ > 0. <code>zero_weight_row</code>: a weight-0 block is invisible to every trace row. <code>edge_split_not_exact</code>: a single split vertex joined to both apexes breaks Kron-exactness. The bridge remark states the two cones as one test in two bases.</li>
-<li><strong>Central converse.</strong> Already <code>central_iff</code> (#10461). The general converse (block PSD ⇒ sum of squares over ℚ(q)) needs Wedderburn surjectivity and is not attempted.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/10471">#10471</a> BlockConeIdempotents.lean.</strong> <code>trace_idempotent_mul</code>: tr(p_λ x) = w_λ χ_λ(x). <code>idempotent_rows_iff</code>: the idempotent rows ≥ 0 iff the block cone on the blocks with w_λ > 0. <code>zero_weight_row</code>: a weight-0 block is invisible to every trace row. <code>edge_split_not_exact</code>: a single split vertex joined to both apexes breaks Kron-exactness. The bridge remark states the two cones as one test in two bases.</li>
+<li><strong>Central converse.</strong> Already <code>central_iff</code> (<a href="https://github.com/litlfred/qou/issues/10461">#10461</a>). The general converse (block PSD ⇒ sum of squares over ℚ(q)) needs Wedderburn surjectivity and is not attempted.</li>
 <li><strong>Still open here.</strong> The geometric half of the no-go in general (connectivity of new vertices through the shared face).</li>
-<li><strong>Next.</strong> d (local Hamiltonian vs per-generator volumes) is bean qou-n93b.</li>
+<li><strong>Next.</strong> d (local Hamiltonian vs per-generator volumes) is bean <a href="../qou-n93b/">qou-n93b</a>.</li>
 </ul>
 <h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
 <p>Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with <code>beans update &#x3C;id> --status in-progress</code> when working it.</p>

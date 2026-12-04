@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-19T06:32:38Z">2026-09-19 06:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:44:23Z">2026-11-24 09:44 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Found while scoping <code>tbl:unified-iterative-correction-table-data</code> (bean <code>qou-ypq6</code>, PR #7439)</h2>
+<h2>Found while scoping <code>tbl:unified-iterative-correction-table-data</code> (bean <a href="../qou-ypq6/"><code>qou-ypq6</code></a>, <a href="https://github.com/litlfred/qou/pull/7439">PR #7439</a>)</h2>
 <p>Hunting that table's producer, the one live lead was
 <code>content/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.md:44-48</code>,
-a correction landed 2026-08-25 (PR #5765):</p>
+a correction landed 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>):</p>
 <blockquote>
 <p><code>computations.mass_binding_dashboard._row</code> ... has ZERO occurrences of
 <code>B_unified</code> -- the <code>B_unified</code> model lives in
-<code>computations/probes/strong_unified_binding_probe.py</code>, which emits no witness.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/strong_unified_binding_probe.py"><code>computations/probes/strong_unified_binding_probe.py</code></a>, which emits no witness.</p>
 </blockquote>
 <p>That correction is right that the old pointer was wrong. What it points at
 instead is a <strong>different object</strong>, and reading it is the finding.</p>
 <h2>The probe's accuracy is an arithmetic identity, not a result</h2>
-<p><code>computations/probes/strong_unified_binding_probe.py</code> (55 lines, last touched
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/strong_unified_binding_probe.py"><code>computations/probes/strong_unified_binding_probe.py</code></a> (55 lines, last touched
 2026-09-04). Lines 29-32 solve all three weights out of the AME table it is
 then scored against:</p>
 <pre><code class="language-python">w_2 = AME_B["D"] / (M_E * a_D(2))
@@ -1287,12 +1287,12 @@ it makes the fit look derived.</p>
 <h2>Two smaller defects in the same file</h2>
 <ul>
 <li><code>mp.mpf(2.5)</code> (line 21) is <code>mpf(&#x3C;float literal>)</code>, one of the three
-source-level gates in <code>scripts/precision-gates.sh</code>. Cosmetic here only
+source-level gates in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>. Cosmetic here only
 because the value is never consumed.</li>
 <li><code>import json</code> (line 5) is unused.</li>
 </ul>
 <h2>Why this is not the UIC table's producer either</h2>
-<p>Confirms the <code>qou-ypq6</code> negative from the other side. This object is not
+<p>Confirms the <a href="../qou-ypq6/"><code>qou-ypq6</code></a> negative from the other side. This object is not
 <code>tbl:unified-iterative-correction-table-data</code>'s:</p>
 <ul>
 <li><strong>Its D row is 2.2246 MeV (= AME) by construction; the table's D row is
@@ -1301,7 +1301,7 @@ because the value is never consumed.</li>
 (D, 4He, 14C, 20Ne, 28Si, 40Ca, 208Pb) and none of T / 3He.</li>
 <li>It has no <code>B_dedi</code> column and no per-lambda sum.</li>
 </ul>
-<p>So <code>qou-ypq6</code> stays open and unaffected; this is a sibling finding, not its
+<p>So <a href="../qou-ypq6/"><code>qou-ypq6</code></a> stays open and unaffected; this is a sibling finding, not its
 answer.</p>
 <h2>What is open, and what is NOT being proposed</h2>
 <p>Open: (1) whether <code>mba-step09b</code>'s Python-API pointer should name this probe at
@@ -1315,7 +1315,7 @@ is a contract change. Measured and recorded; the change is the owner's call.</p>
 <p>An honest negative result is worth keeping. The defect is the <strong>verdict text</strong>
 and the <strong>citation</strong>, not the existence of an anchor-inversion experiment.</p>
 <h2>Ported to the authoritative store 2026-11-20, and re-verified before porting</h2>
-<p>This bean existed only on the branch of PR #7439, which was closed on 2026-11-15
+<p>This bean existed only on the branch of <a href="https://github.com/litlfred/qou/pull/7439">PR #7439</a>, which was closed on 2026-11-15
 during the cleanup of PRs left by idle sessions -- its closing comment gives the
 reason ("it edits content/ files that have since moved") and invites exactly this:
 "If beans qou-5eg1, kjik and tv74 are still wanted, they can be ported to
@@ -1325,20 +1325,20 @@ rather than a repo commit.</p>
 <p>Paths in the body above predate the <code>content/</code> -> <code>folio/</code> tree rename
 (2026-09-27) and the <code>.beans/</code> -> <code>beans/defs/</code> move; read <code>content/...</code> as
 <code>folio/...</code>. The findings themselves were re-checked against main at
-<code>cacbddcffb1</code> and hold.</p>
+<a href="https://github.com/litlfred/qou/commit/cacbddcffb1"><code>cacbddcffb1</code></a> and hold.</p>
 <p>The two owner-selected fixes this bean carried are re-landed in
 <a href="https://github.com/litlfred/qou/pull/8560">https://github.com/litlfred/qou/pull/8560</a>.</p>
-<p><strong>Re-verified 2026-11-20 against main <code>cacbddcffb1</code></strong>, on a file byte-identical
+<p><strong>Re-verified 2026-11-20 against main <a href="https://github.com/litlfred/qou/commit/cacbddcffb1"><code>cacbddcffb1</code></a></strong>, on a file byte-identical
 to the one originally read: <code>w_2</code> at <code>:29</code>, <code>B_3_avg</code>/<code>w_3</code> at <code>:30-31</code>, <code>w_4</code>
 at <code>:32</code>, the "reverse-evaluate the required sequence" comment at <code>:26-28</code>,
 <code>na_stokes_gluonic</code>/<code>na_stokes_residual</code> assigned at <code>:19-20</code> and printed at
 <code>:23-24</code> and occurring nowhere else, <strong>0</strong> importers, <strong>0</strong> occurrences of
-<code>witness</code>. The banner and the <code>mba-step09b</code> re-correction are in #8560; the
+<code>witness</code>. The banner and the <code>mba-step09b</code> re-correction are in <a href="https://github.com/litlfred/qou/issues/8560">#8560</a>; the
 probe's code is deliberately untouched.</p>
 <p><strong>Stays open</strong> per rule 13a: whether the appendix should point somewhere else
 entirely is unresolved, and nobody has established what it <em>should</em> name.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-trd0</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-trd0/"><code>qou-trd0</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
 
 
 </section>

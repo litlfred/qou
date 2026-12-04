@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:29:24Z">2026-10-10 07:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:39Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Spun out of <code>qou-bybn</code> on 2026-10-10 (PR #7546). That bean's own recommendation
+<p>Spun out of <a href="../qou-bybn/"><code>qou-bybn</code></a> on 2026-10-10 (<a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>). That bean's own recommendation
 was <strong>option 2</strong> — <em>prove</em> the missing direction where the converse is true —
 for two of its thirteen members, and <strong>option 1</strong> (rename) for the rest. What
 landed was option 1 for all ten renamed members, so these two converses are
@@ -1229,21 +1229,21 @@ still unproved and the honest <code>_iff_</code> name is still unavailable.</p>
 corpus today: both declarations now state exactly what they prove.</p>
 <h2>The two</h2>
 <h3>1. <code>denomPoly_eq_zero_of_factor_eq_zero</code></h3>
-<p><code>folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean:66</code>
-(renamed from <code>denomPoly_root_iff</code> in <code>a48ba4e4da</code>).</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean#L66"><code>folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean:66</code></a>
+(renamed from <code>denomPoly_root_iff</code> in <a href="https://github.com/litlfred/qou/commit/a48ba4e4da"><code>a48ba4e4da</code></a>).</p>
 <p>Proves one direction: <code>1 - x q^k = 0 -> denomPoly q x n = 0</code>.</p>
 <p>The converse is <strong>true over a domain</strong> — a finite product vanishes iff one of
 its factors does, which is <code>Finset.prod_eq_zero_iff</code> in Mathlib. So the full
 biconditional is reachable and cheap, and proving it would let the name go back
 to <code>denomPoly_eq_zero_iff</code> honestly.</p>
-<p>Worth doing because of the arc this sits in: <code>qou-mfdq</code> documents the
+<p>Worth doing because of the arc this sits in: <a href="../qou-mfdq/"><code>qou-mfdq</code></a> documents the
 corpus-grep trap where an agent asking <em>"is X &#x3C;-> Y established?"</em> finds a
 sorry-free <code>X_iff_Y</code> and stops. Supplying the real iff is the version of that
 fix that leaves the useful name in place.</p>
 <h3>2. <code>eq_one_or_neg_one_of_offDiag_eq_zero</code></h3>
 <p><code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45</code>
 (renamed from <code>offDiag_eq_zero_iff</code>).</p>
-<p>Also one direction. <code>qou-bybn</code> called this "the plausible one" for a converse
+<p>Also one direction. <a href="../qou-bybn/"><code>qou-bybn</code></a> called this "the plausible one" for a converse
 but did not measure it — so the first step here is to <strong>decide whether the
 converse is actually true</strong>, not to assume it. A conclusion of the shape
 <code>t = 1 or t = -1</code> has a converse that needs the off-diagonal entry to vanish at
@@ -1251,7 +1251,7 @@ converse is actually true</strong>, not to assume it. A conclusion of the shape
 <p><strong>If it is false, that is the result</strong>: record the scope-(a) negative and the
 rename stands permanently.</p>
 <h2>Cost / risk</h2>
-<p>Both are file-local; <code>qou-bybn</code> measured <strong>zero consumers</strong> for all thirteen
+<p>Both are file-local; <a href="../qou-bybn/"><code>qou-bybn</code></a> measured <strong>zero consumers</strong> for all thirteen
 members, re-verified across <code>.ts</code>/<code>.md</code>/<code>.json</code>/<code>.py</code> (a <code>*.lean</code>-only grep
 cannot see a <code>lean.ref</code> in a <code>.ts</code> manifest -- that was the first sweep's blind
 spot). So neither proof can break a downstream reader, and neither rename-back
@@ -1264,7 +1264,7 @@ an unbound identifier auto-binds instead of erroring.</p>
 <code>_of_</code> names and the audit stays quiet. The only cost is that a true
 biconditional the corpus could state remains unstated.</p>
 <h2>2026-10-10 — item 1 is DONE, by a sibling session, hours after this bean opened</h2>
-<p><code>570ee7fdb6</code> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, merged into
+<p><a href="https://github.com/litlfred/qou/commit/570ee7fdb6"><code>570ee7fdb6</code></a> (session <code>016AEU7xkxdUcw9r7adTXgyr</code>, merged into
 <code>claude/triangulation-citation-chain-2026-10-10</code>) proves it:</p>
 <pre><code class="language-lean">theorem denomPoly_eq_zero_iff [IsDomain R] (q x : R) (n : ℕ) :
     denomPoly q x n = 0 ↔ ∃ k &#x3C; n, 1 - x * q ^ k = 0
@@ -1286,7 +1286,7 @@ direction fails. That is the right hypothesis, stated at the right strength.</p>
 <h3>Item 2 is untouched and its first step is unchanged</h3>
 <p><code>eq_one_or_neg_one_of_offDiag_eq_zero</code>
 (<code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/OffDiagNonvanishing.lean:45</code>)
-is not addressed. <strong>Do not assume its converse is true</strong> — <code>qou-bybn</code> called it
+is not addressed. <strong>Do not assume its converse is true</strong> — <a href="../qou-bybn/"><code>qou-bybn</code></a> called it
 "plausible" without measuring, and a conclusion of the shape <code>t = 1 ∨ t = -1</code>
 needs the off-diagonal entry to vanish at <em>both</em> values for the converse to
 hold. Measure that first. If it is false, the rename stands permanently and that
@@ -1298,9 +1298,9 @@ negative is the result (scope it (a) or (b) per AGENTS.md).</p>
 <blockquote>
 <p>I am taking <code>denomPoly_root_iff</code>: the user picked "prove the converse as a
 real ↔" over renaming it, so please leave that one declaration out of your
-qou-bybn rename tranche.</p>
+<a href="../qou-bybn/">qou-bybn</a> rename tranche.</p>
 </blockquote>
-<p><strong>The rename commit <code>a48ba4e4da</code> is stamped 07:21Z</strong> — one minute later. The
+<p><strong>The rename commit <a href="https://github.com/litlfred/qou/commit/a48ba4e4da"><code>a48ba4e4da</code></a> is stamped 07:21Z</strong> — one minute later. The
 notification sat in this session's queue for an hour and was not read until
 08:20Z, so the tranche was committed without it. A delivery lag, not a decision
 to override the owner; stating the times rather than the conclusion.</p>
@@ -1322,7 +1322,7 @@ to override the owner; stating the times rather than the conclusion.</p>
 <tr>
 <td><code>:88</code></td>
 <td><code>denomPoly_eq_zero_iff [IsDomain R]</code></td>
-<td>the peer's proof, <code>570ee7fdb6</code></td>
+<td>the peer's proof, <a href="https://github.com/litlfred/qou/commit/570ee7fdb6"><code>570ee7fdb6</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1347,7 +1347,7 @@ specific identifier carried onto the biconditional, that did not happen.</p>
 precision fix nor corpus-derived — it turns on what the owner meant by their
 pick, which only they can say. Left for them to call.</p>
 <h2>2026-10-10 — item 2 MEASURED: the converse is FALSE, and the real iff is STRONGER</h2>
-<p>This bean said <em>"do not assume its converse is true — <code>qou-bybn</code> called it
+<p>This bean said <em>"do not assume its converse is true — <a href="../qou-bybn/"><code>qou-bybn</code></a> called it
 plausible without measuring."</em> Measured. It is false, and the measurement
 licenses something better than either option on the table.</p>
 <h3>The converse cannot hold, and the corpus already proved why</h3>
@@ -1413,12 +1413,12 @@ owner's call. Naming it with its cost rather than leaving it implicit: 5 call
 sites in <code>folio/**/*.lean</code>, each needing <code>lean</code>-direct re-verification, no
 numbers move.</p>
 <h3>Item 1 recap</h3>
-<p>Done by a sibling (<code>570ee7fdb6</code>, <code>denomPoly_eq_zero_iff</code>, verified exit 0 /
+<p>Done by a sibling (<a href="https://github.com/litlfred/qou/commit/570ee7fdb6"><code>570ee7fdb6</code></a>, <code>denomPoly_eq_zero_iff</code>, verified exit 0 /
 sorry-free). So <strong>both items of this bean are now resolved</strong> — one by a proof,
 one by a measured negative that turned into a stronger proof.</p>
 <h2>2026-10-10 (later) — 🛑 MY "5 consumers" FIGURE WAS WRONG. It is ONE, and the refactor landed.</h2>
 <p>Owner authorised the consumer refactor. Measuring it properly first showed the
-figure this bean and PR #7546 both published was <strong>a grep line count, not a
+figure this bean and <a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a> both published was <strong>a grep line count, not a
 consumer count</strong> — the exact error class this session spent the day correcting
 elsewhere.</p>
 <p><code>grep -rn eq_one_or_neg_one_of_offDiag_eq_zero folio/ --include=*.lean</code> returns
@@ -1456,7 +1456,7 @@ elsewhere.</p>
 <p>So: <strong>one pre-existing call site, zero cross-file consumers.</strong> Two of the five
 were prose, one was the declaration, and one was my own new theorem citing the
 old one. "5 in-tree consumers" over-stated the blast radius <strong>five-fold</strong>, and
-it is in PR #7546's merged body and merge commit, where it cannot be edited.</p>
+it is in <a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>'s merged body and merge commit, where it cannot be edited.</p>
 <h3>What the refactor actually was</h3>
 <p>One <code>rcases</code> in <code>offDiag_axialDist_ne_zero</code>:</p>
 <pre><code class="language-lean">-  rcases eq_one_or_neg_one_of_offDiag_eq_zero q hq0 hq2 hzero with h | h &#x3C;;> omega
@@ -1488,9 +1488,9 @@ Had the refactor been genuinely 5 cross-file call sites, the estimate would have
 been right by luck rather than by measurement.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>Round 57 Progress (PR litlfred/qou#8286)</h2>
+<h2>Round 57 Progress (PR <a href="https://github.com/litlfred/qou/issues/8286">litlfred/qou#8286</a>)</h2>
 <ul>
-<li>Status updated to <code>in-progress</code> (<code>litlfred/qou#8286</code>, C1 <code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code>, C2 <code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code>).</li>
+<li>Status updated to <code>in-progress</code> (<a href="https://github.com/litlfred/qou/issues/8286"><code>litlfred/qou#8286</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/6c7a20f3289e7e0671ce65ef402e1a06fd77c443"><code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0"><code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code></a>).</li>
 </ul>
 <p>Verified on origin/main (8ec51e68547): both converses proved sorry-free: denomPoly_eq_zero_iff in mass-theory/q-pochhammer-partial-product.lean (570ee7fdb66) and offDiag_eq_zero_iff_eq_neg_one in QOU/SchurWeyl/OffDiagNonvanishing.lean (ded29018b8e, 6243c068932).</p>
 

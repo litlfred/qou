@@ -1231,7 +1231,7 @@ elif anchor == "proton":
 <pre><code>derived_50_digit.q = 1.10997858275138080759...   (proton)
 q0Anchor           = proton
 </code></pre>
-<p>changed by <code>9a9c6b31c7</code> (2026-08-15) <em>"sweep(tnjb): first 25 witnesses
+<p>changed by <a href="https://github.com/litlfred/qou/commit/9a9c6b31c7"><code>9a9c6b31c7</code></a> (2026-08-15) <em>"sweep(tnjb): first 25 witnesses
 regenerated at the proton pin"</em>. AGENTS.md still documents this file as holding
 the muon value <code>1.10997859555733471…</code>.</p>
 <p>So <code>_q0_value_for_anchor("muon") == _q0_value_for_anchor("proton")</code>.</p>
@@ -1241,9 +1241,9 @@ against <code>_canonical(anchor)</code>. With both anchors resolving to the prot
 <ul>
 <li><strong>262 witnesses that honestly declare <code>muon</code> + the muon value are reported
 <code>Q0_FLIP</code></strong> — false positives, and the gate is <strong>BLOCKING</strong> as of
-<code>2c5776834a</code> ("flip the gate to BLOCKING").</li>
+<a href="https://github.com/litlfred/qou/commit/2c5776834a"><code>2c5776834a</code></a> ("flip the gate to BLOCKING").</li>
 <li><strong>A genuine muon→proton flip would now report <code>Q0_OK</code></strong> — a false negative in
-exactly the direction the detector exists to watch (bean <code>tnjb</code>).</li>
+exactly the direction the detector exists to watch (bean <a href="../tnjb/"><code>tnjb</code></a>).</li>
 </ul>
 <p>Committed audit witness on main says <code>Q0_FLIP: 0</code>, <code>Q0_OK: 653</code>; a live re-run
 on main's tree gives <code>Q0_FLIP: 262</code>, <code>Q0_OK: 392</code>. The committed copy is 278
@@ -1265,32 +1265,32 @@ producer used; do not re-derive it.</p>
 <h2>The real question (owner/corpus call, not a mechanical fix)</h2>
 <p>The muon pin needs a <em>source</em> again. That is a decision about what the canonical
 muon reference is now that the canonical q₀ witness has been migrated to proton
-— it sits inside the tracked <code>qou-1c4y</code> migration and should not be guessed.
+— it sits inside the tracked <a href="../qou-1c4y/"><code>qou-1c4y</code></a> migration and should not be guessed.
 Candidates: restore a dedicated muon-pinned reference witness; pin the muon
 string as a package constant beside <code>Q_50_DIGIT_STR</code>; or scope the detector to
 proton-only and record that muon-anchored witnesses are unchecked until migrated.</p>
-<h2>RE-SCOPED 2026-08-19 — found first by PR #5324; this bean is a confirmation, not a discovery</h2>
-<p>Independently reproduced, but <strong>not novel</strong>. Sibling PR <strong>#5324</strong> ("Q0_FLIP 262
+<h2>RE-SCOPED 2026-08-19 — found first by <a href="https://github.com/litlfred/qou/pull/5324">PR #5324</a>; this bean is a confirmation, not a discovery</h2>
+<p>Independently reproduced, but <strong>not novel</strong>. Sibling PR <strong><a href="https://github.com/litlfred/qou/issues/5324">#5324</a></strong> ("Q0_FLIP 262
 was ONE corrupted reference, not a tranche — restored, guarded, and deliberately
 not drained") had already located the same corrupted reference and is landing the
-fix. Related: <strong>#5317</strong> (revert of the half-landed q-pinning change, "main is
-broken for 257 producers"), <strong>#5334</strong> (drift-audit refresh after the muon-anchor
-restore), <strong>#5332</strong>, <strong>#5333</strong>.</p>
-<p>Per AGENTS.md §"Parallel exploration": converge on landing. <strong>#5324 owns the
+fix. Related: <strong><a href="https://github.com/litlfred/qou/issues/5317">#5317</a></strong> (revert of the half-landed q-pinning change, "main is
+broken for 257 producers"), <strong><a href="https://github.com/litlfred/qou/issues/5334">#5334</a></strong> (drift-audit refresh after the muon-anchor
+restore), <strong><a href="https://github.com/litlfred/qou/issues/5332">#5332</a></strong>, <strong><a href="https://github.com/litlfred/qou/issues/5333">#5333</a></strong>.</p>
+<p>Per AGENTS.md §"Parallel exploration": converge on landing. <strong><a href="https://github.com/litlfred/qou/issues/5324">#5324</a> owns the
 fix; this bean re-scopes to verification.</strong> Do not attempt a competing fix here.</p>
 <p>What this bean still contributes, beyond the duplicate root-cause chain:</p>
 <ol>
-<li><strong>The gate is BLOCKING</strong> as of <code>2c5776834a</code>, so every sibling running
+<li><strong>The gate is BLOCKING</strong> as of <a href="https://github.com/litlfred/qou/commit/2c5776834a"><code>2c5776834a</code></a>, so every sibling running
 <code>scripts/precision-gates.sh --changed</code> on a witness-touching tree takes a red
 that is not theirs.</li>
 <li><strong>Main's committed <code>q0-anchor-consistency-audit.witness.json</code> is 278 commits
 stale</strong> (<code>Q0_FLIP: 0</code>, <code>Q0_OK: 653</code> vs a live <code>262 / 392</code>) — that staleness is
 what kept the failure invisible.</li>
 <li><strong>The false-negative direction</strong>: with both anchors resolving to one string a
-<em>real</em> muon→proton flip reads <code>Q0_OK</code>. That is the failure mode <code>tnjb</code> built
+<em>real</em> muon→proton flip reads <code>Q0_OK</code>. That is the failure mode <a href="../tnjb/"><code>tnjb</code></a> built
 the detector for.</li>
 </ol>
-<p>Posted as a comment on #5324. Verdict recorded so a later reader does not count
+<p>Posted as a comment on <a href="https://github.com/litlfred/qou/issues/5324">#5324</a>. Verdict recorded so a later reader does not count
 this as a second, independent defect.</p>
 
 

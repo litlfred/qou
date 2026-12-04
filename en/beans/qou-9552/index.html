@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while repairing <code>braids-and-knots/knot-eigenbasis-complete.lean</code> on
-<code>claude/sap-sibling-tree-2026-09-03</code> (PR #6539). Recorded rather than fixed:
+<p>Found while repairing <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.lean"><code>braids-and-knots/knot-eigenbasis-complete.lean</code></a> on
+<code>claude/sap-sibling-tree-2026-09-03</code> (<a href="https://github.com/litlfred/qou/pull/6539">PR #6539</a>). Recorded rather than fixed:
 different block, and its own docstring already discloses the gap.</p>
 <p><strong>Where.</strong> <code>content/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.lean:215</code></p>
 <pre><code class="language-lean">  all_summands_detected : ∀ (n : ℕ) (hn : n ≥ 1),
@@ -1231,9 +1231,9 @@ different block, and its own docstring already discloses the gap.</p>
 </ol>
 <p>The sibling defect in <code>knot-eigenbasis-complete.lean::summands_detected</code> was milder: <code>μ</code> was bound and unused, but the detected quantity was at least the real <code>markov.tr (braid_rep β)</code>.</p>
 <p><strong>What the file already admits.</strong> <code>descartes_knot_eigenbasis</code>'s docstring is honest that the detector is one constant for every summand: <em>"Full per-summand completeness — the distinct character value on each irreducible for general <code>n</code> — is the concrete <code>n = 3</code> content of <code>descartes_n3_both_detected</code> below; the general-<code>n</code> character formula is upstream."</em> So this is a known gap the <em>type</em> does not reflect, not a hidden one.</p>
-<p><strong>Shape of the fix</strong>, mirroring what landed next door (commit <code>c85cd09a591</code>): give <code>DescartesMarkovTrace</code> a per-summand component and quantify detection over it, so the <code>Fin sw.numSummands</code> argument occurs in the body. That will make <code>descartes_knot_eigenbasis</code>'s current proof (<code>⟨-(D.q + D.q⁻¹), _⟩</code>, the same value for every index) fail — which is the point: the general-<code>n</code> character formula is what is missing, and it is upstream.</p>
+<p><strong>Shape of the fix</strong>, mirroring what landed next door (commit <a href="https://github.com/litlfred/qou/commit/c85cd09a591"><code>c85cd09a591</code></a>): give <code>DescartesMarkovTrace</code> a per-summand component and quantify detection over it, so the <code>Fin sw.numSummands</code> argument occurs in the body. That will make <code>descartes_knot_eigenbasis</code>'s current proof (<code>⟨-(D.q + D.q⁻¹), _⟩</code>, the same value for every index) fail — which is the point: the general-<code>n</code> character formula is what is missing, and it is upstream.</p>
 <p><strong>Not urgent.</strong> Nothing downstream depends on the vacuous field being true, because it is true of everything.</p>
-<h2>2026-09-04 — done, and it grew (PR #6547)</h2>
+<h2>2026-09-04 — done, and it grew (<a href="https://github.com/litlfred/qou/pull/6547">PR #6547</a>)</h2>
 <p>Both fields repaired as scoped: <code>trSummand</code> component constrained by
 <code>tr_eq_sum_summands</code>, detection restated over it, index occurs in every body.
 Plus <code>schurWeyl_level</code>, a missing consistency field — <code>DescartesSchurWeyl</code>
@@ -1261,7 +1261,7 @@ same defect class, inside the commit repairing it.</p>
 <p><strong>Left open, and it is the real one:</strong> the per-summand character values for
 general <code>n</code>. Not opened as a bean — it is the upstream gap the file has always
 named, not a defect introduced by anything here.</p>
-<h2>2026-09-08: twin qou-0xmm (identical title, empty body, still todo) cross-referenced; this bean is the record. Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7.</h2>
+<h2>2026-09-08: twin <a href="../qou-0xmm/">qou-0xmm</a> (identical title, empty body, still todo) cross-referenced; this bean is the record. Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7.</h2>
 
 
 </section>

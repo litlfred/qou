@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The gap</h2>
-<p><code>computations/canonical_trm_reference.py</code> exists so that callers stop
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_trm_reference.py"><code>computations/canonical_trm_reference.py</code></a> exists so that callers stop
 hardcoding |tr_M| — its own docstring calls <code>tr_m_proton()</code> "the value 15 files
 used to hardcode". It selects its witness by <strong>recorded q₀</strong>, and refuses
 rather than falling back:</p>
@@ -1228,14 +1228,14 @@ that reads as a successful load is worse than a stack trace."</p>
 no notion of the intra-nucleon ordering, so a witness at the right pin in the
 wrong ordering frame loads silently and cleanly.</p>
 <h2>This is not hypothetical — it happened, and it took three commits to notice</h2>
-<p>Measured 2026-09-13 under <code>qou-4383</code>: the module was returning the <strong>grouped</strong>
+<p>Measured 2026-09-13 under <a href="../qou-4383/"><code>qou-4383</code></a>: the module was returning the <strong>grouped</strong>
 values for all five atoms, five weeks after the 2026-09-05 ruling
-(<code>qou-hu1f</code>) made the borromean word canonical. Its input,
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) made the borromean word canonical. Its input,
 <code>atomic-tr-m-mpfr-50dps-proton.witness.json</code>, was dated 2026-08-19.</p>
 <p>I recommended this module in three separate commits as the durable alternative
 to a hardcoded constant, on the stated grounds that it "cannot silently serve
 the wrong frame" — while it was doing exactly that. Regenerating the input
-fixed the values (<code>52b154af6e1</code>); it did not fix the gap.</p>
+fixed the values (<a href="https://github.com/litlfred/qou/commit/52b154af6e1"><code>52b154af6e1</code></a>); it did not fix the gap.</p>
 <p><strong>Why it went unseen</strong> is worth keeping: the CANONICAL-pin witness was the stale
 one (proton, 2026-08-19) and the RETIRED-pin witness was the fresh one (muon,
 2026-09-07). Every check that asks "is the recent artifact canonical?" passes,
@@ -1244,13 +1244,13 @@ and the file that matters is the other one.</p>
 <p>Record the ordering in the witness and assert it on load. Concretely:</p>
 <ol>
 <li>Have <code>atomic_tr_m_mpfr_50dps.py</code> stamp <code>intra_ordering_frame: "borromean"</code>
-(the same field <code>path_b_defect_binding_probe</code> now carries — see <code>qou-4383</code>).</li>
+(the same field <code>path_b_defect_binding_probe</code> now carries — see <a href="../qou-4383/"><code>qou-4383</code></a>).</li>
 <li>Have <code>_rows_for_pin()</code> require it, and raise on absent-or-wrong with the
 same voice the pin guard already uses. An undeclared frame must NOT default
 to canonical: every pre-ruling witness is undeclared, so defaulting would
 wave through precisely the population this exists to catch.</li>
 <li>Backfill the field on the witnesses in <code>_WITNESSES</code> only. A corpus-wide
-backfill is a different, larger job (<code>qou-4383</code> counts 48 candidate
+backfill is a different, larger job (<a href="../qou-4383/"><code>qou-4383</code></a> counts 48 candidate
 witnesses and 55 undeclared <code>y_lambda</code> columns).</li>
 </ol>
 <h2>Why it is worth doing rather than relying on regeneration</h2>
@@ -1262,9 +1262,9 @@ convention-C value and went stale again within five days, and
 comments. A loader that checks the frame turns a silent wrong answer into a
 stack trace, which is the trade the pin guard already made and justified.</p>
 <h2>Related</h2>
-<p><code>qou-4383</code> (where it surfaced), <code>qou-72f8</code> (the <code>qou_mass</code> copy of this module
-cannot find its witness at all), <code>qou-hu1f</code> (the ruling).</p>
-<h2>DONE 2026-09-13 — <code>0db2f5c731b</code></h2>
+<p><a href="../qou-4383/"><code>qou-4383</code></a> (where it surfaced), <a href="../qou-72f8/"><code>qou-72f8</code></a> (the <code>qou_mass</code> copy of this module
+cannot find its witness at all), <a href="../qou-hu1f/"><code>qou-hu1f</code></a> (the ruling).</p>
+<h2>DONE 2026-09-13 — <a href="https://github.com/litlfred/qou/commit/0db2f5c731b"><code>0db2f5c731b</code></a></h2>
 <p>Implemented as scoped, with one addition the scope did not name: a self-test.</p>
 <h3>What landed</h3>
 <ol>
@@ -1278,7 +1278,7 @@ loader derives its notion of canonical the same way.</li>
 frame and, critically, on an <strong>absent</strong> one.</li>
 <li><strong>Both <code>_WITNESSES</code> regenerated</strong> so they carry the stamp — including the
 muon-pin file, whose frame I verified rather than assumed. It was already
-canonical. <code>qou-mass</code> mirror re-synced, both files byte-identical.</li>
+canonical. <a href="../qou-mass/"><code>qou-mass</code></a> mirror re-synced, both files byte-identical.</li>
 </ol>
 <h3>The self-test, which was not in the plan and should have been</h3>
 <p>A guard nobody has watched reject is indistinguishable from a no-op — and <em>this
@@ -1309,11 +1309,11 @@ functions down in this file, so the module is at least self-consistent about
 what it is willing to break.</p>
 <h3>Left open</h3>
 <ul>
-<li>The <code>qou-mass</code> copy of this module has neither the guard nor a working data
-path — bean <code>qou-72f8</code>.</li>
+<li>The <a href="../qou-mass/"><code>qou-mass</code></a> copy of this module has neither the guard nor a working data
+path — bean <a href="../qou-72f8/"><code>qou-72f8</code></a>.</li>
 <li>Corpus-wide backfill of <code>intra_ordering_frame</code> is NOT done and was
 deliberately out of scope: only the two files in <code>_WITNESSES</code> are stamped.
-<code>qou-4383</code> counts 48 candidate witnesses undeclared on this axis.</li>
+<a href="../qou-4383/"><code>qou-4383</code></a> counts 48 candidate witnesses undeclared on this axis.</li>
 <li>The <code>derivation_chain.TR_M_AT_Q0</code> migration is now <strong>safe to start</strong>, which
 was the point of doing this first: migrating twelve consumers onto a loader
 that could still serve the wrong frame would only have relocated the problem.</li>

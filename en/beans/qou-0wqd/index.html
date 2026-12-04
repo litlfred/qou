@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What landed (PR #6708, commit a1f8dbc)</h2>
+<h2>What landed (<a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a>, commit a1f8dbc)</h2>
 <p><code>_build_ysn_matrices</code> computed the seminormal diagonal entry at axial distance
 <code>rho</code> as <code>h / q_int(rho)</code>. That satisfies the Hecke QUADRATIC relation (trace
 <code>h</code>, det -1, eigenvalues {q, -1/q}) and VIOLATES the BRAID relation, so the
 family was not a representation of <code>H_n(q)</code> -- constant defect 0.7315 on 7 of 7
-partitions (<code>docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md</code>).</p>
+partitions (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md"><code>docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md</code></a>).</p>
 <p>Correct entry, the standard Hoefsmit/Young seminormal form:</p>
 <pre><code>a_rho = h / (1 - q^(-2 rho))
 </code></pre>
@@ -1238,7 +1238,7 @@ a_rho = h/q_int(rho)          11/37
 reached. <strong>Main was wrong at every generator that used it.</strong></p>
 <p>Two independent corroborations that this is the intended object:</p>
 <ul>
-<li>at <code>rho = -2</code> it is <code>-1/(q(q^2+1))</code>, the value <code>qou-4m9u</code> derived
+<li>at <code>rho = -2</code> it is <code>-1/(q(q^2+1))</code>, the value <a href="../qou-4m9u/"><code>qou-4m9u</code></a> derived
 SYMBOLICALLY by imposing braid + det = -1 and solving (3 solutions: one
 degenerate/reducible, two differing only by a basis sign);</li>
 <li>at <code>rho = +2</code> it is <code>q^3/(q^2+1) = z_D</code>, the canonical convention-D Markov
@@ -1255,7 +1255,7 @@ parameter of the 2026-08-15 owner ruling.</li>
 was already right, which is why <code>b</code> was correct GIVEN <code>a</code>, and why the defect
 was constant across partitions.</p>
 <h2>Verified</h2>
-<p><code>computations/audits/ysn_braid_relation_audit.py</code> exits 0 (it exits 1 on main).
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/ysn_braid_relation_audit.py"><code>computations/audits/ysn_braid_relation_audit.py</code></a> exits 0 (it exits 1 on main).
 Braid 0.7315 -> 7.5e-17 (float64 eps) on every partition; quadratic and
 commuting unchanged.</p>
 <h2>Still open</h2>
@@ -1266,7 +1266,7 @@ corrected ordering is representation-first, precision-third; this is step 1.</li
 <li><strong>Downstream re-measurement (step 2) -- IN FLIGHT, and the scoping question
 is not yet answered.</strong> Whether the Python family is even on the executed
 path when <code>pyhecke_native</code> is present is UNMEASURED as of this writing.
-Yesterday's instrumentation (bean <code>qou-w2vy</code>) established that
+Yesterday's instrumentation (bean <a href="../qou-w2vy/"><code>qou-w2vy</code></a>) established that
 <code>atom_character_raw</code> is served by the Rust kernel for 8/8 partitions across
 the whole dimension range, so <code>binding_from_frobenius_pairing</code> may be
 unaffected; <code>unified_iterative_correction</code> has the same
@@ -1277,7 +1277,7 @@ which per AGENTS.md is the DEFAULT, since it cannot be pip-installed.
 wall-clock time was yesterday's recorded error.</li>
 </ol>
 <h2>MEASURED 2026-09-05 — the fix is right, and it moves the binding numbers by ~1e-14</h2>
-<p>PR #6708, commits <code>96fdcd8ea5b</code> (fix) + <code>b31f2bdb4e8</code> (correction).</p>
+<p><a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a>, commits <a href="https://github.com/litlfred/qou/commit/96fdcd8ea5b"><code>96fdcd8ea5b</code></a> (fix) + <a href="https://github.com/litlfred/qou/commit/b31f2bdb4e8"><code>b31f2bdb4e8</code></a> (correction).</p>
 <p><strong>With <code>pyhecke_native</code> present the Python family is never reached.</strong>
 <code>uic(1,1)</code> is byte-identical before and after (<code>-9.147736231020852</code>), with 193
 kernel calls, 193 served. <code>_lp_kernel_steps(partition, chains)</code> takes the
@@ -1308,21 +1308,21 @@ on <code>sigma_2[0][0]</code>: <code>-0.403627738351</code> vs <code>-0.10396371
 <p><strong>Why: the trace is blind to this defect.</strong> <code>Tr(ABA) − Tr(BAB) = Tr(B) − Tr(A) = 0</code> follows from the quadratic relation alone, in any dimension. <code>uic</code> accumulates
 <code>ln|Tr M_λ|</code>; <code>atom_character_raw</code> returns a trace. So no character-level check
 could ever have fired on this — which is why it sat in the corpus.
-<code>computations/audits/ysn_trace_blindness_probe.py</code> (new, 9/9, exit 0) establishes
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/ysn_trace_blindness_probe.py"><code>computations/audits/ysn_trace_blindness_probe.py</code></a> (new, 9/9, exit 0) establishes
 it at MPFR <code>dps=50</code>, free of the float64 caveat: legacy matrix defect <code>0.731514</code>
 against trace defect <code>6.68e-52</code>.</p>
 <p><strong>Retired: the audit's "71-221 %" table.</strong> Its <em>corrected</em> column is what today's
 <code>main</code> already produces WITH the braid-violating matrices; its <em>current</em> column
 reproduces on no tree measured here.</p>
-<p>Closed. The remaining open items are <code>qou-sv7h</code> step 3 (the builder is still
+<p>Closed. The remaining open items are <a href="../qou-sv7h/"><code>qou-sv7h</code></a> step 3 (the builder is still
 float64) and <code>q_sweep_sdp_atom</code>, which imports <code>_build_ysn_matrices</code> directly and
 is a matrix consumer rather than a trace consumer — unassessed.</p>
 <h2>Follow-up measured 2026-09-05: <code>q_sweep_sdp_atom</code> has no callers</h2>
 <p>The one matrix-consuming (rather than trace-consuming) path named as unassessed
-above is dead code: defined at <code>computations/sdp_cross_channel.py:394</code>, called
+above is dead code: defined at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_cross_channel.py#L394"><code>computations/sdp_cross_channel.py:394</code></a>, called
 nowhere, referenced by no witness. So the fix moves no recorded number by any
 route, not just by the two traced ones. Recorded in the audit doc and on
-<code>qou-sv7h</code>, whose only remaining item is step 3 (the builder's float64
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a>, whose only remaining item is step 3 (the builder's float64
 precision).</p>
 
 

@@ -1234,7 +1234,7 @@ details.bb-more > .bb-log-list {
 <tr>
 <td><code>ConditionalClasses.lean:244</code> <code>QOU.AlgebraicSubstrate.BlowupYekutieli</code></td>
 <td><code>proof-carrier-inhabited-by-probe</code></td>
-<td><strong>mine</strong> (#6161 staled it)</td>
+<td><strong>mine</strong> (<a href="https://github.com/litlfred/qou/issues/6161">#6161</a> staled it)</td>
 </tr>
 <tr>
 <td><code>root-of-unity-truncation.lean:31</code> <code>RootOfUnityTruncationContext</code></td>
@@ -1259,7 +1259,7 @@ candidates from someone else's change, in files this session never touched.</p>
 <p><code>--check-ledger</code> requires its argument. Run bare, <code>checkLedger</code> is <code>undefined</code>,
 the <code>if (reviewLedger || checkLedger)</code> block at line 2943 is skipped entirely,
 and the process <strong>exits 0 having never run the gate</strong> — with no gate line in
-the output at all. That is how <code>qou-jr5r</code> (scrapped) came to report a
+the output at all. That is how <a href="../qou-jr5r/"><code>qou-jr5r</code></a> (scrapped) came to report a
 non-existent detector gap. A passing run prints
 <code>✓ agent-inspection gate: all N candidate(s) carry a fresh agent verdict</code>;
 if that line is absent, the gate did not run.</p>
@@ -1267,8 +1267,8 @@ if that line is absent, the gate did not run.</p>
 <ul>
 <li><strong>BlowupYekutieli</strong> — re-adjudication by me. The carrier is unchanged and
 still vacuous (<code>∃ r, 0 ≤ r ∧ r ≤ 1 + T</code>); only the file sha moved, via the
-<code>CriticalExponent</code> de-boxing in #6161. Its stored <code>agent_note</code> additionally
-repeats the <em>"its conjecture block does not exist"</em> claim that <code>qou-88nf</code>
+<code>CriticalExponent</code> de-boxing in <a href="https://github.com/litlfred/qou/issues/6161">#6161</a>. Its stored <code>agent_note</code> additionally
+repeats the <em>"its conjecture block does not exist"</em> claim that <a href="../qou-88nf/"><code>qou-88nf</code></a>
 corrects — the block is live at <code>lifting-and-descent/</code>, labelled <code>prop:</code>
 rather than <code>conj:</code> — so the note needs rewriting, not just the sha.</li>
 <li><strong>The other three</strong> — an agent has to read each declaration and its <code>.md</code> to
@@ -1279,12 +1279,12 @@ not carry. Not doable as a side effect of an unrelated branch.</li>
 <p>A <code>--review-ledger</code> run on the current tree takes the ledger 385 -> 383.
 All 5 deletions are the legitimate "declaration is genuinely gone" case:
 <code>QAubinLions</code>, <code>NSCounterexample</code> and <code>RegularityBreakdown</code> in
-<code>ConditionalClasses.lean</code> are no longer vacuous after the <code>qou-rq9n</code>
+<code>ConditionalClasses.lean</code> are no longer vacuous after the <a href="../qou-rq9n/"><code>qou-rq9n</code></a>
 re-encodings and so are no longer candidates, and two more
 (<code>q_ns_wellposedness</code>, <code>traceInner_nonneg_of_posSemidef</code>) were fixed by
 siblings. Verified by diffing the entry SETS, not by the count — per
-<code>qou-rep6</code> / PR #6162, say so in the commit message when landing it.</p>
-<h2>RESOLVED — all 4 adjudicated, gate green (PR #6177, merged)</h2>
+<a href="../qou-rep6/"><code>qou-rep6</code></a> / <a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a>, say so in the commit message when landing it.</p>
+<h2>RESOLVED — all 4 adjudicated, gate green (<a href="https://github.com/litlfred/qou/pull/6177">PR #6177</a>, merged)</h2>
 <pre><code>✓ agent-inspection gate: all 174 candidate(s) carry a fresh agent verdict.
 EXIT 0
 </code></pre>
@@ -1341,13 +1341,13 @@ fixed: adding the edge or correcting the banner is a content decision, not gate
 maintenance.</p>
 <p><strong><code>BlowupYekutieli</code></strong> re-adjudicated <code>genuine</code>, note corrected in place. The
 carrier is unchanged and still vacuous; only the sha moved, via the
-<code>CriticalExponent</code> de-boxing in #6161. Its previous note's <em>"its conjecture
+<code>CriticalExponent</code> de-boxing in <a href="https://github.com/litlfred/qou/issues/6161">#6161</a>. Its previous note's <em>"its conjecture
 block does not exist"</em> is retracted — true of the label, false of the corpus
-(<code>qou-88nf</code>).</p>
+(<a href="../qou-88nf/"><code>qou-88nf</code></a>).</p>
 <h2>Ledger accounting</h2>
 <p>385 -> 383. All 5 deletions are the sanctioned "declaration is genuinely gone"
 case, verified by diffing entry SETS rather than counts: three are carriers
-re-encoded under <code>qou-rq9n</code> (no longer vacuous, so no longer candidates), two
+re-encoded under <a href="../qou-rq9n/"><code>qou-rq9n</code></a> (no longer vacuous, so no longer candidates), two
 were fixed by siblings. <code>scripts/precommit-ledger-shrink-warn.sh --check</code> exits
 1 on it as designed; stated in the merge commit per its instruction.</p>
 <h2>Follow-ups left open</h2>
@@ -1372,7 +1372,7 @@ It is reachable at depth <strong>6</strong>:</p>
 </code></pre>
 <p><code>USES_REACH_MAX_DEPTH</code> was 5. One hop short. I asserted "at any depth" from a
 search that had looked five deep — the same error class as the <code>--check-ledger</code>
-false finding earlier the same day (<code>qou-jr5r</code>): an absence measured under a
+false finding earlier the same day (<a href="../qou-jr5r/"><code>qou-jr5r</code></a>): an absence measured under a
 bound, reported as an absence simpliciter. The block records its dependency
 correctly and always did.</p>
 <h3>The bound was defended on a premise that is false here</h3>

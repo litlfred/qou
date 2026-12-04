@@ -1277,13 +1277,13 @@ be a false claim.</p>
 <p>So intent is <strong>declared</strong>, never inferred.</p>
 <h2>What was built</h2>
 <ul>
-<li><strong><code>computations/witness-integer-fields.json</code></strong> — the registry. Declared
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-integer-fields.json"><code>computations/witness-integer-fields.json</code></a></strong> — the registry. Declared
 integer fields (<code>dim_S_lambda</code>, <code>A</code>, <code>N</code>), each with a reason a reader can
 check and corpus evidence; plus <code>known_real_fields</code> so the candidate detector
 stops re-proposing <code>matrix_im</code> and a future reader does not "fix" it.</li>
-<li><strong><code>computations/witness_integer_field_audit.py</code></strong> — the gate. A declared
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_integer_field_audit.py"><code>computations/witness_integer_field_audit.py</code></a></strong> — the gate. A declared
 field serialised as a float is a violation. Wired into
-<code>scripts/precision-gates.sh</code>, because a gate wired nowhere is a gate nobody
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, because a gate wired nowhere is a gate nobody
 runs — the exact failure that script's own header was written about.</li>
 <li><strong>Float ratchet</strong>: integral floats moved to their own <code>INTEGRAL</code> bucket,
 reported but not counted as raw float64.</li>

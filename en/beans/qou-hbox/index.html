@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-16T02:43:56Z">2026-09-16 02:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:00Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the 2026-09-16 merge pass (#7429's sidecar refresh ran the criterion on descent-lemma for the first time). folio/quantum-observable-universe/lifting-and-descent/descent-lemma.qa.json now carries lean-docstring-honesty: fail (severity major, script qa-checkers-extended.ts) with evidence 'descent-lemma.lean:109 not_descentSurjective_diagonal: the docstring says it carries a sorry or is axiomatised, but the body contains neither'. Measured 2026-09-16: the docstring (lines 103-108) reads '<strong>The claim is refutable at a concrete algebra map</strong>, which is why it is named rather than carried as a sorry' — a NEGATION — and the body is a complete proof (intro/obtain/omega; grep finds no sorry or axiom in the file). So the verdict is wrong: the checker keys on the token 'sorry' in a docstring without reading the negation. Fix belongs at the checker (folio-assistant, qa-checkers-extended.ts: require an affirmative 'carries a sorry' / 'sorry-free' grammar, or exempt negated mentions), not at the docstring; rewording the docstring to dodge the token would be making a red run green by changing the evidence. Until then the sidecar carries a false fail on main. Not fixed here (ask-first; other repo). Reported by the merge-coordinator agent, verified by hand this session.</p>
+<p>Found by the 2026-09-16 merge pass (<a href="https://github.com/litlfred/qou/issues/7429">#7429</a>'s sidecar refresh ran the criterion on descent-lemma for the first time). folio/quantum-observable-universe/lifting-and-descent/descent-lemma.qa.json now carries lean-docstring-honesty: fail (severity major, script qa-checkers-extended.ts) with evidence 'descent-lemma.lean:109 not_descentSurjective_diagonal: the docstring says it carries a sorry or is axiomatised, but the body contains neither'. Measured 2026-09-16: the docstring (lines 103-108) reads '<strong>The claim is refutable at a concrete algebra map</strong>, which is why it is named rather than carried as a sorry' — a NEGATION — and the body is a complete proof (intro/obtain/omega; grep finds no sorry or axiom in the file). So the verdict is wrong: the checker keys on the token 'sorry' in a docstring without reading the negation. Fix belongs at the checker (folio-assistant, qa-checkers-extended.ts: require an affirmative 'carries a sorry' / 'sorry-free' grammar, or exempt negated mentions), not at the docstring; rewording the docstring to dodge the token would be making a red run green by changing the evidence. Until then the sidecar carries a false fail on main. Not fixed here (ask-first; other repo). Reported by the merge-coordinator agent, verified by hand this session.</p>
 <h2>Round 68 Progress</h2>
 <ul>
-<li>Addressed in PR litlfred/qou#8436 (<code>2d8b265bb4efb67d3e22c86c7d7605f3f1bb60ad</code>): de-vacuified with non-tautological substantive theorems, 0 sorry/axiom, 0 static audit findings, and 80-dps 2-commit witness.</li>
+<li>Addressed in PR <a href="https://github.com/litlfred/qou/issues/8436">litlfred/qou#8436</a> (<a href="https://github.com/litlfred/qou/commit/2d8b265bb4efb67d3e22c86c7d7605f3f1bb60ad"><code>2d8b265bb4efb67d3e22c86c7d7605f3f1bb60ad</code></a>): de-vacuified with non-tautological substantive theorems, 0 sorry/axiom, 0 static audit findings, and 80-dps 2-commit witness.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

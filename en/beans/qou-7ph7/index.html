@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T21:22:35Z">2026-11-18 21:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T21:43:01Z">2026-11-18 21:43 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Implement Tier A non-breaking compute updates from Section 6.2.1 &#x26; 6.2.2 of <code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code>:</p>
+<p>Implement Tier A non-breaking compute updates from Section 6.2.1 &#x26; 6.2.2 of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md"><code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code></a>:</p>
 <ol>
-<li><code>tools/qou-substrate/python/qou_substrate/constants.py</code> &#x26; <code>__init__.py</code>:
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>tools/qou-substrate/python/qou_substrate/constants.py</code></a> &#x26; <code>__init__.py</code>:
 <ul>
 <li>Add 50-dps MPFR helpers <code>tr_borromean_v3_at(q=None, dps=50)</code>, <code>tr_e21_borromean_v3_at(q=None, dps=50)</code>, <code>tr_conn_borromean_p_at(q=None, dps=50)</code>, <code>tr_conn_borromean_n_at(q=None, dps=50)</code>, <code>tr_conn_borromean_diff_at(q=None, dps=50)</code>, and parallel diagnostic pin solver <code>q_two_term_borromean_at(dps=50, k_weighted=False)</code>.</li>
-<li>Export all 6 helpers in <code>qou_substrate/__init__.py</code> <code>__all__</code> while keeping default <code>q_at(dps)</code> and <code>Q_50_DIGIT_STR</code> strictly unchanged.</li>
+<li>Export all 6 helpers in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/__init__.py"><code>qou_substrate/__init__.py</code></a> <code>__all__</code> while keeping default <code>q_at(dps)</code> and <code>Q_50_DIGIT_STR</code> strictly unchanged.</li>
 </ul>
 </li>
-<li><code>computations/m_p_substrate_identity_50dps.py</code> &#x26; <code>computations/m-p-substrate-identity-50dps.witness.json</code>:
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_substrate_identity_50dps.py"><code>computations/m_p_substrate_identity_50dps.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m-p-substrate-identity-50dps.witness.json"><code>computations/m-p-substrate-identity-50dps.witness.json</code></a>:
 <ul>
 <li>Add <code>borromean_v3_connected_qed_traces(q)</code> and emit the additive JSON witness section <code>two_term_borromean_qed_diagnostics</code> + assertions <code>borromean_v3_e3_plus_e21_equals_full_trace</code> and <code>borromean_v3_conn_proton_closes_mup_gap_within_1sigma</code>.</li>
 <li>Re-run <code>python3 computations/m_p_substrate_identity_50dps.py --write-witness</code> and verify all existing fields remain bit-identical.</li>
@@ -1237,9 +1237,9 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Completion Record (2026-11-18)</h2>
 <ul>
-<li>Added 6 50-dps Borromean V^3 two-term &#x26; connected QED helpers to <code>qou_substrate/constants.py</code> and <code>__init__.py</code>.</li>
-<li>Added <code>borromean_v3_connected_qed_traces</code> and additive <code>two_term_borromean_qed_diagnostics</code> section + 2 assertions to <code>computations/m_p_substrate_identity_50dps.py</code> and <code>m-p-substrate-identity-50dps.witness.json</code>.</li>
-<li>Adversarially audited (<code>qou-xib5</code>, <code>lane-7b4f</code>): PASS (<code>0</code> regressions, 100% formula fidelity at 100 dps).</li>
+<li>Added 6 50-dps Borromean V^3 two-term &#x26; connected QED helpers to <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>qou_substrate/constants.py</code></a> and <code>__init__.py</code>.</li>
+<li>Added <code>borromean_v3_connected_qed_traces</code> and additive <code>two_term_borromean_qed_diagnostics</code> section + 2 assertions to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_substrate_identity_50dps.py"><code>computations/m_p_substrate_identity_50dps.py</code></a> and <code>m-p-substrate-identity-50dps.witness.json</code>.</li>
+<li>Adversarially audited (<a href="../qou-xib5/"><code>qou-xib5</code></a>, <code>lane-7b4f</code>): PASS (<code>0</code> regressions, 100% formula fidelity at 100 dps).</li>
 </ul>
 
 

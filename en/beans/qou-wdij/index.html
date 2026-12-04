@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T18:12:11Z">2026-09-05 18:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured, not assumed (branch claude/atom-trace-nonmonotone-regression-2026-09-05)</h2>
-<p><strong>The regression.</strong> <code>7db032fb48</code> (2026-09-05 07:53 UTC, owner ruling, bean <code>qou-hu1f</code>) made <code>atom_braid_word_3A</code> emit the INTERLEAVED Borromean intra word by default. That fix is correct — the grouped assembly was a different element of H_3(q). But interleaving sigma_0 and sigma_1 makes the generator sequence non-monotone:</p>
+<p><strong>The regression.</strong> <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (2026-09-05 07:53 UTC, owner ruling, bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>) made <code>atom_braid_word_3A</code> emit the INTERLEAVED Borromean intra word by default. That fix is correct — the grouped assembly was a different element of H_3(q). But interleaving sigma_0 and sigma_1 makes the generator sequence non-monotone:</p>
 <pre><code>grouped    (1,0)  gens [0,0,0,0,0,0,0,1,1,1,1]      monotone
 borromean  (1,0)  gens [0,1,0,1,0,1,0,0,1,0,0]  NOT monotone
 </code></pre>
 <p>and the whole fine-Bratteli transfer (<code>chi_monotone_transfer.chi_all_lambda</code> + <code>reduced_block_kernel.chi_all_lambda_reduced_block</code>) is valid ONLY for monotone words — its own module docstring states that as its KEY FACT. Both refuse.</p>
 <p>So <code>tr_m_atom_via_transfer.tr_m_atom_zn</code> — the canonical atom trace producer — RAISES for every atom on main: (1,0), (0,1), (1,1) alike. <code>mass_binding_dashboard.py</code> dies on its first call. Live on main for 10 h.</p>
 <p><strong>The refusal is correct and stays.</strong> Composing a non-monotone word through the per-generator alpha/beta reduction would be silently wrong. What was missing is a route for the word the producer now builds.</p>
-<p><strong>The route already existed</strong> — found by corpus-grep, not built. Bean <code>qou-sorn</code> records <code>pyhecke_native.chi_lambda_all_partitions_mpfr</code> as the general-word kernel. Re-validated here rather than cited (a bean is not a primary source):</p>
+<p><strong>The route already existed</strong> — found by corpus-grep, not built. Bean <a href="../qou-sorn/"><code>qou-sorn</code></a> records <code>pyhecke_native.chi_lambda_all_partitions_mpfr</code> as the general-word kernel. Re-validated here rather than cited (a bean is not a primary source):</p>
 <p>probes/nonmonotone_atom_trace_kernel_route_probe.py — 15/15, 50 dps, no float64.
 kernel == transfer on the GROUPED word, max|d chi| = 6.1e-50 / 5.9e-50 / 1.5e-49
 (the 50-dps serialization floor) at (1,0)/(0,1)/(1,1).</p>
@@ -1241,7 +1241,7 @@ kernel == transfer on the GROUPED word, max|d chi| = 6.1e-50 / 5.9e-50 / 1.5e-49
 and (1,1,1) are bit-identical, since sigma_0 and sigma_1 act by the same scalar
 there and cannot see the ordering. That localises the owner ruling's premise.</p>
 <p><strong>Next:</strong> route non-monotone words in <code>tr_m_atom_via_transfer</code> through the general-word kernel; keep the transfer's refusal.</p>
-<h2>Fixed (PR #6864), and what it costs</h2>
+<h2>Fixed (<a href="https://github.com/litlfred/qou/pull/6864">PR #6864</a>), and what it costs</h2>
 <p><code>chi_general_word.chi_all_lambda_any</code> dispatches on the word's own generator
 sequence — monotone to the O(A) block transfer unchanged, non-monotone to
 <code>pyhecke_native.chi_lambda_all_partitions_mpfr</code>. The transfer's refusal is left
@@ -1282,7 +1282,7 @@ of breakages.</p>
 produced <strong>zero output in 25 minutes</strong> before its budget expired.</p>
 <p>So: the crash is fixed and the producer is correct, but the low-isotope
 dashboard is still not computable. <strong>The window transfer is not polish — it is
-what makes this surface runnable at all.</strong> That also de-prioritises <code>qou-4ohh</code>
+what makes this surface runnable at all.</strong> That also de-prioritises <a href="../qou-4ohh/"><code>qou-4ohh</code></a>
 (float64 hygiene in that same dashboard): cleaning arithmetic in a script that
 cannot finish is worth less than making it finish.</p>
 <h2>Design for the block-monotone window transfer, with its oracle</h2>
@@ -1354,8 +1354,8 @@ should be wired as a test BEFORE the implementation, not after.</p>
 <p>Recorded rather than started: the estimate changed once already while I was
 writing it down, which is the signal to hand the priority call over rather than
 spend the hours on my own read of it.</p>
-<h2>✅ THE WINDOW TRANSFER IS BUILT AND PASSES — PR #6893</h2>
-<p><code>computations/chi_window_transfer.py</code>. <strong>35/35</strong> on the conformance harness,
+<h2>✅ THE WINDOW TRANSFER IS BUILT AND PASSES — <a href="https://github.com/litlfred/qou/pull/6893">PR #6893</a></h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_window_transfer.py"><code>computations/chi_window_transfer.py</code></a>. <strong>35/35</strong> on the conformance harness,
 and here the borromean rows are NOT circular — this transfer computes the
 non-monotone case itself, so they are the load-bearing ones (1.42e-49 / 1.60e-49
 / 2.14e-49 against the kernel; tr_M agreement 2.1e-51 .. 2.9e-50).</p>
@@ -1402,30 +1402,30 @@ the A=4 cross-check against the kernel (the harness only reaches A=3; 621 s is
 affordable once for the size the dashboard needs).</p>
 <h2>Both follow-ons merged (2026-09-06)</h2>
 <ul>
-<li><strong>#6937</strong> — window transfer speedup. Two real inefficiencies fixed
+<li><strong><a href="https://github.com/litlfred/qou/issues/6937">#6937</a></strong> — window transfer speedup. Two real inefficiencies fixed
 (accumulator seeding, per-delta coefficient hoisting): 4He 1.24x, 6Li 1.11x,
 7Li 1.08x. The per-nucleon cache I proposed does NOT exist: state count at
 nucleon boundaries is 4,7,19,30,67,97,195,272,508,684,1212,1597 — monotone,
 never collapses, so a cache has nothing to hit.</li>
-<li><strong>#6940</strong> — 14 of 19 direct transfer callers were genuinely broken; all
+<li><strong><a href="https://github.com/litlfred/qou/issues/6940">#6940</a></strong> — 14 of 19 direct transfer callers were genuinely broken; all
 routed to <code>chi_general_word.chi_all_lambda_any</code>. First population in this
 arc where the symptom count held up.</li>
 </ul>
 <p>Re-verified after rebase onto main: conformance 35/35 window + 35/35
 dispatcher, large-A crosscheck 9/9 (4He/6Li/7Li).</p>
-<h2>CORRECTION to #6937's body: the precision figure is 65/50 and is WRONG</h2>
+<h2>CORRECTION to <a href="https://github.com/litlfred/qou/issues/6937">#6937</a>'s body: the precision figure is 65/50 and is WRONG</h2>
 <p>That PR twice says the transfer runs at "65 dps" and names "the 50-dps floor"
 as the target of the one remaining lever. <strong>Live is 70 compute / 60
 serialization / guard 10</strong>, measured just now from
 <code>qou_substrate.precision</code>. I took 65/50 from the AGENTS.md L1 row, which bean
-<code>qou-0z4i</code> measured stale on 2026-08-30 and which is still <code>todo</code>.</p>
+<a href="../qou-0z4i/"><code>qou-0z4i</code></a> measured stale on 2026-08-30 and which is still <code>todo</code>.</p>
 <p>The wall-clock numbers are unaffected — they are timings of actual runs, not
 derived from the dps figure. What changes is the size of the remaining lever:
 70 -> 60 is more headroom than 65 -> 50, so the unexplored option is larger
-than #6937 claims, not smaller. It remains a precision decision and not mine
+than <a href="https://github.com/litlfred/qou/issues/6937">#6937</a> claims, not smaller. It remains a precision decision and not mine
 to take.</p>
-<h2>Block-and-bond factorisation SURVIVES the non-monotonicity — and it is O(A) (2026-09-06, PR #6920)</h2>
-<p>Cross-reference from <code>qou-qqm4</code>. This bean and <code>qou-kru4</code> establish that <strong>letter-level</strong>
+<h2>Block-and-bond factorisation SURVIVES the non-monotonicity — and it is O(A) (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h2>
+<p>Cross-reference from <a href="../qou-qqm4/"><code>qou-qqm4</code></a>. This bean and <a href="../qou-kru4/"><code>qou-kru4</code></a> establish that <strong>letter-level</strong>
 factorisation is dead under the ruling: the canonical nucleon word is <code>[0,1,0,1,0,1,0,0,1,0,0]</code>, not
 ascending, so <code>MonotoneWordTraceFactorizes.tr_stabWord_eq_prod_tr</code> does not apply, the monotone
 transfer correctly refuses, and the general-word kernel that replaced it <strong>loses the <code>O(A)</code> scaling</strong>
@@ -1449,10 +1449,10 @@ from five small measured series. 🛑 It is <strong>not</strong> a drop-in repla
 vector at <code>q₀</code>, and it is verified only at orders 0-2, <code>A ≤ 5</code>, on <strong>sorted</strong> orderings. Whether the
 same block/bond split can carry the full <code>χ_λ</code> computation is the question worth asking, and it is
 not answered here.</p>
-<p>Probe: <code>computations/probes/atom_bond_product_closed_form_probe.py</code> (exact <code>Fraction</code>s, no <code>q</code>, no
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/atom_bond_product_closed_form_probe.py"><code>computations/probes/atom_bond_product_closed_form_probe.py</code></a> (exact <code>Fraction</code>s, no <code>q</code>, no
 witness, nothing wired). Full scope + the disjoint-block Lean gap in its docstring.</p>
-<h3>🛑 Not in tension with #6937's cache measurement — different objects</h3>
-<p>#6937 measured that the transfer STATE COUNT at nucleon boundaries is monotone and never collapses
+<h3>🛑 Not in tension with <a href="https://github.com/litlfred/qou/issues/6937">#6937</a>'s cache measurement — different objects</h3>
+<p><a href="https://github.com/litlfred/qou/issues/6937">#6937</a> measured that the transfer STATE COUNT at nucleon boundaries is monotone and never collapses
 (4, 7, 19, 30, 67, 97, 195, 272, 508, 684, 1212, 1597), so a per-nucleon cache has nothing to hit.
 That stands, and this note does not contradict it. <strong>A factorising trace does not require the state
 vector to collapse:</strong> the claim here is about the VALUE of <code>tr</code> splitting as a product over blocks
@@ -1462,12 +1462,12 @@ in the trace and not in the transfer's state list.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Progress 2026-11-17 (lane-e925)</h2>
-<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>AlphaClusterContactCeilingAndDOFCount.lean</code>, <code>ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean</code>, <code>NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean</code>) and verified at 50 dps in <code>computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py</code> (<code>computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8327 (<code>ready: 826901651d0315e3267e85bf8f3b7fc2527847c3</code>).</p>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>AlphaClusterContactCeilingAndDOFCount.lean</code>, <code>ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean</code>, <code>NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean</code>) and verified at 50 dps in <code>computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py</code> (<code>computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8327">PR #8327</a> (<code>ready: 826901651d0315e3267e85bf8f3b7fc2527847c3</code>).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8327, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-06: "wire(qou-wdij): non-monotone words take the window transfer — and the low-isotope dashboard COMPLETES"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8327">#8327</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-06: "wire(<a href="./">qou-wdij</a>): non-monotone words take the window transfer — and the low-isotope dashboard COMPLETES"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>; redo waits on the γγ-selected nucleon word, PR #7876). The window transfer it asked for is built and merged (#6893 and follow-ons, per this bean). What remains open is wiring on a superseded word, so nothing was done here.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>; redo waits on the γγ-selected nucleon word, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). The window transfer it asked for is built and merged (<a href="https://github.com/litlfred/qou/issues/6893">#6893</a> and follow-ons, per this bean). What remains open is wiring on a superseded word, so nothing was done here.</p>
 
 
 </section>

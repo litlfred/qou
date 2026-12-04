@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T06:28:48Z">2026-09-06 06:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the <code>qou-psjm</code> hand pass over the witness-copy audit. Full taxonomy:
-<code>docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md</code>.</p>
+<p>Found by the <a href="../qou-psjm/"><code>qou-psjm</code></a> hand pass over the witness-copy audit. Full taxonomy:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md"><code>docs/audits/2026-09-06-witness-copy-hand-pass-taxonomy.md</code></a>.</p>
 <h2>The defect</h2>
 <p>Twelve sibling scripts under <code>computations/deltalambda/wlambda_covariance_epic_M1_*</code>
-each TYPE IN the same three constants, every one annotated "merged #5901":</p>
+each TYPE IN the same three constants, every one annotated "merged <a href="https://github.com/litlfred/qou/issues/5901">#5901</a>":</p>
 <pre><code>M_INF         = mp.mpf('0.300186614161')   # IO leading (CS) margin
 SIG_RATIO_INF = mp.mpf('0.679609581496')   # sigma_D/sigma_A limit
 RHO_INF       = mp.mpf('0.979796195657')   # IO leading rho_P
 </code></pre>
 <p>Twelve digits each, twelve copies, no shared module and no witness load. Re-run
-#5901's producer and twelve scripts go stale simultaneously with nothing to
+<a href="https://github.com/litlfred/qou/issues/5901">#5901</a>'s producer and twelve scripts go stale simultaneously with nothing to
 detect it. Highest-value single drain in the 232-finding queue; the fix is one
 shared constants module.</p>
 <p>The twelve: CA_to_margin_conversion, constant_C_landscape, debye_CA_investigation,
@@ -1252,7 +1252,7 @@ in the corpus (0.9797938112..., 0.979796195657, 0.979798768510...) and NONE is
 <li>actual identity          -> compute 2*mp.sqrt(6)/5 exactly; the literal is lossy</li>
 </ul>
 <p>That is the M1 epic's own call, not an infrastructure decision. Whoever owns
-#5901 should settle it before the shared module fixes the spelling of a value
+<a href="https://github.com/litlfred/qou/issues/5901">#5901</a> should settle it before the shared module fixes the spelling of a value
 whose provenance is unresolved.</p>
 <h2>Default if nobody acts</h2>
 <p>Nothing breaks today. The twelve stay in the witness-copy baseline as class-D
@@ -1262,12 +1262,12 @@ when the M1 producer is next re-run.</p>
 <h2>WORKED 2026-09-07 — consolidated, and the measurement changed the question</h2>
 <p><strong>The 'load it from a witness' fix was never available.</strong> No producer in this
 repository computes <code>rho_P</code>, the CS margin, or the sigma ratio; all three arrive
-from merged PR #5901's IO computation. Measured: <code>grep -rl</code> over the three
+from merged <a href="https://github.com/litlfred/qou/pull/5901">PR #5901</a>'s IO computation. Measured: <code>grep -rl</code> over the three
 literals returns 12 <code>.py</code> carriers and <strong>zero</strong> witnesses that emit them. So a
 literal is the honest representation and the fix is one shared module carrying
 the provenance, not a load. Anything that told the audit to expect a load here
 would have been telling it to expect something that does not exist.</p>
-<p><strong>Done:</strong> <code>computations/deltalambda/_m1_io_constants.py</code>. 24 retyped sites across
+<p><strong>Done:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/_m1_io_constants.py"><code>computations/deltalambda/_m1_io_constants.py</code></a>. 24 retyped sites across
 12 scripts collapse to 2 literals plus 1 derived value (see Finding 1). Every consumer compiles and runs exit 0;
 two probes' full stdout was captured before and after (<code>delta_ratio_structure</code>
 byte-identical, <code>margin_leg_decomposition</code> differs in exactly one column — see
@@ -1321,7 +1321,7 @@ at every n') holds either way.</p>
 caller's ambient dps would silently be a <strong>15-dps</strong> value — the precision
 downgrade this whole arc is auditing, reintroduced by the fix for it.</p>
 <h3>Still open</h3>
-<p>Whether digits 7-12 of the #5901 extrapolation are converged. That is the M1
+<p>Whether digits 7-12 of the <a href="https://github.com/litlfred/qou/issues/5901">#5901</a> extrapolation are converged. That is the M1
 epic's call and it is a conjecture, so this bean stays open per AGENTS.md 13a.</p>
 <hr>
 <h2>DECIDED 2026-09-07 — it IS 2*sqrt(6)/5, and my own "undecidable" verdict is superseded</h2>
@@ -1365,15 +1365,15 @@ derivation is not. What should close alongside it is the recorded literal --
 the closed form.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8253)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8253">PR #8253</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code>), PR: <code>litlfred/qou#8253</code></li>
+<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<a href="https://github.com/litlfred/qou/commit/52305a7a1e7f9836f16e0d5d8d454bd72705f9b1"><code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8253"><code>litlfred/qou#8253</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py</code> -> <code>computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: ece5f27ee4a5</code>, <code>scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-07: "measure(qou-742w, qou-3f7a, qou-9ies): the closed form decided, a false positive that inverts a bean, and a check that c"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8253">#8253</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-07: "measure(<a href="./">qou-742w</a>, <a href="../qou-3f7a/">qou-3f7a</a>, <a href="../qou-9ies/">qou-9ies</a>): the closed form decided, a false positive that inverts a bean, and a check that c"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

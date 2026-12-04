@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T12:34:17Z">2026-10-10 12:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:57Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-10-10 (PR #7586, issue #7585) while working <code>qou-3kni</code>'s cusp
+<p>Measured 2026-10-10 (<a href="https://github.com/litlfred/qou/pull/7586">PR #7586</a>, <a href="https://github.com/litlfred/qou/issues/7585">issue #7585</a>) while working <a href="../qou-3kni/"><code>qou-3kni</code></a>'s cusp
 leg. Parent subject: <code>conj:shared-denominator-cusp-holonomy</code>, carrier
-<code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md"><code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.md</code></a>.</p>
 <h2>The finding</h2>
 <p>The conjecture says the <code>n</code> roots <code>q_0^{-k}</code> of <code>(x; q_0)_n</code> "address" the
 cusps. <code>snappy_cusp_seeding.py</code> measured <code>|q_0^{-k} - z_k| ~ 0.4-0.9</code> against
@@ -1377,8 +1377,8 @@ taken from the grep agent's report.</p>
 <p><code>τ_arch</code> is an <strong>established</strong> corpus object and it is <strong>not</strong> a seed→shape
 map. It is the archimedean evaluation of the fibre functor, typed
 <code>τ_arch = π_∞ ∘ τ : C → ℝ</code> — read directly at
-<code>QOU/MotivesArchimedean.lean:98</code> and <code>mass-theory/vol-through-tau.lean:49</code>,
-catalogued in <code>docs/audits/2026-07-11-archimedean-functor-taxonomy.md</code> (whose
+<code>QOU/MotivesArchimedean.lean:98</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/vol-through-tau.lean#L49"><code>mass-theory/vol-through-tau.lean:49</code></a>,
+catalogued in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-archimedean-functor-taxonomy.md"><code>docs/audits/2026-07-11-archimedean-functor-taxonomy.md</code></a> (whose
 TL;DR is that these objects are not functors at all). It is <strong>real-valued</strong>,
 so it cannot produce a shape with <code>Im z > 0</code>. The <code>τ_arch(q₀^{-k})</code> of the
 carrier's caveat is a <strong>different, wished-for object with an incompatible
@@ -1391,7 +1391,7 @@ and a probe — but it is <strong>wrong as a name</strong>, and that is the poin
 entry. AGENTS.md registry §2: attributes do not transfer across overloaded
 symbols. Same defect class as the <code>BlochWignerD : ℝ → ℝ</code> typing one file over.</p>
 <h3>2. "The seed is not the shape" is ALREADY a sorry-free theorem — naming these same three manifolds</h3>
-<p><code>mass-theory/shared-denominator-cusp-holonomy.lean:178</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean#L178"><code>mass-theory/shared-denominator-cusp-holonomy.lean:178</code></a>,
 <code>seed_is_not_the_cusp_shape</code>, proves <code>shape k ≠ (r : ℂ)</code> for every real <code>r</code>.
 Its docstring, verbatim: <em>"<code>m004</code>, <code>m003</code> and <code>L6a4</code>, and concludes the
 identity <code>q₀^{-k} = z_k</code> cannot hold. Here it follows from the conjecture
@@ -1402,13 +1402,13 @@ open that the shapes distinguish the indices. The isometry collapse says
 <strong>the shapes do not distinguish the indices at all.</strong></p>
 <h3>3. The composition was removed on purpose, and a cardinality refutation is already committed</h3>
 <ul>
-<li><strong>Bean <code>qou-rj44</code> (<code>completed</code>)</strong>: the class field <code>shape</code> is typed
+<li><strong>Bean <a href="../qou-rj44/"><code>qou-rj44</code></a> (<code>completed</code>)</strong>: the class field <code>shape</code> is typed
 <code>UpperHalfPlane</code> and <strong>supplied by the instance</strong>, precisely because
 composing seed→shape <em>was</em> the defect. The dilog carrier's docstring: <em>"The
 repair is to <strong>un-compose</strong> the map … it is not the shape."</em> And
 <code>shape : Fin n → ℂ</code> is <strong>label</strong>-indexed — an assignment the caller
 supplies. There is no function of the seed in either Lean file to refute.</li>
-<li><strong>Bean <code>qou-mfdq</code> Finding 1</strong> (<code>todo</code>, priority <strong>high</strong>, on <code>origin/main</code>,
+<li><strong>Bean <a href="../qou-mfdq/"><code>qou-mfdq</code></a> Finding 1</strong> (<code>todo</code>, priority <strong>high</strong>, on <code>origin/main</code>,
 380 lines) already refutes the pole-to-cusp bijection <strong>scope-(b), invariant
 = cardinality</strong>, by a <em>different</em> count: the <code>n</code> roots against the <strong>four</strong>
 ideal vertices of one tetrahedron, forcing <code>n = 4</code> while clause (2) sends
@@ -1416,8 +1416,8 @@ ideal vertices of one tetrahedron, forcing <code>n = 4</code> while clause (2) s
 not exclude the intent"</em> — is the same shape as this bean's.</li>
 </ul>
 <p><strong>The arity row in this bean is a THIRD count</strong> — <code>n</code> roots against <code>c</code>
-<strong>cusps</strong> (2v1, 2v1, 8v3) — independent of and consistent with <code>qou-mfdq</code>.
-Cite <code>qou-mfdq</code> for the bijection refutation. Cite this bean only for the two
+<strong>cusps</strong> (2v1, 2v1, 8v3) — independent of and consistent with <a href="../qou-mfdq/"><code>qou-mfdq</code></a>.
+Cite <a href="../qou-mfdq/"><code>qou-mfdq</code></a> for the bijection refutation. Cite this bean only for the two
 things below.</p>
 <h3>What survives as this bean's own</h3>
 <ol>
@@ -1426,7 +1426,7 @@ values are ONE tetrahedron (<code>rotate</code> twice), so all three manifolds h
 exactly <strong>one</strong> isometry class. Searched on <code>origin/main</code> by content for
 <code>index-blind</code>, <code>up to isometry</code>, <code>regular ideal tetrahedron</code>,
 <code>IM_PERTURBATION</code>, <code>isometry class</code> — <strong>in no committed artifact</strong>, and
-neither <code>qou-3kni</code> nor <code>qou-mfdq</code> contains <code>isometry</code>, <code>pigeonhole</code> or
+neither <a href="../qou-3kni/"><code>qou-3kni</code></a> nor <a href="../qou-mfdq/"><code>qou-mfdq</code></a> contains <code>isometry</code>, <code>pigeonhole</code> or
 <code>index-blind</code>.</li>
 <li><strong>The lift knob.</strong> ~half the published 0.4–0.9 is <code>IM_PERTURBATION = 0.1</code>;
 lift-free real-part floor <strong>0.400918284</strong> on m004. Also in no committed
@@ -1434,18 +1434,18 @@ artifact.</li>
 </ol>
 <h3>Three further findings from the grep, NOT acted on here</h3>
 <ul>
-<li><strong>A live type defect, unbeaned.</strong> <code>mass-theory/archimedean-functor-uniqueness.lean:113</code>
+<li><strong>A live type defect, unbeaned.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.lean#L113"><code>mass-theory/archimedean-functor-uniqueness.lean:113</code></a>
 <code>archimedean_functor_uniqueness</code> takes <code>(D τ_arch : ℝ → ℝ)</code>. The corpus
 <em>proves</em> Bloch–Wigner vanishes on the reals — <code>eq_zero_of_conjAntisymm_ofReal</code>,
 sorry-free, in <strong>two</strong> files — so instantiating <code>D : ℝ → ℝ</code> as the real
 restriction of genuine Bloch–Wigner forces <code>D ≡ 0</code>, hence <code>τ_arch ≡ 0</code>. Its
 <code>figure8_calibration</code> docstring writes <code>Vol(4₁) = c · 2 · D(e^{iπ/3})</code> while
 the theorem is over <code>z₀ : ℝ</code>, and <code>e^{iπ/3}</code> is not real. <strong>This is the
-defect <code>qou-rj44</code> fixed one file over, not propagated here.</strong> Nearest bean
-<code>qou-n226</code> (<code>todo</code>) does not cover it. Owner call; not beaned by me yet.</li>
+defect <a href="../qou-rj44/"><code>qou-rj44</code></a> fixed one file over, not propagated here.</strong> Nearest bean
+<a href="../qou-n226/"><code>qou-n226</code></a> (<code>todo</code>) does not cover it. Owner call; not beaned by me yet.</li>
 <li><strong>Citation holes on a 63-citer arc.</strong> Murakami–Murakami 2001 is
 <strong>registered but not held</strong> (<code>references.ts:5934</code>, zero <code>library:</code> lines),
-cited from <code>archimedean-functor-uniqueness.lean:139</code>. <code>library/0803219</code>
+cited from <code>archimedean-functor-uniqueness.lean:139</code>. <a href="https://github.com/litlfred/qou/tree/HEAD/library/0803219"><code>library/0803219</code></a>
 (Murakami's volume-conjecture survey) is <strong>held but unregistered</strong>
 (<code>grep -c 0803219 references.ts</code> = 0), so no block can cite it.
 <code>thurston1978</code> is held <strong>Ch. 1–2 only</strong> — §4.5, the gluing equations, is
@@ -1453,12 +1453,12 @@ cited from <code>archimedean-functor-uniqueness.lean:139</code>. <code>library/0
 <code>shared-denominator-cusp-holonomy.lean:91</code>.</li>
 <li><strong>A stale figure inside the constraint probes.</strong> <code>qbeta_c3_barodd_*</code> rest
 their "a smooth <code>m(q₀)</code> is excluded" on <code>dc₃/dq ≈ 4.66e6</code> at 5 sites. That
-is the <strong>superseded</strong> value; live is <code>3.8375e6</code> (bean <code>qou-kt8o</code>). AGENTS.md
+is the <strong>superseded</strong> value; live is <code>3.8375e6</code> (bean <a href="../qou-kt8o/"><code>qou-kt8o</code></a>). AGENTS.md
 states the prune <strong>stands</strong> either way, so do not re-derive on the stale
 number and do not read its staleness as weakening the exclusion.</li>
 </ul>
 <h3>The open link, already named by the corpus — and it is not "what is τ_arch"</h3>
-<p><code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py:42-49</code>: <em>"<strong>THE
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py#L42"><code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py:42-49</code></a>: <em>"<strong>THE
 OPEN LINK (single, named): the map <code>q₀ → m</code></strong> (the meridian holonomy the
 substrate assigns to 4₁). … This probe computes <code>𝔙(m)</code> for any given <code>m</code> but
 does <strong>NOT</strong> fit <code>m(q₀)</code> (that would be a fit)."</em></p>
@@ -1475,9 +1475,9 @@ a fit and is forbidden.</p>
 claims now belong to other artifacts, and the two that remain are narrow.</p>
 <hr>
 <h2>2026-10-10 — THE FORWARD MEASUREMENT: the pole-seeding claim converges to the wrong root</h2>
-<p>Owner-selected option (c). <code>computations/qpochhammer_newton_seed_basin_probe.py</code>,
+<p>Owner-selected option (c). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qpochhammer_newton_seed_basin_probe.py"><code>computations/qpochhammer_newton_seed_basin_probe.py</code></a>,
 composing <code>gluing_residual(z, m)</code> (from
-<code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py</code>) with
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py"><code>computations/qbeta/qbeta_c3_barodd_gluing_newton_solve.py</code></a>) with
 <code>algebraic_seeds(q, n)</code> (<code>snappy_cusp_seeding.py:60</code>) — the two halves the
 corpus had and had never joined.</p>
 <p><strong>Nothing is fitted.</strong> <code>m = 1</code> is the complete hyperbolic structure (parabolic
@@ -1541,16 +1541,16 @@ equation). Render-QA grep battery clean, <code>qa-sweep</code> exit 0, not
 machine-render-validated (<code>render-latex.ts</code> absent at that path here).</p>
 <p><strong>Status: <code>in-progress</code>.</strong> The conjecture is open.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-n4nr</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-n4nr/"><code>qou-n4nr</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>Progress 2026-11-16 (PR #8187)</h2>
+<h2>Progress 2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8187">PR #8187</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>l6a4_orbit_step_one</code>, <code>l6a4_orbit_step_two</code>, <code>l6a4_orbit_step_three</code>, <code>tau_arch_not_injective_of_lt_roots</code>, <code>tau_arch_constant_of_single_isometry_class</code>, and <code>snappy_cusp_seeding_non_injective</code> in <code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>l6a4_orbit_step_one</code>, <code>l6a4_orbit_step_two</code>, <code>l6a4_orbit_step_three</code>, <code>tau_arch_not_injective_of_lt_roots</code>, <code>tau_arch_constant_of_single_isometry_class</code>, and <code>snappy_cusp_seeding_non_injective</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean"><code>folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean</code></a> + 80-dps <code>mpmath</code> probe (<a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>, <a href="https://github.com/litlfred/qou/commit/28237151a70df9ecb11495b374e141771a7b4a76"><code>28237151a70df9ecb11495b374e141771a7b4a76</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change. The latest note above points at batch PR #8187 (closed), which was closed unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8187">PR #8187</a> (closed), which was closed unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

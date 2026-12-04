@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T04:01:44Z">2026-08-31 04:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:18Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ wrong in three separate ways, and one of them is embarrassing: the corpus
 already contains pieces of Ohtsuki's own argument.</p>
 <h3>What "out of reach" should have meant, and what is actually true</h3>
 <p><strong>1. "Mathlib has no saddle-point method" — TRUE, and this is the only part
-that survived.</strong> At the pinned rev <code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>,
+that survived.</strong> At the pinned rev <a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a>,
 <code>grep -rl "Laplace method|stationary phase|steepest descent|saddle point"</code> over
 all of <code>Mathlib/</code> returns <strong>zero files</strong>. <code>Mathlib/Analysis/SpecialFunctions/Stirling.lean</code>
 exists but proves Stirling by the <strong>Wallis product</strong>, not by Laplace's method —
@@ -1255,7 +1255,7 @@ that Ohtsuki's critical-point system <code>(1−x)y = 1</code>, <code>x(y−1)²
 <code>x³ = (1−x)²</code>, which is the corpus's own <code>5₂</code> saddle cubic under <code>x = 1−y</code>.
 Polynomial, over any <code>CommRing</code>, no analysis. That is §5's critical point,
 done.</li>
-<li><code>QOU/MathlibExt/GaussianThetaSum.lean</code> (bean <code>qou-mlgp</code> (B)) proves
+<li><code>QOU/MathlibExt/GaussianThetaSum.lean</code> (bean <a href="../qou-mlgp/"><code>qou-mlgp</code></a> (B)) proves
 <code>∑_{n∈ℤ} e^{−a(n−c)²} = √(π/a)·θ₂(−c, iπ/a)</code> from the Jacobi theta functional
 equation, hence <strong>sum = integral × (1 + O(e^{−π²/a}))</strong> — the discrete-to-
 continuum replacement with <em>exponentially</em> small error, uniformly in the
@@ -1272,7 +1272,7 @@ lattice offset <code>c</code>. That is the content §4's Poisson summation is us
 <p>Not "out of reach". <strong>Out of budget, for a reason that is scale plus one missing
 Mathlib subject area</strong> — and it is decomposable, which "out of reach" hid.</p>
 <h3>What is actually hard, measured</h3>
-<p>Of the 5058 extracted lines of <code>library/ki52</code>, <strong>1412 (28 %)</strong> are §5.3 and §5.4
+<p>Of the 5058 extracted lines of <a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a>, <strong>1412 (28 %)</strong> are §5.3 and §5.4
 — <em>verifying the hypotheses</em> of the saddle-point method and of Poisson summation
 for the specific two-variable potential <code>V̂(t,s)</code>. §5.3 says outright that its
 arguments are due to Yokota [44]. This is concrete real-analytic estimate work
@@ -1297,10 +1297,10 @@ every later proposition. Do <strong>not</strong> start from §5.3.</p>
 <h2>Progress Update (2026-11-16T22:11:55Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/dilog-part-b-joint-and-ohtsuki-saddle-brick.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8220">https://github.com/litlfred/qou/pull/8220</a> (<code>4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8220">https://github.com/litlfred/qou/pull/8220</a> (<a href="https://github.com/litlfred/qou/commit/4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a"><code>4fed1eb1d2c9f99be67799649865fd4f3ddd3d6a</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8220 (<code>QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8220 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8220">PR #8220</a> (<code>QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8220">PR #8220</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>

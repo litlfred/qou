@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T13:46:44Z">2026-08-09 13:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:43:46Z">2026-11-24 13:43 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><code>detangler-no-dependency-cycle</code> reports <strong>69 failing blocks</strong>, surfaced when the
-detangler axis went live in #4867 (it had returned <code>n/a</code> almost everywhere
+detangler axis went live in <a href="https://github.com/litlfred/qou/issues/4867">#4867</a> (it had returned <code>n/a</code> almost everywhere
 before, so these had never been triaged).</p>
 <p><strong>69 reports is not 69 problems.</strong> Every block sitting on a cycle reports the
 same cycle. Building the graph from the reported chains and running Tarjan:</p>
@@ -1331,13 +1331,13 @@ is backwards or should not be a <code>uses[]</code> edge at all:</p>
 <h2>Not done here, deliberately</h2>
 <p><code>uses[]</code> is authored editorial content — the agent/human-maintained reader
 relation, not the machine-derived <code>lean.ref</code> graph. Per AGENTS.md it is the
-signal every ordering metric is computed from, and #4673 left it to the owner on
+signal every ordering metric is computed from, and <a href="https://github.com/litlfred/qou/issues/4673">#4673</a> left it to the owner on
 the same grounds. This bean is the diagnosis; the edge-direction calls are the
 owner's.</p>
 <p>Reproduce: parse <code>detangler-no-dependency-cycle</code> evidence out of
 <code>folio/quantum-observable-universe/**/*.qa.json</code>, split each chain on <code>-></code>,
 build the digraph, run Tarjan for SCCs with more than one node.</p>
-<p>Closed post-merge: landed on origin/main in PR #9342 (74429fd5f00).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9342">PR #9342</a> (74429fd5f00).</p>
 
 
 </section>

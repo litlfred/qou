@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>COMPLETED 2026-08-19 (PR pending). Two rounds:</p>
-<p>Round 1 (PR #5148, merged): fixed the <code>hecke gram --q</code> doc comment, which
+<p>Round 1 (<a href="https://github.com/litlfred/qou/pull/5148">PR #5148</a>, merged): fixed the <code>hecke gram --q</code> doc comment, which
 claimed the muon default while the code returned <code>gram::Q_0</code> (proton).</p>
 <p>Round 2 (this branch): the round-1 audit was INCOMPLETE and said so wrongly --
 it concluded 'no production muon literal remains' because it grepped only the
@@ -1231,7 +1231,7 @@ truth: q_parameter.py. This must match' directly above a literal that did not.</
 <ul>
 <li>h9_beta.rs:389 printed 'z = 1/(q^1/2+q^-1/2)' (convention C, excised
 2026-08-09) while computing convention D q^3/(q^2+1) -- 23% mislabel.</li>
-<li>pyhecke/gram.py banner said 'STILL DIVERGENT ... Tracked as qou-m7py'
+<li>pyhecke/gram.py banner said 'STILL DIVERGENT ... Tracked as <a href="../qou-m7py/">qou-m7py</a>'
 while _native_ok() in the same file reported it resolved+enabled.</li>
 </ul>
 <p>Output re-verified (not blind substitution): all 5 binaries run before/after,

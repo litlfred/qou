@@ -1216,15 +1216,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while establishing whether the <code>Q0_FLIP: 2</code> red in
-<code>scripts/precision-gates.sh</code> was mine (it is not — see below). It nearly
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> was mine (it is not — see below). It nearly
 misled me into "fixing" a witness that is correct.</p>
 <h2>The finding</h2>
 <p><code>qou_substrate.witness._q0_value_for_anchor("muon")</code> now returns</p>
 <pre><code>1.109978595642739046681795129380001752700065561029011556974045769999095
 </code></pre>
-<p>read from <code>computations/q-pinning-50-digit.witness.json</code>. That is the
+<p>read from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a>. That is the
 <strong>CODATA-2022 lepton-tower derivation</strong>. It was set deliberately by
-<code>fca08de7d29</code> (2026-08-22): <em>"muon anchor -> CODATA 2022 (owner ruling):
+<a href="https://github.com/litlfred/qou/commit/fca08de7d29"><code>fca08de7d29</code></a> (2026-08-22): <em>"muon anchor -> CODATA 2022 (owner ruling):
 derive it, stop the self-certification"</em>.</p>
 <p><strong>AGENTS.md has not caught up.</strong> Its §"q₀ anchor convention" and the
 <code>muon_pin_three_values_probe.py</code> note still describe</p>
@@ -1251,7 +1251,7 @@ reading was that the <em>audit's</em> expectation looked questionable, since it
 disagreed with the documented canonical pin. That was backwards: the
 audit is right and the document is stale.</p>
 <p>The two live flips are the tail of an in-progress, owner-sanctioned drain
-(<code>cfe73b8eb5f</code>, 2026-08-28, <em>"re-run the flip producers at the derived
+(<a href="https://github.com/litlfred/qou/commit/cfe73b8eb5f"><code>cfe73b8eb5f</code></a>, 2026-08-28, <em>"re-run the flip producers at the derived
 anchor — Q0_FLIP 83 -> …"</em>), not new breakage:</p>
 <table>
 <thead>
@@ -1277,8 +1277,8 @@ anchor — Q0_FLIP 83 -> …"</em>), not new breakage:</p>
 </tr>
 </tbody>
 </table>
-<p>Neither is touched by any branch of mine. Last touched by <code>ce4eb6b3ba0</code>
-and <code>bc8131bd58e</code> respectively, both other sessions.</p>
+<p>Neither is touched by any branch of mine. Last touched by <a href="https://github.com/litlfred/qou/commit/ce4eb6b3ba0"><code>ce4eb6b3ba0</code></a>
+and <a href="https://github.com/litlfred/qou/commit/bc8131bd58e"><code>bc8131bd58e</code></a> respectively, both other sessions.</p>
 <h2>What to do</h2>
 <p>Not a code change. The decision is <strong>which text in AGENTS.md to correct
 and how far to go</strong>, and it belongs to the owner because AGENTS.md is the
@@ -1306,9 +1306,9 @@ superseded value canonical — which cost this session about twenty minutes
 and one wrong intermediate conclusion.</p>
 <hr>
 <h2>2026-09-03 — CLOSED. Fixed by someone else, four days ago.</h2>
-<p>Re-measured on <code>main</code> (<code>d502ed06ce9</code>). <strong>The condition this bean describes no
+<p>Re-measured on <code>main</code> (<a href="https://github.com/litlfred/qou/commit/d502ed06ce9"><code>d502ed06ce9</code></a>). <strong>The condition this bean describes no
 longer exists</strong>, and had already stopped existing before anyone read the bean.</p>
-<p><code>fffa742dce8</code> — <em>"correct(muon): the anchor was already migrated — my ruling
+<p><a href="https://github.com/litlfred/qou/commit/fffa742dce8"><code>fffa742dce8</code></a> — <em>"correct(muon): the anchor was already migrated — my ruling
 block described a tree state false since 2026-08-28"</em> — relabelled every site.
 Measured now:</p>
 <pre><code>grep -c 'frozen canonical pin' AGENTS.md   ->  0

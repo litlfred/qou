@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T15:19:39Z">2026-08-10 15:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while re-verifying PR #4913 (2026-08-10, branch
+<p>Found while re-verifying <a href="https://github.com/litlfred/qou/pull/4913">PR #4913</a> (2026-08-10, branch
 <code>claude/stalled-prs-wrap-up-uja5th</code>).</p>
 <p><code>content/.../QOU/MathlibExt/EndBaseChange.lean</code> imports
 <code>Mathlib.Algebra.Module.LinearMap.Polynomial</code> directly. That olean is <strong>absent</strong>
@@ -1238,7 +1238,7 @@ cache does not make you able to fill its own holes.</p>
 <ul>
 <li>Read <code>does not exist</code> on a <strong>Mathlib</strong> module as a cache gap. Do not report
 the file under test as failing to compile.</li>
-<li>The H4 cone is missing from this same cache branch (see <code>qou-x64l</code>), so this
+<li>The H4 cone is missing from this same cache branch (see <a href="../qou-x64l/"><code>qou-x64l</code></a>), so this
 is not an isolated hole.</li>
 </ul>
 <p>Next step: re-seed the cache branch from a build that includes the missing
@@ -1246,12 +1246,12 @@ modules, or record the covered module set alongside the tarball so a restoring
 agent can tell up front what is not in it.</p>
 <h2>2026-08-10 — quantified, and the blocked verification is now DONE</h2>
 <p><strong>The gap is 58%, not "a module".</strong> At the pinned rev
-(<code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>) Mathlib has <strong>6996</strong> modules;
+(<a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a>) Mathlib has <strong>6996</strong> modules;
 <code>lake-cache/qou-v4-24-0-new</code> carries <strong>2970</strong>. <strong>4026 absent.</strong> The seed captures
 the import cone QOU needed at seed time, so any file importing outside it hits
 <code>object file ... does not exist</code>.</p>
 <p><strong><code>EndBaseChange.lean</code> now verifies.</strong> This was the concrete cost of the gap — a
-file merged in #4913 that no one had checked. Cloned Mathlib sources at the
+file merged in <a href="https://github.com/litlfred/qou/issues/4913">#4913</a> that no one had checked. Cloned Mathlib sources at the
 pinned rev (github egress works; the cache ships oleans only, so it cannot fill
 its own holes), built the missing cone, and ran it:</p>
 <ul>
@@ -1259,9 +1259,9 @@ its own holes), built the missing cone, and ran it:</p>
 <li><code>#print axioms QOU.MathlibExt.endBaseChangeEquiv</code> → <code>[propext, Classical.choice, Quot.sound]</code></li>
 <li>same for <code>endBaseChangeEquiv_tmul</code></li>
 </ul>
-<p>So #4913's own reported verification is confirmed independently. Closing the
+<p>So <a href="https://github.com/litlfred/qou/issues/4913">#4913</a>'s own reported verification is confirmed independently. Closing the
 gap took <strong>13 modules, 0 failures</strong> against 46 of its cone already present.</p>
-<p><strong>Delivered instead of a re-seed:</strong> <code>scripts/build-missing-oleans.py</code> — walks the
+<p><strong>Delivered instead of a re-seed:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-missing-oleans.py"><code>scripts/build-missing-oleans.py</code></a> — walks the
 import graph from a target and builds bottom-up only what is absent. A re-seed
 would push a 2.1 GB tarball to a load-bearing infra branch to add 13 modules,
 and would go stale the next time anyone imports outside the new cone; the script
@@ -1280,7 +1280,7 @@ the machine that had them. Caught by the script's self-check, not by review.</li
 demand — instead record the covered module set alongside the tarball so a
 restoring agent can see the 58% up front rather than discovering it as a
 mystery build error.</p>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
 <p><strong>Completed.</strong> The restored <code>lake-cache/qou-v4-24-0</code> now carries <code>Mathlib/Algebra/Module/LinearMap/Polynomial.olean</code> (checked after a fresh restore, 3631 mathlib oleans).</p>
 
 

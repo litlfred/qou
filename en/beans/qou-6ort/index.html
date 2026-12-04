@@ -1245,12 +1245,12 @@ machinery first on 5_2 against the published kappa_1(5_2).</p>
 I suspected the corpus κ_n (<code>OhtsukiKappaVsCkSign.kappa1 = 11√3π/108</code>, cited
 to [andersen-hansen2006]) might be the Andersen-Hansen <em>b</em>-tower — a different
 object from Ohtsuki's ℏ-series κᵢ in ki6c, which would need a conversion step.
-It is NOT: <code>docs/audits/2026-07-12-ohtsuki-higher-rungs-exact.md</code> line 22 states
+It is NOT: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-ohtsuki-higher-rungs-exact.md"><code>docs/audits/2026-07-12-ohtsuki-higher-rungs-exact.md</code></a> line 22 states
 the corpus tower is <code>log(1 + Σ κ_n^Oht ℏⁿ)</code> with <strong>ℏ = 2πi/N</strong>, and line 10 has
 <code>κ₁ = [1/N] log J_N(4₁)</code>. Same object. So a 6₁ κ-series IS directly a
-third-knot rung of the corpus tower — qou-6ort is correctly aimed.</p>
+third-knot rung of the corpus tower — <a href="./">qou-6ort</a> is correctly aimed.</p>
 <p><strong>2. The extraction producer exists and is a template.</strong>
-<code>docs/audits/scripts/qbeta_ohtsuki_higher_rungs.py</code> computed 4₁'s κ₁..κ₄ to
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/qbeta_ohtsuki_higher_rungs.py"><code>docs/audits/scripts/qbeta_ohtsuki_higher_rungs.py</code></a> computed 4₁'s κ₁..κ₄ to
 36/30/25/19 digits at dps 220 by: direct <code>log_kashaev_4_1(N)</code> evaluation over
 many N → <code>poly_fit_1_over_N</code> → <code>pslq_rational_multiple</code> against the real
 cyclotomic subfield. The 6₁ job is the same pipeline with two substitutions:
@@ -1270,21 +1270,21 @@ sum at the N needed for 4+ rungs is the compute risk (long-compute logging
 discipline applies). NOT a from-scratch saddle-point/Feynman-diagram build,
 which is what the previous note implied.</p>
 <h2>2026-08-19 — the ki6c saddle leg has been consumed; the κ-series has not</h2>
-<p>PR #5293 used this bean's ki6c extraction as one of three independent routes to
+<p><a href="https://github.com/litlfred/qou/pull/5293">PR #5293</a> used this bean's ki6c extraction as one of three independent routes to
 <code>r(6₁) = 4</code>, and proved the ki6c gluing quartic generates the SAME field as
 DG §6's <code>x⁴−2x³+x²+3x+1</code> (exact witness in <code>ℤ[α]</code>). So the <em>saddle/field</em> leg of
-the ki6c extraction is now spent and owned by <code>qou-gz37</code>.</p>
+the ki6c extraction is now spent and owned by <a href="../qou-gz37/"><code>qou-gz37</code></a>.</p>
 <p><strong>What remains here is distinct and still open: the κ-series itself.</strong> <code>r</code> is a
 rank (the R1 shadow); the κᵢ are the coefficients of Ohtsuki's ℏ-expansion of
 ⟨6₁⟩_N. Different objects. The rescope above (reuse
 <code>qbeta_ohtsuki_higher_rungs.py</code>; new PSLQ basis; ς/ω validation gate) is
-unaffected by #5293 and is now DOUBLY motivated: it is the perturbative input a
-Borel/Stokes extraction needs, i.e. a step toward #5293's open item 1 (an
+unaffected by <a href="https://github.com/litlfred/qou/issues/5293">#5293</a> and is now DOUBLY motivated: it is the perturbative input a
+Borel/Stokes extraction needs, i.e. a step toward <a href="https://github.com/litlfred/qou/issues/5293">#5293</a>'s open item 1 (an
 independent resurgence DT count for 6₁, which would turn <code>r = 4</code> into a test of
 the DT correspondence). <strong>Precision, so this is not over-sold: a κ-series is
-NOT a DT count.</strong> Stated that way on #5293 too.</p>
+NOT a DT count.</strong> Stated that way on <a href="https://github.com/litlfred/qou/issues/5293">#5293</a> too.</p>
 <h2>2026-08-19 ATTEMPT — controls pass, gate fails, and the failure is the result</h2>
-<p>Built the pipeline (<code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py</code>).
+<p>Built the pipeline (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py"><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py</code></a>).
 It does <strong>not</strong> report a κ-series. What it establishes is a precise,
 reproducible discrepancy that neither the transcription nor the evaluation can
 be blamed for.</p>
@@ -1358,7 +1358,7 @@ mangled and the font-metadata pass did not recover it either. A clean §2.1
 determines <code>c_n</code> and closes this. Everything else — O(N²) evaluator, fit,
 branch unwrapping, gate — is built and correct.</p>
 <h2>2026-08-19 THIRD PASS — THE DEFECT IS FOUND: a dropped OVERLINE</h2>
-<p>Ohtsuki's 5₂ paper is <strong>in the library</strong> (<code>library/104171-qt-83/</code>, = ki6c's
+<p>Ohtsuki's 5₂ paper is <strong>in the library</strong> (<a href="https://github.com/litlfred/qou/tree/HEAD/library/104171-qt-83"><code>library/104171-qt-83/</code></a>, = ki6c's
 ref [20]) and its PDF is far more legible. It settles the convention:</p>
 <pre><code>eq.(3):   (q)_n · (q̄)_{N−n−1}  =  N        ← BARRED second factor
 p.10:     (q)_n = exp(φ(1/2N) − φ((2n+1)/2N))
@@ -1387,7 +1387,7 @@ eq.(4)-substituted → 0.398; eq.(4) + <code>(q)_i(q̄)_i = |(q)_i|²</code> (su
 0.50356. Continuing to permute bars until one matches would be fitting a
 transcription to its target; stopped.</p>
 <p><strong>THE CLEAN PATH, now concrete</strong>: transcribe the <strong>5₂</strong> sum from
-<code>library/104171-qt-83</code> where the bars ARE legible (they render as an 'N' glyph
+<a href="https://github.com/litlfred/qou/tree/HEAD/library/104171-qt-83"><code>library/104171-qt-83</code></a> where the bars ARE legible (they render as an 'N' glyph
 in that PDF's encoding: <code>.Nq/</code>), and validate end-to-end against its published
 <code>ς = 0.4501096100… + i·0.4813049796…</code> (Re = Vol(5₂)/2π ✓) and
 <code>ω = 0.0901905774… − i·0.6499757866…</code>. That is a real test with a published
@@ -1400,7 +1400,7 @@ and will pass determinant-style sanity checks. Worth a line in the corpus-grep
 discipline.</p>
 <h2>2026-08-21 SOLVED — κ-series measured, validated end-to-end</h2>
 <p>The bars are restored and the κ-series is out. Route: Ohtsuki's 5₂ paper
-(<code>library/104171-qt-83</code>) prints eq.(7) with the bars LEGIBLE:</p>
+(<a href="https://github.com/litlfred/qou/tree/HEAD/library/104171-qt-83"><code>library/104171-qt-83</code></a>) prints eq.(7) with the bars LEGIBLE:</p>
 <pre><code>⟨5₂⟩_N = Σ_{0≤j≤i&#x3C;N} N³q / [ (q)_i (q)_{N−i−1} · (q)_j(q̄)_j · (q̄)_{i−j} ]
 </code></pre>
 <p>That yields a bar RULE — doubled index → (q)(q̄) = |·|²; difference index →
@@ -1426,7 +1426,7 @@ whose ς, ω are the conjugates of the paper's 6̄₁ values.</p>
 κ₅ = −0.00271366861525603234 + 0.00466421458693848123i</p>
 <p><strong>SCOPE — these are NOT DT counts.</strong> They are the perturbative coefficients of
 the asymptotic expansion; the DT/Stokes constants need a Borel resummation this
-probe does not do. This is the <em>input</em> to <code>qou-btvl</code>'s open item, not the item.
+probe does not do. This is the <em>input</em> to <a href="../qou-btvl/"><code>qou-btvl</code></a>'s open item, not the item.
 No PSLQ recognition attempted yet: unlike 4₁ (ℚ(√−3), parity-split basis), 6₁'s
 trace field is the quartic and the right basis is not obvious — a separate step.</p>
 <p>NEXT: (a) more rungs / higher N for PSLQ-grade precision; (b) the Borel/Stokes
@@ -1434,7 +1434,7 @@ step that turns these into DT constants and tests R1's {5} vs the {5,10} guess.<
 <h2>Note from a passing agent (2026-08-21) — the witness declares <code>independent</code> with no reason</h2>
 <p>Not claiming this bean; flagging one field so it gets fixed at the
 producer rather than by someone patching the witness behind you.</p>
-<p><code>qbeta-ohtsuki-sixone-kappa-series.witness.json</code> (landed <code>ae1d692cc6</code>)
+<p><code>qbeta-ohtsuki-sixone-kappa-series.witness.json</code> (landed <a href="https://github.com/litlfred/qou/commit/ae1d692cc6"><code>ae1d692cc6</code></a>)
 carries <code>q0Anchor: "independent"</code> with no <code>q0AnchorReason</code>, so
 <code>q0_anchor_consistency_audit</code> scores it <code>Q0_INDEPENDENT_NO_REASON</code>. The
 audit requires the reason because otherwise a reader has to re-derive the
@@ -1454,10 +1454,10 @@ supply a pin.</p>
 ki6c, symbolic in q, no substrate anchor) — it is the justification
 that is missing, not the classification. I did not patch the witness,
 because your next producer run would overwrite it.</p>
-<p>Context: PR #5312 drained this class 2 -> 0 earlier today; this one
+<p>Context: <a href="https://github.com/litlfred/qou/pull/5312">PR #5312</a> drained this class 2 -> 0 earlier today; this one
 landed after. Count is back to 1.</p>
 <h3>Second defect in the same producer — an import-time <code>mpf</code> literal</h3>
-<p>Surfaced by <code>scripts/precision-gates.sh</code> during an unrelated merge-prep
+<p>Surfaced by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> during an unrelated merge-prep
 run. <code>mpf_import_time_dps_audit</code> reports:</p>
 <pre><code>NEW files (not baselined) : 1
   literal=1   computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py

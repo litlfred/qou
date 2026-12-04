@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T16:21:57Z">2026-08-14 16:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1222,12 +1222,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The coupling</h2>
 <p><code>tools/hecke-engine/src/gram.rs</code> <strong>is</strong> convention D already. Per the banner in
-<code>tools/pyhecke/python/pyhecke/gram.py</code> (lines 44–130), it survives convention
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>tools/pyhecke/python/pyhecke/gram.py</code></a> (lines 44–130), it survives convention
 D's degeneracy <strong>only because</strong> it still carries the pre-2026-05-19
 <code>TR_M[5] = z^3</code> bug that the Python side fixed.</p>
 <p>So the Rust bug is not independently fixable: correcting <code>TR_M[5]</code> is expected
 to make the Gram form singular in the native path too, exactly as it is in the
-Python path. The two must be planned together with <code>qou-w8zz</code> (D1(b), invert
+Python path. The two must be planned together with <a href="../qou-w8zz/"><code>qou-w8zz</code></a> (D1(b), invert
 <code>G</code> on the quotient <code>H_3/rad</code>).</p>
 <p><strong>Do not "just fix the Rust bug."</strong> That is the trap this bean exists to name.</p>
 <h2>Live split, and a caveat on where it was measured</h2>
@@ -1236,9 +1236,9 @@ Python path. The two must be planned together with <code>qou-w8zz</code> (D1(b),
 <li><code>pyhecke_native</code> → <code>markov_z(q0) = 0.6126880371464652</code> = <strong>convention D</strong></li>
 <li><code>pyhecke.gram.z</code> → <code>0.4993203341836945</code> = <strong>convention C</strong></li>
 </ul>
-<p>and <code>tests/test_gram_values.py:50</code> <em>pins</em> the C value deliberately.</p>
+<p>and <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_gram_values.py#L50"><code>tests/test_gram_values.py:50</code></a> <em>pins</em> the C value deliberately.</p>
 <p><strong>Caveat — not reproduced in this container.</strong> The session that took over
-PR #4928 (2026-08-14) found <code>pyhecke_native</code> <strong>not installed</strong>
+<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> (2026-08-14) found <code>pyhecke_native</code> <strong>not installed</strong>
 (<code>ModuleNotFoundError</code>). So the split above is not currently observable here,
 and <code>build_atom_nf</code> / <code>atom_per_generator_volumes</code> fall back to the pure-Python
 path. Anyone picking this up should first record whether the native wheel is
@@ -1254,13 +1254,13 @@ module, which is worse than the stale convention held consistently.</p>
 and returns entries to 7.6e15 with <code>||G @ G_INV − I|| = 1.64</code>.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-w8zz</code> — D1(b), the Python-side quotient inverse. Same repair.</li>
-<li><code>qou-fu8c</code> — the <code>a_K</code> LP dual degenerating under D. Third instance of the
+<li><a href="../qou-w8zz/"><code>qou-w8zz</code></a> — D1(b), the Python-side quotient inverse. Same repair.</li>
+<li><a href="../qou-fu8c/"><code>qou-fu8c</code></a> — the <code>a_K</code> LP dual degenerating under D. Third instance of the
 same shape (the <code>ℓ(λ) ≥ 3</code> blocks are the radical under D).</li>
-<li><code>qou-j6il</code> — a Rust binary returning convention C while its source read D.</li>
+<li><a href="../qou-j6il/"><code>qou-j6il</code></a> — a Rust binary returning convention C while its source read D.</li>
 </ul>
-<h2>Update 2026-08-14 — the coupling is PROVED, not asserted (PR #5025)</h2>
-<p><code>computations/probes/gram_radical_exact_probe.py</code>. The banner's claim was that
+<h2>Update 2026-08-14 — the coupling is PROVED, not asserted (<a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram_radical_exact_probe.py"><code>computations/probes/gram_radical_exact_probe.py</code></a>. The banner's claim was that
 the Rust mirror "survives the degeneracy <strong>only because</strong> it still carries the
 pre-2026-05-19 <code>TR_M[5] = z^3</code> bug". Decided by building the same <strong>exact</strong>
 Gram (rational arithmetic, no floating point) with each value of <code>TR_M[5]</code>:</p>
@@ -1304,9 +1304,9 @@ TR_M[5]  Rust    z³      = 0.2299948980341014     -66.72 %
 error is precisely what has been holding the form non-degenerate.</p>
 <h2>What this changes for the plan</h2>
 <p>The repair now has its projector in closed form (from the same probe, under
-<code>qou-w8zz</code>): the radical is spanned by the q-antisymmetriser
-<code>Σ_w (−1/q)^ℓ(w) T_w</code>. So both sides — <code>pyhecke/gram.py</code> and
-<code>hecke-engine/src/gram.rs</code> — need the same quotient construction, and it is
+<a href="../qou-w8zz/"><code>qou-w8zz</code></a>): the radical is spanned by the q-antisymmetriser
+<code>Σ_w (−1/q)^ℓ(w) T_w</code>. So both sides — <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs"><code>hecke-engine/src/gram.rs</code></a> — need the same quotient construction, and it is
 explicit rather than numerically extracted.</p>
 <p>Sequencing follows: fix <code>TR_M[5]</code> and adopt the quotient <strong>together</strong>, in one
 change, on both sides. Fixing the trace alone lands a singular Gram in the
@@ -1316,7 +1316,7 @@ the compiled wheel's live behaviour was not measured — only the mathematics it
 implements. Anyone picking this up should record whether the wheel is present,
 since the observable split is conditional on it.</p>
 <h2>Update 2026-08-15 — Python side has LANDED; crate re-read; one prior claim corrected</h2>
-<p><code>pyhecke.gram</code> and <code>pyhecke.trace_formal</code> are now convention D (PR #5055).
+<p><code>pyhecke.gram</code> and <code>pyhecke.trace_formal</code> are now convention D (<a href="https://github.com/litlfred/qou/pull/5055">PR #5055</a>).
 That makes this bean the last split, and it is now <em>guarded</em> rather than
 merely noted: <code>build_atom_nf</code> / <code>atom_per_generator_volumes</code> REFUSE to
 dispatch to the native wheel (<code>_native_ok()</code> raises), because with Python
@@ -1377,7 +1377,7 @@ is a <em>separate</em> defect from the trace rule — do not let fixing one impl
 the other is done.</p>
 <h3>Reference implementation to port against</h3>
 <ul>
-<li><code>tools/pyhecke/python/pyhecke/gram.py</code> — <code>TR_M</code>, <code>RADICAL</code>, <code>G_PINV</code>,
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>tools/pyhecke/python/pyhecke/gram.py</code></a> — <code>TR_M</code>, <code>RADICAL</code>, <code>G_PINV</code>,
 <code>gram_quotient_inverse()</code>, and <code>gram_inverse()</code> raising <code>NotImplementedError</code>.</li>
 <li><code>tools/pyhecke/tests/test_gram_values.py::test_gram_determinant_is_exactly_zero_over_Q</code>
 — the exact-ℚ rank/determinant test. Worth mirroring in Rust: a float64
@@ -1392,10 +1392,10 @@ determinant (3.998e-17) cannot distinguish singular from tiny, so an
 <li><code>Q_0</code> → proton pin; update <code>z_at_q0_matches_python</code>.</li>
 <li>Radical + quotient inverse exposed; no 6×6 inverse.</li>
 <li>Exact-rational (not f64) test asserting rank 5 / det 0.</li>
-<li>Remove the <code>_native_ok()</code> guard in <code>pyhecke/gram.py</code> and its three
+<li>Remove the <code>_native_ok()</code> guard in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> and its three
 tests in <code>test_gram_values.py</code>, restoring the native speedup.</li>
 </ol>
-<h2>2026-08-15 (2) — my own definition-of-done above was WRONG; PR #5069</h2>
+<h2>2026-08-15 (2) — my own definition-of-done above was WRONG; <a href="https://github.com/litlfred/qou/pull/5069">PR #5069</a></h2>
 <p>The 5-step "definition of done" I wrote earlier today treated this as a
 port. It is not. Reading the prior agent's decline note in <code>gram.rs</code> and
 measuring the consumers, <strong>that decline was correct</strong> and this bean
@@ -1414,7 +1414,7 @@ consumers before removal), this one has a live downstream family:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>pyhecke-native/src/lib.rs:50</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/pyhecke-native/src/lib.rs#L50"><code>pyhecke-native/src/lib.rs:50</code></a></td>
 <td>exposed as a pyfunction</td>
 </tr>
 <tr>
@@ -1448,10 +1448,10 @@ consumers before removal), this one has a live downstream family:</p>
 swapped under the same key. Owner decision.</p>
 <h3>Why the Q_0 re-pin is separately gated</h3>
 <p>Measured: <strong>53</strong> <code>certificate-*.json</code>, <strong>657</strong> files carrying the muon
-literal. AGENTS.md posture for this (bean <code>tnjb</code>) is "do not
+literal. AGENTS.md posture for this (bean <a href="../tnjb/"><code>tnjb</code></a>) is "do not
 mass-regenerate" without scoped sign-off. The prior agent's note said the
 same. Not taken.</p>
-<h3>What PR #5069 landed instead (additive, non-breaking)</h3>
+<h3>What <a href="https://github.com/litlfred/qou/pull/5069">PR #5069</a> landed instead (additive, non-breaking)</h3>
 <p><code>trace_weights_markov</code>, <code>gram_from_weights</code>, <code>gram_matrix_markov</code>,
 <code>gram_radical</code>, <code>gram_quotient_inverse</code> — correct objects, 16 cargo tests,
 including a cross-language check against <code>numpy.linalg.pinv</code> (1e-9) run at
@@ -1466,21 +1466,21 @@ dualisation for the seven consumers.</li>
 <code>det_at_q0_convention_d</code> and <code>gram_first_row_matches_trace_weights</code>.</li>
 <li>Migrate the seven consumers to the quotient inverse under a NEW key.</li>
 <li>Rebuild <code>pyhecke_native</code>; only THEN remove the <code>_native_ok()</code> guard in
-<code>pyhecke/gram.py</code> and its three tests.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> and its three tests.</li>
 </ol>
-<h3>Related regression found while scoping this (fixed in #5055)</h3>
+<h3>Related regression found while scoping this (fixed in <a href="https://github.com/litlfred/qou/issues/5055">#5055</a>)</h3>
 <p>Two producers build their Gram from <code>pyhecke.gram.TR_M</code> and call
 <code>np.linalg.inv</code> themselves — which does NOT raise on the singular D Gram
 (entries 7.6e15, ‖G@inv − I‖ = 4.14). Guarded by
 <code>pyhecke.gram.safe_inverse()</code>.</p>
 <h2>2026-08-15 (3) — Q_0 DONE; trace flip measured</h2>
-<p><strong>Q_0 re-pin: owner-approved and landed</strong> (PR #5069). muon
+<p><strong>Q_0 re-pin: owner-approved and landed</strong> (<a href="https://github.com/litlfred/qou/pull/5069">PR #5069</a>). muon
 1.1099785955541805 → proton 1.1099785827513808. <code>markov_z(Q_0)</code> is now
 bit-identical to <code>pyhecke.gram.z</code>. 183 cargo tests pass; one pinned
 determinant moved by 2.28e-8, consistent with the 1.15e-8 q shift.</p>
 <p><strong>53 certificates NOT regenerated</strong> — they record a superseded anchor and
 nothing enforces them (no test cross-checks a committed certificate against
-the live Q_0). That is the <code>tnjb</code> mass-migration and still needs its own
+the live Q_0). That is the <a href="../tnjb/"><code>tnjb</code></a> mass-migration and still needs its own
 sign-off.</p>
 <h3>Measured impact of the remaining flip (<code>z³</code> → <code>h·z² + z</code>)</h3>
 <table>
@@ -1517,7 +1517,7 @@ via <code>pyhecke_native.gram_inverse</code>.</li>
 <li><strong>Python-witness-fed</strong> (inverting a singular D Gram):
 <code>borromean-axial-coupling.py</code>, <code>delta_lambda_master_formula_h3_probe.py</code>,
 <code>bound_state_observable_validator.py</code>, <code>audit_frobenius_pairing.py</code>.
-Guarded by <code>safe_inverse</code> in #5055.</li>
+Guarded by <code>safe_inverse</code> in <a href="https://github.com/litlfred/qou/issues/5055">#5055</a>.</li>
 </ul>
 <p>Do not describe all five as "broken by the z³ bug" — only the first is.</p>
 <h3>Remaining</h3>
@@ -1529,7 +1529,7 @@ Guarded by <code>safe_inverse</code> in #5055.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — BOTH divergences this bean names were resolved on 2026-08-15, ONE DAY after its last substantive update (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 — BOTH divergences this bean names were resolved on 2026-08-15, ONE DAY after its last substantive update (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>This bean's premise is <em>"the Rust bug is not independently fixable … <strong>Do not
 'just fix the Rust bug.'</strong> That is the trap this bean exists to name."</em> That
 premise is <strong>overtaken</strong>, and the reason it went unnoticed is a one-day miss:
@@ -1560,14 +1560,14 @@ and 4 — rebuild <code>pyhecke_native</code> and drop the <code>_native_ok()</c
 regenerate the 53 certificates (marked <code>[OWNER/tnjb]</code>). <code>pyhecke_native</code> is not
 installed in this container, which is the same caveat this bean already records
 for the C/D split measurement, so the live split is still not observable here.</p>
-<p><strong>Correction of my own, made the same hour:</strong> in the <code>qou-cdx1</code> re-audit append
+<p><strong>Correction of my own, made the same hour:</strong> in the <a href="../qou-cdx1/"><code>qou-cdx1</code></a> re-audit append
 I listed this bean as <em>"measurably satisfied"</em> on the strength of a single
 grepped line (<code>gram.rs:138</code>). That was too fast and it is retracted — the
-headline bug is fixed, the bean is not. Retracted on <code>qou-cdx1</code> as well. It is
+headline bug is fixed, the bean is not. Retracted on <a href="../qou-cdx1/"><code>qou-cdx1</code></a> as well. It is
 an instance of exactly the hazard the re-audit's own status doc warns about: a
 path- or line-level match tests whether a <em>file</em> still carries a defect, not
 whether a <em>bean's claim</em> is closed.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>See the dedicated 2026-10-10 append: both divergences it names were resolved
 2026-08-15, ONE DAY after its last substantive update, but Remaining items 3-4
 (rebuild <code>pyhecke_native</code>, drop the <code>_native_ok()</code> guard; regenerate the 53
@@ -1579,7 +1579,7 @@ the hour.</p>
 <p>This bean's standing caveat was that <code>pyhecke_native</code> had never been present in
 the container that judged it, so the live split was "not observable here". It is
 now observed. Built with <code>bash scripts/build-pyhecke-native.sh</code> on <code>main</code>
-<code>fbc1f5f580</code> (pyhecke-native 0.9.0, Python 3.13), then compared at the proton
+<a href="https://github.com/litlfred/qou/commit/fbc1f5f580"><code>fbc1f5f580</code></a> (pyhecke-native 0.9.0, Python 3.13), then compared at the proton
 pin <code>q0 = pyhecke.gram.q0</code>:</p>
 <table>
 <thead>
@@ -1618,7 +1618,7 @@ pin <code>q0 = pyhecke.gram.q0</code>:</p>
 <td><code>True</code> — the self-check passes, native path ENABLED</td>
 </tr>
 <tr>
-<td><code>tools/pyhecke/tests/test_gram_values.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_gram_values.py"><code>tools/pyhecke/tests/test_gram_values.py</code></a></td>
 <td>24 passed, 1 skipped (the wheel-absent test, by design)</td>
 </tr>
 <tr>
@@ -1627,7 +1627,7 @@ pin <code>q0 = pyhecke.gram.q0</code>:</p>
 </tr>
 </tbody>
 </table>
-<p>The test file needs <code>computations/substrate</code> on <code>PYTHONPATH</code> for <code>hecke_core</code>;
+<p>The test file needs <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate</code></a> on <code>PYTHONPATH</code> for <code>hecke_core</code>;
 without it three tests fail with <code>ModuleNotFoundError</code>, which is an environment
 fact, not a defect.</p>
 <p>So Remaining items 1–3 of the 2026-08-15 (3) list are done and now verified
@@ -1638,7 +1638,7 @@ in f64 at <code>atol 1e-9</code>; it cannot see a divergence below that.</p>
 <p><strong>Live remainder: the 51 <code>tools/hecke-engine/certificate-*.json</code></strong> (the bean
 says 53; 51 is the hecke-engine set, the other 2 are under <code>_deprecated/</code>). Their
 <code>*_f64</code> fields were evaluated at the literal <code>1.10998</code> (1277 ppb from proton).
-<code>scripts/reanchor_certificates.py</code> dry run, same commit:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/scripts/reanchor_certificates.py"><code>scripts/reanchor_certificates.py</code></a> dry run, same commit:</p>
 <ul>
 <li>22 re-anchorable (exact Laurent polynomial in the file; the stored f64
 reproduces from it, then re-evaluates at proton),</li>
@@ -1648,10 +1648,10 @@ file on two anchors),</li>
 <li>16 skipped (no exact polynomial; these need their generator re-run).</li>
 </ul>
 <p>Writing the 22 is not done. It needs the owner's sign-off per the
-mass-regeneration posture (<code>tnjb</code>), and it is the only thing keeping this bean
+mass-regeneration posture (<a href="../tnjb/"><code>tnjb</code></a>), and it is the only thing keeping this bean
 open. Consumers found by grep are the v9/v10/v11 binaries and <code>_deprecated/</code>
 scripts only, so no paper-facing number reads these fields.</p>
-<h2>2026-10-10 — after #7606 merged: the 12 BLOCK files are convention C</h2>
+<h2>2026-10-10 — after <a href="https://github.com/litlfred/qou/issues/7606">#7606</a> merged: the 12 BLOCK files are convention C</h2>
 <p>The 22 re-anchorable certificates landed on <code>main</code> (574778dcd2). Of the 29
 left (12 BLOCK, 1 KEEP, 16 SKIP), the 12 BLOCK carry a <code>tr_markov_f64</code> the
 script called "no exact source". Measured: <code>v9.rs</code> computes it as
@@ -1673,12 +1673,12 @@ is not multiplicative in length (<code>tr(σ₀σ₁σ₀) = h·z² + z</code>, 
 <code>gram.rs</code> <code>TR_M[5]</code> defect, at every length). Matching the committed value
 under that rule identifies the formula; it does not make it a trace.</p>
 <p><strong>Second finding.</strong> 34 of the 35 v9 certificates (all stamped at eight
-2026-04-05 commits, <code>62d305e</code> …) were built with the pre-fix n-n crossing
+2026-04-05 commits, <a href="https://github.com/litlfred/qou/commit/62d305e"><code>62d305e</code></a> …) were built with the pre-fix n-n crossing
 <code>t⁴σ + t − t³</code>, which is not ∝ <code>σ⁻¹ = σ − h</code> under v9's own <code>σ² = hσ + 1</code>.
 Their exact polynomials carry odd t-powers; the current crossing gives none.
-Only 40Ar (<code>1b1b1d5</code>) is on the fixed crossing. So the 22 fields re-anchored
-in #7606 evaluate a mis-built element. Consumers: <code>fsh-guts</code> deprecated only.</p>
-<p><strong>Derivation.</strong> <code>computations/probes/v9_markov_trace_convention_d_probe.py</code>
+Only 40Ar (<a href="https://github.com/litlfred/qou/commit/1b1b1d5"><code>1b1b1d5</code></a>) is on the fixed crossing. So the 22 fields re-anchored
+in <a href="https://github.com/litlfred/qou/issues/7606">#7606</a> evaluate a mis-built element. Consumers: <code>fsh-guts</code> deprecated only.</p>
+<p><strong>Derivation.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/v9_markov_trace_convention_d_probe.py"><code>computations/probes/v9_markov_trace_convention_d_probe.py</code></a>
 builds the full crossing product exactly in the T_w basis of H_A(q), takes the
 Ocneanu trace with z formal, then sets <code>z = q³/(q²+1)</code> at the proton pin, ÷2^pn.
 Independent check: equals v9's own per-word dump (new <code>V9_DUMP_ELEM</code> env var)
@@ -1725,8 +1725,8 @@ coefficient for coefficient for 4H, 5He, 5Li, 8Be, 8Li.</p>
 A > 12 certificate and v9's own 10B/10Be/12B runs strip mid-construction,
 so the stored object is not a product. No certificate data changed; what to
 do with the corpus is put to the owner.</p>
-<h2>2026-10-11 (2) — v9 computes the trace; the 35 are regenerated (#7686, merged)</h2>
-<p>Owner picks on #7685: delete <code>tr_markov_f64</code>, keep the old version on
+<h2>2026-10-11 (2) — v9 computes the trace; the 35 are regenerated (<a href="https://github.com/litlfred/qou/issues/7686">#7686</a>, merged)</h2>
+<p>Owner picks on <a href="https://github.com/litlfred/qou/issues/7685">#7685</a>: delete <code>tr_markov_f64</code>, keep the old version on
 fsh-guts, and have v9 compute the real trace. Done, and merged as 33d54fd71b.</p>
 <ul>
 <li><code>tr_markov_f64</code> / <code>tr_markov_cleared</code> / <code>tr_markov_denom_power</code> are gone from
@@ -1744,7 +1744,7 @@ probe to 1e-60 relative. The other 23 record why (stripped, so not the
 product).</li>
 <li>All 35 v9 certificates are regenerated with the current crossing at the
 proton pin. F_Pauli moved by up to three orders of magnitude (8H 0.81 → 1397);
-word counts grew from A to as many as 23263 (13N). So the 22 fields #7606
+word counts grew from A to as many as 23263 (13N). So the 22 fields <a href="https://github.com/litlfred/qou/issues/7606">#7606</a>
 re-anchored are superseded.</li>
 </ul>
 <p><strong>Still open, so the bean stays <code>todo</code>:</strong> the 16 non-v9 certificates
@@ -1757,13 +1757,13 @@ here (12B).</p>
 <ul>
 <li><code>hecke-modular</code> (v11) evaluated at a local literal <code>1.10998</code> while recording
 <code>gram::Q_0</code>. Fixed, and all 15 hecke-crt / hecke-modular certificates are
-regenerated at the proton pin (<code>4he-crt</code> carries residues only). Issue #7717.</li>
+regenerated at the proton pin (<code>4he-crt</code> carries residues only). <a href="https://github.com/litlfred/qou/issues/7717">Issue #7717</a>.</li>
 <li><strong>Finding:</strong> for builds that strip words mid-construction, <code>f_pauli</code>
 depends on the strip threshold, not only on the nucleus. Measured on 11B:
 0.31 / 0.89 / 2.92 / 2.80 / 9.25 / 31.9 / 81.4 at thresholds
 1e3 / 5e3 / 1e4 / 2e4 / 5e4 / 1e5 / 2e5. The old 11B/12C/14N/16O
 certificates recorded no argv, so their threshold cannot be recovered.</li>
-<li><strong>Trace for A ≥ 9:</strong> <code>computations/probes/markov_trace_two_row_tower_probe.py</code>.
+<li><strong>Trace for A ≥ 9:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_trace_two_row_tower_probe.py"><code>computations/probes/markov_trace_two_row_tower_probe.py</code></a>.
 Under convention D only two-row shapes carry weight,
 <code>y_(n-k,k) = [n-2k+1]_q / [2]_q^n</code>, so the trace is a sum of two-row
 seminormal characters built up the Hecke tower (Gelfand–Tsetlin basis,
@@ -1792,7 +1792,7 @@ bits, q0 from its 50-digit string, rayon over columns (4 threads). Self-checks a
 16O: 71 s wall (Python: ~48 min). Throughput ~6e7 factor-applications/s on 4 threads;
 projected 19F ≈ 1.4 h, 20Ne ≈ 6 h. Runs launched; results to follow.</p>
 <h2>2026-10-12 — follow-up (3): Yang–Baxter / R-matrix structure for A = 40. FINDINGS ONLY, no result.</h2>
-<p>Probe <code>computations/probes/v9_element_ybe_structure_probe.py</code>, 5/5, exact sympy over Q(q), no float.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/v9_element_ybe_structure_probe.py"><code>computations/probes/v9_element_ybe_structure_probe.py</code></a>, 5/5, exact sympy over Q(q), no float.</p>
 <ul>
 <li><strong>B1 Baxterisation (holds).</strong> All three v9 factors are the Jones-Baxterised R-matrix
 <code>R(x) = xσ − x⁻¹σ⁻¹</code> up to scalars: pp = lim x⁻¹R(x) (x→∞), nn = lim −xR(x) (x→0), pn = −iR(i).</li>
@@ -1812,8 +1812,8 @@ column work <code>L·Catalan(A)</code> ≈ 780 × 2.6e21. No route to A = 40 was
 v9 element <em>as constructed</em>; whether a strand-labelled element (a modelling change, owner's call)
 would be integrable is untested.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-15: "docs(pyhecke-native): native gram path ENABLED — qou-m7py resolved"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8378">#8378</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-15: "docs(pyhecke-native): native gram path ENABLED — <a href="./">qou-m7py</a> resolved"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

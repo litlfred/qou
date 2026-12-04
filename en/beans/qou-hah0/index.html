@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:30:50Z">2026-08-30 09:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:43Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The gate defect — FIXED in this branch</h2>
-<p><code>scripts/precision-gates.sh</code> carries a preflight block whose stated purpose is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> carries a preflight block whose stated purpose is
 <em>"an unimportable dependency is NOT a red gate"</em>, with a 2026-08-09 measurement in
 its own comments showing four of five REDs vanishing once <code>mpmath</code> was installed.
 <strong>It checks exactly one module: <code>mpmath</code>.</strong> That is not enough and the same failure
 recurred.</p>
-<p>MEASURED 2026-08-30 on <code>main</code> <code>86a708a4250</code>, container with <code>mpmath</code> present and
+<p>MEASURED 2026-08-30 on <code>main</code> <a href="https://github.com/litlfred/qou/commit/86a708a4250"><code>86a708a4250</code></a>, container with <code>mpmath</code> present and
 <code>qou_substrate</code> absent — 8 blocking REDs, exit 1. Installing <code>qou_substrate</code>
 <strong>alone</strong> took it to 6: <code>mpf(&#x3C;float>) source</code> and <code>mixed mpf/f64 -> serializer</code>
 were <strong>phantoms</strong>, dying on <code>ModuleNotFoundError</code> before examining anything.</p>
@@ -1261,11 +1261,11 @@ Corpus counters at this run: <code>Q0_ANCHOR_MISSING 1617</code>, <code>Q0_AUDIT
 output names the mechanism and an existing bean: the stamp is written only
 <code>if _a in ("muon", "proton")</code>, so an <code>ambiguous</code> entry resolves and is then
 <strong>discarded</strong>; 19 stems are declared ambiguous, 9 of their witnesses unstamped.
-<strong>Bean <code>qou-fl0a</code> already owns this</strong> — do not open a second one.</p>
+<strong>Bean <a href="../qou-fl0a/"><code>qou-fl0a</code></a> already owns this</strong> — do not open a second one.</p>
 </li>
 <li>
 <p><strong>float64-padding ratchet</strong> — 4 fields in
-<code>computations/option-e-phase1-gram-h6.witness.json</code>, e.g.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/option-e-phase1-gram-h6.witness.json"><code>computations/option-e-phase1-gram-h6.witness.json</code></a>, e.g.
 <code>data.h3.blocks.3.w0_det</code> <em>claims</em>
 <code>1.36755183695138526900336728431284427642822265625…</code> and <em>really</em> carries
 <code>1.3675518369513853</code>. A genuine precision defect: float64 dressed as 50-digit.
@@ -1305,11 +1305,11 @@ environment stamp from this container's versions.</li>
 <p>Item 1 warned <em>"do not assume the witness is wrong: AGENTS.md gives the canonical
 muon pin as 1.1099785955573347…, which matches the witness, not the audit's
 expectation."</em> <strong>That is wrong, and so was the AGENTS.md line it leaned on.</strong></p>
-<p>The muon anchor was migrated to CODATA 2022 in <code>fca08de7d29</code> (2026-08-28,
+<p>The muon anchor was migrated to CODATA 2022 in <a href="https://github.com/litlfred/qou/commit/fca08de7d29"><code>fca08de7d29</code></a> (2026-08-28,
 <em>'derive it, stop the self-certification'</em>), on the owner's <strong>2026-08-22</strong> ruling —
-six days before I wrote that warning. Measured on main <code>3a919ad14fe</code>:</p>
+six days before I wrote that warning. Measured on main <a href="https://github.com/litlfred/qou/commit/3a919ad14fe"><code>3a919ad14fe</code></a>:</p>
 <ul>
-<li><code>computations/q-pinning-50-digit.witness.json</code> = <code>1.109978595642739046681795129380001752700065561029011556974045769999095</code> (C, not A)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> = <code>1.109978595642739046681795129380001752700065561029011556974045769999095</code> (C, not A)</li>
 <li><code>muon_pin_stored_vs_live_gate.py</code>: stored vs live gap <strong>0.0 ppb</strong>, 0.0 sigma</li>
 <li><code>q0_anchor_consistency_audit.py</code>: <strong>Q0_FLIP = 1</strong>, <code>hadron-knot-table.witness.json</code>, still carrying A</li>
 </ul>
@@ -1322,26 +1322,26 @@ atom before its own timeout kills it. Claim it as its own bean with a real
 compute budget; do not attempt it in an idle pass.</p>
 <h2>Merged from this bean's diagnosis (all on main)</h2>
 <ul>
-<li><code>2b768409987</code> — the preflight defect itself (PR #6160): per-module dep check
+<li><a href="https://github.com/litlfred/qou/commit/2b768409987"><code>2b768409987</code></a> — the preflight defect itself (<a href="https://github.com/litlfred/qou/pull/6160">PR #6160</a>): per-module dep check
 <ul>
 <li>hints; the 4 phantom REDs are gone.</li>
 </ul>
 </li>
-<li><code>ba4c0cf3e1a</code> — red #3 float64-padding (PR #6176): the <code>dim == 1</code> branch in
+<li><a href="https://github.com/litlfred/qou/commit/ba4c0cf3e1a"><code>ba4c0cf3e1a</code></a> — red #3 float64-padding (<a href="https://github.com/litlfred/qou/pull/6176">PR #6176</a>): the <code>dim == 1</code> branch in
 <code>gram_matrix_seminormal_h6.py</code> kept a float64 round trip the general branch
 had lost. <strong>CLEARED.</strong></li>
-<li><code>6209615ecf6</code> — red #4 raw-float64 (PR #6182): both regressed producers
+<li><a href="https://github.com/litlfred/qou/commit/6209615ecf6"><code>6209615ecf6</code></a> — red #4 raw-float64 (<a href="https://github.com/litlfred/qou/pull/6182">PR #6182</a>): both regressed producers
 drained to <strong>0</strong> raw floats. <strong>Ratchet green. CLEARED.</strong></li>
 </ul>
-<p><strong>Reds still open: 2, 5, 6</strong> (anchor-refill ratchet — owned by <code>qou-fl0a</code>;
+<p><strong>Reds still open: 2, 5, 6</strong> (anchor-refill ratchet — owned by <a href="../qou-fl0a/"><code>qou-fl0a</code></a>;
 q0-value drift ratchet; witness scriptFile provenance, 1 unnamed witness).
 Red 1 is diagnosed but blocked on the long compute above.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8345">#8345</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): preflight check (#6160, 2b768409987), float64-padding (#6176), raw-float64 (#6182/#9303), hadron-knot-table deprecation (#9104, 17f014416ed), and q0-anchor/drift ratchets (#9293, #9302) all green (exit 0 in precision-gates.sh).</p>
+<p>Verified on origin/main (acb646cc6fe): preflight check (<a href="https://github.com/litlfred/qou/issues/6160">#6160</a>, 2b768409987), float64-padding (<a href="https://github.com/litlfred/qou/issues/6176">#6176</a>), raw-float64 (<a href="https://github.com/litlfred/qou/issues/6182">#6182</a>/#9303), hadron-knot-table deprecation (<a href="https://github.com/litlfred/qou/issues/9104">#9104</a>, 17f014416ed), and q0-anchor/drift ratchets (<a href="https://github.com/litlfred/qou/issues/9293">#9293</a>, <a href="https://github.com/litlfred/qou/issues/9302">#9302</a>) all green (exit 0 in precision-gates.sh).</p>
 
 
 </section>

@@ -1232,7 +1232,7 @@ closing it. Measured, not argued.</p>
 <p><code>KeystoneBalancedRibbon.lean</code> carries <code>twist</code>, <code>twist_isIso</code>, <code>twist_unit</code>,
 <code>twist_naturality</code>, <code>twist_tensor</code> — and <strong>no dual-compatibility field</strong>. Grep
 for <code>twist_dual</code>: empty. So what landed is <strong>balanced, not ribbon</strong>.</p>
-<p><code>KeystonePivotalSpherical.lean</code> factors <code>rtqd</code> into two named inputs:
+<p><code>KeystonePivotalSpherical.lean</code> factors <a href="../rtqd/"><code>rtqd</code></a> into two named inputs:
 <code>hTransport</code> (pivotal transport) and <code>hSpherical</code> (sphericality). Its only
 unconditional proof of the second is <code>leftQDim_eq_qDimObj_of_symmetric</code> — the
 <strong>symmetric</strong> case, which the framework calls the classical limit.</p>
@@ -1240,7 +1240,7 @@ unconditional proof of the second is <code>leftQDim_eq_qDimObj_of_symmetric</cod
 <em>ribbon</em>, not from balanced alone. So the twist as merged does not supply
 <code>hSpherical</code> in the braided case.</p>
 <h3>Why this is the useful answer rather than a disappointment</h3>
-<p><code>rtrb</code>'s own note already names the missing piece: <em>"Next: the dual-
+<p><a href="../rtrb/"><code>rtrb</code></a>'s own note already names the missing piece: <em>"Next: the dual-
 compatibility ribbon axiom (theta_{X</em>}=(theta_X)<em>) + connect to qDimObj
 conjugation symmetry."</em> That was written 2026-08-02 and is precisely the field
 this trace independently arrives at from the mass side.</p>
@@ -1248,7 +1248,7 @@ this trace independently arrives at from the mass side.</p>
 closing it has a traced consumer: <code>dim_q</code> feeds <code>G⁻¹</code> feeds the mass chain.
 That makes it the highest-value next Lean item on this surface.</p>
 <h3>Scope (a) — what this does NOT claim</h3>
-<p>It does <strong>not</strong> claim that closing <code>rtqd</code> improves any <em>number</em>. The chain above
+<p>It does <strong>not</strong> claim that closing <a href="../rtqd/"><code>rtqd</code></a> improves any <em>number</em>. The chain above
 is a <strong>correctness/consistency</strong> dependency: <code>qDim_conj</code> is currently an
 unproved input that the Gram-inverse formula's derivation leans on. Improving
 <code>m_p</code> or the <code>Δ_λ</code> binding magnitude is a separate question, and nothing here
@@ -1262,12 +1262,12 @@ laundering rules exist to catch.</p>
 <li>Add <code>twist_dual</code> to <code>BalancedCategory</code>, promoting it to a genuine
 <code>RibbonCategory</code>.</li>
 <li>Derive <code>hSpherical</code> from it in the braided case.</li>
-<li>Discharge <code>rtqd</code>'s <code>qDim_conj</code> — which then no longer needs <code>hTransport</code> as
+<li>Discharge <a href="../rtqd/"><code>rtqd</code></a>'s <code>qDim_conj</code> — which then no longer needs <code>hTransport</code> as
 a bare hypothesis either, if the pivotal transport also follows.</li>
 </ol>
-<p>Coordinate with <code>rtrb</code> (in-progress since 2026-08-02, stale) before starting.</p>
+<p>Coordinate with <a href="../rtrb/"><code>rtrb</code></a> (in-progress since 2026-08-02, stale) before starting.</p>
 <h2>2026-08-17 — HANDOFF: RibbonCategory landed; hSpherical is the next proof, NOT started</h2>
-<p><code>RibbonFromBalanced.lean</code> (PR #5262, <code>244f3cf8</code>) has <code>RibbonCategory = BalancedCategory + twist_dual</code>, stated <strong>and inhabited</strong> (<code>ribbonOfSymmetric</code>,
+<p><code>RibbonFromBalanced.lean</code> (<a href="https://github.com/litlfred/qou/pull/5262">PR #5262</a>, <a href="https://github.com/litlfred/qou/commit/244f3cf8"><code>244f3cf8</code></a>) has <code>RibbonCategory = BalancedCategory + twist_dual</code>, stated <strong>and inhabited</strong> (<code>ribbonOfSymmetric</code>,
 lean-direct exit 0).</p>
 <h3>What remains, precisely</h3>
 <p><code>KeystonePivotalSpherical</code> needs <code>hSpherical : leftQDim X = qDimObj X</code>. The two
@@ -1312,10 +1312,10 @@ accuracy — is still untouched and lives in the <code>Δ_λ</code> magnitude an
 ladder, neither of which this arc reaches.
 updated_at: 2026-08-18T15:59:31Z</h2>
 <h2>ANSWERED: no for precision, yes for percent-level systematics (2026-08-18)</h2>
-<p><code>computations/ribbon_framing_ladder_scale_probe.py</code> +
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ribbon_framing_ladder_scale_probe.py"><code>computations/ribbon_framing_ladder_scale_probe.py</code></a> +
 <code>ribbon-framing-ladder-scale.witness.json</code> (2 assertions, both pass).</p>
 <h3>The setup</h3>
-<p>The balancing twist wired onto QuantumUniverse (qou-pkf3) forces
+<p>The balancing twist wired onto QuantumUniverse (<a href="../qou-pkf3/">qou-pkf3</a>) forces
 <code>theta_V = q^{1/2} . id_V</code> on the defining representation. Because that is a
 SCALAR, a framing T on a mass-carrying object contributes exactly one factor</p>
 <pre><code>weight(T) = theta^T = q^{T/2},   T integer
@@ -1353,13 +1353,13 @@ percent-scale systematic. Either way the answer to Q1 is unchanged.</p>
 <h3>Verdict for this bean</h3>
 <p>The ribbon axioms CANNOT close the mass/binding precision gaps. They CAN move a
 result at the percent level, so a mis-set framing is a percent-scale systematic
-rather than a ppb-scale knob. The L2 work stays where qou-rwhj put it: the
-convention-D re-derivation (qou-cds1), not the ribbon layer.</p>
+rather than a ppb-scale knob. The L2 work stays where <a href="../qou-rwhj/">qou-rwhj</a> put it: the
+convention-D re-derivation (<a href="../qou-cds1/">qou-cds1</a>), not the ribbon layer.</p>
 <p>Scope (b) on the exclusion -- it rests on a proved invariant (theta scalar =>
 weight is q^{T/2} with T integer) plus arithmetic, not on a failed search.
 Scope (a) on the Q2 identification, which is an observation awaiting a ruling.</p>
 <h2>Follow-up: can T = 0 be PROVED?  No -- and that is itself a theorem</h2>
-<p><code>QOU/StandardModel/FramingIsAChoice.lean</code> -- lean-direct exit 0, no sorry /
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/FramingIsAChoice.lean"><code>QOU/StandardModel/FramingIsAChoice.lean</code></a> -- lean-direct exit 0, no sorry /
 axiom / native_decide, #print axioms [propext] (+ Quot.sound on the two
 Fin-indexed ones).</p>
 <pre><code>framing_unobservable_iff_trivial_twist
@@ -1393,7 +1393,7 @@ the choice visible as a choice.</p>
 stalled-claim rule.</p>
 <p><strong>The handoff's blocker no longer holds.</strong> It said hSpherical 'needs several intermediate
 lemmas — at minimum a twist-vs-ev/coev compatibility and a slide lemma — and is a session of
-work'. Those slide lemmas now exist, landed today in PR #5848 (<code>bfdedc68e6</code>):</p>
+work'. Those slide lemmas now exist, landed today in <a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a> (<a href="https://github.com/litlfred/qou/commit/bfdedc68e6"><code>bfdedc68e6</code></a>):</p>
 <ul>
 <li><code>QOU.MathlibExt.braiding_slide_cap_right</code> / <code>_left</code> — a strand crossing ANY cap
 <code>c : A ⊗ B ⟶ 𝟙</code> can be pushed off it at the cost of braiding past each leg separately.
@@ -1405,7 +1405,7 @@ braiding rather than deleting one.</li>
 <p>That last is likely the load-bearing one here: the goal is to relate <code>(β_ X Xᘁ).hom</code> to
 <code>(β_ Xᘁ X).inv</code> under the coev/ev sandwich, i.e. exactly a difference of one braiding
 across a cap.</p>
-<p><strong>Also newly available</strong>, from #5848/#5859/#5860:</p>
+<p><strong>Also newly available</strong>, from <a href="https://github.com/litlfred/qou/issues/5848">#5848</a>/#5859/#5860:</p>
 <ul>
 <li><code>rightDualIso_swap_tensor</code> — two dual structures differ by the inverse monodromy.</li>
 <li><code>PivotalCategory</code> now carries monoidality (<code>pivotor_tensor</code>), and <code>pivotalOfRibbon</code>

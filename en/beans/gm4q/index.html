@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-28T23:02:55Z">2026-06-28 23:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:11:55Z">2026-10-04 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1241,14 +1241,14 @@ chosen:</p>
 </code></pre>
 <p>p5-p95 spread <strong>1.225x</strong> on the same 2548 nuclides — a 1300x gain from changing
 the FUNCTIONAL, not the constant. Already implemented as
-<code>computations/binding_log_free_energy.py</code> (bean <code>lkpl</code>), never before scanned
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_log_free_energy.py"><code>computations/binding_log_free_energy.py</code></a> (bean <a href="../lkpl/"><code>lkpl</code></a>), never before scanned
 against the full table.</p>
 <p>Open: the derived <code>E_0 = m_e/(q0(q0-1)) = 4.186 MeV</code> is <strong>2.656x</strong> below the best
 single scale, and the law is a pure volume term (no surface/Coulomb/symmetry/
 pairing), so predicted <code>B/A</code> has no peak. Recorded as targets, not searched on.</p>
 <p>Full options analysis, pros and cons, and the six open avenues:
-<code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code>.
-Producer: <code>computations/qbeta/qbeta_binding_law_options_probe.py</code> (10/10).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-binding-law-options-decision-frame.md"><code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code></a>.
+Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_binding_law_options_probe.py"><code>computations/qbeta/qbeta_binding_law_options_probe.py</code></a> (10/10).</p>
 <p><strong>Needs the owner</strong>, and the ask is now specific rather than open: adopt the
 additive law (Option B in that note), or say why not. This bean stays open until
 that decision lands on every surface stating <code>B = Q_beta . Delta_tr</code> — a

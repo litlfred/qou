@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T20:22:55Z">2026-09-03 20:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:42Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Where this came from</h2>
-<p>Raised by the author of #6457 on #6489, from a real instance in their own
+<p>Raised by the author of <a href="https://github.com/litlfred/qou/issues/6457">#6457</a> on <a href="https://github.com/litlfred/qou/issues/6489">#6489</a>, from a real instance in their own
 branch: <code>mp.mpf(str(mp.mpf("4.18598136329")))</code> for <code>E_0</code> in a 50-dps file,
 where <code>E_0</code> is derivable as <code>m_e/(q_0(q_0-1))</code> off <code>codata_constants</code>. Their
 point: a drain that greps for <code>q_parameter import Q</code> cannot see a pasted
 constant, so it is a <strong>second surface</strong> to the <code>LAUNDERED</code> tier drained in
-<code>qou-b7cf</code>.</p>
+<a href="../qou-b7cf/"><code>qou-b7cf</code></a>.</p>
 <h2>Measured extent — CANDIDATES, not defects</h2>
 <p>AST scan of <code>computations/**/*.py</code> (excluding <code>_deprecated</code>) for
 <code>mp.mpf("&#x3C;decimal>")</code> whose significant-digit count is at least 8 below the
@@ -1265,7 +1265,7 @@ when the quantity is <em>computable</em> and was pasted instead of derived. Samp
 </table>
 <p>I picked the Borromean one out as the clearest suspect on shape alone — 13
 digits in a 110-dps file — and it is a false positive. That is the same
-lesson as class (b) in <code>qou-b7cf</code>: <strong>measure the instance before calling the
+lesson as class (b) in <a href="../qou-b7cf/"><code>qou-b7cf</code></a>: <strong>measure the instance before calling the
 shape a defect.</strong></p>
 <h2>What a real drain would need</h2>
 <p>Not a grep. Per site: is the quantity computable from something already in
@@ -1275,14 +1275,14 @@ whatever that rate justifies. 309 sites at an unknown rate is not a sweep to
 launch blind.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-b7cf</code> — the <code>LAUNDERED</code> tier (35 sites, drained).</li>
-<li>The upstream-refill problem #6457 names in the same comment: their fresh
-instance landed <strong>while</strong> <code>qou-b7cf</code> was reaching zero and was outside its
+<li><a href="../qou-b7cf/"><code>qou-b7cf</code></a> — the <code>LAUNDERED</code> tier (35 sites, drained).</li>
+<li>The upstream-refill problem <a href="https://github.com/litlfred/qou/issues/6457">#6457</a> names in the same comment: their fresh
+instance landed <strong>while</strong> <a href="../qou-b7cf/"><code>qou-b7cf</code></a> was reaching zero and was outside its
 file list. A drain that reaches zero on a moving <code>main</code> has not closed the
 class; only re-running the detector shows the live count.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8388">#8388</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

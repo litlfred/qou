@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T12:02:10Z">2026-09-04 12:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:05:00Z">2026-11-28 16:05 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened 2026-09-04 from <code>qou-oooq</code>. Small, cheap, and everything in the type-two
+<p>Opened 2026-09-04 from <a href="../qou-oooq/"><code>qou-oooq</code></a>. Small, cheap, and everything in the type-two
 result hangs on it.</p>
 <h2>The problem</h2>
 <p><code>the_asymmetry_term_lives_at_vassiliev_type_two_probe</code> reads binding as
@@ -1249,10 +1249,10 @@ the sign-dependent half.</li>
 make symmetric nuclei least bound, which is a falsification rather than a
 caveat.</li>
 </ul>
-<h2>ANSWERED 2026-09-12 (PR #7223) — the question is EMPTY for the corpus's functional</h2>
-<p>Audit: <code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code>.
+<h2>ANSWERED 2026-09-12 (<a href="https://github.com/litlfred/qou/pull/7223">PR #7223</a>) — the question is EMPTY for the corpus's functional</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-graded-binding-sign-convention.md"><code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code></a>.
 Lean: <code>QOU/Mass/GradedBindingFunctionalPairTerm.lean</code> (sorry-free, generic ring).
-Probe: <code>computations/probes/graded_binding_sign_convention_probe.py</code> (21/21).</p>
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/graded_binding_sign_convention_probe.py"><code>computations/probes/graded_binding_sign_convention_probe.py</code></a> (21/21).</p>
 <p><strong>What the corpus fixes.</strong> Every binding law the corpus carries is a LOGARITHM of
 a trace: the live law <code>B = E_0 log(tr_free/tr_atom)</code> (owner ruling 2026-09-04
 Option B + 2026-09-05 <code>E_0</code>; <code>binding_log_free_energy.py</code>;
@@ -1275,7 +1275,7 @@ h-series):</strong> second difference in Z of <code>[h^2] prod</code> is 4 at ev
 <code>c_2/c_0 = (N-Z)^2/2 + (5-A)/8</code> reproduced exactly.</p>
 <p><strong>Valley scan at q_0 (argmax_Z, A = 3..12):</strong> live log-ratio law: endpoint
 (Z = 1) at every A, no valley. <code>-c_2/c_0</code> alone: interior maximum at N = Z for
-A = 4..12 (the qou-oooq valley); <code>+c_2/c_0</code> alone: endpoint — the sign turns the
+A = 4..12 (the <a href="../qou-oooq/">qou-oooq</a> valley); <code>+c_2/c_0</code> alone: endpoint — the sign turns the
 valley into a hill; resummed bare product either sign: monotone. So the valley
 of the type-two result belongs to a functional the corpus does not read binding
 with, under a sign nothing derives.</p>
@@ -1300,7 +1300,7 @@ type-two sign is computed, mixed across Z. Whether the PRODUCTION accumulator
 unmeasured — it exceeded 300 s at (2,2) here and was killed. That is the next
 measurement; nothing changes if it stays unmeasured, since the live law is the
 total-trace log and no dashboard row reads the UIC for a valley.</p>
-<p>Also settled here, for <code>qou-eqwg</code>'s open item: there is NO non-commutativity
+<p>Also settled here, for <a href="../qou-eqwg/"><code>qou-eqwg</code></a>'s open item: there is NO non-commutativity
 inside a generator (the transfer matrices <code>[[ch+d, c],[c, d]]</code> commute exactly —
 regular representation of a commutative algebra); what is non-multiplicative
 inside a generator is the two-branch state sum when two INTERFACE letters share
@@ -1315,8 +1315,8 @@ report argmax_Z per A; compare against the UIC-shaped single-block rows
 of the probe.</li>
 </ul>
 <hr>
-<h2>2026-09-12 — the last leg: the UIC per-block log, measured (PR #7230)</h2>
-<p>PR #7223 answered the headline question — the <code>+c_k / -c_k</code> sign is EMPTY for
+<h2>2026-09-12 — the last leg: the UIC per-block log, measured (<a href="https://github.com/litlfred/qou/pull/7230">PR #7230</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/7223">PR #7223</a> answered the headline question — the <code>+c_k / -c_k</code> sign is EMPTY for
 every product-additive functional, so the live binding law <code>E0*log(tr_free/tr_atom)</code>
 cannot carry the pair term whatever sign it takes. It left one item: the third
 possibility this bean's own checklist named, <code>B_lambda = m_e H_q(lambda) u_lambda (ln|tr M_lambda| - ln d_lambda)</code> -- a LOG, and a log of a SINGLE Wedderburn block,
@@ -1368,10 +1368,10 @@ would be choosing a functional.</p>
 <h3>Status</h3>
 <p>The bean's three checklist items are all discharged: the combination rule was
 read (it is a log, per-block, gated, with a resolvent); the sign question is
-empty for the additive class (#7223) and, for this non-additive one, is not a
+empty for the additive class (<a href="https://github.com/litlfred/qou/issues/7223">#7223</a>) and, for this non-additive one, is not a
 convention at all but a computed quantity whose forced component has the
 anti-valley sign. Nothing is wired; nothing is fitted; AME enters nowhere.</p>
-<h2>2026-09-12 — the Pass-2 sign gate's LP justification has no referent (qou-8urh, PR #7251)</h2>
+<h2>2026-09-12 — the Pass-2 sign gate's LP justification has no referent (<a href="../qou-8urh/">qou-8urh</a>, <a href="https://github.com/litlfred/qou/pull/7251">PR #7251</a>)</h2>
 <p>Relevant to this bean because the sign convention it tracks sits downstream of a
 gate whose <em>stated</em> derivation turns out not to hold.</p>
 <p>The owner ruled 2026-09-12 to drop the Pass-2 gate in
@@ -1398,13 +1398,13 @@ under a diagonal Wedderburn Gram (orthogonal projectors) CS decouples to
 <code>s_l * G_ll * x_l = 0</code>, in which the atom's traces do not appear at all
 (<code>complementarySlackness_diagonal_iff</code>). So whatever fixes the +c_k / -c_k
 convention, it is not LP duality on this program.</p>
-<p>Measured (<code>computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py</code>,
+<p>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py"><code>computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py</code></a>,
 mp.dps = 70, proton pin, convention D): the gate keeps 4 of 10 blocks at 2H
 (the only non-zero one is <code>(2,1,1)</code>) and 2 of 10 at 4He (<code>(2,2)</code>, <code>(3,1)</code>),
 while the LP's active set is 9 of 10 at every reachable target for both atoms.</p>
-<p>Audit: <code>docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md</code>. Stays OPEN — the
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md"><code>docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md</code></a>. Stays OPEN — the
 sign convention is untouched by this.</p>
-<h2>Cross-reference: the UIC resolvent cone is now mpf (2026-09-12, bean <code>qou-oiz3</code>, PR #7245)</h2>
+<h2>Cross-reference: the UIC resolvent cone is now mpf (2026-09-12, bean <a href="../qou-oiz3/"><code>qou-oiz3</code></a>, <a href="https://github.com/litlfred/qou/pull/7245">PR #7245</a>)</h2>
 <p>Owner directive "excise float64" of the same day. Every quantity this bean's
 sign question runs through — <code>C_lambda_resolvent_MeV</code>, <code>mu_lambda</code>, <code>s_*</code>,
 <code>rho_lambda</code>, and the per-atom gated/ungated totals — has moved, at the
@@ -1419,8 +1419,8 @@ in direction — only in the last digits.</p>
 <ul>
 <li>rho_lambda<code>is still float64-limited through THREE of its four factors, because</code>q_hook_product<code>/</code>q_factorial<code>/</code>wedderburn_weight<code>accumulate</code>mp.mpf(1) * q_int(k)<code>over the float64</code>q_int<code>— mpf-typed, float64-valued. Measured: 1.0212424e-15 at lambda = (2,2), against the 2.4946976e-16 that PR removed. So a sign-convention argument that turns on a difference smaller than ~1e-15 in</code>C_lambda` is not yet decidable by this code.</li>
 </ul>
-<h2>2026-09-12 — the block/producer mismatch this bean REPORTED is now RESOLVED (PR #7237, bean <code>qou-t6be</code>)</h2>
-<p>PR #7230 measured three divergences between <code>prop:unified-iterative-correction</code>
+<h2>2026-09-12 — the block/producer mismatch this bean REPORTED is now RESOLVED (<a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a>, bean <a href="../qou-t6be/"><code>qou-t6be</code></a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/7230">PR #7230</a> measured three divergences between <code>prop:unified-iterative-correction</code>
 and <code>hecke_core_legacy.unified_iterative_correction</code> and deliberately did not
 resolve them, because picking one would be choosing a functional. The owner then
 ruled, verbatim: <strong>"resolve functionals ... what lean provable"</strong>.</p>
@@ -1436,7 +1436,7 @@ structural, not editorial, and something had to move whatever the physics.</p>
 untouched and no number moves.</strong> A FOURTH was found by <code>qa-sweep proof-statement-integrity</code> firing on the fix: the block's own <code>.lean</code> sibling
 <code>stepDelta</code> carries <code>m_e * H_q * w_lambda</code>, a third scale matching neither of
 the producer's two.</p>
-<p><strong>One correction to this bean's own report.</strong> #7230's table ranks the omitted
+<p><strong>One correction to this bean's own report.</strong> <a href="https://github.com/litlfred/qou/issues/7230">#7230</a>'s table ranks the omitted
 q-Laplacian resolvent as the lesser divergence (<em>"a per-partition factor spanning
 ~100x"</em>) and the summation range as <em>"the serious one"</em>. Measured on the TOTALS
 rather than on the factor's range, that ordering is backwards: deleting <code>rho</code>
@@ -1445,23 +1445,23 @@ gate's own 4.6026535x / 3.4030381x. At A=4 the omission is ~2.9x the gate's
 effect.</p>
 <p><strong>What stays open:</strong> whether the gate belongs in the physics. The criterion shows
 it is underived and its stated justification false; it does NOT show it is wrong.
-<code>qou-sv7h</code> / <code>qou-brng</code>.</p>
-<p>Audit: <code>docs/audits/2026-09-12-uic-functional-resolution.md</code>.
-Probe: <code>computations/probes/uic_functional_resolution_probe.py</code> (16/16).</p>
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a> / <a href="../qou-brng/"><code>qou-brng</code></a>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-functional-resolution.md"><code>docs/audits/2026-09-12-uic-functional-resolution.md</code></a>.
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_functional_resolution_probe.py"><code>computations/probes/uic_functional_resolution_probe.py</code></a> (16/16).</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> (<code>ready: b3288da132ea8d0d185d184a5e18432c89e4858e</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8278">#8278</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <ul>
-<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10049</code> (<code>5105d1f2e24a896484ee26018075a2e7a52a8ae1</code>) and PR <code>#10051</code> (<code>claude/drain-zlra-binding-sign-and-c370-b3pe-20261128</code> @ <code>15586ea37bc4</code> -> <code>effc413854ae358bf6fd87b9691c1117b71de90a</code>, <code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10049"><code>#10049</code></a> (<a href="https://github.com/litlfred/qou/commit/5105d1f2e24a896484ee26018075a2e7a52a8ae1"><code>5105d1f2e24a896484ee26018075a2e7a52a8ae1</code></a>) and PR <a href="https://github.com/litlfred/qou/issues/10051"><code>#10051</code></a> (<code>claude/drain-zlra-binding-sign-and-c370-b3pe-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/15586ea37bc4"><code>15586ea37bc4</code></a> -> <a href="https://github.com/litlfred/qou/commit/effc413854ae358bf6fd87b9691c1117b71de90a"><code>effc413854ae358bf6fd87b9691c1117b71de90a</code></a>, <code>MISSING: 0</code>). Marked <code>completed</code>.</li>
 </ul>
 
 

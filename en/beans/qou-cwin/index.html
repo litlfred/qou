@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner-authorised 2026-08-16: <em>"bean up and start = express the ladder in h"</em>.
-Parent: <code>qou-cds1</code> (S1 of the convention ruling). Evidence for the decision is
-on PR #5210.</p>
+Parent: <a href="../qou-cds1/"><code>qou-cds1</code></a> (S1 of the convention ruling). Evidence for the decision is
+on <a href="https://github.com/litlfred/qou/pull/5210">PR #5210</a>.</p>
 <h2>Why (the reasons that survived measurement)</h2>
 <ul>
 <li><strong>Analyticity.</strong> <code>u ~ h^2</code>, so reverting <code>u -> h</code> needs <code>sqrt(u)</code> and the
@@ -1261,13 +1261,13 @@ rule <code>N >= log10(1/eps)/2.07 - 1</code>, whose <code>2.07</code> is <code>-
 <p><strong>T0 (FIRST, before any number moves) -- make the frame DECLARABLE.</strong>
 Add a <code>ladder_frame: "u" | "h"</code> field to every c_k-bearing witness and require
 it. This is the lesson from the convention C->D campaign, learned the hard
-way: PR #5210's own <code>--impact-vs-main</code> had to report <em>"0 of 12 declare
+way: <a href="https://github.com/litlfred/qou/pull/5210">PR #5210</a>'s own <code>--impact-vs-main</code> had to report <em>"0 of 12 declare
 <code>markov_convention</code>, so the count is a lower bound."</em> A migration whose
 artifacts do not declare their frame cannot be measured, only guessed at. Do
 NOT skip this step to get to the interesting part.</p>
 <p><strong>T1</strong> -- extract the h-frame rungs at both anchors; establish the h-ladder as
 a computed object with a witness, alongside (not replacing) the u-ladder.</p>
-<p><strong>T2</strong> -- registry: record the frame on every c_k row; pair with <code>qou-f09n</code>'s
+<p><strong>T2</strong> -- registry: record the frame on every c_k row; pair with <a href="../qou-f09n/"><code>qou-f09n</code></a>'s
 <code>c_2</code> / <code>\tilde c_2</code> naming so a reader can tell which coefficient in which
 frame.</p>
 <p><strong>T3</strong> -- re-derive the truncation-order rule in h and correct AGENTS.md
@@ -1280,7 +1280,7 @@ fit regardless of which variable it is written in. <code>alpha</code> remains un
 in both frames and this migration does not change that.</p>
 <hr>
 <h2>T0.5 VERIFIED (2026-08-16) — and it re-scopes this migration substantially</h2>
-<p>#5187's claim was flagged by the coordination sweep as "worth reconciling
+<p><a href="https://github.com/litlfred/qou/issues/5187">#5187</a>'s claim was flagged by the coordination sweep as "worth reconciling
 before T1". Checked. <strong>It is confirmed, and it is stronger than stated.</strong></p>
 <h3><code>c_4..c_7</code> are not zero — they are never computed</h3>
 <p><code>qbeta_ck_cache.py:139-146</code> extracts recursively:</p>
@@ -1356,7 +1356,7 @@ interpolation is easier to recognise as such when it is not dressed as a
 truncated series in a variable chosen to make it converge fast.</p>
 <h2>New follow-ups this surfaced</h2>
 <ul>
-<li><strong>AGENTS.md line 1062 is wrong on a second count</strong> (beyond <code>qou-f09n</code>'s
+<li><strong>AGENTS.md line 1062 is wrong on a second count</strong> (beyond <a href="../qou-f09n/"><code>qou-f09n</code></a>'s
 "PROVED Taylor-exact"): the convergent-series / truncation-order framing
 does not describe the producer. Owner sign-off needed — STRICT banner.</li>
 <li><strong><code>qbeta_ck_cache.py</code> emits 11 raw float64 fields</strong> (the run warns:
@@ -1365,7 +1365,7 @@ does not describe the producer. Owner sign-off needed — STRICT banner.</li>
 Pre-existing, not mine, worth its own bean.</li>
 </ul>
 <h2>Reconciled with main's red-team (e83e83ac9) — two extractors, both findings right</h2>
-<p>Main landed an adversarial audit of the same ladder (bean <code>qou-cds1</code>) while
+<p>Main landed an adversarial audit of the same ladder (bean <a href="../qou-cds1/"><code>qou-cds1</code></a>) while
 this branch was working. It says <em>"c_6/c_7 imposed in extraction
 (self-consistency); c_8 pattern breaks"</em>, which appears to contradict T0.5's
 "c_4..c_7 are never computed". Both are correct; there are <strong>two</strong> extractors:</p>
@@ -1408,7 +1408,7 @@ re-conditions the coefficients; it does not create information. The correct
 statement is only that the h rungs are better <em>conditioned</em> per index.</p>
 <p>This matters because it would have been the strongest-sounding argument for
 the migration, and it is unsound.</p>
-<h2>T2 DONE (2026-08-16, PR #5258) — Lean first, then the registry</h2>
+<h2>T2 DONE (2026-08-16, <a href="https://github.com/litlfred/qou/pull/5258">PR #5258</a>) — Lean first, then the registry</h2>
 <p>Per the owner's 'go carefully. lean formalize and prove first', the theorem was
 written BEFORE the registry rows it justifies, so the naming rests on a proof
 rather than on a symbolic run.</p>
@@ -1436,7 +1436,7 @@ recording the pass.  The real gate is scripts/run-validate.ts.</p>
 both need OWNER SIGN-OFF and are deliberately not started.</p>
 <h2>T3 + T4 DONE (2026-08-16, owner-authorised 'go t3 t4')</h2>
 <p>T3 -- AGENTS.md line 1062 banner corrected.  Three claims examined; the
-detailed record and the retraction are in qou-f09n.  Headline: only ONE of the
+detailed record and the retraction are in <a href="../qou-f09n/">qou-f09n</a>.  Headline: only ONE of the
 two halves the bean named was actually wrong ('PROVED'), 'Taylor-exact' is
 under-specified rather than false, and a third figure I expected to be stale
 turned out to be a normalisation difference and was LEFT ALONE.</p>
@@ -1475,7 +1475,7 @@ extracted c_3 muon    -2.02020024   &#x3C;- current
 superseded muon value -2.0097       &#x3C;- what 2.98% was computed against</p>
 <p>swing                        /|c_p|      /2
 CURRENT                     2.3748%   2.4571%
-STALE (pre-#1422 muon)      2.8803%   2.9801%   &#x3C;- the corpus's 2.88% and 2.98%</p>
+STALE (pre-<a href="https://github.com/litlfred/qou/issues/1422">#1422</a> muon)      2.8803%   2.9801%   &#x3C;- the corpus's 2.88% and 2.98%</p>
 <p>So 2.88% and 2.98% are ONE stale gap under two normalisations, exactly like the
 3.47%/3.35% pair for the proton gap and exactly like c_2 vs c-tilde_2.  Third
 instance of the same trap in this bean.</p>
@@ -1483,7 +1483,7 @@ instance of the same trap in this bean.</p>
 J_Hopf - hbar_q^2 = -2.00981718, because all three published percentages
 reproduced from it to 3 s.f.  A corpus grep killed it -- the corpus value is
 -2.00973976, a DIFFERENT object that agrees to four decimals (differs at
-7.7e-5), and one doc explicitly labels it 'muon-pin (stale, pre-#1422)'.  My
+7.7e-5), and one doc explicitly labels it 'muon-pin (stale, pre-<a href="https://github.com/litlfred/qou/issues/1422">#1422</a>)'.  My
 ORIGINAL 'plausibly pre-re-pin' flag was right and I talked myself out of it.
 The coincidence is now an explicit assertion in the probe so the next reader
 does not repeat it.</p>

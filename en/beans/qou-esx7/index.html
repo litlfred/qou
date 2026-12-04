@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-17T20:20:36Z">2026-07-17 20:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:30Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,20 +1221,20 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: A_ω monodromy datum — derive the odd-channel Stokes constant (Qβ/m_n/Δpn trio, 2/7→5/7)</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> Open. Note that "A_ω = 3" as certified is GGM's q→0 off-diagonal constant (eq 60). The "symmetry constant" form adds nothing (it is a tautology of the GGM sandwich).</p>
 <p>Evidence: Story with an empty body. Children and siblings: vr3q, l15q, fgte, dtd3. No result derives the odd-channel Stokes constant; see finding 2 for what "A_ω=3" actually is.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>Round 55 Implementation Progress (PR #8277)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Round 55 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8277">PR #8277</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8277">https://github.com/litlfred/qou/pull/8277</a> (head <code>8f4f568482d5a937ac700b4605cc7c48271faae8</code>, Commit 1 <code>0a62bee9d3e501101e220bcafa8c3a9fee1d0d25</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8277">https://github.com/litlfred/qou/pull/8277</a> (head <a href="https://github.com/litlfred/qou/commit/8f4f568482d5a937ac700b4605cc7c48271faae8"><code>8f4f568482d5a937ac700b4605cc7c48271faae8</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0a62bee9d3e501101e220bcafa8c3a9fee1d0d25"><code>0a62bee9d3e501101e220bcafa8c3a9fee1d0d25</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/QBeta/StokesMonodromyGGMSandwichAndTrivialFlatConnection.lean</code> (<code>ggm_unipotent_sandwich_invariance</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round55-tau-loop-markov-nucleon-stokes-monodromy.witness.json</code> (<code>scriptHash: 1de39a3b3d7c</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8277, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8277">#8277</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

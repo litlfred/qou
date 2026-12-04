@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T03:58:42Z">2026-09-06 03:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:03Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The situation, measured</h2>
-<p><code>7db032fb48</code> (owner ruling, bean <code>qou-hu1f</code>) changed <code>atom_braid_word_3A</code>'s
+<p><a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (owner ruling, bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>) changed <code>atom_braid_word_3A</code>'s
 default intra ordering <code>grouped -> borromean</code>. The <code>c1</code> probe never pinned the
 ordering, so it inherited the new default and now <strong>asserts against an object it
 no longer computes</strong> — 6 of 6 recorded mismatches on <code>main</code>:</p>
@@ -1231,7 +1231,7 @@ c1 = 0     vs recorded 9/4       (4He likewise)
 </code></pre>
 <p><code>c0</code> passes under BOTH orderings (1/8, 3/32) — the floor is ordering-invariant,
 the difference coefficient is not.</p>
-<h2>Why pinning to <code>grouped</code> does NOT work — the finding that closed #6874</h2>
+<h2>Why pinning to <code>grouped</code> does NOT work — the finding that closed <a href="https://github.com/litlfred/qou/issues/6874">#6874</a></h2>
 <p>The obvious containment (pin the probe to <code>grouped</code>) was implemented, verified,
 and <strong>abandoned</strong>. It makes the six <code>c1</code> assertions pass and then fails a
 different one:</p>
@@ -1239,12 +1239,12 @@ different one:</p>
   computed 22.8473    expected 0
 </code></pre>
 <p>That assertion exists to tie the probe's exact-Fraction pipeline to the
-production kernel <code>tr_m_atom_zn</code>. Production is now Borromean (via <code>qou-wdij</code>'s
-monotonicity dispatch, <code>818a244f13</code>). Pinning the probe to <code>grouped</code> therefore
+production kernel <code>tr_m_atom_zn</code>. Production is now Borromean (via <a href="../qou-wdij/"><code>qou-wdij</code></a>'s
+monotonicity dispatch, <a href="https://github.com/litlfred/qou/commit/818a244f13"><code>818a244f13</code></a>). Pinning the probe to <code>grouped</code> therefore
 puts the two sides on <strong>different words by construction</strong> — the probe cannot be
 green while pinned away from production. This is structural, not a tolerance.</p>
 <p>Pinning production to <code>grouped</code> as well was also implemented and dropped: it
-reverts to the word the owner ruled incorrect, and <code>qou-wdij</code> had already fixed
+reverts to the word the owner ruled incorrect, and <a href="../qou-wdij/"><code>qou-wdij</code></a> had already fixed
 that path the right way.</p>
 <h2>So the only route that ends green</h2>
 <p>Re-derive the six <code>c1</code> values under the Borromean word. Scope, in increasing
@@ -1252,7 +1252,7 @@ order of difficulty:</p>
 <ol>
 <li><strong>Recompute + update <code>RECORDED</code></strong> — mechanical, ~500 s per probe run.</li>
 <li><strong>Update <code>QOU.MassTheory.PairwiseChainLeadingOrder</code></strong> — it carries the six as
-<strong>defs, now conditional theorems</strong> per <code>qou-pdg9</code>'s own closing note. Not a
+<strong>defs, now conditional theorems</strong> per <a href="../qou-pdg9/"><code>qou-pdg9</code></a>'s own closing note. Not a
 table edit.</li>
 <li><strong>Establish whether <code>c1_from_letters</code> survives.</strong> THIS IS THE RESEARCH PART.
 Its per-letter derivation is measured <strong>grouped-specific</strong>:
@@ -1260,20 +1260,20 @@ Its per-letter derivation is measured <strong>grouped-specific</strong>:
 grouped factorises to <code>~3e-59</code> while interleaved fails by <code>2.8x</code>-<code>13.3x</code>.
 So the DERIVATION, not merely the numbers, may need rebuilding. Cannot be
 scoped without attempting it.</li>
-<li><strong>Three merged audit docs</strong> (#6538, #6559, #6607) quote the old values and
+<li><strong>Three merged audit docs</strong> (<a href="https://github.com/litlfred/qou/issues/6538">#6538</a>, <a href="https://github.com/litlfred/qou/issues/6559">#6559</a>, <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>) quote the old values and
 need scoping notes.</li>
 </ol>
 <h2>Not covered by the existing regen sweep</h2>
-<p><code>ecfe945b5c</code> (owner-approved "go") re-ran 53 producers and found 9 genuinely
+<p><a href="https://github.com/litlfred/qou/commit/ecfe945b5c"><code>ecfe945b5c</code></a> (owner-approved "go") re-ran 53 producers and found 9 genuinely
 stale. The <code>c1</code> probe is <strong>not among them</strong> — checked. That sweep regenerated
 <em>witnesses</em>; this needs <code>RECORDED</code> + Lean + possibly the derivation, which is
 why it falls outside it.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-hu1f</code> — the ordering ruling and the regen sweep.</li>
-<li><code>qou-wdij</code> — the non-monotone dispatch that fixed the production crash.</li>
-<li><code>qou-pdg9</code> — completed; derived the six values under the grouped word.</li>
-<li>#6874 — closed. Contains the measurements above and the two abandoned routes.</li>
+<li><a href="../qou-hu1f/"><code>qou-hu1f</code></a> — the ordering ruling and the regen sweep.</li>
+<li><a href="../qou-wdij/"><code>qou-wdij</code></a> — the non-monotone dispatch that fixed the production crash.</li>
+<li><a href="../qou-pdg9/"><code>qou-pdg9</code></a> — completed; derived the six values under the grouped word.</li>
+<li><a href="https://github.com/litlfred/qou/issues/6874">#6874</a> — closed. Contains the measurements above and the two abandoned routes.</li>
 </ul>
 <h2>CLAIMED 2026-09-06 09:24 UTC — takeover of an unclaimed high-priority bean</h2>
 <p>Status was <code>todo</code>, not <code>in-progress</code>, so nothing was claimed and no sibling is
@@ -1291,10 +1291,10 @@ routes this bean already records as closed.</p>
 <li>Update <code>QOU.MassTheory.PairwiseChainLeadingOrder</code>. Blocked on 1.</li>
 <li><strong>Does <code>c1_from_letters</code> survive?</strong> The research part. Blocked on 1, and it is
 the step that cannot be scoped in advance.</li>
-<li>Scoping notes on #6538 / #6559 / #6607.</li>
+<li>Scoping notes on <a href="https://github.com/litlfred/qou/issues/6538">#6538</a> / <a href="https://github.com/litlfred/qou/issues/6559">#6559</a> / <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>.</li>
 </ol>
 <h2>One thing already known that bears on step 3</h2>
-<p>PR #6919 (merged, <code>96fdb33da1</code>) measured that <code>f1/f0</code> is <strong>exactly additive
+<p><a href="https://github.com/litlfred/qou/pull/6919">PR #6919</a> (merged, <a href="https://github.com/litlfred/qou/commit/96fdb33da1"><code>96fdb33da1</code></a>) measured that <code>f1/f0</code> is <strong>exactly additive
 across the two nucleons</strong> — they occupy disjoint strand sets, so <code>tr_M</code>
 factorises — and that this holds for <strong>any</strong> intra-nucleon ordering, Borromean
 included, because the additivity comes from the <em>inter</em>-nucleon disjointness and
@@ -1305,7 +1305,7 @@ the ordering change tells us the <code>Z</code>/<code>N</code> split of the form
 nothing about whether the per-letter weights (21 and 16) do. The grouped-specific
 measurement the bean cites — grouped factorises to ~3e-59, interleaved fails by
 2.8x-13.3x — is precisely at the per-letter level, so it stands unaffected.</p>
-<h2>ALL FOUR STEPS DONE 2026-09-06 — PR #6931</h2>
+<h2>ALL FOUR STEPS DONE 2026-09-06 — <a href="https://github.com/litlfred/qou/pull/6931">PR #6931</a></h2>
 <ol>
 <li>
 <p><strong>Recompute the six under Borromean</strong> — done, all six MEASURED:</p>
@@ -1323,7 +1323,7 @@ The two ratios that move: <code>T 292/163 -> 4</code>, <code>3He 30/17 -> 3/2</c
 <li>
 <p><strong>Does <code>c1_from_letters</code> survive?</strong> — YES, whole. Only the two letter weights
 move, <code>(21, 16) -> (3, -2)</code>, the neutron weight going negative. Read off two
-like-nucleon words via the #6919 additivity, then checked against the six.</p>
+like-nucleon words via the <a href="https://github.com/litlfred/qou/issues/6919">#6919</a> additivity, then checked against the six.</p>
 </li>
 <li>
 <p><strong>The three audit docs</strong> — bannered, and step 4 turned out to be much more
@@ -1337,23 +1337,23 @@ than scoping notes. See below.</p>
 with <code>a + b != 0</code> — the <code>(a+b)</code> cancels identically, so <code>37</code> was just <code>a + b</code> and
 the ratio is ordering-invariant. <code>T</code> and <code>3He</code> are NOT invariant, which is what
 makes <code>4He</code> worth naming.</p>
-<p><strong>#6559's crossover finding does NOT survive, and it was mine.</strong> Its headline was
+<p><strong><a href="https://github.com/litlfred/qou/issues/6559">#6559</a>'s crossover finding does NOT survive, and it was mine.</strong> Its headline was
 a ratio column monotone through 1 (<code>0.465 .. 1.464</code>). Under Borromean it is
 <code>0.817, 1.239, INFINITE, 4.905, 0.972</code> — not monotone, not ordered by <code>A</code>, past 1
 already at <code>A = 2</code>. Its load-bearing evidence, two <code>A = 3</code> cases "agreeing to
 0.8 %, so it is signal not scatter", becomes <code>4.905</code> vs <code>0.972</code>.</p>
 <p>Honest limits: <code>4He</code>'s <code>c2</code> needs <code>P = 4</code> and the committed <code>P_OF</code> returns
 <code>None</code>, so the <code>A = 3 -> 4</code> crossover specifically is UNTESTED rather than
-disproved; <code>c3</code> (#6607) is untouched and is now grouped-conditional. Both are one
-raised-precision run each, and raising <code>P_OF</code> on <code>main</code> is <code>qou-pdg9</code>'s call.</p>
+disproved; <code>c3</code> (<a href="https://github.com/litlfred/qou/issues/6607">#6607</a>) is untouched and is now grouped-conditional. Both are one
+raised-precision run each, and raising <code>P_OF</code> on <code>main</code> is <a href="../qou-pdg9/"><code>qou-pdg9</code></a>'s call.</p>
 <p><code>c0</code> is ordering-INVARIANT (verified all six cases), so everything resting on the
 classical floor is untouched.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Completed and synced 2026-11-15 (<code>Q-10V9-3 = 1</code>) — PR #6931 (<code>fb13d307c7</code>) + PR #8047 (<code>6d9ff92721</code>)</h2>
+<h2>Completed and synced 2026-11-15 (<code>Q-10V9-3 = 1</code>) — <a href="https://github.com/litlfred/qou/pull/6931">PR #6931</a> (<a href="https://github.com/litlfred/qou/commit/fb13d307c7"><code>fb13d307c7</code></a>) + <a href="https://github.com/litlfred/qou/pull/8047">PR #8047</a> (<a href="https://github.com/litlfred/qou/commit/6d9ff92721"><code>6d9ff92721</code></a>)</h2>
 <ol>
-<li><strong>Merged SHA of PR #6931 recorded:</strong> <code>fb13d307c7df16eb4103fb0f577d119512c7f8a5</code> (including <code>26f09881914bf9823275cacc8e97e5b1ef8df2b5</code>, <code>20197f1e7510948092d55faed81fc543500609b7</code>, <code>f4188f3facb3ad33679de82f773bb57d2a20ba28</code>), which updated <code>folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean</code> to the Borromean <code>c₁</code> definitions (<code>pp 1/8, pn 1/16, nn 0, T 1/64, ³He 1/8, ⁴He 7/128</code>), <code>c1Closed 3 (-2)</code>, <code>chain_over_atom_He4_of_letters</code> (<code>24/7</code>), and <code>chain_ratios_T_He3_not_invariant</code>.</li>
-<li><strong>Higher-order Borromean measurements (<code>c₂</code>, <code>c₃</code>, <code>c₄</code>, via <code>qou-yaig</code> / <code>2026-09-06-c3-under-borromean-the-second-order-is-the-only-bad-one.md</code> and <code>c2_diagonal_insertion_expansion_probe.py</code>):</strong>
+<li><strong>Merged SHA of <a href="https://github.com/litlfred/qou/pull/6931">PR #6931</a> recorded:</strong> <a href="https://github.com/litlfred/qou/commit/fb13d307c7df16eb4103fb0f577d119512c7f8a5"><code>fb13d307c7df16eb4103fb0f577d119512c7f8a5</code></a> (including <a href="https://github.com/litlfred/qou/commit/26f09881914bf9823275cacc8e97e5b1ef8df2b5"><code>26f09881914bf9823275cacc8e97e5b1ef8df2b5</code></a>, <a href="https://github.com/litlfred/qou/commit/20197f1e7510948092d55faed81fc543500609b7"><code>20197f1e7510948092d55faed81fc543500609b7</code></a>, <a href="https://github.com/litlfred/qou/commit/f4188f3facb3ad33679de82f773bb57d2a20ba28"><code>f4188f3facb3ad33679de82f773bb57d2a20ba28</code></a>), which updated <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean</code></a> to the Borromean <code>c₁</code> definitions (<code>pp 1/8, pn 1/16, nn 0, T 1/64, ³He 1/8, ⁴He 7/128</code>), <code>c1Closed 3 (-2)</code>, <code>chain_over_atom_He4_of_letters</code> (<code>24/7</code>), and <code>chain_ratios_T_He3_not_invariant</code>.</li>
+<li><strong>Higher-order Borromean measurements (<code>c₂</code>, <code>c₃</code>, <code>c₄</code>, via <a href="../qou-yaig/"><code>qou-yaig</code></a> / <code>2026-09-06-c3-under-borromean-the-second-order-is-the-only-bad-one.md</code> and <code>c2_diagonal_insertion_expansion_probe.py</code>):</strong>
 <ul>
 <li>Exact <code>[ε^k]</code> coefficients <code>a₀..a₄</code> of <code>Δtr(1+ε)</code> under Borromean:
 <ul>
@@ -1368,19 +1368,19 @@ classical floor is untouched.</p>
 <li><code>c₂ = a₁ + a₂</code> (all six Borromean, including <code>⁴He</code> at <code>P = 4</code>):
 <code>pp 33/32, pn 25/32, nn 1/16, T 99/128, ³He 157/128, ⁴He 439/512</code> (with <code>c₂·ℏ² / c₁·ℏ</code> at <code>⁴He</code> = <code>1.5535</code> vs <code>1.4639</code> grouped, and second-order chain/atom ratios <code>T 12/11</code>, <code>³He 232/157</code>, <code>⁴He 960/439</code>).</li>
 <li><code>c₃ = a₂ + a₃</code> (all six Borromean, <code>P = 5</code>):
-<code>pp 67/16, pn 43/8, nn 27/4, T 101/16, ³He 839/128, ⁴He 1329/256</code> (or in full binomial <code>ℏ_q³</code> convention <code>a₁ + 2a₂ + a₃</code>: <code>pp 167/32, pn 197/32, nn 109/16, T 907/128, ³He 249/32, ⁴He 3097/512</code>); ratios <code>c₃·ℏ³ / c₂·ℏ²</code> = <code>0.4023, 0.6817, 10.7008, 0.8087, 0.5295, 0.5999</code>, confirming #6607's conclusion that order 3 shrinks relative to order 2.</li>
+<code>pp 67/16, pn 43/8, nn 27/4, T 101/16, ³He 839/128, ⁴He 1329/256</code> (or in full binomial <code>ℏ_q³</code> convention <code>a₁ + 2a₂ + a₃</code>: <code>pp 167/32, pn 197/32, nn 109/16, T 907/128, ³He 249/32, ⁴He 3097/512</code>); ratios <code>c₃·ℏ³ / c₂·ℏ²</code> = <code>0.4023, 0.6817, 10.7008, 0.8087, 0.5295, 0.5999</code>, confirming <a href="https://github.com/litlfred/qou/issues/6607">#6607</a>'s conclusion that order 3 shrinks relative to order 2.</li>
 <li><code>c₄ = a₃ + a₄</code> (<code>P = 6</code>):
 <code>pp -585/128, pn 109/192, nn 27/32, T 371/192, ³He 9989/1536, ⁴He 43079/6144</code>.</li>
 </ul>
 </li>
-<li><strong>Probe &#x26; witness repair in PR <code>#8047</code> (<code>6d9ff92721d94595fab26f3d397f766c7e38044d</code>):</strong>
+<li><strong>Probe &#x26; witness repair in PR <a href="https://github.com/litlfred/qou/issues/8047"><code>#8047</code></a> (<a href="https://github.com/litlfred/qou/commit/6d9ff92721d94595fab26f3d397f766c7e38044d"><code>6d9ff92721d94595fab26f3d397f766c7e38044d</code></a>):</strong>
 <ul>
-<li>PR <code>#6931</code> step 1 (<code>26f0988191</code>) had regenerated <code>c1-leading-coefficient-derived-probe.witness.json</code> before <code>RECORDED</code> and <code>closed_form</code> in <code>c1_leading_coefficient_derived_probe.py</code> were updated to Borromean, leaving <code>c1-leading-coefficient-derived-probe.witness.json</code> on <code>main</code> with <code>allPassed: false</code>, and had not re-run <code>binding_chain_floor_corrected_probe.py</code>.</li>
-<li>PR <code>#8047</code> updates <code>c1_leading_coefficient_derived_probe.py</code> (<code>RECORDED</code> = Borromean <code>c₁</code>, <code>closed_form</code> = <code>(3Z - 2N)</code>, <code>EXACT_C2_BORROMEAN</code>, <code>EXACT_C3_BORROMEAN</code>, <code>EXACT_C4_BORROMEAN</code>) and <code>c1-leading-coefficient-derived-probe.witness.json</code> (<code>allPassed: true</code>, 8/8 assertions passing), updates <code>binding_chain_floor_corrected_probe.py</code> and <code>binding-chain-floor-corrected-probe.witness.json</code> to the canonical Borromean word (<code>allPassed: true</code>, 3/3 assertions passing), fills in the <code>⁴He</code> <code>439/512</code> (<code>1.5535</code>) row and <code>c₃</code> cross-reference in <code>docs/audits/2026-09-06-the-c1-c2-crossover-is-grouped-specific.md</code>, and syncs the <code>[★]</code> docstrings in <code>LeadingOrderTraceCoefficient.lean</code>. Kept <code>status: in-progress</code> per owner rule (no unilateral bean closure).</li>
+<li>PR <a href="https://github.com/litlfred/qou/issues/6931"><code>#6931</code></a> step 1 (<a href="https://github.com/litlfred/qou/commit/26f0988191"><code>26f0988191</code></a>) had regenerated <code>c1-leading-coefficient-derived-probe.witness.json</code> before <code>RECORDED</code> and <code>closed_form</code> in <code>c1_leading_coefficient_derived_probe.py</code> were updated to Borromean, leaving <code>c1-leading-coefficient-derived-probe.witness.json</code> on <code>main</code> with <code>allPassed: false</code>, and had not re-run <code>binding_chain_floor_corrected_probe.py</code>.</li>
+<li>PR <a href="https://github.com/litlfred/qou/issues/8047"><code>#8047</code></a> updates <code>c1_leading_coefficient_derived_probe.py</code> (<code>RECORDED</code> = Borromean <code>c₁</code>, <code>closed_form</code> = <code>(3Z - 2N)</code>, <code>EXACT_C2_BORROMEAN</code>, <code>EXACT_C3_BORROMEAN</code>, <code>EXACT_C4_BORROMEAN</code>) and <code>c1-leading-coefficient-derived-probe.witness.json</code> (<code>allPassed: true</code>, 8/8 assertions passing), updates <code>binding_chain_floor_corrected_probe.py</code> and <code>binding-chain-floor-corrected-probe.witness.json</code> to the canonical Borromean word (<code>allPassed: true</code>, 3/3 assertions passing), fills in the <code>⁴He</code> <code>439/512</code> (<code>1.5535</code>) row and <code>c₃</code> cross-reference in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-the-c1-c2-crossover-is-grouped-specific.md"><code>docs/audits/2026-09-06-the-c1-c2-crossover-is-grouped-specific.md</code></a>, and syncs the <code>[★]</code> docstrings in <code>LeadingOrderTraceCoefficient.lean</code>. Kept <code>status: in-progress</code> per owner rule (no unilateral bean closure).</li>
 </ul>
 </li>
 </ol>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8047 (6c6c9c9cd44).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8047">PR #8047</a> (6c6c9c9cd44).</p>
 
 
 </section>

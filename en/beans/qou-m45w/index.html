@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T20:31:47Z">2026-11-27 20:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:30Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Finding (2026-11-27, PR #9670)</h2>
+<h2>Finding (2026-11-27, <a href="https://github.com/litlfred/qou/pull/9670">PR #9670</a>)</h2>
 <p><code>computations/mass_at_3A_proper.py::per_generator_V_hat_3A</code> buckets each word's
 factors by generator (<code>word_by_gen[g].append((c, d))</code>) and then multiplies each
 bucket into a single <code>α_i σ_i + β_i</code>. So <code>V̂_i</code> is computed on the <strong>grouped</strong> word.
 <code>binding_block_multiplicative.py</code> then uses <code>v_p = V^p_0 · V^p_1</code> and
 <code>v_n = V^n_0 · V^n_1</code>.</p>
-<p>Under convention D, <code>V̂_i = α_i z + β_i</code>. Lean (<code>QOU.BraidKnot.tr_block_word</code>, PR
-#9670) proves that <code>V̂_0 V̂_1</code> is the Markov trace of the <strong>ascending regrouped</strong>
+<p>Under convention D, <code>V̂_i = α_i z + β_i</code>. Lean (<code>QOU.BraidKnot.tr_block_word</code>, <a href="https://github.com/litlfred/qou/pull/9670">PR
+#9670</a>) proves that <code>V̂_0 V̂_1</code> is the Markov trace of the <strong>ascending regrouped</strong>
 block word <code>W_0 W_1</code>, not of the interleaved word. The interleaving matters:
 <code>tr(σ₁σ₂σ₁σ₂) − tr(σ₁²σ₂²) = z² − hz − 1 = −(q⁴+q²+1)/(q²+1)²</code>, which is never zero.
 The intra-nucleon word was fixed to be built interleaved in <code>nucleon_word_letters</code>
-(bean <code>qou-hu1f</code>, 2026-09-05; the comment there gives 82 % at q₀ for <code>σ₀³σ₁⁻³</code>
+(bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>, 2026-09-05; the comment there gives 82 % at q₀ for <code>σ₀³σ₁⁻³</code>
 against <code>(σ₀σ₁⁻¹)³</code>). The per-generator V̂ path re-buckets that interleaved word,
 which undoes the fix on this path. This is the same kind of artifact that
-<code>qou-4383</code> hunted, at a site that audit's fingerprints do not cover.</p>
+<a href="../qou-4383/"><code>qou-4383</code></a> hunted, at a site that audit's fingerprints do not cover.</p>
 <h2>Fix (derived, no fitting)</h2>
 <p>Replace <code>v = V̂_0 V̂_1</code> by the Markov trace of the block's interleaved word,
 <code>tr(wordVal 0 w)</code> (Lean <code>tr_blockProd_pn</code>: the vacuum trace is
@@ -1244,11 +1244,11 @@ witnesses downstream, and report how far the numbers move.</p>
 <p>Measure first: compute <code>tr(w_p)</code> exactly (sympy ℚ(q), or mpf at q₀) against the
 grouped <code>V̂_0 V̂_1</code>. A difference of zero would mean the words commute
 generator-wise. That is not expected.</p>
-<h2>2026-11-27 — fixed in PR #9694 (head 10a20aeed52)</h2>
+<h2>2026-11-27 — fixed in <a href="https://github.com/litlfred/qou/pull/9694">PR #9694</a> (head 10a20aeed52)</h2>
 <p><code>binding_block_multiplicative.py</code> v_p, v_n are now the convention-D trace of the block word as laid down (exact TL sweep): 0.629328402202921918 / 0.475133517155682213. These equal the Lean trP / trN. They were 0.7084 / 0.6004 (grouped word, normalized Plancherel). New witness checks: trP, trN, and the whole free deuteron trace equals v_p·v_n (tr_blockProd_pn at Z = N = 1), tolerance 1e-40.</p>
 <p>Before → after, B (T1+T2+T3, MeV): ²H 3.146 → 3.047, ³H 7.650 → 7.561, ⁴He 14.117 → 14.046, ¹²C 135.994 → 135.990, ⁵⁶Fe unchanged. T1 moves a lot (²H 0.425 → 0.299), but B is dominated by the T2/T3 dilogarithm terms.</p>
 <p>Still open: T2/T3 read per-generator V̂ under weight_scheme="normalized_plancherel", which is not a Markov trace, so T1 (convention D) and T2/T3 (Plancherel) now use different traces. Not changed here.</p>
-<p>2026-11-28 (merge-steward): PR #10004 (<code>AlphaSeniorityPreformation.lean</code> 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on <code>origin/main</code> (<code>ef0b7571363f020ecc4cb69a0c66b14e42c96c88</code>).</p>
+<p>2026-11-28 (merge-steward): <a href="https://github.com/litlfred/qou/pull/10004">PR #10004</a> (<code>AlphaSeniorityPreformation.lean</code> 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/ef0b7571363f020ecc4cb69a0c66b14e42c96c88"><code>ef0b7571363f020ecc4cb69a0c66b14e42c96c88</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

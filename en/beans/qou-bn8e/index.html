@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T10:36:54Z">2026-08-25 10:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:37Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ha6c/">GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)</a> <code>qou-ha6c</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-ha6c/">GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)</a> <a href="../qou-ha6c/"><code>qou-ha6c</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Where this stands (2026-08-25, PR #5744, branch <code>claude/standard-panel-qou-derivation-ixuolx</code>).</strong></p>
+<p><strong>Where this stands (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5744">PR #5744</a>, branch <code>claude/standard-panel-qou-derivation-ixuolx</code>).</strong></p>
 <p>The owner asked to derive the intra-nucleon EM contribution using the corpus's
 meson/pion material. <strong>What came out is a length scale, not an energy.</strong> Stating
 the negative plainly rather than dressing the partial result as a closure.</p>
 <p><strong>What IS established.</strong></p>
 <p>The empirical rescale factor <code>1.178176504688906</code> sitting in
-<code>computations/mirror_nuclei_coulomb_systematics.py</code> traces to $r_0 = 1.2$ fm,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/mirror_nuclei_coulomb_systematics.py"><code>computations/mirror_nuclei_coulomb_systematics.py</code></a> traces to $r_0 = 1.2$ fm,
 and $r_0$ is the reduced pion Compton wavelength
 $\bar\lambda_\pi = \hbar c / m_\pi$. So <strong>the pion sets the nuclear Coulomb
 length scale</strong>, and the factor is not a free fit. Substituting
@@ -1247,7 +1247,7 @@ normalisation. Nothing here derives the magnitude of the intra-nucleon
 self-energy, and no probe in this branch claims to.</p>
 <p><strong>Do not conflate this with the inter-nucleon front.</strong> They are different
 objects, and a retraction on this branch was caused by exactly that conflation
-(<code>docs/audits/2026-08-25-4b-corrections-duplication-and-two-fronts.md</code>). The
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-4b-corrections-duplication-and-two-fronts.md"><code>docs/audits/2026-08-25-4b-corrections-duplication-and-two-fronts.md</code></a>). The
 binding-energy derivation <code>(A1)</code> shows the <em>self</em>-terms cancel in the binding
 energy, so 4-B's EM-linking invariant does <strong>not</strong> gate this, and this does not
 gate 4-B.</p>
@@ -1259,7 +1259,7 @@ residuals — that reproduces the anti-fit failure mode the corpus is full of.</
 <hr>
 <p><strong>Progress 2026-08-25 — the localisation argument is now proved, and measured.
 The magnitude gap survives, unchanged.</strong></p>
-<p>Applying the discipline that worked on <code>qou-s4h6</code>: ask what the structure permits
+<p>Applying the discipline that worked on <a href="../qou-s4h6/"><code>qou-s4h6</code></a>: ask what the structure permits
 before hunting a formula. The corpus already argues that an EM-sector quantity is
 <em>where</em> a splitting must live —
 <a href="folio/quantum-observable-universe/mass-theory/isospin-mass-split-em-localisation.md"><code>rem:isospin-mass-split-em-localisation</code></a>
@@ -1267,7 +1267,7 @@ concludes the mirror-isobar split <em>"must therefore be entirely sourced by the
 Coulomb term"</em> because <em>"the trace tower, co-Casimir, chirality, and
 shell-correction functionals all respect these structural involutions."</em> It is a
 <code>remark</code> with no Lean.</p>
-<p>New file <code>QOU/MassTheory/InvolutionSelectionRule.lean</code>, sorry-free, axiom-clean
+<p>New file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/InvolutionSelectionRule.lean"><code>QOU/MassTheory/InvolutionSelectionRule.lean</code></a>, sorry-free, axiom-clean
 (two of three depend on <code>propext</code> alone), §7c-generic:</p>
 <ul>
 <li><code>split_invariantSector_eq_zero</code> — an $\iota$-invariant sector contributes
@@ -1451,7 +1451,7 @@ Materially different from what I published.</p>
 </tbody>
 </table>
 <p><strong>Two independent routes now agree.</strong> The cited synthesis
-(<code>docs/audits/2026-06-26-t2t3-trace-invariance-status-synthesis.md</code>) concludes
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-26-t2t3-trace-invariance-status-synthesis.md"><code>docs/audits/2026-06-26-t2t3-trace-invariance-status-synthesis.md</code></a>) concludes
 the split is carried by T₁ and T₅ (chirality), <em>"not by the brane tower"</em>. My
 <code>TraceSignFlipRegime</code> result proves T₁ is not sign-flip invariant at the
 substrate — the same two-sector answer, reached from the Hecke relation rather
@@ -1532,7 +1532,7 @@ number.</p>
 <p><strong>Nothing on <code>main</code> touched this arc's eight Lean files.</strong> Verified per file
 against the merge base: zero commits. No conflicts, no supersession.</p>
 <p><strong>But one landing reframes the arc's priority order, and it is not this bean.</strong>
-<code>qou-tnho</code> settled 2026-08-29: <em>"the hypercharge programme IS blocked upstream
+<a href="../qou-tnho/"><code>qou-tnho</code></a> settled 2026-08-29: <em>"the hypercharge programme IS blocked upstream
 on N=3"</em>. Read from <code>eightfold-open-problems.md</code>'s own conditionality ledger —
 <code>N = 3</code> gates <strong>every</strong> flavour statement, the obstruction is proved and the
 <strong>construction is missing</strong>.</p>
@@ -1542,9 +1542,9 @@ absorption lemmas, both surjectivity theorems. $Y$ is a flavour quantum number
 on the $A_2$ weight lattice. So <strong>the whole GMO front is a refinement of a
 blocked branch</strong> — the theorems stay true and sorry-free, and none of them is
 reachable as physics until $N = 3$ exists.</p>
-<p>It does not weaken front 4's verdict; it deepens it. I closed <code>qou-s4h6</code>
+<p>It does not weaken front 4's verdict; it deepens it. I closed <a href="../qou-s4h6/"><code>qou-s4h6</code></a>
 concluding <em>"the only route left is deriving $e, f, g$ categorically"</em>.
-<code>qou-tnho</code> says the <strong>stage those coefficients live on</strong> is itself gated. Two
+<a href="../qou-tnho/"><code>qou-tnho</code></a> says the <strong>stage those coefficients live on</strong> is itself gated. Two
 independent arguments, same direction.</p>
 <p><strong>Consequence for the arc's order, which inverts what I had.</strong> I ended the last
 pass saying front 4-A was answered and front 4 was the live one. Backwards:</p>
@@ -1577,7 +1577,7 @@ pass saying front 4-A was answered and front 4 was the live one. Backwards:</p>
 <p>So this bean is now the arc's <em>least</em> blocked item, not its weakest. That is a
 change of judgement on my part, and the reason is external: the flavour side
 acquired a proved upstream gate while $E_{\mathrm{EM}}$ did not.</p>
-<p><strong>Also opened from this review:</strong> <code>qou-54tg</code> — a Lean/narrative divergence in
+<p><strong>Also opened from this review:</strong> <a href="../qou-54tg/"><code>qou-54tg</code></a> — a Lean/narrative divergence in
 <code>q-game-of-life</code>, whose <code>_reversible</code> theorem assumes an involutivity its own
 proof denies at generator level. In this arc's lane because
 <code>double_braiding_eq_one_iff</code> is the σ-level fact the two sides disagree about.</p>
@@ -1586,7 +1586,7 @@ proof denies at generator level. In this arc's lane because
 had half of what I was about to write.</strong></p>
 <p><strong>Corpus-grepped FIRST this time, and it paid.</strong> Before attempting the
 charge-structure route I ran the object-grep, and
-<code>QOU/MassTheory/NeutronProtonEMSign.lean</code> on <code>main</code> already derives exactly it,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/NeutronProtonEMSign.lean"><code>QOU/MassTheory/NeutronProtonEMSign.lean</code></a> on <code>main</code> already derives exactly it,
 parameter-free and sorry-free:</p>
 <pre><code>Sum_{i&#x3C;j} q_i q_j  =  0     proton (uud)      chargeStructure_uud
                    = -1/3   neutron (udd)     chargeStructure_udd
@@ -1629,7 +1629,7 @@ branch's two shape constraints, the state is:</p>
 </tbody>
 </table>
 <p><strong>A falsifiable target for $k$</strong>
-(<code>computations/probes/em_selfenergy_coupling_target_probe.py</code>, mpmath 50 dps,
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/em_selfenergy_coupling_target_probe.py"><code>computations/probes/em_selfenergy_coupling_target_probe.py</code></a>, mpmath 50 dps,
 no witness). Inverting the <strong>external</strong> lattice decomposition
 ($m_n - m_p$ QED part $= -1.00 \pm 0.16$ MeV, BMW 2015):</p>
 <pre><code>k = 3.0 MeV   [2.52, 3.48]
@@ -1659,7 +1659,7 @@ derivation must produce, and both changes were corrections.</p>
 reported $k = 3.0$ MeV. <strong>The framework does not build $\Delta m$ that way.</strong>
 Its leading traced-volume term $\Delta m = \alpha|\Delta\Phi|$ predicts the
 <strong>net</strong> splitting and over-predicts by $+0.638%$
-(<code>docs/audits/2026-07-11-np-splitting-residual-not-q0-knob.md</code>: $1.301589$ vs
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-np-splitting-residual-not-q0-knob.md"><code>docs/audits/2026-07-11-np-splitting-residual-not-q0-knob.md</code></a>: $1.301589$ vs
 $1.293334$). The EM term owes that residual — <strong>$0.008255$ MeV</strong>, not
 $-1.00$ MeV. Importing an external decomposition the framework does not use put
 my target off by two orders of magnitude.</p>
@@ -1669,7 +1669,7 @@ law. The framework's own EM corrections do not have that shape:
 <code>prop:meson-em-sinh-closed-form</code> writes its correction as
 $(\alpha_{\mathrm{em}}/\pi)\times$ a dimensionless function of $\hbar_q$.
 Solving for a length is <strong>the same "unexamined Euclidean import" that
-<code>qou-17mq</code> flagged for the $\kappa(A)$ separation law</strong> on the neighbouring
+<a href="../qou-17mq/"><code>qou-17mq</code></a> flagged for the $\kappa(A)$ separation law</strong> on the neighbouring
 front — I committed next door the defect main had just documented.</p>
 <p><strong>Corrected target, in the framework's native shape:</strong></p>
 <pre><code>dE = -m_p * (alpha_em/pi) * f(hbar_q) * gap        gap = 1/3, derived
@@ -1733,7 +1733,7 @@ quadratic-in-charge class at once. My own <code>GellMannOkuboSecondOrder</code> 
 explicitly put Coleman–Glashow <strong>out of scope</strong> as "an
 electromagnetic/isospin-breaking relation, not an $SU(3)$-breaking one". It is
 in scope from the EM side, and it comes out for free.</p>
-<p><strong>Lean:</strong> <code>QOU/MassTheory/ChargeQuadraticSumRule.lean</code>, sorry-free, all
+<p><strong>Lean:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ChargeQuadraticSumRule.lean"><code>QOU/MassTheory/ChargeQuadraticSumRule.lean</code></a>, sorry-free, all
 axiom-clean. Non-vacuity checked three ways: <code>energy</code> is not constant, $A$ and
 $B$ act differently on some configuration, and CG is a genuine <strong>cancellation</strong>
 rather than each term vanishing.</p>
@@ -1757,14 +1757,14 @@ the corpus already held both refutations:</p>
 <li><code>QOU/Eightfold/ColemanGlashowIdentity.lean</code> proves CG sorry-free from a
 <strong>weaker</strong> premise (U-spin invariance, three free shifts). The quadratic-charge
 ansatz is a two-parameter specialisation, so CG follows a fortiori.</li>
-<li><code>eightfold-way/u-spin-coleman-glashow.md</code> already records the same <code>−0.064 MeV</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.md"><code>eightfold-way/u-spin-coleman-glashow.md</code></a> already records the same <code>−0.064 MeV</code>
 / <code>0.8 %</code> residual I reported as my measurement, and states outright:
 <em>"Reproducing Coleman–Glashow would therefore be no evidence for this
 framework, or for any other."</em></li>
 </ul>
 <p>Seventh object-grep failure of the arc, and the worst: the corpus file has
 <code>coleman-glashow</code> <strong>in its filename</strong>. I grepped the topic, not the object, and
-did not run <code>scripts/prior-art-probe.py</code> — which I wrote on this branch for
+did not run <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/prior-art-probe.py"><code>scripts/prior-art-probe.py</code></a> — which I wrote on this branch for
 exactly this failure.</p>
 <p><strong>What is genuinely new is negative, and it sharpens this bean.</strong> The octet's
 observable EM content is 2-dimensional; in the couplings it is
@@ -1824,7 +1824,7 @@ derivation must use different data. It does, and the literature is mature.</p>
 </tr>
 </tbody>
 </table>
-<p><code>INDEX.md</code> returns zero on all of them (and covers 527 lines against 536
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> returns zero on all of them (and covers 527 lines against 536
 directories, so it is not complete). <strong>The shelf is empty on this topic</strong> —
 this is an acquisition gap, not a corpus-grep miss.</p>
 <h3>The two routes, both of which use data the octet does not contain</h3>
@@ -1903,7 +1903,7 @@ this session cannot fetch.</p>
 target. Measured now, against the production witness, it is settled — and it
 corrects two figures I gave earlier in the same session.</p>
 <h3>How the framework builds the splitting</h3>
-<p><code>computations/m_p_substrate_identity_50dps.py</code> lines 261–263:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_p_substrate_identity_50dps.py"><code>computations/m_p_substrate_identity_50dps.py</code></a> lines 261–263:</p>
 <pre><code>Q_beta_pred  = q_beta_kashiwara_n2_mev()   # parameter-free Kashiwara b² truncation
 Delta_m_pred = Q_beta_pred + m_e           # = m_n − m_p, computed directly
 m_n_pred     = m_p_pred + Delta_m_pred
@@ -2002,7 +2002,7 @@ constructions of Δ_pn inside this framework</strong>:</p>
 </tr>
 </tbody>
 </table>
-<p><code>computations/probes/em_selfenergy_coupling_target_probe.py:29</code> cites the first,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/em_selfenergy_coupling_target_probe.py#L29"><code>computations/probes/em_selfenergy_coupling_target_probe.py:29</code></a> cites the first,
 by name and with the audit path, and its <code>121×</code> reproduces exactly. My
 "correction" measured the second and declared the first unsourced without
 grepping for it. One <code>git grep</code> would have found it — the same discipline this
@@ -2027,14 +2027,14 @@ wrong in different directions.</p>
 <p><strong>Do not quote a single "the framework over-predicts by X" figure for <code>Δ_pn</code>.</strong>
 State the construction, or the number is meaningless.</p>
 <hr>
-<h2>🛑 The corpus already answered the "surviving question" — <code>qou-m3vl</code>, 2026-08-01</h2>
+<h2>🛑 The corpus already answered the "surviving question" — <a href="../qou-m3vl/"><code>qou-m3vl</code></a>, 2026-08-01</h2>
 <p>Found by running check-before-create on a bean I was about to file. I nearly
 filed a duplicate, and then nearly dismissed the existing one as an empty
 closure. Both would have been wrong.</p>
-<p><strong><code>qou-m3vl</code></strong> (completed 2026-08-01) is titled <em>"decompose the derived Δ_pn into
+<p><strong><a href="../qou-m3vl/"><code>qou-m3vl</code></a></strong> (completed 2026-08-01) is titled <em>"decompose the derived Δ_pn into
 EM (Coulomb crossing term, antisymmetric q − q⁻¹) vs strong parts"</em> — precisely
 the question the entry above called "surviving". Its finding, from
-<code>computations/quark-mass-extraction-stage1.witness.json</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/quark-mass-extraction-stage1.witness.json"><code>computations/quark-mass-extraction-stage1.witness.json</code></a>:</p>
 <blockquote>
 <p><code>δ_QCD = Δ_pn + E_EM</code>. <strong>The framework derives <code>Δ_pn</code>, but its only derived EM
 mechanism (<code>tanh(ln q₀) × strong bond</code>) is INTER-nucleon; the intra-nucleon EM
@@ -2044,19 +2044,19 @@ self-energy is the SAME open two-like-charge EM-linking invariant that owns the
 <p>So this bean's <code>E_EM</code> is <strong>not an independent open object</strong>. It is the
 two-like-charge EM-linking invariant — front 4-B — under a different name, and
 the ³He mirror residual is its other consumer.</p>
-<h3>⚠ This is in tension with C2, which I recorded on #5744</h3>
+<h3>⚠ This is in tension with C2, which I recorded on <a href="https://github.com/litlfred/qou/issues/5744">#5744</a></h3>
 <p>C2 retracted <em>"4-B gates two fronts"</em> on the ground that the intra-nucleon
 self-energy contributes <strong>exactly zero</strong> to the mirror split (per-component self
-terms cancel in binding energy). <code>qou-m3vl</code> says one invariant blocks both.</p>
+terms cancel in binding energy). <a href="../qou-m3vl/"><code>qou-m3vl</code></a> says one invariant blocks both.</p>
 <p>These are not obviously reconcilable, and I am <strong>not</strong> resolving it here.
 Both could stand if the shared object is the <em>pairwise linking</em> term applied to
 two different systems (two up quarks in a nucleon; two protons in ³He) while the
 <em>self</em> terms genuinely cancel in the mirror split — C2's argument was about self
 terms specifically. But that reading needs checking, not assuming. <strong>Whoever
-takes this next must reconcile C2 against <code>qou-m3vl</code> before treating either as
+takes this next must reconcile C2 against <a href="../qou-m3vl/"><code>qou-m3vl</code></a> before treating either as
 settled.</strong></p>
 <h3>Why path 6 did not surface this earlier</h3>
-<p><strong><code>qou-m3vl</code>'s bean body is EMPTY</strong> — 10 lines, front-matter only, <code>completed</code>
+<p><strong><a href="../qou-m3vl/"><code>qou-m3vl</code></a>'s bean body is EMPTY</strong> — 10 lines, front-matter only, <code>completed</code>
 eleven minutes after creation. Its conclusion exists <em>only</em> in the witness
 <code>description</code> field. So a <code>git grep</code> over <code>.beans/</code> — corpus-grep path 6, the
 path added specifically to catch conclusions that live nowhere else — <strong>cannot
@@ -2110,14 +2110,14 @@ parameter-free, no fit anywhere in it.</strong></p>
 <pre><code>m_F  ≡  −tanh(ln q₀)
 </code></pre>
 <p>verified to <code>3.3e-52</code> at 50 dps — an <strong>algebraic identity</strong>, not a numerical
-match. And <code>computations/quark-mass-extraction-stage1.witness.json</code> names the
+match. And <a href="https://github.com/litlfred/qou/blob/HEAD/computations/quark-mass-extraction-stage1.witness.json"><code>computations/quark-mass-extraction-stage1.witness.json</code></a> names the
 framework's only derived EM mechanism as <strong><code>tanh(ln q₀) × strong bond</code></strong>.</p>
 <p><strong>This is a convergence, not a new result.</strong> The identity <code>h/[2]_q = tanh(ln q)</code>
 is elementary and the framework already carries <code>tanh(ln q₀)</code>. What is worth
 recording is that the germ-curvature route (<code>m_F = qTr(E F_q E)/qTr(E)</code>, an
 independent construction) lands on the <em>same</em> object — which is evidence the
 EM channel is correctly identified, reached from two directions.</p>
-<h3>So <code>qou-bn8e</code> is NOT "derive two free couplings"</h3>
+<h3>So <a href="./"><code>qou-bn8e</code></a> is NOT "derive two free couplings"</h3>
 <p>The framing in this bean's earlier entries — <code>E = A·Σqᵢ² + B·Σqᵢqⱼ</code> with <code>A</code>, <code>B</code>
 to be derived — <strong>overstates the freedom.</strong> The axioms already fix the
 Coulomb/strong <em>ratio</em> at <code>tanh(ln q₀)</code>. What they do not supply is the
@@ -2128,19 +2128,19 @@ Coulomb/strong <em>ratio</em> at <code>tanh(ln q₀)</code>. What they do not su
 DISCARDED by the canonical projection</strong> — which is why the canonical <code>Δ_pn</code>
 route carries no EM term, and why asking "what residual does EM owe" of <em>that</em>
 route was the wrong question.</li>
-<li><code>qou-m3vl</code>: the derived mechanism <code>tanh(ln q₀) × strong bond</code> is
+<li><a href="../qou-m3vl/"><code>qou-m3vl</code></a>: the derived mechanism <code>tanh(ln q₀) × strong bond</code> is
 <strong>INTER-nucleon</strong>; the <strong>intra</strong>-nucleon self-energy is the open
 two-like-charge EM-linking invariant.</li>
 </ul>
 <p><strong>Restated, the bean's actual content:</strong> the coefficient is a theorem; the open
 object is one geometric quantity — the intra-nucleon two-like-charge linking
 number — shared with front 4-B and the ³He mirror residual. That is a single
-named object, not two free parameters, and it is the same object <code>qou-m3vl</code>
+named object, not two free parameters, and it is the same object <a href="../qou-m3vl/"><code>qou-m3vl</code></a>
 identified on 2026-08-01.</p>
 <hr>
-<h2>C2 vs <code>qou-m3vl</code> RESOLVED — no conflict; they are different channels. Bean merged into <code>qou-o6ml</code>.</h2>
+<h2>C2 vs <a href="../qou-m3vl/"><code>qou-m3vl</code></a> RESOLVED — no conflict; they are different channels. Bean merged into <a href="../qou-o6ml/"><code>qou-o6ml</code></a>.</h2>
 <p>The tension flagged two entries above is settled by reading C2's actual source,
-<code>computations/deltalambda/mirror_split_s3_em_functional_probe.py</code> axiom <strong>(A1)</strong>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mirror_split_s3_em_functional_probe.py"><code>computations/deltalambda/mirror_split_s3_em_functional_probe.py</code></a> axiom <strong>(A1)</strong>:</p>
 <blockquote>
 <p><em>"charge bilinearity, <strong>NO self-term</strong>. EM interaction energy is bilinear in
 charges (Coulomb ∝ qᵢqⱼ); per-component self-terms <code>a·Σqᵢ²</code> <strong>CANCEL
@@ -2177,7 +2177,7 @@ So <strong>a = 0 is DERIVED</strong> from the definition of B, not assumed."</em
 <strong>linking</strong> channel as shared. Nothing contradicts.</p>
 <h3>The scope boundary this establishes — and it is not symmetric</h3>
 <ul>
-<li><strong><code>B</code> / <code>wᵢⱼ</code> — the two-like-charge linking weight — MERGES into <code>qou-o6ml</code>.</strong>
+<li><strong><code>B</code> / <code>wᵢⱼ</code> — the two-like-charge linking weight — MERGES into <a href="../qou-o6ml/"><code>qou-o6ml</code></a>.</strong>
 It is one object with the ³He mirror residual and the <code>m_d − m_u</code> extraction,
 exactly as <code>m3vl</code> said on 2026-08-01.</li>
 <li><strong><code>A</code> does NOT merge, and A1 does not dispose of it.</strong> A1's cancellation is a
@@ -2203,7 +2203,7 @@ of a two-like-charge Coulomb self-energy. Its companion
 That prunes the obvious first ansatz from <code>o6ml</code>'s route (1)
 (higher-order Milnor / third-order helicity) before it is tried.</p>
 <h3>Disposition</h3>
-<p><strong>This bean is MERGED into <code>qou-o6ml</code></strong> for its shared content. What remains
+<p><strong>This bean is MERGED into <a href="../qou-o6ml/"><code>qou-o6ml</code></a></strong> for its shared content. What remains
 uniquely here is the intra-nucleon <code>A</code> question above, which no other bean owns
 and which A1 does not settle.</p>
 <h2>contact_is_markov: DIAGNOSED, and reduced — not closed (2026-09-13)</h2>
@@ -2252,23 +2252,23 @@ read MarkovUniqueness.lean as having done it.</p>
 <p>BEAN STAYS OPEN.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (Round 64 — PR #8263)</h2>
+<h2>Progress Update (Round 64 — <a href="https://github.com/litlfred/qou/pull/8263">PR #8263</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code>, Commit 2 / Head <code>545135545dc8e721846ea1fb0e54556f69a5a166</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/30d0d4f4e437e19904cd4438468a9ecf56eadd3a"><code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/545135545dc8e721846ea1fb0e54556f69a5a166"><code>545135545dc8e721846ea1fb0e54556f69a5a166</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/MassTheory/ChargeQuadraticSumRule.lean (</code>octet_em_left_inverse_and_sigma_span<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/hooksum_formality_charge_ocneanu_coupling_probe.py</code> (<code>scriptHash: dae747aae6b4</code>) + <code>test/results/witnesses/hooksum-formality-charge-ocneanu-coupling.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>
 <hr>
-<p><strong>2026-11-20 — PR #8565 (<code>claude/two-term-qed-derivation-2026-11-20</code>), <code>QEDHigherOrderCovariance.lean</code> (17 thms, sorry-free, lean-direct exit 0) + <code>computations/probes/two_term_qed_derivation_joint_pin_probe.py</code> + <code>docs/audits/2026-11-20-two-term-qed-derivation.md</code>.</strong></p>
+<p><strong>2026-11-20 — <a href="https://github.com/litlfred/qou/pull/8565">PR #8565</a> (<code>claude/two-term-qed-derivation-2026-11-20</code>), <code>QEDHigherOrderCovariance.lean</code> (17 thms, sorry-free, lean-direct exit 0) + <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/two_term_qed_derivation_joint_pin_probe.py"><code>computations/probes/two_term_qed_derivation_joint_pin_probe.py</code></a> + <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-20-two-term-qed-derivation.md"><code>docs/audits/2026-11-20-two-term-qed-derivation.md</code></a>.</strong></p>
 <ul>
 <li>All-orders local class: covariance forces y_ab = t·x_ab with one t in {0, −h} (<code>exact_local_covariant</code>); the exact per-pair rescaling factor on V³ is 1 (<code>facU_borromean</code>), so the second-order (two-insertion) term of the local class is 0 for p and n.</li>
 <li>Naive photon-exchange double sum D is not braid-covariant (shifts by −(Q0Q1)² under σ1σ1⁻¹); its completion S²/2 = 0 on V³.</li>
 <li>No degree≤2 (order-α) charge weight couples to μ̄₁₂₃ (<code>quad_alternating_eq_zero</code>). The even degree-4 c₃ μ̄² term remains the only braid-dependent survivor; c₃ still underived.</li>
-<li>Joint pin (scope (a), conditional on α_em form B): α_em pins q0 +0.053 ppb from the proton identity, the muon identity +11.614 ppb. A proton-only term reaching m_μ sends α⁻¹ to +79.00 ppb. So no proton-side term (derived or not) satisfies m_μ and α_em together; the evidence points at the muon carrier (qou-6gf9).</li>
+<li>Joint pin (scope (a), conditional on α_em form B): α_em pins q0 +0.053 ppb from the proton identity, the muon identity +11.614 ppb. A proton-only term reaching m_μ sends α⁻¹ to +79.00 ppb. So no proton-side term (derived or not) satisfies m_μ and α_em together; the evidence points at the muon carrier (<a href="../qou-6gf9/">qou-6gf9</a>).</li>
 </ul>
 <hr>
-<p><strong>2026-11-20 (PR #8565). DERIVED within the central-U(1) colouring class with blackboard framing, so k1 = k2 = 0.</strong> The U(1)-coloured V³ trace is charge-independent (u1Trace_borromean). Self-writhe is 0 per component (selfW_borromean), which kills the ribbon twist θ^{Q²w}, and the q-dimension of a 1-dim U(1) irrep is 1. A nonzero k1 needs a framing choice (a choice, not a derivation) or a self-energy from outside this class (non-central coupling). Status kept todo.</p>
+<p><strong>2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8565">PR #8565</a>). DERIVED within the central-U(1) colouring class with blackboard framing, so k1 = k2 = 0.</strong> The U(1)-coloured V³ trace is charge-independent (u1Trace_borromean). Self-writhe is 0 per component (selfW_borromean), which kills the ribbon twist θ^{Q²w}, and the q-dimension of a 1-dim U(1) irrep is 1. A nonzero k1 needs a framing choice (a choice, not a derivation) or a self-energy from outside this class (non-central coupling). Status kept todo.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

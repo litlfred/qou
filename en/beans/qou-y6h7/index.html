@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T02:23:24Z">2026-08-10 02:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1350,7 +1350,7 @@ path", which is the failure mode guards are worst at announcing.</li>
 <p>Two more producers enumerate all partitions and weight by <code>y_λ</code>:</p>
 <ul>
 <li><code>rho_k_h3a_co_casimir.py:222</code> — <code>parts = partitions_of(6)</code>; <strong>7 of 11 dead</strong></li>
-<li><code>deltalambda/he4_stage2_ranking_seminormal_xcheck.py:117</code> — <code>pn.partitions_of(N)</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_stage2_ranking_seminormal_xcheck.py#L117"><code>deltalambda/he4_stage2_ranking_seminormal_xcheck.py:117</code></a> — <code>pn.partitions_of(N)</code></li>
 </ul>
 <p>Neither has the <code>_yc_floor</code> guard, so whatever they do with a zero weight is a
 <em>different</em> behaviour and needs checking on its own — division, a silent zero
@@ -1362,7 +1362,7 @@ term, or a rank-deficient matrix. Not assumed either way here.</p>
 expressible rather than implicit</li>
 </ul>
 <hr>
-<h2>Second instance, from the convention-D migration (PR #4928)</h2>
+<h2>Second instance, from the convention-D migration (<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>)</h2>
 <p><code>rho_k_h3a_lp_dual.py</code> and <code>rho_k_h3a_refinement.py</code> both exit <strong>2</strong> on every
 run of the dependency-ordered cascade, and it is the same family of effect as
 the sentinel above — not a crash, and not something the migration broke by
@@ -1455,7 +1455,7 @@ rather than defaulted.</p>
 <p>Note the sibling's guard has the same latent ambiguity and was presumably
 written for the same reason; whichever answer is right probably applies to both.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8423, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8423">#8423</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T15:20:00Z">2026-11-27 15:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T15:45:00Z">2026-11-27 15:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,15 +1221,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Open conjecture (rule 13a: do not close on partial progress).</p>
-<p><strong>Settled (PR #9482, <code>BraidKnotOctonion/TLKernelConvention.lean</code>):</strong> θ(tlKernelPulled) ⊆ rad(wtrace) at every n (<code>theta_mem_rad</code>), and the untwisted inclusion fails at n = 2 (<code>tlKernelPulled_not_le_rad</code>). See <code>qou-jb7k</code>.</p>
+<p><strong>Settled (<a href="https://github.com/litlfred/qou/pull/9482">PR #9482</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/TLKernelConvention.lean"><code>BraidKnotOctonion/TLKernelConvention.lean</code></a>):</strong> θ(tlKernelPulled) ⊆ rad(wtrace) at every n (<code>theta_mem_rad</code>), and the untwisted inclusion fails at n = 2 (<code>tlKernelPulled_not_le_rad</code>). See <a href="../qou-jb7k/"><code>qou-jb7k</code></a>.</p>
 <p><strong>Target:</strong> rad(wtrace) ⊆ θ(tlKernelPulled), i.e. every x killed by all ≤2-row seminormal blocks has θ⁻¹x in the TL kernel. With the ⊆ half this gives the ideal equality asked for by <code>rem:hecke-radical-is-temperley-lieb</code>.</p>
 <p><strong>Candidate routes (none chosen yet):</strong></p>
 <ol>
 <li>Dimension: H/rad has dimension Σ_{≤2 rows} (f^λ)² = Catalan (<code>dimHLF_two_row_sq_sum</code>, on main), so the ideal equality follows from dim TL_n(δ) ≤ Catalan(n) at general n. Earlier ruled out as circular only if dim TL = Catalan is itself derived from this arc; an independent spanning-set bound (Jones normal form / reduced words) is not circular.</li>
 <li>Representation: show the TL quotient map's kernel is cut out by the ≤2-column blocks directly (each such block factors through TL, Wedderburn on the semisimple quotient).</li>
 </ol>
-<h2>2026-11-27 — PROVED (PR #9488)</h2>
-<p><code>BraidKnotOctonion/TLKernelEquality.lean</code>, <code>mem_tlKernelPulled_iff</code>: y ∈ tlKernelPulled ↔ θ y ∈ rad(wtrace), over any CharZero field, q ≠ 0 not a root of unity. Neither candidate route was needed: <code>JimboKernelGeneric.traceQuotTLEquiv</code> (H/rad ≅ TL, eᵢ ↦ q − σᵢ) already existed, and the θ-twisted skein map equals its composite <code>heckeToTLGeneric</code> on generators. 188-module cone green. The conjecture is now a theorem, so this bean is completed.</p>
+<h2>2026-11-27 — PROVED (<a href="https://github.com/litlfred/qou/pull/9488">PR #9488</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/TLKernelEquality.lean"><code>BraidKnotOctonion/TLKernelEquality.lean</code></a>, <code>mem_tlKernelPulled_iff</code>: y ∈ tlKernelPulled ↔ θ y ∈ rad(wtrace), over any CharZero field, q ≠ 0 not a root of unity. Neither candidate route was needed: <code>JimboKernelGeneric.traceQuotTLEquiv</code> (H/rad ≅ TL, eᵢ ↦ q − σᵢ) already existed, and the θ-twisted skein map equals its composite <code>heckeToTLGeneric</code> on generators. 188-module cone green. The conjecture is now a theorem, so this bean is completed.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T19:34:02Z">2026-08-23 19:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-11T07:33:41Z">2026-10-11 07:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Adjudicates <code>qou-iayk</code>, which blocked the Habiro convention-D regeneration on
+<p>Adjudicates <a href="../qou-iayk/"><code>qou-iayk</code></a>, which blocked the Habiro convention-D regeneration on
 2026-08-21 because the fresh values break a landed closed-form law.</p>
 <p><strong>Verdict: reading (b) confirmed — the law must be re-derived in D. Reading (a)
 (producer defect) is disfavoured by an independent computation.</strong></p>
-<p>Audit: <code>docs/audits/2026-08-23-d-u-closed-form-is-convention-c.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-d-u-closed-form-is-convention-c.md"><code>docs/audits/2026-08-23-d-u-closed-form-is-convention-c.md</code></a>.</p>
 <h2>The decisive fact</h2>
 <p><code>d_u_closed_form_proof.py:18</code> defines <code>z = 1/(q^(1/2) + q^(-1/2))</code> — which is
-<code>sqrt(q)/(q+1)</code>, <strong>convention C</strong>, in the detector-blind spelling from #5124.
+<code>sqrt(q)/(q+1)</code>, <strong>convention C</strong>, in the detector-blind spelling from <a href="https://github.com/litlfred/qou/issues/5124">#5124</a>.
 The proof's own lines 339-340 derive the <code>(1+u^2)^(3A-1)</code> factor by <em>clearing
 the denominator of that z</em>. So the law encodes C structurally:</p>
 <pre><code>z_C = u/(1+u^2)   at q=u^2  ->  (1+u^2)^(3A-1)   &#x3C;- the landed law
@@ -1243,24 +1243,24 @@ that form crosses zero at (2,1).</p>
 evidence the fresh data is structured (bearing on reading (a)); it is NOT a
 derivation. Do not wire <code>12Z+20N+14</code> as canonical.</p>
 <h2>Independent confirmation</h2>
-<p><code>markov/peel_anchor_identification_probe.py</code> — separate code, its own landed
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/peel_anchor_identification_probe.py"><code>markov/peel_anchor_identification_probe.py</code></a> — separate code, its own landed
 assertion <code>peel_denominator_is_convention_D</code> — re-run on this tree gives the
 deuteron peel denominator <code>192*q**23*(q**2+1)**3</code>. <strong>192 is exactly the fresh
 Habiro deuteron prefactor</strong>; the C value is <code>2^(2A+1) = 32</code>; <code>192/32 = 6</code>, the
-uniform factor qou-iayk recorded as unexplained.</p>
+uniform factor <a href="../qou-iayk/">qou-iayk</a> recorded as unexplained.</p>
 <h2>Open sub-question this does NOT close</h2>
 <p>The <code>2^(2A+1)</code> prefactor is derived by crossing-counting, which is
 convention-FREE — yet it moves 32 -> 192. So crossing-counting alone does not
 determine it. That needs a real derivation, not a re-count.</p>
 <p>Likewise the <code>u^shift</code> stays open, as the proof itself says it always was:
 <em>"left as an open structural question (depends on the Hecke-NF reduction)"</em>.</p>
-<h2>qou-iayk was right to revert</h2>
+<h2><a href="../qou-iayk/">qou-iayk</a> was right to revert</h2>
 <p>It declined to land values it could not justify. What was missing was the
 justification, from a source it did not consult. The regeneration should land
 <strong>together with</strong> the re-derived law, or the same mismatch recurs.</p>
 <h2>2026-08-24 — Q1 LOCALISED (not derived): the uniform 6 is one crossing</h2>
-<p>Audit: <code>docs/audits/2026-08-24-d-frame-prefactor-localised-to-the-interface.md</code>.
-Producer: <code>computations/markov/d_frame_prefactor_localisation_probe.py</code>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-d-frame-prefactor-localised-to-the-interface.md"><code>docs/audits/2026-08-24-d-frame-prefactor-localised-to-the-interface.md</code></a>.
+Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/d_frame_prefactor_localisation_probe.py"><code>computations/markov/d_frame_prefactor_localisation_probe.py</code></a>
 (6/6 configurations, 5/5 assertions, exact rationals, no anchor).</p>
 <pre><code>atom      A | inter=ON  ratio | inter=OFF  ratio | ON/OFF
 proton    1 |        4    1/2 |         4    1/2 |      1
@@ -1330,7 +1330,7 @@ then times <code>u^4</code>. The monomial moves only the u-exponent; the squarin
 <code>Phi_4 -> Phi_8</code>, which is why the two laws' cyclotomic BASES correspond while
 their EXPONENTS do not.</p>
 <h2>2026-08-24 (later) — Q2 ANSWERED, and my own hypothesis above is REFUTED</h2>
-<p>Producer: <code>computations/markov/d_frame_cyclotomic_exponent_probe.py</code>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/d_frame_cyclotomic_exponent_probe.py"><code>computations/markov/d_frame_cyclotomic_exponent_probe.py</code></a>
 (4 configurations, 4/4 assertions).</p>
 <pre><code>atom      Z N A | m=deg_z  3A-1 | naive actual cancelled  2N
 proton    1 0 1 |       2     2 |     2      2         0   0
@@ -1413,7 +1413,7 @@ strands). The difference A-1 is the linking that fuses A closures into one.</p>
 <p>Producer now covers 9 configurations, 5/5 assertions, including
 <code>cancellation_survives_interface_off</code> as the separation test.</p>
 <h2>2026-08-24 (final) — Q2's residue CLOSED: the rule is co-location</h2>
-<p>Producer: <code>computations/markov/d_frame_neutron_cyclotomic_rule_probe.py</code>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/d_frame_neutron_cyclotomic_rule_probe.py"><code>computations/markov/d_frame_neutron_cyclotomic_rule_probe.py</code></a>
 (12 configurations, 5/5 assertions).</p>
 <p>The residue was: why does a lone NEUTRON's D-frame denominator carry no
 <code>(q^2+1)</code> while a lone PROTON's carries 2? Both are 3-strand, both <code>m = 2</code>.</p>
@@ -1454,7 +1454,7 @@ generator multiply to a quadratic in that generator, which the Hecke relation
 <code>sigma^2 = h*sigma + 1</code> collapses; two on different generators never meet
 under that relation. That reading is NOT proved here — the falsifiable content
 is the <code>max(g0avg, g1avg) >= 2</code> criterion and its saturation.</p>
-<h2>Status of qou-cxon's two sub-questions</h2>
+<h2>Status of <a href="./">qou-cxon</a>'s two sub-questions</h2>
 <ul>
 <li><strong>Q1 (prefactor 6)</strong> — LOCALISED to the single inter-nucleon interface
 crossing; deriving 12 from <code>delta(q)</code> remains OPEN.</li>
@@ -1463,7 +1463,7 @@ cancellation), and its residue CLOSED (co-location rule, 12/12). What is
 not proved is the Hecke-collapse interpretation of why co-location does it.</li>
 </ul>
 <h2>2026-08-24 — Q1 DERIVED. The 12 is the denominator of <code>1/2 - delta/4</code>.</h2>
-<p>Producer: <code>computations/markov/d_frame_interface_twelve_derivation_probe.py</code>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/d_frame_interface_twelve_derivation_probe.py"><code>computations/markov/d_frame_interface_twelve_derivation_probe.py</code></a>
 (6 atoms, 5/5 assertions).</p>
 <p>This bean's Q1 said the 6 was LOCALISED but not derived, and moved the open
 question to "derive 12 from delta(q)". Done.</p>
@@ -1508,7 +1508,7 @@ from <code>d_for_ctype(..., delta=flavor_split_leading(q))</code>, never from th
 INCONCLUSIVE, not confirming, and its k=3 "pass" was the unpatched value
 agreeing with itself. It is recorded here so nobody cites it. The six-atom
 table above is the evidence.</p>
-<h2>qou-cxon status: BOTH sub-questions now closed</h2>
+<h2><a href="./">qou-cxon</a> status: BOTH sub-questions now closed</h2>
 <ul>
 <li><strong>Q1</strong> — DERIVED (above). Was: localised to one crossing, magnitude open.</li>
 <li><strong>Q2</strong> — ANSWERED (<code>3A-1</code> minus 2 per neutron, by cancellation) and its
@@ -1552,21 +1552,21 @@ scaling the cyclotomic identity by <code>q^2</code>, which removes the character
 assumption rather than patching it with <code>(2 : K) != 0</code>. The file is now
 division-free over a generic <code>CommRing</code> (§7c), which is strictly stronger than
 the Field version I set out to write.</p>
-<h2>qou-cxon is now fully closed</h2>
+<h2><a href="./">qou-cxon</a> is now fully closed</h2>
 <ul>
 <li><strong>Q1</strong> — DERIVED: the interface 12 is the denominator of <code>1/2 - delta/4</code>,
-<code>12 = 4*3</code> (PR #5666).</li>
+<code>12 = 4*3</code> (<a href="https://github.com/litlfred/qou/pull/5666">PR #5666</a>).</li>
 <li><strong>Q2</strong> — ANSWERED (<code>3A-1</code> minus 2 per neutron, by cancellation), residue
 CLOSED (co-location rule, 12/12), and the mechanism now PROVED in Lean.</li>
 </ul>
 <p>Nothing in this bean is left at "interpretation".</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The D(u) closed-form law is convention-C by construction and must be re-
-derived. A landed closed form, not a binding. Live and coupled to <code>qou-cds1</code>.</p>
+derived. A landed closed form, not a binding. Live and coupled to <a href="../qou-cds1/"><code>qou-cds1</code></a>.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>2026-10-11: CLOSING — re-verified on <code>main</code> <code>33d54fd71b8</code>, and my own 2026-10-10 LIVE verdict was wrong</h2>
-<p>The re-audit verdict above says <em>"Live and coupled to <code>qou-cds1</code>"</em>. <strong>It is not
-live.</strong> This bean's own body says <em>"qou-cxon is now fully closed"</em> twice, and
+<h2>2026-10-11: CLOSING — re-verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/33d54fd71b8"><code>33d54fd71b8</code></a>, and my own 2026-10-10 LIVE verdict was wrong</h2>
+<p>The re-audit verdict above says <em>"Live and coupled to <a href="../qou-cds1/"><code>qou-cds1</code></a>"</em>. <strong>It is not
+live.</strong> This bean's own body says <em>"<a href="./">qou-cxon</a> is now fully closed"</em> twice, and
 every claim that rests on checks out against a tree <strong>38,113 commits</strong> later:</p>
 <p><strong>Q2's Lean mechanism — re-verified today, not taken from the August note.</strong>
 <code>folio/…/QOU/BraidsAndKnots/AveragedCrossingCollapse.lean</code>:</p>
@@ -1583,20 +1583,20 @@ controls and the cube-saturation lemma. The file imports <strong>only Mathlib</s
 <code>QOU.*</code></strong>, so it is insulated from the overnight library churn — which is why
 <code>lean</code>-direct is a sound check here and not a snapshot claim. Note the flags:
 a <strong>bare</strong> <code>lean</code> would be a weaker check (<code>autoImplicit</code> defaults true).</p>
-<p><strong>The producer is properly scoped.</strong> <code>computations/d_u_closed_form_proof.py:36-45</code>
+<p><strong>The producer is properly scoped.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/d_u_closed_form_proof.py#L36"><code>computations/d_u_closed_form_proof.py:36-45</code></a>
 carries <em>"Everything above is <strong>convention C</strong> and is correct FOR C. It needs
 this scope label, not a correction — do not 'fix' any number here"</em>, names the
 D-frame law <code>(1 + u⁴)^(3A−1) = (1 + q²)^(3A−1)</code>, records that the <strong>derived
 exponent <code>3A − 1</code> survives the frame change unaltered while only the base
 moves</strong>, and cites the adjudication probe. It also flags <code>u^shift</code> as FITTED —
 openly, and as this bean records, it always was.</p>
-<p><strong>The original blocker is resolved.</strong> <code>qou-iayk</code> is <strong><code>completed</code></strong>: the Habiro
+<p><strong>The original blocker is resolved.</strong> <a href="../qou-iayk/"><code>qou-iayk</code></a> is <strong><code>completed</code></strong>: the Habiro
 convention-D regeneration landed, and Habiro <em>"has moved off the C/peel side
 onto the D/Hoefsmit side — exact on three atoms"</em>.</p>
 <h3>What remains is OTHER beans, and that is why this one closes</h3>
-<p><code>qou-iayk</code>'s own closing note: <em>"The gate is still red, correctly. <code>peel_vs_chi</code>
-is unchanged because <code>markov_peel</code> remains convention C. That is <code>qou-cds2</code>'s
-Gram singularity and the TL_3 rebuild (<code>qou-8iru</code>) — a different cause,
+<p><a href="../qou-iayk/"><code>qou-iayk</code></a>'s own closing note: <em>"The gate is still red, correctly. <code>peel_vs_chi</code>
+is unchanged because <code>markov_peel</code> remains convention C. That is <a href="../qou-cds2/"><code>qou-cds2</code></a>'s
+Gram singularity and the TL_3 rebuild (<a href="../qou-8iru/"><code>qou-8iru</code></a>) — a different cause,
 untouched by this."</em> So the surviving C surface on this axis has named owners
 and is not this bean's subject.</p>
 <p><strong>13a does not hold it open</strong>: the subject is a closed-form law's convention
@@ -1604,11 +1604,11 @@ frame, both sub-questions are derived/proved, and the <code>u^shift</code> fit i
 caveat the producer states itself rather than an open conjecture this bean
 tracks.</p>
 <p><strong>Status: <code>todo</code> → <code>completed</code>.</strong> Fourth bean in two days whose own body
-recorded its closure while its status said <code>todo</code> — after <code>qou-4bq3</code>,
-<code>qou-wgta</code> item 1 and <code>qou-34oo</code>.</p>
+recorded its closure while its status said <code>todo</code> — after <a href="../qou-4bq3/"><code>qou-4bq3</code></a>,
+<a href="../qou-wgta/"><code>qou-wgta</code></a> item 1 and <a href="../qou-34oo/"><code>qou-34oo</code></a>.</p>
 <h3>One defect fixed in passing</h3>
 <p>This bean cited the Lean file at <strong><code>content/…</code></strong>, a path that no longer exists:
-the <code>content/</code> → <code>folio/</code> rename (<code>qou-yqko</code>, #7485/#7487, merged 2026-09-29)
+the <code>content/</code> → <code>folio/</code> rename (<a href="../qou-yqko/"><code>qou-yqko</code></a>, <a href="https://github.com/litlfred/qou/issues/7485">#7485</a>/#7487, merged 2026-09-29)
 removed the directory entirely. Retargeted above. <strong>It is not an isolated
 slip</strong> — measured corpus-wide and recorded as its own bean, because 544 beans
 carry the same dead prefix and fixing them is a sweep, which asks.</p>

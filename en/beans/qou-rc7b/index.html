@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:29:19Z">2026-08-08 09:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>lake build</code> in <code>folio/quantum-observable-universe/lean/</code> builds the default
+<p><code>lake build</code> in <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean"><code>folio/quantum-observable-universe/lean/</code></a> builds the default
 target <code>QOU</code>, which is the <strong>root module <code>QOU.lean</code> plus its transitive
 imports</strong> — not the <code>lean/</code> tree. Measured on <code>claude/sorry-audit-joo5</code>
 (2026-08-08):</p>
@@ -1259,7 +1259,7 @@ A <code>lean_lib</code> with no explicit <code>globs</code> builds <strong>only 
 lakefile sets <code>srcDir = "."</code> and no <code>globs</code>, so <code>srcDir</code> widens where Lake
 <em>looks for</em> sources; it does not widen what gets <em>built</em>.</p>
 <h2>It corrects a documented assumption</h2>
-<p><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md:11</code> and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.md#L11"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md:11</code></a> and
 <code>.github/workflows/lean-content-siblings.yml:4-6</code> both state the premise:</p>
 <blockquote>
 <p>content-block <code>.lean</code> siblings … live <strong>outside</strong> the CI-built
@@ -1273,22 +1273,22 @@ belief that everything inside <code>lean/</code> is therefore covered.</p>
 <h2>Concrete instance</h2>
 <p><code>QOU/BraidKnot/SpechtIrreducible.lean</code> — the module holding
 <code>specht_form_nondegenerate</code>, the single sorry gating the whole Specht
-irreducibility chain (bean qou-0xyc) — is <strong>not</strong> in the closure. A full
+irreducibility chain (bean <a href="../qou-0xyc/">qou-0xyc</a>) — is <strong>not</strong> in the closure. A full
 <code>lake build</code> reports 11 <code>declaration uses 'sorry'</code> warnings and none of them
 is this one. <code>lake build QOU.BraidKnot.SpechtIrreducible</code> builds it (1589
 jobs) and reports it at line 1041.</p>
 <p>So the corpus sorry count read off a package build is an undercount by
 construction, independently of the "a module that fails to compile never
-reports its own sorries" effect already recorded in qou-joo5.</p>
+reports its own sorries" effect already recorded in <a href="../qou-joo5/">qou-joo5</a>.</p>
 <h2>Why this is the same failure mode as the CI one</h2>
-<p>qou's Lean CI last ran 2026-04-25 and 37 modules rotted unseen (qou-k21h).
+<p>qou's Lean CI last ran 2026-04-25 and 37 modules rotted unseen (<a href="../qou-k21h/">qou-k21h</a>).
 The lesson written into folio-assistant's prepare-merge / content-author /
 content-test skills was "a workflow nobody runs is not a safety net". This is
 the sibling: <strong>a build target that reaches half the tree is not a safety net
 either.</strong> Both are invisible for the same reason — the artifact exists, so it
 is assumed to be doing its job.</p>
 <h2>Fix — and why it is not a one-liner</h2>
-<p>The mechanical change is one line in <code>lakefile.toml</code>:</p>
+<p>The mechanical change is one line in <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a>:</p>
 <pre><code class="language-toml">[[lean_lib]]
 name = "QOU"
 srcDir = "."
@@ -1304,9 +1304,9 @@ everyone.</p>
 <li class="task-list-item"><input type="checkbox" disabled> Finish the stratified sample; publish a pass/fail rate for the 766.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Decide: fix-then-flip, or flip with a quarantine list.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Correct the premise sentence in
-<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.md"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code></a> and
 <code>.github/workflows/lean-content-siblings.yml</code>.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Once flipped, re-run the corpus sorry audit (qou-joo5) — the current
+<li class="task-list-item"><input type="checkbox" disabled> Once flipped, re-run the corpus sorry audit (<a href="../qou-joo5/">qou-joo5</a>) — the current
 figure is measured on 53% of the tree.</li>
 </ul>
 <h2>Stratified sample of the 766 — 2026-08-08</h2>
@@ -1341,7 +1341,7 @@ compile; they are simply unwatched.</p>
 <pre><code>Unknown constant `…CombinerBranchingCompleteness.IsSubPartition.refl`
 Invalid field `trans`: The environment does not contain `Function.trans`
 </code></pre>
-<p>Both are the <strong>exact two signatures fixed in qou-k21h</strong> — a <code>theorem Foo.bar</code> declared inside a <code>namespace</code> landing at <code>Namespace.Foo.bar</code>, and
+<p>Both are the <strong>exact two signatures fixed in <a href="../qou-k21h/">qou-k21h</a></strong> — a <code>theorem Foo.bar</code> declared inside a <code>namespace</code> landing at <code>Namespace.Foo.bar</code>, and
 dot-notation on a <code>def … : Prop</code> unfolding to a Pi type so the lookup is
 reported against <code>Function</code>. That sweep fixed what <code>lake build</code> reported, so
 it never reached this file. Same bug class, one import edge away, invisible
@@ -1352,7 +1352,7 @@ committed — regenerate with the import-closure walk described above).</p>
 <p>At ~7%, fix-then-flip is realistic rather than a rewrite. Suggested order:</p>
 <ol>
 <li>Sweep the 766 for the two known mechanical signatures first — they are
-scriptable and were already diagnosed in qou-k21h.</li>
+scriptable and were already diagnosed in <a href="../qou-k21h/">qou-k21h</a>.</li>
 <li>Compile the remainder in batches, quarantining what is genuinely stale.</li>
 <li>Then flip <code>globs = ["QOU", "QOU.+"]</code> so the closure can never silently
 shrink again.</li>
@@ -1409,7 +1409,7 @@ show</strong>:</p>
 <ol>
 <li>never-compiled modules (the 766),</li>
 <li>unaudited vacuity — e.g. <code>PentagonUvCommutation</code>'s <code>∨ True</code> (bean
-qou-zzhw), invisible while the module was outside the build,</li>
+<a href="../qou-zzhw/">qou-zzhw</a>), invisible while the module was outside the build,</li>
 <li>plausible-looking calls to API that does not exist — <code>SDPRankEquality</code>
 invoked two invented Mathlib lemmas; <code>JointGaloisBraidAction</code> carried a
 live global instance against a 5-field class built from a stale 2-field
@@ -1429,10 +1429,10 @@ fine as a fast inner loop; <strong>only <code>lake build</code> closes a module.
 <li><code>QOU/Machinery/MarkovTraceH4.lean</code> compiles but takes <strong>over an hour</strong>.
 Not a correctness problem; it is now the critical path of every full build
 and wants its own bean.</li>
-<li>Re-run the corpus sorry/vacuity audit (qou-joo5): every previous figure was
+<li>Re-run the corpus sorry/vacuity audit (<a href="../qou-joo5/">qou-joo5</a>): every previous figure was
 measured on 53% of the tree.</li>
 <li>Correct the premise sentence in
-<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.md"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code></a> and
 <code>.github/workflows/lean-content-siblings.yml</code> (still open from above).</li>
 </ul>
 <hr>
@@ -1448,7 +1448,7 @@ written one module short of done and understated two things.</p>
 <li><code>QOU/Mathlib/HeckeAlgebra.lean</code> alone carried <strong>101 errors</strong>.</li>
 <li><code>exists_axiom_2_observability.lean</code> had <strong>no <code>import</code> line at all</strong>.</li>
 <li><code>MarkovTraceH4.lean</code> needed <strong>~15 GB</strong> and could not compile in the container
-at any setting (bean qou-8hjy, resolved by splitting).</li>
+at any setting (bean <a href="../qou-8hjy/">qou-8hjy</a>, resolved by splitting).</li>
 <li>One module carried a <strong>theorem that is false</strong> (below).</li>
 </ul>
 <p>A 14-module sample cannot see any of those; they are tail events, and the tail
@@ -1477,19 +1477,19 @@ had ever been compiled. Only a build that runs to <strong>exit 0</strong> licens
 about the tree.</p>
 <h3>Census on the complete tree</h3>
 <p><strong>34 <code>sorry</code>s across 28 modules.</strong> Every corpus figure recorded before this —
-including the ones in qou-joo5 — was measured on 53% of the tree and is an
+including the ones in <a href="../qou-joo5/">qou-joo5</a> — was measured on 53% of the tree and is an
 undercount by construction.</p>
 <h3>Remaining from the original todo list</h3>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Sweep for the mechanical signatures — done, 50 modules.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Flip <code>globs = ["QOU", "QOU.+"]</code> — done, and now green.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Correct the premise sentence in
-<code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.md"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code></a> and
 <code>.github/workflows/lean-content-siblings.yml</code>.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Re-run the corpus sorry/vacuity audit (qou-joo5) against 34/28.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Re-run the corpus sorry/vacuity audit (<a href="../qou-joo5/">qou-joo5</a>) against 34/28.</li>
 </ul>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Completed.</strong> The fix (<code>globs = ["QOU", "QOU.+"]</code> in the QOU lakefile) is on main at <code>2ae54ab401</code>. Today's sweep, <code>scripts/lean-direct-cone.sh --all -k -j4</code>, enumerated and compiled all 3435 modules of the library (results on issue #8817), not only the root closure.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> The fix (<code>globs = ["QOU", "QOU.+"]</code> in the QOU lakefile) is on main at <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a>. Today's sweep, <code>scripts/lean-direct-cone.sh --all -k -j4</code>, enumerated and compiled all 3435 modules of the library (results on <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>), not only the root closure.</p>
 
 
 </section>

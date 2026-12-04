@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is open</h2>
-<p><code>QOU.Knot.MortonFranksWilliams</code> (PR #5380, bean <code>qou-dr8m</code>) carries the two
+<p><code>QOU.Knot.MortonFranksWilliams</code> (<a href="https://github.com/litlfred/qou/pull/5380">PR #5380</a>, bean <a href="../qou-dr8m/"><code>qou-dr8m</code></a>) carries the two
 MFW degree bounds as <strong>hypotheses</strong> on the <code>MFWWitness</code> structure:</p>
 <pre><code>mfw_lower : dmin >= e - n + 1
 mfw_upper : dmax &#x3C;= e + n - 1
@@ -1238,25 +1238,25 @@ braid-word invariant.</li>
 <code>v</code>-degree window by the writhe and strand count.</li>
 </ol>
 <h2>Dependency — do NOT duplicate</h2>
-<p>Ingredient 1 overlaps bean <code>qou-bhrx</code> (<strong>in-progress</strong>, F4-opt1: abstract
+<p>Ingredient 1 overlaps bean <a href="../qou-bhrx/"><code>qou-bhrx</code></a> (<strong>in-progress</strong>, F4-opt1: abstract
 Ocneanu cyclic-trace lemma on MarkovStabilization). That bean already delivered
 <code>QOU.Machinery.BilinearTraceCyclicity</code> (sorry-free, all-n) reducing cyclicity to
 Gram symmetry, and names the remaining open keystone as the Ocneanu word-length
 induction OR the Wedderburn decomposition <code>tr_M = sum_lambda w_lambda chi_lambda</code>.</p>
-<p>Whoever picks this up should build ON qou-bhrx rather than re-deriving the trace
+<p>Whoever picks this up should build ON <a href="../qou-bhrx/">qou-bhrx</a> rather than re-deriving the trace
 machinery. Ingredient 2 (the degree argument) appears to be genuinely
 independent of it and is the part with no in-corpus precedent I could find.</p>
 <h2>Corpus-grep done (2026-08-22)</h2>
 <ul>
 <li><code>.beans/</code> for morton / franks / ocneanu / markov-invariance -> <strong>5 files
 matched</strong>, assessed as follows (corrected 2026-08-22; an earlier version of
-this bean said "only qou-bhrx and qou-dr8m", which overstated what had
+this bean said "only <a href="../qou-bhrx/">qou-bhrx</a> and <a href="../qou-dr8m/">qou-dr8m</a>", which overstated what had
 actually been checked):
 <ul>
-<li><code>qou-bhrx</code> — <strong>relevant</strong>, ingredient 1, in-progress. See above.</li>
-<li><code>qou-dr8m</code> — mine, completed; the <em>derivation</em> consuming these as
+<li><a href="../qou-bhrx/"><code>qou-bhrx</code></a> — <strong>relevant</strong>, ingredient 1, in-progress. See above.</li>
+<li><a href="../qou-dr8m/"><code>qou-dr8m</code></a> — mine, completed; the <em>derivation</em> consuming these as
 hypotheses, not a proof of them.</li>
-<li><code>qou-qb8e</code>, <code>46ke</code>, <code>qou-b3nk</code> — matched on the string <strong>"Ocneanu" only</strong>,
+<li><a href="../qou-qb8e/"><code>qou-qb8e</code></a>, <a href="../46ke/"><code>46ke</code></a>, <a href="../qou-b3nk/"><code>qou-b3nk</code></a> — matched on the string <strong>"Ocneanu" only</strong>,
 not on Morton / Franks / Markov-invariance. They concern other uses of the
 trace (hh1 carrier magnitude; canonical-watcher CODATA literals; the
 qbeta trace-convention registry). Not MFW; no overlap.</li>
@@ -1264,34 +1264,34 @@ qbeta trace-convention registry). Not MFW; no overlap.</li>
 </li>
 <li>No <code>PROVE</code> bean for the inequalities themselves existed.</li>
 <li><code>grep -rli "morton-franks\|morton_franks" content/ computations/ docs/</code> -> only
-files this PR adds or edits. In particular <code>computations/homflypt_engine.py</code>
+files this PR adds or edits. In particular <a href="https://github.com/litlfred/qou/blob/HEAD/computations/homflypt_engine.py"><code>computations/homflypt_engine.py</code></a>
 matches <strong>only</strong> on a comment added by this PR; <code>origin/main</code>'s copy has zero
 mentions of Morton / Franks / braid index. So there was no pre-existing MFW
-machinery in the corpus, which is what #5380's "neither existing source can
+machinery in the corpus, which is what <a href="https://github.com/litlfred/qou/issues/5380">#5380</a>'s "neither existing source can
 supply a v-degree" rests on.</li>
 </ul>
 <h2>Possibly-related downstream consumers</h2>
 <p>Two open beans want braid-index data and may be served by the producer
-<code>computations/homfly_braid_index_mfw.py</code> that #5380 adds — worth checking
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/homfly_braid_index_mfw.py"><code>computations/homfly_braid_index_mfw.py</code></a> that <a href="https://github.com/litlfred/qou/issues/5380">#5380</a> adds — worth checking
 before either is worked, though neither is blocked on <em>proving</em> MFW:</p>
 <ul>
 <li>"production hygiene: add the m &#x3C;= p (braid index) guard to
 rosso_jones_three_strand_delta_q and alpha_k_per_force_assembly"</li>
 <li>"compute: name the braid index in the isotope writhe comparisons"</li>
 </ul>
-<p>Note <code>computations/knot_braid_database.py</code> carries 3-strand knots only, which is
-why <code>6_1</code> had no in-repo braid index before #5380.</p>
+<p>Note <a href="https://github.com/litlfred/qou/blob/HEAD/computations/knot_braid_database.py"><code>computations/knot_braid_database.py</code></a> carries 3-strand knots only, which is
+why <code>6_1</code> had no in-repo braid index before <a href="https://github.com/litlfred/qou/issues/5380">#5380</a>.</p>
 <h2>Scope note</h2>
-<p>Nothing is blocked on this. The braid indices derived in #5380 are correct as
+<p>Nothing is blocked on this. The braid indices derived in <a href="https://github.com/litlfred/qou/issues/5380">#5380</a> are correct as
 computed facts; MFW is a cited theorem there, exactly as a textbook result would
 be. This bean exists so the assumption is visible and attributable rather than
 silently inherited.</p>
 <h2>CORRECTION (2026-08-22) — my dependency claim above was wrong</h2>
 <p>The section "Dependency — do NOT duplicate" says ingredient 1 (Markov
-invariance / Ocneanu cyclicity) is open under <code>qou-bhrx</code>, and calls that bean's
-remaining item "the OPEN keystone". <strong>I took that from <code>qou-bhrx</code>'s own progress
+invariance / Ocneanu cyclicity) is open under <a href="../qou-bhrx/"><code>qou-bhrx</code></a>, and calls that bean's
+remaining item "the OPEN keystone". <strong>I took that from <a href="../qou-bhrx/"><code>qou-bhrx</code></a>'s own progress
 note, dated 2026-07-19, and did not check the corpus.</strong> That is exactly the
-failure this repo documents (PRs #1515/#1532/#1543): trusting a status note over
+failure this repo documents (<a href="https://github.com/litlfred/qou/pull/1515">PRs #1515</a>/#1532/#1543): trusting a status note over
 the corpus. Re-checked today:</p>
 <ul>
 <li><strong>H₄ cyclicity is PROVED and unconditional</strong> — <code>QOU.Machinery.MarkovTraceH4</code>
@@ -1299,8 +1299,8 @@ carries <code>trM_cyclic</code> for <code>n = 4</code> off the 576-entry Gram cl
 <code>BilinearTraceCyclicity.cyclic_of_gram_symm</code>. Six-file cluster, <strong>0 real
 <code>sorry</code></strong>.</li>
 <li><strong>The H₄ NF basis + <code>mulNF</code> table exists</strong> —
-<code>computations/markov/hecke-regular-nf-h4.witness.json</code>, GB-NF generated
-(bean <code>qou-1jrr</code>), <code>Fin 24</code> = 4! normal forms, which is what
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/hecke-regular-nf-h4.witness.json"><code>computations/markov/hecke-regular-nf-h4.witness.json</code></a>, GB-NF generated
+(bean <a href="../qou-1jrr/"><code>qou-1jrr</code></a>), <code>Fin 24</code> = 4! normal forms, which is what
 <code>MarkovTraceOnHecke.lean</code>'s "open keystone infra" block asked for. That block
 described the work as still-to-do for about a month after it landed; corrected
 in the same commit as this note.</li>
@@ -1309,7 +1309,7 @@ in the same commit as this note.</li>
 <ol>
 <li><strong>The Wedderburn route is still conditional.</strong>
 <code>HeckeH4RepDecomp.trM4_gram_symm_of_markov_basis</code> needs <code>hbasis</code> (24
-basis-level Markov identities). Tracked as <code>qou-x64l</code> step 4 — not here, and
+basis-level Markov identities). Tracked as <a href="../qou-x64l/"><code>qou-x64l</code></a> step 4 — not here, and
 not needed for MFW.</li>
 <li><strong>General-<code>n</code>, not just <code>n = 4</code>.</strong> MFW's degree argument is over <code>H_n</code> for
 arbitrary <code>n</code>; H₃ and H₄ are done, the general case is not.</li>
@@ -1322,7 +1322,7 @@ bean, and it was true before this correction and after it.</li>
 It said proving MFW needs Markov invariance of the Ocneanu trace plus a degree
 argument. There is a second route that needs <strong>neither</strong>: induct along the
 skein recursion itself, on the same well-founded order the corpus's own HOMFLY
-engine already descends (<code>computations/homfly_skein_braid.py</code>).</p>
+engine already descends (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/homfly_skein_braid.py"><code>computations/homfly_skein_braid.py</code></a>).</p>
 <p>Lickorish's relation rearranges to <code>P₊ = v²·P₋ + v·z·P₀</code>. On braid words both
 children are again <code>n</code>-strand closures — switching moves <code>e ↦ e−2</code>, smoothing
 moves <code>e ↦ e−1</code> — so the MFW window propagates by pure interval arithmetic.</p>
@@ -1464,12 +1464,12 @@ closures, which is a large separate project, not a residue of this bean.</p>
 precedence over a fresh build on LEAN_PATH, making three real declarations
 report as "Unknown constant". Harmless in that direction; the same shadowing
 would let an axiom check PASS against old code. Put the fresh build first.</p>
-<h2>CLOSED (2026-08-22) — mathematical content complete; residue split to <code>qou-e6db</code></h2>
+<h2>CLOSED (2026-08-22) — mathematical content complete; residue split to <a href="../qou-e6db/"><code>qou-e6db</code></a></h2>
 <p>Closed on owner authorisation. Both ingredients are settled:</p>
 <ul>
 <li><strong>Ingredient 1</strong> (Markov invariance of the Ocneanu trace) — was <strong>already
 proved</strong> when this bean claimed it open. That claim came from a month-old
-progress note on <code>qou-bhrx</code> that I repeated without a corpus-grep; corrected
+progress note on <a href="../qou-bhrx/"><code>qou-bhrx</code></a> that I repeated without a corpus-grep; corrected
 in place earlier in this bean.</li>
 <li><strong>Ingredient 2</strong> (the degree argument) — closed by the skein-induction route,
 which needs neither the Ocneanu machinery nor Markov invariance:
@@ -1485,7 +1485,7 @@ unlink (<code>lickorish1997</code>) plus Bennequin's inequality (<code>bennequin
 here touches an actual knot — there is no HOMFLY in Lean, so nothing can
 produce an <code>MFWWitness</code> from a real link. That is <strong>infrastructure</strong>, not the
 mathematics this bean was about, and it is a formalization project on the scale
-of a Mathlib contribution. Tracked as <strong><code>qou-e6db</code></strong> with the full handoff:
+of a Mathlib contribution. Tracked as <strong><a href="../qou-e6db/"><code>qou-e6db</code></a></strong> with the full handoff:
 what is already done (do not redo), the four steps needed, and the honest
 scoping note that it cannot be drained in a session.</p>
 <p><strong>Retrospective worth keeping.</strong> Three self-contained proof routes for the base

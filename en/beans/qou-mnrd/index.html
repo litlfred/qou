@@ -1218,13 +1218,13 @@ details.bb-more > .bb-log-list {
 <h2>The finding</h2>
 <p><code>computations/witness_raw_float64_audit.py --strict</code> <strong>exits 1 on <code>origin/main</code></strong>
 (9d6fa7f2c, 2026-08-08). Three witnesses carry raw float64 and are not in
-<code>computations/raw-float64-baseline.json</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>:</p>
 <pre><code> 16  computations/qbeta/qborel-growth-budget-probe.witness.json
  15  computations/qbeta/cauchymul-order-cancellation-witness.witness.json
   4  computations/qbeta/c3-w2-c1-pole-divisor.witness.json
 </code></pre>
-<p>Landed by, respectively, <code>6cd4f9567</code> (plan+beans(W2)), <code>a62c65204</code>
-(probe(qou-6e88)), <code>54c41e4cd</code> (compute+lean(qou-wgnx)) — three different
+<p>Landed by, respectively, <a href="https://github.com/litlfred/qou/commit/6cd4f9567"><code>6cd4f9567</code></a> (plan+beans(W2)), <a href="https://github.com/litlfred/qou/commit/a62c65204"><code>a62c65204</code></a>
+(probe(<a href="../qou-6e88/">qou-6e88</a>)), <a href="https://github.com/litlfred/qou/commit/54c41e4cd"><code>54c41e4cd</code></a> (compute+lean(<a href="../qou-wgnx/">qou-wgnx</a>)) — three different
 sibling sessions.</p>
 <h2>How it was found, and why that matters</h2>
 <p>Surfaced by <code>/prepare-merge</code> on <code>claude/drain-float64-ratchet</code>: the ratchet was
@@ -1280,7 +1280,7 @@ owner's Actions budget against an explicit directive. Flagged for the owner as a
 decision, not fixed unilaterally; the durable fix available to agents is
 elsewhere.</p>
 <h2>What was actually done, and where the enforcement now lives</h2>
-<p><code>scripts/precision-gates.sh</code> — one runner for the whole NO-FLOAT64 family, in
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> — one runner for the whole NO-FLOAT64 family, in
 the same order as the workflow: q0-anchor flip, <code>mpf(&#x3C;float>)</code> source,
 float64-padding ratchet, <code>mp.dps</code> no-op, module-const precision, raw-float64
 ratchet, q0-value drift, plus the no-free-parameter certificate as ADVISORY
@@ -1303,7 +1303,7 @@ keep the workflow's step list and the script's <code>GATES</code> array in sync.
 <h2>Two findings the bean did not have</h2>
 <p><strong>1. A SECOND gate was red, and it was this arc's own defect.</strong>
 <code>module_const_precision_audit.py --strict</code> exited 1 on
-<code>computations/probes/one_loop_c_sigma_tetrahedral_probe.py:110</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_c_sigma_tetrahedral_probe.py#L110"><code>computations/probes/one_loop_c_sigma_tetrahedral_probe.py:110</code></a>:</p>
 <pre><code>VOL_41 = mpf("2.0298832128193072500424051085486440883603983786944…")
 </code></pre>
 <p>built at module scope, above <code>set_compute_dps()</code> in <code>main()</code>. mpmath was still
@@ -1313,7 +1313,7 @@ Fixed by calling the idempotent <code>set_compute_dps()</code> at module scope a
 constant. LOSSY 1 -> 0. The probe still passes 4/4 and no assertion value moved
 (the constant reaches the hot loop through <code>float()</code>), so this was latent rather
 than active -- which is exactly the kind of defect a static gate exists for.</p>
-<p>Worth naming: this landed in <code>e33b84aef</code>, on this same arc, in the window when
+<p>Worth naming: this landed in <a href="https://github.com/litlfred/qou/commit/e33b84aef"><code>e33b84aef</code></a>, on this same arc, in the window when
 the trigger was off. The three qbeta witnesses were not an unlucky sibling; the
 gap catches everyone including the session that opened the bean about it.</p>
 <p><strong>2. Two committed audit witnesses are STALE, one substantively.</strong>
@@ -1348,7 +1348,7 @@ dispatch-only, add a path-filtered <code>pull_request</code> trigger scoped to
 <code>computations/**</code> + <code>**/*.witness.json</code>, or restore full push+PR triggers.</p>
 <p><strong>Decision: leave it dispatch-only.</strong> The 2026-06-30 Actions-billing directive
 stands, now reaffirmed with the cost known rather than by default.</p>
-<p>So <code>scripts/precision-gates.sh</code> is not a stopgap until CI comes back — it IS the
+<p>So <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is not a stopgap until CI comes back — it IS the
 gate. Treat a skipped run the way you would treat a skipped CI check. Do not
 propose re-enabling the trigger again without a new reason; this was asked and
 answered.</p>
@@ -1362,7 +1362,7 @@ answered.</p>
 </code></pre>
 <p>Whoever picks this up: fix each at its producer (carry <code>mpmath.mpf</code> from source,
 serialize with <code>_precision.fmt</code>; <code>jpsi_boundstate_mass_probe.py</code> is the worked
-conversion), re-run the producer, and re-run <code>scripts/precision-gates.sh</code>.
+conversion), re-run the producer, and re-run <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>.
 Adding any of the three to <code>raw-float64-baseline.json</code> closes the bean and
 defeats the mechanism — the audit says so in its own output.</p>
 <h2>First real use of the gate found a defect in the gate. 2026-08-09</h2>
@@ -1376,7 +1376,7 @@ skip, which is the failure mode this whole bean is about.</p>
 <hr>
 <h2>2026-08-09 — the scope grew: 3 → 18 NEW + 2 REGRESSED</h2>
 <p>Re-measured after integrating <code>origin/main</code> (498 commits) into
-<code>claude/drain-float64-ratchet</code> for PR #4729:</p>
+<code>claude/drain-float64-ratchet</code> for <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>:</p>
 <pre><code>NEW dirty witnesses : 18   (was 3)
 REGRESSED           : 2    (was 0)
 </code></pre>
@@ -1409,17 +1409,17 @@ REGRESSED:
 <code>nastokes-*</code> (4 files, 1001 fields), <code>deltalambda/threerow-*</code> (4, 296),
 <code>alpha/*</code> (1, 91). Those look like three arcs each writing float64 through a
 shared helper, not eighteen independent mistakes.</p>
-<h3>Why this matters for PR #4729</h3>
+<h3>Why this matters for <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a></h3>
 <p>That PR's stated purpose is that the ratchet exits 0. It did, against the main
 of 2026-08-08. It does not against the main of 2026-08-09. <strong>The PR is
 otherwise ready</strong> — merges clean (origin/main is an ancestor), all its own
 gates pass, its drains verified — but its headline claim is now false, through
 no change of its own.</p>
 <p>The ratchet is a moving target: main accrues float64 debt faster than a single
-PR closes it. Whatever is decided for #4729, that is the structural problem,
-and a per-PR drain will not fix it. The guard installed by #4729
+PR closes it. Whatever is decided for <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>, that is the structural problem,
+and a per-PR drain will not fix it. The guard installed by <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>
 (<code>QOU_WITNESS_STRICT_FLOAT64=warn</code> by default, at <code>WitnessBuilder.save</code>) is the
-mechanism that would — but only once its default is <code>raise</code>, which #4729
+mechanism that would — but only once its default is <code>raise</code>, which <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>
 deliberately did not do because ~1580 baseline witnesses would break their
 producers on re-run.</p>
 <p><strong>Not done here, and deliberately:</strong> nothing baselined, no <code>--rebaseline</code>, no
@@ -1436,12 +1436,12 @@ alpha/*                   1       91     YES    (3) float64 upstream
 deltalambda/threerow-*    4      296     no     (2) mpmath, downcast
 the rest (incl. qbeta)    9       97      —     mixed, small
 </code></pre>
-<p>using PR #4729's own taxonomy. The clusters are real but they are NOT one
+<p>using <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>'s own taxonomy. The clusters are real but they are NOT one
 shared helper — they are two different failure modes:</p>
 <p><strong><code>nastokes-*</code> and <code>alpha/*</code> (1092 fields, 5 producers) are numpy.</strong>
 <code>nastokes_multigen_cluster_additivity_probe.py:522</code> is
 <code>trace=float(np.trace(Om))</code> — the linear algebra itself is float64. Draining
-these is a genuine port (category 3 in #4729's terms: "mpmath adaptive
+these is a genuine port (category 3 in <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s terms: "mpmath adaptive
 quadrature, gram_matrix_mp/tr_m_mp/hm_mp, clarabel-MPFR"), not a sink fix. The
 835-field witness is one probe emitting <code>omega</code>/<code>trace</code>/<code>R2</code>/<code>R3</code> per germ per
 shape per species — the count is large because the loop is wide, not because
@@ -1455,7 +1455,7 @@ result:</p>
 275:  a, b = float(a), float(b)
 </code></pre>
 <p>Line 250 is a VERDICT decided in float64, and 275 downcasts before further
-use. So the fix is the same discipline #4729 already applied to the em-linking
+use. So the fix is the same discipline <a href="https://github.com/litlfred/qou/issues/4729">#4729</a> already applied to the em-linking
 producers — <code>mp.nstr</code> at the sink with the <code>mpf</code> kept alive wherever a value is
 also compared or ordered — but it has to reach into the computation, not only
 the serialisation.</p>
@@ -1463,28 +1463,28 @@ the serialisation.</p>
 <p>Not 1485 undifferentiated fields. Roughly:</p>
 <ul>
 <li>296 fields / 4 producers — same shape as the em-linking drains this PR
-already did, and #4729 has the pattern;</li>
+already did, and <a href="https://github.com/litlfred/qou/issues/4729">#4729</a> has the pattern;</li>
 <li>1092 fields / 5 producers — numpy ports, the expensive kind;</li>
 <li>~97 fields / 9 producers — small and various, including the qbeta trio.</li>
 </ul>
 <p>The cheap half is a fifth of the fields and would take the ratchet from 18 NEW
 to 14 NEW — which does not make it green, so it does not on its own change the
-decision on #4729.</p>
+decision on <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>.</p>
 <hr>
-<h2>2026-08-09 — #4729 is MERGED; this bean is now the live item</h2>
-<p>PR #4729 merged as <code>25387e2a4</code> with its title and body rewritten to say the
+<h2>2026-08-09 — <a href="https://github.com/litlfred/qou/issues/4729">#4729</a> is MERGED; this bean is now the live item</h2>
+<p><a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a> merged as <a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a> with its title and body rewritten to say the
 ratchet is red, rather than the "goes green" claim it was opened with. So the
 one thing that was holding the honest statement out of <code>main</code> is gone: <strong><code>main</code>
 now carries the guard, the 15 drains, and an accurate account of what is still
 dirty.</strong></p>
-<p>Re-measured on <code>main</code> at <code>25387e2a4</code>:</p>
+<p>Re-measured on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a>:</p>
 <pre><code>NEW dirty witnesses : 18   (1,556 fields)
 REGRESSED           : 2
 drained since baseline : 6 file(s), -1,483 field(s)
 exit code           : 1
 </code></pre>
-<p>Unchanged from the pre-merge measurement, as expected — #4729 drained its own
-15 and none of the 18 is one of them. The <code>drained (progress)</code> line is #4729's
+<p>Unchanged from the pre-merge measurement, as expected — <a href="https://github.com/litlfred/qou/issues/4729">#4729</a> drained its own
+15 and none of the 18 is one of them. The <code>drained (progress)</code> line is <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s
 work showing up against the baseline:</p>
 <pre><code>38 -> 0    computations/inverse-markov-qvalues.witness.json
 30 -> 0    computations/jpsi-boundstate-mass.witness.json
@@ -1501,7 +1501,7 @@ work showing up against the baseline:</p>
  15  computations/deltalambda/threerow-sign-crossing.witness.json
 </code></pre>
 <p>Branch: <code>claude/drain-deltalambda-threerow</code>, cut fresh from <code>main</code> at
-<code>25387e2a4</code> (#4729's branch is merged and must not be built on).</p>
+<a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a> (<a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s branch is merged and must not be built on).</p>
 <p><strong>Not</strong> claimed by this session: the <code>nastokes-*</code> + <code>alpha/*</code> numpy ports
 (1092 fields, 5 producers) and the residual 9 small ones including the qbeta
 trio. Those stay open for whoever takes them; do not assume this branch covers
@@ -1541,7 +1541,7 @@ threerow_crossing_a_dependence_probe.py TypeError from reject_float64_q
 threerow_qcross_trend_probe.py          ModuleNotFoundError: scipy, then the same
 threerow_4he_completion_probe.py        ModuleNotFoundError: scipy, then the same
 </code></pre>
-<p><code>reject_float64_q</code> landed in <code>efcaf79ed</code> (2026-08-08T19:29Z, "NO FLOAT64: the
+<p><code>reject_float64_q</code> landed in <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> (2026-08-08T19:29Z, "NO FLOAT64: the
 braid word was f64 at source"). It rejects any mpf equal to its own float64 —
 which includes the grid endpoint <code>q_lo = mpf("1.0001")</code>. Every one of these
 probes sweeps a grid that starts there, so every one of them dies on its first
@@ -1621,7 +1621,7 @@ assertion's meaning. The mpf values are kept in a parallel structure.</p>
 <p><code>threerow_chi_sparse.py</code> imports <code>scipy.sparse</code> at module scope with no
 fallback, so two of the four producers hard-require scipy. The repo has no
 top-level <code>requirements.txt</code> or <code>pyproject.toml</code> declaring it (only
-<code>qou-mass/pyproject.toml</code>, unrelated), and scipy was absent from this container
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/pyproject.toml"><code>qou-mass/pyproject.toml</code></a>, unrelated), and scipy was absent from this container
 until installed by hand. Recorded, not fixed: adding a dependency manifest is a
 structural change beyond this drain.</p>
 <h3>CORRECTION to the blast-radius note above: <code>gram_qtrace</code> is a DIFFERENT defect</h3>
@@ -1662,7 +1662,7 @@ fails from every cwd). Pre-existing, produces no witness, not touched.</p>
 <hr>
 <h2>DONE — the <code>deltalambda/threerow-*</code> four are drained. 18 NEW -> 14 NEW</h2>
 <p>Branch <code>claude/drain-deltalambda-threerow</code> (cut fresh from <code>main</code> at
-<code>25387e2a4</code>; #4729's branch was merged and must not be built on). Pushed.</p>
+<a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a>; <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s branch was merged and must not be built on). Pushed.</p>
 <pre><code>threerow-qcross-trend            126 -> 0
 threerow-crossing-a-dependence    82 -> 0
 threerow-4he-completion           73 -> 0
@@ -1713,7 +1713,7 @@ serialization split — and nothing here reduces them.</p>
 <li>the qbeta trio (3 files, 35) — the bean's original three, still undrained</li>
 <li>7 further small ones, and the 2 REGRESSED</li>
 <li><code>gram_qtrace_hutchinson_probe.py</code> — dps-ordering fix applied and COMMITTED
-(<code>02b612f96</code>); witness NOT regenerated. The producer gets past the guard now
+(<a href="https://github.com/litlfred/qou/commit/02b612f96"><code>02b612f96</code></a>); witness NOT regenerated. The producer gets past the guard now
 but outruns this container: no output after 4 min, and a background run was
 killed at ~10 min CPU (16 GB free, so slowness rather than memory). Its q₀
 moves in the 17th digit, so its numbers will move — that needs its own
@@ -1741,8 +1741,8 @@ c3-w2-c1-pole-divisor            4 -> 0
 </code></pre>
 <h3>The qbeta trio — this bean's ORIGINAL three — are done</h3>
 <p>And the reason they landed undrained is now concrete: <strong>all three write their
-own <code>json.dump</code> and never pass <code>WitnessBuilder.save</code></strong>, so #4729's guard could
-not see them. That is the bypass #4729's own PR body flagged as its known
+own <code>json.dump</code> and never pass <code>WitnessBuilder.save</code></strong>, so <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s guard could
+not see them. That is the bypass <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s own PR body flagged as its known
 limit; the trio is the worked example of it.</p>
 <p>All three turned out to be EXACT RATIONAL computations done in float64 —
 integer kernel degrees over integers, <code>log_q</code> values over <code>n^2</code>. Fixed with
@@ -1803,7 +1803,7 @@ alpha-k-jones-markov-h12                91
 nastokes-germ-gauge-covariance          52
 nastokes-transverse-curvature-seifert   16
 </code></pre>
-<p>These are category 3 in #4729's taxonomy — the linear algebra itself is
+<p>These are category 3 in <a href="https://github.com/litlfred/qou/issues/4729">#4729</a>'s taxonomy — the linear algebra itself is
 float64 (<code>trace=float(np.trace(Om))</code>). Not a serialization split; a port. They
 are 78% of the remaining fields and none of this batch's technique applies.</p>
 <h3>Reproducibility defects found along the way (not float64, but worse)</h3>
@@ -1876,7 +1876,7 @@ the same way every other drain in this branch was checked.</p>
 <h2>Fourth batch: pyhecke_native BUILT. 3 NEW + 1 REGRESSED -> 1 NEW + 1 REGRESSED</h2>
 <p>The three witnesses I had recorded as "cannot be regenerated in this container"
 were only blocked on a missing Rust extension, and the repo ships a script to
-build it: <code>scripts/build-pyhecke-native.sh</code>. It works, ~4 minutes.</p>
+build it: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-pyhecke-native.sh"><code>scripts/build-pyhecke-native.sh</code></a>. It works, ~4 minutes.</p>
 <pre><code>pip install maturin; maturin build --release; pip install the wheel
 </code></pre>
 <p>Its header explains the one non-obvious part, and it matters for any agent
@@ -1926,7 +1926,7 @@ identical environment, deterministic across repeats.</p>
 <p><strong>This is the second witness in this bean found to predate a fix that changed
 its numbers</strong> (the first being the threerow four, which predated the guard
 rather than a value change). The pattern to expect: anything computed in the
-window around 2026-08-08 may carry pre-<code>efcaf79ed</code> digits.</p>
+window around 2026-08-08 may carry pre-<a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> digits.</p>
 <h3><code>chi-helium-4-h12-at-q0-50dps</code>: NOT a drain decision, so not made</h3>
 <p>Its 78 fields are all <code>compute_time_sec</code>, and the obvious move — run
 <code>_b0vf_complete_he4_witness.py</code>, which advertises "rewrites the witness in
@@ -1951,7 +1951,7 @@ witness is reverted and untouched. What IS done: the timing sinks are fixed in
 and the b0vf script, i.e. the wrong two.</p>
 <p>A regeneration via the correct owner (<code>--fresh</code>, n=12, 77 partitions in mpfr)
 is running but is slow; whoever finishes it should expect the same
-pre-<code>efcaf79ed</code> staleness question the atomic witness had, and should diff
+pre-<a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> staleness question the atomic witness had, and should diff
 before committing.</p>
 <h2>State: 1 NEW + 1 REGRESSED, 541,817 -> 540,281 fields</h2>
 <pre><code>ground-state-ordering-argmin-sweep   1   blocked: its lean_bridge block has
@@ -2105,7 +2105,7 @@ higher-order pole was unresolved, never whether the sum was finite.</li>
 NaN does not explain — it contains hand-written <code>+20.27</code> and <code>+202689</code>, and
 JSON forbids a leading plus. Not touched (deprecated).</p>
 <hr>
-<h2>MERGED — PR #4893, <code>8cf939a3b</code>. Ratchet on <code>main</code>: 4 NEW, 0 REGRESSED</h2>
+<h2>MERGED — <a href="https://github.com/litlfred/qou/pull/4893">PR #4893</a>, <a href="https://github.com/litlfred/qou/commit/8cf939a3b"><code>8cf939a3b</code></a>. Ratchet on <code>main</code>: 4 NEW, 0 REGRESSED</h2>
 <p>From 18 NEW + 2 REGRESSED when this branch started. <strong>Both REGRESSED entries
 are gone.</strong> Rebase-merged as 47 linear commits per AGENTS.md rule 8.</p>
 <p>Two mechanical notes for the next merge of this kind:</p>
@@ -2161,7 +2161,7 @@ module-const precision    y_lambda_su_n.py REG_ZC / REG_ZD
 </code></pre>
 <hr>
 <h2>THE RATCHET IS GREEN. 0 NEW, 0 REGRESSED — and so are the other two gates</h2>
-<p><code>scripts/precision-gates.sh</code>: <strong>All blocking precision gates green.</strong></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>: <strong>All blocking precision gates green.</strong></p>
 <p>From 18 NEW + 2 REGRESSED when this bean's arc started, through 21 NEW + 2 that
 <code>main</code> accrued in parallel. <strong>Nothing baselined, no <code>--rebaseline</code>, no number
 hand-edited</strong> — every entry fixed at its producer and verified by diffing the
@@ -2169,8 +2169,8 @@ regenerated witness against a pre-drain copy.</p>
 <h3>The last entry was stuck on a destructive producer, not on float64</h3>
 <p><code>ground-state-ordering-argmin-sweep</code> sat at 1 field for the whole arc because
 re-running it DELETED a published result: its witness carries a <code>lean_bridge</code>
-block <strong>no producer writes</strong> (added by <code>7c60b2f38</code>, cited by
-<code>docs/audits/2026-08-09-ground-state-ordering-truth-value.md</code>), and the write
+block <strong>no producer writes</strong> (added by <a href="https://github.com/litlfred/qou/commit/7c60b2f38"><code>7c60b2f38</code></a>, cited by
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-ground-state-ordering-truth-value.md"><code>docs/audits/2026-08-09-ground-state-ordering-truth-value.md</code></a>), and the write
 was a plain overwrite.</p>
 <p>Fixed by making the write MERGE — any top-level block already on disk that the
 run does not compute is carried forward, and the run prints which. A producer
@@ -2262,7 +2262,7 @@ re-running (it exceeds a 200 s budget, hence the earlier "not reached").</p>
 (carbon-10) and oxygen-14 is A=14; the helium extract and
 <code>habiro_coefficients_interpolate.py</code> do not mention it either.</p>
 <p>Its history says why: the witness's <code>computedAt</code> is 2026-06-29, but the ONLY
-commit touching the file is <code>d156e8d50</code> (2026-08-02) — a docs+bean commit about
+commit touching the file is <a href="https://github.com/litlfred/qou/commit/d156e8d50"><code>d156e8d50</code></a> (2026-08-02) — a docs+bean commit about
 the saddle-offset probe, nothing to do with habiro. So it sat uncommitted for a
 month and was swept into an unrelated commit from someone's working tree.</p>
 <p>Its 2 NaN fields are exactly the ones the habiro fix repairs, so re-running
@@ -2285,17 +2285,17 @@ they should be ~1e-50 if MPFR were really active, so it is worth confirming the
 wheel actually enables the MPFR path rather than a second f64 backend, before
 treating the new numbers as more precise. Not resolved here.</p>
 <hr>
-<h2>2026-08-10 — the ratchet is GREEN. PR #4895 open.</h2>
+<h2>2026-08-10 — the ratchet is GREEN. <a href="https://github.com/litlfred/qou/pull/4895">PR #4895</a> open.</h2>
 <p>The bean's title condition is finally addressable. Measured on
-<code>claude/drain-main-inherited-float64</code> @ <code>32ffd6fe7</code>, committed as
-<code>computations/witness-raw-float64-audit.witness.json</code>:</p>
+<code>claude/drain-main-inherited-float64</code> @ <a href="https://github.com/litlfred/qou/commit/32ffd6fe7"><code>32ffd6fe7</code></a>, committed as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a>:</p>
 <pre><code>new_not_baselined : 0     (was 18)
 regressed         : 0     (was 2)
 drained_files     : 18
 total_fields      : 540,028
 baseline_files    : 1,582
 </code></pre>
-<p><code>scripts/precision-gates.sh</code> — <strong>all blocking precision gates green</strong>, not the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> — <strong>all blocking precision gates green</strong>, not the
 ratchet alone. The other two that were red are both one root cause, the
 mpf-literal-before-<code>mp.dps</code> defect: <code>cross_check_trM_1ppb.py</code>'s
 <code>TOLERANCE_PPQ</code> (float64-padding) and <code>y_lambda_su_n.py</code>'s <code>REG_ZC</code>/<code>REG_ZD</code>
@@ -2363,7 +2363,7 @@ the C cache + its 17      qou-wgta P0. `y-lambda-at-q0.witness.json` is
 <h3>Bean status</h3>
 <p>Stays <strong>in-progress</strong>. The title condition — "<code>main</code> is RED on its own
 raw-float64 ratchet" — is false on this branch and will be false on <code>main</code> only
-once #4895 merges. Do not close it before then, and re-measure rather than
+once <a href="https://github.com/litlfred/qou/issues/4895">#4895</a> merges. Do not close it before then, and re-measure rather than
 assume: <code>main</code> accrues float64 debt from sibling arcs faster than any single PR
 closes it, which is the structural point this bean has been making since the
 3 -> 18 revision.</p>
@@ -2388,8 +2388,8 @@ witness, z at proton in the re-run, matching to f64 epsilon (6.4e-17 / 9.5e-17).
 11.5 ppb in q₀ → 3.0e-10 in z → ~4.2e-7 in <code>x_star</code>. Fixed by declaring the
 producer <code>ideal_muon</code> in <code>q0_anchor_manifest.json</code>; regenerated 235/240 fields
 identical, 4 NaN → null, 1 field moved one ulp in its 50th decimal digit.
-Raw float64 101 vs baseline 105, so a drain. Commit <code>0a5b2b6c7</code>.</p>
-<p><strong>The generalisable part is now its own bean: <code>qou-po7i</code>.</strong> The anchor is chosen
+Raw float64 101 vs baseline 105, so a drain. Commit <a href="https://github.com/litlfred/qou/commit/0a5b2b6c7"><code>0a5b2b6c7</code></a>.</p>
+<p><strong>The generalisable part is now its own bean: <a href="../qou-po7i/"><code>qou-po7i</code></a>.</strong> The anchor is chosen
 by <code>sys.argv[0]</code>'s stem, 2384 of 2785 producers are undeclared, and 1887
 witnesses record no anchor at all — so a silent 11.5 ppb re-anchoring gets
 attributed to whatever else changed, which is exactly the mistake above.</p>
@@ -2428,7 +2428,7 @@ rediscovered as a regression.)</p>
 <p>The last two:</p>
 <ul>
 <li><strong><code>a-K-via-lp-dual-hecke-basis</code></strong> — a q₀ anchor, not a solver. Corrected
-above; the systemic half is <code>qou-po7i</code>.</li>
+above; the systemic half is <a href="../qou-po7i/"><code>qou-po7i</code></a>.</li>
 <li><strong><code>habiro-coefficients-oxygen-14</code></strong> — regenerated. <code>tr_M_at_q0_via_u_poly</code>
 NaN → 8.17775810558832e-06 and <code>tr_M_at_q0_rel_err</code> NaN → <strong>0.0</strong>. The
 rel_err is the load-bearing one: tr_M at q₀ computed two independent ways,
@@ -2442,8 +2442,8 @@ scripts read, so someone should decide whether it is expected for A=14.</p>
 <p>Branch rebased onto <code>origin/main</code> (35 commits, zero file overlap, clean) and all
 blocking precision gates re-run green on the integrated tree: ratchet 0 NEW /
 0 REGRESSED, drained_files 19, total_fields 540,024.</p>
-<h2>Fresh measurement 2026-08-10 (agent-4912 session, off PR #4935)</h2>
-<p>Re-measured on <code>origin/main</code> @ <code>86c58229a3</code> while running
+<h2>Fresh measurement 2026-08-10 (agent-4912 session, off <a href="https://github.com/litlfred/qou/pull/4935">PR #4935</a>)</h2>
+<p>Re-measured on <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/86c58229a3"><code>86c58229a3</code></a> while running
 <code>precision-gates.sh --changed</code> for an unrelated one-witness metadata refresh.
 <strong>The composition has changed and the count is well down</strong> from this bean's
 title figure (18 NEW + 2 REGRESSED):</p>
@@ -2463,11 +2463,11 @@ REGRESSED (count increased)    : 1
 they have been drained. The drain counter (<code>21 file(s), -178 field(s)</code>)
 corroborates.</li>
 <li>The surviving REGRESSED entry is <code>a-K-via-lp-dual-full</code>, which is
-<strong><code>qou-ftuv</code>'s</strong> scope (LP-dual witnesses carry raw float64 by construction;
+<strong><a href="../qou-ftuv/"><code>qou-ftuv</code></a>'s</strong> scope (LP-dual witnesses carry raw float64 by construction;
 draining needs the shared contract changed). Not independently actionable
 here.</li>
 <li>The surviving NEW entry is <code>kappa-shell8-excess-convention</code> (25 fields),
-adjacent to <code>qou-o16k</code>.</li>
+adjacent to <a href="../qou-o16k/"><code>qou-o16k</code></a>.</li>
 <li>Confirmed inherited, not branch damage, by the same test this bean used:
 both files are byte-identical to <code>origin/main</code> (<code>git diff origin/main -- &#x3C;f></code>
 empty) and neither is touched by the measuring branch.</li>
@@ -2477,7 +2477,7 @@ Nothing was baselined, <code>--rebaseline</code> was not run, and no number was
 hand-edited to reach this reading.</p>
 <hr>
 <h2>2026-08-15 — the ratchet's one remaining red, and a regeneration that does NOT work here</h2>
-<p>Re-measured on <code>main</code> at <code>ebc21d1ae</code> (main moved 1021 commits since the last
+<p>Re-measured on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/ebc21d1ae"><code>ebc21d1ae</code></a> (main moved 1021 commits since the last
 entry):</p>
 <pre><code>NEW dirty witnesses : 0
 REGRESSED           : 1     rho-k-co-casimir-extended.witness.json  3 -> 4
@@ -2485,7 +2485,7 @@ drained since baseline : 14 file(s)  (incl. binding-k-enumerator 2210 -> 0)
 </code></pre>
 <p><strong>The one red is timing metadata, not physics.</strong> All four fields are
 <code>per_atom[i].compute_wall_sec</code> — <code>0.34</code>, <code>9.28</code>, <code>9.45</code>, <code>2533.2</code>. The producer
-was ALREADY fixed by <code>29b209ce9</code> ("float64: four timing fields serialised as
+was ALREADY fixed by <a href="https://github.com/litlfred/qou/commit/29b209ce9"><code>29b209ce9</code></a> ("float64: four timing fields serialised as
 strings"), changing <code>round(t1-t0, 2)</code> to <code>f"{t1-t0:.2f}"</code>. Only the witness was
 never regenerated, so this is the second half of someone else's change, and it
 is what holds <code>/prepare-merge</code> §4b red for every PR.</p>
@@ -2674,10 +2674,10 @@ written for exactly this wall.</p>
 <h2>2026-08-15 (later) — regeneration is not merely SLOW, it restates the science</h2>
 <p>Appended rather than filed separately: the entry above already establishes the
 red (rho-k 3 → 4, all <code>per_atom[i].compute_wall_sec</code>, producer fixed by
-<code>29b209ce9</code>, witness never regenerated) and that regeneration was abandoned on
+<a href="https://github.com/litlfred/qou/commit/29b209ce9"><code>29b209ce9</code></a>, witness never regenerated) and that regeneration was abandoned on
 <strong>performance</strong> grounds — 2h05m, workers at 9.9/3.7/1.3/0.0 % CPU. This adds a
 second, independent reason not to run it as hygiene, found while draining the
-last gating red after <code>qou-pgdw</code> / PR #5141 landed.</p>
+last gating red after <a href="../qou-pgdw/"><code>qou-pgdw</code></a> / <a href="https://github.com/litlfred/qou/pull/5141">PR #5141</a> landed.</p>
 <p><strong>Two recorded upstream witnesses have drifted</strong> since the committed rho-k was
 computed:</p>
 <ul>
@@ -2739,7 +2739,7 @@ these are wall-clock diagnostics rather than integrator output.</p>
 <h2>Cross-check from another session: the stated RED condition no longer holds</h2>
 <p>Not changing this bean's status — it is not mine — but the headline is stale
 enough to mislead a reader deciding whether to act.</p>
-<p>Measured on <code>main</code> @ <code>7a781b494b7</code>, 2026-08-19:</p>
+<p>Measured on <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/7a781b494b7"><code>7a781b494b7</code></a>, 2026-08-19:</p>
 <pre><code>witnesses carrying raw float64 : 1539
 baseline files / fields        : 1572 / 536,570
 drained since baseline         : 48 file(s), +4,264 field(s)
@@ -2755,10 +2755,10 @@ are worth knowing about before re-opening it: <code>witness_shape_guard.py</code
 (blocking — a gutted witness scores zero raw floats and reads as a perfect
 drain, which this ratchet cannot distinguish) and
 <code>numpy_mpmath_dtype_leak_audit.py</code> (blocking, green).</p>
-<p>Still genuinely uncovered: <code>docs/audits/scripts/</code>, where the ratchet runs
-ADVISORY only and carries 6 dirty witnesses — tracked as <code>qou-irzg</code>.</p>
+<p>Still genuinely uncovered: <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a>, where the ratchet runs
+ADVISORY only and carries 6 dirty witnesses — tracked as <a href="../qou-irzg/"><code>qou-irzg</code></a>.</p>
 <h2>Re-measured 2026-08-25 on <code>main</code> @ 5483aa95f — 5 NEW, 0 REGRESSED</h2>
-<p>Measured while merge-verifying #5754 (the gate was run in full on bare <code>main</code>
+<p>Measured while merge-verifying <a href="https://github.com/litlfred/qou/issues/5754">#5754</a> (the gate was run in full on bare <code>main</code>
 and on the rebased branch, then diffed). The headline count above was 15 days
 stale, and stale in the <strong>good</strong> direction — 18 NEW + 2 REGRESSED at the
 2026-08-10 update, against <strong>5 NEW + 0 REGRESSED</strong> now. The REGRESSED tier is
@@ -2779,10 +2779,10 @@ open item is the absence of enforcement, not any particular producer: CI is
 <code>workflow_dispatch</code>-only under the 2026-06-30 Actions-billing directive, so
 nothing runs the ratchet on a push and each new dirty witness lands the same
 way the last three did.</p>
-<p><code>sigma1cubed-seifert-surface-term</code> is referenced by bean <code>qou-3q7t</code>; the other
+<p><code>sigma1cubed-seifert-surface-term</code> is referenced by bean <a href="../qou-3q7t/"><code>qou-3q7t</code></a>; the other
 four appear in no bean.</p>
 <h3>Do not conflate this with the laundering tier</h3>
-<p>Recorded because it happened during the #5754 verification and reached a PR
+<p>Recorded because it happened during the <a href="https://github.com/litlfred/qou/issues/5754">#5754</a> verification and reached a PR
 comment before it was caught. The <code>precision-gates.sh</code> output carries two
 float64 gates and only one of them gates:</p>
 <ul>
@@ -2792,17 +2792,17 @@ laundered <code>mpf(str(&#x3C;f64>))</code> sites live (<code>a_operator_categor
 <code>canonical_tr_m_via_branching.py:670</code>,
 <code>wlambda_normalisation_census.py:91</code>, all reading <code>q_parameter.Q</code>), plus
 the 202-site <code>F64_CAST</code> tier. Real defects — the wider class is bean
-<code>qou-840k</code> — but they are <strong>not</strong> what makes <code>main</code> exit 1.</li>
+<a href="../qou-840k/"><code>qou-840k</code></a> — but they are <strong>not</strong> what makes <code>main</code> exit 1.</li>
 </ul>
 <p>Describing the laundered sites as "the blocking red" is wrong in both
 directions: it assigns the blocker to files that are not blocking, and it
 hides the five witnesses that are.</p>
 <h2>CLOSED 2026-08-25 — main is GREEN, and the door swung again while this was open</h2>
-<p>Verified on <code>main</code> @ <code>6137e6244</code>: <code>witness_raw_float64_audit.py --strict</code> <strong>exits 0</strong>,
+<p>Verified on <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/6137e6244"><code>6137e6244</code></a>: <code>witness_raw_float64_audit.py --strict</code> <strong>exits 0</strong>,
 <code>NEW dirty 0</code>, <code>REGRESSED 0</code>. The titular condition is false and this bean is
 completed.</p>
 <p>All five witnesses named in the entry above were drained the same day, at the
-producer, by a sibling working <code>qou-j6gb</code>:</p>
+producer, by a sibling working <a href="../qou-j6gb/"><code>qou-j6gb</code></a>:</p>
 <pre><code>56c4efefc  birkhoff-barodd-pythagoras-bridge      28 -> 0
 e1114b1b2  a3-branching + yekutieli-surface2form  21+4 -> 0
 01c7d8806  sigma1cubed-seifert-surface-term        1 -> 0
@@ -2821,9 +2821,9 @@ nothing runs the ratchet on a push — CI is <code>workflow_dispatch</code>-only
 <p><strong>Do not read GREEN as the problem being solved.</strong> It means the corpus is clean
 at this instant. The enforcement gap is the durable item and it survives this
 bean; it is not tracked here, because this bean was only ever about a count.</p>
-<p>Related: <code>8b2e57980</code> records a sibling finding that main's committed audit
+<p>Related: <a href="https://github.com/litlfred/qou/commit/8b2e57980"><code>8b2e57980</code></a> records a sibling finding that main's committed audit
 witness <em>understated</em> the ratchet — same family as the staleness measured in
-<code>qou-82ur</code>, and a reason not to trust a committed audit witness's counts
+<a href="../qou-82ur/"><code>qou-82ur</code></a>, and a reason not to trust a committed audit witness's counts
 without re-running.</p>
 <hr>
 <h2>RECURRENCE, measured 2026-08-31 — the revolving door turned again</h2>
@@ -2832,7 +2832,7 @@ without re-running.</p>
 own title ("the revolving door is the finding") confirmed a further time rather
 than a new discovery. Status reopened: <code>completed</code> was accurate about the five
 and is not accurate about the ratchet's current state.</p>
-<p>Measured on <code>origin/main</code> @ <code>321db77338</code> via
+<p>Measured on <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/321db77338"><code>321db77338</code></a> via
 <code>python3 computations/witness_raw_float64_audit.py</code> (exit 1):</p>
 <table>
 <thead>
@@ -2845,18 +2845,18 @@ and is not accurate about the ratchet's current state.</p>
 <tbody>
 <tr>
 <td><strong>NEW dirty</strong></td>
-<td><code>computations/probes/arc-count-diagnostic-degeneracy.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/arc-count-diagnostic-degeneracy.witness.json"><code>computations/probes/arc-count-diagnostic-degeneracy.witness.json</code></a></td>
 <td>4</td>
 </tr>
 <tr>
 <td><strong>REGRESSED</strong></td>
-<td><code>computations/audits/braid-encoding-audit.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/braid-encoding-audit.witness.json"><code>computations/audits/braid-encoding-audit.witness.json</code></a></td>
 <td>89 -> 91</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Attribution is airtight and needed no main checkout.</strong> It was found on the
-slice-E drain branch (<code>qou-srvu</code>, PR #6259) after merging main. All THREE
+slice-E drain branch (<a href="../qou-srvu/"><code>qou-srvu</code></a>, <a href="https://github.com/litlfred/qou/pull/6259">PR #6259</a>) after merging main. All THREE
 relevant inputs -- both offending witnesses <em>and</em>
 <code>computations/audits/raw-float64-baseline.json</code> that they are judged against --
 are byte-identical to <code>origin/main</code>, and <code>git log origin/main..HEAD --name-only</code> never names them. The audit's verdict on those two files is
@@ -2870,11 +2870,11 @@ observed this session -- slice E lists it beside <code>casimir_q_factorial_probe
 ordinary drain.</p>
 <p>And the standing REGRESSED entry has itself CHANGED. Through 2026-08-30 the
 single REGRESSED line on every branch measured this session was
-<code>he-nu-sdp-saturation-obstruction</code> (5 -> 11, from <code>fcc65c1380</code>); five slices
+<code>he-nu-sdp-saturation-obstruction</code> (5 -> 11, from <a href="https://github.com/litlfred/qou/commit/fcc65c1380"><code>fcc65c1380</code></a>); five slices
 independently confirmed it as not-theirs. Today it is <code>braid-encoding-audit</code>
 instead. So a REGRESSED line that "everyone already knows about" is not a
 stable landmark -- re-read the filename each time rather than assuming it is
-the same one. That is the same masking hazard bean <code>qou-dqhd</code> was opened for:
+the same one. That is the same masking hazard bean <a href="../qou-dqhd/"><code>qou-dqhd</code></a> was opened for:
 a permanently non-zero REGRESSED count hides the next real one, and here it
 hid a substitution.</p>
 <h2>Summary of Changes</h2>

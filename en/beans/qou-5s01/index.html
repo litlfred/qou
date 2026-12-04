@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T17:21:15Z">2026-08-19 17:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1251,11 +1251,11 @@ one carrying <code>Mathlib/Tactic.olean</code>. Use the QOU-local tree:</p>
 <pre><code>R=content/quantum-observable-universe/lean
 export LEAN_PATH=$(find "$R/.lake" -type d -name lean -path "*build/lib*" | tr '\n' ':')
 </code></pre>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: DONE.</strong> Landed: the anchor is extended to K=21. Naming hazard: "D-ladder" is KC21's D(ũ) ladder function, not convention D. The ladder it grades is built on the C-frame α / Q_A, so its physical relevance is C-frame even though the Lean fact stands.</p>
 <p>Evidence: <code>L/QBeta/DLadderTwoAdicGrading.lean:109</code> <code>bDen_two_adic_graded : TwoAdicParityGraded bDen 21</code> plus the <code>_five</code> corollary. Textually sorry/axiom-free ("sorry" occurs only in docstrings). <code>DLadderGradingConjecture</code> class remains open, as the bean says.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

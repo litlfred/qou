@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-02 — <code>computations/probes/logratio_exactly_extensive_probe.py</code> (4/4)</h2>
-<p>Completes the dichotomy opened by <code>chain_binding_closed_form_probe</code> (#6394).</p>
+<h2>Measured 2026-09-02 — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/logratio_exactly_extensive_probe.py"><code>computations/probes/logratio_exactly_extensive_probe.py</code></a> (4/4)</h2>
+<p>Completes the dichotomy opened by <code>chain_binding_closed_form_probe</code> (<a href="https://github.com/litlfred/qou/issues/6394">#6394</a>).</p>
 <h3>The result</h3>
 <p>With <code>b = A-1</code> bonds the measured structure is <code>S_off = g^(b+1)</code>,
 <code>S_on = g^(b+1)·f^b</code>, so</p>
@@ -1246,7 +1246,7 @@ QOU.MassTheory.MarginalRatio.logRatio_independent_of_growth
 </code></pre>
 <h3>Scope — shape, NOT magnitude</h3>
 <p>This settles only which channel is extensive. The magnitude is separately
-measured to be wrong by the <code>t7qv</code> arc: <code>B(4He) = 10.387277</code> vs AME <code>28.295661</code>
+measured to be wrong by the <a href="../t7qv/"><code>t7qv</code></a> arc: <code>B(4He) = 10.387277</code> vs AME <code>28.295661</code>
 (-63.29 %), three-body term negative at all eight A=3 orderings, four-body
 negative in 80/80 random bond orders — every many-body correction pushing
 further from the data.</p>
@@ -1254,7 +1254,7 @@ further from the data.</p>
 closes is the shape question; the arc's remaining difficulty is entirely in the
 magnitude category now.</p>
 <h2>EXTENDED 2026-09-02 — the channel has NO many-body term at all</h2>
-<p><code>computations/probes/logratio_exactly_pairwise_additive_probe.py</code>, 4/4.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/logratio_exactly_pairwise_additive_probe.py"><code>computations/probes/logratio_exactly_pairwise_additive_probe.py</code></a>, 4/4.</p>
 <p>Extended the exact-linearity test from the pure chains to <strong>every mixed
 composition</strong> of A=3 and A=4:</p>
 <pre><code>S_on/S_off = f_pp^(Z-1) * f_pn * f_nn^(N-1)     worst rel dev 1.78e-50
@@ -1269,8 +1269,8 @@ is none to find.</strong> Whatever closes the gap must change the per-bond VALUE
 the BOND COUNT — it cannot be an irreducible 3- or 4-body piece of L. That
 removes a candidate class; it does not supply the binding.</p>
 <h3>Tension with t7qv, and the candidate reconciliation</h3>
-<p><code>t7qv</code> measures three-body negative at all 8 A=3 orderings (<code>c1491ec174</code>) and
-four-body negative in 80/80 random bond orders (<code>2bbb6115c5</code>), by <strong>Mobius
+<p><a href="../t7qv/"><code>t7qv</code></a> measures three-body negative at all 8 A=3 orderings (<a href="https://github.com/litlfred/qou/commit/c1491ec174"><code>c1491ec174</code></a>) and
+four-body negative in 80/80 random bond orders (<a href="https://github.com/litlfred/qou/commit/2bbb6115c5"><code>2bbb6115c5</code></a>), by <strong>Mobius
 inversion over nucleon SUBSETS</strong>. Not in conflict with additivity over the
 CHAIN bond set: for chain 1-2-3, the subset {1,3} has a sub-braid where 1 and 3
 are adjacent and bonded, while the full chain has no such bond. Mobius
@@ -1287,7 +1287,7 @@ canonical            0.50822978937673896258     rel 1.41e-4
 <p>Not a defect: <code>atomic_tr_m_helium4_canonical.py:243</code> defines
 <code>f_pn = z_d - h_q*(1/2 - delta/4)</code>, the colour-WEIGHTED value; this probe uses
 the blind arm. Every mixed composition carries exactly one <code>averaged_weighted</code>
-crossing (#6379) and that is the only place the arms differ — #6379 measured
+crossing (<a href="https://github.com/litlfred/qou/issues/6379">#6379</a>) and that is the only place the arms differ — <a href="https://github.com/litlfred/qou/issues/6379">#6379</a> measured
 the gap at ~1e-4. <code>f_pp</code> and <code>f_nn</code> are arm-independent: a pure chain carries
 no <code>averaged_weighted</code> crossing at all.</p>
 <h2>PARAMETER-FREE REFUTATION 2026-09-02 — the chain bond set cannot make an alpha</h2>
@@ -1343,7 +1343,7 @@ that observation.</p>
 is 19.6 %, far larger than the ~1e-4 colour arm, so it is a different
 construction. NOT reconciled here.</p>
 <h2>🛑 SCOPE CORRECTION — "all three repairs are closed" was WRONG</h2>
-<p>Reconciling the 19.6 % <code>B(4He)</code> disagreement with <code>t7qv</code> found an error in the
+<p>Reconciling the 19.6 % <code>B(4He)</code> disagreement with <a href="../t7qv/"><code>t7qv</code></a> found an error in the
 entry above, made one commit earlier.</p>
 <p><code>StrandLayoutForcesChain</code> forbids a <strong>single generator</strong> from joining
 non-consecutive nucleons. It does NOT forbid a bond routed through <strong>several</strong>

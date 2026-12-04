@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:05:00Z">2026-08-08 08:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:50:37Z">2026-11-24 09:50 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Two residuals left by <code>qou-slpd</code>, both bounded.</p>
+<p>Two residuals left by <a href="../qou-slpd/"><code>qou-slpd</code></a>, both bounded.</p>
 <h2>1. <code>slope = level</code> is proved only at <code>k = 1, 2</code></h2>
 <p><code>QGevreyOrder</code> §MI-3(d) carries <code>slopeOneCoeff_order_one</code> (slope 1 → order 1 =
 level 1, the degenerate touchstone) and <code>slopeTwoCoeff_order_half</code> (slope 2 →
@@ -1252,13 +1252,13 @@ an MI-2/MI-3 refinement."</em> Adding <code>IsQGevreyOrderLE</code> and the one-
 would let the <code>L_k</code> family be stated without the subsequence dodge.</p>
 <h2>2. <code>infSideCoeff</code>'s recursion is still defined-to-match</h2>
 <p><code>C1SeriesConvergence.infSideCoeff</code> — the <code>h_k</code> recursion of
-<code>computations/qbeta/c3_w2_c1_pole_divisor.py</code>, the <code>∞</code>-side of the <strong>connection
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_pole_divisor.py"><code>computations/qbeta/c3_w2_c1_pole_divisor.py</code></a>, the <code>∞</code>-side of the <strong>connection
 matrix</strong> construction — is <em>defined</em> to match the script, so
 <code>summable_infSideCoeff</code> certifies convergence of a stated sequence, not that
 <code>Y_∞</code> is a solution.</p>
 <p>✅ <strong>DONE 2026-08-08 — both sides.</strong> <code>zeroCoeffAt_eq_zero_iff</code> and
 <code>infCoeffAt_eq_zero_iff</code> in <code>C1SeriesConvergence</code>, plus
-<code>computations/qbeta/c3_w2_c1_side_recursions_derived.py</code> (4/4) checking that the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_side_recursions_derived.py"><code>computations/qbeta/c3_w2_c1_side_recursions_derived.py</code></a> (4/4) checking that the
 collections really are the coefficients and that solving them returns <code>gc()</code> and
 <code>hc()</code> of <code>c3_w2_c1_pole_divisor.py</code> <strong>verbatim</strong>.</p>
 <p>The interesting part was the prefactors. Neither side is a bare power series, and
@@ -1277,15 +1277,15 @@ series cannot annihilate an operator of nonzero slope. With the theta prefactors
 in place the ansatz is the right shape and there is no leftover.</p>
 <p><strong>Still open</strong> (this is row 4, not this bean): that these series times their
 prefactors are the <em>canonical</em> solutions — normalisation and uniqueness.</p>
-<p>Relates: <code>qou-slpd</code>, <code>qou-c1ln</code> (row 3).</p>
-<h2>Progress (PR #8195)</h2>
+<p>Relates: <a href="../qou-slpd/"><code>qou-slpd</code></a>, <a href="../qou-c1ln/"><code>qou-c1ln</code></a> (row 3).</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8195">PR #8195</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json</code> (<code>scriptHash: fc315c730706</code>, <code>scriptCommitSha: 17c1b41227b6c499979110fb6c31637514935ccf</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8195 (<code>4d59250dbada4070a6545f88b8d6f14fb94d89f6</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8195">PR #8195</a> (<a href="https://github.com/litlfred/qou/commit/4d59250dbada4070a6545f88b8d6f14fb94d89f6"><code>4d59250dbada4070a6545f88b8d6f14fb94d89f6</code></a>).</li>
 </ul>
 <p>RSZ §1.3.2 bound-form IsQGevreyOrderLE &#x26; lacunary L_k proved sorry-free at 8bddf72a4dd.</p>
-<p>Closed post-merge: landed on origin/main in Batch 6 PR #9263 (5431ea4a839 / 46bfcd16c43).</p>
+<p>Closed post-merge: landed on origin/main in Batch 6 <a href="https://github.com/litlfred/qou/pull/9263">PR #9263</a> (5431ea4a839 / 46bfcd16c43).</p>
 
 
 </section>

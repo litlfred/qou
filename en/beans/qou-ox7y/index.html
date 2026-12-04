@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T08:08:28Z">2026-09-07 08:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:30:28Z">2026-11-15 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-on from <code>qou-eddc</code>, which swapped <code>chi_block_21</code> in Lean. <code>qbeta_utils</code>
+<p>Follow-on from <a href="../qou-eddc/"><code>qou-eddc</code></a>, which swapped <code>chi_block_21</code> in Lean. <code>qbeta_utils</code>
 is the numeric mirror of that file and was still returning the grouped form, so
 the two disagreed — and <code>qbeta_utils.delta_tau_M_surrogate</code> named the Lean
 <code>delta_tau_M_surrogate</code> as its canonical source while contradicting it.</p>
@@ -1312,20 +1312,20 @@ direction — every order 0..7 is proved sorry-free — and says so, with the
 grouped-frame coefficients kept alongside so the two frames stay comparable.</p>
 <h3>The content-block Lean sibling builds after all</h3>
 <p><code>qbeta-per-block-chi-closed-forms.lean</code> compiles at 0 errors here, contradicting
-<code>qou-lsib</code>'s "content-block Lean siblings do not build". It was migrated and
+<a href="../qou-lsib/"><code>qou-lsib</code></a>'s "content-block Lean siblings do not build". It was migrated and
 re-verified rather than left to diverge. Its scope is much smaller than the
 library twin's — it stops at order 1 plus a note — so the swap was four edits.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M5 (qou-eddc) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p>Tracked under carrier M5 (<a href="../qou-eddc/">qou-eddc</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: DONE.</strong> The migration landed in f1291a048a and both affected probes reproduce on main. The bean was reset to todo only by the 2026-10-04 claim sweep, not because work was outstanding.</p>
-<p>Evidence: Commit <code>f1291a048a</code> (2026-09-07) is on main. <code>computations/qbeta/qbeta_utils.py:49/133/184</code>: <code>chi_block_21</code>, <code>delta_tau_M_surrogate</code> and <code>delta_tau_M_canonical_explicit</code> all take <code>intra_order="borromean"</code> and raise <code>ValueError</code> on anything else. Re-ran <code>qbeta_reeb_tower_jacobi_anger.py</code> (exit 0, <code>allPassed=True</code>, χ_(2,1) odd orders to 9 as claimed) and <code>qbeta_delta_tau_M_canonical_explicit_instance.py</code> (exit 0, 2/2, witness unchanged). The Lean sibling is at <code>folio/…/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean</code>.</p>
+<p>Evidence: Commit <a href="https://github.com/litlfred/qou/commit/f1291a048a"><code>f1291a048a</code></a> (2026-09-07) is on main. <code>computations/qbeta/qbeta_utils.py:49/133/184</code>: <code>chi_block_21</code>, <code>delta_tau_M_surrogate</code> and <code>delta_tau_M_canonical_explicit</code> all take <code>intra_order="borromean"</code> and raise <code>ValueError</code> on anything else. Re-ran <code>qbeta_reeb_tower_jacobi_anger.py</code> (exit 0, <code>allPassed=True</code>, χ_(2,1) odd orders to 9 as claimed) and <code>qbeta_delta_tau_M_canonical_explicit_instance.py</code> (exit 0, 2/2, witness unchanged). The Lean sibling is at <code>folio/…/mass-endomorphism/qbeta-per-block-chi-closed-forms.lean</code>.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 <h2>Closed 2026-11-15 (owner tap, bean triage)</h2>
-<p>Status set to <code>completed</code>: the 2026-10-10 re-audit verdict was DONE, and on <code>main</code> (<code>0d4e4a005e</code>) <code>computations/qbeta/qbeta_utils.py::chi_block_21</code> defaults to the canonical <code>borromean</code> form (landed in <code>f1291a048a</code>).</p>
+<p>Status set to <code>completed</code>: the 2026-10-10 re-audit verdict was DONE, and on <code>main</code> (<a href="https://github.com/litlfred/qou/commit/0d4e4a005e"><code>0d4e4a005e</code></a>) <code>computations/qbeta/qbeta_utils.py::chi_block_21</code> defaults to the canonical <code>borromean</code> form (landed in <a href="https://github.com/litlfred/qou/commit/f1291a048a"><code>f1291a048a</code></a>).</p>
 <h2>2026-11-15 closed (owner card, E3 bean triage)</h2>
 <p>Verified done against main 0d4e4a005: Migration landed (f1291a048a); intra_order="borromean" is live in computations/qbeta/qbeta_utils.py; re-verified 2026-10-10 and again today. Not an open conjecture.</p>
 

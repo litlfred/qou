@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Audit asked: did anything consume qou-mass 0.1.0a1's convention-C traces during the 3 months the shard was stale?</p>
+<p>Audit asked: did anything consume <a href="../qou-mass/">qou-mass</a> 0.1.0a1's convention-C traces during the 3 months the shard was stale?</p>
 <p>ANSWER: NO, and my earlier framing was wrong.</p>
 <ol>
 <li>
-<p>qou-mass is NOT PUBLISHED. pypi.org/pypi/qou-mass/json -> HTTP 404 (qou-substrate likewise). No dist/, no git tags, no publish workflow. So there were never any external consumers, and my statement that 'anyone who pulled tr_M from the published package has numbers that disagree by up to 471%' was an overclaim -- retracted.</p>
+<p><a href="../qou-mass/">qou-mass</a> is NOT PUBLISHED. pypi.org/pypi/<a href="../qou-mass/">qou-mass</a>/json -> HTTP 404 (qou-substrate likewise). No dist/, no git tags, no publish workflow. So there were never any external consumers, and my statement that 'anyone who pulled tr_M from the published package has numbers that disagree by up to 471%' was an overclaim -- retracted.</p>
 </li>
 <li>
-<p>THE STALE SHARD HAD ZERO CONSUMERS. The only reader of canonical-mass-table-extended.witness.json inside the package is api.py, and nothing in-repo imports qou_mass.api. The computations/ scripts that grep-match the name read the IN-REPO witness, which was always correct (convention D since #4928).</p>
+<p>THE STALE SHARD HAD ZERO CONSUMERS. The only reader of canonical-mass-table-extended.witness.json inside the package is api.py, and nothing in-repo imports qou_mass.api. The computations/ scripts that grep-match the name read the IN-REPO witness, which was always correct (convention D since <a href="https://github.com/litlfred/qou/issues/4928">#4928</a>).</p>
 </li>
 <li>
 <p>AGENTS.md UNDERSTATES THE IMPORTER COUNT: it says '1 in-repo importer (the canonical wiring example)'. Actual: 5 -- jet_order_pivots, jet_algebraic_independence_probe, hecke/hecke_symbolic (all three importing _internal.markov_trace_recursive), tools/qou-substrate/tests/test_ephemeral_mask_sync (importing _internal.witness_base), plus the wiring example. Doc-currency defect.</p>
@@ -1235,7 +1235,7 @@ details.bb-more > .bb-log-list {
 <p>computations/substrate/witness_base.py is a shim re-exporting a HAND-LISTED set of private helpers from qou_substrate.witness. _EPHEMERAL_META_FIELDS was missing from that list, and <code>import *</code> does not pick up underscore names -- which is the whole reason the explicit block exists. So <code>from witness_base import _EPHEMERAL_META_FIELDS</code> was FAILING IN-REPO, on main, before I touched anything.</p>
 <p>Nothing caught it because its one consumer, test_ephemeral_mask_sync.py, reads the name from the VENDORED mirror -- and that mirror was a stale copy of the pre-shim implementation, which still defined it directly. The test exists PRECISELY to detect mirror divergence, and it was green only because the mirror had not been updated. The drift was hiding the defect the test was written to find.</p>
 <p>Generating the mirror made it faithful and the failure surfaced on the next run. Fixed at the source (added to the shim's re-export list, with the history recorded there); in-repo import works, mirror test 2 passed.</p>
-<p>Verification: qou-mass 20 passed, ctype coverage PASS, sync --check in sync (42 modules).</p>
+<p>Verification: <a href="../qou-mass/">qou-mass</a> 20 passed, ctype coverage PASS, sync --check in sync (42 modules).</p>
 
 
 </section>

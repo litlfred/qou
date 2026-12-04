@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:53:43Z">2026-08-24 14:53 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T14:00:00Z">2026-11-15 14:00 UTC</time></td></tr>
     </tbody></table>
@@ -1269,7 +1269,7 @@ nor can fix it.</p>
 witness was last regenerated (2026-06-22). Byte-identical source, headline
 result moved 14.7 %: textbook import-cone drift.</p>
 <p><strong>It is convention C→D.</strong> The only <code>hecke_core</code> commit in the window is
-<code>6086572c4e</code> (2026-08-15), the owner-approved convention migration, whose own
+<a href="https://github.com/litlfred/qou/commit/6086572c4e"><code>6086572c4e</code></a> (2026-08-15), the owner-approved convention migration, whose own
 message records:</p>
 <pre><code>z   0.4993203341836945 -> 0.6126880371464652   (C -> D, +22.70 %)
 </code></pre>
@@ -1285,7 +1285,7 @@ regenerate: that would silently replace a published alpha* with a value 14.7 %
 away under a different convention, with nothing in the witness saying so. The
 regenerated witness must record that it is D-frame.</p>
 <p>This is the same class as the AGENTS.md standing note that the Q_beta c_k ladder
-is C-frame throughout and needs re-derivation under D (bean <code>qou-cds1</code>).
+is C-frame throughout and needs re-derivation under D (bean <a href="../qou-cds1/"><code>qou-cds1</code></a>).
 alpha* is another C-frame quantity that nobody had flagged.</p>
 <h2>Scope: alpha* is probably not alone</h2>
 <p>112 producers import <code>hecke_core</code>. <strong>30 of their witnesses were computed before
@@ -1323,7 +1323,7 @@ that needs a re-run per producer, which is real compute and its own tranche.</p>
 <p>The causal chain on alpha* is now closed rather than inferred: it imports
 <code>z as Z_MARKOV</code> from hecke_core directly (alpha_high_precision.py:43-44), so it
 consumes the very parameter that moved 0.4993 -> 0.6127 (+22.70 %).</p>
-<p>Note <code>hadron_knot_table</code> appears here AND in the qou-1c4y keep-on-muon /
+<p>Note <code>hadron_knot_table</code> appears here AND in the <a href="../qou-1c4y/">qou-1c4y</a> keep-on-muon /
 timeout set -- it is slow (>240 s per leg) and z-dependent, so whoever re-runs
 it for one reason should record both.</p>
 <h2>Candidates converted to measurement, 2026-08-24</h2>
@@ -1365,14 +1365,14 @@ and <code>mp.nstr</code> is preferred.</p>
 <p>Two producers are now known broken on <code>main</code> and surfaced by this work
 (<code>alpha_high_precision</code>, <code>wedderburn_pair_volumes</code>); neither was caused by it.</p>
 <h2>GATE CHECKED 2026-08-24 — NOT LEAN PROVED. Bracket left alone.</h2>
-<p>The owner conditioned re-centring on Lean backing ("if qou-2zjp is lean proved
+<p>The owner conditioned re-centring on Lean backing ("if <a href="./">qou-2zjp</a> is lean proved
 then go"). I searched for it. <strong>There is none</strong>, so nothing was re-centred and
 no witness was regenerated.</p>
 <p>Full search + evidence:
 <a href="../docs/audits/2026-08-24-alpha-star-lean-backing-search.md"><code>docs/audits/2026-08-24-alpha-star-lean-backing-search.md</code></a>.
 Summary:</p>
-<p><strong>Searched</strong> — all five corpus-grep paths (<code>content/**/lean/</code>, <code>docs/audits/</code>,
-<code>content/</code>, <code>computations/</code>, <code>docs/coordination/</code>, <code>library/INDEX.md</code>) for
+<p><strong>Searched</strong> — all five corpus-grep paths (<code>content/**/lean/</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>,
+<code>content/</code>, <code>computations/</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/docs/coordination"><code>docs/coordination/</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>) for
 <code>alpha_star</code> / <code>alphaStar</code> / <code>alpha_blend</code> / <code>blend</code> / <code>err_n</code> / <code>bisect</code> /
 <code>IntermediateValue</code> / <code>StrictMono</code> / <code>StrictAnti</code>, plus <code>lean_local_search</code> over
 the built QOU library. <strong>No <code>alphaStar</code> and no <code>blend</code> declaration exists.</strong></p>
@@ -1394,15 +1394,15 @@ and an <code>antipodeSymmetrize</code> that is an admitted placeholder returning
 <p><strong>The corpus argues the opposite, which is the load-bearing part.</strong> This is not
 "the proof is elsewhere":</p>
 <ul>
-<li><code>docs/alpha-blend-derivation.md</code> §5 — PSLQ at 25 digits over
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/alpha-blend-derivation.md"><code>docs/alpha-blend-derivation.md</code></a> §5 — PSLQ at 25 digits over
 <code>{1, G, π, 1/π, q₀, h_q}</code>, <code>maxcoeff = 1e6</code>, <strong>no relation</strong>; explicitly
 falsifies <code>α* = G/3</code>. Concludes the 2-term blend is "<strong>not a fundamental
 decomposition</strong>".</li>
-<li><code>docs/canonicalization-review.md</code> §3 — α* is <strong>row 1 of seven
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonicalization-review.md"><code>docs/canonicalization-review.md</code></a> §3 — α* is <strong>row 1 of seven
 empirical/fitted constants</strong>; §3.1: "There is no closed form for α* in the
 2-term frame because the quantity it patches is structurally outside that
 frame." The plan is to <strong>eliminate α</strong>*, not re-derive it.</li>
-<li><code>docs/agent-briefs/lambda_scale.md:552</code> — "numerical root-find", target
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/agent-briefs/lambda_scale.md#L552"><code>docs/agent-briefs/lambda_scale.md:552</code></a> — "numerical root-find", target
 "closed form in q₀" — open.</li>
 </ul>
 <p>So α* is a fitted mixing parameter with a documented plan to be removed.</p>
@@ -1418,11 +1418,11 @@ instance would not.</p>
 <p><strong>Caution for whoever re-centres it later.</strong> Satisfying the gate fixes the
 <em>bracket</em> only. It does not make α* derived — the regenerated witness would
 still record a fitted parameter, now D-frame, and must say so. The deeper item
-is <code>qou-cds1</code>-shaped, and per the two documents above the D-frame re-derivation
+is <a href="../qou-cds1/"><code>qou-cds1</code></a>-shaped, and per the two documents above the D-frame re-derivation
 may conclude the parameter should not exist at all.</p>
 <p><strong>State of the producer: unchanged.</strong> It exits 1 and names where the root is on
-stderr. That landed on <code>main</code> as <code>b95cc706d9</code> (PR #5695) — note the sha, the
-rebase-merge rewrote the branch-side <code>d7cf6dc02b</code>.</p>
+stderr. That landed on <code>main</code> as <a href="https://github.com/litlfred/qou/commit/b95cc706d9"><code>b95cc706d9</code></a> (<a href="https://github.com/litlfred/qou/pull/5695">PR #5695</a>) — note the sha, the
+rebase-merge rewrote the branch-side <a href="https://github.com/litlfred/qou/commit/d7cf6dc02b"><code>d7cf6dc02b</code></a>.</p>
 <h2>CORRECTION 2026-08-25 — the +14.741 % is a STRADDLE artifact. Full-D is -7.209 %, the other way.</h2>
 <p>The diagnosis above is right that the root moved and that convention C→D is
 why. The <strong>magnitude and the sign are wrong</strong>, and the reason is worth
@@ -1445,7 +1445,7 @@ float64 in the arithmetic.</p>
 <p>So the bracket guard's own hint moved too: on main it reads "the root is
 between 0.34 and 0.36"; post-migration it reads "between 0.28 and 0.30".</p>
 <p><strong>What this does not change.</strong> The bracket is still not re-centred, the
-committed alpha* is still a C-frame value, and this is still qou-2zjp's call
+committed alpha* is still a C-frame value, and this is still <a href="./">qou-2zjp</a>'s call
 rather than the drain's — re-centring replaces a published number. The script
 still exits 1 exactly as it did before, which is not a regression.</p>
 <p><strong>What it does change.</strong> Anyone re-deriving alpha* under D should target
@@ -1455,10 +1455,10 @@ their <em>upstream</em> z moved. A file with its own local C binding is a second
 independent failure mode that screen does not see — the value can be a straddle
 rather than either frame. Local z bindings were the whole subject of the
 convention-C drain, so the two lists overlap.</p>
-<p>Local z migrated in PR #5739 (probe/derived-tower drain group).</p>
+<p>Local z migrated in <a href="https://github.com/litlfred/qou/pull/5739">PR #5739</a> (probe/derived-tower drain group).</p>
 <h2>The producer this GAP is about was EXCISED the day after this bean was last updated (2026-08-30)</h2>
-<p>Found while auditing <code>computations/q0_anchor_manifest.json</code> for stems with no live
-producer (bean <code>qou-aj91</code>). Not a resolution of the GAP — a note that its subject is
+<p>Found while auditing <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> for stems with no live
+producer (bean <a href="../qou-aj91/"><code>qou-aj91</code></a>). Not a resolution of the GAP — a note that its subject is
 no longer on the live surface.</p>
 <p><code>computations/alpha/alpha_high_precision.py</code> was moved to
 <code>computations/_deprecated/alpha_high_precision.py</code> in <strong>f62425070e</strong> (2026-08-25,
@@ -1476,7 +1476,7 @@ that ground; if the bean's whole scope was this one file, it is moot.</p>
 <p><strong>I am deliberately NOT closing it</strong> — I did not write it, and which of those two
 readings applies is a judgement about the bean's scope rather than a measurement.</p>
 <p><strong>A live leftover the excision missed.</strong> <code>alpha_high_precision</code> is still listed
-under <code>ideal_muon</code> in <code>computations/q0_anchor_manifest.json</code>. That entry is not
+under <code>ideal_muon</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>. That entry is not
 inert: <code>q_parameter</code> selects the anchor by <code>Path(sys.argv[0]).stem</code>, so running
 the deprecated file directly still rebinds the constants to the <strong>muon</strong> pin.
 Removing the entry would silently flip that file to proton, which is why I have
@@ -1484,11 +1484,11 @@ left it alone and recorded it instead.</p>
 <h2>2026-11-15 — scrapped as moot (verified against main 828885d7e)</h2>
 <p><code>computations/alpha_high_precision.py</code> no longer exists on main (excised), so there
 is no broken producer left to bisect. The leftover <code>"alpha_high_precision"</code> entry in
-the <code>ideal_muon</code> list of <code>computations/q0_anchor_manifest.json</code> is removed on branch
+the <code>ideal_muon</code> list of <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> is removed on branch
 <code>claude/qbeta-alpha-bean-triage-2026-11-15</code>. Inert references remain in generated
-audit outputs (<code>computations/audits/proton-pin-assertion-verdicts.json</code>,
+audit outputs (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/proton-pin-assertion-verdicts.json"><code>computations/audits/proton-pin-assertion-verdicts.json</code></a>,
 <code>manifest-inert-entry-audit.json</code>) and in
-<code>computations/alpha/script-qa/alpha_high_precision.script-qa.json</code>; they are records
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/script-qa/alpha_high_precision.script-qa.json"><code>computations/alpha/script-qa/alpha_high_precision.script-qa.json</code></a>; they are records
 and are left for their producers. Closed on owner instruction (decision card, 2026-11-15).</p>
 
 

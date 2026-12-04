@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened after attempting the refactor <code>qou-ah2l</code> scoped. The refactor is NOT
+<p>Opened after attempting the refactor <a href="../qou-ah2l/"><code>qou-ah2l</code></a> scoped. The refactor is NOT
 the mechanical job it looked like; it is blocked on one specific error, and
 that error is the whole cost.</p>
 <h2>The blocker, verbatim</h2>
@@ -1260,7 +1260,7 @@ rather than inside one file, so §7d's remedy (name the universes, tie them at
 each use site) does not reach it — the parameter belongs to a declaration
 elsewhere.</p>
 <h2>What this changes about the refactor's cost</h2>
-<p><code>qou-ah2l</code> closed with "the remaining work is wiring, not derivation", and
+<p><a href="../qou-ah2l/"><code>qou-ah2l</code></a> closed with "the remaining work is wiring, not derivation", and
 listed the element type (<code>ℝ</code> vs <code>Hecke ℝ q q⁻¹ n</code>) and the summand indexing
 (<code>Fin (n/2+1)</code> vs Young diagrams) as the two changes. Both of those ARE
 mechanical. <strong>This is not</strong>, and it gates them: without naming
@@ -1269,7 +1269,7 @@ to replace <code>trSummand</code> with.</p>
 <h2>What already works and is merged</h2>
 <p><code>descartesWtrace</code>, <code>descartesWtrace_markov</code> (the Markov property at
 <code>z_D = q³/(q²+1)</code>), <code>descartesWtrace_one</code>, and <code>descartes_notRootOfUnity</code> —
-all off the library, all sorry-free (#6684). Those name <code>wtrace</code>, which is
+all off the library, all sorry-free (<a href="https://github.com/litlfred/qou/issues/6684">#6684</a>). Those name <code>wtrace</code>, which is
 NOT universe-polymorphic in the offending way (<code>wtrace : (q : ℝ) → …</code>), which
 is exactly why they compile and the per-summand version does not.</p>
 <p><strong>That is the likely route to a fix</strong>: get a monomorphic-at-<code>ℝ</code> accessor for
@@ -1297,11 +1297,11 @@ parameters; the same behind a <code>DescartesData</code>-shaped structure) both 
 <h2>What was actually wrong: the VERIFICATION, not the mathematics</h2>
 <p>The restored <code>lake-cache/qou-v4-24-0</code> olean tree was built <strong>2026-08-30</strong>. In
 that snapshot <code>SeminormalRep.wtrace</code> takes <code>hq2 : q ^ 2 ≠ 1</code>. Commit
-<code>794c34897d7</code> (2026-09-03, "port the NotRootOfUnity retype to its 7 downstream
+<a href="https://github.com/litlfred/qou/commit/794c34897d7"><code>794c34897d7</code></a> (2026-09-03, "port the NotRootOfUnity retype to its 7 downstream
 consumers") retyped it to <code>GenericParameter.NotRootOfUnity q</code>. Those seven
 consumers are all library files; <code>descartes-knot-eigenbasis.lean</code> is a
 content-block sibling and was not among them.</p>
-<p>So <code>descartesWtrace</code> (#6684, 2026-09-05) and <code>descartesWtrace_markov</code> passed
+<p>So <code>descartesWtrace</code> (<a href="https://github.com/litlfred/qou/issues/6684">#6684</a>, 2026-09-05) and <code>descartesWtrace_markov</code> passed
 <code>descartes_sq_ne_one D : q ^ 2 ≠ 1</code>, matched the <strong>snapshot</strong> signature,
 recorded <code>lean</code>-direct <code>exit 0</code>, and <strong>landed on main red against the library
 source they call.</strong></p>
@@ -1323,9 +1323,9 @@ because that is now done and compiles.</p>
 <li>Fix + retraction note: PR opened from
 <code>claude/retract-universe-blocker-stale-cache-2026-09-05</code>.</li>
 <li>The blind spot itself — 305 QOU modules have both a prebuilt olean and a
-source change since the snapshot — is bean <code>qou-56qy</code>, with
-<code>scripts/lean-shadow-verify.sh</code> as the remedy.</li>
-<li><code>qou-ah2l</code>’s original scope stands after all: the remaining work on
+source change since the snapshot — is bean <a href="../qou-56qy/"><code>qou-56qy</code></a>, with
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a> as the remedy.</li>
+<li><a href="../qou-ah2l/"><code>qou-ah2l</code></a>’s original scope stands after all: the remaining work on
 <code>DescartesMarkovTrace</code> is wiring. Its “blocked” status from this bean is void.</li>
 </ul>
 

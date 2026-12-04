@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T19:15:46Z">2026-08-09 19:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:51Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1229,7 +1229,7 @@ the same method reaches 5₂. <strong>It does not, for a structural reason:</str
 whole proof: <code>log Σ = max log-term ± log N</code>, upper envelope from <code>log N + log sup</code>, lower
 envelope from the single grid term at <code>k* = ⌊5N/6⌋</code>, and the max term is a Riemann sum
 for Clausen. <strong><code>⟨5₂⟩_N</code> has no positivity</strong> — it oscillates, and its saddle is complex
-(<code>y₁ = 0.78492 + 1.30714i</code>, the root the whole <code>qou-xblo</code> lane is about). No positivity
+(<code>y₁ = 0.78492 + 1.30714i</code>, the root the whole <a href="../qou-xblo/"><code>qou-xblo</code></a> lane is about). No positivity
 ⟹ no squeeze. What is needed instead is genuine control of oscillatory cancellation:
 steepest descent / Picard–Lefschetz thimble decomposition, i.e. which thimbles the
 contour actually decomposes into and with what Stokes data.</p>
@@ -1246,18 +1246,18 @@ Picard–Lefschetz thimble decomposition of the Seiberg–Witten action <code>S(
 Gröbner–Shirshov reduction depth ↔ number of ideal tetrahedra, and SDP
 complementary-slackness rank ↔ number of thimble flows realising the optimum. Live files
 mentioning thimbles/Lefschetz include <code>lifting-and-descent/motivic-substrate.{md,lean}</code>,
-<code>mass-theory/gb-residue-spectral-sum.md</code>, <code>mass-theory/pre-tau-vs-post-tau.md</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.md"><code>mass-theory/gb-residue-spectral-sum.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/pre-tau-vs-post-tau.md"><code>mass-theory/pre-tau-vs-post-tau.md</code></a>,
 <code>mass-theory/poincare-lefschetz-borromean.{md,lean}</code>. A substantial deprecated set sits
 in <code>_deprecated/thimble-content/</code> — including <code>archimedean-remainder-exponential-decay.lean</code>
 (growth bounds) and <code>algebraic-quantum-volume-specialization.lean</code>. Decide what is
 recoverable rather than assuming it is all dead.</p>
 <p><strong>Task 3 — the honest scoping question.</strong> Even granting thimble infra, the deliverable is
 an asymptotic with <em>oscillatory</em> error control, which is a different formalisation animal
-from the 4₁ squeeze. Price it against bean <code>rvnc</code> (Rivin concavity → <code>Vol(5₂) = 3·D(y₁)</code>
+from the 4₁ squeeze. Price it against bean <a href="../rvnc/"><code>rvnc</code></a> (Rivin concavity → <code>Vol(5₂) = 3·D(y₁)</code>
 geometrically), which is far cheaper and buys the <em>volume</em>, though not the <em>volume
 conjecture</em>. Those are different targets and the difference should be stated wherever
 either is claimed.</p>
-<p><strong>What surreal/standard-part infra can and cannot do here</strong> (see bean <code>hypr</code>). It cannot
+<p><strong>What surreal/standard-part infra can and cannot do here</strong> (see bean <a href="../hypr/"><code>hypr</code></a>). It cannot
 replace the ε–δ: the goal shape is <code>Tendsto … atTop</code>, and <code>Hyperreal.IsSt</code> only gives
 convergence along <code>hyperfilter ℕ ≤ atTop</code>, which is strictly weaker; the converse arrow
 does not exist. Where surreal/asymptotic infra <em>would</em> genuinely pay is the bookkeeping of
@@ -1271,12 +1271,12 @@ would carry that as one order symbol. That is an ergonomics win, not a soundness
 reproduce <em>no exponential growth</em> for <code>3₁</code>; if it hands the trefoil a volume, it is wrong.</p>
 <hr>
 <p><strong>2026-08-09 — Task 1 SETTLED, and the identification is better than expected.</strong></p>
-<p>The paper was uploaded to <code>main</code> (<code>library/104171-qt-83/10.4171-qt-83.pdf</code>, blob <code>632e54ac</code>,
-commit <code>21e1e81</code>) and read here, 67 pages. <strong>Ohtsuki 2016 is confirmed</strong>:
+<p>The paper was uploaded to <code>main</code> (<code>library/104171-qt-83/10.4171-qt-83.pdf</code>, blob <a href="https://github.com/litlfred/qou/commit/632e54ac"><code>632e54ac</code></a>,
+commit <a href="https://github.com/litlfred/qou/commit/21e1e81"><code>21e1e81</code></a>) and read here, 67 pages. <strong>Ohtsuki 2016 is confirmed</strong>:
 <em>On the asymptotic expansion of the Kashaev invariant of the 5₂ knot</em>, Quantum
 Topol. <strong>7</strong> (2016) 669–735, DOI 10.4171/QT/83. The 5₂ volume conjecture is a
 <strong>published theorem</strong>. So route C is "formalise a known theorem", not "prove
-something open" — reprice accordingly. (A second commit <code>7f95cbf</code> was also
+something open" — reprice accordingly. (A second commit <a href="https://github.com/litlfred/qou/commit/7f95cbf"><code>7f95cbf</code></a> was also
 pointed at; it is an <strong>empty</strong> commit, tree identical to its parent, same blob.
 Nothing extra in it.)</p>
 <p>Structure: §2 the invariant, <strong>§3 the saddle point method</strong>, §4 Poisson
@@ -1309,14 +1309,14 @@ is evidence about the inputs, not about the identity.</strong></p>
 <p><strong>Still not done:</strong> the asymptotic. §3–§5 is where the oscillatory control lives,
 and none of it is formalised. The identification above is a bridge to the
 <em>critical value</em>, not to the <em>limit</em>.</p>
-<h2>Round 58 Update (PR #8298)</h2>
+<h2>Round 58 Update (<a href="https://github.com/litlfred/qou/pull/8298">PR #8298</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (PR <code>litlfred/qou#8298</code>, head <code>92f8a80b907a40e6db76eb1a8a85f081c5960913</code>, Commit 1 <code>df446885b17718b4f18e584a2765ba2e802adb68</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (PR <a href="https://github.com/litlfred/qou/issues/8298"><code>litlfred/qou#8298</code></a>, head <a href="https://github.com/litlfred/qou/commit/92f8a80b907a40e6db76eb1a8a85f081c5960913"><code>92f8a80b907a40e6db76eb1a8a85f081c5960913</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/df446885b17718b4f18e584a2765ba2e802adb68"><code>df446885b17718b4f18e584a2765ba2e802adb68</code></a>).</li>
 <li><strong>Lean 4.24.0 Modules:</strong> <code>folio/quantum-observable-universe/lean/QOU/BraidKnot/N5LevelSixRootThresholdAndThreeLinkTriad.lean</code> and <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSaddleHessianAndFourOneStokesCrossCheck.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> advisories across all 5 static audits).</li>
 <li><strong>80-dps Probe &#x26; Witness:</strong> <code>computations/probes/round58_n5_level_six_ohtsuki_thimble_fourone_stokes_dilog_probe.py</code> and <code>computations/probes/round58-n5-level-six-ohtsuki-thimble-fourone-stokes-dilog.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; oscillatory control for 5₂ not formalised. Round 58 PR #8298 was closed unmerged.</p>
+<p>No change; oscillatory control for 5₂ not formalised. Round 58 <a href="https://github.com/litlfred/qou/pull/8298">PR #8298</a> was closed unmerged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

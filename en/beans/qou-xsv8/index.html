@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T05:27:06Z">2026-08-26 05:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T22:50:00Z">2026-11-22 22:50 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the F5 agent (<code>qou-09e0</code>) as an unplanned second result while
+<p>Found by the F5 agent (<a href="../qou-09e0/"><code>qou-09e0</code></a>) as an unplanned second result while
 excluding GS-definable filtrations. Not what it was sent to look for.</p>
 <h2>The finding</h2>
 <p><code>prf:quantum-dilogarithm-stratified</code> Step 1 transports an <strong>anti-diagonal
@@ -1231,10 +1231,10 @@ idempotent basis is <code>diag(phi(e_lambda))</code> -- <strong>diagonal</strong
 <p>There is no "Poincare duality of curvature-rank strata" on the centre.</p>
 <h2>THE ROAST</h2>
 <p><strong>1. It is a different defect class from the other five, and that is the
-point.</strong> The five <code>wpdb</code> consumer sites are broken because they cite a bridge
+point.</strong> The five <a href="../wpdb/"><code>wpdb</code></a> consumer sites are broken because they cite a bridge
 that does not exist. This one uses <strong>no word filtration at all</strong>. So supplying
 the bridge -- the thing three sessions have now been spent on -- <strong>would not
-repair it</strong>. Anyone draining the <code>wpdb</code> backlog would have marked this site
+repair it</strong>. Anyone draining the <a href="../wpdb/"><code>wpdb</code></a> backlog would have marked this site
 fixed and moved on.</p>
 <p><strong>2. The error is a structure-transport with no check that the structure
 survives.</strong> Anti-diagonality is a property of a pairing on a basis where
@@ -1286,7 +1286,7 @@ downstream.</p>
 <code>local/devils-advocate-watcher</code>: <em>"Transported to a basis that destroys the
 property?"</em> — a structural property of a pairing is relative to a basis, so check
 the new basis's own multiplication before restating it there.</p>
-<p><strong>Measured, not just argued.</strong> <code>computations/probes/centre_frobenius_pairing_is_diagonal_probe.py</code>
+<p><strong>Measured, not just argued.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/centre_frobenius_pairing_is_diagonal_probe.py"><code>computations/probes/centre_frobenius_pairing_is_diagonal_probe.py</code></a>
 computes the Gram on <code>Z(H_3(q))</code> in the idempotent basis, exact in ℚ(q), <strong>without
 multiplying in the algebra</strong> — via <code>τ(T_u T_v) = δ_{u,v⁻¹}</code>, so <code>τ(xy) = Σ_u a_u b_{u⁻¹}</code>
 needs only the inversion permutation on <code>S_3</code>. That makes it independent of the
@@ -1306,7 +1306,7 @@ committed a shape-vs-object error inside the correction of a shape-vs-object err
 failures and one pre-existing crash-class <code>…</code> at
 <code>quantum-dilogarithm-stratified-proof.md:206</code>. Dates moved to <code>authorNotes</code> per
 AGENTS.md §4d, including the pre-existing <code>**Gap (2026-08-16)**</code> note.</p>
-<p>Audit: <code>docs/audits/2026-08-26-frobenius-duality-of-strata-is-diagonal.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-26-frobenius-duality-of-strata-is-diagonal.md"><code>docs/audits/2026-08-26-frobenius-duality-of-strata-is-diagonal.md</code></a>.</p>
 <p><strong>Not claimed:</strong> that either block's conclusion is false (scope (a) on the step —
 the truncation identity and the <em>Practical consequence</em> both survive); nor that
 <code>(J^ℓ)^⊥ = J^{N−ℓ}</code> fails on the whole algebra <code>A</code>, which is a different claim.
@@ -1318,10 +1318,10 @@ repaired here.</p>
 <h2>Progress Update (2026-11-16T22:04:01Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/SteepestDescentEulerMaclaurinAndFrobeniusDiagonal.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/steepest-descent-euler-maclaurin-and-frobenius-diagonal.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8217">https://github.com/litlfred/qou/pull/8217</a> (<code>f4d145a08828886b4eba631166b3e61717adc12d</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8217">https://github.com/litlfred/qou/pull/8217</a> (<a href="https://github.com/litlfred/qou/commit/f4d145a08828886b4eba631166b3e61717adc12d"><code>f4d145a08828886b4eba631166b3e61717adc12d</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8217 (<code>QOU/QBeta/SteepestDescentEulerMaclaurinAndFrobeniusDiagonal.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8217 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8217">PR #8217</a> (<code>QOU/QBeta/SteepestDescentEulerMaclaurinAndFrobeniusDiagonal.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8217">PR #8217</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>ALREADY-DONE.</strong> fix landed: quantum-dilogarithm-stratified-partial-argument.md states the diagonal condition; probe centre_frobenius_pairing_is_diagonal_probe.py on main. Status set to completed.</p>

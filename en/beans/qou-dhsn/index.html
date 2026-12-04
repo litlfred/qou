@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T12:35:18Z">2026-08-30 12:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:07Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,21 +1221,21 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The ask, and why it inverts</h2>
-<p>Owner, 2026-08-30: <em>"next qou-vudb's open item -- add an explicit EM term at
+<p>Owner, 2026-08-30: <em>"next <a href="../qou-vudb/">qou-vudb</a>'s open item -- add an explicit EM term at
 level 3. It's the first thing with a clear falsifiable target (Coulomb's
 A-scaling, exponent ~0.78 on this grid), and unlike the previous candidates it
 isn't competing with the strong channel for the same job."</em></p>
 <p><strong>The EM term is already there. And it IS competing with the strong channel --
 they have each other's parity.</strong></p>
 <h2>What the corpus's own decomposition gives</h2>
-<p><code>qou-toul</code> (2026-08-29, completed) derived the split from
+<p><a href="../qou-toul/"><code>qou-toul</code></a> (2026-08-29, completed) derived the split from
 <code>def:crossing-energy</code>'s weights <code>E = n+ q - n- q^-1</code>, solving
 <code>E = A(q + q^-1) + B(q - q^-1)</code>:</p>
 <pre><code>A  (symmetric / STRONG)      = (n+ - n-)/2    the WRITHE
 B  (antisymmetric / COULOMB) = (n+ + n-)/2    the crossing COUNT
 </code></pre>
 <p>Measured against <code>mass_at_3A_proper.atom_braid_word_3A</code> on 12 nuclei to A = 39
-(<code>computations/probes/level3_em_channel_parity_probe.py</code>, 7/7), reproducing
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/level3_em_channel_parity_probe.py"><code>computations/probes/level3_em_channel_parity_probe.py</code></a>, 7/7), reproducing
 <code>mba-sidecar-mirror-cancellation</code> exactly:</p>
 <pre><code>n+ = 5A - 1 + 2Z        n- = 5A - 1 - 2Z
 COULOMB channel = 5A - 1      A-ONLY  -> mirror-INVARIANT
@@ -1248,9 +1248,9 @@ the strong multiplicities differ in all five.</p>
 <p>No coefficient times a mirror-invariant multiplicity produces a mirror
 splitting. So the EM term cannot be <em>tuned</em> into the Coulomb displacement
 energy; the question is not its size.</p>
-<p>This is the same parity inversion <code>qou-1pig</code> found in the bond layer, now
+<p>This is the same parity inversion <a href="../qou-1pig/"><code>qou-1pig</code></a> found in the bond layer, now
 confirmed one level up in the corpus's POST-CORRECTION decomposition -- and it
-is why <code>qou-vudb</code> measured the model's mirror asymmetry as a <em>strong</em>-channel
+is why <a href="../qou-vudb/"><code>qou-vudb</code></a> measured the model's mirror asymmetry as a <em>strong</em>-channel
 constant with A^0 scaling against an observed A^0.87.</p>
 <h2>Finding 2 — scope (b), invariant: DEGREE</h2>
 <p>Coulomb needs the number of proton PAIRS, <code>Z(Z-1)</code> -- quadratic in Z. But <code>n+</code>
@@ -1258,7 +1258,7 @@ and <code>n-</code> are each <strong>affine</strong> in (A,Z), so every <code>a*
 no affine function equals a quadratic one. Second difference in Z: <code>Z(Z-1)</code>
 gives constant 2, every crossing-count combination gives identically 0.</p>
 <p>Lean, sorry-free, generic CommRing:
-<code>QOU/MassTheory/CrossingCountAffine.lean</code> --
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/CrossingCountAffine.lean"><code>QOU/MassTheory/CrossingCountAffine.lean</code></a> --
 <code>no_crossing_combination_is_protonPairs</code> quantifies over the coefficients
 FIRST, so it excludes the whole family at once rather than one fit at a time.
 Also <code>coulomb_channel_mirror_invariant</code> and
@@ -1278,12 +1278,12 @@ count. <strong>The braids are NOT positive.</strong></p>
 <code>Z(Z-1)</code> multiplicity from somewhere the crossing counts do not reach, OR to
 move the charge dependence out of the strong channel. Both are structural
 changes to the crossing-energy decomposition, not new coefficients.</p>
-<p>Nothing refuted; <code>qou-toul</code>'s correction stands and this builds on it. Nothing
+<p>Nothing refuted; <a href="../qou-toul/"><code>qou-toul</code></a>'s correction stands and this builds on it. Nothing
 wired.</p>
-<p>Parents: qou-vudb, qou-toul, qou-1pig.</p>
-<h2>Round 62 Update (PR #8255)</h2>
+<p>Parents: <a href="../qou-vudb/">qou-vudb</a>, <a href="../qou-toul/">qou-toul</a>, <a href="../qou-1pig/">qou-1pig</a>.</p>
+<h2>Round 62 Update (<a href="https://github.com/litlfred/qou/pull/8255">PR #8255</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code>, Commit 1 <code>c715790dad2efe16f1713c8a17825e912524e641</code>, <code>scriptHash: e2eb499467fc</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <a href="https://github.com/litlfred/qou/commit/b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa"><code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/c715790dad2efe16f1713c8a17825e912524e641"><code>c715790dad2efe16f1713c8a17825e912524e641</code></a>, <code>scriptHash: e2eb499467fc</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T19:38:09Z">2026-09-13 19:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was measured</h2>
-<p><code>computations/terms-2-3-atom-per-gen-mpfr-50dps.witness.json</code> stores
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/terms-2-3-atom-per-gen-mpfr-50dps.witness.json"><code>computations/terms-2-3-atom-per-gen-mpfr-50dps.witness.json</code></a> stores
 <code>wedderburn_vols</code> per atom. Their product is exactly the GROUPED |tr_M|:</p>
 <pre><code>atom      channel   |Π wedderburn_vols|
 proton    std       1.14575969245730086968908     ← grouped proton, 24 digits
@@ -1252,12 +1252,12 @@ g1 = [(1, _d_inv)]   * 3
 </code></pre>
 <p>So both are grouped, consistently. A per-generator factorisation is
 <strong>order-blind within a generator by construction</strong> — that is what "per
-generator" means — and the 2026-09-05 ruling (<code>qou-hu1f</code>) says the interleaving
+generator" means — and the 2026-09-05 ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) says the interleaving
 is exactly what matters, with only the 2-dimensional (2,1) block moving.</p>
 <h2>Why no symptom-keyed sweep could have found it</h2>
 <p>Neither file calls <code>atom_braid_word_3A</code>. A sweep looking for callers of the word
 builder, or for producers that "use the ordering", finds nothing here. This is
-precisely the case <code>qou-4383</code> was created for — keying on the VALUE — and it was
+precisely the case <a href="../qou-4383/"><code>qou-4383</code></a> was created for — keying on the VALUE — and it was
 found by a 24-digit fingerprint match on a product, not on any stored field.</p>
 <h2>What the work is, and what it is NOT</h2>
 <p><strong>NOT</strong> "add <code>intra_order</code> to <code>_nucleon_gen_chains_mpfr</code>". The return type is
@@ -1280,15 +1280,15 @@ decomposition the other terms rely on.</li>
 <p>This is an owner-facing question about the mass formula's first term, not a
 frame fix. Flagged, not attempted.</p>
 <h2>Related</h2>
-<p><code>qou-4383</code> (found it), <code>qou-hu1f</code> (the ruling), <code>qou-y4gi</code> (the ordering guard
+<p><a href="../qou-4383/"><code>qou-4383</code></a> (found it), <a href="../qou-hu1f/"><code>qou-hu1f</code></a> (the ruling), <a href="../qou-y4gi/"><code>qou-y4gi</code></a> (the ordering guard
 that would have caught it had this route read a witness — it does not; it
 computes).</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>Progress 2026-11-17 (lane-e925)</h2>
-<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8321 (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8321">PR #8321</a> (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8321">#8321</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

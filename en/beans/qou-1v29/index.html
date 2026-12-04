@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found incidentally on 2026-09-07 while running <code>scripts/precision-gates.sh</code> before a
-commit for bean <code>qou-igjo</code>. <strong>Not caused by that change</strong> — the gate run regenerated
-<code>computations/witness-float64-padding-audit.witness.json</code>, which is a contended
+<p>Found incidentally on 2026-09-07 while running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> before a
+commit for bean <a href="../qou-igjo/"><code>qou-igjo</code></a>. <strong>Not caused by that change</strong> — the gate run regenerated
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-float64-padding-audit.witness.json"><code>computations/witness-float64-padding-audit.witness.json</code></a>, which is a contended
 tree-measuring audit that must not be committed from a feature branch (bean
-<code>qou-v0t8</code>), so the regenerated file was reverted and only this record kept.</p>
+<a href="../qou-v0t8/"><code>qou-v0t8</code></a>), so the regenerated file was reverted and only this record kept.</p>
 <p>The audit moved:</p>
 <pre><code>occurrences        22 -> 24
 distinct_values    18 -> 20
@@ -1239,13 +1239,13 @@ new_not_baselined  10 -> 12
 </thead>
 <tbody>
 <tr>
-<td><code>computations/probes/casimir-q-zeta-probe.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/casimir-q-zeta-probe.witness.json"><code>computations/probes/casimir-q-zeta-probe.witness.json</code></a></td>
 <td><code>parameters.substrate_q</code></td>
 <td><code>1.10997858275138083783417641825508326292037963867187500000000</code></td>
 <td><code>1.1099785827513808</code></td>
 </tr>
 <tr>
-<td><code>computations/rho-k-h3a-lp-dual.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-h3a-lp-dual.witness.json"><code>computations/rho-k-h3a-lp-dual.witness.json</code></a></td>
 <td><code>parameters.m_n_MeV</code></td>
 <td><code>939.5654217899999594010296277701854705810546875</code></td>
 <td><code>939.56542179</code></td>
@@ -1260,7 +1260,7 @@ stored to 46, of which 37 are an artifact of the double.</p>
 not hand-edit the numbers. Each is a <code>parameters</code> field, so the producer is passing a
 Python float into the serializer instead of an <code>mpf</code> built from the literal, or instead
 of the literal string.</p>
-<p>Distinct from <code>qou-5sg8</code> (<code>categorical-bypass-volmatch-demo</code>) and <code>qou-txru</code>
+<p>Distinct from <a href="../qou-5sg8/"><code>qou-5sg8</code></a> (<code>categorical-bypass-volmatch-demo</code>) and <a href="../qou-txru/"><code>qou-txru</code></a>
 (<code>chi_sym_alt_closed_form</code>), which name different files.</p>
 <hr>
 <h2>Fixed 2026-09-07 — both are ONE root cause: import-time dps</h2>

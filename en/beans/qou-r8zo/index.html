@@ -1216,15 +1216,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/probes/rho_f_vol_binding_dashboard.py:32-35</code> carries an
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_f_vol_binding_dashboard.py#L32"><code>computations/probes/rho_f_vol_binding_dashboard.py:32-35</code></a> carries an
 <code>M_meas MeV</code> column — the <em>measured</em> nuclear masses the framework's
 predictions are scored against. Those four values cannot be reproduced from
 any standard route.</p>
-<p>Found during the CODATA drain (<code>qou-7ot6-a</code>, PR #5423), where they first
+<p>Found during the CODATA drain (<code>qou-7ot6-a</code>, <a href="https://github.com/litlfred/qou/pull/5423">PR #5423</a>), where they first
 looked like a stale CODATA edition. They are not: an edition shift is ~1 ppb
 and consistent in sign across nuclides. These are neither.</p>
 <h2>Measured</h2>
-<p>Reference values read from <code>library/allascii.txt</code> via <code>qou_substrate.codata</code>
+<p>Reference values read from <a href="https://github.com/litlfred/qou/blob/HEAD/library/allascii.txt"><code>library/allascii.txt</code></a> via <code>qou_substrate.codata</code>
 (CODATA-2022); AME-2020 atomic masses in u; <code>B</code> taken from each row's own
 <code>B_AME</code> field.</p>
 <table>
@@ -1270,7 +1270,7 @@ uncertainties on these masses are ~1 eV, so the discrepancies are 100–240 σ.<
 exact — while ²H and ⁴He in the <em>same table</em> are 80 ppb out. A single wrong
 source would not do that.</p>
 <h2>Also affected</h2>
-<p><code>computations/b_over_m_order_probe.py:47-49</code> shows the same signature:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/b_over_m_order_probe.py#L47"><code>computations/b_over_m_order_probe.py:47-49</code></a> shows the same signature:
 deuteron and alpha ~−9 ppb, helion −1.47 ppb. Different magnitude, same
 "internally inconsistent" shape.</p>
 <h2>Why it was NOT fixed</h2>
@@ -1308,7 +1308,7 @@ The two routes this bean tested -- <code>Z*m_p + N*m_n - B</code> and
 happened to try, not about the column. 2H and 4He are simply wrong, by
 -82.6 and -81.2 ppb; the shared relative offset says one bad conversion
 rather than two typos, but I did not identify what produced it.</p>
-<p>Fixed on PR #5439 (<code>5e79118289</code>): all four now READ from the table, so
+<p>Fixed on <a href="https://github.com/litlfred/qou/pull/5439">PR #5439</a> (<a href="https://github.com/litlfred/qou/commit/5e79118289"><code>5e79118289</code></a>): all four now READ from the table, so
 the question cannot recur. Also converted the probe to mpmath end-to-end
 (a probe is not exempt from NO-FLOAT64), and marked M_P/M_N <code>noqa: P31</code>
 -- they are the canonical Hecke energies, not CODATA, and draining them

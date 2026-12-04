@@ -1273,10 +1273,10 @@ sentence is what makes agents lose notes.</li>
 </ol>
 <h2>Why it was not fixed in the PR that found it</h2>
 <p>Surfaced while checking whether MY OWN <code>authorNotes</code> addition to
-<code>algebraic-gns-embedding.ts</code> (PR #5864) had been silently dropped. It had not —
+<code>algebraic-gns-embedding.ts</code> (<a href="https://github.com/litlfred/qou/pull/5864">PR #5864</a>) had been silently dropped. It had not —
 that block is a <code>proof</code>/<code>proposition</code> kind, which extends <code>BlockBase</code>, and it is
 absent from the 13 validator warnings. So this is pre-existing on main, in a
-different domain from #5864 (Q_β decay-channel algebra), and half of it is not
+different domain from <a href="https://github.com/litlfred/qou/issues/5864">#5864</a> (Q_β decay-channel algebra), and half of it is not
 even in this repository. Queued rather than chased, per the bean policy.</p>
 <h2>Note for whoever picks it up</h2>
 <p>The other 10 validator warnings are a DIFFERENT class and should not be swept in
@@ -1286,7 +1286,7 @@ are fields that do not exist anywhere in the schema — invented or misspelled.
 schema will silence 3 of the 13 and must not be expected to silence the rest.</p>
 <hr>
 <h2>2026-08-29 — THE FIX EXISTS, and predates this bean by two days</h2>
-<p><code>folio-assistant</code> commit <code>affcec4</code>, 2026-08-24: <em>"schema: grant authorNotes to
+<p><code>folio-assistant</code> commit <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>, 2026-08-24: <em>"schema: grant authorNotes to
 prose, equation, diagram and table"</em>. This bean was filed 2026-08-26 by someone
 who did not know, which is the fourth independent rediscovery on this branch in
 a week (the others: the <code>qa-agent-entry</code> evidence guard, the four
@@ -1354,21 +1354,21 @@ kinds where §4d's instruction destroyed it.</p>
 false. The fix makes it <strong>true</strong>, so the documentation is now correct as
 written rather than needing a caveat.</p>
 <h3>Still open, and what unblocks it</h3>
-<p><code>affcec4</code> is on <code>claude/stalled-prs-scope-map-ufyvla</code> in folio-assistant
+<p><a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a> is on <code>claude/stalled-prs-scope-map-ufyvla</code> in folio-assistant
 (merged with main, suite green: 1,214 pass / 0 fail, eslint clean) and has
 <strong>not landed on that repo's main</strong>. Until it does, main still discards those
 five notes.</p>
 <p>NOT closing: the defect is fixed on a branch, not in the product. Closing on
 "someone has a fix somewhere" is the failure mode this corpus keeps paying for.</p>
 <h2>CLOSED 2026-09-05 — the stated close-condition is now met</h2>
-<p>This bean was deliberately left open with the reason recorded in <code>qou-bstl</code>:
+<p>This bean was deliberately left open with the reason recorded in <a href="../qou-bstl/"><code>qou-bstl</code></a>:
 <em>"NOT closing: the defect is fixed on a branch, not in the product. Closing on
 'someone has a fix somewhere' is the failure mode this corpus keeps paying
 for."</em> That was the right call. <strong>The fix is now in the product.</strong></p>
-<p><strong>Evidence.</strong> folio-assistant <code>a117daa</code> (2026-09-03, <em>"Four block kinds
+<p><strong>Evidence.</strong> folio-assistant <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> (2026-09-03, <em>"Four block kinds
 restated BlockBase instead of extending it"</em>) is confirmed an ancestor of that
 repo's <code>main</code> (<code>git merge-base --is-ancestor a117daa origin/main</code> -> yes).
-<code>affcec4</code>, the branch commit this bean's predecessor named, is also on main.</p>
+<a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>, the branch commit this bean's predecessor named, is also on main.</p>
 <p><strong>Verified by PARSE, not grep</strong> — grep only shows the declaration changed;
 parse shows the field survives. Each of <code>ProseSchema</code> / <code>EquationSchema</code> /
 <code>DiagramSchema</code> / <code>TableSchema</code> <code>safeParse</code>s a block carrying
@@ -1389,7 +1389,7 @@ had them removed with an authorNote explaining why; both <code>phi-b-*</code> mo
 <code>is_mathematics</code> into the declared <code>meta:</code> escape hatch. The other 7 grep hits
 for those names are <code>consumers:</code> NESTED inside <code>computation:</code>, which is declared
 and legitimate — do not "fix" those.</p>
-<p><strong>Upstream now locks the mechanism, not the fields.</strong> <code>a117daa</code> also adds
+<p><strong>Upstream now locks the mechanism, not the fields.</strong> <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> also adds
 <code>scripts/tests/block-base-fields.test.ts</code> (fails when any block schema falls
 behind the base) and <code>scripts/tests/schema-ts-zod-parity.test.ts</code>. The
 2026-08-24 hand-grant fixed <code>authorNotes</code> and left <code>defines</code> / <code>cites</code> /
@@ -1404,8 +1404,8 @@ directive to avoid a working field last. Fixed: live state leads, closing
 advice withdrawn and inverted, clone-currency check added as a runnable command.</p>
 <p><strong>A defect in the correction itself, recorded rather than quietly patched.</strong>
 The 2026-09-03 table states its measurement basis as folio-assistant
-<code>93e476b</code> and marks two rows <em>"fixed — folio-assistant#164"</em>. <code>93e476b</code> is
-dated 2026-08-31 and does <strong>not</strong> contain <code>a117daa</code>, so those rows were
+<a href="https://github.com/litlfred/qou/commit/93e476b"><code>93e476b</code></a> and marks two rows <em>"fixed — folio-assistant#164"</em>. <a href="https://github.com/litlfred/qou/commit/93e476b"><code>93e476b</code></a> is
+dated 2026-08-31 and does <strong>not</strong> contain <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a>, so those rows were
 forward-looking claims about a PR that had not landed. They are true today.
 They were not when written — and that is exactly the move this bean refused to
 close on, appearing inside the text correcting this bean's defect.</p>
@@ -1416,8 +1416,8 @@ no longer exists. The validator you run is the validator in your checkout.
 <code>bash scripts/setup-folio-assistant.sh</code> and check
 <code>git -C folio-assistant log --oneline -1</code> before filing anything from a
 validate run. My own first measurement this session was wrong for this reason.</p>
-<p>Superseded by nothing; <code>qou-eu0r</code> is the duplicate and closes with this.
-Sibling <code>qou-p7it</code> (in-progress) owns the upstream half — left to its owner.</p>
+<p>Superseded by nothing; <a href="../qou-eu0r/"><code>qou-eu0r</code></a> is the duplicate and closes with this.
+Sibling <a href="../qou-p7it/"><code>qou-p7it</code></a> (in-progress) owns the upstream half — left to its owner.</p>
 
 
 </section>

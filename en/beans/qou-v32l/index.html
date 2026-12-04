@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is open</h2>
-<p><code>QOU.QBeta.WenzlWeight.IsOcneanuWeightSystem</code> (PR #5230) axiomatises Wenzl
+<p><code>QOU.QBeta.WenzlWeight.IsOcneanuWeightSystem</code> (<a href="https://github.com/litlfred/qou/pull/5230">PR #5230</a>) axiomatises Wenzl
 (1988) — that the Ocneanu/Markov-trace weights on <code>H_n(Q)</code> at
 <code>z = Q^r(1−Q)/(1−Q^r)</code> are the principal specialisations
 <code>s_λ(1, Q, …, Q^{r−1})</code>. Three declarations are conditional on it. <strong>No instance
@@ -1225,7 +1225,7 @@ exists, and none should be added except by proving the theorem.</strong></p>
 which needs <code>H_n(q)</code>, its <code>T_w</code> basis, its Markov trace, its partition-indexed
 irreducible characters, and the Schur principal specialisation.</p>
 <h2>Mathlib coverage — measured, not assumed</h2>
-<p>Surveyed against the pinned revision <code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>
+<p>Surveyed against the pinned revision <a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a>
 (toolchain v4.24.0), all 6990 modules of the local build.</p>
 <p><strong>Exists and reusable:</strong> Coxeter systems / length / reduced words / descents /
 inversions (<code>Mathlib/GroupTheory/Coxeter/*</code>), <code>CoxeterSystem.lift</code>,
@@ -1277,7 +1277,7 @@ mathematics to formalise, not transcription.</p>
 <p><strong>Prove only the vanishing set, not the weight formula.</strong> Downstream the corpus
 consumes the vanishing <em>set</em> (the trace annihilates exactly the <code>≥ 3</code>-row
 blocks), not the weight <em>values</em>. That is what gives <code>radical = ⟨E⁽³⁾⟩</code>, the
-<code>n! − Catalan(n)</code> coranks, and the <code>TL_n</code> compute quotient (<code>qou-ondw</code>).</p>
+<code>n! − Catalan(n)</code> coranks, and the <code>TL_n</code> compute quotient (<a href="../qou-ondw/"><code>qou-ondw</code></a>).</p>
 <p>Route: define <code>TL_n</code>, show the Markov trace factors through <code>H_n ↠ TL_n</code>,
 identify <code>TL_n</code>'s blocks with the <code>≤ 2</code>-row partitions. <strong>This skips items 5 and
 6 entirely</strong> — the whole symmetric-function and hook-content stack.</p>
@@ -1291,7 +1291,7 @@ weight identity.</p>
 principal specialisation makes the class vacuous by fiat and destroys the
 content — <code>radical = ⟨E⁽³⁾⟩</code> means something only because the weights are the
 <em>trace's</em> Wedderburn weights.</li>
-<li><strong>Fixed-<code>n</code> verification.</strong> Tractable at <code>n = 3</code> (#5185 did it symbolically),
+<li><strong>Fixed-<code>n</code> verification.</strong> Tractable at <code>n = 3</code> (<a href="https://github.com/litlfred/qou/issues/5185">#5185</a> did it symbolically),
 but the class quantifies over all Young diagrams with no <code>n</code> parameter, so a
 fixed-<code>n</code> instance does not fit without reformulation; and <code>n = 6</code> is
 720-dimensional, past any kernel decision procedure. Buys confidence, not
@@ -1306,24 +1306,24 @@ already landing, contribute there instead of duplicating.</li>
 the comparison, before writing item 2.</li>
 </ul>
 <h2>Recommendation on record</h2>
-<p><strong>Keep the conditional and cite it honestly</strong> (<code>docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md</code>).
+<p><strong>Keep the conditional and cite it honestly</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md"><code>docs/audits/2026-08-16-ocneanu-weight-axiomatisation.md</code></a>).
 The dependency is a 39-year-old, widely-used published theorem, not a gap in the
 framework's own reasoning; the cost of discharging it is out of proportion to
 the risk that Wenzl is wrong.</p>
 <p>If this build happens, do it <strong>for its own sake</strong> — items 1–4 are independently
 valuable to the corpus and to Mathlib, and the <code>TL_n</code> infrastructure is what
-<code>qou-ondw</code> wants anyway. Discharging this class would be a by-product, not the
+<a href="../qou-ondw/"><code>qou-ondw</code></a> wants anyway. Discharging this class would be a by-product, not the
 motivation.</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-smtg</code> — its step 2 (the <code>ℓ(λ) ≥ 3</code> vanishing at <code>z_D</code>) landed in #5217;
+<li><a href="../qou-smtg/"><code>qou-smtg</code></a> — its step 2 (the <code>ℓ(λ) ≥ 3</code> vanishing at <code>z_D</code>) landed in <a href="https://github.com/litlfred/qou/issues/5217">#5217</a>;
 steps 1, 3, 4 remain open. This bean is the layer <em>beneath</em> it: what would
-make #5217's result unconditional rather than Wenzl-conditional.</li>
-<li><code>qou-ondw</code> — the <code>TL_n</code> compute quotient; shares the cheaper route's infra.</li>
-<li><code>qou-fpjy</code> — the class-carried-input visibility gap this axiomatisation
+make <a href="https://github.com/litlfred/qou/issues/5217">#5217</a>'s result unconditional rather than Wenzl-conditional.</li>
+<li><a href="../qou-ondw/"><code>qou-ondw</code></a> — the <code>TL_n</code> compute quotient; shares the cheaper route's infra.</li>
+<li><a href="../qou-fpjy/"><code>qou-fpjy</code></a> — the class-carried-input visibility gap this axiomatisation
 surfaced.</li>
-<li><code>qou-7d08</code> — the Lean level-family residue.</li>
-<li><code>qou-5hul</code> (completed) — a prior assessment of "genericity ⇒ semisimple =
+<li><a href="../qou-7d08/"><code>qou-7d08</code></a> — the Lean level-family residue.</li>
+<li><a href="../qou-5hul/"><code>qou-5hul</code></a> (completed) — a prior assessment of "genericity ⇒ semisimple =
 Hecke radical theory, deep Mathlib gap". Read it before re-deriving item 3.</li>
 </ul>
 <h2>Summary of Changes</h2>

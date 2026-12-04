@@ -1232,7 +1232,7 @@ function, and that is the distinction my audit collapsed.</p>
 <p>Still a genuine defect, decided by the file against itself. Its module
 docstring publishes the target the probe exists to reproduce,
 d_q = ([1],[4],[5],[4][3]/[2]) ~ (1, 4.10968, 5.22044, 6.22044)
-citing PR #3292 FACT 1. Canonical [n]_q reproduces it to 2.4e-6 (that vector's
+citing <a href="https://github.com/litlfred/qou/pull/3292">PR #3292</a> FACT 1. Canonical [n]_q reproduces it to 2.4e-6 (that vector's
 own rounding); the old body gave (1, 4.0273, 5.0546, 6.0546), off by 0.166.
 The probe's gate is 1% and the target error was 2.0% on [4] / 3.2% on [5], so
 the committed witness recorded REFUTED-as-is (scope a) against a target the
@@ -1241,13 +1241,13 @@ within 1% would have been rejected. Fixed (38b3a3bc03); verdict re-run and
 UNCHANGED (still REFUTED-as-is, coherent_4vector_match False) -- right answer,
 wrong reason, now right reason.</p>
 <p>CONSEQUENCE FOR THE PUBLISHED FIGURE, and I owe this correction:
-reported (PR #7077, audit sec 21, beans qou-c041 / qou-3ul5):
+reported (<a href="https://github.com/litlfred/qou/pull/7077">PR #7077</a>, audit sec 21, beans <a href="../qou-c041/">qou-c041</a> / <a href="../qou-3ul5/">qou-3ul5</a>):
 366 definitions, FOUR forms -- 126 symmetric / 30 classical /
 1 sqrt-normalised / 1 symmetric-in-q^2
 correct:
 366 definitions, TWO conventions -- 128 symmetric / 30 classical /
 ZERO outliers
-Detector-blindness rows 17-21 (the qou-t9r1 family, 'the sqrt-variable
+Detector-blindness rows 17-21 (the <a href="../qou-t9r1/">qou-t9r1</a> family, 'the sqrt-variable
 spelling with the variable equal to sqrt q') landing on my own audit -- the
 class sec 21.3 item 2 named, one level up: I compared representations without
 substituting each variable's definition. Recorded as audit sec 25.</p>

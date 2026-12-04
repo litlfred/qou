@@ -1222,7 +1222,7 @@ re-run to completion in an agent container.</p>
 <p><code>tr_M(protium)</code> computed from the current tree is <strong>1.1463376906350053</strong>; the
 committed witness asserts <strong>1.123183539266</strong>. That is a 2.1 % disagreement in
 a committed published number.</p>
-<p>Verified it is not attributable to the in-flight nucleon change (PR #6214) by
+<p>Verified it is not attributable to the in-flight nucleon change (<a href="https://github.com/litlfred/qou/pull/6214">PR #6214</a>) by
 computing it <strong>with that change stashed</strong> — identical to the digit,
 <code>1.1463376906350053</code>. Protium goes through <code>build_atom_nf</code>, which that PR does
 not touch. So the drift is main's, from some earlier change to the atom
@@ -1248,11 +1248,11 @@ per atom rather than once at the end. Then a bounded run refreshes the rows
 it reached, and the wall becomes a partial-coverage question rather than an
 all-or-nothing one. This is a producer change and wants its own decision.</li>
 <li><strong>Find the deuterium wall.</strong> AGENTS.md's own note records that the
-<code>scipy.sparse</code> boundary once blamed for this was fixed (<code>da645cf0f32</code>,
-<code>46dcfc62a57</code>) and that what remains is cost, not a defect — <code>O(dim·nnz)</code>
+<code>scipy.sparse</code> boundary once blamed for this was fixed (<a href="https://github.com/litlfred/qou/commit/da645cf0f32"><code>da645cf0f32</code></a>,
+<a href="https://github.com/litlfred/qou/commit/46dcfc62a57"><code>46dcfc62a57</code></a>) and that what remains is cost, not a defect — <code>O(dim·nnz)</code>
 over σ's nonzeros. Whether that cost is reducible has not been looked at.</li>
 </ol>
-<h2>Consequence for PR #6214</h2>
+<h2>Consequence for <a href="https://github.com/litlfred/qou/pull/6214">PR #6214</a></h2>
 <p>That PR adds the σ₀² gluon term and moves two more of this witness's
 assertions — <code>tr_M(proton)</code> +50.00 %, <code>tr_M(neutron)</code> +57.50 %. It does <strong>not</strong>
 create the staleness; the witness is already stale independently. Blocking a
@@ -1275,7 +1275,7 @@ run was then killed at atom 4 of 19 by its own budget, not by deuterium.</p>
 it looked: the first bound atom is finite, and the open question is the 15
 atoms above it, not whether A=2 terminates. I do NOT have deuterium's wall
 time — the launch budget is not recoverable from this session — so this
-establishes termination, not cost. <code>qou-r4w5</code> already has the cost diagnosis
+establishes termination, not cost. <a href="../qou-r4w5/"><code>qou-r4w5</code></a> already has the cost diagnosis
 (brute-force SYT enumeration in <code>_count_syts_by_12_relation</code>, closed form for
 <code>chi_lambda(sigma_1)</code> sitting in the docstring two lines above the call).</p>
 <h3>2. The committed deuterium binding is sign-flipped against the live tree</h3>
@@ -1322,7 +1322,7 @@ establishes termination, not cost. <code>qou-r4w5</code> already has the cost di
 </tbody>
 </table>
 <p>The proton and neutron figures reproduce this bean's own <code>+50.00 % / +57.50 %</code>
-<strong>exactly</strong>, which is what confirms PR #6214's σ₀² gluon term is in the tree I
+<strong>exactly</strong>, which is what confirms <a href="https://github.com/litlfred/qou/pull/6214">PR #6214</a>'s σ₀² gluon term is in the tree I
 ran. Protium's +2.06 % corroborates this bean's independently-measured
 <code>tr_M(protium) = 1.1463376906350053</code> — same value, different session, computed
 today.</p>
@@ -1330,8 +1330,8 @@ today.</p>
 It matters more than the others: the committed <code>+2.2213 MeV</code> sits <strong>0.15 %</strong>
 from the AME deuteron binding <code>2.2246 MeV</code>, and the live tree gives
 <code>−8.5281 MeV</code> — wrong sign, 3.84× the magnitude.</p>
-<p><strong>What is NOT claimed.</strong> That #6214 caused the flip. Three drifts are in this
-witness at once — #6214's gluon term, the pre-existing protium-class staleness
+<p><strong>What is NOT claimed.</strong> That <a href="https://github.com/litlfred/qou/issues/6214">#6214</a> caused the flip. Three drifts are in this
+witness at once — <a href="https://github.com/litlfred/qou/issues/6214">#6214</a>'s gluon term, the pre-existing protium-class staleness
 this bean opened for, and possibly the anchor — and one run separates none of
 them. The scope-(a) statement is: <em>the current tree does not reproduce the
 committed deuterium binding, and the disagreement is a sign, not a tolerance.</em>
@@ -1339,8 +1339,8 @@ Bisecting it needs a run per candidate commit at ~one bound atom each.</p>
 <h3>3. The anchor question is now answerable from a ruling, not a judgement</h3>
 <p><code>hadron-knot-table.witness.json</code> is the corpus's <strong>last remaining <code>Q0_FLIP</code></strong> —
 it carries the retired pin A (<code>1.1099785955573347…</code>) while the live canonical
-muon is C (<code>1.1099785956427390…</code>). <code>qou-bypn</code> puts this producer in group A
-("via <code>q_parameter</code>; each needs a decision, not a sweep") — but <code>qou-bypn</code> is
+muon is C (<code>1.1099785956427390…</code>). <a href="../qou-bypn/"><code>qou-bypn</code></a> puts this producer in group A
+("via <code>q_parameter</code>; each needs a decision, not a sweep") — but <a href="../qou-bypn/"><code>qou-bypn</code></a> is
 dated 2026-08-25 and the owner's ruling of <strong>2026-08-30</strong> post-dates it and
 supplies the decision rule: proton by default, exceptions only for (E1) an
 explicit proton-vs-muon comparison or (E2) the ideal CAL-1/2/3 layer, with the
@@ -1359,15 +1359,15 @@ before the classification is.</p>
 <h2>RETRACTION 2026-09-04 — "nobody had got past A=2" is FALSE</h2>
 <p>The update immediately above says the deuterium row is <em>"new — nobody had it,
 because nobody had got past A=2."</em> <strong>That is wrong.</strong> It is in this bean, in
-<code>qou-bypn</code>, and in the body of PR #6678, which is now merged to <code>main</code>.</p>
-<p><code>qou-sv7h</code> got there first and went further. Two commits, both dated
+<a href="../qou-bypn/"><code>qou-bypn</code></a>, and in the body of <a href="https://github.com/litlfred/qou/pull/6678">PR #6678</a>, which is now merged to <code>main</code>.</p>
+<p><a href="../qou-sv7h/"><code>qou-sv7h</code></a> got there first and went further. Two commits, both dated
 2026-09-03, both <strong>already in the tree my run used</strong>:</p>
 <ul>
-<li><code>815b2a46a0</code> — wires the Rust LP-accumulator kernel into
+<li><a href="https://github.com/litlfred/qou/commit/815b2a46a0"><code>815b2a46a0</code></a> — wires the Rust LP-accumulator kernel into
 <code>unified_iterative_correction</code> and <code>atom_character_raw</code>; <code>binding_energy</code>
 runs end to end for the first time. <strong>deuterium <code>B_pred = -7.271102125 MeV</code>
 in 942.3 s</strong>, wrong sign against AME <code>+2.224566</code>.</li>
-<li><code>7b8625230c</code> — <strong>tritium too</strong>: <code>-7.742121347</code> against AME <code>+8.481796</code>.</li>
+<li><a href="https://github.com/litlfred/qou/commit/7b8625230c"><code>7b8625230c</code></a> — <strong>tritium too</strong>: <code>-7.742121347</code> against AME <code>+8.481796</code>.</li>
 </ul>
 <p>So the corpus already had the sign, at two atoms, before my run.</p>
 <p><strong>And their reading of it is better than mine.</strong> I reported the sign. They
@@ -1397,7 +1397,7 @@ independent corroboration of this bean's <code>tr_M(protium) = 1.146337690635005
 </thead>
 <tbody>
 <tr>
-<td><code>qou-sv7h</code></td>
+<td><a href="../qou-sv7h/"><code>qou-sv7h</code></a></td>
 <td>standalone</td>
 <td><strong>proton</strong> (default)</td>
 <td><strong>−7.271102125</strong></td>
@@ -1414,7 +1414,7 @@ independent corroboration of this bean's <code>tr_M(protium) = 1.146337690635005
 <ul>
 <li><code>git log 7b8625230c..6238f50999 --</code> over <code>hecke_core_legacy.py</code>,
 <code>hadron_knot_table.py</code>, <code>tools/pyhecke-native/</code>, <code>tools/hecke-engine/</code>,
-<code>tools/pyhecke/</code> is <strong>empty</strong> — no change to any part of the binding path
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke/</code></a> is <strong>empty</strong> — no change to any part of the binding path
 between their measurement and my run-time base.</li>
 <li><code>pyhecke_native</code> <strong>0.9.0 present</strong>, so both took the Rust kernel path, not
 the Python fallback.</li>
@@ -1427,7 +1427,7 @@ other stem gets proton.</p>
 <p><strong>If that is the cause it is a serious finding</strong>, because the two pins differ by
 <strong>11.6 ppb</strong> and the outputs differ by 17.3 % — an amplification of order
 <strong>1.5e7</strong>. That would make every number out of this accumulator
-anchor-dominated, and it is consistent with <code>qou-sv7h</code>'s own finding that
+anchor-dominated, and it is consistent with <a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s own finding that
 <code>hecke_core_legacy.py:1604</code>'s <code>math.log(abs(tr_run))</code> narrows to <strong>float64
 inside the loop</strong>, upstream of any cast.</p>
 <p><strong>NOT ESTABLISHED — this is a hypothesis with the alternatives named, not a
@@ -1453,7 +1453,7 @@ anchor-dominated, and the "11.6 ppb in, 17.3 % out, ~1.5e7 amplification"
 speculation in the previous section is <strong>retracted in full</strong>.</p>
 <h3>The real cause, and the error that hid it</h3>
 <p>The runtime is the tell I should have read first: <strong>22,606.7 s against
-<code>qou-sv7h</code>'s 942.3 s for the same call — 24×.</strong> We were not running the same
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s 942.3 s for the same call — 24×.</strong> We were not running the same
 code path.</p>
 <p><code>pyhecke_native</code> <strong>0.9.0 is installed and imports fine</strong>, and I checked exactly
 that and concluded the Rust kernel was in use. <strong>The guard does not test the
@@ -1466,7 +1466,7 @@ the <strong>Python fallback</strong>. <em>"The extension imports"</em> is not <e
 available"</em> — that is the whole error.</p>
 <h3>Why the fallback's number should not be trusted at all</h3>
 <p>The fallback builds its matrices at line 1207 via <code>_build_ysn_matrices</code>. The
-repo's own gate, <code>computations/audits/ysn_braid_relation_audit.py</code>, run today:</p>
+repo's own gate, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/ysn_braid_relation_audit.py"><code>computations/audits/ysn_braid_relation_audit.py</code></a>, run today:</p>
 <blockquote>
 <p>the Python YSN family satisfies the QUADRATIC relation but <strong>VIOLATES the
 BRAID relation</strong>. It is therefore <strong>not a representation of H_n(q)</strong>, and
@@ -1476,12 +1476,12 @@ this. The Rust <code>seminormal_matrices_mpfr</code> family satisfies all three 
 at 50 dps and is the correct object.</p>
 </blockquote>
 <p>So <strong>−8.5281 is computed on matrices that are provably not a representation of
-the Hecke algebra.</strong> <code>qou-sv7h</code>'s −7.271102125 is the one computed on matrices
+the Hecke algebra.</strong> <a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s −7.271102125 is the one computed on matrices
 that are. My four-atom <code>tr_M</code> table above inherits the same defect and should be
 read as fallback-path values, not as the framework's numbers.</p>
 <p><strong>What survives:</strong> the SIGN. Both paths are negative (−8.5281 and −7.2711)
 against AME <strong>+2.224566</strong>, so "wrong-signed" does not depend on which path ran.
-<code>qou-sv7h</code>'s A-independence finding is on the correct path and is untouched.</p>
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s A-independence finding is on the correct path and is untouched.</p>
 <h3>Why the kernel gate could not catch this</h3>
 <p><code>lp_accumulator_kernel_gate.py</code> says so itself: <em>"Both sides use the SAME (Rust
 MPFR) seminormal matrices. That is the whole point."</em> It holds the matrices
@@ -1502,7 +1502,7 @@ only the installed 0.9.0 wheel predates it. So in a default container:</p>
 <p>Anyone regenerating <code>hadron-knot-table.witness.json</code> — or any binding number —
 without a locally built wheel gets that silently. That is a reproducibility
 hazard for the whole binding path, not just this witness.</p>
-<p><strong>Suggested guard (not applied here — it belongs to <code>qou-sv7h</code>'s arc):</strong> when
+<p><strong>Suggested guard (not applied here — it belongs to <a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s arc):</strong> when
 <code>_HAS_LP_KERNEL</code> is False, <code>binding_energy</code> should say so loudly rather than
 proceed, because its matrices are known-defective on that path. A <code>_path_bridge</code>
 -style refusal, or at minimum a stderr warning naming
@@ -1535,7 +1535,7 @@ binding_energy(1,1) = -7.271102124876717      840.8 s
 <td><strong>840.8 s</strong></td>
 </tr>
 <tr>
-<td><code>qou-sv7h</code> (independent, different container)</td>
+<td><a href="../qou-sv7h/"><code>qou-sv7h</code></a> (independent, different container)</td>
 <td>−7.271102125</td>
 <td>942.3 s</td>
 </tr>
@@ -1562,16 +1562,16 @@ tree drift, not the harness.</p>
 <li><strong>−8.5281 and my four-atom <code>tr_M</code> table are fallback-path artefacts</strong> —
 computed on a matrix family the repo's own audit proves is not a
 representation of H_n(q). They are not the framework's numbers. The SIGN
-survives (both paths negative against AME +2.224566), and <code>qou-sv7h</code>'s
+survives (both paths negative against AME +2.224566), and <a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s
 A-independence result is on the correct path throughout.</li>
 <li><strong><code>hadron-knot-table.witness.json</code> cannot be correctly regenerated in a
 default container.</strong> The guard picks the fallback silently, so a regeneration
 attempt produces a plausible-looking witness from the wrong object. This is
 the practical blocker on this bean, and it is upstream of the <code>Q0_FLIP</code> and
 of the anchor-classification question entirely.</li>
-<li>The audibility fix landed (PR #6706): a once-per-process stderr warning from
+<li>The audibility fix landed (<a href="https://github.com/litlfred/qou/pull/6706">PR #6706</a>): a once-per-process stderr warning from
 <code>binding_energy</code> / <code>unified_iterative_correction</code>. <strong>Not</strong> a refusal — that
-is <code>qou-sv7h</code>'s and the owner's call.</li>
+is <a href="../qou-sv7h/"><code>qou-sv7h</code></a>'s and the owner's call.</li>
 </ol>
 <p><strong>Prerequisite for anyone picking this up:</strong> rebuild the wheel FIRST and assert
 <code>_HAS_LP_KERNEL</code> before trusting any binding number. 52 s, against 6+ hours
@@ -1582,11 +1582,11 @@ spent on a number that was never the framework's.</p>
 this bean's route 1 ("run it where it can finish") was waiting on. <strong>I am
 deliberately not regenerating the witness.</strong> Two reasons from the history,
 neither of them mine:</p>
-<p><strong>1. The sibling's instruction is explicit and current.</strong> <code>096f0d89b9</code> said
+<p><strong>1. The sibling's instruction is explicit and current.</strong> <a href="https://github.com/litlfred/qou/commit/096f0d89b9"><code>096f0d89b9</code></a> said
 regeneration "must NOT proceed until step 2" (wire the correct matrices in) —
-and step 2 <em>has</em> since happened, in <code>815b2a46a0</code>, so that precondition is
+and step 2 <em>has</em> since happened, in <a href="https://github.com/litlfred/qou/commit/815b2a46a0"><code>815b2a46a0</code></a>, so that precondition is
 satisfied and it would be easy to read the gate as lifted. But the LATER commit
-<code>7b8625230c</code>, written after the wiring, replaces it:</p>
+<a href="https://github.com/litlfred/qou/commit/7b8625230c"><code>7b8625230c</code></a>, written after the wiring, replaces it:</p>
 <blockquote>
 <p>No witness regenerated, and <strong>hadron-knot-table.witness.json should stay
 untouched while the sign is wrong.</strong></p>
@@ -1596,7 +1596,7 @@ lifted; it was re-stated on stronger grounds. Regenerating now would record
 19 atoms of a quantity known to have the wrong sign, at ~840 s per bound atom
 and rising as A², and it would <em>look</em> like progress.</p>
 <p><strong>2. The committed witness is already invalid on three independent axes</strong>, and
-this was recorded a year of sessions ago — <code>da645cf0f3</code>, 2026-08-23:</p>
+this was recorded a year of sessions ago — <a href="https://github.com/litlfred/qou/commit/da645cf0f3"><code>da645cf0f3</code></a>, 2026-08-23:</p>
 <blockquote>
 <p>the existing witness is stale on three separate axes anyway (<strong>muon q₀,
 convention C, older script</strong>)</p>
@@ -1611,13 +1611,13 @@ and the convention-D ruling, so the presumption is unfavourable, but a
 presumption is not a measurement.</p>
 <p><strong>What "unblocked" actually means now.</strong> This bean's route 1 was
 capability-blocked; it is now <em>correctness</em>-blocked, which is a different and
-better-defined state. The order is: sign first (<code>qou-sv7h</code>, and they hold it),
-then anchor classification (<code>qou-bypn</code> — proton under the 2026-08-30 ruling),
+better-defined state. The order is: sign first (<a href="../qou-sv7h/"><code>qou-sv7h</code></a>, and they hold it),
+then anchor classification (<a href="../qou-bypn/"><code>qou-bypn</code></a> — proton under the 2026-08-30 ruling),
 then regenerate. Not the reverse. A run costing ~840 s per bound atom is cheap
 compared with publishing 19 wrong-signed numbers that look freshly computed.</p>
-<h2>UNBLOCKED 2026-09-05 (qou-0wqd / PR #6708)</h2>
+<h2>UNBLOCKED 2026-09-05 (<a href="../qou-0wqd/">qou-0wqd</a> / <a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a>)</h2>
 <p>The regeneration was gated on step 2 of the corrected priority in
-<code>docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md</code> — "wire the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md"><code>docs/audits/2026-08-31-ysn-matrices-are-not-a-representation.md</code></a> — "wire the
 correct family in, then re-run the binding numbers". That is now measured, and
 the answer is that nothing moves.</p>
 <p><code>hadron_knot_table.py</code> reaches <code>_build_ysn_matrices</code> only through
@@ -1629,7 +1629,7 @@ provably blind to a braid defect.</p>
 <p>So the witness would record the same numbers either way. Regenerating it is a
 staleness question, not a correctness one.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 452a0b2e0d 2026-09-05: 'beans(qou-i7ju): CLOSED — both paths reproduced in one container, exact match'; bean not touched after</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] main 452a0b2e0d 2026-09-05: 'beans(<a href="./">qou-i7ju</a>): CLOSED — both paths reproduced in one container, exact match'; bean not touched after</p>
 
 
 </section>

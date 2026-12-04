@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T06:48:04Z">2026-09-04 06:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>FALLBACK.</strong> Opened 2026-09-04 alongside <code>qou-oooq</code> (tower) and <code>qou-onfk</code>
+<p><strong>FALLBACK.</strong> Opened 2026-09-04 alongside <a href="../qou-oooq/"><code>qou-oooq</code></a> (tower) and <a href="../qou-onfk/"><code>qou-onfk</code></a>
 (saturation), to be picked up only if those fail.</p>
 <p><code>H_2</code> under convention D has exactly two blocks, <code>(2)</code> and <code>(1,1)</code> — symmetric
 and antisymmetric. That is precisely the <code>3S1</code> / <code>1S0</code> split: Pauli lets
@@ -1237,22 +1237,22 @@ here, unlike in the averaged scalar.</p>
 <p><strong>The Wenzl weights are what make the functional a Markov trace.</strong> Dropping them
 very likely forfeits the Markov property, and with it every link-invariant
 statement in the corpus — the connected-sum theorem, Jones factorisation, the
-whole <code>qou-m3sh</code> arc. That is a large price for an isospin channel, and it
-should only be paid if <code>qou-oooq</code> and <code>qou-onfk</code> both fail.</p>
+whole <a href="../qou-m3sh/"><code>qou-m3sh</code></a> arc. That is a large price for an isospin channel, and it
+should only be paid if <a href="../qou-oooq/"><code>qou-oooq</code></a> and <a href="../qou-onfk/"><code>qou-onfk</code></a> both fail.</p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> Determine whether a block-resolved bond can preserve the Markov property
 at all, or whether the two are strictly incompatible. If incompatible,
 close this bean negative immediately — the price is not payable.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Only if compatible: check whether <code>pn</code> can be made extremal.</li>
 </ul>
-<h2>Implementation &#x26; Witness Progress (PR #8261)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8261">PR #8261</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code>), PR: <code>litlfred/qou#8261</code></li>
+<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<a href="https://github.com/litlfred/qou/commit/215564fea0bbd17193637e08e9f87df6e0ac73b7"><code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8261"><code>litlfred/qou#8261</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py</code> -> <code>computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: 6d6a6f5a2d13</code>, <code>scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8261">#8261</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

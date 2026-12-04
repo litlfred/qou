@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T12:58:18Z">2026-09-05 12:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:16:28Z">2026-10-04 15:16 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened 2026-09-05 from <code>qou-qnqf</code>. Tool:
-<code>scripts/unsourced-published-figures.py</code> (selftested, wired into nothing).</p>
+<p>Opened 2026-09-05 from <a href="../qou-qnqf/"><code>qou-qnqf</code></a>. Tool:
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/unsourced-published-figures.py"><code>scripts/unsourced-published-figures.py</code></a> (selftested, wired into nothing).</p>
 <h2>Where this came from</h2>
 <p><code>thm:markov-trace-factorization</code> published a transfer-matrix readout copied from
 <strong>deprecated</strong> code — wrong on every bond — while a merged probe had already
 recorded that exact readout as a trap. A defect can sit in a content block while
 the correction sits in a probe. That prompted two mechanical questions.</p>
 <h2>Question 1: deprecated provenance — answered NO, and the zero is real</h2>
-<p><strong>653 decimals live only in <code>computations/_deprecated/</code> and never in live code.
+<p><strong>653 decimals live only in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> and never in live code.
 None of them reaches <code>content/</code>.</strong> So no published figure has deprecated-only
 numeric provenance. The readout defect was a <em>formula</em>, not a number, which is
 why this test does not catch it — worth stating so nobody reads the zero as
 covering the class it came from.</p>
 <p>The detector selftests against an injected known positive and a fabricated
-negative, per <code>qou-5pgl</code>: a detector without a known positive can report a whole
+negative, per <a href="../qou-5pgl/"><code>qou-5pgl</code></a>: a detector without a known positive can report a whole
 class clean, and this one would otherwise have reported exactly that.</p>
 <h2>Question 2: no provenance at all — 35 of 333</h2>
 <p><strong>ROUNDING IS THE WHOLE DIFFICULTY, and getting it wrong inflates this 4x.</strong>
@@ -1291,7 +1291,7 @@ magnitude below the ±0.00002"; it is <code>1.82e5</code>, i.e. <strong>five</st
 <p>I wrote "of which none has yet been found". Wrong within the hour.</p>
 <pre><code>q0_retired = 1.1099785955541805752815940796095093779932822799587
 </code></pre>
-<p>lives in eight <code>computations/_deprecated/</code> witnesses and one deprecated script,
+<p>lives in eight <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> witnesses and one deprecated script,
 <strong>nowhere live</strong>, and is neither anchor — proton <code>1.10997858275…</code>, muon
 <code>1.10997859564…</code> — sitting <em>between</em> them, which is why nothing looked wrong.</p>
 <pre><code>block                                figure           published        retired q0 gives
@@ -1374,7 +1374,7 @@ m_mu/m_e = 206.7682827  (CODATA 2022)  ->  q0 = 1.1099785956427390467   &#x3C;- 
 <p>The first matches the published constant <strong>to twenty digits</strong>. So the choice is
 which <em>vintage</em>, not which anchor.</p>
 <h3>It is collateral of a known, already-fixed defect</h3>
-<p><code>qou_substrate/codata.py</code>: <code>206.7682830</code> was carried under a "CODATA 2022"
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/codata.py"><code>qou_substrate/codata.py</code></a>: <code>206.7682830</code> was carried under a "CODATA 2022"
 comment <strong>across 138 sites</strong>, fixed 2026-08-15 by reading the NIST table instead
 of transcribing it. <strong>That fix reached <code>computations/</code> and <code>tools/</code> and not
 <code>content/</code>.</strong> Same shape as today's transfer-matrix readout: correction lands in
@@ -1420,12 +1420,12 @@ called it "the one genuine ambiguity" by reasoning from its directory
 (<code>predicted-spectra/</code> → physical → proton) without reading its own label.
 Placement is a weaker signal than a declaration and I invoked the first without
 checking the second.</p>
-<p><code>df13e845cee</code> (2026-08-21) put that label there and states the identification
+<p><a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a> (2026-08-21) put that label there and states the identification
 independently: <em>"solving CAL-2 for CODATA-2018 <code>m_μ/m_e</code> gives
 <code>1.1099785955541805753…</code> … <strong>The defect was the label.</strong>"</em> Digit-for-digit what I
 re-derived — so the provenance finding is confirmed, not merely mine.</p>
 <p><strong>2. "Refresh to the current muon anchor" presupposed an open ruling.</strong>
-<code>qou-po7i</code> catalogues <strong>three</strong> muon values:</p>
+<a href="../qou-po7i/"><code>qou-po7i</code></a> catalogues <strong>three</strong> muon values:</p>
 <pre><code>A canonical q-pinning  1.1099785955573347...  FROZEN
 B in the witnesses     1.1099785955541805...  the REVERTED derivation's value
 C q_muon_at() live     1.1099785956427390...  drifts with CODATA
@@ -1442,9 +1442,9 @@ carries; B is <code>&#x3C;not found></code>. One live muon value, and B is the l
 <p><strong>Side effect, not fixed here:</strong> that probe now FAILS (<code>allPassed: False</code>)
 because it asserts a three-way split that no longer exists. The failure is how
 the convergence surfaced, but a permanently-red probe decays into noise. It
-belongs to <code>qou-po7i</code>.</p>
-<p><strong>3. A figure in the record is mis-attributed.</strong> <code>df13e845cee</code>, <code>qou-q0lp</code> and
-<code>docs/audits/2026-06-24-q0-layer-migration-scope.md</code> all say the published value
+belongs to <a href="../qou-po7i/"><code>qou-po7i</code></a>.</p>
+<p><strong>3. A figure in the record is mis-attributed.</strong> <a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>, <a href="../qou-q0lp/"><code>qou-q0lp</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-q0-layer-migration-scope.md"><code>docs/audits/2026-06-24-q0-layer-migration-scope.md</code></a> all say the published value
 "sits <strong>0.0028 ppb</strong> from the current muon pin and 11.53 ppb from the proton
 pin". The proton figure is exactly right (I measure 11.53 independently). The
 muon one is <code>B−A</code> — the gap to the <strong>frozen</strong> pin — while the gap to the current
@@ -1456,10 +1456,10 @@ rather than refreshing</em>, and it understates the gap it justifies by 28×.</p
 Nothing physical moves; this is the 2026-08-15 CODATA fix reaching content.</p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> Owner: confirm. No ambiguity remains to rule on.</li>
-<li class="task-list-item"><input type="checkbox" disabled> <code>qou-po7i</code> owns re-pointing <code>muon_pin_three_values_probe.py</code> to the
+<li class="task-list-item"><input type="checkbox" disabled> <a href="../qou-po7i/"><code>qou-po7i</code></a> owns re-pointing <code>muon_pin_three_values_probe.py</code> to the
 converged state.</li>
 <li class="task-list-item"><input type="checkbox" disabled> The <code>0.0028 ppb</code> attribution should be corrected where it is durable
-(<code>qou-q0lp</code>, the 2026-06-24 audit).</li>
+(<a href="../qou-q0lp/"><code>qou-q0lp</code></a>, the 2026-06-24 audit).</li>
 </ul>
 <h2>REFRESH ATTEMPTED AND REVERTED (2026-09-05) — the unit is the block, not the figure</h2>
 <p>Acting on my own recommendation, I substituted the six figures at the converged
@@ -1489,7 +1489,7 @@ internally.</p>
 <p><code>1.109978595554181</code> also appears in <code>delta-skein-substrate-identity</code>,
 <code>knot-particle-dictionary</code>, <code>g-q-closed-form</code>, <code>flavor-split-substrate-proof</code>,
 <code>physics-names-knot-operations</code>, <code>particle-nf-table</code> — residue of
-<code>df13e845cee</code>'s labelling pass, which labelled 22 sites and refreshed none.
+<a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>'s labelling pass, which labelled 22 sites and refreshed none.
 <strong>Not touched</strong>: their siblings are at the old pin, so changing the quoted pin
 alone would make them say something false.</p>
 <ul class="contains-task-list">
@@ -1564,12 +1564,12 @@ D   q^3/(q^2+1)          0.61268803714…   PRODUCTION
 the trace-convention registry's channel table records <code>qbeta-decay</code> definitional
 = <strong>D</strong> per the owner ruling of 2026-08-15 ("convention D is convention. excise
 convention C"), with C <strong>structurally excluded</strong>. Status:
-<strong>agreed-migration-pending</strong>, bean <strong><code>qou-cds1</code></strong>.</p>
+<strong>agreed-migration-pending</strong>, bean <strong><a href="../qou-cds1/"><code>qou-cds1</code></a></strong>.</p>
 <h3>🛑 Retraction</h3>
 <p>I wrote that "for once the compute has drifted from the stated definition rather
 than content lagging compute". <strong>Backwards.</strong> The compute migrated to the ruled
 convention; the proposition was left behind. Ordinary C→D content lag — the
-<code>qou-5pgl</code> class. I treated the proposition as the definition of record without
+<a href="../qou-5pgl/"><code>qou-5pgl</code></a> class. I treated the proposition as the definition of record without
 checking whether its convention was current, which is the one question the
 registry exists to answer.</p>
 <p>The producer is in fact <em>ahead</em> of the registry's own row, which still lists
@@ -1583,24 +1583,24 @@ integer powers in one unfactorable numerator. The reconciliation block's own
 phrase: <em>"not convention C being invalid; it is convention C being
 structureless."</em></p>
 <h3>Recommendation</h3>
-<p><strong>Migrate to D — but inside <code>qou-cds1</code>, not as a one-off.</strong> This block is one
+<p><strong>Migrate to D — but inside <a href="../qou-cds1/"><code>qou-cds1</code></a>, not as a one-off.</strong> This block is one
 member of a scoped multi-block migration; moving it alone leaves the channel
 half-migrated, the registry row wrong, and three named production files still on
 C. The <code>𝔔_β</code> MeV figures shift ~0.05 MeV, which wants checking rather than
 assuming.</p>
 <p><strong>Done now, the safe half:</strong> the proposition is <em>labelled</em> — it states that its
 <code>z</code> is convention C, that D is ruled, and that migration is tracked. Precedent:
-<code>df13e845cee</code> labelled the <code>q₀</code> pins rather than recomputing them, and that is
+<a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a> labelled the <code>q₀</code> pins rather than recomputing them, and that is
 what let this sweep identify them at all. Labelling an out-of-date convention is
 cheap and reversible; migrating one block of a tracked migration is neither.</p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Which <code>z</code> does the proposition intend — <strong>D, by ruling.</strong></li>
-<li class="task-list-item"><input type="checkbox" disabled> <code>qou-cds1</code> owns the migration; this block is a member.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <a href="../qou-cds1/"><code>qou-cds1</code></a> owns the migration; this block is a member.</li>
 <li class="task-list-item"><input type="checkbox" disabled> The <strong>pin</strong> rides along and is a separate axis: producer on proton, table
 on muon pin A. A pass that fixes <code>z</code> and leaves the pin straddling gives a
 table right in convention and wrong in anchor.</li>
 </ul>
-<h2>THE STRUCTURAL GAP IS NOW CHECKABLE — <code>scripts/witness-block-agreement.py</code></h2>
+<h2>THE STRUCTURAL GAP IS NOW CHECKABLE — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/witness-block-agreement.py"><code>scripts/witness-block-agreement.py</code></a></h2>
 <p>Every defect this bean has found is one shape: <strong>a correction lands in compute
 while a block keeps the old value, and nothing walks that boundary.</strong> The
 transfer-matrix readout, the six retired-<code>q₀</code> figures, the 21 % <code>z</code> divergence.
@@ -1629,7 +1629,7 @@ same C/D question as the bridge". <strong>Wrong.</strong> That block's line 5 st
 <code>z = q³/(q²+1)</code> (<strong>convention D</strong>) outright — it is already migrated. Its two
 flagged figures are not its <code>z</code> at all: they sit inside a retraction blockquote
 <em>as the conflated pair being warned about</em> (<code>1/δ = [2]_q⁻¹ = 0.4972905456</code>
-against the excised <code>z_C = 0.4993203342</code>, a 0.4 % confusion, bean <code>qou-98g5</code>).
+against the excised <code>z_C = 0.4993203342</code>, a 0.4 % confusion, bean <a href="../qou-98g5/"><code>qou-98g5</code></a>).
 I should have noticed the arithmetic before writing it down — 0.4 % is not the
 21 % that separates C from D, and that alone rules out the reading.</p>
 <p><strong>The error was the checker's, and it generalises.</strong> A block that quotes a wrong
@@ -1682,7 +1682,7 @@ against CODATA 2022 = <code>137.035999177(21)</code>, a different quantity.</li>
 </ol>
 <p>Both <strong>numerically inert</strong>: Rb-87 vs CODATA 2022 is <code>2.1e-10</code> relative against a
 <code>5e-3</code> tolerance and a <code>1.55e-3</code> measured error. Nothing about the verdict moves,
-which is exactly why they survived. Same shape as <code>df13e845cee</code>'s <em>"the defect
+which is exactly why they survived. Same shape as <a href="https://github.com/litlfred/qou/commit/df13e845cee"><code>df13e845cee</code></a>'s <em>"the defect
 was the label"</em>. Two further warnings the regeneration surfaced and did not get
 committed as-is: a raw <code>float64</code> entering the witness (now carried as <code>mpf</code>), and
 a downgraded <code>mpmath</code> record (1.4.1 restored rather than committing the weaker
@@ -1950,9 +1950,9 @@ computing an excised convention, which is the wrong direction; the honest
 resolution is that the checker cannot distinguish "unproduced" from
 "unproducible by policy".</li>
 </ul>
-<h2>TRIAGE 8: <code>prop:q-hecke-seminormal-character-closure</code> — the largest divergence in this bean, and it feeds <code>qou-46ab</code></h2>
+<h2>TRIAGE 8: <code>prop:q-hecke-seminormal-character-closure</code> — the largest divergence in this bean, and it feeds <a href="../qou-46ab/"><code>qou-46ab</code></a></h2>
 <p>Probe: <code>the_character_closure_block_and_a_lean_file_publish_convention_c_probe.py</code>
-(5/5). Written up in <code>qou-46ab</code>, which owns the migration.</p>
+(5/5). Written up in <a href="../qou-46ab/"><code>qou-46ab</code></a>, which owns the migration.</p>
 <p><strong>All three top-scoring candidates were wrong, in three different ways</strong> — the
 case the checker's docstring says scoring cannot settle:</p>
 <pre><code>laurentq-a5-ceiling-measure        5/5   a WALLTIME BENCHMARK
@@ -1964,18 +1964,18 @@ witness-float64-padding-audit      5/5   the AGGREGATOR
 <p>Reading beat scoring, and found something larger than a pointer problem.</p>
 <p><strong>The table is the excised convention C</strong>, by 7 % to 120 %. The canonical
 Hoefsmit + Wenzl bridge computes these same five atoms by the block's <em>own stated
-method</em> and agrees with none of them; the proton ratio is <code>qou-46ab</code>'s own
+method</em> and agrees with none of them; the proton ratio is <a href="../qou-46ab/"><code>qou-46ab</code></a>'s own
 <code>0.0755215</code> C→D signature. <strong>The block's "relative error ~1e-15" column is
 agreement between two C-frame paths</strong> — which says nothing about which convention
 both are in, and reads as a verification. Largest divergence this bean has found;
 previous record was the 21 % <code>z</code> gap.</p>
 <p>The same C value is live in <strong>Lean</strong> (<code>MarkovPeelH3.lean</code>), claiming 4e-16
-agreement with a witness it is 7e-2 from — word-for-word the claim <code>qou-46ab</code>
+agreement with a witness it is 7e-2 from — word-for-word the claim <a href="../qou-46ab/"><code>qou-46ab</code></a>
 already disproved in <code>computations/</code>.</p>
-<p><strong><code>qou-46ab</code>'s literal scan could not see either site</strong>: it scanned
+<p><strong><a href="../qou-46ab/"><code>qou-46ab</code></a>'s literal scan could not see either site</strong>: it scanned
 <code>1.06530622861316</code>; the block renders <code>…859</code> and Lean <code>…592389333</code>. Zero matches
 in a sweep whose whole purpose was to find them. Both sites labelled, nothing
-recomputed — the migration is <code>qou-46ab</code>'s.</p>
+recomputed — the migration is <a href="../qou-46ab/"><code>qou-46ab</code></a>'s.</p>
 <h3>🛑 I HIT THE TRANSCRIPTION TRAP THREE TIMES, ONE COMMIT AFTER DOCUMENTING IT</h3>
 <p>Closing this row, my own probe closed it three separate ways without producing
 anything: the block's figures in a <code>data</code> field, then in the witness
@@ -2106,21 +2106,21 @@ labelling.</p>
 <p>Report <strong>5 blocks / 24 asserted</strong>, from 15/79.</p>
 <h2>✅ THE MIGRATIONS ARE DONE (2026-09-05, owner-approved: "refresh and migrate")</h2>
 <p>Two channels, both C → D, both executing rulings already on the books.</p>
-<h3><code>qou-cds1</code> — the <code>qbeta-decay</code> channel</h3>
+<h3><a href="../qou-cds1/"><code>qou-cds1</code></a> — the <code>qbeta-decay</code> channel</h3>
 <p><code>prop:q-beta-spectral-bridge</code> <em>defined</em> <code>z := 1/(√q + 1/√q)</code> — convention C,
 excised 2026-08-09. Now <code>z = q³/(q²+1)</code>. <strong>The table was migrated from its
 producer, not by hand</strong>: every value now comes from
 <code>q-beta-spectral-bridge.witness.json</code>, which has computed D all along. That is
 the 21 % divergence this bean measured, closed.</p>
 <p><strong>Both axes were already ruled.</strong> The table was on muon pin A; the producer is on
-the <strong>proton</strong> pin, migrated 2026-08-29 under <code>qou-cds3</code> with the authorisation
+the <strong>proton</strong> pin, migrated 2026-08-29 under <a href="../qou-cds3/"><code>qou-cds3</code></a> with the authorisation
 recorded there (AGENTS.md §"q₀ anchor convention": <em>"we want proton unless for an
 explicit reason … fix all, even if not visible"</em>). So the block had simply not
 followed either ruling.</p>
 <p>What moved: <code>𝔔_β^A</code> essentially unchanged at <code>0.7836</code> MeV; <code>𝔔_β^B</code> <code>0.8324 → 0.8234</code>; the A/B disagreement <strong>improves</strong> <code>0.0487 → 0.0398</code> MeV against the same
 <code>h²E₀ = 0.183</code> bound; the bridge ratio <code>1.898 → 1.566</code>, the <code>1/z</code> term following
 the convention.</p>
-<h3><code>qou-46ab</code> — the <code>tr_M</code> class. Written up in that bean.</h3>
+<h3><a href="../qou-46ab/"><code>qou-46ab</code></a> — the <code>tr_M</code> class. Written up in that bean.</h3>
 <p>Five nuclei migrated from the canonical bridge witness at the block's <strong>own</strong>
 muon anchor (established from the per-atom <code>D/C</code> ratios), plus <strong>five</strong>
 convention-C residues in <code>MarkovPeelH3.lean</code> — including the <code>z</code> field docstring,
@@ -2143,7 +2143,7 @@ number is <strong>wrong as a migration target</strong>. Most are legitimate uses
 factorisation <code>h = (q^{1/2}-q^{-1/2})(q^{1/2}+q^{-1/2})</code>, Wenzl's positivity
 condition <code>q^{1/2}+q^{-1/2} > 2</code>, the <code>e_-</code> idempotent normalisation, Kauffman's
 <code>δ = -(q^{1/2}+q^{-1/2})</code>. Sweeping on that string would corrupt a dozen correct
-derivations — exactly what <code>qou-46ab</code>'s "DO NOT SWEEP" and AGENTS.md warn about.</p>
+derivations — exactly what <a href="../qou-46ab/"><code>qou-46ab</code></a>'s "DO NOT SWEEP" and AGENTS.md warn about.</p>
 <p>Narrowing to actual <strong>definitions of <code>z</code></strong> in the C form: <strong>22 live, 8 already
 labelled.</strong> And the 22 still needs reading, because several <em>name</em> C in order to
 contrast it — <code>convention-d-kills-antisymmetriser</code>,
@@ -2152,7 +2152,7 @@ contrast it — <code>convention-d-kills-antisymmetriser</code>,
 content, not a defect. Two more are the labelling boxes written in this very
 pass, which the "historical" heuristic missed on phrasing.</p>
 <p><strong>So the honest remaining surface is well under 22 and needs per-site reading.</strong>
-It is a third scope neither <code>qou-cds1</code> (the qbeta channel) nor <code>qou-46ab</code> (the
+It is a third scope neither <a href="../qou-cds1/"><code>qou-cds1</code></a> (the qbeta channel) nor <a href="../qou-46ab/"><code>qou-46ab</code></a> (the
 <code>tr_M</code> class) covers, and it is left open rather than swept.</p>
 <ul class="contains-task-list">
 <li class="task-list-item">
@@ -2166,7 +2166,7 @@ does not make the distinction (65) is 3× the real one.</p>
 <code>prop:em-coupling-bring-zero-mode</code> (3, awaiting the refresh) and
 <code>rem:atom-mass-full-hecke</code> (2, the 0–2-sig-fig class where the method has
 no resolving power — close as <em>unresolvable</em>, do not investigate).
-<code>prop:q-beta-spectral-bridge</code> (12) belongs to <code>qou-cds1</code>.
+<code>prop:q-beta-spectral-bridge</code> (12) belongs to <a href="../qou-cds1/"><code>qou-cds1</code></a>.
 So the genuinely-actionable remainder is smaller than 27 suggests.</p>
 </li>
 <li class="task-list-item">
@@ -2203,7 +2203,7 @@ refresh above, not a labelling fix.</p>
 need reading rather than relabelling — check whether each is asserting a
 vintage or merely quoting one.</li>
 </ul>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 
 
 </section>

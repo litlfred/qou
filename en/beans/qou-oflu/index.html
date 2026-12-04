@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <p>DRAIN (inherited, blocks every PR's §4b gate): the raw-float64 ratchet was red
 on main and every open PR inherited it. Fix at the producer, never baseline.</p>
 <h2>Closed — but mostly by other agents</h2>
-<p>The three NEW dirty witnesses measured on <code>e162c74c</code> were
+<p>The three NEW dirty witnesses measured on <a href="https://github.com/litlfred/qou/commit/e162c74c"><code>e162c74c</code></a> were
 <code>kappa-shell8-excess-convention</code> (25), <code>charm-composite-volume</code> (15) and
 <code>charm-mass-tower</code> (10). Note this <strong>corrects the list this bean was opened
 with</strong>: the float64-<em>padding</em> offenders it named (nastokes-multigen 835,
@@ -1235,23 +1235,23 @@ among the current offenders either.</p>
 <tbody>
 <tr>
 <td>kappa-shell8</td>
-<td>main <code>7733a5ed</code> (six kappa witnesses at once)</td>
+<td>main <a href="https://github.com/litlfred/qou/commit/7733a5ed"><code>7733a5ed</code></a> (six kappa witnesses at once)</td>
 </tr>
 <tr>
 <td>charm-mass-tower</td>
-<td>main <code>a4ffc29bf</code></td>
+<td>main <a href="https://github.com/litlfred/qou/commit/a4ffc29bf"><code>a4ffc29bf</code></a></td>
 </tr>
 <tr>
 <td>charm-composite-volume</td>
-<td>main <code>a4ffc29bf</code></td>
+<td>main <a href="https://github.com/litlfred/qou/commit/a4ffc29bf"><code>a4ffc29bf</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>My own drains of all three were written and then superseded mid-rebase. That
-overlap was not wasted: <code>a4ffc29bf</code> independently found the <em>same</em> defect I had
+overlap was not wasted: <a href="https://github.com/litlfred/qou/commit/a4ffc29bf"><code>a4ffc29bf</code></a> independently found the <em>same</em> defect I had
 in charm-mass-tower — the truncated <code>q0 = 1.10998</code> — which is two agents
 reaching one wrong literal from different directions.</p>
-<h2>What the drains left behind — PR #4945</h2>
+<h2>What the drains left behind — <a href="https://github.com/litlfred/qou/pull/4945">PR #4945</a></h2>
 <p>String-construction stops the float64; it does not make a rounded literal
 accurate. Both surviving defects were hand-typed constants wrapped in <code>mpf</code>:</p>
 <p>kappa-shell8     <code>mp.mpf("0.51099895000")</code> — CODATA m_e truncated to 9 s.f.
@@ -1266,7 +1266,7 @@ from the float64 side.</p>
 <ol>
 <li>
 <p><strong>A witness whose producer cannot reproduce it passed the ratchet.</strong> At
-<code>eab6edc0</code> the kappa producer raised
+<a href="https://github.com/litlfred/qou/commit/eab6edc0"><code>eab6edc0</code></a> the kappa producer raised
 <code>TypeError: unsupported format string passed to mpf.__format__</code> before its
 <code>json.dump</code> — making the constants mpf broke <code>print(f"{k:.7f}")</code>. So the
 committed witness could not have been that script's output. Verified by
@@ -1277,7 +1277,7 @@ only one of them is checked.</p>
 </li>
 <li>
 <p><strong>A drain can move a number from one gate's red to the other's.</strong> After
-<code>7733a5ed</code>, the float64-padding ratchet went NEW 0 → <strong>35</strong>, all in
+<a href="https://github.com/litlfred/qou/commit/7733a5ed"><code>7733a5ed</code></a>, the float64-padding ratchet went NEW 0 → <strong>35</strong>, all in
 <code>kappa-coulomb-reconciliation</code> and <code>kappa-mirror-split-shell-test</code>. The
 values written are exact binary64 expansions padded to 50 decimals
 (<code>1.43996521992482051643946761032566428184509277343750…</code> for a number that
@@ -1287,9 +1287,9 @@ numbers. Belongs to that arc; recorded here so it is not lost.</p>
 </ol>
 <h2>Still red, owned elsewhere</h2>
 <p><code>a-K-via-lp-dual-full</code> 395 → 867 (raw-float64 REGRESSED 1), inherited from
-<code>1086edca</code>. #4929 independently confirmed it is not a precision regression —
+<a href="https://github.com/litlfred/qou/commit/1086edca"><code>1086edca</code></a>. <a href="https://github.com/litlfred/qou/issues/4929">#4929</a> independently confirmed it is not a precision regression —
 more LP rows solve — and draining it needs a breaking corpus-wide contract
-change. <code>qou-ftuv</code> / #4929 carry it.</p>
+change. <a href="../qou-ftuv/"><code>qou-ftuv</code></a> / <a href="https://github.com/litlfred/qou/issues/4929">#4929</a> carry it.</p>
 
 
 </section>

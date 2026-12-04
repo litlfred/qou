@@ -1215,21 +1215,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the 2026-11-24 paper-compute refresh (PR #9395, branch <code>claude/compute-refresh-2026-11-24</code>, main <code>dd5f163edbd</code>). <code>computations/qbeta/qbeta-cos-resummation-d.witness.json</code> was self-stale. Re-running the current producer <code>computations/qbeta/qbeta_cos_resummation_d_probe.py</code> <strong>exits 1</strong> and writes <code>allPassed: false</code> ("5 assertions, FAILURES"). The refreshed witness was <strong>NOT committed</strong> (owner decision 2026-11-24, "D2 commit all 42": hold producers that fail their own assertion).</p>
+<p>Found by the 2026-11-24 paper-compute refresh (<a href="https://github.com/litlfred/qou/pull/9395">PR #9395</a>, branch <code>claude/compute-refresh-2026-11-24</code>, main <a href="https://github.com/litlfred/qou/commit/dd5f163edbd"><code>dd5f163edbd</code></a>). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-cos-resummation-d.witness.json"><code>computations/qbeta/qbeta-cos-resummation-d.witness.json</code></a> was self-stale. Re-running the current producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_cos_resummation_d_probe.py"><code>computations/qbeta/qbeta_cos_resummation_d_probe.py</code></a> <strong>exits 1</strong> and writes <code>allPassed: false</code> ("5 assertions, FAILURES"). The refreshed witness was <strong>NOT committed</strong> (owner decision 2026-11-24, "D2 commit all 42": hold producers that fail their own assertion).</p>
 <p>Before (committed) → after (fresh run):</p>
 <ul>
 <li>assertion 1 <code>reproduces_block_published_ppm</code> (expected 0, tolerance 0.051; "residuals quoted to 0.1 ppm in the block"): computed <code>0.04662413485460241588</code> → <code>0.23497564896469417239</code>, <strong>passed True → False</strong></li>
 <li>assertion 4 computed: <code>0.0</code> → <code>1.77e-74</code> (precision floor, still passes)</li>
 <li>cell residuals moved by ~0.1–0.2 ppm, e.g. <code>cells/0/eps_Q_ppm</code> <code>-431571.753375865</code> → <code>-431571.861861588</code>; <code>cells/2/eps_Q_ppm</code> <code>1677.567847475</code> → <code>1677.376675211</code>; <code>cells/4/eps_Q_ppm</code> <code>306.048717722</code> → <code>305.857807215</code></li>
 </ul>
-<p>The movement (~0.19 ppm in <code>eps_Q</code> on every cell) matches the shift a muon-anchor re-pin produces. That is consistent with the probe's inputs having moved under it while its content block still quotes the old ppm figures. Not established: whether the block or the producer is the one to correct. Related: <code>qou-zuva</code> (M6 redo of the q-beta cos-resummation family in convention D).</p>
+<p>The movement (~0.19 ppm in <code>eps_Q</code> on every cell) matches the shift a muon-anchor re-pin produces. That is consistent with the probe's inputs having moved under it while its content block still quotes the old ppm figures. Not established: whether the block or the producer is the one to correct. Related: <a href="../qou-zuva/"><code>qou-zuva</code></a> (M6 redo of the q-beta cos-resummation family in convention D).</p>
 <p>Log: <code>/tmp/claude-0/-home-user/ab2f8fab-d324-5bfe-8e05-335069a715bd/scratchpad/logs/qbeta_cos_resummation_d_probe.py.log</code>. It is in session scratchpad and may not survive; re-run with <code>PYTHONPATH=computations:tools/qou-substrate/python:tools/pyhecke/python python3 -u computations/qbeta/qbeta_cos_resummation_d_probe.py</code>.</p>
 <p>Next honest step: identify which input moved (anchor vs <code>E₀</code>), then update the block's quoted ppm from the producer. Do not widen the 0.051 tolerance to fit.</p>
 <h2>2026-11-24 root cause (agent, session 01Eucf, claimed)</h2>
 <p>Not the anchor (proton pin unchanged) and not E0: every Q value is identical (max |value-published| = 4.65e-11). Only the reference moved: Q_BETA_MEV went from 0.78233341 (AME2020) to 0.78233355931 (CODATA 2022) in a887b738d50 (owner ruling 2026-11-20, cal-3-q-beta.witness.json), which is +0.19 ppm on every eps_Q. Corpus-derived fix (exemption 2): update the block's published ppm and its stated 'CODATA 0.78233341' to the producer output. Do not widen the 0.051 tolerance.</p>
 <h2>2026-11-24 fixed in PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> (cf53560dce3)</h2>
 <p>The block, its table-data and the probe's PUBLISHED_PPM now carry the producer's output against CODATA 2022: -431571.9 / -432037.7 / +1677.4 / +856.6 ppm; current-pin C cell +305.86. Tolerance 0.051 unchanged; the probe passes 5/5 (max offset 0.047). Complete when merged.</p>
-<p>Merged in #9401 (2026-11-25).</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/issues/9401">#9401</a> (2026-11-25).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T04:14:19Z">2026-08-26 04:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1244,7 +1244,7 @@ the Hecke q. Identifying them is the overloaded-symbol failure registry section
 2 exists for. Cite it for the hook-Schur reduction via quantum Bruhat order
 (Leung-Li, Postnikov); do not import its q.</p>
 <p>NOTE what this does NOT do: it does not bridge to the Xi_k weight moments --
-those collapse to a function of h (qou-ximf, retracted 2026-08-26).</p>
+those collapse to a function of h (<a href="../qou-ximf/">qou-ximf</a>, retracted 2026-08-26).</p>
 <h2>Delivered 2026-08-26 — three probes, and a correction</h2>
 <p><strong>Part 1</strong> <code>qbeta_hecke_mn_character_engine_probe.py</code> (7/7) — the Jing-Liu
 cyclotomic MN rule at m=1, exact sympy over Q(q), characters on standard
@@ -1259,11 +1259,11 @@ NotImplementedError citing Murnaghan-Nakayama). Cross-checks against part 1
 SYMBOLICALLY on standard elements -- two unrelated algorithms.</p>
 <p><strong>Part 3</strong> <code>qbeta_chi_block_symbolic_closure_probe.py</code> (9/9) — RESULT:
 <code>chi_block_{3,21,111}</code> are the EXACT q-rational characters of beta_n - beta_p,
-not q0 coincidences. qou-avt5 flagged exactly this as unmeasured ("the words
+not q0 coincidences. <a href="../qou-avt5/">qou-avt5</a> flagged exactly this as unmeasured ("the words
 are q0-BAKED"); they are not -- <code>nucleon_gen_chains</code> takes a symbolic q and
 only the module-level CONSTANTS are baked.</p>
 <p><strong>CORRECTION to this bean's premise.</strong> It said the corpus has no general-n
-machinery. Too broad: <code>computations/hecke/hecke_characters.py</code> has had a
+machinery. Too broad: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py"><code>computations/hecke/hecke_characters.py</code></a> has had a
 general-n NUMERICAL seminormal engine all along, and
 <code>_deprecated/jing_liu_characters.py</code> has partial symbolic closed forms (hooks
 and two-row lambda only). What was missing, and is now supplied, is EXACT
@@ -1272,10 +1272,10 @@ SYMBOLIC evaluation for general lambda.</p>
 <p>Un-defer F3 properly: wire the symbolic path into
 <code>hecke_characters.chi_lambda_braid(precision='symbolic_q')</code> instead of raising,
 so consumers get it through the ordinary entry point. Separate bean.</p>
-<h2>2026-09-02 — cross-link from qou-0y6h / qou-kwoa (no action needed here)</h2>
+<h2>2026-09-02 — cross-link from <a href="../qou-0y6h/">qou-0y6h</a> / <a href="../qou-kwoa/">qou-kwoa</a> (no action needed here)</h2>
 <p>Your symbolic chi_lambda is the supplier for a second consumer, recorded so the
 dependency is visible from this side too.</p>
-<p>qou-0y6h measured that the blocker for det(twGram) at rank >= 2 — the diagonal
+<p><a href="../qou-0y6h/">qou-0y6h</a> measured that the blocker for det(twGram) at rank >= 2 — the diagonal
 structure constant [T_u T_w : T_w] of the T_w basis — is NOT determined by
 length, cycle type, or the pair (refuted with an S_5 witness). It is a character
 sum, and computations/hecke/tw_trace_equals_character_sum_probe.py verifies</p>
@@ -1291,14 +1291,14 @@ hecke_characters (seminormal)     : sigma^2 = (q - 1/q) sigma + 1
 => Q = q^2, sigma_mine = q sigma_theirs, tr = q^length(u) * sum d chi.
 The engine wants a signed 1-BASED word: [(1, i+1), ...].</p>
 <p>No ask. If chi_lambda_braid's normalisation or word convention changes, ping
-qou-kwoa — that probe asserts the identity and will fail loudly.</p>
+<a href="../qou-kwoa/">qou-kwoa</a> — that probe asserts the identity and will fail loudly.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 73 (<code>lane-e667</code>): Formalized <code>qou-0fmb</code>, <code>qou-4lft</code>, <code>qou-avt2</code>, <code>qou-cf3m</code>, <code>qou-g6vb</code> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code> -> <code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <code>litlfred/qou#8394</code> (<code>status: in-progress</code>).</li>
+<li>Round 73 (<code>lane-e667</code>): Formalized <a href="../qou-0fmb/"><code>qou-0fmb</code></a>, <a href="../qou-4lft/"><code>qou-4lft</code></a>, <a href="./"><code>qou-avt2</code></a>, <a href="../qou-cf3m/"><code>qou-cf3m</code></a>, <a href="../qou-g6vb/"><code>qou-g6vb</code></a> in <code>QOU.Foundations.TowerCompatibilityRootOfUnitySeminormalNormalizationRadicalKernelBilinearSymmetry</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/98224baac4097812a7a075b15a3d78cd7d6d0f26"><code>98224baac4097812a7a075b15a3d78cd7d6d0f26</code></a> -> <a href="https://github.com/litlfred/qou/commit/57db1e21b3add3a8efd73f5cd0f4cff40a2a1827"><code>57db1e21b3add3a8efd73f5cd0f4cff40a2a1827</code></a>, <code>scriptHash=28e0042d776cdc079c85f0254ab21558d7f5b492e88420dbd3fa8ba157431743</code>) in PR <a href="https://github.com/litlfred/qou/issues/8394"><code>litlfred/qou#8394</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8394, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8394">#8394</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T03:33:19Z">2026-09-06 03:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T10:54:56Z">2026-11-22 10:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to <code>qou-pdgc</code>, whose titled subject — the Hecke oleans being ~3 months
+<p>Successor to <a href="../qou-pdgc/"><code>qou-pdgc</code></a>, whose titled subject — the Hecke oleans being ~3 months
 stale, with three <code>def</code>s reading as AXIOMS and <code>wenzlBridge</code> carrying a retracted
 form — is fixed. What remains is a <strong>standing condition</strong>, not a task, and is
 recorded here so it stops being re-scoped onto a closed bean.</p>
@@ -1282,7 +1282,7 @@ neither <code>ok=</code> nor <code>err=</code>). One of those five was <code>Mat
 — in-degree 7, zero QOU dependencies, exactly the profile the targeting exists to
 catch. It read like the finding and was not.</p>
 <h2>Why this is standing rather than urgent</h2>
-<p><code>scripts/session-start-coord-sweep.sh</code> prints freshness every session, so the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/session-start-coord-sweep.sh"><code>scripts/session-start-coord-sweep.sh</code></a> prints freshness every session, so the
 condition cannot sit unseen. A module with no olean is not a broken module; it is
 an unbuilt one, and ~840 attempts say the difference matters. Close this only when
 the count reaches zero or somebody decides the corpus does not need one.</p>
@@ -1303,10 +1303,10 @@ driven to zero by any amount of building — a fresh container on a thinner
 cache branch would report ~1100 again tomorrow. <strong>Do not read a movement in it
 as progress, in either direction.</strong> That is the same container-scoped-inference
 trap the <code>--all</code> audit retracted three times
-(<code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code>).</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md"><code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code></a>).</p>
 <h2>What the corpus-level answer actually is, and its half-life</h2>
 <p>The question behind the title — <em>is any library module broken?</em> — was answered
-on 2026-09-13 by a full <code>--all</code> sweep at <code>e22bd4561</code>: <strong>2830 of 2836 judged,
+on 2026-09-13 by a full <code>--all</code> sweep at <a href="https://github.com/litlfred/qou/commit/e22bd4561"><code>e22bd4561</code></a>: <strong>2830 of 2836 judged,
 0 RED</strong>. That is a statement about source, not about oleans, and it is the
 right kind of answer.</p>
 <p>It is also <strong>perishable, and faster than anyone had measured</strong>:</p>
@@ -1319,11 +1319,11 @@ right kind of answer.</p>
 </thead>
 <tbody>
 <tr>
-<td>library modules at <code>e22bd4561</code> (2026-09-13)</td>
+<td>library modules at <a href="https://github.com/litlfred/qou/commit/e22bd4561"><code>e22bd4561</code></a> (2026-09-13)</td>
 <td>2835</td>
 </tr>
 <tr>
-<td>library modules at <code>316eafa36e</code> (2026-09-14)</td>
+<td>library modules at <a href="https://github.com/litlfred/qou/commit/316eafa36e"><code>316eafa36e</code></a> (2026-09-14)</td>
 <td><strong>2886</strong></td>
 </tr>
 <tr>
@@ -1364,12 +1364,12 @@ dirty in the working tree (<code>git status --porcelain</code>) would collapse i
 calls <strong>2556</strong> changed — <strong>7</strong> are pure mtime churn, 0.27 %. The olean tree
 genuinely is behind 2563 modules' last source commit. The rule is sound as
 written and needs no change; I had a fix drafted and it would have bought
-nothing. Probe kept at <code>docs/audits/2026-09-14-library-sweep-churn-probe.py</code>.</p>
+nothing. Probe kept at <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-library-sweep-churn-probe.py"><code>docs/audits/2026-09-14-library-sweep-churn-probe.py</code></a>.</p>
 <h3>🛑 …and my account of WHY it moved was wrong too. Corrected the same hour.</h3>
 <p>The section above says the count moved because <em>"the restored cache branch
 changed between the two measurements."</em> <strong>It did not.</strong> Measured with
 <code>git ls-remote origin refs/heads/lake-cache/qou-v4-24-0</code> — free, no objects
-fetched — the branch head is <strong><code>a792c46d01b</code></strong>, exactly the 2026-09-06 head
+fetched — the branch head is <strong><a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a></strong>, exactly the 2026-09-06 head
 AGENTS.md records. No reseed.</p>
 <p><strong>The supported account, in two container steps, neither of them corpus repair:</strong></p>
 <table>
@@ -1385,7 +1385,7 @@ AGENTS.md records. No reseed.</p>
 <td>2698 − 1089 = <strong>1609</strong></td>
 </tr>
 <tr>
-<td>after restoring <code>lake-cache/qou-v4-24-0</code> (<code>a792c46d01b</code>)</td>
+<td>after restoring <code>lake-cache/qou-v4-24-0</code> (<a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a>)</td>
 <td><strong>2702</strong></td>
 </tr>
 <tr>
@@ -1399,7 +1399,7 @@ AGENTS.md records. No reseed.</p>
 files carry mtimes of 2026-09-13, later than the seed they would otherwise have
 come from, and <code>lean</code>-direct writes no trace — so Lake wrote them. AGENTS.md
 documents this exact behaviour in this container one week earlier: <em>"the QOU tree
-went 2660 → 2713 across a content sweep … <code>scripts/lean-build-bg.sh</code>, re-fired by
+went 2660 → 2713 across a content sweep … <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-bg.sh"><code>scripts/lean-build-bg.sh</code></a>, re-fired by
 this session's compaction, ran <code>lake build</code> concurrently."</em></p>
 <p><strong>The conclusion is unchanged and sharper.</strong> Under the reseed story the count
 tracked <em>someone's deliberate seeding decision</em>; under the measured one it tracks
@@ -1426,7 +1426,7 @@ wall                          ~26 min
 <p>So the library's compile status is <strong>current against today's source</strong> for the
 first time, and the answer is the 2026-09-13 answer: nothing is broken. Full
 write-up, including the first real-workload level-width distribution for the
-#7387 parallel rebuild:
+<a href="https://github.com/litlfred/qou/issues/7387">#7387</a> parallel rebuild:
 <a href="../docs/audits/2026-09-14-library-delta-sweep-62-modules.md"><code>docs/audits/2026-09-14-library-delta-sweep-62-modules.md</code></a>.</p>
 <p><strong>This bean stays open</strong>, and deliberately. Its standing condition is not
 "is anything broken" — that is answered and keeps being answered. It is that
@@ -1440,13 +1440,13 @@ question, not a measurement, and it is not started.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
+<li><strong>Round 97 (<a href="https://github.com/litlfred/qou/issues/8432"><code>litlfred/qou#8432</code></a>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/e883e42fdde30a6d22e385b72041c6f52899312f"><code>e883e42fdde30a6d22e385b72041c6f52899312f</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/56d66b28962228fdc58ad152218bdd3754f7c059"><code>56d66b28962228fdc58ad152218bdd3754f7c059</code></a>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
 </ul>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Fresh whole-library measurement, QOU package only.</strong> <code>scripts/lean-direct-cone.sh --all -k -j4</code> at main <code>2ae54ab401</code>, on a fresh <code>lake-cache/qou-v4-24-0</code> restore plus <code>scripts/lean-restore-gap-oleans.sh</code> (222 oleans): <strong>3435 modules; 3420 ok, 5 error, 10 blocked.</strong> All 5 errors were <code>object file ... does not exist</code> for Mathlib modules that exist at the pinned rev <code>f897ebcf72</code> but are in neither cache branch (<code>Analysis.Calculus.DifferentialForm.Basic</code>, <code>Analysis.Complex.JensenFormula</code>, <code>Probability.Distributions.Gaussian.Real</code>, <code>Geometry.Manifold.MFDeriv.Atlas</code>, and their cones: 66 oleans). Built from pinned source with <code>scripts/lean-build-mathlib-gap-cone.py</code>, 0 failed. Re-check of the 15: all ok except the library root <code>QOU</code>, which was a genuine red: <code>unitJ</code> defined in both <code>BringConeGauge</code> and <code>BringConeIcosahedral</code> (since 2026-11-15). Fixed on branch <code>claude/lean-build-red-2026-11-21</code> (<code>d07507f2df</code>); after it <code>QOU</code> ok. Wall time about 2 h 20 min on 4 cores. UGB and Fred2005 were not swept.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Fresh whole-library measurement, QOU package only.</strong> <code>scripts/lean-direct-cone.sh --all -k -j4</code> at main <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a>, on a fresh <code>lake-cache/qou-v4-24-0</code> restore plus <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-restore-gap-oleans.sh"><code>scripts/lean-restore-gap-oleans.sh</code></a> (222 oleans): <strong>3435 modules; 3420 ok, 5 error, 10 blocked.</strong> All 5 errors were <code>object file ... does not exist</code> for Mathlib modules that exist at the pinned rev <a href="https://github.com/litlfred/qou/commit/f897ebcf72"><code>f897ebcf72</code></a> but are in neither cache branch (<code>Analysis.Calculus.DifferentialForm.Basic</code>, <code>Analysis.Complex.JensenFormula</code>, <code>Probability.Distributions.Gaussian.Real</code>, <code>Geometry.Manifold.MFDeriv.Atlas</code>, and their cones: 66 oleans). Built from pinned source with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-mathlib-gap-cone.py"><code>scripts/lean-build-mathlib-gap-cone.py</code></a>, 0 failed. Re-check of the 15: all ok except the library root <code>QOU</code>, which was a genuine red: <code>unitJ</code> defined in both <code>BringConeGauge</code> and <code>BringConeIcosahedral</code> (since 2026-11-15). Fixed on branch <code>claude/lean-build-red-2026-11-21</code> (<a href="https://github.com/litlfred/qou/commit/d07507f2df"><code>d07507f2df</code></a>); after it <code>QOU</code> ok. Wall time about 2 h 20 min on 4 cores. UGB and Fred2005 were not swept.</p>
 <h2>2026-11-21 (thread "Fix Lean tooling beans")</h2>
-<p>Triaged 2026-11-21 in docs/audits/2026-11-21-lean-tooling-beans.md (PR #8928): 104-file delta since the last full sweep (55 added, 49 modified). Delta-sweep marker proposed, not built (changes the shared gate; owner call).</p>
-<p>Merged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
+<p>Triaged 2026-11-21 in docs/audits/2026-11-21-lean-tooling-beans.md (<a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a>): 104-file delta since the last full sweep (55 added, 49 modified). Delta-sweep marker proposed, not built (changes the shared gate; owner call).</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
 
 
 </section>

@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Finding: the standing plan points at the wrong build</h2>
-<p>Re-measured on <code>main</code> @ <code>df81b22be4</code>. Two corrections to the 2026-07-25 status audit,
+<p>Re-measured on <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/df81b22be4"><code>df81b22be4</code></a>. Two corrections to the 2026-07-25 status audit,
 now written into that file as a 🛑 note and consolidated in
-<code>docs/audits/2026-08-29-pneqnp-gap-inventory-refresh.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-29-pneqnp-gap-inventory-refresh.md"><code>docs/audits/2026-08-29-pneqnp-gap-inventory-refresh.md</code></a>.</p>
 <ol>
 <li>
 <p><strong>The rank ladder went past n=2.</strong> <code>HeckeH3Semisimple.lean</code> and
@@ -1238,7 +1238,7 @@ for Q>1, X&#x3C;=0, and its Schur-element leg is computed: <code>schurElement_ne
 itself instance-free, and per the 2026-08-21 audit that class and <code>WenzlCriterion</code>
 state the same literature theorem from two angles. Citation COUNT unchanged; what
 changed is that one feeding leg is proved for all n, so the residual is one named
-theorem (Geck-Pfeiffer 7.2.6 = bean qou-0y6h) rather than a missing basis theory.</p>
+theorem (Geck-Pfeiffer 7.2.6 = bean <a href="../qou-0y6h/">qou-0y6h</a>) rather than a missing basis theory.</p>
 <h2>Also measured</h2>
 <ul>
 <li>Whole cone (Information/ Hecke/ MathlibExt/) is <strong>sorry-free in code</strong> — every
@@ -1252,13 +1252,13 @@ WedderburnDecomp.</li>
 </ul>
 <h2>Chippable, ranked (none crosses the wall)</h2>
 <ol>
-<li><code>qou-0y6h</code> Geck-Pfeiffer det(Gram)=prod Schur — highest value, and CLOSER than
+<li><a href="../qou-0y6h/"><code>qou-0y6h</code></a> Geck-Pfeiffer det(Gram)=prod Schur — highest value, and CLOSER than
 the plan says because the Schur half is already proved for all n.</li>
-<li><code>qou-z0pr</code> wire proved n=2/3/4 semisimplicity into PNeqNpEquivalence — small,
+<li><a href="../qou-z0pr/"><code>qou-z0pr</code></a> wire proved n=2/3/4 semisimplicity into PNeqNpEquivalence — small,
 mechanical, currently not done.</li>
-<li><code>qou-h56b</code> WedderburnDecomp* name collision; the middle one has Prop-VARIABLE
+<li><a href="../qou-h56b/"><code>qou-h56b</code></a> WedderburnDecomp* name collision; the middle one has Prop-VARIABLE
 fields + a global trivial instance = live vacuity hazard found by TC search.</li>
-<li><code>qou-fpjy</code> <code>#print axioms</code> cannot see the Wenzl dependency — so 'no sorryAx
+<li><a href="../qou-fpjy/"><code>qou-fpjy</code></a> <code>#print axioms</code> cannot see the Wenzl dependency — so 'no sorryAx
 therefore unconditional' is UNSOUND in this cluster. Worth a guard.</li>
 <li>TL_n build item 1 (A_n presents S_n) — worthwhile as a Mathlib contribution,
 but NO LONGER P!=NP critical path.</li>

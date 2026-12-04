@@ -1215,18 +1215,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while checking whether the modules built under <code>qou-pdgc</code> / <code>qou-8jjo</code>
+<p>Found while checking whether the modules built under <a href="../qou-pdgc/"><code>qou-pdgc</code></a> / <a href="../qou-8jjo/"><code>qou-8jjo</code></a>
 carried hidden <code>sorryAx</code>. They did not — <strong>1226 declarations across 40 modules,
 zero <code>sorryAx</code></strong> — but the attempt turned up something larger.</p>
 <h2>The guard could not run</h2>
-<p><code>scripts/lean-axiom-guard.py</code> is the corpus's <code>#print axioms</code> gate. It exits <strong>2</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a> is the corpus's <code>#print axioms</code> gate. It exits <strong>2</strong>
 when any olean in the transitive cone of its registry is missing or stale, on the
 stated principle that "a verdict from a stale olean set is not assurance — it is
 the axiom status of an old snapshot." Measured 2026-09-06: <strong>~104 modules</strong> in
 that cone were stale or missing, two of them (<code>QOU.Knot.RivinConcavity</code>,
 <code>QOU.MathlibExt.IdealTriangulation</code>) <strong>never built at all</strong>.</p>
 <p>So the gate has been silently non-functional. Not red — <em>blind</em>, which is the
-failure mode <code>AGENTS.md</code> already names for CI health, here reproduced in the
+failure mode <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> already names for CI health, here reproduced in the
 axiom layer.</p>
 <p>Rebuilding its cone (289 modules: 127 ok, 162 up-to-date, <strong>0 errors</strong>) restored
 it: <strong>exit 0, all 283 registry declarations checked.</strong></p>
@@ -1255,7 +1255,7 @@ registry comment now records all of this.</p>
 <h2>Surfaces corrected</h2>
 <p>The registry block (four entries <code>sorryAx</code> → <code>clean</code>, with the derivation
 caveat), and <code>WedderburnConstruction.lean</code>, whose docstring quoted the stale
-<code>sorryAx</code> entry as current when I wrote it in <code>qou-usol</code>.</p>
+<code>sorryAx</code> entry as current when I wrote it in <a href="../qou-usol/"><code>qou-usol</code></a>.</p>
 <h2>Follow-up: the gate now reports its own liveness (2026-09-06)</h2>
 <p>Restoring the gate by hand fixed nothing durable — the next cold-cache session
 would have got exit 2 again and another month of silence. <code>--can-run</code> closes
@@ -1277,7 +1277,7 @@ path → time index, and it was <strong>wrong</strong>: measured against the per
 file; <code>--name-only</code> lists the path at those merges anyway.</p>
 <p>The disagreement errs conservative — falsely "stale", never falsely "fresh" — so
 no false verdict would have escaped. Reverted anyway: a freshness rule two tools
-compute differently is exactly the deadlock <code>qou-5v24</code> was opened for, when this
+compute differently is exactly the deadlock <a href="../qou-5v24/"><code>qou-5v24</code></a> was opened for, when this
 gate compared COMMIT time while the rebuilder compared MTIME.</p>
 <p><strong>And the speed case for it was not real either.</strong> I justified the change with
 "16.4s → 0.131s, 125×". The 16.4s was a cold git cache and the 0.131s a warm one,

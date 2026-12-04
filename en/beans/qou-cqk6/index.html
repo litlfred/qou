@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T14:05:57Z">2026-09-13 14:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-19T17:42:00Z">2026-11-19 17:42 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ at line 641, whose result becomes <code>E_gate = alpha·ln(1/W_λ)</code> and <c
 which reach witnesses.</p>
 <p><code>_constants()</code> — twenty lines up — returns <code>q0</code> as an <strong>mpf</strong> and its docstring
 says exactly why: <em>"The <code>float()</code> casts that used to sit on the return are GONE
-(bean <code>qou-4ohh</code>). Their comment said 'cast ONCE at the boundary', but the
+(bean <a href="../qou-4ohh/"><code>qou-4ohh</code></a>). Their comment said 'cast ONCE at the boundary', but the
 boundary moved."</em> The cast was removed from <code>_constants</code> and reappeared inside
 <code>_row</code>, with the same justification, one call deeper.</p>
 <h2>The evidence</h2>
@@ -1310,7 +1310,7 @@ reaches 7.4e+407, past the double ceiling ⇒ <code>inf</code>; the hook product
 ⇒ also <code>inf</code>; <code>inf/inf = nan</code>. Mechanism confirmed by computing both factors
 separately.</p>
 <h2>What the witness says, and why it is wrong</h2>
-<p><code>probes/su4-occupancy-binding-sweep-probe.witness.json</code> publishes, for ⁴⁰Ca and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/su4-occupancy-binding-sweep-probe.witness.json"><code>probes/su4-occupancy-binding-sweep-probe.witness.json</code></a> publishes, for ⁴⁰Ca and
 ⁵⁶Fe:</p>
 <pre><code class="language-json">"W_lam": null,
 "W_lam_undefined_reason":
@@ -1326,7 +1326,7 @@ the wrong type.</p>
 represent, not a pole of the underlying quantity."</em> Correct — and the reason
 string next to it says the opposite.</p>
 <h2>What this does NOT undermine — the probe's finding STANDS</h2>
-<p>I went looking for the <code>qou-j540</code> shape (an overflow read as physics) and <strong>did
+<p>I went looking for the <a href="../qou-j540/"><code>qou-j540</code></a> shape (an overflow read as physics) and <strong>did
 not find it.</strong> The exact arithmetic <em>confirms</em> the probe:</p>
 <ul>
 <li><code>W_λ > 1</code> ⇒ surprisal <code>ln(1/W_λ) &#x3C; 0</code> ⇒ <code>E_gate ≤ 0</code> ⇒ the occupancy reading is
@@ -1382,7 +1382,7 @@ and an accumulating (n-dependent) rounding path in a widely-imported module.</p>
 <h2>Blast radius in real terms</h2>
 <p><code>_row</code> is the row-builder for the mass/binding dashboard, and
 <code>mass_binding_dashboard</code> is imported by <strong>36</strong> Python files, including
-<code>qou-mass/src/qou_mass/api.py</code> (the external-researcher facade),
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/api.py"><code>qou-mass/src/qou_mass/api.py</code></a> (the external-researcher facade),
 <code>per_atom_rho_deviation.py</code>, <code>derive_m_p_hecke_path_a.py</code>, and the meson
 satellite probes. Anything reporting <code>E_gate</code>, <code>c_lam</code>, <code>W_lam</code> or a quantity
 derived from them is downstream of this cast.</p>
@@ -1485,16 +1485,16 @@ of two near-equal quantities</strong>, and <code>B_sym_ent = B_sym + E_multilink
 the canonical catastrophic-cancellation site, and <code>_row</code>'s own neighbouring
 comment describes precisely this failure for a sibling residual: <em>"the residual
 could not be smaller than f64 epsilon on quantities of order 1-30 MeV whatever
-the mathematics did."</em> <code>dce9a3f9c58</code> (<code>fix(qou-4ohh)</code>) removed the f64 casts that
+the mathematics did."</em> <a href="https://github.com/litlfred/qou/commit/dce9a3f9c58"><code>dce9a3f9c58</code></a> (<code>fix(qou-4ohh)</code>) removed the f64 casts that
 caused it.</p>
 <p>So the <strong>fresh value is very likely the correct one</strong> and the committed 0.5788
 was cancellation noise. I am <strong>not</strong> asserting that: I have not bisected it (the
 clone is shallow, and re-running per commit is expensive), and there is a second
-candidate in the window — <code>b56e7c33025</code>, the electron-binding swap, which moves
+candidate in the window — <a href="https://github.com/litlfred/qou/commit/b56e7c33025"><code>b56e7c33025</code></a>, the electron-binding swap, which moves
 <code>m_nuc_meas</code>.</p>
 <p><strong>Two adjacent claims that need care, neither of which I am calling wrong:</strong></p>
 <ul>
-<li><code>dce9a3f9c58</code>'s own comment says <em>"every other column of this dashboard is
+<li><a href="https://github.com/litlfred/qou/commit/dce9a3f9c58"><code>dce9a3f9c58</code></a>'s own comment says <em>"every other column of this dashboard is
 BYTE-IDENTICAL."</em> <code>B_sym_ent</code> is emitted by <code>_row</code> and reaches probes; it moved
 14–28 %. Whether it is a "column" in the sense that commit meant (it is
 referenced at lines 1199/1210) is not settled here. If it is, the verification
@@ -1597,14 +1597,14 @@ dce9a3f9c5  2026-09-05  fix(qou-4ohh): the dashboard's own accuracy claim was th
 </code></pre>
 <p><code>tr_m_atom_via_transfer</code> is the module supplying <code>ta</code>/<code>tf</code>/<code>ta_i</code>/<code>tf_i</code>, and it
 is the <strong>same module AGENTS.md names as the worked example of import-cone drift</strong>
-(<code>binding_canonical</code> source-stable while <code>tr_M_atom</code> moved 48 %). <code>818a244f13</code>
+(<code>binding_canonical</code> source-stable while <code>tr_M_atom</code> moved 48 %). <a href="https://github.com/litlfred/qou/commit/818a244f13"><code>818a244f13</code></a>
 changes <em>which kernel computes the trace</em> for non-monotone words — and under the
-2026-09-05 intra-nucleon ordering ruling (<code>qou-hu1f</code>) the canonical word is
+2026-09-05 intra-nucleon ordering ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) the canonical word is
 <strong>borromean</strong>, where a monotone generator sequence is the <strong>superseded grouped</strong>
 word. So the production word is exactly the class this commit re-routes.</p>
 <p><strong>I am stating that as the live candidate, not as the cause.</strong> What is
 established is that the two previously-offered causes are refuted and that
-<code>818a244f13</code> is in the window and touches the right quantity by the right
+<a href="https://github.com/litlfred/qou/commit/818a244f13"><code>818a244f13</code></a> is in the window and touches the right quantity by the right
 mechanism. What is <em>not</em> established is that it produces the 14–28 % per-row
 move; confirming that means running the trace under both kernels, which I did
 not do.</p>
@@ -1626,18 +1626,18 @@ second defect.</p>
 <hr>
 <h2>Verification &#x26; Fix Update (2026-11-15 — Owner Ruling Q-9NNZ-2 = 1)</h2>
 <ul>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code>).</li>
-<li><strong>Fixed in PR #8082 (<code>1076c65f2a</code>):</strong>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a00f2604e1ba22458355ff382e7bde9"><code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code></a>).</li>
+<li><strong>Fixed in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>):</strong>
 <ul>
-<li>In <code>computations/mass_binding_dashboard.py</code>, <code>_row</code> and <code>W_lambda_float</code> now evaluate <code>[k]_q</code>, <code>[n]_q!</code>, and <code>W_lambda = q^{c(lambda)} / prod_b [h(b)]_q</code> in <code>mpmath.mpf</code> at <code>>= 60</code> dps from <code>_Q50</code> instead of <code>float(_Q50)</code>.</li>
+<li>In <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_binding_dashboard.py"><code>computations/mass_binding_dashboard.py</code></a>, <code>_row</code> and <code>W_lambda_float</code> now evaluate <code>[k]_q</code>, <code>[n]_q!</code>, and <code>W_lambda = q^{c(lambda)} / prod_b [h(b)]_q</code> in <code>mpmath.mpf</code> at <code>>= 60</code> dps from <code>_Q50</code> instead of <code>float(_Q50)</code>.</li>
 <li>Verified finite <code>mpmath.mpf</code> values with zero float64 intermediate overflow across the dashboard table, including <code>${}^{40}\mathrm{Ca}$</code> ($n=120$, $W_\lambda = 2.45640727656 \times 10^{74}$, $E_{\mathrm{gate}} = -717.01673\text{ MeV}$, $c_\lambda = -0.47704909$) and <code>${}^{56}\mathrm{Fe}$</code> ($n=168$, $W_\lambda = 8.14096263205 \times 10^{192}$, $E_{\mathrm{gate}} = -1859.3847\text{ MeV}$, $c_\lambda = -0.26474347$).</li>
 </ul>
 </li>
 </ul>
 <h2>Progress Update (2026-11-19)</h2>
-<p>Actively eliminating <code>q0 = float(_Q50)</code> in <code>mass_binding_dashboard._row</code> so <code>40Ca</code> (<code>2.456e74</code>) and <code>56Fe</code> (<code>8.141e192</code>) evaluate in 80-dps <code>mpmath</code> (<code>1f1e86e9</code>).</p>
+<p>Actively eliminating <code>q0 = float(_Q50)</code> in <code>mass_binding_dashboard._row</code> so <code>40Ca</code> (<code>2.456e74</code>) and <code>56Fe</code> (<code>8.141e192</code>) evaluate in 80-dps <code>mpmath</code> (<a href="https://github.com/litlfred/qou/commit/1f1e86e9"><code>1f1e86e9</code></a>).</p>
 <h2>Resolution (2026-11-19)</h2>
-<p>Completed: Eliminated <code>float(q0)</code> re-cast in <code>computations/mass_binding_dashboard.py</code>, <code>snappy_cusp_seeding.py</code>, and <code>qbeta_g3_annihilator_certification.py</code>.</p>
+<p>Completed: Eliminated <code>float(q0)</code> re-cast in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_binding_dashboard.py"><code>computations/mass_binding_dashboard.py</code></a>, <code>snappy_cusp_seeding.py</code>, and <code>qbeta_g3_annihilator_certification.py</code>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:11:29Z">2026-09-04 09:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:15:02Z">2026-11-29 10:15 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found by the FIRST real application of the certified-residual check
-(<code>qou-fr4d</code>, PR #6609) to a producer. This is what the check was built to
+(<a href="../qou-fr4d/"><code>qou-fr4d</code></a>, <a href="https://github.com/litlfred/qou/pull/6609">PR #6609</a>) to a producer. This is what the check was built to
 surface, and it fired immediately.</p>
 <h2>The observation</h2>
 <p><code>qbeta_symbolic_sdp_strict_complementarity</code> publishes</p>
@@ -1309,12 +1309,12 @@ i.e. the cancellation eats most of the working precision.</li>
 </ol>
 <h2>Related</h2>
 <ul>
-<li><code>qou-fr4d</code> / PR #6609 -- the check that found it.</li>
-<li>PR #6608 -- reported <code>primal_obj</code>/<code>duality_gap</code> moving 16 % as "16 % of a
+<li><a href="../qou-fr4d/"><code>qou-fr4d</code></a> / <a href="https://github.com/litlfred/qou/pull/6609">PR #6609</a> -- the check that found it.</li>
+<li><a href="https://github.com/litlfred/qou/pull/6608">PR #6608</a> -- reported <code>primal_obj</code>/<code>duality_gap</code> moving 16 % as "16 % of a
 residual that is essentially nothing". Right in direction, understated: the
 values are not small measurements, they are not measurements.</li>
 </ul>
-<h2>RESOLVED (item 1) — the vacuous assertion is replaced, PR #6609 <code>be1a4e2954</code></h2>
+<h2>RESOLVED (item 1) — the vacuous assertion is replaced, <a href="https://github.com/litlfred/qou/pull/6609">PR #6609</a> <a href="https://github.com/litlfred/qou/commit/be1a4e2954"><code>be1a4e2954</code></a></h2>
 <p><code>lp_strong_duality</code> is gone. Two falsifiable assertions in its place:</p>
 <ul>
 <li><strong><code>lp_duality_gap_certified</code></strong> — |gap_recomputed − solver duality_gap|,
@@ -1344,10 +1344,10 @@ Candidate criterion, now with a worked instance to calibrate against:</p>
 <p>This producer: 2.65e5 / 3.92e-44 = 6.8e48 against a 0.9-threshold of 10^45.2
 -- flagged, correctly. What is NOT yet known is the false-positive rate; an LP
 whose optimum is legitimately tiny would also trip it. Run it across the 54
-LP/SDP witnesses (see <code>qou-dke6</code> for that population) before believing any
+LP/SDP witnesses (see <a href="../qou-dke6/"><code>qou-dke6</code></a> for that population) before believing any
 count it reports.</p>
 <h2>Item 2 ATTEMPTED and it is a NEGATIVE — the static criterion does not decide</h2>
-<p><code>computations/audits/lp_floor_valued_objective_audit.py</code> implements the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lp_floor_valued_objective_audit.py"><code>computations/audits/lp_floor_valued_objective_audit.py</code></a> implements the
 proposed criterion</p>
 <pre><code>cancellation_decades = log10(max|x*|) - log10(|primal_obj|)
 available_decades    = prec_bits * log10(2)
@@ -1377,8 +1377,8 @@ producer — deliberately not done in an audit, since producers rewrite sibling
 witnesses.</p>
 <p><strong>What the 7 threshold-free survivors are.</strong> All are f64-era (no
 <code>precision_bits</code>, available 16.0 decades) and <strong>6 of the 7 live in
-<code>computations/_deprecated/</code></strong>. The single live one is
-<code>computations/borromean-axial-coupling.witness.json</code> at ratio 1.31 — the
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong>. The single live one is
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/borromean-axial-coupling.witness.json"><code>computations/borromean-axial-coupling.witness.json</code></a> at ratio 1.31 — the
 strongest candidate in the corpus and the only one worth a sweep.</p>
 <p><strong>Disposition.</strong> The script is kept as a RANKING and as the record of this
 negative, not as a detector. It prints the sensitivity sweep and its own
@@ -1395,7 +1395,7 @@ re-run      primal_obj = 3.5733110840282835e-44
 <p>A <strong>28-order move</strong>. The objective tracks the arithmetic floor, so it is
 floor-valued -- a TRUE POSITIVE for the ranking, and the only live one outside
 <code>_deprecated/</code>.</p>
-<p><strong>Mechanism, which is <code>qou-dke6</code> exactly.</strong> The producer already asks for
+<p><strong>Mechanism, which is <a href="../qou-dke6/"><code>qou-dke6</code></a> exactly.</strong> The producer already asks for
 <code>backend="clarabel"</code> (line 128). The committed witness was written when the
 MPFR binary was absent and the call fell through to scipy f64, before the
 strict-raise guard existed. Nothing in the file said so, because the producer
@@ -1424,9 +1424,9 @@ from the cancellation floor: computed 2.0157e-45 against 1.4167e-43.</p>
 <p>Two producers examined, two pairs of vacuous LP assertions found. That is not
 a sample anyone should extrapolate from, but it does suggest the pattern
 "assert a floor-valued quantity against a fixed absolute tolerance" is not
-isolated. The 54 LP/SDP witnesses of <code>qou-dke6</code> are the population to check.</p>
+isolated. The 54 LP/SDP witnesses of <a href="../qou-dke6/"><code>qou-dke6</code></a> are the population to check.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): Item 1 resolved (PR #6609 be1a4e2954). The confirmed floor-valued witness borromean-axial-coupling is fixed: borromean-axial-coupling.py:395-399 now asserts bool(len(active_set)>=1) == True with tolerance 0, plus a certified duality-gap tolerance. Item 2 (a static detector) was recorded as a measured NEGATIVE. The broader shape is covered by computations/witness_assertion_slack_audit.py.
+<p>Evidence (checked on main 84c93f9fc): Item 1 resolved (<a href="https://github.com/litlfred/qou/pull/6609">PR #6609</a> be1a4e2954). The confirmed floor-valued witness borromean-axial-coupling is fixed: borromean-axial-coupling.py:395-399 now asserts bool(len(active_set)>=1) == True with tolerance 0, plus a certified duality-gap tolerance. Item 2 (a static detector) was recorded as a measured NEGATIVE. The broader shape is covered by computations/witness_assertion_slack_audit.py.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

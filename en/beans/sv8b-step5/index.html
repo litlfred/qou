@@ -1216,14 +1216,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this bean exists</h2>
-<p>After #4702 and #4719 merged (2026-08-08), every ingredient of
+<p>After <a href="https://github.com/litlfred/qou/issues/4702">#4702</a> and <a href="https://github.com/litlfred/qou/issues/4719">#4719</a> merged (2026-08-08), every ingredient of
 <code>JucysMurphy.seminormalVector_base_exists</code> is on <code>main</code> <strong>except one gluing
 lemma</strong>. This bean states that lemma precisely, because the surrounding
-write-ups (bean <code>sv8b</code>, the two PR bodies) each describe their own half and
+write-ups (bean <a href="../sv8b/"><code>sv8b</code></a>, the two PR bodies) each describe their own half and
 none states the residue as a single closed obligation.</p>
 <p><code>seminormalVector_base_exists</code> gates <strong>both</strong> <code>PlancherelSnData</code> axioms —
 axiom (ii) (<code>ω = Σc²</code>) as originally filed, and axiom (i) (<code>Σ_λ dim² = n!</code>)
-since #4710, whose <code>burnside_proved</code> residual <code>sorryAx</code> traces to
+since <a href="https://github.com/litlfred/qou/issues/4710">#4710</a>, whose <code>burnside_proved</code> residual <code>sorryAx</code> traces to
 <code>JucysMurphy:865</code> and <code>SnWedderburnPartitionBridge:234</code>.</p>
 <h2>What is already on main</h2>
 <table>
@@ -1240,23 +1240,23 @@ since #4710, whose <code>burnside_proved</code> residual <code>sorryAx</code> tr
 </tr>
 <tr>
 <td><code>sameColumn_count</code> — same-column count = <code>row(s)</code> (the <code>−i</code> half)</td>
-<td>#4716</td>
+<td><a href="https://github.com/litlfred/qou/issues/4716">#4716</a></td>
 </tr>
 <tr>
 <td><code>offColumn_sum</code> — off-column sum = <code>col(s)·e_{T₀}</code> (the <code>+j</code> half)</td>
-<td>#4719, <strong>conditional on the annihilation</strong></td>
+<td><a href="https://github.com/litlfred/qou/issues/4719">#4719</a>, <strong>conditional on the annihilation</strong></td>
 </tr>
 <tr>
 <td><code>jm_eigen_colSuperstandard</code> — both halves assembled to the OV eigenvalue</td>
-<td>#4719, same hypothesis</td>
+<td><a href="https://github.com/litlfred/qou/issues/4719">#4719</a>, same hypothesis</td>
 </tr>
 <tr>
 <td><code>colPattern_smul_of_mem_colStab</code> — <code>ρ ∈ colStab t ⟹ colPattern (ρ•t) = colPattern t</code></td>
-<td>#4702</td>
+<td><a href="https://github.com/litlfred/qou/issues/4702">#4702</a></td>
 </tr>
 <tr>
 <td><code>exists_collision_earlier_col</code> — for <code>c &#x3C; c'</code>, a label <code>x ≠ s</code> in column <code>c</code> shares <code>s</code>'s row</td>
-<td>#4702</td>
+<td><a href="https://github.com/litlfred/qou/issues/4702">#4702</a></td>
 </tr>
 <tr>
 <td><code>colGarnir_single_column_of_annihilation</code> — annihilation ⟹ single-column relation</td>
@@ -1315,10 +1315,10 @@ typing"; it is open until it elaborates.</p>
 <p>Base ring is genuinely <code>[Field k] [CharZero k]</code> — the <code>[CommRing k]</code> form is
 <strong>false</strong> (contents collide mod <code>p</code>). Do not "generalize" it.</p>
 <h2>Method rule (carry forward)</h2>
-<p>Verify with <code>scripts/lean-direct-cone.sh</code> (recovered on #4730), <strong>not</strong>
+<p>Verify with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> (recovered on <a href="https://github.com/litlfred/qou/issues/4730">#4730</a>), <strong>not</strong>
 <code>lake build</code> — the latter evicts the restored <code>lake-cache</code> oleans. The script
 passes <code>-DautoImplicit=false</code> to match the lakefiles; an axiom query is only as
-trustworthy as the olean tree under it (bean <code>qou-4r5y</code>).</p>
+trustworthy as the olean tree under it (bean <a href="../qou-4r5y/"><code>qou-4r5y</code></a>).</p>
 <hr>
 <h2>RESOLVED 2026-08-08 — and this bean's framing was wrong</h2>
 <p><strong>Closed.</strong> <code>seminormalVector_base_exists</code> is sorry-free:

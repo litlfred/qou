@@ -1215,26 +1215,26 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. Audit:
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. Audit:
 <a href="../docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md"><code>2026-08-15-owner-ruling-convention-d-proton-color.md</code></a>.</p>
 <p><strong>Must land first.</strong> It is what makes every later tranche's convention
 unambiguous.</p>
 <h2>Edits</h2>
-<p><code>docs/coordination/trace-convention-registry.json</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a>:</p>
 <ul>
 <li><code>channels.qbeta-decay.definitional_convention</code>: <code>null</code> → <code>"D"</code></li>
 <li><code>channels.qbeta-decay.production_convention</code>: <code>"C"</code> → <code>"D"</code> <strong>as the target</strong>;
 keep the current <code>production_source</code> text describing the live C state until
-<code>qou-cds1</code> actually moves it, or the registry will lie about the code.</li>
+<a href="../qou-cds1/"><code>qou-cds1</code></a> actually moves it, or the registry will lie about the code.</li>
 <li><code>channels.qbeta-decay.status</code>: <code>"disputed"</code> → <code>"agreed"</code></li>
-<li><code>channels.qbeta-decay.open_item</code>: repoint from <code>qou-b3nk</code> to <code>qou-cds1</code>
+<li><code>channels.qbeta-decay.open_item</code>: repoint from <a href="../qou-b3nk/"><code>qou-b3nk</code></a> to <a href="../qou-cds1/"><code>qou-cds1</code></a>
 (the re-derivation), with a <code>resolution</code> block naming the owner ruling</li>
 <li><code>blocked_migrations[0].owner_decision_required</code>: <code>true</code> → <code>false</code>, with the
 ruling recorded — <strong>and a note that the ruling answers the convention
-question, not the singularity</strong> (that is <code>qou-cds2</code>)</li>
+question, not the singularity</strong> (that is <a href="../qou-cds2/"><code>qou-cds2</code></a>)</li>
 <li><code>meta</code>: add the 2026-08-15 ruling alongside 2026-08-09</li>
 </ul>
-<p><code>docs/coordination/ck-dk-canonical-registry.md</code>: supersession pointer on §9g
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a>: supersession pointer on §9g
 (and §9h's cross-reference). <strong>Do not edit §9g's measured table</strong> — those
 numbers are correct measurements of the C→D sensitivity and stay.</p>
 <h2>Why "production: D as target" and not just "D"</h2>
@@ -1242,7 +1242,7 @@ numbers are correct measurements of the C→D sensitivity and stay.</p>
 <code>production_convention</code> to D while <code>qbeta_utils.py::markov_parameter</code> still
 returns <code>z_C</code> would make the R9 evaluator disagree with the registry — and that
 evaluator exists precisely to assert the C-state mechanically. Either move the
-code first (<code>qou-cds1</code>) or record the target explicitly.</p>
+code first (<a href="../qou-cds1/"><code>qou-cds1</code></a>) or record the target explicitly.</p>
 <h2>Verification</h2>
 <p>Registry validator (<code>kernel_constraints_registry_validate.py --lint-docs --strict</code>) plus the R9 evaluator on <code>qbeta_utils.markov_parameter</code>.</p>
 <hr>
@@ -1261,18 +1261,18 @@ to quiet a live dispute. Regression cases <code>RC8</code>/<code>RC9</code>/<cod
 guarantees and all three fire.</p>
 <ul>
 <li><code>definitional_convention</code> null → <code>"D"</code>; <code>definitional_source</code> records the
-ruling and that <code>qou-b3nk</code> is superseded <strong>as a status, not as analysis</strong></li>
+ruling and that <a href="../qou-b3nk/"><code>qou-b3nk</code></a> is superseded <strong>as a status, not as analysis</strong></li>
 <li><code>production_convention</code> stays <code>"C"</code> (fact) + <code>production_convention_target: "D"</code>
 <ul>
 <li>a note explaining why flipping it early would contradict R9</li>
 </ul>
 </li>
-<li><code>open_item</code> repointed <code>qou-b3nk</code> → <code>qou-cds1</code>; <code>resolution</code> block added,
+<li><code>open_item</code> repointed <a href="../qou-b3nk/"><code>qou-b3nk</code></a> → <a href="../qou-cds1/"><code>qou-cds1</code></a>; <code>resolution</code> block added,
 carrying the <code>decayLadder_zC_threeRow_ne_zero</code> scope note (re-derive, not
 re-evaluate; <code>c₃ ≈ −974</code> is a sensitivity measurement, not a proposed value)</li>
 <li><code>blocked_migrations[0].owner_decision_required</code> → answered, in
 <code>resolved_migrations</code> where the row now lives — <strong>plus a <code>premise_correction</code></strong>
-(see <code>qou-cdh2</code> / <code>qou-cds2</code>, both annotated: the audit's "gram.py::z stays C"
+(see <a href="../qou-cdh2/"><code>qou-cdh2</code></a> / <a href="../qou-cds2/"><code>qou-cds2</code></a>, both annotated: the audit's "gram.py::z stays C"
 premise was already false at its own commit)</li>
 <li><code>meta.owner_rulings</code> records 2026-08-09 and 2026-08-15</li>
 <li><code>ck-dk-canonical-registry.md</code>: supersession banner on §9g, scope note on §9h.

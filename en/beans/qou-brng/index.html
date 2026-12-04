@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:05:00Z">2026-08-21 15:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T09:50:00Z">2026-12-04 09:50 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was
-attacked in <code>computations/binding_mass_rung_derivation_probe.py</code> /
-<code>docs/audits/2026-08-21-binding-mass-rung-derivation.md</code>. What CLOSED:</p>
+<p>Arc bk-crossing-coordination, item 3b→1 crux (<a href="https://github.com/litlfred/qou/pull/5346">PR #5346</a>). The mass/binding ℏ_q-rung split was
+attacked in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_mass_rung_derivation_probe.py"><code>computations/binding_mass_rung_derivation_probe.py</code></a> /
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-binding-mass-rung-derivation.md"><code>docs/audits/2026-08-21-binding-mass-rung-derivation.md</code></a>. What CLOSED:</p>
 <ul>
 <li><strong>Traced</strong> — the mass multiplier's <code>1/ℏ_q²</code> is the CAL-2 muon-anchor cusp factor
 (<code>m_μ/m_e = Vol(4₁)/ℏ_q²</code>), not a free choice; the binding ansatz <code>B = m_e·Vol·M</code> does not
@@ -1239,7 +1239,7 @@ forward observation under the numerology guard, NOT a derivation.</p>
 <p>Candidate routes:</p>
 <ul>
 <li><del>The volume-defect picture <code>B = (m_e·lw/ℏ_q²)·ΔVol</code></del> — <strong>REFUTED 2026-08-21 (scope-a)</strong>,
-<code>computations/binding_volume_defect_route_refuted.py</code>. The knot-volume defect <code>ΔVol/Vol</code> is O(1)
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_volume_defect_route_refuted.py"><code>computations/binding_volume_defect_route_refuted.py</code></a>. The knot-volume defect <code>ΔVol/Vol</code> is O(1)
 (1.65 ³H, 2.00 ³He, 3.00 ⁴He), NOT O(ℏ_q²), so <code>B_pred ~ GeV</code>, overpredicting binding by 102–250×
 (≈1/ℏ_q²). Binding is not a mass-scale volume defect; the O(1/ℏ_q²) mass terms do not cancel to
 O(ℏ_q²) at the volume level.</li>
@@ -1254,7 +1254,7 @@ correction to force it to 1·ℏ_q². The honest state: analytic dichotomy prove
 ℏ_q² saturation value is open AND now more suspect. Needs a genuinely new structural mechanism
 (the linking-vs-self-energy route) or a scoped owner decision on whether it is worth pursuing.</p>
 <hr>
-<p><strong>Update 2026-08-30 (session qou-d3i9, PR #6125).</strong> Partial progress on the surviving
+<p><strong>Update 2026-08-30 (session <a href="../qou-d3i9/">qou-d3i9</a>, <a href="https://github.com/litlfred/qou/pull/6125">PR #6125</a>).</strong> Partial progress on the surviving
 (linking-vs-self-energy) route — the TYPE question is resolved; two sub-questions stay open.</p>
 <p>CORPUS CORRECTION that reframed it: the ³He/⁴He carrier L6a4 is BRUNNIAN (pairwise Gauss
 lk ≡ 0), so M cannot be a linking number — it is a coordination COUNT (graph degree z=A−1).
@@ -1277,7 +1277,7 @@ of two fixed components, no internal channel sum — plausible but NOT proved);<
 <li>the exact ℏ_q² saturation value stays numerology-suspect (unchanged; not touched, not forced).</li>
 </ol>
 <hr>
-<p><strong>Update 2026-08-30 (session qou-xjup, PR #6145) — residuals R1/R2/R3 worked.</strong></p>
+<p><strong>Update 2026-08-30 (session <a href="../qou-xjup/">qou-xjup</a>, <a href="https://github.com/litlfred/qou/pull/6145">PR #6145</a>) — residuals R1/R2/R3 worked.</strong></p>
 <p>R2 (mass=self, binding=mutual) PROVED at the additive-energy level — QOU.Mass.SelfMutualPartition
 (sorry-free): the crossing energy partitions into self+mutual; binding := Σ(isolated self) − assembly
 = −(mutual), self-energies cancel (binding_eq_neg_mutualEnergy, binding_indep_of_self). The
@@ -1292,11 +1292,11 @@ scope-(a)): B/A/m_N PEAKS at 0.954·ℏ_q² (⁶²Ni) and FALLS (²³⁸U 0.82·
 a saturation limit. The match is to the empirical B/A peak (a volume−surface−Coulomb balance near
 A≈60), NOT the fundamental volume coefficient a_V/m_N ≈ 1.71·ℏ_q². 3/7 trivial constants match within
 6%. Verdict: numerology — confirms &#x26; sharpens the 2026-08-21 suspicion; do NOT wire, do NOT force.</p>
-<p>Net: type question PROVED (#6125); R1 PROVED (clasp model); R2 PROVED (additive level); R3 = numerology.
+<p>Net: type question PROVED (<a href="https://github.com/litlfred/qou/issues/6125">#6125</a>); R1 PROVED (clasp model); R2 PROVED (additive level); R3 = numerology.
 Sole surviving genuinely-open item: the R2 mass-observable=closed-self-trace identification at the
 archimedean boundary. Audit: docs/audits/2026-08-30-brng-residuals-worked.md.</p>
 <hr>
-<p><strong>Update 2026-08-30 (session qou-0qkt, PR #6145) — R2 residual LIFTED.</strong>
+<p><strong>Update 2026-08-30 (session <a href="../qou-0qkt/">qou-0qkt</a>, <a href="https://github.com/litlfred/qou/pull/6145">PR #6145</a>) — R2 residual LIFTED.</strong>
 The additive self/mutual partition is now lifted to the mass observable via the archimedean functor
 τ=log — QOU.Mass.ArchimedeanTraceBridge (sorry-free): Markov/Jones trace multiplicative under
 connected sum ⇒ free energy E=log T additive (freeEnergy_connectedSum/_prod) ⇒ the additivity
@@ -1307,8 +1307,8 @@ trace (citable Jones, carried as hypothesis); (2) dressing m=m_e·Vol·lw/ℏ_q�
 Net: type question, R1 coefficient, R2 additive+lift all PROVED; R3 = numerology. Audit:
 docs/audits/2026-08-30-brng-residuals-worked.md.</p>
 <hr>
-<p><strong>Update 2026-08-30 (session link-vs-self, PR #6226) — a hidden hypothesis in R2, and a reframing of this bean's own question.</strong></p>
-<p>Adversarial read of the same-day closure (#6125 / #6145 ×2), not a new attack on the magnitude.
+<p><strong>Update 2026-08-30 (session link-vs-self, <a href="https://github.com/litlfred/qou/pull/6226">PR #6226</a>) — a hidden hypothesis in R2, and a reframing of this bean's own question.</strong></p>
+<p>Adversarial read of the same-day closure (<a href="https://github.com/litlfred/qou/issues/6125">#6125</a> / <a href="https://github.com/litlfred/qou/issues/6145">#6145</a> ×2), not a new attack on the magnitude.
 Nothing here retracts any of it. Scope-(a) throughout; no number moved, nothing wired.</p>
 <p><strong>1. <code>SelfMutualPartition.binding_eq_neg_mutualEnergy</code> carries an unstated hypothesis.</strong> Its
 <code>binding</code> is <em>defined</em> as <code>selfEnergy − assemblyEnergy</code>, justified in the docstring by "the self
@@ -1329,10 +1329,10 @@ Reidemeister move … must involve passage through an inflexional configuration.
 (or 'ambient isotopies') do therefore <strong>typically</strong> involve such passage"; Pohl's <code>SL = W + T</code> is
 for <strong>regular</strong> isotopy. A type-I move is exactly creation/removal of a SELF-crossing. Formalized
 generic over <code>[AddCommGroup R]</code> (§7c). <strong>This citation is invisible to corpus-grep path 5:</strong>
-<code>library/procrsoclondona92/sections/</code> is 1,916 B of JSTOR banner vs 46,511 B in <code>ocr/</code>, so a
+<a href="https://github.com/litlfred/qou/tree/HEAD/library/procrsoclondona92/sections"><code>library/procrsoclondona92/sections/</code></a> is 1,916 B of JSTOR banner vs 46,511 B in <code>ocr/</code>, so a
 <code>sections/</code> grep for <em>helicity</em> or <em>Călugăreanu</em> returns nothing on that document.</p>
 <p><strong>3. Applied the criterion to <code>lw</code> — it does NOT bite, deflating my own finding.</strong>
-<code>computations/lw_is_framing_independent_probe.py</code>, 3/3 PASS, mpmath 65 dps + exact <code>Fraction</code>, no
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/lw_is_framing_independent_probe.py"><code>computations/lw_is_framing_independent_probe.py</code></a>, 3/3 PASS, mpmath 65 dps + exact <code>Fraction</code>, no
 float64. <code>linking_weight_family_a</code> has signature <code>(q, q_inv=None) -> mpf</code> — <strong>no knot, no diagram,
 no framing</strong> (a type fact, inspected not measured). It is <code>(1/4)·Σ_{λ⊢4} dim_q V_λ</code>, verified
 IDENTICAL to <code>5/2 + (3/4)h²</code> over ℚ at 5 rational points (exact, not "to N digits");
@@ -1352,14 +1352,14 @@ untouched. R1's topological input and <code>ArchimedeanTraceBridge</code>'s two 
 unaffected. R3 stays numerology. <strong>A possible author decision is framed in §8 of the audit</strong>
 (rename <code>lw</code> / restate this bean's question / do nothing), with costs, risks and a recommendation
 of <em>do nothing now, restate when the arc is next worked</em> — the default is safe.</p>
-<p>Audit: <code>docs/audits/2026-08-30-self-crossing-invariance-gate.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-crossing-invariance-gate.md"><code>docs/audits/2026-08-30-self-crossing-invariance-gate.md</code></a>.</p>
 <hr>
-<p><strong>Update 2026-08-30 (session assembly-shortfall, PR #6271) — the "3x shortfall" is NOT this
+<p><strong>Update 2026-08-30 (session assembly-shortfall, <a href="https://github.com/litlfred/qou/pull/6271">PR #6271</a>) — the "3x shortfall" is NOT this
 bean's extensive term, and it is not a coefficient either.</strong></p>
 <p>Scope (a) for the numbers, (b) for one exclusion. Nothing refuted, nothing wired.</p>
-<p><strong>A withdrawal first.</strong> <code>bond_rule_dashboard_comparison_probe</code> (merged today, #6212 — my own)
+<p><strong>A withdrawal first.</strong> <code>bond_rule_dashboard_comparison_probe</code> (merged today, <a href="https://github.com/litlfred/qou/issues/6212">#6212</a> — my own)
 reported "both rules are ~3x short for A >= 4" and attributed it to "the extensivity problem
-(qou-brng)". <strong>That attribution is wrong and is withdrawn.</strong> The refuting numbers were in that
+(<a href="./">qou-brng</a>)". <strong>That attribution is wrong and is withdrawn.</strong> The refuting numbers were in that
 probe's own output; they were read as a level rather than as a sequence in A.</p>
 <p><strong>Not extensivity.</strong> The chain assembly lays down exactly A-1 bonds, so B_model is affine in
 (Z,N) — both second differences vanish to 0.0 exactly — and B_model/A converges to the closed
@@ -1379,21 +1379,21 @@ bare model already OVER-binds 2H by 1.2736x; tripling gives 3.8207x.</p>
 same quantity is 1.401 at 7Li and 1.180 at 208Pb. A constant-B/A model can only CROSS a
 rising-peaking-falling curve and it crosses near the peak. Identical in shape to R3's
 0.954</em>hbar_q^2 "saturation" (a match to the empirical B/A PEAK, not a fundamental coefficient)
-and to qou-vudb's flat line crossing a rising curve. Do NOT quote the 0.06%.</p>
+and to <a href="../qou-vudb/">qou-vudb</a>'s flat line crossing a rising curve. Do NOT quote the 0.06%.</p>
 <p><strong>Where the gap actually is.</strong> The fall past 62Ni is Coulomb, counting proton PAIRS Z(Z-1).
-QOU.MassTheory.CrossingCountAffine.no_crossing_combination_is_protonPairs (merged today, #6212,
+QOU.MassTheory.CrossingCountAffine.no_crossing_combination_is_protonPairs (merged today, <a href="https://github.com/litlfred/qou/issues/6212">#6212</a>,
 sorry-free, coefficients quantified first) proves no linear functional of the crossing counts is
 Z(Z-1) — second difference 2 against 0. So the object missing from the absolute binding table is
 the SAME one that theorem excludes, reached from the opposite side (that theorem was measured
 against mirror splittings; this against the table).</p>
-<p><strong>Consequence for this bean and for qou-0c19.</strong> Both frame the target as a missing additive
+<p><strong>Consequence for this bean and for <a href="../qou-0c19/">qou-0c19</a>.</strong> Both frame the target as a missing additive
 EXTENSIVE term. For the chain assembly that framing does not apply. The live target is the
 Z(Z-1) multiplicity plus the A^{1/3} geometry of a Coulomb energy — neither reachable from the
 crossing counts. This narrows the arc; it does not open anything.</p>
 <p>Probe: computations/probes/assembly_shortfall_shape_probe.py (8/8, no float64, mpmath 65 dps,
 AME read as exact decimal text).</p>
 <hr>
-<h2><strong>🛑 CORRECTION 2026-08-30 (bean <code>qou-bsfg</code>) — the R2-lift entry above overstates.</strong>
+<h2><strong>🛑 CORRECTION 2026-08-30 (bean <a href="../qou-bsfg/"><code>qou-bsfg</code></a>) — the R2-lift entry above overstates.</strong>
 That entry says "Markov/Jones trace multiplicative under connected sum ⇒ free energy additive ⇒ the
 additivity SelfMutualPartition assumed is DERIVED; binding = −log I, =0 ⟺ independence". Two fixes:
 (a) the proved matrix theorem (Kronecker) models the DISJOINT UNION, which carries the loop value
@@ -1404,17 +1404,17 @@ juxtaposition (≈2.10 for ⁴He), and additivity holds only up to that factor
 (<code>QOU.Mass.ClosureNormalisationDefect.freeEnergy_closureNorm_additive_iff</code>: additivity iff δ=1,
 excluded for q>1). The R2 lift therefore stands as "log turns a multiplicative amplitude into an
 additive free energy" — which is <code>Real.log_mul</code> — but NOT as a discharge of the multiplicativity
-input; see the retraction on <code>qou-301d</code>.</h2>
+input; see the retraction on <a href="../qou-301d/"><code>qou-301d</code></a>.</h2>
 <p><strong>Update 2026-08-30 (convergence note) — R3's verdict now has TWO independent
 structural arguments, from opposite directions.</strong></p>
-<p>A sibling landed <code>QOU.Mass.SaturationPeakStructure</code> on main (<code>3109e09818</code>,
+<p>A sibling landed <code>QOU.Mass.SaturationPeakStructure</code> on main (<a href="https://github.com/litlfred/qou/commit/3109e09818"><code>3109e09818</code></a>,
 sorry-free — verified directly, 0 sorry / 0 axiom, hypotheses <code>0 &#x3C; a_S</code>,
 <code>0 ≤ a_C</code>, <code>0 &#x3C; u</code>, not vacuous). For the volume−surface−Coulomb shape
 <code>f(u) = a_V − a_S/u − a_C·u²</code> in <code>u = A^{1/3}</code> it proves <code>perNucleon_lt_volume</code>
 (the curve is strictly below <code>a_V</code> for EVERY <code>u > 0</code>) and <code>peak_is_not_bulk</code>, so
 the empirical B/A peak is an interior maximum of a surface/Coulomb competition —
 <em>"matching any constant to it is a category error, whatever the constant."</em></p>
-<p>That is the DATA-side argument. PR #6271 (this session, merged) is the same
+<p>That is the DATA-side argument. <a href="https://github.com/litlfred/qou/pull/6271">PR #6271</a> (this session, merged) is the same
 conclusion from the MODEL side: <code>B_model/A</code> is strictly increasing along <code>N = Z</code>
 and bounded above by its limit, so it can never turn over; multiplying by any
 positive constant preserves monotonicity; therefore the model can only CROSS the
@@ -1424,19 +1424,19 @@ crossing, not evidence.</p>
 Together they say: the peak is not a bulk quantity (sibling), and a monotone
 model's near-match to it is an artifact (mine). Both point at the same missing
 ingredient — the sibling's <code>a_C·u²</code> Coulomb term with <code>u = A^{1/3}</code>, which is
-exactly the <code>Z(Z−1)</code> multiplicity plus <code>A^{1/3}</code> geometry #6271 named as the
+exactly the <code>Z(Z−1)</code> multiplicity plus <code>A^{1/3}</code> geometry <a href="https://github.com/litlfred/qou/issues/6271">#6271</a> named as the
 live target, and which <code>CrossingCountAffine.no_crossing_combination_is_protonPairs</code>
 proves the crossing counts cannot supply.</p>
 <p>No number moved; nothing wired. Recorded so the corroboration is not lost.</p>
 <hr>
 <p><strong>Coordination cross-check 2026-08-31 — the "two named modelling inputs" count is short by one,
 and the third is a refutation.</strong></p>
-<p><code>348cf21d8d</code> (<code>qou-v7ro×qou-brng</code>, Milnor deficit) measured <code>|D_A|</code> falling geometrically —
+<p><a href="https://github.com/litlfred/qou/commit/348cf21d8d"><code>348cf21d8d</code></a> (<code>qou-v7ro×qou-brng</code>, Milnor deficit) measured <code>|D_A|</code> falling geometrically —
 <code>1.44e-3 → 8.2e-9</code> over <code>A = 3…8</code>, ratio <code>−h²(h²+2) = −0.0893226497</code> at every step — against a
 rising binding, and concluded <code>D_A</code> is the Milnor order/parity marker, not the magnitude. <strong>That is
 right and is not disputed</strong>; it holds under any normalisation, since a five-order-of-magnitude fall
 runs opposite to the binding read per-nucleon, per-cluster or per-body-order alike.</p>
-<p>Its forward sentence is what needs correcting: <em>"the magnitude lives in the <code>qou-brng</code> coordination
+<p>Its forward sentence is what needs correcting: <em>"the magnitude lives in the <a href="./"><code>qou-brng</code></a> coordination
 free energy … whose only open pieces are two named modelling inputs"</em> (Markov-trace-as-amplitude;
 the <code>m = m_e·Vol·lw/ℏ_q²</code> dressing).</p>
 <p><strong>There is a third piece and it is not a modelling input.</strong> <code>binding = −log I</code> is a <em>shape</em> with <code>I</code>
@@ -1444,16 +1444,16 @@ unspecified. The corpus's filling for <code>I</code> is the coordination coeffic
 <code>complete_minimal_clasp_coordination</code>, <code>C(A,2)</code> units at one per bonded pair, <code>z = A−1</code> — and that
 filling is <strong>pair-local</strong>, which forces <code>b₃ = 0</code>:</p>
 <ul>
-<li><code>CrossingModelPairLocality.b3_eq_zero_of_pairLocal</code> (<code>d2ed45489f</code>);</li>
+<li><code>CrossingModelPairLocality.b3_eq_zero_of_pairLocal</code> (<a href="https://github.com/litlfred/qou/commit/d2ed45489f"><code>d2ed45489f</code></a>);</li>
 <li><code>InteractionFactorNotPairwise.pairFactorised_b3_eq_zero</code> (same) — the multiplicative face;</li>
-<li><code>CountChannelCarrierLocus.canonical_carriers_b3_eq_zero</code> (<code>773366d004</code>) — the count channel on the
+<li><code>CountChannelCarrierLocus.canonical_carriers_b3_eq_zero</code> (<a href="https://github.com/litlfred/qou/commit/773366d004"><code>773366d004</code></a>) — the count channel on the
 Hopf/Borromean carriers sits <em>exactly</em> on that locus, <code>μ_Borromean = 3 = 3·μ_Hopf</code>.</li>
 </ul>
 <p>Measured <code>b₃ = +1.4262225 MeV</code>; model <code>0</code>. The scale cancels (<code>b3_over_b2_eq</code>), so it is
 zero-parameter, and the alternative full-energy reading gives <code>−3(q+q⁻¹) &#x3C; 0</code> for every <code>q > 0</code>.</p>
-<p><strong>Timing:</strong> <code>d2ed45489f</code> was on <code>main</code> 2 h 17 m before <code>348cf21d8d</code>; <code>773366d004</code> landed 7 minutes
+<p><strong>Timing:</strong> <a href="https://github.com/litlfred/qou/commit/d2ed45489f"><code>d2ed45489f</code></a> was on <code>main</code> 2 h 17 m before <a href="https://github.com/litlfred/qou/commit/348cf21d8d"><code>348cf21d8d</code></a>; <a href="https://github.com/litlfred/qou/commit/773366d004"><code>773366d004</code></a> landed 7 minutes
 after. So this is a coordination miss, not a disagreement — recorded in
-<code>docs/coordination/2026-08-30-milnor-brunnian-deficit-arc.md</code> at the point the claim was made.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-08-30-milnor-brunnian-deficit-arc.md"><code>docs/coordination/2026-08-30-milnor-brunnian-deficit-arc.md</code></a> at the point the claim was made.</p>
 <p><strong>Net effect on this bean:</strong> the open list is <em>type question proved, coordination coefficient
 proved, <code>binding = −log I</code> proved</em> — <strong>plus</strong> an unfilled <code>I</code> that must carry irreducibly many-body
 structure, with a one-line acceptance test (<code>carrier_must_break_three_to_one</code>: any carrier must
@@ -1464,7 +1464,7 @@ against one ratio is a fit.</p>
 <p><strong>The question is answered, and the answer is a quantisation obstruction with a
 width: 16.98 %.</strong> Lean <code>QOU/Mass/CarrierCrossingQuantisation.lean</code> (11 decls,
 sorry-free, standard three axioms); probe
-<code>computations/probes/carrier_crossing_quantisation_probe.py</code> (8/8, exact
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/carrier_crossing_quantisation_probe.py"><code>computations/probes/carrier_crossing_quantisation_probe.py</code></a> (8/8, exact
 <code>Fraction</code>, no free parameters).</p>
 <p><strong>The identity.</strong> <code>CountChannelCarrierLocus</code> already fixes <code>μ = (n₊+n₋)/2</code> =
 half the carrier's crossing count, and the scale cancels, so
@@ -1547,7 +1547,7 @@ multiplicity that is not half a crossing count is not lattice-valued, and this
 whole obstruction evaporates. Nothing derives <code>μ = c/2</code>; it is
 <code>countChannel</code>'s definition. (2) Find a selection principle that is not
 minimality. (3) Neither is started.</p>
-<h3>Sibling <code>be017ea57b</code> closes the other route (2026-08-31, same hour)</h3>
+<h3>Sibling <a href="https://github.com/litlfred/qou/commit/be017ea57b"><code>be017ea57b</code></a> closes the other route (2026-08-31, same hour)</h3>
 <p>Another session landed a numerology guard on this bean from the opposite
 direction: <strong>inverting</strong> the <code>CoordinationSaturation</code> plateau for a coordination
 number <code>k</code> is generic — 27 of 30 (<code>ε</code>, target) combinations land inside the
@@ -1560,7 +1560,7 @@ gives the wrong sign.</p>
 re-derives that excluded case from the crossing side (<code>−1</code>); it is not a second
 measurement of their <code>k</code>.</p>
 <h3>🛑 Correcting my own recommendation: releasing <code>μ = c/2</code> is the MOST expensive escape, not the cheapest (2026-08-31)</h3>
-<p>I recommended, above and in #6321, that <em>"the cheapest escape is releasing
+<p>I recommended, above and in <a href="https://github.com/litlfred/qou/issues/6321">#6321</a>, that <em>"the cheapest escape is releasing
 <code>μ = c/2</code>, which nothing derives — it is <code>countChannel</code>'s definition."</em>
 <strong>Both halves are wrong.</strong></p>
 <p><strong>It IS a definition, and the constant is forced.</strong> <code>countChannel</code>'s <code>½</code> is the
@@ -1580,8 +1580,8 @@ upstream of the whole mass sector — not through a convention.</p>
 <p><strong>Revised next steps.</strong> The <code>μ</code> route is closed harder than I said. What is left:
 (1) a selection principle that is not minimality — still unstarted, still the
 live one; (2) accept that the count channel does not carry <code>b₃</code> and look for the
-extensive term elsewhere, which is <code>qou-brng</code>'s original framing.</p>
-<h3>Two further corrections, both mine, before #6321 merges (2026-08-31)</h3>
+extensive term elsewhere, which is <a href="./"><code>qou-brng</code></a>'s original framing.</p>
+<h3>Two further corrections, both mine, before <a href="https://github.com/litlfred/qou/issues/6321">#6321</a> merges (2026-08-31)</h3>
 <p><strong>(1) The selection principle is NOT minimality — I asserted it was.</strong> Read
 <code>binding_k_enumerator.py</code>'s sort key, not the Lean instances' proxy field:
 <code>(0 if PSD_feasible else 1, markov_residual_to_target, L_K)</code>. <strong>Length is the
@@ -1627,7 +1627,7 @@ integer; <code>brunnian_crossings_even</code> and <code>single_brunnian_carrier_
 carry the rest. The <code>A = 2</code> Hopf carrier is unaffected: it is <strong>not</strong> Brunnian
 (<code>lk = 1</code>, <code>n₊ = 2</code>, <code>n₋ = 0</code>), the boundary case where <code>lk = z = 1</code>.</p>
 <p>File is now 20 declarations; probe 11/11.</p>
-<h2>GS tower / jet order — the degree index is not body order past 3He (PR #6393, 2026-08-31)</h2>
+<h2>GS tower / jet order — the degree index is not body order past 3He (<a href="https://github.com/litlfred/qou/pull/6393">PR #6393</a>, 2026-08-31)</h2>
 <p>The 'full GS tower, not just degree 0' step. Two probes, one finding.</p>
 <p><strong>1. <code>gs_tower_jet_degree_body_order_probe</code></strong> — <code>lem:bond-order-eq-jet-degree</code>
 reads the jet degree index as BODY order ('the n-nucleon cluster sub-word at jet
@@ -1645,7 +1645,7 @@ the complete-graph bond count. Not a rescue by relabelling: CoordinationSaturati
 caps rho_A &#x3C;= C(A,2) from the coordination side with no reference to the jet
 filtration. Same number, reached twice.</p>
 <p><strong>2. <code>graded_reference_simplex_basis_span_probe</code></strong> — the coordination basis
-C(A,2), C(A,3), C(A,4) that #4316/#4320 decomposes in cannot span rho_grad.
+C(A,2), C(A,3), C(A,4) that <a href="https://github.com/litlfred/qou/issues/4316">#4316</a>/#4320 decomposes in cannot span rho_grad.
 Expanding rho_grad ALONE (no AME, no rho_strong, so not a fit) and pinning on
 A=2,3,4: exact at those three by construction, then 0.5639 at A=5, 0.1901 at A=6,
 0.007037 at A=8 — a factor 142 short. Cross-check run as a gate: the solve returns
@@ -1657,7 +1657,7 @@ coefficient mass goes.</p>
 <p><strong>NOT claimed</strong> (recorded so it is not written down later): bodyorder_eq_jet_total
 stays true — body_eq_graded is a hypothesis FIELD composed with total_eq, a
 legitimate 3b-cond conditional, not a self-assuming projection; what is measured
-is that its premise cannot be instantiated past 3He. NOT that #4316/#4320 is a fit
+is that its premise cannot be instantiated past 3He. NOT that <a href="https://github.com/litlfred/qou/issues/4316">#4316</a>/#4320 is a fit
 — a 3-point solve for 3 coefficients has no freedom to fit with; the charge is
 against the basis's SPAN. NOT that the sign pattern is wrong — mu_2=0, mu_3>0,
 mu_4&#x3C;0 is correct arithmetic at its three points; what is added is that the signs
@@ -1669,7 +1669,7 @@ WRONG and was caught before being written. 18 producers reference rho_grad and t
 deltalambda family already decomposes the residual into mu_2/mu_3/mu_4. Fifth
 near-miss of this arc; the four earlier ones landed.</p>
 <p>Scope (a) throughout. Nothing wired.</p>
-<h3>Third probe (same PR #6393): 'a PURE >=3-body residual' is 1 - 1 = 0</h3>
+<h3>Third probe (same <a href="https://github.com/litlfred/qou/pull/6393">PR #6393</a>): 'a PURE >=3-body residual' is 1 - 1 = 0</h3>
 <p><code>mu2_vanishing_is_a_normalisation_identity_probe</code>.
 deltalambda_kappa_interface_residual_simplex_probe sets mu2 = M(2) and
 residual_pure_ge3body = abs(mu2) &#x3C; 1e-40, emitting 'Residual is a PURE >=3-body
@@ -1682,7 +1682,7 @@ identically and the flag is True unconditionally.</p>
 scalings 0.25x..4x): mu2 exactly 0 at every point, while mu3 ranges
 -6.0468..13.5012 and mu4 ranges -85.8784..3.16385.</p>
 <p>THE DISTINCTION, and it is the whole point: the kappa refutation next to it is
-SOUND -- the #4316 model predicts M(2) = s with s > 0 (fit gives 0.4708), and a
+SOUND -- the <a href="https://github.com/litlfred/qou/issues/4316">#4316</a> model predicts M(2) = s with s > 0 (fit gives 0.4708), and a
 model that CONTRADICTS an identity is refuted by it, so kappa = t/s is ill-posed.
 What is NOT supported is reading the same identity as 'a PURE >=3-body residual',
 a structural claim about where binding lives. Refuting a model that contradicts
@@ -1690,10 +1690,10 @@ an identity uses the identity correctly; concluding a physical ABSENCE from an
 identity does not.</p>
 <p>NOT said: not that mu2 is non-zero or that the residual HAS a 2-body component
 (the measurement is silent, and an uninformative statistic is not evidence for
-the opposite conclusion either); not that #4316/#4320 is a fit; nothing about
+the opposite conclusion either); not that <a href="https://github.com/litlfred/qou/issues/4316">#4316</a>/#4320 is a fit; nothing about
 mu3 = +0.4708 or mu4 = -4.591, which the transcription reproduces and which is
 what validates it.</p>
-<h3>Fourth probe (same PR #6393): the log channel does NOT rescue the basis — my own conjecture, refuted</h3>
+<h3>Fourth probe (same <a href="https://github.com/litlfred/qou/pull/6393">PR #6393</a>): the log channel does NOT rescue the basis — my own conjecture, refuted</h3>
 <p><code>log_channel_does_not_rescue_simplex_basis_probe</code>. Conjecture: rho_grad is a
 product, so its additive object is the log, and log[k]_q ~ k log q would give
 log rho_grad ~ C(A,2) log q — the bond count a THIRD time, aligned with the log
@@ -1719,18 +1719,18 @@ STRUCTURE, not magnitudes.</p>
 <p>No replacement basis. After four probes the constructive question — what basis
 carries a factorially-growing graded reference — is OPEN, and the two obvious
 candidates (polynomial-in-A, and its log) are both measured to fail.</p>
-<h3>Cross-PR synthesis with #6394 (2026-08-31)</h3>
-<p>Sibling #6394 (<code>qou-23dn</code>/<code>qou-gcmn</code>/<code>qou-brng</code>) proves a scope-(b) exclusion:
+<h3>Cross-PR synthesis with <a href="https://github.com/litlfred/qou/issues/6394">#6394</a> (2026-08-31)</h3>
+<p>Sibling <a href="https://github.com/litlfred/qou/issues/6394">#6394</a> (<a href="../qou-23dn/"><code>qou-23dn</code></a>/<a href="../qou-gcmn/"><code>qou-gcmn</code></a>/<a href="./"><code>qou-brng</code></a>) proves a scope-(b) exclusion:
 the chain binding has the exact closed form B(A) = E0*S_off(A0)<em>g^(A-A0)</em>(1-f^(A-1))
 (four points at 1e-30, two constants), and NO value of g makes it extensive —
 bounded if g&#x3C;=1, at least geometric if g>1. Its f_pp reproduces z_D to 2.8e-31.</p>
-<p>That and PR #6393's probe 2 are the same shape-mismatch from opposite ends:
+<p>That and <a href="https://github.com/litlfred/qou/pull/6393">PR #6393</a>'s probe 2 are the same shape-mismatch from opposite ends:
 framework objects are MULTIPLICATIVE (geometric g^A; factorial [A]_q!) while the
 targets are ADDITIVE (extensive cA; the polynomial coordination basis C(A,k)).</p>
 <p>SCOPE, settled from binding_channel_taxonomy_probe (already on main, same bean —
-I raised it as an open question on #6394 and then found the corpus had it):</p>
+I raised it as an open question on <a href="https://github.com/litlfred/qou/issues/6394">#6394</a> and then found the corpus had it):</p>
 <ul>
-<li>#6394's exclusion scopes to the MULTIPLICATIVE trace-difference channel
+<li><a href="https://github.com/litlfred/qou/issues/6394">#6394</a>'s exclusion scopes to the MULTIPLICATIVE trace-difference channel
 (taxonomy channel 1, what binding_canonical ships) — neither extensive nor
 additive over bonds, for any bond set.</li>
 <li>The LOG / per-bond-energy channels (3, 4, 5) ARE extensive and additive over
@@ -1738,13 +1738,13 @@ bonds by measurement. They are NOT covered by that exclusion. Their failure
 is separate: a 2-3x magnitude shortfall against AME (at 4He, 24 % pairwise
 share and a 21.4 MeV many-body residual).</li>
 <li>So: trace-difference family excluded on EXTENSIVITY; log family excluded on
-MAGNITUDE; neither exclusion reaches the other's channel. Recorded on #6394
+MAGNITUDE; neither exclusion reaches the other's channel. Recorded on <a href="https://github.com/litlfred/qou/issues/6394">#6394</a>
 so a later reader does not take the (b) wider than its invariant supports.</li>
 </ul>
 <p>Probe 4's log-channel refutation does not conflict: it kills taking the log of a
 [A]_q!-shaped object at nuclear A (pre-asymptotic), not the log of a geometric
 one, whose log IS exactly linear.</p>
-<h2>The &#x3C;g,g> tower walk (PR #6396, 2026-08-31) — rank is Catalan, pairing factors through Temperley-Lieb</h2>
+<h2>The &#x3C;g,g> tower walk (<a href="https://github.com/litlfred/qou/pull/6396">PR #6396</a>, 2026-08-31) — rank is Catalan, pairing factors through Temperley-Lieb</h2>
 <p>TWO probes, answering 'where does the binding error come in' from both ends.</p>
 <h3>1. mirror_pair_em_isolation_probe — the error is NOT electromagnetic</h3>
 <p>3H/3He are mirror nuclei; in B_sym = alpha[(Z-1)L_pp + L_pn + (N-1)L_nn] the L_pn
@@ -1784,10 +1784,10 @@ n=5.</p>
 fraction, 4He would miss by ~2300x; it misses by 3.26. What IS established is
 structural -- an SDP on &#x3C;g,g> cannot select among Hecke elements differing only
 in the radical, which is most of them.</p>
-<p>CONVERGENCE with qou-unqc / #6395: both say the licensing object cannot be the
+<p>CONVERGENCE with <a href="../qou-unqc/">qou-unqc</a> / <a href="https://github.com/litlfred/qou/issues/6395">#6395</a>: both say the licensing object cannot be the
 Markov trace itself -- there from KMS/traciality, here from the TL radical.</p>
-<h2>Convention D IS the Temperley-Lieb specialisation (PR #6397, 2026-08-31)</h2>
-<p>Follows the tower walk (#6396: rank &#x3C;g,g> = C_n = dim TL_n at the canonical z).
+<h2>Convention D IS the Temperley-Lieb specialisation (<a href="https://github.com/litlfred/qou/pull/6397">PR #6397</a>, 2026-08-31)</h2>
+<p>Follows the tower walk (<a href="https://github.com/litlfred/qou/issues/6396">#6396</a>: rank &#x3C;g,g> = C_n = dim TL_n at the canonical z).
 Two proposed routes out, both measured.</p>
 <p>BASIS CANNOT BE THE CAUSE, by pure algebra: rank of a bilinear form is
 basis-independent, and a surjection from a larger algebra induces the identical
@@ -1821,11 +1821,11 @@ die was not computed (rank=C_n implies the >=3-row level-2 Wenzl reading but the
 weights were not checked). And NOT that a full-rank pairing would source the
 binding.</p>
 <p>GIT NOTE: the merge agent checked out its branch under this session's shell
-mid-command and my probe commit briefly landed on PR #6395's branch. Caught via
+mid-command and my probe commit briefly landed on <a href="https://github.com/litlfred/qou/pull/6395">PR #6395</a>'s branch. Caught via
 reflog, moved to its own branch, agent's branch restored to origin. Nothing lost
 either way. Shared-worktree hazard when dispatching a merge agent while working.</p>
-<h2>The two obstructions are INDEPENDENT, and the KMS one costs the link invariant (PR #6399, 2026-08-31)</h2>
-<p>Explores the convergence of #6395 (KMS: state must be non-tracial) and #6397
+<h2>The two obstructions are INDEPENDENT, and the KMS one costs the link invariant (<a href="https://github.com/litlfred/qou/pull/6399">PR #6399</a>, 2026-08-31)</h2>
+<p>Explores the convergence of <a href="https://github.com/litlfred/qou/issues/6395">#6395</a> (KMS: state must be non-tracial) and <a href="https://github.com/litlfred/qou/issues/6397">#6397</a>
 (rank: pairing must be off z_D).</p>
 <ol>
 <li>
@@ -1865,7 +1865,7 @@ only make the radical LARGER -- not measured); no candidate (h,z) pair proposed;
 no SDP run, no binding energy computed. And the trilemma's leg (2) is a
 DEFINITIONAL identity -- the measurement demonstrates it, the definition
 establishes it.</p>
-<p><strong>2026-08-31 — #6405: widening the isotope table is near-worthless; I proposed it</strong></p>
+<p><strong>2026-08-31 — <a href="https://github.com/litlfred/qou/issues/6405">#6405</a>: widening the isotope table is near-worthless; I proposed it</strong></p>
 <p>Widened 5 → 12 isotopes (³H … ¹⁶O). <strong>Zero shapes changed verdict</strong>; per-α
 window 1.29 % tighter ([11.1145, 17.4638] → [11.1145, 17.2392]). Every
 exclusion at 12 was already available at A ≤ 7. Correcting my own claim that
@@ -1879,11 +1879,11 @@ Two small-A constraints do the work — must vanish at A=3 (A=3 caps T at 2.34,
 <p>Caveat recorded in the probe: <code>floor(A/4)</code> is built to satisfy those two
 constraints, so its survival is weak evidence, not support. The defensible
 claim is the negative one.</p>
-<p><code>computations/wide_isotope_window_test_probe.py</code>, PR #6405.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/wide_isotope_window_test_probe.py"><code>computations/wide_isotope_window_test_probe.py</code></a>, <a href="https://github.com/litlfred/qou/pull/6405">PR #6405</a>.</p>
 <p><strong>CORRECTION, same day — the corpus already had the 4-block shape (sixth
 near-miss on this arc)</strong></p>
-<p><code>docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md</code> (<code>qou-0c19</code>,
-<code>qou-uclw</code>) identified the extensive term as the α-cluster SU(4) <code>[1⁴]</code> volume
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md"><code>docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md</code></a> (<a href="../qou-0c19/"><code>qou-0c19</code></a>,
+<a href="../qou-uclw/"><code>qou-uclw</code></a>) identified the extensive term as the α-cluster SU(4) <code>[1⁴]</code> volume
 term on 2026-08-02, <strong>with the shape written as <code>n_α = ⌊A/4⌋</code></strong>, backed by the
 sorry-free <code>QOU.MassTheory.su4_supermultiplet_dim_vanishes_iff</code>
 (<code>Nat.choose 4 A = 0 ↔ 4 &#x3C; A</code>). Block size four is structural: no <code>[1⁵]</code>.</p>
@@ -1901,8 +1901,8 @@ the EXCESS over pairwise. ⁴He reconstructs to <code>B_AME = 28.2957</code>.</p
 (gate proved) and partly forbidden: the bridge to <code>B = n_α·B_α</code> is reasoned-not-
 proved, and the dimensionful per-α scale is FOREVER-GATED — <code>8G·c·m_e</code>,
 <code>c = 7.956</code>, was tested there and refused as numerology. Do not re-propose it.</p>
-<p>PR #6405 commit <code>be3797f5e5</code>.</p>
-<p><strong>2026-08-31 — #6407: the ruled trefoil beats production 9.45× on the deuteron</strong></p>
+<p><a href="https://github.com/litlfred/qou/pull/6405">PR #6405</a> commit <a href="https://github.com/litlfred/qou/commit/be3797f5e5"><code>be3797f5e5</code></a>.</p>
+<p><strong>2026-08-31 — <a href="https://github.com/litlfred/qou/issues/6407">#6407</a>: the ruled trefoil beats production 9.45× on the deuteron</strong></p>
 <p>Joined Owner Ruling A (deuteron knot = trefoil <code>T(2,3)</code>, a <strong>volume</strong> ruling) to
 the already-tabulated writhe-normalised stacked scalar. <code>T(2,3)</code> = closure of
 <code>σ³</code> in <code>B₂</code> ⇒ the ruling fixes <code>m = 3</code>, and that row was already in the table:
@@ -1919,7 +1919,7 @@ a <strong>SIGN</strong> error, not a precision one — the framework binds the d
 unbind while <code>q³ &#x3C; q²+1</code>. <strong>No amount of magnitude work reaches L2 while a
 predicted observable has the wrong sign.</strong> Signs before digits.</p>
 <p><strong>2026-08-31 — the even-negative stacked branch is CLOSED (two exclusions), and
-#6407's framing retracted</strong></p>
+<a href="https://github.com/litlfred/qou/issues/6407">#6407</a>'s framing retracted</strong></p>
 <p>Worked the branch named in <code>SingleCrossingAlwaysBinds</code> as the one survivor
 ("a repair <em>direction</em>, not a repair"). <strong>It is not a direction.</strong></p>
 <p><strong>Scope (a) — 6.13× is a MINIMUM.</strong> <code>m = −60..60</code>: 30 unbinding powers, all
@@ -1932,7 +1932,7 @@ looks promising (<code>B(T=1) = −0.0375</code>, within 2× not 6×) then dies 
 on <code>mu₊ + mu₋ = 1</code> — the partition of unity holds for any substituted scalar, so
 <code>mu₊ > 1 ⟺ mu₋ &#x3C; 0</code> and <code>B</code> is undefined. <strong>Unbinding T=1 destroys the T=0
 channel that must hold the deuteron.</strong></p>
-<p><strong>RETRACTED my own #6407 framing</strong> (arithmetic stands). It said "one leg of
+<p><strong>RETRACTED my own <a href="https://github.com/litlfred/qou/issues/6407">#6407</a> framing</strong> (arithmetic stands). It said "one leg of
 three"; there are <strong>four</strong> channels, and pn ³S₁ / pn ¹S₀ share content with
 opposite boundness ⇒ a content-keyed word is refuted in Lean
 (<code>content_keyed_interface_refuted</code>). The −2.89 % survives only if keyed on
@@ -1943,7 +1943,7 @@ T=0-as-deuteron (the <code>α·ln4 = 5.803</code> floor, AME 61.7 % below). Sele
 derived; magnitude has no surviving carrier. Needs something outside the family;
 no candidate proposed.</p>
 <p><strong>2026-08-31 — owner selected all four routes; 2 and 3 worked</strong></p>
-<p><strong>Route 2 (Hoefsmit off-diagonal) — CLOSED, scope (b), #6408.</strong> Solved the
+<p><strong>Route 2 (Hoefsmit off-diagonal) — CLOSED, scope (b), <a href="https://github.com/litlfred/qou/issues/6408">#6408</a>.</strong> Solved the
 <code>V_(2,1)</code> block in closed form from the braid relation (residual 4.7e-51). Four
 exact identities: <code>a = −(z−h)</code>, <code>d = z</code>, <code>b·c = μ₊</code>, <code>z(z−h) = μ₋</code>. <strong>So the
 projectors ARE the bond family's block</strong> — one 2×2 object read two ways, never
@@ -1963,12 +1963,12 @@ would be using a real observation about one quantity to retire a failure about
 another.</li>
 </ul>
 <p>L2 headline <strong>unchanged</strong>: 1/5 scoreable, 0/5 unconditional. No number improved.</p>
-<p><strong>Remaining: routes 1 (non-separable <code>(S,L)</code> coupling, <code>qou-vbyi</code>) and 4
+<p><strong>Remaining: routes 1 (non-separable <code>(S,L)</code> coupling, <a href="../qou-vbyi/"><code>qou-vbyi</code></a>) and 4
 (non-tracial functional).</strong> Neither is an object already in the algebra — which
 is now the point: every excluded route is a <em>scalar read off one block</em>, and two
 of them were the same scalar.</p>
 <h2>2026-09-03 — the extensive term MEASURED at four nuclei, and the ceiling reached</h2>
-<p>PR #6427. The corrected binding path (Rust LP-accumulator kernel + the
+<p><a href="https://github.com/litlfred/qou/pull/6427">PR #6427</a>. The corrected binding path (Rust LP-accumulator kernel + the
 braid-satisfying seminormal family) runs end to end for the first time. Writing
 B_true = B_pred + E(A):</p>
 <pre><code>atom       A  B_pred (MeV)   AME2020     E = AME-B_pred   E/C(A,2)
@@ -2051,7 +2051,7 @@ by 3.5×. That is the finding the withdrawn target was obscuring, and it is the
 direct measurement this bean's missing extensive term needs.</p>
 <p>Scope: this is a scope-(a) statement about the current <code>unified_iterative_correction</code>
 path at truncations k = 5…10 — not a structural exclusion of any ingredient.
-Audit: <code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code>; PR #6427.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-02-binding-energy-first-corrected-value.md"><code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code></a>; <a href="https://github.com/litlfred/qou/pull/6427">PR #6427</a>.</p>
 <h3>k = 11 (production truncation) — both legs, added 2026-09-03</h3>
 <p>The ladder above was extended to the production truncation. Both legs completed:</p>
 <pre><code>he4   A=4  k=11   uic = -8.201558468      1104 s
@@ -2072,7 +2072,7 @@ increments still GROWING (0.64, 1.56, 1.96, 2.53). <strong>The accumulator is no
 converged at the production truncation.</strong> The absolute B_pred values in the
 four-nucleus table are therefore truncation-limited; the matched-k ratio is not,
 which is why the flatness claim rests on the ratio and not on the values.</p>
-<h2>2026-09-01 — two exclusions, both against invariants rather than fits (PR #6414)</h2>
+<h2>2026-09-01 — two exclusions, both against invariants rather than fits (<a href="https://github.com/litlfred/qou/pull/6414">PR #6414</a>)</h2>
 <p><strong>1. All-pairs-with-distance-decay is excluded by R8's t-ladder interior maximum.</strong>
 Tested against <code>saturating_shared_channel_probe</code>'s invariant, not against AME.
 CLAIM A (formalize-first, stated before the scan): if every <code>L_XY > 0</code> and the
@@ -2114,7 +2114,7 @@ code's output, not a computed zero.</p>
 <p><strong>Where this leaves the arc:</strong> the missing structure is not in the bond letter,
 and not in a decayed pair sum. Next candidates are outside the one-crossing
 algebra.</p>
-<h2>2026-09-01 (later) — RETRACTION + the blind-sector determinant (PR #6414)</h2>
+<h2>2026-09-01 (later) — RETRACTION + the blind-sector determinant (<a href="https://github.com/litlfred/qou/pull/6414">PR #6414</a>)</h2>
 <p><strong>RETRACTED, same PR, same day:</strong> my scope-(b) claim that "a bigger irrep does
 NOT escape the R &#x3C;= 1 bound — det rho(w) = +-1 in every irrep". <strong>False.</strong>
 Verified on ONE irrep (H_3's 2-dim, where m+ = m- by accident of that block) and
@@ -2268,7 +2268,7 @@ exact <code>H_2 ⊗ H_2</code> model: commutator 0.0, quadratic 0.0, ratio asser
 <p>Physically: nucleons far enough apart that their generators commute cannot carry
 the asymmetry even as a product. With the band-generator result, <strong>no separated
 pair contributes by any route.</strong></p>
-<p><strong>THE CATALOGUE (all measured in PR #6414):</strong></p>
+<p><strong>THE CATALOGUE (all measured in <a href="https://github.com/litlfred/qou/pull/6414">PR #6414</a>):</strong></p>
 <table>
 <thead>
 <tr>
@@ -2366,7 +2366,7 @@ differing only in isospin.</p>
 <pre><code>2.224566 / 0.066 = 33.7055   correct   (67.4 at half, 16.9 at double)
 2.224566 / 0.1   = 22.2457   what the three entries above quote
 </code></pre>
-<p>Caught by <code>main</code>'s <code>1d9d3500f5</code> (beans <code>t7qv</code> / <code>m896</code>), which reached this
+<p>Caught by <code>main</code>'s <a href="https://github.com/litlfred/qou/commit/1d9d3500f5"><code>1d9d3500f5</code></a> (beans <a href="../t7qv/"><code>t7qv</code></a> / <code>m896</code>), which reached this
 arc's central result independently from Pauli.</p>
 <p><strong>Every conclusion in this bean is unaffected or strengthened; none flips.</strong></p>
 <ul>
@@ -2385,17 +2385,17 @@ probe scripts and in this bean. All four probes were drained in
 <code>fix(qou-brng): drain the 22.2457 -> 33.7055 correction to all four probes</code>,
 at every computational site and in prose, with the reason recorded at each site:</p>
 <ul>
-<li><code>computations/probes/allpairs_decay_turnover_exclusion_probe.py</code></li>
-<li><code>computations/probes/channel_asymmetry_letter_family_bound_probe.py</code></li>
-<li><code>computations/probes/irrep_determinant_escape_probe.py</code></li>
-<li><code>computations/probes/regular_rep_modulus_spread_probe.py</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/allpairs_decay_turnover_exclusion_probe.py"><code>computations/probes/allpairs_decay_turnover_exclusion_probe.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/channel_asymmetry_letter_family_bound_probe.py"><code>computations/probes/channel_asymmetry_letter_family_bound_probe.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/irrep_determinant_escape_probe.py"><code>computations/probes/irrep_determinant_escape_probe.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/regular_rep_modulus_spread_probe.py"><code>computations/probes/regular_rep_modulus_spread_probe.py</code></a></li>
 </ul>
 <p>The bean was the fifth surface and was missed by that pass — which is the exact
 trap that commit message names ("correcting one surface and leaving the others").
 Recorded here rather than by editing the three dated entries, so the record of
 what was compared against remains readable.</p>
 <h2>2026-09-02 — the n=2 isospin cap does NOT survive the 3-strand lift; ceiling is 9</h2>
-<p><code>computations/probes/block_transposition_lift_probe.py</code> (PR #6415, commit b17fc1b609).
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/block_transposition_lift_probe.py"><code>computations/probes/block_transposition_lift_probe.py</code></a> (<a href="https://github.com/litlfred/qou/pull/6415">PR #6415</a>, commit b17fc1b609).
 Takes the step main's <code>t7qv/m896</code> flagged as out of scope: 'this is the n=2
 interface only, not lifted to the 3-strands-per-nucleon construction'.</p>
 <p>A nucleon is three strands, so the exchange operator is the 3-block transposition
@@ -2431,7 +2431,7 @@ badly. That version also filtered k=0 silently, which would have made 'ceiling
 <p>OPEN: whether the unbounded trace-blind sector is reachable by subtraction.
 Locating it is not reaching it.</p>
 <h2>2026-09-02 — subtraction-recovery of the blind sector is CLOSED (negative)</h2>
-<p><code>computations/probes/markov_trace_family_rank_probe.py</code> (PR #6415, 9f97474c46).
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_trace_family_rank_probe.py"><code>computations/probes/markov_trace_family_rank_probe.py</code></a> (<a href="https://github.com/litlfred/qou/pull/6415">PR #6415</a>, 9f97474c46).
 Answers the question the lift probe left open, negatively.</p>
 <p>The Ocneanu weight at z_N = q^N/[N]_q is the SU(N) quantum dimension (quantum
 hook-content formula), vanishing exactly when ell(lambda) > N — row cap asserted
@@ -2464,7 +2464,7 @@ membership survive, distances do not. Conjugation symmetry exposed it.</p>
 <p>CONSEQUENCE for the arc: the three routes past the ceiling of 9 that I could
 name are now (i) a non-Markov-trace functional, (ii) a further additive term in
 the closure, (iii) higher n. Subtraction over the trace family is closed.</p>
-<h2>2026-09-02 — sibling convergence with qou-r1yj: same spectrum, no conflict</h2>
+<h2>2026-09-02 — sibling convergence with <a href="../qou-r1yj/">qou-r1yj</a>: same spectrum, no conflict</h2>
 <p>de5c18f588 (t7qv/r1yj, <code>main</code>) did the SAME six-strand lift from a different
 session, same day, neither knowing of the other. Reconciled in
 <code>block_transposition_lift_probe</code> (a42e580e0b / rebased 5828849a49) as an
@@ -2485,7 +2485,7 @@ differently, best conceivable 33.7/9 = 3.7x. Strengthens its negative.</p>
 <p><strong>What this branch adds:</strong> r1yj scans the four LIVE blocks; this scans all 11,
 and the extra seven are where the k=0 (unbounded-ratio) eigenvalues live —
 absent from the visible four, consistent with r1yj seeing no unit modulus.</p>
-<p>qou-m896's n=2 cap of 1 stands at the two-strand interface. All three quote
+<p><a href="../qou-m896/">qou-m896</a>'s n=2 cap of 1 stands at the two-strand interface. All three quote
 together.</p>
 <h2>Lean: the mechanism, in the canonical carrier (verification pending)</h2>
 <p>Corpus-grep found <code>QOU/SchurWeyl/OcneanuWeight.lean</code> ALREADY carries
@@ -2580,7 +2580,7 @@ Dimension/Constructions — importing Dimension/Finrank alone is not enough.</li
 discharging a natDegree goal; the diagonal case wants explicit rewrites.</li>
 </ul>
 <h2>SIGN ATTACKED 2026-09-03 — positive at A=3, NEGATIVE at A=4</h2>
-<p><code>computations/probes/manybody_sign_by_bond_topology_probe.py</code>, 5/5, mpmath.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/manybody_sign_by_bond_topology_probe.py"><code>computations/probes/manybody_sign_by_bond_topology_probe.py</code></a>, 5/5, mpmath.
 Many-body term defined at FIXED NUCLEON CONTENT (<code>L(bond set) - sum of single-bond L</code> on the same braid), NOT by subset-Mobius. That difference is why
 the A=3 sign differs from t7qv's.</p>
 <pre><code>A=3 exhaustive   two-bond sets   EXACTLY ZERO (1.3e-51), band-routed included
@@ -2605,7 +2605,7 @@ error</strong>: their <code>HF = float(_H)</code> is <code>h</code>, confirmed b
 bond takes <code>-HF</code> and <code>d_for_ctype("sigma_inv", h) = -h</code>). A pattern clean to six
 digits is not evidence the constant feeding it is right.</p>
 <h2>WHAT ELSE COULD CARRY EXTENSIVE BINDING — the corpus already answers</h2>
-<p><code>docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md</code>: the missing term
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md"><code>docs/audits/2026-08-02-alpha-cluster-su4-extensive-term.md</code></a>: the missing term
 is <strong>linear in A</strong>, per-nucleon <code>B/A -> ~8 MeV</code> (0-fit A-scaling, CV 0.148) --
 NOT <code>C(A,2)</code> or <code>C(A,3)</code>. Structure derived (SU(4) <code>[1^4]</code> alpha-cluster volume
 term); <strong>scale still open</strong>. And a surface term now exists:
@@ -2713,7 +2713,7 @@ than a longer search: re-run the binding-K enumeration over the 27 inter-nucleon
 bands (in <code>mpf</code>, not float64), which is a <em>smaller</em> space than the 87,380 words
 the length-extension would have walked.</p>
 <h3>🛑 RETRACTED: "the band route is cheaper". It is ~4,400× LARGER (2026-08-31)</h3>
-<p>I asserted, in the bean and in #6366, that re-running the enumeration over the
+<p>I asserted, in the bean and in <a href="https://github.com/litlfred/qou/issues/6366">#6366</a>, that re-running the enumeration over the
 27 inter-nucleon bands would be <em>cheaper</em> than the length-extension it replaces.
 <strong>I did not compute it. It is wrong.</strong></p>
 <p>A Brunnian carrier needs <code>n₊ = n₋ ≥ 1</code> on <strong>each</strong> of the 3 nucleon-pairs, so at
@@ -2825,7 +2825,7 @@ Hopf pair carrier, Brunnian A=3 carrier}, invariant named: <code>M</code> is an 
 <p><strong>The live ingredient is the FIRST one</strong> — that <code>b₃</code> is carried by the count
 channel at all. Owner ruling A fixes the pair carrier; dropping Brunnian-ness
 hits <code>brunnian_not_pairLocal</code>; <code>bRatio_scale_invariant</code> shows <code>μ ∝ c</code> is not a
-relaxable convention. So this returns <code>qou-brng</code> to its original framing: <strong>the
+relaxable convention. So this returns <a href="./"><code>qou-brng</code></a> to its original framing: <strong>the
 extensive term is somewhere the crossing count does not reach.</strong></p>
 <p>Lean <code>QOU/Mass/BrunnianTripleExhaustion.lean</code> (8 decls, sorry-free, imports
 <code>rMeasured</code> from <code>CarrierCrossingQuantisation</code> rather than restating it, so the
@@ -2899,7 +2899,7 @@ sits at <code>−1.3995</code> precisely because it is <strong>not</strong> addi
 prefactor is exponential in A). So the joint negative cannot be blamed on one
 shared modelling choice.</p>
 <p><strong>The failure is a SIGN.</strong> No magnitude, normalisation, anchor or convention
-reaches it. Independently corroborated by the <code>t7qv</code> arc, which measured the
+reaches it. Independently corroborated by the <a href="../t7qv/"><code>t7qv</code></a> arc, which measured the
 many-body term directly: negative in all eight A=3 flavour orderings, α-free
 ceiling short by <code>2.0975×</code>.</p>
 <p><strong>Scope (b)</strong> on the four <strong>evaluable</strong> channels, invariant named: the sign of
@@ -2961,34 +2961,34 @@ ch3 0.0321, ch4 0.0319, ch5 0.0205 — ch1 <strong>0.3995</strong>, 12× further
 capped at 3 while the inversion subtracts 3. <strong>Scope (a)</strong> on everything else.</p>
 <p><strong>Artifacts.</strong> <code>QOU/Mass/UrsellChainMismatch.lean</code> — 12 decls, <code>lean</code>-direct
 exit 0, sorry-free, axioms only <code>[propext, Classical.choice, Quot.sound]</code> (three
-theorems need none). <code>computations/probes/ursell_chain_mismatch_probe.py</code> — 9/9,
-exact <code>Fraction</code>, P30-stamped, zero raw float64. PR #6366.</p>
+theorems need none). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ursell_chain_mismatch_probe.py"><code>computations/probes/ursell_chain_mismatch_probe.py</code></a> — 9/9,
+exact <code>Fraction</code>, P30-stamped, zero raw float64. <a href="https://github.com/litlfred/qou/pull/6366">PR #6366</a>.</p>
 <h2>Sub-q #2 assessed 2026-09-03 (session): NOT one-session closable — needs ribbon-cat infra; finset re-encoding would LAUNDER</h2>
 <p>Audit: docs/audits/2026-09-03-brng-subq2-bare-integer-vs-qdim.md.</p>
 <p>Surveyed this frontier to pick a non-duplicative angle; sub-q #2 (mutual=bare count vs self=q-dim lw) is the only clean non-gated positive target, but it is a ribbon-category statement:</p>
 <ul>
 <li>self = tr_q(id_X) = Σ_λ n_λ qdim(V_λ) = lw (closed trace, sums over the object's simple summands);</li>
 <li>mutual = pairing of two FIXED simples = single S-matrix entry S_ab / bare crossing count (NO internal decomposition, because a,b are fixed simples not a co-traced composite).
-The Σ_λ appears in one and not the other for a structural (ribbon/braided) reason. Mathlib has NO ribbon/fusion categories, quantum dimension, or S-matrix — same infra gap that blocks the R2 lift (qou-301d).</li>
+The Σ_λ appears in one and not the other for a structural (ribbon/braided) reason. Mathlib has NO ribbon/fusion categories, quantum dimension, or S-matrix — same infra gap that blocks the R2 lift (<a href="../qou-301d/">qou-301d</a>).</li>
 </ul>
 <p>TWO SHORTCUTS BOTH FORBIDDEN:</p>
 <ul>
-<li>(A magnitude) b_αα do-not-attempt (qou-ebs6); ℏ_q² saturation numerology-suspect — do not force.</li>
+<li>(A magnitude) b_αα do-not-attempt (<a href="../qou-ebs6/">qou-ebs6</a>); ℏ_q² saturation numerology-suspect — do not force.</li>
 <li>(B structural) DO NOT extend SelfMutualPartition with a channel index set and 'prove' mutualCount has no Λ-sum — defining it without Λ then observing no Λ ASSUMES the answer (define≠derive laundering).</li>
 </ul>
 <p>BindingMassRung does NOT close it: it treats M, lw as free params and only forces q-REGULARITY (order ℏ_q²), not bare-INTEGER-ness. Its own docstring says it does not derive why binding lacks the cusp factor.</p>
-<p>RECOMMENDATION: leave sub-q #2 open+unfabricated; the tractable adjacent formalization is the shared quantum-trace/connected-sum-multiplicativity infra (qou-301d), which would foundation BOTH sub-q #2 and R2. Default no-op is safe (nothing moves). Higher-leverage item this frontier sits under: the two-nucleon SIGN defect (binds diproton/dineutron; qou-vbyi route 1) — signs before digits.</p>
-<h2>🛑 2026-09-03 — RETRACTION: the uniform-bond exclusion above DUPLICATES <code>qou-edt7</code></h2>
+<p>RECOMMENDATION: leave sub-q #2 open+unfabricated; the tractable adjacent formalization is the shared quantum-trace/connected-sum-multiplicativity infra (<a href="../qou-301d/">qou-301d</a>), which would foundation BOTH sub-q #2 and R2. Default no-op is safe (nothing moves). Higher-leverage item this frontier sits under: the two-nucleon SIGN defect (binds diproton/dineutron; <a href="../qou-vbyi/">qou-vbyi</a> route 1) — signs before digits.</p>
+<h2>🛑 2026-09-03 — RETRACTION: the uniform-bond exclusion above DUPLICATES <a href="../qou-edt7/"><code>qou-edt7</code></a></h2>
 <p><strong>The mathematics of the entry above is correct; the claim that it was new is
 not, and it was mine.</strong></p>
-<p><code>QOU.Mass.UniformBondSimpleGraphExclusion</code> landed on <code>main</code> <code>c9d47234ce</code> on
-<strong>2026-08-30</strong>, four days before #6366 merged, under bean <strong><code>qou-edt7</code></strong>. It
+<p><code>QOU.Mass.UniformBondSimpleGraphExclusion</code> landed on <code>main</code> <a href="https://github.com/litlfred/qou/commit/c9d47234ce"><code>c9d47234ce</code></a> on
+<strong>2026-08-30</strong>, four days before <a href="https://github.com/litlfred/qou/issues/6366">#6366</a> merged, under bean <strong><a href="../qou-edt7/"><code>qou-edt7</code></a></strong>. It
 proves the same exclusion and proves it <strong>more generally</strong>:</p>
 <table>
 <thead>
 <tr>
 <th>here</th>
-<th><code>qou-edt7</code></th>
+<th><a href="../qou-edt7/"><code>qou-edt7</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -3029,7 +3029,7 @@ exactly as much as an "open" declaration does.</strong></p>
 <p><strong>What survives as this arc's own:</strong> the link between the exclusion and the four
 <strong>measured</strong> channel values — ch3/ch4/ch5 within 0.032 of <code>−1</code> because they are
 one identity, ch1 at 0.3995 because it is not bond-additive. That reframes my own
-capstone and is not in <code>qou-edt7</code>.</p>
+capstone and is not in <a href="../qou-edt7/"><code>qou-edt7</code></a>.</p>
 <p>CEILING: the corrected binding path reaches A=4 in this container, not A=6.</p>
 <p>TWO ROUTES TO SETTLE IT, neither attempted:</p>
 <ol>
@@ -3082,7 +3082,7 @@ by 3.5×. That is the finding the withdrawn target was obscuring, and it is the
 direct measurement this bean's missing extensive term needs.</p>
 <p>Scope: this is a scope-(a) statement about the current <code>unified_iterative_correction</code>
 path at truncations k = 5…10 — not a structural exclusion of any ingredient.
-Audit: <code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code>; PR #6427.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-02-binding-energy-first-corrected-value.md"><code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code></a>; <a href="https://github.com/litlfred/qou/pull/6427">PR #6427</a>.</p>
 <h3>k = 11 (production truncation) — both legs, added 2026-09-03</h3>
 <p>The ladder above was extended to the production truncation. Both legs completed:</p>
 <pre><code>he4   A=4  k=11   uic = -8.201558468      1104 s
@@ -3104,7 +3104,7 @@ converged at the production truncation.</strong> The absolute B_pred values in t
 four-nucleus table are therefore truncation-limited; the matched-k ratio is not,
 which is why the flatness claim rests on the ratio and not on the values.</p>
 <h3>LOCALISED 2026-09-03 — the A-dependence dies in the y_λ-weighted SUM</h3>
-<p><code>computations/probes/where_the_a_dependence_is_lost_probe.py</code>, 6/6. Three layers
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/where_the_a_dependence_is_lost_probe.py"><code>computations/probes/where_the_a_dependence_is_lost_probe.py</code></a>, 6/6. Three layers
 instrumented separately.</p>
 <p><strong>L1 chain — A-dependence is fed in, correctly.</strong> <code>_step_chain_generic</code> appends
 one inter-nucleon crossing per previous nucleon: he4 50 crossings / 6 inter,
@@ -3136,7 +3136,7 @@ complementary, not conflicting.</strong> That probe builds its object from
 object IS A-dependent (positive A=3, negative A=4); this one is not. Do not read
 either as confirming the other.</p>
 <h3>2026-09-03 — E₀-conditionality flagged by a sibling; it splits this arc's results in two</h3>
-<p>Sibling #6443 (merged <code>4b83e4cf53</code>) warned on #6427 that "N× short" figures in
+<p>Sibling <a href="https://github.com/litlfred/qou/issues/6443">#6443</a> (merged <a href="https://github.com/litlfred/qou/commit/4b83e4cf53"><code>4b83e4cf53</code></a>) warned on <a href="https://github.com/litlfred/qou/issues/6427">#6427</a> that "N× short" figures in
 the extensive lane are E₀-conditional — <code>derivation_chain.E_0_CONVENTIONS</code> spans
 <strong>5.35x</strong> between conventions A and B. Checked at the source; the warning is live
 for part of the arc and inert for the rest.</p>
@@ -3196,7 +3196,7 @@ a new check 6 verifying my ratio against the recorded 60-digit value so the
 duplication is an explicit corroboration rather than an implicit collision.
 Nothing deleted.</p>
 <h2>2026-09-03 — the mu-bar route is RETIRED as stated: wrong mu-bar (type error)</h2>
-<p><code>docs/audits/2026-09-03-two-mubars-selector-vs-magnitude.md</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-03-two-mubars-selector-vs-magnitude.md"><code>docs/audits/2026-09-03-two-mubars-selector-vs-magnitude.md</code></a>.</p>
 <p>After the rank bound closed trace-subtraction, this arc named 'mu-bar_123, the
 sorry-free triple-linking object' as the non-trace route. That names the WRONG
 object, and SecondCrossingInvariant.lean says so in a section titled 'two mu-bars
@@ -3243,7 +3243,7 @@ grep for mu-bar_123 + isospin timed out; not cited as evidence.</p>
 <p>Closes the residue this arc named the same day ("an invariant of the six-strand
 two-nucleon link that is sensitive to the exchange"), <strong>for the linking-data
 class specifically</strong>. Probe:
-<code>computations/probes/two_nucleon_linking_matrix_channel_blind_probe.py</code> (exact
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/two_nucleon_linking_matrix_channel_blind_probe.py"><code>computations/probes/two_nucleon_linking_matrix_channel_blind_probe.py</code></a> (exact
 integer arithmetic, no witness, asserts are the gate).</p>
 <p><strong>The composition.</strong> Two facts the corpus already holds, neither applied to the
 two-nucleon link by its own carrier:</p>
@@ -3268,14 +3268,14 @@ the class might beat; the two inputs are one matrix.</p>
 channels sit. Surviving is precisely what does not help.</p>
 <p><strong>So do NOT propose a higher-<code>μ̄</code> or linking-integral route for the T=0/T=1
 split</strong> — including the Evans–Berger nth-order linking integrals the sweep found
-in <code>library/1992evansberger/ocr/</code> (they are inside this closed class).</p>
+in <a href="https://github.com/litlfred/qou/tree/HEAD/library/1992evansberger/ocr"><code>library/1992evansberger/ocr/</code></a> (they are inside this closed class).</p>
 <p><strong>NOT excluded:</strong> an invariant reading the braid word beyond its linking data
 (the <code>Δ₃,₃</code> spectrum is such an object, capped at 9 by the separate
 integer-exponent argument); a non-Milnor super-pairwise object; anything
 carrying <strong>spin</strong>, which is what actually separates the channels.</p>
-<p><strong>Convergence, with its limit stated.</strong> <code>qou-7zob</code> reaches the same wall from the
+<p><strong>Convergence, with its limit stated.</strong> <a href="../qou-7zob/"><code>qou-7zob</code></a> reaches the same wall from the
 flavour side (<em>"NO map from strand position to orbital angular momentum anywhere
-in the corpus"</em>), and <code>t7qv</code>'s <code>det T = −1</code> caps the ratio at 1. This supplies a
+in the corpus"</em>), and <a href="../t7qv/"><code>t7qv</code></a>'s <code>det T = −1</code> caps the ratio at 1. This supplies a
 <em>reason</em> those ratios are 1 rather than merely small. It is corroboration, <strong>not</strong>
 a fourth independent measurement — these routes share the (F1) assignment.</p>
 <p><strong>Correction made in-flight:</strong> the probe's first draft labelled the deuteron's eV
@@ -3284,8 +3284,8 @@ the <code>> 1</code> assert passed. The assert now pins 33.7055 to four decimals
 <p>Also: corpus-grepper memory updated (<code>MEMORY.md</code> trimmed 202 → 200 lines,
 detail in <code>resolved-topics.md</code>), since its own entry ended by handing over the
 gate that this closes.</p>
-<h2>2026-09-03 — a NON-bond-graph structural source for the extensive term exists in the trace (qou-kru4)</h2>
-<p>The bond-graph routes are closed from every direction above. Separately: the Markov trace is NOT bond-multiplicative at n=4 — the interleaved word s0 s1 s0 s2 s1 carries the exact cross term z(z^2-hz-1) = z * (conv-D Markov defect), negative (extra binding), confirmed two independent ways. This is a WORD-CLASS effect (bonds re-crossing after a neighbour bond), not a bond-graph count, so none of the bond-graph exclusions apply to it. It is a candidate source, not a closure: the production word is sequential (no number moves) and which word class a nucleus is remains qou-5vhf. See qou-ls86's 2026-09-03 entry and docs/audits/2026-09-03-markov-trace-not-bond-multiplicative-n4.md.</p>
+<h2>2026-09-03 — a NON-bond-graph structural source for the extensive term exists in the trace (<a href="../qou-kru4/">qou-kru4</a>)</h2>
+<p>The bond-graph routes are closed from every direction above. Separately: the Markov trace is NOT bond-multiplicative at n=4 — the interleaved word s0 s1 s0 s2 s1 carries the exact cross term z(z^2-hz-1) = z * (conv-D Markov defect), negative (extra binding), confirmed two independent ways. This is a WORD-CLASS effect (bonds re-crossing after a neighbour bond), not a bond-graph count, so none of the bond-graph exclusions apply to it. It is a candidate source, not a closure: the production word is sequential (no number moves) and which word class a nucleus is remains <a href="../qou-5vhf/">qou-5vhf</a>. See <a href="../qou-ls86/">qou-ls86</a>'s 2026-09-03 entry and docs/audits/2026-09-03-markov-trace-not-bond-multiplicative-n4.md.</p>
 <h2>2026-09-04 — CORRECTION: spin is NOT the residue, and I cited a bean for the opposite of what it says</h2>
 <p>Retracts the last line of the 2026-09-03 section above. <strong>The linking-matrix
 result is untouched</strong> — <code>lk</code> IS <code>I₃</code>, both channels at <code>I₃ = 0</code>, achievable
@@ -3304,15 +3304,15 @@ exchanged, and the same two scalars multiply to the same number —
 <p><strong>The sharper half, which I had missed.</strong> That carrier's own docstring: <em>"The
 conclusion holds for <strong>every</strong> <code>fSpace</code>, so no choice of space index rescues a
 separable interface."</em> So neither a spin factor nor a space factor escapes while
-the interface is separable. And the one surviving shape <code>qou-vbyi</code> names — the
+the interface is separable. And the one surviving shape <a href="../qou-vbyi/"><code>qou-vbyi</code></a> names — the
 non-separable <code>(S,L)</code> tensor coupling — is closed by
-<code>TensorCouplingCannotUnbindSinglet</code> (#6488), which landed the same day I wrote
+<code>TensorCouplingCannotUnbindSinglet</code> (<a href="https://github.com/litlfred/qou/issues/6488">#6488</a>), which landed the same day I wrote
 the error.</p>
 <p><strong>The citation error, which is the part worth keeping.</strong> I credited bean
-<code>qou-7zob</code> as <em>"reaching the same wall from the flavour side"</em>. It does not: its
+<a href="../qou-7zob/"><code>qou-7zob</code></a> as <em>"reaching the same wall from the flavour side"</em>. It does not: its
 body <strong>refutes</strong> the spin route, stating the Pauli lock in as many words. I
 matched it on topic and cited it on agreement without reading it, and that
-citation shipped in five merged artifacts (#6461). Recorded as a TRAP in
+citation shipped in five merged artifacts (<a href="https://github.com/litlfred/qou/issues/6461">#6461</a>). Recorded as a TRAP in
 <code>.claude/agent-memory/corpus-grepper/MEMORY.md</code>: a title tells you the subject,
 never the verdict.</p>
 <p><strong>WHERE THE RESIDUE ACTUALLY IS.</strong> <code>separable_interface_degenerate</code> <em>assumes</em>
@@ -3324,17 +3324,17 @@ in the corpus shows they must be equal; nothing shows they may differ.</p>
 constructed</strong>, not about which quantum number is attached to it. All four routes
 this arc has closed — trace subtraction, <code>μ̄</code>, linking data, spin — were of the
 second kind. That may be the more useful finding than any one of the closures.</p>
-<p>Sites corrected (PR #6553): the probe (×2), the audit doc, corpus-grepper
+<p>Sites corrected (<a href="https://github.com/litlfred/qou/pull/6553">PR #6553</a>): the probe (×2), the audit doc, corpus-grepper
 <code>resolved-topics.md</code>, and this bean.</p>
 <h2>2026-09-04 — the Pauli lock's hypothesis, measured: two SU(2)s of different origin, and D9 has no witness</h2>
 <p>Follows the correction above, which named <code>separable_interface_degenerate</code>'s
 equal-scalars hypothesis as the residue without quantifying it. Audit:
-<code>docs/audits/2026-09-04-pauli-lock-rests-on-an-unexamined-su2-identification.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-pauli-lock-rests-on-an-unexamined-su2-identification.md"><code>docs/audits/2026-09-04-pauli-lock-rests-on-an-unexamined-su2-identification.md</code></a>.</p>
 <p><strong>What the hypothesis asserts.</strong> <code>hplus</code>/<code>hminus</code> say the <strong>same two projector
 scalars</strong> serve both SU(2)s. Concretely those are the Hecke spectral projector
 weights of a <strong>single <code>σ</code></strong> (<code>μ± = y_(2), y_(1,1)</code>). So one <code>σ</code>'s scalars are
 asked to represent two symmetries — and the corpus does <strong>not</strong> treat them as
-one symmetry. Per <code>docs/duality-tracker.md</code>: <strong>D9</strong> isospin <code>SU(2)_I</code> is a
+one symmetry. Per <a href="https://github.com/litlfred/qou/blob/HEAD/docs/duality-tracker.md"><code>docs/duality-tracker.md</code></a>: <strong>D9</strong> isospin <code>SU(2)_I</code> is a
 flavour swap <code>u ↔ d</code> on colour-sheet flavour triples (canonical bowtie); <strong>D10</strong>
 spin <code>SU(2)_S</code> is an icosahedral rotation via <code>S₅ → A₅ ≅ I ⊂ SO(3)</code>. Different
 constructions; nothing obliges them to share a pair of scalars.</p>
@@ -3354,7 +3354,7 @@ not projector scalars for the spin channel, and its own scope note leaves the
 <p><strong>A correction I caught before shipping.</strong> My first draft of that audit said
 <em>"neither is constructed"</em>. The D10 instance refutes it. Caught by grepping for
 an instance rather than trusting the stub's <em>"conjectural witness"</em> docstring —
-which is the same failure mode as the <code>qou-7zob</code> miscitation one section above,
+which is the same failure mode as the <a href="../qou-7zob/"><code>qou-7zob</code></a> miscitation one section above,
 twice in one day. The file is renamed off the wrong claim and records the
 correction rather than hiding it.</p>
 <p><strong>Two staleness findings</strong>, neither fixed (out of scope, worth a follow-up):
@@ -3373,10 +3373,10 @@ weaker and should not be listed beside the other four.</p>
 differ — exactly as unestablished as the converse.</p>
 <p><strong>Next.</strong> Not a sixth invariant. A witness for D9 would make the equal-scalars
 question decidable for the first time. Larger than anything in this arc; already
-tracked in <code>docs/duality-tracker.md</code>.</p>
-<h2>2026-09-04 (qou-sorn) — the word-level route dies of the same gap. Formalize-first: the only non-monotone shape carrying a Markov-trace cross term is the cyclic square (g_m g_{m+1})^2 (RevisitClassCrossTerm.lean); measured on 2H–4He with the production binding law it gives ≤1 MeV total and SHRINKS with A (3He 1.00 → 4He 0.68 MeV) against residuals growing 7 → 27 MeV, because it multiplies a product of sub-unit letter traces. Same intensive/extensive gap as the four bond-graph routes. Judgement: the extensive term is not a functional of the single atom word's tr_M.</h2>
+tracked in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/duality-tracker.md"><code>docs/duality-tracker.md</code></a>.</p>
+<h2>2026-09-04 (<a href="../qou-sorn/">qou-sorn</a>) — the word-level route dies of the same gap. Formalize-first: the only non-monotone shape carrying a Markov-trace cross term is the cyclic square (g_m g_{m+1})^2 (RevisitClassCrossTerm.lean); measured on 2H–4He with the production binding law it gives ≤1 MeV total and SHRINKS with A (3He 1.00 → 4He 0.68 MeV) against residuals growing 7 → 27 MeV, because it multiplies a product of sub-unit letter traces. Same intensive/extensive gap as the four bond-graph routes. Judgement: the extensive term is not a functional of the single atom word's tr_M.</h2>
 <h2>2026-09-04 — the Pauli lock is a PAIR-LAYER claim; a sibling's result applies to it independently</h2>
-<p>Sibling <code>88ca3408d4</code> landed within the hour on this same bean, by a different
+<p>Sibling <a href="https://github.com/litlfred/qou/commit/88ca3408d4"><code>88ca3408d4</code></a> landed within the hour on this same bean, by a different
 route, and it bears on the section above. Neither was written with the other in
 view.</p>
 <p><strong>Their result.</strong> <code>QOU.MassTheory.PairIsospinAssignment</code> — no <code>C</code>-invariant total
@@ -3412,8 +3412,8 @@ distinction; the six-strand layer can label it but cannot reach the <strong>magn
 different routes — <code>C</code>-orbit structure of Wedderburn blocks vs the projector-scalar
 hypothesis of an interface theorem. Recorded as two arguments rather than merged
 into one claim, because they remain independent.</p>
-<h2>2026-09-04 later (qou-rp9i) — under #6611's log law the cyclic-triple reorder IS extensive (per-bond constants), so 'not a functional of tr_M' from earlier today is too strong as stated; but the class over-shoots 3–8× with the retracted +N−Z asymmetry sign. Word-level route: closed for this class under both laws.</h2>
-<h2>2026-09-05 (qou-o43i) — CORRECTION to the 2026-09-04 "Next": a D9 witness cannot settle the equal-scalars question, and the hypothesis is not a corpus claim</h2>
+<h2>2026-09-04 later (<a href="../qou-rp9i/">qou-rp9i</a>) — under <a href="https://github.com/litlfred/qou/issues/6611">#6611</a>'s log law the cyclic-triple reorder IS extensive (per-bond constants), so 'not a functional of tr_M' from earlier today is too strong as stated; but the class over-shoots 3–8× with the retracted +N−Z asymmetry sign. Word-level route: closed for this class under both laws.</h2>
+<h2>2026-09-05 (<a href="../qou-o43i/">qou-o43i</a>) — CORRECTION to the 2026-09-04 "Next": a D9 witness cannot settle the equal-scalars question, and the hypothesis is not a corpus claim</h2>
 <p>The 2026-09-04 entry above names <code>separable_interface_degenerate</code>'s equal-scalars
 hypothesis as <em>"where the residue actually is"</em> and sets the next step as <em>"a witness for
 D9 would make the equal-scalars question decidable for the first time."</em> Two measured
@@ -3421,14 +3421,14 @@ corrections; the <strong>linking-matrix result is untouched</strong>, as is the 
 obstruction.</p>
 <p><strong>1. The theorem has ZERO instantiation sites.</strong> Measured over every tracked file with
 Lean comments stripped: <strong>1 declaration, 0 applications, 28 prose citations in 13 files</strong>
-(<code>scripts/separable-interface-instantiation-audit.py</code>, <code>--selftest</code> 5/5, <code>--strict</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/separable-interface-instantiation-audit.py"><code>scripts/separable-interface-instantiation-audit.py</code></a>, <code>--selftest</code> 5/5, <code>--strict</code>
 gates, so the claim cannot go stale silently). <code>fSpin</code>/<code>fIso</code> are arbitrary functions on
 arbitrary types, so <code>hplus</code>/<code>hminus</code> are the antecedent of a universally-quantified
 implication — not a claim about this corpus that any witness could settle. The
 <code>μ± ↔ y₂/y₁₁</code> identification lives in the theorem's <strong>docstring</strong>; the entry above cites
 <code>InterfaceScalar.lean:365–384</code> for it, which is <code>weight_eq_proj_scalar</code> in a different
 section, about different variables.</p>
-<p><strong>2. D9's carrier was rebuilt around a different claim on the same day.</strong> #6671 replaced
+<p><strong>2. D9's carrier was rebuilt around a different claim on the same day.</strong> <a href="https://github.com/litlfred/qou/issues/6671">#6671</a> replaced
 the content-free <code>holds : Prop</code> with three fields — <code>0 &#x3C; q</code>, <code>q ≠ 1</code>, and one real
 equation for <code>Δm/M_N</code>. Its own header states the categorical half (crystal functional,
 isospin swap) is <strong>NOT encoded</strong>. So an instance supplies a real-number identity while the
@@ -3446,9 +3446,9 @@ on {separable interface, distinct scalar pairs}, invariant: a field has no nontr
 multiplicative constraint between two free elements.</p>
 <p><strong>NOT claimed:</strong> that the two SU(2)s carry different scalars — as unestablished as its
 converse. Nothing refuted; <code>separable_interface_degenerate</code> is correct. Detail, including
-a <code>check-sidecars.sh</code> <code>(R :=</code> blind spot deliberately left unswept: <code>qou-o43i</code>.</p>
+a <code>check-sidecars.sh</code> <code>(R :=</code> blind spot deliberately left unswept: <a href="../qou-o43i/"><code>qou-o43i</code></a>.</p>
 <hr>
-<p><strong>Update 2026-09-07 (session alien-calculus, PR #6988) — the <code>Brunnian</code> hypothesis this bean's surviving route leans on is NOT satisfied by L6a4, and the corpus already proved it. Sorry-free both ways.</strong></p>
+<p><strong>Update 2026-09-07 (session alien-calculus, <a href="https://github.com/litlfred/qou/pull/6988">PR #6988</a>) — the <code>Brunnian</code> hypothesis this bean's surviving route leans on is NOT satisfied by L6a4, and the corpus already proved it. Sorry-free both ways.</strong></p>
 <p>Went to compute <code>w3</code> for L6a4 — the triple-mutual crossing energy that <code>b3_eq_neg_tripleMutual_of_brunnian</code> says <em>is</em> <code>b3</code> — and the theorem's hypothesis does not hold for the carrier.</p>
 <p><strong><code>QOU/Mass/</code> carries THREE unrelated definitions named <code>Brunnian</code></strong> (<code>CrossingModelPairLocality:103</code>, <code>MilnorIndeterminacyGate:137</code>, <code>FreedmanHeGenusHandleNeedsVanishingLinking.BrunnianAt:70</code>). Two matter here and they are different properties:</p>
 <table>
@@ -3472,7 +3472,7 @@ a <code>check-sidecars.sh</code> <code>(R :=</code> blind spot deliberately left
 </tr>
 </tbody>
 </table>
-<p><strong>And this bean's own 2026-08-30 result is what proves the first does not imply the second.</strong> <code>BrunnianBindingChannel.brunnian_binding_survives</code> gives <code>0 &#x3C; countChannel m m q</code> for a crossing pair at <code>q > 1</code> — <em>"the mutual energy is nonzero even though the pairwise linking number is zero. This is the crux of <code>qou-brng</code>'s surviving route."</em> Binding <strong>survives</strong> the Brunnian vanishing; that is the whole point.</p>
+<p><strong>And this bean's own 2026-08-30 result is what proves the first does not imply the second.</strong> <code>BrunnianBindingChannel.brunnian_binding_survives</code> gives <code>0 &#x3C; countChannel m m q</code> for a crossing pair at <code>q > 1</code> — <em>"the mutual energy is nonzero even though the pairwise linking number is zero. This is the crux of <a href="./"><code>qou-brng</code></a>'s surviving route."</em> Binding <strong>survives</strong> the Brunnian vanishing; that is the whole point.</p>
 <p><strong>A false cross-reference carried the conflation.</strong> <code>CrossingModelPairLocality</code>'s docstring read <em>"(<code>QOU.Mass.BrunnianBindingChannel</code> establishes that the ³He/⁴He carrier <code>L6a4</code> has this property.)"</em> — of <code>w₂ = 0</code>. It establishes the opposite. Corrected in place.</p>
 <p><strong>Formalised, <code>QOU.Mass.BrunnianHypothesisNotSatisfied</code></strong> (lean-direct exit 0, <code>-DautoImplicit=false -s 65536</code>, no <code>sorryAx</code>):</p>
 <ul>
@@ -3484,8 +3484,8 @@ a <code>check-sidecars.sh</code> <code>(R :=</code> blind spot deliberately left
 <p><strong>The same misreading was committed to a witness and is fixed at the producer.</strong> <code>pair-locality-shortfall.witness.json</code> asserted <em>"With a Brunnian carrier the pair terms vanish and b3 is exactly the triple channel"</em> while recording <code>b₂ = 2.2245662</code> in the same file. Producer description + second assertion re-scoped; the assertion still PASSES because what it tests is <code>b₃ > 0</code>. Re-run 6/6, <strong>no numeric change</strong> — text and provenance only. The shortfall figures were never Brunnian-dependent and are untouched.</p>
 <p><strong>What this costs the surviving route.</strong> The route is <em>"why the coordination count <code>M</code> is the binding multiplier while the mass carries the self-linking weight <code>lw</code>"</em>. That is unaffected — it rests on <code>CrossingEnergy.decomposition</code> and the count channel, both intact. What is lost is the shortcut that would have read <code>b₃</code> off as the triple channel directly. <code>w₃</code> still needs computing; it just cannot be obtained by identifying it with the measured <code>b₃</code>.</p>
 <p><strong>Follow-up same session: renamed, and the forward computation turns out to be ALREADY CLOSED NEGATIVE.</strong></p>
-<p><code>CrossingModel.Brunnian</code> → <strong><code>NoIsolatedPairEnergy</code></strong> (#6988). Measured first: it and its three downstream theorems have <strong>zero consumers</strong> outside their own file — the four other importers use only the pair-locality half. Renamed rather than deleted because the implications are true and <code>not_pairLocal_of_noIsolatedPairEnergy</code> depends on <strong>no axioms at all</strong>; the name was the trap, not the mathematics. There are five <code>Brunnian</code>s in the tree and this was the only one meaning <em>energy</em> rather than <em>linking number</em>, and the only one false of L6a4.</p>
-<p><strong>The file header was the worst of it</strong> and is rewritten. It asserted the corpus "already establishes that the ³He/⁴He carrier L6a4 is Brunnian (<code>BrunnianBindingChannel</code>, #6125)" and that <code>b3_eq_neg_tripleMutual_of_brunnian</code> "is the falsifiable payoff … Measuring <code>b₃</code> therefore pins the Brunnian triple channel to a specific number."</p>
+<p><code>CrossingModel.Brunnian</code> → <strong><code>NoIsolatedPairEnergy</code></strong> (<a href="https://github.com/litlfred/qou/issues/6988">#6988</a>). Measured first: it and its three downstream theorems have <strong>zero consumers</strong> outside their own file — the four other importers use only the pair-locality half. Renamed rather than deleted because the implications are true and <code>not_pairLocal_of_noIsolatedPairEnergy</code> depends on <strong>no axioms at all</strong>; the name was the trap, not the mathematics. There are five <code>Brunnian</code>s in the tree and this was the only one meaning <em>energy</em> rather than <em>linking number</em>, and the only one false of L6a4.</p>
+<p><strong>The file header was the worst of it</strong> and is rewritten. It asserted the corpus "already establishes that the ³He/⁴He carrier L6a4 is Brunnian (<code>BrunnianBindingChannel</code>, <a href="https://github.com/litlfred/qou/issues/6125">#6125</a>)" and that <code>b3_eq_neg_tripleMutual_of_brunnian</code> "is the falsifiable payoff … Measuring <code>b₃</code> therefore pins the Brunnian triple channel to a specific number."</p>
 <p><strong>THE PAYOFF WAS COLLECTED, AND IT IS A NEGATIVE — this is the part that matters for this bean.</strong> <code>QOU.Mass.BrunnianTripleExhaustion</code> already computes the count-channel prediction directly, and it is sorry-free:</p>
 <ul>
 <li><code>no_carrier_reproduces_b3</code> — <code>b₃/b₂ = M − 3</code> is an <strong>integer</strong> for any total crossing count <code>M</code>, while the measured ratio lies strictly in <code>(0,1)</code>. <strong>No carrier of any crossing number works.</strong></li>
@@ -3496,13 +3496,13 @@ a <code>check-sidecars.sh</code> <code>(R :=</code> blind spot deliberately left
 <p>So the forward route I proposed one turn earlier — <em>compute <code>w₃</code> for L6a4 from the count channel, predict <code>b₃</code></em> — <strong>was already run and is closed</strong>. The count channel predicts <code>b₃ = 0</code> for the Borromean carrier against a measured <code>+1.4262225 MeV</code>. Reading <code>b₃</code> off as the triple mutual energy, via the hypothesis that does not hold, would have concealed exactly this.</p>
 <p><strong>What that means for this bean's surviving route.</strong> The route is <em>"why the coordination count <code>M</code> is the binding multiplier while the mass carries the self-linking weight <code>lw</code>"</em>. It is <strong>not refuted</strong> — <code>CrossingEnergy.decomposition</code> and <code>brunnian_binding_survives</code> stand. But the count channel <strong>alone</strong>, with a uniform per-crossing weight, provably cannot produce the measured three-body cumulant, for <em>any</em> carrier. <code>pairDependent_weight_not_a_count</code> in the same file is the shape of the escape: a weight that varies per pair is not a count. So the open question sharpens to whether there is a <em>derived</em> per-pair weight — and per the anti-fit rule, a per-pair weight chosen to hit <code>b₃</code> is a fit with three free numbers, which is worse than the honest miss.</p>
 <p>Verification note for whoever touches this next: a bare <code>lean</code>-direct pass is <strong>not</strong> sufficient after a rename — a dependent compiles against the cached olean, which still carries the old name. Build the renamed module into a hardlinked shadow first, then compile the dependents against that. All four are green; axioms unchanged; no <code>sorryAx</code>.</p>
-<h2>Claimed 2026-09-08 ~09:00Z by session qou-vyvt (owner authorised overlap with sibling #7155 Avenue 2). Angle: the SURVIVING route named in this bean — linking (mutual) vs self-energy (self-linking) amplitudes — approached from the three bounds that landed today: #7165 (bond-cut identity: all layout dependence of a positive pair-additive count is delta*n_pn, and no convex interface supplies the symmetry energy), #7174 (the residual is 98.6 percent a UNIFORM factor, undecidable against a uniform bond rescaling at fixed law), #7155 (every expressible edge set is a linear layout, and a linear layout has no bulk). Distinct from #7155: that PR excludes edge sets; this front asks what object supplies the extensive term GIVEN the exclusion, i.e. why the binding multiplier is the mutual linking count while the mass multiplier is the self-linking weight lw.</h2>
+<h2>Claimed 2026-09-08 ~09:00Z by session <a href="../qou-vyvt/">qou-vyvt</a> (owner authorised overlap with sibling <a href="https://github.com/litlfred/qou/issues/7155">#7155</a> Avenue 2). Angle: the SURVIVING route named in this bean — linking (mutual) vs self-energy (self-linking) amplitudes — approached from the three bounds that landed today: <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> (bond-cut identity: all layout dependence of a positive pair-additive count is delta*n_pn, and no convex interface supplies the symmetry energy), <a href="https://github.com/litlfred/qou/issues/7174">#7174</a> (the residual is 98.6 percent a UNIFORM factor, undecidable against a uniform bond rescaling at fixed law), <a href="https://github.com/litlfred/qou/issues/7155">#7155</a> (every expressible edge set is a linear layout, and a linear layout has no bulk). Distinct from <a href="https://github.com/litlfred/qou/issues/7155">#7155</a>: that PR excludes edge sets; this front asks what object supplies the extensive term GIVEN the exclusion, i.e. why the binding multiplier is the mutual linking count while the mass multiplier is the self-linking weight lw.</h2>
 <hr>
-<h2>2026-09-11 (session qou-vyvt, front <code>brng</code>, PR #7181) — the extensive term, attacked from the complement of #7165. One class DECIDED, scope-(b). The bean stays open.</h2>
-<p>Owner-authorised overlap with #7155; intent posted there naming the distinct
-angle. #7155 excludes edge sets <em>inside</em> the bond-count class; this front asks
+<h2>2026-09-11 (session <a href="../qou-vyvt/">qou-vyvt</a>, front <code>brng</code>, <a href="https://github.com/litlfred/qou/pull/7181">PR #7181</a>) — the extensive term, attacked from the complement of <a href="https://github.com/litlfred/qou/issues/7165">#7165</a>. One class DECIDED, scope-(b). The bean stays open.</h2>
+<p>Owner-authorised overlap with <a href="https://github.com/litlfred/qou/issues/7155">#7155</a>; intent posted there naming the distinct
+angle. <a href="https://github.com/litlfred/qou/issues/7155">#7155</a> excludes edge sets <em>inside</em> the bond-count class; this front asks
 what lives <em>outside</em> it.</p>
-<h3>The candidate enumeration, and which #7165 hypothesis each escapes</h3>
+<h3>The candidate enumeration, and which <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> hypothesis each escapes</h3>
 <p><code>QOU/Hecke/BondCutSymmetry.lean</code> excludes <strong>positive pair-additive bond
 counts</strong>. Its two load-bearing theorems name their hypotheses, so the live
 complement is readable off them rather than guessed:</p>
@@ -3511,7 +3511,7 @@ complement is readable off them rather than guessed:</p>
 <tr>
 <th>#</th>
 <th>class</th>
-<th>hypothesis of #7165 it escapes</th>
+<th>hypothesis of <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> it escapes</th>
 <th>status</th>
 </tr>
 </thead>
@@ -3526,7 +3526,7 @@ complement is readable off them rather than guessed:</p>
 <td>B</td>
 <td>a bond energy that is <strong>not sign-definite</strong> (<code>e_t &#x3C; 0</code>, i.e. <code>b_t > 1</code>)</td>
 <td><code>bondSum_nonneg</code>'s <code>0 ≤ epp</code>, <code>0 ≤ epn</code>, <code>0 ≤ enn</code>; hence <code>bondSum_ne_semf_neutronMatter</code></td>
-<td><strong>live, smallest escape, and it is the one the physics wants</strong> — a repulsive bond is what unbinds neutron matter. Not attacked here. Note <code>qou-ib3g</code> already measured that the framework <em>can</em> produce <code>b > 1</code>: at crossing multiplicity <code>m = 2</code> both <code>b_pp</code> and <code>b_pn</code> exceed 1, i.e. a negative bond energy. So the class is not merely conceivable, it is realised.</td>
+<td><strong>live, smallest escape, and it is the one the physics wants</strong> — a repulsive bond is what unbinds neutron matter. Not attacked here. Note <a href="../qou-ib3g/"><code>qou-ib3g</code></a> already measured that the framework <em>can</em> produce <code>b > 1</code>: at crossing multiplicity <code>m = 2</code> both <code>b_pp</code> and <code>b_pn</code> exceed 1, i.e. a negative bond energy. So the class is not merely conceivable, it is realised.</td>
 </tr>
 <tr>
 <td>C</td>
@@ -3537,7 +3537,7 @@ complement is readable off them rather than guessed:</p>
 <tr>
 <td>D</td>
 <td>fibre-level / higher order in <code>q</code> (a Habiro element whose order-zero rendering is the observable)</td>
-<td>every #7165 statement is at order zero</td>
+<td>every <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> statement is at order zero</td>
 <td>live, not attacked here. Note the 2026-09-03 owner ruling makes the full tower mandatory, so this class is not optional in the long run</td>
 </tr>
 </tbody>
@@ -3562,7 +3562,7 @@ explicit <code>_of_</code> hypothesis, not proved — the channel is <code>O(√
 must be <code>≥ exp(a·A)</code>, <strong>exponential</strong>, against <code>p(3A) = exp(O(√A))</code>;</li>
 <li><code>sqrt_law_shortfall</code> / <code>sqrt_per_nucleon_antitone</code> — the scale-free form.</li>
 </ul>
-<h3>Measured (<code>computations/brng_multiplicity_channel_bound_probe.py</code>, 9/9, 70 dps, proton pin, exact integer partition counts, AME2020 as <code>Decimal</code>)</h3>
+<h3>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/brng_multiplicity_channel_bound_probe.py"><code>computations/brng_multiplicity_channel_bound_probe.py</code></a>, 9/9, 70 dps, proton pin, exact integer partition counts, AME2020 as <code>Decimal</code>)</h3>
 <ul>
 <li><strong>R1</strong> discharges the Hardy–Ramanujan hypothesis numerically for every
 <code>A ∈ 2..400</code> with exact counts — tightest at <code>A = 2</code>, slack 3.885.</li>
@@ -3575,7 +3575,7 @@ must be <code>≥ exp(a·A)</code>, <strong>exponential</strong>, against <code>
 <li><strong>R5 headline, <code>E₀</code> cancels</strong>: normalising at ¹²C, the measured binding ratio
 outruns the multiplicity ratio by <strong>1.140 at ¹⁶O rising monotonically to
 3.191 at ²³⁸U</strong>. A constant mismatch would be a <em>scale</em> error; a growing one
-is a <em>shape</em> error — and per #7174 / <code>qou-v8ct</code> the scale is undecidable at
+is a <em>shape</em> error — and per <a href="https://github.com/litlfred/qou/issues/7174">#7174</a> / <a href="../qou-v8ct/"><code>qou-v8ct</code></a> the scale is undecidable at
 fixed law, so only a scale-free argument can settle this.</li>
 </ul>
 <p><strong>Where it does NOT bite, recorded as its own assertion rather than buried in a
@@ -3602,10 +3602,10 @@ counting, whatever program is written.</p>
 and no route was ranked by its residual.</strong> Nothing existing moved.</p>
 <p><strong>Bean stays OPEN</strong> (rule 13a — its subject is an open conjecture).</p>
 <hr>
-<h2>2026-09-12 (session class-b, PR #7204) — CLASS B attacked. It escapes invariant (2) and NOT invariant (1). Bean stays open.</h2>
+<h2>2026-09-12 (session class-b, <a href="https://github.com/litlfred/qou/pull/7204">PR #7204</a>) — CLASS B attacked. It escapes invariant (2) and NOT invariant (1). Bean stays open.</h2>
 <p>Row B of this bean's own escape enumeration: <em>"a bond energy that is not
 sign-definite (<code>e_t &#x3C; 0</code>, i.e. <code>b_t > 1</code>) — live, smallest escape, and the one
-the physics wants."</em> Attacked against the named hypotheses of #7165.</p>
+the physics wants."</em> Attacked against the named hypotheses of <a href="https://github.com/litlfred/qou/issues/7165">#7165</a>.</p>
 <h3>The decisive reading, and it was available without any new mathematics</h3>
 <p><code>BondCutSymmetryLogBound.energySlope_convex_le</code> takes <code>0 &#x3C; b_nn</code>, <code>b_nn ≤ b_pp</code>,
 <code>0 ≤ w ≤ 1</code> — and <strong>never <code>b ≤ 1</code></strong>. <code>b ≤ 1</code> is exactly what makes the energies
@@ -3614,7 +3614,7 @@ of positivity.</strong> Class B escapes <code>bondSum_nonneg</code> and is cappe
 number as the positive class, <em>identically</em>. Positivity was the binding
 constraint on ONE thing only — the layout-free neutron-matter argument,
 invariant (2).</p>
-<p>Of #7165's twenty declarations exactly <strong>two</strong> carry a sign hypothesis on an
+<p>Of <a href="https://github.com/litlfred/qou/issues/7165">#7165</a>'s twenty declarations exactly <strong>two</strong> carry a sign hypothesis on an
 energy: <code>bondSum_nonneg</code> and, through it, <code>bondSum_ne_semf_neutronMatter</code>.
 Every other statement — the cut identity, the segregated and well-mixed
 decompositions, <code>symmetryCoeff_pos_iff</code>, <code>cut_le_degree_bound</code>, and the whole
@@ -3649,7 +3649,7 @@ common <code>c > 0</code> making all three energies negative, with <code>δ</cod
 <li><strong><code>classB_symmetryCoeff_le_of_convex</code> / <code>classB_rescaled_symmetryCoeff_le</code></strong> —
 the composition: class B's cap <strong>equals</strong> the positive class's cap.</li>
 </ul>
-<h3>Measured (<code>computations/qbeta/qbeta_class_b_nonsigndefinite_bond_probe.py</code>, 20/20, 50 dps, proton pin, convention D, mpmath + exact <code>Fraction</code>, no float64)</h3>
+<h3>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_class_b_nonsigndefinite_bond_probe.py"><code>computations/qbeta/qbeta_class_b_nonsigndefinite_bond_probe.py</code></a>, 20/20, 50 dps, proton pin, convention D, mpmath + exact <code>Fraction</code>, no float64)</h3>
 <p>Every bond factor is <em>derived</em> — the two-strand convention-D Markov trace
 <code>tr(a·σ + b) = a·z_D + b</code> of the canonical interface letter, <code>z_D = q³/(q²+1)</code>,
 with the letters as <code>atom_braid_word_3A</code> emits them. Nothing chosen.</p>
@@ -3663,7 +3663,7 @@ ALL POSITIVE:</strong> <code>b_pp = 0.6126880371</code>, <code>b_pn = 0.50822978
 <code>b_nn = 0.4036277384</code>, giving <code>e = +0.4899 / +0.6768 / +0.9073</code>. <strong>The
 corpus's own law is not in class B.</strong> Class B is a hypothesis about a
 construction the framework does not have.</li>
-<li><strong>R4</strong> <code>δ = −0.0217592325</code> (wrong SEMF sign), matching the #7165 record.</li>
+<li><strong>R4</strong> <code>δ = −0.0217592325</code> (wrong SEMF sign), matching the <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> record.</li>
 <li><strong>R5</strong> cap <code>2 ln q₀ = 0.2086814406</code>; <code>a_A^eff ≤ 0.441 MeV</code> at <code>k = 2</code> and
 <code>2.647 MeV</code> at <code>k = 12</code>, i.e. <strong>53.7× and 9.0× short</strong> of the SEMF 23.7 MeV —
 <strong>with no sign hypothesis anywhere in the derivation.</strong></li>
@@ -3676,7 +3676,7 @@ three to <code>b' = (3.723, 3.089, 2.453)</code>, every energy negative, and <co
 hence <code>b_pn = 0.07674</code>, <strong>5.26× below</strong> <code>b_nn</code> — far outside the convex hull.
 Choosing that number is a one-parameter fit and is forbidden.</li>
 <li><strong>R9 — the sharpest cell.</strong> The only mechanism in the corpus that produces
-<code>b > 1</code> is the interface multiplicity <code>m</code> (this bean's own <code>qou-ib3g</code>, already
+<code>b > 1</code> is the interface multiplicity <code>m</code> (this bean's own <a href="../qou-ib3g/"><code>qou-ib3g</code></a>, already
 REFUTED there: repeating a letter on the SAME generator stays in a 2-dim
 subalgebra, so <code>m</code> is not a multiplicity of bond strength). Scanning
 <code>m = 1..12</code> — the <strong>whole table</strong>, no <code>m</code> selected, since selecting one for
@@ -3706,7 +3706,7 @@ sufficient one — the offender lists name no file from this branch.</p>
 status is not the command's, and a gate's red is not evidence about your diff
 until you have read WHICH files it names.</p>
 <h3>A normalisation trap, recorded because it cost a red assertion</h3>
-<p><code>qou-ib3g</code>'s <em>"factors at m=3: 0.335 (pp), 0.984 (pn), 1.709 (nn)"</em> are <strong>energy
+<p><a href="../qou-ib3g/"><code>qou-ib3g</code></a>'s <em>"factors at m=3: 0.335 (pp), 0.984 (pn), 1.709 (nn)"</em> are <strong>energy
 ratios <code>L(m)/L(1)</code></strong>, not bond factors. As bond factors <code>b(3) = 0.8485 / 0.5139 / 0.2122</code>, and comparing the two disagrees by 8× on the nn leg. Reproduced
 against the quantity each claim actually names: the <code>m = 3</code> figures as ratios
 (0.335281 / 0.983526 / 1.70864) and the <code>m = 2</code> <code>b > 1</code> claim as bond factors
@@ -3733,27 +3733,27 @@ one landing <code>b_pn</code> below the hull for a reason — is <strong>not</st
 <h3>What class B genuinely buys, and it is not nothing</h3>
 <p>It <strong>does</strong> escape invariant (2): at <code>Z = 0</code> the bond sum is <code>e_nn·n_nn</code>, which
 a negative <code>e_nn</code> makes negative, so a class-B law <em>can</em> unbind neutron matter —
-which is what the physics wants and what #7165 forbade. The exclusion of class B
+which is what the physics wants and what <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> forbade. The exclusion of class B
 is therefore <strong>weaker</strong> than the exclusion of the positive class: it is not
 layout-free, it runs through the magnitude cap instead. <strong>The open question is
 unchanged and now sharper: what derived object puts <code>b_pn</code> more than 5× below
 both like-species bonds?</strong> Nothing here answers it, and picking the number
 answers nothing.</p>
 <p><strong>Bean stays OPEN</strong> (rule 13a — its subject is an open conjecture). Classes A, C
-(dominant-summand sub-channel) and D remain as #7181 left them.</p>
-<h2>2026-09-12 — the live remainder (dominant summand's own log-weight) is being TESTED — bean qou-m8f3</h2>
-<p>Branch <code>claude/dominant-summand-extensive-test-2026-09-12</code>. Ursell inversion of <code>L(A) = log|y_λ* χ^λ*(β_A)|</code> (largest |term| of the trace, no choice) on the live alternating-core word for A = 2, 3, 4, proton pin, convention D. Result appended to <code>qou-m8f3</code> and, on completion, below this entry. Append-only.</p>
-<h3>2026-09-12 RESULT (qou-m8f3, PR #7200) — the dominant-summand log-weight is NOT the extensive term at A ≤ 4: scope (b)</h3>
-<p>For every typed cluster with A ≤ 4 the trace's dominant summand on the live alternating-core word is the ONE-ROW block <code>[3A]</code> (margin ≥ 24.6 %); its character is a product over letters (ring hom; verified 1.2e-49; <code>QOU/Mass/OneRowBlockLetterProduct.lean</code>, generic ring, uncompiled here), so <code>log|y_λ* χ^λ*|</code> = word-free <code>log y_(3A)</code> + an EXACTLY chain-edge-additive letter sum (7.4e-51). Complete-graph cumulants are the chain's missing-edge accounting (<code>b₃ = −b₂</code>, ratio −1 exactly; AME +0.81/+0.47); the only other piece of <code>ΔL</code> is the free-side argmax switch (bond-free), which is 100.6 % of ⁴He's <code>E₀·ΔL = 3.93 MeV</code>. Uniform-e₂: e₂ = −0.023 MeV, b₃(³H) = +0.483, b₃(³He) = −0.391 MeV (opposite signs on the mirror pair). No connected many-body term with nuclear content. The live remainder named on 2026-09-11 is CLOSED at A ≤ 4; at ⁶Li the dominant block is two-row <code>[15,3]</code> (E₀·ΔL = 8.5 vs 32.0 MeV) and the channel is scope (a) there. Classes B and D untouched and live. Secondary (binding-sum argmax <code>|yχΔ|</code> = BindingConcentration's <code>(5,1)/(6,3)/(9,3)</code>, two-row): uniform b₃(³H) = +1.016, b₃(³He) = +0.747 MeV (0.56×/0.72×) but typed b₃(ppn) &#x3C; 0, b₄(⁴He) = −4.27 (wrong sign), b₃ monotone in N−Z — reported, NOT wired. Audit: <code>docs/audits/2026-09-12-dominant-summand-extensive-test.md</code>. Bean stays OPEN.</p>
+(dominant-summand sub-channel) and D remain as <a href="https://github.com/litlfred/qou/issues/7181">#7181</a> left them.</p>
+<h2>2026-09-12 — the live remainder (dominant summand's own log-weight) is being TESTED — bean <a href="../qou-m8f3/">qou-m8f3</a></h2>
+<p>Branch <code>claude/dominant-summand-extensive-test-2026-09-12</code>. Ursell inversion of <code>L(A) = log|y_λ* χ^λ*(β_A)|</code> (largest |term| of the trace, no choice) on the live alternating-core word for A = 2, 3, 4, proton pin, convention D. Result appended to <a href="../qou-m8f3/"><code>qou-m8f3</code></a> and, on completion, below this entry. Append-only.</p>
+<h3>2026-09-12 RESULT (<a href="../qou-m8f3/">qou-m8f3</a>, <a href="https://github.com/litlfred/qou/pull/7200">PR #7200</a>) — the dominant-summand log-weight is NOT the extensive term at A ≤ 4: scope (b)</h3>
+<p>For every typed cluster with A ≤ 4 the trace's dominant summand on the live alternating-core word is the ONE-ROW block <code>[3A]</code> (margin ≥ 24.6 %); its character is a product over letters (ring hom; verified 1.2e-49; <code>QOU/Mass/OneRowBlockLetterProduct.lean</code>, generic ring, uncompiled here), so <code>log|y_λ* χ^λ*|</code> = word-free <code>log y_(3A)</code> + an EXACTLY chain-edge-additive letter sum (7.4e-51). Complete-graph cumulants are the chain's missing-edge accounting (<code>b₃ = −b₂</code>, ratio −1 exactly; AME +0.81/+0.47); the only other piece of <code>ΔL</code> is the free-side argmax switch (bond-free), which is 100.6 % of ⁴He's <code>E₀·ΔL = 3.93 MeV</code>. Uniform-e₂: e₂ = −0.023 MeV, b₃(³H) = +0.483, b₃(³He) = −0.391 MeV (opposite signs on the mirror pair). No connected many-body term with nuclear content. The live remainder named on 2026-09-11 is CLOSED at A ≤ 4; at ⁶Li the dominant block is two-row <code>[15,3]</code> (E₀·ΔL = 8.5 vs 32.0 MeV) and the channel is scope (a) there. Classes B and D untouched and live. Secondary (binding-sum argmax <code>|yχΔ|</code> = BindingConcentration's <code>(5,1)/(6,3)/(9,3)</code>, two-row): uniform b₃(³H) = +1.016, b₃(³He) = +0.747 MeV (0.56×/0.72×) but typed b₃(ppn) &#x3C; 0, b₄(⁴He) = −4.27 (wrong sign), b₃ monotone in N−Z — reported, NOT wired. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-dominant-summand-extensive-test.md"><code>docs/audits/2026-09-12-dominant-summand-extensive-test.md</code></a>. Bean stays OPEN.</p>
 <hr>
-<p><strong>Update 2026-09-12 (session ursell-partition-function, PR #7198, bean <code>qou-rwhv</code>).</strong> The Mayer/Ursell vocabulary on the 3-body cumulant is now CLOSED, and closed the other way from the 2026-08-30 reading. The corpus <code>b3</code> is the third Ursell coefficient (with the Mayer sign, <code>−phi^T_3</code>) of the hard-core lattice gas on the nucleon sites with the interface-letter traces as pair weights, grand-canonical over sub-clusters; <code>b3 &#x3C; 0</code> for EVERY bond triple in (0,1) — no 2/3 threshold — by the Ursell alternation (Lean <code>UrsellPartitionFunctionB3</code>, sorry-free). The "missing (−1)^(n−1)" is the same expansion at negative activity. So the extensive-term frontier's bullet 4 is STRENGTHENED, not contradicted: the multiplicative assembly cannot give <code>b3 > 0</code> at any <code>f_pn</code>. Within Mayer, a positive term needs an attractive channel (a letter with trace > 1; none present, scope a); outside it, a non-Mayer assembly. Magnitude untouched: the Mayer coefficient at the live chain bonds is −1.23 MeV (3H) / −0.80 MeV (3He) against AME +1.81 / +1.04. Audit: docs/audits/2026-09-12-ursell-partition-function-for-b3.md.</p>
-<p>2026-09-12 pointer: the A ≥ 6 remainder (two-row dominant block at 6Li, scope (a) in PR #7200 §5) is being tested in bean qou-vn6h, branch claude/two-row-dominant-block-a6-2026-09-12. Append-only; nothing here changes.</p>
-<p>2026-09-12 (qou-vn6h, PR #7211): dominant-summand channel measured at 5 &#x3C;= A &#x3C;= 7. The trace's dominant block is two-row from A = 5 ([12,3]; [15,3]; [18,3] / [15,6]), it is NOT letter-multiplicative (Lean MixedSpectrumCharacterNotLetterMultiplicative + fixed-n residual 0.09 log units + Moebius interface cumulants non-zero at every order, non-local: non-adjacent pp-nn pair 22x the adjacent pp-pp), and its connected content is ANTI-binding: -3.50 MeV at 6Li, -3.62 MeV at 7Li, against AME shortfalls of +23.5 / +27.8 MeV. B/A of the dominant summand grows 0.98 -> 1.63 from A = 4 to 7 with no plateau. So the channel supplies no positive extensive term at any A tested (A &#x3C;= 4: none, #7200; A = 5-7: negative, small). Scope (a) on the physics, (b) on the non-extension of the one-row argument. Classes B and D remain the live remainder. Audit: docs/audits/2026-09-12-two-row-dominant-block-a6.md.</p>
+<p><strong>Update 2026-09-12 (session ursell-partition-function, <a href="https://github.com/litlfred/qou/pull/7198">PR #7198</a>, bean <a href="../qou-rwhv/"><code>qou-rwhv</code></a>).</strong> The Mayer/Ursell vocabulary on the 3-body cumulant is now CLOSED, and closed the other way from the 2026-08-30 reading. The corpus <code>b3</code> is the third Ursell coefficient (with the Mayer sign, <code>−phi^T_3</code>) of the hard-core lattice gas on the nucleon sites with the interface-letter traces as pair weights, grand-canonical over sub-clusters; <code>b3 &#x3C; 0</code> for EVERY bond triple in (0,1) — no 2/3 threshold — by the Ursell alternation (Lean <code>UrsellPartitionFunctionB3</code>, sorry-free). The "missing (−1)^(n−1)" is the same expansion at negative activity. So the extensive-term frontier's bullet 4 is STRENGTHENED, not contradicted: the multiplicative assembly cannot give <code>b3 > 0</code> at any <code>f_pn</code>. Within Mayer, a positive term needs an attractive channel (a letter with trace > 1; none present, scope a); outside it, a non-Mayer assembly. Magnitude untouched: the Mayer coefficient at the live chain bonds is −1.23 MeV (3H) / −0.80 MeV (3He) against AME +1.81 / +1.04. Audit: docs/audits/2026-09-12-ursell-partition-function-for-b3.md.</p>
+<p>2026-09-12 pointer: the A ≥ 6 remainder (two-row dominant block at 6Li, scope (a) in <a href="https://github.com/litlfred/qou/pull/7200">PR #7200</a> §5) is being tested in bean <a href="../qou-vn6h/">qou-vn6h</a>, branch claude/two-row-dominant-block-a6-2026-09-12. Append-only; nothing here changes.</p>
+<p>2026-09-12 (<a href="../qou-vn6h/">qou-vn6h</a>, <a href="https://github.com/litlfred/qou/pull/7211">PR #7211</a>): dominant-summand channel measured at 5 &#x3C;= A &#x3C;= 7. The trace's dominant block is two-row from A = 5 ([12,3]; [15,3]; [18,3] / [15,6]), it is NOT letter-multiplicative (Lean MixedSpectrumCharacterNotLetterMultiplicative + fixed-n residual 0.09 log units + Moebius interface cumulants non-zero at every order, non-local: non-adjacent pp-nn pair 22x the adjacent pp-pp), and its connected content is ANTI-binding: -3.50 MeV at 6Li, -3.62 MeV at 7Li, against AME shortfalls of +23.5 / +27.8 MeV. B/A of the dominant summand grows 0.98 -> 1.63 from A = 4 to 7 with no plateau. So the channel supplies no positive extensive term at any A tested (A &#x3C;= 4: none, <a href="https://github.com/litlfred/qou/issues/7200">#7200</a>; A = 5-7: negative, small). Scope (a) on the physics, (b) on the non-extension of the one-row argument. Classes B and D remain the live remainder. Audit: docs/audits/2026-09-12-two-row-dominant-block-a6.md.</p>
 <hr>
-<p><strong>Update 2026-09-12 (session graded-binding-sign-convention, PR #7223, bean <code>qou-zlra</code>) — a note on row D of the escape enumeration (fibre-level / higher order in q). Bean stays OPEN.</strong></p>
+<p><strong>Update 2026-09-12 (session graded-binding-sign-convention, <a href="https://github.com/litlfred/qou/pull/7223">PR #7223</a>, bean <a href="../qou-zlra/"><code>qou-zlra</code></a>) — a note on row D of the escape enumeration (fibre-level / higher order in q). Bean stays OPEN.</strong></p>
 <p>Row D was left "live, not attacked". Attacked at Vassiliev type two, on the chain, with the corpus's own functional: it does NOT supply the symmetry term through the live law. <code>QOU.Mass.GradedBindingFunctionalPairTerm</code> (sorry-free): the pair convolution <code>sum_{i&#x3C;j} b_i b_j</code> that carries <code>(N-Z)^2</code> at type two is present in the BARE product for either sign and absent from EVERY product-additive functional (log, -log, alpha log) — and the live binding law is such a functional by owner ruling ("log is the unique map carrying multiplicative to additive"). So under the live law the higher orders in <code>q</code> inherit additivity order by order: the tower does not reopen row D for the chain. Measured: second differences in Z of <code>[h^2] log(tr_free/tr_atom)</code> are 0 at every A = 3..12 (both signs); of the bare <code>[h^2]</code> product they are 4.</p>
 <p>What row D still has, and it is the only live thread this leaves: <code>unified-iterative-correction</code>'s per-BLOCK log <code>ln|tr_lambda(prod (c sigma + d))|</code> is NOT product-additive even on the chain (single-block <code>[h^2] log</code> has nonzero, non-constant second differences in Z for (3,1), (3,2), (4,1); computed signs, mixed). That functional is a different object from the live law (two inequivalent log readings coexist — recorded as a collision, not resolved), and the production accumulator was not scanned (> 300 s at A = 4 here). Row D is therefore narrowed to: the per-block log functional, if the framework means it, is the one place a type-two two-bond correlation survives on the chain. Scope (b) for the live law (invariant <code>additive_census</code> + <code>L_chain_eq_sum_of_intra</code>); scope (a) for the per-block rows (11 shapes, A &#x3C;= 8, UIC-shaped word).</p>
-<p>Also, for <code>qou-eqwg</code>'s open item: there is no non-commutativity inside a generator (transfer matrices commute exactly); the within-generator non-multiplicativity is the two-branch state sum, exercised only when two interface letters share a generator, which the chain never does. Audit: <code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code>.</p>
+<p>Also, for <a href="../qou-eqwg/"><code>qou-eqwg</code></a>'s open item: there is no non-commutativity inside a generator (transfer matrices commute exactly); the within-generator non-multiplicativity is the two-branch state sum, exercised only when two interface letters share a generator, which the chain never does. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-graded-binding-sign-convention.md"><code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code></a>.</p>
 <h2>2026-09-12 (session stalled-agent-takeover) — class B's open "third bond family" is narrowed: the pn letter is an AVERAGE</h2>
 <p>This bean excludes the two derived families at the VALUE level (production letters
 by <code>d &#x3C;= 0</code>; isospin projectors by <code>mu_+ + mu_- = 1</code>) and records as open: <em>"a THIRD
@@ -3769,22 +3769,22 @@ pair of like-pair offsets, whatever their values.</p>
 moving letters above 1. It must break the AVERAGING of the pn letter, or break
 AFFINENESS of the interface law. Those are the only two hypotheses used, and neither
 mentions a numerical value.</p>
-<p>Lean <code>QOU/MassTheory/PnBetweennessBlocksSignMixed.lean</code> (6 decls, sorry-free,
+<p>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PnBetweennessBlocksSignMixed.lean"><code>QOU/MassTheory/PnBetweennessBlocksSignMixed.lean</code></a> (6 decls, sorry-free,
 lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0, zero warnings, axioms
 propext/Classical.choice/Quot.sound only). Probe
-<code>computations/probes/pn_betweenness_blocks_sign_mixed_probe.py</code> 8/8, 70 dps, proton
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pn_betweenness_blocks_sign_mixed_probe.py"><code>computations/probes/pn_betweenness_blocks_sign_mixed_probe.py</code></a> 8/8, 70 dps, proton
 pin, convention D, no float64 — including a CONTROL row showing the pattern becomes
 satisfiable the moment <code>mu_pn</code> is unpinned from the average, which is what
 establishes that the hypothesis and not the values carries the exclusion. Audit
-<code>docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md"><code>docs/audits/2026-09-12-pn-betweenness-blocks-sign-mixed.md</code></a>.</p>
 <p>Scope (b); invariant = strict convexity + affineness. NOT claimed: that no third
 family exists. Magnitude untouched. Composes with the existing
 <code>the_pn_bond_is_an_average_and_cannot_be_extremal_probe</code>, which established the
 ordering <code>L_pp &#x3C; L_pn &#x3C; L_nn</code>; this adds what it means for the <code>b_3 > 0</code> requirement
 specifically, which that probe predates.</p>
-<h2>2026-09-12 — class D order-zero leg: the UIC per-block log measured (<code>qou-zlra</code>, PR #7230)</h2>
+<h2>2026-09-12 — class D order-zero leg: the UIC per-block log measured (<a href="../qou-zlra/"><code>qou-zlra</code></a>, <a href="https://github.com/litlfred/qou/pull/7230">PR #7230</a>)</h2>
 <p>Row D of the escape enumeration asked whether any corpus functional outside the
-product-additive class can carry the two-bond correlation a valley needs. #7223
+product-additive class can carry the two-bond correlation a valley needs. <a href="https://github.com/litlfred/qou/issues/7223">#7223</a>
 closed the additive class by theorem; the ONE functional outside it was
 <code>prop:unified-iterative-correction</code>'s per-block log, unmeasured because the
 production call exceeded 300 s per atom.</p>
@@ -3805,7 +3805,7 @@ all-pairs symmetry curvature <code>L_pp + L_nn - 2 L_pn = +0.0435</code> is posi
 (<code>symmetryCurvature_pos</code>, sorry-free, holds for every q > 1 given
 <code>deltaPN_nonneg</code>), so the additive part makes the symmetric nucleus the LEAST
 bound.</p>
-<p><code>qou-brng</code> STAYS OPEN (rule 13a): the extensive-term coefficient/mechanism is
+<p><a href="./"><code>qou-brng</code></a> STAYS OPEN (rule 13a): the extensive-term coefficient/mechanism is
 untouched by this. What is closed is the order-zero leg of row D, and it closes
 for a DIFFERENT reason than the additive class — the additive class cannot carry
 a pair term at all, whereas this one can and does, but carries the wrong shape
@@ -3816,10 +3816,10 @@ and the wrong sign.</p>
 on saturation grounds. So even a valley found here would have sat on an excluded
 layout.</p>
 <hr>
-<p><strong>2026-09-08 — TOOK OVER qou-qqm4's unanswered target and computed it. The answer is NO: the derived kind-dependent bond weight is real but FAR TOO WEAK.</strong></p>
-<p><strong>Takeover.</strong> <code>qou-qqm4</code> was <code>in-progress</code>, last updated <code>2026-09-07T11:13Z</code>, <strong>16 h stale</strong> against the 3 h threshold, with no response to the target posted on #7000 at 17:09Z. Owner instruction: <em>"take over — No ρ_pp yet."</em></p>
+<p><strong>2026-09-08 — TOOK OVER <a href="../qou-qqm4/">qou-qqm4</a>'s unanswered target and computed it. The answer is NO: the derived kind-dependent bond weight is real but FAR TOO WEAK.</strong></p>
+<p><strong>Takeover.</strong> <a href="../qou-qqm4/"><code>qou-qqm4</code></a> was <code>in-progress</code>, last updated <code>2026-09-07T11:13Z</code>, <strong>16 h stale</strong> against the 3 h threshold, with no response to the target posted on <a href="https://github.com/litlfred/qou/issues/7000">#7000</a> at 17:09Z. Owner instruction: <em>"take over — No ρ_pp yet."</em></p>
 <p><strong>Method — right-to-left, as the rule required.</strong> <code>ρ_pp</code> computed <strong>independently</strong> from the corpus's own derived bond factors and then compared. Nothing inverted from <code>rMeasured</code>.</p>
-<p>Inputs, both from the corpus: <code>bond_pn_kind_order_four_discriminator_probe.py</code>'s exact rational series in <code>ε = q−1</code> (<code>pp = z</code> exactly; <code>pn</code> = the <code>averaged_weighted</code> kind; <code>nn = z′</code>), and <code>CarrierCrossingQuantisation.rMeasured = 950815/1483044</code>. Seeded from <code>Q_50_DIGIT_STR</code>, <strong>not</strong> the float64 <code>q_parameter.Q</code> — the exact defect a sibling fixed in this cone on 2026-09-07 (<code>87bf88379</code>).</p>
+<p>Inputs, both from the corpus: <code>bond_pn_kind_order_four_discriminator_probe.py</code>'s exact rational series in <code>ε = q−1</code> (<code>pp = z</code> exactly; <code>pn</code> = the <code>averaged_weighted</code> kind; <code>nn = z′</code>), and <code>CarrierCrossingQuantisation.rMeasured = 950815/1483044</code>. Seeded from <code>Q_50_DIGIT_STR</code>, <strong>not</strong> the float64 <code>q_parameter.Q</code> — the exact defect a sibling fixed in this cone on 2026-09-07 (<a href="https://github.com/litlfred/qou/commit/87bf88379"><code>87bf88379</code></a>).</p>
 <p><strong>Result — four identifications, and the PRINCIPLED one misses worst:</strong></p>
 <table>
 <thead>
@@ -3855,16 +3855,16 @@ layout.</p>
 <p>against <code>target = 1 + rMeasured = 1.64112393</code>. <strong>B is the principled one</strong> — the binding law is <code>B = E₀·log(tr ratio)</code>, so interface factors multiply in the trace and their <em>logs</em> add; an additive per-pair weight must be a log, not a ratio. Reporting A because it is closest would be selection against the target, which §NO FITTING names.</p>
 <p><strong>And no carrier rescues it.</strong> Scanning every <code>m_pp, m_pn ∈ 1..6</code> (³He = ppn → pairs pp, pn, pn): A's closest miss is <strong>67.9 %</strong> (<em>worse</em> than uniform's 55.98 %); B's is <strong>30.2 %</strong>, at <code>(m_pp, m_pn) = (2,1)</code>. That is reported as a <strong>bound</strong> — "even the best small carrier misses by 30 %" — not as a carrier determination; reading a carrier off the residual is the same fit one level down.</p>
 <p><strong>Verdict: real structurally, insufficient quantitatively.</strong> <code>kind_ratio_not_determined_by_sum</code> stands — a kind-dependent weight <em>does</em> break the integrality that made the exhaustion exhaustive. But the kind-dependence the corpus derives needs <code>ρ_pp ≈ 1.64</code> and delivers 0.72–1.21. The <strong>sign</strong> is right (<code>bond_pp > bond_pn</code>); the magnitude is roughly half what is needed under the most favourable reading and wrong-way under the principled one.</p>
-<p><strong>What this does and does not change.</strong> It does <strong>not</strong> restore <code>no_carrier_reproduces_b3</code> — that exclusion's premise is still derived-false, and #7097's re-scoping stands unaltered. What it removes is the hope that the <em>already-derived</em> kind-dependence closes the three-body gap. So <code>qou-brng</code>'s surviving route now needs a <strong>further</strong> source of per-pair variation beyond the bond kind, or the count channel is not where <code>b₃</code> lives.</p>
-<p>Probe: <code>computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py</code>, 7/7, witness alongside.</p>
+<p><strong>What this does and does not change.</strong> It does <strong>not</strong> restore <code>no_carrier_reproduces_b3</code> — that exclusion's premise is still derived-false, and <a href="https://github.com/litlfred/qou/issues/7097">#7097</a>'s re-scoping stands unaltered. What it removes is the hope that the <em>already-derived</em> kind-dependence closes the three-body gap. So <a href="./"><code>qou-brng</code></a>'s surviving route now needs a <strong>further</strong> source of per-pair variation beyond the bond kind, or the count channel is not where <code>b₃</code> lives.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py"><code>computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py</code></a>, 7/7, witness alongside.</p>
 <p>2026-09-08 (owner): Avenue 2 sharpened — both derived edge sets on main are affine in A, and an affine count can never be a surface term, so the prior question is: what edge set has a BULK at all? Decide by a proved invariant, not a fit; a negative closes Avenue 2 outright. Claimed on branch claude/brng-avenue2-bulk-edge-set-2026-09-08.</p>
 <p>2026-09-08 (Avenue 2 CLOSED over the encoding — branch claude/brng-avenue2-bulk-edge-set-2026-09-08). Invariant: LINEAR LAYOUT. atom_braid_word_3A emits every inter-nucleon letter at generator 3k+2, so the coordination graph of any word it can build (any ordering, any multiplicities) is a subgraph of the path on the ordering. Lean QOU/Mass/LinearLayoutNoBulk.lean (sorry-free, lean-direct exit 0): degree ≤ 2; |E| ≤ n; connected ⇒ the path, |E| = n−1, surface = 2; linearLayout_family_not_hasBulk. Probe linear_layout_no_bulk_probe.py 4/4: all 246 words A=2..8 × all orderings are the path (position-based AND strand-tracked); max-contact 3A−6, complete graph C(A,2) and the sub-affine true packing all violate |E| ≤ A and are inexpressible. Scope-(b): no edge set the encoding can express has a bulk. STILL OPEN (do not close this bean): the extensive term itself — a bulk needs either a different encoding with a DERIVED non-linear strand layout, or an extensive term that is not a coordination count; neither is derived, and choosing a layout to match the surface term would be selection against the target. Audit docs/audits/2026-09-08-linear-layout-no-bulk.md.</p>
-<h2>2026-09-13 (session #7155, main review after 425 commits) — Avenue 2 branch rebased; workplan adjusted</h2>
-<p><strong>State.</strong> PR #7155 (Avenue 2: every expressible edge set is a linear layout ⇒ no bulk) was NOT merged; it sat conflicted on this bean file only. Rebased onto main c9fd78b0ad (union of both bean tails); the only dependency that moved on main is a docstring-only change to <code>mass_at_3A_proper.py</code> (qou-m6gp hyperbolic-branch note), so the probe premise is unchanged — re-run 4/4, witness byte-identical. Three documents on main already cite #7155's result as the current state of this bean (<code>2026-09-08-l2-1ppq-research-program-gaps.md</code> §2 lines 256/268, <code>2026-09-12-dominant-summand-extensive-test.md</code> line 116, cheat-sheet 9b currency block), while the Lean and probe are NOT on main — landing #7155 is the workplan priority for this front, so the citations resolve.</p>
-<p><strong>What landed on main and how it bears here.</strong> (i) The escape enumeration (PR #7181, classes A–D) and its decisions — class C multiplicity sub-extensive (b), class B escapes invariant (2) not (1) (#7204), pn-averaging narrows class B (#7234), class D order-zero leg measured (#7230), dominant-summand channel none/anti-binding at A ≤ 7 (#7200, #7211), Ursell b₃ &#x3C; 0 for every bond triple (#7198). None is an edge-set question inside the encoding; none contradicts or supersedes Avenue 2. The live remainder (classes B and D) lies outside what a coordination-graph invariant can decide. (ii) <strong>Owner ruling qou-ales (2026-09-08): braid words are to be SELECTED by γγ production + confinement SDP at q₀, no census</strong> (steps 1–10 landed). This is the one landing that touches Avenue 2's SCOPE: the invariant was measured on the template encoding <code>atom_braid_word_3A</code>. Structural note, not yet proved: a γγ vertex <code>σᵢσᵢ₊₁⁻¹</code> acts on strand positions i, i+1, i+2, which on the 3A-strand block line lie in at most two CONSECUTIVE blocks, so the position-based linear-layout invariant holds for every γγ-produced word on that line as well — <code>card_edgeFinset_le</code> and <code>linearLayout_family_not_hasBulk</code> apply unchanged. What does NOT transfer automatically is the strand-tracked graph: the template's vertices never migrate a strand across two interfaces (measured, 42/42 words); a γγ-selected word with vertices straddling interfaces could. <strong>New workplan item:</strong> once qou-ales produces selected atom words (step 2 admissibility per nucleus), measure the strand-tracked coordination graph on them and, if linear, state the γγ extension in Lean (a vertex touches ≤ 2 consecutive blocks). Until then Avenue 2 is closed over the template encoding only, as stated.</p>
-<p><strong>Untouched fronts still mine:</strong> qou-gr3t (InteriorMarkov from the Hecke tower; #7153 reports TowerSpan proved from the braid relations — the missing piece), qou-d0qq steps 3–5, qou-8uxw, qou-denm (Kohno 1987 ingestion). No sibling appended to any of them since 2026-09-07.</p>
-<p>2026-09-13: PR #7155 (Avenue 2 — every expressible edge set is a linear layout; a linear layout has no bulk) MERGED to main by rebase (owner: "go"), merge sha 47cbb3153750d1b40d7571a13dad93622a2f66a5. The three main citations of #7155 now resolve. Bean stays OPEN (classes B and D; the γγ-selected-word strand-tracked follow-up).</p>
-<h2>2026-09-12 — one more selection principle excluded, structurally (qou-8urh, PR #7251)</h2>
+<h2>2026-09-13 (session <a href="https://github.com/litlfred/qou/issues/7155">#7155</a>, main review after 425 commits) — Avenue 2 branch rebased; workplan adjusted</h2>
+<p><strong>State.</strong> <a href="https://github.com/litlfred/qou/pull/7155">PR #7155</a> (Avenue 2: every expressible edge set is a linear layout ⇒ no bulk) was NOT merged; it sat conflicted on this bean file only. Rebased onto main c9fd78b0ad (union of both bean tails); the only dependency that moved on main is a docstring-only change to <code>mass_at_3A_proper.py</code> (<a href="../qou-m6gp/">qou-m6gp</a> hyperbolic-branch note), so the probe premise is unchanged — re-run 4/4, witness byte-identical. Three documents on main already cite <a href="https://github.com/litlfred/qou/issues/7155">#7155</a>'s result as the current state of this bean (<code>2026-09-08-l2-1ppq-research-program-gaps.md</code> §2 lines 256/268, <code>2026-09-12-dominant-summand-extensive-test.md</code> line 116, cheat-sheet 9b currency block), while the Lean and probe are NOT on main — landing <a href="https://github.com/litlfred/qou/issues/7155">#7155</a> is the workplan priority for this front, so the citations resolve.</p>
+<p><strong>What landed on main and how it bears here.</strong> (i) The escape enumeration (<a href="https://github.com/litlfred/qou/pull/7181">PR #7181</a>, classes A–D) and its decisions — class C multiplicity sub-extensive (b), class B escapes invariant (2) not (1) (<a href="https://github.com/litlfred/qou/issues/7204">#7204</a>), pn-averaging narrows class B (<a href="https://github.com/litlfred/qou/issues/7234">#7234</a>), class D order-zero leg measured (<a href="https://github.com/litlfred/qou/issues/7230">#7230</a>), dominant-summand channel none/anti-binding at A ≤ 7 (<a href="https://github.com/litlfred/qou/issues/7200">#7200</a>, <a href="https://github.com/litlfred/qou/issues/7211">#7211</a>), Ursell b₃ &#x3C; 0 for every bond triple (<a href="https://github.com/litlfred/qou/issues/7198">#7198</a>). None is an edge-set question inside the encoding; none contradicts or supersedes Avenue 2. The live remainder (classes B and D) lies outside what a coordination-graph invariant can decide. (ii) <strong>Owner ruling <a href="../qou-ales/">qou-ales</a> (2026-09-08): braid words are to be SELECTED by γγ production + confinement SDP at q₀, no census</strong> (steps 1–10 landed). This is the one landing that touches Avenue 2's SCOPE: the invariant was measured on the template encoding <code>atom_braid_word_3A</code>. Structural note, not yet proved: a γγ vertex <code>σᵢσᵢ₊₁⁻¹</code> acts on strand positions i, i+1, i+2, which on the 3A-strand block line lie in at most two CONSECUTIVE blocks, so the position-based linear-layout invariant holds for every γγ-produced word on that line as well — <code>card_edgeFinset_le</code> and <code>linearLayout_family_not_hasBulk</code> apply unchanged. What does NOT transfer automatically is the strand-tracked graph: the template's vertices never migrate a strand across two interfaces (measured, 42/42 words); a γγ-selected word with vertices straddling interfaces could. <strong>New workplan item:</strong> once <a href="../qou-ales/">qou-ales</a> produces selected atom words (step 2 admissibility per nucleus), measure the strand-tracked coordination graph on them and, if linear, state the γγ extension in Lean (a vertex touches ≤ 2 consecutive blocks). Until then Avenue 2 is closed over the template encoding only, as stated.</p>
+<p><strong>Untouched fronts still mine:</strong> <a href="../qou-gr3t/">qou-gr3t</a> (InteriorMarkov from the Hecke tower; <a href="https://github.com/litlfred/qou/issues/7153">#7153</a> reports TowerSpan proved from the braid relations — the missing piece), <a href="../qou-d0qq/">qou-d0qq</a> steps 3–5, <a href="../qou-8uxw/">qou-8uxw</a>, <a href="../qou-denm/">qou-denm</a> (Kohno 1987 ingestion). No sibling appended to any of them since 2026-09-07.</p>
+<p>2026-09-13: <a href="https://github.com/litlfred/qou/pull/7155">PR #7155</a> (Avenue 2 — every expressible edge set is a linear layout; a linear layout has no bulk) MERGED to main by rebase (owner: "go"), merge sha 47cbb3153750d1b40d7571a13dad93622a2f66a5. The three main citations of <a href="https://github.com/litlfred/qou/issues/7155">#7155</a> now resolve. Bean stays OPEN (classes B and D; the γγ-selected-word strand-tracked follow-up).</p>
+<h2>2026-09-12 — one more selection principle excluded, structurally (<a href="../qou-8urh/">qou-8urh</a>, <a href="https://github.com/litlfred/qou/pull/7251">PR #7251</a>)</h2>
 <p>This bean's open target is the linking-vs-self-energy amplitude assignment — why
 the binding multiplier is the mutual (coordination) linking count. A candidate
 that keeps getting reached for is the operator-selection LP's dual: its active
@@ -3882,11 +3882,11 @@ discriminating power lives entirely in the OFF-diagonal Gram (operator overlap),
 and an orthogonal basis has none.</p>
 <p>Measured confirmation, two independent routes:</p>
 <ul>
-<li><code>computations/probes/h6_block_selection_lp_probe.py</code> (pre-existing, H_6): the
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/h6_block_selection_lp_probe.py"><code>computations/probes/h6_block_selection_lp_probe.py</code></a> (pre-existing, H_6): the
 active set is never fewer than 10 of 11 at any reachable target; a controlled
 diagnostic changing only <code>G</code> gives 5-of-6 active for <code>G = diag(t)</code> against
 3-of-6 for a dense PSD <code>G</code>.</li>
-<li><code>computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py</code> (new,
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py"><code>computations/probes/uic_gate_vs_lp_complementary_slackness_probe.py</code></a> (new,
 the k &#x3C;= 4 blocks at 2H and 4He, mp.dps = 70, proton pin, convention D):
 active 9 of 10 at every target for both atoms.</li>
 </ul>
@@ -3902,8 +3902,8 @@ block instance — it needs the cost vector to be a row of the Gram, which holds
 for the identity-containing NF basis and fails for a diagonal one. Measured
 <code>y_0* = 0.0347</code> (2H) and <code>0.0130</code> (4He). Do not quote "the LP's y_0* is zero"
 without naming the basis.</p>
-<p>Audit: <code>docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md</code>. Stays OPEN.</p>
-<h2>2026-09-12 — note from the UIC functional resolution (PR #7237, bean <code>qou-t6be</code>)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md"><code>docs/audits/2026-09-12-uic-gate-primal-lp-hunt.md</code></a>. Stays OPEN.</p>
+<h2>2026-09-12 — note from the UIC functional resolution (<a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a>, bean <a href="../qou-t6be/"><code>qou-t6be</code></a>)</h2>
 <p>Not a step on this bean's open problem; recorded because it changes what a reader
 of <code>unified_iterative_correction</code>'s output is looking at.</p>
 <p>Under the owner's ruling <em>"resolve functionals ... what lean provable"</em>,
@@ -3926,12 +3926,12 @@ gate FORCES <code>B &#x3C; 0</code> for any nucleus and explains the measured A-
 the wrong-signed, A-independent binding that this bean's extensive-term frontier
 is trying to explain is, to that extent, a property of an <strong>undefended selection
 rule</strong> rather than of the nucleus. Whether to keep the gate is an owner call and
-was deliberately NOT taken in #7237 — dropping it moves every binding number by
+was deliberately NOT taken in <a href="https://github.com/litlfred/qou/issues/7237">#7237</a> — dropping it moves every binding number by
 3.4-4.6x on an argument that only refutes a justification (scope-(a), not
 scope-(b)).</p>
 <p><strong>This bean stays OPEN.</strong></p>
-<p>Audit: <code>docs/audits/2026-09-12-uic-functional-resolution.md</code>.</p>
-<p><strong>Cross-reference.</strong> The 2026-09-12 note above (PR #7237) reports that
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-uic-functional-resolution.md"><code>docs/audits/2026-09-12-uic-functional-resolution.md</code></a>.</p>
+<p><strong>Cross-reference.</strong> The 2026-09-12 note above (<a href="https://github.com/litlfred/qou/pull/7237">PR #7237</a>) reports that
 <code>y_0_eq_zero_of_radical</code> makes the LP "price nothing" and that the Pass-2 gate has
 no derivation. That is the same LP reached from the <strong>dual</strong> side; the entry below
 reaches it from the <strong>active-set</strong> side. Neither subsumes the other — <code>y_0*</code> is the
@@ -3946,7 +3946,7 @@ bean, and nothing here touches it."</em></p>
 <p><strong>It is not there.</strong> The active-set cardinality is <code>d - 1</code> whatever the Gram.</p>
 <p><strong>Lean</strong> (sorry-free, <code>lean</code>-direct exit 0, <code>#print axioms</code> = propext /
 Classical.choice / Quot.sound only):
-<code>QOU/MassTheory/LPActiveSetDimension.lean</code> — <code>exists_slack</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/LPActiveSetDimension.lean"><code>QOU/MassTheory/LPActiveSetDimension.lean</code></a> — <code>exists_slack</code>,
 <code>tightSetCard_lt</code>, <code>activeSetCard_lt</code>, <code>activeSetCard_le_pred</code>.</p>
 <p>Complementary slackness gives <code>(G x*)_i = ⟨e_i, Φ*⟩_F</code> with <code>Φ* = Σ_j x*_j e_j</code>,
 so an active index is a basis element Frobenius-orthogonal to the selected
@@ -3973,7 +3973,7 @@ operator. Then</p>
 vector <code>t</code>, nor <code>n_target</code> beyond its non-vanishing, nor any property of <code>G</code>
 beyond invertibility — <strong>in particular not its sparsity</strong>. The active set counts
 the <strong>basis</strong>, not the nucleus. A binding multiplier must depend on the nucleus.</p>
-<p><strong>Measured</strong> (<code>computations/probes/lp_active_set_is_pinned_by_dimension_probe.py</code>,
+<p><strong>Measured</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lp_active_set_is_pinned_by_dimension_probe.py"><code>computations/probes/lp_active_set_is_pinned_by_dimension_probe.py</code></a>,
 all assertions pass). Corpus-derived non-orthogonal basis, no new Markov traces:
 <code>e_S := Σ_{l∈S} P_l</code> over cyclic windows of the H₆ blocks, so
 <code>⟨e_S,e_T⟩ = Σ_{l∈S∩T} tr_M(P_l)</code>. Off-diagonal fraction <strong>0.000 → 1.000</strong>, rank
@@ -4004,7 +4004,7 @@ non-zero net constraint; over any field, so every <code>n</code>, <code>q</code>
 <p><strong>NOT touched, and still this bean's real target:</strong> the extensive term itself
 (a bulk, not a surface); the LP's optimal <strong>value</strong> and <code>y_0*</code> (this is about the
 active set only); the γγ-selected-word strand-tracked follow-up (blocked on
-<code>qou-ales</code> step 2); escape classes B and D of PR #7181. <strong>Bean stays OPEN.</strong></p>
+<a href="../qou-ales/"><code>qou-ales</code></a> step 2); escape classes B and D of <a href="https://github.com/litlfred/qou/pull/7181">PR #7181</a>. <strong>Bean stays OPEN.</strong></p>
 <h2>2026-09-14 — class B: the AVERAGING escape is closed at the corpus's own <code>δ</code></h2>
 <p>The 2026-09-12 entry narrowed class B's remaining escape to two hypotheses —
 break the <strong>averaging</strong> of the pn letter, or break <strong>affineness</strong> of the
@@ -4057,7 +4057,7 @@ hypothesis from a derived quantity rather than assuming it. <strong>NOT claimed:
 no third bond family exists, that class B is excluded, or anything about
 <strong>magnitude</strong> — <em>"what derived object puts <code>b_pn</code> more than 5× below both
 like-species bonds"</em> is untouched and is still this bean's real target.</p>
-<p>Probe: <code>computations/probes/pn_averaging_weight_is_derived_probe.py</code>, all
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pn_averaging_weight_is_derived_probe.py"><code>computations/probes/pn_averaging_weight_is_derived_probe.py</code></a>, all
 assertions pass, 70 dps, proton pin, convention D, no float64.</p>
 <h2>2026-09-14 — class B: multiplicity BREAKS affineness, and still cannot make pn extremal</h2>
 <p>The affineness half of class B's remaining escape. <strong>The escape is real. It does
@@ -4076,7 +4076,7 @@ pattern needs <code>μ_pn</code> to be the strict <strong>MAXIMUM</strong>, and 
 <p><strong>Why — the invariant.</strong> The pn letter sits at the spectral <strong>balance point</strong>. At
 <code>d = −h/2</code> exactly, <code>(d+q) + (d−q⁻¹) = 0</code>: the two eigenvalue magnitudes coincide
 at <code>[2]_q/2</code>. The corpus's <code>bring_color_weighted</code> letter is displaced from it by
-exactly <code>h·δ/4 = 7.190163e-05</code> — the number <code>pyhecke/constants.py</code> records in its
+exactly <code>h·δ/4 = 7.190163e-05</code> — the number <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/constants.py"><code>pyhecke/constants.py</code></a> records in its
 own convention note. So</p>
 <table>
 <thead>
@@ -4108,9 +4108,9 @@ own convention note. So</p>
 <code>m = 200</code>: <strong>1.10840</strong> (pp), <strong>1.00549</strong> (pn), <strong>1.10225</strong> (nn), against
 <code>q = 1.10998</code> and <code>[2]_q/2 = 1.00545</code>.</p>
 <p>The gap is closed-form: <code>q/([2]_q/2) = 2q²/(q²+1) = 1 + tanh(ln q)</code> — exactly
-<strong><code>1 + δ_CP</code></strong>, the crossing discriminant <code>qou-hjs8</code> proved θ-free and
+<strong><code>1 + δ_CP</code></strong>, the crossing discriminant <a href="../qou-hjs8/"><code>qou-hjs8</code></a> proved θ-free and
 <code>QOU.Braiding.em_strong_ratio_tanh</code> already carries.</p>
-<p><strong>Lean</strong> <code>QOU/MassTheory/PnBalancePointSpectralGap.lean</code>, 7 declarations,
+<p><strong>Lean</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PnBalancePointSpectralGap.lean"><code>QOU/MassTheory/PnBalancePointSpectralGap.lean</code></a>, 7 declarations,
 sorry-free, <code>lean</code>-direct exit 0, <code>#print axioms</code> = propext / Classical.choice /
 Quot.sound only.</p>
 <p><strong>Scope (b)</strong> asymptotically; invariant = AM-GM on the two Hecke eigenvalues,
@@ -4127,7 +4127,7 @@ evaluated at <code>k = 12</code>.</strong></p>
 <p><code>qbeta_class_b_nonsigndefinite_bond_probe</code> computes
 <code>a_A^eff(k,m) = E₀·δ(m)·k/4</code>, and its own constant reads
 <code>K_DEGREES = (2, 12)  # chain and close-packed</code>.
-<code>QOU.Mass.LinearLayoutNoBulk</code> (sorry-free, merged <strong>PR #7155</strong>) proves the
+<code>QOU.Mass.LinearLayoutNoBulk</code> (sorry-free, merged <strong><a href="https://github.com/litlfred/qou/pull/7155">PR #7155</a></strong>) proves the
 encoding <strong>cannot express degree 12</strong> — its docstring names the case: <em>"the
 max-contact packing (degree up to 12) and the complete graph (degree <code>n−1</code>) are
 not linear-layout graphs"</em>. <code>atom_braid_word_3A</code> emits every inter-nucleon letter
@@ -4178,7 +4178,7 @@ probe's formula is exactly right. The retracted claim flattered the framework;
 the surviving one does not.</p>
 <h3>Inherited scope limit — load-bearing</h3>
 <p><code>LinearLayoutNoBulk</code> is closed over the <strong>template</strong> encoding
-<code>atom_braid_word_3A</code> only. The γγ-selected words of owner ruling <code>qou-ales</code> have
+<code>atom_braid_word_3A</code> only. The γγ-selected words of owner ruling <a href="../qou-ales/"><code>qou-ales</code></a> have
 <strong>not</strong> been measured strand-tracked, and that is this bean's existing open
 workplan item. If such a word expresses a higher degree, the 4.0× could return.</p>
 <p><strong>Scope: a correction to a quoted figure.</strong> No derivation, bond factor or formula
@@ -4186,7 +4186,7 @@ changes. It makes the gap <strong>wider</strong>. NOT claimed: that <code>k = 2<
 physical model (<code>bondSum_wellMixed</code> is a mean-field model by its own docstring
 and a chain is not well-mixed); that the magnitude is closed, narrowed or
 reopened; that any bond family is excluded. <strong>Bean stays OPEN.</strong></p>
-<p>Probe: <code>computations/qbeta/qbeta_magnitude_at_the_expressible_degree_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_magnitude_at_the_expressible_degree_probe.py"><code>computations/qbeta/qbeta_magnitude_at_the_expressible_degree_probe.py</code></a>.</p>
 <h2>The amplitude: what is proved, what is open, where it enters (2026-09-14)</h2>
 <p>Answering the owner's question — <em>"what are properties/constraints of amplitude?
 where is it emerging in canonical derivation/cheat sheet for mass/binding?"</em> —
@@ -4327,12 +4327,12 @@ q-dimension is exactly cusp-factor-absent vs cusp-factor-present. That is this b
 <code>a_A^eff = E0 * delta * k / 4</code>. At the only degree the layout can express (<code>k = 2</code>, the
 chain, <code>LinearLayoutNoBulk</code> degree &#x3C;= 2) this gives <strong>0.9938185348 MeV against the SEMF
 <code>a_A = 23.7 MeV</code> — 23.8474x short</strong>, and at the canonical multiplicity m = 1 the sign is
-wrong (-0.045993397 MeV). PR #7373.</p>
+wrong (-0.045993397 MeV). <a href="https://github.com/litlfred/qou/pull/7373">PR #7373</a>.</p>
 <p>So the amplitude's ASSIGNMENT is forced and proved; its MAGNITUDE is short by 23.8x at
 the expressible degree. Those are the two halves of this bean, and only the first is done.</p>
 <h2>2026-09-14 — the ideal-Fermi-gas lead, evaluated and NEGATIVE</h2>
 <p>A corpus-grep sweep of this front surfaced the one lead with <strong>no corpus
-trace</strong>, from <code>library/arxiv-nucl-th-0507064v2</code> (Horowitz–Schwenk, low-density
+trace</strong>, from <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-nucl-th-0507064v2"><code>library/arxiv-nucl-th-0507064v2</code></a> (Horowitz–Schwenk, low-density
 neutron matter): <em>"for the ideal Fermi gas <code>b^(3)_n = 3^{-5/2} = 0.06</code>"</em> —
 positive, from exchange statistics alone, with <strong>no pair interaction at all</strong>.
 Since every corpus mechanism for <code>b₃</code> is a bond object and
@@ -4340,7 +4340,7 @@ Since every corpus mechanism for <code>b₃</code> is a bond object and
 contribution is invisible to it. It looked like a live escape.</p>
 <p><strong>It is not, and the reason is worth more than the lead: the two <code>b₃</code> are in
 opposite sign conventions.</strong> Derived in
-<code>computations/audits/b3_ideal_fermi_gas_lead_evaluation_probe.py</code> (8/8):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/b3_ideal_fermi_gas_lead_evaluation_probe.py"><code>computations/audits/b3_ideal_fermi_gas_lead_evaluation_probe.py</code></a> (8/8):</p>
 <ul>
 <li>the classical cluster integral is <code>b₃^cluster ∝ +∫φᵀ₃</code>, so it carries the
 sign of <code>+φᵀ₃</code>;</li>
@@ -4372,34 +4372,34 @@ analogue is a <em>third</em> class-C channel is open and is not settled.</p>
 as evaluated-and-negative so the next agent who greps <code>nucl-th-0507064</code> does
 not re-open it. The two routes the same sweep found genuinely live are
 unchanged — the γγ-selected word's <strong>strand-tracked</strong> coordination graph
-(blocked on <code>qou-ales</code> step 2) and <code>qou-2ss0</code>'s <strong>superlinearity</strong> question.</p>
+(blocked on <a href="../qou-ales/"><code>qou-ales</code></a> step 2) and <a href="../qou-2ss0/"><code>qou-2ss0</code></a>'s <strong>superlinearity</strong> question.</p>
 <p>Section 1 of the probe also re-derives the corpus identity exactly over ℚ:
 <code>Δ³W = +φᵀ₃</code>, collapsing on a chain to <code>g₀₁·g₁₂</code>, matching <code>b3corpus_chain</code>.</p>
-<p>PR #7375. <code>mpmath</code> dps 60 + <code>Fraction</code>; no float anywhere.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7375">PR #7375</a>. <code>mpmath</code> dps 60 + <code>Fraction</code>; no float anywhere.</p>
 <h3>Cross-link (2026-10-11)</h3>
 <p>the p-n interface factor's canonicity is conditional — <code>pn_averaging_unique</code> is sorry-free but carries <code>BarInvariant</code> as an instance hypothesis, which the canonical convention fails. Record: <a href="../../docs/audits/2026-10-11-atom-word-provenance.md"><code>2026-10-11-atom-word-provenance.md</code></a>.</p>
-<h2>2026-11-15 — salvage of three stalled PRs onto today's main (#7407, #6358, #7216)</h2>
-<p>Owner pick on the qou-brng card (2026-11-15 11:33Z): "Both, salvage then Lean".
+<h2>2026-11-15 — salvage of three stalled PRs onto today's main (<a href="https://github.com/litlfred/qou/issues/7407">#7407</a>, <a href="https://github.com/litlfred/qou/issues/6358">#6358</a>, <a href="https://github.com/litlfred/qou/issues/7216">#7216</a>)</h2>
+<p>Owner pick on the <a href="./">qou-brng</a> card (2026-11-15 11:33Z): "Both, salvage then Lean".
 The three PRs sat 2587–6621 commits behind main and two conflicted, so their
 files are carried onto one branch from main and each claim re-run there. The
 claims are the PRs' own, unchanged; this note records only the re-verification.</p>
 <ul>
-<li><strong>#7407</strong> — <code>computations/probes/bar_anomaly_of_the_two_amplitudes_probe.py</code>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7407">#7407</a></strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bar_anomaly_of_the_two_amplitudes_probe.py"><code>computations/probes/bar_anomaly_of_the_two_amplitudes_probe.py</code></a>
 (sympy, exact). Re-run on main: <strong>12/12</strong>. Survives as stated in its own
 body: ω(1/ħ_q²) = q² matches the Ocneanu framing quantum a_N = q^N at N = 2
 and no other N, plus the naming bridge between <code>markovZ_bar_weight</code> (q⁻⁴) and
 <code>markov_framing_ratio_eq</code> (a² = q⁴). Its four retractions R1–R4 stand; every
 cited corpus site still exists (now under <code>folio/</code>). Residual (ii) is NOT
 closed by it.</li>
-<li><strong>#6358</strong> — <code>computations/probes/nf_bond_count_injectivity_probe.py</code> +
+<li><strong><a href="https://github.com/litlfred/qou/issues/6358">#6358</a></strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nf_bond_count_injectivity_probe.py"><code>computations/probes/nf_bond_count_injectivity_probe.py</code></a> +
 witness (exact, <code>Fraction</code>). Re-run on main: 222 configurations, <strong>0
 normal-form collisions</strong> against 115 grade-shape collisions; 4/4 witness
 assertions. Scope-(a) positive on the swept sample, not a proof of
 injectivity. The committed witness is kept as authored (a re-run here
 recorded a thinner environment block, so it was not substituted).</li>
-<li><strong>#7216</strong> — <code>QOU/Hecke/BondCutSymmetryFibreTower.lean</code> and
+<li><strong><a href="https://github.com/litlfred/qou/issues/7216">#7216</a></strong> — <code>QOU/Hecke/BondCutSymmetryFibreTower.lean</code> and
 <code>…FibreTowerBound.lean</code>, moved from <code>content/</code> to <code>folio/</code> unchanged, plus
-<code>computations/qbeta/qbeta_class_d_fibre_tower_probe.py</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_class_d_fibre_tower_probe.py"><code>computations/qbeta/qbeta_class_d_fibre_tower_probe.py</code></a>.
 <code>lean-direct-cone.sh QOU.Hecke.BondCutSymmetryFibreTowerBound -B</code>: 4/4
 modules rebuilt from source, exit 0; <code>#print axioms</code> on all 28 theorems:
 ⊆ {propext, Classical.choice, Quot.sound}, no sorryAx. Probe: <strong>28/28</strong>.
@@ -4412,18 +4412,18 @@ hypothesis, never as a number.</li>
 (a vertex σᵢσᵢ₊₁⁻¹ touches ≤ 2 consecutive blocks, so LinearLayoutNoBulk
 extends to γγ-selected words).</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-17 sibling sweep</h2>
 <p>Residual (ii) work in CuspFactorBarAnomaly.lean from a sibling session. Left: verify, decide whether it closes residual (ii).
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
-<h2>2026-11-19 — #7418 ported as #8522</h2>
-<p>PR #7418 (single-crossing chain factorizes; R12 reduces the b₃ cross term to <code>TowerSpan</code>) was 2311 commits behind main and is closed as superseded by #8522, which carries its Lean file, two probes and audit onto main. Re-verified there: lean-direct exit 0, 18 theorems with no sorryAx, both probes 6/6. A scope note marks R11 as measured on the superseded <code>atom_braid_word_3A</code>. Residual (ii) is unchanged and still open; the bean stays open.</p>
+<h2>2026-11-19 — <a href="https://github.com/litlfred/qou/issues/7418">#7418</a> ported as <a href="https://github.com/litlfred/qou/issues/8522">#8522</a></h2>
+<p><a href="https://github.com/litlfred/qou/pull/7418">PR #7418</a> (single-crossing chain factorizes; R12 reduces the b₃ cross term to <code>TowerSpan</code>) was 2311 commits behind main and is closed as superseded by <a href="https://github.com/litlfred/qou/issues/8522">#8522</a>, which carries its Lean file, two probes and audit onto main. Re-verified there: lean-direct exit 0, 18 theorems with no sorryAx, both probes 6/6. A scope note marks R11 as measured on the superseded <code>atom_braid_word_3A</code>. Residual (ii) is unchanged and still open; the bean stays open.</p>
 <h2>2026-11-20 -- the 2026-11-17 hand-off is a DANGLING POINTER</h2>
 <p>The 2026-11-17 sibling-sweep entry reads <em>"Residual (ii) work in
 CuspFactorBarAnomaly.lean from a sibling session. Left: verify, decide whether
 it closes residual (ii). Source session archived; work not lost."</em></p>
 <p><strong><code>CuspFactorBarAnomaly.lean</code> cannot be found.</strong> Measured on <code>main</code>
-<code>3351b995222</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/3351b995222"><code>3351b995222</code></a>:</p>
 <ul>
 <li>absent from the tracked tree -- <code>git ls-files | grep -i cuspfactor</code> is empty,
 and no file matching <code>CuspFactor*</code> exists under any path;</li>
@@ -4440,7 +4440,7 @@ anywhere in the corpus, and not in this clone's fetched history</em> -- not "it
 never existed". But from here the hand-off is unactionable as written: there is
 nothing to verify. <strong>"Work not lost" is not supported by anything checkable.</strong></p>
 <p>Whoever resumes this should either produce the branch the file is on, or treat
-residual (ii) as untouched since #8522 -- which is what the 2026-11-19 entry
+residual (ii) as untouched since <a href="https://github.com/litlfred/qou/issues/8522">#8522</a> -- which is what the 2026-11-19 entry
 already says in its own last line ("Residual (ii) is unchanged and still
 open").</p>
 <h3>Residual (ii) restated, so the next agent does not have to reconstruct it</h3>
@@ -4462,7 +4462,7 @@ TITLE is suspect numerology with the volume-defect route refuted. So the title
 and the live question point in different directions; the live one is the
 assignment, not the fraction.</p>
 <h2>2026-11-20 — residual (ii): the cusp pole is CLASSICAL, so the contrast (ii) rests on is absent there</h2>
-<p><code>c7b86194191</code>, <code>computations/probes/lw_cusp_pole_is_classical_probe.py</code>, 7/7 exact checks over ℚ. Scope (a); no witness, wires nothing, moves no number, <strong>no empirical input of any kind</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/c7b86194191"><code>c7b86194191</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lw_cusp_pole_is_classical_probe.py"><code>computations/probes/lw_cusp_pole_is_classical_probe.py</code></a>, 7/7 exact checks over ℚ. Scope (a); no witness, wires nothing, moves no number, <strong>no empirical input of any kind</strong>.</p>
 <p>Writing ℏ = ℏ_q = 1 − q⁻¹ and expanding the mass multiplier as a Laurent series in ℏ about 0:</p>
 <pre><code>lw/ℏ_q² = (5/2)·ℏ⁻² + 0·ℏ⁻¹ + 3 + 3ℏ + (15/4)ℏ² + …
 </code></pre>
@@ -4474,10 +4474,10 @@ assignment, not the fraction.</p>
 <p>Precision note on the bean's own wording: it describes <code>lw/ℏ_q²</code> as <em>"an order-2 pole with residue <code>lw</code>"</em>. The ℏ⁻² coefficient is <strong>lw(1)</strong>, not lw(q), and there is no ℏ⁻¹ term. Both readings of "residue" are defensible in loose usage; the precise statement is the one above.</p>
 <p><strong>NOT a derivation of (ii).</strong> Why binding is a count while mass is a q-dimension sum is untouched and remains the live half. Does not touch this bean's TITLE claim (saturated fraction = ℏ_q²), which AGENTS.md records as suspect numerology with the volume-defect route refuted.</p>
 <p><strong>A hypothesis the corpus-grep killed before any work went into it — recorded so it is not retried.</strong> <em>Self-linking requires a framing while mutual linking does not, so the self channel might carry a framing anomaly and the mutual one cannot.</em> <code>lw_is_framing_independent_probe.py</code> already refutes it: <code>lw</code> is not writhe-valued, not self-linking-valued, <strong>not diagrammatic at all</strong> — signature <code>(q, q_inv=None) -> mpf</code>, no knot, no diagram, no framing. This is the §4 reframing this bean already records as <em>"A reframing, NOT an answer"</em>; the probe above is the next step on the same object, asking what the cusp factor actually multiplies given that <code>lw</code> is a q-dimension sum.</p>
-<p>Also noticed while gating the refresh and not pursued: <code>computations/probes/framed_vs_writhe_normalised_bonds_probe.py</code> exists and refreshed provenance-only. It is on the framed-vs-writhe axis and may already bound part of the above; not read.</p>
-<p><strong>The §8 author decision is now in trigger range.</strong> <code>docs/audits/2026-08-30-self-crossing-invariance-gate.md</code> §8 frames rename <code>lw</code> / restate this bean's question / do nothing, recommending <em>"do nothing now, restate when the arc is next worked"</em>. The arc is being worked, so the trigger is met — but the restatement is an author call about research framing and is being put to the owner with a card rather than taken.</p>
+<p>Also noticed while gating the refresh and not pursued: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/framed_vs_writhe_normalised_bonds_probe.py"><code>computations/probes/framed_vs_writhe_normalised_bonds_probe.py</code></a> exists and refreshed provenance-only. It is on the framed-vs-writhe axis and may already bound part of the above; not read.</p>
+<p><strong>The §8 author decision is now in trigger range.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-self-crossing-invariance-gate.md"><code>docs/audits/2026-08-30-self-crossing-invariance-gate.md</code></a> §8 frames rename <code>lw</code> / restate this bean's question / do nothing, recommending <em>"do nothing now, restate when the arc is next worked"</em>. The arc is being worked, so the trigger is met — but the restatement is an author call about research framing and is being put to the owner with a card rather than taken.</p>
 <h2>2026-11-20 — OWNER-SELECTED RESTATEMENT of residual (ii): the provenance asymmetry. D collapses into B.</h2>
-<p><code>cd202d5190c</code>, same probe extended, <strong>11/11</strong> exact checks over ℚ(q), exit 0. The owner was offered the §8 fork and selected <strong>both</strong> B (<em>restate as Wedderburn-vs-topology</em>) and D (<em>restate to the regular part</em>), asking what separates them. The measurement answers that: <strong>they are not alternatives — D is evidence for B.</strong></p>
+<p><a href="https://github.com/litlfred/qou/commit/cd202d5190c"><code>cd202d5190c</code></a>, same probe extended, <strong>11/11</strong> exact checks over ℚ(q), exit 0. The owner was offered the §8 fork and selected <strong>both</strong> B (<em>restate as Wedderburn-vs-topology</em>) and D (<em>restate to the regular part</em>), asking what separates them. The measurement answers that: <strong>they are not alternatives — D is evidence for B.</strong></p>
 <p><strong>What the two options located differently.</strong> B puts the question on <em>provenance</em>: why does the mass multiplier come from the Wedderburn spectrum while the binding multiplier comes from crossing topology? D puts it on <em>location inside one object</em>: given the pole is classical, the asymmetry must live in the regular tail <code>3 + 3ℏ + (15/4)ℏ²</code>. D presupposes the cusp factor's attachment is the thing to explain; B says the attachment is not the issue.</p>
 <p><strong>The measurement. Both pieces of the split count partitions of 4:</strong></p>
 <pre><code>lw/ℏ_q²  =  (Σ_{λ⊢4} dim V_λ)/4 · ℏ_q⁻²  +  (#{λ⊢4 : dim V_λ > 1})/4 · (q+1)²
@@ -4502,7 +4502,7 @@ assignment, not the fraction.</p>
 <p><strong>Convention is load-bearing.</strong> <code>dim_q</code> is the <strong>symmetric</strong> convention, verified in-probe against <code>lw</code>'s recorded closed form (A0). The fake-degree convention gives <code>(1/4)Σ dim_q = 3q²/4 + q/2 + 5/4</code>, a different function, and would silently change every number here — cf. the AGENTS.md note that <code>dim_q</code> alone is ambiguous.</p>
 <p><strong>Still NOT a derivation.</strong> The restatement sharpens the question; it does not answer it. The provenance asymmetry is the live open item, and this bean's TITLE claim (saturated fraction = ℏ_q²) is untouched and remains suspect numerology per AGENTS.md.</p>
 <h3>2026-11-20 — the restatement is now FORMALIZED (Lean, sorry-free)</h3>
-<p><code>2615f1c746a</code>, <a href="../../folio/quantum-observable-universe/lean/QOU/Mass/LinkingWeightWedderburn.lean"><code>QOU/Mass/LinkingWeightWedderburn.lean</code></a> — 150 lines, 10 theorems, lean-direct <strong>exit 0</strong> against the real import cone with <code>-DautoImplicit=false -s 65536</code>; <code>#print axioms</code> on all six substantive theorems gives only <code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>. <code>check-sidecars</code> reports it <code>[library Lean — no ℝ, generic OK]</code>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/2615f1c746a"><code>2615f1c746a</code></a>, <a href="../../folio/quantum-observable-universe/lean/QOU/Mass/LinkingWeightWedderburn.lean"><code>QOU/Mass/LinkingWeightWedderburn.lean</code></a> — 150 lines, 10 theorems, lean-direct <strong>exit 0</strong> against the real import cone with <code>-DautoImplicit=false -s 65536</code>; <code>#print axioms</code> on all six substantive theorems gives only <code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>. <code>check-sidecars</code> reports it <code>[library Lean — no ℝ, generic OK]</code>.</p>
 <p><strong>The gap it closes.</strong> <code>QOU.Mass.BindingMassRung</code> carries the whole rung dichotomy with <code>lw</code> as an <strong>opaque real parameter</strong> — its docstring says only <em>"lw = linking_weight, O(1) at the classical point"</em>. Nothing in Lean said what <code>lw</code> is, even though <code>lw_is_framing_independent_probe.py</code> had established it is the normalised quantum-dimension sum. The new file is additive: it does not touch <code>BindingMassRung</code>.</p>
 <table>
 <thead>
@@ -4551,29 +4551,29 @@ assignment, not the fraction.</p>
 <p><strong>Self-audit against the anti-laundering rules.</strong> No declaration concludes <code>: True</code>, none is <code>rfl</code> on a tautology, there is no <code>axiom</code>, no <code>native_decide</code>, and no conditional class. Each theorem is falsifiable: perturb any <code>m_λ</code>, either <code>10</code> or <code>3</code>, or the convention, and it fails.</p>
 <p><strong>What it still does NOT do.</strong> It does not derive residual (ii) — the provenance asymmetry restated above is untouched — and it does not touch this bean's TITLE claim (saturated fraction = ℏ_q²). The <code>n ∈ {2,4}</code> trap is recorded in the docstring so the split is not carried up a tower.</p>
 <h2>2026-11-23 — main sync (binding-leftovers thread)</h2>
-<p>Checked what landed (#9053, #9078, #9108, #9120). The ²H/³H/³He redo on the ruled γγ chain is done (#9053): every chain unbinds for every A ≥ 2 and q > 1, scope (b), proved in <code>QOU/Mass/LightNucleiGGChainSign.lean</code>. ⁴He all-pairs unbinds on (1, q*), q* ≈ 1.49 (#9078). The ²H six-strand word was computed exactly there, which covers the H₆ free-vs-bound deuteron difference: B_diff −0.77 keV (pn order), −1.34 keV (np) against AME 2224.6.
+<p>Checked what landed (<a href="https://github.com/litlfred/qou/issues/9053">#9053</a>, <a href="https://github.com/litlfred/qou/issues/9078">#9078</a>, <a href="https://github.com/litlfred/qou/issues/9108">#9108</a>, <a href="https://github.com/litlfred/qou/issues/9120">#9120</a>). The ²H/³H/³He redo on the ruled γγ chain is done (<a href="https://github.com/litlfred/qou/issues/9053">#9053</a>): every chain unbinds for every A ≥ 2 and q > 1, scope (b), proved in <code>QOU/Mass/LightNucleiGGChainSign.lean</code>. ⁴He all-pairs unbinds on (1, q*), q* ≈ 1.49 (<a href="https://github.com/litlfred/qou/issues/9078">#9078</a>). The ²H six-strand word was computed exactly there, which covers the H₆ free-vs-bound deuteron difference: B_diff −0.77 keV (pn order), −1.34 keV (np) against AME 2224.6.
 Residual (ii), why the binding count channel is a bare integer while the mass channel keeps lw, is NOT touched by any of these. It stays open math. The new γγ results sharpen it: the bound-state trace now exceeds the free one, so the open question also includes where binding comes from at all on the ruled word.</p>
-<h2>2026-11-27 — C2: the classical part of the RULED LOG law is a merge count (PR #9467)</h2>
+<h2>2026-11-27 — C2: the classical part of the RULED LOG law is a merge count (<a href="https://github.com/litlfred/qou/pull/9467">PR #9467</a>)</h2>
 <p><code>QOU/MassTheory/ClassicalLogBindingCycleCount.lean</code> (sorry-free): at q = 1, B = E0 ln2 (c_free − c_atom). Consequences: (i) the γγ-cheapest bond V³ (and the nucleon V³) is classically trivial, so it merges 0 components and the selected deuteron's binding is a pure q-deformation (keV), the structural cause of the −99.7 %; pure-junction bonds merge 0 or 2 (parity). (ii) Ceiling: at most 3A−1 merges, per-nucleon &#x3C; E0 ln 8. (iii) Cayley subadditivity gives a product-assembled classical b3 ≤ 0 under the log law; classical b3 ∈ E0 ln2·ℤ (S2 of the 2026-09-07 plan). Scorecard only: peak B/A ≈ E0 ln 8 (56Fe −0.005 %), post-hoc and E0-chart dependent (1 %), heavy nuclei exceed the finite-A ceiling by ~1 merge; not used. Probe 4/4, audit docs/audits/2026-11-27-classical-log-binding-cycle-count.md. Open: ceiling at q0; bond selection (owner); genuinely three-body permutations. Bean stays open.</p>
-<h2>2026-11-27 — C2 part 2: the merge ceiling at q0, and reading 3 caps the merges (PR #9526)</h2>
-<p>At q0, on every γγ bond word measured, the ceiling holds by a wide margin: max −ln r = 2.56 merge units at A = 2 (ceiling 5, all 5334 six-strand words, corpus 408/14 pass count reproduced, independent Schur–Weyl trace agrees) and 2.47 at A = 3 (ceiling 8, 1360 nine-strand words of length ≤ 4). Every passing word merges exactly 2 at both A. At A = 2 that cap is a theorem at q = 1: <code>QOU/MassTheory/ClassicalReading3MergeBound.lean</code> (sorry-free) proves top-level classical reading 3 ⇒ n+1 ≤ 2^c, so merges ≤ n − ⌈log2(n+1)⌉ (sharp for n ≤ 30, computed). At A = 3, 120 four-merge words pass classically and all fail at q0. If the q0 cap stays 2 for all A, this bond class cannot give an extensive term (scope a, measured not proved). Open: the cap at A = 4 (12 strands, PR #9474 TL engine); bond selection (owner card); three-body permutations. Audit docs/audits/2026-11-27-binding-ceiling-at-q0.md. Bean stays open.</p>
-<p><strong>2026-11-27 18:05Z correction + card.</strong> The q0 merge cap is NOT 2 for every A: at A = 4 (12 strands) V2V3V4V8 merges 4 and passes reading 3, −ln r = 2.8101 (4.05 merge units). Audit and PR #9526 corrected; full A = 4 run (1392 words) in progress. Bond-selection card revised: recommended option is now "keep cheapest γγ bond" (the deuteron −99.7 % stays the recorded, unfitted result; a new rule needs its own derivation). Proceeding on it per the owner's standing pick; nothing re-scored.</p>
-<p><strong>2026-11-27, C2 front D (PR #9590, head b9719303ebb).</strong> <code>ClassicalReading3MergeBound</code> now proves the bound <code>n − ⌈log₂(n+1)⌉</code> sharp for EVERY <code>n</code>, sorry-free. <code>max_merges_eq</code>: the binary lengths <code>n+1−2^d, 2^(d−1), …, 1</code> satisfy top-level classical reading 3. All-levels version: <code>exists_allLevels_clog</code> + <code>clog_le_of_allLevels</code> (the binary layout passes at every level <code>m ≤ n</code>). This replaces "computed for n ≤ 30 / n ≤ 9". Not derived: the E_{n→m} → label-restriction model and the character → a_k bridge (cited). It bounds the classical merge count only; the extensive-term coefficient stays open. Bean stays open.</p>
-<h2>2026-11-27 — C2 front C: bond-selection rule search (PR #9622)</h2>
-<p>Six corpus rules applied to the passing γγ bond words (probe <code>bond_selection_rules</code>, 6/6; audit <code>docs/audits/2026-11-27-bond-selection-rule-search.md</code>). Whole-word linking neutrality / pure zero-linking pick V(s)^3 per junction at A = 2, 3, 4 under both cost functions (merges 0, keV; ²H −99.7 %). Unrestricted FrobeniusSelected picks V2V3 (A = 2) and V2V3V4 (A = 3); these telescope to single crossings σ₂σ₄⁻¹ / σ₂σ₅⁻¹ (Lean <code>GammaGammaVertexTelescope</code>, sorry-free), and at A = 2 one merge is inside a nucleon. It coincides with "cheapest that merges" everywhere, so V2V3 needs no merge clause. Card-1 junction-only rule is cost-dependent (written: V(2)^3; reduced: V1V2V1V2, unbinds) and gives a 69-way tie at A = 3. Measured: no passing merging word is linking-neutral (0/362, 0/97). Recommendation (judgement): extend linking neutrality to bonds; needs an owner ruling (2026-11-25 clause iv). Note: "cheapest γγ bond" has been used for both V2V3 (R1) and V(2)^3 (R2). Bean stays open.</p>
-<h2>2026-11-27 — C2 front A: three-nucleon bond words that are not pair products (PR #9587)</h2>
+<h2>2026-11-27 — C2 part 2: the merge ceiling at q0, and reading 3 caps the merges (<a href="https://github.com/litlfred/qou/pull/9526">PR #9526</a>)</h2>
+<p>At q0, on every γγ bond word measured, the ceiling holds by a wide margin: max −ln r = 2.56 merge units at A = 2 (ceiling 5, all 5334 six-strand words, corpus 408/14 pass count reproduced, independent Schur–Weyl trace agrees) and 2.47 at A = 3 (ceiling 8, 1360 nine-strand words of length ≤ 4). Every passing word merges exactly 2 at both A. At A = 2 that cap is a theorem at q = 1: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalReading3MergeBound.lean"><code>QOU/MassTheory/ClassicalReading3MergeBound.lean</code></a> (sorry-free) proves top-level classical reading 3 ⇒ n+1 ≤ 2^c, so merges ≤ n − ⌈log2(n+1)⌉ (sharp for n ≤ 30, computed). At A = 3, 120 four-merge words pass classically and all fail at q0. If the q0 cap stays 2 for all A, this bond class cannot give an extensive term (scope a, measured not proved). Open: the cap at A = 4 (12 strands, <a href="https://github.com/litlfred/qou/pull/9474">PR #9474</a> TL engine); bond selection (owner card); three-body permutations. Audit docs/audits/2026-11-27-binding-ceiling-at-q0.md. Bean stays open.</p>
+<p><strong>2026-11-27 18:05Z correction + card.</strong> The q0 merge cap is NOT 2 for every A: at A = 4 (12 strands) V2V3V4V8 merges 4 and passes reading 3, −ln r = 2.8101 (4.05 merge units). Audit and <a href="https://github.com/litlfred/qou/pull/9526">PR #9526</a> corrected; full A = 4 run (1392 words) in progress. Bond-selection card revised: recommended option is now "keep cheapest γγ bond" (the deuteron −99.7 % stays the recorded, unfitted result; a new rule needs its own derivation). Proceeding on it per the owner's standing pick; nothing re-scored.</p>
+<p><strong>2026-11-27, C2 front D (<a href="https://github.com/litlfred/qou/pull/9590">PR #9590</a>, head b9719303ebb).</strong> <code>ClassicalReading3MergeBound</code> now proves the bound <code>n − ⌈log₂(n+1)⌉</code> sharp for EVERY <code>n</code>, sorry-free. <code>max_merges_eq</code>: the binary lengths <code>n+1−2^d, 2^(d−1), …, 1</code> satisfy top-level classical reading 3. All-levels version: <code>exists_allLevels_clog</code> + <code>clog_le_of_allLevels</code> (the binary layout passes at every level <code>m ≤ n</code>). This replaces "computed for n ≤ 30 / n ≤ 9". Not derived: the E_{n→m} → label-restriction model and the character → a_k bridge (cited). It bounds the classical merge count only; the extensive-term coefficient stays open. Bean stays open.</p>
+<h2>2026-11-27 — C2 front C: bond-selection rule search (<a href="https://github.com/litlfred/qou/pull/9622">PR #9622</a>)</h2>
+<p>Six corpus rules applied to the passing γγ bond words (probe <code>bond_selection_rules</code>, 6/6; audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-27-bond-selection-rule-search.md"><code>docs/audits/2026-11-27-bond-selection-rule-search.md</code></a>). Whole-word linking neutrality / pure zero-linking pick V(s)^3 per junction at A = 2, 3, 4 under both cost functions (merges 0, keV; ²H −99.7 %). Unrestricted FrobeniusSelected picks V2V3 (A = 2) and V2V3V4 (A = 3); these telescope to single crossings σ₂σ₄⁻¹ / σ₂σ₅⁻¹ (Lean <code>GammaGammaVertexTelescope</code>, sorry-free), and at A = 2 one merge is inside a nucleon. It coincides with "cheapest that merges" everywhere, so V2V3 needs no merge clause. Card-1 junction-only rule is cost-dependent (written: V(2)^3; reduced: V1V2V1V2, unbinds) and gives a 69-way tie at A = 3. Measured: no passing merging word is linking-neutral (0/362, 0/97). Recommendation (judgement): extend linking neutrality to bonds; needs an owner ruling (2026-11-25 clause iv). Note: "cheapest γγ bond" has been used for both V2V3 (R1) and V(2)^3 (R2). Bean stays open.</p>
+<h2>2026-11-27 — C2 front A: three-nucleon bond words that are not pair products (<a href="https://github.com/litlfred/qou/pull/9587">PR #9587</a>)</h2>
 <p>Nine strands, 2727 γγ bond words (all of length ≤ 4, plus length-5 non-products and nonzero classical b3), reading 3 at q0 with the corpus helpers, independent Schur–Weyl check. 116 pass at q0: 87 are word-level non-products of their pair bonds, 16 intrinsically three-body (π ∉ Sym{0..5}·Sym{3..8} ∪ reverse, first at length 5). Every passing word has classical b3 ∈ {0, −2}; the 671 words with classical b3 = +2 (30 pass reading 3 at q = 1) all fail at q0. Max merges 4 (nine length-5 non-products), below 3·m(²H) = 6, so the "A = 3 cap is 2" holds only through length 4. b3(q0) > 0 on 93 passing words (≤ +0.655 merge units), all deformation. Scope (a); open: whether classical b3 > 0 ⇒ q0 reading-3 failure is a theorem. Audit docs/audits/2026-11-27-binding-three-body-perms.md.</p>
-<p><strong>2026-11-27 — C2 front B, q0 merge cap invariant (PR #9618, head e8ab3e2c4ed).</strong> Measured (scope a): every bond word passing reading 3 at the proton-pin q0 has every <em>support component</em> (vertices V(s) joined when strands {s,s+1,s+2} overlap) merging ≤ 2; merges add over components (Lean <code>MergeComponentAdditivity.merges_prod_le</code>, sorry-free), so merges ≤ 2·components. 0 violations over A=2 (5334), A=3 (1360), A=4 L≤4 (302 sweep rows); 126/126 predicted failures confirmed at A=4 L=5 (34 one-component 4-merge, 84 two-component 6-merge, 8 two-component 8-merge classes, all classically admissible). V2V3V4V8 = two components of 2 each. The nucleon-bond-graph version of the hypothesis is falsified at A=4. (H) is a bound, not a characterisation (V1V2·V5V6 at A=3, V2V3V4·V7 at A=4 obey it and fail). The cap of 2 per component at q0 is NOT proved. Consequence: binding not capped per nucleus; extensivity now turns on how many disjoint admissible components fit per nucleon (placement rule open). Audit docs/audits/2026-11-27-binding-merge-cap-invariant.md.</p>
-<p><strong>2026-11-27 — C2 front B CORRECTION (PR #9618, head a07e4ca18df).</strong> The per-support-component cap of 2 in the entry above is <strong>falsified</strong>: at A=3 length 5, 22 of 284 classically admissible single-component four-merge classes pass reading 3 at q0 (agrees with front A's nine words, PR #9587). The A=3 "cap 2" was a length-4 truncation; q0 reaches the classical cap 4 on nine strands. Mechanism (exhaustive over S_9): every classically admissible permutation with ≥4 merges has a zero top-level two-row character, so these words sit on the classical boundary and q0 decides the sign word by word (length ≤4: all 120 negative, only on classical zeros). The Lean additivity file stands (no q0 cap claimed). The "126/126 predictions" (A=4 L=5) stand as data. Open: which boundary words survive at q0. Audit rewritten.</p>
-<p><strong>2026-11-27 — C2 front E: the three bond rules and the length cutoff (PR #9659, head b512035feaa).</strong> Scorecard only; nothing adopted, rule stays Carl's. Tower E0. Rule (1) cheapest passing pure-junction: A=2 V1³/V2³ 0.0064 MeV; A=3 none of length ≤4, 69 tied at length 5, B 4.43–9.83 MeV (9 merge 4 and pass, agreeing with fronts A/B). Rule (2) cheapest merging: 5.826 / 5.906 MeV. Why a cutoff: every vertex fixes the top Schur–Weyl state, so ρ(S)=‖S‖=n−2 (measured n=6,9); a per-vertex weight t converges iff t&#x3C;1/(n−2); corpus weights h, qh, h/q are inside at A=2 (3a: 7.77/8.35/7.42 MeV; summed element fails reading 3), outside from A=3 (radius 1/7). Weight-free, cutoff-free: uniform long-word average → y_(n)/tr(x) (trivial block), passes reading 3, = classical merge ceiling n ln2 − ln(n+1) at q=1; A=2 9.119, A=3 16.093 MeV; ignores the bond. (3b) individually-passing sum: measured 4.20 (A=2, L≤6), 5.74 (A=3, L≤4); norm bound geometric but useless. Surreal: remainder after L0 has order L0+1 in the weight, leading term = average over shortest bond words. Lean QOU.MassTheory.BondLengthSumTail (8 theorems, sorry-free). Caution: (3a) A=3 at t=h/q gives 8.487 MeV (³H 8.482) on an analytic continuation outside the radius with negative word count; same weight +233 % at A=2; coincidence, not support. Hecke "extra crossing costs h" gives no tail (σ²=1+hσ keeps the classical term). Audit docs/audits/2026-11-27-bond-rules-and-length-cutoff.md.</p>
-<h2>2026-11-27 A=4 sweep complete (PR #9786)</h2>
-<p>A=4 (12 strands), length ≤ 4: 1392 bond words, 12 pass reading 3 at q0. All 12 are rearrangements of V2V3V4V8: merges 4, -ln r = 2.810070771, 4.05 merge units (11.88 MeV scorecard only). None of the 1296 classically failing words pass. Correction: the reading-3 cap of 2 merges at A=3 holds only through length 4; at length 5 four-merge words pass (#9587, #9618). The classical bound is sharp (#9590). No q0-specific cap is known. Still open: a derived bond rule and the merges-per-junction invariant.</p>
+<p><strong>2026-11-27 — C2 front B, q0 merge cap invariant (<a href="https://github.com/litlfred/qou/pull/9618">PR #9618</a>, head e8ab3e2c4ed).</strong> Measured (scope a): every bond word passing reading 3 at the proton-pin q0 has every <em>support component</em> (vertices V(s) joined when strands {s,s+1,s+2} overlap) merging ≤ 2; merges add over components (Lean <code>MergeComponentAdditivity.merges_prod_le</code>, sorry-free), so merges ≤ 2·components. 0 violations over A=2 (5334), A=3 (1360), A=4 L≤4 (302 sweep rows); 126/126 predicted failures confirmed at A=4 L=5 (34 one-component 4-merge, 84 two-component 6-merge, 8 two-component 8-merge classes, all classically admissible). V2V3V4V8 = two components of 2 each. The nucleon-bond-graph version of the hypothesis is falsified at A=4. (H) is a bound, not a characterisation (V1V2·V5V6 at A=3, V2V3V4·V7 at A=4 obey it and fail). The cap of 2 per component at q0 is NOT proved. Consequence: binding not capped per nucleus; extensivity now turns on how many disjoint admissible components fit per nucleon (placement rule open). Audit docs/audits/2026-11-27-binding-merge-cap-invariant.md.</p>
+<p><strong>2026-11-27 — C2 front B CORRECTION (<a href="https://github.com/litlfred/qou/pull/9618">PR #9618</a>, head a07e4ca18df).</strong> The per-support-component cap of 2 in the entry above is <strong>falsified</strong>: at A=3 length 5, 22 of 284 classically admissible single-component four-merge classes pass reading 3 at q0 (agrees with front A's nine words, <a href="https://github.com/litlfred/qou/pull/9587">PR #9587</a>). The A=3 "cap 2" was a length-4 truncation; q0 reaches the classical cap 4 on nine strands. Mechanism (exhaustive over S_9): every classically admissible permutation with ≥4 merges has a zero top-level two-row character, so these words sit on the classical boundary and q0 decides the sign word by word (length ≤4: all 120 negative, only on classical zeros). The Lean additivity file stands (no q0 cap claimed). The "126/126 predictions" (A=4 L=5) stand as data. Open: which boundary words survive at q0. Audit rewritten.</p>
+<p><strong>2026-11-27 — C2 front E: the three bond rules and the length cutoff (<a href="https://github.com/litlfred/qou/pull/9659">PR #9659</a>, head b512035feaa).</strong> Scorecard only; nothing adopted, rule stays Carl's. Tower E0. Rule (1) cheapest passing pure-junction: A=2 V1³/V2³ 0.0064 MeV; A=3 none of length ≤4, 69 tied at length 5, B 4.43–9.83 MeV (9 merge 4 and pass, agreeing with fronts A/B). Rule (2) cheapest merging: 5.826 / 5.906 MeV. Why a cutoff: every vertex fixes the top Schur–Weyl state, so ρ(S)=‖S‖=n−2 (measured n=6,9); a per-vertex weight t converges iff t&#x3C;1/(n−2); corpus weights h, qh, h/q are inside at A=2 (3a: 7.77/8.35/7.42 MeV; summed element fails reading 3), outside from A=3 (radius 1/7). Weight-free, cutoff-free: uniform long-word average → y_(n)/tr(x) (trivial block), passes reading 3, = classical merge ceiling n ln2 − ln(n+1) at q=1; A=2 9.119, A=3 16.093 MeV; ignores the bond. (3b) individually-passing sum: measured 4.20 (A=2, L≤6), 5.74 (A=3, L≤4); norm bound geometric but useless. Surreal: remainder after L0 has order L0+1 in the weight, leading term = average over shortest bond words. Lean QOU.MassTheory.BondLengthSumTail (8 theorems, sorry-free). Caution: (3a) A=3 at t=h/q gives 8.487 MeV (³H 8.482) on an analytic continuation outside the radius with negative word count; same weight +233 % at A=2; coincidence, not support. Hecke "extra crossing costs h" gives no tail (σ²=1+hσ keeps the classical term). Audit docs/audits/2026-11-27-bond-rules-and-length-cutoff.md.</p>
+<h2>2026-11-27 A=4 sweep complete (<a href="https://github.com/litlfred/qou/pull/9786">PR #9786</a>)</h2>
+<p>A=4 (12 strands), length ≤ 4: 1392 bond words, 12 pass reading 3 at q0. All 12 are rearrangements of V2V3V4V8: merges 4, -ln r = 2.810070771, 4.05 merge units (11.88 MeV scorecard only). None of the 1296 classically failing words pass. Correction: the reading-3 cap of 2 merges at A=3 holds only through length 4; at length 5 four-merge words pass (<a href="https://github.com/litlfred/qou/issues/9587">#9587</a>, <a href="https://github.com/litlfred/qou/issues/9618">#9618</a>). The classical bound is sharp (<a href="https://github.com/litlfred/qou/issues/9590">#9590</a>). No q0-specific cap is known. Still open: a derived bond rule and the merges-per-junction invariant.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<h2>2026-12-03 — residual (ii): the block WEIGHTS decide integrality (PR #11058, issue #11057)</h2>
-<p>Binding and mass are two weightings of one Wedderburn sum on Sₙ. Probe (exact, n = 2..7, Frobenius formula cited): only the Schur–Weyl weights s_λ(1^t) make the sum ∝ t^{c(π)}, so the log law gives (c_free − c_atom)·log t; convention D at q = 1 is t = 2 (ln 2 per merge), and at t = 2 the weights vanish exactly on ≥3-row λ. Lean <code>QOU/Transcendental/MassTheory/BindingIntegerWeights.lean</code> (7 theorems, lean-direct exit 0, no sorryAx): <code>lw</code>'s unit weights are the Gelfand character (square-root count); no permutation squares to a transposition (sign), so it vanishes on one bond and is not A·t^{c} for ANY invariant c (<code>sqrtCount_not_exponential</code>). On K = diag(1,q²) the merge factor is 1/2 for all orbit sizes at q² = 1 and size-dependent otherwise (<code>mergeFactor_11_eq_12_iff'</code>). Still open: why the mass channel uses unit weights (definition of m = m_e Vol lw/ħ_q²); Hecke braiding deformation; ħ_q² saturation value. Audit docs/audits/2026-12-03-brng-integer-binding-weights.md. Bean stays open.</p>
-<h2>2026-12-04 — bulk deficit is per-contact (PR #11260, issue #11259)</h2>
-<p>Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows, preregistered). Volume-like with surface (m_V 3.86, m_S 6.82). Port-capped edges saturate, so production lacks edge surface energy. w/b_pair 0.2486 ≈ 1/4 flagged, not adopted. Open: derive a per-contact weight not consumed by the strand-pair cap (sl_3 web). qou-m1js spectral gap gives no size (scope a).</p>
+<h2>2026-12-03 — residual (ii): the block WEIGHTS decide integrality (<a href="https://github.com/litlfred/qou/pull/11058">PR #11058</a>, <a href="https://github.com/litlfred/qou/issues/11057">issue #11057</a>)</h2>
+<p>Binding and mass are two weightings of one Wedderburn sum on Sₙ. Probe (exact, n = 2..7, Frobenius formula cited): only the Schur–Weyl weights s_λ(1^t) make the sum ∝ t^{c(π)}, so the log law gives (c_free − c_atom)·log t; convention D at q = 1 is t = 2 (ln 2 per merge), and at t = 2 the weights vanish exactly on ≥3-row λ. Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BindingIntegerWeights.lean"><code>QOU/Transcendental/MassTheory/BindingIntegerWeights.lean</code></a> (7 theorems, lean-direct exit 0, no sorryAx): <code>lw</code>'s unit weights are the Gelfand character (square-root count); no permutation squares to a transposition (sign), so it vanishes on one bond and is not A·t^{c} for ANY invariant c (<code>sqrtCount_not_exponential</code>). On K = diag(1,q²) the merge factor is 1/2 for all orbit sizes at q² = 1 and size-dependent otherwise (<code>mergeFactor_11_eq_12_iff'</code>). Still open: why the mass channel uses unit weights (definition of m = m_e Vol lw/ħ_q²); Hecke braiding deformation; ħ_q² saturation value. Audit docs/audits/2026-12-03-brng-integer-binding-weights.md. Bean stays open.</p>
+<h2>2026-12-04 — bulk deficit is per-contact (<a href="https://github.com/litlfred/qou/pull/11260">PR #11260</a>, <a href="https://github.com/litlfred/qou/issues/11259">issue #11259</a>)</h2>
+<p>Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows, preregistered). Volume-like with surface (m_V 3.86, m_S 6.82). Port-capped edges saturate, so production lacks edge surface energy. w/b_pair 0.2486 ≈ 1/4 flagged, not adopted. Open: derive a per-contact weight not consumed by the strand-pair cap (sl_3 web). <a href="../qou-m1js/">qou-m1js</a> spectral gap gives no size (scope a).</p>
 
 
 </section>

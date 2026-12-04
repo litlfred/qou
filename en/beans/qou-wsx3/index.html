@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:55:14Z">2026-09-12 11:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:39Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The measurement (2026-09-12)</h2>
-<p><code>docs/audits/lean-vacuity-review-ledger.json</code> carries <strong>329 entries</strong> over <strong>125 distinct
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a> carries <strong>329 entries</strong> over <strong>125 distinct
 <code>.lean</code> files</strong> — 149 <code>genuine</code>, 135 <code>legit</code>, 45 <code>advisory</code>. The ledger's own design is
 that <em>"a verdict goes stale the moment the file changes"</em>, keyed on a 12-char
 <code>file_sha</code>. Recomputing that sha against the working tree:</p>
@@ -1253,7 +1253,7 @@ that <em>"a verdict goes stale the moment the file changes"</em>, keyed on a 12-
 <p>Reproduce: hash each <code>k.split('::')[0]</code> with <code>sha256[:12]</code> and compare to <code>file_sha</code>.</p>
 <h2>Why it matters, and the worked case</h2>
 <p><strong>At least four of the stale <code>genuine</code> entries are demonstrably already fixed</strong>, all in
-<code>folio/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean"><code>folio/quantum-observable-universe/mass-theory/knot-mass-formula-unified.lean</code></a>:</p>
 <ul>
 <li><code>frobeniusCoCasimirTraceFallback</code> / <code>proof-docstring-body-mismatch</code> — the ledger says
 <em>"DOCSTRING CONTRADICTS BODY … docstring ends 'returns 0 for every n ≥ 6'; the body is
@@ -1262,7 +1262,7 @@ that <em>"a verdict goes stale the moment the file changes"</em>, keyed on a 12-
 at <strong>line 262</strong> of a file that is now shorter than that.</li>
 <li><code>descendedMarkov</code>, <code>braneTower</code> / <code>proof-zero-placeholder</code> — the <code>0 * q</code> stubs.</li>
 </ul>
-<p>The file's <strong>own header</strong> records all four as fixed on 2026-09-03 (bean <code>qou-08zf</code>, audit
+<p>The file's <strong>own header</strong> records all four as fixed on 2026-09-03 (bean <a href="../qou-08zf/"><code>qou-08zf</code></a>, audit
 <code>2026-08-27-unified-knot-mass-class-is-unsatisfiable.md</code>), including verbatim
 <em>"previously <code>(n : ℝ)</code> under a docstring that said <code>0</code>"</em> — which is the
 <code>docstring-vs-body</code> entry, named and closed.</p>
@@ -1277,14 +1277,14 @@ one line and should precede any use of this file as a worklist.</p>
 missing-file entries correspond to renames (retarget) or deletions (retire). Not started —
 this bean records the measurement, not the drain. The drain is a per-entry judgement over
 44 files and is <strong>not</strong> a sweep to run unasked.</p>
-<h2>Round 87 Formalization (<code>litlfred/qou#8469</code>)</h2>
+<h2>Round 87 Formalization (<a href="https://github.com/litlfred/qou/issues/8469"><code>litlfred/qou#8469</code></a>)</h2>
 <ul>
 <li>Formalized in <code>QOU.Foundations.VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/VacuityLedgerStalenessCuspedDualityAntiLaunderingCharacterParityPruneJetAlgebraicDependenceAutoImplicitHygiene.lean</code>).</li>
-<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>5ba819e89853dd16d98b7a750bedb3288386e5e6</code> -> <code>c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f</code>, <code>scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<a href="https://github.com/litlfred/qou/commit/5ba819e89853dd16d98b7a750bedb3288386e5e6"><code>5ba819e89853dd16d98b7a750bedb3288386e5e6</code></a> -> <a href="https://github.com/litlfred/qou/commit/c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f"><code>c6ba78e1f151ade6d4ae42cccb2d5eab6465b42f</code></a>, <code>scriptHash = scriptSha256 = af1cbee43424d4e7536db47834cc2df1049ef3dcaa3bf27b824e4d7f5424ee91</code>).</li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8469">https://github.com/litlfred/qou/pull/8469</a></li>
 </ul>
-<h2>W8 note 2026-11-20 (PR #8533)</h2>
-<p>Root cause of most staleness found: after the content/ -> folio/ rename (#7485) every ledger key and every <code>vacuous-prop-carrier-baseline.json</code> key still named <code>content/</code>, so no verdict matched and probe seeding returned nothing. Both re-keyed in #8533 (verdicts and file_sha untouched). Un-reviewed candidates 96 -> 75. The 4 keys naming deleted files were left as they were.</p>
+<h2>W8 note 2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8533">PR #8533</a>)</h2>
+<p>Root cause of most staleness found: after the content/ -> folio/ rename (<a href="https://github.com/litlfred/qou/issues/7485">#7485</a>) every ledger key and every <code>vacuous-prop-carrier-baseline.json</code> key still named <code>content/</code>, so no verdict matched and probe seeding returned nothing. Both re-keyed in <a href="https://github.com/litlfred/qou/issues/8533">#8533</a> (verdicts and file_sha untouched). Un-reviewed candidates 96 -> 75. The 4 keys naming deleted files were left as they were.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

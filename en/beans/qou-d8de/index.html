@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T01:43:06Z">2026-08-01 01:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The wall (W1 / G1 of the C1↔SW leg)</h2>
-<p>Parent: <code>qou-3cgi</code> (C1↔SW geometric leg). Keystone conjecture
+<p>Parent: <a href="../qou-3cgi/"><code>qou-3cgi</code></a> (C1↔SW geometric leg). Keystone conjecture
 <code>conj:qdifference-kernel-prolongation-symbol</code>: the proved binding q-difference
 carrier <strong>C1</strong> (<code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code>, Lean <code>qlift_normalized_kernel_exists</code>)
 IS the principal symbol of the jet-prolongation operator <code>J^n E → J^{n+1} E</code> of the
@@ -1254,7 +1254,7 @@ actually construct that q-difference <code>D_q</code> from Σ.</p>
 connection on an algebraic curve</strong>. There is no object <code>J^n_q E</code> and no q-difference
 connection lift.</p>
 <blockquote>
-<p>🛑 <strong>Correction (2026-09-06, <code>qou-p6m1</code>).</strong> This sentence also said “no q-symbol calculus at a ramified pole”. That half is <strong>false since 2026-09-03</strong>: <code>QOU.Mathlib.RamifiedShiftCalculus</code> builds exactly that, sorry-free. <code>J^n_q E</code> and the connection lift remain absent, so <strong>this gap stands</strong> — narrowed, not closed. This is genuine
+<p>🛑 <strong>Correction (2026-09-06, <a href="../qou-p6m1/"><code>qou-p6m1</code></a>).</strong> This sentence also said “no q-symbol calculus at a ramified pole”. That half is <strong>false since 2026-09-03</strong>: <code>QOU.Mathlib.RamifiedShiftCalculus</code> builds exactly that, sorry-free. <code>J^n_q E</code> and the connection lift remain absent, so <strong>this gap stands</strong> — narrowed, not closed. This is genuine
 mathematical-infrastructure construction, not a probe.</p>
 </blockquote>
 <h2>Existing infra to build on</h2>
@@ -1266,7 +1266,7 @@ mathematical-infrastructure construction, not a probe.</p>
 q-difference (rather than classical <code>d/dz</code>) prolongation.</li>
 <li><code>QOU/Brings/RamificationParityMonodromy.lean</code> — the <code>t ↦ −t</code> parity involution at
 the branch point (the local coordinate where <code>D_q</code>'s symbol would be read).</li>
-<li><code>computations/probes/zgeometric_ramification_parity_probe.py</code> — numerical branch
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/zgeometric_ramification_parity_probe.py"><code>computations/probes/zgeometric_ramification_parity_probe.py</code></a> — numerical branch
 point <code>z_c</code> (|P_X(X0,z_c)| ≈ 6e−21), local <code>t</code>-expansion machinery.</li>
 </ul>
 <h2>Honest candidate routes (none attempted — this is the open work)</h2>
@@ -1290,12 +1290,12 @@ fit, not a derivation, and must not be wired to production (owner directive; §A
 are NOT a Proof; Subgoal-2 open-for-all grants permission to <em>derive</em>, not to fit).</p>
 <h2>Verdict / scope</h2>
 <p>Multi-month geometric-analysis construction (per
-<code>docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md</code> §3–4:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md"><code>docs/audits/2026-07-20-zgeometric-prolongation-symbol-scoping.md</code></a> §3–4:
 "cannot be closed by a probe or a short Lean lemma"). Not a session brick. Honest
 next step: pick route 3 (import the q-difference D-module framework from the
 literature) before attempting routes 1–2, so <code>D_q</code> is built on a real definitional
 foundation rather than an ad-hoc operator.</p>
-<h2>Progress (2026-08-01, PR #4449) — two concrete ingredients landed</h2>
+<h2>Progress (2026-08-01, <a href="https://github.com/litlfred/qou/pull/4449">PR #4449</a>) — two concrete ingredients landed</h2>
 <p>Both sorry-free, non-circular (computed from Σ / the operator, independent of C1),
 no fit, no conjecture-class asserting the identification:</p>
 <ol>
@@ -1316,7 +1316,7 @@ is still open, blocked on TWO things:</p>
 an algebraic curve exists in Mathlib or the corpus (the ingredients above are
 the <em>base</em> operator + the <em>curve</em> structure, not the bundle lift). The
 <em>symbol calculus</em> half of this item's original wording is <strong>PRESENT</strong> since
-2026-09-03 — <code>QOU.Mathlib.RamifiedShiftCalculus</code>, sorry-free; see <code>qou-p6m1</code>.</li>
+2026-09-03 — <code>QOU.Mathlib.RamifiedShiftCalculus</code>, sorry-free; see <a href="../qou-p6m1/"><code>qou-p6m1</code></a>.</li>
 <li><strong>(ii) q-chain-rule obstruction.</strong> The classical jet uses implicit differentiation
 <code>X' = −(∂_z C)/(∂_X C)</code> of <code>C_z(X(z))=0</code>. The Jackson q-derivative has <strong>no clean
 chain rule</strong> for <code>D_q(C_z(X(z)))</code>, so the classical implicit-jet route does not
@@ -1329,7 +1329,7 @@ the geometric heart, not yet constructed.</li>
 branch-selected assembly; or (b) import a q-difference D-module / q-jet framework from
 the literature (Sauloy; van der Put–Singer) before hand-rolling the bundle. Still a
 multi-month construction; not a session brick.</p>
-<h2>Update (2026-08-01, PR #4449) — 5 ingredients; wall localized to single monodromy</h2>
+<h2>Update (2026-08-01, <a href="https://github.com/litlfred/qou/pull/4449">PR #4449</a>) — 5 ingredients; wall localized to single monodromy</h2>
 <p>Added beyond the two above:
 3. q-difference operator infra (<code>QOU/MathlibExt/QDifferenceOperator.lean</code>): q-Leibniz
 (clean), monomial q-chain rule (q→q^m), and the PROVED no-naive-chain-rule
@@ -1347,16 +1347,16 @@ transcendental core. <strong>Honest terminus for the calculus/algebra approach</
 needs the q-difference D-module / monodromy-representation framework from the literature
 (the branch is a section of the cover, not a rational function). Not faked; not a session
 brick.</p>
-<h2>Route 1 PRUNED (2026-09-04, bean qou-1z28, PR #6695) — scope (b), invariant cited</h2>
+<h2>Route 1 PRUNED (2026-09-04, bean <a href="../qou-1z28/">qou-1z28</a>, <a href="https://github.com/litlfred/qou/pull/6695">PR #6695</a>) — scope (b), invariant cited</h2>
 <p>A rational q-connection on the base z-line (z -> lambda z, lambda not a root of unity) with the three colour sheets as flat sections does NOT exist. Shape: the colour cubic is irreducible over K(z) for every char-0 field K (Lean QOU.Mass.ColorCubicIrreducible.colorCubicAt_ne_zero + colorCubic_no_ratFunc_root, sorry-free) so no sheet is rational in z; each sheet is algebraic hence D-finite (explicit order-3 ODE in the probe, leading coefficient vanishing on the branch sextic); a rational rank-3 q-difference system with the sheets as solutions would make a sheet q-holonomic; D-finite AND q-holonomic => rational (Bezivin 1992 / Ramis 1992 / Schaefke-Singer JEMS 2019). Contradiction.</p>
 <p>NOT pruned: non-rational coefficients, operators on Sigma rather than the base, and the LOCAL q-dilation t -> qt at a branch point (the theorem does not apply there — every power series is trivially first-order q-holonomic with a power-series coefficient). Routes 2 and 3 untouched; 3 (RSZ / Sauloy local framework) is the natural next step since the surviving object is local. Audit: docs/audits/2026-09-04-w1-route1-base-qshift-rationality-prune.md.</p>
-<h2>Route 1 prune STRENGTHENED 2026-09-05 (bean qou-7fnr, PR #6738) — it covers the local chart too</h2>
+<h2>Route 1 prune STRENGTHENED 2026-09-05 (bean <a href="../qou-7fnr/">qou-7fnr</a>, <a href="https://github.com/litlfred/qou/pull/6738">PR #6738</a>) — it covers the local chart too</h2>
 <p>The route-1 entry above ends by saying the LOCAL q-dilation t -> mu t at a branch point is not pruned because the theorem does not apply there. That is wrong: the reason given concerned power-series coefficients, the theorem concerns rational ones. In the local coordinate the sheets are still algebraic over K(t) hence D-finite, and still not rational (t^2 = z - z_c makes K(t)/K(z) quadratic, and an irreducible cubic has no root of degree &#x3C;= 2 — QOU.Mass.IrreducibleCubicNoQuadraticRoot, sorry-free). So a rational q-dilation is excluded in the local chart as well.</p>
 <p>Route 1 is now excluded in BOTH coordinates. Routes 2 (root-of-unity fibre monodromy) and 3 (RSZ / Sauloy local framework) remain, and route 3 now has to supply an operator whose coefficients are NOT rational in a coordinate — a sharper requirement than the earlier entry implied. Audit: docs/audits/2026-09-05-w1-local-qdilation-also-excluded-correction.md.</p>
-<h2>Route 1 closed on Sigma too (2026-09-05, bean qou-lmnq, PR #6769)</h2>
+<h2>Route 1 closed on Sigma too (2026-09-05, bean <a href="../qou-lmnq/">qou-lmnq</a>, <a href="https://github.com/litlfred/qou/pull/6769">PR #6769</a>)</h2>
 <p>The 2026-09-04 entry above closed route 1 in the base and local COORDINATES, by the coefficient field. It left an operator on Sigma itself untouched. That is now closed for the dilation: no nontrivial z -> lambda z lifts to an automorphism of Sigma at all, because such a lift would permute the six finite branch points and hence satisfy D(lambda z) = c D(z), whose constant and linear coefficients force c = 1 then lambda = 1 (Lean QOU.Mass.DilationBranchLocusRigidity, sorry-free). Holds for every lambda including roots of unity, so it is complementary to Bezivin-Ramis rather than dependent on it.</p>
 <p>Route 1 is therefore closed in all three charts. ROUTE 2 (root-of-unity FIBRE monodromy) is untouched — it acts on the fibre, not the z-line — and is now the live route; route 3 (RSZ/Sauloy framework import) likewise.</p>
-<h2>Route 2's EIGENVALUE reading is closed (2026-09-07, bean qou-hmrm, PR #7114)</h2>
+<h2>Route 2's EIGENVALUE reading is closed (2026-09-07, bean <a href="../qou-hmrm/">qou-hmrm</a>, <a href="https://github.com/litlfred/qou/pull/7114">PR #7114</a>)</h2>
 <p>Route 2 above proposes building D_q from the "root-of-unity fibre monodromy". Which
 root of unity that datum supplies is now settled, and it is <code>-1</code>.</p>
 <p>The branch sextic is squarefree, and the colour cubic has <strong>no triple root for any
@@ -1380,24 +1380,24 @@ had not computed the genus of Sigma before. Route 3 (Ramis-Sauloy-Zhang / Sauloy
 stated against a curve of known genus, so it now has its input.</p>
 <p><strong>And a symmetry none of the route-1 work covers.</strong> The fibre at infinity coinciding
 with the fibre at <code>z = 0</code> is the palindromic <code>z -> 1/z</code> symmetry of the branch sextic
-appearing geometrically. #6769 closed dilations <code>z -> lambda z</code>; <code>z -> 1/z</code> is not of
+appearing geometrically. <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> closed dilations <code>z -> lambda z</code>; <code>z -> 1/z</code> is not of
 that form, so the dilation rigidity says nothing about it. That involution is the
 natural next automorphism to test.</p>
 <p>Audit: docs/audits/2026-09-07-w1-route2-fibre-monodromy-is-order-two.md.</p>
-<h2>Route 2, second reading (2026-09-08, bean <code>qou-ei4q</code>) — the involution lifts, and the base route is now closed ENTIRELY</h2>
-<p>The <code>z -> 1/z</code> opening this bean recorded after #7114 is resolved, and it went
+<h2>Route 2, second reading (2026-09-08, bean <a href="../qou-ei4q/"><code>qou-ei4q</code></a>) — the involution lifts, and the base route is now closed ENTIRELY</h2>
+<p>The <code>z -> 1/z</code> opening this bean recorded after <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> is resolved, and it went
 both ways at once.</p>
 <p><strong>It lifts.</strong> <code>z^3 * P(X/z, 1/z) = P(X, z)</code>, so <code>iota~ : (X,z) |-> (X/z, 1/z)</code> is
 an automorphism of Sigma. Unlike every dilation, <code>iota</code> passes the branch-locus
-test #6769 uses -- because <code>D</code> is palindromic -- and unlike the eigenvalue reading
-of #7114 it produces a real object. Sigma's <strong>first recorded nontrivial
+test <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> uses -- because <code>D</code> is palindromic -- and unlike the eigenvalue reading
+of <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> it produces a real object. Sigma's <strong>first recorded nontrivial
 automorphism</strong>.</p>
 <p><strong>It is the elliptic involution.</strong> 4 fixed points, genus-1 Sigma, quotient <code>P^1</code>.
 Independently: the <code>w = z + 1/z</code> reciprocal cubic <code>16w^3+24w^2-13w+2</code> that the
 corpus has used since 2026-05-19 to index the three Galois orbits IS the base
 quotient coordinate for exactly this involution. That connection was not recorded.</p>
 <p><strong>But the base-automorphism route is now closed entirely, not narrowed.</strong> This is
-the part that supersedes rather than extends #6769: a Moebius map is determined by
+the part that supersedes rather than extends <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>: a Moebius map is determined by
 three points, so <code>Stab(B)</code> embeds in <code>Sym(B) = S_6</code> and EVERY base automorphism
 preserving the branch locus has order at most 6 -- for any squarefree sextic
 branch locus, not just this <code>D</code>. The substrate shift has infinite order
@@ -1407,14 +1407,14 @@ q-shift, dilation or not, root of unity or not.</p>
 <p><strong>What that leaves for W1.</strong> Route 3 (Ramis-Sauloy-Zhang / Sauloy) is the live
 one, and it is now better supplied than it has ever been: Sigma has a genus (1), a
 distinguished involution, and an identified quotient (<code>P^1</code>). The three
-alternatives still open at scope (a) are unchanged from #7114 -- a structure not
+alternatives still open at scope (a) are unchanged from <a href="https://github.com/litlfred/qou/issues/7114">#7114</a> -- a structure not
 arising from a base automorphism at all, one built from the monodromy
 REPRESENTATION rather than an automorphism, and one built at <code>z = infinity</code>.</p>
 <p><code>D_q</code> is still NOT constructed. The verdict of this bean -- import the framework
 before hand-rolling an operator -- is unchanged and is now better founded: four
 tranches have each closed a way of hand-rolling one.</p>
-<p>Audit: <code>docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md</code>.</p>
-<h2>Route 3's spectral-curve reading is closed (2026-09-12, <code>qou-ar4v</code>, PR #7208)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md"><code>docs/audits/2026-09-08-w1-palindromic-involution-lifts-and-is-elliptic.md</code></a>.</p>
+<h2>Route 3's spectral-curve reading is closed (2026-09-12, <a href="../qou-ar4v/"><code>qou-ar4v</code></a>, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
 <p>The "honest next step" of this bean was: <em>import the q-difference D-module framework
 from the literature before attempting routes 1–2.</em> Done, from the sources this corpus
 holds (RSZ Astérisque 355 §2.1.1; DVRSZ §2.4–2.5).</p>
@@ -1432,7 +1432,7 @@ fibre is <code>X³+X²+X+1</code>.</li>
 </ul>
 <p><strong>Consequence for obstruction (ii) of this bean.</strong> The bean states the geometric heart
 as <em>"a single-valued <code>D_q</code> on the jet bundle requires CHOOSING A BRANCH of the <code>z↦qz</code>
-correspondence on Σ."</em> Taken with #6769 and #7185 (no base automorphism preserving the
+correspondence on Σ."</em> Taken with <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> and <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> (no base automorphism preserving the
 branch locus has infinite order) and with this tranche (no fibre motion preserves the
 cubic), the honest restatement is stronger: <strong>there is no branch to choose.</strong> The
 difficulty is not selection, it is non-existence — for the reading in which Σ carries
@@ -1440,7 +1440,7 @@ the structure.</p>
 <p><strong>What is still open, and it is now a sharper question than before.</strong> Route 3 is NOT
 dead. A q-difference module over <code>(ℂ(z), σ_q)</code> is a perfectly good object, and this
 corpus already uses RSZ that way for scalar kernels
-(<code>docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md</code>). What has been removed is
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md"><code>docs/audits/2026-07-20-qlift-routeA-rsz-invariants.md</code></a>). What has been removed is
 the reading everything upstream was pointing at. So the question this bean now carries
 is:</p>
 <blockquote>
@@ -1448,14 +1448,14 @@ is:</p>
 </blockquote>
 <p>Candidates the framework itself offers, none tested: Newton polygon / slope data, the
 Birkhoff connection matrix, the bundle on the Tate curve <code>E_q = ℂ*/q^ℤ</code> (RSZ §6.3) —
-noting that Σ is itself genus 1 (#7114) with its elliptic involution identified
-(#7185), so a comparison of the two elliptic structures is available and has not been
+noting that Σ is itself genus 1 (<a href="https://github.com/litlfred/qou/issues/7114">#7114</a>) with its elliptic involution identified
+(<a href="https://github.com/litlfred/qou/issues/7185">#7185</a>), so a comparison of the two elliptic structures is available and has not been
 made. Treat any numerical coincidence between them as suspect until derived.</p>
 <p><strong>The bridge remains an assumption.</strong> <em>"The sought <code>D_q</code> would have Σ as its spectral
 curve"</em> is what <code>λ_SW = X dz</code> sets up, but it is a hypothesis, carried as one in the
 Lean and the probe. A tranche that gives Σ a different role in the module is not
 obstructed by any of this. <code>D_q</code> is still NOT constructed.</p>
-<h2>The prose chain is now ONE link long (2026-09-12, <code>qou-6pib</code>, PR #7208)</h2>
+<h2>The prose chain is now ONE link long (2026-09-12, <a href="../qou-6pib/"><code>qou-6pib</code></a>, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
 <p>Every W1 tranche to date ended by naming a step it did not formalise. Three such steps
 are now proved; <strong>one</strong> remains, and it is the only genuinely geometric one.</p>
 <table>
@@ -1469,17 +1469,17 @@ are now proved; <strong>one</strong> remains, and it is the only genuinely geome
 <tbody>
 <tr>
 <td>a scaling preserving a finite nonzero set has finite order</td>
-<td>prose (#6769, #7185)</td>
+<td>prose (<a href="https://github.com/litlfred/qou/issues/6769">#6769</a>, <a href="https://github.com/litlfred/qou/issues/7185">#7185</a>)</td>
 <td><code>BranchLocusFiniteOrder.exists_pow_eq_one_of_stabilizes</code> — pigeonhole</td>
 </tr>
 <tr>
 <td>a Möbius map is determined by three points (<code>Stab(B) ↪ S₆</code>)</td>
-<td>prose; #7185 said it "would need Möbius machinery Mathlib does not carry"</td>
+<td>prose; <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> said it "would need Möbius machinery Mathlib does not carry"</td>
 <td><code>MoebiusThreePointRigidity</code> — it needed none; cleared, it is a quadratic</td>
 </tr>
 <tr>
 <td>the gauge / spectral-curve dictionary (DVRSZ 2.4.1)</td>
-<td>cited, not proved (#7208)</td>
+<td>cited, not proved (<a href="https://github.com/litlfred/qou/issues/7208">#7208</a>)</td>
 <td><code>QDifferenceGaugeMatrix</code> — <code>scalar_gauge_eq</code>, <code>det_charMatrix_smul</code>, <code>det_charMatrix_conj</code></td>
 </tr>
 <tr>
@@ -1525,8 +1525,8 @@ on the sentence a reader needs: <strong>"<code>D_q</code> is not constructed."</
 only so the front's queue separates research from repairs.</p>
 <p>Two things worth surfacing for anyone scoping from the front list:</p>
 <ul>
-<li><strong>It is the downstream home of <code>qou-an6y</code></strong>, closed today. <code>an6y</code> established
-(scope-(a), PR #6652 merged) that the Jackson + q-<code>d/dz</code> residue tower fails C1
+<li><strong>It is the downstream home of <a href="../qou-an6y/"><code>qou-an6y</code></a></strong>, closed today. <code>an6y</code> established
+(scope-(a), <a href="https://github.com/litlfred/qou/pull/6652">PR #6652</a> merged) that the Jackson + q-<code>d/dz</code> residue tower fails C1
 from level 2 on the actual Σ seed, and that with free weights the level-axis
 constraint is underdetermined — 6/10/14/18 weight values at <code>m = 0..3</code>, of
 which 6/4/4/4 new, all linear, against one constraint per level. Its prune
@@ -1540,13 +1540,13 @@ quadratic (no chart at <code>∞</code> needed), and clearing the inverse turned
 had recorded one of them as needing "Möbius machinery Mathlib does not carry".
 Worth remembering the next time a gap on this arc is blamed on Mathlib.</li>
 </ul>
-<h2>Progress (2026-11-16, PR #8200)</h2>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>spectralCubicE1</code>, <code>spectralCubicE2</code>, <code>spectralCubicE3</code>, <code>spectralCubicP1</code>, <code>spectralCubicP2</code>, <code>spectralCubicP3</code>, <code>spectral_cubic_p1_p2_closed_form</code>, and <code>spectral_cubic_power_sums_and_ramified_parity</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean</code> + 50-dps mpmath witness (<code>qou_d8de_spectral_cubic_power_sums_and_ramified_parity</code>) in PR #8200 (<code>ec7070e7f1b47f4548cd7f98fc2a7948b28854b0</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>spectralCubicE1</code>, <code>spectralCubicE2</code>, <code>spectralCubicE3</code>, <code>spectralCubicP1</code>, <code>spectralCubicP2</code>, <code>spectralCubicP3</code>, <code>spectral_cubic_p1_p2_closed_form</code>, and <code>spectral_cubic_power_sums_and_ramified_parity</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean</code> + 50-dps mpmath witness (<code>qou_d8de_spectral_cubic_power_sums_and_ramified_parity</code>) in <a href="https://github.com/litlfred/qou/pull/8200">PR #8200</a> (<a href="https://github.com/litlfred/qou/commit/ec7070e7f1b47f4548cd7f98fc2a7948b28854b0"><code>ec7070e7f1b47f4548cd7f98fc2a7948b28854b0</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8200, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "lean(qou-d8de): close the prose-only finite-order step -- it was pigeonhole, not Moebius"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8200">#8200</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "lean(<a href="./">qou-d8de</a>): close the prose-only finite-order step -- it was pigeonhole, not Moebius"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>lean/QOU/BraidsAndKnots/qmn_recursive_memoized.lean</code> is a genuine base-ring
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/qmn_recursive_memoized.lean"><code>lean/QOU/BraidsAndKnots/qmn_recursive_memoized.lean</code></a> is a genuine base-ring
 candidate that <strong>cannot be ported in isolation</strong>: its class
 <code>QmnRecursiveMemoizedContext extends QOU.Shared.MarkovTraceContext</code>, so the <code>ℝ</code>
 would have to be threaded through that shared parent — which <strong>16 classes
@@ -1233,7 +1233,7 @@ queue at once, rather than one block at a time.</p>
 <li>Read <code>lean/QOU/Shared/MarkovTraceClaim.lean</code> first — it may already be
 <code>ℝ</code>-free, in which case the work is only in the descendants.</li>
 <li>Parameterise the parent, then fix descendants in dependency order.</li>
-<li><code>scripts/lean-direct-cone.sh</code> per module, <code>-DautoImplicit=false</code>. Never
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> per module, <code>-DautoImplicit=false</code>. Never
 <code>lake build</code>.</li>
 <li>This is a refactor, not a drain — land it as its own PR with the 16-file
 list in the body.</li>
@@ -1317,8 +1317,8 @@ parent's <code>invR</code> — definitionally what <code>a / b</code> unfolds to
 implicit</strong>, compiles green, and never touches the inherited parent field — a
 silent no-op refactor that looks fully verified. Step 3 above is right to
 require the flag.</p>
-<p>It was <em>reported</em> that <code>scripts/lean-direct-cone.sh</code> lost the flag in commit
-<code>6d60eb3e2a</code>. <strong>That report is wrong and should not be acted on.</strong> The commit
+<p>It was <em>reported</em> that <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> lost the flag in commit
+<a href="https://github.com/litlfred/qou/commit/6d60eb3e2a"><code>6d60eb3e2a</code></a>. <strong>That report is wrong and should not be acted on.</strong> The commit
 moved the flag from the shell script into the Python driver, where it is still
 hardcoded and unconditional:</p>
 <pre><code class="language-python"># scripts/lean_cone_build.py:183

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T16:24:57Z">2026-08-29 16:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:17Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the <code>qou-cds1</code> takeover work (<code>74a52d3486</code>), which recorded it as
+<p>Surfaced by the <a href="../qou-cds1/"><code>qou-cds1</code></a> takeover work (<a href="https://github.com/litlfred/qou/commit/74a52d3486"><code>74a52d3486</code></a>), which recorded it as
 <strong>"New, and it is a defect in the tree, not in this bean: ... Not filed as its
 own bean yet."</strong> Filing it so it stops living inside another bean's history.</p>
 <h2>The defect</h2>
@@ -1273,7 +1273,7 @@ own docstring says <em>"No separate gluon dressing — B_3 IS the gluon structur
 So this is not simply "one is missing crossings"; the 9-crossing model is a
 different physical convention, not a truncation bug. Any consolidation has to
 decide which convention is canonical rather than assume the longest wins.</p>
-<p><code>qou-bg3w</code>'s <code>Delta_L</code> (<code>-0.233198</code>) is the <strong>gen-grouped</strong> one, which the first
+<p><a href="../qou-bg3w/"><code>qou-bg3w</code></a>'s <code>Delta_L</code> (<code>-0.233198</code>) is the <strong>gen-grouped</strong> one, which the first
 version of the cds1 exclusion probe never touched — an example of the confusion
 this causes reaching a real analysis.</p>
 <h2>What is needed</h2>
@@ -1343,7 +1343,7 @@ surface actually reads.</p>
 11-crossing models (which differ only in generator ORDER, <code>H_3(q)</code> being
 non-commutative across generators).</p>
 <p>All three values reproduced exactly by re-running
-<code>computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py</code> on <code>main</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py"><code>computations/qbeta/qbeta_d1_eleven_crossing_exclusion_probe.py</code></a> on <code>main</code>.</p>
 <h3>New, and separable — <code>pyhecke.atom</code> computes in float64</h3>
 <p>Measured on import:</p>
 <pre><code>pyhecke.atom.h      -> float   0.20906029879563937
@@ -1435,7 +1435,7 @@ authoritative, and I treated one as a ruling and propagated it. Withdrawn.</p>
 </tbody>
 </table>
 <h3>Resolution part 1 — the gluon term is derived, so 9 is excluded</h3>
-<p><code>computations/sdp_gamma_gamma_to_qqbar.py</code> decomposes the proton into FOUR SDP
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_gamma_gamma_to_qqbar.py"><code>computations/sdp_gamma_gamma_to_qqbar.py</code></a> decomposes the proton into FOUR SDP
 components:</p>
 <pre><code>H_3 SDP for the inner Borromean braid B_3
 H_3 SDP for each quark pair (uu, ud, dd)
@@ -1534,7 +1534,7 @@ generators never arises there.</li>
 <li>
 <p><strong>The physics is interleaved.</strong> <code>B_3 = (sigma_0 sigma_1^-1)^3</code> is the
 Borromean confinement braid, interleaved by construction — the alternation
-IS the Borromean structure. <code>computations/confinement-operator-selection.py</code>
+IS the Borromean structure. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/confinement-operator-selection.py"><code>computations/confinement-operator-selection.py</code></a>
 carries it under exactly that name in the operator-selection candidate set,
 i.e. it is the form the confinement SDP itself ranks.</p>
 </li>
@@ -1607,7 +1607,7 @@ AFTER  (braid order)  tr_M_atom = 0.151968339204232   B = 0.115039528912109
 </code></pre>
 <h3>Why it is reverted</h3>
 <p><code>binding_canonical</code>'s own comment says the monotone value is <em>"exactly that
-bean's bridge/peel value"</em> (qou-4e5k). Checked instead of taking it on trust —
+bean's bridge/peel value"</em> (<a href="../qou-4e5k/">qou-4e5k</a>). Checked instead of taking it on trust —
 and the check goes against me. <code>binding_combiner_markov_peel_fallback.py</code>
 builds from <strong><code>atom_braid_word_3A</code></strong>, the 3A-strand word. It never passes
 through <code>nucleon_gen_chains</code>, so it shares no ordering assumption with the H_3
@@ -1675,7 +1675,7 @@ That is a better reason to keep monotone than "an independent route agrees",
 which is what I said in the retraction above; the retraction's conclusion was
 right and its stated reason was weaker than the real one.</p>
 <h3>2. My "different link" framing was in the wrong category</h3>
-<p>From <code>docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md</code>:</p>
+<p>From <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md"><code>docs/audits/2026-08-25-atom-word-closures-are-not-hyperbolic.md</code></a>:</p>
 <pre><code>`atom_braid_word_3A` does not return a braid word. Each letter is a triple
 (c, d, g) meaning c.sigma_g + d.1 — an element of H_n(q), not of the braid
 group.
@@ -1695,8 +1695,8 @@ s0^3 s1^-3    tr_M = 0.18006453953550109830     81.97 % apart
 <h3>3. And the consequence is already measured, not conjectural</h3>
 <p>The same audit reports, SnapPy-verified: <strong>all 32 branch closures for 2H are
 non-hyperbolic</strong> — each branch braid is monotone, so its closure is a connected
-sum of (2,k) torus links — with <strong>Vol = 0 for every one</strong>. Beans qou-2pnv,
-qou-d5e8, qou-9ot5; the audit's own headline is that the volume route therefore
+sum of (2,k) torus links — with <strong>Vol = 0 for every one</strong>. Beans <a href="../qou-2pnv/">qou-2pnv</a>,
+<a href="../qou-d5e8/">qou-d5e8</a>, <a href="../qou-9ot5/">qou-9ot5</a>; the audit's own headline is that the volume route therefore
 cannot justify <code>B_sym</code>.</p>
 <p>That is the real downstream consequence of the monotone convention, it is
 established, and it is a strictly bigger finding than the ordering question I
@@ -1784,7 +1784,7 @@ piece of work: the LP is ~200 lines and the D Gram already exists
 and it should be its own scoped piece rather than a tail on a review branch.</p>
 <h2>2026-08-29 — the integer LP RE-RUN under convention D: the premise does not survive</h2>
 <p>Owner: <em>"rerun integer LP under convention D"</em>. Done —
-<code>computations/qbeta/integer_lp_gluon_convention_d.py</code>, witness alongside.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/integer_lp_gluon_convention_d.py"><code>computations/qbeta/integer_lp_gluon_convention_d.py</code></a>, witness alongside.</p>
 <p>Held fixed so the comparison isolates the convention: both 9-crossing base
 words letter for letter, the op set <code>{s0, s1, L+ = s0.s1, L- = s1.s0}</code> (both
 L's are POSITIVE crossings, not inverses — I had this wrong in an earlier
@@ -1877,9 +1877,9 @@ physical input rather than a PSD consequence.</li>
 </ul>
 <h3>Option 2 — LR cross-level embedding</h3>
 <p>Machinery exists and is live: <code>lr_coeff</code> implemented in three non-deprecated
-places (<code>meson/cut_entropy_is_A_independent_probe.py</code>,
-<code>probe_9b_perlambda_brane_tower.py</code>), plus <code>probes/lr_hecke_character_probe.py</code>
-and <code>computations/UNIVERSAL-BRANCHING-PLAN.md</code>. So this is not a from-scratch
+places (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson/cut_entropy_is_A_independent_probe.py"><code>meson/cut_entropy_is_A_independent_probe.py</code></a>,
+<code>probe_9b_perlambda_brane_tower.py</code>), plus <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lr_hecke_character_probe.py"><code>probes/lr_hecke_character_probe.py</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/UNIVERSAL-BRANCHING-PLAN.md"><code>computations/UNIVERSAL-BRANCHING-PLAN.md</code></a>. So this is not a from-scratch
 build.</p>
 <p>But it is the wrong tool for THIS question. LR coefficients govern how
 representations COMBINE across levels — how the H_2 vertex and the H_3 blocks
@@ -1917,7 +1917,7 @@ Mathlib has no <code>LinearOrderedField</code>); the algebraic half is over a ba
 positivity test against a Gram matrix in <code>_deprecated/integer-lp-gluon.py</code>,
 built at convention C's Markov parameter and on the superseded <code>tr_M(e⁻) = z³</code>
 rule; under D its premise does not hold and it selects nothing
-(<code>computations/qbeta/integer_lp_gluon_convention_d.py</code>). The parity statement
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/integer_lp_gluon_convention_d.py"><code>computations/qbeta/integer_lp_gluon_convention_d.py</code></a>). The parity statement
 mentions no Markov parameter, no Gram matrix, no trace rule and no anchor, so
 a convention change cannot invalidate it.</p>
 <p><strong>What it settles.</strong> <code>σ₀²</code> — the shipped gluon term — is the minimal non-zero
@@ -1927,7 +1927,7 @@ returns as its optimum is EXCLUDED. The convention-C neutron answer
 <p><strong>What it does not settle.</strong> <code>k = 0</code> is PSD, so parity does not force the
 vertex to be present at all. That stays open and is not answered by this.</p>
 <h2>tr_M = 1 dropped from the selecting role</h2>
-<p>Recorded in <code>computations/sdp_gamma_gamma_to_qqbar.py</code> at both sites.</p>
+<p>Recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_gamma_gamma_to_qqbar.py"><code>computations/sdp_gamma_gamma_to_qqbar.py</code></a> at both sites.</p>
 <p>Imposed as a constraint it admits only the identity, so it rejects <code>σ₀²</code> —
 which is PSD but has <code>tr_M = 1.128…</code> at the substrate. <strong>A condition that
 rejects the construction the file ships cannot be what selected it.</strong> It is a
@@ -1941,7 +1941,7 @@ The parity rule gives the stronger and correct replacement: <code>σ₀³</code>
 odd, hence is not PSD — which is exactly what the file's own <code>psd_at_q_0</code>
 already printed as <code>False</code>, an independent empirical check of the Lean.</p>
 <p><strong>Noted in passing, NOT acted on</strong> (untouched producer; the pin migration is
-the tracked sweep <code>qou-1c4y</code>, and the witness re-run would have <em>downgraded</em>
+the tracked sweep <a href="../qou-1c4y/"><code>qou-1c4y</code></a>, and the witness re-run would have <em>downgraded</em>
 the environment record <code>sympy 1.14.0 -> 1.12</code> while moving no number, so it
 was reverted): <code>sdp_gamma_gamma_to_qqbar.py</code> evaluates at
 <code>q₀ = 1.10997859564273903916…</code>, which is neither the proton pin nor the frozen
@@ -2029,7 +2029,7 @@ does not import the builder, it <em>reimplements</em> it.</li>
 per-nucleon. "Retire #2 in favour of #3" was not a coherent operation and
 was <strong>not executed</strong>; the authorisation was given for something I had
 described wrongly. Recorded in
-<code>docs/audits/2026-08-30-nucleon-construction-reader-measurement.md</code>.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-nucleon-construction-reader-measurement.md"><code>docs/audits/2026-08-30-nucleon-construction-reader-measurement.md</code></a>.</li>
 </ol>
 <h3>Also fixed</h3>
 <p><code>build_atom_nf</code>'s docstring still read <em>"No separate gluon dressing — B₃ IS
@@ -2041,7 +2041,7 @@ true thing.</p>
 inverted the conclusion.</p>
 <p><strong>What went wrong.</strong> The AST scan that produced "7 real consumers" matched
 <code>ast.Name</code> nodes carrying the target identifiers — which matches <strong>assignment
-targets</strong> as well as uses. <code>computations/atom_mass_derived.py</code> was counted as a
+targets</strong> as well as uses. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_mass_derived.py"><code>computations/atom_mass_derived.py</code></a> was counted as a
 consumer when it in fact <strong>defines its own</strong>:</p>
 <pre><code class="language-python">PROTON_NF  = build_nucleon(['u', 'u', 'd'])   # line 271, its OWN build_nucleon
 NEUTRON_NF = build_nucleon(['u', 'd', 'd'])
@@ -2092,7 +2092,7 @@ other row goes through the untouched <code>build_atom_nf</code>:</p>
 11-crossing <code>build_nucleon_nf</code> reproduces the braid-order nucleon exactly.
 That is what it <em>should</em> do, and it is a check the change was not tuned
 against.</p>
-<h3>Consequence — PR #6214 must not merge yet</h3>
+<h3>Consequence — <a href="https://github.com/litlfred/qou/pull/6214">PR #6214</a> must not merge yet</h3>
 <p>Landing the code makes <code>computations/hadron-knot-table.witness.json</code> stale by
 50 % on two assertions, and <strong>the witness cannot be regenerated in this
 container</strong> (the producer does not finish; deuterium alone >50 min). Hand-
@@ -2107,7 +2107,7 @@ an atom-level builder for a per-nucleon one; and an assignment target for a
 use. The corrective in each case was to resolve to the actual object —
 re-measure, parse, read the signature, follow the import. Worth keeping as the
 method rather than as four separate embarrassments.</p>
-<h2>🛑 CORRECTION 2026-09-12 (from PR #7212) — the net figures in this bean's tables are at q = 111/100</h2>
+<h2>🛑 CORRECTION 2026-09-12 (from <a href="https://github.com/litlfred/qou/pull/7212">PR #7212</a>) — the net figures in this bean's tables are at q = 111/100</h2>
 <p>Both tables in this bean quote the three nucleon-model nets as</p>
 <p>build_nucleon_nf     ( 9 crossings)  -0.1883216147
 build_atom_nf_exact  (11, interl.)   -0.2272041420
@@ -2120,7 +2120,7 @@ build_atom_nf_exact  (11, interl.)   -0.22720414203   -0.22715971177
 nucleon_gen_chains   (11, gen-grp)   -0.23324589607   -0.23319771132</p>
 <p>q = 111/100 is <code>pyhecke.gram._H_FRAC</code>'s exactness device, <strong>185 ppm</strong> off the
 substrate — roughly 16000x the 11.54 ppb mu-p tension. Diagnosed 2026-09-04 in
-<code>docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md</code> §(ii)
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md"><code>docs/audits/2026-09-04-delta-net-canon-and-crossing-count-analysis.md</code></a> §(ii)
 and asserted in <code>qbeta_delta_candidate_census_probe</code>; the correction had not
 reached this bean.</p>
 <p>WHY IT MATTERS HERE SPECIFICALLY. This bean's second table gives CONSUMER
@@ -2135,8 +2135,8 @@ calibration constant <code>qbeta_option_e_order_dof_range_probe</code> (merged) 
 <p>NOT closing this bean; only recording the correction. Status left as the owning
 agent set it.</p>
 <h2>2026-09-13 — ALL THREE constructors are excluded, so picking among them does not help</h2>
-<p>From the <code>qou-99qc</code> parity work (<code>d6ca6af2f0d</code>, <code>c33e7d8914a</code>, both merged /
-open on #7336). This does not resolve which constructor is canonical; it
+<p>From the <a href="../qou-99qc/"><code>qou-99qc</code></a> parity work (<a href="https://github.com/litlfred/qou/commit/d6ca6af2f0d"><code>d6ca6af2f0d</code></a>, <a href="https://github.com/litlfred/qou/commit/c33e7d8914a"><code>c33e7d8914a</code></a>, both merged /
+open on <a href="https://github.com/litlfred/qou/issues/7336">#7336</a>). This does not resolve which constructor is canonical; it
 changes what resolving it would buy.</p>
 <p><strong>The alternating character's sign is <code>(-1)^length</code></strong> over the corpus alphabet
 (<code>QOU.Mass.AltCharShiftMultiset.wordChar_sign</code>, sorry-free): every letter has
@@ -2176,10 +2176,10 @@ nucleon_gen_chains    -0.2332458961           -0.2331977113
 is unaffected — it is far larger than this — so the defect stands exactly as
 filed; only the three decimals are wrong. Flagged rather than edited in place,
 since the table is this bean's own record of what it found.</p>
-<h2>Round 70 Formalization Progress (PR #8297)</h2>
+<h2>Round 70 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8297">PR #8297</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.QBeta.GluonVertexPsdParity.four_crossings_psd_and_two_prod_one</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <code>1f88e71305a6e71d41389edf2285daae1528f7d8</code>, Commit 2 / Witness <code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code>, PR <code>litlfred/qou#8297</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/1f88e71305a6e71d41389edf2285daae1528f7d8"><code>1f88e71305a6e71d41389edf2285daae1528f7d8</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8"><code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8297"><code>litlfred/qou#8297</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

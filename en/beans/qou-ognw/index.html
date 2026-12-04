@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T07:46:36Z">2026-08-29 07:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,17 +1221,17 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>2026-08-29: one-row brick LANDED (AddableBoxHookOneRow.lean, sorry-free, lean-direct EXIT 0): (B) at mu=(n) collapses to [n+1]_q = q[n]_q + q^-n = qBracket_add at (n,1). So one-row is NOT open content (corpus infra). HONEST: (B) does NOT decompose by row count -- two-row mu=(a,b) needs the THREE-ROW (a,b,1) hook product (new-row addable box). Derived closed forms: hookProd(a,b)=[a+1]![b]!/[a-b+1]; hookProd(a,b,1)=[a+2][b+1][a]![b-1]!/[a-b+1]. Full (B) = q-hook-length-formula identity, clean route is content/partial-fraction via q-JM eigenvalues (QJucysMurphyEigen) + addable/removable interlacing. Multi-session. Audit: docs/audits/2026-08-29-addable-box-hook-identity-B-proof-structure.md.</p>
-<p>2026-08-29: per-cell bridge brick LANDED (NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq, sorry-free, lean-direct EXIT 0): 1 - q^(2h) = -(q^h)(q-q^-1)[h]_q -- the exact term-by-term relation converting the Macdonald schurElement denominator (1-Q^h at Q=q^2) into the balanced hookProd_q factor. First Lean step of the convention bridge for the telescope-closure route (qou-3quc). Remaining: chain over cells (foldl) + n-stat identity kappa=Sum h - n - 2 n(lam) + Nat.Partition&#x3C;->YoungDiagram carrier.</p>
+<p>2026-08-29: per-cell bridge brick LANDED (NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq, sorry-free, lean-direct EXIT 0): 1 - q^(2h) = -(q^h)(q-q^-1)[h]_q -- the exact term-by-term relation converting the Macdonald schurElement denominator (1-Q^h at Q=q^2) into the balanced hookProd_q factor. First Lean step of the convention bridge for the telescope-closure route (<a href="../qou-3quc/">qou-3quc</a>). Remaining: chain over cells (foldl) + n-stat identity kappa=Sum h - n - 2 n(lam) + Nat.Partition&#x3C;->YoungDiagram carrier.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress 2026-11-17 (Round 66 — PR #8340)</h2>
+<h2>Progress 2026-11-17 (Round 66 — <a href="https://github.com/litlfred/qou/pull/8340">PR #8340</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/AddableCellRatioFakeDegreeTwoRowBallotWeightTensorPowerCharacterOrbitTrace.lean</code> (Lean 4.24.0, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> directory-mode static vacuity &#x26; borrowed-name advisories).</li>
 <li>80-dps <code>mpmath</code> numerical witness stamped in <code>computations/probes/addable-cell-ratio-fake-degree-two-row-ballot-weight-tensor-power-character-orbit-trace.witness.json</code> (<code>scriptHash = 0309390e769d</code>, <code>scriptCommitSha = c43b700db42337a2547c8ff1e2a1665156dd27ea</code>, <code>HEAD = d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8340">https://github.com/litlfred/qou/pull/8340</a> (<code>ready: d46ecc77d14e0e9528cfc49310e88f4e88eb306a</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8340">#8340</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1228,7 +1228,7 @@ reference along with 24 ordinary computation witnesses, replacing the muon
 So the muon lookup returned the PROTON value and every muon-tagged witness in
 the corpus read as a flip.</p>
 <p>CATEGORY ERROR, not a migration step. Migrating a COMPUTATION witness
-muon -> proton is legitimate under qou-1c4y (in-progress). Migrating the datum
+muon -> proton is legitimate under <a href="../qou-1c4y/">qou-1c4y</a> (in-progress). Migrating the datum
 that DEFINES what "muon" means deletes the vocabulary the q0Anchor field is
 written in. This file must keep the muon pin no matter how far the proton
 migration proceeds.</p>
@@ -1257,7 +1257,7 @@ measures the audit under BOTH states of the reference rather than asserting.</li
 </ol>
 <h2>NEXT STEP</h2>
 <ol>
-<li>TELL qou-1c4y TO EXCLUDE THE REFERENCE. The migration is in-progress and will
+<li>TELL <a href="../qou-1c4y/">qou-1c4y</a> TO EXCLUDE THE REFERENCE. The migration is in-progress and will
 re-sweep this file otherwise. The guard now catches it, but an exclusion is
 the real fix. Coordinate with whoever owns that sweep.</li>
 <li>THE REAL DRAINABLE TRANCHE, if one is wanted, is Q0_ANCHOR_MISSING = 1905 --
@@ -1274,7 +1274,7 @@ needs scoped sign-off before it runs. Do not start it unprompted.</li>
 <ol>
 <li><strong>The answer is dominated by the infra exclusion list.</strong> Same 889
 producers, "reaches no q₀" went <strong>173 → 562 → 722</strong> as two artifacts were
-removed: <code>qou_substrate/witness.py</code> (knows both pins because it <em>stamps</em>
+removed: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> (knows both pins because it <em>stamps</em>
 the field; every producer imports it — 400 spurious straddles) and
 <strong>docstring</strong> matches (<code>_precision.py</code> has no q₀ at all, its docstring
 mentions <code>wedderburn_jones_markov</code> — 195 of 198 muon reaches).</li>
@@ -1282,8 +1282,8 @@ mentions <code>wedderburn_jones_markov</code> — 195 of 198 muon reaches).</li>
 (<code>q0</code>, <code>q_0_50dps</code>, <code>q_proton</code>, …). Labelling them is transcription — no
 producer analysis, no re-run, no numerical change. Plus <strong>25</strong> carrying
 BOTH prefixes: deliberate cross-anchor comparisons, EXCLUDE per the
-2026-08-08 owner ruling in <code>qou-pin2</code>.</li>
-<li>New read-only audit <code>computations/audits/q0_anchor_payload_recovery.py</code>,
+2026-08-08 owner ruling in <a href="../qou-pin2/"><code>qou-pin2</code></a>.</li>
+<li>New read-only audit <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_payload_recovery.py"><code>computations/audits/q0_anchor_payload_recovery.py</code></a>,
 population matched byte-identically to the consistency audit (1905 exactly).</li>
 </ol>
 <p><strong>Corrected my own figures once</strong>: first reported 305 of 330, which mixed two
@@ -1296,9 +1296,9 @@ compares code against a <strong>recorded</strong> pin, so it cannot speak about 
 but I should have found it first and reused <code>classify()</code> from the start, which
 is what the corpus-grep checklist is for.</p>
 <h2>2026-08-23 — superseded on main; the swarm overturned my method</h2>
-<p><strong>#5324's fix is redundant.</strong> <code>main</code> landed the restore (<code>2e4745448</code>), the
-diagnosis + guard (<code>7ddaeab36</code>, bean <code>qou-cezp</code>), and a <code>comparison</code> anchor
-(<code>31d1bdf6e</code>) while this branch was open. Branch rebuilt on main carrying only
+<p><strong><a href="https://github.com/litlfred/qou/issues/5324">#5324</a>'s fix is redundant.</strong> <code>main</code> landed the restore (<a href="https://github.com/litlfred/qou/commit/2e4745448"><code>2e4745448</code></a>), the
+diagnosis + guard (<a href="https://github.com/litlfred/qou/commit/7ddaeab36"><code>7ddaeab36</code></a>, bean <a href="../qou-cezp/"><code>qou-cezp</code></a>), and a <code>comparison</code> anchor
+(<a href="https://github.com/litlfred/qou/commit/31d1bdf6e"><code>31d1bdf6e</code></a>) while this branch was open. Branch rebuilt on main carrying only
 additive work; the duplicate commits are dropped, not defended.</p>
 <p><strong>The swarm measured my mechanical classifier at 37 % FALSE-<code>independent</code></strong> —
 130 of 352, in the dangerous direction. 443 of 889 adjudicated (8 of 13 agents
@@ -1375,7 +1375,7 @@ witnesses (mutation, needs sign-off); the AGENTS.md <code>y_lambda_at</code> "mu
 cache" description vs the proton file on disk.</p>
 <h2>2026-08-23 (late) — "do all": the remaining items, done</h2>
 <p><strong>Verified first</strong>: main's <code>q-pinning-50-digit.witness.json</code> holds <strong>muon</strong>
-(so main's own retraction <code>2b370512b</code> is consistent with this work), and
+(so main's own retraction <a href="https://github.com/litlfred/qou/commit/2b370512b"><code>2b370512b</code></a> is consistent with this work), and
 <code>y-lambda-at-q0.witness.json</code> still carries proton — the <code>MUON_ARTIFACTS</code> fix
 stands. Both branches rebased onto main (+213) and re-verified: <code>lean</code>-direct
 exit 0 sorry-free, probe 29/29, all blocking precision gates green.</p>
@@ -1389,7 +1389,7 @@ q₀ (proton-anchor pin)" — false by 495 ppb.</p>
 <p><strong>Extended <code>q0_hardcoded_pin_audit</code> with OFF_PIN.</strong> Its population was a grep of
 the two pin literals, so a file carrying only an off-pin value was never in
 scope — <strong>the third audit with that blind spot</strong>. 18 files found (excluding
-<code>computations/audits/</code>, since a detector necessarily contains what it hunts).</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a>, since a detector necessarily contains what it hunts).</p>
 <p><strong>Fixed a guard that could never succeed, over a typo'd pin.</strong>
 <code>phase1c_proton_h3_symbolic_decomposition.py:219</code>, three defects in one line:
 <code>dir()</code> returns LOCALS and the line is inside <code>main()</code>; <code>Q_50_DIGIT_STR</code> is
@@ -1406,7 +1406,7 @@ the proton file on disk; the 326 transcribable witnesses (a mutation).</p>
 <p><strong>1. The 17 off-pin literals, adjudicated.</strong> 3 leave (documented <code>STALE_Q0</code>;
 a <code>is_f64_padded=True</code> test fixture; a bisection bracket). 7 archival, now
 annotated — the <code>option_e_v5..v9</code> family IS the v1..v9 record
-<code>docs/coordination/option-e.md</code> tracks, and <code>option_e_probe1</code> exists to show
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/option-e.md"><code>docs/coordination/option-e.md</code></a> tracks, and <code>option_e_probe1</code> exists to show
 the published 0.11 % was obtained at that stale q₀; re-pinning would delete its
 subject. 7 migrated, the sharpest being <code>Q_PROTON = "1.10997861"</code> commented
 "proton-pinned spot value" but <strong>+24.5 ppb</strong> off — two probes reported the μ–p
@@ -1418,7 +1418,7 @@ three claims false — the accessor's live body reads no file (cache path is
 and it holds convention <strong>D</strong> not C (which also makes
 <code>wedderburn_jones_markov</code>'s own docstring stale). Two producers load it
 directly and get D-at-proton, correct. Doc:
-<code>docs/audits/2026-08-23-y-lambda-cache-agents-md-staleness.md</code>, three costed
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-y-lambda-cache-agents-md-staleness.md"><code>docs/audits/2026-08-23-y-lambda-cache-agents-md-staleness.md</code></a>, three costed
 options, recommendation = rewrite as a closed case.</p>
 <p><strong>3. The 326 → 229 labelled.</strong> <code>Q0_ANCHOR_MISSING</code> 1880 → 1651, <code>Q0_FLIP</code> 0,
 <code>--strict</code> exit 0.</p>

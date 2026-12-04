@@ -1215,16 +1215,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while verifying PR #4824's §1 consolidation claim with the three-way
-per-file drop check sibling #4840 proposed. PR #3793 had recorded, in a comment
+<p>Surfaced while verifying <a href="https://github.com/litlfred/qou/pull/4824">PR #4824</a>'s §1 consolidation claim with the three-way
+per-file drop check sibling <a href="https://github.com/litlfred/qou/issues/4840">#4840</a> proposed. <a href="https://github.com/litlfred/qou/pull/3793">PR #3793</a> had recorded, in a comment
 on <code>TorusKnotMass.lean</code>, that a fabricated
 <code>noncomputable instance : TorusKnotMass := ⟨0, rfl⟩</code> did not typecheck, and
 that the resulting non-compiling file "escaped CI only because it is orphaned
 from the <code>QOU</code> umbrella". That comment was dropped when the instance-removal
 reached main by a different route.</p>
-<p><strong>Both halves of #3793's claim are now confirmed.</strong></p>
+<p><strong>Both halves of <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s claim are now confirmed.</strong></p>
 <h2>1. The typecheck claim — verified</h2>
-<p>At #3793's base (<code>b759f24f</code>) the class had <strong>9 explicit fields</strong> including
+<p>At <a href="https://github.com/litlfred/qou/issues/3793">#3793</a>'s base (<a href="https://github.com/litlfred/qou/commit/b759f24f"><code>b759f24f</code></a>) the class had <strong>9 explicit fields</strong> including
 <code>factors_distinct : gauge_mass_factor ≠ scalar_mass_factor</code>. <code>⟨0, rfl⟩</code>
 supplies 2 of 9, and <code>gauge_mass_factor = 0</code> forces
 <code>factors_distinct : (0:ℝ) ≠ 0</code>, unprovable. It could not have elaborated.</p>
@@ -1393,10 +1393,10 @@ attributable.</li>
 <li><strong>Triage the 347 dead-roots separately</strong> — they sample clean, so they are
 <em>unwired</em>, not rotten. Decide per subtree whether to wire or delete;
 deleting healthy proved content would be the worse error.</li>
-<li><del>Cheap guard</del> — <code>scripts/lean-orphan-modules.sh</code> (read-only, exits
+<li><del>Cheap guard</del> — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-orphan-modules.sh"><code>scripts/lean-orphan-modules.sh</code></a> (read-only, exits
 non-zero when orphans exist, so it can gate once the count is driven down).</li>
 </ol>
-<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session qou-xz6t)</h2>
+<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session <a href="../qou-xz6t/">qou-xz6t</a>)</h2>
 <p>Taking step 2 ("which orphans are actually broken?"). <strong>Not</strong> touching the lakefile <code>globs</code> yet: this sandbox cannot run <code>lake build</code> at all (<code>.lake/packages/mathlib</code> was restored from <code>lake-cache/qou-v4-24-0</code> with no <code>.git</code>, so any dep-resolving lake call wipes 6990 oleans), so a <code>globs</code> change here would be unverifiable — exactly the kind of claim this bean's own §2 correction warns against. Surveying with <code>lean-direct-cone.sh --all -k</code>, which bypasses Lake entirely, to produce the per-module green/red list that a <code>globs</code> flip needs as its prerequisite.</p>
 <h2>FINDING 2026-08-15 — the premise is already fixed; the 44 % figure is stale</h2>
 <p><strong><code>lake build</code> DOES build these modules.</strong> The lakefile now carries</p>
@@ -1405,7 +1405,7 @@ name = "QOU"
 srcDir = "."
 globs = ["QOU", "QOU.+"]     # "WIDEN THE BUILD TO THE WHOLE TREE (bean qou-rc7b)"
 </code></pre>
-<p><code>QOU.+</code> is <code>Glob.andSubmodules</code> — the module and <strong>all</strong> its submodules — so every <code>.lean</code> under <code>lean/QOU/</code> is in the library target whether or not <code>QOU.lean</code> imports it. This bean's §2 conclusion ("<code>lake build QOU</code> never elaborates them") was true when written on 2026-08-09 and has since been fixed by <code>qou-rc7b</code>; the bean was never closed.</p>
+<p><code>QOU.+</code> is <code>Glob.andSubmodules</code> — the module and <strong>all</strong> its submodules — so every <code>.lean</code> under <code>lean/QOU/</code> is in the library target whether or not <code>QOU.lean</code> imports it. This bean's §2 conclusion ("<code>lake build QOU</code> never elaborates them") was true when written on 2026-08-09 and has since been fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>; the bean was never closed.</p>
 <p><strong>Verified by direct experiment, not inference</strong> — the same throwaway-package method this bean's §2 used, re-run <em>with</em> <code>globs</code> set (toolchain v4.24.0, no Mathlib, so it cannot touch the restored cache):</p>
 <pre><code>lakefile: globs = ["Lib", "Lib.+"];  Lib.lean (root) + Lib/Orphan.lean (imported by nothing)
 $ lake build
@@ -1422,7 +1422,7 @@ produced: lean/Lib.olean, lean/Lib/Orphan.olean
 <p>If <code>globs</code> builds all 1902 modules, then <strong>any broken module makes <code>lake build</code> red right now</strong>. This bean's own sample (153 modules, 94.8 % green, 8 failures) implies on the order of tens of genuinely-failing modules across the tree. That is no longer "unchecked code sitting in the dark" — it is a <strong>currently-failing build</strong>, or else those modules were fixed too.</p>
 <p>A whole-corpus <code>scripts/lean-direct-cone.sh --all -k</code> survey is running to settle it; results to be appended here.</p>
 <h3>Correction to my own commit on this branch</h3>
-<p>Commit <code>8becb91</code> ("register the §7c split sibling + QChebyshevFunction") justified adding those imports partly as making the modules "actually get compiled by <code>lake build QOU</code>". <strong>That justification was wrong</strong> — <code>globs</code> already compiled them. What the commit did correctly was satisfy <code>lean-orphan-gate</code> (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/8becb91"><code>8becb91</code></a> ("register the §7c split sibling + QChebyshevFunction") justified adding those imports partly as making the modules "actually get compiled by <code>lake build QOU</code>". <strong>That justification was wrong</strong> — <code>globs</code> already compiled them. What the commit did correctly was satisfy <code>lean-orphan-gate</code> (which exited 1) and make the umbrella explicit; the build-coverage benefit I claimed was not real. The change is still defensible as hygiene, but the stated benefit is retracted here.</p>
 <h2>Whole-corpus compile survey — INTERIM at 99.5 % (2026-08-15)</h2>
 <p><code>scripts/lean-direct-cone.sh --all -k -j4</code> over the whole tree (v4.24.0, restored oleans, Lake bypassed). Two runs: the first was killed by a container restart at ~82 %, the second resumed from the surviving oleans and reached 99.5 %.</p>
 <pre><code>[1893/1903 99.5%] ok=1891 err=1 blocked=1 ready=0 inflight=1
@@ -1433,10 +1433,10 @@ produced: lean/Lib.olean, lean/Lib/Orphan.olean
 <li>This bean's §"Why this matters" implied a large unchecked-and-possibly-broken set; the 153-module sample (94.8 % green, 8 failures) extrapolates to ~100 failures across 1903. Actual: <strong>1</strong>.</li>
 <li>My own escalation hypothesis — "if <code>globs</code> builds everything then any red module means <code>lake build</code> is red <em>now</em>, and there are probably tens" — is also wrong on the count. There is one.</li>
 </ul>
-<p>So the honest close is: the <code>globs</code> change (bean <code>qou-rc7b</code>) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.</p>
+<p>So the honest close is: the <code>globs</code> change (bean <a href="../qou-rc7b/"><code>qou-rc7b</code></a>) did not expose a broken corpus. The modules that were previously unbuilt are, with one exception, fine.</p>
 <p><strong>Still in flight:</strong> <code>QOU.Machinery.HeckeH4WedderburnMulC</code> (>5 min single-module elaboration; the H4 Wedderburn modules are heavy), with 8 dependents queued behind it — <code>HeckeH4Semisimple</code>, <code>HeckeH4RepDecomp</code>, <code>HeckeH4WedderburnInv</code>, <code>HeckeH4Wedderburn</code>, <code>Hecke.MarkovTraceOnH3A/H4A</code>, <code>Hecke.FullRankFromWedderburn</code>, <code>Hecke.InstanceOnH3A/H4A</code>, <code>SchurWeyl.QJucysMurphy</code>.</p>
 <p>The identity of the single <code>err</code> module comes from the run's <code>--report</code> TSV, written at completion; it is one of that Hecke/Wedderburn chain. <strong>Not naming it until the TSV lands</strong> — guessing which of eleven modules failed is exactly the over-claim this repo's disciplines forbid.</p>
-<p><strong>Caveat on scope.</strong> <code>lean-direct-cone</code> bypasses Lake and writes <strong>no <code>.trace</code> files</strong>, so this is evidence about <em>elaboration</em>, not about what a real <code>lake build</code> would do incrementally. It is the right instrument for "does this code compile"; it is not a substitute for a real build, and (per the note added to <code>qou-52i4</code>) its output is not a cache-seeding candidate.</p>
+<p><strong>Caveat on scope.</strong> <code>lean-direct-cone</code> bypasses Lake and writes <strong>no <code>.trace</code> files</strong>, so this is evidence about <em>elaboration</em>, not about what a real <code>lake build</code> would do incrementally. It is the right instrument for "does this code compile"; it is not a substitute for a real build, and (per the note added to <a href="../qou-52i4/"><code>qou-52i4</code></a>) its output is not a cache-seeding candidate.</p>
 <h2>RESOLVED — the one error is identified and fixed</h2>
 <p>The survey's single <code>err</code> is <strong><code>QOU.SchurWeyl.QJucysMurphy</code></strong>, failing with six occurrences of</p>
 <pre><code>error: ring_nf made no progress on goal      (lines 170, 174, 176, 197, 201, 203)
@@ -1467,7 +1467,7 @@ produced: lean/Lib.olean, lean/Lib/Orphan.olean
 </tr>
 </tbody>
 </table>
-<p>So <code>qou-kljb</code> closes as: <strong>the premise was fixed by <code>qou-rc7b</code>'s <code>globs</code>, and widening the build exposed exactly one real breakage, now repaired.</strong> Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own "tens of failures" escalation was right.</p>
+<p>So <a href="./"><code>qou-kljb</code></a> closes as: <strong>the premise was fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>'s <code>globs</code>, and widening the build exposed exactly one real breakage, now repaired.</strong> Neither this bean's implied ~100 failures (extrapolating its 153-module sample) nor my own "tens of failures" escalation was right.</p>
 <p>Remaining honest caveat: <code>lean-direct-cone</code> bypasses Lake and writes no <code>.trace</code> files, so this is evidence about <strong>elaboration</strong>, not about what an incremental <code>lake build</code> does. A real <code>lake build</code> run is still the only way to confirm build-level green, and cannot be done in this container without evicting the restored olean cache.</p>
 <h3>Side finding — <code>QOU.Machinery.HeckeH4Semisimple</code> is a resource outlier</h3>
 <p>The survey's final module took <strong>>11 minutes and 5.2 GB RSS</strong> to elaborate, for 688 lines carrying <strong>8 declarations</strong>. Every other module in the corpus finished in seconds.</p>
@@ -1496,12 +1496,12 @@ produced: lean/Lib.olean, lean/Lib/Orphan.olean
 </tbody>
 </table>
 <h3>Correction: I said "nothing imports QJucysMurphy". That was wrong.</h3>
-<p><code>QOU.lean:332</code> imports it. My grep was <code>grep -rln "import QOU.SchurWeyl.QJucysMurphy" QOU/</code> — which searches the <code>QOU/</code> <strong>subdirectory</strong> and therefore never looks at the root file <code>lean/QOU.lean</code> itself. The conclusion I drew from it ("no dependents, so it failed silently with nothing downstream") was an artifact of that path restriction.</p>
+<p><code>QOU.lean:332</code> imports it. My grep was <code>grep -rln "import QOU.SchurWeyl.QJucysMurphy" QOU/</code> — which searches the <code>QOU/</code> <strong>subdirectory</strong> and therefore never looks at the root file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>lean/QOU.lean</code></a> itself. The conclusion I drew from it ("no dependents, so it failed silently with nothing downstream") was an artifact of that path restriction.</p>
 <h3>What that changes — the conclusion is stronger, not weaker</h3>
 <p>The single error was <strong>not</strong> an isolated orphan. It blocked the umbrella root, and the lakefile sets <code>defaultTargets = ["QOU"]</code>. So <strong><code>lake build</code> was failing</strong> on this corpus until the fix in this branch.</p>
 <p>That means my earlier escalation hypothesis was right <em>in kind</em> and wrong <em>in magnitude</em>: I predicted "<code>lake build</code> is red now, probably tens of failures". It was red — from exactly <strong>one</strong> module.</p>
 <h3>Close</h3>
-<p><code>qou-kljb</code> closes as: the "795/837 never built" premise was already fixed by <code>qou-rc7b</code>'s <code>globs</code>; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (<code>ring</code> → <code>noncomm_ring</code>, six sites, compile-verified) and the corpus is now green.</p>
+<p><a href="./"><code>qou-kljb</code></a> closes as: the "795/837 never built" premise was already fixed by <a href="../qou-rc7b/"><code>qou-rc7b</code></a>'s <code>globs</code>; widening the build exposed exactly one real breakage, which blocked the root; that breakage is fixed (<code>ring</code> → <code>noncomm_ring</code>, six sites, compile-verified) and the corpus is now green.</p>
 <h3>Resource outliers (the real remaining constraint)</h3>
 <p>Six modules dominate build time — the H4 Wedderburn cluster plus one Pauli witness:</p>
 <table>

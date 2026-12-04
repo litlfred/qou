@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T18:08:19Z">2026-08-30 18:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What is being measured (PR #6304, branch <code>claude/nf-q-degree-2026-08-30</code>)</h2>
+<h2>What is being measured (<a href="https://github.com/litlfred/qou/pull/6304">PR #6304</a>, branch <code>claude/nf-q-degree-2026-08-30</code>)</h2>
 <p><code>hecke_core_symbolic.build_atom_nf_sym(Z, N)</code> returns the atom's Hecke normal
 form as six coefficients carried symbolically in <code>q</code>. Their <strong>q-degree counts
 crossings</strong>: the coefficients are built by repeated <code>hm_sym(nf, 1, d, gen)</code>,
@@ -1228,7 +1228,7 @@ i.e. by multiplying by <code>(σ_gen + d·I)</code> with <code>d ∈ {0, −h, �
 <code>h = q − q⁻¹</code>, and each such factor moves the Laurent degree by at most one.
 So the degree reads the braid word's length off algebraically — no <code>q₀</code>, no
 anchor, no AME.</p>
-<p>Probe: <code>computations/substrate/atom_nf_q_degree_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/atom_nf_q_degree_probe.py"><code>computations/substrate/atom_nf_q_degree_probe.py</code></a>.</p>
 <h2>Method note (the gate is the interesting part)</h2>
 <p>Two implementations cross-checked before any number is reported: the
 authoritative <code>hm_sym</code> (sympy) and an exact Laurent-dict mirror
@@ -1292,7 +1292,7 @@ every point, no tolerance. Off the N=Z chain the Z-dependence is real
 (³H span 68 vs ³He 74), so the closed forms are stated for N=Z only.</p>
 </li>
 </ol>
-<h2>Why it matters for <code>qou-brng</code></h2>
+<h2>Why it matters for <a href="../qou-brng/"><code>qou-brng</code></a></h2>
 <p>The q-degree is an algebraic readout of <strong>which bond set a producer's braid
 word encodes</strong>: complete graph → <code>A²/2</code>; bounded/chain coordination → linear.
 Measured, <code>build_atom_nf_sym</code> encodes the complete graph — the bond set
@@ -1301,7 +1301,7 @@ no plateau, and which observed saturation refutes.</p>
 <p>Eleven other non-deprecated files carry the same <code>for prev in range(k)</code> loop.</p>
 <p>Scope: <strong>scope-(a)</strong> about these producers. It does not say the framework's
 physics requires the complete graph, and it does not decide the
-coefficient/mechanism question <code>qou-brng</code> is open on.</p>
+coefficient/mechanism question <a href="../qou-brng/"><code>qou-brng</code></a> is open on.</p>
 <h2>Open follow-up</h2>
 <p><code>computations/closed_form_tau_M.py::closed_form_ratio</code> uses a DIFFERENT bond
 set — <code>for k_idx in range(A-1)</code> over adjacent pairs of <code>["p"]*Z + ["n"]*N</code>,
@@ -1312,7 +1312,7 @@ result in this arc: the complete graph by <code>CoordinationSaturation</code>, t
 by <code>ChainBondOrderDependence.orderIndependent_iff</code> (arrangement-invariant iff
 <code>L_pp = L_pn = L_nn</code>, and <code>closed_form_ratio</code> uses three manifestly different
 factors <code>z</code>, <code>z − h</code>, <code>z − h(1/2 − δ/4)</code>). Not yet written up; needs its own
-measurement before any durable claim. See also <code>qou-48is</code>.</p>
+measurement before any durable claim. See also <a href="../qou-48is/"><code>qou-48is</code></a>.</p>
 <h2>Extended: three bond sets, and the sibling's Z=0 artifact (2026-08-30)</h2>
 <p><strong>The measurement upgraded from an ablation to a three-way comparison</strong>, which is
 what actually supports the diagnostic claim. Changing ONLY the pair-bond set,
@@ -1351,8 +1351,8 @@ the difference of the two words, its own comment reading
 <p>So there are <strong>three</strong> bond sets live across the atom-word builders, in two
 growth classes.</p>
 <h2>Sibling coordination — a correction delivered before it cost them</h2>
-<p>Sibling PR <strong>#6306</strong> (<code>qou-tower</code>) opened on the same measurement minutes after
-#6304, independently reaching the same Laurent-dict technique.</p>
+<p>Sibling PR <strong><a href="https://github.com/litlfred/qou/issues/6306">#6306</a></strong> (<a href="../qou-tower/"><code>qou-tower</code></a>) opened on the same measurement minutes after
+<a href="https://github.com/litlfred/qou/issues/6304">#6304</a>, independently reaching the same Laurent-dict technique.</p>
 <ul>
 <li><strong>Independent agreement at A=1</strong> — all six degrees and all six term counts,
 both nucleons, two implementations. Banked as a correctness gate.</li>
@@ -1362,18 +1362,18 @@ possible shell structure. Those four numbers are exactly the <strong>Z=0</strong
 max over Z at each A is 22, 48, 76, 106, 138, 172, 208, 246 — strictly
 increasing, ΔΔ = 2 constant, quadratic. Pure-neutron matter maximises
 cancellation (nn bonds carry <code>d = −h</code> in both slots; the charge-closure loop
-is empty at Z=0). Flagged on #6306 before their scan ran.</li>
+is empty at Z=0). Flagged on <a href="https://github.com/litlfred/qou/issues/6306">#6306</a> before their scan ran.</li>
 <li>Genuine non-monotonicity exists but in <strong>Z at fixed A</strong> (A=8: Z=1→2 dips
 164 → 158), a different axis, needing A ≥ 8 to see. One dip is not a pattern.</li>
 </ul>
-<p>Also flagged on <strong>#6302</strong> (same bean <code>qou-brng</code>): its §2 rests on the count
+<p>Also flagged on <strong><a href="https://github.com/litlfred/qou/issues/6302">#6302</a></strong> (same bean <a href="../qou-brng/"><code>qou-brng</code></a>): its §2 rests on the count
 channel being affine in A, which holds — but because the default word carries
 no pair bonds, a scope label the PR does not currently carry.</p>
 <h2>Method traps worth keeping</h2>
 <ol>
 <li><strong><code>sp.expand</code> after every <code>hm_sym</code> step.</strong> Comparing final vectors with
 <code>sp.cancel(sp.expand(...))</code> hangs at A=3: the unexpanded result is a DAG in
-memory that sympy walks as a tree. #6306 independently hit this as an 862 s
+memory that sympy walks as a tree. <a href="https://github.com/litlfred/qou/issues/6306">#6306</a> independently hit this as an 862 s
 A=2 verify.</li>
 <li><strong>Compare in lockstep, not at the end.</strong> The gate compares after every
 factor, so a control-flow transcription error surfaces where it happens
@@ -1382,14 +1382,14 @@ because cancellation is what the Z=0 line is made of.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8205)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8205">PR #8205</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>AtomNFQDegreeBondSetDichotomy.lean</code>, <code>TwoNucleonChannelSignObstruction.lean</code>, <code>PairLayerLinearRampParity.lean</code>, <code>ChainMirrorSplittingChargeSymmetry.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact <code>TL_3</code> Laurent polynomial probe (<code>computations/probes/atom_nf_qdegree_pair_ramp_mirror_probe.py</code>) and stamped witness (<code>computations/probes/atom-nf-qdegree-pair-ramp-mirror-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8205 (<code>ready: ed5c0c87c86301f2666c843555cc576831d17a74</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8205">PR #8205</a> (<code>ready: ed5c0c87c86301f2666c843555cc576831d17a74</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8205">#8205</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

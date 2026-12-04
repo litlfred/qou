@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T16:32:52Z">2026-09-13 16:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:42Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found as a by-product of answering the carrier question for <code>qou-o6ml</code>
-(bean <code>qou-mbbf</code>, PR #7322), while checking whether the arc's closing
+<p>Found as a by-product of answering the carrier question for <a href="../qou-o6ml/"><code>qou-o6ml</code></a>
+(bean <a href="../qou-mbbf/"><code>qou-mbbf</code></a>, <a href="https://github.com/litlfred/qou/pull/7322">PR #7322</a>), while checking whether the arc's closing
 measurement is stale. NOT caused by that branch.</p>
 <h2>What is stale</h2>
-<p><code>computations/he4_link_volume_braid_closure.py</code> carries a baked <code>CLOSURE</code> dict
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/he4_link_volume_braid_closure.py"><code>computations/he4_link_volume_braid_closure.py</code></a> carries a baked <code>CLOSURE</code> dict
 (lines 62-69) transcribing a live run, plus a comment reading</p>
 <pre><code>Every mode (avg -> +sigma / -sigma / drop) gives the same non-geometric
 outcome; +sigma tabulated.
@@ -1273,11 +1273,11 @@ under <code>"borromean"</code> in all three modes.</p>
 <h2>Root cause, established rather than guessed</h2>
 <p><code>atom_canonical_crossings</code> forwards <code>intra_order</code> to
 <code>mass_at_3A_proper.atom_braid_word_3A</code>, whose default became <code>"borromean"</code> in
-<code>7db032fb48</code> (2026-09-05) — each nucleon's confinement core became the
+<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (2026-09-05) — each nucleon's confinement core became the
 alternating <code>(s0 s1^-1)^3</code>. Re-running with <code>intra_order="grouped"</code> reproduces
 the baked table exactly, all five rows, all three modes. That is the
 discriminator: the table is not wrong-as-written, it is <strong>stale</strong>, and by the
-same commit as <code>qou-sikd</code>'s 45 %/52 % trace move.</p>
+same commit as <a href="../qou-sikd/"><code>qou-sikd</code></a>'s 45 %/52 % trace move.</p>
 <h2>🛑 DO NOT read 9.966512 as the proton's volume</h2>
 <p>It varies by up to <strong>2x</strong> across the averaging mode (9.966512 / 11.942872 /
 10.215606), and that mode is an unresolved <em>rendering</em> convention — how an
@@ -1292,7 +1292,7 @@ witness, or hand-editing the baked dict. Both are changes to a producer's
 recorded output under AGENTS.md "ASK THE OWNER BEFORE CHANGING THINGS"
 (2026-09-07), and neither exemption applies: it does not increase precision, and
 which word is canonical for THIS producer's purpose is not settled by any single
-corpus artifact — the same open question <code>qou-sikd</code> raises for the tr_M
+corpus artifact — the same open question <a href="../qou-sikd/"><code>qou-sikd</code></a> raises for the tr_M
 consumers. Same commit, same decision, and they should be decided together.</p>
 <p>Note the baked table is <code>CLOSURE</code>, consulted when <code>--live</code> is absent, i.e. the
 default path. Anyone reading proton/neutron geometricity off this producer
@@ -1303,13 +1303,13 @@ PYTHONPATH=computations python3 -u computations/probes/atom_closure_geometry_pro
 </code></pre>
 <p>5/5; skips cleanly with a message when SnapPy is absent, since a bare container
 is the default here.</p>
-<p>Cross-links: <code>qou-mbbf</code> (the A+1 component law and the carrier question),
-<code>qou-sikd</code> (the same commit, on the trace side), <code>qou-o6ml</code> (the arc).</p>
-<h2>Round 57 Implementation (PR #8350)</h2>
+<p>Cross-links: <a href="../qou-mbbf/"><code>qou-mbbf</code></a> (the A+1 component law and the carrier question),
+<a href="../qou-sikd/"><code>qou-sikd</code></a> (the same commit, on the trace side), <a href="../qou-o6ml/"><code>qou-o6ml</code></a> (the arc).</p>
+<h2>Round 57 Implementation (<a href="https://github.com/litlfred/qou/pull/8350">PR #8350</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <code>35175f892e4827e826a23a3d007073dd800ff733</code>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
+<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/35175f892e4827e826a23a3d007073dd800ff733"><code>35175f892e4827e826a23a3d007073dd800ff733</code></a>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

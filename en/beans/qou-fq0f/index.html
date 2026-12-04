@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T10:24:30Z">2026-09-06 10:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:50Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The measurement</h2>
 <p>The Wenzl level is fixed by the Markov parameter via <code>Q^r = z_W/(1 - Q + z_W)</code>,
-<code>Q = q²</code>, <code>z_W = q·z</code> (<code>computations/markov/markov_weights_symbolic.py</code>). At the
+<code>Q = q²</code>, <code>z_W = q·z</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_weights_symbolic.py"><code>computations/markov/markov_weights_symbolic.py</code></a>). At the
 proton pin:</p>
 <table>
 <thead>
@@ -1270,7 +1270,7 @@ residual: the closed forms carry a literal factor <code>(A z − q³)</code>, <c
 <code>WenzlWeightVanishing.lean</code> certifies the cap. Nothing computed is wrong.</p>
 <p>What is wrong is a <strong>content block that argues the opposite</strong>, in prose the
 C→D migration never touched.</p>
-<p><code>folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.md</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.md"><code>folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.md</code></a>,
 "Two layers have to be got right", bullet 1:</p>
 <blockquote>
 <p><strong>Weight layer.</strong> The two-variable Schur function s_λ(q, q⁻¹)/H_q(λ) vanishes
@@ -1297,10 +1297,10 @@ level while C does not is an argument FOR D that has never been written
 down. r = 2 means the Markov trace factors through the two-row
 (Temperley–Lieb) quotient. Is that intended structure or an accepted
 consequence? It bears on the TL-kernel item already flagged as
-grouped-specific under <code>qou-hu1f</code>.</li>
+grouped-specific under <a href="../qou-hu1f/"><code>qou-hu1f</code></a>.</li>
 </ol>
 <h2>Producer defect found alongside (fix landed with this bean)</h2>
-<p><code>computations/h4_markov_weights_closed_form.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4_markov_weights_closed_form.py"><code>computations/h4_markov_weights_closed_form.py</code></a>:</p>
 <ul>
 <li><strong>:346</strong> <code>cfc = closed_forms(sympify(canonical_q0), z0)</code> evaluated the
 <strong>canonical proton-pin</strong> weights with <code>z0 = XCHECK_Z</code>, the convention-<strong>C</strong>
@@ -1326,7 +1326,7 @@ sweep would have broken the good arm and missed the point of the bad one.</p>
 <hr>
 <h2>The row cap is worth ~100x, and nobody was taking it</h2>
 <p>Recorded 2026-09-06, same pass. This is the consequence of r = 2 that matters
-operationally, and it lands on <code>qou-sv7h</code> ("binding compute cannot scale").</p>
+operationally, and it lands on <a href="../qou-sv7h/"><code>qou-sv7h</code></a> ("binding compute cannot scale").</p>
 <p><code>tr_M_via_wenzl_bridge_mpfr</code> sums <code>y_λ · χ_λ</code> over <strong>every</strong> partition of n. Under
 D, <code>y_λ = 0</code> for <code>ℓ(λ) > 2</code>, so most of those terms are identically zero — but χ_λ
 was built for all of them anyway, at full seminormal-matrix cost:</p>
@@ -1367,7 +1367,7 @@ TOTAL             65.46 s  -> 0.66 s      99.5x
 helium-4  (H_12)  >1200 s TIMEOUT -> 19.37 s
 </code></pre>
 <p>The last line is the point: <code>atomic_tr_m_helium4.py</code> was one of the four
-producers the <code>qou-hu1f</code> regeneration pass could not run at all. It is not a
+producers the <a href="../qou-hu1f/"><code>qou-hu1f</code></a> regeneration pass could not run at all. It is not a
 scalability <em>problem</em> at A=4; it was 91 % waste.</p>
 <h3>Why it wasn't already free</h3>
 <p>The skip is <code>y_lam == 0</code>, and the witness does not store zeros — it stores
@@ -1392,7 +1392,7 @@ must accept. <code>q</code> is now read from the same witness table as <code>z</
 a table with no <code>q</code> yields None, and the cap has to be earned.</p>
 <hr>
 <h2>The 2026-06-10 no-truncation directive is satisfied — it searched the wrong factor</h2>
-<p><code>docs/audits/2026-06-10-binding-active-set-compute-optimization.md</code> carries an
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-10-binding-active-set-compute-optimization.md"><code>docs/audits/2026-06-10-binding-active-set-compute-optimization.md</code></a> carries an
 owner directive that has blocked partition-count reduction since June:</p>
 <blockquote>
 <p><strong>NO truncation — only provable exact-0.</strong> … the precision discipline admits
@@ -1448,7 +1448,7 @@ the corrected one.</p>
 <code>chi_all_lambda_window</code> or <code>chi_all_lambda_general</code> accepts a partition
 restriction, so taking the cap means threading a <code>shapes</code> parameter through
 three kernels plus the dispatcher. The marginal value is also lower than it
-first looks: a sibling's <strong>window transfer</strong> (<code>qou-wdij</code>) already removed the
+first looks: a sibling's <strong>window transfer</strong> (<a href="../qou-wdij/"><code>qou-wdij</code></a>) already removed the
 <code>d_λ</code> wall that made this urgent — 963× at ⁴He (kernel 401.41 s → 0.42 s), with
 ⁶Li/⁷Li reachable. Worth doing, not worth rushing.</p>
 <h2>🟧 OWNER RULING 2026-09-07 — D7 = option 1, CHANNEL-SCOPED</h2>
@@ -1458,16 +1458,16 @@ Orellana's row cap) is what establishes that D <em>is</em> the two-row truncatio
 so is what makes the boundary computable: D retains <strong>83.3333 %</strong> of the algebra
 at <code>n = 3</code> (the <code>Q_β</code> ladder's <code>H₃</code>) and <strong>0.0434 %</strong> at <code>n = 12</code> (⁴He). That
 <code>n</code>-dependence is why the ruling is channel-scoped rather than global.</p>
-<p>Full ruling: <code>docs/coordination/2026-09-05-owner-gated-bean-triage.md</code> §D7.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<p>Full ruling: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-09-05-owner-gated-bean-triage.md"><code>docs/coordination/2026-09-05-owner-gated-bean-triage.md</code></a> §D7.</p>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carriers M6 and M8 of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-11-16 — Convention D Wenzl Level r=2 Identity (<code>QOU.Foundations.ConventionDFrobeniusMarkovTower</code>, PR #8166)</h2>
+<p>Tracked under carriers M6 and M8 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-11-16 — Convention D Wenzl Level r=2 Identity (<code>QOU.Foundations.ConventionDFrobeniusMarkovTower</code>, <a href="https://github.com/litlfred/qou/pull/8166">PR #8166</a>)</h2>
 <ul>
 <li>Formalized <code>wenzlLevelRTwoResidual</code>, <code>conventionD_wenzl_level_two_residual_eq_one</code>, <code>conventionD_wenzl_level_two_identity</code>, <code>threeRowFactor</code>, and <code>conventionD_three_row_factor_vanishes</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDFrobeniusMarkovTower.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
-<li>Commit: <code>246ab0f17af473b433e680ddc0223712e5c0d13c</code> | PR: <code>https://github.com/litlfred/qou/pull/8166</code></li>
+<li>Commit: <a href="https://github.com/litlfred/qou/commit/246ab0f17af473b433e680ddc0223712e5c0d13c"><code>246ab0f17af473b433e680ddc0223712e5c0d13c</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8166</code></li>
 <li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

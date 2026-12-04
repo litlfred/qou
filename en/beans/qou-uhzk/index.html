@@ -1265,7 +1265,7 @@ to already suspect. Same for Jones 1987.</p>
 <p>The graph was correct and unused: <code>graphSearch</code> lived in a pipeline module with
 a CLI, and the discipline an agent actually follows is a list of greps. A
 capability behind a script path and a flag spelling is not on that list.</p>
-<p><strong><code>corpus_search</code> (MCP)</strong> — folio-assistant <code>6d79ff4</code>. Added to
+<p><strong><code>corpus_search</code> (MCP)</strong> — folio-assistant <a href="https://github.com/litlfred/qou/commit/6d79ff4"><code>6d79ff4</code></a>. Added to
 <code>adapters/mcp-server/tools/graph.ts</code> beside <code>search_graph</code> / <code>get_neighbors</code>,
 which are deliberately disjoint (one answers "which nodes contain these words",
 the other "what is adjacent") so that using them together meant search → copy
@@ -1273,7 +1273,7 @@ an id → walk → repeat, and the graph contributed nothing to a search. I firs
 wrote it as a separate tool in the document adapter and undid that: the graph
 tools share a lazily-built index measured at 29,780 nodes on this corpus, and a
 separate tool would have rebuilt it per call.</p>
-<p><strong><code>AGENTS.md</code> step 0</strong> — qou <code>85be360bea</code>. Placed BEFORE the six greps, not as
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> step 0</strong> — qou <a href="https://github.com/litlfred/qou/commit/85be360bea"><code>85be360bea</code></a>. Placed BEFORE the six greps, not as
 a seventh path, because it is not another sample of the same kind: all six are
 greps and they share one blind spot — a grep finds prior work only if it used
 YOUR words. It also says what to read in the answer (<code>why</code> / <code>~</code> for a
@@ -1291,7 +1291,7 @@ one heading twice; removed.</p>
 graph-reached, <code>byProvenance {"authored": 67}</code> — <strong>zero ingested</strong>, which is
 <code>hoefsmit1974</code> (83 citations, source not held) visible in one line.</p>
 <hr>
-<h2>Correction (2026-09-05, <code>qou-3i7m</code> / PR #6819) — the seven targets are all <code>prose</code></h2>
+<h2>Correction (2026-09-05, <a href="../qou-3i7m/"><code>qou-3i7m</code></a> / <a href="https://github.com/litlfred/qou/pull/6819">PR #6819</a>) — the seven targets are all <code>prose</code></h2>
 <p>This bean says the 35 prefix-less refs point at <em>"seven <code>prose</code>/<code>example</code>
 blocks in the transfer-matrix appendix and braids-and-knots"</em>. Re-measured by
 loading every block and reading its <code>kind</code>: <strong>all seven are <code>prose</code>. None is an
@@ -1307,7 +1307,7 @@ exception: of 324 prose blocks in the paper <strong>315 are prefixed</strong>
 bare labels among all 3526 blocks. The permission exists and 97.2 % of prose
 declines it.</p>
 <p>Re-derive with <code>bun run content/pipeline/prefixless-ref-audit.ts</code> (added by
-PR #6819) rather than by re-reading either bean — it reports per-target
+<a href="https://github.com/litlfred/qou/pull/6819">PR #6819</a>) rather than by re-reading either bean — it reports per-target
 existence and kind, and exits non-zero only on a genuinely missing target.</p>
 
 

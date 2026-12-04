@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T20:56:23Z">2026-09-14 20:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:42Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1241,19 +1241,19 @@ CANDIDATES (distinct lean/producer pairs) :  46      = 2.2% of 2086
 <pre><code>jetJacobianBase = !![1/4, -1, 55/16; 1/2, 0, -1/16; 1, 0, 0]
 </code></pre>
 <p>as <em>"witnessed from the framework's own canonical Markov traces
-(<code>computations/jet_order_pivots.py</code>)"</em>. Running that producer today gives
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/jet_order_pivots.py"><code>computations/jet_order_pivots.py</code></a>)"</em>. Running that producer today gives
 <code>!![1/4, 0, 11/4; 1/2, 1, 1/4; 1, 0, 0]</code> — elimination determinant <strong><code>−11/4</code>,
 not the <code>1/16</code> the Lean carries</strong>, LU pivots <code>(1/4, 1, −11)</code> rather than
 <code>(1/4, 2, 1/8)</code>. Two of three rows moved; <code>Borromean</code> and the whole <code>h^0</code> column
-did not. Producer drift, not import-cone: <code>scriptHash</code> <code>1eadd3f17d76</code> against
-the witness's <code>380671554d5b</code>, witness dated 2026-06-08.</p>
+did not. Producer drift, not import-cone: <code>scriptHash</code> <a href="https://github.com/litlfred/qou/commit/1eadd3f17d76"><code>1eadd3f17d76</code></a> against
+the witness's <a href="https://github.com/litlfred/qou/commit/380671554d5b"><code>380671554d5b</code></a>, witness dated 2026-06-08.</p>
 <p><strong>Nothing is wrong, and that is the point.</strong> <code>−11/4 ≠ 0</code> exactly as <code>1/16 ≠ 0</code>,
 so jet-order independence still holds and every theorem in the file is still
 true. The exposure is provenance alone.</p>
 <p><strong>That file had been verified three separate times</strong> — 2026-08-22, 2026-09-08,
-2026-09-14 (<code>qou-1n7g</code>) — and none of the three caught it, including mine.
+2026-09-14 (<a href="../qou-1n7g/"><code>qou-1n7g</code></a>) — and none of the three caught it, including mine.
 All three checked the <strong>shape</strong> of the discharge (is there a fabricated
-instance?) and none re-ran the producer. Detail in <code>qou-xc8t</code>.</p>
+instance?) and none re-ran the producer. Detail in <a href="../qou-xc8t/"><code>qou-xc8t</code></a>.</p>
 <h2>Why nothing else covers this</h2>
 <p>The three nearest audits are each scoped away from it:</p>
 <table>
@@ -1312,7 +1312,7 @@ which required reading the head of the output rather than the tail.</p>
 it blocking needs a triage pass first, and most hits are probably benign.</li>
 <li><strong>No Lean literal was changed</strong>, and none should be on the strength of a hit.
 Adopting a producer's current numbers assumes the producer is what is right;
-it may be what regressed. <code>qou-xc8t</code> enumerates that decision with options.</li>
+it may be what regressed. <a href="../qou-xc8t/"><code>qou-xc8t</code></a> enumerates that decision with options.</li>
 </ul>
 <h2>Options</h2>
 <p><strong>A. Triage the 45</strong> — read each hit's literals against a fresh producer run,
@@ -1322,7 +1322,7 @@ measurement. <em>Commits to</em>: keeping the ledger fresh as producers move.</p
 <p><strong>B. Wire it as an advisory line in <code>precision-gates.sh</code></strong> after A. <em>Costs</em>:
 one line plus the scan's runtime (~90 s). <em>Risks</em>: a noisy advisory trains
 readers to ignore advisories. <em>Commits to</em>: keeping the count near zero.</p>
-<p><strong>C. Leave the screen committed and unwired</strong> (the <code>qou-36i2</code> precedent — the
+<p><strong>C. Leave the screen committed and unwired</strong> (the <a href="../qou-36i2/"><code>qou-36i2</code></a> precedent — the
 detector is on main, the wiring is gated). <em>Costs</em>: nothing. <em>Risks</em>: a detector
 nobody invokes is documentation. <em>Commits to</em>: nothing.</p>
 <p><strong>D. Do nothing further.</strong> The 46 stay unmeasured and the next agent finds the
@@ -1407,7 +1407,7 @@ match.</strong> These are the same figures AGENTS.md quotes in its <code>y_λ</c
 notation-collision rule, so that passage is current too. The screen flagged this
 file and the check cleared it, which is the triage working rather than failing.</p>
 <p><strong>But the WITNESS is a genuine positive, and it is not subtle.</strong>
-<code>computations/probes/phi-k-weight-family-discriminator.witness.json</code> moves
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/phi-k-weight-family-discriminator.witness.json"><code>computations/probes/phi-k-weight-family-discriminator.witness.json</code></a> moves
 substantively on a fresh run — 113 lines changed:</p>
 <table>
 <thead>
@@ -1465,7 +1465,7 @@ substantively on a fresh run — 113 lines changed:</p>
 </table>
 <p>So the committed witness publishes <code>allPassed: true</code> for a configuration that
 now <strong>fails two of its eight assertions</strong>, and per-atom numbers that have moved
-by up to a third. That belongs to <strong><code>qou-oots</code></strong> — the open question of whether
+by up to a third. That belongs to <strong><a href="../qou-oots/"><code>qou-oots</code></a></strong> — the open question of whether
 <code>dim_q²</code> is the right numerator against the Molien <code>f^λ dim_q(λ)</code> — which is
 exactly the territory these ratios decide.</p>
 <p><strong>Environment is a live confound I have NOT excluded.</strong> The diff also carries
@@ -1486,7 +1486,7 @@ current?</em> and <em>is the witness's payload current?</em> — because the ans
 on the very first case.</p>
 <p>Running tally: <strong>2 of 22 checked</strong> — 1 Lean-side defect (<code>JetOrderIndependence</code>),
 1 Lean-side clean with a witness-side finding (<code>phi_k_weight_family_discriminator</code>
-→ <code>qou-oots</code>). 20 unverified.</p>
+→ <a href="../qou-oots/"><code>qou-oots</code></a>). 20 unverified.</p>
 <hr>
 <h2>2026-09-14 (later still) — 🛑 ZERO of the 22 can be re-run interpretably in this container</h2>
 <p>The first verification flagged environment as an unexcluded confound. Measuring
@@ -1501,12 +1501,12 @@ it.</p>
 movement cannot be attributed to the producer.</p>
 <p>This container: python 3.11.15, numpy 2.4.6, scipy 1.17.1, sympy 1.14.0,
 mpmath <strong>1.4.1</strong>, pyhecke_native 0.9.0, clarabel 0.11.1,
-<code>pyhecke_native_build</code> <strong><code>5df83fbc24b06f8a</code></strong>.</p>
+<code>pyhecke_native_build</code> <strong><a href="https://github.com/litlfred/qou/commit/5df83fbc24b06f8a"><code>5df83fbc24b06f8a</code></a></strong>.</p>
 <p><strong>The commonest difference is <code>mpmath 1.3.0 → 1.4.1</code>, 9 of the 13.</strong> A minor
 release of the arbitrary-precision library these producers compute in is not a
 cosmetic difference — it is exactly where transcendental rounding can move.</p>
 <p><strong>Four differ on <code>pyhecke_native_build</code></strong>, and the three witness values are all
-distinct (<code>e3fab84c4c1df76a</code>, <code>47b406d9ba6e343f</code>, <code>30fd920c241a54fa</code>) — so the
+distinct (<a href="https://github.com/litlfred/qou/commit/e3fab84c4c1df76a"><code>e3fab84c4c1df76a</code></a>, <a href="https://github.com/litlfred/qou/commit/47b406d9ba6e343f"><code>47b406d9ba6e343f</code></a>, <a href="https://github.com/litlfred/qou/commit/30fd920c241a54fa"><code>30fd920c241a54fa</code></a>) — so the
 compiled extension has been rebuilt at least three times across this corpus's
 history and none of those binaries is the one here.</p>
 <p><strong>One is from the future</strong>: <code>s5_so3_su2_u1_fiber_action</code>'s witness was written
@@ -1520,14 +1520,14 @@ which turns a real 4-file difference into a confident-looking one against
 nothing. Read it through the corpus's own
 <code>qou_substrate.witness._pyhecke_native_build_hash</code>, which is what the committed
 <code>--env</code> mode now does. The <em>conclusion</em> was unchanged (all three still differ
-from <code>5df83fbc24b06f8a</code>), but it was right by luck for one pass.</p>
+from <a href="https://github.com/litlfred/qou/commit/5df83fbc24b06f8a"><code>5df83fbc24b06f8a</code></a>), but it was right by luck for one pass.</p>
 <h3>What this does to the first verification</h3>
 <p>It <strong>settles</strong> the caveat on <code>phi_k_weight_family_discriminator</code>: the only
 environment difference is <code>pyhecke_native_build</code>, and it is real. So the 36 %
 per-atom move and the <code>allPassed: true → false</code> flip are <strong>confounded by a
 different compiled binary</strong>, not attributed to the producer. The witness-side
 finding stands as <em>"this witness does not reproduce here"</em>; it does <strong>not</strong>
-stand as <em>"the producer regressed"</em>. Whoever owns <code>qou-oots</code> needs the matching
+stand as <em>"the producer regressed"</em>. Whoever owns <a href="../qou-oots/"><code>qou-oots</code></a> needs the matching
 binary, or a build-independent check, before reading anything into those
 numbers.</p>
 <p><code>JetOrderIndependence</code> is <strong>unaffected</strong> — it is in the no-environment-block
@@ -1718,7 +1718,7 @@ environment — not a queue anyone should work down. Wiring it as a gate would b
 wrong: with three false-positive classes and a 1-in-3 hit rate on the checkable
 subset, it would train readers to ignore it.</p>
 <p>Bean stays open on the environment-pinning decision (option B) and on the
-<code>qou-oots</code> witness finding, neither of which is mine to take.</p>
+<a href="../qou-oots/"><code>qou-oots</code></a> witness finding, neither of which is mine to take.</p>
 <hr>
 <h2>2026-09-14 — four candidate taxonomy rows, drafted but NOT added</h2>
 <p>This session's screen produced four distinct blind spots. The
@@ -1774,9 +1774,9 @@ exactly (<code>grep -oE '^\| *[0-9]+ *\|'</code>) gives <strong>45</strong>, con
 <p><strong>AGENTS.md is correct; the discrepancy was my own regex.</strong> Recorded because the
 near-miss is the point: I was two minutes from "correcting" a current figure in
 the document that exists to warn against exactly that.</p>
-<h2>Round 57 Implementation (PR #8350)</h2>
+<h2>Round 57 Implementation (<a href="https://github.com/litlfred/qou/pull/8350">PR #8350</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <code>35175f892e4827e826a23a3d007073dd800ff733</code>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
+<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/35175f892e4827e826a23a3d007073dd800ff733"><code>35175f892e4827e826a23a3d007073dd800ff733</code></a>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

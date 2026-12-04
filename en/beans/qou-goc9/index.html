@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T00:54:05Z">2026-08-23 00:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced from <code>qou-pdix</code> (PR #5448). Probe:
-<code>computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py</code> (8/8, exact Q(h)
+<p>Surfaced from <a href="../qou-pdix/"><code>qou-pdix</code></a> (<a href="https://github.com/litlfred/qou/pull/5448">PR #5448</a>). Probe:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py"><code>computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py</code></a> (8/8, exact Q(h)
 symbolic, validated against the live PROTON_NF/NEUTRON_NF to float64 eps).</p>
 <h2>The two objects</h2>
 <p>| NF | (n-p) support | deg_z E | |eps(n-p)| |
 |---|---|---|---|
 | single-wrap | {gamma, sigma_0, sigma_1} = crossing-nos {0,1} | 1 | 0.187207 |
 | typed 6-term (live <code>build_nucleon_nf</code>) | all six = crossing-nos {0,1,2,3} | 3 | 0.188291 |</p>
-<p>Both numbers are the ones <code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code>
+<p>Both numbers are the ones <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-11-q-beta-residual-decomposition.md"><code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code></a>
 §1 already quotes (0.18721 / 0.18829), and their ratio is that audit's
 <strong>1.00579</strong> "basis-change typed-vs-single-wrap" factor — recomputed here from
 scratch rather than transcribed.</p>
 <h2>Why it gates</h2>
 <ul>
-<li><code>docs/audits/2026-06-16-q-beta-net-ansatz-path-a-counit-vs-trace.md</code>, the Lean
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-16-q-beta-net-ansatz-path-a-counit-vs-trace.md"><code>docs/audits/2026-06-16-q-beta-net-ansatz-path-a-counit-vs-trace.md</code></a>, the Lean
 <code>epsNP</code>/<code>trMNP</code> defs, and <code>CrossingWeightAffine.evalMap</code> all encode the
 <strong>single-wrap</strong> vector. Every affineness / abelian-period conclusion built on
 <code>evalMap</code> is scoped to that object and is FALSE for the typed one.</li>
@@ -1250,8 +1250,8 @@ typed-crossings normal form, or vice versa. The 2026-05-11 audit leaves the
 1.00579 as a factor still to be EXPLAINED (it pairs it with the N=0 brane-tower
 1.00168 to make the full 1.00744), so the corpus has not chosen.</p>
 <p>Scope-(a) throughout: nothing is refuted, neither NF is declared canonical.</p>
-<h2>2026-08-28 — the question is REFRAMED by qou-avt5, and the fork is asymmetric</h2>
-<p>Corpus-grep (the STRICT checklist) found <code>qou-avt5</code> — COMPLETED, and it changes
+<h2>2026-08-28 — the question is REFRAMED by <a href="../qou-avt5/">qou-avt5</a>, and the fork is asymmetric</h2>
+<p>Corpus-grep (the STRICT checklist) found <a href="../qou-avt5/"><code>qou-avt5</code></a> — COMPLETED, and it changes
 what this bean is asking.</p>
 <p><code>qbeta_single_wrap_element_cannot_exist_probe.py</code> proves scope-(b): NO difference
 of typed-crossing words has counit <code>epsNPq = h(h-2)/2</code>. Route: eps of any typed
@@ -1261,17 +1261,17 @@ there, which epsNPq is not. Verified here 10/10.</p>
 <p><strong>So goc9's original framing was subtly wrong.</strong> I asked "which of two valid NFs
 is canonical". It is not a choice between two admissible objects: the corpus's
 DESCRIPTION of Delta (a typed-crossing word difference) and its ASSERTED value
-(epsNPq) are mutually inconsistent. qou-avt5 states the fork — prose wrong, or
+(epsNPq) are mutually inconsistent. <a href="../qou-avt5/">qou-avt5</a> states the fork — prose wrong, or
 value wrong — and explicitly declines to adjudicate.</p>
 <h2>Independent convergence</h2>
-<p>My 0.579% gap between the single-wrap and typed counits (PR #5448) is the
+<p>My 0.579% gap between the single-wrap and typed counits (<a href="https://github.com/litlfred/qou/pull/5448">PR #5448</a>) is the
 NUMERICAL shadow of their STRUCTURAL exclusion. Two routes, same fact, neither
 derived from the other.</p>
 <h2>New datum, and the limit of it</h2>
 <p>eps(typed n-p) = 86 at h = 2, where epsNPq = 0. So the live construction SURVIVES
 the invariant that kills the asserted value: the horns are not symmetric.
 Probe: computations/qbeta/qbeta_counit_silver_ratio_adjudication_probe.py (7/7),
-PR #5893.</p>
+<a href="https://github.com/litlfred/qou/pull/5893">PR #5893</a>.</p>
 <p>Necessary, NOT sufficient — this does not prove epsNPq wrong and does not select
 horn (b). BEAN STAYS OPEN.</p>
 <p>What it buys: horn (a) is now falsifiable. If epsNPq is retained, the real Delta
@@ -1284,8 +1284,8 @@ from something. Its current status is a bare Lean <code>def</code> with no theor
 <h2>Cross-reference the four-path grep should have found (2026-08-28)</h2>
 <p>This bean did not cite
 <a href="../docs/audits/2026-08-26-qbeta-epsilon-is-inadmissible-under-convention-d.md"><code>docs/audits/2026-08-26-qbeta-epsilon-is-inadmissible-under-convention-d.md</code></a>
-(beans <code>qou-cds1</code>, <code>qou-99qc</code>, <code>qou-879g</code>, <code>qou-xzrj</code>, <code>qou-phlk</code>; PRs #5858
-merged, #5864). Grepped 2026-08-28: zero mentions of it here. That audit lands
+(beans <a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="../qou-99qc/"><code>qou-99qc</code></a>, <a href="../qou-879g/"><code>qou-879g</code></a>, <a href="../qou-xzrj/"><code>qou-xzrj</code></a>, <a href="../qou-phlk/"><code>qou-phlk</code></a>; <a href="https://github.com/litlfred/qou/pull/5858">PRs #5858</a>
+merged, <a href="https://github.com/litlfred/qou/issues/5864">#5864</a>). Grepped 2026-08-28: zero mentions of it here. That audit lands
 <strong>upstream</strong> of the question this bean asks, and may moot it.</p>
 <p><strong>This bean asks:</strong> which nucleon NF — single-wrap 3-term or typed 6-term —
 is canonical <em>for feeding the counit</em> <code>epsNPq</code>.</p>
@@ -1328,23 +1328,23 @@ representation.</p>
 <p>Also note both admissible replacements are <strong>far</strong> worse against CODATA than the
 inadmissible evaluation. That is a reason to take the exclusion seriously as a
 statement about the framework, not a reason to keep <code>epsNPq</code>.</p>
-<h2>RE-SCOPED 2026-08-28 — this bean sits behind qou-99qc, and my own probe is retracted</h2>
+<h2>RE-SCOPED 2026-08-28 — this bean sits behind <a href="../qou-99qc/">qou-99qc</a>, and my own probe is retracted</h2>
 <p><strong>Re-scope.</strong> This bean asks which nucleon NF is canonical <em>for feeding</em>
 <code>epsNPq</code>. Two beans sit upstream of that and should be read first:</p>
 <ul>
-<li><strong><code>qou-99qc</code></strong> (todo) — <em>"OWNER CALL: Delta prose vs epsNPq"</em>. The live owner
+<li><strong><a href="../qou-99qc/"><code>qou-99qc</code></a></strong> (todo) — <em>"OWNER CALL: Delta prose vs epsNPq"</em>. The live owner
 decision. Its 2026-08-26 entry establishes that the fork's premise does not
 hold as originally stated, and narrows option (1) by closing the
 colour-weighted carve-out (15/15 probe).</li>
-<li><strong><code>qou-xzrj</code></strong> (todo) — <em>"the 7.67% trace-invisible remainder of epsNPq (step
+<li><strong><a href="../qou-xzrj/"><code>qou-xzrj</code></a></strong> (todo) — <em>"the 7.67% trace-invisible remainder of epsNPq (step
 8)"</em>. The step-8 postulate already has a carrier; do not open another.</li>
 </ul>
 <p>If the functional is excluded, choosing between two NFs to feed it is a
 downstream question. This bean is not closed by that — it is queued behind it.</p>
-<h2>RETRACTION of my own contribution (PR #5893, merged 4135ad98e2)</h2>
-<p><code>qbeta_counit_silver_ratio_adjudication_probe.py</code> concluded that the qou-avt6
+<h2>RETRACTION of my own contribution (<a href="https://github.com/litlfred/qou/pull/5893">PR #5893</a>, merged 4135ad98e2)</h2>
+<p><code>qbeta_counit_silver_ratio_adjudication_probe.py</code> concluded that the <a href="../qou-avt6/">qou-avt6</a>
 fork is <strong>asymmetric</strong> — <code>epsNPq</code> excluded by avt6's invariant, the live typed
-value not. <strong>That conclusion does not hold</strong>, and <code>qou-99qc</code> had recorded why on
+value not. <strong>That conclusion does not hold</strong>, and <a href="../qou-99qc/"><code>qou-99qc</code></a> had recorded why on
 2026-08-26, two days earlier.</p>
 <p>avt6's invariant (<code>counit of a typed-crossing word is q^m([2]_q/2)^c</code>) governs
 the <strong>multiplicative</strong> counit — the augmentation <code>sigma -> q</code>, evaluated as a
@@ -1362,18 +1362,18 @@ provenance check that it IS the live <code>PROTON_NF</code>/<code>NEUTRON_NF</co
 arithmetic <code>86 != 0</code>. Those are reusable. Corrected in place rather than
 reverted, so the re-derivation stays available and the reasoning error stays on
 the record.</p>
-<p><strong>Method failure worth keeping.</strong> The four-path corpus-grep reached <code>qou-avt5</code>,
-<code>qou-avt6</code> and the audit docs, and still missed the bean that had disposed of
+<p><strong>Method failure worth keeping.</strong> The four-path corpus-grep reached <a href="../qou-avt5/"><code>qou-avt5</code></a>,
+<a href="../qou-avt6/"><code>qou-avt6</code></a> and the audit docs, and still missed the bean that had disposed of
 the question. <code>.beans/</code> is not under <code>docs/</code>, <code>content/</code>, <code>computations/</code> or
 <code>library/</code> — it is <strong>path 6</strong>, added 2026-08-26 for exactly this, and the entry
 that would have stopped this was in a bean body and nowhere else.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-28 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: SUPERSEDED.</strong> Superseded by the owner ruling of 2026-08-30 (single-wrap is canonical for the Q_β channel, recorded in qou-pdix). The epsNPq functional it fed was itself replaced on 2026-09-08 (ε := tr_M at z_D). That was a ruling, not a derivation; record it as such.</p>
-<p>Evidence: Owner ruling 2026-08-30, recorded in qou-pdix (~line 868, "single-wrap. it's A=1, no gluon, no electron"), settles the NF. It is asserted in <code>qbeta_three_nucleon_nf_alpha_spread_probe.py</code> (9/9). The 2026-09-08 ruling then replaced epsNPq with tr_M(z_D) (AGENTS.md:2329), which moots "which NF feeds epsNPq".</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: SUPERSEDED.</strong> Superseded by the owner ruling of 2026-08-30 (single-wrap is canonical for the Q_β channel, recorded in <a href="../qou-pdix/">qou-pdix</a>). The epsNPq functional it fed was itself replaced on 2026-09-08 (ε := tr_M at z_D). That was a ruling, not a derivation; record it as such.</p>
+<p>Evidence: Owner ruling 2026-08-30, recorded in <a href="../qou-pdix/">qou-pdix</a> (~line 868, "single-wrap. it's A=1, no gluon, no electron"), settles the NF. It is asserted in <code>qbeta_three_nucleon_nf_alpha_spread_probe.py</code> (9/9). The 2026-09-08 ruling then replaced epsNPq with tr_M(z_D) (AGENTS.md:2329), which moots "which NF feeds epsNPq".</p>
 <p>Status: <code>todo</code> → <code>scrapped</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

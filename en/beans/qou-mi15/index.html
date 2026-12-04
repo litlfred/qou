@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-24T20:49:37Z">2026-11-24 20:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:01Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the 2026-11-24 paper-compute refresh (PR #9395, branch <code>claude/compute-refresh-2026-11-24</code>, main <code>dd5f163edbd</code>). The witness <code>computations/m-qclt-approx.witness.json</code> was self-stale (scriptHash drift). Re-running the current producer <code>computations/m_qclt_approx.py</code> (exit 0, Python 3.13.18, mpmath 1.3.0, sympy 1.14.0) writes <code>allPassed: false</code>. The refreshed witness was <strong>NOT committed</strong> (owner decision 2026-11-24, "D2 commit all 42": hold the producers that fail their own assertion). The committed witness on main still says <code>allPassed: true</code> and is stale.</p>
+<p>Found by the 2026-11-24 paper-compute refresh (<a href="https://github.com/litlfred/qou/pull/9395">PR #9395</a>, branch <code>claude/compute-refresh-2026-11-24</code>, main <a href="https://github.com/litlfred/qou/commit/dd5f163edbd"><code>dd5f163edbd</code></a>). The witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m-qclt-approx.witness.json"><code>computations/m-qclt-approx.witness.json</code></a> was self-stale (scriptHash drift). Re-running the current producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_qclt_approx.py"><code>computations/m_qclt_approx.py</code></a> (exit 0, Python 3.13.18, mpmath 1.3.0, sympy 1.14.0) writes <code>allPassed: false</code>. The refreshed witness was <strong>NOT committed</strong> (owner decision 2026-11-24, "D2 commit all 42": hold the producers that fail their own assertion). The committed witness on main still says <code>allPassed: true</code> and is stale.</p>
 <p>Before (committed) → after (fresh run):</p>
 <ul>
 <li>assertion 5 <code>factorized_binding_within_1p25x_T_3He</code> (tolerance 0.25 around 1.0): computed <code>1.08333</code> → <code>1.5002</code>, <strong>passed True → False</strong></li>
@@ -1230,19 +1230,19 @@ details.bb-more > .bb-log-list {
 <li><code>data/factorized_qclt/worst_miss_factor_T_3He</code>: <code>1.08333</code> → <code>1.5002</code></li>
 <li><code>data/err_full_production_cross_isotope_spread_pct</code>: <code>0.00945162</code> → <code>0.0239516</code></li>
 <li>assertion 4 source text: <code>L_nn=1.237</code> → <code>L_nn=0.9073</code></li>
-<li>the upstream factorized-qCLT source moved: <code>source_computedAt</code> 2026-06-15 → 2026-11-21, <code>source_scriptCommitSha</code> <code>32f3f731</code> → <code>453b2a86</code></li>
+<li>the upstream factorized-qCLT source moved: <code>source_computedAt</code> 2026-06-15 → 2026-11-21, <code>source_scriptCommitSha</code> <a href="https://github.com/litlfred/qou/commit/32f3f731"><code>32f3f731</code></a> → <a href="https://github.com/litlfred/qou/commit/453b2a86"><code>453b2a86</code></a></li>
 </ul>
 <p>So the miss comes from an upstream input (the factorized q-CLT source witness was regenerated on 2026-11-21 and its <code>L_nn</code> bond trace moved 1.237 → 0.9073). It does not come from this producer's own code. 55 payload fields moved in all. Not established: whether the new upstream value is correct.</p>
 <p>Log: <code>/tmp/claude-0/-home-user/ab2f8fab-d324-5bfe-8e05-335069a715bd/scratchpad/logs/m_qclt_approx.py.log</code>. It is in session scratchpad and may not survive; re-run with <code>PYTHONPATH=computations:tools/qou-substrate/python:tools/pyhecke/python python3 -u computations/m_qclt_approx.py</code>.</p>
 <p>Next honest step: find which producer regenerated the factorized-qCLT source on 2026-11-21 and why <code>L_nn</code> moved. Then decide whether the 1.25x bound or the new input is wrong. Do not widen the tolerance to the new miss.</p>
 <h2>2026-11-24 root cause (agent, session 01Eucf, claimed)</h2>
-<p>The upstream bond witness binding-single-pipeline-comparison was regenerated in ca6b5d6dd94 (2026-11-21) on the convention-D + beta_Bor word regime (owner ruling 7db032fb482, qou-hu1f). L_pp/pn/nn went from 0.6945/0.9292/1.2370 to 0.4899/0.6768/0.9073. The new input is correct per the corpus, so the 1.25x claim honestly fails (1.5002x). This is an honest negative; do not widen the tolerance. WARNING: the same commit widened the sibling assertion B_sym_E0_within_1p25x_T_3He from 0.25 to 0.60 so that it passes at 1.58x, which is a tolerance sized to its own miss. Flagged to the owner on #9395 (<a href="https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562">https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562</a>).</p>
+<p>The upstream bond witness binding-single-pipeline-comparison was regenerated in ca6b5d6dd94 (2026-11-21) on the convention-D + beta_Bor word regime (owner ruling 7db032fb482, <a href="../qou-hu1f/">qou-hu1f</a>). L_pp/pn/nn went from 0.6945/0.9292/1.2370 to 0.4899/0.6768/0.9073. The new input is correct per the corpus, so the 1.25x claim honestly fails (1.5002x). This is an honest negative; do not widen the tolerance. WARNING: the same commit widened the sibling assertion B_sym_E0_within_1p25x_T_3He from 0.25 to 0.60 so that it passes at 1.58x, which is a tolerance sized to its own miss. Flagged to the owner on <a href="https://github.com/litlfred/qou/issues/9395">#9395</a> (<a href="https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562">https://github.com/litlfred/qou/pull/9395#issuecomment-7144386562</a>).</p>
 <h2>2026-11-24 owner ruling 3 applied in PR <a href="https://github.com/litlfred/qou/pull/9401">https://github.com/litlfred/qou/pull/9401</a> (f35683512a2)</h2>
 <p>Owner card 'A: revert, fail honestly'. B_sym_E0_within_1p25x_T_3He tolerance restored 0.60 -> 0.25; it now FAILS at 1.5803. m_qclt_approx's factorized_binding_within_1p25x_T_3He fails the same way (1.5002). OPEN GAP: the beta_Bor + convention-D bond traces put the A=3 log-trace binding at 1.28-1.58x of AME, outside the 1.25x claim. Not fixable by tolerance. The sibling B_qCLT_fac_chain_within_1p25x_T_3He (widened the same way, passes at 1.5002 vs 0.60) is put back to the owner. Stays open; do not close while the 1.25x claim is unmet.</p>
 <h2>2026-11-25 owner ruling: second revert (<a href="https://github.com/litlfred/qou/pull/9404">https://github.com/litlfred/qou/pull/9404</a>, 64e78785035)</h2>
 <p>B_qCLT_fac_chain_within_1p25x_T_3He restored to 0.25 and now FAILS (1.5002). Both A=3 1.25x claims in binding-single-pipeline-comparison fail honestly: B_sym 1.5803, B_qCLT_fac 1.5002 (and m_qclt_approx 1.5002). witness_failed_assertion_audit keeps flagging them, with no baseline entry (owner, 2026-11-25). OPEN GAP remains.</p>
 <h2>2026-11-25T10:14:12Z — diagnosis moved to an INTERACTIVE child session (owner directive)</h2>
-<p>Interactive research session: session_01EucfRoGm8awMWkCqgZi628 (title 'qou-mi15: A=3 binding 1.5x vs 1.25x gap — diagnosis'). The owner can steer it directly.</p>
+<p>Interactive research session: session_01EucfRoGm8awMWkCqgZi628 (title '<a href="./">qou-mi15</a>: A=3 binding 1.5x vs 1.25x gap — diagnosis'). The owner can steer it directly.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

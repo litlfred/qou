@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. Ruling R3: <code>pn_convention="bring_color_weighted"</code> is
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. Ruling R3: <code>pn_convention="bring_color_weighted"</code> is
 canonical.</p>
 <h2>Measured 2026-08-15 (live Python assignments, excluding <code>_deprecated/</code>)</h2>
 <table>
@@ -1352,7 +1352,7 @@ precomputed A-operator extract witnesses, keyed <code>(n_strands, iface)</code>:
 <strong>neither carries <code>convention_fingerprint</code>, <code>convention_label</code>, or
 <code>pn_convention</code></strong> — so nothing downstream can tell which interface they encode,
 and nothing invalidates them when the convention moves.</p>
-<h3>This is <code>45789ddfa0</code>'s finding, one cache family over</h3>
+<h3>This is <a href="https://github.com/litlfred/qou/commit/45789ddfa0"><code>45789ddfa0</code></a>'s finding, one cache family over</h3>
 <p>That commit fixed exactly this shape for the <strong>chi</strong> caches — resume logic keyed
 on partition coverage or q₀ alone, "no notion of which word produced the cached
 entries, so a cache written before the colour-weighting landed looks complete
@@ -1374,15 +1374,15 @@ cheap; H₁₅/H₁₈ are long-compute and need the <code>-u … | tee</code> d
 move by ~1.4e-4 relative — the same migration the low-isotope witness took.</li>
 <li>Only then is <code>recomputed-low-isotope-mass-table.md</code>'s "three paths agree to
 machine epsilon" true of all three; two of them now agree at 3.4e-25 after
-the <code>qou-4e5k</code> fixes, and this producer is the third.</li>
+the <a href="../qou-4e5k/"><code>qou-4e5k</code></a> fixes, and this producer is the third.</li>
 </ol>
 <h3>Also found, unrelated to the frame</h3>
 <p><code>canonical_mass_table_extended.py:310</code> passes <code>q_val=float(Q_FLOAT)</code> — a float64
 q₀ into a 50-dps pipeline. Caps the branching path at ~1e-16 regardless of
 <code>target_dps</code>. Precision defect, not a convention one; worth its own fix.</p>
-<h2>Contained-scope finding from <code>qou-058n</code> (2026-08-23)</h2>
+<h2>Contained-scope finding from <a href="../qou-058n/"><code>qou-058n</code></a> (2026-08-23)</h2>
 <p>Fixing the one live colour-blind interface in <code>mass_tower_operator_valued</code>
-(bean <code>qou-058n</code>), I swept the other consumers of the A-operator extracts to
+(bean <a href="../qou-058n/"><code>qou-058n</code></a>), I swept the other consumers of the A-operator extracts to
 see how wide the class is. <strong>It is narrower than the grep suggests</strong> — of the
 A-operator consumers carrying a <code>-h/2</code>, <code>mass_tower_operator_valued</code> was the
 only genuine instance. Each of the others was checked by running it, not by
@@ -1430,17 +1430,17 @@ check at n=6, so it is explicitly two-framed rather than blind. <strong>When tho
 oracles are regenerated weighted, the self-test must flip too</strong>, or it starts
 comparing across frames and still passes.</p>
 </blockquote>
-<h2>binding_canonical.py: DONE (2026-08-25, PR #5767)</h2>
+<h2>binding_canonical.py: DONE (2026-08-25, <a href="https://github.com/litlfred/qou/pull/5767">PR #5767</a>)</h2>
 <p>Moved to <code>bring_color_weighted</code>. The baseline entry's own condition — <em>"moving
 it to canonical means moving both halves together, or they diverge by 1.4e-4"</em> —
 was satisfied: the local <code>_factor_from</code> could not express the weighted interface
 at all (no branch for <code>-h(1/2 - δ/4)</code>; it fell through to <code>sp.nsimplify</code>), so it
 was given the structural branch from <code>atom_nf_symbolic_D</code> and <code>_D_HECKE_TOL</code>
 tightened to 1e-9. Verified two ways: the deuteron closed form moves off the
-colour-blind value <code>qou-4e5k</code> names as wrong onto that bean's bridge/peel value,
+colour-blind value <a href="../qou-4e5k/"><code>qou-4e5k</code></a> names as wrong onto that bean's bridge/peel value,
 and this file's closed-form and transfer paths now agree to 15 figures where
 they disagreed by 1.5e-4.</p>
-<h2>Item-2 adjudication 2026-08-25 (PR #5783): 6 -> 5 baselined</h2>
+<h2>Item-2 adjudication 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5783">PR #5783</a>): 6 -> 5 baselined</h2>
 <p><code>binding_combiner_markov_peel_fallback</code> MIGRATED to canonical. Its stated
 blocker — <em>'a numeric δ cannot be represented as an exact polynomial in the
 formal symbol q, so the exact-symbolic trace path can only carry the
@@ -1451,11 +1451,11 @@ colour-blind averaged crossing'</em> — is refuted twice:</p>
 matching the numeric route to 15 digits. The claim demands a POLYNOMIAL; the
 requirement is rational, and the path already carries h = q − 1/q.</li>
 <li><code>markov_peel</code> has carried it all along via <code>word_to_element</code> /
-<code>crossing_from_cd</code> (qou-8zjd).</li>
+<code>crossing_from_cd</code> (<a href="../qou-8zjd/">qou-8zjd</a>).</li>
 </ol>
 <p>Verified by prediction stated in advance: D |tr_atom| 0.57509087 -> 0.57517224,
-the qou-4e5k peel value; and B(D), B(4He) now match <code>binding_canonical</code>'s
-#5767 values exactly. Two paths that disagreed, agreeing, neither tuned.</p>
+the <a href="../qou-4e5k/">qou-4e5k</a> peel value; and B(D), B(4He) now match <code>binding_canonical</code>'s
+<a href="https://github.com/litlfred/qou/issues/5767">#5767</a> values exactly. Two paths that disagreed, agreeing, neither tuned.</p>
 <p><strong>Remaining 5, adjudicated:</strong></p>
 <ul>
 <li><code>binding_bring_enhancement_compare</code> — LEGITIMATE, verified: computes BOTH
@@ -1467,7 +1467,7 @@ closed form there is what preserves the verification.</li>
 BEAN'S TRANCHE, still open. The ⁴He one is a ~17 % move in tr_M(⁴He) and is
 coupled to the Phase-5q slow path; not a rename.</li>
 </ul>
-<h2>Progress 2026-08-25 (PR #5801)</h2>
+<h2>Progress 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5801">PR #5801</a>)</h2>
 <p>All three genuinely-off-canon PRODUCTION files are now flipped:</p>
 <pre><code>binding_canonical.py                 strict_averaged   -> canonical  (#5767)
 binding_combiner_markov_peel_fallback.py               -> canonical  (#5783)
@@ -1507,12 +1507,12 @@ colour-blind. <strong>That is false, and it was never measured — by me or by t
 comment I took it from.</strong></p>
 <p>I read it in <code>test_ctype_consumer_coverage.py</code>'s 2026-08-21 adjudication
 comment, which asserted the oracles "used the strict_averaged pn convention",
-and I relayed it as established fact into PR #5801's body, this bean, and three
+and I relayed it as established fact into <a href="https://github.com/litlfred/qou/pull/5801">PR #5801</a>'s body, this bean, and three
 check-in notes without testing it. The witnesses record no convention field and
 no <code>scriptFile</code>, so the claim could not have been checked against them by
 reading — only by recomputation.</p>
 <p>Measured, recomputing each oracle under both conventions (max rel), and
-independently reproduced by me after a sibling (<code>qou-9ag4</code>) reached it first:</p>
+independently reproduced by me after a sibling (<a href="../qou-9ag4/"><code>qou-9ag4</code></a>) reached it first:</p>
 <pre><code>atom   strict_averaged   bring_color_weighted
 D          2.625e-04           5.743e-50
 T          5.482e-04           8.257e-50
@@ -1527,7 +1527,7 @@ comparison word was stale. The residual grows with A because the p-n <code>d</co
 differs by 7.19e-05 and compounds per interface: a colour-weighting scale,
 not a precision scale.</p>
 <p><code>chi_monotone_transfer.py</code> is flipped and green on main (sibling work,
-<code>qou-9ag4</code>); its Part F baseline entry is drained. Nothing here was blocked.</p>
+<a href="../qou-9ag4/"><code>qou-9ag4</code></a>); its Part F baseline entry is drained. Nothing here was blocked.</p>
 <h3>What I did about it</h3>
 <ul>
 <li>Deleted the orphaned adjudication comment from the ctype test. It had
@@ -1566,7 +1566,7 @@ and both survivors are the two legitimate ones. That 2 is the FLOOR, not a queue
 <p>Not closing the bean: the "28 committed witnesses recording a non-colour-weighted
 pn_convention" line is only partly discharged (25 were the habiro table). The
 remainder has not been enumerated.</p>
-<h2>WITNESS LINE DISCHARGED 2026-08-26 (PR #5821) — and my earlier count was wrong</h2>
+<h2>WITNESS LINE DISCHARGED 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5821">PR #5821</a>) — and my earlier count was wrong</h2>
 <p>I reported this line "discharged to 4". <strong>Wrong</strong>, and the reason generalises:
 I scanned only the field name <code>pn_convention</code>. The corpus states this
 convention in a HETEROGENEOUS vocabulary. Keying on the field name
@@ -1585,11 +1585,11 @@ on the colour axis under names the first scan never looked for:
 <p>Most are legitimately colour-blind because there is nothing to weight.</p>
 <h3>Fixed</h3>
 <ul>
-<li><code>binding-combiner-markov-peel-fallback</code> — STALE WITNESS. PR #5783 flipped
+<li><code>binding-combiner-markov-peel-fallback</code> — STALE WITNESS. <a href="https://github.com/litlfred/qou/pull/5783">PR #5783</a> flipped
 PN_CONVENTION and never re-ran, so the witness DECLARED "strict_averaged
 used" while the code computed canonical (scriptHash be64814b80ef vs file
 a1402f7398b8). Note now derived from PN_CONVENTION, so it cannot drift.</li>
-<li><code>canonical_ordering_dof_probe</code> — MY staleness from PR #5767, twice: it
+<li><code>canonical_ordering_dof_probe</code> — MY staleness from <a href="https://github.com/litlfred/qou/pull/5767">PR #5767</a>, twice: it
 claimed binding_canonical passes strict_averaged, and used that as the
 <code>production_size</code> row, labelling a non-production convention as
 production. Fixed; effect -0.076% / +0.061% / +0.60%, structure and
@@ -1600,14 +1600,14 @@ verdict unchanged, 22/22.</li>
 function <code>pyhecke_native.chi_lambda_braid</code>. A value-level grep returns 18
 witnesses, mostly prose naming the FUNCTION. Key on the field NAME.</p>
 <h3>Handed off, not closed</h3>
-<p>The 4 <code>-at-qinv-</code> mismatches are bean <code>qou-1oxx</code> — structural, live (7
+<p>The 4 <code>-at-qinv-</code> mismatches are bean <a href="../qou-1oxx/"><code>qou-1oxx</code></a> — structural, live (7
 consumers, several bar-parity), bounded at 0.0141 % per p-n interface.</p>
 <p><strong>This line is now discharged.</strong> The bean's remaining scope is whatever else
 it names, not the witness count.</p>
-<h2>CLOSED 2026-08-26 — landed on main as 0bc2794da9 (PR #5821, rebase-merge)</h2>
+<h2>CLOSED 2026-08-26 — landed on main as 0bc2794da9 (<a href="https://github.com/litlfred/qou/pull/5821">PR #5821</a>, rebase-merge)</h2>
 <p>Both lines are discharged: the 8-file list drained (2 legitimate exceptions,
 which is the FLOOR not a queue) and the witness line closed. The residual —
-the four <code>-at-qinv-</code> frame mismatches — is handed to <code>qou-1oxx</code>, which is
+the four <code>-at-qinv-</code> frame mismatches — is handed to <a href="../qou-1oxx/"><code>qou-1oxx</code></a>, which is
 NOT a defect-with-a-known-fix: see that bean's two corrections.</p>
 
 

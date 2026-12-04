@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T18:14:05Z">2026-08-02 18:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-jsx5/">DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity</a> <code>qou-jsx5</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-jsx5/">DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity</a> <a href="../qou-jsx5/"><code>qou-jsx5</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1296,8 +1296,8 @@ but is NOT the load-bearing lemma; do not oversell it as the derivation.</li>
 convergence $=\infty$ for $q_0>1$) ⇒ <code>q_wick_continuation</code> (the two
 pairings agree under $s=i\xi$). This is the honest core of the bean.</li>
 <li>Downstream payoff: this same $R_q(s)=(s+\widehat\Delta_q)^{-1}$ resolvent
-is what the virtual-particle bean (<code>qou-apma</code>) needs for resonance widths,
-and the Euclidean↔Lorentzian bridge the lattice bean (<code>qou-jsx5</code>) needs.
+is what the virtual-particle bean (<a href="../qou-apma/"><code>qou-apma</code></a>) needs for resonance widths,
+and the Euclidean↔Lorentzian bridge the lattice bean (<a href="../qou-jsx5/"><code>qou-jsx5</code></a>) needs.
 So closing this unblocks two siblings.</li>
 </ul>
 <p>Verdict: <strong>tractable, probable, high-leverage.</strong> Prioritise over alpha_S.</p>
@@ -1324,14 +1324,14 @@ fell into).</p>
 <code>Continuous (qExp q)</code> corollary. The analytic gate is closed.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — reparented under qou-20sx</h2>
-<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <code>qou-20sx</code>, the electroweak front's node, instead of directly under the epic <code>qou-8lxd</code>. Only the parent changed. Status, scope and body are untouched.</p>
+<h2>2026-10-10 — reparented under <a href="../qou-20sx/">qou-20sx</a></h2>
+<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <a href="../qou-20sx/"><code>qou-20sx</code></a>, the electroweak front's node, instead of directly under the epic <a href="../qou-8lxd/"><code>qou-8lxd</code></a>. Only the parent changed. Status, scope and body are untouched.</p>
 <h2>Progress Note (2026-11-16)</h2>
 <ul>
-<li>Formalized categorical Wick rotation involution (<code>wickInverse (wickForward p) = p</code>, <code>wickForward (wickInverse p) = p</code>) and <code>q</code>-factorial degree bound in <code>QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean</code> (<code>categorical_wick_rotation_and_qexp_degree_certificate</code>) + 50-dps <code>exp_q(i*xi)</code> Laplace-Fourier continuation check in <code>atomicity_sp2_electroweak_and_partition_unification_probe.py</code> (PR <code>litlfred/qou#8172</code>, head <code>89a2a31a65a0d7dbf47567c813f9c48b755fae24</code>).</li>
+<li>Formalized categorical Wick rotation involution (<code>wickInverse (wickForward p) = p</code>, <code>wickForward (wickInverse p) = p</code>) and <code>q</code>-factorial degree bound in <code>QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean</code> (<code>categorical_wick_rotation_and_qexp_degree_certificate</code>) + 50-dps <code>exp_q(i*xi)</code> Laplace-Fourier continuation check in <code>atomicity_sp2_electroweak_and_partition_unification_probe.py</code> (PR <a href="https://github.com/litlfred/qou/issues/8172"><code>litlfred/qou#8172</code></a>, head <a href="https://github.com/litlfred/qou/commit/89a2a31a65a0d7dbf47567c813f9c48b755fae24"><code>89a2a31a65a0d7dbf47567c813f9c48b755fae24</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8172">#8172</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

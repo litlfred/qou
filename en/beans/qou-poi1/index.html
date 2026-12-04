@@ -1268,7 +1268,7 @@ transfer-scaling-profile               computations/profile_transfer_scaling.py
 <p>This counts only <code>WitnessBuilder("&#x3C;string-literal>")</code>. Not counted:</p>
 <ul>
 <li><strong>hand-rolled writers.</strong> Producers that <code>write_text</code> a JSON witness without
-<code>WitnessBuilder</code> at all. Three were found incidentally in the <code>qou-aj91</code>
+<code>WitnessBuilder</code> at all. Three were found incidentally in the <a href="../qou-aj91/"><code>qou-aj91</code></a>
 no-witness batch, and <strong>two of them have committed witnesses carrying
 <code>scriptFile: null</code></strong> (<code>qbeta-argu-phase-branch-selection</code>,
 <code>qbeta-meridian-holonomy-anchor-swing</code>) — the "bare producers" class
@@ -1276,7 +1276,7 @@ AGENTS.md describes. Those are the inverse problem: committed, so the
 ratchet CAN see them, but with no provenance link back to the producer, so
 no provenance-keyed audit can.</li>
 <li><strong>stdout-only probes.</strong> Seven of the same batch of eleven write nothing at
-all. Nothing to be dirty, but also nothing to audit — see <code>qou-aj91</code>.</li>
+all. Nothing to be dirty, but also nothing to audit — see <a href="../qou-aj91/"><code>qou-aj91</code></a>.</li>
 <li>a name built dynamically rather than passed as a literal.</li>
 </ul>
 <h2>What NOT to do</h2>
@@ -1287,7 +1287,7 @@ committing a witness with 9 raw float64 fields grows a ratchet that is
 supposed to only drain. Fix at the producer first (<code>mpmath.mpf</code> end to end,
 serialize with <code>_precision.fmt</code>), then the witness can be committed clean.</p>
 <h2>Found by</h2>
-<p>Trying to execute the <code>qou-aj91</code> no-witness batch. The batch's plan was
+<p>Trying to execute the <a href="../qou-aj91/"><code>qou-aj91</code></a> no-witness batch. The batch's plan was
 "re-run and commit the witness first, to get a muon baseline"; this producer
 was the only one of eleven able to do that, and the ratchet blocked it. That
 is the ratchet working — the point of this bean is that it only worked because
@@ -1390,7 +1390,7 @@ Verified: 0/0
 exactly the reason this bean exists: the witness is never committed, so nothing
 downstream ever read it. The ratchet hole does not just hide dirty numbers — it
 hides a verification producer reporting success on an empty set.</p>
-<p><strong>Fixed</strong> (commit <code>60386f4e4</code>): refuses before writing, naming the count, the
+<p><strong>Fixed</strong> (commit <a href="https://github.com/litlfred/qou/commit/60386f4e4"><code>60386f4e4</code></a>): refuses before writing, naming the count, the
 cause and the remedy, in the repo's own guard idiom. Verified: exits 1, writes
 no witness.</p>
 <p><strong>Residual, deliberately not fixed:</strong> the guard catches the fully-vacuous case
@@ -1447,7 +1447,7 @@ reported "still going" about a process that had already died. The general point
 is the one this whole arc keeps re-learning: <strong>a detector whose pattern can
 match the detector is not a detector.</strong> Safest of all is a PID file written at
 launch and tested with <code>kill -0</code>, which cannot self-match by construction.</p>
-<h2>Closed 2026-08-26 (PR #5833)</h2>
+<h2>Closed 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a>)</h2>
 <p>All three dirty producers addressed. Two drained to zero; the third is drained
 at the two fields it could reach, with the remainder scoped and beaned.</p>
 <ol>
@@ -1467,18 +1467,18 @@ six significant figures across all four atoms. float64 had manufactured a
 spurious 5e-4 "noise floor" that hid a real 5e-9 residual behind a
 tolerance set to cover it. Tightened to 1e-8.</li>
 <li>the <code>n_ud</code> integer assertions fail on all four atoms by exactly 1
-(observed 2A, asserted 2A+1). Untouched by the conversion; bean <code>qou-b4xn</code>.</li>
+(observed 2A, asserted 2A+1). Untouched by the conversion; bean <a href="../qou-b4xn/"><code>qou-b4xn</code></a>.</li>
 </ul>
 <p>(544c49d8a)</p>
 </li>
 <li>
 <p><strong><code>sublemma_2_1_h12_he4_phase25</code></strong> — 2 scalar fields drained. But those
 fields were only ever 0.0 because the producer computed nothing: F1's witness
-was re-schema'd at #4619 and this loader read the pre-#4619 field through a
+was re-schema'd at <a href="https://github.com/litlfred/qou/issues/4619">#4619</a> and this loader read the pre-<a href="https://github.com/litlfred/qou/issues/4619">#4619</a> field through a
 <code>.get(..., [])</code>, so a schema mismatch was indistinguishable from an empty
 cache and it asserted <code>0 == 0</code> for months. Loader fixed (both shapes, newest
 first, empty now RAISES). First real run fails 0/8 with O(1) residuals on
-every dim>1 irrep — bean <code>qou-matm</code>.</p>
+every dim>1 irrep — bean <a href="../qou-matm/"><code>qou-matm</code></a>.</p>
 <p>Its remaining 32 raw float64 fields are the per-λ character dicts, float64 all
 the way down (numpy complex128). They cannot be drained by stringifying, only
 by moving <code>path_b_chi_h12</code> to mpmath. Witness therefore stays uncommitted, as

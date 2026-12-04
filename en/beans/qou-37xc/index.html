@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The largest remaining convention-C site (<code>qou-cds1</code>, PR #5622). <strong>Not attempted
+<p>The largest remaining convention-C site (<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a>). <strong>Not attempted
 as a drive-by</strong> — sized, then deferred, for the reason below.</p>
 <h2>The defect</h2>
 <p><a href="../computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py:312</code></a>, inside
@@ -1224,7 +1224,7 @@ as a drive-by</strong> — sized, then deferred, for the reason below.</p>
 </code></pre>
 <p>It should be <code>z_D = q**3/(q**2+1)</code>. One line.</p>
 <p>The <em>anchor</em> half of this helper was already fixed on 2026-08-22 (default
-flipped <code>None</code>→muon to <code>anchor="proton"</code>, beans <code>qou-dkm2</code> / <code>qou-v90i</code>), so
+flipped <code>None</code>→muon to <code>anchor="proton"</code>, beans <a href="../qou-dkm2/"><code>qou-dkm2</code></a> / <a href="../qou-v90i/"><code>qou-v90i</code></a>), so
 this is now a single, unentangled convention defect.</p>
 <h2>Blast radius — measured, not estimated</h2>
 <p>29 files call <code>load_q_50dps</code>. Splitting by whether they bind the third return:</p>
@@ -1258,7 +1258,7 @@ this is now a single, unentangled convention defect.</p>
 witnesses. Full list in the PR-side inventory; the ones that matter for
 sequencing:</p>
 <ul>
-<li><code>probe_9b_perlambda_brane_tower.py</code> — <strong>blocked</strong> on <code>qou-5t68</code> (its upstream
+<li><code>probe_9b_perlambda_brane_tower.py</code> — <strong>blocked</strong> on <a href="../qou-5t68/"><code>qou-5t68</code></a> (its upstream
 <code>borromean-binding-recompute.witness.json</code> is 17–23 % stale).</li>
 <li><code>convergence_safe_vhat_tower.py</code> — already escalated separately; its <code>z_bar</code>
 site needs a bar-symmetry decision (<code>bar(z_C) = z_C</code>, <code>bar(z_D) = q^-4·z_D</code>).</li>
@@ -1282,9 +1282,9 @@ was right — the inventory was the work, the edit was one line.</p>
 <h2>What the next agent needs</h2>
 <p>Not a conversion — a <strong>baseline campaign</strong>. Run all 19 witness-emitting callers
 before touching the line, record which complete and which are already stale
-(several will be: the deuteron ledger was 50 fields stale, <code>qou-58sa</code>), then
+(several will be: the deuteron ledger was 50 fields stale, <a href="../qou-58sa/"><code>qou-58sa</code></a>), then
 flip the line, re-run, and attribute. Budget the long ones explicitly;
-<code>scripts/convention-c-convert-one.sh</code> takes a 5th <code>timeout_s</code> argument and
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-convert-one.sh"><code>scripts/convention-c-convert-one.sh</code></a> takes a 5th <code>timeout_s</code> argument and
 <strong>aborts rather than diffing against a killed baseline</strong>, which is the guard
 that matters here.</p>
 <p>Do <strong>not</strong> widen any precision baseline to absorb the movement.</p>
@@ -1300,7 +1300,7 @@ probe_9b_perlambda_brane_tower.py:241  q, qi, z_loaded = load_q_50dps()   (LIVE 
 <p>Converting the <em>local</em> <code>z_bar</code> while <code>z</code> still arrives as C from here would put
 convention D and convention C into the same <code>_std_vhat</code> call — <strong>manufacturing
 exactly the straddle this branch exists to remove</strong>, and the same shape as the
-<code>alpha_high_precision</code> defect (<code>qou-l1gv</code>, z_D imported + z_C local in one
+<code>alpha_high_precision</code> defect (<a href="../qou-l1gv/"><code>qou-l1gv</code></a>, z_D imported + z_C local in one
 functional).</p>
 <p>So the atomic unit is larger than the 21 callers: it is this helper <strong>plus</strong> the
 local C sites inside its callers. Any plan that converts <code>load_q_50dps</code> must
@@ -1311,16 +1311,16 @@ sweep those in the same change.</p>
 mention is a <strong>comment</strong> at line 81 recording that it was deliberately
 migrated away from it. Live <code>q</code> comes from <code>q_parameter</code>. Convertible alone.</li>
 <li><code>alpha/alpha_high_precision.py:88</code> — imports z from <code>hecke_core</code>, not from
-here. Blocked on its own defect pile (<code>qou-l1gv</code>), not on this bean.</li>
+here. Blocked on its own defect pile (<a href="../qou-l1gv/"><code>qou-l1gv</code></a>), not on this bean.</li>
 </ul>
-<h2>Corrected count of what remains on qou-cds1</h2>
+<h2>Corrected count of what remains on <a href="../qou-cds1/">qou-cds1</a></h2>
 <pre><code>1  independently convertible   delta_lambda_v_hat_z_transfer_phase5d_4  (slow: >40 min/run)
 1  blocked on its own defects  alpha_high_precision                     (qou-l1gv)
 3  ONE atomic unit             _li_2_q_util + convergence_safe_vhat_tower + probe_9b   (this bean)
 </code></pre>
 <p>Not "5 remaining sites". I had <code>convergence_safe_vhat_tower</code> listed as queued
 and ready to convert after the z_bar maths was settled — the maths <em>is</em> settled
-(<code>z_bar = z(q^-1)</code>, see <code>qou-cds1</code>), but settling it does not make the site
+(<code>z_bar = z(q^-1)</code>, see <a href="../qou-cds1/"><code>qou-cds1</code></a>), but settling it does not make the site
 independently convertible, and converting it on that basis would have
 introduced a defect.</p>
 <h2>Refined again: 16 real users, not 21 — and probe_9b is NOT in the unit after all</h2>
@@ -1342,7 +1342,7 @@ on the grounds that line 241 is a <em>live</em> <code>load_q_50dps</code> call r
 comment. That is true and the inference was still wrong: <strong>the call is live, its
 <code>z</code> result is dead.</strong> The producer's actual z is its own local site at line 204,
 so it is not entangled with this helper and can be converted independently — it
-remains blocked, but on <code>qou-5t68</code> (17–23 % stale upstream witness) alone.</p>
+remains blocked, but on <a href="../qou-5t68/"><code>qou-5t68</code></a> (17–23 % stale upstream witness) alone.</p>
 <p>Same error class as the one it was correcting: last time I counted
 <code>load_q_50dps</code> <em>mentions</em> and had to separate calls from comments; this time I
 counted <em>calls</em> and had to separate live results from dead ones. Checking one
@@ -1464,7 +1464,7 @@ _precision.fmt, not to switch to int.</p>
 <p>MUST BE ITS OWN COMMIT, not folded into the C->D conversion. It changes the
 witness's digits, and this branch's whole method is one cause per measured diff.</p>
 <p>PERFORMANCE, same day: this producer went from a 900s TIMEOUT (and then 37+ min
-without finishing) to <strong>exit=0 wall=3s</strong> after the qou-9ohz per_generator_V_hat_3A
+without finishing) to <strong>exit=0 wall=3s</strong> after the <a href="../qou-9ohz/">qou-9ohz</a> per_generator_V_hat_3A
 fix (23b9c4f5ba). The 5400s window this campaign was sized for is no longer
 needed.</p>
 <p>ATTRIBUTION STILL OPEN: the regenerated witness differs from the committed one
@@ -1491,7 +1491,7 @@ commit is f9ad94d750, the shallow-clone boundary.</p>
 (T, 3He), and A=3 is exactly where the object-dtype matmul dominated, so it is
 the case that could differ. T is in flight now.</p>
 <p>Also confirms the frame is unchanged: both runs print z_M = 0.499320, i.e.
-convention C. Correct — this producer is in the qou-37xc unit and has NOT been
+convention C. Correct — this producer is in the <a href="./">qou-37xc</a> unit and has NOT been
 converted yet. The conversion is the next step, and it must be measured against
 a baseline from THIS code, not against the shallow-boundary witness.</p>
 <p>HARNESS BUG — 'exit=0' in commit 5f106068f0 was measuring basename. CORRECTED.</p>
@@ -1551,7 +1551,7 @@ z_C              = 0.49932033418369445241
 </code></pre>
 <p>The function's own docstring records the history: the convention-C advertisement
 "has not been what the function returns since the excision... Corrected
-2026-08-29 (qou-cds3)". This bean was created 2026-08-24 and last updated the
+2026-08-29 (<a href="../qou-cds3/">qou-cds3</a>)". This bean was created 2026-08-24 and last updated the
 same day, so it predates that fix by five days and was simply never closed.</p>
 <p><strong>The caller count in the title is also out of date: 35 importers today, not
 21.</strong> That is the surface a future regression here would reach, so it is worth
@@ -1560,7 +1560,7 @@ recording even as the bean closes.</p>
 is exactly what was wrong last time, and a stale convention claim is what this
 bean was originally about.</p>
 <h2>Summary of Changes</h2>
-<p>None required. The defect was fixed under <code>qou-cds3</code> on 2026-08-29; this bean is
+<p>None required. The defect was fixed under <a href="../qou-cds3/"><code>qou-cds3</code></a> on 2026-08-29; this bean is
 closed as already-done with the measurement above as evidence.</p>
 
 

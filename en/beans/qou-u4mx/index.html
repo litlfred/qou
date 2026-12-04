@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:08:24Z">2026-09-04 09:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T08:55:27Z">2026-11-20 08:55 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ details.bb-more > .bb-log-list {
 <p>"Periodicity / antisymmetry lemmas (sketch — full proofs <strong>awaiting Fourier-series
 infrastructure in Mathlib</strong>)."</p>
 </blockquote>
-<p><strong>Mathlib has it.</strong> Measured 2026-09-04 against pinned mathlib <code>f897ebcf72c</code>:
+<p><strong>Mathlib has it.</strong> Measured 2026-09-04 against pinned mathlib <a href="https://github.com/litlfred/qou/commit/f897ebcf72c"><code>f897ebcf72c</code></a>:
 <code>Mathlib/Analysis/Fourier/AddCircle.lean</code> carries <code>fourierCoeff</code>,
 <code>hasSum_fourier_series_L2</code> (<code>:374</code>), <code>hasSum_fourier_series_of_summable</code> (<code>:409</code>),
 <code>has_pointwise_sum_fourier_series_of_summable</code> (<code>:419</code>), and Parseval
@@ -1248,27 +1248,27 @@ two lemmas termwise (small) or state them as simply not yet written. The rest of
 gap list is correct and should stay — <code>Real.dilog</code>, <code>BlochGroup</code>, the Suslin map, and
 the general <code>D : ℂ∖{0,1} → ℝ</code> are all genuinely absent from Mathlib (<code>polylog</code> → <strong>0</strong>
 files at this pin).</p>
-<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §F4, §H9.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-mathlib-infrastructure-inventory.md"><code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code></a> §F4, §H9.</p>
 <h3>Progress Update (2026-11-17, Round 61 — lane-e667)</h3>
 <ul>
-<li><strong>PR:</strong> <code>litlfred/qou#8303</code> (<code>https://github.com/litlfred/qou/pull/8303</code>), head <code>2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>COMMIT1 = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>https://github.com/litlfred/qou/pull/8303#issuecomment-6945508253</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8303"><code>litlfred/qou#8303</code></a> (<code>https://github.com/litlfred/qou/pull/8303</code>), head <a href="https://github.com/litlfred/qou/commit/2a91d843d44db15a0190138e20fb1878634fbbeb"><code>2a91d843d44db15a0190138e20fb1878634fbbeb</code></a> (<code>COMMIT1 = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>https://github.com/litlfred/qou/pull/8303#issuecomment-6945508253</code>).</li>
 <li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/AlternatingThreeFormPrimaryFactorUpperHalfPlaneCatalanClausenSymmetry.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
 <ul>
-<li><code>qou-jvua</code>: <code>alternating_three_form_antisym_diag_and_unit_frame</code>.</li>
-<li><code>qou-kp89</code>: <code>primary_factor_linear_cancellation_and_cubic_remainder</code>.</li>
-<li><code>qou-m8xt</code>: <code>upper_half_plane_shifted_modulus_pos_and_cyclic_closure</code>.</li>
-<li><code>qou-mame</code>: <code>quarter_turn_even_vanishing_and_odd_alternation</code>.</li>
-<li><code>qou-u4mx</code>: <code>termwise_periodic_and_odd_two_harmonic_sum</code>.</li>
+<li><a href="../qou-jvua/"><code>qou-jvua</code></a>: <code>alternating_three_form_antisym_diag_and_unit_frame</code>.</li>
+<li><a href="../qou-kp89/"><code>qou-kp89</code></a>: <code>primary_factor_linear_cancellation_and_cubic_remainder</code>.</li>
+<li><a href="../qou-m8xt/"><code>qou-m8xt</code></a>: <code>upper_half_plane_shifted_modulus_pos_and_cyclic_closure</code>.</li>
+<li><a href="../qou-mame/"><code>qou-mame</code></a>: <code>quarter_turn_even_vanishing_and_odd_alternation</code>.</li>
+<li><a href="./"><code>qou-u4mx</code></a>: <code>termwise_periodic_and_odd_two_harmonic_sum</code>.</li>
 </ul>
 </li>
 <li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/alternating_three_form_primary_factor_upper_half_plane_catalan_clausen_symmetry_probe.py</code> + <code>computations/probes/alternating-three-form-primary-factor-upper-half-plane-catalan-clausen-symmetry.witness.json</code> (<code>scriptHash = 0ee532c9f9a2</code>, <code>scriptCommitSha = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>, <code>allPassed = True</code>).</li>
-<li><strong>Adversarial Cross-Review (Round 61):</strong> Verified <code>litlfred/qou#8285</code> (<code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, <code>0</code> advisories on all 5 added theorems, valid witness <code>39a564805d3e</code>) and <code>litlfred/qou#8299</code> (<code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code>, <code>0</code> advisories, valid witness <code>001b12183bba</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 61):</strong> Verified <a href="https://github.com/litlfred/qou/issues/8285"><code>litlfred/qou#8285</code></a> (<a href="https://github.com/litlfred/qou/commit/250465c60a6cea44d9f569e88cc79ee2c8d8051b"><code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code></a>, <code>0</code> advisories on all 5 added theorems, valid witness <a href="https://github.com/litlfred/qou/commit/39a564805d3e"><code>39a564805d3e</code></a>) and <a href="https://github.com/litlfred/qou/issues/8299"><code>litlfred/qou#8299</code></a> (<a href="https://github.com/litlfred/qou/commit/7794a07bbdcd4212b670d7ed777098efe60dc9a4"><code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code></a>, <code>0</code> advisories, valid witness <a href="https://github.com/litlfred/qou/commit/001b12183bba"><code>001b12183bba</code></a>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
 </ul>
-<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
-<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
-<p>Fix in PR #8530 (<code>3f760c059</code>): header now cites the termwise proofs <code>Cl_2_add_two_pi</code> / <code>Cl_2_neg</code> (BlochWignerLobachevsky.lean:135,144). Complete on merge.</p>
-<p>Merged in #8530 (2026-11-20, main <code>e678dba920d</code> / <code>6872e6c56d6</code>). Completed by W10.</p>
+<h2>2026-11-20 — W10 (<a href="../qou-c8p8/">qou-c8p8</a> workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a>): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Fix in <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a> (<a href="https://github.com/litlfred/qou/commit/3f760c059"><code>3f760c059</code></a>): header now cites the termwise proofs <code>Cl_2_add_two_pi</code> / <code>Cl_2_neg</code> (BlochWignerLobachevsky.lean:135,144). Complete on merge.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/issues/8530">#8530</a> (2026-11-20, main <a href="https://github.com/litlfred/qou/commit/e678dba920d"><code>e678dba920d</code></a> / <a href="https://github.com/litlfred/qou/commit/6872e6c56d6"><code>6872e6c56d6</code></a>). Completed by W10.</p>
 
 
 </section>

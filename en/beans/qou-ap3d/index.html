@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The result</h2>
-<p>Probe: <code>computations/probes/log_z_is_an_entropy_not_an_action_probe.py</code>
-(6 assertions, all passing). Successor to <code>qou-59j5</code>, which asked what <code>ℏ_q</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/log_z_is_an_entropy_not_an_action_probe.py"><code>computations/probes/log_z_is_an_entropy_not_an_action_probe.py</code></a>
+(6 assertions, all passing). Successor to <a href="../qou-59j5/"><code>qou-59j5</code></a>, which asked what <code>ℏ_q</code>
 power <code>log Z</code> carries and whether the framework assigns it an operator class.
 <strong>Answer: <code>ℏ_q⁰</code>, and no.</strong></p>
 <h3>1. <code>Z(n)</code> is a graded dimension, not an action</h3>
@@ -1254,10 +1254,10 @@ can never become one. It is sharper: <strong>the conversion needs a temperature,
 is an action scale, and the framework has no temperature.</strong></p>
 <ul>
 <li>Every <code>E₀</code> convention is (scale) × (<code>ℏ_q</code>-suppressed operator), totalling
-<code>ℏ_q²</code> (<code>qou-59j5</code>). Pairing that with an <code>ℏ_q⁰</code> log-dimension breaks the
+<code>ℏ_q²</code> (<a href="../qou-59j5/"><code>qou-59j5</code></a>). Pairing that with an <code>ℏ_q⁰</code> log-dimension breaks the
 registry's own index. <code>E₀</code> is not a <code>kT</code>.</li>
 <li><strong>The corpus already hunted for one and failed.</strong>
-<code>computations/landauer_crossing_energy_probe.py</code> tests
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/landauer_crossing_energy_probe.py"><code>computations/landauer_crossing_energy_probe.py</code></a> tests
 <code>E_H = kT_eff × (information)</code> against five canonical scales
 {<code>m_e c_q²</code>, <code>m_μ</code>, <code>E₀</code>, <code>m_e/ℏ_q</code>, <code>E₀c_q²</code>} = {52.05, 105.66, 4.186, 5.157,
 426.4} MeV. Its witness records <code>near_matches_5pct = {proton: [], neutron: []}</code>
@@ -1285,13 +1285,13 @@ being compared to <code>a_V</code> is <code>3 log 2 + O(ℏ_q)</code> <strong>na
 <p>It also explains, with no new hypothesis, the pattern that has puzzled this lane:
 <strong>why the exponent test passed so cleanly while six magnitude ansätze failed
 "all in the same way".</strong> An extensive entropy and an extensive energy have the
-same <code>A</code>-scaling by construction, so <code>qou-imcd</code>'s exponent test cannot
+same <code>A</code>-scaling by construction, so <a href="../qou-imcd/"><code>qou-imcd</code></a>'s exponent test cannot
 distinguish them; the magnitude ansätze were each fitting a conversion between
 two different <em>kinds</em> of quantity.</p>
 <h2>Explicitly NOT claimed</h2>
 <p>That the <code>ℏ_q¹</code> part is the energy. Stripping <code>log 2</code> leaves <code>(q₀−1) = 0.109979</code>
 per strand, and converting <em>that</em> to MeV would be the same fit this lane has now
-walked into three times — it is still scale-ambiguous by 5.35× (<code>qou-59j5</code>).
+walked into three times — it is still scale-ambiguous by 5.35× (<a href="../qou-59j5/"><code>qou-59j5</code></a>).
 Recorded as a dimensionless measurement, not a candidate.</p>
 <h2>Consequences for the lane</h2>
 <ol>
@@ -1306,7 +1306,7 @@ thermodynamic sector at all?</strong> If <code>Z</code> is a partition function,
 fugacity and there should be a conjugate variable; if there is none, <code>Z</code> is a
 normaliser and nothing more, and <code>A1</code> (the un-normalised-trace attack) is dead
 on structural grounds rather than numerical ones. Either answer closes
-<code>qou-78pt</code> properly.</li>
+<a href="../qou-78pt/"><code>qou-78pt</code></a> properly.</li>
 </ol>
 
 

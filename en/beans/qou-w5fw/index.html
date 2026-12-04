@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>critical</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-04T00:07:01Z">2026-08-04 00:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-07T14:30:00Z">2026-08-07 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1223,8 +1223,8 @@ details.bb-more > .bb-log-list {
 <p>SHARPEST cheap test of 'why N=2'. HOMFLY is the gl_N invariant with a = q^N; Jones is its N=2 specialisation. The Ocneanu trace on the Hecke tower carries a free parameter whose value selects N. QOU uses Jones -- so N=2 may be a CHOICE (framing/writhe normalisation) rather than forced by the Descartes condition, which constrains Aut(tau) not the trace parameter. If chosen, N=3 is available from the SAME Hecke machinery and the eightfold way follows by Schur-Weyl. If derived, flavour SU(3) really is excluded at single-fibre. Check jones-markov-trace.lean + markov-trace-factorization.lean.</p>
 <hr>
 <h2>RESULT (2026-08-07) — the soft constraint is HARD: N = 2 is locked in</h2>
-<p><code>computations/ocneanu_N_lockin_probe.py</code>, exact <code>Fraction</code> arithmetic, all
-checks pass; witness <code>computations/ocneanu-N-lockin.witness.json</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ocneanu_N_lockin_probe.py"><code>computations/ocneanu_N_lockin_probe.py</code></a>, exact <code>Fraction</code> arithmetic, all
+checks pass; witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ocneanu-N-lockin.witness.json"><code>computations/ocneanu-N-lockin.witness.json</code></a>.</p>
 <p><strong>Mechanism.</strong> <code>tr_M = sum_lambda y_lambda chi_lambda</code> with the <code>chi_lambda</code>
 Hecke characters (N-<strong>independent</strong>) and the weights the <strong>principal
 specialisations</strong> <code>y_lambda ~ s_lambda(1, q, ..., q^{N-1})</code> — hence the corpus
@@ -1247,7 +1247,7 @@ every time (e.g. at <code>q = 2</code>: <code>2/5</code> vs <code>18/31</code>).
 on elements the mass pipeline already evaluates. §3c's "soft constraint, not a
 theorem" is now hard, for a specific checkable reason. <strong>scope-(b)</strong> for the
 claim "the two traces differ by an overall normalisation".</p>
-<p><strong>This is the GOOD outcome.</strong> <code>qou-dwsh</code> §2c asked whether the tower can carry
+<p><strong>This is the GOOD outcome.</strong> <a href="../qou-dwsh/"><code>qou-dwsh</code></a> §2c asked whether the tower can carry
 both an <code>N = 2</code> Jones trace (mass) and an <code>N = 3</code> HOMFLY trace (flavour) as two
 functors on one algebra. It can — the Ocneanu trace is a family, every member is
 a valid Markov trace, and <code>HnMarkovTrace.lean</code> already types the parameter as a
@@ -1261,7 +1261,7 @@ not, and why the mass channel is the <code>N = 2</code> one <strong>remains open
 untouched). Nor anything about <strong>colour</strong> <code>SU(3)</code> — this is the flavour channel.</p>
 <hr>
 <h2>T3f's "Unknown" RESOLVED for the mass channel (2026-08-07)</h2>
-<p><code>computations/ocneanu_parameter_is_fibre_qdim.py</code>, exact arithmetic, all checks
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ocneanu_parameter_is_fibre_qdim.py"><code>computations/ocneanu_parameter_is_fibre_qdim.py</code></a>, exact arithmetic, all checks
 pass.</p>
 <p>T3f's §1 table records the Ocneanu parameter's constraint as <strong>"Unknown"</strong>, on
 the grounds that "the Ocneanu trace is defined on <code>H_n(q)</code> <strong>abstractly</strong> — it
@@ -1287,7 +1287,7 @@ the mass block quotes. Not a knob.</p>
 <p>An <code>N = 3</code> flavour channel cannot be the same trace re-tuned (excluded by
 <code>ocneanu_N_lockin_probe.py</code>). By this identity it must be the categorical trace
 on a <strong>genuinely 3-dimensional object</strong> — which is precisely the missing
-3-dimensional fibre <code>qou-8p1x</code> identifies as the real gap.</p>
+3-dimensional fibre <a href="../qou-8p1x/"><code>qou-8p1x</code></a> identifies as the real gap.</p>
 <p><strong>So the Ocneanu route does not avoid needing a 3-dim fibre; it restates the
 need for one. The two open threads are one thread.</strong></p>
 <p>NOT claimed: that the Descartes condition is derived (input here); that no

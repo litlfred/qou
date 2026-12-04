@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-06T04:11:12Z">2026-07-06 04:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T22:41:42Z">2026-11-21 22:41 UTC</time></td></tr>
     </tbody></table>
@@ -1224,12 +1224,12 @@ details.bb-more > .bb-log-list {
 <h2>Update 2026-07-06</h2>
 <p>Local <code>lake build QOU</code> FAILS on <code>proofwidgets/widgetJsAll</code> (JS-widget target needs npm/node, absent in sandbox) even with github egress + <code>cache get</code>. Genuinely CI-only: run in lean_ci.yml (has node) to produce proof-objects.json + axiom-report.txt for proof-build-green / proof-no-axiom-growth.</p>
 <h2>🛑 Correction 2026-09-27 — the remedy in this bean is INERT, and the artefact it asks for is already here</h2>
-<p><strong><code>proof-objects.json</code> is present in this repo</strong> — 114 311 bytes, dated Sep 4 —
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a> is present in this repo</strong> — 114 311 bytes, dated Sep 4 —
 and <code>proof-build-green</code> is still <strong>1037 of 1037 <code>n/a</code></strong>. The artefact whose
 absence this bean blames exists and is ignored.</p>
 <p>The reason is that two of the three checkers perform <strong>no file access at all</strong>.
 <code>cat-harness/content/pipeline/qa-checkers-extended.ts</code>, at the live pin
-<code>37a36ce</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/37a36ce"><code>37a36ce</code></a>:</p>
 <pre><code class="language-ts">export function checkProofNoAxiomGrowth(_leanPath: string | undefined): CheckerResult {
   return { result: "n/a", hits: [] };            // :2783 — no comment, no TODO
 }
@@ -1238,7 +1238,7 @@ export function checkProofBuildGreen(_leanPath: string | undefined): CheckerResu
 }
 </code></pre>
 <p>Single parameter, underscore-prefixed, unread; one statement. <strong>No
-<code>proof-objects.json</code>, no <code>axiom-report.txt</code>, no <code>lake build</code> output can change
+<a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a>, no <code>axiom-report.txt</code>, no <code>lake build</code> output can change
 their verdict</strong> — so running <code>lean_ci.yml</code> to produce those files, which is this
 bean's entire remedy, would not move one verdict. That is now demonstrated
 rather than argued: the input is on disk and the output did not change.</p>
@@ -1247,7 +1247,7 @@ rather than argued: the input is on disk and the output did not change.</p>
 (npm/node absent) is a real measurement, and it is not why these criteria are
 <code>n/a</code>. It explains an obstacle on a path that does not lead here.</p>
 <h3>And ONE of the three is genuinely artefact-driven — this bean treats all three alike</h3>
-<p><code>proof-lean-compiles</code> reads <code>docs/audits/lean-compile-diagnostics.json</code>
+<p><code>proof-lean-compiles</code> reads <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-compile-diagnostics.json"><code>docs/audits/lean-compile-diagnostics.json</code></a>
 (per the comment at <code>:2795</code>) and reports <strong>131 pass / 1078 n/a</strong> on this corpus.
 It works exactly as this bean imagines the other two do. So the three split
 1 real + 2 stubs, and the shared cause does not exist.</p>
@@ -1290,15 +1290,15 @@ auto-triggers are disabled repo-wide (owner directive 2026-06-30), so the
 <code>lean_ci.yml</code> route would need a manual dispatch to fail at.</p>
 <p>Full measurement, the two further stub checkers found the same way
 (<code>detangler-no-xchapter-fwd</code>, <code>detangler-archimedean-wall</code>), and the knock-on
-into <code>ab_methodology_metrics</code> M5: bean <code>qou-306p</code>.</p>
+into <code>ab_methodology_metrics</code> M5: bean <a href="../qou-306p/"><code>qou-306p</code></a>.</p>
 <ul>
-<li><strong>Round 93 PR (<code>litlfred/qou#8497</code>)</strong>: Formalized <code>InertCheckerVerdictLedger</code>, <code>canonicalInertCheckerVerdictLedger</code>, <code>inert_checker_quadratic_balance</code>, <code>inert_checker_imbalance_sq_nonneg</code>, and <code>inert_checker_active_and_evaluated_recovery</code> in <code>QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion</code> with 80-dps witness (<code>HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774</code>, <code>scriptCommitSha = b25d0e225db433dedb54ef57a788c05ae89960c1</code>, <code>scriptHash = 8abb07ac1693146e31fad47a5cfd80a80064de9f2fffcba92912d9ae413ecf74</code>).</li>
+<li><strong>Round 93 PR (<a href="https://github.com/litlfred/qou/issues/8497"><code>litlfred/qou#8497</code></a>)</strong>: Formalized <code>InertCheckerVerdictLedger</code>, <code>canonicalInertCheckerVerdictLedger</code>, <code>inert_checker_quadratic_balance</code>, <code>inert_checker_imbalance_sq_nonneg</code>, and <code>inert_checker_active_and_evaluated_recovery</code> in <code>QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion</code> with 80-dps witness (<code>HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774</code>, <code>scriptCommitSha = b25d0e225db433dedb54ef57a788c05ae89960c1</code>, <code>scriptHash = 8abb07ac1693146e31fad47a5cfd80a80064de9f2fffcba92912d9ae413ecf74</code>).</li>
 </ul>
-<h2>2026-11-21 — owner chose RETIRE (issue litlfred/qou#8914)</h2>
-<p>The two stubs now live in folio-assistant-sci <code>pipeline/qa-checkers-extended.ts</code>. Retired in litlfred/folio-assistant-sci#211 (functions, dispatch entries, qa-checkers JSONs, test, skill docs) and litlfred/cat-harness-tools#2484 (registry entries). Tests in a mounted platform: sci 301/0, registry + sci 426/0. <code>proof-lean-compiles</code> stays; axiom status is <code>scripts/lean-axiom-guard.py</code>. Out of scope: the two detangler stubs (bean qou-306p).</p>
+<h2>2026-11-21 — owner chose RETIRE (issue <a href="https://github.com/litlfred/qou/issues/8914">litlfred/qou#8914</a>)</h2>
+<p>The two stubs now live in folio-assistant-sci <code>pipeline/qa-checkers-extended.ts</code>. Retired in <a href="https://github.com/litlfred/folio-assistant-sci/issues/211">litlfred/folio-assistant-sci#211</a> (functions, dispatch entries, qa-checkers JSONs, test, skill docs) and <a href="https://github.com/litlfred/cat-harness-tools/issues/2484">litlfred/cat-harness-tools#2484</a> (registry entries). Tests in a mounted platform: sci 301/0, registry + sci 426/0. <code>proof-lean-compiles</code> stays; axiom status is <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a>. Out of scope: the two detangler stubs (bean <a href="../qou-306p/">qou-306p</a>).</p>
 <p>Complete after: both PRs merge, the folio-assistant lock is bumped, and qou's <code>.folio-assistant-pin</code> moves past it.</p>
 <h2>2026-11-21T22:41:42Z — completed</h2>
-<p>Both stub checkers retired and the pins moved, owner go-ahead at each step (2026-11-21): folio-assistant-sci#211 and cat-harness-tools#2484 merged; folio-assistant#3189 re-pinned them in the index (main ba3914bec); qou#8970 moved qou's pin there. run-validate on the same corpus: 120 -> 166 issues (+46 warn-only defterm-forward-ref; two broken cross-paper uses fixed in #8970). The detangler stubs remain out of scope (qou-306p).</p>
+<p>Both stub checkers retired and the pins moved, owner go-ahead at each step (2026-11-21): folio-assistant-sci#211 and cat-harness-tools#2484 merged; folio-assistant#3189 re-pinned them in the index (main ba3914bec); qou#8970 moved qou's pin there. run-validate on the same corpus: 120 -> 166 issues (+46 warn-only defterm-forward-ref; two broken cross-paper uses fixed in <a href="https://github.com/litlfred/qou/issues/8970">#8970</a>). The detangler stubs remain out of scope (<a href="../qou-306p/">qou-306p</a>).</p>
 
 
 </section>

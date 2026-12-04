@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T09:37:19Z">2026-08-02 09:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:35Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 channel, <code>|χ/d|≤1</code>) or <code>arccosh|χ_λ/d_λ|</code> (growth channel, <code>|χ/d|>1</code>). Provably NOT a function
 of the scalar <code>χ^λ</code> alone (resolves the rotation-vs-growth split the scalar trace collapses).
 Deuteron H₆: 10 rotation blocks + 1 growth block <code>(6,)</code> (χ/d=1.56). Source:
-<code>docs/audits/2026-06-01-e0-lambda-substrate-derivation-options.md</code> (Candidate 3, ranked #1);
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-e0-lambda-substrate-derivation-options.md"><code>docs/audits/2026-06-01-e0-lambda-substrate-derivation-options.md</code></a> (Candidate 3, ranked #1);
 prior probes <code>binding_reeb_phase_decomposition.py</code>, <code>charge_slambda_reeb_phase_crack.py</code>.</p>
 <p><strong>Honest prior status (do NOT re-tread v4/v5/v6):</strong> the eigenphase closes only DIFFERENCES
 (³H−³He mirror to 2%, B_D to −9%), never the absolute per-block scale; v6 re-introduced a free
@@ -1259,7 +1259,7 @@ in every binding knot (D/T/³He) the SOLE <code>|χ/d|>1</code> block is the tri
 probe artifact — confirms the E₀ 2026-06-01 audit). The one unbounded channel (<code>q^w</code>) is already a
 summand of the master formula. <strong>The q-Reeb eigenphase route cannot supply C_knot.</strong> scope-(a).</p>
 <p>Lean <code>QReebEigenphaseCompact.lean</code> sorry-free (lean-direct exit 0); audit
-<code>docs/audits/2026-08-02-qreeb-eigenphase-compactness.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-qreeb-eigenphase-compactness.md"><code>docs/audits/2026-08-02-qreeb-eigenphase-compactness.md</code></a>.</p>
 <p><strong>Δ_λ magnitude derivation stays OPEN.</strong> Surviving directions (this negative narrows, does not close):
 the absolute scale must be a <em>radial/dimensionful</em> handle the eigenphases structurally cannot carry —
 a per-knot <code>Vol(K)·ρ</code> input (cf. mass formula <code>m = m_e·Vol·ρ/ℏ_q²</code>), or a many-body cross-term
@@ -1269,7 +1269,7 @@ neither is closed. Do NOT re-run a v7 eigenphase scan — it re-treads v4/v5/v6 
 <ul>
 <li><strong>Lean module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/StateIntegralBridgeAndTwoBridgeLayeredNZBrick.lean</code> (<code>reeb_eigenphase_scale_gauge_invariance_and_difference_lock</code>)</li>
 <li><strong>Summary</strong>: Proved radial scale invariance <code>(s * chi) / (s * d) = chi / d</code> for <code>s != 0</code> and additive gauge cancellation <code>(gamma + e1) - (gamma + e2) = e1 - e2</code> in the Reeb eigenphase channel.</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/state_integral_bridge_and_two_bridge_layered_nz_brick_probe.py</code> -> <code>computations/probes/state-integral-bridge-and-two-bridge-layered-nz-brick.witness.json</code> (<code>scriptCommitSha: 5a0a98fc8762e45b734969dd4e71c7271737dbf3</code>, PR head <code>564a7f62489ee3d8fa99df6e5a109d1af0b09d37</code>)</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/state_integral_bridge_and_two_bridge_layered_nz_brick_probe.py</code> -> <code>computations/probes/state-integral-bridge-and-two-bridge-layered-nz-brick.witness.json</code> (<code>scriptCommitSha: 5a0a98fc8762e45b734969dd4e71c7271737dbf3</code>, PR head <a href="https://github.com/litlfred/qou/commit/564a7f62489ee3d8fa99df6e5a109d1af0b09d37"><code>564a7f62489ee3d8fa99df6e5a109d1af0b09d37</code></a>)</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

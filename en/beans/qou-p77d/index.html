@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:28:37Z">2026-08-29 02:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:36Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2 of the 883 are already drained (PR #5952, bean <code>qou-t39x</code>) — 2026-08-29</h2>
+<h2>2 of the 883 are already drained (<a href="https://github.com/litlfred/qou/pull/5952">PR #5952</a>, bean <a href="../qou-t39x/"><code>qou-t39x</code></a>) — 2026-08-29</h2>
 <p>Recorded so the tranche does not re-open them, and because the instance
 reproduces this bean own reasoning from the opposite direction.</p>
-<p><code>computations/probes/qbeta_exponentiated_per_block_probe.py</code> had
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_exponentiated_per_block_probe.py"><code>computations/probes/qbeta_exponentiated_per_block_probe.py</code></a> had
 <code>computed = float(results["proton"]["c"][2])</code> and <code>expected = -1.0</code> in its
 <code>scale_fix_c2_minus1_solvable_and_exact</code> assertion. Both sat in the
 INTEGRAL-EXCUSED majority — the value is exactly -1.0 — and both are now
@@ -1235,14 +1235,14 @@ assertion tests |c+1| &#x3C; 1e-35 at 60 dps) in order to report -1.0. Nothing w
 excused about it except the current value.</p>
 <p>Worth carrying into the sweep design: it surfaced from the OTHER end. The
 raw-float64 ratchet went red on the same assertion tolerance, a bare 1e-35
-literal — the #5910 declared-threshold class, repairable textually. Fixing that
+literal — the <a href="https://github.com/litlfred/qou/issues/5910">#5910</a> declared-threshold class, repairable textually. Fixing that
 put me inside the function, where the <code>computed</code> cast was visible three lines
 up. The two classes co-occur in the same assertion dict, so a producer opened
-for a #5910-style tolerance fix should have its <code>computed</code>/<code>expected</code> checked in
+for a <a href="https://github.com/litlfred/qou/issues/5910">#5910</a>-style tolerance fix should have its <code>computed</code>/<code>expected</code> checked in
 the same pass rather than left for a second visit.</p>
 <p>After: raw-float64 ratchet NEW dirty 0, REGRESSED 0; integral-float population
 down by exactly the 2 fields.</p>
-<p>MEASURED 2026-08-29 (PR #5996) — A THIRD OF THE 883 MUST NOT BE DRAINED THE
+<p>MEASURED 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5996">PR #5996</a>) — A THIRD OF THE 883 MUST NOT BE DRAINED THE
 PRESCRIBED WAY, AND THE RANKING IN THIS BEAN STARTS IN THAT THIRD.</p>
 <p>This bean says the ranked worst-offenders list "is where it would start". I
 started there, opened the #1 entry, and it is in the bucket where the
@@ -1270,7 +1270,7 @@ at the assertion. It changes what the numbers MEAN, not how they are written,
 so it should not ride in on a drain. Wants its own bean.</p>
 <p>WORK ORDER, corrected: drain within bucket A, ranked by --by-precision.
 Starts at probe_he4_canonical_tr_m_fingerprint.py (18) and hadron_knot_table.py
-(14). NOT started — #5996 is the measurement that fixes the order, nothing more.</p>
+(14). NOT started — <a href="https://github.com/litlfred/qou/issues/5996">#5996</a> is the measurement that fixes the order, nothing more.</p>
 <p>TOOLING: --by-precision on assertion_value_float64_triage.py prints the split
 and warns, in its own output, that the unsplit ranking above it is the wrong
 thing to work. --selftest (7 cases) pins the discriminator on the #1 A and the
@@ -1278,10 +1278,10 @@ thing to work. --selftest (7 cases) pins the discriminator on the #1 A and the
 and that an unknown producer lands in C rather than silently in A or B.</p>
 <p>MEASUREMENT CORRECTION, mine: my first pass said 958 fields / 325 witnesses.
 The excess is entirely computations/_deprecated (74) and the generated
-qou-mass mirror (1), both out of scope. This bean 883/300 is right and
+<a href="../qou-mass/">qou-mass</a> mirror (1), both out of scope. This bean 883/300 is right and
 reproduces exactly. Recorded rather than quietly dropped — the failure mode all
 session has been adopting whichever number agreed with me.</p>
-<p>BUCKET B MEASURED 2026-08-29 (PR #5996) — IT IS THREE JOBS, AND THE BIGGEST IS
+<p>BUCKET B MEASURED 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5996">PR #5996</a>) — IT IS THREE JOBS, AND THE BIGGEST IS
 NOT A PRECISION FIX AT ALL.</p>
 <p>291 fields over 58 producers. Split by what the producer actually is:</p>
 <pre><code>15 producers  import mpmath but never raise mp.dps
@@ -1316,17 +1316,17 @@ binding constraint there by ~14 orders of magnitude. Draining it would change
 separate bean. Folding a mathematical re-derivation into a drain labelled
 'remove float casts' is the same smuggling the zero-gain rule already refuses.</p>
 <h2>Bucket B has a single upstream cause (measured 2026-08-29)</h2>
-<p><code>computations/substrate/experimental_constants.py</code> casts every CODATA mass to
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>computations/substrate/experimental_constants.py</code></a> casts every CODATA mass to
 binary64 at import (<code>M_E_MEV = float(_M_E_MEV)</code>, same for M_P/M_N). Every
 bucket-B producer that starts from those constants is float64 end to end no
 matter how much mpmath it calls afterwards — <code>channel_product_mass.py</code>, the
 corpus's single largest offender at 64 assertion fields, is exactly this.</p>
 <p>The cast's stated reason is HALF STALE. Measured in
-<code>computations/audits/experimental_constants_float64_rationale_probe.py</code> (6/6):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/experimental_constants_float64_rationale_probe.py"><code>computations/audits/experimental_constants_float64_rationale_probe.py</code></a> (6/6):</p>
 <ul>
 <li>"an mpf would break json.dumps" — TRUE for a bare <code>json.dumps</code>, FALSE for
 the witness path, which is where the bucket-B fields come from.
-<code>qou_substrate/witness.py</code> uses <code>json.dump(..., default=str)</code>.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> uses <code>json.dump(..., default=str)</code>.</li>
 <li>"importers' float arithmetic stays intact" — holds for arithmetic,
 comparison, f-strings. The real hazard is <code>math.log(mpf)</code>, which does not
 raise, it silently downcasts.</li>
@@ -1342,7 +1342,7 @@ its selftest.</p>
 <p>Also: "round-trips through float64" is NOT proof of laundering. It flagged 55
 of the 302 already-drained fields; all 55 are exact k·2^-235 ULP residuals,
 and a power of two round-trips losslessly. Flag for reading, never decide.</p>
-<h2>CODATA flip DONE; bucket B does NOT generalise (2026-08-29, PR #6022)</h2>
+<h2>CODATA flip DONE; bucket B does NOT generalise (2026-08-29, <a href="https://github.com/litlfred/qou/pull/6022">PR #6022</a>)</h2>
 <p>Owner authorised both halves. First half landed, second half largely did not,
 and the reason is the useful part.</p>
 <h3>Flip (done)</h3>
@@ -1385,7 +1385,7 @@ every verdict and a kill loses them all. Made this mistake twice today.</li>
 q-dependent and certain to revert.</li>
 </ul>
 <h2>MERGED 2026-08-29 — 883 → 593 fields, 300 → 208 files</h2>
-<p>Two PRs on main: #5996 (<code>3eb2375</code>, bucket-A drain) and #6022 (<code>22b84c2</code>,
+<p>Two PRs on main: <a href="https://github.com/litlfred/qou/issues/5996">#5996</a> (<a href="https://github.com/litlfred/qou/commit/3eb2375"><code>3eb2375</code></a>, bucket-A drain) and <a href="https://github.com/litlfred/qou/issues/6022">#6022</a> (<a href="https://github.com/litlfred/qou/commit/22b84c2"><code>22b84c2</code></a>,
 CODATA constants off float64 + 4 bucket-B producers).</p>
 <p><strong>Bucket A: 139 producers drained.</strong> Of 302 committed float→string fields,
 <strong>258 genuinely gained digits</strong>. Every drain judged against a FRESH UNMODIFIED
@@ -1439,7 +1439,7 @@ is <code>"mpf('0.78')"</code>, unparseable. 96 sites unwrapped; the OTHER 84 in 
 lift genuine floats and must stay.</li>
 </ul>
 <h2>Session 2026-08-30 — the work order in this bean is INVERTED, and two drains landed</h2>
-<p>PR #6060. Job 3 re-measured, job 1 untouched (owner-blocked), bucket-A drain
+<p><a href="https://github.com/litlfred/qou/pull/6060">PR #6060</a>. Job 3 re-measured, job 1 untouched (owner-blocked), bucket-A drain
 started and immediately re-scoped.</p>
 <h3>Job 3: re-measured, no drift</h3>
 <pre><code>ACTIONABLE fields  593    files 208
@@ -1503,13 +1503,13 @@ before attributing any red to your own change.</li>
 </ul>
 <h3>Tooling added (both selftested; both were WRONG first)</h3>
 <ul>
-<li><code>computations/audits/assertion_drain_verify.py</code> — the methodology this bean
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_drain_verify.py"><code>computations/audits/assertion_drain_verify.py</code></a> — the methodology this bean
 states twice. <strong>Its first version reported phantom gains</strong>: it read a JSON
 float as the exact BINARY double against a string read as an exact DECIMAL,
 manufacturing a ~1e-17 difference from nothing (five phantom gains on a
 producer whose values are byte-identical). The right question is not "did
 the string change" but <strong>does it carry information binary64 cannot hold</strong>.</li>
-<li><code>computations/audits/assertion_value_provenance_audit.py</code> — predicts
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_value_provenance_audit.py"><code>computations/audits/assertion_value_provenance_audit.py</code></a> — predicts
 DRAIN-NO-OP statically. <strong>Three rule versions, first two pushed:</strong>
 v1 flagged every sum/min/max (35/152 — wrong: <code>sum(1 for ...)</code> is an exact
 integer count); v2 required a visible float64 argument (3/152 — missed a
@@ -1524,12 +1524,12 @@ producer verdicts corrected them.</p>
 <h3>Still open</h3>
 <ol>
 <li>32 q-dependent producers / 209 fields — owner decision, 32 times. Untouched.</li>
-<li>The 22 diagnosed reverts from #6022 — no committed list exists, so the list
+<li>The 22 diagnosed reverts from <a href="https://github.com/litlfred/qou/issues/6022">#6022</a> — no committed list exists, so the list
 itself must be re-derived. DRAIN-NO-OP is a candidate explanation for part
 of the "no gain" half.</li>
 <li>Bucket A minus the 4 confirmed no-ops and the 2 drained. Work the
 local-binding shape first, per above.</li>
-<li><code>computations/witness-raw-float64-audit.witness.json</code> regenerates with
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> regenerates with
 total_fields 35109 -> 34779 and drained_files +3, while this session's
 drains account for far less. NOT committed — the movement is not
 established as mine. Regenerate on a clean tree and attribute it.</li>
@@ -1572,7 +1572,7 @@ version, and it reported a 17% VALUE-MOVED that would have been blamed on the
 cast removal. <strong><code>git checkout HEAD -- &#x3C;file></code> is the spelling that reverts.</strong>
 Verify with <code>grep -c 'fmt(' &#x3C;producer></code> before trusting a baseline.</p>
 <h3>A committed witness is STALE by 17% (independent of any drain)</h3>
-<p><code>computations/binding-per-bond-decomposition.witness.json</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-per-bond-decomposition.witness.json"><code>computations/binding-per-bond-decomposition.witness.json</code></a>,
 <code>method_discrepancy_recorded</code>:</p>
 <pre><code>committed         28.749413293755964
 fresh unmodified  23.800662623432725      rel 0.172
@@ -1641,7 +1641,7 @@ which would have conflated my drains with main's movement.</p>
 <p><strong>Quote the per-witness attribution, not a whole-corpus difference.</strong> This
 branch merged 68 commits of main mid-session; a before/after of the global
 figure cannot separate the two.</p>
-<h2>2026-08-30 — status at PR #6060 rebase onto <code>a917f3da1e</code></h2>
+<h2>2026-08-30 — status at <a href="https://github.com/litlfred/qou/pull/6060">PR #6060</a> rebase onto <a href="https://github.com/litlfred/qou/commit/a917f3da1e"><code>a917f3da1e</code></a></h2>
 <p><strong>Done:</strong> Job 3 re-measure reproduced <code>A=304 / B=284 / C=5</code> exactly. 20 fields
 drained over 8 producers, all 17 → 60 digits, attribution measured per-witness
 against a <code>git worktree</code> of the exact base.</p>
@@ -1656,7 +1656,7 @@ shape first.</strong></p>
 <code>set_compute_dps()</code> (so the static classifier files them A) while the asserted
 value comes from a solver, a helper, or a float accumulation. <code>_precision.fmt</code>
 short-circuits a Python <code>float</code> to <code>str()</code>, so the prescribed repair changes the
-JSON type and nothing else. <code>computations/audits/assertion_value_provenance_audit.py</code>
+JSON type and nothing else. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/assertion_value_provenance_audit.py"><code>computations/audits/assertion_value_provenance_audit.py</code></a>
 predicts this statically — 34 producers / 64 fields of the 152 bucket-A — but it
 is call-site-local and cannot see a float64 produced inside a helper.</p>
 <p><strong>Remaining, unchanged:</strong></p>
@@ -1667,12 +1667,12 @@ anchor choice. Owner decision, 32 times. Untouched.</li>
 fidelity fix, needs 69 producer re-runs.</li>
 </ol>
 <p><strong>Do not run item 2 in a weaker container.</strong> Same constraint recorded on
-<code>qou-3e5m</code>: <code>save()</code>'s environment guard fires only on the preserve path
+<a href="../qou-3e5m/"><code>qou-3e5m</code></a>: <code>save()</code>'s environment guard fires only on the preserve path
 (<code>_witnesses_substantively_equal</code>), and a drain is substantive by construction,
 so the rewrite path takes a downgraded <code>environment</code> block under a warn-only
 check. Match python/mpmath/clarabel to what the target witnesses record first.</p>
 <hr>
-<h2>A float64 in this same probe that your drain could not have seen (found 2026-09-19, bean <code>qou-ejfy</code>, status NOT changed)</h2>
+<h2>A float64 in this same probe that your drain could not have seen (found 2026-09-19, bean <a href="../qou-ejfy/"><code>qou-ejfy</code></a>, status NOT changed)</h2>
 <p>Your ledger records <code>probe_bring_residue_resolvent.py  8 fields  17 -> 60 digits</code>
 and <code>9 -> 0  bring-residue-resolvent-probe</code>, which is the
 <code>.assertions[].computed</code> class and is done. <strong>One more float64 survives in that
@@ -1710,12 +1710,12 @@ would commit a WEAKER provenance block than the one on disk — its guard report
 <code>python 3.13.12 -> 3.11.15; numpy 2.5.0 -> 2.4.6; scipy 1.18.0 -> 1.17.1</code>, and
 the Python version is not installable away. Worth a provenance downgrade only
 if bundled with a run that needs one anyway; it is also a different domain from
-the PR that found it (#7438, Markov-trace assembly chains). Left to whoever is
+the PR that found it (<a href="https://github.com/litlfred/qou/issues/7438">#7438</a>, Markov-trace assembly chains). Left to whoever is
 on this bean, on a container matching the recorded environment.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>Progress 2026-11-17 (PR #8290)</h2>
-<p>Drained the remaining binary64 downcast <code>float(canonical_resolvent(q, n))</code> and <code>round(v, 20)</code> in <code>computations/probe_bring_residue_resolvent.py</code> by evaluating distinctness directly in <code>mpf</code> via <code>mp.nstr(v, 40)</code> and regenerated <code>computations/bring-residue-resolvent-probe.witness.json</code> on PR #8290 (<code>1c907342f24ac048c99eb24f30832b0b87b024b0</code>).</p>
+<h2>Progress 2026-11-17 (<a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a>)</h2>
+<p>Drained the remaining binary64 downcast <code>float(canonical_resolvent(q, n))</code> and <code>round(v, 20)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe_bring_residue_resolvent.py"><code>computations/probe_bring_residue_resolvent.py</code></a> by evaluating distinctness directly in <code>mpf</code> via <code>mp.nstr(v, 40)</code> and regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/bring-residue-resolvent-probe.witness.json"><code>computations/bring-residue-resolvent-probe.witness.json</code></a> on <a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a> (<a href="https://github.com/litlfred/qou/commit/1c907342f24ac048c99eb24f30832b0b87b024b0"><code>1c907342f24ac048c99eb24f30832b0b87b024b0</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

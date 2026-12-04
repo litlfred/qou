@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED + FIXED 2026-08-23 (<code>cd19e98ac8</code>). This bean tracks what the fix did
+<p>MEASURED + FIXED 2026-08-23 (<a href="https://github.com/litlfred/qou/commit/cd19e98ac8"><code>cd19e98ac8</code></a>). This bean tracks what the fix did
 <strong>not</strong> do.</p>
 <p><code>ComputationStatus</code> is explicit — <code>"verified"</code> = witness matches expected values
 within tolerance, <code>"failed"</code> = it does not — and <strong>nothing compared the two</strong>.
@@ -1305,11 +1305,11 @@ Nothing downstream distinguished "an agent typed verified" from "a checker
 concluded verified". The gate closes that.</p>
 <p><strong>The semantic half stays open and is not machine-checkable</strong>: <code>verified</code> says a
 script ran and its own assertions passed — not that the script tested the
-proposition the block states. Worked instance in <code>qou-lrnd</code>:
+proposition the block states. Worked instance in <a href="../qou-lrnd/"><code>qou-lrnd</code></a>:
 <code>habiro-frobenius-probe</code> asserts the Galois norm is an integer, while the block's
 Lean assumes a constant collapse to a value that appears nowhere in the witness.</p>
 <hr>
-<h2>⁴He CLOSED (<code>a107525051</code>) — 11 of 12 remain</h2>
+<h2>⁴He CLOSED (<a href="https://github.com/litlfred/qou/commit/a107525051"><code>a107525051</code></a>) — 11 of 12 remain</h2>
 <p><code>prop:he4-two-row-dominance</code> is fixed end to end: block prose, producer
 constants, witness, and status.</p>
 <p><strong>The diagnosis, since it generalises.</strong> Installing the missing scientific
@@ -1390,7 +1390,7 @@ is one of its downstream casualties.</p>
 the committed version. Which side is correct is a research question about the
 import cone, not a metadata fix, and AGENTS.md measures this class at ~39 %
 actionable — re-running is a diagnosis, not a work order. <code>status: "failed"</code>
-(set in <code>cd19e98ac8</code>) is correct and stays.</p>
+(set in <a href="https://github.com/litlfred/qou/commit/cd19e98ac8"><code>cd19e98ac8</code></a>) is correct and stays.</p>
 <p><strong>One thing here IS mechanically actionable</strong>, separately from the drift: both
 witnesses declare <code>precisionMetadata: {compute_dps: 70, output_dps: 60}</code> while
 storing <code>tr_M_at_q0</code> as a <strong>bare JSON float</strong> — 16 significant figures, not 60.
@@ -1401,7 +1401,7 @@ witness's own provenance block overstates its precision by 44 digits. That is
 the "carry mpmath.mpf from the source, do NOT stringify the float" rule, and it
 is worth fixing before anyone tries to adjudicate the 7e-8.</p>
 <hr>
-<h2>Precision fix landed (<code>fb3a4009d4</code>) — and it UNMASKED the disagreement</h2>
+<h2>Precision fix landed (<a href="https://github.com/litlfred/qou/commit/fb3a4009d4"><code>fb3a4009d4</code></a>) — and it UNMASKED the disagreement</h2>
 <p>The <code>output_dps: 60</code> vs stored-float64 mismatch is fixed in both markov
 producers. Three things came out of it that the bean should carry.</p>
 <h3>1. It was worse than float64</h3>
@@ -1451,7 +1451,7 @@ research — not attempted here.</p>
 trailing zeros are its own float64 deficit, exposed by the realizer's full
 width. term6 is the next producer to give this treatment.</p>
 <hr>
-<h2>RESOLVED (<code>cb2e2d0ec2</code>) — and it CORRECTS what this bean said two entries ago</h2>
+<h2>RESOLVED (<a href="https://github.com/litlfred/qou/commit/cb2e2d0ec2"><code>cb2e2d0ec2</code></a>) — and it CORRECTS what this bean said two entries ago</h2>
 <p>term6 got the same treatment as the realizer. Same root cause: <code>Q_0</code> is
 <code>q_parameter.Q</code>, a float64, and the load-bearing field went through
 <code>float(complex(sp.N(tr_M_expr.subs(q, Q_0))).real)</code> — where <code>sp.N</code> also
@@ -1496,7 +1496,7 @@ remaining                    10 blocks                         open
 framework. That is worth knowing before triaging the other ten: the prior
 should be "something drifted", not "the physics is wrong".</p>
 <hr>
-<h2>3rd of 12: <code>prop:h2-lp-dual-binding</code> — a convention casualty, split out to <code>qou-wjw8</code></h2>
+<h2>3rd of 12: <code>prop:h2-lp-dual-binding</code> — a convention casualty, split out to <a href="../qou-wjw8/"><code>qou-wjw8</code></a></h2>
 <p>Third disposition, and a <strong>fourth kind</strong> of cause beyond the three this bean
 started with. Not a wrong number, not an unreachable tolerance, not a
 mis-authored assertion — a <strong>convention-frame change</strong>.</p>
@@ -1505,7 +1505,7 @@ mis-authored assertion — a <strong>convention-frame change</strong>.</p>
 byte-identical across the 2026-08-21 migration and exactly one input moves
 beyond ppb — <code>z: 0.49932033 -> 0.61268804</code>, which is C -> D verbatim. Split to
 its own bean because it belongs with the convention-D re-derivation tranche
-(<code>qou-cds1</code>, <code>qou-102c</code>), not with witness staleness.</p>
+(<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="../qou-102c/"><code>qou-102c</code></a>), not with witness staleness.</p>
 <p><strong>Revising the prior recorded above.</strong> After ⁴He and gs-graded-markov I wrote
 that the prior should be "something drifted, not the physics is wrong". Two for
 two was too small a sample: this one is neither. Better prior, three in:
@@ -1515,7 +1515,7 @@ times is that the <em>diagnosis</em> is cheap (re-run, diff the inputs, see whic
 moved) and the <em>fix</em> is not.</p>
 <p><strong>Lead for the remaining 9:</strong> <code>hadron-knot-table.witness.json</code> is both a
 <code>verified</code>-but-failing block here AND still on convention C (see the sweep in
-<code>qou-wjw8</code>). Take that one next — two independent symptoms on one witness.</p>
+<a href="../qou-wjw8/"><code>qou-wjw8</code></a>). Take that one next — two independent symptoms on one witness.</p>
 <hr>
 <h2>4th of 12: <code>rem:hadron-level-knot-table</code> — the producer was DEAD. Crash fixed; a decision is owed.</h2>
 <p>The two-symptom lead paid off, but not the way I predicted. I expected the same
@@ -1528,7 +1528,7 @@ all.</strong></p>
 — so the first such crossing promotes the running <code>M</code> to dtype object, and the
 sparse fast path (<code>sig_sparse.T.dot(M_run.T)</code>, a float64 optimisation) cannot
 consume it. The precision migration did the right thing; that branch was never
-updated. Fixed in <code>da645cf0f3</code> by branching on dtype and doing object arithmetic
+updated. Fixed in <a href="https://github.com/litlfred/qou/commit/da645cf0f3"><code>da645cf0f3</code></a> by branching on dtype and doing object arithmetic
 over σ's COO nonzeros, NOT by coercing <code>c</code>/<code>d</code> back to float.</p>
 <h3>The witness was stale on THREE axes, and this is the reason</h3>
 <pre><code>q          1.1099785955573347   MUON pin
@@ -1600,10 +1600,10 @@ a mislabelled block still has to produce a number, and the number disagrees.</p>
 with <strong>no assertions</strong>. <code>prop:markov-trace-antipode-polynomial-symmetry</code> is
 <code>verified</code> against exactly that, while its witness carries a q-sweep of C-frame
 values and a recorded <code>max_relative_diff_across_q</code> of 7.89. Nothing can fail
-there, so nothing does. Tracked in qou-zf9n.</p>
+there, so nothing does. Tracked in <a href="../qou-zf9n/">qou-zf9n</a>.</p>
 <hr>
 <h1>CLOSED 2026-08-23 — 12 of 12 dispositioned, 0 disagreements corpus-wide</h1>
-<p><code>scripts/check-computation-status.py</code> over the whole corpus: <strong>398 block/witness
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-computation-status.py"><code>scripts/check-computation-status.py</code></a> over the whole corpus: <strong>398 block/witness
 pairs carry a top-level <code>allPassed</code>, 0 disagreements.</strong></p>
 <h2>The twelve, by cause — and there are five, not one</h2>
 <table>
@@ -1686,7 +1686,7 @@ number disagrees.</p>
 there is nothing to disagree with, and <code>verified</code> against it costs nothing to
 claim. <code>prop:markov-trace-antipode-polynomial-symmetry</code> sits there right now
 with a <code>max_relative_diff_across_q</code> of 7.89 recorded inside it. That class is
-<code>qou-vfy1</code>'s, and this gate cannot see it. Tracked in qou-zf9n.</p>
+<a href="../qou-vfy1/"><code>qou-vfy1</code></a>'s, and this gate cannot see it. Tracked in <a href="../qou-zf9n/">qou-zf9n</a>.</p>
 <h2>Recurring shapes worth naming</h2>
 <ol>
 <li><strong>A producer's prose contradicting its own assertion</strong> — four times (blocks
@@ -1711,9 +1711,9 @@ padding ratchet caught 26 new fake-precision values.</li>
 <li>Block 4's perf decision (<code>check_frobenius</code> precision vs speed) — an owner
 judgement about the pipeline's physics, three options recorded, none picked.</li>
 <li>The convention-D migration of the H_3 Gram Lean file and
-<code>prop:spectrahedral-phase-collapse</code>, whose claim does not survive D (qou-zf9n).</li>
+<code>prop:spectrahedral-phase-collapse</code>, whose claim does not survive D (<a href="../qou-zf9n/">qou-zf9n</a>).</li>
 <li>The untraced Δ_λ residual drift and the A=3 mirror pair that fails to cancel
-(qou-zf9n).</li>
+(<a href="../qou-zf9n/">qou-zf9n</a>).</li>
 </ul>
 
 

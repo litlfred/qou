@@ -23,7 +23,7 @@
 <a href=#21 id=21 data-nosnippet>21</a><span class="kw">use </span>num_rational::BigRational;
 <a href=#22 id=22 data-nosnippet>22</a><span class="kw">use </span>serde::{Deserialize, Serialize};
 <a href=#23 id=23 data-nosnippet>23</a>
-<a href=#24 id=24 data-nosnippet>24</a><span class="doccomment">/// Linear Hecke factor $(c_m 2^{c_e} h^{c_h})\,\sigma_{\text{gen}} + (d_m 2^{d_e} h^{d_h})\,\mathbf{1}$,
+<a href=#24 id=24 data-nosnippet>24</a><span class="doccomment">/// Linear Hecke factor $(c_m 2^{c_e} h^{c_h})\\,\sigma_{\text{gen}} + (d_m 2^{d_e} h^{d_h})\\,\mathbf{1}$,
 <a href=#25 id=25 data-nosnippet>25</a>/// repeated `repeat` times.
 <a href=#26 id=26 data-nosnippet>26</a></span><span class="attr">#[derive(Clone, Debug, Deserialize)]
 <a href=#27 id=27 data-nosnippet>27</a></span><span class="kw">struct </span>DyadicStepSpec {
@@ -89,7 +89,7 @@
 <a href=#87 id=87 data-nosnippet>87</a>    /// at each level $m = 2 \dots L + 1$ so $\operatorname{tr}_{TL}(E_m) = P_m(q) / (q + q^{-1})^m$.
 <a href=#88 id=88 data-nosnippet>88</a>    </span>TlDyadicTraceWalk { levels: Vec&lt;Vec&lt;DyadicStepSpec&gt;&gt; },
 <a href=#89 id=89 data-nosnippet>89</a>    <span class="doccomment">/// Homogeneous division-free Markov tower peeling returning
-<a href=#90 id=90 data-nosnippet>90</a>    /// $z_{\mathrm{den}}^{\,n-1} \operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(x) \in \mathbb{Z}[\frac{1}{2}][q, q^{-1}]$,
+<a href=#90 id=90 data-nosnippet>90</a>    /// $z_{\mathrm{den}}^{\\,n-1} \operatorname{tr}_{M, z_{\mathrm{num}}/z_{\mathrm{den}}}(x) \in \mathbb{Z}[\frac{1}{2}][q, q^{-1}]$,
 <a href=#91 id=91 data-nosnippet>91</a>    /// defaulting to balanced Temperley–Lieb $z_{\mathrm{num}} = q^2$, $z_{\mathrm{den}} = q + q^{-1}$.
 <a href=#92 id=92 data-nosnippet>92</a>    </span>MarkovTowerHomogeneous {
 <a href=#93 id=93 data-nosnippet>93</a>        num_strands: usize,

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T00:00:00Z">2026-08-15 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>.</p>
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>.</p>
 <h2>Scope (measured 2026-08-15)</h2>
 <table>
 <thead>
@@ -1249,13 +1249,13 @@ details.bb-more > .bb-log-list {
 comparison, or an audit <em>of</em> C. It must say so: <em>"convention C (excised
 2026-08-09 / re-affirmed 2026-08-15)"</em>.</p>
 <h2>The trap this tranche must not fall into</h2>
-<p>From <code>qou-emyt</code>: the <code>gram-inverse-unqualified</code> detector cleared on <em>"some
+<p>From <a href="../qou-emyt/"><code>qou-emyt</code></a>: the <code>gram-inverse-unqualified</code> detector cleared on <em>"some
 convention is named nearby"</em> — so relabelling a block to D made a still-false
 <code>G⁻¹</code> claim <strong>pass</strong>. Relabelling became a way to silence the detector. The rule
 was split (<code>gram-inverse-under-d</code>, critical) because <strong>naming the convention you
 are wrong under is worse than naming none.</strong></p>
 <p>So: label, do not relabel-to-silence. If a claim is false under D, H4 is not the
-tranche that fixes it — that is <code>qou-cds2</code>.</p>
+tranche that fixes it — that is <a href="../qou-cds2/"><code>qou-cds2</code></a>.</p>
 <h2>Verification</h2>
 <p><code>content/pipeline/trace-convention-audit.ts</code> (selftest 10/10) must stay clean,
 and <code>gram-inverse-under-d</code> must stay at zero.</p>
@@ -1270,7 +1270,7 @@ thing being compared:</p>
 <li><code>markov_z_fibre_rank_bar_covariance_probe.py:119</code> — also flags that its
 <code>binding + 8 corpus sites</code> attribution was already stale when written (the
 binding channel moved to D on 2026-08-09). Left as recorded history rather
-than re-counted: re-inventorying is <code>qou-cdh3</code>, and a fresh count in a probe
+than re-counted: re-inventorying is <a href="../qou-cdh3/"><code>qou-cdh3</code></a>, and a fresh count in a probe
 comment would only go stale again.</li>
 <li><code>markov_z_full_bar_condition_probe.py:97</code> — its result is <em>why the ruling
 reads as it does</em> (<code>bar(z) = z − h</code> holds for <code>z_D</code>, fails for bar-even <code>z</code>).</li>
@@ -1291,17 +1291,17 @@ deliberately-C-named bucket still reads 10 and ACTIONABLE still reads 4.</p>
 <code>p₊=1, p₋=0</code>, so its "predicted <code>z^{p₊}(z−h)^{p₋}</code>" column <strong>is</strong> <code>z</code>, and the
 whole table is convention-C.</p>
 <p><strong>Labelling it would clear the detector and leave a live C-frame claim
-standing</strong> — the exact <code>qou-emyt</code> trap this bean is written to avoid. So it
+standing</strong> — the exact <a href="../qou-emyt/"><code>qou-emyt</code></a> trap this bean is written to avoid. So it
 stays red. H4 labels history; it does not launder a live claim into history.</p>
 <p><strong>Root cause, and it is not a labelling one.</strong> The block states it computed
-"using <code>pyhecke_native</code>", and <code>qou-j6il</code> is the trap where the installed
+"using <code>pyhecke_native</code>", and <a href="../qou-j6il/"><code>qou-j6il</code></a> is the trap where the installed
 <code>pyhecke_native.so</code> returns <code>markov_z(q₀) = 0.4993203341836945</code> — <code>z_C</code> —
 while its Rust source (<code>tools/hecke-engine/src/gram.rs:75</code>) reads D. This table
-is a <strong>published downstream consequence of that stale binary</strong>. <code>qou-j6il</code> is
+is a <strong>published downstream consequence of that stale binary</strong>. <a href="../qou-j6il/"><code>qou-j6il</code></a> is
 marked <strong>completed</strong>: the binary was fixed and the numbers it had already
 written into the corpus were never regenerated. Closing a trap does not close
 its published consequences.</p>
-<p>Belongs to <code>qou-9xla</code> (producer missing for this block's 4 atoms) / <code>qou-cdh3</code>
+<p>Belongs to <a href="../qou-9xla/"><code>qou-9xla</code></a> (producer missing for this block's 4 atoms) / <a href="../qou-cdh3/"><code>qou-cdh3</code></a>
 (regeneration), not here. Recorded rather than touched.</p>
 <h2>Remaining in H4</h2>
 <p>The two registries — 16 C-marker occurrences in <code>ck-dk-canonical-registry.md</code>,
@@ -1313,7 +1313,7 @@ in <code>kernel-constraints-registry.json</code>. Re-measured 2026-08-16: <stron
 <ul>
 <li><strong><code>ck-dk-canonical-registry.md</code></strong> — 12 markers lack a per-line label, and
 <em>all 12 sit inside §9g or §9h</em>, which now carry the <code>🛑 SUPERSEDED IN PART</code>
-banner and scope note added by <code>qou-cdh1</code>. A section-level label satisfies the
+banner and scope note added by <a href="../qou-cdh1/"><code>qou-cdh1</code></a>. A section-level label satisfies the
 rule for its section; adding 12 per-line labels would be noise, and noise that
 reads like relabel-to-silence.</li>
 <li><strong><code>kernel-constraints-registry.json</code></strong> — all 3 (KC13, KC21, KC22) already
@@ -1322,23 +1322,23 @@ edit needed.</li>
 </ul>
 <p><strong>One real staleness fixed</strong> (§9g scope-(a)): the paragraph said settling the
 channel — <em>"derive C, derive D (and re-derive the ladder), or register
-<code>disputed</code>"</em> — <strong>"is bean <code>qou-b3nk</code>"</strong>. The third option happened and the owner
+<code>disputed</code>"</em> — <strong>"is bean <a href="../qou-b3nk/"><code>qou-b3nk</code></a>"</strong>. The third option happened and the owner
 ruling then settled the convention, so the sentence described an open question
-that is closed. Corrected <strong>additively</strong>: <code>qou-b3nk</code> is a sibling's
+that is closed. Corrected <strong>additively</strong>: <a href="../qou-b3nk/"><code>qou-b3nk</code></a> is a sibling's
 <code>in-progress</code> bean, so it is named and left intact rather than repointed; a
 note records that the convention is settled (D, channel
-<code>agreed-migration-pending</code>) and that the <em>derivation</em> half is <code>qou-cds1</code>.</p>
+<code>agreed-migration-pending</code>) and that the <em>derivation</em> half is <a href="../qou-cds1/"><code>qou-cds1</code></a>.</p>
 <p>Validators after: trace registry <code>PASS (0 errors, 23 warnings)</code>;
 <code>kernel_constraints_registry_validate.py --lint-docs --strict</code> unchanged at
 <code>22 rows, 0 errors, 9 warnings → FAIL</code>, byte-identical to <code>origin/main</code>.</p>
 <p><strong>H4 status:</strong> producer sites done (4 labelled, 6 already were), registries done.
 The one open item is deliberately open — <code>prf:interface-knot-markov-z</code> stays red
-rather than be laundered, root-caused above to the <code>qou-j6il</code> stale binary.</p>
+rather than be laundered, root-caused above to the <a href="../qou-j6il/"><code>qou-j6il</code></a> stale binary.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8328, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-16: "H4(qou-cdh4): registries were already labelled — and one sentence describing a closed question as open"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8328">#8328</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-16: "H4(<a href="./">qou-cdh4</a>): registries were already labelled — and one sentence describing a closed question as open"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

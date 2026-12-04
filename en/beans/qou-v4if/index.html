@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <code>qou-k1mq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <a href="../qou-k1mq/"><code>qou-k1mq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <code>qou-k1mq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <a href="../qou-k1mq/"><code>qou-k1mq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:31:06Z">2026-08-01 23:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:13:33Z">2026-10-04 15:13 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>1 of 1 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-8cwi/">PROVE(lean): Borel-Carathéodory inequality — Mathlib v4.24.0 gap, PI-5 prerequisite</a> <code>qou-8cwi</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-8cwi/">PROVE(lean): Borel-Carathéodory inequality — Mathlib v4.24.0 gap, PI-5 prerequisite</a> <a href="../qou-8cwi/"><code>qou-8cwi</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>2026-08-07 — PI-2 <strong>PROVED, sorry-free</strong>. 3 cited sorries -> 2.</h2>
 <p><code>norm_one_sub_weierstrassFactor_le</code> is closed in
-<code>QOU/Mathlib/WeierstrassFactorEstimate.lean</code> (PR #4696). Verified by
+<code>QOU/Mathlib/WeierstrassFactorEstimate.lean</code> (<a href="https://github.com/litlfred/qou/pull/4696">PR #4696</a>). Verified by
 <code>#print axioms</code>: <code>[propext, Classical.choice, Quot.sound]</code> — no <code>sorryAx</code>.
 <code>multipliable_canonicalProduct</code> in the same file still reports <code>sorryAx</code>,
 which is the contrast that shows the closure is real.</p>
@@ -1340,9 +1340,9 @@ which took two lines.</p>
 answered a different and more useful question: it does not need to.</p>
 <p><code>QOU/MathlibExt/DoublyPeriodicLiouville.lean</code> is SORRY-FREE and already reduces
 <code>PentagonRigidity.uniqueUpToScalar</code> to two smaller named inputs — <code>hratio</code>
-(bean qou-cons) and <code>hibinv</code> (bean qou-rp5f) — with the doubly-periodic =>
+(bean <a href="../qou-cons/">qou-cons</a>) and <code>hibinv</code> (bean <a href="../qou-rp5f/">qou-rp5f</a>) — with the doubly-periodic =>
 constant Liouville step PROVED (<code>const_of_doublyPeriodic</code>,
-<code>ratio_const_of_doublyPeriodic</code>). Bean qou-lv34 (in-progress) calls that route
+<code>ratio_const_of_doublyPeriodic</code>). Bean <a href="../qou-lv34/">qou-lv34</a> (in-progress) calls that route
 "the only honest route to A_omega=3".</p>
 <p>NEITHER remaining input is Hadamard factorization, and neither is made easier by
 having it. Finishing PI-4/PI-5 would not discharge uniqueUpToScalar.</p>
@@ -1358,11 +1358,11 @@ already said. What is new is only its consequence for THIS file's hypothesis.</p
 <p>WHAT IS NOT RETRACTED — the bricks are good and stay:
 PI-2  WeierstrassFactorEstimate         sorry-free
 PI-3  multipliable_canonicalProduct     sorry-free
-BorelCaratheodory                 sorry-free (qou-8cwi)
+BorelCaratheodory                 sorry-free (<a href="../qou-8cwi/">qou-8cwi</a>)
 differentiable_tprod_one_add and the two halves   sorry-free
 All correct, all Mathlib-gap-shaped, all reusable. They have NO CURRENT CONSUMER.</p>
 <p>ACTION: do not resume PI-4/PI-5 on the current justification. Put effort on
-qou-cons and qou-rp5f. If canonical products are wanted for some other target,
+<a href="../qou-cons/">qou-cons</a> and <a href="../qou-rp5f/">qou-rp5f</a>. If canonical products are wanted for some other target,
 name that target first — the current one does not hold.</p>
 <p>Audit: docs/audits/2026-08-08-hadamard-vs-liouville-route.md</p>
 <h2>Summary of Changes</h2>

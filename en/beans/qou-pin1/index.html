@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the new <code>computations/audits/q0_declared_vs_recorded_sweep.py</code>
-(PR #4788) — the only DECL_MISMATCH among 310 checkable witnesses.</p>
-<p><strong>The contradiction.</strong> <code>computations/chi-deuteron-h6.witness.json</code> records
+<p>Surfaced by the new <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_declared_vs_recorded_sweep.py"><code>computations/audits/q0_declared_vs_recorded_sweep.py</code></a>
+(<a href="https://github.com/litlfred/qou/pull/4788">PR #4788</a>) — the only DECL_MISMATCH among 310 checkable witnesses.</p>
+<p><strong>The contradiction.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-deuteron-h6.witness.json"><code>computations/chi-deuteron-h6.witness.json</code></a> records
 <code>q0Anchor: "proton"</code> (with the proton 50-digit value), while its producer
 <code>per_irrep_pole_deuteron_h6.py</code> is listed under <code>ideal_muon</code> in
-<code>computations/q0_anchor_manifest.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>.</p>
 <p><strong>Why neither label is obviously right.</strong> The producer appears to be purely
 SYMBOLIC: its only <code>.subs()</code> calls are symbol→symbol (<code>other_q → q_sym</code>,
 <code>q_var → u_var**2</code>), it does not import <code>q_parameter</code>, and the witness carries
@@ -1243,7 +1243,7 @@ the two labels is wrong and say which.</p>
 <code>q0_anchor_consistency_audit.py</code>, which checks the stamp against ITSELF (label
 must match value) and reports <code>Q0_FLIP: 0</code> corpus-wide. The same blind spot hid
 a live 30.4 ppb mislabel on <code>qbeta-ck-cache</code> until 2026-08-08. See
-<code>docs/audits/2026-08-08-q0-declared-vs-recorded-sweep.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-q0-declared-vs-recorded-sweep.md"><code>docs/audits/2026-08-08-q0-declared-vs-recorded-sweep.md</code></a>.</p>
 <h2>RESOLVED 2026-08-08 (branch claude/q0-pin-coverage-2026-08-08)</h2>
 <p>Chain traced -- canonical_braid_crossings, hoefsmit_symbolic,
 per_irrep_pole_proton_h3 -- and it IS purely symbolic. Module-level

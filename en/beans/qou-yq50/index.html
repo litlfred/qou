@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T07:22:26Z">2026-08-19 07:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1238,7 +1238,7 @@ quantifier is DISCHARGED (<code>SaddleRoots.ofRealRoot</code>, via IVT) rather t
 assumed.</li>
 <li><code>rem:fivetwo-bar-odd-arithmetic-home</code> (interprets block 1). Why the odd
 channel is confined to the sqrt(-23) line, why the question is asked on
-chiral 5_2 rather than amphichiral 4_1, and the qou-ynff retraction carried
+chiral 5_2 rather than amphichiral 4_1, and the <a href="../qou-ynff/">qou-ynff</a> retraction carried
 forward into the paper.</li>
 </ol>
 <h2>Two things checked rather than asserted</h2>
@@ -1285,7 +1285,7 @@ det S+(0) = det S-(0) = 1, (S+)^T S- = I to four orders, det W_{-1}(0) = -2.</p>
 <h2>The trap I nearly walked into</h2>
 <p><code>chirality_sum_seven</code> proves dt+ + dt- = 7. det(5_2) = 7. Those are different
 sevens, and the temptation to link them is exactly the conflation that produced
-the retracted 2026-07-18 audit (qou-ynff) in THIS lane. Checked the Lean before
+the retracted 2026-07-18 audit (<a href="../qou-ynff/">qou-ynff</a>) in THIS lane. Checked the Lean before
 writing: it uses the 7 only as one of four DISTINCT readings in
 <code>readings_all_distinct</code> and makes no identification with the determinant. The
 block now says so explicitly, so the next reader does not make the leap.</p>
@@ -1353,7 +1353,7 @@ trace field : x^3 - 2x^2 + 3x - 1,  disc -23, one real place, S_3
 </code></pre>
 <p><strong>Both cubic. Both minimal polynomials open <code>x^3 - 2x^2</code>.</strong> Different fields.
 So matching degree AND matching leading coefficients is worth nothing — which
-is the sharper form of the qou-5gh6 lesson (where my own degree heuristic was
+is the sharper form of the <a href="../qou-5gh6/">qou-5gh6</a> lesson (where my own degree heuristic was
 the over-claim). A degree check rules things OUT (tower law); it never rules
 anything IN.</p>
 <h2>An authoring pattern worth keeping</h2>
@@ -1439,15 +1439,15 @@ block, per rem:fivetwo-three-sevens.</p>
 but is infrastructure under the discriminant/envelope pair. The Rogers/pentagon
 and Branch*/ArgSector/CutAvoidance families are bookkeeping whose narrative face
 is carried by the results above.</p>
-<h2>Round 57 Implementation Progress (PR #8289)</h2>
+<h2>Round 57 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8289">PR #8289</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8289">https://github.com/litlfred/qou/pull/8289</a> (head <code>b1d29c3ac9e8ff1013e87a6f368591fb977a1ff3</code>, Commit 1 <code>85cf34f4dd33fa831b7480e3f2c9e1ff2e2f5c6d</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8289">https://github.com/litlfred/qou/pull/8289</a> (head <a href="https://github.com/litlfred/qou/commit/b1d29c3ac9e8ff1013e87a6f368591fb977a1ff3"><code>b1d29c3ac9e8ff1013e87a6f368591fb977a1ff3</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/85cf34f4dd33fa831b7480e3f2c9e1ff2e2f5c6d"><code>85cf34f4dd33fa831b7480e3f2c9e1ff2e2f5c6d</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/FiveTwoDiscriminantGluingAndHabiroDilogLadder.lean</code> (<code>five_two_cubic_discriminant_neg23_and_gluing_invariance</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round57-fivetwo-discriminant-habiro-dilog-dglz-pentagon.witness.json</code> (<code>scriptHash: 3ee733fedb99</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8289, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8289">#8289</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T08:47:49Z">2026-08-02 08:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:46Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1224,10 +1224,10 @@ details.bb-more > .bb-log-list {
 <ul>
 <li><strong>Lean module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/TwoRowFrobeniusStratumAndConnectedSumTraceBrick.lean</code> (<code>whitehead_one_loop_prefactor_torsion_inverse_square_root_lock</code>)</li>
 <li><strong>Summary</strong>: Proved Whitehead one-loop prefactor lock <code>c_sigma_sq = 1 / 8</code> and <code>c_sigma_sq ^ 2 = 1 / 64</code> when <code>c_sigma_sq * (2 * tau_DG) = 1</code> and <code>tau_DG = 4</code>.</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/two_row_frobenius_stratum_and_connected_sum_trace_brick_probe.py</code> -> <code>computations/probes/two-row-frobenius-stratum-and-connected-sum-trace-brick.witness.json</code> (<code>scriptCommitSha: 2463220ce5c89b017aafd3bf4d0ccffbad829f4f</code>, PR head <code>9ae0c19dfa3265ac670ac5d85777be275271ab28</code>)</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/two_row_frobenius_stratum_and_connected_sum_trace_brick_probe.py</code> -> <code>computations/probes/two-row-frobenius-stratum-and-connected-sum-trace-brick.witness.json</code> (<code>scriptCommitSha: 2463220ce5c89b017aafd3bf4d0ccffbad829f4f</code>, PR head <a href="https://github.com/litlfred/qou/commit/9ae0c19dfa3265ac670ac5d85777be275271ab28"><code>9ae0c19dfa3265ac670ac5d85777be275271ab28</code></a>)</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>Pointer: <code>qou-vdvS</code> (completed) gives the closed form for the whole <code>b = 1</code> family, <code>c_σ(W_{a,1,c,d}) = 2^{1/2−n}(n²+m²)^{−1/4}</code>. At the Whitehead link <code>n = m = 1</code> this is <code>2^{−3/4} = 0.594604…</code>, matching the numerical <code>c_σ ≈ 0.5946</code>. Not closing here: the value is derived on the Jones side in <code>qou-vdvS</code>, and whether a Lean statement of it exists has not been checked in this pass; the Round 75 note's <code>c_sigma_sq = 1/8</code> (from an assumed <code>tau_DG = 4</code>) contradicts <code>2^{−3/2}</code> and is a batch-PR artefact (open PR, not on <code>main</code>).</p>
+<p>Pointer: <a href="../qou-vdvS/"><code>qou-vdvS</code></a> (completed) gives the closed form for the whole <code>b = 1</code> family, <code>c_σ(W_{a,1,c,d}) = 2^{1/2−n}(n²+m²)^{−1/4}</code>. At the Whitehead link <code>n = m = 1</code> this is <code>2^{−3/4} = 0.594604…</code>, matching the numerical <code>c_σ ≈ 0.5946</code>. Not closing here: the value is derived on the Jones side in <a href="../qou-vdvS/"><code>qou-vdvS</code></a>, and whether a Lean statement of it exists has not been checked in this pass; the Round 75 note's <code>c_sigma_sq = 1/8</code> (from an assumed <code>tau_DG = 4</code>) contradicts <code>2^{−3/2}</code> and is a batch-PR artefact (open PR, not on <code>main</code>).</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> APPLIES, nearly done: qou-vdvS gives c_σ = 2^{−3/4} for the Whitehead link (the b = 1 family closed form). Remaining step is to check that identification is proved, not only matched numerically, then complete. No premise retired.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

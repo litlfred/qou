@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T20:06:56Z">2026-08-24 20:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:40:00Z">2026-11-15 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1248,7 +1248,7 @@ python) by ordering as now, but treat hash-like fields (pyhecke_native_build) as
 INCOMPARABLE — prefer the current container's value, or record both, rather than
 pinning whichever container wrote first.</p>
 <p>DUPLICATE — a sibling found this first and diagnosed it better. Corrected 2026-08-24.</p>
-<p>PR #5683 (branch claude/stalled-agent-prs-ir8t3p, bean qou-orb6) already carries
+<p><a href="https://github.com/litlfred/qou/pull/5683">PR #5683</a> (branch claude/stalled-agent-prs-ir8t3p, bean <a href="../qou-orb6/">qou-orb6</a>) already carries
 the diagnosis AND the fix. Their account, which is more precise than mine:</p>
 <p>pyhecke_native_build is sha256(.so)[:16] ordered by _version_tuple, so
 _version_tuple('30fd920c…')==(30,) vs _version_tuple('b843d058…')==() makes
@@ -1274,14 +1274,14 @@ the reason is that a Rust release build is not byte-reproducible — so this is
 not container drift, it is expected churn the guard mishandles.</p>
 <p>Their fix is a _NON_ORDINAL_ENV_KEYS guard, i.e. exactly the 'treat hash-like
 fields as incomparable' shape I suggested, already implemented and gate-green.
-PR #5683 is blocked on a GitHub rate limit, not on review.</p>
+<a href="https://github.com/litlfred/qou/pull/5683">PR #5683</a> is blocked on a GitHub rate limit, not on review.</p>
 <p>ACTION: do not fix this here. My contribution is an independent confirmation
 from a different route (I hit it as an anomalous preserved build hash on
 convention-C work; they hit it auditing witness provenance). Two independent
 observations of the same defect strengthen it. Close this as duplicate when
-#5683 merges.</p>
+<a href="https://github.com/litlfred/qou/issues/5683">#5683</a> merges.</p>
 <h2>Closed 2026-11-15 (owner tap, E1 bean triage)</h2>
-<p>Its own instruction was "close as duplicate when #5683 merges". #5683 merged on 2026-08-24.</p>
+<p>Its own instruction was "close as duplicate when <a href="https://github.com/litlfred/qou/issues/5683">#5683</a> merges". <a href="https://github.com/litlfred/qou/issues/5683">#5683</a> merged on 2026-08-24.</p>
 
 
 </section>

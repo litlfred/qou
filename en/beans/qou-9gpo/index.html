@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <code>qou-l2vh</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <a href="../qou-l2vh/"><code>qou-l2vh</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <code>qou-l2vh</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-l2vh/">PROVE(lean) queue (P1)</a> <a href="../qou-l2vh/"><code>qou-l2vh</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:31:07Z">2026-08-01 23:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1237,18 +1237,18 @@ details.bb-more > .bb-log-list {
 <h2>RE-TRIAGED 2026-08-31 — NOT INFRA-BLOCKED — the class carries the conclusion</h2>
 <p>The <code>Next step</code> line above ("Infra-blocked: needs Mathlib theory that does not exist. Track
 upstream") is one verdict that was stamped on fourteen beans in six seconds, and is wrong here.
-Full audit: <code>docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md</code>.</p>
+Full audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md"><code>docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md</code></a>.</p>
 <p><code>confinement_frobenius_reciprocity</code>'s proof is
 <code>&#x3C;ctx.reciprocity, ctx.primal_nontrivial, ctx.y_0_star_pos, ctx.A_star_nonempty, ...></code> --
 six conjuncts, six class fields, the first of which is literally named <code>reciprocity</code>. That is
 AGENTS.md section-3b-cond rule 5's conclusion-carrier, not a missing LP-duality library.</p>
-<p>Belongs to the qou-z9ws self-assuming drain. Note it is MISSED by
+<p>Belongs to the <a href="../qou-z9ws/">qou-z9ws</a> self-assuming drain. Note it is MISSED by
 scripts/lean-self-assuming-audit.py: that tool needs the whole proof term to be a single
 identifier, so a conjunctive <code>&#x3C;...></code> of projections never matches.</p>
 <p>The original text is kept above, not deleted: the Tractability line is per-item and is accurate;
 only the Next-step verdict is being corrected.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8308">#8308</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

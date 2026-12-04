@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T05:41:01Z">2026-09-13 05:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured 2026-09-13 by the lean-verifier subagent, on this container</h2>
-<p><code>scripts/lean-build-bg.sh</code> runs at SessionStart and has a guard meant to skip
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-bg.sh"><code>scripts/lean-build-bg.sh</code></a> runs at SessionStart and has a guard meant to skip
 <code>lake build</code> when it sees a restored olean cache. <strong>The guard cannot fire on the
 cache the repo actually ships.</strong></p>
 <ul>
 <li>It is keyed on <code>n_olean > 100 &#x26;&#x26; n_trace == 0</code>, i.e. it protects only the
 <em>untraced</em> restores the old blanket rule described. The live seed
-<code>a792c46d01b</code> is <strong>100 % trace-paired</strong> (6492 oleans / 6492 paired traces), so
+<a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a> is <strong>100 % trace-paired</strong> (6492 oleans / 6492 paired traces), so
 <code>n_trace != 0</code> and the guard <strong>falls through to <code>lake build</code></strong>.</li>
 <li>It also picks the wrong tree for the purpose: <code>mathlib_lib</code> resolves to the
 <strong>per-paper</strong> <code>packages/mathlib/.lake/build/lib/lean</code> when that directory
@@ -1263,33 +1263,33 @@ run fails for a reason that looks like a source error.</p>
 2026-09-13).</p>
 <h2>Sibling beans on the SAME script — checked, not duplicates</h2>
 <p>The existence check surfaced two. I created this bean before reading them, then
-read them; they are distinct defects in <code>scripts/lean-build-bg.sh</code> and its
+read them; they are distinct defects in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-bg.sh"><code>scripts/lean-build-bg.sh</code></a> and its
 library, so this stands, but it should not be read in isolation.</p>
 <ul>
-<li><strong><code>qou-n6u5</code></strong> (bug, <strong>completed</strong>) — <em>"calls two functions that do not exist,
+<li><strong><a href="../qou-n6u5/"><code>qou-n6u5</code></a></strong> (bug, <strong>completed</strong>) — <em>"calls two functions that do not exist,
 so the local-mathlib redirect never runs"</em>: <code>mathlib_local_available</code> and
 <code>mathlib_enable_local_redirect</code> were undefined, so Step 0 was dead code.
 <strong>Verified fixed 2026-09-13</strong>: both are now defined in
-<code>scripts/lib/lean-env.sh</code> at lines 130 and 141, and <code>lean-build-bg.sh:177-178</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/lean-env.sh"><code>scripts/lib/lean-env.sh</code></a> at lines 130 and 141, and <code>lean-build-bg.sh:177-178</code>
 resolves against them. The <code>completed</code> status is accurate — recorded because a
 completed bean is worth re-checking rather than trusting, and this one holds
 up. Different part of the script from this bean's guard.</li>
-<li><strong><code>qou-4h26</code></strong> (todo) — <em>"the paper mathlib olean tree is ~1678 modules short
-of the root tree, so <code>scripts/lean-content-sweep.sh</code> emits ~855 phantom
+<li><strong><a href="../qou-4h26/"><code>qou-4h26</code></a></strong> (todo) — <em>"the paper mathlib olean tree is ~1678 modules short
+of the root tree, so <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> emits ~855 phantom
 MISSING-OLEAN REDs"</em>. <strong>Corroborated and then some</strong>: measured here the root
 tree holds <strong>3480</strong> mathlib oleans and the paper tree <strong>6</strong>, a 3474 gap rather
 than 1678. The 6 are <code>Cache/*</code> — the <code>cache</code> executable built by the killed
 <code>lake update</code>, not a partial mathlib. It does <strong>not</strong> bite a <code>lean</code>-direct run
-on this container, because <code>scripts/lean-direct-env.sh</code> sets an 11-entry
+on this container, because <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-env.sh"><code>scripts/lean-direct-env.sh</code></a> sets an 11-entry
 <code>LEAN_PATH</code> spanning all eight root package build dirs plus all three paper
 build dirs, so the root tree is on the path; and there is exactly <strong>one</strong>
 <code>Mathlib/</code> olean root here, so nothing shadows. That is a statement about
-<code>lean</code>-direct, not about <code>lean-content-sweep.sh</code>, which <code>qou-4h26</code> still owns.</li>
+<code>lean</code>-direct, not about <code>lean-content-sweep.sh</code>, which <a href="../qou-4h26/"><code>qou-4h26</code></a> still owns.</li>
 </ul>
 <p>Three open-or-recent beans now touch this one script. That density is itself
 worth noting to whoever next edits it.</p>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Completed.</strong> <code>scripts/lean-build-bg.sh</code> on main has an early guard (owner OK 2026-11-15, lines ~176-196) that skips lake update / cache get / build whenever a restored Mathlib tree holds more than 3000 oleans, whatever the trace state, unless <code>QOU_FORCE_LAKE_BUILD=1</code>. That makes it act in both directions. The root cause of the eviction it guards against is now measured and fixed separately: see qou-r13s (missing <code>.git</code> in restored package dirs).</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-build-bg.sh"><code>scripts/lean-build-bg.sh</code></a> on main has an early guard (owner OK 2026-11-15, lines ~176-196) that skips lake update / cache get / build whenever a restored Mathlib tree holds more than 3000 oleans, whatever the trace state, unless <code>QOU_FORCE_LAKE_BUILD=1</code>. That makes it act in both directions. The root cause of the eviction it guards against is now measured and fixed separately: see <a href="../qou-r13s/">qou-r13s</a> (missing <code>.git</code> in restored package dirs).</p>
 
 
 </section>

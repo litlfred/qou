@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p>The <code>qou-gdtb</code> fix landed on <code>main</code> (PR #4924) by giving the canonical
+<p>The <a href="../qou-gdtb/"><code>qou-gdtb</code></a> fix landed on <code>main</code> (<a href="https://github.com/litlfred/qou/pull/4924">PR #4924</a>) by giving the canonical
 classifier a <strong>new label</strong>: <code>classify_crossing</code> now returns
 <code>averaged_weighted</code> for the colour-weighted p–n interface
 <code>d = -h(1/2 - δ/4)</code>, distinct from the colour-blind <code>averaged</code> at <code>-h/2</code>.
@@ -1265,7 +1265,7 @@ carry their own <code>{sigma, sigma_inv, averaged}</code> table and reject anyth
 </tbody>
 </table>
 <p><strong>Latent ≠ harmless, but it is not the same claim.</strong> An earlier draft of this
-table listed all sites as current failures; Copilot's review on PR #5018
+table listed all sites as current failures; Copilot's review on <a href="https://github.com/litlfred/qou/pull/5018">PR #5018</a>
 correctly pushed back that a site downstream of the still-collapsing
 marshaller could not yet see the new label. Two of the six are latent, for
 two different reasons, and both are recorded above rather than flattened.
@@ -1323,7 +1323,7 @@ asymmetry is still silently discarded on that path:</p>
   rel error introduced by marshaller = 6.8833e-04
 DISAGREEMENTS: 1 of 23
 </code></pre>
-<p>That is <code>qou-gdtb</code>'s 6.879e-4, alive in a different file from the one the
+<p>That is <a href="../qou-gdtb/"><code>qou-gdtb</code></a>'s 6.879e-4, alive in a different file from the one the
 merged PR fixed.</p>
 <p><code>marshal_to_chi_lambda_braid</code> is a separate case: it emits <strong>signs</strong>, not
 <code>d</code>, so both averaged variants legitimately land in the σ channel. Lossy,
@@ -1350,7 +1350,7 @@ were real value-mapping defects and seven are prose or counting:</p>
 <td>private bucket set → <code>ValueError</code>; and bucketing the weighted crossing as <code>averaged</code> would silently break an <em>exact</em> closed form</td>
 </tr>
 <tr>
-<td><code>audits/term5_aK_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/term5_aK_audit.py"><code>audits/term5_aK_audit.py</code></a></td>
 <td>private classifier returned <code>"unknown"</code>, which <code>mirror_word</code>'s <code>else</code> branch then treated as <code>averaged</code> — <strong>silent</strong></td>
 </tr>
 <tr>
@@ -1382,7 +1382,7 @@ merely under-report, it <strong>broke the build</strong>:</p>
 <li><code>tau_M_proton_closed_form_phase5l1._cross_to_cd</code> — private ctype→(c,d)
 lookup, hard failure.</li>
 </ol>
-<p>Plus <code>qou-mass/src/qou_mass/_internal/canonical_braid_crossings.py</code>, which is
+<p>Plus <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/canonical_braid_crossings.py"><code>qou-mass/src/qou_mass/_internal/canonical_braid_crossings.py</code></a>, which is
 the <strong>pre-fix</strong> file verbatim: narrow <code>{0, -h, -h/2}</code> vocabulary, no
 <code>classify_crossing</code>, no <code>d_for_ctype</code>. It will raise on any deuteron word.</p>
 <h2>To close</h2>
@@ -1390,7 +1390,7 @@ the <strong>pre-fix</strong> file verbatim: narrow <code>{0, -h, -h/2}</code> vo
 <li>Give the canonical module the ctype→sign map alongside <code>d_for_ctype</code>, so
 there is one vocabulary with one place to extend.</li>
 <li>Repoint the four broken consumers and the marshaller at it.</li>
-<li>Sync or delete the <code>qou-mass</code> private copy.</li>
+<li>Sync or delete the <a href="../qou-mass/"><code>qou-mass</code></a> private copy.</li>
 <li><strong>Add the test that would have caught this</strong>: enumerate the ctypes the
 canonical classifier actually emits, and assert every live consumer
 handles all of them. A new label must then fail loudly in CI rather than

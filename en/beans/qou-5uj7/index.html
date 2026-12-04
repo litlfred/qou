@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T12:04:33Z">2026-08-09 12:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:48Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1272,7 +1272,7 @@ geometry -- no spectral triple is ever formed.</p>
 <p>Checkable in the finite case, and a theorem statement rather than a programme.
 If it holds, the framework has a DERIVED metric instead of the assumed ones
 (Fubini-Study on Bring's surface, round metric on P(V) = S^2) catalogued in
-qou-mumr -- which would unblock the position-space density that qou-usft is
+<a href="../qou-mumr/">qou-mumr</a> -- which would unblock the position-space density that <a href="../qou-usft/">qou-usft</a> is
 stuck on.</p>
 <h2>ESTABLISHED vs NOT -- do not blur these</h2>
 <p>ESTABLISHED (literature):
@@ -1293,11 +1293,11 @@ The corpus's bar-involution machinery (bar-even = cosh = retained, bar-odd =
 sinh = radiated) is a PLAUSIBLE hook, since bar-even/odd is exactly a
 real/imaginary split. That is a LEAD, not a step. Do not present it as one.</p>
 <h2>RELATION TO THE OTHER OPEN BEANS</h2>
-<p>qou-mumr  -- catalogues that all existing metrics are ASSUMED (archimedean
+<p><a href="../qou-mumr/">qou-mumr</a>  -- catalogues that all existing metrics are ASSUMED (archimedean
 specialisation). This bean is the route to a derived one.
-qou-usft  -- blocked on the absence of a position-space density. A derived
+<a href="../qou-usft/">qou-usft</a>  -- blocked on the absence of a position-space density. A derived
 metric is the prerequisite.
-qou-7e67  -- ruling 3, "derive the archimedean identification", is THIS.
+<a href="../qou-7e67/">qou-7e67</a>  -- ruling 3, "derive the archimedean identification", is THIS.
 The hyperbolic-volume -> Euclidean-length gap and the missing
 metric are the same gap.</p>
 <h2>TRANSPORT PLANS, in detail (owner asked)</h2>
@@ -1355,7 +1355,7 @@ distance is well-posed.
 [ ] 4. Compare to the Reeb step count. TARGET THEOREM:
 d_Connes(states) = minimal Reeb step count.
 [ ] 5. If it holds: Lean it, finite case first.
-[ ] 6. Only then ask whether it yields a position-space density (qou-usft).</p>
+[ ] 6. Only then ask whether it yields a position-space density (<a href="../qou-usft/">qou-usft</a>).</p>
 <p>FALSIFIER, stated up front: if the categorical Dirac operator's hopping
 structure does not connect Reeb-adjacent states, or connects them with
 non-uniform costs that do not match the step count, the identification is
@@ -1393,7 +1393,7 @@ coefficients form a CONVEX COMBINATION summing to exactly 1:</p>
 q -> inf  -> pure Reeb (contact component)
 q0        -> 90.09 % grad + 9.908 % Reeb
 </code></pre>
-<h3>BEARING ON qou-adwi (the two incompatible Planck lengths)</h3>
+<h3>BEARING ON <a href="../qou-adwi/">qou-adwi</a> (the two incompatible Planck lengths)</h3>
 <p>This is structural support for the resolution hypothesised there -- that the two
 values are DIFFERENT QUANTITIES, not contradictory values for one:</p>
 <pre><code>hbar_q ~ 0.0991  = the REEB SHARE of the Dirac operator, i.e. a step cost
@@ -1403,7 +1403,7 @@ ell_P  == 1      = the TOTAL, i.e. the normalising unit
 normalisation L(a) &#x3C;= 1 the unit is set by the whole operator, so a Reeb step
 would carry cost proportional to hbar_q within a unit-normalised total.</p>
 <p>STATED AS SUPPORT, NOT PROOF. I have shown the coefficients sum to 1 and that
-ell_P == 1; I have NOT shown these are the same 1. Do not close qou-adwi on
+ell_P == 1; I have NOT shown these are the same 1. Do not close <a href="../qou-adwi/">qou-adwi</a> on
 this. It does, however, move the likely resolution from "one of them is wrong"
 to "they are the share and the total".</p>
 <h3>REVISED PLAN</h3>
@@ -1425,13 +1425,13 @@ iota_xi grad. At q0 the metric mixes both. Revise the target theorem before
 attempting it.</p>
 <h2>Round 77 Formalization Update (2026-11-17)</h2>
 <ul>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8270">https://github.com/litlfred/qou/pull/8270</a> (<code>6053dcb4a4cd613867cf11286810e234a6e19f69</code>)</li>
-<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/DeformedVolumeParityAndDiracReebConvexSplitBrick.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8270">https://github.com/litlfred/qou/pull/8270</a> (<a href="https://github.com/litlfred/qou/commit/6053dcb4a4cd613867cf11286810e234a6e19f69"><code>6053dcb4a4cd613867cf11286810e234a6e19f69</code></a>)</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/DeformedVolumeParityAndDiracReebConvexSplitBrick.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/deformed_volume_parity_and_dirac_reeb_convex_split_brick_probe.py</code> (<code>scriptCommitSha: 9d5b1ea5cef1335474ac59e8528d4646769eddc6</code>) and <code>computations/probes/deformed-volume-parity-and-dirac-reeb-convex-split-brick.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8270, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9207 (5a350c1a535).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8270">#8270</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9207">PR #9207</a> (5a350c1a535).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-29T21:12:50Z">2026-09-29 21:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-29T21:39:45Z">2026-09-29 21:39 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Measured 2026-09-29 on main <code>32cb188c0</code>, platform pin <code>37a36ce92</code>.</strong></p>
-<p><code>scripts/setup-folio-assistant.sh</code> detects the split platform layout and
+<p><strong>Measured 2026-09-29 on main <a href="https://github.com/litlfred/qou/commit/32cb188c0"><code>32cb188c0</code></a>, platform pin <a href="https://github.com/litlfred/qou/commit/37a36ce92"><code>37a36ce92</code></a>.</strong></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> detects the split platform layout and
 links <code>folio-assistant</code> → <code>&#x3C;clone>/cat-harness</code> (<code>PLATFORM_ABS</code>, line 193).
 But every qou file that imports the platform spells the path with
 <code>cat-harness/</code> inside it:</p>
@@ -1231,7 +1231,7 @@ folio-assistant/&#x3C;x>                0 files
 <p>So under the link the script creates, each of those resolves to
 <code>&#x3C;clone>/cat-harness/cat-harness/&#x3C;x></code>, which does not exist. Example:
 <code>bun run scripts/run-validate.ts</code> fails on its first platform import.</p>
-<p><strong>Found while verifying PR #7485.</strong> <code>run-validate</code> could only run after
+<p><strong>Found while verifying <a href="https://github.com/litlfred/qou/pull/7485">PR #7485</a>.</strong> <code>run-validate</code> could only run after
 re-linking by hand: <code>ln -sfn &#x3C;clone> folio-assistant</code>. Its output was then
 identical on branch and main, so the pointer, not the corpus, is at fault.
 <code>precision-gates.sh</code> does not import the platform, which is why it ran green
@@ -1247,26 +1247,26 @@ resolve. The pre-split bibliography-bridge branch keys off
 <li>Keep the link and strip <code>cat-harness/</code> from the 46 importers. Larger,
 and it reverses the pin-bump commit's convention.</li>
 </ol>
-<p><strong>Done when:</strong> a fresh <code>scripts/setup-folio-assistant.sh</code>, followed by
+<p><strong>Done when:</strong> a fresh <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>, followed by
 <code>bun run scripts/run-validate.ts folio/quantum-observable-universe</code>, runs
 with no manual re-link.</p>
 <hr>
 <h2>Summary of Changes (2026-09-29): option 1, link to the clone root</h2>
-<p><strong><code>scripts/setup-folio-assistant.sh</code></strong> links <code>folio-assistant</code> → the clone
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a></strong> links <code>folio-assistant</code> → the clone
 ROOT in both layouts. The layout is still detected, but it is kept in
 <code>PLATFORM_SPLIT</code> and no longer inferred from the link target. That matters
 because the pre-split bibliography bridge was guarded by
 <code>PLATFORM_ABS = CLONE_ABS</code>, which would have become true on a split clone
-too and minted stray <code>folio/schema/</code> and <code>schemas/</code> directories there. It is
+too and minted stray <a href="https://github.com/litlfred/qou/tree/HEAD/folio/schema"><code>folio/schema/</code></a> and <code>schemas/</code> directories there. It is
 now guarded by <code>PLATFORM_SPLIT = 0</code>. A pre-split clone gets a warning, since
 qou no longer has importers for that layout.</p>
 <p><strong>The other convention, measured before choosing.</strong> The bean said "0 files"
 use <code>folio-assistant/&#x3C;x></code>. That was a blind count: its pattern could not see
 <code>../folio-assistant/scripts/…</code>. Recounted over all live code, CI and config,
 <strong>7 sites</strong> went through the link in the old form. All 7 moved to
-<code>folio-assistant/cat-harness/&#x3C;x></code>, and each target exists at pin <code>37a36ce92</code>:</p>
+<code>folio-assistant/cat-harness/&#x3C;x></code>, and each target exists at pin <a href="https://github.com/litlfred/qou/commit/37a36ce92"><code>37a36ce92</code></a>:</p>
 <ul>
-<li><code>scripts/refresh-authors-note.ts</code> import. This is what the
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/refresh-authors-note.ts"><code>scripts/refresh-authors-note.ts</code></a> import. This is what the
 <code>witness-staleness</code> CI job runs.</li>
 <li><code>.github/workflows/lake-cache-refresh.yml</code> <code>lake-cache.sh</code> candidate.</li>
 <li><code>deploy/provision.sh</code> <code>ui</code> copy.</li>
@@ -1292,7 +1292,7 @@ exception below. The two <code>.js</code> ones are the ESM form of <code>.ts</co
 <p><strong>Calibrated.</strong> <code>main</code>'s script against the same clone links <code>cat-harness/</code>,
 and <code>run-validate</code> then exits 1 with <code>Cannot find module '../folio-assistant/cat-harness/content/pipeline/value-registry-di'</code>. Re-running
 the fixed script over that old link repairs it, and <code>run-validate</code> passes.</p>
-<p><strong>Found and deliberately left:</strong> <code>computations/m_tau_complex_volume_search.py</code>
+<p><strong>Found and deliberately left:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/m_tau_complex_volume_search.py"><code>computations/m_tau_complex_volume_search.py</code></a>
 and <code>m_tau_knot_prediction.py</code> write <code>"$schema": "../../folio-assistant/cat-harness/schemas/witness.schema.json"</code>. No such file
 exists anywhere in the platform, under either link. It is dead on <code>main</code>
 too, and it is a JSON Schema hint, not an import. qou's own copy is

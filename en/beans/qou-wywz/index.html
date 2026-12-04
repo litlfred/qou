@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T21:31:07Z">2026-11-23 21:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:44:22Z">2026-11-24 09:44 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Related: qou-u58f, PR #9207. Queued for active analysis (owner override 2026-11-23: ignore 'do not start'). Review how Leibniz relational space underpins QOU across Ch. 0–2 &#x26; Ch. 13 (comparing #9207's Ch. 0 trace-radical PII framing against deeper structural options: (1) PII = TL_n(q)/rad(tau_q) &#x26; GNS null ideal in Ch. 0 only, (2) relational Reeb/causal step poset &#x26; Connes-Rieffel spectral distance d_Connes across Ch. 0 + Ch. 2 + Ch. 13, (3) Barbour-Bertotti / Machian relational configuration quotient contrast without classical phase space). Present full AGENTS.md 6-part AskUserQuestion options to owner before any further math PR.</p>
+<p>Related: <a href="../qou-u58f/">qou-u58f</a>, <a href="https://github.com/litlfred/qou/pull/9207">PR #9207</a>. Queued for active analysis (owner override 2026-11-23: ignore 'do not start'). Review how Leibniz relational space underpins QOU across Ch. 0–2 &#x26; Ch. 13 (comparing <a href="https://github.com/litlfred/qou/issues/9207">#9207</a>'s Ch. 0 trace-radical PII framing against deeper structural options: (1) PII = TL_n(q)/rad(tau_q) &#x26; GNS null ideal in Ch. 0 only, (2) relational Reeb/causal step poset &#x26; Connes-Rieffel spectral distance d_Connes across Ch. 0 + Ch. 2 + Ch. 13, (3) Barbour-Bertotti / Machian relational configuration quotient contrast without classical phase space). Present full AGENTS.md 6-part AskUserQuestion options to owner before any further math PR.</p>
 <hr>
 <h3>2026-11-23 Audit &#x26; 4-Option Owner Decision Brief Ready (Worker 30)</h3>
 <ul>
-<li><strong>Branch &#x26; commit pushed (no PR opened yet per instruction):</strong> <code>origin/claude/leibniz-relational-options-audit-20261123</code> @ <code>5d6b207b54d</code></li>
-<li><strong>Deliverable:</strong> <code>docs/audits/2026-11-23-leibniz-relational-space-options.md</code> (full <code>AGENTS.md</code> 6-part cold-reader decision brief + turnkey <code>AskUserQuestion</code> chat mirror &#x26; JSON payload; zero monograph <code>.md</code>/<code>.ts</code>/<code>.lean</code> or witness edits).</li>
-<li><strong>Key audit findings on PR #9207 (<code>b67c7efb137..5a350c1a535</code>):</strong>
+<li><strong>Branch &#x26; commit pushed (no PR opened yet per instruction):</strong> <code>origin/claude/leibniz-relational-options-audit-20261123</code> @ <a href="https://github.com/litlfred/qou/commit/5d6b207b54d"><code>5d6b207b54d</code></a></li>
+<li><strong>Deliverable:</strong> <code>docs/audits/2026-11-23-leibniz-relational-space-options.md</code> (full <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> 6-part cold-reader decision brief + turnkey <code>AskUserQuestion</code> chat mirror &#x26; JSON payload; zero monograph <code>.md</code>/<code>.ts</code>/<code>.lean</code> or witness edits).</li>
+<li><strong>Key audit findings on <a href="https://github.com/litlfred/qou/pull/9207">PR #9207</a> (<code>b67c7efb137..5a350c1a535</code>):</strong>
 <ol>
-<li><code>introduction/intro.md:90-106</code> (<code>sec:introduction-overview</code>) writes <code>H_n(q)/rad ~= TL_n(q)</code> without noting <code>mass-theory/hecke-radical-is-temperley-lieb.md:93-97</code> (isomorphism not proved in-house), says QOU 'fulfills' Leibniz's programme and 'recovers... metric geometry' without the 4D Lorentzian CR non-claim (<code>gravity-spacetime/cr-structure-lorentzian-lift.md:13</code>), and introduces <code>H_n(q)</code>/<code>TL_n(q)</code> before <code>sec:introduction-state-space-knots</code>.</li>
-<li><code>QOU/InformationTheory/FiniteRieffelQuantumMetric.lean</code> currently has zero content blocks with <code>lean.ref</code> pointing to it (<code>spacetime-length-distance-layers.ts:9</code> points to <code>UnifiedClockScaleLayers.hbarQ_mul_planckTick</code>), and <code>gravity-spacetime/lqg-adm-ashtekar-comparison.md:19</code> lists 'Relational QM' with no citation to Rovelli 1996.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/introduction/intro.md#L90"><code>introduction/intro.md:90-106</code></a> (<code>sec:introduction-overview</code>) writes <code>H_n(q)/rad ~= TL_n(q)</code> without noting <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb.md#L93"><code>mass-theory/hecke-radical-is-temperley-lieb.md:93-97</code></a> (isomorphism not proved in-house), says QOU 'fulfills' Leibniz's programme and 'recovers... metric geometry' without the 4D Lorentzian CR non-claim (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/gravity-spacetime/cr-structure-lorentzian-lift.md#L13"><code>gravity-spacetime/cr-structure-lorentzian-lift.md:13</code></a>), and introduces <code>H_n(q)</code>/<code>TL_n(q)</code> before <code>sec:introduction-state-space-knots</code>.</li>
+<li><code>QOU/InformationTheory/FiniteRieffelQuantumMetric.lean</code> currently has zero content blocks with <code>lean.ref</code> pointing to it (<code>spacetime-length-distance-layers.ts:9</code> points to <code>UnifiedClockScaleLayers.hbarQ_mul_planckTick</code>), and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/gravity-spacetime/lqg-adm-ashtekar-comparison.md#L19"><code>gravity-spacetime/lqg-adm-ashtekar-comparison.md:19</code></a> lists 'Relational QM' with no citation to Rovelli 1996.</li>
 <li><strong>DOI correction:</strong> <code>10.1098/rspa.1982.0094</code> resolves to C. W. Nutt (1982, oil displacement); the live Crossref + <code>doi.org</code> Handle-verified (<code>responseCode = 1</code>) Barbour–Bertotti (1982) DOI is <strong><code>10.1098/rspa.1982.0102</code></strong> (<em>Proc. R. Soc. Lond. A</em> <strong>382</strong>(1783), 295–306). Rovelli (1996) DOI <code>10.1007/BF02302261</code> (<code>responseCode = 1</code>) and Earman (1989) MIT Press ISBN <code>978-0-262-05040-1</code> also verified.</li>
 </ol>
 </li>
 <li><strong>4 Options framed in <code>docs/audits/2026-11-23-leibniz-relational-space-options.md</code> §0 (with full What-it-means / Costs / Risks / Commits-to):</strong>
 <ul>
-<li><strong>Option 1 (Default if silent):</strong> Keep <code>#9207</code> Ch. 0 status quo (<code>0</code> files, <code>0</code> cost; leaves the 3 Ch. 0 vulnerabilities &#x26; uncited RQM row).</li>
+<li><strong>Option 1 (Default if silent):</strong> Keep <a href="https://github.com/litlfred/qou/issues/9207"><code>#9207</code></a> Ch. 0 status quo (<code>0</code> files, <code>0</code> cost; leaves the 3 Ch. 0 vulnerabilities &#x26; uncited RQM row).</li>
 <li><strong>Option 2:</strong> Modest Ch. 0 refinement + Earman/Barbour–Bertotti/Rovelli contrasts &#x26; 4D Lorentzian non-claim (<code>intro.{md,ts}</code> + 3 bib keys; zero Lean/Ch. 2/Ch. 13 edits).</li>
-<li><strong>Option 3 (Recommended — judgement):</strong> Cross-chapter spine (Ch. 0 PII -> Ch. 2 <code>D_nabla</code> Rieffel Lip-seminorm remark wiring <code>FiniteRieffelQuantumMetric</code> -> Ch. 13 CR/LQG relational contrast &#x26; <code>rovelli1996</code>/<code>barbour-bertotti1982</code> citations) + generic-field Lean bridge (<code>isDualBound_zero_iff_eq</code> &#x26; <code>finite_dualBound_eq_on_traceRadical</code>), sequenced after sibling branch <code>claude/prior-art-doi-verified-pkg-20261123</code> (<code>qou-cvu9</code>).</li>
+<li><strong>Option 3 (Recommended — judgement):</strong> Cross-chapter spine (Ch. 0 PII -> Ch. 2 <code>D_nabla</code> Rieffel Lip-seminorm remark wiring <code>FiniteRieffelQuantumMetric</code> -> Ch. 13 CR/LQG relational contrast &#x26; <code>rovelli1996</code>/<code>barbour-bertotti1982</code> citations) + generic-field Lean bridge (<code>isDualBound_zero_iff_eq</code> &#x26; <code>finite_dualBound_eq_on_traceRadical</code>), sequenced after sibling branch <code>claude/prior-art-doi-verified-pkg-20261123</code> (<a href="../qou-cvu9/"><code>qou-cvu9</code></a>).</li>
 <li><strong>Option 4:</strong> Relocate Leibniz prose out of Ch. 0 (<code>intro.md:90-106</code>) into <code>information-theory/leibniz-relational-indiscernibility.{md,ts}</code> beside <code>rem:spacetime-length-distance-layers</code>.</li>
 </ul>
 </li>

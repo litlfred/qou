@@ -1222,7 +1222,7 @@ rendered HTML pages       3017
 gap                         65
 </code></pre>
 <p>The workflow asserts only <code>> 2000</code>, so the gap passes the gate silently. <strong>This is
-not a regression from the PR that found it</strong> (#7467) — it is a property of the
+not a regression from the PR that found it</strong> (<a href="https://github.com/litlfred/qou/issues/7467">#7467</a>) — it is a property of the
 docs site as first built, and nothing is published yet (<code>docs-site.yml</code> is
 <code>workflow_dispatch</code>-only with <code>publish</code> defaulting false).</p>
 <h2>What is RULED OUT, measured locally against the staged tree</h2>
@@ -1247,15 +1247,15 @@ docs site as first built, and nothing is published yet (<code>docs-site.yml</cod
 <td><strong>1</strong></td>
 </tr>
 <tr>
-<td><code>README.md</code> / <code>index.md</code> in the same directory</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a> / <code>index.md</code> in the same directory</td>
 <td><strong>1</strong> — <code>docs/</code> itself</td>
 </tr>
 </tbody>
 </table>
 <p>The one README/index collision accounts for <strong>one</strong> page (<code>jekyll-readme-index</code>
-maps <code>README.md</code> → <code>index.html</code>, and <code>docs/index.md</code> wants the same output path).
+maps <a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a> → <code>index.html</code>, and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/index.md"><code>docs/index.md</code></a> wants the same output path).
 So <strong>64 remain unexplained.</strong></p>
-<p><code>docs/</code> holds 6 <code>README.md</code> total, which is nowhere near 64, and only the one in
+<p><code>docs/</code> holds 6 <a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a> total, which is nowhere near 64, and only the one in
 <code>docs/</code> collides.</p>
 <h2>What has NOT been tried, and why</h2>
 <p>The definitive method is to diff the build log's ~3,000 <code>Writing:</code> lines against
@@ -1320,7 +1320,7 @@ diagnosis; a per-source list grouped by directory produced it on its first run.<
 <h3>Whether to render them was the corpus's call, not mine</h3>
 <p><code>docs/audits/_deprecated/README.md</code> states the intent in its own words: the
 directory <em>"keeps the documents discoverable for archaeology while removing them
-from the top-level <code>docs/audits/</code> list"</em>. That is <code>nav_exclude</code>, <strong>not</strong> "do not
+from the top-level <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> list"</em>. That is <code>nav_exclude</code>, <strong>not</strong> "do not
 render" — identical to the argument for <code>_archive</code> — and <strong>13</strong> files reference
 paths under it. So <code>_deprecated</code> is now in <code>include:</code>, and it was already
 <code>nav_exclude: true</code>: <code>front_matter()</code> keys that on <code>parts[0] == "audits"</code>, which
@@ -1341,7 +1341,7 @@ NOT covered        : 0
 total .html in site: 3082
 </code></pre>
 <p>All 7 live steps green; <code>Publish to gh-pages/docs</code> correctly skipped
-(<code>publish: false</code>). <code>docs/index.md</code>'s 2,584 audits figure needed no correction —
+(<code>publish: false</code>). <a href="https://github.com/litlfred/qou/blob/HEAD/docs/index.md"><code>docs/index.md</code></a>'s 2,584 audits figure needed no correction —
 2,519 + 65 = 2,584, so <code>_deprecated</code> was always inside it; only the line naming
 where those 65 live was missing.</p>
 <h3>Completing this bean is legitimate under §13a</h3>

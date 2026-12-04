@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7vh1/">Migration: skills, processes, rulings and agent guidance</a> <code>qou-7vh1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7vh1/">Migration: skills, processes, rulings and agent guidance</a> <a href="../qou-7vh1/"><code>qou-7vh1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7vh1/">Migration: skills, processes, rulings and agent guidance</a> <code>qou-7vh1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7vh1/">Migration: skills, processes, rulings and agent guidance</a> <a href="../qou-7vh1/"><code>qou-7vh1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:53Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></td></tr>
     </tbody></table>
@@ -1228,12 +1228,12 @@ details.bb-more > .bb-log-list {
 <h2>Measured 2026-10-04 (session_01NdDGeP1SyShmoUssLuRZ91); not started, two blockers</h2>
 <ul>
 <li>The platform's <code>parseMemoryFile</code> (cat-harness/scripts/agent-memory.ts @26c5d37) splits qou's five MEMORY.md files into <strong>117 labelled entries</strong>: merge-coordinator 20, convention-auditor 14, corpus-grepper 19, compute-precision-auditor 20, lean-verifier 44 (trap 75 / stable 35 / baseline 7). Four non-entry sections (Session log ×3, corpus-grepper "Resolved topics") stay outside the generated region by design.</li>
-<li>Blocker 1: <code>agent-memory.ts</code> sets ROOT from <code>import.meta.dir</code>, so run from qou it reads the platform's memory/ and .claude/agent-memory/. Same downstream-discovery gap as kg-validate (T6, qou-bcuy). Possible workaround: a thin qou wrapper that calls the exported pure functions (<code>readMemoryNodes(dir)</code>, <code>memoryForAgent</code>, <code>renderEntries</code>, <code>spliceRegion</code>) with qou paths.</li>
+<li>Blocker 1: <code>agent-memory.ts</code> sets ROOT from <code>import.meta.dir</code>, so run from qou it reads the platform's memory/ and .claude/agent-memory/. Same downstream-discovery gap as kg-validate (T6, <a href="../qou-bcuy/">qou-bcuy</a>). Possible workaround: a thin qou wrapper that calls the exported pure functions (<code>readMemoryNodes(dir)</code>, <code>memoryForAgent</code>, <code>renderEntries</code>, <code>spliceRegion</code>) with qou paths.</li>
 <li>Blocker 2: <code>MemoryNodeSchema</code> requires <code>measured {command, date, result}</code> on every BASELINE. qou's 7 baselines carry these in prose; pulling them into fields is a judgement, not a verbatim move. Needs an owner OK, or per-entry review.</li>
 <li>The 200-line budget: the entry bodies alone are 147/202/264/299/676 lines. Only merge-coordinator fits without the <code>&#x3C;!-- detail --></code> split, and choosing each split point is per-entry judgement (a split marker changes no text, but where it goes decides what an agent is shown).</li>
 </ul>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
 </ul>

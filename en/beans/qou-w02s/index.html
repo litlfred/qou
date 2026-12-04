@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <code>qou-ty42</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <a href="../qou-ty42/"><code>qou-ty42</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <code>qou-ty42</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <a href="../qou-ty42/"><code>qou-ty42</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T10:31:23Z">2026-09-26 10:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:14:38Z">2026-10-04 15:14 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Measured 2026-09-26.</strong> Parent epic <code>qou-ty42</code> records the platform-split
+<p><strong>Measured 2026-09-26.</strong> Parent epic <a href="../qou-ty42/"><code>qou-ty42</code></a> records the platform-split
 migration stopping at <code>harness.config.json</code>. Upstream moved again <strong>two days
 later</strong>, so the name that file settled on is already retired.</p>
 <h2>What platform main says, in its own source</h2>
-<p><code>cat-harness/schemas/harness-config.ts</code> (platform <code>main</code> <code>e53bba80284</code>):</p>
+<p><code>cat-harness/schemas/harness-config.ts</code> (platform <code>main</code> <a href="https://github.com/litlfred/qou/commit/e53bba80284"><code>e53bba80284</code></a>):</p>
 <pre><code>export const LEGACY_HARNESS_CONFIG = "harness.config.json";
 </code></pre>
 <p>with the docstring: <em>"The retired global name. Kept as a constant so
@@ -1235,7 +1235,7 @@ later</strong>, so the name that file settled on is already retired.</p>
 (not just materialized KGs). <code>root/</code> is where instantiation is tracked."</p>
 </blockquote>
 <p>So the live name is <strong><code>&#x3C;name>.config.json</code> at the instantiation root</strong>. <code>harness.json</code>
-declares <code>"name": "qou"</code>, so for this repo that is <strong><code>qou.config.json</code></strong> at the
+declares <code>"name": "qou"</code>, so for this repo that is <strong><a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a></strong> at the
 checkout root — which is what the owner said in session on 2026-09-26, before
 this was measured: <em>"Will need qou.config.json if new harness."</em> Confirmed.</p>
 <h2>And <code>harness.json</code> itself is EXCISED upstream</h2>
@@ -1249,7 +1249,7 @@ loses one, rather than gaining a third.</p>
 <tr>
 <th>file</th>
 <th>status upstream</th>
-<th>read at the pin <code>df28d02</code>?</th>
+<th>read at the pin <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>?</th>
 </tr>
 </thead>
 <tbody>
@@ -1269,25 +1269,25 @@ loses one, rather than gaining a third.</p>
 <td>no</td>
 </tr>
 <tr>
-<td><code>qou.config.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a></td>
 <td>the live name</td>
 <td><strong>ABSENT</strong></td>
 </tr>
 </tbody>
 </table>
 <h2>Why nothing is broken today</h2>
-<p>The pin is <code>df28d02</code> (2026-09-07), which predates all of it: measured, that
+<p>The pin is <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> (2026-09-07), which predates all of it: measured, that
 platform has <strong>0</strong> occurrences of <code>readDeclaration</code>, <strong>0</strong> of <code>harness.json</code>, no
 <code>schemas/harness-config.ts</code> and no <code>resolveHarnessConfigPath</code>. It resolves
 <code>folio.config.json</code> at <code>src/index.ts:94</code>. Platform main has <strong>101</strong> files
 referencing <code>readDeclaration</code>.</p>
 <h2>Cost and blocking</h2>
-<p>This is <strong>step 5+ of <code>qou-ty42</code></strong> and is BLOCKED on the pin bump, which that
-epic records as <strong>"NOT DONE — owner's call"</strong>. Writing <code>qou.config.json</code> before
+<p>This is <strong>step 5+ of <a href="../qou-ty42/"><code>qou-ty42</code></a></strong> and is BLOCKED on the pin bump, which that
+epic records as <strong>"NOT DONE — owner's call"</strong>. Writing <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a> before
 the bump adds a fourth inert spelling. Writing it as part of the bump is a
 handful of lines: take <code>harness.config.json</code>'s contents, add the <code>directories</code>
-block from <code>harness.json</code>, name it <code>qou.config.json</code>.</p>
-<p>Do NOT delete <code>folio.config.json</code> as part of this — <code>qou-ty42</code> says it "must
+block from <code>harness.json</code>, name it <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a>.</p>
+<p>Do NOT delete <code>folio.config.json</code> as part of this — <a href="../qou-ty42/"><code>qou-ty42</code></a> says it "must
 not be", and at the pin it is the only config actually read.</p>
 <h2>Summary of Changes</h2>
 <p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] qou.config.json exists; title's claim realised</p>

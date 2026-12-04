@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T10:32:58Z">2026-08-23 10:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:08:18Z">2026-11-28 19:08 UTC</time></td></tr>
     </tbody></table>
@@ -1244,14 +1244,14 @@ computations/substrate/witness_base.py   (+ vendored copy)
 computations/, wrong for the vendored layout where the witness sits one level up.</p>
 <h2>Not audited</h2>
 <p>A scan for <code>Path(__file__).resolve()</code> followed by chained <code>.parent</code> finds the
-same shape at 1, 2 and 3 levels across <code>computations/</code>, <code>computations/deltalambda/</code>,
-<code>computations/qbeta/</code> and others. Each needs its own read — a bare count is not
+same shape at 1, 2 and 3 levels across <code>computations/</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a>,
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a> and others. Each needs its own read — a bare count is not
 automatically wrong, only wrong if that file is (or becomes) vendored, or is
 moved between directory depths. Both have happened here: the Phase-6 refactor
 moved substrate modules into <code>substrate/</code> and the comment in the broken snippet
 shows someone incrementing the count by hand to compensate, and getting it wrong.</p>
 <h2>Suggested fix</h2>
-<p>Prefer searching upward for a landmark (<code>tools/qou-substrate/python</code>, or a
+<p>Prefer searching upward for a landmark (<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate/python"><code>tools/qou-substrate/python</code></a>, or a
 <code>.git</code> / <code>pyproject.toml</code> marker) over counting levels. A small shared helper in
 the substrate package would let the shims stop duplicating the snippet — the
 three fixed here were byte-identical copies, which is why one bug appeared three
@@ -1262,12 +1262,12 @@ times.</p>
 After the fixes it gets through to <code>pyhecke</code>, a genuine optional native
 dependency, which is a different and legitimate failure.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8411, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8411">#8411</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
-<h2>2026-11-28 — PR #10123 (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
-<p>Audited every <strong>file</strong>-relative path to tools/qou-substrate/python in computations/ and qou-mass/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.</p>
-<h2>2026-11-28 — merged in PR #10123.</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/10123">PR #10123</a> (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<p>Audited every <strong>file</strong>-relative path to tools/qou-substrate/python in computations/ and <a href="../qou-mass/">qou-mass</a>/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.</p>
+<h2>2026-11-28 — merged in <a href="https://github.com/litlfred/qou/pull/10123">PR #10123</a>.</h2>
 
 
 </section>

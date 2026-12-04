@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T16:00:00Z">2026-08-09 16:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:15:01Z">2026-11-29 10:15 UTC</time></td></tr>
     </tbody></table>
@@ -1248,11 +1248,11 @@ by accident.</p>
 </tr>
 <tr>
 <td><code>claude/probe-float64-and-orphan-gates</code></td>
-<td>the float64 / orphan gates (<strong>owns</strong> <code>scripts/probe-float64-guard.py</code>)</td>
+<td>the float64 / orphan gates (<strong>owns</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Measured against <code>origin/main</code> at <strong><code>2c341838b4</code></strong>, 2026-08-09.</p>
+<p>Measured against <code>origin/main</code> at <strong><a href="https://github.com/litlfred/qou/commit/2c341838b4"><code>2c341838b4</code></a></strong>, 2026-08-09.</p>
 <h2>The shared sets</h2>
 <p><strong>5₂ lane ∩ dilog/IFT lane — 13 files.</strong> 11 byte-identical, 2 differ:</p>
 <table>
@@ -1269,7 +1269,7 @@ by accident.</p>
 </tr>
 <tr>
 <td><code>MathlibExt/ComplexDilogarithmLanden.lean</code></td>
-<td><strong>genuinely diverged.</strong> The 5₂ lane is ahead by <code>92cba32697</code>, which drops the unused <code>ht : t ≤ 0</code> from <code>continuousOn_landenCombo_ofReal</code> and updates its caller. The sibling still carries both.</td>
+<td><strong>genuinely diverged.</strong> The 5₂ lane is ahead by <a href="https://github.com/litlfred/qou/commit/92cba32697"><code>92cba32697</code></a>, which drops the unused <code>ht : t ≤ 0</code> from <code>continuousOn_landenCombo_ofReal</code> and updates its caller. The sibling still carries both.</td>
 </tr>
 </tbody>
 </table>
@@ -1308,7 +1308,7 @@ git diff --quiet HEAD origin/&#x3C;sibling> -- &#x3C;file> &#x26;&#x26; echo IDE
 </code></pre>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-glbl</code> (the lane that surfaced it), <code>qou-orph</code>, <code>qou-f64g</code></li>
+<li><a href="../qou-glbl/"><code>qou-glbl</code></a> (the lane that surfaced it), <a href="../qou-orph/"><code>qou-orph</code></a>, <a href="../qou-f64g/"><code>qou-f64g</code></a></li>
 <li>Prior instances: <code>lean-content-siblings.yml</code> (twice)</li>
 </ul>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>

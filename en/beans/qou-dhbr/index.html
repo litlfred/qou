@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESCOPED 2026-08-25 -- the substantive question is CLOSED, not open</h2>
-<p>This bean was written on PR #5738 while <code>computations/convergence_safe_vhat_tower.py:198</code>
+<p>This bean was written on <a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a> while <a href="https://github.com/litlfred/qou/blob/HEAD/computations/convergence_safe_vhat_tower.py#L198"><code>computations/convergence_safe_vhat_tower.py:198</code></a>
 still read</p>
 <pre><code>z_bar = mp.mpf(1) / (mp.sqrt(qi) + mp.sqrt(q))  # = z (bar-symmetric)
 </code></pre>
 <p>and it argued that neither available edit was a mechanical migration,
 so the choice was authorial. That was correct at the time.</p>
-<p><strong>PR #5622 ("Excise convention C") then made the choice</strong>, and it is on
+<p><strong><a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> ("Excise convention C") then made the choice</strong>, and it is on
 <code>main</code>. The site is now line 207:</p>
 <pre><code>z_bar = _markov_z(qi)
 </code></pre>
@@ -1268,7 +1268,7 @@ candidate that converged under C may not under D. Main migrated the
 value but this bean has not verified that the radius check was
 re-examined.</p>
 <hr>
-<h2>CORRECTED 2026-08-25 (PR #5750) — do NOT rename; the name is right and the CODE is wrong</h2>
+<h2>CORRECTED 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a>) — do NOT rename; the name is right and the CODE is wrong</h2>
 <p>This bean's rescoped remainder — "rename <code>cand3_bar_sym</code>, since under
 convention D that object is not bar-symmetric" — is <strong>withdrawn</strong>. The premise
 that the object is not bar-symmetric is correct; the diagnosis is not, and
@@ -1288,7 +1288,7 @@ makes both differences <strong>exactly 0.0</strong>, with <code>gm = 0.278200623
 <code>q</code> and at <code>1/q</code>. The chain's <code>(c, d)</code> entries carry <code>d = -h</code> for
 <code>sigma^-1 = sigma - h</code>, built from the unbarred <code>h</code>, while the recurrence is
 handed <code>qi - q = -h</code>; one evaluation therefore carries <code>h</code> at both signs.</p>
-<p><strong>PR #5622 fixed only half the bar image.</strong> <code>z_bar</code> was the Markov-parameter
+<p><strong><a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> fixed only half the bar image.</strong> <code>z_bar</code> was the Markov-parameter
 half and that fix is correct and stands; the chain half was never barred.</p>
 <p>Consequences:</p>
 <ul>
@@ -1299,15 +1299,15 @@ image. Renaming it to <code>cand3_bar_image</code> would relabel the defect as t
 design, and would move a key serialised into the witness at three places.</li>
 <li>The blast radius, measured anyway: 4 sites in the producer, 3 in its own
 witness (which the producer regenerates), and one descriptive prose mention
-in <code>docs/audits/2026-06-01-vhat-tower-im-cancellation.md</code>. No registry, no
+in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-vhat-tower-im-cancellation.md"><code>docs/audits/2026-06-01-vhat-tower-im-cancellation.md</code></a>. No registry, no
 content block, no Lean, no other script indexes the key. Small — but the
 right action is still not to rename.</li>
 </ul>
-<p>The real defect is now tracked as <strong><code>qou-b7vr</code></strong>, which carries the numbers, the
+<p>The real defect is now tracked as <strong><a href="../qou-b7vr/"><code>qou-b7vr</code></a></strong>, which carries the numbers, the
 one-line fix, and the reason it was not applied (it moves the committed
 <code>+0.995 %</code> p/n signal that backs a recorded refutation of candidate 3).</p>
-<p>Landed on PR #5750 instead: the convention-C <code>_std_vhat</code> docstring
-(<code>z = 1/(q^{1/2}+q^{-1/2})</code>, stale since #5622 — docstring only, no number
+<p>Landed on <a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a> instead: the convention-C <code>_std_vhat</code> docstring
+(<code>z = 1/(q^{1/2}+q^{-1/2})</code>, stale since <a href="https://github.com/litlfred/qou/issues/5622">#5622</a> — docstring only, no number
 affected) and a comment at the <code>z_bar</code> site recording all of the above.</p>
 
 

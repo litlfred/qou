@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:34:40Z">2026-08-30 14:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:49Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while draining <code>qou-srvu</code> slice E; branch
+<p>Surfaced while draining <a href="../qou-srvu/"><code>qou-srvu</code></a> slice E; branch
 <code>claude/srvu-drain-e-2026-08-30</code>.</p>
 <p>Both probes are now honestly RED (their assertions were added, so <code>allPassed</code>
 reflects their real exit code instead of claiming green over nothing). What is
@@ -1232,9 +1232,9 @@ assertions:</p>
 <pre><code>THE_CONTRADICTION_neutron_derived_13_implemented_11: true
 corpus_derives_a_thirteen_crossing_neutron: true
 </code></pre>
-<p>Both are now <strong>false</strong>. Commit <code>272ea9b009</code> ("QOU: withdraw the nucleon LP
+<p>Both are now <strong>false</strong>. Commit <a href="https://github.com/litlfred/qou/commit/272ea9b009"><code>272ea9b009</code></a> ("QOU: withdraw the nucleon LP
 instability") rewrote
-<code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md"><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md</code></a>,
 which now reads:</p>
 <blockquote>
 <p>for a total of <strong>11 crossings</strong> (6 from B_3, 3 from quarks, 2 from gluons)
@@ -1246,7 +1246,7 @@ corpus</strong> — the corpus now says 11, matching <code>hecke_core</code>. Th
 carrying a retracted finding as current.</p>
 <p>Three of its checks are corpus-greps whose PASS means <em>"the documented defect
 is still present"</em>. That polarity is worth naming: once the corpus is fixed,
-such a check fails on CORRECT behaviour, which is the same shape the <code>qou-srvu</code>
+such a check fails on CORRECT behaviour, which is the same shape the <a href="../qou-srvu/"><code>qou-srvu</code></a>
 bean already flags for <code>intermediate_knot_detection</code>.</p>
 <h2>2. <code>qbeta_nl84_provenance_probe.py</code> — 1 of 4 fails</h2>
 <p>Same shape, milder. <code>neither_the_block_nor_what_it_uses_declares_a_producer</code>
@@ -1269,25 +1269,25 @@ one</strong>, because the 11-vs-13 question is live enough that a guard against
 regression is worth having, and <strong>(2) for nl84</strong>, whose subject (an unsourced
 figure) is simply no longer unsourced. Default if nobody acts: they stay red,
 which is safe but noisy.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> Still red, and the defect detectors now fail on corrected corpus behaviour. nl84 fails 2 of 4 checks, not 1. The rescope-or-retire decision is still the owner's. Until it is made, both witnesses record retracted findings.</p>
 <p>Evidence: Re-ran both probes (exit 1 each). <code>qbeta_nucleon_crossing_count_contradiction_probe.py</code>: 4/7, failing <code>corpus_derives_a_thirteen_crossing_neutron</code>, <code>THE_CONTRADICTION_…</code>, <code>the_citation_does_not_say_what_it_is_cited_for</code>. <code>qbeta_nl84_provenance_probe.py</code>: <strong>2/4</strong> (not 1/4 as the bean says), failing <code>neither_the_block_…declares_a_producer</code> and <code>N_l_eq_84_is_an_UNSOURCED_FIGURE</code>. Its corpus grep count is now 59 (witness 51). Neither probe has been rescoped or retired. Witnesses <code>computations/qbeta/qbeta-{nucleon-crossing-count-contradiction,nl84-provenance}.witness.json</code> are allPassed false, computedAt 2026-08-30.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <a href="../qou-avtq/"><code>qou-avtq</code></a> sweep flags)</h2>
 <p><strong>The nl84 "producer added" result is a false positive.</strong> <code>has_computation()</code> in <code>qbeta_nl84_provenance_probe.py:118</code> is a substring test, and it matches caveat prose in <code>ilp-solution-count-unwrap.ts</code>, which has no <code>computation</code> field. So N_ℓ = 84 is <strong>still unsourced</strong>, and retiring nl84 on the strength of that check would be wrong.</p>
 <p>The nucleon fix is real: the corpus now says 11 crossings.</p>
 <p><strong>Open steps:</strong> fix the detector to test for a <code>computation</code> field (code, needs owner OK); rescope-or-retire of the nucleon probe stays the owner's call.</p>
-<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
-<h2>Round 55 Implementation Progress (PR #8277)</h2>
+<p>Checked read-only against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/aa914b606a"><code>aa914b606a</code></a>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<h2>Round 55 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8277">PR #8277</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8277">https://github.com/litlfred/qou/pull/8277</a> (head <code>8f4f568482d5a937ac700b4605cc7c48271faae8</code>, Commit 1 <code>0a62bee9d3e501101e220bcafa8c3a9fee1d0d25</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8277">https://github.com/litlfred/qou/pull/8277</a> (head <a href="https://github.com/litlfred/qou/commit/8f4f568482d5a937ac700b4605cc7c48271faae8"><code>8f4f568482d5a937ac700b4605cc7c48271faae8</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0a62bee9d3e501101e220bcafa8c3a9fee1d0d25"><code>0a62bee9d3e501101e220bcafa8c3a9fee1d0d25</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/TauLoopWeightMarkovGramAndNucleonCrossingAudit.lean</code> (<code>nucleon_crossing_count_11_vs_retracted_13_and_nl84_decomposition</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round55-tau-loop-markov-nucleon-stokes-monodromy.witness.json</code> (<code>scriptHash: 1de39a3b3d7c</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8277, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8277">#8277</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

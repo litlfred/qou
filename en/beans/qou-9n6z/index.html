@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T07:07:54Z">2026-08-10 07:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T12:53:11Z">2026-08-10 12:53 UTC</time></td></tr>
     </tbody></table>
@@ -1221,28 +1221,28 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Merged <strong>2026-08-10T08:19:08Z</strong> by <code>litlfred</code> — <strong>rebase-merge</strong>, 25 commits
-onto <code>main</code>, landing as <code>5cc389cfe5</code>. Head branch
+onto <code>main</code>, landing as <a href="https://github.com/litlfred/qou/commit/5cc389cfe5"><code>5cc389cfe5</code></a>. Head branch
 <code>claude/algebraic-independence-obstruction-e8hiex</code> <strong>preserved</strong>, per the
 never-delete-feature-branches directive.</p>
 <p>Method was the AGENTS.md default (rule 8): rebase, not squash. It matters here
 — the 25 commits include four that are worth bisecting to on their own (the
-aggregator wiring <code>a8677cb28</code>, the producer-level float64 drain <code>0516ca508</code>,
+aggregator wiring <a href="https://github.com/litlfred/qou/commit/a8677cb28"><code>a8677cb28</code></a>, the producer-level float64 drain <a href="https://github.com/litlfred/qou/commit/0516ca508"><code>0516ca508</code></a>,
 and the two regeneration commits), and squashing would have collapsed them into
 the authoring session's 21.</p>
 <p><strong>What the merge rested on.</strong> Explicit owner authorisation, plus the
-verification gate in <code>qou-rok2</code> — <em>not</em> CI, and <em>not</em> a review:</p>
+verification gate in <a href="../qou-rok2/"><code>qou-rok2</code></a> — <em>not</em> CI, and <em>not</em> a review:</p>
 <ul>
 <li>0 check runs (<code>build.yml</code> is <code>workflow_dispatch</code>-only)</li>
-<li>Copilot timed out past the 15-minute cap (<code>qou-f0dj</code>); Gemini sunset</li>
+<li>Copilot timed out past the 15-minute cap (<a href="../qou-f0dj/"><code>qou-f0dj</code></a>); Gemini sunset</li>
 <li>so the Phase-4 gate was the agent's own Lean + precision-gate verification</li>
 </ul>
 <p><strong>Carried onto main, deliberately visible, not absorbed:</strong></p>
 <ul>
-<li><code>qou-5wuz</code> — neither new witness records <code>q0Anchor</code>; <code>Q0_ANCHOR_MISSING</code>
+<li><a href="../qou-5wuz/"><code>qou-5wuz</code></a> — neither new witness records <code>q0Anchor</code>; <code>Q0_ANCHOR_MISSING</code>
 1892 → 1894. The branch's own defect, left open as a bean.</li>
 <li><code>check-sidecars</code> P30 — both new producers bypass <code>WitnessBuilder</code>, so they
 emit <code>PROV_MISSING</code>. Advisory, tracked.</li>
-<li><code>qou-oflu</code> — the inherited <code>kappa-shell8-excess-convention</code> float64 offender
+<li><a href="../qou-oflu/"><code>qou-oflu</code></a> — the inherited <code>kappa-shell8-excess-convention</code> float64 offender
 (25 fields). Predates the branch; still the only thing holding the §4b gate
 red repo-wide, and it kept its owner at merge time rather than acquiring one
 by proximity.</li>

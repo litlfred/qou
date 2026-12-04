@@ -1289,7 +1289,7 @@ does not exist and never did, now corrected.</li>
 <li><code>whitehead_volume_conjecture</code> — NOT a hidden defect. Docstring accurate, the
 unconditional proof is real at WhiteheadSaddleClausen.lean:731 (namespace
 QOU.Knot.WhiteheadSaddle — filename differs from namespace, which is correct,
-not a dead ref), base file is Mathlib-only, port tracked in <code>qou-1gkf</code>.</li>
+not a dead ref), base file is Mathlib-only, port tracked in <a href="../qou-1gkf/"><code>qou-1gkf</code></a>.</li>
 </ul>
 <p><strong>The 7 repeated bundles: 15 declarations, all 7 uninhabited, so all 15
 genuine.</strong> Hand-verified total now <strong>27 of 112, still 0 legitimate</strong>, which
@@ -1413,16 +1413,16 @@ functions 15, Călugăreanu 3+1 OCR. The one apparent gap is a Mathlib question
 and the corpus overstates it: <code>HasFiniteLPDuality</code> says LP duality "does not
 exist in Mathlib", but <code>ProperCone.hyperplane_separation</code> and
 <code>ProperCone.innerDual_innerDual</code> both resolve against the restored cache.</p>
-<p>Artifacts: <code>scripts/lean-context-class-inhabitation-probe.py</code> (with
-<code>--selftest</code>), <code>docs/audits/2026-08-30-context-classes-are-inhabited-by-zero.lean</code>,
-<code>docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md</code>. PR #6276.</p>
+<p>Artifacts: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-context-class-inhabitation-probe.py"><code>scripts/lean-context-class-inhabitation-probe.py</code></a> (with
+<code>--selftest</code>), <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-context-classes-are-inhabited-by-zero.lean"><code>docs/audits/2026-08-30-context-classes-are-inhabited-by-zero.lean</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md"><code>docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md</code></a>. <a href="https://github.com/litlfred/qou/pull/6276">PR #6276</a>.</p>
 <p>Floor is soft in both directions: three generator fixes moved it 15 → 25 without
 touching a class, and 54 classes remain unmeasured rather than established hard.</p>
 <hr>
 <h2>2026-08-30 (later) — hand adjudication works, and one class is FALSE</h2>
 <p>After refuting the "keep fixing the tool" route (yields 1 of 54, then 0 of 6),
 applied per-class hand construction. <strong>Floor 26 → 35</strong>, all <code>lean</code>-direct exit 0,
-in <code>docs/audits/2026-08-30-context-classes-hand-adjudicated.lean</code>.</p>
+in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-context-classes-hand-adjudicated.lean"><code>docs/audits/2026-08-30-context-classes-hand-adjudicated.lean</code></a>.</p>
 <p><strong>Rate, which matters more than the count:</strong> nine classes in ~40 min, much of
 that <code>lean</code> startup rather than thought. The remaining ~44 are <strong>hours, not the
 week</strong> the sizing audit projected.</p>
@@ -1430,7 +1430,7 @@ week</strong> the sizing audit projected.</p>
 <p><code>QOU.HadronicMass.SkeinMassRelationHolds</code> asserts
 <code>q·m_p − q⁻¹·m_n = (√q − 1/√q)·m_d</code> at the constants its own file defines.
 <strong>LHS 194.5164, RHS 195.3202 — 0.41 % apart.</strong> Refuted in Lean
-(<code>docs/audits/2026-08-30-skein-mass-relation-is-false.lean</code>).</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-skein-mass-relation-is-false.lean"><code>docs/audits/2026-08-30-skein-mass-relation-is-false.lean</code></a>).</p>
 <p><strong>Refutable is worse than vacuous.</strong> A vacuous class makes its downstream
 conditional empty; a false one makes it <em>vacuously true</em> — it proves nothing and
 would equally "prove" the negation. Two consumers, and the second is the
@@ -1452,7 +1452,7 @@ holds over the EMPTY partition set (so its <code>Z</code>/<code>N</code> paramet
 <code>DecayChannelContext</code>'s "uniqueness off the boundary variety" is discharged by
 <code>on_boundary := fun _ => True</code>. Both are §3b-cond item 5 with the constraint
 missing BETWEEN fields rather than within one — invisible to a syntactic check.</p>
-<p>PR #6276.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6276">PR #6276</a>.</p>
 <h2>2026-08-31 second tranche — items 1 and 3 closed, item 2 at A 15/15 + B 6/6</h2>
 <p>All three handed-back items worked. Two were decidable by measurement.</p>
 <ul>
@@ -1471,18 +1471,18 @@ docstring claiming a seeding property its type never mentioned.
 opposite. DecayChannel sub-claim (iii) turned out to be the IVT.</li>
 </ul>
 <p><strong>REMAINING: 46 bare projections (31 library, 15 sibling)</strong>, measured by the
-new <code>scripts/sap-projection-liveness.py</code>. It is a QUEUE, not a defect count --
+new <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sap-projection-liveness.py"><code>scripts/sap-projection-liveness.py</code></a>. It is a QUEUE, not a defect count --
 the four gate accessors in it are the <code>Group.mul_assoc</code> idiom over
 parameterised classes and were adjudicated legitimate; what those blocks
 lacked was the converse of the equivalence their .md claims, now added.</p>
 <p><strong>Two errors of mine, corrected in-branch.</strong> (1) The obvious liveness check
 ("does the name still occur?") reports 81/81 still live on a tree where nine
 were just repaired -- a repaired file keeps the name and a gutted file names
-it in the docstring. (2) <code>7e9230d39a9</code> converted 82 decls across 69 files
+it in the docstring. (2) <a href="https://github.com/litlfred/qou/commit/7e9230d39a9"><code>7e9230d39a9</code></a> converted 82 decls across 69 files
 theorem->def; I inferred that hid one from the detector and MEASURED IT FALSE
 -- the audit flags it as a def, and it is absent from the ledger because it is
 exempt. The 82 stands; the inference did not.</p>
-<h2>2026-09-03 — bucket C, first four repairs (PR #6422)</h2>
+<h2>2026-09-03 — bucket C, first four repairs (<a href="https://github.com/litlfred/qou/pull/6422">PR #6422</a>)</h2>
 <p>Four projections repaired to §1a <strong>disposition 3</strong> (name over parameters),
 never to a <code>sorry</code>: in each the claim is <strong>refutable at free data</strong>, now proved
 in-file, so a later <code>sorry</code> fails against a standing counterexample.
@@ -1497,15 +1497,15 @@ did not. Mechanism: the rename <code>claim_skein_mass_from_linking → mass_iden
 <strong>nothing</strong>: with six opaque terms the claim is the definition of an
 additive split. Both facts proved (<code>sixTermSplit_sum</code>,
 <code>not_sixTermSplit_of_independent</code>).</li>
-<li><code>nucleon_ordering_factorization</code> — <code>b67ee924e84</code> reverted the 2026-08-08
+<li><code>nucleon_ordering_factorization</code> — <a href="https://github.com/litlfred/qou/commit/b67ee924e84"><code>b67ee924e84</code></a> reverted the 2026-08-08
 fix. <strong>14 of its 15 files still project a field it added</strong> (method: field
 in the commit's <code>+</code> lines, <code>:= …field</code> in the file now). Already analysed
-under <code>qou-lo1t</code>; what is new is that they are still in that state.
+under <a href="../qou-lo1t/"><code>qou-lo1t</code></a>; what is new is that they are still in that state.
 <strong>No reliable count of false <code>sorry</code> docstrings</strong> — whole-file match says
 8 but cannot separate a live claim from a historical note; my
 docstring-scoped refinement is broken (3 projections vs 14). Upper bound.</li>
 </ul>
-<p><strong>Tooling (<code>qou-pwut</code> neighbour, not it):</strong> <code>qa-agent-entry.ts</code> hashed only a
+<p><strong>Tooling (<a href="../qou-pwut/"><code>qou-pwut</code></a> neighbour, not it):</strong> <code>qa-agent-entry.ts</code> hashed only a
 sibling <code>.lean</code>, so on <strong>180 blocks</strong> whose Lean is at the Lake path the
 <code>lean</code>/<code>lean_statement</code> keys were omitted and an agent verdict could never go
 fresh. Now delegates to <code>resolveCanonicalLean</code> + the sweep's own lexer (749/750
@@ -1572,7 +1572,7 @@ classes.</p>
 <li><strong>convention-C <code>z_C</code> live in <code>.lean</code></strong>, sqrt spelling, inside a class field
 type — <code>lean-markov-convention-audit.py</code> does NOT see it. Verified
 0.4993203341836945 at the proton pin. Flagged + labelled <code>skeinNormaliserC</code>,
-NOT migrated (re-derivation required). -> <code>qou-cds1</code></li>
+NOT migrated (re-derivation required). -> <a href="../qou-cds1/"><code>qou-cds1</code></a></li>
 <li><strong><code>qa-agent-entry.ts</code> hashed only a sibling <code>.lean</code></strong> -> on 180 blocks an
 agent verdict could never go fresh. Fixed by delegating to
 <code>resolveCanonicalLean</code>; 749/750 lexer agreement.</li>

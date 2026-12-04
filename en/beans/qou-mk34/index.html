@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T08:13:33Z">2026-11-20 08:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T10:56:30Z">2026-11-28 10:56 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Open, by six-path corpus-grep 2026-11-20</strong> (audit docs/audits/2026-11-20-mk-mpi-derivation-status.md §2, PR #8529).</p>
+<p><strong>Open, by six-path corpus-grep 2026-11-20</strong> (audit docs/audits/2026-11-20-mk-mpi-derivation-status.md §2, <a href="https://github.com/litlfred/qou/pull/8529">PR #8529</a>).</p>
 <p>What is proved (QOU.BraidKnot.MesonFusionIndexSelection, sorry-free, generic CommRing):</p>
 <ul>
 <li>qCG_unnormalised_general: [m]_q[m+d]<em>q = sum</em>{k&#x3C;m}[d+1+2k]_q for all m,d. The credited
@@ -1238,15 +1238,15 @@ readings miss by 27-89 %.</p>
 quark content s vs u/d) from which [3]_q[4]_q follows without reference to PDG. Choosing another
 pair because it fits better is forbidden (selection against target). Until closed, the row
 m_K/m_pi is not parameter-free regardless of the alpha_em sorry.</p>
-<p><strong>2026-11-27 (compute-accuracy C5, PR #9449, branch claude/mk-mpi-status-2026-11-27).</strong> Still open; label <strong>Selected</strong>.
+<p><strong>2026-11-27 (compute-accuracy C5, <a href="https://github.com/litlfred/qou/pull/9449">PR #9449</a>, branch claude/mk-mpi-status-2026-11-27).</strong> Still open; label <strong>Selected</strong>.
 New Lean <code>QOU.EightfoldWay.MesonRatioSelectionStatus</code> (generic Field, sorry-free): every function of the pion/kaon
 clasp words agrees at q = 1 (<code>clasp_reading_pion_eq_kaon</code>), so no polynomial ratio N/D with N(1) = D(1) != 0 equals
 [3]_q[4]_q as an identity in q (<code>unit_ratio_reading_ne_p34</code>). Scope (b), invariant = q=1 odd-clasp collapse vs
 [3]_1[4]_1 = 12. Does NOT exclude a chosen channel (dim_q(V2 x Sym2 W3*) = [3][4], 2026-11-24); choosing it is the
 premise this bean asks to derive. Audit docs/audits/2026-11-27-mk-mpi-selection-status.md.</p>
-<h2>2026-11-27 — option 2 (channel choice), PR #9477</h2>
+<h2>2026-11-27 — option 2 (channel choice), <a href="https://github.com/litlfred/qou/pull/9477">PR #9477</a></h2>
 <p>Channel choice does NOT select <code>[3][4]</code>. The <code>sl₂ × sl₃</code> isotypes of classical dim 12 are exactly five. The four coloured ones (<code>V₂⊗6̄</code>, <code>V₂⊗6</code>, <code>V₄⊗3̄</code>, <code>V₄⊗3</code>) all have <code>dim_q = [3][4]</code>. The colourless <code>V₁₂</code> has <code>[12]</code>. Lean: <code>MesonTwelveDimChannels</code> (sorry-free). Remaining premise: classical multiplicity 12 and a coloured channel. Still Selected. Open: derive 12 (or <code>[3][4]</code>) from a definition of K and π. The quark labels (3,3)/(3,5) supply no map to 12 in the corpus.</p>
-<h2>2026-11-27: Hecke-object route (PR #9502)</h2>
+<h2>2026-11-27: Hecke-object route (<a href="https://github.com/litlfred/qou/pull/9502">PR #9502</a>)</h2>
 <p>Carl took the recommended route. The result is a negative of scope (a), and the row stays Selected.</p>
 <ul>
 <li><strong>Clasp-word traces.</strong> On the clasp words, every block trace and every Markov trace gives a kaon/pion ratio of 1 at q=1.</li>
@@ -1256,9 +1256,9 @@ premise this bean asks to derive. Audit docs/audits/2026-11-27-mk-mpi-selection-
 </ul>
 <p>Still open: a definition of K and π in which the labels enter additively, are halved, and are then multiplied. A card for the alternatives is posted in the thread.</p>
 <ul>
-<li>2026-11-27 (PR #9502, second commit): <code>no_meson_total_ratio_twelve</code>: for labels in {3,5,7}, no ratio of label sums (max 14/6) and no ratio of label products (max 49/9) between two mesons is 12. Still open: the additive/halved/multiplied reading.</li>
+<li>2026-11-27 (<a href="https://github.com/litlfred/qou/pull/9502">PR #9502</a>, second commit): <code>no_meson_total_ratio_twelve</code>: for labels in {3,5,7}, no ratio of label sums (max 14/6) and no ratio of label products (max 49/9) between two mesons is 12. Still open: the additive/halved/multiplied reading.</li>
 </ul>
-<p>Closed post-merge: landed on <code>origin/main</code> in PR #9502 (<code>32c51829a9dc6887adc237c6d5c4eb243331cda5</code>).</p>
+<p>Closed post-merge: landed on <code>origin/main</code> in <a href="https://github.com/litlfred/qou/pull/9502">PR #9502</a> (<a href="https://github.com/litlfred/qou/commit/32c51829a9dc6887adc237c6d5c4eb243331cda5"><code>32c51829a9dc6887adc237c6d5c4eb243331cda5</code></a>).</p>
 
 
 </section>

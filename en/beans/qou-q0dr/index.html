@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-06T23:23:43Z">2026-08-06 23:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:29Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,26 +1220,26 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>q0_value_drift_audit.py classifies 1617 q0-bearing witness fields: 699 canonical (CAL-2 muon), 564 proton-pin (DOCUMENTED, legitimate -- do not touch), 329 STALE at -0.00284 ppb (2840 ppQ, ~2840x the L1 &#x3C;=1 ppQ goal), 25 unknown. The stale value 1.10997859555418057528159407960950937799328227995870 matches no documented pin; it agrees with canonical only to 12 digits, i.e. an older or looser solve. ~229 of the 329 are in computations/_deprecated. DRAIN BY RE-RUNNING PRODUCERS, never hand-edit; then --rebaseline (count must go DOWN). Also: 3 witnesses carry 1.1097090248999998962631252652499824762344360351563, a float64 value serialized to 50 dps (option-e-canonical-reeb-v5, option-e-v6-combined-canonical) -- separate float64-padding defect. Found via qou-ny4j follow-up.</p>
+<p>q0_value_drift_audit.py classifies 1617 q0-bearing witness fields: 699 canonical (CAL-2 muon), 564 proton-pin (DOCUMENTED, legitimate -- do not touch), 329 STALE at -0.00284 ppb (2840 ppQ, ~2840x the L1 &#x3C;=1 ppQ goal), 25 unknown. The stale value 1.10997859555418057528159407960950937799328227995870 matches no documented pin; it agrees with canonical only to 12 digits, i.e. an older or looser solve. ~229 of the 329 are in computations/_deprecated. DRAIN BY RE-RUNNING PRODUCERS, never hand-edit; then --rebaseline (count must go DOWN). Also: 3 witnesses carry 1.1097090248999998962631252652499824762344360351563, a float64 value serialized to 50 dps (option-e-canonical-reeb-v5, option-e-v6-combined-canonical) -- separate float64-padding defect. Found via <a href="../qou-ny4j/">qou-ny4j</a> follow-up.</p>
 <hr>
-<p><strong>ID CHANGED 2026-08-30: <code>qou-rrgk</code> -> <code>qou-q0dr</code>.</strong> This bean and
-<code>qou-rrgk--germ-viability-probe-...</code> both carried the ID <code>qou-rrgk</code>, and
+<p><strong>ID CHANGED 2026-08-30: <a href="../qou-rrgk/"><code>qou-rrgk</code></a> -> <a href="./"><code>qou-q0dr</code></a>.</strong> This bean and
+<code>qou-rrgk--germ-viability-probe-...</code> both carried the ID <a href="../qou-rrgk/"><code>qou-rrgk</code></a>, and
 <code>beans show qou-rrgk</code> resolved silently to <em>this</em> one -- so the germ bean was
-unreachable by its own ID, and a commit message citing <code>qou-rrgk</code> read as
+unreachable by its own ID, and a commit message citing <a href="../qou-rrgk/"><code>qou-rrgk</code></a> read as
 closing a q0-drain task it never touched.</p>
 <p>This bean was chosen as the rename target because its ID was cited <strong>nowhere</strong>
 outside <code>.beans/</code>, while the germ bean's is cited in four tracked files
-(<code>computations/alpha_em_germ_viability_probe.py</code>,
-<code>computations/alpha-em-germ-viability.witness.json</code>,
-<code>docs/audits/2026-08-29-alpha-em-germ-viability-live.md</code>, and a landed commit
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_em_germ_viability_probe.py"><code>computations/alpha_em_germ_viability_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-em-germ-viability.witness.json"><code>computations/alpha-em-germ-viability.witness.json</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-29-alpha-em-germ-viability-live.md"><code>docs/audits/2026-08-29-alpha-em-germ-viability-live.md</code></a>, and a landed commit
 message). Verified with <code>git grep</code> at rename time; no intra-<code>.beans/</code>
 references and no parent/child links existed either.</p>
-<p>Report and guard: bean <code>qou-ut5r</code>.</p>
-<h2>Progress Update (2026-11-16, PR #8188)</h2>
+<p>Report and guard: bean <a href="../qou-ut5r/"><code>qou-ut5r</code></a>.</p>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8188">PR #8188</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/CodataTruncationAndQ0AnchorRecentering.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/codata_truncation_and_q0_anchor_recentering_probe.py</code> and stamped witness <code>computations/probes/codata-truncation-and-q0-anchor-recentering.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 4f0055fd85b9bb82232f9b87ef757139e895bd6d</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8188"><code>litlfred/qou#8188</code></a> (<code>548ed6acbe88e5772065a0fdb4d623f3472d3430</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8188"><code>litlfred/qou#8188</code></a> (<a href="https://github.com/litlfred/qou/commit/548ed6acbe88e5772065a0fdb4d623f3472d3430"><code>548ed6acbe88e5772065a0fdb4d623f3472d3430</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

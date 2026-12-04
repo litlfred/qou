@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <code>qou-ifwe</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <a href="../qou-ifwe/"><code>qou-ifwe</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <code>qou-ifwe</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <a href="../qou-ifwe/"><code>qou-ifwe</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T14:25:21Z">2026-11-29 14:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-02T00:48:02Z">2026-12-02 00:48 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 1 closed · 0 in progress · 1 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-lwoj/">QA: rename existing MathlibExt declarations out of QOU.* namespaces into Mathlib's own</a> <code>qou-lwoj</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-lwoj/">QA: rename existing MathlibExt declarations out of QOU.* namespaces into Mathlib's own</a> <a href="../qou-lwoj/"><code>qou-lwoj</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1235,13 +1235,13 @@ details.bb-more > .bb-log-list {
 <li>MathlibExt: 290 files; 2 import QOU/QCalculus (boundary violations): MathlibExt/FiveTwoRogersReflection.lean, MathlibExt/BorelSingularity.lean.
 BASELINE: re-measure before quoting.</li>
 </ul>
-<p>Plan (waiting on owner's option pick): inventory per file first (generic vs QOU-specific, sorry status, importer count), then move sorry-free generic files in batches with deprecated aliases so downstream imports keep compiling, lean-direct verified per batch. Related: qou-w4la (push decls to generic R), qou-68a4 (boundary moves).</p>
+<p>Plan (waiting on owner's option pick): inventory per file first (generic vs QOU-specific, sorry status, importer count), then move sorry-free generic files in batches with deprecated aliases so downstream imports keep compiling, lean-direct verified per batch. Related: <a href="../qou-w4la/">qou-w4la</a> (push decls to generic R), <a href="../qou-68a4/">qou-68a4</a> (boundary moves).</p>
 <h2>2026-11-29 reconciliation with the approved layout</h2>
-<p>The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lref) keeps six Tier-B Reservoir libs. Tier-B files must NOT move into MathlibExt. Batch-1 plan withdrawn (7 of 8 files were Tier-B). Remaining scope inside the layout: (1) MathlibExt->QOU import leaks in FiveTwoRogersReflection and BorelSingularity; (2) three MathlibExt locations with two namespace styles; (3) scratch files scratch_matrix, CheckAbs, scratch_lean; (4) generic QOU/ files to the lib named in docs/audits/2026-11-24-lean-reservoir-module-map.json. Owner card posted; recommended (1)+(3) first.</p>
+<p>The two-tier layout (owner 2026-11-23, bean <a href="../qou-lnkg/">qou-lnkg</a>, landed <a href="https://github.com/litlfred/qou/pull/9364">PR #9364</a> via <a href="../qou-lref/">qou-lref</a>) keeps six Tier-B Reservoir libs. Tier-B files must NOT move into MathlibExt. Batch-1 plan withdrawn (7 of 8 files were Tier-B). Remaining scope inside the layout: (1) MathlibExt->QOU import leaks in FiveTwoRogersReflection and BorelSingularity; (2) three MathlibExt locations with two namespace styles; (3) scratch files scratch_matrix, CheckAbs, scratch_lean; (4) generic QOU/ files to the lib named in docs/audits/2026-11-24-lean-reservoir-module-map.json. Owner card posted; recommended (1)+(3) first.</p>
 <h2>2026-11-29 progress (owner chose option C: A, B, then QOU/ files by map)</h2>
 <ul>
 <li>
-<p>A done: PR #10386 (issue #10383). Moved BorelSingularity, FiveTwoRogersReflection, FiveTwoAbelFiveTerm to QOU/Transcendental/MathlibExt; scratch files to the fsh-guts branch. Lean-direct 81/81 ok.</p>
+<p>A done: <a href="https://github.com/litlfred/qou/pull/10386">PR #10386</a> (<a href="https://github.com/litlfred/qou/issues/10383">issue #10383</a>). Moved BorelSingularity, FiveTwoRogersReflection, FiveTwoAbelFiveTerm to QOU/Transcendental/MathlibExt; scratch files to the fsh-guts branch. Lean-direct 81/81 ok.</p>
 </li>
 <li>
 <p>B: QOU/MathlibExt/{PL,OctonionDerivations} are compat shims, not misplaced (moving them would leak). Remaining naming question on an owner card: 285/342 files, 3955 decls in QOU.* namespaces.</p>
@@ -1250,15 +1250,15 @@ BASELINE: re-measure before quoting.</li>
 <p>C: the 2026-11-24 module map is fully applied (0 modules still at an old path the map moves). 64 pure-math files sit in lib QOU by that map; moving them needs a new classification (owner call).</p>
 </li>
 <li>
-<p><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <code>qou-b86f</code> onto unified milestone <strong><code>qou-ifwe</code></strong>.</p>
+<p><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <a href="../qou-b86f/"><code>qou-b86f</code></a> onto unified milestone <strong><a href="../qou-ifwe/"><code>qou-ifwe</code></a></strong>.</p>
 </li>
 </ul>
 
 <div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (2)</h2><ul class="bb-log-list"><li class="bb-log-item"><ul>
-<li><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage (excluding qou-lwoj):</strong> no new movable item found beyond what is recorded. A and the module-map pass are done; the 64 pure-math files in lib QOU still need the owner's classification call (card already posted 2026-11-29). New generic work from this session lands directly in MathlibExt with Mathlib-style namespaces (MathlibExt/HurwitzExpLog.lean, extending HurwitzSeries). Waiting on owner.</li>
+<li><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw), triage (excluding <a href="../qou-lwoj/">qou-lwoj</a>):</strong> no new movable item found beyond what is recorded. A and the module-map pass are done; the 64 pure-math files in lib QOU still need the owner's classification call (card already posted 2026-11-29). New generic work from this session lands directly in MathlibExt with Mathlib-style namespaces (MathlibExt/HurwitzExpLog.lean, extending HurwitzSeries). Waiting on owner.</li>
 </ul>
 </li><li class="bb-log-item"><ul>
-<li><strong>2026-12-02T00:43Z (<code>merge-steward</code>):</strong> Landed <strong><code>PR #10826</code></strong> (Owner Ruling Option 1 on <code>folio/pl-knot-topology/</code>: exported to standalone branch <code>origin/claude/mathlib-contrib-pl-knot-topology-export-20261201</code> @ <code>c2703127237a</code>, removed from <code>folio/folio.ts</code> &#x26; <code>folio/</code>, and added <code>reidemeister1932</code> + <code>alexander1923</code> primary-source citations in <code>rem:mathlib-upstreaming-laurent-pl-links</code>, <code>26c1010e6564</code> -> <strong><code>8b893d6f553705139c2dedadba6e3a508079e2cb</code></strong>, <code>rebase</code>, <code>run-validate.ts</code>, <code>negative-voice-audience-audit.ts</code> &#x26; <code>merge:guard 10826</code> <code>PASS</code>).</li>
+<li><strong>2026-12-02T00:43Z (<code>merge-steward</code>):</strong> Landed <strong><a href="https://github.com/litlfred/qou/pull/10826"><code>PR #10826</code></a></strong> (Owner Ruling Option 1 on <code>folio/pl-knot-topology/</code>: exported to standalone branch <code>origin/claude/mathlib-contrib-pl-knot-topology-export-20261201</code> @ <a href="https://github.com/litlfred/qou/commit/c2703127237a"><code>c2703127237a</code></a>, removed from <a href="https://github.com/litlfred/qou/blob/HEAD/folio/folio.ts"><code>folio/folio.ts</code></a> &#x26; <code>folio/</code>, and added <code>reidemeister1932</code> + <code>alexander1923</code> primary-source citations in <code>rem:mathlib-upstreaming-laurent-pl-links</code>, <a href="https://github.com/litlfred/qou/commit/26c1010e6564"><code>26c1010e6564</code></a> -> <strong><a href="https://github.com/litlfred/qou/commit/8b893d6f553705139c2dedadba6e3a508079e2cb"><code>8b893d6f553705139c2dedadba6e3a508079e2cb</code></a></strong>, <code>rebase</code>, <code>run-validate.ts</code>, <code>negative-voice-audience-audit.ts</code> &#x26; <code>merge:guard 10826</code> <code>PASS</code>).</li>
 </ul>
 </li></ul></div>
 </section>

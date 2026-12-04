@@ -1184,7 +1184,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1210,7 +1210,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T08:24:51Z">2026-11-15 08:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1219,21 +1219,21 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qs2u/">Test: chirality unit u in S^2 is the photon polarization point [v1:v2]</a> <code>qou-qs2u</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qs2u/">Test: chirality unit u in S^2 is the photon polarization point [v1:v2]</a> <a href="../qou-qs2u/"><code>qou-qs2u</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>From qou-qs2u (owner D1), PR #7825, QOU/StandardModel/PolarizationActionHecke.lean. Proved: SU(2) acts transitively on orthogonal polarization pairs (cone, orth_pair_eq_leftMul_std). Conjugation in the (2,1) block of H3 is an inner automorphism preserving the Hecke and braid relations, and moves the q/-q^-1 eigenline pair of ONE letter to any pair. But generators attached to (v, v-perp) commute (eigenAxis_commute), sigma0 and sigma1 do not (s_noncomm), so no automorphism sends (sigma0,sigma1) to an orthogonal pair (no_automorphism_to_orthogonal_pair, scope (b) given the modelling step). Their q-lines sit at Bloch cos = -(q^4+1)/(q^2+1)^2 (120 deg at q=1). The linear mix a sigma0 + b sigma1 satisfies the Hecke quadratic only for (1,0),(0,1) (L+-/L- coefficients force ab=0). OPEN: the BW block's 'horizontal/vertical = sigma0/sigma1' reading has no derivation; the derivable polarization pair is the L/R eigenline pair of a single letter.</p>
-<h2>Progress (PR #8443)</h2>
+<p>From <a href="../qou-qs2u/">qou-qs2u</a> (owner D1), <a href="https://github.com/litlfred/qou/pull/7825">PR #7825</a>, QOU/StandardModel/PolarizationActionHecke.lean. Proved: SU(2) acts transitively on orthogonal polarization pairs (cone, orth_pair_eq_leftMul_std). Conjugation in the (2,1) block of H3 is an inner automorphism preserving the Hecke and braid relations, and moves the q/-q^-1 eigenline pair of ONE letter to any pair. But generators attached to (v, v-perp) commute (eigenAxis_commute), sigma0 and sigma1 do not (s_noncomm), so no automorphism sends (sigma0,sigma1) to an orthogonal pair (no_automorphism_to_orthogonal_pair, scope (b) given the modelling step). Their q-lines sit at Bloch cos = -(q^4+1)/(q^2+1)^2 (120 deg at q=1). The linear mix a sigma0 + b sigma1 satisfies the Hecke quadratic only for (1,0),(0,1) (L+-/L- coefficients force ab=0). OPEN: the BW block's 'horizontal/vertical = sigma0/sigma1' reading has no derivation; the derivable polarization pair is the L/R eigenline pair of a single letter.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8443">PR #8443</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityReadoutPartitionWeightBraidedTraceSurfaceGenusPolarizationPair.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json</code> (<code>Commit 1</code> = <code>76eb5ed3bb589e3c0713062c1916ff3df6e16b60</code>, <code>HEAD</code> = <code>bd4d50a998e0b0519e966f309ff7ef17c810abac</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/76eb5ed3bb589e3c0713062c1916ff3df6e16b60"><code>76eb5ed3bb589e3c0713062c1916ff3df6e16b60</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/bd4d50a998e0b0519e966f309ff7ef17c810abac"><code>bd4d50a998e0b0519e966f309ff7ef17c810abac</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8443, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8443">#8443</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

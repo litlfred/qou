@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T17:40:00Z">2026-08-08 17:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,28 +1220,28 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>1 of 1 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hqzr/">H4-2: Fubini reduction — hypVolume(chimney) = base lintegral of the fibre mass</a> <code>qou-hqzr</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hqzr/">H4-2: Fubini reduction — hypVolume(chimney) = base lintegral of the fibre mass</a> <a href="../qou-hqzr/"><code>qou-hqzr</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The hard tier of <code>qou-5gai</code>, and the same statement as <code>qou-idvt</code> <strong>T2</strong>:</p>
+<p>The hard tier of <a href="../qou-5gai/"><code>qou-5gai</code></a>, and the same statement as <a href="../qou-idvt/"><code>qou-idvt</code></a> <strong>T2</strong>:</p>
 <pre><code>hypVolume (idealTetrahedron α β γ)  =  Λ(α) + Λ(β) + Λ(γ)
 </code></pre>
 <p><strong>Honest scale estimate: this is a multi-week formalization, not a session.</strong>
 It is recorded decomposed so it can be attacked incrementally, and so a future
-agent does not re-derive the decomposition. <code>qou-7y3g</code> already judged it
+agent does not re-derive the decomposition. <a href="../qou-7y3g/"><code>qou-7y3g</code></a> already judged it
 "infra-scale, not a session-scale task" — that judgement stands and this bean
 does not contradict it; it only makes the steps explicit.</p>
 <h2>Why it is worth doing at all</h2>
-<p>The <strong>whole right-hand side already exists, sorry-free</strong>. T3/T4 (PR #4773) proved
+<p>The <strong>whole right-hand side already exists, sorry-free</strong>. T3/T4 (<a href="https://github.com/litlfred/qou/pull/4773">PR #4773</a>) proved
 strict concavity of the Λ-sum on the angle simplex, that the regular triple is
 its unique maximiser, and that the maximum value is exactly <code>Cl₂(π/3)</code>. Every one
 of those is currently labelled <strong>analytic</strong>, and each becomes the corresponding
 <strong>geometric</strong> theorem the moment H4 lands — including Milnor's "the regular ideal
-tetrahedron maximises volume" and the <code>V_tet</code> half of <code>qou-7y3g</code>. H4 is the
+tetrahedron maximises volume" and the <code>V_tet</code> half of <a href="../qou-7y3g/"><code>qou-7y3g</code></a>. H4 is the
 single hinge converting a finished analytic package into geometry.</p>
 <h2>Decomposition</h2>
-<p><strong>H4-1 — the vertical integral. DONE (PR #4773).</strong>
+<p><strong>H4-1 — the vertical integral. DONE (<a href="https://github.com/litlfred/qou/pull/4773">PR #4773</a>).</strong>
 <code>∫_{z₀}^{∞} z^{-3} dz = 1/(2z₀²)</code>, and at the hemisphere height
 <code>z₀ = √(R²−d²)</code> the fibre contributes <code>1/(2(R²−d²))</code>.
 <code>QOU.Archimedean.HyperbolicVolume.integral_Ioi_rpow_neg_three</code> /
@@ -1264,7 +1264,7 @@ region definition right) plus one genuine bridge: <code>hypVolume</code> is an <
 substituted.</p>
 </blockquote>
 <blockquote>
-<p><strong>H4-2 is DONE (2026-08-08, sorry-free) — bean <code>qou-hqzr</code>.</strong> Both predicted
+<p><strong>H4-2 is DONE (2026-08-08, sorry-free) — bean <a href="../qou-hqzr/"><code>qou-hqzr</code></a>.</strong> Both predicted
 costs were real and neither was larger than predicted (the Pi/Prod split is
 one measure-preserving definition; the <code>∫⁻</code>/<code>∫</code> bridge goes through
 <code>ofReal_integral_eq_lintegral_ofReal</code> on H4-1's integrability). <strong>One finding
@@ -1284,7 +1284,7 @@ pieces integrates to half a Lobachevsky value. Uses T1's
 <code>hasDerivAt_Lob : Λ' = −log(2 sin t)</code> as the antiderivative — already in the
 tree, which is the one piece of luck here.</p>
 <blockquote>
-<p><strong>H4-4 is DONE (2026-08-09, sorry-free) — PR #4842</strong>, in the 1-D form the base
+<p><strong>H4-4 is DONE (2026-08-09, sorry-free) — <a href="https://github.com/litlfred/qou/pull/4842">PR #4842</a></strong>, in the 1-D form the base
 integral reduces to after the elementary radial integration:
 <code>∫₀^ψ −¼·log((cos²φ − cos²ψ)/cos²φ) dφ = ½Λ(ψ)</code> for <code>0 &#x3C; ψ &#x3C; π/2</code>
 (<code>integral_orthoscheme</code>, file <code>QOU/Archimedean/OrthoschemeBaseIntegral.lean</code>).
@@ -1311,7 +1311,7 @@ factor of 2 in the <code>Λ' = −log(2 sin)</code> normalization would leave a 
 </ol>
 </blockquote>
 <blockquote>
-<p><strong>H4-3 is DONE (2026-08-09, sorry-free) — PR #4842</strong>, file
+<p><strong>H4-3 is DONE (2026-08-09, sorry-free) — <a href="https://github.com/litlfred/qou/pull/4842">PR #4842</a></strong>, file
 <code>QOU/Archimedean/OrthoschemePolarReduction.lean</code>. All three predicted costs
 were real and none larger than predicted: the polar description of the
 triangle, the radial integral, and a second <code>∫⁻</code>/<code>∫</code> bridge.</p>
@@ -1361,8 +1361,8 @@ go wrong (obtuse triangles put the circumcentre outside <code>T</code>, and the
 corresponding piece enters with a <strong>minus</strong> sign — Milnor handles this by signed
 areas; do not assume the acute case is general).</p>
 <blockquote>
-<p><strong>H4-5b + H4-5c-i are DONE (2026-08-09, sorry-free) — PR #4864</strong>, which also
-carries #4842's five tiers forward onto current <code>main</code> (they had drifted ~388
+<p><strong>H4-5b + H4-5c-i are DONE (2026-08-09, sorry-free) — <a href="https://github.com/litlfred/qou/pull/4864">PR #4864</a></strong>, which also
+carries <a href="https://github.com/litlfred/qou/issues/4842">#4842</a>'s five tiers forward onto current <code>main</code> (they had drifted ~388
 commits behind). Files
 <a href="../folio/quantum-observable-universe/lean/QOU/Archimedean/OrthoschemeWedgePair.lean"><code>OrthoschemeWedgePair.lean</code></a>
 and
@@ -1396,7 +1396,7 @@ infrastructure step:</p>
 <tr>
 <td><strong>H4-5c-ii(b)</strong> the TILING</td>
 <td><code>milnorWedges =ᵐ</code> the inscribed triangle</td>
-<td>✅ <strong>(PR #4883)</strong></td>
+<td>✅ <strong>(<a href="https://github.com/litlfred/qou/pull/4883">PR #4883</a>)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1452,7 +1452,7 @@ true, not hunting a sign error.</p>
 </blockquote>
 <blockquote>
 <p><strong>🟩 The obtuse case is a scope-(a) worry about the ARGUMENT, not the
-STATEMENT (settled numerically 2026-08-09, PR #4864).</strong> This bean and its
+STATEMENT (settled numerically 2026-08-09, <a href="https://github.com/litlfred/qou/pull/4864">PR #4864</a>).</strong> This bean and its
 siblings have repeatedly flagged the obtuse case as "the place to go wrong"
 in wording that reads as though the <em>identity</em> were acute-only. <strong>It is not.</strong>
 Probe
@@ -1524,7 +1524,7 @@ chord lines each and strictly inside the third (0 violations / 300 triangles);
 and <code>milnorWedges</code> vs the half-plane triple agree at the <strong>set</strong> level on
 59 999 interior grid points across 40 random acute triangles (0 mismatches),
 with 0 all-same-sign occurrences in 200 000 draws.</p>
-<p><strong>H4-5c-ii(b) LANDED (2026-08-09, sorry-free) — PR #4883</strong>, file
+<p><strong>H4-5c-ii(b) LANDED (2026-08-09, sorry-free) — <a href="https://github.com/litlfred/qou/pull/4883">PR #4883</a></strong>, file
 <a href="../folio/quantum-observable-universe/lean/QOU/Archimedean/OrthoschemeTiling.lean"><code>OrthoschemeTiling.lean</code></a>.
 22 declarations, <code>#print axioms</code> clean on every one. <strong>The H4 tier's target
 is now a statement about a triangle:</strong></p>
@@ -1538,7 +1538,7 @@ straight from membership, so a degenerate <code>R</code> makes the wedge empty a
 statement vacuous rather than false — the same strengthening H4-5b made for
 <code>wedge_subset_disk</code>. Do not add the hypothesis back.</li>
 <li><strong>The a.e. form of H4-2 is what gets spent here.</strong> <code>hypVolume_chimney_of_ae_lt</code>,
-not the pointwise <code>_of_subset_disk</code> — exactly as <code>qou-hqzr</code> predicted when
+not the pointwise <code>_of_subset_disk</code> — exactly as <a href="../qou-hqzr/"><code>qou-hqzr</code></a> predicted when
 it noted the inscribed triangle has its three vertices ON the circle where
 the fibre mass is <code>⊤</code>. The prediction was correct and cost nothing extra.</li>
 <li><strong><code>Measure.addHaar_submodule</code> is the right shelf for the null lines</strong> —
@@ -1546,7 +1546,7 @@ each edge line is <code>LinearMap.ker</code> of a nonzero functional, and <code>
 witnessed by <code>(−sin φ, cos φ) ↦ 1</code>. Do not go looking for a graph-of-a-
 function or a Fubini-slice argument.</li>
 <li><strong><code>precision-gates.sh</code> does not exist on this branch's base.</strong> It is on
-<code>main</code> but postdates #4864's base commit; it had to be run from
+<code>main</code> but postdates <a href="https://github.com/litlfred/qou/issues/4864">#4864</a>'s base commit; it had to be run from
 <code>git show origin/main:scripts/precision-gates.sh</code>. Its red (raw-float64,
 39 new dirty witnesses) is <strong>entirely pre-existing</strong> and does not implicate
 the new probe or witness — checked by name. A later rebase onto current
@@ -1562,7 +1562,7 @@ half-plane triple to <em>the</em> triangle with those vertices. A full
 </blockquote>
 <h2>Prerequisites still open</h2>
 <ul>
-<li><strong>H2</strong> (<code>qou-5gai</code>) — the invariances. Strictly speaking H4 can be <em>stated</em>
+<li><strong>H2</strong> (<a href="../qou-5gai/"><code>qou-5gai</code></a>) — the invariances. Strictly speaking H4 can be <em>stated</em>
 without H2, but until dilation-invariance is proved the object has no claim to
 the name "hyperbolic", so H4 without H2 would prove a statement about
 <code>dx dy dz/z³</code> and not about hyperbolic volume.</li>
@@ -1571,7 +1571,7 @@ the name "hyperbolic", so H4 without H2 would prove a statement about
 </ul>
 <h2>GUARD (inherited, and it is the point)</h2>
 <p>Do <strong>NOT</strong> axiomatise H4 as a Lean class and consume it downstream — that is the
-laundering AGENTS.md forbids, and <code>qou-7y3g</code> names it explicitly. Until H4 is
+laundering AGENTS.md forbids, and <a href="../qou-7y3g/"><code>qou-7y3g</code></a> names it explicitly. Until H4 is
 proved: <code>volChart</code> stays <strong>defined</strong> as the Λ-sum and labelled analytic;
 <code>Vol(4₁) = 2·V_tet</code> stays <strong>numerical, labelled numerical</strong>. A tier that cannot
 be closed gets a bean, not a <code>sorry</code>.</p>
@@ -1616,7 +1616,7 @@ already in the tree:</p>
 multiplication identity <code>Λ(nθ) = n Σ_{k mod n} Λ(θ + kπ/n)</code> is NOT proved — only
 the <code>n=2</code> case the volume proof consumes. General case still open here.</p>
 <p><strong>3. The AFP Poincaré Disc entry has NO volume theory — checked, not assumed.</strong>
-Source extracted from <code>library/afp-Poincare_Disc-current.tar.gz</code>: 11 theory
+Source extracted from <a href="https://github.com/litlfred/qou/blob/HEAD/library/afp-Poincare_Disc-current.tar.gz"><code>library/afp-Poincare_Disc-current.tar.gz</code></a>: 11 theory
 files, <strong>11 289 lines</strong>, and <strong>0 hits</strong> for <code>volume</code> / <code>area</code> / <code>lebesgue</code> /
 <code>integral</code>. Its sections are h-lines, h-distance, h-betweenness, h-circles,
 h-perpendicularity, Tarski axioms — a <strong>synthetic</strong> development in the
@@ -1654,7 +1654,7 @@ not copy an unverified DOI into the bibliography.</p>
 <tbody>
 <tr>
 <td><strong>Milnor 1982</strong>, <em>Hyperbolic geometry: the first 150 years</em>, Bull. AMS 6(1):9–24</td>
-<td>THE source for <code>Λ</code>, the ideal-simplex volume, and the regular-maximiser theorem. The proof to follow for H4-3..H4-5. <strong>[verified]</strong> — added to <code>references.ts</code> as <code>milnor1982</code> in PR #4773</td>
+<td>THE source for <code>Λ</code>, the ideal-simplex volume, and the regular-maximiser theorem. The proof to follow for H4-3..H4-5. <strong>[verified]</strong> — added to <code>references.ts</code> as <code>milnor1982</code> in <a href="https://github.com/litlfred/qou/pull/4773">PR #4773</a></td>
 <td><a href="https://doi.org/10.1090/S0273-0979-1982-14958-8">https://doi.org/10.1090/S0273-0979-1982-14958-8</a> · <a href="https://projecteuclid.org/journals/bulletin-of-the-american-mathematical-society-new-series/volume-6/issue-1/Hyperbolic-geometry-The-first-150-years/bams/1183548588.full">Project Euclid, open</a></td>
 </tr>
 <tr>
@@ -1695,15 +1695,15 @@ convention) before writing any Lean. The paper-search MCP returned empty for
 every query this session — likely firewalled — so these need fetching by hand.</p>
 <h2>Links</h2>
 <ul>
-<li><code>qou-5gai</code> — the H1–H5 EPIC this is H4 of</li>
-<li><code>qou-idvt</code> T2 — the same statement from the ideal-tetrahedron side</li>
-<li><code>qou-7y3g</code> — consumer; <code>Vol(4₁)=2·V_tet</code> stays numerical until this lands</li>
-<li><code>qou-krvm</code> (iv) — consumer, via H5</li>
+<li><a href="../qou-5gai/"><code>qou-5gai</code></a> — the H1–H5 EPIC this is H4 of</li>
+<li><a href="../qou-idvt/"><code>qou-idvt</code></a> T2 — the same statement from the ideal-tetrahedron side</li>
+<li><a href="../qou-7y3g/"><code>qou-7y3g</code></a> — consumer; <code>Vol(4₁)=2·V_tet</code> stays numerical until this lands</li>
+<li><a href="../qou-krvm/"><code>qou-krvm</code></a> (iv) — consumer, via H5</li>
 </ul>
 <p>── UNBLOCK 2026-09-03: the source the bean wanted IS in the library ──</p>
 <p>The bean's 'what I actually want first' — Milnor Ch.7 full text for the
 obtuse-triangle sign convention, thought firewalled — is HELD:
-<code>library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md"><code>library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md</code></a>
 (pp. 10-12), found via corpus-grep path 5. Milnor's <em>Hyperbolic geometry: the
 first 150 years</em>, Lemma 2 = exactly our target: ideal 3-simplex with dihedral
 angles α,β,γ at a vertex, α+β+γ=π, volume = Ji(α)+Ji(β)+Ji(γ) (Ji = our Lob).
@@ -1717,7 +1717,7 @@ triangles... (The case of an obtuse angle can be handled by <em>a similar argume
 or by analytic continuation</em>.)' So Milnor gives TWO routes, and does not spell
 out a signed-subdivision sign convention — the 'similar argument' is left to the
 reader; the clean route is <strong>analytic continuation</strong>.</p>
-<p><strong>LANDED this session (PR #6045, merged e711d1fb1):</strong> the analytic prerequisites
+<p><strong>LANDED this session (<a href="https://github.com/litlfred/qou/pull/6045">PR #6045</a>, merged e711d1fb1):</strong> the analytic prerequisites
 for the obtuse case, in QOU/Archimedean/IdealTetObtuseReduction.lean, sorry-free:</p>
 <ul>
 <li>at_most_one_obtuse; third_angle_acute_of_obtuse (γ≥π/2 ⟹ α+β≤π/2);</li>
@@ -1755,7 +1755,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <li>Corpus HAS <code>BlochWigner_lob z = Im (cLiTwoExt z) + log‖z‖·arg(1−z)</code> (BlochWignerLobachevsky.lean:441); on ‖z‖=1 the log term vanishes ⇒ clean <code>Im cLiTwoExt</code>.</li>
 <li>BUT ComplexDilogBridge proves cLiTwo analyticity only LOCALLY on <code>Metric.ball (1/2) (1/2)</code>. The arc e^{iθ}, θ∈(0,π) (upper unit circle) is NOT in that ball. Extending cLiTwoExt analyticity to a nbhd of the upper unit circle (minus the z=1 branch point) is itself a multi-step build, plus the angle-side identity Lob θ = BlochWigner_lob(e^{iθ}).</li>
 </ul>
-<p>Corpus DOES have (usable inputs, not the assembly): hasDerivAt_Lob, hasDerivAt_neg_log_two_sin, deriv_deriv_Lob (LobachevskyDerivative.lean); Cl_2 defn+boundary+continuous_Cl_2 (ClausenFunctionMathlibFiller.lean); cLiTwo + local reflection via identity theorem (ComplexDilogBridge.lean, sorry-free, qou-gkco).</p>
+<p>Corpus DOES have (usable inputs, not the assembly): hasDerivAt_Lob, hasDerivAt_neg_log_two_sin, deriv_deriv_Lob (LobachevskyDerivative.lean); Cl_2 defn+boundary+continuous_Cl_2 (ClausenFunctionMathlibFiller.lean); cLiTwo + local reflection via identity theorem (ComplexDilogBridge.lean, sorry-free, <a href="../qou-gkco/">qou-gkco</a>).</p>
 <p>Conclusion: step 1 is genuinely multi-session, matching the plan's 'short but needs Cl₂ analyticity' note — the 'short' was optimistic. Recommend either (a) build the antiderivative-of-analytic Mathlib filler as a standalone reusable lemma first, or (b) extend cLiTwo analyticity to the upper unit circle. Step 2 (base integral analytic in (α,β)) remains the multi-session core regardless.</p>
 <h2>Step 1a LANDED — Λ' analytic on (0,π) (2026-09-04, session lean-qa-backlog)</h2>
 <p>New file QOU/Archimedean/LobachevskyDerivativeAnalytic.lean, lean-direct exit 0, all decls [propext, Classical.choice, Quot.sound]:</p>
@@ -1771,7 +1771,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <li>Step 3: Mathlib identity theorem (AnalyticOnNhd.eqOn) to glue acute->whole simplex.</li>
 </ul>
 <h2>Step-1 closure confirmed multi-session (2026-09-04, grep of main @480d030f937)</h2>
-<p>Step 1a (Λ' analytic on (0,π)) is LANDED on main (PR #6621, LobachevskyDerivativeAnalytic.lean). The CLOSURE — Λ itself analytic — is confirmed a genuine Mathlib-gap keystone, not a bounded win. Grepped Mathlib v4.24.0 + corpus:</p>
+<p>Step 1a (Λ' analytic on (0,π)) is LANDED on main (<a href="https://github.com/litlfred/qou/pull/6621">PR #6621</a>, LobachevskyDerivativeAnalytic.lean). The CLOSURE — Λ itself analytic — is confirmed a genuine Mathlib-gap keystone, not a bounded win. Grepped Mathlib v4.24.0 + corpus:</p>
 <ul>
 <li>NO primitive/antiderivative-of-analytic lemma in Mathlib/Analysis (only the forward AnalyticOnNhd.deriv).</li>
 <li>NO Clausen/polylog/dilog analyticity in Mathlib (only Integrals/LogTrigonometric.lean, unrelated).</li>
@@ -1798,7 +1798,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <p><strong>Both earlier notes in this bean are superseded</strong>, in opposite ways: the first ("step 1 genuinely multi-session") undercounted what the corpus held; the second ("confirmed Mathlib-gap keystone") repeated that undercount after a grep that searched Mathlib and <code>ComplexDilogBridge</code> but not <code>MathlibExt/ComplexDilogarithmDeriv</code>. The generalisable lesson is the corpus-grep one: <strong>a clean grep of the file you expect the result in is not evidence the corpus lacks it.</strong></p>
 <p><strong>Implications.</strong></p>
 <ul>
-<li>Step 1 is off the critical path. <code>LobachevskyDerivativeAnalytic.lean</code> (step 1a, PR #6621) is still a correct standalone <code>Λ'</code> statement but is no longer needed for the obtuse route; its header said "step 1 is not closed here … Mathlib has no antiderivative lemma", which is now misleading, and is corrected in the same PR.</li>
+<li>Step 1 is off the critical path. <code>LobachevskyDerivativeAnalytic.lean</code> (step 1a, <a href="https://github.com/litlfred/qou/pull/6621">PR #6621</a>) is still a correct standalone <code>Λ'</code> statement but is no longer needed for the obtuse route; its header said "step 1 is not closed here … Mathlib has no antiderivative lemma", which is now misleading, and is corrected in the same PR.</li>
 <li>The antiderivative-of-analytic Mathlib filler is <strong>not</strong> built and is no longer recommended as this bean's keystone. It would still be reusable infra if some other item wants it — but nothing here does.</li>
 <li>The obtuse ideal-tetrahedron volume identity is <strong>NOT</strong> proved. Nothing about the volume is asserted.</li>
 </ul>
@@ -1823,7 +1823,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <li>The corpus's one genuinely <em>parametric</em> integral, <code>integral_orthoscheme</code> (<code>OrthoschemeBaseIntegral.lean:260</code>), has <code>ψ</code> in both the limit and the integrand — the right shape — but is <code>ψ &#x3C; π/2</code>-only and <strong>cannot</strong> be the continuation carrier: for <code>ψ > π/2</code>, <code>cos²φ − cos²ψ</code> changes sign inside the range and the <code>log</code> is undefined. The one usable parametric integral is exactly the piece that dies at the obtuse boundary.</li>
 </ul>
 <h3>The technique is NOT a Mathlib gap — do not re-measure it as one</h3>
-<p>The corpus already runs the complete route end to end, sorry-free, in <code>QOU/MathlibExt/</code> (bean <code>qou-clx8</code>, completed): <code>hasDerivAt_cLiTwoExt</code> (<code>ComplexDilogarithmDeriv.lean:149</code>, via <code>intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le</code>) → <code>differentiableOn_cLiTwoExt</code> (<code>:240</code>) → <code>analyticOnNhd_cLiTwoExt</code> (<code>:248</code>) → identity theorem (<code>ComplexDilogarithmUnique.lean:85</code> <code>starConvex_zero_notCut</code> → <code>:108</code> <code>isPreconnected_notCut</code> → <code>:124/:151</code>). Mathlib carries an independent worked template of the identical four-step pattern in <code>Probability/Moments/ComplexMGF.lean:165,173,180,277</code>. <strong>The gap is the object's shape, not the machinery.</strong></p>
+<p>The corpus already runs the complete route end to end, sorry-free, in <code>QOU/MathlibExt/</code> (bean <a href="../qou-clx8/"><code>qou-clx8</code></a>, completed): <code>hasDerivAt_cLiTwoExt</code> (<code>ComplexDilogarithmDeriv.lean:149</code>, via <code>intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le</code>) → <code>differentiableOn_cLiTwoExt</code> (<code>:240</code>) → <code>analyticOnNhd_cLiTwoExt</code> (<code>:248</code>) → identity theorem (<code>ComplexDilogarithmUnique.lean:85</code> <code>starConvex_zero_notCut</code> → <code>:108</code> <code>isPreconnected_notCut</code> → <code>:124/:151</code>). Mathlib carries an independent worked template of the identical four-step pattern in <code>Probability/Moments/ComplexMGF.lean:165,173,180,277</code>. <strong>The gap is the object's shape, not the machinery.</strong></p>
 <h3>LANDED: the RHS half of steps 2+3 is now closed</h3>
 <p><code>QOU/Archimedean/TetVolAnalytic.lean</code> (new), lean-direct exit 0, all four <code>[propext, Classical.choice, Quot.sound]</code>, no sorry:</p>
 <ul>
@@ -1838,12 +1838,12 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <p><strong>So steps 1+2+3 complete would give "the base integral over <code>inscribedTriangle</code> equals the Λ-sum on the whole simplex" and still NOT "the obtuse ideal tetrahedron's volume is the Λ-sum".</strong> The region-equals-chimney bridge is a <strong>set equality</strong>, which analytic continuation cannot touch. That is a second continuation problem the three-step plan does not account for.</p>
 <h3>🛑 RE-SCOPING THE SIGNED-SUBDIVISION FORECLOSURE (line ~482)</h3>
 <p>This bean states <em>"The signed-subdivision route is NOT needed and should not be attempted"</em>. Under the AGENTS.md (a)/(b) rule that is <strong>scope-(b) language with only scope-(a) support</strong>: its whole basis is that Milnor offers analytic continuation as an alternative, which is a fact about Milnor's paper, not a proved invariant about this formalization. <strong>Re-scoped to (a):</strong> <em>the signed-subdivision argument is not the only available route, and the analytic route avoids its sign convention.</em> No invariant forbids it.</p>
-<p>Measured, the signed route now looks <strong>cheaper</strong>, not dearer: <code>lob_sum_eq_reflected</code> (<code>IdealTetObtuseReduction.lean:82</code>, sorry-free, PR #6045) already gives the Λ-side signed form with all arguments in <code>(0,π/2]</code>; the geometric side needs one further a.e. set identity of exactly the kind <code>milnorWedges_ae_eq_inscribedTriangle</code> (<code>OrthoschemeTiling.lean:402</code>) already is, reusing <code>chordHalfplane</code>, <code>wedgeAt</code>, <code>rotL</code>, <code>perp_sign_relation</code> and the <code>Measure.addHaar_submodule</code> null-line trick — all in the tree. Whereas the analytic route needs an object (real-analyticity of a domain-parametrised 2-D <code>lintegral</code>) that exists nowhere in Mathlib or the corpus, <strong>and</strong> still leaves gate 4 standing.</p>
+<p>Measured, the signed route now looks <strong>cheaper</strong>, not dearer: <code>lob_sum_eq_reflected</code> (<code>IdealTetObtuseReduction.lean:82</code>, sorry-free, <a href="https://github.com/litlfred/qou/pull/6045">PR #6045</a>) already gives the Λ-side signed form with all arguments in <code>(0,π/2]</code>; the geometric side needs one further a.e. set identity of exactly the kind <code>milnorWedges_ae_eq_inscribedTriangle</code> (<code>OrthoschemeTiling.lean:402</code>) already is, reusing <code>chordHalfplane</code>, <code>wedgeAt</code>, <code>rotL</code>, <code>perp_sign_relation</code> and the <code>Measure.addHaar_submodule</code> null-line trick — all in the tree. Whereas the analytic route needs an object (real-analyticity of a domain-parametrised 2-D <code>lintegral</code>) that exists nowhere in Mathlib or the corpus, <strong>and</strong> still leaves gate 4 standing.</p>
 <p>Note also that <code>IdealTetObtuseReduction.lean</code>'s header is stale — it still names "signed geometry" as the remaining step, written before this bean's analytic-continuation recommendation.</p>
 <h3>What Milnor actually says (library path 5)</h3>
-<p>Milnor 1982 is held (<code>library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md</code>, pp. 10–12; second copy correctly <code>duplicate_of</code>-marked). The obtuse handling is <strong>one parenthesis</strong>, verbatim: <em>"(The case of an obtuse angle can be handled by a similar argument, or by analytic continuation.)"</em> He does not say in what variable he continues, over what domain, or what the LHS is as an analytic function. <strong>This bean's three-step route is a reconstruction of that parenthesis, not something Milnor states</strong> — and step 2 is where the reconstruction meets the corpus's formulation and does not fit.</p>
+<p>Milnor 1982 is held (<a href="https://github.com/litlfred/qou/blob/HEAD/library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md"><code>library/milnor-1982-hyperbolic-geometry-the-first-150-years/sections/sec-000-h-upsl2c-which-is-uniquely-determined-up-to-inne.md</code></a>, pp. 10–12; second copy correctly <code>duplicate_of</code>-marked). The obtuse handling is <strong>one parenthesis</strong>, verbatim: <em>"(The case of an obtuse angle can be handled by a similar argument, or by analytic continuation.)"</em> He does not say in what variable he continues, over what domain, or what the LHS is as an analytic function. <strong>This bean's three-step route is a reconstruction of that parenthesis, not something Milnor states</strong> — and step 2 is where the reconstruction meets the corpus's formulation and does not fit.</p>
 <p><strong>Thurston Ch. 7 is NOT held</strong> — the held copy is Chapters 1–2 (22 sections); <code>Chapter 7. Computation of volume</code> appears only as a table-of-contents line in <code>sec-000-introduction.md:81-82</code>. Ratcliffe is in neither <code>library/</code> nor <code>uploads/</code>.</p>
-<p><strong>Two held sources nobody on this arc has read</strong>, both on point: <code>library/arxiv-1010.5321v3/</code> (Horváth, <em>Formulas on hyperbolic volume</em> — has a Lobachevsky-function section with the same reflection toolkit) and <strong><code>library/arxiv-math-0502543v2/</code> (Rivin, <em>Continuity of volumes</em>)</strong>, which proves regularity of hyperbolic polytope volume as a function of the dihedral angles <strong>via the Schläfli differential formula</strong> — a third route to the LHS that this bean does not consider, from a paper the corpus already cites Rivin for elsewhere (<code>QOU/Knot/RivinConcavity.lean</code>).</p>
+<p><strong>Two held sources nobody on this arc has read</strong>, both on point: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1010.5321v3"><code>library/arxiv-1010.5321v3/</code></a> (Horváth, <em>Formulas on hyperbolic volume</em> — has a Lobachevsky-function section with the same reflection toolkit) and <strong><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-math-0502543v2"><code>library/arxiv-math-0502543v2/</code></a> (Rivin, <em>Continuity of volumes</em>)</strong>, which proves regularity of hyperbolic polytope volume as a function of the dihedral angles <strong>via the Schläfli differential formula</strong> — a third route to the LHS that this bean does not consider, from a paper the corpus already cites Rivin for elsewhere (<code>QOU/Knot/RivinConcavity.lean</code>).</p>
 <h3>Recommended next step (my judgement, not a finding)</h3>
 <p>Do <strong>not</strong> open a session on step 2 as written. Instead <strong>cost the three LHS carriers first</strong> (half a session, versus a multi-session build against an ill-fitting technique):</p>
 <ol>
@@ -1862,7 +1862,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 <p><strong>So <code>integral_orthoscheme</code>'s <code>hψ : ψ &#x3C; π/2</code> is not a technical convenience and not wedge-disjointness</strong> (which is what the acute hypothesis is usually attributed to elsewhere in this arc). It is "the circumcentre lies on the inner side of this chord" — the same geometric fact as "the circumcentre leaves the triangle when an angle is obtuse", which is precisely what forces one piece of Milnor's subdivision to enter with a minus sign.</p>
 <p><strong>Consequence.</strong> The polar route cannot be pushed past π/2 without reintroducing exactly the sign the signed route makes explicit. Milnor's minus sign and the polar route's <code>cos ψ &#x3C; 0</code> are one phenomenon in two vocabularies. Effort on either is effort on both — which removes (2) as a <em>distinct</em> option and further strengthens the (b)→(a) re-scoping above: the signed route is not a route the analytic one lets you avoid.</p>
 <p>Scope-(a) structural observation. <strong>Asserts nothing about the obtuse volume identity</strong>, which remains open.</p>
-<p><strong>Live options are therefore two, not four:</strong> (A) the signed/polar route, whose Λ-side is already proved (<code>lob_sum_eq_reflected</code>, all arguments in <code>(0,π/2]</code>) and whose geometric side needs one a.e. set identity of the <code>milnorWedges_ae_eq_inscribedTriangle</code> kind; (B) change of variables moving the angle dependence into the integrand (Mathlib <code>Jacobian.lean:1097</code>), after which the <code>ComplexDilogarithmDeriv</code> template applies — but note the integrand is singular at the circle (vertices lie on it), so the dominating function needed for the dominated-convergence step must control that boundary, and corpus finiteness input is acute-only. Rivin/Schläfli (<code>library/arxiv-math-0502543v2</code>) remains unread and uncosted.</p>
+<p><strong>Live options are therefore two, not four:</strong> (A) the signed/polar route, whose Λ-side is already proved (<code>lob_sum_eq_reflected</code>, all arguments in <code>(0,π/2]</code>) and whose geometric side needs one a.e. set identity of the <code>milnorWedges_ae_eq_inscribedTriangle</code> kind; (B) change of variables moving the angle dependence into the integrand (Mathlib <code>Jacobian.lean:1097</code>), after which the <code>ComplexDilogarithmDeriv</code> template applies — but note the integrand is singular at the circle (vertices lie on it), so the dominating function needed for the dominated-convergence step must control that boundary, and corpus finiteness input is acute-only. Rivin/Schläfli (<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-math-0502543v2"><code>library/arxiv-math-0502543v2</code></a>) remains unread and uncosted.</p>
 <p><strong>Neither closes the case</strong>: <code>idealTet_eq_chimney</code>'s <code>α,β,γ &#x3C; π/2</code> is a set equality outside both.</p>
 <h2>The obtuse decomposition target is FIXED — and the obvious approach is dead (2026-09-05)</h2>
 <p>Option (A)'s remaining step was "one a.e. set identity of the <code>milnorWedges_ae_eq_inscribedTriangle</code> kind". <a href="computations/milnor_obtuse_wedge_decomposition_probe.py"><code>computations/milnor_obtuse_wedge_decomposition_probe.py</code></a> fixes <em>which</em> identity, and kills the obvious guess first. mpmath 40 dps, no float64, no witness, anchor-free.</p>
@@ -2055,7 +2055,7 @@ mechanical. The signed-subdivision route is NOT needed and should not be attempt
 </tr>
 </tbody>
 </table>
-<h2>2026-09-08 — H4-5 obtuse CLOSED at the triangle level (PR #7163)</h2>
+<h2>2026-09-08 — H4-5 obtuse CLOSED at the triangle level (<a href="https://github.com/litlfred/qou/pull/7163">PR #7163</a>)</h2>
 <p>Three sorry-free landings in <code>ObtuseTiling.lean</code>, all <code>lean -DautoImplicit=false -s 65536</code> exit 0:</p>
 <ol>
 <li><strong><code>inscribedTriangle_subset_obtuseWedges_of_ne</code></strong> — the covering.</li>
@@ -2253,8 +2253,8 @@ assumes nothing further.</p>
 <p><strong>Still not closing this bean</strong> (rule 13a): whether that citation leaves H4-5
 "done" is an owner call. What has changed is that there is no longer any
 coverage caveat attached to that question.</p>
-<h2>MERGED to main — PR #7163 (2026-09-12), rebase-merge, 13 commits</h2>
-<p><code>ac105d50e39</code>. All 13 commits verified on <code>main</code> by <code>git cherry</code>, and both the
+<h2>MERGED to main — <a href="https://github.com/litlfred/qou/pull/7163">PR #7163</a> (2026-09-12), rebase-merge, 13 commits</h2>
+<p><a href="https://github.com/litlfred/qou/commit/ac105d50e39"><code>ac105d50e39</code></a>. All 13 commits verified on <code>main</code> by <code>git cherry</code>, and both the
 headline declaration and the final binder fix confirmed present in the merged
 tree.</p>
 <p><strong>What landed.</strong> H4-5 (obtuse) AND the right-angled slice, plus the
@@ -2297,13 +2297,13 @@ that used to sit beside that question is gone.</p>
 <h2>Round 81 Execution Note (2026-11-17T08:44:47Z)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8288"><code>litlfred/qou#8288</code></a> (<code>feat/qou-b9cj-6poy-q64u-regz-w3eg-xq3f</code>, HEAD <code>3f9d9bb7e2af7c3353cc2779b429d84aae572cda</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8288"><code>litlfred/qou#8288</code></a> (<code>feat/qou-b9cj-6poy-q64u-regz-w3eg-xq3f</code>, HEAD <a href="https://github.com/litlfred/qou/commit/3f9d9bb7e2af7c3353cc2779b429d84aae572cda"><code>3f9d9bb7e2af7c3353cc2779b429d84aae572cda</code></a>).</li>
 <li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/NeumannZagierDeterminantAndVassilievMilnorBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/neumann_zagier_determinant_and_vassiliev_milnor_brick_probe.py</code> &#x26; <code>computations/probes/neumann-zagier-determinant-and-vassiliev-milnor-brick.witness.json</code> (<code>scriptCommitSha = b4b438fbfa2d06efdb0e7b096ec45a7a03973e2b</code>, <code>scriptHash = cf7e93178098</code>, <code>outputHash = c7210b5eb72906d3c61c7e19a0c46a0a3457be0f703d99c7dd7475108da381b1</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8288, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-12: "beans(qou-w3eg): the γ = π/2 slice is closed — and I had its difficulty backwards"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8288">#8288</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-12: "beans(<a href="./">qou-w3eg</a>): the γ = π/2 slice is closed — and I had its difficulty backwards"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

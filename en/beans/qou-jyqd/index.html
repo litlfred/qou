@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T19:36:56Z">2026-08-29 19:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-29 while re-assessing <code>qou-jqjx</code> against main.</p>
+<p>Found 2026-08-29 while re-assessing <a href="../qou-jqjx/"><code>qou-jqjx</code></a> against main.</p>
 <h2>The gap</h2>
-<p><code>scripts/convention-c-producer-audit.py:62</code> — <em>"<code>_deprecated/</code> is skipped
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py#L62"><code>scripts/convention-c-producer-audit.py:62</code></a> — <em>"<code>_deprecated/</code> is skipped
 entirely."</em> Right for its purpose: nobody runs deprecated code, so a
 convention-C binding there is not a defect to fix.</p>
 <p>Wrong for the corpus. <strong>Deprecating a producer removes it from the audit's view
 without removing its influence on the content</strong>, because the numbers it
 computed are already written into blocks. The convention-C arc reports its
 remaining work as a count of ACTIONABLE sites (9 on main today, one of which
-<code>qou-1jny</code> showed is a false positive). This category is not in that count and
+<a href="../qou-1jny/"><code>qou-1jny</code></a> showed is a false positive). This category is not in that count and
 structurally cannot be.</p>
 <h2>Measured — and it is small, which is the good news</h2>
-<p><code>scripts/convention-c-deprecated-citation-audit.py</code>, added with this bean:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-deprecated-citation-audit.py"><code>scripts/convention-c-deprecated-citation-audit.py</code></a>, added with this bean:</p>
 <pre><code>deprecated .py producers                 567
   carrying a convention-C shape          139
   ...AND named by something in content/    2
@@ -1252,7 +1252,7 @@ structurally cannot be.</p>
 </tr>
 <tr>
 <td><code>protium-witness.py</code></td>
-<td><code>mass-theory/binding-scale-catalan.qa.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/binding-scale-catalan.qa.json"><code>mass-theory/binding-scale-catalan.qa.json</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1263,15 +1263,15 @@ on a convention the corpus retired.</li>
 <li><strong>CITATION</strong> — a block names it while <em>withdrawing</em> or auditing it. That is
 provenance, and it is what a corrected block should look like.</li>
 </ul>
-<p>Both current hits are CITATIONS <strong>on this branch</strong>, because <code>qou-jqjx</code> already
+<p>Both current hits are CITATIONS <strong>on this branch</strong>, because <a href="../qou-jqjx/"><code>qou-jqjx</code></a> already
 withdrew the dependency. <code>protium-witness.py</code>'s single hit is a QA sidecar
 recording a confirmed braid-word error.</p>
 <p><strong>On <code>main</code> the same producer is still a DEPENDENCY.</strong> <code>categorical-neutron- properties.md</code> rests "a difference in depth rather than in the number of gluon
 crossings" on <code>tr_M = -0.132 versus -0.006</code> — the two numbers that come from
 this deprecated convention-C producer and do not survive the convention change.
-<code>qou-vtlj</code> corrected the crossing count on main and, in doing so, moved the
+<a href="../qou-vtlj/"><code>qou-vtlj</code></a> corrected the crossing count on main and, in doing so, moved the
 surviving claim onto exactly those figures.</p>
-<p>So: the excision is landing <code>qou-jqjx</code>, and this bean is the detector change
+<p>So: the excision is landing <a href="../qou-jqjx/"><code>qou-jqjx</code></a>, and this bean is the detector change
 that stops the category recurring.</p>
 <h2>Why a separate script rather than an edit to the audit</h2>
 <p>The audit is AST-based and deliberately strict; this is a text cross-reference
@@ -1287,13 +1287,13 @@ so the detector <strong>missed the one file it was written for</strong> and repo
 single hit. Caught by running it and noticing the known case was absent, not by
 review. Pattern is now <code>\bq\w*</code>.</p>
 <p>A detector that silently misses its own motivating case is the same failure as
-an assertion that compares a value to itself (<code>qou-26f2</code>): both report success
+an assertion that compares a value to itself (<a href="../qou-26f2/"><code>qou-26f2</code></a>): both report success
 without having looked. Verified by re-running against the known answer, which
 is the only check that would have caught it.</p>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Measure the blind spot</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Ship the cross-reference audit</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Land <code>qou-jqjx</code> so <code>integer-lp-gluon.py</code> stops being a dependency on main</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Land <a href="../qou-jqjx/"><code>qou-jqjx</code></a> so <code>integer-lp-gluon.py</code> stops being a dependency on main</li>
 <li class="task-list-item"><input type="checkbox" disabled> Decide whether the main audit should call this script, or whether the two
 stay separate and the arc reports two numbers</li>
 </ul>
@@ -1309,7 +1309,7 @@ rather than three — the neutron <code>.md</code> joined the list, because the 
 paragraph names the producer in prose while withdrawing it.</p>
 <p><strong>That is the transition this bean was opened for.</strong> All four refs are now
 CITATIONS: blocks naming the producer as the source of a defect they have
-withdrawn. Before <code>qou-jqjx</code> the same producer was a DEPENDENCY — the corpus
+withdrawn. Before <a href="../qou-jqjx/"><code>qou-jqjx</code></a> the same producer was a DEPENDENCY — the corpus
 quoted its numbers as live results. Same file, same count, opposite meaning,
 and the count alone cannot tell them apart. That is why the script reports and
 does not adjudicate.</p>
@@ -1318,17 +1318,17 @@ braid-word error. A citation.</p>
 <p>So the convention-C blind spot has <strong>no live dependency today</strong>. The detector
 stays, because the category will recur the next time a producer is deprecated
 while its numbers are already written into a block.</p>
-<h2>2026-09-08: canonical ledger for the convention-C excision family is qou-wgta (the P0 excision tracker; owner-ruling milestone qou-cdx1, S2 science blocker qou-cds2); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the convention-C excision family is <a href="../qou-wgta/">qou-wgta</a> (the P0 excision tracker; owner-ruling milestone <a href="../qou-cdx1/">qou-cdx1</a>, S2 science blocker <a href="../qou-cds2/">qou-cds2</a>); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 2 / §7.3 C3. Nine trackers, previously linked only cds2↔8iru and htsi→t9r1, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Two deprecated producers still named by content, while the producer audit
 skips <code>_deprecated/</code> by design. Live: deprecating a producer removes it from
 the audit's view without removing its influence on published numbers.
-<code>scripts/convention-c-deprecated-citation-audit.py</code> exists for exactly this
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-deprecated-citation-audit.py"><code>scripts/convention-c-deprecated-citation-audit.py</code></a> exists for exactly this
 and is not in the actionable count.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>2026-10-10 re-measure on <code>main</code> <code>ac111c1814</code>: the detector works, 3 hits, all CITATIONS</h2>
+<h2>2026-10-10 re-measure on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>: the detector works, 3 hits, all CITATIONS</h2>
 <p>The deliverable is on <code>main</code> and runs clean. Fresh numbers against the
 2026-08-29 ones in the table above:</p>
 <table>
@@ -1375,12 +1375,12 @@ did not exist in August:</p>
 </tr>
 <tr>
 <td><code>protium-witness.py</code></td>
-<td><code>mass-theory/binding-scale-catalan.qa.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/binding-scale-catalan.qa.json"><code>mass-theory/binding-scale-catalan.qa.json</code></a></td>
 <td><strong>CITATION</strong></td>
 </tr>
 <tr>
 <td><code>transfer_matrix_symbolic.py</code></td>
-<td><code>mass-theory/markov-trace-factorization.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/markov-trace-factorization.md"><code>mass-theory/markov-trace-factorization.md</code></a></td>
 <td><strong>CITATION</strong></td>
 </tr>
 </tbody>
@@ -1388,7 +1388,7 @@ did not exist in August:</p>
 <p>Each adjudicated by reading the site, per this bean's own rule that the script
 reports and does not adjudicate:</p>
 <ol>
-<li><strong><code>integer-lp-gluon.py</code></strong> — <code>qou-jqjx</code> HAS landed on <code>main</code>. The depth claim
+<li><strong><code>integer-lp-gluon.py</code></strong> — <a href="../qou-jqjx/"><code>qou-jqjx</code></a> HAS landed on <code>main</code>. The depth claim
 is struck through (<code>~~…~~</code>) and the paragraph beneath it names this producer
 as the <em>source of the retired numbers</em>: <em>"Those two figures come from
 <code>computations/_deprecated/integer-lp-gluon.py</code>, which computes the Markov
@@ -1412,14 +1412,14 @@ keeps it empty exists.</p>
 <p>Two findings, and the second is the consequential one.</p>
 <p><strong>It runs nowhere.</strong> <code>grep -rn 'convention-c-deprecated-citation-audit'</code> over
 <code>*.sh</code> / <code>*.yml</code> / <code>*.py</code> finds exactly two live hits: its own usage string, and
-a prose citation in a planning doc. It is not in <code>scripts/precision-gates.sh</code>,
+a prose citation in a planning doc. It is not in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>,
 not in any workflow. Per AGENTS.md's own recurring lesson — <em>"a gate nobody
 invokes is documentation"</em> — this is documentation. Not proposed for wiring
 here: it is a loose text cross-reference by design and would be advisory at
 best, and §🟥 ASK THE OWNER governs adding it to the blocking preflight.</p>
 <p><strong>Its 3 is being read as an answer to T13's question, and the two questions are
 different.</strong> <a href="../../docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md"><code>docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md:137</code></a>
-gives T13 ("move <code>computations/_deprecated</code> → <code>fsh-guts/</code>") the evidence</p>
+gives T13 ("move <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated</code></a> → <code>fsh-guts/</code>") the evidence</p>
 <blockquote>
 <p><code>convention-c-deprecated-citation-audit.py</code> shows 0 content citations into
 <code>_deprecated</code> before the move</p>
@@ -1433,7 +1433,7 @@ directly:</p>
 15 distinct deprecated producers / witnesses named
 </code></pre>
 <p>One of the 27 is <strong>structural rather than prose</strong>:
-<code>mass-theory/wedderburn-weight-canonical.ts</code> carries</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.ts"><code>mass-theory/wedderburn-weight-canonical.ts</code></a> carries</p>
 <pre><code>computation: { engine: "python",
                script: "computations/_deprecated/bw_wenzl_shadow_equivalence.py",
                witness: "docs/audits/2026-05-01-p1-3a-bw-equivalence.witness.json",
@@ -1442,7 +1442,7 @@ directly:</p>
 <p>— a content block declaring <code>status: "verified"</code> against a producer the corpus
 deprecated. The other 6 <code>.ts</code> hits are <code>authorNotes</code> bodies, prose strings or
 comments.</p>
-<p>Recorded on <code>qou-6u3n</code> (TOOLS T13), which is where the decision lives. This bean
+<p>Recorded on <a href="../qou-6u3n/"><code>qou-6u3n</code></a> (TOOLS T13), which is where the decision lives. This bean
 keeps it because the mis-citation is <em>of this bean's own script</em>, and that is
 the reusable lesson: a narrow detector's count, quoted as evidence for a wider
 claim, is the same defect class as everything in the detector-blindness
@@ -1451,7 +1451,7 @@ taxonomy, one level up.</p>
 but because the unwired-detector and T13-precondition items above are live and
 unowned.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8357">#8357</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

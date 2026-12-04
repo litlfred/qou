@@ -1228,7 +1228,7 @@ it still lists:</p>
 <p><strong>That statement is proved, in this same file, 18,663 lines below it.</strong>
 <code>heckeCompleted_isGrobnerShirshovBasis</code> at <strong>line 18723</strong> is unconditional —
 the <code>_of_deep</code> variant at 17280 carries the <code>hdeep</code> hypothesis and
-<code>deep_selfOverlap_resolves</code> (18576) discharges it. Bean <code>qou-auq3</code> records the
+<code>deep_selfOverlap_resolves</code> (18576) discharges it. Bean <a href="../qou-auq3/"><code>qou-auq3</code></a> records the
 verification on 2026-08-24: <code>[propext, Classical.choice, Quot.sound]</code>, sorry-free,
 for every <code>n</code> and every <code>HeckeParams</code>. A <code>grep</code> for a real <code>sorry</code> across the
 whole <code>UGB/GrobnerShirshov/</code> tree returns <strong>zero</strong>.</p>
@@ -1267,19 +1267,19 @@ and the header is the right place for it:</p>
 </tbody>
 </table>
 <p>The GS-basis criterion does <strong>not</strong> depend on those two axioms; the uniqueness
-corollary does. <code>qou-auq3</code>'s closing note already states this correctly, so the
+corollary does. <a href="../qou-auq3/"><code>qou-auq3</code></a>'s closing note already states this correctly, so the
 wording can be lifted from there.</p>
 <h2>Scope</h2>
-<p>NOT done in the <code>qou-43co</code> fix that found it: different paper
+<p>NOT done in the <a href="../qou-43co/"><code>qou-43co</code></a> fix that found it: different paper
 (<code>unital-groebner-bases</code>, not <code>quantum-observable-universe</code>) and out of that
 bean's scope. Editing an 18.8k-line Lean file's header also wants a <code>lean</code>-direct
 re-verify of the file, which is its own cost.</p>
 <h2>How it was found</h2>
-<p>Writing the corrected <code>def:hecke-normal-form</code> block (<code>qou-43co</code>). The header was
+<p>Writing the corrected <code>def:hecke-normal-form</code> block (<a href="../qou-43co/"><code>qou-43co</code></a>). The header was
 read first and taken at face value — the block was about to say the <code>H_n(q)</code>
 completion theorem is not established in this folio, which would have been a
 false "open" declaration in a content block. The corpus-grep checklist caught it:
-bean <code>qou-auq3</code> is <code>completed</code> and its body names the theorem.</p>
+bean <a href="../qou-auq3/"><code>qou-auq3</code></a> is <code>completed</code> and its body names the theorem.</p>
 <h2>FIXED 2026-09-13</h2>
 <p><code>HeckeCompletion.lean</code>'s header section is rewritten. <code>## What is **not** established here</code> → <code>## What is established here</code>, both items marked as the
 proved results they are, plus a new <code>## What is still assumed</code> carrying the one
@@ -1319,7 +1319,7 @@ thing that genuinely remains.</p>
 <p>The last row is the point of splitting the section rather than simply flipping
 the heading: the GS-basis criterion does <strong>not</strong> depend on those two axioms and
 the uniqueness corollary does. Collapsing both into "established" would have
-traded one wrong header for another. The wording is lifted from <code>qou-auq3</code>'s own
+traded one wrong header for another. The wording is lifted from <a href="../qou-auq3/"><code>qou-auq3</code></a>'s own
 closing note, which already states it correctly.</p>
 <p>The malformed <code>* *</code> bullet is gone, and the new text says in one line why the
 section is worth re-reading rather than remembering — the failure mode here was a
@@ -1330,7 +1330,7 @@ reader stopping at a header that had been <em>partially</em> maintained.</p>
 </code></pre>
 <p>Run twice: the first pass confirmed no diagnostics (45-byte log, <code>time</code> only),
 the second captured the exit code explicitly rather than inferring success from
-silence. <code>LEAN_PATH</code> via <code>scripts/lean-direct-env.sh</code>, which covers both the root
+silence. <code>LEAN_PATH</code> via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-env.sh"><code>scripts/lean-direct-env.sh</code></a>, which covers both the root
 packages and <code>content/*/lean/.lake/build/lib/lean</code>, so UGB resolves.</p>
 <p>A structural pre-check ran first — the module docstring's <code>/-!</code> … <code>-/</code> are
 balanced 1:1 across the header, so the edit could not have swallowed the file.</p>

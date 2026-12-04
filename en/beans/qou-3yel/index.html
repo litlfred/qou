@@ -1274,8 +1274,8 @@ at the unlisted blocks (<code>introduction/ugb-main-theorem-statement</code> dec
 <strong>superseded rewrite whose files were never removed</strong>, not as damage — no live
 block depends on a missing one.</p>
 <p>Dating supports that. The parallel set is April/May
-(<code>e0894538a7</code> 2026-04-25, <code>b3c2a20024</code> 2026-05-19); the live set was revised
-later (<code>924733dec3</code> 2026-06-29, "split 2 multi-definienda definitions"), which
+(<a href="https://github.com/litlfred/qou/commit/e0894538a7"><code>e0894538a7</code></a> 2026-04-25, <a href="https://github.com/litlfred/qou/commit/b3c2a20024"><code>b3c2a20024</code></a> 2026-05-19); the live set was revised
+later (<a href="https://github.com/litlfred/qou/commit/924733dec3"><code>924733dec3</code></a> 2026-06-29, "split 2 multi-definienda definitions"), which
 is what produced the renamed smaller blocks alongside the originals.</p>
 <p>Diffing <code>main-theorem-proof.md</code> against <code>ugb-main-theorem-proof.md</code> confirms
 the direction: the parallel copy hardcodes "Theorem 2" / "Lemma 6" and uses an
@@ -1298,7 +1298,7 @@ the <em>live</em> 20-block chapter is the duplicate and the resolution runs the
 other way. Worth a moment's check before picking option 1.</li>
 <li><strong>Park</strong> and let <code>--orphans</code> keep reporting.</li>
 </ol>
-<p>Note for whoever takes this: PR #5138 fixed the label prefix on
+<p>Note for whoever takes this: <a href="https://github.com/litlfred/qou/pull/5138">PR #5138</a> fixed the label prefix on
 <code>ugb-main-theorem-proof</code> (<code>proof:</code> -> <code>prf:</code>) as a mechanical manifest repair,
 before the duplicate structure was understood. That fix is on a file option 1
 would delete. It is not wrong — it made an unloadable manifest load — but do
@@ -1312,7 +1312,7 @@ directory at every commit since the original import:</p>
 <pre><code>968d503c3e  2026-03-25  chapterRef({ dir: "ch1-unital-groebner-bases" })
 4239de9d0d  2026-04-06  chapterRef({ dir: "unital-groebner-bases-chapter" })
 </code></pre>
-<p><code>4239de9d0d</code> is a <strong>pure rename</strong> — every path in it is <code>R100</code>
+<p><a href="https://github.com/litlfred/qou/commit/4239de9d0d"><code>4239de9d0d</code></a> is a <strong>pure rename</strong> — every path in it is <code>R100</code>
 (100 % similarity): <code>ch0-introduction/</code> → <code>introduction/</code>,
 <code>ch1-unital-groebner-bases/</code> → <code>unital-groebner-bases-chapter/</code>,
 <code>ch2-buchberger-and-pbw/</code> → <code>buchberger-and-pbw/</code>. It renamed the
@@ -1339,7 +1339,7 @@ the corpus holds both drafts of that decision from the same day. I am not
 deleting an imported paper's alternate chapter structure on my own
 judgement, and there is no defect forcing the choice.</p>
 <hr>
-<h2>RESOLVED — owner ruling "as three" (2026-08-22), PR #5463</h2>
+<h2>RESOLVED — owner ruling "as three" (2026-08-22), <a href="https://github.com/litlfred/qou/pull/5463">PR #5463</a></h2>
 <p>Wired <code>introduction</code> → <code>unital-groebner-bases-chapter</code> → <code>buchberger-and-pbw</code>.
 <code>run-validate</code> on <code>unital-groebner-bases</code>: <strong><code>✓ Valid — 0 issue(s)</code></strong>, unchanged.</p>
 <table>
@@ -1428,7 +1428,7 @@ yields 982 <code>needs-agent</code> against 5 script findings.</li>
 <li><code>jet-stratified-reduction</code> uses a <strong>self-qualified</strong> cross-paper ref
 (<code>"unital-groebner-bases:cor:pbw"</code>) into its own paper, which <code>uses-resolve</code>
 skips — silently unchecked.</li>
-<li>An open content defect (bean <code>qou-pwd4</code>): both copies of the PBW corollary
+<li>An open content defect (bean <a href="../qou-pwd4/"><code>qou-pwd4</code></a>): both copies of the PBW corollary
 state it with no freeness hypothesis, then prove it by choosing a
 well-ordered basis.</li>
 </ul>

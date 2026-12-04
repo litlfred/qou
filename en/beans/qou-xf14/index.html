@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T05:47:43Z">2026-09-05 05:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/qbeta/qbeta_loop_value_pinned_probe.py</code> (8/8), symbolic in <code>q</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_loop_value_pinned_probe.py"><code>computations/qbeta/qbeta_loop_value_pinned_probe.py</code></a> (8/8), symbolic in <code>q</code>.</p>
 <h2>The identity</h2>
 <p>Two of the three interface letters are PURE crossings — <code>b_pp</code> is <code>sigma</code>,
 <code>b_nn</code> is <code>sigma^-1</code>. Their product collapses:</p>
@@ -1232,15 +1232,15 @@ loop value</strong>, and each bond is a <code>q^(+/-2)</code> twist of it:</p>
 </code></pre>
 <p>Hence the additive law's per-strand coefficient is exactly <code>ln [2]_q</code>.</p>
 <h2>Why it is a pinning, not a choice</h2>
-<p>It holds <strong>identically in <code>q</code></strong>, and among <code>qou-59j5</code>'s five-member family only
+<p>It holds <strong>identically in <code>q</code></strong>, and among <a href="../qou-59j5/"><code>qou-59j5</code></a>'s five-member family only
 <code>[2]_q</code> satisfies it — the others agree only at <code>q = 1</code>, the classical point
 where every factor in this arc collapses to <code>z = 1/2</code> anyway. A fit would land at
 <code>q0</code> and nowhere else.</p>
-<p>Corroboration: <code>1/[2]_q = 0.4972905456...</code> is exactly the <code>1/delta = 0.497290545</code> bean <code>qou-98g5</code> records the corpus already carrying.</p>
+<p>Corroboration: <code>1/[2]_q = 0.4972905456...</code> is exactly the <code>1/delta = 0.497290545</code> bean <a href="../qou-98g5/"><code>qou-98g5</code></a> records the corpus already carrying.</p>
 <h2>What it closes</h2>
-<p><code>qou-59j5</code> measured the family span at <strong>1.33x</strong> and observed that this is the
+<p><a href="../qou-59j5/"><code>qou-59j5</code></a> measured the family span at <strong>1.33x</strong> and observed that this is the
 same size as the deficit it would explain, "which is exactly the condition that
-makes choosing a member a fit"; <code>qou-78pt</code> reverted to "unfalsifiable as written"
+makes choosing a member a fit"; <a href="../qou-78pt/"><code>qou-78pt</code></a> reverted to "unfalsifiable as written"
 on that basis, with the verdict <em>"pinning the convention from the axioms is the
 actual work"</em>. The probe reproduces the span (1.32964x) and then collapses it to
 one member. <strong>After this a residual is a residual, not a convention choice.</strong></p>
@@ -1254,7 +1254,7 @@ value.</p>
 <h2>What it does NOT close</h2>
 <p><code>E_0</code> is still CAL-1 — a calibration, not a derivation — so the absolute scale is
 still unpinned. And the factor-of-3 gap stands: the colour tube that would supply
-it is unrealisable in this construction family (<code>qou-0c19</code>,
+it is unrealisable in this construction family (<a href="../qou-0c19/"><code>qou-0c19</code></a>,
 <code>QOU/Hecke/LayoutConflict.lean</code>).</p>
 <p>Also worth recording: <code>b_pn</code> is NOT of this form (<code>b_pn . [2]_q = 1.021998</code>, not
 a power of <code>q0</code>) — as expected, since it is a weight-1 average of the two
@@ -1263,16 +1263,16 @@ is stated that way.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8197 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4 module(s) (<code>QOU/MassTheory/BorromeanShadowCycleMerge.lean</code>, <code>QOU/MassTheory/SecondOrderContentCancellation.lean</code>, <code>QOU/Hecke/DeltaLongEMinusOrderingSplit.lean</code>, <code>QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> + exact rational probe <code>computations/probes/borromean_shadow_c2_deltal_loop_frame_probe.py</code> and 2-commit stamped witness <code>computations/probes/borromean-shadow-c2-deltal-loop-frame-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> (<code>ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "qou-xf14: normaliser convention pinned to delta = [2]_q by an identity in q; qou-ib3g closed (#6709)"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8197">#8197</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "<a href="./">qou-xf14</a>: normaliser convention pinned to delta = [2]_q by an identity in q; <a href="../qou-ib3g/">qou-ib3g</a> closed (<a href="https://github.com/litlfred/qou/issues/6709">#6709</a>)"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

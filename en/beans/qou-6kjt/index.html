@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6g7j/">Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces</a> <code>qou-6g7j</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6g7j/">Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces</a> <a href="../qou-6g7j/"><code>qou-6g7j</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6g7j/">Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces</a> <code>qou-6g7j</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6g7j/">Session: stalled-agent takeover 2026-09-07 — observable C, #7092 coboundary, Z-resolved b3, REV Σβ, SandwichReduces</a> <a href="../qou-6g7j/"><code>qou-6g7j</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T18:16:49Z">2026-09-07 18:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-07T18:26:27Z">2026-09-07 18:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>19 open PRs are idle > 3 h. Four were measured CLEAN (bean above), #7005 and #7093 are being extended. The remaining 13 had NO merge base in the shallow agent clone (git merge-tree could not run): #6359 #6878 #6758 #6807 #6853 #6816 #6804 #6818 #6681 #6744 #6342 #6361 #6353. Task: deepen the fetch (git fetch --deepen or --unshallow on origin/main + each head), run merge-tree, read each PR body's own verification claims, and classify: (i) clean + self-verified → merge-ready list for the owner, (ii) conflicts → name the files, (iii) red/unverified → what is missing. Do not merge; report as a numbered list the owner can pick from.</p>
-<h2>Idle-PR triage — 13 PRs, measured 2026-09-07 ~18:30Z (bean <code>qou-6kjt</code>)</h2>
-<p><strong>Method.</strong> Worktree clone deepened (<code>origin/main</code> 6 698 → 16 990 commits, shallow boundaries 37 → 5; head at <code>811839a3b</code>) until every PR had a genuine merge base; each head fetched at depth 60; verdict = <code>merge-tree --write-tree origin/main &#x3C;head></code>. Changed-file counts against the merge base match each PR's own <code>changed_files</code>, which is the check that the bases are real (a first pass through the shallow holes produced a false base for #6816/#6804/#6818 with 78/90/62 phantom files — discarded). <code>get_reviews</code> is empty on all 13; comments are sibling coordination only. Nothing was merged, commented on, or pushed on any of the 13. <strong>Age</strong> = time since the head commit; <strong>behind</strong> = main commits since the merge base.</p>
+<p>19 open PRs are idle > 3 h. Four were measured CLEAN (bean above), <a href="https://github.com/litlfred/qou/issues/7005">#7005</a> and <a href="https://github.com/litlfred/qou/issues/7093">#7093</a> are being extended. The remaining 13 had NO merge base in the shallow agent clone (git merge-tree could not run): <a href="https://github.com/litlfred/qou/issues/6359">#6359</a> <a href="https://github.com/litlfred/qou/issues/6878">#6878</a> <a href="https://github.com/litlfred/qou/issues/6758">#6758</a> <a href="https://github.com/litlfred/qou/issues/6807">#6807</a> <a href="https://github.com/litlfred/qou/issues/6853">#6853</a> <a href="https://github.com/litlfred/qou/issues/6816">#6816</a> <a href="https://github.com/litlfred/qou/issues/6804">#6804</a> <a href="https://github.com/litlfred/qou/issues/6818">#6818</a> <a href="https://github.com/litlfred/qou/issues/6681">#6681</a> <a href="https://github.com/litlfred/qou/issues/6744">#6744</a> <a href="https://github.com/litlfred/qou/issues/6342">#6342</a> <a href="https://github.com/litlfred/qou/issues/6361">#6361</a> <a href="https://github.com/litlfred/qou/issues/6353">#6353</a>. Task: deepen the fetch (git fetch --deepen or --unshallow on origin/main + each head), run merge-tree, read each PR body's own verification claims, and classify: (i) clean + self-verified → merge-ready list for the owner, (ii) conflicts → name the files, (iii) red/unverified → what is missing. Do not merge; report as a numbered list the owner can pick from.</p>
+<h2>Idle-PR triage — 13 PRs, measured 2026-09-07 ~18:30Z (bean <a href="./"><code>qou-6kjt</code></a>)</h2>
+<p><strong>Method.</strong> Worktree clone deepened (<code>origin/main</code> 6 698 → 16 990 commits, shallow boundaries 37 → 5; head at <a href="https://github.com/litlfred/qou/commit/811839a3b"><code>811839a3b</code></a>) until every PR had a genuine merge base; each head fetched at depth 60; verdict = <code>merge-tree --write-tree origin/main &#x3C;head></code>. Changed-file counts against the merge base match each PR's own <code>changed_files</code>, which is the check that the bases are real (a first pass through the shallow holes produced a false base for <a href="https://github.com/litlfred/qou/issues/6816">#6816</a>/#6804/#6818 with 78/90/62 phantom files — discarded). <code>get_reviews</code> is empty on all 13; comments are sibling coordination only. Nothing was merged, commented on, or pushed on any of the 13. <strong>Age</strong> = time since the head commit; <strong>behind</strong> = main commits since the merge base.</p>
 <table>
 <thead>
 <tr>
@@ -1238,7 +1238,7 @@ details.bb-more > .bb-log-list {
 <tbody>
 <tr>
 <td>1</td>
-<td>#6853</td>
+<td><a href="https://github.com/litlfred/qou/issues/6853">#6853</a></td>
 <td>Frame the promotion instead of starting it — three shapes</td>
 <td>2.0 d</td>
 <td>1195</td>
@@ -1247,7 +1247,7 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>2</td>
-<td>#6816</td>
+<td><a href="https://github.com/litlfred/qou/issues/6816">#6816</a></td>
 <td>Close the pass-2 blind spot: tolerance passed as a variable</td>
 <td>2.4 d</td>
 <td>1350</td>
@@ -1256,7 +1256,7 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>3</td>
-<td>#6353</td>
+<td><a href="https://github.com/litlfred/qou/issues/6353">#6353</a></td>
 <td>L2 option 1: the Q_β k=3 spec — <code>c_3 = −2</code> fails it by 5.5×</td>
 <td>7.6 d</td>
 <td>3673</td>
@@ -1265,7 +1265,7 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>4</td>
-<td>#6804</td>
+<td><a href="https://github.com/litlfred/qou/issues/6804">#6804</a></td>
 <td>beans: eight normal-priority beans closed on measurement</td>
 <td>2.4 d</td>
 <td>1350</td>
@@ -1274,26 +1274,26 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>5</td>
-<td>#6744</td>
-<td>perf(qou-i7ju): closed form replaces factorial SYT enumeration</td>
+<td><a href="https://github.com/litlfred/qou/issues/6744">#6744</a></td>
+<td>perf(<a href="../qou-i7ju/">qou-i7ju</a>): closed form replaces factorial SYT enumeration</td>
 <td>2.5 d</td>
 <td>1632</td>
 <td><strong>B</strong></td>
-<td>CLEAN. <code>hecke_core_legacy.py</code> + <code>hadron_knot_table.py</code> + probe + witness; body claims 138/138 bit-identical but never names <code>precision-gates.sh</code> → run it. Note: #6807 edits the same file and conflicts; land this one first.</td>
+<td>CLEAN. <code>hecke_core_legacy.py</code> + <code>hadron_knot_table.py</code> + probe + witness; body claims 138/138 bit-identical but never names <code>precision-gates.sh</code> → run it. Note: <a href="https://github.com/litlfred/qou/issues/6807">#6807</a> edits the same file and conflicts; land this one first.</td>
 </tr>
 <tr>
 <td>6</td>
-<td>#6818</td>
+<td><a href="https://github.com/litlfred/qou/issues/6818">#6818</a></td>
 <td>obtuse assembly: the affine-chord null set</td>
 <td>2.4 d</td>
 <td>1358</td>
 <td><strong>B</strong></td>
-<td>CLEAN. 1 new library <code>.lean</code> (<code>Archimedean/ObtuseTiling.lean</code>); lean-direct exit 0 claimed on a 2-day-old cache. Needs <code>scripts/lean-library-sweep.py</code> on the final head (the <code>descartesWtrace</code> precedent: exit 0 against a snapshot ≠ green against main).</td>
+<td>CLEAN. 1 new library <code>.lean</code> (<code>Archimedean/ObtuseTiling.lean</code>); lean-direct exit 0 claimed on a 2-day-old cache. Needs <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> on the final head (the <code>descartesWtrace</code> precedent: exit 0 against a snapshot ≠ green against main).</td>
 </tr>
 <tr>
 <td>7</td>
-<td>#6758</td>
-<td>lean(qou-kwoa): Geck–Pfeiffer derived — τ, Gram det, Schur elements</td>
+<td><a href="https://github.com/litlfred/qou/issues/6758">#6758</a></td>
+<td>lean(<a href="../qou-kwoa/">qou-kwoa</a>): Geck–Pfeiffer derived — τ, Gram det, Schur elements</td>
 <td>1.9 d</td>
 <td>1583</td>
 <td><strong>B</strong></td>
@@ -1301,8 +1301,8 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>8</td>
-<td>#6361</td>
-<td>qou-cds1: the negative (1³) weight is an INTERVAL fact</td>
+<td><a href="https://github.com/litlfred/qou/issues/6361">#6361</a></td>
+<td><a href="../qou-cds1/">qou-cds1</a>: the negative (1³) weight is an INTERVAL fact</td>
 <td>7.6 d</td>
 <td>3645</td>
 <td><strong>C</strong></td>
@@ -1310,7 +1310,7 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>9</td>
-<td>#6359</td>
+<td><a href="https://github.com/litlfred/qou/issues/6359">#6359</a></td>
 <td>Route 3 closed: Milnor-DEFINED triples are exactly the TRIVIAL ones</td>
 <td>7.6 d</td>
 <td>3627</td>
@@ -1319,34 +1319,34 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td>10</td>
-<td>#6342</td>
-<td>qou-cds1 entries 9+15+16: the c_4 threshold, pinning sweep, gates</td>
+<td><a href="https://github.com/litlfred/qou/issues/6342">#6342</a></td>
+<td><a href="../qou-cds1/">qou-cds1</a> entries 9+15+16: the c_4 threshold, pinning sweep, gates</td>
 <td>7.6 d</td>
 <td>3664</td>
 <td><strong>C</strong></td>
-<td>Conflicts: <code>.beans/qou-cds1…md</code> (mechanical) + <code>docs/audits/convention-c-comparison-ledger.json</code> (adjudication ledger — hand-check entries). <strong>Open ask</strong> (sibling comment 2026-08-31): renumber its bean entries 15/16 → 18/19 on rebase, since #6264 took those numbers on main. 4 witnesses + 4 probes → precision gates after resolve.</td>
+<td>Conflicts: <code>.beans/qou-cds1…md</code> (mechanical) + <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/convention-c-comparison-ledger.json"><code>docs/audits/convention-c-comparison-ledger.json</code></a> (adjudication ledger — hand-check entries). <strong>Open ask</strong> (sibling comment 2026-08-31): renumber its bean entries 15/16 → 18/19 on rebase, since <a href="https://github.com/litlfred/qou/issues/6264">#6264</a> took those numbers on main. 4 witnesses + 4 probes → precision gates after resolve.</td>
 </tr>
 <tr>
 <td>11</td>
-<td>#6807</td>
-<td>fix(qou-sv7h): #6794's exactness stopped at the builder</td>
+<td><a href="https://github.com/litlfred/qou/issues/6807">#6807</a></td>
+<td>fix(<a href="../qou-sv7h/">qou-sv7h</a>): <a href="https://github.com/litlfred/qou/issues/6794">#6794</a>'s exactness stopped at the builder</td>
 <td>1.9 d</td>
 <td>1017</td>
 <td><strong>C</strong></td>
-<td><strong>Logic conflict</strong> in <code>computations/hecke_core_legacy.py</code> (plus <code>.beans/qou-sv7h…md</code> and <code>.claude/agent-memory/…/measurement-hygiene-traps.md</code>, mechanical). Same file as #6744; expect to re-resolve after #6744 lands. Then re-run <code>ysn_braid_relation_audit</code> + <code>precision-gates.sh --changed</code>.</td>
+<td><strong>Logic conflict</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py"><code>computations/hecke_core_legacy.py</code></a> (plus <code>.beans/qou-sv7h…md</code> and <code>.claude/agent-memory/…/measurement-hygiene-traps.md</code>, mechanical). Same file as <a href="https://github.com/litlfred/qou/issues/6744">#6744</a>; expect to re-resolve after <a href="https://github.com/litlfred/qou/issues/6744">#6744</a> lands. Then re-run <code>ysn_braid_relation_audit</code> + <code>precision-gates.sh --changed</code>.</td>
 </tr>
 <tr>
 <td>12</td>
-<td>#6878</td>
+<td><a href="https://github.com/litlfred/qou/issues/6878">#6878</a></td>
 <td>The witness on main raced a merge by 13 seconds — regenerate</td>
 <td>1.5 d</td>
 <td>863</td>
 <td><strong>D</strong></td>
-<td><strong>Draft</strong>; body says "still not authorised to merge". Conflict in the <strong>generated</strong> <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> — regenerate with the producer, never hand-merge; sibling notes main's detector changed (#6699), so the witness must be re-run anyway.</td>
+<td><strong>Draft</strong>; body says "still not authorised to merge". Conflict in the <strong>generated</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> — regenerate with the producer, never hand-merge; sibling notes main's detector changed (<a href="https://github.com/litlfred/qou/issues/6699">#6699</a>), so the witness must be re-run anyway.</td>
 </tr>
 <tr>
 <td>13</td>
-<td>#6681</td>
+<td><a href="https://github.com/litlfred/qou/issues/6681">#6681</a></td>
 <td>§3b-cond item 5: all eight adjudicated — two empty classes</td>
 <td>2.4 d</td>
 <td>1445</td>

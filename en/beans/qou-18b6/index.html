@@ -1259,7 +1259,7 @@ that relation, which is not hand-guessable at degree 11.</p>
 <h2>The tractable route</h2>
 <p>The file's own <code>@[deprecated]</code> notice on <code>sigma1_v21_legacy</code> already names it:
 restate over <code>sigma1_v21_gen d1 d2 b</code> with <code>b² = d1·d2 + 1</code> as an <strong>explicit
-hypothesis</strong> (Tier 2 of <code>docs/audits/2026-06-01-hoefsmit-tier2-migration-plan.md</code>).
+hypothesis</strong> (Tier 2 of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-hoefsmit-tier2-migration-plan.md"><code>docs/audits/2026-06-01-hoefsmit-tier2-migration-plan.md</code></a>).
 Then <code>b</code> is a free variable, the identity is polynomial in <code>(q, b)</code>, and the
 relation applies by <code>ring</code>-level rewriting rather than by search.</p>
 <h2>Do NOT</h2>
@@ -1271,7 +1271,7 @@ sympy verifies.</li>
 something, raise <code>maxHeartbeats</code> first so a failure is a <em>failure</em> and not a
 timeout.</li>
 </ul>
-<h2>State after PR #6540</h2>
+<h2>State after <a href="https://github.com/litlfred/qou/pull/6540">PR #6540</a></h2>
 <p>lean-direct: <strong>0 errors</strong>, 3 warnings — 2 deliberate deprecation-use warnings
 (the legacy Hoefsmit form is used pending exactly this Tier-2 migration) and the
 <code>declaration uses 'sorry'</code> marker. Was 1 error + 21 warnings. Also fixed in
@@ -1292,7 +1292,7 @@ confirmed at <code>q = 2</code>, <code>3/2</code> and <code>1.1099</code>.</p>
 <p><strong>The closed form was right all along</strong> — expanded at <code>q = 1+ε</code> it matches the
 witness's ε-coefficients (<code>0, -1, 1/2, -5/2, 7/2, -5, 27/4, -35/4</code>); the
 transposed matrices give <code>0, -3, 3/2, -23/2, ...</code>.</p>
-<p>Fixed in PR #6662, with <code>hoefsmit_v21_braid_relation</code> added as the guard —
+<p>Fixed in <a href="https://github.com/litlfred/qou/pull/6662">PR #6662</a>, with <code>hoefsmit_v21_braid_relation</code> added as the guard —
 sorry-free, and the cheapest statement that can see a transposition, since
 <code>b²</code>, the trace, the determinant and the Hecke quadratic are all <strong>symmetric</strong>
 in <code>d_1, d_2</code>.</p>
@@ -1327,7 +1327,7 @@ closed-form rational result is invariant under the swap". That parenthetical is
 false and is what let the defect stand — <code>b²</code>, trace and determinant are
 invariant; the result is not.</p>
 <hr>
-<h2>CLOSED 2026-09-04 — proved sorry-free (PR #6662)</h2>
+<h2>CLOSED 2026-09-04 — proved sorry-free (<a href="https://github.com/litlfred/qou/pull/6662">PR #6662</a>)</h2>
 <p><code>chi_v21_matrix_trace_identity</code> is proved. <code>#print axioms</code> =
 <code>[propext, Classical.choice, Quot.sound]</code>; no <code>sorryAx</code>. The statement is
 byte-identical to the one that carried the <code>sorry</code> — only the matrices it is

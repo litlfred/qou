@@ -87,4 +87,5 @@ xmlns="http://www.w3.org/2000/svg" fill="black" height="18px">\
 /* qou: site chrome in rustdoc */
 body.rustdoc{flex-wrap:wrap}
 body.rustdoc>.fa-page-bar{flex:0 0 100%;max-width:100%}
+body.rustdoc>main{flex:1 1 0;min-width:0}
 @media (min-width:701px){body.rustdoc>.sidebar{top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px));height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}

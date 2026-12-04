@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>scripts/lean-axiom-guard.py</code> — the keystone <code>#print axioms</code> gate, whose whole purpose is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a> — the keystone <code>#print axioms</code> gate, whose whole purpose is
 to catch a declaration that silently starts depending on <code>sorryAx</code> — <strong>could not run at
 all</strong>, and the reason was invisible.</p>
-<p><strong>Half fixed (2026-08-10).</strong> <code>scripts/lean-direct-env.sh</code> built <code>LEAN_PATH</code> from
+<p><strong>Half fixed (2026-08-10).</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-env.sh"><code>scripts/lean-direct-env.sh</code></a> built <code>LEAN_PATH</code> from
 <code>find .lake …</code>, i.e. <strong>relative</strong> paths. The guard writes its probe to a <strong>temp file</strong> and
 runs <code>lean</code> there, so every entry missed and it failed with</p>
 <pre><code>error: unknown module prefix 'QOU'
@@ -1284,7 +1284,7 @@ sat untouched on the strength of that estimate.</p>
 <h3>Worse than "cannot run": NOTHING INVOKED IT</h3>
 <p>The bean's item 3 worried the gate "silently protects nothing" <em>because it could not
 run</em>. Grepping <code>.github/</code>, <code>scripts/</code> and <code>.claude/</code> for <code>lean-axiom-guard</code> returns
-<strong>one hit, a passing mention in a comment inside <code>scripts/lean-direct-env.sh</code></strong>. No
+<strong>one hit, a passing mention in a comment inside <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-env.sh"><code>scripts/lean-direct-env.sh</code></a></strong>. No
 workflow, no skill, no command, no <code>/prepare-merge</code> step ever called it. A gate nobody
 invokes protects nothing whether or not it works — which is exactly the failure mode it
 was written to catch in the corpus's proofs.</p>
@@ -1326,7 +1326,7 @@ it is cheap; that is a scoping question, not this bean.</p>
 <hr>
 <p><strong>2026-08-15 (later) — a sibling landed a staleness check on main the same day, and it
 would have disabled the gate this bean just enabled.</strong></p>
-<p>Merging <code>origin/main</code> (35 commits) conflicted in <code>scripts/lean-axiom-guard.py</code>. Main had
+<p>Merging <code>origin/main</code> (35 commits) conflicted in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-axiom-guard.py"><code>scripts/lean-axiom-guard.py</code></a>. Main had
 added <code>check_freshness</code>, motivated by a real failure:</p>
 <blockquote>
 <p>"the guard reported all-match against 9-day-old oleans while five of the underlying

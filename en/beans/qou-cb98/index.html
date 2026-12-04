@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T23:35:12Z">2026-08-08 23:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:00:00Z">2026-11-28 22:00 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-oahk/">Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)</a> <code>qou-oahk</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-oahk/">Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)</a> <a href="../qou-oahk/"><code>qou-oahk</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1237,21 +1237,21 @@ Use here: At t = 1 this is exactly the moment formula the Hecke-Blitvic proof bl
 Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
 <p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8486, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8486">#8486</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>2026-11-21 (expo-chapter): BLOCKED on source. blitvic2012-clt (arXiv:1205.4003) is not in library/ (no INDEX row, no directory) and arxiv.org is refused by this session egress proxy, so Thm 2 eq. (12) cannot be checked. The json note says library/blitvic2012.pdf holds this paper; that file does not exist on main. Next step: ingest the PDF (uploads/ -> library/), then swap the locator at hecke-satisfies-blitvic-hypothesis-proof.md:82.</p>
 <h2>Literature Handoff (2026-11-28)</h2>
 <ul>
-<li><strong>OA Literature Handoff (<code>qou-oahk</code>, 2026-11-28, PR #10169 <code>161bf9431664</code>):</strong> Ingested <code>arxiv-1205.4003v1</code> (<code>blitvic2012-clt</code>) and <code>arxiv-1111.6565v4</code> (<code>blitvic2012</code>) on <code>origin/main</code> — inspect <code>library/arxiv-1205.4003v1/sections/sec-001-11-main-results.md:70-158</code> for Theorem 2 / eq. (12).</li>
+<li><strong>OA Literature Handoff (<a href="../qou-oahk/"><code>qou-oahk</code></a>, 2026-11-28, <a href="https://github.com/litlfred/qou/pull/10169">PR #10169</a> <a href="https://github.com/litlfred/qou/commit/161bf9431664"><code>161bf9431664</code></a>):</strong> Ingested <code>arxiv-1205.4003v1</code> (<code>blitvic2012-clt</code>) and <code>arxiv-1111.6565v4</code> (<code>blitvic2012</code>) on <code>origin/main</code> — inspect <a href="https://github.com/litlfred/qou/blob/HEAD/library/arxiv-1205.4003v1/sections/sec-001-11-main-results.md#L70"><code>library/arxiv-1205.4003v1/sections/sec-001-11-main-results.md:70-158</code></a> for Theorem 2 / eq. (12).</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:55:00Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:55:00Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 11 (<code>e98f8bcc</code>)</li>
+<li><strong>Holder:</strong> Sibling 11 (<a href="https://github.com/litlfred/qou/commit/e98f8bcc"><code>e98f8bcc</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10177 (<code>[blitvic2012-clt]</code> Thm 2 eqs. 12-13) (<code>a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10177">PR #10177</a> (<code>[blitvic2012-clt]</code> Thm 2 eqs. 12-13) (<a href="https://github.com/litlfred/qou/commit/a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94"><code>a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94</code></a>).</li>
 </ul>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:13:08Z">2026-08-24 14:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:31:33Z">2026-11-22 21:31 UTC</time></td></tr>
     </tbody></table>
@@ -1315,7 +1315,7 @@ implies <code>E_{r₀} = E_{r₀+1} = … = E_∞</code>" is true only in that c
 absent laws: <code>d ∘ d = 0</code> and the page-turning isomorphism. Then
 <code>CollapsesAt r₀ → E_{r₀} ≅ E_∞</code> becomes a <strong>theorem</strong> rather than a definition.</p>
 <p><code>LinearMap.ker</code>, <code>LinearMap.range</code> and quotients are all in Mathlib. It is the
-<em>general</em> spectral-sequence theory that is missing (<code>qou-pan0</code>), <strong>not this</strong> —
+<em>general</em> spectral-sequence theory that is missing (<a href="../qou-pan0/"><code>qou-pan0</code></a>), <strong>not this</strong> —
 so the honest minimal version is buildable today, and my earlier framing
 ("spectral sequences absent from Mathlib, therefore blocked") was too pessimistic
 about this particular file. Correcting that here.</p>
@@ -1483,26 +1483,26 @@ one, but do not close this one without doing the split first.</p>
 </ul>
 <p><code>k⋆ := max_{λ ∈ supp(T_w)} depth_GB(λ)</code> is finite for the reason Step 3 states — a maximum over a finite NF support — and the spectral sequence plays no part in fixing it. So collapse at E₂ does not fix <code>k⋆</code>, and needing a specific <code>k⋆</code> is not a reason to need E₂ rather than some other page.</p>
 <p><strong>And separating them is what makes the E₂ claim reachable.</strong> Read as a statement about <code>p</code>, Step 1 <em>is</em> concentration in one column — the <code>N = 0</code> case — and <code>collapses_two_of_bounded_support</code> already covers <code>N ≤ 1</code>. The bean treats E₂ as the hard strong form that boundedness cannot reach; for the window the mass formula actually states, boundedness reaches it exactly.</p>
-<h3>What landed (PR #6452)</h3>
+<h3>What landed (<a href="https://github.com/litlfred/qou/pull/6452">PR #6452</a>)</h3>
 <p><code>QOU/Mathlib/ConcentratedColumnCollapse.lean</code> — the <code>p = 0</code>-column page family, <code>concentrated_collapses</code> (concentration ⇒ <code>Collapses S 2</code>, for <strong>every</strong> differential the family admits; the proof never inspects <code>S.d</code>), and <code>gbCollapsesOfConcentrated</code>, the first <code>GBFiltrationCollapsesAtE2</code> in the corpus whose witness is neither <code>PUnit</code> nor an assumption. Inhabitation is an existence theorem rather than a named model, following <code>PagedSpectralSequence.lean</code>'s stated reason.</p>
 <p><code>lean</code>-direct exit 0 (7/7, no warnings); <code>#print axioms</code> clean on all five declarations; an <code>example</code> confirms the discharge applies at a concrete <code>R</code>. Registered in <code>QOU.lean</code>, which carried none of this cluster.</p>
 <h3>Still open, and unchanged by any of the above</h3>
 <p><strong>The concentration itself.</strong> Nothing shows the Gröbner-filtration spectral sequence of <code>H_n(R,q)</code> is concentrated in the <code>p = 0</code> column. That is <code>S-GB-spectral-collapse</code>, it is what the binding-energy exactness rests on, and it is still an assertion. What is no longer assumed is the step from concentration to collapse.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Verification &#x26; Audit Note (2026-11-16 — Round 47, PR #8147)</h2>
+<h2>Verification &#x26; Audit Note (2026-11-16 — Round 47, <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a>)</h2>
 <ul>
 <li>Verified on <code>main</code> (<code>folio/quantum-observable-universe/lean/QOU/Mathlib/</code>) that:
 <ol>
-<li>All 7 vacuous <code>instance</code> declarations in <code>QOU/Mathlib/SpectralSequence.lean</code> were demoted to <code>def</code> in commit <code>b61f6a4fd3</code> (<code>0</code> <code>instance</code> declarations remain in <code>SpectralSequence.lean</code>).</li>
-<li><code>QOU/Mathlib/PagedSpectralSequence.lean</code> (<code>571147350c</code>) and <code>QOU/Mathlib/ConcentratedColumnCollapse.lean</code> (<code>1949f25d71</code>, <code>gbCollapsesOfConcentrated</code>, <code>concentrated_collapses</code>) are landed (<code>0</code> <code>sorry</code>) and wired into <code>QOU.lean</code>.</li>
+<li>All 7 vacuous <code>instance</code> declarations in <code>QOU/Mathlib/SpectralSequence.lean</code> were demoted to <code>def</code> in commit <a href="https://github.com/litlfred/qou/commit/b61f6a4fd3"><code>b61f6a4fd3</code></a> (<code>0</code> <code>instance</code> declarations remain in <code>SpectralSequence.lean</code>).</li>
+<li><code>QOU/Mathlib/PagedSpectralSequence.lean</code> (<a href="https://github.com/litlfred/qou/commit/571147350c"><code>571147350c</code></a>) and <code>QOU/Mathlib/ConcentratedColumnCollapse.lean</code> (<a href="https://github.com/litlfred/qou/commit/1949f25d71"><code>1949f25d71</code></a>, <code>gbCollapsesOfConcentrated</code>, <code>concentrated_collapses</code>) are landed (<code>0</code> <code>sorry</code>) and wired into <code>QOU.lean</code>.</li>
 </ol>
 </li>
 <li>Kept at <code>status: in-progress</code> per owner rule (no unilateral bean closure).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8147, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "qou-fngs: collapse PROVED from a parity grading, not assumed"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8147">#8147</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "<a href="./">qou-fngs</a>: collapse PROVED from a parity grading, not assumed"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>, main 3c4c98fcc.
 Done on main: <code>lean/QOU/Mathlib/SpectralSequence.lean</code> declares <code>def canonicalTrivial</code> (not an <code>instance</code>), with a docstring explaining why. No global instance of <code>GBFiltrationCollapsesAtE2</code> exists (<code>git grep "instance.*GBFiltrationCollapsesAtE2"</code> is empty). Nothing left to do.</p>

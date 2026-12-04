@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-25T13:00:16Z">2026-07-25 13:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:09Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>W1 re-scope note (2026-07-25, qou-xik5 audit)</h2>
+<h2>W1 re-scope note (2026-07-25, <a href="../qou-xik5/">qou-xik5</a> audit)</h2>
 <p>Title correction: the class does NOT carry "Markov normalization" — (M3) is
 documented-not-enforced (MarkovTraceOnHecke.lean:70-71) and <code>tr(1)=1</code> is not a
 field. W3's actual target: prove the THREE class fields (<code>cyclic</code>, <code>map_add</code>,
@@ -1228,8 +1228,8 @@ field. W3's actual target: prove the THREE class fields (<code>cyclic</code>, <c
 property feeds the separate <code>MarkovStabilization</code> class
 (<code>observationFrame_stabilizes</code> consumer) — may be delivered alongside, but the
 <code>MarkovTrace</code> instance does not block on it. No positivity anywhere
-(<code>docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md</code>).</p>
-<h2>W3 first half landed — PR #5827 (2026-08-26)</h2>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md"><code>docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md</code></a>).</p>
+<h2>W3 first half landed — <a href="https://github.com/litlfred/qou/pull/5827">PR #5827</a> (2026-08-26)</h2>
 <p><code>QOU/Machinery/MarkovTowerBridge.lean</code>: <strong>4 of cyclic_two_g's 7 hypotheses derived</strong>
 from the W2 interface (<code>HeckeTower.HeckeConditionalExpectation</code>), leaving <code>hIH</code>
 (the induction hypothesis) and <code>hgwg</code> (the Markov reduction).</p>
@@ -1250,18 +1250,18 @@ guard --selftest PASS; lean_freshness --selftest PASS.</p>
 build one. Conditional-proved is not premise-established — what changed is the
 SIZE of the conditional. W3's remaining half is the MarkovTrace class fields
 (cyclic + Markov normalisation) from the tower, which still needs <code>hgwg</code>; the
-coset-sum bricks for it are in QOU/Machinery/MarkovCosetLift.lean (PR #5822).</p>
-<p><strong>W2 note:</strong> bean qou-2017 is marked completed with NO completion evidence in its
+coset-sum bricks for it are in QOU/Machinery/MarkovCosetLift.lean (<a href="https://github.com/litlfred/qou/pull/5822">PR #5822</a>).</p>
+<p><strong>W2 note:</strong> bean <a href="../qou-2017/">qou-2017</a> is marked completed with NO completion evidence in its
 body. Verified against the corpus instead: HeckeTowerBasicConstruction.lean does
 exist and does carry the three classes at :169/:187/:209. Deliverable is real.</p>
 <h2>W3 second half is BLOCKED, and on a specific missing brick (2026-08-26)</h2>
 <p>The remaining target is the <code>MarkovTrace</code> class field <code>cyclic : ∀ x y : H, tr (x*y) = tr (y*x)</code>
 (<code>MarkovTraceOnHecke.lean:80</code>) — note it is <strong>unconditional in x,y</strong>.</p>
-<p><code>cyclic_two_g_of_tower</code> (PR #5827) gives cyclicity only for words already in the
+<p><code>cyclic_two_g_of_tower</code> (<a href="https://github.com/litlfred/qou/pull/5827">PR #5827</a>) gives cyclicity only for words already in the
 shape <code>(u·g·v)·(p·g·r)</code> with u,v,p,r in H_n. Getting from there to arbitrary
 x,y needs the <strong>spanning decomposition H_{n+1} = H_n + H_n σ_n H_n</strong>, to reduce a
 general element to that shape. That decomposition <strong>does not exist in the corpus</strong>
-(see the finding appended to qou-2017 — it was a named W2 deliverable, undelivered).</p>
+(see the finding appended to <a href="../qou-2017/">qou-2017</a> — it was a named W2 deliverable, undelivered).</p>
 <p><strong>Deriving <code>hgwg</code> does NOT unblock this.</strong> <code>hgwg</code> would additionally need the
 Markov property of the conditional expectation, <code>ε (b · σₙ · c) = z • (b·c)</code>, which
 is NOT a field of <code>HeckeConditionalExpectation</code> (that class has exactly <code>retract</code>
@@ -1274,7 +1274,7 @@ the Markov reduction, is documented-not-enforced in the <code>MarkovTrace</code>
 σₙ is absent from its signature.</p>
 <p><strong>Real next brick:</strong> the spanning decomposition, as a §3b class with a
 content-bearing field, then W3's second half becomes reachable.</p>
-<h2>CE + Markov fields DISCHARGED for H2 subset H3 (2026-08-26, PR #5827)</h2>
+<h2>CE + Markov fields DISCHARGED for H2 subset H3 (2026-08-26, <a href="https://github.com/litlfred/qou/pull/5827">PR #5827</a>)</h2>
 <p>All three class fields proved concretely. epsLin is FORCED, not chosen — every
 entry read off the coset table by imposing the Markov property:</p>
 <p>eps v = &#x3C;v0 + z.v2 + z.v5 , v1 + z.v3 + z.v4 + z.h.v5></p>
@@ -1294,7 +1294,7 @@ UNCONDITIONALLY INSTANTIABLE at this rung.</p>
 <p>Not done here: that is a signature change to classes predating this work, which
 JonesBasicConstruction also binds. Left to the author.</p>
 <p>Guard rc=0 on 77 entries (74 -> 77).</p>
-<h2>W3 first half MERGED — PR #5827, 2026-08-26 (rebase, sha 09e2be2b50)</h2>
+<h2>W3 first half MERGED — <a href="https://github.com/litlfred/qou/pull/5827">PR #5827</a>, 2026-08-26 (rebase, sha 09e2be2b50)</h2>
 <p>Landed: the bridge (4 of 7 hypotheses derived), spanning class + its H2-H3
 instance, rank-bounded presentation + H2A/H3A instances, and all three CE/Markov
 class FIELDS proved concretely.</p>
@@ -1308,10 +1308,10 @@ JonesBasicConstruction also binds.</p>
 <p>And this is ONE RUNG. Nothing here speaks to general n; WenzlTowerStep untouched.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — W3 Iterated Conditional Expectation Tower Trace (<code>QOU.Foundations.ConventionDKeystoneTraceTower</code>, PR #8214)</h2>
+<h2>2026-11-16 — W3 Iterated Conditional Expectation Tower Trace (<code>QOU.Foundations.ConventionDKeystoneTraceTower</code>, <a href="https://github.com/litlfred/qou/pull/8214">PR #8214</a>)</h2>
 <ul>
 <li>Formalized <code>iteratedTowerTrace</code>, <code>iteratedTowerTrace_map_add</code>, <code>iteratedTowerTrace_map_smul</code>, and <code>iteratedTowerTrace_markov_step</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/ConventionDKeystoneTraceTower.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
-<li>Commit: <code>7cc3c04b0719e92286ff6279855cbf3f0b9a7826</code> | PR: <code>https://github.com/litlfred/qou/pull/8214</code></li>
+<li>Commit: <a href="https://github.com/litlfred/qou/commit/7cc3c04b0719e92286ff6279855cbf3f0b9a7826"><code>7cc3c04b0719e92286ff6279855cbf3f0b9a7826</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8214</code></li>
 <li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

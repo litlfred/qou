@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <code>qou-5lsb</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <a href="../qou-5lsb/"><code>qou-5lsb</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <code>qou-5lsb</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5lsb/">Migration: content data, QA sidecars and library</a> <a href="../qou-5lsb/"><code>qou-5lsb</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-14T17:50:00Z">2026-10-14 17:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:23Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1230,10 +1230,10 @@ details.bb-more > .bb-log-list {
 </ol>
 <p>The owner chose <strong>"1 + 2"</strong>. Option 1 is platform work, in folio-assistant bean <code>folio-assistant-63q4</code>: Reference KG nodes, a path-limited bibliography viewer like the glossary, and exports in BibTeX / CSL-JSON / RIS / Dublin Core. This bean is qou's half of option 2.</p>
 <p>Dublin Core was not chosen as the <strong>source</strong>, for two reasons. It has no proper fields for volume, issue, page or series; for example, <code>rogers1907</code> is Proc. LMS <em>series 2</em>. Moving to it would also force <code>export-bibtex</code> to change and risk lossy PDFs. Every Reference node will still <em>read</em> as Dublin Core through its JSON-LD context (63q4).</p>
-<p>This supersedes one line of the C9 plan (<code>docs/audits/2026-10-04-workplan-and-migration/C9_bib_references_migration_plan.md</code> §2), which kept <code>references.ts</code> as a single module.</p>
+<p>This supersedes one line of the C9 plan (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-04-workplan-and-migration/C9_bib_references_migration_plan.md"><code>docs/audits/2026-10-04-workplan-and-migration/C9_bib_references_migration_plan.md</code></a> §2), which kept <code>references.ts</code> as a single module.</p>
 <h2>What changes</h2>
 <ul>
-<li><strong>Split</strong> <code>folio/schema/references.ts</code> (~915 <code>ref()</code> entries) into <code>folio/references/&#x3C;key>.json</code>, one file per entry.
+<li><strong>Split</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>folio/schema/references.ts</code></a> (~915 <code>ref()</code> entries) into <code>folio/references/&#x3C;key>.json</code>, one file per entry.
 <ul>
 <li>Each file is CSL-JSON plus the derived <code>library</code> block, with <code>$schema: folio-reference/v1</code> (the schema comes from 63q4).</li>
 <li>Declare the directory in qou's declaration with graph typology <code>references</code> (or the name 63q4 fixes).</li>
@@ -1246,12 +1246,12 @@ details.bb-more > .bb-log-list {
 <li>they are re-pointed at the directory one at a time, and the shim is removed last.</li>
 </ul>
 </li>
-<li><strong>Point <code>scripts/sync-references-library.py</code></strong> at the per-entry files. It writes the <code>library</code> block, so it must edit one file, not a 17k-line module.</li>
+<li><strong>Point <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-references-library.py"><code>scripts/sync-references-library.py</code></a></strong> at the per-entry files. It writes the <code>library</code> block, so it must edit one file, not a 17k-line module.</li>
 <li><strong>Leave the 12 open sync cases</strong> (<code>8tlx</code> B6) to the owner's ruling, as now.</li>
 </ul>
 <h2>Done when</h2>
 <ul>
-<li><code>export-bibtex --check</code> gives a byte-identical <code>references.bib</code> before and after the split, so the LaTeX/PDF output is unchanged.</li>
+<li><code>export-bibtex --check</code> gives a byte-identical <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> before and after the split, so the LaTeX/PDF output is unchanged.</li>
 <li><code>run-validate-references.ts</code> reports the same counts as before.</li>
 <li>Each <code>folio/references/&#x3C;key>.json</code> passes the <code>folio-reference/v1</code> validator (once 63q4 lands; until then, the CSL-JSON Zod check <code>ref()</code> applies now).</li>
 <li>The 63q4 generator emits <code>references/&#x3C;key>.jsonld</code> for every entry, so every <code>cito:cites</code> IRI in qou's block JSON-LD resolves.</li>
@@ -1296,12 +1296,12 @@ details.bb-more > .bb-log-list {
 <li><strong>Built by code, still inline:</strong> <code>leitner2026</code> (from <code>paperIdentity</code>).</li>
 <li><strong>Order.</strong> The <code>ORDER</code> list in <code>references.ts</code> holds one <code>{ id: … }</code> line per entry, plus the 742 comment lines between entries. The loader refuses a duplicate, a missing file or an unlisted file. The <code>id:</code> spelling keeps the key-only text scanners working (platform <code>bib-cite-resolves</code>, <code>check-citation-keys.py</code>).</li>
 <li><strong><code>sync-references-library.py</code></strong> writes per-entry files and refuses the old layout (exit 2).</li>
-<li><strong>Seven Python text scanners</strong> read the entries through <code>scripts/lib/references_dir.py</code>.</li>
+<li><strong>Seven Python text scanners</strong> read the entries through <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/references_dir.py"><code>scripts/lib/references_dir.py</code></a>.</li>
 </ul>
 <p>Measured:</p>
 <ul>
 <li>the exported array equals main's;</li>
-<li><code>references.bib</code> is byte-identical (clock frozen, sha256 <code>b523e450…</code>);</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> is byte-identical (clock frozen, sha256 <code>b523e450…</code>);</li>
 <li><code>run-validate-references</code> output is identical (0 errors / 183 warnings / 460 info);</li>
 <li>all 913 files pass core <code>ReferenceNodeSchema</code>;</li>
 <li>with the declaration added, core's <code>bibliography-page</code> <code>collect()</code> at platform main reads 913 entries, 0 invalid.</li>
@@ -1309,7 +1309,7 @@ details.bb-more > .bb-log-list {
 <p><strong>Still open:</strong></p>
 <ol>
 <li>
-<p><strong>The <code>qou.json</code> declaration is NOT committed.</strong> At the pinned platform (<code>c56b73b</code>), <code>readDeclaration</code> throws <code>unknown graph typology "references"</code>. That misroots every platform script, the trap <code>.folio-assistant-pin</code> records. The declaration needs a pin bump past a core that registers <code>references</code>, which is an owner call.</p>
+<p><strong>The <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> declaration is NOT committed.</strong> At the pinned platform (<a href="https://github.com/litlfred/qou/commit/c56b73b"><code>c56b73b</code></a>), <code>readDeclaration</code> throws <code>unknown graph typology "references"</code>. That misroots every platform script, the trap <code>.folio-assistant-pin</code> records. The declaration needs a pin bump past a core that registers <code>references</code>, which is an owner call.</p>
 </li>
 <li>
 <p><strong>Platform-side text readers of <code>references.ts</code></strong> still scan for entry bodies and will see only <code>leitner2026</code>:</p>
@@ -1324,15 +1324,15 @@ details.bb-more > .bb-log-list {
 <p><strong>Done-when item 4</strong> (63q4's <code>references/&#x3C;key>.jsonld</code> generator) belongs to the platform.</p>
 </li>
 <li>
-<p><strong>Skills docs</strong> under <code>skills/local/</code> still say "add a <code>ref()</code> in references.ts".</p>
+<p><strong>Skills docs</strong> under <a href="https://github.com/litlfred/qou/tree/HEAD/skills/local"><code>skills/local/</code></a> still say "add a <code>ref()</code> in references.ts".</p>
 </li>
 </ol>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-5lsb</code>: old parent <code>qou-8tlx</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-5lsb/"><code>qou-5lsb</code></a>: old parent <a href="../qou-8tlx/"><code>qou-8tlx</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): folio/references/ has 1477 per-entry files; qou.json:34-39 declares id references, path folio/references/ (bean qou-l7pj); folio/schema/references.ts is the 3403-line loader. Done-when item 4 (jsonld generator) is platform folio-assistant-63q4.
+<p>Evidence (checked on main 84c93f9fc): folio/references/ has 1477 per-entry files; qou.json:34-39 declares id references, path folio/references/ (bean <a href="./">qou-l7pj</a>); folio/schema/references.ts is the 3403-line loader. Done-when item 4 (jsonld generator) is platform folio-assistant-63q4.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

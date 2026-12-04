@@ -1233,7 +1233,7 @@ and were auto-reverted, so the classifier is discriminating, not blanket.</p>
 <h2>Not fixed here, deliberately</h2>
 <p>The gates run dirties nine audit witnesses as a side effect. Committing the three
 regenerated ones from a <strong>Lean-only</strong> PR is exactly the error AGENTS.md records as
-made-and-reverted in <code>8176c82707</code> — "never commit unrelated audit witnesses the
+made-and-reverted in <a href="https://github.com/litlfred/qou/commit/8176c82707"><code>8176c82707</code></a> — "never commit unrelated audit witnesses the
 resolution sweeps in". All nine were discarded (<code>git checkout -- computations/</code>,
 tree back to 0 modified).</p>
 <h2>What the next agent needs to do</h2>
@@ -1251,14 +1251,14 @@ not bundled into unrelated work.</li>
 <h2>Separately: the four standing REDs are still main's</h2>
 <p>Same run, verified at <code>behind = 0</code>: <code>q0-anchor flip</code>, <code>q0-anchor refill ratchet</code>,
 <code>float64-padding ratchet</code>, <code>q0-value drift ratchet</code>. Unchanged from the earlier
-measurement, and owned by <code>qou-k6b3</code> / <code>qou-hhm3</code> / <code>qou-cds3</code>. Not this bean's scope
+measurement, and owned by <a href="../qou-k6b3/"><code>qou-k6b3</code></a> / <a href="../qou-hhm3/"><code>qou-hhm3</code></a> / <a href="../qou-cds3/"><code>qou-cds3</code></a>. Not this bean's scope
 — noted so a reader does not mistake the three stale witnesses above for the cause of
 those four.</p>
 <h2>Items 1 and 2 ANSWERED 2026-08-30 — and item 3 is superseded, do NOT do it</h2>
 <p>This bean asked the next agent for three things. Two are now measured; the third
 turns out to be the wrong action.</p>
 <h3>1. Which counts changed</h3>
-<p>Measured on a tree at <strong>0 behind</strong> <code>origin/main</code> (<code>5dc5727d80</code>), from a branch
+<p>Measured on a tree at <strong>0 behind</strong> <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/5dc5727d80"><code>5dc5727d80</code></a>), from a branch
 whose diff touches zero <code>computations/</code> paths. Four witnesses moved, not three —
 the set is not stable across runs because it tracks main's own churn:</p>
 <pre><code>witness-provenance-audit    total_scanned      2939 -> 2948
@@ -1281,21 +1281,21 @@ computations/probes/casimir-q-factorial-probe.witness.json
 </code></pre>
 <p>None is mine; <code>total_scanned</code> rising 2939 -> 2948 is main landing nine new
 witnesses. Note the <code>pyhecke_native_build</code> hash also moved
-(<code>e186e42e6d8dd38a</code> -> <code>110b330d42788fa0</code>) — that one is <strong>this container's
+(<a href="https://github.com/litlfred/qou/commit/e186e42e6d8dd38a"><code>e186e42e6d8dd38a</code></a> -> <a href="https://github.com/litlfred/qou/commit/110b330d42788fa0"><code>110b330d42788fa0</code></a>) — that one is <strong>this container's
 environment stamp</strong>, not corpus movement, and is a second reason not to commit.</p>
 <h3>3. "Commit them on an audit-scoped branch" — SUPERSEDED</h3>
-<p>Do not. Bean <code>qou-v0t8</code>'s later sections carry a stronger revised rule reached
+<p>Do not. Bean <a href="../qou-v0t8/"><code>qou-v0t8</code></a>'s later sections carry a stronger revised rule reached
 after this bean was written: <strong>never commit a tree-measuring audit witness from
 a feature branch, regardless of ratchet direction or how current the tree is.</strong>
 These are <em>contended</em> files — main regenerates them on its own cadence, so a
 branch that commits one acquires a conflict that recurs on every subsequent
-main landing. Measured there: PR #5805 went <code>mergeable_state: dirty</code> within
+main landing. Measured there: <a href="https://github.com/litlfred/qou/pull/5805">PR #5805</a> went <code>mergeable_state: dirty</code> within
 twenty minutes, on exactly the file the gate told it to commit, from a tree
 that was 0 behind.</p>
 <p>The four here were reverted. <code>precision-gates.sh</code> now says so itself — the
 banner's "commit the regenerated one" is gated to <code>main</code> only, and on any other
 branch it prints "DO NOT COMMIT THESE. Revert them" with both failure modes
-(guard landed 2026-08-30, <code>qou-v0t8</code> closed).</p>
+(guard landed 2026-08-30, <a href="../qou-v0t8/"><code>qou-v0t8</code></a> closed).</p>
 <p>Nothing is lost by reverting: the movement is main's, which main carries anyway.</p>
 
 

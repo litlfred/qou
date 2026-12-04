@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T16:46:17Z">2026-07-24 16:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:17:00Z">2026-11-21 13:17 UTC</time></td></tr>
     </tbody></table>
@@ -1248,11 +1248,11 @@ in durable artifacts without the (a)/(b) scope classification.</p>
 <p>Was in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 69 Update (2026-11-18T11:37:12Z)</h2>
 <ul>
-<li>Addressed in PR <code>litlfred/qou#8454</code> (HEAD <code>23a754272622fa31774e4f5d1455018224c86d36</code>, C1 <code>bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6</code>).</li>
+<li>Addressed in PR <a href="https://github.com/litlfred/qou/issues/8454"><code>litlfred/qou#8454</code></a> (HEAD <a href="https://github.com/litlfred/qou/commit/23a754272622fa31774e4f5d1455018224c86d36"><code>23a754272622fa31774e4f5d1455018224c86d36</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6"><code>bcdf148ad3ef8ce5d5b1c640e65680b5b11b62b6</code></a>).</li>
 </ul>
 <h2>2026-11-21T12:17:51Z — every cycle classified, sorry-free (pnp-collatz drain, <a href="https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3">https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3</a>)</h2>
 <p>Superseded-premise check (owner request 2026-11-21): none used; pure algebra over ℤ[q^{±1}].</p>
-<p>Branch <code>claude/qcollatz-cycle-classification-2026-11-21</code> (commit <code>532c188f3</code>) adds <code>QOU/AppendixSurreals/collatz_cycle_classification.lean</code>. <code>laurent_cycle_classification</code> proves that every periodic orbit of the Skein–Collatz map on <code>LaurentPolynomial ℤ</code> starts at <code>0</code>, <code>-q⁻²</code> (the odd fixed point), <code>q⁻¹</code> or <code>1+q⁻¹</code> (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:</p>
+<p>Branch <code>claude/qcollatz-cycle-classification-2026-11-21</code> (commit <a href="https://github.com/litlfred/qou/commit/532c188f3"><code>532c188f3</code></a>) adds <code>QOU/AppendixSurreals/collatz_cycle_classification.lean</code>. <code>laurent_cycle_classification</code> proves that every periodic orbit of the Skein–Collatz map on <code>LaurentPolynomial ℤ</code> starts at <code>0</code>, <code>-q⁻²</code> (the odd fixed point), <code>q⁻¹</code> or <code>1+q⁻¹</code> (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:</p>
 <ul>
 <li><code>ord ≤ -2</code>: an even step lowers the second-lowest coefficient by the lowest one and an odd step fixes it ⇒ no even step ⇒ affine all-odd fixed point.</li>
 <li><code>ord ≥ 0</code>: evaluation at <code>q=0</code> adds 1 per odd step ⇒ no odd step ⇒ 0.</li>
@@ -1261,7 +1261,7 @@ in durable artifacts without the (a)/(b) scope classification.</p>
 </ul>
 <p>Scope: the formal ring ℤ[q^{±1}] only; says nothing about <code>reaches_cycle</code> or about classical Collatz. The PR awaits owner approval (math-repo rule). Mark completed when it merges.</p>
 <p><strong>For this bean:</strong> B1/B2/B3 are all superseded by a full classification. The affine (A≠1) nontrivial-cycle exclusion holds for every word, so this bean's goal is met once the PR merges.</p>
-<p>2026-11-21: PR #8846 MERGED. QOU.AppendixSurreals.CollatzCycleClassification.laurent_cycle_classification (sorry-free, standard axioms) classifies every cycle of the Skein-Collatz map on Z[q^±1]: only 0, -q^-2 and the fundamental cycle {q^-1, 1+q^-1}. Convergence/divergence stays open (not claimed).</p>
+<p>2026-11-21: <a href="https://github.com/litlfred/qou/pull/8846">PR #8846</a> MERGED. QOU.AppendixSurreals.CollatzCycleClassification.laurent_cycle_classification (sorry-free, standard axioms) classifies every cycle of the Skein-Collatz map on Z[q^±1]: only 0, -q^-2 and the fundamental cycle {q^-1, 1+q^-1}. Convergence/divergence stays open (not claimed).</p>
 
 
 </section>

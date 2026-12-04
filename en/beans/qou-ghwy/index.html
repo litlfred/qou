@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <code>qou-20sx</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-20sx/">Weak-isospin (up/down-type) grading orthogonal to generation winding — the convergence target unlocking charmed-hadron masses + sin^2theta_W + hypercharge Y</a> <a href="../qou-20sx/"><code>qou-20sx</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T05:01:07Z">2026-09-03 05:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:32Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-09-03 (session qou-ggdk). computations/close_321_weinberg_gap.py lines 101, 247-259, 284-285, 309-314, 612-699: exact sympy Hecke matrices cast to np.complex128 and eigen-decomposed; every emitted scalar float(); bare sum() over floats; det_product fields -0.9999999999999998 etc. are the float64 floor of exact ±1. Witness close-321-weinberg-gap.witness.json advertises engine: sympy, precisionMetadata.compute_dps: 70, output_dps: 60 — none true of the numerics; 127 raw-float64 fields (largest in the row); description string 1.0223944 vs computed residual_target 1.022385744453899. mpf_mixed_arithmetic_audit and numpy_mpmath_dtype_leak_audit are green because the producer never imports mpmath — a 27th row for the detector-blindness taxonomy. Verdict path_c_status = inconclusive is unaffected (thresholds 1e-3/1e-2). Fix at the producer: mpmath eigen/determinant at declared dps, mp.nstr serialization; then the witness's precisionMetadata becomes true. Do NOT quote any digit past ~13 from the current witness. Tower status: ORDER-ZERO-ONLY (pure-pattern trace ratio).</p>
-<h2>2026-10-10 — reparented under qou-20sx</h2>
-<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <code>qou-20sx</code>, the electroweak front's node, instead of directly under the epic <code>qou-8lxd</code>. Only the parent changed. Status, scope and body are untouched.</p>
-<h2>Progress (2026-11-16, PR #8211)</h2>
+<p>Measured 2026-09-03 (session <a href="../qou-ggdk/">qou-ggdk</a>). computations/close_321_weinberg_gap.py lines 101, 247-259, 284-285, 309-314, 612-699: exact sympy Hecke matrices cast to np.complex128 and eigen-decomposed; every emitted scalar float(); bare sum() over floats; det_product fields -0.9999999999999998 etc. are the float64 floor of exact ±1. Witness close-321-weinberg-gap.witness.json advertises engine: sympy, precisionMetadata.compute_dps: 70, output_dps: 60 — none true of the numerics; 127 raw-float64 fields (largest in the row); description string 1.0223944 vs computed residual_target 1.022385744453899. mpf_mixed_arithmetic_audit and numpy_mpmath_dtype_leak_audit are green because the producer never imports mpmath — a 27th row for the detector-blindness taxonomy. Verdict path_c_status = inconclusive is unaffected (thresholds 1e-3/1e-2). Fix at the producer: mpmath eigen/determinant at declared dps, mp.nstr serialization; then the witness's precisionMetadata becomes true. Do NOT quote any digit past ~13 from the current witness. Tower status: ORDER-ZERO-ONLY (pure-pattern trace ratio).</p>
+<h2>2026-10-10 — reparented under <a href="../qou-20sx/">qou-20sx</a></h2>
+<p>Owner decision 7b (ofri, 2026-10-10): the electroweak (<code>8f-ew</code>) beans are grouped under <a href="../qou-20sx/"><code>qou-20sx</code></a>, the electroweak front's node, instead of directly under the epic <a href="../qou-8lxd/"><code>qou-8lxd</code></a>. Only the parent changed. Status, scope and body are untouched.</p>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8211">PR #8211</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 theorem proved (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ElectroweakWeinbergTraceLeptonFiltrationHiggsAndVevScale.lean</code></li>
-<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe and witness stamped (<code>8ca6e00d291446c4a5427c3266d272e793c16d8e</code>, <code>scriptHash: f6006da25e32</code>)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <code>litlfred/qou#8211</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe and witness stamped (<a href="https://github.com/litlfred/qou/commit/8ca6e00d291446c4a5427c3266d272e793c16d8e"><code>8ca6e00d291446c4a5427c3266d272e793c16d8e</code></a>, <code>scriptHash: f6006da25e32</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/issues/8211"><code>litlfred/qou#8211</code></a></li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8211, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8211">#8211</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

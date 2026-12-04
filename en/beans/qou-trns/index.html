@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T21:15:00Z">2026-08-07 21:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:10Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this bean</h2>
-<p>After Route 11 (<code>qou-fivt</code>) <strong>derived</strong> the three numerators from the five-term
+<p>After Route 11 (<a href="../qou-fivt/"><code>qou-fivt</code></a>) <strong>derived</strong> the three numerators from the five-term
 relation, the 5₂ sum rule's only remaining mathematical gap moved to <strong>Route 8's
 analytic transport</strong> — and it is analytic, not arithmetic. This bean tracks
 closing it.</p>
-<p>Two sub-gaps were listed in <code>qou-8v3k</code>:</p>
+<p>Two sub-gaps were listed in <a href="../qou-8v3k/"><code>qou-8v3k</code></a>:</p>
 <ol>
 <li>the branch integer <code>k = 0</code> on <code>|x| = 1</code> — <strong>now closed, see below</strong>;</li>
 <li>the envelope theorem itself — <strong>still open</strong>.</li>
@@ -1271,7 +1271,7 @@ Compare against <code>log x = iφ</code>.</li>
 <p><code>d/dx V(x, yⱼ(x)) = ∂V/∂x</code> needs:</p>
 <ul>
 <li><code>V</code> differentiable in both arguments along the path — for the complex <code>Li₂</code>
-terms this touches <code>qou-clx8</code>/<code>qou-ph1k</code>;</li>
+terms this touches <a href="../qou-clx8/"><code>qou-clx8</code></a>/<a href="../qou-ph1k/"><code>qou-ph1k</code></a>;</li>
 <li><code>yⱼ(x)</code> differentiable, which follows from the implicit function theorem given
 non-vanishing discriminant (<strong>have it</strong>: <code>min |disc| = 0.348</code> on the arc), but
 is not written down;</li>
@@ -1292,7 +1292,7 @@ gap in the whole chain.</p>
 Envelope theorem open. Still not proved.</strong></p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-8v3k</code> (Route 8), <code>qou-fivt</code> (Routes 10–11), <code>qou-b7cy</code> (Route 9)</li>
+<li><a href="../qou-8v3k/"><code>qou-8v3k</code></a> (Route 8), <a href="../qou-fivt/"><code>qou-fivt</code></a> (Routes 10–11), <a href="../qou-b7cy/"><code>qou-b7cy</code></a> (Route 9)</li>
 <li><code>QOU/QBeta/FiveTwoCyclotomicBloch.lean</code> — the Vieta products this argument uses</li>
 </ul>
 <hr>
@@ -1324,18 +1324,18 @@ per branch and on the arc.</p>
 <p><strong>Formally: still open</strong>, and now precisely scoped:</p>
 <ul>
 <li><code>d/dz Li₂(z) = −log(1−z)/z</code> for complex <code>z</code> along the path — this is the
-<em>defining</em> derivative, much weaker than the full continuation <code>qou-clx8</code> needs;</li>
+<em>defining</em> derivative, much weaker than the full continuation <a href="../qou-clx8/"><code>qou-clx8</code></a> needs;</li>
 <li>the implicit function theorem for <code>yⱼ(x)</code>, whose hypothesis <strong>holds</strong>
 (<code>min |disc| = 0.348</code> on the arc);</li>
 <li><code>∂V/∂y = 0</code> at <code>yⱼ</code> — <strong>already Lean-proved algebraically</strong>.</li>
 </ul>
 <p>So the last mathematical gap in the whole 5₂ chain is <strong>not a mathematical doubt</strong>
 — it is ordinary analysis awaiting formalization, and it needs strictly less than
-the complex-<code>Li₂</code> continuation that has blocked <code>qou-clx8</code> all along.</p>
+the complex-<code>Li₂</code> continuation that has blocked <a href="../qou-clx8/"><code>qou-clx8</code></a> all along.</p>
 <hr>
 <h2>⚠⚠ 2026-08-08 — REFUTED: <code>min |disc| = 0.348</code> IS WRONG. The discriminant VANISHES on the arc.</h2>
 <p><strong>Sub-gap 1 is REOPENED.</strong> Probe
-<code>computations/probes/qbeta_5two_route16_discriminant_vanishes_probe.py</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route16_discriminant_vanishes_probe.py"><code>computations/probes/qbeta_5two_route16_discriminant_vanishes_probe.py</code></a>,
 6 gates, all pass.</p>
 <h3>The fact</h3>
 <p>Two of the three <code>y</code>-branches <strong>collide exactly</strong> on the transport arc:</p>
@@ -1410,7 +1410,7 @@ roughly <code>87·π/(2N)</code>:</p>
 </tbody>
 </table>
 <p><strong>A grid minimum was reported as if it were the true minimum.</strong> The zero was
-always there; the sampling stepped over it. <code>qou-rstq</code> roast item 2 said exactly
+always there; the sampling stepped over it. <a href="../qou-rstq/"><code>qou-rstq</code></a> roast item 2 said exactly
 this could happen — "measured on a sampled arc; a finer sweep could in principle
 find a near-collision". It is not a near-collision.</p>
 <h3>What this breaks</h3>
@@ -1422,7 +1422,7 @@ on it, so <strong><code>k = 0</code> is no longer established</strong>. Status r
 function theorem given non-vanishing discriminant (<strong>have it</strong>)". We do not
 have it. The IFT does not apply at <code>x₀</code>.</li>
 <li>Anything downstream that inherited <code>min |disc| = 0.348</code> as a fact — see
-<code>qou-8v3k</code>.</li>
+<a href="../qou-8v3k/"><code>qou-8v3k</code></a>.</li>
 </ol>
 <h3>What it does NOT break</h3>
 <p>The sum rule. This probe says nothing against it, and <code>S(−1) = S(1) + π²</code> is
@@ -1451,7 +1451,7 @@ palindromic reduction <code>disc x = x⁴·Q(x + 1/x)</code>), <code>Q_neg_two</
 <code>x = u/2 + i√(1 − u²/4)</code> on the unit circle with <code>x + 1/x = u</code>).</p>
 <p>So the refutation is not merely measured — it is <strong>proved</strong>.</p>
 <h3>And the conclusion survives — Route 17</h3>
-<p><code>computations/probes/qbeta_5two_route17_symmetric_transport_probe.py</code>, 5 gates.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route17_symmetric_transport_probe.py"><code>computations/probes/qbeta_5two_route17_symmetric_transport_probe.py</code></a>, 5 gates.</p>
 <p><strong><code>S(e^{iφ}) − S(1) = φ²</code> holds to <code>4e-40</code> across the whole arc, INCLUDING at the
 branch point</strong> — residual <code>0.0</code> at <code>φ₀</code> and at <code>φ₀ ± 1e-5</code>, and <code>0.0</code> at the
 endpoint <code>S(−1) − S(1) = π²</code>. There is no feature there at all.</p>
@@ -1500,7 +1500,7 @@ functions alone, never naming a branch.</p>
 <p>The dead argument tracked <code>g(x) = Σⱼ Log[(1 − yⱼ/x)/(1 − x·yⱼ)]</code> with <strong>per-root
 continuous logs</strong> — a branch <em>labelling</em>, which is exactly what a collision
 destroys. Work instead with the two symmetric Vieta products, <strong>both already
-sorry-free in Lean</strong> since #4658:</p>
+sorry-free in Lean</strong> since <a href="https://github.com/litlfred/qou/issues/4658">#4658</a>:</p>
 <pre><code>∏ⱼ (1 − x·yⱼ) = x        (`prod_one_sub_x_mul`)
 ∏ⱼ (x − yⱼ)   = x²        (`prod_x_sub`)  ⟹  ∏ⱼ (1 − yⱼ/x) = 1/x
 </code></pre>
@@ -1659,7 +1659,7 @@ inputs — and two of them are already theorems.</p>
 <tbody>
 <tr>
 <td><code>exp (F φ) = 1</code></td>
-<td>Lean-proved — it <em>is</em> <code>prod_one_sub_x_mul</code> (#4658)</td>
+<td>Lean-proved — it <em>is</em> <code>prod_one_sub_x_mul</code> (<a href="https://github.com/litlfred/qou/issues/4658">#4658</a>)</td>
 </tr>
 <tr>
 <td><code>F 0 = 0</code></td>
@@ -1718,7 +1718,7 @@ step, still needs the IFT plus <code>d/dz Li₂</code> along a path.</li>
 first build reported exit 0 while the log said <code>lake: command not found</code>. The
 <em>wrapper's</em> exit code, not lake's. Same trap as the <code>nohup</code> incident, new
 costume; caught only because the log gets read every time. Restored via
-<code>scripts/lean-toolchain-cache-restore.sh</code> then <code>scripts/lean-cache-restore.sh</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-toolchain-cache-restore.sh"><code>scripts/lean-toolchain-cache-restore.sh</code></a> then <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-cache-restore.sh"><code>scripts/lean-cache-restore.sh</code></a>
 (6990 oleans) — those scripts exist for exactly this firewalled case.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
@@ -1809,7 +1809,7 @@ be established, it <strong>is</strong> the curve the roots were defined by. What
 still needs is <code>dyⱼ/dx</code> and <code>d/dz Li₂</code> along a path.</p>
 <h3>The third Vieta product</h3>
 <p><code>prod_one_sub</code>: <code>∏ⱼ(1 − yⱼ) = 1</code>, joining <code>prod_one_sub_x_mul</code> (<code>= x</code>) and
-<code>prod_x_sub</code> (<code>= x²</code>) from #4658. Together they give
+<code>prod_x_sub</code> (<code>= x²</code>) from <a href="https://github.com/litlfred/qou/issues/4658">#4658</a>. Together they give
 <code>exp(Σⱼ branchTerm) = 1</code> <strong>from Vieta alone</strong> — the saddle condition is not
 needed for the sum, only for the individual terms. That is exactly the <code>hexp</code>
 hypothesis of <code>BranchIntegerPinning</code>, so the same lemma pins this sum too.</p>
@@ -1827,16 +1827,16 @@ because <code>exp</code> sees no branch; <code>hcont</code> is precisely what it
 <h3>What this does NOT close</h3>
 <p>The envelope derivative. <code>Li₂</code> outside the unit disc is needed and the corpus's
 <code>cLiTwo</code> is analytic only on <code>‖z‖ &#x3C; 1</code> (<code>cLiTwo_analyticOnNhd</code>), while the arc's
-roots reach <code>|y| = w₁ = 2.247</code>. That is <code>qou-clx8</code>, untouched.</p>
+roots reach <code>|y| = w₁ = 2.247</code>. That is <a href="../qou-clx8/"><code>qou-clx8</code></a>, untouched.</p>
 <h3>⚠ A float64 defect in my own probe, and the gate that now exists</h3>
 <p>Route 22's first run failed G1/G4 at exactly <code>4.3e-16</code> — float64 epsilon. Cause:
 an off-arc test point written <code>1 + 0.4j</code>, a Python complex literal, instead of
 <code>mpf(1) + 1j*mpf("0.4")</code>. The same probe also used <code>round(float(...))</code> three
 times to pull integers out of mpfs (<code>int(nint(...))</code> is the correct form).</p>
-<p>There were already <strong>four</strong> beans about exactly this failure (<code>j0th</code>,
-<code>qou-gqt5</code>, <code>qou-ny4j</code>, <code>qou-t0rf</code>) and no gate. There is one now:
-<code>scripts/probe-float64-guard.py</code> + <code>.github/workflows/probe-float64-gate.yml</code>,
-bean <strong><code>qou-f64g</code></strong>, with the backlog measured (17546 hits / 2184 files) and the
+<p>There were already <strong>four</strong> beans about exactly this failure (<a href="../j0th/"><code>j0th</code></a>,
+<a href="../qou-gqt5/"><code>qou-gqt5</code></a>, <a href="../qou-ny4j/"><code>qou-ny4j</code></a>, <a href="../qou-t0rf/"><code>qou-t0rf</code></a>) and no gate. There is one now:
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a> + <code>.github/workflows/probe-float64-gate.yml</code>,
+bean <strong><a href="../qou-f64g/"><code>qou-f64g</code></a></strong>, with the backlog measured (17546 hits / 2184 files) and the
 12 sharpest named.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
@@ -2079,7 +2079,7 @@ one exceptional point <code>c</code> being <code>φ₀</code>, where the discrim
 </tr>
 <tr>
 <td><code>d/dz Li₂</code> on the arc</td>
-<td><strong>proved</strong> (<code>qou-clx8</code>, closed today)</td>
+<td><strong>proved</strong> (<a href="../qou-clx8/"><code>qou-clx8</code></a>, closed today)</td>
 </tr>
 </tbody>
 </table>
@@ -2553,7 +2553,7 @@ is not a defect, it is the answer.</p>
 <h3>⚠ The open link, recorded as a gate (G9)</h3>
 <p>The numeric bridge uses the <strong>analytic</strong> Rogers <code>L = Li₂(z) + ½log z log(1−z)</code>.
 Lean's <code>extended_sum</code> is stated for the corpus's <strong>piecewise</strong> <code>extend</code>. Those
-agree by Route 15 <strong>on paper only</strong> — <code>qou-rstq</code> item 4 — and that
+agree by Route 15 <strong>on paper only</strong> — <a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 — and that
 identification sits <em>directly</em> on this bridge. G9 asserts the gap <strong>exists</strong>;
 it is the one gate that would fail if this lane ever quietly closed it without
 saying so.</p>
@@ -2576,14 +2576,14 @@ independent check — which this branch's record argues for.</p>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>Progress (Round 57)</h2>
 <ul>
-<li>Round 57 (<code>litlfred/qou#8213</code>, commit <code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code>): Added <code>prod_x_sub_eq_x_mul_prod_one_sub</code>, <code>base_point_x_eq_one_pins_products</code>, and <code>root_and_shifts_invertible</code> in <code>FiveTwoCyclotomicBloch.lean</code> plus 80-dps mpmath witness.</li>
+<li>Round 57 (<a href="https://github.com/litlfred/qou/issues/8213"><code>litlfred/qou#8213</code></a>, commit <a href="https://github.com/litlfred/qou/commit/2301811899d7f5b7e6235c29e2d41d3e068ef89b"><code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code></a>): Added <code>prod_x_sub_eq_x_mul_prod_one_sub</code>, <code>base_point_x_eq_one_pins_products</code>, and <code>root_and_shifts_invertible</code> in <code>FiveTwoCyclotomicBloch.lean</code> plus 80-dps mpmath witness.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; envelope theorem open. The latest note above points at batch PR #8213, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; envelope theorem open. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8213">PR #8213</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-27 — the 5₂ sum rule is PROVED on main; this bean's gap is closed (thread "Define θ_K and prove the 5₂ sum rules")</h2>
-<p>Checked against qou <code>main</code> at <code>4c79801ea</code>. The chain this bean tracks is closed by theorems already on main:</p>
+<p>Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/4c79801ea"><code>4c79801ea</code></a>. The chain this bean tracks is closed by theorems already on main:</p>
 <table>
 <thead>
 <tr>
@@ -2596,7 +2596,7 @@ independent check — which this branch's record argues for.</p>
 <tr>
 <td>the sum rule itself, Σ Re Vⱼ = −3π²/2 at the actual roots of X³ − 2X² + 3X − 1</td>
 <td><code>fiveTwoSaddleSumRule_holds</code>, <code>fiveTwo_sum_V</code>, <code>fiveTwo_saddle_sum_rule</code></td>
-<td><code>QCalculus/FiveTwoComplexPentagon.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean"><code>QCalculus/FiveTwoComplexPentagon.lean</code></a></td>
 </tr>
 <tr>
 <td>complex five-term identity on <code>rogersDomain</code></td>
@@ -2606,7 +2606,7 @@ independent check — which this branch's record argues for.</p>
 <tr>
 <td>Abel five-term on (0,1) for the corpus <code>rogersL</code></td>
 <td><code>rogersL_fiveTerm</code></td>
-<td><code>MathlibExt/FiveTwoAbelFiveTerm.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoAbelFiveTerm.lean"><code>MathlibExt/FiveTwoAbelFiveTerm.lean</code></a></td>
 </tr>
 <tr>
 <td>level-7 numerators (17, 5, −1), unconditional</td>
@@ -2625,8 +2625,8 @@ independent check — which this branch's record argues for.</p>
 </tr>
 </tbody>
 </table>
-<p>The direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does <strong>not</strong> go through the Route 8 transport, so <code>qou-trns</code>'s envelope theorem and Gap A (<code>qou-glbl</code>) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.</p>
-<p>Build check: rebuilt the cone from source (stale cached oleans replaced, <code>.srcsha</code>-checked) and ran <code>scripts/lean-verify.sh</code>: all six theorems above compile, and <code>#print axioms</code> on each gives <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>The direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does <strong>not</strong> go through the Route 8 transport, so <a href="./"><code>qou-trns</code></a>'s envelope theorem and Gap A (<a href="../qou-glbl/"><code>qou-glbl</code></a>) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.</p>
+<p>Build check: rebuilt the cone from source (stale cached oleans replaced, <code>.srcsha</code>-checked) and ran <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a>: all six theorems above compile, and <code>#print axioms</code> on each gives <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <p>Recommendation: mark <code>completed</code> (owner card in the thread). Status left unchanged here per the no-unilateral-closure rule.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-11T17:06:19Z">2026-07-11 17:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:28Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Context (session <code>q-stokes-kernel-eigenfunction</code>, PR #3545, 2026-07-11)</h2>
+<h2>Context (session <code>q-stokes-kernel-eigenfunction</code>, <a href="https://github.com/litlfred/qou/pull/3545">PR #3545</a>, 2026-07-11)</h2>
 <p>The na-Stokes eigenfunction → weight-kernel program resolves everything <strong>except</strong>
 the nuclear coordination graph. Established this session (audit
-<code>docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md"><code>docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md</code></a>,
 Parts 1–9):</p>
 <ul>
 <li><strong>Derivable:</strong> per-cluster energy <code>m_e·a_D^(n)</code> (na-Stokes, deuteron-anchored);
@@ -1247,12 +1247,12 @@ construction</strong> giving the compact bond graph (coordination ~3, nonzero <c
 Borromean triples for the magic shells) — NOT a linear chain, NOT an LP.</p>
 <ul>
 <li><strong>Gated:</strong> owner-gated s5-so3 keystone territory
-(<code>docs/coordination/s5-so3-keystone.md</code>). Do not attempt fit-based q_0 / bond
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/s5-so3-keystone.md"><code>docs/coordination/s5-so3-keystone.md</code></a>). Do not attempt fit-based q_0 / bond
 derivation without owner sign-off.</li>
 <li><strong>Non-fit checkpoint:</strong> once a candidate <code>𝓑_K</code> per isotope exists, compute its
 Milnor <code>M_n</code> (machinery live) and test <code>B(K)</code> vs AME across D→¹²C.</li>
 </ul>
-<h2>Update 2026-07-11 (sharpened by main <code>a44296db</code> decay=binding-quadratic)</h2>
+<h2>Update 2026-07-11 (sharpened by main <a href="https://github.com/litlfred/qou/commit/a44296db"><code>a44296db</code></a> decay=binding-quadratic)</h2>
 <p>The coordination graph is NO LONGER a vague "open geometric input" — main landed the
 decay=binding-quadratic finding (<code>qbeta_c3_barodd_binding_sdp_dual_probe.py</code>), which
 this session reproduced (<code>binding_ghost_gram_quadratic.py</code>, audit Part 10):</p>
@@ -1270,8 +1270,8 @@ LP). Infra exists: <code>gram_matrix_seminormal_h6.py</code>, <code>chi-deuteron
 as a Gram quadratic; then the coordination = graph of significant <code>⟨g_i,g_j⟩_G</code>.</p>
 <h2>Update 2026-07-11 (post-rebase) — position vs active coordination siblings</h2>
 <p>The coordination graph is actively worked on main: <code>bk_coordination_contact_binding.py</code>
-(#3549/#3551) reads M(A)=z(A)=A−1 (nucleon coordination) + α-cluster contact-graph
-edges (predicts Ne/Mg/Ca &#x3C;0.5%); #3548 does the W_λ connected multi-bond transfer
+(<a href="https://github.com/litlfred/qou/issues/3549">#3549</a>/#3551) reads M(A)=z(A)=A−1 (nucleon coordination) + α-cluster contact-graph
+edges (predicts Ne/Mg/Ca &#x3C;0.5%); <a href="https://github.com/litlfred/qou/issues/3548">#3548</a> does the W_λ connected multi-bond transfer
 matrix (tr_M side). BUT they COUNT bonds and ASSUME each contributes equally — the
 "single-link multiplier = coordination number" bond-extensive hypothesis is flagged
 <strong>conditional, not derived from the 13 drivers</strong>.</p>
@@ -1279,38 +1279,38 @@ matrix (tr_M side). BUT they COUNT bonds and ASSUME each contributes equally —
 (Part 10) is the DERIVATION of the per-bond weight the siblings assume. H₆ deuteron
 cross-term = the single pairwise bond as a negative-norm Gram quadratic; if constant
 across bonds ⇒ upgrades the bond-extensive hypothesis conditional→derived; if not ⇒
-reveals bond-strength structure. Complementary to the count (#3549) and the tr_M
-transfer matrix (#3548), not a duplicate.</p>
-<p><strong>Next compute (coordinate with #3548 first):</strong> H₆ deuteron ghost cross-term via the
+reveals bond-strength structure. Complementary to the count (<a href="https://github.com/litlfred/qou/issues/3549">#3549</a>) and the tr_M
+transfer matrix (<a href="https://github.com/litlfred/qou/issues/3548">#3548</a>), not a duplicate.</p>
+<p><strong>Next compute (coordinate with <a href="https://github.com/litlfred/qou/issues/3548">#3548</a> first):</strong> H₆ deuteron ghost cross-term via the
 per-block seminormal infra (<code>gram_matrix_seminormal_h6.py</code>). Do NOT launch solo before
-checking #3548's connected-tr_M overlap — same object, two lenses (Gram-norm vs trace).</p>
+checking <a href="https://github.com/litlfred/qou/issues/3548">#3548</a>'s connected-tr_M overlap — same object, two lenses (Gram-norm vs trace).</p>
 <h2>Update 2026-07-11 (b* bridge PROVED) — two lenses unified</h2>
-<p>The per-bond b* is NOT a separate build: #3548's connected tr_M part == this
+<p>The per-bond b* is NOT a separate build: <a href="https://github.com/litlfred/qou/issues/3548">#3548</a>'s connected tr_M part == this
 session's centered/ghost Gram-quadratic norm, EXACT identity (binding_bstar_bridge.py,
 audit Part 12): C(w)=tr(w²)−tr(w)² = tr_M((w−⟨w⟩)²)=⟨δw⟩²_G, via tr_M(1)=1. Verified
-bit-identical on H_2 (both 0.8550672621). So #3548 deuteron connected 0.193 = b*;
+bit-identical on H_2 (both 0.8550672621). So <a href="https://github.com/litlfred/qou/issues/3548">#3548</a> deuteron connected 0.193 = b*;
 one build (their PROBE 2) serves both lenses. Ties main a44296db (binding=quadratic).</p>
 <p><strong>Remaining open (the actual keystone):</strong> NOT b* (pinned), NOT bond-extensivity
 (derived, Part 11) — only the EDGE SET / coordination graph (which pairs bond in a
-compact nucleus; chain under-binds, complete over-binds). = #2089's "open edge set".
-Owner-gated geometric construction (s5-so3). b* value = #3548 PROBE 2 (coordinate).</p>
+compact nucleus; chain under-binds, complete over-binds). = <a href="https://github.com/litlfred/qou/issues/2089">#2089</a>'s "open edge set".
+Owner-gated geometric construction (s5-so3). b* value = <a href="https://github.com/litlfred/qou/issues/3548">#3548</a> PROBE 2 (coordinate).</p>
 <h2>Update 2026-07-11 (edge-set SELECTION PRINCIPLE) — narrows the last open piece</h2>
 <p>Edge set is not free: binding-max (B~Σ_bonds b*, b* const) ⇒ MAX-CONTACT 3D packing
 (binding_edge_set_selection.py, audit Part 13). Between chain (A−1) and complete
-(C(A,2)); = simplex C(A,2) for A≤4. Resolves #2089 chain-vs-complete: NEITHER, max-
+(C(A,2)); = simplex C(A,2) for A≤4. <a href="https://github.com/litlfred/qou/issues/2089">Resolves #2089</a> chain-vs-complete: NEITHER, max-
 contact. ⁴He surplus = 3-body M_3 (Part 7), not edges.</p>
 <p><strong>Now-open residual (narrowed):</strong> max-contact packing numbers for A≥5 (case-by-case
 geometry) + cluster/halo deviations below max-contact (⁶Li α+d, ⁹Be). = s5-so3 gated;
-α-level = #3551 Brink deltahedra (the α instance of this max-contact principle).
+α-level = <a href="https://github.com/litlfred/qou/issues/3551">#3551</a> Brink deltahedra (the α instance of this max-contact principle).
 The PRINCIPLE (variational selection) is derived; the specific compact geometry per
 isotope is the residual nuclear-structure input.</p>
 <h2>Update 2026-07-11 (🟧 OWNER RULING — gate LIFTED) — the residual is now UNGATED</h2>
 <p>The residual above ("= s5-so3 gated") is <strong>no longer gated</strong>. Owner ruling (step-9 ledger
-cont.11, audit <code>docs/audits/2026-07-11-subgoal2-owner-reversal-open-for-all.md</code>): Subgoal-2
+cont.11, audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-subgoal2-owner-reversal-open-for-all.md"><code>docs/audits/2026-07-11-subgoal2-owner-reversal-open-for-all.md</code></a>): Subgoal-2
 opened for ALL agents — the geometric <code>M_n(K)</code> edge-set / A≥5 max-contact geometry / s5-so3
 keystone / derived <code>R(q,x)</code> routes are in scope, no per-item sign-off.</p>
 <ul>
-<li><strong>Done (non-gated, fit-free):</strong> the 2-body backbone <code>M_2=C(A,2)</code> (#3588, deuteron-pinned
+<li><strong>Done (non-gated, fit-free):</strong> the 2-body backbone <code>M_2=C(A,2)</code> (<a href="https://github.com/litlfred/qou/issues/3588">#3588</a>, deuteron-pinned
 w_2), converging with the Part-13 max-contact simplex.</li>
 <li><strong>Open + now ungated:</strong> the M₃/M₄ geometric weights (A≥5 max-contact packing numbers,
 cluster/halo deviations, the derived <code>R(q,x)</code> / Milnor bond-count). Work directly, not
@@ -1320,12 +1320,12 @@ not canonical; only a <em>derived</em> bond-count may wire to production.</li>
 </ul>
 <h2>2026-09-05 — RE-PROMOTED: the graph is where the binding error lives</h2>
 <p>This bean was implicitly demoted on 2026-09-04 by an edge-set comparison
-reporting three edge sets within 0.6 % of one another (<code>qou-h7mh</code>). <strong>That
+reporting three edge sets within 0.6 % of one another (<a href="../qou-h7mh/"><code>qou-h7mh</code></a>). <strong>That
 measurement was rigged and is withdrawn</strong>: its all-pairs member had been
 renormalised to <code>A-1</code> bonds, which divides out the quadratic bond growth that
 is the only difference between a path and a complete graph.</p>
 <p>Raw, over 2548 AME nuclides
-(<code>computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py</code>):</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py"><code>computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1353,7 +1353,7 @@ with a real answer strictly between them, i.e. exactly this bean.</p>
 <p><strong>Two of the three missing SEMF terms are forced by the edge set, by
 counting:</strong> a path carries <code>2/Z</code> of the proton pairs (2.44 % at Z=82), so no
 letters give a <code>Z^2</code> Coulomb term; and a path's interior degree is the constant
-2, so nothing in it grows like <code>A^(2/3)</code>. See <code>qou-nial</code> for the full statement.
+2, so nothing in it grows like <code>A^(2/3)</code>. See <a href="../qou-nial/"><code>qou-nial</code></a> for the full statement.
 The acceptance criterion in this bean — a derived coordination, no fitted
 constant — is unchanged; what changed is that it now has a measured target
 between two known-wrong endpoints instead of an assertion that it does not
@@ -1364,19 +1364,19 @@ can and cannot buy, so a successor does not attempt the impossible half.</p>
 <ul>
 <li><strong>Surface: YES.</strong> A bounded-degree packing's boundary deficit gives the SEMF
 volume-minus-surface shape with <code>a_S/a_V = c(k-k')/k</code> — closed today by a
-sibling (<code>qou-kqdn</code>, <code>QOU/Mass/CoordinationSurfaceDeficit.lean</code>).</li>
+sibling (<a href="../qou-kqdn/"><code>qou-kqdn</code></a>, <code>QOU/Mass/CoordinationSurfaceDeficit.lean</code>).</li>
 <li><strong>Coulomb: NO, for every graph this bean could produce.</strong> Degree-sum bound:
 max degree <code>d</code> covers at most <code>d/(Z-1)</code> of the proton pairs, 14.81 % at Z=82
-even at close packing (<code>qou-556v</code>, <code>QOU/Hecke/BoundedDegreeCoulomb.lean</code>).</li>
+even at close packing (<a href="../qou-556v/"><code>qou-556v</code></a>, <code>QOU/Hecke/BoundedDegreeCoulomb.lean</code>).</li>
 </ul>
 <p>So the coordination graph remains the open keystone for the SURFACE/volume
 structure and for <code>M_n(K)</code>, and is a dead end for Coulomb. A successor who reads
 the 65x chain-vs-all-pairs gap above as "the right graph fixes everything"
 should read this section first.</p>
-<h2>Round 68 Formalization Progress (PR #8285)</h2>
+<h2>Round 68 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8285">PR #8285</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.Mass.CoordinationSurfaceDeficit.bondCount_deficit_and_uniform_eq</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code>, Commit 2 / Witness <code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, PR <code>litlfred/qou#8285</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/70bec575bb493c7f91cf1b39cb54e58ef8343777"><code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/250465c60a6cea44d9f569e88cc79ee2c8d8051b"><code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8285"><code>litlfred/qou#8285</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

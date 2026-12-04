@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T07:17:06Z">2026-09-07 07:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:35Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,25 +1220,25 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>The target is the binding gap.</strong> As of <code>docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md</code> the gap is a SHAPE gap (22.5 % p5–p95), not a scale gap (0.99 %), and its one unlocated piece is the irreducibly many-body term: the connected 3-body cumulant <code>b3 = +1.4262 MeV</code> against a model value of exactly <code>0</code>. The audit locates the cause — <code>b3 = 0</code> is a shadow of semisimplicity (<code>HH^k(H_n(q),H_n(q)) = 0</code> at generic q), so a trace on that algebra has nowhere to store a 3-body datum.</p>
+<p><strong>The target is the binding gap.</strong> As of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md"><code>docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md</code></a> the gap is a SHAPE gap (22.5 % p5–p95), not a scale gap (0.99 %), and its one unlocated piece is the irreducibly many-body term: the connected 3-body cumulant <code>b3 = +1.4262 MeV</code> against a model value of exactly <code>0</code>. The audit locates the cause — <code>b3 = 0</code> is a shadow of semisimplicity (<code>HH^k(H_n(q),H_n(q)) = 0</code> at generic q), so a trace on that algebra has nowhere to store a 3-body datum.</p>
 <p><strong>What is already EXCLUDED (do not re-attempt).</strong> <code>QOU/Mass/BindingNoAlienPlane.lean</code> (this session, sorry-free, lean-direct exit 0): the binding series has no alien plane on EITHER side.</p>
 <ul>
 <li>q-side: <code>L_K = (q^2 x - 1)s^2 - (q-1)s - (q-1)</code> is pure isoclinic of slope 1/2 (<code>BindingScalarKernelParityExclusion</code>, sorry-free); Ramis–Sauloy math/0611521 §2.2 verbatim — pure modules "are irregular objects WITHOUT WILD MONODROMY". No q-alien derivations, no Stokes operators.</li>
 <li>classical side: <code>BindingGevreyHalf</code> proves Gevrey-1/2, so the level-1 Borel transform is entire — no alien derivatives in that plane either.</li>
 </ul>
-<p>Prior art for the dimension-count half: bean <code>qou-qbp5</code> / the Bugeaud note in <code>references.ts</code>, which adds that Bugeaud's NON-INTEGRAL generalisation is still a TWO-slope theory — so ramifying to integralise the slope does not manufacture a second slope.</p>
+<p>Prior art for the dimension-count half: bean <a href="../qou-qbp5/"><code>qou-qbp5</code></a> / the Bugeaud note in <code>references.ts</code>, which adds that Bugeaud's NON-INTEGRAL generalisation is still a TWO-slope theory — so ramifying to integralise the slope does not manufacture a second slope.</p>
 <p><strong>THIS BEAN IS THE CRACK THOSE EXCLUSIONS LEAVE.</strong> <code>RSZIsoformalInterface.lean</code>'s docstring separates two objects that were conflated three times before, at the cost of three retracted claims:</p>
 <ul>
 <li>LOCAL isoformal moduli at <code>∞</code> — dimension 0 for <code>L_K</code>. <strong>Closed.</strong></li>
 <li>GLOBAL connection matrix <code>P = Y0^{-1} Y_inf</code> between theta-normalised solutions at <code>0</code> and at <code>∞</code>, and its invariant <code>chi = P00·P11/(P01·P10)</code>. <strong>Untouched for <code>L_K</code>.</strong></li>
 </ul>
-<p>The second is not a local Stokes datum, so purity says nothing about it. For C1 it is settled (<code>qou-wgnx</code>: trivial, target dissolved) — but <code>L_K</code> is a DIFFERENT MODULE that merely shares a Newton polygon with C1's <code>L1</code>. Do not transfer that verdict.</p>
-<p><strong>FIRST BRICK, cheap and decisive — do this before anything else.</strong> Morita, <em>The Stokes phenomenon for the Ramanujan's q-difference equation and its higher order extension</em> (<code>library/arxiv-1404.2541v1</code>, held) computes exactly this object: "connection formulae of local solutions between the origin and the infinity", by two q-Borel–Laplace resummations, for a rank-2 q-difference equation. Question: <strong>is <code>L_K</code> equivalent to (a twist of) the Ramanujan / q-Airy equation Morita solves?</strong> If yes, <code>chi</code> is already in the literature and is read off, no bespoke resummation. If no, the route needs one built. Either answer is progress and neither needs compute.</p>
-<p><strong>ANTI-FIT GATE — read before extracting any number.</strong> <code>chi</code> is ONE number and <code>b3</code> is ONE number. Matching them without deriving WHY is a fit, and this arc has been burned once already: <code>qou-brng</code> records the saturated-fraction ≈ ℏ_q² coincidence as "more likely numerology than a derived prediction" after its one candidate mechanism was refuted. Do not wire a <code>chi</code>-to-<code>b3</code> match. The deliverable is a derivation of the map, or an honest negative.</p>
+<p>The second is not a local Stokes datum, so purity says nothing about it. For C1 it is settled (<a href="../qou-wgnx/"><code>qou-wgnx</code></a>: trivial, target dissolved) — but <code>L_K</code> is a DIFFERENT MODULE that merely shares a Newton polygon with C1's <code>L1</code>. Do not transfer that verdict.</p>
+<p><strong>FIRST BRICK, cheap and decisive — do this before anything else.</strong> Morita, <em>The Stokes phenomenon for the Ramanujan's q-difference equation and its higher order extension</em> (<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1404.2541v1"><code>library/arxiv-1404.2541v1</code></a>, held) computes exactly this object: "connection formulae of local solutions between the origin and the infinity", by two q-Borel–Laplace resummations, for a rank-2 q-difference equation. Question: <strong>is <code>L_K</code> equivalent to (a twist of) the Ramanujan / q-Airy equation Morita solves?</strong> If yes, <code>chi</code> is already in the literature and is read off, no bespoke resummation. If no, the route needs one built. Either answer is progress and neither needs compute.</p>
+<p><strong>ANTI-FIT GATE — read before extracting any number.</strong> <code>chi</code> is ONE number and <code>b3</code> is ONE number. Matching them without deriving WHY is a fit, and this arc has been burned once already: <a href="../qou-brng/"><code>qou-brng</code></a> records the saturated-fraction ≈ ℏ_q² coincidence as "more likely numerology than a derived prediction" after its one candidate mechanism was refuted. Do not wire a <code>chi</code>-to-<code>b3</code> match. The deliverable is a derivation of the map, or an honest negative.</p>
 <p><strong>SECOND GATE, upstream and load-bearing.</strong> <code>G(x;q)</code>'s relation to <code>b3</code> is CONDITIONAL on <code>conj:binding-manybody-eq-jet-filtration</code>, an open conjecture. So even a computed <code>chi</code> attaches to <code>B_3</code> in the generating function, not to the measured AME cumulant, until that conjecture closes. State the conditionality in anything written.</p>
 <hr>
 <p><strong>FIRST BRICK ANSWERED 2026-09-07 — literature only, no compute. The answer is NO for the formulae and YES for the method, and there is a convergence worth recording.</strong></p>
-<p>The brick asked: <em>is <code>L_K</code> a twist of the Ramanujan equation Morita solves in <code>library/arxiv-1404.2541v1</code>?</em></p>
+<p>The brick asked: <em>is <code>L_K</code> a twist of the Ramanujan equation Morita solves in <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1404.2541v1"><code>library/arxiv-1404.2541v1</code></a>?</em></p>
 <p><strong>Morita's family, exactly</strong> (§4, Def 4.1 and eq. (10)):</p>
 <pre><code>( K·x·σ_q²  −  σ_q  +  1 ) u(x) = 0 ,    K ∈ C*
 </code></pre>
@@ -1250,13 +1250,13 @@ details.bb-more > .bb-log-list {
 <p><strong>But Def 4.1 is stated for a GENERAL second-order equation</strong>, <code>a(x)u(q²x) + b(x)u(qx) + c(x)u(x) = 0</code> — not for his family only. So the <em>covering transformation</em> applies to <code>L_K</code> verbatim; only the <em>solved cases</em> do not. The route is therefore <strong>"apply his method to <code>L_K</code>"</strong>, not "cite his result", which is a substantially larger job: it needs the local solutions of <code>L_K</code> at both ends and two q-Borel–Laplace resummations, none of which exist.</p>
 <p><strong>THE CONVERGENCE.</strong> <code>binding-genfun-qdifference.md</code>'s own scope note predicts the needed structure: <em>"after a degree-2 <strong>ramified</strong> base change (adjoining <code>q^{1/2}</code>, <code>x^{1/2}</code>) the slope becomes the integer 1 and a scalar kernel does exist on the double cover, relating half-shifts — that is, even and odd body orders separately. That ramification is the missing structure, not a gap in the argument."</em></p>
 <p>Morita's Def 4.1 <strong>is</strong> that base change: <code>t² = x</code>, <code>p := √q</code>. Two independent lines — the corpus's Newton-slope argument and Morita's covering transformation — arrive at the same degree-2 ramified cover, and the corpus reached it without holding the paper. That raises confidence the ramified route is the right one; it does <strong>not</strong> supply any number.</p>
-<p><strong>Re-scoping this bean.</strong> Cost is now known to be large, not small. It sits behind <code>qou-brng</code> (which has a live, cheap, falsifiable target in <code>ρ_pp</code>) and should not be started until either that resolves or someone wants the resummation for its own sake. The anti-fit gate recorded above is unchanged and still applies.</p>
+<p><strong>Re-scoping this bean.</strong> Cost is now known to be large, not small. It sits behind <a href="../qou-brng/"><code>qou-brng</code></a> (which has a live, cheap, falsifiable target in <code>ρ_pp</code>) and should not be started until either that resolves or someone wants the resummation for its own sake. The anti-fit gate recorded above is unchanged and still applies.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (Round 66 — PR #8274)</h2>
+<h2>Progress Update (Round 66 — <a href="https://github.com/litlfred/qou/pull/8274">PR #8274</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code>, Commit 2 / Head <code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/efa6ab9e44128d259563d9e6208d6ab9d32edd74"><code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/5423d4a1b0e6c19be96012412c48bd64329fdf2c"><code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/Mass/BindingNoAlienPlane.lean (</code>isoformalDim_two_slope_closed_form<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/young_kernel_alien_lp_dt_spectral_probe.py</code> (<code>scriptHash: 68202cff458f</code>) + <code>test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

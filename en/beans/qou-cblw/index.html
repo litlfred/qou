@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T21:35:00Z">2026-08-25 21:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-08-25 while validating an exact-rational evaluation pipeline for the
-Habiro chi cache (bean <code>qou-lrnd</code>). My own first implementation had this exact
+Habiro chi cache (bean <a href="../qou-lrnd/"><code>qou-lrnd</code></a>). My own first implementation had this exact
 bug, which is how it surfaced: I mapped every non-<code>sigma</code> crossing to
 <code>-h/2</code> and all 11 cached deuteron characters came back wrong — by a
 <em>different</em> ratio per partition, not a global scale, which is the signature of
@@ -1233,8 +1233,8 @@ colour-BLIND                  z - h/2
 <p>with <code>z = markov_z(q) = q^3/(q^2+1)</code> (convention D), <code>h = q - 1/q</code>, and</p>
 <pre><code>delta = flavor_split_leading(q) = (q-1)^2 * (1 - q^-4) / 3
 </code></pre>
-<p>(<code>computations/_li_2_q_util.py</code>, and <code>flavor_split_leading_sym</code> in
-<code>computations/tr_m_algebraic_q.py</code>). Note delta is a RATIONAL function of q —
+<p>(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a>, and <code>flavor_split_leading_sym</code> in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/tr_m_algebraic_q.py"><code>computations/tr_m_algebraic_q.py</code></a>). Note delta is a RATIONAL function of q —
 which is what makes an exact-arithmetic evaluation of the whole atom possible.</p>
 <p>AGENTS.md records the owner ruling of <strong>2026-08-15 (R3): <code>bring_color_weighted</code>
 is the canonical p/n convention.</strong> So <code>z - h/2</code> is wrong wherever canonical is
@@ -1274,7 +1274,7 @@ usual treatment: confirm the site intends canonical, check whether a committed
 witness carries the blind value, and fix at the producer.</p>
 <hr>
 <h1>2026-08-25 — CONFIRMED 11-0 against the committed cache</h1>
-<p><code>computations/probes/exact_rational_chi_gauge_probe.py</code> settles this from the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/exact_rational_chi_gauge_probe.py"><code>computations/probes/exact_rational_chi_gauge_probe.py</code></a> settles this from the
 corpus's own numbers rather than from the ruling. Running one exact-arithmetic
 pipeline over the deuteron's 11 cached symbolic characters, at three
 independent rational <code>q</code>:</p>
@@ -1304,7 +1304,7 @@ gram.rs:888   (1.0, -0.5 * h, m_pn.unwrap_or(crossings_per_pair))
 </code></pre>
 <p>inside <code>build_atom_nf</code> and <code>atom_per_generator_volumes</code>, both exported to Python
 (<code>pyhecke-native/src/lib.rs:119-121, 139-151</code>) and dispatched from
-<code>pyhecke/gram.py:994-1000</code>. Neither takes a <code>PnConvention</code> parameter.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L994"><code>pyhecke/gram.py:994-1000</code></a>. Neither takes a <code>PnConvention</code> parameter.</p>
 <p><strong>So the engine ships the canonical convention dead and the superseded one
 live.</strong> That is a sharper defect than a stale formula: someone wrote the
 canonical module and never connected it.</p>
@@ -1324,47 +1324,47 @@ port kept the numbers and dropped the banner.</strong></p>
 <tbody>
 <tr>
 <td>1</td>
-<td><code>deltalambda/mu4_rhoF_cluster_derivation_probe.py:93</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mu4_rhoF_cluster_derivation_probe.py#L93"><code>deltalambda/mu4_rhoF_cluster_derivation_probe.py:93</code></a></td>
 <td><code>FAC = {"pp": Z, "nn": Z-H, "pn": Z-H/2}</code>; docstring calls these the "categorically-DERIVED" factors. Verified.</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>deltalambda/wlambda_nuclear_braid_connected_probe.py:106</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_nuclear_braid_connected_probe.py#L106"><code>deltalambda/wlambda_nuclear_braid_connected_probe.py:106</code></a></td>
 <td>p-n branch <code>(1, -H/2)</code> declared as <em>the</em> nuclear-quotient template</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>hecke-engine/src/gram.rs:726</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs#L726"><code>hecke-engine/src/gram.rs:726</code></a></td>
 <td><code>build_atom_nf</code> inter-nucleon crossing. Verified.</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>hecke-engine/src/gram.rs:888</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs#L888"><code>hecke-engine/src/gram.rs:888</code></a></td>
 <td><code>atom_per_generator_volumes</code>. Verified.</td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>mass-theory/canonical-braid-interface-composition-table1-data.md:4</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/canonical-braid-interface-composition-table1-data.md#L4"><code>mass-theory/canonical-braid-interface-composition-table1-data.md:4</code></a></td>
 <td>a <strong>definition</strong> block presenting blind as canonical</td>
 </tr>
 <tr>
 <td>6</td>
-<td><code>appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md:225</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md#L225"><code>appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md:225</code></a></td>
 <td>documents wire label <code>averaged</code> while citing a module that emits <code>averaged_weighted</code></td>
 </tr>
 <tr>
 <td>7</td>
-<td><code>mass-theory/eigenvalue-product-expansion-proof.md:12</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/eigenvalue-product-expansion-proof.md#L12"><code>mass-theory/eigenvalue-product-expansion-proof.md:12</code></a></td>
 <td>a <strong>proof</strong> block; its <code>[2]/2</code> eigenvalues follow only from <code>d = -h/2</code></td>
 </tr>
 <tr>
 <td>8</td>
-<td><code>mass-theory/knot-operator-transition.md:5-9</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-operator-transition.md#L5"><code>mass-theory/knot-operator-transition.md:5-9</code></a></td>
 <td>every transition operator crosses p-n, all written blind</td>
 </tr>
 <tr>
 <td>9</td>
-<td><code>mass-theory/crystal-bases-path-a-table1-data.md:5</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/crystal-bases-path-a-table1-data.md#L5"><code>mass-theory/crystal-bases-path-a-table1-data.md:5</code></a></td>
 <td>interface symbol, blind, unlabelled</td>
 </tr>
 </tbody>
@@ -1373,10 +1373,10 @@ port kept the numbers and dropped the banner.</strong></p>
 <p>Discriminator at the proton pin: <code>z - h/2 = 0.50815788774…</code> vs
 <code>z - h(1/2 - delta/4) = 0.50822978937…</code>, gap <code>h*delta/4 = 7.190163e-05</code>.</p>
 <p>22 witness files contain the blind constant. Two are directly downstream of
-genuine findings — <code>deltalambda/mu4-rhoF-cluster-derivation.witness.json</code>
+genuine findings — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mu4-rhoF-cluster-derivation.witness.json"><code>deltalambda/mu4-rhoF-cluster-derivation.witness.json</code></a>
 (whose <code>description</code> calls the results "the DERIVED (0-fit, q0-only) rho_F
 cluster integrals" — <strong>verified</strong>) and
-<code>deltalambda/wlambda-nuclear-braid-connected.witness.json</code>. Three are
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda-nuclear-braid-connected.witness.json"><code>deltalambda/wlambda-nuclear-braid-connected.witness.json</code></a>. Three are
 deliberate two-value comparisons and must NOT be drained. The remaining 17 are
 unadjudicated.</p>
 <h2>Not defects, recorded so they are not "fixed"</h2>
@@ -1388,7 +1388,7 @@ They look exactly like the documented trap and are correct. <code>closed_form_ta
 check the downstream witness, fix at the producer. The Rust pair (3-4) is the
 highest-value single fix — wiring <code>color_weight.rs</code> in would close both, and it
 is the one place where the canonical implementation already exists.</p>
-<h2>2026-08-25 — the two Rust sites now NAME their convention (<code>d85f1d581b</code>)</h2>
+<h2>2026-08-25 — the two Rust sites now NAME their convention (<a href="https://github.com/litlfred/qou/commit/d85f1d581b"><code>d85f1d581b</code></a>)</h2>
 <p>Not flipped — <strong>named</strong>. <code>gram.rs</code> open-coded <code>-0.5 * h</code> at both p-n sites
 (items 3-4). They now call <code>color_weight::pn_offset{,_from_h}</code> under a
 <code>GRAM_PN_CONVENTION</code> constant whose doc records that it is <code>StrictAveraged</code>
@@ -1429,7 +1429,7 @@ It <strong>already existed</strong> — <code>colour_weighting_is_a_real_shift_n
 Corpus-grepped before writing, which is the only reason it did not become a
 duplicate. Second time this session that the thing I was about to build was
 already there.</p>
-<h2>2026-08-25 — findings 1 and 2 LABELLED (<code>42d2537721</code>)</h2>
+<h2>2026-08-25 — findings 1 and 2 LABELLED (<a href="https://github.com/litlfred/qou/commit/42d2537721"><code>42d2537721</code></a>)</h2>
 <p>Same posture as the Rust pair: <strong>named, not flipped.</strong> Both probes now
 state at the point where the factor is set that they use
 <code>strict_averaged</code>, that canonical is <code>bring_color_weighted</code>, and that the
@@ -1439,7 +1439,7 @@ called the per-bond factors <em>"categorically-DERIVED … Lean-proved exact"</e
 which a reader reasonably takes as covering the p-n convention. It does
 not. The caveat now says the DERIVED claim covers the <strong>shape</strong> of the
 factors, and that the ρ_F results are 0-fit but <strong>convention-conditional</strong>.</p>
-<p>Findings 3-9 status: 3-4 done (<code>d85f1d581b</code>), 5-9 are content blocks and
+<p>Findings 3-9 status: 3-4 done (<a href="https://github.com/litlfred/qou/commit/d85f1d581b"><code>d85f1d581b</code></a>), 5-9 are content blocks and
 remain open.</p>
 <h3>A second defect, found only by re-running</h3>
 <p>Both probes <strong>hand-build</strong> their witness dict (<code>json.dump</code>, not
@@ -1458,7 +1458,7 @@ witness for <em>deletions</em> too, not just for moved numbers. Both producers
 now emit the three keys themselves.</p>
 <p>Verified across both witnesses: the only diffs are timestamps, commit
 shas and the reason text. No computed number moved.</p>
-<h2>2026-08-26 — findings 6, 8, 9 done. ALL NINE dispositioned (<code>2553296ad5</code>)</h2>
+<h2>2026-08-26 — findings 6, 8, 9 done. ALL NINE dispositioned (<a href="https://github.com/litlfred/qou/commit/2553296ad5"><code>2553296ad5</code></a>)</h2>
 <table>
 <thead>
 <tr>
@@ -1471,47 +1471,47 @@ shas and the reason text. No computed number moved.</p>
 <tr>
 <td>1</td>
 <td><code>mu4_rhoF_cluster_derivation_probe.py</code></td>
-<td>LABELLED (<code>42d2537721</code>)</td>
+<td>LABELLED (<a href="https://github.com/litlfred/qou/commit/42d2537721"><code>42d2537721</code></a>)</td>
 </tr>
 <tr>
 <td>2</td>
 <td><code>wlambda_nuclear_braid_connected_probe.py</code></td>
-<td>LABELLED (<code>42d2537721</code>)</td>
+<td>LABELLED (<a href="https://github.com/litlfred/qou/commit/42d2537721"><code>42d2537721</code></a>)</td>
 </tr>
 <tr>
 <td>3</td>
 <td><code>gram.rs:726</code></td>
-<td>NAMED via <code>GRAM_PN_CONVENTION</code> (<code>d85f1d581b</code>)</td>
+<td>NAMED via <code>GRAM_PN_CONVENTION</code> (<a href="https://github.com/litlfred/qou/commit/d85f1d581b"><code>d85f1d581b</code></a>)</td>
 </tr>
 <tr>
 <td>4</td>
 <td><code>gram.rs:888</code></td>
-<td>NAMED via <code>GRAM_PN_CONVENTION</code> (<code>d85f1d581b</code>)</td>
+<td>NAMED via <code>GRAM_PN_CONVENTION</code> (<a href="https://github.com/litlfred/qou/commit/d85f1d581b"><code>d85f1d581b</code></a>)</td>
 </tr>
 <tr>
 <td>5</td>
 <td><code>canonical-braid-interface-composition</code></td>
-<td>LABELLED (<code>b63c718177</code>)</td>
+<td>LABELLED (<a href="https://github.com/litlfred/qou/commit/b63c718177"><code>b63c718177</code></a>)</td>
 </tr>
 <tr>
 <td>6</td>
 <td><code>recursive-atom-knot-atlas-registry</code></td>
-<td><strong>FIXED OUTRIGHT</strong> (<code>2553296ad5</code>)</td>
+<td><strong>FIXED OUTRIGHT</strong> (<a href="https://github.com/litlfred/qou/commit/2553296ad5"><code>2553296ad5</code></a>)</td>
 </tr>
 <tr>
 <td>7</td>
 <td><code>eigenvalue-product-expansion-proof</code></td>
-<td>SCOPED (<code>d79217f440</code>)</td>
+<td>SCOPED (<a href="https://github.com/litlfred/qou/commit/d79217f440"><code>d79217f440</code></a>)</td>
 </tr>
 <tr>
 <td>8</td>
 <td><code>knot-operator-transition</code></td>
-<td><strong>MEASURED, conclusion vindicated</strong> (<code>2553296ad5</code>)</td>
+<td><strong>MEASURED, conclusion vindicated</strong> (<a href="https://github.com/litlfred/qou/commit/2553296ad5"><code>2553296ad5</code></a>)</td>
 </tr>
 <tr>
 <td>9</td>
 <td><code>crystal-bases-path-a-table1-data</code></td>
-<td>LABELLED (<code>2553296ad5</code>)</td>
+<td>LABELLED (<a href="https://github.com/litlfred/qou/commit/2553296ad5"><code>2553296ad5</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1546,7 +1546,7 @@ perturbation of <code>δ/2 = 6.9e-4</code>. Four orders of magnitude of headroom
 block's conclusions are convention-<strong>independent</strong>; only its written operators
 are blind.</p>
 <p>Because the block now <em>asserts</em> those margins, the check is a real producer —
-<code>computations/probes/knot_operator_transition_convention_robustness_probe.py</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/knot_operator_transition_convention_robustness_probe.py"><code>computations/probes/knot_operator_transition_convention_robustness_probe.py</code></a>,
 8 assertions, linked from the block. Exact sympy throughout, evaluated once at
 the end at 30 digits.</p>
 <h3>What is NOT done</h3>
@@ -1600,7 +1600,7 @@ exact channel cancellation, <code>b4-connected-bar-parity</code>'s parity
 classification) are plausibly downstream of exactly that symmetry.</p>
 <p><strong>Owner picked "settle bar-parity first" over flipping. That was the right
 call and this is why.</strong></p>
-<p>Landed: <code>84056a59ae</code> (finding + content), <code>a1f5a1eed6</code> (inert-field fix +
+<p>Landed: <a href="https://github.com/litlfred/qou/commit/84056a59ae"><code>84056a59ae</code></a> (finding + content), <a href="https://github.com/litlfred/qou/commit/a1f5a1eed6"><code>a1f5a1eed6</code></a> (inert-field fix +
 a correction to 84056a59ae's own verification line).</p>
 <h3>Measured blast radius, corrected from the earlier figures</h3>
 <table>
@@ -1645,8 +1645,8 @@ targets, not framework predictions.</p>
 <p>I reported "zero issues naming either block" off a <code>grep -c</code> count, twice.
 A count is not evidence about <em>which</em> lines matched. There was one hit
 (pre-existing, <code>chapter:</code> unknown field); found only by going back for the
-line itself. Corrected in <code>a1f5a1eed6</code>.</p>
-<h2>§3 CLOSED as a negative, 2026-08-26 — PR #5841</h2>
+line itself. Corrected in <a href="https://github.com/litlfred/qou/commit/a1f5a1eed6"><code>a1f5a1eed6</code></a>.</p>
+<h2>§3 CLOSED as a negative, 2026-08-26 — <a href="https://github.com/litlfred/qou/pull/5841">PR #5841</a></h2>
 <p>Owner authorised §3 with "1y" at the start of the 2026-08-26 session. Result:
 <strong>the criterion cannot pick an <code>E</code>, and the frame <code>eps = q*delta*E/4</code> is
 narrower than the set of bar-even p-n factors it was meant to parametrise.</strong></p>
@@ -1670,22 +1670,22 @@ sign. Not two variants of one convention.</p>
 <p>Four candidate narrowing constraints checked and all vacuous as selectors —
 confluence, convex weights (<code>|E(q0)| &#x3C;= 1310</code>), the Markov bond form, and the
 cubic vanishing order. Probe
-<code>computations/probes/pn_offset_bar_odd_class_probe.py</code>, 16 assertions.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pn_offset_bar_odd_class_probe.py"><code>computations/probes/pn_offset_bar_odd_class_probe.py</code></a>, 16 assertions.</p>
 <p><strong>No <code>E</code> selected.</strong> Fitting one to an isotope anchor would be a fit. What
 this leaves is the prior question, which HAS a structural route: does the p-n
 bond interpolate its neighbours arithmetically (the Markov trace is linear in
 the bond element) or geometrically (the closed form is a product over bonds)?
 That is the item worth opening next; "which bar-even E" is not.</p>
 <p>Also on the same PR: corrected a claim that landed on main the same morning
-(<code>b858635ee6</code>, #5828) that <code>z - h/2</code> is not q-bar invariant "under either
+(<a href="https://github.com/litlfred/qou/commit/b858635ee6"><code>b858635ee6</code></a>, <a href="https://github.com/litlfred/qou/issues/5828">#5828</a>) that <code>z - h/2</code> is not q-bar invariant "under either
 convention". Under D it IS — <code>bar(z) = z - h</code> exactly — and
-<code>MassTheory.strictPn_eq_barSymmetriser</code> had proved so since #5769, so main was
+<code>MassTheory.strictPn_eq_barSymmetriser</code> had proved so since <a href="https://github.com/litlfred/qou/issues/5769">#5769</a>, so main was
 internally inconsistent. Six further sorry-free declarations in
 <code>ClosedFormInterfaceFactors</code> §3a.</p>
 <hr>
-<h2>Cross-reference from PR #5918 — one of the deferred regenerations, metered</h2>
-<p><code>computations/mass-table-comprehensive.witness.json</code> is one of the witnesses
-this bean's flip (<code>543e30adfd</code>) deliberately left un-regenerated. Measured
+<h2>Cross-reference from <a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a> — one of the deferred regenerations, metered</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass-table-comprehensive.witness.json"><code>computations/mass-table-comprehensive.witness.json</code></a> is one of the witnesses
+this bean's flip (<a href="https://github.com/litlfred/qou/commit/543e30adfd"><code>543e30adfd</code></a>) deliberately left un-regenerated. Measured
 while draining that witness's float64:</p>
 <ul>
 <li><code>B_qCLT_MeV</code> moves by a <strong>constant -7.92e-4 MeV</strong> and <code>m_approx_MeV</code> by
@@ -1696,17 +1696,17 @@ drained one <strong>in the same process</strong>, so the movement is attributed 
 flip and not to the drain (the drain itself moves these by 2.8e-16 to
 5.5e-14).</li>
 </ul>
-<p>PR #5918 re-runs the producer, so this witness lands on the canonical
+<p><a href="https://github.com/litlfred/qou/pull/5918">PR #5918</a> re-runs the producer, so this witness lands on the canonical
 colour-weighted value there. No action needed on this bean; recorded so the
 regeneration is not double-counted or mistaken for a regression.</p>
-<p><strong>One number does not reconcile and is left open in <code>qou-q3f7</code>:</strong> the implied
+<p><strong>One number does not reconcile and is left open in <a href="../qou-q3f7/"><code>qou-q3f7</code></a>:</strong> the implied
 <code>d(sum_log_V) = 2.1153e-4</code> is <strong>1.4949x</strong> this bean's single-crossing
 <code>1.41497e-4</code>, and that is not 3/2 (3/2 would need 2.12246e-4, outside the
-6-dp error bar). Either a multiplicity, or the sibling commit <code>879419b0ac</code>
+6-dp error bar). Either a multiplicity, or the sibling commit <a href="https://github.com/litlfred/qou/commit/879419b0ac"><code>879419b0ac</code></a>
 also contributing. Untested.</p>
 <h2>2026-09-07 — counts re-measured (10 days on), and one detector false positive fixed</h2>
 <p>The §"What is NOT done" figures are from 2026-08-28. Re-measured with
-<code>scripts/pn-convention-audit.py</code> on <code>main</code> <code>e17faad57c</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/pn-convention-audit.py"><code>scripts/pn-convention-audit.py</code></a> on <code>main</code> <a href="https://github.com/litlfred/qou/commit/e17faad57c"><code>e17faad57c</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1744,7 +1744,7 @@ also contributing. Untested.</p>
 </tbody>
 </table>
 <p>So the <strong>witness side has drained 17 → 6</strong> while the source side is broadly
-unchanged — consistent with the flip (<code>543e30adfd</code>) having landed and the
+unchanged — consistent with the flip (<a href="https://github.com/litlfred/qou/commit/543e30adfd"><code>543e30adfd</code></a>) having landed and the
 deferred regenerations proceeding, and with the source flip still being
 owner-scoped.</p>
 <h3>A detector false positive, found and fixed</h3>
@@ -1777,15 +1777,15 @@ same reasoning the dangling-path audit leaves PROPOSALS unfiltered.</p>
 number; this is a count and a classifier.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8253)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8253">PR #8253</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code>), PR: <code>litlfred/qou#8253</code></li>
+<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<a href="https://github.com/litlfred/qou/commit/52305a7a1e7f9836f16e0d5d8d454bd72705f9b1"><code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8253"><code>litlfred/qou#8253</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py</code> -> <code>computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: ece5f27ee4a5</code>, <code>scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-26: "beans(qou-cblw): §3 closed as a negative; open qou-s24v for the arithmetic-vs-geometric fork"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8253">#8253</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-26: "beans(<a href="./">qou-cblw</a>): §3 closed as a negative; open <a href="../qou-s24v/">qou-s24v</a> for the arithmetic-vs-geometric fork"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

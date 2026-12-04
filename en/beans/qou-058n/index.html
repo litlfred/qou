@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while draining <code>mass_tower_operator_valued</code> for <code>qou-ishr</code>. <strong>This is a
+<p>Found while draining <code>mass_tower_operator_valued</code> for <a href="../qou-ishr/"><code>qou-ishr</code></a>. <strong>This is a
 negative result, not a drain artifact</strong>, and it should be adjudicated by whoever
 owns prop:mass-tower-operator-valued before anyone reads the witness as a pass.</p>
 <h2>What the witness now says</h2>
@@ -1231,7 +1231,7 @@ evaluate_word_matrix ported    2026-08-22 09:41    416285fc174 [qou-zck8]
 consumer re-run since          NEVER
 </code></pre>
 <p>And it could not have been: on <code>main</code> this producer <strong>crashes</strong>, because
-qou-zck8 changed <code>evaluate_word_matrix</code> to return <code>mp.matrix</code> while the
+<a href="../qou-zck8/">qou-zck8</a> changed <code>evaluate_word_matrix</code> to return <code>mp.matrix</code> while the
 consumer still called the numpy attribute <code>.size</code>:</p>
 <pre><code>AttributeError: 'matrix' object has no attribute 'size'
 </code></pre>
@@ -1242,7 +1242,7 @@ has evaluated this identity against the current one until now.</p>
 <li><code>_kron_mp</code> and <code>_trace_prod_mp</code> were checked against <code>np.kron</code> / <code>np.trace</code>
 on a worked 4x4 case: <strong>exact match</strong>, both.</li>
 <li>The A-operator witness is <strong>current</strong>, not stale — regenerated in the very
-same commit as the qou-zck8 port, so the A side and the matrix side agree.</li>
+same commit as the <a href="../qou-zck8/">qou-zck8</a> port, so the A side and the matrix side agree.</li>
 <li><code>np.kron(mp.matrix, mp.matrix)</code> gives <strong><code>dtype=object</code></strong> and a flattened
 shape (measured). That is what the old code was feeding <code>np.trace</code>, then
 casting through <code>complex()</code> — so the old path had both an object-array
@@ -1262,7 +1262,7 @@ comfortably. So high-precision evaluation is not generically inflating residuals
 in this chain — this one is specific.</p>
 <h2>RESOLVED (2026-08-23) — it was neither the extraction nor the tolerance</h2>
 <p>Root cause: <strong>a producer/consumer interface mismatch</strong>, and this consumer is
-one of the off-canon stragglers of <code>qou-cds4</code>.</p>
+one of the off-canon stragglers of <a href="../qou-cds4/"><code>qou-cds4</code></a>.</p>
 <p><code>A^λ_{μν}(I)</code> is a function of the interface <code>I</code> by construction. The two
 sides disagreed on which <code>I</code>:</p>
 <table>
@@ -1313,7 +1313,7 @@ closes to 1.12e-15 through those same two functions.</li>
 </ul>
 <p>Fix: <code>INTERFACE_D = _pn_interface_d()</code> — derived, not typed, so the consumer
 cannot drift from the extraction again. The tolerance was <strong>not</strong> touched.</p>
-<p>Feeds <code>qou-cds4</code>: this was a live colour-blind p-n interface reaching the
+<p>Feeds <a href="../qou-cds4/"><code>qou-cds4</code></a>: this was a live colour-blind p-n interface reaching the
 deuteron <code>(6, "pn")</code> A-operator route, which is the one path <code>_pn_interface_d</code>
 names as still colour-blind. A ≥ 3 returns earlier and never reads an extract.</p>
 

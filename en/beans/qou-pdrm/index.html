@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T18:40:00Z">2026-10-10 18:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-12T22:00:00Z">2026-10-12 22:00 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-79vu/">Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest</a> <code>qou-79vu</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-79vu/">Library LaTeX-math overlay run: fetch arXiv sources, overlay, benchmark, re-ingest</a> <a href="../qou-79vu/"><code>qou-79vu</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1236,8 +1236,8 @@ same day: <em>"for now: dont delete the already download pdfs, put in fsh-guts
 work well. Until then the PDFs stay on main AND have a copy in fsh-guts.</p>
 <h2>Done so far</h2>
 <ul>
-<li>The 718 PDFs under <code>library/</code> on main <code>ee2b758144</code> (637 MB) are held on
-<code>cat/cat-harness/fsh-guts</code> at commit <code>122b1f39c8</code>, under
+<li>The 718 PDFs under <code>library/</code> on main <a href="https://github.com/litlfred/qou/commit/ee2b758144"><code>ee2b758144</code></a> (637 MB) are held on
+<code>cat/cat-harness/fsh-guts</code> at commit <a href="https://github.com/litlfred/qou/commit/122b1f39c8"><code>122b1f39c8</code></a>, under
 <code>fsh-guts/retired-pdfs/library/&#x3C;entry>/&#x3C;file></code>. These are the same git
 blobs as on main, so the copy adds no storage.</li>
 <li><code>fsh-guts/retired-pdfs/QA-REPORT.md</code> and <code>qa.json</code> (<code>retired-pdf-qa/v1</code>):
@@ -1257,17 +1257,17 @@ entry's manifest, and every derived file stays.</li>
 <h2>Exit criteria (proposed; owner to confirm)</h2>
 <ol>
 <li>The ingestion tools are judged OK: section text, the LaTeX overlay
-(qou-79vu), blocks and the KG for the library re-run cleanly.</li>
+(<a href="../qou-79vu/">qou-79vu</a>), blocks and the KG for the library re-run cleanly.</li>
 <li>Re-ingest or explain the 2 sha mismatches.</li>
 <li>Point <code>retiredCopy</code> at the fsh-guts copy, not at a main commit.</li>
 <li>The library viewer reuses the litlfred/who-iris PDF loader: a viewer for
 locally materialized copies, a link only for remote papers (because of the
 XSS limits of GitHub Pages).</li>
-<li>Do not touch the Kohno 1987 and Drinfeld 1991 scans while qou PR #7637 is
+<li>Do not touch the Kohno 1987 and Drinfeld 1991 scans while qou <a href="https://github.com/litlfred/qou/pull/7637">PR #7637</a> is
 open.</li>
 </ol>
 <p>Only then run <code>retire-library-pdf.py --apply</code>.</p>
-<h2>2026-10-12 — exit criteria 2 and 3 measured (PR #7749, issue #7748)</h2>
+<h2>2026-10-12 — exit criteria 2 and 3 measured (<a href="https://github.com/litlfred/qou/pull/7749">PR #7749</a>, <a href="https://github.com/litlfred/qou/issues/7748">issue #7748</a>)</h2>
 <p><strong>Criterion 2, the 2 sha mismatches: the records are right, and the
 ingested bytes are present.</strong> In both entries the QA report's mismatch is a
 SECOND PDF sitting beside the recorded one, not the recorded file changed:</p>
@@ -1294,7 +1294,7 @@ SECOND PDF sitting beside the recorded one, not the recorded file changed:</p>
 </table>
 <p>Evidence the sections came from the recorded file: every <code>sections/*.md</code>
 front matter carries <code>source_sha256</code> equal to the recorded sha prefix
-(<code>b9f867ae7120eda6</code>, <code>ef2e41cf67f3a411</code>). qa.json itself lists the recorded
+(<a href="https://github.com/litlfred/qou/commit/b9f867ae7120eda6"><code>b9f867ae7120eda6</code></a>, <a href="https://github.com/litlfred/qou/commit/ef2e41cf67f3a411"><code>ef2e41cf67f3a411</code></a>). qa.json itself lists the recorded
 file of each entry as <code>verdict: ok</code>. Each extra file is the same arXiv
 version (page-1 stamp <code>arXiv:1107.1559v1 … 8 Jul 2011</code>,
 <code>arXiv:math/0405508v1 … 26 May 2004</code>) rendered on a different date (PDF
@@ -1314,10 +1314,10 @@ field to repoint and no convention for its shape; the only fsh-guts
 convention on record is the copy's PATH,
 <code>fsh-guts/retired-pdfs/library/&#x3C;entry>/&#x3C;file></code> on
 <code>cat/cat-harness/fsh-guts</code>.</p>
-<h2>2026-10-12, PR #7761: the 3 gain-neutral "headings" re-cuts applied</h2>
+<h2>2026-10-12, <a href="https://github.com/litlfred/qou/pull/7761">PR #7761</a>: the 3 gain-neutral "headings" re-cuts applied</h2>
 <p>Owner ruling 2026-10-12 ("2 ok"): apply the three held re-cuts that lose no
 meaningful section, and keep holding the other four. Before applying, each
-was re-checked under cat-harness-tools main 63f4363, which includes #175's
+was re-checked under cat-harness-tools main 63f4363, which includes <a href="https://github.com/litlfred/qou/issues/175">#175</a>'s
 matcher:</p>
 <ul>
 <li><code>arxiv-1306.3655v1</code>: 1 -> 6 sections. Lost only the junk title.</li>

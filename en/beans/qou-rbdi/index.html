@@ -1215,15 +1215,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by continuing the class-D read (<code>qou-psjm</code>) into the 7 deprecated-source
-findings that the self-reference fix (<code>qou-4kc0</code>) made visible. One of them --
+<p>Found by continuing the class-D read (<a href="../qou-psjm/"><code>qou-psjm</code></a>) into the 7 deprecated-source
+findings that the self-reference fix (<a href="../qou-4kc0/"><code>qou-4kc0</code></a>) made visible. One of them --
 <code>alpha_em_b2_invariant_c_probe.py:74</code>, <code>ALPHA_EM = mp.mpf("0.0072973525693")</code>
 labelled "CODATA fine-structure const" -- is a CODATA-2018 value, i.e. exactly
 the edition-drift class <code>codata_truncation_audit.py</code> exists to catch. It did not
 catch it, and the reason is structural.</p>
 <h2>The gate cannot see alpha, by construction</h2>
 <p><code>CANON</code> in <code>codata_truncation_audit.py</code> is sourced from the CODATA registry.
-<code>tools/qou-substrate/python/qou_substrate/codata.py</code> has <strong>NO fine-structure
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/codata.py"><code>tools/qou-substrate/python/qou_substrate/codata.py</code></a> has <strong>NO fine-structure
 entry</strong> -- grep for <code>alpha</code>/<code>fine</code> returns only "alpha particle mass" in a
 docstring. So alpha cannot be in CANON, and every hardcoded alpha in the corpus
 is unguarded.</p>
@@ -1246,7 +1246,7 @@ m_pi q0 q0_muon q0_muon_live u_MeV. No alpha.</p>
 small; against L1 (1 ppQ = 1e-6 ppb) it is ~890,000x, so any cross-method
 comparison that mixes two of these cannot meet L1 no matter how it is computed.</p>
 <h2>The edition question is NOT open -- there is a ruling</h2>
-<p>Bean <code>qou-6dcc</code> (completed 2026-08-29) records it verbatim: <em>"refresh on CODATA
+<p>Bean <a href="../qou-6dcc/"><code>qou-6dcc</code></a> (completed 2026-08-29) records it verbatim: <em>"refresh on CODATA
 2022 as needed"; "2018 vintage/comparison, 2022 is current"</em>. The owner
 re-affirmed the same preference this session for the u->MeV edition ("Codata
 2022"). So 2022 is canonical and 2018 is vintage/comparison.</p>
@@ -1260,12 +1260,12 @@ read. What IS unambiguous is below.</p>
 <p><strong>The registry has no alpha.</strong> Gate coverage gap. Not a judgement call.</p>
 </li>
 <li>
-<p><strong><code>computations/substrate/experimental_constants.py:153</code></strong></p>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py#L153"><code>computations/substrate/experimental_constants.py:153</code></a></strong></p>
 <pre><code>ALPHA_EM_INV = 137.035999084  # noqa: P31 - CODATA 2018, Cs recoil
 </code></pre>
 <p>is a bare Python <strong>float</strong> at the <strong>vintage</strong> edition, and it is the closest
 thing the corpus has to a canonical alpha. Same defect SHAPE as
-<code>VOL_FIGURE_EIGHT</code> in bean <code>qou-9ies</code>, same file, ~50 lines apart -- a float64
+<code>VOL_FIGURE_EIGHT</code> in bean <a href="../qou-9ies/"><code>qou-9ies</code></a>, same file, ~50 lines apart -- a float64
 canonical that consumers import. Whether these two share a root cause (that
 file being treated as a dumping ground for "measured" constants) is worth one
 look.</p>
@@ -1299,7 +1299,7 @@ CODATA gate cannot see.</p>
 <h2>Blast radius</h2>
 <p>62 live <code>.py</code> files. The consumers that matter for something a reader sees are
 the alpha_EM derivation probes feeding <code>m_K/m_pi</code> -- the framework's only
-scoreable L2 result -- and <code>qou-aemx</code> (in-progress, high) is already working that
+scoreable L2 result -- and <a href="../qou-aemx/"><code>qou-aemx</code></a> (in-progress, high) is already working that
 front. Coordinate there before touching those files.</p>
 <hr>
 <h2>🛑 CORRECTED 2026-09-06 — three of this bean's claims were WRONG</h2>
@@ -1308,7 +1308,7 @@ anything above.</p>
 <p><strong>1. "codata.py has NO fine-structure entry" — FALSE.</strong> It has both
 <code>fine-structure constant</code> = 7.2973525643e-3 and <code>inverse fine-structure constant</code> = 137.035999177, and the latter is already CODATA 2022. I grepped the
 PARSER source and got one docstring mention of "alpha particle mass"; the data
-lives in <code>data/allascii.txt</code>, which the parser reads. Grepping a parser instead
+lives in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/data/allascii.txt"><code>data/allascii.txt</code></a>, which the parser reads. Grepping a parser instead
 of the data it serves is the detector-blindness shape AGENTS.md catalogues.</p>
 <p><strong>2. "41 files are off-canon against the CODATA-2022 ruling" — FALSE, and this
 is the one that would have done damage.</strong> The three values are three
@@ -1322,7 +1322,7 @@ DETERMINATIONS, not three editions:</p>
 question. <code>experimental_constants.py:150</code>, three lines above the constant I
 called stale, says: <em>"DELIBERATE determination choice, not a stale edition. The
 Cs-recoil value is retained on purpose; CODATA-2022 would be a different
-determination, not merely newer digits."</em> I did not read it. The <code>qou-6dcc</code>
+determination, not merely newer digits."</em> I did not read it. The <a href="../qou-6dcc/"><code>qou-6dcc</code></a>
 owner ruling on CODATA vintage is about EDITION CURRENCY and does not reach a
 determination choice.</p>
 <p><strong>3. "Two files misname the Rb value CODATA_ALPHA_INV" — ALREADY FOUND.</strong>
@@ -1345,11 +1345,11 @@ rounding of CODATA-2018 — lengthening it needs the author's determination.</p>
 <p><strong>Do not blind-migrate.</strong> <code>alpha_em_schwinger_ladder_probe.py:114</code> asserts
 <code>schwinger_brings_alpha_within_3sigma</code>; the 2018→2022 shift is 9.3e-8 against
 σ = 2.1e-8 = <strong>4.43σ</strong>, so an edition bump can flip that verdict — and that
-4.43σ IS the Cs-vs-Rb tension appearing in a probe's conclusion. <code>qou-aemx</code>
+4.43σ IS the Cs-vs-Rb tension appearing in a probe's conclusion. <a href="../qou-aemx/"><code>qou-aemx</code></a>
 (in-progress, high) owns the α_EM front.</p>
-<p>🛑 CORRECTED 2026-09-07 (PR #7069) — the premise of this bean is FALSE. codata.py DOES carry the fine-structure constant. Measured by CALLING it, not grepping it: C.table() contains 'fine-structure constant' (value_str='7.2973525643e-3', uncertainty_str='0.0000000011e-3') and 'inverse fine-structure constant' (value_str='137.035999177', uncertainty_str='0.000000021') — both CODATA 2022, both with uncertainties. This bean greps codata.py's SOURCE, which cannot see entries the module parses at RUNTIME out of data/allascii.txt (line 169). Same detector-blindness class the taxonomy catalogues: the interesting content was assumed to be in the file you searched.</p>
+<p>🛑 CORRECTED 2026-09-07 (<a href="https://github.com/litlfred/qou/pull/7069">PR #7069</a>) — the premise of this bean is FALSE. codata.py DOES carry the fine-structure constant. Measured by CALLING it, not grepping it: C.table() contains 'fine-structure constant' (value_str='7.2973525643e-3', uncertainty_str='0.0000000011e-3') and 'inverse fine-structure constant' (value_str='137.035999177', uncertainty_str='0.000000021') — both CODATA 2022, both with uncertainties. This bean greps codata.py's SOURCE, which cannot see entries the module parses at RUNTIME out of data/allascii.txt (line 169). Same detector-blindness class the taxonomy catalogues: the interesting content was assumed to be in the file you searched.</p>
 <p>What SURVIVES, and is a different defect: CANON in codata_truncation_audit.py is a HAND-WRITTEN list that omits alpha, so the GATE is blind even though the REGISTRY is not. Fixing that is one entry in CANON, not an addition to the registry — much cheaper than this bean says. The 62-file / three-value census below stands and is useful.</p>
-<p>Consequence for anyone acting on this bean: do NOT add a fine-structure entry to codata.py (it is already there, and a second one would be the duplicate class). Fix CANON instead, and route producers through codata.codata('inverse fine-structure constant') — done for alpha_em_schwinger_ladder_probe.py in #7069.</p>
+<p>Consequence for anyone acting on this bean: do NOT add a fine-structure entry to codata.py (it is already there, and a second one would be the duplicate class). Fix CANON instead, and route producers through codata.codata('inverse fine-structure constant') — done for alpha_em_schwinger_ladder_probe.py in <a href="https://github.com/litlfred/qou/issues/7069">#7069</a>.</p>
 <h2>2026-09-30: alpha now has a CODATA 2022 source</h2>
 <p>library/codata-2022 (ingested from NIST allascii via codata-ingest, 355 quantities) carries inverse-fine-structure-constant = 137.035999177 and fine-structure-constant. alpha_em_shift_chain.py reads it instead of the literal 137.035999084, which was the CODATA 2018 value labelled 2022; its witness is regenerated. Not done here: wiring codata_truncation_audit's CANON to the dataset, which is what would make the gate see alpha.</p>
 <h2>Summary of Changes</h2>

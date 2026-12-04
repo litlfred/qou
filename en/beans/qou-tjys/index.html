@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T22:01:59Z">2026-09-04 22:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-qro1 (OrbitCount.lean, merged as a08dce2497). That bean proved
+<p>Successor to <a href="../qou-qro1/">qou-qro1</a> (OrbitCount.lean, merged as a08dce2497). That bean proved
 the general transposition step; this one applies it to the specific word.</p>
 <p>TARGET. ClassicalTraceFloor.lean states step 2 as TWO hypotheses:
 hfree  : cFree = 2 * A
 hmerge : cFree = cAtom + (A - 1)
 both 'verified for A = 2..20 directly from the words'. hfree is already
-addressed by orbitCount_prod_of_disjoint_unit_defect (qou-qro1). hmerge is
+addressed by orbitCount_prod_of_disjoint_unit_defect (<a href="../qou-qro1/">qou-qro1</a>). hmerge is
 A-1 applications of orbitDefect_swap_mul_of_not_sameCycle.</p>
 <p>WHY IT IS FORMALIZABLE AT ALL. atom_braid_word_3A is NOT a braid word -- every
 letter is a Hecke element c<em>sigma_g + d</em>1 and 2A+1 of them are averaged, so the
@@ -1238,25 +1238,25 @@ by nucleon_gen_chains' own docstring ('the structural pattern is q-INDEPENDENT;
 only h carries q'). That sequence is integer data -- extracting and reasoning
 about it involves no arithmetic at all, so NO-FLOAT64 is satisfied trivially
 rather than by care.</p>
-<p>WHY IT IS WORTH DOING AFTER #6611. That PR refutes B = Q_beta<em>Delta_tr (p5-p95
+<p>WHY IT IS WORTH DOING AFTER <a href="https://github.com/litlfred/qou/issues/6611">#6611</a>. That PR refutes B = Q_beta<em>Delta_tr (p5-p95
 1592x) and replaces it with B = E_0</em>log(tr_free/tr_atom). The replacement is
 LOG OF THE SAME NUMBERS, so tr_free and tr_atom remain load-bearing. At q = 1,
 Schur-Weyl gives tr = 2^(c - n), hence
 log(tr_free/tr_atom) = (cFree - cAtom) * log 2
 and hmerge says that bracket is exactly A - 1. So hmerge IS the classical limit
 of the surviving law, and the limit is (A-1)*log 2 -- a pure bond count with no
-ansatz, matching #6611's own finding that 'layout-free bond counting beats every
+ansatz, matching <a href="https://github.com/litlfred/qou/issues/6611">#6611</a>'s own finding that 'layout-free bond counting beats every
 isospin-resolved variant'.
-NOT YET VERIFIED: that last paragraph is my inference from combining #6611's law
+NOT YET VERIFIED: that last paragraph is my inference from combining <a href="https://github.com/litlfred/qou/issues/6611">#6611</a>'s law
 with ClassicalTraceFloor's step 1. It is the first thing the probe below checks;
 do not repeat it as established until it does.</p>
-<p>NO MAGNITUDE IS CLAIMED. E_0 is a calibration, not a derivation (qou-59j5), and
-#6611 leaves 'E_0 is 2.656x below the best single scale' open. (A-1)*log 2 is a
-SHAPE claim, scale-free in the same sense the mirror-sign test of qou-z4ba was.</p>
-<p>LEAN HALF DONE 2026-09-05, PR #6716, sorry-free. BOTH hfree and hmerge follow from
+<p>NO MAGNITUDE IS CLAIMED. E_0 is a calibration, not a derivation (<a href="../qou-59j5/">qou-59j5</a>), and
+<a href="https://github.com/litlfred/qou/issues/6611">#6611</a> leaves 'E_0 is 2.656x below the best single scale' open. (A-1)*log 2 is a
+SHAPE claim, scale-free in the same sense the mirror-sign test of <a href="../qou-z4ba/">qou-z4ba</a> was.</p>
+<p>LEAN HALF DONE 2026-09-05, <a href="https://github.com/litlfred/qou/pull/6716">PR #6716</a>, sorry-free. BOTH hfree and hmerge follow from
 ONE lemma: orbitDefect_freshProd -- a list of transpositions whose right endpoints
 are each FRESH (never an endpoint of an earlier letter) has orbit defect exactly its
-length. Each step is orbitDefect_swap_mul_of_not_sameCycle from qou-qro1; its
+length. Each step is orbitDefect_swap_mul_of_not_sameCycle from <a href="../qou-qro1/">qou-qro1</a>; its
 not-SameCycle hypothesis comes free because a fresh endpoint is still a FIXED POINT
 of everything applied before it.</p>
 <p>THE MEASUREMENT THAT MADE IT EASY, and it was not what I predicted. I expected to
@@ -1281,15 +1281,15 @@ sequences so a drift fails the build. If you extend the pattern, extend the anch
 assumed as a published theorem because Mathlib has no Schur-Weyl duality).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8197 — <code>status: in-progress</code>)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4 module(s) (<code>QOU/MassTheory/BorromeanShadowCycleMerge.lean</code>, <code>QOU/MassTheory/SecondOrderContentCancellation.lean</code>, <code>QOU/Hecke/DeltaLongEMinusOrderingSplit.lean</code>, <code>QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> + exact rational probe <code>computations/probes/borromean_shadow_c2_deltal_loop_frame_probe.py</code> and 2-commit stamped witness <code>computations/probes/borromean-shadow-c2-deltal-loop-frame-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> (<code>ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "beans(qou-tjys): Lean half done — and the block collapsed further than predicted"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8197">#8197</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "beans(<a href="./">qou-tjys</a>): Lean half done — and the block collapsed further than predicted"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T20:57:49Z">2026-10-12 20:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:10Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner (2026-10-12): pursue NS attack vectors 1, 2, 3 and 5 (unforced NS). This bean is v3. Formalize first: a genuine Lean core lemma where one exists, honest conditional statements otherwise, and an audit doc.</p>
 <h2>2026-10-12 — audit landed (ns-v3 subagent)</h2>
-<p>Audit doc: <code>docs/audits/2026-10-12-ns-v3-tao-barrier.md</code> (18 claims, each with file:line). Tao, JAMS 29 (2016) 601–674, arXiv:1402.0290, verified on the web; not held in <code>library/</code>.</p>
+<p>Audit doc: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-ns-v3-tao-barrier.md"><code>docs/audits/2026-10-12-ns-v3-tao-barrier.md</code></a> (18 claims, each with file:line). Tao, JAMS 29 (2016) 601–674, arXiv:1402.0290, verified on the web; not held in <code>library/</code>.</p>
 <ul>
 <li><strong>(i) consistent: 9 claims.</strong> The <code>q > 1</code> well-posedness theorem sits outside the barrier only because the <code>[k]_q² ~ q^{2k}</code> dissipation makes it energy-subcritical. Its proof sketch has internal gaps:
 <ul>
@@ -1239,11 +1239,11 @@ details.bb-more > .bb-log-list {
 <li><strong>Heuristic.</strong> Of the categorical structure, Frobenius and <code>q</code>-dissipation are averaged-invariant and cannot help. Braiding / vortex-line linking (helicity) is the only plausible "finer structure", and no block derives a PDE estimate from it.</li>
 </ul>
 <p>Status stays in-progress: four follow-ups need the owner (audit §4). No Lean core lemma was written in this pass.</p>
-<h2>2026-11-15 — Owner ruling <code>Q-VO9T-2 = 1</code> applied to <code>def:ns-regular-qou</code> and consumers (PR <code>litlfred/qou#7982</code>, commit <code>f67322a50a</code>)</h2>
+<h2>2026-11-15 — Owner ruling <code>Q-VO9T-2 = 1</code> applied to <code>def:ns-regular-qou</code> and consumers (PR <a href="https://github.com/litlfred/qou/issues/7982"><code>litlfred/qou#7982</code></a>, commit <a href="https://github.com/litlfred/qou/commit/f67322a50a"><code>f67322a50a</code></a>)</h2>
 <p>Resolved the <code>def:ns-regular-qou</code> vs <code>thm:ns-singularity-descartes</code> item 3 contradiction by redefining <code>NS(A)</code> as the global surface Euler class <code>e(ξ) ∈ H²(S, ℤ) ≅ ℤ</code> of degree <code>χ(A)</code> (<code>def:ns-regular-qou</code>, <code>def:ns-obstruction</code>, <code>QOU/GaugeFieldFluidDynamics.lean</code>) and explicitly separating the 2D topological classification (<code>NS(A) = 0</code> iff <code>g = 1</code>, <code>NS(A_D) = -6 ≠ 0</code> at <code>g = 4</code>) from the open 3D classical Navier–Stokes PDE regularity / blow-up question (citing the Tao averaged-NS barrier in <code>ns-regular-qou</code>, <code>ns-obstruction</code>, <code>ns-obstruction-computation-interpretation</code>, <code>leray-profile</code>, <code>torus-ns-regular</code>, <code>torus-ns-regular-table-data</code>, and <code>observability-independent-motivation</code>).</p>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-Audit and PR #7982 (merged) resolved the def:ns-regular-qou contradiction. Remaining items from audit §4 (q > 1 well-posedness proof gaps; q → 1 limit is Euler, not NS; surreal-rate blowup scoping) are content edits waiting on the owner. Not touched in this pass.</p>
+Audit and <a href="https://github.com/litlfred/qou/pull/7982">PR #7982</a> (merged) resolved the def:ns-regular-qou contradiction. Remaining items from audit §4 (q > 1 well-posedness proof gaps; q → 1 limit is Euler, not NS; surreal-rate blowup scoping) are content edits waiting on the owner. Not touched in this pass.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

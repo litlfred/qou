@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T12:00:00Z">2026-11-29 12:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:00:00Z">2026-12-03 14:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Mirror of issue #10323 (owner pick A + B + D, "lean all you can", 2026-11-29). Branch claude/project-thread-z2x41a.</p>
+<p>Mirror of <a href="https://github.com/litlfred/qou/issues/10323">issue #10323</a> (owner pick A + B + D, "lean all you can", 2026-11-29). Branch claude/project-thread-z2x41a.</p>
 <ul>
 <li>A: Lean, cumulants of S_n = sum(e_i - eps) under a Markov trace on the TL tower are affine in n. File QOU/Observations/QCltMarkovCumulants.lean (kappa3 = n(delta-2eps)v; kappa4 = n(mu4 - 2 delta eps v - 3v^2) + 2 delta eps v).</li>
 <li>B: ingest FMN mod-phi II (1705.10485), Brandao-Cramer (1502.03263), Anshu (1508.07873), Kuwahara-Saito (1906.10872); state as named Lean hypotheses.</li>
 <li>D: probe nuclear braid words for bounded-depth translation-invariant structure (transfer matrix).</li>
 </ul>
 <p>Open: general-r cumulant linearity (needs the conditional expectation e x e = E(x) e); the analytic bounds T2-T5 need an Archimedean field. Do not close while those stay open.</p>
-<h2>2026-11-29 update (PR #10327)</h2>
+<h2>2026-11-29 update (<a href="https://github.com/litlfred/qou/pull/10327">PR #10327</a>)</h2>
 <p>Proved in Lean, sorry-free: kappa3..kappa6 affine with explicit slopes; Markov-trace uniqueness <code>tau_ext</code>; shift invariance <code>tau_sh</code>; gap-1 factorisation <code>tau_up_mul_sh</code>; and <code>kap_affine</code> (QCltMarkovCumulantsAllOrders.lean): every classical cumulant of S_n is affine in n for n >= r-1, any TL MarkovTower. FMN Corollary 30 stated as a cited hypothesis (QCltBerryEsseenCited.lean).</p>
 <p>STILL OPEN (do not close):</p>
 <ol>
@@ -1235,16 +1235,16 @@ details.bb-more > .bb-log-list {
 <li>The uniform bound |kappa_r| &#x3C;= N r^(r-2) (2D)^(r-1) A^r that FMN Corollary 30 needs.</li>
 <li>Sharp threshold and closed-form slope for general r.</li>
 </ol>
-<h2>2026-11-29 later (PR #10327)</h2>
+<h2>2026-11-29 later (<a href="https://github.com/litlfred/qou/pull/10327">PR #10327</a>)</h2>
 <p>CLOSED in Lean: the tree-graph bound (<code>treeGraphBound</code>), so |kappa_r(S_n)| &#x3C;= n r^(r-2) 24^(r-1) A^r is unconditional (<code>abs_kap_mom_le_fmn</code>). Spectral law of S_n built (<code>QCltMarkovSpectralMeasure</code>): Mathlib cumulants = kap, law exists iff spectral weights >= 0, level one settled. <code>lawS_kolmogorov_of_spectral</code>: O(1/sqrt n) Kolmogorov bound conditional only on FMN Cor 30 (cited) and hann/hpos at level n.
 STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin; at eps = 1/delta this is Jones positivity); (2) sharp threshold and closed-form slope for general r; (3) FMN Cor 30 is cited, not proved.</p>
-<h2>Update 2026-11-29 (PR #10402)</h2>
+<h2>Update 2026-11-29 (<a href="https://github.com/litlfred/qou/pull/10402">PR #10402</a>)</h2>
 <ul>
 <li>Jones positivity proved on the spin chain (QCltMarkovJonesSymmetric / QCltMarkovJonesPositivity).</li>
 <li><code>jones_kolmogorov_of_two_le</code>: for δ ≥ 2, ε = 1/δ, a probability law with moments τ_n(S_n^k) satisfies the 1/√n Kolmogorov bound, conditional only on cited FMN Cor 30. <code>hpos</code> discharged.</li>
 <li>Open: <code>hann</code> in TLFin (faithfulness), μ = lawS identification, δ = 2cos(π/k), FMN Cor 30 cited, sharp threshold / closed-form slope.</li>
 </ul>
-<h2>Update 2026-11-29 (PR #10406)</h2>
+<h2>Update 2026-11-29 (<a href="https://github.com/litlfred/qou/pull/10406">PR #10406</a>)</h2>
 <ul>
 <li>lawS identified with the spin-chain law (<code>lawS_eq_specMeasure_jones</code>, <code>lawS_eq_jones</code>); Λ-independence (<code>lawS_indep</code>); <code>lawS_kolmogorov_jones'</code>: under hann, lawS is a probability law with the 1/√n bound, conditional on FMN Cor 30.</li>
 <li>Next: δ = 2cos(π/k) positivity (owner card "Then A").</li>
@@ -1290,9 +1290,9 @@ Lean gaps: conditional expectation on TLFin for (A); partition/Möbius formula f
 <li>Open: (D) N_k = k T_{2k−1}/2^{k−1} — paper proof is continuous (min-kernel); needs a discrete bijection/Entringer recursion. C2 not attempted.</li>
 </ul>
 <h2>2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>qou-e1uf</code> -> <code>qou-dk7p</code>. The old parent <code>qou-e1uf</code> is a task; its parent <code>qou-dk7p</code> is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in <code>qou-w3yy</code> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
+<p>Parent <a href="../qou-e1uf/"><code>qou-e1uf</code></a> -> <a href="../qou-dk7p/"><code>qou-dk7p</code></a>. The old parent <a href="../qou-e1uf/"><code>qou-e1uf</code></a> is a task; its parent <a href="../qou-dk7p/"><code>qou-dk7p</code></a> is the nearest epic. Same rule as the owner-approved 2026-11-22 cleanup in <a href="../qou-w3yy/"><code>qou-w3yy</code></a> (nearest legal ancestor; orphans to a topical epic). No content change.</p>
 <h2>2026-12-03 — triage (dk7p dispatch)</h2>
-<p>Last touched 2026-11-29, and no open PR cites it. Child qou-4r7y is advanced in PR #10949: the cumulant series sums to log τ_n(e^{tS_n}) for |t| &#x3C; 1/(24eA), uniformly in n, and (1/n)·log → the slope series Σ c_r t^r/r!. Still open: (D) N_k = k·T_{2k−1}/2^{k−1} (discrete bijection / Entringer recursion), C2 (odd windows), and FMN Cor 30 as stated (cited). (D) was not attempted this session. Keep in-progress. Do not close: C1/C2 are open conjectures.</p>
+<p>Last touched 2026-11-29, and no open PR cites it. Child <a href="../qou-4r7y/">qou-4r7y</a> is advanced in <a href="https://github.com/litlfred/qou/pull/10949">PR #10949</a>: the cumulant series sums to log τ_n(e^{tS_n}) for |t| &#x3C; 1/(24eA), uniformly in n, and (1/n)·log → the slope series Σ c_r t^r/r!. Still open: (D) N_k = k·T_{2k−1}/2^{k−1} (discrete bijection / Entringer recursion), C2 (odd windows), and FMN Cor 30 as stated (cited). (D) was not attempted this session. Keep in-progress. Do not close: C1/C2 are open conjectures.</p>
 
 
 </section>

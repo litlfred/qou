@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T08:55:10Z">2026-08-23 08:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:00:56Z">2026-11-28 19:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the #5519 staleness sweep. <code>computations/alpha/alpha_5_lp_dual_crystal.py</code>
+<p>Surfaced by the <a href="https://github.com/litlfred/qou/issues/5519">#5519</a> staleness sweep. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_5_lp_dual_crystal.py"><code>computations/alpha/alpha_5_lp_dual_crystal.py</code></a>
 is TIMEOUT at a 420 s per-producer budget — twice, at 300 s and at 420 s.</p>
 <h2>Genuinely long, not hung</h2>
 <p>Static read: the dominant structure is <code>for sub in combinations(eigs, ell)</code>
@@ -1249,7 +1249,7 @@ and would then demand an expensive re-run to clear the drift it caused.</p>
 (<code>python3 -u ... 2>&#x26;1 | tee</code>), so the number is known rather than bounded.</li>
 <li>THEN decide: if it is minutes, raise the sweep budget and move on. If it is
 hours, it needs a long-compute plan before it can be regenerated in EITHER
-#5519 or #5500 — and the logging should be added in the same pass as the
+<a href="https://github.com/litlfred/qou/issues/5519">#5519</a> or <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> — and the logging should be added in the same pass as the
 re-run, so the scriptHash drift is paid for exactly once.</li>
 </ol>
 <p>Until (1), its staleness is UNMEASURED. That is not the same as UNCHANGED, and
@@ -1418,7 +1418,7 @@ is written here as a question rather than a finding. The decisive test is the
 audit itself run against a regenerated witness — pending, because it needs a
 tree-touching run and a producer batch was in flight.</p>
 <p>If it does confirm, it reorders this bean: the blocker on this producer is
-<strong>precision, not budget</strong>, and #5500 cannot regenerate it cleanly either way.</p>
+<strong>precision, not budget</strong>, and <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> cannot regenerate it cleanly either way.</p>
 <h2>Process note against myself</h2>
 <p>I ran <code>alpha_5</code> twice while the five-producer batch was running. Both use
 whole-tree snapshot/restore, so concurrent runs can restore each other's
@@ -1500,12 +1500,12 @@ comparison it actually performs:</p>
 </code></pre>
 <p><strong>So regenerating <code>alpha_5_lp_dual_crystal</code> does NOT trip the ratchet.</strong> 47 &#x3C; 78
 puts it in <code>drained</code>, not <code>grew</code>; the gate passes and records a drain. The
-concern I raised is closed as a non-blocker, and #5500 is not obstructed here.</p>
+concern I raised is closed as a non-blocker, and <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> is not obstructed here.</p>
 <p><strong>The 101 and the 78 were never comparable</strong>, which is why this was written up as
 a question rather than a finding. <code>witness.py::_raw_float_paths</code> counts candidate
 paths <em>before</em> serialization (101); <code>witness_raw_float64_audit.py::count_raw_floats</code>
 counts the <em>serialized JSON</em> (45/47). Two functions, two objects. Had I reported
-"78 → 101 regression, #5500 blocked", it would have been wrong in both the number
+"78 → 101 regression, <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> blocked", it would have been wrong in both the number
 and the conclusion.</p>
 <p>Two residues, neither a defect:</p>
 <ol>
@@ -1964,17 +1964,17 @@ absent), mpmath 60 dps, under each <code>z</code>:</p>
 </table>
 <p>So the perf change contributes <strong>exactly nothing</strong>: the live-<code>cos</code> function under
 D already gives the new value. <strong>The entire movement is the C→D convention
-migration.</strong> <code>70d1ade383</code> ("excise C tiers 2+3: 176 producer sites to convention
+migration.</strong> <a href="https://github.com/litlfred/qou/commit/70d1ade383"><code>70d1ade383</code></a> ("excise C tiers 2+3: 176 producer sites to convention
 D") swapped this probe's <code>z</code> on 2026-08-09 and did not regenerate its witness.</p>
 <p>The gate threshold tells the same story: <code>−8.006</code> <strong>is</strong> the convention-C value —
 the committed C witness carries <code>−8.00641005870925</code> exactly. The gate is
 C-calibrated, so a correctly-migrated D producer must fail it.</p>
-<h3>Already known as a class — this is candidate #33, now CONFIRMED</h3>
+<h3>Already known as a class — this is candidate <a href="https://github.com/litlfred/qou/issues/33">#33</a>, now CONFIRMED</h3>
 <p>Corpus-grepped before declaring anything.
 <a href="computations/convention-frame-staleness-audit.witness.json"><code>convention-frame-staleness-audit.witness.json</code></a>
 already tracks this: <strong>73 suspect witnesses</strong> of 140 examined against 139 D-form
 producers, and <code>qbeta-c3even-exact-sseries.witness.json</code> is <strong>candidate 33</strong>. Two
-entries carry <code>confirmed_by_decisive_test</code> with beans (<code>qou-h4ab</code>,
+entries carry <code>confirmed_by_decisive_test</code> with beans (<a href="../qou-h4ab/"><code>qou-h4ab</code></a>,
 <code>qou-g49k-followup</code>), and the <code>fr-pullback-cosh-h</code> entry has exactly the shape
 measured above (committed / convention_D / convention_C).</p>
 <p><strong>So the finding is not a new class — it is candidate 33 promoted from suspect to
@@ -1988,12 +1988,12 @@ AGENTS.md, the 2026-08-15 convention ruling:</p>
 mass channel's three-row forcing mutually exclusive, so substituting <code>z_D</code> into
 the existing ladder is not a valid move.</p>
 </blockquote>
-<p><code>70d1ade383</code> substituted <code>z_D</code> into this ladder. Whether it intended to claim
+<p><a href="https://github.com/litlfred/qou/commit/70d1ade383"><code>70d1ade383</code></a> substituted <code>z_D</code> into this ladder. Whether it intended to claim
 D-frame ladder values or was draining C-form sites mechanically is not something
 this bean can establish — but either way the producer now emits numbers from the
 move the ruling names as invalid. <strong>Committing them would enshrine that.</strong> The
 committed C witness is restored; nothing was landed.</p>
-<p>Tranche <code>qou-cds1</code> (§S1) owns the re-derivation. This adds a measured instance.</p>
+<p>Tranche <a href="../qou-cds1/"><code>qou-cds1</code></a> (§S1) owns the re-derivation. This adds a measured instance.</p>
 <h3>The two defects were hiding each other</h3>
 <p>The probe times out in the sweep, so its verdict reads TIMEOUT rather than FAIL —
 which is why a producer that <strong>fails its own gate on <code>main</code></strong> went unnoticed for
@@ -2065,7 +2065,7 @@ structure (<code>anchors["muon"]["c_emp"][3]</code>), not computed from that <co
 may never touch the migrated parameter, in which case a C constant against a
 C-era witness passes consistently and there is no defect. Establishing which
 needs the same decisive test used for c3even — evaluate under both <code>z</code> forms and
-see which reproduces — and that sits in <code>qou-cds1</code>, not here.</p>
+see which reproduces — and that sits in <a href="../qou-cds1/"><code>qou-cds1</code></a>, not here.</p>
 <p>By contrast <code>qbeta_ck_basis_constrained_pslq.py</code> is <strong>clean</strong>: its <code>c3_*_on_record</code>
 constants are written <em>into</em> the witness as records (<code>mp.nstr(...)</code> in the output
 dict), not compared against. That is the legitimate case.</p>
@@ -2073,16 +2073,16 @@ dict), not compared against. That is the legitimate case.</p>
 than a list of alarms, because the first detector's 20 hits were the alarm and
 they were all mine.</p>
 <ul>
-<li><strong>Round 95 PR (<code>litlfred/qou#8505</code>)</strong>: Formalized <code>DualCrystalProgressLoggingLedger</code>, <code>canonicalDualCrystalProgressLoggingLedger</code>, <code>dual_crystal_two_square_composition</code>, and <code>round_ninety_five_joint_certificate</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>).</li>
+<li><strong>Round 95 PR (<a href="https://github.com/litlfred/qou/issues/8505"><code>litlfred/qou#8505</code></a>)</strong>: Formalized <code>DualCrystalProgressLoggingLedger</code>, <code>canonicalDualCrystalProgressLoggingLedger</code>, <code>dual_crystal_two_square_composition</code>, and <code>round_ninety_five_joint_certificate</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8505, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "bean(qou-uz7q): step 1 complete — 2 of 6 refuted, 4 long and none of them measured"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8505">#8505</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "bean(<a href="./">qou-uz7q</a>): step 1 complete — 2 of 6 refuted, 4 long and none of them measured"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
-<h2>2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/10118">PR #10118</a> (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
 <p>With clarabel-mpfr built locally the run takes 1.8 s before the edit and 2.3 s after, exit 0, 3/3 assertions pass: the >7 min premise does not hold on main. Added elapsed/ETA lines to the q-sweep nest and the Wedderburn call (INCLUDE_4HE path) and a total on exit. Witness data and assertions identical; witness not re-committed (scriptHash drift). Note: a re-run differs from the committed witness in 40 places with or without the edit (LP solver residues; y0_star_str agrees to ~30 digits, x_star ~1e-34) — not committed. Complete on merge.</p>
-<h2>2026-11-28 — merged in PR #10118.</h2>
+<h2>2026-11-28 — merged in <a href="https://github.com/litlfred/qou/pull/10118">PR #10118</a>.</h2>
 
 
 </section>

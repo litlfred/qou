@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-27T05:54:25Z">2026-09-27 05:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T22:41:42Z">2026-11-21 22:41 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-09-27 — measured on platform pin <code>37a36ce9296</code>; sibling of <code>qou-7ko6</code></h2>
+<h2>2026-09-27 — measured on platform pin <a href="https://github.com/litlfred/qou/commit/37a36ce9296"><code>37a36ce9296</code></a>; sibling of <a href="../qou-7ko6/"><code>qou-7ko6</code></a></h2>
 <p>Found while measuring where the theorem/proposition/proof schemas live. <strong>This
 is a latent defect, not a live one — say so when quoting it.</strong></p>
 <h3>The mechanism</h3>
@@ -1332,9 +1332,9 @@ keep validating against <code>LEAN_REF_PATTERN</code> (a regex, which does work)
 against the package registry.</p>
 <p><strong>Blast radius.</strong> All 8 sites are in the <strong>platform repo</strong>
 (<code>litlfred/folio-assistant</code>), pinned here at
-<code>.folio-assistant-pin</code> = <code>37a36ce9296b95a9ad4862d51dc496ac44053143</code>. Two of
+<code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/37a36ce9296b95a9ad4862d51dc496ac44053143"><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></a>. Two of
 them are load-bearing for qou's own review discipline:
-<code>definition-lean-exists</code> is what <code>scripts/check-sidecars.sh</code> leans on, and
+<code>definition-lean-exists</code> is what <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> leans on, and
 <code>conjectural-propagation-audit.ts</code> is what enforces AGENTS.md §3b-cond —
 the rule separating a rigorous conditional result from an unproved conjecture.</p>
 <hr>
@@ -1350,15 +1350,15 @@ resolved WITH layer installed   : 745
 <p><code>configureLeanPackages</code> has <strong>two</strong> production callers. They are in <strong>this</strong>
 repo, not the platform:</p>
 <ul>
-<li><code>scripts/preload-registry.ts:25</code></li>
-<li><code>scripts/run-validate.ts:27</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/preload-registry.ts#L25"><code>scripts/preload-registry.ts:25</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts#L27"><code>scripts/run-validate.ts:27</code></a></li>
 </ul>
-<p>Both pass <code>LEAN_PACKAGES</code> from qou's own <code>schemas/lean-packages.ts</code>, which is
+<p>Both pass <code>LEAN_PACKAGES</code> from qou's own <a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>, which is
 exactly the contract the platform docstring describes (<em>"a folio injects those
 with <code>configureLeanPackages</code>"</em>). The original measurement was
 <code>grep configureLeanPackages</code> <strong>across the platform tree</strong>, and it reported an
 absence there as an absence everywhere — the same error class as the <code>publish.yml</code>
-retraction on <code>qou-9olr</code> / <code>qou-w5av</code> the same morning, in a different tree.
+retraction on <a href="../qou-9olr/"><code>qou-9olr</code></a> / <a href="../qou-w5av/"><code>qou-w5av</code></a> the same morning, in a different tree.
 <strong><code>leanPackagesConfigured()</code> having zero callers is unaffected and still true.</strong></p>
 <h3>Correction 2 — and it is the sharper one: "LATENT, masked" understates it</h3>
 <p>For every pipeline reached through those two entry points, the registry IS
@@ -1374,11 +1374,11 @@ their imports:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/check-base-ring.ts</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-base-ring.ts"><code>scripts/check-base-ring.ts</code></a></td>
 <td><strong>no</strong></td>
 </tr>
 <tr>
-<td><code>scripts/check-wall-side.ts</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-wall-side.ts"><code>scripts/check-wall-side.ts</code></a></td>
 <td><strong>no</strong></td>
 </tr>
 <tr>
@@ -1391,7 +1391,7 @@ their imports:</p>
 mechanism is provable from the code rather than merely measured: <code>byName</code> is
 empty until <code>configureLeanPackages</code>, so <code>leanPackageByName</code> returns <code>undefined</code>
 and <code>resolveCanonicalLean</code> returns at its first branch. That argument holds
-identically at pin <code>37a36ce9296</code>, so this is not an artifact of the branch the
+identically at pin <a href="https://github.com/litlfred/qou/commit/37a36ce9296"><code>37a36ce9296</code></a>, so this is not an artifact of the branch the
 745 was measured on.</p>
 <p>So: <strong>latent for the validator and the sweep; live and complete for those three
 checkers.</strong> Say which, and never quote this bean's title.</p>
@@ -1407,21 +1407,21 @@ AGENTS.md §0a a sibling may legitimately be a <code>True := trivial</code> shad
 file; without one, it skips. Those are different failure modes and only the
 count separates them.</p>
 <p><strong>Also unexplained: 556 refs resolve to nothing even WITH the layer installed</strong>
-(43 % of the corpus). Some of that is <code>qou-cu0a</code> working as designed — a ref
+(43 % of the corpus). Some of that is <a href="../qou-cu0a/"><code>qou-cu0a</code></a> working as designed — a ref
 naming a decl that exists nowhere correctly returns <code>undefined</code> rather than the
 library root. How much is its own question.</p>
 <h3>Status</h3>
 <p>Stays <strong>open</strong>. The fix is two lines per consumer and it is gated on the
 platform pin advancing past <code>folio-assistant#…</code> (the <code>formal-ref</code> injection
 point), because after that commit the layer must be <em>installed</em>, not merely
-configured — see <code>qou-7ko6</code>. Mechanism made audible in the meantime:
+configured — see <a href="../qou-7ko6/"><code>qou-7ko6</code></a>. Mechanism made audible in the meantime:
 <code>schemas/formal-ref.ts</code> now emits a one-shot stderr warning when anything
 resolves against no installed layer, which is what printed above the numbers in
 this very measurement.</p>
-<h2>2026-11-21 — the pin gate was already cleared; fix in qou PR #8915 (issue #8914)</h2>
-<p>Superseded-premise check: "gated on the platform pin advancing past formal-ref" is stale. The pin passed it at 378a100 (2026-09-30) and is now 82b389982. <code>qa-agent-entry.ts</code> already configures the layer. The two remaining consumers, <code>scripts/check-wall-side.ts</code> and <code>scripts/check-base-ring.ts</code>, also crashed at the current pin (the wall checkers moved to <code>folio-assistant-sci/pipeline/qa-checkers-wall.ts</code>). PR #8915 fixes both.</p>
+<h2>2026-11-21 — the pin gate was already cleared; fix in qou <a href="https://github.com/litlfred/qou/pull/8915">PR #8915</a> (<a href="https://github.com/litlfred/qou/issues/8914">issue #8914</a>)</h2>
+<p>Superseded-premise check: "gated on the platform pin advancing past formal-ref" is stale. The pin passed it at 378a100 (2026-09-30) and is now 82b389982. <code>qa-agent-entry.ts</code> already configures the layer. The two remaining consumers, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-wall-side.ts"><code>scripts/check-wall-side.ts</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-base-ring.ts"><code>scripts/check-base-ring.ts</code></a>, also crashed at the current pin (the wall checkers moved to <code>folio-assistant-sci/pipeline/qa-checkers-wall.ts</code>). <a href="https://github.com/litlfred/qou/pull/8915">PR #8915</a> fixes both.</p>
 <p>Measured (platform at pin, qou main 4e8ceb10): refs with no sibling <code>.lean</code> that resolve 0/425 -> 422/425; wall-side sweep 860/867 -> 1249/1289 pass; base-ring 827/867 (254 hits) -> 1167/1238 (529 hits). New failures are library <code>.lean</code> files scored for the first time, not fixed here.</p>
-<p>Still open: option 2 (a <code>leanPackagesConfigured()</code> guard at the 8 platform sites) was not done. Stays in-progress until #8915 merges.</p>
+<p>Still open: option 2 (a <code>leanPackagesConfigured()</code> guard at the 8 platform sites) was not done. Stays in-progress until <a href="https://github.com/litlfred/qou/issues/8915">#8915</a> merges.</p>
 <h2>2026-11-21T22:41:42Z — completed</h2>
 <p>qou#8915 merged: check-wall-side.ts and check-base-ring.ts now call configureLeanPackages from folio-assistant-sci/pipeline/lean-formal-ref, so the 425 refs without a sibling .lean resolve (0 -> 422). Option 2 (a leanPackagesConfigured() guard at the 8 platform lookup sites) was not done; it is a platform change and would need its own bean and owner go-ahead. The new library-file failures the sweeps surface are not triaged here.</p>
 

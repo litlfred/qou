@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T03:16:10Z">2026-08-16 03:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Raised by the author while reviewing <code>qou-btq3</code>: <em>"why k field, not R ring?"</em>
+<p>Raised by the author while reviewing <a href="../qou-btq3/"><code>qou-btq3</code></a>: <em>"why k field, not R ring?"</em>
 It is a real divergence, and it has three parts that compound.</p>
 <h2>1. The prose says commutative ring; the Lean demands a field</h2>
 <ul>
@@ -1238,7 +1238,7 @@ commutative ring must be stated over a type variable — never silently
 specialised."</em> Nothing in the four axioms visibly needs inverses.</p>
 <p>The corpus overwhelmingly agrees with the prose, not with this structure:
 <strong>3132</strong> occurrences of <code>[CommRing R]</code> against <strong>206</strong> of <code>[Field k]</code> under
-<code>folio/quantum-observable-universe/</code>.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe/</code></a>.</p>
 <h2>2. The excluded ring is the framework's OWN ground ring</h2>
 <p><code>R_q = ℤ[q, q⁻¹] = LaurentPolynomial ℤ</code> is declared as the ground ring in
 <code>knot-eigenbasis-complete.lean:31,41</code> and in the §7c banner of AGENTS.md. It is
@@ -1260,7 +1260,7 @@ notation, and it is the most plausible origin of <code>[Field k]</code>: whoever
 formalised followed item 3 rather than the definition of R-linear one block
 away. Fixing the Lean without fixing <code>Vect_R</code> would leave the trap in place.</p>
 <h2>Why this went unnoticed</h2>
-<p>Per <code>qou-btq3</code>: <strong>nothing constructs a <code>QuantumUniverse</code>.</strong> Existence is an
+<p>Per <a href="../qou-btq3/"><code>qou-btq3</code></a>: <strong>nothing constructs a <code>QuantumUniverse</code>.</strong> Existence is an
 <code>axiom</code>; <code>QuantumObservableUniverse</code>'s is a cited <code>sorry</code>. An over-strong
 parameter is invisible until something tries to instantiate at a ring that
 fails it — and nothing ever has. The two beans are the same blind spot seen
@@ -1269,7 +1269,7 @@ from two directions.</p>
 <ol>
 <li>Decide whether the QU axioms genuinely need inverses. If not — and none is
 apparent — relax to <code>[CommRing R]</code> (or <code>[CommRing R] [Linear R C]</code> if
-<code>qou-w1g8</code> lands linearity), in all three synced copies.</li>
+<a href="../qou-w1g8/"><code>qou-w1g8</code></a> lands linearity), in all three synced copies.</li>
 <li>Fix <code>quantum-universe.md:5</code> <code>Vect_R</code> → <code>R-Mod</code>, matching the intro and the
 ring assumption. Do this even if 1 is declined, since it is wrong as written.</li>
 <li>Separate the two <code>R_q</code> meanings, or rename one.</li>
@@ -1293,7 +1293,7 @@ exists to support. Over a field, <code>x ≠ 0 ⇒ x⁻¹</code>. Over a commuta
 gives nothing. So a naive relax would leave <code>frobWeight_ne_zero</code> and
 <code>dimQ_ne_zero</code> too weak to license the identity the structure advertises.</p>
 <h3>The corpus had already settled this</h3>
-<p><code>braids-and-knots/quantum-su2.lean:20-26</code>, verbatim:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/quantum-su2.lean#L20"><code>braids-and-knots/quantum-su2.lean:20-26</code></a>, verbatim:</p>
 <blockquote>
 <p>The quantum-group relation <code>[E,F] = (K − K⁻¹)/(q − q⁻¹)</code> and the <code>q</code>-integers
 <code>[n]_q = (qⁿ − 1)/(q − 1)</code> both divide by elements that are <em>not</em> invertible
@@ -1342,7 +1342,7 @@ it is a different question from the one this bean was opened on. Left for a
 ruling; nothing implemented.</p>
 <h2>2026-08-16 — the prose already says the RIGHT generic-R condition, and it is not <code>≠ 0</code></h2>
 <p>Surfaced by an author question about spherical categories, which sent me to
-<code>quantum-universes/quantum-universe.md</code>. Axiom 4 there reads:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.md"><code>quantum-universes/quantum-universe.md</code></a>. Axiom 4 there reads:</p>
 <blockquote>
 <p>Each block λ ∈ Â carries a central idempotent p_λ whose Frobenius weight
 ∫_A p_λ is <strong>invertible in R</strong>, and a quantum dimension dim_q(λ)
@@ -1364,12 +1364,12 @@ what the paper states. It is</p>
 <p>which over a field is definitionally the old condition (<code>isUnit_iff_ne_zero</code>)
 and over a ring is what the prose asks for. Same for <code>frobWeight</code>.</p>
 <p><strong>This is already the idiom the co-Casimir generalisation uses.</strong> In
-<code>frobenius_codim_universal_ring</code> (landed this branch, <code>e71b71cf</code>) the
+<code>frobenius_codim_universal_ring</code> (landed this branch, <a href="https://github.com/litlfred/qou/commit/e71b71cf"><code>e71b71cf</code></a>) the
 hypotheses are exactly per-block unit conditions — <code>hc : c λ * (d λ * t λ) = 1</code>,
 <code>hu : d λ * u λ = 1</code> — carried where the object is built rather than imposed on
 the ground ring. So the two halves agree on the right shape; only
 <code>QuantumUniverse</code> still spells it <code>≠ 0</code>.</p>
-<p><strong>Relation to the <code>dimQ_ne_zero</code> docstring commit (<code>6fc13610</code>, this branch).</strong>
+<p><strong>Relation to the <code>dimQ_ne_zero</code> docstring commit (<a href="https://github.com/litlfred/qou/commit/6fc13610"><code>6fc13610</code></a>, this branch).</strong>
 That commit is about <em>which λ the field ranges over</em> (the non-negligible ones)
 and stands. But it understated the defect: the field is not only mis-<em>read</em>, it
 is mis-<em>typed</em>. Both corrections are needed and they are independent.</p>
@@ -1383,11 +1383,11 @@ retyping an axiom field is not a docstring edit.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 82 (<code>lane-e667</code>): Formalized <code>qou-71ma</code>, <code>qou-n226</code>, <code>qou-oilr</code>, <code>qou-omuz</code>, <code>qou-wxmm</code> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>84401456f07c58b1279d96f566c292313ce4c028</code> -> <code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <code>litlfred/qou#8441</code> (<code>status: in-progress</code>).</li>
+<li>Round 82 (<code>lane-e667</code>): Formalized <a href="../qou-71ma/"><code>qou-71ma</code></a>, <a href="../qou-n226/"><code>qou-n226</code></a>, <a href="../qou-oilr/"><code>qou-oilr</code></a>, <a href="./"><code>qou-omuz</code></a>, <a href="../qou-wxmm/"><code>qou-wxmm</code></a> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/84401456f07c58b1279d96f566c292313ce4c028"><code>84401456f07c58b1279d96f566c292313ce4c028</code></a> -> <a href="https://github.com/litlfred/qou/commit/0c9aa2b99fc76a7fc726e889fc36119e8f63d65c"><code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code></a>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <a href="https://github.com/litlfred/qou/issues/8441"><code>litlfred/qou#8441</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via origin/main 08a2 verified (<code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code>).</li>
+<li>Closed on <code>origin/main</code> via origin/main 08a2 verified (<a href="https://github.com/litlfred/qou/commit/65f0ae8b0e9234b65b1a9ff883fee1026614fc08"><code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code></a>).</li>
 </ul>
 
 

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-08-19 — 28 -> 16, PR #5292</h2>
+<h2>2026-08-19 — 28 -> 16, <a href="https://github.com/litlfred/qou/pull/5292">PR #5292</a></h2>
 <p><strong>Two producers fixed at source, both with measured A/B:</strong></p>
 <ul>
 <li><code>qbeta_hoefsmit_chi_cross_anchor_stability_probe</code> — a 49-digit bare FLOAT
@@ -1235,10 +1235,10 @@ _shortest_repr, an exact quarter-integer exponent.</p>
 <p><strong>One row BLOCKED and deliberately not landed:</strong>
 <code>qbeta_habiro_taylor_investigation</code>. The float() fix is right, but re-running
 the producer regenerates its witness convention C -> D. That belongs to
-qou-cds1 (three active arcs), not to a float64 drain.</p>
+<a href="../qou-cds1/">qou-cds1</a> (three active arcs), not to a float64 drain.</p>
 <p><strong>Gate stays ADVISORY.</strong> Flipping to blocking needs the residual 16 verdicted,
 and one of them is not mine to verdict.</p>
-<h2>COMPLETED 2026-08-19 — merged 2c5776834a (PR #5292)</h2>
+<h2>COMPLETED 2026-08-19 — merged 2c5776834a (<a href="https://github.com/litlfred/qou/pull/5292">PR #5292</a>)</h2>
 <p>28 -> 3, gate flipped to BLOCKING at baseline 3. Verified on main: gate is
 blocking, baseline reads 3, all producer fixes present.</p>
 <p>Eight producers fixed at source. Best two: a 49-digit bare FLOAT literal in
@@ -1254,7 +1254,7 @@ PhiQ_euler_mpfr returns mpc for an mpf argument (Im == 0.0 exactly).</p>
 rows. Sharpest: mpf(str(&#x3C;=17-digit literal)) round-trips exactly, which is
 also precisely why Q_PROTON's 49 digits do NOT -- same syntax, opposite
 verdict, decided by digit count.</p>
-<p>Nine rows marked float64-intentional with reasons. Three BLOCKED on qou-cds1
+<p>Nine rows marked float64-intentional with reasons. Three BLOCKED on <a href="../qou-cds1/">qou-cds1</a>
 (re-running qbeta_habiro_taylor regenerates its witness convention C -> D).</p>
 <p>INHERITED RED left standing, not silenced: raw-float64 ratchet fails on
 gswz_epsm_m3_one_two_relation_closure.witness.json, byte-identical to main's

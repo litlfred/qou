@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T19:24:29Z">2026-08-24 19:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-jbfx/">Provable once infra exists: the LES results and what each would buy</a> <code>qou-jbfx</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-jbfx/">Provable once infra exists: the LES results and what each would buy</a> <a href="../qou-jbfx/"><code>qou-jbfx</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to qou-de7r, which landed exactness at the MIDDLE spot only
+<p>Follow-up to <a href="../qou-de7r/">qou-de7r</a>, which landed exactness at the MIDDLE spot only
 (QOU/Mathlib/{HomotopyLifting,HomotopyGroupFunctor,FibrationExactness}.lean,
 2026-08-24, all sorry-free and axiom-clean). Two things are left, in this order.</p>
 <h2>1. SerreCubePairBridge — the cheaper one, and it is real geometry</h2>
@@ -1260,7 +1260,7 @@ relative.</li>
 <p>Estimate: relative homotopy groups are their own project, comparable to what
 Mathlib's absolute HomotopyGroup already cost.</p>
 <h2>Do not confuse this with the payoff</h2>
-<p>qou-jbfx item 2 already costs the SU(2) -> SU(3) -> S^5 payoff as LOW. Nothing
+<p><a href="../qou-jbfx/">qou-jbfx</a> item 2 already costs the SU(2) -> SU(3) -> S^5 payoff as LOW. Nothing
 here changes that. pi_3(SU(2)) = Z would additionally need SU(2) ~= S^3 as
 spaces, pi_n(S^n) = Z (no Hurewicz theorem and no degree theory for n >= 2 in
 Mathlib), and Lie-group topology to know the bundle is a fibration at all.</p>
@@ -1309,18 +1309,18 @@ size to what absolute <code>HomotopyGroup</code> cost upstream.</p>
 </ul>
 <p><strong>Sequencing.</strong> 1 before 2, and 1 is worth doing on its own merits whether or
 not 2 is ever started. Item 2's downstream payoff is already costed LOW in
-<code>qou-jbfx</code> item 2, and <code>pi_3(SU(2)) = Z</code> would additionally need <code>SU(2) ~= S^3</code>
+<a href="../qou-jbfx/"><code>qou-jbfx</code></a> item 2, and <code>pi_3(SU(2)) = Z</code> would additionally need <code>SU(2) ~= S^3</code>
 as spaces, <code>pi_n(S^n) = Z</code> (no Hurewicz, no degree theory for n >= 2 in
 Mathlib), and Lie-group topology to know the bundle is a fibration at all.
 Nothing downstream is blocked meanwhile: the hole is a named <code>Prop</code>, not a
 <code>sorry</code>, deliberately so <code>sorryAx</code> does not leak into every downstream
 <code>#print axioms</code>.</p>
 <ul>
-<li>Round 81 (<code>lane-e667</code>): Formalized <code>rttg</code>, <code>qou-50vf</code>, <code>qou-aezg</code>, <code>qou-dcvv</code>, <code>qou-fwah</code> in <code>QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>202f38f5def66efc61fb7c2f38594348be909ef6</code> -> <code>8be6d39b672d7e4c20d56580366adaf778190be7</code>, <code>scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45</code>) in PR <code>litlfred/qou#8437</code> (<code>status: in-progress</code>).</li>
+<li>Round 81 (<code>lane-e667</code>): Formalized <a href="../rttg/"><code>rttg</code></a>, <a href="../qou-50vf/"><code>qou-50vf</code></a>, <a href="../qou-aezg/"><code>qou-aezg</code></a>, <a href="../qou-dcvv/"><code>qou-dcvv</code></a>, <a href="./"><code>qou-fwah</code></a> in <code>QOU.Foundations.FramedTangleSnakeCoherenceFourTermChordRelationSingularResolutionAlternationFiltrationProfileShiftCubePairBoundaryLift</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/202f38f5def66efc61fb7c2f38594348be909ef6"><code>202f38f5def66efc61fb7c2f38594348be909ef6</code></a> -> <a href="https://github.com/litlfred/qou/commit/8be6d39b672d7e4c20d56580366adaf778190be7"><code>8be6d39b672d7e4c20d56580366adaf778190be7</code></a>, <code>scriptHash=08594954abfff6ef5f50f03f78c3a5e07152d5280835430790282602d58a4a45</code>) in PR <a href="https://github.com/litlfred/qou/issues/8437"><code>litlfred/qou#8437</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10102 (<code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10102">PR #10102</a> (<a href="https://github.com/litlfred/qou/commit/65f0ae8b0e9234b65b1a9ff883fee1026614fc08"><code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code></a>).</li>
 </ul>
 
 

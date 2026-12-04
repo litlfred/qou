@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Probe: <code>computations/qbeta/qbeta_covariance_kernel_monotone_probe.py</code>, 6 assertions.
-Follows <code>qou-dnev</code> (~40% slack ⟹ a lossy bound suffices). This tests the sharpest
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_covariance_kernel_monotone_probe.py"><code>computations/qbeta/qbeta_covariance_kernel_monotone_probe.py</code></a>, 6 assertions.
+Follows <a href="../qou-dnev/"><code>qou-dnev</code></a> (~40% slack ⟹ a lossy bound suffices). This tests the sharpest
 lossy route available and eliminates it.</p>
 <h2>The route, and why it looked like the one</h2>
 <p><code>C_2(lam) = SUM_box c(box)^2</code>, and <code>chi^lam(3)/f^lam = (C_2 − C(k,2))/|C_3|</code>, so
@@ -1284,16 +1284,16 @@ large-deviation machinery actually produces, and it is not what any of the five
 eliminated routes was trying to prove.</p>
 <h2>An implementation cross-check, NOT independent evidence</h2>
 <p>Splitting by <code>sign(C_2 − mu)</code> gives 0.6008, 0.5727, 0.6223, 0.5779, 0.6068 at
-k=12,16,20,24,28 — matching <code>qou-dnev</code>'s A/B to every printed digit. <strong>That
+k=12,16,20,24,28 — matching <a href="../qou-dnev/"><code>qou-dnev</code></a>'s A/B to every printed digit. <strong>That
 agreement is guaranteed</strong>: since <code>sign chi = sign(C_2 − mu)</code> the two sign classes
 are the same partition of the lambdas and the ratios are equal by identity. It
 checks that two separately written implementations agree, and nothing more.
 Recorded because <em>"reproduced by an independent route"</em> is the natural and wrong
 thing to say.</p>
 <h2>The tally</h2>
-<p>Monotone-flavoured routes eliminated on this epic: <strong>FKG</strong> (<code>qou-r91v</code> item 2),
+<p>Monotone-flavoured routes eliminated on this epic: <strong>FKG</strong> (<a href="../qou-r91v/"><code>qou-r91v</code></a> item 2),
 <strong>Chebyshev comonotonicity</strong> (item 3), <strong>first-order</strong> and <strong>increasing-concave
-dominance</strong> (<code>qou-vilx</code>), and <strong>conditional-mean monotonicity</strong> (here). <em>The
+dominance</strong> (<a href="../qou-vilx/"><code>qou-vilx</code></a>), and <strong>conditional-mean monotonicity</strong> (here). <em>The
 conjecture is not a monotonicity phenomenon</em> — now a measured statement rather
 than a run of bad luck.</p>
 

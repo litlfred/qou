@@ -1264,12 +1264,12 @@ magnitude: the chain gives <code>6.89 MeV</code> for ⁴He against AME <code>28.
 under convention A, <code>22×</code> under B. <strong>I checked, and it is not scale choice</strong>, so
 knowing <code>c₁</code> exactly moves neither the <code>4.1×</code> nor the <code>23 MeV</code> α-residual.</p>
 <h2>The near-miss that this roast actually turned up</h2>
-<p>The <code>c₁</code> values went into <code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code> as
+<p>The <code>c₁</code> values went into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean"><code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code></a> as
 definitions on the strength of a <code>limit_denominator(4096)</code> fit at <code>~1e-9</code>. That
 is a weak identification, and I committed it before checking.</p>
 <p>Re-checking at <code>η = 1e-12/1e-13</code> returned values <strong>58–72 % away</strong> from the
 committed ones, which taken at face value would have falsified the Lean file. It
-turned out the <em>re-check</em> was the artefact, not the commit — see <code>qou-v1cp</code>: the
+turned out the <em>re-check</em> was the artefact, not the commit — see <a href="../qou-v1cp/"><code>qou-v1cp</code></a>: the
 trace routine is silently wrong below <code>η ≈ 1e-10</code> and returns flavour-degenerate
 values. <strong>The committed numbers are correct.</strong></p>
 <p>But the process was wrong twice over: the identification was under-evidenced when
@@ -1286,8 +1286,8 @@ it.</li>
 <li><strong>The <code>~23 MeV</code> 4-body α-residual</strong>, which <code>derive_binding_chain_cooperative</code>
 already localises and which grew slightly under the floor correction. Whether
 the α-unit has a categorical representation at all is the long-standing open
-question (<code>t7qv</code>), and it is where the binding magnitude actually lives.</li>
-<li><strong><code>qou-v1cp</code></strong> — fix the silent <code>η</code> failure, because every future <code>ℏ_q</code>-limit
+question (<a href="../t7qv/"><code>t7qv</code></a>), and it is where the binding magnitude actually lives.</li>
+<li><strong><a href="../qou-v1cp/"><code>qou-v1cp</code></a></strong> — fix the silent <code>η</code> failure, because every future <code>ℏ_q</code>-limit
 measurement in this lane runs through the routine that has it.</li>
 </ol>
 <p>Of those, (3) is small and certain; (1) and (2) are the real physics and neither

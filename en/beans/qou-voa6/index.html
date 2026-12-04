@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T09:39:58Z">2026-09-05 09:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:13:39Z">2026-10-04 15:13 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-09-05 — three <code>≅</code> sites fixed, one docstring un-contradicted, and a systemic QA blind spot found by accident</h2>
-<p>Follow-on from <code>qou-oots</code> / PR #6806, which reported these defects and did not fix them.</p>
+<p>Follow-on from <a href="../qou-oots/"><code>qou-oots</code></a> / <a href="https://github.com/litlfred/qou/pull/6806">PR #6806</a>, which reported these defects and did not fix them.</p>
 <h3>Fixed: the bare Schur–Weyl isomorphism (3 sites)</h3>
 <p><code>q</code>-Schur–Weyl <code>H_n(q) → End_{U_q sl_N}(V^{⊗n})</code> is an isomorphism <strong>only when <code>N ≥ n</code></strong>. Below that it is a surjection whose kernel is the span of the <code>> N</code>-row blocks. This framework runs at <code>N = 2</code> with <code>n = 3A</code>, where the image is <code>TL_n(q)</code> of dimension <code>Catalan(n)</code> against <code>dim H_n = n!</code> — kernel <code>n! − C_n</code> = 1, 10, 78, 588, 4611, 38890 at n = 3…8. An element of that kernel maps to the <strong>zero</strong> endomorphism, so the identification is not faithful.</p>
 <table>
@@ -1233,7 +1233,7 @@ details.bb-more > .bb-log-list {
 </thead>
 <tbody>
 <tr>
-<td><code>notation/notation-collisions.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-collisions.md"><code>notation/notation-collisions.md</code></a></td>
 <td><code>\cong</code> → <code>\twoheadrightarrow</code>, plus the <code>N ≥ n</code> caveat and the kernel dimensions; the left-regular map is now marked as the one that is faithful unconditionally</td>
 </tr>
 <tr>
@@ -1241,7 +1241,7 @@ details.bb-more > .bb-log-list {
 <td>docstring: the Schur–Weyl sense is <strong>weaker, not sharper</strong>; <em>"literally an endomorphism"</em> removed</td>
 </tr>
 <tr>
-<td><code>mass-theory/wenzl-bridge-applicability-qou.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou.lean"><code>mass-theory/wenzl-bridge-applicability-qou.lean</code></a></td>
 <td>docstring: <em>"centraliser isomorphism"</em> → <strong>surjection</strong>, with a note that the inhabitedness witness is unaffected so nothing below the line changes</td>
 </tr>
 </tbody>
@@ -1253,25 +1253,25 @@ details.bb-more > .bb-log-list {
 <p>The producer diff is <strong>provably docstring-only</strong>: <code>ast.unparse</code> after stripping docstrings is byte-identical old vs new, so no witness re-run — per AGENTS.md's own rule that a comment-only edit drifts <code>scriptHash</code> while the payload cannot move.</p>
 <h3>🛑 Found by accident: 63 unlabelled blocks whose sidecars can never be refreshed</h3>
 <p>Trying to refresh the one sidecar my prose edit made stale, and failing, exposed this. <strong><code>qa-sweep</code> enumerates blocks by label</strong>; a block whose <code>.ts</code> declares no <code>label:</code> is silently skipped and its <code>.qa.json</code> can never be refreshed by any chapter sweep.</p>
-<p>Measured on <code>folio/quantum-observable-universe</code>: <strong>3527</strong> labelled blocks, <strong>63</strong> unlabelled, <strong>all 63</strong> carrying a sidecar that cannot be refreshed, <strong>23 already stale</strong>.</p>
+<p>Measured on <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe"><code>folio/quantum-observable-universe</code></a>: <strong>3527</strong> labelled blocks, <strong>63</strong> unlabelled, <strong>all 63</strong> carrying a sidecar that cannot be refreshed, <strong>23 already stale</strong>.</p>
 <p>The mechanism is measured, not inferred — the notation chapter registers 13 blocks, 11 are labelled, and the sweep reports <code>blocks: 11</code>, the two skipped being exactly the two unlabelled.</p>
 <p><strong>And those two are <code>notation-register</code> and <code>notation-collisions</code></strong> — the two files AGENTS.md names <em>authoritative for every mathematical symbol used in the paper</em>. They have <strong>no QA coverage at all</strong>: no voice sweep, no trap detectors, no <code>wall-side-correct</code>, and no <code>render-math-mode-envelope</code> — the criterion AGENTS.md introduces as <strong>critical</strong> precisely because the hand-grep for it matches the thing it should catch, with the instruction <em>"run <code>qa-sweep … --only render-math-mode-envelope</code> rather than grepping by hand"</em>. On these two blocks that instruction cannot be followed.</p>
 <p><strong>Honest cost:</strong> this PR knowingly ships <code>notation-collisions.qa.json</code> stale. Verified against <code>main</code> that its recorded <code>md</code> hash matched before my edit and does not after — so it was current, my edit made it stale, and there is no way to refresh it. It joins the 23.</p>
 <p><strong>Two near-misses, both caught before they became claims.</strong> The first <code>qa-sweep</code> invocation returned <code>criteria: 96, blocks: 0, findings: 0</code> — <strong>a false green</strong>, 0 findings over 0 blocks, which reads exactly like a pass. And the first diagnosis was <em>"the block is not registered in its chapter manifest"</em>, which was <strong>wrong</strong>: it is registered, in its own second section, and the earlier grep output was truncated at the first section's block list. The cause is the missing label.</p>
 <p><strong>Not established:</strong> that adding 63 labels is the right fix. A label emits <code>\label{}</code> into the LaTeX and makes the block cross-referenceable, so it is a rendering change and a judgement about authoring convention — the author's call, not a measurement. Most of the 63 are <code>intro-*</code>/<code>outro-*</code>, for which being unlabelled may be deliberate; arguably the defect is that a sidecar is written at all for a block the sweep cannot reach.</p>
-<p>Audit: <code>docs/audits/2026-09-05-unlabelled-blocks-are-invisible-to-qa.md</code>.</p>
-<h2>2026-09-07 — the fixes MERGED (#6817); the bean stays open, and here is what is still open</h2>
-<p>PR #6817 merged onto <code>main</code> (rebase, per-commit). All three <code>≅</code> sites and the
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-unlabelled-blocks-are-invisible-to-qa.md"><code>docs/audits/2026-09-05-unlabelled-blocks-are-invisible-to-qa.md</code></a>.</p>
+<h2>2026-09-07 — the fixes MERGED (<a href="https://github.com/litlfred/qou/issues/6817">#6817</a>); the bean stays open, and here is what is still open</h2>
+<p><a href="https://github.com/litlfred/qou/pull/6817">PR #6817</a> merged onto <code>main</code> (rebase, per-commit). All three <code>≅</code> sites and the
 <code>wedderburn_jones_markov.py</code> self-contradiction are fixed and on <code>main</code>.</p>
 <p><strong>Strengthened at merge time.</strong> Reviewing what landed on <code>main</code> since this
-branch's merge base found that a sibling on <code>qou-cds1</code> has since PROVED the
+branch's merge base found that a sibling on <a href="../qou-cds1/"><code>qou-cds1</code></a> has since PROVED the
 surjection, sorry-free, at general index type:</p>
 <ul>
-<li><code>heckeToTL_surjective</code> — <code>H_n(v^2) ↠ TL_n(δ)</code> (<code>f1c3a7603</code>)</li>
-<li><code>heckeTLEquiv</code> — <code>TL_n(δ) = H_n(v^2)/⟨U_i U_j U_i − v^2 U_i⟩</code> (<code>52be85770</code>)</li>
+<li><code>heckeToTL_surjective</code> — <code>H_n(v^2) ↠ TL_n(δ)</code> (<a href="https://github.com/litlfred/qou/commit/f1c3a7603"><code>f1c3a7603</code></a>)</li>
+<li><code>heckeTLEquiv</code> — <code>TL_n(δ) = H_n(v^2)/⟨U_i U_j U_i − v^2 U_i⟩</code> (<a href="https://github.com/litlfred/qou/commit/52be85770"><code>52be85770</code></a>)</li>
 </ul>
 <p>both in <code>QOU/MathlibExt/HeckeToTemperleyLieb.lean</code>. Both docstrings now cite it,
-<strong>with the scope stated</strong> (<code>b53eff395</code>): what is proved is the PRESENTATION leg
+<strong>with the scope stated</strong> (<a href="https://github.com/litlfred/qou/commit/b53eff395"><code>b53eff395</code></a>): what is proved is the PRESENTATION leg
 <code>H ↠ TL</code>. The second leg <code>TL_n(q) = End_{U_q 𝔰𝔩₂}(V^{⊗n})</code> is <em>stated</em> in
 <code>TraceBlindSector.lean:11</code> and is proved nowhere — verified by grep, not assumed.
 <strong>So the Schur–Weyl surjection is NOT closed end to end in Lean.</strong> That gap is

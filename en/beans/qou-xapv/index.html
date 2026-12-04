@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-13T17:34:21Z">2026-10-13 17:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:56Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 (b) Δ induced by the Plancherel trace τ_P(p_λ) ∝ dim_q(λ)·d_λ/[n]_q!: computed in computations/deltalambda/plancherel_density_u_probe.py (PR from claude/frobenius-counit-axiom2-2026-10-13).
 (c) a Δ fixed by some other framework principle, not yet identified.</p>
 <p>The open part is a structural argument selecting the coproduct. Selecting by agreement with binding data is FORBIDDEN.</p>
-<p>ALSO. Under convention D y_(1³) = 0, so tr_M is degenerate on H_n for n ≥ 3. The Frobenius object is then H/rad ≃ TL (proved over CharZero fields, #7768), and u vanishes on three-row blocks.</p>
+<p>ALSO. Under convention D y_(1³) = 0, so tr_M is degenerate on H_n for n ≥ 3. The Frobenius object is then H/rad ≃ TL (proved over CharZero fields, <a href="https://github.com/litlfred/qou/issues/7768">#7768</a>), and u vanishes on three-row blocks.</p>
 <p>Do not close until the coproduct is derived (AGENTS §13a).</p>
 <p>2026-10-13: Plancherel-density probe landed (computations/deltalambda/plancherel_density_u_probe.py; docs/audits/2026-10-13-plancherel-density-u-vs-cocasimir.md). Results:</p>
 <ul>
@@ -1243,10 +1243,10 @@ Side finding: the Lean coCasimirSum constant 0.14496 is stale against the witnes
 <p>2026-11-15: the stale coCasimirSum is fixed. DeltaLambdaRefutation.lean now carries the regenerated witness figures (rho-k-h3a-co-casimir.witness.json, 2026-10-05, proton pin): coCasimirSum 0.173120471677, targetSigned -4.353367491256, closureGap 4.526487962933 (12-figure truncations; the gap identity is exact over Q). lean-direct exit 0, axioms [propext, Classical.choice, Quot.sound]. The refutation verdict is unchanged. The two-"Plancherel trace" rename is still open and waits on the owner.</p>
 <p>2026-11-15: renamed across the corpus on the owner's choice. "Plancherel trace" was three objects, not two: the canonical trace (with q^{-κ_λ}, MolienFakeDegree), the unweighted Plancherel functional τ_P (frobenius-codim-universal.lean), and the q-Plancherel measure trace tr_qP (weights dim_q²/[n]_q!, hoefsmit_symbolic.py). General Σ W_λ χ^λ sums are now "W-weighted traces". Docstrings and prose only; no values, function names or file names changed. Table in docs/audits/2026-10-13-plancherel-density-u-vs-cocasimir.md §Naming.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<h2>Round 79 progress (PR #8358)</h2>
+<p>Parent <code>(none)</code> → <a href="../qou-v2om/"><code>qou-v2om</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Round 79 progress (<a href="https://github.com/litlfred/qou/pull/8358">PR #8358</a>)</h2>
 <ul>
-<li>Advanced in PR #8358 (<code>3d5e94f03a32259e850c4108650709877896bfd7</code>).</li>
+<li>Advanced in <a href="https://github.com/litlfred/qou/pull/8358">PR #8358</a> (<a href="https://github.com/litlfred/qou/commit/3d5e94f03a32259e850c4108650709877896bfd7"><code>3d5e94f03a32259e850c4108650709877896bfd7</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

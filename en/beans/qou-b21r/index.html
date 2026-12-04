@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <p><code>RSKIdentitiesContext.branching_two_one</code> is the class's one remaining open field
 (QOU/BraidKnot/YoungTableauStandard.lean). Its docstrings said it is "discharged by the RSK
 correspondence", the open P1-P5 program. <strong>That is probably wrong, and it is the same
-mis-diagnosis that kept <code>sum_dimSYT_eq_involution</code> parked for weeks</strong> (qou-jlam, qou-m3xr).</p>
+mis-diagnosis that kept <code>sum_dimSYT_eq_involution</code> parked for weeks</strong> (<a href="../qou-jlam/">qou-jlam</a>, <a href="../qou-m3xr/">qou-m3xr</a>).</p>
 <h2>The route</h2>
 <pre><code>G(mu, k) := sum_{|lam|=k} f^lam * f^{lam/mu},    claim  G(mu,k) = (k!/|mu|!) * f^mu
 </code></pre>
@@ -1231,7 +1231,7 @@ mis-diagnosis that kept <code>sum_dimSYT_eq_involution</code> parked for weeks</
 </code></pre>
 <h2>Status of the three inputs</h2>
 <ul>
-<li><strong>upSum_eq</strong> -- PROVED sorry-free (PR #6164), QOU/Mathlib/YoungLatticeUpOperator.lean.</li>
+<li><strong>upSum_eq</strong> -- PROVED sorry-free (<a href="https://github.com/litlfred/qou/pull/6164">PR #6164</a>), QOU/Mathlib/YoungLatticeUpOperator.lean.</li>
 <li><strong>the transposition</strong> -- the same Finset.sum_comm manoeuvre <code>pairTerm</code> performs in that
 file; the device carries over directly.</li>
 <li><strong>skew branching</strong> -- THE ONE OPEN INPUT. <code>f^{lam/mu} = sum over corners c of lam with c not in mu of f^{(lam-c)/mu}</code>, i.e. remove the largest entry of a skew SYT. Direct
@@ -1241,7 +1241,7 @@ guards on containment and is 0 otherwise -- the guard matters, see
 <code>skewSYT_nonempty_of_not_le</code>: unguarded, branching_two_one is FALSE at k=3).</li>
 </ul>
 <h2>Evidence, and its limit</h2>
-<p><code>computations/combinatorics/branching_two_one_route_probe.py</code> confirms the identity EXACTLY
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/combinatorics/branching_two_one_route_probe.py"><code>computations/combinatorics/branching_two_one_route_probe.py</code></a> confirms the identity EXACTLY
 for k = 3..11 (exact integers, no float constructed).</p>
 <p><strong>It does NOT verify skew branching.</strong> The probe computes f^{lam/mu} BY that recursion, so it
 assumes the open input. Read it as "the route's arithmetic is sound", not as a partial proof.
@@ -1250,7 +1250,7 @@ justification was previously mistaken for an established one.</p>
 <h2>Do not</h2>
 <ul>
 <li>Do not record branching_two_one as proved, or the route as more than a route.</li>
-<li>Do not conclude from qou-jlam that "no RSK identity needs RSK". THIS one has a checked
+<li>Do not conclude from <a href="../qou-jlam/">qou-jlam</a> that "no RSK identity needs RSK". THIS one has a checked
 non-RSK route; that says nothing about the other RSK-family targets.</li>
 <li>Do not remove the containment guard on fDimSkew to simplify the sum -- it is what makes the
 statement true.</li>
@@ -1381,8 +1381,8 @@ one three-cell shape, not the hook-length formula as a theorem.</li>
 </ol>
 <h2>The mis-diagnosis is confirmed, for the second time</h2>
 <p>The bean guessed 'discharged by the RSK correspondence' was wrong. It was. Neither RSK nor the
-general hook-length formula appears anywhere in the proof. That makes twice — <code>qou-jlam</code> /
-<code>qou-m3xr</code> was the first — that 'Mathlib lacks RSK, therefore blocked' was written into this
+general hook-length formula appears anywhere in the proof. That makes twice — <a href="../qou-jlam/"><code>qou-jlam</code></a> /
+<a href="../qou-m3xr/"><code>qou-m3xr</code></a> was the first — that 'Mathlib lacks RSK, therefore blocked' was written into this
 corpus as an infrastructure fact and was actually a mis-diagnosis. The stale docstrings in
 <code>QOU/BraidKnot/YoungTableauStandard.lean</code> are corrected in the same PR.</p>
 

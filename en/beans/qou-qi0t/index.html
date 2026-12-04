@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Roth's Lemma is proved (qou-4lbh) but Gamma_m has never been PRODUCED -- only transported (rename_equiv), descended (rothGammaFull_descend), or hand-built at m=2. Its seven clauses have never been discharged from a Diophantine setup at m >= 3. Mathlib has the engine: NumberTheory/SiegelsLemma.lean (exists_ne_zero_int_vec_norm_le) and NumberField/House.lean. The work is the wiring: encode 'P vanishes to index >= mu at (alpha,...,alpha)' as a linear system over Z in P's coefficients, count equations against unknowns, apply Siegel, and read off the height bound. Treat it as an AUDIT of RothGammaFull, not as construction: if Gamma_m is misstated, index_le_rothBound is a true theorem about the wrong hypothesis -- which is exactly what correction 18 was. Child of qou-br3w.</p>
+<p>Roth's Lemma is proved (<a href="../qou-4lbh/">qou-4lbh</a>) but Gamma_m has never been PRODUCED -- only transported (rename_equiv), descended (rothGammaFull_descend), or hand-built at m=2. Its seven clauses have never been discharged from a Diophantine setup at m >= 3. Mathlib has the engine: NumberTheory/SiegelsLemma.lean (exists_ne_zero_int_vec_norm_le) and NumberField/House.lean. The work is the wiring: encode 'P vanishes to index >= mu at (alpha,...,alpha)' as a linear system over Z in P's coefficients, count equations against unknowns, apply Siegel, and read off the height bound. Treat it as an AUDIT of RothGammaFull, not as construction: if Gamma_m is misstated, index_le_rothBound is a true theorem about the wrong hypothesis -- which is exactly what correction 18 was. Child of <a href="../qou-br3w/">qou-br3w</a>.</p>
 <h2>The audit ran first, and <code>Γ_m</code> survived it</h2>
 <p>Before touching Siegel's lemma I built the <strong>producer</strong> — the thing that had never existed — and
 the seven clauses came out jointly satisfiable. <code>QOU/Mathlib/RothGammaProducer.lean</code>:</p>
@@ -1475,7 +1475,7 @@ equation when <code>ε ≤ ½</code>), and feed <code>fintypeCard_idxWeight_lt</
 a non-zero <code>P ∈ 𝓞 K[x₁,…,x_m]</code> with <code>degreeOf h P ≤ r h</code>, index at least <code>m(½ − ε)</code> at
 <code>(α₁,…,α_m)</code>, and every coefficient of house at most Siegel's bound.</p>
 </blockquote>
-<p>No <code>sorry</code>; <code>[propext, Classical.choice, Quot.sound]</code>. Step 1 of <code>qou-br3w</code> is done.</p>
+<p>No <code>sorry</code>; <code>[propext, Classical.choice, Quot.sound]</code>. Step 1 of <a href="../qou-br3w/"><code>qou-br3w</code></a> is done.</p>
 <h3>Three things this turn found by <em>applying</em> what was already proved</h3>
 <ol>
 <li>
@@ -1503,10 +1503,10 @@ always has such a <code>C</code>. Worth naming as a Mathlib API limitation rathe
 silently.</p>
 </li>
 </ol>
-<h3>Follow-on for <code>qou-br3w</code></h3>
+<h3>Follow-on for <a href="../qou-br3w/"><code>qou-br3w</code></a></h3>
 <p>Step 1 of five is complete. Remaining: the index <em>lower</em> bound at the rational point (step 2,
 partial — <code>RothHeightBound</code> has the one-variable case), the contradiction and parameter
-bookkeeping (step 4), and <code>¬LiouvilleWith</code> (step 5). Step 3, Roth's Lemma, was <code>qou-4lbh</code>.</p>
+bookkeeping (step 4), and <code>¬LiouvilleWith</code> (step 5). Step 3, Roth's Lemma, was <a href="../qou-4lbh/"><code>qou-4lbh</code></a>.</p>
 
 
 </section>

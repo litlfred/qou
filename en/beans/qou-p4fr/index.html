@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T09:21:45Z">2026-09-13 09:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:07Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>computations/y_lambda_wenzl_bridge.py</code> — the impl behind
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_wenzl_bridge.py"><code>computations/y_lambda_wenzl_bridge.py</code></a> — the impl behind
 <code>y_lambda_wenzl_bridge_numeric(partition, q_val, dps=50)</code> assigns
 <strong><code>mp.mp.dps = dps</code> globally and never restores it</strong> (7 such assignments in
 that module). A caller working at higher precision that passes a literal
 <code>dps=50</code> therefore has its working precision silently lowered for everything
 that follows the call.</p>
 <h2>How it surfaced — it destroyed a finite difference</h2>
-<p>Writing <code>magnus_omega2_markov_stabilisation_probe.py</code> (bean <code>qou-gba1</code>) at
+<p>Writing <code>magnus_omega2_markov_stabilisation_probe.py</code> (bean <a href="../qou-gba1/"><code>qou-gba1</code></a>) at
 <code>mp.mp.dps = 140</code> with <code>dps=50</code> at the call site, the probe's germ</p>
 <pre><code>A_g = q·(∂_q σ_g)·σ_g⁻¹,   central difference at EPS = 1e-50
 </code></pre>
@@ -1241,7 +1241,7 @@ fixing it at the source rather than at the call sites.</p>
 <h2>Blast radius, measured</h2>
 <p>15 call sites pass a literal <code>dps=50</code>, 10 pass <code>dps=dps</code>, 4 pass <code>dps=mp.mp.dps</code>,
 1 each <code>dps=DPS</code> / <code>dps=80</code>. Of the 15 literals, <strong>exactly one</strong> works above
-50 dps — <code>computations/y_lambda_at_q0_cache.py</code> at 60 — and it already guards
+50 dps — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_at_q0_cache.py"><code>computations/y_lambda_at_q0_cache.py</code></a> at 60 — and it already guards
 with <code>with mp.workdps(60):</code> and wants 50 for serialisation. <strong>So there is no
 live victim today.</strong> This is a latent trap, not an outage.</p>
 <h2>The fix</h2>
@@ -1260,16 +1260,16 @@ digits may move, and they should be <em>checked</em>, not assumed unchanged.</p>
 <p>Warned in the entry point's docstring (2026-09-13) with the incident and the
 <code>dps=mp.mp.dps</code> guidance, since that is where the next person looks. The
 warning is not the fix.</p>
-<h2>Progress Update (Round 50 — PR #8178)</h2>
+<h2>Progress Update (Round 50 — <a href="https://github.com/litlfred/qou/pull/8178">PR #8178</a>)</h2>
 <ul>
-<li>Wrapped <code>_wenzl_norm_numeric_cached</code>, <code>_y_lambda_wenzl_bridge_numeric_impl</code>, <code>chi_lambda_mpmath</code>, <code>markov_m3_sum_numeric</code>, <code>markov_trace_lhs_numeric</code>, and <code>markov_trace_target_numeric</code> in <code>computations/y_lambda_wenzl_bridge.py</code> with <code>with mp.workdps(dps):</code> so calling them at a lower <code>dps</code> restores the caller's ambient working precision on exit; added <code>--self-test</code>.</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code>)</li>
+<li>Wrapped <code>_wenzl_norm_numeric_cached</code>, <code>_y_lambda_wenzl_bridge_numeric_impl</code>, <code>chi_lambda_mpmath</code>, <code>markov_m3_sum_numeric</code>, <code>markov_trace_lhs_numeric</code>, and <code>markov_trace_target_numeric</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_wenzl_bridge.py"><code>computations/y_lambda_wenzl_bridge.py</code></a> with <code>with mp.workdps(dps):</code> so calling them at a lower <code>dps</code> restores the caller's ambient working precision on exit; added <code>--self-test</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8178">https://github.com/litlfred/qou/pull/8178</a> (<a href="https://github.com/litlfred/qou/commit/6465362ef2e7902778c4f8796f81286e3aeb81bc"><code>6465362ef2e7902778c4f8796f81286e3aeb81bc</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8178 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>2eb92b6a36</code> ("port #8178: ..."), which names this bean. Verified on main: <code>computations/y_lambda_wenzl_bridge.py</code> has 9 <code>workdps</code> scopes and 0 bare <code>mp.mp.dps = dps</code> assignments, so callers keep their precision.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8178">#8178</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/2eb92b6a36"><code>2eb92b6a36</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8178">#8178</a>: ..."), which names this bean. Verified on main: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/y_lambda_wenzl_bridge.py"><code>computations/y_lambda_wenzl_bridge.py</code></a> has 9 <code>workdps</code> scopes and 0 bare <code>mp.mp.dps = dps</code> assignments, so callers keep their precision.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

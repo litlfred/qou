@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T12:00:00Z">2026-11-15 12:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T06:54:26Z">2026-12-04 06:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened from <code>qou-wqto</code> (owner ruling 2026-11-15, option 2: look for a point Bring's
+<p>Opened from <a href="../qou-wqto/"><code>qou-wqto</code></a> (owner ruling 2026-11-15, option 2: look for a point Bring's
 own S5 symmetry singles out, to fix the chirality unit <code>u</code> of <code>Γ_u = L_u ∘ M_i</code>).</p>
 <p><strong>The gap.</strong> The corpus has no homomorphism from Bring's automorphism group to the
 symmetries of the model cone <code>BringCone R = Quaternion R</code>. The A5 actions it holds are
 Klein's on <code>ℙ(V)</code> (<code>klein-bring-icosahedral-bridge</code>) and S5 = Aut(Σ₄) on Bring's curve;
 the S² of admissible <code>u</code> is the Hopf base of the quaternionic model, not Bring's link
-<code>UT(Σ₄)</code> (<code>qou-rydq</code>). Searched: brings-surface, lean/QOU/BringCone*, lean/QOU/Brings,
+<code>UT(Σ₄)</code> (<a href="../qou-rydq/"><code>qou-rydq</code></a>). Searched: brings-surface, lean/QOU/BringCone*, lean/QOU/Brings,
 docs/audits, docs/coordination, computations, beans/defs, library INDEX + sections + ocr.</p>
 <p><strong>What any such link must look like.</strong> Triad-commuting linear maps are left
 multiplications (<code>commutes_reeb_triad_iff_leftMul</code>), and they act on <code>u</code> by conjugation
@@ -1238,17 +1238,17 @@ fixed — the Reeb triad does not constrain it.</p>
 stabiliser rule selects the 12 vertex directions (6 axes), but each vertex's antipode is
 in the same orbit via a perpendicular half-turn, and <code>leftMul_flips_chiralGammaU</code> shows
 that half-turn carries <code>Γ_u</code> to <code>−Γ_u</code>. An A5-invariant rule identifies L with R.</p>
-<p>Audit: <code>docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md</code> §5.
-Probe: <code>computations/probes/bring_cone_icosahedral_unit_orbits_probe.py</code>.
-PR #7818. Stays <code>todo</code> (open, rule 13a).</p>
-<h2>Progress (2026-11-16, PR #8196)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md"><code>docs/audits/2026-11-15-bring-s5-distinguished-unit-preregistration.md</code></a> §5.
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bring_cone_icosahedral_unit_orbits_probe.py"><code>computations/probes/bring_cone_icosahedral_unit_orbits_probe.py</code></a>.
+<a href="https://github.com/litlfred/qou/pull/7818">PR #7818</a>. Stays <code>todo</code> (open, rule 13a).</p>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>exceptionalOrbitSize</code>, <code>order60_exceptional_orbits_and_euler_deficit</code>, and <code>antipodal_pair_chirality_sum_zero_and_distinction</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_b5ic_icosahedral_orbits_and_antipodal_chirality</code>) in PR #8196 (<code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>exceptionalOrbitSize</code>, <code>order60_exceptional_orbits_and_euler_deficit</code>, and <code>antipodal_pair_chirality_sum_zero_and_distinction</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_b5ic_icosahedral_orbits_and_antipodal_chirality</code>) in <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a> (<a href="https://github.com/litlfred/qou/commit/38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf"><code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p>2026-12-04 (thread Bring/SU(2), PR 11197): PARTIAL. A homomorphism from Bring's S5 to the isometries of an S^3 does exist: coordinate permutation preserves sum x_i and sum x_i^2, so S5 acts on the real fibre {sum x=0, sum x^2=1} = S^3 (whose complexification is SL(2,C)) and on Bring (Lean: onUnitSlice_perm, onBring_perm in QOU/BringsSurface/BringA4ChevalleySlice.lean, sorry-free). Even part acts as (2I x 2I')/±1, u -> g u h^{-1}, so it is two-sided, not left multiplication; odd elements reverse orientation (det = sign) and swap the two sides. STILL OPEN: the isometry from this S^3 to BringCone R = Quaternion R is a choice, and left 2I placement only follows after that choice. Does not fix u (as this bean already says). Audit docs/audits/2026-12-04-bring-su2-weyl-deformation-duality.md R9-R10.</p>
-<p>2026-12-04 later (PR 11197, BringConeA5Obstruction.lean, sorry-free): (D1) no nontrivial hom A5 -> unit quaternions, so Bring's A5 acts on the cone triad-respectingly only projectively via 2I, mod the Reeb involution p->-p. (D2) a triad-commuting isometric involution is ±id; a double transposition is not, so under EVERY identification S5 moves the Reeb triad. (D4-D5) the basepoint (identity) links the u-sphere and the triad sphere; max-stabilizer basepoints are the 4-simplex vertices (stabilizer S4, acting as T_d on the pure quaternions); there u and -u are in different S4-orbits, but -1 commutes with S5 and swaps them, so the chirality bit = simplex vs dual-simplex basepoint orbit. Moves the bit; does not fix it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8196">#8196</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>2026-12-04 (thread Bring/SU(2), <a href="https://github.com/litlfred/qou/pull/11197">PR 11197</a>): PARTIAL. A homomorphism from Bring's S5 to the isometries of an S^3 does exist: coordinate permutation preserves sum x_i and sum x_i^2, so S5 acts on the real fibre {sum x=0, sum x^2=1} = S^3 (whose complexification is SL(2,C)) and on Bring (Lean: onUnitSlice_perm, onBring_perm in QOU/BringsSurface/BringA4ChevalleySlice.lean, sorry-free). Even part acts as (2I x 2I')/±1, u -> g u h^{-1}, so it is two-sided, not left multiplication; odd elements reverse orientation (det = sign) and swap the two sides. STILL OPEN: the isometry from this S^3 to BringCone R = Quaternion R is a choice, and left 2I placement only follows after that choice. Does not fix u (as this bean already says). Audit docs/audits/2026-12-04-bring-su2-weyl-deformation-duality.md R9-R10.</p>
+<p>2026-12-04 later (<a href="https://github.com/litlfred/qou/pull/11197">PR 11197</a>, BringConeA5Obstruction.lean, sorry-free): (D1) no nontrivial hom A5 -> unit quaternions, so Bring's A5 acts on the cone triad-respectingly only projectively via 2I, mod the Reeb involution p->-p. (D2) a triad-commuting isometric involution is ±id; a double transposition is not, so under EVERY identification S5 moves the Reeb triad. (D4-D5) the basepoint (identity) links the u-sphere and the triad sphere; max-stabilizer basepoints are the 4-simplex vertices (stabilizer S4, acting as T_d on the pure quaternions); there u and -u are in different S4-orbits, but -1 commutes with S5 and swaps them, so the chirality bit = simplex vs dual-simplex basepoint orbit. Moves the bit; does not fix it.</p>
 
 
 </section>

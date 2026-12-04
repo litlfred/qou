@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <code>qou-d4kh</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <a href="../qou-d4kh/"><code>qou-d4kh</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <code>qou-d4kh</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <a href="../qou-d4kh/"><code>qou-d4kh</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T06:40:00Z">2026-11-21 06:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T06:40:00Z">2026-11-21 06:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner, 2026-11-21: "Land patch in 8717." This session (W14b) can push only to <code>litlfred/qou</code>; <code>litlfred/folio-assistant</code> is not configured and no add-repo tool exists. So the patch is parked here for a session that has folio-assistant in scope.</p>
-<p><strong>What.</strong> In <code>folio-assistant-sci/pipeline/generate-index.ts</code>, drop the <code>Lean</code> column from the definition-index table. The exact diff is in the body of qou PR #8717. Its effect is to replace <code>| Label | Title | Chapter | Lean |</code> with <code>| Label | Title | Chapter |</code> and to remove the <code>leanCol</code> cell.</p>
-<p><strong>Why.</strong> The qou <code>definition-index.md</code> on <code>main</code> was regenerated with this patch applied locally (#8717). Until the platform generator carries it, any regeneration with the old generator restores the column. That re-adds 7 L1 hits, which the voice ratchet flags and the commit hook warns about.</p>
+<p><strong>What.</strong> In <code>folio-assistant-sci/pipeline/generate-index.ts</code>, drop the <code>Lean</code> column from the definition-index table. The exact diff is in the body of qou <a href="https://github.com/litlfred/qou/pull/8717">PR #8717</a>. Its effect is to replace <code>| Label | Title | Chapter | Lean |</code> with <code>| Label | Title | Chapter |</code> and to remove the <code>leanCol</code> cell.</p>
+<p><strong>Why.</strong> The qou <code>definition-index.md</code> on <code>main</code> was regenerated with this patch applied locally (<a href="https://github.com/litlfred/qou/issues/8717">#8717</a>). Until the platform generator carries it, any regeneration with the old generator restores the column. That re-adds 7 L1 hits, which the voice ratchet flags and the commit hook warns about.</p>
 <p><strong>Check after landing.</strong> Run <code>bun run folio-assistant/folio-assistant-sci/pipeline/generate-index.ts --paper quantum-observable-universe</code> in qou: there should be no <code>| Lean |</code> header, and <code>voice-leak-ratchet.ts</code> should report no new index-of-definitions entries. Then bump <code>.folio-assistant-pin</code>.</p>
 
 

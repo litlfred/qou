@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:21:27Z">2026-08-30 14:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:40:00Z">2026-11-15 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1236,14 +1236,14 @@ witness diffs as <code>precisionMetadata</code> 65/50/15/1e-50 -> 70/60/10/1e-60
 old producer is re-run. Recomputed values agree with the committed ones over
 their entire shared prefix, so no recorded result is invalidated -- only the
 documented figure is wrong.</p>
-<p>Surfaced by re-running two producers under bean qou-srvu:
+<p>Surfaced by re-running two producers under bean <a href="../qou-srvu/">qou-srvu</a>:
 computations/cyclotomic_depth3_dimension_pslq.py   (witness dated 2026-05-11)
 computations/bring_trilog_zeta5_depth_3.py         (witness dated 2026-05-29)</p>
 <p>Not edited in that PR because AGENTS.md is contested across sibling branches
 and a one-line doc fix there would conflict with four concurrent srvu agents.</p>
 <h2>Still live, and it cost a PR body (2026-09-06)</h2>
 <p>Re-measured today, unchanged: <code>COMPUTE_DPS 70 OUTPUT_DPS 60 GUARD 10</code>.</p>
-<p>Concrete cost of leaving the AGENTS.md row stale: PR #6937 (window transfer
+<p>Concrete cost of leaving the AGENTS.md row stale: <a href="https://github.com/litlfred/qou/pull/6937">PR #6937</a> (window transfer
 speedup, merged) states "65 dps" twice in its body and names "the 50-dps
 floor" as the target of the one remaining optimisation lever. Both came from
 reading the stale L1 row rather than the module. The wall-clock measurements
@@ -1251,7 +1251,7 @@ in that PR are unaffected, but the <em>size of the unexplored lever</em> is
 understated: 70 -> 60 is more headroom than 65 -> 50.</p>
 <p>This is the second documented instance of the stale row propagating into a
 durable artifact. It is a three-number edit to one table row.</p>
-<h2>DRAINED — PR #6945 (2026-09-06)</h2>
+<h2>DRAINED — <a href="https://github.com/litlfred/qou/pull/6945">PR #6945</a> (2026-09-06)</h2>
 <p>Four sites, all fixed. The population is much smaller than the symptom count,
 and recording that is the point:</p>
 <table>
@@ -1278,8 +1278,8 @@ default moved above it. Plus filenames (<code>atomic_tr_m_mpfr_50dps.py</code>),
 deliberate explicit <code>mp.dps</code> settings, and dated audit records.</p>
 <p>The four:</p>
 <ul>
-<li><code>AGENTS.md</code> L1 row</li>
-<li><code>docs/precision-goals.md</code> (the code block AND the prose beneath it)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> L1 row</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a> (the code block AND the prose beneath it)</li>
 <li><code>content/.../appendix-mass-binding-algorithms/mba-sidecar-witness-json-pipeline.md</code></li>
 <li><code>content/.../appendix-mass-binding-algorithms/mba-step08-jet-prefix.md</code></li>
 </ul>

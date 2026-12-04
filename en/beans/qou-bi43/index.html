@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T18:30:53Z">2026-08-02 18:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:41Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 <p>Follow-up to the Rust-GP port on branch
 <code>claude/rust-port-chi-catalogue-2026-08-02</code> (commits aec7f04b, 5aafbc85).
 That port moved the <strong>total-character</strong> <code>direct</code> reference in
-<code>computations/derived_chi_catalogue_matrix_m.py</code> Tests 5/6/7 to the Rust
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_chi_catalogue_matrix_m.py"><code>computations/derived_chi_catalogue_matrix_m.py</code></a> Tests 5/6/7 to the Rust
 Geck–Pfeiffer engine via the new <code>chi_lambda_via_rust_gp</code> wrapper
 (existing <code>pyhecke_native.chi_q_via_gp</code>). End-to-end wall 28.96s -> 12.62s
 (2.3x).</p>
@@ -1235,7 +1235,7 @@ the <em>total</em> character, not the per-mu_p contributions
 <code>Tr[B_p[mu_p] · M_pp[mu_p] · B_n[mu_p]]</code>. It stays pure-sympy (Hoefsmit
 seminormal matrices, sub-block <code>.extract</code>, per-block <code>sp.cancel</code>).</p>
 <h2>Exact function to port</h2>
-<p><code>chi_lambda_mu_p_contributions(shape, word_left, bridge_sign, word_right, k_split, q)</code> in <code>computations/derived_chi_catalogue_matrix_m.py</code>
+<p><code>chi_lambda_mu_p_contributions(shape, word_left, bridge_sign, word_right, k_split, q)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_chi_catalogue_matrix_m.py"><code>computations/derived_chi_catalogue_matrix_m.py</code></a>
 (lines ~437-501). It:</p>
 <ol>
 <li>builds the seminormal generators <code>seminormal_matrices_qrat(shape, q)</code>,</li>
@@ -1284,7 +1284,7 @@ d_int/2). Minor version bump on pyhecke-native (new public API).
 Build: <code>maturin build --release</code> + <code>pip install</code> the wheel (§4.3;
 <code>cargo</code>/<code>maturin</code> ship in the sandbox — do NOT <code>lake build</code>).</p>
 <h2>Cross-check harness (mandatory, 40+ digits)</h2>
-<p>Extend <code>computations/derived_chi_catalogue_rust_gp_crosscheck.py</code>:
+<p>Extend <a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_chi_catalogue_rust_gp_crosscheck.py"><code>computations/derived_chi_catalogue_rust_gp_crosscheck.py</code></a>:
 for each (shape, split-word), assert the Rust per-mu_p contributions
 equal the pure-Python <code>chi_lambda_mu_p_contributions</code> dict —
 <code>sp.cancel(py[mu_p] - rust[mu_p]) == 0</code> per mu_p — AND the summed
@@ -1305,7 +1305,7 @@ mu_p is ~17-27x faster and consistent. A Laurent-poly identity holding at >
 (deg+1) distinct exact-rational points IS a proof. This needs NO Rust but
 is a numerical-sampling change, not a Rust port; note it as an option, keep
 the Rust kernel as the canonical route.</p>
-<p>In-progress in Round 101 PR litlfred/qou#8450.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

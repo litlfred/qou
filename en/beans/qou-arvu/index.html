@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Spun out of <code>qou-tdp0</code> step 1 (owner-directed, 2026-08-14).</p>
-<h2>COMPLETE 2026-08-14 — all 5 class-(a) sites fixed (2 prose #5039, 3 producers #5050)</h2>
+<p>Spun out of <a href="../qou-tdp0/"><code>qou-tdp0</code></a> step 1 (owner-directed, 2026-08-14).</p>
+<h2>COMPLETE 2026-08-14 — all 5 class-(a) sites fixed (2 prose <a href="https://github.com/litlfred/qou/issues/5039">#5039</a>, 3 producers <a href="https://github.com/litlfred/qou/issues/5050">#5050</a>)</h2>
 <p>Full findings: <a href="../docs/audits/2026-08-14-non-holonomic-implies-resurgent-corpus-sweep.md"><code>2026-08-14-non-holonomic-implies-resurgent-corpus-sweep.md</code></a>.</p>
 <p><strong>5 class-(a) sites</strong> found across 22 candidate files: 2 prose, 3 producers. All
 five are now fixed. The sections below are kept in the order the work happened,
@@ -1224,15 +1224,15 @@ so the handoff that was written mid-way — and the call it got wrong — stay
 visible rather than being tidied away.</p>
 <h3>Fixed (prose, no producer hash touched)</h3>
 <ul>
-<li><code>docs/audits/2026-07-12-dladder-divergence-correction.md</code> — SUPERSEDED banner.
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-12-dladder-divergence-correction.md"><code>docs/audits/2026-07-12-dladder-divergence-correction.md</code></a> — SUPERSEDED banner.
 Its <strong>title</strong> asserted the refuted conclusion. The banner names the specific
 defect: its central "no singularity at ρ" argument ran a search that <strong>omitted
 the <code>Q_b</code> zero</strong> <code>q*_ρ ≈ 1.48989</code> whose image <em>is</em> <code>ρ = 0.1428</code>.</li>
-<li><code>docs/audits/2026-07-13-dladder-coupled-recurrence-and-2adic-parity-grading.md</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-13-dladder-coupled-recurrence-and-2adic-parity-grading.md"><code>docs/audits/2026-07-13-dladder-coupled-recurrence-and-2adic-parity-grading.md</code></a>
 — banner + two clauses struck. Its exact linear algebra is untouched and
 correct; only the "tightens the resurgent reading" interpretation is withdrawn.</li>
 </ul>
-<h3>✅ PRODUCERS DONE 2026-08-14 (PR #5050) — the sympy block was removable</h3>
+<h3>✅ PRODUCERS DONE 2026-08-14 (<a href="https://github.com/litlfred/qou/pull/5050">PR #5050</a>) — the sympy block was removable</h3>
 <p><strong><code>sympy</code> installed cleanly here.</strong> It pins <code>mpmath&#x3C;1.4</code>, which is what <strong>107</strong>
 of the qbeta witnesses already record, so the stack <em>matches</em> the one that
 produced these witnesses (<code>sympy 1.14.0</code>) — no provenance regression. The
@@ -1275,15 +1275,15 @@ on <code>raw-float64-baseline.json</code>. The ratchet RED is inherited.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/qbeta/qbeta_dladder_generating_function_structure_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_dladder_generating_function_structure_probe.py"><code>computations/qbeta/qbeta_dladder_generating_function_structure_probe.py</code></a></td>
 <td>computes <code>divergent = bool(root_rising and C > 0 and ssr_ratio &#x3C; 0.3)</code>; docstring §3 "super-exponentially DIVERGENT (radius → 0)", "spurious finite ρ≈0.143", "SAME divergent family as the κ-tower"</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_odd_channel_stokes_borel_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_odd_channel_stokes_borel_probe.py"><code>computations/qbeta/qbeta_odd_channel_stokes_borel_probe.py</code></a></td>
 <td>whole premise — "characterize the <strong>divergence class</strong> of the bar-ODD Q_β D-ladder"; witness description asserts a drifting Gevrey order</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_dladder_coupled_qsqrt3_recurrence_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_dladder_coupled_qsqrt3_recurrence_probe.py"><code>computations/qbeta/qbeta_dladder_coupled_qsqrt3_recurrence_probe.py</code></a></td>
 <td>docstring: NEGATIVE "⇒ … (corroborates the q-Gevrey/<strong>resurgent</strong> reading)" — the invalid step verbatim</td>
 </tr>
 </tbody>
@@ -1330,7 +1330,7 @@ those numbers from contradicted into supporting, and no measurement is lost.</p>
 <blockquote>
 <p><strong>Count correction.</strong> An earlier revision of this bean said <em>"two committed
 witnesses"</em> and named one file. Wrong on both: three, in three states. Caught
-in review on PR #5039.</p>
+in review on <a href="https://github.com/litlfred/qou/pull/5039">PR #5039</a>.</p>
 </blockquote>
 <h3>The fix is re-scoping at the producer, NOT a re-run</h3>
 <p>The arithmetic is not wrong. At <code>k ≤ 21–27</code> the root test really does rise
@@ -1352,10 +1352,10 @@ drift <code>scriptHash</code> and leave a stale witness — the failure mode AGE
 structure" or into any exclusion of q-Borel methods. And do not touch the
 <strong>κ-tower</strong> work: that ladder <em>is</em> genuinely divergent (Gevrey-1, Borel
 singularity <code>A ≈ 0.7</code>) and its resurgence programme is unaffected. Same for
-<code>qou-vkg5</code> (C1 at <code>∞</code>, irregular, slope <code>½</code>).</p>
+<a href="../qou-vkg5/"><code>qou-vkg5</code></a> (C1 at <code>∞</code>, irregular, slope <code>½</code>).</p>
 <h2>Original brief (retained)</h2>
 <h2>The inference, and why it is invalid</h2>
-<p>Found in <code>docs/coordination/1ppq-qbeta.md</code> (framing bullet, corrected in place
+<p>Found in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a> (framing bullet, corrected in place
 2026-08-14):</p>
 <blockquote>
 <p>the odd channel … has no quantum-A-polynomial recurrence, <strong>hence the
@@ -1402,7 +1402,7 @@ and the same <code>φ·log + ψ</code> object refutes the first.</li>
 <p>Scope-(a): this is "an inference step does not license its conclusion", <strong>not</strong>
 "these objects are not resurgent". Several corpus objects <em>are</em> genuinely
 divergent and resurgent — the κ-tower above, and C1 at <code>∞</code> (irregular, slope
-<code>½</code>, the live <code>qou-vkg5</code>). Correcting the <em>route</em> must not be read as
+<code>½</code>, the live <a href="../qou-vkg5/"><code>qou-vkg5</code></a>). Correcting the <em>route</em> must not be read as
 withdrawing those. Do not convert any hit into a scope-(b) exclusion without a
 proved invariant.</p>
 <h2>Why it is worth a sweep</h2>
@@ -1411,9 +1411,9 @@ strongly, then relied on downstream. This one is cheap to check and, unlike the
 convergence correction, does not depend on any numerical result — it is a
 logical step that can be audited by reading.</p>
 <hr>
-<h2>Sweep result (2026-08-15, session qou-gylf, PR #5037 branch)</h2>
+<h2>Sweep result (2026-08-15, session <a href="../qou-gylf/">qou-gylf</a>, <a href="https://github.com/litlfred/qou/pull/5037">PR #5037</a> branch)</h2>
 <blockquote>
-<p>Merged with the concurrent #5050 session's work during rebase: its banners on
+<p>Merged with the concurrent <a href="https://github.com/litlfred/qou/issues/5050">#5050</a> session's work during rebase: its banners on
 the 07-12 divergence-correction + 07-13 coupled-recurrence files are kept
 (more detailed than this pass's, which are dropped); this pass's banners on
 the OTHER three files (rung-followup, 07-17 qgevrey-drift, moire) are novel

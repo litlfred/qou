@@ -1238,7 +1238,7 @@ v4.24.0. Hadamard factorization and Borel resummation are the same shape: real
 analytic theorems missing upstream. These belong to the existing epic <code>qou-08a2</code>
 (keystone de-abstraction, hard Mathlib-gap infra), not to an afternoon.</p>
 <p><strong>Honest note against my own session's work.</strong> The <code>det A</code> argument in
-<code>qou-qbe9x</code> -- that C1's third singular site is non-removable because
+<a href="../qou-qbe9x/"><code>qou-qbe9x</code></a> -- that C1's third singular site is non-removable because
 <code>deg div(det A)|_{C*} = -1</code> is gauge-invariant -- leans on exactly the
 sum-of-orders fact that <code>EllipticDivisorDegree</code> cannot yet formalise. The
 argument is correct mathematics and standard, but it is <strong>not</strong> Lean-backed, and
@@ -1287,7 +1287,7 @@ corpus say the word constantly -- "sorry-free", "no <code>sorry</code>, no axiom
 still matched them (<code>-w</code> matches inside "sorry-free" because <code>-</code> is a word
 boundary; excluding "sorry-free" still matches the backticked forms; excluding
 backticks still matches the <code>-- SORRY:</code> markers).</p>
-<p>Re-measured by stripping Lean comments first (<code>scripts/real-sorry-scan.py</code>):</p>
+<p>Re-measured by stripping Lean comments first (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/real-sorry-scan.py"><code>scripts/real-sorry-scan.py</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1378,7 +1378,7 @@ Laplace method for discrete convolutions with q-Gevrey bounds.</li>
 <code>qou-08a2</code>, or to new content (as <code>QGevreyTaming.lean</code> did) rather than to
 closing a backlog that is mostly imaginary.</p>
 <h3>Tooling</h3>
-<p><code>scripts/real-sorry-scan.py</code> now exists so this cannot recur. It blanks comments
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/real-sorry-scan.py"><code>scripts/real-sorry-scan.py</code></a> now exists so this cannot recur. It blanks comments
 in place (preserving line alignment) rather than deleting them -- an earlier draft
 deleted them, which desynchronised the line mapping and double-counted every hit
 (reported 36 instead of 18). Use it instead of grep.</p>
@@ -1398,7 +1398,7 @@ qou-7y3g [todo]      Vol(4_1), Vol(B_3) numerical only
 <p><strong>Use those, not this.</strong> They are better scoped and already carry the per-gap
 detail. This bean is kept only for the two things it contributed that are not in
 them: the corrected sorry census (18 real, vs 2193 by naive grep) and
-<code>scripts/real-sorry-scan.py</code>. Both are recorded in the correction section above.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/real-sorry-scan.py"><code>scripts/real-sorry-scan.py</code></a>. Both are recorded in the correction section above.</p>
 <p><strong>Method note.</strong> I ran the corpus-grep for RSZ/alien-calculus content but not for
 "is there already a bean for this Lean gap" before tiering. That is the same
 checklist, skipped one step earlier. Grep the beans too.</p>

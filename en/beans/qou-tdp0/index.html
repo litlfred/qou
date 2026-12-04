@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T19:37:12Z">2026-08-14 19:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:55:00Z">2026-11-28 19:55 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while fixing the same defect one file over, in PR #5022 (registry §3).
+<p>Found while fixing the same defect one file over, in <a href="https://github.com/litlfred/qou/pull/5022">PR #5022</a> (registry §3).
 Copilot flagged the registry instance; this is the un-fixed remainder.</p>
 <h2>The fact</h2>
 <p>The 2026-08-09 convergence correction
@@ -1233,11 +1233,11 @@ reason: the inference was drawn from a <em>divergence</em>, and the ladder is
 <p>The correction was applied to the KC22 row and <strong>not propagated to the
 summaries that restate it</strong>. Two sites:</p>
 <ol>
-<li><strong><code>ck-dk-canonical-registry.md</code> §3 (line ~140)</strong> — FIXED in PR #5022. It
+<li><strong><code>ck-dk-canonical-registry.md</code> §3 (line ~140)</strong> — FIXED in <a href="https://github.com/litlfred/qou/pull/5022">PR #5022</a>. It
 asserted "a genuine c₃ closure, if any, is transcendental/resurgent
 (Écalle class), not a q-difference equation" — nearly verbatim the
 sentence KC22 strikes through.</li>
-<li><strong><code>docs/coordination/1ppq-qbeta.md:1055-1058</code></strong> — <strong>STILL LIVE.</strong> Reads
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md#L1055"><code>docs/coordination/1ppq-qbeta.md:1055-1058</code></a></strong> — <strong>STILL LIVE.</strong> Reads
 "(validator green): the odd-channel element is transcendental/<strong>resurgent</strong>
 (Écalle class) — the low-order (q-)holonomic search class is CLOSED. Do
 not …". This one is worse than a stale summary: it is an <strong>instruction to
@@ -1258,7 +1258,7 @@ exclusion without a proved invariant.</p>
 <h2>Work</h2>
 <ol>
 <li>
-<p><del>Triage the <code>Écalle|resurgent</code> hits in <code>docs/coordination/1ppq-qbeta.md</code>.</del>
+<p><del>Triage the <code>Écalle|resurgent</code> hits in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>.</del>
 <strong>DONE 2026-08-14.</strong> 16 hits triaged, owner-directed fix style (append +
 inline markers + correct the one non-sequitur outright):</p>
 <table>
@@ -1292,7 +1292,7 @@ inline markers + correct the one non-sequitur outright):</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Root cause found:</strong> the ledger's last entry is dated 2026-08-09 (PR #4865,
+<p><strong>Root cause found:</strong> the ledger's last entry is dated 2026-08-09 (<a href="https://github.com/litlfred/qou/pull/4865">PR #4865</a>,
 the 5₂ saddle sum rule) — the <em>same day</em> as the convergence correction — but
 the correction itself <strong>never got a ledger entry</strong>. The five stale sites are
 symptoms; the missing entry is the disease. Now appended as a dated
@@ -1301,7 +1301,7 @@ symptoms; the missing entry is the disease. Now appended as a dated
 <p><strong>Spun out:</strong> line 1809's "no A-polynomial recurrence <em>hence</em> resurgent" is
 invalid <em>independently</em> of the 2026-08-09 correction — non-holonomic does not
 imply divergent, and KC22's convergent-yet-not-P-finite <code>φ·log + ψ</code> is the
-counterexample. Corpus-wide sweep for that step: <strong><code>qou-arvu</code></strong>.</p>
+counterexample. Corpus-wide sweep for that step: <strong><a href="../qou-arvu/"><code>qou-arvu</code></a></strong>.</p>
 </li>
 <li>
 <p><del><strong>Then</strong> check whether any open Écalle bean is <em>motivated</em> by the withdrawn
@@ -1315,8 +1315,8 @@ summary sites are likely.</p>
 </ol>
 <h2>Step 2 RESULT (2026-08-14) — triaged; 4 were never live, 3 scrapped, 1 unaffected</h2>
 <p><strong>Correction to this bean's own framing.</strong> It implied eight open beans. Four
-were <strong>not open</strong>: <code>qou-a1bi</code> (scrapped), <code>qou-r2nh</code> (scrapped), <code>qou-jjka</code>
-(completed), <code>qou-u7kc</code> (completed). Only four had live status, and seven of the
+were <strong>not open</strong>: <a href="../qou-a1bi/"><code>qou-a1bi</code></a> (scrapped), <a href="../qou-r2nh/"><code>qou-r2nh</code></a> (scrapped), <a href="../qou-jjka/"><code>qou-jjka</code></a>
+(completed), <a href="../qou-u7kc/"><code>qou-u7kc</code></a> (completed). Only four had live status, and seven of the
 eight had <strong>completely empty bodies</strong> — frontmatter only.</p>
 <table>
 <thead>
@@ -1327,23 +1327,23 @@ eight had <strong>completely empty bodies</strong> — frontmatter only.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-a1bi</code>, <code>qou-r2nh</code></td>
+<td><a href="../qou-a1bi/"><code>qou-a1bi</code></a>, <a href="../qou-r2nh/"><code>qou-r2nh</code></a></td>
 <td>already <strong>scrapped</strong> — no action</td>
 </tr>
 <tr>
-<td><code>qou-jjka</code>, <code>qou-u7kc</code></td>
+<td><a href="../qou-jjka/"><code>qou-jjka</code></a>, <a href="../qou-u7kc/"><code>qou-u7kc</code></a></td>
 <td>already <strong>completed</strong> — no action</td>
 </tr>
 <tr>
-<td><code>qou-b00b</code>, <code>qou-xuc4</code></td>
-<td><strong>consolidated into <code>qou-dri7</code></strong>, scrapped</td>
+<td><a href="../qou-b00b/"><code>qou-b00b</code></a>, <a href="../qou-xuc4/"><code>qou-xuc4</code></a></td>
+<td><strong>consolidated into <a href="../qou-dri7/"><code>qou-dri7</code></a></strong>, scrapped</td>
 </tr>
 <tr>
-<td><code>qou-dri7</code></td>
+<td><a href="../qou-dri7/"><code>qou-dri7</code></a></td>
 <td><strong>scrapped</strong> — carrier; holds the full reasoning</td>
 </tr>
 <tr>
-<td><code>qou-vkg5</code></td>
+<td><a href="../qou-vkg5/"><code>qou-vkg5</code></a></td>
 <td><strong>LEFT OPEN — unaffected</strong></td>
 </tr>
 </tbody>
@@ -1357,7 +1357,7 @@ the parameter-free asymptotic that the "estimator gate" was to have measured.</p
 <p><strong>Scope-(a):</strong> the <em>stated</em> task has no target. No invariant is named excluding
 q-Borel methods from this function — a study of the <code>log(1−w/ρ)</code> branch point
 would be a different task and needs a new bean stating that motivation.</p>
-<p><strong>The distinction that keeps <code>qou-vkg5</code> alive</strong> — two objects, one word:</p>
+<p><strong>The distinction that keeps <a href="../qou-vkg5/"><code>qou-vkg5</code></a> alive</strong> — two objects, one word:</p>
 <table>
 <thead>
 <tr>
@@ -1369,32 +1369,32 @@ would be a different task and needs a new bean stating that motivation.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-dri7</code> et al.</td>
+<td><a href="../qou-dri7/"><code>qou-dri7</code></a> et al.</td>
 <td>bar-odd D-ladder <code>D(ũ)</code></td>
 <td><strong>convergent</strong>, <code>ρ = 0.1428</code></td>
 <td>no</td>
 </tr>
 <tr>
-<td><code>qou-vkg5</code></td>
+<td><a href="../qou-vkg5/"><code>qou-vkg5</code></a></td>
 <td>C1 at <code>∞</code></td>
 <td><strong>irregular</strong>, slope <code>½</code></td>
 <td><strong>yes</strong></td>
 </tr>
 </tbody>
 </table>
-<p><code>qou-vkg5</code> is live and productive (sorry-free Lean; <code>0</code>- and <code>∞</code>-side exponents
+<p><a href="../qou-vkg5/"><code>qou-vkg5</code></a> is live and productive (sorry-free Lean; <code>0</code>- and <code>∞</code>-side exponents
 computed and cross-checked via <code>det A</code>; weight lattice pinned to <code>q^{½ℤ}</code> up to
 the deck sign). Nothing here touches it. The failure mode this whole arc keeps
-hitting is one name for two objects — cf. the KC21/KC22 <code>q*</code> collision (PR #5022
+hitting is one name for two objects — cf. the KC21/KC22 <code>q*</code> collision (<a href="https://github.com/litlfred/qou/pull/5022">PR #5022</a>
 §9a); this is the same shape at the level of a <em>technique name</em>.</p>
 <h2>Why it matters</h2>
-<p>Same defect class as PR #5022's two: a summary out-running the detail row that
+<p>Same defect class as <a href="https://github.com/litlfred/qou/pull/5022">PR #5022</a>'s two: a summary out-running the detail row that
 corrects it. The corpus-grep discipline in AGENTS.md exists because agents
 trust status lines; an instruction that says "the search class is CLOSED, do
 not …" on a retracted basis will steer work wrongly and is the most expensive
 version of this bug.</p>
 <h2>2026-11-28 — closed on owner approval (thread "Assess alien calculus for open gaps")</h2>
-<p>Owner approved closing (message "y", 2026-11-28T19:46Z). Checked on main 74286dc67: <code>docs/coordination/1ppq-qbeta.md</code> lines ~1096-1100 now strike the resurgent (Écalle class) clause and route (i) and mark both WITHDRAWN 2026-08-09, with a SUPERSEDED note after them. The closure instruction on holonomic hunts stands, as the bean asked. Nothing live remains.</p>
+<p>Owner approved closing (message "y", 2026-11-28T19:46Z). Checked on main 74286dc67: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a> lines ~1096-1100 now strike the resurgent (Écalle class) clause and route (i) and mark both WITHDRAWN 2026-08-09, with a SUPERSEDED note after them. The closure instruction on holonomic hunts stands, as the bean asked. Nothing live remains.</p>
 
 
 </section>

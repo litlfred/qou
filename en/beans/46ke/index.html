@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-21T21:44:26Z">2026-06-21 21:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:11:06Z">2026-11-28 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-06-22 — PR #2606 (branch claude/tender-wright-oyyyky)</h2>
+<h2>2026-06-22 — <a href="https://github.com/litlfred/qou/pull/2606">PR #2606</a> (branch claude/tender-wright-oyyyky)</h2>
 <p>Routed 3 high-value production scripts off hardcoded CODATA literals:</p>
 <ul>
 <li>meson_mass_from_hecke.py (7 literals → registry; output bit-identical)</li>
@@ -1236,7 +1236,7 @@ free-neutron-decay) left alone.</li>
 draining this bean (last seen: "batch 7 — ³He/D/T/⁴He AME binding
 literals"). To avoid double-routing:</p>
 <ul>
-<li>Already routed by me (PR #2606, see above): meson + beta-decay +
+<li>Already routed by me (<a href="https://github.com/litlfred/qou/pull/2606">PR #2606</a>, see above): meson + beta-decay +
 isotope-witness production scripts, plus the public U_MEV export.</li>
 <li>Owned by the sibling now: the AME-binding literal sweep
 (³He/D/T/⁴He and the rest of the AME batches).</li>
@@ -1277,9 +1277,9 @@ a bug in those scripts. Fix = bump the registry + AME2020-derived constants to
 CODATA 2022 (value-changing for AME binding witnesses → owner-gated, me3r/ce18).
 Do NOT route those scripts down to the stale registry value.</p>
 <blockquote>
-<p><strong>Investigated 2026-07-05 (swarm 2, PR #3344) — deferred, kept OPEN.</strong> 307 files/521 occ; ~495 docstrings/anchors (out of scope), 17 in _deprecated/, 0 bit-safe inline literals remain. ~5 active float live-inputs unpinnable: root blocker is truncated registry witness codata-2022-validation-masses (m_e=0.51099895, 8 figs) — pinning fuller values loses precision. Gated behind bean me3r (owner, value-changing).</p>
+<p><strong>Investigated 2026-07-05 (swarm 2, <a href="https://github.com/litlfred/qou/pull/3344">PR #3344</a>) — deferred, kept OPEN.</strong> 307 files/521 occ; ~495 docstrings/anchors (out of scope), 17 in _deprecated/, 0 bit-safe inline literals remain. ~5 active float live-inputs unpinnable: root blocker is truncated registry witness codata-2022-validation-masses (m_e=0.51099895, 8 figs) — pinning fuller values loses precision. Gated behind bean me3r (owner, value-changing).</p>
 </blockquote>
-<h2>2026-08-10 — re-scoped with a measurement (PR #4960)</h2>
+<h2>2026-08-10 — re-scoped with a measurement (<a href="https://github.com/litlfred/qou/pull/4960">PR #4960</a>)</h2>
 <p>The 2026-06-23 note files the remaining tail as <em>"low value — diminishing
 returns"</em>. That is measurably wrong, and the reason is a distinction this bean
 never drew. A hand-typed CODATA value is one of two things:</p>
@@ -1325,7 +1325,7 @@ as a fix.</p>
 measured, not assumed: f64 arithmetic on the <em>same</em> inputs contributes
 5.06e-16, so the literal was the entire discrepancy.</p>
 <p><strong>Current size, measured rather than estimated</strong> —
-<code>computations/codata_truncation_audit.py</code> (new, PR #4960):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_truncation_audit.py"><code>computations/codata_truncation_audit.py</code></a> (new, <a href="https://github.com/litlfred/qou/pull/4960">PR #4960</a>):</p>
 <pre><code>TRUNCATED   86 occurrences in 70 files
   q0  35   m_e 25   m_p 15   m_n 9   u_MeV 2
 exact duplicates (not blocking)  158
@@ -1338,7 +1338,7 @@ run time rather than typing the values — a checker for hardcoded constants tha
 hardcodes them would go stale in exactly the way it exists to detect.
 <code>--strict</code> blocks on truncations only. <strong>The drain itself is NOT done</strong>: 70
 files is its own sweep.</p>
-<h2>Progress Update (2026-11-16, PR #8188)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8188">PR #8188</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item">
 <p><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/CodataTruncationAndQ0AnchorRecentering.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</p>
@@ -1347,10 +1347,10 @@ files is its own sweep.</p>
 <p><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/codata_truncation_and_q0_anchor_recentering_probe.py</code> and stamped witness <code>computations/probes/codata-truncation-and-q0-anchor-recentering.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 4f0055fd85b9bb82232f9b87ef757139e895bd6d</code>).</p>
 </li>
 <li class="task-list-item">
-<p><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8188"><code>litlfred/qou#8188</code></a> (<code>548ed6acbe88e5772065a0fdb4d623f3472d3430</code>).</p>
+<p><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8188"><code>litlfred/qou#8188</code></a> (<a href="https://github.com/litlfred/qou/commit/548ed6acbe88e5772065a0fdb4d623f3472d3430"><code>548ed6acbe88e5772065a0fdb4d623f3472d3430</code></a>).</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10039</code> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <code>76620063e877</code>) onto <code>origin/main</code> at <code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code> (<code>MISSING: 0</code>, <code>codata_truncation_audit.py --baseline</code> <code>0 NEW</code>, <code>exit 0</code>). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10039"><code>#10039</code></a> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/76620063e877"><code>76620063e877</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/a5ab6bcab40795fc95bf31d1769c43497e3c939c"><code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code></a> (<code>MISSING: 0</code>, <code>codata_truncation_audit.py --baseline</code> <code>0 NEW</code>, <code>exit 0</code>). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

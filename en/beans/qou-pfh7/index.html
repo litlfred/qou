@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner "merge and coupling renorm" (2026-09-05). The open item qou-ix74 left: what normalisation relates the derived weak-vertex trace W(q) to the single-crossing coupling s² the decay rate actually uses.</p>
+<p>Owner "merge and coupling renorm" (2026-09-05). The open item <a href="../qou-ix74/">qou-ix74</a> left: what normalisation relates the derived weak-vertex trace W(q) to the single-crossing coupling s² the decay rate actually uses.</p>
 <p>Entry measurement (sympy, exact) — the pattern is DERIVED, not assumed:</p>
 <ul>
 <li>s² = (q^{1/2} − q^{−1/2})² = [2]_q − 2 EXACTLY. So the corpus's own single-crossing coupling is the q-dimension MINUS ITS CLASSICAL VALUE, [2]_1 = 2. That is what makes it vanish at q = 1 and stop beta decay classically, and it is the pattern any W-based replacement must follow.</li>
@@ -1228,10 +1228,10 @@ details.bb-more > .bb-log-list {
 <p>Branch <code>claude/weak-vertex-coupling-normalisation-2026-09-05</code>. One positive, one proved negative.</p>
 <p><strong>POSITIVE — s² is derived, not conventional.</strong> s² = (q^{1/2} − q^{−1/2})² = [2]_q − [2]_1 EXACTLY: the decay-rate coupling is the SU_q(2) fundamental dimension minus its classical value, which is why the rate vanishes at q = 1. First derivation of the SHAPE of s² in the corpus. Lean <code>sSq_eq_twoQ_sub_two</code>. This is what motivates the candidate family c·(W − W(1))·X — motivation derived, not assumed, so it is not the defined-residual failure mode.</p>
 <p><strong>NEGATIVE — that family is excluded, scope-(b).</strong> s² vanishes to 2nd order at q=1 (s²''(1)=2); W − W(1) to 1st (W'(1)=5). A bridge repairs the order, so order does not decide. What decides: the ratio RUNS — R(q) = (q+1)(4q¹²+4q¹⁰+8q⁸+8q⁶+8q⁴+7q²+1)/(4(q²+1)²), R → 5 at q→1, 8.5242 at q₀, 65.269 at 3/2, 695.91 at 2 — so no normalisation CONSTANT can absorb it. Required c is 100/69591 at q=2 vs 86528/5647625 at q=3/2. Lean <code>no_constant_rescaling</code>, <code>candidateRatio_two</code>, <code>candidateRatio_three_halves</code>, decided at two rational points. Every order-matched bridge (h, ℏ_q, s, q−1, h/2) carries leading coefficient W'(1)=5 times its own, never s²'s 1.</p>
-<p>Producer <code>markov/weak_vertex_coupling_normalisation_probe.py</code> 7/7; both Lean files lean-direct exit 0, axioms clean; §7c split done on the gate's demand; precision gates 0 NEW dirty.</p>
+<p>Producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/weak_vertex_coupling_normalisation_probe.py"><code>markov/weak_vertex_coupling_normalisation_probe.py</code></a> 7/7; both Lean files lean-direct exit 0, axioms clean; §7c split done on the gate's demand; precision gates 0 NEW dirty.</p>
 <p>STILL OPEN (the real remainder): a W-based coupling of another SHAPE is untested — a ratio against another trace in the tower (the trefoil is the natural denominator, the corpus already reads the electron off its three crossings), a Jones-normalised object (V_K(1) = 1 for EVERY knot, so V − 1 has its normalisation fixed by topology rather than chosen), or a bar-parity component. What would settle it is deriving the coupling's normalisation from the rate formula's own construction, not another scan.</p>
 <p>FOLLOW-UP: the same §7c mixed-content flag is latent in the two files merged earlier in this arc (WeakVertexT35TraceClosedForm, WeakVertexSubstitutionScale); unflagged only because the gate inspects changed files. Mechanical, name-preserving, not done here.</p>
-<h2>🛑 Superseded magnitude — the power was s⁴, not s² (2026-09-05, bean qou-xql6)</h2>
+<h2>🛑 Superseded magnitude — the power was s⁴, not s² (2026-09-05, bean <a href="../qou-xql6/">qou-xql6</a>)</h2>
 <p>Every <code>1.19e4</code> / <code>10⁴</code> / "four orders of magnitude" figure in this bean is high by
 <code>1/s² = 91.7694991484</code>. <code>substitutionRateFactor</code> was
 <code>(weakVertexTrace q)² / (sSq q)²</code>, and <strong><code>sSq</code> is already <code>s²</code></strong> — <code>sSq_eq</code> even
@@ -1246,7 +1246,7 @@ and nothing else in the rate carries an <code>s</code>.</p>
 of observed — ~110× too short, where a 10–17 % shortening was wanted. So this
 stays a scope-(a) negative; only "four orders of magnitude" is withdrawn, in
 favour of "two orders, ~129×".</p>
-<p>Producer <code>computations/markov/beta_rate_skein_power_audit.py</code> (9/9).</p>
+<p>Producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/beta_rate_skein_power_audit.py"><code>computations/markov/beta_rate_skein_power_audit.py</code></a> (9/9).</p>
 <h2>2026-09-05 — the §7c MIXED flag is REAL but TOOTHLESS here; the actual defect is upstream of it</h2>
 <p>Measured rather than assumed, before spending a tranche on it.</p>
 <p><strong>The flag is real.</strong> Both <code>QOU/Braiding/WeakVertexT35TraceClosedForm.lean</code> and

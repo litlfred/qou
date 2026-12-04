@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>qou-octr swept only the <strong>newly-visible</strong> modules — those outside the pre-drain
+<p><a href="../qou-octr/">qou-octr</a> swept only the <strong>newly-visible</strong> modules — those outside the pre-drain
 <code>lake build</code> import closure (822 of 1692). Result there: <strong>8 of 8 context-class
 <code>sorry</code>s refutable.</strong></p>
 <p>The other <strong>870 modules always compiled</strong> and have never been swept for this
@@ -1229,7 +1229,7 @@ guarantee (a downstream result may keep its provable kind because it rests on a
 class-axiomatised conjecture) is void wherever the class carries no hypotheses
 to rest on.</p>
 <h2>First step</h2>
-<p>Enumerate context-class <code>sorry</code>s in the 870, then apply the qou-octr method.
+<p>Enumerate context-class <code>sorry</code>s in the 870, then apply the <a href="../qou-octr/">qou-octr</a> method.
 The closure walk that produced the newly-visible list:
 <code>/tmp/.../closure.py</code> in that bean's notes — BFS <code>import QOU.*</code> from <code>QOU.lean</code>,
 subtract from the full module list, and take the complement for this bean.</p>
@@ -1267,7 +1267,7 @@ its <code>sorry</code>s get reported every build, and the §3b-cond pattern gets
 with more care in code that is actually exercised.</p>
 <p>So no sampling was needed. All three were attempted, and <strong>all three are
 refutable</strong> (proofs now sit beside the theorems, and in
-<code>docs/audits/2026-08-09-unclosable-context-sorries.lean.txt</code>):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-unclosable-context-sorries.lean.txt"><code>docs/audits/2026-08-09-unclosable-context-sorries.lean.txt</code></a>):</p>
 <ul>
 <li><code>obstruction_trace_gap</code></li>
 <li><code>bare_is_lp_unstable</code></li>
@@ -1282,7 +1282,7 @@ this theorem assume exactly what it claims … Fields deleted; the gap is now
 real.</p>
 </blockquote>
 <p>Someone found the <strong>#1 self-assuming projection</strong>, fixed it by deleting the
-fields — and produced a <strong>#10 unclosable sorry</strong>. The gap became "real" in the
+fields — and produced a <strong><a href="https://github.com/litlfred/qou/issues/10">#10</a> unclosable sorry</strong>. The gap became "real" in the
 sense of no longer vacuous, and simultaneously became impossible to close.</p>
 <p><strong>The two criteria are adjacent, and the naive fix for one creates the other.</strong>
 Deleting a conclusion-bearing field is only half a repair; the other half is

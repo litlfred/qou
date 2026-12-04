@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T11:14:56Z">2026-09-07 11:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:28Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ regeneration but was <strong>unchanged</strong> for ²H, ³H, ³He and ⁴He, th
 caches were regenerated. I recorded it as unexplained. It is not a structural
 invariance.</p>
 <h2>The light atoms are bit-identical, not merely within tolerance</h2>
-<p>Comparing the witness at <code>c3b11a07f5</code> (2026-08-26) against today's re-run:</p>
+<p>Comparing the witness at <a href="https://github.com/litlfred/qou/commit/c3b11a07f5"><code>c3b11a07f5</code></a> (2026-08-26) against today's re-run:</p>
 <table>
 <thead>
 <tr>
@@ -1308,12 +1308,12 @@ the grouped and borromean words are exactly the same multiset reordered
 letters in a different order: <strong>one is grouped, one is borromean.</strong></p>
 <h2>🛑 And the timestamp says the opposite — do not read <code>computedAt</code> here</h2>
 <p><code>atom-chi-rust-*</code> are stamped <strong>2026-09-05T08:59–09:25</strong>, <em>after</em> the ruling
-commit <code>7db032fb48</code> (07:53:55), and <code>compute_atom_chi_rust.py</code> calls
+commit <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (07:53:55), and <code>compute_atom_chi_rust.py</code> calls
 <code>atom_braid_word_3A(Z, N, include_inter=...)</code> with no <code>intra_order</code>, i.e. the
 borromean default. By provenance they look current.</p>
 <p>They are not. <strong>Their recorded <code>durationMs</code> is 8–11.</strong> Eight milliseconds is
-not 77 characters at 50 dps — and the commit they carry, <code>369a9d828a</code>
-(09:03:09), is <em>"witness(qou-t0wm): refresh scriptHash on D/T/3He — the
+not 77 characters at 50 dps — and the commit they carry, <a href="https://github.com/litlfred/qou/commit/369a9d828a"><code>369a9d828a</code></a>
+(09:03:09), is <em>"witness(<a href="../qou-t0wm/">qou-t0wm</a>): refresh scriptHash on D/T/3He — the
 docstring warning left them self-stale"</em>, a <strong>metadata refresh</strong>. The payload
 was never recomputed; only its stamps were.</p>
 <p>Measured directly: a genuine <code>compute_atom_chi_rust.py 4He</code> has been running
@@ -1323,7 +1323,7 @@ file, it was not this producer computing anything.</p>
 <code>computedAt</code> as the date a value changed — arriving through a third route:
 <strong>a metadata-refresh commit that moves the stamp and not the number.</strong></p>
 <h2>What this means for work already landed</h2>
-<p>The three anchors re-pinned earlier today (<code>qou-8jfh</code>) were ⁵Li/⁶Li, on the
+<p>The three anchors re-pinned earlier today (<a href="../qou-8jfh/"><code>qou-8jfh</code></a>) were ⁵Li/⁶Li, on the
 <strong>live</strong> side, and two independent routes agreed on the new values — that stands.
 But the table as a whole is now <strong>internally inconsistent</strong>: A ≥ 5 on the
 borromean word, A ≤ 4 on the grouped one. <code>anchor_kappaD_reproduced</code>
@@ -1340,7 +1340,7 @@ canonical caches. That run is <strong>still in flight</strong> and is the direct
 in at least five further producers (<code>binding_depth_stratified_rust.py</code>,
 <code>binding_depth_stratified_knot_weighted.py</code>,
 <code>binding_depth_stratified_selfconj.py</code>, <code>binding_heat_kernel_weight_probe.py</code>,
-<code>audits/q0_witness_read_dataflow_audit.py</code>). Untriaged.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_witness_read_dataflow_audit.py"><code>audits/q0_witness_read_dataflow_audit.py</code></a>). Untriaged.</li>
 </ul>
 <h2>Note on the middle link</h2>
 <p>Re-running <code>binding_reeb_phase_decomposition.py</code> moved all 148 values, but only
@@ -1365,7 +1365,7 @@ it <strong>cannot discriminate a computed witness from a refreshed one</strong> 
 direction.</p>
 <p>The claim that the ⁴He payload "was never recomputed" is withdrawn. It was
 recomputed, for 24 minutes.</p>
-<p><strong>Contaminated:</strong> this bean's body above, and commit <code>6e9557d5ce</code>, both pushed.
+<p><strong>Contaminated:</strong> this bean's body above, and commit <a href="https://github.com/litlfred/qou/commit/6e9557d5ce"><code>6e9557d5ce</code></a>, both pushed.
 Nothing else quotes it.</p>
 <h2>The CONCLUSION survives — established by the direct test instead</h2>
 <p>The cheap case settles it. <code>compute_atom_chi_rust.py D</code> (n=6, 11 partitions)
@@ -1402,9 +1402,9 @@ argument for it was wrong. The 2-of-11 that agreed in the OLD comparison are
 again the two one-dimensional reps, so the multiset/order signature holds.</p>
 <h2>🛑 And the MECHANISM is unexplained — my second theory is also wrong</h2>
 <p>I supposed the runs might have fallen between the two ruling commits. They did
-not. <strong><code>7db032fb48</code> (07:53:55) is the commit that introduced
+not. <strong><a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (07:53:55) is the commit that introduced
 <code>intra_order: str = "borromean"</code> as the default</strong>, and every rust run is
-stamped 08:59–09:25, <em>after</em> it. <code>deb9ff5728</code> (09:06:48) only touches
+stamped 08:59–09:25, <em>after</em> it. <a href="https://github.com/litlfred/qou/commit/deb9ff5728"><code>deb9ff5728</code></a> (09:06:48) only touches
 docstrings.</p>
 <p>So a producer defaulting to borromean, run an hour after that default landed,
 wrote grouped values. <strong>I do not know why</strong>, and I am not guessing a third
@@ -1473,7 +1473,7 @@ caches disagreed with canonical on 9 of 11 deuteron blocks (max 21.3) and 75 of
 the input change is demonstrated rather than inferred. It still is not a
 per-producer measurement.</p>
 <p>The right next step is the dating pass already committed as
-<code>computations/audits/date_failing_witnesses_against_pre_regeneration.py</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/date_failing_witnesses_against_pre_regeneration.py"><code>computations/audits/date_failing_witnesses_against_pre_regeneration.py</code></a>,
 pointed at this population rather than at the failing set — it distinguishes
 "would move" from "already recorded as moved" without re-running 63 producers.</p>
 <h2>Does this reach the paper? Yes — and the repair moved it TOWARD the paper</h2>
@@ -1492,13 +1492,13 @@ witnesses. Of the <strong>35</strong> downstream witnesses, <strong>3 are cited 
 <tbody>
 <tr>
 <td><code>binding-depth-stratified-knot-weighted</code></td>
-<td><code>mass-theory/depth-stratified-frobenius-reciprocity.ts</code> (<code>computation.witness</code>)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/depth-stratified-frobenius-reciprocity.ts"><code>mass-theory/depth-stratified-frobenius-reciprocity.ts</code></a> (<code>computation.witness</code>)</td>
 <td>2026-08-29</td>
 <td><code>allPassed=false</code> already</td>
 </tr>
 <tr>
 <td><code>binding-rotation-phase-lead</code></td>
-<td><code>mass-theory/binding-alpha-shift-extension-context.md</code> — <strong>quoted in prose</strong></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/binding-alpha-shift-extension-context.md"><code>mass-theory/binding-alpha-shift-extension-context.md</code></a> — <strong>quoted in prose</strong></td>
 <td>2026-09-04</td>
 <td><code>allPassed=true</code></td>
 </tr>
@@ -1582,23 +1582,23 @@ canonical. ⁴He does not enter it.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>52c68267f2</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a></td>
 <td>witness <code>computedAt</code> <strong>2026-06-22</strong></td>
 <td><strong>14.669</strong></td>
 </tr>
 <tr>
-<td><code>831980f1ce</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/831980f1ce"><code>831980f1ce</code></a></td>
 <td>2026-09-04 — <em>"q0(a): the nine y_lambda consumers re-run"</em></td>
 <td><strong>177.422</strong></td>
 </tr>
 <tr>
-<td><code>3b0c808122</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/3b0c808122"><code>3b0c808122</code></a></td>
 <td>2026-09-07 (this session)</td>
 <td><strong>14.9402</strong></td>
 </tr>
 </tbody>
 </table>
-<p><code>52c68267f2</code> is <strong>the same commit that wrote 14.6673 into the paper</strong>
+<p><a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> is <strong>the same commit that wrote 14.6673 into the paper</strong>
 (found with <code>git log -S "14.6673"</code>). So the prose and its witness agreed to
 0.012 % when the figure was written. The number was correct as published.</p>
 <p>It broke on <strong>2026-09-04</strong>, at a commit whose own message says it re-ran a set
@@ -1620,7 +1620,7 @@ two mechanisms this session and been wrong twice; this one stays open.</p>
 recovery to 1.9 %</strong> — and that the recovery required repairing the χ source,
 not touching the paper.</p>
 <h2>The triage rule DECIDES the 34, and the answer is the inconvenient one (2026-09-07)</h2>
-<p><code>computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py</code> (6/6)
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py"><code>computations/probes/one_dim_reps_are_blind_to_intra_order_probe.py</code></a> (6/6)
 establishes that the intra-ordering ruling leaves exactly the two 1-dimensional
 reps invariant — the trivial <code>(n)</code> and the sign <code>(1^n)</code> — and moves every
 higher-dimensional block. That is a theorem, not a heuristic: a 1-dim
@@ -1664,7 +1664,7 @@ each still needs either a re-run or an argument.</p>
 <p>What the rule is worth is that it closes the hope of an exempt subset. Nobody
 should now spend a pass looking for one — there is none above the ULP.</p>
 <p><strong>A second use, unmeasured.</strong> The invariance is also a CHECK on any future
-regeneration: if a regeneration moves a 1-dim block by more than the <code>qou-07ts</code>
+regeneration: if a regeneration moves a 1-dim block by more than the <a href="../qou-07ts/"><code>qou-07ts</code></a>
 ULP (~2e-50), it changed the letters and not merely their order, which is a
 different and larger claim than the ruling makes. The probe asserts this in
 both directions already.</p>
@@ -1723,7 +1723,7 @@ while fixing it.</p>
 <p><code>carrier_band_ratio_pinned</code> is <code>max/min</code> of <code>m_e·S</code> over A=2…6. ⁵Li and ⁶Li take
 their <strong>atom</strong> χ from <code>chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json</code>,
 and both were last touched <strong>2026-08-15</strong> — twenty-one days before the ruling
-(<code>7db032fb48</code>, 2026-09-05 07:53:55). Neither carries a <code>computedAt</code> or a
+(<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a>, 2026-09-05 07:53:55). Neither carries a <code>computedAt</code> or a
 <code>scriptHash</code> at all, so the witness cannot date itself; git had to.</p>
 <p>Split by word, the ratio is not 10.2 under <em>either</em>:</p>
 <table>
@@ -1770,16 +1770,16 @@ not about the numbers.</p>
 returns <strong>24</strong> files, but that matches the whole matrix-M producer family. Only
 <strong>4</strong> name the Li caches specifically:</p>
 <ul>
-<li><code>deltalambda/carrier_table_convention_d_rederivation.py</code>  ← the chain</li>
-<li><code>deltalambda/carrier_saturation_mechanism_probe.py</code>       ← the chain</li>
-<li><code>deltalambda/li6_h18_amplification_discriminator_probe.py</code> ← the chain</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/carrier_table_convention_d_rederivation.py"><code>deltalambda/carrier_table_convention_d_rederivation.py</code></a>  ← the chain</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/carrier_saturation_mechanism_probe.py"><code>deltalambda/carrier_saturation_mechanism_probe.py</code></a>       ← the chain</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/li6_h18_amplification_discriminator_probe.py"><code>deltalambda/li6_h18_amplification_discriminator_probe.py</code></a> ← the chain</li>
 <li><strong><code>delta_lambda_empirical_tabulation.py</code></strong> ← not previously in scope</li>
 </ul>
 <p>So the radius is contained, which is the good news. The fourth one carries the
 finding.</p>
 <p><code>delta-lambda-empirical-tabulation.witness.json</code> has
 <code>computedAt: 2026-09-06T06:47:25Z</code> — <strong>after</strong> the intra-ordering ruling
-(<code>7db032fb48</code>, 2026-09-05 07:53:55). By the ordinary staleness test it is fresh.
+(<a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a>, 2026-09-05 07:53:55). By the ordinary staleness test it is fresh.
 It is not: it reads
 <code>chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json</code>, which were last
 touched <strong>2026-08-15</strong> and are still on the grouped word.</p>
@@ -1839,7 +1839,7 @@ caches finish regenerating to the borromean word, both will move and both
 assertions will FAIL. If they do not move, my account of the mechanism is wrong
 and this whole section needs redoing.</p>
 <h2>And the A≤4 / A≥5 asymmetry I left "unmeasured" is a two-layer cache</h2>
-<p><code>b47a1b949d</code>'s own message ended <em>"Why the quantity is stable for A ≤ 4 and not
+<p><a href="https://github.com/litlfred/qou/commit/b47a1b949d"><code>b47a1b949d</code></a>'s own message ended <em>"Why the quantity is stable for A ≤ 4 and not
 A ≥ 5 is unmeasured."</em> Measured now, and it is not about the physics at all:</p>
 <pre><code>binding-reeb-phase-decomposition.witness.json  computedAt
   on origin/main                               2026-07-06T15:51:08Z
@@ -1860,22 +1860,22 @@ having looked</em>.</p>
 unchanged since, so main's committed numbers were eleven days stale against
 their own inputs before any of this started.</p>
 <hr>
-<h2>Downstream consequence, from <code>qou-n5kp</code> (PR #7161) — a consumer of your 4He regeneration was never re-run</h2>
+<h2>Downstream consequence, from <a href="../qou-n5kp/"><code>qou-n5kp</code></a> (<a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a>) — a consumer of your 4He regeneration was never re-run</h2>
 <p>Not a criticism of the regeneration, which is right. Recording where it
 landed, because the number a reader sees changed and this bean owns the
 input.</p>
-<p><code>atom-chi-rust-4he.witness.json</code> was regenerated at <code>8e52020e64</code>
-(2026-09-07 13:11, this bean). <code>computations/binding-rotation-phase-lead.witness.json</code>
-was last written at <code>500e283706</code> (2026-09-07 11:51, also this bean) — 80
+<p><code>atom-chi-rust-4he.witness.json</code> was regenerated at <a href="https://github.com/litlfred/qou/commit/8e52020e64"><code>8e52020e64</code></a>
+(2026-09-07 13:11, this bean). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-rotation-phase-lead.witness.json"><code>computations/binding-rotation-phase-lead.witness.json</code></a>
+was last written at <a href="https://github.com/litlfred/qou/commit/500e283706"><code>500e283706</code></a> (2026-09-07 11:51, also this bean) — 80
 minutes earlier — and reads that chi cache. It was not re-run, so it went
 stale the moment the 4He leg moved.</p>
 <p>Measured by running the <strong>unmodified</strong> producer from <code>main</code> (so this is the
-drift alone, not the float64 fix that PR #7161 also lands):</p>
+drift alone, not the float64 fix that <a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> also lands):</p>
 <table>
 <thead>
 <tr>
 <th>field</th>
-<th align="right">committed at <code>500e283706</code></th>
+<th align="right">committed at <a href="https://github.com/litlfred/qou/commit/500e283706"><code>500e283706</code></a></th>
 <th align="right">live inputs</th>
 </tr>
 </thead>
@@ -1908,7 +1908,7 @@ tightest constant binding scale ρ. It names a different aggregation now.</p>
 All four <code>A3_pair_spread_pct</code> (T,³He only) and both <code>DTHe3_spread_*</code>
 (D/T/³He only) reproduce <strong>byte-identically</strong>. Only the <em>full</em> spreads — the
 ones that include ⁴He — moved. Nothing else in the input cone is implicated.</p>
-<p>PR #7161 carries the refreshed witness (it had to re-run the producer to fix
+<p><a href="https://github.com/litlfred/qou/pull/7161">PR #7161</a> carries the refreshed witness (it had to re-run the producer to fix
 a float64 defect, and the re-run picks the drift up whether or not one wants
 it). <strong>No action needed on this bean from my side</strong>; flagging it because the
 conclusion moved under a bean that is still <code>todo</code>, and whoever finishes the
@@ -1919,11 +1919,11 @@ comments, and <code>he3_tritium_cosh_asymmetry_diagnosis.py</code> cites
 <code>strong_channel_rho</code>. Both cite D/T/³He quantities, which are byte-stable,
 so they are probably unaffected — but that is an inference from the
 byte-identity above, not a measurement of those two files.</p>
-<h2>2026-11-21 (PR #8697)</h2>
+<h2>2026-11-21 (<a href="https://github.com/litlfred/qou/pull/8697">PR #8697</a>)</h2>
 <p>binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run on the 2026-09-13 Reeb witness (y_λ unchanged, every Δθ moved). ³He volume-scaled μ₀ |rel_err| 4.9 % → 78.5 %; D 264 % → 19.6 %. Combiner read-check now reads the assembly witness live (was literal 0.7587) and passes.</p>
-<h2>2026-11-21 owner card + #8722</h2>
-<p>#8697 merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the #7741 candidate (nucleon V³, bond V³, two site arms) in #8722: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on #7876.</p>
-<h2>2026-11-21 γγ closure volumes (PR #8749)</h2>
+<h2>2026-11-21 owner card + <a href="https://github.com/litlfred/qou/issues/8722">#8722</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8697">#8697</a> merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the <a href="https://github.com/litlfred/qou/issues/7741">#7741</a> candidate (nucleon V³, bond V³, two site arms) in <a href="https://github.com/litlfred/qou/issues/8722">#8722</a>: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on <a href="https://github.com/litlfred/qou/issues/7876">#7876</a>.</p>
+<h2>2026-11-21 γγ closure volumes (<a href="https://github.com/litlfred/qou/pull/8749">PR #8749</a>)</h2>
 <p>Pre-registered SnapPy + Regina run on 20 γγ closures (nucleon V³/V⁶, free and bonded, arms L/R, A ≤ 4). N3 = L6a4 (7.32772475…, = 8G to 5e-51); N6 = L12a1882 (21.6315987). No atom closure is hyperbolic for A ≥ 2: free = split, bonded = composite (V³: Borromean # P₄ per bond, P₄ = Borromean with one component doubled, JSJ L6a4 + pants×S¹). v₃‖M‖ = A·Vol(B) for V³ (bond adds 0) vs production VOL_K (1, 8₁₁, 1, 2)·Vol(B). Arms identical. Which invariant replaces Vol(K_bind) is an open owner decision; adopts nothing.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

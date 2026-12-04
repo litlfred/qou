@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was measured</h2>
-<p>Found while attempting the <code>qou-ckbv</code> OVER_CLAIMED drain. Six producers were
+<p>Found while attempting the <a href="../qou-ckbv/"><code>qou-ckbv</code></a> OVER_CLAIMED drain. Six producers were
 run UNMODIFIED, on a clean checkout of main, and their output compared to
 their own committed witnesses. Ephemeral provenance fields (computedAt,
 durationMs, commitSha, scriptHash, engineVersion, package versions) were
@@ -1247,23 +1247,23 @@ under 1.3.0  q_0 = 1.1099785956427390466808687787224812726951201803937
 <p>Byte-identical. The mpmath version is NOT the cause.</p>
 <h2>Likely cause</h2>
 <p><code>t6</code>'s witness records <code>scriptCommitSha c790dd29</code>, while the producer's
-current commit is <code>a4d9906659</code> -- the large "VolDensity -> PerKnotDensity"
+current commit is <a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> -- the large "VolDensity -> PerKnotDensity"
 rename. That same commit is implicated in the four import-breakages repaired
-in PR #5407, so it is a strong candidate for having changed behaviour here
+in <a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a>, so it is a strong candidate for having changed behaviour here
 too, silently, without regenerating these witnesses.</p>
-<p>NOT yet verified. Confirming it means checking out <code>c790dd29</code>'s producer and
+<p>NOT yet verified. Confirming it means checking out <a href="https://github.com/litlfred/qou/commit/c790dd29"><code>c790dd29</code></a>'s producer and
 seeing whether it reproduces the committed value, exactly as was done for
-the convention C/D archaeology on PR #5386. That is the next step.</p>
-<h2>Why this BLOCKS the qou-ckbv OVER_CLAIMED drain</h2>
+the convention C/D archaeology on <a href="https://github.com/litlfred/qou/pull/5386">PR #5386</a>. That is the next step.</p>
+<h2>Why this BLOCKS the <a href="../qou-ckbv/">qou-ckbv</a> OVER_CLAIMED drain</h2>
 <p>The <code>Vol(4_1)</code> correction in those files moves numbers at digit 21. The
 pre-existing drift moves them at digit 10 -- <strong>eleven orders larger</strong>. So
 regenerating any of these witnesses as part of a "volume literal fix" would
 bury an unexplained 8e-10 discrepancy inside a commit labelled as a
-precision improvement. That is precisely the failure mode PR #5386 was about.</p>
+precision improvement. That is precisely the failure mode <a href="https://github.com/litlfred/qou/pull/5386">PR #5386</a> was about.</p>
 <p>The volume fix for these six must therefore wait until this is resolved, or
 land with the witnesses deliberately untouched and this bean cited.</p>
 <h2>Correction to my own earlier partition (recorded because it was wrong)</h2>
-<p><code>qou-ckbv</code> claimed a cheap tier of "7 source-only" sites needing no witness
+<p><a href="../qou-ckbv/"><code>qou-ckbv</code></a> claimed a cheap tier of "7 source-only" sites needing no witness
 regeneration. That was produced by a STATIC heuristic (regex for
 <code>.witness.json</code> strings and <code>WitnessBuilder("literal")</code> calls) and it is
 wrong: run empirically, <strong>6 of those 7 write a committed witness</strong>. The
@@ -1274,7 +1274,7 @@ written as a literal.</p>
 long-compute, needs the tee'd-log discipline.</p>
 <hr>
 <h2>RESOLVED 2026-08-21 — it is the CODATA 2018 -> 2022 update. Not a mystery, and NOT a blocker.</h2>
-<p>The "likely cause" above guessed <code>a4d9906659</code> and guessed the mechanism wrong
+<p>The "likely cause" above guessed <a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> and guessed the mechanism wrong
 (I suspected the VolDensity->PerKnotDensity rename changed behaviour). The
 commit is right; the mechanism is not. Determined by inverting the committed
 q_0 rather than by reading code.</p>
@@ -1286,7 +1286,7 @@ q_0      = 1 / (1 - hbar_q)
 <pre><code>committed witness  =>  m_mu/m_e = 206.7682830   &#x3C;- CODATA 2018
 main today         =>  m_mu/m_e = 206.7682827   &#x3C;- CODATA 2022
 </code></pre>
-<p><code>a4d9906659</code> CREATED <code>computations/codata_2022_source.py</code> (465 lines, all new)
+<p><a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> CREATED <a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_2022_source.py"><code>computations/codata_2022_source.py</code></a> (465 lines, all new)
 carrying <code>M_MU_OVER_M_E = 206.7682827</code>. The witnesses predate it and were
 never regenerated.</p>
 <p>Consistency check on the magnitude: the ratio moved 1.45e-9 relative;
@@ -1297,7 +1297,7 @@ field record the identical value 1.109978595554180575280667728952808734665027679
 i.e. the CODATA-2018 q_0. (<code>q-beta-complex-q-test1-phasea-v2</code> has no <code>q_0</code>
 field; <code>gap-a4-T2-per-knot-vol-probe</code> not checked this way.)</p>
 <h3>What this changes</h3>
-<p><strong>The <code>qou-ckbv</code> drain is NOT blocked.</strong> Regenerating these witnesses is
+<p><strong>The <a href="../qou-ckbv/"><code>qou-ckbv</code></a> drain is NOT blocked.</strong> Regenerating these witnesses is
 correct and safe -- the diff is explainable rather than mysterious, and the
 CODATA update is a deliberate corpus change that these witnesses simply have
 not caught up with.</p>
@@ -1305,20 +1305,20 @@ not caught up with.</p>
 regenerates them must state that the bulk of the numeric diff is the CODATA
 2018 -> 2022 update and NOT the Vol(4_1) correction, which contributes only at
 digit 21. Two effects, one diff, both named.</p>
-<h3>Distinct from PR #5436's mechanism -- checked, does not apply</h3>
-<p>#5436 documents unlisted producers falling through <code>q0_anchor_manifest.json</code>
+<h3>Distinct from <a href="https://github.com/litlfred/qou/pull/5436">PR #5436</a>'s mechanism -- checked, does not apply</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5436">#5436</a> documents unlisted producers falling through <code>q0_anchor_manifest.json</code>
 to the proton default, flipping muon -> proton (11.5 ppb). That is NOT this:
 these producers never consult the manifest, and 0.8 ppb is the wrong
 magnitude and the wrong direction. Two different stale-q_0 mechanisms in the
 same session; do not conflate them.</p>
 <h3>Coordination</h3>
-<p>PR #5423 ("CODATA drain (7ot6-a): route the constants modules at the registry,
+<p><a href="https://github.com/litlfred/qou/pull/5423">PR #5423</a> ("CODATA drain (7ot6-a): route the constants modules at the registry,
 not literals") is live on the same input. Any regeneration of these six should
 land after, or coordinate with, that work -- otherwise they get regenerated
 twice.</p>
 <hr>
-<h2>Cross-check against PR #5430 (independent, same values, different route)</h2>
-<p>#5430 ("A <code>comparison</code> q0 anchor -- and the three different values all called
+<h2>Cross-check against <a href="https://github.com/litlfred/qou/pull/5430">PR #5430</a> (independent, same values, different route)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5430">#5430</a> ("A <code>comparison</code> q0 anchor -- and the three different values all called
 'the muon q_0'") reached the same two numbers from the pin-vocabulary side.
 Its labels, kept here so the two records line up:</p>
 <pre><code>A  1.10997859555733471989...  canonical pin, frozen (q-pinning-50-digit)
@@ -1327,8 +1327,8 @@ C  1.10997859564273904668...  what a fresh run produces
 </code></pre>
 <p>My six producers never touch the pin machinery -- they derive q_0 inline --
 so this is a genuinely independent route to the same values.</p>
-<h3>Refinement of #5430's account of B</h3>
-<p>#5430 attributes B to a change made and reverted on 2026-08-15, whose revert
+<h3>Refinement of <a href="https://github.com/litlfred/qou/issues/5430">#5430</a>'s account of B</h3>
+<p><a href="https://github.com/litlfred/qou/issues/5430">#5430</a> attributes B to a change made and reverted on 2026-08-15, whose revert
 "restored the anchor source and did not regenerate the witnesses". That may
 well be how B got STAMPED. But B's VALUE is forward-verified as a CODATA-2018
 derivation:</p>
@@ -1353,7 +1353,7 @@ reached the sibling PR. Noting it because it is exactly the transcription
 class this whole arc is about, and it nearly landed inside the analysis
 rather than in the data.</p>
 <h3>Population note</h3>
-<p>#5430 names four probes carrying B. The six here are additional B-carriers,
+<p><a href="https://github.com/litlfred/qou/issues/5430">#5430</a> names four probes carrying B. The six here are additional B-carriers,
 so the B population is larger than either PR alone shows. If a migration off
 B happens, both sets belong in it.</p>
 <p>Posted as <a href="https://github.com/litlfred/qou/pull/5430#issuecomment-5376190909">https://github.com/litlfred/qou/pull/5430#issuecomment-5376190909</a></p>
@@ -1376,9 +1376,9 @@ Vol(4_1) seen in this corpus produces A.</p>
 <p>A is also not the proton solve (that is 1.1099785827513808, 11.5 ppb away).</p>
 <p><strong>So A's provenance is genuinely unreconstructed</strong>, not merely unfashionable.
 Recording the refutation so the next agent does not spend the same hour on
-the same three candidates. Resolving it is #5430's scope, not this bean's.</p>
+the same three candidates. Resolving it is <a href="https://github.com/litlfred/qou/issues/5430">#5430</a>'s scope, not this bean's.</p>
 <hr>
-<h2>#5430 replied — correction accepted, and a class distinction that re-gates the six</h2>
+<h2><a href="https://github.com/litlfred/qou/issues/5430">#5430</a> replied — correction accepted, and a class distinction that re-gates the six</h2>
 <p>The sibling verified the reconstruction independently (mpmath dps=60,
 <code>Vol(4₁) = 2·Cl₂(π/3)</code> per the AGENTS.md coefficient guard) and it
 reproduced exactly. They accepted the correction in terms: <em>"You're right and
@@ -1401,10 +1401,10 @@ yet</em>.</li>
 <p>A migration must handle these differently, and treating the union as one
 bucket would mislabel four deliberate comparisons as stale artifacts.</p>
 <h3>This RE-GATES the six</h3>
-<p>I had them gated on #5423 (CODATA source routing) alone. They are gated on
+<p>I had them gated on <a href="https://github.com/litlfred/qou/issues/5423">#5423</a> (CODATA source routing) alone. They are gated on
 <strong>two</strong> things:</p>
 <ol>
-<li>#5423's registry routing -- otherwise they get regenerated twice.</li>
+<li><a href="https://github.com/litlfred/qou/issues/5423">#5423</a>'s registry routing -- otherwise they get regenerated twice.</li>
 <li><strong>The A-vs-C ruling</strong>, which is an OWNER call, not an agent one. Per
 AGENTS.md the calibration canon is owner-ruled (the 2026-06-26
 decay-width ruling; the q₀ anchor-convention section), and choosing
@@ -1415,30 +1415,30 @@ is not reproducible from any published muon ratio, the decision is <strong>not</
 "current CODATA vs stale CODATA", which is what it looks like from either
 PR read alone. Regenerating the six before that ruling would bake an
 unratified answer into six artifacts.</p>
-<p>So: do not regenerate the six on #5423's landing alone. Both gates.</p>
+<p>So: do not regenerate the six on <a href="https://github.com/litlfred/qou/issues/5423">#5423</a>'s landing alone. Both gates.</p>
 <hr>
 <h2>CLOSED 2026-09-05 — both gates cleared, and all SIX reproduce. Measured by running.</h2>
 <p>The bean's own last word was that the six were <strong>re-gated on two things</strong>, not one:</p>
 <ol>
-<li>#5423's CODATA source routing;</li>
+<li><a href="https://github.com/litlfred/qou/issues/5423">#5423</a>'s CODATA source routing;</li>
 <li><strong>the A-vs-C ruling, an owner call</strong> — because A (the frozen pin
 <code>1.1099785955573347…</code>) is not reproducible from any published muon ratio,
 so the choice was not "current vs stale CODATA".</li>
 </ol>
 <p><strong>Gate 2 cleared by owner ruling.</strong> 2026-08-22, verbatim: <em>"2022 CODATA better
 than 2018. A --> CODATA 2022."</em> Re-confirmed 2026-08-30 (<em>"C."</em> / <em>"CODATA 2022
-for muon"</em>). Implemented <code>fca08de7d29</code> (2026-08-28) — and implemented by
+for muon"</em>). Implemented <a href="https://github.com/litlfred/qou/commit/fca08de7d29"><code>fca08de7d29</code></a> (2026-08-28) — and implemented by
 <strong>deriving</strong> the anchor from <code>constants.MASS_RATIO_MU_E_STR</code> rather than
 re-freezing a literal, which is what stopped the 2026-08-19 self-certification
 recurring.</p>
 <p><strong>Gate 1 cleared and the regeneration ran.</strong> All five witnesses that carried the
 muon literal now hold <code>1.1099785956427390…</code> — the live CODATA-2022 anchor, i.e.
 exactly the "main today" value this bean measured as the <em>mismatch</em>. They were
-regenerated in <code>119885a4c61</code> (2026-08-29, the 154-producer re-run) and
-<code>b831ff34c3d</code>; <code>gap-a4-T2</code> was touched by <code>7208369ebe0</code> the same day.</p>
+regenerated in <a href="https://github.com/litlfred/qou/commit/119885a4c61"><code>119885a4c61</code></a> (2026-08-29, the 154-producer re-run) and
+<a href="https://github.com/litlfred/qou/commit/b831ff34c3d"><code>b831ff34c3d</code></a>; <code>gap-a4-T2</code> was touched by <a href="https://github.com/litlfred/qou/commit/7208369ebe0"><code>7208369ebe0</code></a> the same day.</p>
 <h3>Verified by running all six, not by reading the literal</h3>
 <p>This bean's own lesson was <em>"Classify by running, not by grepping."</em> Applied to
-its own closure. Each producer run unmodified on <code>main</code> <code>262ee53eeea</code>, output
+its own closure. Each producer run unmodified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/262ee53eeea"><code>262ee53eeea</code></a>, output
 diffed against the committed witness with ephemeral provenance masked
 (<code>computedAt</code>, <code>durationMs</code>, <code>commitSha</code>, <code>scriptHash</code>, <code>engineVersion</code>,
 <code>elapsed_seconds</code>, <code>timestamp</code>, <code>scriptCommitSha</code>, <code>measured_at</code>,
@@ -1493,13 +1493,13 @@ and the committed files now carry the latter.</p>
 <h3>One thing found on the way, and it is NOT this bean's non-reproduction</h3>
 <p><code>per-generator-V-hat-general.witness.json</code> had <strong>zero numeric movement</strong> but was
 missing four provenance fields its producer now emits: <code>engine</code>, <code>scriptFile</code>,
-<code>q0Anchor</code> (<code>muon</code>), <code>q0Value</code>. That is the <code>qou-4un2</code> P30-provenance class, not
+<code>q0Anchor</code> (<code>muon</code>), <code>q0Value</code>. That is the <a href="../qou-4un2/"><code>qou-4un2</code></a> P30-provenance class, not
 the CODATA drift — a witness written before those fields existed. Refreshed in
 this PR as a pure provenance gain (<code>chore(witness)</code>); the numbers are unchanged
 and <code>q0Anchor: muon</code> records what the producer actually pins to rather than
 changing it.</p>
 <h3>Downstream</h3>
-<p>The <code>qou-ckbv</code> OVER_CLAIMED <code>Vol(4₁)</code> drain was gated on this bean ("the volume
+<p>The <a href="../qou-ckbv/"><code>qou-ckbv</code></a> OVER_CLAIMED <code>Vol(4₁)</code> drain was gated on this bean ("the volume
 fix for these six must wait"). <strong>That gate is lifted.</strong> The digit-10 drift the
 fix would have buried no longer exists; a volume correction at digit 21 is now
 the only thing such a commit would move.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <a href="../qou-ddmn/"><code>qou-ddmn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <a href="../qou-ddmn/"><code>qou-ddmn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-15T06:16:39Z">2026-09-15 06:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>2026-09-15 — DIAGNOSIS CONFIRMED, and a rank-2 field space is now formalized</h2>
 <p>Branch <code>claude/qg-rank-two-field-space-2026-09-15</code>. Audit:
-<code>docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md"><code>docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md</code></a>.</p>
 <h3>Diagnosis verified, blast radius measured and SMALL</h3>
 <p><code>MonoidalCalcVar.lean:67</code> <code>HasAction.action : ((1_C) -> (1_C)) -> R</code> — domain is
 <code>End(1_C)</code>, the SCALARS, so there is no field space to vary and the type never
@@ -1279,7 +1279,7 @@ modulo <code>LinearMap.ker (contract d eta)</code>.</p>
 <p><code>lean -DautoImplicit=false -s 65536</code> exit 0, no errors, no warnings (LEAN_PATH
 against the main checkout's restored oleans; <code>lake</code> never invoked). <code>#print axioms</code> on all 12 declarations: <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code> only —
 <strong>no sorryAx</strong>, kernel-checked not grep-checked.
-<code>scripts/lean-self-assuming-audit.py</code> on the new file: <strong>0 candidates</strong>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a> on the new file: <strong>0 candidates</strong>.</p>
 <h3>NOT done, deliberately</h3>
 <p>No physics wired: no metric, curvature, stress-energy, <code>G_N</code>, <code>8pi</code>, or any
 numerical constant. No general Euler-Lagrange machinery (§1 is QUADRATIC
@@ -1290,10 +1290,10 @@ actions only). The co-pairing's handedness is opposite to
 corpus-derived, so per AGENTS.md "ASK THE OWNER BEFORE CHANGING THINGS" it needs
 owner sign-off. It would be cheap: zero instances, zero consumers.</p>
 <h3>Spun out</h3>
-<p><code>qou-1ccx</code> — <code>lean-self-assuming-audit.py</code> rule 2 cannot see the ANONYMOUS
+<p><a href="../qou-1ccx/"><code>qou-1ccx</code></a> — <code>lean-self-assuming-audit.py</code> rule 2 cannot see the ANONYMOUS
 instance binder (<code>[C X]</code> + <code>ClassName.field</code>), which is how all three
 <code>variational_*</code> theorems are spelled, so the audit scores 0 on GaugeTheory.lean.
-Successor cause to <code>qou-24m2</code> (which fixed the NAMED <code>[ctx : C]</code> case — confirmed
+Successor cause to <a href="../qou-24m2/"><code>qou-24m2</code></a> (which fixed the NAMED <code>[ctx : C]</code> case — confirmed
 still working by probe). 91 candidates, LOWER BOUND, shape not defects.</p>
 <h2>2026-09-15 (later) — existence constructors, and the objection they close</h2>
 <p><code>QuadraticAction</code> had no existence constructor, which the formalizer skill
@@ -1344,7 +1344,7 @@ had to be retyped independently. It now imports MonoidalCalcVar so the
 field space and contraction are shared rather than re-declared.</li>
 </ol>
 <p>And one thing the 9-hit grep structurally could not see: a <strong>third</strong> site,
-<code>quantum-observable-universes/categorical-action.lean</code>, a CONTENT BLOCK
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-action.lean"><code>quantum-observable-universes/categorical-action.lean</code></a>, a CONTENT BLOCK
 (<code>.ts</code>/<code>.md</code>/<code>.qa.json</code> siblings) redeclaring <code>QOU.CategoricalAction</code>,
 <code>QOU.CategoricalConnection</code> and all three <code>variational_*</code> in the same
 namespace as the library. It has no <code>einsteinTensor</code>, which is why the grep
@@ -1411,7 +1411,7 @@ unit). Flagged in the commit as a semantic choice, not a mechanical retype.</p>
 <code>gravity >> gauge</code> is fine because gravity still ENDS at <code>1_C</code>.</p>
 <h3>Verification</h3>
 <p><code>lean -DautoImplicit=false -s 65536</code>, exit 0, against a COMPLETE symlink-farm
-overlay (<code>scripts/lean-overlay-env.sh</code>) carrying this branch's own
+overlay (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-overlay-env.sh"><code>scripts/lean-overlay-env.sh</code></a>) carrying this branch's own
 MonoidalCalcVar and GaugeTheory oleans. <code>lake</code> never invoked.</p>
 <p><strong>17 files GREEN</strong>: the 3 library files, all 9 importers of GaugeTheory, and
 the <code>CategoricalAction</code> consumers that do not import it. <code>qou-canonical-action</code>
@@ -1420,8 +1420,8 @@ was the only break.</p>
 sorryAx</strong> — kernel-checked. <code>#check</code> confirms the retype is real, not
 cosmetic: <code>HasAction.action</code>'s domain and <code>einsteinTensor</code>'s codomain both
 now name the paired objects.</p>
-<p><code>scripts/lean-self-assuming-audit.py</code> on the 3 files: <strong>0 candidates</strong> — and
-per <code>qou-1ccx</code> that is a LOWER BOUND, so the four new <code>[HasMonoidalEOM]</code> /
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a> on the 3 files: <strong>0 candidates</strong> — and
+per <a href="../qou-1ccx/"><code>qou-1ccx</code></a> that is a LOWER BOUND, so the four new <code>[HasMonoidalEOM]</code> /
 <code>[HasCategoricalEOM]</code> theorems were checked by eye. None is a projection:
 each conclusion needs <code>map_add</code> on top of the class field, so the field is
 not restated verbatim.</p>
@@ -1451,17 +1451,17 @@ side of the wall by name and construction.</li>
 </ul>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress (PR #8457)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8457">PR #8457</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/PairingSpaceActionRetypeRuledOddProjectionLetterInvolutionPullbackQuotientKernelMultiplierSlope.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json</code> (<code>Commit 1</code> = <code>6615e05829d98e7dc8f3151a6136022620b0fa75</code>, <code>HEAD</code> = <code>87f824354a46b08a4af8436ed872967b2f3dfc59</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_h0ou_hlx8_hlxp_i9gk_slpd_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/6615e05829d98e7dc8f3151a6136022620b0fa75"><code>6615e05829d98e7dc8f3151a6136022620b0fa75</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/87f824354a46b08a4af8436ed872967b2f3dfc59"><code>87f824354a46b08a4af8436ed872967b2f3dfc59</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8457, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
-<p>Resolved on main. <code>MathlibExt/MonoidalCalcVar.lean:181-184</code> <code>HasAction.action : PairingSpace C X Y → R</code>; <code>:231</code> <code>einsteinTensor : PairingSpace C X Y</code>; <code>GaugeTheory.lean:161</code> likewise; <code>FrobeniusHopfData/PairingVariationalDerivative.lean</code> is on main. The scalar→scalar gap is closed. Remaining scope item (not this bean): the Einstein equation is still a class field (<code>HasCategoricalEOM</code>), whose one instance takes it as a <code>Fact</code>; recorded in the audit §2c. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8457">#8457</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
+<p>Resolved on main. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/MonoidalCalcVar.lean#L181"><code>MathlibExt/MonoidalCalcVar.lean:181-184</code></a> <code>HasAction.action : PairingSpace C X Y → R</code>; <code>:231</code> <code>einsteinTensor : PairingSpace C X Y</code>; <code>GaugeTheory.lean:161</code> likewise; <code>FrobeniusHopfData/PairingVariationalDerivative.lean</code> is on main. The scalar→scalar gap is closed. Remaining scope item (not this bean): the Einstein equation is still a class field (<code>HasCategoricalEOM</code>), whose one instance takes it as a <code>Fact</code>; recorded in the audit §2c. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-21-physics-claim-scope-recheck.md"><code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code></a> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
 <h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
-<p>Checked against <code>docs/coordination/owner-rulings.md</code> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
+<p>Checked against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
 
 
 </section>

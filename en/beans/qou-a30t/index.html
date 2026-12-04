@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T12:02:39Z">2026-09-12 12:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:16Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>The criterion (2026-09-12, PR #7208)</h2>
+<h2>The criterion (2026-09-12, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
 <p><code>QOU/ProofHygiene/SelfAssumingContexts.lean</code> — Mathlib-only, no QOU imports, citable from
 anywhere in the tree. Sorry-free; of its 16 declarations <strong>14 depend on no axioms at all</strong>
 and 2 only on <code>propext</code>.</p>
@@ -1256,7 +1256,7 @@ shapes that four separate detectors see differently.</p>
 </tbody>
 </table>
 <p><strong>46 live <code>genuine</code> entries</strong> between them, measured against the recorded <code>file_sha</code> so
-stale verdicts are excluded (bean <code>qou-wsx3</code>).</p>
+stale verdicts are excluded (bean <a href="../qou-wsx3/"><code>qou-wsx3</code></a>).</p>
 <p><code>selfAssuming_contentless</code> is what AGENTS.md §3b-cond item 5 calls a <em>"vacuous
 self-assuming projection"</em> — stated there in prose since the rule was written, now
 machine-checked.</p>
@@ -1322,7 +1322,7 @@ field rather than the docstring.</li>
 </ul>
 <p>All five new declarations depend on <strong>no axioms at all</strong>.</p>
 <h2>🛑 Correction: the fifth pattern was NOT prose-only, and I said it was</h2>
-<p><code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code> already demonstrated the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-triviality-probe.lean"><code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code></a> already demonstrated the
 <code>prop-universe-field</code> triviality <strong>in Lean</strong>, on 2026-08-23 — reproducing three carriers
 verbatim (<code>DimMasterPentagon</code>, <code>BringSurfaceSmoothness</code>, <code>HabiroFlowSolution</code>), discharging
 each with <code>⟨True, …⟩</code>, and exhibiting the unconditional consequence
@@ -1332,7 +1332,7 @@ each with <code>⟨True, …⟩</code>, and exhibiting the unconditional consequ
 one.</strong> I ran the corpus-grep against the <em>ledger</em> and not against the tree for prior
 formalizations of the pattern, which is the checklist's own point.</p>
 <p>What this file genuinely adds for the fifth pattern is <strong>generality and placement</strong>, not
-discovery: the probe is a self-contained demonstration in <code>docs/audits/</code> over three named
+discovery: the probe is a self-contained demonstration in <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> over three named
 classes; these declarations abstract the shape, live in the library tree where a block can
 cite them, and connect the pattern to the other four through <code>Contentless</code>. The probe
 deserves the credit and now has it, in the file's own §.</p>
@@ -1360,7 +1360,7 @@ bare "I found none" would not have earned.</p>
 <code>instance := ⟨True⟩</code> would silently make every one of them unconditional, and nothing
 stops that.</p>
 <h3>What this changes</h3>
-<p><code>prop:brings-smoothness-resolution</code> (bean <code>qou-c46w</code>) was the <strong>only</strong> one of the nineteen
+<p><code>prop:brings-smoothness-resolution</code> (bean <a href="../qou-c46w/"><code>qou-c46w</code></a>) was the <strong>only</strong> one of the nineteen
 where the defect had been cashed — a paper proposition with <code>True ∧ True ∧ True</code> as its
 cited proof. The other 15 are a <strong>latent hazard</strong>: real, worth fixing, but not currently
 making any false claim. I called them "the best-specified drain in the ledger" and implied
@@ -1383,7 +1383,7 @@ route) would not be caught. It bounds the obvious shape, not the class.</li>
 <p>The probe names three carriers. I checked what became of the two that are <strong>not</strong> in my
 live-15 list, and both answers correct something I told the author.</p>
 <h3>1. <code>DimMasterPentagon</code> was already fixed — by a sibling, better than I have been fixing them</h3>
-<p>Commit <code>bff4027fc</code>: <em>"lean(qou-tsnp D17): DimMasterPentagon asserted nothing; encode the
+<p>Commit <a href="https://github.com/litlfred/qou/commit/bff4027fc"><code>bff4027fc</code></a>: <em>"lean(<a href="../qou-tsnp/">qou-tsnp</a> D17): DimMasterPentagon asserted nothing; encode the
 master identity + the specialisation, prove the transport"</em>. The live class is
 <code>class DimMasterPentagon {F : Type uF} (master : PentagonDatum.{uA, uO})</code>; the old
 <code>holds : Prop</code> survives only as a quoted historical line inside the new docstring, which
@@ -1392,8 +1392,8 @@ diagnoses the defect in almost the same words I used.</p>
 transport</em>; I <em>parameterised</em>, which removes the <code>⟨True⟩</code> discharge but supplies no
 mathematics. Parameterising is the right move when nothing in the import cone can state
 the proposition (the Wenzl and OS-reflection cases genuinely cannot). It is the <strong>weaker</strong>
-move where the content is statable — and <code>bff4027fc</code> shows that is sometimes the case.</p>
-<p>So this drain was <strong>already underway under bean <code>qou-tsnp</code></strong>, and I did not find it: my
+move where the content is statable — and <a href="https://github.com/litlfred/qou/commit/bff4027fc"><code>bff4027fc</code></a> shows that is sometimes the case.</p>
+<p>So this drain was <strong>already underway under bean <a href="../qou-tsnp/"><code>qou-tsnp</code></a></strong>, and I did not find it: my
 corpus-grep reached the probe but never asked what had happened to the carriers the probe
 names. That is the checklist's own point, missed twice in one session.</p>
 <h3>2. <code>HabiroFlowSolution</code> is still broken and has NO ledger entry at all</h3>
@@ -1412,7 +1412,7 @@ corpus's own probe named in August is outside them. Anyone drain-planning from t
 figures will finish the list and still have carriers left.</p>
 <p>The right population query is a <strong>detector run over the tree</strong>, not a ledger query. That
 has not been done here and the figures above should not be quoted until it is.</p>
-<h2>The <code>Contentless</code> criterion is sound but UNDER-DISCRIMINATING — measured on 2 of the 46 (2026-09-14, from qou-9yt9)</h2>
+<h2>The <code>Contentless</code> criterion is sound but UNDER-DISCRIMINATING — measured on 2 of the 46 (2026-09-14, from <a href="../qou-9yt9/">qou-9yt9</a>)</h2>
 <p><code>Contentless K C := Nonempty K ↔ C</code> correctly captures <em>"this declaration adds no
 logical content."</em> It does <strong>not</strong> capture <em>"this declaration is a defect"</em> — because it
 says nothing about <strong>how <code>Nonempty K</code> is obtained.</strong> Two cases collapse into one verdict:</p>
@@ -1446,7 +1446,7 @@ about the same idiom.</p>
 <ol>
 <li><strong>The field is not a universe-<code>Prop</code>.</strong> <code>bound : |qIntReal q m / m - 1| &#x3C;= (q - q⁻¹)^2 * m / 6</code>
 — a concrete inequality fixed by the class parameters. A constructor cannot choose it;
-<code>True</code> cannot discharge it. (Contrast the seven carriers closed under <code>qou-9yt9</code>, whose
+<code>True</code> cannot discharge it. (Contrast the seven carriers closed under <a href="../qou-9yt9/"><code>qou-9yt9</code></a>, whose
 fields were typed with the universe <code>Prop</code> and <em>were</em> constructor-chosen.)</li>
 <li><strong>Every instance is closed.</strong> All <strong>8</strong> instances (<code>qIntRatioBoundSmall_one..four</code>,
 <code>qFactRatioBound_zero..three</code>) take <strong>no context-class binder</strong> — they are <code>nlinarith</code> /
@@ -1483,7 +1483,7 @@ bean owns the criterion.</p>
 <h2>CORRECTION to the block above (same session, 2026-09-14) — I merged two cases the corpus separates</h2>
 <p>Three measurements after writing the block above, two of which I should have made first.</p>
 <h3>1. A prior corpus artifact already adjudicated one of them — and it is in Lean</h3>
-<p><code>docs/audits/2026-08-30-context-classes-hand-adjudicated.lean</code> §<code>HandAdjudicated7</code> is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-context-classes-hand-adjudicated.lean"><code>docs/audits/2026-08-30-context-classes-hand-adjudicated.lean</code></a> §<code>HandAdjudicated7</code> is
 headed <strong>"<code>ConvergenceBound</code> and <code>QIntRatioBoundSmall</code> — NOT vacuous"</strong> and says they are
 <em>"scored here rather than counted."</em> It backs that with <strong>compiling</strong> demonstrations:</p>
 <pre><code class="language-lean">example (q : ℝ) (hq : q > 1) (hq2 : q &#x3C; 3/2) :
@@ -1548,11 +1548,11 @@ and <strong>zero</strong> consumers of either accessor anywhere in the corpus �
 comments. So the <code>k >= 4</code> laundering hazard I flagged is <strong>unrealised</strong>, and neither
 accessor is load-bearing for any result.</p>
 <h2>Re-confirming your HabiroFlowSolution lead (2026-09-14) — it holds, and the cause is worse than "no ledger entry"</h2>
-<p>Your 2026-09-12 correction (<code>1af1fe232c</code>) says <code>HabiroFlowSolution</code> is still broken with no
+<p>Your 2026-09-12 correction (<a href="https://github.com/litlfred/qou/commit/1af1fe232c"><code>1af1fe232c</code></a>) says <code>HabiroFlowSolution</code> is still broken with no
 ledger entry, and that <em>"the right population query is a DETECTOR RUN OVER THE TREE, not a
 ledger query."</em> Re-measured two days later, both halves hold — and the detector run does not
 save you either.</p>
-<p><strong>Still broken, and it is the exact shape</strong> of the seven carriers closed under <code>qou-9yt9</code>:
+<p><strong>Still broken, and it is the exact shape</strong> of the seven carriers closed under <a href="../qou-9yt9/"><code>qou-9yt9</code></a>:
 <code>QOU/Habiro/FlowSolution.lean:49</code> carries <strong>three literal universe-<code>Prop</code> fields</strong> —
 <code>expQ_solves_base_reeb : Prop</code>, <code>fourier_diagonalises_qheat : Prop</code>,
 <code>liTwoQ_volumetric : Prop</code> — plus <code>all_hold</code> conjoining them. Any instance picks all three;
@@ -1561,7 +1561,7 @@ save you either.</p>
 <code>ZHabiroCauchy.lean::truncSection_zHabiroLimit::proof-borrowed-name</code> — a different file, a
 different category, exactly as you found it.</p>
 <h3>The new part: the DETECTOR does not flag it either, and the drain is why</h3>
-<p><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> has <strong>zero</strong> entries for
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> has <strong>zero</strong> entries for
 <code>QOU/Habiro/FlowSolution.lean</code> in any category. The two <code>Habiro</code>-named hits are
 <code>UniversalHabiroStructure</code> and <code>QPochhammerHabiroEvaluation</code> — other files, both exempt.</p>
 <p>The file's own comment says why:</p>
@@ -1573,7 +1573,7 @@ different category, exactly as you found it.</p>
 file.</strong> The carrier was left in place. So fixing the projection made the vacuous carrier
 <em>invisible</em> — a blind spot the drain itself created, which is worse than a native one
 because draining manufactures more of them. That is a new row for
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> if you want it; I have not added it,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> if you want it; I have not added it,
 since this is your arc.</p>
 <h3>It corrects my own framing three blocks up</h3>
 <p>I wrote that all 57 non-exempt <code>proof-no-self-assuming-projection</code> hits carry a ledger
@@ -1586,14 +1586,14 @@ bound.</p>
 ledger that covers 57 of 57 detector hits is evidence about the ledger's coverage of the
 detector, not about the corpus.</p>
 <h3>One interaction with your <code>DimMasterPentagon</code> note, stated against myself</h3>
-<p>You wrote that encoding-and-proving-the-transport (<code>bff4027fc</code>) is the stronger move and
+<p>You wrote that encoding-and-proving-the-transport (<a href="https://github.com/litlfred/qou/commit/bff4027fc"><code>bff4027fc</code></a>) is the stronger move and
 <em>"parameterising ... is the weaker move where the content is statable."</em> Two of the carriers
 I closed were <strong>parameterised</strong>, so by your criterion they need the statability test:</p>
 <ul>
-<li><code>KnotOperator.is_knot</code> (#7359) — the file has no knot theory in its cone at all
+<li><code>KnotOperator.is_knot</code> (<a href="https://github.com/litlfred/qou/issues/7359">#7359</a>) — the file has no knot theory in its cone at all
 (<code>gram_matrix</code> is the zero matrix), so nothing there can state single-componentness.
 Parameterising looks right by your test.</li>
-<li><code>DegreeZeroDatum.formallyProvable</code> (#7360) — needs a provability predicate over a formal
+<li><code>DegreeZeroDatum.formallyProvable</code> (<a href="https://github.com/litlfred/qou/issues/7360">#7360</a>) — needs a provability predicate over a formal
 system, which Mathlib does not carry at this toolchain. Defensible, but I have <strong>not</strong>
 exhaustively established that no Mathlib route states it, so treat it as argued rather
 than measured.</li>
@@ -1601,9 +1601,9 @@ than measured.</li>
 <p>Neither is a claim that parameterising was optimal; it is the test you asked for, applied.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (Round 58 — PR #8304)</h2>
+<h2>Progress Update (Round 58 — <a href="https://github.com/litlfred/qou/pull/8304">PR #8304</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8304</code>, branch <code>claude/round58-devacuify-6qbv-b9cj</code>, HEAD <code>e72e4e04168ffebca669be8e58b6df711ee7f5ed</code>, C1 <code>e3528dd09222e2ddccf5556168d0aa31aca7f5d7</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8304"><code>litlfred/qou#8304</code></a>, branch <code>claude/round58-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/e72e4e04168ffebca669be8e58b6df711ee7f5ed"><code>e72e4e04168ffebca669be8e58b6df711ee7f5ed</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/e3528dd09222e2ddccf5556168d0aa31aca7f5d7"><code>e3528dd09222e2ddccf5556168d0aa31aca7f5d7</code></a>).</li>
 <li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/Habiro/FlowSolution.lean</code> + 80-dps witness <code>computations/probes/round58-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = a44d91e59ddc</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
 <li><strong>Updated at:</strong> <code>2026-11-17T10:34:25Z</code>.</li>
 </ul>

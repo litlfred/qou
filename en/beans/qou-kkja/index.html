@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened by the sorry-closure honesty audit (PR #5411,
+<p>Opened by the sorry-closure honesty audit (<a href="https://github.com/litlfred/qou/pull/5411">PR #5411</a>,
 docs/audits/2026-08-21-sorry-closure-honesty-audit.md).</p>
 <p>The audit graded 12 declarations from the 2026-08-21 batch. All 12 were
 reverted, but TWO of them are not pure self-assuming projections and
@@ -1238,7 +1238,7 @@ it recomposes to exactly the conclusion, which is why it was graded
 <code>self-assuming-projection (2-field split)</code> and reverted.</p>
 </li>
 </ol>
-<p>WHY NOT FIXED IN #5411: the honest §3b-cond fix is a SEPARATE <code>extends</code>
+<p>WHY NOT FIXED IN <a href="https://github.com/litlfred/qou/issues/5411">#5411</a>: the honest §3b-cond fix is a SEPARATE <code>extends</code>
 model class carrying the named upstream hypothesis, with the theorem
 deriving the conclusion from it. For (1) that cannot be done
 file-locally — the same <code>ShellFillingRuleContext</code> also carries the two
@@ -1247,10 +1247,10 @@ means restructuring the class. The audit brief forbids inventing a new
 class to tidy a gap away, so this is queued rather than improvised.</p>
 <p>TO RESTART COLD:</p>
 <ul>
-<li>Exemplar to copy: <code>QOU/FluidDynamics/q_bkm_criterion.lean</code> (verified,
+<li>Exemplar to copy: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean"><code>QOU/FluidDynamics/q_bkm_criterion.lean</code></a> (verified,
 §3b-cond item 5 non-degenerate).</li>
 <li>Better in-file precedent: the <code>QTurbulenceCascadeModel</code> pattern that
-this same batch deleted and #5411 restored — one named physical
+this same batch deleted and <a href="https://github.com/litlfred/qou/issues/5411">#5411</a> restored — one named physical
 hypothesis (Kolmogorov cutoff <code>q^N &#x3C;= Re^(3/4)</code>), conclusion DERIVED by
 log algebra in <code>finite_cascade_depth_of_cutoff</code>. Read that file first.</li>
 <li>For (1): add <code>class ShellFillingLPDuality extends ShellFillingRuleContext</code>
@@ -1261,12 +1261,12 @@ convention. Keep claims (i) and (ii) on honest <code>sorry</code>.</li>
 that make the conclusion true. If it is, it is still self-assuming.</li>
 <li>Note: no instance exists for ANY of the twelve context classes, so
 every downstream <code>[ctx]</code>-conditional theorem is currently vacuously
-conditional. A trivial instance would be worse (the qou-6dzi / PUnit
+conditional. A trivial instance would be worse (the <a href="../qou-6dzi/">qou-6dzi</a> / PUnit
 defect) — do not add one to make the class look inhabited.</li>
 </ul>
 <h2>DISPOSITION 2026-08-22 (both rows closed)</h2>
-<p><strong>Row 1 — <code>shell_filling_lp_strong_duality</code>: FIXED</strong> (PR #5459, merged
-<code>2d317bfcdd</code>). <code>ShellFillingLPDuality extends ShellFillingRuleContext</code>
+<p><strong>Row 1 — <code>shell_filling_lp_strong_duality</code>: FIXED</strong> (<a href="https://github.com/litlfred/qou/pull/5459">PR #5459</a>, merged
+<a href="https://github.com/litlfred/qou/commit/2d317bfcdd"><code>2d317bfcdd</code></a>). <code>ShellFillingLPDuality extends ShellFillingRuleContext</code>
 carries assignment variables, per-site cost, reduced cost and a dual
 optimality certificate (stationarity + complementary slackness +
 primal feasibility); claim (iii) is DERIVED:</p>
@@ -1304,11 +1304,11 @@ q -> 1 reduction of the pairing to the Killing form.</li>
 </ul>
 <p>So row 2 is blocked on UPSTREAM FORMALISATION, which is substantial new
 work, not a restructure.</p>
-<p>ALREADY TRACKED — no new bean. <code>vta3</code> ("Derive explicit Frobenius-Hopf
+<p>ALREADY TRACKED — no new bean. <a href="../vta3/"><code>vta3</code></a> ("Derive explicit Frobenius-Hopf
 kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel", 2026-07-06)
 is exactly this blocker: same lemma, and it names the same two
 reductions (q-Hodge star -> classical Hodge star; Frobenius pairing ->
-SU(2) Killing form), ending "Do NOT fabricate". Sibling <code>ne0m</code> is the
+SU(2) Killing form), ending "Do NOT fabricate". Sibling <a href="../ne0m/"><code>ne0m</code></a> is the
 same q-Hodge-star gap one lemma over (lem:nsi-q-deformed-kernel). The
 2026-08-22 analysis above REPRODUCED vta3's conclusion independently
 rather than discovering it — recorded as confirmation, not as a new

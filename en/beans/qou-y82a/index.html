@@ -1233,17 +1233,17 @@ incrementally and was interrupted)."</p>
 <p>That heuristic is wrong here. Measured: a completed, uninterrupted 900 s run
 (rc=0, no timeout) reproduces 98 leaves exactly. The guard is right to be
 suspicious of a shrinking payload in general -- it exists because a gutted
-witness scores zero raw floats and reads as a perfect drain (qou-h4xk) -- but a
+witness scores zero raw floats and reads as a perfect drain (<a href="../qou-h4xk/">qou-h4xk</a>) -- but a
 real anchor-dependent result set can shrink legitimately.</p>
-<p>The witness was left UNCOMMITTED in PR #5664 rather than committed with the
+<p>The witness was left UNCOMMITTED in <a href="https://github.com/litlfred/qou/pull/5664">PR #5664</a> rather than committed with the
 gate red or the guard widened. Whoever picks this up should decide whether the
 25 -> 4 collapse is a result to report, and only then how the guard should
 learn about it. Do not widen the tolerance to make this green.</p>
 <hr>
-<h2>RESOLVED 2026-08-24 — PR #5700 (draft). The framing above was wrong; recording the correction.</h2>
+<h2>RESOLVED 2026-08-24 — <a href="https://github.com/litlfred/qou/pull/5700">PR #5700</a> (draft). The framing above was wrong; recording the correction.</h2>
 <p><strong>Root cause, and it is not anchor-dependence of the candidates.</strong> The producer
 reads both pins by name (<code>q_at</code> = proton, <code>q_muon_at</code> = muon) but its stem was
-listed under <code>ideal_muon</code> in <code>computations/q0_anchor_manifest.json</code>, which makes
+listed under <code>ideal_muon</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>, which makes
 <code>q_parameter</code> override <code>q_at()</code> to the muon anchor. BOTH legs of the cross-anchor
 comparison therefore sat on the muon pin:</p>
 <pre><code>q_at()      1.1099785955573347  (muon, via the manifest override)
@@ -1312,15 +1312,15 @@ when the anchors are closer than 1e-9 relative; near-match list untruncated; all
 misses carried as mpf and serialized with <code>_precision.fmt</code> (raw float64 leaves
 81 -> 5, fixed at the producer, no baseline touched). Both assertions now PASS
 (both were failing on <code>main</code>).</p>
-<p>Spun out: <strong>qou-1w90</strong> -- the environment guard's <code>_version_tuple</code> orders opaque
+<p>Spun out: <strong><a href="../qou-1w90/">qou-1w90</a></strong> -- the environment guard's <code>_version_tuple</code> orders opaque
 hex hashes, so <code>pyhecke_native_build</code> reports a false "downgrade" (the same pair
 reads as an "upgrade" in the other direction). Not fixed here:
-<code>tools/qou-substrate/</code> is the qou-aj91 agent's scope.</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate/</code></a> is the <a href="../qou-aj91/">qou-aj91</a> agent's scope.</p>
 <hr>
-<h2>CLOSED 2026-09-05 — every item verified live on <code>main</code> <code>262ee53eeea</code></h2>
+<h2>CLOSED 2026-09-05 — every item verified live on <code>main</code> <a href="https://github.com/litlfred/qou/commit/262ee53eeea"><code>262ee53eeea</code></a></h2>
 <p>This bean measured a result, then corrected three of its own numbers, then landed
 the producer hardening. All of it is on main; only the status was never moved.</p>
-<p>Confirmed in <code>computations/qbeta/qbeta_composite_crossanchor_2factor_sweep.py</code>:</p>
+<p>Confirmed in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_composite_crossanchor_2factor_sweep.py"><code>computations/qbeta/qbeta_composite_crossanchor_2factor_sweep.py</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1367,10 +1367,10 @@ corrected run is right.</p>
 <p>Scope <strong>(a)</strong>, correctly: no 2-factor composite of <em>these</em> atoms, alone, hits the
 <code>c_3</code> target at both anchors within 1 ppm. Not (b) — no proved invariant excludes
 any ingredient, and the departures are a window artifact.</p>
-<p><strong>Nothing was left for an agent.</strong> The one spin-out, <code>qou-1w90</code> (the environment
+<p><strong>Nothing was left for an agent.</strong> The one spin-out, <a href="../qou-1w90/"><code>qou-1w90</code></a> (the environment
 guard's <code>_version_tuple</code> ordering opaque hex hashes, so <code>pyhecke_native_build</code>
-reads as a false "downgrade"), was deliberately scoped out to the <code>qou-aj91</code>
-agent's <code>tools/qou-substrate/</code> territory and carries its own bean. The shape
+reads as a false "downgrade"), was deliberately scoped out to the <a href="../qou-aj91/"><code>qou-aj91</code></a>
+agent's <a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate/</code></a> territory and carries its own bean. The shape
 guard was inspected candidate-by-candidate and <strong>not</strong> widened; <code>--tolerance</code>
 widening and a <code>SELF_DESCRIBING</code> exemption were both considered and rejected in
 the body, which is the correct disposition under the anti-baseline-widening rule.</p>

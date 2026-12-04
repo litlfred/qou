@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <code>qou-ahxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <a href="../qou-ahxm/"><code>qou-ahxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <code>qou-ahxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ahxm/">Migration: Lean as compiled content nodes</a> <a href="../qou-ahxm/"><code>qou-ahxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:47Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,18 +1221,18 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>From the LEANNODES migration analysis (2026-10-04), story L3. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.</p>
-<p>| L3 | First full build and known-red baseline | Sharded run; status JSON, known-red list and elaborated census recorded; cache contributed with traces; library census unchanged | L | L2, <code>qou-wumn</code>/<code>z9bx</code>/<code>lb0f</code> |</p>
+<p>| L3 | First full build and known-red baseline | Sharded run; status JSON, known-red list and elaborated census recorded; cache contributed with traces; library census unchanged | L | L2, <a href="../qou-wumn/"><code>qou-wumn</code></a>/<code>z9bx</code>/<code>lb0f</code> |</p>
 <p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
 <p><strong>2026-10-05 — L3 baseline measured locally (lean-verifier subagent).</strong> Branch <code>claude/lean-l3-baseline-2026-10-05</code>. Files: <code>docs/audits/2026-10-05-lean-blocks-known-red-baseline.{json,md}</code>.</p>
 <ul>
-<li><strong>Method.</strong> 966 modules compiled with lean-direct (<code>-DautoImplicit=false -s 65536</code>) against <code>lake-cache/qou-v4-24-0</code> @ <code>a792c46d01b</code> and mathlib-gap @ <code>d7e3ae8c662</code>. First, the 76 library modules in the targets' cone were rebuilt from current source, chosen because their Lake trace source-hash had changed. All 76 built green. No lake, no CI.</li>
+<li><strong>Method.</strong> 966 modules compiled with lean-direct (<code>-DautoImplicit=false -s 65536</code>) against <code>lake-cache/qou-v4-24-0</code> @ <a href="https://github.com/litlfred/qou/commit/a792c46d01b"><code>a792c46d01b</code></a> and mathlib-gap @ <a href="https://github.com/litlfred/qou/commit/d7e3ae8c662"><code>d7e3ae8c662</code></a>. First, the 76 library modules in the targets' cone were rebuilt from current source, chosen because their Lake trace source-hash had changed. All 76 built green. No lake, no CI.</li>
 <li><strong>Result.</strong> QOUBlocks 872 green / 30 red. UGBBlocks 22/0. Fred2005Blocks 12/0. QOUAudits 24/6. Nothing skipped or timed out, and there are <strong>0 environment gaps</strong>.</li>
 <li><strong>The 30 QOUBlocks reds share one cause.</strong> <code>FrobeniusHopfData</code> now takes <code>[BraidedCategory C]</code>, and its content-block consumers were not ported. Each is green against the stale snapshot and red against current source. They are real defects, not fixed here: the fix means editing <code>folio/</code> content.</li>
 <li><strong>The 6 QOUAudits reds are not library defects.</strong> 3 are dated audit records whose classes were removed by later repairs. 2 are concatenation fragments, which cannot work as standalone modules; that is an L2 glob membership question. 1 is a probe that is red by construction.</li>
 <li><strong>Tooling gap.</strong> <code>lean-content-sweep.sh</code>, <code>lean-library-sweep.py</code>, <code>lean-shadow-verify.sh</code> and <code>lean-restore-gap-oleans.sh</code> still glob <code>content/</code>. The cache tarball also stores <code>content/</code> paths, so restore it with <code>tar --transform 's,^content/,folio/,'</code>.</li>
 </ul>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
 </ul>

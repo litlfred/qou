@@ -1192,7 +1192,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T19:30:46Z">2026-08-02 19:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:30:51Z">2026-10-04 15:30 UTC</time></td></tr>
     </tbody></table>
@@ -1226,8 +1226,8 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <code>qou-rsbf</code></li></ul></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <code>qou-0h5k</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-rsbf/">SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau</a> <a href="../qou-rsbf/"><code>qou-rsbf</code></a></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-0h5k/">SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</a> <a href="../qou-0h5k/"><code>qou-0h5k</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1247,7 +1247,7 @@ connects the SW <code>dLambda</code> form to <code>QOU.Mathlib.RSKBurnsideHolds 
 <li><strong><code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code></strong> (BraidKnot/OVTopAssembly.lean:222)
 — <em>states</em> it, carries a <code>sorryAx</code> (the RSK bijection). <code>BurnsideDischarge</code>
 consumes it and says so honestly. This is the thing to retire, not to reprove.</li>
-<li><strong><code>qou-3c2j</code> (sibling, PRs #5139/#5151/#5156)</strong> — representation-theoretic:
+<li><strong><a href="../qou-3c2j/"><code>qou-3c2j</code></a> (sibling, <a href="https://github.com/litlfred/qou/pull/5139">PRs #5139</a>/#5151/#5156)</strong> — representation-theoretic:
 k[S_n] isotypic decomposition, m_mu = dim Hom_G(k[G], S^mu) = dim S^mu, so
 n! = sum_mu (dim S^mu)^2. Both equalities landed sorry-free
 (<code>SpechtSchurDiagonal.finrank_homG_specht</code>, <code>RegularHom.homGRegularEquiv</code>);
@@ -1264,7 +1264,7 @@ and recommends this be a verification route, not the primary attack.</li>
 <p>So SW-3 stays open but is <strong>not unowned</strong>. Anyone picking it up should either
 help land route 2's last brick, or take route 3's <code>hup</code> as a deliberate second
 independent confirmation (permitted — open-outcome research) and say so.</p>
-<h2>2026-08-21 (PR #5403) — diagonal of DU-UD=I landed; RSK confirmed absent</h2>
+<h2>2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5403">PR #5403</a>) — diagonal of DU-UD=I landed; RSK confirmed absent</h2>
 <p>Route 3 (RSK-free). Landed sorry-free, axiom-clean, general mu:
 QOU/Mathlib/YoungDiagramAddable.lean, card_addableCells_eq_card_cornerCells_succ
 (#addable = #removable + 1) + IsAddableCell/addCell + the row-shift.</p>
@@ -1280,7 +1280,7 @@ QOU.Mathlib.numStandardYoungTableaux_branching. BurnsideViaBranching's header
 listed hdown and hup as both-open; that was stale and is now corrected. hup is
 the single remaining mathematical obligation.</li>
 </ol>
-<p>Remaining gap tracked as <strong>qou-w0zn</strong>: the off-diagonal of DU-UD=I, the
+<p>Remaining gap tracked as <strong><a href="../qou-w0zn/">qou-w0zn</a></strong>: the off-diagonal of DU-UD=I, the
 assembling induction, and hdown's Finset-instantiation.</p>
 <h2>Summary of Changes</h2>
 <p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SW-3 Σd_λ²=n! = rskBurnsideHolds: target decl/file sorry-free on main 2026-10-03; [B] sp00 completed epic lists bricks axiom-clean (#print axioms). Conditional-in-form only on SnIsotypicSpechtSpli</p>

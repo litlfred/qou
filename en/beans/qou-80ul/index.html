@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T07:47:23Z">2026-08-30 07:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:30:00Z">2026-11-21 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>2026-08-30. Copilot submitted a real review on PR #6112 -- state "commented",
+<p>2026-08-30. Copilot submitted a real review on <a href="https://github.com/litlfred/qou/pull/6112">PR #6112</a> -- state "commented",
 5 review comments, 15/15 files reviewed, effort "Lite" -- roughly 40 minutes
 after the PR was opened and without an explicit request_copilot_review on that
-PR (one was issued on the PREDECESSOR #6101, which got nothing).</p>
+PR (one was issued on the PREDECESSOR <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>, which got nothing).</p>
 <p>WHY THIS MATTERS. AGENTS.md rule 10 and this bean's parent record
-qou-gwe9 as n=5, zero reviews, get_check_runs total_count:0, and conclude
+<a href="../qou-gwe9/">qou-gwe9</a> as n=5, zero reviews, get_check_runs total_count:0, and conclude
 "Copilot never enqueues". prepare-merge-auto Phase 1b tells agents to skip the
-wait and record "not enqueued (measured, qou-gwe9)". I followed that on #6101
+wait and record "not enqueued (measured, <a href="../qou-gwe9/">qou-gwe9</a>)". I followed that on <a href="https://github.com/litlfred/qou/issues/6101">#6101</a>
 and it was correct there. It is NOT universally correct.</p>
 <p>WHAT I DID NOT ESTABLISH, and someone should before editing rule 10:</p>
 <ul>
@@ -1236,7 +1236,7 @@ on GitHub's side;</li>
 <li>whether check_runs now reports a copilot-pull-request-reviewer run (the
 check_suite.completed event on dd484a48 says no third-party suite is
 running/failed, which is not the same as one existing);</li>
-<li>whether #6101 would have received one had it not merged ~20 min in.</li>
+<li>whether <a href="https://github.com/litlfred/qou/issues/6101">#6101</a> would have received one had it not merged ~20 min in.</li>
 </ul>
 <p>The review's content was USEFUL, not boilerplate: 4 of 5 comments were real
 defects (a copy/paste splice of mine, a stale H1 under a re-scope banner, a
@@ -1249,9 +1249,9 @@ median, while "Copilot never enqueues" is now false. Rule 10's table row and
 prepare-merge-auto's banner should be re-measured rather than edited from this
 single observation.</p>
 <h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>.</p>
 <ul>
-<li>The counterexample was taken in: AGENTS.md rule 10's Copilot row now reads 'CORRECTED 2026-08-30 — reviews DO arrive, and are RATIONED', citing <code>docs/audits/2026-08-30-copilot-review-works-again.md</code> and reopening <code>qou-gwe9</code>. The re-measurement this bean asked for continues in <code>qou-gwe9</code>.</li>
+<li>The counterexample was taken in: AGENTS.md rule 10's Copilot row now reads 'CORRECTED 2026-08-30 — reviews DO arrive, and are RATIONED', citing <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-copilot-review-works-again.md"><code>docs/audits/2026-08-30-copilot-review-works-again.md</code></a> and reopening <a href="../qou-gwe9/"><code>qou-gwe9</code></a>. The re-measurement this bean asked for continues in <a href="../qou-gwe9/"><code>qou-gwe9</code></a>.</li>
 </ul>
 
 

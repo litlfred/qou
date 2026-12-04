@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
 <p><code>QOU.BraidKnot.IdentityI.dimHLF</code> (Frame–Robinson–Thrall, <code>n!/∏ h_c</code>, on <code>List ℕ</code>)
 is not known in this corpus to satisfy <code>dimHLF λ = dimHLF λ'</code>. Proved only at
 <code>n = 3, 4, 5, 6</code>, by <code>decide</code>, in
-<code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code> (<code>dim_eq_dim_transpose_three_to_six</code>).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TwoRowTwoColumnCollision.lean"><code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code></a> (<code>dim_eq_dim_transpose_three_to_six</code>).</p>
 <h2>Why it matters — the blast radius is a convention straddle, not a missing lemma</h2>
 <p>Two halves of the Lean tree quantify over Temperley–Lieb survivors in opposite
 conventions and nothing related them until PR on branch
@@ -1278,9 +1278,9 @@ and is <strong>not</strong> what this bean asks for.</p>
 <code>catalan n</code> at general <code>n</code>.</p>
 <h2>CLOSED 2026-09-07, same session it was filed</h2>
 <p><code>dimHLF_two_col_eq_two_row</code> and <code>dimHLF_two_col_sq_sum</code> in
-<code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code>, sorry-free at general <code>n</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TwoRowTwoColumnCollision.lean"><code>QOU/MassTheory/TwoRowTwoColumnCollision.lean</code></a>, sorry-free at general <code>n</code>.
 Verified <code>lean -DautoImplicit=false -s 65536</code> exit 0 plus <code>#print axioms</code>
-([propext, Classical.choice, Quot.sound], no <code>sorryAx</code>). Commit <code>dd0afb7e50</code>.</p>
+([propext, Classical.choice, Quot.sound], no <code>sorryAx</code>). Commit <a href="https://github.com/litlfred/qou/commit/dd0afb7e50"><code>dd0afb7e50</code></a>.</p>
 <p>The route recorded above held without modification — the three-factor termwise
 match, no factorials. Total ~120 lines including the <code>colLen</code> / <code>getD</code> lemmas
 for <code>List.replicate k 2 ++ List.replicate m 1</code>.</p>

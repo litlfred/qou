@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <p>Successor to <code>qou-glhi</code>, which delivered edge identities for 27 manifolds at shape-field
 degrees 2–14 and certified 16 of them as <code>ShapedTriangulation.SatisfiesEdgeEquations</code>.</p>
 <h2>The limit, stated exactly</h2>
-<p><code>scripts/gen-gluing-lean.py</code>'s <code>emit_certification</code> unfolds <code>∏ i, …</code> over <code>Fin n</code> with
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/gen-gluing-lean.py"><code>scripts/gen-gluing-lean.py</code></a>'s <code>emit_certification</code> unfolds <code>∏ i, …</code> over <code>Fin n</code> with
 <code>Fin.prod_univ_{two..eight}</code>. <strong>Mathlib provides those and stops at eight.</strong> So every
 manifold with <code>n ≥ 9</code> tetrahedra gets a comment instead of a certification:</p>
 <pre><code>-- 9_35: 9 tetrahedra — no `Fin.prod_univ_9` in Mathlib, so the
@@ -1229,7 +1229,7 @@ manifold with <code>n ≥ 9</code> tetrahedra gets a comment instead of a certif
 for the first two, <code>GeneratedGluingHigh.lean</code> for 10₁₀₀. Only the wrapper is missing.</p>
 <h2>What to do</h2>
 <p><code>Fin.prod_univ_succ</code> iterates to any <code>n</code>; the question is whether the resulting goal still
-reduces under the template's full <code>simp</code>. <strong>Do not assume it does.</strong> <code>glhi</code> recorded three
+reduces under the template's full <code>simp</code>. <strong>Do not assume it does.</strong> <a href="../glhi/"><code>glhi</code></a> recorded three
 separate failures where the mathematics was right and a <em>tactic state</em> was wrong, and two
 of them were exactly about <code>Fin</code>-indexed matrix applications not reducing:</p>
 <ol>
@@ -1245,7 +1245,7 @@ re-deriving cofactors.</p>
 hand. If that works, generalise the emitter; if it does not, the failure at n = 9 is the
 whole finding and 10₁₀₀ at n = 14 will not behave differently.</p>
 <h2>Also worth doing while here</h2>
-<p><strong>Degrees beyond 14 are untested.</strong> <code>glhi</code> predicted a compile-time wall in 7–14 and there
+<p><strong>Degrees beyond 14 are untested.</strong> <a href="../glhi/"><code>glhi</code></a> predicted a compile-time wall in 7–14 and there
 wasn't one — 10₁₀₀ at degree 14, 384 KB, with a 30,193-character cofactor, builds in 131 s.
 It also found that cost tracks the <strong>number</strong> of <code>ring</code> normalisations rather than the size
 of any one, so wide-but-few is cheap. Route 75's reach is the real constraint on what can
@@ -1318,7 +1318,7 @@ non-standard when all 19 were clean. Parse with a multiline regex, not a line gr
 axiom check that cries wolf is as bad as one that stays silent.</li>
 </ul>
 <h3>The bean's second item, restated rather than done</h3>
-<p>"Degrees beyond 14 are untested" — still untested. <code>glhi</code> established that cost tracks the
+<p>"Degrees beyond 14 are untested" — still untested. <a href="../glhi/"><code>glhi</code></a> established that cost tracks the
 number of <code>ring</code> normalisations rather than cofactor size, and nothing found here suggests
 a barrier; the real constraint is Route 75's reach, not Lean's. Worth a separate bean if
 anyone wants the actual ceiling, since two predicted ceilings have now failed to appear.</p>

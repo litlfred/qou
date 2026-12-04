@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:35:57Z">2026-08-08 08:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:16Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced 2026-08-08 on PR #4727. <code>QOU/Eightfold/WeylInvarianceQDeformation.lean</code>
+<p>Surfaced 2026-08-08 on <a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>. <code>QOU/Eightfold/WeylInvarianceQDeformation.lean</code>
 was <strong>red on <code>main</code></strong> (two <code>No goals to be solved</code>) and its headline declaration
 was <code>cartanMatrix_A2 = cartanMatrix_A2 := rfl</code> — a tautology with unused <code>q</code>
 binders — while three <code>.md</code> blocks cited it as proving q-independence. It was
@@ -1236,7 +1236,7 @@ nothing reads it at all. A file can be red indefinitely.</p>
 fires on these — the signal exists and nothing consumes it. Cross-check
 against <code>lean-vacuity-axiom-audit.ts</code>, which keys on <code>: True</code> but (as far as
 this session saw) not on reflexivity-on-a-constant.</li>
-<li><strong>Does it compile at all?</strong> <code>scripts/lean-verify.sh</code> over every
+<li><strong>Does it compile at all?</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a> over every
 un-sidecar'd library file, against the restored <code>lake-cache/qou-&#x3C;slug></code>
 oleans. This session verified 5 Eightfold files in a few minutes each, so a
 full pass is feasible but not free.</li>
@@ -1244,13 +1244,13 @@ full pass is feasible but not free.</li>
 <p>Suggested scope: run (2) first — a red file is strictly worse than a vacuous
 one, and the count is the interesting number. Then (1) as a checker addition
 rather than a one-off sweep, so it does not regress.</p>
-<p>Related: bean <code>qou-8fl1</code> item 3 (<code>Sym2Gate.lean</code> vacuous — compiles, and the
+<p>Related: bean <a href="../qou-8fl1/"><code>qou-8fl1</code></a> item 3 (<code>Sym2Gate.lean</code> vacuous — compiles, and the
 chapter prose already labels it honestly) and item 4 (<code>native_decide</code>,
-discharged on PR #4727).</p>
+discharged on <a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>).</p>
 <hr>
 <h2>RESULT (2026-08-08) — partial sweep landed, tooling fixed</h2>
-<p><strong>The instrument was broken.</strong> <code>scripts/lean-direct-cone.sh</code> could not survey anything:
-its topo-sort does <code>os.walk("QOU")</code> and so never sees the root aggregator <code>lean/QOU.lean</code>
+<p><strong>The instrument was broken.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a> could not survey anything:
+its topo-sort does <code>os.walk("QOU")</code> and so never sees the root aggregator <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>lean/QOU.lean</code></a>
 (a <em>sibling</em> of <code>QOU/</code>, not inside it). <code>ORDER</code> collapsed to <code>["QOU"]</code> and <code>lean</code> ran on
 the ~1000-import aggregator with no deps built. The reported missing
 <code>QuadraticIrrationalBadlyApproximable.olean</code> was <strong>never a red module</strong> — it was never
@@ -1269,8 +1269,8 @@ rate must NOT be extrapolated); the 471 <code>up-to-date</code> modules were <st
 run (freshly verified = 665); per-module logs were lost to a container restart, leaving
 only the TSV's truncated <code>error_head</code>; and one row (<code>Mathlib.HeckeAlgebra</code>) is
 <strong>suspect</strong> — its captured head is a <em>warning</em>, so the confirmed count is 37–38.</p>
-<p>Data + full writeup: <code>docs/audits/2026-08-08-library-lean-red-sweep-partial.md</code> and
-<code>docs/audits/2026-08-08-library-lean-red-sweep.tsv</code> (committed).</p>
+<p>Data + full writeup: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-library-lean-red-sweep-partial.md"><code>docs/audits/2026-08-08-library-lean-red-sweep-partial.md</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-library-lean-red-sweep.tsv"><code>docs/audits/2026-08-08-library-lean-red-sweep.tsv</code></a> (committed).</p>
 <p><strong>Remaining (bean stays open):</strong> confirm/drop the suspect row; finish the 435 unsettled
 modules (cheap now — ~1268 QOU oleans exist); fix the 6 cascade roots first (clears 13 for
 the price of 6); triage the 19 <code>Invalid field</code> cases as ONE class; and close the

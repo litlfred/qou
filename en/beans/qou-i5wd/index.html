@@ -1216,21 +1216,21 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is open</h2>
-<p><code>computations/items_1_2_3_mw_strongforce_anchor_asymmetry.py</code> was swapped from
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/items_1_2_3_mw_strongforce_anchor_asymmetry.py"><code>computations/items_1_2_3_mw_strongforce_anchor_asymmetry.py</code></a> was swapped from
 the truncated literal <code>M_E_MEV = mpf("0.510998950")</code> to the registry import
-<code>from codata_constants import M_E_MEV</code> (PR #4975, commit <code>91fea71f5</code>, one of
+<code>from codata_constants import M_E_MEV</code> (<a href="https://github.com/litlfred/qou/pull/4975">PR #4975</a>, commit <a href="https://github.com/litlfred/qou/commit/91fea71f5"><code>91fea71f5</code></a>, one of
 the 9 m_e sites). The registry value is <code>0.51099895069</code>, so the swap moves any
 m_e-scaled output by <strong>+1.350 ppb</strong> (<code>0.51099895069 / 0.510998950 = 1.000000001350</code>).</p>
 <p><code>M_E_MEV</code> reaches the committed witness at line 145:</p>
 <pre><code class="language-python">"T29_naive_mass_MeV": float(M_E_MEV * abs(tr_T29)),
 </code></pre>
-<p><code>computations/items-1-2-3-mw-strongforce-anchor-asymmetry.witness.json</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/items-1-2-3-mw-strongforce-anchor-asymmetry.witness.json"><code>computations/items-1-2-3-mw-strongforce-anchor-asymmetry.witness.json</code></a>
 currently records</p>
 <pre><code>item_2_strong_force_torus.T29_naive_mass_MeV = 0.6318874949446431
 </code></pre>
 <p>which is the <strong>pre-swap</strong> value. It should shift by +1.350 ppb. The witness is
 therefore genuinely stale on the branch — this is a real gap, not drift.</p>
-<h2>Why it was not closed in PR #4975</h2>
+<h2>Why it was not closed in <a href="https://github.com/litlfred/qou/pull/4975">PR #4975</a></h2>
 <p>The producer cannot run in the prepare-merge sandbox:</p>
 <pre><code>File "computations/markov/markov_trace_for_knot.py", line 83, in &#x3C;module>
     import pyhecke_native as pn

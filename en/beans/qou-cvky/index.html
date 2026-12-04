@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>MEASURED AND FIXED — PR #6940</h2>
-<p>#6864 said the 22 at-risk files were "CANDIDATES, not breakages" and never ran
+<h2>MEASURED AND FIXED — <a href="https://github.com/litlfred/qou/pull/6940">PR #6940</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/6864">#6864</a> said the 22 at-risk files were "CANDIDATES, not breakages" and never ran
 them. Ran them on main (1352b02c29), 19 files, 90 s budget each:</p>
 <pre><code>14  NON-MONOTONE (genuinely broken by the 2026-09-05 ordering ruling)
  3  ok
@@ -1246,19 +1246,19 @@ files whose import carries <code># noqa: E402</code> had calls renamed and impor
 (NameError). Fixed; a call-without-import check now reports 0 mismatches.</p>
 <h2>Left honestly red, deliberately</h2>
 <ul>
-<li><code>audits/word_to_mpfr_template_scale_audit.py</code> line 63 hardcodes
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/word_to_mpfr_template_scale_audit.py"><code>audits/word_to_mpfr_template_scale_audit.py</code></a> line 63 hardcodes
 <code>("0.403767...", "1.29667...")</code> for 3He — PRE-RULING grouped values. Computed
 Borromean: <code>0.0585962...</code> / <code>0.1881786...</code>. It now REACHES the comparison and
 reports a real change where it previously crashed. Updating the baseline is the
-move AGENTS.md forbids; the canonical value is a <code>qou-hu1f</code> question.
+move AGENTS.md forbids; the canonical value is a <a href="../qou-hu1f/"><code>qou-hu1f</code></a> question.
 "PRE-RULING" is measured, not inferred: the snapshot's last commit is
-<code>0aa61d9815</code>, and <code>git merge-base --is-ancestor 7db032fb48 0aa61d9815</code> is
+<a href="https://github.com/litlfred/qou/commit/0aa61d9815"><code>0aa61d9815</code></a>, and <code>git merge-base --is-ancestor 7db032fb48 0aa61d9815</code> is
 FALSE — the word correction landed after it. The failing section is
 <code>_PRODUCTION</code> vs <code>tr_m_atom_zn</code>, which this branch does not touch, so the
 staleness is pre-existing and merely unmasked by the crash going away.</li>
 <li><code>delta_lambda_shape_probe.py</code> unpacks 4 from <code>_constants()</code> which returns 3.
 NOT mine, NOT the regression: <code>git log -S "g8"</code> on <code>mass_binding_dashboard.py</code>
-is empty, so it never returned a 4th value, and #6881 changed only the
+is empty, so it never returned a 4th value, and <a href="https://github.com/litlfred/qou/issues/6881">#6881</a> changed only the
 <code>float()</code> wrappers.</li>
 </ul>
 <p>Three witness files regenerated as producer side-effects were REVERTED, not

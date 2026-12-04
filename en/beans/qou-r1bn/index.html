@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T09:00:00Z">2026-11-15 09:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:57Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,33 +1220,33 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner 2026-11-15 ("work R1"), via coordinator session_01M5GA1LmsEf8tSMxFjMkmnn (tracker #7735).
-Follows stream 6b (draft PR #7825): the polarization dictionary (phi0,phi1) -> [phi1 : lambda phi0]
+<p>Owner 2026-11-15 ("work R1"), via coordinator session_01M5GA1LmsEf8tSMxFjMkmnn (tracker <a href="https://github.com/litlfred/qou/issues/7735">#7735</a>).
+Follows stream 6b (draft <a href="https://github.com/litlfred/qou/pull/7825">PR #7825</a>): the polarization dictionary (phi0,phi1) -> [phi1 : lambda phi0]
 has a free lambda in U(1); the cone carries a U(1) of real structures p -> u p u-bar, u = c j + d k,
 and selects none. The Braden-Northover real structure on Jac(Bring) was the one untested candidate.</p>
 <p>Question: does it induce an antilinear involution on S_p, and does that fix lambda without a choice?</p>
-<p>Branch: claude/r1-braden-northover-real-structure-2026-11-15 (stacked on #7825).
+<p>Branch: claude/r1-braden-northover-real-structure-2026-11-15 (stacked on <a href="https://github.com/litlfred/qou/issues/7825">#7825</a>).
 Audit: docs/audits/2026-11-15-r1-braden-northover-real-structure-on-sp.md
 Lean: QOU/StandardModel/BringRealStructureTransport.lean</p>
 <h2>Result (2026-11-15)</h2>
-<p>Verdict: NO. The Braden-Northover real structure does not fix lambda without a choice. Draft PR #7834, stacked on #7825.</p>
+<p>Verdict: NO. The Braden-Northover real structure does not fix lambda without a choice. Draft <a href="https://github.com/litlfred/qou/pull/7834">PR #7834</a>, stacked on <a href="https://github.com/litlfred/qou/issues/7825">#7825</a>.</p>
 <ol>
 <li>Scope (a): the corpus has no map from Bring's curve B, Jac(B) or H^1(B) to S_p.</li>
 <li>Even with such a map, lambda stays free. Bring's one natural P^1 is P(H^1(E)), where H^1(B) = H^1(E) (x) std.
 <ul>
 <li>Hodge conjugation kappa swaps the Hodge pair. Matched to the chart centres, it becomes the reflection with normal i, which is lambda-invariant.</li>
-<li>kappa.sigma* fixes the Hodge pair, so it lands in the #7825 family. But the circle it selects rotates with the phase of the identification, so arg lambda becomes that phase (moved, not removed).</li>
+<li>kappa.sigma* fixes the Hodge pair, so it lands in the <a href="https://github.com/litlfred/qou/issues/7825">#7825</a> family. But the circle it selects rotates with the phase of the identification, so arg lambda becomes that phase (moved, not removed).</li>
 <li>All 26 real structures c.g of B induce the same map on P(H^1(E)). Only c commutes with S5.
 Lean: BringRealStructureTransport.lean, lean-direct exit 0, no sorryAx (12 declarations).
-The task is answered. The bean stays in-progress until #7834's disposition. No conjecture is closed here.</li>
+The task is answered. The bean stays in-progress until <a href="https://github.com/litlfred/qou/issues/7834">#7834</a>'s disposition. No conjecture is closed here.</li>
 </ul>
 </li>
 </ol>
 <h2>2026-11-21 — restored to the bean mount; core ported to main</h2>
-<p>This bean existed only on PR #7834's branch (<code>beans/</code> moved to the branch mount, issue #7642), so it was copied
-here verbatim from that branch tip <code>bd78f30278</code>. The audit and <code>QOU/StandardModel/BringRealStructureTransport.lean</code>
+<p>This bean existed only on <a href="https://github.com/litlfred/qou/pull/7834">PR #7834</a>'s branch (<code>beans/</code> moved to the branch mount, <a href="https://github.com/litlfred/qou/issues/7642">issue #7642</a>), so it was copied
+here verbatim from that branch tip <a href="https://github.com/litlfred/qou/commit/bd78f30278"><code>bd78f30278</code></a>. The audit and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/BringRealStructureTransport.lean"><code>QOU/StandardModel/BringRealStructureTransport.lean</code></a>
 are cherry-picked (-x) onto <code>claude/port-unowned-leftovers-2026-11-21</code> (thread "Port unowned leftover QOU PRs",
-session <a href="https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr">https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr</a>). #7834 closes only after the owner taps close.</p>
+session <a href="https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr">https://claude.ai/code/session_01Qmmkt91GpCvJB15AZz7wMr</a>). <a href="https://github.com/litlfred/qou/issues/7834">#7834</a> closes only after the owner taps close.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

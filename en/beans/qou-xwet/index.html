@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-15 on the post-merge reorientation pass (PR #4961 landed; this was
+<p>Found 2026-08-15 on the post-merge reorientation pass (<a href="https://github.com/litlfred/qou/pull/4961">PR #4961</a> landed; this was
 surfaced while diagnosing the raw-float64 ratchet's second REGRESSED entry,
 <code>canonical-mass-table-extended</code> 24 -> 26).</p>
 <h2>Two producers, one fixed output path</h2>
@@ -1234,7 +1234,7 @@ subprocess</strong> with a restricted atom set:</p>
 reads it back, projects A &#x3C;= 3 (now the whole file), writes its own
 <code>low-isotope-mass-table.witness.json</code>, and leaves the truncated canonical
 witness on disk. Whoever runs the low-isotope table last wins.</p>
-<p>That is what commit <code>204c5c4e38</code> committed (and <code>708ce844cf</code> before it). Neither
+<p>That is what commit <a href="https://github.com/litlfred/qou/commit/204c5c4e38"><code>204c5c4e38</code></a> committed (and <a href="https://github.com/litlfred/qou/commit/708ce844cf"><code>708ce844cf</code></a> before it). Neither
 commit body mentions the canonical table; both are about the low-isotope one.
 The canonical table silently lost 4He, 5Li, 6Li and 7Li.</p>
 <h2>The consequence: a positional pin over a row set another producer rewrites</h2>
@@ -1294,12 +1294,12 @@ A >= 5 rows come back. Cheap: the committed run records durationMs 597.</li>
 </ol>
 <h2>Do not conflate with the neighbours</h2>
 <ul>
-<li><code>qou-7loj</code> is a <em>different</em> defect in the same file (nucleon rows sourced from
+<li><a href="../qou-7loj/"><code>qou-7loj</code></a> is a <em>different</em> defect in the same file (nucleon rows sourced from
 the deprecated Vol/rho witness, +2.89%). Note the current p row reads
 938.2720894 with err_ppb -0.0029, i.e. CODATA-matching -- so 7loj's specific
 +2.89% symptom is NOT present at HEAD and that bean may itself want re-checking.
 Not closed here: verifying the whole chain is its own job.</li>
-<li><code>qou-5h7z</code> is about <code>low-isotope-mass-table.witness.json</code> being a
+<li><a href="../qou-5h7z/"><code>qou-5h7z</code></a> is about <code>low-isotope-mass-table.witness.json</code> being a
 pre-convention-D artifact. Different file, different problem.</li>
 <li>The raw-float64 24 -> 26 that led me here is a <em>symptom</em>: the five surviving
 rows all have populated err fields (5 rows x 5 fields + 1 floor = 26) whereas
@@ -1343,7 +1343,7 @@ the key does not exist in the committed witness yet)</li>
 <li>resolve or delete the rho_q pin (owner call)</li>
 <li>wire the validator into scripts/precision-gates.sh or an equivalent preflight</li>
 </ol>
-<h2>CORE FIX COMPLETE (2026-08-15, PR #5165)</h2>
+<h2>CORE FIX COMPLETE (2026-08-15, <a href="https://github.com/litlfred/qou/pull/5165">PR #5165</a>)</h2>
 <p>All four items closed except the rho_q owner call.</p>
 <ol>
 <li>DONE  canonical witness regenerated at full DEFAULT_ATOMS -- 5 -> 9 rows,
@@ -1367,7 +1367,7 @@ producer. This HAD to ride here rather than land after -- restoring rows would
 otherwise have pushed it 26 -> 34, i.e. the correctness fix would have deepened
 a red. Causes were three float() downcasts (B_AME table, CODATA reference,
 derived err_* columns) plus paper_hard_floor_ppb as 780.0 rather than 780. The
-err columns now carry float + _str twins per the qou-ftuv shadow rule. Ratchet
+err columns now carry float + _str twins per the <a href="../qou-ftuv/">qou-ftuv</a> shadow rule. Ratchet
 regressions 2 -> 1; only rho-k remains.</p>
 <p>Validator extended to check nuclide identity on KEYED pins too, not only
 positional ones -- otherwise it would verify nothing once this migration

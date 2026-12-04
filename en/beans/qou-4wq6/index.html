@@ -1216,15 +1216,15 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this is untracked</h2>
-<p><code>docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md</code> §6
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md"><code>docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md</code></a> §6
 adjudicated all 29 D-ladder / Borel witnesses and prescribed the fix:</p>
 <blockquote>
 <p>Re-tier them as <strong>scope-(b) closed / ill-posed</strong> rather than scope-(a)
 negative, so the next reader does not read "gate fails, needs more terms" as
 an open lever. That re-tiering is a registry edit and is <strong>not made here</strong>;
-it is tracked on bean <code>qou-qb8e</code>.</p>
+it is tracked on bean <a href="../qou-qb8e/"><code>qou-qb8e</code></a>.</p>
 </blockquote>
-<p>It is <strong>not</strong> tracked on <code>qou-qb8e</code> — that bean is "HH^1 carrier: the MAGNITUDE
+<p>It is <strong>not</strong> tracked on <a href="../qou-qb8e/"><code>qou-qb8e</code></a> — that bean is "HH^1 carrier: the MAGNITUDE
 channel", a different object. So the prescribed edit has no owner. Verified
 2026-08-21: no bean mentions "ill-posed" or "re-tier"; no registry carries the
 tier for these 11.</p>
@@ -1247,10 +1247,10 @@ flagging all 11 self-stale and inviting re-runs that cannot change a number
 (a) a registry/ledger row that names the 11 and points at §6, no producer edit,
 no drift; (b) producer docstring headers, accepting the drift, re-running each
 (these are k&#x3C;=21 exact-rational probes, cheap); (c) leave as-is and rely on §6.</p>
-<p>Recommend (a). Four of the 11 came from my own arc (PRs #3818, #3857), whose
-audit docs were corrected in #5347 — the witness layer is the remaining half.</p>
+<p>Recommend (a). Four of the 11 came from my own arc (<a href="https://github.com/litlfred/qou/pull/3818">PRs #3818</a>, <a href="https://github.com/litlfred/qou/issues/3857">#3857</a>), whose
+audit docs were corrected in <a href="https://github.com/litlfred/qou/issues/5347">#5347</a> — the witness layer is the remaining half.</p>
 <h2>RESOLVED 2026-08-21 — option (a) executed</h2>
-<p>Ledger row landed in <code>docs/coordination/1ppq-qbeta.md</code>:</p>
+<p>Ledger row landed in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>:</p>
 <ol>
 <li>New §"Resummation arm — CLOSED (the D-ladder is convergent)", placed
 immediately <strong>before</strong> §"Open probes (current queue)" so it is read before
@@ -1259,7 +1259,7 @@ states why their recorded failures are not obstructions, and carries the
 do-not-widen boundaries (6 arithmetic witnesses unaffected;
 extension-singularity's k=31 data stands; deformed-meridian / odd-channel
 Stokes not assessed; Phi_b genuinely resurgent, only D(u) is not).</li>
-<li>Correction banner on the 2026-07-17 (PR #3818) sessions-log entry, which
+<li>Correction banner on the 2026-07-17 (<a href="https://github.com/litlfred/qou/pull/3818">PR #3818</a>) sessions-log entry, which
 stated its results "conditional on the triple-confirmed divergence class"
 and framed A ~ 0.236 as a lever awaiting ORD-63 — both now scoped.</li>
 </ol>

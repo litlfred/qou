@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T08:12:14Z">2026-11-20 08:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:02Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Epic <code>qou-dxbw</code> and all eight child features give their counts (1803 carriers, 1336 uninstantiated, per-cluster tables, "Top Priority" lists) as coming from:</p>
+<p>Epic <a href="../qou-dxbw/"><code>qou-dxbw</code></a> and all eight child features give their counts (1803 carriers, 1336 uninstantiated, per-cluster tables, "Top Priority" lists) as coming from:</p>
 <ul>
-<li><code>computations/audits/lean_axiom_field_and_mathlib_gap_audit.py</code></li>
-<li><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lean_axiom_field_and_mathlib_gap_audit.py"><code>computations/audits/lean_axiom_field_and_mathlib_gap_audit.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json"><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></a></li>
 </ul>
-<p><strong>Measured 2026-11-20 on main <code>917b69399</code>:</strong> neither file exists. <code>git ls-remote origin</code> shows no branch with a matching name. A grep of <code>computations/</code>, <code>scripts/</code> and <code>docs/</code> finds no other reference.</p>
-<p><strong>Consequence.</strong> The counts cannot be reproduced. "Rank features by which axiom-fields each would discharge" cannot be re-measured. At least one classification looks wrong: <code>SkewStandardYoungTableau</code> is listed TOY_ONLY with 27 consumers, but it is a data structure with genuine counted inhabitants (see the <code>qou-ltwg</code> note).</p>
-<p><strong>Next honest step.</strong> Find the session that produced the epic (created 2026-11-19 08:19Z) and recover the script. Failing that, rewrite it with an explicit definition of "instantiated" that a reviewer can check. A carrier counts as instantiated when an <code>instance</code> or a term of the structure type exists anywhere in the Lean tree, not only in the same file. Also run the existing <code>folio/pipeline/lean-vacuity-axiom-audit.ts</code> and compare.</p>
-<h2>2026-11-20 — rewritten (PR #8571, W7 session_01VQDpPfKSC33hwjyKMw3EHV)</h2>
+<p><strong>Measured 2026-11-20 on main <a href="https://github.com/litlfred/qou/commit/917b69399"><code>917b69399</code></a>:</strong> neither file exists. <code>git ls-remote origin</code> shows no branch with a matching name. A grep of <code>computations/</code>, <code>scripts/</code> and <code>docs/</code> finds no other reference.</p>
+<p><strong>Consequence.</strong> The counts cannot be reproduced. "Rank features by which axiom-fields each would discharge" cannot be re-measured. At least one classification looks wrong: <code>SkewStandardYoungTableau</code> is listed TOY_ONLY with 27 consumers, but it is a data structure with genuine counted inhabitants (see the <a href="../qou-ltwg/"><code>qou-ltwg</code></a> note).</p>
+<p><strong>Next honest step.</strong> Find the session that produced the epic (created 2026-11-19 08:19Z) and recover the script. Failing that, rewrite it with an explicit definition of "instantiated" that a reviewer can check. A carrier counts as instantiated when an <code>instance</code> or a term of the structure type exists anywhere in the Lean tree, not only in the same file. Also run the existing <a href="https://github.com/litlfred/qou/blob/HEAD/folio/pipeline/lean-vacuity-axiom-audit.ts"><code>folio/pipeline/lean-vacuity-axiom-audit.ts</code></a> and compare.</p>
+<h2>2026-11-20 — rewritten (<a href="https://github.com/litlfred/qou/pull/8571">PR #8571</a>, W7 session_01VQDpPfKSC33hwjyKMw3EHV)</h2>
 <p>The scanner is rewritten at the cited path, with explicit definitions and a 4-case <code>--selftest</code> calibration. Result: 1560 carriers, 1040 uninhabited, 3 toy-only, 517 inhabited. This does not match the epic's 1803 / 1336, because the epic's definitions could not be recovered.</p>
 <p><strong>Still open:</strong> no satisfiability verdict. Parameter bundles (<code>HeckeParams</code>, 354 consumers) top the ranking even though they are trivially inhabitable. The bean stays in-progress until a per-carrier agent verdict separates hypotheses from axiom-fields.</p>
-<h2>2026-11-20T21:28:46Z — the 21 VACUOUS triage carriers worked (PRs #8691 part A, #8690 part B)</h2>
+<h2>2026-11-20T21:28:46Z — the 21 VACUOUS triage carriers worked (<a href="https://github.com/litlfred/qou/pull/8691">PRs #8691</a> part A, <a href="https://github.com/litlfred/qou/issues/8690">#8690</a> part B)</h2>
 <p>Owner instruction: repair, don't close or delete. Part A: 4 encode the claim, 2 partial, 5 GAP.
-Part B: 0 full, 8 partial/GAP, DiscreteVortex left to main's #8180 repair. Residuals: qou-k7ra,
-qou-k7rb. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 still open).</p>
+Part B: 0 full, 8 partial/GAP, DiscreteVortex left to main's <a href="https://github.com/litlfred/qou/issues/8180">#8180</a> repair. Residuals: <a href="../qou-k7ra/">qou-k7ra</a>,
+<a href="../qou-k7rb/">qou-k7rb</a>. Bean stays in-progress (per-carrier verdicts for the rest of the 1007 still open).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <code>qou-w3yy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <a href="../qou-w3yy/"><code>qou-w3yy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <code>qou-w3yy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-w3yy/">EPIC: bean tracker hygiene — off-vocabulary statuses, broken parents, and an 83% orphan rate</a> <a href="../qou-w3yy/"><code>qou-w3yy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T10:51:41Z">2026-09-26 10:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:08:08Z">2026-09-26 11:08 UTC</time></td></tr>
     </tbody></table>
@@ -1236,7 +1236,7 @@ details.bb-more > .bb-log-list {
 them. Reproduce with <code>beans check</code>.</p>
 <h2>Why it matters for the epic/story work</h2>
 <p>These are beans that WERE organised and lost their parent. So the 83% orphan rate
-in sibling <code>qou-63fo</code> is not purely "never parented" — some fraction is
+in sibling <a href="../qou-63fo/"><code>qou-63fo</code></a> is not purely "never parented" — some fraction is
 "parented, then orphaned by a deletion that took no children with it". Any
 hierarchy work should fix these first, because they are the cases where the
 intended grouping is known and only the target is missing.</p>
@@ -1260,7 +1260,7 @@ bare, while the beans carry the <code>qou-</code> prefix.</p>
 </li>
 <li>
 <p><strong>And the real blocker, which is a TYPE constraint, not a link at all.</strong>
-Re-pointing to <code>qou-0yqu</code> still failed:</p>
+Re-pointing to <a href="../qou-0yqu/"><code>qou-0yqu</code></a> still failed:</p>
 <pre><code>Error: task beans can only have milestone, epic, or feature as parent, not task
 </code></pre>
 <p>Both parents were <code>type: task</code>. The CLI forbids task→task parenting, so the
@@ -1273,7 +1273,7 @@ reports identically to one pointing at nothing. That is a detector wording
 problem in the upstream CLI, and it is the reusable lesson here — the same
 shape as the taxonomy's row 30, a message that conflates two structural facts.</p>
 <h2>The fix, applied</h2>
-<p><code>qou-0yqu</code> → <code>feature</code> (it has <strong>11</strong> children) and <code>qou-krvm</code> → <code>feature</code>
+<p><a href="../qou-0yqu/"><code>qou-0yqu</code></a> → <code>feature</code> (it has <strong>11</strong> children) and <a href="../qou-krvm/"><code>qou-krvm</code></a> → <code>feature</code>
 (<strong>2</strong> children). A bean with eleven children is a story, not a task, so the
 promotion is the semantically right move and not merely a constraint dodge. Then
 all 13 children re-pointed to the prefixed IDs.</p>

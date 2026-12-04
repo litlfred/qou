@@ -1294,7 +1294,7 @@ backwards here. Running the producer names the site the witness could not:</p>
 <pre><code>NEW files building mpf before precision is raised
   literal=1  expr=0   computations/audits/y_lambda_two_row_cap_gate.py
 </code></pre>
-<p>That file landed <strong>today</strong> (<code>25e8f8c1d9</code>, "assert the convention-D two-row cap at
+<p>That file landed <strong>today</strong> (<a href="https://github.com/litlfred/qou/commit/25e8f8c1d9"><code>25e8f8c1d9</code></a>, "assert the convention-D two-row cap at
 the TABLE"), after the witness was committed. <code>CAP_RATIO_MAX = mp.mpf("1e-30")</code>
 sits at module scope on line 47 while <code>mp.mp.dps = 60</code> is set on line 134 inside
 <code>main()</code> — so the threshold is built at mpmath's default 15 dps and every
@@ -1336,7 +1336,7 @@ witnesses and again with them:</p>
 <td><strong>1749</strong></td>
 </tr>
 <tr>
-<td>with my four <code>1j39</code> stamps</td>
+<td>with my four <a href="../1j39/"><code>1j39</code></a> stamps</td>
 <td><strong>171</strong></td>
 <td>1749</td>
 </tr>
@@ -1346,7 +1346,7 @@ witnesses and again with them:</p>
 <li><strong><code>proton-pin</code> 1745 → 1749 is genuine pre-existing drift</strong> — present without
 any change of mine.</li>
 <li><strong><code>canonical</code> 167 → 171 is entirely my own</strong>: the four <code>q0Value</code> keys the
-<code>1j39</code> stamp added in this same branch each register as a canonical-class
+<a href="../1j39/"><code>1j39</code></a> stamp added in this same branch each register as a canonical-class
 entry.</li>
 </ul>
 <p>A reader diffing this witness after both changes landed would see <code>+4</code> twice and
@@ -1366,18 +1366,18 @@ bean guessed this correctly.</li>
 AGENTS.md §3 exists to catch: I wrote the resolution into the body and never
 changed <code>status:</code>. A reader running <code>beans list</code> saw an open item; a reader
 opening the file saw a closed one. Both halves are required and I did one.</p>
-<p>The work itself is done and merged (#5899, and <code>ad65db8d49</code> for the
+<p>The work itself is done and merged (<a href="https://github.com/litlfred/qou/issues/5899">#5899</a>, and <a href="https://github.com/litlfred/qou/commit/ad65db8d49"><code>ad65db8d49</code></a> for the
 <code>y_lambda</code> half — see below). Flipping to <code>completed</code> now.</p>
 <h3>Cross-reference, and a duplicate of mine</h3>
-<p>A sibling filed <strong><code>qou-6gdb</code></strong> for the same <code>docs/audits</code> float64 finding at
-15:50, before my <code>qou-f64d</code> at ~18:00 — so <strong><code>qou-f64d</code> duplicates it</strong>. Theirs
+<p>A sibling filed <strong><a href="../qou-6gdb/"><code>qou-6gdb</code></a></strong> for the same <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a> float64 finding at
+15:50, before my <a href="../qou-f64d/"><code>qou-f64d</code></a> at ~18:00 — so <strong><a href="../qou-f64d/"><code>qou-f64d</code></a> duplicates it</strong>. Theirs
 is now <code>scrapped</code> with the note <em>"Nothing to merge. The gate is green on main
 via their fix"</em>, i.e. they saw mine land and stood down. The coordination
 worked; the duplicate bean is the cost of my not grepping <code>.beans/</code> for the
 finding before filing. That is corpus-grep path 6, which I did not run.</p>
-<p>Their bean also records, accurately, that my <code>qou-stlw</code> <em>"landed only an audit
+<p>Their bean also records, accurately, that my <a href="./"><code>qou-stlw</code></a> <em>"landed only an audit
 doc"</em> on the <code>y_lambda</code> half — correct: I dropped my code fix mid-rebase in
-favour of theirs (<code>ad65db8d49</code>), which is what main carries.</p>
+favour of theirs (<a href="https://github.com/litlfred/qou/commit/ad65db8d49"><code>ad65db8d49</code></a>), which is what main carries.</p>
 
 
 </section>

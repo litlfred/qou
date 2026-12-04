@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kebu/">T2b: derive per-strand twist multisets from framed braid words</a> <code>qou-kebu</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kebu/">T2b: derive per-strand twist multisets from framed braid words</a> <a href="../qou-kebu/"><code>qou-kebu</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Child of <code>qou-q377</code> (hypercharge Y second invariant). PR #4561 /
+<p>Child of <a href="../qou-q377/"><code>qou-q377</code></a> (hypercharge Y second invariant). <a href="https://github.com/litlfred/qou/pull/4561">PR #4561</a> /
 <code>claude/hypercharge-twist-derivation-2026-08-02</code>.</p>
 <h2>What was closed (derived, Lean sorry-free)</h2>
 <p>The candidate <code>Y = 2(totalTwist/3 − I₃)</code> is a function of the <strong>total
@@ -1272,8 +1272,8 @@ and <code>conj:sm-hypercharge-invariant</code> stays open.</p>
 <p>"A separating constraint must see the PER-STRAND assignment -- i.e. the
 braid word / colour structure of item 1. That is the whole gap."</p>
 </blockquote>
-<p>Component-constancy (bean qou-kebu,
-<code>QOU/StandardModel/ComponentFraming.lean</code>) is such a constraint. It is
+<p>Component-constancy (bean <a href="../qou-kebu/">qou-kebu</a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ComponentFraming.lean"><code>QOU/StandardModel/ComponentFraming.lean</code></a>) is such a constraint. It is
 sensitive to the multiset's SHAPE, where Y, the Z6 condition and bar-negation
 are all total-only -- so it can see what they provably cannot. Tested against
 this bean's own 1.2.2.1 residual, it separates one ambiguous pair and is blind
@@ -1355,7 +1355,7 @@ available, and a transitive pi would have KILLED it. That the corpus assigns
 quarks to the 3-component Borromean braid is what makes the battery's u-answer
 survivable at all -- a nontrivial cross-check that passes.</p>
 <h2>d closed -- CONDITIONALLY, and the condition is named (2026-08-17)</h2>
-<p><code>QOU/StandardModel/SignCoherentTwist.lean</code> -- lean-direct exit 0, no sorry /
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/SignCoherentTwist.lean"><code>QOU/StandardModel/SignCoherentTwist.lean</code></a> -- lean-direct exit 0, no sorry /
 axiom / native_decide, #print axioms standard-Mathlib only.</p>
 <p>Component-constancy is PROVABLY blind to d (both survivors have shape (2,1)),
 so separating d needs a constraint on which VALUE sits where. Exactly one
@@ -1400,7 +1400,7 @@ That is a real, well-posed target and it is NOT done here.</p>
 <h2>UPGRADE: sign-coherence is a NORMAL FORM, not an import (2026-08-17)</h2>
 <p>The section above labelled sign-coherence a Bilson-Thompson convention and said
 the well-posed upgrade was deriving it. A sibling branch
-(claude/agent-discussions-queue-gibk4e, bean qou-pkf3, commit 97d45b51ca) landed
+(claude/agent-discussions-queue-gibk4e, bean <a href="../qou-pkf3/">qou-pkf3</a>, commit 97d45b51ca) landed
 the missing half hours later:</p>
 <blockquote>
 <p>"On the defining representation the twist axiom forces theta_V = q^{1/2} . id_V"
@@ -1446,7 +1446,7 @@ as the same state, not a borrowed rule about helon signs.</p>
 nu = {0,0,0}, the same answer ComponentFraming.nu_framing_is_zero DERIVES from
 "leptons are knots". Two routes, agreeing.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-kebu</code> (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead
+<p>Duplicate of <a href="../qou-kebu/"><code>qou-kebu</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead
 Content is untouched; only this work item is closed.</p>
 
 

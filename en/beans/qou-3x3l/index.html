@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Surfaced by the q0-anchor refresh on claude/q0-anchor-flip-tranche-2026-08-19.
-Context and the systemic half of the finding: qou-kn46.
+Context and the systemic half of the finding: <a href="../qou-kn46/">qou-kn46</a>.
 Two of the original five were fixed inline (commit bd5a3dc31); these three
 need real refactors and were deliberately left, not silenced. No baseline
 was widened.</p>
@@ -1277,7 +1277,7 @@ diverging at digit 17. Caught by testing <code>Decimal(float(s)) == Decimal(s)</
 on every long decimal string in the witness. <strong>Run that test after any
 float64 -> mpmath conversion</strong>; a conversion that reaches an mpmath API with a
 float argument produces output that looks fixed and is not.</p>
-<p>That test also has the int-vs-float blindness qou-kn46 describes: it flagged
+<p>That test also has the int-vs-float blindness <a href="../qou-kn46/">qou-kn46</a> describes: it flagged
 9 toffoli + 10 six-term values that are exact dyadic rationals at q=1
 (0.5, 0.375, 1.125, 2.625) and exact T(T+1)/A ratios (0.75). Genuine values,
 not padding.</p>

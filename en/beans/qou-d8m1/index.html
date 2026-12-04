@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up left by <code>qou-6ome</code> and <code>qou-mt7r</code>.</p>
+<p>Follow-up left by <a href="../qou-6ome/"><code>qou-6ome</code></a> and <a href="../qou-mt7r/"><code>qou-mt7r</code></a>.</p>
 <h2>The gap</h2>
-<p>The §7c split (<code>qou-6ome</code>) gave the library two layers:</p>
+<p>The §7c split (<a href="../qou-6ome/"><code>qou-6ome</code></a>) gave the library two layers:</p>
 <table>
 <thead>
 <tr>
@@ -1236,12 +1236,12 @@ details.bb-more > .bb-log-list {
 </tr>
 </tbody>
 </table>
-<p>Nothing relates them. Same defect <code>qou-mt7r</code> just closed for the
+<p>Nothing relates them. Same defect <a href="../qou-mt7r/"><code>qou-mt7r</code></a> just closed for the
 <code>MarkovTraceContext</code> family: the archimedean layer's values are free of the
 categorical layer's, so <code>field_ge_one</code> and <code>not_root_of_unity</code> constrain a real
 function unconnected to this universe's substrate parameter.</p>
-<h2>Why this half is EASIER than qou-mt7r, and the reason matters</h2>
-<p>In <code>qou-mt7r</code> the coefficient ring <code>R</code> is an opaque <code>CommRing</code>, so
+<h2>Why this half is EASIER than <a href="../qou-mt7r/">qou-mt7r</a>, and the reason matters</h2>
+<p>In <a href="../qou-mt7r/"><code>qou-mt7r</code></a> the coefficient ring <code>R</code> is an opaque <code>CommRing</code>, so
 <code>eval : R →+* ℝ</code> had to be <strong>assumed</strong> — see
 <code>QOU/Shared/ArchimedeanEval.lean</code>, which says so and machine-checks how little
 an instance costs (<code>ofRingHom</code>).</p>
@@ -1249,7 +1249,7 @@ an instance costs (<code>ofRingHom</code>).</p>
 constructible ring hom</strong>, not a hypothesis. So this side can carry a real
 <code>ι : R_q →+* ℝ, q ↦ q₀</code> and derive <code>ArchimedeanSubstrateField.field := ι ∘ sp.field</code>
 rather than positing coherence.</p>
-<p>That makes it a genuinely stronger fix than the one <code>qou-mt7r</code> could manage,
+<p>That makes it a genuinely stronger fix than the one <a href="../qou-mt7r/"><code>qou-mt7r</code></a> could manage,
 and it is the reason not to copy that file wholesale.</p>
 <h2>Do not build a second mechanism</h2>
 <p>Both sides want the same thing and it is not a new abstraction: it is
@@ -1261,10 +1261,10 @@ ground ring; τ is a functor from the braided category. Do not let the first
 being available read as progress on the second.</p>
 <h2>Blast radius, not yet measured</h2>
 <p>20 library modules carry <code>ArchimedeanSubstrateField</code>. Whether the tie belongs on
-that structure or on a mixin (as <code>qou-mt7r</code> chose, to spare 12 pre-archimedean
+that structure or on a mixin (as <a href="../qou-mt7r/"><code>qou-mt7r</code></a> chose, to spare 12 pre-archimedean
 descendants) needs the same parent-first check before costing it.</p>
 <h2>Summary of Changes — 2026-08-24</h2>
-<p><code>QOU/Archimedean/GroundRingEval.lean</code> (commit <code>32e0d2f12a6</code>). The prediction in
+<p><code>QOU/Archimedean/GroundRingEval.lean</code> (commit <a href="https://github.com/litlfred/qou/commit/32e0d2f12a6"><code>32e0d2f12a6</code></a>). The prediction in
 this bean held: ι is <strong>constructible</strong> here, so nothing is assumed.</p>
 <table>
 <thead>
@@ -1314,13 +1314,13 @@ tie the type did not carry. Corrected in place: the bare structure is now
 documented as independent by construction, and points at
 <code>ArchimedeanRealisation</code> for the specialisation the prose meant. A stale "all
 four fields are unchanged" went with it — <code>field_pos</code> became a theorem under
-<code>qou-6ome</code>, so there are three.</p>
+<a href="../qou-6ome/"><code>qou-6ome</code></a>, so there are three.</p>
 <h3><code>q0 : ℝˣ</code>, not a real with a side condition</h3>
 <p>The indeterminate is invertible in <code>ℤ[q, q⁻¹]</code>, so any evaluation must send it
 to a unit. Taking <code>ℝˣ</code> is not a convenience: a plain real with <code>q0 ≠ 0</code> would
 need the inverse rebuilt at every use, and over a general codomain nonzero
 would not even suffice. Same distinction <code>CategoricalQExtDeriv</code> hit under
-<code>qou-u87j</code>.</p>
+<a href="../qou-u87j/"><code>qou-u87j</code></a>.</p>
 <h3>Residue — what is still assumed, and correctly</h3>
 <ul>
 <li><strong>The order axioms.</strong> <code>1 ≤ q0^n</code> and "not a root of unity" are archimedean
@@ -1344,7 +1344,7 @@ duplicate decls @57  exit 0
 </code></pre>
 <p>One process note worth keeping: the first gate run in this container reported a
 plausible-looking failure that was actually <code>exit 2</code>, module-not-found — the
-folio-assistant checkout predated the #132 merge and <code>>/dev/null 2>&#x26;1</code> hid the
+folio-assistant checkout predated the <a href="https://github.com/litlfred/qou/issues/132">#132</a> merge and <code>>/dev/null 2>&#x26;1</code> hid the
 reason. Third time this shape has bitten in this arc: a tool that returns a
 status without examining anything is indistinguishable from one that did.</p>
 

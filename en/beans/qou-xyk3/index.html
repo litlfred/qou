@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T21:29:14Z">2026-08-29 21:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T10:40:00Z">2026-10-10 10:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-x5mi. Found while trying to declare <code>q0Anchor: comparison</code> on it.
+<p>Parent: <a href="../qou-x5mi/">qou-x5mi</a>. Found while trying to declare <code>q0Anchor: comparison</code> on it.
 Independent of the environment hazard that bean records — this one fails in ANY
 environment and is a defect on main.</p>
 <h2>The failure</h2>
@@ -1245,7 +1245,7 @@ deliberately, <code>extract_empirical_ladder(Q0_MUON)</code> at :328 alongside t
 proton leg) cannot be landed, because a producer-side declaration only
 reaches the witness through a re-run;</li>
 <li>whatever is currently in
-<code>computations/probes/qbeta-ck-qholonomic-recurrence-test.witness.json</code> is the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-ck-qholonomic-recurrence-test.witness.json"><code>computations/probes/qbeta-ck-qholonomic-recurrence-test.witness.json</code></a> is the
 last output of a version that ran, and nothing on main reproduces it.</li>
 </ul>
 <h2>Not diagnosed</h2>
@@ -1260,7 +1260,7 @@ value under the current state and the producer should say so.</p>
 <p>FIXED 2026-09-05 (session fervent-noether). The crash is resolved: <code>mp.mpf(None)</code>
 at the extended-ck cross-check now guarded. When
 <code>qbeta-decay-sdp-extended-ck.witness.json</code> carries null <code>c_k_extracted_50dps</code>
-(float64-drained per qou-p77d / df84635376, and the ladder is convention-C /
+(float64-drained per <a href="../qou-p77d/">qou-p77d</a> / df84635376, and the ladder is convention-C /
 cds1-gated so it must NOT be repopulated), the gate is recorded as <strong>skipped</strong>
 (a new <code>skip()</code> helper; <code>allPassed</code> excludes skips) rather than crashing. Probe
 now runs to completion (exit 0).</p>
@@ -1271,19 +1271,19 @@ now runs to completion (exit 0).</p>
 a pre-breakage snapshot. Regenerating it honestly flips <code>allPassed</code> to false and
 surfaces THREE pre-existing failures — <code>muon_c3_matches_N3_witness</code> computes
 c_3 ≈ <strong>-974</strong> vs expected -2.02, plus the two downstream c3 gates. That is the
-cds1 convention-gate / <strong>qou-v6wz</strong> c3 breakage, NOT caused by this crash-fix and
+cds1 convention-gate / <strong><a href="../qou-v6wz/">qou-v6wz</a></strong> c3 breakage, NOT caused by this crash-fix and
 NOT laundered here. The probe now honestly reports it instead of hiding it behind
 a crash + a stale-green witness.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The crash fix landed (3277607d39) and the probe runs. Its "NEGATIVE (scope-(a))" verdict is not supported on main: the empirical ladder it tests is the broken C-frame ladder (c_3 ≈ −974, qou-v6wz), and the verdict text is a hardcoded string that disagrees with the numbers printed above it.</p>
-<p>Evidence: <code>3277607d39</code> is on main. <code>qbeta_ck_qholonomic_recurrence_test.py:337</code> guards the null <code>c_k</code> with <code>skip()</code>. Re-ran: exit 0, 0.3 s, witness numerics identical (only metadata changed). Residual defects found (see Cross-cluster): the probe exits 0 while <code>allPassed false</code> (3 failing: <code>muon_c3_matches_N3_witness</code> computed −974.07 vs −2.02, <code>c3_cross_anchor_swing_near_2p4pct</code>, <code>caveat_residuals_below_AME_extraction_noise_floor</code>). Its printed VERDICT prose is hardcoded (lines 471–475: "100-280%", "c_4 prediction +7.4 to +7.5") and contradicts its own computed output (c_4 prediction 1507.4, empirical c_k+2 = −114130).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The crash fix landed (3277607d39) and the probe runs. Its "NEGATIVE (scope-(a))" verdict is not supported on main: the empirical ladder it tests is the broken C-frame ladder (c_3 ≈ −974, <a href="../qou-v6wz/">qou-v6wz</a>), and the verdict text is a hardcoded string that disagrees with the numbers printed above it.</p>
+<p>Evidence: <a href="https://github.com/litlfred/qou/commit/3277607d39"><code>3277607d39</code></a> is on main. <code>qbeta_ck_qholonomic_recurrence_test.py:337</code> guards the null <code>c_k</code> with <code>skip()</code>. Re-ran: exit 0, 0.3 s, witness numerics identical (only metadata changed). Residual defects found (see Cross-cluster): the probe exits 0 while <code>allPassed false</code> (3 failing: <code>muon_c3_matches_N3_witness</code> computed −974.07 vs −2.02, <code>c3_cross_anchor_swing_near_2p4pct</code>, <code>caveat_residuals_below_AME_extraction_noise_floor</code>). Its printed VERDICT prose is hardcoded (lines 471–475: "100-280%", "c_4 prediction +7.4 to +7.5") and contradicts its own computed output (c_4 prediction 1507.4, empirical c_k+2 = −114130).</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
-<p><strong>Cause R1 — a convention-D input read with convention-C formulas.</strong> <code>computations/q-beta-operator-valued-N3.witness.json</code> (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. <code>qbeta_decay_sdp_full_ck.py</code>, <code>qbeta_decay_sdp_extended_ck.py</code> and <code>probes/qbeta_ck_qholonomic_recurrence_test.py</code> extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per <code>qou-8ofm</code>/<code>qou-frch</code>, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <a href="../qou-avtq/"><code>qou-avtq</code></a> sweep flags)</h2>
+<p><strong>Cause R1 — a convention-D input read with convention-C formulas.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-beta-operator-valued-N3.witness.json"><code>computations/q-beta-operator-valued-N3.witness.json</code></a> (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. <code>qbeta_decay_sdp_full_ck.py</code>, <code>qbeta_decay_sdp_extended_ck.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_ck_qholonomic_recurrence_test.py"><code>probes/qbeta_ck_qholonomic_recurrence_test.py</code></a> extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per <a href="../qou-8ofm/"><code>qou-8ofm</code></a>/<a href="../qou-frch/"><code>qou-frch</code></a>, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.</p>
 <p><strong>Consequence here.</strong> The probe's input ladder is the R1 artifact, so its "NEGATIVE (scope-(a))" kill is <strong>inconclusive</strong>, not a negative. Re-run reproduces 3 FAILs, <code>main()</code> returns 0 unconditionally (<code>:627</code>), and the verdict paragraph is hardcoded (<code>:466-480</code>, says "+7.4" where the probe prints 1507.4).</p>
 <p><strong>Open code step (needs owner OK):</strong> exit non-zero when <code>allPassed</code> is false and compute the verdict text.</p>
-<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<p>Checked read-only against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/aa914b606a"><code>aa914b606a</code></a>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
 
 
 </section>

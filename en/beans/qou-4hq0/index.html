@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v8t7/">ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)&lt;=0</a> <code>qou-v8t7</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v8t7/">ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)&lt;=0</a> <a href="../qou-v8t7/"><code>qou-v8t7</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v8t7/">ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)&lt;=0</a> <code>qou-v8t7</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v8t7/">ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)&lt;=0</a> <a href="../qou-v8t7/"><code>qou-v8t7</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-25T03:30:08Z">2026-07-25 03:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-07T10:25:25Z">2026-09-07 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,16 +1220,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>A1 — exact T3 evaluation: ELIMINATED (route #12, 2026-07-25 agent). No closed form for T3=Σ(dim)²χ(σ₃) / cov=Σ(dim)³ω₃ (OEIS-absent, not P-recursive, no product/hypergeometric hit; no manifestly-negative form). PRECISE REASON = the dim²→dim³ threshold: Σ(dim)²·ω₃=0 EXACTLY (closed, Plancherel expectation of shifted-symmetric ω₃, IO Prop 5.1) but Σ(dim)³·ω₃=cov carries one extra dim (=χ(e), NOT shifted-symmetric) ⇒ non-holonomic; even envelope Σdim³=10,64,596,… has no closed form. UNIFIES with A5 (genus): both fail because the extra dim ∉ shifted-symmetric algebra A. Missing tool = non-shifted-symmetric dimension-functional expansion (dim/ln-dim vs Plancherel: Vershik-Kerov ln-dim, Schur-measure, hook-content) — NOT character machinery. This also sharpens A2 (leading term Cov(ln f,ω₃) needs ln-dim expansion). Audit: 2026-07-25-covariance-kernel-A1-eliminated-dim-threshold.md</p>
+<p>A1 — exact T3 evaluation: ELIMINATED (route <a href="https://github.com/litlfred/qou/issues/12">#12</a>, 2026-07-25 agent). No closed form for T3=Σ(dim)²χ(σ₃) / cov=Σ(dim)³ω₃ (OEIS-absent, not P-recursive, no product/hypergeometric hit; no manifestly-negative form). PRECISE REASON = the dim²→dim³ threshold: Σ(dim)²·ω₃=0 EXACTLY (closed, Plancherel expectation of shifted-symmetric ω₃, IO Prop 5.1) but Σ(dim)³·ω₃=cov carries one extra dim (=χ(e), NOT shifted-symmetric) ⇒ non-holonomic; even envelope Σdim³=10,64,596,… has no closed form. UNIFIES with A5 (genus): both fail because the extra dim ∉ shifted-symmetric algebra A. Missing tool = non-shifted-symmetric dimension-functional expansion (dim/ln-dim vs Plancherel: Vershik-Kerov ln-dim, Schur-measure, hook-content) — NOT character machinery. This also sharpens A2 (leading term Cov(ln f,ω₃) needs ln-dim expansion). Audit: 2026-07-25-covariance-kernel-A1-eliminated-dim-threshold.md</p>
 <hr>
-<h2>2026-09-07 cross-ref (<code>qou-igjo</code>, merged #7046)</h2>
+<h2>2026-09-07 cross-ref (<a href="../qou-igjo/"><code>qou-igjo</code></a>, merged <a href="https://github.com/litlfred/qou/issues/7046">#7046</a>)</h2>
 <p>This bean names the missing tool as a <em>non-shifted-symmetric dimension-functional
 (ln-dim) expansion</em>. The obvious candidate — expanding <code>ln f</code> in the Kerov modes
 <code>Σ_p</code> — is now measured and <strong>will not terminate</strong>: the share of <code>Var_P(ln f)</code>
 carried by the low single-cycle modes falls from 20.8% (k=12) to 12.4% (k=52).
 The class basis explains it: the single-cycle classes are k−1 of the p(k)
 orthonormal directions of L²(Plancherel_k). Detail and the two related exact
-facts are on <code>qou-r91v</code>.</p>
+facts are on <a href="../qou-r91v/"><code>qou-r91v</code></a>.</p>
 <p>Also: the dim²→dim³ threshold recorded here was re-derived independently in that
 PR's probe docstring (<code>Σf</code> involutions / <code>Σf²</code> = k! via RSK / <code>Σf³</code> no closed
 form) without crediting this bean, because I did not find it first. The finding

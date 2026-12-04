@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of qou-p8lx after re-measuring the <code>q0 constant staleness</code> gate on
+<p>Split out of <a href="../qou-p8lx/">qou-p8lx</a> after re-measuring the <code>q0 constant staleness</code> gate on
 main (2026-08-23). The gate flags 6 witnesses in the muon basin; they are NOT
 one backlog.</p>
-<p>CONSISTENT — valid as recorded, part of the GATED bulk migration (qou-1c4y,
+<p>CONSISTENT — valid as recorded, part of the GATED bulk migration (<a href="../qou-1c4y/">qou-1c4y</a>,
 needs scoped sign-off). Do not drain these here:</p>
 <p>lever1-binding-core-characterization        q0Anchor=muon,  .q0Value muon
 lever1-binding-habiro-single-element-test   q0Anchor=muon,  .params.q0 + .q0Value muon</p>
@@ -1254,14 +1254,14 @@ number. Anyone re-measuring must walk numbers too — repr() the float, do not
 rely on the serialized text.</p>
 <h2>knot-volumes RESOLVED — and two claims about it were wrong (2026-08-23)</h2>
 <p>Disposition, measured, with SnapPy 3.3.2 actually installed and the producer
-actually re-run (<code>computations/knot-volumes.py</code>, exit 0 after the fix):</p>
-<p><strong>1. It was never stale against a rename.</strong> PR #5532's body says the witness is
+actually re-run (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/knot-volumes.py"><code>computations/knot-volumes.py</code></a>, exit 0 after the fix):</p>
+<p><strong>1. It was never stale against a rename.</strong> <a href="https://github.com/litlfred/qou/pull/5532">PR #5532</a>'s body says the witness is
 "stale against a rename (<code>knot-volumes.py</code> -> <code>knot_volumes.py</code>)". There is no
-rename. The producer <code>computations/knot-volumes.py</code> still exists under that
-exact name and the witness's <code>scriptHash</code> <code>54201a9fe7aa</code> is its sha256 prefix
-<strong>byte-for-byte</strong>. <code>computations/substrate/knot_volumes.py</code> is a <em>different
+rename. The producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/knot-volumes.py"><code>computations/knot-volumes.py</code></a> still exists under that
+exact name and the witness's <code>scriptHash</code> <a href="https://github.com/litlfred/qou/commit/54201a9fe7aa"><code>54201a9fe7aa</code></a> is its sha256 prefix
+<strong>byte-for-byte</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/knot_volumes.py"><code>computations/substrate/knot_volumes.py</code></a> is a <em>different
 file</em> — a constants module (<code>VOL_4_1_MPF</code>, <code>vol_at</code>, <code>iter_provenance</code>), sha
-<code>436b24a480fe</code>, no witness emitter, its <code>__main__</code> only prints. It happens to
+<a href="https://github.com/litlfred/qou/commit/436b24a480fe"><code>436b24a480fe</code></a>, no witness emitter, its <code>__main__</code> only prints. It happens to
 sit next to the witness and differ by one hyphen. Hashing it is what produced
 the false "stale" reading. <code>witness-provenance-audit</code> independently agrees:
 <code>PROV_OK</code>.</p>
@@ -1293,7 +1293,7 @@ any. The test is whether q0 is an INPUT, not whether a q0-shaped number appears.
 <p><code>q0Anchor: "independent"</code> + <code>q0AnchorReason</code> now declared at the producer.
 <code>q0-anchor-consistency-audit</code>: <code>Q0_INDEPENDENT</code> 37 -> 38, and knot-volumes
 leaves <code>Q0_ANCHOR_MISSING</code>. (That bucket still reads 1921 because
-<code>du-law-reparametrisation</code> entered it from main's <code>fbf64285</code> — not this
+<code>du-law-reparametrisation</code> entered it from main's <a href="https://github.com/litlfred/qou/commit/fbf64285"><code>fbf64285</code></a> — not this
 change.)</p>
 <p><strong>5. The staleness gate could not be drained at the producer, so the gate was
 wrong, not the witness.</strong> Its value is in the muon basin BY CONSTRUCTION — the
@@ -1308,9 +1308,9 @@ Measured across all six, (b) alone separates the one structural case from the
 five real ones. The exemption is printed, never silent, and <code>--selftest</code>
 covers 11 cases including every z2bn-shaped negative.</p>
 <p>Gate: 6 -> 5 stale. The five remaining are unchanged and still belong to this
-bean (2) and to the gated bulk migration qou-1c4y (2, plus z2bn's own fix on
-PR #5532's branch).</p>
-<h2>aK_via_lp_dual_hecke_basis — RETRACTED as a straddle (2026-08-23, PR #5611)</h2>
+bean (2) and to the gated bulk migration <a href="../qou-1c4y/">qou-1c4y</a> (2, plus z2bn's own fix on
+<a href="https://github.com/litlfred/qou/pull/5532">PR #5532</a>'s branch).</p>
+<h2>aK_via_lp_dual_hecke_basis — RETRACTED as a straddle (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5611">PR #5611</a>)</h2>
 <p>I reported this as the fourth genuine straddle. It is not one.</p>
 <p>Its q of its own is real — a file read of the muon anchor-defining witness
 <code>q-pinning-50-digit.witness.json</code> (<code>Q_PIN</code>, line 76; <code>Q</code> line 81; <code>H</code> line 82).
@@ -1326,7 +1326,7 @@ computed quantity mixes two layers. The defect is a MISLABEL: the witness
 advertises muon over numbers that are entirely proton — the direction that
 misleads a reader who trusts the stamp.</p>
 <p>Bounded: <code>a-K-via-lp-dual-hecke-basis.witness.json</code> is UNTRACKED, so nothing
-wrong is on main. (<code>qou-fu8c</code> — degenerates under convention D — is likely why.)</p>
+wrong is on main. (<a href="../qou-fu8c/"><code>qou-fu8c</code></a> — degenerates under convention D — is likely why.)</p>
 <p>Carrier is a THIRD shape, distinct from the other two found this session:</p>
 <ol>
 <li>defaulted function parameter  (<code>_cached_seminormal(shape)</code>, no q passed)</li>
@@ -1351,7 +1351,7 @@ compared one anchor against itself.</strong></p>
 <p>Survives: the ASSERTION, which tests improvement-vs-bare, not absolute
 residual, and passes at 32262.4 / 32262.6 within ±1 ppb. The code comment
 already explained why that is the right metric (m_μ over-determination is a
-substrate property, PR #1581 Probe A). Scientific claim unchanged.</p>
+substrate property, <a href="https://github.com/litlfred/qou/pull/1581">PR #1581</a> Probe A). Scientific claim unchanged.</p>
 <p>Does not survive: the VERDICT string — hardcoded, emitted unconditionally,
 claiming '54 ppb residual at both anchors'. 54 matches NEITHER the committed
 values NOR the fresh ones. Stale inherited prose in both versions. A
@@ -1359,7 +1359,7 @@ values NOR the fresh ones. Stale inherited prose in both versions. A
 <p>Manifest: moved <code>ambiguous</code> -> <code>physical_proton</code> per AGENTS.md constraint 3
 (comparison producers reading both accessors by name). Verified inert — 0
 non-ephemeral fields move, since ambiguous already fell back to proton.</p>
-<p>qou-bdkx triage is now complete: 49 flagged -> 5 REAL -> all 5 resolved
+<p><a href="./">qou-bdkx</a> triage is now complete: 49 flagged -> 5 REAL -> all 5 resolved
 (3 re-bucketed, 1 retracted as stamp-only [aK], 1 regenerated [this]).</p>
 
 

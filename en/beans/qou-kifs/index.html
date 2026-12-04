@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T19:20:00Z">2026-08-08 19:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-08-08 by reading <strong>Neumann–Zagier 1985 §3</strong> (uploaded by the owner
-as a scan; readable once <code>poppler</code> was installed — see <code>folio-assistant</code> PR #85).</p>
+as a scan; readable once <code>poppler</code> was installed — see <code>folio-assistant</code> <a href="https://github.com/litlfred/qou/pull/85">PR #85</a>).</p>
 <h2>The two definitions</h2>
 <p><code>QOU/Archimedean/BlochWignerLobachevsky.lean</code> <strong>defines</strong></p>
 <pre><code>BlochWigner_lob z  :=  Λ(arg z) + Λ(arg 1/(1−z)) + Λ(arg(1−1/z))
@@ -1262,7 +1262,7 @@ case. <strong>Extending off <code>|z| = 1</code> is the open part.</strong></li>
 </ul>
 <p>The second route is the cheaper one and should be scoped first.</p>
 <h2>Evidence they do agree (not assumed blindly)</h2>
-<p><code>computations/qbeta/xi_classical_limit_probe.py</code> (PR #4769, merged) evaluates
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/xi_classical_limit_probe.py"><code>computations/qbeta/xi_classical_limit_probe.py</code></a> (<a href="https://github.com/litlfred/qou/pull/4769">PR #4769</a>, merged) evaluates
 the <strong>dilogarithm</strong> form <code>polylog(2,z).imag + arg(1−z)·log|z|</code> and cross-checks
 it against the corpus's angle route at the substrate anchor: they match to the
 Λ-sum probe's ~1e-6 series accuracy. That is <strong>evidence for Kummer, not a proof
@@ -1278,28 +1278,28 @@ the geometric identification is untouched by it. Recorded so nobody mistakes
 "we proved the Bloch–Wigner identity" for progress on the volume theorem.</p>
 <h2>Links</h2>
 <ul>
-<li><code>qou-5gai</code> H4 / <code>qou-w3eg</code> — the geometric factor</li>
-<li><code>qou-idvt</code> T2 — same statement, ideal-tetrahedron side</li>
+<li><a href="../qou-5gai/"><code>qou-5gai</code></a> H4 / <a href="../qou-w3eg/"><code>qou-w3eg</code></a> — the geometric factor</li>
+<li><a href="../qou-idvt/"><code>qou-idvt</code></a> T2 — same statement, ideal-tetrahedron side</li>
 <li>N–Z §3, eqs (37)–(39) — <code>library/1-s20-0040938385900047-main/1-s2.0-0040938385900047-main.pdf</code></li>
 </ul>
 <h2>Progress Update (2026-11-16T21:42:42Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/extended-bloch-flattening-and-gaussian-cell.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<a href="https://github.com/litlfred/qou/commit/6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd"><code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8212 (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8212 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>RESCOPE.</strong> Kummer identity on Im z>0 is proved: blochD_eq_lob (BlochWignerFiveTermInstance.lean:546). Remaining: BlochWigner_lob is 0 below the axis, so it is D only on the upper half plane; rename or document.</p>
 <h2>2026-11-22 — lower half plane (dilog/Bloch thread)</h2>
 <p><code>blochD_eq_neg_lob_conj</code> and <code>blochD_eq_lob_signed</code> (new <code>QOU/Archimedean/BlochWignerLobachevskyLowerHalf.lean</code>, branch <code>claude/archimedean-limit-endpoints-2026-11-22</code>, sorry-free, standard axioms): for Im z &#x3C; 0, D(z) = −BlochWigner_lob(z̄), so the Λ-sum gives D on all of ℂ∖ℝ up to sign and conjugation. This closes the documentation half of the RESCOPE. Not done: renaming <code>BlochWigner_lob</code> (a rename tranche needs the owner) and the geometric H4 factor. Bean left open for the owner to close.</p>
-<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<h2>2026-11-23 — WS4 Consolidation Update (<a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a>)</h2>
 <ul>
-<li>Consolidated <code>#9151</code> (<code>QOU/MathlibExt/BlochWignerLobachevskyLowerHalf.lean</code>: <code>blochWigner_eq_lobachevskySum</code> for all <code>z.im ≠ 0</code>, 2 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+<li>Consolidated <a href="https://github.com/litlfred/qou/issues/9151"><code>#9151</code></a> (<code>QOU/MathlibExt/BlochWignerLobachevskyLowerHalf.lean</code>: <code>blochWigner_eq_lobachevskySum</code> for all <code>z.im ≠ 0</code>, 2 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<a href="https://github.com/litlfred/qou/commit/b5d39499b04"><code>b5d39499b04</code></a>).</li>
 </ul>
 <h2>2026-11-23 Merge Update (Rule 13a Guard)</h2>
-<p>PR #9189 (<code>bdb0f07969a</code>) merged <code>BlochWignerLobachevskyLowerHalf.lean</code> (<code>D(z) = -Λ-sum(z̄)</code> for <code>Im z &#x3C; 0</code>); kept open per bean body (<code>BlochWigner_lob</code> rename &#x26; geometric <code>H_4</code> factor).</p>
+<p><a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (<a href="https://github.com/litlfred/qou/commit/bdb0f07969a"><code>bdb0f07969a</code></a>) merged <code>BlochWignerLobachevskyLowerHalf.lean</code> (<code>D(z) = -Λ-sum(z̄)</code> for <code>Im z &#x3C; 0</code>); kept open per bean body (<code>BlochWigner_lob</code> rename &#x26; geometric <code>H_4</code> factor).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

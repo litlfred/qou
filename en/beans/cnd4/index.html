@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T13:20:00Z">2026-08-10 13:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:06Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while working <code>fwr11</code> (PR #4921). An adversarial reader flagged one
+<p>Found while working <a href="../fwr11/"><code>fwr11</code></a> (<a href="https://github.com/litlfred/qou/pull/4921">PR #4921</a>). An adversarial reader flagged one
 instance on <code>prop:transfer-matrix-level-independence</code>; the corpus scan says it
 is a class of <strong>19 blocks / 31 undeclared edges</strong>.</p>
 <h2>The rule</h2>
@@ -1283,7 +1283,7 @@ names four — so a single-conjecture regex undercounts this by roughly half.</p
 </table>
 <p>So for 19 edges, <strong>§3b-cond rule 4 and the <code>detangler-no-forward-ref</code> axis pull
 in opposite directions.</strong> Obeying the rule costs forward references the whole
-<code>fwr1</code>–<code>fwr9</code> arc existed to remove.</p>
+<a href="../fwr1/"><code>fwr1</code></a>–<a href="../fwr9/"><code>fwr9</code></a> arc existed to remove.</p>
 <p>The distances are not marginal:</p>
 <table>
 <thead>
@@ -1345,7 +1345,7 @@ scattered hundreds of positions ahead of it.</p>
 <h2>Disposition</h2>
 <ul>
 <li><strong>The 11 backward edges: declare them.</strong> Rule-mandated, zero ordering cost.
-Landed on PR #4921.</li>
+Landed on <a href="https://github.com/litlfred/qou/pull/4921">PR #4921</a>.</li>
 <li><strong>The 19 forward edges: not landed.</strong> Declaring them satisfies one STRICT rule
 by violating another axis, and choosing between two of the author's rules is
 not an agent's call. The honest options:
@@ -1359,11 +1359,11 @@ banner is the defect and should go.</li>
 </ol>
 </li>
 <li><strong><code>conj:s5-so3-fiber-action</code> is unpositioned</strong> — not in any chapter manifest,
-so it is invisible to the detangler either way. That is the <code>fwr8</code> parser
+so it is invisible to the detangler either way. That is the <a href="../fwr8/"><code>fwr8</code></a> parser
 class, and a separate defect.</li>
 </ul>
 <h2>The same collision, from the other direction (added 2026-08-10)</h2>
-<p><code>prn1</code> tranche 1 hit this independently. Of 21 pruned edges restored after
+<p><a href="../prn1/"><code>prn1</code></a> tranche 1 hit this independently. Of 21 pruned edges restored after
 adversarial review, <strong>5 point forward</strong> and turned three blocks red on
 <code>detangler-no-forward-ref</code>:</p>
 <table>
@@ -1409,22 +1409,22 @@ proposition stated ~220 blocks after them.</p>
 <p>That makes <strong>24 edges across two independent defects</strong> blocked on one decision:
 whether a correct dependency may be declared when declaring it costs a forward
 reference. <code>prop:curvature-rank-gb-stratification</code> alone is depended on by two
-proofs that precede it — see also <code>msc1</code> §2, which finds that those same proofs
+proofs that precede it — see also <a href="../msc1/"><code>msc1</code></a> §2, which finds that those same proofs
 attribute to it a claim it does not contain. Its position and its content are
 both in question.</p>
 <h2>Not to be confused with</h2>
-<p>This is <strong>not</strong> the <code>prn1</code> prune damage. These edges were never pruned — the
+<p>This is <strong>not</strong> the <a href="../prn1/"><code>prn1</code></a> prune damage. These edges were never pruned — the
 scan compares each block's own conditional banner against its manifest. Two
 independent defects on the same field.</p>
-<h2>Round 88 Formalization (<code>litlfred/qou#8471</code>)</h2>
+<h2>Round 88 Formalization (<a href="https://github.com/litlfred/qou/issues/8471"><code>litlfred/qou#8471</code></a>)</h2>
 <ul>
 <li>Formalized in <code>QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean</code>).</li>
-<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code> -> <code>eb5a105f27408ec654ee82cac266aca18e9361f3</code>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<a href="https://github.com/litlfred/qou/commit/e47fb91c9186e83c35ba5f8afe823fc02682f7fa"><code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code></a> -> <a href="https://github.com/litlfred/qou/commit/eb5a105f27408ec654ee82cac266aca18e9361f3"><code>eb5a105f27408ec654ee82cac266aca18e9361f3</code></a>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8471">https://github.com/litlfred/qou/pull/8471</a></li>
 </ul>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, branch claude/honesty-audits-2026-11-21)</h2>
 <ul>
-<li>Measured: PR #8471 / #8474 / #8481 (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
+<li>Measured: <a href="https://github.com/litlfred/qou/pull/8471">PR #8471</a> / <a href="https://github.com/litlfred/qou/issues/8474">#8474</a> / <a href="https://github.com/litlfred/qou/issues/8481">#8481</a> (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
 <li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

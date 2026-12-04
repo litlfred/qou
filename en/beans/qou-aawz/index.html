@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <a href="../qou-ddmn/"><code>qou-ddmn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <code>qou-ddmn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ddmn/">Physics-claim scope audits (CCC / TQFT / QG / cosmology)</a> <a href="../qou-ddmn/"><code>qou-ddmn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T19:59:47Z">2026-09-14 19:59 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T22:05:00Z">2026-11-27 22:05 UTC</time></td></tr>
     </tbody></table>
@@ -1255,8 +1255,8 @@ does not need the bimonoid axiom at all. That would be a serious finding about
 the framework and is the reason this is priority high rather than normal.</p>
 <p>Neither outcome is assumed here. The honest current state is: <strong>unknown, and
 untested</strong>.</p>
-<p>Context: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code>; parent bean
-<code>qou-c64q</code>.</p>
+<p>Context: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-frobenius-bialgebra-collapse.md"><code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code></a>; parent bean
+<a href="../qou-c64q/"><code>qou-c64q</code></a>.</p>
 <h2>2026-09-15 — NARROWED, still open. A non-trivial witness must have eps(1) != 1</h2>
 <p>This bean listed two outcomes: exhibit a non-trivial witness, or prove the
 current axioms already force <code>A = 1</code>. <strong>The result below is NEITHER</strong>, and it
@@ -1288,12 +1288,12 @@ form, or accept that the definition wants one and record that as a property of
 the substrate rather than an accident.</p>
 <p><strong>STAYS OPEN.</strong> The question this bean asks is unanswered; only the search
 space moved.</p>
-<p>Audit: <code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code> (leading
-section). PR #7405.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-frobenius-bialgebra-collapse.md"><code>docs/audits/2026-09-14-frobenius-bialgebra-collapse.md</code></a> (leading
+section). <a href="https://github.com/litlfred/qou/pull/7405">PR #7405</a>.</p>
 <h2>2026-09-15 — ANSWERED for the linear case: there is NO non-trivial model</h2>
 <p>This bean listed two acceptable outcomes. <strong>The second one landed</strong>: a proof
 that the current axioms already force <code>A = 1</code>, restricted to the linear
-setting. PR #7413, issue #7412.</p>
+setting. <a href="https://github.com/litlfred/qou/pull/7413">PR #7413</a>, <a href="https://github.com/litlfred/qou/issues/7412">issue #7412</a>.</p>
 <p><code>QOU.FrobeniusHopfData.dichotomy_of_scalars_field</code> (sorry-free): in a
 preadditive monoidal category whose scalars <code>End(1_C)</code> form a field, every
 <code>FrobeniusHopfData</code> has <code>A</code> a ZERO OBJECT or a RETRACT OF <code>1_C</code>. Over
@@ -1313,7 +1313,7 @@ field</strong>: a non-trivial model needs <code>eps(1)</code> neither invertible
 field has no such element. Describing the complement of one point understated
 a constraint whose admissible set is empty.</p>
 <p>The candidate this bean named is excluded twice over. Beyond <code>eps(1) = 1</code>, the
-probe <code>computations/probes/frobenius_hopf_no_nontrivial_model_probe.py</code> tests
+probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/frobenius_hopf_no_nontrivial_model_probe.py"><code>computations/probes/frobenius_hopf_no_nontrivial_model_probe.py</code></a> tests
 the SHARP prediction -- for <code>|G| > 1</code> NO linear <code>S'</code> at all satisfies the left
 antipode axiom against the Frobenius comultiplication -- by solving the whole
 <code>|G|^2</code> system exactly over Q. 5/5 agree (trivial, Z/2, Z/3, Z/4, S_3):
@@ -1329,10 +1329,10 @@ indecomposable. That holds in <code>ModuleCat k</code>; it is not assumed in the
 <p>Either exhibit a non-trivial <code>FrobeniusHopfData</code> in a monoidal category that is
 not preadditive, or extend the zero branch to a setting without zero morphisms
 (if that is even possible -- the argument as it stands is genuinely additive).</p>
-<p>Audit: <code>docs/audits/2026-09-15-frobenius-hopf-has-no-nontrivial-linear-model.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-frobenius-hopf-has-no-nontrivial-linear-model.md"><code>docs/audits/2026-09-15-frobenius-hopf-has-no-nontrivial-linear-model.md</code></a>.</p>
 <h2>2026-09-15 — the axiom that had no models is GONE, and this bean is STILL OPEN</h2>
 <p>On owner decision the convolution antipode condition was replaced by the
-anti-automorphism package (<code>qou-c64q</code>). So the definition now HAS non-trivial
+anti-automorphism package (<a href="../qou-c64q/"><code>qou-c64q</code></a>). So the definition now HAS non-trivial
 models: <code>k[G]</code> with the Frobenius comultiplication and <code>S(g) = g^-1</code>, measured
 7/7 over Z/1..4, V_4, S_3, D_4 by exact integer arithmetic.</p>
 <p><strong>That does NOT close this bean, and the distinction matters.</strong> This bean asks
@@ -1348,27 +1348,27 @@ this is transcription rather than research, but it is real work and it is not
 done.</p>
 <p>Until then the corpus's consistency proof for this definition still rests
 entirely on the trivial object, exactly as when this bean was opened.</p>
-<h2>Progress (PR #8448)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8448">PR #8448</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/CuspLatticeUncertaintyTruncationDigitSlopeJetHorizonProjectionSubstrateModelScalarTrace.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json</code> (<code>Commit 1</code> = <code>03aab630aaf498438c097ced372d1b9624239334</code>, <code>HEAD</code> = <code>9712a8a7c54237632ba55faa0a1e31fdd3332e05</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_4kgh_5u0i_a2d7_aawz_nnyn_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/03aab630aaf498438c097ced372d1b9624239334"><code>03aab630aaf498438c097ced372d1b9624239334</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/9712a8a7c54237632ba55faa0a1e31fdd3332e05"><code>9712a8a7c54237632ba55faa0a1e31fdd3332e05</code></a>).</li>
 </ul>
-<h2>Note from W12 (2026-11-20, PR #8537) — informational, status untouched</h2>
+<h2>Note from W12 (2026-11-20, <a href="https://github.com/litlfred/qou/pull/8537">PR #8537</a>) — informational, status untouched</h2>
 <p><code>QOU.IdemLine.model</code> (in <code>FrobeniusHopfNilpotentAndNonFieldModel.lean</code>) is a sorry-free <code>FrobeniusHopfData</code> — all six antipode laws, Frobenius relation, snakes — on an object A = eR that is NOT isomorphic to 𝟙 and not zero (any commutative ring with an idempotent e ∉ {0,1}, e.g. S × S). So "the corpus only exhibits A = 1" no longer holds literally. It does not close this bean's intent: A is a proper summand of 𝟙, and <code>retract_of_unit</code> proves every model satisfying <code>ConvolutionLeft</code> is a retract of 𝟙. The <code>k[G]</code> question (anti-automorphism package without ConvolutionLeft) is untouched.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
-<p>State unchanged: <code>QOU.IdemLine.model</code> is the only non-trivial <code>FrobeniusHopfData</code> in Lean (a proper summand of 𝟙). The <code>k[G]</code> formalisation is transcription of a 7/7 Python check, but needs a Lean toolchain; none in this container. Per owner instruction 2026-11-21 (resource-limited work), flagged for an environment that can build (Antigravity). Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8448">#8448</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
+<p>State unchanged: <code>QOU.IdemLine.model</code> is the only non-trivial <code>FrobeniusHopfData</code> in Lean (a proper summand of 𝟙). The <code>k[G]</code> formalisation is transcription of a 7/7 Python check, but needs a Lean toolchain; none in this container. Per owner instruction 2026-11-21 (resource-limited work), flagged for an environment that can build (Antigravity). Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-21-physics-claim-scope-recheck.md"><code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code></a> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
 <h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
-<p>Checked against <code>docs/coordination/owner-rulings.md</code> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
-<h2>2026-11-27 — resolved: yes (PR #9759)</h2>
+<p>Checked against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).</p>
+<h2>2026-11-27 — resolved: yes (<a href="https://github.com/litlfred/qou/pull/9759">PR #9759</a>)</h2>
 <p><code>QOU.Z2Witness.frobHopfA</code> is a non-trivial <code>FrobeniusHopfData</code>: <code>A = Fun(ℤ/2, R)</code> in
 <code>Rep_R(ℤ/2)</code> (free finite modules), Haar-sum Frobenius form, <code>Δ(e_g) = e_g ⊗ e_g</code>,
 <code>S</code> = translation. All 15 axioms hold over any commutative ring. It extends to a full
 <code>QuantumObservableUniverse</code> (<code>QOU.Z2Witness.nonempty_qou_z2</code>, needs <code>1 ≠ 0</code> and <code>2</code> a unit;
-axioms propext/choice/Quot.sound only). Rigidity over a ring: <code>QOU/Core/FreeFinRigid.lean</code>.
+axioms propext/choice/Quot.sound only). Rigidity over a ring: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/FreeFinRigid.lean"><code>QOU/Core/FreeFinRigid.lean</code></a>.
 Owner ruling 2026-11-27: this is a consistency theorem only; <code>exists_instance</code> keeps its
-sorry until a q-faithful witness exists (bean <code>qou-b5w7</code>).</p>
+sorry until a q-faithful witness exists (bean <a href="../qou-b5w7/"><code>qou-b5w7</code></a>).</p>
 
 
 </section>

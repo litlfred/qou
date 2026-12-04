@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Entry note (2026-08-15, after W2 closed in PR #5139)</h2>
+<h2>Entry note (2026-08-15, after W2 closed in <a href="https://github.com/litlfred/qou/pull/5139">PR #5139</a>)</h2>
 <p>W2 supplies what W1 needs on the division-ring side: <code>simple_end_scalar</code> says
 the commutant of <em>every</em> simple <code>k[S_n]</code>-module is <code>k</code>, so a block's <code>𝔇 i</code> is
 already known to be the base field once the block is identified with a simple.</p>
@@ -1301,7 +1301,7 @@ named. The one further ingredient is Schur's <code>Hom_A(Sᵢ, S_j) = 0</code> f
 for which the corpus already has <code>specht_pairwise_noniso</code>.</p>
 <p>Verdict: the route is viable and W2 is load-bearing in it. Not attempted yet —
 this is a premise check, not a proof.</p>
-<h3>Bricks 1–2 landed (PR #5151)</h3>
+<h3>Bricks 1–2 landed (<a href="https://github.com/litlfred/qou/pull/5151">PR #5151</a>)</h3>
 <p><code>QOU/BraidKnot/SpechtSchurDiagonal.lean</code>, sorry-free:</p>
 <ul>
 <li><code>finrank_homG_specht_self</code> — <code>dim Hom_G(S^μ, S^μ) = 1</code> (this is W2, in the form the
@@ -1345,7 +1345,7 @@ are indexed by partitions;</li>
 therefore: the isotypic decomposition of the regular module (Mathlib-supported), the
 <code>Hom_A(A, M) ≅ M</code> identification, and the dimension count. Bricks 1–2 are what make the
 middle step give <code>m_μ</code> on the nose rather than <code>m_μ · dim End</code>.</p>
-<h3>Brick 3 landed (PR #5156)</h3>
+<h3>Brick 3 landed (<a href="https://github.com/litlfred/qou/pull/5156">PR #5156</a>)</h3>
 <p><code>QOU/MathlibExt/RegularHom.lean</code>, sorry-free: <code>homGRegularEquiv : Hom_G(k[G], V) ≃ₗ[k] V</code>
 and <code>finrank_homG_regular</code>. Evaluation at the identity basis vector is the isomorphism.
 General — any group, any field, any representation.</p>
@@ -1356,7 +1356,7 @@ and the dimension count over it. Mathlib supplies <code>sSup_isotypicComponents<
 <code>sSupIndep_isotypicComponents</code>; the work is turning that sup into a <code>finrank</code> sum indexed
 by <code>PartitionIndex n</code>, using <code>specht_exhausts_irreducibles</code> to know each component's type
 is a Specht module. That is the next brick and the last one before the identity.</p>
-<h3>Brick 4a landed (PR #5162); 4b scoped, with its friction named</h3>
+<h3>Brick 4a landed (<a href="https://github.com/litlfred/qou/pull/5162">PR #5162</a>); 4b scoped, with its friction named</h3>
 <p><code>QOU/BraidKnot/SpechtBlockDimension.lean</code>, sorry-free: <code>finrank_specht_blocks</code>
 (<code>dim ∏_μ End_k(S^μ) = Σ_μ (dim S^μ)²</code>) and <code>finrank_group_algebra</code> (<code>dim k[S_n] = n!</code>).
 Both sides of the count, and nothing joining them — deliberately, so the next brick must
@@ -1382,15 +1382,15 @@ round-trip is the whole risk in 4b; the mathematics above is routine. Budget the
 the round-trip, not for the argument.</p>
 <p>The reverse inequality <code>Σ_μ (dim S^μ)² ≤ n!</code> is a separate question — expect it to need the
 isotypic independence, i.e. that the multiplicity spaces the bricks 1–3 count do not overlap.</p>
-<h3>Brick 4b landed (PR #5167); 4c is blocked on a named Mathlib gap</h3>
+<h3>Brick 4b landed (<a href="https://github.com/litlfred/qou/pull/5167">PR #5167</a>); 4c is blocked on a named Mathlib gap</h3>
 <p><code>SpechtRegularMultiplicity.finrank_homG_regular_specht</code> — <code>dim Hom_G(k[S_n], S^μ) = dim S^μ</code>,
 sorry-free. That is the per-partition multiplicity statement in the epic's vocabulary.</p>
 <p><strong>4c (injectivity of the action map ⇒ <code>n! ≤ Σ_μ (dim S^μ)²</code>) is blocked</strong>, and the blocker is
 plumbing, not mathematics: no transfer of <code>IsSimpleModule</code> across the
 <code>Representation.ofModule</code> / <code>asModule</code> / <code>RestrictScalars</code> round-trip exists at this pin
-(verified with <code>exact?</code>, not assumed). Tracked as <strong><code>qou-ltzf</code></strong> with the full sketch. Nothing
+(verified with <code>exact?</code>, not assumed). Tracked as <strong><a href="../qou-ltzf/"><code>qou-ltzf</code></a></strong> with the full sketch. Nothing
 already merged depends on it.</p>
-<p>Five bricks merged or open, none carrying a sorry: #5139, #5151, #5156, #5162, #5167.</p>
+<p>Five bricks merged or open, none carrying a sorry: <a href="https://github.com/litlfred/qou/issues/5139">#5139</a>, <a href="https://github.com/litlfred/qou/issues/5151">#5151</a>, <a href="https://github.com/litlfred/qou/issues/5156">#5156</a>, <a href="https://github.com/litlfred/qou/issues/5162">#5162</a>, <a href="https://github.com/litlfred/qou/issues/5167">#5167</a>.</p>
 <h3>Brick 4c landed — <code>n! ≤ Σ_μ (dim S^μ)²</code>, sorry-free</h3>
 <p><code>QOU/BraidKnot/SpechtActionInjective.lean</code>: <code>spechtProduct</code> (the product of the Specht
 actions), <code>spechtProduct_injective</code>, and <code>factorial_le_sum_sq</code>. Two general lemmas carry it and
@@ -1422,7 +1422,7 @@ not survive elaboration (<code>MonoidHom.comp</code> wins and <code>.asAlgebraHo
 </ul>
 <p><strong>So all three items of the <code>SnWedderburnPartitionBridge</code> residual are discharged</strong>: the map is
 partition-indexed by construction (no labelling to choose — W1), each block is <code>End_k(S^μ)</code> of
-size <code>dim S^μ</code> by construction (W3), and the commutant is the base field (W2, #5139). What is
+size <code>dim S^μ</code> by construction (W3), and the commutant is the base field (W2, <a href="https://github.com/litlfred/qou/issues/5139">#5139</a>). What is
 left is not representation theory at all: it is</p>
 <p><strong><code>Σ_{μ ⊢ n} (#SYT μ)² = n!</code></strong> — the RSK identity, a statement about tableaux.</p>
 <p>That reframing is the point of this brick. The remaining work can be attacked

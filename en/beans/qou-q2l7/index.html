@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Result — the normalisation is the Jones–Markov relation, and it is DERIVED</h2>
-<p><code>qou-pfh7</code> (#6735) excluded the family <code>c·(W − W(1))·bridge</code> and left the
+<p><a href="../qou-pfh7/"><code>qou-pfh7</code></a> (<a href="https://github.com/litlfred/qou/issues/6735">#6735</a>) excluded the family <code>c·(W − W(1))·bridge</code> and left the
 normalisation open. It is not a constant to be found: it is the framing-and-rank
 factor of the Jones–Markov relation.</p>
 <p><strong>The rule.</strong> For <code>β ∈ B_n</code> with exponent sum <code>e</code>,
@@ -1244,41 +1244,41 @@ AND running come off one rational function; the whole Lean stays over a generic
 field, so the earlier <code>hasDerivAt</code> route was never necessary.</p>
 <h2>What it settles</h2>
 <ul>
-<li>The <strong>order</strong> of <code>qou-ix74</code>'s <code>1.19e4</code> substitution factor:
+<li>The <strong>order</strong> of <a href="../qou-ix74/"><code>qou-ix74</code></a>'s <code>1.19e4</code> substitution factor:
 <code>96² &#x3C; |W(q₀)|²/s(q₀)⁴ &#x3C; 2·96²</code>, machine-checked both ways. Good to a factor
 of two and <strong>no better</strong> — the upper bound is the honest limit, not decoration.</li>
 <li><strong>No rescaling constant exists, and now we know why</strong>: <code>couplingRatio</code> is a
 non-constant rational function; the framing <code>q^{−19}</code> and the larger exponents
-suppress it. That explains <code>qou-pfh7</code> rather than repairing it.</li>
+suppress it. That explains <a href="../qou-pfh7/"><code>qou-pfh7</code></a> rather than repairing it.</li>
 </ul>
 <h2>Honest limit — read before citing</h2>
 <p><code>s² = h_{1/2}²</code> is a <strong>formal half-scale analogue, not a Jones deviation</strong>: its
 exponents are <code>½</code>, and a Jones exponent is an integer, so no knot's <code>V − 1</code>
 equals <code>s²</code>. The shape match is exact; the <em>identification</em> is not, and nothing
-here supplies one. The <code>qou-ix74</code> negative stands.</p>
+here supplies one. The <a href="../qou-ix74/"><code>qou-ix74</code></a> negative stands.</p>
 <h2>Still open (the live remainder)</h2>
 <p>Whether the β-decay rate's <code>s²</code> <em>should</em> be the half-scale q-difference at all —
 i.e. whether the rate formula's construction picks out a specific exponent pair
 the way the trace's does. That is a question about the <strong>rate's</strong> derivation, not
-the trace's. The three untested shapes from <code>qou-pfh7</code> are unaffected: a ratio
+the trace's. The three untested shapes from <a href="../qou-pfh7/"><code>qou-pfh7</code></a> are unaffected: a ratio
 against another trace, a bar-parity component, a Jones-normalised object of a
 different knot.</p>
 <h2>Artefacts</h2>
 <ul>
-<li>Producer <code>computations/markov/weak_vertex_jones_markov_normalisation.py</code> — 13/13</li>
-<li>Witness <code>computations/weak-vertex-jones-markov-normalisation.witness.json</code></li>
+<li>Producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/weak_vertex_jones_markov_normalisation.py"><code>computations/markov/weak_vertex_jones_markov_normalisation.py</code></a> — 13/13</li>
+<li>Witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/weak-vertex-jones-markov-normalisation.witness.json"><code>computations/weak-vertex-jones-markov-normalisation.witness.json</code></a></li>
 <li>Lean <code>QOU/Braiding/WeakVertexJonesMarkov.lean</code> (generic, 14 decls) +
 <code>WeakVertexJonesMarkovArchimedean.lean</code> (ℝ, 2 anchor envelopes) — split per
 §7c; <code>lean</code>-direct exit 0, <code>#print axioms</code> clean on all 16, zero <code>sorry</code></li>
-<li>Audit <code>docs/audits/2026-09-05-weak-vertex-jones-markov-derivation.md</code></li>
-<li>PR #6765</li>
+<li>Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-weak-vertex-jones-markov-derivation.md"><code>docs/audits/2026-09-05-weak-vertex-jones-markov-derivation.md</code></a></li>
+<li><a href="https://github.com/litlfred/qou/pull/6765">PR #6765</a></li>
 </ul>
 <h2>Carried forward</h2>
 <p>The §7c MIXED flag is still latent in <code>WeakVertexT35TraceClosedForm.lean</code>
 (<code>weakVertexTrace_near_q0</code>) and <code>WeakVertexSubstitutionScale.lean</code> (the two
 <code>substitutionRateFactor</code> envelopes) — <code>check-sidecars.sh</code> only inspects <em>changed</em>
 files. Mechanical split, no mathematical content; deliberately not done here.
-Also on <code>qou-pfh7</code>.</p>
+Also on <a href="../qou-pfh7/"><code>qou-pfh7</code></a>.</p>
 <h2>Withdrawn: the "within a factor of two" bracket (2026-09-05, same day)</h2>
 <p>The order claim was first stated as <code>96² &#x3C; |W(q₀)|²/s(q₀)⁴ &#x3C; 2·96²</code> and defended
 in the PR body as "the honest limit, not a decoration". <strong>Withdrawn.</strong> The <code>2</code> is
@@ -1295,7 +1295,7 @@ number to three decimals; the witness carries it as
 <code>order_of_substitution_factor.overshoot_measured_over_derived</code>. The derivation is
 unchanged — only the reporting, and the number that was rounded away is now
 attackable.</p>
-<h2>🛑 RETRACTED the same day: the "order derived" claim (bean qou-xql6)</h2>
+<h2>🛑 RETRACTED the same day: the "order derived" claim (bean <a href="../qou-xql6/">qou-xql6</a>)</h2>
 <p>This bean claimed the <em>order</em> of the substitution factor was <strong>derived</strong> — first
 <code>96² &#x3C; |W|²/s⁴ &#x3C; 2·96²</code>, then the measured overshoot <code>1.2885679138</code>. <strong>Both are
 withdrawn, and this is a retraction, not a re-scoping.</strong></p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T07:51:51Z">2026-09-04 07:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:34Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1264,7 +1264,7 @@ reads as a real duality failure. That is why this is a bean and not a guessed
 implementation.</p>
 <h2>Next honest step</h2>
 <p>Add <code>residuals()</code> to <code>LpDualResult</code> in
-<code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code> -- the solver is the only
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/lp_dual_solver.py"><code>tools/pyhecke/python/pyhecke/lp_dual_solver.py</code></a> -- the solver is the only
 place that knows the packing -- returning the two residual sums as mpmath
 values, plus <code>gap_recomputed</code>. Then every LP/SDP producer gets the certified
 gap for free, and <code>lp_dual_witness_validator.py</code> can require it. Cross-check
@@ -1272,7 +1272,7 @@ against the solver's reported gap on a producer whose gap is NOT ~0 (this one
 is 3.95e-44, so it cannot discriminate a correct mapping from a wrong one).</p>
 <h2>Related</h2>
 <ul>
-<li><code>qou-ftuv</code> (completed) states "Clarabel is a float64 solver -- there is no
+<li><a href="../qou-ftuv/"><code>qou-ftuv</code></a> (completed) states "Clarabel is a float64 solver -- there is no
 <code>mpmath.mpf</code> to carry from the source". That was true on 2026-08-10 and is
 NOT true now: the clarabel-MPFR backend at <code>prec_bits=167</code> (~50 dps) exists,
 returns <code>*_str</code> decimal companions, and this branch measured the difference
@@ -1280,10 +1280,10 @@ returns <code>*_str</code> decimal companions, and this branch measured the diff
 </ul>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (Round 66 — PR #8274)</h2>
+<h2>Progress Update (Round 66 — <a href="https://github.com/litlfred/qou/pull/8274">PR #8274</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code>, Commit 2 / Head <code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/efa6ab9e44128d259563d9e6208d6ab9d32edd74"><code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/5423d4a1b0e6c19be96012412c48bd64329fdf2c"><code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/Mathlib/LPDuality.lean (</code>duality_gap_eq_zero_of_zero_residuals<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/young_kernel_alien_lp_dt_spectral_probe.py</code> (<code>scriptHash: 68202cff458f</code>) + <code>test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

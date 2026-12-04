@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The <code>qou-cds4</code> A-operator regeneration is <strong>correct and blocked</strong>, and the
+<p>The <a href="../qou-cds4/"><code>qou-cds4</code></a> A-operator regeneration is <strong>correct and blocked</strong>, and the
 blocker is precision rather than convention.</p>
 <h2>What happened</h2>
 <p>The two A-operator producers were fixed to derive the p-n interface from
@@ -1239,7 +1239,7 @@ would dress float64 as high precision, which is worse than leaving them — the
 <code>mpf_mixed_arithmetic</code> gate exists for exactly that move.</p>
 <h2>Why the witness was reverted rather than shipped</h2>
 <p>The ratchet's rule is that a baselined witness whose count increases fails, and
-<code>AGENTS.md</code> forbids growing a baseline to clear it. Shipping the regeneration
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> forbids growing a baseline to clear it. Shipping the regeneration
 would have meant either breaking that gate or widening its baseline — and the
 gate in question is the one landed the same day, whose whole argument was that a
 preflight red for reasons you did not cause is a preflight people learn to skip.
@@ -1254,11 +1254,11 @@ computation (<code>evaluate_word_matrix</code> -> <code>np.ndarray</code>, <code
 so the port is real: mpmath matrices, or an exact route, not a wrapper. Note the
 <code>numpy/mpmath dtype leak</code> gate guards the obvious half-measure — an <code>mpf</code>
 reaching a numpy array silently demotes it to <code>dtype=object</code> and leaves BLAS,
-measured at ~4000x elsewhere (<code>qou-5qwb</code>).</p>
-<p>Related: <code>qou-840k</code> (excise float64 — 222 float casts of q-derived constants) is
+measured at ~4000x elsewhere (<a href="../qou-5qwb/"><code>qou-5qwb</code></a>).</p>
+<p>Related: <a href="../qou-840k/"><code>qou-840k</code></a> (excise float64 — 222 float casts of q-derived constants) is
 the same class corpus-wide, though it does not name this file.</p>
 <h2>What is NOT blocked</h2>
-<p>The mixed-frame finding stands and is recorded in <code>qou-cds4</code>: only the deuteron
+<p>The mixed-frame finding stands and is recorded in <a href="../qou-cds4/"><code>qou-cds4</code></a>: only the deuteron
 was off-frame, T and up were already canonical, and the fix is one extract
 (<code>(6,"pn")</code>) — not the five, and not the long-compute job I first scoped. All of
 that was measured before this blocker appeared.</p>
@@ -1308,7 +1308,7 @@ at ~1e-12 confirms the port; disagreement beyond that means the rank-truncation
 question above was answered wrong, not that mpmath is "more accurate".</p>
 <p>Do NOT accept a large disagreement as "higher precision revealing the truth"
 without first checking rank — that is the shape of a rationalisation, and
-<code>qou-4e5k</code> is the worked example of where that leads.</p>
+<a href="../qou-4e5k/"><code>qou-4e5k</code></a> is the worked example of where that leads.</p>
 <h3>Why it was not done in the same session</h3>
 <p>The lstsq/rank question is the one part that can silently produce wrong
 A-operator coefficients, and those feed the canonical mass table. Porting it at

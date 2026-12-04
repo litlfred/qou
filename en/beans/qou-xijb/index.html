@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-13T16:07:28Z">2026-07-13 16:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,18 +1220,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> No work recorded. It depends on the 5₂ fibre-level datum (attack A5), which does not exist yet.</p>
-<p>Evidence: Empty body. The only substantive mention is <code>docs/audits/2026-07-18-ck-odd-fibre-attack-options.md</code> row A5 ("5₂ H₅(q) categorical Markov-trace 𝔙_q … to feed the quantum-modularity two-route rigidity — needs-serious-work").</p>
+<p>Evidence: Empty body. The only substantive mention is <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-18-ck-odd-fibre-attack-options.md"><code>docs/audits/2026-07-18-ck-odd-fibre-attack-options.md</code></a> row A5 ("5₂ H₅(q) categorical Markov-trace 𝔙_q … to feed the quantum-modularity two-route rigidity — needs-serious-work").</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (PR #8245, status: in-progress)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-17 — Round 53 formalization &#x26; probe witness (<a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a>, status: in-progress)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR #8245 (<code>dea5885f0b662330ff1d63757512b50427bbc370</code>): formalized <code>habiro_two_route_termination_vs_positivity</code> in <code>QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), proving Habiro cyclotomic factor termination at roots of unity vs strict positivity on the real archimedean ray <code>T > 2</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="https://github.com/litlfred/qou/pull/8245">PR #8245</a> (<a href="https://github.com/litlfred/qou/commit/dea5885f0b662330ff1d63757512b50427bbc370"><code>dea5885f0b662330ff1d63757512b50427bbc370</code></a>): formalized <code>habiro_two_route_termination_vs_positivity</code> in <code>QOU/QBeta/ThetaKChannelC3BarParityAndHabiroRigidity.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>), proving Habiro cyclotomic factor termination at roots of unity vs strict positivity on the real archimedean ray <code>T > 2</code>.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8245, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8245">#8245</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

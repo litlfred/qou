@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>FOUND 2026-08-29 while reviewing what landed on main for the y_lambda/convention-D
-arc (qou-qdtk, qou-ulxr, both now closed). This is the SAME CLASS in a different
+arc (<a href="../qou-qdtk/">qou-qdtk</a>, <a href="../qou-ulxr/">qou-ulxr</a>, both now closed). This is the SAME CLASS in a different
 chapter, reached by a different accessor -- which is why the y_lambda-keyed audit
 (computations/audits/ylambda_threerow_frame_audit.py) never saw it.</p>
 <p>MEASURED, in computations/toffoli-lp-stability.py:</p>
@@ -1295,7 +1295,7 @@ applies verbatim. The z_D column does NOT say what the convention-D Toffoli
 diagonal is. It says the golden-ratio root is NOT FRAME-INVARIANT, hence cannot
 be quoted unconditionally. Deriving the D-frame diagonal is the open work.</p>
 <p>WORTH FLAGGING TO WHOEVER PICKS THIS UP: the golden ratio recurs across the corpus
-(beans qou-84in, qou-r4hg, qou-zpgk are golden-window items; there is also
+(beans <a href="../qou-84in/">qou-84in</a>, <a href="../qou-r4hg/">qou-r4hg</a>, <a href="../qou-zpgk/">qou-zpgk</a> are golden-window items; there is also
 brings-surface/fivefold-sheets-golden-ratio and golden-ratio-degeneration-brings).
 This result says NOTHING about those — they are a different construction and I did
 not look at them. But an appearance of phi that traces back to a z_C closed form is
@@ -1324,7 +1324,7 @@ proved z_C-derived. Whether the elliptic curve's s is the same sqrt(q) and wheth
 ITS phi is convention-dependent is a separate question I have NOT answered, and I
 am not asserting it. Recording the coincidence because it is the obvious next
 thing to check and because assuming it either way would be wrong.</p>
-<p>The beans qou-84in / qou-r4hg / qou-zpgk (golden window, SubstrateRegime.lean)
+<p>The beans <a href="../qou-84in/">qou-84in</a> / <a href="../qou-r4hg/">qou-r4hg</a> / <a href="../qou-zpgk/">qou-zpgk</a> (golden window, SubstrateRegime.lean)
 were not examined at all.</p>
 <h2>DERIVED 2026-08-29 — and my own "a z-swap is not a migration" caveat was too strong HERE</h2>
 <p>Probe: computations/probes/toffoli_qand_convention_d_derivation.py (3/3 pass)</p>
@@ -1602,7 +1602,7 @@ the published closed forms, or _deprecated/toffoli-braid.py? Nothing in the tree
 records it, and the two disagree in value AND in structure. I have deliberately
 not edited those blocks.</p>
 <h2>RESOLVED BY DERIVATION 2026-08-30 (owner: "no determination. we need to rederive/investigate/resolve")</h2>
-<p><code>computations/probes/toffoli_trio_rederivation.py</code>, 6/6 assertions. Five results.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/toffoli_trio_rederivation.py"><code>computations/probes/toffoli_trio_rederivation.py</code></a>, 6/6 assertions. Five results.</p>
 <p><strong>R1. Φ is not in the construction's image AT ALL.</strong> Exhaustive exact-rational
 search — 32 objects (both generators × all 8 orderings, plus every
 parent–daughter difference over both indexings) and all 528 pairwise products,
@@ -1661,7 +1661,7 @@ them by the block's own internal contradiction.</p>
 <code>(q^{3/2}+q^{1/2}-1)</code> and <code>(q^{3/2}+q+1)</code> — including the q ≈ 0.466 sign-reversal
 threshold, which belongs to a polynomial the construction does not produce.</p>
 <h2>REOPENED 2026-08-30 — the straddle this bean OPENED on is now fixed, and it flips a headline claim</h2>
-<p>The bean's original scope — <code>computations/toffoli-lp-stability.py</code> computing its
+<p>The bean's original scope — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/toffoli-lp-stability.py"><code>computations/toffoli-lp-stability.py</code></a> computing its
 Gram in convention <strong>D</strong> while <code>toffoli_diagonal()</code> and <code>q_and_amplitude()</code> were
 hard-coded convention-<strong>C</strong> closed forms, both feeding <code>physical_q0_stable</code> —
 was never fixed by the derivation tranche. Fixed now, and the result is not
@@ -1770,7 +1770,7 @@ amplitude actually breaks <code>G·t ≥ 0</code> is not established by the corp
 the missing step in a reduction the proof block states in one clause.</p>
 <p>That is the honest residue, and it belongs in the proof block as an open note
 rather than as a question to the owner.</p>
-<h2>RESOLVED 2026-08-30 — PR #6095, four commits</h2>
+<h2>RESOLVED 2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6095">PR #6095</a>, four commits</h2>
 <p>The blocking question this bean carried — <em>is the LP-stability criterion
 POSITIVITY or NON-VANISHING?</em> — was raised as an owner decision and <strong>did
 not need one.</strong> <code>toffoli-lp-stability-proof.md</code> states the criterion twice
@@ -1789,7 +1789,7 @@ for stability does not close. NOT that the gate is LP-unstable — no block
 claims that, in either direction.</p>
 <p>NINE BLOCKS corrected, not one. The retired objects (Phi, the golden-ratio
 threshold q*, the antisymmetry P_67 = -P_76) had reached eight blocks
-downstream of the one #6033 fixed:
+downstream of the one <a href="https://github.com/litlfred/qou/issues/6033">#6033</a> fixed:
 toffoli-lp-stability{,-proof,-table1-data,-table2-data},
 toffoli-transfer-matrix-{interpretation,proof},
 tm-interactions{,-table2-data}, q-game-of-life{,-proof,-interpretation}.
@@ -1815,7 +1815,7 @@ function with a live amplitude is withdrawn.</p>
 on all nine .md; qa-sweep re-run on 11 sidecars; re-verified after rebasing
 onto main (124 commits), branch-only diff byte-identical across the rebase.</p>
 <h2>CORRECTION 2026-08-30 — my "the corpus settles it" was an over-claim</h2>
-<p>The prepare-merge rebase surfaced sibling bean qou-nmqd, which reached the same
+<p>The prepare-merge rebase surfaced sibling bean <a href="../qou-nmqd/">qou-nmqd</a>, which reached the same
 convention-D derivation independently and landed first. Its body states, of
 positivity vs non-vanishing: "They are not the same condition and cannot both
 be the criterion."</p>
@@ -1841,12 +1841,12 @@ proof reduces feasibility to positivity of P_77 * W_std "with the appropriate
 sign from" the off-diagonal amplitude, and that clause is derived NOWHERE. The
 first factor survives (P_77 * W_std = +0.4624 at q0, positive for all q > 0).
 Deciding the property above does not close this; it is prior to it.</p>
-<p>FILED SEPARATELY while running prepare-merge: qou-cr3v, two scratch_*.lean
+<p>FILED SEPARATELY while running prepare-merge: <a href="../qou-cr3v/">qou-cr3v</a>, two scratch_*.lean
 files on main duplicating real modules (6 un-importable FQN collisions, gate at
 63 vs baseline 57). Not this arc's, not this branch's regression.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10154 (<code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10154">PR #10154</a> (<a href="https://github.com/litlfred/qou/commit/47558d790fbdc1db5595a84b7ea94d3d30650eb8"><code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code></a>).</li>
 </ul>
 
 

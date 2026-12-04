@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T02:47:59Z">2026-08-16 02:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:04Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1274,7 +1274,7 @@ body is <code>mi.integrand_nonneg p hp</code>.</li>
 <strong>Zero consumers anywhere in the tree.</strong></li>
 <li>Four <code>.ts</code> blocks: <code>mass-identity</code>, <code>mass-identity-C</code>, <code>mass-identity-exists</code>,
 <code>mass-identity-unique</code>. The last two point at <code>QOU.MassIdentity.exists</code> /
-<code>.unique</code>, <strong>neither of which exists</strong> — they are <code>qou-2u26</code> backlog. So only two
+<code>.unique</code>, <strong>neither of which exists</strong> — they are <a href="../qou-2u26/"><code>qou-2u26</code></a> backlog. So only two
 live refs constrain any rename.</li>
 </ul>
 <h2>The pattern to copy is already in this namespace</h2>
@@ -1289,7 +1289,7 @@ docstring: "<strong>Post-Arch</strong> … lives downstream of the formal chain.
 </ul>
 <p>Generic core → <code>[NormedCommRing R]</code> evaluation at the wall. That is the template.</p>
 <h2>Prior bean 8jaf was closed on the prose alone</h2>
-<p><code>8jaf</code> ("wall-side §7c: mass-identity — acknowledge (R-valued trace over generic
+<p><a href="../8jaf/"><code>8jaf</code></a> ("wall-side §7c: mass-identity — acknowledge (R-valued trace over generic
 R)", completed 2026-07-05) is <strong>title-only</strong> — no body. What exists is the
 "Archimedean specialisation" paragraph in <code>mass-identity.md</code>, which names two
 identifiers, <code>frobeniusMass</code> (generic <code>R</code>) and <code>scalarMass</code> (the <code>R → ℝ</code>
@@ -1298,7 +1298,7 @@ realisation). <strong>Neither exists in the Lean tree</strong>; the closest is
 written into the prose and the Lean was never touched. (The shallow clone here
 cannot show the commit that closed 8jaf, so this is a stated correlation, not a
 proved causal link.)</p>
-<p>This is the same failure mode as the five cluster beans triaged in #5113: an
+<p>This is the same failure mode as the five cluster beans triaged in <a href="https://github.com/litlfred/qou/issues/5113">#5113</a>: an
 empty bean marked done, with the real gap surviving it.</p>
 <h2>Options (for owner decision — not yet chosen)</h2>
 <ol>
@@ -1316,7 +1316,7 @@ longer own, and with no block of its own.</li>
 with it" as a §3b-conditional class field, since it is asserted and unproved.
 Fixes both, and is the only option that makes the docstring's own <code>=</code> chain
 auditable.</li>
-<li><strong>Record only.</strong> Status quo; <code>qou-qc6s</code> already records it.</li>
+<li><strong>Record only.</strong> Status quo; <a href="../qou-qc6s/"><code>qou-qc6s</code></a> already records it.</li>
 </ol>
 <p>Options 1 and 2 compose (1 then 2). Option 3 subsumes both but is the largest.</p>
 <h2>DONE 2026-08-22 — option 1 implemented (owner instruction)</h2>
@@ -1344,7 +1344,7 @@ deeper archimedean anchor came out free;</li>
 <strong>FAILED</strong> it: <em>"mixes a real-field type with generic-R markers — split into two
 files"</em>. That was correct — one file holding a <code>CommRing</code> core beside an <code>ℝ</code>
 layer is precisely the MIXED state §7c forbids, and it is the same trap
-<code>OmegaOrder</code> hit in #5255. There the escape was to remove the <code>ℝ</code>; here the <code>ℝ</code>
+<code>OmegaOrder</code> hit in <a href="https://github.com/litlfred/qou/issues/5255">#5255</a>. There the escape was to remove the <code>ℝ</code>; here the <code>ℝ</code>
 is genuinely required, so the checker's own remedy applies: two files.</p>
 <p>Worth recording because "split at the wall" is ambiguous between <em>two
 structures</em> and <em>two modules</em>, and only the second satisfies the rule.</p>
@@ -1354,7 +1354,7 @@ PASS ×2, <code>check-wall-side</code> PASS ×2 (both halves, after the split). 
 exit 0, orphan gate exit 0. Registered in the <code>QOU.Torsion</code> umbrella.</p>
 <p><code>content_validate</code>: <strong>exit 1, <code>✗ Invalid — 29 issues</code>, exactly one <code>✗</code> error</strong> —
 the pre-existing <code>def:qou-motivic-galois-instance</code> failure tracked in
-<code>qou-s0ip</code>. Identical before and after this change; <strong>no regression</strong>, and
+<a href="../qou-s0ip/"><code>qou-s0ip</code></a>. Identical before and after this change; <strong>no regression</strong>, and
 <code>main</code> was already red.</p>
 <h3>Still open — option 3, and it is the defect a reader actually hits</h3>
 <p>Defect 1 is untouched. <code>mass-identity.md</code> defines mass as the Frobenius–Hopf
@@ -1372,7 +1372,7 @@ carrying "multiplicative integration agrees with the categorical trace" as a
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — reparented to the mass-endomorphism epic</h2>
-<p>This bean is carrier M1 of epic <code>qou-d8c7</code> (issue litlfred/qou#7547). Parent moved from <code>qou-wp3h</code> to <code>qou-d8c7</code>; nothing in the body above was changed by the move.</p>
+<p>This bean is carrier M1 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent moved from <a href="../qou-wp3h/"><code>qou-wp3h</code></a> to <a href="../qou-d8c7/"><code>qou-d8c7</code></a>; nothing in the body above was changed by the move.</p>
 <h2>2026-10-10 — untracked residue found in the epic survey</h2>
 <p>Two declarations claim <code>def:mass-identity</code>. The block's <code>mass-identity.ts:12</code> points at <code>qou:QOU.Torsion.MassIdentity</code> (<code>validation: not_checked</code>), while the sibling <code>mass-identity.lean</code> defines <code>frobeniusMass</code> (line 74) and <code>scalarMass</code> (line 92). Which one the block means is part of this bean's formulation question; nothing was changed.</p>
 <h2>2026-10-10 — state re-measured; annotation fixed; defect 1 caveat recorded (branch claude/mass-identity-wall-2026-10-10, c9253142e + 90af5742a)</h2>
@@ -1391,20 +1391,20 @@ carrying "multiplicative integration agrees with the categorical trace" as a
 <li><code>massTrace_eq_functional_hol</code>: <code>tr(L_{hol w} ≫ Ψ) = ∫_A(u · hol w · c)</code>, where <code>hol w</code> is the ordered product (discrete multiplicative integral) in the monoid <code>Hom(𝟙, A)</code> (<code>conv_assoc</code>, <code>unit_conv</code>, <code>conv_unit</code>, <code>hol_append</code> proved).</li>
 </ul>
 <p>Open, recorded not fixed: the functional <code>x ↦ ∫_A(u x c)</code> is the categorical trace of <code>A</code> on itself; in free <code>R</code>-modules it is the regular trace <code>Tr_A(L_{ux})</code>, which is not a Markov trace. Exact check (sympy over ℚ(q), scratch probe): normalised regular trace on <code>H_3(q)</code> gives <code>tr(σ₁σ₂) = h²/6</code> against <code>tr(σ₁)² = h²/4</code>, <code>h = q − q⁻¹</code>. So <code>categorical-mass-markov-proof</code> Step 1 ("categorical trace descends to the Jones–Markov trace") fails for the trace of <code>A</code>; the Markov trace is the quantum trace of <code>V^{⊗n}</code> (already stated in <code>MassLeftMulEndomorphism.lean</code>). Also: the corpus form <code>m = ‖Hol‖</code> would make every unitary SU(2) holonomy have mass 1; the trace form above is the one that carries content.</p>
-<p>2026-10-10: reparented under owner GOAL #1 milestone qou-ywyq (defect 1 is the subject of that goal).</p>
-<h2>2026-10-10 — PR #7632 (session_01HjpvdM6z2jkKWYbBfwkCZG)</h2>
+<p>2026-10-10: reparented under owner GOAL #1 milestone <a href="../qou-ywyq/">qou-ywyq</a> (defect 1 is the subject of that goal).</p>
+<h2>2026-10-10 — <a href="https://github.com/litlfred/qou/pull/7632">PR #7632</a> (session_01HjpvdM6z2jkKWYbBfwkCZG)</h2>
 <ul>
 <li>PROVED (sorry-free, library sweep 15/15): <code>QOU.Torsion.MassTraceMarkov.braidTrace_wordBraid</code> — tr_M(β_ℓ) = wi^{m+1}·Tr(K^{⊗(m+1)}·Hol(ℓ)), Hol = ordered product of R-matrix transports (Ř for +, Ř⁻¹ for −); <code>jonesFn_wordBraid</code> is the framing-corrected form.</li>
 <li><code>def:mass-identity</code> retyped: m(ϱ)=‖∫_A Ψ ϱ‖, Ψ=(∫_A⊗id)Δ = id when ∫=ε (counit law).</li>
-<li>STILL OPEN (bean stays open): Markov's theorem (link invariance); qou-0fmb abstract Ocneanu trace; H_n/rad ≅ TL_n; ∫=ε for the actual data; continuous KZ holonomy (Drinfeld–Kohno cited only).</li>
+<li>STILL OPEN (bean stays open): Markov's theorem (link invariance); <a href="../qou-0fmb/">qou-0fmb</a> abstract Ocneanu trace; H_n/rad ≅ TL_n; ∫=ε for the actual data; continuous KZ holonomy (Drinfeld–Kohno cited only).</li>
 </ul>
-<h2>2026-11-15 — PR #7990 (<code>f6c6c9e</code>, owner ruling Q-YWYQ-1 = "try 1 and 3")</h2>
+<h2>2026-11-15 — <a href="https://github.com/litlfred/qou/pull/7990">PR #7990</a> (<a href="https://github.com/litlfred/qou/commit/f6c6c9e"><code>f6c6c9e</code></a>, owner ruling Q-YWYQ-1 = "try 1 and 3")</h2>
 <ul>
 <li><strong>Option 1 (Non-abelian ordered holonomy before taking the trace):</strong>
 <ul>
 <li><code>QOU/Torsion/MassTraceIdentity.lean</code> (sorry-free): added <code>hol_nil</code>, <code>hol_cons</code>, <code>hol_singleton</code>, <code>leftMul_hol_append</code>, <code>frobeniusForm_massIntegrand_hol</code>, and <code>frobeniusForm_massIntegrand_hol_of_frobeniusForm_eq_counit</code>.</li>
 <li><code>QOU/Torsion/MassTraceMarkov.lean</code> (sorry-free): added <code>hol_nil</code>, <code>hol_cons</code>, <code>hol_append</code>.</li>
-<li><code>folio/quantum-observable-universe/mass-endomorphism/mass-identity.lean</code> (sorry-free): imported <code>QOU.Torsion.MassTraceIdentity</code> and added <code>cycleFrobeniusEval</code>, <code>cycleFrobeniusEval_eq</code>, <code>cycleMassTrace</code>, <code>cycleMassTrace_eq</code> ontop of <code>frobeniusMass</code>, <code>scalarMass</code>, <code>scalarMass_nonneg</code>, <code>massComposite</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/mass-identity.lean"><code>folio/quantum-observable-universe/mass-endomorphism/mass-identity.lean</code></a> (sorry-free): imported <code>QOU.Torsion.MassTraceIdentity</code> and added <code>cycleFrobeniusEval</code>, <code>cycleFrobeniusEval_eq</code>, <code>cycleMassTrace</code>, <code>cycleMassTrace_eq</code> ontop of <code>frobeniusMass</code>, <code>scalarMass</code>, <code>scalarMass_nonneg</code>, <code>massComposite</code>.</li>
 </ul>
 </li>
 <li><strong>Option 3 (Temperley–Lieb / Markov-trace state-sum expansion on $B_n$):</strong>
@@ -1415,7 +1415,7 @@ carrying "multiplicative integration agrees with the categorical trace" as a
 </li>
 <li><strong>Prose / TS parity:</strong> updated <code>mass-identity.md</code> with the <code>**Non-abelian holonomy and Temperley–Lieb state sum.**</code> paragraph (preserving <code>**Archimedean specialisation.**</code> §7c verbatim) and updated <code>mass-identity.ts</code> <code>authorNotes</code>. Kept <code>status: in-progress</code> for owner review.</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #7990 (7a404ff23c4).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/7990">PR #7990</a> (7a404ff23c4).</p>
 
 
 </section>

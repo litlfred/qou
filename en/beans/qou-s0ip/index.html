@@ -1238,10 +1238,10 @@ finds nothing here. This is genuinely unformalised, not mis-referenced.</li>
 </ul>
 <p>It errors rather than warns only because the block is a <code>definition(...)</code>, and
 the validator requires Lean for definitions. The ~33 other unformalised refs on
-<code>qou-2u26</code> are advisory because their builders do not.</p>
+<a href="../qou-2u26/"><code>qou-2u26</code></a> are advisory because their builders do not.</p>
 <h3>Why it was not patched</h3>
 <p>The target class <strong>does</strong> exist: <code>QOU.LiftingDescent.MotivicGaloisCharacter</code>
-(<code>lean/QOU/LiftingDescent/MotivicGaloisCharacter.lean:60</code>), with exactly one
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicGaloisCharacter.lean#L60"><code>lean/QOU/LiftingDescent/MotivicGaloisCharacter.lean:60</code></a>), with exactly one
 field, <code>frobenius_at : Nat.Primes → Mhat</code> — pure <strong>data</strong>, no propositional
 obligation. So an instance is <em>writable</em> with no proof burden.</p>
 <p>That is precisely why writing one here would be wrong. Supplying
@@ -1250,13 +1250,13 @@ content only the author has. And the class's own docstring records that its
 propositional field was removed in 2026-08-12 because <em>"encoding it as a class
 field forced every instance to either prove it or launder an axiom"</em>.
 Fabricating the data field now would be the same laundering wearing a different
-hat — the defect <code>qou-ffwk</code> has spent this whole batch removing.</p>
+hat — the defect <a href="../qou-ffwk/"><code>qou-ffwk</code></a> has spent this whole batch removing.</p>
 <p>Creating a co-located stub to silence the validator would be the same error.</p>
 <h3>Options, for an owner call</h3>
 <ol>
 <li><strong>Write the real instance</strong> — needs the Habiro → Frobenius map. The block
 already carries a <em>verified</em> computation witness
-(<code>computations/probes/habiro_frobenius_probe.py</code>), so the data may already
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_probe.py"><code>computations/probes/habiro_frobenius_probe.py</code></a>), so the data may already
 exist in numeric form and only need lifting into Lean.</li>
 <li><strong>Reclassify the block.</strong> If nothing is defined yet, <code>definition(...)</code> may be
 the wrong builder; a kind that does not require Lean would make the validator
@@ -1270,7 +1270,7 @@ to ignore it, which is how the four-month unrun Lean CI happened
 happening by default.</p>
 <h2>Resolved 2026-08-23 — option 2 taken (owner call)</h2>
 <p><code>definition()</code> → <code>conjecture()</code>, <code>def:</code> → <code>conj:qou-motivic-galois-instance</code>,
-on branch <code>claude/n1dj-volume-iso-reading-2026-08-22</code> (<code>db42bed7a4</code>).</p>
+on branch <code>claude/n1dj-volume-iso-reading-2026-08-22</code> (<a href="https://github.com/litlfred/qou/commit/db42bed7a4"><code>db42bed7a4</code></a>).</p>
 <pre><code>run-validate  52 → 51 issues — one removal, zero additions
 </code></pre>
 <p>The <code>✗</code> this bean names is gone. <code>lean-file-exists</code> has <code>appliesTo: ["definition"]</code> and nothing else, which is why this one block errored while
@@ -1303,7 +1303,7 @@ the numeric side of <code>frobenius_at</code> exists. What is missing is the lif
 Lean plus the coherence argument — not the data.</p>
 <h3>One thing this bean got wrong</h3>
 <p>It recorded main as having "exactly one <code>✗</code> error". As of <code>origin/main</code>
-<code>797db0ebf7</code>, main has <strong>five</strong>: this one plus four orphan QA sidecars
+<a href="https://github.com/litlfred/qou/commit/797db0ebf7"><code>797db0ebf7</code></a>, main has <strong>five</strong>: this one plus four orphan QA sidecars
 (<code>qbeta-fmap-structural-form</code>, <code>q-clt-jsj-mass-scaling</code>,
 <code>q-beta-c3-continuum-geometry</code>, <code>spectral-decomposition-qvalue-interpretation</code>),
 31 issues total. Those four are not on this branch and are not this bean's

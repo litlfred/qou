@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The gap</h2>
-<p><code>proof-carrier-inhabited-by-probe</code> is the category I added in <code>qou-rq9n</code> for
+<p><code>proof-carrier-inhabited-by-probe</code> is the category I added in <a href="../qou-rq9n/"><code>qou-rq9n</code></a> for
 carriers a source-reading scanner cannot decide, adjudicated only via the
 vacuity review ledger. <strong>Its candidates never reach <code>--check-ledger</code>'s check
 path</strong>, so an adjudicated verdict in that category can go stale and the gate
@@ -1234,7 +1234,7 @@ an agent can clear."</p>
 </thead>
 <tbody>
 <tr>
-<td>in <code>docs/audits/vacuous-prop-carrier-baseline.json</code></td>
+<td>in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/vacuous-prop-carrier-baseline.json"><code>docs/audits/vacuous-prop-carrier-baseline.json</code></a></td>
 <td>yes, <code>proved-vacuous</code></td>
 </tr>
 <tr>
@@ -1247,7 +1247,7 @@ an agent can clear."</p>
 </tr>
 <tr>
 <td>live <code>sha256(file)[:12]</code> (= <code>hashFile</code>, line 2402)</td>
-<td><code>4d855ce423f8</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/4d855ce423f8"><code>4d855ce423f8</code></a></td>
 </tr>
 <tr>
 <td>verdict fresh?</td>
@@ -1285,7 +1285,7 @@ the same function -- so the comparison above is now like-for-like and the
 mismatch holds. Recorded because the first version of this finding was one
 guessed hash away from being wrong.</p>
 <h2>Relation to the sibling guard</h2>
-<p>NOT the same hazard as <code>qou-rep6</code> / PR #6162 (a rebase resolution deleting
+<p>NOT the same hazard as <a href="../qou-rep6/"><code>qou-rep6</code></a> / <a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a> (a rebase resolution deleting
 adjudicated verdicts wholesale), and not the same as the <code>--review-ledger</code>
 delete loop guarded by <code>lean-vacuity-ledger-foreign-entries.test.ts</code>. Those two
 are about verdicts being DESTROYED. This is about a surviving verdict never
@@ -1323,7 +1323,7 @@ the flag the probe candidates are never seeded, so of course the category is
 absent. The committed artifact was generated the same way.</p>
 <h2>What this actually was</h2>
 <p><strong>I mistook "the gate did not run" for "the gate passed"</strong> — the precise
-failure mode the sibling documented as their E2BIG TRAP on PR #6162
+failure mode the sibling documented as their E2BIG TRAP on <a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a>
 (<em>"a guard that reports OK when it did not run is worse than no guard"</em>),
 which I had quoted approvingly to them in the same comment where I reported
 this non-existent gap. An empty result read as a clean one. The tool was
@@ -1336,8 +1336,8 @@ I never saw that line and should have asked why.</p>
 <p>Run correctly, the gate is <strong>red on <code>main</code></strong> with 4 candidates:</p>
 <ul>
 <li><code>ConditionalClasses.lean:244</code> <code>BlowupYekutieli</code> — <strong>mine</strong>, staled by the
-#6161 edit; needs re-adjudication, and its existing <code>agent_note</code> also
-repeats the "conjecture block does not exist" claim corrected in <code>qou-88nf</code>.</li>
+<a href="https://github.com/litlfred/qou/issues/6161">#6161</a> edit; needs re-adjudication, and its existing <code>agent_note</code> also
+repeats the "conjecture block does not exist" claim corrected in <a href="../qou-88nf/"><code>qou-88nf</code></a>.</li>
 <li><code>root-of-unity-truncation.lean:31</code> <code>RootOfUnityTruncationContext</code></li>
 <li><code>magic-A-binding-formula.lean:107</code> <code>MagicABindingFormula</code></li>
 <li><code>phi-q-aj-machinery-identification.lean:167</code> <code>QuantumAPolynomial</code></li>
@@ -1345,7 +1345,7 @@ repeats the "conjecture block does not exist" claim corrected in <code>qou-88nf<
 <p>The last three are <code>proof-dependent-conjecture-not-conditional</code>, in files I
 have never touched, and are seeded as <code>needs-agent</code> by a fresh
 <code>--review-ledger</code> — i.e. they are new candidates from someone else's change,
-not from mine. Tracked separately as <code>qou-s3zd</code>; not adjudicated here, since
+not from mine. Tracked separately as <a href="../qou-s3zd/"><code>qou-s3zd</code></a>; not adjudicated here, since
 clearing them requires reading three unfamiliar blocks.</p>
 <p>Also observed while measuring, minor: a <code>--review-ledger</code> run on the current
 tree takes the ledger 385 -> 383. All 5 deletions are legitimate

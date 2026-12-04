@@ -1241,21 +1241,21 @@ demands some <code>αⱼ = 4/1 = 4</code>, but every <code>αⱼ</code> is <code
 <p>Machine-checked by <code>lean</code>-direct (exit 0, 3.9 s). <code>#print axioms</code> on each
 <code>False</code> derivation reports exactly its own axiom plus
 <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code> — the same clean signature as the
-<code>qou-rhax</code> precedent.</p>
+<a href="../qou-rhax/"><code>qou-rhax</code></a> precedent.</p>
 <h2>Why it matters beyond the file</h2>
 <p><code>thm:hasse-weil-bound</code> is the load-bearing local input of the whole q-RH arc.
 <code>stochastic-mechanics/classical-riemann-hypothesis.md</code> reads: <em>"The Hasse–Weil
 bound guarantees <code>Re(ρ) = 1/2</code> for each local geometry individually. The Riemann
 hypothesis asserts that this alignment survives the adelic assembly."</em> The local
 half was resting on an inconsistent pair.</p>
-<p><strong>Blast radius contained</strong>, and for the same reason as <code>qou-rhax</code>: content-block
+<p><strong>Blast radius contained</strong>, and for the same reason as <a href="../qou-rhax/"><code>qou-rhax</code></a>: content-block
 <code>.lean</code> siblings sit outside the package globs, so no module imports this one.
 <code>grep -rn</code> over <code>content/</code> and <code>docs/</code> finds one further mention, a row in
-<code>docs/audits/2026-05-17-derivable-axioms-audit.md</code>. Unlike <code>qou-rhax</code>, however,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-17-derivable-axioms-audit.md"><code>docs/audits/2026-05-17-derivable-axioms-audit.md</code></a>. Unlike <a href="../qou-rhax/"><code>qou-rhax</code></a>, however,
 this file <strong>does</strong> compile — <code>lean</code>-direct exit 0 before the fix — so the
 declarations were real, not merely unelaborated.</p>
 <h2>The general shape, stated once</h2>
-<p><code>qou-rhax</code> was <code>∀ a b, P a ↔ Q b</code> with <code>P</code> not constant in <code>a</code>. This one is the
+<p><a href="../qou-rhax/"><code>qou-rhax</code></a> was <code>∀ a b, P a ↔ Q b</code> with <code>P</code> not constant in <code>a</code>. This one is the
 sibling: <strong>an external theorem asserted for every inhabitant of a structure that
 does not carry the theorem's hypotheses.</strong> The Weil results hold for the zeta
 function of a smooth projective geometrically irreducible curve over <code>𝔽_q</code>;
@@ -1263,7 +1263,7 @@ function of a smooth projective geometrically irreducible curve over <code>𝔽_
 elsewhere: any <code>axiom : ∀ (S : SomeStructure), &#x3C;classical theorem about S></code>
 where <code>SomeStructure</code> is a shape record.</p>
 <p>The structure's own history is independent evidence. <code>eigenvalues_ne_zero</code> was
-added on 2026-08-28 (bean <code>qou-lsib</code>) with the docstring <em>"Without it
+added on 2026-08-28 (bean <a href="../qou-lsib/"><code>qou-lsib</code></a>) with the docstring <em>"Without it
 <code>eigenvalue_norm_sq_axiom</code> … is not merely unproved but FALSE: the all-zeros
 datum satisfies every other field."</em> That is this exact analysis, applied to a
 third axiom in the same file, one day earlier — and it was closed by adding the
@@ -1271,7 +1271,7 @@ one missing field rather than by asking whether the two remaining axioms had the
 same defect. They did.</p>
 <hr>
 <h2>RESOLVED 2026-08-29 — this branch</h2>
-<p>Fixed by the §3b-cond conditional-class pattern (the <code>qou-rhax</code> option-2 route):</p>
+<p>Fixed by the §3b-cond conditional-class pattern (the <a href="../qou-rhax/"><code>qou-rhax</code></a> option-2 route):</p>
 <ul>
 <li>The two Weil inputs become fields of <code>class IsWeilZeta (Z : LocalQZetaFunction) : Prop</code>,
 carried as an explicit <code>[IsWeilZeta Z]</code> binder.</li>

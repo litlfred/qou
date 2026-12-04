@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T00:05:02Z">2026-07-19 00:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:01Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: OPEN.</strong> Open. The field premise was fixed by qou-ynff, and the closed-form computation has not been run.</p>
-<p>Evidence: Premise corrected by qou-ynff (completed): trace field disc −23 (<code>FiveTwoSumRuleIntegrand.lean:249 disc_eq_neg_23</code>). Commits a0417e9822/853560fde5 only retitled it, and no result exists.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: OPEN.</strong> Open. The field premise was fixed by <a href="../qou-ynff/">qou-ynff</a>, and the closed-form computation has not been run.</p>
+<p>Evidence: Premise corrected by <a href="../qou-ynff/">qou-ynff</a> (completed): trace field disc −23 (<code>FiveTwoSumRuleIntegrand.lean:249 disc_eq_neg_23</code>). Commits a0417e9822/853560fde5 only retitled it, and no result exists.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-11-15 — executed under owner ruling <code>Q-AVTQ-2 = 1</code> (PR #8063, absorbing <code>qou-ynff</code>, <code>qou-5gh6</code>, <code>qou-7lim</code>, <code>qou-ized</code>)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-15 — executed under owner ruling <code>Q-AVTQ-2 = 1</code> (<a href="https://github.com/litlfred/qou/pull/8063">PR #8063</a>, absorbing <a href="../qou-ynff/"><code>qou-ynff</code></a>, <a href="../qou-5gh6/"><code>qou-5gh6</code></a>, <a href="../qou-7lim/"><code>qou-7lim</code></a>, <a href="../qou-ized/"><code>qou-ized</code></a>)</h2>
 <ul>
-<li><strong>Probe &#x26; Witness:</strong> <code>computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py</code> &#x26; <code>computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json</code>.</li>
+<li><strong>Probe &#x26; Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py"><code>computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json"><code>computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json</code></a>.</li>
 <li><strong>Exact Discriminant $-23$ Resolvent &#x26; Bézout Inverse:</strong> Proved the explicit ring isomorphism $K_{5_2} = \mathbb{Q}(\xi)/(\xi^3 - 2\xi^2 + 3\xi - 1) \cong \mathbb{Q}(z)/(z^3 - z^2 + 1)$ via $\xi = 1 - z^2$, $z = -\xi^2 + \xi - 1$, with $\Delta = -23$ and quadratic resolvent $\mathbb{Q}(\sqrt{-23})$ ($h(-23)=3$, disjoint from $\mathbb{Q}(\sqrt{-7})$). Using the exact Bézout inverse $1/P'(\xi_0) = (10\xi_0^2 - 17\xi_0 + 18)/23$ and Vieta saddle identity $(\xi_1 - \xi_2)^2 P'(\xi_0)^2 = -23$, every $\alpha = a + b\xi + c\xi^2 \in K_{5_2}$ has exact bar-odd projection:
 $$\sigma_1(\alpha) - \sigma_2(\alpha) = \frac{(18b + 26c) - (17b + 22c)\xi_0 + (10b + 17c)\xi_0^2}{23}\sqrt{-23}.$$
 For the 1-loop invariant $P_1 = (-139 + 178\xi - 65\xi^2)/(4\cdot 23)$, a factor of $23$ cancels in the numerator, yielding $\Delta_{\mathrm{odd}}(P_1) = \frac{11(-10 + 7\xi_0 - 8\xi_0^2)}{4\cdot 23^2}\sqrt{-23} \approx -0.2111457559i$.</li>
 <li><strong>Masbaum Cyclotomic Coefficient Asymmetry:</strong> For $C_{5_2,1}(q) = -(q^2+q^4)$, the normalized bar-odd/bar-even ratio is $\rho_1(q) = O_1(q)/E_1(q) = \frac{q^3-q^{-3}}{q^3+q^{-3}} = \tanh(3\ln q) \approx 0.30318397$ at $q_0$, identically equal to the $H_3$ bare content asymmetry $x(c=3)$. Neither matches <code>S_muon</code>, <code>S_proton</code>, <code>Im_Vb</code>, or <code>X_req</code> without fitting.</li>
-<li><strong>Lean 4 Formalization:</strong> Added 8 sorry-free theorems to <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSumRuleIntegrand.lean</code> (<code>fiveTwo_cubic_x_of_z_factorization</code>, <code>fiveTwo_deriv_bezout_identity</code>, <code>fiveTwo_resolvent_sq_poly_identity</code>, <code>fiveTwo_saddle_diff_sq</code>, <code>fiveTwo_saddle_diff_mul_deriv_sq_eq_neg_23</code>, <code>fiveTwo_barOdd_resolvent_basis</code>, <code>fiveTwo_oneLoop_barOdd_factorization</code>, <code>masbaum_c52_one_barOdd_ratio</code>, <code>disc_neg23_neg7_not_int_sq</code>). Held at <code>status: in-progress</code> pending PR #8063 merge and owner closure review.</li>
+<li><strong>Lean 4 Formalization:</strong> Added 8 sorry-free theorems to <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoSumRuleIntegrand.lean</code> (<code>fiveTwo_cubic_x_of_z_factorization</code>, <code>fiveTwo_deriv_bezout_identity</code>, <code>fiveTwo_resolvent_sq_poly_identity</code>, <code>fiveTwo_saddle_diff_sq</code>, <code>fiveTwo_saddle_diff_mul_deriv_sq_eq_neg_23</code>, <code>fiveTwo_barOdd_resolvent_basis</code>, <code>fiveTwo_oneLoop_barOdd_factorization</code>, <code>masbaum_c52_one_barOdd_ratio</code>, <code>disc_neg23_neg7_not_int_sq</code>). Held at <code>status: in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8063">PR #8063</a> merge and owner closure review.</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8063 (50b246419cd).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8063">PR #8063</a> (50b246419cd).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T06:35:57Z">2026-09-14 06:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1233,11 +1233,11 @@ legacy ordering as exactly one line:</p>
 branch. It is the grouped word <strong>by construction</strong> — not a stale value, not a
 mirror that drifted, and unreachable by re-running anything.</p>
 <h2>Why the value fingerprint could not see it</h2>
-<p><code>qou-4383</code>'s <code>intra_ordering_value_fingerprint_audit</code> matches committed
+<p><a href="../qou-4383/"><code>qou-4383</code></a>'s <code>intra_ordering_value_fingerprint_audit</code> matches committed
 <em>numbers</em> against the known grouped constants. That needs a witness carrying a
 |tr_M| at a canonical atom, so it is blind to symbolic producers, to producers
 too slow to have been re-run, and to witnesses recording a ratio or a slope.
-Under <code>qou-4383</code> I re-ran six safe producers hunting stale artifacts and every
+Under <a href="../qou-4383/"><code>qou-4383</code></a> I re-ran six safe producers hunting stale artifacts and every
 one came back byte-identical — which correctly retired the stale-value
 hypothesis and left the residue unexplained. This is the explanation.</p>
 <h2>What found it</h2>
@@ -1252,8 +1252,8 @@ T <code>0.029144042</code>). All three assertions now pass. Fixed, committed.</p
 <code>atom_nf_symbolic_D</code> calls <code>atom_braid_word_3A</code> directly, is not among the 18,
 and closes to 3.44e-25.</p>
 <h2>The detector</h2>
-<p><code>computations/audits/intra_ordering_structural_assembly_audit.py</code>, registered
-in <code>scripts/precision-gates.sh</code> as <code>intra-order assembly</code>, green on arrival.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/intra_ordering_structural_assembly_audit.py"><code>computations/audits/intra_ordering_structural_assembly_audit.py</code></a>, registered
+in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> as <code>intra-order assembly</code>, green on arrival.</p>
 <ul>
 <li><strong>A</strong> grouped branch cloned as a concat — 11 sites (ratchet)</li>
 <li><strong>B</strong> same assembly as sequential loops — 7 sites (ratchet)</li>
@@ -1262,7 +1262,7 @@ grouped word — <strong>0, blocking</strong>. This is the sharp one: the stamp 
 <code>atom_braid_word_3A</code>'s signature default, so it reports the frame the
 <em>production</em> builder considers canonical while the file built something else,
 and <code>canonical_trm_reference</code> trusts that field. A correct-looking stamp
-would defeat the guard <code>qou-y4gi</code> installed.</li>
+would defeat the guard <a href="../qou-y4gi/"><code>qou-y4gi</code></a> installed.</li>
 <li><strong>D</strong> detector integrity — <strong>blocking</strong>. The A matcher is run against
 <code>nucleon_word_letters</code> itself and must fire on its grouped branch, so a
 rewrite there cannot retire this gate silently.</li>
@@ -1282,11 +1282,11 @@ import these constants and most never assemble a word.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-cgyn</code></td>
+<td><a href="../qou-cgyn/"><code>qou-cgyn</code></a></td>
 <td>per-generator <strong>volume</strong> route — the product of bucket volumes is order-blind, so it equals the grouped trace</td>
 </tr>
 <tr>
-<td><code>qou-y2o7</code></td>
+<td><a href="../qou-y2o7/"><code>qou-y2o7</code></a></td>
 <td><code>compute_tau_M_nucleon_H3</code> locked grouped by its monotone-only chi kernel; 18 consumers inherit</td>
 </tr>
 <tr>
@@ -1295,9 +1295,9 @@ import these constants and most never assemble a word.</p>
 </tr>
 </tbody>
 </table>
-<p><code>qou-cgyn</code>'s domain is exactly what this audit's "NOT FLAGGED" list excludes —
+<p><a href="../qou-cgyn/"><code>qou-cgyn</code></a>'s domain is exactly what this audit's "NOT FLAGGED" list excludes —
 the two are complementary, not contradictory.</p>
-<h2>Correction to my own qou-4383 triage</h2>
+<h2>Correction to my own <a href="../qou-4383/">qou-4383</a> triage</h2>
 <p>Three qbeta probes I had filed as <em>hardcoded grouped values</em> awaiting an owner
 call are on this list as <em>grouped assemblies</em>. That is a different defect with
 a mechanical fix (call <code>nucleon_word_letters</code>), so they do not need the owner
@@ -1313,92 +1313,92 @@ call I said they did.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/atom_orbit_reduction.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_orbit_reduction.py"><code>computations/atom_orbit_reduction.py</code></a></td>
 <td align="right">92</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/binding_canonical.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_canonical.py"><code>computations/binding_canonical.py</code></a></td>
 <td align="right">381</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/binding_multibond_wenzl.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_multibond_wenzl.py"><code>computations/binding_multibond_wenzl.py</code></a></td>
 <td align="right">71</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/chi_4he_binding_lossless.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_4he_binding_lossless.py"><code>computations/chi_4he_binding_lossless.py</code></a></td>
 <td align="right">83</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/closed_form_tau_M.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/closed_form_tau_M.py"><code>computations/closed_form_tau_M.py</code></a></td>
 <td align="right">564</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/fitted_ideal_low_isotope_calibration.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/fitted_ideal_low_isotope_calibration.py"><code>computations/fitted_ideal_low_isotope_calibration.py</code></a></td>
 <td align="right">172</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/legacy_marshalled_frame.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/legacy_marshalled_frame.py"><code>computations/legacy_marshalled_frame.py</code></a></td>
 <td align="right">87</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/markov/d_frame_neutron_cyclotomic_rule_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/d_frame_neutron_cyclotomic_rule_probe.py"><code>computations/markov/d_frame_neutron_cyclotomic_rule_probe.py</code></a></td>
 <td align="right">121</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/probes/b_pred_mirror_slope_closed_form.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/b_pred_mirror_slope_closed_form.py"><code>computations/probes/b_pred_mirror_slope_closed_form.py</code></a></td>
 <td align="right">90</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_chi_block_symbolic_closure_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chi_block_symbolic_closure_probe.py"><code>computations/qbeta/qbeta_chi_block_symbolic_closure_probe.py</code></a></td>
 <td align="right">79</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py"><code>computations/qbeta/qbeta_d_frame_baseline_element_consistency_probe.py</code></a></td>
 <td align="right">117</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_d_frame_trace_baseline_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_frame_trace_baseline_probe.py"><code>computations/qbeta/qbeta_d_frame_trace_baseline_probe.py</code></a></td>
 <td align="right">103</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_delta_bar_parity_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_bar_parity_probe.py"><code>computations/qbeta/qbeta_delta_bar_parity_probe.py</code></a></td>
 <td align="right">184</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_delta_element_fork_pricing_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_element_fork_pricing_probe.py"><code>computations/qbeta/qbeta_delta_element_fork_pricing_probe.py</code></a></td>
 <td align="right">181</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py"><code>computations/qbeta/qbeta_delta_vs_deltaTbeta_settled_probe.py</code></a></td>
 <td align="right">105</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py"><code>computations/qbeta/qbeta_epsnpq_functional_mismatch_probe.py</code></a></td>
 <td align="right">74</td>
 <td>A</td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_level_k_binding_operator_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_level_k_binding_operator_probe.py"><code>computations/qbeta/qbeta_level_k_binding_operator_probe.py</code></a></td>
 <td align="right">257</td>
 <td>B</td>
 </tr>
 <tr>
-<td><code>computations/rho_k_h3a_gg_trajectory.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho_k_h3a_gg_trajectory.py"><code>computations/rho_k_h3a_gg_trajectory.py</code></a></td>
 <td align="right">127</td>
 <td>B</td>
 </tr>
@@ -1421,8 +1421,8 @@ chains rather than quarks. Values unmoved (proton 1.3215929842373446, neutron
 <p>That site is the easy one: the module exists to BE the legacy frame. The
 remaining 17 each need reading first, and check E exists so that converting one
 to the named helper cannot be mistaken for fixing it.</p>
-<h2>One site is EXCLUDED pending an owner call — <code>qou-u8ji</code></h2>
-<p><code>probes/b_pred_mirror_slope_closed_form.py:90</code> is not drainable mechanically.
+<h2>One site is EXCLUDED pending an owner call — <a href="../qou-u8ji/"><code>qou-u8ji</code></a></h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/b_pred_mirror_slope_closed_form.py#L90"><code>probes/b_pred_mirror_slope_closed_form.py:90</code></a> is not drainable mechanically.
 Its headline result — the framework half of the writhe coefficient kappa,
 <code>plateau = log_q0(tau_p/tau_n)</code> — holds <strong>only</strong> in the grouped ordering:</p>
 <table>
@@ -1452,7 +1452,7 @@ Its headline result — the framework half of the writhe coefficient kappa,
 ordering-invariant class that <code>nucleon_word_letters</code> documents (that covers
 <code>tr_M(W_atom)/tr_M(W_free)</code>, one nucleus over its own free word). Left
 unswitched; picking the ordering that matches would be selection against the
-target. See <code>qou-u8ji</code>.</p>
+target. See <a href="../qou-u8ji/"><code>qou-u8ji</code></a>.</p>
 <p><strong>This is the general lesson for the remaining 16.</strong> "Call
 <code>nucleon_word_letters</code>" is the mechanical shape of the fix, but each site has
 to be read for what it reports first — some will move a claim, not just a
@@ -1462,7 +1462,7 @@ number.</p>
 nearest enclosing <code>if</code> whose test names the ordering). Measured: <strong>16 unguarded,
 1 guarded</strong>. The guarded one, <code>closed_form_tau_M:564</code>, was already correct
 (<code>intra_order</code> defaults to borromean, grouped arm opt-in, resolved under
-<code>qou-y2o7</code>) and is now drained to <code>grouped_word_from_chains</code> — ratchet 17 -> 16,
+<a href="../qou-y2o7/"><code>qou-y2o7</code></a>) and is now drained to <code>grouped_word_from_chains</code> — ratchet 17 -> 16,
 E 1 -> 2, both arms byte-exact.</p>
 <p><strong>Two of the sixteen are excluded pending an owner call</strong>, and they are the only
 two I have examined in depth:</p>
@@ -1482,14 +1482,14 @@ two I have examined in depth:</p>
 <td>ratio <code>tau_p/tau_n</code></td>
 <td>1.4223 vs measured 1.372</td>
 <td>2.6936, +96 %</td>
-<td><code>qou-u8ji</code></td>
+<td><a href="../qou-u8ji/"><code>qou-u8ji</code></a></td>
 </tr>
 <tr>
 <td><code>binding_multibond_wenzl:71</code></td>
 <td>difference <code>tr_vac - tr_b</code></td>
 <td>B(2H) -6.3 % vs AME</td>
 <td>-75.2 %</td>
-<td><code>qou-y1w0</code></td>
+<td><a href="../qou-y1w0/"><code>qou-y1w0</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1518,7 +1518,7 @@ not by re-running it.</p>
 </tr>
 <tr>
 <td><code>closed_form_tau_M:564</code></td>
-<td>already opt-in behind <code>intra_order</code>, defaulted borromean (<code>qou-y2o7</code>)</td>
+<td>already opt-in behind <code>intra_order</code>, defaulted borromean (<a href="../qou-y2o7/"><code>qou-y2o7</code></a>)</td>
 </tr>
 <tr>
 <td><code>markov/d_frame_neutron_cyclotomic_rule_probe:121</code></td>
@@ -1530,8 +1530,8 @@ not by re-running it.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Escalated, NOT switched (2):</strong> <code>b_pred_mirror_slope_closed_form</code> (<code>qou-u8ji</code>)
-and <code>binding_multibond_wenzl</code> (<code>qou-y1w0</code>). Both have agreement with experiment
+<p><strong>Escalated, NOT switched (2):</strong> <code>b_pred_mirror_slope_closed_form</code> (<a href="../qou-u8ji/"><code>qou-u8ji</code></a>)
+and <code>binding_multibond_wenzl</code> (<a href="../qou-y1w0/"><code>qou-y1w0</code></a>). Both have agreement with experiment
 that exists only in the grouped frame.</p>
 <p><strong>Remaining 12, with what is known:</strong></p>
 <p><em>Six qbeta probes</em> — <code>qbeta_chi_block_symbolic_closure_probe:79</code>,
@@ -1589,17 +1589,17 @@ borromean [0,1,0,1,0,1,0,0,1,0,0] -> ValueError: non-monotone word:
 baseline, not the riskiest: a monotone-kernel caller cannot silently report a
 wrong-frame number — it either uses the grouped word correctly or raises. The
 declaration is what was missing, not the correctness. Each docstring now says
-so, and <code>qou-11l4</code> records that <code>qou-y2o7</code> — whose mechanism this is — closed
+so, and <a href="../qou-11l4/"><code>qou-11l4</code></a> records that <a href="../qou-y2o7/"><code>qou-y2o7</code></a> — whose mechanism this is — closed
 as completed without these four in its blast radius.</p>
 <p><code>qbeta_chi_block_symbolic_closure_probe</code> holds the QUARKS, so it now calls
 <code>nucleon_word_letters(..., intra_order="grouped")</code> rather than
 <code>grouped_word_from_chains</code>: same object, one caller closer to the definition.</p>
 <p>Ratchet 14 -> 10. E 4 -> 7.</p>
 <p><strong>Remaining 10</strong>, none of them kernel-locked: <code>atom_orbit_reduction:92</code>,
-<code>binding_canonical:381</code>, <code>binding_multibond_wenzl:71</code> (escalated, <code>qou-y1w0</code>),
+<code>binding_canonical:381</code>, <code>binding_multibond_wenzl:71</code> (escalated, <a href="../qou-y1w0/"><code>qou-y1w0</code></a>),
 <code>chi_4he_binding_lossless:83</code>, <code>fitted_ideal_low_isotope_calibration:172</code>
 (module PAUSED by owner ruling), <code>probes/b_pred_mirror_slope_closed_form:90</code>
-(escalated, <code>qou-u8ji</code>), <code>qbeta_delta_bar_parity_probe:184</code>,
+(escalated, <a href="../qou-u8ji/"><code>qou-u8ji</code></a>), <code>qbeta_delta_bar_parity_probe:184</code>,
 <code>qbeta_delta_element_fork_pricing_probe:181</code>,
 <code>qbeta_level_k_binding_operator_probe:257</code>, <code>rho_k_h3a_gg_trajectory:127</code>.</p>
 <p>The three remaining qbeta probes do NOT import <code>chi_monotone_transfer</code>, so
@@ -1627,12 +1627,12 @@ threshold (<code>> 0.1</code>), satisfied either way. Switched to <code>nucleon_
 DEFAULT rather than a named frame, so a future ruling reaches it by changing
 one default. Module docstring literal 22.54 % -> 22.69 %.</p>
 <p><strong>And the file is red on main, from the ordering ruling, unnoticed since
-2026-09-05</strong> — <code>qou-g5oz</code>. Both its headline assertions fail today on a clean
+2026-09-05</strong> — <a href="../qou-g5oz/"><code>qou-g5oz</code></a>. Both its headline assertions fail today on a clean
 tree while its witness (2026-09-03, two days pre-ruling) still records
 <code>allPassed: true</code>. Under canonical the largest binding character falls -9.598
 -> 2.458 (under its own <code>> 5</code> bar) and the two small eigenphases do not exist
-at all. Third frame-conditional result in this drain, after <code>qou-u8ji</code> and
-<code>qou-y1w0</code>, and the first already RED rather than quietly wrong.</p>
+at all. Third frame-conditional result in this drain, after <a href="../qou-u8ji/"><code>qou-u8ji</code></a> and
+<a href="../qou-y1w0/"><code>qou-y1w0</code></a>, and the first already RED rather than quietly wrong.</p>
 <p><strong>Remaining 9:</strong> <code>atom_orbit_reduction:92</code>, <code>binding_canonical:381</code>,
 <code>binding_multibond_wenzl:71</code> (escalated), <code>chi_4he_binding_lossless:83</code>,
 <code>fitted_ideal_low_isotope_calibration:172</code> (module PAUSED),
@@ -1682,7 +1682,7 @@ fired. Recording it rather than inventing a constraint.</p>
 are different elements, the corpus counit and trace closed forms fail on the
 long model and hold on the short one, chi^(2,1) vanishes on the short model
 only, the phase identity, the bar-parity split, the fork surviving descent.
-The fork — what <code>qou-cds1</code> / <code>qou-bg3w</code> are about — does not depend on the
+The fork — what <a href="../qou-cds1/"><code>qou-cds1</code></a> / <a href="../qou-bg3w/"><code>qou-bg3w</code></a> are about — does not depend on the
 intra ordering. That is a positive result, not just an absence.</p>
 <p><strong>Disposition, three different answers for three sites:</strong></p>
 <ol>
@@ -1702,15 +1702,15 @@ so <strong>no assertion in that file discriminates</strong> — the per-step tra
 changes and nothing checks it, which is why re-running could never have
 caught this one. Checked first that the two interpreting documents quote no
 per-step sequence.</li>
-<li>One real content finding fell out: <strong><code>qou-epmq</code></strong> — <code>Delta_L</code>'s <code>e_minus</code>
+<li>One real content finding fell out: <strong><a href="../qou-epmq/"><code>qou-epmq</code></a></strong> — <code>Delta_L</code>'s <code>e_minus</code>
 coordinate is 0 grouped and <code>-(q^2-1)^2 Phi_12(q)^2 / (2 q^6)</code> canonical, so
 <code>net</code> and <code>tr_M(z=1)</code> stop coinciding on the long model. The vanishing was a
 property of the grouped word, not of the element.</li>
 </ol>
 <p><strong>Remaining 6, of which only 3 are actionable:</strong> <code>atom_orbit_reduction:92</code>,
 <code>binding_canonical:381</code>, <code>chi_4he_binding_lossless:83</code>. The other three are
-<code>binding_multibond_wenzl</code> (escalated, <code>qou-y1w0</code>),
-<code>b_pred_mirror_slope_closed_form</code> (escalated, <code>qou-u8ji</code>) and
+<code>binding_multibond_wenzl</code> (escalated, <a href="../qou-y1w0/"><code>qou-y1w0</code></a>),
+<code>b_pred_mirror_slope_closed_form</code> (escalated, <a href="../qou-u8ji/"><code>qou-u8ji</code></a>) and
 <code>fitted_ideal_low_isotope_calibration</code> (module PAUSED by owner ruling
 2026-08-26).</p>
 <h2>6 -> 4: <code>chi_4he_binding_lossless</code> SWITCHED, <code>binding_canonical</code> DECLARED</h2>
@@ -1731,7 +1731,7 @@ after switch         tr_M = 0.011237417659767421564199549374410...
 canonical ⁴He pin — and their ratio is <strong>14.3248</strong>, precisely the documented
 ⁴He absolute-trace factor. End-to-end confirmation that the switch did what it
 was supposed to and nothing else.</p>
-<p><strong>NOT the staleness <code>qou-92u9</code> tracks</strong>, and worth keeping distinct: those six
+<p><strong>NOT the staleness <a href="../qou-92u9/"><code>qou-92u9</code></a> tracks</strong>, and worth keeping distinct: those six
 caches come from <code>chi_at_q0_via_hoefsmit_mpfr.py</code>, which calls
 <code>atom_braid_word_3A</code> with no <code>intra_order</code>, so a fresh run there is already
 canonical and the artifact is merely old. This one hand-built the word, so no
@@ -1748,7 +1748,7 @@ provenance number makes it stop matching the record it exists to preserve — th
 header's 1592x residual spread was measured against these values. Verified a
 no-op: word byte-identical, tau_p = 1.145759692457300869689 unchanged.</p>
 <p><strong>Remaining 4, only 1 actionable:</strong> <code>atom_orbit_reduction:92</code>. The other three
-are the two escalated owner calls (<code>qou-y1w0</code>, <code>qou-u8ji</code>) and the module PAUSED
+are the two escalated owner calls (<a href="../qou-y1w0/"><code>qou-y1w0</code></a>, <a href="../qou-u8ji/"><code>qou-u8ji</code></a>) and the module PAUSED
 on 2026-08-26.</p>
 <h3>What <code>atom_orbit_reduction</code> needs, for whoever picks it up</h3>
 <p>The module is internally SPLIT and that is the finding:
@@ -1776,11 +1776,11 @@ decisions that are not mine:</p>
 <tbody>
 <tr>
 <td><code>probes/b_pred_mirror_slope_closed_form:90</code></td>
-<td>owner call, <code>qou-u8ji</code></td>
+<td>owner call, <a href="../qou-u8ji/"><code>qou-u8ji</code></a></td>
 </tr>
 <tr>
 <td><code>binding_multibond_wenzl:71</code></td>
-<td>owner call, <code>qou-y1w0</code></td>
+<td>owner call, <a href="../qou-y1w0/"><code>qou-y1w0</code></a></td>
 </tr>
 <tr>
 <td><code>fitted_ideal_low_isotope_calibration:172</code></td>
@@ -1814,30 +1814,30 @@ interface.</p>
 ruling (2026-08-15) and a different axis from this bean; left as it was, and
 now said so in the docstring rather than fixed in passing.</p>
 <h3>Two pre-existing reds found next to it, both verified on a clean tree</h3>
-<p>Neither is from this work and neither is a <code>qou-t29k</code> defect:</p>
+<p>Neither is from this work and neither is a <a href="./"><code>qou-t29k</code></a> defect:</p>
 <ul>
 <li><code>orbit_reduction_crosscheck</code> FAILS <code>N2_he4_value_smoke</code> — reads the
 canonical ⁴He <code>0.011237417659767421</code> against a pin of
 <code>0.0553483351637685668</code> whose witness (2026-05-30) still says
-<code>allPassed: True</code>. Bean <code>qou-uujo</code>. Its code is right; the pin is stale,
+<code>allPassed: True</code>. Bean <a href="../qou-uujo/"><code>qou-uujo</code></a>. Its code is right; the pin is stale,
 and is not the grouped value either, so re-pinning needs that number's
 provenance checked.</li>
 <li><code>canonical_ordering_dof_probe</code> CRASHES in Part 6,
 <code>TypeError: cannot create mpf from None</code>. Part 6 is already tracked as
-blocked by <code>qou-xy5f</code>.</li>
+blocked by <a href="../qou-xy5f/"><code>qou-xy5f</code></a>.</li>
 </ul>
 <p>Because both consumers are red for unrelated reasons, the switch was verified
 directly instead — ratios, absolute traces and word structure all as predicted
 above.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR #8344)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>291dd36ab34a42866efb444b586e05f0b621971e</code> -> <code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code>) in PR #8344.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/291dd36ab34a42866efb444b586e05f0b621971e"><code>291dd36ab34a42866efb444b586e05f0b621971e</code></a> -> <a href="https://github.com/litlfred/qou/commit/38f4a86a95df28f43dea57e331b0e3b812f7f526"><code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code></a>) in <a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8344, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8344">#8344</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

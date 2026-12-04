@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T18:45:00Z">2026-08-08 18:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:15Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while working <code>qou-mtcx</code> (PR #4756). <strong>Pre-existing on <code>main</code></strong> — not
+<p>Found while working <a href="../qou-mtcx/"><code>qou-mtcx</code></a> (<a href="https://github.com/litlfred/qou/pull/4756">PR #4756</a>). <strong>Pre-existing on <code>main</code></strong> — not
 introduced by that PR, and deliberately not fixed there (a base-ring re-typing
 is the wrong vehicle for a proof-integrity decision).</p>
 <p>File: <a href="../folio/quantum-observable-universe/lean/QOU/WedderburnMass/confinement_categorical.lean"><code>QOU/WedderburnMass/confinement_categorical.lean</code></a></p>
@@ -1253,7 +1253,7 @@ fields (<code>survival_page</code>, <code>trace_factorization</code>, <code>obse
 it "is removed". What actually happened is that the three fields were merged
 into one conjunctive field under a new name. The shape is unchanged — the
 refactor renamed the defect rather than fixing it.</p>
-<h2>Why it was not fixed under qou-mtcx</h2>
+<h2>Why it was not fixed under <a href="../qou-mtcx/">qou-mtcx</a></h2>
 <p>Both honest dispositions are substantive, not mechanical:</p>
 <ol>
 <li><strong>Queue it honestly</strong> — restore a real <code>sorry</code> + <code>-- Ref:</code> so the derived
@@ -1268,7 +1268,7 @@ Hochschild input the docstring names as missing from Mathlib.</li>
 <p>Option 1 is the minimum; option 2 is the target. Either way the docstring must
 end up describing the code.</p>
 <h2>Note</h2>
-<p><code>qou-mtcx</code> re-typed <code>e_block</code> / <code>E_infinity_00</code> / <code>integral</code> from <code>ℝ</code> to the
+<p><a href="../qou-mtcx/"><code>qou-mtcx</code></a> re-typed <code>e_block</code> / <code>E_infinity_00</code> / <code>integral</code> from <code>ℝ</code> to the
 inherited <code>R</code> in this file (the proposition's own statement names that ring:
 <code>E_∞^{0,0} = Z(A) = ⊕_λ R·e_λ</code>). That change is orthogonal to this gap and does
 not affect it — the projection was there before and is there after.</p>
@@ -1291,16 +1291,16 @@ Mathlib, and inventing a plausible-looking substitute would reproduce the exact
 defect this bean exists to record. Bean stays open at <code>in-progress</code>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, branch claude/honesty-audits-2026-11-21)</h2>
 <ul>
 <li><strong>Regressed on main 2ae54ab40.</strong> The option-1 fix of 2026-08-08 is undone: <code>ConfinementCategoricalContext</code> again carries <code>confinement_ident</code> (labelled "Missing input: confinement categorical ident"), stating the theorem's three-clause conclusion verbatim, and <code>confinement_categorical</code> returns <code>ctx.confinement_ident</code>. The file's own docstring (2026-09-03 section) records the tripwire firing. So the self-assuming projection is back and <code>#print axioms</code> shows no <code>sorryAx</code> (per that docstring; not re-run here, no Lean cache in this session).</li>
-<li>Disclosed, not fixed: caveat authorNote on <code>mass-theory/confinement-categorical.ts</code> (commit be175f860). Restoring the honest <code>sorry</code> (option 1) changes proof content, so it is asked of the owner. Option 2 (derive from HH^k vanishing + Wedderburn) still needs Mathlib input.</li>
+<li>Disclosed, not fixed: caveat authorNote on <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/confinement-categorical.ts"><code>mass-theory/confinement-categorical.ts</code></a> (commit be175f860). Restoring the honest <code>sorry</code> (option 1) changes proof content, so it is asked of the owner. Option 2 (derive from HH^k vanishing + Wedderburn) still needs Mathlib input.</li>
 <li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md): none found in this bean or the files it names.</li>
 </ul>
 <h2>2026-11-21 (honesty-audits sibling)</h2>
-<p>Honest <code>sorry</code> restored (owner ruling 2026-11-21, PR #8888, commit 863f384b9b4). Field <code>confinement_ident</code> deleted. lean-direct -DautoImplicit=false exit 0; #print axioms = [propext, sorryAx, Classical.choice, Quot.sound]. Statement unchanged; the theorem is now stated-not-proved. Stays open: the proof (semisimple HH vanishing + Wedderburn) is not formalised.</p>
+<p>Honest <code>sorry</code> restored (owner ruling 2026-11-21, <a href="https://github.com/litlfred/qou/pull/8888">PR #8888</a>, commit 863f384b9b4). Field <code>confinement_ident</code> deleted. lean-direct -DautoImplicit=false exit 0; #print axioms = [propext, sorryAx, Classical.choice, Quot.sound]. Statement unchanged; the theorem is now stated-not-proved. Stays open: the proof (semisimple HH vanishing + Wedderburn) is not formalised.</p>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>63e97e855c</code>: <code>confinement_categorical</code> proved sorry-free over <code>H_{n+1}(q)</code> via the Wedderburn isotypic decomposition, eliminating the self-assuming projection and temporary <code>sorry</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/63e97e855c"><code>63e97e855c</code></a>: <code>confinement_categorical</code> proved sorry-free over <code>H_{n+1}(q)</code> via the Wedderburn isotypic decomposition, eliminating the self-assuming projection and temporary <code>sorry</code>.</p>
 
 
 </section>

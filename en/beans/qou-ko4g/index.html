@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Five statements behind <code>qou-8p1g</code> ("tetraplectic reaches SU(2), not SU(3)")
+<p>Five statements behind <a href="../qou-8p1g/"><code>qou-8p1g</code></a> ("tetraplectic reaches SU(2), not SU(3)")
 that need <strong>no</strong> Mathlib infrastructure. Each turns a prose judgement into a
 checkable invariant.</p>
 <ul class="contains-task-list">
@@ -1223,7 +1223,7 @@ checkable invariant.</p>
 conjugation, so the rep it generates is self-conjugate. Under the <em>principal</em>
 embedding <code>SU(2) ↪ SU(3)</code> the <strong>3</strong> restricts to the adjoint of <code>su(2)</code>,
 which is real — hence <code>3 ≅ 3̄</code>. Colour needs <code>3 ≇ 3̄</code>. This is the decisive
-one: <code>qou-8p1g</code> argues "three Reeb fields is the <em>adjoint</em>, colour needs the
+one: <a href="../qou-8p1g/"><code>qou-8p1g</code></a> argues "three Reeb fields is the <em>adjoint</em>, colour needs the
 <em>fundamental</em>" as a judgement; reality makes it mechanical.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>SU(2) is not normal in SU(3)</strong>, by concrete witness:
 <code>h = diag(i, −i, 1)</code> in the top-left block, <code>g</code> the 3-cycle permutation
@@ -1248,9 +1248,9 @@ Pure homological algebra (<code>ShortComplex.Exact</code>); this is Seidel's boo
 <strong>without</strong> the Floer theory, and it is where filtration / jet-order / Gröbner
 degree bookkeeping would hang.</li>
 </ul>
-<p>Sibling beans: <code>qou-fngs</code> (fix vacuous), <code>qou-8p1g</code> (the verdict these support).</p>
+<p>Sibling beans: <a href="../qou-fngs/"><code>qou-fngs</code></a> (fix vacuous), <a href="../qou-8p1g/"><code>qou-8p1g</code></a> (the verdict these support).</p>
 <h2>Summary of Changes — 2026-08-24</h2>
-<p><code>QOU/StandardModel/ColourObstruction.lean</code>, seven results, all
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ColourObstruction.lean"><code>QOU/StandardModel/ColourObstruction.lean</code></a>, seven results, all
 <code>#print axioms</code>-clean (<code>propext</code> / <code>Classical.choice</code> / <code>Quot.sound</code> only, no
 <code>sorry</code>, no custom axiom).</p>
 <table>
@@ -1263,7 +1263,7 @@ degree bookkeeping would hang.</li>
 <tbody>
 <tr>
 <td><code>real_rep_selfConjugate</code></td>
-<td>a real matrix commutes with conjugation ⇒ <code>3 ≅ 3̄</code>. The mechanical form of <code>qou-8p1g</code>'s "wrong 3": the failure is <strong>reality</strong>, not dimension.</td>
+<td>a real matrix commutes with conjugation ⇒ <code>3 ≅ 3̄</code>. The mechanical form of <a href="../qou-8p1g/"><code>qou-8p1g</code></a>'s "wrong 3": the failure is <strong>reality</strong>, not dimension.</td>
 </tr>
 <tr>
 <td><code>cyc3_orthogonal</code></td>
@@ -1310,7 +1310,7 @@ binary icosahedral group is not in Mathlib and cannot be computed here.</p>
 <p><code>real_rep_selfConjugate</code> is about a <em>real matrix</em>. That the principal
 <code>SU(2) ↪ SU(3)</code> lands in real matrices is standard representation theory,
 stated in the docstring, not formalised — Mathlib has no Lie-group structure
-theory to hang it on (<code>qou-pan0</code>).</p>
+theory to hang it on (<a href="../qou-pan0/"><code>qou-pan0</code></a>).</p>
 </li>
 <li>
 <p><code>InBlock</code> is a concrete predicate on <code>3 × 3</code> matrices, not
@@ -1319,7 +1319,7 @@ content; wrapping it in the group type would add plumbing, not certainty.</p>
 </li>
 <li>
 <p><code>twist_surj_of_correction_trivial</code> is homological algebra. It is <strong>not</strong> a
-Floer-theoretic statement and must not be cited as one (<code>qou-jbfx</code>).</p>
+Floer-theoretic statement and must not be cited as one (<a href="../qou-jbfx/"><code>qou-jbfx</code></a>).</p>
 <p>lean-direct-cone     exit 0
 run-validate         Valid — 26 issues, 0 errors
 mirror drift  @35    exit 0

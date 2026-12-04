@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T13:46:14Z">2026-08-02 13:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:30Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Context</h2>
-<p>Saddle-offset probe (#4578, <code>computations/probes/saddle_offset_fourone_fivetwo_probe.py</code>;
-audit <code>docs/audits/2026-08-02-saddle-offset-fourone-fivetwo-probe.md</code>) CONFIRMED the
+<p>Saddle-offset probe (<a href="https://github.com/litlfred/qou/issues/4578">#4578</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/saddle_offset_fourone_fivetwo_probe.py"><code>computations/probes/saddle_offset_fourone_fivetwo_probe.py</code></a>;
+audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-saddle-offset-fourone-fivetwo-probe.md"><code>docs/audits/2026-08-02-saddle-offset-fourone-fivetwo-probe.md</code></a>) CONFIRMED the
 DT-limit legs of the owner's saddle-vector picture: the ι-odd offset
 <code>o(q)=c⁺(q)−c⁻(q)</code> has q→0 value <strong>1</strong> for chiral 5₂ (the <code>{3,4}</code> datum) and <strong>0</strong>
-for amphichiral 4₁ (matches the Lean gate #4577, <code>offset = 0 ⇔ ι-fixed</code>).</p>
+for amphichiral 4₁ (matches the Lean gate <a href="https://github.com/litlfred/qou/issues/4577">#4577</a>, <code>offset = 0 ⇔ ι-fixed</code>).</p>
 <h2>The gap</h2>
 <p>The <em>specific</em> leg "the saddle is origin-centred <strong>only</strong> at q=1" is <strong>untested /
 unsupported</strong> by the certified data:</p>
@@ -1237,7 +1237,7 @@ be evaluated there.</li>
 at a small finite q ≈ 0.08</strong> (not q=1), arguing <em>against</em> the q=1 placement.</li>
 </ol>
 <p>So "ι-fixed locus = q=1" is a modelling convention (correctly flagged scope-(a) in
-#4577), not something the DT-anchored Stokes data establish.</p>
+<a href="https://github.com/litlfred/qou/issues/4577">#4577</a>), not something the DT-anchored Stokes data establish.</p>
 <h2>What was attempted / why it failed</h2>
 <ul>
 <li>Direct evaluation at q=1: divergence (out of series domain).</li>
@@ -1256,7 +1256,7 @@ reproduces the <code>{3,4}</code> datum. Neither is available from the current q
 <p>Refute-friendly: if no ι-covariant object valid at q=1 reproduces the <code>{3,4}</code> datum,
 the honest verdict is that the DT offset lives at q→0, not q=1 — a scope-(a)
 narrowing of the picture, not a structural exclusion.</p>
-<h2>Update 2026-08-02 (#4583 — archimedean leg ANSWERED; fibre leg remains open)</h2>
+<h2>Update 2026-08-02 (<a href="https://github.com/litlfred/qou/issues/4583">#4583</a> — archimedean leg ANSWERED; fibre leg remains open)</h2>
 <p>Probe <a href="../computations/probes/saddle_offset_zero_location_probe.py"><code>saddle_offset_zero_location_probe.py</code></a></p>
 <ul>
 <li>Lean <a href="../folio/quantum-observable-universe/lean/QOU/QBeta/SaddleOffsetBarGrade.lean"><code>SaddleOffsetBarGrade.lean</code></a>
@@ -1271,7 +1271,7 @@ root, set by the low-order Stokes coeffs {9,28}. → honest negative.</li>
 <li><strong>Does q=1 survive?</strong> As an <em>independent DT placement</em>, <strong>NO</strong> [scope-(a)
 refutation, Lean-backed]: the certified <code>o(q)=c⁺−c⁻</code> has <code>o(0)=1≠0</code>, so it is
 a cross-chirality difference, NOT a bar-covariant <code>f(q)−f(q⁻¹)</code>; its q=1
-vanishing is only the <em>trivial</em> bar-fixed-point vanishing (#4577's gate applied
+vanishing is only the <em>trivial</em> bar-fixed-point vanishing (<a href="https://github.com/litlfred/qou/issues/4577">#4577</a>'s gate applied
 to q), a different object. <code>barAntisym_const_zero</code> +
 <code>certified_offset_not_barAntisym</code> prove this.</li>
 <li><strong>c₃ hook?</strong> <strong>Absent.</strong> Offset diverges at q₀ (inaccessible); structurally the
@@ -1280,25 +1280,25 @@ radius ~0.6), whereas c₃ is a coefficient of the <strong>divergent</strong> Φ
 (Fantini-Wheeler Borel domain) — opposite sides of the Borel transform, no
 identity. Nothing fitted, nothing wired.</li>
 </ul>
-<h2>VERDICT (2026-08-02, PR #4587 — fibre leg ANSWERED)</h2>
+<h2>VERDICT (2026-08-02, <a href="https://github.com/litlfred/qou/pull/4587">PR #4587</a> — fibre leg ANSWERED)</h2>
 <p>Surviving FIBRE-level leg (bar-odd Habiro element whose bar-fixed coefficient degree n=0 is forced zero — the fibre reading of "centred at q=1"; evaluation at q=±1 is a distinct statement) is NOT a derivation — HONEST NEGATIVE, a vacuous-or-fit dichotomy on 4 proved pillars:</p>
 <ol>
 <li>q=1 centring is NON-SELECTIVE (new sorry-free Lean BarOddQOneCentringNonselective.lean): involution's only fixed coeff-degree is n=0, so bar-odd vanishes there for the WHOLE class. q1_centring_nonselective: BarAntisym g iff (BarAntisym g and g0=0). Imposing "centred at q=1" selects no element => content-free (vacuous horn).</li>
-<li>{3,4} DT datum (chiralityOdd 4 3=1) incompatible with bar-odd fixed-degree coeff (#4583) => reproducing it needs FREE root-of-unity interpolation = a fit (fit horn).</li>
-<li>{3,4} is q-EXACT, no resurgent tail (#4554 symmetryConstant_const) => driver-11/13 q->0 DT count, NOT a Habiro object.</li>
-<li>Substrate wall (HabiroMagnitudeA3 pochAbs_unbounded, non-summable at q0>1) + bar-odd resummation anchor-blind (#4519).
+<li>{3,4} DT datum (chiralityOdd 4 3=1) incompatible with bar-odd fixed-degree coeff (<a href="https://github.com/litlfred/qou/issues/4583">#4583</a>) => reproducing it needs FREE root-of-unity interpolation = a fit (fit horn).</li>
+<li>{3,4} is q-EXACT, no resurgent tail (<a href="https://github.com/litlfred/qou/issues/4554">#4554</a> symmetryConstant_const) => driver-11/13 q->0 DT count, NOT a Habiro object.</li>
+<li>Substrate wall (HabiroMagnitudeA3 pochAbs_unbounded, non-summable at q0>1) + bar-odd resummation anchor-blind (<a href="https://github.com/litlfred/qou/issues/4519">#4519</a>).
 Scope-(a); nothing wired. Audit: docs/audits/2026-08-02-fibre-habiro-q1-centring-verdict.md. alpha_EM precedent does not transfer (bar-EVEN/finite/fixed). Only live neighbour = DT-count categorification (q->0). Left open for owner to close.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Note (2026-11-16, PR #8210)</h2>
+<h2>Progress Note (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8210">PR #8210</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/CompactQuantumDilogAndSaddleOffset.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL / 0 advisory</code> across all 8 Lean static vacuity/borrowed-name audits).</li>
 <li>Verified by 80-dps <code>mpmath</code> / exact rational probe <code>computations/probes/compact_quantum_dilog_and_saddle_offset_probe.py</code> and witness <code>computations/probes/compact-quantum-dilog-and-saddle-offset.witness.json</code> (<code>scriptCommitSha: 4755c87e9f5eee61dab667d125dbf7cba1a93d8b</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8210">https://github.com/litlfred/qou/pull/8210</a> (<code>539652a881d79d302fbe60283d4f961bd748a742</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8210">https://github.com/litlfred/qou/pull/8210</a> (<a href="https://github.com/litlfred/qou/commit/539652a881d79d302fbe60283d4f961bd748a742"><code>539652a881d79d302fbe60283d4f961bd748a742</code></a>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8210 (<code>QOU/QBeta/CompactQuantumDilogAndSaddleOffset.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8210 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8210">PR #8210</a> (<code>QOU/QBeta/CompactQuantumDilogAndSaddleOffset.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8210">PR #8210</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>

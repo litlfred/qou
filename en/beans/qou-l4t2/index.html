@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T06:43:03Z">2026-11-19 06:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:22Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1247,7 +1247,7 @@ Notice that the tree level $T_{\mathrm{EM}} = q_0[9]<em>{q_0}[10]</em>{q_0} + \f
 <li><strong>Deliverables:</strong>
 <ul>
 <li>Derive $c_2(q_0)$ from the two-loop $U(1)$ Schwinger–Dyson self-energy on Bring's curve $\Sigma_4$ without fitting to $\alpha_{\mathrm{CODATA}}^{-1}$.</li>
-<li>Formalize the $L=4$ quartic fixed-point contraction and existence/uniqueness theorem in Lean (<code>folio/quantum-observable-universe/lean/QOU/</code>), extending <code>ElectroweakBringSchwingerBridge.lean</code>.</li>
+<li>Formalize the $L=4$ quartic fixed-point contraction and existence/uniqueness theorem in Lean (<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean/QOU"><code>folio/quantum-observable-universe/lean/QOU/</code></a>), extending <code>ElectroweakBringSchwingerBridge.lean</code>.</li>
 </ul>
 </li>
 </ol>
@@ -1256,14 +1256,14 @@ Notice that the tree level $T_{\mathrm{EM}} = q_0[9]<em>{q_0}[10]</em>{q_0} + \f
 <h2>Resolution (2026-11-19)</h2>
 <p>Completed (<code>0 sorry, 0 axiom</code>, Red-Team UNCONDITIONAL PASS): <code>QOU/StandardModel/PhotonDysonHabiroAndTwoLoopStructure.lean</code> (768 lines) + 80-dps <code>alpha_em_dyson_uniqueness_and_twoloop_delta2_probe.py</code> proving Dyson-Schwinger geometric series uniqueness (<code>Delta alpha^{-1} = -Pi(0)</code>), cyclotomic Habiro <code>Phi_1 Phi_2 Phi_3 = q^4 + q^3 - q - 1</code>, and 2-loop Schwinger/zeta(3) diagnostic.</p>
 <h2>Reopened (owner instruction 2026-11-20, via W12)</h2>
-<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.</p>
+<p>This bean was set to completed by local commits on <code>cat/cat-harness/beans</code> (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, <code>litlfred@fenugreek.home</code>, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean <a href="../qou-w12g/">qou-w12g</a>.</p>
 <h2>2026-11-22 — applicability review (wave-2, owner instruction to review older beans against current rulings)</h2>
-<p><strong>Blocked by current rulings; not workable as written.</strong> The bean presumes one fixed-point loop tower for 1/α_EM and asks for its two-loop coefficient c_2 in closed form, with an accuracy table against experiment. Since 2026-11-21 the owner has ruled that the canonical α_em form stays open (<code>qou-aemx</code>; "no form is chosen by its residual") and that the dashboard carries the CS tower and the additive (A, B) forms as labelled arms. Until a form is chosen, "the" two-loop coefficient is not one object. The accuracy table is an empirical comparison and cannot enter a proof (owner: no empirical predictions in formal proofs). The resolution recorded 2026-11-19 was reopened 2026-11-20 because its files exist nowhere. A pure-math core that survives: for each labelled arm separately, decide whether its second-order coefficient lies in the Q-span of {ζ(3), π²·log 2, π², 1} (a period / Bloch-B₃ question), as a conditional statement per arm. That belongs to the α_em thread, which owns the chain. Status left as is.</p>
+<p><strong>Blocked by current rulings; not workable as written.</strong> The bean presumes one fixed-point loop tower for 1/α_EM and asks for its two-loop coefficient c_2 in closed form, with an accuracy table against experiment. Since 2026-11-21 the owner has ruled that the canonical α_em form stays open (<a href="../qou-aemx/"><code>qou-aemx</code></a>; "no form is chosen by its residual") and that the dashboard carries the CS tower and the additive (A, B) forms as labelled arms. Until a form is chosen, "the" two-loop coefficient is not one object. The accuracy table is an empirical comparison and cannot enter a proof (owner: no empirical predictions in formal proofs). The resolution recorded 2026-11-19 was reopened 2026-11-20 because its files exist nowhere. A pure-math core that survives: for each labelled arm separately, decide whether its second-order coefficient lies in the Q-span of {ζ(3), π²·log 2, π², 1} (a period / Bloch-B₃ question), as a conditional statement per arm. That belongs to the α_em thread, which owns the chain. Status left as is.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
-<p><strong>NEEDS-OWNER.</strong> canonical α_em form open (qou-aemx, 2026-11-21); “the” two-loop coefficient is undefined until a form is chosen; α_em chain owned elsewhere.</p>
-<h2>2026-11-27 — skein part derived (PR #9841)</h2>
-<p>Answers the surviving pure-math core for the Form B arm. Lean <code>QOU/MassTheory/EmVertexPairScalarChain.lean</code> (no sorry): in convention D the skein <code>σ − σ⁻¹ = h</code> is scalar in any algebra, so every chirality-summed vertex pair, at any positions, is <code>−h²</code>, and <code>k</code> pairs give <code>(−h²)^k</code> under every moment. Two-loop coefficient of the skein chain = <code>−N₁h²H</code>; <code>N₁ = 1</code> is Form B's own term. Nothing from the vertex algebra lies outside <code>ℤ[q,q⁻¹]·[2]_q/(8π)</code>: no ζ(3)/Li₃. A Bloch-B₃ term would need a two-loop measure (undefined in the corpus). C1 stays a labelled arm. Open: N₁ (placement count), §3b-cond normalization, two-loop measure. Audit <code>docs/audits/2026-11-27-alpha-em-two-loop-skein-scalar.md</code>.</p>
-<h2>2026-11-28 — placement count N₁ = 1 (PR #9856)</h2>
+<p><strong>NEEDS-OWNER.</strong> canonical α_em form open (<a href="../qou-aemx/">qou-aemx</a>, 2026-11-21); “the” two-loop coefficient is undefined until a form is chosen; α_em chain owned elsewhere.</p>
+<h2>2026-11-27 — skein part derived (<a href="https://github.com/litlfred/qou/pull/9841">PR #9841</a>)</h2>
+<p>Answers the surviving pure-math core for the Form B arm. Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/EmVertexPairScalarChain.lean"><code>QOU/MassTheory/EmVertexPairScalarChain.lean</code></a> (no sorry): in convention D the skein <code>σ − σ⁻¹ = h</code> is scalar in any algebra, so every chirality-summed vertex pair, at any positions, is <code>−h²</code>, and <code>k</code> pairs give <code>(−h²)^k</code> under every moment. Two-loop coefficient of the skein chain = <code>−N₁h²H</code>; <code>N₁ = 1</code> is Form B's own term. Nothing from the vertex algebra lies outside <code>ℤ[q,q⁻¹]·[2]_q/(8π)</code>: no ζ(3)/Li₃. A Bloch-B₃ term would need a two-loop measure (undefined in the corpus). C1 stays a labelled arm. Open: N₁ (placement count), §3b-cond normalization, two-loop measure. Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-27-alpha-em-two-loop-skein-scalar.md"><code>docs/audits/2026-11-27-alpha-em-two-loop-skein-scalar.md</code></a>.</p>
+<h2>2026-11-28 — placement count N₁ = 1 (<a href="https://github.com/litlfred/qou/pull/9856">PR #9856</a>)</h2>
 <p><code>[3]_q = 3 + h² = 3 − V</code> (<code>EmThetaGraphSkeinSplit.lean</code>, sorry-free). The corpus
 θ-graph two-loop term is a classical 3 plus exactly one vertex pair, so N₁ = 1, and
 Form B agrees. No integer multiple of h² equals [3]_q. What remains open: the
@@ -1271,36 +1271,36 @@ classical constant 3 (absent from Form B) and the per-loop measure ((α/8π)² v
 [2]_q α²/(8π)). Measure is in a separate thread. Audit:
 docs/audits/2026-11-28-alpha-em-two-loop-placement-count.md.</p>
 <h2>2026-11-28T00:09Z</h2>
-<p>Two-loop measure on Bring: PR #9860 (EmTwoLoopMeasureConnected, FlatSunsetConnectedPeriod).</p>
-<h2>2026-11-28 — the θ-graph's classical 3 (PR #9896)</h2>
+<p>Two-loop measure on Bring: <a href="https://github.com/litlfred/qou/pull/9860">PR #9860</a> (EmTwoLoopMeasureConnected, FlatSunsetConnectedPeriod).</p>
+<h2>2026-11-28 — the θ-graph's classical 3 (<a href="https://github.com/litlfred/qou/pull/9896">PR #9896</a>)</h2>
 <p><code>(σ+σ⁻¹)² = 4 + h² = [2]_q²</code> at one convention-D generator, so <code>[3]_q = (unsigned four-history pair) − 1</code> (Clebsch–Gordan <code>[2]² = [3] + [1]</code>; <code>EmThetaClassicalThree.lean</code>,
 sorry-free). The 3 is the four chiral histories counted with weight 1, minus the
-singlet. Form B's signed <code>−ε₁ε₂</code> weights cancel it. Open choice (qou-aemx): signed vs
+singlet. Form B's signed <code>−ε₁ε₂</code> weights cancel it. Open choice (<a href="../qou-aemx/">qou-aemx</a>): signed vs
 unsigned-spin-1 weights on the two-vertex photon insertion. Measure: thread "Define
-the two-loop measure on Bring", PR #9860.</p>
-<h2>2026-11-28 — photon form vs pair weights (PR #9899)</h2>
+the two-loop measure on Bring", <a href="https://github.com/litlfred/qou/pull/9860">PR #9860</a>.</p>
+<h2>2026-11-28 — photon form vs pair weights (<a href="https://github.com/litlfred/qou/pull/9899">PR #9899</a>)</h2>
 <p>Mixed histories M = 2, same-chirality S = 2 + h² at one generator; weights (a,b) give
 (2a+2b) + b h², classical part zero iff a = −b. The ruled photon term σ₀σ₁⁻¹ carries
 (1,0), value 2: neither Form B (1,−1) nor θ-graph (1,1). Scope (a): the photon form
 does not decide the pair weights; that needs a propagator rule (a definition, owner
 call). Both readings stay as fallbacks. <code>EmPhotonPairWeights.lean</code>, sorry-free.</p>
-<h2>2026-11-28 — joining rules compared (PR #9909, Carl chose "Compare candidate rules")</h2>
+<h2>2026-11-28 — joining rules compared (<a href="https://github.com/litlfred/qou/pull/9909">PR #9909</a>, Carl chose "Compare candidate rules")</h2>
 <p>Four rules for joining two photon vertices: plain v w, bar-Hermitian v̄ w, bar-even
 (v+v̄)(w+w̄), signed bar-odd −(v−v̄)(w−w̄). Only bar-odd (Form B) is the scalar −h² at
 any two positions. Bar-even gives [2]² at one position (θ-graph after the singlet) and
 the non-scalar 4στ − 2h(σ+τ) + h² at two. None adopted; adopting one is Carl's call.</p>
-<h2>2026-11-28 — ruling: bar-odd join (PR #9911)</h2>
+<h2>2026-11-28 — ruling: bar-odd join (<a href="https://github.com/litlfred/qou/pull/9911">PR #9911</a>)</h2>
 <p>Carl tapped "Bar-odd (Form B), θ as fallback" (01:09Z). Two-loop vertex pair = −h², N₁ = 1;
 θ-graph [3]_q kept as fallback. Remaining open item for this bean: the per-loop measure
 (thread "Define the two-loop measure on Bring").</p>
 <h2>2026-11-28 — two-loop coefficient in closed form, conditional on μ₁</h2>
-<p>With the bar-odd join (ruling, #9911) and the one-factor measure (Carl's tap 01:11Z,
-PR #9915, EmFormBLoopMeasure.lean), the two-loop slot is −h²[2]_q α²·μ₁, i.e.
+<p>With the bar-odd join (ruling, <a href="https://github.com/litlfred/qou/issues/9911">#9911</a>) and the one-factor measure (Carl's tap 01:11Z,
+<a href="https://github.com/litlfred/qou/pull/9915">PR #9915</a>, EmFormBLoopMeasure.lean), the two-loop slot is −h²[2]_q α²·μ₁, i.e.
 −h²[2]_q α²/(8π) at μ₁ = 1/(8π). No ζ(3) / Bloch-B₃ term arises from the vertex
 algebra or this measure. Still open, so the bean stays open: μ₁ = 1/(8π) is
 underived (phase-4 per-loop measure). Fallbacks: θ-graph [3]_q, squared measure,
 R1 flat sunset ζ(3).</p>
-<h2>2026-11-28 — μ₁ stated as a conditional (PR #9932)</h2>
+<h2>2026-11-28 — μ₁ stated as a conditional (<a href="https://github.com/litlfred/qou/pull/9932">PR #9932</a>)</h2>
 <p>Lean now states μ₁ = 1/(8π) as an implication from two hypotheses with no instances: <code>GermPeriodShare</code> (Φ / R2, generic) and <code>HeatKernelLeadingCoeff</code> (Clause A, under Transcendental/). The generic class supplies only the factor 1/2 (<code>perLoop_share_satisfiable</code>). μ₁ is still <strong>not derived</strong>. The next step is the owner-gated 08a2 Gauss–Manin keystone, which discharges Φ. This bean stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

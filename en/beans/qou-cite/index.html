@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:55:00Z">2026-08-30 09:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T03:18:16Z">2026-11-24 03:18 UTC</time></td></tr>
     </tbody></table>
@@ -1229,12 +1229,12 @@ first run finds <strong>13 unresolved keys across 10 blocks</strong>.</p>
 <li>
 <p>Until <code>folio-assistant#150</code> (merged 2026-08-30), <code>validate-references</code> and
 eight sibling scripts threw on <code>requirePaper()</code> in a multi-paper folio —
-<code>qou-idxg</code>.</p>
+<a href="../qou-idxg/"><code>qou-idxg</code></a>.</p>
 </li>
 <li>
-<p><strong>Independently</strong>, <code>scripts/run-validate.ts</code> never called
+<p><strong>Independently</strong>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> never called
 <code>configureReferenceRegistry</code>. It <em>imports</em> <code>references.ts</code> (to check it
-parses — bean <code>qou-3vgs</code>) and then does not hand it to the platform. So
+parses — bean <a href="../qou-3vgs/"><code>qou-3vgs</code></a>) and then does not hand it to the platform. So
 <code>cites-resolve</code> no-ops and says so, in an <code>ℹ</code> line that has been in every
 run's output for months:</p>
 <blockquote>
@@ -1328,7 +1328,7 @@ behind a source that does not support it, silently.</p>
 That is per-citation research, not a rename sweep, and it is why this bean is
 filed rather than fixed.</p>
 <h2>What was done instead</h2>
-<p><code>scripts/run-validate.ts</code> now configures the registry <strong>under <code>--strict</code> only</strong>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> now configures the registry <strong>under <code>--strict</code> only</strong>.</p>
 <ul>
 <li>Default run: unchanged, <code>✓ Valid — 14</code>.</li>
 <li><code>--strict</code>: <code>cites-resolve</code> runs and reports the 13, <code>✗ Invalid — 23</code>.</li>
@@ -1348,9 +1348,9 @@ check the citing claim, then either fix the year or add the work.</li>
 </ol>
 <hr>
 <h2>VERIFIED 2026-08-31 — the gate fires; and the arithmetic that looked wrong is right</h2>
-<p>The commit that landed this (<code>f5ecea6e36</code>) said in its own message that one
+<p>The commit that landed this (<a href="https://github.com/litlfred/qou/commit/f5ecea6e36"><code>f5ecea6e36</code></a>) said in its own message that one
 thing was NOT confirmed: <em>that <code>--strict</code> under the GATED code actually fires
-the check</em>. It does. Measured, three runs, platform <code>21498cc</code>:</p>
+the check</em>. It does. Measured, three runs, platform <a href="https://github.com/litlfred/qou/commit/21498cc"><code>21498cc</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1418,7 +1418,7 @@ both corpus-wide. So none of the ten supports a written claim — they are
 does not exist"; it is "a block's metadata lists further reading whose key was
 never added". Nothing a reader sees is broken today.</p>
 <h3>Class B — <code>manuscript</code>, a DOCUMENTED CONVENTION with no backing</h3>
-<p>Different defect entirely, and much larger. <code>AGENTS.md</code> §1 says: <em>"The <code>[key]</code>
+<p>Different defect entirely, and much larger. <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §1 says: <em>"The <code>[key]</code>
 must match an entry in <code>content/schema/references.ts</code> exactly. <strong>If no
 published reference exists, use <code>[manuscript]</code></strong>"</em>. Those two sentences are in
 tension, and the corpus resolves it the wrong way:</p>
@@ -1477,18 +1477,18 @@ exercises that today, but a qualified <code>paper-dir:label</code> in a <code>ci
 false-positive the same way.</p>
 <p>That change is in <strong>folio-assistant</strong>, not this repo.</p>
 <h3>The residue</h3>
-<p>With Class B correctly scoped, <code>qou-cite</code> is: <strong>10 orphaned <code>cites[]</code> keys
+<p>With Class B correctly scoped, <a href="./"><code>qou-cite</code></a> is: <strong>10 orphaned <code>cites[]</code> keys
 supporting no prose</strong> (Class A, unchanged) plus <strong>2 false positives from a
 missing carve-out</strong>. Neither is a broken citation in the paper.</p>
 <p>The genuinely load-bearing citation defect found while checking this is a
-different bean: <code>qou-e4eu</code>, 19 dead Lean <code>-- Ref:</code> keys, 7 of which are not
+different bean: <a href="../qou-e4eu/"><code>qou-e4eu</code></a>, 19 dead Lean <code>-- Ref:</code> keys, 7 of which are not
 citations at all.</p>
 <h2>Recovered 2026-09-06 from a duplicate-ID file (<code>qou-cite--13-citations-point-at-bibliography-entries-that.md</code>, no front matter; merged here and deleted)</h2>
 <h2>Re-measured 2026-09-04 — 13 keys is now 4, and the gate's status is different</h2>
 <p><strong>Do not act on the table above; it is stale in both directions.</strong> Re-measured by
 <strong>importing</strong> <code>content/schema/references.ts</code> (827 entries) rather than grepping
 for a spelling, which is the method this bean's own successor comment in
-<code>scripts/run-validate.ts</code> recommends:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> recommends:</p>
 <table>
 <thead>
 <tr>
@@ -1570,7 +1570,7 @@ the two citing blocks; <code>q-zero-stokes-region-identification</code>, which <
 block that was fixed, kept the dead key. Repointed here.</p>
 <h3>The gate: it is wired, and it is deliberately <code>--strict</code>-only</h3>
 <p>This bean says the check "has never run". It now runs — <strong>under <code>--strict</code></strong>.
-<code>scripts/run-validate.ts</code> (<code>9f1322dd81f</code>, 2026-08-30) imports and calls
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a> (<a href="https://github.com/litlfred/qou/commit/9f1322dd81f"><code>9f1322dd81f</code></a>, 2026-08-30) imports and calls
 <code>configureReferenceRegistry</code>, inside <code>if (strict)</code>. A default run still prints
 the <code>ℹ no reference registry configured</code> line and reports <code>✓ Valid — 14 issue(s)</code>; that is the documented choice, not a regression — enabling it
 unconditionally would move the default from <code>Valid — 14</code> to <code>Invalid — 23</code> on an
@@ -1680,7 +1680,7 @@ reference to itself. That duplication is the defect the ruling removes, and it i
 a stronger objection than the "duplicate CSL entry" risk I raised against (a):
 the duplication already exists.</p>
 <ul>
-<li><code>scripts/cited-source-availability-audit.py:86</code> already carries
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/cited-source-availability-audit.py#L86"><code>scripts/cited-source-availability-audit.py:86</code></a> already carries
 <code>SELF_KEYS = {"manuscript", "leitner2026"}</code>. The corpus had already concluded
 these are one thing; it just had no place to put it.</li>
 </ul>
@@ -1704,19 +1704,19 @@ warning still binds on both: repointing a citation at a near-miss is worse
 than a broken link.</li>
 </ul>
 <h3>Sequencing — this cannot land yet, and that is not a stall</h3>
-<p><code>folio/</code> <strong>does not exist</strong>. The rehoming is part of <code>qou-yqko</code>
+<p><code>folio/</code> <strong>does not exist</strong>. The rehoming is part of <a href="../qou-yqko/"><code>qou-yqko</code></a>
 (<code>content/</code> → <code>folio/</code>), where this ruling is also recorded. Doing it before
 <code>folio/</code> exists would mean deleting the only held record of the work's
 metadata with nowhere to put it.</p>
 <p>Measured consumers that will need to resolve the key afterwards: <strong>32 Lean
 <code>-- Ref:</code> sites, 4 <code>.ts</code> <code>cites[]</code>, 3 <code>.jsonld</code></strong> (the knowledge graph — so this
 touches the KG the owner has made authoritative), plus the generated
-<code>references.bib</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>.</p>
 <p><strong>Status stays <code>todo</code>.</strong> Per AGENTS.md §13a the ruling settles <em>what</em> to do, not
 that it is done.</p>
-<h2>2026-11-21 — expo-chapter drain (session <a href="https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN">https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN</a>, issue #8826)</h2>
-<p>Re-measured on main 2ae54ab40 by importing <code>folio/schema/references.ts</code> (973 entries) and checking every <code>cites:[...]</code> key in <code>folio/quantum-observable-universe/**/*.ts</code> (keys with <code>:</code> skipped as cross-paper): <strong>0 unresolved</strong>. <code>faddeev1996</code> and <code>bokut1978</code> are no longer cited anywhere; the two <code>manuscript</code> blocks now cite <code>leitner2026</code>. The citation debt this bean was filed for is gone. What remains is not citation work: (1) the owner's 2026-09-26 ruling to move <code>leitner2026</code> into <code>folio/</code> (with <code>qou-yqko</code>); (2) the missing <code>manuscript</code> / <code>:</code> carve-outs in folio-assistant's <code>cites-resolve</code>; (3) moving <code>configureReferenceRegistry</code> out of <code>if (strict)</code> in <code>scripts/run-validate.ts</code>, which this session could not verify because the light platform lacks <code>unist-util-visit</code> for the validator. Recommend closing this bean once (3) is done by someone with the full platform.</p>
-<p>2026-11-21 (expo-chapter, 68ebfb21a, PR #8889): step 4 DONE on branch. Full platform installed (pin 82b3899): --strict reports 0 cites-resolve issues; registry call moved out of if (strict). Default run Valid 6 before and after (identical lines); planted key zz-bogus-key-9999 gives Invalid 7. manuscript/leitner2026 already resolved on main (owner ruling 2026-11-15). Stays todo until #8889 merges.</p>
+<h2>2026-11-21 — expo-chapter drain (session <a href="https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN">https://claude.ai/code/session_01Qmmkt5JeUvGF2FboRQJbLN</a>, <a href="https://github.com/litlfred/qou/issues/8826">issue #8826</a>)</h2>
+<p>Re-measured on main 2ae54ab40 by importing <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>folio/schema/references.ts</code></a> (973 entries) and checking every <code>cites:[...]</code> key in <code>folio/quantum-observable-universe/**/*.ts</code> (keys with <code>:</code> skipped as cross-paper): <strong>0 unresolved</strong>. <code>faddeev1996</code> and <code>bokut1978</code> are no longer cited anywhere; the two <code>manuscript</code> blocks now cite <code>leitner2026</code>. The citation debt this bean was filed for is gone. What remains is not citation work: (1) the owner's 2026-09-26 ruling to move <code>leitner2026</code> into <code>folio/</code> (with <a href="../qou-yqko/"><code>qou-yqko</code></a>); (2) the missing <code>manuscript</code> / <code>:</code> carve-outs in folio-assistant's <code>cites-resolve</code>; (3) moving <code>configureReferenceRegistry</code> out of <code>if (strict)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a>, which this session could not verify because the light platform lacks <code>unist-util-visit</code> for the validator. Recommend closing this bean once (3) is done by someone with the full platform.</p>
+<p>2026-11-21 (expo-chapter, 68ebfb21a, <a href="https://github.com/litlfred/qou/pull/8889">PR #8889</a>): step 4 DONE on branch. Full platform installed (pin 82b3899): --strict reports 0 cites-resolve issues; registry call moved out of if (strict). Default run Valid 6 before and after (identical lines); planted key zz-bogus-key-9999 gives Invalid 7. manuscript/leitner2026 already resolved on main (owner ruling 2026-11-15). Stays todo until <a href="https://github.com/litlfred/qou/issues/8889">#8889</a> merges.</p>
 <p>Verified 100% live on origin/main (e330ab6aa04): configureReferenceRegistry runs unconditionally in scripts/run-validate.ts:146 across 1,109 bib entries with 0 cites-resolve errors.</p>
 
 

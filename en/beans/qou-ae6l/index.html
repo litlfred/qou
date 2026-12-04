@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-30T16:59:40Z">2026-07-30 16:59 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:00Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,16 +1221,16 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>For a braid word β ∈ B_n with closure K = β̂, the peripheral structure of π₁(S³∖K) gives a specific (meridian, longitude) pair. The braid word determines a specific representation in π₁, hence a specific effective slope. How does the Hecke algebra representation at q₀ select the slope? Writhe gives framing but not the 2D winding. Literature: Burde-Zieschang peripheral systems, Riley representations, Culler-Shalen theory.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: OPEN.</strong> Open, and independent of the S_leak data. Note that its motivation (matching T4 ϑ) is evidence-unreliable (see qou-4kgh).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: OPEN.</strong> Open, and independent of the S_leak data. Note that its motivation (matching T4 ϑ) is evidence-unreliable (see <a href="../qou-4kgh/">qou-4kgh</a>).</p>
 <p>Evidence: No commits or probes reference it. This is a pure-math question (peripheral system → slope) that does not depend on the S data.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>Round 51 Formalization &#x26; 50-dps Witness (PR #8228)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Round 51 Formalization &#x26; 50-dps Witness (<a href="https://github.com/litlfred/qou/pull/8228">PR #8228</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Module (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>):</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/BraidPeripheralSlopeMap.lean</code> (<code>peripheralSlopeMap_zero</code>, <code>peripheralSlopeMap_comp</code>, <code>peripheralSlopeMap_inv</code>, <code>peripheralSlopeMap_preserves_intersection</code>, <code>peripheralSlopeMap_preserves_bezout</code>, <code>meridianFilling_writhe_invariant_and_zero_longitude_iff</code>, <code>markovStabilization_compensation_iff</code>, <code>corpusKnot_blackboard_zero_surgery_slopes</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>50-dps Witness:</strong> <code>computations/probes/round51-two-loop-flat-torus-theta-weight-and-peripheral-slope.witness.json</code> (<code>scriptHash: 879cd7fbcdb2</code>, <code>scriptCommitSha: bffc9aa954100eaed1adf1a81eb35fe56e86a5f2</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR:</strong> <code>litlfred/qou#8228</code> (<code>https://github.com/litlfred/qou/pull/8228</code>, head SHA <code>8335ad54a1e5c4f7a61669fed19de6b0184f0a4d</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8228"><code>litlfred/qou#8228</code></a> (<code>https://github.com/litlfred/qou/pull/8228</code>, head SHA <a href="https://github.com/litlfred/qou/commit/8335ad54a1e5c4f7a61669fed19de6b0184f0a4d"><code>8335ad54a1e5c4f7a61669fed19de6b0184f0a4d</code></a>).</li>
 <li class="task-list-item"><input type="checkbox" disabled> <strong>Reviewer-separated closure:</strong> Kept at <code>status: in-progress</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T09:22:59Z">2026-08-02 09:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:32Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1223,13 +1223,13 @@ details.bb-more > .bb-log-list {
 <p>Formalize-first session (branch claude/a4-interface-magnitude-2026-08-02) reduced the A=4 >=4-body magnitude to a SINGLE under-determined scalar m (per-pair bond magnitude) in (0,1/sqrt5).</p>
 <p>DERIVED (sorry-free Lean, QOU/MassTheory/A4InterfaceMagnitude.lean):</p>
 <ul>
-<li>det(I+G)=(1-5m^2)(1-m^2) from the #3924 exchange spectrum {+-sqrt5,+-1}; b4=-ln det.</li>
+<li>det(I+G)=(1-5m^2)(1-m^2) from the <a href="https://github.com/litlfred/qou/issues/3924">#3924</a> exchange spectrum {+-sqrt5,+-1}; b4=-ln det.</li>
 <li>b4 is SURJECTIVE onto (0,inf) in m (closed-form inverse m*(t)=sqrt((6-sqrt(16+20 e^-t))/10)) and strictly monotone => the AME target is reachable (NOT scope-(b)) but matching it is a FIT.</li>
-<li>naive uniform z~0.499 has 5z^2>1 => det&#x3C;0, scope-(b) excluded (cited invariant = the spectrum). Same OVERSHOOT signature as the #4526 geometric W_geom.</li>
+<li>naive uniform z~0.499 has 5z^2>1 => det&#x3C;0, scope-(b) excluded (cited invariant = the spectrum). Same OVERSHOOT signature as the <a href="https://github.com/litlfred/qou/issues/4526">#4526</a> geometric W_geom.</li>
 </ul>
 <p>WHAT IS OPEN: an independent categorical DRIVER that fixes m in (0,1/sqrt5) strictly below the naive z (equivalently a normalized color-tube weight W strictly below the geometric d_q^2/D^2). No driver identified. A tuned m is an anchor-inversion fit; do NOT wire.</p>
-<p>NEXT HONEST STEP: derive m (or the intermediate W) from the s5-so3 fiber action / interface-operator spectral data WITHOUT inverting B(4He)/mu4/b4. Candidate: the interface operator I=c*sigma+d spectral eigenvalues on the (xi,nu) isotypic blocks (InterfaceOperatorBlockDiagonal.lean) may fix the per-pair coupling m from c,d (Hecke eigenvalues q,-q^-1) rather than a normalized character reweight. Coordinate with #4543 (BindingWeightMarkovPinning, distinct object).</p>
-<h2>2026-08-28 — interface-operator driver route MEASURED to a negative (PR #5916)</h2>
+<p>NEXT HONEST STEP: derive m (or the intermediate W) from the s5-so3 fiber action / interface-operator spectral data WITHOUT inverting B(4He)/mu4/b4. Candidate: the interface operator I=c*sigma+d spectral eigenvalues on the (xi,nu) isotypic blocks (InterfaceOperatorBlockDiagonal.lean) may fix the per-pair coupling m from c,d (Hecke eigenvalues q,-q^-1) rather than a normalized character reweight. Coordinate with <a href="https://github.com/litlfred/qou/issues/4543">#4543</a> (BindingWeightMarkovPinning, distinct object).</p>
+<h2>2026-08-28 — interface-operator driver route MEASURED to a negative (<a href="https://github.com/litlfred/qou/pull/5916">PR #5916</a>)</h2>
 <p>The 'NEXT HONEST STEP' (derive m from I=c*sigma+d, Hecke eigenvalues q,-1/q) is
 measured: a4_interface_operator_driver_search_probe.py enumerates the natural
 parameter-free functionals of {q,-1/q,h}.</p>
@@ -1238,7 +1238,7 @@ parameter-free functionals of {q,-1/q,h}.</p>
 => scope-(b) unphysical. Whole-window both-convention Lean form: zD_unphysical.</li>
 <li>gap-like (channel split) + roots: REACHES the target band (sqrt(1-1/q^2)=0.434 is
 4.2% from m*(b4)=0.416) but 4 land in band, none &#x3C;0.1% => no uniqueness => any
-match is a functional-choice fit. Confirms/extends qou-j16x.
+match is a functional-choice fit. Confirms/extends <a href="../qou-j16x/">qou-j16x</a>.
 VERDICT: interface operator does NOT categorically fix m. Magnitude stays scope-(a)
 open. Nothing wired.</li>
 </ul>
@@ -1248,9 +1248,9 @@ bond weight = a specific spectral invariant). None known.
 Audit: docs/audits/2026-08-28-a4-interface-operator-driver-search.md</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-28 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h3>Progress (Round 72 — PR litlfred/qou#8311)</h3>
+<h3>Progress (Round 72 — PR <a href="https://github.com/litlfred/qou/issues/8311">litlfred/qou#8311</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8311</code> (<code>feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1</code>, Commit 1 <code>120f8595e20646e98de0e5ba129245b973aa1574</code>, Head <code>be2282b84c903a928b1e78fc59abcd496c8ceea5</code>, <code>scriptHash: 3cfc48bf2b24</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8311"><code>litlfred/qou#8311</code></a> (<code>feat/round72-su4gate-markovzd-interface-vassiliev-lever1-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/120f8595e20646e98de0e5ba129245b973aa1574"><code>120f8595e20646e98de0e5ba129245b973aa1574</code></a>, Head <a href="https://github.com/litlfred/qou/commit/be2282b84c903a928b1e78fc59abcd496c8ceea5"><code>be2282b84c903a928b1e78fc59abcd496c8ceea5</code></a>, <code>scriptHash: 3cfc48bf2b24</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

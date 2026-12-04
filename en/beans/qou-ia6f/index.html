@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Landed: PR #6007 — the source fixes</h2>
+<h2>Landed: <a href="https://github.com/litlfred/qou/pull/6007">PR #6007</a> — the source fixes</h2>
 <p>Branch <code>claude/joint-tower-f64-declaration-2026-08-29</code>. Four defects, all in
 <code>tools/hecke-engine</code>, all fixed at the producer:</p>
 <ol>
@@ -1308,7 +1308,7 @@ and to reconstruct the artifact.</p>
 made this look expensive was the raw one; measured, git stores <strong>795 KB</strong>
 gzipped (vs ~118 KB truncated), and the corpus-wide float64 audit still runs in
 <strong>4.3 s</strong> with it in tree. All 118 evaluated blocks reproduce bit-identically.</p>
-<p><strong>(c) record the retirement</strong> — <code>computations/README.md</code> row said "Production
+<p><strong>(c) record the retirement</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/README.md"><code>computations/README.md</code></a> row said "Production
 R1+R2+R3+R4+R5min in Rust"; replaced with the measurement (five probe
 consumers, one-way <code>consumed_by</code> edge, q₀ 251 ppm off pin, shape-checks-not-
 values) and the regeneration command.</p>
@@ -1319,7 +1319,7 @@ turned up a second gap: six provenance fields the Rust binary never emits and
 main has anyway — <code>scriptFile</code>, <code>scriptHash</code>, <code>scriptCommitSha</code>, <code>commitSha</code>,
 <code>q0Anchor</code>, <code>durationMs</code>. Regenerating without restoring them would have been
 a provenance REGRESSION on the unreproducible witness. Fixed as
-<code>computations/stamp_joint_tower_witness.py</code>, routing through
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/stamp_joint_tower_witness.py"><code>computations/stamp_joint_tower_witness.py</code></a>, routing through
 <code>WitnessBuilder.stamp_staleness_metadata</code> so the Rust witness gets provenance
 by the same code path as every Python producer. <code>scriptCommitSha</code> now resolves;
 <code>"unknown"</code> on main was the fingerprint of a stamper that could not find its
@@ -1343,7 +1343,7 @@ the blocker moved from registration to memory. Left as a real compute limit.</li
 </ul>
 <p>So of five "live consumers", two were dead. That strengthens rather than
 weakens the <code>not_production</code> claim.</p>
-<p>PR #6007.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6007">PR #6007</a>.</p>
 
 
 </section>

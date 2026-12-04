@@ -1222,7 +1222,7 @@ computations/family_1_kashaev.py
 computations/alpha/alpha_cluster_recursion.py
 computations/b_over_a_v5_unified.py
 </code></pre>
-<p>Verified PRE-EXISTING, not caused by the mass_table_ppb port (qou-3wqg): the
+<p>Verified PRE-EXISTING, not caused by the mass_table_ppb port (<a href="../qou-3wqg/">qou-3wqg</a>): the
 same failure reproduces in a worktree at <code>b393679b5~1</code>. Found while checking
 consumers of the corrected ppb predictions on <code>claude/ppb-consumers-recheck</code>.</p>
 <h2>Cause: a half-migration nobody ran into</h2>
@@ -1266,7 +1266,7 @@ have had when I first lifted mass-table strings with <code>mp.mpf</code> last tu
 never-raises gate flagged it as NEW, which is the gate working on my own change.</p>
 <h2>Not done</h2>
 <p><code>magic-A-formula.witness.json</code> and <code>family-1-kashaev.witness.json</code> are NOT
-tracked. PR #554 moved both to <code>computations/_deprecated/</code> as dead-exploratory
+tracked. <a href="https://github.com/litlfred/qou/pull/554">PR #554</a> moved both to <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> as dead-exploratory
 and nothing consumes them; the <code>.py</code> files survive only because live code
 imports their functions. Running either now leaves an untracked file. Reviving a
 deliberately pruned witness is a separate decision, not mine to make in passing.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:33:05Z">2026-08-21 21:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:02Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured, not estimated</h2>
-<p><code>computations/hyperbolic_volume_literal_audit.py</code> (added in PR #5407) checks
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hyperbolic_volume_literal_audit.py"><code>computations/hyperbolic_volume_literal_audit.py</code></a> (added in <a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a>) checks
 every hand-typed hyperbolic volume against SnapPy. First run, 2026-08-21, on
 114 literals:</p>
 <pre><code>WRONG          2   disagree within the digits they print
@@ -1237,7 +1237,7 @@ UNRECOGNISED  38   not matched to a census manifold -- NOT a pass
 </ul>
 <p>True value <code>4.40083251612304610144</code>. Wrong at digit 9 (1.06e-7 relative),
 while printing 21. The corpus already holds the CORRECT 6_2 value at
-<code>probes/gap_a4_T2_per_knot_vol_probe.py:72</code>, so this is a transcription, not
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a4_T2_per_knot_vol_probe.py#L72"><code>probes/gap_a4_T2_per_knot_vol_probe.py:72</code></a>, so this is a transcription, not
 a disagreement about the manifold. Both are deuteron per-knot density probes,
 so the wrong value is upstream of a per-knot density number.</p>
 <h3>OVER_CLAIMED (24) -- one bad string, copy-pasted</h3>
@@ -1263,7 +1263,7 @@ computes. The drain for this cluster is deletion, not re-transcription.</p>
 <code>2*mp.clsin(2, mp.pi/3)</code> to 55 digits, relative error exactly 0. So
 "correct to N digits" above is a statement about the literal, not about
 SnapPy's resolution.</p>
-<h2>Scope note -- why this was NOT drained in PR #5407</h2>
+<h2>Scope note -- why this was NOT drained in <a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a></h2>
 <p>That PR fixed the three files it was already touching (the qou-substrate
 constant, the rd4 search table, the 6_1 kappa-series constant) and added the
 audit. The remaining 26 sites are spread across probes whose CONCLUSIONS may
@@ -1285,14 +1285,14 @@ derived quantity that should be excluded by name.</li>
 exits 1 while any WRONG or OVER_CLAIMED remains. Requires snappy
 (<code>pip install snappy</code>); exits 77 without it, deliberately NOT 0.</p>
 <hr>
-<h2>Update 2026-08-21 — the 2 WRONG are FIXED (PR #5407); 24 OVER_CLAIMED remain</h2>
+<h2>Update 2026-08-21 — the 2 WRONG are FIXED (<a href="https://github.com/litlfred/qou/pull/5407">PR #5407</a>); 24 OVER_CLAIMED remain</h2>
 <p><code>VOL_6_2 = 4.40083298054544839393</code> corrected to the census value in both
 deuteron per-knot density probes. Audit now reports <strong>WRONG 0</strong>. The
 remaining scope of this bean is the 24 OVER_CLAIMED plus the 38
 UNRECOGNISED triage.</p>
 <h2>Two adjacent findings, opened by this work</h2>
-<h3>A. Half-applied rename broke 4 modules (FIXED in #5407)</h3>
-<p><code>a4d9906659</code> migrated "VolDensity" -> "PerKnotDensity" across callers but
+<h3>A. Half-applied rename broke 4 modules (FIXED in <a href="https://github.com/litlfred/qou/issues/5407">#5407</a>)</h3>
+<p><a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a> migrated "VolDensity" -> "PerKnotDensity" across callers but
 never renamed the functions in <code>_li_2_q_util</code>. Measured by AST over every
 <code>from _li_2_q_util import</code> in the tree: 4 modules raised ImportError at
 import time on main, from 2 missing names.</p>
@@ -1304,7 +1304,7 @@ should ultimately be canonical? AGENTS.md's mass-formula banner says
 <code>vol_density_per_block</code> "stays valid for binding ratios only", which reads
 like the migration was intentional and unfinished.</p>
 <h3>B. An unanchored witness, not committed</h3>
-<p><code>probes/per_knot_density_borromean_q_locality_probe.py</code> had not run since
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/per_knot_density_borromean_q_locality_probe.py"><code>probes/per_knot_density_borromean_q_locality_probe.py</code></a> had not run since
 that rename landed -- its witness has NEVER existed in the repo. With the
 aliases in place it runs and emits, but the emitted witness is hand-rolled
 rather than built by <code>WitnessBuilder</code>: no <code>q0Anchor</code>, no <code>q0Value</code>, no
@@ -1384,7 +1384,7 @@ every printed width in the PSLQ basis.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>substrate/knot_volumes.py</code> <code>_vol_8_11</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/knot_volumes.py"><code>substrate/knot_volumes.py</code></a> <code>_vol_8_11</code></td>
 <td>20 real digits + <strong>30 fabricated zeros</strong>, in a variable named <code>_SNAPPY_HP_50</code></td>
 <td>20 / 50 claimed</td>
 </tr>
@@ -1458,7 +1458,7 @@ fixes above.</p>
 <code>fivetwo_stokes_matrix_zq.py</code>) — all "prints 15, good 9–11", f64-grade
 values in probe tables. Small, but they print more than they have.</li>
 <li>12 OVER_CLAIMED, incl. six <code>VOL_4_1_STR</code> sites at 29 printed / 19 good — the
-qou-f8lit 20-digit carrier again, and <code>Vol(4_1)</code> needs no literal at all
+<a href="../qou-f8lit/">qou-f8lit</a> 20-digit carrier again, and <code>Vol(4_1)</code> needs no literal at all
 (<code>2*clsin(2, pi/3)</code>).</li>
 <li>38 UNRECOGNISED triage (item 5 of the original suggested order) — untouched.</li>
 <li><code>m_tau_knot_prediction</code> witness not regenerated in this pass.</li>
@@ -1539,7 +1539,7 @@ randomized re-triangulation): 6_1, 6_3, 7_4, 8_3, 8_9, 8_12, 8_17, 8_18,
 </table>
 <p>The six <code>mmu_*</code> sites are deleted outright, not corrected: <code>Vol(4_1)</code> is
 <code>2*Cl_2(pi/3)</code>, so any literal is a truncation of something the machine
-computes exactly. That closes one rung of qou-f8lit.</p>
+computes exactly. That closes one rung of <a href="../qou-f8lit/">qou-f8lit</a>.</p>
 <p><code>dt_crossknot</code>'s comment called its values "50-digit corpus constants
 truncated to float64-safe comparison width". Two of the three were good to 34
 and 21 of 46 printed — not truncations of the corpus constants, different
@@ -1593,7 +1593,7 @@ OVER_CLAIMED 0</strong>, exit 0, over 193 literals (was 93 scanned / 0 found). T
 zero is a measurement; the previous one was an absence of looking.</p>
 <p>Remaining on this bean: the 2 UNRECOGNISED, and the original item-5 triage of
 names the audit cannot map. The <code>.lean</code>/<code>.md</code>/<code>.json</code> carriers are still out
-of scope — this audit reads <code>.py</code> only, and qou-f8lit still owns the two Lean
+of scope — this audit reads <code>.py</code> only, and <a href="../qou-f8lit/">qou-f8lit</a> still owns the two Lean
 carriers at 14 and 20 digits.</p>
 <hr>
 <h2>2026-08-30 — two VC instances upgraded from open to proven, from papers already in <code>library/</code></h2>
@@ -1629,7 +1629,7 @@ carriers at 14 and 20 digits.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>6₂ is the canonical ²H (deuteron) closure</strong> in <code>substrate/knot_volumes.py</code>, so
+<p><strong>6₂ is the canonical ²H (deuteron) closure</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/knot_volumes.py"><code>substrate/knot_volumes.py</code></a>, so
 a load-bearing instance moved off open ground.</p>
 <h3>It was a reading gap, not a literature gap</h3>
 <p>Both papers were in <code>library/</code> the whole time (<code>104171-qt-83</code> + <code>ki52</code>;
@@ -1666,13 +1666,13 @@ basis splits cleanly: everything through 6 crossings plus Borromean/Whitehead
 is proven; every 8-crossing member is open.</p>
 <h3>Landed</h3>
 <ul>
-<li><code>references.bib</code>: two entries, each with a <code>note</code> recording exactly how much
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>: two entries, each with a <code>note</code> recording exactly how much
 was read (abstract + section structure, not line by line) and which fields
 were web-verified vs taken from the library filename. Both keys resolve;
 corpus unresolved-key count unchanged at 21.</li>
 <li><code>b1-hyperbolic-rows-theorem-table2-data</code> and <code>b1-current-status-table1-data</code>
 updated and cited by key.</li>
-<li>Audit: <code>docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md</code>.</li>
+<li>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md"><code>docs/audits/2026-08-30-vc-discharge-5-2-and-6-crossing.md</code></a>.</li>
 </ul>
 <p>First draft of the table carried a bean id and a dated revision note <strong>inside a
 content block</strong>; the <code>voice-branch-jargon</code> / <code>voice-time-stamped-notes</code> QA axes
@@ -1680,9 +1680,9 @@ exist precisely to stop that, so the narrative moved to the audit and this bean
 and the block kept only citations. Mechanical QA axes on both blocks: all pass
 or n/a. The <code>da-*</code> deep-audit axes remain <code>needs-agent</code> — as they are for 6,293
 blocks corpus-wide, so this is the standing state rather than a new debt.</p>
-<h2>Round 63 Update (PR #8257)</h2>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code>, Commit 1 <code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code>, <code>scriptHash: 1bf530249a70</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

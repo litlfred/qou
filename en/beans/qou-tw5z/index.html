@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-26T12:23:36Z">2026-07-26 12:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:44:26Z">2026-11-24 09:44 UTC</time></td></tr>
     </tbody></table>
@@ -1222,17 +1222,17 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (2026-11-16 — Owner Ruling <code>Q-WP3H-1 = 1</code>, PR #8143)</h2>
+<h2>Progress Update (2026-11-16 — Owner Ruling <code>Q-WP3H-1 = 1</code>, <a href="https://github.com/litlfred/qou/pull/8143">PR #8143</a>)</h2>
 <ul>
-<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Torsion/MultiplicativeIntegralCurvature.lean</code> (<code>0</code> <code>sorry</code>, PR <code>litlfred/qou#8143</code>, commit <code>7df80d1c2e228518b2ca15ec1d314be46da8e524</code>):
+<li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Torsion/MultiplicativeIntegralCurvature.lean</code> (<code>0</code> <code>sorry</code>, PR <a href="https://github.com/litlfred/qou/issues/8143"><code>litlfred/qou#8143</code></a>, commit <a href="https://github.com/litlfred/qou/commit/7df80d1c2e228518b2ca15ec1d314be46da8e524"><code>7df80d1c2e228518b2ca15ec1d314be46da8e524</code></a>):
 <ul>
 <li><code>surfaceOrderingShift_eq_neg_pi_sq_div_three</code>: <code>-(Real.pi ^ 2 / 6) - (Real.pi ^ 2 / 6) = -Real.pi ^ 2 / 3</code>.</li>
 <li><code>hasSum_neg_two_zeta_two</code> &#x26; <code>tsum_neg_two_zeta_two_eq_surfaceOrderingShift</code>: proves <code>HasSum (fun n : ℕ => -2 * (1 / (n : ℝ) ^ 2)) (-Real.pi ^ 2 / 3)</code> and <code>∑' n : ℕ, -2 * (1 / (n : ℝ) ^ 2) = -Real.pi ^ 2 / 3</code> (<code>-2 * ζ(2)</code>).</li>
 <li><code>iterated_partB_shift_eq_neg_pi_sq_div_three</code> &#x26; <code>naStokes_partB_shift_eq_surfaceOrderingShift</code>: proves that under <code>[NaStokesPartBOrdering x]</code>, <code>physicalPartB - LiTwo x = surfaceOrderingShift = -Real.pi ^ 2 / 3</code>.</li>
 </ul>
 </li>
-<li>Verified to 50+ dps in <code>computations/probes/yekutieli_multiplicative_integral_curvature_probe.py</code> (<code>computations/probes/yekutieli-multiplicative-integral-curvature.witness.json</code>): <code>-2 * zeta(2) = -3.289868133696452872944830333292050378437899802413596875471116458740015 = -pi^2 / 3</code>, shifting the commuting iterated Part B value <code>-pi^2 / 6</code> to <code>-pi^2 / 2</code>.</li>
-<li>Kept at <code>status: in-progress</code> pending PR #8143 merge and owner verification.</li>
+<li>Verified to 50+ dps in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/yekutieli_multiplicative_integral_curvature_probe.py"><code>computations/probes/yekutieli_multiplicative_integral_curvature_probe.py</code></a> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/yekutieli-multiplicative-integral-curvature.witness.json"><code>computations/probes/yekutieli-multiplicative-integral-curvature.witness.json</code></a>): <code>-2 * zeta(2) = -3.289868133696452872944830333292050378437899802413596875471116458740015 = -pi^2 / 3</code>, shifting the commuting iterated Part B value <code>-pi^2 / 6</code> to <code>-pi^2 / 2</code>.</li>
+<li>Kept at <code>status: in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8143">PR #8143</a> merge and owner verification.</li>
 </ul>
 
 

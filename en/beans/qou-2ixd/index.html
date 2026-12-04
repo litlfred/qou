@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was red</h2>
-<p><code>docs/coordination/trace_convention_registry_validate.py</code> on <code>origin/main</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace_convention_registry_validate.py"><code>docs/coordination/trace_convention_registry_validate.py</code></a> on <code>origin/main</code>:</p>
 <pre><code>ERROR : R9 pyhecke.gram.z: registry says convention C
         (z = 0.49932033418369445241...) but the CODE returns
         0.6126880371464652 (|d| = 0.1134 > 1.0e-15)
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 FAIL  (1 error(s), 22 warning(s))
 </code></pre>
 <p><code>gram.py:175</code> reads <code>z = q0 ** 3 / (q0 ** 2 + 1)</code> and inverts <code>G</code> on the
-quotient <code>H_3/rad</code>. That is the migration from bean <code>qou-w8zz</code> (in-progress,
+quotient <code>H_3/rad</code>. That is the migration from bean <a href="../qou-w8zz/"><code>qou-w8zz</code></a> (in-progress,
 sibling) — owner-approved and correct. The <code>blocked_migrations</code> row asserting
 <code>stays: C</code> simply did not move with it.</p>
 <p><strong>The gate worked.</strong> The registry's own note said, in advance: <em>"If this ever
@@ -1238,7 +1238,7 @@ the resolution recorded. Moved rather than deleted — its <code>reason</code> i
 clearest statement in the repo of why the full Wedderburn Gram cannot be
 inverted under D, and that is still true.</li>
 <li><code>evaluators/z[4]</code> <code>pyhecke.gram.z</code>: <code>convention</code> C → D.</li>
-<li>The <code>.md</code> twin (<code>qou-ungx</code>: the twin drifts silently) and the
+<li>The <code>.md</code> twin (<a href="../qou-ungx/"><code>qou-ungx</code></a>: the twin drifts silently) and the
 <code>historical_c_sites</code> cross-reference, both of which still said "three
 places" and "BLOCKED".</li>
 <li>R9 re-run: <strong>PASS (0 errors, 22 warnings)</strong> — the 22 are the pre-existing
@@ -1267,15 +1267,15 @@ sheltered under the same blanket:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>tools/pyhecke/python/pyhecke/gram.py:650</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L650"><code>tools/pyhecke/python/pyhecke/gram.py:650</code></a></td>
 <td><code>z_ = 1 / (_mp.sqrt(q) + _mp.sqrt(qi_))</code></td>
 </tr>
 <tr>
-<td><code>tools/pyhecke/python/pyhecke/gram.py:746</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L746"><code>tools/pyhecke/python/pyhecke/gram.py:746</code></a></td>
 <td>same</td>
 </tr>
 <tr>
-<td><code>tools/pyhecke/python/pyhecke/atom.py:691</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L691"><code>tools/pyhecke/python/pyhecke/atom.py:691</code></a></td>
 <td><code>z_mark = 1.0 / (q0 ** 0.5 + qi ** 0.5)</code></td>
 </tr>
 </tbody>
@@ -1294,7 +1294,7 @@ convention by 22%. R9 does not see it: it evaluates the module attribute
 registry row (unexplained)"</strong> and count as actionable: <code>0 -> 3</code>.</p>
 <h2>Next</h2>
 <ul>
-<li><strong>Not fixing the three sites here.</strong> <code>gram.py</code> is <code>qou-w8zz</code>'s active scope
+<li><strong>Not fixing the three sites here.</strong> <code>gram.py</code> is <a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s active scope
 (sibling, in-progress, branch <code>claude/gram-convention-d-quotient-2026-08-15</code>,
 14 commits ahead of main and NOT carrying this registry fix). Changing the
 mpmath trace path underneath an in-flight migration is how the original
@@ -1353,31 +1353,31 @@ of them live producers in <code>computations/</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/_habiro_coefficient_extract.py:136</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_habiro_coefficient_extract.py#L136"><code>computations/_habiro_coefficient_extract.py:136</code></a></td>
 <td><code>_markov_z_q()</code></td>
 </tr>
 <tr>
-<td><code>computations/_helium_habiro_coefficient_extract.py:80</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/_helium_habiro_coefficient_extract.py#L80"><code>computations/_helium_habiro_coefficient_extract.py:80</code></a></td>
 <td><code>_markov_z_q()</code></td>
 </tr>
 <tr>
-<td><code>computations/inter_nucleon_linked_channel.py:116</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/inter_nucleon_linked_channel.py#L116"><code>computations/inter_nucleon_linked_channel.py:116</code></a></td>
 <td><code>z_factor()</code></td>
 </tr>
 <tr>
-<td><code>computations/knot_operator_census_group_actions.py:79</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/knot_operator_census_group_actions.py#L79"><code>computations/knot_operator_census_group_actions.py:79</code></a></td>
 <td><code>z_factor()</code></td>
 </tr>
 <tr>
-<td><code>computations/lepton_t2n_torus_tower.py:78</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lepton_t2n_torus_tower.py#L78"><code>computations/lepton_t2n_torus_tower.py:78</code></a></td>
 <td><code>z_factor()</code></td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_ck_sseries_operator_match_probe.py:94</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_sseries_operator_match_probe.py#L94"><code>computations/qbeta/qbeta_ck_sseries_operator_match_probe.py:94</code></a></td>
 <td><code>zf()</code> (probe)</td>
 </tr>
 <tr>
-<td><code>tools/sage-examples/scripts/hecke_surface.py:56</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/sage-examples/scripts/hecke_surface.py#L56"><code>tools/sage-examples/scripts/hecke_surface.py:56</code></a></td>
 <td><code>markov_z()</code></td>
 </tr>
 </tbody>
@@ -1392,14 +1392,14 @@ that the blind spot is always in the <em>shape</em> the detector keys on.</p>
 <li><strong>Migrate the 5 live producers + 1 probe</strong>, then regenerate their witnesses
 on the serial harness. Unclaimed — not started here, because it overlaps the
 witness arc siblings are running and wants the lock.</li>
-<li><code>tools/sage-examples/scripts/hecke_surface.py</code> misclassifies as
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/sage-examples/scripts/hecke_surface.py"><code>tools/sage-examples/scripts/hecke_surface.py</code></a> misclassifies as
 "computations — live producers"; <code>classify()</code> has no sage-examples bucket.</li>
-<li>The 3 <code>gram.py</code>/<code>atom.py</code> sites stay with <code>qou-w8zz</code>.</li>
+<li>The 3 <code>gram.py</code>/<code>atom.py</code> sites stay with <a href="../qou-w8zz/"><code>qou-w8zz</code></a>.</li>
 </ol>
 <hr>
 <h2>Round 3: the six return-form producers, migrated and regenerated</h2>
 <p>All six moved to <code>z = q^3/(q^2+1)</code>. Audit <strong>11 -> 5 actionable</strong>; the 5 left are
-the 4 pyhecke sites (<code>qou-w8zz</code>'s scope) and one sage example that misclassifies
+the 4 pyhecke sites (<a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s scope) and one sage example that misclassifies
 as a live producer.</p>
 <p>Witnesses regenerated serially, lock held, nothing else running:</p>
 <table>
@@ -1528,9 +1528,9 @@ test that matters for a detector built after the fact.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>pyhecke/gram.py:637</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L637"><code>pyhecke/gram.py:637</code></a></td>
 <td><code>tr_m_mp</code></td>
-<td>qou-w8zz's scope, registered in R9/R10</td>
+<td><a href="../qou-w8zz/">qou-w8zz</a>'s scope, registered in R9/R10</td>
 </tr>
 <tr>
 <td><code>c_3_categorical_derivation_attempt.py:184</code></td>
@@ -1538,12 +1538,12 @@ test that matters for a detector built after the fact.</p>
 <td>NEW, unverified</td>
 </tr>
 <tr>
-<td><code>from_scratch/wedderburn_markov.py:191</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/from_scratch/wedderburn_markov.py#L191"><code>from_scratch/wedderburn_markov.py:191</code></a></td>
 <td><code>wenzl_y_lambda</code></td>
 <td>NEW, unverified</td>
 </tr>
 <tr>
-<td><code>probes/qbeta_5two_categorical_markov_volume_probe.py:132</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_categorical_markov_volume_probe.py#L132"><code>probes/qbeta_5two_categorical_markov_volume_probe.py:132</code></a></td>
 <td><code>ocneanu_weights</code></td>
 <td>NEW — but the Ocneanu trace is the FULL-Hecke trace with its own normalisation, so this one may be correct as written</td>
 </tr>
@@ -1600,8 +1600,8 @@ digit. The dead antisymmetric block, arrived at from a completely different
 direction — a linear solve, not a representation-theoretic argument. Held-out
 Ocneanu gate still True; 5 assertions passed.</p>
 <h3><code>from_scratch/wedderburn_markov.wenzl_y_lambda</code> — NOT a defect</h3>
-<p><code>computations/from_scratch/README.md</code> declares the whole directory
-<strong>DEPRECATED for production</strong> (2026-05-29, #1422 decision A'), kept "for
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/from_scratch/README.md"><code>computations/from_scratch/README.md</code></a> declares the whole directory
+<strong>DEPRECATED for production</strong> (2026-05-29, <a href="https://github.com/litlfred/qou/issues/1422">#1422</a> decision A'), kept "for
 pedagogy / historical reference; not re-pursued". The file's own docstring
 reads "Wait —", "Hmm but", "This is getting complicated. Let me just use the
 SHORTCUT". No <code>WitnessBuilder</code>, no witnesses in the tree. A classifier gap, not
@@ -1611,7 +1611,7 @@ a producer defect.</p>
 <li><code>from_scratch/</code> — bucketed as DEPRECATED and excused from the actionable
 count, matching what its README already says. Bucketed rather than skipped
 outright (as <code>_deprecated/</code> is) so it stays countable.</li>
-<li><code>tools/sage-examples/</code> — bucketed, but <strong>kept actionable</strong>: nothing declares
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/tools/sage-examples"><code>tools/sage-examples/</code></a> — bucketed, but <strong>kept actionable</strong>: nothing declares
 it dead, and an example teaching convention C is arguably worse than a
 producer using it, because examples get copied.</li>
 </ul>
@@ -1620,14 +1620,14 @@ producer using it, because examples get copied.</li>
 <ol>
 <li><code>tools/sage-examples/scripts/hecke_surface.py:56 markov_z()</code> — still C, now
 correctly bucketed and still actionable.</li>
-<li>The 4 pyhecke sites remain <code>qou-w8zz</code>'s.</li>
+<li>The 4 pyhecke sites remain <a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s.</li>
 <li><code>qbeta-5two-categorical-markov-volume</code> and <code>c-3-categorical-derivation-attempt</code>
 both carry raw float64 in their witnesses (15 and 67 fields). Pre-existing,
-the <code>qou-5lw7</code> arc.</li>
+the <a href="../qou-5lw7/"><code>qou-5lw7</code></a> arc.</li>
 </ol>
 <hr>
 <h2>Round 6: the sage example was BROKEN on main, not merely stale</h2>
-<p><code>tools/sage-examples/scripts/hecke_surface.py:56</code> kept a local
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/sage-examples/scripts/hecke_surface.py#L56"><code>tools/sage-examples/scripts/hecke_surface.py:56</code></a> kept a local
 <code>markov_z(q) = 1/(q^{1/2} + q^{-1/2})</code> — a copy of a value the library also
 exports. When <code>pyhecke.gram.z</code> moved to D the copy did not follow, and the
 example's own guard fired:</p>
@@ -1640,7 +1640,7 @@ has since 2026-08-15. <code>assert abs(TR_M[1] - z) &#x3C; 1e-9</code> exists pr
 catch a local copy drifting from the library, and it did — nobody ran it.</p>
 <p>Migrated to <code>q**3/(q**2+1)</code>. Now exits 0 with
 <code>TR_M[1] == nf_tr(e_1) == 0.612688037146</code>.</p>
-<p><strong>ACTIONABLE 5 -> 4.</strong> The remaining four are all pyhecke (<code>qou-w8zz</code>).</p>
+<p><strong>ACTIONABLE 5 -> 4.</strong> The remaining four are all pyhecke (<a href="../qou-w8zz/"><code>qou-w8zz</code></a>).</p>
 <h3>A non-finding, checked rather than assumed</h3>
 <p>The example prints <code>w_λ((1,1,1)) = 0.163383228</code> — nonzero on a three-row
 partition, which is the structural signature of convention C. It is not:
@@ -1651,7 +1651,7 @@ it cannot be a normalised Markov weight. Recorded because the number <em>looks</
 exactly like the defect the witness audit exists to find.</p>
 <h2>Next</h2>
 <ul>
-<li>The 4 pyhecke sites stay with <code>qou-w8zz</code>.</li>
+<li>The 4 pyhecke sites stay with <a href="../qou-w8zz/"><code>qou-w8zz</code></a>.</li>
 <li>Nothing else outside pyhecke is on convention C by the current detectors.</li>
 </ul>
 <hr>
@@ -1666,7 +1666,7 @@ spelling, the return form, the reciprocal form. A numeric identity cannot be
 evaded by spelling.</p>
 <h3>It has a track record</h3>
 <p><code>TR_M[5]</code> was <code>z^3</code> rather than <code>h*z^2 + z</code> until
-<code>docs/audits/2026-05-19-trm5-markov-bug.md</code>, and main carries the follow-on
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-19-trm5-markov-bug.md"><code>docs/audits/2026-05-19-trm5-markov-bug.md</code></a>, and main carries the follow-on
 commit <em>"flip trace_weights to h</em>z^2 + z — Rust and Python finally agree"*.
 No static scanner can catch that: <code>z^3</code> and <code>h*z^2+z</code> are both perfectly
 ordinary expressions in <code>z</code>, differing only in that one is right. <strong>Only
@@ -1689,7 +1689,7 @@ hand in rounds 3 and 5.</p>
 <ul>
 <li>Extend R11 coverage to the producers migrated in rounds 3/5, so their closed
 forms are gated rather than merely correct-once.</li>
-<li>The 4 pyhecke sites remain <code>qou-w8zz</code>'s.</li>
+<li>The 4 pyhecke sites remain <a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s.</li>
 </ul>
 <h3>R11 coverage of the producer layer is one entry, and that is a finding</h3>
 <p>Extending R11 to the four producers migrated in rounds 3/5 turned out to be
@@ -1755,7 +1755,7 @@ tools/sage-examples/.../hecke_surface.trace_weights
 <p>That last one is why this matters concretely: its copy drifted from the
 library and the example <strong>exited 1 on main</strong>.</p>
 <h3>Canonical home</h3>
-<p><code>computations/closed_form_tau_M.py</code> already owned <code>markov_z</code> (D) and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/closed_form_tau_M.py"><code>computations/closed_form_tau_M.py</code></a> already owned <code>markov_z</code> (D) and
 <code>hecke_h</code>, is a proper library module (no module-level <code>WitnessBuilder</code>,
 imports in 0.07 s), and is already an R9 evaluator. Added there:</p>
 <ul>
@@ -1784,7 +1784,7 @@ those three producers still cannot be imported without running, but the values
 R11 needs to gate now live in a module that can be.</p>
 <h2>Next</h2>
 <ul>
-<li>The 4 pyhecke sites remain <code>qou-w8zz</code>'s.</li>
+<li>The 4 pyhecke sites remain <a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s.</li>
 <li><code>__main__</code> guards for the three producers are still worth doing on their own
 terms (a producer that runs at import is a hazard beyond gating), but no
 longer block R11.</li>
@@ -1873,7 +1873,7 @@ specialised-to-C versions.</p>
 </table>
 <p>So it is <strong>~230x closer to the muon family than to the proton pin, while its
 comment says proton-anchored</strong> — and it equals none of them. Introduced in
-<code>e5dcd8f54</code>, an unrelated Lean commit, so copied rather than derived; it is
+<a href="https://github.com/litlfred/qou/commit/e5dcd8f54"><code>e5dcd8f54</code></a>, an unrelated Lean commit, so copied rather than derived; it is
 not a <code>Vol(4_1)</code>-ratio either.</p>
 <p><strong>Deliberately not changed.</strong> The two repairs differ by 230x in effect —
 retarget to proton (moves every number ~1.16e-8 relative, matching the comment
@@ -1887,7 +1887,7 @@ a falsification passes. That is an authorial call, not a refactor.</p>
 directive) or muon-canonical (per the magnitude)? Either way the literal
 should become an import of a canonical constant rather than a hand-typed
 near-miss.</li>
-<li>The 4 pyhecke sites remain <code>qou-w8zz</code>'s.</li>
+<li>The 4 pyhecke sites remain <a href="../qou-w8zz/"><code>qou-w8zz</code></a>'s.</li>
 </ul>
 <hr>
 <h2>Round 10: the q0 resolved — proton, by owner ruling (2026-08-15)</h2>
@@ -1944,7 +1944,7 @@ coincide with values derived elsewhere, and the wrong one made them miss by
 <code>PASS (0 errors, 23 warnings)</code>.</p>
 <hr>
 <h2>Round 11: the precision-gates double-write (reported by the merge pipeline)</h2>
-<p><code>scripts/precision-gates.sh</code> invokes <code>witness_raw_float64_audit.py</code> twice —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> invokes <code>witness_raw_float64_audit.py</code> twice —
 gating over the full corpus (line ~63), and advisory with
 <code>--scan-root docs/audits/scripts</code> (line ~89). <strong>Both wrote the same witness.</strong></p>
 <p>Reproduced before fixing:</p>
@@ -1974,12 +1974,12 @@ how a reviewer loses the thread, and the drain belongs to whoever did it.</p>
 <p>The gate exits 1 on one regression — <code>rho-k-co-casimir-extended.witness.json</code>,
 3 → 4 raw float64. That file is <strong>byte-identical to main</strong> on this branch, so
 the red is inherited. Worth flagging to whoever owns the co-Casimir refresh
-(there is a <code>docs/audits/2026-08-15-rho-k-co-casimir-stale-convention-c-needs-d-refresh.md</code>
+(there is a <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-rho-k-co-casimir-stale-convention-c-needs-d-refresh.md"><code>docs/audits/2026-08-15-rho-k-co-casimir-stale-convention-c-needs-d-refresh.md</code></a>
 on main now).</p>
 <hr>
 <h2>Round 12: my precision-gates fix was superseded by a better one</h2>
 <p>Merged 94 commits from main. One conflict, on
-<code>computations/witness_raw_float64_audit.py</code>: <strong>main landed a fix for the same
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_raw_float64_audit.py"><code>computations/witness_raw_float64_audit.py</code></a>: <strong>main landed a fix for the same
 double-write defect I had fixed an hour earlier</strong>, and theirs is better.</p>
 <table>
 <thead>
@@ -2029,7 +2029,7 @@ configured — not errors.</p>
 <h3>The audit fired on a convention CONTROL</h3>
 <p>Main's 30 new commits brought <code>ACTIONABLE 4 -> 5</code>. The new site was
 <code>qbeta_kc21_parity_convention_immunity_probe.py:141</code> (from the sibling's
-#5123), and it is a <strong>false positive of mine</strong>:</p>
+<a href="https://github.com/litlfred/qou/issues/5123">#5123</a>), and it is a <strong>false positive of mine</strong>:</p>
 <pre><code>z_of(q, conv):
   C -> sqrt(q)/(1+q)
   D -> q**3/(q**2+1)
@@ -2045,7 +2045,7 @@ returning more than one convention is a dispatcher, and a dispatcher's C branch
 is a labelled comparison by construction.</p>
 <p>Bucketed as <code>convention dispatcher (returns C and D) — labelled comparison</code>
 rather than silently skipped, so it stays countable. <strong>ACTIONABLE 5 -> 4</strong>, and
-all four remaining are pyhecke (<code>qou-w8zz</code>).</p>
+all four remaining are pyhecke (<a href="../qou-w8zz/"><code>qou-w8zz</code></a>).</p>
 <p>Selftest 42 -> 44, with fixtures pinning both directions: a C+D function is a
 dispatcher, a C-only function is not.</p>
 <hr>
@@ -2065,23 +2065,23 @@ high-precision path was not.</li>
 module whose symbols disagree passes entry by entry. A caller imports a module.</li>
 <li><strong>R11 — a derived quantity must match its own <code>z</code>.</strong> Negative-tested against
 the historical <code>TR_M[5] = z³</code> bug; it fired on my own incomplete migration in
-<code>qou-cds2</code>, which is what it exists for.</li>
-<li>Plus <strong><code>agreed-migration-pending</code></strong> (<code>qou-cdh1</code>) and <code>RC8</code>/<code>RC9</code>/<code>RC10</code>.</li>
+<a href="../qou-cds2/"><code>qou-cds2</code></a>, which is what it exists for.</li>
+<li>Plus <strong><code>agreed-migration-pending</code></strong> (<a href="../qou-cdh1/"><code>qou-cdh1</code></a>) and <code>RC8</code>/<code>RC9</code>/<code>RC10</code>.</li>
 </ul>
 <p><strong>Detector-blindness taxonomy: eleven spellings</strong>, three of which were found by
 detectors written to catch the previous blind spot, plus the counter-move that
 beats all eleven — check the algebraic form of the RESULT, not the source.</p>
-<p><strong>The corrections matter as much as the fixes</strong>, and most were mine: <code>qou-76a6</code>
+<p><strong>The corrections matter as much as the fixes</strong>, and most were mine: <a href="../qou-76a6/"><code>qou-76a6</code></a>
 retracted entirely (25 sites measured against a five-day-stale checkout); 53
 orphans → 3; the closed-form detector's 50 false positives → 4; "151 coverable"
 → 13 → 2; "two mpmath consumers" → four; "~10 of 13 declarable" → wrong, killed
 by checking semantics; and a verified 40-minute run destroyed by my own
 <code>git checkout -- computations/*.witness.json</code> glob.</p>
 <p><strong>Everything still open has its own bean</strong> and none of it belongs here:
-<code>qou-11wz</code> (the five-witness cascade from the atom.py migration), <code>qou-a28x</code>
-(the 11 WEAK provenance candidates), <code>qou-cdh3</code>, <code>qou-cds1</code>, <code>qou-cds3</code>,
-<code>qou-cds4</code>, <code>qou-cds5</code>, <code>qou-pvem</code>, and <code>prf:interface-knot-markov-z</code> left
-deliberately red under <code>qou-cdh4</code>.</p>
+<a href="../qou-11wz/"><code>qou-11wz</code></a> (the five-witness cascade from the atom.py migration), <a href="../qou-a28x/"><code>qou-a28x</code></a>
+(the 11 WEAK provenance candidates), <a href="../qou-cdh3/"><code>qou-cdh3</code></a>, <a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="../qou-cds3/"><code>qou-cds3</code></a>,
+<a href="../qou-cds4/"><code>qou-cds4</code></a>, <a href="../qou-cds5/"><code>qou-cds5</code></a>, <a href="../qou-pvem/"><code>qou-pvem</code></a>, and <code>prf:interface-knot-markov-z</code> left
+deliberately red under <a href="../qou-cdh4/"><code>qou-cdh4</code></a>.</p>
 
 
 </section>

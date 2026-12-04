@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-cdx1. Surfaced by qou-2ixd's producer-audit bucket split; left open
-by qou-cdh2 and qou-cds2, both of which closed around it.</p>
+<p>Parent: <a href="../qou-cdx1/">qou-cdx1</a>. Surfaced by <a href="../qou-2ixd/">qou-2ixd</a>'s producer-audit bucket split; left open
+by <a href="../qou-cdh2/">qou-cdh2</a> and <a href="../qou-cds2/">qou-cds2</a>, both of which closed around it.</p>
 <h2>The site</h2>
 <pre><code>tools/pyhecke/python/pyhecke/atom.py:691   z_mark = 1.0 / (q0 ** 0.5 + qi ** 0.5)
                                     :713   Vs = z_mark * a_arr[i] + b_arr[i]
@@ -1226,7 +1226,7 @@ It is in <code>pyhecke.atom</code> — a DIFFERENT module from <code>pyhecke.gra
 <code>intra_module_split_waivers</code> never covered it and why the blanket
 "tools/pyhecke — unexplained" bucket hid it behind gram.py's three until the
 audit's buckets were split.</p>
-<p>After qou-cds2 migrated the gram mpmath path, this is the <strong>only</strong> actionable
+<p>After <a href="../qou-cds2/">qou-cds2</a> migrated the gram mpmath path, this is the <strong>only</strong> actionable
 convention-C site left in the producer layer: <code>convention-c-producer-audit.py</code>
 reports <code>1 site / 1 file</code>, ACTIONABLE.</p>
 <h2>Why it was not migrated with the rest — measured blast radius</h2>
@@ -1246,16 +1246,16 @@ computations/rho-k-graded-atomic-mass.witness.json
 </code></pre>
 <p>And it reaches the SHIPPED package: <code>gram.py</code> exports the function in <code>__all__</code>
 (:501) and falls back to this Python implementation (:888-891), which
-<code>hecke_core.py:138</code> and the generated <code>qou-mass/src/qou_mass/_internal/hecke_core.py</code>
+<code>hecke_core.py:138</code> and the generated <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/hecke_core.py"><code>qou-mass/src/qou_mass/_internal/hecke_core.py</code></a>
 both import.</p>
 <h2>Two gates before touching it</h2>
 <ol>
-<li><strong>The native/Python pair is the qou-j6il shape.</strong> <code>gram.py:888-891</code> dispatches
-to <code>pyhecke_native</code> and falls back to this. qou-j6il was the trap where the
+<li><strong>The native/Python pair is the <a href="../qou-j6il/">qou-j6il</a> shape.</strong> <code>gram.py:888-891</code> dispatches
+to <code>pyhecke_native</code> and falls back to this. <a href="../qou-j6il/">qou-j6il</a> was the trap where the
 installed .so returned <code>markov_z(q0) = 0.4993203341836945</code> (C) while its Rust
 source read D. Compare both implementations at q0 BEFORE migrating either, or
 you will migrate one arm of a pair and not know it.</li>
-<li><strong>Order the cascade.</strong> qou-eea0's lesson: producers read each other's
+<li><strong>Order the cascade.</strong> <a href="../qou-eea0/">qou-eea0</a>'s lesson: producers read each other's
 witnesses, so a stale upstream propagates into a freshly-migrated downstream
 and the downstream output looks clean. Five live witnesses here, at least one
 (<code>rho-k-graded-atomic-mass</code>) in the mass chain.</li>
@@ -1268,7 +1268,7 @@ the anti-fit discipline working as designed), and a mass-table movement should
 be measured and reported deliberately, not arrive as a side effect.</p>
 <hr>
 <h2>2026-08-16 — migrated, and gate 1 found something bigger than a stale site</h2>
-<p><strong>Gate 1 (the <code>qou-j6il</code> shape) fired.</strong> The installed <code>pyhecke_native</code> returns
+<p><strong>Gate 1 (the <a href="../qou-j6il/"><code>qou-j6il</code></a> shape) fired.</strong> The installed <code>pyhecke_native</code> returns
 <code>markov_z(q₀) = 0.6126880371464652</code> — convention <strong>D</strong>, matching its Rust source,
 so the stale-<code>.so</code> trap itself is resolved. But comparing the two <em>arms of this
 function</em> at q₀ for (Z,N) = (1,0), before any change:</p>
@@ -1313,12 +1313,12 @@ permanently split, because <code>hecke_core</code> bypasses the dispatcher:</p>
 <li><code>from hecke_core import …</code> — <code>mass_table_comprehensive.py</code>,
 <code>brane_tower_isospin_diagnosis.py</code>, <code>li2q_fbor_expansion_probe.py</code> → the raw
 <strong>Python</strong> implementation → <strong>convention C</strong></li>
-<li><code>from pyhecke.gram import …</code> — <code>probes/adjacent_vs_full_probe.py</code> → native
+<li><code>from pyhecke.gram import …</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/adjacent_vs_full_probe.py"><code>probes/adjacent_vs_full_probe.py</code></a> → native
 dispatch → <strong>convention D</strong></li>
 </ul>
 <p>Two callers of the same named function, getting different physics, decided by
 which module they imported it through. The shipped
-<code>qou-mass/src/qou_mass/_internal/hecke_core.py:131</code> carries the same direct
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/hecke_core.py#L131"><code>qou-mass/src/qou_mass/_internal/hecke_core.py:131</code></a> carries the same direct
 import, so the package was on the C route too — and since it imports the real
 library rather than vendoring <code>atom.py</code>, this fix reaches it.</p>
 <p><strong>After the migration the arms converge:</strong> worst |python − native| across
@@ -1341,7 +1341,7 @@ computations/p2-5-symbolic-q-audit.witness.json
 computations/rho-k-graded-atomic-mass.witness.json
 </code></pre>
 <p>Movement is material: per-generator <code>std</code> moves ~+11.9 % at (1,0). Not
-regenerated here — gate 2 (qou-eea0 ordering: producers read each other's
+regenerated here — gate 2 (<a href="../qou-eea0/">qou-eea0</a> ordering: producers read each other's
 witnesses, so a stale upstream propagates into a freshly-migrated downstream and
 looks clean) needs a deliberate cascade, and <code>rho-k-graded-atomic-mass</code> is in the
 mass chain. Leaving them stale is taxonomy row 10 and is tracked, not ignored.</p>
@@ -1446,9 +1446,9 @@ would have been the surprising outcome.</p>
 the older environment); and <code>m_p_facade_MeV</code> moving <code>938.2720881603788 → 938.2720894273243</code> is a <strong>calibrated facade</strong> shifting at rel 1.35e-11, not the
 CODATA input (<code>M_P_MEV = 938.27208816</code>, unchanged).</p>
 <h3>What this cost, and what it bought — taxonomy row 13</h3>
-<p><code>scriptHash</code> on <code>pyhecke-h3-vs-h3a-impact-comparison</code> read <strong><code>2b01c1d6a433</code>
-before and <code>2b01c1d6a433</code> after</strong>. The producer file never changed; the
-staleness came through <code>pyhecke/atom.py</code>, a <strong>dependency</strong>. So the corpus's
+<p><code>scriptHash</code> on <code>pyhecke-h3-vs-h3a-impact-comparison</code> read <strong><a href="https://github.com/litlfred/qou/commit/2b01c1d6a433"><code>2b01c1d6a433</code></a>
+before and <a href="https://github.com/litlfred/qou/commit/2b01c1d6a433"><code>2b01c1d6a433</code></a> after</strong>. The producer file never changed; the
+staleness came through <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a>, a <strong>dependency</strong>. So the corpus's
 staleness check answered <em>"current"</em> about a witness that was materially wrong —
 correctly by its own definition, and wrongly in fact.</p>
 <p>That is worse than rows 6 and 10 rather than another instance of them: those are

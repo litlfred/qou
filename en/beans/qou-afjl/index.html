@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T04:49:12Z">2026-09-07 04:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim</h2>
-<p><code>computations/mass-per-knot-density.witness.json</code> has carried
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass-per-knot-density.witness.json"><code>computations/mass-per-knot-density.witness.json</code></a> has carried
 <code>allPassed: false</code> on <code>main</code> since <strong>2026-08-21</strong>, on one assertion,
 <code>per_knot_density_equiv_per_knot_density</code>, at a byte-identical
 <strong><code>|Δ| = 1139.0</code></strong> against a tolerance of <code>1e-40</code>. It passed at
@@ -1272,7 +1272,7 @@ formula in <code>prop:hoefsmit-scattering-pipeline</code> Stage 4."</em></p>
 measured 2.5158 against the docstring's "≈ 2.38" is a second, smaller
 discrepancy that this bean does not resolve.</p>
 <h2>The cause, and why the commit message is misleading</h2>
-<p><code>dfc1cfcde2</code> (2026-08-21, <em>"fix: three deferred breaks — a <strong>documented
+<p><a href="https://github.com/litlfred/qou/commit/dfc1cfcde2"><code>dfc1cfcde2</code></a> (2026-08-21, <em>"fix: three deferred breaks — a <strong>documented
 rename</strong>, and a NameError tested not guessed"</em>) changed the left side:</p>
 <pre><code class="language-diff">-    eq = abs(per_knot_density_borromean(q) - per_knot_density_vd(...))
 +    eq = abs(vol_density_borromean(q)      - per_knot_density_vd(...))
@@ -1411,7 +1411,7 @@ callers does not touch it.</p>
 <p>Measured at the proton q₀, 50 dps. The docstring's "≈ 2.38×" is exactly
 <code>linking_weight_family_a / 1.065 = 2.37819686</code>. So it is not a bad
 approximation of the measured 2.5158 — it is quoting a <strong>different tr_M(𝓑₃)</strong>,
-namely <strong>1.065</strong>, which is claimant #4 in the <code>qou-soj6</code> tr_M census, recorded
+namely <strong>1.065</strong>, which is claimant #4 in the <a href="../qou-soj6/"><code>qou-soj6</code></a> tr_M census, recorded
 there as UNEXPLAINED and not matched by the cache since 2026-08-29.</p>
 <p><strong>That does not settle which tr_M is right, because there are four computed
 candidates and no two agree.</strong> All four come from the <em>same</em> Jones polynomial
@@ -1483,7 +1483,7 @@ sorry-free Lean closed form not reproduce it? The table is computed in
 <code>mass_per_knot_density.py</code> rather than quoted, so it cannot go stale against the
 functions it describes.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8319">#8319</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

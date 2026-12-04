@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <a href="../qou-xip2/"><code>qou-xip2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <code>qou-xip2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-xip2/">EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, &amp; Open Issues #2472..#9158)</a> <a href="../qou-xip2/"><code>qou-xip2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:55:53Z">2026-11-23 20:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:44:28Z">2026-11-24 09:44 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 <li>Fetch the target branch explicitly: <code>nice -n 15 git fetch origin &#x3C;headRefName></code> (NEVER bare <code>git fetch origin</code>, NEVER <code>lake build</code>).</li>
 <li>Diff against <code>origin/main</code> (<code>git diff origin/main...origin/&#x3C;headRefName> --stat</code>):
 <ul>
-<li>Check every claim against <code>docs/coordination/owner-rulings.md</code> (no retired <code>z_C</code>, no trefoil primary electron, no <code>L±</code> or virtual photons, no float64 in probes, zero fitting).</li>
+<li>Check every claim against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> (no retired <code>z_C</code>, no trefoil primary electron, no <code>L±</code> or virtual photons, no float64 in probes, zero fitting).</li>
 <li>Verify Lean files with single-thread <code>lean -DautoImplicit=false -s 65536</code> (<code>LEAN_NUM_THREADS=1</code>, <code>nice -n 15</code>) and static vacuity/axiom guards (<code>0 sorryAx</code>, <code>0</code> self-assuming projections).</li>
 </ul>
 </li>
@@ -1233,25 +1233,25 @@ details.bb-more > .bb-log-list {
 <code>gh pr close &#x3C;num> --repo litlfred/qou --comment "Consolidated onto main in #&#x3C;new_pr> (&#x3C;sha>); closing superseded PR while preserving branch &#x3C;headRefName> intact."</code></li>
 <li><strong>CRITICAL BRANCH GUARD:</strong> NEVER pass <code>--delete-branch</code> or <code>-d</code>! Preserve all remote and local branches intact.</li>
 </ol>
-<h2>PR-Drain-5: Pre-Nov-15 Legacy Migration, Molecular, TL/Hecke &#x26; Precision Salvage PRs (#5402..#7817) (<code>15</code> PRs)</h2>
+<h2>PR-Drain-5: Pre-Nov-15 Legacy Migration, Molecular, TL/Hecke &#x26; Precision Salvage PRs (<a href="https://github.com/litlfred/qou/issues/5402">#5402</a>..<a href="https://github.com/litlfred/qou/issues/7817">#7817</a>) (<code>15</code> PRs)</h2>
 <ul>
-<li><strong><code>#8161</code></strong> (<code>claude/round48-hygiene-and-gate-integrity</code>, files=30, lean_mod=0, lean_new=0, py=29): fix(qa): Round 48 hygiene &#x26; gate integrity (qou-myk3, qou-li9a, qou-ff4b, qou-ungx, qou-lz8f)</li>
-<li><strong><code>#7817</code></strong> (<code>claude/pr-4928-convention-migration-fknylp</code>, files=14, lean_mod=0, lean_new=0, py=1): Convention C→D, five weeks on: the drain is finished, the accounting drifted, and the one open item is research</li>
-<li><strong><code>#7773</code></strong> (<code>claude/molecular-word-corpus-lb-2026-10-12</code>, files=22, lean_mod=5, lean_new=0, py=6): Molecular word on the corpus L_b: factorisation, window depth, reading 3 (qou-a1hh)</li>
-<li><strong><code>#7763</code></strong> (<code>claude/corpus-search-reachable-2026-10-12</code>, files=4, lean_mod=0, lean_new=0, py=0): corpus_search reachable from agent sessions: CLI wrapper + .mcp.json entry fix (qou-q261)</li>
-<li><strong><code>#7590</code></strong> (<code>claude/rem-qstar-codata2022-figures-2026-10-10</code>, files=5, lean_mod=0, lean_new=0, py=1): rem-qstar: refresh figures to the CODATA-2022 muon pin</li>
-<li><strong><code>#7481</code></strong> (<code>claude/two-row-count-eq-dimhlf-2026-09-27</code>, files=22, lean_mod=0, lean_new=10, py=7): The TL/Hecke arc after general-n semisimplicity: count↔formula, the carrier mismatch closed, WenzlTowerStep's zero consumers, and two drains — <em>TL-ideal carrier lemma ported (54802e02ba), vendor-mirror drain noted unported in qou-78bm (891264f2e0).</em></li>
-<li><strong><code>#7477</code></strong> (<code>claude/bk-crossing-coordination-woiqj3</code>, files=9, lean_mod=0, lean_new=0, py=1): precision-gate triage (1 laundered float64 fixed, 2 REDs triaged as non-defects) + two AGENTS.md figure corrections, one of which surfaced an unadjudicated duplicate of Neumann–Zagier 1985</li>
-<li><strong><code>#7123</code></strong> (<code>claude/tl-gs-basis-citation-2026-09-07</code>, files=11, lean_mod=0, lean_new=1, py=3): probe(qou-cds1): the TL closure rule was in this corpus all along — a path-5 failure, corrected and then checked — <em>Tranche 1 ported in 35fab5703f; check remaining probe/doc files before closing.</em></li>
-<li><strong><code>#6361</code></strong> (<code>claude/qbeta-inversion-chain-audit-2026-08-31</code>, files=6, lean_mod=0, lean_new=1, py=2): qou-cds1: the negative (1³) weight is an INTERVAL fact — deflating two prior claims, one of them mine</li>
-<li><strong><code>#6350</code></strong> (<code>claude/mkmpi-conditionality-measure-2026-08-31</code>, files=2, lean_mod=0, lean_new=0, py=1): L2 option 3: the "0/5 unconditional" headline rests on two claims — one stale, one conflated</li>
-<li><strong><code>#6342</code></strong> (<code>claude/convention-migration-validation-77exfa</code>, files=11, lean_mod=0, lean_new=0, py=4): qou-cds1 entries 9 + 15 + 16: the |c_4| threshold, a clean pinning/non-D sweep, two gates that rejected their own output, and three retractions of my own claims</li>
-<li><strong><code>#6307</code></strong> (<code>claude/symbolic-nf-bottleneck-2026-08-30</code>, files=2, lean_mod=0, lean_new=0, py=2): perf(hecke_core_symbolic): the symbolic NF fold was exponential — LaurentQ kernel takes A=2 from >240 s to 0.024 s</li>
-<li><strong><code>#6025</code></strong> (<code>claude/joint-tower-f64-declaration-2026-08-29</code>, files=12, lean_mod=0, lean_new=0, py=2): Add witness truncation and provenance stamping for joint-tower-sdp</li>
-<li><strong><code>#5861</code></strong> (<code>claude/diagram-calculus-sphere-transition-ei9rdz</code>, files=4, lean_mod=0, lean_new=1, py=0): docs(glossary,lean): cite barrett1993 for spherical terminology; close the Barrett–Westbury referee hole</li>
-<li><strong><code>#5402</code></strong> (<code>claude/jet-algebraic-dependence-2026-08-21</code>, files=9, lean_mod=0, lean_new=0, py=1): bean qou-j4mn: jet dependence is forced (holds), but "min degree 7" is convention-C-frame — under D it is 3</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/8161"><code>#8161</code></a></strong> (<code>claude/round48-hygiene-and-gate-integrity</code>, files=30, lean_mod=0, lean_new=0, py=29): fix(qa): Round 48 hygiene &#x26; gate integrity (<a href="../qou-myk3/">qou-myk3</a>, <a href="../qou-li9a/">qou-li9a</a>, <a href="../qou-ff4b/">qou-ff4b</a>, <a href="../qou-ungx/">qou-ungx</a>, <a href="../qou-lz8f/">qou-lz8f</a>)</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7817"><code>#7817</code></a></strong> (<code>claude/pr-4928-convention-migration-fknylp</code>, files=14, lean_mod=0, lean_new=0, py=1): Convention C→D, five weeks on: the drain is finished, the accounting drifted, and the one open item is research</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7773"><code>#7773</code></a></strong> (<code>claude/molecular-word-corpus-lb-2026-10-12</code>, files=22, lean_mod=5, lean_new=0, py=6): Molecular word on the corpus L_b: factorisation, window depth, reading 3 (<a href="../qou-a1hh/">qou-a1hh</a>)</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7763"><code>#7763</code></a></strong> (<code>claude/corpus-search-reachable-2026-10-12</code>, files=4, lean_mod=0, lean_new=0, py=0): corpus_search reachable from agent sessions: CLI wrapper + .mcp.json entry fix (<a href="../qou-q261/">qou-q261</a>)</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7590"><code>#7590</code></a></strong> (<code>claude/rem-qstar-codata2022-figures-2026-10-10</code>, files=5, lean_mod=0, lean_new=0, py=1): rem-qstar: refresh figures to the CODATA-2022 muon pin</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7481"><code>#7481</code></a></strong> (<code>claude/two-row-count-eq-dimhlf-2026-09-27</code>, files=22, lean_mod=0, lean_new=10, py=7): The TL/Hecke arc after general-n semisimplicity: count↔formula, the carrier mismatch closed, WenzlTowerStep's zero consumers, and two drains — <em>TL-ideal carrier lemma ported (54802e02ba), vendor-mirror drain noted unported in <a href="../qou-78bm/">qou-78bm</a> (891264f2e0).</em></li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7477"><code>#7477</code></a></strong> (<code>claude/bk-crossing-coordination-woiqj3</code>, files=9, lean_mod=0, lean_new=0, py=1): precision-gate triage (1 laundered float64 fixed, 2 REDs triaged as non-defects) + two AGENTS.md figure corrections, one of which surfaced an unadjudicated duplicate of Neumann–Zagier 1985</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7123"><code>#7123</code></a></strong> (<code>claude/tl-gs-basis-citation-2026-09-07</code>, files=11, lean_mod=0, lean_new=1, py=3): probe(<a href="../qou-cds1/">qou-cds1</a>): the TL closure rule was in this corpus all along — a path-5 failure, corrected and then checked — <em>Tranche 1 ported in 35fab5703f; check remaining probe/doc files before closing.</em></li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6361"><code>#6361</code></a></strong> (<code>claude/qbeta-inversion-chain-audit-2026-08-31</code>, files=6, lean_mod=0, lean_new=1, py=2): <a href="../qou-cds1/">qou-cds1</a>: the negative (1³) weight is an INTERVAL fact — deflating two prior claims, one of them mine</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6350"><code>#6350</code></a></strong> (<code>claude/mkmpi-conditionality-measure-2026-08-31</code>, files=2, lean_mod=0, lean_new=0, py=1): L2 option 3: the "0/5 unconditional" headline rests on two claims — one stale, one conflated</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6342"><code>#6342</code></a></strong> (<code>claude/convention-migration-validation-77exfa</code>, files=11, lean_mod=0, lean_new=0, py=4): <a href="../qou-cds1/">qou-cds1</a> entries 9 + 15 + 16: the |c_4| threshold, a clean pinning/non-D sweep, two gates that rejected their own output, and three retractions of my own claims</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6307"><code>#6307</code></a></strong> (<code>claude/symbolic-nf-bottleneck-2026-08-30</code>, files=2, lean_mod=0, lean_new=0, py=2): perf(hecke_core_symbolic): the symbolic NF fold was exponential — LaurentQ kernel takes A=2 from >240 s to 0.024 s</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6025"><code>#6025</code></a></strong> (<code>claude/joint-tower-f64-declaration-2026-08-29</code>, files=12, lean_mod=0, lean_new=0, py=2): Add witness truncation and provenance stamping for joint-tower-sdp</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/5861"><code>#5861</code></a></strong> (<code>claude/diagram-calculus-sphere-transition-ei9rdz</code>, files=4, lean_mod=0, lean_new=1, py=0): docs(glossary,lean): cite barrett1993 for spherical terminology; close the Barrett–Westbury referee hole</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/5402"><code>#5402</code></a></strong> (<code>claude/jet-algebraic-dependence-2026-08-21</code>, files=9, lean_mod=0, lean_new=0, py=1): bean <a href="../qou-j4mn/">qou-j4mn</a>: jet dependence is forced (holds), but "min degree 7" is convention-C-frame — under D it is 3</li>
 </ul>
-<p>Batch 5 15-PR ledger committed at 75acb71b14a: 5 100%-superseded (#7763, #7481, #7477, #7123, #6025), 1 immediate clean merge candidate (#8161), 9 conflicting/draft.</p>
+<p>Batch 5 15-PR ledger committed at 75acb71b14a: 5 100%-superseded (<a href="https://github.com/litlfred/qou/issues/7763">#7763</a>, <a href="https://github.com/litlfred/qou/issues/7481">#7481</a>, <a href="https://github.com/litlfred/qou/issues/7477">#7477</a>, <a href="https://github.com/litlfred/qou/issues/7123">#7123</a>, <a href="https://github.com/litlfred/qou/issues/6025">#6025</a>), 1 immediate clean merge candidate (<a href="https://github.com/litlfred/qou/issues/8161">#8161</a>), 9 conflicting/draft.</p>
 
 
 </section>

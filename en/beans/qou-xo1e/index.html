@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESOLVED 2026-08-09 — fixed upstream, verified, site migrated</h2>
-<p><strong>The bean never needed working.</strong> Commit <code>a8450681a9</code>
+<p><strong>The bean never needed working.</strong> Commit <a href="https://github.com/litlfred/qou/commit/a8450681a9"><code>a8450681a9</code></a>
 (<em>"fix(lean): Infinitesimal.</em>, PosSemidef row/col, GradedTraceResidueSplit"*)
 had already landed the exact repair proposed below — the four theorems are now
 <code>Infinitesimal.neg</code> / <code>Infinitesimal.add</code> / <code>IsFinite.add</code> / <code>IsFinite.neg</code>,
@@ -1294,7 +1294,7 @@ predicates need to be non-reducible or restructured. <strong>That is a judgment 
 about the file's intended API, not a mechanical rename</strong> — hence this bean
 rather than a drive-by fix.</p>
 <h2>How it was found, and one correction</h2>
-<p>Surfaced by the <code>qou-qint</code> q-integer consolidation sweep (PR #4838): the
+<p>Surfaced by the <a href="../qou-qint/"><code>qou-qint</code></a> q-integer consolidation sweep (<a href="https://github.com/litlfred/qou/pull/4838">PR #4838</a>): the
 migration's auto-revert refused this file. My first reading was that <em>adding</em>
 <code>import QOU.MathlibExt.QIntegerCanonical</code> caused the collision, i.e. that the
 canonical module's import cone declared a competing <code>QOU.FluidDynamics.add</code>.</p>
@@ -1310,10 +1310,10 @@ batch left unmigrated.</p>
 <h2>Related</h2>
 <p>Fourth red-or-unchecked file surfaced by this line of work:</p>
 <ul>
-<li><code>QOU/Archimedean/QMomentum.lean</code> — <code>writhe</code> outside its namespace; <strong>fixed</strong> in #4791.</li>
-<li><code>braids-and-knots/chi-std-pernucleon-closed-form.lean</code> — red on main, still open.</li>
-<li><code>qou-orph</code> / <code>qou-k448</code> — the orphan-module class.</li>
-<li><code>qou-87ms</code> — why the preflight does not catch these (working-tree-only scope).</li>
+<li><code>QOU/Archimedean/QMomentum.lean</code> — <code>writhe</code> outside its namespace; <strong>fixed</strong> in <a href="https://github.com/litlfred/qou/issues/4791">#4791</a>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean"><code>braids-and-knots/chi-std-pernucleon-closed-form.lean</code></a> — red on main, still open.</li>
+<li><a href="../qou-orph/"><code>qou-orph</code></a> / <a href="../qou-k448/"><code>qou-k448</code></a> — the orphan-module class.</li>
+<li><a href="../qou-87ms/"><code>qou-87ms</code></a> — why the preflight does not catch these (working-tree-only scope).</li>
 </ul>
 
 

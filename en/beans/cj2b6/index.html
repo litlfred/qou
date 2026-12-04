@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <code>qou-b1je</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <a href="../qou-b1je/"><code>qou-b1je</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <code>qou-b1je</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <a href="../qou-b1je/"><code>qou-b1je</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-05T13:20:00Z">2026-07-05 13:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1226,9 +1226,9 @@ details.bb-more > .bb-log-list {
 <li><code>ObstructionGenericity.lean</code> (d7682e8a): nonzero obstruction vanishes at finitely many params ⇒ non-vanishing is cofinite/generic.</li>
 <li><code>PNeqNpEquivalence.lean</code> (bcc71d44): §3b-cond decomposition of the equivalence into <code>ResidueFaithfulness</code> (soundness res≠0⇐P≠NP auto; faithfulness res≠0⇒P≠NP = the open leg); <code>equivalence_collapse</code>, <code>chi_mod_vanishes_iff</code> (−6 mod n = 0 ⇔ n|6), <code>nontorsion_of_one_lt</code> — sorry-free.</li>
 <li>χ(A)=−6 chain cited (f6c7b9cd) via <code>ex:chi-minus-six-derivation</code> + <code>prf:qou-obstruction-reduction</code>; cited complexity layer + counting/decision gap isolated (6c8d4d73); Wenzl bridge stages 1–2 (ccd66dcc, 5308e0b3) discharge the semisimplicity leg sorry-free.
-The SOLE remaining open content = the faithfulness direction (res≠0 ⇒ P≠NP), which needs a formal complexity-theory layer (P, NP as an opaque Prop today). Large research gap, NOT a quick chip; the honest <code>sorry</code> stays. Active sibling on the semisimplicity/Wedderburn frontier: PR #4114 (Wenzl tranche 2). See beans qou-b8wj (review), qou-e32b (faithfulness leg), qou-yprr (Wenzl coord).</li>
+The SOLE remaining open content = the faithfulness direction (res≠0 ⇒ P≠NP), which needs a formal complexity-theory layer (P, NP as an opaque Prop today). Large research gap, NOT a quick chip; the honest <code>sorry</code> stays. Active sibling on the semisimplicity/Wedderburn frontier: <a href="https://github.com/litlfred/qou/pull/4114">PR #4114</a> (Wenzl tranche 2). See beans <a href="../qou-b8wj/">qou-b8wj</a> (review), <a href="../qou-e32b/">qou-e32b</a> (faithfulness leg), <a href="../qou-yprr/">qou-yprr</a> (Wenzl coord).</li>
 </ul>
-<h2>Location corrected 2026-08-19 (audit <code>qou-2yrn</code>)</h2>
+<h2>Location corrected 2026-08-19 (audit <a href="../qou-2yrn/"><code>qou-2yrn</code></a>)</h2>
 <p>This bean's body says the carrier is <code>instance : QouPNeqNp := sorry</code> at
 <code>QouPNeqNp.lean:75</code>. <strong>That shape and that line are both stale</strong> — there is no
 instance in the file at all, and no <code>sorry</code>. Current state on main:</p>
@@ -1241,11 +1241,11 @@ field <code>faithful : residual ≠ 0 → PNeqNPInQOU decisionCost</code> — th
 <code>qou_implies_p_neq_np_at_chi</code>); file has 0 real sorries.</li>
 </ul>
 <p>The do-not-fabricate warning this bean carries is <strong>correct and still load-bearing</strong> —
-it is now the primary live tracker for the conjecture, since the sibling bean <code>qou-b7j7</code>
+it is now the primary live tracker for the conjecture, since the sibling bean <a href="../qou-b7j7/"><code>qou-b7j7</code></a>
 (which asked an agent to <em>prove</em> the instance) has been scrapped as an attractive
 nuisance. History: an earlier revision carried a fabricated <code>⟨0, rfl⟩</code> instance
 (sign-backwards, this bean's own finding) and then a named <code>axiom</code> discharging it; both
-were removed by PR #4687 (bean <code>qou-ex7j</code>).</p>
+were removed by <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> (bean <a href="../qou-ex7j/"><code>qou-ex7j</code></a>).</p>
 <p>Also worth recording for whoever picks this up: the <code>res ≠ 0</code> half of the implication is
 <strong>not</strong> where the difficulty is. <code>chiResidual</code> is a <code>def … : ℝ := -6</code> and
 <code>chiResidual_ne_zero</code> closes by <code>norm_num</code>, so that leg is discharged definitionally.
@@ -1260,7 +1260,7 @@ generically true) and so cannot discharge the conjecture on its own.</p>
 <p>Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10089 (<code>3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10089">PR #10089</a> (<a href="https://github.com/litlfred/qou/commit/3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799"><code>3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799</code></a>).</li>
 </ul>
 
 

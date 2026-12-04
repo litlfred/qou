@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T20:05:00Z">2026-11-28 20:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-oatr/">Agy: fetch and ingest open-access transseries / resurgence sources (Berarducci-Mantova, van der Hoeven, Edgar, Ecalle, Sauzin, Aniceto-Basar-Schiappa)</a> <code>qou-oatr</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-oatr/">Agy: fetch and ingest open-access transseries / resurgence sources (Berarducci-Mantova, van der Hoeven, Edgar, Ecalle, Sauzin, Aniceto-Basar-Schiappa)</a> <a href="../qou-oatr/"><code>qou-oatr</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,15 +1227,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner request 2026-11-28T19:51Z, thread "Assess alien calculus for open gaps", verbatim: "Add transseroes formalism.  I bet we need for.polylogarithm work". Related: option 7 of the stratification discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.</p>
+<p>Owner request 2026-11-28T19:51Z, thread "Assess alien calculus for open gaps", verbatim: "Add transseroes formalism.  I bet we need for.polylogarithm work". Related: option 7 of the stratification discussion (<a href="../qou-134z/">qou-134z</a>, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.</p>
 <h2>Why</h2>
 <p>Écalle transseries are formal, well-ordered sums of monomials such as h^n e^{-kA/h}. They are algebra, not analysis: nothing is summed. Positivity is decided by the leading coefficient, so comparisons are finite checks, and the error of a truncation is a valuation (the next monomial). That is the owner's rule for error tracking (surreal resolutions, not epsilon-delta; ruling 2026-11-27), and Berarducci-Mantova embed transseries in the surreals as an ordered differential field. The polylog/dilog work needs exactly this shape: Kashaev / colored-Jones asymptotics N^{3/2} e^{N Vol/2pi} (1 + sum a_k N^{-k}), the Ohtsuki series, and the Stokes layers of Phi_b are all transseries; today they enter as real-analytic statements.</p>
 <h2>What exists (do not rebuild)</h2>
 <ul>
-<li><code>QOU/Observations/HahnOmegaOrder.lean</code>: Mathlib <code>HahnSeries Γ R</code> as a model of the omega-order valuation (<code>orderTop</code>, multiplicativity as an equality over a domain), sorry-free.</li>
-<li><code>QOU/Observations/Asymptotics.lean</code>, <code>SurrealLimitTransfer.lean</code>: the <code>OmegaOrder</code> class and the analytic-to-surreal transfer, carried as classes.</li>
-<li><code>MathlibExt/AlienDerivation.lean</code>, <code>AlienBridgeEquation.lean</code>, <code>QAlienBridgeEquation.lean</code>: alien derivations as derivations; bridge equation as a hypothesis field.</li>
-<li><code>QCalculus/FigureEightStokesQSeries.lean</code> (qou-s5qs): Stokes data of 4_1 as integer q-series.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/HahnOmegaOrder.lean"><code>QOU/Observations/HahnOmegaOrder.lean</code></a>: Mathlib <code>HahnSeries Γ R</code> as a model of the omega-order valuation (<code>orderTop</code>, multiplicativity as an equality over a domain), sorry-free.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/Asymptotics.lean"><code>QOU/Observations/Asymptotics.lean</code></a>, <code>SurrealLimitTransfer.lean</code>: the <code>OmegaOrder</code> class and the analytic-to-surreal transfer, carried as classes.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/AlienDerivation.lean"><code>MathlibExt/AlienDerivation.lean</code></a>, <code>AlienBridgeEquation.lean</code>, <code>QAlienBridgeEquation.lean</code>: alien derivations as derivations; bridge equation as a hypothesis field.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QCalculus/FigureEightStokesQSeries.lean"><code>QCalculus/FigureEightStokesQSeries.lean</code></a> (<a href="../qou-s5qs/">qou-s5qs</a>): Stokes data of 4_1 as integer q-series.</li>
 </ul>
 <h2>Plan (stages; owner says go before Lean)</h2>
 <ol>
@@ -1247,8 +1247,8 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Scope</h2>
 <p>Formal algebra only outside the boundary. No empirical value in any proof. Closes no derivation gap by itself; it is infrastructure for the constructive turn.</p>
-<h2>2026-11-28T20:50Z — stage 1 done (claude/stokes-q-series-4-1-2026-11-28, e7677ac6b9d, PR #10142)</h2>
-<p><code>QOU/Observations/TransseriesDepthOne.lean</code>: <code>Trans V R := HahnSeries (V ×ₗ ℤ) R</code>,
+<h2>2026-11-28T20:50Z — stage 1 done (claude/stokes-q-series-4-1-2026-11-28, e7677ac6b9d, <a href="https://github.com/litlfred/qou/pull/10142">PR #10142</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/TransseriesDepthOne.lean"><code>QOU/Observations/TransseriesDepthOne.lean</code></a>: <code>Trans V R := HahnSeries (V ×ₗ ℤ) R</code>,
 monomial <code>mono a n c</code> = c·e^{-a/h}hⁿ. Sorry-free (propext, Classical.choice,
 Quot.sound): <code>mono_mul</code>, <code>exp_lt_powers</code>, <code>abs_instanton_lt</code>,
 <code>pos_iff_leadingCoeff</code>, <code>pos_add_iff_of_orderTop_lt</code>, <code>leadingCoeff_mul</code>.
@@ -1273,11 +1273,11 @@ leading singularity sits off the real Borel axis.</li>
 </ul>
 <h2>Literature Handoff (2026-11-28)</h2>
 <ul>
-<li><strong>OA Literature Handoff (<code>qou-oatr</code>, 2026-11-28, PR #10174 <code>f98cd3e35806</code>):</strong> Ingested 10 OA transseries/resurgence works (Écalle Tomes I–III, Berarducci–Mantova 2018/2019, van der Hoeven 2006, Edgar 2010, Sauzin 2006/2014, Aniceto–Başar–Schiappa 2019 + <code>dimofte-gaiotto-gukov2014</code> link) on <code>origin/main</code>.</li>
+<li><strong>OA Literature Handoff (<a href="../qou-oatr/"><code>qou-oatr</code></a>, 2026-11-28, <a href="https://github.com/litlfred/qou/pull/10174">PR #10174</a> <a href="https://github.com/litlfred/qou/commit/f98cd3e35806"><code>f98cd3e35806</code></a>):</strong> Ingested 10 OA transseries/resurgence works (Écalle Tomes I–III, Berarducci–Mantova 2018/2019, van der Hoeven 2006, Edgar 2010, Sauzin 2006/2014, Aniceto–Başar–Schiappa 2019 + <code>dimofte-gaiotto-gukov2014</code> link) on <code>origin/main</code>.</li>
 </ul>
-<h2>2026-12-03 — stage 3 completed with the actual coefficients (PR #10938, issue #10936)</h2>
-<p>#10810 (<code>HabiroAdicCutAndHahnTransseriesError</code>, <code>QSqrtNeg3.borelBase41_period_four_signs</code>) already proved the rotation of <code>(72√−3)^k</code> for an ASSUMED <code>c > 0</code>. New <code>QOU/Observations/FigureEightKashaevOscillation.lean</code> (branch <code>claude/dk7p-habiro-stokes-2026-12-03</code> @ d2e7c685e, sorry-free, propext/Classical.choice/Quot.sound) supplies the actual input: <code>kashaevCoeff_pos</code> (a_n = A301732(n)/(A301733(n) n!) > 0, n ≤ 9, from the corpus lowest-terms bridge), <code>term_normal_form</code> (division-free, any CommRing, from 15552x² = −h²), <code>signedCoeff_pos_iff</code> (signs + + − − + + − − + +), <code>x_sq_of_sqrt_neg_three</code> (non-vacuity). Answer to the owner's question, through order 9: yes, period 4. All-n stays the cited large-order law.
-Remaining: stage 2 (formal d/dh on <code>Trans</code>, non-vacuity of the <code>AlienBridgeEquation</code> hypothesis on a natural alien family), stage 4 (map into <code>OmegaOrder</code>/surreal classes, Berarducci–Mantova cited). Stage 5 library done (#10174).</p>
+<h2>2026-12-03 — stage 3 completed with the actual coefficients (<a href="https://github.com/litlfred/qou/pull/10938">PR #10938</a>, <a href="https://github.com/litlfred/qou/issues/10936">issue #10936</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/10810">#10810</a> (<code>HabiroAdicCutAndHahnTransseriesError</code>, <code>QSqrtNeg3.borelBase41_period_four_signs</code>) already proved the rotation of <code>(72√−3)^k</code> for an ASSUMED <code>c > 0</code>. New <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/FigureEightKashaevOscillation.lean"><code>QOU/Observations/FigureEightKashaevOscillation.lean</code></a> (branch <code>claude/dk7p-habiro-stokes-2026-12-03</code> @ d2e7c685e, sorry-free, propext/Classical.choice/Quot.sound) supplies the actual input: <code>kashaevCoeff_pos</code> (a_n = A301732(n)/(A301733(n) n!) > 0, n ≤ 9, from the corpus lowest-terms bridge), <code>term_normal_form</code> (division-free, any CommRing, from 15552x² = −h²), <code>signedCoeff_pos_iff</code> (signs + + − − + + − − + +), <code>x_sq_of_sqrt_neg_three</code> (non-vacuity). Answer to the owner's question, through order 9: yes, period 4. All-n stays the cited large-order law.
+Remaining: stage 2 (formal d/dh on <code>Trans</code>, non-vacuity of the <code>AlienBridgeEquation</code> hypothesis on a natural alien family), stage 4 (map into <code>OmegaOrder</code>/surreal classes, Berarducci–Mantova cited). Stage 5 library done (<a href="https://github.com/litlfred/qou/issues/10174">#10174</a>).</p>
 
 
 </section>

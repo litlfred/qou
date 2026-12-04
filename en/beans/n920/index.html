@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-04T10:42:30Z">2026-07-04 10:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:58Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1243,7 +1243,7 @@ modular fit on 1260 samples, column 6; degrees &#x3C;=150 excluded, fits at
 Options: (a) Python+multiprocessing overnight run, (b) Rust-side
 (hecke-engine) modular interpolation tranche, (c) proper qZeilberger.
 Existence certificate (r&#x3C;=4 excluded, three verified windows) stands.
-PHASE-2 CONDITIONING DIAGNOSIS 2026-07-07 (PR #3450, audit
+PHASE-2 CONDITIONING DIAGNOSIS 2026-07-07 (<a href="https://github.com/litlfred/qou/pull/3450">PR #3450</a>, audit
 docs/audits/2026-07-07-borromean-recurrence-reconstruction-conditioning.md):
 the RREF-nullspace-per-sample interpolation produces RATIO entries of
 q-degree up to 252 (median 208) — coeff_c/coeff_free — and one genuinely
@@ -1254,7 +1254,7 @@ gated on an uninterrupted ~35min run (container reclaim killed 3 runs).
 Two clean routes forward: (1) finish the fixed CRT pipeline; (2) qZeilberger
 (proof-grade, mirrors aj_figure_eight_certificate.py, Lean-formalizable).
 Existence certificate stands regardless.
-QZEILBERGER ROUTE 2026-07-07 (PR #3450): shift-ratios verified exact +
+QZEILBERGER ROUTE 2026-07-07 (<a href="https://github.com/litlfred/qou/pull/3450">PR #3450</a>): shift-ratios verified exact +
 q-proper-hypergeometric (borromean_qzeil_ratios.py, 6/6) — the well-posed-
 ness precondition, DELIVERED. Operator+cert solve: symbolic sp.solve too
 slow for the cube summand; fixed-q mod-p solve is fast but the naive
@@ -1281,10 +1281,10 @@ of the telescoping nullspace grows LINEARLY with ansatz q-degree
 exists. The minimal recurrence is intrinsically ~deg-126 in q (unique,
 route-independent). CORRECTION: qZeilberger does NOT reduce operator
 degree — q-Gosper is strictly harder, not the clean next step. The right
-route is the committed Rust CRT pipeline (PR #3450) in a PERSISTENT
+route is the committed Rust CRT pipeline (<a href="https://github.com/litlfred/qou/pull/3450">PR #3450</a>) in a PERSISTENT
 compute environment (only blocker was 5 container restarts). Existence
 certificate (evidence-grade) stands.</p>
-<p>CYCLOTOMIC COEFFICIENTS DELIVERED 2026-07-07 (PR #3470,
+<p>CYCLOTOMIC COEFFICIENTS DELIVERED 2026-07-07 (<a href="https://github.com/litlfred/qou/pull/3470">PR #3470</a>,
 docs/audits/2026-07-07-borromean-habiro-cyclotomic-coefficients.md):
 the headline input — Habiro cyclotomic coefficients C_l(q) of the
 diagonal Borromean rings — extracted C_0..C_6 exactly and verified
@@ -1298,9 +1298,9 @@ object) — supplied as clean input, no forced coincidence.
 Also this branch: laptop-runnable explicit-operator reconstruction
 script (borromean_operator_reconstruct_laptop.py) delivered for the
 degree-terminus-blocked multi-hour CRT run.</p>
-<p>CORPUS NOTE 2026-08-21 (bean qou-kqbk): the primary source this bean's TITLE calls unavailable — Habiro [H1], RIMS Kokyuroku 1172 — IS in the library and is now greppable: library/1172-3/ ('ON THE COLORED JONES POLYNOMIALS OF SOME SIMPLE LINKS', Kazuo Habiro), whose own opening names 'the trefoil and the figure eight knots, the Whitehead and the Borromean links'. The 2026-07-06 unblock came via a different document (arxiv-math-0508100v6, GL2011), so the transcription stands; this is a second, independent copy of the formula's original statement available for cross-check. Its extracted title was over-welded ('THECOLOREDJONESPOLYNOMIALSOF') which is why a title-grep missed it.</p>
-<p>REVIVAL 2026-08-29 (branch claude/borromean-a-polynomial-2026-08-29, PR
-#6064). Arc reassessed after a ~7-week gap. CLOSEOUT of the physics
+<p>CORPUS NOTE 2026-08-21 (bean <a href="../qou-kqbk/">qou-kqbk</a>): the primary source this bean's TITLE calls unavailable — Habiro [H1], RIMS Kokyuroku 1172 — IS in the library and is now greppable: library/1172-3/ ('ON THE COLORED JONES POLYNOMIALS OF SOME SIMPLE LINKS', Kazuo Habiro), whose own opening names 'the trefoil and the figure eight knots, the Whitehead and the Borromean links'. The 2026-07-06 unblock came via a different document (arxiv-math-0508100v6, GL2011), so the transcription stands; this is a second, independent copy of the formula's original statement available for cross-check. Its extracted title was over-welded ('THECOLOREDJONESPOLYNOMIALSOF') which is why a title-grep missed it.</p>
+<p>REVIVAL 2026-08-29 (branch claude/borromean-a-polynomial-2026-08-29, <a href="https://github.com/litlfred/qou/pull/6064">PR
+#6064</a>). Arc reassessed after a ~7-week gap. CLOSEOUT of the physics
 hope: the reason colored-Jones q-holonomy mattered to QOU was the hope
 it would deliver the Q_beta c_k truncation constants; main's c3-wall
 capstone PROVED the odd D-ladder non-holonomic (KC22) and WITHDREW the
@@ -1318,15 +1318,15 @@ A-polynomial, or an honest primes_used ceiling. See
 docs/audits/2026-08-29-borromean-a-polynomial-revival.md.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-21 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> The explicit order-6 Borromean operator and a classical A-polynomial candidate exist. Exact annihilation is checked only for n ≤ 9, and the gap with the r = 5 existence certificate is unexplained. The claim that the AJ→c_k bridge is dead cites KC22, which is a finite-window exclusion on convention-C ladder data, not a proved non-holonomicity, so do not cite it as scope-(b).</p>
-<p>Evidence: The bean's last stated deliverable (explicit operator) has partly landed. <code>computations/borromean-operator-explicit.json</code>: <code>order: 6</code>, <code>primes_used: 6</code>, <code>verified_exact: False</code> (annihilation re-checked only for n ≤ 9). <code>borromean-a-polynomial-classical.json</code>: candidate, <code>degenerate: False</code>, "NOT independently checked". The bean records neither. The order-6 result is not reconciled with the r = 5 existence certificate (<code>borromean-diagonal-recurrence-hunt.witness.json</code>). The "PROVED non-holonomic (KC22)" closeout of the physics hope is overstated: registry KC22 (<code>docs/coordination/ck-dk-canonical-registry.md</code> row KC22) excludes only low-order windows (r≤3, E≤3 etc.) on convention-C d_k Taylor data. That is not a proof of non-holonomicity.</p>
+<p>Evidence: The bean's last stated deliverable (explicit operator) has partly landed. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/borromean-operator-explicit.json"><code>computations/borromean-operator-explicit.json</code></a>: <code>order: 6</code>, <code>primes_used: 6</code>, <code>verified_exact: False</code> (annihilation re-checked only for n ≤ 9). <code>borromean-a-polynomial-classical.json</code>: candidate, <code>degenerate: False</code>, "NOT independently checked". The bean records neither. The order-6 result is not reconciled with the r = 5 existence certificate (<code>borromean-diagonal-recurrence-hunt.witness.json</code>). The "PROVED non-holonomic (KC22)" closeout of the physics hope is overstated: registry KC22 (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a> row KC22) excludes only low-order windows (r≤3, E≤3 etc.) on convention-C d_k Taylor data. That is not a proof of non-holonomicity.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>Round 54 Implementation Progress (PR #8250)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>Round 54 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8250">PR #8250</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8250">https://github.com/litlfred/qou/pull/8250</a> (head <code>6ee51e358507527bd6866f4cac2f3d6f10b8818b</code>, Commit 1 <code>ee378949fa465d0b0bd6d825c653bded4b4ca1c9</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8250">https://github.com/litlfred/qou/pull/8250</a> (head <a href="https://github.com/litlfred/qou/commit/6ee51e358507527bd6866f4cac2f3d6f10b8818b"><code>6ee51e358507527bd6866f4cac2f3d6f10b8818b</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/ee378949fa465d0b0bd6d825c653bded4b4ca1c9"><code>ee378949fa465d0b0bd6d825c653bded4b4ca1c9</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/TauFunctorMarkovHodgeAndBorromeanCyclotomic.lean</code> (<code>borromean_habiro_n1_exact_normalization</code>, <code>borromean_order_five_recurrence_certificate</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round54-tau-functor-borromean-monotone-gs-pipeline.witness.json</code> (<code>scriptHash: de41a1d3c1e1</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>

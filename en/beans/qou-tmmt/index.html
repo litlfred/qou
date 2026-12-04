@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T14:12:30Z">2026-09-04 14:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found by <code>bun run scripts/conditional-on-class-hypothesis-audit.ts --projections</code>
-(added 2026-09-04, PR #6662). NOT yet adjudicated — this bean is the work.</p>
+(added 2026-09-04, <a href="https://github.com/litlfred/qou/pull/6662">PR #6662</a>). NOT yet adjudicated — this bean is the work.</p>
 <h2>What the filter does</h2>
 <p>Flags a block whose proof body is a <strong>bare projection</strong> of a bound hypothesis:
 <code>:= h.field …</code> or <code>by exact h.field …</code>, where <code>h</code> is a binder of that very
@@ -1284,7 +1284,7 @@ them. That is per-block mathematics, not a sweep.</p>
 <hr>
 <h2>ADJUDICATED 2026-09-04: 2 of 9 read, both CONFIRMED item-5 violations</h2>
 <h3>1. <code>cor:knot-factor-borromean-composite</code> — CONFIRMED</h3>
-<p><code>folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean"><code>folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean</code></a></p>
 <pre><code>structure BrunnianDecoupling (k : ℕ) (component_factor : ℝ)
     (composite_factor : ℝ) : Prop where
   decouples : composite_factor = component_factor ^ k
@@ -1316,11 +1316,11 @@ and the theorem projects one of its fields.</p>
 <h3>Bonus finding — a same-FQN duplicate, latent not live</h3>
 <p><code>GBResidueSpectralSum</code> is declared <strong>twice</strong>, both in <code>namespace QOU.BraidKnot</code>:</p>
 <ul>
-<li><code>folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean</code> (block sibling)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean"><code>folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean</code></a> (block sibling)</li>
 <li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean</code> (library)</li>
 </ul>
 <p>i.e. two declarations of <code>QOU.BraidKnot.GBResidueSpectralSum</code>. This is the
-sibling/library divergence hazard from <code>qou-e7xv</code> / PR #6540 §"A cost of this
+sibling/library divergence hazard from <a href="../qou-e7xv/"><code>qou-e7xv</code></a> / <a href="https://github.com/litlfred/qou/pull/6540">PR #6540</a> §"A cost of this
 sweep", and <code>lean.ref</code> resolves <strong>sibling-first by file</strong>, so the sibling wins.</p>
 <p><strong>Compared: the field NAMES and types agree for all seven data fields.</strong> The
 one multi-line field, <code>spectral_decomposition</code>, was truncated by the comparison
@@ -1429,8 +1429,8 @@ mathematics — eight separate derivations, not a sweep, and several are
 substantial (the LR bridge and the branching decomposition are real theorems).</p>
 <p><strong>Do not "fix" any of them by deleting the theorem or weakening the statement.</strong></p>
 <hr>
-<h2>Cross-check against the sibling finding <code>qou-7yj0</code> (already merged to main)</h2>
-<p><code>qou-7yj0</code> (branch <code>claude/q407-self-assuming-projections-2026-08-21</code>, landed)
+<h2>Cross-check against the sibling finding <a href="../qou-7yj0/"><code>qou-7yj0</code></a> (already merged to main)</h2>
+<p><a href="../qou-7yj0/"><code>qou-7yj0</code></a> (branch <code>claude/q407-self-assuming-projections-2026-08-21</code>, landed)
 measures a <strong>different</strong> defect: a carrier whose constraining fields relate only
 its OWN data fields is <strong>trivially inhabited</strong>, so "conditional on <code>[C]</code>" is
 decorative. Their test: replicate the class, build an instance from nothing,
@@ -1447,7 +1447,7 @@ projection</li>
 <code>CarlemanDeterminacyStieltjes</code>, <code>QouObstructionReductionContext</code>) shares <strong>zero</strong>
 classes with my eight. Not a duplicate finding, and not a re-derivation.</p>
 <h3>Applying their test to mine — 2 of 8 are BOTH</h3>
-<p>Evidence: <code>docs/audits/2026-09-04-item5-carriers-inhabitability.lean</code>,
+<p>Evidence: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-item5-carriers-inhabitability.lean"><code>docs/audits/2026-09-04-item5-carriers-inhabitability.lean</code></a>,
 <code>lean</code>-direct <strong>exit 0</strong>.</p>
 <table>
 <thead>
@@ -1478,24 +1478,24 @@ That is strictly worse than either defect alone and neither audit alone reports
 it.</p>
 <h3>The control is what makes this a measurement</h3>
 <p><code>BrunnianDecoupling</code> takes its subject as <strong>parameters</strong> — which is exactly the
-parametrised form <code>qou-7yj0</code>'s bean recommends as the FIX — and
+parametrised form <a href="../qou-7yj0/"><code>qou-7yj0</code></a>'s bean recommends as the FIX — and
 <code>¬ BrunnianDecoupling 2 (3:ℝ) 5</code> is <strong>proved</strong> in the evidence file. So the
 method discriminates rather than accepting everything, and <code>BrunnianDecoupling</code>
 is a live counterexample to any assumption that the two defects travel
 together: it is item-5-violating and correctly parametrised at once.</p>
-<p><strong>Consequence for whoever fixes either:</strong> applying <code>qou-7yj0</code>'s parametrisation
+<p><strong>Consequence for whoever fixes either:</strong> applying <a href="../qou-7yj0/"><code>qou-7yj0</code></a>'s parametrisation
 fix does NOT close item 5, and re-encoding for item 5 does NOT make a carrier
 refutable. Both passes are needed, and each should check the other's criterion
 on the blocks it touches.</p>
 <hr>
 <h2>PRIOR ART — credit, and what actually survives as new (2026-09-04, second pass)</h2>
 <p>I nearly presented the "discharge vs instantiate" discriminator as mine. <strong>It is
-not.</strong> <code>qou-z9ws</code> (2026-08-30, completed) states it as <em>"derives vs projects"</em>
+not.</strong> <a href="../qou-z9ws/"><code>qou-z9ws</code></a> (2026-08-30, completed) states it as <em>"derives vs projects"</em>
 five days earlier, over a <strong>112-entry</strong> population under the existing corpus
 criterion <strong><code>proof-no-self-assuming-projection</code></strong>, with the ledger's own rule:
 <em>a projection is the legitimate Mathlib accessor idiom ONLY when something
 builds the bundle.</em></p>
-<p>And <code>f744886b3c</code> on main names the pattern I then repeated:</p>
+<p>And <a href="https://github.com/litlfred/qou/commit/f744886b3c"><code>f744886b3c</code></a> on main names the pattern I then repeated:</p>
 <blockquote>
 <p>Each route flagged on SHAPE and each had to narrow to USE — over-reporting
 first, in the same direction, by roughly the same factor. Whoever builds the
@@ -1508,7 +1508,7 @@ the predicted behaviour, not an independent discovery, and the convergence note
 called it in advance.</p>
 <h2>What IS new, measured</h2>
 <p><strong>7 of my 8 confirmed blocks are ABSENT from the existing vacuity ledger</strong>
-(<code>docs/audits/lean-vacuity-review-ledger.json</code>, 406 KB). Only
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a>, 406 KB). Only
 <code>GBResidueSpectralSum</code> appears.</p>
 <p>Where each class is declared:</p>
 <table>
@@ -1573,7 +1573,7 @@ called it in advance.</p>
 </table>
 <p><strong>Six of the seven absences are explained by the sibling surface</strong>: the class is
 declared only in a content-block sibling, which sits outside the Lake globs and
-is invisible to library-scoped tooling — the same blind spot <code>qou-e7xv</code> / #6540
+is invisible to library-scoped tooling — the same blind spot <a href="../qou-e7xv/"><code>qou-e7xv</code></a> / <a href="https://github.com/litlfred/qou/issues/6540">#6540</a>
 documented for <em>compilation</em>, now shown to apply to the <em>vacuity</em> detectors too.
 The one class with a library twin is the one the ledger has, which is what that
 explanation predicts.</p>
@@ -1582,8 +1582,8 @@ absent. The sibling-blindness account covers 6 of 7, not 7 of 7, and I have not
 determined why this one escaped. Do not state the rule without that exception.</p>
 <h2>So the honest framing</h2>
 <ul>
-<li>the discriminator: <strong>prior art</strong>, <code>qou-z9ws</code>, credited;</li>
-<li>the shape→use narrowing: <strong>predicted</strong> by <code>f744886b3c</code>, and I reproduced it;</li>
+<li>the discriminator: <strong>prior art</strong>, <a href="../qou-z9ws/"><code>qou-z9ws</code></a>, credited;</li>
+<li>the shape→use narrowing: <strong>predicted</strong> by <a href="https://github.com/litlfred/qou/commit/f744886b3c"><code>f744886b3c</code></a>, and I reproduced it;</li>
 <li><strong>new</strong>: the <code>conditional_on_class</code> bucket is a reachable population the
 existing detector does not cover, and 6 of the 7 misses are the sibling
 surface.</li>
@@ -1593,31 +1593,31 @@ existing <code>proof-no-self-assuming-projection</code> sweep to content-block s
 one change, covering a whole surface — and separately diagnosing the
 <code>MarkovTraceRecursiveReducerContext</code> miss, which that change would not fix.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under related carrier M10 of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-11-15 — PR #6681 ported onto main (owner decision), branch <code>claude/q-rh-item5-port-2026-11-15</code></h2>
-<p>Owner chose "port #6681" in the project thread "Settle open-problem leftovers". #6681 was 4421 commits behind and predates the <code>content/ → folio/</code> move, so its block diffs were re-applied 3-way at the new paths.</p>
-<p><strong>Ported (seven of the eight item-5 blocks):</strong> <code>knot-factor-borromean-composite</code>, <code>lr-tensor-character-bridge</code>, <code>atom-knot-mass-derivation</code>, <code>markov-trace-recursive-reducer</code>, <code>rho-k-h3a-refinement</code>, <code>hecke-branching-trace-decomposition</code>, <code>gb-residue-spectral-sum</code> (restores the non-vacuous <code>spectral_sum_finite</code>; main still had the <code>Or.inr</code> form). Plus <code>docs/audits/2026-09-04-item5-detector-gate-instrumented.md</code>, <code>scripts/qa-stale-agent-verdicts.py</code>, beans <code>qou-rj0m</code>, <code>qou-vstf</code>, <code>qou-rdg8</code>.</p>
+<p>Tracked under related carrier M10 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-11-15 — <a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a> ported onto main (owner decision), branch <code>claude/q-rh-item5-port-2026-11-15</code></h2>
+<p>Owner chose "port <a href="https://github.com/litlfred/qou/issues/6681">#6681</a>" in the project thread "Settle open-problem leftovers". <a href="https://github.com/litlfred/qou/issues/6681">#6681</a> was 4421 commits behind and predates the <code>content/ → folio/</code> move, so its block diffs were re-applied 3-way at the new paths.</p>
+<p><strong>Ported (seven of the eight item-5 blocks):</strong> <code>knot-factor-borromean-composite</code>, <code>lr-tensor-character-bridge</code>, <code>atom-knot-mass-derivation</code>, <code>markov-trace-recursive-reducer</code>, <code>rho-k-h3a-refinement</code>, <code>hecke-branching-trace-decomposition</code>, <code>gb-residue-spectral-sum</code> (restores the non-vacuous <code>spectral_sum_finite</code>; main still had the <code>Or.inr</code> form). Plus <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-item5-detector-gate-instrumented.md"><code>docs/audits/2026-09-04-item5-detector-gate-instrumented.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/qa-stale-agent-verdicts.py"><code>scripts/qa-stale-agent-verdicts.py</code></a>, beans <a href="../qou-rj0m/"><code>qou-rj0m</code></a>, <a href="../qou-vstf/"><code>qou-vstf</code></a>, <a href="../qou-rdg8/"><code>qou-rdg8</code></a>.</p>
 <p><strong>Not ported, main already moved on:</strong></p>
 <ul>
-<li><code>sigma-shell-from-beta-chain-derivation</code>: main demoted it to a conjecture with no instance and proved <code>sigma_shell_staircase_vanishes_conventionD</code>. Merging #6681's re-encoding into that is tied to the open owner question on whether σ_shell is 0 under convention D. Left as main has it.</li>
-<li>Library files from the <code>qou-tsnp</code> / <code>qou-u3wb</code> side work (<code>MetallicLPIdentities</code>, <code>MetallicPiecewise</code>, <code>IwahoriHecke/Tw</code>, <code>AlphaShiftTorusKnot</code>, <code>shell-closure-nf-term-count</code>): main fixed the same carriers independently (<code>tsnp</code> scrapped as duplicate of <code>qou-hprp</code>). Main's versions kept.</li>
+<li><code>sigma-shell-from-beta-chain-derivation</code>: main demoted it to a conjecture with no instance and proved <code>sigma_shell_staircase_vanishes_conventionD</code>. Merging <a href="https://github.com/litlfred/qou/issues/6681">#6681</a>'s re-encoding into that is tied to the open owner question on whether σ_shell is 0 under convention D. Left as main has it.</li>
+<li>Library files from the <a href="../qou-tsnp/"><code>qou-tsnp</code></a> / <code>qou-u3wb</code> side work (<code>MetallicLPIdentities</code>, <code>MetallicPiecewise</code>, <code>IwahoriHecke/Tw</code>, <code>AlphaShiftTorusKnot</code>, <code>shell-closure-nf-term-count</code>): main fixed the same carriers independently (<code>tsnp</code> scrapped as duplicate of <a href="../qou-hprp/"><code>qou-hprp</code></a>). Main's versions kept.</li>
 <li><code>.qa.json</code> sidecars and the vacuity witness: to be regenerated, not hand-merged.</li>
 </ul>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, <a href="https://github.com/litlfred/qou/pull/8819">PR #8819</a>)</h2>
 <ul>
-<li>Verified: PR #6681 (all 8 item-5 adjudications) is merged (closed 2026-11-15T12:56Z). Spot check on main 2ae54ab40: <code>gb-residue-spectral-sum.lean</code> <code>spectral_sum_finite</code> is the non-vacuous form (<code>∃ N, ∀ l ≥ N, residueAtLevel l = 0</code>, proved from <code>levelBound</code>), no <code>Or.inr</code> in a proof. Remaining per the 2026-11-15 entry: <code>sigma-shell-from-beta-chain-derivation</code>, tied to the σ_shell-under-convention-D question (convention D is current, so that question is on the live basis). Recommend completing this bean once that block is decided (judgement).</li>
-<li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): one mention: <code>TrefoilElectronMassConj</code> (line 232, quoting qou-7yj0's population). Superseded as the primary electron by the 2026-11-21 ruling; treat as the backup route only.</li>
+<li>Verified: <a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a> (all 8 item-5 adjudications) is merged (closed 2026-11-15T12:56Z). Spot check on main 2ae54ab40: <code>gb-residue-spectral-sum.lean</code> <code>spectral_sum_finite</code> is the non-vacuous form (<code>∃ N, ∀ l ≥ N, residueAtLevel l = 0</code>, proved from <code>levelBound</code>), no <code>Or.inr</code> in a proof. Remaining per the 2026-11-15 entry: <code>sigma-shell-from-beta-chain-derivation</code>, tied to the σ_shell-under-convention-D question (convention D is current, so that question is on the live basis). Recommend completing this bean once that block is decided (judgement).</li>
+<li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): one mention: <code>TrefoilElectronMassConj</code> (line 232, quoting <a href="../qou-7yj0/">qou-7yj0</a>'s population). Superseded as the primary electron by the 2026-11-21 ruling; treat as the backup route only.</li>
 </ul>
-<h2>2026-11-21: DisjointProductLaw proved (PR #8958)</h2>
+<h2>2026-11-21: DisjointProductLaw proved (<a href="https://github.com/litlfred/qou/pull/8958">PR #8958</a>)</h2>
 <p>markovTrace_disjointProduct proves DisjointProductLaw from the restricted IsMarkovTrace axioms via HeckeRel.reduce (Ocneanu's reduction). Sorry-free. The clusters share one strand; the split case needs shift invariance (not formalised). Still open in this bean: the item-5 projection QOU.BraidKnot.markovTraceRecursiveReducer (library) remains the block's lean.ref.</p>
-<p>2026-11-21 (N2 thread): item-5 projection fixed in PR #8958 commit 3393c8cfa85. The library item QOU.BraidKnot.markovTraceRecursiveReducer (class field projection, no importers) is deleted, and the block's lean.ref now names markovTrace_disjointProduct (sorry-free). Not formalised: the real reducer's termination (the _terminates lemma is met by a constant tracer), its O(l n!) bound, and the correctness of its output. Those stay open here.</p>
-<p>2026-11-21 (N2 thread): uniqueness merged (#8971, markovTrace_unique). Computable evaluator trWord in PR #8972: Hecke-basis expansion plus Markov peeling, structurally recursive (Lean checks termination), kernel-checked examples. Remaining: prove trWord satisfies IsMarkovTrace (existence, Ocneanu); then uniqueness identifies it with the trace.</p>
-<p>2026-11-21: trWord_nil and trWord_stable proved on #8972 (70b7d38dee1). Six axioms remain: strip, cyclic, embed_disjoint, hecke, braid, far_comm. Next easiest: hecke (quadratic on last letter) and far_comm.</p>
-<p>2026-11-21: trWord_hecke and trWord_far_comm proved on #8972 (383bb60e87c), sorry-free. Proved for trWord: normalised, stable, hecke, far_comm; embed_disjoint is about the shift map only. Open: strip, cyclic, braid. Method: trComb_mulGens linearity reduces each relation to one basis permutation.</p>
-<p>2026-11-21: trWord_braid (a31dfc95927) and trWord_strip (789b9226494) proved on #8972. Every IsMarkovTrace field now holds for trWord except cyclic. Cyclic checked by #eval on 40 rotated test words in H_4 at (z,h)=(5,3): all equal. A proof needs a left action of generators on the basis (swap values a, a+1) commuting with the right action, plus tr(T_s T_w) = tr(T_w T_s) by induction on n via the trBasis recursion; this is the Ocneanu existence argument (Kassel-Turaev Thm 4.5). Open.</p>
-<p>2026-11-21: CYCLICITY PROVED (commit f6c33e00f04, PR #8972). trWord satisfies all IsMarkovTrace axioms (trWord_isMarkovTrace); exists_isMarkovTrace (Ocneanu existence, any CommRing, any z h); isMarkovTrace_eq_trWord. Sorry-free. Remaining for this bean: shift invariance (split form of the product law), complexity bound, link to markov_trace_recursive.py output.</p>
-<p>2026-11-22: #8972 merged (rebase). Shift invariance (markovTrace_shift) and split product law (markovTrace_disjointProduct_split) proved for every Markov trace; PR #8989. Remaining: complexity bound; link to markov_trace_recursive.py output.</p>
-<p>2026-11-22: #8989 (shift invariance + split product law) rebase-merged as 850349a4590.</p>
+<p>2026-11-21 (N2 thread): item-5 projection fixed in <a href="https://github.com/litlfred/qou/pull/8958">PR #8958</a> commit 3393c8cfa85. The library item QOU.BraidKnot.markovTraceRecursiveReducer (class field projection, no importers) is deleted, and the block's lean.ref now names markovTrace_disjointProduct (sorry-free). Not formalised: the real reducer's termination (the _terminates lemma is met by a constant tracer), its O(l n!) bound, and the correctness of its output. Those stay open here.</p>
+<p>2026-11-21 (N2 thread): uniqueness merged (<a href="https://github.com/litlfred/qou/issues/8971">#8971</a>, markovTrace_unique). Computable evaluator trWord in <a href="https://github.com/litlfred/qou/pull/8972">PR #8972</a>: Hecke-basis expansion plus Markov peeling, structurally recursive (Lean checks termination), kernel-checked examples. Remaining: prove trWord satisfies IsMarkovTrace (existence, Ocneanu); then uniqueness identifies it with the trace.</p>
+<p>2026-11-21: trWord_nil and trWord_stable proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> (70b7d38dee1). Six axioms remain: strip, cyclic, embed_disjoint, hecke, braid, far_comm. Next easiest: hecke (quadratic on last letter) and far_comm.</p>
+<p>2026-11-21: trWord_hecke and trWord_far_comm proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> (383bb60e87c), sorry-free. Proved for trWord: normalised, stable, hecke, far_comm; embed_disjoint is about the shift map only. Open: strip, cyclic, braid. Method: trComb_mulGens linearity reduces each relation to one basis permutation.</p>
+<p>2026-11-21: trWord_braid (a31dfc95927) and trWord_strip (789b9226494) proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a>. Every IsMarkovTrace field now holds for trWord except cyclic. Cyclic checked by #eval on 40 rotated test words in H_4 at (z,h)=(5,3): all equal. A proof needs a left action of generators on the basis (swap values a, a+1) commuting with the right action, plus tr(T_s T_w) = tr(T_w T_s) by induction on n via the trBasis recursion; this is the Ocneanu existence argument (Kassel-Turaev Thm 4.5). Open.</p>
+<p>2026-11-21: CYCLICITY PROVED (commit f6c33e00f04, <a href="https://github.com/litlfred/qou/pull/8972">PR #8972</a>). trWord satisfies all IsMarkovTrace axioms (trWord_isMarkovTrace); exists_isMarkovTrace (Ocneanu existence, any CommRing, any z h); isMarkovTrace_eq_trWord. Sorry-free. Remaining for this bean: shift invariance (split form of the product law), complexity bound, link to markov_trace_recursive.py output.</p>
+<p>2026-11-22: <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> merged (rebase). Shift invariance (markovTrace_shift) and split product law (markovTrace_disjointProduct_split) proved for every Markov trace; <a href="https://github.com/litlfred/qou/pull/8989">PR #8989</a>. Remaining: complexity bound; link to markov_trace_recursive.py output.</p>
+<p>2026-11-22: <a href="https://github.com/litlfred/qou/issues/8989">#8989</a> (shift invariance + split product law) rebase-merged as 850349a4590.</p>
 <p>2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, branch claude/project-thread-tcbklh commit 9981046df): vacuous markovTraceRecursiveReducer_terminates (constant tracer) and FueledTracer removed. trWord_expansion_length_le: a word of length l expands to at most 2^l Hecke-basis terms (sorry-free). Kernel-checked examples tie trWord to markov_trace_recursive.py's witness: short words over any CommRing; sigma1^7 sigma2^4 and sigma1^6 sigma2^4 sigma1^-1 exactly in Q at q = 2, 3, 1/2. Not formalised: the Python reducer's O(l n!) memoised bound (different algorithm). With this, the remaining item of this bean is the sigma-shell block (convention-D question).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

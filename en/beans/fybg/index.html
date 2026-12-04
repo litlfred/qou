@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T00:00:00Z">2026-08-09 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:21Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this bean exists</h2>
-<p><code>qou-mlgp</code> closed all four analytic gaps behind <code>c_sigma(4_1) = 3^{-1/4}</code>:</p>
+<p><a href="../qou-mlgp/"><code>qou-mlgp</code></a> closed all four analytic gaps behind <code>c_sigma(4_1) = 3^{-1/4}</code>:</p>
 <pre><code>(A) Euler-Maclaurin for s_k WITH the constant   kashaev_log_sum_asymptotic
 (B) Laplace's method for a sum                  hasSum_gaussian_theta{,_tilt}
 (C) Lobachevsky function and derivatives        (was already in-repo)
@@ -1234,11 +1234,11 @@ hypotheses:</p>
 htau : ...
 </code></pre>
 <p>and proves the algebra downstream. Nobody has derived <code>hc</code>/<code>htau</code> from (A)-(D).</p>
-<p><strong>This is a different KIND of task from <code>qou-mlgp</code>, which is why it is a
-separate bean.</strong> <code>qou-mlgp</code> was a search for missing analysis -- Mathlib had no
+<p><strong>This is a different KIND of task from <a href="../qou-mlgp/"><code>qou-mlgp</code></a>, which is why it is a
+separate bean.</strong> <a href="../qou-mlgp/"><code>qou-mlgp</code></a> was a search for missing analysis -- Mathlib had no
 Euler-Maclaurin, no Lobachevsky, no Clausen, and the constant in (A) was an open
 question in this corpus. This one is assembly of formalised pieces. Do not
-reopen <code>qou-mlgp</code> for it.</p>
+reopen <a href="../qou-mlgp/"><code>qou-mlgp</code></a> for it.</p>
 <h2>What the step actually is</h2>
 <pre><code>log g_k = -(2N/pi) Lambda(theta) + log(2N sin theta) + (pi/6N) cot theta
           + O(1/N^2)                                    (A), doubled via
@@ -1304,7 +1304,7 @@ exactly (<code>kashaevProd_endpoint</code>, already in the corpus). The endpoint
 earns its keep here.</p>
 <p><strong>The ties are real, so <code>&#x3C;=</code> is sharp.</strong> When <code>6 | N</code> the increment at
 <code>j = N/6</code> and at <code>j = 5N/6</code> is exactly <code>1</code>, so <code>kashaevProd N k* = kashaevProd N (k*-1)</code> and a strict <code>&#x3C;</code> would be FALSE. Checked at N = 12, 30,
-60 in <code>computations/probes/kashaev_argmax_probe.py</code>.</p>
+60 in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/kashaev_argmax_probe.py"><code>computations/probes/kashaev_argmax_probe.py</code></a>.</p>
 <h3>A probe artifact worth recording, because it looked like a counterexample</h3>
 <p>The probe first reported "argmax mismatch at N=6: floor(5N/6)=5, argmaxes=[4]".
 It is not a counterexample. <code>sin(5 pi/6)</code> is exactly <code>1/2</code>, but mpmath computes
@@ -1356,7 +1356,7 @@ whose derivative is <code>f3 t (b-t)^2/2</code> because the two <code>f1</code> 
 the telescoping is visible and a three-step induction becomes a single FTC.
 <code>b</code> may be on either side of <code>a</code>; both orders are proved.</p>
 <h3>The constant 1/6 is sharp, and the probe shows it</h3>
-<p><code>computations/probes/lob_taylor_saddle_probe.py</code>: the bound holds at every
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lob_taylor_saddle_probe.py"><code>computations/probes/lob_taylor_saddle_probe.py</code></a>: the bound holds at every
 offset tested, and <code>residual/|d|^3</code> converges to <code>0.6712 -> 2/3</code>, which is
 exactly <code>|Lambda'''(th*)|/6 = (1/sin^2 th*)/6 = 4/6</code>. The bound/residual ratio
 falls to 1.04x as <code>d</code> shrinks. So <code>1/6</code> is the true constant, not a slack
@@ -1756,7 +1756,7 @@ expected ']'". Pull each branch out as its own <code>have</code>.</li>
 <p>The bounds are RELATIVE to <code>g_{k*}</code>. Nothing in this file evaluates <code>g_{k*}</code>
 itself. Turning them into <code>c_sigma</code> means feeding
 <code>log g_{k*} = 2 s_{k*}</code> through <code>kashaev_log_sum_asymptotic</code> -- i.e. joining
-this arc to <code>qou-mlgp</code>'s (A). THAT JOIN IS UNTOUCHED, and it is the whole of
+this arc to <a href="../qou-mlgp/"><code>qou-mlgp</code></a>'s (A). THAT JOIN IS UNTOUCHED, and it is the whole of
 what remains before <code>hc</code>.</p>
 <p>Concretely: <code>log &#x3C;4_1>_N = log g_{k*} + log(Theta(sqrt N))</code>, and
 <code>log g_{k*} = 2 s_{k*}</code> expands via (A) to
@@ -1772,7 +1772,7 @@ what remains before <code>hc</code>.</p>
   &#x3C;= 2*( 1/(144 k^2) + (7/12)(pi/N)^2 + (pi/N)^2/(12 sin^2 theta_k) )
 </code></pre>
 <p>with <code>theta_k = k pi / N</code>. This is <code>kashaev_log_sum_asymptotic</code> (bean
-<code>qou-mlgp</code>, gap A) doubled through
+<a href="../qou-mlgp/"><code>qou-mlgp</code></a>, gap A) doubled through
 <code>log_kashaevProd : log g_k = 2 sum_{j=1}^{k} log(2 sin(j pi/N))</code>.</p>
 <p>The mathematical content is entirely in the two imported theorems; what this
 one costs is bookkeeping, and it is worth recording that the bookkeeping was
@@ -1804,7 +1804,7 @@ here. It matters downstream: <code>c_sigma</code> is only visible after the <cod
 the Gaussian window is divided out, and an <code>O(1/N)</code> term in the exponent is not
 smaller than that.</p>
 <h3>Probe</h3>
-<p><code>computations/probes/kashaev_peak_value_probe.py</code> -- all assertions pass.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/kashaev_peak_value_probe.py"><code>computations/probes/kashaev_peak_value_probe.py</code></a> -- all assertions pass.
 Part (i) at the saddle index for <code>N</code> up to 960; part (ii) at nine indices
 spread across <code>[1, N)</code> for <code>N in {60, 240}</code>; part (iii) the re-centring with
 <code>N</code> NOT divisible by 6 so the offset is genuinely nonzero; part (iii-b) the
@@ -1876,7 +1876,7 @@ does not shrink to 0, and no amount of tuning <code>m</code> and <code>w</code> 
 reason is structural: step 5's Gaussian sums are one-sided-crude (peel the
 first term, compare the rest to an integral), which is enough for
 <code>Theta(sqrt N)</code> and loses the constant. <strong>Pinning <code>c_sigma</code> needs a two-sided
-Laplace with matching leading constant -- i.e. <code>qou-mlgp</code> gap (B), which is not
+Laplace with matching leading constant -- i.e. <a href="../qou-mlgp/"><code>qou-mlgp</code></a> gap (B), which is not
 closed.</strong> The Jacobi theta route (<code>hasSum_gaussian_theta</code>,
 <code>hasSum_gaussian_theta_tilt</code>, already in-repo) is where I would go: it gives
 <code>sum_{d in Z} e^{-a d^2} = sqrt(pi/a) * (1 + exponentially small)</code>, which is
@@ -1885,7 +1885,7 @@ the sharp constant rather than a bound.</p>
 <code>&#x3C;4_1>_N = Theta(N^{3/2} e^{N Vol/2pi})</code> is formalised with explicit
 constants on both sides. The CONSTANT <code>c_sigma</code> is not.</strong></p>
 <h3>Probe</h3>
-<p><code>computations/probes/kashaev_log_asymptotic_probe.py</code> -- all assertions pass.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/kashaev_log_asymptotic_probe.py"><code>computations/probes/kashaev_log_asymptotic_probe.py</code></a> -- all assertions pass.
 Parts (i)-(iv) check the four saddle-index theorems and <code>M = 4</code>'s sharpness;
 (v-a) the <code>N >= 18</code> threshold; (v-b) the sandwich against the true
 <code>&#x3C;4_1>_N = sum_k g_k</code> for <code>N</code> up to 768; (vi) the residual against
@@ -1902,7 +1902,7 @@ it. This is now the ONLY thing between step 7 and the constant.</li>
 <hr>
 <h2>Step 8 -- the sharp Laplace sum (<code>QOU/MathlibExt/GaussianThetaBound.lean</code>)</h2>
 <p>Five theorems, all <code>[propext, Classical.choice, Quot.sound]</code>. This is the
-first half of <code>qou-mlgp</code> gap (B) -- the half that says the Gaussian sum IS its
+first half of <a href="../qou-mlgp/"><code>qou-mlgp</code></a> gap (B) -- the half that says the Gaussian sum IS its
 integral, not merely <code>Theta</code> of it.</p>
 <pre><code>abs_tsum_gaussian_sub_sqrt_le :
   | sum_{n in Z} e^{-a(n-c)^2}  -  sqrt(pi/a) |
@@ -1947,7 +1947,7 @@ in a file errors, a later one can report clean axioms without having been
 checked.</strong> Re-testing with the failing example deleted showed the timeout.
 Lesson: an axiom check is only evidence if the file it ran in is error-free.</p>
 <h3>Probe</h3>
-<p><code>computations/probes/gaussian_theta_bound_probe.py</code> -- all assertions pass.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gaussian_theta_bound_probe.py"><code>computations/probes/gaussian_theta_bound_probe.py</code></a> -- all assertions pass.
 (i) the theta bound at four <code>a</code> and four <code>c</code>, including the check that it is
 NEAR-ATTAINED at <code>c = 0</code> (ratio 0.9999 at <code>a = 1</code>) so it cannot be dismissed as
 loose; (ii) the Laplace sum against its integral; (iii) <code>c = 1/2</code>, the worst
@@ -2611,7 +2611,7 @@ discipline applied to that file's earlier "not formalised" claim.</p>
 before it is evaluated, so what is missing is the identification of <code>tau</code> with
 the Hessian, not any further analysis of the Kashaev sum.</p>
 <hr>
-<h2>MERGED. 2026-08-09 — PR #4729, merge commit <code>25387e2a4</code></h2>
+<h2>MERGED. 2026-08-09 — <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>, merge commit <a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a></h2>
 <p>The <code>hc</code> half of this bean is <strong>on <code>main</code></strong>. 15 Lean files, 14 probes, all
 sorry-free (<code>#print axioms</code> -> <code>[propext, Classical.choice, Quot.sound]</code>,
 re-verified in an error-free file immediately before merge -- see the "false
@@ -2622,27 +2622,27 @@ chain from the Kashaev sum to <code>c_sigma = 3^(-1/4)</code>:</p>
 cSigma_saddle_pow_four    c_sigma(5pi/6)^4 = 1/3        -- hc discharged
 k_sq_eq_half              k^2 = 1/2                     -- hc discharged
 </code></pre>
-<p>PR #4729's title and body were <strong>rewritten before merging</strong>. They claimed "the
+<p><a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>'s title and body were <strong>rewritten before merging</strong>. They claimed "the
 raw-float64 ratchet goes green -- 0 NEW, 0 REGRESSED", true when written and
 false against the main of 2026-08-09; and they did not mention this arc at all,
 which by then was most of the branch. The old wording is recorded in the new
-body rather than replaced. See <code>qou-mnrd</code> for the ratchet's live state.</p>
+body rather than replaced. See <a href="../qou-mnrd/"><code>qou-mnrd</code></a> for the ratchet's live state.</p>
 <h2>Bean stays OPEN — <code>htau</code> only</h2>
 <p>Nothing about <code>htau</code> changed. It is <strong>not</strong> one more step of this arc:
 <code>tau_DG</code> has no Lean definition to bridge to, <code>QOU.OneLoopEdgeLattice</code>'s own
 header says nothing there "proves that the multi-cusp construction computes the
 adjoint torsion", and <code>|tau(4_1)| = sqrt3/2</code> is in this corpus a SnapPy
-computation (<code>computations/one_loop_torsion.py</code>), DG's own worked example.
+computation (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/one_loop_torsion.py"><code>computations/one_loop_torsion.py</code></a>), DG's own worked example.
 Whoever picks it up needs the 1-loop invariant formalised first; the target is
 already pinned in Lean as <code>abs_cot_saddle_div_two</code> so the gap is a definite
 claim rather than prose.</p>
-<p>Also known as <code>qou-fybg</code> (its former front-matter header id; the beans CLI uses the filename id <code>fybg</code>). Recorded 2026-10-04.</p>
-<h3>Progress (Round 74 — PR litlfred/qou#8322)</h3>
+<p>Also known as <code>qou-fybg</code> (its former front-matter header id; the beans CLI uses the filename id <a href="./"><code>fybg</code></a>). Recorded 2026-10-04.</p>
+<h3>Progress (Round 74 — PR <a href="https://github.com/litlfred/qou/issues/8322">litlfred/qou#8322</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8322</code> (<code>feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1</code>, Commit 1 <code>82ec77a3b69cc6d79a85c01e64b63d422fa51c45</code>, Head <code>d13ffedea3175ba61da12a5b2abf5cf08d471608</code>, <code>scriptHash: 79ed375a0246</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8322"><code>litlfred/qou#8322</code></a> (<code>feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/82ec77a3b69cc6d79a85c01e64b63d422fa51c45"><code>82ec77a3b69cc6d79a85c01e64b63d422fa51c45</code></a>, Head <a href="https://github.com/litlfred/qou/commit/d13ffedea3175ba61da12a5b2abf5cf08d471608"><code>d13ffedea3175ba61da12a5b2abf5cf08d471608</code></a>, <code>scriptHash: 79ed375a0246</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change. <code>hc</code> merged (#4729); <code>htau</code> needs the 1-loop torsion formalized (<code>tau_DG</code> has no Lean definition). The Round 74 note (#8322) is a closed batch PR.</p>
+<p>No change. <code>hc</code> merged (<a href="https://github.com/litlfred/qou/issues/4729">#4729</a>); <code>htau</code> needs the 1-loop torsion formalized (<code>tau_DG</code> has no Lean definition). The Round 74 note (<a href="https://github.com/litlfred/qou/issues/8322">#8322</a>) is a closed batch PR.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

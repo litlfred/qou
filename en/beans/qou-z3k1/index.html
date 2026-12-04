@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T00:05:00Z">2026-08-08 00:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:22Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1224,17 +1224,17 @@ details.bb-more > .bb-log-list {
 more merely restate their own <code>def</code>. None has a <code>sorry</code>, an <code>axiom</code>, or a <code>True</code>
 conclusion; all type-check and always will.</p>
 <p>Found by pointing the folio-assistant triviality probe (cheapest-first tactic
-ladder) at the corpus after the LEAN_PATH fix in litlfred/folio-assistant#69.
-This is a DIFFERENT shape from <code>qou-q407</code> (<code>(h : P) : P := h</code>) — the static
-detector <code>scripts/lean-self-assuming-audit.py</code> does not and cannot catch these,
+ladder) at the corpus after the LEAN_PATH fix in <a href="https://github.com/litlfred/folio-assistant/issues/69">litlfred/folio-assistant#69</a>.
+This is a DIFFERENT shape from <a href="../qou-q407/"><code>qou-q407</code></a> (<code>(h : P) : P := h</code>) — the static
+detector <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a> does not and cannot catch these,
 because the vacuity is semantic rather than syntactic.</p>
 <h2>Corpus-grep (AGENTS.md "Before declaring open")</h2>
 <p><strong>Two passes, and the first was not enough — recorded because the gap is the
 reusable lesson.</strong></p>
 <p>Pass 1 (audit <em>docs</em>): checked all six against
-<code>docs/audits/2026-08-07-lean-vacuous-existential-audit.json</code> on main (the sibling
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-lean-vacuous-existential-audit.json"><code>docs/audits/2026-08-07-lean-vacuous-existential-audit.json</code></a> on main (the sibling
 17-item audit, 4 drained as of 402240a1b6) — none present. The other
-<code>docs/audits/</code> hits were all <code>lean-atlas-deps.json</code>, which mechanically indexes
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> hits were all <code>lean-atlas-deps.json</code>, which mechanically indexes
 every declaration and carries no verdict.</p>
 <p>Pass 2 (live <em>detector</em>): ran
 <code>bun run content/pipeline/lean-vacuity-axiom-audit.ts content</code> — 120 defects, 81
@@ -1272,13 +1272,13 @@ its particle argument, which is a defect in the definition, not just the
 theorem.</p>
 </li>
 <li>
-<p><code>hadron_operations_closure</code> — <code>knots-particles-confinement/hadron-operations-closure.lean:35</code></p>
+<p><code>hadron_operations_closure</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean#L35"><code>knots-particles-confinement/hadron-operations-closure.lean:35</code></a></p>
 <p>Four conjuncts of the form <code>∀ n, ∀ h : Hadron n, ∃ h' : Hadron n, h' = op n h</code>.
 Vacuously true for any total function (take <code>h' := op n h</code>). Asserts nothing
 about closure beyond well-typedness.</p>
 </li>
 <li>
-<p><code>cp_violation_spectral_form</code> — <code>observations/cp-violation-spectral-form.lean:48</code></p>
+<p><code>cp_violation_spectral_form</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/cp-violation-spectral-form.lean#L48"><code>observations/cp-violation-spectral-form.lean:48</code></a></p>
 <pre><code>∃ δ : ℝ, δ = (W.chiAlt / W.chiSym).im := ⟨(W.chiAlt / W.chiSym).im, rfl⟩
 </code></pre>
 <p>"There exists a real equal to this real."</p>
@@ -1291,7 +1291,7 @@ substring — <code>hadron-operations-closure</code>, <code>cp-violation-spectra
 <code>level-sufficiency</code> are each <code>NOT FLAGGED</code>.</p>
 <h2>DEFINITIONAL RESTATEMENT — <code>rfl</code> + unused hypothesis, restates its own <code>def</code></h2>
 <ol start="4">
-<li><code>strangelet_double_beta</code> — <code>observations/strangelet-double-beta.lean:65</code> —
+<li><code>strangelet_double_beta</code> — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/strangelet-double-beta.lean#L65"><code>observations/strangelet-double-beta.lean:65</code></a> —
 <code>unfold double_beta_rate; rfl</code>, with <code>(hq : 1 &#x3C; q)</code> unused.</li>
 <li><code>borel_partial</code> — <code>lean/QOU/AppendixSurreals/BorelPartialResolution.lean:19</code> —
 <code>rfl</code>, with <code>(_ : 2 ≤ n)</code> unused.</li>
@@ -1317,7 +1317,7 @@ the honest disposition (prove / state with <code>sorry</code> + <code>-- Ref:</c
 needs the <code>markovTrace</code> definition looked at, not just the theorem.</p>
 <h2>Sweep COMPLETE (2026-08-08) — full results</h2>
 <p>802 probed, <strong>74 closed (9%)</strong>, 133 skipped. Full write-up:
-<code>docs/audits/2026-08-08-triviality-sweep-corpus-wide.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-triviality-sweep-corpus-wide.md"><code>docs/audits/2026-08-08-triviality-sweep-corpus-wide.md</code></a>.</p>
 <p>Headline additions beyond the five above:</p>
 <ul>
 <li><strong>12 vacuous existentials</strong> (<code>∃ x, x = e := ⟨e, rfl⟩</code>), of which <strong>8 are NOT</strong>
@@ -1340,9 +1340,9 @@ declaration name).</p>
 <p>Wire a <code>proof-self-assuming</code> / <code>proof-unused-hypothesis-rfl</code> criterion into
 <code>content/pipeline/lean-vacuity-axiom-audit.ts</code> so this class joins the
 review-ledger workflow instead of depending on an expensive probe run
-(<code>qou-q407</code> follow-up 1 covers the syntactic half).</p>
+(<a href="../qou-q407/"><code>qou-q407</code></a> follow-up 1 covers the syntactic half).</p>
 <h2>2026-09-05 — item 3 <code>cp_violation_spectral_form</code> is DRAINED</h2>
-<p>Branch <code>claude/gram-kappa-laundered-axiom-2026-09-05</code>, PR #6782. This bean's
+<p>Branch <code>claude/gram-kappa-laundered-axiom-2026-09-05</code>, <a href="https://github.com/litlfred/qou/pull/6782">PR #6782</a>. This bean's
 "Not edited" note said the honest disposition is a per-item judgement; here it
 is, for this one item.</p>
 <p><strong>The honest form came from the block's own <code>.md</code>, not from invention.</strong> Its
@@ -1365,7 +1365,7 @@ Verified lean-direct exit 0, no sorry.</p>
 the <code>markovTrace</code> definition looked at, as this bean says. Item 2
 (<code>hadron_operations_closure</code>) is four conjuncts of <code>∀ n, ∀ h, ∃ h', h' = op n h</code>
 and has the same "what would the honest statement be" problem as the Markov
-cluster in <code>qou-ekga</code> — closure is a claim about an operation's codomain, and
+cluster in <a href="../qou-ekga/"><code>qou-ekga</code></a> — closure is a claim about an operation's codomain, and
 asserting it needs the operation's own definition, not a restatement.</p>
 <h2>Note for whoever picks this up: <code>explicit_alpha_k_h3</code> should NOT be drained</h2>
 <p>I had it queued as the easiest remaining item. It is not — the file itself says
@@ -1404,7 +1404,7 @@ impossible. The hypotheses moved onto a §3b class <code>LevelSufficient</code> 
 <pre><code class="language-lean">def LevelSufficiency … [hi : LevelSufficient P P' q h_unfold h_cover] :
     markovTrace P q = markovTrace P' q := hi.trace_eq
 </code></pre>
-<p><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code> flags it
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a> flags it
 <code>proof-no-self-assuming-projection</code> / <code>field-projection</code>, <strong>severity critical</strong>,
 at line 112 — one of the 34 in that category. So it belongs to whoever drains
 that queue, exactly as this bean ruled for <code>delta_max_numerical_scale</code>. Do not
@@ -1423,21 +1423,21 @@ includes <code>=</code>), added because "36/99 placeholder-canonical projections
 </ol>
 <h2>2026-11-15 — PR opened for item 2 <code>hadron_operations_closure</code> (<code>Q-6QBV-1 = 1</code>)</h2>
 <ul>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8001">https://github.com/litlfred/qou/pull/8001</a> (<code>claude/qou-z3k1-ajfl-z9fx-2026-11-15</code>, head <code>dc257cfe44475b4d418b26d8e48c2b5566459344</code>)</li>
-<li>Replaced the standalone <code>axiom Hadron : ℕ → Type</code> and vacuous <code>∃ h', h' = op n h</code> conjuncts in <code>folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean</code> with a concrete carrier <code>HadronState n</code> (<code>Hadron n</code>) and proved braiding involution + alternating sign flip, Hopf-linking two-sided invertibility, skein idempotence + linear mass decomposition, and fusion associativity + mass additivity sorry-free.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8001">https://github.com/litlfred/qou/pull/8001</a> (<code>claude/qou-z3k1-ajfl-z9fx-2026-11-15</code>, head <a href="https://github.com/litlfred/qou/commit/dc257cfe44475b4d418b26d8e48c2b5566459344"><code>dc257cfe44475b4d418b26d8e48c2b5566459344</code></a>)</li>
+<li>Replaced the standalone <code>axiom Hadron : ℕ → Type</code> and vacuous <code>∃ h', h' = op n h</code> conjuncts in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean"><code>folio/quantum-observable-universe/knots-particles-confinement/hadron-operations-closure.lean</code></a> with a concrete carrier <code>HadronState n</code> (<code>Hadron n</code>) and proved braiding involution + alternating sign flip, Hopf-linking two-sided invertibility, skein idempotence + linear mass decomposition, and fusion associativity + mass additivity sorry-free.</li>
 </ul>
-<h2>W8 note 2026-11-20 (PR #8533)</h2>
+<h2>W8 note 2026-11-20 (<a href="https://github.com/litlfred/qou/pull/8533">PR #8533</a>)</h2>
 <p><code>LevelSufficiency</code> is still a self-assuming projection on main. It cannot be fixed by a cited sorry: <code>markovTrace</code> is free <code>HasMarkovTrace.value</code> data, so <code>markovTrace P q = markovTrace P' q</code> is false for arbitrary instances. The only honest fix is to define the trace from the Hecke character tower (Jones' Markov property). Ledger verdict: genuine, disposition gap-needs-real-markov-trace.</p>
-<p>2026-11-22 (triviality snapshot regenerated on main, PR #8937): mass_tower_coefficient_stratification is NOT closed by the ladder any more, but its statement is unchanged and its proof is still <code>cases term &#x3C;;> decide</code>. Plain simp does not unfold stratumDepth, so the ladder now misses a known vacuous declaration. The snapshot's closed count is therefore not a vacuity count. Possible fix: a <code>cases &#x3C;;> decide</code> rung, or simp with the decl's own defs unfolded. Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md §2. Epic qou-uwyf.</p>
-<p>2026-11-22: cases-decide rung (last rung, case analysis on one binder then decide) added to the probe in litlfred/folio-assistant-sci#213; Lean-backed confirmation on mass_tower_coefficient_stratification pending. Record: docs/audits/2026-11-22-triviality-decl-not-found-triage.md §4.</p>
-<p>2026-11-22 Lean-backed: mass_tower_coefficient_stratification CLOSES on the new cases-decide rung (step 7), Lean 4.24.0, restored cache. Record §6 of docs/audits/2026-11-22-triviality-decl-not-found-triage.md (PR #8994).</p>
+<p>2026-11-22 (triviality snapshot regenerated on main, <a href="https://github.com/litlfred/qou/pull/8937">PR #8937</a>): mass_tower_coefficient_stratification is NOT closed by the ladder any more, but its statement is unchanged and its proof is still <code>cases term &#x3C;;> decide</code>. Plain simp does not unfold stratumDepth, so the ladder now misses a known vacuous declaration. The snapshot's closed count is therefore not a vacuity count. Possible fix: a <code>cases &#x3C;;> decide</code> rung, or simp with the decl's own defs unfolded. Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md §2. Epic <a href="../qou-uwyf/">qou-uwyf</a>.</p>
+<p>2026-11-22: cases-decide rung (last rung, case analysis on one binder then decide) added to the probe in <a href="https://github.com/litlfred/folio-assistant-sci/issues/213">litlfred/folio-assistant-sci#213</a>; Lean-backed confirmation on mass_tower_coefficient_stratification pending. Record: docs/audits/2026-11-22-triviality-decl-not-found-triage.md §4.</p>
+<p>2026-11-22 Lean-backed: mass_tower_coefficient_stratification CLOSES on the new cases-decide rung (step 7), Lean 4.24.0, restored cache. Record §6 of docs/audits/2026-11-22-triviality-decl-not-found-triage.md (<a href="https://github.com/litlfred/qou/pull/8994">PR #8994</a>).</p>
 <h2>2026-11-22 — wave-2 drain (lean-devacuify), re-measured on main 3c4c98fcc (not closed)</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>.</p>
-<p>Fixed on main: hadron_operations_closure, cp_violation. Still open: (1) <code>QOU/BraidKnot/LevelSufficiency.lean</code> still projects the class field <code>LevelSufficient.trace_eq</code> (self-assuming; needs a real Markov trace, M4). (2) <code>mass-theory/mass-tower-coefficient-stratification.lean:61</code> proves <code>stratumDepth term ≤ 4</code> by <code>cases term &#x3C;;> decide</code>, which is vacuous: it checks a finite enum, not the stratification claim.</p>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<p>Fixed on main: hadron_operations_closure, cp_violation. Still open: (1) <code>QOU/BraidKnot/LevelSufficiency.lean</code> still projects the class field <code>LevelSufficient.trace_eq</code> (self-assuming; needs a real Markov trace, M4). (2) <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification.lean#L61"><code>mass-theory/mass-tower-coefficient-stratification.lean:61</code></a> proves <code>stratumDepth term ≤ 4</code> by <code>cases term &#x3C;;> decide</code>, which is vacuous: it checks a finite enum, not the stratification claim.</p>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>):</strong> Landed items: <code>hadron_operations_closure</code> (<code>b67ed293ec6</code> / <code>dc257cfe444</code>, PR #8001), <code>cp_violation_spectral_form</code> (<code>237c6aab718</code>, PR #6782), <code>markovTrace</code> particle-keying (<code>0bfb673e14e</code>), and <code>cases-decide</code> triviality rung + 156-skip re-probe (<code>a63d9f40a0c</code>, <code>d7bf4e59930</code>, PR #8994).</li>
-<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) 0-instance classes <code>CPViolationSpectralForm</code>, <code>ConfinementLevel</code>, and <code>LevelSufficient</code> (<code>0</code> instances each on <code>origin/main</code>); (2) self-assuming projection <code>LevelSufficiency</code> (<code>lean/QOU/BraidKnot/LevelSufficiency.lean:112</code>, awaiting constructive Hecke character-tower Markov trace); (3) finite-enum <code>cases term &#x3C;;> decide</code> proof in <code>mass-theory/mass-tower-coefficient-stratification.lean:61</code> and definitional restatements <code>strangelet_double_beta</code> / <code>borel_partial</code>.</li>
+<li><strong>Audited against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>):</strong> Landed items: <code>hadron_operations_closure</code> (<a href="https://github.com/litlfred/qou/commit/b67ed293ec6"><code>b67ed293ec6</code></a> / <a href="https://github.com/litlfred/qou/commit/dc257cfe444"><code>dc257cfe444</code></a>, <a href="https://github.com/litlfred/qou/pull/8001">PR #8001</a>), <code>cp_violation_spectral_form</code> (<a href="https://github.com/litlfred/qou/commit/237c6aab718"><code>237c6aab718</code></a>, <a href="https://github.com/litlfred/qou/pull/6782">PR #6782</a>), <code>markovTrace</code> particle-keying (<a href="https://github.com/litlfred/qou/commit/0bfb673e14e"><code>0bfb673e14e</code></a>), and <code>cases-decide</code> triviality rung + 156-skip re-probe (<a href="https://github.com/litlfred/qou/commit/a63d9f40a0c"><code>a63d9f40a0c</code></a>, <a href="https://github.com/litlfred/qou/commit/d7bf4e59930"><code>d7bf4e59930</code></a>, <a href="https://github.com/litlfred/qou/pull/8994">PR #8994</a>).</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) 0-instance classes <code>CPViolationSpectralForm</code>, <code>ConfinementLevel</code>, and <code>LevelSufficient</code> (<code>0</code> instances each on <code>origin/main</code>); (2) self-assuming projection <code>LevelSufficiency</code> (<code>lean/QOU/BraidKnot/LevelSufficiency.lean:112</code>, awaiting constructive Hecke character-tower Markov trace); (3) finite-enum <code>cases term &#x3C;;> decide</code> proof in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification.lean#L61"><code>mass-theory/mass-tower-coefficient-stratification.lean:61</code></a> and definitional restatements <code>strangelet_double_beta</code> / <code>borel_partial</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

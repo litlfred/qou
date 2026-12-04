@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <a href="../qou-3fjn/"><code>qou-3fjn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <code>qou-3fjn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3fjn/">EPIC: math-only cores of the perturbative-QFT dictionary (no virtual quanta, no empirical pins)</a> <a href="../qou-3fjn/"><code>qou-3fjn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T16:48:45Z">2026-11-19 16:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:10Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1225,18 +1225,18 @@ details.bb-more > .bb-log-list {
 <ul>
 <li>Proved 8-generator SU(3)_c Gell-Mann Fierz completeness, 8-index contracted Jacobi, S_3 Bose symmetry, off-shell ghost-free Slavnov-Taylor Ward identity, and Bern-Kosower worldline pinch + spin decomposition in <code>folio/quantum-observable-universe/lean/QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean</code> (576 lines, 0 sorry, 0 axiom, 0 warnings).</li>
 </ul>
-<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, issue #8810)</h2>
-<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Note: this bean was not in the qou-w12g reopen list but has the same missing-file pattern. Audit: <code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
+<h2>2026-11-21 — physics-scope re-check on main 2ae54ab40 (bean-drain sibling, <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
+<p>Re-checked on main: the Lean/probe files this bean's resolution text names are absent (<code>git ls-files | grep &#x3C;stem></code> = 0). The epic's vocabulary has 0 hits in the folio (Cutkosky, Bern–Kosower, Callan–Gross, Herm₂, 41/10, Machacek, Larin). Two further scope problems independent of the missing files: (1) the title puts empirical comparisons inside formal targets; (2) Feynman perturbation theory sums over virtual quanta, which the owner ruling of 2026-11-21 (no virtual photons) excludes. Disposition (re-scope to math-only / scrap / leave) is on an owner card. Note: this bean was not in the <a href="../qou-w12g/">qou-w12g</a> reopen list but has the same missing-file pattern. Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-21-physics-claim-scope-recheck.md"><code>docs/audits/2026-11-21-physics-claim-scope-recheck.md</code></a> on branch <code>claude/physics-scope-audit-2026-11-21</code> (4df574c79).</p>
 <h2>2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)</h2>
 <p>Superseded basis found: Feynman perturbation theory relies on virtual quanta, excluded by the 2026-11-21 ruling (no virtual photons), and the title's targets are CODATA/PDG comparisons. Do not work this bean on that basis; disposition on the owner card (re-scope to math-only / scrap / leave).</p>
-<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; issue #8810)</h2>
+<h2>2026-11-21 — RE-SCOPED to math only (owner card "Re-scope to math only", 12:09Z; <a href="https://github.com/litlfred/qou/issues/8810">issue #8810</a>)</h2>
 <p>Previous title: 'QFT-7: Off-Shell 3-Edge Ribbon Pant / Bern-Kosower Non-Abelian Gluon Worldline Vertex V_3(T_1,T_2,T_3)'</p>
 <p>Target: Lie-algebra facts about su(3) in the Gell-Mann basis (Fierz completeness of λ^a, Jacobi for f^{abc}, S₃ antisymmetry, d^{abc} symmetry). Dropped: the off-shell Bern–Kosower gluon vertex and the Slavnov–Taylor identity as QFT objects (virtual gluons).</p>
 <h2>2026-11-22 — wave-2 applicability review (thread "Build ribbon categories and QFT math cores")</h2>
 <p><strong>Verdict: APPLIES.</strong> Re-scoped target is Lie algebra. Fierz completeness was already on main (<code>ColourStructureConstantCommutator.fierz</code>, strand-colour arc); reused read-only.</p>
 <p>Worked: <code>QOU/QFTMath/Su3StructureConstants.lean</code> on <code>claude/qft-math-cores-2026-11-22</code> (df504460b): orthonormality, f totally antisymmetric, d totally symmetric, completeness X = 2Σ tr(XTᵉ)Tᵉ derived from <code>fierz</code>, <code>[Tᵃ,Tᵇ] = iΣ fᵃᵇᵉTᵉ</code>, and the Jacobi identity <code>jacobi_f</code>. Standard axioms only.</p>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #9148 (<code>47bc8300ca</code>) &#x26; PR #9190 (<code>45091e571b</code>): <code>su(3)</code> Gell-Mann Fierz completeness, total antisymmetry of <code>f^{abc}</code>, symmetry of <code>d^{abc}</code>, Jacobi identity (<code>QOU/QFTMath/Su3StructureConstants.lean</code>), and pure-algebra ribbon-pant 3-gluon Ward identity (<code>QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean</code>) landed sorry-free on <code>origin/main</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/9148">PR #9148</a> (<a href="https://github.com/litlfred/qou/commit/47bc8300ca"><code>47bc8300ca</code></a>) &#x26; <a href="https://github.com/litlfred/qou/pull/9190">PR #9190</a> (<a href="https://github.com/litlfred/qou/commit/45091e571b"><code>45091e571b</code></a>): <code>su(3)</code> Gell-Mann Fierz completeness, total antisymmetry of <code>f^{abc}</code>, symmetry of <code>d^{abc}</code>, Jacobi identity (<code>QOU/QFTMath/Su3StructureConstants.lean</code>), and pure-algebra ribbon-pant 3-gluon Ward identity (<code>QOU/StandardModel/RibbonPantBernKosowerGluonVertex.lean</code>) landed sorry-free on <code>origin/main</code>.</p>
 
 
 </section>

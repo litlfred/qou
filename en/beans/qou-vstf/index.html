@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T22:05:10Z">2026-09-04 22:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:23Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-04 while re-encoding the eight §3b-cond item-5 violations of <code>qou-tmmt</code>.</p>
+<p>Found 2026-09-04 while re-encoding the eight §3b-cond item-5 violations of <a href="../qou-tmmt/"><code>qou-tmmt</code></a>.</p>
 <h2>The mechanism</h2>
 <p><code>qa-sweep</code> recomputes <code>script</code>-kind criteria on every run. It does <strong>not</strong>
 recompute <code>agent</code>-kind ones — an agent verdict stands until an agent replaces
 it. So a wrong or outdated <code>fail</code> persists indefinitely and reads to every later
 agent as a live defect on the block.</p>
-<p><code>scripts/check-sidecars.sh</code> does not catch it either: it keys on <em>changed files</em>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> does not catch it either: it keys on <em>changed files</em>,
 not on missing or stale entries.</p>
 <h2>Two confirmed instances, both verified against <code>git log</code></h2>
 <ul>
@@ -1308,8 +1308,8 @@ clean. An absence is not a pass.</li>
 </ul>
 <hr>
 <h2>🛑 2026-09-05 — RETRACTION: the "quotes text that was never in the block" claim is WRONG</h2>
-<p><strong>What I published on 2026-09-04</strong> (bean above, PR #6681 body, commit
-<code>1dca78c61f</code>): two verdicts were "confirmed against <code>git log</code>" as quoting prose
+<p><strong>What I published on 2026-09-04</strong> (bean above, <a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a> body, commit
+<a href="https://github.com/litlfred/qou/commit/1dca78c61f"><code>1dca78c61f</code></a>): two verdicts were "confirmed against <code>git log</code>" as quoting prose
 that <strong>never existed at any revision</strong> — hecke's <code>trap-nonspeakable</code> and
 <code>classical-limit-adelic-assembly</code>'s <code>trap-superlative</code>.</p>
 <p><strong>What is actually true.</strong> Both quotes existed and were removed:</p>
@@ -1319,7 +1319,7 @@ that <strong>never existed at any revision</strong> — hecke's <code>trap-nonsp
 git log --all --oneline -S "rigorous mechanism behind the loss of quantum information" -- '*.md'
   e365b47d95  qa(trap-drain): in-flight checkpoint — n02/p01 partial [qou-ujp8]
 </code></pre>
-<p>Both are <code>qou-ujp8</code> trap-drain commits — i.e. the findings were <strong>genuine</strong>,
+<p>Both are <a href="../qou-ujp8/"><code>qou-ujp8</code></a> trap-drain commits — i.e. the findings were <strong>genuine</strong>,
 someone fixed the prose, and the verdicts outlived the fix. Ordinary staleness.</p>
 <p><strong>How I got it wrong.</strong> My check walked <code>git log --format=%h -- &#x3C;current path></code>,
 which is not the file's history. Without <code>--follow</code> a renamed or moved block
@@ -1406,7 +1406,7 @@ stale-and-unfindable. Three methods, each overturning the last:</p>
 <p>The third overturned the second on a case the second had cleared:
 <code>yekutieli-quantum-li</code>'s <em>"This multiplicative integral provides the precise
 formulation…"</em> was "no history hit" under <code>--follow -p</code>, and <code>-S</code> finds it in
-<code>3e28f95d1e</code>, a <code>qou-ujp8</code> trap-drain. Note also that one <code>-S</code> hit was in an
+<a href="https://github.com/litlfred/qou/commit/3e28f95d1e"><code>3e28f95d1e</code></a>, a <a href="../qou-ujp8/"><code>qou-ujp8</code></a> trap-drain. Note also that one <code>-S</code> hit was in an
 <strong>agent-scratch directory copy</strong> — a path in no block's rename chain at all,
 which is precisely what <code>--follow</code> cannot see.</p>
 <p><strong>Every single case chased to a conclusion has turned out the same way: the
@@ -1427,7 +1427,7 @@ then the whole population is stale-and-clearable, and the right change is in
 <code>litlfred/folio-assistant</code>: mark an agent verdict <code>needs-agent</code> when its
 <code>field_hash</code> drifts, instead of leaving it asserting <code>fail</code>.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-5vkl</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

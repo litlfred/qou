@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-t5uj/">PROVE(lean) queue (P3.AN)</a> <code>qou-t5uj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-t5uj/">PROVE(lean) queue (P3.AN)</a> <a href="../qou-t5uj/"><code>qou-t5uj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-t5uj/">PROVE(lean) queue (P3.AN)</a> <code>qou-t5uj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-t5uj/">PROVE(lean) queue (P3.AN)</a> <a href="../qou-t5uj/"><code>qou-t5uj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T03:30:00Z">2026-08-08 03:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T19:12:45Z">2026-11-20 19:12 UTC</time></td></tr>
     </tbody></table>
@@ -1228,11 +1228,11 @@ the canonical product converge (PI-3, already proved).</p>
 <p>The route is Jensen's formula: <code>N(r) &#x3C;= T(r) + O(1)</code> and the growth bound gives
 <code>T(r) = O(r^rho)</code>, so the zero-counting function grows at most like <code>r^rho</code>, and
 a summation-by-parts turns that into summability of <code>1/|a_n|^{rho+eps}</code>.</p>
-<p>Jensen and the counting function are ALREADY IN MATHLIB (bean qou-bp5n), so this
+<p>Jensen and the counting function are ALREADY IN MATHLIB (bean <a href="../qou-bp5n/">qou-bp5n</a>), so this
 is a derivation, not a build.</p>
 <h2>Do</h2>
 <ol>
-<li>Settle qou-bp5n step 1 first — what <code>ValueDistribution.logCounting</code> unfolds to.</li>
+<li>Settle <a href="../qou-bp5n/">qou-bp5n</a> step 1 first — what <code>ValueDistribution.logCounting</code> unfolds to.</li>
 <li>State <code>exponentOfConvergence_le_order</code> against
 <code>QOU.Mathlib.HadamardFactorization.IsEntireOfOrderLE</code>.</li>
 <li>Prove, or reduce to a precisely-named missing lemma.</li>
@@ -1241,7 +1241,7 @@ is a derivation, not a build.</p>
 <p><strong>"Closing this closes PI-5."</strong> FALSE, and this is the trap. PI-5 needs at least
 three things: (a) this bound, (b) the canonical product itself has order &#x3C;= rho,
 (c) the quotient <code>f / (exp(g)·prod)</code> is zero-free of finite order, hence
-<code>exp(polynomial)</code> — which needs Borel-Carathéodory (qou-8cwi, done) plus a
+<code>exp(polynomial)</code> — which needs Borel-Carathéodory (<a href="../qou-8cwi/">qou-8cwi</a>, done) plus a
 Liouville-type argument. Closing (a) closes one of three. Do not report PI-5 as
 "nearly done" on the strength of it.</p>
 <p><strong>"<code>IsEntireOfOrderLE</code> is the standard order-of-growth hypothesis."</strong> NO — and
@@ -1257,7 +1257,7 @@ the classical hypothesis and NOT this one.</p>
 <p>Consequences, both real:</p>
 <ul>
 <li>the theorem as stated is TRUE but WEAKER than Hadamard;</li>
-<li>the intended application (<code>phiBProd</code>, epic qou-lbth) must be checked against
+<li>the intended application (<code>phiBProd</code>, epic <a href="../qou-lbth/">qou-lbth</a>) must be checked against
 the STRONGER hypothesis. Nobody has done that. If phiBProd is of maximal
 type at its order, the whole chain proves something that does not apply.</li>
 </ul>
@@ -1297,7 +1297,7 @@ entire in z, and for Im b^2 > 0 both products converge locally uniformly, so the
 NUMERATOR and DENOMINATOR are separately entire. Hadamard applies to each of
 them, not to their ratio. Whether the minimality principle survives that
 reformulation is an open question, not a translation.</p>
-<p>CONSEQUENCE FOR THIS BEAN AND FOR qou-v4if. PI-4 and PI-5 are not blocked — they
+<p>CONSEQUENCE FOR THIS BEAN AND FOR <a href="../qou-v4if/">qou-v4if</a>. PI-4 and PI-5 are not blocked — they
 are fine theorems about entire functions — but the MOTIVATION stated at the top
 of HadamardFactorization.lean does not connect them to phiBProd. Anyone
 resuming should fix the motivation (or the target) BEFORE proving more of the
@@ -1331,13 +1331,13 @@ quotient. Nothing here implies it does.</p>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/DyadicShellSummationCentralIdempotentFiberAdjointPlanarTransferPivotalMonoidality.lean</code></li>
 <li>80-dps mpmath probe: <code>computations/probes/dyadic_shell_summation_central_idempotent_fiber_adjoint_planar_transfer_pivotal_monoidality_probe.py</code></li>
 <li>Witness: <code>computations/probes/dyadic-shell-summation-central-idempotent-fiber-adjoint-planar-transfer-pivotal-monoidality.witness.json</code> (<code>scriptHash = 65da05b0114c</code>, <code>scriptCommitSha = e3073696f062c7ba6a16becdc35a768b99bba3c2</code>)</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8382">https://github.com/litlfred/qou/pull/8382</a> (<code>eaf480ab4ed647b2e4dc199177fe5aeacf717fb8</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8382">https://github.com/litlfred/qou/pull/8382</a> (<a href="https://github.com/litlfred/qou/commit/eaf480ab4ed647b2e4dc199177fe5aeacf717fb8"><code>eaf480ab4ed647b2e4dc199177fe5aeacf717fb8</code></a>)</li>
 </ul>
-<h2>2026-11-20 — DONE (PR #8651)</h2>
+<h2>2026-11-20 — DONE (<a href="https://github.com/litlfred/qou/pull/8651">PR #8651</a>)</h2>
 <p><code>QOU/Mathlib/ExponentOfConvergence.lean</code>, sorry-free, standard axioms:
 <code>summable_divisor_mul_rpow_neg</code> — for <code>IsEntireOfOrderLE f ρ</code>, <code>0 ≤ ρ</code>, <code>f 0 ≠ 0</code>, <code>σ > ρ</code>,
 <code>Σ_u ord_u(f)·‖u‖^{−σ}</code> is summable over ℂ (zeros encoded by Mathlib's <code>divisor f univ</code>).
-Route: <code>count_le_rpow</code> (n(r) ≤ K r^ρ for r ≥ 1, from Jensen via <code>zero_count_le</code>, bean qou-bp5n),
+Route: <code>count_le_rpow</code> (n(r) ≤ K r^ρ for r ≥ 1, from Jensen via <code>zero_count_le</code>, bean <a href="../qou-bp5n/">qou-bp5n</a>),
 then dyadic shells + geometric series. Eps-form corollary
 <code>summable_divisor_mul_rpow_neg_of_forall_gt</code> takes <code>IsEntireOfOrderLE f ρ'</code> for all ρ' > ρ;
 that classical "order ≤ ρ" implies this is NOT proved.</p>

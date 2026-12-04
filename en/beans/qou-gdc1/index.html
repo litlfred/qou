@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <h2>Finding</h2>
 <p><code>content/quantum-observable-universe/lean/QOU/Information/SkeinObservationBridge.lean</code>
 does not compile against current <code>main</code> + the v4-24-0 olean cache. Found while
-running the lean-direct verification gate for PR #4687 (the file is untouched by
+running the lean-direct verification gate for <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> (the file is untouched by
 that PR — this is pre-existing red on <code>main</code>).</p>
 <p>Errors (lean-direct, exit 1):</p>
 <ul>
@@ -1232,11 +1232,11 @@ has type <code>Type</code> (arity drift: it lost a parameter, or the call sites 
 consumer was never updated.</p>
 <h2>Impact</h2>
 <p>Blocks lean-direct verification of anything importing it — notably
-<code>SkeinNPEncoding.lean</code>. PR #4687 made a doc-comment-only edit there and had to
+<code>SkeinNPEncoding.lean</code>. <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> made a doc-comment-only edit there and had to
 ship it un-machine-checked for exactly this reason.</p>
 <h2>Next honest step</h2>
 <p>Find the commits that changed <code>QCollatz</code>'s arity and <code>ComputationalHorizon</code>'s
-fields, then update this consumer to match. Not attempted in #4687: it is a
+fields, then update this consumer to match. Not attempted in <a href="https://github.com/litlfred/qou/issues/4687">#4687</a>: it is a
 multi-error breakage in an unrelated module, out of that PR's scope.</p>
 <h2>CORRECTION (2026-08-08) — the original diagnosis above was wrong</h2>
 <p>Two of the three claims in the Finding section do not survive contact with a
@@ -1255,7 +1255,7 @@ consumer loaded the stale cached olean.</li>
 declared at <code>QCollatz.lean:439</code> and resolves fine via the <code>open</code>.</li>
 </ul>
 <p><strong>Actual root cause: namespace drift, twice — the same bug class as
-<code>SuperPolynomial.of_le</code> (PR #4687).</strong> Declarations sat in an ambient namespace
+<code>SuperPolynomial.of_le</code> (<a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a>).</strong> Declarations sat in an ambient namespace
 while every caller used the qualified name:</p>
 <ol>
 <li><code>QCollatz.lean</code> — <code>inDomain</code>, <code>domainStable</code>, <code>domainStable_forward</code> were in
@@ -1273,7 +1273,7 @@ whole cone from source before declaring any file red.</strong> Three of the four
 symptoms here were cache artifacts.</p>
 <h2>Resolution</h2>
 <p>Fixed; all 15 modules in the consumer union cone build lean-direct, <code>sorry=0</code>.
-<code>SkeinNPEncoding</code> — un-machine-checkable during PR #4687 — now verifies.</p>
+<code>SkeinNPEncoding</code> — un-machine-checkable during <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> — now verifies.</p>
 
 
 </section>

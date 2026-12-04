@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T15:05:00Z">2026-08-07 15:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:29Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this is re-opened</h2>
-<p>Bean <code>qou-ml1i</code> was marked <code>completed</code> by the beans-hygiene sweep <code>43a8ec43</code>
+<p>Bean <a href="../qou-ml1i/"><code>qou-ml1i</code></a> was marked <code>completed</code> by the beans-hygiene sweep <a href="https://github.com/litlfred/qou/commit/43a8ec43"><code>43a8ec43</code></a>
 ("42 more beans drained via PR status"). That sweep was right about half of it
 and wrong about the other half.</p>
 <h3>(2) MOOT — correctly retired</h3>
@@ -1266,7 +1266,7 @@ in <a href="../computations/color_tube_derived_W_explicit.py"><code>computations
 Runnable as-is on a machine with the engine — the tensors above are its inputs.</p>
 <h2>Why skipping it forfeits something real</h2>
 <p>The deuteron binding was <strong>deliberately excluded</strong> from the whole derivation
-chain (<code>8 → 2 → 1 → 0</code> free parameters; PRs #4506, #4510) precisely so it would
+chain (<code>8 → 2 → 1 → 0</code> free parameters; <a href="https://github.com/litlfred/qou/pull/4506">PRs #4506</a>, <a href="https://github.com/litlfred/qou/issues/4510">#4510</a>) precisely so it would
 remain an <strong>independent check</strong>. Had the A/H mix been fixed against it, the check
 would have been circular and the result a fit. Not running it forfeits the only
 non-circular test the chain was designed to earn.</p>
@@ -1275,11 +1275,11 @@ finding. Do <strong>not</strong> re-tune the mix.</p>
 <h2>Corroboration worth noting</h2>
 <p>The chain's one named assumption — weighting isotypic summands by <strong>quantum</strong>
 rather than classical dimension — is independently supported by commit
-<code>e0b42a8e</code>: the Ocneanu/Markov trace parameter <strong>is</strong> the fibre's quantum
+<a href="https://github.com/litlfred/qou/commit/e0b42a8e"><code>e0b42a8e</code></a>: the Ocneanu/Markov trace parameter <strong>is</strong> the fibre's quantum
 dimension (<code>[N]_q</code> for an <code>N</code>-dimensional fibre). Different route
 (subfactor/Ocneanu vs the Clebsch–Gordan side used here), same principle.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8332, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8332">#8332</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

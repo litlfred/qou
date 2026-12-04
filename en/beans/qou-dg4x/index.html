@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <h2>Symptom</h2>
 <p>Every <strong>local</strong> <code>lake build</code> in <code>content/quantum-observable-universe/lean</code> clones
 and builds <code>doc-gen4</code> and its ~20 heavy metaprogramming modules. Hit while
-building a single leaf file (<code>QOU.QBeta.FiveTwoCyclotomicBloch</code>, PR #4658): the
+building a single leaf file (<code>QOU.QBeta.FiveTwoCyclotomicBloch</code>, <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a>): the
 build stopped to <code>cloning https://github.com/leanprover/doc-gen4</code>.</p>
 <p>This is <strong>exactly the failure the lakefile's own comment warns about</strong>:</p>
 <blockquote>
@@ -1271,7 +1271,7 @@ fieldless <code>[[require]]</code>.</li>
 </ol>
 <p>Fixing only (1) leaves the collision; fixing only (2) leaves local builds slow.</p>
 <h2>Not done here, deliberately</h2>
-<p>This is CI-critical config and PR #4658 is about the 5₂ dilogarithm sum rule.
+<p>This is CI-critical config and <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> is about the 5₂ dilogarithm sum rule.
 Changing the docs pipeline from that PR is scope creep and the failure mode is
 non-obvious enough to deserve its own change with owner eyes on it. <strong>Recorded,
 not applied.</strong></p>
@@ -1284,12 +1284,12 @@ lake build QOU.QBeta.FiveTwoCyclotomicBloch   # must NOT clone doc-gen4
 <ul>
 <li><code>content/quantum-observable-universe/lean/lakefile.toml</code></li>
 <li><code>.github/workflows/doc-gen4.yml</code> (the "Enable doc-gen4 in lakefile.toml" step)</li>
-<li>found while building for PR #4658 / bean <code>qou-b7cy</code></li>
+<li>found while building for <a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a> / bean <a href="../qou-b7cy/"><code>qou-b7cy</code></a></li>
 </ul>
 <hr>
 <h2>✅ FIXED 2026-08-07 — sentinel-scoped sed, with two guards</h2>
 <p>Both halves done, and <strong>the bug was demonstrated before fixing it</strong> rather than
-argued: replaying the old seds over the old <code>lakefile.toml</code> produces</p>
+argued: replaying the old seds over the old <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> produces</p>
 <pre><code>[[require]]
 # name = "checkdecls"
 </code></pre>
@@ -1322,7 +1322,7 @@ fieldless-table failure can never recur silently.</li>
 <p><strong>Verified:</strong> dry-running the new sed on the real file enables doc-gen4, leaves
 <code>checkdecls</code> commented, and leaves no fieldless <code>[[require]]</code>. Local
 <code>lake build QOU.QBeta.FiveTwoCyclotomicBloch</code> still succeeds (707 jobs).</p>
-<h2>Deliberately NOT changed: <code>lake-manifest.json</code></h2>
+<h2>Deliberately NOT changed: <a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a></h2>
 <p>The committed manifest still lists <code>«doc-gen4»</code> and its transitive deps
 (<code>UnicodeBasic</code>, <code>BibtexQuery</code>, <code>MD4Lean</code>), so it is now out of step with a
 commented-out <code>require</code>. Left alone on purpose:</p>

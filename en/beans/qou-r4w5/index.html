@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T06:51:25Z">2026-08-29 06:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:15:01Z">2026-11-29 10:15 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-08-29 (PR #5962, item 6 of the q0 drain backlog). The backlog
+<p>Measured 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5962">PR #5962</a>, item 6 of the q0 drain backlog). The backlog
 said: do not sink a session into this producer; if you can cheaply establish
 <em>why</em> it is slow, that is worth more than a completed run.</p>
 <h2>Method — a stack sampler, not a profiler</h2>
@@ -1282,9 +1282,9 @@ optimising.</p>
 <code>unified_iterative_correction</code> reached via <code>binding_energy</code> as the site;
 these samples name the two calls inside it.</li>
 <li><strong>No <code>scipy.sparse</code> anywhere in any stack.</strong> The sparse dtype-object
-boundary bean <code>qou-q7lf</code> reported is not what this producer is doing — which
-matches AGENTS.md's own note that <code>qou-q7lf</code> is stale and the sparse site was
-fixed in <code>da645cf0f32</code> / <code>46dcfc62a57</code>.</li>
+boundary bean <a href="../qou-q7lf/"><code>qou-q7lf</code></a> reported is not what this producer is doing — which
+matches AGENTS.md's own note that <a href="../qou-q7lf/"><code>qou-q7lf</code></a> is stale and the sparse site was
+fixed in <a href="https://github.com/litlfred/qou/commit/da645cf0f32"><code>da645cf0f32</code></a> / <a href="https://github.com/litlfred/qou/commit/46dcfc62a57"><code>46dcfc62a57</code></a>.</li>
 </ol>
 <h2>2026-10-13 — profiled properly; the SYT enumeration is no longer the cost</h2>
 <p>Branch <code>claude/binding-energy-profile-2026-10-13</code>. cProfile of

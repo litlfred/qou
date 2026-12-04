@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T00:00:00Z">2026-11-21 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner question (2026-11-21): "Can we see this in the grobner bases calculations that an excited electron is a non-reduced?" Measured in PR #8727 (branch claude/photon-excitation-gs-reduction-2026-11-21, audit docs/audits/2026-11-21-photon-excitation-gs-reduction.md).</p>
+<p>Owner question (2026-11-21): "Can we see this in the grobner bases calculations that an excited electron is a non-reduced?" Measured in <a href="https://github.com/litlfred/qou/pull/8727">PR #8727</a> (branch claude/photon-excitation-gs-reduction-2026-11-21, audit docs/audits/2026-11-21-photon-excitation-gs-reduction.md).</p>
 <ul>
 <li>Stabilisation reading (transfer-matrix-operator-properties.md, sigma_i -> sigma_i sigma_n): the excited word stays reduced. Bruhat length +1 per curl; tr_D x z_D per curl (x z_D(q^-1) for a negative curl).</li>
 <li>Same-strand reading (hydrogen-orbitals.md, writhe 3->5->7, n=(w-1)/2): sigma^(2n+1) is non-reduced, but so is the ground state sigma^3. The level shows only in the q-degree of the NF coefficient (2n). On two strands sigma^5 is T(2,5), not a trefoil.</li>
-<li>Proved in H2 (QOU/Excitation/WritheIndexCharacterH2.lean, sorry-free): chi(NF(w)) = q^writhe(w). Rewrite count is not invariant (#8682).</li>
+<li>Proved in H2 (QOU/Excitation/WritheIndexCharacterH2.lean, sorry-free): chi(NF(w)) = q^writhe(w). Rewrite count is not invariant (<a href="https://github.com/litlfred/qou/issues/8682">#8682</a>).</li>
 </ul>
 <p>Open: (1) which construction the corpus means (owner); (2) general-n Lean for chi = q^writhe and for length additivity under stabilisation; (3) neither construction alone gives a 1/n^2 ladder (scope a). Do not close while (1) is undecided.</p>
 <h2>2026-11-21 coordinator note</h2>
-<p>Owner: the electron is σ₀σ₁σ₀, whose closure is the Hopf link (ruled 2026-11-21; trefoil σ₀³ is the backup). Under that ruling, the strand-adding construction is the consistent one: the excited word is reduced, its closure stays the Hopf link, and the level is word length. The writhe +2 reading belongs only to the trefoil backup. Audit §4a (#8732). Bean stays open: general-n Lean for χ = q^writhe and the +1 length per strand.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-8lxd</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<p>Owner: the electron is σ₀σ₁σ₀, whose closure is the Hopf link (ruled 2026-11-21; trefoil σ₀³ is the backup). Under that ruling, the strand-adding construction is the consistent one: the excited word is reduced, its closure stays the Hopf link, and the level is word length. The writhe +2 reading belongs only to the trefoil backup. Audit §4a (<a href="https://github.com/litlfred/qou/issues/8732">#8732</a>). Bean stays open: general-n Lean for χ = q^writhe and the +1 length per strand.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-8lxd/"><code>qou-8lxd</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
 
 
 </section>

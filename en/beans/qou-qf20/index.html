@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>MEASURED 2026-09-03 on origin/main, from bun run content/pipeline/lean-vacuity-axiom-audit.ts.</p>
-<p>Four findings outside the two owned lanes (62 self-assuming-projection = PR #6422 / qou-z9ws; 12 docstring-sorry-mismatch = PR #6471 / qou-q6f8). ONE was a real defect. Three were already adjudicated in docs/audits/lean-vacuity-review-ledger.json before I looked -- my independent reads agree with all three verdicts.</p>
+<p>Four findings outside the two owned lanes (62 self-assuming-projection = <a href="https://github.com/litlfred/qou/pull/6422">PR #6422</a> / <a href="../qou-z9ws/">qou-z9ws</a>; 12 docstring-sorry-mismatch = <a href="https://github.com/litlfred/qou/pull/6471">PR #6471</a> / <a href="../qou-q6f8/">qou-q6f8</a>). ONE was a real defect. Three were already adjudicated in docs/audits/lean-vacuity-review-ledger.json before I looked -- my independent reads agree with all three verdicts.</p>
 <p>REAL -- like_nucleon_rates_coincide (QOU/QBeta/BondDecayRates.lean:151), proof-no-unused-hypothesis-rfl, major. It read</p>
 <pre><code>theorem like_nucleon_rates_coincide {q : R} (_hq : 1 &#x3C; q) :
     (1 : R) / q ^ 2 = 1 / q ^ 2 := rfl

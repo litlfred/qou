@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T13:08:55Z">2026-08-30 13:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while auditing my OWN probe against the raw-float64 ratchet (bean
-qou-cds1 / PR #6211). Not mine, and not this PR's to fix — filed so the
-qou-tekx arc can drain it at the producer.</p>
+<a href="../qou-cds1/">qou-cds1</a> / <a href="https://github.com/litlfred/qou/pull/6211">PR #6211</a>). Not mine, and not this PR's to fix — filed so the
+<a href="../qou-tekx/">qou-tekx</a> arc can drain it at the producer.</p>
 <h2>The trace, exact</h2>
 <pre><code>ref                raw float64 fields in
                    computations/he-nu-sdp-saturation-obstruction.witness.json
@@ -1230,12 +1230,12 @@ fcc65c1380^         5
 fcc65c1380         11      &#x3C;- doubled here
 origin/main        11
 </code></pre>
-<p><code>fcc65c1380</code> is "fix(qou-tekx): three probes computed at the retired muon pin
+<p><a href="https://github.com/litlfred/qou/commit/fcc65c1380"><code>fcc65c1380</code></a> is "fix(<a href="../qou-tekx/">qou-tekx</a>): three probes computed at the retired muon pin
 while stamping proton", 2026-08-30 11:43:36Z. The pin fix was right; it
 regenerated this witness and the regenerated form carries 6 MORE raw float64
 fields than the one it replaced.</p>
 <h2>Why nothing caught it — the part that matters</h2>
-<p>main's COMMITTED <code>computations/witness-raw-float64-audit.witness.json</code> reads</p>
+<p>main's COMMITTED <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> reads</p>
 <pre><code>regressed = 0     total_fields = 34565
 </code></pre>
 <p>A fresh run on a clean checkout of main reads</p>
@@ -1256,7 +1256,7 @@ do NOT hand-edit the count. AGENTS.md: baselines drain, never grow. The fix is
 at the producer — carry the value as <code>mpmath.mpf</code> from source and serialize
 with <code>_precision.fmt</code>.</p>
 <h2>Why I did not fix it here</h2>
-<p>PR #6211 is a Lean file, a sympy probe and a bean; it touches nothing in this
+<p><a href="https://github.com/litlfred/qou/pull/6211">PR #6211</a> is a Lean file, a sympy probe and a bean; it touches nothing in this
 witness's cone. Committing the regenerated audit witness there would bank
 another arc's regression under my change and misattribute it. I discarded the
 local regeneration rather than commit it.</p>
@@ -1271,13 +1271,13 @@ and the 157 drained files.</li>
 </ol>
 <h2>Round 51 Progress</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code>): serialized <code>q0</code> via <code>Q_50_DIGIT_STR</code> and LP support weights as strings in <code>computations/probes/he_nu_sdp_saturation_obstruction.py</code>, wrapped witness emission via <code>WitnessBuilder.wrap_legacy</code> with checkable assertions, and regenerated <code>he-nu-sdp-saturation-obstruction.witness.json</code> (0 raw float64).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> PR <a href="https://github.com/litlfred/qou/pull/8186">https://github.com/litlfred/qou/pull/8186</a> (<a href="https://github.com/litlfred/qou/commit/fb4f6926d3f96fd99209ef3cb58128ff0ce2701b"><code>fb4f6926d3f96fd99209ef3cb58128ff0ce2701b</code></a>): serialized <code>q0</code> via <code>Q_50_DIGIT_STR</code> and LP support weights as strings in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/he_nu_sdp_saturation_obstruction.py"><code>computations/probes/he_nu_sdp_saturation_obstruction.py</code></a>, wrapped witness emission via <code>WitnessBuilder.wrap_legacy</code> with checkable assertions, and regenerated <code>he-nu-sdp-saturation-obstruction.witness.json</code> (0 raw float64).</li>
 </ul>
 <h2>2026-11-22 — CLOSED: the regression is drained on main (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The Round 51 work (PR #8186) reached main as <code>7bdbcf1724</code> "port #8186: Fix raw float64 ... (qou-wc9f, qou-f2pf, qou-5k8x, qou-4pmk, qou-ah1m)" on 2026-11-21. Measured today: <code>computations/he-nu-sdp-saturation-obstruction.witness.json</code> holds <strong>0</strong> JSON float values (walked the whole document), against the 11 this bean recorded.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The Round 51 work (<a href="https://github.com/litlfred/qou/pull/8186">PR #8186</a>) reached main as <a href="https://github.com/litlfred/qou/commit/7bdbcf1724"><code>7bdbcf1724</code></a> "port <a href="https://github.com/litlfred/qou/issues/8186">#8186</a>: Fix raw float64 ... (<a href="../qou-wc9f/">qou-wc9f</a>, <a href="../qou-f2pf/">qou-f2pf</a>, <a href="../qou-5k8x/">qou-5k8x</a>, <a href="./">qou-4pmk</a>, <a href="../qou-ah1m/">qou-ah1m</a>)" on 2026-11-21. Measured today: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/he-nu-sdp-saturation-obstruction.witness.json"><code>computations/he-nu-sdp-saturation-obstruction.witness.json</code></a> holds <strong>0</strong> JSON float values (walked the whole document), against the 11 this bean recorded.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

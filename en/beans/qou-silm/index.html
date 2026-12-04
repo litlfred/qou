@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while diagnosing a declaration/content mismatch under <code>qou-5wng</code>. NOT a
+<p>Found while diagnosing a declaration/content mismatch under <a href="../qou-5wng/"><code>qou-5wng</code></a>. NOT a
 corpus break — I raised that alarm and it was wrong. The finding is a
 documentation-currency one.</p>
 <h2>What is true</h2>
-<p><code>computations/q-pinning-50-digit.witness.json</code>, the anchor-DEFINING witness that
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a>, the anchor-DEFINING witness that
 <code>qou_substrate.witness._q0_value_for_anchor("muon")</code> reads, was regenerated
 <strong>2026-08-28T20:47:21Z</strong> and now holds</p>
 <pre><code>1.109978595642739046681795129380001752700065561029011556...
@@ -1283,13 +1283,13 @@ family. Nothing is currently failing.</p>
 <h2>ANSWERED 2026-08-30 (owner asked "moved from what?") — and my framing was wrong twice</h2>
 <p><strong>From</strong> <code>1.10997859555733471989976322048322502665620840878015368660798114614493</code>
 <strong>To</strong>   <code>1.109978595642739046681795129380001752700065561029011556974045769999095</code></p>
-<p><strong>Commit <code>fca08de7d2</code>, 2026-08-22 21:23 UTC</strong> — <em>"muon anchor -> CODATA 2022
+<p><strong>Commit <a href="https://github.com/litlfred/qou/commit/fca08de7d2"><code>fca08de7d2</code></a>, 2026-08-22 21:23 UTC</strong> — <em>"muon anchor -> CODATA 2022
 (owner ruling): derive it, stop the self-certification"</em>, quoting the owner:
 <em>"2022 CODATA better than 2018. A --> CODATA 2022."</em></p>
 <h3>Two corrections to what this bean said</h3>
 <ol>
 <li><strong>The date was wrong.</strong> I wrote 2026-08-28. That is the <code>computedAt</code> of a
-LATER regeneration (<code>83bab99730</code>, "carry convention D through to the stale
+LATER regeneration (<a href="https://github.com/litlfred/qou/commit/83bab99730"><code>83bab99730</code></a>, "carry convention D through to the stale
 witnesses"). The VALUE changed on <strong>2026-08-22</strong>. Reading a <code>computedAt</code>
 stamp as the date a value changed is the same class of error as reading a
 <code>scriptCommitSha</code> as provenance — the stamp records the last run, not the
@@ -1301,7 +1301,7 @@ quoted verbatim in the commit message — i.e. the tree DID say, in the one
 place I had not looked.</li>
 </ol>
 <h3>Why the old value had to go — sharper than "a CODATA update"</h3>
-<p>Per <code>fca08de7d2</code>: the old anchor inverts to <code>m_μ/m_e = 206.768282989315</code>, which
+<p>Per <a href="https://github.com/litlfred/qou/commit/fca08de7d2"><code>fca08de7d2</code></a>: the old anchor inverts to <code>m_μ/m_e = 206.768282989315</code>, which
 matches <strong>no published CODATA</strong>, and disagrees by <strong>1.4 ppb</strong> with the ratio the
 SAME witness declares in its own <code>calibration_inputs</code> (<code>206.7682827</code>, CODATA
 2022). The witness contradicted its own stated input. Root cause named in that
@@ -1317,10 +1317,10 @@ witnesses, no genuine Q0_FLIPs), and the word "frozen" is simply out of date.</p
 <h2>CLOSED 2026-08-30 — AGENTS.md updated; the one remaining item is done</h2>
 <p>This bean's closing section named the documentation gap as all that remained and
 said no risk analysis was needed, the ruling being explicit. That edit has now
-landed in <code>AGENTS.md</code> §"Two q₀ live in the repo":</p>
+landed in <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §"Two q₀ live in the repo":</p>
 <ul>
 <li>the anchor line now reads <code>1.1099785956427390466817…</code>, with the retired value
-named as retired and dated to <code>fca08de7d2</code> (2026-08-22);</li>
+named as retired and dated to <a href="https://github.com/litlfred/qou/commit/fca08de7d2"><code>fca08de7d2</code></a> (2026-08-22);</li>
 <li>the three-values table's second row is relabelled <strong>RETIRED</strong>, since it was
 instructing readers to count a dead literal <em>while calling it canonical</em>.</li>
 </ul>
@@ -1366,7 +1366,7 @@ counts.</strong> Re-measured with the recorded method (<code>git ls-tree</code> 
 </table>
 <p>CODATA-2018 is <strong>64 %</strong> of the muon population and the old two-row table cannot
 see it under either row — so both of its readings under-describe the tree. The
-sibling drain audit (<code>qou-3f7a</code>) does not carry it either; it works with A and C
+sibling drain audit (<a href="../qou-3f7a/"><code>qou-3f7a</code></a>) does not carry it either; it works with A and C
 only.</p>
 <p><strong>2. Your "exactly one witness" and my 40 are both right.</strong> I measured 40 files
 containing the retired literal and checked before writing either number down. Of
@@ -1378,8 +1378,8 @@ multi-q records, not stale pins. The remaining 36 carry it in prose,
 <code>description</code> or provenance. Recorded in the table's footnote so the two numbers
 cannot be read as contradicting each other.</p>
 <p><strong>Not duplicated:</strong> the witness drain for the −0.0769 ppb shift stays with
-<code>qou-3f7a</code> (83 <code>Q0_FLIP</code> + 165 NEW drift sites). Nothing here touches it.</p>
-<h2>2026-09-03 (session tender-keller, PR #6476) — finding added, bean not taken</h2>
+<a href="../qou-3f7a/"><code>qou-3f7a</code></a> (83 <code>Q0_FLIP</code> + 165 NEW drift sites). Nothing here touches it.</p>
+<h2>2026-09-03 (session tender-keller, <a href="https://github.com/litlfred/qou/pull/6476">PR #6476</a>) — finding added, bean not taken</h2>
 <p>While authoring rem:mu-p-residual-two-readings from the LIVE witnesses, the
 same retired-value class turned up in three more places the CODATA-2022
 migration (fca08de7d2, 2026-08-28) did not reach, all still quoting the
@@ -1399,7 +1399,7 @@ delta_q0_ppb = -11.6118, residual_ppb_at_canonical_q0 = 211.1649. Not edited
 here (outside the PR's scope and inside this bean's); the new block's
 authorNotes records the disagreement so the two do not read as a contradiction
 without explanation.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 
 
 </section>

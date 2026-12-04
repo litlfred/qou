@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T08:58:36Z">2026-08-30 08:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T00:30:18Z">2026-11-23 00:30 UTC</time></td></tr>
     </tbody></table>
@@ -1257,7 +1257,7 @@ weights in one place while computing with the incorrect ones in another.</p>
 throughout (h<em>z^2 + z, h</em>z^3 + z^2, h^2*z^3 + ...), and its <code>h*z**2 + z</code> entry
 is precisely z(hz+1).</p>
 <h2>Blast radius — MEASURED IN PART, NOT COMPLETE</h2>
-<p><code>substrate/hecke_core_symbolic.py:161</code> defines TR_M_SYM with z^3 and is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py#L161"><code>substrate/hecke_core_symbolic.py:161</code></a> defines TR_M_SYM with z^3 and is
 IMPORTED by <code>shift_from_nf_basis.py</code>, which computes
 <code>tr_q = sum(nf_list[i] * TR_M_SYM[i])</code> and describes it as "canonical Markov
 via TR_M_SYM".</p>
@@ -1276,8 +1276,8 @@ consumption not yet traced".</p>
 noticed the 6th weight looked wrong, and deliberately did NOT conflate it with
 the migration. It turns out to be the larger of the two problems, and it means
 the migration measurement was of a doubly-wrong quantity.</p>
-<h2>THIS IS THE ROOT CAUSE OF qou-6hm4 PART (i)</h2>
-<p><code>qou-6hm4</code> (open, 2026-08-22) records the SYMPTOM: the committed
+<h2>THIS IS THE ROOT CAUSE OF <a href="../qou-6hm4/">qou-6hm4</a> PART (i)</h2>
+<p><a href="../qou-6hm4/"><code>qou-6hm4</code></a> (open, 2026-08-22) records the SYMPTOM: the committed
 <code>confinement-topological-proof</code> Gram is not symmetric, <code>max|G - G^T| = 0.4269</code>,
 with <code>G[1][3] = 0.551443</code> against <code>G[3][1] = 0.124491</code>. It attributes this to a
 row ordering artefact -- "Rows 3 and 4 are transposed relative to the columns".</p>
@@ -1294,14 +1294,14 @@ tr(ba). The z^3 functional is not cyclic, so G comes out asymmetric, and the
 asymmetry is precisely the amount by which z^3 differs from z(hz+1) on the
 words that reach the longest element. It is not a row swap: it is the weight
 vector not being a trace.</p>
-<p>That also explains qou-6hm4's other observation -- that permuting rows to
+<p>That also explains <a href="../qou-6hm4/">qou-6hm4</a>'s other observation -- that permuting rows to
 (0,1,2,4,3,5) makes it "exactly symmetric" while leaving the RANK wrong (6
 instead of the required 5). A permutation can hide an asymmetry without fixing
 the underlying functional, and the rank is the tell that it was never a trace
 form.</p>
-<p>So qou-6hm4 part (i) should be re-scoped from "wrong row order in one 2026-05-02
+<p>So <a href="../qou-6hm4/">qou-6hm4</a> part (i) should be re-scoped from "wrong row order in one 2026-05-02
 witness" to "the H_3 weight vector is not a trace, corpus-wide". This bean is
-that cause; qou-6hm4 is one of its symptoms.</p>
+that cause; <a href="../qou-6hm4/">qou-6hm4</a> is one of its symptoms.</p>
 <h2>2026-08-30 — BLAST RADIUS MEASURED (not inferred)</h2>
 <p>Method: perturb ONLY the 6th weight (z^3 -> z^3 * 1.5) at each live site, in a
 detached worktree, and see whether the producer's output moves. MOVES = the 6th
@@ -1342,10 +1342,10 @@ reveal what the correct value does.</p>
 <p>Two claims made when this bean was opened were re-derivations of corpus-held
 facts, and the corpus-grep checklist should have caught both:</p>
 <ul>
-<li><code>docs/audits/2026-05-19-trm5-markov-bug.md</code> (2026-05-19) already states the
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-19-trm5-markov-bug.md"><code>docs/audits/2026-05-19-trm5-markov-bug.md</code></a> (2026-05-19) already states the
 defect, the <code>h*z^2 + z</code> derivation and the "not a trace" reasoning.</li>
-<li><code>computations/probes/confinement_b3_enumeration_recheck_probe.py</code> already
-records the qou-6hm4 link: "stale power rule -> max|G-G^T| = 0.46, rank 6 ...
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/confinement_b3_enumeration_recheck_probe.py"><code>computations/probes/confinement_b3_enumeration_recheck_probe.py</code></a> already
+records the <a href="../qou-6hm4/">qou-6hm4</a> link: "stale power rule -> max|G-G^T| = 0.46, rank 6 ...
 qou/6hm4 first diagnosed it as one [a row-ordering bug] -- a coincidence in
 the numbers."</li>
 </ul>
@@ -1363,10 +1363,10 @@ scope-(a) negative published by qbeta_c3_barodd_hs_matrix_resolvent_probe. Its
 finding 2 ("the pairing is bar-even") is falsified at mu=0 (BAR-ODD, 18.38 vs
 6.86); finding 3's test goes degenerate because the correct Gram is singular.
 Not a positive result either -- that probe is still convention C and inverts a
-singular Gram in float64. Re-run belongs to qou-cds1.</p>
+singular Gram in float64. Re-run belongs to <a href="../qou-cds1/">qou-cds1</a>.</p>
 <h2>2026-08-30 — the fix has a DOWNSTREAM population this PR has not re-run</h2>
 <p>Surfaced by the import-cone audit, not by the z³ work itself.</p>
-<p><code>computations/substrate/hecke_core_symbolic.py</code> carries the corrected constant:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py"><code>computations/substrate/hecke_core_symbolic.py</code></a> carries the corrected constant:</p>
 <pre><code>-TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]
 +TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]        (6b149f4379)
 </code></pre>
@@ -1378,17 +1378,17 @@ and verified them; it did not follow the witnesses computed against the old
 constant. They are import-cone stale — the class SELF and UPSTREAM cannot see,
 so nothing else will report them either.</p>
 <p><strong>Do not bulk-refresh.</strong> AGENTS.md caps witness refreshes per idle pass, several
-of the 11 importers are long-compute, and <code>qou-a2q5</code> measured that ~77 % of a
+of the 11 importers are long-compute, and <a href="../qou-a2q5/"><code>qou-a2q5</code></a> measured that ~77 % of a
 cone-stale population can be false positives resolved by reading one module
 diff. Here the diff is read and the constant genuinely moved, so the false-
 positive argument does NOT apply — but the <em>cost</em> argument still does. This
 needs a scoped pass with the long-compute members identified first.</p>
-<p>Recorded rather than done, and stated on PR #6144 so it is not silently
+<p>Recorded rather than done, and stated on <a href="https://github.com/litlfred/qou/pull/6144">PR #6144</a> so it is not silently
 inherited by whoever merges it.</p>
 <h3>🛑 CORRECTION, same day — "none of those 121 has been re-run" is WRONG</h3>
 <p>The entry above says the z³ tranche <em>"fixed the 12 source sites and verified
 them; it did not follow the witnesses computed against the old constant."</em>
-<strong>Measured, that is false</strong>, and I published it on PR #6144 before checking.</p>
+<strong>Measured, that is false</strong>, and I published it on <a href="https://github.com/litlfred/qou/pull/6144">PR #6144</a> before checking.</p>
 <p>The commit's diff to <code>hecke_core_symbolic.py</code> is <strong>one line of code plus five
 lines of comment</strong>:</p>
 <pre><code>-TR_M_SYM = [ONE, z, z, z**2, z**2, z**3]
@@ -1396,7 +1396,7 @@ lines of comment</strong>:</p>
 +TR_M_SYM = [ONE, z, z, z**2, z**2, h * z**2 + z]
 </code></pre>
 <p><code>TR_M_SYM</code> is therefore the ONLY changed symbol. Of the 11 direct importers,
-<strong>exactly one references it</strong> — <code>computations/shift_from_nf_basis.py</code>, 10
+<strong>exactly one references it</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/shift_from_nf_basis.py"><code>computations/shift_from_nf_basis.py</code></a>, 10
 occurrences; the other seven import <code>_phi1_from_ordering_sym</code>,
 <code>_ground_state_ordering</code> and similar, none of which the commit touched.</p>
 <p>And that one consumer <strong>was re-run in the same commit</strong>:</p>
@@ -1406,7 +1406,7 @@ occurrences; the other seven import <code>_phi1_from_ordering_sym</code>,
 </code></pre>
 <p>Re-ran it again now to confirm: 4/4 assertions, <strong>not one non-ephemeral field
 moved</strong>, witness restored rather than committed.</p>
-<p><strong>So the 121 are false positives</strong>, by exactly the mechanism <code>qou-a2q5</code>
+<p><strong>So the 121 are false positives</strong>, by exactly the mechanism <a href="../qou-a2q5/"><code>qou-a2q5</code></a>
 documents: read the module diff, and a witness-level count collapses. I quoted
 that bean's rule in the same PR comment and then failed to apply it to my own
 module — I reasoned "the constant genuinely moved, so the false-positive
@@ -1414,14 +1414,14 @@ argument does not apply", which conflates <em>the module changed</em> with <em>t
 symbol reaches these consumers</em>.</p>
 <p><strong>No scoped pass is needed. Nothing is owed here.</strong> What the audit flagged is
 the module's mtime, not a stale number.</p>
-<h3>Progress Update (Round 68 — PR litlfred/qou#8356)</h3>
+<h3>Progress Update (Round 68 — PR <a href="https://github.com/litlfred/qou/issues/8356">litlfred/qou#8356</a>)</h3>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<code>2c058b5e380e076d0aec9233aad57fa6af43d018</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<a href="https://github.com/litlfred/qou/commit/2c058b5e380e076d0aec9233aad57fa6af43d018"><code>2c058b5e380e076d0aec9233aad57fa6af43d018</code></a>)</li>
 <li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</li>
 <li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8356, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8356">#8356</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-22: applicability review (hecke-schur-weyl-lean drain)</h2>
 <p>Still applies. The defect is convention-independent, so convention D and today's rulings leave it standing. computations/probes/trm5_zcubed_live_producer_audit.py records that five computations/ producers still carry z**3 and that fixing the weight alone exposes the singular D-frame Gram. That is a compute change with downstream numbers; it waits on the owner (ask-owner rule), not done here.</p>
 <h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): NEEDS-OWNER. Convention-independent defect, still live in 5 producers; fixing it moves downstream numbers and exposes the singular D-frame Gram.</h2>

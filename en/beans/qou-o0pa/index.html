@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T08:35:25Z">2026-09-07 08:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,16 +1221,16 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while adding a deliberate/actionable split to
-<code>audits/self_built_braid_word_audit.py</code>. I attempted the fix, it half-worked,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_built_braid_word_audit.py"><code>audits/self_built_braid_word_audit.py</code></a>. I attempted the fix, it half-worked,
 and the half that failed is the interesting part — so this is reported, not
 repaired.</p>
 <h2>1. The pin is inverted (certain)</h2>
 <p><code>nucleon_h3_marshalling_divergence_probe.py</code> pins its marshalled arm with
-<code>intra_order="grouped"</code> (added 2026-09-06, bean <code>qou-y2o7</code>), reasoning that the
+<code>intra_order="grouped"</code> (added 2026-09-06, bean <a href="../qou-y2o7/"><code>qou-y2o7</code></a>), reasoning that the
 borromean default "would swing <code>marshalled</code> to 0.629/0.475 against a
 1.146/0.988 target".</p>
-<p><strong>That target no longer exists.</strong> <code>habiro/habiro-coefficients-atomic.witness.json</code>
-was regenerated to the canonical ordering in <strong><code>a4909014a5</code></strong> — the SAME
+<p><strong>That target no longer exists.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>habiro/habiro-coefficients-atomic.witness.json</code></a>
+was regenerated to the canonical ordering in <strong><a href="https://github.com/litlfred/qou/commit/a4909014a5"><code>a4909014a5</code></a></strong> — the SAME
 option-B commit the pin was reacting to. Measured against the live target:</p>
 <pre><code>p  grouped    1.14575969245730087    rel 0.821
 p  borromean  0.629328402202921918   rel 6.37e-51
@@ -1281,10 +1281,10 @@ word outright.</li>
 <p><code>self_built_braid_word_audit</code> now reports <strong>ACTIONABLE 0, DELIBERATE 0</strong> — and
 by the site becoming genuinely canonical, not by declaring it deliberate.</p>
 <h2>STILL OPEN: the probe is weaker than its title</h2>
-<p>Both arms are now the SAME computation, because <code>qou-qu2w</code> removed the
+<p>Both arms are now the SAME computation, because <a href="../qou-qu2w/"><code>qou-qu2w</code></a> removed the
 marshalling from <code>compute_tau_M_nucleon_H3</code>. The "marshalled" arm no longer
 marshals, so the divergence in the title cannot be detected by it.</p>
-<p><strong>That vacuity is not from this rebuild.</strong> It arrived with <code>qou-qu2w</code>, and a
+<p><strong>That vacuity is not from this rebuild.</strong> It arrived with <a href="../qou-qu2w/"><code>qou-qu2w</code></a>, and a
 sibling had already re-pointed the assertions on 2026-09-06 from "assert the
 defect (== 2.157)" to "assert the fix holds" for exactly that reason. What was
 broken — and is now fixed — was the ordering confound on top of it.</p>
@@ -1328,7 +1328,7 @@ is MEASURE the loss. Those are different deficiencies and I conflated them.</p>
 0 would mean the marshaller stopped dropping <code>d</code>; a large jump would mean the
 crossing census changed.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8381, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8381">#8381</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <code>qou-4cu3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T14:02:18Z">2026-09-07 14:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:33Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>WORKED 2026-09-07 (audit sec 22). 0 of 363 files carry BOTH conventions — no internal inconsistency anywhere. My 'the word hecke appears' classifier is NOISE: tw_gram_determinant_probe.py is CORRECT (its q_int is the Gaussian bracket and its docstring says the conventions match QOU/Hecke/TwMul.lean, whose rule sigma_i T_v = (q-1)T_v + q T_{v s_i} is the T_w basis, where classical IS right); deltalambda_jet_filtration_magnitude_probe.py DECLARES the convention in its docstring ('Coxeter-length / coinvariant Poincare convention, NOT the balanced'). THE REAL DISCRIMINATOR IS THE BASIS: T_w / Iwahori unnormalised -> classical; normalised / quantum-dimension -> symmetric. Defensible figures: at most 28 unclassified, 1 confirmed ambiguous (helium_four_body_cluster_probe.py, sum(q**k), undeclared, Borromean cluster context), 2 confirmed fine. term7_chi5_basis.py stays OPEN: it feeds a q-hook-length dim_q, and my attempt to settle it against y_lambda_at was the WRONG TEST — y_lambda_at is the SU(2)-restricted Markov weight (zero on height>2 partitions), term7 computes Plancherel dim_q^2/[n]_q! over all partitions.</p>
-<p>2026-09-13 — the TEN classical definitions surfaced by qou-b8vx are all resolved.
+<p>2026-09-13 — the TEN classical definitions surfaced by <a href="../qou-b8vx/">qou-b8vx</a> are all resolved.
 SCOPE FIRST, because these are NOT this bean's original 30: the duplication
-audit's 30 are q-PARAMETRIC (2-arg) definitions; qou-b8vx's global-resolution
+audit's 30 are q-PARAMETRIC (2-arg) definitions; <a href="../qou-b8vx/">qou-b8vx</a>'s global-resolution
 audit measures the q0-PINNED (1-arg) population, which that audit skips
 entirely. Different sets. This append closes the 10, and this bean's own 30
 are untouched.</p>
@@ -1293,7 +1293,7 @@ cheaper than "a per-file determination, not a sweep" implies.</p>
 <h2>2026-09-13 — this bean's OWN 29 (not the 10 above): all classified, 0 defects</h2>
 <p>The count is <strong>29, not 30</strong> — re-measured from <code>q_integer_duplication_audit</code>
 rather than quoted. New artifact:
-<code>computations/audits/classical_q_integer_basis_triage.py</code>, which recomputes the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/classical_q_integer_basis_triage.py"><code>computations/audits/classical_q_integer_basis_triage.py</code></a>, which recomputes the
 list rather than hardcoding it.</p>
 <p><strong>RESULT, and quote it as two numbers, never one:</strong></p>
 <table>
@@ -1348,7 +1348,7 @@ already answers in writing.</p>
 <h3>FAMILY is weak and the script says so in its own output</h3>
 <p>Both halves of its evidence are near-vacuous here, measured rather than felt:
 body-identity restates how a file got into the CLASSICAL bucket (symbolic
-signature) in the first place, and <code>computations/probes/</code> holds <strong>~1200
+signature) in the first place, and <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> holds <strong>~1200
 files</strong>, so two probes sharing that directory are not siblings in any
 meaningful sense.</p>
 <p>What FAMILY genuinely is: <strong>an authoring-hygiene queue</strong> — 7 files that do not
@@ -1376,12 +1376,12 @@ for whoever takes it: AGENTS.md's notation-register section now records that
 <code>sum_lambda w_lambda(q) != 1</code> (measured 0.987 / 0.982 / 0.982 / 0.991 /
 1.111 / 1.517 at n = 3/4/5/6/9/12), and that whether <code>dim_q^2</code> is even the
 right numerator — against the Molien <code>f^lambda dim_q(lambda)</code>, which sums to
-<code>[n]_q!</code> exactly — is <strong>open as bean qou-oots</strong>. term7 computes exactly that
-<code>dim_q^2/[n]_q!</code>, so its convention question is entangled with <code>qou-oots</code>
+<code>[n]_q!</code> exactly — is <strong>open as bean <a href="../qou-oots/">qou-oots</a></strong>. term7 computes exactly that
+<code>dim_q^2/[n]_q!</code>, so its convention question is entangled with <a href="../qou-oots/"><code>qou-oots</code></a>
 and should not be settled independently of it.</li>
 </ul>
 <p>Running total across both appends: <strong>0 defects in 39 classical definitions</strong>
-(10 from <code>qou-b8vx</code> + these 29).</p>
+(10 from <a href="../qou-b8vx/"><code>qou-b8vx</code></a> + these 29).</p>
 <p>2026-09-13 (later) — THE AUTHORING-HYGIENE HALF IS CLOSED: 29/29 STRONG,
 0 FAMILY, 0 READ. Seven files that used no convention-declaring words at all
 now carry a one-line docstring each. Branch
@@ -1443,16 +1443,16 @@ the y_lambda_at test was the wrong test and it has not been re-settled), and
 the original 30's per-consumer correctness question.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
-<p>Same axis as <code>qou-b8vx</code>/<code>qou-qint</code>: classical q-integer under <code>q_int</code>/<code>qint</code>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>Same axis as <a href="../qou-b8vx/"><code>qou-b8vx</code></a>/<a href="../qou-qint/"><code>qou-qint</code></a>: classical q-integer under <code>q_int</code>/<code>qint</code>
 names. The bean's own worked note says 0 of 363 files carry both conventions,
 i.e. no internal inconsistency. Keep open, re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>Round 86 Progress (PR #8398)</h2>
+<h2>Round 86 Progress (<a href="https://github.com/litlfred/qou/pull/8398">PR #8398</a>)</h2>
 <ul>
 <li>Branch: <code>feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1</code></li>
-<li>Commit 1 (code + probe): <code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></li>
-<li>Commit 2 (witness): <code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/b5de63778dc1a1dd5f06089955f845fb94bba20f"><code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></a></li>
+<li>Commit 2 (witness): <a href="https://github.com/litlfred/qou/commit/cda43c1b21fb03c917cb1d6c4ebc184aeff1e706"><code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code></a> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

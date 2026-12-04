@@ -1216,19 +1216,19 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <blockquote>
-<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: <code>experimental_constants.py:47</code> now <code>from codata_2022_source import M_E_MEV</code> (full <code>0.51099895069</code>). Audit: <code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code>.</p>
+<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: <code>experimental_constants.py:47</code> now <code>from codata_2022_source import M_E_MEV</code> (full <code>0.51099895069</code>). Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md"><code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code></a>.</p>
 </blockquote>
-<p><strong>Finding (me3r follow-up).</strong> <code>computations/substrate/experimental_constants.py:41</code>
+<p><strong>Finding (me3r follow-up).</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py#L41"><code>computations/substrate/experimental_constants.py:41</code></a>
 has <code>M_E_MEV = 0.51099895000</code> (truncated), while its sibling
-<code>computations/substrate/codata_constants.py</code> imports the full
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/codata_constants.py"><code>computations/substrate/codata_constants.py</code></a> imports the full
 <code>0.51099895069</code> from <code>codata_2022_source</code>. Both live in
-<code>computations/substrate/</code>, so the in-repo compute layer carries a
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>, so the in-repo compute layer carries a
 <strong>split</strong> m_e (000 vs 069). ~266 non-deprecated scripts do
 <code>from experimental_constants import M_E_MEV</code> (e.g. <code>atom_mass_derived.py:80</code>).</p>
-<p>PR #2725 reconciled the two <strong>external-package</strong> registries
-(<code>qou_substrate/constants.py</code>, <code>qou-mass/.../codata_constants.py</code>) but its
+<p><a href="https://github.com/litlfred/qou/pull/2725">PR #2725</a> reconciled the two <strong>external-package</strong> registries
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>qou_substrate/constants.py</code></a>, <code>qou-mass/.../codata_constants.py</code>) but its
 3-registry enumeration did <strong>not</strong> include this in-repo file.</p>
-<p><strong>Impact is likely low</strong>, not high: #2725's controlled A/B proved the L2
+<p><strong>Impact is likely low</strong>, not high: <a href="https://github.com/litlfred/qou/issues/2725">#2725</a>'s controlled A/B proved the L2
 dashboards (<code>per_observable_100x_status</code>) use <code>codata_constants</code> (069), so
 L2 is unaffected. The open question is how many of the 266
 <code>experimental_constants</code> importers emit <strong>committed production witnesses</strong>

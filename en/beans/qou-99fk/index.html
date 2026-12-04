@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:37:59Z">2026-10-10 07:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>qa-sweep</code> at platform pin <code>717aa19a</code> writes <strong>two</strong> artifacts per block:</p>
+<p><code>qa-sweep</code> at platform pin <a href="https://github.com/litlfred/qou/commit/717aa19a"><code>717aa19a</code></a> writes <strong>two</strong> artifacts per block:</p>
 <table>
 <thead>
 <tr>
@@ -1236,7 +1236,7 @@ details.bb-more > .bb-log-list {
 </tr>
 <tr>
 <td><code>test/attestations/block-qa/&#x3C;block>.attestations.json</code></td>
-<td><strong>NOT ignored</strong>, and its parent <code>test/attestations/</code> is a <strong>committed store</strong> (426 tracked files)</td>
+<td><strong>NOT ignored</strong>, and its parent <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> is a <strong>committed store</strong> (426 tracked files)</td>
 </tr>
 </tbody>
 </table>
@@ -1246,20 +1246,20 @@ two-block sweep; it will fire for every agent who runs qa-sweep, every time.</p>
 <h2>Why it is not obvious which way to fix it</h2>
 <p><strong>Three readings, and the corpus supports more than one:</strong></p>
 <ol>
-<li><strong>It should be gitignored</strong>, like its <code>test/results/</code> twin. <code>qou.json:67</code>
+<li><strong>It should be gitignored</strong>, like its <a href="https://github.com/litlfred/qou/tree/HEAD/test/results"><code>test/results/</code></a> twin. <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json#L67"><code>qou.json:67</code></a>
 states the QA store is "published to the qa-reports branch keyed by commit and
 <strong>never committed</strong> (owner ruling 2026-10-04, decision 11)". Taken literally
 that covers this file too.</li>
-<li><strong>It should be declared and committed.</strong> <code>test/attestations/</code> is otherwise a
+<li><strong>It should be declared and committed.</strong> <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> is otherwise a
 <em>committed</em> store — <code>bib-human-review</code> (reference attestations) and
 <code>bib-verification</code> are both tracked. On that reading <code>block-qa</code> is a third
-attestation kind that simply has no <code>qou.json</code> entry yet.</li>
+attestation kind that simply has no <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> entry yet.</li>
 <li><strong>The platform should not write there at all</strong> — the duplicate write is the
 defect, and <code>test/results/block-qa/</code> alone is correct.</li>
 </ol>
 <p><strong>Measured, to narrow it:</strong> <code>git ls-files test/attestations/</code> yields exactly two
 subtrees, <code>bib-human-review</code> and <code>bib-verification</code>. <strong>Zero</strong> <code>block-qa</code>
-attestations are committed anywhere in history, and <code>qou.json</code> carries <strong>no</strong>
+attestations are committed anywhere in history, and <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> carries <strong>no</strong>
 <code>attestations/block-qa</code> declaration. So reading 2 has no precedent behind it
 today — but that is an absence, not a decision, and the absence is equally
 consistent with "nobody has declared it yet".</p>
@@ -1279,10 +1279,10 @@ if reading 3 is right.</p>
 risk that someone resolves it by committing the files — which would start an
 undeclared derived store inside a committed one.</p>
 <h2>Recommendation (agent judgement, not a finding)</h2>
-<p>Reading <strong>1</strong>: gitignore <code>test/attestations/block-qa/</code>, matching the
+<p>Reading <strong>1</strong>: gitignore <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations/block-qa"><code>test/attestations/block-qa/</code></a>, matching the
 <code>test/results/*</code> precedent and the "never committed" wording, and keep a
 <code>.gitkeep</code> so an absent directory is never mistaken for a clean run — the same
-pattern <code>test/results/</code> already uses. Reading 3 is cleaner if the platform
+pattern <a href="https://github.com/litlfred/qou/tree/HEAD/test/results"><code>test/results/</code></a> already uses. Reading 3 is cleaner if the platform
 agrees the second write is redundant, but that is a <code>folio-assistant</code> change,
 not a qou one.</p>
 <h2>Default if nothing is done</h2>
@@ -1295,13 +1295,13 @@ delete. Which is the cost this bean exists to remove.</p>
 Deleted again. This is now observed twice in one session, which is the argument
 for fixing it rather than re-deriving the analysis each time.</p>
 <h2>SECOND SYMPTOM, same root: the in-tree <code>.qa.json</code> sidecars appear ORPHANED</h2>
-<p>Found while demoting two blocks for <code>qou-8b0q</code> (relabel <code>prop:</code>/<code>thm:</code> ->
+<p>Found while demoting two blocks for <a href="../qou-8b0q/"><code>qou-8b0q</code></a> (relabel <code>prop:</code>/<code>thm:</code> ->
 <code>conj:</code>). After both qa-sweep runs:</p>
 <ul>
 <li><strong><code>qa-sweep</code> did not modify either <code>.qa.json</code>.</strong> <code>git status</code> after the runs
 lists the <code>.ts</code>, <code>.lean</code>, the regenerated index and the author-note edit —
 <strong>no sidecar</strong>. The only writes were to <code>test/results/block-qa/</code> and
-<code>test/attestations/block-qa/</code>.</li>
+<a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations/block-qa"><code>test/attestations/block-qa/</code></a>.</li>
 <li>The sidecars still record the <strong>old</strong> labels (<code>prop:defect-legendrian-knot</code>,
 <code>thm:topological-charge-quantization</code>) and carry <code>source_hashes</code> for
 <code>md</code>/<code>ts</code>/<code>lean</code>/<code>lean_statement</code>. I changed the <code>.ts</code> and <code>.lean</code>, so those
@@ -1312,8 +1312,8 @@ writes the sidecar, so the remedy does not apply.</li>
 </ul>
 <p><strong>Scope of the claim, stated so it is not over-read.</strong> What is measured is
 (a) two qa-sweep invocations wrote no sidecar, and (b) <code>git log --since='14 days' -- 'folio/**/*.qa.json'</code> returns only the <code>content/</code> -> <code>folio/</code> tree-move
-commits (path fixes, <code>qou-yqko</code>), not QA runs. That is strong evidence the
-in-tree sidecars are no longer a live output at platform <code>717aa19a</code>; it is <strong>not</strong>
+commits (path fixes, <a href="../qou-yqko/"><code>qou-yqko</code></a>), not QA runs. That is strong evidence the
+in-tree sidecars are no longer a live output at platform <a href="https://github.com/litlfred/qou/commit/717aa19a"><code>717aa19a</code></a>; it is <strong>not</strong>
 proof that no code path writes them. The discriminator would be grepping the
 platform for the sidecar write path, which I did not do.</p>
 <p><strong>Deliberately NOT done:</strong> I did not hand-edit the two sidecars' <code>label</code> fields
@@ -1332,7 +1332,7 @@ unignored"</em> — is now only half right, and an agent arriving on the old wor
 would file a defect that no longer exists.</p>
 <p><strong>What is true now, measured on <code>main</code> + this branch:</strong></p>
 <ul>
-<li><code>test/attestations/</code> is <strong>tracked and populated</strong>: <code>git ls-files</code> counts
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> is <strong>tracked and populated</strong>: <code>git ls-files</code> counts
 <strong>434</strong> files. So it is no longer <em>undeclared</em> in the sense of nobody having
 decided; main carries it deliberately.</li>
 <li>It is still <strong>not gitignored</strong>: <code>git check-ignore -v</code> on a block-qa path
@@ -1360,15 +1360,15 @@ the derived QA corpus now lives, owner ruling 2026-10-04), or given a field
 hash, is an owner call about someone else's arc. This bean stays <code>todo</code> at
 <code>high</code> with its title's second half intact.</p>
 <h2>2026-10-10 — owner decision</h2>
-<p>Owner decision 6a (ofri, 2026-10-10): leave <code>test/attestations/</code> and the in-tree <code>.qa.json</code> sidecars as they are. The measurement suggested alongside 6a has not been run. It would grep the pinned platform for the sidecar write path, and it needs the folio-assistant clone, which is absent in this container. It remains the next step if the question is reopened.</p>
+<p>Owner decision 6a (ofri, 2026-10-10): leave <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> and the in-tree <code>.qa.json</code> sidecars as they are. The measurement suggested alongside 6a has not been run. It would grep the pinned platform for the sidecar write path, and it needs the folio-assistant clone, which is absent in this container. It remains the next step if the question is reopened.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-5vkl</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<p>In-progress in Round 98 PR litlfred/qou#8442.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>In-progress in Round 98 PR <a href="https://github.com/litlfred/qou/issues/8442">litlfred/qou#8442</a>.</p>
 <h2>2026-11-22 — CLOSED: answered by owner decision 6a (bean-hygiene wave 2)</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>.</p>
-<p>The question this bean raised (should <code>test/attestations/</code> hold qa-sweep output, tracked and unignored) was decided by the owner on 2026-10-10, recorded in the section above: decision 6a (ofri), "leave <code>test/attestations/</code> and the in-tree <code>.qa.json</code> sidecars as they are". Nothing is left for an agent to do. The optional grep of the platform's write path is named as the step if the owner reopens the question; reopen this bean then.</p>
+<p>The question this bean raised (should <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> hold qa-sweep output, tracked and unignored) was decided by the owner on 2026-10-10, recorded in the section above: decision 6a (ofri), "leave <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations"><code>test/attestations/</code></a> and the in-tree <code>.qa.json</code> sidecars as they are". Nothing is left for an agent to do. The optional grep of the platform's write path is named as the step if the owner reopens the question; reopen this bean then.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

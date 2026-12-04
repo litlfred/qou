@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Found 2026-08-25 draining the 5 NEW raw-float64 witnesses on main</h2>
-<p><code>computations/deltalambda/sigma1cubed-seifert-surface-term.witness.json</code> is one
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/sigma1cubed-seifert-surface-term.witness.json"><code>computations/deltalambda/sigma1cubed-seifert-surface-term.witness.json</code></a> is one
 of the five. It has <strong>exactly one</strong> raw float64 in the whole file:</p>
 <pre><code>/elapsed_sec = 0.001            &#x3C;- round(time.perf_counter() - t0, 3)
 </code></pre>
@@ -1228,7 +1228,7 @@ finding is a wall-clock timer.</p>
 cannot hold?</strong> A wall-clock duration answers <strong>no</strong> -- there is no higher-precision
 source it was truncated from. <code>time.perf_counter()</code> returns a float; there is no
 mpf original.</p>
-<p>This is the identical argument <code>qou-xt5l</code> (completed) made for integral floats,
+<p>This is the identical argument <a href="../qou-xt5l/"><code>qou-xt5l</code></a> (completed) made for integral floats,
 and it was accepted there: "an integral float answers no, because integers are
 exact in binary64. It counted them anyway, so a JSON serialisation detail was
 indistinguishable from a dropped digit."</p>
@@ -1240,14 +1240,14 @@ them as non-data in the one place it reasons about them.</p>
 <p>24 witnesses under <code>computations/</code> carry <code>elapsed_sec</code>. It is in NO schema
 (<code>qou-probe/v1</code> does not declare it); it is an ad-hoc convention.</p>
 <h2>Proposed fix (NOT applied here -- it changes a BLOCKING gate)</h2>
-<p>Follow the qou-xt5l shape: a separate carve-out reported on its own line, not a
+<p>Follow the <a href="../qou-xt5l/">qou-xt5l</a> shape: a separate carve-out reported on its own line, not a
 silent skip, so the count stays visible:</p>
 <pre><code>volatile-timing carve-out : N field(s) in M witness(es)
   [NOT a precision finding -- no mpf source; see qou-hhm3]
 </code></pre>
-<p>Two cautions taken from qou-xt5l's own writeup:</p>
+<p>Two cautions taken from <a href="../qou-xt5l/">qou-xt5l</a>'s own writeup:</p>
 <ol>
-<li><strong>Declare, do not infer.</strong> qou-xt5l needed <code>witness-integer-fields.json</code>
+<li><strong>Declare, do not infer.</strong> <a href="../qou-xt5l/">qou-xt5l</a> needed <code>witness-integer-fields.json</code>
 because inferring integer intent from values would have been wrong ~99% of the
 time. Timing fields are a much smaller and more clearly-named set
 (<code>elapsed_sec</code>, <code>elapsed_seconds</code>, <code>wall_sec</code>, <code>runtime_sec</code>), but the name
@@ -1267,12 +1267,12 @@ the audit's classification of it is. Fixing it producer-side would also leave th
 other 23 inconsistent.</p>
 <h2>Does not unblock the gate on its own</h2>
 <p>The other remaining NEW witness, <code>deuteron-interface-handle-curvature</code> (42
-fields), is a REAL float64 finding blocked on bean <code>qou-8xb1</code>
+fields), is a REAL float64 finding blocked on bean <a href="../qou-8xb1/"><code>qou-8xb1</code></a>
 (<code>hecke_characters.build_seminormal_matrices</code> is f64-bound at the input). So the
-raw-float64 ratchet stays red on main until qou-8xb1 lands, whatever happens
+raw-float64 ratchet stays red on main until <a href="../qou-8xb1/">qou-8xb1</a> lands, whatever happens
 here.</p>
-<h2>UPDATE 2026-08-25 — #5763 fixed the instance and handed this class fix over, with the scope understated 3.5x</h2>
-<p>#5763 drained <code>sigma1cubed</code> by serializing <code>elapsed_sec</code> as a string, and its argument
+<h2>UPDATE 2026-08-25 — <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> fixed the instance and handed this class fix over, with the scope understated 3.5x</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5763">#5763</a> drained <code>sigma1cubed</code> by serializing <code>elapsed_sec</code> as a string, and its argument
 answers my objection to touching it: the field is in qou-substrate's
 <code>_EPHEMERAL_META_FIELDS</code>, which strips <strong>by name</strong>, so a str-for-float swap is inert to the
 mask and no diagnostic value is lost. That is a better route than either of the two I
@@ -1309,11 +1309,11 @@ tr-m-jones-markov-cross-check
 currently on the ratchet's dirty list, which is a different question from how many the
 carve-out must handle. Re-measure before implementing rather than taking either number on
 trust -- including mine.</p>
-<p><strong>The AGENTS.md concern #5763 raises is right and unchanged:</strong> a carve-out makes a blocking
+<p><strong>The AGENTS.md concern <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> raises is right and unchanged:</strong> a carve-out makes a blocking
 gate flag less, so it needs its own PR with a self-test proving a genuine float64 finding in
 the same witness still fires. Note this is NOT the <code>--rebaseline</code>/baseline-widening move the
 directive bans (no baseline file is touched); it is a reclassification, the same shape
-<code>qou-xt5l</code> already landed for integral floats. But it deserves the same scrutiny.</p>
+<a href="../qou-xt5l/"><code>qou-xt5l</code></a> already landed for integral floats. But it deserves the same scrutiny.</p>
 <h2>CLOSED 2026-08-25 — carve-out landed, with the self-test this bean asked for</h2>
 <p><code>VOLATILE_TIMING_FIELDS</code> in <code>witness_raw_float64_audit.py</code>, reported on its own
 line, never silent. Declared by NAME (eight of them), never by a <code>*_sec</code>
@@ -1344,7 +1344,7 @@ four names occur at all: <code>elapsed_sec</code> 33 occurrences in 13 files, <c
 36/7, <code>elapsed_seconds</code> 16/6, <code>wall_seconds</code> 5/5. The other four are
 forward-looking and unexercised by the corpus -- said explicitly in the source
 comment so eight names are not read as eight measured cases.</p>
-<p>So BOTH earlier figures were narrow: #5763's "exactly 4 witnesses" and my "24".
+<p>So BOTH earlier figures were narrow: <a href="https://github.com/litlfred/qou/issues/5763">#5763</a>'s "exactly 4 witnesses" and my "24".
 Mine was closer and still not the number that matters, which is per-name.</p>
 <p><strong>An accounting bug I introduced and caught here:</strong> the first version dropped
 the integral count under a timing field, so an integral-valued timer vanished
@@ -1355,8 +1355,8 @@ at 224,823 either way.</p>
 <p>The ratchet was ALREADY green (NEW 0) before this change, so it cannot be the
 banned "make a red green by widening" move -- and no baseline file is touched,
 so it is not a <code>--rebaseline</code> either. It is a reclassification, exactly the
-shape <code>qou-xt5l</code> landed. I deferred it on 2026-08-25 while the ratchet was red
-for precisely this reason; #5763 draining the five is what made the moment.</p>
+shape <a href="../qou-xt5l/"><code>qou-xt5l</code></a> landed. I deferred it on 2026-08-25 while the ratchet was red
+for precisely this reason; <a href="https://github.com/litlfred/qou/issues/5763">#5763</a> draining the five is what made the moment.</p>
 <h2>CLOSED BY MAIN, NOT BY ME — and reopened for a measured residue (2026-08-25)</h2>
 <p>A sibling landed the same carve-out first: <code>d9df357d69 feat(raw-float64 audit): carve out runtime-duration fields — 42 in 19 witnesses</code>. I had claimed this bean
 <code>in-progress</code> and implemented it in parallel anyway, without re-checking whether
@@ -1404,7 +1404,7 @@ re-checking. Left as a clean pickup with the measurement done.</p>
 <h2>RETRACTION 2026-08-25 — my prescription above is WRONG, and the axis has an owner</h2>
 <p>The section above says the <code>wall_sec</code> fix "belongs at the single source
 (<code>_EPHEMERAL_META_FIELDS</code>)". <strong>That would not work.</strong> Measured on main
-(<code>ac458da7a0</code>):</p>
+(<a href="https://github.com/litlfred/qou/commit/ac458da7a0"><code>ac458da7a0</code></a>):</p>
 <pre><code>_EPHEMERAL_META_FIELDS  : 9 names
    commitSha, computedAt, durationMs, durationSeconds, duration_sec,
    elapsed_sec, elapsed_seconds, environment, scriptCommitSha
@@ -1422,7 +1422,7 @@ stripping — a real but different benefit — and do nothing for the gate. I to
 the owner "the fix belongs at the mask" and that was a code-read I did not
 finish.</p>
 <h2>The axis is owned, and measured far better than mine</h2>
-<p>Bean <code>qou-ywee</code> / PR #5783 (<code>raw-float64 ratchet counts wall-clock elapsed_sec</code>)
+<p>Bean <a href="../qou-ywee/"><code>qou-ywee</code></a> / <a href="https://github.com/litlfred/qou/pull/5783">PR #5783</a> (<code>raw-float64 ratchet counts wall-clock elapsed_sec</code>)
 covers this: <strong>453 fields across 97 witnesses</strong>, 40 of them dirty ONLY because
 of timings. My 48-occurrence <code>wall_sec</code> finding is a slice of a family they have
 already enumerated: <code>walltime_sec</code> 99, <code>rust_secs</code> 46, <code>time_sec</code> 42,
@@ -1440,10 +1440,10 @@ stays green while doing it. They wrote that regex first and the corpus caught
 it; those names are now self-test cases that must still count.</p>
 <p>So the remaining work is neither "add two names to the mask" nor "broaden the
 filter". It is a per-name adjudication of ~495 fields against a corpus where
-timing-shaped names and physics names overlap, and it belongs to <code>qou-ywee</code>.</p>
+timing-shaped names and physics names overlap, and it belongs to <a href="../qou-ywee/"><code>qou-ywee</code></a>.</p>
 <h2>What this bean keeps</h2>
-<p>Nothing actionable. The carve-out landed via <code>d9df357d69</code>; the residue is
-<code>qou-ywee</code>'s. Closing rather than leaving a wrong prescription live — a stale
+<p>Nothing actionable. The carve-out landed via <a href="https://github.com/litlfred/qou/commit/d9df357d69"><code>d9df357d69</code></a>; the residue is
+<a href="../qou-ywee/"><code>qou-ywee</code></a>'s. Closing rather than leaving a wrong prescription live — a stale
 instruction in a bean is exactly the failure mode this corpus keeps re-finding,
 and this one was mine.</p>
 

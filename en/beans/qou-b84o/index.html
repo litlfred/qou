@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T04:01:44Z">2026-08-31 04:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:27Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1231,13 +1231,13 @@ vol_eq_three_D  : vol = 3 * BlochWigner_lob shape
 <p>The first two are <strong>already theorems</strong> (<code>conj_inv_is_five_two_shape</code>), and as of
 2026-08-31 the shape they need is proved to exist (<code>exists_isOhtsukiShape</code>). The
 third <em>defines</em> <code>vol</code>. So the class is <strong>satisfiable at a derived <code>vol</code></strong> — the
-probe typechecks (recorded on the class docstring and in bean <code>qou-6x46</code>), and it
+probe typechecks (recorded on the class docstring and in bean <a href="../qou-6x46/"><code>qou-6x46</code></a>), and it
 is deliberately not committed as an instance.</p>
 <p><strong>That is the whole point.</strong> There is no proposition left to prove here. What is
 missing is a formal object for <code>vol</code> to <em>be</em>: "the hyperbolic volume of the <code>5₂</code>
 knot complement". Until such an object exists, <code>vol</code> is a free real parameter and
 the class only says how the corpus chooses to pin it.</p>
-<h2>What that object would require, measured against Mathlib at rev <code>f897ebcf</code></h2>
+<h2>What that object would require, measured against Mathlib at rev <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a></h2>
 <p>Checked 2026-08-31. Mathlib has <strong>none</strong> of:</p>
 <ul>
 <li>hyperbolic 3-space. <code>Mathlib/Analysis/Complex/UpperHalfPlane/</code> is the
@@ -1276,7 +1276,7 @@ Riemannian volume, because there is no Riemannian volume to compare it to.</p>
 <p>Do <strong>not</strong> say "(A) and (D) are the two remaining axioms" as if symmetric:</p>
 <ul>
 <li><strong>(A) <code>OhtsukiAsymptotic</code></strong> — a genuine unproved <em>theorem</em> (Ohtsuki 2016,
-published). No instance is constructible. Decomposable; see bean <code>qou-vlow</code>.</li>
+published). No instance is constructible. Decomposable; see bean <a href="../qou-vlow/"><code>qou-vlow</code></a>.</li>
 <li><strong>(D) <code>FiveTwoTriangulation</code></strong> — no unproved proposition at all. An instance
 <em>is</em> constructible; what is missing is a <em>referent</em> for <code>vol</code>. Not
 decomposable, and not worth attacking from inside this corpus.</li>
@@ -1286,9 +1286,9 @@ statement of the corpus's <code>5₂</code> result is: <em>conditional on Ohtsuk
 the growth rate of the Kashaev invariant converges to <code>3·D(y₊)</code></em> — with
 <code>3·D(y₊) = Vol(5₂)</code> a numerical identification (50 dps, residual <code>4.9e-50</code>) that
 Lean cannot state.</p>
-<h2>2026-11-17 — <code>5₂</code> Ideal Triangulation Cross-Ratio &#x26; Shape Cubic Algebra (<code>litlfred/qou#8237</code>)</h2>
+<h2>2026-11-17 — <code>5₂</code> Ideal Triangulation Cross-Ratio &#x26; Shape Cubic Algebra (<a href="https://github.com/litlfred/qou/issues/8237"><code>litlfred/qou#8237</code></a>)</h2>
 <ul>
-<li>Formalized <code>ideal_tet_cross_ratio_product_cleared</code>, <code>five_two_symmetric_triangulation_vol_eq_three_D</code>, and <code>five_two_shape_cubic_reduction</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>62b14488de4f16d02964a9976964f16ed12bcdcd</code>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
+<li>Formalized <code>ideal_tet_cross_ratio_product_cleared</code>, <code>five_two_symmetric_triangulation_vol_eq_three_D</code>, and <code>five_two_shape_cubic_reduction</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <a href="https://github.com/litlfred/qou/commit/62b14488de4f16d02964a9976964f16ed12bcdcd"><code>62b14488de4f16d02964a9976964f16ed12bcdcd</code></a>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
 <li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

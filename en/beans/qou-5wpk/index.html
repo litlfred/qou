@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The split the banner predicted has already happened — measured 2026-08-11</h2>
-<p><code>tools/pyhecke/python/pyhecke/gram.py:121</code> sets <code>z = 1.0/(q0**0.5 + qi**0.5)</code> —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L121"><code>tools/pyhecke/python/pyhecke/gram.py:121</code></a> sets <code>z = 1.0/(q0**0.5 + qi**0.5)</code> —
 convention C, float64, module-level, evaluated <strong>at import</strong>. Lines 44–47 carry
 an explicit banner: <em>"TRACE CONVENTION C — and the C → D migration is BLOCKED
-HERE. Do not 'finish the excision' on this line."</em> (bean <code>qou-wgta</code> item 11).</p>
+HERE. Do not 'finish the excision' on this line."</em> (bean <a href="../qou-wgta/"><code>qou-wgta</code></a> item 11).</p>
 <p><strong>Why it was blocked, and the reason is sound:</strong> <code>G_INV = np.linalg.inv(G)</code> runs
 unconditionally at import, and under convention D that Gram form is <strong>singular</strong>
-— proved in <code>QOU/QBeta/GramSignature.lean</code>. <code>tests/test_gram_values.py:50</code> pins
+— proved in <code>QOU/QBeta/GramSignature.lean</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_gram_values.py#L50"><code>tests/test_gram_values.py:50</code></a> pins
 <code>z == 0.4993203341836945</code>, so C is asserted there deliberately.</p>
 <p><strong>What is new.</strong> The banner warns that once the native wheel is rebuilt,
 <code>build_atom_nf</code> / <code>atom_per_generator_volumes</code> return D while <code>z</code>/<code>TR_M</code>/<code>G</code>/
@@ -1249,20 +1249,20 @@ unconditionally at import, and under convention D that Gram form is <strong>sing
 </tbody>
 </table>
 <p><strong>And the only thing detecting it is silent.</strong>
-<code>computations/substrate/deuteron_tower_fusion_frame_probe.py</code> computes exactly
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/deuteron_tower_fusion_frame_probe.py"><code>computations/substrate/deuteron_tower_fusion_frame_probe.py</code></a> computes exactly
 this check and records</p>
 <pre><code>z_canonical_equals_pyhecke_gram_z: False
 z_live_pyhecke: 0.4993203341836945
 allPassed: False
 </code></pre>
-<p>then <strong>exits 0</strong>. The regeneration cascade recorded it <code>ok</code> at 25/29. (→ <code>qou-9d6h</code>)</p>
+<p>then <strong>exits 0</strong>. The regeneration cascade recorded it <code>ok</code> at 25/29. (→ <a href="../qou-9d6h/"><code>qou-9d6h</code></a>)</p>
 <p><strong>Coupling to the Rust bug.</strong> The banner states the Rust mirror
 <code>tools/hecke-engine/src/gram.rs</code> "survives the degeneracy only because it still
 carries the pre-2026-05-19 <code>TR_M[5] = z^3</code> bug that this file fixed" (correct is
 <code>h·z² + z</code>). So fixing that known bug may make the singularity bite in the
 native path too — it cannot be decided independently of the gram.py convention.</p>
 <p><strong>Owner ruling 2026-08-11:</strong> take route D1(b) — move <code>gram.py</code> to D and invert on
-the quotient (→ <code>qou-w8zz</code>), and make the probe exit non-zero (→ <code>qou-9d6h</code>).</p>
+the quotient (→ <a href="../qou-w8zz/"><code>qou-w8zz</code></a>), and make the probe exit non-zero (→ <a href="../qou-9d6h/"><code>qou-9d6h</code></a>).</p>
 <h2>Witnesses downstream of this blocker (cannot clear until D1(b) lands)</h2>
 <p>Of the 14 witnesses still carrying the z_C fingerprint <code>0.49932033418369</code>, these
 import <code>pyhecke</code>: <code>gram-matrix-dual</code>, <code>h2o-bond-angle-magnitude-vsepr</code>,

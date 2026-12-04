@@ -1226,7 +1226,7 @@ def wedderburnStep (H_A : R) ...</p>
 <h2>PRE-EXISTING, verified -- NOT introduced by the migration</h2>
 <p>All flagged lines are present in origin/main. Checked with
 <code>git show origin/main:&#x3C;file> | grep -F "&#x3C;line>"</code> -- all four PRE-EXISTING.</p>
-<p>The qou-qint migration's diff on these files is ONLY:</p>
+<p>The <a href="../qou-qint/">qou-qint</a> migration's diff on these files is ONLY:</p>
 <ul>
 <li>import QOU.MathlibExt.QIntegerCanonical</li>
 </ul>
@@ -1247,7 +1247,7 @@ evaluates CHANGED files, so these two had never been evaluated before; touching
 them brought a pre-existing condition into scope for the first time.</p>
 <p>This is worth noting as a general property of the preflight: it is a
 CHANGED-FILE checker, so its clean runs are not evidence that untouched files
-comply. Same structural blind spot as the orphan-module class (qou-orph): with
+comply. Same structural blind spot as the orphan-module class (<a href="../qou-orph/">qou-orph</a>): with
 CI auto-triggers off, an untouched file is checked by nothing.</p>
 <h2>The actual work</h2>
 <p>Split each file per §7c: generic content over <code>{R : Type*} [Field R]</code> in one
@@ -1256,7 +1256,7 @@ sibling that imports it. Deliberately NOT done inside the qint migration --
 that would have turned a mechanical consolidation into a two-file
 restructure of someone else's module.</p>
 <p>Check first whether either file is already covered by a sibling PR; the
-wall-side §7c sweeps (qou-3bcc, med65) have been working this exact axis.</p>
+wall-side §7c sweeps (<a href="../qou-3bcc/">qou-3bcc</a>, med65) have been working this exact axis.</p>
 <h2>Independently confirmed by the canonical checker (2026-08-15)</h2>
 <p>Ran folio-assistant's <code>wall-side-correct</code> (content-based) over both files named here — <strong>both return <code>fail</code></strong> (MIXED: generic-R + archimedean markers in one file), corroborating this bean's <code>check-sidecars.sh</code> finding with the authoritative checker rather than the changed-file preflight:</p>
 <table>
@@ -1287,9 +1287,9 @@ wall-side §7c sweeps (qou-3bcc, med65) have been working this exact axis.</p>
 </tbody>
 </table>
 <p>This also answers the bean's "check first whether either file is already covered by a sibling PR": a PR search returned none, and both are still MIXED on main.</p>
-<p>Also surfaced a <strong>third</strong> MIXED file this bean does not name: <code>QOU/BraidKnot/DepthStratifiedFrobeniusReciprocity.lean</code> (codeℝ=5, generic=Y, banner=Y, wall=<strong>fail</strong>) — recorded in <code>qou-oc4v</code>'s triage table.</p>
+<p>Also surfaced a <strong>third</strong> MIXED file this bean does not name: <code>QOU/BraidKnot/DepthStratifiedFrobeniusReciprocity.lean</code> (codeℝ=5, generic=Y, banner=Y, wall=<strong>fail</strong>) — recorded in <a href="../qou-oc4v/"><code>qou-oc4v</code></a>'s triage table.</p>
 <p>The split work described above stands. Note the bean's own general point is reinforced: <code>check-sidecars.sh</code> is a CHANGED-FILE checker, so a clean run is not evidence untouched files comply — the whole-tree content checkers are what close that blind spot.</p>
-<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session <code>qou-xz6t</code>)</h2>
+<h2>Claimed 2026-08-15 — branch <code>claude/mtcx-7c-verify-close-2026-08-15</code> (session <a href="../qou-xz6t/"><code>qou-xz6t</code></a>)</h2>
 <p>Taking the two MIXED splits named above (<code>GaugeFieldFluidDynamics</code> 55 code-ℝ, <code>MassComputationChainRoadmap</code> 22), per owner directive. The bean's own note that this is "a two-file restructure of someone else's module" stands — it is being done deliberately now, not folded into an unrelated change.</p>
 <h2>DONE 2026-08-15 — both MIXED files split, each at its own natural seam</h2>
 <p>Neither split needed a "two-file restructure of someone else's module": in both cases the file already contained a boundary, and the fix was to cut along it.</p>
@@ -1306,10 +1306,10 @@ wall-side §7c sweeps (qou-3bcc, med65) have been working this exact axis.</p>
 <li><strong>new</strong> <code>QOU/TypedCrossingsEncoding.lean</code> — that theorem, self-contained, parent namespace preserved.</li>
 <li><strong>kept</strong> — the roadmap, with its Gap 3 narrative pointing at the new module. 546 → 530 lines.</li>
 </ul>
-<p>Placed at <code>QOU/TypedCrossingsEncoding.lean</code>, deliberately <strong>not</strong> under a <code>QOU/MassComputationChainRoadmap/</code> directory: a module sharing its name with a sibling directory becomes an import-only aggregator for <code>lean.ref</code> resolution — the trap recorded in <code>qou-cu0a</code>.</p>
+<p>Placed at <code>QOU/TypedCrossingsEncoding.lean</code>, deliberately <strong>not</strong> under a <code>QOU/MassComputationChainRoadmap/</code> directory: a module sharing its name with a sibling directory becomes an import-only aggregator for <code>lean.ref</code> resolution — the trap recorded in <a href="../qou-cu0a/"><code>qou-cu0a</code></a>.</p>
 <p><code>wall-side</code>: <strong>FAIL → PASS</strong> on both halves. Compile: new module <code>ok=1</code>, roadmap <code>ok=1/5</code>.</p>
 <h3>Umbrella + gates</h3>
-<p><code>QOU.MassComputationChainRoadmap</code> turned out to be a <strong>pre-existing orphan</strong> — never registered in <code>QOU.lean</code>, so nothing built it. Registered it, which also pulls in <code>TypedCrossingsEncoding</code> transitively, <strong>shrinking</strong> the <code>qou-kljb</code> orphan set rather than growing it. (<code>GaugeFieldFluidDynamics</code> was already registered, which is why the first split passed the gate unchanged.)</p>
+<p><code>QOU.MassComputationChainRoadmap</code> turned out to be a <strong>pre-existing orphan</strong> — never registered in <code>QOU.lean</code>, so nothing built it. Registered it, which also pulls in <code>TypedCrossingsEncoding</code> transitively, <strong>shrinking</strong> the <a href="../qou-kljb/"><code>qou-kljb</code></a> orphan set rather than growing it. (<code>GaugeFieldFluidDynamics</code> was already registered, which is why the first split passed the gate unchanged.)</p>
 <p>Gates: orphan <code>exit=0</code>, vacuity <code>exit=0</code>.</p>
 <h3>One process note</h3>
 <p>The roadmap extraction was botched on the first attempt — my boundary search walked past the start, producing an empty slice and a header-only module while the theorem stayed put. Caught by checking the file rather than trusting the script's own "moved N lines" report, which printed a <strong>negative</strong> count. Reverted and redone against explicitly verified line numbers.</p>

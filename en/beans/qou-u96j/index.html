@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T07:49:59Z">2026-09-14 07:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:19Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1235,7 +1235,7 @@ not carry it</strong>.</p>
 <h3>C5b — <code>α</code> is a Wenzl weight, not an ad-hoc ratio</h3>
 <p><code>y_(3)</code> at n=3 equals <code>(q⁴+1)/(q²+1)²</code> <strong>exactly</strong> (45 dps, |diff| 5.0e-47). That
 is the same α as the 2026-09-08 Q_β ruling's augmentation-to-z_D factor and as
-the flavour-split fork in #7334. Two arcs reached α independently; both were
+the flavour-split fork in <a href="https://github.com/litlfred/qou/issues/7334">#7334</a>. Two arcs reached α independently; both were
 reaching the trivial block's Wenzl weight.</p>
 <h3>C5c — normalisation is dimension-weighted (and I got it wrong first)</h3>
 <p><code>Σ d_λ y_λ = 1</code> exactly at every n (this is <code>tr_M(1)=1</code>, since <code>χ^λ(1)=d_λ</code>). The
@@ -1261,7 +1261,7 @@ primary coordination document and would lead a reader to conclude the chain fits
 AME at its selection step.</p>
 <h3>Next</h3>
 <p>Step 3's "unique trace" — where <code>z</code> enters, and the likeliest root of the
-<code>qou-99qc</code> / <code>qou-qqm4</code> fork. Not established here, so not asserted.</p>
+<a href="../qou-99qc/"><code>qou-99qc</code></a> / <a href="../qou-qqm4/"><code>qou-qqm4</code></a> fork. Not established here, so not asserted.</p>
 <h2>2026-09-14 (cont.) — step 3 walked, and it CORRECTS the tranche above</h2>
 <p>Walking step 3 closed the question <strong>in the direction opposite to my expectation</strong>,
 and corrects C5a.</p>
@@ -1288,10 +1288,10 @@ never an observed coincidence needing explanation.</p>
 <h3>A derivation-first discriminator on the fork</h3>
 <p><code>z = q</code> is <code>markovWeights_degenerate_root</code>: <code>y = (1,0,0)</code>, so <code>y_(2,1) = 0</code> and
 the trace is <strong>not faithful</strong> on TL_3 (<code>z[2]_q = q^2+1 != q^2</code>).</p>
-<p>That discriminates the <code>qou-99qc</code> / <code>qou-qqm4</code> fork <strong>using no residual at all</strong> —
+<p>That discriminates the <a href="../qou-99qc/"><code>qou-99qc</code></a> / <a href="../qou-qqm4/"><code>qou-qqm4</code></a> fork <strong>using no residual at all</strong> —
 the ranking the anti-fit rule demands — and it points <strong>away</strong> from the
 augmentation, the cell that reproduced the flavour-split baseline exactly in
-#7334. <strong>Recorded, not acted on</strong>: which cell to adopt is still the owner's call;
+<a href="https://github.com/litlfred/qou/issues/7334">#7334</a>. <strong>Recorded, not acted on</strong>: which cell to adopt is still the owner's call;
 what changes is that it is no longer a choice between two equally-derived options.</p>
 <h3>Measurement note</h3>
 <p><code>grep -c sorry</code> on MarkovTraceTLUniqueness.lean returns 1 — the word inside a
@@ -1318,8 +1318,8 @@ the matrix; Lean carrier is validation: not_checked.</p>
 of g=3 is correct and only the <em>acceptance</em> at g=4 is wrong — by one.</p>
 <p>Scope (b), invariant = rank subadditivity over a block decomposition. NOT a
 claim that g != 4; routes 1 and 2 untouched and route 2's arithmetic is clean.</p>
-<p>Probe <code>computations/audits/genus_completeness_rank_probe.py</code> (22/22, exact,
-no float). Commit f504492523, PR #7362.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/genus_completeness_rank_probe.py"><code>computations/audits/genus_completeness_rank_probe.py</code></a> (22/22, exact,
+no float). Commit f504492523, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <p><strong>Still open</strong> (the bean stays in-progress): the g=4 completeness sentence needs
 an owner disposition (re-scope / restate / retire); the why-b3 rank-1 vs
 descartes-knot rank-2 contradiction; steps 7, 8, 9, 11 unwalked.</p>
@@ -1341,8 +1341,8 @@ One structural fact surfacing in both a character space and an algebra.</p>
 <p>Scope (b) for the narrow claim only. NOT a claim step 4 is wrong; the knots are
 used as operators and a 4-dim operator family is not defective. The "6&#x3C;->6"
 simply cannot be a linear-algebraic identification.</p>
-<p>Probe <code>computations/audits/step4_torus_knot_span_probe.py</code> (17/17). Commit
-bba57cb415, PR #7362.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/step4_torus_knot_span_probe.py"><code>computations/audits/step4_torus_knot_span_probe.py</code></a> (17/17). Commit
+bba57cb415, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <p><strong>Still open:</strong> the g=4 completeness sentence; the cheat-sheet step-4 arrow
 wording; the why-b3 rank-1 vs descartes-knot rank-2 contradiction; steps 7, 8,
 9, 11 unwalked.</p>
@@ -1352,7 +1352,7 @@ wording; the why-b3 rank-1 vs descartes-knot rank-2 contradiction; steps 7, 8,
 step 11 derives its own input. AGENTS.md Derive-then-check item 8 verbatim.</p>
 <p><strong>Convention-independent</strong>, which is the point: whichever Delta is right
 (z=1 / z=q / the ruled z_D), <code>E_0 := Q_beta/|Delta|</code> then <code>Q_beta := |Delta|.E_0</code>
-is an identity. qou-99qc cannot repair it. Shown over exact rationals at 4 Deltas.</p>
+is an identity. <a href="../qou-99qc/">qou-99qc</a> cannot repair it. Shown over exact rationals at 4 Deltas.</p>
 <p><strong>What the hadronic form is:</strong> <code>E_0 lept / E_0 had = 1.00167757</code>, a gap of
 0.1678 % — i.e. the famous '0.17 % vs CODATA' written backwards, and a cell
 AGENTS.md has RETIRED as the base.</p>
@@ -1368,8 +1368,8 @@ not arithmetic; now over exact rationals. (ii) The precision gate caught
 <code>mpf(str(Q))</code> laundering a float64 — fixed to <code>mpf(Q_50_DIGIT_STR)</code>; same pass
 found Q_beta hardcoded from prose vs the live <code>Q_NEUTRON_MEV</code>, moving E_0 had
 in its 9th digit.</p>
-<p>Probe <code>computations/audits/step11_qbeta_e0_circularity_probe.py</code> (10/10).
-Commit 119b61f7fb, PR #7362.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/step11_qbeta_e0_circularity_probe.py"><code>computations/audits/step11_qbeta_e0_circularity_probe.py</code></a> (10/10).
+Commit 119b61f7fb, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <p><strong>Still open:</strong> the g=4 completeness sentence; the step-4 arrow wording; this
 hadronic-E_0 line (highest priority of the three doc fixes); the why-b3 rank
 contradiction; steps 7, 8, 9-leptonic unwalked.</p>
@@ -1389,11 +1389,11 @@ So the claim is about LABELS: the diagram's arrow is not a <code>uses[]</code> e
 <p>Conjectures in cones: step 9 has 4 via two routes; steps 10, 11 have zero.</p>
 <p><strong>PRIOR ART, cited not re-derived</strong> (corpus-grep caught both before writing):
 <code>prop:atom-knot-mass-derivation</code> is an already-adjudicated §3b-cond item-5
-violation — bean <strong>qou-tmmt</strong>, 8 confirmed of 9, still todo; and <code>MassIdentity</code>
+violation — bean <strong><a href="../qou-tmmt/">qou-tmmt</a></strong>, 8 confirmed of 9, still todo; and <code>MassIdentity</code>
 reducing to a 25 % AME tolerance is in <code>2026-06-07-proof-rater-baseline-audit.md</code>.
 What survives as new is the graph measurement alone.</p>
-<p>Probe <code>computations/audits/chain_uses_graph_vs_diagram_probe.py</code> (12/12).
-Commit 0a92add9ed, PR #7362.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/chain_uses_graph_vs_diagram_probe.py"><code>computations/audits/chain_uses_graph_vs_diagram_probe.py</code></a> (12/12).
+Commit 0a92add9ed, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <p><strong>Bean stays in-progress.</strong> All eleven steps are walked to the level of 'what
 condition enters', but four document fixes are open for the owner (g=4
 completeness sentence; step-4 arrow; hadronic E_0; step-7/8 labels) plus the
@@ -1419,7 +1419,7 @@ notation-register entry. Recorded as an overload, not measured as a defect.</li>
 <p>The contrast with step 11 is the point: both concern the crossing to R; step 9
 states its scope, step 11's E_0 line inverts its own output.</p>
 <p>Pinned as section 8 of <code>canonical_chain_condition_walk_probe.py</code> (4 quotes at
-source + the corpus-wide count). VERDICT PASS. Commit 254d250f3c, PR #7362.</p>
+source + the corpus-wide count). VERDICT PASS. Commit 254d250f3c, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <h3>Walk status: all 11 steps covered</h3>
 <p>FIVE document defects open for the owner, none in the compute, all with safe
 no-op defaults:</p>
@@ -1454,7 +1454,7 @@ caller named circular, vs three inequivalent meanings measured).</p>
 says E_2 in three places, <code>prop:spectral-sequence-collapse</code> says E_1. E_1 is
 strictly stronger and matches the block's own HH^k=0 argument, so the cheat
 sheet understates its own proposition.</p>
-<p>Commit ef5fcb5f5b, PR #7362.</p>
+<p>Commit ef5fcb5f5b, <a href="https://github.com/litlfred/qou/pull/7362">PR #7362</a>.</p>
 <h2>2026-09-14 — 🛑 WITHDRAWING the step-4 conclusion (defect #3)</h2>
 <p>I claimed the step-4 arrow '6 basis elements &#x3C;-> 6 torus knots' is 'a coincidence
 of counts, not a linear-algebraic identification'. <strong>Too strong; withdrawn.</strong></p>
@@ -1479,7 +1479,7 @@ run for §0 rows 9b/11 and §9.3. My remaining defects sit in the <strong>§1 di
 §2 step table</strong>, which C1's scope does not name — so they are an uncovered
 surface of an authorised repair, not four new asks. §7.4 'Do not' checked
 against my work: clean.</p>
-<h2>2026-09-14 — #7362 MERGED (e8289b4971); defect #2 now has a DERIVED disposition</h2>
+<h2>2026-09-14 — <a href="https://github.com/litlfred/qou/issues/7362">#7362</a> MERGED (e8289b4971); defect #2 now has a DERIVED disposition</h2>
 <p>Walk PR merged (rebase, 17 commits). Then answered the 'restate' branch of
 defect #2 <strong>from the corpus</strong>, so it is no longer a three-way judgement.</p>
 <p><strong>The repair.</strong> The criterion asks the torus-knot EVALUATIONS to span the
@@ -1501,13 +1501,13 @@ refutation, which is not withdrawn and is re-asserted in the probe.</p>
 <p><strong>NOT claimed:</strong> that g=4 is derived — the route still opens in <code>Rep(SU_q(2))</code>
 and still <code>uses: [prop:cohomological-embedding]</code>, so it remains inside the
 chi=-6 &#x3C;-> SU(2) cycle. No content block edited.</p>
-<p>Probe <code>computations/audits/genus_completeness_observable_target_probe.py</code>
-(13/13). Commit 86194f8f7e, <strong>PR #7365</strong>.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/genus_completeness_observable_target_probe.py"><code>computations/audits/genus_completeness_observable_target_probe.py</code></a>
+(13/13). Commit 86194f8f7e, <strong><a href="https://github.com/litlfred/qou/pull/7365">PR #7365</a></strong>.</p>
 <p><strong>Remaining open:</strong> defects #1 (step-11 hadronic E_0 — vacuous), #4 (step-7/8
 labels), #5 (M_QOU) still want the C1 scope decision; the interior mathematics
 of steps 7-9 untouched.</p>
 <h2>2026-09-14 — defect #1 also answerable from the corpus; 4 judgements → 2</h2>
-<p><code>computations/qbeta/qbeta_e0.py</code> opens <strong>'the ONE place E_0, the Q_beta energy
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_e0.py"><code>computations/qbeta/qbeta_e0.py</code></a> opens <strong>'the ONE place E_0, the Q_beta energy
 scale, is defined'</strong>, and its ENTIRE public API is:</p>
 <p>| <code>order_zero()</code> | <code>m_e/(q(q-1))</code> | <strong>'NOT canonical'</strong> |
 | <code>tower_summed()</code> | <code>m_e/(q(q-1))/(1-hbar_q^2)</code> | canonical |
@@ -1522,18 +1522,18 @@ the 2026-09-03 full-tower ruling.</p>
 <p>Corpus-determined correct form: <code>E_0 = m_e/(q_0(q_0-1))/(1-hbar_q^2)</code>, call
 <code>qbeta_e0.canonical()</code>. Measured 4.1859813633 / 4.2274833556, ratio 1.00991486;
 12 producers route through it, 15 hand-roll (reported, NOT adjudicated —
-qou-y3bm's business).</p>
+<a href="../qou-y3bm/">qou-y3bm</a>'s business).</p>
 <p>🛑 NOT claimed, and the module says it first: that the tower sum IS
 <code>sum_k hbar^2k = 1/(1-hbar^2)</code> — 'taken from the one live precedent, NOT
-derived' (qou-y3bm). <strong>Canonical = BY RULING, not proved.</strong> 🛑 And this is a doc
+derived' (<a href="../qou-y3bm/">qou-y3bm</a>). <strong>Canonical = BY RULING, not proved.</strong> 🛑 And this is a doc
 line, not the Q_beta residual: E_0 moves Q_beta 0.9915 %, the convention-D
 functional 257x.</p>
-<p>Probe <code>computations/audits/step9_e0_canonical_form_probe.py</code> (9/9). Commit
-890105c71c, PR #7365 (now carries both #1 and #2).</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/step9_e0_canonical_form_probe.py"><code>computations/audits/step9_e0_canonical_form_probe.py</code></a> (9/9). Commit
+890105c71c, <a href="https://github.com/litlfred/qou/pull/7365">PR #7365</a> (now carries both #1 and #2).</p>
 <p><strong>Status: 4 judgements → 2.</strong> #4 (step-7/8 labels) and #5 (M_QOU) still want the
 C1 scope decision. Neither #1 nor #2 makes g=4 DERIVED — the route still opens in
 <code>Rep(SU_q(2))</code> and stays inside the chi=-6 &#x3C;-> SU(2) cycle.</p>
-<h2>2026-09-14 — #5 measured: a JUDGEMENT, not a fix. PR #7365 MERGED (612cb27265)</h2>
+<h2>2026-09-14 — #5 measured: a JUDGEMENT, not a fix. <a href="https://github.com/litlfred/qou/pull/7365">PR #7365</a> MERGED (612cb27265)</h2>
 <p><strong>#5 does NOT collapse the way #1 and #2 did</strong>, and my 'one-symbol fix'
 characterisation is <strong>withdrawn</strong>.</p>
 <ol>
@@ -1562,8 +1562,8 @@ is not) the image of the algebraic quantum volume — not found, which differs
 from proving none can exist.</p>
 <p>Probe caught my own over-claim again: I first asserted 'NO block mentions both'
 and it FAILED on the remark's Synthesis sentence.</p>
-<p>Probe <code>computations/audits/step9_mqou_scope_probe.py</code> (8/8). Commit 6118cb69a6.</p>
-<h3>PR #7365 merged (612cb27265, rebase) — carries #1, #2 and #5</h3>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/step9_mqou_scope_probe.py"><code>computations/audits/step9_mqou_scope_probe.py</code></a> (8/8). Commit 6118cb69a6.</p>
+<h3><a href="https://github.com/litlfred/qou/pull/7365">PR #7365</a> merged (612cb27265, rebase) — carries #1, #2 and #5</h3>
 <p><strong>Final tally of the walk's four defects:</strong></p>
 <ul>
 <li><strong>#1</strong> step-9/11 E_0 — <strong>corpus-determined</strong> (one canonical form, qbeta_e0)</li>
@@ -1593,16 +1593,16 @@ carrier</strong>. Separately, the Coxeter-length reading is the one excluded at 
 <p><strong>🛑 And the walk found a FOURTH reading of <code>J^•</code> that no audit has</strong> —
 <code>def:confinement-level</code>, cited by <code>prop:gb-spectral-sequence</code> itself. It
 evades both exclusion routes structurally (unit at the top, non-monomial) and
-ties step 7 to step 10. Bean <strong><code>qou-sw8n</code></strong>, priority high.</p>
+ties step 7 to step 10. Bean <strong><a href="../qou-sw8n/"><code>qou-sw8n</code></a></strong>, priority high.</p>
 <p>The residue of defect #4 is still a judgement: whether the §1 diagram's arrow
 asserts <em>dependency</em> (so the labels should name <code>prop:jet-prefix-gb-filtration</code>,
 which is where the <code>uses[]</code> graph actually routes) or is narrative.</p>
-<p>Probe: <code>computations/audits/step7_bridge_disposition_probe.py</code>, 23/23. PR #7375.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/step7_bridge_disposition_probe.py"><code>computations/audits/step7_bridge_disposition_probe.py</code></a>, 23/23. <a href="https://github.com/litlfred/qou/pull/7375">PR #7375</a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 76 Progress (2026-11-17T12:02:46Z)</h2>
 <ul>
-<li>Advanced in PR <code>litlfred/qou#8337</code> (branch <code>feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1</code>, head <code>df1ab810bdd422f72dc74878dc341f5f55564271</code>).</li>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8337"><code>litlfred/qou#8337</code></a> (branch <code>feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/df1ab810bdd422f72dc74878dc341f5f55564271"><code>df1ab810bdd422f72dc74878dc341f5f55564271</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

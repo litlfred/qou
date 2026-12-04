@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <code>qou-ifwe</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <a href="../qou-ifwe/"><code>qou-ifwe</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <code>qou-ifwe</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ifwe/">Constructive, analytic &amp; divided-power stratification — isolate choice, Zorn, EM &amp; noncomputable/analytic defs and move R/Q statements to CommRing R</a> <a href="../qou-ifwe/"><code>qou-ifwe</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T14:24:41Z">2026-11-29 14:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T22:32:55Z">2026-12-01 22:32 UTC</time></td></tr>
     </tbody></table>
@@ -1222,11 +1222,11 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Blocker for everything that needs exp K or log F for a general series K, F (pdLog ∘ ℏ for ln q = Σ (n−1)! ℏ^[n]; exp of a cumulant series; Garoufalidis–Zagier exp(Σ z_k (24v)^k)). Today the toolkit handles these only as ODEs (moment_cumulant_ode). Check whether a newer Mathlib has DividedPowers on power-series ideals before building. Deliverable: a PD structure on X·I[[X]] or on (X) in A[[X]], with composition lemmas. MathlibExt.</p>
 <ul>
-<li><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <code>qou-b86f</code> onto unified milestone <strong><code>qou-ifwe</code></strong>.</li>
+<li><strong>2026-12-01 (<code>17:07 EST</code> Owner Milestone Consolidation):</strong> Re-parented from retired milestone <a href="../qou-b86f/"><code>qou-b86f</code></a> onto unified milestone <strong><a href="../qou-ifwe/"><code>qou-ifwe</code></a></strong>.</li>
 </ul>
 
 <div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><ul>
-<li><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw):</strong> Done on branch <code>claude/constructive-divided-powers-2026-12-03</code> (issue #10913), new file <code>MathlibExt/HurwitzExpLog.lean</code>, generic <code>[CommRing R]</code>, no <code>1/n!</code>. Pinned Mathlib has only <code>DividedPowers/{Basic,DPMorphism,RatAlgebra,SubDPIdeal}</code>, nothing on series ideals, so built in the Hurwitz ring per the 2026-11-30 ruling. Proved: <code>expH</code> (complete Bell recursion) with <code>dpDeriv_expH</code>, ODE uniqueness, <code>expH_add</code>, <code>isUnit_expH</code>; <code>logH</code> with <code>expH_logH</code>, <code>logH_expH</code> (= K − K₀), <code>logH_mul</code>; partial-Bell <code>dpow</code> with <code>Σ γₙ = exp</code>, <code>mul_dpow</code>, <code>dpow_add</code>, <code>dpow_mul</code> (any series a), <code>dpow_comp</code> (uniformBell); and <code>dividedPowers : DividedPowers augIdeal</code> (Mathlib structure, <code>[DecidableEq R]</code> only for the off-ideal zero). lean-direct exit 0; <code>#print axioms</code>: propext, Classical.choice, Quot.sound (no sorryAx). Open follow-ups: the ℚ bridge (<code>toHurwitz</code> of PowerSeries exp∘K equals <code>expH</code>), the PowerSeries-side PD structure on X·I[[X]] for I with DP (not built: the Hurwitz form covers the ask), and porting consumers (pdLog∘ℏ, moment_cumulant_ode, GZ exp) onto <code>expH</code>, which edits existing files and waits on the owner. Not closed: awaiting review of PR #10928.</li>
+<li><strong>2026-12-03T13:23Z (session_0151ZZJy1AVkFZ7kVUxgipSw):</strong> Done on branch <code>claude/constructive-divided-powers-2026-12-03</code> (<a href="https://github.com/litlfred/qou/issues/10913">issue #10913</a>), new file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/HurwitzExpLog.lean"><code>MathlibExt/HurwitzExpLog.lean</code></a>, generic <code>[CommRing R]</code>, no <code>1/n!</code>. Pinned Mathlib has only <code>DividedPowers/{Basic,DPMorphism,RatAlgebra,SubDPIdeal}</code>, nothing on series ideals, so built in the Hurwitz ring per the 2026-11-30 ruling. Proved: <code>expH</code> (complete Bell recursion) with <code>dpDeriv_expH</code>, ODE uniqueness, <code>expH_add</code>, <code>isUnit_expH</code>; <code>logH</code> with <code>expH_logH</code>, <code>logH_expH</code> (= K − K₀), <code>logH_mul</code>; partial-Bell <code>dpow</code> with <code>Σ γₙ = exp</code>, <code>mul_dpow</code>, <code>dpow_add</code>, <code>dpow_mul</code> (any series a), <code>dpow_comp</code> (uniformBell); and <code>dividedPowers : DividedPowers augIdeal</code> (Mathlib structure, <code>[DecidableEq R]</code> only for the off-ideal zero). lean-direct exit 0; <code>#print axioms</code>: propext, Classical.choice, Quot.sound (no sorryAx). Open follow-ups: the ℚ bridge (<code>toHurwitz</code> of PowerSeries exp∘K equals <code>expH</code>), the PowerSeries-side PD structure on X·I[[X]] for I with DP (not built: the Hurwitz form covers the ask), and porting consumers (pdLog∘ℏ, moment_cumulant_ode, GZ exp) onto <code>expH</code>, which edits existing files and waits on the owner. Not closed: awaiting review of <a href="https://github.com/litlfred/qou/pull/10928">PR #10928</a>.</li>
 </ul>
 </li></ul></div>
 </section>

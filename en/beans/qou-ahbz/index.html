@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T16:34:31Z">2026-08-25 16:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:26Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Verified 2026-08-25 (PR #5765)</h2>
+<h2>Verified 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5765">PR #5765</a>)</h2>
 <p><code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts</code>
 declares:</p>
 <pre><code>computation: { script: "qou-mass/src/qou_mass/api.py",
@@ -1230,7 +1230,7 @@ declares:</p>
 <p>Three separate problems, in increasing order of severity.</p>
 <h3>1. The script&#x3C;->witness link is fictional</h3>
 <p><code>grep -rln "canonical-mass-table-242ppb" --include=*.py computations/ tools/</code> returns
-<strong>zero producers</strong>. The named script (<code>qou_mass/api.py</code>) is the external-researcher
+<strong>zero producers</strong>. The named script (<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/api.py"><code>qou_mass/api.py</code></a>) is the external-researcher
 facade and does not emit this witness. The witness says so itself:</p>
 <blockquote>
 <p>"Hand-authored summary witness: no producer script was run to generate this file,
@@ -1305,7 +1305,7 @@ so this is not necessarily the same quantity mis-computed. It is still the case
 that the paper's per-isotope binding block presents accuracy figures that nothing
 in the tree reproduces.</p>
 <h3>3. Prior triage under-scoped it</h3>
-<p><code>docs/audits/2026-08-19-tier-e-orphan-triage.md:284</code> lists it as an orphan and calls
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-19-tier-e-orphan-triage.md#L284"><code>docs/audits/2026-08-19-tier-e-orphan-triage.md:284</code></a> lists it as an orphan and calls
 it "honestly labelled" on the strength of <code>status: "experimental"</code>. That label is
 fair and is NOT the defect. The defect the triage did not record is that the
 numbers are now demonstrably inconsistent with the live pipeline and that the
@@ -1314,9 +1314,9 @@ numbers are now demonstrably inconsistent with the live pipeline and that the
 <p>Either regenerate from a real producer at the canonical convention-D / proton pin,
 or retire the witness and have the block cite the live dashboard forms. Do NOT
 hand-edit the numbers.</p>
-<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<p>In-progress in Round 99 PR <a href="https://github.com/litlfred/qou/issues/8444">litlfred/qou#8444</a>.</p>
 <h2>2026-11-29 — closed by the Stability drain (obsolete)</h2>
-<p>Evidence (checked on main 84c93f9fc): mba-step09b-per-isotope-binding no longer exists. It was consolidated into mass-theory/delta-lambda-value-vs-magnitude.ts:35 under qou-mba8, citing computations/delta-lambda-witness.json. No folio/ block cites canonical-mass-table-242ppb any more (grep).
+<p>Evidence (checked on main 84c93f9fc): mba-step09b-per-isotope-binding no longer exists. It was consolidated into mass-theory/delta-lambda-value-vs-magnitude.ts:35 under <a href="../qou-mba8/">qou-mba8</a>, citing computations/delta-lambda-witness.json. No folio/ block cites canonical-mass-table-242ppb any more (grep).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

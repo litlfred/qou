@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T10:32:43Z">2026-09-13 10:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T11:10:00Z">2026-11-22 11:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-4w5b/">GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying</a> <code>qou-4w5b</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-4w5b/">GitHub PR create, update AND merge all 5xx intermittently — and a 5xx does NOT mean the write failed; re-read before retrying</a> <a href="../qou-4w5b/"><code>qou-4w5b</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-13, merging #7255</h2>
+<h2>Measured 2026-09-13, merging <a href="https://github.com/litlfred/qou/issues/7255">#7255</a></h2>
 <p><code>mcp__github__merge_pull_request</code> with <code>merge_method: "rebase"</code> returned
 <code>PUT https://api.github.com/repos/litlfred/qou/pulls/7255/merge: 500 []</code>
 <strong>twice, ~15 minutes apart</strong>, on a PR whose state was otherwise healthy
@@ -1242,7 +1242,7 @@ write that DID apply. (Check anyway; do not assume from this row.)</p>
 owner's standing "rebase with merge so you are up to date" preference produces.
 GitHub's rebase-merge replays commits one at a time onto the base and <strong>cannot
 replay a merge commit</strong>.</p>
-<p>This matters because the sibling bean <strong><code>qou-4w5b</code></strong> ("GitHub PR create AND
+<p>This matters because the sibling bean <strong><a href="../qou-4w5b/"><code>qou-4w5b</code></a></strong> ("GitHub PR create AND
 update both 5xx intermittently on long bodies — retry") documents a <em>different</em>
 500 from the same MCP server whose correct response IS to retry with a different
 body. <strong>A 500 from the GitHub MCP is not one failure mode.</strong> The discriminator:</p>
@@ -1250,7 +1250,7 @@ body. <strong>A 500 from the GitHub MCP is not one failure mode.</strong> The di
 <thead>
 <tr>
 <th></th>
-<th><code>qou-4w5b</code> (create/update body)</th>
+<th><a href="../qou-4w5b/"><code>qou-4w5b</code></a> (create/update body)</th>
 <th>this (merge endpoint)</th>
 </tr>
 </thead>
@@ -1284,7 +1284,7 @@ force-push as <code>[Git Destructive]</code>, twice. An agent without that permi
 cannot take this route.</li>
 <li><strong>Route A (what was used):</strong> <code>merge_method: "merge"</code>. Rule 8's merge-commit
 exception applies — the PR <em>is</em> a sub-merge of several already-merged states.
-Landed as <code>3cb26d4b9f8</code>.</li>
+Landed as <a href="https://github.com/litlfred/qou/commit/3cb26d4b9f8"><code>3cb26d4b9f8</code></a>.</li>
 </ul>
 <h2>Prevention, which is cheaper than either route</h2>
 <p><strong>Do not merge <code>main</code> into a feature branch six times.</strong> The merge-ups are what
@@ -1300,12 +1300,12 @@ one merge commit. Fails -> merge commits. Succeeds -> size.</li>
 <li>Whether it is GitHub, the MCP github server, or the agent proxy.</li>
 </ul>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Recorded as a TRAP in the agent-memory files on branch <code>claude/agent-ops-traps-2026-11-21</code> (commit 64a3e7902), PR pending owner approval. Close this bean when that PR merges. Any script or producer fix named above stays open here.</li>
 </ul>
 <h2>2026-11-22 — landed (session_01Qmmkt7b8yRZEmMY5Qwa33W)</h2>
-<p>Recorded as a TRAP in <code>.claude/agent-memory/merge-coordinator/agent-ops-traps.md</code> via PR #8812 (merged f9fa0bacd9b). Nothing else to do; completed.</p>
+<p>Recorded as a TRAP in <code>.claude/agent-memory/merge-coordinator/agent-ops-traps.md</code> via <a href="https://github.com/litlfred/qou/pull/8812">PR #8812</a> (merged f9fa0bacd9b). Nothing else to do; completed.</p>
 
 
 </section>

@@ -1216,11 +1216,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/free-neutron-decay.py</code> writes <code>free-neutron-decay.witness.json</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/free-neutron-decay.py"><code>computations/free-neutron-decay.py</code></a> writes <code>free-neutron-decay.witness.json</code>
 relative to the <strong>current working directory</strong>, not to its own directory. Run
 from the repo root — which is how every agent runs producers — it creates an
 untracked orphan at <code>./free-neutron-decay.witness.json</code> and leaves the tracked
-<code>computations/free-neutron-decay.witness.json</code> untouched.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/free-neutron-decay.witness.json"><code>computations/free-neutron-decay.witness.json</code></a> untouched.</p>
 <p>Every other producer uses <code>HERE / "&#x3C;name>.witness.json"</code> or <code>_pb.witness_path</code>.</p>
 <h2>Why it matters more than a stray file</h2>
 <p><strong>It makes a re-run look like a reproduction.</strong> Measured this session, three
@@ -1236,7 +1236,7 @@ manifest list).</p>
 <p>The first of those two wrong conclusions was compounded by a second defect
 below, so it took three runs to see.</p>
 <h2>Second defect on the same witness: <code>scriptFile</code> names a CONSUMER</h2>
-<p><code>computations/free-neutron-decay.witness.json</code> carries
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/free-neutron-decay.witness.json"><code>computations/free-neutron-decay.witness.json</code></a> carries
 <code>scriptFile: "derived_masses.py"</code>. <code>derived_masses.py</code> only READS this witness
 (line 148, <code>_FREE_NEUTRON_WITNESS</code>, for typed-crossing net coefficients); the
 writer is <code>free-neutron-decay.py</code>. So the provenance field points at a
@@ -1246,7 +1246,7 @@ a reproduction.</p>
 <h2>Do NOT drain the staleness here</h2>
 <p>Re-running this producer moves every number by ~11.54 ppb. <code>derived_masses.py</code>
 <code>_q_0()</code> says so in its own docstring: <em>"Changing the read would move every
-number this module emits by ~11.54 ppb, which is the <code>qou-1c4y</code> sweep."</em> That
+number this module emits by ~11.54 ppb, which is the <a href="../qou-1c4y/"><code>qou-1c4y</code></a> sweep."</em> That
 sweep is the gated bulk migration. Fix the two mechanical defects (write path,
 <code>scriptFile</code>); leave the value alone.</p>
 <h2>Likely the same mechanism elsewhere</h2>
@@ -1287,14 +1287,14 @@ known anchor the cache is quarantined under a tagged filename so it cannot
 contaminate the canonical <code>-at-q0-</code> file, and the comment above it records
 that decision being checked before rather than after. So those seven were a
 scratch run at a non-anchor q0, correctly isolated by design.</p>
-<p>Which q0? Not identified. <code>ca0128e8</code> matches none of anchor A, proton, B, C,
+<p>Which q0? Not identified. <a href="https://github.com/litlfred/qou/commit/ca0128e8"><code>ca0128e8</code></a> matches none of anchor A, proton, B, C,
 or their 17-digit truncations. It is some other value -- which is precisely
 the case the branch exists to handle.</p>
 <p><strong>No sweep is needed.</strong> Do not open one off the original paragraph.</p>
 <h2>CORRECTION 2 (2026-08-25) — the "measured at ZERO" above is WRONG. It is 16.</h2>
 <p>The section immediately above states the CWD-write class is size 1 and that no
-sweep is needed. Both are wrong. <code>computations/audits/cwd_relative_witness_write_audit.py</code>
-(landed, commit <code>a94c99a75a5</code>) reports:</p>
+sweep is needed. Both are wrong. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/cwd_relative_witness_write_audit.py"><code>computations/audits/cwd_relative_witness_write_audit.py</code></a>
+(landed, commit <a href="https://github.com/litlfred/qou/commit/a94c99a75a5"><code>a94c99a75a5</code></a>) reports:</p>
 <pre><code>scanned 3897 .py files under 4 roots
 producers writing a CWD-relative witness: 16
 </code></pre>
@@ -1338,7 +1338,7 @@ resolve to the same file. Verified end to end on <code>neutrino_mass_volume_excl
 -- from the root, witness byte-identical; from /tmp/cwdtest, zero files created
 there and the tracked witness untouched.</p>
 <p>Two traps, both caught by tooling rather than by inspection:
-<code>hecke/hecke_engine.py</code> needed <code>_HERE_W.parent /</code> (its target is one level UP),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_engine.py"><code>hecke/hecke_engine.py</code></a> needed <code>_HERE_W.parent /</code> (its target is one level UP),
 and a line-based edit silently did 9 of 16 because seven targets are split
 across source lines. Fixed with exact AST-span replacement.</p>
 <p>Standing blind spot, unchanged and stated in the audit docstring: LITERAL

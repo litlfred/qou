@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T17:45:00Z">2026-11-27 17:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T18:30:00Z">2026-11-27 18:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to <code>qou-tlrv</code> (generic equality rad(wtrace) = θ(tlKernelPulled), PR #9488). Carl asked (2026-11-27) what happens at roots of unity and chose "Formalize first failure".</p>
-<p><strong>Proved (PR #9520, <code>BraidKnotOctonion/TLKernelRootOfUnity.lean</code>, sorry-free):</strong> if q⁴ + q² + 1 = 0, then on H₃ the q-symmetriser x = a₀a₁a₀ − a₀ (a_i = σ_i + q⁻¹) is in the radical of the Jimbo trace form while ρ(x) ≠ 0 and θx ∉ tlKernelPulled (<code>not_rad_le_tlKernel_rootOfUnity</code>). It uses jimboTrace because wtrace needs NotRootOfUnity. Also <code>jimbo_eq_tlRep_comp</code>: ρ = tlRep ∘ π ∘ θ for every q ≠ 0.</p>
+<p>Follow-up to <a href="../qou-tlrv/"><code>qou-tlrv</code></a> (generic equality rad(wtrace) = θ(tlKernelPulled), <a href="https://github.com/litlfred/qou/pull/9488">PR #9488</a>). Carl asked (2026-11-27) what happens at roots of unity and chose "Formalize first failure".</p>
+<p><strong>Proved (<a href="https://github.com/litlfred/qou/pull/9520">PR #9520</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/TLKernelRootOfUnity.lean"><code>BraidKnotOctonion/TLKernelRootOfUnity.lean</code></a>, sorry-free):</strong> if q⁴ + q² + 1 = 0, then on H₃ the q-symmetriser x = a₀a₁a₀ − a₀ (a_i = σ_i + q⁻¹) is in the radical of the Jimbo trace form while ρ(x) ≠ 0 and θx ∉ tlKernelPulled (<code>not_rad_le_tlKernel_rootOfUnity</code>). It uses jimboTrace because wtrace needs NotRootOfUnity. Also <code>jimbo_eq_tlRep_comp</code>: ρ = tlRep ∘ π ∘ θ for every q ≠ 0.</p>
 <p><strong>Not proved (open, do not close on this):</strong> the exact threshold for general n (literature: failure iff [k]_q = 0 for some 3 ≤ k ≤ n + 2, n generators), and H/rad ≅ semisimple quotient of TL (literature: Jones 1983, Wenzl 1988).</p>
-<h2>2026-11-27 — #9520 merged (95e333a43b)</h2>
+<h2>2026-11-27 — <a href="https://github.com/litlfred/qou/issues/9520">#9520</a> merged (95e333a43b)</h2>
 <p>The first-failure theorem is on main, so this bean is completed. The threshold question is a separate open item and goes on a decision card, not this bean.</p>
-<h2>2026-11-27 — correction and three-strand threshold (PR #9535)</h2>
-<p><strong>Correction.</strong> This bean, the #9520 PR body and the merged TLKernelRootOfUnity.lean Scope paragraph gave the general threshold as [k] ≠ 0 for 2 ≤ k ≤ n + 1. That range is one short. The n = 2 Gram determinant is −(q⁴+1)(q⁴+q²+1)⁴/(q²+1)¹⁰, measured in sympy on the explicit 8×8 matrices and proved in Lean via the ε-rescaled basis. So three strands fail at [4] = 0 (q⁴ = −1) as well as at [3] = 0. The docstring is fixed in #9535 and the #9520 body is edited. The thread messages of 17:3x UTC carried the same error, and a correction was posted there.</p>
-<p><strong>Proved (#9535, <code>TLKernelThresholdThree.rad_eq_tlKernel_iff</code>, sorry-free):</strong> for q ≠ 0, q² + 1 ≠ 0, rad(jimboTrace) = θ(tlKernelPulled) on H₃ ⟺ (q⁴+q²+1)(q⁴+1) ≠ 0. The witness is [3]·(Jones–Wenzl), with ρ(w) entry 1 for every q.</p>
+<h2>2026-11-27 — correction and three-strand threshold (<a href="https://github.com/litlfred/qou/pull/9535">PR #9535</a>)</h2>
+<p><strong>Correction.</strong> This bean, the <a href="https://github.com/litlfred/qou/issues/9520">#9520</a> PR body and the merged TLKernelRootOfUnity.lean Scope paragraph gave the general threshold as [k] ≠ 0 for 2 ≤ k ≤ n + 1. That range is one short. The n = 2 Gram determinant is −(q⁴+1)(q⁴+q²+1)⁴/(q²+1)¹⁰, measured in sympy on the explicit 8×8 matrices and proved in Lean via the ε-rescaled basis. So three strands fail at [4] = 0 (q⁴ = −1) as well as at [3] = 0. The docstring is fixed in <a href="https://github.com/litlfred/qou/issues/9535">#9535</a> and the <a href="https://github.com/litlfred/qou/issues/9520">#9520</a> body is edited. The thread messages of 17:3x UTC carried the same error, and a correction was posted there.</p>
+<p><strong>Proved (<a href="https://github.com/litlfred/qou/issues/9535">#9535</a>, <code>TLKernelThresholdThree.rad_eq_tlKernel_iff</code>, sorry-free):</strong> for q ≠ 0, q² + 1 ≠ 0, rad(jimboTrace) = θ(tlKernelPulled) on H₃ ⟺ (q⁴+q²+1)(q⁴+1) ≠ 0. The witness is [3]·(Jones–Wenzl), with ρ(w) entry 1 for every q.</p>
 <p><strong>Still open:</strong> general n (TL Gram determinant).</p>
 
 

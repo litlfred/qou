@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T15:10:21Z">2026-10-04 15:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1219,12 +1219,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Extracted 2026-10-04 from the prose of session log <code>qou-9ot5</code> (work had no bean).</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<p>Extracted 2026-10-04 from the prose of session log <a href="../qou-9ot5/"><code>qou-9ot5</code></a> (work had no bean).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: DONE.</strong> The drift was the convention-C→D regeneration of habiro-coefficients-atomic (2026-09-06). The committed witness now matches it and reproduces. The one remaining defect is the hard-coded "507 % and 362 %" string in qbeta_habiro_pochhammer_convention_probe.py, which should be computed rather than quoted.</p>
-<p>Evidence: The drift is the 45–52 % move in <code>qbeta/qbeta-habiro-pochhammer-convention.witness.json</code> reported in <code>qou-9ot5</code>. The committed witness (computedAt 2026-09-07) now carries p = 0.6293284022029219…, n = 0.4751335171556822…. This equals today's <code>habiro/habiro-coefficients-atomic.witness.json</code> (regenerated 2026-09-06 on the convention-D peel route) evaluated at q₀ (I computed p = 0.62932840220292191816). The old 1.14575969… was the pre-regeneration value. Probe re-run: exit 0, payload unchanged. Residual: the probe prints hard-coded "507 % and 362 %" next to computed 359.6 % / 201.5 %.</p>
+<p>Evidence: The drift is the 45–52 % move in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-habiro-pochhammer-convention.witness.json"><code>qbeta/qbeta-habiro-pochhammer-convention.witness.json</code></a> reported in <a href="../qou-9ot5/"><code>qou-9ot5</code></a>. The committed witness (computedAt 2026-09-07) now carries p = 0.6293284022029219…, n = 0.4751335171556822…. This equals today's <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>habiro/habiro-coefficients-atomic.witness.json</code></a> (regenerated 2026-09-06 on the convention-D peel route) evaluated at q₀ (I computed p = 0.62932840220292191816). The old 1.14575969… was the pre-regeneration value. Probe re-run: exit 0, payload unchanged. Residual: the probe prints hard-coded "507 % and 362 %" next to computed 359.6 % / 201.5 %.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

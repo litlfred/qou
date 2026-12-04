@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T17:31:15Z">2026-08-19 17:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:03Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened from the literature check on qou-y0mc.</p>
+<p>Opened from the literature check on <a href="../qou-y0mc/">qou-y0mc</a>.</p>
 <p>The binding law's block asserted the trace IS a temperature state, citing
 jones1987. That citation does not support it, and the claim is now scoped in
 the block (this branch). What remains is the actual mathematics.</p>
@@ -1243,7 +1243,7 @@ The scale match beta ~ ln q identifies a parameter, not a dynamics.</p>
 to whichever functional won.</p>
 <p>Not a refutation. The free-energy FORM may still be the right organising idea --
 but as of now it is an analogy with a parameter match, not a derivation.</p>
-<h2>Candidate tested and EXCLUDED: the Coxeter-length scaling (PR #6395, 2026-08-31)</h2>
+<h2>Candidate tested and EXCLUDED: the Coxeter-length scaling (<a href="https://github.com/litlfred/qou/pull/6395">PR #6395</a>, 2026-08-31)</h2>
 <p>This bean had run all five corpus-grep paths and the library full-text search
 but had not TESTED a candidate dynamics. One is now tested.</p>
 <p>CANDIDATE: sigma_t(T_w) = q^{i t l(w)}, l = Coxeter length (= the GS/jet-prefix
@@ -1259,7 +1259,7 @@ length 1:  q^(2it) = q^(it) => t in [0]
 Not marginal: phase gap at the proton pin is t<em>ln q0 = 0.1043</em>t rad.</p>
 <p>Scope (b), invariant named: THE HECKE QUADRATIC RELATION IS INHOMOGENEOUS IN
 COXETER LENGTH -- the same fact that makes the GS/jet structure a FILTRATION
-rather than a grading (#6393 measured it from the other side).</p>
+rather than a grading (<a href="https://github.com/litlfred/qou/issues/6393">#6393</a> measured it from the other side).</p>
 <p>WHAT SURVIVES: the obstruction is on H_n(q), NOT on gr H_n(q), which is
 length-graded by construction and on which the scaling IS an automorphism group.
 So this bean's question sharpens from 'name the dynamics' (unbounded) to
@@ -1268,7 +1268,7 @@ beta = ln q there?' (bounded, yes/no). NOT answered here, and the descended stat
 is NOT claimed to exist -- a trace need not descend to the associated graded.</p>
 <p>Still untouched: a Connes cocycle against a non-tracial weight; the
 Radon-Nikodym derivative of the y_lambda reweighting.</p>
-<h3>CORRECTION to the entry above (same session, PR #6395)</h3>
+<h3>CORRECTION to the entry above (same session, <a href="https://github.com/litlfred/qou/pull/6395">PR #6395</a>)</h3>
 <p>The 'what survives' line above -- descend to gr H_n(q) and ask whether the
 descended state is KMS there -- is RETRACTED. It is answered NO.</p>
 <p>For a state phi and a dynamics acting by a character of a grading,
@@ -1288,10 +1288,10 @@ sigma_t(x) = h^{it} x h^{-it}. TRAP for whoever takes it: the y_lambda weighting
 does NOT supply h. A positive combination of characters is again a trace, so
 tr_M = sum y_lambda chi^lambda is tracial and reweighting blocks cannot escape
 the argument. The h must come from OUTSIDE THE CENTRE.</p>
-<h2>2026-11-17 — Markov Trace as a Finite-Temperature Central Gibbs State (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, PR #8223)</h2>
+<h2>2026-11-17 — Markov Trace as a Finite-Temperature Central Gibbs State (<code>QOU.Foundations.CalibrationJMGibbsBarPoincare</code>, <a href="https://github.com/litlfred/qou/pull/8223">PR #8223</a>)</h2>
 <ul>
 <li>Formalized <code>gibbsWeightedBlockTrace</code> and <code>markov_trace_as_central_gibbs_state</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/CalibrationJMGibbsBarPoincare.lean</code> (pure Lean 4 core, generic <code>CommRingOps R</code> per §7c, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits; wired into <code>QOU.lean</code>).</li>
-<li>Commit: <code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></li>
+<li>Commit: <a href="https://github.com/litlfred/qou/commit/71263060fde5e0d5c09fecd66cf05ada5b6cd208"><code>71263060fde5e0d5c09fecd66cf05ada5b6cd208</code></a> | PR: <code>https://github.com/litlfred/qou/pull/8223</code></li>
 <li>Kept at <code>status: in-progress</code> per merge-manager protocol.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:45Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T13:00:00Z">2026-11-21 13:00 UTC</time></td></tr>
     </tbody></table>
@@ -1228,7 +1228,7 @@ details.bb-more > .bb-log-list {
 <ul>
 <li>Done: qa-agent-drain-queue fork retired to fsh-guts (it was broken; the platform copy runs on qou). Fixed lean_leanpath (content/ → folio/) and install-beans (<code>beans version</code>).</li>
 <li>KEY FINDING: the platform's lean-build-bg.sh, setup-lean-toolchain.sh and lib/lean-env.sh are old, un-generalised copies of the qou scripts (/tmp/qou-* names, folio/quantum-observable-universe/lean; REPO_ROOT resolves to cat-harness/, which has no lean-toolchain). Retiring them needs a platform PR that absorbs the qou changes and makes the paths configurable. qou is strictly ahead on setup-lean-toolchain.</li>
-<li>Upstream deltas (platform PRs): install-beans (absolute GOBIN, BEANS_BIN_DIR, smoke test); lean-build-bg (no-trace restored-cache guard qou-r13s, has-curl check); lean-env (merge both function sets, read LEAN_DIR from env, fix the <code>python -c '$config'</code> quoting); qa-agent-entry (evidence required for fail/warn; lean + lean_statement in the field hash); refresh-authors-note (lean-coverage.json witness).</li>
+<li>Upstream deltas (platform PRs): install-beans (absolute GOBIN, BEANS_BIN_DIR, smoke test); lean-build-bg (no-trace restored-cache guard <a href="../qou-r13s/">qou-r13s</a>, has-curl check); lean-env (merge both function sets, read LEAN_DIR from env, fix the <code>python -c '$config'</code> quoting); qa-agent-entry (evidence required for fail/warn; lean + lean_statement in the field hash); refresh-authors-note (lean-coverage.json witness).</li>
 <li>Owner-gated: language-trap-audit and qa-agent-entry switch the verdict location from sibling .qa.json to test/results (one-way); git config --global vs --local for the mathlib insteadOf.</li>
 <li>HAZARD: lake-cache-refresh.yml cleanup (both repos) keeps the newest 2 lake-cache/-* by date and would delete 7 of the 9 live qou cache branches, including qou-v4-24-0, if a push trigger is armed. Dormant today (dispatch-only).</li>
 <li>Remaining qou bugs, not fixed here: session-start-coord-sweep has an unguarded flock under set -e, points to an archived STATUS.md, and uses '4b' twice; refresh-authors-note write mode succeeds on a missing pattern; build-pdf callers point at ../folio-assistant/scripts/split-pdf-by-chapter.py, which does not exist.</li>
@@ -1236,7 +1236,7 @@ details.bb-more > .bb-log-list {
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>2026-11-21 — status check (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>. Status unchanged.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>. Status unchanged.</p>
 <ul>
 <li>Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.</li>
 </ul>

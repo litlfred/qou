@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T21:23:19Z">2026-08-24 21:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Where this comes from</h2>
-<p><code>qou-pb1w</code> is closed. Its last result: the convention-D operator-selection LP,
+<p><a href="../qou-pb1w/"><code>qou-pb1w</code></a> is closed. Its last result: the convention-D operator-selection LP,
 run on the <code>H₃(q)/rad</code> quotient, selects a canonical parameter-free direction
 <code>Φ*</code> — and <strong>no element of the coset <code>Φ* + span(v)</code> is a nonzero scalar
 multiple of a braid image.</strong> Proved symbolically over <code>ℚ(q)</code>, not searched.
-Probe: <code>computations/meson/operator_selection_lattice_symbolic.py</code>; audit:
-<code>docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md</code>.</p>
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson/operator_selection_lattice_symbolic.py"><code>computations/meson/operator_selection_lattice_symbolic.py</code></a>; audit:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md"><code>docs/audits/2026-08-24-meson-braid-obstruction-a-measured.md</code></a>.</p>
 <p>The exclusion is scope (b) with the invariant named — every braid word of
 exponent sum <code>e</code> sits at <code>χ_sym = qᵉ</code>, <code>det ρ_std = (−1)ᵉ</code>, <code>χ_alt = (−1/q)ᵉ</code>
 in the Wedderburn decomposition <code>H₃(q) ≅ ℚ(q) ⊕ M₂(ℚ(q)) ⊕ ℚ(q)</code>, hence
@@ -1313,8 +1313,8 @@ on a degenerate face, and the returned vertex is the solver's pivoting rule.</p>
 <p><strong>Retracted:</strong> this bean's claim that the LP "selects a canonical parameter-free
 direction". It does not; that direction is one vertex of six.</p>
 <p>Full analysis:
-<code>docs/audits/2026-08-24-operator-selection-lp-objective-defect.md</code>.
-Probe: <code>computations/meson/operator_selection_lp_objective_audit.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-operator-selection-lp-objective-defect.md"><code>docs/audits/2026-08-24-operator-selection-lp-objective-defect.md</code></a>.
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson/operator_selection_lp_objective_audit.py"><code>computations/meson/operator_selection_lp_objective_audit.py</code></a>.</p>
 <h3>What is still open, restated</h3>
 <p>Not "is the quotient the right repair" but: <strong>what objective was intended?</strong>
 <code>prop:operator-selection-lp</code> has been corrected to state the degeneracy, and
@@ -1326,7 +1326,7 @@ constraint having been <code>t·x = n_target</code> rather than <code>Σx = n_ta
 minimised — and equally consistent with <code>n_target</code> having been picked as ≈ 1.</p>
 <h2>2026-08-25 — ANSWERED from the literature: the selection principle exists</h2>
 <p>Birman–Menasco, <em>Studying links via closed braids III</em> (Pacific J. Math. <strong>161</strong>,
-1993), ingested as <code>library/pjm-v161-n1-p02-p/</code> in #5707 and unread until now.</p>
+1993), ingested as <a href="https://github.com/litlfred/qou/tree/HEAD/library/pjm-v161-n1-p02-p"><code>library/pjm-v161-n1-p02-p/</code></a> in <a href="https://github.com/litlfred/qou/issues/5707">#5707</a> and unread until now.</p>
 <p><strong>Classification Theorem (Version I):</strong> a link represented by a closed 3-braid
 admits a <strong>unique conjugacy class</strong> of 3-braid representatives, except for
 (i) the unknot (3 classes), (ii) <code>(2,k)</code> torus links with <code>k ≠ ±1</code> (2 classes),
@@ -1347,14 +1347,14 @@ unique 3-braid representative — two conjugacy classes. Any argument treating
 specifically, and that is a known ambiguity rather than a corpus defect.</p>
 <p>Scope: braid index 3 only. Birman–Menasco are explicit that the pathologies of
 papers III–V obstruct generalisation to higher index.</p>
-<p>Full analysis: <code>docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md</code>.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Full analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md"><code>docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md</code></a>.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Is the radical quotient the right repair for the convention-D operator-
 selection LP? Open mathematics downstream of D, not a C site. Live.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>Round 77 Progress (2026-11-17T12:34:08Z)</h2>
 <ul>
-<li>Advanced in PR <code>litlfred/qou#8342</code> (branch <code>feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1</code>, head <code>5cf054672f4eaf9dc177beab1666e1bca45dbc19</code>).</li>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8342"><code>litlfred/qou#8342</code></a> (branch <code>feat/round77-uicgate-deuteron1st-ecatrad-polydom-magnusbound-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/5cf054672f4eaf9dc177beab1666e1bca45dbc19"><code>5cf054672f4eaf9dc177beab1666e1bca45dbc19</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

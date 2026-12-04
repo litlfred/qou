@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESULT 2026-08-25 — all 27 entries verified clean; one real guard bug found</h2>
-<p><strong>Verdict: main's #5761 entries were accurate.</strong> One batch run over exactly
+<p><strong>Verdict: main's <a href="https://github.com/litlfred/qou/issues/5761">#5761</a> entries were accurate.</strong> One batch run over exactly
 those entries (<code>--registry</code>, so <code>missing</code> detection is live): <strong>27/27 <code>clean</code>,
 rc=0, zero regressions, zero promotions.</strong> Build cost was 30 modules / 260 s,
 all exit 0 — far cheaper than the "16 further modules" I had guessed.</p>
 <p><strong>Two of my own figures were wrong:</strong></p>
 <ul>
-<li>"16 further modules" — it is 33 in the cone, 30 needing a build, and #5761
+<li>"16 further modules" — it is 33 in the cone, 30 needing a build, and <a href="https://github.com/litlfred/qou/issues/5761">#5761</a>
 added FIVE module groups (Rivin, KummerRadial, IdealTriangulation,
 HyperrealLimitTransfer, FiveTwoComplexPentagon), not just IdealTriangulation.</li>
 <li>"8/11 registry modules verifiable" — wrong, that counted only ABSENT oleans.

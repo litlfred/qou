@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-26 while fully discharging <code>qou-cds4</code>'s witness line. Third
+<p>Found 2026-08-26 while fully discharging <a href="../qou-cds4/"><code>qou-cds4</code></a>'s witness line. Third
 instance of one root pattern: a SIGN-based representation that cannot carry
-the crossing coefficient <code>d</code> (cf. qou-qu2w, qou-iu3m).</p>
+the crossing coefficient <code>d</code> (cf. <a href="../qou-qu2w/">qou-qu2w</a>, <a href="../qou-iu3m/">qou-iu3m</a>).</p>
 <h2>The mismatch</h2>
 <pre><code>chi-deuteron-h6-at-q0-50dps      colour-weighted-averaged-crossing  2026-08-10
 chi-deuteron-h6-at-qinv-50dps    averaged-crossings                 2026-07-18
@@ -1244,7 +1244,7 @@ a colour-blind qinv. Bar-parity feeds Delta_lambda reasoning.</p>
 </code></pre>
 <p>Both averaged variants land on sgn=0. The in-file comment records that the
 colour-weighted one "used to hit the raise below" and was added as an accepted
-case (bean qou-gdtb) — i.e. made not to CRASH, not made REPRESENTABLE. It even
+case (bean <a href="../qou-gdtb/">qou-gdtb</a>) — i.e. made not to CRASH, not made REPRESENTABLE. It even
 imports <code>_pn_delta()</code> solely to RECOGNISE the weighted crossing and then
 discard the distinction.</p>
 <p>Note <code>run_atom</code> calls <code>atom_braid_word_3A(Z, N)</code> — the CANONICAL default — so
@@ -1255,9 +1255,9 @@ about the value.</p>
 <p>That path has THREE channels, so it DOES distinguish averaged from plain
 sigma. It collapses only the two AVERAGED variants. The error is the
 colour-weighting delta — 0.0141 % per p-n interface — NOT the 17 % plain-sigma
-collapse of qou-qu2w. Real and structural, but small.</p>
+collapse of <a href="../qou-qu2w/">qou-qu2w</a>. Real and structural, but small.</p>
 <h2>Fix shape</h2>
-<p>Needs a d-preserving qinv path, mirroring the qou-qu2w fix (which re-pointed
+<p>Needs a d-preserving qinv path, mirroring the <a href="../qou-qu2w/">qou-qu2w</a> fix (which re-pointed
 at <code>chi_monotone_transfer.chi_all_lambda</code>). Not done inline because it moves
 bar-parity numbers that feed Delta_lambda, and because the qinv path currently
 routes through <code>pyhecke_native</code>, so the substitute has to be chosen rather than
@@ -1312,7 +1312,7 @@ I did not trust the reading — and it earned its place on the first run.</p>
 <p>The correction above narrowed the fix to "a fourth type slot
 (<code>averaged_weighted</code>) + rebuild <code>d</code> at 1/q0 per type". That still carries an
 unstated premise: that the q0 side and the qinv side OUGHT to be in the same
-p-n frame. Sibling work landed on <code>main</code> (bean <code>qou-cblw</code>, commit <code>a4b7cb4f39</code>)
+p-n frame. Sibling work landed on <code>main</code> (bean <a href="../qou-cblw/"><code>qou-cblw</code></a>, commit <a href="https://github.com/litlfred/qou/commit/a4b7cb4f39"><code>a4b7cb4f39</code></a>)
 that makes the premise doubtful.</p>
 <p>A sibling bean is not a primary source (AGENTS.md states this explicitly), so I
 verified every identity symbolically myself rather than relaying them. All five
@@ -1351,15 +1351,15 @@ this bean set out to restore.</p>
 longer established is that closing it means "make the qinv side colour-weighted".
 Two dispositions are now live, and they are NOT the same for every consumer:</p>
 <p>(a) The bar-parity / conjugation probes (<code>bar_pairing_binding_observable.py</code>,
-<code>probes/probe_d_barparity_binding.py</code>,
-<code>deltalambda/deuteron_conjugation_parity_categorical_probe.py</code>,
-<code>deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py</code>)
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/probe_d_barparity_binding.py"><code>probes/probe_d_barparity_binding.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/deuteron_conjugation_parity_categorical_probe.py"><code>deltalambda/deuteron_conjugation_parity_categorical_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py"><code>deltalambda/deltalambda_conjugation_symmetric_excluded_probe.py</code></a>)
 may WANT the colour-blind form on BOTH sides — in which case the defect
 is on the q0 side, the opposite end from where this bean pointed.</p>
 <p>(b) Consumers that want the canonical (R3) observable want colour-weighted on
 both sides and must accept that <code>bar</code> moves it by 1.67e-5.</p>
 <p>Deciding between them is a question about what the bar-parity observable is FOR,
-which is upstream of this bean and is the subject of <code>qou-cblw</code>. Do not
+which is upstream of this bean and is the subject of <a href="../qou-cblw/"><code>qou-cblw</code></a>. Do not
 implement the fourth slot as a mechanical fix until that is settled — the
 implementation is cheap, but it would silently pick (b) for consumers that need
 (a).</p>
@@ -1442,7 +1442,7 @@ values and UNCHANGED computation-id, so no existing consumer moves.</li>
 arguably the right one for a bar-parity question, since it IS the
 bar-symmetriser and IS bar-invariant. What was wrong was pairing it against a
 colour-weighted <code>at-q0</code> <strong>without saying so</strong>.</p>
-<h2>Reproducibility envelope, and why it is NOT sibling <code>qou-569e</code> (2026-08-26)</h2>
+<h2>Reproducibility envelope, and why it is NOT sibling <a href="../qou-569e/"><code>qou-569e</code></a> (2026-08-26)</h2>
 <p>Regenerating these witnesses shows LAST-DIGIT movement. Measured, so it is not
 re-derived or mistaken for a regression:</p>
 <pre><code>within one process   three consecutive kernel calls BIT-IDENTICAL
@@ -1460,8 +1460,8 @@ vs origin/main       an environment delta ALSO applies: main's committed
 below the L1 target of 1e-15.</p>
 <p><strong>Do NOT restate "byte-identical" as a property of this producer.</strong> I reported
 it for D/T/3He and it then failed on a re-run of the same code. It was luck.</p>
-<h3>Distinct from sibling bean <code>qou-569e</code> -- do not merge the two</h3>
-<p><code>qou-569e</code> (landed on main 2026-08-26) reports that two committed witnesses do
+<h3>Distinct from sibling bean <a href="../qou-569e/"><code>qou-569e</code></a> -- do not merge the two</h3>
+<p><a href="../qou-569e/"><code>qou-569e</code></a> (landed on main 2026-08-26) reports that two committed witnesses do
 not reproduce on a clean <code>main</code> worktree, one by <strong>23 %</strong>, and attributes it to
 IMPORT-CONE drift. That is a different phenomenon from this one at every level:</p>
 <pre><code>qou-569e   23 % value move        import-cone drift   a real number changed
@@ -1470,19 +1470,19 @@ here       ~1e-50 digit movement  serialisation floor  no value changed
 <p>A reader who sees "witnesses do not reproduce" in both could reasonably collapse
 them. They should not be collapsed: one is a corpus-integrity problem, the other
 is the last printed digit of a 50-dps serialisation.</p>
-<h3>This branch is NOT exposed to the qou-569e drift -- checked, not assumed</h3>
-<p><code>qou-569e</code> names <code>fbc0858af</code> (chi_lambda_braid symbolic_q now returns) as the
+<h3>This branch is NOT exposed to the <a href="../qou-569e/">qou-569e</a> drift -- checked, not assumed</h3>
+<p><a href="../qou-569e/"><code>qou-569e</code></a> names <a href="https://github.com/litlfred/qou/commit/fbc0858af"><code>fbc0858af</code></a> (chi_lambda_braid symbolic_q now returns) as the
 probable cause. Verified here:</p>
 <ul>
-<li><code>fbc0858af</code> is ALREADY an ancestor of this branch's HEAD, so these
+<li><a href="https://github.com/litlfred/qou/commit/fbc0858af"><code>fbc0858af</code></a> is ALREADY an ancestor of this branch's HEAD, so these
 witnesses were built with it, not before it.</li>
 <li>this producer references neither <code>chi_lambda_braid</code> nor <code>symbolic_q</code>.</li>
 <li>of the 20 commits main is ahead by, NONE touch any module in this
 producer's import cone (<code>mass_at_3A_proper</code>, <code>canonical_braid_crossings</code>,
-<code>_li_2_q_util</code>, <code>q_parameter</code>, <code>_precision</code>, <code>witness_base</code>, <code>tools/pyhecke</code>).</li>
+<code>_li_2_q_util</code>, <code>q_parameter</code>, <code>_precision</code>, <code>witness_base</code>, <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke</code></a>).</li>
 </ul>
 <p>So merging main in cannot invalidate what was generated here.</p>
-<h2>✅ MERGED 2026-08-26 — PR #5830, rebase-merge 7a5f6bf240</h2>
+<h2>✅ MERGED 2026-08-26 — <a href="https://github.com/litlfred/qou/pull/5830">PR #5830</a>, rebase-merge 7a5f6bf240</h2>
 <p>All four atoms ship both frames. Verification at merge (no CI exists; the
 agent's own verification IS the gate, per AGENTS.md rule 10):</p>
 <pre><code>precision-gates.sh --changed   GATES_EXIT=0, no RED
@@ -1496,14 +1496,14 @@ probe_d_delta_lambda_terms     exit 0, 2/2, rel 2 = 5.859e-04
 <p>Both probes reported values IDENTICAL before and after a rebase across 31 of
 main's commits -- the practical confirmation of the import-cone check above.</p>
 <p>Copilot did not enqueue (get_check_runs total_count 0). That is n=6 for bean
-qou-gwe9, whose measurement is n=5.</p>
+<a href="../qou-gwe9/">qou-gwe9</a>, whose measurement is n=5.</p>
 <p>**What remains open: ** --  does
 not cover the  family, so the widened PRODUCER_CONVENTION
 acceptance is not backed by an independent measurement. Found by auditing my
 own change. Not a regression from this work; a gap this work exposed.</p>
 <p>(The line above lost three identifiers to shell backtick-expansion when it was
 appended. Restated intact:)</p>
-<p><strong>What remains open: <code>qou-awwk</code></strong> — <code>chi_convention_from_values_audit</code> does not
+<p><strong>What remains open: <a href="../qou-awwk/"><code>qou-awwk</code></a></strong> — <code>chi_convention_from_values_audit</code> does not
 cover the <code>-at-qinv-</code> family, so the widened <code>PRODUCER_CONVENTION</code> acceptance in
 <code>chi_convention_audit</code> is not backed by an independent measurement. Found by
 auditing my own change rather than the corpus. Not a regression from this work;

@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Closed — landed by a sibling (<code>qou-pgdw</code>), whose fix was better</h2>
+<h2>Closed — landed by a sibling (<a href="../qou-pgdw/"><code>qou-pgdw</code></a>), whose fix was better</h2>
 <p>A sibling session found the same bug independently and landed it first:
-<code>70835094</code> + <code>7668b998</code> on main. My PR #5147 carried the same idea and is
+<code>70835094</code> + <a href="https://github.com/litlfred/qou/commit/7668b998"><code>7668b998</code></a> on main. My <a href="https://github.com/litlfred/qou/pull/5147">PR #5147</a> carried the same idea and is
 withdrawn to a doc-only change.</p>
 <p><strong>Their version is strictly better, in two ways I missed:</strong></p>
 <ol>
@@ -1225,7 +1225,7 @@ withdrawn to a doc-only change.</p>
 the scan. Mine wrote a new witness under <code>computations/</code> that the NEXT run
 would then scan and re-detect as the audit's own output.</li>
 <li><strong>The <code>-audit.witness.json</code> suffix is load-bearing.</strong> <code>AUDIT_SUFFIXES</code> in
-<code>computations/audits/q0_anchor_consistency_audit.py</code> classifies audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_consistency_audit.py"><code>computations/audits/q0_anchor_consistency_audit.py</code></a> classifies audit
 self-outputs by SUFFIX. My name ended in the scan slug, which would have
 filed it as <code>Q0_ANCHOR_MISSING</code> — they measured the consequence, 1889 →
 1890. They infix the slug instead.</li>
@@ -1236,7 +1236,7 @@ filed it as <code>Q0_ANCHOR_MISSING</code> — they measured the consequence, 18
 no gate; the mechanism is the shared output path, which is why it also fired
 on full runs. Corrected in <code>local/compute-author</code> §5.1, which still carried
 my wrong version on main after their code fix landed — the docs were the one
-thing the sibling did not touch, and the only part of #5147 worth keeping.</p>
+thing the sibling did not touch, and the only part of <a href="https://github.com/litlfred/qou/issues/5147">#5147</a> worth keeping.</p>
 <p>Lesson for the overlap rule: this was <strong>mechanical</strong> work, which AGENTS.md
 says has one owner. I did not check whether a sibling was on it before
 starting. A <code>git log origin/main --since</code> on the touched file would have cost
@@ -1247,13 +1247,13 @@ table row already carry the corrected mechanism on <code>main</code>
 (<code>git diff origin/main -- .claude/skills/local/compute-author.md</code> is
 0 lines against this branch's checkout). The corrected text — "The cause is
 a shared output path, not a scoping flag" / "<code>--changed</code> is NOT the
-mechanism" — matches the reference wording in <code>qou-pgdw</code>. No other site in
+mechanism" — matches the reference wording in <a href="../qou-pgdw/"><code>qou-pgdw</code></a>. No other site in
 <code>.claude/skills/</code>, <code>docs/</code>, or other beans carries the wrong
 (<code>--changed</code>-clobbers) description; a repo-wide grep for that phrasing
 returns only this bean's own (retrospective, correct-in-context) title and
 body text. Title corrected above to name the real mechanism, since titles
-are what people grep. Both the code half (landed by <code>qou-pgdw</code>,
-<code>70835094</code> + <code>7668b998</code>) and the doc half are now closed; no code or
+are what people grep. Both the code half (landed by <a href="../qou-pgdw/"><code>qou-pgdw</code></a>,
+<code>70835094</code> + <a href="https://github.com/litlfred/qou/commit/7668b998"><code>7668b998</code></a>) and the doc half are now closed; no code or
 witness files were touched for this update.</p>
 
 

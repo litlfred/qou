@@ -1253,7 +1253,7 @@ ones are exactly the ones that made this route look better than route (2).</p>
 <p>And the title's stated next step — <em>"derive the per-PAIR crossing-number energy"</em> —
 is <strong>malformed</strong>: no pair-indexed object exists in either source.</p>
 <h3>Verified against the primary source, not taken on a prior agent's word</h3>
-<p><code>library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:203-216</code> (Komendarczyk,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md#L203"><code>library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:203-216</code></a> (Komendarczyk,
 arXiv:0808.1533v1, p. 26) states the Freedman–He link bound verbatim as</p>
 <pre><code>E_{3/2}(X) >= (pi/16)^{1/4} ( sum_{k=1}^{n} ac(L_k, L)|Flux(X_k)| ) * min_{1&#x3C;=k&#x3C;=n}{|Flux(X_k)|}   (43)
 </code></pre>
@@ -1275,15 +1275,15 @@ estimated below by a smallest genus among surfaces in <code>R^3 \ {L_1 ∪ … �
 </ol>
 <p>All three confirm Round 5 of
 <a href="docs/audits/2026-08-01-em-linking-reads-round1.md"><code>docs/audits/2026-08-01-em-linking-reads-round1.md</code></a>
-(written 2026-08-08) and <code>computations/em-linking-fh-link-bound-correction.witness.json</code>.
+(written 2026-08-08) and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/em-linking-fh-link-bound-correction.witness.json"><code>computations/em-linking-fh-link-bound-correction.witness.json</code></a>.
 That audit flagged FH 1991 itself as absent from <code>library/</code>; it still is, but
 Komendarczyk's statement of the bound <strong>is</strong> held and is unambiguous on both points,
 so the residual gap does not touch either correction.</p>
 <h3>The question this bean was reopened to answer</h3>
 <p><em>Does the asymptotic-crossing-number route need a per-nucleus carrier link type, or
 does it take the divergence-free field directly?</em> — the hope being that it sidesteps
-the blocker that ended route (2) (<code>qou-o6ml</code>: carriers exist only at A=3, and
-<code>qou-5vhf</code> establishes the A&#x3C;=4 assignments are an admitted AME-driven census
+the blocker that ended route (2) (<a href="../qou-o6ml/"><code>qou-o6ml</code></a>: carriers exist only at A=3, and
+<a href="../qou-5vhf/"><code>qou-5vhf</code></a> establishes the A&#x3C;=4 assignments are an admitted AME-driven census
 search, so route (2) fails o6ml's own no-tuned-constant gate).</p>
 <p><strong>Answer: it needs the carrier, unavoidably.</strong> Eq. (43) is indexed on
 <code>L = {L_1,…,L_n}</code>, an n-component link in <code>R^3</code>, and <code>ac(L_k, L)</code> is a topological
@@ -1308,14 +1308,14 @@ wired.</li>
 </ul>
 <h3>What survives, and where</h3>
 <ul>
-<li><code>computations/em-linking-fh-link-bound-correction.witness.json</code> — the correctly
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/em-linking-fh-link-bound-correction.witness.json"><code>computations/em-linking-fh-link-bound-correction.witness.json</code></a> — the correctly
 indexed object: <code>1 &#x3C;= ac(L_k, L) &#x3C;= 3.285</code> per component, <code>3 &#x3C;= sum_k &#x3C;= 9.856</code>,
 upper end realisation-dependent at 7.8%.</li>
-<li><code>computations/em-linking-borromean-acn.witness.json</code> — the Gauss-integral ACN
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/em-linking-borromean-acn.witness.json"><code>computations/em-linking-borromean-acn.witness.json</code></a> — the Gauss-integral ACN
 machinery is sound (signed control vanishes at 4.55e-32, Brunnian; quadrature
 converged to 7.16e-22). Its <em>object</em> is the wrong index and the wrong sum, so
 <code>ACN_pair = 1.6426</code> and the "total link" reading <code>3 x that = 4.928</code> answer nothing.</li>
-<li><code>computations/em-linking-crossing-number.witness.json</code> — the <code>Vol^{-1/3}</code> fit. Its
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/em-linking-crossing-number.witness.json"><code>computations/em-linking-crossing-number.witness.json</code></a> — the <code>Vol^{-1/3}</code> fit. Its
 two assertions still pass, but they now test a template with <strong>no literature
 backing</strong>: <code>H_FH_A</code> and <code>H_FH_Z</code> revert to bare power laws.</li>
 </ul>
@@ -1324,9 +1324,9 @@ backing</strong>: <code>H_FH_A</code> and <code>H_FH_Z</code> revert to bare pow
 <li><strong>Live question</strong>, if anyone takes it: derive the per-component flux law from the
 corpus braid geometry. It is the whole remaining obligation, and it is independent
 of crossing numbers.</li>
-<li><code>qou-8aed</code> is <strong>unanswerable as posed</strong> and is scrapped alongside this one: it asks
+<li><a href="../qou-8aed/"><code>qou-8aed</code></a> is <strong>unanswerable as posed</strong> and is scrapped alongside this one: it asks
 <em>which</em> volume enters the <code>Vol^{-1/3}</code> template, and there is no such template.</li>
-<li><code>qou-a9li</code> / <code>qou-b5yi</code> were the (a)-vs-(b) minimisation crux. Both are <code>completed</code>
+<li><a href="../qou-a9li/"><code>qou-a9li</code></a> / <a href="../qou-b5yi/"><code>qou-b5yi</code></a> were the (a)-vs-(b) minimisation crux. Both are <code>completed</code>
 with <strong>empty bodies</strong> — their answer existed nowhere but the audit doc. Backfilled
 in this same commit.</li>
 </ul>

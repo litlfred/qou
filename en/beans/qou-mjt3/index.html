@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-15T21:23:32Z">2026-09-15 21:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:08:05Z">2026-10-10 08:08 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner instruction 2026-09-15: 'bean up and roast as recommended'. LEDGER of the arc's assertions by epistemic tier (measured 2026-09-15). LEAN, sorry-free, on the branch: (a) S_5 character arithmetic — H^1(T_{Sigma_4}) = [4,1]+[3,2], Sym^2/Sym^3/Alt^2 of V_4, V_4 (x) [3,2], forms on [3,2] and on H^1(T), the S_5-invariant Hochschild ledger of the base (QOU/Brings/S5CharactersOnBringDeformations.lean, decide, axioms [propext]); (b) the exact rational identities behind the two regularisations of dim_q(O_q(SU(2))) and [2]_q = q + q^-1 (QOU/Information/DimqRegularisationIdentities.lean, field_simp); (c) pre-existing: categorical trace = Markov trace under convention D at n=3 (markovWeights_eq_jones_of_fibre_categorical), Cartan contraction lemmas, the quaternion bracket (BringCone.lean), gammaGamma_length_even. PROBE-MEASURED, exact rationals, NOT Lean: brute-force check of the power-sum formulas over 120 permutations (the Lean takes the formulas as definitions). CITED THEOREMS, not formalised: HKR for a smooth curve; Serre duality; the normal-bundle splitting N_C = O(2)+O(3) and H^1(T_P3|<em>C) = 0 (route 2); Max Noether (route 1); Whitehead's lemmas; Brown–Zhang twisted duality; the zeta-continuation convention; deg K = 2g-2 and the link-of-cone = circle bundle of O(-1) (bean on the 3-Sasakian finding). NOT YET WRITTEN (this bean): (1) class WignerAxiom over a field k with fields finrank_obstruction_eq_one and euler_image (the archimedean image of the generator is the Euler class of T</em>{M_0}) — the §3b-cond carrier for def:skein-resolution-obstruction / thm:qou-obstruction-reduction, which E1 already made conditional on conj:wigner-axiom; (2) equivariance no-go: given the decomposition (a), any S_5-equivariant linear map from a trivial 1-dim representation into H^1(T) is zero — Schur, finite; states in Lean what bean qou-nnyn's analysis says in prose; (3) K_0 -> HH_0 -> k: dim_q(V_n) = [n+1]<em>q as the evaluation of ch on the Wedderburn blocks (needs the QuantumUniverse.dimQ field; scaffold as a def + the n=1 identity); (4) link Euler number: e(T</em>{Sigma_4}) = 2 - 2g = -6 = -deg(B) with deg = 2*3 — trivial arithmetic, but it pins the -6 to the cone geometry. Items 1-2 are the ones that make thm:qou-obstruction-reduction honest under §3b-cond; do them first.</p>
-<p>2026-09-15 THREE OWED ITEMS WRITTEN (owner: "make sure all lean done too"). (1) K₀ → HH₀ → k factorisation: lean/QOU/QuantumObservableUniverse/GrothendieckChern.lean — K0 U = U.blocks →₀ ℤ, chernCharacter, evDimQ, dimQK0, theorem dimQK0_eq_evDimQ_chernCharacter (dim_q = ev ∘ ch); content def:grothendieck-group-of-a-qou + def:chern-character + ex:su2-characters-and-quantum-dimension (sibling su2-characters-and-quantum-dimension.lean: ch(V_n)(1) = n+1, (q−q⁻¹)·ch(V_n)(q) = q^{n+1} − q^{−(n+1)}). (2) Equivariance no-go: lean/QOU/Brings/WignerTargetEquivariance.lean — equivariant_map_vanishes_of_no_invariants (abstract) + no_invariant_in_hh2_of_base / two_invariants_in_hh0_of_base read off S5Char.hochschild_invariants_of_base; the character-theory bridge ⟨χ,1⟩ = dim N^G is the one cited input (Fulton–Harris 2.11). (3) Link Euler number: lean/QOU/Brings/BringConeLinkEulerNumber.lean — canonical_link_euler_eq_chi (−deg K = 2 − 2g), bring_link_euler (−6), hopf_link_euler (−1), bring_over_hopf; content change to the corpus lemma stays owner-gated (qou-rydq). Also: the audit doc named EulerCharacteristicOfHochschild.lean before it existed — now written: lean/QOU/Information/EulerCharacteristicOfHochschild.lean (hhEuler_eq_hodgeEuler for any Hodge square via Int.negOnePow; hhEuler_curve = 2 − 2g; hhEuler_bring = −6). Verification status recorded on the PR at push time; lean-direct with -DautoImplicit=false -s 65536 against the /tmp/ov7422 overlay.</p>
+<p>Owner instruction 2026-09-15: 'bean up and roast as recommended'. LEDGER of the arc's assertions by epistemic tier (measured 2026-09-15). LEAN, sorry-free, on the branch: (a) S_5 character arithmetic — H^1(T_{Sigma_4}) = [4,1]+[3,2], Sym^2/Sym^3/Alt^2 of V_4, V_4 (x) [3,2], forms on [3,2] and on H^1(T), the S_5-invariant Hochschild ledger of the base (QOU/Brings/S5CharactersOnBringDeformations.lean, decide, axioms [propext]); (b) the exact rational identities behind the two regularisations of dim_q(O_q(SU(2))) and [2]_q = q + q^-1 (QOU/Information/DimqRegularisationIdentities.lean, field_simp); (c) pre-existing: categorical trace = Markov trace under convention D at n=3 (markovWeights_eq_jones_of_fibre_categorical), Cartan contraction lemmas, the quaternion bracket (BringCone.lean), gammaGamma_length_even. PROBE-MEASURED, exact rationals, NOT Lean: brute-force check of the power-sum formulas over 120 permutations (the Lean takes the formulas as definitions). CITED THEOREMS, not formalised: HKR for a smooth curve; Serre duality; the normal-bundle splitting N_C = O(2)+O(3) and H^1(T_P3|<em>C) = 0 (route 2); Max Noether (route 1); Whitehead's lemmas; Brown–Zhang twisted duality; the zeta-continuation convention; deg K = 2g-2 and the link-of-cone = circle bundle of O(-1) (bean on the 3-Sasakian finding). NOT YET WRITTEN (this bean): (1) class WignerAxiom over a field k with fields finrank_obstruction_eq_one and euler_image (the archimedean image of the generator is the Euler class of T</em>{M_0}) — the §3b-cond carrier for def:skein-resolution-obstruction / thm:qou-obstruction-reduction, which E1 already made conditional on conj:wigner-axiom; (2) equivariance no-go: given the decomposition (a), any S_5-equivariant linear map from a trivial 1-dim representation into H^1(T) is zero — Schur, finite; states in Lean what bean <a href="../qou-nnyn/">qou-nnyn</a>'s analysis says in prose; (3) K_0 -> HH_0 -> k: dim_q(V_n) = [n+1]<em>q as the evaluation of ch on the Wedderburn blocks (needs the QuantumUniverse.dimQ field; scaffold as a def + the n=1 identity); (4) link Euler number: e(T</em>{Sigma_4}) = 2 - 2g = -6 = -deg(B) with deg = 2*3 — trivial arithmetic, but it pins the -6 to the cone geometry. Items 1-2 are the ones that make thm:qou-obstruction-reduction honest under §3b-cond; do them first.</p>
+<p>2026-09-15 THREE OWED ITEMS WRITTEN (owner: "make sure all lean done too"). (1) K₀ → HH₀ → k factorisation: lean/QOU/QuantumObservableUniverse/GrothendieckChern.lean — K0 U = U.blocks →₀ ℤ, chernCharacter, evDimQ, dimQK0, theorem dimQK0_eq_evDimQ_chernCharacter (dim_q = ev ∘ ch); content def:grothendieck-group-of-a-qou + def:chern-character + ex:su2-characters-and-quantum-dimension (sibling su2-characters-and-quantum-dimension.lean: ch(V_n)(1) = n+1, (q−q⁻¹)·ch(V_n)(q) = q^{n+1} − q^{−(n+1)}). (2) Equivariance no-go: lean/QOU/Brings/WignerTargetEquivariance.lean — equivariant_map_vanishes_of_no_invariants (abstract) + no_invariant_in_hh2_of_base / two_invariants_in_hh0_of_base read off S5Char.hochschild_invariants_of_base; the character-theory bridge ⟨χ,1⟩ = dim N^G is the one cited input (Fulton–Harris 2.11). (3) Link Euler number: lean/QOU/Brings/BringConeLinkEulerNumber.lean — canonical_link_euler_eq_chi (−deg K = 2 − 2g), bring_link_euler (−6), hopf_link_euler (−1), bring_over_hopf; content change to the corpus lemma stays owner-gated (<a href="../qou-rydq/">qou-rydq</a>). Also: the audit doc named EulerCharacteristicOfHochschild.lean before it existed — now written: lean/QOU/Information/EulerCharacteristicOfHochschild.lean (hhEuler_eq_hodgeEuler for any Hodge square via Int.negOnePow; hhEuler_curve = 2 − 2g; hhEuler_bring = −6). Verification status recorded on the PR at push time; lean-direct with -DautoImplicit=false -s 65536 against the /tmp/ov7422 overlay.</p>
 <h2>CLOSED 2026-10-10 — all FOUR owed Lean items verified present and sorry-free</h2>
 <p>The 2026-09-15 append reported <em>three</em> items written and left item (1) — the
 <code>WignerAxiom</code> §3b-cond carrier — reading as outstanding, which is what kept this
 bean <code>todo</code>. <strong>Item (1) is also written.</strong> Measured on the live post-rename tree
-(<code>folio/quantum-observable-universe/lean/</code>), every <code>sorry</code> match in all five
+(<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean"><code>folio/quantum-observable-universe/lean/</code></a>), every <code>sorry</code> match in all five
 files is a <em>docstring mention</em> ("no <code>sorry</code>", "sorry-free"); none is a tactic:</p>
 <table>
 <thead>
@@ -1249,7 +1249,7 @@ files is a <em>docstring mention</em> ("no <code>sorry</code>", "sorry-free"); n
 </tr>
 <tr>
 <td>(3) <code>K₀ → HH₀ → k</code></td>
-<td><code>QOU/GrothendieckChern.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/GrothendieckChern.lean"><code>QOU/GrothendieckChern.lean</code></a></td>
 <td align="right">—</td>
 </tr>
 <tr>
@@ -1266,7 +1266,7 @@ files is a <em>docstring mention</em> ("no <code>sorry</code>", "sorry-free"); n
 </table>
 <p><strong>Path correction for the next reader.</strong> The 2026-09-15 append names item (3) as
 <code>lean/QOU/QuantumObservableUniverse/GrothendieckChern.lean</code>. It is at
-<code>lean/QOU/GrothendieckChern.lean</code> — one directory up. A <code>test -f</code> on the recorded
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/GrothendieckChern.lean"><code>lean/QOU/GrothendieckChern.lean</code></a> — one directory up. A <code>test -f</code> on the recorded
 path reports MISSING, which is how this bean read as one-item-short.</p>
 <p><strong><code>WignerAxiom</code> is content-bearing, not an empty marker</strong> (§3b-tax, the check
 that matters for a conjecture carrier): three real <code>Prop</code> fields —
@@ -1280,7 +1280,7 @@ deliverable, not a conjecture. <code>conj:wigner-axiom</code> stays open and un-
 closing this records that its carrier exists, not that it holds.</p>
 <p><strong>Not closed by this, deliberately:</strong> the corpus content change (rewording
 <code>lem:bring-cone-reeb-quaternionic-twist</code> / <code>rem:tetraplectic-su2-gauge-reading</code>)
-is owner-gated and lives at <strong><code>qou-rydq</code></strong>, now re-filed to <code>8f-decide</code>.</p>
+is owner-gated and lives at <strong><a href="../qou-rydq/"><code>qou-rydq</code></a></strong>, now re-filed to <code>8f-decide</code>.</p>
 
 
 </section>

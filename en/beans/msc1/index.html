@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T14:05:00Z">2026-08-10 14:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T15:33:25Z">2026-11-24 15:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the adversarial reader on PR #4921 while adjudicating <code>prn1</code> tranche-1
+<p>Found by the adversarial reader on <a href="https://github.com/litlfred/qou/pull/4921">PR #4921</a> while adjudicating <a href="../prn1/"><code>prn1</code></a> tranche-1
 edges. These are <strong>prose defects</strong>, not <code>uses[]</code> defects — filed rather than
 fixed, because each changes what a block claims.</p>
 <p>Verified independently where marked; taken from the reader's report otherwise
@@ -1345,7 +1345,7 @@ $\mathrm{tr}_M(\Phi_q(z_i) T_w) = \mathrm{tr}<em>M(\Phi_q^{[\leq k</em>\star]}(z
 T_w)$, both close on the same open uniform-bound note, and each cites the
 other's parent. Worth a <code>proposition-consolidation-audit</code> look.</li>
 </ul>
-<h2>Items 1, 2, 5 done — PR #5183 (2026-08-16)</h2>
+<h2>Items 1, 2, 5 done — <a href="https://github.com/litlfred/qou/pull/5183">PR #5183</a> (2026-08-16)</h2>
 <p><strong>Item 1 landed as filed.</strong> The section <em>"Frobenius duality of strata"</em> is at
 line 32 of <code>spectral-sequence-collapse-proof.md</code>; the citation pointed at the
 one-sentence proposition. Retargeted to <code>#prf:spectral-sequence-collapse</code>.
@@ -1370,16 +1370,16 @@ elsewhere.</p>
 <code>prop:hecke-mass-trace</code>'s actual statement <code>𝔪 = |tr_M(Φ_mass(β))|</code>.</p>
 <p><strong>Item 5's second bullet needs no action.</strong> <code>def:hecke-mass-element</code> is already
 reachable through <code>prop:hecke-mass-trace</code>, which declared it directly in
-tranche 5 (#4995, merged). Adding it now would violate
+tranche 5 (<a href="https://github.com/litlfred/qou/issues/4995">#4995</a>, merged). Adding it now would violate
 immediate-neighbours-only. The reader's recommendation was right when written
 and has been superseded by work that landed since.</p>
 <p><strong>Still open:</strong> item 3 (the <code>w_λ</code> / <code>\tilde w_λ</code> collision) — superseded in
-scope by the 18–7 census in #5013, which found the register's rule is the
+scope by the 18–7 census in <a href="https://github.com/litlfred/qou/issues/5013">#5013</a>, which found the register's rule is the
 minority convention corpus-wide and that the naming decision is the author's.
 Item 5's last two bullets (the two undeclared "By [X]" steps in
 <code>prf:phi-q-categorical-truncation</code>, and the consolidation question) are
 untouched.</p>
-<h2>The tail — PR #5184 (2026-08-16)</h2>
+<h2>The tail — <a href="https://github.com/litlfred/qou/pull/5184">PR #5184</a> (2026-08-16)</h2>
 <p><strong>Step 4's citation, fixed.</strong> <code>cor:quantum-dilogarithm</code> states the
 <em>unstratified</em> identity <code>tr_trans(ϱ, p_i) = Φ_q(z_i)</code> — whole trace, whole
 dilogarithm, no levels. Step 4 cited it alone for the per-level
@@ -1397,13 +1397,13 @@ from depending on a conjecture.</p>
 <h2>What remains, and why it is not mine</h2>
 <ul>
 <li><strong>Item 3</strong> (<code>w_λ</code> vs <code>\tilde w_λ</code>) — superseded in scope by the 18–7 census
-merged in #5013. The register's rule is the <em>minority</em> convention corpus-wide,
+merged in <a href="https://github.com/litlfred/qou/issues/5013">#5013</a>. The register's rule is the <em>minority</em> convention corpus-wide,
 so the choice is which side moves: the register, or eighteen blocks. Author's
 call, not a fix.</li>
 <li><strong>The consolidation question</strong> — whether the two <code>prf:</code> blocks should merge.
 A <code>proposition-consolidation-audit</code> call.</li>
 <li><strong>Whether word-depth ↔ partition-depth is proved anywhere</strong> — raised in
-#5183, still unestablished. This is the one genuinely open mathematical
+<a href="https://github.com/litlfred/qou/issues/5183">#5183</a>, still unestablished. This is the one genuinely open mathematical
 question the bean surfaced.</li>
 </ul>
 <h2>Consolidation question — answered: DO NOT consolidate (2026-08-16)</h2>
@@ -1443,8 +1443,8 @@ same uniform-bound gap resurfaces downstream, not leaning on it.
 divisor-sum content. The shared "open uniform-bound note" that made them look
 alike is one gap appearing in both, which is what a lemma and its application
 should look like.</p>
-<h2>Closed in PR #9356 (a2ad9a3b3d73, 2026-11-24)</h2>
-<p>Resolved remaining live prose/citation/notation defects across non-fenced Phi_q and depth-filtration blocks (quantum-dilogarithm-stratified-partial-argument.md, two-filtration-bridge.md, gb-depth-period-correspondence.md): defined Z^(k)(A) directly from depth_GB(lambda) := max h(box) without phantom-attributing partition depth to #conj:curvature-rank-gb-stratification, corrected proposition -> conjecture references, made Step 3(c) explicit w_lambda(q)^(-1) per notation-collisions.md, removed two-voice self-retraction + phantom Step 3 citation, and fixed bare [bloch2000], [suslin1991], [kontsevich1995] brackets to \cite{...}. (phi-q-categorical-truncation-proof.md and spectral-sequence-collapse-proof.md were intentionally untouched to preserve 0 overlap with fenced PR #9178; notation-collisions.md already standardized bare w_lambda = w_lambda(q).)</p>
+<h2>Closed in <a href="https://github.com/litlfred/qou/pull/9356">PR #9356</a> (a2ad9a3b3d73, 2026-11-24)</h2>
+<p>Resolved remaining live prose/citation/notation defects across non-fenced Phi_q and depth-filtration blocks (quantum-dilogarithm-stratified-partial-argument.md, two-filtration-bridge.md, gb-depth-period-correspondence.md): defined Z^(k)(A) directly from depth_GB(lambda) := max h(box) without phantom-attributing partition depth to #conj:curvature-rank-gb-stratification, corrected proposition -> conjecture references, made Step 3(c) explicit w_lambda(q)^(-1) per notation-collisions.md, removed two-voice self-retraction + phantom Step 3 citation, and fixed bare [bloch2000], [suslin1991], [kontsevich1995] brackets to \cite{...}. (phi-q-categorical-truncation-proof.md and spectral-sequence-collapse-proof.md were intentionally untouched to preserve 0 overlap with fenced <a href="https://github.com/litlfred/qou/pull/9178">PR #9178</a>; notation-collisions.md already standardized bare w_lambda = w_lambda(q).)</p>
 
 
 </section>

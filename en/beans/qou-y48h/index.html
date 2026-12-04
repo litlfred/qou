@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T13:56:57Z">2026-08-10 13:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:25:10Z">2026-10-04 15:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this exists</h2>
-<p><code>vred</code> ("Content validation is RED on main — 32 issues") sat at
+<p><a href="../vred/"><code>vred</code></a> ("Content validation is RED on main — 32 issues") sat at
 <code>status: todo</code>, <code>priority: high</code>, <code>type: bug</code> while its own body carried a
 <code>## 2026-08-08 — RESOLVED</code> section. An agent picking the backlog by
 priority reads it as the highest-value open bug in the repo and re-does
@@ -1231,7 +1231,7 @@ finished work. This one cost ~10 minutes before the body was read.</p>
 → ✓ Valid — 5 issue(s)      (4 ⚠ + 1 ℹ, zero ✗)
 </code></pre>
 <p>Better than the 13 the bean recorded, so the fix held and the corpus
-improved since. <code>vred</code> is now <code>completed</code>.</p>
+improved since. <a href="../vred/"><code>vred</code></a> is now <code>completed</code>.</p>
 <h2>Scope — and why this is NOT a bulk status sweep</h2>
 <p>A scan for open beans whose body contains a resolution-style verdict
 heading returns <strong>35</strong> (negations such as "Definition of done", "Why not
@@ -1249,32 +1249,32 @@ announces a <em>sub-item</em> closing, not the bean:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-orph</code></td>
+<td><a href="../qou-orph/"><code>qou-orph</code></a></td>
 <td>"STEP 1 DONE for 153 of the 757 orphans"</td>
 <td>604 left</td>
 </tr>
 <tr>
-<td><code>qou-7loj</code></td>
+<td><a href="../qou-7loj/"><code>qou-7loj</code></a></td>
 <td>"CODE FIXED and verified; WITNESSES STILL STALE"</td>
 <td>says so itself</td>
 </tr>
 <tr>
-<td><code>qou-krvm</code></td>
+<td><a href="../qou-krvm/"><code>qou-krvm</code></a></td>
 <td>"PARTIAL — (i) DONE, (ii) REFUTED"</td>
 <td>partial</td>
 </tr>
 <tr>
-<td><code>qou-6e88</code></td>
+<td><a href="../qou-6e88/"><code>qou-6e88</code></a></td>
 <td>"DONE — hypothesis added, <code>≤</code> half proved"</td>
 <td>one half</td>
 </tr>
 <tr>
-<td><code>qou-gkco</code></td>
+<td><a href="../qou-gkco/"><code>qou-gkco</code></a></td>
 <td>"CONTINUATION STEP CLOSED; the gap moved"</td>
 <td>moved, not gone</td>
 </tr>
 <tr>
-<td><code>qou-htk4</code></td>
+<td><a href="../qou-htk4/"><code>qou-htk4</code></a></td>
 <td>"Additive direction CLOSED — one shape left"</td>
 <td>one shape left</td>
 </tr>
@@ -1288,7 +1288,7 @@ triage</strong>, and any agent taking it must not bulk-flip on heading text.</p>
 <li>Read the bean, not just its headings.</li>
 <li>Re-run the check the bean itself names, against current <code>main</code>. A
 recorded outcome is evidence about the past; the gate is evidence
-about now. (For <code>vred</code> the two disagreed in the <em>good</em> direction —
+about now. (For <a href="../vred/"><code>vred</code></a> the two disagreed in the <em>good</em> direction —
 13 warnings recorded, 5 measured.)</li>
 <li>Flip to <code>completed</code> only when the bean's own definition of done is
 met in full. Leave partials open and, if useful, add a line naming
@@ -1297,11 +1297,11 @@ what remains.</li>
 change at all.</li>
 </ol>
 <p>Candidates worth reading first, because their verdicts read as whole-bean
-rather than sub-item: <code>cmiy</code>, <code>qou-f7je</code>, <code>qou-n1dj</code>, <code>qou-58r5</code>,
-<code>qou-8vt2</code>, <code>qou-vhv6</code>, <code>qou-z3k1</code>.</p>
+rather than sub-item: <a href="../cmiy/"><code>cmiy</code></a>, <a href="../qou-f7je/"><code>qou-f7je</code></a>, <a href="../qou-n1dj/"><code>qou-n1dj</code></a>, <a href="../qou-58r5/"><code>qou-58r5</code></a>,
+<a href="../qou-8vt2/"><code>qou-8vt2</code></a>, <a href="../qou-vhv6/"><code>qou-vhv6</code></a>, <a href="../qou-z3k1/"><code>qou-z3k1</code></a>.</p>
 <h2>Priority</h2>
 <p>Normal, not high. It misleads the §4 idle-backlog policy, which is real
-but bounded — unlike the 14,688 duplicate beans (<code>qou-2ryn</code>), it does not
+but bounded — unlike the 14,688 duplicate beans (<a href="../qou-2ryn/"><code>qou-2ryn</code></a>), it does not
 drown the signal, and one misread bean costs minutes, not a session.</p>
 
 

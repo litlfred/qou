@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T10:27:08Z">2026-09-06 10:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:07:53Z">2026-11-29 10:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while planning attacks on <code>sp08</code> (Okounkov–Vershik) and the Specht standard
+<p>Found while planning attacks on <a href="../sp08/"><code>sp08</code></a> (Okounkov–Vershik) and the Specht standard
 basis. Both were already proved. So were four of their siblings.</p>
 <h2>The measurement</h2>
-<p><code>sp00</code> is a ten-brick epic, phase-ordered, each brick naming one Lean declaration.
+<p><a href="../sp00/"><code>sp00</code></a> is a ten-brick epic, phase-ordered, each brick naming one Lean declaration.
 Re-measured 2026-09-06 with <code>#print axioms</code> against freshly-rebuilt oleans:
 <strong>all ten are proved and axiom-clean</strong>, and <strong>six were recorded <code>todo</code></strong> —
-<code>sp02</code>, <code>sp04</code>, <code>sp05</code>, <code>sp07</code>, <code>sp08</code>, <code>sp10</code>. The epic itself was
+<a href="../sp02/"><code>sp02</code></a>, <a href="../sp04/"><code>sp04</code></a>, <a href="../sp05/"><code>sp05</code></a>, <a href="../sp07/"><code>sp07</code></a>, <a href="../sp08/"><code>sp08</code></a>, <a href="../sp10/"><code>sp10</code></a>. The epic itself was
 <code>in-progress</code> while complete.</p>
-<p>Four bricks (<code>sp01</code>, <code>sp03</code>, <code>sp06</code>, <code>sp09</code>) <em>were</em> updated by hand when they
+<p>Four bricks (<a href="../sp01/"><code>sp01</code></a>, <a href="../sp03/"><code>sp03</code></a>, <a href="../sp06/"><code>sp06</code></a>, <a href="../sp09/"><code>sp09</code></a>) <em>were</em> updated by hand when they
 closed. That asymmetry is the diagnosis: the process is manual, so it works
 exactly as often as someone remembers.</p>
 <h2>Why this is worth a mechanism and not just a sweep</h2>
@@ -1237,7 +1237,7 @@ exactly as often as someone remembers.</p>
 <li><strong>Wasted starts.</strong> Two "famous, absent from Mathlib, HARD" bricks were the
 obvious next research targets in this repo. Any agent picking them up spends
 its opening hours re-deriving something already in the tree.</li>
-<li><strong>Wrong priors about the corpus.</strong> <code>sp10</code> read "Mathlib has no RSK. Famous."
+<li><strong>Wrong priors about the corpus.</strong> <a href="../sp10/"><code>sp10</code></a> read "Mathlib has no RSK. Famous."
 — true, and beside the point, because the corpus built RSK <strong>in-repo</strong> across
 ~48 <code>Schensted*</code> modules. A reader trusting the bean concludes the identity is
 unavailable when it is unconditional and clean.</li>
@@ -1262,7 +1262,7 @@ docstring is the failure mode, not the check.</li>
 <li><strong>"Could not resolve" is a third state</strong>, never rendered as "still open" and
 never as "done". A declaration that does not exist is a <em>renamed or deleted</em>
 one, which is its own finding.</li>
-<li><strong>A class binder means the check is not finished.</strong> <code>sp07</code> and <code>sp10</code> are clean
+<li><strong>A class binder means the check is not finished.</strong> <a href="../sp07/"><code>sp07</code></a> and <a href="../sp10/"><code>sp10</code></a> are clean
 <em>and</em> carry <code>[SnIsotypicSpechtSplit]</code>; whether that is established depends on
 an instance existing. Any such tool must report the binder rather than call
 clean "done" — this exact distinction went the wrong way twice in one session
@@ -1275,7 +1275,7 @@ declarations, which is itself unmeasured. Someone should count that first.</p>
 <h2>Counted, then built (2026-09-06)</h2>
 <p>The scope note above said someone should count first. Counted: <strong>248
 non-completed beans cite 456 distinct <code>QOU.*</code> dotted identifiers.</strong> That
-justified the tool, so <code>scripts/bean-declaration-audit.py</code> exists.</p>
+justified the tool, so <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-declaration-audit.py"><code>scripts/bean-declaration-audit.py</code></a> exists.</p>
 <p>Of the 456, <strong>118 resolve now</strong> (their owning module has an olean); 97 own a
 module that is not built, and 79 match no module prefix. Probing those 118:</p>
 <table>
@@ -1295,7 +1295,7 @@ module that is not built, and 79 match no module prefix. Probing those 118:</p>
 <tr>
 <td>REVIEW</td>
 <td>21</td>
-<td>proved, but the type carries an instance binder — clean does not settle it (see <code>sp07</code>)</td>
+<td>proved, but the type carries an instance binder — clean does not settle it (see <a href="../sp07/"><code>sp07</code></a>)</td>
 </tr>
 <tr>
 <td>SORRY</td>
@@ -1315,10 +1315,10 @@ module that is not built, and 79 match no module prefix. Probing those 118:</p>
 </tbody>
 </table>
 <p><strong>13 candidate-stale beans.</strong> Raw output kept at
-<code>docs/audits/2026-09-06-bean-declaration-audit.txt</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-bean-declaration-audit.txt"><code>docs/audits/2026-09-06-bean-declaration-audit.txt</code></a>.</p>
 <h2>The correction that mattered most was to my own tool</h2>
 <p>The first version reported <strong>42 CLEAN and 29 candidate-stale beans</strong>. It counted
-any resolvable constant as "proved". Spot-checking one — <code>qou-6dzi</code> cites
+any resolvable constant as "proved". Spot-checking one — <a href="../qou-6dzi/"><code>qou-6dzi</code></a> cites
 <code>Wedderburn.WedderburnDecomposition</code>, an <code>abbrev</code> for a type — showed the flaw:
 a definition <em>exists</em>; that says nothing about whether the bean's work is done.
 Restricting to <code>thmInfo</code> dropped CLEAN 42 → 14 and the bean count 29 → 13.</p>
@@ -1334,7 +1334,7 @@ case of a namespace differing from its module.</p>
 <h2>Deliberately not done: bulk-closing the 13</h2>
 <p>The tool prints "candidate, not verdict" and means it. A bean can legitimately
 stay open for wiring, a consumer, or documentation after its core theorem lands —
-<code>sp00</code>'s own children did exactly that. Closing 13 beans on a script's say-so
+<a href="../sp00/"><code>sp00</code></a>'s own children did exactly that. Closing 13 beans on a script's say-so
 would be the same failure this bean exists to name, pointed the other way.</p>
 <h2>One incidental finding</h2>
 <p><code>QOU.Archimedean.R_q</code> is declared by <strong>both</strong> <code>Archimedean.GroundRing</code> and
@@ -1399,10 +1399,10 @@ never asked about, so it is not evidence of anything.</li>
 is an <code>opaque</code> in the file of that name — but were ABSENT from the built olean.
 The tool does not distinguish "not in the source" from "not in the artifact
 because the artifact is stale", and conflating those is the exact confusion
-<code>qou-pdgc</code> was opened for. Cross-checking against
+<a href="../qou-pdgc/"><code>qou-pdgc</code></a> was opened for. Cross-checking against
 <code>lean-olean-staleness-audit.py</code> would close it; not done here.</p>
 <p>Current: <strong>184 probed, 41 CLEAN, 35 REVIEW, 0 SORRY, 29 ABSENT, 79 DEF; 34
-candidate-stale beans.</strong> Raw output in <code>docs/audits/</code>.</p>
+candidate-stale beans.</strong> Raw output in <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>.</p>
 <h2>Standing limitation closed: ABSENT cross-checked against olean freshness</h2>
 <p>The previous pass shipped with a stated gap — the tool could not tell <em>"the
 constant is not in the corpus"</em> from <em>"the constant is not in the artifact because
@@ -1438,13 +1438,13 @@ source as an <code>opaque</code> yet probed ABSENT. The cross-check now files it
 STALE automatically, which is the right answer for the right reason.</p>
 <p>The freshness rule is <strong>imported from <code>lean_freshness</code></strong>, the same module the
 axiom guard and the cone rebuilder use, not reimplemented. A freshness rule two
-tools compute differently is the deadlock <code>qou-5v24</code> records, and this session
+tools compute differently is the deadlock <a href="../qou-5v24/"><code>qou-5v24</code></a> records, and this session
 already reverted one batched reimplementation for disagreeing on 1 of 40 samples.</p>
 <p>Incidental: <code>QOU.HeckeAlgebra.MarkovTrace</code> is in the stale bucket — the module
-rebuilt this morning under <code>qou-1knw</code>. <code>main</code> moved underneath it within hours.
-That is the churn rate the standing bean <code>qou-8jjo</code> exists to live with, measured
+rebuilt this morning under <a href="../qou-1knw/"><code>qou-1knw</code></a>. <code>main</code> moved underneath it within hours.
+That is the churn rate the standing bean <a href="../qou-8jjo/"><code>qou-8jjo</code></a> exists to live with, measured
 rather than assumed.</p>
-<p>Raw output: <code>docs/audits/2026-09-06-bean-audit-cross-check.txt</code>.</p>
+<p>Raw output: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-bean-audit-cross-check.txt"><code>docs/audits/2026-09-06-bean-audit-cross-check.txt</code></a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>

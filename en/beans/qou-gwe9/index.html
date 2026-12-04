@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T00:39:14Z">2026-08-23 00:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Recorded from the #5495 check-in loop, on the third consecutive no-change
+<p>Recorded from the <a href="https://github.com/litlfred/qou/issues/5495">#5495</a> check-in loop, on the third consecutive no-change
 check.</p>
 <h2>The claim in AGENTS.md</h2>
 <p>Rule 10's table (§"Branch + PR workflow", the 2026-08-07 correction) marks
@@ -1231,10 +1231,10 @@ two of the three original Phase-4 gates as gone and keeps one:</p>
 <h2>What was measured (2026-08-23, ~00:40 UTC)</h2>
 <p>CONTROLLED CASE — Copilot review explicitly requested via
 <code>mcp__github__request_copilot_review</code>:</p>
-<p>#5474   requested 2026-08-22 ~19:56Z   merged 21:08Z   0 reviews (75+ min)
-#5495   requested 2026-08-22 ~21:23Z   still open       0 reviews (3+ hrs)</p>
+<p><a href="https://github.com/litlfred/qou/issues/5474">#5474</a>   requested 2026-08-22 ~19:56Z   merged 21:08Z   0 reviews (75+ min)
+<a href="https://github.com/litlfred/qou/issues/5495">#5495</a>   requested 2026-08-22 ~21:23Z   still open       0 reviews (3+ hrs)</p>
 <p>BACKGROUND — five other agents' recently-merged PRs, <code>get_reviews</code>:</p>
-<p>#5415  0    #5464  0    #5481  0    #5487  0    #5490  0</p>
+<p><a href="https://github.com/litlfred/qou/issues/5415">#5415</a>  0    <a href="https://github.com/litlfred/qou/issues/5464">#5464</a>  0    <a href="https://github.com/litlfred/qou/issues/5481">#5481</a>  0    <a href="https://github.com/litlfred/qou/issues/5487">#5487</a>  0    <a href="https://github.com/litlfred/qou/issues/5490">#5490</a>  0</p>
 <p>Seven PRs, zero reviews of any kind.</p>
 <h2>What this does and does not establish</h2>
 <p>DOES: on both PRs where Copilot review was explicitly requested, none
@@ -1265,9 +1265,9 @@ it were a live gate.</p>
 running /prepare-merge three times. Same protocol: Copilot requested via
 <code>mcp__github__request_copilot_review</code>, then polled with
 <code>pull_request_read get_reviews</code> + <code>get_check_runs</code>.</p>
-<p>#5411  requested 2026-08-22 ~12:22Z  polled ~5/~8/~12 min  0 reviews, 0 check runs
-#5459  requested 2026-08-22 ~19:0xZ  polled to 5+ min      0 reviews, 0 check runs
-#5482  requested 2026-08-22 ~20:46Z  polled to 5+ min      0 reviews, 0 check runs</p>
+<p><a href="https://github.com/litlfred/qou/issues/5411">#5411</a>  requested 2026-08-22 ~12:22Z  polled ~5/~8/~12 min  0 reviews, 0 check runs
+<a href="https://github.com/litlfred/qou/issues/5459">#5459</a>  requested 2026-08-22 ~19:0xZ  polled to 5+ min      0 reviews, 0 check runs
+<a href="https://github.com/litlfred/qou/issues/5482">#5482</a>  requested 2026-08-22 ~20:46Z  polled to 5+ min      0 reviews, 0 check runs</p>
 <p>All three merged on agent verification alone. Notes that sharpen the
 original measurement:</p>
 <ol>
@@ -1276,11 +1276,11 @@ in_progress <code>copilot-pull-request-reviewer</code> run. So this is not a slo
 reviewer that could still land — nothing is ever enqueued. The 15-minute
 wait protocol in prepare-merge-auto Phase 1b polls for a check run that
 does not get created.</li>
-<li><strong>Re-requesting after a force-push does not help.</strong> #5459 was requested,
+<li><strong>Re-requesting after a force-push does not help.</strong> <a href="https://github.com/litlfred/qou/issues/5459">#5459</a> was requested,
 rebased + force-pushed, then re-requested against the new head per the
 staleness rule. Still 0.</li>
 <li><strong>File type is not the discriminator.</strong> The three span new Lean
-(#5459), a 20-file revert (#5411), and a <code>.beans/</code>-only change (#5482).
+(<a href="https://github.com/litlfred/qou/issues/5459">#5459</a>), a 20-file revert (<a href="https://github.com/litlfred/qou/issues/5411">#5411</a>), and a <code>.beans/</code>-only change (<a href="https://github.com/litlfred/qou/issues/5482">#5482</a>).
 prepare-merge-auto's "no check run after 2 minutes -> reviewer did not
 trigger for this file type" reads as a file-type quirk; across n=5 it
 looks unconditional.</li>
@@ -1294,9 +1294,9 @@ still prescribes and it always expires.</p>
 <h2>CLOSED 2026-08-28 — a sibling landed the correction, with better evidence</h2>
 <p>AGENTS.md rule 10's gate table now carries the corrected row, citing this
 bean by name:</p>
-<p>| Copilot review | <strong>Does not arrive.</strong> Measured n=5 (bean <code>qou-gwe9</code>):
-requested explicitly via <code>request_copilot_review</code> on #5474, #5495,
-#5411, #5459, #5482 -- zero reviews every time, and <code>get_check_runs</code>
+<p>| Copilot review | <strong>Does not arrive.</strong> Measured n=5 (bean <a href="./"><code>qou-gwe9</code></a>):
+requested explicitly via <code>request_copilot_review</code> on <a href="https://github.com/litlfred/qou/issues/5474">#5474</a>, <a href="https://github.com/litlfred/qou/issues/5495">#5495</a>,
+<a href="https://github.com/litlfred/qou/issues/5411">#5411</a>, <a href="https://github.com/litlfred/qou/issues/5459">#5459</a>, <a href="https://github.com/litlfred/qou/issues/5482">#5482</a> -- zero reviews every time, and <code>get_check_runs</code>
 returns <code>total_count: 0</code> rather than a queued
 <code>copilot-pull-request-reviewer</code> run, so nothing is ever enqueued. ... |</p>
 <p>That is STRONGER than what this bean recorded. My n=2 controlled cases
@@ -1310,14 +1310,14 @@ verification is not the last gate standing -- it is the ONLY gate", and
 tells agents to skip prepare-merge-auto Phase 1b's 15-minute poll citing
 this bean.</p>
 <p>Independent confirmation since: 12 merged PRs sampled 2026-08-22..27
-spanning #5415-#5880 carry zero reviews of any kind, and a THIRD explicit
-request (#5532) also produced none.</p>
+spanning <a href="https://github.com/litlfred/qou/issues/5415">#5415</a>-<a href="https://github.com/litlfred/qou/issues/5880">#5880</a> carry zero reviews of any kind, and a THIRD explicit
+request (<a href="https://github.com/litlfred/qou/issues/5532">#5532</a>) also produced none.</p>
 <p>Residual fixed here: the banner HEADING still read "Two of the three
 original gates no longer exist" while its own table and closing paragraph
 both say three. Corrected -- that heading is the line a skimming agent
 reads.</p>
 <h2>REOPENED 2026-08-30 — Copilot reviews again; the rule was self-sealing</h2>
-<p>Write-up: <code>docs/audits/2026-08-30-copilot-review-works-again.md</code>.</p>
+<p>Write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-copilot-review-works-again.md"><code>docs/audits/2026-08-30-copilot-review-works-again.md</code></a>.</p>
 <p><strong>Measured first-hand today, two repos:</strong></p>
 <table>
 <thead>
@@ -1348,18 +1348,18 @@ findings. 5 of 6 findings were real defects; 4 were mine. The second row is the
 important one — a DIFFERENT REPO, so this is not a qou-specific setting.</p>
 <p><strong>This bean was not wrong.</strong> It recorded n=2 controlled, called its five
 background PRs weak evidence, and said outright it did NOT prove org-level
-disablement. The later strengthening (5 requests + <code>get_check_runs total_count: 0</code> mechanism + #5532 + ~12 background PRs) was also sound. And it
-was not merely slow: <strong>#5495, this bean's own controlled case, still shows zero
+disablement. The later strengthening (5 requests + <code>get_check_runs total_count: 0</code> mechanism + <a href="https://github.com/litlfred/qou/issues/5532">#5532</a> + ~12 background PRs) was also sound. And it
+was not merely slow: <strong><a href="https://github.com/litlfred/qou/issues/5495">#5495</a>, this bean's own controlled case, still shows zero
 reviews eight days on.</strong> The behaviour changed between 2026-08-27 and 08-30.</p>
 <p><strong>THE DEFECT IS DOWNSTREAM.</strong> AGENTS.md rule 10 turned the observation into an
 instruction: <em>"that wait can only expire, so skip it and record why (citing
-qou-gwe9)"</em>. That instruction PREVENTS THE OBSERVATION THAT WOULD FALSIFY IT —
+<a href="./">qou-gwe9</a>)"</em>. That instruction PREVENTS THE OBSERVATION THAT WOULD FALSIFY IT —
 an agent who never waits never sees a review arrive. Self-sealing.</p>
-<p><strong>Measured cost this session:</strong> I merged #6068 at 06:59Z having requested
-Copilot at ~06:57Z, ~2 min earlier, because the rule said not to wait. #6068
+<p><strong>Measured cost this session:</strong> I merged <a href="https://github.com/litlfred/qou/issues/6068">#6068</a> at 06:59Z having requested
+Copilot at ~06:57Z, ~2 min earlier, because the rule said not to wait. <a href="https://github.com/litlfred/qou/issues/6068">#6068</a>
 shows zero reviews — not because none was coming, but because I merged inside
-the latency window. Every finding Copilot later made on #6122 applied to code
-that also shipped in #6068.</p>
+the latency window. Every finding Copilot later made on <a href="https://github.com/litlfred/qou/issues/6122">#6122</a> applied to code
+that also shipped in <a href="https://github.com/litlfred/qou/issues/6068">#6068</a>.</p>
 <p><strong>Generalises:</strong> the corpus has many correctly-scoped measurements that became
 standing facts (the 4.6e6 slope, ~840 muon witnesses, the 39/73/58 % figures).
 This is that class plus a turn of the screw — the stale fact is wired into an
@@ -1372,7 +1372,7 @@ min; wait for it". Left out of the audit deliberately — it belongs with a
 revisit of the 15-minute poll duration, and this file is the measurement that
 justifies it.</p>
 <h2>🛑 QUOTA — the mechanism, found the hard way (2026-08-30 07:56Z)</h2>
-<p>Third request on #6122 returned, from the same bot:</p>
+<p>Third request on <a href="https://github.com/litlfred/qou/issues/6122">#6122</a> returned, from the same bot:</p>
 <blockquote>
 <p><em>"Copilot was unable to review this pull request because the user who
 requested the review has reached their <strong>quota limit</strong>."</em></p>
@@ -1390,7 +1390,7 @@ or they are different failure modes. Cannot tell from here, and it matters:
 <p><strong>Actionable now:</strong> request Copilot ONCE per PR, when the branch is actually
 ready, and wait ~3-4 min. Not after every push.</p>
 <h2>Footnote: 5 of 6 findings real, 1 false — and the false one mattered</h2>
-<p>Copilot's second #6122 review claimed the refutation proofs "leave goals
+<p>Copilot's second <a href="https://github.com/litlfred/qou/issues/6122">#6122</a> review claimed the refutation proofs "leave goals
 unsolved" because <code>norm_num at h</code> does not close <code>False</code>. <strong>It does</strong>, when
 <code>h</code> reduces to <code>False</code>. Verified: lean-direct exit 0, 0 errors, 0 sorry, and
 <code>#print axioms</code> on both named proofs shows only propext / Classical.choice /
@@ -1399,29 +1399,29 @@ Quot.sound — no sorryAx.</p>
 proofs to satisfy a speculative comment is the same failure as widening a
 baseline to make a gate green.</p>
 <hr>
-<h2>Independent observation from PR #6120, and how it fits the rationing finding</h2>
+<h2>Independent observation from <a href="https://github.com/litlfred/qou/pull/6120">PR #6120</a>, and how it fits the rationing finding</h2>
 <p>Recorded from a different session, arrived at before the quota message above was
 visible on main. Kept because it is a data point the rationing account does not
 otherwise have.</p>
-<p><strong>Copilot reviewed PR #6120 WITHOUT BEING REQUESTED.</strong> <code>get_check_runs</code> returned
+<p><strong>Copilot reviewed <a href="https://github.com/litlfred/qou/pull/6120">PR #6120</a> WITHOUT BEING REQUESTED.</strong> <code>get_check_runs</code> returned
 a live <code>copilot-pull-request-reviewer</code> run, <code>status: in_progress</code>, started
 07:25:25Z — the exact object this bean records as never being created — which
-submitted a review at 07:29:29Z against <code>66dac18c4</code>: <code>COMMENTED</code>, 3 inline
+submitted a review at 07:29:29Z against <a href="https://github.com/litlfred/qou/commit/66dac18c4"><code>66dac18c4</code></a>: <code>COMMENTED</code>, 3 inline
 comments plus 1 suppressed, effort "Lite". No <code>request_copilot_review</code> call
 preceded it; it fired on PR creation.</p>
 <p>The comments were substantive. The headline one caught a real over-claim:
 a probe said <code>IwahoriHeckeAlgebra</code> without qualifying WHICH of the two
 declarations of that name it analysed, and chasing that turned up prior art
-(<code>triv_hecke</code>) the author had missed. See PR #6120 and bean <code>qou-qcy6</code>.</p>
+(<code>triv_hecke</code>) the author had missed. See <a href="https://github.com/litlfred/qou/pull/6120">PR #6120</a> and bean <a href="../qou-qcy6/"><code>qou-qcy6</code></a>.</p>
 <h3>The synthesis neither observation has alone</h3>
 <p><strong>Auto-triggered reviews consume the same quota.</strong> The rationing note above
-attributes exhaustion to five explicit requests; #6120 was never requested and
+attributes exhaustion to five explicit requests; <a href="https://github.com/litlfred/qou/issues/6120">#6120</a> was never requested and
 still got a review, so the budget is spent by PR creation too, not only by
 <code>request_copilot_review</code>. That matters for the actionable rule: "request once
 per PR, when ready" is necessary but not sufficient — merely OPENING PRs draws
 down the same allowance, so a session that opens several in quick succession can
 exhaust it without ever calling the request tool.</p>
-<p><strong>It also implicates my own #6093 prepare-merge.</strong> That run requested a Copilot
+<p><strong>It also implicates my own <a href="https://github.com/litlfred/qou/issues/6093">#6093</a> prepare-merge.</strong> That run requested a Copilot
 review per the skill's Phase 1b, on a PR that had already had several pushes.
 Under the rationing account that request was part of what drained the budget —
 and <code>prepare-merge-auto</code> currently prescribes requesting on every run.</p>
@@ -1435,7 +1435,7 @@ self-sealing diagnosis. The rule-10 row on <code>main</code> is the sibling's an
 stay that way.</p>
 <hr>
 <h2>Data point 2026-08-30 — a review on a push with NO contemporaneous request</h2>
-<p>Recorded because <code>docs/audits/2026-08-30-copilot-review-works-again.md</code> states
+<p>Recorded because <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-copilot-review-works-again.md"><code>docs/audits/2026-08-30-copilot-review-works-again.md</code></a> states
 it <strong>cannot</strong> separate the push-trigger and request-trigger hypotheses — <em>"in
 all three of my cases I pushed and requested within moments of each other. A
 push-triggered review and a request-triggered review are indistinguishable from
@@ -1452,20 +1452,20 @@ design.</p>
 </thead>
 <tbody>
 <tr>
-<td>#5744</td>
-<td><code>7747b365ff</code> 03:03:54Z</td>
+<td><a href="https://github.com/litlfred/qou/issues/5744">#5744</a></td>
+<td><a href="https://github.com/litlfred/qou/commit/7747b365ff"><code>7747b365ff</code></a> 03:03:54Z</td>
 <td>immediately after, ~03:05Z</td>
 <td><strong>nothing</strong></td>
 </tr>
 <tr>
-<td>#5744</td>
-<td><code>2e6be9054d</code> 07:41:50Z</td>
+<td><a href="https://github.com/litlfred/qou/issues/5744">#5744</a></td>
+<td><a href="https://github.com/litlfred/qou/commit/2e6be9054d"><code>2e6be9054d</code></a> 07:41:50Z</td>
 <td><strong>none at this time</strong></td>
 <td><strong>review 07:52:18Z, <code>commit_id = 2e6be9054d</code></strong></td>
 </tr>
 <tr>
-<td>#6090</td>
-<td><code>54958f587e</code> 08:48:01Z</td>
+<td><a href="https://github.com/litlfred/qou/issues/6090">#6090</a></td>
+<td><a href="https://github.com/litlfred/qou/commit/54958f587e"><code>54958f587e</code></a> 08:48:01Z</td>
 <td>08:52Z</td>
 <td>nothing by 09:05Z</td>
 </tr>
@@ -1480,7 +1480,7 @@ those 4h38m.</p>
 <p><strong>What this does NOT establish, stated because the audit's own error was
 over-reading a single signature:</strong></p>
 <ul>
-<li>It is not "no request ever" — a request existed on #5744, just 4h38m before.
+<li>It is not "no request ever" — a request existed on <a href="https://github.com/litlfred/qou/issues/5744">#5744</a>, just 4h38m before.
 A request-triggered review with multi-hour latency is not excluded, though it
 would have to explain why the latency landed 10 minutes after an unrelated
 push.</li>
@@ -1496,13 +1496,13 @@ two numbers are not measuring the same interval and should not be averaged.</li>
 </ul>
 <p><strong>Operational consequence, which holds under every candidate:</strong> the corrected
 rule <em>"request once, do not wait, but it can arrive"</em> needs its second half
-taken seriously. On #5744 the review landed on the exact head that was merged
+taken seriously. On <a href="https://github.com/litlfred/qou/issues/5744">#5744</a> the review landed on the exact head that was merged
 minutes later, and was merged over unread — both of its findings were real, and
 one pointed at a defect worse than reported (two new <code>references.ts</code> entries
 inserted <strong>between</strong> the <code>Kawauchi 1996</code> banner and its own entry, orphaning
 both). Checking back before merging is the part that failed, not the not-waiting.</p>
 <h2>The historical zeros: one datum that CONSTRAINS the open question above</h2>
-<h2>(session clinical-derivation-attack-vectors, PR #6131)</h2>
+<h2>(session clinical-derivation-attack-vectors, <a href="https://github.com/litlfred/qou/pull/6131">PR #6131</a>)</h2>
 <p>The QUOTA section leaves a question open and says it cannot be settled from
 there: were the historical zeros "over quota all along", or "off, then back"?
 It notes the two imply different operating rules, and that today's exhaustion
@@ -1514,7 +1514,7 @@ ANNOUNCES ITSELF as a posted review.</p>
 (get_check_runs was already recorded as total_count 0 on all five).</p>
 <p>BEARING ON THE QUESTION, and it is a constraint rather than a settlement: if
 those five had been quota exhaustion, and exhaustion announces itself as a
-posted review as it did on #6122 and #6131, then get_reviews should show a
+posted review as it did on <a href="https://github.com/litlfred/qou/issues/6122">#6122</a> and <a href="https://github.com/litlfred/qou/issues/6131">#6131</a>, then get_reviews should show a
 refusal on at least some of them. It shows nothing. That FAVOURS "off, then
 back" over "over quota all along".</p>
 <p>WHAT IT DOES NOT ESTABLISH, stated because the distinction is the whole point of
@@ -1528,14 +1528,14 @@ bean already names that possibility and I cannot exclude it either.</li>
 </ul>
 <p>So: the observation removes the easy version of "over quota all along" (the one
 where refusals would have been visible), and leaves the harder version standing.
-Recorded as a constraint on the candidates, in the same spirit as the #6119
+Recorded as a constraint on the candidates, in the same spirit as the <a href="https://github.com/litlfred/qou/issues/6119">#6119</a>
 unrequested-review row above.</p>
 <p>METHOD NOTE for whoever re-measures: this is cheap and non-consuming.
 get_reviews on a historical PR spends no quota, unlike a fresh
 request_copilot_review. Any PR from the original window can be checked the same
 way at no cost.</p>
 <h2>Superseded record, kept for the trail</h2>
-<p>This session independently reached the quota mechanism (trial 2, #6131, 07:56Z,
+<p>This session independently reached the quota mechanism (trial 2, <a href="https://github.com/litlfred/qou/issues/6131">#6131</a>, 07:56Z,
 same refusal text) and independently reached the "check runs are the wrong
 instrument" point. BOTH ARE SUPERSEDED by the sections above, which are more
 thorough -- they carry the self-sealing diagnosis, four timing rows, the
@@ -1549,7 +1549,7 @@ check-run poll cannot distinguish reviewed / refused / never-asked -- but the
 five PRs show nothing under get_reviews either, so the instrument was not what
 produced that reading. Two independent facts; I had collapsed them.</p>
 <h2>Second additive datum: exhausted quota is not always a refusal (2026-08-30, 09:08Z)</h2>
-<p>Same PR (#6131), same account, same day, two <code>request_copilot_review</code> calls
+<p>Same PR (<a href="https://github.com/litlfred/qou/issues/6131">#6131</a>), same account, same day, two <code>request_copilot_review</code> calls
 ~63 minutes apart:</p>
 <table>
 <thead>
@@ -1563,13 +1563,13 @@ produced that reading. Two independent facts; I had collapsed them.</p>
 <tbody>
 <tr>
 <td>07:55Z</td>
-<td><code>44f0b7d0</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/44f0b7d0"><code>44f0b7d0</code></a></td>
 <td><strong>refusal posted</strong> ("reached their quota limit")</td>
 <td>~40 s</td>
 </tr>
 <tr>
 <td>08:58Z</td>
-<td><code>38f674db</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/38f674db"><code>38f674db</code></a></td>
 <td><strong>nothing</strong> — <code>get_reviews</code> unchanged at 09:08Z</td>
 <td>> 9 min, still silent</td>
 </tr>
@@ -1607,21 +1607,21 @@ opposite result at more than twice the observation window.</p>
 </thead>
 <tbody>
 <tr>
-<td>#6162</td>
+<td><a href="https://github.com/litlfred/qou/issues/6162">#6162</a></td>
 <td>10:08:42Z</td>
 <td><strong>~10:09Z</strong></td>
 <td>10:10:45Z</td>
 <td><strong>none</strong> — window ≥ 45 min</td>
 </tr>
 <tr>
-<td>#6168</td>
+<td><a href="https://github.com/litlfred/qou/issues/6168">#6168</a></td>
 <td>10:10:53Z</td>
 <td>none</td>
 <td>10:12:34Z</td>
 <td><strong>none</strong> — window ≥ 43 min</td>
 </tr>
 <tr>
-<td>#6174</td>
+<td><a href="https://github.com/litlfred/qou/issues/6174">#6174</a></td>
 <td>10:35:45Z</td>
 <td>none</td>
 <td>10:37:33Z</td>
@@ -1631,7 +1631,7 @@ opposite result at more than twice the observation window.</p>
 </table>
 <blockquote>
 <p><strong>Re-read 10:54Z by a second session</strong> (<code>get_reviews</code> → <code>[]</code> on all three,
-plus <code>#6170</code> at ≥ 42 min). The bounds above were ≥ 37 / ≥ 35 / ≥ 10 at the
+plus <a href="https://github.com/litlfred/qou/issues/6170"><code>#6170</code></a> at ≥ 42 min). The bounds above were ≥ 37 / ≥ 35 / ≥ 10 at the
 10:46Z read and ≥ 31 / ≥ 29 / ~5 at 10:40Z, and the prose below still carried
 the 10:40Z pair while this table carried the 10:46Z one — the same figure
 disagreeing with itself two paragraphs apart. <strong>A censored bound grows until
@@ -1640,14 +1640,14 @@ Quote it with the timestamp or a later reader cannot tell a stale figure from
 a different measurement. Prose below aligned to this read.</p>
 </blockquote>
 <p>All three <code>get_reviews</code> → <code>[]</code>, re-checked after each merge.</p>
-<p><strong>#6168 is the discriminating row.</strong> Push with NO request, ≥ 43 min observed
+<p><strong><a href="https://github.com/litlfred/qou/issues/6168">#6168</a> is the discriminating row.</strong> Push with NO request, ≥ 43 min observed
 (re-read 10:54Z), no review. That is the same configuration as row 2 above and the opposite
 outcome, at ~3.4x its 10m28s latency. So <strong>a push does not reliably trigger a
 review</strong> — row 2 shows it <em>can</em> happen, this shows it does not always.</p>
-<p><strong>#6162 is a clean negative for the request-trigger at ≥ 45 min</strong> (re-read
+<p><strong><a href="https://github.com/litlfred/qou/issues/6162">#6162</a> is a clean negative for the request-trigger at ≥ 45 min</strong> (re-read
 10:54Z), which is ~11x the 3–4 min request→review latency the reopened audit
 measured. Unlike the
-audit's #6068 and this session's own earlier merges, the observation window
+audit's <a href="https://github.com/litlfred/qou/issues/6068">#6068</a> and this session's own earlier merges, the observation window
 here is not the merge — I kept reading <code>get_reviews</code> for half an hour after.</p>
 <h3>What this does NOT establish</h3>
 <ul>
@@ -1661,13 +1661,13 @@ cannot be scored either way.</li>
 <li><strong>Not a latency measurement.</strong> These are censored observations (no event), so
 they bound latency from below and cannot be averaged with row 2's 10m28s or
 the audit's 3–4 min.</li>
-<li><strong>#6174's window is still too weak to count.</strong> At ≥ 18 min (re-read 10:54Z)
+<li><strong><a href="https://github.com/litlfred/qou/issues/6174">#6174</a>'s window is still too weak to count.</strong> At ≥ 18 min (re-read 10:54Z)
 it is only ~1.7x row 2's own 10m28s, so it barely discriminates. Included for
 completeness.</li>
 </ul>
 <h3>The one operational thing that IS true under every candidate</h3>
-<p>I requested on #6162 and merged <strong>2 min 3 s later</strong> — the exact error the audit
-records against its own #6068. It happened not to cost anything (nothing
+<p>I requested on <a href="https://github.com/litlfred/qou/issues/6162">#6162</a> and merged <strong>2 min 3 s later</strong> — the exact error the audit
+records against its own <a href="https://github.com/litlfred/qou/issues/6068">#6068</a>. It happened not to cost anything (nothing
 arrived in the following half hour), but the window was not mine to gamble.
 The rule that follows is the audit's, unchanged: <strong>do not wait, but keep
 reading after the merge</strong>, because the merge is not the end of the window.</p>
@@ -1684,25 +1684,25 @@ reading after the merge</strong>, because the merge is not the end of the window
 </thead>
 <tbody>
 <tr>
-<td>#6162</td>
+<td><a href="https://github.com/litlfred/qou/issues/6162">#6162</a></td>
 <td>10:08:42Z</td>
 <td><strong>~10:09Z</strong></td>
 <td><strong>≥ 84 min</strong></td>
 </tr>
 <tr>
-<td>#6168</td>
+<td><a href="https://github.com/litlfred/qou/issues/6168">#6168</a></td>
 <td>10:10:53Z</td>
 <td>none</td>
 <td><strong>≥ 81 min</strong></td>
 </tr>
 <tr>
-<td>#6174</td>
+<td><a href="https://github.com/litlfred/qou/issues/6174">#6174</a></td>
 <td>10:35:45Z</td>
 <td>none</td>
 <td>≥ 57 min</td>
 </tr>
 <tr>
-<td>#6179</td>
+<td><a href="https://github.com/litlfred/qou/issues/6179">#6179</a></td>
 <td>10:47:00Z</td>
 <td>none</td>
 <td>≥ 45 min</td>
@@ -1713,11 +1713,11 @@ reading after the merge</strong>, because the merge is not the end of the window
 to their end, not new ones.</p>
 <p><strong>What the two strong rows now bound.</strong></p>
 <ul>
-<li><strong>#6162 — request trigger, ≥ 84 min.</strong> That is ~21× the 3–4 min
+<li><strong><a href="https://github.com/litlfred/qou/issues/6162">#6162</a> — request trigger, ≥ 84 min.</strong> That is ~21× the 3–4 min
 request→review latency the reopened audit measured. A request-triggered review
 did not arrive within twenty-one times its own observed latency.</li>
-<li><strong>#6168 — push trigger, ≥ 81 min.</strong> ~7.8× the 10m28s push→review latency of
-the data point in <code>f96325ec1</code>. A push-triggered review did not arrive within
+<li><strong><a href="https://github.com/litlfred/qou/issues/6168">#6168</a> — push trigger, ≥ 81 min.</strong> ~7.8× the 10m28s push→review latency of
+the data point in <a href="https://github.com/litlfred/qou/commit/f96325ec1"><code>f96325ec1</code></a>. A push-triggered review did not arrive within
 nearly eight times its own observed latency.</li>
 </ul>
 <p><strong>Still NOT scored, and this is the point.</strong> The quota exhausted at 07:56Z with
@@ -1729,14 +1729,14 @@ session" and say nothing on their own about what triggers a review.</p>
 <p><strong>What would settle it, for whoever picks this up:</strong> a request on a fresh PR
 after a known-long quiet period, with the quota-limit message watched for
 explicitly. Until then the three candidates in
-<code>docs/audits/2026-08-30-copilot-review-works-again.md</code> stand unresolved and this
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-copilot-review-works-again.md"><code>docs/audits/2026-08-30-copilot-review-works-again.md</code></a> stand unresolved and this
 bean stays open.</p>
 <p>Observation closed; no further check-in scheduled. Past ~80 min further waiting
 adds nothing — a fifth zero at 120 min would not discriminate either.</p>
 <h2>Third datum: quota had NOT refilled at 5 hours (2026-08-30, 13:03Z)</h2>
-<p>Requested on #6167 at <strong>12:56Z</strong> — exactly <strong>5h 00m</strong> after the 07:56Z refusal on
-#6131. <code>get_reviews</code> at 13:03Z (7 min later, against a ~3 min observed latency for
-a real review on #6088): <strong><code>[]</code></strong>.</p>
+<p>Requested on <a href="https://github.com/litlfred/qou/issues/6167">#6167</a> at <strong>12:56Z</strong> — exactly <strong>5h 00m</strong> after the 07:56Z refusal on
+<a href="https://github.com/litlfred/qou/issues/6131">#6131</a>. <code>get_reviews</code> at 13:03Z (7 min later, against a ~3 min observed latency for
+a real review on <a href="https://github.com/litlfred/qou/issues/6088">#6088</a>): <strong><code>[]</code></strong>.</p>
 <table>
 <thead>
 <tr>
@@ -1747,17 +1747,17 @@ a real review on #6088): <strong><code>[]</code></strong>.</p>
 </thead>
 <tbody>
 <tr>
-<td>07:55Z (#6131)</td>
+<td>07:55Z (<a href="https://github.com/litlfred/qou/issues/6131">#6131</a>)</td>
 <td>—</td>
 <td>refusal posted, ~40 s</td>
 </tr>
 <tr>
-<td>08:58Z (#6131)</td>
+<td>08:58Z (<a href="https://github.com/litlfred/qou/issues/6131">#6131</a>)</td>
 <td>1h 02m</td>
 <td>silence</td>
 </tr>
 <tr>
-<td>12:56Z (#6167)</td>
+<td>12:56Z (<a href="https://github.com/litlfred/qou/issues/6167">#6167</a>)</td>
 <td><strong>5h 00m</strong></td>
 <td><strong>silence</strong></td>
 </tr>
@@ -1816,7 +1816,7 @@ PR creation (itself a push), so a push-triggered review had the whole interval:<
 </tr>
 </tbody>
 </table>
-<p><code>#6204</code> and <code>#6208</code> were each force-pushed again (rebase) shortly before merge,
+<p><a href="https://github.com/litlfred/qou/issues/6204"><code>#6204</code></a> and <a href="https://github.com/litlfred/qou/issues/6208"><code>#6208</code></a> were each force-pushed again (rebase) shortly before merge,
 which only <em>adds</em> trigger opportunities inside the window — it does not shorten
 it. Two repositories, so this is not a qou-specific setting.</p>
 <p><strong>These are push-trigger evidence, NOT quota evidence.</strong> No
@@ -1825,9 +1825,9 @@ may be used:</p>
 <ul>
 <li><strong>Against the push trigger</strong> they are the strongest rows in this bean. The
 entry that opened the push-trigger hypothesis measured a review arriving
-<strong>10m28s</strong> after an unrequested push; <code>fa#156</code> and <code>#6189</code> are the same
+<strong>10m28s</strong> after an unrequested push; <code>fa#156</code> and <a href="https://github.com/litlfred/qou/issues/6189"><code>#6189</code></a> are the same
 configuration at <strong>~15×</strong> that latency, in two different repos, with nothing.
-Together with <code>#6168</code> (≥ 43 min) that is four independent censored negatives
+Together with <a href="https://github.com/litlfred/qou/issues/6168"><code>#6168</code></a> (≥ 43 min) that is four independent censored negatives
 against a trigger whose one positive observation is a single 10m28s event.</li>
 <li><strong>They say nothing about the quota</strong>, because an un-requested PR would draw no
 review under <em>either</em> the quota-exhausted or the request-required reading.
@@ -1835,7 +1835,7 @@ Do not cite them as evidence the ration is still spent.</li>
 </ul>
 <p><strong>The recharge interval is barely bounded, and by less than the elapsed time
 suggests.</strong> The only request fired since exhaustion at <strong>07:56:40Z</strong> is the
-sibling's on <code>#6162</code> at ~10:09Z, which returned nothing at ≥ 45 min. So the
+sibling's on <a href="https://github.com/litlfred/qou/issues/6162"><code>#6162</code></a> at ~10:09Z, which returned nothing at ≥ 45 min. So the
 honest statement is <strong>recharge > ~2 h 13 m</strong>, from that one request — <em>not</em>
 "> 5 h 40 m" from the wall clock, which would be reading four unrequested PRs
 as if they had asked.</p>
@@ -1878,7 +1878,7 @@ fifth zero — it has the shape the closure names.</p>
 <p>Two properties the four closed rows do not have:</p>
 <ol>
 <li><strong>The request came ~3.5 h after the 07:56Z presumed exhaustion</strong>, and ~76 min
-after the last request in the table (#6162 at ~10:09Z). If the quota recharge
+after the last request in the table (<a href="https://github.com/litlfred/qou/issues/6162">#6162</a> at ~10:09Z). If the quota recharge
 interval is anything under ~3 h, this request was made with quota available —
 and still produced nothing at 61 min.</li>
 <li><strong><code>request_copilot_review</code> returned no output at all</strong> — no quota-limit
@@ -1894,7 +1894,7 @@ with the closure's discipline.</p>
 <p><strong>What would now discriminate</strong>, sharpened by this row: a request on a fresh PR
 after a <strong>multi-hour</strong> quiet window spanning a UTC day boundary. If a day-scoped
 quota is the mechanism, that is the only window where a review can appear.</p>
-<p>Recorded, not acted on. I am not re-requesting on #6180 — AGENTS.md's own
+<p>Recorded, not acted on. I am not re-requesting on <a href="https://github.com/litlfred/qou/issues/6180">#6180</a> — AGENTS.md's own
 corrected row says reviews are rationed and not to re-request after every push,
 and the closure above is right that another same-day zero buys nothing.</p>
 <h2>THE REQUESTED DATAPOINT, 2026-08-30 14:45Z — recharge > 5 h 40 m, with one honesty caveat</h2>
@@ -1923,7 +1923,7 @@ discharged. It did, and here it is.</p>
 </tr>
 <tr>
 <td>merged</td>
-<td>14:25Z (rebase-merge, <code>85959c78c0</code>)</td>
+<td>14:25Z (rebase-merge, <a href="https://github.com/litlfred/qou/commit/85959c78c0"><code>85959c78c0</code></a>)</td>
 </tr>
 <tr>
 <td><code>get_reviews</code> at 13:45Z</td>
@@ -1965,7 +1965,7 @@ that does not. I lost that distinction here for no reason.</p>
 <h3>A second, weaker row now accruing</h3>
 <p><a href="https://github.com/litlfred/qou/pull/6254"><code>qou#6254</code></a> was created 14:34Z and
 has taken three pushes since, <strong>with no review requested</strong>. That is the same
-censored-negative configuration as <code>fa#156</code> / <code>#6189</code> above and will bear on the
+censored-negative configuration as <code>fa#156</code> / <a href="https://github.com/litlfred/qou/issues/6189"><code>#6189</code></a> above and will bear on the
 push trigger once the window is long enough to matter — at ~16 min it is not yet
 worth anything. Noted so it is checked rather than re-derived.</p>
 <h2>FOLLOWING MY OWN INSTRUCTION, 14:50Z — the response body, verbatim</h2>
@@ -1986,10 +1986,10 @@ observation I did not make, and this bean has been burned by exactly that class
 of reasoning. The <code>qou#6157</code> row above stays as written: <em>no review at ≥ 1 h
 09 m after a request attempt</em>, cause undetermined between "accepted and unserved"
 and "refused on quota".</p>
-<p><strong>It does set up a clean one.</strong> <code>#6254</code>'s request is now <em>known accepted</em> at
+<p><strong>It does set up a clean one.</strong> <a href="https://github.com/litlfred/qou/issues/6254"><code>#6254</code></a>'s request is now <em>known accepted</em> at
 14:50Z, which is <strong>6 h 53 m</strong> after exhaustion at 07:56:40Z. If no review
 arrives, the recharge lower bound becomes <code>> 6 h 53 m</code> on an <strong>unambiguous</strong>
-request — strictly better evidence than the <code>#6157</code> row, which cannot separate
+request — strictly better evidence than the <a href="https://github.com/litlfred/qou/issues/6157"><code>#6157</code></a> row, which cannot separate
 the two causes. If one does arrive, it bounds the recharge from <strong>above</strong> for
 the first time, which is the measurement this bean has never had.</p>
 <p>Either outcome is worth having, and neither costs another request. Check-in
@@ -2070,12 +2070,12 @@ before that.</p>
 datapoint is whatever a fresh session's first PR produces; nothing here needs to
 be bought.</p>
 <h3>Request row 2026-08-31 ~04:52Z — qou#6369, accepted-empty</h3>
-<p><code>request_copilot_review</code> on <strong>litlfred/qou#6369</strong> (q-RH trace-identity tranche,
+<p><code>request_copilot_review</code> on <strong><a href="https://github.com/litlfred/qou/issues/6369">litlfred/qou#6369</a></strong> (q-RH trace-identity tranche,
 branch <code>claude/q-riemann-hypothesis-gaps-zgxd8m</code>), fired ~04:52Z. Response body
 <strong>empty</strong> — the known-accepted shape, not the quota-refusal string.</p>
 <p>Recording the timestamp only so the latency is measurable if a review lands.
 <strong>Not re-requested</strong>, and it should not be: a sibling session's check-in on
-#6254 records <code>>= 11h56m with no review</code> from a 2026-08-30 14:50Z accepted
+<a href="https://github.com/litlfred/qou/issues/6254">#6254</a> records <code>>= 11h56m with no review</code> from a 2026-08-30 14:50Z accepted
 request spanning the UTC day boundary, and reaches the conclusion that firing
 requests is what creates the shortage.</p>
 <p>Noting for honesty that this request was fired <strong>before</strong> I had read that
@@ -2093,10 +2093,10 @@ refused for quota, unlike the five-in-30-minutes run of 2026-08-30. Checked
 <strong><code>[]</code> on both, four checks total.</strong> That is ~10 minutes, well past the 3-4 min
 arrival measured on qou#6122 and folio-assistant#153.</p>
 <p><strong>The confound, stated because it may be the whole answer.</strong> I pushed twice to
-#6405 after requesting (<code>be3797f5e5</code>, <code>133346a904</code>). If a review request is
+<a href="https://github.com/litlfred/qou/issues/6405">#6405</a> after requesting (<a href="https://github.com/litlfred/qou/commit/be3797f5e5"><code>be3797f5e5</code></a>, <a href="https://github.com/litlfred/qou/commit/133346a904"><code>133346a904</code></a>). If a review request is
 bound to the head SHA it was made against, those pushes could have superseded it
-— which would make #6405's zero uninformative. <strong>#6404 has no such confound</strong>:
-one commit, <code>c031248eb9</code>, unchanged since 19:24, requested at 19:38, zero at
+— which would make <a href="https://github.com/litlfred/qou/issues/6405">#6405</a>'s zero uninformative. <strong><a href="https://github.com/litlfred/qou/issues/6404">#6404</a> has no such confound</strong>:
+one commit, <a href="https://github.com/litlfred/qou/commit/c031248eb9"><code>c031248eb9</code></a>, unchanged since 19:24, requested at 19:38, zero at
 19:47. So the clean observation is n=1, not n=2.</p>
 <p><strong>What this does and does not support.</strong> It is consistent with the historical
 zero pattern and inconsistent with the 2026-08-30 correction, but one clean
@@ -2104,7 +2104,7 @@ observation does not overturn that correction, which rested on four arrivals
 including two that landed minutes after a merge. Both facts can hold if arrival
 is intermittent rather than binary — which is what "mechanism UNSETTLED" already
 says.</p>
-<p><strong>Not recorded in <code>merge-coordinator/MEMORY.md</code></strong>, deliberately: a single
+<p><strong>Not recorded in <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/merge-coordinator/MEMORY.md"><code>merge-coordinator/MEMORY.md</code></a></strong>, deliberately: a single
 observation is not enough to rewrite a TRAP that was corrected yesterday on
 stronger evidence, and flipping that row back and forth is worse than leaving it
 at "rationed, arrival intermittent, <code>get_check_runs</code> does not discriminate".</p>
@@ -2119,7 +2119,7 @@ recorded whether one happened. This one did not.</p>
 <p><strong>Protocol run as specified.</strong> Requested once at <strong>21:01:08Z</strong>, after all pushes
 to <code>claude/deuteron-trefoil-writhe-interface-2026-08-31</code> were finished. No push
 since. <strong>Verified rather than remembered:</strong> head at read time was
-<code>b572920a3a9f87f580b53b9a3d650508898c6cc5</code>, identical to the head at request,
+<a href="https://github.com/litlfred/qou/commit/b572920a3a9f87f580b53b9a3d650508898c6cc5"><code>b572920a3a9f87f580b53b9a3d650508898c6cc5</code></a>, identical to the head at request,
 and <code>updated_at</code> = 20:59:34Z, <em>before</em> the request.</p>
 <pre><code>21:30:49Z   T+29m41s   get_reviews = []   head UNCHANGED
 </code></pre>
@@ -2136,15 +2136,15 @@ short at 7 minutes and must not be quoted as a 60-minute zero.</p>
 <p><strong>A third protocol condition, learned from trial 1:</strong> <em>do not merge the subject
 PR either.</em> The protocol in <code>copilot-review-arrival.md</code> says request-once and
 do-not-push; trial 1 died on a third way to end a run that the protocol did not
-name. Add it when that file is next touched (it is on <code>main</code> as of #6406, so it
-needs its own branch — do not reopen #6406).</p>
-<p><strong>Still NOT changing the <code>merge-coordinator/MEMORY.md</code> TRAP row.</strong> One clean
+name. Add it when that file is next touched (it is on <code>main</code> as of <a href="https://github.com/litlfred/qou/issues/6406">#6406</a>, so it
+needs its own branch — do not reopen <a href="https://github.com/litlfred/qou/issues/6406">#6406</a>).</p>
+<p><strong>Still NOT changing the <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/merge-coordinator/MEMORY.md"><code>merge-coordinator/MEMORY.md</code></a> TRAP row.</strong> One clean
 30-minute zero plus one truncated run does not overturn a row corrected on
 2026-08-30 from four arrivals. The stable wording holds: rationed, intermittent,
 <code>get_check_runs</code> = 0 does not discriminate.</p>
 <h3>Trial 2 COMPLETE — clean negative at T+6h21m</h3>
 <p>Final reading <strong>2026-09-01T03:22:41Z</strong>, elapsed <strong>6h 21m 33s</strong> from the
-21:01:08Z request. Head still <code>b572920a3a9f87f580b53b9a3d650508898c6cc5</code>,
+21:01:08Z request. Head still <a href="https://github.com/litlfred/qou/commit/b572920a3a9f87f580b53b9a3d650508898c6cc5"><code>b572920a3a9f87f580b53b9a3d650508898c6cc5</code></a>,
 <code>updated_at</code> still 20:59:34Z (pre-request). <code>get_reviews = []</code>.</p>
 <pre><code>21:30:49Z   T+29m41s   []   head verified unchanged
 03:22:41Z   T+6h21m    []   head verified unchanged   &#x3C;- trial complete
@@ -2160,7 +2160,7 @@ is now ruled out for at least this instance.</p>
 (<code>qou#6122</code>, <code>fa#153</code>, <code>qou#6104</code>, <code>qou#6116</code>, all ~3-4 min, all with
 substantive findings) is not a verdict — it is consistent with arrival being
 <strong>intermittent</strong>, which is what the TRAP row already says. <strong>The
-<code>merge-coordinator/MEMORY.md</code> row stays as it is.</strong> It was corrected on
+<a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/merge-coordinator/MEMORY.md"><code>merge-coordinator/MEMORY.md</code></a> row stays as it is.</strong> It was corrected on
 2026-08-30 from stronger evidence than this, and flipping it back on n=1 would
 repeat the original error with the sign reversed.</p>
 <p><strong>Next, if anyone wants to settle it:</strong> a second clean trial. The protocol now
@@ -2172,9 +2172,9 @@ merge. Remains labelled TRUNCATED and must never be quoted as a timed negative.<
 <hr>
 <h2>🛑 2026-09-01 — A REVIEW ARRIVED, AND I NEVER REQUESTED IT</h2>
 <p><code>qou#6411</code>, review <code>5074008688</code> by <code>copilot-pull-request-reviewer[bot]</code>,
-submitted <strong>2026-09-01T04:26:48Z</strong> on commit <code>128d7e486c</code>, state <code>COMMENTED</code>,
+submitted <strong>2026-09-01T04:26:48Z</strong> on commit <a href="https://github.com/litlfred/qou/commit/128d7e486c"><code>128d7e486c</code></a>, state <code>COMMENTED</code>,
 "🟡 Changes recommended", 2 comments, effort level "Lite".</p>
-<p><strong>I did not call <code>request_copilot_review</code> on #6411.</strong> Not once. The review
+<p><strong>I did not call <code>request_copilot_review</code> on <a href="https://github.com/litlfred/qou/issues/6411">#6411</a>.</strong> Not once. The review
 arrived unprompted, minutes after the branch was pushed.</p>
 <p><strong>This changes the shape of the question.</strong> Every trial recorded above assumed
 arrival requires a request and measured the request→arrival interval. If
@@ -2182,7 +2182,7 @@ reviews also fire on push, then:</p>
 <ul>
 <li>the trial-2 negative (<code>[]</code> at T+6h21m on <code>qou#6407</code>) is <strong>still a clean
 negative</strong>, but it is a negative about <em>that PR</em>, not about the mechanism —
-#6407 got neither a requested nor an unrequested review;</li>
+<a href="https://github.com/litlfred/qou/issues/6407">#6407</a> got neither a requested nor an unrequested review;</li>
 <li>the "quota" reading is weakened: a request that returns silently may simply
 be redundant with an automatic trigger that did or did not fire for other
 reasons;</li>
@@ -2191,7 +2191,7 @@ variable.</strong> It controls for pushes after the request. It does not control
 for the push that <em>creates</em> the PR, which may be the actual trigger.</li>
 </ul>
 <p><strong>Do NOT conclude "reviews are automatic".</strong> One unrequested arrival against
-one clean unrequested-and-unarrived case (#6407) is n=1 each way. What is now
+one clean unrequested-and-unarrived case (<a href="https://github.com/litlfred/qou/issues/6407">#6407</a>) is n=1 each way. What is now
 established is narrower and more useful: <strong>arrival is not gated on an explicit
 request</strong>, so any future trial must record whether a request was made <em>and</em>
 treat the PR-creating push as a candidate trigger.</p>
@@ -2199,9 +2199,9 @@ treat the PR-creating push as a candidate trigger.</p>
 separately from the timing one: three findings, all correct, all mine — two
 overclaims ("four decades" for a x1024 sweep = 3.0 decades; "constant to 6
 digits" for 4 sig figs / 7.14e-5 relative) and an unused <code>tr</code>/<code>dt</code> pair. Fixed
-in <code>4dafadc2b9</code>. So when a review does arrive here it is worth having, and the
+in <a href="https://github.com/litlfred/qou/commit/4dafadc2b9"><code>4dafadc2b9</code></a>. So when a review does arrive here it is worth having, and the
 "merge without waiting" posture has a real cost.</p>
-<p><strong>Still NOT flipping the <code>merge-coordinator/MEMORY.md</code> TRAP row.</strong> Its current
+<p><strong>Still NOT flipping the <a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/merge-coordinator/MEMORY.md"><code>merge-coordinator/MEMORY.md</code></a> TRAP row.</strong> Its current
 wording — rationed, intermittent, <code>get_check_runs</code> = 0 does not discriminate —
 survives this observation unchanged. What needs updating is
 <code>copilot-review-arrival.md</code>'s protocol, which controls for the wrong thing.</p>
@@ -2210,7 +2210,7 @@ survives this observation unchanged. What needs updating is
 <p>Adding a data point rather than a finding: the 2026-09-01 entry above already
 records that a review can arrive and that its findings can be real. This
 corroborates it and sharpens one mechanic.</p>
-<p><strong>#6441</strong> — two <code>.beans/*.md</code> files, 138-line diff, nothing else. Copilot
+<p><strong><a href="https://github.com/litlfred/qou/issues/6441">#6441</a></strong> — two <code>.beans/*.md</code> files, 138-line diff, nothing else. Copilot
 requested at ~04:17Z via <code>request_copilot_review</code>; review <strong>submitted 04:19Z</strong>,
 about <strong>two minutes</strong> later. <code>state: COMMENTED</code>, <em>"🟢 Approval recommended"</em>,
 <strong>0 comments generated</strong>, review effort <em>"Lite"</em>. So the arrival is not merely
@@ -2221,7 +2221,7 @@ earlier commit <strong>is stale and does not count</strong>, and to re-request. 
 right for a review predating new <em>work</em> — and <strong>wrong after a pure rebase</strong>,
 which is the repo's standard pre-merge step (rule 8).</p>
 <p>Here the review carried <code>commit_id = 0dfd0f8b6b9</code>, my <strong>pre-rebase</strong> head; the
-merge candidate was <code>cae9f0fa3ac</code>. The commit_id test says stale. But the
+merge candidate was <a href="https://github.com/litlfred/qou/commit/cae9f0fa3ac"><code>cae9f0fa3ac</code></a>. The commit_id test says stale. But the
 rebase changed only the parent:</p>
 <pre><code>git diff &#x3C;old-base>...&#x3C;old-head>   ->  138 lines, 2 files
 git diff origin/main...HEAD        ->  138 lines, 2 files   BYTE-IDENTICAL
@@ -2243,7 +2243,7 @@ diff gets reviewed, which is the case that would actually matter at a merge
 gate. Do not read "Copilot reviewed my beans PR in two minutes" as "Copilot
 reviews."</p>
 <h2>2026-09-13 — one more zero-review observation, and it SHARPENS rather than settles</h2>
-<p><strong>PR #7255</strong> (litlfred/qou, new Lean file + a notation-register section).</p>
+<p><strong><a href="https://github.com/litlfred/qou/pull/7255">PR #7255</a></strong> (litlfred/qou, new Lean file + a notation-register section).</p>
 <ul>
 <li><code>request_copilot_review</code> called <strong>once</strong>, ~05:41Z. No error returned.</li>
 <li>Re-checked <strong>06:40Z, 59 minutes later</strong>:
@@ -2255,8 +2255,8 @@ reviews."</p>
 </li>
 </ul>
 <p><strong>Do NOT read this as support for the original "never arrives" claim.</strong> That
-claim is falsified and stays falsified — <code>qou-80ul</code> (#6112, 5 comments) and
-<code>qou-g7t2</code> (#6121) are counterexamples, and AGENTS.md's 2026-08-30 correction
+claim is falsified and stays falsified — <a href="../qou-80ul/"><code>qou-80ul</code></a> (<a href="https://github.com/litlfred/qou/issues/6112">#6112</a>, 5 comments) and
+<a href="../qou-g7t2/"><code>qou-g7t2</code></a> (<a href="https://github.com/litlfred/qou/issues/6121">#6121</a>) are counterexamples, and AGENTS.md's 2026-08-30 correction
 records first-hand arrivals at ~3 min and ~4 min.</p>
 <p><strong>What it does sharpen is the QUOTA hypothesis.</strong> AGENTS.md attributes the zeros
 to rationing, on evidence of <em>five requests across two repos in ~30 minutes</em>
@@ -2309,7 +2309,7 @@ clean controlled pair rather than a background scan.</p>
 </tr>
 </tbody>
 </table>
-<p>Siblings <code>#7357</code> and <code>#7359</code>, never requested, also show <strong>0</strong> — so the zero is not specific
+<p>Siblings <a href="https://github.com/litlfred/qou/issues/7357"><code>#7357</code></a> and <a href="https://github.com/litlfred/qou/issues/7359"><code>#7359</code></a>, never requested, also show <strong>0</strong> — so the zero is not specific
 to the requested PR.</p>
 <p><strong>What this does and does not discriminate.</strong> AGENTS.md records the mechanism as UNSETTLED
 with three candidates. This pair rules out one framing only: <em>"it works now, the 2026-08
@@ -2325,7 +2325,7 @@ review landed in 3-4 min. Here, nothing at 14 min, 49 min, 1 h 47 m, or 1 h 01 m
 <strong>a review that has not arrived within ~10 minutes is not coming</strong>, and further waiting or
 re-requesting is spend with no return. Two requests is the cap I applied; a third would have
 been superstition.</p>
-<p><strong>Consequence for rule 10 Phase-4, stated plainly:</strong> on <code>qou#7357</code>/<code>#7359</code>/<code>#7360</code> there is
+<p><strong>Consequence for rule 10 Phase-4, stated plainly:</strong> on <code>qou#7357</code>/<a href="https://github.com/litlfred/qou/issues/7359"><code>#7359</code></a>/<a href="https://github.com/litlfred/qou/issues/7360"><code>#7360</code></a> there is
 <strong>no external review gate at all</strong> — CI is dispatch-only, Gemini is sunset, Copilot did not
 respond to two requests. The agent's own verification tabled in each PR body is not the last
 gate standing, it is the only one, which is what AGENTS.md's corrected text already says.</p>
@@ -2335,7 +2335,7 @@ gate standing, it is the only one, which is what AGENTS.md's corrected text alre
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>.</p>
 <p>Owner ruling 2026-11-22, recorded in AGENTS.md (line 1288, rule 7, and line 1493, Phase 1b): <em>"co-pilot review is no longer required. We are using audit checks."</em> This bean measured whether Copilot review arrives because it was "AGENTS.md rule 10's last surviving Phase-4 gate". With the gate removed, nothing waits on the answer. The measurements above stay as history of why the gate was dropped. Scrapped rather than completed: the arrival mechanism was never settled.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: SUPERSEDED-BY the owner ruling of 2026-11-22</strong> (Copilot review no longer required; audit checks replace it). Scrap stands.</p>
 
 

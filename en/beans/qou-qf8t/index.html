@@ -1221,7 +1221,7 @@ class carries the block's own conclusion as a field"</em> (read out ONE field);
 sanctioned is <em>"carry the two directions of an iff as hypotheses, derive it by
 <code>Iff.intro</code>"</em> (compose TWO OR MORE). So the count of distinct local field
 projections should discriminate.</p>
-<p>Measured, same 297 theorems / 18 modules / 29 ledger verdicts as <code>qou-eqt3</code>:</p>
+<p>Measured, same 297 theorems / 18 modules / 29 ledger verdicts as <a href="../qou-eqt3/"><code>qou-eqt3</code></a>:</p>
 <pre><code>legit   (false alarm)  n=11   1 projection × 11   — ALL of them
 genuine (real defect)  n=18   1 ×15,  2 ×1,  5 ×2
 </code></pre>
@@ -1249,12 +1249,12 @@ the proof introduces no term of its own. Not attempted here; NOT known to work.<
 their refutations in the docstrings, marked DO NOT THRESHOLD, so neither is
 rebuilt by an agent who reads a bean and not the code.</p>
 <h2>Candidate 3 was ALREADY IMPLEMENTED — my "not attempted" was a corpus-grep failure</h2>
-<p>I wrote in the kernel docstring and in PR #6195 that the direct semantic check
+<p>I wrote in the kernel docstring and in <a href="https://github.com/litlfred/qou/pull/6195">PR #6195</a> that the direct semantic check
 was "not attempted here". I did not grep before saying so, in a PR about
 measurement discipline. It is attempted:
 <a href="scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a>
 <strong>Rule 2</strong> — <em>"the proof projects a class field whose DECLARED TYPE is the
-conclusion"</em> — matching <code>norm(ftype) == conclusion</code>, in the tree since <code>qou-q407</code>.</p>
+conclusion"</em> — matching <code>norm(ftype) == conclusion</code>, in the tree since <a href="../qou-q407/"><code>qou-q407</code></a>.</p>
 <p>It is the <code>isDefEq fieldType conclusion</code> variant I had already ruled out on the
 grounds that <code>q_hecke_eigenvalue</code> projects <code>∀ a b, a.sp = b.sp → … → a = b</code> and
 applies it, so the types differ while the declaration is degenerate. <strong>Measured

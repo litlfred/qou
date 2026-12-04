@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T18:27:14Z">2026-09-07 18:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:26Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Decision-frame §5 avenue 1. Derived E₀ = m_e/(q₀(q₀−1)) = 4.186 MeV vs best single scale 11.119 MeV (2.656×). E₀·|ln z| = 2.0507 MeV is the Markov-weight rendering (§7.1). Queued behind qou-qve5 — the shape residual is 22.7× the scale freedom, so shape first.</p>
-<h2>2026-09-08 — dispatched (front <code>e0-scale</code>, session qou-vyvt): enumerated, formalized, measured. NOT derived; stays open.</h2>
+<p>Decision-frame §5 avenue 1. Derived E₀ = m_e/(q₀(q₀−1)) = 4.186 MeV vs best single scale 11.119 MeV (2.656×). E₀·|ln z| = 2.0507 MeV is the Markov-weight rendering (§7.1). Queued behind <a href="../qou-qve5/">qou-qve5</a> — the shape residual is 22.7× the scale freedom, so shape first.</p>
+<h2>2026-09-08 — dispatched (front <code>e0-scale</code>, session <a href="../qou-vyvt/">qou-vyvt</a>): enumerated, formalized, measured. NOT derived; stays open.</h2>
 <p>Branch <code>claude/binding-e0-scale-derivation-2026-09-08</code>. Producer
-<code>computations/qbeta/qbeta_e0_scale_candidates_probe.py</code> (15/15, proton pin
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_e0_scale_candidates_probe.py"><code>computations/qbeta/qbeta_e0_scale_candidates_probe.py</code></a> (15/15, proton pin
 <code>Q_50_DIGIT_STR</code>, 70 dps, AME parsed <code>parse_float=str</code>), witness
 <code>qbeta-e0-scale-candidates.witness.json</code>. Lean
 <code>QOU/Hecke/BindingScaleCandidates.lean</code>, 15 decls, sorry-free,
@@ -1233,10 +1233,10 @@ exit 0 against the restored Mathlib cache.</p>
 <p><code>2.656</code> / <code>11.119</code> / <code>4.1859</code> / <code>4.2274</code> / "volume-energy conversion" across
 docs/audits, content/, computations/, docs/coordination, .beans, library
 INDEX.md (641 rows / 662 dirs), library/<em>/sections and library/</em>/ocr. The
-scale question is worked in <code>qou-59j5</code> (completed, with the 2026-08-31
-"E_0 is NOT derivable" addendum and the LP-dual negative), <code>qou-2pnv</code>,
-<code>qou-qkbp</code> (derived form + tower ruling), <code>qou-xf14</code> (loop value pinned),
-<code>qou-q7ga</code>. Library: no source on a volume->energy conversion in either tier.
+scale question is worked in <a href="../qou-59j5/"><code>qou-59j5</code></a> (completed, with the 2026-08-31
+"E_0 is NOT derivable" addendum and the LP-dual negative), <a href="../qou-2pnv/"><code>qou-2pnv</code></a>,
+<a href="../qou-qkbp/"><code>qou-qkbp</code></a> (derived form + tower ruling), <a href="../qou-xf14/"><code>qou-xf14</code></a> (loop value pinned),
+<a href="../qou-q7ga/"><code>qou-q7ga</code></a>. Library: no source on a volume->energy conversion in either tier.
 Nothing new was found that closes it; everything below builds on those.</p>
 <h3>1. The candidate table (proton pin, 70 dps; last column DIAGNOSTIC only)</h3>
 <table>
@@ -1281,7 +1281,7 @@ Nothing new was found that closes it; everything below builds on those.</p>
 </tr>
 <tr>
 <td>E0 ln[2]_q</td>
-<td>per strand (qou-xf14)</td>
+<td>per strand (<a href="../qou-xf14/">qou-xf14</a>)</td>
 <td>bond-content</td>
 <td>no</td>
 <td align="right">2.92425</td>
@@ -1290,7 +1290,7 @@ Nothing new was found that closes it; everything below builds on those.</p>
 </tr>
 <tr>
 <td>3 E0 ln[2]_q</td>
-<td>per nucleon, 3 strands (qou-qkbp; mechanism unrealisable qou-0c19)</td>
+<td>per nucleon, 3 strands (<a href="../qou-qkbp/">qou-qkbp</a>; mechanism unrealisable <a href="../qou-0c19/">qou-0c19</a>)</td>
 <td>bond-content</td>
 <td>no</td>
 <td align="right">8.77274</td>
@@ -1335,7 +1335,7 @@ Nothing new was found that closes it; everything below builds on those.</p>
 </tr>
 <tr>
 <td>m_e</td>
-<td>bare CAL-1 (qou-59j5 probes; not in E_0_CONVENTIONS)</td>
+<td>bare CAL-1 (<a href="../qou-59j5/">qou-59j5</a> probes; not in E_0_CONVENTIONS)</td>
 <td>ladder-rung</td>
 <td>no</td>
 <td align="right">0.51100</td>
@@ -1413,7 +1413,7 @@ question. The bond-content rows are pruned in Lean: <code>b_pp b_nn = 1/[2]_q^2<
 <code>b_pp = q^2/[2]_q</code>, <code>b_nn = q^-2/[2]_q</code>, <code>L_pp + L_nn = 2 ln[2]_q</code> — so [2]_q,
 z_D, 1/(q^2+1) are INSIDE S and a scale carrying them double-counts. Every
 candidate is m_e x f(q_0): the algebra is dimensionless, ONE anchor is
-unavoidable (qou-qkbp), and "without routing through m_e" can only mean
+unavoidable (<a href="../qou-qkbp/">qou-qkbp</a>), and "without routing through m_e" can only mean
 "which f". The m_mu hbar_q row at 0.94 is exactly the kind of number the
 anti-fit rule forbids landing on; it is listed so it is on record as having no
 carrier.</p>
@@ -1425,7 +1425,7 @@ carrier.</p>
 sum_N hbar_q^{2N}.</li>
 <li><code>fPP_mul_fNN</code>, <code>fPP_eq_sq_div_quantumTwo</code>, <code>fNN_eq_inv_sq_div_quantumTwo</code>,
 <code>fNN_eq_markovZ_sub_heckeH</code> (generic Field), <code>neg_log_fPP_add_neg_log_fNN</code>
-(ℝ): qou-xf14's pinning identity, previously symbolic-probe only.</li>
+(ℝ): <a href="../qou-xf14/">qou-xf14</a>'s pinning identity, previously symbolic-probe only.</li>
 <li><code>sum_sq_sub_decomp</code>, <code>mean_minimises</code>, <code>sum_sq_eq_const_add_shape</code>,
 <code>bestLogScale_eq_mean</code>, <code>bestLogScale_singleton</code> (ℝ, Finset): the
 log-least-squares "best scale" is E_0 exp(mean ln r_i) — exactly the probe's
@@ -1450,7 +1450,7 @@ Ca 1.166, Ni 1.099, Sn 1.088, Pb 1.042 — every chain exceeds the ENTIRE
 derived scale freedom E0_full/E0 = 1.0099 (the threshold is derived, not sized
 to the miss).</li>
 <li>cross-check: under 3·E0_full exactly 1 of 2548 exceeds the bound (4He 1.0758),
-reproducing qou-qkbp.</li>
+reproducing <a href="../qou-qkbp/">qou-qkbp</a>.</li>
 </ul>
 <h3>4. Verdict — scope (a)</h3>
 <p>The 2.656 is a constant to 1.4 % of the squared log-residual, and a constant is
@@ -1461,25 +1461,25 @@ bond-factor content by the scale-invariance lemma. So "is 2.656 a scale
 defect?" cannot be answered at fixed law by any measurement; it is answerable
 only by a DERIVATION of a uniform factor, and the corpus holds none with a
 carrier — the tower gives 1.0099, the strand count 3 has no realisable
-mechanism (qou-0c19), the LP dual is a recorded negative, and every other
+mechanism (<a href="../qou-0c19/">qou-0c19</a>), the LP dual is a recorded negative, and every other
 enumerated quantity is either inside S already or a dimensional combination
 with no block behind it. The fitted 11.119 is exp(mean ln r_i)·E_0, a sample
 statistic of the missing SEMF shape, so no derived constant can be "checked
-against" it until the shape is removed — and #7165 proves no pair-additive
+against" it until the shape is removed — and <a href="https://github.com/litlfred/qou/issues/7165">#7165</a> proves no pair-additive
 bond count removes it. Not (b): no invariant forbids a uniform derived factor;
 none has been found.</p>
 <p>Next honest step (judgement): the uniform factor and the shape are coupled
 through the sample mean, so the scale question is downstream of the shape
-question (qou-qve5 / #7165), not parallel to it. Do not reopen "derive E_0" —
-qou-59j5 already closed that; what would move this bean is a derived
+question (<a href="../qou-qve5/">qou-qve5</a> / <a href="https://github.com/litlfred/qou/issues/7165">#7165</a>), not parallel to it. Do not reopen "derive E_0" —
+<a href="../qou-59j5/">qou-59j5</a> already closed that; what would move this bean is a derived
 per-nucleon multiplicity (the 3, or a replacement) with a realisable
-mechanism, which qou-0c19 excludes for the colour tube.</p>
+mechanism, which <a href="../qou-0c19/">qou-0c19</a> excludes for the colour tube.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 69 Formalization Progress (PR #8293)</h2>
+<h2>Round 69 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8293">PR #8293</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.Hecke.BindingScaleCandidates.fPP_div_fNN_eq_pow_four</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <code>9b139cda51963d9af6817b576a80c90bb2f74d00</code>, Commit 2 / Witness <code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code>, PR <code>litlfred/qou#8293</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/9b139cda51963d9af6817b576a80c90bb2f74d00"><code>9b139cda51963d9af6817b576a80c90bb2f74d00</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/474ee8c61ef5b687f244b6a129aeb23ef9956372"><code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8293"><code>litlfred/qou#8293</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

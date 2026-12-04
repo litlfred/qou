@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T13:45:00Z">2026-08-08 13:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:16Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <p><strong>Scope-(a).</strong> This is about the STATEMENT of one conjecture block. It refutes
 NO ingredient: not Bloch-Wigner <code>D</code>, not the shape parameter <code>z_q</code>, not the
 crossing grading, not the ideal-tetrahedron machinery. Nothing is wired to
-production and <code>computations/canonical_mass.py</code> does not use <code>xi</code> at all.</p>
+production and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> does not use <code>xi</code> at all.</p>
 <h2>The defect</h2>
 <p><a href="../folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.md"><code>crossing-graded-mass-expansion.md</code></a>
 defines the depth scalar <code>xi(q) = D(z_q)/hbar_q^2</code> and closes with:</p>
@@ -1262,20 +1262,20 @@ formula in it.</p>
 <ul>
 <li><a href="../computations/qbeta/xi_classical_limit_probe.py"><code>computations/qbeta/xi_classical_limit_probe.py</code></a>
 — the limit table + <code>q1_exact()</code>, which machine-checks the factorisation
-over <code>fractions.Fraction</code>. PR #4769.</li>
+over <code>fractions.Fraction</code>. <a href="https://github.com/litlfred/qou/pull/4769">PR #4769</a>.</li>
 <li><a href="../computations/qbeta/descartes_lambda_shape_upper_half_plane.py"><code>computations/qbeta/descartes_lambda_shape_upper_half_plane.py</code></a>
-— the sibling probe (PR #4744, merged <code>23a0d5f8</code>) that first flagged
+— the sibling probe (<a href="https://github.com/litlfred/qou/pull/4744">PR #4744</a>, merged <a href="https://github.com/litlfred/qou/commit/23a0d5f8"><code>23a0d5f8</code></a>) that first flagged
 <code>xi = 93.2</code> at the anchor as OBSERVATION 2.</li>
 </ul>
 <h2>History</h2>
-<p>PR #4744 flagged this from the single anchor value <code>xi = 93.2 >> 1</code>. That is
+<p><a href="https://github.com/litlfred/qou/pull/4744">PR #4744</a> flagged this from the single anchor value <code>xi = 93.2 >> 1</code>. That is
 weak on its own — a quantity can be large at <code>q_0</code> and still tend to 0 in the
-named limit — so the finding was strengthened to the limit itself in PR #4769,
+named limit — so the finding was strengthened to the limit itself in <a href="https://github.com/litlfred/qou/pull/4769">PR #4769</a>,
 which is the claim the block actually makes.</p>
-<h2>Progress 2026-11-16 (PR #8187)</h2>
+<h2>Progress 2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8187">PR #8187</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>descartes_cubic_at_q_one_factorization</code>, <code>descartes_quadratic_factor_complete_sq</code>, <code>descartes_cubic_eval_neg_two_thirds</code>, <code>descartes_cross_ratio_eq_I_coords</code>, <code>xi_product_at_zero_hbar</code>, and <code>xi_ne_zero_of_mul_hbar_sq_eq</code> in <code>folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>descartes_cubic_at_q_one_factorization</code>, <code>descartes_quadratic_factor_complete_sq</code>, <code>descartes_cubic_eval_neg_two_thirds</code>, <code>descartes_cross_ratio_eq_I_coords</code>, <code>xi_product_at_zero_hbar</code>, and <code>xi_ne_zero_of_mul_hbar_sq_eq</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean"><code>folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean</code></a> + 80-dps <code>mpmath</code> probe (<a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>, <a href="https://github.com/litlfred/qou/commit/28237151a70df9ecb11495b374e141771a7b4a76"><code>28237151a70df9ecb11495b374e141771a7b4a76</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

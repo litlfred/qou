@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T01:13:43Z">2026-08-11 01:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:47:22Z">2026-10-10 07:47 UTC</time></td></tr>
     </tbody></table>
@@ -1255,8 +1255,8 @@ the four. The sweep cannot fix what it never visits, and it exits reporting
 success.</p>
 <p>This is the same shape of error as the two that came before it, one level out:</p>
 <ul>
-<li>fingerprint list ⇒ finds only <code>n = 3</code> (reopened <code>qou-eea0</code>);</li>
-<li>content tests ⇒ miss derived-value witnesses (<code>qou-8x1l</code>, fourth class);</li>
+<li>fingerprint list ⇒ finds only <code>n = 3</code> (reopened <a href="../qou-eea0/"><code>qou-eea0</code></a>);</li>
+<li>content tests ⇒ miss derived-value witnesses (<a href="../qou-8x1l/"><code>qou-8x1l</code></a>, fourth class);</li>
 <li><strong>read-set queue ⇒ misses producers that are C on their own.</strong></li>
 </ul>
 <p>Each detector was correct about the property it tested and was then used to
@@ -1286,12 +1286,12 @@ rho_k_h3a_{co_casimir,counit_canonical_integral,frobenius_pairing}
 <tr>
 <td><strong>Rust binary</strong></td>
 <td>4</td>
-<td><code>rust-chi-q-via-gp-lossless</code>, <code>matrix-m-chi-q-via-gp</code> — the layer <code>qou-j6il</code> found returning C while its source read D. Do not regenerate before the convention gate reaches the binary.</td>
+<td><code>rust-chi-q-via-gp-lossless</code>, <code>matrix-m-chi-q-via-gp</code> — the layer <a href="../qou-j6il/"><code>qou-j6il</code></a> found returning C while its source read D. Do not regenerate before the convention gate reaches the binary.</td>
 </tr>
 <tr>
 <td>producer in <code>_deprecated/</code></td>
 <td>6</td>
-<td>the <code>y-lambda-*</code> / <code>wenzl-y-lambda-h{9,12}</code> family — <code>qou-8x1l</code> already showed "retire it" is unsafe here, since six live producers read them</td>
+<td>the <code>y-lambda-*</code> / <code>wenzl-y-lambda-h{9,12}</code> family — <a href="../qou-8x1l/"><code>qou-8x1l</code></a> already showed "retire it" is unsafe here, since six live producers read them</td>
 </tr>
 <tr>
 <td>no <code>scriptFile</code> at all</td>
@@ -1414,7 +1414,7 @@ them, then let dependency ordering carry it to the 15 derived. A sweep that
 re-runs everything in place cannot do this and should not be launched again as
 though it could.</p>
 <h2>RE-BASELINED after the convention-D migration landed (2026-08-14)</h2>
-<p>PR #4928 ("Move the corpus to convention D: migrate the y_λ root, fix the run
+<p><a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> ("Move the corpus to convention D: migrate the y_λ root, fix the run
 order, and prove the branching step") landed on <code>main</code>. <strong>It did most of this
 bean's work.</strong> Re-measuring with the same detector rather than trusting the
 numbers above:</p>
@@ -1457,7 +1457,7 @@ numbers above:</p>
 <tr>
 <td><strong>Rust binary</strong></td>
 <td>8</td>
-<td>the whole <code>chi-*-at-q0-50dps-matrix-m</code> family (proton, neutron, deuteron, ³He, ⁴He, ⁵Li, ⁶Li, tritium) → <code>matrix-m-chi-q-via-gp</code>, <code>rust-chi-q-via-gp-lossless</code>, <code>chi_via_rust_lossless.py</code>. <strong>Still do not regenerate</strong>: <code>qou-j6il</code> found this layer returning C while its source read D, so the convention gate must reach the binary first.</td>
+<td>the whole <code>chi-*-at-q0-50dps-matrix-m</code> family (proton, neutron, deuteron, ³He, ⁴He, ⁵Li, ⁶Li, tritium) → <code>matrix-m-chi-q-via-gp</code>, <code>rust-chi-q-via-gp-lossless</code>, <code>chi_via_rust_lossless.py</code>. <strong>Still do not regenerate</strong>: <a href="../qou-j6il/"><code>qou-j6il</code></a> found this layer returning C while its source read D, so the convention gate must reach the binary first.</td>
 </tr>
 <tr>
 <td><strong>Python, actionable</strong></td>
@@ -1477,7 +1477,7 @@ numbers above:</p>
 </tbody>
 </table>
 <h3>What this bean got right, and what it cost</h3>
-<p>The <strong>sequencing</strong> conclusion was right and is what #4928 acted on: fix root
+<p>The <strong>sequencing</strong> conclusion was right and is what <a href="https://github.com/litlfred/qou/issues/4928">#4928</a> acted on: fix root
 producers at the source, then let dependency ordering carry the derived ones.
 A sweep re-running everything in place could not have done it.</p>
 <p>The <strong>numbers</strong> went stale the moment that landed, and they are the part a
@@ -1545,7 +1545,7 @@ Recorded rather than quietly fixed, because the pattern is the finding.</p>
 <h2>The detector warning was actioned; the root is clean (verified 2026-08-14)</h2>
 <p><a href="../docs/audits/2026-08-10-convention-d-ylambda-root-and-derivation.md"><code>docs/audits/2026-08-10-convention-d-ylambda-root-and-derivation.md</code> §2</a>
 warns: <em>"The same blindness should be assumed in
-<code>scripts/convention-c-witness-audit.py</code> — the 'selftest 7/7' canonical
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-witness-audit.py"><code>scripts/convention-c-witness-audit.py</code></a> — the 'selftest 7/7' canonical
 detector — until checked."</em> Checked: it <strong>has</strong> been fixed.
 <code>scan_doc_symbolic</code> now carries two tests (the <code>SQRT_Q</code> spelling marker and
 the defining 3+-row-nonzero-expression property) and its docstring documents
@@ -1599,20 +1599,20 @@ deliberately evaluates the C formula and "fixing" it would be wrong:</p>
 result to record, 1 symbolic re-derivation, and 1 detector-triage. Treating
 them as one mechanical sweep would repeat this bean's founding error at a
 smaller scale.</p>
-<p><strong>Coordinate before editing.</strong> PR #4928's merge message states both sides had
+<p><strong>Coordinate before editing.</strong> <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>'s merge message states both sides had
 already run convention-C campaigns in parallel and converged on the same three
 defects. Check for an in-flight sibling on these five before starting.</p>
 <hr>
-<h2>A fourth class the complement also does not cover: library-level convention change (2026-08-16, qou-47sx)</h2>
+<h2>A fourth class the complement also does not cover: library-level convention change (2026-08-16, <a href="../qou-47sx/">qou-47sx</a>)</h2>
 <p>Branch <code>claude/conv-d-atom-callers-sweep-wt</code>. This bean records that the
 read-set queue (blast radius) misses producers that are C on their own. Fixing
-<code>pyhecke/atom.py::z_mark</code> (qou-jm5i, b846d3767) exposes a class that <strong>neither</strong>
+<code>pyhecke/atom.py::z_mark</code> (<a href="../qou-jm5i/">qou-jm5i</a>, b846d3767) exposes a class that <strong>neither</strong>
 this bean's complement <strong>nor</strong> the blast radius covers: a producer whose numbers
 move because a <em>library function it calls</em> changed convention. It reads no moved
 witness, and its own witness carries no √q fingerprint, so it satisfies neither
 predicate.</p>
 <p>Measured against the 12 witness-owning callers of <code>atom_per_generator_volumes</code>
-(AST taint, not grep — see qou-47sx for why the circulating "31" is wrong; the
+(AST taint, not grep — see <a href="../qou-47sx/">qou-47sx</a> for why the circulating "31" is wrong; the
 true live figure is 20 modules, 15 producers, 12 with witnesses):</p>
 <table>
 <thead>
@@ -1639,7 +1639,7 @@ true live figure is 20 modules, 15 producers, 12 with witnesses):</p>
 <p>So the union proposed in "To close" item 3 — (reads a moved witness) ∪ (fails a
 content test) — is still not enough. It needs a third term: <strong>(calls a function
 whose convention moved)</strong>, which is a source-graph property, not a witness
-property. <code>scripts/convention-c-taint.py</code> already computes the witness-graph
+property. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-taint.py"><code>scripts/convention-c-taint.py</code></a> already computes the witness-graph
 fixpoint; the source-graph analogue does not exist yet.</p>
 <h3>Regenerated (4 of 12), convention delta isolated by A/B</h3>
 <p>Each producer was run twice in one environment — <code>atom.py</code> at origin/main (C) and
@@ -1697,35 +1697,35 @@ registry as mpf first. Cheapest real win once unblocked.</p>
 returns dicts). <strong>Verified pre-existing</strong>: fails identically with <code>atom.py</code> reverted
 to convention C, so it is not fallout from b846d3767. Cheap to fix, cheap to run.</p>
 <p><strong>3–5. The three expensive producers</strong> — costs measured under <code>timeout 900</code>, see
-qou-47sx for the final numbers. <code>pyhecke_h3_vs_h3a_impact_comparison.py</code>,
-<code>sweeps/paper_six_term_isotope_sweep.py</code>, <code>probes/adjacent_vs_full_probe.py</code>
+<a href="../qou-47sx/">qou-47sx</a> for the final numbers. <code>pyhecke_h3_vs_h3a_impact_comparison.py</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py"><code>sweeps/paper_six_term_isotope_sweep.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/adjacent_vs_full_probe.py"><code>probes/adjacent_vs_full_probe.py</code></a>
 (4 witnesses) all exceed 200 s. <code>paper_six_term_isotope_sweep</code> is one of only two
 callers the blast radius already knew about.</p>
 <p><strong>6. <code>mass-table-comprehensive.witness.json</code> — DO NOT TOUCH.</strong> Owner decision
-pending on qou-53p1.</p>
+pending on <a href="../qou-53p1/">qou-53p1</a>.</p>
 <p><strong>Not queued (measured invariant, do not re-run):</strong> <code>li2q-fbor-expansion-probe</code>
 and <code>r5-full-canonical-knot-solver</code> call the function but produce <strong>identical</strong>
-output under C and D. See qou-47sx for the two refutations in full — in
+output under C and D. See <a href="../qou-47sx/">qou-47sx</a> for the two refutations in full — in
 particular <code>li2q</code>'s regeneration flips <code>allPassed</code> true→false for a reason that is
 <strong>entirely</strong> CODATA <code>m_p</code> drift (1.3536 ppb predicted, 1.3503 ppb observed) and
 nothing to do with convention.</p>
 <p>Gates after the four regenerations: <code>bash scripts/precision-gates.sh</code> RED on the
 raw-float64 ratchet with exactly one regressed entry,
-<code>rho-k-co-casimir-extended</code> 3 → 4 — the known pre-existing qou-mnrd failure, not
+<code>rho-k-co-casimir-extended</code> 3 → 4 — the known pre-existing <a href="../qou-mnrd/">qou-mnrd</a> failure, not
 mine. Zero NEW dirty witnesses attributable to this work.</p>
-<p><strong>Costs measured (2026-08-16, qou-47sx):</strong> the three expensive callers all
+<p><strong>Costs measured (2026-08-16, <a href="../qou-47sx/">qou-47sx</a>):</strong> the three expensive callers all
 <strong>timeout at 900.1 s</strong> — <code>pyhecke_h3_vs_h3a_impact_comparison.py</code>,
-<code>sweeps/paper_six_term_isotope_sweep.py</code>, <code>probes/adjacent_vs_full_probe.py</code> (4
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py"><code>sweeps/paper_six_term_isotope_sweep.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/adjacent_vs_full_probe.py"><code>probes/adjacent_vs_full_probe.py</code></a> (4
 witnesses). Each needs 2× that for an isolated C-vs-D delta. All restored cleanly.
 Regenerating <code>multi-level-jet-sum</code> also drained a STALE q0 anchor
 (<code>q0-value-drift-audit</code>: STALE 314→313, proton-pin 801→802).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>CLOSE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Superseded by method, not by drain. This bean's finding is that the blast
 radius was built from a READ-SET ('which producers read one of the four moved
 witnesses') and so missed 31 of 43 structurally-C witnesses.
-<code>scripts/convention-c-value-audit.py</code> does not use a read-set at all: it walks
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-value-audit.py"><code>scripts/convention-c-value-audit.py</code></a> does not use a read-set at all: it walks
 every binding with <code>ast</code>, compiles the RHS and <strong>evaluates</strong> it, so a C site
 is found wherever it is written and whatever reads it. The structural gap this
 bean names cannot exist under the value detector. Its own prescription is

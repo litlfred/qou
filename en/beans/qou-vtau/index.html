@@ -1228,11 +1228,11 @@ looking like the strongest possible evidence.</p>
 use that check as <em>"the strongest check — stronger than grepping strings."</em>
 That instruction was <strong>wrong</strong>, and it was wrong in the direction that matters:
 it replaced a check that works with one that cannot fail.</p>
-<p>The irony is on the record. The <strong>real</strong> dropped commit this session — #5111's
-rebase-merge landing 7 of 8 commits, recovered as #5125 — was caught by
+<p>The irony is on the record. The <strong>real</strong> dropped commit this session — <a href="https://github.com/litlfred/qou/issues/5111">#5111</a>'s
+rebase-merge landing 7 of 8 commits, recovered as <a href="https://github.com/litlfred/qou/issues/5125">#5125</a> — was caught by
 <strong>grepping <code>main</code> for the edited content</strong>. The diff check was then promoted
 over the grep that actually did the work.</p>
-<p>Caught by the #5161 merge agent, which ran the tautological check, noticed it
+<p>Caught by the <a href="https://github.com/litlfred/qou/issues/5161">#5161</a> merge agent, which ran the tautological check, noticed it
 was comparing a commit to itself, and substituted a real one rather than
 reporting the free pass.</p>
 <h2>What to run instead</h2>
@@ -1249,8 +1249,8 @@ confirm every commit replayed — a count alone is not enough, since a rebase ca
 drop one and still report success via the API.</p>
 <p><strong>Diffing <code>main</code> against your PRE-merge branch head is also misleading</strong> in the
 other direction: it shows every sibling PR that landed between your rebase base
-and your merge as though it were your change. The #5161 agent saw 38 such files
-and correctly traced them to #5118 landing mid-pipeline, rather than reporting a
+and your merge as though it were your change. The <a href="https://github.com/litlfred/qou/issues/5161">#5161</a> agent saw 38 such files
+and correctly traced them to <a href="https://github.com/litlfred/qou/issues/5118">#5118</a> landing mid-pipeline, rather than reporting a
 drop.</p>
 <h2>Where this needs to land</h2>
 <p><code>.claude/skills/local/prepare-merge-auto.md</code>'s post-merge step, so the next
@@ -1265,10 +1265,10 @@ first time, every time, on every PR, that is evidence about the <em>check</em>, 
 about the code. Ask what result would have failed it — and if the answer is
 "none reachable from here," replace it.</p>
 <h2>CLOSED 2026-09-04 — and I left it stale for a full session after doing the work</h2>
-<p>The fix merged to <code>main</code> this morning as <code>3bd8b7689c3</code> and <code>711a163a8c1</code>;
-<code>scripts/verify-merge-replay.py</code> is on <code>main</code> now. <strong>The bean stayed <code>todo</code>
+<p>The fix merged to <code>main</code> this morning as <a href="https://github.com/litlfred/qou/commit/3bd8b7689c3"><code>3bd8b7689c3</code></a> and <a href="https://github.com/litlfred/qou/commit/711a163a8c1"><code>711a163a8c1</code></a>;
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/verify-merge-replay.py"><code>scripts/verify-merge-replay.py</code></a> is on <code>main</code> now. <strong>The bean stayed <code>todo</code>
 anyway</strong>, and it was found not by me remembering but by
-<code>scripts/bean-completion-candidates.py</code> -- the audit written in the SAME session,
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> -- the audit written in the SAME session,
 looking for exactly this defect in other people's beans. It flagged mine.</p>
 <p>That is the finding worth keeping. Closing a bean is a separate act from doing
 the work, it is easy to drop, and an agent that has just spent a session on
@@ -1288,12 +1288,12 @@ over ~30 merged branches: 0 real drops, and one false positive that was a
 limitation of the SWEEP's merge-detection heuristic, not of the replay check.</p>
 <h2>Follow-up 2026-09-04 — the checker's own first false positive, and the fix</h2>
 <p>The checker shipped for this bean reported <strong>2 commits MISSING</strong> on the very
-next merge it was used on (#6604, <code>3f62c923a58</code>). Both had landed, byte-for-byte:
-<code>detector-precision-measured.md</code> hashes <code>03da6cb8b11f8e8f</code> on branch and main
+next merge it was used on (<a href="https://github.com/litlfred/qou/issues/6604">#6604</a>, <a href="https://github.com/litlfred/qou/commit/3f62c923a58"><code>3f62c923a58</code></a>). Both had landed, byte-for-byte:
+<code>detector-precision-measured.md</code> hashes <a href="https://github.com/litlfred/qou/commit/03da6cb8b11f8e8f"><code>03da6cb8b11f8e8f</code></a> on branch and main
 alike, and the branch-vs-main diffs differ only in <code>index</code> blob shas and
 hunk-header line numbers.</p>
 <p><strong><code>git patch-id</code> hashes CONTEXT lines, not only changed ones.</strong> Siblings
-<code>a8b6e60348a</code> (09:02) and <code>1d059668c13</code> (09:05) edited
+<a href="https://github.com/litlfred/qou/commit/a8b6e60348a"><code>a8b6e60348a</code></a> (09:02) and <a href="https://github.com/litlfred/qou/commit/1d059668c13"><code>1d059668c13</code></a> (09:05) edited
 <code>.claude/agent-memory/corpus-grepper/MEMORY.md</code> between the branch point and the
 merge, so the rebase landed identical hunks against different surrounding text
 and the hash moved.</p>
@@ -1302,7 +1302,7 @@ branch touching a file a sibling also touched will report a false MISSING — i.
 most of them. A checker that cries drop on every merge gets ignored, and then
 misses the real one. That failure mode is worse than the tautological check this
 bean was opened about, because it <em>looks</em> like it is working.</p>
-<p><strong>Fix</strong> (<code>508bf823f46</code>): on a patch-id miss, look for the same commit SUBJECT in
+<p><strong>Fix</strong> (<a href="https://github.com/litlfred/qou/commit/508bf823f46"><code>508bf823f46</code></a>): on a patch-id miss, look for the same commit SUBJECT in
 the merge range and report it as a third class, <code>context-drift</code>, carrying an
 explicit "VERIFY THE CONTENT of these — a subject match is not a content match."
 It is deliberately weaker evidence than patch-id and is <strong>never</strong> folded into
@@ -1313,7 +1313,7 @@ rather than a copy, asserting both directions (subject absent -> missing,
 present -> drift, neither absorbed into replayed).</p>
 <p>Re-measured across all four merges of this session: 5/5, 3/3, 1/1 clean and
 <strong>unreclassified</strong> — the fallback does not manufacture drift where patch-id
-already matched — and #6604 now reads 5 replayed / 2 drift / <strong>0 missing</strong>.</p>
+already matched — and <a href="https://github.com/litlfred/qou/issues/6604">#6604</a> now reads 5 replayed / 2 drift / <strong>0 missing</strong>.</p>
 <p><strong>What this does NOT change.</strong> The retroactive scan over ~30 merged branches
 found 0 drops; a drift class can only reclassify reported misses, and there were
 none, so that negative stands as measured.</p>

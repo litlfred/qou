@@ -1216,17 +1216,17 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Context</h2>
-<p>Surfaced by the 2026-06-28 content-sibling compile sweep (PR #2974).
+<p>Surfaced by the 2026-06-28 content-sibling compile sweep (<a href="https://github.com/litlfred/qou/pull/2974">PR #2974</a>).
 382 of 926 content-block <code>.lean</code> siblings (outside the <code>lean/</code> library
 tree) genuinely fail <code>lean</code>-direct on <code>main</code> — pre-existing breakage
 that escaped CI because these files are outside the <code>lake build QOU</code>
 target.</p>
 <ul>
-<li><strong>Findings doc:</strong> <code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code></li>
+<li><strong>Findings doc:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.md"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.md</code></a></li>
 <li><strong>Genuine list (382, <code>file ||| first-error</code>):</strong>
-<code>docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt</code></li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt"><code>docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt</code></a></li>
 <li><strong>CI now prevents new drift</strong> via <code>lean-content-siblings.yml</code> +
-<code>scripts/lean-verify-siblings.sh</code> (diff-scoped; the 382 are not
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-siblings.sh"><code>scripts/lean-verify-siblings.sh</code></a> (diff-scoped; the 382 are not
 retroactively blocked).</li>
 </ul>
 <h2>Attack order</h2>
@@ -1266,7 +1266,7 @@ committed (greened nothing). Next attempt should treat these per-cluster
 with formalizer-level effort, not a sweep.</p>
 <h2>2026-06-28 finding #2 — dominant root cause: <code>R_q</code>-used-as-a-field (89/382)</h2>
 <p>Drained the <strong>braids-and-knots</strong> cluster (15 files) on branch
-<code>claude/lean-orphan-drain-2026-06-28</code> (PR #2996). Outcome: <strong>2 quick wins</strong>
+<code>claude/lean-orphan-drain-2026-06-28</code> (<a href="https://github.com/litlfred/qou/pull/2996">PR #2996</a>). Outcome: <strong>2 quick wins</strong>
 (<code>su2-basis</code>, <code>so3-generators</code> — section/<code>noncomputable</code>/codomain-ℚ fixes,
 committed green) and <strong>13 deep</strong> files that the mechanical fixes do NOT green.</p>
 <p>The 13 deep files share one systematic blocker, and a corpus grep confirms it
@@ -1362,7 +1362,7 @@ genuine.txt orphans, a fresh parallel <code>lean-verify-siblings.sh</code> sweep
 drained far more than the stale "45 done / 18 remain" count implied) — only <strong>9
 still broken</strong>. Swarmed those 9 across <strong>5 agents</strong> grouped by root-cause family.
 Outcome: <strong>9/9 genuinely repaired, all independently re-verified <code>fail=0</code></strong>, 0
-flagged. Committed in 2 commits (<code>8592abd3</code> = 7 files, <code>7b6545bb</code> = final 2).</p>
+flagged. Committed in 2 commits (<a href="https://github.com/litlfred/qou/commit/8592abd3"><code>8592abd3</code></a> = 7 files, <a href="https://github.com/litlfred/qou/commit/7b6545bb"><code>7b6545bb</code></a> = final 2).</p>
 <p>The 9 + dominant fix:</p>
 <ul>
 <li>su2-emergence, variational-equations — stranded-docstring-above-<code>noncomputable section</code>; missing <code>import QOU.QuantumObservableUniverse.Structures</code> (universe
@@ -1380,7 +1380,7 @@ axiom <code>su2_emergence</code> (<code>[lusztig1993]</code>/<code>[deligne2007]
 ring kept (<code>R_q = LaurentPolynomial ℤ</code>, no gratuitous ℝ cast). The
 <code>quantum-observable-universes</code> chapter is now <strong>fully drained</strong> (all 63 genuine
 orphans green on this branch).</p>
-<p><strong>CI note:</strong> PR #3142 <code>gate</code> + <code>content-sibling-compile</code> failed with the Actions
+<p><strong>CI note:</strong> <a href="https://github.com/litlfred/qou/pull/3142">PR #3142</a> <code>gate</code> + <code>content-sibling-compile</code> failed with the Actions
 <strong>billing signature</strong> (≤4s, <code>runner_id: 0</code> no runner, 404 logs, empty output) on
 both pushed SHAs — NOT a code defect (local lean-verify exit 0 on all 9).
 Documented <code>[skip-ci: billing; local verify exit 0]</code> on the PR; no retrigger
@@ -1402,7 +1402,7 @@ classes verbatim-faithful (instances renamed to dodge the same-namespace
 <code>canonical</code> clash); the 3 genuinely-proved linking properties keep real proofs
 (ring distributivity / <code>pow_zero</code> / <code>neg_neg</code>), the open markers stay honest
 <code>True</code> conjecture-skeleton placeholders (§3b-tax conjecture-block carve-out) —
-NOT fabricated content. fail=0, 0 sorries, 0 new axioms. Committed <code>f4fae7a0</code>.</p>
+NOT fabricated content. fail=0, 0 sorries, 0 new axioms. Committed <a href="https://github.com/litlfred/qou/commit/f4fae7a0"><code>f4fae7a0</code></a>.</p>
 <p><strong>Two chapters now fully drained</strong> (quantum-observable-universes 63/63 + mass-theory
 72/72). The genuine.txt list (382) is wildly stale — re-derive-first remains the
 single most important lesson; do NOT trust the per-chapter counts.</p>
@@ -1433,14 +1433,14 @@ field_simp;ring; added a real branchingFactorizationSigns positivity proof.</li>
 <p><strong>Three chapters now fully drained</strong> (quantum-observable-universes 63, mass-theory 72,
 particle-interactions 37 stale-listed / 13 live). CI billing persists across all
 SHAs (2-4s, runner_id 0, no logs) — documented; hourly self-check-in armed for recovery.</p>
-<p>PR #3142 (waves 5+6+7) MERGED to main (merge-commit 13cd2974) — included a post-merge
+<p><a href="https://github.com/litlfred/qou/pull/3142">PR #3142</a> (waves 5+6+7) MERGED to main (merge-commit 13cd2974) — included a post-merge
 fix to categorical-higgs-mechanism (a bad earlier merge had declared the inlined
 classes twice; dropped the leftover opaque markers, kept the faithful inlines, fail=0).</p>
-<h2>2026-06-30 wave-8 (PR #3167; 6-agent chapter swarm — non-overlapping chapters)</h2>
-<p>Re-derived FIRST against the post-#3142 <code>main</code>: of the 382 <code>genuine.txt</code>
+<h2>2026-06-30 wave-8 (<a href="https://github.com/litlfred/qou/pull/3167">PR #3167</a>; 6-agent chapter swarm — non-overlapping chapters)</h2>
+<p>Re-derived FIRST against the post-<a href="https://github.com/litlfred/qou/issues/3142">#3142</a> <code>main</code>: of the 382 <code>genuine.txt</code>
 paths only <strong>52</strong> were still live-broken (330 drained by prior waves).
-Excluding the 9 <code>quantum-observable-universes</code> files (owned by #3142
-wave-5, now merged) and the 9 <code>particle-interactions</code> files (#3142
+Excluding the 9 <code>quantum-observable-universes</code> files (owned by <a href="https://github.com/litlfred/qou/issues/3142">#3142</a>
+wave-5, now merged) and the 9 <code>particle-interactions</code> files (<a href="https://github.com/litlfred/qou/issues/3142">#3142</a>
 wave-7, now merged — taken from main on rebase, my redundant versions
 dropped), this PR drains the remaining <strong>34</strong> across:</p>
 <ul>
@@ -1458,21 +1458,21 @@ correctly: <code>lean_leanpath</code> now includes the QOU/UGB/Fred2005
 paper-package build dirs, and <code>lean-verify-siblings.sh</code> neutral-skips
 <code>unknown module prefix '&#x3C;paper-pkg>'</code> (cache-cone miss, scoped so a
 typo'd prefix still fails).</p>
-<h2>2026-06-30 wave-8b (PR #3172 — parallel session; 5/6 superseded by #3167)</h2>
+<h2>2026-06-30 wave-8b (<a href="https://github.com/litlfred/qou/pull/3172">PR #3172</a> — parallel session; 5/6 superseded by <a href="https://github.com/litlfred/qou/issues/3167">#3167</a>)</h2>
 <p>A parallel session independently re-derived predicted-spectra + brings-surface and
-fixed the same 6 live-broken orphans before #3167 landed. On rebase, 5 of 6
+fixed the same 6 live-broken orphans before <a href="https://github.com/litlfred/qou/issues/3167">#3167</a> landed. On rebase, 5 of 6
 (stable-nucleus, parity-violation-skein, hadron-q-self-correction,
-torus-knot-generators, embeddability-closure) were taken from main (#3167's
-equivalent versions — e.g. #3167 used an <code>Even ((m-1)(n-1))</code> hypothesis for
+torus-knot-generators, embeddability-closure) were taken from main (<a href="https://github.com/litlfred/qou/issues/3167">#3167</a>'s
+equivalent versions — e.g. <a href="https://github.com/litlfred/qou/issues/3167">#3167</a> used an <code>Even ((m-1)(n-1))</code> hypothesis for
 <code>seifert_genus_bound</code> where this session derived evenness from <code>Nat.Coprime</code>; both
 correct). Net contribution retained: <strong>descartes-knot-eigenbasis removes the
-fabricated <code>descartes_knot_eigenbasis_axiom</code></strong> that #3167's version still carries —
+fabricated <code>descartes_knot_eigenbasis_axiom</code></strong> that <a href="https://github.com/litlfred/qou/issues/3167">#3167</a>'s version still carries —
 the existence claim is trivially constructive (exhibit a valid Markov-trace
 inhabitant), re-verified <code>fail=0</code>, 0 axioms.</p>
 <h2>2026-06-30 — 382 audit-list FULLY DRAINED (0 live-broken)</h2>
-<p>After PR #3167 (33 orphans: quantum-universes/stochastic-mechanics/q-GL/
+<p>After <a href="https://github.com/litlfred/qou/pull/3167">PR #3167</a> (33 orphans: quantum-universes/stochastic-mechanics/q-GL/
 predicted-spectra/brings-surface/climax-volume-mass/UGB + 2 verify-infra
-fixes) merged alongside the prior waves (#3142 etc.), a full re-derivation
+fixes) merged alongside the prior waves (<a href="https://github.com/litlfred/qou/issues/3142">#3142</a> etc.), a full re-derivation
 sweep of all 381 still-present <code>genuine.txt</code> paths on post-merge <code>main</code>
 returns <strong>0 live-broken</strong> (<code>fail=0</code>; remainder pass or neutral-skip for
 cache-cone misses; 1 path deleted by a sibling vacuity-dodge removal).</p>

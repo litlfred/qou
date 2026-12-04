@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:53:31Z">2026-08-16 13:53 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:07Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Self-inflicted, and merged: PR #5199, merge SHA cc2687b3d9. I regenerated computations/rho-k-co-casimir-extended.witness.json on convention D in a container missing two libraries, and the environment block went backwards:</p>
+<p>Self-inflicted, and merged: <a href="https://github.com/litlfred/qou/pull/5199">PR #5199</a>, merge SHA cc2687b3d9. I regenerated computations/rho-k-co-casimir-extended.witness.json on convention D in a container missing two libraries, and the environment block went backwards:</p>
 <p>field            before (on main)   what I merged
 scipy            1.17.1             ABSENT
 clarabel         0.11.1             ABSENT
@@ -1243,10 +1243,10 @@ the environment block LOSES a key or DOWNGRADES a version relative to the
 witness already on disk. That is a mechanical check and it would have caught
 both this and the derivation-chain case at write time.</p>
 <h2>2026-11-22 — CLOSED: the stripped environment was restored by its author (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p><code>2a06df4f53</code> (2026-08-19) "fix(rho-k): restore the environment I stripped off this witness" is the re-run this bean asks for. The witness was re-run again on 2026-10-05 under the ruled β_Bor word (<code>b23b96cdfe</code>, owner-approved), so the merged-in stripped block is gone from main. The WitnessBuilder.save() preflight is named as "worth doing", not as this bean's task; file it on its own if wanted.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p><a href="https://github.com/litlfred/qou/commit/2a06df4f53"><code>2a06df4f53</code></a> (2026-08-19) "fix(rho-k): restore the environment I stripped off this witness" is the re-run this bean asks for. The witness was re-run again on 2026-10-05 under the ruled β_Bor word (<a href="https://github.com/litlfred/qou/commit/b23b96cdfe"><code>b23b96cdfe</code></a>, owner-approved), so the merged-in stripped block is gone from main. The WitnessBuilder.save() preflight is named as "worth doing", not as this bean's task; file it on its own if wanted.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

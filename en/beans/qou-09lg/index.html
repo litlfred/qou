@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T16:17:15Z">2026-08-29 16:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:15Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-k6b3. Surfaced draining the F64_ENGINE_ENTRY PROPAGATES bucket
-reported by <code>computations/f64_into_mpmath_audit.py</code>.</p>
+<p>Parent: <a href="../qou-k6b3/">qou-k6b3</a>. Surfaced draining the F64_ENGINE_ENTRY PROPAGATES bucket
+reported by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a>.</p>
 <h2>The finding</h2>
 <p><code>f64_into_mpmath_audit</code> carries a HALF-FIX WARNING for the <code>fr_pullback_*</code> /
 <code>binding_depth_stratified_*</code> family, saying <code>mass_at_3A_proper.dim_q</code> and
@@ -1238,7 +1238,7 @@ dim_q((2,1), Q)               -> float 2.010896866707122
 <code>q_int</code>, which closes over <code>Q</code>/<code>Q_INV</code>/<code>HA</code> — all Python floats; an explicit
 <code>q</code> uses <code>_q_int_at</code>, which is mpmath-clean. So the function is fine and the
 BINDING is the defect.</p>
-<p><code>computations/fr_pullback_cosh_h_test.py:52</code> does
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/fr_pullback_cosh_h_test.py#L52"><code>computations/fr_pullback_cosh_h_test.py:52</code></a> does
 <code>from qou_substrate.constants import Q as Q0_PROTON</code>, then calls
 <code>dim_q(shape, Q0_PROTON)</code> at :114 and :130 and <code>qfac(n, Q0_PROTON)</code> at :104.
 All three come back float64.</p>
@@ -1254,23 +1254,23 @@ modules importing <code>dim_q</code>/<code>qfac</code>. That is a scoped change 
 re-run, not a one-line swap, and doing only the Rust half would be exactly the
 half-fix the audit warns against.</p>
 <h2>Also settled while here</h2>
-<p><code>computations/all_nuclides_wedderburn_spectral_v2.py</code> is listed PROPAGATES and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/all_nuclides_wedderburn_spectral_v2.py"><code>computations/all_nuclides_wedderburn_spectral_v2.py</code></a> is listed PROPAGATES and
 must <strong>NOT</strong> be converted. Its two f64 entries (<code>chi_lambda_braid</code> at :363,
 <code>trace_weights_n</code> at :389) are DELIBERATE cross-checks: mpmath <code>mine</code> against
 native <code>ref</code> at tolerance 1e-9. Converting them would compare mpmath to
 mpmath and test nothing. Measured: <strong>no module reads the f64 fields</strong> —
 <code>trace_weights_n_native</code> and <code>chi_std_vs_native_hoefsmit</code> have zero consumers
 outside the producer; the two modules that read the witness
-(<code>delta_lambda_feed_analysis.py</code>, <code>audits/vacuous_pass_assertion_scan.py</code>)
+(<code>delta_lambda_feed_analysis.py</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/vacuous_pass_assertion_scan.py"><code>audits/vacuous_pass_assertion_scan.py</code></a>)
 read the per-nuclide rows, and the first reads them as floats by design.</p>
 <p>So the audit's PROPAGATES bucket is coarse: it keys on "the WITNESS is read by
 another module", not "the f64 FIELD is read". Narrowing it to field-level
 consumption would move this file out of the actionable set.</p>
-<h2>Progress Update (2026-11-16, PR #8190)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8190">PR #8190</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<a href="https://github.com/litlfred/qou/commit/345a3f9ff4ba913bb465b8884e861bfccde997ca"><code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1277,7 +1277,7 @@ de-asymmetrised.</p>
 </tbody>
 </table>
 <p>which is the entire residual left in <code>rho_k_h3a_refinement</code>'s Schur–Weyl check
-after the convention-D migration (8.15e-5; <code>qou-8x1l</code>). The weights are not at
+after the convention-D migration (8.15e-5; <a href="../qou-8x1l/"><code>qou-8x1l</code></a>). The weights are not at
 fault — they agree to 1.14e-8, itself just the μ–p anchor straddle.</p>
 <p><strong>The bridge is the correct side</strong>: it consumes the exact triples, and it
 matches the independent Markov-peel algorithm to 3.6e-51.</p>
@@ -1336,19 +1336,19 @@ this bean names in its first section: <code>marshal_to_symbolic_braid</code> acc
 colour-weighted <code>d</code> but <strong>labelled it <code>"averaged"</code></strong>, and its consumer
 resolves labels through <code>d_for_ctype</code> — so <code>-h/2</code> was substituted for
 <code>-h(1/2 - δ/4)</code> with no error anywhere. Measured at 6.8833e-4 on 1 crossing
-in 23. Fixed in PR #5018 by deleting the private classifier; canonical and
+in 23. Fixed in <a href="https://github.com/litlfred/qou/pull/5018">PR #5018</a> by deleting the private classifier; canonical and
 marshalled classification now agree crossing-by-crossing on p, n, D, T, ³He,
 ⁴He.</p>
 <p>Item 2 of <em>To close</em> ("audit the other consumers of <code>atom_canonical_crossings</code>
-for the same loss") is what turned up the nine further sites in <code>qou-8zjd</code> —
+for the same loss") is what turned up the nine further sites in <a href="../qou-8zjd/"><code>qou-8zjd</code></a> —
 it was the right instruction and it had not been run.</p>
 <p><strong>Still open here</strong>: item 1, the representation decision. <code>sign_for_ctype</code>
 now documents the projection rather than closing it — a <code>(gen_idx, ctype)</code>
 pair still cannot express an operator-valued interface, which is this bean's
 deeper claim.</p>
-<p>Claimed 2026-08-15 by claude/color-channel-weighting-audit-qcaqfm. Items 2 and 3 landed via #5029/#5028/#5042 (consumer sweep + coverage test Parts A-E). Item 1 -- the REPRESENTATION decision -- is what remains: does the (gen_idx, ctype) pair form still lose information now that averaged_weighted exists and d_for_ctype is exact? Re-measuring triples-vs-pairs before deciding.</p>
+<p>Claimed 2026-08-15 by claude/color-channel-weighting-audit-qcaqfm. Items 2 and 3 landed via <a href="https://github.com/litlfred/qou/issues/5029">#5029</a>/#5028/#5042 (consumer sweep + coverage test Parts A-E). Item 1 -- the REPRESENTATION decision -- is what remains: does the (gen_idx, ctype) pair form still lose information now that averaged_weighted exists and d_for_ctype is exact? Re-measuring triples-vs-pairs before deciding.</p>
 <h2>CLOSED 2026-08-15 — item 1's second half is a CATEGORY ERROR; the first half is fixed and measured</h2>
-<p>Items 2 and 3 landed via #5029 / #5028 / #5042 (consumer sweep, coverage test Parts A-E, recipe-literal check). Item 1 was the last open piece. Both of its halves are now settled, in opposite directions.</p>
+<p>Items 2 and 3 landed via <a href="https://github.com/litlfred/qou/issues/5029">#5029</a> / <a href="https://github.com/litlfred/qou/issues/5028">#5028</a> / <a href="https://github.com/litlfred/qou/issues/5042">#5042</a> (consumer sweep, coverage test Parts A-E, recipe-literal check). Item 1 was the last open piece. Both of its halves are now settled, in opposite directions.</p>
 <h3>The label collapse was real, and is closed</h3>
 <p>Original measurement: exact triples vs classified pairs disagreed by 6.879e-4 on the interface crossing, 7e-5..3.9e-4 per chi^lambda. Re-measured today on the deuteron word with averaged_weighted in place and d_for_ctype exact:</p>
 <pre><code>worst relative |d_triple - d_pair| = 2.66e-16   (float64 epsilon)

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T07:36:54Z">2026-08-23 07:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:45Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1249,7 +1249,7 @@ comment in <code>witness_raw_float64_audit.py</code> is accurate, not self-asser
 <p><strong>CORRECTED 2026-08-23.</strong> This bean first repeated <code>ftuv</code>'s reason — <em>"scipy
 and Clarabel are float64 solvers, so there is no source to carry from"</em> —
 without checking it. <strong>The second half is false.</strong> This project uses a Clarabel
-<strong>fork with MPFR</strong> (<code>README.md</code>: <em>"not on crates.io due to Clarabel fork + MPFR
+<strong>fork with MPFR</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/README.md"><code>README.md</code></a>: <em>"not on crates.io due to Clarabel fork + MPFR
 system deps"</em>), and <code>clarabel-operator-selection-lp</code>, built here and run
 against scipy, returns all six fields with <code>*_str</code> companions at ~52 digits.
 Full correction in <code>qou/ftuv</code>.</p>

@@ -1214,9 +1214,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while closing qou-1ngr (gluon stabiliser feasible set), 2026-08-24.</p>
+<p>Found while closing <a href="../qou-1ngr/">qou-1ngr</a> (gluon stabiliser feasible set), 2026-08-24.</p>
 <p><code>categorical-proton-properties.md:10</code> says the bare 9-crossing element B_3 x Delta_3(uud) violates Frobenius positivity and that "the gluon is strictly required by the LP dual"; the neutron block quotes tr_M = -0.006 (proton) and -0.132 (neutron) as the depth of that instability. Every one of those numbers comes from <code>computations/_deprecated/integer-lp-gluon.py</code> / <code>integer-lp-gluon.witness.json</code>, which computes the Markov trace with tr_M(e-) = z^3.</p>
-<p>That weight was retired on 2026-05-19. The canonical value is TR_M[5] = h*z^2 + z (<code>tools/pyhecke/python/pyhecke/gram.py:220</code>, see <code>docs/audits/2026-05-19-trm5-markov-bug.md</code>), and <code>fundamental-knots-operator-basis.md</code> already quotes the corrected 0.551 in its operator table. The bare nucleon NF is dominated by its e- coefficient (~1.0), so the weight change moves tr_M by about +0.43.</p>
+<p>That weight was retired on 2026-05-19. The canonical value is TR_M[5] = h*z^2 + z (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L220"><code>tools/pyhecke/python/pyhecke/gram.py:220</code></a>, see <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-19-trm5-markov-bug.md"><code>docs/audits/2026-05-19-trm5-markov-bug.md</code></a>), and <code>fundamental-knots-operator-basis.md</code> already quotes the corrected 0.551 in its operator table. The bare nucleon NF is dominated by its e- coefficient (~1.0), so the weight change moves tr_M by about +0.43.</p>
 <p>Re-running the deprecated producer's own enumeration with only the trace weight swapped (scratch, no witness minted):</p>
 <p>retired  z^3:      proton base tr_M = -0.0059 UNSTABLE ; neutron -0.1322 UNSTABLE
 corrected h z^2+z: proton base tr_M = +0.4196 STABLE   ; neutron +0.2937 STABLE</p>
@@ -1224,7 +1224,7 @@ corrected h z^2+z: proton base tr_M = +0.4196 STABLE   ; neutron +0.2937 STABLE<
 <p>Caveat before acting: the scratch re-run reuses the deprecated script's own construction of the 9-crossing typed element (B_3, then sigma_0 / sigma_1 with -h/2 and -h shifts). If the live corpus builds the typed nucleon differently the base NF differs and the conclusion may not. Task: rebuild the typed nucleon against <code>pyhecke.gram</code> (canonical G and TR_M), decide whether the LP instability survives, and either re-witness the gluon selection or withdraw the "strictly required" claim.</p>
 <p>Blocks: rem:categorical-proton-properties, rem:categorical-neutron-properties, rem:gluon-stabiliser-ledger (its caveat authorNote points here).</p>
 <h2>Resolved 2026-08-24 — the instability is entirely the retired weight</h2>
-<p>Probe kept at <code>computations/probes/nucleon-lp-convention-probe.py</code> (no witness
+<p>Probe kept at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon-lp-convention-probe.py"><code>computations/probes/nucleon-lp-convention-probe.py</code></a> (no witness
 minted; it is a convention comparison, not a corpus number).</p>
 <p>Method answers the bean's own caveat: the typed nucleon is built by the
 <strong>retired script's own construction</strong>, quoted line for line (<code>B_3</code>, then
@@ -1267,7 +1267,7 @@ on the retired convention.</p>
 </tbody>
 </table>
 <p>Row 1 is the corpus's quoted <code>-0.006</code> / <code>-0.132</code>, reproduced to the digit. Row 3
-is what <code>pyhecke.gram</code> exports and what <code>computations/universal-ilp.py</code> consumes
+is what <code>pyhecke.gram</code> exports and what <a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.py"><code>computations/universal-ilp.py</code></a> consumes
 through <code>hecke_core</code> — i.e. the corpus's own <em>cited</em> live producer is already on
 this convention while its prose quotes the retired one.</p>
 <p><strong>Every intermediate step is positive too</strong>, which kills the neutron block's
@@ -1307,7 +1307,7 @@ mode that produced this — a number carried forward past the convention it was
 computed in.</p>
 <h3>Landed</h3>
 <p>Withdrawals as <code>authorNotes</code> plus struck prose on <code>rem:categorical-proton- properties</code> and <code>rem:categorical-neutron-properties</code>; <code>rem:gluon-stabiliser- ledger</code>'s open caveat (1) closed with the measurement. Its caveat (2)
-(<code>qou-v5fp</code>) is made sharper, not moot: the two objectives no longer disagree
+(<a href="../qou-v5fp/"><code>qou-v5fp</code></a>) is made sharper, not moot: the two objectives no longer disagree
 about which nucleon needs more gluon, they agree there is no asymmetry — so
 v5fp still needs an answer but can no longer rescue the split either way.</p>
 <p><strong>Not touched.</strong> Quark content, charges, the NF coefficients themselves (the
@@ -1315,7 +1315,7 @@ Hecke multiplication table does not involve <code>tr_M</code>, so they are conve
 independent), beta decay, and the mass formula's other inputs.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10154 (<code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10154">PR #10154</a> (<a href="https://github.com/litlfred/qou/commit/47558d790fbdc1db5595a84b7ea94d3d30650eb8"><code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code></a>).</li>
 </ul>
 
 

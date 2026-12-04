@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-30T20:35:58Z">2026-06-30 20:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T17:02:20Z">2026-11-28 17:02 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>SCOPING (2026-07-06, PR #3434 — probe NOT run, deliberately):</p>
+<p>SCOPING (2026-07-06, <a href="https://github.com/litlfred/qou/pull/3434">PR #3434</a> — probe NOT run, deliberately):</p>
 <ol>
 <li>The bar-even target is NOT the integer -8: it is the MEASURED,
 NORMALIZATION-DEPENDENT rung c2^even = -8.00641 (net route; see
@@ -1250,13 +1250,13 @@ qZeilberger Casoratian ratio is exactly bar-self-reciprocal).</li>
 pinned, restate cjo1 as "does the root-of-unity/real saddle split of
 Â_{4_1} reproduce the bar-odd/bar-even RUNG SPLIT (not the values)" and
 formalize the parity invariant before any evaluation.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: BLOCKED.</strong> The two targets (−1 bar-odd, −8.006 bar-even) are convention-C rung values, so a saddle computation matching them would not bear on the D-frame ladder. Keep it gated on 8we6, and restate it against the D-frame rung split once qou-cds1 supplies one.</p>
-<p>Evidence: Scoping-only bean: no probe was run, deliberately. Both targets are convention C. c2^even = −8.00641 comes from the KC21 net route on z_C. <code>qou-cds1</code>'s table says "c₂ = −1 is a C-frame statement" (implied D value −9.299 is a data inversion; the D-rebuilt c2 is OPEN). Gated on <code>8we6</code> (todo).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: BLOCKED.</strong> The two targets (−1 bar-odd, −8.006 bar-even) are convention-C rung values, so a saddle computation matching them would not bear on the D-frame ladder. Keep it gated on 8we6, and restate it against the D-frame rung split once <a href="../qou-cds1/">qou-cds1</a> supplies one.</p>
+<p>Evidence: Scoping-only bean: no probe was run, deliberately. Both targets are convention C. c2^even = −8.00641 comes from the KC21 net route on z_C. <a href="../qou-cds1/"><code>qou-cds1</code></a>'s table says "c₂ = −1 is a C-frame statement" (implied D value −9.299 is a data inversion; the D-rebuilt c2 is OPEN). Gated on <a href="../8we6/"><code>8we6</code></a> (todo).</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 <ul>
-<li><strong>2026-11-28 (completed)</strong>: Landed PR <code>#10069</code> (<code>e06f47b120e2</code> -> <code>75d8d91c2eb23e8eb954847693373ffd4fcd5362</code>), recording the <code>cjo1</code> honest negative and upgrading <code>cj8c</code>, <code>cj1f2</code>, <code>cj463</code> to <code>[CommRing R]</code> / <code>PolyJetCat R</code>, shrinking <code>transcendental-boundary-baseline.json</code> <code>378 -> 377</code>.</li>
+<li><strong>2026-11-28 (completed)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10069"><code>#10069</code></a> (<a href="https://github.com/litlfred/qou/commit/e06f47b120e2"><code>e06f47b120e2</code></a> -> <a href="https://github.com/litlfred/qou/commit/75d8d91c2eb23e8eb954847693373ffd4fcd5362"><code>75d8d91c2eb23e8eb954847693373ffd4fcd5362</code></a>), recording the <a href="./"><code>cjo1</code></a> honest negative and upgrading <a href="../cj8c/"><code>cj8c</code></a>, <a href="../cj1f2/"><code>cj1f2</code></a>, <a href="../cj463/"><code>cj463</code></a> to <code>[CommRing R]</code> / <code>PolyJetCat R</code>, shrinking <code>transcendental-boundary-baseline.json</code> <code>378 -> 377</code>.</li>
 </ul>
 
 

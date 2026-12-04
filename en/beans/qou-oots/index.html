@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T05:55:40Z">2026-09-05 05:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:40Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1308,7 +1308,7 @@ depth-3 stratum at D/T/4He).
 PRACTICAL OUTPUT: no k=3 knot conclusion should be quoted without naming the
 weight family it was computed under.</p>
 <h2>2026-09-05 (second session, parallel) — ROUTE 1 of §7, measured: the <code>V^{⊗n}</code> share is a THIRD measure, and at <code>dim V = 2</code> it is NULL on depth 3</h2>
-<p><strong>Probe:</strong> <code>computations/probes/schur_weyl_share_is_a_third_measure_probe.py</code>, 6/6, exit 0, mpmath 50 dps, zero builtin-float coercions, no witness. Reached independently of the requirements/discriminator work — this is §7 route 1, which that pass did not attempt.</p>
+<p><strong>Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/schur_weyl_share_is_a_third_measure_probe.py"><code>computations/probes/schur_weyl_share_is_a_third_measure_probe.py</code></a>, 6/6, exit 0, mpmath 50 dps, zero builtin-float coercions, no witness. Reached independently of the requirements/discriminator work — this is §7 route 1, which that pass did not attempt.</p>
 <h3>F1 — §2's identification is CONFIRMED, independently</h3>
 <p>The Molien family sums to <strong>exactly 1</strong> at n = 2..7 (check A), and the change of variables closes analytically: with <code>[k]_Q = (Q^k−1)/(Q−1) = q^{k−1}[k]_q</code> at <code>Q = q²</code>, <code>Σ_cells h = n(λ)+n(λ′)+n</code> and <code>κ_λ = n(λ′)−n(λ)</code>,</p>
 <pre><code>M_{n,Q}(λ) = Q^{b(λ)} f^λ / Π[h]_Q = f^λ q^{−κ_λ} / Π[h]_q
@@ -1373,32 +1373,32 @@ weight family it was computed under.</p>
 </tr>
 </tbody>
 </table>
-<p>because <code>[N+c]_q = [0]_q = 0</code> at the cell of content <code>−N</code>. The corpus asserts the state space is <code>V^{⊗3A}</code> with <strong><code>dim V = 2</code></strong> (<code>content/…/nuclear-interactions/per-nucleon-channel-decomposition.md:13</code> for <code>V^{⊗3A}</code>; <code>computations/state_space_natural_three_sym2_gate.py:8-17</code> for <code>dim V = 2</code> "by the Descartes condition"). Under that reading the module-share measure <strong>vanishes identically on the depth-3 stratum, so Φ₃ ≡ 0 by this bean's own R1</strong> (<code>phi_eq_zero_of_weights_vanish</code>).</p>
+<p>because <code>[N+c]_q = [0]_q = 0</code> at the cell of content <code>−N</code>. The corpus asserts the state space is <code>V^{⊗3A}</code> with <strong><code>dim V = 2</code></strong> (<code>content/…/nuclear-interactions/per-nucleon-channel-decomposition.md:13</code> for <code>V^{⊗3A}</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/state_space_natural_three_sym2_gate.py#L8"><code>computations/state_space_natural_three_sym2_gate.py:8-17</code></a> for <code>dim V = 2</code> "by the Descartes condition"). Under that reading the module-share measure <strong>vanishes identically on the depth-3 stratum, so Φ₃ ≡ 0 by this bean's own R1</strong> (<code>phi_eq_zero_of_weights_vanish</code>).</p>
 <p><strong>So route 1 at N = 2 does not select between the survivors — it excludes the module-share reading for Φ₃</strong>, by exactly the row-cap invariant R1 uses to retire <code>y_λ</code>. The route survives only at <strong>N ≥ 3</strong>.</p>
 <h3>F4 — the second horn is mis-specified, and the missing candidate is classical Plancherel</h3>
 <p><code>End(V^{⊗n})</code> is not a rival state space: under q-Schur–Weyl <code>H_n(q) ≅ End_{U_q sl_N}(V^{⊗n})</code> (Jimbo) it is the <strong>operator algebra of the same pair</strong>, which the corpus states in Lean (<code>QOU/MassEndomorphism/MassLeftMulEndomorphism.lean</code>, <code>QSchurWeyl.lean:11</code>). Its block share is <code>dim M_{f^λ}/dim H_n(q) = (f^λ)²/n!</code> — <strong>classical Plancherel, the candidate §7 does not list</strong>. It sums to 1 by Burnside at every n (check D) and is <strong>q-independent</strong>, which is its own objection for a substrate observable but is not the row-cap one.</p>
-<p>And <strong>Féray–Méliot §6.1 states this pairing outright</strong>, in the paper §2 already cites — <code>library/arxiv-1001.2180v2/sections/sec-026-61-decomposition-of-tensor-representations.md</code>: the module gives the <em>Schur-Weyl measure</em> <code>f^λ·dim U_λ/N^n</code>, <em>"the same construction with the regular representation gives rise to the Plancherel measure"</em>, and <em>"the Schur-Weyl measure charges only the Young diagrams whose lengths are smaller than N"</em> — F3, in the literature's own words. The term <strong>"Schur-Weyl measure" appears nowhere outside <code>library/</code></strong> (0 hits in <code>content/</code>, <code>docs/</code>, <code>computations/</code>, <code>.beans/</code>).</p>
+<p>And <strong>Féray–Méliot §6.1 states this pairing outright</strong>, in the paper §2 already cites — <a href="https://github.com/litlfred/qou/blob/HEAD/library/arxiv-1001.2180v2/sections/sec-026-61-decomposition-of-tensor-representations.md"><code>library/arxiv-1001.2180v2/sections/sec-026-61-decomposition-of-tensor-representations.md</code></a>: the module gives the <em>Schur-Weyl measure</em> <code>f^λ·dim U_λ/N^n</code>, <em>"the same construction with the regular representation gives rise to the Plancherel measure"</em>, and <em>"the Schur-Weyl measure charges only the Young diagrams whose lengths are smaller than N"</em> — F3, in the literature's own words. The term <strong>"Schur-Weyl measure" appears nowhere outside <code>library/</code></strong> (0 hits in <code>content/</code>, <code>docs/</code>, <code>computations/</code>, <code>.beans/</code>).</p>
 <h3>What route 1 now turns on</h3>
-<p><strong>Only <code>N</code>.</strong> Not which of two families — which <code>N</code> the nucleus is a state at. At N=2 the module reading is excluded for Φ₃; at N=3 it is live and gives a measure that is neither survivor. Note <code>content/…/mass-theory/schur-weyl-mass-decomposition.md:19</code> records the corpus keeping λ with rows beyond 3, and the atom's strand count is itself disputed in-corpus (<code>H_{A+Z}</code> in <code>atomic-braid.md:2</code> vs <code>H_{3A}</code> in <code>schur-weyl-mass-decomposition.md:1</code> and <code>hecke/hecke_3a_weights.py:5</code>), with no block reconciling them.</p>
+<p><strong>Only <code>N</code>.</strong> Not which of two families — which <code>N</code> the nucleus is a state at. At N=2 the module reading is excluded for Φ₃; at N=3 it is live and gives a measure that is neither survivor. Note <code>content/…/mass-theory/schur-weyl-mass-decomposition.md:19</code> records the corpus keeping λ with rows beyond 3, and the atom's strand count is itself disputed in-corpus (<code>H_{A+Z}</code> in <code>atomic-braid.md:2</code> vs <code>H_{3A}</code> in <code>schur-weyl-mass-decomposition.md:1</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_3a_weights.py#L5"><code>hecke/hecke_3a_weights.py:5</code></a>), with no block reconciling them.</p>
 <h3>Not established</h3>
 <p>Which family Φ_k should use. Route 1 is <strong>narrowed and partly excluded, not completed</strong>. <code>d_q²/D²</code> is the share of neither object here — it is the RT/Verlinde weight of the <code>S²×S¹</code> Hilbert space, a third carrier again.</p>
 <h2>2026-09-05 (later) — SETTLED: <code>N = 2</code>. And my own "route 1 turns on which N" is RETRACTED.</h2>
-<p><strong>Probe:</strong> <code>computations/probes/which_n_the_nucleus_is_a_state_at_probe.py</code>, 9/9, exit 0, mpmath 50 dps, zero builtin-float coercions, no witness.
-<strong>Audit:</strong> <code>docs/audits/2026-09-05-which-n-the-nucleus-is-a-state-at.md</code>.</p>
+<p><strong>Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/which_n_the_nucleus_is_a_state_at_probe.py"><code>computations/probes/which_n_the_nucleus_is_a_state_at_probe.py</code></a>, 9/9, exit 0, mpmath 50 dps, zero builtin-float coercions, no witness.
+<strong>Audit:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-which-n-the-nucleus-is-a-state-at.md"><code>docs/audits/2026-09-05-which-n-the-nucleus-is-a-state-at.md</code></a>.</p>
 <h3>The answer: <code>N = 2</code> — and it was already recorded, four ways</h3>
 <p>Not derived here; it follows from the <strong>convention-D owner ruling of 2026-08-15</strong>.</p>
 <ol>
 <li><code>wedderburn_jones_markov.py:177</code> — <code>_y_su_n(n, mp.mpf(str(q_val)), 2)</code>. The third argument <strong>is</strong> <code>N</code>.</li>
 <li><code>wedderburn_jones_markov.py:129-133</code> — <em>"D's weights are the <strong>SU(2) quantum dimensions</strong> … The defining difference is the row cap: <code>y_λ = 0</code> for <code>ℓ(λ) > 2</code>"</em>.</li>
 <li><code>wedderburn_jones_markov.py:386-391</code> — the vanishing blocks <em>"span <code>ker(H_n ↠ TL_n)</code>, of dimension <code>n! − Catalan(n)</code> (1, 10, 78, 588, 4611, 38890 at n = 3..8)"</em>, citing sorry-free <code>QOU.QBeta.WenzlWeight.conventionD_weight_eq_zero_iff</code>.</li>
-<li><strong><code>docs/audits/2026-09-05-phi-k-weight-family.md:105</code> — <em>"Production is <code>N = 2</code> (convention D)"</em>.</strong> Stated outright, in the very audit whose §7 I was answering.</li>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-phi-k-weight-family.md#L105"><code>docs/audits/2026-09-05-phi-k-weight-family.md:105</code></a> — <em>"Production is <code>N = 2</code> (convention D)"</em>.</strong> Stated outright, in the very audit whose §7 I was answering.</li>
 </ol>
 <h3>The chain, verified independently (check A)</h3>
 <p><code>Σ_{ℓ(λ)≤2} (f^λ)² = Catalan(n) = dim TL_n</code>, and <code>n! − C_n</code> reproduces <strong>all six</strong> of the corpus's kernel dimensions exactly (5/5/6/1, 14/14/24/10, 42/42/120/78, 132/132/720/588, 429/429/5040/4611, 1430/1430/40320/38890). So:</p>
 <pre><code>H_n(q) ↠ TL_n(q) ≅ End_{U_q sl_2}(V^{⊗n})
 </code></pre>
 <p>and convention D zeroes <code>y_λ</code> <strong>precisely on the kernel</strong>. The canonical trace does not merely tolerate <code>N = 2</code> — it is <strong>defined on the <code>N = 2</code> quotient</strong>. Horn 1 of §7 is the corpus's actual position, structurally rather than in prose; horn 2 is not a rival, because <code>TL_n</code> <strong>is</strong> that endomorphism algebra.</p>
-<h3>🛑 RETRACTION — two errors, both mine, both merged in #6768</h3>
+<h3>🛑 RETRACTION — two errors, both mine, both merged in <a href="https://github.com/litlfred/qou/issues/6768">#6768</a></h3>
 <p><strong>(a) Depth is off by one.</strong> The Φ_k audit defines <em>"Depth <code>k</code> means <code>k+1</code> rows"</em> (line 104). So depth 3 is <strong>exactly 4 rows</strong>, and "≥ 3 rows" — what my probe measured — is <strong>depth ≥ 2</strong>. The numbers were right; the stratum name was not.</p>
 <p><strong>(b) The conclusion drawn from it is false.</strong> On the real depth-3 stratum (exactly 4 rows), <code>N = 3</code> gives <strong>0.0</strong> too:</p>
 <table>
@@ -1455,7 +1455,7 @@ weight family it was computed under.</p>
 <li>Anything about the colour sector — <code>N = 3</code> appears only as the tested alternative, and it fails the same way.</li>
 </ul>
 <h3>Corrections landed on the merged artifacts</h3>
-<p><code>schur_weyl_share_is_a_third_measure_probe.py</code> (label + header, still 6/6) and <code>docs/audits/2026-09-05-schur-weyl-share-is-a-third-measure.md</code> (correction banner, F3 row, §0 conclusion, §3 caption and closing, §8 open item). F1, F2 and F4 are unaffected — none depends on the depth labelling.</p>
+<p><code>schur_weyl_share_is_a_third_measure_probe.py</code> (label + header, still 6/6) and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-schur-weyl-share-is-a-third-measure.md"><code>docs/audits/2026-09-05-schur-weyl-share-is-a-third-measure.md</code></a> (correction banner, F3 row, §0 conclusion, §3 caption and closing, §8 open item). F1, F2 and F4 are unaffected — none depends on the depth labelling.</p>
 <h3>2026-09-05 addendum — the corpus-grep: <code>N = 2</code> is DERIVED and was closed a month ago, plus a second error of mine</h3>
 <p>A six-path corpus-grep (path 0 unavailable — <code>paper-assistant</code> MCP <code>ENOENT</code>, so greps only) strengthens the answer well past "ruled" and finds one more defect in my merged note.</p>
 <p><strong>It is derived, sorry-free, from a framework axiom — and the same axiom excludes <code>N = 3</code>.</strong> <code>VolumeConstraintForcesFibreTwo.lean</code> (0 sorries), from condition (v) of <code>def:quantum-observable-universe</code> (<code>ε : Λ²V → 𝟙</code>, <code>dim Λ²V = C(N,2)</code>):</p>
@@ -1463,12 +1463,12 @@ weight family it was computed under.</p>
 theorem exteriorSquareDim_three_ne_one  : exteriorSquareDim 3 ≠ 1 := by decide    -- :168
 </code></pre>
 <p>Second route: convention D inverts to Wenzl level <code>r = 2</code> on the nose, and <code>2026-08-16-su-r-level-tower-gap-map.md:57-61</code> identifies <strong>fibre dimension <code>N</code> = Wenzl level <code>r</code></strong>.</p>
-<p><strong>It was closed 2026-08-07.</strong> Bean <strong><code>qou-fvzm</code></strong> is <code>completed</code>: <em>"CLOSED FOR GOOD 2026-08-07 by main commit <code>f92a8b15</code> 'N = 2 is LOCKED IN for the mass pipeline'."</em> Commit verified: <code>f92a8b1500</code>. Its mechanism note is the sharpest statement of why: <code>χ_λ</code> are <strong>N-independent</strong>, so all N-dependence sits in the weights, and <em>"'row cap kills the singlet' and 'Ocneanu weight vanishes' are ONE fact"</em>. It also records that moving to <code>N = 3</code> would <strong>re-weight surviving channels</strong>, not merely add blocks — <code>y_(2,1)/y_(3) = q[2]_q[N−1]_q/[N+2]_q</code>.</p>
+<p><strong>It was closed 2026-08-07.</strong> Bean <strong><a href="../qou-fvzm/"><code>qou-fvzm</code></a></strong> is <code>completed</code>: <em>"CLOSED FOR GOOD 2026-08-07 by main commit <a href="https://github.com/litlfred/qou/commit/f92a8b15"><code>f92a8b15</code></a> 'N = 2 is LOCKED IN for the mass pipeline'."</em> Commit verified: <a href="https://github.com/litlfred/qou/commit/f92a8b1500"><code>f92a8b1500</code></a>. Its mechanism note is the sharpest statement of why: <code>χ_λ</code> are <strong>N-independent</strong>, so all N-dependence sits in the weights, and <em>"'row cap kills the singlet' and 'Ocneanu weight vanishes' are ONE fact"</em>. It also records that moving to <code>N = 3</code> would <strong>re-weight surviving channels</strong>, not merely add blocks — <code>y_(2,1)/y_(3) = q[2]_q[N−1]_q/[N+2]_q</code>.</p>
 <p><strong>The conflation I was entertaining is named in the corpus.</strong> <code>eightfold-intro.md:26</code>: <em>"because we have set <code>n = 3</code> and would like <code>N = 3</code>. <strong>Setting <code>n = 3</code> does not make <code>N = 3</code>.</strong>"</em> And colour does not change the fibre: the canonical <code>bring_color_weighted</code> path runs <code>z_D = q³/(q²+1)</code> and applies colour as a <strong>δ-perturbation on the p–n interface</strong> (<code>closed_form_tau_M.py:305-307</code>); the only <code>N = 3</code> fibre in <code>computations/</code> is a probe fixture.</p>
 <h3>🛑 A SECOND error in my merged note: F4 computes the share of the wrong algebra</h3>
 <p>F4 says horn 2's <code>End(V^{⊗n})</code> has block share <code>(f^λ)²/n!</code>. <strong>At <code>N = 2</code> that is <code>H_n</code>, which is not the operator algebra of the pair.</strong> <code>q</code>-Schur–Weyl is an isomorphism only for <code>N ≥ n</code>; at <code>N = 2</code>, <code>n = 3A</code> the map <code>H_n(q) ↠ TL_n(q)</code> is surjective with kernel <code>n! − C_n</code>. The correct share is <code>(f^λ)²/C_n</code> over <code>ℓ(λ) ≤ 2</code> — exactly what check C of the new probe computes.</p>
 <p><strong>The bare <code>≅</code> is a live corpus defect in three further places</strong>: <code>notation-collisions.md:153</code>, <code>MassLeftMulEndomorphism.lean:20</code> (<em>"literally an endomorphism of <code>V^⊗ⁿ</code>"</em>), <code>wenzl-bridge-applicability-qou.lean:33</code>. Self-contradicted by <code>TraceBlindSector.lean:11</code> (<code>TL_n(q) = End_{U_q(sl₂)}(V^{⊗n})</code>) and by <code>wedderburn_jones_markov.py:388</code>'s own kernel dimensions. Two sites get it right: <code>QSchurWeyl.lean:11</code> (<em>"the <strong>image of</strong>"</em>) and <code>RowCap.lean:48-56</code> (<em>"a number read off <code>S^λ</code> for <code>ℓ(λ) > N</code> is a number about the algebra, not about the carrier"</em>).</p>
-<p>The <code>N ≥ n</code> condition is stated in a <strong>held but uncited</strong> source — <code>library/black-samson-phd2010sp</code> pp. 30-31: <em>"For <code>d ≤ n</code>, <code>π_d</code> is injective. In the sequel we will be concerned with the other extreme, where <code>π_d</code> is <strong>far from injective</strong>"</em>, at <code>(m|n) = (2|0)</code> = Jones = <code>N = 2</code>. That is this framework at <code>d = 3A ≫ 2</code>. Zero citations outside <code>library/</code>.</p>
+<p>The <code>N ≥ n</code> condition is stated in a <strong>held but uncited</strong> source — <a href="https://github.com/litlfred/qou/tree/HEAD/library/black-samson-phd2010sp"><code>library/black-samson-phd2010sp</code></a> pp. 30-31: <em>"For <code>d ≤ n</code>, <code>π_d</code> is injective. In the sequel we will be concerned with the other extreme, where <code>π_d</code> is <strong>far from injective</strong>"</em>, at <code>(m|n) = (2|0)</code> = Jones = <code>N = 2</code>. That is this framework at <code>d = 3A ≫ 2</code>. Zero citations outside <code>library/</code>.</p>
 <h3>Two sourcing errors of mine, corrected</h3>
 <ul>
 <li><strong>Descartes does not force <code>dim V = 2</code>.</strong> I cited <code>state_space_natural_three_sym2_gate.py:8-17</code>'s <em>"by the Descartes condition"</em>. The corpus forbids that: <code>schur-weyl-eightfold.md:53</code> (<em>"compatible with but does not uniquely force"</em>) and <code>2026-08-04-ocneanu-trace-parameter-audit.md:114</code> (<em><strong>"Do not claim <code>N = 2</code> is forced by the Descartes condition"</strong></em>).</li>
@@ -1484,16 +1484,16 @@ theorem exteriorSquareDim_three_ne_one  : exteriorSquareDim 3 ≠ 1 := by decide
 <p>Two new measurements, both in exact rational arithmetic, both with their own
 witness:</p>
 <p><strong>(1) Molien IS the literature's q-Plancherel measure — now exact, not sampled.</strong>
-<code>probes/molien_feray_meliot_bridge_probe.py</code> (5/5). The bean already recorded
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/molien_feray_meliot_bridge_probe.py"><code>probes/molien_feray_meliot_bridge_probe.py</code></a> (5/5). The bean already recorded
 this identification 'exact in Q(q), n=2,3,4,5'. It is now verified for EVERY
 partition of n=1..9 (96 of them) as equality of rationals, plus the two
 identities that make the kappa exponent forced rather than chosen
 (<code>sum h = n(lam)+n(lam')+n</code>, <code>kappa = n(lam')-n(lam)</code>, both over n&#x3C;=10), plus
 Feray-Meliot's duality <code>M_{n,1/Q}(lam') = M_{n,Q}(lam)</code> over n&#x3C;=9 — which is
 what lets their q&#x3C;1 theorems reach the substrate's Q = q0^2 ~ 1.232.
-<code>prop:q-plancherel-asymptotic-skeleton</code> is rehomed onto it (<code>qou-j7ef</code>, PR #6771).</p>
+<code>prop:q-plancherel-asymptotic-skeleton</code> is rehomed onto it (<a href="../qou-j7ef/"><code>qou-j7ef</code></a>, <a href="https://github.com/litlfred/qou/pull/6771">PR #6771</a>).</p>
 <p><strong>(2) Only Molien is a measure BY IDENTITY.</strong>
-<code>probes/plancherel_deformation_uniqueness_probe.py</code> (3/3). Of the three
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_deformation_uniqueness_probe.py"><code>probes/plancherel_deformation_uniqueness_probe.py</code></a> (3/3). Of the three
 numerators in the corpus, over [n]_q!, exactly one sums to 1:</p>
 <pre><code>(f^lam)^2             -> n!/[n]_q!, falls 0.980 -> 0.326 over n=3..12
 f^lam q^{-kappa} d_q  -> 1, exactly, every n, every q
@@ -1519,12 +1519,12 @@ theorem rather than by construction, externally grounded, and its kappa is
 forced. The cost is that it CHANGES THE k=3 ANSWER — the FR-variance route
 names 5_2 under Molien and 6_1 under <code>d_q^2/D^2</code>. The paper's structural 6_1
 naming comes from the GB-filtration route and carries no weight family at all
-(<code>qou-9b50</code>), so it is untouched either way; but the FR route's agreement with
+(<a href="../qou-9b50/"><code>qou-9b50</code></a>), so it is untouched either way; but the FR route's agreement with
 it is not.</p>
 <p><strong>STILL OPEN, and it is the author's call</strong>, because wiring a family into the
 production Phi_k moves physics-facing numbers and the choice is not derived.</p>
-<h2>2026-09-05 — coordination from #6768, INDEPENDENTLY VERIFIED here</h2>
-<p>A sibling agent working route 1 posted findings on #6771. I re-checked every
+<h2>2026-09-05 — coordination from <a href="https://github.com/litlfred/qou/issues/6768">#6768</a>, INDEPENDENTLY VERIFIED here</h2>
+<p>A sibling agent working route 1 posted findings on <a href="https://github.com/litlfred/qou/issues/6771">#6771</a>. I re-checked every
 checkable one rather than relaying them; all hold.</p>
 <ul>
 <li><strong>FM §6.1 states the Schur-Weyl measure outright</strong> —
@@ -1533,7 +1533,7 @@ charges only the Young diagrams whose lengths are smaller than N'</em>. Neither 
 us had opened that section; I had grepped sec-002/004/021 only.</li>
 <li><strong>'Schur-Weyl measure' has 0 hits outside <code>library/</code></strong> (content, docs,
 computations, .beans). Verified.</li>
-<li><strong><code>library/arxiv-1009.4034v1</code></strong> (Meliot, <em>Kerov's CLT for Schur-Weyl
+<li><strong><a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1009.4034v1"><code>library/arxiv-1009.4034v1</code></a></strong> (Meliot, <em>Kerov's CLT for Schur-Weyl
 measures</em>) is held and greppable, <strong>0 citations in references.ts</strong>. Verified.
 Available source, not yet used — deliberately NOT added as a reference entry,
 since an entry nothing cites is noise.</li>
@@ -1543,7 +1543,7 @@ every partition of n=1..9 at N=2 and N=3. Total <code>SUM f^lam*qdim</code> over
 with >2 rows is exactly 0.0 at n=3,6,9.</li>
 </ul>
 <p><strong>TWO MORE MEASURES EXIST and my four-family table was implicitly exhaustive.</strong>
-Corrected in the #6771 body. Neither is a production path, which the four are:</p>
+Corrected in the <a href="https://github.com/litlfred/qou/issues/6771">#6771</a> body. Neither is a production path, which the four are:</p>
 <ul>
 <li><code>V^{n}</code> Schur-Weyl share: <code>f^lam * prod[N+c]_q/[h]_q</code>, index set = lam with
 &#x3C;= N rows, normaliser <code>[N]_q^n</code>. Different index set AND normaliser, so it
@@ -1551,9 +1551,9 @@ is NOT a rescaling of Molien.</li>
 <li>classical <code>(f^lam)^2/n!</code> via <code>End(V^{n})</code>. Normalised by Burnside at every
 n — but <strong>q-INDEPENDENT</strong>, which is an objection to it as a Phi_k weight,
 not a feature: it can carry no substrate dependence into the functional.
-Flagged back to #6768.</li>
+Flagged back to <a href="https://github.com/litlfred/qou/issues/6768">#6768</a>.</li>
 </ul>
-<p><strong>WHAT I HAVE THAT ROUTE 1 DOES NOT.</strong> #6768 frames it as <em>'route 1 now turns on
+<p><strong>WHAT I HAVE THAT ROUTE 1 DOES NOT.</strong> <a href="https://github.com/litlfred/qou/issues/6768">#6768</a> frames it as <em>'route 1 now turns on
 one thing only: which N the nucleus is a state at'</em>. True of route 1, but the N
 question and the family question are not independent downstream — measured, the
 ratio <code>w_Molien/w_dimq2</code> at q0 normalised to its own mean spreads
@@ -1586,11 +1586,11 @@ dimq2_selfnorm        1.0660       6_1       1.0478       +1.7%
 (+21.4% vs +1.7%) while the paper's 6_1 gets NONE — 6_1 lands at 1.6068x,
 WORSE than that arm's own baseline. The paper's structural 6_1 naming is
 untouched either way: it comes from the GB-filtration route, which carries no
-weight family (qou-9b50), and the verdict string now says so.</p>
+weight family (<a href="../qou-9b50/">qou-9b50</a>), and the verdict string now says so.</p>
 <p><strong>Blast radius, measured (option C):</strong> <del>4 of 36</del> <strong>11 of 37</strong> live
 <code>w_lambda</code>-referencing files. <code>w_lambda</code> is a NAME shared by different objects;
 counting the name was the wrong measurement — but so was my replacement for it.</p>
-<p><strong>SUPERSEDED 2026-09-05 (PR #6840).</strong> The 4 was an undercount by a factor of
+<p><strong>SUPERSEDED 2026-09-05 (<a href="https://github.com/litlfred/qou/pull/6840">PR #6840</a>).</strong> The 4 was an undercount by a factor of
 ~2.75, and the sentence it supported — "the one real non-harness consumer
 besides the k=3 test is <code>beta_ew_delta_I_321_and_wedderburn.py</code>" — is FALSE.
 Seven files build <code>dim_q(...)^2 / q_factorial(...)</code> and NONE was visible to the
@@ -1616,7 +1616,7 @@ gives 0.457 (I had dropped q^{-kappa}); nearly recorded beta_EW as invariant
 under the whole choice; and a dated ruling banner in prose plus a JS
 string-concatenation bug that broke the manifest. All recorded at the point
 where the next reader would repeat them.</p>
-<h3>Reconciliation with the parallel route-1 pass (#6768, merged 08:52Z)</h3>
+<h3>Reconciliation with the parallel route-1 pass (<a href="https://github.com/litlfred/qou/issues/6768">#6768</a>, merged 08:52Z)</h3>
 <p>That pass reported <em>'Not established: which family Phi_k should use. Narrowed
 and partly excluded, not closed.'</em> <strong>That was correct and is not contradicted
 here.</strong> Route 1 asks which object the nucleus is a state in, and it genuinely
@@ -1629,11 +1629,11 @@ second leg under my exact-rational result, and their F2/F3/F4 are why the
 <code>V^{n}</code> share and classical <code>(f^lam)^2/n!</code> are recorded here as further
 measures rather than as arms. So: their measurement stands, its 'not closed'
 verdict was accurate as of its merge, and the ruling superseded it.</p>
-<h2>2026-09-05 — the alpha_EM axis, triaged (PR #6840)</h2>
+<h2>2026-09-05 — the alpha_EM axis, triaged (<a href="https://github.com/litlfred/qou/pull/6840">PR #6840</a>)</h2>
 <p>The corrected blast radius exposed three alpha_EM files the 4-of-36 figure had
 hidden. That axis is the one that matters: the corpus's ONE scoreable L2 result
 (m_K/m_pi) is alpha_em-conditional.</p>
-<p><code>probes/alpha_em_b2_weight_family_triage_probe.py</code> (2/2, 50 dps, no float64).
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/alpha_em_b2_weight_family_triage_probe.py"><code>probes/alpha_em_b2_weight_family_triage_probe.py</code></a> (2/2, 50 dps, no float64).
 <code>alpha_em_b2_scalar_c_probe.py</code> pins the B2 scalar c on w_(4,1)(q0) and its own
 verdict calls that 'the canonical MARKOV normalization'. At lambda=(4,1), n=5:</p>
 <pre><code>Plancherel  d_q^2/[5]_q!        = 0.12862000417524688333   what it COMPUTES
@@ -1699,13 +1699,13 @@ number anyway); 1 is affected in principle but route-invariant; 1 is a correct
 labelled two-arm tabulation. The remaining 8 are NOT triaged.</p>
 <h2>2026-09-05 — the 26 name-gate-missed files, TRIAGED. Net consequence: none.</h2>
 <p><code>probes/../audits/molien_name_gate_missed_triage.py</code> (1/1). The 26 that the name
-gate never examined (13th blindness mode, PR #6867) are NOT a blast radius:</p>
+gate never examined (13th blindness mode, <a href="https://github.com/litlfred/qou/pull/6867">PR #6867</a>) are NOT a blast radius:</p>
 <pre><code>zero importers                24 of 26
 writes a committed witness     8
 shape_only (may not be family) 5
 my own session harnesses       2
 </code></pre>
-<p>PREMISE CORRECTED FIRST, because I had it wrong in #6867. I wrote there that
+<p>PREMISE CORRECTED FIRST, because I had it wrong in <a href="https://github.com/litlfred/qou/issues/6867">#6867</a>. I wrote there that
 mass_endomorphism.py "divides by the sum of its own weights and is therefore
 already self-normalised dim_q^2/D^2, which the ruling does not move." THE SECOND
 CLAUSE IS FALSE. Self-normalisation cancels a lambda-INDEPENDENT rescale --
@@ -1743,8 +1743,8 @@ class as everything else in this thread.</p>
 <p>NOT FIXED, separate defect: additive_wedderburn_volumes is float64 throughout
 (a, b = 0.0, 1.0) on a path ending at a CODATA comparison.</p>
 <h2>2026-09-05 (later still) — 🛑 RETRACTION: my "TL constraint" was a scope error the audit already names</h2>
-<p><strong>Probe:</strong> <code>computations/probes/phi_k_is_not_a_trace_probe.py</code>, 4/4, exit 0, zero builtin-float coercions, no witness.</p>
-<h3>What I claimed, merged in #6806</h3>
+<p><strong>Probe:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/phi_k_is_not_a_trace_probe.py"><code>computations/probes/phi_k_is_not_a_trace_probe.py</code></a>, 4/4, exit 0, zero builtin-float coercions, no witness.</p>
+<h3>What I claimed, merged in <a href="https://github.com/litlfred/qou/issues/6806">#6806</a></h3>
 <blockquote>
 <p><em>"Any weight family consistent with the corpus's canonical trace must vanish on <code>ker(H_n ↠ TL_n)</code> … no candidate currently on the table satisfies the corpus's own consistency requirement."</em></p>
 </blockquote>
@@ -1819,10 +1819,10 @@ class as everything else in this thread.</p>
 </tbody>
 </table>
 <p>Nonzero on every depth ≥ 2 stratum — peaking on <strong>depth 3, the chirality channel</strong> — and total mass exactly 1 at n = 3…9 (R2). The owner ruling <em>"molien. do the two arm reporting"</em> is unopposed by anything I measured.</p>
-<h3>What survives from #6806</h3>
+<h3>What survives from <a href="https://github.com/litlfred/qou/issues/6806">#6806</a></h3>
 <p>§1 (<code>N = 2</code>, four corpus witnesses — the question that audit was written to settle), §2 (the TL/Catalan arithmetic and the six kernel dimensions), §3 (the depth off-by-one and the <code>N = 3</code>-is-also-null measurement), and the follow-on §4c/§4d defects. <strong>Only §4's constraint and its endorsed measure are withdrawn.</strong></p>
 <h3>Contamination</h3>
-<p>The same claim was sent to sibling PR #6771 (comment 5550892514) as <em>"three of your four rows violate it"</em>. Corrected there. It reached no content block, no Lean file, no witness — the sibling's <code>qou-oots</code> closure was reached independently and does not rest on it.</p>
+<p>The same claim was sent to sibling <a href="https://github.com/litlfred/qou/pull/6771">PR #6771</a> (comment 5550892514) as <em>"three of your four rows violate it"</em>. Corrected there. It reached no content block, no Lean file, no witness — the sibling's <a href="./"><code>qou-oots</code></a> closure was reached independently and does not rest on it.</p>
 <p><strong>This is the third error of mine in this arc</strong> — after the depth off-by-one and the wrong-algebra F4 — and it is the same shape as both: a correct local measurement carried into a frame it does not license.</p>
 <h3>Route 1 is closed, and the answer is a negative (2026-09-05, same branch)</h3>
 <p>The retraction above left route 1 of the Φ_k audit §7 standing. It is now closed — measured, not argued — and it closes the <em>opposite</em> way to how §7 anticipates.</p>
@@ -1886,10 +1886,10 @@ class as everything else in this thread.</p>
 <p>h1 = <code>f^λ d_q^{SU(2)}(λ)/[2]_q^n</code> (dies at <code>[2+(−2)]_q = [0]_q = 0</code>); h2 = <code>(f^λ)²/Catalan(n)</code> over <code>ℓ(λ) ≤ 2</code> (TL_n <em>has</em> no wider blocks). By R1 each gives <code>Φ_k ≡ 0</code> for k ≥ 2. <strong>Scope-(b)</strong>, row cap cited.</p>
 <p><strong>The fork was real</strong> — max per-λ gap 0.305/0.205/0.206/0.217 at n = 3/6/9/12 — so §7 was sound at general <code>N</code>; it is the <code>N = 2</code> ruling, which post-dates it, that collapses it.</p>
 <p><strong>Not a derivation of Molien.</strong> Molien passes R1 where both horns fail it, and the owner ruled it canonical. That is <em>why the ruling was needed</em> — the route the audit ranked most decisive cannot answer — not a substitute for one. Routes 2 and 3 stay live.</p>
-<p>Probe <code>computations/probes/route_1_is_degenerate_at_n_two_probe.py</code> (5/5); audit §4e.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/route_1_is_degenerate_at_n_two_probe.py"><code>computations/probes/route_1_is_degenerate_at_n_two_probe.py</code></a> (5/5); audit §4e.</p>
 <h3>The "then pick a larger N" rescue is not available (2026-09-05)</h3>
 <p>§4e said the route-1 fork <em>would</em> decide at general <code>N</code>, which invites re-choosing <code>N ≥ 4</code> to revive both horns on depth ≥ 2. It is not a change of reading: the Ocneanu/Markov weights depend on <code>N</code> through a nontrivial rational function of <code>q</code>, so moving <code>N</code> re-weights every surviving channel.</p>
-<p>Reproduced independently at the proton q₀, 50 dps, balanced, against <code>y_{(2,1)}/y_{(3)} = [2]_q[N−1]_q/[N+2]_q</code> — the three values #6829 supplied on #6826:</p>
+<p>Reproduced independently at the proton q₀, 50 dps, balanced, against <code>y_{(2,1)}/y_{(3)} = [2]_q[N−1]_q/[N+2]_q</code> — the three values <a href="https://github.com/litlfred/qou/issues/6829">#6829</a> supplied on <a href="https://github.com/litlfred/qou/issues/6826">#6826</a>:</p>
 <table>
 <thead>
 <tr>
@@ -1917,13 +1917,13 @@ class as everything else in this thread.</p>
 </tbody>
 </table>
 <p>So a route-1 rescue by re-choosing <code>N</code> is a change of <strong>trace</strong>, and the trace is fixed by the convention-D ruling.</p>
-<p><strong>Verified vs cited, kept apart.</strong> The three ratios are verified here. The stronger identification — <code>N</code> <em>is</em> the Ocneanu parameter <code>a = q^{N−1}</code>, so "choose N" and "choose the trace" are one act — is #6829's and is cited, not asserted.</p>
+<p><strong>Verified vs cited, kept apart.</strong> The three ratios are verified here. The stronger identification — <code>N</code> <em>is</em> the Ocneanu parameter <code>a = q^{N−1}</code>, so "choose N" and "choose the trace" are one act — is <a href="https://github.com/litlfred/qou/issues/6829">#6829</a>'s and is cited, not asserted.</p>
 <p>Convention trap, confirmed: <code>ocneanu_N_lockin_probe</code>'s docstring writes the form <strong>asymmetrically</strong> (leading <code>q</code>) while <code>y_lambda_su_n</code> computes <strong>balanced</strong>; the arms differ by exactly that <code>q</code> (0.5431 / 0.8598 / 1.0635), so cross-reading them looks like a discrepancy and is not.</p>
-<p>Probe <code>computations/probes/ocneanu_n_lockin_crosscheck_probe.py</code> (3/3).</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ocneanu_n_lockin_crosscheck_probe.py"><code>computations/probes/ocneanu_n_lockin_crosscheck_probe.py</code></a> (3/3).</p>
 <h3>2026-09-06 — REOPENED. <code>completed</code> violated owner rule 13a, which landed today.</h3>
 <p><strong>Status changed <code>completed</code> → <code>in-progress</code>.</strong> Not a new finding; a status this
 bean's own body already contradicted.</p>
-<p><strong>The rule.</strong> <code>c1b63ac76d</code> (2026-09-06) added AGENTS.md §13a, owner directive,
+<p><strong>The rule.</strong> <a href="https://github.com/litlfred/qou/commit/c1b63ac76d"><code>c1b63ac76d</code></a> (2026-09-06) added AGENTS.md §13a, owner directive,
 verbatim <em>"Don't close beans with open conjectures!!!"</em>: a bean tracking a
 conjecture or an unsupported identification <strong>stays <code>todo</code> / <code>in-progress</code> until
 the mathematics closes — not until the <em>recording</em> of its openness is done.</strong></p>
@@ -1933,7 +1933,7 @@ the mathematics closes — not until the <em>recording</em> of its openness is d
 (in-progress; <strong>the CHOICE is open</strong>, the PRUNE is not)"</em>.</li>
 <li><strong>AGENTS.md:4426</strong>, the notation-collision register: <em>"Whether <code>$\dim_q^2$</code> is
 even the right numerator — against the Molien <code>$f^\lambda \dim_q(\lambda)$</code> …
-— is <strong>open</strong>, bean <code>qou-oots</code>."</em> The repo's own instructions name this bean
+— is <strong>open</strong>, bean <a href="./"><code>qou-oots</code></a>."</em> The repo's own instructions name this bean
 as the live carrier of an open question while the bean says it is done.</li>
 <li><strong>This branch's audit §5</strong>, under NOT established: <em>"<strong>Which family Φ_k should
 use.</strong> §4e removes route 1 as a way to answer it; it does not answer it."</em></li>
@@ -1948,15 +1948,15 @@ needed, and it is precisely <em>not</em> a derivation of the answer.</p>
 stayed open</strong> — the exact shape §13a names. Routes 2 and 3 of the Φ_k audit §7
 are still live; §7 route 2 (a same-<code>n</code>, within-stratum observable) is the
 nearest actionable one.</p>
-<h2>2026-09-08 — re-affirmed by the owner (chat): Molien. The 2026-09-05 ruling stands; the agent's audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §7.1 D2 wrongly listed the choice as open and is corrected on the same branch. Remaining in-progress scope is the α_EM-axis triage (PR #6840), not the choice.</h2>
+<h2>2026-09-08 — re-affirmed by the owner (chat): Molien. The 2026-09-05 ruling stands; the agent's audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §7.1 D2 wrongly listed the choice as open and is corrected on the same branch. Remaining in-progress scope is the α_EM-axis triage (<a href="https://github.com/litlfred/qou/pull/6840">PR #6840</a>), not the choice.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M7 (qou-g16t) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<p>2026-10-10 (bean qou-we2d, PR #7557): Lean now proves the Molien weight M_mu(q^2) = q^{-kappa}/prod[h]<em>q is the z = 0 Markov trace and equals the symmetrising trace tau(T_w)=delta</em>{w,1} (QOU.SchurWeyl.SeminormalRep.molienMarkovTrace_symmetrising, eq_molien_of_zero; ocneanuWeight q 0 = molienWeight). Consequence for this bean: Molien as a TRACE weight has z = 0, so any channel that needs a Markov property with z != 0 (interface mu = tau(sigma)) cannot use it; Molien as a MEASURE is unaffected.</p>
+<p>Tracked under carrier M7 (<a href="../qou-g16t/">qou-g16t</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<p>2026-10-10 (bean <a href="../qou-we2d/">qou-we2d</a>, <a href="https://github.com/litlfred/qou/pull/7557">PR #7557</a>): Lean now proves the Molien weight M_mu(q^2) = q^{-kappa}/prod[h]<em>q is the z = 0 Markov trace and equals the symmetrising trace tau(T_w)=delta</em>{w,1} (QOU.SchurWeyl.SeminormalRep.molienMarkovTrace_symmetrising, eq_molien_of_zero; ocneanuWeight q 0 = molienWeight). Consequence for this bean: Molien as a TRACE weight has z = 0, so any channel that needs a Markov property with z != 0 (interface mu = tau(sigma)) cannot use it; Molien as a MEASURE is unaffected.</p>
 <h2>2026-09-14 — the ruling had TWO live carriers still saying "open", and AGENTS.md was one</h2>
 <p>The 2026-09-08 entry above says the audit doc was corrected. It was — rows D2
-of <code>docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md</code> (lines 624, 745)
+of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md"><code>docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md</code></a> (lines 624, 745)
 are on <code>main</code> and say so in their own words: <em>"This row was written as open by
 mistake; corrected 2026-09-08."</em> <strong>But the sweep stopped there.</strong> Measured
 <code>grep -rn "right numerator"</code> across <code>.md</code> / <code>.py</code> / <code>.ts</code>, excluding <code>.beans/</code>:
@@ -1970,12 +1970,12 @@ exactly <strong>two</strong> live carriers of the stale claim, and neither was a
 </thead>
 <tbody>
 <tr>
-<td><code>AGENTS.md:4924</code></td>
-<td><em>"Cross-atom consumers use the self-normalised <code>d_q^2/D^2</code> … Whether <code>dim_q^2</code> is even the right numerator … is <strong>open</strong>, bean <code>qou-oots</code>."</em></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md#L4924"><code>AGENTS.md:4924</code></a></td>
+<td><em>"Cross-atom consumers use the self-normalised <code>d_q^2/D^2</code> … Whether <code>dim_q^2</code> is even the right numerator … is <strong>open</strong>, bean <a href="./"><code>qou-oots</code></a>."</em></td>
 </tr>
 <tr>
-<td><code>computations/audits/confinement_filtration_vs_gbdepth_probe.py:180</code></td>
-<td><em>"bean <code>qou-oots</code> records that whether dim_q^2 is even the right numerator is OPEN"</em></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/confinement_filtration_vs_gbdepth_probe.py#L180"><code>computations/audits/confinement_filtration_vs_gbdepth_probe.py:180</code></a></td>
+<td><em>"bean <a href="./"><code>qou-oots</code></a> records that whether dim_q^2 is even the right numerator is OPEN"</em></td>
 </tr>
 </tbody>
 </table>
@@ -1990,7 +1990,7 @@ the paper's <code>6_1</code> gets <strong>no</strong> support under the canonica
 following the old sentence picks the arm that flatters a different knot.</p>
 <p><strong>The second carrier is MINE, and it is the laundering path this repo keeps
 recording.</strong> <code>confinement_filtration_vs_gbdepth_probe.py</code> merged ~2 h earlier
-(PR #7375). I did not measure that claim — I copied it out of AGENTS.md while
+(<a href="https://github.com/litlfred/qou/pull/7375">PR #7375</a>). I did not measure that claim — I copied it out of AGENTS.md while
 writing a probe whose whole §0 is about reading a convention off the corpus
 rather than assuming one. A stale instruction file produced a fresh artifact
 that then corroborates it; that is the mechanism, not a coincidence.</p>
@@ -2005,7 +2005,7 @@ AGENTS.md's own cited theorem <strong>already commits to fake-degree</strong> an
 never said so; resolving a bare <code>dim_q</code> to symmetric silently breaks the
 theorem being cited. Now stated in the line.</p>
 <p><strong>🛑 Do NOT collapse the two questions — the fix deliberately keeps them
-apart.</strong> <code>qou-oots</code> ruled the Φ_k <strong>weight family</strong>. The probe's two
+apart.</strong> <a href="./"><code>qou-oots</code></a> ruled the Φ_k <strong>weight family</strong>. The probe's two
 conventions are how <code>dim_q</code> <strong>itself</strong> is computed inside
 <code>def:knot-operator-energy</code>'s <code>E(λ,q)</code> — a different object from the Φ_k weight.
 The ruling reaches the first and, via the Molien identity, fixes fake-degree
@@ -2075,11 +2075,11 @@ invariant under Molien (it <em>is</em> invariant under the <code>d_q²/D²</code
 the same asymmetry recorded for <code>beta_ew_delta_I_321_and_wedderburn.py</code>);
 <code>alpha_em_b2_canonical_scale_ratio_probe</code> reports <code>y_(4,1)</code> vs <code>w_(4,1)</code> as an
 explicit two-arm comparison with Molien absent as a third arm.</p>
-<h2>Round 51 Formalization &#x26; 50-dps Witness (PR #8228)</h2>
+<h2>Round 51 Formalization &#x26; 50-dps Witness (<a href="https://github.com/litlfred/qou/pull/8228">PR #8228</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Module (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>):</strong> <code>folio/quantum-observable-universe/lean/QOU/AlphaEM/TwoLoopFlatTorusThetaAndWeightTriage.lean</code> (<code>jucysMurphy_n5_symmetric_weight_sum_eq_zero</code>, <code>jucysMurphy_n5_molien_strictly_negative</code>, <code>weight_families_41_strict_ordering</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>50-dps Witness:</strong> <code>computations/probes/round51-two-loop-flat-torus-theta-weight-and-peripheral-slope.witness.json</code> (<code>scriptHash: 879cd7fbcdb2</code>, <code>scriptCommitSha: bffc9aa954100eaed1adf1a81eb35fe56e86a5f2</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR:</strong> <code>litlfred/qou#8228</code> (<code>https://github.com/litlfred/qou/pull/8228</code>, head SHA <code>8335ad54a1e5c4f7a61669fed19de6b0184f0a4d</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8228"><code>litlfred/qou#8228</code></a> (<code>https://github.com/litlfred/qou/pull/8228</code>, head SHA <a href="https://github.com/litlfred/qou/commit/8335ad54a1e5c4f7a61669fed19de6b0184f0a4d"><code>8335ad54a1e5c4f7a61669fed19de6b0184f0a4d</code></a>).</li>
 <li class="task-list-item"><input type="checkbox" disabled> <strong>Reviewer-separated closure:</strong> Kept at <code>status: in-progress</code>.</li>
 </ul>
 <h2>2026-11-15 — the ruling does NOT reach <code>m_K/m_π</code>; the α_EM axis is two constructions</h2>
@@ -2094,7 +2094,7 @@ states its own motivation as: <em>"the corpus's ONE scoreable L2 result (m_K/m_p
 is alpha_em-conditional, so a weight-family change on this axis reaches the only
 sub-100x number the framework currently reports."</em> That is a reachability claim
 about the dashboard, <strong>asserted as a premise rather than measured</strong>.</p>
-<p><strong>Measured on <code>main</code> <code>b73f680ac5</code>: it is false.</strong> "The α_EM axis" is two
+<p><strong>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/b73f680ac5"><code>b73f680ac5</code></a>: it is false.</strong> "The α_EM axis" is two
 constructions that share a name and not a call graph.</p>
 <table>
 <thead>
@@ -2135,15 +2135,15 @@ invariant under the <code>d_q²/D²</code> arm but <strong>not</strong> under Mo
 <code>alpha_em_b2_canonical_scale_ratio_probe</code> (a two-arm <code>y_(4,1)</code> vs <code>w_(4,1)</code>
 comparison with Molien absent as a third arm). It narrows one stated worry.</p>
 <p><strong>The second-order finding, and it is the reusable one.</strong> The predecessor of this
-probe (<code>bond_order_jbullet_citation_probe.py</code>, #7406) died of a hardcoded
+probe (<code>bond_order_jbullet_citation_probe.py</code>, <a href="https://github.com/litlfred/qou/issues/7406">#7406</a>) died of a hardcoded
 <code>content/</code> path: run against the post-reorg tree it reported <em>21 of 31 failed</em>,
 every one of them the absent directory, and <strong>nothing wrong in the corpus</strong>
-(salvaged as #7742). Writing this probe I produced three variations on that same
+(salvaged as <a href="https://github.com/litlfred/qou/issues/7742">#7742</a>). Writing this probe I produced three variations on that same
 class, each caught by the probe itself:</p>
 <ol>
 <li><strong>Gated §0 on a tree the probe never reads</strong> — the content root, with a glob
 two levels deep when blocks sit three. It went red, correctly refusing to
-continue, on a path that cannot affect the conclusion. <strong>That is #7406's defect
+continue, on a path that cannot affect the conclusion. <strong>That is <a href="https://github.com/litlfred/qou/issues/7406">#7406</a>'s defect
 with the sign flipped</strong>: red for a reason that doesn't matter is as misleading
 as green for one. Gate on what you read, and nothing else.</li>
 <li><strong>Filtered weight matches with <code>ast.unparse</code> alone</strong>, which drops comments and
@@ -2157,9 +2157,9 @@ reproducing the defect. Match across whitespace by default.</li>
 </ol>
 <p><strong>Bean stays open</strong> per §13a. Its subject is a weight family whose consumers are
 still being triaged; two named producers remain, and nothing here touches them.</p>
-<p>PR #7894 rebased onto main <code>dc12b128cc</code> 2026-11-17 (probe-only; this note moved to the beans branch since beans/ is not on main). Probe re-run on that main: 14/14.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7894">PR #7894</a> rebased onto main <a href="https://github.com/litlfred/qou/commit/dc12b128cc"><code>dc12b128cc</code></a> 2026-11-17 (probe-only; this note moved to the beans branch since beans/ is not on main). Probe re-run on that main: 14/14.</p>
 <h2>2026-11-17 sibling sweep</h2>
-<p>PR #7894 (ready): the Molien weight does not reach m_K/m_pi. Left: review + merge on owner tap.
+<p><a href="https://github.com/litlfred/qou/pull/7894">PR #7894</a> (ready): the Molien weight does not reach m_K/m_pi. Left: review + merge on owner tap.
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

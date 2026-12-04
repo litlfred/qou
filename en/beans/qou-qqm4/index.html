@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T15:51:43Z">2026-09-03 15:51 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:01Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-pdg9 (c1 derived, PR #6492). Exact c2 = [eps^1]+[eps^2] of Dtr(1+eps) is in c1-leading-coefficient-derived-probe.witness.json: pp 357/32, pn 403/32, nn 217/16, T 3285/128, 3He 3451/128 (4He pending, order-4 series). Observation from that data: chain/atom at SECOND order is 3348/3285 = 1.019 (T) and 3040/3451 = 0.881 (3He), against 292/163 = 1.79 and 30/17 = 1.76 at first order -- the over-count nearly cancels one order up. qou-zrx2 called the q0 agreement 'higher-order terms partially cancelling'; this quantifies it exactly. Goal: (1) 4He c2 exact; (2) derive c2 by extending the [star] expansion to second order (the Y-terms Tr(Y P Y P') no longer vanish; K'' and the normaliser's second derivative enter); (3) explain the near-additivity structurally or refute it as coincidence at A=4.</p>
+<p>Successor to <a href="../qou-pdg9/">qou-pdg9</a> (c1 derived, <a href="https://github.com/litlfred/qou/pull/6492">PR #6492</a>). Exact c2 = [eps^1]+[eps^2] of Dtr(1+eps) is in c1-leading-coefficient-derived-probe.witness.json: pp 357/32, pn 403/32, nn 217/16, T 3285/128, 3He 3451/128 (4He pending, order-4 series). Observation from that data: chain/atom at SECOND order is 3348/3285 = 1.019 (T) and 3040/3451 = 0.881 (3He), against 292/163 = 1.79 and 30/17 = 1.76 at first order -- the over-count nearly cancels one order up. <a href="../qou-zrx2/">qou-zrx2</a> called the q0 agreement 'higher-order terms partially cancelling'; this quantifies it exactly. Goal: (1) 4He c2 exact; (2) derive c2 by extending the [star] expansion to second order (the Y-terms Tr(Y P Y P') no longer vanish; K'' and the normaliser's second derivative enter); (3) explain the near-additivity structurally or refute it as coincidence at A=4.</p>
 <p>2026-09-03: 4He c2 EXACT = 15307/512 (order-4 series, 15 min). Second-order chain/atom ratios: T 3348/3285 = 1.019, 3He 3040/3451 = 0.881, 4He (597/16)/(15307/512) = 19104/15307 = 1.248 -- against 1.79 / 1.76 / 3.43 at first order. So the second-order over-count is much smaller than the first-order one but is NOT uniformly ~1; 'nearly additive' in the title overstates 4He. Tensor-picture engine (tensor_picture_markov_trace_probe.py) reproduces the seminormal Markov trace on the deuteron words to every computed order for BOTH R-matrix h-placements -- both must, by uniqueness of the Markov trace at fixed loop value.</p>
 <p>2026-09-03 (later): c2 DERIVED. The tensor-picture generator is EXACTLY s + diag((q-1), 0, h, (q-1)), so tr_M(word) = sum over subsets S of letters of fixed-point counts of the sub-word with S deleted, weighted by diagonal pattern scalars; order eps^k needs |S| &#x3C;= k. c2_diagonal_insertion_expansion_probe.py reproduces c0, c1 and the exact c2 of all six words (4/4, 231 s). c2 by insertion class |S| = 0/1/2: pp 0, 9/4, 285/32; pn 0, 71/32, 83/8; nn 0, 35/16, 91/8; T 5/32, 321/128, 23; 3He 5/32, 41/16, 3103/128; 4He 11/64, 127/64, 14203/512 -- the pair class dominates. Lean: TensorPictureGenerator.lean (R = s + D(q), Hecke relation, Tr(K R)/(1+q^2)^2 = z_D, D(1+eps) expansion, Y anticommutes with s, Tr Y = 0), lean-direct exit 0.</p>
-<p>DONE — PR #6521 merged (a2e07cef4c). c2 derived by the diagonal-insertion expansion; every order is a fixed-point count over sub-words. Schur-Weyl checked on the D/T/3He words. Lean: TensorPictureGenerator.lean, lean-direct exit 0, no sorryAx.</p>
+<p>DONE — <a href="https://github.com/litlfred/qou/pull/6521">PR #6521</a> merged (a2e07cef4c). c2 derived by the diagonal-insertion expansion; every order is a fixed-point count over sub-words. Schur-Weyl checked on the D/T/3He words. Lean: TensorPictureGenerator.lean, lean-direct exit 0, no sorryAx.</p>
 <p>SUCCESSOR (new bean): does the eps-series converge at q_0 = 1.11? The coefficients grow 1/8 -> 19/8 -> 357/32 (ratios 19, 4.70). If the ratio settles below ~9 the series converges at eps = 0.11 and the expansion is a COMPUTE route to A=5,6 (cost 2^n C(L,&#x3C;=k), vs 15! for the direct trace). If not, it is a structural tool only. Decisive and cheap at n=6.</p>
 <h2>2026-09-06 — REOPENED: the six c2 values are the PRE-2026-09-05 word, MEASURED</h2>
-<p>Probe: <code>computations/probes/c2_is_stale_on_the_reordered_atom_word_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c2_is_stale_on_the_reordered_atom_word_probe.py"><code>computations/probes/c2_is_stale_on_the_reordered_atom_word_probe.py</code></a>.</p>
 <p>This bean completed <strong>2026-09-03</strong>; the atom word changed <strong>2026-09-05</strong> (owner ruling
-<code>qou-hu1f</code>). Sibling <code>qou-pdg9</code> was already reopened for the same cause at first order
+<a href="../qou-hu1f/"><code>qou-hu1f</code></a>). Sibling <a href="../qou-pdg9/"><code>qou-pdg9</code></a> was already reopened for the same cause at first order
 (c1 moved up to 163x). Measured here rather than inferred from the dates — all six moved:</p>
 <pre><code>case   c2 canonical (measured)   c2 recorded (grouped)   ratio
 pp            1.0312552               357/32  = 11.156    10.8x
@@ -1261,9 +1261,9 @@ T    (c2pn + c2nn)/c2T          1.019      1.0909
 </code></pre>
 <p>The reading that the first-order over-count 'nearly cancels one order up' is weaker under the
 canonical word and at 4He much weaker — it roughly doubles. So
-<code>docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md</code> is stale in its numbers,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md"><code>docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md</code></a> is stale in its numbers,
 though its title's conclusion holds a fortiori.</p>
-<p>Contrast FIRST order, where <code>chain_over_atom_He4_generic</code> (PR #6920) proves the 4He ratio is
+<p>Contrast FIRST order, where <code>chain_over_atom_He4_generic</code> (<a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>) proves the 4He ratio is
 24/7 for EVERY deletion-sum pair. No such invariance is claimed or observed at second order,
 and these numbers are evidence against one.</p>
 <h3>Same day — FIVE of the six exact canonical values ARE established (correcting my own note above)</h3>
@@ -1283,7 +1283,7 @@ T      1/64      97/128     **99/128**         3285/128
 4He    -         -          pending (n=12)     15307/512
 </code></pre>
 <p><strong>Self-test 3/3</strong> on the A=2 cases: the same driver on the grouped word returns 357/32, 403/32,
-217/16 — the recorded values exactly. <strong>And every [eps^1] reproduces PR #6920's c1</strong> (1/8, 1/16, 0,
+217/16 — the recorded values exactly. <strong>And every [eps^1] reproduces <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s c1</strong> (1/8, 1/16, 0,
 1/64, 1/8) by a route with no connection to [*] — an independent confirmation of that closed form.
 All five agree with the Richardson column to its extrapolation error, so the earlier 'nn ~ 1/16'
 guess is now confirmed rather than guessed.</p>
@@ -1302,7 +1302,7 @@ T      1/64      97/128     **99/128**         3285/128
 3He    1/8       141/128    **157/128**        3451/128
 4He    7/128     411/512    **439/512**        15307/512
 </code></pre>
-<p><strong>Every [eps^1] reproduces PR #6920's c1</strong> (1/8, 1/16, 0, 1/64, 1/8, 7/128) by a route with no
+<p><strong>Every [eps^1] reproduces <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s c1</strong> (1/8, 1/16, 0, 1/64, 1/8, 7/128) by a route with no
 connection to [*] — an independent confirmation of that closed form through the exact series. All
 six agree with the Richardson column to its extrapolation error.</p>
 <p><strong>Exact second-order chain/atom ratios:</strong></p>
@@ -1312,15 +1312,15 @@ T    (c2pn + c2nn)/c2T        3348/3285  = 1.019     **12/11**   = 1.0909
 4He  (c2pp+c2pn+c2nn)/c2He4  19104/15307 = 1.248     **960/439** = 2.1868
 </code></pre>
 <p>The 'over-count nearly cancels one order up' reading is weaker under the canonical word and at 4He
-roughly doubles. <code>docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md</code> is stale in its
+roughly doubles. <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md"><code>docs/audits/2026-09-04-c2-does-not-continue-the-cancellation.md</code></a> is stale in its
 numbers; its title's conclusion holds a fortiori.</p>
 <p><strong>Nothing analogous to the first order's invariance appears here.</strong> At first order
 <code>chain_over_atom_He4_generic</code> proves 24/7 for EVERY deletion-sum pair; 12/11, 232/157 and 960/439
 share no such structure, and are evidence against a second-order analogue.</p>
-<p><strong>Remaining on this bean:</strong> a closed form in (Z,N) for c2, as PR #6920 gives for c1. Six exact
+<p><strong>Remaining on this bean:</strong> a closed form in (Z,N) for c2, as <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a> gives for c1. Six exact
 points do not fix one — do not guess.</p>
 <h3>Same day — WHY things survive the ruling: the content-cancellation criterion (tested)</h3>
-<p>Probe: <code>computations/probes/content_cancellation_invariance_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/content_cancellation_invariance_probe.py"><code>computations/probes/content_cancellation_invariance_probe.py</code></a>.</p>
 <p>The ruling fallout had been case-by-case (c0 survives, c1 moves 163x, c2 moves 10-217x, the 4He
 first-order chain ratio 24/7 survives, the mirror difference survives at first order but not
 second). One rule accounts for all of it:</p>
@@ -1338,7 +1338,7 @@ then chosen because 3p+3n and T+3He carry the same content, and c2(3p) = 117/64,
 (canonical) / 963/32, 1451/64 (grouped) were computed AFTERWARDS purely to test it. Coefficients are
 fixed by content bookkeeping, not fitted. Row 3 is the control and fails invariance exactly as
 predicted.</p>
-<p>Incidentally all four new A=3 species reproduce PR #6920's c1 closed form at [eps^1] (19/64, 181/64,
+<p>Incidentally all four new A=3 species reproduce <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s c1 closed form at [eps^1] (19/64, 181/64,
 19/8, -5/32) — 4 more independent confirmations.</p>
 <p><strong>Note the first-order column: both content-cancelling combinations are 0, not merely equal.</strong> So at
 first order the surviving interface terms cancel too (pp -4 and nn +4 against pn 0). At second order
@@ -1353,9 +1353,9 @@ invariance FAILS. Do not promote that file's invariance to a structural one.</p>
 <p><strong>NOT a proof</strong> — a criterion stated from one case, tested on a second, with a control, at orders 0,
 1 and 2 only. It constrains COMBINATIONS, not individual values, so it gives no closed form for c2.</p>
 <h3>Same day — the FREE side's second order is forced by its first (probe, 8/8 incl. held-out 4He)</h3>
-<p>Probe: <code>computations/probes/free_word_second_order_product_structure_probe.py</code>. This is progress on
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/free_word_second_order_product_structure_probe.py"><code>computations/probes/free_word_second_order_product_structure_probe.py</code></a>. This is progress on
 goal (2) for HALF the object; it does not attempt the atom word.</p>
-<p>With u(Z,N) = (Z<em>S_p + N</em>S_n)/2 = 3Z - 2N (the c1 per-nucleon sum, PR #6920):</p>
+<p>With u(Z,N) = (Z<em>S_p + N</em>S_n)/2 = 3Z - 2N (the c1 per-nucleon sum, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>):</p>
 <pre><code>[e1](free)          = u * 2^(-A-1)
 2^(A+2) * [e2](free) = u^2/2 + (37Z + 20N)/2
 </code></pre>
@@ -1404,10 +1404,10 @@ combination, as it must be since the [e1] part cancels there.</p>
 <p>So the remaining work on goal (2) is the atom side alone, and it is now well-posed: 8 exact target
 values, one invariance constraint, and one refuted ansatz.</p>
 <h3>Same day — a THIRD stale artifact, and the first that is a COMMITTED WITNESS</h3>
-<p><code>computations/probes/c2-diagonal-insertion-expansion-probe.witness.json</code> (computedAt
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c2-diagonal-insertion-expansion-probe.witness.json"><code>computations/probes/c2-diagonal-insertion-expansion-probe.witness.json</code></a> (computedAt
 <strong>2026-09-04</strong>, the day before the ruling) contains all six <strong>grouped</strong> c2 values — 357/32, 403/32,
-217/16, 3285/128, 3451/128, 15307/512 — and none of the canonical ones. Unlike qou-pdg9 and
-qou-qqm4, which are beans, <strong>this is a committed record on main that a consumer reads.</strong></p>
+217/16, 3285/128, 3451/128, 15307/512 — and none of the canonical ones. Unlike <a href="../qou-pdg9/">qou-pdg9</a> and
+<a href="./">qou-qqm4</a>, which are beans, <strong>this is a committed record on main that a consumer reads.</strong></p>
 <p>Its producer <code>c2_diagonal_insertion_expansion_probe.py</code> implements the diagonal-insertion expansion
 [&#x3C;>] — an exact, ALL-ORDERS derivation of the Markov trace as a fixed-point count over sub-words, of
 which [*] is the |S| &#x3C;= 1 case. It reaches the word through <code>atom_canonical_crossings</code>, so like the
@@ -1422,7 +1422,7 @@ spent; it is the third such catch this session.</p>
 canonically and read the class split</strong>, then find the (Z,N) form from the pair terms. And that
 probe's own docstring already declines to assert a closed form, so not fitting one is the corpus's
 position and not merely mine.</p>
-<h3>[◇]'s witness is refreshed — canonical, 4/4, and a THIRD stale table came with it (2026-09-06, PR #6920)</h3>
+<h3>[◇]'s witness is refreshed — canonical, 4/4, and a THIRD stale table came with it (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h3>
 <p><code>c2-diagonal-insertion-expansion-probe.witness.json</code> no longer carries the grouped values. Re-run on
 the canonical word, 252 s, 4/4 assertions, all six <code>c₂</code> matching the tables this branch repaired.
 <strong>The class split this bean asked for, canonical:</strong></p>
@@ -1475,7 +1475,7 @@ the four, and <strong>predict the fourth</strong>. A held-out species at the sam
 against three parameters would not be. If it fails, the shape is wrong and that is the finding.</p>
 <p>Deliberately NOT done: reading a form off the six points above. Six points admit many
 parameterisations and this arc has been burned by exactly that.</p>
-<h3><code>A = 5</code> verdict: the <code>k(A)</code> form is REFUTED — and the <code>|S| = 2</code> pair-class decomposition (2026-09-06, PR #6920)</h3>
+<h3><code>A = 5</code> verdict: the <code>k(A)</code> form is REFUTED — and the <code>|S| = 2</code> pair-class decomposition (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h3>
 <p><strong>The zero-dof fit died, as a zero-dof fit should.</strong> <code>m(A) = (3/8)4^A + (15/2)2^A − 23</code> reproduced
 <code>13, 61, 193</code> with three parameters on three points. <code>⁵He</code> (<code>Z=2, N=3</code>, <code>n = 15</code>, <code>2¹⁵</code> basis
 states, 49 min) gives:</p>
@@ -1487,7 +1487,7 @@ one. This is the cheaper outcome to have learned: the form was going to be quote
 <p>🛑 <strong>My stated prediction was wrong before the run refuted it.</strong> Three artifacts said
 <code>k(5) = 663/2¹⁰</code>; <code>(3/8)·4⁵ + (15/2)·2⁵ − 23 = 384 + 240 − 23 = 601</code>, so the arithmetic error was
 mine. Verdict unaffected (601 misses 521 too), but the wrong number was in
-<code>c2_pairwise_shape_holdout_probe.py</code>, the <code>qou-pdg9</code> bean and PR #6920's body — all three corrected.</p>
+<code>c2_pairwise_shape_holdout_probe.py</code>, the <a href="../qou-pdg9/"><code>qou-pdg9</code></a> bean and <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s body — all three corrected.</p>
 <p>⚠ <strong>What the <code>A = 5</code> run does NOT test:</strong> species-independence of <code>k</code> at <code>A = 5</code>. One species yields
 one residual; it is consistent with the relation and cannot check it. Species-independence stays
 measured at <code>A = 2, 3, 4</code> (8 species, 3 constants). A second <code>A = 5</code> species would test it, ~49 min.</p>
@@ -1531,7 +1531,7 @@ exactly six species, so it is <strong>unfalsifiable at every reachable <code>A</
 route is to COUNT pair types, not fit them — this decomposition is that groundwork.</p>
 <p>Probes: <code>c2_pairwise_shape_holdout_probe.py</code>, <code>c2_pair_class_decomposition_probe.py</code> (exact
 <code>Fraction</code>s, no <code>q</code>, no witness).</p>
-<h3>The free word IS a product — my retraction of that mechanism was WRONG (2026-09-06, PR #6920)</h3>
+<h3>The free word IS a product — my retraction of that mechanism was WRONG (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h3>
 <p><strong>Correcting my own claim, recorded here because this bean carries the copy of it.</strong> Earlier in this
 session I retracted the factorisation reading of the free word's second order and wrote that the
 relation had "no mechanism attached". It has one, and it was the one I first proposed.</p>
@@ -1563,7 +1563,7 @@ the linear <code>(37Z + 20N)</code> comes from <code>−σ₂/2</code>. No versi
 <p>The probe's own prediction column agreed with the retraction because it had been written to the same
 wrong expression. <strong>A self-check only checks what you encoded.</strong></p>
 <p><strong>Contaminated and now corrected:</strong> the 🛑 box in
-<code>free_word_second_order_product_structure_probe.py</code> (rewritten), finding 5 of PR #6920's body, and
+<code>free_word_second_order_product_structure_probe.py</code> (rewritten), finding 5 of <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s body, and
 this bean. The <em>measured relation</em> was right throughout; only its status moves, from "empirical, 2
 free parameters" to "derived, 0".</p>
 <p><strong>Where this leaves goal (2).</strong> The <strong>free</strong> side of <code>c₂</code> is now fully derived at orders 0, 1, 2 —
@@ -1574,7 +1574,7 @@ remaining work than "derive <code>c₂</code>".</p>
 <p>🛑 Factorisation is <strong>not proved</strong> — disjoint strand triples is an argument, and 7 words across three
 orders and four pair classes is evidence. A Lean <code>tr(free; Z,N) = tr(p)^Z tr(n)^N</code> would settle it
 and does not exist. Worth opening as its own item.</p>
-<h2>🟢 GOAL (2) IS ANSWERED — <code>c₂</code> in closed form, as a BOND PRODUCT (2026-09-06, PR #6920)</h2>
+<h2>🟢 GOAL (2) IS ANSWERED — <code>c₂</code> in closed form, as a BOND PRODUCT (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h2>
 <p><code>c₂</code> has a closed form. It is <strong>not</strong> a form in <code>(Z, N)</code> alone — which is why the <code>(u, D)</code>
 leave-one-out had to miss, and that MISS is now explained rather than merely recorded. It is a form
 in the <strong>ordering</strong>:</p>
@@ -1624,9 +1624,9 @@ statement — that is the formalize-first follow-on and is the highest-value nex
 <li><strong>No <code>q₀</code> anywhere.</strong> Exact rational ε-coefficients, wired to nothing, no witness, no content
 block.</li>
 </ol>
-<p>Probe: <code>computations/probes/atom_bond_product_closed_form_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/atom_bond_product_closed_form_probe.py"><code>computations/probes/atom_bond_product_closed_form_probe.py</code></a>.</p>
 <h2>🛑 CORRECTION to the "goal (2) answered" section above — the bond half was ALREADY in the corpus</h2>
-<p>Measured, not suspected: <code>computations/probes/bond_factors_are_z_plus_d_probe.py</code>, 3/3.</p>
+<p>Measured, not suspected: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bond_factors_are_z_plus_d_probe.py"><code>computations/probes/bond_factors_are_z_plus_d_probe.py</code></a>, 3/3.</p>
 <p>The three bond factors that section calls "measured at <code>A = 3</code> by turning ONE interface on" are
 <strong>exactly</strong> the corpus's <code>∏ᵢ (z + dᵢ)</code>, coefficient for coefficient:</p>
 <pre><code>bond   the "measured" factor      z + d (interface letter kind)
@@ -1641,8 +1641,8 @@ nn     1/2, -1,  5/4              1/2, -1,  5/4    (sigma_inv)
 <code>prod_i (z + d_i)</code> over the <code>A−1</code> interfaces, <em>because</em> "the chain closure is a connected sum, and
 connected-sum multiplicativity of the Markov trace does not care how each summand's word is
 internally ordered." That is "disjointness is not monotonicity" in other words — so my claim that the
-reconciliation is something "neither bean states" is <strong>wrong</strong>, and PR #6920's finding 9 and its
-<code>qou-wdij</code> cross-reference both need reading with that correction.</p>
+reconciliation is something "neither bean states" is <strong>wrong</strong>, and <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>'s finding 9 and its
+<a href="../qou-wdij/"><code>qou-wdij</code></a> cross-reference both need reading with that correction.</p>
 <p><strong>What survives as new, and it is the half that turns a ratio into an absolute.</strong> The corpus's bond
 model is about the <strong>ratio</strong>, which cancels the free word entirely and therefore cannot give <code>c₀</code>,
 <code>c₁</code>, <code>c₂</code> — those are coefficients of the <strong>difference</strong> <code>Δ = tr(free) − tr(atom)</code>. The new part is</p>
@@ -1654,9 +1654,9 @@ that free half, so they are not re-derivations. Also new: the <strong>ε-series<
 <p><strong>Corrected framing to quote from here on:</strong> the closed form is the corpus's bond half —
 independently re-derived, not new — <strong>times</strong> a free half that is new. Not "goal (2) answered", and
 not a mechanism nobody had stated.</p>
-<p><strong>Why the grep missed it, which is the reusable part.</strong> The pre-#6920 checklist searched <code>.beans/</code>,
-<code>content/</code>, <code>docs/</code>, <code>computations/</code> and the library for the <em>topic</em>, and found <code>qou-kru4</code>,
-<code>qou-wdij</code> and <code>MonotoneWordTraceFactorizes</code>. It could not find this: the bond model lives in a
+<p><strong>Why the grep missed it, which is the reusable part.</strong> The pre-<a href="https://github.com/litlfred/qou/issues/6920">#6920</a> checklist searched <code>.beans/</code>,
+<code>content/</code>, <code>docs/</code>, <code>computations/</code> and the library for the <em>topic</em>, and found <a href="../qou-kru4/"><code>qou-kru4</code></a>,
+<a href="../qou-wdij/"><code>qou-wdij</code></a> and <code>MonotoneWordTraceFactorizes</code>. It could not find this: the bond model lives in a
 <strong>producer's docstring</strong>, and in probe filenames phrased as what they refute
 (<code>..._moves_absolute_traces_not_the_bond_model</code>, <code>..._is_overstated</code>). Standing lesson: <strong>read the
 docstring of the producer your result is about</strong> — here, the one word builder every claim in this arc
@@ -1672,7 +1672,7 @@ nn  = z' = z - h   = (1/2)(1, -2,  5/2, -5/2)   negative crossing
 </code></pre>
 <p>z = q^3/(q^2+1) at q = 1+eps (convention D); z' = z - h is FORCED by the quadratic relation
 (OcneanuTrace.markovParam_inv_eq_sub), so it is not an independent constant. This supersedes
-#6992's "z + d" reading -- both are 3/3 and they are the same object, but d_sigma_inv = -h and
+<a href="https://github.com/litlfred/qou/issues/6992">#6992</a>'s "z + d" reading -- both are 3/3 and they are the same object, but d_sigma_inv = -h and
 d_averaged = -h/2 are functions of z and h, which is why every offset vanishes when written this
 way. Corollary: upsilon_b = -tau_b for all three bonds, i.e. order 3 adds no degree of freedom;
 that is z's own -1/2-against-+1/2 and h's +1-against--1, inherited.</p>
@@ -1687,10 +1687,10 @@ c.g + c'.ginv -- stated without division so R stays a bare CommRing -- plus tr_m
 and tr_mul_gen_comb_of_quadratic. tr_mul_gen / tr_mul_geninv already covered the two like-bonds;
 the mixed bond had no counterpart and now does. ALL THREE ARE CONDITIONAL on TwoSidedMarkov,
 which has no instance -- conditional-proved is not premise-established, and this is evidence FOR
-that premise rather than a consequence of anything settled (qou-301d).</p>
+that premise rather than a consequence of anything settled (<a href="../qou-301d/">qou-301d</a>).</p>
 <p>OPEN / THE NEXT DISCRIMINATING MEASUREMENT. d_averaged_weighted = -h(1/2 - delta/4) with
 delta = O(eps^3) and h = O(eps), so delta first bites at eps^4: d_averaged == d_averaged_weighted
-identically through K=3 (asserted). So neither #6992 nor this probe determines the pn interface's
+identically through K=3 (asserted). So neither <a href="https://github.com/litlfred/qou/issues/6992">#6992</a> nor this probe determines the pn interface's
 kind -- both establish only that it is NOT sigma and NOT sigma_inv. ORDER 4 is where
 averaged_weighted predicts a DEVIATION from the plain average, and is the measurement that would
 settle it. Cost: A=3 at K=4 is ~4x the K=3 word cost. Also open: A >= 6, and A=4/A=5 at K=3
@@ -1698,7 +1698,7 @@ settle it. Cost: A=3 at K=4 is ~4x the K=3 word cost. Also open: A >= 6, and A=4
 <p>2026-09-07 (order 4): THE pn KIND IS SETTLED -- <code>averaged_weighted</code>, twice over. Probe:
 computations/probes/bond_pn_kind_order_four_discriminator_probe.py (exit 0, 122s). This CLOSES the
 open item the order-3 entry above left, and supersedes the "two-and-a-half determinations" caveat
-posted on #6992 and #7000.</p>
+posted on <a href="https://github.com/litlfred/qou/issues/6992">#6992</a> and <a href="https://github.com/litlfred/qou/issues/7000">#7000</a>.</p>
 <p>MY COST ESTIMATE ABOVE WAS WRONG. The entry above says "A=3 at K=4 is ~4x the K=3 word cost" and
 both PR bodies costed the discriminator as an A=3 word (~17 min). Wrong object: the bond factors are
 EXTRACTED at A=2, so the discriminator is an A=2 measurement -- 41 seconds. Do not repeat that
@@ -1741,13 +1741,13 @@ tr(a.sigma) = tr(a).z -- the premise of TwoSidedMarkov, the class every theorem 
 DisjointBlockTraceLaw is conditional on and which has NO INSTANCE. Six coefficients now, including
 eps^5 where z's own coefficient is 0 (a zero predicted and a zero measured, not vacuous). This is
 EVIDENCE and discharges nothing: conditional-proved is not premise-established, and that rule
-applies to numerical support exactly as to Lean. The route to the premise is still E_n (qou-301d).</p>
+applies to numerical support exactly as to Lean. The route to the premise is still E_n (<a href="../qou-301d/">qou-301d</a>).</p>
 <p>PROCESS TRAP, cost me the edits once and worth recording. <code>git checkout -- computations/</code> is the
 command used all session to revert the contended audit witnesses that a precision-gates run
 rewrites. It is TREE-WIDE, so it also destroys uncommitted probe work in computations/. Scope it
 (<code>git checkout -- computations/audits computations/*.witness.json</code>) or commit before running gates.</p>
 <p>2026-09-07 (CORRECTION to the order-5 entry above): "evidence for the TwoSidedMarkov premise, a
-class with NO INSTANCE" is WRONG, both halves, and it is a category error. PR #7067 proves
+class with NO INSTANCE" is WRONG, both halves, and it is a category error. <a href="https://github.com/litlfred/qou/pull/7067">PR #7067</a> proves
 TwoSidedMarkov is DERIVABLE from MarkovTrace in four lines -- cyclicity + T3 + the fact that H n is
 a Subalgebra, so y merges with x into y*x in H n and T3 applies -- and registers a global instance.
 So the class has an instance for every MarkovTrace. Worse: tr(a.sigma) = tr(a).z for a in H n is T3
@@ -1757,16 +1757,16 @@ reasoning in is not a weak result, it is a category error.</p>
 evaluates) satisfies Markov stabilisation at the atom word's interface positions with z = z_D. A
 fact about the concrete trace matching the abstract axioms -- classical (Jones/Ocneanu), unformalised
 here, strictly weaker and different. The numbers are unaffected; only their interpretation moved.
-Corrected in the probe's section 6, its docstring, and on #7023.</p>
+Corrected in the probe's section 6, its docstring, and on <a href="https://github.com/litlfred/qou/issues/7023">#7023</a>.</p>
 <hr>
-<p><strong>2026-09-08 — the ρ_pp target posted on #7000 was TAKEN OVER and answered elsewhere; no action needed here, but the result bears on this bean's own claim.</strong></p>
-<p>This bean was <code>in-progress</code> and 16 h stale (last update <code>2026-09-07T11:13Z</code>) with no response to the target posted on #7000 at 17:09Z, so per the stalled-claim protocol <code>qou-brng</code> computed it. <strong>Nothing of this bean's work was touched or duplicated</strong> — its bond-factor extraction is the <em>input</em>, used as published.</p>
+<p><strong>2026-09-08 — the ρ_pp target posted on <a href="https://github.com/litlfred/qou/issues/7000">#7000</a> was TAKEN OVER and answered elsewhere; no action needed here, but the result bears on this bean's own claim.</strong></p>
+<p>This bean was <code>in-progress</code> and 16 h stale (last update <code>2026-09-07T11:13Z</code>) with no response to the target posted on <a href="https://github.com/litlfred/qou/issues/7000">#7000</a> at 17:09Z, so per the stalled-claim protocol <a href="../qou-brng/"><code>qou-brng</code></a> computed it. <strong>Nothing of this bean's work was touched or duplicated</strong> — its bond-factor extraction is the <em>input</em>, used as published.</p>
 <p><strong>Result:</strong> the derived kind-dependent bond weight does <strong>not</strong> reproduce the measured three-body cumulant. Required <code>ρ_pp ≈ 1.641</code>; the bond factors give <strong>0.72–1.21</strong> across four identifications, and the principled (log/additive) one misses worst at 55.9 %. No carrier <code>m ∈ 1..6</code> closes it.</p>
 <p><strong>Why it matters here:</strong> this bean's order-4 discriminator is <em>confirmed as the input</em> and is not in question — the sign of the kind-dependence is right (<code>bond_pp > bond_pn</code>). What the comparison shows is that its <strong>magnitude</strong> is roughly half what the binding data would need. That is a constraint on the bond model that this bean's own front is best placed to interpret, and it was not visible from inside the extraction.</p>
-<p>Details and the anti-fit reasoning: <code>qou-brng</code>, and <code>computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py</code>.</p>
+<p>Details and the anti-fit reasoning: <a href="../qou-brng/"><code>qou-brng</code></a>, and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py"><code>computations/probes/rho_pp_kind_weight_does_not_close_b3_probe.py</code></a>.</p>
 <hr>
 <h2>2026-09-13 — §"What is NOT established" item 3 is STALE: BOTH halves already have Lean statements</h2>
-<p>Item 3 of the "GOAL (2) IS ANSWERED" section (written 2026-09-06, PR #6920) reads:</p>
+<p>Item 3 of the "GOAL (2) IS ANSWERED" section (written 2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>) reads:</p>
 <blockquote>
 <p><strong>NOT PROVED.</strong> … Neither the bond product nor the free-word factorisation has a
 Lean statement — that is the formalize-first follow-on and is <strong>the highest-value
@@ -1776,7 +1776,7 @@ next item on this arc</strong>.</p>
 <code>main</code> 2026-09-13; neither file is referenced anywhere in this bean.</p>
 <p><strong>Free-word factorisation — <code>QOU/MathlibExt/MonotoneWordTraceFactorizes.lean</code></strong>
 (landed 2026-09-04, i.e. <em>two days before</em> item 3; sorry-free, axiom-clean on 8
-decls per bean <code>qou-kru4</code>):</p>
+decls per bean <a href="../qou-kru4/"><code>qou-kru4</code></a>):</p>
 <ul>
 <li><code>tr_stabWord_eq_prod_tr</code> — a <strong>monotone</strong> word (ascending, letters <code>s m ∈ H (m+1)</code>
 stabilising <code>H m</code>) has <code>tr = ∏ tr(letter)</code>. This is the free-word factorisation.</li>
@@ -1801,21 +1801,21 @@ hypothesis is <strong>independent of the tower axioms</strong>, so it is not fre
 <p><strong>So what actually remains is narrower than item 3 says, and it is named in a
 different bean.</strong> The bond product is proved <em>conditional on</em> <code>InteriorMarkov</code>
 (<code>∀ g, ∀ a ∈ H g, ∀ b ∈ upper g, tr(a σ_g b) = z tr(a b)</code>), discharged only for
-ascending <code>b</code>. Bean <strong><code>qou-gr3t</code></strong> carries that gap and names the route: prove it
+ascending <code>b</code>. Bean <strong><a href="../qou-gr3t/"><code>qou-gr3t</code></a></strong> carries that gap and names the route: prove it
 from quadratic + braid + <strong>word-spanning</strong> <code>H_{n+1} = H_n + H_n σ_n H_n</code>.</p>
 <p><strong>That third ingredient landed 2026-09-08</strong> as <code>TowerSpanReduction.step_of_sandwichReduces</code>
-/ <code>HeckeSandwichReduces.sandwichReduces_all</code> — one day after <code>qou-gr3t</code> was last
-updated, and the two were never connected. <code>qou-gr3t</code> calls the remaining work "a
+/ <code>HeckeSandwichReduces.sandwichReduces_all</code> — one day after <a href="../qou-gr3t/"><code>qou-gr3t</code></a> was last
+updated, and the two were never connected. <a href="../qou-gr3t/"><code>qou-gr3t</code></a> calls the remaining work "a
 multi-session build"; with word-spanning in hand it is a short induction.</p>
 <p><strong>Process note, and it is the same failure twice in one session.</strong> This bean's item 3
-was written without checking <code>qou-kru4</code> (<code>completed</code>, 2026-09-04), whose closure entry
+was written without checking <a href="../qou-kru4/"><code>qou-kru4</code></a> (<code>completed</code>, 2026-09-04), whose closure entry
 names <code>MonotoneWordTraceFactorizes.lean</code> explicitly. Earlier today I re-derived a
-<code>qou-301d</code> result a sibling had landed on 2026-09-08 because I read 30 lines of that
+<a href="../qou-301d/"><code>qou-301d</code></a> result a sibling had landed on 2026-09-08 because I read 30 lines of that
 bean and stopped. Corpus-grep path 6 — <em>"Read <code>status</code> and the whole body, not the
 title"</em> — is the control for both, and a <code>completed</code> bean is the one that bites.</p>
 <p>No number in this bean moves. The measurement stands; only the "what is left" claim
 was wrong.</p>
-<h2>2026-09-13 — the bond product for the production LAYOUT is now a theorem (#7281)</h2>
+<h2>2026-09-13 — the bond product for the production LAYOUT is now a theorem (<a href="https://github.com/litlfred/qou/issues/7281">#7281</a>)</h2>
 <p>§"What is NOT established" recorded the identity</p>
 <pre><code>tr_M(W_atom) / tr_M(W_free) = prod over bonds of (z + d_b)
 </code></pre>
@@ -1824,16 +1824,16 @@ now proved, sorry-free, in <code>QOU/Mass/ProductionChainBondProduct.lean</code>
 (<code>tr_productionChain_braided</code>): on any <code>BraidedTower</code>, with no <code>InteriorMarkov</code>
 hypothesis, the trace factorises as the product of <code>z + d</code> over the bonds.</p>
 <p><strong>What made it available was a connection, not new machinery.</strong> Two results landed
-the same day and nobody joined them: <code>tr_bondWord_of_braided</code> (#7265) proves the
+the same day and nobody joined them: <code>tr_bondWord_of_braided</code> (<a href="https://github.com/litlfred/qou/issues/7265">#7265</a>) proves the
 bond product on every braided tower <em>given</em> <code>ChainOK</code>, and <code>StrandLayoutForcesChain</code>
-(#7153 arc) proves the inter-nucleon bridges are exactly <code>sigma_{3k+2}</code>. The second
+(<a href="https://github.com/litlfred/qou/issues/7153">#7153</a> arc) proves the inter-nucleon bridges are exactly <code>sigma_{3k+2}</code>. The second
 is the index set the first quantifies over, and <code>ChainOK</code> then falls to arithmetic
 on <code>3k+2</code> — bonds increase (<code>3k+2 &#x3C; 3(k+1)+2</code>), block <code>k+1</code> is above bond <code>k</code> (its
 generators <code>3k+3, 3k+4</code> exceed <code>3k+2</code>) and below bond <code>k+1</code> (they are under <code>3k+5</code>).</p>
 <h2>🛑 This does NOT close the bean, and the half it leaves is the interesting half</h2>
 <p><strong>The letters stay measured.</strong> The chain carries an arbitrary scalar <code>d k</code> per bond.
 That the production letters are <code>pp -> 0</code>, <code>nn -> -h</code>, <code>pn -> d_averaged_weighted</code>
-is this bean's <code>letter_d_series</code> measurement and nothing in #7281 derives it. What
+is this bean's <code>letter_d_series</code> measurement and nothing in <a href="https://github.com/litlfred/qou/issues/7281">#7281</a> derives it. What
 is derived is that <em>whatever</em> those scalars are, the product form holds. So the
 bean moves from "the form is measured and the letters are measured" to "the form is
 a theorem and the letters are measured" — one of two items, and the remaining one
@@ -1846,10 +1846,10 @@ the bridge from the Python producer to a Lean term is not made.</p>
 stated over <code>OcneanuTrace.MarkovTrace</code> + <code>BraidedTower</code>, and the only such instance
 in the tree is <code>heckeTowerMarkovTrace</code>, whose trace factors through a rank-2
 quotient. Instantiating it at the production Ocneanu trace at <code>z_D = q^3/(q^2+1)</code>
-needs the colimit bridge <code>qou-0fmb</code> (#7274, in flight) — posted there as a
+needs the colimit bridge <a href="../qou-0fmb/"><code>qou-0fmb</code></a> (<a href="https://github.com/litlfred/qou/issues/7274">#7274</a>, in flight) — posted there as a
 downstream consumer.</p>
-<h2>2026-09-13 (later) — two of the three letters derived (#7285), and my pn claim RETRACTED</h2>
-<p>Following #7281, which proved the bond product's <em>form</em> and left the letters measured.</p>
+<h2>2026-09-13 (later) — two of the three letters derived (<a href="https://github.com/litlfred/qou/issues/7285">#7285</a>), and my pn claim RETRACTED</h2>
+<p>Following <a href="https://github.com/litlfred/qou/issues/7281">#7281</a>, which proved the bond product's <em>form</em> and left the letters measured.</p>
 <p><strong>Derived, sorry-free</strong> (<code>QOU/Hecke/BondLetterIdentification.lean</code>), in the
 <strong>interior</strong> position a bond actually occupies, over <code>MarkovTrace</code> + <code>[BraidedTower]</code>
 so <code>InteriorMarkov</code> is discharged rather than assumed:</p>
@@ -1877,22 +1877,22 @@ z + d_pn    1/2, 0, 3/4, -3/4, 31/24   &#x3C;- matches the measured pn bond
 The two candidates are <strong>identical through <code>eps^3</code></strong> and separate only at <code>eps^4</code>, so
 my check passed <em>both</em> and I read it as confirming one. Agreeing to the order you
 happened to expand to is not evidence of identity — and the corpus-grep that caught
-it also found bean <code>7uhw</code> (<em>completed</em>, 2026-06-23, title = the claim, <strong>body empty</strong>)
-and the published block <code>mass-theory/interface-knot-markov-z-proof.md</code> §39-43, which
+it also found bean <a href="../7uhw/"><code>7uhw</code></a> (<em>completed</em>, 2026-06-23, title = the claim, <strong>body empty</strong>)
+and the published block <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-proof.md"><code>mass-theory/interface-knot-markov-z-proof.md</code></a> §39-43, which
 states the three-factor result outright. A title-only completed bean is exactly the
 carrier the six-path checklist exists to reach, and I reached it only on the second
 pass.</p>
 <h2>What is still open, sharpened</h2>
 <p><strong>Derive the <code>delta/4</code>.</strong> The pn interface's colour-tube weighting is the one letter
 the skein does not give, and it is now isolated: <code>pp</code> and <code>nn</code> are theorems, the
-product form is a theorem (#7281), so the whole measured residue of the bond model is
-that single factor. <code>mass-theory/pn-averaging-uniqueness.md</code> frames the two candidates
+product form is a theorem (<a href="https://github.com/litlfred/qou/issues/7281">#7281</a>), so the whole measured residue of the bond model is
+that single factor. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/pn-averaging-uniqueness.md"><code>mass-theory/pn-averaging-uniqueness.md</code></a> frames the two candidates
 and records that only the <strong>uniform</strong> form is bar-invariant (<code>delta-bar = -q^2 delta</code>),
 so the uniqueness theorem's hypotheses <strong>exclude</strong> the production letter — that
 tension is where a derivation would have to start, or a convention change would have
 to be argued to the owner.</p>
 <h2>2026-09-13 (later still) — what <code>delta/4</code> EQUALS, and why that is still not a derivation</h2>
-<p>The open item after #7285's <code>tr_bond_interp</code> is the single VALUE
+<p>The open item after <a href="https://github.com/litlfred/qou/issues/7285">#7285</a>'s <code>tr_bond_interp</code> is the single VALUE
 <code>t = 1/2 - delta/4</code>. Measured, not argued:</p>
 <p><strong>The identity.</strong> <code>observations/flavor-split-substrate</code> defines
 <code>delta = (m_n - m_p)/M_N</code> with <code>M_N = (m_p + m_n)/2</code> -- the <strong>mean</strong> nucleon
@@ -1933,7 +1933,7 @@ the 1/4</strong>, which is consistent with it being open rather than merely unwr
 <h2>2026-09-13 — the open question RELOCATES: the p/n asymmetry is injected at the like-pair letters</h2>
 <p>Chasing <code>delta/4</code> led upstream. Four exact results, all verified symbolically.</p>
 <h3>1. The <code>pp -> sigma</code> / <code>nn -> sigma^-1</code> assignment is a BARE choice</h3>
-<p><code>computations/mass_at_3A_proper.py</code> lines 622-623:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a> lines 622-623:</p>
 <pre><code>_X_PP = (mpf(1), mpf(0))      # sigma
 _X_NN = (mpf(1), -h_loc)      # sigma^-1
 </code></pre>
@@ -2033,7 +2033,7 @@ stale on its account — flagging rather than editing another arc's contract,
 per ASK-BEFORE-CHANGING.</p>
 <h2>🛑 THIRD correction, and this one retracts a novelty claim</h2>
 <p>A six-path corpus-grep (run late, after I had already written the claims into
-this bean and PR #7285) found three things that change the entries above.</p>
+this bean and <a href="https://github.com/litlfred/qou/pull/7285">PR #7285</a>) found three things that change the entries above.</p>
 <h3>A. The delta-cancellation is a RE-DERIVATION</h3>
 <p><code>QOU.QBeta.InterfaceScalar.mirror_split_eq_L_diff</code> is <strong>sorry-free on main</strong>,
 and its docstring states my reasoning in almost my words:</p>
@@ -2047,7 +2047,7 @@ derived it. <strong>What is actually new is narrower than I claimed</strong>: th
 form</em> <code>q^(4(Z-N))</code> for the bare bond-product ratio, and its generalisation off
 <code>A = 3</code>. The cancellation is not mine.</p>
 <h3>B. The orientation is not merely underived — it is reported FALSIFIED</h3>
-<p>Bean <code>qou-0pzi</code> (<code>status: in-progress</code>, live):</p>
+<p>Bean <a href="../qou-0pzi/"><code>qou-0pzi</code></a> (<code>status: in-progress</code>, live):</p>
 <blockquote>
 <p>So <code>pp = sigma</code>, <code>nn = sigma^-1</code> <strong>cannot be the right assignment</strong></p>
 </blockquote>
@@ -2058,24 +2058,24 @@ the two-nucleon signs wrong — and names no proved invariant excluding the
 ingredient, so it must NOT be upgraded to scope (b).</p>
 <p>That is much more consequential than "underived", and I did not have it.</p>
 <h3>C. "Nothing derives it" was falsifiable by one grep</h3>
-<p>There IS a stated rationale — <code>computations/inter_nucleon_linked_channel.py:16</code>
-and <code>docs/audits/2026-06-01-inter-nucleon-linked-channel.md:68</code>, <em>"Chirality
+<p>There IS a stated rationale — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/inter_nucleon_linked_channel.py#L16"><code>computations/inter_nucleon_linked_channel.py:16</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-inter-nucleon-linked-channel.md#L68"><code>docs/audits/2026-06-01-inter-nucleon-linked-channel.md:68</code></a>, <em>"Chirality
 (matter/matter vs matter/antimatter) gives the sign"</em>. It does not hold (the
 <code>epsilon</code> rule it cites keys on whether the two flavours MATCH, giving <code>+1</code> for
 pp and nn alike, and that block lists the epsilon sign rule as its own open
 question), and a second "DERIVED via integer-LP / SDP" claim in
-<code>computations/_deprecated/</code> misattributes scripts that hold the quark crossings
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> misattributes scripts that hold the quark crossings
 fixed and optimise only the gluon tail. But "nothing in the corpus derives or
 justifies it" is the sentence a reviewer falsifies in one grep.</p>
 <p><strong>The accurate form, which is a stronger claim and checkable:</strong> the orientation
 is <strong>asserted, not derived, and not declared as a convention either</strong>. Two
 ledgers already log it — <em>"asserted ... without a <code>prop:</code> block"</em>
-(<code>docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md:31</code>) and
-<em>"the framework's own crossing <strong>convention</strong>"</em> (<code>docs/coordination/option-e.md:340</code>).
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md#L31"><code>docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md:31</code></a>) and
+<em>"the framework's own crossing <strong>convention</strong>"</em> (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/option-e.md#L340"><code>docs/coordination/option-e.md:340</code></a>).
 No Lean forces it: <code>MarkovBondRule.bond_pp_nn</code> takes <code>d = 0</code> / <code>d = -h</code> as
 INPUTS and carries the flavour attribution only in its docstring.</p>
 <h3>D. The intra-nucleon letters are not an upstream rescue</h3>
-<p><code>tools/pyhecke/python/pyhecke/atom.py:524-531</code> applies the identical map one
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L524"><code>tools/pyhecke/python/pyhecke/atom.py:524-531</code></a> applies the identical map one
 scale down — <code>uu -> sigma</code>, <code>dd -> sigma^-1</code>, <code>ud -> avg</code> — and <code>atom.py:69-70</code>
 says of it, verbatim, <em>"nothing here establishes what convention a u-d crossing
 should carry."</em> So the upstream carries the same undecided choice, not a
@@ -2087,7 +2087,7 @@ measured split as <code>alpha(L_nn - L_pp) = 2.27077 MeV</code> under convention
 <code>0.76532 MeV</code> under D with writhe wired. <strong>No arithmetic bridging the two has
 been written down</strong>, by me or by the corpus, and anyone quoting both owes that
 step.</h2>
-<p>COORDINATION NOTE (2026-09-13, session gracious-dijkstra, from bean <code>qou-gba1</code>).
+<p>COORDINATION NOTE (2026-09-13, session gracious-dijkstra, from bean <a href="../qou-gba1/"><code>qou-gba1</code></a>).
 Not a claim on this bean, and nothing here is edited — a cross-citation only,
 per AGENTS.md's "a result landing on one should be cited in the others".</p>
 <p><strong>Your <code>b_pp</code> is the Markov stabilisation parameter, exactly.</strong>
@@ -2098,8 +2098,8 @@ is <code>z(q₀) = q₀³/(q₀²+1)</code> — the convention-D Markov paramete
 So this bean's working title, "the bond factors ARE the two Markov parameters",
 is right at least for the pp factor, and it is right <em>identically</em> rather than
 to some tolerance.</p>
-<p><strong>Why that may be worth more than a coincidence check.</strong> <code>qou-gba1</code> (option E
-of <code>qou-za3q</code>) independently derived the same constant from the other end. The
+<p><strong>Why that may be worth more than a coincidence check.</strong> <a href="../qou-gba1/"><code>qou-gba1</code></a> (option E
+of <a href="../qou-za3q/"><code>qou-za3q</code></a>) independently derived the same constant from the other end. The
 Jones–Ocneanu axiom <code>tr_{n+1}(x·σ_{n-1}) = z·tr_n(x)</code> forces an exact
 stabilisation law on the Magnus Ω₂ pairing,</p>
 <pre><code>P_y(βσ_{n-1}) = z·P_y(β) + (m/2)·Σ_λ y_λ tr(ρ'_λ [A_{n-2},A_{n-1}]_λ)
@@ -2108,7 +2108,7 @@ stabilisation law on the Magnus Ω₂ pairing,</p>
 stabilisations, and <em>falsified</em> at the two wrong values a reader might
 substitute (z = q, the degenerate competing root: 49 % / 69 % off; z = 1:
 38 % / 54 %). Witness
-<code>computations/deltalambda/magnus-omega2-markov-stabilisation.witness.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/magnus-omega2-markov-stabilisation.witness.json"><code>computations/deltalambda/magnus-omega2-markov-stabilisation.witness.json</code></a>.</p>
 <p>So <code>z</code> is not a fitted or chosen number in either place: it is what
 stabilisation costs. If a bond factor <em>is</em> <code>z</code>, the natural reading is that
 adding a nucleon to the chain is a stabilisation — which would make the
@@ -2117,7 +2117,7 @@ about the expansion. Offered as a lead, not a result; I have not tested it, and
 <code>b_pn</code> / <code>b_nn</code> are not <code>z</code> (ratios 0.8295 and 0.7942 to their predecessors),
 so whatever the structure is, it is not simply one parameter.</p>
 <hr>
-<p>RESULT + TWO CORRECTIONS (2026-09-13, session sleepy-morse, PR #7285).
+<p>RESULT + TWO CORRECTIONS (2026-09-13, session sleepy-morse, <a href="https://github.com/litlfred/qou/pull/7285">PR #7285</a>).
 Prompted by the coordination note immediately above, which I followed back into
 the file it cites.  The note's lead is right and is stronger than it says; my own
 PR overstated what was new.</p>
@@ -2135,10 +2135,10 @@ nn       1                z - h                      1/(q^3+q)
 <p>with <code>z = q^3/(q^2+1)</code> (convention D), <code>h = q - 1/q</code>, <code>delta = (q-1)^2(1-q^-4)/3</code>.
 Each difference simplifies to <strong>exactly 0</strong> in sympy over the symbol <code>q</code> — these
 are rational-function identities, not agreements at <code>q0</code>.  Checked in
-<code>computations/qbeta/qbeta_bond_factors_are_one_interpolation_probe.py</code> (4/4;
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_bond_factors_are_one_interpolation_probe.py"><code>computations/qbeta/qbeta_bond_factors_are_one_interpolation_probe.py</code></a> (4/4;
 numerical leg agrees with the file's own MEASURED values to rel 7e-21).</p>
 <p><strong>CORRECTION 1 — to myself.  <code>nnFactor_eq_ppFactor_div_q_pow_four</code> is a
-FORMALISATION, not a discovery, and PR #7285 did not say so.</strong>  That probe
+FORMALISATION, not a discovery, and <a href="https://github.com/litlfred/qou/pull/7285">PR #7285</a> did not say so.</strong>  That probe
 already records <code>b_pp/b_nn - q^4 = 0</code> as its identity 2, established
 symbolically, and <code>b_pp - z = 0</code> as its identity 1 under a check literally named
 <code>b_pp_IS_the_markov_parameter</code>.  Both predate this branch.  What the Lean adds is
@@ -2153,7 +2153,7 @@ stronger.</strong>  It reports <code>b_pp = markov_z(q0)</code> as verified nume
 EXACTLY, symbolically, in its own docstring at the lines listing its three
 identities.  So the right statement is not "agrees to 19 digits" but "is equal as
 a rational function of <code>q</code>", which is a stronger claim than the one offered.
-The note's <em>independence</em> argument is untouched and stands: <code>qou-gba1</code> reaching
+The note's <em>independence</em> argument is untouched and stands: <a href="../qou-gba1/"><code>qou-gba1</code></a> reaching
 <code>z</code> from the Jones-Ocneanu stabilisation axiom, and this probe reaching it by
 extraction from nuclear traces, are genuinely different routes.</p>
 <p>Its stated counter-argument does not survive: <em>"<code>b_pn</code> and <code>b_nn</code> are not <code>z</code>
@@ -2174,9 +2174,9 @@ all.</p>
 <p><strong>Still open, unchanged.</strong>  This derives no mechanism for the <code>1/4</code> or the
 <code>(q-1)^2/3</code> in <code>delta</code>; it shows the extracted <code>b_pn</code> IS that <code>t</code>, not why <code>t</code> is
 that.  It says nothing about the <code>pp -> sigma</code> / <code>nn -> sigma^-1</code> ORIENTATION,
-which <code>qou-0pzi</code> reports falsified on the two-nucleon signs — the law says what a
+which <a href="../qou-0pzi/"><code>qou-0pzi</code></a> reports falsified on the two-nucleon signs — the law says what a
 letter contributes, not which letter a flavour pair gets.</p>
-<p><strong>Offered to <code>qou-4383</code>, as evidence and not as a resolution.</strong>  That bean's flag
+<p><strong>Offered to <a href="../qou-4383/"><code>qou-4383</code></a>, as evidence and not as a resolution.</strong>  That bean's flag
 sits in this same file: its <code>t_p</code> / <code>t_n</code> are GROUPED-era while its per-atom
 inputs are canonical.  <code>b(t)</code> has no intra-nucleon content — it is the Markov
 property plus the Hecke quadratic relation, both statements about the INTERFACE
@@ -2184,7 +2184,7 @@ crossing — so the exact agreement of all three <code>b_*</code> with it is evi
 flagged mismatch is confined to <code>t_p</code> / <code>t_n</code>.  I have not checked <code>r_previous</code>,
 and this does not tell anyone which way to flip the two nucleon traces.</p>
 <hr>
-<p>RESULT (2026-09-13, session sleepy-morse, PR #7300) — the target
+<p>RESULT (2026-09-13, session sleepy-morse, <a href="https://github.com/litlfred/qou/pull/7300">PR #7300</a>) — the target
 <code>KindDependentBondBreaksIntegrality</code> stated is now ANSWERED, and the answer is a
 NEGATIVE that is sharper than a plain miss.</p>
 <p><strong>The connection that file says nobody made.</strong> <code>QOU.Mass.KindDependentBondBreaksIntegrality</code>
@@ -2194,7 +2194,7 @@ words — that "the corpus has since taken that escape, on a different front, an
 nobody connected the two." It then states a number and a direction of use:</p>
 <blockquote>
 <p><code>ρ_pp = 1 + rMeasured = 2433859/1483044 ≈ 1.64112</code>. "Read RIGHT-TO-LEFT only:
-this is the number <code>qou-qqm4</code>'s derived <code>z + d_kind</code> at the <code>pp</code> interface must
+this is the number <a href="./"><code>qou-qqm4</code></a>'s derived <code>z + d_kind</code> at the <code>pp</code> interface must
 independently produce. ... Agreement would be a parameter-free prediction;
 disagreement is a real negative about the bond model."</p>
 </blockquote>
@@ -2266,11 +2266,11 @@ temptation is real.</p>
 <p><strong>Still open, untouched by this.</strong> Why <code>t_pn = 1/2 − δ/4</code> specifically — the
 <code>1/4</code> and the <code>(q−1)²/3</code> remain underived. This result constrains what the bond
 model BUYS downstream; it does not derive the weight.</p>
-<p>Probe: <code>computations/qbeta/kind_dependent_rho_pp_derived_check.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/kind_dependent_rho_pp_derived_check.py"><code>computations/qbeta/kind_dependent_rho_pp_derived_check.py</code></a> (5/5).</p>
 <hr>
-<p>CORRECTION OF THIS BEAN'S OWN OPEN ITEM (2026-09-13, session sleepy-morse, PR #7300).</p>
+<p>CORRECTION OF THIS BEAN'S OWN OPEN ITEM (2026-09-13, session sleepy-morse, <a href="https://github.com/litlfred/qou/pull/7300">PR #7300</a>).</p>
 <p><strong>I have been listing "derive the <code>1/4</code>" as an open target. It is malformed, and
-the framing is mine</strong> — it appears in this bean and in PR #7285's "What is NOT
+the framing is mine</strong> — it appears in this bean and in <a href="https://github.com/litlfred/qou/pull/7285">PR #7285</a>'s "What is NOT
 proved", and a grep of <code>content/</code>, <code>computations/</code>, <code>docs/</code> and <code>.beans/</code> turns
 up no corpus artifact that treats the <code>1/4</code> as a separately-derivable constant.</p>
 <p><strong>The <code>1/4</code> is a normalisation Jacobian.</strong> The corpus normalises the flavour
@@ -2331,7 +2331,7 @@ axioms <code>[propext, Classical.choice, Quot.sound]</code> on all four; <code>C
 required rather than convenient, since every statement divides by 2 and 4.</p>
 <hr>
 <p>CROSS-MASS-WEIGHTING + I WITHDRAW ITEM 2 ABOVE (2026-09-13, session sleepy-morse,
-PR #7300).</p>
+<a href="https://github.com/litlfred/qou/pull/7300">PR #7300</a>).</p>
 <p><strong>Item 2 of the "does NOT close" list immediately above is WRONG and I am
 withdrawing it.</strong>  It read: <em>"Mass-fraction is not the mechanism for all three
 letters.  <code>massFraction_like_pair</code> (<code>m/(m+m) = 1/2</code>) contradicts <code>t_pp = 0</code> and
@@ -2341,7 +2341,7 @@ producing <code>t</code> <em>from</em> the flavours; it is the weight in a conve
 the two like-pair letters</em>, and a like pair averages a letter with <strong>itself</strong>, so
 every convex weight returns it unchanged.</p>
 <p>The corpus had already answered this, in a probe my grep did not reach:
-<code>computations/probes/pn_interface_bar_structure_probe.py</code> fact 3 records
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pn_interface_bar_structure_probe.py"><code>computations/probes/pn_interface_bar_structure_probe.py</code></a> fact 3 records
 <code>f_pn = w_p·f_pp + w_n·f_nn</code>, <code>w_p + w_n = 1</code>, and says so in as many words —
 <em>"a like-flavour bond has no mean to tilt — averaging <code>f_pp</code> with itself returns
 <code>f_pp</code> for any weights summing to one, so 'colour-averaging the p-p bond' is a
@@ -2380,7 +2380,7 @@ already records, here making the mirror splitting blind to this sign.  The whole
 discriminator is the <strong>deuteron</strong>, whose single bond is p-n: <code>b_pn</code> moves by
 <code>h·δ/2</code>, measured <strong>2.83e-4 relative</strong> at the proton-pinned <code>q₀</code>
 (0.508229789377 → 0.508085986121).</p>
-<p>Probe <code>computations/qbeta/pn_letter_is_cross_mass_weighted_probe.py</code> (5/5,
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/pn_letter_is_cross_mass_weighted_probe.py"><code>computations/qbeta/pn_letter_is_cross_mass_weighted_probe.py</code></a> (5/5,
 sympy + mpmath at dps 60; numerical leg reproduces
 <code>qbeta_bond_factors_derived_probe</code>'s own MEASURED <code>b_pn</code> to rel &#x3C; 1e-18).  Lean:
 seven new theorems in <code>QOU/Mass/FlavourSplitNormalisation.lean</code>, <code>lean</code>-direct
@@ -2392,7 +2392,7 @@ CODATA gap) and the colour weighting itself (item 3), now sharpened to <em>which
 the two weightings, and why</em>.</p>
 <hr>
 <p>GENERICITY OF THE <code>(q−1)²/3</code> BASELINE — MEASURED, and it cuts both ways
-(2026-09-13, session sleepy-morse, PR #7300).</p>
+(2026-09-13, session sleepy-morse, <a href="https://github.com/litlfred/qou/pull/7300">PR #7300</a>).</p>
 <p>With the <code>1/4</code> retracted (two entries up) and item 2 withdrawn (one entry up),
 <strong>the <code>(q−1)²/3</code> is the only live derivation target this bean has left.</strong>  Before
 attacking it I ran the instrument AGENTS.md §<em>"Defined residual ≠ derived
@@ -2441,9 +2441,9 @@ AGENTS.md §<em>"NO FITTING"</em> forbids, and the ranking rule there is explici
 more accurate fitted route is worth <strong>less</strong> than a less accurate derived one.
 They are recorded as a measurement of how much the agreement is worth, not as
 candidates.</p>
-<p>Probe: <code>computations/qbeta/flavour_split_baseline_genericity_probe.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/flavour_split_baseline_genericity_probe.py"><code>computations/qbeta/flavour_split_baseline_genericity_probe.py</code></a>
 (mpmath dps 60, no sympy, no float64; gates name it nowhere).
-COORDINATION NOTE (2026-09-13, session from bean <code>qou-5c64</code>). Not a claim on
+COORDINATION NOTE (2026-09-13, session from bean <a href="../qou-5c64/"><code>qou-5c64</code></a>). Not a claim on
 this bean and nothing here is edited — this answers the one item the previous
 coordination note left explicitly untested.</p>
 <p><strong>Your working title is right, and it needs only ONE Markov parameter, not
@@ -2456,7 +2456,7 @@ involution <code>q -> q^-1</code>, and <code>b_nn = 1/(q(q^2+1))</code>, which t
 "the simplest of the five", is <code>z|_{q -> 1/q}</code>. Five identities, each
 <code>sympy.simplify</code>ing to <strong>exactly zero</strong>
 (<a href="../computations/qbeta/qbeta_bond_bar_parity_probe.py"><code>qbeta_bond_bar_parity_probe.py</code></a>,
-witness <code>computations/qbeta/qbeta-bond-bar-parity.witness.json</code>):</p>
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-bond-bar-parity.witness.json"><code>computations/qbeta/qbeta-bond-bar-parity.witness.json</code></a>):</p>
 <pre><code>b_nn - z|_{q->1/q}                      = 0     n-n bond = bar conjugate of p-p
 z - zbar - (q - q^-1)                   = 0     separation is exactly h
 b_pn - (z + zbar)/2 - h.delta/4         = 0     p-n bond = their MIDPOINT, colour-displaced
@@ -2480,9 +2480,9 @@ rational function. Whether it is the Hecke bar involution acting on the Markov
 <em>trace</em> — which would promote row 1 from a fact about the traces to a fact about
 the words, and would be the interesting version — is <strong>not</strong> established here
 and needs the trace's own bar-equivariance. (ii) They inherit your file's own
-GROUPED-frame caveat (<code>qou-4383</code>) verbatim; I did not resolve it.</p>
+GROUPED-frame caveat (<a href="../qou-4383/"><code>qou-4383</code></a>) verbatim; I did not resolve it.</p>
 <p><strong>Separately: three of your four shift values are independently confirmed by a
-route that never touches the Laurent expansion.</strong> Bean <code>qou-5c64</code> isolated the
+route that never touches the Laurent expansion.</strong> Bean <a href="../qou-5c64/"><code>qou-5c64</code></a> isolated the
 interface shifts by differencing the June-era <code>binding-single-pipeline-comparison</code>
 witness against a live run and solving four atoms' bond residuals for three
 unknowns. It returned <code>d_pp = 0</code>, <code>d_pn = -0.10445825933572413</code>,
@@ -2491,30 +2491,30 @@ unknowns. It returned <code>d_pp = 0</code>, <code>d_pn = -0.10445825933572413</
 the same anchor (that is the isolation's floor, not a disagreement). So the
 colour-WEIGHTED-vs-BLIND separation your probe asserts at 1e-25 is visible from
 outside the expansion too: witness differencing lands on the weighted value.</p>
-<p><strong>SELF-CORRECTION to the note above (same author, after reading #7285).</strong> Two
+<p><strong>SELF-CORRECTION to the note above (same author, after reading <a href="https://github.com/litlfred/qou/issues/7285">#7285</a>).</strong> Two
 things, and the ordering of this file was one of them.</p>
-<p><strong>1. My block was inserted between the <code>qou-gba1</code> note and #7285's, breaking a
-reference.</strong> #7285 opens <em>"prompted by the coordination note immediately
+<p><strong>1. My block was inserted between the <a href="../qou-gba1/"><code>qou-gba1</code></a> note and <a href="https://github.com/litlfred/qou/issues/7285">#7285</a>'s, breaking a
+reference.</strong> <a href="https://github.com/litlfred/qou/issues/7285">#7285</a> opens <em>"prompted by the coordination note immediately
 above"</em> and quotes <em>"agreeing to all 19 digits <code>b_pp</code> carries"</em> and <em>"ratios
 0.8295 and 0.7942 … not one parameter doing all the work"</em> — both are the
-<code>qou-gba1</code> note's wording, not mine. A rebase union put mine in the middle and
+<a href="../qou-gba1/"><code>qou-gba1</code></a> note's wording, not mine. A rebase union put mine in the middle and
 silently re-pointed "immediately above" at a note containing neither phrase.
-Re-ordered to gba1 → #7285 → this. <strong>An append-only ledger is not order-free
+Re-ordered to gba1 → <a href="https://github.com/litlfred/qou/issues/7285">#7285</a> → this. <strong>An append-only ledger is not order-free
 once an entry says "above".</strong></p>
-<p><strong>2. #7285 SUPERSEDES my framing, and it is the better one.</strong> I gave three
+<p><strong>2. <a href="https://github.com/litlfred/qou/issues/7285">#7285</a> SUPERSEDES my framing, and it is the better one.</strong> I gave three
 points; it gives the law they are points on, in Lean:</p>
 <pre><code>b(t) = z - h*t      QOU.Hecke.BondLetterIdentification.tr_bond_interp
 pp  t = 0            pn  t = 1/2 - delta/4            nn  t = 1
 </code></pre>
 <p>My identities 1 and 3 (<code>b_nn = zbar</code>, <code>b_pn = (z+zbar)/2 + h.delta/4</code>) are the
 <code>t = 1</code> and <code>t = 1/2 - delta/4</code> rows restated. <strong>"It is one parameter" is
-#7285's result to claim, not mine</strong> — and its version is stronger, because it
+<a href="https://github.com/litlfred/qou/issues/7285">#7285</a>'s result to claim, not mine</strong> — and its version is stronger, because it
 holds for a bond with material on both sides, which none of the closed-form
 identities address.</p>
 <p><strong>What survives as this note's, narrowly:</strong> the reading of <code>t</code> as the <strong>bar
 involution</strong> rather than as a mixing weight — <code>b_nn = z - h</code> and <code>b_nn = zbar</code>
 are the same number and different statements, since <code>z - zbar = h</code> exactly — plus
-two identities #7285 does not carry:</p>
+two identities <a href="https://github.com/litlfred/qou/issues/7285">#7285</a> does not carry:</p>
 <pre><code>sqrt(b_pp . b_nn) = 1/(q + q^-1)                          bar-FIXED
 bar-odd(b_pn)     = -(q-1)^5(q+1)^3(q^2+1)/(24 q^5)       fifth-order zero at q=1
 </code></pre>
@@ -2525,11 +2525,11 @@ pin. In <code>b(t)</code> language: <code>t = 0</code> and <code>t = 1</code> ar
 <code>t = 1/2</code> would be the bar-EVEN midpoint; <code>delta/4</code> is exactly the bar-symmetry
 breaking, and its smallness is why the p-n letter is nearly self-conjugate.</p>
 <p>Whether <code>t</code>'s endpoints being bar-conjugate is a <em>mechanism</em> or a restatement is
-<strong>not</strong> established here, and #7285's own "still open" applies unchanged: nothing
+<strong>not</strong> established here, and <a href="https://github.com/litlfred/qou/issues/7285">#7285</a>'s own "still open" applies unchanged: nothing
 above derives the <code>1/4</code> or the <code>(q-1)^2/3</code>.</p>
 <hr>
 <p>THE <code>(q−1)²/3</code> TARGET IS NOW <strong>LOCATED</strong>, NOT CLOSED — a parity obstruction
-(2026-09-13, session sleepy-morse, PR #7320).</p>
+(2026-09-13, session sleepy-morse, <a href="https://github.com/litlfred/qou/pull/7320">PR #7320</a>).</p>
 <p>With the <code>1/4</code> retracted and the genericity measured (two entries up), the
 <code>(q−1)²/3</code> is this bean's one live target.  Before attacking it I ran the
 formalize-first prune the discipline asks for — <em>"find the invariant the whole
@@ -2573,7 +2573,7 @@ inverse only (matching the 2026-09-03 strengthening of the <code>k = 3</code> th
 <code>reversal_rec</code>.  <code>lean</code>-direct exit 0 / 0 warnings; <code>#print axioms</code> clean, eight
 of nine needing <code>[propext]</code> alone.  <strong>The general-<code>k</code> statement is NOT
 formalised</strong> — it is measured to <code>k = 11</code> in
-<code>computations/qbeta/crossing_reversal_parity_probe.py</code> (6/6, sympy + mpmath
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/crossing_reversal_parity_probe.py"><code>computations/qbeta/crossing_reversal_parity_probe.py</code></a> (6/6, sympy + mpmath
 dps 60, no float64), which also measures the two channel values and the odd
 recursion.  Do not cite the general form as proved.</p>
 <p><strong>Provenance.</strong>  <code>u² = h² + 4</code> is elementary and standard in the Chebyshev /
@@ -2588,7 +2588,7 @@ next honest question on this bean — and it is a question about the framework
 (which channel the weak vertex projects onto, and why), not one more identity.</p>
 <hr>
 <p>AND THE CONJECTURE'S <strong>OWN</strong> CHANNEL GIVES THE SIGN BACKWARDS (same session,
-PR #7320, second commit).</p>
+<a href="https://github.com/litlfred/qou/pull/7320">PR #7320</a>, second commit).</p>
 <p>The entry above says the <code>k = 2</code> reversal leaves <code>δ</code>'s numerator with an
 undetermined sign and that the algebra does not supply the choice.  <strong>It does not
 merely fail to supply it — the choice <code>conj:flavor-split-habiro-derivation</code>
@@ -2624,8 +2624,8 @@ identity:</strong> which channel the weak vertex projects onto, and why.  The co
 asserts left-handed ⇒ alternating; the flavour split needs symmetric.  One of the
 two has to give, and neither is derived here.</p>
 <h2>2026-09-13 — the baseline IS the Markov trace of the k=2 reversal, at the AUGMENTATION</h2>
-<h3>First: I RETRACT part of #7320</h3>
-<p>#7320 said the conjecture's OWN stated channel gives the split the wrong sign,
+<h3>First: I RETRACT part of <a href="https://github.com/litlfred/qou/issues/7320">#7320</a></h3>
+<p><a href="https://github.com/litlfred/qou/issues/7320">#7320</a> said the conjecture's OWN stated channel gives the split the wrong sign,
 reading its "the weak interaction is strictly left-handed, so it projects onto
 the fully alternating channel of H_4" as a claim about the split. <strong>That
 conflated the block's two levels.</strong> The alternating channel is claimed there for
@@ -2636,7 +2636,7 @@ no wrong-sign claim to make against the block.</p>
 session's retractions came from skipping that read. Corrected at all three sites
 (CrossingReversalParity.lean header + Archimedean section + two docstrings;
 crossing_reversal_parity_probe.py docstring + section 7 + VERDICT). Every theorem
-of #7320 survives untouched and is now USED — see the channel-average result
+of <a href="https://github.com/litlfred/qou/issues/7320">#7320</a> survives untouched and is now USED — see the channel-average result
 below.</p>
 <h3>What replaces it, and it is sharper: the block's two halves do not connect</h3>
 <ul>
@@ -2655,7 +2655,7 @@ reversal is NOT central — and needs a trace, not a channel.</p>
 <pre><code>tr_z(sigma^2 - sigma^-2) = 2hz - h^2 = h*(b_pp + b_nn)
 </code></pre>
 <p>— h times the sum of the corpus's own two like-pair bond letters (<code>tr_bond_interp</code>
-at t = 0, 1). At the two admissible parameters of <code>qou-99qc</code>:</p>
+at t = 0, 1). At the two admissible parameters of <a href="../qou-99qc/"><code>qou-99qc</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -2686,9 +2686,9 @@ at t = 0, 1). At the two admissible parameters of <code>qou-99qc</code>:</p>
 the 2026-09-08 Q_beta ruling's augmentation-to-z_D factor. Same two Markov
 parameters, same ratio, second observable.</p>
 <h3>Also: the equal-weight channel average VANISHES</h3>
-<p><code>docs/audits/2026-06-17-hecke-channel-chirality-binding.md</code> carries
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-hecke-channel-chirality-binding.md"><code>docs/audits/2026-06-17-hecke-channel-chirality-binding.md</code></a> carries
 <code>w_sym = w_alt = q^2/(q^4+4q^2+1)</code> (verified: equal, both bar-invariant, three
-sum to 1). With #7320's <code>alternating_eq_neg_symmetric</code> the weighted sum is
+sum to 1). With <a href="https://github.com/litlfred/qou/issues/7320">#7320</a>'s <code>alternating_eq_neg_symmetric</code> the weighted sum is
 identically zero. Scope (b) for the averaged reading only — invariant = weight
 equality + exact negation; says nothing about the standard channel or unequal
 weights.</p>
@@ -2701,20 +2701,20 @@ NO-FITTING: selecting a branch because it reproduces the measured value is
 fitting even with no continuous parameter, and accuracy is never a tie-breaker.
 This is the FORK and its exact size, reported as a consequence: under the ruled
 z_D the construction predicts a model flavour split 49.5 % low. That is
-falsifiable, and it is the owner's call, not mine — the Q_beta half is <code>qou-99qc</code>,
+falsifiable, and it is the owner's call, not mine — the Q_beta half is <a href="../qou-99qc/"><code>qou-99qc</code></a>,
 where the owner ruled for z_D against the augmentation.</p>
 <h3>Artifacts</h3>
 <ul>
 <li><code>QOU/Hecke/MarkovCrossingReversal.lean</code> — 12 decls, lean-direct exit 0 / 0
 errors / 0 warnings, <code>#print axioms</code> propext+choice+Quot.sound only on all 12</li>
-<li><code>computations/qbeta/flavour_split_baseline_is_augmentation_trace_probe.py</code> — 7/7</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/flavour_split_baseline_is_augmentation_trace_probe.py"><code>computations/qbeta/flavour_split_baseline_is_augmentation_trace_probe.py</code></a> — 7/7</li>
 <li>corrections to <code>CrossingReversalParity.lean</code> and <code>crossing_reversal_parity_probe.py</code></li>
 </ul>
 <h3>STILL OPEN (bean stays open — open conjecture)</h3>
 <ol>
 <li>Where <code>hbar_q^2/3</code> comes from. Unexplained by everyone.</li>
 <li>Which Markov parameter the flavour split takes — owner decision, coupled to
-<code>qou-99qc</code>. A consistency answer across Q_beta and the split is wanted, not
+<a href="../qou-99qc/"><code>qou-99qc</code></a>. A consistency answer across Q_beta and the split is wanted, not
 two independent picks.</li>
 <li>The block's 1.5136 gap between its own two halves is unaddressed by this work;
 it is <em>located</em>, not closed.</li>
@@ -2756,7 +2756,7 @@ scoping note supports, which is why this is an observation and not a filed defec
 <ol>
 <li><strong>The <code>/3</code></strong> — completely untouched by parity. Still the sharpest gap.</li>
 <li><strong>Why <code>hbar_q^2</code> rather than <code>q^-1</code></strong> — parity cannot say; something else must.</li>
-<li>Which Markov parameter (owner, coupled to <code>qou-99qc</code>) — unchanged.</li>
+<li>Which Markov parameter (owner, coupled to <a href="../qou-99qc/"><code>qou-99qc</code></a>) — unchanged.</li>
 <li>The block's own k=3/k=2 1.5136 gap — unchanged.</li>
 </ol>
 <h2>2026-09-14 — a second invariant, one unifying hypothesis, and two things that survive both</h2>
@@ -2799,20 +2799,20 @@ Where the 3 comes from is <strong>open</strong>, exactly as it was.</li>
 <li><strong>The <code>/3</code></strong> — nothing has touched it. Sharpest remaining gap.</li>
 <li><strong>Why <code>hbar_q</code> and not <code>(q-1)</code></strong> — the bar-norm hypothesis cannot say; they
 are the same prefactor. Something outside this family must.</li>
-<li>Which Markov parameter (owner, coupled to <code>qou-99qc</code>).</li>
+<li>Which Markov parameter (owner, coupled to <a href="../qou-99qc/"><code>qou-99qc</code></a>).</li>
 <li>The block's own k=3/k=2 1.5136 gap.</li>
 </ol>
 <h3>Noted, not touched (sibling arc)</h3>
 <p><code>precision-gates</code> RED gained <code>module-const precision</code> after this branch rebased
 over 32 commits of main. Sole LOSSY is
-<code>computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py:104</code>
-(<code>ROUTE5_THETA_PRINTED</code>), from the live <code>qou-pdix</code> arc — not this one. Reported
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py#L104"><code>computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py:104</code></a>
+(<code>ROUTE5_THETA_PRINTED</code>), from the live <a href="../qou-pdix/"><code>qou-pdix</code></a> arc — not this one. Reported
 rather than swept.</p>
 <h2>2026-09-14 (cont.) — the <code>/3</code> is IDENTIFIED: it is the q=1 value of the corpus's own channel weight</h2>
 <p>This closes the open item both prior passes named as the sharpest gap.</p>
 <h3>The chain, exact and in Lean (<code>FlavourSplitThreeChannelWeight.lean</code>, 10 decls, sorry-free)</h3>
 <ol>
-<li>The three substrate weights of <code>docs/audits/2026-06-17-hecke-channel-chirality-binding.md</code>
+<li>The three substrate weights of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-hecke-channel-chirality-binding.md"><code>docs/audits/2026-06-17-hecke-channel-chirality-binding.md</code></a>
 <strong>are the q-deformed Plancherel measure of <code>H_3</code></strong>: at q=1 they are 1/6, 2/3,
 1/6 = <code>(f^lam)^2/n!</code> for (3), (2,1), (1^3) with <code>f = 1,2,1</code>, <code>n! = 6</code>. They sum
 to 1 at every q.</li>
@@ -2866,7 +2866,7 @@ a STRONGER statement than the one I set out to prove. sympy confirms: <code>q^2 
 a modelling choice with exact size 1.45 %.</li>
 <li><strong>Why <code>hbar_q</code> and not <code>(q-1)</code></strong> — the bar-norm hypothesis cannot say; they give
 the identical prefactor.</li>
-<li>Which Markov parameter (owner, coupled to <code>qou-99qc</code>).</li>
+<li>Which Markov parameter (owner, coupled to <a href="../qou-99qc/"><code>qou-99qc</code></a>).</li>
 <li>The block's own k=3/k=2 1.5136 gap.</li>
 </ol>
 <p>Items 1-new and 3 are the same shape: both are classical-vs-deformed / which-cell
@@ -2928,7 +2928,7 @@ excluding a k=3 route that supplies its normalisation some other way.</p>
 <li><del>The <code>/3</code></del> — identified (q=1 value of the corpus's own H_3 Plancherel weight).</li>
 <li><strong>Why <code>hbar_q</code> and not <code>(q-1)</code></strong> — OPEN. The bar-norm hypothesis cannot say;
 they give the identical prefactor. Needs a constraint outside that family.</li>
-<li>Which Markov parameter — <strong>owner call</strong>, coupled to <code>qou-99qc</code>.</li>
+<li>Which Markov parameter — <strong>owner call</strong>, coupled to <a href="../qou-99qc/"><code>qou-99qc</code></a>.</li>
 <li><del>The k=3/k=2 1.5136 gap</del> — explained: same defect as (1).</li>
 </ol>
 <p>What is left is <strong>(2), one genuine open question</strong>, plus <strong>two owner decisions</strong>
@@ -2938,8 +2938,8 @@ parameter. Both are choices with measured consequences, neither is an agent call
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8197 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item">
 <p><input type="checkbox" checked disabled> Formalized pure Lean 4 module(s) (<code>QOU/MassTheory/BorromeanShadowCycleMerge.lean</code>, <code>QOU/MassTheory/SecondOrderContentCancellation.lean</code>, <code>QOU/Hecke/DeltaLongEMinusOrderingSplit.lean</code>, <code>QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</p>
@@ -2951,13 +2951,13 @@ parameter. Both are choices with measured consequences, neither is an agent call
 <p><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> (<code>ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6</code>).</p>
 </li>
 <li>
-<p><strong>Round 90 (<code>https://github.com/litlfred/qou/pull/8410</code>, head <code>507a878f2b14ab11470e7af5019207b486d15e86</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</p>
+<p><strong>Round 90 (<code>https://github.com/litlfred/qou/pull/8410</code>, head <a href="https://github.com/litlfred/qou/commit/507a878f2b14ab11470e7af5019207b486d15e86"><code>507a878f2b14ab11470e7af5019207b486d15e86</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</p>
 </li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 <h2>2026-12-03 — c2 on the ruled γγ bond V(2)³: it vanishes on every nucleon-split word tested</h2>
-<p>Issue #10972, PR #10976, <code>computations/probes/qqm4_gg_c2/</code> (pre-registered, 3 runs, results.md).
+<p><a href="https://github.com/litlfred/qou/issues/10972">Issue #10972</a>, <a href="https://github.com/litlfred/qou/pull/10976">PR #10976</a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/qqm4_gg_c2"><code>computations/probes/qqm4_gg_c2/</code></a> (pre-registered, 3 runs, results.md).
 Exact in q, H₆, convention D. Δ(Y) = tr(Y) − tr(Y·V(2)³), q = 1 + ε.</p>
 <ul>
 <li>c₀ = c₁ = 0 for all 14 words (V³ − 1 = O(ε²)).</li>
@@ -2965,11 +2965,11 @@ Exact in q, H₆, convention D. Δ(Y) = tr(Y) − tr(Y·V(2)³), q = 1 + ε.</p>
 p ⊔ n (Δ ∝ (q²−1)⁵). Pre-registered P4 (c₂ ≠ 0 on production) and A3 (commutator reading) FAILED.</li>
 <li>c₂ ≠ 0 only with the cross letter σ₂: σ₂σ₃ +3, σ₃σ₂ −3.</li>
 <li>Δ(1) = h⁴(h²+3)/(h²+4) = (3h⁴+h⁶)/[2]².</li>
-<li>Lean <code>QOU/MassTheory/GammaGammaBondTraceOrder.lean</code>: tr(V³) = 2 − 3h⁴ − h⁶ on the 2-dim H₃
+<li>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaBondTraceOrder.lean"><code>QOU/MassTheory/GammaGammaBondTraceOrder.lean</code></a>: tr(V³) = 2 − 3h⁴ − h⁶ on the 2-dim H₃
 block, relations proved, lean-direct exit 0, no sorryAx.
 OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 2. Bean stays open.</li>
 </ul>
-<p>2026-12-03 (later): Lean formalisation is in PR #11006 (after the merged #10976). GammaGammaBondTraceDifference.trace_diff_bond is exact and holds for generic R. GammaGammaSplitWordShadow.shadow_c2_split: the q=1 c2 shadow is 0 on all 36 two-nucleon permutations; cross-letter words give 3, -3, 3/2. Cited, not formalised: the q->1 Markov trace tr1 = z^(n-cyc). The bean stays open.</p>
+<p>2026-12-03 (later): Lean formalisation is in <a href="https://github.com/litlfred/qou/pull/11006">PR #11006</a> (after the merged <a href="https://github.com/litlfred/qou/issues/10976">#10976</a>). GammaGammaBondTraceDifference.trace_diff_bond is exact and holds for generic R. GammaGammaSplitWordShadow.shadow_c2_split: the q=1 c2 shadow is 0 on all 36 two-nucleon permutations; cross-letter words give 3, -3, 3/2. Cited, not formalised: the q->1 Markov trace tr1 = z^(n-cyc). The bean stays open.</p>
 
 
 </section>

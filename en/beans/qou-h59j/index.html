@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v6so/">WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</a> <code>qou-v6so</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v6so/">WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</a> <a href="../qou-v6so/"><code>qou-v6so</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v6so/">WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</a> <code>qou-v6so</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v6so/">WITNESS: substitution/alignment/coexistence — 1 dangling, 5 unaligned, and 28% on the anchor-defining witness</a> <a href="../qou-v6so/"><code>qou-v6so</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T07:06:02Z">2026-11-19 07:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T19:00:00Z">2026-11-27 19:00 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Audit Provenance</h2>
-<p>Grounded in <code>computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json</code> (<code>computations/audits/paper_status_variable_substitution_and_staleness_audit.py</code>), linked to <code>qou-v6so</code> and <code>qou-trd0</code>.</p>
+<p>Grounded in <code>computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json</code> (<code>computations/audits/paper_status_variable_substitution_and_staleness_audit.py</code>), linked to <a href="../qou-v6so/"><code>qou-v6so</code></a> and <a href="../qou-trd0/"><code>qou-trd0</code></a>.</p>
 <h2>Defects Identified by the End-to-End Audit</h2>
 <ol>
 <li><strong>Flat-directory restriction in <code>liquid-values.ts</code> (<code>../folio-assistant/cat-harness-tools/pipeline/liquid-values.ts</code>):</strong>
 <ul>
-<li><code>resolveLiquidValues</code> currently resolves <code>join(dir, "${entry}.witness.json")</code> with a segment regex forbidding <code>/</code> inside <code>&#x3C;entry></code>, so witnesses located in subdirectories (<code>computations/qbeta/</code>, <code>computations/probes/</code>, <code>computations/deltalambda/</code>, <code>computations/audits/</code>) cannot be addressed via <code>{{ qou.computations... }}</code>.</li>
+<li><code>resolveLiquidValues</code> currently resolves <code>join(dir, "${entry}.witness.json")</code> with a segment regex forbidding <code>/</code> inside <code>&#x3C;entry></code>, so witnesses located in subdirectories (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a>) cannot be addressed via <code>{{ qou.computations... }}</code>.</li>
 </ul>
 </li>
 <li><strong><code>:val[...]</code> token leakage in rendered Markdown/site output (<code>render-markdown.ts</code>):</strong>
@@ -1234,13 +1234,13 @@ details.bb-more > .bb-log-list {
 <li><code>render-markdown.ts</code> invokes <code>resolveLiquidValues(mdContent)</code> ONLY and never calls <code>renderValue</code> / <code>substituteValuesInMath</code>, whereas the LaTeX renderer (<code>render-latex.ts</code>) runs both. Consequently, the <code>4</code> <code>:val[...]</code> occurrences in <code>folio/quantum-observable-universe/knots-particles-confinement/proton-from-confinement.md</code> and <code>folio/quantum-observable-universe/information-theory/benzene-huckel-categorical.md</code> leak raw <code>:val[...]</code> tokens into rendered Markdown/site pages.</li>
 </ul>
 </li>
-<li><strong>Broken and unaligned entries in <code>folio/values/registry.ts</code> (<code>68</code> entries across <code>17</code> witnesses):</strong>
+<li><strong>Broken and unaligned entries in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/values/registry.ts"><code>folio/values/registry.ts</code></a> (<code>68</code> entries across <code>17</code> witnesses):</strong>
 <ul>
-<li><strong>Broken entry (<code>1</code>):</strong> <code>rho_q</code> references <code>computations/q-pinning-50-digit.witness.json</code> at path <code>derived_50_digit.rho_q</code>, which does not exist in <code>q-pinning-50-digit.witness.json</code>.</li>
+<li><strong>Broken entry (<code>1</code>):</strong> <code>rho_q</code> references <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> at path <code>derived_50_digit.rho_q</code>, which does not exist in <code>q-pinning-50-digit.witness.json</code>.</li>
 <li><strong>Admitted placeholders (<code>5</code> with <code>needsReview: true</code>):</strong>
 <ul>
-<li><code>inv_alpha</code> -> <code>computations/alpha-em-4pi-fixed-point-solve.witness.json</code> (<code>data.CODATA_alpha_inv</code>, substituting the CODATA input rather than derived $\alpha_{\mathrm{EM}}^{-1}$!)</li>
-<li><code>c_q</code>, <code>eta_q</code>, <code>chi_q</code>, <code>d_H</code> -> all point to <code>derived_50_digit.q</code> in <code>computations/q-pinning-50-digit.witness.json</code> as placeholders.</li>
+<li><code>inv_alpha</code> -> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-em-4pi-fixed-point-solve.witness.json"><code>computations/alpha-em-4pi-fixed-point-solve.witness.json</code></a> (<code>data.CODATA_alpha_inv</code>, substituting the CODATA input rather than derived $\alpha_{\mathrm{EM}}^{-1}$!)</li>
+<li><code>c_q</code>, <code>eta_q</code>, <code>chi_q</code>, <code>d_H</code> -> all point to <code>derived_50_digit.q</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> as placeholders.</li>
 </ul>
 </li>
 <li><strong>Unused entries (<code>64 / 68</code>):</strong> Only <code>4</code> of the <code>68</code> registered <code>:val[...]</code> names are used anywhere in <code>.md</code> files (<code>35 / 3,683</code> manuscript <code>.md</code> files use any dynamic substitution at all: <code>33</code> via Liquid <code>{{ qou... }}</code> and <code>2</code> via <code>:val[...]</code>).</li>
@@ -1249,16 +1249,16 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Required Deliverables</h2>
 <ol>
-<li>Update <code>liquid-values.ts</code> so <code>{{ qou.computations.&#x3C;subdir>.&#x3C;entry>... }}</code> (or slash/dot-separated subdirectory paths under <code>computations/</code>) resolves witnesses inside <code>computations/qbeta/</code>, <code>computations/probes/</code>, <code>computations/deltalambda/</code>, and <code>computations/audits/</code>.</li>
+<li>Update <code>liquid-values.ts</code> so <code>{{ qou.computations.&#x3C;subdir>.&#x3C;entry>... }}</code> (or slash/dot-separated subdirectory paths under <code>computations/</code>) resolves witnesses inside <a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>, <a href="https://github.com/litlfred/qou/tree/HEAD/computations/deltalambda"><code>computations/deltalambda/</code></a>, and <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a>.</li>
 <li>Wire <code>:val[...]</code> resolution (<code>substituteValuesInMath</code> / <code>renderValue</code>) into <code>render-markdown.ts</code> (or migrate the remaining 2 <code>.md</code> files from <code>:val[...]</code> to <code>{{ qou.computations... }}</code>).</li>
-<li>Fix <code>rho_q</code> and the 5 <code>needsReview: true</code> entries (<code>inv_alpha</code>, <code>c_q</code>, <code>eta_q</code>, <code>chi_q</code>, <code>d_H</code>) in <code>folio/values/registry.ts</code> to point to their true derived Wave-2 witness fields.</li>
+<li>Fix <code>rho_q</code> and the 5 <code>needsReview: true</code> entries (<code>inv_alpha</code>, <code>c_q</code>, <code>eta_q</code>, <code>chi_q</code>, <code>d_H</code>) in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/values/registry.ts"><code>folio/values/registry.ts</code></a> to point to their true derived Wave-2 witness fields.</li>
 </ol>
-<h2>2026-11-20 W13 (#8526, PR #8539)</h2>
-<p>Deliverables 1+2 are PLATFORM code (cat-harness-tools); patch written + tested (32 pass) and committed as docs/audits/2026-11-20-vs1-liquid-subdir-and-markdown-val.platform.diff — needs landing in the platform repo, then a pin bump. Benzene :val migrated to Liquid (fixed a doubled 'kcal/mol kcal/mol' in the PDF); 1 :val .md remains (confinement table, keys not Liquid-legal). Deliverable 3 (registry): no reader for rho_q/c_q/eta_q/chi_q/d_H; owner ask on #8526. Stays todo.</p>
+<h2>2026-11-20 W13 (<a href="https://github.com/litlfred/qou/issues/8526">#8526</a>, <a href="https://github.com/litlfred/qou/pull/8539">PR #8539</a>)</h2>
+<p>Deliverables 1+2 are PLATFORM code (cat-harness-tools); patch written + tested (32 pass) and committed as docs/audits/2026-11-20-vs1-liquid-subdir-and-markdown-val.platform.diff — needs landing in the platform repo, then a pin bump. Benzene :val migrated to Liquid (fixed a doubled 'kcal/mol kcal/mol' in the PDF); 1 :val .md remains (confinement table, keys not Liquid-legal). Deliverable 3 (registry): no reader for rho_q/c_q/eta_q/chi_q/d_H; owner ask on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>. Stays todo.</p>
 <h2>2026-11-21 platform PR opened (session_01VQDpPcnLs1rPy7pJe86d5t)</h2>
-<p>Deliverables 1+2: the W13 diff is applied as litlfred/cat-harness-tools#2479 (head 8d6f863). It applies cleanly to cat-harness-tools main. Tests ran on the qou-pinned tree with the patch applied: 32/32 on the three touched suites, and pipeline/ 668 pass / 2 fail. The same 2 corpus-index failures occur without the patch. The PR waits for the merge manager.
-Pin-bump chain: qou's .folio-assistant-pin and build.yml <code>uses:</code> name a folio-assistant sha, not a cat-harness-tools sha. So after #2479 merges, folio-assistant's index.lock.json must re-pin cat-harness-tools past it. Only then can qou bump to that folio-assistant sha. Known break: build.yml <code>uses:</code> names publish.yml, which folio-assistant deleted in 0c5468ac46. Deliverable 3 still waits on the owner ask on #8526.</p>
-<p>2026-11-27 (W13 scheduled run, final): Deliverables 1 and 2 are on qou main. cat-harness-tools#2479 merged as 9e30984, which is an ancestor of the cat-harness-tools 6d48e106 that the folio-assistant pin 42bd8d605 (#8978) uses. Checked live against qou 307954bad: subdirectory Liquid resolves (qbeta/a3-branching-asymmetry-vs-required.computedAt), and the confinement :val renders in Markdown when the registry preload is used. Deliverable 3 (registry) is still waiting on the owner's answer on #8526, so this stays todo. Report: <a href="https://github.com/litlfred/qou/pull/8526#issuecomment-7225794529">https://github.com/litlfred/qou/pull/8526#issuecomment-7225794529</a></p>
+<p>Deliverables 1+2: the W13 diff is applied as <a href="https://github.com/litlfred/cat-harness-tools/issues/2479">litlfred/cat-harness-tools#2479</a> (head 8d6f863). It applies cleanly to cat-harness-tools main. Tests ran on the qou-pinned tree with the patch applied: 32/32 on the three touched suites, and pipeline/ 668 pass / 2 fail. The same 2 corpus-index failures occur without the patch. The PR waits for the merge manager.
+Pin-bump chain: qou's .folio-assistant-pin and build.yml <code>uses:</code> name a folio-assistant sha, not a cat-harness-tools sha. So after <a href="https://github.com/litlfred/qou/issues/2479">#2479</a> merges, folio-assistant's index.lock.json must re-pin cat-harness-tools past it. Only then can qou bump to that folio-assistant sha. Known break: build.yml <code>uses:</code> names publish.yml, which folio-assistant deleted in 0c5468ac46. Deliverable 3 still waits on the owner ask on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>.</p>
+<p>2026-11-27 (W13 scheduled run, final): Deliverables 1 and 2 are on qou main. cat-harness-tools#2479 merged as 9e30984, which is an ancestor of the cat-harness-tools 6d48e106 that the folio-assistant pin 42bd8d605 (<a href="https://github.com/litlfred/qou/issues/8978">#8978</a>) uses. Checked live against qou 307954bad: subdirectory Liquid resolves (qbeta/a3-branching-asymmetry-vs-required.computedAt), and the confinement :val renders in Markdown when the registry preload is used. Deliverable 3 (registry) is still waiting on the owner's answer on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>, so this stays todo. Report: <a href="https://github.com/litlfred/qou/pull/8526#issuecomment-7225794529">https://github.com/litlfred/qou/pull/8526#issuecomment-7225794529</a></p>
 
 
 </section>

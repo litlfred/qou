@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T10:40:00Z">2026-11-15 10:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:24Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1223,9 +1223,9 @@ details.bb-more > .bb-log-list {
 <p>Owner (relayed by coordinator session_01M5GA1LmsEf8tSMxFjMkmnn, 2026-11-15): "can we close gap -- conj:sm-colour-stabilizer-action ... no instance exists ... The two SU(3)s live side by side with no bridge between them."</p>
 <p>Goal: an instance of ColourStabilizerActionOnSU3 e V induced by construction on the tower side, or an honest negative naming the extra choice. Trap: any iso of compact sl3 forms is a selection, not a bridge.</p>
 <p>Work: PR (draft) on branch claude/colour-stabilizer-bridge-2026-11-15; audit docs/audits/2026-11-15-colour-stabilizer-bridge.md; Lean QOU/StandardModel/ColourBridgeObstructions.lean, QOU/IwahoriHecke/JimboClassicalLimit.lean.
-Related: qou-ni4b (Hecke-side instantiation), qou-abtu (furey2016 citation), qou-qs4c.</p>
+Related: <a href="../qou-ni4b/">qou-ni4b</a> (Hecke-side instantiation), <a href="../qou-abtu/">qou-abtu</a> (furey2016 citation), <a href="../qou-qs4c/">qou-qs4c</a>.</p>
 <h2>2026-11-15 — q2c probe (option C) done, scope (a); A+B NOT started (stand-down)</h2>
-<p>Exact probe <code>computations/eightfold/quantum_g2_colour_stabilizer_probe.py</code>, audit §8.</p>
+<p>Exact probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/eightfold/quantum_g2_colour_stabilizer_probe.py"><code>computations/eightfold/quantum_g2_colour_stabilizer_probe.py</code></a>, audit §8.</p>
 <ul>
 <li>V7 = 1+3+3bar under the long-root operators of U_q(g2); colour deformed at q^3.</li>
 <li>At q != 1, no weight-(3a1+a2) element of U_q(n+) has a coproduct preserving 3(x)3 (at q=1 there is exactly one).</li>
@@ -1235,8 +1235,8 @@ paragraph in authorNotes). Neither is started, because a stand-down from session
 </ul>
 <h2>2026-11-15: check D over ℚ(q) (taken over by the project thread "Map SM and eightfold way, probe option C")</h2>
 <p>Over ℚ(q), every U_q(g₂)-endomorphism of V₇⊗V₇ that preserves 3⊗3 is a scalar on it (W-preserving subspace dim 2 of 4). So no quantum-G₂ braiding restricts to Jimbo's Ř on the colour triplet at generic q. The triplet is forced by its weights. Audit §8.1. A and B are still to do.</p>
-<h2>2026-11-15: A and B done (PR #7866, 4e669e4b0 and 27b552af9)</h2>
-<p>B: a calibration note on the conjecture block. A: <code>ColourBridge K g q</code> in <code>QOU/StandardModel/ColourBridge.lean</code>; the conjecture's lean.ref now points to it. Proved: E01 in the image forces q = 1; the class is satisfiable at q = 1 by gl3. Still open: the intended instance g = su3 e (x) Q(i), which needs complexification to be formalised. The bean stays open.</p>
+<h2>2026-11-15: A and B done (<a href="https://github.com/litlfred/qou/pull/7866">PR #7866</a>, 4e669e4b0 and 27b552af9)</h2>
+<p>B: a calibration note on the conjecture block. A: <code>ColourBridge K g q</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ColourBridge.lean"><code>QOU/StandardModel/ColourBridge.lean</code></a>; the conjecture's lean.ref now points to it. Proved: E01 in the image forces q = 1; the class is satisfiable at q = 1 by gl3. Still open: the intended instance g = su3 e (x) Q(i), which needs complexification to be formalised. The bean stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

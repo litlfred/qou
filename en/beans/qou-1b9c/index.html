@@ -1223,7 +1223,7 @@ running things.</p>
 <p>Reverted, because they belong to no change in this branch and committing them
 would land unreviewed numeric movement under commit messages about something
 else. But the movement is real, and reverting only restores the honest-stale
-state (<code>qou-a31p</code>: a stale witness advertises that it needs re-running; a
+state (<a href="../qou-a31p/"><code>qou-a31p</code></a>: a stale witness advertises that it needs re-running; a
 silently-updated one does not).</p>
 <h2>The four with genuine payload movement</h2>
 <p><strong><code>qbeta/qbeta-habiro-cross-pair-quick-dp</code></strong> — 87 non-provenance fields
@@ -1232,7 +1232,7 @@ changed. The sharpest is a <em>conclusion-level</em> flip:</p>
 data.n_minus_p.per_m[0].is_zero : True  -> False
 </code></pre>
 <p>A quantity recorded as identically zero is not zero. This is the same family
-as <code>qou-saop</code>, where a verdict reversed under a green witness, and it is on a
+as <a href="../qou-saop/"><code>qou-saop</code></a>, where a verdict reversed under a green witness, and it is on a
 sibling of that very probe.</p>
 <p><strong><code>probes/qbeta-habiro-phi8-squared-from-z-squared-probe</code></strong> — the factored
 expressions move materially:</p>
@@ -1249,19 +1249,19 @@ is expected; noted only so the list is complete.</p>
 <code>probes/meson-gmor-derivation-probe</code>, <code>yekutieli-half-h2-observable-hunt</code>)
 differ in the <code>environment</code> block alone.</p>
 <h2>Why no gate sees them</h2>
-<p>Same two reasons as <code>qou-2364</code> and <code>qou-saop</code>, now with a third instance each:</p>
+<p>Same two reasons as <a href="../qou-2364/"><code>qou-2364</code></a> and <a href="../qou-saop/"><code>qou-saop</code></a>, now with a third instance each:</p>
 <ul>
 <li>the producers are <strong>unchanged</strong>, so <code>witness_staleness_triage.py</code> — which
 keys on <code>scriptHash</code> drift — is looking at the wrong axis;</li>
 <li>nothing re-runs producers to compare against their committed witnesses, and
-where the input edge is undeclared (<code>qou-5k8x</code>: 220 of 391 producers)
+where the input edge is undeclared (<a href="../qou-5k8x/"><code>qou-5k8x</code></a>: 220 of 391 producers)
 <code>witness_dependency_drift.py</code> has nothing to reason over either.</li>
 </ul>
 <p>So the only thing that surfaced these was <strong>executing them</strong>, which no gate
 does.</p>
 <h2>What to decide</h2>
 <p>Whether a periodic "re-run and diff" sweep is worth its cost. It is the one
-check that would have caught <code>qou-2364</code>, <code>qou-saop</code> and all four of these, and
+check that would have caught <a href="../qou-2364/"><code>qou-2364</code></a>, <a href="../qou-saop/"><code>qou-saop</code></a> and all four of these, and
 none of the existing gates can. The obvious objection is runtime — the corpus
 has ~700 witness-emitting producers and several take >10 min — so a sampled or
 staleness-ordered sweep is the realistic form.</p>
@@ -1273,7 +1273,7 @@ staleness-ordered sweep is the realistic form.</p>
 <li>probes/qbeta-habiro-phi8-squared-from-z-squared-probe: re-run diff = 0.</li>
 </ul>
 <p>The 4th (witness-raw-float64-audit) is a tree-measuring audit output, not a defect. Nothing to commit — all four are current.</p>
-<p>ONE ITEM SURVIVES, and it is an OWNER DECISION, not a drain: the bean's 'what to decide' — whether a periodic 're-run-and-diff' witness sweep is worth its cost. It is the only check that would have caught this class (qou-2364, qou-saop, these four) since no existing gate executes producers. Cost objection: ~700 witness-emitting producers, several >10 min, so the realistic form is sampled/staleness-ordered. NOT built here (infra policy call). Left in this completed bean for the owner; no separate bean spun to avoid an unowned infra bean.</p>
+<p>ONE ITEM SURVIVES, and it is an OWNER DECISION, not a drain: the bean's 'what to decide' — whether a periodic 're-run-and-diff' witness sweep is worth its cost. It is the only check that would have caught this class (<a href="../qou-2364/">qou-2364</a>, <a href="../qou-saop/">qou-saop</a>, these four) since no existing gate executes producers. Cost objection: ~700 witness-emitting producers, several >10 min, so the realistic form is sampled/staleness-ordered. NOT built here (infra policy call). Left in this completed bean for the owner; no separate bean spun to avoid an unowned infra bean.</p>
 
 
 </section>

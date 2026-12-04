@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:54:16Z">2026-08-16 12:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:25Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1223,9 +1223,9 @@ details.bb-more > .bb-log-list {
 <p>tools/pyhecke/python/pyhecke/gram.py:175 now reads <code>z = q0 ** 3 / (q0 ** 2 + 1)</code> (convention D), migrated 2026-08-15 per its own banner at :15/:52. But docs/coordination/trace-convention-registry.json still carries it as C in evaluators.z (:426) and in blocked_migrations (:360-371, owner_decision_required: true).</p>
 <p>The registry's own note at :435 says a D reading there means 'something switched it and G_INV is now silently wrong' — so this needs an OWNER eye, not an agent edit. Either the migration was intended and the registry + blocked_migrations entry should be cleared, or G_INV consumers are now reading a different trace rule than the registry advertises.</p>
 <p>Related, same module, same PR-worth of scope: z_mp (:622), tr_m_mp (:637) and :746 are still C, and their docstrings assert 'in lockstep with the module's float64 z' — which the :175 migration made false. So gram.py is a live D/C hybrid.</p>
-<p>Found while mapping the Wenzl level family (PR #5229); verified by direct read, not taken on a subagent's report. NOT fixed on that branch.</p>
+<p>Found while mapping the Wenzl level family (<a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a>); verified by direct read, not taken on a subagent's report. NOT fixed on that branch.</p>
 <ul>
-<li><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
+<li><strong>Round 97 (<a href="https://github.com/litlfred/qou/issues/8432"><code>litlfred/qou#8432</code></a>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/e883e42fdde30a6d22e385b72041c6f52899312f"><code>e883e42fdde30a6d22e385b72041c6f52899312f</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/56d66b28962228fdc58ad152218bdd3754f7c059"><code>56d66b28962228fdc58ad152218bdd3754f7c059</code></a>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
 </ul>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): docs/coordination/trace-convention-registry.json: pyhecke.gram.z is in resolved_migrations (C to D, 2026-08-15). blocked_migrations holds only markov_reduction_h3_to_h4_verify. evaluators.z lists pyhecke.gram.z, z_mp and tr_m_mp[1] as D. intra_module_split_waivers is empty (mpmath path now D, gram.py ~:679).

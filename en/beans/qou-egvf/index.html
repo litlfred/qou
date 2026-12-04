@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-on to qou-jk6k's one-level-down GAP. Exact result (sympy, convention D: h = q − 1/q, z = q³/(q²+1), Ocneanu basis values [1,z,z,z²,z²,hz²+z]):</p>
+<p>Follow-on to <a href="../qou-jk6k/">qou-jk6k</a>'s one-level-down GAP. Exact result (sympy, convention D: h = q − 1/q, z = q³/(q²+1), Ocneanu basis values [1,z,z,z²,z²,hz²+z]):</p>
 <p>tr_M((σ₁σ₂)⁵) = q²(q¹² + q⁸ − 1)/(q² + 1)²</p>
 <p>Wedderburn: (σ₁σ₂)⁵ = Δ²·(σ₁σ₂)², Δ² trivial on (2,1) (content sum 0), χ₍₂₁₎((σ₁σ₂)⁵) = −1 (eigenvalues ω, ω̄), χ₍₃₎ = q¹⁰; weights y₍₃₎ = (q⁴+1)/(q²+1)², y₍₂₁₎ = q²/(q²+1)², y₍₁₁₁₎ = 0 (SU(2)-type, as convention D is TL). Cross-check: numerator q²(q¹²+q⁸−1) = q²²·V_{T(3,5)}(q⁻²) with V = t⁴+t⁶−t¹⁰ (10_124). W(q₀) ≈ 1.18748 at the proton pin.</p>
 <p>Finding: the published W(q₀) ≈ 0.7036 in obs/hadron-half-life-verification.md is reproduced by NEITHER convention (D 1.1875, C 0.9063); its source is the deprecated convention-C hecke_division pipeline (computations/_deprecated/t35-full-calculation.py, (σ₃σ₄)⁵ on 5 strands). Content NOT edited here — published-value change, owner pass needed (same posture as the fig-8 0.182→0.280 case).</p>
@@ -1228,9 +1228,9 @@ details.bb-more > .bb-log-list {
 <li>Audit docs/audits/2026-09-04-weak-vertex-t35-trace-closed-form.md with the owner decision frame on the published 0.7036 (reproduced by neither convention; source = deprecated C hecke_division pipeline; NOT reproduced this session; content NOT edited).</li>
 </ul>
 <p>Still open (owner): whether to replace 0.7036 / '11 % reduction' in obs:hadron-half-life-verification and close item 2 of rem:hadron-half-life-fermi — recommendation option 1 as a follow-on tranche with the half-life table re-derived in the same edit.</p>
-<p>PR #6664 opened 2026-09-04 (lean 41f39732ceb, audit fc1cf16306a, producer c1ee4cf0aa1). Precision gates: red rows all pre-existing corpus baselines, none naming the new files. Waiting on owner merge permission; the content-block correction (0.7036 → 1.1875 + item 2 of the Fermi remark) is the framed follow-on decision, not done here.</p>
-<h2>CORRECTION (2026-09-05, qou-ix74)</h2>
-<p>The provenance line above is wrong: 0.7036 is NOT from the deprecated t35-full-calculation.py. It is hecke_division._trace_word's former z^{len} rule (Markov rotation without the Hecke relation) at z_C = 0.70355; the same rule at z_D gives 0.96844 = the 2026-08-29 t35-weak-vertex witness. Engine fixed in qou-ix74; see docs/audits/2026-09-05-weak-vertex-substitution-scale-and-engine-defect.md §3.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6664">PR #6664</a> opened 2026-09-04 (lean 41f39732ceb, audit fc1cf16306a, producer c1ee4cf0aa1). Precision gates: red rows all pre-existing corpus baselines, none naming the new files. Waiting on owner merge permission; the content-block correction (0.7036 → 1.1875 + item 2 of the Fermi remark) is the framed follow-on decision, not done here.</p>
+<h2>CORRECTION (2026-09-05, <a href="../qou-ix74/">qou-ix74</a>)</h2>
+<p>The provenance line above is wrong: 0.7036 is NOT from the deprecated t35-full-calculation.py. It is hecke_division._trace_word's former z^{len} rule (Markov rotation without the Hecke relation) at z_C = 0.70355; the same rule at z_D gives 0.96844 = the 2026-08-29 t35-weak-vertex witness. Engine fixed in <a href="../qou-ix74/">qou-ix74</a>; see docs/audits/2026-09-05-weak-vertex-substitution-scale-and-engine-defect.md §3.</p>
 
 
 </section>

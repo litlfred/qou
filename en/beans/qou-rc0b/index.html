@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T20:52:43Z">2026-08-21 20:52 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:09:41Z">2026-11-29 10:09 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while fixing a LOSSY module-const in that file during prepare-merge on
-PR #5382 (bean qou-irzg). The dps fix is on #5382; <strong>this finding is not, and
-belongs to the qou-6ort arc that owns the probe.</strong></p>
+<a href="https://github.com/litlfred/qou/pull/5382">PR #5382</a> (bean <a href="../qou-irzg/">qou-irzg</a>). The dps fix is on <a href="https://github.com/litlfred/qou/issues/5382">#5382</a>; <strong>this finding is not, and
+belongs to the <a href="../qou-6ort/">qou-6ort</a> arc that owns the probe.</strong></p>
 <h2>The observation</h2>
-<p><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code> defines</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py#L166"><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code></a> defines</p>
 <pre><code>VOL_6_1 = mp.mpf("3.163963228883143983991757529167384812325703962")
 </code></pre>
 <p>and <strong>nothing reads it</strong> — not in that file, not anywhere in the tree. Every
@@ -1261,7 +1261,7 @@ turns honesty-control #1 from a 6-digit self-consistency check into an
 18-digit independent one, at the cost of about three lines.</p>
 <h2>Two loose threads noticed in passing, NOT chased</h2>
 <ol>
-<li><code>computations/lambda_scale_rd4_k_p_search.py:57</code> carries its own
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lambda_scale_rd4_k_p_search.py#L57"><code>computations/lambda_scale_rd4_k_p_search.py:57</code></a> carries its own
 <code>VOL_6_1 = mp.mpf("3.16396322648")</code>. That disagrees with the 46-digit value
 at the <strong>10th digit</strong> (…22648 vs …22888). One of the two is wrong; the
 46-digit one matches <code>sigma_fit</code> to 1.4e-18, so the short one is the
@@ -1273,12 +1273,12 @@ but the committed witness shows all six assertions <strong>passing</strong> and
 to have resolved it. Worth checking whether the OUTCOME section is now
 stale prose describing a superseded state.</li>
 </ol>
-<h2>Note on the dps fix in #5382</h2>
+<h2>Note on the dps fix in <a href="https://github.com/litlfred/qou/issues/5382">#5382</a></h2>
 <p>The truncation I repaired there (46 digits built at the default dps 15, a
 4.16e-17 relative loss) <strong>changed no published number</strong>, precisely because this
 constant is unread. That was verified before the fix, not assumed.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8407">#8407</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:375-390 adds the [2b] volume-conjecture cross-check reading VOL_6_1 (2pi Re sigma vs SnapPy Vol); lambda_scale_rd4_k_p_search.py:82 VOL_6_1 is now 3.16396322888314398399101471597 (the short wrong value is gone).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

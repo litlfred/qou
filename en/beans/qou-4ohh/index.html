@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T06:32:21Z">2026-09-05 06:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-19T17:42:00Z">2026-11-19 17:42 UTC</time></td></tr>
     </tbody></table>
@@ -1295,7 +1295,7 @@ docstring explicitly retracts.</p>
 <h2>NOT FIXED HERE</h2>
 <p>Read-only run; the tree was left clean and nothing was committed. The float64
 drain of mass_binding_dashboard.py is the actionable item and is NOT done.</p>
-<h2>DEFECT 1 + DEFECT 2 FIXED — PR #6881 (stacked on #6864)</h2>
+<h2>DEFECT 1 + DEFECT 2 FIXED — <a href="https://github.com/litlfred/qou/pull/6881">PR #6881</a> (stacked on <a href="https://github.com/litlfred/qou/issues/6864">#6864</a>)</h2>
 <p><strong>The retraction landed, and it made the claim stronger exactly as this bean
 predicted.</strong></p>
 <p>FOUR f64 downcasts sat on the chain-vs-exact path, not one:</p>
@@ -1329,7 +1329,7 @@ not of identity.</p>
 the measured 2e-49 in the same commit.</p>
 <h2>What this does NOT fix</h2>
 <p>The dashboard still cannot complete at 4He and above (~21 min, then hours) —
-that is the general-word kernel's d_lambda cost from <code>qou-wdij</code>, not a float64
+that is the general-word kernel's d_lambda cost from <a href="../qou-wdij/"><code>qou-wdij</code></a>, not a float64
 issue. So this fixes the arithmetic of a producer that remains capacity-limited
 above A=3.</p>
 <h2>Still open on this bean</h2>
@@ -1340,7 +1340,7 @@ carries <strong>25</strong> significant digits and float() keeps ~17, a relative
 ~8 digits lost, not ~34, and it sits INSIDE the 1 ppQ (1e-15) L1 target rather
 than breaking it. It is still a NO-FLOAT64 defect and still a hard ceiling on
 55 consumers, but it is not urgent and a return-type change across 55 call sites
-is not a small fix. Deliberately not bundled into #6881.</p>
+is not a small fix. Deliberately not bundled into <a href="https://github.com/litlfred/qou/issues/6881">#6881</a>.</p>
 <h2>Gate attribution (control run) + a detector blind spot the fix exposed</h2>
 <p><strong>Attribution: my change introduces ZERO new gate failures.</strong> <code>precision-gates.sh --changed</code> on the parent commit (the regression branch, WITHOUT the dashboard
 change) returns a RED list identical gate-for-gate and in the same order to the
@@ -1378,26 +1378,26 @@ statically an mpf/high-precision value and the result reaches arithmetic rather
 than an f-string. The existing <code>_disp</code> pattern is the sanctioned exception and
 gives the discriminator — a downcast at the display boundary is fine, one in a
 value position is not. Candidate row for
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> (34 rows).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> (34 rows).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <hr>
 <h2>Verification &#x26; Fix Update (2026-11-15 — Owner Ruling Q-9NNZ-2 = 1)</h2>
 <ul>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code>).</li>
-<li><strong>Fixed in PR #8082 (<code>1076c65f2a</code>):</strong>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a00f2604e1ba22458355ff382e7bde9"><code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code></a>).</li>
+<li><strong>Fixed in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>):</strong>
 <ol>
-<li><code>computations/mass_binding_dashboard.py</code>: Replaced <code>q0 = float(_Q50)</code> in <code>_row</code> with <code>q0 = mp.mpf(str(_Q50))</code> inside <code>with mp.workdps(max(mp.mp.dps, 60)):</code>, and updated <code>q_int_float</code>, <code>q_fact_float</code>, <code>W_lambda_float</code>, <code>_ame_table</code>, <code>_electron_binding_mev</code>, and <code>main()</code> (<code>mp_, mn_</code>) to compute in <code>mpmath.mpf</code> at <code>>= 60</code> dps (coercing via <code>_disp()</code> only at print/format boundaries). Updated stale docstrings at lines 56 and 368 from <code>≈ 1e-13</code> to <code>≈ 2e-49 MeV</code> (measured <code>max|Δ| = 1.4e-49 MeV</code>).</li>
-<li><code>computations/canonical_mass.py</code>: Updated <code>_from_witness()</code> and <code>prediction_uncertainty_ppb()</code> to return <code>_FormattableMpf</code> (<code>mpmath.mpf</code> subclass at <code>>= 50</code> dps) instead of <code>float(...)</code>, closing the remaining <code>canonical_mass.py:51</code> downcast while preserving <code>f"{mp_:.6f}"</code> format-spec compatibility.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_binding_dashboard.py"><code>computations/mass_binding_dashboard.py</code></a>: Replaced <code>q0 = float(_Q50)</code> in <code>_row</code> with <code>q0 = mp.mpf(str(_Q50))</code> inside <code>with mp.workdps(max(mp.mp.dps, 60)):</code>, and updated <code>q_int_float</code>, <code>q_fact_float</code>, <code>W_lambda_float</code>, <code>_ame_table</code>, <code>_electron_binding_mev</code>, and <code>main()</code> (<code>mp_, mn_</code>) to compute in <code>mpmath.mpf</code> at <code>>= 60</code> dps (coercing via <code>_disp()</code> only at print/format boundaries). Updated stale docstrings at lines 56 and 368 from <code>≈ 1e-13</code> to <code>≈ 2e-49 MeV</code> (measured <code>max|Δ| = 1.4e-49 MeV</code>).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a>: Updated <code>_from_witness()</code> and <code>prediction_uncertainty_ppb()</code> to return <code>_FormattableMpf</code> (<code>mpmath.mpf</code> subclass at <code>>= 50</code> dps) instead of <code>float(...)</code>, closing the remaining <code>canonical_mass.py:51</code> downcast while preserving <code>f"{mp_:.6f}"</code> format-spec compatibility.</li>
 </ol>
 </li>
 </ul>
 <h2>Progress Update (2026-11-19)</h2>
-<p>Actively draining float64 downcasts in <code>computations/mass_binding_dashboard.py</code> and <code>computations/canonical_mass.py</code> under Wave-7E (<code>1f1e86e9</code>).</p>
+<p>Actively draining float64 downcasts in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_binding_dashboard.py"><code>computations/mass_binding_dashboard.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> under Wave-7E (<a href="https://github.com/litlfred/qou/commit/1f1e86e9"><code>1f1e86e9</code></a>).</p>
 <h2>Resolution (2026-11-19)</h2>
-<p>Completed: Excised float64 from <code>computations/canonical_mass.py</code> and <code>computations/mass_binding_dashboard.py</code> (<code>40Ca = 2.456e74</code>, <code>56Fe = 8.141e192</code> finite in arbitrary-precision <code>mpmath</code>, <code>B_sym</code> exactness <code>1.4e-49 MeV</code>, <code>probe-float64-guard.py --strict</code> exit 0).</p>
-<h2>2026-11-20 — W2: #8082 (the dashboard and canonical_mass half) updated to main and verified</h2>
-<p>main had already drained the <em>scalars() casts. #8082 removes the remaining <em>row q0 float and the main() mp</em>/mn</em> float, and makes canonical_mass return mpf. Conflict resolved onto main's single _as_formattable_mpf. /dashboard-low on the merged tree: proton err m_can moves -2851.888 -> -2851.788 ppq (the float64 floor); nothing else moves at the printed precision. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
+<p>Completed: Excised float64 from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_binding_dashboard.py"><code>computations/mass_binding_dashboard.py</code></a> (<code>40Ca = 2.456e74</code>, <code>56Fe = 8.141e192</code> finite in arbitrary-precision <code>mpmath</code>, <code>B_sym</code> exactness <code>1.4e-49 MeV</code>, <code>probe-float64-guard.py --strict</code> exit 0).</p>
+<h2>2026-11-20 — W2: <a href="https://github.com/litlfred/qou/issues/8082">#8082</a> (the dashboard and canonical_mass half) updated to main and verified</h2>
+<p>main had already drained the <em>scalars() casts. <a href="https://github.com/litlfred/qou/issues/8082">#8082</a> removes the remaining <em>row q0 float and the main() mp</em>/mn</em> float, and makes canonical_mass return mpf. Conflict resolved onto main's single _as_formattable_mpf. /dashboard-low on the merged tree: proton err m_can moves -2851.888 -> -2851.788 ppq (the float64 floor); nothing else moves at the printed precision. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
 
 
 </section>

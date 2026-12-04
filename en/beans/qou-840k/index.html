@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T23:54:30Z">2026-08-08 23:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:18Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner directive, restated: NO FLOAT64. Branch claude/anchor-followups-2026-08-08.</p>
 <h2>Why this was not caught before</h2>
-<p><code>computations/f64_into_mpmath_audit.py</code> reports <strong>LAUNDERED — none</strong>, and that
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> reports <strong>LAUNDERED — none</strong>, and that
 reading was used as assurance (a "117 -> 0" sweep earlier this session). Its
 LAUNDERED tier is defined as <code>mpf(str(&#x3C;f64 const>))</code> ONLY. It therefore misses
 every other way an f64 enters a high-precision path:</p>
@@ -1272,7 +1272,7 @@ docstring says so and quotes 1e-13..1e-10 agreement. Consumers:
 <code>probes/rho_binding_constancy_probe</code>, <code>alpha/alpha_5_lp_dual_crystal</code>,
 <code>term5_v2_chirality</code>. An mpmath seminormal builder ALREADY EXISTS —
 <code>tr_m_wenzl_bridge_mpfr._build_seminormal_matrices_mpf</code> (used by
-<code>deltalambda/he4_binding_k_stage2_probe.py:329</code>) — so this is a rewire, not new
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_binding_k_stage2_probe.py#L329"><code>deltalambda/he4_binding_k_stage2_probe.py:329</code></a>) — so this is a rewire, not new
 mathematics.</p>
 <h2>Plan</h2>
 <ul class="contains-task-list">
@@ -1285,7 +1285,7 @@ mathematics.</p>
 <li class="task-list-item"><input type="checkbox" disabled> rewire <code>global_wedderburn_sum_q_hecke_seminormal</code> onto
 <code>_build_seminormal_matrices_mpf</code></li>
 <li class="task-list-item"><input type="checkbox" checked disabled> <code>y_lambda_at</code>: read <code>Q_MP</code>, and reconsider the 30-digit <code>sp.Float</code> cap
-— DONE 2026-08-24 (PR #5641). See "Round 2" below.</li>
+— DONE 2026-08-24 (<a href="https://github.com/litlfred/qou/pull/5641">PR #5641</a>). See "Round 2" below.</li>
 <li class="task-list-item"><input type="checkbox" disabled> <code>mass_at_3A_proper.py:164</code> BlockCache f64 seeding</li>
 <li class="task-list-item"><input type="checkbox" disabled> correct "1e-50" claims that are actually about tr_M</li>
 </ul>
@@ -1299,7 +1299,7 @@ NOT run any producer and do NOT edit modules producers import until it finishes
 no module a producer imports edited. Plan items 1 and 2 are done; items 3-6
 carry precise edit notes below so they can be applied in one pass post-wave.</p>
 <h3>Item 1 — widened detector landed on the existing script (DONE)</h3>
-<p><code>computations/f64_into_mpmath_audit.py</code> now carries five tiers. No competing
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> now carries five tiers. No competing
 script was created; <code>float64_entry_tracer.py</code> remains the complementary
 <em>runtime</em> localizer (this one is static).</p>
 <table>
@@ -1365,13 +1365,13 @@ the module matcher never saw them. The clean reading was an artifact of the
 matcher, not of the tree.</p>
 </li>
 <li>
-<p><strong><code>y_lambda_at:145</code> is the <code>qou-mass</code> copy, not the production one.</strong> The
-<code>computations/wedderburn_jones_markov.py</code> copy no longer reads <code>Q_0_FLOAT</code>;
+<p><strong><code>y_lambda_at:145</code> is the <a href="../qou-mass/"><code>qou-mass</code></a> copy, not the production one.</strong> The
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a> copy no longer reads <code>Q_0_FLOAT</code>;
 it was already fixed (anchor-convention change, 2026-08-07) and the gate is
 now <code>abs(float(q_val) - _Y_LAMBDA_AT_Q0_WITNESS_Q0) &#x3C; 1e-12</code> at <strong>L172-173</strong>,
 comparing against the witness's <em>own recorded</em> q₀. The <code>float(Q_0_FLOAT)</code>
 form survives only at
-<code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py:144-145</code>. The two
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py#L144"><code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py:144-145</code></a>. The two
 copies differ by 47 diff lines — the fix is to <strong>sync the packaged copy</strong>,
 not to patch its line 145 in isolation.</p>
 </li>
@@ -1379,7 +1379,7 @@ not to patch its line 145 in isolation.</p>
 <p><strong><code>mass_at_3A_proper.py:164</code> is a no-op cast into a cache that is f64 by
 construction.</strong> <code>Q0</code> / <code>HA_VAL</code> are <em>already</em> Python floats (<code>from q_parameter import Q as Q0, Q_INV as QI, HA as HA_VAL</code>, L63), so
 <code>float(Q0)</code> destroys nothing at that line. And <code>BlockCache</code>
-(<code>tools/pyhecke/python/pyhecke/syt_prefix_cache.py:31-62</code>) cannot hold mpf:
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/syt_prefix_cache.py#L31"><code>tools/pyhecke/python/pyhecke/syt_prefix_cache.py:31-62</code></a>) cannot hold mpf:
 <code>b = math.sqrt(abs(b_sq))</code> (L58) returns a Python float whatever it is fed,
 and the <code>abs(denom) > 1e-15</code> guards (L54, L56) are f64 thresholds. Passing
 mpf in changes nothing. <strong>It is also not on the canonical chain</strong> —
@@ -1400,7 +1400,7 @@ difference between "casts" and "defects" is display-only formatting (see
 <li>
 <p><strong>The canonical chain claim HOLDS at the entry point</strong> — verified, not
 assumed: <code>tr_m_atom_via_transfer.py:63</code> is <code>from q_parameter import Q_MP as Q0</code>, and the audit reports <code>tr_m_atom_via_transfer.py</code>,
-<code>reduced_block_kernel.py</code> and <code>computations/wedderburn_jones_markov.py</code> all
+<code>reduced_block_kernel.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a> all
 tier <code>None</code>. The 30-digit cap claim also holds and is now traced end to end:
 <code>y_lambda_at</code> fast path 2 returns <code>sp.Float(nstr(y, 30), 30)</code> (L191) and
 <code>tr_m_atom_via_transfer.py:115</code> re-lifts it with <code>mp.mpf(str(v))</code>.
@@ -1476,8 +1476,8 @@ F64_CAST  computations/mass_tower_operator_valued.py:174            &#x3C;- q_pa
 F64_CAST  computations/sublemma_2_1_A_operator_extract.py:52, 288   &#x3C;- q_parameter.Q
 F64_CAST  computations/sublemma_2_1_deuteron_branching.py:182,183,189,190,286
 </code></pre>
-<p>plus in-cone <code>NUMPY_ON_Q</code>: <code>hecke/hecke_characters.py</code> (7 ops),
-<code>substrate/char_fast.py</code> (2), <code>pyhecke/atom.py</code> (2), <code>pyhecke/gram.py</code> (4).</p>
+<p>plus in-cone <code>NUMPY_ON_Q</code>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py"><code>hecke/hecke_characters.py</code></a> (7 ops),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/char_fast.py"><code>substrate/char_fast.py</code></a> (2), <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a> (2), <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> (4).</p>
 <p><em>Scope caveat:</em> "reachable from" is read as <strong>downstream</strong> (what the entry
 points import). Upstream <em>callers</em> are in (b)/(c) by construction — 41 direct
 callers of the four entry points carry 64 defect sites, led by
@@ -1486,12 +1486,12 @@ callers of the four entry points carry 64 defect sites, led by
 (4). <code>canonical_tr_m_via_branching</code> is a canonical consumer despite landing in
 bucket (c); do not read (c) as "all disposable".</p>
 <p><strong>(b) witness producers — 93 defect files, 161 sites.</strong> Worst offenders:
-<code>h2o_angle_gb_truncation_inverse.py</code> (25), <code>qbeta/qbeta_habiro_phase5q_dn_refactorize.py</code> (5),
-<code>qbeta/qbeta_decay_sdp_solver.py</code> (5), <code>probe_4f_h3_sigma_avg_asymmetry.py</code> (4),
+<code>h2o_angle_gb_truncation_inverse.py</code> (25), <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_habiro_phase5q_dn_refactorize.py"><code>qbeta/qbeta_habiro_phase5q_dn_refactorize.py</code></a> (5),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_decay_sdp_solver.py"><code>qbeta/qbeta_decay_sdp_solver.py</code></a> (5), <code>probe_4f_h3_sigma_avg_asymmetry.py</code> (4),
 <code>probe_4_li6_rectangular_python.py</code> (4). All 6 LAUNDERED sites are here.
 This bucket is the one that writes doubles into committed artifacts.</p>
 <p><strong>(c) probes / analysis — 27 defect files, 47 sites.</strong> Led by
-<code>tools/pyhecke/tests/test_trace_formal.py</code> (4),
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/tests/test_trace_formal.py"><code>tools/pyhecke/tests/test_trace_formal.py</code></a> (4),
 <code>canonical_tr_m_via_branching.py</code> (4), <code>atom_level_wedderburn_tower.py</code> (4).</p>
 <p><strong>(d) display/formatting only — 18 sites in 18 files. NOT precision defects.</strong>
 A <code>float()</code> whose value reaches only an f-string, <code>print</code>, <code>%</code>-format or
@@ -1523,7 +1523,7 @@ that line</em>. What <code>F64_CAST</code> gives is the <strong>edit site</stron
 double enters a computation and therefore the line to rewrite onto <code>Q_MP</code>.</p>
 <h3>Items 3-6 — NOT done this round; precise edit notes</h3>
 <p><strong>Item 3 — rewire <code>global_wedderburn_sum_q_hecke_seminormal</code> onto the mpf
-seminormal builder.</strong> All in <code>computations/wedderburn_jones_markov.py</code>:</p>
+seminormal builder.</strong> All in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a>:</p>
 <ul>
 <li>L339 <code>q_val: float</code> and L345 <code>-> tuple[float, list[dict]]</code> — widen to mpf.</li>
 <li>L353 docstring "χ^λ_q via Hoefsmit seminormal matrices at q_val (numerical,
@@ -1548,17 +1548,17 @@ keep mpf.</li>
 strings, following <code>chi_at_q0_via_hoefsmit_mpfr.py:383-386</code>
 (<code>"y_lambda": str(y_lam)</code>).</li>
 <li>Twin: apply the same to
-<code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py</code> (function at
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py"><code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py</code></a> (function at
 L309; L326 docstring, L374 <code>total = 0.0</code>, L381 <code>contrib</code>).</li>
 <li>Then re-run the consumers named above in this bean (all wave-gated).</li>
 </ul>
 <p><strong>Item 4 — <code>y_lambda_at</code>.</strong> Two separable halves:</p>
 <ul>
 <li><em><code>Q_MP</code></em>: nothing to do in <code>computations/</code> (already fixed — see correction 2).
-The live edit is <code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py:144-145</code>,
+The live edit is <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py#L144"><code>qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py:144-145</code></a>,
 and the right fix is to sync that copy to the <code>computations/</code> one rather than
 patch the line.</li>
-<li><em>30-digit cap</em>: <code>computations/wedderburn_jones_markov.py:191</code>
+<li><em>30-digit cap</em>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py#L191"><code>computations/wedderburn_jones_markov.py:191</code></a>
 <code>sp.Float(_mp_inner.nstr(y, 30), 30)</code> — both <code>30</code>s. 50 is already precedented
 in the same file at L104 (<code>sp.Float(r["y_at_q0_50dps"], 50)</code>), and the only
 canonical consumer immediately re-lifts through <code>mp.mpf(str(v))</code>
@@ -1581,11 +1581,11 @@ path. Note the module is f64 below <code>atom_braid_word_3A</code> regardless: L
 discipline of <code>qou-substrate</code>." Any tr_M routed through <code>y_lambda_at</code> fast
 path 2 is capped at ~1e-30. Content block ⇒ needs the <code>.md</code> + <code>.ts</code> sibling,
 the render-QA gate, and <code>qa-sweep</code> on the touched criteria.</li>
-<li><code>computations/wedderburn_jones_markov.py:180-183</code> — "Verified to ~10⁻⁵⁰ vs
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py#L180"><code>computations/wedderburn_jones_markov.py:180-183</code></a> — "Verified to ~10⁻⁵⁰ vs
 the cached witness for n ∈ {2..12}". True of the mpmath values <em>before</em> L191
 truncates them; the dict the function returns is 30-digit. Twin at
 <code>qou-mass/.../wedderburn_jones_markov.py:153-156</code>.</li>
-<li><code>docs/audits/2026-06-28-audit-move-mass-endomorphism.md:74</code> — <code>10^{-50}</code> for
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-audit-move-mass-endomorphism.md#L74"><code>docs/audits/2026-06-28-audit-move-mass-endomorphism.md:74</code></a> — <code>10^{-50}</code> for
 <code>markov_trace_recursive</code>. That route does <strong>not</strong> pass through <code>y_lambda_at</code>,
 so verify before editing; do not blanket-rewrite every 1e-50 in the corpus.</li>
 <li>Leave the χ^λ claims alone (<code>docs/audits/2026-06-29-…:25</code>,
@@ -1593,7 +1593,7 @@ so verify before editing; do not blanket-rewrite every 1e-50 in the corpus.</li>
 the cap is introduced by the y_λ weighting, downstream of them.</li>
 </ul>
 <hr>
-<h2>Round 2 (2026-08-24, PR #5641, branch <code>claude/stalled-agent-prs-ir8t3p</code>) — item 4 closed</h2>
+<h2>Round 2 (2026-08-24, <a href="https://github.com/litlfred/qou/pull/5641">PR #5641</a>, branch <code>claude/stalled-agent-prs-ir8t3p</code>) — item 4 closed</h2>
 <h3>Item 4 — DONE, and the cap was worse than this bean estimated</h3>
 <p><strong>The <code>Q_MP</code> half needed nothing.</strong> Correction 2 in Round 1 already established
 the <code>computations/</code> copy was fixed on 2026-08-07 and only the packaged twin
@@ -1666,7 +1666,7 @@ error item 6 was written to remove.</p>
 <h3>Not done — witness refresh</h3>
 <p>The change moves returned values for ~155 consumers, so committed witnesses
 downstream are stale in their last ~20 digits. Tracked separately as
-<strong><code>qou-jjge</code></strong>, deliberately NOT run inside #5641: a two-token precision fix
+<strong><a href="../qou-jjge/"><code>qou-jjge</code></a></strong>, deliberately NOT run inside <a href="https://github.com/litlfred/qou/issues/5641">#5641</a>: a two-token precision fix
 must not carry a ~155-producer regeneration as a side effect, and in this
 corpus a producer IS its side effect (it writes sibling witnesses).</p>
 <h3>Item 2's inventory, re-cut by fixability</h3>
@@ -1684,14 +1684,14 @@ detector and the print block but not the header).</p>
 Round 1 edit notes are still accurate — but VERIFY THE LINE NUMBERS FIRST.
 Round 1's item-4 references had drifted by a whole function in two weeks.</p>
 <h2>2026-09-06 — re-measured: the widened detector LANDED, and it is the largest live tier</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (21st of 291 artifact beans), and
-reached from the other end the same day: <code>qou-b7cf</code>'s LAUNDERED drain ran into
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (21st of 291 artifact beans), and
+reached from the other end the same day: <a href="../qou-b7cf/"><code>qou-b7cf</code></a>'s LAUNDERED drain ran into
 exactly the boundary this bean names.</p>
 <h3>The good half — the detector is no longer a working copy</h3>
 <p>This bean's widened scan lived in <code>/tmp/f64scan.py</code>, which would have been lost.
 It <strong>did land</strong> in the canonical audit, as the <code>F64_CAST</code> tier —
-<code>computations/f64_into_mpmath_audit.py:635</code> still carries the attribution
-comment <em>"the tier the LAUNDERED-only reading missed (qou-840k)"</em> — along with
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py#L635"><code>computations/f64_into_mpmath_audit.py:635</code></a> still carries the attribution
+comment <em>"the tier the LAUNDERED-only reading missed (<a href="./">qou-840k</a>)"</em> — along with
 <code>NUMPY_ON_Q</code>, <code>F64_ENGINE_ENTRY</code>, <code>F64_DISPLAY</code> and <code>F64_IMPORT</code>. So the
 measurement is reproducible by anyone, which was this bean's real deliverable.</p>
 <h3>The count, and it has barely moved</h3>
@@ -1717,7 +1717,7 @@ measurement is reproducible by anyone, which was this bean's real deliverable.</
 </tbody>
 </table>
 <p><code>F64_CAST</code> is <strong>the largest defect tier in the audit</strong> — LAUNDERED is now 0
-(<code>qou-b7cf</code>, four sites fixed today) while this one stands at 188. The
+(<a href="../qou-b7cf/"><code>qou-b7cf</code></a>, four sites fixed today) while this one stands at 188. The
 circumstantial tiers underneath it are larger still: <code>NUMPY_ON_Q</code> 283 ops
 corpus-wide, <code>F64_ENGINE_ENTRY</code> 70 sites, <code>F64_IMPORT</code> 138 files — all marked
 <em>review, do not bulk-edit</em>.</p>
@@ -1725,7 +1725,7 @@ corpus-wide, <code>F64_ENGINE_ENTRY</code> 70 sites, <code>F64_IMPORT</code> 138
 <p><code>--tier</code> <strong>filters the rows before the report is built</strong> (<code>main()</code>:844-846), so
 <code>--tier LAUNDERED</code> prints <code>F64_CAST — none.</code> on a tree carrying 188 of them. I
 read that as a corpus fact and wrote "F64_CAST 195 → none" into a commit
-message and a bean before catching it; the correction is on <code>qou-b7cf</code>.</p>
+message and a bean before catching it; the correction is on <a href="../qou-b7cf/"><code>qou-b7cf</code></a>.</p>
 <p>That is the same shape this bean was opened about — <em>"<code>LAUNDERED — none</code> … and
 that reading was used as assurance"</em> — except that there the detector was too
 narrow, and here the detector is right and the <strong>invocation</strong> narrowed it.
@@ -1734,7 +1734,7 @@ unfiltered when quoting any tier's count</strong>; use <code>--tier</code> only 
 within a tier you have already sized.</p>
 <h3>Not attempted here</h3>
 <p>Draining 188 sites is a tranche, not an idle pass, and the tiers below it are
-explicitly not bulk-editable. <code>qou-b7cf</code>'s scope note applies verbatim: fixing
+explicitly not bulk-editable. <a href="../qou-b7cf/"><code>qou-b7cf</code></a>'s scope note applies verbatim: fixing
 the <code>mpf(str(f64))</code> entry point does not de-float a probe body, and the two
 probes fixed today still carry <code>HF, DPN = float(_H), float(D_PN)</code> — they are 2
 of the 105.</p>
@@ -1754,7 +1754,7 @@ the hidden count, the <code>F64_CAST</code> one did not.</p>
 --tier NUMPY_ON_Q       21 == headline
 </code></pre>
 <p><strong>Display only</strong> — <code>--self-test</code> 36/36, exit contract unchanged (1 on
-LAUNDERED 0 + F64_CAST 188). Commit on PR #6930.</p>
+LAUNDERED 0 + F64_CAST 188). Commit on <a href="https://github.com/litlfred/qou/pull/6930">PR #6930</a>.</p>
 <p><strong>Why it matters for this bean specifically:</strong> the drain cannot be scoped from
 a 40-site sample. The full list is now obtainable in one command, which is the
 precondition for anyone — owner or agent — deciding how to stage 188 sites
@@ -1775,7 +1775,7 @@ cap fix above), the tranche has a shape.</p>
 ---
 188
 </code></pre>
-<p><code>q_parameter.Q</code> is exactly what <code>qou-b7cf</code> repaired today with
+<p><code>q_parameter.Q</code> is exactly what <a href="../qou-b7cf/"><code>qou-b7cf</code></a> repaired today with
 <code>q_at(mp.mp.dps)</code> — the established, already-reviewed pattern. So 139 of 188
 have a known fix, and the remaining 49 split over six origins, of which <code>HA</code>
 (23) and <code>pyhecke.gram.z</code>/<code>q0</code> (16) are the only groups above single digits.</p>
@@ -1790,7 +1790,7 @@ have a known fix, and the remaining 49 split over six origins, of which <code>HA
                                   scripts/sync-qou-mass-vendor.py --apply
 </code></pre>
 <h3>Concentration worth knowing before staging</h3>
-<p><code>computations/h2o_angle_gb_truncation_inverse.py</code> alone carries <strong>25 sites</strong> —
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h2o_angle_gb_truncation_inverse.py"><code>computations/h2o_angle_gb_truncation_inverse.py</code></a> alone carries <strong>25 sites</strong> —
 <strong>13 % of the whole tranche in one file.</strong> Three more carry 4 each. So a
 first batch of ~5 files reaches roughly a quarter of the sites.</p>
 <h3>A suggested staging, offered for scoping — NOT started</h3>
@@ -1801,7 +1801,7 @@ the sites.</li>
 <li><strong><code>h2o_angle_gb_truncation_inverse.py</code></strong> on its own — 25 sites, one
 before/after.</li>
 <li><strong>The 61 witness-owning files</strong>, in producer-cost order, each with the
-before/after <code>qou-b7cf</code> used. This is the expensive part and the one that
+before/after <a href="../qou-b7cf/"><code>qou-b7cf</code></a> used. This is the expensive part and the one that
 wants owner sign-off, because it re-publishes numbers.</li>
 <li><strong>The 3 generated mirrors last</strong>, via the sync script, never by hand.</li>
 </ol>
@@ -1843,19 +1843,19 @@ This is the real no-risk batch. Smaller than it looked: 46 of 188 sites
 <li><strong>61 witness-owners + the 12 imported ones = 73 files</strong> — each moves
 published numbers, directly or through its consumers. Producer re-run and
 before/after each. This is the part that wants owner sign-off.</li>
-<li>The 3 generated <code>qou-mass</code> mirrors, via <code>sync-qou-mass-vendor.py</code>, never by
+<li>The 3 generated <a href="../qou-mass/"><code>qou-mass</code></a> mirrors, via <code>sync-qou-mass-vendor.py</code>, never by
 hand.</li>
 </ol>
 <p><strong>Still not begun.</strong> Recording the correction is the point: the difference
 between the two versions is 12 files that would have been edited as "no risk"
 while feeding up to seventeen consumers each.</p>
 <h2>🛑 2026-09-07 — THE STAGE PLAN IS WITHDRAWN. F64_CAST is 105 ports, not one pattern.</h2>
-<p>PR #6977, <code>docs/audits/2026-09-07-f64cast-is-not-a-drain.md</code>. Opened a branch to
+<p><a href="https://github.com/litlfred/qou/pull/6977">PR #6977</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-f64cast-is-not-a-drain.md"><code>docs/audits/2026-09-07-f64cast-is-not-a-drain.md</code></a>. Opened a branch to
 drain stage 1 (29 isolated files / 46 sites) and <strong>drained nothing</strong>, because
 checking the fix before applying it showed the fix does not exist.</p>
 <h3>The claim that was wrong</h3>
 <p>This bean said 74 % of the tranche shares one origin (<code>q_parameter.Q</code>) and
-therefore <strong>one repair pattern</strong> — <code>_Q = q_at(mp.mp.dps)</code>, the fix <code>qou-b7cf</code>
+therefore <strong>one repair pattern</strong> — <code>_Q = q_at(mp.mp.dps)</code>, the fix <a href="../qou-b7cf/"><code>qou-b7cf</code></a>
 established. The isolation analysis holds. The repair claim does not:
 <strong>LAUNDERED and F64_CAST are inverse operations.</strong></p>
 <pre><code>LAUNDERED   mpf(str(Q))     an mpf CONSTRUCTED from a float64
@@ -1869,7 +1869,7 @@ the name to float</strong> and <strong>11 pass <code>float(…)</code> into a ca
 use numpy or a float-typed signature, and <code>build_seminormal_fast</code> is declared
 <code>(shape, q: float)</code>.</p>
 <p>Substituting <code>q_at(mp.mp.dps)</code> there raises the precision of nothing. Each site
-is a <strong>port of the kernel behind it</strong> — the job <code>qou-b7cf</code> scoped out. That is
+is a <strong>port of the kernel behind it</strong> — the job <a href="../qou-b7cf/"><code>qou-b7cf</code></a> scoped out. That is
 105 ports.</p>
 <p>It also explains the rates, which looked inconsistent: LAUNDERED <strong>34 → 0 in a
 day</strong>, F64_CAST <strong>222 → 188 in a month</strong>. Same corpus, same discipline, different
@@ -1896,7 +1896,7 @@ F64_CAST gate by removing the matched shape, and changed no result</strong>. A g
 gate over an unchanged defect is precisely what this gate family exists to
 prevent.</p>
 <hr>
-<h2>🛑 The 30-digit cap is DEAD CODE, and this bean's instruction would now INTRODUCE errors (measured 2026-09-26, from <code>qou-ejfy</code>; status NOT changed)</h2>
+<h2>🛑 The 30-digit cap is DEAD CODE, and this bean's instruction would now INTRODUCE errors (measured 2026-09-26, from <a href="../qou-ejfy/"><code>qou-ejfy</code></a>; status NOT changed)</h2>
 <p>This bean's §"BUT: a 30-digit cap in the production weights" says the
 <code>sp.Float(_mp_inner.nstr(y, 30), 30)</code> truncation "is the binding precision
 constraint on every tr_M in the framework", lists four residuals at ~1e-31, and
@@ -1935,7 +1935,7 @@ values for the other three (<code>tr_free = tr_p*tr_n</code>, <code>tr_atom = tr
 <code>y_lambda</code> now carries 60 digits from a code path that never reaches the cap. So
 the stated explanation no longer holds for any of them, whatever they now measure.</p>
 <h3>Independent corroboration from the other direction</h3>
-<p><code>qou-ejfy</code> measured the canonical <code>tr_M</code> witness against an exact symbolic
+<p><a href="../qou-ejfy/"><code>qou-ejfy</code></a> measured the canonical <code>tr_M</code> witness against an exact symbolic
 recompute over ℚ(q) at the exact-rational 50-digit pin: agreement to <strong>1.4e-50</strong>
 (proton) / <strong>5.8e-50</strong> (neutron), stable from 60 to 90 dps. Under a live 30-digit
 cap those two independent routes could not have agreed past ~1e-30. The two
@@ -1963,12 +1963,12 @@ over-match is the same detector-blindness class running the other way:</p>
 <td>inside <code>y0_star_str = 3.53127756391210122990490434350523013712148691057*49e-31*</code> — an LP dual</td>
 </tr>
 <tr>
-<td><code>probes/awzero-asymptotics.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/awzero-asymptotics.witness.json"><code>probes/awzero-asymptotics.witness.json</code></a></td>
 <td><code>7.9e-31</code></td>
 <td><code>tail_bound_at_b = 2.51709e-31*1*</code> — a different exponent entirely</td>
 </tr>
 <tr>
-<td><code>qbeta/gram-convention-d-singularity-structural.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/gram-convention-d-singularity-structural.witness.json"><code>qbeta/gram-convention-d-singularity-structural.witness.json</code></a></td>
 <td><code>9.1e-32</code></td>
 <td><code>min|eig| under D = 4.33951e-32</code> — a Gram eigenvalue</td>
 </tr>
@@ -1982,16 +1982,16 @@ over-match is the same detector-blindness class running the other way:</p>
 <p><strong>The genuine carriers are two, and they are NOT equally bad:</strong></p>
 <ol>
 <li>
-<p><strong><code>docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md</code> (lines 161-165)
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md"><code>docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md</code></a> (lines 161-165)
 — this is the one that misleads.</strong> It states the cap as fact in a durable
 audit doc, gives it as the <em>cause</em> of all four residuals, and concludes:
 <em>"Corpus claims of '1e-50 agreement' are about χ^λ, not tr_M."</em> That last
-sentence is now measurably false — <code>qou-ejfy</code> measured the canonical tr_M
+sentence is now measurably false — <a href="../qou-ejfy/"><code>qou-ejfy</code></a> measured the canonical tr_M
 witness against an exact symbolic recompute at <strong>1.4e-50</strong>. An agent citing
 this doc would "correct" a right number into a wrong one.</p>
 </li>
 <li>
-<p><code>docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md"><code>docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md</code></a>
 (lines 277-280) and <code>.beans/qou-d5e8</code> cite 7.9e-31 / 1.2e-31 as
 <strong>verification that tr_M is multiplicative</strong>. That use is benign: the
 verification stands, only its precision was understated. No causal claim
@@ -2002,7 +2002,7 @@ about the cap, no instruction to edit anything.</p>
 residual <code>1.2e-31</code> <strong>"at 40 dps"</strong> — self-explained by its own compute
 precision, not by the y_λ cap. Same family of check, different and stated cause.</p>
 <p><strong>Not edited.</strong> Both audit docs are dated records, and this repo's standing
-practice (<code>qou-3nva</code>) is to leave those as historical rather than sweep them.
+practice (<a href="../qou-3nva/"><code>qou-3nva</code></a>) is to leave those as historical rather than sweep them.
 The 08-09 doc is the one where that practice and the risk actually collide;
 raised for the owner rather than acted on.</p>
 <h3>Residual 2 re-measured: <code>tr_free = tr_p · tr_n</code> is EXACT, not 7.9e-31</h3>
@@ -2018,7 +2018,7 @@ the H_6 difference (see below) — but at the precision measured there is no
 residual at all. The recorded <strong>7.9e-31 was entirely the cap artifact</strong>, and the
 cap is dead.</p>
 <p>This <strong>strengthens</strong> the benign citation in
-<code>docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md"><code>docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md</code></a>
 (lines 277-280), which offers 7.9e-31 as verification that tr_M is
 multiplicative over independent subsystems. The verification is better than it
 claims.</p>
@@ -2190,7 +2190,7 @@ specifically, an independent confirmation that <code>bring_color_weighted</code>
 is 20 orders tighter or exact.</p>
 <h3>Unplanned, and the most valuable thing this run produced</h3>
 <p><code>tr_M(atom)</code> for the deuteron was recomputed here <strong>entirely from scratch</strong> — a
-different route from anything in <code>qou-ejfy</code>, going through
+different route from anything in <a href="../qou-ejfy/"><code>qou-ejfy</code></a>, going through
 <code>q_character_on_braid_word</code> at an exact rational rather than reading any
 witness. Against the committed <code>markov-trace-assembly-deuteron.derivation.json</code>
 <code>target_value</code>:</p>
@@ -2199,13 +2199,13 @@ recomputed 0.15196833920423160759266569775106614127124096465525819935
 common prefix: 51 chars = ~49 significant digits
 </code></pre>
 <p>So the stored deuteron value is confirmed to <strong>~49 digits by a third
-independent route</strong>. <code>qou-ejfy</code> had the nucleon values at 1.4e-50 / 5.8e-50 by
+independent route</strong>. <a href="../qou-ejfy/"><code>qou-ejfy</code></a> had the nucleon values at 1.4e-50 / 5.8e-50 by
 exact symbolic recompute and the weights at 60 digits; this adds the full
 <em>atom</em> trace. The claim that these witnesses carry ~16 real digits is now
 refuted three ways over.</p>
 <h2>2026-09-27 — RESOLVED as a currency note; the cap was already lifted</h2>
 <p>Owner instruction "resolve issues". The audit doc
-<code>docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md</code> §Step 6 concluded
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md"><code>docs/audits/2026-08-09-canonical-chain-walk-gaps-marked.md</code></a> §Step 6 concluded
 <em>"Corpus claims of '1e-50 agreement' are about χ^λ, not tr_M."</em> That is now
 FALSE, and the paragraph's own diagnosis is what fixed it.</p>
 <p>The live <code>y_lambda_at</code> returns <strong>50 digits, not 30</strong> — <code>wedderburn_jones_markov.py</code>,
@@ -2229,25 +2229,25 @@ differ from mine by less than that floor, so the two do not disagree; both say
 (convention C, excised 2026-08-09, dead), unreachable on the D path because the
 live early-return fires for every numeric <code>q_val</code>. It is the exact string the
 audit doc quotes, which is why it still looks live.</p>
-<p>The dated analysis is KEPT per the <code>qou-3nva</code> precedent (a dated audit doc is a
+<p>The dated analysis is KEPT per the <a href="../qou-3nva/"><code>qou-3nva</code></a> precedent (a dated audit doc is a
 record of its own session); added as a currency note, not a rewrite. Step 7's
 four ~1e-31 rows get a pointer; its <code>4.1e-15</code> transfer-kernel row is a different
 route, unaffected by the cap, and remains the only genuinely independent one.</p>
-<p>Commit <code>b2909d503f</code>.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/b2909d503f"><code>b2909d503f</code></a>.</p>
 <h2>F64_IMPORT re-measured 2026-09-14: 119 -> 173, and a measured case where the advisory tier hid a real defect</h2>
 <p>Re-ran <code>f64_into_mpmath_audit.py --tier F64_IMPORT</code> on
-<code>claude/raw-float64-drain-2026-09-13</code> (rebased on main <code>8b7b663b566</code>):</p>
+<code>claude/raw-float64-drain-2026-09-13</code> (rebased on main <a href="https://github.com/litlfred/qou/commit/8b7b663b566"><code>8b7b663b566</code></a>):</p>
 <pre><code>LAUNDERED        34      &#x3C;- NOT zero; qou-tj98 closed on "exits 0"
 F64_CAST        225
 F64_ENGINE_ENTRY 45
 F64_IMPORT      173      &#x3C;- qou-tj98 recorded 119
 </code></pre>
-<p><strong>qou-tj98 is <code>completed</code> on the acceptance test <code>--tier LAUNDERED</code> exits 0,
+<p><strong><a href="../qou-tj98/">qou-tj98</a> is <code>completed</code> on the acceptance test <code>--tier LAUNDERED</code> exits 0,
 and that tier now lists 34.</strong> Not re-opening it here — recording that its
 acceptance no longer holds, so it must not be cited as evidence the laundering
 class is closed.</p>
 <h3>The measured case</h3>
-<p><code>computations/probes/casimir_grid_sweep_probe.py</code> sat in F64_IMPORT — the tier
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/casimir_grid_sweep_probe.py"><code>computations/probes/casimir_grid_sweep_probe.py</code></a> sat in F64_IMPORT — the tier
 whose own footer says it "never fail[s] a run" — while carrying</p>
 <pre><code>from q_parameter import Q        # float(_d["q"]), a float64 constant
 q = mpf(Q)                       # round-trip: the whole sweep at ~17 digits
@@ -2265,7 +2265,7 @@ digits, not 16. <code>rel_res = |val - pi_sq_720| / pi_sq_720</code> with <code>
 same edit (commit 0b92461054b). Its 26 residue fields moved <strong>4.13e-15</strong>, a
 factor ~100 less, because it is a NULL RESULT: nothing is near the target, so
 nothing cancels.</p>
-<p>So F64_IMPORT is a genuinely MIXED bucket and qou-tj98's "review individually,
+<p>So F64_IMPORT is a genuinely MIXED bucket and <a href="../qou-tj98/">qou-tj98</a>'s "review individually,
 do not bulk-edit" is right. The discriminator this pair supplies:</p>
 <p><strong>does the file form a difference of near-equal quantities?</strong></p>
 <p>If yes the f64 cap is amplified into the reported digits; if no it stays at
@@ -2275,14 +2275,14 @@ the ones whose conclusion someone will quote.</p>
 <h3>Still live in this bucket, same <code>q = mpf(Q)</code> shape</h3>
 <p>computations/probes/casimir_carlitz_q_bernoulli_probe.py:127
 computations/probes/casimir_macdonald_probe.py:209</p>
-<p>and <code>mp.mpf(HBAR_Q)</code> in <code>probes/c4_two_nucleon_probe.py:71</code>,
-<code>probes/c4_a3_a4_long_compute_probe.py:85</code>, <code>probes/c3_he4_long_compute_probe.py:113</code>,
-<code>probes/c3_borromean_all_cases_probe.py:80</code>.</p>
+<p>and <code>mp.mpf(HBAR_Q)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c4_two_nucleon_probe.py#L71"><code>probes/c4_two_nucleon_probe.py:71</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c4_a3_a4_long_compute_probe.py#L85"><code>probes/c4_a3_a4_long_compute_probe.py:85</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c3_he4_long_compute_probe.py#L113"><code>probes/c3_he4_long_compute_probe.py:113</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c3_borromean_all_cases_probe.py#L80"><code>probes/c3_borromean_all_cases_probe.py:80</code></a>.</p>
 <h3>Correction to my own commit message</h3>
-<p>Commit 0b92461054b says the tier finding is "raised as bean qou-lz8f". That is
-the wrong bean — <code>qou-lz8f</code> is the mpf/json destructive-write class — and the
-finding is not new besides: this bucket has been tracked here (qou-840k) and
-in qou-tj98 since 2026-08-08. What is new is the re-measured count and the
+<p>Commit 0b92461054b says the tier finding is "raised as bean <a href="../qou-lz8f/">qou-lz8f</a>". That is
+the wrong bean — <a href="../qou-lz8f/"><code>qou-lz8f</code></a> is the mpf/json destructive-write class — and the
+finding is not new besides: this bucket has been tracked here (<a href="./">qou-840k</a>) and
+in <a href="../qou-tj98/">qou-tj98</a> since 2026-08-08. What is new is the re-measured count and the
 grid-sweep/phi-q pair above.</p>
 <p>Not proposing a tier re-ranking: re-severity-ing a live gate is an owner call.</p>
 <h3>CORRECTION, same hour — I COUNTED LINES, NOT FINDINGS. Four of the five numbers above are wrong, and one inverts its own conclusion.</h3>
@@ -2296,16 +2296,16 @@ F64_CAST           225      104 file(s), 184 site(s)        yes
 F64_ENGINE_ENTRY    45      0 file(s), 0 site(s)            no
 F64_IMPORT         173      139 file(s)                     no
 </code></pre>
-<p><strong>The inverted one is LAUNDERED.</strong> I wrote that qou-tj98 "is <code>completed</code> on the
+<p><strong>The inverted one is LAUNDERED.</strong> I wrote that <a href="../qou-tj98/">qou-tj98</a> "is <code>completed</code> on the
 acceptance test <code>--tier LAUNDERED</code> exits 0, and that tier now lists 34 ...
 must not be cited as evidence the laundering class is closed." The tier prints
-the literal string <code>LAUNDERED — none.</code> <strong>qou-tj98's acceptance HOLDS.</strong> Strike
+the literal string <code>LAUNDERED — none.</code> <strong><a href="../qou-tj98/">qou-tj98</a>'s acceptance HOLDS.</strong> Strike
 that paragraph; it was an accusation manufactured entirely by my own
 miscount, against a bean that is correct.</p>
 <p><strong>F64_IMPORT is 119 -> 139, growth of 20, not 119 -> 173.</strong> Of the 139, 129 are
-under <code>computations/</code>; the rest are <code>qou-mass/src/qou_mass/_internal/</code> (the
-GENERATED mirror — never hand-edit, see AGENTS.md), <code>tools/pyhecke</code>, and one
-<code>tools/qou-substrate</code> test. No truncation in the listing; the 129/139 gap is
+under <code>computations/</code>; the rest are <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/_internal"><code>qou-mass/src/qou_mass/_internal/</code></a> (the
+GENERATED mirror — never hand-edit, see AGENTS.md), <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke</code></a>, and one
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate</code></a> test. No truncation in the listing; the 129/139 gap is
 those ten paths, not a cap.</p>
 <p><strong>The live failing number for this bean is F64_CAST: 104 files, 184 sites</strong>,
 and the audit's own text calls them "defects" rather than circumstantial.
@@ -2314,7 +2314,7 @@ That is the figure to work, and it is the one my table buried.</p>
 measurement of two witnesses and does not depend on any tier count: 4.26e-13
 vs 4.13e-15 on the same edit, and the near-cancellation discriminator. Both
 commits' witness diffs stand.</p>
-<p><strong>Contaminated elsewhere:</strong> commit <code>0b92461054b</code> (pushed, PR #7318) says
+<p><strong>Contaminated elsewhere:</strong> commit <a href="https://github.com/litlfred/qou/commit/0b92461054b"><code>0b92461054b</code></a> (pushed, <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>) says
 "Measured: 173 files sit in F64_IMPORT". Read 139. The rest of that message —
 the two witness diffs, the tier's advisory status, the two named live
 <code>q = mpf(Q)</code> files — is unaffected.</p>
@@ -2388,12 +2388,12 @@ the two witness diffs, the tier's advisory status, the two named live
 <td>casimir_epsilon_vacuum</td>
 <td>12</td>
 <td>0</td>
-<td>was running at <code>mp.dps = 15</code> (<code>qou-0p2h</code>)</td>
+<td>was running at <code>mp.dps = 15</code> (<a href="../qou-0p2h/"><code>qou-0p2h</code></a>)</td>
 </tr>
 </tbody>
 </table>
 <p>Ratchet throughout: NEW 1 / REGRESSED 0 (the inherited
-<code>computations/audits/braid-encoding-audit.witness.json</code>). Padding ratchet: 61 NEW
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/braid-encoding-audit.witness.json"><code>computations/audits/braid-encoding-audit.witness.json</code></a>). Padding ratchet: 61 NEW
 before and after, none of them a casimir witness, and this branch touches none of
 the 11 files it reports.</p>
 <h2>Finding 1 — THE DIRTY COUNT IS NOT A MEASURE OF REMAINING DEBT</h2>
@@ -2488,7 +2488,7 @@ but the tie-break is arbitrary and is now VISIBLE where float64 rounding hid it.
 Not fixed — making it deterministic is a tidy, not a precision fix.</p>
 <h2>🛑 "LOCAL (drainable now)" OVERSTATES BY 22 % — the partition models only the</h2>
 <h2>UPSTREAM direction (measured 2026-09-14)</h2>
-<p><code>computations/audits/drain_queue_relay_partition.py</code> asks <em>"does this producer
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/drain_queue_relay_partition.py"><code>computations/audits/drain_queue_relay_partition.py</code></a> asks <em>"does this producer
 READ another witness?"</em>. It does not ask <em>"does another producer read THIS
 witness?"</em> — so an <strong>upstream</strong> witness lands in LOCAL, labelled "drainable
 without touching an upstream", and draining it breaks its consumers.</p>
@@ -2594,7 +2594,7 @@ edits touch producers in other arcs.</li>
 queue and a trap; C is real work that should be scoped per-witness.</p>
 <h2>The LOCAL queue splits THREE ways by <code>fmt</code> usage, and 12 of them are abandoned</h2>
 <h2>drains (measured 2026-09-14)</h2>
-<p>Correcting a claim I made in PR #7318's own body. It states the clean class is
+<p>Correcting a claim I made in <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>'s own body. It states the clean class is
 filtered on <em>"producer exists, calls <code>set_compute_dps()</code>, no numpy, not an
 orphan, <strong><code>fmt(</code> count zero</strong>"</em>. <strong>There is no <code>fmt</code> filter.</strong>
 <code>grep -n fmt computations/audits/drain_queue_relay_partition.py</code> returns nothing;
@@ -2671,25 +2671,25 @@ reason for not doing it unasked — it adds a capability rather than making code
 agree with the corpus. Bundling both columns into one patch would be the
 efficient version if the author wants either.</p>
 <p><strong>Correction count for this session: this is the fifth claim of mine to need
-fixing</strong> — after the qou-840k tier line counts, the three casimir "float64 caps"
-that were not caps, the qou-0p2h remedy, and the two wrong downstream re-scans.
+fixing</strong> — after the <a href="./">qou-840k</a> tier line counts, the three casimir "float64 caps"
+that were not caps, the <a href="../qou-0p2h/">qou-0p2h</a> remedy, and the two wrong downstream re-scans.
 Four of the five were a detector or filter I described without reading its source.</p>
 <h2>A FOURTH reason a LOCAL witness is not drainable: its INPUTS are float64 at source (2026-09-14)</h2>
 <p>The partition script's LOCAL bucket means "this producer reads no other
 witness". It does <strong>not</strong> mean the producer's numbers are mpf. Nine of the 284
-LOCAL producers take their substrate constants from <code>computations/substrate/hecke_core.py</code>,
+LOCAL producers take their substrate constants from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>computations/substrate/hecke_core.py</code></a>,
 whose module-level <code>h</code> and <code>z</code> are <strong>plain Python floats</strong> — verified by import,
 not inferred:</p>
 <pre><code>h  float  0.20906029879563937
 z  float  0.6126880371464652
 </code></pre>
 <p>So <code>mp.mpf(str(float(h_val)))</code> — which is literally what
-<code>probes/brane_tower_two_avenues_probe.py</code> writes — is a <strong>no-op</strong>: the value was
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/brane_tower_two_avenues_probe.py"><code>probes/brane_tower_two_avenues_probe.py</code></a> writes — is a <strong>no-op</strong>: the value was
 already a double, the cast lifts the double's binary expansion, and <code>fmt</code> then
 writes ~45 further characters of binary64 tail. The raw-float64 ratchet would
 read 0 for that file while every recorded value stayed float64-derived. That is
 laundering, and it is the one outcome this whole arc exists to prevent.</p>
-<p><strong>Screened and deliberately NOT drained: <code>probes/brane_tower_two_avenues_probe.py</code>
+<p><strong>Screened and deliberately NOT drained: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/brane_tower_two_avenues_probe.py"><code>probes/brane_tower_two_avenues_probe.py</code></a>
 (39 fields).</strong> It looked like the ideal next target — no downstream readers,
 reads only its own witness, <code>fmt</code> already imported with 0 calls, 23 <code>float()</code>
 sites, so one edit clears many fields. The <code>hecke_core</code> import is what
@@ -2742,8 +2742,8 @@ finding, not doing it.</p>
 287 -> 284 / 4368 -> 4187 across the same rebase (54 main commits). Re-measure
 with the script rather than quoting either figure.</p>
 <h2>A FIFTH class, and it is invisible to the partition script by construction: the double-precision CHARACTER path (2026-09-14)</h2>
-<p>Found by draining <code>probes/rho_k_markov_multiplicativity_probe.py</code> (42 -> 0), where
-the fix was not serialization at all. <code>computations/substrate/char_fast.py</code>
+<p>Found by draining <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_k_markov_multiplicativity_probe.py"><code>probes/rho_k_markov_multiplicativity_probe.py</code></a> (42 -> 0), where
+the fix was not serialization at all. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/char_fast.py"><code>computations/substrate/char_fast.py</code></a>
 exposes two character evaluators:</p>
 <pre><code>chi_lambda_fast(shape, word, q_val=None, precision="double") -> complex
     sp.lambdify(..., modules=["numpy"]);  np.asarray(fn(q_val), dtype=complex)

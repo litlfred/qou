@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T10:30:00Z">2026-08-09 10:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:42Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Claimed by the session on <code>claude/fivetwo-level7-ladder-numerators</code> (restarted
-from <code>main</code> after #4701 merged). Split out of <code>qou-0yqu</code>, which stays the parent
+from <code>main</code> after <a href="https://github.com/litlfred/qou/issues/4701">#4701</a> merged). Split out of <a href="../qou-0yqu/"><code>qou-0yqu</code></a>, which stays the parent
 gap; this bean is the <strong>route</strong>, not the gap.</p>
 <h2>The reformulation, measured</h2>
 <p>With <code>L(z) = Li₂(z) + ½·log z·log(1−z)</code> the Rogers dilogarithm and</p>
@@ -1283,7 +1283,7 @@ used as a flattening, makes the Galois sum an exact integer multiple of
 <ol>
 <li>Impose Neumann's flattening conditions and check <code>ε</code> satisfies them — that
 turns the search hit into the geometric object.</li>
-<li>Finish <code>qou-0yqu</code> Route 41's gated <code>G4</code> branch bookkeeping (pentagon over the
+<li>Finish <a href="../qou-0yqu/"><code>qou-0yqu</code></a> Route 41's gated <code>G4</code> branch bookkeeping (pentagon over the
 three embeddings missed <code>3π²/2</code> by 6.4718; the real embedding is exact, the
 two complex ones deviate by <code>−3.2359 ± 1.3251i</code>, which is <strong>not</strong> a multiple
 of <code>π²/6</code> under principal branches — as expected, since the quantisation is a
@@ -1291,17 +1291,17 @@ statement about the flattened form).</li>
 <li>The five-term relation lifted to <code>ℬ̂(ℂ)</code>, then redo Route 41's rank
 computation there. The ordinary-Bloch rank result (46→47, 153→154) says
 nothing about the extended one.</li>
-<li>Coordinate with <strong>#4824</strong> (<code>claude/extended-bloch-tetrahedron-wx3mc4</code>),
+<li>Coordinate with <strong><a href="https://github.com/litlfred/qou/issues/4824">#4824</a></strong> (<code>claude/extended-bloch-tetrahedron-wx3mc4</code>),
 already in extended-Bloch territory. Do not duplicate.</li>
 </ol>
 <p><strong>Do not retry:</strong> distribution (rank 4→5) or the ordinary five-term/Bloch ladder
 over the <code>c^m</code> orbits. Anything reducing to an ordinary Bloch-group computation
 is blind here, for the reason above.</p>
-<p>Probe: <code>computations/probes/qbeta_5two_route43_flattened_rogers_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route43_flattened_rogers_probe.py"><code>computations/probes/qbeta_5two_route43_flattened_rogers_probe.py</code></a>.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
 <h2>Route 44 — the flattening is a TORSOR, and Route 43's identification is narrowed</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route44_flattening_torsor_probe.py</code>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route44_flattening_torsor_probe.py"><code>computations/probes/qbeta_5two_route44_flattening_torsor_probe.py</code></a>
 (5 gates, all pass, dps 45).</p>
 <h3>What stands</h3>
 <p><code>Σ_σ R̂(y_σ; ε_σ, 0) = −π²/6</code> at the <code>y</code> level — exact, unchanged (G2).</p>
@@ -1360,7 +1360,7 @@ relation, the rank computation in <code>ℬ̂(ℂ)</code>) waits on it.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
 <h2>Route 46 — the bookkeeping is COMPLETE, and the y-orbit needed nothing</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route46_bookkeeping_complete_probe.py</code>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route46_bookkeeping_complete_probe.py"><code>computations/probes/qbeta_5two_route46_bookkeeping_complete_probe.py</code></a>
 (5 gates, all pass, dps 60). Lean §7f in <code>FiveTwoSaddleSumRule.lean</code>.</p>
 <p>The Rogers pentagon summed over the three embeddings at <code>x = y = z</code>:</p>
 <table>
@@ -1414,7 +1414,7 @@ identity) is still owed</strong>, and no instance exists.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
 <h2>Route 47 — the sum rule's cleanest form: no log² term at all</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route47_rogers_closed_form_probe.py</code>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route47_rogers_closed_form_probe.py"><code>computations/probes/qbeta_5two_route47_rogers_closed_form_probe.py</code></a>
 (5 gates, all pass, dps 60).</p>
 <pre><code>Σ_σ L(y_σ) = π²/2 − (2π/3)·arg(y₁)          residual 9e-61
 </code></pre>
@@ -1472,8 +1472,8 @@ reflection is a bipyramid symmetry; the tetrahedron-shape reading of
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
 <h2>Route 48 — the closed form is NOT general; two new exact values; a fourth alphabet</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route48_not_general_probe.py</code> (4 gates,
-all pass, dps 50). PR <strong>#4865</strong>.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route48_not_general_probe.py"><code>computations/probes/qbeta_5two_route48_not_general_probe.py</code></a> (4 gates,
+all pass, dps 50). PR <strong><a href="https://github.com/litlfred/qou/issues/4865">#4865</a></strong>.</p>
 <h3>The negative that matters most</h3>
 <p>Route 47's <code>Σ L(y_σ) = π²/2 − (2π/3)·arg(y₁)</code> has the shape of a Chern–Simons
 statement, which raises the obvious worry that it is a <strong>general identity being
@@ -1525,7 +1525,7 @@ kind that was overlooked.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 <hr>
 <h2>Route 49 — Neumann's actual definitions OVERTURN this bean's own target</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route49_neumann_kernel_probe.py</code>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route49_neumann_kernel_probe.py"><code>computations/probes/qbeta_5two_route49_neumann_kernel_probe.py</code></a>
 (6 gates, all pass, dps 45). Source: <strong><code>library/0307092v2/0307092v2.pdf</code></strong> — W D Neumann,
 <em>Extended Bloch group and the Cheeger–Chern–Simons class</em>, Geom. Topol. 8 (2004)
 413–474.</p>
@@ -1649,7 +1649,7 @@ every expansion is <code>Real.log_mul</code> / <code>Real.log_div</code> and no 
 <h3>⚠ What this is not</h3>
 <p>It is not the five-term identity for <code>cRogersL</code>. The <strong>real</strong> five-term identity
 on <code>(0,1)</code> was already proved sorry-free in the corpus
-(<code>FiveTwoAbelFiveTerm.rogersL_fiveTerm</code>, bean <code>qou-abel</code>) — so the real square is
+(<code>FiveTwoAbelFiveTerm.rogersL_fiveTerm</code>, bean <a href="../qou-abel/"><code>qou-abel</code></a>) — so the real square is
 a region where the answer was already known. What the 5₂ lane needs is the
 complex identity, because <code>|y₁| = 1.52 > 1</code> and <code>y₁, y₂</code> are not real.</p>
 <h3>Still owed</h3>
@@ -1728,7 +1728,7 @@ termwise <code>push_cast</code> does it;</li>
 </ul>
 <h3>The real pentagon is <code>π²/2</code></h3>
 <p><code>rogersL_pentagon</code>. Abel's relation (<code>FiveTwoAbelFiveTerm.rogersL_fiveTerm</code>,
-already sorry-free, bean <code>qou-abel</code>) is over <code>x, y, xy, x(1−y)/(1−xy), y(1−x)/(1−xy)</code>. Three reflections convert its last three into the pentagon's
+already sorry-free, bean <a href="../qou-abel/"><code>qou-abel</code></a>) is over <code>x, y, xy, x(1−y)/(1−xy), y(1−x)/(1−xy)</code>. Three reflections convert its last three into the pentagon's
 <code>1−xy</code>, <code>(1−x)/(1−xy)</code>, <code>(1−y)/(1−xy)</code>, since</p>
 <pre><code>1 − (1−x)/(1−xy) = x(1−y)/(1−xy)      1 − (1−y)/(1−xy) = y(1−x)/(1−xy)
 </code></pre>
@@ -1782,7 +1782,7 @@ off both real cuts,</p>
 standard axioms, <code>lake build</code> exit 0 with the <code>.olean</code> deleted first.</p>
 <h3>⚠ Where it stops — and the address of the obstruction</h3>
 <p><strong>One</strong> variable. Probe
-<code>computations/probes/qbeta_5two_route54_complex_pentagon_probe.py</code> (5 gates,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route54_complex_pentagon_probe.py"><code>computations/probes/qbeta_5two_route54_complex_pentagon_probe.py</code></a> (5 gates,
 40 dps):</p>
 <ul>
 <li>G1 — 30 pairs, <code>|w|</code> to 40, <code>w</code> straddling both cuts, <code>w</code> within 1e-8 of the
@@ -2574,10 +2574,10 @@ provided: the statement is open", constructed at <code>Li = cLiTwoExt</code>,
 <code>SaddleRoots.exists_real_root</code> → all <code>[propext, Classical.choice, Quot.sound]</code>.</li>
 <li>Zero <code>sorry</code> in code across the three modules (the 11 grep hits are all the
 string "sorry-free" in docstrings).</li>
-<li><code>origin/main</code> at the time of measurement: <code>f689f12d2d06aee2959002f13b9ac39c1a79e3cf</code>.</li>
+<li><code>origin/main</code> at the time of measurement: <a href="https://github.com/litlfred/qou/commit/f689f12d2d06aee2959002f13b9ac39c1a79e3cf"><code>f689f12d2d06aee2959002f13b9ac39c1a79e3cf</code></a>.</li>
 </ul>
 <h3>The probe is a control on the STATEMENT, not evidence</h3>
-<p><code>computations/probes/qbeta_5two_route70_sum_rule_proved_probe.py</code>, 80 dps, all
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route70_sum_rule_proved_probe.py"><code>computations/probes/qbeta_5two_route70_sum_rule_proved_probe.py</code></a>, 80 dps, all
 four gates pass. A proved theorem needs no numerics; what it <em>can</em> still be is
 a proof of the wrong statement, and that is the failure mode a proof cannot
 detect. So:</p>
@@ -2611,28 +2611,28 @@ function, and <code>D</code> cancels on the Galois sum — so nothing in this la
 it. Do not let the sum rule's proof be read as progress on the volume.</p>
 <p><code>FiveTwoDilogLadder</code> also remains unproved, and off the critical path.</p>
 <p><strong>The 5₂ sum rule is PROVED</strong>: <code>FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule</code>
-and <code>fiveTwoSaddleSumRule_holds</code>, sorry-free, standard axioms. Bean <code>qou-xblo</code>
-and its parent <code>qou-0yqu</code> are closed by this route.</p>
+and <code>fiveTwoSaddleSumRule_holds</code>, sorry-free, standard axioms. Bean <a href="./"><code>qou-xblo</code></a>
+and its parent <a href="../qou-0yqu/"><code>qou-0yqu</code></a> are closed by this route.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — update (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
-<p>Route resolved in qou-0yqu note of 2026-11-15: the right flattening is the Galois-INVARIANT one (ν=0, i.e. 2u=3v), not the branch data ε; with it each 3[u,v] is in B̂(ℂ) and the Galois sum is −48·π²/6. Quantisation unit π²/6 = 4π²/|K₃^ind(ℚ)|. Same mechanism checked on 9 trinomials y^A=(1−y)^B (all integer multiples).</p>
+<p>Route resolved in <a href="../qou-0yqu/">qou-0yqu</a> note of 2026-11-15: the right flattening is the Galois-INVARIANT one (ν=0, i.e. 2u=3v), not the branch data ε; with it each 3[u,v] is in B̂(ℂ) and the Galois sum is −48·π²/6. Quantisation unit π²/6 = 4π²/|K₃^ind(ℚ)|. Same mechanism checked on 9 trinomials y^A=(1−y)^B (all integer multiples).</p>
 <h2>2026-11-15T17:08Z — status line in this body is stale; sum rule proved on main</h2>
 <p>Every "The 5₂ sum rule remains verified to 80 dps, unproved" line above is
 superseded: the sum rule is proved, sorry-free, by
 <code>QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule</code> (pentagon route).
 This bean stays <strong>open</strong> because its subject is different: the extended-Bloch
 recast. That recast now exists on paper (write-up
-<a href="https://claude.ai/artifact/9xU2nSF4sTbGnNEPRtUf19">https://claude.ai/artifact/9xU2nSF4sTbGnNEPRtUf19</a>, PR #7913) and is conditional
+<a href="https://claude.ai/artifact/9xU2nSF4sTbGnNEPRtUf19">https://claude.ai/artifact/9xU2nSF4sTbGnNEPRtUf19</a>, <a href="https://github.com/litlfred/qou/pull/7913">PR #7913</a>) and is conditional
 on one cited step, Zickert (2015) B̂(F) ≅ K₃^ind(F) natural in embeddings. It
 also covers the trinomial family, which the pentagon proof does not.</p>
 <h2>Progress Update (2026-11-16T21:42:42Z)</h2>
 <ul>
 <li>Implemented machine-checked Lean 4 theorem in <code>folio/quantum-observable-universe/lean/QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code> and 80-dps <code>mpmath</code> / exact rational witness <code>computations/probes/extended-bloch-flattening-and-gaussian-cell.witness.json</code>.</li>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code>); keeping <code>status: in-progress</code> until PR merges.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8212">https://github.com/litlfred/qou/pull/8212</a> (<a href="https://github.com/litlfred/qou/commit/6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd"><code>6f86defb7b9ef2d83e38ac9d5dd375a7109fbabd</code></a>); keeping <code>status: in-progress</code> until PR merges.</li>
 </ul>
 <h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
-<p>The claim on this bean comes from PR #8212 (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <code>#8224</code> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So PR #8212 does not discharge this bean.</strong> The W4 triage (PR #8531, <code>docs/coordination/2026-11-20-batch-pr-triage.md</code> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> (<code>QOU/QBeta/ExtendedBlochFlatteningAndGaussianCell.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8212">PR #8212</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
 <p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>

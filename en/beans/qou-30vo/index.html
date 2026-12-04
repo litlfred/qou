@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>computations/witness_import_cone_staleness_audit.py is well-designed and targets a real class -- the third staleness direction, where a producer stays byte-identical (SELF green) while a module it imports moves. My peel finding today is a CONFIRMED instance of exactly that (qou-3zby): markov-peel-atomic-tr-m-muon, producer not self-stale, numbers move up to 2.9x on re-run.</p>
+<p>computations/witness_import_cone_staleness_audit.py is well-designed and targets a real class -- the third staleness direction, where a producer stays byte-identical (SELF green) while a module it imports moves. My peel finding today is a CONFIRMED instance of exactly that (<a href="../qou-3zby/">qou-3zby</a>): markov-peel-atomic-tr-m-muon, producer not self-stale, numbers move up to 2.9x on re-run.</p>
 <p>But its headline count cannot be used as a work list.</p>
 <p>MEASURED on origin/main 2026-08-23:
 witnesses scanned                3052
@@ -1273,7 +1273,7 @@ The audit reports only the NEWEST cone dependency, so one recent infrastructure
 commit does not merely ADD false positives -- it OVERWRITES the attribution on
 every witness behind it.</p>
 <p>markov-peel-atomic-tr-m-muon is the worked example. It is genuinely cone-stale
-(confirmed by re-run: numbers move up to 2.9x, qou-3zby), and its real movers
+(confirmed by re-run: numbers move up to 2.9x, <a href="../qou-3zby/">qou-3zby</a>), and its real movers
 are 666e8959b1 (ctype / averaged_weighted repair) plus four
 canonical_braid_crossings commits. NONE of those appear anywhere in this
 output. The witness is counted among the 1444 and attributed to witness.py,
@@ -1331,7 +1331,7 @@ it had worked -- the headline moved, the top entry changed, and only the module
 name gave it away. A path-based exclusion list needs its entries verified to
 exist; noted in the code.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-7tr2</code> (work-plan reorganisation 2026-10-04). Evidence: [B] import-cone staleness count dominated by the witness-writing module; 7tr2 triages the same 1473/1799 flags
+<p>Duplicate of <a href="../qou-7tr2/"><code>qou-7tr2</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] import-cone staleness count dominated by the witness-writing module; 7tr2 triages the same 1473/1799 flags
 Content is untouched; only this work item is closed.</p>
 
 

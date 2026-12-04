@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T09:23:58Z">2026-09-13 09:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1225,8 +1225,8 @@ float64 fields) as a drain target. The reproducibility check that precedes every
 drain is what turned it up: run the <strong>unmodified</strong> producer from <code>HEAD</code> and the
 committed witness does not reproduce.</p>
 <h2>The measurement</h2>
-<p><code>computations/binding-single-pipeline-comparison.witness.json</code> was computed
-<strong>2026-06-15T17:27:53Z</strong>. Re-run today on <code>main</code> <code>53e088bc03d</code>, unmodified
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-single-pipeline-comparison.witness.json"><code>computations/binding-single-pipeline-comparison.witness.json</code></a> was computed
+<strong>2026-06-15T17:27:53Z</strong>. Re-run today on <code>main</code> <a href="https://github.com/litlfred/qou/commit/53e088bc03d"><code>53e088bc03d</code></a>, unmodified
 producer, no edits of mine:</p>
 <pre><code>allPassed:  True  ->  FALSE
 </code></pre>
@@ -1431,10 +1431,10 @@ sub-braids). Both moved the same way, so whatever changed is in or below
 <li><strong>It turns a green record red.</strong> Landing the regeneration publishes
 <code>allPassed: False</code> with two failing assertions. That is the honest state and
 it is the right end point, but it is a visible corpus-state change.</li>
-<li><strong>It has a consumer.</strong> <code>qou-y313</code> records
-<code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code> reading this witness (74
+<li><strong>It has a consumer.</strong> <a href="../qou-y313/"><code>qou-y313</code></a> records
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py"><code>qbeta/qlommel_delta_lambda_lin_vs_sym_ladder.py</code></a> reading this witness (74
 fields), so the numbers propagate.</li>
-<li><strong>It belongs to someone else's arc.</strong> <code>qou-gjkv</code> — <em>"wave5: post-C-to-D
+<li><strong>It belongs to someone else's arc.</strong> <a href="../qou-gjkv/"><code>qou-gjkv</code></a> — <em>"wave5: post-C-to-D
 corpus-wide witness regen (162 producers)"</em>, status <strong>in-progress</strong>, branch
 <code>claude/anchor-followups-2026-08-08</code> — lists
 <code>binding-single-pipeline-comparison (763)</code> by name in its own target list.
@@ -1451,7 +1451,7 @@ was not verified — the age is from the bean's <code>updated_at</code>, not fro
 not incidentally: draining requires re-running the producer, and re-running it
 IS the regeneration. There is no way to fix the float64 without also landing
 the three-month regeneration.</p>
-<p>This generalises. Any producer in <code>qou-gjkv</code>'s 162 is in the same position, so
+<p>This generalises. Any producer in <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s 162 is in the same position, so
 the drain queue and the regen sweep are coupled wherever they overlap — a fact
 neither bean records.</p>
 <h2>Options (recommendation marked as judgement)</h2>
@@ -1462,10 +1462,10 @@ binding-comparison result that content may cite. This is the default.</li>
 <li><strong>Regenerate this one witness alone, publishing the red</strong>, and drain the
 float64 in the same commit. Cost: ~1 min compute, 262 fields move, two
 assertions go red, one downstream consumer's inputs change. Risk: it
-pre-empts <code>qou-gjkv</code>'s ordering, and if the C->D hypothesis is wrong the red
+pre-empts <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s ordering, and if the C->D hypothesis is wrong the red
 is unexplained. Reversible via git. Buys: an honest record and a 299-field
 drain.</li>
-<li><strong>Take over <code>qou-gjkv</code> and run the whole 162-producer sweep.</strong> Cost: large,
+<li><strong>Take over <a href="../qou-gjkv/"><code>qou-gjkv</code></a> and run the whole 162-producer sweep.</strong> Cost: large,
 hours of compute, a wide diff. Risk: highest, and it is the sweep class the
 ASK-THE-OWNER directive exists to gate.</li>
 <li><strong>Finish the diagnosis first</strong> — identify the <code>1.81362</code> per-nucleon factor
@@ -1482,7 +1482,7 @@ my judgement, not a finding.</p>
 <p><strong>If nothing is decided, nothing changes</strong> — the witness stays green, the
 producer stays red when run, and its 299 float64 fields stay in the backlog.</p>
 <hr>
-<h2><code>qou-gjkv</code> ALREADY CLASSIFIED this witness as a C→D mover — on 2026-08-09</h2>
+<h2><a href="../qou-gjkv/"><code>qou-gjkv</code></a> ALREADY CLASSIFIED this witness as a C→D mover — on 2026-08-09</h2>
 <p>Read after writing the above, and it corroborates the cause independently and
 with a date. That bean's own report names
 <code>binding-single-pipeline-comparison (763)</code> in its results, and states its
@@ -1497,7 +1497,7 @@ forgotten. That settles the ownership question in the section above: this is not
 an abandoned claim to take over, it is a completed classification waiting on an
 acceptance decision that the wave's author declined to make on their own
 authority — the same call the ASK-THE-OWNER directive would require today.</p>
-<p><strong>One characterisation to reconcile.</strong> <code>qou-gjkv</code> lists this witness under
+<p><strong>One characterisation to reconcile.</strong> <a href="../qou-gjkv/"><code>qou-gjkv</code></a> lists this witness under
 <em>"largest non-numeric movers … assertion/string churn at scale"</em>. Measured here
 a month later, <strong>262 NUMERIC fields moved and two assertions flip to FAIL</strong> —
 materially more than "string churn". Two readings, and I have not separated
@@ -1505,7 +1505,7 @@ them: either the wave's field counter classified differently, or more moved in
 the intervening month. Either way, do not read that line as "cosmetic" when
 deciding acceptance.</p>
 <hr>
-<h1>CAUSE MEASURED 2026-09-13 — and it is NOT convention C→D. I was wrong, and so is <code>qou-gjkv</code>'s label.</h1>
+<h1>CAUSE MEASURED 2026-09-13 — and it is NOT convention C→D. I was wrong, and so is <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s label.</h1>
 <p>I got the June witness at full 50-dps precision (the GitHub API at its own
 recorded <code>commitSha 0fa83306db2a</code>), which turns every hypothesis above into a
 runnable test instead of an inference. Four ran. Three of them killed a
@@ -1535,13 +1535,13 @@ two claims must be withdrawn:</p>
 <li><strong>Mine, in the section above:</strong> <em>"a per-nucleon change that also touches the
 p/n weighting, which is the shape of the 2026-08-15 ruling's R3 as much as of
 R1's C → D <code>z</code> swap."</em> Withdrawn — measured false for the <code>y_λ</code> half.</li>
-<li><strong><code>qou-gjkv</code>'s</strong>, which lists this witness in a wave titled <em>"post-C-to-D
+<li><strong><a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s</strong>, which lists this witness in a wave titled <em>"post-C-to-D
 corpus-wide witness regen"</em>. The label does not fit this member.</li>
 </ul>
 <h2>Test 3 — the braid word's INTRA-NUCLEON ORDERING: the dominant term</h2>
-<p>Found by corpus-grep, not by guessing: bean <strong><code>qou-92u9</code></strong> records that
+<p>Found by corpus-grep, not by guessing: bean <strong><a href="../qou-92u9/"><code>qou-92u9</code></a></strong> records that
 <code>atom_braid_word_3A</code>'s intra-nucleon ordering changed on <strong>2026-09-05</strong> —
-bean <strong><code>qou-hu1f</code></strong>, an <strong>owner ruling</strong>, commits <code>7db032fb48</code> / <code>deb9ff5728</code>.
+bean <strong><a href="../qou-hu1f/"><code>qou-hu1f</code></a></strong>, an <strong>owner ruling</strong>, commits <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> / <a href="https://github.com/litlfred/qou/commit/deb9ff5728"><code>deb9ff5728</code></a>.
 Each nucleon's confinement core is now <strong>ALTERNATING</strong>
 (<code>intra_order="borromean"</code>, the default) where it was <strong>GROUPED</strong>.
 <code>tr_m_atom_zn</code> does not expose the parameter, so it always takes the new
@@ -1593,19 +1593,19 @@ same way — force each to its June value and re-measure. The June
 <h2>What this changes for the DECISION above</h2>
 <p>Option 4 ("finish the diagnosis first") is now most of the way done, and the
 answer changes who should decide. The dominant cause is an <strong>owner ruling</strong>
-(<code>qou-hu1f</code>, 2026-09-05) that deliberately changed the physics of the word. So
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>, 2026-09-05) that deliberately changed the physics of the word. So
 regenerating this witness is not accepting an unexplained red — it is
 propagating a ruling that has already been made, and the honest red is what that
 ruling implies for this probe's assertions.</p>
 <p><strong>Revised recommendation (my judgement):</strong> finish the residual bisection, then
-regenerate, with the commit message naming <code>qou-hu1f</code> as the cause. I would no
+regenerate, with the commit message naming <a href="../qou-hu1f/"><code>qou-hu1f</code></a> as the cause. I would no
 longer describe this as a C→D acceptance question at all.</p>
 <h2>🛑 And the wider point, which is bigger than this witness</h2>
-<p><code>qou-gjkv</code> swept <strong>162 producers</strong> under one label — "post-C-to-D". At least one
+<p><a href="../qou-gjkv/"><code>qou-gjkv</code></a> swept <strong>162 producers</strong> under one label — "post-C-to-D". At least one
 member moved for an entirely different reason, by a factor of 3.29, from a
 <strong>later</strong> owner ruling that postdates that wave by four weeks. Anyone accepting
 that wave on the strength of its label would be accepting changes they have not
-diagnosed. The 162 need re-triage against <code>qou-hu1f</code> before acceptance, not just
+diagnosed. The 162 need re-triage against <a href="../qou-hu1f/"><code>qou-hu1f</code></a> before acceptance, not just
 against C→D.</p>
 <h2>Residual bisection — two more excluded, and a limit on what test 2 proved</h2>
 <p>Same method, same June anchor, cross product of the two word knobs:</p>
@@ -1665,7 +1665,7 @@ nothing measured here excludes that.</p>
 <p>So the honest remaining candidate set is:</p>
 <ol>
 <li><code>nucleon_word_letters</code> — the per-nucleon word CONTENT, as distinct from the
-ordering of it that <code>qou-hu1f</code> changed;</li>
+ordering of it that <a href="../qou-hu1f/"><code>qou-hu1f</code></a> changed;</li>
 <li><code>chi_all_lambda_reduced_block</code> — the χ side;</li>
 <li><code>y_lambda_at</code>'s <strong>values</strong> since June, which is a different question from
 C-vs-D and is untested.</li>
@@ -1737,11 +1737,11 @@ bug in their own harness. Narrow correction only — I have shown grouped ≠ Ju
 <p>Both reconstructions close to the last digit shown, so the three factors below
 are the whole of it.</p>
 <h2>1. Intra-nucleon ordering — 3.784816689×, free AND atom</h2>
-<p>Owner ruling <code>qou-hu1f</code>, 2026-09-05, <code>7db032fb48</code> / <code>deb9ff5728</code>. Identical on
+<p>Owner ruling <a href="../qou-hu1f/"><code>qou-hu1f</code></a>, 2026-09-05, <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> / <a href="https://github.com/litlfred/qou/commit/deb9ff5728"><code>deb9ff5728</code></a>. Identical on
 free and atom to ten digits, and reproduces the <code>3.785 (2H)</code> the corpus recorded
 independently a week earlier.</p>
 <h2>2. The p-n interface δ de-wire — 1.287106862×, atom only. CONFIRMED EXACTLY.</h2>
-<p>Commit <strong><code>9928f3f4a79</code>, 2026-06-29</strong> — <em>"de-wire(flavor-split): canonical
+<p>Commit <strong><a href="https://github.com/litlfred/qou/commit/9928f3f4a79"><code>9928f3f4a79</code></a>, 2026-06-29</strong> — <em>"de-wire(flavor-split): canonical
 color-weighting δ → proven leading <strong>(WIP: witness cascade pending)</strong>"</em>. The
 parenthesis is the staleness admitting itself in its own commit message, two
 weeks after this witness was written.</p>
@@ -1768,14 +1768,14 @@ constant is quoting a superseded δ</strong>, and the discrepancy is 29 %, not a
 <p>Per nucleon core <code>sqrt(1.15067303) = 1.07270</code>. It cannot be the interface: the
 free word has none. Candidates from the same commit list, none tested:</p>
 <ul>
-<li><code>1b4fd94da1d</code> (2026-08-23) <em>"jones_wenzl_weight was not the Ocneanu weight"</em> —
+<li><a href="https://github.com/litlfred/qou/commit/1b4fd94da1d"><code>1b4fd94da1d</code></a> (2026-08-23) <em>"jones_wenzl_weight was not the Ocneanu weight"</em> —
 strongest, and note it is a <strong>weight</strong> change that is NOT the C→D split, which
 is exactly the gap the scoping note above warned about;</li>
-<li><code>8cf55696489</code> (2026-08-22) <em>"swap the production tower to the Lean-mandated
+<li><a href="https://github.com/litlfred/qou/commit/8cf55696489"><code>8cf55696489</code></a> (2026-08-22) <em>"swap the production tower to the Lean-mandated
 towerTerm"</em>;</li>
-<li><code>77e4e68b75e</code> (2026-08-21) <em>"stop pointing callers at the scheme that breaks
+<li><a href="https://github.com/litlfred/qou/commit/77e4e68b75e"><code>77e4e68b75e</code></a> (2026-08-21) <em>"stop pointing callers at the scheme that breaks
 the tower"</em>;</li>
-<li><code>efcaf79ed29</code> (2026-08-08) <em>"NO FLOAT64: the braid word was f64 at source"</em> —
+<li><a href="https://github.com/litlfred/qou/commit/efcaf79ed29"><code>efcaf79ed29</code></a> (2026-08-08) <em>"NO FLOAT64: the braid word was f64 at source"</em> —
 listed for completeness, but a NO-FLOAT64 fix should move a number by ~1e-16,
 not 15 %, so it is the least likely of the four.</li>
 </ul>
@@ -1788,12 +1788,12 @@ one a de-wire whose own commit message flags the pending cascade. Neither is a
 bug. Regenerating this witness propagates two decisions already made; the two
 assertions that go red are what those decisions imply for this probe.</p>
 <p><strong>Recommendation unchanged in shape, stronger in evidence (my judgement):</strong>
-regenerate, with the commit naming <code>qou-hu1f</code> and <code>9928f3f4a79</code>. The remaining
+regenerate, with the commit naming <a href="../qou-hu1f/"><code>qou-hu1f</code></a> and <a href="https://github.com/litlfred/qou/commit/9928f3f4a79"><code>9928f3f4a79</code></a>. The remaining
 1.15067 is worth one more bisection first, but it is no longer load-bearing for
 the decision — it is a third deliberate change of the same kind, not an
 unexplained number.</p>
 <h1>🛑 RETRACTION — "the C→D component is measurably zero" is FALSE. It is the p-p bond, exactly.</h1>
-<p>I wrote that above, on <code>qou-gjkv</code>, and in commit <code>b44ca9cc30c</code>. It is wrong, and
+<p>I wrote that above, on <a href="../qou-gjkv/"><code>qou-gjkv</code></a>, and in commit <a href="https://github.com/litlfred/qou/commit/b44ca9cc30c"><code>b44ca9cc30c</code></a>. It is wrong, and
 the measurement that refutes it is the same method one step further on.</p>
 <p>Isolating each bond type from the ordering-invariant ratio <code>r = tr_atom/tr_free</code>
 — <code>r(³He)/r(D)</code> is the p-p bond, <code>r(T)/r(D)</code> the n-n, <code>r(D)</code> the p-n:</p>
@@ -1849,13 +1849,13 @@ never went through <code>y_lambda_at</code>. I tested one carrier of the convent
 found it inert, and reported the convention inert. That is the
 absence-of-evidence error, made against a claim I had the means to check.</li>
 </ul>
-<h2>Consequence: <code>qou-gjkv</code>'s label was RIGHT, and my flag on it overstated</h2>
+<h2>Consequence: <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s label was RIGHT, and my flag on it overstated</h2>
 <p>That bean lists this witness in a wave titled <em>"post-C-to-D corpus-wide witness
 regen"</em>. <strong>The label fits.</strong> My append there — <em>"the C→D component is measurably
 zero for it"</em> — is retracted; corrected on that bean.</p>
 <p>What survives of that flag, and it is still worth acting on: this witness moved
 from <strong>three</strong> distinct changes, only one of which is C→D, and two of which
-(<code>qou-hu1f</code>'s intra-ordering, 2026-09-05; the δ de-wire <code>9928f3f4a79</code>,
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>'s intra-ordering, 2026-09-05; the δ de-wire <a href="https://github.com/litlfred/qou/commit/9928f3f4a79"><code>9928f3f4a79</code></a>,
 2026-06-29) postdate or predate the wave's own measurement date of 2026-08-09.
 So the wave's numbers still cannot be the whole story for this member — but the
 reason is <em>incompleteness</em>, not a wrong cause.</p>
@@ -1879,7 +1879,7 @@ open.</p>
 <h1>🛑 SECOND RETRACTION, same session: the δ de-wire does NOT move this witness either</h1>
 <p>The section above titled <em>"2. The p-n interface δ de-wire — 1.287106862×, atom
 only. CONFIRMED EXACTLY."</em> is <strong>wrong</strong>, and so is the headline figure
-<code>δ: -2.168 → +0.001376</code> in commit <code>36962ad1d7c</code>.</p>
+<code>δ: -2.168 → +0.001376</code> in commit <a href="https://github.com/litlfred/qou/commit/36962ad1d7c"><code>36962ad1d7c</code></a>.</p>
 <p><strong>The error.</strong> I backed <code>d</code> out of the June bond ratio by subtracting <strong><code>z_D</code></strong>.
 June was on <strong><code>z_C</code></strong>. Subtracting the wrong <code>z</code> produced <code>d_June = -0.2178</code>,
 hence a spurious <code>δ_June = -2.168</code>.</p>
@@ -1936,7 +1936,7 @@ same check on the June side; I <em>inverted</em> it, with the wrong <code>z</cod
 <tr>
 <td>intra-ordering</td>
 <td>D 3.7848169, T 7.8681653, ³He 6.8906640, ⁴He 14.3248374</td>
-<td>owner ruling <code>qou-hu1f</code>, 2026-09-05</td>
+<td>owner ruling <a href="../qou-hu1f/"><code>qou-hu1f</code></a>, 2026-09-05</td>
 </tr>
 <tr>
 <td><strong>all three bonds</strong></td>
@@ -1950,7 +1950,7 @@ same check on the June side; I <em>inverted</em> it, with the wrong <code>z</cod
 </tr>
 </tbody>
 </table>
-<p>So <code>qou-gjkv</code>'s "post-C-to-D" label is not merely right for this member —
+<p>So <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s "post-C-to-D" label is not merely right for this member —
 <strong>C→D accounts for the entire bond side of its motion.</strong> My original flag on
 that bean was wrong twice over: first in saying C→D was zero, then, after
 correcting that, in still crediting the δ de-wire with a third of the story.</p>
@@ -1980,7 +1980,7 @@ both <code>d_pn</code> and <code>d_nn</code> — my isolation's own floor, since
 3-month-old witness's digits. So the bond row of the decomposition table above
 is not three empirical constants: it is <code>z</code> plus two derived interface letters.</p>
 <p><strong>Two routes now reach <code>d_pp = 0</code> (i.e. <code>b_pp = z</code>) independently of each
-other and of me.</strong> Sibling session, commit <code>5f157941920</code>, bean <code>qou-gba1</code>:
+other and of me.</strong> Sibling session, commit <a href="https://github.com/litlfred/qou/commit/5f157941920"><code>5f157941920</code></a>, bean <a href="../qou-gba1/"><code>qou-gba1</code></a>:
 <code>z</code> falls out of the Jones-Ocneanu stabilisation axiom
 <code>tr_{n+1}(x.sigma_{n-1}) = z.tr_n(x)</code> applied to the Magnus Omega-2 pairing,
 confirmed to a relative <strong>4.4e-141</strong> and <em>falsified</em> at <code>z = q</code> (49 %/69 % off)
@@ -2030,7 +2030,7 @@ five identities each <code>sympy.simplify</code>ing to <strong>exactly zero</str
 the bar-EVEN part of <code>z</code>, and it is the <em>only</em> one that breaks the bar symmetry
 — by <code>h.delta/4 = 7.190e-05</code> absolute, <strong>1.6415e-05</strong> relative, at the proton
 pin. Set the colour weighting to zero and the p-n bond is the exact midpoint.
-Witness <code>computations/qbeta/qbeta-bond-bar-parity.witness.json</code>; the bar form
+Witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-bond-bar-parity.witness.json"><code>computations/qbeta/qbeta-bond-bar-parity.witness.json</code></a>; the bar form
 reproduces all three of the sibling's MEASURED literals to <strong>1.24e-20</strong>, i.e.
 to every digit they carry.</p>
 <p><strong>Scope, twice, because this bean is two retractions deep.</strong> (i) These are
@@ -2039,8 +2039,8 @@ a rational function. Whether it is the Hecke bar involution acting on the
 <em>Markov trace</em> — which would make the first row a statement about the braid
 words rather than about their traces — is <strong>not</strong> established and needs the
 trace's own bar-equivariance. (ii) They inherit the sibling probe's own frame
-caveat (<code>qou-4383</code>): its <code>t_p</code>/<code>t_n</code> are GROUPED-era against canonical atom
-witnesses. The bonds are <em>inter</em>-nucleon and <code>qou-hu1f</code> changed the <em>intra</em>-
+caveat (<a href="../qou-4383/"><code>qou-4383</code></a>): its <code>t_p</code>/<code>t_n</code> are GROUPED-era against canonical atom
+witnesses. The bonds are <em>inter</em>-nucleon and <a href="../qou-hu1f/"><code>qou-hu1f</code></a> changed the <em>intra</em>-
 nucleon word, so frame-independence is plausible — plausible, not measured, and
 not measured here.</p>
 <p><strong>Still exactly one thing open</strong>, unchanged: the two per-nucleon free factors,
@@ -2051,7 +2051,7 @@ remain untested.</p>
 <h2>Lesson, and it is the corpus-grep one</h2>
 <p>I had <code>d_pn = -h(1/2 - delta/4)</code> and <code>d_nn = -h</code> from witness differencing and
 was about to call them unidentified constants. They are written out, in words,
-in the docstring of a probe in <code>computations/qbeta/</code> — path 3 of the six-path
+in the docstring of a probe in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a> — path 3 of the six-path
 checklist, which I ran for <code>binding-single-pipeline-comparison</code> and not for the
 shifts I had extracted from it.</p>
 <hr>
@@ -2063,7 +2063,7 @@ disk against a live re-run of <code>binding_single_pipeline_comparison.py</code>
 the <code>tr_free</code> column rather than inferring it — the per-nucleon free ratio is</p>
 <pre><code>proton   0.590749626        neutron   0.5146405906
 </code></pre>
-<p>and it is <code>qou-hu1f</code>, the same intra-ordering ruling as everything else. There is
+<p>and it is <a href="../qou-hu1f/"><code>qou-hu1f</code></a>, the same intra-ordering ruling as everything else. There is
 no third component.</p>
 <h2>What the two numbers actually were</h2>
 <p>Solving <code>tr_free = t_p^Z t_n^N</code> on each side (the column factorises exactly; D,
@@ -2088,7 +2088,7 @@ T and ³He determine it and ⁴He/⁶Li/⁷Li confirm):</p>
 <td><strong>today</strong></td>
 <td><code>0.6293296323</code></td>
 <td><code>0.4751333545</code></td>
-<td>the canonical <strong>borromean</strong> per-nucleon trace (<code>qou-hu1f</code>)</td>
+<td>the canonical <strong>borromean</strong> per-nucleon trace (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>)</td>
 </tr>
 <tr>
 <td>ratio</td>
@@ -2105,7 +2105,7 @@ value. They are <code>1.075521528</code> and <code>1.069874498</code> exactly; m
 agree to 9.6e-9 and 1.2e-8, which is the 6-significant-figure floor of the June
 <code>tr_free</code> column they came out of. So they are a real ratio between two real
 objects — just not the one I labelled them.</p>
-<p><strong>That probe's own header names this trap</strong>, <code>qou-4383</code>: <em>"The two nucleon traces
+<p><strong>That probe's own header names this trap</strong>, <a href="../qou-4383/"><code>qou-4383</code></a>: <em>"The two nucleon traces
 below are GROUPED-era ... the canonical intra-nucleon word has been <code>(σ₀σ₁⁻¹)³</code>
 since the 2026-09-05 ruling"</em>, with the borromean values written out beside them.
 I read that note this session, quoted it in the scope section of my own
@@ -2113,7 +2113,7 @@ I read that note this session, quoted it in the scope section of my own
 anyway.</p>
 <h2>The closure, measured</h2>
 <p><code>tr_atom(now)/tr_atom(June) = [free] x [bonds]</code> with two components and nothing
-else, where free is <code>0.590749626^Z . 0.5146405906^N</code> (qou-hu1f) and the bonds are
+else, where free is <code>0.590749626^Z . 0.5146405906^N</code> (<a href="../qou-hu1f/">qou-hu1f</a>) and the bonds are
 <code>(z_D + d)/(z_C + d)</code> with <code>d</code> unchanged (pure convention C->D):</p>
 <table>
 <thead>
@@ -2192,11 +2192,11 @@ interfaces in a line), ordered protons-then-neutrons: <code>Z-1</code> p-p, one 
 were eliminated by reading their own diffs before this measurement made the
 question moot, and both eliminations are reusable:</p>
 <ul>
-<li><strong><code>1b4fd94da1d</code></strong> (2026-08-23, <em>"jones_wenzl_weight was not the Ocneanu
+<li><strong><a href="https://github.com/litlfred/qou/commit/1b4fd94da1d"><code>1b4fd94da1d</code></a></strong> (2026-08-23, <em>"jones_wenzl_weight was not the Ocneanu
 weight"</em>) — its own commit message says <em>"Wrong formula on an unselected path,
 not wrong numbers in live output"</em>; every caller passes <code>normalized_plancherel</code>
 or <code>plancherel</code> explicitly. It moves nothing.</li>
-<li><strong><code>efcaf79ed29</code></strong> (2026-08-08, <em>"the braid word was f64 at source"</em>) — it DID
+<li><strong><a href="https://github.com/litlfred/qou/commit/efcaf79ed29"><code>efcaf79ed29</code></a></strong> (2026-08-08, <em>"the braid word was f64 at source"</em>) — it DID
 edit <code>chi-{proton,neutron}-h3-at-q0-50dps.witness.json</code>, which is exactly the
 June carrier, so it looked like the answer. Its effect on <code>tr_M_at_q0</code> is
 <code>1.06530614425444993892 -> 1.06530614425444997567</code>: <strong>relative 3.4e-17</strong>, seven
@@ -2210,9 +2210,9 @@ frame's. All three: a sound measurement, a conclusion scoped wider than what was
 measured. The common defence is cheap and I did not apply it — <strong>name the object
 each number belongs to before dividing two of them.</strong></p>
 <h2>Status</h2>
-<p><code>qou-5c64</code>'s decomposition is complete: <strong><code>qou-hu1f</code> on the free side, convention
+<p><a href="./"><code>qou-5c64</code></a>'s decomposition is complete: <strong><a href="../qou-hu1f/"><code>qou-hu1f</code></a> on the free side, convention
 C->D on the bonds, nothing else.</strong> What remains is not analysis but a decision —
-regenerating this witness, which is <code>qou-gjkv</code>'s arc and an owner call under the
+regenerating this witness, which is <a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s arc and an owner call under the
 2026-09-07 ASK-THE-OWNER directive. The 299-field float64 drain stays blocked
 behind it. The re-run performed for this measurement was reverted
 (<code>git checkout --</code>); nothing is committed against that witness.</p>
@@ -2232,7 +2232,7 @@ it is decisive.</strong></p>
 <p>So for four of the six rows, nothing in this producer's <em>code</em> cone had to change
 at all. The <strong>upstream witness file changed on disk</strong>.</p>
 <h3>It did, on a named commit, and it says why</h3>
-<p><code>computations/binding-canonical.witness.json</code> now carries the 'live' values to
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-canonical.witness.json"><code>computations/binding-canonical.witness.json</code></a> now carries the 'live' values to
 <strong>32 significant figures</strong>, matching every 6-dp figure in the table above:</p>
 <pre><code>D    0.29901501718464007670216042677098
 T    0.14207205679730479747049860425505
@@ -2241,10 +2241,10 @@ T    0.14207205679730479747049860425505
 6Li  0.02673492685626311266387329365652     &#x3C;- also in the file now
 7Li  0.01270265982811619876152488964415
 </code></pre>
-<p>Regenerated by <strong><code>1ed81a49db</code> (2026-09-06)</strong>, whose subject and body state the
+<p>Regenerated by <strong><a href="https://github.com/litlfred/qou/commit/1ed81a49db"><code>1ed81a49db</code></a> (2026-09-06)</strong>, whose subject and body state the
 cause outright:</p>
 <blockquote>
-<p>regen(qou-hu1f): binding_canonical was still grouped — and its He-4 independently
+<p>regen(<a href="../qou-hu1f/">qou-hu1f</a>): binding_canonical was still grouped — and its He-4 independently
 confirms the bridge</p>
 <p>These two witnesses were simply stale against the <strong>2026-09-05 intra-ordering
 ruling</strong> and moved when re-run.</p>
@@ -2253,10 +2253,10 @@ ruling</strong> and moved when re-run.</p>
 <p>with its own before/after column (deuteron <code>tr_M_atom 0.57517224391777 -> 0.15196833920423</code>) matched to 7 digits against the ruling table.</p>
 <h3>Primary artifacts</h3>
 <ul>
-<li><strong><code>qou-hu1f</code></strong> — the intra-nucleon ordering change in <code>atom_braid_word_3A</code>,
+<li><strong><a href="../qou-hu1f/"><code>qou-hu1f</code></a></strong> — the intra-nucleon ordering change in <code>atom_braid_word_3A</code>,
 <strong>owner ruling 2026-09-05</strong>.</li>
-<li><code>docs/audits/2026-09-05-chi-caches-stale-to-the-intra-ordering-both-options.md</code>
-(bean <code>qou-92u9</code>) — the same class for the six chi caches, measured as
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-chi-caches-stale-to-the-intra-ordering-both-options.md"><code>docs/audits/2026-09-05-chi-caches-stale-to-the-intra-ordering-both-options.md</code></a>
+(bean <a href="../qou-92u9/"><code>qou-92u9</code></a>) — the same class for the six chi caches, measured as
 <em>'not a drift: a different number'</em>.</li>
 </ul>
 <h3>Corrections to this bean</h3>
@@ -2282,29 +2282,29 @@ committed witness carries only <strong>6 decimals</strong>, so the data supports
 <strong>That understates it.</strong> The committed record is green <strong>on a word the owner
 retired on 2026-09-05</strong>. So the choice is not green-vs-honest-red; it is
 retired-convention-green vs current-convention-red. Items 2 (consumer
-<code>qlommel_delta_lambda_lin_vs_sym_ladder.py</code>) and 3 (<code>qou-gjkv</code>'s arc) stand
+<code>qlommel_delta_lambda_lin_vs_sym_ladder.py</code>) and 3 (<a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s arc) stand
 unchanged, and the ASK-THE-OWNER gate on regenerating someone else's artifact
 still binds — <strong>nothing was regenerated here.</strong></p>
 <p><strong>Bean stays OPEN</strong> on the regeneration decision. What is resolved is the cause.</p>
 <h3>Not measured, offered</h3>
 <p>How many other committed witnesses are still on the grouped word is unknown to me;
-<code>qou-92u9</code> sized it for the six chi caches only. That is a real question for
-<code>qou-gjkv</code>'s sweep and would need a value-level discriminator, not a grep.</p>
+<a href="../qou-92u9/"><code>qou-92u9</code></a> sized it for the six chi caches only. That is a real question for
+<a href="../qou-gjkv/"><code>qou-gjkv</code></a>'s sweep and would need a value-level discriminator, not a grep.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8280, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "retract(qou-5c64): the two "unidentified" per-nucleon free factors do not exist — I used a GROUPED value as today's, and"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8280">#8280</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "retract(<a href="./">qou-5c64</a>): the two "unidentified" per-nucleon free factors do not exist — I used a GROUPED value as today's, and"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>; redo waits on the γγ-selected nucleon word, PR #7876). (The bean's own 2026-11-15 section already says so.) Not reworked: the regeneration it asks for would be on a superseded word. Recommend: mark superseded once the γγ word lands, and re-measure on that word.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>; redo waits on the γγ-selected nucleon word, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). (The bean's own 2026-11-15 section already says so.) Not reworked: the regeneration it asks for would be on a superseded word. Recommend: mark superseded once the γγ word lands, and re-measure on that word.</p>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
-<li><strong>Landed on <code>origin/main</code>:</strong> Root cause established (<code>0e564deabe0</code>: 2026-09-05 intra-nucleon ordering ruling; superseded grouped-word ratio <code>1.81362</code> closed), and <code>q0_anchor_ratchet.py</code> lists <code>binding-single-pipeline-comparison.witness.json</code> among the 25 <code>q0Anchor</code>-drained witnesses.</li>
-<li><strong>Surviving open sub-problem (Rule 13a / <code>qou-k54t</code> gate):</strong> Re-running on pre-2026-11-15 single-crossing <code>atom_braid_word_3A</code> interface letters is superseded by the <code>\gamma\gamma</code> bond ruling (<code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>); redo and 299-field float64 drain wait on the <code>\gamma\gamma</code> inter-nucleon bond word (<code>qou-k54t</code>).</li>
+<li><strong>Landed on <code>origin/main</code>:</strong> Root cause established (<a href="https://github.com/litlfred/qou/commit/0e564deabe0"><code>0e564deabe0</code></a>: 2026-09-05 intra-nucleon ordering ruling; superseded grouped-word ratio <code>1.81362</code> closed), and <code>q0_anchor_ratchet.py</code> lists <code>binding-single-pipeline-comparison.witness.json</code> among the 25 <code>q0Anchor</code>-drained witnesses.</li>
+<li><strong>Surviving open sub-problem (Rule 13a / <a href="../qou-k54t/"><code>qou-k54t</code></a> gate):</strong> Re-running on pre-2026-11-15 single-crossing <code>atom_braid_word_3A</code> interface letters is superseded by the <code>\gamma\gamma</code> bond ruling (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>); redo and 299-field float64 drain wait on the <code>\gamma\gamma</code> inter-nucleon bond word (<a href="../qou-k54t/"><code>qou-k54t</code></a>).</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10145 (<code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10145">PR #10145</a> (<a href="https://github.com/litlfred/qou/commit/39ddd9f8470d08cefc3e267c7412832b92f3afa4"><code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code></a>).</li>
 </ul>
 
 

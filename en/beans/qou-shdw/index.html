@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T04:40:00Z">2026-08-22 04:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:23Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 detectors do not catch, because the statement is not <code>True</code> — it is an
 existential that any function inhabits.</p>
 <p><strong>Confirmed instance.</strong> <code>thm:optimal-normal-form-valley</code>.</p>
-<p>Sibling, <code>predicted-spectra/optimal-normal-form-valley.lean:46</code>:</p>
+<p>Sibling, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean#L46"><code>predicted-spectra/optimal-normal-form-valley.lean:46</code></a>:</p>
 <pre><code class="language-lean">theorem optimal_nf_is_standard_basis (Z N : ℕ) (q : ℝ) (hq : q > 1)
     (hval : inValley Z N) :
     ∃ c : Fin (massNumber Z N) → ℝ,
@@ -1293,17 +1293,17 @@ which is mechanical and would narrow the list without a full read.</li>
 existential whose witness is <code>fun i => &#x3C;the RHS></code> is as vacuous as
 <code>: True</code>, and reads as substantive.</li>
 </ol>
-<p>Related but distinct: <code>2ti7</code> drains content-sibling Lean <em>orphans</em> — refs
+<p>Related but distinct: <a href="../2ti7/"><code>2ti7</code></a> drains content-sibling Lean <em>orphans</em> — refs
 that resolve to nothing. This is the inverse: refs that resolve to
 something too weak, which is worse, because it reads as verified.</p>
-<h2>Round 49 Progress (<code>litlfred/qou#8180</code>, <code>75360a145951a3e9bdb50b79e4a7ca2a9c94a813</code>)</h2>
+<h2>Round 49 Progress (<a href="https://github.com/litlfred/qou/issues/8180"><code>litlfred/qou#8180</code></a>, <a href="https://github.com/litlfred/qou/commit/75360a145951a3e9bdb50b79e4a7ca2a9c94a813"><code>75360a145951a3e9bdb50b79e4a7ca2a9c94a813</code></a>)</h2>
 <ul>
-<li>Replaced the shadowing vacuous existential <code>∃ c : Fin (massNumber Z N) → ℝ, ∀ i, c i = markovVolume i q</code> in <code>folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean</code> with the substantive <code>standardBasis</code> / <code>IsI8Absorbable</code> / <code>IsI9Absorbable</code> / <code>IsPrefixClosed</code> normal-form formalisation matching <code>QOU/Archimedean/OptimalNF.lean</code>.</li>
+<li>Replaced the shadowing vacuous existential <code>∃ c : Fin (massNumber Z N) → ℝ, ∀ i, c i = markovVolume i q</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean"><code>folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean</code></a> with the substantive <code>standardBasis</code> / <code>IsI8Absorbable</code> / <code>IsI9Absorbable</code> / <code>IsPrefixClosed</code> normal-form formalisation matching <code>QOU/Archimedean/OptimalNF.lean</code>.</li>
 <li>Strengthened <code>nf_support_prefix_closed</code> and <code>optimal_nf_is_standard_basis</code> in <code>folio/quantum-observable-universe/lean/QOU/Archimedean/OptimalNF.lean</code> to assert <code>support.length = Z + N ∧ 2 * Z ≤ Z + N + 1</code> so <code>h_stable : valleyOfStability Z N</code> and <code>h_pos : Z + N ≥ 2</code> are genuinely consumed (<code>0</code> warnings).</li>
 <li>Verified with <code>lean -DautoImplicit=false -s 65536</code> (<code>0</code> errors, <code>0</code> warnings, <code>0</code> <code>sorry</code>).</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>c803c508a63</code> (port #8180): Shadowing vacuous existential in <code>predicted-spectra/optimal-normal-form-valley.lean</code> replaced with substantive <code>OptimalNF</code> formalisation (<code>0</code> warnings, <code>0 sorry</code>).</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/c803c508a63"><code>c803c508a63</code></a> (port <a href="https://github.com/litlfred/qou/issues/8180">#8180</a>): Shadowing vacuous existential in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean"><code>predicted-spectra/optimal-normal-form-valley.lean</code></a> replaced with substantive <code>OptimalNF</code> formalisation (<code>0</code> warnings, <code>0 sorry</code>).</p>
 
 
 </section>

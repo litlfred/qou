@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The question this started as, and why it dissolved</h2>
-<p><code>h4-form-AB-cross-anchor-stability.witness.json</code> is one of the <code>qou-bdkx</code>
+<p><code>h4-form-AB-cross-anchor-stability.witness.json</code> is one of the <a href="../qou-bdkx/"><code>qou-bdkx</code></a>
 contradictions: it declares <code>q0Anchor: proton</code> while
 <code>parameters.q_proton = 1.109978595557…</code> — the <strong>muon</strong> basin. I flagged it
 repeatedly as needing an owner ruling on whether a proton-named field holding a
@@ -1280,8 +1280,8 @@ says so.</p>
 <p>Nothing enforces the freeze. Any agent running this producer — a sweep, an
 audit, a <code>--candidates</code> pass — silently overwrites the preserved numbers, and
 <code>git add -A</code> commits them. <strong>I nearly did exactly that</strong>, and in the same
-session I did do it to a different witness (<code>qou-wee5</code> work, reverted in
-<code>a93d01c250</code>).</p>
+session I did do it to a different witness (<a href="../qou-wee5/"><code>qou-wee5</code></a> work, reverted in
+<a href="https://github.com/litlfred/qou/commit/a93d01c250"><code>a93d01c250</code></a>).</p>
 <p>A frozen artifact whose only protection is a sentence in a docstring will be
 destroyed by the next tool that walks the tree.</p>
 <h2>And the header is itself inverted</h2>
@@ -1289,7 +1289,7 @@ destroyed by the next tool that walks the tree.</p>
 </code></pre>
 <p>Measured today: <code>q_at()</code> = <code>1.10997858275138…</code>, <code>q_muon_at()</code> =
 <code>1.10997859564274…</code>. The value the header attributes to the <strong>proton</strong> accessor
-is the <strong>frozen muon literal</strong>. Same inversion class as <code>qou-q0inv</code>, in a
+is the <strong>frozen muon literal</strong>. Same inversion class as <a href="../qou-q0inv/"><code>qou-q0inv</code></a>, in a
 file-level comment rather than an audit.</p>
 <h2>Next</h2>
 <ol>
@@ -1302,13 +1302,13 @@ about which accessor returns what.</li>
 <li><strong>Decide what <code>q0Anchor</code> should say</strong> for a deliberately frozen witness.
 <code>proton</code> is currently false-in-fact; the honest options are re-stamping to
 what it actually holds, or an explicit <code>preserved</code> anchor value that the
-triage can skip. Until then it will keep appearing in the <code>qou-bdkx</code>
+triage can skip. Until then it will keep appearing in the <a href="../qou-bdkx/"><code>qou-bdkx</code></a>
 contradiction list, which is where it correctly surfaced.</li>
 </ol>
-<h2>RESOLVED — all three mechanisms landed (PR #5638, 2026-08-24)</h2>
+<h2>RESOLVED — all three mechanisms landed (<a href="https://github.com/litlfred/qou/pull/5638">PR #5638</a>, 2026-08-24)</h2>
 <p>Owner chose all three. They are not redundant; each survives a different failure.</p>
 <ol>
-<li><strong>Audit doc</strong> <code>docs/audits/2026-08-24-h4-form-ab-frozen-record.md</code> — numbers
+<li><strong>Audit doc</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-h4-form-ab-frozen-record.md"><code>docs/audits/2026-08-24-h4-form-ab-frozen-record.md</code></a> — numbers
 in prose, in a directory no harness writes to. Also records what nothing in
 the file said: the documented 0.003/0.0008 ppb closure is NOT reproducible
 (committed 4753.80, fresh 207.11).</li>
@@ -1324,22 +1324,22 @@ producer unaffected (exit 0); witness diff is exactly ONE line.</p>
 literal to <code>q_at()</code>). Offered as a fourth item, not selected — recorded in the
 audit doc rather than silently changed.</p>
 <hr>
-<h2>CLOSED 2026-09-05 — all three mechanisms verified live on <code>main</code> <code>262ee53eeea</code></h2>
-<p>The body already recorded "RESOLVED (PR #5638)"; this is the independent
+<h2>CLOSED 2026-09-05 — all three mechanisms verified live on <code>main</code> <a href="https://github.com/litlfred/qou/commit/262ee53eeea"><code>262ee53eeea</code></a></h2>
+<p>The body already recorded "RESOLVED (<a href="https://github.com/litlfred/qou/pull/5638">PR #5638</a>)"; this is the independent
 re-verification, and the status was still <code>todo</code>.</p>
 <ol>
 <li><strong><code>preserved</code> enforced in <code>WitnessBuilder.save()</code></strong> —
-<code>tools/qou-substrate/python/qou_substrate/witness.py:2179-2205</code>. The comment
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L2179"><code>tools/qou-substrate/python/qou_substrate/witness.py:2179-2205</code></a>. The comment
 names this bean and the docstring sentence it replaces; a run against an
 existing witness carrying <code>"preserved": true</code> <strong>raises</strong>, and an overwrite
 must re-declare the freeze (<code>witness.setdefault("preserved", True)</code>). It sits
 at <code>save()</code>, the single point every producer's output passes through, so it
 protects any witness that opts in — not just this one.</li>
-<li><strong>Audit doc</strong> <code>docs/audits/2026-08-24-h4-form-ab-frozen-record.md</code> present
+<li><strong>Audit doc</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-h4-form-ab-frozen-record.md"><code>docs/audits/2026-08-24-h4-form-ab-frozen-record.md</code></a> present
 (3763 B) — the numbers in prose, in a directory no harness writes to.</li>
 <li><strong><code>--force</code> on the producer</strong> —
-<code>computations/h4_form_AB_cross_anchor_stability.py:97-109</code>, documented as
-"the LOCAL half of the freeze (bean qou-tean)".</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4_form_AB_cross_anchor_stability.py#L97"><code>computations/h4_form_AB_cross_anchor_stability.py:97-109</code></a>, documented as
+"the LOCAL half of the freeze (bean <a href="./">qou-tean</a>)".</li>
 </ol>
 <p><strong>The one item left open was left open deliberately, by the owner, not by
 oversight.</strong> The header inversion — the file attributing the frozen <em>muon</em>
@@ -1349,8 +1349,8 @@ it is recorded in the audit doc rather than silently changed. Nothing here is
 waiting on an agent.</p>
 <h3>Line-number citation corrected 2026-09-05 (post-rebase)</h3>
 <p>The verification above cited the <code>preserved</code> guard at <code>witness.py:2179-2205</code>.
-That was accurate at <code>main</code> <code>262ee53eeea</code> and is <strong>stale by ~30 lines</strong> after
-<code>c8b8ecd9580</code> ("substrate+audit: the LATENT count was 24 because pass 2 asked
+That was accurate at <code>main</code> <a href="https://github.com/litlfred/qou/commit/262ee53eeea"><code>262ee53eeea</code></a> and is <strong>stale by ~30 lines</strong> after
+<a href="https://github.com/litlfred/qou/commit/c8b8ecd9580"><code>c8b8ecd9580</code></a> ("substrate+audit: the LATENT count was 24 because pass 2 asked
 the shape question"), a <strong>pure +30/-0 addition</strong> that inserts a
 <code>declared_tolerance()</code> helper earlier in the file.</p>
 <p>Live range on <code>main</code> after that commit: the guard block runs <strong>2209-2235</strong> —

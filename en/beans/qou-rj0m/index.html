@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T21:07:51Z">2026-09-04 21:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:15:01Z">2026-11-29 10:15 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-tmmt</code> on 2026-09-04. Measured, not proposed.</p>
+<p>Split out of <a href="../qou-tmmt/"><code>qou-tmmt</code></a> on 2026-09-04. Measured, not proposed.</p>
 <p><code>detectSelfAssuming</code> in <code>content/pipeline/lean-vacuity-axiom-audit.ts</code> has four
 projection patterns. <code>PROJECTION_BODY</code> (line 753) and <code>EXACT_PROJECTION</code> (756)
 both anchor <code>\s*$</code> immediately after the field name, so they match
@@ -1260,12 +1260,12 @@ producer over all 3578 <code>.lean</code> files:</p>
 count, so this is a widening that needs its own PR and its own triage pass — the
 file's history is four <em>narrowings</em>, and landing 27 new criticals in a commit
 that does anything else would be indefensible.</p>
-<p><strong>It does not close <code>qou-tmmt</code>.</strong> None of the eight adjudicated item-5
+<p><strong>It does not close <a href="../qou-tmmt/"><code>qou-tmmt</code></a>.</strong> None of the eight adjudicated item-5
 violations is caught by it: five of them move from the pattern gate to the
 type-match gate and are rejected there instead, because
 <code>projectionTypeMatchesConclusion</code> compares characters and a ∀-quantified field
 is never character-identical to its own instantiation. See
-<code>docs/audits/2026-09-04-item5-detector-gate-instrumented.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-item5-detector-gate-instrumented.md"><code>docs/audits/2026-09-04-item5-detector-gate-instrumented.md</code></a>.</p>
 <p><strong>Next step:</strong> add the pattern, run, and hand-triage all 27 new criticals before
 proposing the change — a raw count is not evidence they are defects. Several are
 likely the same honest-§3b-placeholder class the existing EXEMPT carve-out
@@ -1434,7 +1434,7 @@ the receiver is an <strong>instance-binder name</strong> — that is what actual
 <p>+23 CRITICAL, all hand-verified as genuine. Needs its own PR; do not land it
 alongside unrelated work.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-5vkl</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-5vkl/"><code>qou-5vkl</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): The pattern is on main: folio/pipeline/lean-vacuity-axiom-audit.ts:1004-1006 matches APPLIED_PROJECTION as 'applied-field-projection'. It landed as a 'LANDING concession' (:1067-1080): hits are seeded as needs-agent in a ledger, and a 'genuine' verdict promotes each to a counted CRITICAL, instead of the bean's '_eq' exclusion plus +23 CRITICAL.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

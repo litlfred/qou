@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <code>qou-k1mq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <a href="../qou-k1mq/"><code>qou-k1mq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <code>qou-k1mq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k1mq/">MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)</a> <a href="../qou-k1mq/"><code>qou-k1mq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:31:03Z">2026-08-01 23:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:22:48Z">2026-10-04 15:22 UTC</time></td></tr>
     </tbody></table>
@@ -1255,25 +1255,25 @@ details.bb-more > .bb-log-list {
 <li><strong>Tractability:</strong> Σ_λ f^λ = involution number; RSK-corollary, Mathlib lacks the RSK correspondence.</li>
 <li><strong>Next step:</strong> Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.</li>
 </ul>
-<h2>UPDATE 2026-08-30 (PR #6164) — <code>sum_dimSYT_eq_involution</code> is PROVED; this bean stays OPEN</h2>
+<h2>UPDATE 2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6164">PR #6164</a>) — <code>sum_dimSYT_eq_involution</code> is PROVED; this bean stays OPEN</h2>
 <p><code>QOU.Mass.sum_dimSYT_eq_involution_keystone</code> proves that entry's exact statement, sorry-free
 (QOU/Mass/SumSYTEqInvolution.lean). Its "Next step" above -- "Infra-blocked: needs Mathlib
 theory that does not exist" -- was WRONG: the identity does not need RSK at all. Young's
 lattice is a 1-differential poset, and that route proves it with finite combinatorics on
-YoungDiagram. See bean qou-m3xr for the full chain and the lesson.</p>
+YoungDiagram. See bean <a href="../qou-m3xr/">qou-m3xr</a> for the full chain and the lesson.</p>
 <p>This bean tracks THREE entries and is NOT closed by that: <code>branching_two_one</code> and
 <code>skew_le_straight</code>'s sibling entry are untouched. Also note the header framing here is stale
 in a second way -- these were re-carried as <code>RSKIdentitiesContext</code> class fields, so they are
 not <code>sorry</code>s and <code>#print axioms</code> on their consumers was already clean.</p>
 <h2>ALL THREE ENTRIES ACCOUNTED FOR, 2026-08-31 — and the tiers were the informative part</h2>
 <ul>
-<li><code>sum_dimSYT_eq_involution</code> (tier <strong>B</strong>, infra-blocked) — <strong>PROVED</strong> (#6164/#6249), needing no
+<li><code>sum_dimSYT_eq_involution</code> (tier <strong>B</strong>, infra-blocked) — <strong>PROVED</strong> (<a href="https://github.com/litlfred/qou/issues/6164">#6164</a>/#6249), needing no
 RSK. The tier was wrong.</li>
 <li><code>skew_le_straight</code> (tier <strong>P</strong>, repo-infra-dependent) — <strong>PROVED unconditionally</strong>, and has
 been for some time: <code>YoungTableauStandard.lean:587</code>, a four-line <code>Finset.sum_le_sum</code> split on
 the containment guard. No class, no sorry. The tier was RIGHT and the work got done.</li>
 <li><code>branching_two_one</code> (tier <strong>P</strong>, repo-infra-dependent) — still open, but with a checked
-non-RSK route (bean <code>qou-b21r</code>). Tier RIGHT again.</li>
+non-RSK route (bean <a href="../qou-b21r/"><code>qou-b21r</code></a>). Tier RIGHT again.</li>
 </ul>
 <p><strong>The cataloguer assigned tiers PER ENTRY and only the tier-B entries got the "Track upstream"
 verdict.</strong> That is the sharper statement of the defect: the failure is not that every item was
@@ -1282,7 +1282,7 @@ carries advice ("track upstream") that is actively wrong for in-repo work.</p>
 <p>Worked contrast, in this one file: <code>skew_le_straight</code> (P) is proved; <code>sum_dimSYT_eq_involution</code>
 (B) sat, and turned out to need nothing upstream at all. Same file, same session, same author.
 The tier decided the advice, and the advice decided whether anyone tried.</p>
-<p><code>qou-fj8u</code> (the hook-length formula) is the same mis-tiering: tier B, but the corpus has
+<p><a href="../qou-fj8u/"><code>qou-fj8u</code></a> (the hook-length formula) is the same mis-tiering: tier B, but the corpus has
 <code>YoungDiagram</code>, <code>StandardYoungTableau</code>, branching and <code>upSum_eq</code> — it is tier-P work.</p>
 <p>This bean stays OPEN on <code>branching_two_one</code> alone.</p>
 <h2>Summary of Changes</h2>

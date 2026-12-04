@@ -1220,7 +1220,7 @@ content-verification gate, and <strong>its result is not reproducible across
 environments.</strong> Two agents verifying the <em>same corpus commit</em> legitimately
 disagreed today.</p>
 <h2>Measured</h2>
-<p>Both on clean <code>origin/main</code> @ <code>455013fcf5</code>, same machine, same session:</p>
+<p>Both on clean <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/455013fcf5"><code>455013fcf5</code></a>, same machine, same session:</p>
 <table>
 <thead>
 <tr>
@@ -1234,13 +1234,13 @@ disagreed today.</p>
 <tr>
 <td>main checkout</td>
 <td><code>/home/user/folio-assistant</code></td>
-<td><code>e1030e8</code> (platform #70)</td>
+<td><a href="https://github.com/litlfred/qou/commit/e1030e8"><code>e1030e8</code></a> (platform <a href="https://github.com/litlfred/qou/issues/70">#70</a>)</td>
 <td><strong><code>✓ Valid — 10 issue(s)</code></strong></td>
 </tr>
 <tr>
 <td>agent worktrees</td>
 <td><code>.claude/worktrees/folio-assistant</code></td>
-<td><code>e3c2d6b</code> (platform #73)</td>
+<td><a href="https://github.com/litlfred/qou/commit/e3c2d6b"><code>e3c2d6b</code></a> (platform <a href="https://github.com/litlfred/qou/issues/73">#73</a>)</td>
 <td><strong><code>✓ Valid — 29 issue(s)</code></strong></td>
 </tr>
 </tbody>
@@ -1249,7 +1249,7 @@ disagreed today.</p>
 platform PRs.</p>
 <h2>Cause</h2>
 <p><code>content/pipeline/</code> and the Zod schemas live in the separate
-<code>litlfred/folio-assistant</code> repo (the <code>miga</code> migration). <code>folio-assistant/</code> in
+<code>litlfred/folio-assistant</code> repo (the <a href="../miga/"><code>miga</code></a> migration). <code>folio-assistant/</code> in
 this tree is a <strong>symlink</strong> to a sibling clone created by
 <a href="../scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>,
 which clones the <strong>default branch with no ref, tag or commit pin</strong>:</p>
@@ -1300,15 +1300,15 @@ A bare issue count is not a claim anyone else can check.</p>
 <hr>
 <h2>RESOLVED 2026-08-08 — the platform is pinned</h2>
 <p><code>.folio-assistant-pin</code> now carries the platform SHA, and
-<code>scripts/setup-folio-assistant.sh</code> defaults its <code>REF</code> to that file instead of
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> defaults its <code>REF</code> to that file instead of
 <code>main</code>. <code>FOLIO_ASSISTANT_REF</code> still overrides for testing. Bumping the platform
 is a reviewable one-line commit; the pin file asks for before/after issue counts
 in the bump message, so a checker behaviour change gets seen rather than absorbed.</p>
-<p>Pinned at <code>e1030e83b6be3605e2a08b5e19a35e20c6d6d2a7</code>.</p>
+<p>Pinned at <a href="https://github.com/litlfred/qou/commit/e1030e83b6be3605e2a08b5e19a35e20c6d6d2a7"><code>e1030e83b6be3605e2a08b5e19a35e20c6d6d2a7</code></a>.</p>
 <p><strong>A third variance axis, found while doing this.</strong> The bean framed the problem as
-platform-only. It is not. Against the <em>same</em> platform <code>e1030e8</code>, the corpus moved
+platform-only. It is not. Against the <em>same</em> platform <a href="https://github.com/litlfred/qou/commit/e1030e8"><code>e1030e8</code></a>, the corpus moved
 too: <code>run-validate</code> reported <strong>10</strong> issues earlier in the session and <strong>4</strong> now,
-because #4786 ("fix every cross-reference warning") landed in between. So a bare
+because <a href="https://github.com/litlfred/qou/issues/4786">#4786</a> ("fix every cross-reference warning") landed in between. So a bare
 quoted count is under-determined by <em>both</em> inputs. The pin fixes one axis; the
 other is fixed by quoting the corpus commit alongside the number, which
 <code>run-validate</code> does not print. Small follow-up if it recurs.</p>

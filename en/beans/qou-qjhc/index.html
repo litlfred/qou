@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T08:42:32Z">2026-09-07 08:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:40Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>OPENED 2026-09-07 on branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code> (PR #6898), as the
+<p>OPENED 2026-09-07 on branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code> (<a href="https://github.com/litlfred/qou/pull/6898">PR #6898</a>), as the
 honest exit from formalising the Ptolemy variety. <code>PtolemyTwist.lean</code> is sorry-free and
 EXIT 0; this is what it deliberately does NOT prove.</p>
 <h2>THE GAP, precisely</h2>
@@ -1235,7 +1235,7 @@ EXIT 0; this is what it deliberately does NOT prove.</p>
 <li><strong>Relative leg (measured, and now in Lean).</strong> Negating the obstruction cocycle acts on
 snappy's Ptolemy equations as <code>u -> u^2</code>, the nontrivial automorphism of <code>mu_3</code>.
 Measured on L6a4 classes 1/2/3 in
-<code>computations/ptolemy/ptolemy_duality_galois_check.py</code>; formalised as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_galois_check.py"><code>computations/ptolemy/ptolemy_duality_galois_check.py</code></a>; formalised as
 <code>PtolemyTwist.isSolution_negSystem</code> / <code>isSolution_negSystem_iff</code> /
 <code>exists_isSolution_negSystem_iff</code>.</li>
 </ul>
@@ -1262,7 +1262,7 @@ checking it is the sigma-transport is the concrete task. It needs the decoration
 machinery formalised, which <code>PtolemyTwist.lean</code> deliberately does not build -- the file
 formalises the SHAPE of the equations, not the geometry that produces them.</p>
 <p>Cheap intermediate step, worth doing first: check the claim NUMERICALLY on class 1, whose
-four points are known exactly in <code>K = Q[T]/(f)</code> (see PR #6898 section A). Apply the
+four points are known exactly in <code>K = Q[T]/(f)</code> (see <a href="https://github.com/litlfred/qou/pull/6898">PR #6898</a> section A). Apply the
 duality involution to the recovered representation, recompute its Ptolemy coordinates,
 and compare against <code>sigma</code> applied to the original coordinates. That is a measurement,
 not a proof, but it would say whether the identification is even true before anyone
@@ -1280,7 +1280,7 @@ degree 4 over Q</strong> (<code>f</code> splits over <code>K</code>) and <strong
 <code>K</code>). So both primitive cube roots of unity are IN the field the point is defined over,
 and the crossing can be tested by pure substitution -- hold the equations fixed, vary
 which cube root is plugged in.</p>
-<p><strong>Result</strong> (<code>computations/ptolemy/ptolemy_galois_point_transport.py</code>, exact, no floats):</p>
+<p><strong>Result</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_galois_point_transport.py"><code>computations/ptolemy/ptolemy_galois_point_transport.py</code></a>, exact, no floats):</p>
 <pre><code>            u = u_1     u = u_2
   P^c         9/34        0/34
   P^-c        0/34        9/34
@@ -1334,7 +1334,7 @@ the DUAL BASIS (<code>w_i^T v_j = delta_ij</code>), so <code>{g^{-T}}_k</code> s
 <p><strong>It needs a <code>w0</code> twist to even be defined.</strong>  <code>g^{-T}</code> maps upper-unipotent <code>N</code> to
 LOWER-unipotent, so <code>g^{-T}N</code> is not a coset of <code>G/N</code>.  The map is <code>g -> g^{-T} w0</code>,
 giving <code>{g}_k -> ({g}_{n-k})^perp</code> in increasing order.</p>
-<h3>Measured (<code>computations/ptolemy/ptolemy_duality_index_map_probe.py</code>)</h3>
+<h3>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_index_map_probe.py"><code>computations/ptolemy/ptolemy_duality_index_map_probe.py</code></a>)</h3>
 <p>Both assignments computed on generic decorations over Q, intersecting the |ratio| = 1
 index pairs across SIX independent decorations.  Ten indices get a unique surviving
 partner, the map is an involution, and all ten obey one rule:</p>
@@ -1360,7 +1360,7 @@ is NOT "t_i -> n - t_i restricted somehow" -- it agrees with it on the interior 
 {1,2} and DISAGREES on the boundary values {0,3}, where it is the identity rather than
 the swap 0 &#x3C;-> 3.  Do not describe the result as a complementation.</p>
 <h3>Also settled this pass: Gal(K/Q) explicitly</h3>
-<p><code>computations/ptolemy/ptolemy_class1_galois_group.py</code> computes sigma by reducing to a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_class1_galois_group.py"><code>computations/ptolemy/ptolemy_class1_galois_group.py</code></a> computes sigma by reducing to a
 QUADRATIC over Q(zeta_3) instead of a quartic over Q (since [K:Q(u)] = 2 and {1,T} is a
 Q(u)-basis).  The quartic system did not finish; the quadratic route does, in seconds.
 Two automorphisms invert zeta_3, both verified EXACTLY (<code>f(sigma T) = 0 mod f</code>):</p>
@@ -1408,7 +1408,7 @@ partner among the coordinates.</p>
 kernel dimension 122, and <strong>every</strong> kernel vector has <code>A</code> vanishing identically on
 decorations -- relations among the <code>c_t</code> in disguise, not formulas for <code>c*</code>.</li>
 </ol>
-<p>Producer: <code>computations/ptolemy/ptolemy_duality_1110_not_rational_probe.py</code>.</p>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_1110_not_rational_probe.py"><code>computations/ptolemy/ptolemy_duality_1110_not_rational_probe.py</code></a>.</p>
 <h3>Validity gate (an earlier version of this was invalid)</h3>
 <p>A decoration is by <strong>SL(3) cosets</strong>.  The first run sampled arbitrary invertible
 matrices; with <code>det != 1</code> the <code>c_t</code> are not Ptolemy coordinates and the verdict is about
@@ -1463,7 +1463,7 @@ coordinate, <code>det(x,y,z) = c_0111</code>, and two entries vanish for free (<
                         [c_0120, 0,      c_0021]]
 </code></pre>
 <p><strong>Confirmed 300/300, 0 refutations</strong>, on SL(3) decorations with GGZ (5.2) gated at 0/100.
-Producer: <code>computations/ptolemy/ptolemy_duality_1110_plucker_identity.py</code>.</p>
+Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_1110_plucker_identity.py"><code>computations/ptolemy/ptolemy_duality_1110_plucker_identity.py</code></a>.</p>
 <p>Nothing is fitted: the identity is written down from the Plucker pairing and then checked.
 No hypothesis class searched, no coefficient solved for, no object chosen for matching.</p>
 <h3>🛑 This CORRECTS the third pass</h3>
@@ -1496,7 +1496,7 @@ from this one.</p>
 <p>With sigma explicit (pass 2) and duality's index map explicit (pass 3/4), the two maps are
 directly comparable for the first time.  On {2,1,0,0} coordinates duality is the
 relabelling <code>pi</code>, so agreement would mean <code>sigma(x_t) = x_{pi(t)}</code> up to gauge.</p>
-<p>Measured (<code>computations/ptolemy/ptolemy_duality_vs_sigma_comparison.py</code>), same for both
+<p>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_vs_sigma_comparison.py"><code>computations/ptolemy/ptolemy_duality_vs_sigma_comparison.py</code></a>), same for both
 sigma:</p>
 <pre><code>c_1002_5, c_2001_5   ratio exactly 1
 c_1002_1, c_2001_1   ratio not a root of unity
@@ -1525,7 +1525,7 @@ vertex-incidence data, not pulled here.</p>
 <p>Not closed, and specifically not closed as refuted.  Next step is the coboundary test
 above, which is a bounded piece of work: pull the vertex incidences from snappy, set up
 the multiplicative linear system, solve.</p>
-<p>Claimed 2026-09-07 by claude/stalled-agents-em-linking-jilmbv (takeover of the #7094 session, which ended after opening #7092). Child task qou-zmat runs the coboundary test.</p>
+<p>Claimed 2026-09-07 by claude/stalled-agents-em-linking-jilmbv (takeover of the <a href="https://github.com/litlfred/qou/issues/7094">#7094</a> session, which ended after opening <a href="https://github.com/litlfred/qou/issues/7092">#7092</a>). Child task <a href="../qou-zmat/">qou-zmat</a> runs the coboundary test.</p>
 <h2>UPDATE 2026-09-07 (sixth pass) — RETRACTED: the coboundary test was NOT blocked at the data</h2>
 <blockquote>
 <p><strong>RETRACTED 2026-09-13.</strong>  The headline below is false twice over.  The test never
@@ -1537,7 +1537,7 @@ because the negative under it is reusable: <strong>0 of the 112 identifications 
 coordinates the recorded file already knows</strong>, so nothing propagated along them can be
 cross-checked.</p>
 </blockquote>
-<p>Issue #7092 asks the falsifiable question: is the duality/sigma ratio a COBOUNDARY?
+<p><a href="https://github.com/litlfred/qou/issues/7092">Issue #7092</a> asks the falsifiable question: is the duality/sigma ratio a COBOUNDARY?
 snappy supplies exactly the right object -- <code>_ptolemy_equations_action_by_decoration_change(3)</code>
 is a <strong>128 x 6</strong> exponent matrix (3 cusps x 2 diagonal entries), so the gauge is
 <code>c_p -> prod_k z_k^{M[p][k]} c_p</code>, and the test needs <strong>no unknowns at all</strong>: any integer
@@ -1576,9 +1576,9 @@ is short: ratio vector, integer left-kernel of the 128 x 6 matrix, check
 a statement about the recorded artifact.</p>
 <hr>
 <hr>
-<h2>UPDATE 2026-09-11 (sixth pass) — the COBOUNDARY TEST ran (#7092): YES for sigma_b, NO for sigma_a</h2>
-<p>Probe <code>computations/ptolemy/ptolemy_duality_sigma_coboundary_test.py</code> (+ witness alongside),
-PR #7183, exact in <code>K = Q[T]/(f)</code>, decided by the Z-KERNEL of the gauge exponent lattice
+<h2>UPDATE 2026-09-11 (sixth pass) — the COBOUNDARY TEST ran (<a href="https://github.com/litlfred/qou/issues/7092">#7092</a>): YES for sigma_b, NO for sigma_a</h2>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_sigma_coboundary_test.py"><code>computations/ptolemy/ptolemy_duality_sigma_coboundary_test.py</code></a> (+ witness alongside),
+<a href="https://github.com/litlfred/qou/pull/7183">PR #7183</a>, exact in <code>K = Q[T]/(f)</code>, decided by the Z-KERNEL of the gauge exponent lattice
 (unimodular column reduction; a Q-basis scaled to integers would only span a finite-index
 sublattice and could miss a root-of-unity obstruction).  Inputs re-confirmed against snappy
 3.3.2: same triangulation as the corpus point (isosig <code>ivLAPQccddfghghhoooaaaooo</code>, the 26
@@ -1648,7 +1648,7 @@ identification would have to name.  Rule 13a: not closed.</p>
 <hr>
 <hr>
 <h2>UPDATE 2026-09-13 — the falsifiable form is ANSWERED; the bean stays open</h2>
-<p><strong>A sibling answered issue #7092</strong> (main `f7fee734c3`, session
+<p><strong>A sibling answered <a href="https://github.com/litlfred/qou/issues/7092">issue #7092</a></strong> (main `f7fee734c3`, session
 `01CwN2Uy1xo99iLdJgrcKYbY`), on the exact L6a4 class-1 point over
 K = Q[T]/(f), by the Z-kernel of the gauge exponent lattice — exactly in K, no
 floats, no tolerances, no fitting:</p>
@@ -1719,7 +1719,7 @@ confirmation of the sibling's result through different data.</li>
 an identity of maps on the variety.</p>
 <hr>
 <h2>UPDATE 2026-09-13b — the SL(3)-lift obstruction is a CLASS, and it is NOT the mu_3 twist</h2>
-<p>Branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code>, PR #7273. Attacks the map-level gap
+<p>Branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code>, <a href="https://github.com/litlfred/qou/pull/7273">PR #7273</a>. Attacks the map-level gap
 through the SL(3)-lift obstruction the sixth pass recorded.</p>
 <p><strong>Step 1 — it is a well-defined class, not a value at one lattice vector.</strong> The sixth
 pass rules out the lift because <code>w := r(3 e_0)</code> is not a cube in K. A different <code>e_0</code>
@@ -1749,7 +1749,7 @@ trivial and the three candidates become indistinguishable. Controlled both ways:
 <code>(2+T)^3</code> must be RECOGNISED (survives all 40 primes) and <code>(2+T)^3 * u</code> must be REFUTED
 (it is) — a test that can only answer "not a cube" is indistinguishable from a broken
 one, and all four verdicts are of that form.</p>
-<p>Probe <code>computations/ptolemy/ptolemy_sl3_lift_obstruction_class.py</code>.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_sl3_lift_obstruction_class.py"><code>computations/ptolemy/ptolemy_sl3_lift_obstruction_class.py</code></a>.</p>
 <p><strong>A wrong turn of mine, recorded.</strong> The first version gated a Groebner decision behind a
 norm test. <code>N(u) = 1</code> is a rational cube, so the norm test is inconclusive for <code>u</code> by
 construction, and the Groebner over Q on a quartic with coefficients up to 2.5e13 did not
@@ -1765,7 +1765,7 @@ and that must be <em>derived</em>, not searched: picking a generator because it 
 selection against the target and is barred by the NO-FITTING directive.</p>
 <hr>
 <h2>UPDATE 2026-09-13c — the obstruction class lives in Q(sqrt(-15)), a PROPER subfield of the trace field</h2>
-<p>Branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code>, PR #7273. Locates the class from
+<p>Branch <code>claude/8-fold-way-qou-derivation-qj9uzv</code>, <a href="https://github.com/litlfred/qou/pull/7273">PR #7273</a>. Locates the class from
 update 2026-09-13b. Derived from the Galois data the witness already records — no
 candidate matching, per NO-FITTING.</p>
 <p><strong>The three quadratic subfields</strong>, from <code>s = T + sigma(T)</code> and its quadratic minimal
@@ -1796,7 +1796,7 @@ probe tested membership in <code>Q(zeta_3)</code> alone, found it fails, and con
 does not apply"</em> — scoped to one subfield, stated as though general. The guard stopped the
 run correctly; the sentence around it over-generalised. Three subfields exist and w is in
 one of them.</p>
-<p>Probe <code>computations/ptolemy/ptolemy_obstruction_class_subfield.py</code> (renamed from
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_obstruction_class_subfield.py"><code>computations/ptolemy/ptolemy_obstruction_class_subfield.py</code></a> (renamed from
 <code>..._eisenstein.py</code>, whose name asserted the wrong subfield).</p>
 <p><strong>Bean stays open.</strong> Nothing here bears on whether <code>rho -> rho^{-T}</code> induces <code>sigma_b</code> as
 a map on the variety.</p>
@@ -1807,7 +1807,7 @@ of <code>Q(sqrt(-15))</code> is the next step, and it must stay derived.</p>
 <hr>
 <h2>UPDATE 2026-09-13d — the point-level fact is now a VARIETY-level one, and the roast's objection is split</h2>
 <p>The priority-1 next step of this bean ("test whether <code>sigma_b</code> is the duality map ON THE
-VARIETY, not at a point") has RUN.  <code>computations/ptolemy/ptolemy_duality_variety_level_orbit.py</code>,
+VARIETY, not at a point") has RUN.  <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_variety_level_orbit.py"><code>computations/ptolemy/ptolemy_duality_variety_level_orbit.py</code></a>,
 report <code>L6a4-c1-duality-variety-level.json</code>, exact in K throughout.</p>
 <h3>The lever: the orbit IS the variety, and that was not recorded before</h3>
 <p>Three facts already on main line up, and nobody had joined them:</p>
@@ -1818,13 +1818,13 @@ as a VARIABLE, mod p and in characteristic zero, <code>degrees_agree: true</code
 <li><code>f</code> is <strong>irreducible</strong> of degree 4 and the Ptolemy field equals the trace field with
 <code>span_dimension 4</code>, so <code>x</code> generates <code>K</code> (<code>L6a4-c1-irreducibility.json</code>,
 <code>L6a4-c1-trace-field.json</code>);</li>
-<li><code>Gal(K/Q) = Z/2 x Z/2</code> is <strong>abelian</strong> (#7092).</li>
+<li><code>Gal(K/Q) = Z/2 x Z/2</code> is <strong>abelian</strong> (<a href="https://github.com/litlfred/qou/issues/7092">#7092</a>).</li>
 </ul>
 <p>MEASURED here (G1/G2): the four conjugates are pairwise DISTINCT and each is a genuine
 variety point -- 0/32 GGZ (5.2) failures and 0/128 identification failures, each at its
 own cube root (<code>id</code>, <code>tau</code> at <code>u2</code>; <code>sigma_a</code>, <code>sigma_b</code> at <code>u1</code>).  Four distinct points
 inside a degree-4 zero-dimensional scheme leaves no room: <strong>the orbit is the whole
-variety, and the scheme is reduced.</strong>  This also closes <code>qou-47nf</code>'s caveat <em>"degree 4 is
+variety, and the scheme is reduced.</strong>  This also closes <a href="../qou-47nf/"><code>qou-47nf</code></a>'s caveat <em>"degree 4 is
 the mod-p count; over C it may differ"</em> -- the char-zero run answers it and the two are
 now joined.</p>
 <h3>The result</h3>
@@ -1837,10 +1837,10 @@ tau        NOT (91/122 fail)      coboundary, PGL3 only (0/122 fail)
 <p>Both columns constant down the orbit.  Guards: G3 measures that <strong>D IS Galois-equivariant</strong>
 -- <code>D(sigma x) = sigma(D x)</code> on 128/128 coordinates at all four points, which is the
 load-bearing leg and is checked rather than argued; G4 calibrates the identity row against
-#7092; G5 is the refutation control (the <code>sigma_a</code> column is NO everywhere, so the test
+<a href="https://github.com/litlfred/qou/issues/7092">#7092</a>; G5 is the refutation control (the <code>sigma_a</code> column is NO everywhere, so the test
 CAN fail).</p>
 <h3>The roast's objection, split three ways -- only one is answered</h3>
-<p><code>docs/audits/2026-09-07-takeover-fronts-roast.md:102-116</code> anticipated this move.  It makes
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-takeover-fronts-roast.md#L102"><code>docs/audits/2026-09-07-takeover-fronts-roast.md:102-116</code></a> anticipated this move.  It makes
 three points and this result touches ONE:</p>
 <ul>
 <li><strong>(A) pointwise vs universal closure — ANSWERED.</strong>  The sharp half is where the
@@ -1859,12 +1859,12 @@ gauge is agreement of the induced maps on representations.  <strong>The probe do
 establish that bijection and does not assume it.</strong></li>
 </ul>
 <p>Honest one-line form: <strong>every point of the L6a4 class-1 variety is self-dual up to
-Gal(K/Q), by one and the same element <code>sigma_b</code>.</strong>  Strictly stronger than #7092's single
+Gal(K/Q), by one and the same element <code>sigma_b</code>.</strong>  Strictly stronger than <a href="https://github.com/litlfred/qou/issues/7092">#7092</a>'s single
 point; strictly weaker than "D = sigma_b as maps"; silent on representations.</p>
 <h3>A cross-check that cost nothing</h3>
 <p><code>w = r(3 e_0)</code>, whose cube-root-ness decides the SL(3) lift, transports by Galois
 (<code>w(sigma x) = sigma(w x)</code>, verified) and takes exactly TWO values across the four points,
-constant on the cosets of <code>{1, sigma_a}</code>.  That reproduces PR #7273 section 4 -- <code>sigma_a</code>
+constant on the cosets of <code>{1, sigma_a}</code>.  That reproduces <a href="https://github.com/litlfred/qou/pull/7273">PR #7273</a> section 4 -- <code>sigma_a</code>
 fixes <code>w</code>, <code>w</code> lies in <code>Q(sqrt(-15))</code> -- from the orbit side, which shares no machinery
 with the subfield-descent route that found it.</p>
 <h3>Lean</h3>
@@ -1879,7 +1879,7 @@ numbers in the Lean.</p>
 <p>The first run read the verdict off <code>gauge is not None</code> from <code>coboundary_test</code>'s second
 return value.  That is a PROXY for a different fact: in the index-3 case the function
 returns <code>None</code> when <code>w</code> has no cube root in <code>K</code>, meaning <em>"the PGL(3) gauge element does
-not LIFT to SL(3)"</em>, NOT <em>"there is no gauge element"</em> -- the very distinction PR #7273
+not LIFT to SL(3)"</em>, NOT <em>"there is no gauge element"</em> -- the very distinction <a href="https://github.com/litlfred/qou/pull/7273">PR #7273</a>
 exists to draw.  The table printed <code>NOT a coboundary (0 of 122 kernel relations fail)</code>,
 self-contradictory on its face, and it was the G4 CALIBRATION row that failed, not the
 mathematics.  Same class as blindness-taxonomy rows 27-32: a structural proxy substituted
@@ -1894,7 +1894,7 @@ what would carry the variety-level identity across to representations.</p>
 <p>Pass 13d left three things open, of which (C) -- whether <code>rho -> rho^{-T}</code> INDUCES
 <code>sigma_b</code> on REPRESENTATIONS -- is this bean's actual subject.  It is now attacked
 directly, and the route goes AROUND the Ptolemy-to-representation gap rather than through
-it: <code>computations/ptolemy/ptolemy_duality_is_sigma_on_characters.py</code> never mentions gauge,
+it: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_is_sigma_on_characters.py"><code>computations/ptolemy/ptolemy_duality_is_sigma_on_characters.py</code></a> never mentions gauge,
 duality formulas or coboundaries.  It compares CHARACTERS.</p>
 <h3>The identity</h3>
 <p>If <code>rho^{-T} ~ sigma(rho)</code> as PGL(3) reps then <code>A sigma(rho(w)) A^-1 = lambda(w) rho(w)^-T</code>.
@@ -1946,7 +1946,7 @@ roast point (B) (two distinct rational self-maps can agree on an orbit) is untou
 <p>Obstruction class 2 was investigated.  <strong>No exact class-2 point exists in the repo</strong>, and
 three recorded solve routes each hit a measured wall -- msolve RUR > 3000 s; GB-only mod p</p>
 <blockquote>
-<p>2700 s producing 0 bytes; Singular full system > 5400 s (<code>qou-0y6l</code>) -- while the
+<p>2700 s producing 0 bytes; Singular full system > 5400 s (<a href="../qou-0y6l/"><code>qou-0y6l</code></a>) -- while the
 upstream <code>ptolemy.unhyperbolic.org</code> object returns <strong>403</strong> from this container (re-tested).
 So class-specificity is untouched.  Useful structural note: the whole blocker is ONE input
 file -- <code>ptolemy_duality_sigma_coboundary_test.py</code> is already class-parameterised, and the
@@ -1974,7 +1974,7 @@ irreducibility, no trace algebra, no word length.</p>
 <p><code>A rho_1(g) = lambda(g) rho(g)^{-T} A</code> is LINEAR in the nine entries of <code>A</code>; each
 <code>K</code>-element is four rationals, so 36 unknowns and 108 rational equations over three
 generators, nullspace exact over <code>Q</code>
-(<code>computations/ptolemy/ptolemy_duality_sigma_intertwiner.py</code>).</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_sigma_intertwiner.py"><code>computations/ptolemy/ptolemy_duality_sigma_intertwiner.py</code></a>).</p>
 <pre><code>id       nullspace dim 0    no intertwiner
 tau      nullspace dim 0    no intertwiner
 sigma_a  nullspace dim 0    no intertwiner
@@ -2006,7 +2006,7 @@ with <code>N</code> the scalars, a character twist is invisible projectively).</
 <h3>What is STILL open -- rule 13a keeps this bean open</h3>
 <ul>
 <li><strong>Other obstruction classes.</strong>  Class 2 is BLOCKED, not untried: no exact point exists in
-the repo and three solve routes have measured walls (<code>qou-0y6l</code>), with the upstream
+the repo and three solve routes have measured walls (<a href="../qou-0y6l/"><code>qou-0y6l</code></a>), with the upstream
 object 403 from this container.</li>
 <li><strong>Other manifolds.</strong>  Nothing here generalises; L6a4 only.</li>
 <li><strong>Duality as a map on a moduli space.</strong>  Roast point (B) -- two distinct rational
@@ -2060,7 +2060,7 @@ the same fact is what kills the coboundaries.</li>
 is invisible there"</em>.  True as stated and <strong>misleading</strong>: it implies a twist exists that
 PGL(3) does not see.  Corrected in <code>ptolemy_duality_sigma_intertwiner.py</code> (docstring, the
 mu_3 check — now reporting <code>lambda == 1</code> separately from <code>lambda^3 == 1</code> — and the verdict)
-and in its report; it also stands in commit <code>e7211e61b7</code> (immutable) and in the PR #7290
+and in its report; it also stands in commit <a href="https://github.com/litlfred/qou/commit/e7211e61b7"><code>e7211e61b7</code></a> (immutable) and in the <a href="https://github.com/litlfred/qou/pull/7290">PR #7290</a>
 comment, which a follow-up comment corrects.</p>
 <p><strong>The sharper point: both earlier passes already held the refutation and neither read it.</strong>
 13f reported only <code>lambda(g)^3 == 1</code>; stage 2's witness records
@@ -2195,7 +2195,7 @@ session, dominated by point-extraction plumbing.</p>
 <p>Recommendation (agent judgement): <strong>both, <code>m004</code> first</strong> — <code>m004</code> gives the reproduction
 check cheaply though its C₂ is a weak test of the transport; <code>5_2</code> is the sharper test and
 is the same ported code with a different input.</p>
-<p>Probe: <code>computations/ptolemy/ptolemy_second_manifold_cost.py</code>. Bean stays open under rule 13a.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_second_manifold_cost.py"><code>computations/ptolemy/ptolemy_second_manifold_cost.py</code></a>. Bean stays open under rule 13a.</p>
 <h2>2026-09-14 — the 5_2 wall was an algorithm choice, not the container</h2>
 <p><code>5_2</code> class 1 is EXTRACTED on a 16 GB container. The previous record — mine —
 said it needed a bigger machine on the strength of 7.9 GB RSS at 717 s. That
@@ -2208,7 +2208,7 @@ builds it.</p>
 from DEGREVLEX normal forms plus one small exact linear solve. Measured: deg-4
 component 14.9 s, deg-6 component 17.9 s, Singular RSS 15 MB (sampled).</p>
 <p>STRUCTURAL FINDING, and it constrains the arc: <code>5_2</code> class 1 has TWO genuine
-Galois orbits (degrees 4 and 6), where L6a4 class 1 has one. PR #7290 section 1
+Galois orbits (degrees 4 and 6), where L6a4 class 1 has one. <a href="https://github.com/litlfred/qou/pull/7290">PR #7290</a> section 1
 upgrades per-point to for-all-x by 'four distinct points in a degree-4
 zero-dimensional scheme leaves no room -- the orbit IS the whole variety'. That
 argument does NOT transfer to <code>5_2</code>: a per-point result upgrades only within one
@@ -2219,11 +2219,11 @@ h(T) before a point is written. NEITHER route verified its own output before.</p
 earlier note calling class 2 'a variable-count wall (27 vs 7)' was comparing
 L6a4 to m004, not class 1 to class 2, so it does not explain why class 1 is
 solved and class 2 is not.</p>
-<p>Branch claude/ptolemy-lex-free-stage2-2026-09-14; issue #7346. Bean stays OPEN
+<p>Branch claude/ptolemy-lex-free-stage2-2026-09-14; <a href="https://github.com/litlfred/qou/issues/7346">issue #7346</a>. Bean stays OPEN
 (rule 13a) -- the general duality identification is still a conjecture.</p>
 <h3>2026-09-14 — <code>5_2</code> class 1 answered, on BOTH orbits, and the test finally SELECTS</h3>
 <p>Three things landed, in dependency order.</p>
-<p><strong>1. The producer was discarding every Galois orbit but the first</strong> (<code>674c2b6307</code>).
+<p><strong>1. The producer was discarding every Galois orbit but the first</strong> (<a href="https://github.com/litlfred/qou/commit/674c2b6307"><code>674c2b6307</code></a>).
 <code>ptolemy_exact_point.py</code> printed <em>"the variety is NOT a single Galois orbit, so a
 per-point result does not upgrade to 'for all x' for free"</em> and then wrote
 <code>to_point_json(genuine[0])</code> into one file. Orbit 1 of <code>5_2</code> class 1 had no
@@ -2232,7 +2232,7 @@ a consumer could make. Each genuine orbit now gets its own point file plus a
 <code>provenance.orbit_index</code>; orbit 0 keeps the unsuffixed name, so no committed
 artifact moves.</p>
 <p><strong>2. <code>Aut(K/Q)</code> was the reason the duality probe could not run on <code>5_2</code></strong>
-(<code>350e00d152</code>). It solved <code>f(g(t)) = 0 mod f</code> for the <code>deg</code> coefficients of <code>g</code> —
+(<a href="https://github.com/litlfred/qou/commit/350e00d152"><code>350e00d152</code></a>). It solved <code>f(g(t)) = 0 mod f</code> for the <code>deg</code> coefficients of <code>g</code> —
 <code>deg</code> equations of degree <code>deg</code> in <code>deg</code> unknowns, a Groebner basis inside
 <code>sp.solve</code>. Two runs on the degree-4 orbit were killed at 25 and 40 minutes with no
 output past the header. Factoring <code>f</code> over <code>K</code> and reading the linear factors gives
@@ -2264,7 +2264,7 @@ there, so the <code>C_2</code> is not a quotient of a Galois group acting on all
 The orbit-0 upgrade route is unavailable on orbit 1 even though the conclusion
 looks the same.</li>
 </ul>
-<p>Audit: <code>docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md</code>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md"><code>docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md</code></a>
 sections 5a-5c.</p>
 <h3>2026-09-14 (later) — the duality sigma is IDENTIFIED: complex conjugation of K</h3>
 <p>The open item from this morning's entry ("which invariant distinguishes the
@@ -2316,11 +2316,11 @@ not have selected anything anyway.</li>
 <li><strong>The transport argument still does not reach orbit 1</strong> (K/Q not normal) --
 unchanged from this morning.</li>
 </ol>
-<p>Probe: <code>computations/ptolemy/ptolemy_duality_sigma_is_complex_conjugation.py</code>.
-Audit: <code>docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ptolemy/ptolemy_duality_sigma_is_complex_conjugation.py"><code>computations/ptolemy/ptolemy_duality_sigma_is_complex_conjugation.py</code></a>.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md"><code>docs/audits/2026-09-14-ptolemy-lex-free-stage2-and-the-l6a4-gb-wall.md</code></a>
 sections 5d-5e.</p>
 <h3>2026-09-14 (evening) — the MECHANISM, and why it cannot start from the Lagrangian</h3>
-<p>#7356 merged (46ba3c0243). Follow-up on branch
+<p><a href="https://github.com/litlfred/qou/issues/7356">#7356</a> merged (46ba3c0243). Follow-up on branch
 <code>claude/duality-sigma-hermitian-derivation-2026-09-14</code>.</p>
 <p><strong>The mechanism.</strong> The untwisted duality relation <code>A sigma(rho) A^-1 = rho^-T</code> is,
 after one line of rearrangement, <code>rho^T A sigma(rho) = A</code> -- i.e. exactly the
@@ -2374,7 +2374,7 @@ would attack first.</li>
 <li>Orbit 1 (not CM) still has no signature at 4 of its 6 embeddings; the probe
 asserts and aborts there rather than reporting one.</li>
 </ol>
-<p>Audit: <code>docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md"><code>docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md</code></a>.</p>
 <hr>
 <h2>🛑 CORRECTION 2026-09-14 — my "cheapest of the three gaps" call was wrong</h2>
 <p>This bean recommended <code>S^2 = id</code> for the QOU substrate antipode as <em>"the
@@ -2386,23 +2386,23 @@ carries no antipode condition at all, so <code>S</code> is free data and <code>S
 it is an owner decision about a central definition, not agent work.</p>
 <p>Machine-checked: <code>QOU/QuantumObservableUniverse/AntipodeIndependence.lean</code>
 (sorry-free, <code>lean</code>-direct exit 0) plus
-<code>scripts/lean-structure-field-law-audit.py</code>, which gives the identical verdict
-on both Lean carriers. Tracked as <code>qou-c64q</code>; write-up in
-<code>docs/audits/2026-09-14-antipode-is-free-data-s-squared-is-independent.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-field-law-audit.py"><code>scripts/lean-structure-field-law-audit.py</code></a>, which gives the identical verdict
+on both Lean carriers. Tracked as <a href="../qou-c64q/"><code>qou-c64q</code></a>; write-up in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-antipode-is-free-data-s-squared-is-independent.md"><code>docs/audits/2026-09-14-antipode-is-free-data-s-squared-is-independent.md</code></a>.</p>
 <p>Consequence for THIS bean: the intrinsic route to identifying the duality with
 complex conjugation (via <code>psi* = int_A . S(psi)</code> being an involution) is
 <strong>blocked on a definition the owner has not written</strong>, not on a proof. The
 archimedean signature argument of
-<code>docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md</code> is
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md"><code>docs/audits/2026-09-14-duality-sigma-is-conjugation-derivation.md</code></a> is
 unaffected and remains the live route.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Round 69 Formalization Progress (PR #8293)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Round 69 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8293">PR #8293</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.Eightfold.PointwiseAgreementOnReduced.apply_eq_iff_sub_mem_all_primes</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <code>9b139cda51963d9af6817b576a80c90bb2f74d00</code>, Commit 2 / Witness <code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code>, PR <code>litlfred/qou#8293</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/scale_mobius_adjoint_reduced_trefoil_probe.py</code>, <code>scriptHash: ae187b673714</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/9b139cda51963d9af6817b576a80c90bb2f74d00"><code>9b139cda51963d9af6817b576a80c90bb2f74d00</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/474ee8c61ef5b687f244b6a129aeb23ef9956372"><code>474ee8c61ef5b687f244b6a129aeb23ef9956372</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8293"><code>litlfred/qou#8293</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

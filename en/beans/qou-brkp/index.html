@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:40:00Z">2026-08-08 09:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T16:29:02Z">2026-11-24 16:29 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p>Commit <code>2bcbefee49</code> — <em>"fix(compute): raise dps before module-scope constants in
+<p>Commit <a href="https://github.com/litlfred/qou/commit/2bcbefee49"><code>2bcbefee49</code></a> — <em>"fix(compute): raise dps before module-scope constants in
 14 producers; make the gate position-aware"</em> — <strong>broke 2 of the 14 files it
 edited</strong>, and they have been unrunnable since 2026-08-07.</p>
 <p>The remediation inserted</p>
@@ -1240,15 +1240,15 @@ mp.dps = 50
 <p><code>SyntaxError: cannot assign to attribute here.</code> The instinct was right and the
 comment is correct; the insertion point was not.</p>
 <ul>
-<li><code>computations/option_e_multi_isotope_delta_lambda_probe_v3.py:74</code></li>
-<li><code>computations/tier_2_hyperbolic_bridge3_pslq.py:85</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/option_e_multi_isotope_delta_lambda_probe_v3.py#L74"><code>computations/option_e_multi_isotope_delta_lambda_probe_v3.py:74</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/tier_2_hyperbolic_bridge3_pslq.py#L85"><code>computations/tier_2_hyperbolic_bridge3_pslq.py:85</code></a></li>
 </ul>
 <p>Both fixed here — the raise moved above the assignment — and both now run to
 <code>exit 0</code>. This was safe to fix without owning the lane: the files could not
 execute at all, so there was no passing behaviour to perturb.</p>
 <h2>⚠ Why nothing noticed: the gate went silent on the files it broke</h2>
 <p>The same commit built a position-aware detector,
-<code>computations/mpf_import_time_dps_audit.py</code>. Its <code>scan_file</code> opened with</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/mpf_import_time_dps_audit.py"><code>computations/mpf_import_time_dps_audit.py</code></a>. Its <code>scan_file</code> opened with</p>
 <pre><code class="language-python">try:
     tree = ast.parse(path.read_text(encoding="utf-8"))
 except Exception:
@@ -1264,7 +1264,7 @@ file an <code>unreadable</code> one. Self-tested against a deliberately broken f
 returns "no findings" on input it could not process is worse than no checker,
 because it converts breakage into silence. Worth grepping the other audits for
 the same <code>except: return []</code> shape.</p>
-<p>Found incidentally by <code>scripts/probe-float64-guard.py</code> (bean <code>qou-f64g</code>), which
+<p>Found incidentally by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/probe-float64-guard.py"><code>scripts/probe-float64-guard.py</code></a> (bean <a href="../qou-f64g/"><code>qou-f64g</code></a>), which
 parses everything it scans and reports parse failures as findings.</p>
 <h2>The stale witness — and what the staleness is NOT</h2>
 <p><code>option-e-multi-isotope-delta-lambda-probe-v3.witness.json</code> was last computed
@@ -1301,10 +1301,10 @@ already set <code>mp.dps = 50</code> at line 107, so the working precision never
 changed; only two small literals were affected, and the computation is not
 sensitive to them at 1e-16.</li>
 <li><strong>Not the inputs.</strong> The three <code>chi-*-at-q0-50dps.witness.json</code> files it reads
-were touched once since, by <code>edbf6b3f32</code>, which added <strong>metadata only</strong> —
+were touched once since, by <a href="https://github.com/litlfred/qou/commit/edbf6b3f32"><code>edbf6b3f32</code></a>, which added <strong>metadata only</strong> —
 <code>q0Anchor</code>, <code>scriptFile</code>, <code>commitSha</code> — and changed no numbers.</li>
 </ol>
-<p>That leaves the other commit in the window, <code>4181efee6d</code> (<em>"repair the
+<p>That leaves the other commit in the window, <a href="https://github.com/litlfred/qou/commit/4181efee6d"><code>4181efee6d</code></a> (<em>"repair the
 migration-residue import/path breakage in 22 producers"</em>), which changed where
 this script looks for its inputs:</p>
 <pre><code>-    repo_root = Path(__file__).resolve().parent.parent.parent
@@ -1323,32 +1323,32 @@ because a witness that does not reproduce is worse than one that does, but
 the 1e-4 shift is unexplained and the conclusions drawn from the old numbers
 (<code>rel_error_pct</code>, the "best offset family" ranking) may move.</li>
 <li>Confirm or refute the pre-split-path hypothesis above.</li>
-<li>Check the other 12 files from <code>2bcbefee49</code> — they parse, but "parses" is not
+<li>Check the other 12 files from <a href="https://github.com/litlfred/qou/commit/2bcbefee49"><code>2bcbefee49</code></a> — they parse, but "parses" is not
 "the raise landed in the right place". The now-fixed audit will say.</li>
 <li>Grep the other audits for <code>except: return []</code> on parse.</li>
 </ol>
 <h2>Refs</h2>
 <ul>
-<li><code>2bcbefee49</code> (the breaking commit), <code>4181efee6d</code>, <code>edbf6b3f32</code></li>
-<li><code>qou-f64g</code> (the float64 guard that surfaced this), <code>j0th</code>, <code>qou-gqt5</code>,
-<code>qou-ny4j</code>, <code>qou-t0rf</code></li>
+<li><a href="https://github.com/litlfred/qou/commit/2bcbefee49"><code>2bcbefee49</code></a> (the breaking commit), <a href="https://github.com/litlfred/qou/commit/4181efee6d"><code>4181efee6d</code></a>, <a href="https://github.com/litlfred/qou/commit/edbf6b3f32"><code>edbf6b3f32</code></a></li>
+<li><a href="../qou-f64g/"><code>qou-f64g</code></a> (the float64 guard that surfaced this), <a href="../j0th/"><code>j0th</code></a>, <a href="../qou-gqt5/"><code>qou-gqt5</code></a>,
+<a href="../qou-ny4j/"><code>qou-ny4j</code></a>, <a href="../qou-t0rf/"><code>qou-t0rf</code></a></li>
 </ul>
 <hr>
-<h2>2026-08-08 — cross-reference: this is an instance of <code>qou-w3dm</code>, plus what it adds</h2>
-<p><code>qou-w3dm</code> landed on main at 07:40Z, from a sibling's #4513 prepare-merge gate:
+<h2>2026-08-08 — cross-reference: this is an instance of <a href="../qou-w3dm/"><code>qou-w3dm</code></a>, plus what it adds</h2>
+<p><a href="../qou-w3dm/"><code>qou-w3dm</code></a> landed on main at 07:40Z, from a sibling's <a href="https://github.com/litlfred/qou/issues/4513">#4513</a> prepare-merge gate:
 <strong>508 of 2749 witnesses (18%) carry a drifted <code>scriptHash</code>.</strong> Witness staleness
 is a main-side <em>class</em>, not a one-off, and this bean is an instance of it. Do not
 work them separately without checking there.</p>
-<p><strong>What this instance adds that the class scan cannot see.</strong> <code>qou-w3dm</code> detects
+<p><strong>What this instance adds that the class scan cannot see.</strong> <a href="../qou-w3dm/"><code>qou-w3dm</code></a> detects
 drift by comparing <code>sha256(producer)[:12]</code> against the recorded <code>scriptHash</code> — a
 purely static check. It would flag these two files as drifted, but it could not
 tell you the more serious thing: <strong>the producers could not run at all</strong>, so the
 drift was not merely un-refreshed, it was un-refreshable. A scriptHash scan and
 a "does it parse" scan are different instruments, and this pair needed the
-second. Worth adding a parse check to the <code>qou-w3dm</code> sweep — it is one line and
+second. Worth adding a parse check to the <a href="../qou-w3dm/"><code>qou-w3dm</code></a> sweep — it is one line and
 it separates "stale" from "impossible".</p>
 <p><strong>And a provenance correction that lands on this bean's evidence.</strong> Commit
-<code>5ec185ed14</code> (main, 07:27Z) repaired five <code>chi-*</code> <code>scriptFile</code> claims: they
+<a href="https://github.com/litlfred/qou/commit/5ec185ed14"><code>5ec185ed14</code></a> (main, 07:27Z) repaired five <code>chi-*</code> <code>scriptFile</code> claims: they
 recorded <code>delta_lambda_empirical_tabulation.py</code> and the real producers are
 <code>per_irrep_pole_deuteron_h6.py</code> / <code>per_irrep_pole_atom.py</code>. Zero numeric lines
 changed.</p>
@@ -1378,7 +1378,7 @@ significant figure (1e-4). Since 2026-08-23 the live value differs from both by
 <p>Witness history is exactly two commits:
 2c68d7f34a  2026-08-10 19:24:58Z  -> 0.38835720735922143663...
 a0ee2ac5e9  2026-08-23             -> 0.57517224391777187082...
-(fix(qou-fl9i): regenerate 563 witnesses)</p>
+(fix(<a href="../qou-fl9i/">qou-fl9i</a>): regenerate 563 witnesses)</p>
 <h3>Item 2: the pre-split-path hypothesis is MOOT, and still untestable here</h3>
 <p>Untestable, as the bean says: <code>folio-assistant/</code> is a symlink to the platform
 repo and has no <code>computations/</code>, so the pre-split input location does not exist
@@ -1405,7 +1405,7 @@ numbers, same quantity, different consumer: either one underlying quantity moved
 corpus-wide, or it is a coincidence. Not settled here, and worth someone's time.</p>
 <h3>What DID change, and why it does not explain the size</h3>
 <p>Between the two witness commits the producer changed exactly once,
-<code>34b2a75d43</code> (fix(qou-fl9i): raise 822 sub-canonical mp.dps sites):</p>
+<a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a> (fix(<a href="../qou-fl9i/">qou-fl9i</a>): raise 822 sub-canonical mp.dps sites):</p>
 <pre><code>-    mp.dps = 50
 +    set_compute_dps()
 +import _path_bridge
@@ -1413,7 +1413,7 @@ corpus-wide, or it is a coincidence. Not settled here, and worth someone's time.
 </code></pre>
 <p>That is the whole diff. <code>set_compute_dps()</code> resolves to 70 dps in this tree, so
 the change is 50 -> 70.</p>
-<p><strong>A 50 -> 70 dps raise cannot move a value by 48%.</strong> So <code>qou-fl9i</code> is the
+<p><strong>A 50 -> 70 dps raise cannot move a value by 48%.</strong> So <a href="../qou-fl9i/"><code>qou-fl9i</code></a> is the
 OCCASION of the regeneration -- it is the commit that re-ran the producer -- and
 I have NOT established the MECHANISM. Stating that as an open negative rather
 than dressing the occasion up as a cause.</p>
@@ -1426,14 +1426,14 @@ ones (a producer had written siblings, per the AGENTS.md sibling-witness
 hazard);</li>
 <li>the 0.388 value was itself wrong and 0.575 is the correction -- which is
 what commit aeb31dfb41 the same day, "the tr_M-atom expectations were one
-stale snapshot, not three drifts" (qou-r9dv), asserts about a related
+stale snapshot, not three drifts" (<a href="../qou-r9dv/">qou-r9dv</a>), asserts about a related
 quantity.</li>
 </ul>
 <p>The third is the one I would test first: it would make item 1 answer itself.</p>
 <h3>Bearing on item 1</h3>
 <p>Item 1 asks which tr_M is right. It cannot be answered against the pair the bean
 names, because neither is live. Re-scoped, the question is whether 0.5751722439...
-is correct, and <code>qou-r9dv</code> may already have answered it for the same quantity.
+is correct, and <a href="../qou-r9dv/"><code>qou-r9dv</code></a> may already have answered it for the same quantity.
 Still an owner call, but a smaller one than the bean implies -- and it should be
 asked about the LIVE number.</p>
 <hr>
@@ -1450,8 +1450,8 @@ Its line 129 is <code>"tr_M": mpf(tr_M_data["tr_M_at_q0"])</code> — the field 
 verbatim out of <code>chi-&#x3C;atom>-at-q0-50dps.witness.json</code>. Asserted live for all
 three atoms (checks <code>copy/*</code>). So the option_e move <strong>is</strong> the chi witness's
 move, picked up with a 13-day lag: option_e last ran <code>2026-08-09T00:41</code>, next
-ran <code>2026-08-23T09:15</code> in the 563-witness sweep <code>a0ee2ac5e9</code>.</p>
-<p>The chi witness moved in <strong><code>7e4d1aa6d0</code></strong> (2026-08-10 18:22:42, computed
+ran <code>2026-08-23T09:15</code> in the 563-witness sweep <a href="https://github.com/litlfred/qou/commit/a0ee2ac5e9"><code>a0ee2ac5e9</code></a>.</p>
+<p>The chi witness moved in <strong><a href="https://github.com/litlfred/qou/commit/7e4d1aa6d0"><code>7e4d1aa6d0</code></a></strong> (2026-08-10 18:22:42, computed
 18:20:37):</p>
 <pre><code>0.38835714119779098941...  ->  0.57517224391777187082...   +48.1039 %
 </code></pre>
@@ -1477,8 +1477,8 @@ ran <code>2026-08-23T09:15</code> in the 563-witness sweep <code>a0ee2ac5e9</cod
 </tr>
 <tr>
 <td><code>scriptHash</code></td>
-<td><code>c36a8a393fcd</code></td>
-<td><code>c36a8a393fcd</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/c36a8a393fcd"><code>c36a8a393fcd</code></a></td>
+<td><a href="https://github.com/litlfred/qou/commit/c36a8a393fcd"><code>c36a8a393fcd</code></a></td>
 </tr>
 <tr>
 <td><code>scriptCommitSha</code>, <code>q0Anchor</code> (proton), <code>q0Value</code>, <code>dps</code> (50), <code>engineVersion</code></td>
@@ -1487,7 +1487,7 @@ ran <code>2026-08-23T09:15</code> in the 563-witness sweep <code>a0ee2ac5e9</cod
 </tr>
 </tbody>
 </table>
-<p>The proximate trigger is one line in a one-hop dependency: <strong><code>fcf629cf41</code>,
+<p>The proximate trigger is one line in a one-hop dependency: <strong><a href="https://github.com/litlfred/qou/commit/fcf629cf41"><code>fcf629cf41</code></a>,
 committed 18:20:04 — thirty-three seconds before the chi run</strong> — switched
 <code>_Y_LAMBDA_DEFAULT</code> in <code>tr_m_wenzl_bridge_mpfr.py</code> from
 <code>y-lambda-mpfr-witness.json</code> to <code>y-lambda-mpfr-proton-witness.json</code>. The new
@@ -1515,7 +1515,7 @@ Reading it was <em>uninformative</em>, not exculpatory. (For the record the Mark
 <code>z</code> in the y_λ tables is convention D on both sides today,
 <code>0.61268805…</code>/<code>0.61268803…</code>, so the conclusion happened to be right and the
 evidence for it was empty.)</li>
-<li><strong>"Convention D — refuted", on ordering.</strong> I wrote that <code>2c68d7f34a</code> "landed
+<li><strong>"Convention D — refuted", on ordering.</strong> I wrote that <a href="https://github.com/litlfred/qou/commit/2c68d7f34a"><code>2c68d7f34a</code></a> "landed
 19:24:58Z the SAME DAY, so the 0.38835 value was already computed from
 post-convention-D inputs." <code>19:24:58</code> is that commit's <strong>commit time</strong>; the
 option_e witness inside it was <strong>computed <code>2026-08-09T00:41</code></strong>, 42.7 hours
@@ -1564,9 +1564,9 @@ reproducible from the committed inputs.</p>
 <hr>
 <h2>Item 1 — ANSWERED, and it is NOT an owner call (2026-09-05)</h2>
 <p>The section above ended <em>"Still an owner call, but a smaller one than the bean
-implies"</em>, and pointed at <code>qou-r9dv</code>. <strong>I should have opened it. It answers the
+implies"</em>, and pointed at <a href="../qou-r9dv/"><code>qou-r9dv</code></a>. <strong>I should have opened it. It answers the
 question outright</strong>, and the corpus-grep discipline exists for exactly this.</p>
-<p><code>aeb31dfb41</code> (2026-08-23 17:57, <code>fix(qou-r9dv): the tr_M-atom expectations were one stale snapshot, not three drifts</code>) states that</p>
+<p><a href="https://github.com/litlfred/qou/commit/aeb31dfb41"><code>aeb31dfb41</code></a> (2026-08-23 17:57, <code>fix(qou-r9dv): the tr_M-atom expectations were one stale snapshot, not three drifts</code>) states that</p>
 <pre><code>tr_M^atom(q_0) = 0.5751722439177718708265353439861808891524943528928
 </code></pre>
 <p>is <strong>"confirmed by THREE independent methods, exact to every digit printed":</strong>
@@ -1581,18 +1581,18 @@ which agrees with the canonical string to <strong>30 significant digits</strong>
 same number.</p>
 <p><strong>So <code>0.5751722439…</code> is right, on four routes, and item 1 is closed as answered
 rather than escalated.</strong> Nothing here needs a decision.</p>
-<h3>One correction back to <code>qou-r9dv</code></h3>
-<p><code>aeb31dfb41</code> attributes the move to <em>"most probably the 2026-08-09 convention
+<h3>One correction back to <a href="../qou-r9dv/"><code>qou-r9dv</code></a></h3>
+<p><a href="https://github.com/litlfred/qou/commit/aeb31dfb41"><code>aeb31dfb41</code></a> attributes the move to <em>"most probably the 2026-08-09 convention
 C→D switch in <code>y_lambda_at</code>"</em> — correctly hedged, and now superseded by
-measurement. It was the <strong>2026-08-10</strong> <code>_Y_LAMBDA_DEFAULT</code> swap (<code>fcf629cf41</code>,
+measurement. It was the <strong>2026-08-10</strong> <code>_Y_LAMBDA_DEFAULT</code> swap (<a href="https://github.com/litlfred/qou/commit/fcf629cf41"><code>fcf629cf41</code></a>,
 18:20:04) landing on a y_λ table that had been <strong>regenerated the same day</strong>;
 and <code>y_lambda_at</code> is in any case <strong>anchor-neutral and cache-free</strong> (AGENTS.md,
 bean <code>qou-c1ya</code> — the gate-and-cache shape moved into the dead
-<code>_y_lambda_at_convention_C_HISTORICAL</code>). What <code>qou-r9dv</code> got right, and got
+<code>_y_lambda_at_convention_C_HISTORICAL</code>). What <a href="../qou-r9dv/"><code>qou-r9dv</code></a> got right, and got
 right from three numbers moving <em>consistently</em> (<code>sqrt(0.388357 · 0.0077684) = 0.054927</code>), is that it was <strong>one</strong> upstream change rather than three drifts.
 This session names which one.</p>
 <h3>The four deferred hardcodes are labelled, not silently stale</h3>
-<p><code>aeb31dfb41</code> deliberately left four scripts carrying ~0.3884. Checked on
+<p><a href="https://github.com/litlfred/qou/commit/aeb31dfb41"><code>aeb31dfb41</code></a> deliberately left four scripts carrying ~0.3884. Checked on
 current <code>main</code>: all four now <strong>announce themselves</strong> —
 <code>gap_a3_overshoot_robustness_check.py:52</code> and
 <code>gap_a3_deuteron_A_D_overshoot.py:54</code> mark the value <code>CONVENTION C</code> and name
@@ -1605,9 +1605,9 @@ unlabelled live use. No action.</p>
 <h2>🛑 RETRACTION — item 1's closure above is WITHDRAWN (2026-09-05, same day)</h2>
 <p>The section <em>"Item 1 — ANSWERED, and it is NOT an owner call"</em> closed item 1 on
 four routes agreeing on <code>0.5751722439…</code>. <strong>Withdrawn.</strong> Full measurement and
-scope: bean <strong><code>qou-49vn</code></strong>.</p>
+scope: bean <strong><a href="../qou-49vn/"><code>qou-49vn</code></a></strong>.</p>
 <p><strong>The one thing that was never measured is the thing I asserted.</strong> The same
-entry, and PR #6861's body, both say <em>"re-running the chi producer today
+entry, and <a href="https://github.com/litlfred/qou/pull/6861">PR #6861</a>'s body, both say <em>"re-running the chi producer today
 reproduces them"</em>. I did not run it. When I did, an hour later:</p>
 <table>
 <thead>
@@ -1633,14 +1633,14 @@ script</em>, run today, gives <code>0.151968339204231607592665697751066141271240
 — agreeing with <code>--fresh</code> to 49 of 50 digits, and with the Hoefsmit+Wenzl
 bridge at 1e-51.</p>
 <p><strong>Three live routes give <code>0.152…</code>; only the cache gives <code>0.575…</code>.</strong></p>
-<p><strong>Why the closure was wrong in method, not just in fact.</strong> <code>qou-r9dv</code> /
-<code>aeb31dfb41</code> is dated <strong>2026-08-23</strong> and is a <em>baseline</em>. <code>d151898dd6</code>
+<p><strong>Why the closure was wrong in method, not just in fact.</strong> <a href="../qou-r9dv/"><code>qou-r9dv</code></a> /
+<a href="https://github.com/litlfred/qou/commit/aeb31dfb41"><code>aeb31dfb41</code></a> is dated <strong>2026-08-23</strong> and is a <em>baseline</em>. <a href="https://github.com/litlfred/qou/commit/d151898dd6"><code>d151898dd6</code></a>
 (2026-08-30, <em>"pin-specific numerical chi caches — 5/6 atoms certified 1 ppQ"</em>)
-and <code>41f517bf17</code> (2026-08-23, <em>"my own unblock turned a crash into silent cache
+and <a href="https://github.com/litlfred/qou/commit/41f517bf17"><code>41f517bf17</code></a> (2026-08-23, <em>"my own unblock turned a crash into silent cache
 poisoning — guarded"</em>) both landed on this exact cache afterwards. I closed a
 live question by quoting a stored number instead of re-deriving it — the
 BASELINE trap, committed in the same session in which I wrote five TRAPs into
-<code>compute-precision-auditor/MEMORY.md</code> warning about it.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/.claude/agent-memory/compute-precision-auditor/MEMORY.md"><code>compute-precision-auditor/MEMORY.md</code></a> warning about it.</p>
 <p><strong>What is NOT retracted.</strong> Item 2's mechanism stands: it is a measurement about
 the <strong>2026-08-10</strong> transition (a <strong>y_λ</strong> weight-table regeneration), and every
 figure in it is per-partition and internal to that pair of commits. The new
@@ -1648,23 +1648,23 @@ finding is a <strong>χ</strong> change at a <em>later</em> boundary and does no
 <code>trm_provenance_chain_probe</code> checks all still pass, because they compare the
 committed witness against the committed y_λ table — which is exactly why they
 did <strong>not</strong> catch this: <strong>the probe never re-runs the producer.</strong> That is a
-real gap in the probe and is named in <code>qou-49vn</code>.</p>
+real gap in the probe and is named in <a href="../qou-49vn/"><code>qou-49vn</code></a>.</p>
 <p><strong>Item 1 is once again OPEN</strong>, and is now a bigger question than the bean posed:
 not "which of two numbers", but whether the whole committed <code>chi-*-at-q0-50dps</code>
 family is cache-carried past two fixes written to distrust that cache. It still
-needs the Rust kernel restored before any verdict — see <code>qou-49vn</code> step 1.</p>
+needs the Rust kernel restored before any verdict — see <a href="../qou-49vn/"><code>qou-49vn</code></a> step 1.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8324, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8324">#8324</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
-<li><strong>Landed on <code>origin/main</code>:</strong> Both broken Aug-7 producers parse cleanly (<code>0</code> <code>SyntaxError</code>s across all <code>5,062</code> <code>computations/**/*.py</code>), all 6 NO-FLOAT64 gate parse-failure blind spots were fixed in <code>a663b4f8382</code>, <code>mpf_import_time_dps_audit.py --strict</code> is wired blocking and GREEN in <code>scripts/precision-gates.sh:73</code> (<code>13d3acb955e</code>), and item 2's 2026-08-10 <code>y_\lambda</code> regeneration mechanism is established (<code>0488e5dcd58</code>).</li>
-<li><strong>Surviving open sub-problem:</strong> Item 1 (<code>chi_at_q0_via_hoefsmit_mpfr.py</code> cached <code>0.575172...</code> vs <code>--fresh</code> / markov-peel / Wenzl <code>0.151968...</code> across the <code>chi-*-at-q0-50dps</code> witness family, paired with <code>qou-49vn</code>).</li>
+<li><strong>Landed on <code>origin/main</code>:</strong> Both broken Aug-7 producers parse cleanly (<code>0</code> <code>SyntaxError</code>s across all <code>5,062</code> <code>computations/**/*.py</code>), all 6 NO-FLOAT64 gate parse-failure blind spots were fixed in <a href="https://github.com/litlfred/qou/commit/a663b4f8382"><code>a663b4f8382</code></a>, <code>mpf_import_time_dps_audit.py --strict</code> is wired blocking and GREEN in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L73"><code>scripts/precision-gates.sh:73</code></a> (<a href="https://github.com/litlfred/qou/commit/13d3acb955e"><code>13d3acb955e</code></a>), and item 2's 2026-08-10 <code>y_\lambda</code> regeneration mechanism is established (<a href="https://github.com/litlfred/qou/commit/0488e5dcd58"><code>0488e5dcd58</code></a>).</li>
+<li><strong>Surviving open sub-problem:</strong> Item 1 (<code>chi_at_q0_via_hoefsmit_mpfr.py</code> cached <code>0.575172...</code> vs <code>--fresh</code> / markov-peel / Wenzl <code>0.151968...</code> across the <code>chi-*-at-q0-50dps</code> witness family, paired with <a href="../qou-49vn/"><code>qou-49vn</code></a>).</li>
 </ul>
-<h2>2026-11-24 — Resolved in PR #9371 (issue #9370)</h2>
+<h2>2026-11-24 — Resolved in <a href="https://github.com/litlfred/qou/pull/9371">PR #9371</a> (<a href="https://github.com/litlfred/qou/issues/9370">issue #9370</a>)</h2>
 <ul>
-<li>Upgraded <code>computations/chi_at_q0_via_hoefsmit_mpfr.py</code>, <code>computations/option_e_multi_isotope_delta_lambda_probe_v3.py</code>, and <code>computations/tier_2_hyperbolic_bridge3_pslq.py</code> to <code>80</code> dps working precision (<code>0</code> <code>probe-float64-guard</code> hits across all three; <code>M_E_MEV</code> routed via <code>codata_constants</code>; <code>option-e</code> raw <code>float64</code> fields reduced <code>1 -> 0</code>; <code>tier-2</code> stamped <code>q0Anchor: "independent"</code>).</li>
+<li>Upgraded <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_at_q0_via_hoefsmit_mpfr.py"><code>computations/chi_at_q0_via_hoefsmit_mpfr.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/option_e_multi_isotope_delta_lambda_probe_v3.py"><code>computations/option_e_multi_isotope_delta_lambda_probe_v3.py</code></a>, and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/tier_2_hyperbolic_bridge3_pslq.py"><code>computations/tier_2_hyperbolic_bridge3_pslq.py</code></a> to <code>80</code> dps working precision (<code>0</code> <code>probe-float64-guard</code> hits across all three; <code>M_E_MEV</code> routed via <code>codata_constants</code>; <code>option-e</code> raw <code>float64</code> fields reduced <code>1 -> 0</code>; <code>tier-2</code> stamped <code>q0Anchor: "independent"</code>).</li>
 <li>Regenerated <code>--fresh</code> 80-dps <code>chi-*-at-q0-50dps(-muon).witness.json</code> caches across <code>p, n, D, nn, pp, T, 3He</code> at both proton (<code>0.15196833920423160759...</code>) and muon (<code>0.15196834576094227586...</code>) anchors (plus refreshed <code>He-4</code> provenance stamps), regenerated <code>option-e-multi-isotope-delta-lambda-probe-v3.witness.json</code> and <code>tier-2-hyperbolic-bridge3-pslq.witness.json</code>, and verified <code>trm_provenance_chain_probe.py</code> (<code>14/14</code> pass) and <code>bar_pairing_binding_observable._self_test()</code> (<code>8/8</code> pass).</li>
 </ul>
 

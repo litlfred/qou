@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T13:43:56Z">2026-08-09 13:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:50Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ parameterised, and the isospin projectors live in the other two dimensions.</p>
 <h2>OPTION 3 IS DEAD -- killed by trace conjugation-invariance (owner's catch)</h2>
 <p>The owner asked whether rigid monoidality already says ordering should not
 matter. The proposition
-<code>mass-theory/prop-rigid-monoidal-structural-gap-invariance.md</code> claims something
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/prop-rigid-monoidal-structural-gap-invariance.md"><code>mass-theory/prop-rigid-monoidal-structural-gap-invariance.md</code></a> claims something
 NARROWER than that -- invariance under "any choice of operator-volume
 convention", not under ordering. But the stronger fact comes free from the trace
 axiom:</p>
@@ -1244,17 +1244,17 @@ restriction therefore reaches NO NEW VALUES. Option 3 (enlarge the reachable set
 by allowing non-monotone words) is refuted by derivation, not by measurement.
 Do not spend effort there.</p>
 <h3>And the ordering-dependence is NOT a trace defect</h3>
-<p>qou-c6gx recorded that B depends on the hard-coded <code>ordering = ['p']*Z+['n']*N</code>
+<p><a href="../qou-c6gx/">qou-c6gx</a> recorded that B depends on the hard-coded <code>ordering = ['p']*Z+['n']*N</code>
 (3He: ppn 6.7969 vs pnp 7.7794; 4He spread 2.27 MeV) and treated it as alarming.
 It is not a violation of trace invariance: <code>ppn</code> carries bond multiset {pp, pn}
 while <code>pnp</code> carries {pn, pn}. Different multisets => genuinely different links,
 NOT conjugates, so different traces are CORRECT.</p>
 <p>What it does show is that the CHAIN TOPOLOGY is not a well-defined function of a
 nucleus -- a nucleus has no ordering. The trace is doing its job; the INPUT is
-ill-posed. That is evidence against the chain as a nuclear model (qou-h7mh), not
+ill-posed. That is evidence against the chain as a nuclear model (<a href="../qou-h7mh/">qou-h7mh</a>), not
 evidence against the trace.</p>
 <h2>DEFECT FOUND: gram-matrix-dual.py is geometrically ill-posed</h2>
-<p><code>computations/gram-matrix-dual.py</code> computes G, G^-1 and the Frobenius dual
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/gram-matrix-dual.py"><code>computations/gram-matrix-dual.py</code></a> computes G, G^-1 and the Frobenius dual
 <code>K_dual = Sum_i c_i (G^-1)_ij b_j</code>. Two defects:</p>
 <p>(a) it uses the BILINEAR Gram <code>tr_M(b_i b_j)</code>, which is INDEFINITE --
 signature (5,1) under C, (4,1)+null under D. With an indefinite form G^-1
@@ -1262,9 +1262,9 @@ exists but ORTHOGONAL PROJECTION IS NOT WELL-DEFINED: you can project onto
 a null direction and get nonsense. So the Frobenius duals it produces may
 be geometrically meaningless as currently built.
 (b) it is on convention C (<code>z = 1.0/(q0**0.5 + qi**0.5)</code>, and in float64) via
-<code>pyhecke.gram</code> -- bean qou-wgta item 11.</p>
+<code>pyhecke.gram</code> -- bean <a href="../qou-wgta/">qou-wgta</a> item 11.</p>
 <p>BOTH are repaired by the same change: use the STAR form
-<code>S_ij = tr_M(b_i b_j*)</code> with <code>T_w* = T_{w^-1}</code> (qou-018h), which is positive
+<code>S_ij = tr_M(b_i b_j*)</code> with <code>T_w* = T_{w^-1}</code> (<a href="../qou-018h/">qou-018h</a>), which is positive
 semidefinite -- (6,0,0) under C, (5,0,1) under D with the only defect the
 row-cap null direction. Quotient by the radical and projection becomes valid.</p>
 <h2>THE LIVE PLAN</h2>
@@ -1302,11 +1302,11 @@ the shadow price from 1.</p>
 was violated repeatedly earlier in this session; do not repeat it here.</p>
 <hr>
 <h2><code>gram-matrix-dual.py</code> prints the convention-C FORMULA next to the convention-D VALUE (verified 2026-10-10)</h2>
-<p><code>computations/gram-matrix-dual.py:45</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/gram-matrix-dual.py#L45"><code>computations/gram-matrix-dual.py:45</code></a>:</p>
 <pre><code>print(f"z   = 1/(q^½+q^-½) = {z:.10f}")
 </code></pre>
 <p>and the <code>z</code> it formats is imported two lines up from <code>pyhecke.gram</code>, where
-(<code>tools/pyhecke/python/pyhecke/gram.py:199</code>):</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L199"><code>tools/pyhecke/python/pyhecke/gram.py:199</code></a>):</p>
 <pre><code>z = q0 ** 3 / (q0 ** 2 + 1)
 </code></pre>
 <p>That is <strong>convention D</strong>, canonical since the owner ruling of 2026-08-15. The label
@@ -1319,7 +1319,7 @@ repo</strong>, which key on the convention of a <em>binding</em> rather than on 
 format string. <code>convention-c-producer-audit.py</code> scans assignment targets and return
 forms; <code>convention-c-value-audit.py</code> evaluates bindings at sample points. A label in
 an f-string is neither. Candidate row for
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> — <em>the convention is in the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> — <em>the convention is in the
 PROSE, not in the arithmetic</em> — but it is one site, so measure the class first
 before claiming a row.</p>
 <p><strong>Not fixed here.</strong> It is a one-string change and it is arguably exemption 2 of
@@ -1331,18 +1331,18 @@ call, with the above as the whole basis.</p>
 <p>The title is about the <strong>colour-weight blocker</strong> and <code>gram-matrix-dual</code>'s
 ill-posedness, but the body's subject matter is nuclear binding, not colour. It
 carries <code>8f-colour</code>. Whether it belongs under <code>8f-mass</code> instead is a routing
-question for <code>qou-8lxd</code>, not a research question — recorded, not moved, since
+question for <a href="../qou-8lxd/"><code>qou-8lxd</code></a>, not a research question — recorded, not moved, since
 retagging someone else's bean mid-front is exactly the kind of tidying §🟥 ASK THE
 OWNER removed from standing authorisation.</p>
 <p>Provenance: cross-session read-only pre-read
 (<code>/mnt/project-files/eightfold/8f-colour-preread.md</code>); both the line-45 finding and
 the <code>pyhecke.gram.z</code> convention were re-verified on this branch rather than taken on
 trust.</p>
-<h2>Progress Update (Round 55 — PR #8185)</h2>
+<h2>Progress Update (Round 55 — <a href="https://github.com/litlfred/qou/pull/8185">PR #8185</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized non-vacuous Lean 4 theorems (<code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 6 static audits) in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ColourConjugationGMODeviationAndAsymmetry.lean</code> and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/colour_conjugation_gmo_deviation_and_asymmetry_probe.py</code> and 2-commit stamped witness <code>computations/probes/colour-conjugation-gmo-deviation-and-asymmetry.witness.json</code> (<code>scriptCommitSha: dc490df3193b70802e4608a98cc9402380f4dbcd</code>, <code>HEAD: ea791bb906663eb37105b3486abd6e07818699ed</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Opened <code>litlfred/qou#8185</code> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened <a href="https://github.com/litlfred/qou/issues/8185"><code>litlfred/qou#8185</code></a> (status kept at <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T12:19:32Z">2026-09-12 12:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T20:54:12Z">2026-11-23 20:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>The finding (2026-09-12, PR #7208)</h2>
-<p><code>folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean</code>
+<h2>The finding (2026-09-12, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean"><code>folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean</code></a>
 carried, until this PR:</p>
 <pre><code class="language-lean">structure BringSurfaceSmoothness where
   transverse : Prop
@@ -1261,17 +1261,17 @@ no Bring surface, no <code>ℙ⁴</code>, no Jacobian. The honest dispositions u
 <code>.ts</code> / <code>.md</code> / sidecar consequences, so it is not taken here.</p>
 <h2>Prior art</h2>
 <p>The carrier's triviality was demonstrated by name — <code>BringSurfaceSmoothness</code> reproduced
-verbatim — in <code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code> on 2026-08-23.
+verbatim — in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-triviality-probe.lean"><code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code></a> on 2026-08-23.
 What that probe did not record is that the carrier backs a <strong><code>proposition</code></strong> block rather
 than a conjecture, which is what makes it the sharpest instance of the pattern rather than
 one of nineteen.</p>
-<h2>Progress Update (2026-11-16 — Round 48, PR #8165)</h2>
+<h2>Progress Update (2026-11-16 — Round 48, <a href="https://github.com/litlfred/qou/pull/8165">PR #8165</a>)</h2>
 <ul>
-<li>Replaced the conditional accessor in <code>folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean</code> with an <strong>unconditional, sorry-free proof</strong> (<code>BringTransverseInP4 ∧ BringIntrinsicResolution ∧ BringRegularC5Foliation</code>) backing <code>prop:brings-smoothness-resolution</code>: proved the $3 \times 3$ Vandermonde Jacobian factorisation <code>bringJacobianMinor_eq_six_vandermonde</code>, non-vanishing on distinct coordinates <code>bringJacobianMinor_ne_zero</code>, the two-value power-sum elimination lemmas (<code>two_value_sum_identity</code>, <code>eq_zero_of_mem_zero_pair</code>, <code>all_zero_of_mem_zero_pair</code>, <code>all_zero_of_two_values</code>), <code>bring_transverse_in_P4</code>, <code>bring_intrinsic_resolution</code>, and <code>bring_regular_c5_foliation</code> (<code>0</code> <code>sorry</code>, <code>0</code> self-assuming projections).</li>
-<li>Opened PR <code>litlfred/qou#8165</code> (<code>cf010d07bb34f2e3118733212559b61ede4b8cc4</code>) with <code>ready-to-merge</code> + <code>release</code> labels.</li>
+<li>Replaced the conditional accessor in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean"><code>folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean</code></a> with an <strong>unconditional, sorry-free proof</strong> (<code>BringTransverseInP4 ∧ BringIntrinsicResolution ∧ BringRegularC5Foliation</code>) backing <code>prop:brings-smoothness-resolution</code>: proved the $3 \times 3$ Vandermonde Jacobian factorisation <code>bringJacobianMinor_eq_six_vandermonde</code>, non-vanishing on distinct coordinates <code>bringJacobianMinor_ne_zero</code>, the two-value power-sum elimination lemmas (<code>two_value_sum_identity</code>, <code>eq_zero_of_mem_zero_pair</code>, <code>all_zero_of_mem_zero_pair</code>, <code>all_zero_of_two_values</code>), <code>bring_transverse_in_P4</code>, <code>bring_intrinsic_resolution</code>, and <code>bring_regular_c5_foliation</code> (<code>0</code> <code>sorry</code>, <code>0</code> self-assuming projections).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/issues/8165"><code>litlfred/qou#8165</code></a> (<a href="https://github.com/litlfred/qou/commit/cf010d07bb34f2e3118733212559b61ede4b8cc4"><code>cf010d07bb34f2e3118733212559b61ede4b8cc4</code></a>) with <code>ready-to-merge</code> + <code>release</code> labels.</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via commit <code>9dd5e021cb</code> (port #8165): Unconditional sorry-free proof of Bring surface smoothness (<code>BringTransverseInP4 ∧ BringIntrinsicResolution ∧ BringRegularC5Foliation</code>) landed in <code>brings-smoothness-resolution.lean</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via commit <a href="https://github.com/litlfred/qou/commit/9dd5e021cb"><code>9dd5e021cb</code></a> (port <a href="https://github.com/litlfred/qou/issues/8165">#8165</a>): Unconditional sorry-free proof of Bring surface smoothness (<code>BringTransverseInP4 ∧ BringIntrinsicResolution ∧ BringRegularC5Foliation</code>) landed in <code>brings-smoothness-resolution.lean</code>.</p>
 
 
 </section>

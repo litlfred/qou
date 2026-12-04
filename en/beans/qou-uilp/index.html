@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <p>Found running two "GAP: broken producer" beans to see whether their claims held.
 Both did; this one turned out to be more than a broken run.</p>
 <h2>The producer dies before it computes what its witness reports</h2>
-<p><code>computations/universal-ilp.py</code> calls <code>apply_atom_nf</code> at <strong>:191</strong> and <strong>:202</strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.py"><code>computations/universal-ilp.py</code></a> calls <code>apply_atom_nf</code> at <strong>:191</strong> and <strong>:202</strong>:</p>
 <pre><code>def apply_second_H(nf):
     return apply_atom_nf(nf, 1, 0)     # LEVEL 4  — H₂ bond
 def apply_second_C(nf):
@@ -1228,7 +1228,7 @@ def apply_second_C(nf):
 <pre><code>NameError: name 'apply_atom_nf' is not defined. Did you mean: 'build_atom_nf'?
 </code></pre>
 <p><strong>It is not a typo for <code>build_atom_nf</code>.</strong> That function exists (in
-<code>tools/pyhecke/python/pyhecke/gram.py:994</code>) and takes <strong>two</strong> arguments
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L994"><code>tools/pyhecke/python/pyhecke/gram.py:994</code></a>) and takes <strong>two</strong> arguments
 (<code>Z, N</code>); <code>apply_atom_nf</code> is called with <strong>three</strong> (<code>nf, Z, N</code>). Different
 signature, different job — applying a second atom to an existing normal form
 rather than building one. <code>git log -S'def apply_atom_nf'</code> finds <strong>no commit
@@ -1236,7 +1236,7 @@ that ever defined it</strong>, in this file or anywhere. It was never written.</
 <p>So LEVEL 4 and LEVEL 4b are unimplemented, and the script aborts at the first
 of them.</p>
 <h2>But the committed witness reports both</h2>
-<p><code>computations/universal-ilp.witness.json</code> carries:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.witness.json"><code>computations/universal-ilp.witness.json</code></a> carries:</p>
 <pre><code>data.bond_HH = {"operator": "σ₁⁻¹", "crossings": 1, "tr_M": 0.43636377565005485}
 data.bond_CC = {"operator": "σ₁⁻¹", "crossings": 1, "tr_M": 2447.0123149137858}
 </code></pre>
@@ -1248,7 +1248,7 @@ this is one a re-run <strong>cannot</strong> produce at all.</p>
 <h2>Why nothing caught it</h2>
 <p><code>scriptFile: null</code>, <code>scriptHash: null</code> — a <strong>bare producer</strong>, so every
 provenance-keyed audit skips it. It is one of the 45 unattributed witnesses
-measured under <code>1j39</code> (169 unstamped-but-resolvable, of which 124 across 120
+measured under <a href="../1j39/"><code>1j39</code></a> (169 unstamped-but-resolvable, of which 124 across 120
 producers are portable and 45 have no producer named). Those 45 were flagged
 there as "the harder half"; this is what one of them looks like from the inside.</p>
 <p>It is also <strong>listed in <code>raw-float64-baseline.json</code></strong> — its two <code>tr_M</code> floats are
@@ -1292,7 +1292,7 @@ the content block, so the block does not claim reproducible backing it lacks.</l
 a partial witness written from a failed run would be worse than the current
 state — it would look fresh.</p>
 <hr>
-<h2>RESOLVED 2026-08-28 — route 3, narrowed on measurement (PR #5923)</h2>
+<h2>RESOLVED 2026-08-28 — route 3, narrowed on measurement (<a href="https://github.com/litlfred/qou/pull/5923">PR #5923</a>)</h2>
 <p>Took route 3 ("mark historical"), but <strong>not</strong> its literal wording. The bean
 said to drop the <code>computation.witness</code> link. Re-reading the block, the false
 claim is in <strong><code>status: "verified"</code></strong>, not in the link: <code>universal-ilp.witness.json</code>
@@ -1303,7 +1303,7 @@ to the data without removing any false claim.</p>
 <ul>
 <li><code>content/.../universal-ilp-algorithm.ts</code>: <code>status: "verified"</code> to <code>"error"</code>,
 reason inline; <code>witness:</code> link KEPT.</li>
-<li><code>computations/universal-ilp.py</code>: header stating LEVEL 4/4b are unimplemented
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/universal-ilp.py"><code>computations/universal-ilp.py</code></a>: header stating LEVEL 4/4b are unimplemented
 (<code>apply_atom_nf</code> never defined anywhere), that the run aborts before the
 witness write, that the committed witness is a HISTORICAL RECORD, and that
 re-running to "refresh" it is forbidden — a partial run would read as fresh
@@ -1316,8 +1316,8 @@ while being less complete than what is committed.</li>
 Levels 4/4b and regenerate without the bond values) remain <strong>author calls</strong> and
 are untouched. Nothing here forecloses either.</p>
 <p><strong>Count correction (same PR).</strong> The "Why nothing caught it" section above cites
-<code>1j39</code>'s "169 unstamped-but-resolvable, 124 portable, 45 unattributed". The
-<strong>124 portable</strong> half of that is wrong — see <code>1j39</code>; 62 of those 120 producers
+<a href="../1j39/"><code>1j39</code></a>'s "169 unstamped-but-resolvable, 124 portable, 45 unattributed". The
+<strong>124 portable</strong> half of that is wrong — see <a href="../1j39/"><code>1j39</code></a>; 62 of those 120 producers
 already use <code>WitnessBuilder</code> and are fixed by a re-run, not by porting. This
 witness's own classification is unaffected: it names no producer at all, so it
 sits in the unnamed bucket either way, and no re-run can help it.</p>

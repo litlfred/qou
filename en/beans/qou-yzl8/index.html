@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T13:30:42Z">2026-08-15 13:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while building QOU for an unrelated UGB change (qou-auq3). Not mine to fix: QOU/SchurWeyl/QJucysMurphy.lean is bean qou-ck0g, in-progress with another session.</p>
+<p>Found while building QOU for an unrelated UGB change (<a href="../qou-auq3/">qou-auq3</a>). Not mine to fix: QOU/SchurWeyl/QJucysMurphy.lean is bean <a href="../qou-ck0g/">qou-ck0g</a>, in-progress with another session.</p>
 <h2>What is red</h2>
 <p>lake build (QOU) fails on QOU/SchurWeyl/QJucysMurphy.lean</p>
 <p>Six sites, all the same error, all 'ring_nf made no progress on goal':</p>
@@ -1239,23 +1239,23 @@ plain 'mul_one'/'one_mul' rewrites.</p>
 error. The change was reverted -- this bean is a report, not a fix.</p>
 <h2>Provenance</h2>
 <p>Introduced by 76fffc0465 'feat(lean): prove qJM_mul_qJMInv and
-qJMInv_mul_qJM via calc chains'. qou-ck0g's note 'Builds clean (3095
+qJMInv_mul_qJM via calc chains'. <a href="../qou-ck0g/">qou-ck0g</a>'s note 'Builds clean (3095
 jobs, 0 errors)' describes the EARLIER delivery 3d85d20065 and predates
 the breaking commit, so the bean currently reads as green.</p>
 <p>Also present: 'declaration uses sorry' at line 286. Not investigated,
 and not necessarily new.</p>
 <h2>Why this is filed separately</h2>
-<p>qou-ck0g is in-progress under another session and touching its file
-would collide. This follows the qou-mnrd idiom -- a 'main is red'
+<p><a href="../qou-ck0g/">qou-ck0g</a> is in-progress under another session and touching its file
+would collide. This follows the <a href="../qou-mnrd/">qou-mnrd</a> idiom -- a 'main is red'
 report that its owner can act on -- rather than editing a sibling's
 bean or its code.</p>
 <ul>
-<li><strong>Round 96 PR (<code>litlfred/qou#8510</code>)</strong>: Formalized <code>NoncommutativeTacticSiteLedger</code>, <code>canonicalNoncommutativeTacticSiteLedger</code>, <code>noncommutative_tactic_double_and_cascade_recovery</code>, and <code>noncommutative_site_cubic_factorization</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>).</li>
+<li><strong>Round 96 PR (<a href="https://github.com/litlfred/qou/issues/8510"><code>litlfred/qou#8510</code></a>)</strong>: Formalized <code>NoncommutativeTacticSiteLedger</code>, <code>canonicalNoncommutativeTacticSiteLedger</code>, <code>noncommutative_tactic_double_and_cascade_recovery</code>, and <code>noncommutative_site_cubic_factorization</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Completed: main is green here.</strong> At main <code>2ae54ab401</code>, <code>scripts/lean-direct-cone.sh QOU.SchurWeyl.QJucysMurphy -B</code> (forced rebuild of the whole 10-module cone, lean-direct, no lake) gives ok=10, 0 errors. The six <code>ring</code> sites in <code>qJM_mul_qJMInv</code> / <code>qJMInv_mul_qJM</code> are now <code>simp only [mul_assoc, one_mul]</code> / <code>mul_one</code> calc steps; the remaining <code>ring</code> calls are in <code>rhoTriv</code>/<code>rhoSign</code> images, which land in the commutative base ring <code>K</code>. Also in the whole-library sweep of the same day, module ok.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8510">#8510</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed: main is green here.</strong> At main <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a>, <code>scripts/lean-direct-cone.sh QOU.SchurWeyl.QJucysMurphy -B</code> (forced rebuild of the whole 10-module cone, lean-direct, no lake) gives ok=10, 0 errors. The six <code>ring</code> sites in <code>qJM_mul_qJMInv</code> / <code>qJMInv_mul_qJM</code> are now <code>simp only [mul_assoc, one_mul]</code> / <code>mul_one</code> calc steps; the remaining <code>ring</code> calls are in <code>rhoTriv</code>/<code>rhoSign</code> images, which land in the commutative base ring <code>K</code>. Also in the whole-library sweep of the same day, module ok.</p>
 
 
 </section>

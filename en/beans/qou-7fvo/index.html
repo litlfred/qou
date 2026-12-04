@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What it is</h2>
-<p><code>computations/probes/habiro_frobenius_conjugate_orbit_probe.py</code> carries a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_conjugate_orbit_probe.py"><code>computations/probes/habiro_frobenius_conjugate_orbit_probe.py</code></a> carries a
 <strong>staleness guard</strong> — an assertion whose stated purpose is to trip if the
 Habiro coefficients or the p=2 collapse arithmetic drift:</p>
 <pre><code># Staleness guard: at p=2 the representative collapses to the rational
@@ -1242,13 +1242,13 @@ edit.</p>
 file before draining two unrelated tautologies in it.</p>
 <p><strong>The committed witness says <code>passed: true</code> for this assertion.</strong> So the
 corpus carries a green record for a check that fails on a clean re-run of
-<code>main</code>. That is the <code>qou-a31p</code> shape — except a31p's flips were suspected
+<code>main</code>. That is the <a href="../qou-a31p/"><code>qou-a31p</code></a> shape — except a31p's flips were suspected
 regeneration artefacts, and this one reproduces identically on both branches,
 so it is a genuine drift the committed witness is hiding.</p>
 <p>Nothing catches it: the failed-assertion ratchet in <code>precision-gates.sh</code> is
 <strong>advisory, not blocking</strong> (a31p), and nothing re-runs the producer.</p>
 <h2>Related but distinct</h2>
-<p><code>qou-iph3</code> ("habiro-frobenius probe: deprecated input, hidden failing test")
+<p><a href="../qou-iph3/"><code>qou-iph3</code></a> ("habiro-frobenius probe: deprecated input, hidden failing test")
 is <strong>completed</strong> and covers <code>habiro_frobenius_probe.py</code> — the <em>first</em> probe.
 This is the conjugate-orbit probe, which that file's own header explains was
 written as a second probe rather than an edit. Different file, different
@@ -1257,13 +1257,13 @@ defect.</p>
 <p>Fixed by separating the two jobs the guard's own comment names, which were
 tangled into one assertion.</p>
 <p>The comment says: "at p=2 the representative collapses to the rational integer
-C, so the norm is forced to C^2. These are the constants bean <code>qou-lrnd</code>
+C, so the norm is forced to C^2. These are the constants bean <a href="../qou-lrnd/"><code>qou-lrnd</code></a>
 corrected the corpus to. If either the coefficients or this arithmetic drift,
 these trip rather than going quiet." That is two claims:</p>
 <ul>
 <li><strong>the arithmetic</strong> — <code>norm = C^2</code>, a mathematical identity that holds for
 any atom and cannot go stale as atoms are added;</li>
-<li><strong>the constants</strong> — the drift detection, whose authority is <code>qou-lrnd</code>'s
+<li><strong>the constants</strong> — the drift detection, whose authority is <a href="../qou-lrnd/"><code>qou-lrnd</code></a>'s
 deliberate correction of three specific values.</li>
 </ul>
 <p>They were asserted as a single dict comparison, so adding atoms to the corpus

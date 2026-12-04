@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T08:19:50Z">2026-11-19 08:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:47Z">2026-12-01 14:59 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Scope &#x26; Audit Metrics (<code>M7_HOCHSCHILD_GERBES_STOKES_QBOREL_SDP</code>)</h2>
 <ul>
-<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Source Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json"><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></a></li>
 <li><strong>Mathlib4 Target Surface:</strong> Hochschild homology/cohomology HH_* &#x26; HKR isomorphism, O^x-gerbe cohomology &#x26; spectral sequences, manifold differential k-forms / contact forms &#x26; Yekutieli non-abelian Stokes 2-holonomy, Conway surreal / Hahn / hyperreal transfer, q-Gevrey / q-Borel–Laplace / Ramis–Sauloy alien derivations, Carleman–Frechet–Shohat moment determinacy, and conic SDP strong duality under Slater / Goldman–Tucker strict complementarity</li>
-<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-a8rj</code>, <code>qou-6ers</code>, <code>qou-ghc6</code>, <code>qou-jvua</code>, <code>qou-vspi</code>, <code>qou-pan0</code>, <code>qou-7b7v</code>, <code>qou-x1rm</code>, <code>qou-yc05</code>, <code>qou-9h4t</code>, <code>hypr</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Cross-Linked Existing Beans:</strong> <a href="../qou-a8rj/"><code>qou-a8rj</code></a>, <a href="../qou-6ers/"><code>qou-6ers</code></a>, <a href="../qou-ghc6/"><code>qou-ghc6</code></a>, <a href="../qou-jvua/"><code>qou-jvua</code></a>, <a href="../qou-vspi/"><code>qou-vspi</code></a>, <a href="../qou-pan0/"><code>qou-pan0</code></a>, <a href="../qou-7b7v/"><code>qou-7b7v</code></a>, <a href="../qou-x1rm/"><code>qou-x1rm</code></a>, <a href="../qou-yc05/"><code>qou-yc05</code></a>, <a href="../qou-9h4t/"><code>qou-9h4t</code></a>, <a href="../hypr/"><code>hypr</code></a>, <a href="../qou-c8p8/"><code>qou-c8p8</code></a>, <a href="../qou-rtxm/"><code>qou-rtxm</code></a></li>
 <li><strong>Uninstantiated / Toy Carriers:</strong> <strong>138</strong> (<code>63</code> uninstantiated <code>class</code>es, <code>71</code> uninstantiated <code>structure</code>s, <code>4</code> <code>TOY_ONLY_INSTANCE</code>) across <code>97</code> <code>.lean</code> files</li>
 <li><strong>Total <code>Prop</code> Fields:</strong> <code>271</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>328</code></li>
 <li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>3</code> <code>axiom</code>, <code>32</code> <code>opaque</code></li>
@@ -1233,8 +1233,8 @@ details.bb-more > .bb-log-list {
 <h2>Concrete Mathlib4 / QOU Build Plan</h2>
 <ol>
 <li><strong>Hochschild Homology $HH_\bullet$, Čech/Gerbe Cohomology &#x26; Spectral Sequences:</strong> Instantiate <code>Cover</code> &#x26; <code>Refines</code> (<code>QOU/MathlibExt/CechColimit.lean</code>, 56 combined consumers), <code>LES</code> (<code>LongExactSequence.lean</code>, 12 consumers), <code>SpectralSequencePage</code>, and $\mathcal{O}^\times$-gerbe 2-cocycle classes.</li>
-<li><strong>Manifold Differential $k$-Forms, Contact Structures &#x26; Non-Abelian 2-Stokes:</strong> Extend Mathlib's normed-space <code>DifferentialForm</code> to smooth manifolds (<code>qou-jvua</code>, <code>qou-ghc6</code>) to instantiate <code>ContactForm</code>, <code>CoreLeviFormContext</code>, and Yekutieli multiplicative-integral 2-holonomy.</li>
-<li><strong>Surreal/Hyperreal Transfer, $q$-Borel/Carleman Moment Determinacy &#x26; Conic SDP Strong Duality:</strong> Instantiate <code>SurrealField</code> (<code>AppendixSurreals/Basic.lean</code>, 29 consumers) via Mathlib <code>Hyperreal</code> (<code>hypr</code>), formalize $q$-Gevrey / Ramis–Sauloy <code>AlienDerivationSystem</code> &#x26; Stone–Weierstrass compact-support <code>StieltjesDeterminate</code>, and build finite-dimensional conic/SDP Slater duality (<code>HasFiniteLPDuality</code>, <code>StrictComplementarityPair</code>).</li>
+<li><strong>Manifold Differential $k$-Forms, Contact Structures &#x26; Non-Abelian 2-Stokes:</strong> Extend Mathlib's normed-space <code>DifferentialForm</code> to smooth manifolds (<a href="../qou-jvua/"><code>qou-jvua</code></a>, <a href="../qou-ghc6/"><code>qou-ghc6</code></a>) to instantiate <code>ContactForm</code>, <code>CoreLeviFormContext</code>, and Yekutieli multiplicative-integral 2-holonomy.</li>
+<li><strong>Surreal/Hyperreal Transfer, $q$-Borel/Carleman Moment Determinacy &#x26; Conic SDP Strong Duality:</strong> Instantiate <code>SurrealField</code> (<code>AppendixSurreals/Basic.lean</code>, 29 consumers) via Mathlib <code>Hyperreal</code> (<a href="../hypr/"><code>hypr</code></a>), formalize $q$-Gevrey / Ramis–Sauloy <code>AlienDerivationSystem</code> &#x26; Stone–Weierstrass compact-support <code>StieltjesDeterminate</code>, and build finite-dimensional conic/SDP Slater duality (<code>HasFiniteLPDuality</code>, <code>StrictComplementarityPair</code>).</li>
 </ol>
 <hr>
 <h2>Top Priority Uninstantiated / Toy Carriers (Ranked by Consumer Count)</h2>
@@ -1339,7 +1339,7 @@ details.bb-more > .bb-log-list {
 <td align="right">6</td>
 <td align="right">1</td>
 <td align="right">2</td>
-<td><code>brings-surface/levi-form-defect.lean:94</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/levi-form-defect.lean#L94"><code>brings-surface/levi-form-defect.lean:94</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1357,7 +1357,7 @@ details.bb-more > .bb-log-list {
 <td align="right">6</td>
 <td align="right">1</td>
 <td align="right">1</td>
-<td><code>lifting-and-descent/descent-eigenspaces.lean:26</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces.lean#L26"><code>lifting-and-descent/descent-eigenspaces.lean:26</code></a></td>
 </tr>
 <tr>
 <td><code>SHIM_UNIN</code></td>
@@ -1366,7 +1366,7 @@ details.bb-more > .bb-log-list {
 <td align="right">5</td>
 <td align="right">3</td>
 <td align="right">6</td>
-<td><code>lifting-and-descent/qu-to-qou.lean:74</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.lean#L74"><code>lifting-and-descent/qu-to-qou.lean:74</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1375,7 +1375,7 @@ details.bb-more > .bb-log-list {
 <td align="right">5</td>
 <td align="right">2</td>
 <td align="right">1</td>
-<td><code>lean/QOU/LiftingDescent/BBStratification.lean:100</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/BBStratification.lean#L100"><code>lean/QOU/LiftingDescent/BBStratification.lean:100</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1420,7 +1420,7 @@ details.bb-more > .bb-log-list {
 <td align="right">5</td>
 <td align="right">1</td>
 <td align="right">1</td>
-<td><code>mass-endomorphism/homological-shell-condensation.lean:59</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean#L59"><code>mass-endomorphism/homological-shell-condensation.lean:59</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1454,20 +1454,20 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>Progress Update (2026-11-28)</h2>
 <ul>
-<li>Landed <code>MathlibExt/MagnusChenAndAssociatorConjugation.lean</code> (1,399 lines) via PR #10220 (<code>6e0070874031</code>) (<code>6e007087403154ee30d0799178fb530be3d32fca</code>).</li>
+<li>Landed <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/MagnusChenAndAssociatorConjugation.lean"><code>MathlibExt/MagnusChenAndAssociatorConjugation.lean</code></a> (1,399 lines) via <a href="https://github.com/litlfred/qou/pull/10220">PR #10220</a> (<a href="https://github.com/litlfred/qou/commit/6e0070874031"><code>6e0070874031</code></a>) (<a href="https://github.com/litlfred/qou/commit/6e007087403154ee30d0799178fb530be3d32fca"><code>6e007087403154ee30d0799178fb530be3d32fca</code></a>).</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws8-thetak-gerbes (<code>8b8d6ac5</code>)</li>
+<li><strong>Holder:</strong> ws8-thetak-gerbes (<a href="https://github.com/litlfred/qou/commit/8b8d6ac5"><code>8b8d6ac5</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-0yxl-hochschild-complex-hkr-morita-20261128</code></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<h2>2026-11-29 — Slice 2 merged (#10287)</h2>
+<h2>2026-11-29 — Slice 2 merged (<a href="https://github.com/litlfred/qou/issues/10287">#10287</a>)</h2>
 <p>HochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).</p>
 
-<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance &#x26; characteristic-free HKR landed in PR #10257 (f3c37a75eab) alongside Slice 2 (#10287, e5ece650380); remaining M7 items stay open.</p>
+<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Slice 1 simplicial Hochschild complex, Morita HH_0 invariance &#x26; characteristic-free HKR landed in <a href="https://github.com/litlfred/qou/pull/10257">PR #10257</a> (f3c37a75eab) alongside Slice 2 (<a href="https://github.com/litlfred/qou/issues/10287">#10287</a>, e5ece650380); remaining M7 items stay open.</p>
 </li></ul></div>
 </section>
 </div>

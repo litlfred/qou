@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T10:52:40Z">2026-09-26 10:52 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1235,22 +1235,22 @@ milestones    374  — only 117 have any child
 the structure that does exist is mostly unused (11 of 21 epics and 257 of 374
 milestones are childless).</p>
 <h2>Why it is like this, and it is not carelessness</h2>
-<p><code>AGENTS.md</code> work-plan §1 tells every session to create a <strong>session milestone</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> work-plan §1 tells every session to create a <strong>session milestone</strong>
 plus child tasks. That produces the 374 milestones. What it does not produce is a
 layer ABOVE the session: a session milestone is per-branch and per-day, so
 long-running arcs (the Φ₁ work, the convention-D excision, the Lean vacuity
 drain) accumulate as sibling milestones with no common epic. The 21 epics that do
 exist were created by hand, ad hoc.</p>
-<p>Note also <code>qou-b2cl</code>: 13 of the orphans were parented and lost their parent to a
+<p>Note also <a href="../qou-b2cl/"><code>qou-b2cl</code></a>: 13 of the orphans were parented and lost their parent to a
 deletion. So "orphan" is at least two populations.</p>
 <h2>The decision, and the four options</h2>
 <p><strong>(A) Do nothing.</strong> The default. Cost: nothing now. What it leaves: <code>beans list</code>
 returns 2,435 open items in no hierarchy, the §4 idle-backlog policy ranks them
 without structure, and the next agent re-reads the same flat list. This is
 survivable — it has been for months — and it is the honest baseline.</p>
-<p><strong>(B) Fix only the known-broken structure.</strong> The 13 broken parents (<code>qou-b2cl</code>),
-the 4 off-vocabulary types (<code>qou-144c</code>), the 47 off-vocabulary statuses
-(<code>qou-20vg</code>). ~64 beans, each needing a read. Cost: bounded, an hour or two.
+<p><strong>(B) Fix only the known-broken structure.</strong> The 13 broken parents (<a href="../qou-b2cl/"><code>qou-b2cl</code></a>),
+the 4 off-vocabulary types (<a href="../qou-144c/"><code>qou-144c</code></a>), the 47 off-vocabulary statuses
+(<a href="../qou-20vg/"><code>qou-20vg</code></a>). ~64 beans, each needing a read. Cost: bounded, an hour or two.
 Risk: low, and <code>beans check</code> → 0 verifies it. Commits to nothing further. <strong>This
 is already scoped as three sibling beans and does not need this one.</strong></p>
 <p><strong>(C) Build an epic layer over the live arcs only.</strong> Identify the ~10-20
@@ -1269,7 +1269,7 @@ verifiable; C is where the value is but it is also where a bad call does damage,
 and 578 in-progress beans is already a lot of individual judgement. D should not
 happen: an orphan bean is findable by search, whereas a mis-parented bean is
 findable only by someone who guesses the wrong epic.</p>
-<p>The cheapest real improvement may not be reparenting at all: <code>AGENTS.md</code> §1 could
+<p>The cheapest real improvement may not be reparenting at all: <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §1 could
 ask a session to name an <strong>existing epic</strong> as its milestone's parent when one
 applies, which stops the problem growing without touching the 2,029. That is a
 one-paragraph docs change and is an owner call.</p>
@@ -1281,14 +1281,14 @@ idle agent works on), <code>todo-manager</code> / <code>bean-coordination</code>
 MCP agent. A hierarchy change is therefore visible to every future session, which
 is the argument both for doing it well and for not doing it fast.</p>
 <ul>
-<li><strong>Round 95 (<code>litlfred/qou#8426</code>)</strong>: Advanced in <code>feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1</code> (Commit 1 <code>d482ea2750e00fbd6e9e74457e935101b2f8b093</code>, Commit 2 <code>8ed5dd0ff69b4804c5e40f393e7c9157a2067a42</code>, probe sha256 <code>8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679</code>).</li>
+<li><strong>Round 95 (<a href="https://github.com/litlfred/qou/issues/8426"><code>litlfred/qou#8426</code></a>)</strong>: Advanced in <code>feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/d482ea2750e00fbd6e9e74457e935101b2f8b093"><code>d482ea2750e00fbd6e9e74457e935101b2f8b093</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/8ed5dd0ff69b4804c5e40f393e7c9157a2067a42"><code>8ed5dd0ff69b4804c5e40f393e7c9157a2067a42</code></a>, probe sha256 <code>8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679</code>).</li>
 </ul>
 <h2>2026-11-22 — CLOSED: the decision was taken and the orphan count is 15, not 2,029 (bean-hygiene wave 2)</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>.</p>
-<p>Re-measured with <code>bun folio-assistant/cat-harness-tools/scripts/check-bean-parents.ts</code> on the mounted store (tip 2cd91ce4ea5): <strong>2,006 open beans below the roadmap roots, 15 open with no parent</strong>, 26 whose parent is a task, 1 feature under a feature. The 2026-10-04 work-plan reorganisation (<code>d4a2181f059</code>, pillars and epics) and the owner-approved bean triage of 2026-11-15 (the "Parented 2026-11-15" notes on many beans) did what option B/C proposed.
-The 42 remaining parent problems are listed on qou-w3yy, the hygiene epic, which is where the residue belongs.</p>
+<p>Re-measured with <code>bun folio-assistant/cat-harness-tools/scripts/check-bean-parents.ts</code> on the mounted store (tip 2cd91ce4ea5): <strong>2,006 open beans below the roadmap roots, 15 open with no parent</strong>, 26 whose parent is a task, 1 feature under a feature. The 2026-10-04 work-plan reorganisation (<a href="https://github.com/litlfred/qou/commit/d4a2181f059"><code>d4a2181f059</code></a>, pillars and epics) and the owner-approved bean triage of 2026-11-15 (the "Parented 2026-11-15" notes on many beans) did what option B/C proposed.
+The 42 remaining parent problems are listed on <a href="../qou-w3yy/">qou-w3yy</a>, the hygiene epic, which is where the residue belongs.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

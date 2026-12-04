@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T17:15:19Z">2026-08-08 17:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:28Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1236,7 +1236,7 @@ asserts <code>3 ≤ n</code> for <em>every</em> <code>n : ℕ</code>, given <em>
 <p>Compiled, exit 0, <code>#print axioms</code> naming <code>b1_hyperbolic_rows</code> as the only
 non-standard dependency. This is <strong>not</strong> the vacuity class — it is <code>False</code>.
 Every statement in the import cone of <code>QOU.AppendixSurreals</code> was provable.</p>
-<p>Blast radius: one importer, <code>QOU/AppendixSurreals.lean</code> (the aggregator), so
+<p>Blast radius: one importer, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/AppendixSurreals.lean"><code>QOU/AppendixSurreals.lean</code></a> (the aggregator), so
 in practice everything that pulls in the AppendixSurreals module.</p>
 <h2>Fixed (PR on branch claude/axiom-triage-batch3-2026-08-08)</h2>
 <p>Stop quantifying over what was meant to be fixed:</p>
@@ -1255,10 +1255,10 @@ falsifiable.</li>
 <p>Note the near-miss: defining <code>nVerified := 3</code> and keeping <code>3 ≤ nVerified</code>
 would have traded unsoundness for vacuity (<code>3 ≤ 3</code> is <code>rfl</code>). The count has to
 be <em>derived</em>, not named.</p>
-<p>The exploit no longer typechecks. Verified with <code>scripts/lean-verify-cone.sh</code>:
+<p>The exploit no longer typechecks. Verified with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-cone.sh"><code>scripts/lean-verify-cone.sh</code></a>:
 the file and its importer exit 0.</p>
 <h2>Detector extended — and three parsing bugs that each hid a real defect</h2>
-<p><code>scripts/lean-one-sided-binder-audit.py</code> now reports two signals. Corpus is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-one-sided-binder-audit.py"><code>scripts/lean-one-sided-binder-audit.py</code></a> now reports two signals. Corpus is
 clean (0 UNSOUND) after the fix; self-test 5/5 pins both real defects and both
 false positives.</p>
 <p>Getting it to catch B1 took three fixes, each worth remembering because each
@@ -1294,7 +1294,7 @@ Nothing in this repo checks the latter. A cheap partial guard would be a CI
 declaration <code>example : False := by exact? </code> — or simply attempting <code>False</code>
 against each library module — but that is not currently done anywhere.</p>
 <h2>UPDATE — three more inconsistencies, from two more files</h2>
-<p>B1 was not alone. Continuing the <code>qou-i6cn</code> read turned up <strong>three further
+<p>B1 was not alone. Continuing the <a href="../qou-i6cn/"><code>qou-i6cn</code></a> read turned up <strong>three further
 axioms that each independently prove <code>False</code></strong>, in two files. Total for the
 session: <strong>four unsound axioms across three files.</strong></p>
 <h3><code>QOU/BraidKnot/LpDualityHypothesisClass.lean</code> — two</h3>
@@ -1321,7 +1321,7 @@ to the dressing. The left side is fixed by <code>F</code>; the right varies free
 <code>substrate_split_factor q = 0</code> — and that is a <em>concrete</em> strictly-positive
 expression, so it is refutable rather than merely collapsing.</p>
 <p><strong>How it got there is the instructive part.</strong> The docstring records that a
-review (Gemini #696) flagged the downstream theorem as a <strong>tautology</strong>; the
+review (Gemini <a href="https://github.com/litlfred/qou/issues/696">#696</a>) flagged the downstream theorem as a <strong>tautology</strong>; the
 repair was to introduce this axiom. The tautology fix over-corrected into
 unsoundness: the statement stopped being empty by starting to be false. Worth
 keeping in mind when draining the vacuity queue — the two failure modes are
@@ -1334,7 +1334,7 @@ citations are apt and the intent is right in each case. The defect is
 entirely in the Lean transcription, which is why reading the <code>.md</code> never
 reveals it and why <code>#print axioms</code> stays clean downstream.</p>
 <h2>Detector now carries three signals</h2>
-<p><code>scripts/lean-one-sided-binder-audit.py</code>, self-test 6/6, corpus <strong>0 UNSOUND /
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-one-sided-binder-audit.py"><code>scripts/lean-one-sided-binder-audit.py</code></a>, self-test 6/6, corpus <strong>0 UNSOUND /
 0 advisory</strong>:</p>
 <ul>
 <li><strong>UNSOUND</strong> — a whole side of an order relation is a bare unconstrained
@@ -1354,9 +1354,9 @@ partial guard worth considering: a CI step that, for each library module
 declaring axioms, attempts <code>example : False</code> with a small tactic battery plus
 degenerate-witness construction. It would not be complete, but all four of
 this session's cases fall to a two-line witness.</p>
-<h2>2026-11-17 — Finite Hyperbolic Row Count &#x26; Consistent LP Duality (<code>litlfred/qou#8237</code>)</h2>
+<h2>2026-11-17 — Finite Hyperbolic Row Count &#x26; Consistent LP Duality (<a href="https://github.com/litlfred/qou/issues/8237"><code>litlfred/qou#8237</code></a>)</h2>
 <ul>
-<li>Formalized <code>HyperbolicRow</code>, <code>countVerifiedRows_le_three</code>, <code>three_le_countVerifiedRows_iff</code>, and <code>consistent_lp_duality_gap_iff_slack_zero</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>62b14488de4f16d02964a9976964f16ed12bcdcd</code>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
+<li>Formalized <code>HyperbolicRow</code>, <code>countVerifiedRows_le_three</code>, <code>three_le_countVerifiedRows_iff</code>, and <code>consistent_lp_duality_gap_iff_slack_zero</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <a href="https://github.com/litlfred/qou/commit/62b14488de4f16d02964a9976964f16ed12bcdcd"><code>62b14488de4f16d02964a9976964f16ed12bcdcd</code></a>, PR <a href="https://github.com/litlfred/qou/pull/8237">https://github.com/litlfred/qou/pull/8237</a>).</li>
 <li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
 </ul>
 <p>2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, commit bcd6849df on claude/project-thread-tcbklh): the Schrijver modelling follow-up for OperatorSelectionLP is done. QOU.BraidKnot.LpDualityOperatorSelection proves exists_primal_min (compact feasible set), exists_optimal_pair (zero-gap dual certificate via farkas_alternative_real on the standard form) and HasFiniteLPDuality.ofFeasible, all sorry-free. HasFiniteLPDuality is now a theorem for every feasible LP. Not touched: the block-sibling copy of HasFiniteLPDuality in mass-theory/confinement-nf-partial-proof.lean (a different structure).</p>

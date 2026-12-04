@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T19:30:20Z">2026-10-12 19:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:47Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Route 2 of qou-lx8f (owner, 2026-10-12: pursue in parallel; band deferred).</p>
+<p>Route 2 of <a href="../qou-lx8f/">qou-lx8f</a> (owner, 2026-10-12: pursue in parallel; band deferred).</p>
 <p><strong>Reading.</strong> The obstruction is integral, kappa_0 = e(xi) = -6 in H^2(Sigma_4, Z) = Z. That is nonzero, so persistence is at least consistent.</p>
 <p><strong>Problem.</strong> An integral Euler class obstructs a nowhere-zero section (trivialising an SO(2)-bundle). It is NOT the obstruction to lifting through a central extension by a finite or discrete-abelian kernel. The natural central extension with Z kernel is Z -> R -> U(1) (or the universal cover). Making this a Yekutieli lifting problem needs that extension identified explicitly, and kappa_0 = e derived. Today kappa_0 = e is asserted (thm:qu-to-qou item 2, "via the Gysin sequence") and is a structure field in every Lean file (trace_map, kappa_zero_euler, hattori_stallings).</p>
 <p><strong>Next honest step.</strong> Identify the Z-kernel central extension the tower uses, then derive kappa_0 = e from it. Lean needs Euler classes, which Mathlib lacks; the group-level shadow is T1 with A = Z.</p>
-<h2>Progress (2026-11-16, PR <code>litlfred/qou#8150</code> — <code>status: in-progress</code>)</h2>
+<h2>Progress (2026-11-16, PR <a href="https://github.com/litlfred/qou/issues/8150"><code>litlfred/qou#8150</code></a> — <code>status: in-progress</code>)</h2>
 <ul>
 <li><strong>Lean 4 formalization (<code>0</code> <code>sorry</code>, <code>0</code> custom axioms):</strong> Added <code>folio/quantum-observable-universe/lean/QOU/Brings/BringLiftingObstructionRoutes.lean</code> (wired into <code>QOU.lean</code>, verified with Lean v4.24.0 <code>-DautoImplicit=false</code>), proving:
 <ul>
@@ -1233,14 +1233,14 @@ details.bb-more > .bb-log-list {
 <li><code>bring_admissible_kummer_levels</code> and <code>bring_kummer_fibre_torsion_orders</code>: under the Kummer sequence <code>1 → ℤ/nℤ → U(1) → U(1) → 1</code>, the admissible <code>n</code>-th root levels in <code>{1..6}</code> are <code>{1, 2, 3, 6}</code> (with <code>n = 4, 5</code> obstructed) and the fibre torsion orders are <code>|-6/n| ∈ {6, 3, 2, 1}</code>.</li>
 </ul>
 </li>
-<li><strong>50-dps / Exact Probe + Witness:</strong> <code>computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py</code> and <code>.witness.json</code> (12/12 assertions passed).</li>
+<li><strong>50-dps / Exact Probe + Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py"><code>computations/probes/bring_lifting_obstruction_routes_z2_vs_z_probe.py</code></a> and <code>.witness.json</code> (12/12 assertions passed).</li>
 </ul>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-Same PR #8150 as qou-2a2o, same verification and the same caveat: bring_integral_euler_nonzero is surfaceEulerChar 4 = −6 by rfl; kappa_0 = e is still not derived from a Z-kernel central extension. The cochain-level derivation that exists is CechChernClass (expExtension Z → R → U(1), chernClass, kummer_obstruction obs_n = c_1 mod n), merged earlier; what is missing is (i) local real lifts (IsRealLift is a hypothesis) and (ii) deg c_1(TΣ₄) = χ. Bean stays open.</p>
+Same <a href="https://github.com/litlfred/qou/pull/8150">PR #8150</a> as <a href="../qou-2a2o/">qou-2a2o</a>, same verification and the same caveat: bring_integral_euler_nonzero is surfaceEulerChar 4 = −6 by rfl; kappa_0 = e is still not derived from a Z-kernel central extension. The cochain-level derivation that exists is CechChernClass (expExtension Z → R → U(1), chernClass, kummer_obstruction obs_n = c_1 mod n), merged earlier; what is missing is (i) local real lifts (IsRealLift is a hypothesis) and (ii) deg c_1(TΣ₄) = χ. Bean stays open.</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Unchanged since 2026-11-21: κ₀ = e is not derived from a ℤ-kernel central extension; bring_integral_euler_nonzero in #8150 is −6 by rfl. Critical note: 'chiral Seifert linking residue' in the 2026-11-16 note uses Seifert linking language that predates the 2026-11-22 linking-neutrality ruling for γγ words; it is a separate object (surface linking), so no conflict, but do not read it as a charge statement.</p>
-<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Unchanged since 2026-11-21: κ₀ = e is not derived from a ℤ-kernel central extension; bring_integral_euler_nonzero in <a href="https://github.com/litlfred/qou/issues/8150">#8150</a> is −6 by rfl. Critical note: 'chiral Seifert linking residue' in the 2026-11-16 note uses Seifert linking language that predates the 2026-11-22 linking-neutrality ruling for γγ words; it is a separate object (surface linking), so no conflict, but do not read it as a charge statement.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a>)</h2>
 <p>Reviewed for the χ = −6 chain thread. Still missing: (i) local real lifts and (ii) deg c₁(TΣ₄) = χ (Poincaré–Hopf, a Mathlib gap). Not attempted. Stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

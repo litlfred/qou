@@ -1216,12 +1216,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was found, and how</h2>
-<p>Chasing "formalise <code>trSummand</code> for general <code>n</code>" (the item left open by #6570),
-the corpus-grep checklist path 6 (<code>.beans/</code>) turned up <strong><code>qou-u86i</code>,
+<p>Chasing "formalise <code>trSummand</code> for general <code>n</code>" (the item left open by <a href="https://github.com/litlfred/qou/issues/6570">#6570</a>),
+the corpus-grep checklist path 6 (<code>.beans/</code>) turned up <strong><a href="../qou-u86i/"><code>qou-u86i</code></a>,
 completed</strong>: <code>QOU/SchurWeyl/HoefsmitRep.lean</code>, landed 2026-08, already
 carrying <code>S0</code>, <code>S1</code>, <code>S0_quadratic</code>, <code>S1_quadratic</code> and <code>S0_S1_braid</code>.</p>
 <p><strong>So <code>rhoMixedSigma1</code> in <code>descartes-knot-eigenbasis.lean</code> is a duplicate of
-<code>S0</code></strong> — the same matrix <code>diag(q, −q⁻¹)</code>, re-derived in #6570 a few hours
+<code>S0</code></strong> — the same matrix <code>diag(q, −q⁻¹)</code>, re-derived in <a href="https://github.com/litlfred/qou/issues/6570">#6570</a> a few hours
 earlier. Recorded in <code>rhoMixedSigma1_eq_S0</code> so the duplication is visible in
 the code, not only in a bean.</p>
 <p>That is the second time in this arc the checklist caught the same class of
@@ -1253,7 +1253,7 @@ shape-<code>(2,1)</code> representation:</p>
 </tbody>
 </table>
 <p><code>pyhecke_native.seminormal_matrices_mpfr</code> — the path this corpus actually
-runs, and the one <code>qou-4m9u</code> established is the <em>correct</em> family (the Python
+runs, and the one <a href="../qou-4m9u/"><code>qou-4m9u</code></a> established is the <em>correct</em> family (the Python
 <code>_build_ysn_matrices</code> fails the braid relation at 0.7315, the Rust satisfies
 it at 2e-50) — returns the <strong>orthogonal</strong> form. The library Lean carries the
 <strong>square-root-free</strong> one. Nothing in the corpus said they differ.</p>
@@ -1278,7 +1278,7 @@ not yet give the general-<code>n</code> seminormal construction. Not started her
 <h2>2026-09-04 — CORRECTION to this bean's own closing section</h2>
 <p>The "Still open" section above said: <em>"<code>HoefsmitRep.lean</code> … carries 21 sorries
 and does not yet give the general-<code>n</code> seminormal construction."</em> <strong>Both halves
-are wrong</strong>, and the same two claims went into PR #6589's body and my report.</p>
+are wrong</strong>, and the same two claims went into <a href="https://github.com/litlfred/qou/pull/6589">PR #6589</a>'s body and my report.</p>
 <p><strong>"21 sorries" was a raw <code>grep -c "sorry"</code></strong> — a count of the <em>word</em>, which
 appears ~15 times as "sorry-free" plus a few times describing a <code>sorry</code> that
 was removed. Real <code>sorry</code> terms, comments and docstrings stripped: <strong>0</strong>. The

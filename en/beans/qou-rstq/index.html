@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T22:05:00Z">2026-08-07 22:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T21:45:00Z">2026-11-27 21:45 UTC</time></td></tr>
     </tbody></table>
@@ -1239,37 +1239,37 @@ start here.</p>
 <tbody>
 <tr>
 <td>transport <code>x=1 → x=−1</code></td>
-<td><code>qou-trns</code></td>
+<td><a href="../qou-trns/"><code>qou-trns</code></a></td>
 <td>branch <strong>pinned</strong>; envelope <strong>true but unformalized</strong></td>
 <td>the envelope theorem is confirmed <em>numerically</em> only</td>
 </tr>
 <tr>
 <td>cyclotomic identity</td>
-<td><code>qou-8v3k</code></td>
+<td><a href="../qou-8v3k/"><code>qou-8v3k</code></a></td>
 <td>reduction, not proof</td>
 <td>the <code>S(x) = S(1) − log²x</code> integration</td>
 </tr>
 <tr>
 <td>rationality</td>
-<td><code>qou-b7cy</code></td>
+<td><a href="../qou-b7cy/"><code>qou-b7cy</code></a></td>
 <td>proved <strong>on paper</strong>, via Borel</td>
-<td>not formalizable — see <code>qou-mlbg</code></td>
+<td>not formalizable — see <a href="../qou-mlbg/"><code>qou-mlbg</code></a></td>
 </tr>
 <tr>
 <td>numerators <code>(17,5,−1)</code></td>
-<td><code>qou-fivt</code></td>
+<td><a href="../qou-fivt/"><code>qou-fivt</code></a></td>
 <td><strong>derived</strong>, Lean-checked</td>
-<td>rests entirely on <code>qou-rhyp</code>'s nine hypotheses</td>
+<td>rests entirely on <a href="../qou-rhyp/"><code>qou-rhyp</code></a>'s nine hypotheses</td>
 </tr>
 <tr>
 <td>the nine hypotheses</td>
-<td><code>qou-rhyp</code></td>
+<td><a href="../qou-rhyp/"><code>qou-rhyp</code></a></td>
 <td><strong>all unproved</strong></td>
 <td>five-term is the real one</td>
 </tr>
 <tr>
 <td>complex <code>Li₂</code></td>
-<td><code>qou-clx8</code>, <code>qou-ph1k</code>, <code>qou-gkco</code></td>
+<td><a href="../qou-clx8/"><code>qou-clx8</code></a>, <a href="../qou-ph1k/"><code>qou-ph1k</code></a>, <a href="../qou-gkco/"><code>qou-gkco</code></a></td>
 <td>open</td>
 <td>statement verified true; proof open</td>
 </tr>
@@ -1277,16 +1277,16 @@ start here.</p>
 </table>
 <h2>What to attack, concretely</h2>
 <ol>
-<li><strong><code>qou-rhyp</code>, the five-term instances.</strong> Everything downstream is a
+<li><strong><a href="../qou-rhyp/"><code>qou-rhyp</code></a>, the five-term instances.</strong> Everything downstream is a
 <code>linear_combination</code> over these. If any of <code>hA</code>, <code>hB</code>, <code>hC</code> is not a genuine
 five-term instance — wrong argument, wrong branch — the whole derivation
 collapses. They were checked numerically to <code>1e-40</code>; check the <em>algebra</em> of
 the arguments independently.</li>
-<li><strong><code>qou-trns</code>, the envelope step.</strong> Confirmed by finite differences, which is
+<li><strong><a href="../qou-trns/"><code>qou-trns</code></a>, the envelope step.</strong> Confirmed by finite differences, which is
 evidence, not proof. The IFT hypothesis (<code>min |disc| = 0.348</code>) was measured on
 a sampled arc — a finer sweep could in principle find a near-collision.</li>
-<li><strong><code>qou-b7cy</code>'s "rationality is PROVED".</strong> True modulo Borel's theorem, which
-<code>qou-mlbg</code> shows is nowhere near Mathlib. Read that claim as <em>proved on paper,
+<li><strong><a href="../qou-b7cy/"><code>qou-b7cy</code></a>'s "rationality is PROVED".</strong> True modulo Borel's theorem, which
+<a href="../qou-mlbg/"><code>qou-mlbg</code></a> shows is nowhere near Mathlib. Read that claim as <em>proved on paper,
 unformalizable</em>, and check nothing downstream silently upgrades it.</li>
 <li><strong>Route 8's <code>k = 0</code>.</strong> Now pinned by <code>g(1) = 0</code> rather than local constancy —
 stronger, but still assumes continuity of the root branches, which rests on the
@@ -1294,22 +1294,22 @@ same discriminant sampling as (2).</li>
 </ol>
 <h2>⚠ The recurring failure mode in this work — check for it first</h2>
 <p><strong>Principal-vs-continuous <code>Log</code> has produced a spurious <code>2π</code> three separate
-times</strong> (<code>qou-trns</code>). Every one looked like a real discrepancy. If a probe here
+times</strong> (<a href="../qou-trns/"><code>qou-trns</code></a>). Every one looked like a real discrepancy. If a probe here
 reports a mismatch that is a multiple of <code>2π</code> or <code>π²</code>, suspect the branch
 convention <strong>before</strong> suspecting the mathematics.</p>
-<p>Related, from <code>qou-b7cy</code>: a per-embedding formula <code>V − L(ξ) = iπ·log[(1−w)/w]</code>
+<p>Related, from <a href="../qou-b7cy/"><code>qou-b7cy</code></a>: a per-embedding formula <code>V − L(ξ) = iπ·log[(1−w)/w]</code>
 was tried and <strong>is false</strong> — it fails at two of three embeddings while the <em>sum</em>
 is exact. Sum-level agreement does not imply term-level correctness.</p>
 <h2>Known dead ends — do not re-run</h2>
 <ul>
 <li><strong>PSLQ over <code>[L1, L(w₂), L(q), L(r), L(s)]</code></strong> returns <code>[−4,4,−3,4,3]</code>, which is
-a linear consequence of the targets and carries <strong>no</strong> information (<code>qou-fivt</code>).</li>
+a linear consequence of the targets and carries <strong>no</strong> information (<a href="../qou-fivt/"><code>qou-fivt</code></a>).</li>
 <li><strong>The Galois/Möbius <code>T</code>-orbit</strong> (<code>1/wₖ = 1 − w_{k+1}</code>) is real structure, but the
-orbit sum is <strong>irrational</strong> — the 3-cycle alone yields nothing (<code>qou-fivt</code>).</li>
+orbit sum is <strong>irrational</strong> — the 3-cycle alone yields nothing (<a href="../qou-fivt/"><code>qou-fivt</code></a>).</li>
 <li><strong>The <code>ℂ/2π²ℤ</code> modulus hypothesis</strong> — refuted; the branch shift is a multiple of
-both moduli (<code>qou-r7ml</code>).</li>
-<li><strong>GGM / GGMW</strong> contain no saddle-sum; <code>Σⱼ Vⱼ</code> appears nowhere (<code>qou-g2wr</code>).</li>
-<li><strong>"Formalize Borel first"</strong> is a multi-year programme, not a plan (<code>qou-mlbg</code>).</li>
+both moduli (<a href="../qou-r7ml/"><code>qou-r7ml</code></a>).</li>
+<li><strong>GGM / GGMW</strong> contain no saddle-sum; <code>Σⱼ Vⱼ</code> appears nowhere (<a href="../qou-g2wr/"><code>qou-g2wr</code></a>).</li>
+<li><strong>"Formalize Borel first"</strong> is a multi-year programme, not a plan (<a href="../qou-mlbg/"><code>qou-mlbg</code></a>).</li>
 </ul>
 <h2>Two errors formalisation caught that numerics did not</h2>
 <p>Worth remembering when judging how much to trust the probes:</p>
@@ -1321,15 +1321,15 @@ rational arithmetic confirmed a <em>rank</em> statement blind to which row was w
 </ol>
 <h2>Also open, lower priority</h2>
 <ul>
-<li><code>qou-mfst</code> — <code>lake-manifest.json</code> still lists <code>«doc-gen4»</code> after <code>qou-dg4x</code>
+<li><a href="../qou-mfst/"><code>qou-mfst</code></a> — <a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a> still lists <code>«doc-gen4»</code> after <a href="../qou-dg4x/"><code>qou-dg4x</code></a>
 commented the <code>require</code> out. Harmless, deliberate, tracked.</li>
 </ul>
 <h2>Refs</h2>
 <ul>
-<li>parent <code>qou-0yqu</code>; PRs #4658 (merged), #4701</li>
+<li>parent <a href="../qou-0yqu/"><code>qou-0yqu</code></a>; <a href="https://github.com/litlfred/qou/pull/4658">PRs #4658</a> (merged), <a href="https://github.com/litlfred/qou/issues/4701">#4701</a></li>
 </ul>
 <hr>
-<h2>2026-08-07 — critical-path clarification, and a correction to <code>qou-mlbg</code></h2>
+<h2>2026-08-07 — critical-path clarification, and a correction to <a href="../qou-mlbg/"><code>qou-mlbg</code></a></h2>
 <p><strong>The <code>B₂</code>-Fourier fact is NOT on the critical path.</strong> Worth stating, because two
 beans describe it as the thing to attack first.</p>
 <p>Route 10 framed the sum rule as a distribution relation
@@ -1338,17 +1338,17 @@ beans describe it as the thing to attack first.</p>
 numerators from the five-term relation directly, never touching <code>Li₂</code> at roots of
 unity. So the <code>B₂</code> fact is <em>explanatory</em> — it says why the numerators are a
 Bernoulli polynomial — and <strong>load-bearing for nothing</strong>.</p>
-<p>Prioritise <code>qou-rhyp</code> (the nine hypotheses) over the <code>B₂</code> half. <code>qou-fivt</code>'s
+<p>Prioritise <a href="../qou-rhyp/"><code>qou-rhyp</code></a> (the nine hypotheses) over the <code>B₂</code> half. <a href="../qou-fivt/"><code>qou-fivt</code></a>'s
 "Next: derive the <code>Re Li₂(ζ₇^k)</code> half first" predates Route 11 and is now the
 wrong advice.</p>
-<p><strong>Separately — <code>qou-mlbg</code> has been corrected.</strong> Its zero-counts stand, but the
+<p><strong>Separately — <a href="../qou-mlbg/"><code>qou-mlbg</code></a> has been corrected.</strong> Its zero-counts stand, but the
 conclusion drawn from them was too broad: Mathlib <em>does</em> carry the <code>B₂</code> Fourier
 fact, as <code>hasSum_one_div_nat_pow_mul_cos</code> in <code>NumberTheory/ZetaValues.lean</code>
 (at <code>k = 1</code> the constants collapse to exactly <code>π²</code>). <strong>The survey searched for the
 objects it would have named — <code>Polylog</code>, <code>dilog</code>, <code>Rogers</code> — and missed the
 content sitting under a different one.</strong></p>
 <p><strong>Roast target added:</strong> re-run that survey's logic against the <em>other</em> gaps before
-concluding anything is absent. Specifically, <code>qou-rhyp</code>'s inversion and Landen
+concluding anything is absent. Specifically, <a href="../qou-rhyp/"><code>qou-rhyp</code></a>'s inversion and Landen
 extensions were called "not in Mathlib" on the same reasoning that just failed
 once. That reasoning is now suspect. Mathlib genuinely has no <code>Li₂</code>, so those two
 probably <em>are</em> absent — but "probably" is exactly the word the earlier survey did
@@ -1363,7 +1363,7 @@ numerically to <code>1e-40</code>; <strong>check the <em>algebra</em> of the arg
 </blockquote>
 <p>Done, twice and independently:</p>
 <ul>
-<li><code>computations/probes/qbeta_5two_route14_fiveterm_arguments_exact_probe.py</code> —
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route14_fiveterm_arguments_exact_probe.py"><code>computations/probes/qbeta_5two_route14_fiveterm_arguments_exact_probe.py</code></a> —
 <strong>exact arithmetic</strong> in <code>ℚ(w)</code>, <code>w³ = 2w² + w − 1</code>, <code>fractions.Fraction</code> in the
 power basis. No floating point anywhere in the argument matching, so a
 near-miss cannot pass. 6 gates, all pass.</li>
@@ -1420,15 +1420,15 @@ why two of the five arguments come out with no denominator left.</li>
 cubic and everything is simpler there.</p>
 <h3>🔥 New roast items</h3>
 <ol start="4">
-<li><strong>The extended Rogers <code>L</code> is a <em>choice</em>.</strong> <code>qou-rhyp</code> now shows <code>hinv1</code> and
+<li><strong>The extended Rogers <code>L</code> is a <em>choice</em>.</strong> <a href="../qou-rhyp/"><code>qou-rhyp</code></a> now shows <code>hinv1</code> and
 <code>hlan1</code> were <strong>false</strong> for a Rogers <code>L</code> built on the corpus <code>LiTwo</code> (junk
 values off <code>[−1,1]</code>), and repairs them by <em>defining</em> the extension. The
 piecewise function is <strong>not proved equal</strong> to the analytic continuation of
 <code>Li₂</code>; agreement is checked at six points. Attack that gap — it is the one
 this lane created rather than inherited.</li>
-<li><strong>48% of the QOU Lean library is never compiled</strong> (<code>qou-orph</code>, measured:
+<li><strong>48% of the QOU Lean library is never compiled</strong> (<a href="../qou-orph/"><code>qou-orph</code></a>, measured:
 761/1598). Every "sorry-free, axioms audited" claim in this lane — including
-the file merged in #4658 — rested on hand-run targeted builds, not on
+the file merged in <a href="https://github.com/litlfred/qou/issues/4658">#4658</a> — rested on hand-run targeted builds, not on
 anything the repo maintains. Three modules are now wired into <code>QOU.lean</code>;
 758 are not. <strong>Do not read any axiom audit in this repo as a maintained
 property until that is fixed.</strong></li>
@@ -1460,7 +1460,7 @@ property until that is fixed.</strong></li>
 </tr>
 <tr>
 <td>transport <code>x=1 → x=−1</code></td>
-<td>envelope true but unformalized (<code>qou-trns</code>)</td>
+<td>envelope true but unformalized (<a href="../qou-trns/"><code>qou-trns</code></a>)</td>
 </tr>
 <tr>
 <td>extension = analytic continuation</td>
@@ -1485,7 +1485,7 @@ where the integrand is not integrable, per Mathlib convention);</li>
 </ul>
 <p><strong>This is the second time in this lane that a "we don't have X" conclusion came
 from searching for a name rather than a statement</strong> — the first was
-<code>hasSum_one_div_nat_pow_mul_cos</code> in <code>qou-mlbg</code>. The lesson did not stick the
+<code>hasSum_one_div_nat_pow_mul_cos</code> in <a href="../qou-mlbg/"><code>qou-mlbg</code></a>. The lesson did not stick the
 first time. Before writing "the corpus has no …", grep the corpus.</p>
 <h3>The refinement: item 4's two halves are NOT equally hard</h3>
 <p>Roast item 4 needs <code>extend</code> identified with <code>Re</code> of the analytic Rogers <code>L</code> at
@@ -1506,7 +1506,7 @@ plan item 4 as one job.</strong></p>
 <h3><code>ComplexDilogarithm.lean</code> is itself orphaned</h3>
 <p>It is <strong>not</strong> imported from <code>QOU.lean</code>, so <code>lake build</code> never compiles it —
 a ~500-line sorry-free complex dilogarithm that nothing in the repo checks.
-Exactly <code>qou-orph</code>'s thesis, in the file this lane most depends on.</p>
+Exactly <a href="../qou-orph/"><code>qou-orph</code></a>'s thesis, in the file this lane most depends on.</p>
 <h3>A near-miss worth recording</h3>
 <p><code>grep -c "sorry" ComplexDilogarithm.lean</code> returns <strong>3</strong>, and all three are in the
 module docstring, in prose asserting the file <em>is</em> sorry-free. I nearly recorded
@@ -1516,7 +1516,7 @@ lines.</strong></p>
 <h2>2026-08-08 — ROAST ITEM 2 RESOLVED, and it found a real defect</h2>
 <p>Item 2 read:</p>
 <blockquote>
-<p>"<code>qou-trns</code>, the envelope step. Confirmed by finite differences, which is
+<p>"<a href="../qou-trns/"><code>qou-trns</code></a>, the envelope step. Confirmed by finite differences, which is
 evidence, not proof. The IFT hypothesis (<code>min |disc| = 0.348</code>) was measured on
 a sampled arc — <strong>a finer sweep could in principle find a near-collision</strong>."</p>
 </blockquote>
@@ -1526,8 +1526,8 @@ a sampled arc — <strong>a finer sweep could in principle find a near-collision
 <p>Proof needs no numerics: <code>disc</code> is palindromic, so <code>disc(x)/x⁴ = Q(x + 1/x)</code> with
 <code>Q(u) = u⁴ − 6u³ + 7u² + 6u − 31</code>; points of <code>|x| = 1</code> are real <code>u ∈ [−2,2]</code>; and
 <code>Q(−2) = +49</code>, <code>Q(−1) = −23</code> in integers, so IVT gives a root. Full record in
-<code>qou-trns</code> and <code>qbeta_5two_route16_discriminant_vanishes_probe.py</code>.</p>
-<p><strong>This reopens <code>qou-trns</code> sub-gap 1</strong> (<code>k = 0</code> was "PINNED"; its continuity step
+<a href="../qou-trns/"><code>qou-trns</code></a> and <code>qbeta_5two_route16_discriminant_vanishes_probe.py</code>.</p>
+<p><strong>This reopens <a href="../qou-trns/"><code>qou-trns</code></a> sub-gap 1</strong> (<code>k = 0</code> was "PINNED"; its continuity step
 is false) and falsifies the envelope theorem's IFT hypothesis.</p>
 <h3>The methodological point — this is the fourth of a kind</h3>
 <p><code>0.348</code> was a <strong>grid minimum reported as a true minimum</strong>. Refining the scan
@@ -1545,7 +1545,7 @@ without the procedure.</strong> When a bean states a constant, it should state h
 was obtained, so the next reader can see what would falsify it.</p>
 <h3>Roast target added</h3>
 <p><strong>Every remaining numerically-obtained constant in this lane is suspect until
-its procedure is stated.</strong> In particular <code>qou-8v3k</code> and <code>qou-trns</code> both quote
+its procedure is stated.</strong> In particular <a href="../qou-8v3k/"><code>qou-8v3k</code></a> and <a href="../qou-trns/"><code>qou-trns</code></a> both quote
 <code>min |disc| = 0.348</code>; both are now wrong. Sweep for others.</p>
 <hr>
 <h2>2026-08-08 — a claim of mine, corrected by the literature</h2>
@@ -1562,13 +1562,13 @@ and <strong>is written down nowhere</strong>."</p>
 half really does need the boundary value — but the missing ingredient is a
 citation, not a discovery.</p>
 <p><strong>And the bigger one:</strong> the level-7 ladder is <strong>Watson (1937)</strong> (Kirillov §1.2.2).
-<code>qou-fivt</code> and <code>qou-abel</code> are annotated. The Lean work is a formalization of a
+<a href="../qou-fivt/"><code>qou-fivt</code></a> and <a href="../qou-abel/"><code>qou-abel</code></a> are annotated. The Lean work is a formalization of a
 classical identity family; the derivation route (five-term rather than
 duplication) and the formalization itself are what is new. Presenting the
 numerators as "DERIVED" carried an implication of novelty that is withdrawn.</p>
 <p><strong>Roast target added:</strong> sweep this lane for other claims of the form "not in the
 literature" / "written down nowhere" / "new". Two have now failed —
-<code>hasSum_one_div_nat_pow_mul_cos</code> in Mathlib (<code>qou-mlbg</code>), and this. The lane has
+<code>hasSum_one_div_nat_pow_mul_cos</code> in Mathlib (<a href="../qou-mlbg/"><code>qou-mlbg</code></a>), and this. The lane has
 a pattern of asserting absence without searching.</p>
 <hr>
 <h2>2026-08-08 — item 4 attacked: <code>extend</code> IS <code>Re L</code>, measured; Landen's core proved</h2>
@@ -1792,7 +1792,7 @@ to reach it would be wrong.</p>
 <h3>A fourth sighting of <code>−t</code> on log's cut, harmless this time</h3>
 <p><code>log x</code> carries an <code>iπ</code> for <code>x &#x3C; 0</code>, and it drops out of the real part — but
 because its partner factor <code>log(1−x)</code> is <strong>real</strong>, not because the cut was
-avoided. Corrections 5 and 6 in #4701 and the level-7 bridge's <code>arg(−t) = π</code>
+avoided. Corrections 5 and 6 in <a href="https://github.com/litlfred/qou/issues/4701">#4701</a> and the level-7 bridge's <code>arg(−t) = π</code>
 were the other three. Recorded in the module docstring rather than passed over,
 since the first three were all missed on the way past.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
@@ -1835,22 +1835,22 @@ arguments <code>extended_sum</code> uses, none of which is <code>0</code> or <co
 (integrability on the cut, continuity on the cut, the on-cut derivative,
 <code>cLiTwoExt 1 = π²/6</code>, the inversion identity) and
 <code>QOU/MathlibExt/ComplexDilogarithmLanden.lean</code> (Landen's identity, constant
-included). See <code>qou-invr</code> for the route and for the three predictions this lane
+included). See <a href="../qou-invr/"><code>qou-invr</code></a> for the route and for the three predictions this lane
 made about it that were wrong.</p>
 <p><strong>⚠ What item 4 was and was not.</strong> It was one input to the level-7 bridge — the
 link letting <code>extended_sum</code> (about the piecewise <code>extend</code>) talk to the bridge
 (which computes with the analytic <code>Re L</code>). Closing it does <strong>not</strong> close the sum
-rule, does not touch Gap A (<code>qou-glbl</code>), and does not perform the assembly
-(<code>qou-asem</code>) it unblocks.</p>
+rule, does not touch Gap A (<a href="../qou-glbl/"><code>qou-glbl</code></a>), and does not perform the assembly
+(<a href="../qou-asem/"><code>qou-asem</code></a>) it unblocks.</p>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
-<h2>Round 72 Progress (PR #8491)</h2>
+<h2>Round 72 Progress (<a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a>)</h2>
 <ul>
-<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <code>litlfred/qou#8491</code> (C1 <code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code>, C2 <code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code>, 80-dps mpmath witness verified, 0 static audit findings).</li>
+<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <a href="https://github.com/litlfred/qou/issues/8491"><code>litlfred/qou#8491</code></a> (C1 <a href="https://github.com/litlfred/qou/commit/0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd"><code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/a9b922df9d2baa717878dbac10e60b5a5c341c6e"><code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code></a>, 80-dps mpmath witness verified, 0 static audit findings).</li>
 </ul>
-<h2>2026-11-27: PR #8491 closed unmerged (stale reference)</h2>
-<p>PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <code>22b1f41263</code>. Already on main in some form: <code>LiTwo_neg_one</code> (<code>QCalculus/LiTwoNegOne.lean</code>, <code>MathlibExt/DilogarithmArchimedeanLimit.lean</code>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<code>QOU/Core/WitnessObstruction.lean</code>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
+<h2>2026-11-27: <a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a> closed unmerged (stale reference)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a> was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <a href="https://github.com/litlfred/qou/commit/22b1f41263"><code>22b1f41263</code></a>. Already on main in some form: <code>LiTwo_neg_one</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiTwoNegOne.lean"><code>QCalculus/LiTwoNegOne.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean"><code>MathlibExt/DilogarithmArchimedeanLimit.lean</code></a>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/WitnessObstruction.lean"><code>QOU/Core/WitnessObstruction.lean</code></a>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
 <h2>2026-11-27 — the 5₂ sum rule is PROVED on main; this bean's gap is closed (thread "Define θ_K and prove the 5₂ sum rules")</h2>
-<p>Checked against qou <code>main</code> at <code>4c79801ea</code>. The chain this bean tracks is closed by theorems already on main:</p>
+<p>Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/4c79801ea"><code>4c79801ea</code></a>. The chain this bean tracks is closed by theorems already on main:</p>
 <table>
 <thead>
 <tr>
@@ -1863,7 +1863,7 @@ rule, does not touch Gap A (<code>qou-glbl</code>), and does not perform the ass
 <tr>
 <td>the sum rule itself, Σ Re Vⱼ = −3π²/2 at the actual roots of X³ − 2X² + 3X − 1</td>
 <td><code>fiveTwoSaddleSumRule_holds</code>, <code>fiveTwo_sum_V</code>, <code>fiveTwo_saddle_sum_rule</code></td>
-<td><code>QCalculus/FiveTwoComplexPentagon.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean"><code>QCalculus/FiveTwoComplexPentagon.lean</code></a></td>
 </tr>
 <tr>
 <td>complex five-term identity on <code>rogersDomain</code></td>
@@ -1873,7 +1873,7 @@ rule, does not touch Gap A (<code>qou-glbl</code>), and does not perform the ass
 <tr>
 <td>Abel five-term on (0,1) for the corpus <code>rogersL</code></td>
 <td><code>rogersL_fiveTerm</code></td>
-<td><code>MathlibExt/FiveTwoAbelFiveTerm.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoAbelFiveTerm.lean"><code>MathlibExt/FiveTwoAbelFiveTerm.lean</code></a></td>
 </tr>
 <tr>
 <td>level-7 numerators (17, 5, −1), unconditional</td>
@@ -1892,11 +1892,11 @@ rule, does not touch Gap A (<code>qou-glbl</code>), and does not perform the ass
 </tr>
 </tbody>
 </table>
-<p>The direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does <strong>not</strong> go through the Route 8 transport, so <code>qou-trns</code>'s envelope theorem and Gap A (<code>qou-glbl</code>) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.</p>
-<p>Build check: rebuilt the cone from source (stale cached oleans replaced, <code>.srcsha</code>-checked) and ran <code>scripts/lean-verify.sh</code>: all six theorems above compile, and <code>#print axioms</code> on each gives <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p>The direct proof (complex pentagon at the saddle pair, then branch equations from y² = (1−y)³) does <strong>not</strong> go through the Route 8 transport, so <a href="../qou-trns/"><code>qou-trns</code></a>'s envelope theorem and Gap A (<a href="../qou-glbl/"><code>qou-glbl</code></a>) are no longer on the critical path of the sum rule. They remain open only as statements about the transport itself.</p>
+<p>Build check: rebuilt the cone from source (stale cached oleans replaced, <code>.srcsha</code>-checked) and ran <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a>: all six theorems above compile, and <code>#print axioms</code> on each gives <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <p>Recommendation: mark <code>completed</code> (owner card in the thread). Status left unchanged here per the no-unilateral-closure rule.</p>
 <h2>2026-11-27 — completed (Carl, closure card in thread "Define θ_K and prove the 5₂ sum rules")</h2>
-<p>Closed with the theorem pointers above. <code>qou-trns</code> stays open for the envelope theorem as its own statement.</p>
+<p>Closed with the theorem pointers above. <a href="../qou-trns/"><code>qou-trns</code></a> stays open for the envelope theorem as its own statement.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-06T00:00:00Z">2026-08-06 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T23:06:43Z">2026-11-23 23:06 UTC</time></td></tr>
     </tbody></table>
@@ -1232,8 +1232,8 @@ zero criteria had ever been evaluated, but populated <code>source_hashes</code> 
 staleness check report them current, so they actively suppressed QA. The
 chapter now has <strong>no</strong> sidecar coverage. Needs a real <code>qa-sweep</code> run, which
 needs the <code>folio-assistant</code> pipeline
-(<code>scripts/setup-folio-assistant.sh</code>) — not available in the sandbox this pass.
-Same defect still live in <code>appendix-standard-model/strand-twist-datum.qa.json</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>) — not available in the sandbox this pass.
+Same defect still live in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/appendix-standard-model/strand-twist-datum.qa.json"><code>appendix-standard-model/strand-twist-datum.qa.json</code></a>
 and 6 <code>section-title-audit.qa.json</code> files across 5 papers.</p>
 </li>
 <li>
@@ -1283,7 +1283,7 @@ consequence, not derived; the one cross-check gives ≈6% vs ≈3.3%).</p>
 </li>
 </ol>
 <hr>
-<p><strong>2026-08-08 update (PR #4727).</strong> Item 4 is <strong>discharged</strong>, and it was the
+<p><strong>2026-08-08 update (<a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>).</strong> Item 4 is <strong>discharged</strong>, and it was the
 smallest of four defects in that file. Opening it to fix the <code>native_decide</code>
 found three more that this bean did not catch:</p>
 <ul>
@@ -1301,11 +1301,11 @@ separation (<code>qSerre_not_constant</code>, witnessed at q = 2) was added, sin
 constancy of the Cartan datum is true by construction and carries nothing
 alone. The <code>.md</code>/<code>.ts</code> over-claims were corrected to say the q-independence is
 <strong>standard</strong> (Lusztig/Kashiwara), cited and not formalised here. Audit:
-<code>docs/audits/2026-08-08-weyl-invariance-file-repair.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-weyl-invariance-file-repair.md"><code>docs/audits/2026-08-08-weyl-invariance-file-repair.md</code></a>.</p>
 <p>Item 3 (<code>Sym2Gate.lean</code> vacuous) still stands — it compiles, and the chapter
 prose already labels it honestly, so it is correctly-labelled rather than
-misleading. The generalised sweep is bean <code>qou-k448</code>.</p>
-<h2>Item 3 detail (added 2026-08-22, folded from redundant qou-v4ns)</h2>
+misleading. The generalised sweep is bean <a href="../qou-k448/"><code>qou-k448</code></a>.</p>
+<h2>Item 3 detail (added 2026-08-22, folded from redundant <a href="../qou-v4ns/">qou-v4ns</a>)</h2>
 <p>WHY Sym2Gate.lean item 3 stays a gap rather than 'just not done': the real
 claim (SU(3) fundamental 𝟑 is complex type, 𝟑̄≠𝟑 ⇒ Sym²(𝟑)=𝟔 irreducible ⇒
 passes the gate) is currently UNSTATABLE faithfully — Mathlib has no
@@ -1321,7 +1321,7 @@ content-free axiom su3_sym2_irreducible and restate octonion_3_passes_sym2_gate
 FS indicator (-1)^{2j}. (Both decls are advisory in the vacuity ledger; the
 file docstring already documents the vacuity honestly.)</p>
 <h2>═══ TIERED WORKPLAN (2026-08-23) ═══</h2>
-<p>The 7 open items, ordered by tractability. (Item 4 already discharged, PR #4727.)</p>
+<p>The 7 open items, ordered by tractability. (Item 4 already discharged, <a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>.)</p>
 <p><strong>T1 — Lean coverage for the 3 backing-free props [item 2, tractable-first].</strong>
 prop:meson-octet-decomposition, prop:borromean-decuplet, prop:schur-weyl-eightfold.
 ASSESS each: if the claim is dimension-count arithmetic (like sym2_dim_3:
@@ -1361,7 +1361,7 @@ obstruction half (alternating channel (1³)=0 iff N&#x3C;3; decuplet forces N=3;
 (eightfold_channels_at_three: weylDimSym 3 = 10 ∧ weylDimMixed 3 = 8 ∧
 weylDimAlt 3 = 1 ∧ 3³ = 10+2·8+1, sorry-free via decide).</li>
 </ul>
-<p>DONE this session: wired prop:borromean-decuplet → RowCapObstruction.eightfold_channels_at_three (no new Lean — reused the existing sorry-free decl per anti-duplication). Backs the block's stated dimension C(5,3)=10; the topological realisation stays def:borromean-baryon + weight table, and quantum Schur-Weyl duality itself stays open (qou-8pl3).</p>
+<p>DONE this session: wired prop:borromean-decuplet → RowCapObstruction.eightfold_channels_at_three (no new Lean — reused the existing sorry-free decl per anti-duplication). Backs the block's stated dimension C(5,3)=10; the topological realisation stays def:borromean-baryon + weight table, and quantum Schur-Weyl duality itself stays open (<a href="../qou-8pl3/">qou-8pl3</a>).</p>
 <p>STILL OPEN in item 2: prop:meson-octet-decomposition — its dimension shadow is 3⊗3̄ = 8⊕1 (9 = 8+1), a DIFFERENT decomposition than V^⊗3 (RowCapObstruction is baryon V^⊗3, not meson qq̄). Needs either a small new 9=8+1 lemma or a note that the octet dim matches weylDimMixed. Deferred.
 Remaining tiers T2 (Sym2Gate SU(3)/FS), T3 (octonion def), T4 (QA sidecars) unchanged.</p>
 <h2>PROGRESS 2026-08-23 (2) — T1 CLOSED (all 3 item-2 props now Lean-backed)</h2>
@@ -1377,7 +1377,7 @@ lean-direct exit 0; #print axioms [propext, Quot.sound], no sorryAx; vacuity aud
 <p>item 2 status: ALL THREE props now backed —</p>
 <ul>
 <li>prop:schur-weyl-eightfold: RowCapObstruction.weyl_dim_alt_eq_zero_iff (already, sibling).</li>
-<li>prop:borromean-decuplet: RowCapObstruction.eightfold_channels_at_three (this arc, PR #5508).</li>
+<li>prop:borromean-decuplet: RowCapObstruction.eightfold_channels_at_three (this arc, <a href="https://github.com/litlfred/qou/pull/5508">PR #5508</a>).</li>
 <li>prop:meson-octet-decomposition: MesonOctet.meson_octet_at_three (this arc).
 All are DIMENSION shadows; the rep-level SU(3) Clebsch-Gordan + weight assignments
 remain the genuine SU(3) content (Mathlib gap), unchanged. T1 done.</li>
@@ -1409,11 +1409,11 @@ reviewers) — NOT a clean session increment. Route via /integration-audit or a
 dedicated qa-drain pass, not a session-tail sweep. Blocks I touched this arc
 (borromean-decuplet, meson-octet) are stale like all others (chapter-wide, not
 caused by my lean.ref adds specifically).</p>
-<h2>═══ qou-8fl1 STATUS AFTER go-on-all (2026-08-23) ═══</h2>
+<h2>═══ <a href="./">qou-8fl1</a> STATUS AFTER go-on-all (2026-08-23) ═══</h2>
 <ul>
 <li>item 2 (3 backing-free props): DONE — all Lean-backed at dimension level (T1).</li>
-<li>item 3 (Sym2Gate vacuity): DONE — vacuous decls removed/restated (T2, PR #5524).</li>
-<li>item 4: already discharged (PR #4727).</li>
+<li>item 3 (Sym2Gate vacuity): DONE — vacuous decls removed/restated (T2, <a href="https://github.com/litlfred/qou/pull/5524">PR #5524</a>).</li>
+<li>item 4: already discharged (<a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>).</li>
 <li>item 1 (empty sidecars): DONE — 0 empty (sibling-restored, verified).</li>
 <li>item 5 (def:octonion-algebra): OPEN — large (author octonion algebra; Mathlib
 has none) or keep literature citation. Not a clean session increment.</li>
@@ -1435,7 +1435,7 @@ resolution; 0 sorry, no True-concl)
 item 3  Sym2Gate.lean carries no axiom, no <code>: True</code> conclusion. The removed
 su3_sym2_irreducible survives only in two docstring lines recording
 that it WAS removed.
-item 4  discharged earlier (PR #4727).</p>
+item 4  discharged earlier (<a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>).</p>
 <p>Zero sorry, zero axiom, zero True-conclusions across all 10 files in
 lean/QOU/Eightfold/.</p>
 <p>Method note, because it cost three wrong readings before it gave a right one:
@@ -1501,8 +1501,8 @@ selection rule. Open physics.</li>
 This bean is now essentially at its research frontier; no clean formalization
 increment remains.</li>
 </ul>
-<h2>2026-09-03 re-measure (PR #6458, bean qou-lvux) — items 1, 2, 5 are STALE; 3, 6, 7 stand</h2>
-<p>Measured on this branch (main <code>8ddfeaf1</code>):</p>
+<h2>2026-09-03 re-measure (<a href="https://github.com/litlfred/qou/pull/6458">PR #6458</a>, bean <a href="../qou-lvux/">qou-lvux</a>) — items 1, 2, 5 are STALE; 3, 6, 7 stand</h2>
+<p>Measured on this branch (main <a href="https://github.com/litlfred/qou/commit/8ddfeaf1"><code>8ddfeaf1</code></a>):</p>
 <ul>
 <li>
 <p><strong>Item 1 (QA sidecars) — RETIRED.</strong> All 16 <code>eightfold-way/*.qa.json</code> now carry
@@ -1518,7 +1518,7 @@ none <code>{}</code>. The "no sidecar coverage" state this item describes no lon
 </li>
 <li>
 <p><strong>Item 5 (<code>def:octonion-algebra</code>) — RETIRED.</strong> Block exists
-(<code>eightfold-way/octonion-algebra.{md,ts}</code>, authored 2026-08-29, <code>qou-7arp</code>);
+(<code>eightfold-way/octonion-algebra.{md,ts}</code>, authored 2026-08-29, <a href="../qou-7arp/"><code>qou-7arp</code></a>);
 <code>color-su3-from-g2.ts</code> <code>uses: ["def:octonion-algebra"]</code> resolves.</p>
 </li>
 <li>
@@ -1526,23 +1526,23 @@ none <code>{}</code>. The "no sidecar coverage" state this item describes no lon
 </li>
 <li>
 <p><strong>Item 3 (<code>Sym2Gate.lean</code> arithmetic-only)</strong> — STILL LIVE; worked on this branch
-(see qou-lvux). <code>prop:color-su3-from-g2</code> <code>lean.ref</code> points at
+(see <a href="../qou-lvux/">qou-lvux</a>). <code>prop:color-su3-from-g2</code> <code>lean.ref</code> points at
 <code>Sym2Gate.sym2_dim_3 : 3*(3+1)/2 = 6</code>, which derives nothing the block claims.</p>
 </li>
 <li>
 <p><strong>Items 6, 7</strong> — unchanged (research-gated <code>.ts</code> TODOs; §8 owners).</p>
 </li>
 <li>
-<p><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</p>
+<p><strong>Round 97 (<a href="https://github.com/litlfred/qou/issues/8432"><code>litlfred/qou#8432</code></a>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/e883e42fdde30a6d22e385b72041c6f52899312f"><code>e883e42fdde30a6d22e385b72041c6f52899312f</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/56d66b28962228fdc58ad152218bdd3754f7c059"><code>56d66b28962228fdc58ad152218bdd3754f7c059</code></a>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</p>
 </li>
 </ul>
-<h2>2026-11-23 — Worker 20 (qou-8fw2) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package qou-8fw2).</h2>
+<h2>2026-11-23 — Worker 20 (<a href="../qou-8fw2/">qou-8fw2</a>) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package <a href="../qou-8fw2/">qou-8fw2</a>).</h2>
 <hr>
-<p><strong>Worker 20 () Delivery — 2026-11-23 (, Issue #9222, PR #9223):</strong></p>
+<p><strong>Worker 20 () Delivery — 2026-11-23 (, <a href="https://github.com/litlfred/qou/issues/9222">Issue #9222</a>, <a href="https://github.com/litlfred/qou/pull/9223">PR #9223</a>):</strong></p>
 <ul>
-<li>Commits: <code>3c6d1b9dc71</code> (pre-registration), <code>39a4158b03b</code> (<code>HyperbolicMesonClaspAndDiquarkSplit.lean</code>, <code>QOU.lean</code> 22-module wiring, Ch. 10 content sync, 80-dps probe), <code>e28c1294e44</code> (witness stamp <code>allPassed: True</code>, <code>stale: False</code>, <code>q0Anchor: proton</code>).</li>
+<li>Commits: <a href="https://github.com/litlfred/qou/commit/3c6d1b9dc71"><code>3c6d1b9dc71</code></a> (pre-registration), <a href="https://github.com/litlfred/qou/commit/39a4158b03b"><code>39a4158b03b</code></a> (<code>HyperbolicMesonClaspAndDiquarkSplit.lean</code>, <code>QOU.lean</code> 22-module wiring, Ch. 10 content sync, 80-dps probe), <a href="https://github.com/litlfred/qou/commit/e28c1294e44"><code>e28c1294e44</code></a> (witness stamp <code>allPassed: True</code>, <code>stale: False</code>, <code>q0Anchor: proton</code>).</li>
 <li>Lean 4 (<code>QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean</code>): 0 errors, 0 warnings, 0 placeholders, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only.</li>
-<li>80-dps Probe &#x26; Witness (<code>computations/probes/sm8w_eightfold_clasp_diquark_gmo/</code>): passed <code>probe-float64-guard --diff</code>, <code>witness_raw_float64_audit --strict</code>, <code>mpf_context_dps_audit --strict</code>, and <code>lean-orphan-audit --diff</code>.</li>
+<li>80-dps Probe &#x26; Witness (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/sm8w_eightfold_clasp_diquark_gmo"><code>computations/probes/sm8w_eightfold_clasp_diquark_gmo/</code></a>): passed <code>probe-float64-guard --diff</code>, <code>witness_raw_float64_audit --strict</code>, <code>mpf_context_dps_audit --strict</code>, and <code>lean-orphan-audit --diff</code>.</li>
 <li>Wired all 21 previously orphaned sorry-free <code>QOU/Eightfold/*.lean</code> and <code>QOU/EightfoldWay/*.lean</code> modules plus <code>HyperbolicMesonClaspAndDiquarkSplit</code> into <code>QOU.lean</code>, wired <code>rem:flavor-charge-assignments</code>, <code>rem:dictionary-flavor-layer</code>, and <code>rem:eightfold-open-problems</code>, and verified <code>lean-orphan-audit --diff</code>, <code>block-manifest-audit --diff</code>, <code>check-citation-keys --strict</code>, <code>check-computation-status --strict</code>, and zero Ch. 10 voice leaks.</li>
 </ul>
 

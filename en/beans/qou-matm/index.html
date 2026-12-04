@@ -1220,7 +1220,7 @@ Path A = F1's cached <code>chi_lambda</code> per λ ⊢ 12; Path B = iterated Su
 branching <code>H_12 ↓ H_9 × H_3</code> with Halley-refined H_3 Wedderburn projectors
 (<code>path_b_chi_h12</code> in <code>sublemma_2_1_h12_he4_branching.py</code>).</p>
 <p>Until 3d38dab07 this comparison never ran: F1's witness was re-schema'd at
-#4619 and the loader read the pre-#4619 field through a <code>.get(..., [])</code>, so it
+<a href="https://github.com/litlfred/qou/issues/4619">#4619</a> and the loader read the pre-<a href="https://github.com/litlfred/qou/issues/4619">#4619</a> field through a <code>.get(..., [])</code>, so it
 silently got an empty Path A and asserted <code>0 == 0</code>. With the loader fixed, the
 first real measurement is:</p>
 <table>
@@ -1308,9 +1308,9 @@ seminormal character, to see whether the discrepancy is one bad LR coefficient
 or a wholesale misgrouping.</p>
 <p>Related but separate: draining this producer's remaining 32 raw float64 witness
 fields (the per-λ character dicts) requires moving <code>path_b_chi_h12</code> off numpy
-complex128, which is why its witness stays uncommitted (<code>qou-poi1</code>).</p>
-<h2>Re-measured 2026-08-26 post-#5824 — the finding SPLITS, and survives</h2>
-<p>Main now carries #5824's p-n convention flip
+complex128, which is why its witness stays uncommitted (<a href="../qou-poi1/"><code>qou-poi1</code></a>).</p>
+<h2>Re-measured 2026-08-26 post-<a href="https://github.com/litlfred/qou/issues/5824">#5824</a> — the finding SPLITS, and survives</h2>
+<p>Main now carries <a href="https://github.com/litlfred/qou/issues/5824">#5824</a>'s p-n convention flip
 (<code>GRAM_PN_CONVENTION -> BringColorWeighted</code>), which changes
 <code>he4_braid_canonical</code>'s I_pn offset via <code>pn_interface_offset_from_h</code>. Re-ran
 phase25 against it with no change to <code>path_b_chi_h12</code>:</p>
@@ -1410,7 +1410,7 @@ the <code>H3_GROUP_AT_H12</code> strand indexing — the three candidates listed
 the fourth (Path-A staleness) now eliminated.</p>
 <h2>RETRACTED 2026-08-26 — <code>path_b_chi_h12</code> is exact; this was two different braid words</h2>
 <p>This bean's premise was wrong, and the dimension split I built it on has a much
-simpler cause. Superseded by <strong><code>qou-oppb</code></strong>.</p>
+simpler cause. Superseded by <strong><a href="../qou-oppb/"><code>qou-oppb</code></a></strong>.</p>
 <p>Diagnostic:
 <a href="../computations/probes/he4_canonical_braid_word_disagreement_probe.py"><code>computations/probes/he4_canonical_braid_word_disagreement_probe.py</code></a>.</p>
 <p><strong>1. The branching is complete.</strong> For all 8 targets,
@@ -1434,15 +1434,15 @@ not. Every one of my four candidate causes is eliminated, including the fourth
 two different braid words and calls the difference a verification failure. Its
 0/8 is real as an observation and meaningless as a verdict on the branching
 machinery.</p>
-<h3>Correction to the post-#5824 note above</h3>
+<h3>Correction to the post-<a href="https://github.com/litlfred/qou/issues/5824">#5824</a> note above</h3>
 <p>That note said "the O(1) disagreement is an unrelated structural defect in
 <code>path_b_chi_h12</code>" and called the finding "cleaner, one confound removed". The
 first half is now retracted — there is no defect in <code>path_b_chi_h12</code>. The second
 half stands and was in fact the useful part: removing the p-n confound is what
 left a residual clean enough to chase to the actual cause.</p>
 <h3>What remains open</h3>
-<p>Not this. <code>qou-oppb</code>: which of the two canonical-⁴He constructions is intended,
-and collapsing them to one so the question cannot recur. Also <code>qou-b4xn</code>, whose
+<p>Not this. <a href="../qou-oppb/"><code>qou-oppb</code></a>: which of the two canonical-⁴He constructions is intended,
+and collapsing them to one so the question cannot recur. Also <a href="../qou-b4xn/"><code>qou-b4xn</code></a>, whose
 subject is <code>atom_braid_word_3A</code> and which may bear on the same choice.</p>
 <p>Leaving this bean open would keep pointing agents at <code>path_b_chi_h12</code>, which is
 correct.</p>

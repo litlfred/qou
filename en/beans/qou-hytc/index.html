@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T19:42:44Z">2026-08-28 19:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:49Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Left open deliberately by PR #5910, which drained the other 1232.</p>
+<p>Left open deliberately by <a href="https://github.com/litlfred/qou/pull/5910">PR #5910</a>, which drained the other 1232.</p>
 <h2>What is left</h2>
 <p>Of the 1296 raw-float64 <code>.assertions[].tolerance</code> fields on <code>main</code> at
-<code>60f0937d15</code>, 1232 were DECLARED literals and are now serialised as such.
+<a href="https://github.com/litlfred/qou/commit/60f0937d15"><code>60f0937d15</code></a>, 1232 were DECLARED literals and are now serialised as such.
 The remaining <strong>64 are COMPUTED</strong> — most likely an error budget scaled off
 the expected value:</p>
 <pre><code>1025.6028557082007   13221.970394462982   0.0222456607
@@ -1248,7 +1248,7 @@ not a typed constant.</p>
 <p>Per-producer, one at a time: carry the tolerance as <code>mpmath.mpf</code> from
 whatever computes it and serialise with <code>_precision.fmt</code>, exactly as for
 any other computed quantity. There is no shared-path shortcut here —
-that is the whole reason this is a separate bean from #5910.</p>
+that is the whole reason this is a separate bean from <a href="https://github.com/litlfred/qou/issues/5910">#5910</a>.</p>
 <h2>Also left, and not this bean</h2>
 <ul>
 <li><code>.assertions[].computed</code> (84 fields) and <code>.assertions[].expected</code> (27)
@@ -1257,8 +1257,8 @@ treatment, different field.</li>
 <li>~200 integral-valued tolerances (<code>0.0</code>, <code>1.0</code>). Exact in binary64 and
 already excused by the ratchet — nothing to fix.</li>
 </ul>
-<h2>Progress 2026-11-17 (PR #8290)</h2>
-<p>Lifted <code>computations/tau-lepton-nf.py</code> to full <code>mpmath.mpf</code> (<code>set_compute_dps()</code>, <code>Q_50_DIGIT_STR</code>, <code>VOL_FIGURE_EIGHT_50_STR</code>, <code>MASS_RATIO_MU_E_STR</code>, <code>_precision.fmt</code>), draining all 4 computed <code>float64</code> assertion tolerances and all 64 other raw <code>float64</code> fields in <code>computations/tau-lepton-nf.witness.json</code> (<code>68 -> 0</code> raw <code>float64</code>) on PR #8290 (<code>1c907342f24ac048c99eb24f30832b0b87b024b0</code>).</p>
+<h2>Progress 2026-11-17 (<a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a>)</h2>
+<p>Lifted <a href="https://github.com/litlfred/qou/blob/HEAD/computations/tau-lepton-nf.py"><code>computations/tau-lepton-nf.py</code></a> to full <code>mpmath.mpf</code> (<code>set_compute_dps()</code>, <code>Q_50_DIGIT_STR</code>, <code>VOL_FIGURE_EIGHT_50_STR</code>, <code>MASS_RATIO_MU_E_STR</code>, <code>_precision.fmt</code>), draining all 4 computed <code>float64</code> assertion tolerances and all 64 other raw <code>float64</code> fields in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/tau-lepton-nf.witness.json"><code>computations/tau-lepton-nf.witness.json</code></a> (<code>68 -> 0</code> raw <code>float64</code>) on <a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a> (<a href="https://github.com/litlfred/qou/commit/1c907342f24ac048c99eb24f30832b0b87b024b0"><code>1c907342f24ac048c99eb24f30832b0b87b024b0</code></a>).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

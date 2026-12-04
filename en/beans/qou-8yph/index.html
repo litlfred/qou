@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>sp01</code> (the critical path into the whole Specht cluster) names two possible
+<p><a href="../sp01/"><code>sp01</code></a> (the critical path into the whole Specht cluster) names two possible
 routes and rules on the first:</p>
 <blockquote>
 <p>Needs char-0 Cauchy-Binet (det(A A^T) = Σ det(A_J)^2 > 0, <strong>Mathlib lacks
@@ -1226,9 +1226,9 @@ positive-definiteness of the tabloid-orthonormal form.</p>
 cauchy_binet / CauchyBinet, and no lemma expressing a determinant as a sum
 over column subsets. <code>det_mul</code> covers only the square case.</p>
 <h2>What this unblocks</h2>
-<p><code>specht_form_nondegenerate</code> (sp01 / qou-0xyc) → <code>specht_isSimple</code> → the five
+<p><code>specht_form_nondegenerate</code> (sp01 / <a href="../qou-0xyc/">qou-0xyc</a>) → <code>specht_isSimple</code> → the five
 downstream Specht sorries. It is also the natural tool for the ℤ-Gram
-corank argument <code>qou-0xyc</code> calls its "surviving route", since
+corank argument <a href="../qou-0xyc/"><code>qou-0xyc</code></a> calls its "surviving route", since
 <code>det(G) = det(M Mᵀ) = Σ_J det(M_J)² > 0</code> gives non-degeneracy directly over
 any char-0 field, without the ℝ specialization the owner declined in 2026-07-25.</p>
 <h2>Statement</h2>
@@ -1261,7 +1261,7 @@ frontier marked, never with a weakened statement.</p>
 <li class="task-list-item"><input type="checkbox" disabled> Injective φ factors as strictMono ∘ perm</li>
 <li class="task-list-item"><input type="checkbox" disabled> Assemble</li>
 <li class="task-list-item"><input type="checkbox" disabled> <code>det (A * Aᵀ) = Σ det(A_f)²</code> corollary</li>
-<li class="task-list-item"><input type="checkbox" disabled> Wire into sp01 / qou-0xyc</li>
+<li class="task-list-item"><input type="checkbox" disabled> Wire into sp01 / <a href="../qou-0xyc/">qou-0xyc</a></li>
 </ul>
 <h2>Progress 2026-08-08 — scaffold + Leibniz step</h2>
 <p><code>QOU/MathlibExt/CauchyBinet.lean</code>, building green.</p>
@@ -1493,7 +1493,7 @@ absent upstream (no file matches <code>Cauchy-Binet</code>/<code>cauchy_binet</c
 <code>det_mul</code> is square-only), and this file is self-contained apart from those
 Mathlib APIs.</p>
 <h3>Next</h3>
-<p>Wire <code>det_gram_map_ne_zero</code> into <code>sp01</code> / <code>qou-0xyc</code> — that is a separate
+<p>Wire <code>det_gram_map_ne_zero</code> into <a href="../sp01/"><code>sp01</code></a> / <a href="../qou-0xyc/"><code>qou-0xyc</code></a> — that is a separate
 bean's work, not this one's.</p>
 
 

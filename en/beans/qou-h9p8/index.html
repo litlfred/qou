@@ -1239,14 +1239,14 @@ $z$-trace):</p>
 </table>
 <p>The mass channel's production code computes convention <strong>D</strong>
 ($z = q^3/(q^2+1)$, $y_{(1^3)} = 0$), and
-<code>docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md</code> shows D is
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md"><code>docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md</code></a> shows D is
 forced once the mass fibre is the 2-dimensional $\mathrm{SU}_q(2)$ fundamental.
 So the <code>mass</code> channel is <code>disputed</code> in
-<code>docs/coordination/trace-convention-registry.json</code>: definitional C, production D.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a>: definitional C, production D.</p>
 <p><strong>Open question: does the definitional side move to D, and if so where?</strong></p>
 <h2>What was attempted (2026-08-08, branch <code>claude/fix-markov-z-stipulation-2026-08-08</code>)</h2>
 <p>The naming half was fixed; the value half was <strong>declined as not an agent's call</strong>.
-Full reasoning: <code>docs/audits/2026-08-08-markov-axioms-naming-vs-z-value.md</code>.</p>
+Full reasoning: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-markov-axioms-naming-vs-z-value.md"><code>docs/audits/2026-08-08-markov-axioms-naming-vs-z-value.md</code></a>.</p>
 <ul>
 <li>Both blocks now say plainly <em>which</em> member of the Ocneanu family their $z$ is,
 and <code>jones-markov-trace.md</code>'s outright false sentence ("computes the Jones
@@ -1259,10 +1259,10 @@ drift apart.</li>
 </ul>
 <h2>Why it was not closed</h2>
 <ol>
-<li><code>docs/audits/2026-08-08-trace-convention-registry-and-doc-fix.md</code> §6 follow-up
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-trace-convention-registry-and-doc-fix.md"><code>docs/audits/2026-08-08-trace-convention-registry-and-doc-fix.md</code></a> §6 follow-up
 1 reserves it: <em>"either establish the TL premise, in which case D is forced and
 the definition chain should be corrected to say so, or accept C and take the
-−197 ppm. <strong>Do not decide by match.</strong>"</em> Bean <code>qou-3qrv</code>.</li>
+−197 ppm. <strong>Do not decide by match.</strong>"</em> Bean <a href="../qou-3qrv/"><code>qou-3qrv</code></a>.</li>
 <li>The pro-D audit explicitly scopes D to the <em>fibre</em>, not to $\mathrm{H}_n(R,q)$:
 <em>"It is <strong>not</strong> a claim that C is not a Markov trace on $\mathrm{H}_3(q)$ — it
 is one … and every statement about it as such stands."</em> Both pinning blocks are
@@ -1282,7 +1282,7 @@ binding's <code>definitional_source</code> is that same line while binding produ
 <h2>Next honest step</h2>
 <p>Not a fix — a decision, then a chapter-wide pass:</p>
 <ol>
-<li>Owner rules on <code>qou-3qrv</code> (C production, or D definition, or an explicit split).</li>
+<li>Owner rules on <a href="../qou-3qrv/"><code>qou-3qrv</code></a> (C production, or D definition, or an explicit split).</li>
 <li><strong>If D:</strong> work the ≥ 8-site list above in one commit, <code>thm:jones-markov-trace</code>
 and its Lean sibling first, and re-source <code>binding</code>'s registry row in the same
 commit so it does not silently flip to disputed.</li>
@@ -1343,7 +1343,7 @@ forces <strong>D</strong>.</p>
 note: both blocks now lead with <code>z = q^3/(q^2+1)</code> and carry the excision
 explicitly; the C form survives in each only as documented history, not as a
 live stipulation. There is nothing left to do here.</p>
-<p>Salvaged alongside its audit doc from PR #4767, which was closed as superseded.
+<p>Salvaged alongside its audit doc from <a href="https://github.com/litlfred/qou/pull/4767">PR #4767</a>, which was closed as superseded.
 Landing this bean at <code>todo</code> would have put a closed item back into the queue —
 the failure mode the corpus-grep checklist exists to prevent — so it is
 recorded <code>completed</code> instead.</p>

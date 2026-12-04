@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T23:17:41Z">2026-08-15 23:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:11:06Z">2026-11-28 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Found while closing qou-zdz5 (PR #5170)</h2>
-<p>#5170 fixed <code>computations/knot-volumes.py</code>, whose witness was frozen because
+<h2>Found while closing <a href="../qou-zdz5/">qou-zdz5</a> (<a href="https://github.com/litlfred/qou/pull/5170">PR #5170</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5170">#5170</a> fixed <a href="https://github.com/litlfred/qou/blob/HEAD/computations/knot-volumes.py"><code>computations/knot-volumes.py</code></a>, whose witness was frozen because
 the producer wrote beside itself while consumers cited a different directory.
 Fixed with the <code>output_dir=</code> argument <code>WitnessBuilder.wrap_legacy</code> already
 had. I then swept the other 24 duplicate-basename witnesses for the same
@@ -1241,22 +1241,22 @@ per package and are excluded.)</p>
 <tbody>
 <tr>
 <td><code>qbeta_phib_2loop_bdictionary_probe.py</code></td>
-<td><code>computations/probes/</code> + <code>computations/qbeta/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> + <a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a></td>
 <td><strong>560-line diff</strong></td>
 </tr>
 <tr>
 <td><code>probe_qbeta_form.py</code></td>
-<td><code>computations/</code> + <code>computations/probes/</code></td>
+<td><code>computations/</code> + <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a></td>
 <td></td>
 </tr>
 <tr>
 <td><code>witness_provenance_audit.py</code></td>
-<td><code>computations/</code> + <code>computations/audits/</code></td>
+<td><code>computations/</code> + <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a></td>
 <td>an AUDIT script — two versions of a checker</td>
 </tr>
 <tr>
 <td><code>mn_dpn_xq_habiro_element_probe.py</code></td>
-<td><code>computations/</code> + <code>computations/probes/</code></td>
+<td><code>computations/</code> + <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a></td>
 <td></td>
 </tr>
 </tbody>
@@ -1265,7 +1265,7 @@ per package and are excluded.)</p>
 <p>Each writes its witness beside itself (<code>caller_file.parent</code>), so each fork
 maintains a SEPARATE witness copy, and consumers cite one or the other.
 Measured on the qbeta pair: the cited copy
-(<code>computations/probes/qbeta-phib-2loop-bdictionary.witness.json</code>,
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-phib-2loop-bdictionary.witness.json"><code>computations/probes/qbeta-phib-2loop-bdictionary.witness.json</code></a>,
 <code>computedAt 2026-07-18T14:10</code>) is the newer one, produced by the <code>probes/</code>
 fork; the <code>qbeta/</code> fork's copy sits at <code>2026-07-17T22:06</code>.</p>
 <h2>Why this is not the knot-volumes bug</h2>
@@ -1275,7 +1275,7 @@ just by only one of the two forks, while the other drifts unobserved. So
 there is no frozen-witness symptom to notice, which is why it survived.</p>
 <p>The <code>habiro-coefficients-extended</code> pair is a third shape again: both
 producers (<code>habiro_coefficients_extended.py</code> and <code>..._parallel.py</code>) live in
-<code>computations/habiro/</code>, yet the cited copy is at top level and is NEWER than
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a>, yet the cited copy is at top level and is NEWER than
 the one in <code>habiro/</code>. Worth understanding before touching it.</p>
 <h2>Why I did not fix it</h2>
 <p>Choosing which fork survives is a per-script judgement, not mechanical:</p>
@@ -1301,7 +1301,7 @@ for n, paths in ((n, p) for n, p in py.items() if len(p) > 1):
     print("DIVERGED" if len(hs) > 1 else "identical", n, paths)
 </code></pre>
 <ul>
-<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10039</code> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <code>76620063e877</code>) onto <code>origin/main</code> at <code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10039"><code>#10039</code></a> (<code>claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/76620063e877"><code>76620063e877</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/a5ab6bcab40795fc95bf31d1769c43497e3c939c"><code>a5ab6bcab40795fc95bf31d1769c43497e3c939c</code></a> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
 </ul>
 
 

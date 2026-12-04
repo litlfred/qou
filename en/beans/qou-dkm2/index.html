@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while measuring dual-purpose reads for <code>qou-1c4y</code> / <code>qou-v90i</code>.</p>
+<p>Found while measuring dual-purpose reads for <a href="../qou-1c4y/"><code>qou-1c4y</code></a> / <a href="../qou-v90i/"><code>qou-v90i</code></a>.</p>
 <h2>The trap</h2>
 <p><a href="../computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a>:</p>
 <pre><code class="language-python">_Q_WITNESS_DEFAULT = Path(__file__).parent / "q-pinning-50-digit.witness.json"   # :124
@@ -1232,7 +1232,7 @@ def load_q_50dps(path: Path | None = None) -> tuple[mpf, mpf, mpf]:
 <strong><code>load_q_50dps()</code> with no argument silently returns the muon pin</strong>, against
 the 2026-08-07 owner directive that compute defaults to proton — and with no
 signal that a layer boundary was crossed. Same shape as the
-<code>wedderburn_jones_markov.y_lambda_at</code> trap <code>qou-1c4y</code> already names, but via a
+<code>wedderburn_jones_markov.y_lambda_at</code> trap <a href="../qou-1c4y/"><code>qou-1c4y</code></a> already names, but via a
 <strong>default argument</strong> rather than a cache-hit gate.</p>
 <p><strong>Measured: 28 live no-arg call sites across 26 files.</strong>
 <code>_li_2_q_util</code> has 104 importers overall.</p>
@@ -1250,10 +1250,10 @@ z_C = √q/(q+1)       0.4993203340335612717689664   (agree to 1.3e-51)
 z_D = q³/(q²+1)      0.6126880505488901570445168   (differs by 18%)
 </code></pre>
 <p>So it is <strong>convention C exactly</strong>, and the pinning witness records the identical
-value under <code>z_markov</code>. <code>scripts/convention-c-producer-audit.py</code> reports
+value under <code>z_markov</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> reports
 <strong>1 actionable site</strong> and does <strong>not</strong> flag this one — a C value returned as a
 <strong>tuple element</strong> is a spelling the detector does not scan, i.e. a further entry
-for <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>.</p>
+for <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>.</p>
 <p><strong>What is NOT claimed:</strong> that this <code>z</code> is <em>the</em> Markov parameter subject to
 owner ruling R1. A brane-tower pair weight and the Markov trace parameter
 sharing a formula is exactly the glyph-collision hazard AGENTS.md §"Grep the
@@ -1311,9 +1311,9 @@ default cannot break a correct consumer. That was the main unknown.</p>
 to touch; (b) resolve through <code>q_parameter</code> — silent, changes 28 producers'
 numbers by ~11.5 ppb in one commit; or (c) add an explicit <code>anchor=</code> parameter
 defaulting to proton. (b) is a bulk numerical change of exactly the shape that
-broke main once (<code>qou-m9xp</code>), so it wants a deliberate call rather than an
+broke main once (<a href="../qou-m9xp/"><code>qou-m9xp</code></a>), so it wants a deliberate call rather than an
 idle-pass decision.</p>
-<h2>DONE (2026-08-23, PR #5494) — default is now proton, with an explicit anchor=</h2>
+<h2>DONE (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>) — default is now proton, with an explicit anchor=</h2>
 <pre><code class="language-python">def load_q_50dps(path: Path | None = None, anchor: str = "proton") -> ...
 </code></pre>
 <p><code>path</code> still wins when given; <code>anchor="muon"</code> reaches the ideal/CAL-2 pin
@@ -1346,20 +1346,20 @@ explicitly; anything else raises. The ideal layer stays reachable but must be
 <p><strong>Bug found and fixed by the batch:</strong> <code>from q_parameter import Q_MP</code> inside
 <code>_li_2_q_util</code> failed for callers without a substrate path bridge —
 <code>_li_2_q_util</code> sets up none of its own and <code>q_parameter</code> lives in
-<code>computations/substrate/</code>. Now resolved relative to <code>__file__</code> with a
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>. Now resolved relative to <code>__file__</code> with a
 <code>ModuleNotFoundError</code> fallback; verified from a clean <code>sys.path</code>.</p>
 <p><strong>Detector had to be corrected too.</strong> It flagged the bare no-arg call as the
 muon route — true under the old default, <strong>false</strong> under the new one. Left
 unchanged it would have reported every fixed caller as a defect. Now keyed on
 <code>anchor="muon"</code>.</p>
 <p>Two pre-existing defects surfaced by the re-runs, beaned separately:
-<code>qou-rh31</code> (Markov identity broken at <strong>both</strong> pins — import-cone drift, not
-the re-pin) and <code>qou-a9li</code> (exact-zero assertions with <code>tolerance=None</code>).</p>
-<h2>CLOSED 2026-08-28 — merged in PR #5494</h2>
+<a href="../qou-rh31/"><code>qou-rh31</code></a> (Markov identity broken at <strong>both</strong> pins — import-cone drift, not
+the re-pin) and <a href="../qou-a9li/"><code>qou-a9li</code></a> (exact-zero assertions with <code>tolerance=None</code>).</p>
+<h2>CLOSED 2026-08-28 — merged in <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a></h2>
 <p><code>load_q_50dps(path=None, anchor="proton")</code> verified present on main. <code>path</code> still
 wins when given, <code>anchor="muon"</code> reaches the ideal layer explicitly, anything
 else raises. 23 of 26 callers regenerated in the same commit (constraint 4).</p>
-<p>The returned <code>z</code> was convention <strong>C</strong> — that was bean <code>qou-rh31</code>, also now closed:
+<p>The returned <code>z</code> was convention <strong>C</strong> — that was bean <a href="../qou-rh31/"><code>qou-rh31</code></a>, also now closed:
 <code>_markov_z</code> is convention D on main.</p>
 
 

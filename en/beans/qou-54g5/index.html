@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T23:21:11Z">2026-08-26 23:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T10:40:00Z">2026-10-10 10:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was measured</h2>
-<p>Calibrating a <code>qou-cds1</code> re-derivation probe against the existing ladder
+<p>Calibrating a <a href="../qou-cds1/"><code>qou-cds1</code></a> re-derivation probe against the existing ladder
 implementation, I checked that my decomposition reproduces the published
 five-rung product. It does, <strong>bit-identically</strong> (<code>|diff| = 0.0</code> in mpmath at
 65 dps, both pins). So the implementation and my re-expression are the same
@@ -1256,7 +1256,7 @@ does not faithfully encode the block's formula;</li>
 other.</strong> The task is to find which of (1)-(4) holds, by reading the block's own
 derivation against the implementation line by line.</p>
 <h2>Provenance</h2>
-<p>Surfaced by <code>computations/qbeta/qbeta_d_frame_rung_one_rederivation_probe.py</code>
+<p>Surfaced by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_frame_rung_one_rederivation_probe.py"><code>computations/qbeta/qbeta_d_frame_rung_one_rederivation_probe.py</code></a>
 (9/9), whose <code>calibration_reproduces_the_blocks_sub_ppb_muon_frame_number</code>
 assertion passes only on the loose <code>&#x3C; 100 ppb</code> bound -- deliberately loose,
 because I could not assert the block's stated value without asserting a number
@@ -1264,7 +1264,7 @@ I had just found the code disagrees with.</p>
 <p>Noted but NOT chased in that probe: it was opened for the rung-1 re-derivation
 and this is a separate defect. Queued rather than pivoted to, per the bean
 policy.</p>
-<h2>2026-08-30 — ANSWERED, and the recorded number is itself stale (PR #6103)</h2>
+<h2>2026-08-30 — ANSWERED, and the recorded number is itself stale (<a href="https://github.com/litlfred/qou/pull/6103">PR #6103</a>)</h2>
 <p><strong>Which hypothesis?</strong> (4), a sign convention — and it is NECESSARY BUT NOT
 SUFFICIENT. Probe qbeta_ladder_headline_residual_provenance_probe, 5/5.</p>
 <p>headline (prose)                  -6.6      ppb
@@ -1291,14 +1291,14 @@ superseded — boxed -(b^2+1/2) = -1.2527 vs context/table-3 3c_3^2+b =
 run today gives <strong>+7.133937 ppb</strong> — 0.203 ppb apart, 2.8 %. The committed
 qbeta-ladder-convention-fee.witness.json still holds the 7.336484 figure, so
 that witness is <strong>substantively stale</strong>, not merely drifted.</p>
-<p>I did NOT refresh it in #6103. The movement is main's (the muon anchor's
+<p>I did NOT refresh it in <a href="https://github.com/litlfred/qou/issues/6103">#6103</a>. The movement is main's (the muon anchor's
 CODATA-2022 move and whatever else entered the cone), not this PR's, and
 committing it here would put a main-caused change to a published number
 inside a PR about a different defect. Left as its own item.</p>
 <p>Every number above is C-frame; the D-frame ladder is unknown pending the
-qou-cds1 re-derivation.</p>
+<a href="../qou-cds1/">qou-cds1</a> re-derivation.</p>
 <h2>2026-08-31 — RESOLVED. It was an index slip, and the headline is correct.</h2>
-<p>Probe: <code>computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py</code>, <strong>12/12</strong>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py"><code>computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py</code></a>, <strong>12/12</strong>,
 mpmath 50 dps.</p>
 <h3>The remaining item was not a math question</h3>
 <p>This bean recorded the open item as "which fifth-rung coefficient is right,
@@ -1365,8 +1365,8 @@ of that gap either.</li>
 <li>The <strong>stale witness</strong> <code>qbeta-ladder-convention-fee.witness.json</code> (holds
 7.336484; live gives 7.133937), unchanged from the previous entry.</li>
 </ul>
-<p>Every number here is C-frame. The D-frame ladder does not exist — and per PR
-#6282 plus its correction, all three legs of the C instrument fail to transport,
+<p>Every number here is C-frame. The D-frame ladder does not exist — and per <a href="https://github.com/litlfred/qou/pull/6282">PR
+#6282</a> plus its correction, all three legs of the C instrument fail to transport,
 so this resolves the C-frame block on its own terms only.</p>
 <h2>2026-08-31, same session — RETRACTING "RESOLVED". I had the count backwards.</h2>
 <p>The entry above says "three sites agree on <code>3c_3^2+b</code>; the two that disagree
@@ -1429,7 +1429,7 @@ discipline exists for exactly this, and I skipped it because the context line
 read like a complete answer. A line that explains a finding is not the same as
 having measured its extent.</p>
 <h2>2026-08-31 — DIRECTION SETTLED, and it is the reverse of how I posed it</h2>
-<p>Probe: <code>computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py</code>, <strong>15/15</strong>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py"><code>computations/qbeta/qbeta_ladder_c5_slot_provenance_probe.py</code></a>, <strong>15/15</strong>.</p>
 <p>The retraction above left the direction undetermined and listed the step that
 would settle it: "find what produced table 3's column". Done.</p>
 <h3><code>3c_3^2 + b</code> lives in exactly one place: a deprecated producer</h3>
@@ -1441,7 +1441,7 @@ would settle it: "find what produced table 3's column". Done.</p>
 c_4, c_6 and c_7</strong> and differs <strong>only at c_5</strong> — so c_5 is precisely what the
 supersession that retired this producer changed.</p>
 <h3>The SDP extraction decides it</h3>
-<p><code>computations/qbeta/qbeta_decay_sdp_full_ck.py</code> — the conjecture block's own
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_decay_sdp_full_ck.py"><code>computations/qbeta/qbeta_decay_sdp_full_ck.py</code></a> — the conjecture block's own
 declared producer, with a witness — records:</p>
 <pre><code>c_5 extracted        -1.2229
 -(b^2 + 1/2)         -1.2527     2.44 % off        &#x3C;- 6 sites, CURRENT
@@ -1484,8 +1484,8 @@ gives 7.133937), unchanged.</li>
 </ol>
 <p>Bean stays open on (1)-(4). Everything here is C-frame.</p>
 <h2>2026-08-31 — (A) SETTLED and (B) ANSWERED. The sign is POSITIVE; the producer did not exist.</h2>
-<p>Producer: <code>computations/qbeta/qbeta_precision_ladder_n5.py</code>, <strong>29/29</strong>, mpmath,
-convention C, registered <code>physical_proton</code>. PR #6424.</p>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_precision_ladder_n5.py"><code>computations/qbeta/qbeta_precision_ladder_n5.py</code></a>, <strong>29/29</strong>, mpmath,
+convention C, registered <code>physical_proton</code>. <a href="https://github.com/litlfred/qou/pull/6424">PR #6424</a>.</p>
 <h3>(B) No producer reached N=5, and the DECLARED one is a different ladder</h3>
 <p>Searched the whole tree including <code>_deprecated/</code>. Three near-misses, none of
 which evaluates the block's boxed product:</p>
@@ -1603,8 +1603,8 @@ movement is main's.</li>
 </ul>
 <p>Everything here is C-frame.</p>
 <h2>2026-09-13 — THE OWNER-FLAG ABOVE IS STALE, and it points the wrong way</h2>
-<p>Re-ran <code>computations/qbeta/qbeta_ck_c5_slot_and_size_mismatch_probe.py</code> on
-<code>main</code> <code>1660c49f2f</code>: <strong>4/4, exit 0, and it reproduces its committed witness
+<p>Re-ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_c5_slot_and_size_mismatch_probe.py"><code>computations/qbeta/qbeta_ck_c5_slot_and_size_mismatch_probe.py</code></a> on
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/1660c49f2f"><code>1660c49f2f</code></a>: <strong>4/4, exit 0, and it reproduces its committed witness
 BYTE-IDENTICALLY</strong> (clean tree after the run), so this is a current reading,
 not a stale one.</p>
 <h3>What the flag says, and what is true</h3>
@@ -1615,7 +1615,7 @@ N=4 -> N=5 non-monotonicity — which AGENTS.md's <code>c_k</code> banner cites 
 experimental signature that <code>c_k>=3</code> are q0-dependent near-matches</em> — "does
 not survive that supersession".</p>
 <p><strong>The probe names that conclusion and contradicts it, in its own assertion
-text:</strong> <em>"the OPPOSITE of what my PR #6424 concluded, which read the SIGNED
+text:</strong> <em>"the OPPOSITE of what my <a href="https://github.com/litlfred/qou/pull/6424">PR #6424</a> concluded, which read the SIGNED
 column"</em>. Measured:</p>
 <pre><code>N      |resid| live        |resid| superseded
 3       2.6662082e-6       2.6662082e-6
@@ -1623,7 +1623,7 @@ column"</em>. Measured:</p>
 5          6.2259747           5.555129
 </code></pre>
 <p>So by <strong>magnitude</strong> the live family INCREASES across N=4 -> N=5 (signature
-HOLDS) and the superseded one decreases (does not). #6424 read the signed
+HOLDS) and the superseded one decreases (does not). <a href="https://github.com/litlfred/qou/issues/6424">#6424</a> read the signed
 column, where <code>-6.1698 -> -6.2260</code> is <em>decreasing</em>, and that is the whole
 disagreement.</p>
 <h3>AGENTS.md has already been corrected, in that direction</h3>
@@ -1692,7 +1692,7 @@ so that witness is <strong>substantively stale</strong>, not merely drifted."</e
 </tr>
 <tr>
 <td>recorded <code>scriptHash</code> vs live producer hash</td>
-<td><code>e8a05d91384c</code> vs <code>e8a05d91384c</code> — <strong>MATCH</strong></td>
+<td><a href="https://github.com/litlfred/qou/commit/e8a05d91384c"><code>e8a05d91384c</code></a> vs <a href="https://github.com/litlfred/qou/commit/e8a05d91384c"><code>e8a05d91384c</code></a> — <strong>MATCH</strong></td>
 </tr>
 <tr>
 <td><code>computedAt</code></td>
@@ -1711,14 +1711,14 @@ four sites. Anyone acting on it would re-run a producer that needs no re-running
 witness-triage section is about.</p>
 <p><strong>Not settled: whether the witness ever held <code>7.336484</code>.</strong> <code>git log -S "7.336484"</code>
 on the file returns <strong>nothing</strong>, and the only commit touching it in the fetched
-history is <code>87bf883793</code> (2026-09-07, <code>qou-k54t</code>, <em>"my own probe had a float64 q0,
+history is <a href="https://github.com/litlfred/qou/commit/87bf883793"><code>87bf883793</code></a> (2026-09-07, <a href="../qou-k54t/"><code>qou-k54t</code></a>, <em>"my own probe had a float64 q0,
 and my explanation of the residual was wrong"</em>) — at which the value is already
 absent. <strong>Agent clones here are shallow</strong>, so an empty <code>-S</code> result is consistent
 both with "never held it" and with "the removing commit is outside the fetched
 window". This is the same shallow-boundary ambiguity AGENTS.md documents for
 <code>scriptCommitSha</code>, and it cannot be resolved from this container. I am
 therefore <strong>not</strong> claiming the original entry was wrong when written — only that
-it has been wrong about the tree for at least the six days since <code>87bf883793</code>,
+it has been wrong about the tree for at least the six days since <a href="https://github.com/litlfred/qou/commit/87bf883793"><code>87bf883793</code></a>,
 and the bean was never refreshed.</p>
 <h3>Correcting my own handling of this bean, twice over</h3>
 <ol>
@@ -1735,20 +1735,20 @@ been settled on 2026-08-31 (sign POSITIVE, headline corrected to <code>+0.0071</
 <p><strong>No producer was re-run and no witness was committed as a result of this
 check</strong> — the only change a re-run would have produced is a provenance
 downgrade, and the tree was reverted.</p>
-<h2>2026-10-10 — completed (survey for epic <code>qou-d8c7</code>, issue litlfred/qou#7547)</h2>
-<p>The headline question was settled on 2026-08-31 (sign positive, <code>+0.0071</code> ppm) and the 2026-09-13 entries confirm the witness carries the live value. The one open residue, the cause of the 7.133 ppb epoch offset, is moved to <code>qou-cds1</code> (appended there today), where the ladder re-derivation lives.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — completed (survey for epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a>, issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>)</h2>
+<p>The headline question was settled on 2026-08-31 (sign positive, <code>+0.0071</code> ppm) and the 2026-09-13 entries confirm the witness carries the live value. The one open residue, the cause of the 7.133 ppb epoch offset, is moved to <a href="../qou-cds1/"><code>qou-cds1</code></a> (appended there today), where the ladder re-derivation lives.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: DONE.</strong> The sign defect is fixed in the block (headline +0.0071 ppm). The "stale witness" remark is false on the current tree. All numbers here are C-frame, retired base. The remaining epoch-offset question concerns an excised-convention artifact, so it should not hold this bean open.</p>
-<p>Evidence: <code>folio/.../mass-theory/q-beta-categorical-precision-ladder.md:2</code> now says +0.0071 ppm (muon pin) and +0.0377 ppm (proton pin), with the sign convention stated. <code>.ts</code> <code>computation.script</code> = <code>computations/qbeta/qbeta_precision_ladder_n5.py</code> (PR #6424). The bean's own 2026-09-13 entry shows <code>qbeta-ladder-convention-fee.witness.json</code> holds 7.1339366 (scriptHash matches), so the "stale 7.336484 witness" claim is false. Open in the body: cause of the 7.133 ppb epoch offset, and a thin 0.91% magnitude crossing.</p>
+<p>Evidence: <code>folio/.../mass-theory/q-beta-categorical-precision-ladder.md:2</code> now says +0.0071 ppm (muon pin) and +0.0377 ppm (proton pin), with the sign convention stated. <code>.ts</code> <code>computation.script</code> = <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_precision_ladder_n5.py"><code>computations/qbeta/qbeta_precision_ladder_n5.py</code></a> (<a href="https://github.com/litlfred/qou/pull/6424">PR #6424</a>). The bean's own 2026-09-13 entry shows <code>qbeta-ladder-convention-fee.witness.json</code> holds 7.1339366 (scriptHash matches), so the "stale 7.336484 witness" claim is false. Open in the body: cause of the 7.133 ppb epoch offset, and a thin 0.91% magnitude crossing.</p>
 <p>Status: <code>completed</code> → <code>completed</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <code>qou-avtq</code>)</h2>
-<p><code>computations/qbeta/qbeta-decay-sdp-full-ck-derivation.witness.json</code> (2026-08-29) has <strong>no q0Anchor</strong>, and its <code>c_4..c_7_extracted_matches_empirical</code> checks all fail (|Δ| = 1.1e5, 1.3e7, 1.6e9, 1.8e11). So "the SDP extraction decides it" (c_5 = −1.2229 ruling out 3c_3²+b) is unsupported: that extractor emits the accuracy floor (<code>qou-8ofm</code>/<code>qou-frch</code>/<code>qou-tv6l</code>). The superseded-producer finding may still stand on provenance alone. The completed status (set today by another session) is unchanged.</p>
-<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
-<p><strong>Cause R1 — a convention-D input read with convention-C formulas.</strong> <code>computations/q-beta-operator-valued-N3.witness.json</code> (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. <code>qbeta_decay_sdp_full_ck.py</code>, <code>qbeta_decay_sdp_extended_ck.py</code> and <code>probes/qbeta_ck_qholonomic_recurrence_test.py</code> extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per <code>qou-8ofm</code>/<code>qou-frch</code>, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-decay-sdp-full-ck-derivation.witness.json"><code>computations/qbeta/qbeta-decay-sdp-full-ck-derivation.witness.json</code></a> (2026-08-29) has <strong>no q0Anchor</strong>, and its <code>c_4..c_7_extracted_matches_empirical</code> checks all fail (|Δ| = 1.1e5, 1.3e7, 1.6e9, 1.8e11). So "the SDP extraction decides it" (c_5 = −1.2229 ruling out 3c_3²+b) is unsupported: that extractor emits the accuracy floor (<a href="../qou-8ofm/"><code>qou-8ofm</code></a>/<a href="../qou-frch/"><code>qou-frch</code></a>/<a href="../qou-tv6l/"><code>qou-tv6l</code></a>). The superseded-producer finding may still stand on provenance alone. The completed status (set today by another session) is unchanged.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <a href="../qou-avtq/"><code>qou-avtq</code></a> sweep flags)</h2>
+<p><strong>Cause R1 — a convention-D input read with convention-C formulas.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-beta-operator-valued-N3.witness.json"><code>computations/q-beta-operator-valued-N3.witness.json</code></a> (2026-08-21) carries the D-frame phase (α = −0.0404857773) and Q_N2 = 0.7828047136. <code>qbeta_decay_sdp_full_ck.py</code>, <code>qbeta_decay_sdp_extended_ck.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_ck_qholonomic_recurrence_test.py"><code>probes/qbeta_ck_qholonomic_recurrence_test.py</code></a> extract c_k = (R−1)/u^k from R(q0) = Q_AME/(Q_N2/N2) using C-frame rungs. Reproduced: C gives Q_N2 = 0.782334410 and c_2 = −1.0150; D gives Q_N2 = 0.782804714 and c_2 = −9.2962338, matching the witness. The c_3 = −974 and c_4…c_7 = −1.1e5…−1.8e11 follow from that. Per <a href="../qou-8ofm/"><code>qou-8ofm</code></a>/<a href="../qou-frch/"><code>qou-frch</code></a>, one scalar R fixes at most one rung, so no extracted c_k at k ≥ 3 is evidence in either convention.</p>
 <p><strong>Consequence here.</strong> The section "the SDP extraction decides it" is unsupported. The witness records c_5 = −13400478.76; the −1.2229 quoted is a hardcoded string (<code>qbeta_decay_sdp_full_ck.py:114</code>), and so is the "ALL … REPRODUCED EXACTLY" banner (<code>:129</code>). What survives is provenance plus the Lean definition c_5 = −(b²+½), which is a definition from the corpus, not a derivation. That finding should be read as withdrawn.</p>
 <p><strong>Open code step (needs owner OK):</strong> make the extractor refuse D-frame input and compute its comparison column instead of printing literals.</p>
-<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<p>Checked read-only against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/aa914b606a"><code>aa914b606a</code></a>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
 
 
 </section>

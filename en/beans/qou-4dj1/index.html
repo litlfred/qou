@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:43Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-05T13:38:18Z">2026-10-05 13:38 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4rhu/">S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch</a> <code>qou-4rhu</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-4rhu/">S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch</a> <a href="../qou-4rhu/"><code>qou-4rhu</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1235,13 +1235,13 @@ details.bb-more > .bb-log-list {
 <li>EACH WORKFLOW REDUCED TO A DISPATCH OF THE PROCESS — done. All 21 gate steps in witness-staleness, lp-dual-gate, probe-float64-gate and word-provenance-gate now run <code>python3 scripts/compute-qa.py --gate &#x3C;id></code>, each with a <code># bpmn-node:</code> comment naming its activity in processes/tools/compute-qa.bpmn (strict; 5 parallel gate groups, then publish, then verdict). Setup steps (pip, MPFR build, bun, setup-folio-assistant) are unchanged. The LP backend heredoc moved verbatim to scripts/lp-dual-backend-check.py.</li>
 <li>GATE VERDICTS IDENTICAL ON MAIN, BEFORE vs AFTER — done. Before: the raw commands in a worktree at origin/main. After: the runner in a worktree at the branch. All 17 no-setup gates have identical exit codes. Output is byte-identical except that 4 gates print the scratch worktree's path in one warning line. The 2 diff gates match on the same file list. lp-dual gates were measured with the job's PYTHONPATH on both sides. Red on main both before and after: q0-anchor-flip, import-time-dps, never-raises-dps, float64-padding, q0-value-drift. Pre-existing, unchanged, and NOT this story's to fix.
 Not measured locally: lp-dual-backend (needs the MPFR LP binary built) and authors-note-coverage (needs the platform checkout). Their commands are unchanged.</li>
-<li>VERDICTS TO qa-reports, NOT COMMITTED — HALF done. Each gate writes test/results/compute-qa/.json (now gitignored), which is the layout <code>bun run qa:publish</code> reads. But qou has NO qa-reports branch, and creating one is story S3 (qou-4rhu), so no workflow publishes yet. Blocked on qou-4rhu.
+<li>VERDICTS TO qa-reports, NOT COMMITTED — HALF done. Each gate writes test/results/compute-qa/.json (now gitignored), which is the layout <code>bun run qa:publish</code> reads. But qou has NO qa-reports branch, and creating one is story S3 (<a href="../qou-4rhu/">qou-4rhu</a>), so no workflow publishes yet. Blocked on <a href="../qou-4rhu/">qou-4rhu</a>.
 Tools: 21 compute-qa- Tools, generated from the runner's table via tool-defs/compute-qa-gates.json (--check-tool-defs). discoverTools(qou) = 227, 0 failures.
 Content parity: no change under computations/, folio/, *.lean or any witness.
 Trap worth knowing: several of these audits WRITE their audit witness files as a side effect. Run them in a worktree (as here) or restore afterwards; never commit what they rewrite.</li>
 </ol>
-<p>2026-10-05 — publish half: qou now declares qa storage and has the cat/cat-harness/qa-reports branch (#7518, bean qou-4rhu). compute-qa.yml is the one publisher. Verified end to end under pr/7518/. Done once #7518 merges.</p>
-<p>2026-10-05 — DONE. #7517 (runner, process, Tools, workflows) and #7518 (qa storage declared, compute-qa.yml as the single publisher, cat/cat-harness/qa-reports branch created and an end-to-end publish verified) are both merged. All three done-when items are met.</p>
+<p>2026-10-05 — publish half: qou now declares qa storage and has the cat/cat-harness/qa-reports branch (<a href="https://github.com/litlfred/qou/issues/7518">#7518</a>, bean <a href="../qou-4rhu/">qou-4rhu</a>). compute-qa.yml is the one publisher. Verified end to end under pr/7518/. Done once <a href="https://github.com/litlfred/qou/issues/7518">#7518</a> merges.</p>
+<p>2026-10-05 — DONE. <a href="https://github.com/litlfred/qou/issues/7517">#7517</a> (runner, process, Tools, workflows) and <a href="https://github.com/litlfred/qou/issues/7518">#7518</a> (qa storage declared, compute-qa.yml as the single publisher, cat/cat-harness/qa-reports branch created and an end-to-end publish verified) are both merged. All three done-when items are met.</p>
 
 
 </section>

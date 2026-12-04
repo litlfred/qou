@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>QOU/HeckeAlgebra/WedderburnConstruction.lean</code> (bean <code>qou-usol</code>, PR #6848)
+<p><code>QOU/HeckeAlgebra/WedderburnConstruction.lean</code> (bean <a href="../qou-usol/"><code>qou-usol</code></a>, <a href="https://github.com/litlfred/qou/pull/6848">PR #6848</a>)
 isolates the Robinson–Schensted–Knuth dimension identity as an explicit
 hypothesis:</p>
 <pre><code>def RSKDimIdentity (n : ℕ) : Prop :=
@@ -1243,11 +1243,11 @@ over a ~40-file in-repo Schensted development (<code>QOU/Mathlib/Schensted*.lean
 </ul>
 <p>So <code>RSKDimIdentity n</code> and <code>RSKBurnsideHolds n</code> should be the same proposition up
 to unfolding, and <code>wedderburnEmbedOf</code> would become <strong>unconditional</strong> — dropping
-the one hypothesis PR #6848 was careful to isolate.</p>
+the one hypothesis <a href="https://github.com/litlfred/qou/pull/6848">PR #6848</a> was careful to isolate.</p>
 <h2>What is NOT established</h2>
 <p><strong><code>#print axioms QOU.Mathlib.rskBurnsideHolds</code> HAS NOT BEEN RUN.</strong> Its olean does
 not exist — <code>QOU.Mathlib.SchenstedRSKBurnside</code> is one of the 1712 never-built
-modules measured in <code>qou-pdgc</code>, and building its cone would race the whole-corpus
+modules measured in <a href="../qou-pdgc/"><code>qou-pdgc</code></a>, and building its cone would race the whole-corpus
 survey currently writing that olean tree.</p>
 <p>The only evidence so far is static and weak:</p>
 <ul>
@@ -1263,7 +1263,7 @@ claims corrected). <code>RSKBurnsideTarget.lean</code>'s own docstring says the 
 the sort of sentence that needs checking rather than quoting.</p>
 <h2>Next step, in order</h2>
 <ol>
-<li>Once the <code>qou-pdgc</code> survey has built <code>QOU.Mathlib.SchenstedRSKBurnside</code>, run
+<li>Once the <a href="../qou-pdgc/"><code>qou-pdgc</code></a> survey has built <code>QOU.Mathlib.SchenstedRSKBurnside</code>, run
 <code>#print axioms QOU.Mathlib.rskBurnsideHolds</code>. Anything beyond
 <code>[propext, Classical.choice, Quot.sound]</code> — in particular <code>sorryAx</code> — settles
 it negatively and this bean closes as "checked, still conditional".</li>
@@ -1302,7 +1302,7 @@ and that the <code>numSYT</code> ↔ <code>dimSYT</code> bridge it said would be
 <h2>Two judgement calls worth recording</h2>
 <p><strong>The name was not reclaimed.</strong> <code>wedderburnEmbed</code> is free again, and taking it
 would have tripped <code>qbeta_wedderburn_bridge_probe.py</code>'s guard that no reference
-to the retired opaque survives — a gate written one hour earlier in <code>qou-kp2z</code>.
+to the retired opaque survives — a gate written one hour earlier in <a href="../qou-kp2z/"><code>qou-kp2z</code></a>.
 The map is <code>wedderburnEmbedTotal</code> instead. Keeping a gate sharp is worth more
 than a name.</p>
 <p><strong>The guard was still widened, and deliberately.</strong> A plain substring test flags
@@ -1315,12 +1315,12 @@ justification is that the gate means "the retired opaque has no consumers", not
 that actually says that.</p>
 <h2>What this does not touch</h2>
 <p>The shape objection. <code>wedderburnEmbedTotal</code> has the same type as before — blocks
-in, one matrix out — so the <code>(2,1)</code> clause is exactly as open as <code>qou-v7ms</code>
+in, one matrix out — so the <code>(2,1)</code> clause is exactly as open as <a href="../qou-v7ms/"><code>qou-v7ms</code></a>
 leaves it. Discharging a hypothesis changed what the map rests on, not what it
 does.</p>
-<p>This closes the arc that opened with <code>opaque wedderburnEmbed</code>: axiom (<code>qou-qb7p</code>)
-→ construction with one named hypothesis (<code>qou-usol</code>) → opaque deleted
-(<code>qou-kp2z</code>) → hypothesis discharged (here).</p>
+<p>This closes the arc that opened with <code>opaque wedderburnEmbed</code>: axiom (<a href="../qou-qb7p/"><code>qou-qb7p</code></a>)
+→ construction with one named hypothesis (<a href="../qou-usol/"><code>qou-usol</code></a>) → opaque deleted
+(<a href="../qou-kp2z/"><code>qou-kp2z</code></a>) → hypothesis discharged (here).</p>
 <h2>Summary of Changes</h2>
 <p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] rskBurnsideHolds universally quantified (SchenstedRSKBurnside.lean:56); remaining = wire RSKDimIdentity to it (one-line) — do as SW-WIRE</p>
 

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the build-coverage drain (bean qou-rc7b). This module was one of
+<p>Surfaced by the build-coverage drain (bean <a href="../qou-rc7b/">qou-rc7b</a>). This module was one of
 the 766 that <code>lake build</code> never reached; now that <code>globs = ["QOU", "QOU.+"]</code>
 is flipped, it is in the default target and it <strong>dominates the wall clock of
 every full build</strong> — over an hour, single-threaded at the tail, while all
@@ -1270,12 +1270,12 @@ docstring said the 576-entry Gram closure was <em>"not committed"</em> and that
 generated lines were too heavy a permanent build cost. It <strong>was</strong>
 committed — every entry was there and <code>gram_symm</code> was proved from them. The
 module had never compiled (one of the 785 outside the import closure, bean
-qou-rc7b), so a docstring contradicting the code directly beneath it went
+<a href="../qou-rc7b/">qou-rc7b</a>), so a docstring contradicting the code directly beneath it went
 unnoticed. Third instance of that class in this sweep.</p>
 </li>
 </ol>
 <h3>The fix</h3>
-<p><code>computations/markov/gen_gram_closure.py</code> already intended two modules — it
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/gen_gram_closure.py"><code>computations/markov/gen_gram_closure.py</code></a> already intended two modules — it
 emits a standalone Gram module importing the base — and someone folded its
 output into the base. The split restores that and goes further:</p>
 <pre><code>MarkovTraceH4          base defs, 161 lines
@@ -1302,7 +1302,7 @@ removed.</li>
 <p><code>#print axioms</code> on both <code>gram_symm</code> and <code>trM_cyclic</code>: <code>[propext, Classical.choice, Quot.sound]</code>. H4 trace cyclicity is genuinely closed, which
 the file previously only claimed to be <em>closeable</em>.</p>
 <h3>Still worth doing</h3>
-<p><code>qou-0vsu</code>'s abstract Ocneanu-induction lemma on <code>MarkovStabilization</code>
+<p><a href="../qou-0vsu/"><code>qou-0vsu</code></a>'s abstract Ocneanu-induction lemma on <code>MarkovStabilization</code>
 discharges cyclicity for every <code>n</code> at once. When that lands, this entire
 generated chain can be deleted and the 54 min with it.</p>
 

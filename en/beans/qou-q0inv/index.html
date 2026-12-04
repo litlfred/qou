@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T17:25:00Z">2026-08-23 17:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:40:00Z">2026-11-15 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/audits/q0_consistency_audit.py</code> scans <code>computations/**/*.py</code> and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_consistency_audit.py"><code>computations/audits/q0_consistency_audit.py</code></a> scans <code>computations/**/*.py</code> and
 flags scripts that hardcode what it calls the "stale" q₀. Its committed witness
 carries three fields that cannot all be true at once:</p>
 <pre><code>canonical_q0_source : "q_parameter.q_at() / Q_50_DIGIT_STR (proton pin, habiro-refined)"
@@ -1245,7 +1245,7 @@ canonical for all new compute (owner directive 2026-08-07).</p>
 <h2>What I did NOT do, and why</h2>
 <p>I did not flip the labels. Doing so changes what the audit flags across the
 whole tree — a convention migration, which AGENTS.md scopes as a tracked sweep
-needing sign-off, not a drive-by inside a drain PR. Same reason <code>qou-akdup</code> was
+needing sign-off, not a drive-by inside a drain PR. Same reason <a href="../qou-akdup/"><code>qou-akdup</code></a> was
 beaned rather than fixed.</p>
 <h2>A possible innocent reading, to check before flipping</h2>
 <p>Within <code>computations/</code>, the <strong>muon</strong> pin was historically called "canonical"
@@ -1253,11 +1253,11 @@ beaned rather than fixed.</p>
 This audit may be using that older sense while <em>also</em> saying "proton pin" — in
 which case the fix is to disambiguate the words, not swap the numbers. Either
 way the current payload is self-contradictory.</p>
-<h2>Also: the same root/subdir duplication as <code>qou-akdup</code></h2>
+<h2>Also: the same root/subdir duplication as <a href="../qou-akdup/"><code>qou-akdup</code></a></h2>
 <p>Two witnesses, two paths, different payloads:</p>
 <ul>
-<li><code>computations/audits/q0-consistency-audit.witness.json</code> — has all three fields</li>
-<li><code>computations/q0-consistency-audit.witness.json</code> — has <code>canonical_q0_source</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-consistency-audit.witness.json"><code>computations/audits/q0-consistency-audit.witness.json</code></a> — has all three fields</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0-consistency-audit.witness.json"><code>computations/q0-consistency-audit.witness.json</code></a> — has <code>canonical_q0_source</code>
 (without "habiro-refined") and <strong>neither</strong> of the two value fields</li>
 </ul>
 <h2>Suggested disposition</h2>
@@ -1267,7 +1267,7 @@ way the current payload is self-contradictory.</p>
 <li>Re-check what the audit has been flagging in the meantime — anything it
 "migrated" may have been moved off the canonical pin.</li>
 </ol>
-<p>Found while draining tier C (bean <code>dgpc</code>), PR #5289.</p>
+<p>Found while draining tier C (bean <a href="../dgpc/"><code>dgpc</code></a>), <a href="https://github.com/litlfred/qou/pull/5289">PR #5289</a>.</p>
 <hr>
 <h2>2026-08-23 — measured. The arithmetic is RIGHT; the naming and the conclusion are wrong.</h2>
 <p>I said "the labels are inverted." That was too blunt, and the correction matters
@@ -1366,7 +1366,7 @@ over-fire class this bean is otherwise about.</p>
 <td>only bites a session that spawned sub-agent worktrees</td>
 </tr>
 <tr>
-<td><code>computations/_deprecated/</code></td>
+<td><a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></td>
 <td><strong>PRESENT, 893 entries</strong></td>
 <td>every checkout, always</td>
 </tr>
@@ -1383,7 +1383,7 @@ including <code>ab_methodology_metrics</code>, <code>content_block_label_audit</
 <code>q0_declared_vs_recorded_sweep</code>, <code>q0_producer_pin_classifier</code>,
 <code>tnjb_stale_stamp_migrate</code>.</p>
 <p>That is the always-live exposure, and it is the one worth draining. It is also
-the exact shape of the <code>resolve()</code> bug fixed in #5289: a live producer with a
+the exact shape of the <code>resolve()</code> bug fixed in <a href="https://github.com/litlfred/qou/issues/5289">#5289</a>: a live producer with a
 <code>_deprecated</code> twin resolved to <code>None</code> because a uniqueness test counted both.</p>
 <p><strong>Not claimed:</strong> that those ~9 are currently producing wrong answers. Whether a
 missing exclusion <em>bites</em> depends on the glob's root and on whether a name
@@ -1398,8 +1398,8 @@ package marker, leaving <strong>7 substantive</strong>.</p>
 retired files show up as extra findings, a mild problem. <strong>Two</strong> do bare-name
 resolution unguarded, which can return the <em>wrong file</em>:</p>
 <ul>
-<li><code>audits/q0_producer_pin_classifier.py:168</code> — <code>REPO.rglob(script_name)</code></li>
-<li><code>audits/tnjb_stale_stamp_migrate.py:160</code> — <code>REPO.rglob(sp.name)</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_producer_pin_classifier.py#L168"><code>audits/q0_producer_pin_classifier.py:168</code></a> — <code>REPO.rglob(script_name)</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/tnjb_stale_stamp_migrate.py#L160"><code>audits/tnjb_stale_stamp_migrate.py:160</code></a> — <code>REPO.rglob(sp.name)</code></li>
 </ul>
 <p>Both sort <code>(computations-first, fewest parts)</code> and take <code>hits[0]</code> — which
 <strong>ties</strong> when the live copy is as deeply nested as the retired one.</p>
@@ -1408,7 +1408,7 @@ resolution unguarded, which can return the <em>wrong file</em>:</p>
 <code>term5_aK_audit</code>. The other four are correct <em>only</em> because their live copy is
 one level shallower; neither tool intends that.</p>
 <p><code>rho_k_markov_multiplicativity_probe.py</code> is the same file that broke
-<code>witness_producer_executes_audit.resolve()</code> in #5289 — <strong>third tool, same
+<code>witness_producer_executes_audit.resolve()</code> in <a href="https://github.com/litlfred/qou/issues/5289">#5289</a> — <strong>third tool, same
 collision</strong>, because the fix keeps being applied per-tool rather than centrally.</p>
 <p>Fixed both. Verified all three now resolve live.</p>
 <p><strong>Not claimed:</strong> that the misresolutions produced wrong committed output — that

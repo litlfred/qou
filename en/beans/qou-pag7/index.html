@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>This is why the H12 ⁴He producer is listed "Not run" in PR #5517, and it is
-not #5517's fault. Measured, not argued.</p>
+<p>This is why the H12 ⁴He producer is listed "Not run" in <a href="https://github.com/litlfred/qou/pull/5517">PR #5517</a>, and it is
+not <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>'s fault. Measured, not argued.</p>
 <h2>The loop</h2>
-<p><code>computations/sublemma_2_1_h12_he4_phase25.py</code> lines 79-83:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sublemma_2_1_h12_he4_phase25.py"><code>computations/sublemma_2_1_h12_he4_phase25.py</code></a> lines 79-83:</p>
 <pre><code>parts_12 = partitions_of(12)
 dims = []
 for lam in parts_12:
@@ -1237,7 +1237,7 @@ _recursive_to_string (sympy/utilities/lambdify.py:989)
 lambdify (sympy/utilities/lambdify.py:894)
 _compiled_sigmas (computations/substrate/char_fast.py:156)
 </code></pre>
-<p>Timing <code>_compiled_sigmas(lam, "double")</code> per shape, both sides of #5517,
+<p>Timing <code>_compiled_sigmas(lam, "double")</code> per shape, both sides of <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>,
 sequentially on an otherwise-idle box:</p>
 <pre><code>dim    branch point    #5517 head   speedup
  54          1.48s         0.69s      2.14x
@@ -1259,12 +1259,12 @@ sequentially on an otherwise-idle box:</p>
 projected cost of the loop, branch point:  67.0 h
 projected cost of the loop, #5517 head  :  18.5 h
 </code></pre>
-<p>Largest single shape is dim <strong>7700</strong>, i.e. ~2.3 h alone even after #5517.</p>
+<p>Largest single shape is dim <strong>7700</strong>, i.e. ~2.3 h alone even after <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>.</p>
 <h2>What this settles</h2>
 <ol>
 <li><strong>The producer is unrunnable in a session on EITHER side.</strong> Nobody has been
 hiding a result; 67 h (or 18.5 h) is the entry price for 77 integers.</li>
-<li><strong>#5517 helps a lot and is not the problem.</strong> 3.6x, and the ratio grows with
+<li><strong><a href="https://github.com/litlfred/qou/issues/5517">#5517</a> helps a lot and is not the problem.</strong> 3.6x, and the ratio grows with
 dim (2.1x at 54, 3.5x at 462), which extends the PR's own n=6 speed claim
 (7.5s -> 3.6s) to H12. It does not make the producer feasible.</li>
 <li><strong>The 9.86 GB OOM was lambdify's working set, not a memory regression.</strong>
@@ -1286,7 +1286,7 @@ feasible — this loop is pure overhead and hides the answer.</p>
 <p>Swapped to <code>pyhecke.wedderburn.partition_dimension</code> after verifying it equals
 the discarded <code>d</code> on all 66 partitions of n &#x3C;= 8 and six H_12 shapes (zero
 mismatches). The producer now runs end to end in <strong>2 s</strong>.</p>
-<p>What that revealed is filed separately as <code>qou-ag9p</code>: with the loop out of the
+<p>What that revealed is filed separately as <a href="../qou-ag9p/"><code>qou-ag9p</code></a>: with the loop out of the
 way, the producer verifies <strong>0 of 0</strong> and writes a passing witness, because its
 Path A cache key has never existed in the file it reads. Fixing the cost did not
 make it verify anything, and the two should not be conflated.</p>

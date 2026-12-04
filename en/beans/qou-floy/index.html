@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T04:26:48Z">2026-09-04 04:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1333,11 +1333,11 @@ sweep use <code>(q^n - q^(-n)) / (q - 1/q)</code>. Those are different brackets 
 one is the Python one at <code>sqrt q</code>). Not the cause of anything above — the sweep
 reproduces the witness with the Python convention — but do not assume the two
 <code>W_4</code> agree when carrying a number between them.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The fixes landed and +601 ppm reproduces. The ledger's -0.0005 ppm "exact match" is not reproducible under any recipe. But +601 ppm is the z-swapped C ladder, not a genuine D-frame result (qou-cds1), so this rules out the claim as recorded and says nothing about Wenzl weights in a future D ladder.</p>
-<p>Evidence: Re-ran <code>probe_q_beta_wenzl_projectors.py</code> (exit 0, 200 dps, proton pin): <strong>eps = +600.9688 ppm</strong>, same as the committed <code>computations/q-beta-c3-wenzl-decomposition.witness.json</code> <code>eps_ppm</code> (the bean says 600.9666, a 0.002 ppm difference, immaterial). Fixes that landed: the probe reads q0 by name; the ledger correction is at <code>docs/coordination/2026-06-13-qbeta-habiro-element-ledger.md</code> L28-50; the tautology was replaced by <code>q_beta_c3_wenzl_coefficient_ne_neg_two</code> (<code>QOU/BraidKnot/QBetaWenzlDecomposition.lean</code> L84, sorry-free by grep, commit 876d4b9b53). <strong>Caveat:</strong> the probe's "D" is a z-swap (<code>z = q³/(q²+1)</code> at L37 inside the C-shaped ladder), which cds1 proves is not the D ladder. The witness records no convention field.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The fixes landed and +601 ppm reproduces. The ledger's -0.0005 ppm "exact match" is not reproducible under any recipe. But +601 ppm is the z-swapped C ladder, not a genuine D-frame result (<a href="../qou-cds1/">qou-cds1</a>), so this rules out the claim as recorded and says nothing about Wenzl weights in a future D ladder.</p>
+<p>Evidence: Re-ran <code>probe_q_beta_wenzl_projectors.py</code> (exit 0, 200 dps, proton pin): <strong>eps = +600.9688 ppm</strong>, same as the committed <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-beta-c3-wenzl-decomposition.witness.json"><code>computations/q-beta-c3-wenzl-decomposition.witness.json</code></a> <code>eps_ppm</code> (the bean says 600.9666, a 0.002 ppm difference, immaterial). Fixes that landed: the probe reads q0 by name; the ledger correction is at <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-06-13-qbeta-habiro-element-ledger.md"><code>docs/coordination/2026-06-13-qbeta-habiro-element-ledger.md</code></a> L28-50; the tautology was replaced by <code>q_beta_c3_wenzl_coefficient_ne_neg_two</code> (<code>QOU/BraidKnot/QBetaWenzlDecomposition.lean</code> L84, sorry-free by grep, commit 876d4b9b53). <strong>Caveat:</strong> the probe's "D" is a z-swap (<code>z = q³/(q²+1)</code> at L37 inside the C-shaped ladder), which cds1 proves is not the D ladder. The witness records no convention field.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

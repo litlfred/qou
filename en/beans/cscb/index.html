@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 found <strong>~57% do not compile standalone</strong>. These files live OUTSIDE the
 CI-built <code>lake build QOU</code> target, so they were never compile-checked and
 accumulated breakage over many PRs.</p>
-<p><strong>This is now gated forward:</strong> PR #2964 adds a diff-scoped
+<p><strong>This is now gated forward:</strong> <a href="https://github.com/litlfred/qou/pull/2964">PR #2964</a> adds a diff-scoped
 <code>content-sibling-compile</code> CI job (<code>lake env lean</code> on changed content-siblings)
 so NEW breakage is blocked. This epic remediates the EXISTING backlog.</p>
 <h2>Confirmed failure categories (genuine, diverse — not a harness artifact)</h2>
@@ -1253,16 +1253,16 @@ child beans. Whole-tree <code>content-sibling-compile</code> could then be promo
 diff-scoped to a full gate.</p>
 <p>(Exact file list + per-cluster children to be generated from the sweep once it
 completes — count was ~303 FAIL at 535/892 swept.)</p>
-<h2>🟩 DONE — 938 of 938 compile, 0 RED (measured 2026-09-13, bean qou-g5sp)</h2>
+<h2>🟩 DONE — 938 of 938 compile, 0 RED (measured 2026-09-13, bean <a href="../qou-g5sp/">qou-g5sp</a>)</h2>
 <p>This EPIC's <strong>Done when</strong> is:</p>
 <blockquote>
 <p>Every content-sibling <code>.lean</code> compiles standalone (<code>lake env lean</code> exit 0), or
 the residue is a small, documented set of genuinely-hard cases tracked as
 child beans.</p>
 </blockquote>
-<p><strong>The first disjunct is met, with no residue.</strong> <code>scripts/lean-content-sweep.sh</code>
+<p><strong>The first disjunct is met, with no residue.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a>
 over every <code>content/**/*.lean</code> outside the <code>lean/</code> package trees, on <code>main</code>
-<code>16ccc3f7e2</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a>:</p>
 <pre><code>=== swept 938, RED 0 ===
 </code></pre>
 <p>938 targets, every one <code>exit 0</code> with zero <code>: error:</code> lines. Per-file data:
@@ -1278,8 +1278,8 @@ count in the corpus spans them.</p>
 <p>This measurement establishes that the population is green <strong>now</strong>. It does
 <strong>not</strong> re-run the 2026-06-28 <code>lake env lean</code> sweep, and is <strong>no evidence at all
 about it</strong>. The likeliest reading is the boring one: this EPIC was right, and
-the 2.5 months of repair work it set in motion — <code>qou-e7xv</code>'s five passes,
-<code>qou-0xrn</code>, <code>qou-8qby</code>, <code>qou-xdwp</code>, <code>qou-isps</code>, <code>qou-29pv</code> and siblings — closed
+the 2.5 months of repair work it set in motion — <a href="../qou-e7xv/"><code>qou-e7xv</code></a>'s five passes,
+<a href="../qou-0xrn/"><code>qou-0xrn</code></a>, <a href="../qou-8qby/"><code>qou-8qby</code></a>, <a href="../qou-xdwp/"><code>qou-xdwp</code></a>, <a href="../qou-isps/"><code>qou-isps</code></a>, <a href="../qou-29pv/"><code>qou-29pv</code></a> and siblings — closed
 it. That is the EPIC succeeding, not the EPIC being wrong.</p>
 <p><strong>What is defective is the title</strong>, which still reads <em>"~300+ files, ~57%"</em> at
 <code>priority: high</code>. That one line is what an agent triaging the backlog sees, and
@@ -1290,7 +1290,7 @@ the exact failure mode this repo's AGENTS.md is a monument to.</p>
 <li><strong>Flags:</strong> <code>-DautoImplicit=false -s 65536</code>, set by the script. A bare <code>lean</code>
 does not read the lakefile and defaults <code>autoImplicit</code> <em>true</em>, which silently
 auto-binds an unbound identifier instead of erroring — strictly weaker than
-Lake (<code>qou-56qy</code>). This sweep does not have that hole; note the EPIC's own
+Lake (<a href="../qou-56qy/"><code>qou-56qy</code></a>). This sweep does not have that hole; note the EPIC's own
 original method (<code>lake env lean</code>) did not either.</li>
 <li><strong>Positive control:</strong> <code>theorem bogus : 1 = 2 := rfl</code> through the identical
 command and <code>LEAN_PATH</code> returns <strong>exit 1, 2 errors</strong>. The harness reports RED
@@ -1300,13 +1300,13 @@ when RED exists.</li>
 <h2>Scope</h2>
 <p>The shadow rebuilt <strong>260</strong> library modules from source and trusted ~2532 whose
 olean postdates their source — the standing snapshot-conditionality of
-<code>qou-56qy</code>. <strong>The companion run removes it:</strong> the same container's
+<a href="../qou-56qy/"><code>qou-56qy</code></a>. <strong>The companion run removes it:</strong> the same container's
 <code>lean-library-sweep.py --all</code> judged <strong>2836 of 2836</strong> library modules with
 <em>nothing</em> trusted at <strong>0 RED</strong>, which is exactly that trusted population. So
 between the two runs no library module is assumed rather than compiled.
 Residual conditionality is against Mathlib only.</p>
 <h2>The forward half of this EPIC, restated</h2>
-<p>Its §"This is now gated forward" says PR #2964 added a diff-scoped
+<p>Its §"This is now gated forward" says <a href="https://github.com/litlfred/qou/pull/2964">PR #2964</a> added a diff-scoped
 <code>content-sibling-compile</code> CI job, and its last line offers:</p>
 <blockquote>
 <p>Whole-tree <code>content-sibling-compile</code> could then be promoted from diff-scoped
@@ -1317,7 +1317,7 @@ the promotion is unblocked on its own terms. It is <strong>not</strong> actioned
 the reason is not this EPIC's to fix: every workflow in this repo is
 <code>workflow_dispatch</code>-only under the 2026-06-30 owner directive (Actions billing),
 reaffirmed 2026-08-09. A whole-tree gate in a workflow nothing triggers changes
-nothing. The live gate today is <code>scripts/lean-content-sweep.sh</code> run by hand,
+nothing. The live gate today is <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> run by hand,
 wired into <code>/prepare-merge</code> §4 and <code>prepare-merge-auto</code> Phases 1 and 4 — which
 is what a gate means under §"QA is agent-owned; CI is a backup".</p>
 <p>Status → completed. If the owner wants the CI promotion tracked separately, it

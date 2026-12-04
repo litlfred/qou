@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while verifying qou-v4ht did not regress the gate. <strong>Pre-existing on main, not caused by that change</strong> — confirmed by stashing the patch and re-running: baseline <code>--check-ledger</code> also exits 1.</p>
+<p>Found while verifying <a href="../qou-v4ht/">qou-v4ht</a> did not regress the gate. <strong>Pre-existing on main, not caused by that change</strong> — confirmed by stashing the patch and re-running: baseline <code>--check-ledger</code> also exits 1.</p>
 <p>Three candidates carry no <em>fresh</em> agent verdict (the ledger keys a verdict to the file's sha, so a sibling edit to the file staleness-invalidates it):</p>
 <ul>
 <li><code>lean/QOU/HadronicMass.lean:470</code> — <code>neutron_pair_skein_approx</code> [self-assuming-projection/field-projection]</li>
@@ -1231,7 +1231,7 @@ those two files will fail its gate until the three are adjudicated.</p>
 three decls, two files.</p>
 <h2>DONE 2026-08-22 — gate green</h2>
 <p>Scope grew 3 -> <strong>9</strong> between filing and working it (more files changed; the
-figure matches what #5371 reports independently). All nine adjudicated:
+figure matches what <a href="https://github.com/litlfred/qou/issues/5371">#5371</a> reports independently). All nine adjudicated:
 <strong>8 genuine, 1 advisory</strong>. <code>--check-ledger</code> now exits 0 — 'all 136 candidates
 carry a fresh agent verdict'.</p>
 <p><strong>Eight are one defect</strong>: a class carrying the CONCLUSION as a field, plus a
@@ -1244,7 +1244,7 @@ axiomatise HYPOTHESES and the theorem must DERIVE the conclusion.</p>
 the docstring promises 'vanishing at level 0 implies at all levels' with a
 six-step induction sketch. The conclusion never mentions k, so the
 PROPAGATION — the whole claim — is absent. Same file as
-<code>adjoint_has_no_degree_zero</code>, deleted in #5371 for the same reason.</li>
+<code>adjoint_has_no_degree_zero</code>, deleted in <a href="https://github.com/litlfred/qou/issues/5371">#5371</a> for the same reason.</li>
 <li><strong>The three HadronicMass ones</strong> carry an anti-laundering concern: the assumed
 fields are NUMERICAL PHYSICS claims (a 0.5-MeV proton/neutron agreement; a
 p/n/deuteron mass identity at substrate q), asserted as class axioms and

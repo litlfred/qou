@@ -1240,7 +1240,7 @@ upstreams onto the proton anchor", on the theory that those witnesses were
 stale against producers that had already moved to the proton pin. Running them
 disproved it. Nothing needs regenerating; a layer boundary needs a ruling.</p>
 <h2>What is actually true</h2>
-<p><code>computations/chi_dual_path_xref_audit.py</code> cross-checks each χ cache (Σ_λ y_λ χ_λ)
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_dual_path_xref_audit.py"><code>computations/chi_dual_path_xref_audit.py</code></a> cross-checks each χ cache (Σ_λ y_λ χ_λ)
 against the markov-peel scalar:</p>
 <pre><code>proton     2.221e-50  ANCHOR_SPLIT    neutron    1.237e-51  AGREES
 tritium    9.111e-20  AGREES          helium-3   9.111e-20  AGREES
@@ -1298,7 +1298,7 @@ serve across the boundary.</li>
 </ol>
 <p>The 2026-08-07 owner directive defaults <em>new compute</em> to proton, which points
 at (1), but it explicitly does not redefine the ideal CAL-2 layer, and the
-muon/proton split is owner-gated (AGENTS.md; bean <code>tnjb</code>). Not mine to pick.</p>
+muon/proton split is owner-gated (AGENTS.md; bean <a href="../tnjb/"><code>tnjb</code></a>). Not mine to pick.</p>
 <h2>Acceptance test either way</h2>
 <p><code>chi_dual_path_xref_audit.py</code> — every atom should read AGREES at ~1e-19. It
 orders ANCHOR_SPLIT ahead of the numeric verdict deliberately: a cross-pin

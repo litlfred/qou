@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Update 2026-08-14 — both blocking uncertainties measured (PR #5025)</h2>
-<p><code>computations/probes/gram_radical_exact_probe.py</code>. The banner's decision rested
+<h2>Update 2026-08-14 — both blocking uncertainties measured (<a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram_radical_exact_probe.py"><code>computations/probes/gram_radical_exact_probe.py</code></a>. The banner's decision rested
 on two factual claims; neither survives contact.</p>
 <p><strong>1. The degeneracy is EXACT.</strong> The banner had to quote <code>det = 3.998e-17</code>,
 <code>cond 4.9e+16</code>, and noted that even mpmath at 60 dps "bottoms out at f64 noise,
@@ -1262,7 +1262,7 @@ rational q the Gram is exactly rational:</p>
   = γ − q⁻¹(σ₀ + σ₁) + q⁻²(L₊ + L₋) − q⁻³ e⁻
 </code></pre>
 <p><code>G @ v == 0</code> exactly at all three q. This is an <strong>independent confirmation of
-<code>qou-u2jg</code> from the Gram side</strong>, and it gives the repair an explicit projector
+<a href="../qou-u2jg/"><code>qou-u2jg</code></a> from the Gram side</strong>, and it gives the repair an explicit projector
 rather than a numerically-extracted null vector.</p>
 <p><strong>3. <code>G_INV</code> has ZERO arithmetic consumers.</strong> The banner says it is "exported at
 import into constants.py, atom.py, molecular.py, sdp.py and nine corpus
@@ -1270,7 +1270,7 @@ consumers" and that "every consumer expects a 6×6 inverse". Surveyed over <code
 sources: <code>constants.py</code> 0, <code>molecular.py</code> 0, <code>sdp.py</code> 0, <code>atom.py</code> 1 (a
 <strong>comment</strong> recording the M2b move), <code>__init__.py</code> export list only. Nothing
 multiplies by it — no <code>@</code>, no <code>.dot</code>, no indexing.
-<code>computations/gram-matrix-dual.py</code> inverts a Gram but builds its <strong>own</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/gram-matrix-dual.py"><code>computations/gram-matrix-dual.py</code></a> inverts a Gram but builds its <strong>own</strong>
 (line 179) and imports only <code>z</code>/<code>NF_BASIS</code>/<code>NF_NAMES</code>/<code>TR_M</code> — a second instance
 of the hazard, not a consumer of this one.</p>
 <h3>What this changes</h3>
@@ -1282,7 +1282,7 @@ FALSE. That is the test reporting the mathematics correctly, not a regression.</
 moving them moves numbers. That is untouched by this survey and remains the
 owner's call. The probe removed the two factual uncertainties the decision was
 resting on; it did not make the decision.</p>
-<h2>Update 2026-08-15 — flip ATTEMPTED, and the scope is THREE sites (PR #5055, draft)</h2>
+<h2>Update 2026-08-15 — flip ATTEMPTED, and the scope is THREE sites (<a href="https://github.com/litlfred/qou/pull/5055">PR #5055</a>, draft)</h2>
 <p>Owner approved the flip. The library core is done and verified; the branch is a
 <strong>draft</strong> because running the tests found a coupled site this bean, and the
 <code>gram.py</code> banner, both missed.</p>
@@ -1313,7 +1313,7 @@ resting on; it did not make the decision.</p>
 G·G⁺·G = G        2.6e-15     pseudoinverse property holds
 ‖G⁺ @ RADICAL‖    1.4e-15     G⁺ kills the radical — it IS the quotient inverse
 </code></pre>
-<p><code>RADICAL</code> comes from the <strong>closed form proved in PR #5025</strong>, not a numerical
+<p><code>RADICAL</code> comes from the <strong>closed form proved in <a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a></strong>, not a numerical
 extraction — at this module's float64 precision a numerical null vector is
 indistinguishable from noise, which is why the old banner had to quote
 <code>|λ_min| = 3.9e-17</code>.</p>
@@ -1323,8 +1323,8 @@ circulating; the two differ exactly on the radical, which is the content of the
 convention change.</p>
 <h3>Correction to this bean's own survey</h3>
 <p>"Zero arithmetic consumers" held — nothing <em>multiplies</em> by <code>G_INV</code>. But it was
-too narrow: two shims <strong>re-export</strong> it (<code>computations/hecke_core_legacy.py</code>,
-<code>computations/substrate/hecke_core.py</code>). Both updated to <code>G_PINV</code> + <code>RADICAL</code>.
+too narrow: two shims <strong>re-export</strong> it (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke_core_legacy.py"><code>computations/hecke_core_legacy.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>computations/substrate/hecke_core.py</code></a>). Both updated to <code>G_PINV</code> + <code>RADICAL</code>.
 Re-export is not arithmetic, but it still breaks an import.</p>
 <h3>🛑 The blocker — <code>trace_formal.py</code> is a SECOND convention-C site</h3>
 <pre><code class="language-python">trace_formal.py:48    z_formal = 1 / (s + 1 / s)        with s = sqrt(q)
@@ -1347,23 +1347,23 @@ substitution.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>pyhecke/gram.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a></td>
 <td>✅ done, verified</td>
 </tr>
 <tr>
-<td><code>pyhecke/trace_formal.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/trace_formal.py"><code>pyhecke/trace_formal.py</code></a></td>
 <td>❌ symbol-basis change (√q → q)</td>
 </tr>
 <tr>
-<td><code>hecke-engine/src/gram.rs</code></td>
-<td>❌ <code>TR_M[5]</code> + quotient together — <code>qou-m7py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs"><code>hecke-engine/src/gram.rs</code></a></td>
+<td>❌ <code>TR_M[5]</code> + quotient together — <a href="../qou-m7py/"><code>qou-m7py</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>The banner named only the third. <strong>Awaiting owner direction</strong> on whether to
 extend to all three, do the two Python sites, or park it — the approved
 decision was "flip <code>gram.py</code>", and the honest scope is larger.</p>
-<h2>2026-08-15 — DONE on the Python side (PR #5055, out of draft)</h2>
+<h2>2026-08-15 — DONE on the Python side (<a href="https://github.com/litlfred/qou/pull/5055">PR #5055</a>, out of draft)</h2>
 <p><code>gram.py</code> and <code>trace_formal.py</code> are both convention D. Two claims I made
 mid-work were wrong and are corrected in the PR body and in the code:</p>
 <ul>
@@ -1372,7 +1372,7 @@ mid-work were wrong and are corrected in the PR body and in the code:</p>
 kept so the root-of-unity API is untouched. I blocked the PR on a
 non-blocker.</li>
 <li><strong>"the Rust is still on convention C"</strong> — false. <code>markov_z</code> is already
-<code>q³/(q²+1)</code>. See qou-m7py for the crate's actual divergences (<code>z³</code> trace
+<code>q³/(q²+1)</code>. See <a href="../qou-m7py/">qou-m7py</a> for the crate's actual divergences (<code>z³</code> trace
 rule + muon anchor).</li>
 </ul>
 <h3>Two results worth carrying forward</h3>
@@ -1401,20 +1401,20 @@ downstream conclusion without failing any test.</p>
 <p><code>build_atom_nf</code> / <code>atom_per_generator_volumes</code> now REFUSE to dispatch to
 <code>pyhecke_native</code>, because with Python on D and the crate diverging,
 installing the wheel would silently change results per-machine. Costs the
-~100× speedup until qou-m7py lands. <code>QOU_ALLOW_NATIVE_DIVERGENCE=1</code>
+~100× speedup until <a href="../qou-m7py/">qou-m7py</a> lands. <code>QOU_ALLOW_NATIVE_DIVERGENCE=1</code>
 overrides.</p>
 <h3>Not done</h3>
 <ul>
-<li>qou-m7py (Rust) — guarded against, not fixed.</li>
-<li>qou-aze5 — pre-existing LP-dual test/impl contradiction found while
+<li><a href="../qou-m7py/">qou-m7py</a> (Rust) — guarded against, not fixed.</li>
+<li><a href="../qou-aze5/">qou-aze5</a> — pre-existing LP-dual test/impl contradiction found while
 draining the suite; not folded in.</li>
 </ul>
 <h3>2026-08-15 check-in — a third G_INV consumer, missed twice</h3>
 <p>My "zero arithmetic consumers" survey was wrong in scope <strong>twice</strong>:</p>
 <ol>
 <li>(already corrected) it missed the two re-export shims,
-<code>hecke_core_legacy.py</code> and <code>substrate/hecke_core.py</code>;</li>
-<li>(this pass) it never walked <code>computations/_deprecated/</code>.
+<code>hecke_core_legacy.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>substrate/hecke_core.py</code></a>;</li>
+<li>(this pass) it never walked <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>.
 <code>hecke_startup_cache.py</code> <strong>imports and serializes</strong> <code>G_INV</code>
 (L105, L157) — removing the symbol would have shipped a hard
 <code>ImportError</code>.</li>

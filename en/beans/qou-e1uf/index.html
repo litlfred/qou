@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T14:50:13Z">2026-11-27 14:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T23:15:09Z">2026-11-27 23:15 UTC</time></td></tr>
     </tbody></table>
@@ -1222,11 +1222,11 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Doc item 6. 26 files (QClt, Stieltjes, FrechetShohat, Plancherel asymptotics). Options 6.1 Touchard-Riordan pair-partition moments, RSK counts (recommended); 6.2 finite-n only; 6.3 leave.</p>
 <p>2026-11-27 (qou#9747, 84dd6045d): exact probe — for tr_M(S_n^k) under convention D (U_q(sl2) quantum trace, product state), m4/m2^2 -> 3 exactly at q=11/10,3/2,2; pinned q-Gaussian 2+q fails for q != 1 (classical CLT by locality + Markov). Also: QCltCut.momentSequence is a FREE field, class trivially instantiable — must be tied to tr_M(S_n^k) before it means anything. Audit docs/audits/2026-11-27-qclt-fourth-moment-classical.md. Stays open.</p>
-<p>2026-11-27: QCltCut restated on PR #9747 (commit 0714e7fb8): moments from a tracial state + sum; q_eq_one_of_fourth_limit proved (classical 4th moment forces q=1); ClassicalClt = q=1 member. Bridge from QCltNonCommutative removed. OPEN: ClassicalClt instance for tr_M (needs general-n Markov trace; proposed cumulant/formal-group route). Stays open.</p>
-<p>2026-11-27: PR #9817 (Hecke thread) adds a general-n Markov trace = U_q(sl2) spin-chain quantum trace over any field; use it as the state for the tr_M ClassicalClt instance.</p>
-<p>2026-11-27: step 1 landed (bcdc06363, QCltMarkovSecondMoment.lean): tau(S_n^2)=n(δε−ε²) for every MarkovTower; secondMoment_converges. Next: step 2 cluster factorisation (needs a shift map TL_k→TL_{k+m} or the concrete spin chain of PR #9817), step 3 pair count, step 4 remainder bound with [Archimedean K], step 5 instance.</p>
+<p>2026-11-27: QCltCut restated on <a href="https://github.com/litlfred/qou/pull/9747">PR #9747</a> (commit 0714e7fb8): moments from a tracial state + sum; q_eq_one_of_fourth_limit proved (classical 4th moment forces q=1); ClassicalClt = q=1 member. Bridge from QCltNonCommutative removed. OPEN: ClassicalClt instance for tr_M (needs general-n Markov trace; proposed cumulant/formal-group route). Stays open.</p>
+<p>2026-11-27: <a href="https://github.com/litlfred/qou/pull/9817">PR #9817</a> (Hecke thread) adds a general-n Markov trace = U_q(sl2) spin-chain quantum trace over any field; use it as the state for the tr_M ClassicalClt instance.</p>
+<p>2026-11-27: step 1 landed (bcdc06363, QCltMarkovSecondMoment.lean): tau(S_n^2)=n(δε−ε²) for every MarkovTower; secondMoment_converges. Next: step 2 cluster factorisation (needs a shift map TL_k→TL_{k+m} or the concrete spin chain of <a href="https://github.com/litlfred/qou/pull/9817">PR #9817</a>), step 3 pair count, step 4 remainder bound with [Archimedean K], step 5 instance.</p>
 <h2>2026-12-03 — triage (dk7p dispatch)</h2>
-<p>Class: formalize-first work, now unblocked; not done this session. The qc3e chain on main gives every ingredient for the ClassicalClt (QCltCut K A 1) instance for tr_M: kap_affine (κ_r(S_n) = n c_r + d_r), mom_two / the variance n(δε − ε²), and the moment–cumulant recursion kap. Remaining step (algebraic, over an ordered field): m_{2k}(S_n)/n^k → (2k−1)!!·v^k as a ConvergesTo cut. This holds because m_{2k} is eventually a polynomial in n of degree ≤ k whose leading coefficient comes only from pair partitions. Estimate: one Lean file of ~300–500 lines. Do not close until the instance exists. PR #10949 (qou-4r7y) gives the analytic counterpart: the log-mgf density.</p>
+<p>Class: formalize-first work, now unblocked; not done this session. The qc3e chain on main gives every ingredient for the ClassicalClt (QCltCut K A 1) instance for tr_M: kap_affine (κ_r(S_n) = n c_r + d_r), mom_two / the variance n(δε − ε²), and the moment–cumulant recursion kap. Remaining step (algebraic, over an ordered field): m_{2k}(S_n)/n^k → (2k−1)!!·v^k as a ConvergesTo cut. This holds because m_{2k} is eventually a polynomial in n of degree ≤ k whose leading coefficient comes only from pair partitions. Estimate: one Lean file of ~300–500 lines. Do not close until the instance exists. <a href="https://github.com/litlfred/qou/pull/10949">PR #10949</a> (<a href="../qou-4r7y/">qou-4r7y</a>) gives the analytic counterpart: the log-mgf density.</p>
 
 
 </section>

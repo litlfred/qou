@@ -1215,13 +1215,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Evidence (PR #5260)</h2>
-<p><code>computations/atom_dual_q0_mpfr_demo.py:101</code></p>
+<h2>Evidence (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_dual_q0_mpfr_demo.py#L101"><code>computations/atom_dual_q0_mpfr_demo.py:101</code></a></p>
 <pre><code>out_path = wb.write("atom-dual-q0-mpfr-demo")
 </code></pre>
 <p><code>WitnessBuilder</code> exposes <code>save(extra=None)</code> and <strong>has never had a <code>write</code>
 method</strong> — <code>git log -S"def write"</code> on
-<code>tools/qou-substrate/python/qou_substrate/witness.py</code> returns nothing. The
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a> returns nothing. The
 script exits 0 because the call is inside a try/except that prints</p>
 <pre><code>(witness emission skipped: 'WitnessBuilder' object has no attribute 'write')
 </code></pre>
@@ -1231,11 +1231,11 @@ and no such file is committed.</p>
 of <code>gram_matrix_mp_strings</code> / <code>tr_m_mp_strings</code>, and its own header says it
 exists "closing the <code>gram_matrix_mp has no consumer</code> gap". The gap is not
 closed: the sole consumer is inert. That is a live reason the mp path's
-convention-C drift (bean qou-h4ab) went unnoticed for days — nothing exercised
+convention-C drift (bean <a href="../qou-h4ab/">qou-h4ab</a>) went unnoticed for days — nothing exercised
 it end-to-end and nothing committed an artifact that would have diffed.</p>
 <p><strong>Fix</strong> is one line (<code>wb.write(name)</code> -> <code>wb.save()</code>, with the name moved to the
 <code>WitnessBuilder(...)</code> constructor), but it creates a <strong>new committed witness</strong>
-that has never existed. Deliberately not done on #5260: that is a scope
+that has never existed. Deliberately not done on <a href="https://github.com/litlfred/qou/issues/5260">#5260</a>: that is a scope
 expansion, and the new artifact's contents want their own review — the demo's
 own output says "Degenerate H_3 dual (y0~0); pipeline demo", so what it would
 assert needs deciding before it is committed, not after.</p>
@@ -1281,7 +1281,7 @@ i.e. in an environment that has the backend built.</li>
 an all-None witness asserting <code>strong_duality_gap_small</code>, which is worse than
 emitting nothing.</p>
 <hr>
-<h2>FIXED (PR #5260) — and the typo was the least of it</h2>
+<h2>FIXED (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>) — and the typo was the least of it</h2>
 <p>Landed in the re-scoped order: loud skip, narrowed swallow, dropped hasattr
 guards, then <code>write()</code> -> <code>save()</code>.</p>
 <ul>
@@ -1300,7 +1300,7 @@ f64 path": the assertion did <code>abs(float(res["duality_gap"]))</code>, trunca
 MPFR decimal string to float64 <strong>inside the script whose whole purpose is the
 no-float64 path</strong>. A populated run showed 3 raw float64 fields would enter the
 witness. Now <code>mpmath.mpf</code> + <code>_precision.fmt</code>, matching <code>add_assertion</code>'s own
-documented string convention ("the drained convention (qou-t0rf)"). Warning
+documented string convention ("the drained convention (<a href="../qou-t0rf/">qou-t0rf</a>)"). Warning
 gone.</p>
 <p><strong>Verified both branches</strong> rather than reasoning about them: absent -> exit 2,
 no file; stubbed-populated -> witness emitted, 1 assertion passed, exit 0, no
@@ -1309,7 +1309,7 @@ float64 warning. The stubbed witness was deleted, not committed.</p>
 not built. The "gram_matrix_mp has no consumer" gap the header claims to close
 stays open until someone builds <code>clarabel-operator-selection-lp</code> — but the
 script now says so instead of reporting success. Building it belongs to
-qou-q7f1.</p>
+<a href="../qou-q7f1/">qou-q7f1</a>.</p>
 
 
 </section>

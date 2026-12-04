@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T12:41:19Z">2026-09-13 12:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:32:47Z">2026-11-28 16:32 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1272,8 +1272,8 @@ producer. It is the producer's <em>environment</em> or its <em>import cone</em>.
 </tr>
 <tr>
 <td><code>pyhecke_native_build</code></td>
-<td><code>e114ae83ee1a611f</code></td>
-<td><code>e3fab84c4c1df76a</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/e114ae83ee1a611f"><code>e114ae83ee1a611f</code></a></td>
+<td><a href="https://github.com/litlfred/qou/commit/e3fab84c4c1df76a"><code>e3fab84c4c1df76a</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1288,7 +1288,7 @@ witness_base            2026-08-29  78c74bc5ed4
 klr_canonical_basis_filter  2026-08-29  78c74bc5ed4
 mass_formula_6term      2026-08-29  78c74bc5ed4
 </code></pre>
-<p>Four in <strong>one commit</strong>, <code>78c74bc5ed4</code> (<code>fix(qou-vtlj): the anchor had 49 digits, not 10</code>), and one of them is <code>lp_dual_solver</code> — the module that would decide the
+<p>Four in <strong>one commit</strong>, <a href="https://github.com/litlfred/qou/commit/78c74bc5ed4"><code>78c74bc5ed4</code></a> (<code>fix(qou-vtlj): the anchor had 49 digits, not 10</code>), and one of them is <code>lp_dual_solver</code> — the module that would decide the
 channel words. That is the leading candidate and it is <strong>not</strong> the environment.</p>
 <p>🛑 <strong>So this instance does NOT discriminate</strong>, and I am not claiming it as the
 corpus's first confirmed environment case. AGENTS.md records that environment
@@ -1318,7 +1318,7 @@ directive.</p>
 <h2>Consequence for the drain queue</h2>
 <p>The 637 raw-float64 fields on this witness <strong>cannot be drained by re-running the
 producer</strong> without also landing the 733-field regeneration. Same shape as
-<code>binding-single-pipeline-comparison</code> (<code>qou-5c64</code> / <code>qou-gjkv</code>, 299 fields): a
+<code>binding-single-pipeline-comparison</code> (<a href="../qou-5c64/"><code>qou-5c64</code></a> / <a href="../qou-gjkv/"><code>qou-gjkv</code></a>, 299 fields): a
 drain blocked behind a regeneration decision. That is now <strong>two</strong> of the
 baseline's larger entries in that state, 936 fields between them — worth knowing
 before ranking targets by size.</p>
@@ -1333,7 +1333,7 @@ the figures above. New detail: <strong>61 of the 733 are structural</strong> (ra
 channel_braid_words / active_set), the rest numeric.</p>
 <h3>The discriminator</h3>
 <p>Used a better base than the one proposed: the witness's <strong>own recorded
-commitSha</strong>, <code>550985daa5a</code> (2026-08-24 05:01:35), which <strong>resolves</strong> in this
+commitSha</strong>, <a href="https://github.com/litlfred/qou/commit/550985daa5a"><code>550985daa5a</code></a> (2026-08-24 05:01:35), which <strong>resolves</strong> in this
 clone. That is the exact tree when the witness was written, rather than
 <code>78c74bc5ed4^</code>.</p>
 <table>
@@ -1389,7 +1389,7 @@ pyhecke_native_build  e114ae83ee1a611f -> 5df83fbc24b06f8a   (a THIRD build, not
 <td>0</td>
 </tr>
 <tr>
-<td><code>substrate/experimental_constants.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>substrate/experimental_constants.py</code></a></td>
 <td><strong>360</strong></td>
 <td>27</td>
 </tr>
@@ -1407,15 +1407,15 @@ second; they overlap (722 + 360 > 733). <code>q_parameter</code> is inert for th
 that would decide the channel words'</em> — on the strength of <em>'four in one commit
 78c74bc5ed4'</em>. Measured:</p>
 <ul>
-<li><code>computations/lp_dual_solver.py</code> is <strong>byte-identical</strong> to the witness commit.
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp_dual_solver.py"><code>computations/lp_dual_solver.py</code></a> is <strong>byte-identical</strong> to the witness commit.
 It cannot be the cause. Same for <code>witness_base.py</code> and
 <code>klr_canonical_basis_filter.py</code>. <strong>Three of the six named modules did not
 change at all</strong>; only three did.</li>
-<li><code>78c74bc5ed4</code> is <strong>45,555 files changed, 15,589,663 insertions, zero
+<li><a href="https://github.com/litlfred/qou/commit/78c74bc5ed4"><code>78c74bc5ed4</code></a> is <strong>45,555 files changed, 15,589,663 insertions, zero
 deletions</strong> — a bulk re-add / history artifact, not a code change. Every entry
 reads <code>| N +</code>.</li>
 <li>The real history: <code>lp_dual_solver.py</code> has <strong>exactly one</strong> commit between the
-witness and main (<code>638f298ffb</code>, itself a merge), with identical content.</li>
+witness and main (<a href="https://github.com/litlfred/qou/commit/638f298ffb"><code>638f298ffb</code></a>, itself a merge), with identical content.</li>
 </ul>
 <p><strong>The lesson:</strong> a <code>git log</code> date says a commit <em>touched</em> a path; it does not say
 the <em>content</em> changed. A bulk re-add makes every file it sweeps look freshly
@@ -1436,7 +1436,7 @@ fields still cannot be drained without landing the 733-field regeneration, which
 belongs to the R5/SDP arc. <strong>Bean stays open on that</strong>: what is resolved is the
 cause, not the regeneration decision.</p>
 <hr>
-<h2>One sub-candidate EXCLUDED, 2026-09-13 (bean <code>qou-ke35</code>)</h2>
+<h2>One sub-candidate EXCLUDED, 2026-09-13 (bean <a href="../qou-ke35/"><code>qou-ke35</code></a>)</h2>
 <p><code>r5</code> never calls <code>set_compute_dps()</code>, and several constants in its cone have
 migrated <code>float -> mpf</code>, so its arithmetic could have moved to mpmath's
 <strong>default 15 dps</strong>. That would be a type-and-precision change at every use and
@@ -1458,16 +1458,16 @@ digits — which is why <code>rank_in_full_search</code> 990 -> 1013 is the righ
 have flagged.</p>
 <p>Both original candidates stand. Producer restored byte-identical; all witnesses
 the run touched reverted.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
 <li>
-<p><strong>Landed on <code>origin/main</code>:</strong> Root cause established in <code>841f2073655</code> and <code>aa181ffe1fc</code> — deterministic import-cone drift shifted the LP braid-word search winner (<code>L: 4 -> 6</code>, <code>rank_in_full_search: 990 -> 1013</code>), while missing <code>set_compute_dps()</code> was experimentally excluded; <code>witness_import_cone_staleness_audit.py</code> and <code>local_import_resolution_audit.py</code> now track cone drift.</p>
+<p><strong>Landed on <code>origin/main</code>:</strong> Root cause established in <a href="https://github.com/litlfred/qou/commit/841f2073655"><code>841f2073655</code></a> and <a href="https://github.com/litlfred/qou/commit/aa181ffe1fc"><code>aa181ffe1fc</code></a> — deterministic import-cone drift shifted the LP braid-word search winner (<code>L: 4 -> 6</code>, <code>rank_in_full_search: 990 -> 1013</code>), while missing <code>set_compute_dps()</code> was experimentally excluded; <code>witness_import_cone_staleness_audit.py</code> and <code>local_import_resolution_audit.py</code> now track cone drift.</p>
 </li>
 <li>
 <p><strong>Surviving open sub-problem (Rule 13a / owner gate):</strong> Regenerating <code>r5-full-canonical-knot-solver.witness.json</code> (and draining its 637 raw-float64 fields) remains gated on the R5/SDP &#x26; <code>\gamma\gamma</code>-selected atom-word arc.</p>
 </li>
 <li>
-<p><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <code>#10062</code> (<code>a1d62c22095c</code> -> <code>4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2</code>): <code>b0vf</code> <code>77/77</code> ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, <code>qou-zvi7</code> 4 $\Delta_\lambda$ consumers at <code>>= 80 dps</code>, and <code>adhb</code> / <code>qou-sogb</code> <code>637 -> 0</code> raw <code>float64</code> drain on <code>r5_full_canonical_knot_solver.py</code> with 300-bit MPFR Clarabel.</p>
+<p><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <a href="https://github.com/litlfred/qou/issues/10062"><code>#10062</code></a> (<a href="https://github.com/litlfred/qou/commit/a1d62c22095c"><code>a1d62c22095c</code></a> -> <a href="https://github.com/litlfred/qou/commit/4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2"><code>4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2</code></a>): <a href="../b0vf/"><code>b0vf</code></a> <code>77/77</code> ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, <a href="../qou-zvi7/"><code>qou-zvi7</code></a> 4 $\Delta_\lambda$ consumers at <code>>= 80 dps</code>, and <a href="../adhb/"><code>adhb</code></a> / <a href="./"><code>qou-sogb</code></a> <code>637 -> 0</code> raw <code>float64</code> drain on <code>r5_full_canonical_knot_solver.py</code> with 300-bit MPFR Clarabel.</p>
 </li>
 </ul>
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T19:29:30Z">2026-08-25 19:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T17:20:00Z">2026-11-15 17:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>FOUND 2026-08-25 while draining <code>qou-qdtk</code> (PR for that is in flight). Not previously
-identified by the #5762 audit or by <code>qou-qdtk</code>'s own diagnosis — it is a FOURTH
-instance of the class, reached by grepping for the symbols <code>qou-qdtk</code> removed.</p>
+<p>FOUND 2026-08-25 while draining <a href="../qou-qdtk/"><code>qou-qdtk</code></a> (PR for that is in flight). Not previously
+identified by the <a href="https://github.com/litlfred/qou/issues/5762">#5762</a> audit or by <a href="../qou-qdtk/"><code>qou-qdtk</code></a>'s own diagnosis — it is a FOURTH
+instance of the class, reached by grepping for the symbols <a href="../qou-qdtk/"><code>qou-qdtk</code></a> removed.</p>
 <h2>The defect — identical straddle, independently hardcoded</h2>
-<p><code>computations/deltalambda/threerow_isospin_parity_probe.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/threerow_isospin_parity_probe.py"><code>computations/deltalambda/threerow_isospin_parity_probe.py</code></a>:</p>
 <pre><code>  82  U_STAR = mp.findroot(lambda u: -u**6 - u**4 + u**3 + u**2 + 1, mp.mpf("1.13"))
   83  Q_STAR = U_STAR ** 2                          &#x3C;- convention C's pole
  101      Q, QR = _wenzl_constants(q)               &#x3C;- convention D, r = 2
@@ -1240,17 +1240,17 @@ and a grep for importers finds nothing.</p>
 the "real-level branch (1, q*)" and the "DIAGNOSTIC ray (q*, 4]" are a partition of
 <code>q > 0</code> into two halves either side of a point with no significance — and the crossings
 being scanned for are round-off in an identically-zero object.</p>
-<h2>Why this one is WORSE than qou-qdtk, and should not just be copied over</h2>
+<h2>Why this one is WORSE than <a href="../qou-qdtk/">qou-qdtk</a>, and should not just be copied over</h2>
 <p><strong>It emits no witness.</strong> <code>find computations -name "*isospin-parity*"</code> returns nothing.
 Per AGENTS.md's probe discipline, that is the more dangerous case, not the safer one:
 <em>"a witness is a number that gets re-derived; a probe conclusion is an ARGUMENT that
 gets written into a bean, an audit doc, a PR body and a content block, where nothing
 re-derives it."</em> So there is no green-but-vacuous witness to correct here — the damage,
 if any, is already downstream in prose. <strong>Whoever takes this must first grep for where
-its conclusions landed</strong> (bean <code>qou-prjo</code>, #4832, and any audit doc citing an
+its conclusions landed</strong> (bean <a href="../qou-prjo/"><code>qou-prjo</code></a>, <a href="https://github.com/litlfred/qou/issues/4832">#4832</a>, and any audit doc citing an
 isospin-dependent crossing) rather than starting from the file.</p>
 <h2>Its own thesis may be independently sound — check before retiring</h2>
-<p>Unlike <code>qou-qdtk</code>, this probe's headline argument is a <em>confound</em> argument: that among
+<p>Unlike <a href="../qou-qdtk/"><code>qou-qdtk</code></a>, this probe's headline argument is a <em>confound</em> argument: that among
 {D(1,1), T(1,2), ³He(2,1), ⁴He(2,2)} isospin and strand count move together, so the
 four points cannot separate "Z=N" from "n an even multiple of 6". That reasoning is
 combinatorial and does not depend on the convention at all — it may survive intact even
@@ -1259,7 +1259,7 @@ discard it. Read the two apart.</p>
 <p>Its cost table (Σ_λ (dim V_λ)² = n! exactly; n=18 ≈ 14 years/grid point) is likewise
 convention-independent and worth keeping.</p>
 <h2>Not attempted here</h2>
-<p><code>qou-qdtk</code>'s PR rewrites one probe; this is a second full rewrite with a different
+<p><a href="../qou-qdtk/"><code>qou-qdtk</code></a>'s PR rewrites one probe; this is a second full rewrite with a different
 thesis, so it is recorded rather than bundled. Scope-(a), about this probe.</p>
 <h2>CORRECTION 2026-08-25 — "emits no witness" was the right observation, wrong reason</h2>
 <p>This bean says the probe <strong>emits no witness</strong>, and infers from that its conclusions
@@ -1282,7 +1282,7 @@ stale. Do not go looking for it.</li>
 Re-running it to regenerate a record is not an available option.</li>
 </ul>
 <p>Related: its one self-fulfilling assertion (<code>isospin_pattern_survives_fixed_n_control</code>,
-<code>add_assertion(name, holds, holds)</code>) is fixed in the <code>qou-ploj</code> PR — patched by AST and
+<code>add_assertion(name, holds, holds)</code>) is fixed in the <a href="../qou-ploj/"><code>qou-ploj</code></a> PR — patched by AST and
 verified well-formed, but <strong>not executed</strong>, because the probe cannot be run to
 completion here. Flagged rather than claimed as verified.</p>
 <h2>RESOLVED 2026-08-25 — it now completes in 0.8 s, and says something true</h2>
@@ -1342,7 +1342,7 @@ refuted. A probe that could address it must be built on an object D does not ann
 <p>Was in-progress with no bean update since 2026-08-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 closed (owner card)</h2>
 <p>The convention-D repair landed 2026-08-25. The last defect was a crash: an <code>mpf</code> in an
-f-string with <code>:.0f</code> stopped the probe before <code>w.save()</code>. Fixed in PR #7932 (commit
+f-string with <code>:.0f</code> stopped the probe before <code>w.save()</code>. Fixed in <a href="https://github.com/litlfred/qou/pull/7932">PR #7932</a> (commit
 799617af8): exit 0, 0.5 s, 4/4 assertions. Instrument bean only — the isospin question
 itself stays open; this probe cannot address it under convention D.</p>
 

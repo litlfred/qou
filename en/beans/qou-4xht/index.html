@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mq3p/">M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &amp; Complex Contour/Hadamard</a> <code>qou-mq3p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mq3p/">M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &amp; Complex Contour/Hadamard</a> <a href="../qou-mq3p/"><code>qou-mq3p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mq3p/">M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &amp; Complex Contour/Hadamard</a> <code>qou-mq3p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mq3p/">M2 [Mathlib4 Infra]: Compact Riemann Surfaces, Riemann–Roch, Hodge Decomposition &amp; Complex Contour/Hadamard</a> <a href="../qou-mq3p/"><code>qou-mq3p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T07:30:00Z">2026-11-21 07:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:05:00Z">2026-11-28 16:05 UTC</time></td></tr>
     </tbody></table>
@@ -1232,7 +1232,7 @@ details.bb-more > .bb-log-list {
 <p><strong>Mathlib status.</strong> The identity theorem exists on open sets of ℂ. The <code>MDifferentiable</code> / complex-manifold version is absent.</p>
 <p><strong>Must not:</strong> use an axiom or a class standing in for the theorem.</p>
 <h2>2026-11-22 — wave-2 sibling bring-riemann-gerbes (session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>Identity theorem PROVED, sorry-free, on branch <code>claude/riemann-identity-theorem-2026-11-22</code> (commits c0b3526ba, 69b56b092; stacked on PR #8750). File <code>QOU/RiemannSurface/IdentityTheorem.lean</code>:</p>
+<p>Identity theorem PROVED, sorry-free, on branch <code>claude/riemann-identity-theorem-2026-11-22</code> (commits c0b3526ba, 69b56b092; stacked on <a href="https://github.com/litlfred/qou/pull/8750">PR #8750</a>). File <code>QOU/RiemannSurface/IdentityTheorem.lean</code>:</p>
 <ul>
 <li><code>eq_id_of_eventuallyEq_id</code>: M connected, T2, <code>IsManifold 𝓘(ℂ) 1 M</code>; holomorphic (<code>MDifferentiable</code>) f : M → M with f = id near one point is id.</li>
 <li><code>local_effective_of_faithful</code>: hloc of ChartStep holds for a faithful holomorphic action.</li>
@@ -1240,15 +1240,15 @@ details.bb-more > .bb-log-list {
 lean -DautoImplicit=false exit 0 against the restored lake-cache (ChartStep compiled lean-direct); #print axioms [propext, Classical.choice, Quot.sound]. No PR yet (math repo: owner asked first). Close this bean when the branch merges.</li>
 </ul>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>ALREADY-DONE pending merge: PR #9133 (stacked on #8750) proves eq_id_of_eventuallyEq_id and local_effective_of_faithful, which discharge hloc. Complete this bean when #9133 merges, not before.</p>
-<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<p>ALREADY-DONE pending merge: <a href="https://github.com/litlfred/qou/pull/9133">PR #9133</a> (stacked on <a href="https://github.com/litlfred/qou/issues/8750">#8750</a>) proves eq_id_of_eventuallyEq_id and local_effective_of_faithful, which discharge hloc. Complete this bean when <a href="https://github.com/litlfred/qou/issues/9133">#9133</a> merges, not before.</p>
+<h2>2026-11-23 — WS4 Consolidation Update (<a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a>)</h2>
 <ul>
-<li>Consolidated <code>#8750</code> + <code>#9133</code> (<code>QOU/RiemannSurface/ChartStep.lean</code> + <code>QOU/RiemannSurface/IdentityTheorem.lean</code>: <code>holomorphic_eq_id_of_eq_on_open</code>, <code>hloc_of_faithful</code>, <code>isCyclic_stabilizer_of_faithful</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+<li>Consolidated <a href="https://github.com/litlfred/qou/issues/8750"><code>#8750</code></a> + <a href="https://github.com/litlfred/qou/issues/9133"><code>#9133</code></a> (<code>QOU/RiemannSurface/ChartStep.lean</code> + <code>QOU/RiemannSurface/IdentityTheorem.lean</code>: <code>holomorphic_eq_id_of_eq_on_open</code>, <code>hloc_of_faithful</code>, <code>isCyclic_stabilizer_of_faithful</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<a href="https://github.com/litlfred/qou/commit/b5d39499b04"><code>b5d39499b04</code></a>).</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #9189 (<code>bdb0f07969a</code>, consolidating #8750 + #9133, closing #9128): Identity theorem on a connected Riemann surface (<code>holomorphic_eq_id_of_eq_on_open</code>), <code>hloc_of_faithful</code>, and <code>isCyclic_stabilizer_of_faithful</code> without <code>hloc</code> proved sorry-free in <code>QOU/RiemannSurface/{ChartStep,IdentityTheorem}.lean</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (<a href="https://github.com/litlfred/qou/commit/bdb0f07969a"><code>bdb0f07969a</code></a>, consolidating <a href="https://github.com/litlfred/qou/issues/8750">#8750</a> + <a href="https://github.com/litlfred/qou/issues/9133">#9133</a>, closing <a href="https://github.com/litlfred/qou/issues/9128">#9128</a>): Identity theorem on a connected Riemann surface (<code>holomorphic_eq_id_of_eq_on_open</code>), <code>hloc_of_faithful</code>, and <code>isCyclic_stabilizer_of_faithful</code> without <code>hloc</code> proved sorry-free in <code>QOU/RiemannSurface/{ChartStep,IdentityTheorem}.lean</code>.</p>
 <h2>2026-11-28 completed (session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>On main via consolidation PR #9189 (bdb0f07969, merged 2026-11-23); #9133 closed as superseded. Verified: folio/quantum-observable-universe/lean/QOU/BringsSurface/IdentityTheorem.lean and ChartStep.lean on main match the branch except the file path (moved to BringsSurface/, namespace QOU.RiemannSurface kept) and ChartStep's import line; both imported from QOU.lean. eq_id_of_eventuallyEq_id and local_effective_of_faithful discharge hloc. This bean was a Mathlib gap, not a conjecture, so closing it is allowed (13a).</p>
+<p>On main via consolidation <a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (bdb0f07969, merged 2026-11-23); <a href="https://github.com/litlfred/qou/issues/9133">#9133</a> closed as superseded. Verified: folio/quantum-observable-universe/lean/QOU/BringsSurface/IdentityTheorem.lean and ChartStep.lean on main match the branch except the file path (moved to BringsSurface/, namespace QOU.RiemannSurface kept) and ChartStep's import line; both imported from QOU.lean. eq_id_of_eventuallyEq_id and local_effective_of_faithful discharge hloc. This bean was a Mathlib gap, not a conjecture, so closing it is allowed (13a).</p>
 
 
 </section>

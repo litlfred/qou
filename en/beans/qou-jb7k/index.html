@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-27T07:42:40Z">2026-09-27 07:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T17:20:00Z">2026-11-27 17:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Measured 2026-09-27 while looking for the next step after
-finrank_traceQuot_eq_catalan (PR #7470). Nothing here is blocked on an owner
+finrank_traceQuot_eq_catalan (<a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>). Nothing here is blocked on an owner
 decision; it is a measurement that saves the next agent a wrong turn, and it
 reframes what is left from MATHEMATICS to ENGINEERING.</p>
 <h2>The mathematical input HeckeToTemperleyLieb says it lacks now EXISTS</h2>
@@ -1237,27 +1237,27 @@ of that (TemperleyLiebTower.yw_pos, terms_zero_of_weighted_sum_zero) and
 <strong>does not have the block decomposition it would be applied to</strong>. That is
 genuine mathematics, and it is the whole of what is left.</p>
 </blockquote>
-<p><strong>It has the block decomposition now.</strong> PR #7470:</p>
+<p><strong>It has the block decomposition now.</strong> <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>:</p>
 <p>traceQuotEquiv : H_n(q)/rad(wtrace) ~= prod_{l(lam)&#x3C;=2} M_{f^lam}(R)   general n
 finrank_traceQuot_eq_catalan : (finrank R (H_n/rad) : Z) = catalan (n+1)  general n</p>
 <p>both sorry-free. So the sentence above is STALE in its pricing: the Wedderburn
 input it calls "genuine mathematics, and the whole of what is left" is supplied.</p>
 <h2>But the two do not meet, and the reason is the CARRIER</h2>
 <ul>
-<li>#7470's results are about <code>QOU.SchurWeyl.Hecke R q q^-1 n</code>.</li>
+<li><a href="https://github.com/litlfred/qou/issues/7470">#7470</a>'s results are about <code>QOU.SchurWeyl.Hecke R q q^-1 n</code>.</li>
 <li>HeckeToTemperleyLieb's <code>tlKernel</code> is a TwoSidedIdeal of
 <code>HeckeAlgebra R (v^2) M</code> = <code>RingQuot (Rel R q M)</code>
 (MathlibExt/IwahoriHeckeAlgebra.lean:114).</li>
 </ul>
-<p>Different RingQuots of different relations. Bridging them is bean <strong>qou-img9</strong>,
-and <code>QOU/IwahoriHecke/CoxeterCarrierEquiv.lean:73</code> records that qou-img9
+<p>Different RingQuots of different relations. Bridging them is bean <strong><a href="../qou-img9/">qou-img9</a></strong>,
+and <code>QOU/IwahoriHecke/CoxeterCarrierEquiv.lean:73</code> records that <a href="../qou-img9/">qou-img9</a>
 "recommends retiring rather than repairing" one of the presentations. So this is
 not a lemma away; it is a presentation-consolidation decision.</p>
 <p><code>QOU/SchurWeyl/HeckeSemisimpleGeneral.lean:69-77</code> already warns about exactly this
 pair and says do not cross them.</p>
 <h2>And the relator has NEVER been written in the SchurWeyl carrier</h2>
 <p>Measured: <code>grep -rn "U_i U_j U_i\|tlRelator\|TLRel" QOU/SchurWeyl/ QOU/QBeta/</code>
-returns <strong>two hits, both docstrings written in PR #7470 itself</strong>
+returns <strong>two hits, both docstrings written in <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a> itself</strong>
 (WtraceRadicalSemisimple:49, TraceQuotCatalan:33). There is no <code>U</code>, no relator, and
 no TL-quotient construction in the carrier where the Wedderburn results live.</p>
 <h2>So the two honest routes, neither short</h2>
@@ -1273,9 +1273,9 @@ half). Cost: define <code>U i := sigma i + 1</code> in the SchurWeyl carrier and
 That is a computation in the Hoefsmit/seminormal matrices and is NOT obviously
 short; the classical reason is that the relator is essentially the 3-strand
 antisymmetriser, and no antisymmetriser machinery exists in this carrier either.</p>
-<p><strong>(B) Do the carrier bridge (qou-img9).</strong> Would connect #7470 directly to
+<p><strong>(B) Do the carrier bridge (<a href="../qou-img9/">qou-img9</a>).</strong> Would connect <a href="https://github.com/litlfred/qou/issues/7470">#7470</a> directly to
 HeckeToTemperleyLieb's open item and close the <code>superset</code> half with the
-decomposition already in hand. But qou-img9's own note recommends retiring a
+decomposition already in hand. But <a href="../qou-img9/">qou-img9</a>'s own note recommends retiring a
 presentation rather than proving an equivalence, so this is a
 consolidation decision and not a proof task.</p>
 <h2>What NOT to do</h2>
@@ -1290,7 +1290,7 @@ not have the block decomposition it would be applied to", and the accurate
 replacement has to name the carrier, or it will send the next reader to a result
 that does not apply.</p>
 <h2>2026-09-27 — THE CARRIER MISMATCH IS CLOSED. It was one matrix lemma; the bridge already existed.</h2>
-<p>Commit d10ce21d97 on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481).
+<p>Commit d10ce21d97 on claude/two-row-count-eq-dimhlf-2026-09-27 (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>).
 Bean stays open (rule 13a) — its SUBJECT changes, see the bottom.</p>
 <p>I had framed this bean as "blocked on a carrier mismatch, opening with a
 retire-or-bridge decision". Measured, that was wrong twice.</p>
@@ -1302,13 +1302,13 @@ retire-or-bridge decision". Measured, that was wrong twice.</p>
 <code>TwoSidedIdeal (HeckeAlgebra R (v^2) M)</code> at <code>v := q</code>, <code>M := AMat n</code>. Its own docstring
 states the left algebra is "the one carrying the proved-unique Ocneanu trace
 (QOU.SchurWeyl.MarkovTraceInstance.wtrace)" — it was built for this purpose, bean
-qou-0fmb. Axiom-checked: [propext, Classical.choice, Quot.sound], no sorryAx.</p>
+<a href="../qou-0fmb/">qou-0fmb</a>. Axiom-checked: [propext, Classical.choice, Quot.sound], no sorryAx.</p>
 <h3>WRONG 2 — I attributed a retirement recommendation to the wrong object</h3>
 <p>I cited <code>CoxeterCarrierEquiv.lean:73</code> as evidence the corpus prefers retiring this
 carrier. That line is about the <strong>Set.univ-indexed <code>QOU.IwahoriHecke.Defn.IwahoriHecke</code></strong>
-(bean qou-img9), NOT about tlKernel's carrier — which that very file builds an
+(bean <a href="../qou-img9/">qou-img9</a>), NOT about tlKernel's carrier — which that very file builds an
 equivalence FOR. So the corpus is REPAIRING that carrier, and I used the sentence as
-evidence for the opposite. The claim reached PR #7481's body and chat; both corrected.</p>
+evidence for the opposite. The claim reached <a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>'s body and chat; both corrected.</p>
 <h3>What was genuinely missing — and it is the whole gap</h3>
 <p><code>HeckeToTemperleyLieb</code> states everything over <code>IsTypeADiagram M Adj</code>, and inhabits that
 hypothesis only at its OWN type-A matrix <code>coxeterFin</code>, never at <code>AMat</code>. They are equal:</p>
@@ -1345,7 +1345,7 @@ argument transporting a tower-level statement across the bridge needs that first
 <p>So: no owner decision is pending on this bean any more. There is nothing to retire and
 nothing to bridge — item 1 is a mathematics problem and is the live frontier.</p>
 <h2>2026-09-27 (later) — the SUBSET half is now ONE statement, not a vague target</h2>
-<p>Commit c42263ad9b (PR #7481). Documentation in TLCarrierBridge.lean; no new theorem.</p>
+<p>Commit c42263ad9b (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>). Documentation in TLCarrierBridge.lean; no new theorem.</p>
 <p>Earlier today I wrote in that file that the subset half is "the concrete one -- the
 corpus has tlRelator_mem_ker but no theorem placing the relators in rad(wtrace)".
 True, and much weaker than what is actually available.</p>
@@ -1376,19 +1376,19 @@ is a real piece of work, not a composition of things already present -- unlike e
 other step this arc has closed today.</p>
 <p>Bean stays open (rule 13a). Its three open items are unchanged; item 1 is now this
 one sharp statement rather than a vague direction.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-0cyu</code>: old parent <code>qou-weeq</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
-<h2>2026-11-27 — ⊆ half settled, with a convention correction (PR #9482, merged 17f16a0d22)</h2>
-<p><code>BraidKnotOctonion/TLKernelConvention.lean</code>, sorry-free (axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); full 155-module cone rebuilt from main with <code>lean-direct-cone.sh -B</code>, ok=155.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-0cyu/"><code>qou-0cyu</code></a>: old parent <a href="../qou-weeq/"><code>qou-weeq</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — ⊆ half settled, with a convention correction (<a href="https://github.com/litlfred/qou/pull/9482">PR #9482</a>, merged 17f16a0d22)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/TLKernelConvention.lean"><code>BraidKnotOctonion/TLKernelConvention.lean</code></a>, sorry-free (axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); full 155-module cone rebuilt from main with <code>lean-direct-cone.sh -B</code>, ok=155.</p>
 <ul>
 <li><strong>The plain inclusion is FALSE.</strong> <code>tlKernelPulled_not_le_rad</code>: at n = 2 the pulled-back relator lies in <code>tlKernelPulled</code> and not in <code>rad(wtrace)</code>. <code>skeinCoxeterEquiv</code> sends σᵢ ↦ q⁻¹Tᵢ, so Uᵢ = Tᵢ + 1 lives on the q (same-row) eigenspace; on the one-row block (3) the relator is (q²+1)(q⁴+q²+1) ≠ 0. So the relator kills ≤2-<strong>column</strong> blocks while <code>rad(wtrace)</code> is cut out by ≤2-<strong>row</strong> blocks.</li>
 <li><strong>The twisted inclusion HOLDS at every n.</strong> <code>theta_mem_rad</code>: θ(tlKernelPulled) ⊆ rad(wtrace) over ℝ, q ≠ 0 not a root of unity, θ: σᵢ ↦ (q − q⁻¹) − σᵢ = −σᵢ⁻¹ (an involution, <code>theta_theta</code>). Core <code>eq_zero_of_twoRow</code>: on a ≤2-row shape the joint −q⁻¹ eigenspace of adjacent seminormal generators is zero (pigeonhole on rows of k, k+1, k+2 plus one admissible swap). Passed to the kernel through <code>heckeTLEquiv</code>.</li>
-<li><strong>Still open:</strong> the reverse inclusion rad(wtrace) ⊆ θ(tlKernelPulled). Tracked on <code>qou-tlrv</code>. This bean stays open (rule 13a: the ideal equality is an open conjecture).</li>
+<li><strong>Still open:</strong> the reverse inclusion rad(wtrace) ⊆ θ(tlKernelPulled). Tracked on <a href="../qou-tlrv/"><code>qou-tlrv</code></a>. This bean stays open (rule 13a: the ideal equality is an open conjecture).</li>
 </ul>
-<h2>2026-11-27 — ideal equality closed (PR #9488, see <code>qou-tlrv</code>)</h2>
+<h2>2026-11-27 — ideal equality closed (<a href="https://github.com/litlfred/qou/pull/9488">PR #9488</a>, see <a href="../qou-tlrv/"><code>qou-tlrv</code></a>)</h2>
 <p>tlKernelPulled = θ(rad(wtrace)) exactly. The question in this bean's title is answered. Left open for the owner to close.</p>
 <h2>2026-11-27 — completed (owner chose the recommended option)</h2>
-<p>Closed: tlKernelPulled = θ(rad(wtrace)) is a theorem on main (<code>TLKernelEquality.mem_tlKernelPulled_iff</code>, #9488), with the untwisted inclusion refuted (<code>TLKernelConvention.tlKernelPulled_not_le_rad</code>, #9482).</p>
+<p>Closed: tlKernelPulled = θ(rad(wtrace)) is a theorem on main (<code>TLKernelEquality.mem_tlKernelPulled_iff</code>, <a href="https://github.com/litlfred/qou/issues/9488">#9488</a>), with the untwisted inclusion refuted (<code>TLKernelConvention.tlKernelPulled_not_le_rad</code>, <a href="https://github.com/litlfred/qou/issues/9482">#9482</a>).</p>
 
 
 </section>

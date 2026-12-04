@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T15:18:36Z">2026-08-28 15:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:34Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Found 2026-08-28, incidentally, on a clean main tree</h2>
-<p>Running <code>scripts/precision-gates.sh</code> on <code>origin/main</code> (cdbdc84af1) with no local
+<p>Running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on <code>origin/main</code> (cdbdc84af1) with no local
 changes to any producer, the <strong>import-time dps ratchet</strong> reports:</p>
 <pre><code>proven lossy (literal arg): 1
    L47: mpf('1e-30')  [literal]
@@ -1234,7 +1234,7 @@ NEW files (not baselined) : 1
 <code>mpf-import-time-dps-audit.witness.json</code> still records <code>literal_findings: 0</code>
 and <code>new_not_baselined: 0</code>, so the committed audit disagrees with a fresh run.</p>
 <h2>Whose</h2>
-<p><code>computations/audits/y_lambda_two_row_cap_gate.py</code> landed recently in
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/y_lambda_two_row_cap_gate.py"><code>computations/audits/y_lambda_two_row_cap_gate.py</code></a> landed recently in
 <code>25e8f8c1d9 gate(y_lambda): assert the convention-D two-row cap at the TABLE, not per consumer</code>. Not the discoverer's file; recorded rather than fixed to
 avoid widening an unrelated PR.</p>
 <h2>The defect</h2>
@@ -1261,7 +1261,7 @@ committed count match: that records the regression as the new normal, which is
 the widening this repo forbids.</p>
 <hr>
 <h2>SECOND, independent red in the same run — <code>audits-tree raw-float64</code></h2>
-<p>The same clean-tree run of <code>scripts/precision-gates.sh</code> reports a second
+<p>The same clean-tree run of <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> reports a second
 BLOCKING red, unrelated to the first:</p>
 <pre><code>RED: import-time dps ratchet   audits-tree raw-float64
 
@@ -1270,7 +1270,7 @@ audits-tree raw-float64  (scan root: docs/audits)
   REGRESSED           : 0
          2  docs/audits/2026-08-26-kernel-defeq-sample.witness.json
 </code></pre>
-<p>Two raw float64 fields in a witness under <code>docs/audits</code>, dated 2026-08-26 and
+<p>Two raw float64 fields in a witness under <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits</code></a>, dated 2026-08-26 and
 landed on main. Also not the discoverer's file.</p>
 <p>So the gate suite is red on <code>main</code> for TWO independent reasons, neither of them
 belonging to any in-flight branch. Worth stating because a branch that runs the

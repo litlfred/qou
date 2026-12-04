@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Attempted the qou-ls7l regeneration 2026-08-21. STOPPED and reverted: the fresh values contradict a landed corpus result, and my earlier claim that they were 'current-correct' is RETRACTED.</p>
+<p>Attempted the <a href="../qou-ls7l/">qou-ls7l</a> regeneration 2026-08-21. STOPPED and reverted: the fresh values contradict a landed corpus result, and my earlier claim that they were 'current-correct' is RETRACTED.</p>
 <h2>What the regeneration does achieve</h2>
-<p>With the LaurentQ parser fix (PR #5376) plus pointing the producer at its
+<p>With the LaurentQ parser fix (<a href="https://github.com/litlfred/qou/pull/5376">PR #5376</a>) plus pointing the producer at its
 consumer's directory, it runs 4/4 clean and the L1 gate's Habiro column
 moves onto convention D:</p>
 <p>atom      Habiro vs Hoefsmit BEFORE   AFTER
@@ -1243,11 +1243,11 @@ change. But the EXPONENTS are off by +6, +5, 0, -1. An irregular offset is
 NOT explainable by a normalisation, and one atom (3He) matches exactly while
 its A=3 partner (T) is off by 5.</p>
 <h2>What I got wrong</h2>
-<p>In PR #5376 I argued from two landed commits (5564402795 canonical symbol,
+<p>In <a href="https://github.com/litlfred/qou/pull/5376">PR #5376</a> I argued from two landed commits (5564402795 canonical symbol,
 6357615e11 denesting) that the committed witness is pre-fix stale, and
 concluded 'the fresh values are the current-correct ones'. The first half
 stands -- the witness DOES carry check_q strings under _in_u field names,
-which is exactly the qou-0ndb defect. The conclusion does not follow from
+which is exactly the <a href="../qou-0ndb/">qou-0ndb</a> defect. The conclusion does not follow from
 it. Explaining WHY two witnesses differ is not evidence that the newer one
 is RIGHT, and I over-read it as though it were.</p>
 <p>The old data fitting a clean closed form 4-for-4 on both prefactor and
@@ -1255,22 +1255,22 @@ exponent, while the new data fits neither, is evidence in the opposite
 direction and it is stronger than my convention argument.</p>
 <h2>Two readings, and I cannot adjudicate</h2>
 <p>(a) The producer has a defect BEYOND the parser. It was totally broken until
-#5376, so nobody has validated its output in over a month; its own
+<a href="https://github.com/litlfred/qou/issues/5376">#5376</a>, so nobody has validated its output in over a month; its own
 reconstruction check passing shows internal consistency, not correctness.
 (b) A deeper convention change invalidates the law too, and the law needs
 re-deriving in the new frame.</p>
 <p>Deciding needs the Habiro maths. Guessing is how a fix becomes a fit.</p>
 <h2>State</h2>
 <p>Nothing landed. Witness, producer path change, and d-u-closed-form witness
-all reverted. #5376 (the parser fix) is unaffected and still correct -- it is
+all reverted. <a href="https://github.com/litlfred/qou/issues/5376">#5376</a> (the parser fix) is unaffected and still correct -- it is
 a strict widening with 7 tests, and the blocking evidence here concerns the
 VALUES the now-runnable producer emits, not the parser.</p>
-<p>For whoever takes it: the reproduction is 'apply #5376, change out_path to
+<p>For whoever takes it: the reproduction is 'apply <a href="https://github.com/litlfred/qou/issues/5376">#5376</a>, change out_path to
 HERE.parent, run'. Compare denom_factored against the law before landing
 anything.</p>
 <hr>
 <h2>2026-08-21 — BLOCK LIFTED. The two witnesses are two CONVENTIONS.</h2>
-<p>Adjudicated by <code>computations/habiro/habiro_witness_convention_adjudication_probe.py</code>
+<p>Adjudicated by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_witness_convention_adjudication_probe.py"><code>computations/habiro/habiro_witness_convention_adjudication_probe.py</code></a>
 (6/6, symbolic-exact, witness <code>habiro-witness-convention-adjudication.witness.json</code>).
 My block above was wrong. Two measurements overturn it.</p>
 <p><strong>1. The committed witness does not describe tr_M.</strong> Its own
@@ -1289,7 +1289,7 @@ contributes the denominator of z raised to <code>3A-1</code>:</p>
 fresh     : (u^4+1)^(3A-1) = (1+q^2)^(3A-1)  &#x3C;- z_D = q^3/(q^2+1)
 </code></pre>
 <p>Both carry the DERIVED exponent 3A-1 exactly; only the BASE moves. The
-committed witness is dated 2026-07-18; <code>pyhecke/gram.py:15</code> records
+committed witness is dated 2026-07-18; <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L15"><code>pyhecke/gram.py:15</code></a> records
 "TRACE CONVENTION D (z = q^3/(q^2+1)) since 2026-08-15". The committed file
 is a convention-C object; the fresh values are convention D. That is also why
 regenerating moves the L1 gate's Habiro column onto D (~0.5 -> ~2e-7 vs
@@ -1320,7 +1320,7 @@ gate's input, so it wants its own reviewed PR with before/after tabulated --
 not a drive-by here. The D(u) closed form wants a convention-C SCOPE label
 (correct for C; scope it, do not "fix" it).</p>
 <h2>The blocking argument does not survive — 'irregular' is REFUTED (2026-08-23)</h2>
-<p>Probe: <code>computations/habiro/du_law_reparametrisation_probe.py</code> (exact
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/du_law_reparametrisation_probe.py"><code>computations/habiro/du_law_reparametrisation_probe.py</code></a> (exact
 integer arithmetic, no float). Re-ran the producer to get the fresh values
 from PRIMARY data rather than this bean's transcription; tree restored.</p>
 <pre><code>atom   Z N A   OLD (committed)        FRESH (re-run 2026-08-23)
@@ -1352,13 +1352,13 @@ stronger than my convention argument."</em></p>
 a test of witness correctness</strong> — the committed witness satisfies the law
 exactly and nonetheless <strong>FAILS the outer identity</strong>
 <code>p(u)/(u^shift*D(u)) == tr_M_atomic(u^2)</code> on all four atoms (exact rational
-evaluation, PR #5418). So "old fits the law 4-for-4" is not evidence that
+evaluation, <a href="https://github.com/litlfred/qou/pull/5418">PR #5418</a>). So "old fits the law 4-for-4" is not evidence that
 old is right, and the inference this bean rests on is the one its own
 producer warns against.</p>
 <h2>VERDICT — re-scope the block, do NOT lift it</h2>
 <p>'Irregular' is refuted, so the stated reason to block is gone. That removes an
 argument AGAINST reading (b); it supplies no argument FOR the fresh values.</p>
-<p><strong>Reading (a) — a producer defect beyond the #5376 parser — is untested here
+<p><strong>Reading (a) — a producer defect beyond the <a href="https://github.com/litlfred/qou/issues/5376">#5376</a> parser — is untested here
 and remains live.</strong> Nothing above examines the producer's internals, and its
 own reconstruction check passing shows internal consistency, not correctness.</p>
 <p>So: this is not 'unblocked'. It is blocked for a <em>different and smaller</em>
@@ -1383,20 +1383,20 @@ T     1 2 3    768   768      66   66         8    8
 its C form and read agreement-failure as corruption.</p>
 <h2>The real defect was the OUTPUT PATH, and it is why the 25-atom sweep missed this</h2>
 <p><code>habiro_coefficients_extended.py</code> wrote <code>HERE / "..."</code> — i.e.
-<code>computations/habiro/</code>. Every consumer that matters reads the
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a>. Every consumer that matters reads the
 <code>computations/</code> root: <code>cross_check_trM_1ppb</code> (the L1 gate),
 <code>d_u_closed_form_proof</code>, <code>mass_formula_6term_mpfr_50dps</code>. So <strong>the
 producer refreshed a copy nobody reads while the copy everybody reads went
 stale.</strong></p>
-<p>That is why commit <code>cde2fbcd894</code> (<em>"regenerate all 25 atoms into convention
+<p>That is why commit <a href="https://github.com/litlfred/qou/commit/cde2fbcd894"><code>cde2fbcd894</code></a> (<em>"regenerate all 25 atoms into convention
 D"</em>) did not move the gate: it wrote the per-isotope files; the string
 "extended" appears <strong>zero</strong> times in it, and the top-level witness stayed
 convention C (<code>32*check_q^40*(check_q^2+1)^5</code> — the <code>(u^2+1)</code> of z_C).</p>
 <p>Fixed: the producer now writes to the computations root, and the dead
-<code>computations/habiro/</code> copy (4/4 error records, pre-#5376) is removed so
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a> copy (4/4 error records, pre-<a href="https://github.com/litlfred/qou/issues/5376">#5376</a>) is removed so
 <code>witness_path</code>'s prefer-dir search falls through to the real file. That
-removes the resolution hazard <code>qou-kcii</code> names and the one that made a
-probe report the wrong q0Anchor in <code>667c9ab3f6</code>.</p>
+removes the resolution hazard <a href="../qou-kcii/"><code>qou-kcii</code></a> names and the one that made a
+probe report the wrong q0Anchor in <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a>.</p>
 <h2>Result — one of the two causes is drained</h2>
 <p>Regenerated under <code>QOU_Q0_ANCHOR=ideal</code> (the gate is muon-canonical and
 correctly refused my first proton-pinned run):</p>
@@ -1410,8 +1410,8 @@ tritium         0.0            1.908e-7          0.5462
 D/Hoefsmit side — <strong>exact on three atoms</strong>. Both the convention half and the
 pin half of this leg are now correct.</p>
 <p><strong>The gate is still red, correctly.</strong> <code>peel_vs_chi</code> is unchanged because
-<code>markov_peel</code> remains convention C. That is <code>qou-cds2</code>'s Gram singularity
-and the TL_3 rebuild (<code>qou-8iru</code>) — a different cause, untouched by this.</p>
+<code>markov_peel</code> remains convention C. That is <a href="../qou-cds2/"><code>qou-cds2</code></a>'s Gram singularity
+and the TL_3 rebuild (<a href="../qou-8iru/"><code>qou-8iru</code></a>) — a different cause, untouched by this.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <a href="../qou-c20n/"><code>qou-c20n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <code>qou-c20n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c20n/">Session: coordinator 2026-11-20 — consolidate stalled work</a> <a href="../qou-c20n/"><code>qou-c20n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T07:45:00Z">2026-11-21 07:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:44Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner ruling 2026-11-21: work that fails here on time or resource limits goes
 to a bean for Antigravity. Found while draining the q0-anchor refill ratchet
-(PR #8751).</p>
+(<a href="https://github.com/litlfred/qou/pull/8751">PR #8751</a>).</p>
 <p>These three witnesses have no top-level <code>q0Anchor</code>, so they stay on the
 ratchet. All three are proton-pinned (<code>Q0_STR</code> = the 50-digit proton pin):</p>
 <table>
@@ -1235,23 +1235,23 @@ ratchet. All three are proton-pinned (<code>Q0_STR</code> = the 50-digit proton 
 </thead>
 <tbody>
 <tr>
-<td><code>computations/probes/markov-trace-two-row-tower-rust.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov-trace-two-row-tower-rust.witness.json"><code>computations/probes/markov-trace-two-row-tower-rust.witness.json</code></a></td>
 <td><code>tools/hecke-engine/src/bin/tower_trace.rs</code> (<code>hecke-tower-trace</code>)</td>
 <td>Z=9: 799 s, Z=10: 3511 s, Z=10 (A=21): 9438 s at main dps; check dps about the same again</td>
 </tr>
 <tr>
-<td><code>computations/probes/markov-trace-two-row-tower-colwise.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov-trace-two-row-tower-colwise.witness.json"><code>computations/probes/markov-trace-two-row-tower-colwise.witness.json</code></a></td>
 <td><code>tools/hecke-engine/src/bin/two_row_tower_trace.rs</code></td>
 <td>per-isotope JSONs, assembled outside the repo</td>
 </tr>
 <tr>
-<td><code>computations/probes/markov-trace-two-row-tower.witness.json</code></td>
-<td><code>computations/probes/markov_trace_two_row_tower_probe.py</code> chains, collected by <code>markov_trace_two_row_tower_collect.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov-trace-two-row-tower.witness.json"><code>computations/probes/markov-trace-two-row-tower.witness.json</code></a></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/markov_trace_two_row_tower_probe.py"><code>computations/probes/markov_trace_two_row_tower_probe.py</code></a> chains, collected by <code>markov_trace_two_row_tower_collect.py</code></td>
 <td>chain JSONs are not committed</td>
 </tr>
 </tbody>
 </table>
-<p>Already done in #8751: both Rust binaries now write <code>q0Anchor</code> / <code>q0Value</code>
+<p>Already done in <a href="https://github.com/litlfred/qou/issues/8751">#8751</a>: both Rust binaries now write <code>q0Anchor</code> / <code>q0Value</code>
 (they wrote only snake_case <code>q0_anchor</code>); the Python probe and collector
 already carry it. <code>cargo check --features mpfr</code> passes.</p>
 <h2>To do</h2>
@@ -1265,7 +1265,7 @@ Python reference). Same for <code>two_row_tower_trace</code>, then reassemble co
 (they are pin-identical; only the stamp should move), then commit.</li>
 </ol>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): markov-trace-two-row-tower{-rust,-colwise,}.witness.json all carry q0Anchor='proton' (#9104, 15b3481ab06 &#x26; 7d9d4799d08) and q0_anchor_ratchet.py --strict exits 0 (NEW: 0).</p>
+<p>Verified on origin/main (acb646cc6fe): markov-trace-two-row-tower{-rust,-colwise,}.witness.json all carry q0Anchor='proton' (<a href="https://github.com/litlfred/qou/issues/9104">#9104</a>, 15b3481ab06 &#x26; 7d9d4799d08) and q0_anchor_ratchet.py --strict exits 0 (NEW: 0).</p>
 
 
 </section>

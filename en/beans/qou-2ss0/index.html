@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T07:58:29Z">2026-09-13 07:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:12Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Result (2026-09-13) — the convexity route analysed; convexity is the WRONG invariant</h2>
-<p><code>qou-q8vl</code> lists "the convexity route, which is unanalysed here" as its one open
-sub-item. Analysed. Lean <code>QOU/MassTheory/B3AggSecantCharacterisation.lean</code>
+<p><a href="../qou-q8vl/"><code>qou-q8vl</code></a> lists "the convexity route, which is unanalysed here" as its one open
+sub-item. Analysed. Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/B3AggSecantCharacterisation.lean"><code>QOU/MassTheory/B3AggSecantCharacterisation.lean</code></a>
 (10 decls, lean-direct <code>-DautoImplicit=false -s 65536</code> <strong>exit 0</strong>, no warnings;
 <code>#print axioms</code> on all 8 theorems: <strong>no sorryAx</strong>, only propext / Classical.choice
 / Quot.sound).</p>
@@ -1262,7 +1262,7 @@ answer restated. That is the thing to check before anyone spends a tranche on it
 <p>Scope (a). No aggregator is proposed, no magnitude is touched, and the
 production assembly is undisturbed — <code>B = −α log(...)</code> is concave, so <code>b₃ ≤ 0</code>
 there by the existing <code>b3Agg_nonpos_of_concaveOn</code>, unchanged. This narrows and
-classifies the search; it derives no replacement. <code>qou-q8vl</code>'s OTHER open item —
+classifies the search; it derives no replacement. <a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s OTHER open item —
 a third bond family breaking pn-averaging or interface affineness — is untouched.</p>
 <p>No <code>q</code>, no Markov parameter, no anchor, no CODATA value, no numeral outside the
 witness polynomial. Nothing here can go stale under the convention-D migration.</p>
@@ -1272,27 +1272,27 @@ the whole <code>b₃ &#x3C; 0</code> negative rests on — is "<strong>NOT</stro
 a PDF. <strong>Both halves were wrong</strong>, and the second is worse than the first.</p>
 <p><strong>Held.</strong> Measured on <code>library/*/sections/</code>: <code>Groeneveld</code> <strong>2 documents</strong>,
 <code>Ursell</code> <strong>6</strong>, <code>Mayer</code> <strong>39</strong>, <code>Ruelle</code> <strong>12</strong>, <code>Penrose</code> <strong>19</strong>, <code>lattice gas</code>
-<strong>4</strong>, <code>fugacity</code> <strong>10</strong>. <code>library/s10955-022-02992-6/</code> is <strong>Jansen &#x26; Kolesnikov
+<strong>4</strong>, <code>fugacity</code> <strong>10</strong>. <a href="https://github.com/litlfred/qou/tree/HEAD/library/s10955-022-02992-6"><code>library/s10955-022-02992-6/</code></a> is <strong>Jansen &#x26; Kolesnikov
 (2022), <em>Cluster Expansions: Necessary and Sufficient Convergence Conditions</em>,
 J. Stat. Phys.</strong>, whose §3.1 states the <em>"well-known alternating sign property of
 the Ursell function"</em> with the explicit sign
 <code>(−1)^(r + Σ(|Vᵢ|−1)) = (−1)^k</code> and proves it as Corollary 3.3.</p>
-<p><strong>And cited.</strong> <code>QOU/MassTheory/UrsellPartitionFunctionB3.lean</code> line 21 names
+<p><strong>And cited.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/UrsellPartitionFunctionB3.lean"><code>QOU/MassTheory/UrsellPartitionFunctionB3.lean</code></a> line 21 names
 <code>(Jansen–Kolesnikov, library/s10955-022-02992-6/, p. 5)</code> and line 73 carries
 <code>-- Ref: [jansen2022cluster] https://doi.org/10.1007/s10955-022-02992-6</code>. The key
 is in <code>content/schema/references.ts</code>; <code>BondArcTheorems.lean</code> cites it too. <strong>The
 b₃ Lean is properly sourced and always was.</strong></p>
 <h3>How I got it wrong — it is the documented trap, verbatim</h3>
-<p>I ran <strong>tier 1 only</strong>. <code>INDEX.md</code> returns <strong>0</strong> for <code>Groeneveld</code>, <code>Ursell</code>,
+<p>I ran <strong>tier 1 only</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> returns <strong>0</strong> for <code>Groeneveld</code>, <code>Ursell</code>,
 <code>Ruelle</code>, <code>lattice gas</code> and <code>fugacity</code> while <code>sections/</code> returns 2, 6, 12, 4 and
 10. AGENTS.md §corpus-grep path 5 says exactly this: <em>"a clean tier-1 scan is
 evidence about the index, not about the library"</em>, and records that the index
 silently went <strong>33 real documents</strong> stale once before. I quoted that rule to the
 owner earlier in the same session and then did not apply it.</p>
-<p><strong>Cheapest fix for the next agent: never conclude "not held" from <code>INDEX.md</code>.</strong>
+<p><strong>Cheapest fix for the next agent: never conclude "not held" from <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a>.</strong>
 Run <code>grep -rli &#x3C;topic> library/*/sections/</code> before saying it. It costs one
 command.</p>
-<h2>SIXTH name-collision, for <code>qou-r44k</code></h2>
+<h2>SIXTH name-collision, for <a href="../qou-r44k/"><code>qou-r44k</code></a></h2>
 <p><code>alternating sign</code> → <strong>alternating sign MATRICES</strong>. Of the four documents
 matching it, <code>1-s20-s009731651830061x-main</code> (Fischer, <em>Constant term formulas
 for refined enumerations of Gog and Magog trapezoids</em>) supplies <strong>21</strong> of the
@@ -1338,11 +1338,11 @@ any value of <code>p</code>. Scope (a). No aggregator is proposed and the magnit
 untouched. Asserting <code>p > 1</code> because it yields <code>b₃ > 0</code> would be the same
 selection-against-target this file exists to name — the requirement is a derived
 scaling degree, not a chosen one.</p>
-<h2>2026-09-13 — <code>qou-q8vl</code>'s SECOND escape route is narrower than it was stated</h2>
-<p><code>qou-q8vl</code> records the open escape for a third bond family as: <em>"it must break
+<h2>2026-09-13 — <a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s SECOND escape route is narrower than it was stated</h2>
+<p><a href="../qou-q8vl/"><code>qou-q8vl</code></a> records the open escape for a third bond family as: <em>"it must break
 the AVERAGING of the pn letter, or break AFFINENESS of the interface law."</em>
 <strong>The second half is too weak.</strong> Measured, then proved.</p>
-<p><code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code> (12 decls, lean-direct
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean"><code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code></a> (12 decls, lean-direct
 exit 0, <code>#print axioms</code> clean — and the three order-core theorems depend on
 <strong>no axioms at all</strong>).</p>
 <h3>What actually blocks the pattern</h3>
@@ -1379,9 +1379,9 @@ measurement. <strong>NOT claimed:</strong> that a non-monotone interface law exi
 framework, is derivable, or is physical. Physically it would mean a larger letter
 offset <em>decreasing</em> the bond factor over some range and increasing it over
 another; whether the framework admits that is open and untouched here.
-<code>qou-q8vl</code>'s <em>first</em> escape — breaking the pn averaging — is also untouched.</p>
+<a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s <em>first</em> escape — breaking the pn averaging — is also untouched.</p>
 <h2>2026-09-13 — the THIRD escape is NOT loose, and I nearly claimed it was</h2>
-<p>Two of <code>qou-q8vl</code>'s hypotheses turned out stronger than needed — aggregator
+<p>Two of <a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s hypotheses turned out stronger than needed — aggregator
 <strong>convexity</strong> weakens to a two-point secant condition, interface <strong>affineness</strong>
 weakens to monotonicity. I pattern-matched and went looking for the same gain in
 the third, that the pn letter is a strict convex <strong>combination</strong>, expecting it to
@@ -1425,18 +1425,18 @@ between_iff_combo  (a &#x3C; c ∧ c &#x3C; b)      ↔  ∃ w ∈ (0,1), combo 
 <p><strong><code>d_pn</code> must lie OUTSIDE the interval spanned by <code>d_pp</code> and <code>d_nn</code>,
 OR the interface law must be NON-MONOTONE.</strong></p>
 <p>Nothing weaker will do, and those are the only two doors. That closes
-<code>qou-q8vl</code>'s open-escape question as a question — it does not derive a family
+<a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s open-escape question as a question — it does not derive a family
 through either door, and neither door is shown to be reachable in the framework.</p>
 <p><strong>Method note worth keeping.</strong> The pattern "the corpus stated a sufficient
 condition where a weaker one is the real invariant" held twice and then failed.
 Two instances is not a rule. The check that caught it cost one <code>Fraction</code>
 computation against a would-be counterexample; the claim would have cost a
 retraction.</p>
-<h2>LANDED 2026-09-13 on <code>main</code> (merge <code>3cb26d4b9f8</code>) — and the arc grew a second file</h2>
+<h2>LANDED 2026-09-13 on <code>main</code> (merge <a href="https://github.com/litlfred/qou/commit/3cb26d4b9f8"><code>3cb26d4b9f8</code></a>) — and the arc grew a second file</h2>
 <p>This bean's Result section above covers the <strong>convexity/secant</strong> half. The same
-arc also produced <code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code>, which
-answers the OTHER half of <code>qou-q8vl</code>'s escape question.</p>
-<h3><code>qou-q8vl</code> asked for two doors; both are now measured</h3>
+arc also produced <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean"><code>QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean</code></a>, which
+answers the OTHER half of <a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s escape question.</p>
+<h3><a href="../qou-q8vl/"><code>qou-q8vl</code></a> asked for two doors; both are now measured</h3>
 <p>That bean records the escape for a third bond family as <em>"break the AVERAGING of
 the pn letter, or break AFFINENESS of the interface law."</em></p>
 <p><strong>Affineness is not the invariant — MONOTONICITY is.</strong> A monotone interface law
@@ -1482,9 +1482,9 @@ because <code>d_pn = 7</code> against <code>(0, 10)</code> <em>is</em> a combina
 and <code>d_nn</code></strong>, or use a <strong>non-monotone interface law</strong>. Nothing weaker will do;
 those are the only two doors.</p>
 </blockquote>
-<p>This closes <code>qou-q8vl</code>'s escape question <strong>as a question</strong>. It derives no family
+<p>This closes <a href="../qou-q8vl/"><code>qou-q8vl</code></a>'s escape question <strong>as a question</strong>. It derives no family
 through either door and shows neither reachable in the framework — so the open
-mathematics (does <code>b₃ > 0</code> happen; the extensive term of <code>qou-brng</code>) is
+mathematics (does <code>b₃ > 0</code> happen; the extensive term of <a href="../qou-brng/"><code>qou-brng</code></a>) is
 untouched. <strong>Left in-progress deliberately</strong> per AGENTS.md §13a: the subject is
 an open conjecture, and recording that it is open is not closing it.</p>
 <p>Also §7c: <code>check-sidecars.sh</code> flagged this file "MIXED generic + archimedean"
@@ -1516,16 +1516,16 @@ its interface factor is measured non-monotone in <code>m</code>: <code>μ > 1</c
 §6(b)). Over a threshold at 2 and 4 but not 3 is not monotone.</p>
 <p><strong>This selects nothing.</strong> Naming the family occupying the door is structural;
 picking an <code>m</code> because it yields <code>b₃ > 0</code> is selection against the target
-(§NO FITTING), and <code>qou-kj4v</code> records that running backwards for <code>σ²</code>. Under
-<code>qou-ales</code> the braid word is selected by γγ + the confinement SDP, and <strong>that
+(§NO FITTING), and <a href="../qou-kj4v/"><code>qou-kj4v</code></a> records that running backwards for <code>σ²</code>. Under
+<a href="../qou-ales/"><code>qou-ales</code></a> the braid word is selected by γγ + the confinement SDP, and <strong>that
 derivation is what stays open.</strong> Scope (a); no family derived through the door.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Round 62 Update (PR #8255)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Round 62 Update (<a href="https://github.com/litlfred/qou/pull/8255">PR #8255</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code>, Commit 1 <code>c715790dad2efe16f1713c8a17825e912524e641</code>, <code>scriptHash: e2eb499467fc</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8255">https://github.com/litlfred/qou/pull/8255</a> (head <a href="https://github.com/litlfred/qou/commit/b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa"><code>b4ec4b15ca43f486c66d8f53b0eeb216293fc6aa</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/c715790dad2efe16f1713c8a17825e912524e641"><code>c715790dad2efe16f1713c8a17825e912524e641</code></a>, <code>scriptHash: e2eb499467fc</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <code>qou-r9ih</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-03T14:48:28Z">2026-08-03 14:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:50:00Z">2026-11-15 13:50 UTC</time></td></tr>
     </tbody></table>
@@ -1242,7 +1242,7 @@ reflection identity:</p>
 <code>QuantumDilogarithm*</code>, ~20 files) — a <em>different</em> object; do not conflate.</p>
 <h2>The actual gap</h2>
 <p><code>LiTwo</code> is <code>ℝ → ℝ</code> and the proved reflection identity is restricted to
-<code>0 &#x3C; x &#x3C; 1</code>. The 5₂ saddle sum rule (bean <code>qou-0yqu</code>) needs <code>Li₂</code> at the three
+<code>0 &#x3C; x &#x3C; 1</code>. The 5₂ saddle sum rule (bean <a href="../qou-0yqu/"><code>qou-0yqu</code></a>) needs <code>Li₂</code> at the three
 roots of <code>y³−2y²+3y−1</code>:</p>
 <table>
 <thead>
@@ -1274,7 +1274,7 @@ roots of <code>y³−2y²+3y−1</code>:</p>
 inversion formula) together with the complex reflection identity.</strong> One of the
 three roots is already in range — this is an extension, not a rebuild.</p>
 <h2>Why it is worth doing</h2>
-<p>It is the blocker on the Lean side for <code>qou-0yqu</code>. <code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code>
+<p>It is the blocker on the Lean side for <a href="../qou-0yqu/"><code>qou-0yqu</code></a>. <code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code>
 currently proves the reflection reduction with <code>Li : ℂ → ℂ</code> <strong>abstract</strong> and the
 reflection identity as an explicit hypothesis. With a complex <code>LiTwo</code> that
 hypothesis becomes dischargeable and the theorem stops being conditional.</p>
@@ -1282,14 +1282,14 @@ hypothesis becomes dischargeable and the theorem stops being conditional.</p>
 inversion formula <code>Li₂(z) + Li₂(1/z) = −π²/6 − (1/2)log²(−z)</code> is what carries
 <code>|z| > 1</code>.</p>
 <h2>Not required for</h2>
-<p>The Kubert/distribution relation (the <em>second</em> missing relation in <code>qou-0yqu</code>)
+<p>The Kubert/distribution relation (the <em>second</em> missing relation in <a href="../qou-0yqu/"><code>qou-0yqu</code></a>)
 would need further infra beyond this. This bean unblocks the reduction, not the
 whole sum rule.</p>
 <h2>Refs</h2>
 <ul>
 <li><code>QOU/Archimedean/DilogReflection.lean</code> (sorry-free, the exemplar to extend)</li>
 <li><code>QOU/QBeta/FiveTwoSaddleSumRule.lean</code> (the abstract-<code>Li</code> consumer)</li>
-<li>bean <code>qou-0yqu</code> (the sum-rule proof gap this unblocks)</li>
+<li>bean <a href="../qou-0yqu/"><code>qou-0yqu</code></a> (the sum-rule proof gap this unblocks)</li>
 </ul>
 <h2>2026-11-15 — closed (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
 <p>Proved: <code>cLiTwoExt_reflection</code> in <code>QOU/Archimedean/ComplexDilogReflectionExt.lean</code> — Li₂(z)+Li₂(1−z)=π²/6−log z·log(1−z) on ℂ∖((−∞,0]∪[1,∞)) (principal log), by the identity theorem from the ball(½,½) case. Sorry-free, axioms [propext, Classical.choice, Quot.sound].</p>

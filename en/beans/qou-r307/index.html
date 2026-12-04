@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <h2>Source</h2>
 <p>Salvaged from a Gemini brainstorm on "q-deformed saddle-point offsets"
 (branch <code>claude/q-deformed-saddle-offsets-bdn992</code>, 2026-08-02). Most of that
-dialogue is confabulation (see red-flag bean <code>qou-fk19</code>); THIS is the one
+dialogue is confabulation (see red-flag bean <a href="../qou-fk19/"><code>qou-fk19</code></a>); THIS is the one
 concrete, real, falsifiable thread.</p>
 <h2>The real result (verified)</h2>
 <p><strong>Garoufalidis &#x26; S. Yoon, "1-loop equals torsion for two-bridge knots"</strong>,
@@ -1269,13 +1269,13 @@ K", not a re-assertion of the {1,2} table.</li>
 <h2>Related (do not duplicate)</h2>
 <ul>
 <li><code>conj:kashaev-density-equals-sdp-multiplicity</code> (the open target)</li>
-<li>bean <code>qou-j1ld</code> (Garoufalidis–Lê 2004 q-holonomic — DIFFERENT paper)</li>
-<li>bean <code>qou-9nq9</code> (GAP-A4 ⁴He Δ_λ magnitude — downstream consumer of ν_SDP)</li>
-<li>bean <code>a6vp</code> (verify volume conjecture at root of unity)</li>
+<li>bean <a href="../qou-j1ld/"><code>qou-j1ld</code></a> (Garoufalidis–Lê 2004 q-holonomic — DIFFERENT paper)</li>
+<li>bean <a href="../qou-9nq9/"><code>qou-9nq9</code></a> (GAP-A4 ⁴He Δ_λ magnitude — downstream consumer of ν_SDP)</li>
+<li>bean <a href="../a6vp/"><code>a6vp</code></a> (verify volume conjecture at root of unity)</li>
 </ul>
 <h2>RESULT (2026-08-02) — Option A REFUTED as stated (scope-a)</h2>
 <p>Implemented the DG 1-loop invariant (Def 2.1 of 2411.03801) directly from
-SnapPy NZ data — <code>computations/probes/one_loop_vs_nu_sdp_probe.py</code> (standalone
+SnapPy NZ data — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_vs_nu_sdp_probe.py"><code>computations/probes/one_loop_vs_nu_sdp_probe.py</code></a> (standalone
 snappy; the built-in <code>hyperbolic_adjoint_torsion</code> needs Sage, this route does not):</p>
 <p>| knot | ν_SDP | 1-loop τ | |τ| |
 |---|--:|---|--:|
@@ -1299,8 +1299,8 @@ garoufalidis-yoon2024 (2411.03801) to references.ts when a consumer lands.</li>
 <p>A sibling independently landed the SAME scope-(a) refutation on main via the
 value-validated Porti adjoint torsion 𝕋_μ = −W'(1) (Fox calculus):</p>
 <ul>
-<li><code>computations/probes/torsion_nu_sdp_probe.py</code> + witness (PR #4576)</li>
-<li><code>docs/audits/2026-08-02-r307-torsion-vs-nu-sdp-probe.md</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/torsion_nu_sdp_probe.py"><code>computations/probes/torsion_nu_sdp_probe.py</code></a> + witness (<a href="https://github.com/litlfred/qou/pull/4576">PR #4576</a>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-r307-torsion-vs-nu-sdp-probe.md"><code>docs/audits/2026-08-02-r307-torsion-vs-nu-sdp-probe.md</code></a></li>
 <li>refs Garoufalidis-Yoon 2411.03801 / Ohtsuki-Takata / Dimofte-Garoufalidis now
 in references.ts (commit 951b0939) — my earlier "not yet in references.ts" note
 is now stale; the ref IS present.

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifot/">Session: q-Collatz arc — refresh stale work plan, general-word cycle forcing</a> <code>qou-ifot</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ifot/">Session: q-Collatz arc — refresh stale work plan, general-word cycle forcing</a> <a href="../qou-ifot/"><code>qou-ifot</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ifot/">Session: q-Collatz arc — refresh stale work plan, general-word cycle forcing</a> <code>qou-ifot</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ifot/">Session: q-Collatz arc — refresh stale work plan, general-word cycle forcing</a> <a href="../qou-ifot/"><code>qou-ifot</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T18:25:10Z">2026-08-29 18:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-29T18:25:49Z">2026-08-29 18:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>LANDED 2026-08-29, PR #6042, commit 784d4e5b96. This is the finding a later agent most needs from this arc, because it says where NOT to spend a session.</p>
+<p>LANDED 2026-08-29, <a href="https://github.com/litlfred/qou/pull/6042">PR #6042</a>, commit 784d4e5b96. This is the finding a later agent most needs from this arc, because it says where NOT to spend a session.</p>
 <p>WHY IT WAS POSSIBLE NOW. The exact closed form wordNum_map_closed (same PR) made the criterion evaluable for an arbitrary word for the first time -- previously only the two shape-restricted families could be checked. So it became measurable.</p>
 <p>MEASURED (computations/qcollatz_height_criterion_coverage.py, all 2^k words, k &#x3C;= 18, exact integer arithmetic, no float): the excluded fraction does NOT grow with k. It DECLINES -- 0.375 at k=3 to 0.319 at k=18, monotone from k=5 on. And the reach stops right at the critical band: at k=18 exclusion reaches m &#x3C;= 10 while the denominator height stays positive to m=11, and that m=11 band (31824 words) has ZERO exclusions.</p>
 <p>PROVED, so this is not just an extrapolation from k&#x3C;=18: height_criterion_vacuous_below_threshold. The criterion cannot fire for ANY word unless 2^k > 2<em>3^m - 2^m, because every word has height >= 3^m - 2^m (wordNum_map_lower) and once 2^k - 3^m falls to that level there is no room. Exactly complementary to qcollatz_no_front_loaded_cycle's D=m hypothesis 2</em>3^m - 2^m &#x3C; 2^k, so the threshold is sharp in both directions.</p>

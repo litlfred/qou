@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-21T22:45:00Z">2026-11-21 22:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-23T17:32:56Z">2026-11-23 17:32 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Issue #8902, PR #8962. <code>Move.slide</code> in <code>QOU/MathlibExt/LinkDiagramCode.lean</code> moves <code>t</code> turns from
+<p><a href="https://github.com/litlfred/qou/issues/8902">Issue #8902</a>, <a href="https://github.com/litlfred/qou/pull/8962">PR #8962</a>. <code>Move.slide</code> in <code>QOU/MathlibExt/LinkDiagramCode.lean</code> moves <code>t</code> turns from
 both incoming edges of a crossing to both outgoing edges. Markov invariance of braid closures
 (<code>reidemeisterEquiv_of_markovEquiv</code>, <code>LinkDiagramBraidMarkov.lean</code>) uses it, through conjugation and
 far commutation. The owner chose to try to derive it before keeping it as a primitive (2026-11-21).</p>
@@ -1311,11 +1311,11 @@ a statement about the ansatz only, so it does not settle derivability; the bean 
 Diagrammatic hint for route 1: the proof uses one r3 (strand c over a, b) with a kink
 at a and at b, i.e. "push a kink through a crossing with r3".</li>
 </ul>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-rtxm</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
-<h2>2026-11-23 — WS4 Consolidation Update (PR #9200)</h2>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-rtxm/"><code>qou-rtxm</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<h2>2026-11-23 — WS4 Consolidation Update (<a href="https://github.com/litlfred/qou/pull/9200">PR #9200</a>)</h2>
 <ul>
-<li>Rebased <code>#9072</code> Part-A PL knot topology (9 <code>PL*.lean</code> modules, merging planar time-slice and hyperplane-slice declarations in <code>PLSlice.lean</code>) and added sorry-free Stage-2 single-corner perturbation / elementary <code>Δ</code>-equivalence <code>QOU/MathlibExt/PLDeltaEquiv.lean</code> (<code>#9114</code> / <code>#8902</code>, 139 theorems across 10 modules, 0 <code>sorryAx</code>) in Ready PR <a href="https://github.com/litlfred/qou/pull/9200">https://github.com/litlfred/qou/pull/9200</a> (<code>fed262388bc</code>). <code>Move.slide</code> derivability remains open.</li>
+<li>Rebased <a href="https://github.com/litlfred/qou/issues/9072"><code>#9072</code></a> Part-A PL knot topology (9 <code>PL*.lean</code> modules, merging planar time-slice and hyperplane-slice declarations in <code>PLSlice.lean</code>) and added sorry-free Stage-2 single-corner perturbation / elementary <code>Δ</code>-equivalence <code>QOU/MathlibExt/PLDeltaEquiv.lean</code> (<a href="https://github.com/litlfred/qou/issues/9114"><code>#9114</code></a> / <a href="https://github.com/litlfred/qou/issues/8902"><code>#8902</code></a>, 139 theorems across 10 modules, 0 <code>sorryAx</code>) in Ready PR <a href="https://github.com/litlfred/qou/pull/9200">https://github.com/litlfred/qou/pull/9200</a> (<a href="https://github.com/litlfred/qou/commit/fed262388bc"><code>fed262388bc</code></a>). <code>Move.slide</code> derivability remains open.</li>
 </ul>
 
 

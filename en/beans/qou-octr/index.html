@@ -1266,7 +1266,7 @@ the conclusion mentions</strong>, so there is nothing to derive from and the <co
 <p>AGENTS.md §3b-cond item 5 already requires exactly what is missing: <em>"the class
 axiomatises hypotheses, not the conclusion... the theorem must <strong>derive</strong> its
 conclusion from them."</em> The rubric's own verified exemplar,
-<code>QOU/FluidDynamics/q_bkm_criterion.lean</code>, shows the shape that works —
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_bkm_criterion.lean"><code>QOU/FluidDynamics/q_bkm_criterion.lean</code></a>, shows the shape that works —
 <code>QBKMContext</code> carries the two directions as <strong>implications</strong>
 (<code>vorticityIntegralFinite → extendsSmoothly</code> and its converse) and the theorem
 composes them with <code>Iff.intro</code>, sorry-free. <code>MassCategoricalDescentContext</code>
@@ -1291,7 +1291,7 @@ takes about two minutes per statement and either compiles or does not.</p>
 <h2>Not done here</h2>
 <p>The three refutations are <strong>not committed into the content files</strong>. Fixing
 these means adding the missing hypotheses to each context class — a claim
-change, and the author's call, exactly as with qou-zzhw. What is offered here
+change, and the author's call, exactly as with <a href="../qou-zzhw/">qou-zzhw</a>. What is offered here
 is the diagnosis plus a proof for each that the current form is unclosable.</p>
 <hr>
 <h2>Result: 8 of 8 context-class sorries are unclosable</h2>
@@ -1349,8 +1349,8 @@ refutable.</strong> None is an open gap.</p>
 </tr>
 </tbody>
 </table>
-<p>Proofs: <code>docs/audits/2026-08-09-unclosable-context-sorries.lean.txt</code>. Each
-compiles clean against the tree at <code>main</code> @ <code>258d802ed6</code>.</p>
+<p>Proofs: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-unclosable-context-sorries.lean.txt"><code>docs/audits/2026-08-09-unclosable-context-sorries.lean.txt</code></a>. Each
+compiles clean against the tree at <code>main</code> @ <a href="https://github.com/litlfred/qou/commit/258d802ed6"><code>258d802ed6</code></a>.</p>
 <p>Note how little the refutations need. No junk values, no degenerate limits — in
 five of the eight it is enough to set one field to <code>0</code> and another to <code>1</code>. Three
 do not even need the substantive conjunct: <code>lp_dual_stability</code> and
@@ -1375,7 +1375,7 @@ always compiled have not been swept.</li>
 <p>If the rate holds outside this set, that is the more important number, and it
 is cheap to get: the method is one instance per statement.</p>
 <h2>Update 2026-08-14 (q-NS session)</h2>
-<p>One of the three ill-posed statements is FIXED: <code>cascade_depth</code> — PR #5019
+<p>One of the three ill-posed statements is FIXED: <code>cascade_depth</code> — <a href="https://github.com/litlfred/qou/pull/5019">PR #5019</a>
 replaces the undischargeable flat sorry with the explicit dissipation-cutoff
 class <code>QTurbulenceCascadeModel</code> + derived <code>finite_cascade_depth_of_cutoff</code>
 (sorry-free, lean-direct exit 0). Remaining on this bean:
@@ -1443,13 +1443,13 @@ middle is what the other four did: carry structure the conclusion is <em>derived
 from.</p>
 <p><strong>This is not new work, and mostly not new information.</strong> Per §3b a disclosed
 projection is policy-compliant; the defect is an <em>undisclosed</em> one, and that
-population is already scoped as epic <code>qou-5p7n</code> (125 of 147 undisclosed).
+population is already scoped as epic <a href="../qou-5p7n/"><code>qou-5p7n</code></a> (125 of 147 undisclosed).
 Measured on these four: <code>parity_regime_selection</code> <strong>discloses</strong> in its module
 docstring; <code>volume_perturbation</code> half-discloses ("Proved from the upstream
 class field constraint" names the mechanism but reads as a proof claim);
 <code>lp_dual_stability</code> and <code>confinement_frobenius_reciprocity</code> carry <strong>no
 disclosure at all</strong> — zero hits for any disclosure phrasing. Those two belong
-in <code>qou-5p7n</code>'s "98 bare" bucket, not here.</p>
+in <a href="../qou-5p7n/"><code>qou-5p7n</code></a>'s "98 bare" bucket, not here.</p>
 <p><strong>One thing WAS new: the detector could not see one of them.</strong>
 <code>volume_perturbation</code> is the cleanest projection of the four — one field,
 returned verbatim — and <code>proof-no-self-assuming-projection</code> reported the other
@@ -1466,7 +1466,7 @@ the abbrev-alias row.</p>
 <p><strong>Status.</strong> This bean's stated scope is discharged: all three originally
 ill-posed statements now carry the missing hypotheses or an honest demotion,
 and the 2026-08-14 note's "remaining: <code>mass_categorical_descent</code> and
-<code>np_splitting</code>" is stale — both are done. The four projections are <code>qou-5p7n</code>
+<code>np_splitting</code>" is stale — both are done. The four projections are <a href="../qou-5p7n/"><code>qou-5p7n</code></a>
 work, not a reopening of this one.</p>
 
 

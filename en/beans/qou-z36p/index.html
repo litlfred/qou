@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Continues the stalled #5517 session (container reclaimed; the diagnostics were
+<p>Continues the stalled <a href="https://github.com/litlfred/qou/issues/5517">#5517</a> session (container reclaimed; the diagnostics were
 never committed). Two further <code>sublemma-2-1-*</code> witnesses sit downstream of
 <code>char_fast._compiled_sigmas</code> and neither was covered by the PR.</p>
 <p>Method: three-way — committed blob vs a fresh run at the PR's BRANCH POINT
@@ -1225,7 +1225,7 @@ tip would have been wrong: main has moved 5 commits since the branch point,
 two of them on adjacent compute.</p>
 <p>Findings recorded on the branch; see the audit doc.</p>
 <h2>H12 phase25 — first attempt OOM-killed; attribution NOT established</h2>
-<p>Ran <code>sublemma_2_1_h12_he4_phase25.py</code> at the branch point and at #5517's head
+<p>Ran <code>sublemma_2_1_h12_he4_phase25.py</code> at the branch point and at <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>'s head
 <strong>concurrently</strong>, on a 4-core / 16 GB box. That was a mistake in harness design
 and it cost the measurement:</p>
 <pre><code>after  (#5517 head)     Killed, exit=137, wall 2756s (46 min)
@@ -1235,7 +1235,7 @@ before (branch point)   still running at 70+ min, RSS 4.17 GB
 <pre><code>Memory cgroup out of memory: Killed process 30394 (python)
 anon-rss:9855784kB   (9.86 GB)
 </code></pre>
-<p><strong>Do not read this as "#5517 raises H12 memory."</strong> The two runs shared one
+<p><strong>Do not read this as "<a href="https://github.com/litlfred/qou/issues/5517">#5517</a> raises H12 memory."</strong> The two runs shared one
 cgroup budget and the kernel kills the largest RSS, so the kill selects for
 size without establishing that the symbolic path <em>needs</em> more. The before-run
 may well reach the same peak later — it is only ~4.1 GB at a <em>later</em> wall time
@@ -1243,7 +1243,7 @@ than the point at which the other died. I have spot readings, not a growth
 curve, for either run: successive samples of the survivor read 4.17 then 4.09
 GB, so it is not even monotonic, and no shape should be inferred from two
 numbers.</p>
-<p>What is worth noting either way: #5517's cost evidence is a <strong>speed</strong> claim at
+<p>What is worth noting either way: <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>'s cost evidence is a <strong>speed</strong> claim at
 n=6 / dim 132 (7.5s -> 3.6s). Memory is unexamined, and at H12 the working set
 is ~10 GB, so a 2.5x memory factor would matter operationally even though the
 time got better. That is a question, not a finding.</p>
@@ -1254,13 +1254,13 @@ then re-run the head ALONE and compare peaks. Serial, not concurrent.</p>
 minutes. AGENTS.md §Long-compute logging discipline requires periodic progress
 for anything past 5 minutes. From outside, "computing" and "wedged" are
 indistinguishable, which is exactly why the OOM went unnoticed for 46 min.</p>
-<h2>The #5486 stopgap broke two producers — #5517 unbreaks them</h2>
-<p>Not claimed by #5517 and the best evidence for it.</p>
+<h2>The <a href="https://github.com/litlfred/qou/issues/5486">#5486</a> stopgap broke two producers — <a href="https://github.com/litlfred/qou/issues/5517">#5517</a> unbreaks them</h2>
+<p>Not claimed by <a href="https://github.com/litlfred/qou/issues/5517">#5517</a> and the best evidence for it.</p>
 <ul>
 <li><code>qbeta_operator_identification_probe</code> — <strong>exit 1 on main</strong>, the guard raises
-at <code>q=1.1099785955573347</code>. Unrunnable today; runs at #5517's head. Witness
+at <code>q=1.1099785955573347</code>. Unrunnable today; runs at <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>'s head. Witness
 NOT refreshed: only <code>parameters.q_0</code> moves, by 2.842e-12, and that is two
-different MUON literals (the inconsistent-muon-pin class), not #5517.</li>
+different MUON literals (the inconsistent-muon-pin class), not <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>.</li>
 <li><code>poly_q_proof_probe</code> — worse, because it does not fail. Six of its seven
 q-points raise, it catches each, and writes a witness with ONE row while
 still emitting <code>max_relative_diff_across_q: 3.35</code>. Refreshed here.</li>
@@ -1268,8 +1268,8 @@ still emitting <code>max_relative_diff_across_q: 3.35</code>. Refreshed here.</l
 <p>The committed poly-q witness (pre-stopgap, all seven rows) shows the original
 defect in plain sight — <code>tr_M_numeric</code> reads 1.6343, 1.6334, 1.6332, 1.6320,
 1.6302, 1.6129, 1.5734 across q = 1.05 … 2.0. Constant to 3.7 % over a factor
-of two in q. After #5517: 0.982 … 1446.13.</p>
-<p>Verdict does NOT flip — PR #546's closed form fails either way. Only the
+of two in q. After <a href="https://github.com/litlfred/qou/issues/5517">#5517</a>: 0.982 … 1446.13.</p>
+<p>Verdict does NOT flip — <a href="https://github.com/litlfred/qou/pull/546">PR #546</a>'s closed form fails either way. Only the
 evidence changes from worthless to real.</p>
 <h2>Scope map corrected: 8 writers, not 12</h2>
 <p>The 12 came from regexing witness filenames and treating every hit as an
@@ -1296,11 +1296,11 @@ selected whichever was ahead.</p>
 <tbody>
 <tr>
 <td><code>sublemma_2_1_deuteron_branching</code></td>
-<td>refreshed by #5517</td>
+<td>refreshed by <a href="https://github.com/litlfred/qou/issues/5517">#5517</a></td>
 </tr>
 <tr>
 <td><code>sublemma_2_1_h9_tritium_verify</code></td>
-<td>#5517; independently reproduced</td>
+<td><a href="https://github.com/litlfred/qou/issues/5517">#5517</a>; independently reproduced</td>
 </tr>
 <tr>
 <td><code>sublemma_2_1_A_operator_extract</code></td>
@@ -1312,7 +1312,7 @@ selected whichever was ahead.</p>
 </tr>
 <tr>
 <td><code>sublemma_2_1_alpha_shift_extract</code></td>
-<td>left alone — q0 re-pin, <code>qou-b3l8</code></td>
+<td>left alone — q0 re-pin, <a href="../qou-b3l8/"><code>qou-b3l8</code></a></td>
 </tr>
 <tr>
 <td><code>probes/qbeta_operator_identification_probe</code></td>
@@ -1320,7 +1320,7 @@ selected whichever was ahead.</p>
 </tr>
 <tr>
 <td><code>sublemma_2_1_h12_he4_phase25</code></td>
-<td>infeasible either side — <code>qou-pag7</code></td>
+<td>infeasible either side — <a href="../qou-pag7/"><code>qou-pag7</code></a></td>
 </tr>
 <tr>
 <td><code>nuclide_braid_pipeline</code></td>
@@ -1328,8 +1328,8 @@ selected whichever was ahead.</p>
 </tr>
 </tbody>
 </table>
-<p>Spun out along the way: <code>qou-b3l8</code>, <code>qou-pag7</code>, <code>qou-n6u5</code>.</p>
-<p>PR #5545 is out of draft. Three claims of mine were retracted in the course of
+<p>Spun out along the way: <a href="../qou-b3l8/"><code>qou-b3l8</code></a>, <a href="../qou-pag7/"><code>qou-pag7</code></a>, <a href="../qou-n6u5/"><code>qou-n6u5</code></a>.</p>
+<p><a href="https://github.com/litlfred/qou/pull/5545">PR #5545</a> is out of draft. Three claims of mine were retracted in the course of
 this and are recorded where they were made: the "12 writers" scope count, the
 <code>chi-deuteron-h6-at-q0-50dps</code> prediction, and the suggestion that the symbolic
 rep costs more memory at H12.</p>

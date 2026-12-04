@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Re-running <code>qbeta_habiro_integrality_kill_test</code> (one of the <code>qou-tekx</code> "merely
+<p>Re-running <code>qbeta_habiro_integrality_kill_test</code> (one of the <a href="../qou-tekx/"><code>qou-tekx</code></a> "merely
 stale" 11) <strong>flips three of its six assertions from passed to FAILED</strong>, with
 values moving 41–59 orders of magnitude:</p>
 <pre><code>b_matches_N3_witness            1.8111358157653425e-71  -> 2.280110649365846e-12
@@ -1234,20 +1234,20 @@ reference.</p>
 <code>N3_WITNESS_B</code>, <code>N3_WITNESS_QN2</code>, <code>N3_WITNESS_C3</code> — frozen from the N3 producer
 chain as it stood on 2026-07-11, while the script computes that chain live at
 the current anchor. Same frozen-companion shape as
-<code>keystone_wrt_schurweyl_plancherel_4count_probe</code> (bean <code>qou-tekx</code>).
-<code>scriptHash</code> has also moved <code>bb3c24b120f2</code> → <code>a3a021205a8d</code>, so the script
+<code>keystone_wrt_schurweyl_plancherel_4count_probe</code> (bean <a href="../qou-tekx/"><code>qou-tekx</code></a>).
+<code>scriptHash</code> has also moved <a href="https://github.com/litlfred/qou/commit/bb3c24b120f2"><code>bb3c24b120f2</code></a> → <a href="https://github.com/litlfred/qou/commit/a3a021205a8d"><code>a3a021205a8d</code></a>, so the script
 itself changed since the witness was written.</p>
 <p><strong>The producer is not defective — it is correctly detecting that its frozen
 references are stale.</strong> The guard is working.</p>
 <p><strong>The failing witness was NOT committed.</strong> Refreshing the three constants means
 running the N3 chain and adopting its current values, which moves numbers and
 needs its own diff; do not do it as an idle refresh.</p>
-<p>Note the upstream was corrected in <code>126edfa8929</code> ("a float64 q_0 in the Habiro
+<p>Note the upstream was corrected in <a href="https://github.com/litlfred/qou/commit/126edfa8929"><code>126edfa8929</code></a> ("a float64 q_0 in the Habiro
 witness — the gate went RED, fixed at the producer"), which is a plausible
 proximate cause but is <strong>not</strong> established here as the whole of it, since the
 script changed too.</p>
 <h2>Independently reproduced 2026-09-06, and a second staleness alongside it</h2>
-<p>Hit this while draining bucket B of the raw-float64 backlog (<code>qou-r47m</code>). A
+<p>Hit this while draining bucket B of the raw-float64 backlog (<a href="../qou-r47m/"><code>qou-r47m</code></a>). A
 fresh run of the <strong>unmodified</strong> producer on <code>main</code> reproduces all three
 failures with the same deltas — <code>b_matches_N3_witness</code> 2.28e-12,
 <code>QN2_matches_N3_witness</code> 0.00047, <code>c3_matches_N3_witness_additive</code> 972.0

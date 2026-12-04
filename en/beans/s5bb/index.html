@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <code>qz9k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qz9k/">Session: koide-tau / Q_β kernel Stage C / categorical binding wiring (no fitting)</a> <a href="../qz9k/"><code>qz9k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-16T03:30:00Z">2026-06-16 03:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:39:07Z">2026-06-21 19:39 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>User pick ("go" on the keystone all three beans reduced to: <code>conj:s5-so3-fiber-action</code>).
-PR #2504.</p>
+<a href="https://github.com/litlfred/qou/pull/2504">PR #2504</a>.</p>
 <h2>Result (2026-06-16) — backbone verified + stale framing corrected; pending human close</h2>
 <p>Compute: <a href="../computations/probes/s5so3_branching_backbone_verify.py"><code>computations/probes/s5so3_branching_backbone_verify.py</code></a>
 (witness <code>s5so3-branching-backbone-verify.witness.json</code>, <strong>14/14 self-checking assertions</strong>).
@@ -1230,7 +1230,7 @@ Finding: <a href="../docs/audits/2026-06-16-s5so3-keystone-backbone-verified.md"
 <li><strong>VERIFIED</strong> (this compute): Res^{S₅}_{S₃} branchings + (1,1,1) difference; S₅↓A₅ generation
 indexing (ℓ=1→T₁ in (3,1,1); ℓ=2→H in (3,2)/(2,2,1)) with char-table orthonormality self-check;
 per-block H₃(q) Borromean chars (triv=1, sign=1, χ^{(2,1)}=2−3h⁴−h⁶) ⇒ h⁴ exclusively in (2,1).</li>
-<li><strong>CORRECTION</strong> to the merged <code>#2345</code> synthesis doc: the functor is <strong>IDENTIFIED</strong> as Res^{S₅}<em>{S₃}
+<li><strong>CORRECTION</strong> to the merged <a href="https://github.com/litlfred/qou/issues/2345"><code>#2345</code></a> synthesis doc: the functor is <strong>IDENTIFIED</strong> as Res^{S₅}<em>{S₃}
 (2026-06-13), not "awaiting". Three-tier: VERIFIED combinatorics / IDENTIFIED functor / OPEN
 q-deformed closure (the E</em>{(3,2)} vs E_{(3,1,1)} shift at q₀ + 210 ppb).</li>
 <li><strong>Fair critical-distance read</strong>: the functor-resolution doc is appropriately scoped (its §4 lists
@@ -1241,14 +1241,14 @@ reproduce the q-holonomic argument recurrence + clear refuted-class C12 — nece
 </ul>
 <h2>Repurpose (2026-06-16, after rebase onto +468 main commits)</h2>
 <p>Rebasing surfaced that <strong>siblings already did the backbone</strong> in the 468 commits:
-a near-identical script <code>docs/audits/scripts/s5so3_branching_backbone_verify.py</code>,
+a near-identical script <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/s5so3_branching_backbone_verify.py"><code>docs/audits/scripts/s5so3_branching_backbone_verify.py</code></a>,
 sorry-free Lean (<code>s5_to_s3_restriction_dim_consistent</code> <code>cases p &#x3C;;> decide</code>;
 <code>restriction_functor_yields_h4_irrep</code> <code>native_decide</code>), and a sibling audit doc.
-Per owner pick (repurpose + keep C3), PR #2504 was slimmed:</p>
+Per owner pick (repurpose + keep C3), <a href="https://github.com/litlfred/qou/pull/2504">PR #2504</a> was slimmed:</p>
 <ul>
 <li><strong>Deleted</strong> my duplicate <code>s5so3_branching_backbone_verify.py</code> + witness + the
 <code>2026-06-16-s5so3-keystone-backbone-verified.md</code> finding doc (all duplicated main).</li>
-<li><strong>Kept</strong> the one additive bit as <code>docs/audits/scripts/borromean_per_block_h4_localization.py</code>
+<li><strong>Kept</strong> the one additive bit as <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/borromean_per_block_h4_localization.py"><code>docs/audits/scripts/borromean_per_block_h4_localization.py</code></a>
 (per-block H₃(q): χ^{(3)}=χ^{(1,1,1)}=1 ⇒ h⁴ lives <strong>exclusively</strong> in (2,1)); cites the
 sibling branching script + T15 + the Lean.</li>
 <li><strong>Fixed</strong> the corpus contradiction: added a correction banner to the merged synthesis doc
@@ -1257,7 +1257,7 @@ stale — the functor is IDENTIFIED + backbone Lean-proved on main; only the q-d
 closure is open).</li>
 <li>Confirmed (independent cross-check, no contradiction) the sibling backbone is correct.</li>
 </ul>
-<h2>q-deformed projector-shift probe (2026-06-22, PR #2584) — REFUTED as 210 ppb mechanism</h2>
+<h2>q-deformed projector-shift probe (2026-06-22, <a href="https://github.com/litlfred/qou/pull/2584">PR #2584</a>) — REFUTED as 210 ppb mechanism</h2>
 <p>The last well-posed object the first-crack doc left open — whether <strong>q-deformed
 home-block weights</strong> break the (2,1)/h⁴ symmetry the classical-multiplicity model
 preserved — is now run via the E_λ-projected H₅ Markov trace
@@ -1273,9 +1273,9 @@ cancellation). Positive structural finding.</li>
 <li><strong>Verdict:</strong> the projector-weight object is REFUTED as the 210 ppb mechanism. The
 Markov-trace surface (multiplicity / home-block weight / projected trace) is now
 exhausted; any surviving q-closure must leave the trace-weighting entirely (e.g. a
-Reeb/Casimir geometric level functional acting before the trace — main <code>8f343e10</code>).</li>
-<li>Finding: <code>docs/audits/2026-06-22-keystone-qdeform-projector-shift.md</code>;
-witness <code>computations/keystone-qdeform-projector-shift.witness.json</code>.</li>
+Reeb/Casimir geometric level functional acting before the trace — main <a href="https://github.com/litlfred/qou/commit/8f343e10"><code>8f343e10</code></a>).</li>
+<li>Finding: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-22-keystone-qdeform-projector-shift.md"><code>docs/audits/2026-06-22-keystone-qdeform-projector-shift.md</code></a>;
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/keystone-qdeform-projector-shift.witness.json"><code>computations/keystone-qdeform-projector-shift.witness.json</code></a>.</li>
 <li>No fit; nothing wired. Owner closes (§4a).</li>
 </ul>
 <h2>Geometric-level route consolidation (2026-06-22, PR follows) — reduced to ONE owner-gated object</h2>
@@ -1284,7 +1284,7 @@ THREE reducible surfaces are now closed:</p>
 <ol>
 <li><strong>Eigenvalue resonance</strong> (Casimir ℓ(ℓ+1) ↔ content sum) — REFUTED (2026-06-16 negative
 probe: non-unique ℓ=1,2, fails ℓ=3, tau multi-block).</li>
-<li><strong>q-deformed Markov-trace projector weight</strong> — REFUTED (#2584, this session).</li>
+<li><strong>q-deformed Markov-trace projector weight</strong> — REFUTED (<a href="https://github.com/litlfred/qou/issues/2584">#2584</a>, this session).</li>
 <li><strong>Contact-geometric equivariant index = W_λ</strong> — owner-gated multi-session; the SU(3)/SO(3)
 arena is obstructed (Wu-manifold doc), redirected to a U(1)⊂SU(3) Reeb outside isotropy
 on independent spacetime⊥colour factors.</li>
@@ -1295,7 +1295,7 @@ SEPARATION, not a mass functional; adding chirality does not open a tractable ma
 <p><strong>Net:</strong> no in-session tractable probe remains — the q-closure is fully reduced to the single
 owner-gated equivariant-index object. Doc: <a href="../docs/audits/2026-06-22-keystone-geometric-level-route-reduction.md"><code>docs/audits/2026-06-22-keystone-geometric-level-route-reduction.md</code></a>.
 No fit; nothing wired. Owner closes (§4a).</p>
-<h2>Geometric angles + WRT + Lean (2026-06-22, PR #2591) — 4-path exploration, owner-authorized</h2>
+<h2>Geometric angles + WRT + Lean (2026-06-22, <a href="https://github.com/litlfred/qou/pull/2591">PR #2591</a>) — 4-path exploration, owner-authorized</h2>
 <p>Owner authorized all 4 geometric paths. Results:</p>
 <ol>
 <li><strong>Angles (explicit)</strong> — icosahedral conjugacy angles {0,72,120,144,180°}; SO(3)-restriction
@@ -1308,7 +1308,7 @@ Open object REFRAMED: Sasakian existence → modular-category identification (mo
 <li><strong>Lean</strong> — <code>icosahedral_ell1_fivefold_char_eq_golden</code> (1+2cos(2π/5)=(1+√5)/2) sorry-free
 (lean-direct EXIT=0), wired into QOU.lean.</li>
 </ol>
-<p>Docs: <code>docs/audits/2026-06-22-keystone-geometric-angles-preflight.md</code>. No fit; nothing wired.
+<p>Docs: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-22-keystone-geometric-angles-preflight.md"><code>docs/audits/2026-06-22-keystone-geometric-angles-preflight.md</code></a>. No fit; nothing wired.
 Owner closes (§4a).</p>
 <h2>Modular-category identification SETTLED (2026-06-22, PR follows)</h2>
 <p>Pursuing the WRT-reframed object (which modular category?): q_0 is REAL > 1
@@ -1339,19 +1339,19 @@ invariants / S-matrix), not the bare closed-manifold number — a concrete rep-t
 object, not differential geometry.
 Doc: docs/audits/2026-06-22-keystone-habiro-wrt-s3-2i.md. No fit. Owner closes (§4a).</li>
 </ul>
-<h2>λ-coloured WRT / Schur-Weyl obstruction (2026-06-22, PR #2603)</h2>
+<h2>λ-coloured WRT / Schur-Weyl obstruction (2026-06-22, <a href="https://github.com/litlfred/qou/pull/2603">PR #2603</a>)</h2>
 <p>Owner pick: the λ-coloured WRT invariants. Well-anchored increment:</p>
 <ul>
 <li><strong>Colour-resolution computed:</strong> the bare Σ(2,3,5) invariant splits over its 4 false-theta
 components Ψ̃₃₀^(a), a∈{1,11,19,29}: at 1/q₀ = {0.990, 0.789, 0.503, 0.048}, sum=2.3296 (×-check 1.4e-15).</li>
 <li><strong>Obstruction established (not forced):</strong> 4 WRT colour components (SU(2)-spin index) vs 7 partitions
 / 3 physical blocks (S₅ index). 4≠7, 4≠3 ⇒ NO naive component↔W_λ bijection; impossible by counting.
-The map SU(2)-colour → S₅-block is SCHUR-WEYL duality (the colour-ℂ³/spin-ℂ² bridge, #2364), not identity.</li>
+The map SU(2)-colour → S₅-block is SCHUR-WEYL duality (the colour-ℂ³/spin-ℂ² bridge, <a href="https://github.com/litlfred/qou/issues/2364">#2364</a>), not identity.</li>
 <li><strong>Frontier now at the rep-theory core:</strong> push SU(2)-coloured WRT data through Schur-Weyl, compare
 S₅-resolved weights to W_λ via the bar/Habiro bridge. Finitely stated; not differential geometry.
 Doc: docs/audits/2026-06-22-keystone-wrt-color-schurweyl.md. No fit. Owner closes (§4a).</li>
 </ul>
-<h2>Schur-Weyl SU(2) row-count push (2026-06-22, PR #2604) — spin/colour generation split</h2>
+<h2>Schur-Weyl SU(2) row-count push (2026-06-22, <a href="https://github.com/litlfred/qou/pull/2604">PR #2604</a>) — spin/colour generation split</h2>
 <p>Owner pick: push SU(2)-coloured WRT through Schur-Weyl to the S₅ blocks. Exact selection rule:
 GL(2)/SU(2) Schur-Weyl on (ℂ²)^⊗n yields ONLY ≤2-row partitions; ≥3-row needs SU(≥3) colour.
 Applied to λ⊢5:</p>
@@ -1360,7 +1360,7 @@ Applied to λ⊢5:</p>
 <li>Needs colour SU(≥3) (≥3-row): {(3,1,1),(2,2,1),...}. INCLUDES electron (3,1,1).
 SHARP: muon (3,2) 2-row → spin-reachable (Poincaré WRT sector); electron (3,1,1) 3-row →
 colour/SU(3) only. The lepton generations split across the spin/colour Schur-Weyl boundary —
-the corpus spin-ℂ²⊥colour-ℂ³ split (#2364) AT THE GENERATION LEVEL, derived not posited.
+the corpus spin-ℂ²⊥colour-ℂ³ split (<a href="https://github.com/litlfred/qou/issues/2364">#2364</a>) AT THE GENERATION LEVEL, derived not posited.
 Keystone factorises: spin sector ← S³/2I WRT; colour/≥3-row sector ← SU(3). Remaining: per-sector
 numerical realisation (level-k S-matrix / SU(3) coloured invariants) via bar/Habiro. Not diff geo.
 Doc: docs/audits/2026-06-22-keystone-schurweyl-su2-rowcount.md. Exact rep theory; no fit. Owner closes (§4a).</li>
@@ -1376,11 +1376,11 @@ WRT line. Arc net: genuine structural gains (Sasakian ruled out; angles+Lean φ;
 operational; link=Schur-Weyl duality) but NO closure / no mass prediction. Caveats stand
 (assignment-dependence; non-monotone spin/colour vs mass). Doc:
 docs/audits/2026-06-22-keystone-schurweyl-dual-sides.md. No fit. Owner closes (§4a).</p>
-<h2>Ledger reconciled (2026-06-22, trusting-dirac, PR #2610)</h2>
-<p>Reconciled docs/coordination/s5-so3-keystone.md to the 2026-06-22 state: E_q(2)/colored-WRT reframe, #2584 projector-shift refuted, the falsifiable 144*C(n)=-n(n-1)(2n-13) sub-target + the Identity-I M(n)=n(3n-1)/2 Mathlib gap (no SYT/hook-length infra; multi-session). Background-agent scoping read: safe win = Identity I (but Mathlib-blocked); full closure at real risk of being a categorical re-NAMING of W_λ (tautology), not a new mass prediction.</p>
-<p>Escalated to owner (NOT adjudicated in ledger): (1) GATE — #2503/#2524 state the geometric-derivation gate was reversed 2026-06-19 + DG build directed, but this is not recorded in the ledger or AGENTS.md §Precision-goals (still says subgoal-2 out-of-scope without reversal); (2) C1 normalization — #2524 (open) proposes d_q^2/D^2 via Beasley-Witten CS localization on S^3/2I. Coordination note posted on #2503.</p>
-<h2>Residual (ii) DISCHARGED — Reeb = Res^{S₅}_{S₃} Lean (2026-06-24, PR #2704, merged <code>83edee35</code>)</h2>
-<p>Residual (ii) of #2524 — the Lean formalization of the "Reeb = Res^{S₅}_{S₃}" scaffold identity —
+<h2>Ledger reconciled (2026-06-22, trusting-dirac, <a href="https://github.com/litlfred/qou/pull/2610">PR #2610</a>)</h2>
+<p>Reconciled docs/coordination/s5-so3-keystone.md to the 2026-06-22 state: E_q(2)/colored-WRT reframe, <a href="https://github.com/litlfred/qou/issues/2584">#2584</a> projector-shift refuted, the falsifiable 144*C(n)=-n(n-1)(2n-13) sub-target + the Identity-I M(n)=n(3n-1)/2 Mathlib gap (no SYT/hook-length infra; multi-session). Background-agent scoping read: safe win = Identity I (but Mathlib-blocked); full closure at real risk of being a categorical re-NAMING of W_λ (tautology), not a new mass prediction.</p>
+<p>Escalated to owner (NOT adjudicated in ledger): (1) GATE — <a href="https://github.com/litlfred/qou/issues/2503">#2503</a>/#2524 state the geometric-derivation gate was reversed 2026-06-19 + DG build directed, but this is not recorded in the ledger or AGENTS.md §Precision-goals (still says subgoal-2 out-of-scope without reversal); (2) C1 normalization — <a href="https://github.com/litlfred/qou/issues/2524">#2524</a> (open) proposes d_q^2/D^2 via Beasley-Witten CS localization on S^3/2I. Coordination note posted on <a href="https://github.com/litlfred/qou/issues/2503">#2503</a>.</p>
+<h2>Residual (ii) DISCHARGED — Reeb = Res^{S₅}_{S₃} Lean (2026-06-24, <a href="https://github.com/litlfred/qou/pull/2704">PR #2704</a>, merged <a href="https://github.com/litlfred/qou/commit/83edee35"><code>83edee35</code></a>)</h2>
+<p>Residual (ii) of <a href="https://github.com/litlfred/qou/issues/2524">#2524</a> — the Lean formalization of the "Reeb = Res^{S₅}_{S₃}" scaffold identity —
 landed sorry-free + axiom-free in <code>S5SO3FiberAction.lean</code> (<code>s3SignTwist</code>,
 <code>restriction_intertwines_conjugation</code> = <code>Res(λ')=s3SignTwist(Res(λ))</code> ∀λ⊢5,
 <code>std_irrep_conjugation_fixed</code> = the (2,1)/h⁴-carrier multiplicity is conjugation-fixed, capstone
@@ -1392,10 +1392,10 @@ conjunct (i) still <strong>uses</strong> <code>BringFiberAction</code> (the geom
 blocks so the localization <code>W_λ = d_q²/D²</code> is provably OUR Hecke category's) stays owner-gated</strong> = the live
 W_λ geometric-origin frontier.</li>
 <li><strong>210 ppb stays refuted</strong> (keystone gives the O(1) generation skeleton, not the 2×10⁻⁷ fine shift). No fit,
-nothing wired, no tier change. Ledger <code>docs/coordination/s5-so3-keystone.md</code> + sessions-log row updated; audit
-<code>docs/audits/2026-06-24-keystone-reeb-restriction-lean-formalization.md</code>. Owner closes (§4a).</li>
+nothing wired, no tier change. Ledger <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/s5-so3-keystone.md"><code>docs/coordination/s5-so3-keystone.md</code></a> + sessions-log row updated; audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-keystone-reeb-restriction-lean-formalization.md"><code>docs/audits/2026-06-24-keystone-reeb-restriction-lean-formalization.md</code></a>. Owner closes (§4a).</li>
 </ul>
-<h2>First RAW q-closure crack (2026-06-20) — PR #2518</h2>
+<h2>First RAW q-closure crack (2026-06-20) — <a href="https://github.com/litlfred/qou/pull/2518">PR #2518</a></h2>
 <p>Owner removed the "open muon braid" objection: Bring <strong>S₃↪S₅</strong> gives the canonical
 Hecke inclusion H₃↪H₅, so β=(σ₁⁻¹σ₂)³ lifts with strands 4,5 idle — <strong>no fit</strong>.
 Block-projector trace <code>tr(E_λ ρ₅(β))=y_λ χ^λ</code> is basis-free ⇒ <strong>sidesteps the
@@ -1404,7 +1404,7 @@ Block-projector trace <code>tr(E_λ ρ₅(β))=y_λ χ^λ</code> is basis-free �
 <li>RAW: muon(3,2)/electron(3,1,1) y·χ ratio = <strong>3.067</strong> — O(1), 7 orders above 210 ppb.</li>
 <li>⇒ operator-valued branching is a <strong>leading-order generation selector, not a 1e-7 knob</strong>;
 positive evidence 210 ppb is an anchor-shift artifact.</li>
-<li>Compute <code>docs/audits/scripts/keystone_h3_h5_lift_block_shift.py</code> (self-check tr₅=tr₃ to f64 floor).</li>
+<li>Compute <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/keystone_h3_h5_lift_block_shift.py"><code>docs/audits/scripts/keystone_h3_h5_lift_block_shift.py</code></a> (self-check tr₅=tr₃ to f64 floor).</li>
 <li>q-closure still OPEN as a 210-ppb mechanism (correctly — it's an artifact). Pending human review.</li>
 </ul>
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T17:25:00Z">2026-11-27 17:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:07Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1228,20 +1228,20 @@ field where order is decidable, so finite-N positivity claims need no axiom.
 Mechanism: Sturm-sequence / sign-determination checks on the minimal
 polynomial; Mathlib real-closed support is thin, so expect finite checks.</p>
 <p>Scope: finite N only. The N -> infinity limit stays on [Coev E]
-(QOU/Core/LawvereCut.lean, PR #9487). Pairs with qou-pc7n (certificates).</p>
+(QOU/Core/LawvereCut.lean, <a href="https://github.com/litlfred/qou/pull/9487">PR #9487</a>). Pairs with <a href="../qou-pc7n/">qou-pc7n</a> (certificates).</p>
 <p>Not adopted, recorded as options: topos-internal Dedekind reals (moves the
 axiom, large); order-only MacNeille cut (special case of the Lawvere cut).</p>
-<h2>2026-11-27 progress (PR #9527, head 7092958ad66)</h2>
+<h2>2026-11-27 progress (<a href="https://github.com/litlfred/qou/pull/9527">PR #9527</a>, head 7092958ad66)</h2>
 <ul>
 <li>QOU/Core/TarskiSign.lean: Bernstein / Taylor-shift positivity certificates over any ordered field; root exclusion (bisection without IVT); Gonshor windows <code>follow</code>/<code>signPrefix</code> (first sign + iff 0 &#x3C; alpha); <code>pos_of_window</code> (decision depth = birthday of deciding window); <code>gonshorCut</code> located in Archimedean K with no Coev.</li>
 <li>QOU/Core/TarskiSignKashaev.lean: &#x3C;4_1>_N over any comm ring (Dickson identity proved); &#x3C;4_1>_5 = 48+4c mod Psi_5, &#x3C;4_1>_7 = 103+25c+11c^2 mod Psi_7; embedding = sign "+"; prefixes + - + - and + + - -; 50 &#x3C; &#x3C;4_1>_5 &#x3C;= 51, 139 &#x3C; &#x3C;4_1>_7, &#x3C;4_1>_5 &#x3C; &#x3C;4_1>_7; c_5 located without Coev.</li>
 <li>Birthday caveat recorded: irrational algebraics are born on day omega; birthdays grade the windows, not the numbers.
 Still open: Bernstein completeness (degree elevation); locatedness without the bounds hypothesis (integer phase); certificate generator for general N; appendix-surreals exposition block.</li>
 </ul>
-<h2>2026-11-27 follow-up (PR #9561, head 50b67ccd84e)</h2>
-<p>#9527 merged as 356f1fcc71. Follow-up adds computations/knots/tarski_sign_certificates.py (exact generator), QOU/Core/TarskiSignKashaevGen.lean (floors of &#x3C;4_1>_N, N = 3..16: 13, 27, 50, 89, 151, 250, 407, 651, 1030, 1610, 2495, 3835, 5855, 8883; increasing chain), and appendix-surreals prop:tarski-sign-decision-depth. Embedding depths 0-4, decision depths up to 18.
+<h2>2026-11-27 follow-up (<a href="https://github.com/litlfred/qou/pull/9561">PR #9561</a>, head 50b67ccd84e)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/9527">#9527</a> merged as 356f1fcc71. Follow-up adds computations/knots/tarski_sign_certificates.py (exact generator), QOU/Core/TarskiSignKashaevGen.lean (floors of &#x3C;4_1>_N, N = 3..16: 13, 27, 50, 89, 151, 250, 407, 651, 1030, 1610, 2495, 3835, 5855, 8883; increasing chain), and appendix-surreals prop:tarski-sign-decision-depth. Embedding depths 0-4, decision depths up to 18.
 Still open: Bernstein completeness proof; locatedness without the bounds hypothesis; N > 16 (elaboration time grows, ~1m45 at N &#x3C;= 16).</p>
-<h2>2026-11-27 follow-ups (PR #9603)</h2>
+<h2>2026-11-27 follow-ups (<a href="https://github.com/litlfred/qou/pull/9603">PR #9603</a>)</h2>
 <ul>
 <li>gonshorCut_located' : the Gonshor cut of every α is located in any Archimedean ordered field; the integer phase (exists_follow_bounded) discharges the bounds hypothesis. Sorry-free.</li>
 <li>exists_bernstein_certificate : f ≥ δ > 0 on [0,1] gives some degree-N Bernstein certificate, so the generator's search always terminates. Uniform δ is needed (over Q a polynomial positive at rationals can vanish at an irrational). Sorry-free.</li>

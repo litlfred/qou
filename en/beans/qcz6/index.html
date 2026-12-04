@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <code>qcz14</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qcz14/">TIER B: achievable q-Collatz-on-QOU Lean formalization gaps</a> <a href="../qcz14/"><code>qcz14</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T16:46:17Z">2026-07-24 16:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:52Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 2 work items</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>2 of 2 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qcz10/">HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)</a> <code>qcz10</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qcz9/">Chip: scope contact-boundary to a QOU with 2|χ(A) (Descartes), map is χ-independent</a> <code>qcz9</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-epic">epic</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qcz10/">HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)</a> <a href="../qcz10/"><code>qcz10</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qcz9/">Chip: scope contact-boundary to a QOU with 2|χ(A) (Descartes), map is χ-independent</a> <a href="../qcz9/"><code>qcz9</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1238,11 +1238,11 @@ qcz9 (chi(A) scoping fix — independent, do first, cheap).</p>
 <p>Was in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 70 Update (2026-11-18T12:11:25Z)</h2>
 <ul>
-<li>Addressed in PR <code>litlfred/qou#8466</code> (HEAD <code>57eaba11f749480e8b98e9c5a6020b79b2d5a529</code>, C1 <code>ac0018f69fff5e2dec418784b19d5c431d4ed5f3</code>).</li>
+<li>Addressed in PR <a href="https://github.com/litlfred/qou/issues/8466"><code>litlfred/qou#8466</code></a> (HEAD <a href="https://github.com/litlfred/qou/commit/57eaba11f749480e8b98e9c5a6020b79b2d5a529"><code>57eaba11f749480e8b98e9c5a6020b79b2d5a529</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/ac0018f69fff5e2dec418784b19d5c431d4ed5f3"><code>ac0018f69fff5e2dec418784b19d5c431d4ed5f3</code></a>).</li>
 </ul>
 <h2>2026-11-21T12:17:51Z — every cycle classified, sorry-free (pnp-collatz drain, <a href="https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3">https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3</a>)</h2>
 <p>Superseded-premise check (owner request 2026-11-21): none used; pure algebra over ℤ[q^{±1}].</p>
-<p>Branch <code>claude/qcollatz-cycle-classification-2026-11-21</code> (commit <code>532c188f3</code>) adds <code>QOU/AppendixSurreals/collatz_cycle_classification.lean</code>. <code>laurent_cycle_classification</code> proves that every periodic orbit of the Skein–Collatz map on <code>LaurentPolynomial ℤ</code> starts at <code>0</code>, <code>-q⁻²</code> (the odd fixed point), <code>q⁻¹</code> or <code>1+q⁻¹</code> (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:</p>
+<p>Branch <code>claude/qcollatz-cycle-classification-2026-11-21</code> (commit <a href="https://github.com/litlfred/qou/commit/532c188f3"><code>532c188f3</code></a>) adds <code>QOU/AppendixSurreals/collatz_cycle_classification.lean</code>. <code>laurent_cycle_classification</code> proves that every periodic orbit of the Skein–Collatz map on <code>LaurentPolynomial ℤ</code> starts at <code>0</code>, <code>-q⁻²</code> (the odd fixed point), <code>q⁻¹</code> or <code>1+q⁻¹</code> (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:</p>
 <ul>
 <li><code>ord ≤ -2</code>: an even step lowers the second-lowest coefficient by the lowest one and an odd step fixes it ⇒ no even step ⇒ affine all-odd fixed point.</li>
 <li><code>ord ≥ 0</code>: evaluation at <code>q=0</code> adds 1 per odd step ⇒ no odd step ⇒ 0.</li>
@@ -1250,9 +1250,9 @@ qcz9 (chi(A) scoping fix — independent, do first, cheap).</p>
 <code>lean -DautoImplicit=false</code> exit 0, no warnings; <code>#print axioms</code> = [propext, Classical.choice, Quot.sound].</li>
 </ul>
 <p>Scope: the formal ring ℤ[q^{±1}] only; says nothing about <code>reaches_cycle</code> or about classical Collatz. The PR awaits owner approval (math-repo rule). Mark completed when it merges.</p>
-<p><strong>For this bean:</strong> the affine-exclusion half (child qcz8) is closed by the above. The convergence half (qcz7, <code>reaches_cycle</code>) stays open. Note also the vacuity banner on the <code>QCollatz</code> class (bean qou-dx7g): <code>pos</code> is a free field.</p>
+<p><strong>For this bean:</strong> the affine-exclusion half (child qcz8) is closed by the above. The convergence half (qcz7, <code>reaches_cycle</code>) stays open. Note also the vacuity banner on the <code>QCollatz</code> class (bean <a href="../qou-dx7g/">qou-dx7g</a>): <code>pos</code> is a free field.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — RESCOPE</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The affine (A != 1) cycle-exclusion half is done by #8846 (qcz8 completed). Corrected question: reaches_cycle convergence only. #8466 open, unmerged.</p>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The affine (A != 1) cycle-exclusion half is done by <a href="https://github.com/litlfred/qou/issues/8846">#8846</a> (qcz8 completed). Corrected question: reaches_cycle convergence only. <a href="https://github.com/litlfred/qou/issues/8466">#8466</a> open, unmerged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

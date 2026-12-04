@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T19:25:24Z">2026-08-22 19:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this bean exists</h2>
-<p>Split out of <code>qou-9ttb</code> (Prove/Lean the two Morton-Franks-Williams inequalities)
+<p>Split out of <a href="../qou-9ttb/"><code>qou-9ttb</code></a> (Prove/Lean the two Morton-Franks-Williams inequalities)
 when that bean's <strong>mathematical</strong> content was completed on 2026-08-22. Opening
 this separately rather than leaving it as an open residue on a bean whose
 mathematics is done — owner-authorised.</p>
@@ -1258,7 +1258,7 @@ count <code>c</code>, and the exponent sum <code>e</code>.</li>
 <li><strong>The descending predicate</strong> and the reduction of an arbitrary word to a
 descending one by crossing changes, with a well-founded order. The corpus's
 own engine already descends such an order —
-<code>computations/homfly_skein_braid.py</code> (<code>first_bad</code> / <code>traverse</code>) — so the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/homfly_skein_braid.py"><code>computations/homfly_skein_braid.py</code></a> (<code>first_bad</code> / <code>traverse</code>) — so the
 termination argument is available in executable form to port.</li>
 <li><strong>HOMFLY itself</strong>, as the skein-recursive invariant, plus its
 well-definedness (the hard part: invariance under Markov moves / Reidemeister
@@ -1268,7 +1268,7 @@ moves).</li>
 </ol>
 <p>Step 3 is the large one and is a genuine Mathlib-gap project — Mathlib has
 neither HOMFLY nor the Jones polynomial. Consider whether it belongs under the
-<code>08a2</code> keystone de-abstraction epic.</p>
+<a href="../08a2/"><code>08a2</code></a> keystone de-abstraction epic.</p>
 <h2>Honest scoping</h2>
 <p>This is <strong>not</strong> a residue that a session can drain. It is a formalization
 project on the scale of a Mathlib contribution. Anyone picking it up should
@@ -1316,11 +1316,11 @@ the Markov trace (<code>MathlibExt/MarkovTrace</code> uses yet another), or the 
 representation. Consolidation should be scoped before step 3.</p>
 <h2>Also checked, so it is not re-checked</h2>
 <p><code>Knot/HomflySkeinReference.lean</code> exists but is <strong>only the 2-strand skein value</strong>
-settling a mirror-convention dispute (bean <code>qou-7ue5</code>) — a numeric recursion
+settling a mirror-convention dispute (bean <a href="../qou-7ue5/"><code>qou-7ue5</code></a>) — a numeric recursion
 <code>skein : ℕ → R</code>, not a general HOMFLY. It does not advance steps 2-4.</p>
 <h2>Next</h2>
 <p>Step 2 (the descending predicate + reduction to a descending word by crossing
-changes, with a well-founded order). <code>computations/homfly_skein_braid.py</code>
+changes, with a well-founded order). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/homfly_skein_braid.py"><code>computations/homfly_skein_braid.py</code></a>
 (<code>first_bad</code> / <code>traverse</code>) already descends that order in executable form.</p>
 <h2>Step 2 (partial) — the skein moves, proved on actual braid words</h2>
 <p><code>MFWSkeinInduction.mfw_step</code> takes the window shifts as <em>arithmetic hypotheses</em>:
@@ -1428,7 +1428,7 @@ quantity the reduction moves.</li>
 <p>The <strong>descending predicate and the well-founded reduction</strong>. That is genuinely
 the hard part: it needs the closure traversal (which strand-position follows
 which), and the termination argument that switching the first
-first-met-as-under crossing makes progress. <code>computations/homfly_skein_braid.py</code>
+first-met-as-under crossing makes progress. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/homfly_skein_braid.py"><code>computations/homfly_skein_braid.py</code></a>
 (<code>first_bad</code> / <code>traverse</code>) already implements exactly this and terminates, so
 the measure exists in executable form and is worth porting rather than
 reinventing.</p>
@@ -1449,7 +1449,7 @@ crossing is an involution, so reversal <em>is</em> inversion).</li>
 <li><code>components_reverse</code> — hence the same component count.</li>
 </ul>
 <p>Worth the effort because this is exactly the class of mismatch that silently
-produces a mirror: <code>qou-7ue5</code> is a case in this very repo where two places in
+produces a mirror: <a href="../qou-7ue5/"><code>qou-7ue5</code></a> is a case in this very repo where two places in
 <code>computations/</code> disagreed about a HOMFLY by <code>v ↦ v⁻¹</code>. Harmless for <code>c</code>, but the
 <strong>order</strong> is load-bearing once the traversal itself is formalised, so it is now
 recorded in the file rather than waiting to be rediscovered.</p>
@@ -1468,9 +1468,9 @@ rather than attempted as a quick follow-on.</p>
 reference engine's <code>_step</code>.</p>
 <p>The convention is now <strong>stated in the Lean rather than left implicit</strong>: for
 <code>σ_i</code> (positive) the strand entering at the lower position passes OVER. Sign
-conventions here are not free — <code>qou-7ue5</code> is a case in this repo of two
+conventions here are not free — <a href="../qou-7ue5/"><code>qou-7ue5</code></a> is a case in this repo of two
 <code>computations/</code> sites disagreeing about a HOMFLY by a mirror, and sections 2-3
-of PR #5440 are its cleanup — so the two defining properties are proved:</p>
+of <a href="https://github.com/litlfred/qou/pull/5440">PR #5440</a> are its cleanup — so the two defining properties are proved:</p>
 <ul>
 <li><code>stepOver_lo_ne_hi</code> — <strong>the two strands of a crossing get opposite verdicts.</strong>
 This is the defining property of a crossing and the reason each crossing
@@ -1812,7 +1812,7 @@ and <code>List.Pairwise.imp_of_mem</code>.</li>
 <code>(verdictsFor w k).length = 2</code></li>
 </ol>
 <p>Then the well-founded reduction.</p>
-<h2>2026-08-29 — the diagnosed-blocked <code>cycleLen_inv</code> is CLOSED (PR #5976)</h2>
+<h2>2026-08-29 — the diagnosed-blocked <code>cycleLen_inv</code> is CLOSED (<a href="https://github.com/litlfred/qou/pull/5976">PR #5976</a>)</h2>
 <p><code>BraidClosure.lean</code> carried three paragraphs headed "Blocked lemma,
 diagnosed" for <code>cycleLen f⁻¹ p = cycleLen f p</code>, ending "the fix is instance
 plumbing, not mathematics". Every particular of that diagnosis was correct.
@@ -1850,11 +1850,11 @@ fact. That is real mathematics, not plumbing.</p>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/RigidGapBraidedThreeStrandClosureWindowCumulativeCommutantBilinearCyclicity.lean</code></li>
 <li>80-dps mpmath probe: <code>computations/probes/rigid_gap_braided_three_strand_closure_window_cumulative_commutant_bilinear_cyclicity_probe.py</code></li>
 <li>Witness: <code>computations/probes/rigid-gap-braided-three-strand-closure-window-cumulative-commutant-bilinear-cyclicity.witness.json</code> (<code>scriptHash = bb0e9e32b9629d9789227d338ed551e0d79651afa39f07ae980772f540b2ef6a</code>, <code>scriptCommitSha = b704b4dd3d9c5480efb9471bb8860000327215d9</code>)</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8385">https://github.com/litlfred/qou/pull/8385</a> (<code>7154445b1b227674fa957c8eed34f505f5e0eeae</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8385">https://github.com/litlfred/qou/pull/8385</a> (<a href="https://github.com/litlfred/qou/commit/7154445b1b227674fa957c8eed34f505f5e0eeae"><code>7154445b1b227674fa957c8eed34f505f5e0eeae</code></a>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "chore(beans): qou-m7nj block-factorisation join; qou-e6db cycleLen_inv closed"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8385">#8385</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "chore(beans): <a href="../qou-m7nj/">qou-m7nj</a> block-factorisation join; <a href="./">qou-e6db</a> cycleLen_inv closed"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

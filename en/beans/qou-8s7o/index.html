@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T01:10:32Z">2026-08-26 01:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:50Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Generalization of qou-mame (PR #5807).</p>
+<p>Generalization of <a href="../qou-mame/">qou-mame</a> (<a href="https://github.com/litlfred/qou/pull/5807">PR #5807</a>).</p>
 <p>docs/audits/2026-06-03-lean-axiom-tractability-triage.md sorts 58 axioms into an 'External / cited / deep' bucket described as 'not a feasible session-scale goal'. That bucket was populated by READING EACH AXIOM'S OWN DOCSTRING.</p>
 <p>One entry has now been checked against the corpus instead: lobachevsky_pi_div_four_eq_half_catalan, an 'External transcendental identity', proved sorry-free in ~20 lines using QOU.Knot.clausen_eq_series which was already in the tree. Its docstring's claim ('needs Mathlib's full polylogarithm machinery ... none of which is currently upstream') was false in both halves and had survived at least two revisits.</p>
 <p>Sample of 1, so the base rate is unknown -- but the SELECTION was not adversarial (it was picked because a user directive pointed at it), which is weak evidence the bucket is not uniformly correct.</p>
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 <li>grep the corpus for each: content/**/*.lean (QOU/MathlibExt/ is a 54-file Mathlib-gap staging area), then the .lake mathlib OLEANS by symbol name (strings -n 6 on the .olean; the SOURCE tree is not present in a restored container, only oleans).</li>
 <li>Never conclude 'absent' from one import cone. That is the error this bean exists to catch.</li>
 </ol>
-<p>AUDIT DONE 2026-08-26. Deliverable: docs/audits/2026-08-26-live-axiom-surface-recheck.md, PR #5811.</p>
+<p>AUDIT DONE 2026-08-26. Deliverable: docs/audits/2026-08-26-live-axiom-surface-recheck.md, <a href="https://github.com/litlfred/qou/pull/5811">PR #5811</a>.</p>
 <p>Findings:</p>
 <ol>
 <li>Bucket stale: triage doc says 77 axioms / 58 External; live tree has 23 TOTAL. The '57 remaining' figure in this bean's original body was wrong and is corrected in the doc + triage headline.</li>
@@ -1243,7 +1243,7 @@ details.bb-more > .bb-log-list {
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li>Round 84 (<code>lane-e667</code>): Formalized <code>qou-2u26</code>, <code>qou-42ls</code>, <code>qou-5po6</code>, <code>qou-8s7o</code>, <code>qou-aqyf</code> in <code>QOU.Foundations.DeclarationReferencePartitionConjugationRealPartInvariancePolynomialLeadingDegreeGenusOpaqueAxiomSurfaceAnchoredPrecedenceRank</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd</code> -> <code>309412bd87cc5e7eb87205666b2a8f44945dea26</code>, <code>scriptHash=fb95ce43085cae00b6b695e7f00260a609ddb5cdbc4c508bd1386b2116d0ed89</code>) in PR <code>litlfred/qou#8451</code> (<code>status: in-progress</code>).</li>
+<li>Round 84 (<code>lane-e667</code>): Formalized <a href="../qou-2u26/"><code>qou-2u26</code></a>, <a href="../qou-42ls/"><code>qou-42ls</code></a>, <a href="../qou-5po6/"><code>qou-5po6</code></a>, <a href="./"><code>qou-8s7o</code></a>, <a href="../qou-aqyf/"><code>qou-aqyf</code></a> in <code>QOU.Foundations.DeclarationReferencePartitionConjugationRealPartInvariancePolynomialLeadingDegreeGenusOpaqueAxiomSurfaceAnchoredPrecedenceRank</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd"><code>2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd</code></a> -> <a href="https://github.com/litlfred/qou/commit/309412bd87cc5e7eb87205666b2a8f44945dea26"><code>309412bd87cc5e7eb87205666b2a8f44945dea26</code></a>, <code>scriptHash=fb95ce43085cae00b6b695e7f00260a609ddb5cdbc4c508bd1386b2116d0ed89</code>) in PR <a href="https://github.com/litlfred/qou/issues/8451"><code>litlfred/qou#8451</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

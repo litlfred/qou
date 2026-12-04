@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T15:26:08Z">2026-08-22 15:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>FOUND 2026-08-22 while resolving qou-oy4r (main red on
+<p>FOUND 2026-08-22 while resolving <a href="../qou-oy4r/">qou-oy4r</a> (main red on
 def:qou-motivic-galois-instance). File:
 folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean
 Sorry-free, so every sorry and axiom audit reports it clean.</p>
@@ -1257,7 +1257,7 @@ real trace function derived from the Habiro expansion, so that the type
 carries the p-dependence the docstring describes. The numerical side already
 exists — computations/probes/habiro_frobenius_probe.py with a 57 KB witness
 carrying per-prime atoms.</p>
-<p>BLOCKS: qou-oy4r cannot be closed by retargeting def:qou-motivic-galois-instance's
+<p>BLOCKS: <a href="../qou-oy4r/">qou-oy4r</a> cannot be closed by retargeting def:qou-motivic-galois-instance's
 lean.ref at these theorems — that would record a definition as formalized by
 a theorem whose type says nothing about it.</p>
 <p>PARTLY CLOSED 2026-08-22. Added to
@@ -1308,7 +1308,7 @@ had simply never been separated out.</p>
 <h2>The step AFTER the collapse does not hold — scope (b), invariant exhibited</h2>
 <p>Per AGENTS.md this is a <strong>structural exclusion, not a scope-limited
 negative</strong>, and the invariant is cited rather than asserted. Two exact checks
-in <code>computations/probes/cyclotomic_residue_four_unit_probe.py</code> (pure integer
+in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/cyclotomic_residue_four_unit_probe.py"><code>computations/probes/cyclotomic_residue_four_unit_probe.py</code></a> (pure integer
 arithmetic; every polynomial division asserted exact; no floats):</p>
 <p><strong>(1) The target ring cannot be Z.</strong> <code>habiro_frobenius_not_unit</code> types
 <code>reduce p : R p ->+* Z</code> while its docstring calls it "reduction modulo the
@@ -1340,12 +1340,12 @@ to a fixed nonzero constant is the wrong shape for an almost-every-prime
 statement, independently of how the constant was derived.</p>
 <h2>Correcting my own work from earlier today</h2>
 <p>I added <code>habiro_frobenius_not_unit</code> + the proton/deuteron instances in
-<code>577266d17c</code> and reported them as closing the <code>p</code>-is-decoration defect. The
+<a href="https://github.com/litlfred/qou/commit/577266d17c"><code>577266d17c</code></a> and reported them as closing the <code>p</code>-is-decoration defect. The
 <code>p</code>-decoration part stands. But I described <code>h_collapse</code> as "an explicit
 hypothesis ... the remaining work", implying it was dischargeable. It is not,
 in the shape it is stated. The four theorems remain true, sorry-free and
 cited — they are correct statements about an arbitrary family with a hom to Z
-— and their docstrings are corrected in <code>0eb307afd0</code> to say what they reach.</p>
+— and their docstrings are corrected in <a href="https://github.com/litlfred/qou/commit/0eb307afd0"><code>0eb307afd0</code></a> to say what they reach.</p>
 <p>Also removed there: <code>qou_proton_perpetual_obstruction</code>'s claim that
 "N(Frob_p) == 4^{p-1} (mod p), which is never +-1 for p >= 3". Wrong twice —
 by Fermat <code>4^{p-1} == 1 (mod p)</code> for <code>p</code> odd, and <code>1 == +1</code>.</p>
@@ -1364,7 +1364,7 @@ the finite set above and nothing more.</li>
 finite exception set is what <code>perpetual_obstruction_from_trace</code> already
 models, but with <code>S</code> the COMPLEMENT of the good set rather than a bad set.</li>
 </ul>
-<p>Commits: <code>a9c289bb38</code> (HabiroCollapse + probe), <code>0eb307afd0</code> (docstrings).</p>
+<p>Commits: <a href="https://github.com/litlfred/qou/commit/a9c289bb38"><code>a9c289bb38</code></a> (HabiroCollapse + probe), <a href="https://github.com/litlfred/qou/commit/0eb307afd0"><code>0eb307afd0</code></a> (docstrings).</p>
 <hr>
 <h1>2026-08-23 (second pass) — the constants are 8 and 192, and the cited witness never tested the collapse</h1>
 <p>Went at the archimedean route recorded above, and checked the input data before
@@ -1372,7 +1372,7 @@ building on it. Two findings, both measured.</p>
 <h2>The Lean's constants are wrong</h2>
 <p><code>map_habiro_expansion</code> fixes <code>C = φ(a₀) + 2φ(a₁)</code> from a₀ and a₁ alone — it does
 not depend on p. Read straight out of
-<code>computations/habiro/habiro-coefficients-atomic.witness.json</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>:</p>
 <pre><code>atom      a_0            a_1              a_0(-1)  a_1(-1)   C     claimed
 proton    8              -172u - 172         8        0        8       4
 neutron   2              -34u - 34           2        0        2       —
@@ -1383,7 +1383,7 @@ CONSTANT</strong> in every case, so <em>"a₀(u) evaluated at u=-1 gives 4"</em>
 at any evaluation point: <code>a₀ = 8</code> identically. Checked two independent ways
 (own exact <code>Fraction</code> parser; Python's evaluator on the raw strings) in
 <a href="computations/probes/habiro_collapse_constant_probe.py"><code>habiro_collapse_constant_probe.py</code></a>.
-Integers and Fractions throughout, no floats. Corrected in <code>d95309bfba</code> — in the
+Integers and Fractions throughout, no floats. Corrected in <a href="https://github.com/litlfred/qou/commit/d95309bfba"><code>d95309bfba</code></a> — in the
 STATEMENTS, not just docstrings, since the theorems are named "QOU
 proton/deuteron instance" and a wrong constant makes the name a mislabel.</p>
 <p>Two more things fall out of the same table:</p>
@@ -1426,7 +1426,7 @@ the whole orbit, and the data as recorded is one embedding, not the orbit.</p>
 <hr>
 <h1>2026-08-25 — the block never claimed non-unitness; it claims NON-VANISHING</h1>
 <p>Picked up from a stalled session (branch <code>claude/agent-stalled-discussion-iyeuqp</code>,
-PR #5769) that had read the block's sketch and stopped mid-edit.</p>
+<a href="https://github.com/litlfred/qou/pull/5769">PR #5769</a>) that had read the block's sketch and stopped mid-edit.</p>
 <h2>The distinction this bean was missing</h2>
 <p>Every pass on this bean, mine included, has been trying to prove the QOU
 Frobenius is a <strong>non-unit</strong>. Read the block:</p>
@@ -1454,7 +1454,7 @@ non-vanishing reading lives — and it lives in the perpetual shape: at every
 prime above <code>|χ(A)|</code>.</p>
 <p>The route was never dead. It was answering a question the block had not asked.</p>
 <h2>Landed</h2>
-<p><code>QOU/LiftingDescent/MotivicCharacterNonvanishing.lean</code>, sorry-free, <code>#print axioms</code> standard-only on all seven declarations, lean-direct exit 0:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicCharacterNonvanishing.lean"><code>QOU/LiftingDescent/MotivicCharacterNonvanishing.lean</code></a>, sorry-free, <code>#print axioms</code> standard-only on all seven declarations, lean-direct exit 0:</p>
 <pre><code>residue_eq_zero_iff_dvd     vanishes IFF p | χ(A) — the locus, not a bound
 residue_ne_zero_of_not_dvd  the sketch's final step, derived
 residue_ne_zero_of_gt_abs   perpetuity quantified: every prime > |χ(A)|
@@ -1475,19 +1475,19 @@ so the theorem separates primes rather than describing a constant.</p>
 hypothesis and is not derived. The archimedean-bound route recorded above is
 also untouched. What changed is which proposition the corpus should be aiming
 at.</p>
-<h2>Found alongside (fixed in <code>def765883</code>)</h2>
+<h2>Found alongside (fixed in <a href="https://github.com/litlfred/qou/commit/def765883"><code>def765883</code></a>)</h2>
 <p>The <code>def:motivic-galois-character</code> sibling — which is what a reader following
 the block's <code>lean.ref</code> lands on, per §0a — still declared
 <code>almost_everywhere_nontrivial</code> as a <strong>class field</strong>, the field the library
 removed 2026-08-12 because it "forced every instance to either prove it or
 launder an axiom". Nothing compiles that path (Lake globs are <code>["QOU","QOU.+"]</code>
-rooted at <code>lean/</code>), so it could drift indefinitely. Same family as <code>qou-a5dr</code>,
+rooted at <code>lean/</code>), so it could drift indefinitely. Same family as <a href="../qou-a5dr/"><code>qou-a5dr</code></a>,
 one file over, still live. Re-synced rather than deleted: a <code>definition</code> block
 requires its sibling.</p>
 <hr>
 <h1>2026-08-25 (second pass) — the archimedean route is UNBLOCKED, and by what</h1>
 <p>Attempted the archimedean route this bean named. It supplies the algebraic
-half; the estimate is still open. <code>QOU/LiftingDescent/FrobeniusNormRoute.lean</code>,
+half; the estimate is still open. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/FrobeniusNormRoute.lean"><code>QOU/LiftingDescent/FrobeniusNormRoute.lean</code></a>,
 sorry-free, eight declarations, <code>#print axioms</code> standard-only.</p>
 <h2>The refutation is about RING homs, and about FIELDS</h2>
 <p>Re-reading this bean's own two facts:</p>
@@ -1538,7 +1538,7 @@ answer is <strong>no</strong>.</p>
 <h2>Two corrections to this bean's own framing, before the result</h2>
 <ol>
 <li><strong>The orbit producer already existed.</strong> <code>habiro_frobenius_norm_probe.py</code>
-computes the full orbit product and has a committed witness (#5745). This
+computes the full orbit product and has a committed witness (<a href="https://github.com/litlfred/qou/issues/5745">#5745</a>). This
 bean's <em>"the data as recorded is one embedding, not the orbit"</em> is true of
 <code>habiro-frobenius-probe.witness.json</code> — the <strong>trace</strong> probe — and false of
 the norm probe. My previous pass recommended building it from scratch; that
@@ -1626,7 +1626,7 @@ Recovered from git (byte-identical to a backup taken first).</p>
 <p>The merge-preserve guard read <code>if _label not in results and "error" not in _entry</code>. A <em>failing</em> atom IS in <code>results</code>, carrying an <code>error</code>, so the good
 prior lost to the stub. Its own comment — "freshly computed cases always win" —
 is right; a failed case was never computed, and that is the case it did not
-distinguish. Fixed in <code>001866f43b</code> and <strong>tested by reproducing</strong> the loss, not
+distinguish. Fixed in <a href="https://github.com/litlfred/qou/commit/001866f43b"><code>001866f43b</code></a> and <strong>tested by reproducing</strong> the loss, not
 by inspection.</p>
 <p>Not fixed, and recorded rather than left silent: a failed atom is still written
 as an error stub, so a degraded run adds empty atoms to the witness. Harmless
@@ -1790,7 +1790,7 @@ traces.</p>
 rational in q</strong>, so the whole computation runs in exact <code>Fraction</code> /
 <code>BigRational</code> arithmetic — <strong>no fraction field needed</strong>. That was the expensive
 half of my earlier estimate and it does not exist.</p>
-<p>Proved end to end in <code>probes/exact_rational_chi_gauge_probe.py</code>: all 11 cached
+<p>Proved end to end in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/exact_rational_chi_gauge_probe.py"><code>probes/exact_rational_chi_gauge_probe.py</code></a>: all 11 cached
 deuteron characters reproduced exactly at three independent rational <code>q</code>.</p>
 <h2>What remains for the Rust port</h2>
 <p>Mechanical translation, not research:</p>
@@ -1950,10 +1950,10 @@ is safe, but it changes which code path produces the committed
 A≤2 witnesses and should be scoped deliberately rather than slipped in.</li>
 </ul>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under the in-scope list (not merged) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>Progress (PR #8189, 2026-11-16T20:28:25Z)</h2>
+<p>Tracked under the in-scope list (not merged) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8189">PR #8189</a>, 2026-11-16T20:28:25Z)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Restated <code>perpetual_obstruction_from_collapse_invariant</code>, <code>qou_proton_perpetual_obstruction</code>, <code>qou_neutron_perpetual_obstruction</code>, and <code>qou_deuteron_perpetual_obstruction</code> in <code>folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code> using <code>habiroPrimeCollapse</code> so the conclusion genuinely evaluates the <code>p</code>-indexed Habiro prime-ideal collapse functional at <code>p</code> via <code>perpetual_obstruction_from_trace</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Restated <code>perpetual_obstruction_from_collapse_invariant</code>, <code>qou_proton_perpetual_obstruction</code>, <code>qou_neutron_perpetual_obstruction</code>, and <code>qou_deuteron_perpetual_obstruction</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean"><code>folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code></a> using <code>habiroPrimeCollapse</code> so the conclusion genuinely evaluates the <code>p</code>-indexed Habiro prime-ideal collapse functional at <code>p</code> via <code>perpetual_obstruction_from_trace</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified with Lean v4.24.0 (<code>lean -DautoImplicit=false -s 65536</code>: 0 errors, 0 warnings, 0 <code>sorry</code>) and all 6 static vacuity audits (0 findings).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified with 80-dps <code>mpmath</code> probe (<code>computations/probes/round50_devacuify_6qbv_probe.py</code>) and 2-commit stamped witness (<code>computations/probes/round50-devacuify-6qbv.witness.json</code>, <code>scriptCommitSha: 357a63280dd6b77b067855dfd2ebaeb6340b2c28</code>, <code>scriptHash: 3ff73a87c2af</code>).</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting review and merge of PR <a href="https://github.com/litlfred/qou/pull/8189">https://github.com/litlfred/qou/pull/8189</a> (<code>status: in-progress</code> maintained per repo rule).</li>

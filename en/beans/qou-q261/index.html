@@ -1218,16 +1218,16 @@ details.bb-more > .bb-log-list {
 <h2>2026-11-20 W11 fix (owner: "figure out why the search didn't work and fix it"); branch claude/paper-assistant-mcp-entry-2026-11-20</h2>
 <p>Re-measured at platform pin 82b3899:</p>
 <ul>
-<li>(2) is still true and is the direct cause of "Connection closed": <code>folio-assistant/cat-harness/src/index.ts</code> does not exist. Fixed. <code>.mcp.json</code> now runs <code>scripts/paper-assistant-mcp.sh</code>, which execs <code>cat-harness-tools/src/index.ts --stdio</code> and prints a one-line diagnostic when the platform is absent or light.</li>
+<li>(2) is still true and is the direct cause of "Connection closed": <code>folio-assistant/cat-harness/src/index.ts</code> does not exist. Fixed. <code>.mcp.json</code> now runs <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/paper-assistant-mcp.sh"><code>scripts/paper-assistant-mcp.sh</code></a>, which execs <code>cat-harness-tools/src/index.ts --stdio</code> and prints a one-line diagnostic when the platform is absent or light.</li>
 <li>(3) is RESOLVED upstream. <code>corpus_search</code> is on the MCP tools/list, and a tools/call returned hits. The server initializes in 2.8 s.</li>
-<li>(1) remains. The SessionStart hook installs the LIGHT platform, which lacks <code>@modelcontextprotocol/sdk</code>, so MCP still cannot start in a fresh session. Mitigation: <code>scripts/corpus-search.ts</code>, a CLI over the same <code>executeGraphTool</code> and <code>graphRootsResolved</code>. Verified on BOTH the light and the full platform. AGENTS.md step 0 now points to it.</li>
+<li>(1) remains. The SessionStart hook installs the LIGHT platform, which lacks <code>@modelcontextprotocol/sdk</code>, so MCP still cannot start in a fresh session. Mitigation: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/corpus-search.ts"><code>scripts/corpus-search.ts</code></a>, a CLI over the same <code>executeGraphTool</code> and <code>graphRootsResolved</code>. Verified on BOTH the light and the full platform. AGENTS.md step 0 now points to it.</li>
 <li>Making MCP itself work at session start would require the full 1.7 GB setup in the hook. That is an owner decision because of cost and timeouts.
 Keep this bean open until (1) is decided.</li>
 </ul>
 <h2>2026-11-20 W11: MCP on demand (owner: "MCP should only start up if an agent needs the tools")</h2>
-<p>Commit d39a9d2034 on PR #8603. Every <code>.mcp.json</code> server now runs <code>scripts/mcp-lazy.py</code>, a stub that exposes only <code>start</code> until an agent calls it. So point (1) above (MCP cannot start at session start) is no longer a session-start problem: the full platform is needed only when paper-assistant is actually started.
+<p>Commit d39a9d2034 on <a href="https://github.com/litlfred/qou/pull/8603">PR #8603</a>. Every <code>.mcp.json</code> server now runs <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/mcp-lazy.py"><code>scripts/mcp-lazy.py</code></a>, a stub that exposes only <code>start</code> until an agent calls it. So point (1) above (MCP cannot start at session start) is no longer a session-start problem: the full platform is needed only when paper-assistant is actually started.
 Also fixed: paper-search-mcp is pinned to <code>mcp&#x3C;2</code>. Still open: openalex needs OPENALEX_MAILTO (owner choice), and the Claude-client reconnect path is unverified until a new session runs. Keep this bean open until a fresh session confirms that <code>start</code> plus RefreshMcpTools works.</p>
-<h2>2026-11-20 W11: verified end to end in a fresh session (after #8603 merged)</h2>
+<h2>2026-11-20 W11: verified end to end in a fresh session (after <a href="https://github.com/litlfred/qou/issues/8603">#8603</a> merged)</h2>
 <ul>
 <li>At session start all four servers connected as lazy stubs; their instructions say "has not been started".</li>
 <li><code>mcp__paper-assistant__start</code> returned "started in 3.3 s with 74 tools".</li>

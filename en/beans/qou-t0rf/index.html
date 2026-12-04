@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>computations/whitehead_c_sigma_torsion.py</code> line ~80:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/whitehead_c_sigma_torsion.py"><code>computations/whitehead_c_sigma_torsion.py</code></a> line ~80:</p>
 <pre><code>z = [mp.mpc(complex(s)) for s in M.tetrahedra_shapes('rect')]
 </code></pre>
 <p><code>complex()</code> is float64, and <code>tetrahedra_shapes</code> is called without
@@ -1230,11 +1230,11 @@ its reported "match ~15 digits" figures are not what they appear to be.</p>
 <p>with <code>BITS</code> derived from <code>mp.mp.dps</code>, and <code>set_compute_dps()</code> called so mpmath
 is not left at its default <code>dps=15</code>. Both halves are required: reading SnapPy
 at 212 bits achieves nothing if mpmath parses the strings back down to a
-double. <code>computations/probes/one_loop_triangulation_invariance_probe.py</code> does
+double. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/one_loop_triangulation_invariance_probe.py"><code>computations/probes/one_loop_triangulation_invariance_probe.py</code></a> does
 it correctly and is the worked example.</p>
 <h2>Scope</h2>
-<p>This is an instance of the class PR #4677 tracks; it does NOT cause the
-triangulation-dependence in bean <code>qou-fl4t</code> (that reproduces at 212 bits).
+<p>This is an instance of the class <a href="https://github.com/litlfred/qou/pull/4677">PR #4677</a> tracks; it does NOT cause the
+triangulation-dependence in bean <a href="../qou-fl4t/"><code>qou-fl4t</code></a> (that reproduces at 212 bits).
 Fixing it will change the reported digit counts, not the conclusions.</p>
 <hr>
 <h2>2026-08-07 — DONE.</h2>
@@ -1246,11 +1246,11 @@ Fixing it will change the reported digit counts, not the conclusions.</p>
 (relative difference 0, so the script's digit counter saturates at its 999
 sentinel). float64 was the binding limiter on every digit count that file
 reported.</p>
-<p>Does NOT change any conclusion: the triangulation-dependence in <code>qou-fl4t</code>
+<p>Does NOT change any conclusion: the triangulation-dependence in <a href="../qou-fl4t/"><code>qou-fl4t</code></a>
 reproduces at 212 bits and is unrelated.</p>
 <hr>
 <h2>2026-08-08 — the ratchet backlog is drained; gate exits 0.</h2>
-<p>Branch <code>claude/drain-float64-ratchet</code>, PR #4729. Scope grew from this bean's
+<p>Branch <code>claude/drain-float64-ratchet</code>, <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>. Scope grew from this bean's
 single entry point to every witness the raw-float64 audit flagged as NEW or
 REGRESSED: 15 NEW (573 fields) + 1 REGRESSED (43) → <strong>0 and 0</strong>.</p>
 <p><code>witness_raw_float64_audit.py --strict</code> now exits 0.</p>
@@ -1315,9 +1315,9 @@ the ~1580 baseline witnesses (540k fields), and the fact that the guard sits at
 <code>WitnessBuilder.save()</code> — a producer writing its own <code>json.dump</code> bypasses it,
 which is exactly how <code>inverse-markov-qvalues</code> regressed unnoticed.</p>
 <hr>
-<h2>Merged 2026-08-09 — PR #4729, <code>25387e2a4</code></h2>
+<h2>Merged 2026-08-09 — <a href="https://github.com/litlfred/qou/pull/4729">PR #4729</a>, <a href="https://github.com/litlfred/qou/commit/25387e2a4"><code>25387e2a4</code></a></h2>
 <p>Shipped with the guard at <code>WitnessBuilder.save</code> (default <code>warn</code>) and 15 drains.
-The follow-on debt main accrued in the meantime is <code>qou-mnrd</code>, not this bean.</p>
+The follow-on debt main accrued in the meantime is <a href="../qou-mnrd/"><code>qou-mnrd</code></a>, not this bean.</p>
 
 
 </section>

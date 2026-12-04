@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Scope</h2>
 <p>Five scripts form the "Q_beta-relevant Habiro element" as <code>Da_m := a_m(n) - a_m(p)</code>
-(or <code>a_m(D) - a_m(n)</code>), which is the qou-0ndb defect: a witness's <code>a_m</code> expand its
+(or <code>a_m(D) - a_m(n)</code>), which is the <a href="../qou-0ndb/">qou-0ndb</a> defect: a witness's <code>a_m</code> expand its
 own denominator-cleared numerator <code>p = d*t</code>, so the coefficient difference is
 <code>d_X*t_X - d_Y*t_Y</code>, not the pair difference.</p>
 <pre><code>qbeta/qbeta_habiro_delta_am_factorization.py     publishes a witness
@@ -1229,7 +1229,7 @@ qbeta/qbeta_habiro_phase5q_dn_refactorize.py     reads only
 <p>The fix is mechanical: <code>habiro_coefficients_atomic.trace_diff_numerator(tr_x, tr_y, sym)</code> takes the two <code>tr_M_in_q</code> strings directly and is convention-agnostic.
 Then Habiro-expand the difference (<code>cyclotomic_expansion</code>) and analyse THOSE
 coefficients, rather than differencing two expansions.</p>
-<h2>Why this was left as a separate tranche, not folded into the qou-0ndb PR</h2>
+<h2>Why this was left as a separate tranche, not folded into the <a href="../qou-0ndb/">qou-0ndb</a> PR</h2>
 <p>Measured for n-p, the two objects are not close:</p>
 <pre><code>                   Sum Da_m (u;u)_m      numerator of t_n - t_p
 degree             44                    54
@@ -1260,7 +1260,7 @@ Re-measure each published claim individually.</p>
 excluded on a normalisation artifact.</li>
 </ol>
 <p>Ref: docs/audits/2026-08-18-mirror-pair-a-m-differencing-normalisation-defect.md
-Parent: qou-0ndb</p>
+Parent: <a href="../qou-0ndb/">qou-0ndb</a></p>
 <h2>2026-08-18 RESOLVED — and the framing in this bean's original body was wrong</h2>
 <p>This bean was opened saying the cluster "published refutations computed on the
 wrong object". That was measured against the CURRENT convention-D atomic

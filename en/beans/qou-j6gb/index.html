@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T02:36:03Z">2026-08-10 02:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>computations/mpf_import_time_dps_audit.py</code> exists, is position-aware, runs, and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mpf_import_time_dps_audit.py"><code>computations/mpf_import_time_dps_audit.py</code></a> exists, is position-aware, runs, and
 exits <strong>1</strong> under <code>--strict</code>:</p>
 <pre><code>module-scope mpf built before precision is raised: 288  [witness-emitting scripts]
    proven lossy (literal arg):                     185
    position-risky (expr arg, not statically provable): 103
 files affected: 91
 </code></pre>
-<p>It is <strong>not in <code>scripts/precision-gates.sh</code>'s <code>GATES</code> array.</strong> The eight that are:</p>
+<p>It is <strong>not in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>'s <code>GATES</code> array.</strong> The eight that are:</p>
 <pre><code>q0-anchor flip            q0_anchor_consistency_audit.py
 mpf(&#x3C;float>) source       mpf_float_source_audit.py
 float64-padding ratchet   witness_float64_padding_audit.py
@@ -1238,12 +1238,12 @@ raw-float64 ratchet       witness_raw_float64_audit.py
 q0-value drift ratchet    q0_value_drift_audit.py
 no-free-parameter cert    no_free_parameter_certificate.py   (advisory)
 </code></pre>
-<p>Per bean <code>qou-mnrd</code> and AGENTS.md §"QA is agent-owned; CI is a backup",
+<p>Per bean <a href="../qou-mnrd/"><code>qou-mnrd</code></a> and AGENTS.md §"QA is agent-owned; CI is a backup",
 <code>precision-gates.sh</code> <strong>is</strong> the gate — <code>witness-staleness.yml</code> is dispatch-only
 under the owner's 2026-06-30 Actions-billing directive, reaffirmed 2026-08-09.
 So an audit outside that array is an audit nobody runs.</p>
 <h2>Why this matters more than the raw count</h2>
-<p>The defect it detects hit <strong>five times in the drain arc</strong> (<code>qou-mnrd</code>), each time
+<p>The defect it detects hit <strong>five times in the drain arc</strong> (<a href="../qou-mnrd/"><code>qou-mnrd</code></a>), each time
 found by accident when something happened to print at high dps, each time a
 one-line fix:</p>
 <pre><code>VOL_41              one_loop_c_sigma_tetrahedral_probe.py
@@ -1253,7 +1253,7 @@ REG_ZC / REG_ZD     y_lambda_su_n.py                      (two constants)
 </code></pre>
 <p>All five were caught by <em>other</em> gates (<code>module-const precision</code>,
 <code>float64-padding</code>) reacting to downstream symptoms. The audit built specifically
-for the cause was sitting right there, unrun. <code>qou-brkp</code> records that this same
+for the cause was sitting right there, unrun. <a href="../qou-brkp/"><code>qou-brkp</code></a> records that this same
 audit was ALSO silent on two files its own remediation had broken — that bug is
 fixed, but the audit went from "silent for a parse reason" to "silent because
 nothing calls it", which is the same outcome by a different route.</p>
@@ -1301,7 +1301,7 @@ fine. If the ratchet summed them, a file could gain a proven defect and drain an
 unproven one in the same edit and show no change. Separate counts make that
 impossible.</p>
 <h3>Unparseable files are never baselined and always fail</h3>
-<p>Not a stylistic choice. Bean <code>qou-brkp</code> records this audit having reported
+<p>Not a stylistic choice. Bean <a href="../qou-brkp/"><code>qou-brkp</code></a> records this audit having reported
 <em>clean</em> for two files its own remediation had just broken, because <code>scan_file</code>
 returned zero rows on a parse failure — "no information" rendered as "no
 findings". The parse bug is fixed, but the ratchet would have re-introduced the
@@ -1348,9 +1348,9 @@ expr    (position-risky) 103 -> 90    (-13, incidental: same files)
 files drained             42
 NEW / REGRESSED            0 / 0      throughout
 </code></pre>
-<p>Applied via AST, not text anchoring — see the commit for why (<code>qou-brkp</code>'s
+<p>Applied via AST, not text anchoring — see the commit for why (<a href="../qou-brkp/"><code>qou-brkp</code></a>'s
 insertion-inside-a-dict-literal). Verified three ways each pass: every changed
-file parses, every changed file <strong>imports</strong> (the check <code>qou-brkp</code>'s breakage
+file parses, every changed file <strong>imports</strong> (the check <a href="../qou-brkp/"><code>qou-brkp</code></a>'s breakage
 would have failed), and the full gate family stays green.</p>
 <p>Pass 2 widened one refusal that was too narrow. Pass 1 skipped any file that did
 not <em>import</em> <code>set_compute_dps</code>; but <code>a4_interface_kl_subpath_closure.py</code> and
@@ -1364,7 +1364,7 @@ neither imported nor defined, so the one-line fix has nowhere to land. Two route
 and they are not equivalent:</p>
 <ul>
 <li><strong>add <code>from _precision import set_compute_dps</code></strong> — canonical, and what the
-other 152 producers do. Needs <code>computations/substrate</code> on <code>sys.path</code>, which
+other 152 producers do. Needs <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate</code></a> on <code>sys.path</code>, which
 is what <code>_path_bridge</code> provides; ~19 of the 26 already import it.</li>
 <li><strong>insert <code>mp.dps = 50</code> at module scope</strong> — no import needed, accepted by the
 audit's <code>_raises_dps</code>, and already the idiom in the option_e and probe
@@ -1418,7 +1418,7 @@ automated pass, and the ratchet holds the line at 51 meanwhile.</p>
 that landed five times unnoticed — is closed and cannot recur silently: the gate
 is wired in both lists, the proven-lossy count is 0, and anything new fails.</p>
 <h2>CORRECTION — the drain does NOT only drain the padding ratchet</h2>
-<p>The pass-1 commit (<code>e089dcd1a</code>) claimed:</p>
+<p>The pass-1 commit (<a href="https://github.com/litlfred/qou/commit/e089dcd1a"><code>e089dcd1a</code></a>) claimed:</p>
 <blockquote>
 <p>Committed witnesses still carry values computed with the lossy constants;
 they correct themselves when their producers are next run, and that can only
@@ -1469,16 +1469,16 @@ NEW / REGRESSED          0 / 0
 </code></pre>
 <p>The drain survived 1021 commits of other people's work intact. Worth stating
 plainly because it was not obvious it would: 68 producers were edited, and the
-window included at least one incident (recorded on PR #4903 by the #4899 arc)
+window included at least one incident (recorded on <a href="https://github.com/litlfred/qou/pull/4903">PR #4903</a> by the <a href="https://github.com/litlfred/qou/issues/4899">#4899</a> arc)
 where a merge resolution taken "to ours" silently reverted a float64 drain on
 four witnesses. That the <code>literal</code> count is still 0 was checked, not assumed.</p>
 <p>The bean's original class — the one that landed five times unnoticed — is
 <strong>closed</strong>: the gate is wired in both lists, <code>literal</code> is 0, and anything new
 fails.</p>
-<h2>The remaining 51 <code>expr</code>, and a target handed over from #4899</h2>
+<h2>The remaining 51 <code>expr</code>, and a target handed over from <a href="https://github.com/litlfred/qou/issues/4899">#4899</a></h2>
 <p>Still not statically provable, still needing reading rather than a fourth
 automated pass.</p>
-<p>But #4899 flagged a related gap that this bean's gate <strong>cannot</strong> see, and it is
+<p>But <a href="https://github.com/litlfred/qou/issues/4899">#4899</a> flagged a related gap that this bean's gate <strong>cannot</strong> see, and it is
 worth recording here because it is the natural next target and the reasoning is
 not obvious:</p>
 <blockquote>
@@ -1497,7 +1497,7 @@ member assumes precision was raised <em>somewhere</em> and asks whether a value 
 before it. None asks whether it was raised at all. A "producer never calls
 set_compute_dps / mp.dps and emits a witness" check would be cheap and static,
 and would be a genuinely new axis rather than a fourth variation.</p>
-<h2>The #4899 blind spot now has a gate — <code>never_raises_dps_audit.py</code></h2>
+<h2>The <a href="https://github.com/litlfred/qou/issues/4899">#4899</a> blind spot now has a gate — <code>never_raises_dps_audit.py</code></h2>
 <p>Wired into both lists, ratcheted at <strong>46 producers / 206 constructions</strong>.</p>
 <p>It flags a file only when ALL of these hold, and the third is the one that makes
 it sound:</p>
@@ -1526,13 +1526,13 @@ the constant was mis-built and everything downstream of it was already fine;
 here the producer genuinely computed low, so raising dps changes what it emits.
 Expect the witness to move and expect that to be the point — and expect the
 padding ratchet to react, per the correction recorded above.</p>
-<p><code>markov_trace_recursive.py</code>, the instance #4899 reported, already raises dps on
+<p><code>markov_trace_recursive.py</code>, the instance <a href="https://github.com/litlfred/qou/issues/4899">#4899</a> reported, already raises dps on
 main and is <strong>not</strong> flagged. The gate could not be validated against it; it was
 validated by construction instead — a self-test that fires each condition and
 holds each exemption (8 cases), plus new-file / removed round-trip on the
 ratchet.</p>
 <h2>Pre-existing bug found while wiring: the advisory gate CLOBBERS the real one</h2>
-<p><code>scripts/precision-gates.sh</code> runs <code>witness_raw_float64_audit.py</code> twice — once
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> runs <code>witness_raw_float64_audit.py</code> twice — once
 blocking over the corpus, once advisory with <code>--scan-root docs/audits/scripts</code>.
 Both write the SAME witness, so the advisory subtree run overwrites the
 canonical one:</p>
@@ -1600,7 +1600,7 @@ timed out       :  5   (cost unknown, left alone)
 ALREADY BROKEN  :  4   (non-zero exit, not a timeout)
 </code></pre>
 <p>The four broken ones — <code>derived_masses.py</code>, <code>gram_matrix_seminormal_n.py</code>,
-<code>hecke/hecke_engine.py</code>, <code>toffoli-lp-stability.py</code> — are dead producers of the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_engine.py"><code>hecke/hecke_engine.py</code></a>, <code>toffoli-lp-stability.py</code> — are dead producers of the
 same kind as the six-term sweep and <code>term6_full_pole_sum</code>. Not touched here;
 draining a producer that cannot run leaves source and witness disagreeing with
 no way to check which is right.</p>
@@ -1688,8 +1688,8 @@ could not finish saying so. That is the same shape as the <code>NameError</code>
 six-term sweep: a defect in code that has nothing to do with the mathematics,
 sitting in a producer nothing runs.</p>
 <h2>Re-examined the 5 "timed out" — that bucket was mostly sound (4/5)</h2>
-<p>Re-ran all five with the full PYTHONPATH (<code>tools/pyhecke/python</code> <strong>and</strong>
-<code>tools/qou-substrate/python</code>) and a 240 s cap instead of 20 s. Only one of the
+<p>Re-ran all five with the full PYTHONPATH (<a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke/python"><code>tools/pyhecke/python</code></a> <strong>and</strong>
+<a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate/python"><code>tools/qou-substrate/python</code></a>) and a 240 s cap instead of 20 s. Only one of the
 five takes CLI arguments, so "wants args" was not the explanation it turned out
 to be for the <em>broken</em> bucket:</p>
 <pre><code>rc=124  240s   audits/term5_aK_audit.py
@@ -1766,10 +1766,10 @@ seeing an empty <code>git diff</code> on the producer, "my drain never touched t
 were resolved the same way: compare the two artefacts directly and count. A
 witness diff is cheap and answers the question that guessing does not.</p>
 <h2>Re-measured 2026-08-25 — WIRED, and 288 -> 22</h2>
-<p>The finding above says the audit "is <strong>not</strong> in <code>scripts/precision-gates.sh</code>'s
+<p>The finding above says the audit "is <strong>not</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>'s
 <code>GATES</code> array" and reports 288 findings / 185 proven lossy / 91 files. Both
 halves have moved:</p>
-<p><strong>It IS wired now.</strong> Running <code>scripts/precision-gates.sh</code> on clean detached
+<p><strong>It IS wired now.</strong> Running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on clean detached
 <code>origin/main</code> (1259c7fdefb) reports it as a gating section and the run exits 1:</p>
 <pre><code>RED: import-time dps ratchet  raw-float64 ratchet
 </code></pre>
@@ -1794,9 +1794,9 @@ does not indicate anything about the branch under test.</p>
 gate": with CI dispatch-only, <code>precision-gates.sh</code> IS the gate, and it cannot
 currently be used as a pass/fail signal on trunk. Until this residue is drained,
 an agent verifying a branch must compare its gate output against clean main
-rather than requiring exit 0 -- which is what I did for PRs #5751 and #5752.</p>
+rather than requiring exit 0 -- which is what I did for <a href="https://github.com/litlfred/qou/pull/5751">PRs #5751</a> and <a href="https://github.com/litlfred/qou/issues/5752">#5752</a>.</p>
 <h2>FIXED — the import-time dps gate is now GREEN</h2>
-<p>The 2 proven-lossy sites were both in <code>computations/probes/mu3_door_sign_C_vs_D_probe.py:73</code>:</p>
+<p>The 2 proven-lossy sites were both in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/mu3_door_sign_C_vs_D_probe.py#L73"><code>computations/probes/mu3_door_sign_C_vs_D_probe.py:73</code></a>:</p>
 <pre><code>UPSTREAM_C3_ABS = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}
 </code></pre>
 <p>built at MODULE SCOPE, while <code>set_compute_dps()</code> was called only at line 98,
@@ -1944,18 +1944,18 @@ container without scipy/sympy/clarabel, would also record a degraded environment
 block as corpus provenance (measured: those three are DROPPED and mpmath is
 downgraded 1.3.0 -> 1.4.1). I did not attribute each count individually; only
 established that the bulk cannot be this branch's.</p>
-<h2>Sibling review (#5772, #5774, #5775) — three corrections and one new finding</h2>
+<h2>Sibling review (<a href="https://github.com/litlfred/qou/issues/5772">#5772</a>, <a href="https://github.com/litlfred/qou/issues/5774">#5774</a>, <a href="https://github.com/litlfred/qou/issues/5775">#5775</a>) — three corrections and one new finding</h2>
 <h3>NEW: main's raw-float64 audit witness was stale in the UNDERSTATING direction</h3>
 <p>Found while answering a sibling's warning that this branch might commit a
 regenerated audit witness carrying a degraded environment block. It does not,
 and the reason turned out to be more interesting than the warning.</p>
-<p><code>computations/witness-raw-float64-audit.witness.json</code> on <code>origin/main</code> records</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> on <code>origin/main</code> records</p>
 <pre><code>dirty_witnesses: 1288    total_fields: 258324
 </code></pre>
 <p>while the live audit on that same tree reports <strong>1293 / 258420, NEW 5</strong>. The
 difference is exactly the five files and 96 fields drained here (1293-5=1288,
 258420-96=258324). So the committed witness was already recording the DRAINED
-state while the tree was undrained — last written by PR #5745, whereas the five
+state while the tree was undrained — last written by <a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>, whereas the five
 dirty witnesses date from 2026-08-09.</p>
 <p><strong>Consequence: anyone reading that witness instead of running the audit would
 have concluded the ratchet was clean.</strong> A stale witness that overstates a
@@ -1980,7 +1980,7 @@ documented. Either way, converting the builder IN PLACE would break the numpy
 dtype handling this comment protects, so a separate function returning
 <code>mp.matrix</code> rather than <code>np.ndarray</code> sidesteps it entirely.</p>
 <h3>CORRECTED: "642x slower" is MATMUL, not construction — and my adoption advice was too broad</h3>
-<p>A sibling cited <code>qou-d8gq</code>'s 642x figure as the cost of going mpf. That number
+<p>A sibling cited <a href="../qou-d8gq/"><code>qou-d8gq</code></a>'s 642x figure as the cost of going mpf. That number
 is for mpf <strong>matrix multiplication</strong> at dim=162. This bean's builder only
 CONSTRUCTS. Measured here, construction vs the float64 builder:</p>
 <pre><code>dim  16   0.7x      dim  35  21.5x
@@ -1988,7 +1988,7 @@ dim 162   9.8x      dim 168  32.4x
 </code></pre>
 <p>So ~10-30x for construction, not 642x. The two costs are separate and both are
 real: a consumer that constructs and then multiplies large matrices still
-inherits the matmul cost, which is the trade <code>qou-d8gq</code> measured.</p>
+inherits the matmul cost, which is the trade <a href="../qou-d8gq/"><code>qou-d8gq</code></a> measured.</p>
 <p><strong>My "the other 63 can adopt it incrementally" was therefore too broad.</strong> It is
 right for small dims — the deuteron use is dim &#x3C;= 16, where the cost is nil —
 and needs the matmul trade weighed for anything at dim ~162+. Restated in the
@@ -2003,11 +2003,11 @@ PR rather than left standing.</p>
 different sets. Stating which definition is in use rather than adopting or
 dismissing the other number.</p>
 <h3>Not counted as drains</h3>
-<p>Per #5775, <code>gram-norm-binding-probe.witness.json</code> is ratchet-NEUTRAL (248
+<p>Per <a href="https://github.com/litlfred/qou/issues/5775">#5775</a>, <code>gram-norm-binding-probe.witness.json</code> is ratchet-NEUTRAL (248
 against a 248 baseline, REGRESSED 0), not a drain. It was never in this bean's
 five and is not counted here.</p>
 <h2>✅ WIRED — closing (verified 2026-09-05)</h2>
-<p><code>scripts/precision-gates.sh:73</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L73"><code>scripts/precision-gates.sh:73</code></a>:</p>
 <pre><code>"import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes"
 </code></pre>
 <p>Blocking (<code>yes|yes</code>), not advisory. Confirmed by <em>execution</em> rather than by
@@ -2015,12 +2015,12 @@ grep alone: three separate <code>precision-gates.sh</code> runs today — on thi
 detached <code>origin/main</code>, and after a <code>computations/</code> edit — all printed
 <strong><code>import-time dps ratchet</code></strong> in the <code>RED:</code> line, so the gate is not merely
 listed, it fires. The bean's core claim ("<strong>not</strong> in the <code>GATES</code> array … gate
-silent") no longer holds. <code>scripts/precision-gates.sh:43</code> also now carries a
+silent") no longer holds. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L43"><code>scripts/precision-gates.sh:43</code></a> also now carries a
 comment about this audit's history.</p>
 <p>The bean's own snapshot listed <strong>eight</strong> gates; the array is larger now, and
 today's runs report <strong>nine blocking plus four advisory</strong>.</p>
 <p><strong>Date, hedged deliberately.</strong> <code>git log -S "mpf_import_time_dps_audit"</code> on that
-file attributes the change to <code>78c74bc5ed</code> (2026-08-29) — but <code>-S</code> returned
+file attributes the change to <a href="https://github.com/litlfred/qou/commit/78c74bc5ed"><code>78c74bc5ed</code></a> (2026-08-29) — but <code>-S</code> returned
 that <em>same</em> commit for an unrelated change to
 <code>frobenius-hopf-substrate.md</code> earlier today, whose subject is about an anchor
 digit count. That is the signature of a large sweep commit absorbing many
@@ -2034,16 +2034,16 @@ re-run <code>computations/mpf_import_time_dps_audit.py --strict</code> for a cur
 rather than quoting these.</p>
 <p>Closing on the wiring claim, which is what the bean is titled for.</p>
 <hr>
-<p>Found by <code>scripts/bean-staleness-triage.py</code>, which ranked this bean <strong>first of
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a>, which ranked this bean <strong>first of
 263</strong> — 85 commits touching its 22 named paths since its own <code>updated_at</code>. It is
 the first already-answered bean this session located by ranking rather than by
 the owner-gate criterion, which is the validation that ranking needed.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -2052,18 +2052,18 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8349, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-15: "beans: close qou-s41x; record post-merge state on qou-j6gb"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8349">#8349</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-15: "beans: close <a href="../qou-s41x/">qou-s41x</a>; record post-merge state on <a href="./">qou-j6gb</a>"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22 — CLOSED: wired, and its own done-condition (literal count 0) is met on main (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p>The 2026-09-08 reopen was right at the time: line 168 says "Bean stays open with status in-progress until the <code>literal</code> count reaches 0". That condition is now measured, not assumed:</p>
 <ul>
-<li>Wiring: <code>scripts/precision-gates.sh:73</code> lists <code>import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes</code> (blocking).</li>
+<li>Wiring: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L73"><code>scripts/precision-gates.sh:73</code></a> lists <code>import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes</code> (blocking).</li>
 <li>Re-run today: <code>python3 computations/mpf_import_time_dps_audit.py --strict</code> exits <strong>0</strong>: <code>proven lossy (literal arg): 0</code>, <code>position-risky (expr arg): 20</code> across 11 files (was 288 / 185 / 91 on 2026-08-25). The witness it rewrote was restored; nothing committed.</li>
 </ul>
-<p>The 20 <code>expr</code> findings are "not statically provable" by the audit's own wording and are not this bean's done-condition. Not one of the six reds PR #9105 is fixing.</p>
+<p>The 20 <code>expr</code> findings are "not statically provable" by the audit's own wording and are not this bean's done-condition. Not one of the six reds <a href="https://github.com/litlfred/qou/pull/9105">PR #9105</a> is fixing.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T17:34:25Z">2026-08-24 17:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:42Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The source</h2>
-<p><code>library/2018sorus020/</code> — Léo Bénard, <em>Reidemeister torsion on character
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/library/2018sorus020"><code>library/2018sorus020/</code></a> — Léo Bénard, <em>Reidemeister torsion on character
 varieties</em> (HAL tel-02108892, 110 pp, 78 sections). <strong>Ingested and UNCITED.</strong> It
-is rank <strong>3</strong> in <code>docs/audits/2026-08-15-library-uncited-triage.md</code> (score 521.1,
+is rank <strong>3</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-library-uncited-triage.md"><code>docs/audits/2026-08-15-library-uncited-triage.md</code></a> (score 521.1,
 92 extracted candidates) — the highest-scoring uncited source in the library.</p>
 <p>Sections that carry the machinery:</p>
 <ul>
@@ -1262,23 +1262,23 @@ central count has the same SHAPE as a quantity this thesis computes, and the
 corpus currently has no derivation of it. Whether the shapes connect is the
 open question, and answering "no" would be a real result too.</p>
 <h2>The adjacent rung it may actually serve first</h2>
-<p><code>qou-m3ad</code> (in-progress, high) reframed Route C's M3 from "build a CoHA" to
+<p><a href="../qou-m3ad/"><code>qou-m3ad</code></a> (in-progress, high) reframed Route C's M3 from "build a CoHA" to
 "derive the index set Omega", and landed <code>QOU/QBeta/AdjointIndexSetM3.lean</code>
 sorry-free with <strong>H_Ad, the sl_2 adjoint, as the knot-independent core</strong>. That
 is the same <code>Ad</code> representation Bénard's §2.1 computes cohomology of, for knot
-complements including 4_1 — one of the two certified-DT knots (<code>qou-rtec</code>).</p>
-<p>Coordinate with <code>qou-m3ad</code> before touching this; per AGENTS.md an open-outcome
+complements including 4_1 — one of the two certified-DT knots (<a href="../qou-rtec/"><code>qou-rtec</code></a>).</p>
+<p>Coordinate with <a href="../qou-m3ad/"><code>qou-m3ad</code></a> before touching this; per AGENTS.md an open-outcome
 research overlap is permitted but must declare its distinct angle.</p>
 <p>Also worth noting from the same triage table: rank 4 is
 <code>arxiv-1601.02479v5</code> <em>Cohomological Donaldson-Thomas theory of a quiver with
 potential</em>, and rank 7 <code>arxiv-1511.00400v2</code> <em>Reidemeister torsion, hyperbolic
-three-manifolds, and character varieties</em> — both uncited. <code>qou-rtec</code>'s D1 rung
+three-manifolds, and character varieties</em> — both uncited. <a href="../qou-rtec/"><code>qou-rtec</code></a>'s D1 rung
 is literally "construct the (Q,W)". The three top-ranked uncited sources are
 the three things the open arcs need; that is worth someone's attention
 independent of this bean.</p>
-<h2>2026-08-24 — the meeting point with qou-m3ad, and why it may be nothing</h2>
+<h2>2026-08-24 — the meeting point with <a href="../qou-m3ad/">qou-m3ad</a>, and why it may be nothing</h2>
 <p>Located the actual statement rather than inferring it from section titles.
-<code>library/2018sorus020/sections/sec-029-212-computation-of-the-twisted-cohomology.md</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/library/2018sorus020/sections/sec-029-212-computation-of-the-twisted-cohomology.md"><code>library/2018sorus020/sections/sec-029-212-computation-of-the-twisted-cohomology.md</code></a>,
 <strong>Proposition 2.1.5</strong>, quoted from the text:</p>
 <blockquote>
 <p>Let rho : pi_1(M) -> SL_2(k(X-bar)) be the tautological representation, then
@@ -1292,7 +1292,7 @@ SL_2(C) representation. Proof route: dim Omega_{k(X-bar)}/k = dim X-bar plus
 Universal Coefficients gives dim H^1 = 1; chi(M) = 0 then gives dim H^2 = 1; the
 explicit H^2 isomorphism comes from the <strong>long exact sequence of the pair
 (M, dM)</strong>.</p>
-<h3>Why this is worth handing to qou-m3ad</h3>
+<h3>Why this is worth handing to <a href="../qou-m3ad/">qou-m3ad</a></h3>
 <p>m3ad's own text gives its mechanism as: <em>"in complex Chern-Simons the Borel
 singularities are differences of complex volumes of flat connections, and the
 deformation theory of a flat connection is governed by H^1(M, Ad rho) — the
@@ -1393,10 +1393,10 @@ hypotheses.</p>
 <p>Citation key is ready: <code>benard2018</code> in <code>content/schema/references.ts</code> (docId
 <code>2018sorus020</code>). No references.ts work needed — \cite{benard2018} plus "Prop 2.1.5"
 and its hypotheses is the whole edit, in whichever file carries the mechanism
-sentence. NOT done here: <code>qou-m3ad</code> is in-progress and owned by a sibling, and a
+sentence. NOT done here: <a href="../qou-m3ad/"><code>qou-m3ad</code></a> is in-progress and owned by a sibling, and a
 citation is not worth stepping on a live claim for.</p>
 <ul>
-<li>Round 82 (<code>lane-e667</code>): Formalized <code>qou-71ma</code>, <code>qou-n226</code>, <code>qou-oilr</code>, <code>qou-omuz</code>, <code>qou-wxmm</code> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>84401456f07c58b1279d96f566c292313ce4c028</code> -> <code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <code>litlfred/qou#8441</code> (<code>status: in-progress</code>).</li>
+<li>Round 82 (<code>lane-e667</code>): Formalized <a href="../qou-71ma/"><code>qou-71ma</code></a>, <a href="../qou-n226/"><code>qou-n226</code></a>, <a href="./"><code>qou-oilr</code></a>, <a href="../qou-omuz/"><code>qou-omuz</code></a>, <a href="../qou-wxmm/"><code>qou-wxmm</code></a> in <code>QOU.Foundations.ValuationGradeSelectionUpperHalfPlaneNonDegeneracyTwistedPairCohomologyDimensionLaurentRingUnitDivisionLinearDualityCertificate</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/84401456f07c58b1279d96f566c292313ce4c028"><code>84401456f07c58b1279d96f566c292313ce4c028</code></a> -> <a href="https://github.com/litlfred/qou/commit/0c9aa2b99fc76a7fc726e889fc36119e8f63d65c"><code>0c9aa2b99fc76a7fc726e889fc36119e8f63d65c</code></a>, <code>scriptHash=f07174204f482f7a01972e149c17324ec39a978434a088c3f7d45077e7857c97</code>) in PR <a href="https://github.com/litlfred/qou/issues/8441"><code>litlfred/qou#8441</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

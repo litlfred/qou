@@ -1216,11 +1216,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Result</h2>
-<p><strong>The proposed exclusion route in <code>qou-zy94</code> cannot succeed.</strong> Two independent
+<p><strong>The proposed exclusion route in <a href="../qou-zy94/"><code>qou-zy94</code></a> cannot succeed.</strong> Two independent
 reasons; the first is decisive and the second is a direct refutation of the
 hypothesis as stated.</p>
 <h3>1. Definitional — the class is convexity restated</h3>
-<p><code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code> (9 declarations, sorry-free,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ConcaveDeficitNonExclusion.lean"><code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code></a> (9 declarations, sorry-free,
 <code>lean</code>-direct exit 0, <code>#print axioms</code> = <code>[propext, Classical.choice, Quot.sound]</code>
 on all nine, generic <code>[Field R] [LinearOrder R] [IsStrictOrderedRing R]</code>).</p>
 <p>Subtracting the data from a line negates every secant slope
@@ -1236,7 +1236,7 @@ the largest secant slope.</li>
 of <code>c</code> — not a lucky witness. <code>concaveDeficit_class_not_excludable</code> states it in
 the form the follow-up needs: class membership <em>follows from</em> the convexity the
 same three points establish, so no three-point test can rule the class out.</p>
-<p>Numerically (<code>computations/probes/concave_deficit_non_exclusion_probe.py</code>, 5/5,
+<p>Numerically (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/concave_deficit_non_exclusion_probe.py"><code>computations/probes/concave_deficit_non_exclusion_probe.py</code></a>, 5/5,
 exact <code>Fraction</code>): <code>det3(x, ψ, Φ)</code> — the very filter <code>AggregatorFamilyExclusions</code>
 uses — is <strong>exactly 0</strong> for every data-derived <code>ψ</code>, at <code>c ∈ {6.731918, 7, 8, 10, 1000}</code>. The column is by construction a combination of the other two.</p>
 <h3>2. Analytic — the monotone-exponent hypothesis is false on the class</h3>
@@ -1258,14 +1258,14 @@ structure</strong>, and they all still stand. Do not read this as reopening them
 <li>The exponential member carries <strong>three</strong> parameters on three points — the same
 underdetermined regime the sibling probe's SEMF caveat describes. Exhibiting it
 refutes the monotonicity hypothesis; it is <strong>not</strong> evidence that it fits.</li>
-<li>Three points are three points. The standing recommendation in <code>qou-82mc</code> /
-<code>qou-zy94</code> — extend the grid past <code>A = 4</code> with a <strong>derived</strong> bond set — is
+<li>Three points are three points. The standing recommendation in <a href="../qou-82mc/"><code>qou-82mc</code></a> /
+<a href="../qou-zy94/"><code>qou-zy94</code></a> — extend the grid past <code>A = 4</code> with a <strong>derived</strong> bond set — is
 what would change any of this, and this result raises its priority: it is now
 the only thing that can make the class testable at all.</li>
 </ul>
 <h2>Related</h2>
-<p><code>qou-zy94</code> (the two zero-fit filters and the proposed follow-up), <code>qou-82mc</code>
-(the convexity dichotomy), <code>qou-brng</code> (linking-vs-self-energy amplitude).</p>
+<p><a href="../qou-zy94/"><code>qou-zy94</code></a> (the two zero-fit filters and the proposed follow-up), <a href="../qou-82mc/"><code>qou-82mc</code></a>
+(the convexity dichotomy), <a href="../qou-brng/"><code>qou-brng</code></a> (linking-vs-self-energy amplitude).</p>
 <h2>🛑 CORRECTION to my own "What this does NOT establish" above — extending the grid does NOT make the class testable</h2>
 <p>The last bullet above reads: <em>"Three points are three points … extend the grid past
 <code>A = 4</code> … is what would change any of this, and this result raises its priority: it
@@ -1279,7 +1279,7 @@ slopes of <code>c·x − f</code> are <code>c − s_j</code> on a grid of <stron
 <p><strong>So no amount of extra data can exclude the class.</strong> It was never testable at any
 <code>n</code>, because membership is discrete convexity plus a bounded-slope condition, which
 is what the data itself establishes.</p>
-<p>What a fourth point <strong>does</strong> buy is real and unchanged from <code>qou-82mc</code> / <code>qou-zy94</code>:
+<p>What a fourth point <strong>does</strong> buy is real and unchanged from <a href="../qou-82mc/"><code>qou-82mc</code></a> / <a href="../qou-zy94/"><code>qou-zy94</code></a>:
 testing <strong>fixed</strong> shapes with more residuals, and locating the convex→concave turn
 that saturation requires and that three interior points provably cannot see. Those
 remain worth doing. They are just not a route to this class.</p>

@@ -1226,8 +1226,8 @@ migration sweep merely ran a producer nothing had run in a while, which is the
 third time this arc that a sweep surfaced a long-standing break rather than
 creating one. Verified: <code>origin/main</code>'s copy of the witness has no
 <code>gram_inverse</code> either.</p>
-<p>Introduced by <code>be59f01376</code> — <em>"gram-matrix-dual emits the quotient inverse,
-and the radical exactly"</em> (<code>qou-m7py</code>).</p>
+<p>Introduced by <a href="https://github.com/litlfred/qou/commit/be59f01376"><code>be59f01376</code></a> — <em>"gram-matrix-dual emits the quotient inverse,
+and the radical exactly"</em> (<a href="../qou-m7py/"><code>qou-m7py</code></a>).</p>
 <h2>Why this is NOT a rename, and why I did not just swap the key</h2>
 <p>The obvious fix is <code>gram_inverse</code> → <code>gram_quotient_inverse</code>. Both are 6×6, so
 the shape assertion at line 95 would pass and the producer would run. <strong>That
@@ -1238,7 +1238,7 @@ radical_is_sign_representation  True
 </code></pre>
 <p>A true inverse does not exist. Whatever the old <code>gram_inverse</code> held was an
 inverse of a singular matrix — i.e. dominated by the near-zero eigenvalue —
-so <code>be59f01376</code> is a <strong>correctness fix</strong>, not a refactor. The quotient inverse
+so <a href="https://github.com/litlfred/qou/commit/be59f01376"><code>be59f01376</code></a> is a <strong>correctness fix</strong>, not a refactor. The quotient inverse
 is a genuinely different object: the inverse on the quotient by the radical.</p>
 <p>The consumer uses it at line 197 as</p>
 <pre><code>G_inv_A = GRAM_INV[np.ix_(A, A)]     # G^{-1}|_{A*}
@@ -1255,7 +1255,7 @@ amplified-noise direction and the new object legitimately has nothing to
 say there — the consumer needs a decision about what <code>G^{-1}|_{A*}</code> should
 mean, not a key rename.</li>
 </ul>
-<p>That is a question about <code>qou-m7py</code>'s intent, so it belongs to whoever owns
+<p>That is a question about <a href="../qou-m7py/"><code>qou-m7py</code></a>'s intent, so it belongs to whoever owns
 that change rather than to a passing migration sweep.</p>
 <h2>Meanwhile</h2>
 <p>The producer stays failed in the sweep journal with this reason recorded,
@@ -1282,7 +1282,7 @@ left it alone.</p>
 <p>What the consumer needs is a decision about what <code>G^{-1}|_{A*}</code> should mean
 when <code>G</code> is singular in a direction that meets every coordinate — quotient
 inverse, pseudo-inverse, or a restriction that excises the sign
-representation first. That is a question for <code>qou-m7py</code>, and it now has a
+representation first. That is a question for <a href="../qou-m7py/"><code>qou-m7py</code></a>, and it now has a
 measurement attached instead of a conditional.</p>
 <h2>RESOLVED 2026-08-22 — the deciding question was "how is it used?", and the answer collapses the choice</h2>
 <p>The bean left three candidate meanings for <code>G^{-1}|_{A*}</code> — quotient inverse,
@@ -1304,7 +1304,7 @@ meaning of <code>G^{-1}</code> for singular <code>G</code>.</p>
 my first pseudo-inverse used a cutoff of <code>1e-20 * max|λ|</code>, which does <strong>not</strong>
 drop <code>8.898e-17</code>. Dividing by it gave a matrix of scale <code>2.5e15</code> — which is
 exactly what the old <code>gram_inverse</code> was: an inverse of a singular matrix,
-dominated by the near-null direction. <code>be59f01376</code> was a correctness fix, and
+dominated by the near-null direction. <a href="https://github.com/litlfred/qou/commit/be59f01376"><code>be59f01376</code></a> was a correctness fix, and
 this is what it fixed.</p>
 <h3>2. The consumer uses it in a ratio, so scale cannot matter</h3>
 <pre><code class="language-python">u_A     = y_star[A]
@@ -1338,7 +1338,7 @@ above was done independently in <code>mpmath</code> at 50 dps rather than by run
 producer. Someone with the environment should run it and confirm <code>g_A</code> before
 treating the witness as current.</p>
 <hr>
-<h2>2026-08-22 (later, from #5417) — I reached the opposite conclusion, and the resolution above is right</h2>
+<h2>2026-08-22 (later, from <a href="https://github.com/litlfred/qou/issues/5417">#5417</a>) — I reached the opposite conclusion, and the resolution above is right</h2>
 <p>Working this bean from a compute branch, I measured the same radical fact and drew a stronger conclusion than it supports. Recording the disagreement and its resolution, because the measurement is worth keeping and the conclusion is not.</p>
 <p><strong>What I measured</strong> (50 dps, <a href="../computations/probes/axial_observable_is_the_gram_radical_probe.py"><code>axial_observable_is_the_gram_radical_probe.py</code></a>): the trivial character is orthogonal to the radical (<code>|cos| = 2.95e-51</code>) and the <strong>sign character IS the radical</strong> (<code>|cos| = 1.0</code>, exactly — they coincide by construction). I concluded the axial pairing "has no value" and that the <code>KeyError</code> was the corpus correctly refusing to compute it.</p>
 <p><strong>Why that does not follow.</strong> The resolution above asked the question I skipped — <em>how is the value used?</em> — and the answer is that it enters a <strong>ratio</strong> with the same <code>u_A</code> and the same restricted matrix top and bottom, so the scale cancels exactly and <code>g_A</code> depends on it only through the direction of <code>u_Aᵀ M|_A</code>. The ambiguity I identified is real <em>for the pairing in isolation</em>; it does not reach the quantity the consumer computes. The resolution says so explicitly — the full-support argument is <em>"correct"</em> but <em>"does not block the fix"</em> — and that is the better reading.</p>

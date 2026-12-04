@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>State</h2>
-<p>Found while rebasing #5051 (f64-integrator carve-out) onto main. NOT caused
+<p>Found while rebasing <a href="https://github.com/litlfred/qou/issues/5051">#5051</a> (f64-integrator carve-out) onto main. NOT caused
 by that PR — these landed on main from q-NS work in the interim, and they
-are different probes from the three #5051 carves out.</p>
+are different probes from the three <a href="https://github.com/litlfred/qou/issues/5051">#5051</a> carves out.</p>
 <pre><code>22 fields  computations/qns-nonlocal-transfer-probe.witness.json
 12 fields  computations/qns-amplitude-step-probe.witness.json
 12 fields  computations/qns-dissipation-scale-probe.witness.json
@@ -1228,7 +1228,7 @@ are different probes from the three #5051 carves out.</p>
 qns_amplitude_step_probe.py:33      "Precision tier: float64 RK2 with adaptive CFL"
 qns_dissipation_scale_probe.py:45   "Precision tier: float64 RK2 adaptive CFL (same integrator as SF6)"
 </code></pre>
-<p>Same class as the three #5051 carves out. The integrator IS the source, so
+<p>Same class as the three <a href="https://github.com/litlfred/qou/issues/5051">#5051</a> carves out. The integrator IS the source, so
 "carry mpmath.mpf from the source" has nothing to act on.</p>
 <h2>Why I did NOT just add the line</h2>
 <p>One line each would clear it:</p>
@@ -1238,7 +1238,7 @@ qns_dissipation_scale_probe.py:45   "Precision tier: float64 RK2 adaptive CFL (s
 <ol>
 <li><strong>The declaration is supposed to be the AUTHOR's claim on the record</strong>,
 not something the auditor infers on their behalf — that is the whole
-design of the #5051 carve-out. These probes belong to active q-NS work
+design of the <a href="https://github.com/litlfred/qou/issues/5051">#5051</a> carve-out. These probes belong to active q-NS work
 that merged hours ago; their author should opt in.</li>
 <li><strong>Widening a carve-out to turn a number green is the abuse the design
 guards against</strong>, regardless of how defensible each individual case
@@ -1250,9 +1250,9 @@ else, the gate stops meaning anything.</li>
 re-run them. If they say the tier is wrong for any of the three, that one
 needs a producer fix instead — do NOT baseline it.</p>
 <p>Also still open and unrelated: <code>rho-k-co-casimir-extended</code> REGRESSED 3 -> 4
-on <code>compute_wall_sec</code>; diagnosed in #5051 as a stale witness (the producer
+on <code>compute_wall_sec</code>; diagnosed in <a href="https://github.com/litlfred/qou/issues/5051">#5051</a> as a stale witness (the producer
 already emits the formatted value), heals on its next legitimate run.</p>
-<h2>RESOLVED by PR #5080 (the q-NS author, ~40 min after this bean opened)</h2>
+<h2>RESOLVED by <a href="https://github.com/litlfred/qou/pull/5080">PR #5080</a> (the q-NS author, ~40 min after this bean opened)</h2>
 <p>All three declared, and done the way that holds up: the <code>precision_tier</code>
 marker was added to the <strong>producer</strong>, and the witnesses were <strong>re-run</strong>
 rather than hand-edited — <code>scriptHash</code> moved and <code>scriptCommitSha</code> went

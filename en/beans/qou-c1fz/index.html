@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T15:10:19Z">2026-10-04 15:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:16Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Extracted 2026-10-04 from the prose of session log <code>qou-vyvt</code> (work had no bean).</p>
-<h2>2026-11-16 — verification assertion &#x26; dataset diagnostics wired (PR #8146)</h2>
-<p>Added <code>cal3_q_beta_dataset_diagnostics()</code> and <code>assert_cal3_q_beta_dataset_consistent()</code> (plus <code>__main__</code> self-test and <code>M_N_MINUS_P_MEV</code> exports in <code>__all__</code>/<code>summary()</code>) in <code>computations/codata_2022_source.py</code> (and synced <code>qou-mass/src/qou_mass/_internal/codata_2022_source.py</code>):</p>
+<p>Extracted 2026-10-04 from the prose of session log <a href="../qou-vyvt/"><code>qou-vyvt</code></a> (work had no bean).</p>
+<h2>2026-11-16 — verification assertion &#x26; dataset diagnostics wired (<a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a>)</h2>
+<p>Added <code>cal3_q_beta_dataset_diagnostics()</code> and <code>assert_cal3_q_beta_dataset_consistent()</code> (plus <code>__main__</code> self-test and <code>M_N_MINUS_P_MEV</code> exports in <code>__all__</code>/<code>summary()</code>) in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_2022_source.py"><code>computations/codata_2022_source.py</code></a> (and synced <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/codata_2022_source.py"><code>qou-mass/src/qou_mass/_internal/codata_2022_source.py</code></a>):</p>
 <ul>
 <li><strong>Option 1 (AME-2020, current default):</strong> <code>Q_BETA_MEV_AME = 0.78233341(61)</code> MeV (sourced by <code>build_cal_3_q_beta_witness.py</code> -> <code>cal-3-q-beta.witness.json</code> -> <code>codata_constants.Q_BETA_MEV</code>).</li>
 <li><strong>Option 2 (CODATA-2022 registry):</strong> <code>Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV = M_N_MINUS_P_MEV - M_E_MEV = 0.78233355931(38)</code> MeV (internal identity verified to <code>&#x3C; 1e-11</code> MeV).</li>
 <li><strong>Dataset separation:</strong> <code>+1.4931e-7</code> MeV (<code>+190.85 ppb</code>), <code>0.207σ</code> combined (<code>sqrt(0.61² + 0.38²) × 1e-6</code> MeV).</li>
-<li>Kept at <code>status: in-progress</code> (<code>needs-owner</code>) with default unchanged on AME-2020 pending owner dataset decision (<code>docs/audits/2026-09-08-qbeta-bar-odd-qq-coefficient-leg.md</code> §5). PR #8146 (<code>5c6c5fb610a38f0405e9d280b16b0999a8124c8f</code>).</li>
+<li>Kept at <code>status: in-progress</code> (<code>needs-owner</code>) with default unchanged on AME-2020 pending owner dataset decision (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-qbeta-bar-odd-qq-coefficient-leg.md"><code>docs/audits/2026-09-08-qbeta-bar-odd-qq-coefficient-leg.md</code></a> §5). <a href="https://github.com/litlfred/qou/pull/8146">PR #8146</a> (<a href="https://github.com/litlfred/qou/commit/5c6c5fb610a38f0405e9d280b16b0999a8124c8f"><code>5c6c5fb610a38f0405e9d280b16b0999a8124c8f</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

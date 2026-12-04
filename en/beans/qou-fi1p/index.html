@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T10:54:22Z">2026-09-13 10:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:31Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1245,7 +1245,7 @@ model's entire 3H/3He mirror split.</strong></p>
 (convention C, no writhe). So the two numbers it quotes use <em>different</em>
 formulas, which its own text says ("under D <strong>with</strong> the derived writhe term
 wired") -- that part is consistent and is not the defect.</li>
-<li>Bean <code>qou-0pzi</code>'s table (<code>B_pp = +2.5416</code>, <code>B_nn = +3.3069</code>) independently
+<li>Bean <a href="../qou-0pzi/"><code>qou-0pzi</code></a>'s table (<code>B_pp = +2.5416</code>, <code>B_nn = +3.3069</code>) independently
 carries the SAME sign as <code>InterfaceScalar</code>: <code>alpha*L_pp = 2.0507</code> and
 <code>alpha*L_nn = 3.7978</code> from the bare factors, and their B's sit at
 <code>+0.4909</code> and <code>-0.4909</code> off those -- exactly <code>alpha*(1/2)*|log(1-h)| = 0.49075</code>, i.e. <code>mu_pp = z*(1-h)^(+1/2)</code>, <code>mu_nn = (z-h)*(1-h)^(-1/2)</code>.</li>
@@ -1261,7 +1261,7 @@ the term vanishes exactly at <code>t = 1/2</code>.</p>
 get the pp / nn bonds, where the term is <code>+-(1/2)log(1-h) = -+0.11724</code>.</p>
 <p><strong>And I am the one who opened that door.</strong> The only consumer of
 <code>DeuteronKernel</code> outside its own file is <code>QOU/Hecke/BondLetterIdentification</code>
-(this session, PR #7285), whose <code>tr_bond_interp</code> spans the whole interpolation
+(this session, <a href="https://github.com/litlfred/qou/pull/7285">PR #7285</a>), whose <code>tr_bond_interp</code> spans the whole interpolation
 family <em>including</em> the endpoints. Recording it now rather than after someone
 takes the obvious next step.</p>
 <h2>Also established on the way (and it corrects an inference of mine)</h2>
@@ -1277,7 +1277,7 @@ normalisation, and the <code>tr_bondWord</code> product theorem is confirmed aga
 <code>alpha*(L_nn - L_pp) = 1.74707324 MeV</code> -- a third value, distinct from both
 quoted numbers, because it is the un-normalised one.</p>
 <p>🛑 <strong>Retracting my own intermediate inference:</strong> I first concluded from
-<code>qou-0pzi</code>'s B table that the production trace carries <code>(1-h)^(1/2)</code>. It does
+<a href="../qou-0pzi/"><code>qou-0pzi</code></a>'s B table that the production trace carries <code>(1-h)^(1/2)</code>. It does
 not -- the live trace above has no such factor. Those B values carry it
 <em>downstream</em> of <code>tr_m_atom_zn</code>. The table was right; my attribution of it to
 the trace path was wrong.</p>
@@ -1287,16 +1287,16 @@ another arc's call: it is not a precision fix and not corpus-derived in the
 ASK-BEFORE-CHANGING sense (two carriers say one thing, one says another --
 that is a disagreement to adjudicate, not an artifact to point at), and it
 would move <code>BSymDeuteron</code> and <code>bondL_strictMono</code>. Reported, not touched.</p>
-<h2>Progress Update (PR #8219)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8219">PR #8219</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>ThermodynamicTemperatureAndRepinBound.lean</code>, <code>SiteVsBondVolumeFactorTwo.lean</code>, <code>TwoDimensionalInterfaceCollapseAndOrdering.lean</code>, <code>WritheSignOppositionEndpointSplit.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe (<code>computations/probes/kt_repin_octahedron_interface_writhe_probe.py</code>) and stamped witness (<code>computations/probes/kt-repin-octahedron-interface-writhe-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8219 (<code>ready: 0004396c02a14ba756cc43c66855073b0a08f82d</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8219">PR #8219</a> (<code>ready: 0004396c02a14ba756cc43c66855073b0a08f82d</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8219, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8219">#8219</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> both carriers compare <code>interfaceFactor</code> values for the old pp/nn/pn interface letters (γγ rescope), and <code>InterfaceScalar</code> also quotes a convention-C number. The writhe-sign disagreement is still a real Lean inconsistency to settle when the γγ word defines its bond letters. Not changed here.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> both carriers compare <code>interfaceFactor</code> values for the old pp/nn/pn interface letters (γγ rescope), and <code>InterfaceScalar</code> also quotes a convention-C number. The writhe-sign disagreement is still a real Lean inconsistency to settle when the γγ word defines its bond letters. Not changed here.</p>
 
 
 </section>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>qou_substrate.precision</code> was bumped on 2026-05-31 (PR #1595) from 50->60 output
+<p><code>qou_substrate.precision</code> was bumped on 2026-05-31 (<a href="https://github.com/litlfred/qou/pull/1595">PR #1595</a>) from 50->60 output
 and 65->70 compute. Most call sites never followed.</p>
 <p>A scan of the tree finds <strong>952</strong> explicit <code>mp.dps = N</code> / <code>workdps(N)</code> sites below
 the canonical <code>OUTPUT_DPS = 60</code>:</p>
@@ -1243,12 +1243,12 @@ green" move that <code>precision-gates.sh</code> explicitly warns against.</p>
 <p>A ratchet in the same style as the others — count sites below <code>OUTPUT_DPS</code>,
 baseline at today's 952, drain never grow — so the number is visible and cannot
 regress while the decision is pending.</p>
-<p>Found while fixing a hardcoded <code>60</code> in <code>tower_term_li2q</code> (bean qou-2tuv), which
+<p>Found while fixing a hardcoded <code>60</code> in <code>tower_term_li2q</code> (bean <a href="../qou-2tuv/">qou-2tuv</a>), which
 was itself the wrong constant: 60 is the <em>serialization</em> precision; compute
 wants <code>COMPUTE_DPS</code> = 70.</p>
-<h2>2026-09-08: duplicate qou-zo4i scrapped 2026-09-08 (byte-identical body, created 5 s after this one; audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7).</h2>
+<h2>2026-09-08: duplicate <a href="../qou-zo4i/">qou-zo4i</a> scrapped 2026-09-08 (byte-identical body, created 5 s after this one; audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7).</h2>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-fl9i</code> (work-plan reorganisation 2026-10-04). Evidence: same sub-canonical mp.dps sweep (838 vs 952 sites; yh08 is the zo4i twin that survived C7)
+<p>Duplicate of <a href="../qou-fl9i/"><code>qou-fl9i</code></a> (work-plan reorganisation 2026-10-04). Evidence: same sub-canonical mp.dps sweep (838 vs 952 sites; yh08 is the zo4i twin that survived C7)
 Content is untouched; only this work item is closed.</p>
 
 

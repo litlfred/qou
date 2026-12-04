@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T18:15:05Z">2026-09-07 18:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:47Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is measured</h2>
-<p><code>computations/delta-lambda-fr-identity-phase5c.witness.json</code> on <code>main</code> records values that a fresh run of its own producer does not reproduce. The disagreement is large — a factor of ~3.85 on the <code>y_λ</code>-weighted quantities — not a rounding difference.</p>
-<p><strong>The committed witness is self-stale</strong>, by the corpus's own definition: it records <code>witness.scriptHash 7f4542540f92</code>, the live producer hashes to <code>11711368bfb6</code>, and its <code>computedAt</code> is <code>2026-08-10T01:46:03Z</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/delta-lambda-fr-identity-phase5c.witness.json"><code>computations/delta-lambda-fr-identity-phase5c.witness.json</code></a> on <code>main</code> records values that a fresh run of its own producer does not reproduce. The disagreement is large — a factor of ~3.85 on the <code>y_λ</code>-weighted quantities — not a rounding difference.</p>
+<p><strong>The committed witness is self-stale</strong>, by the corpus's own definition: it records <code>witness.scriptHash 7f4542540f92</code>, the live producer hashes to <a href="https://github.com/litlfred/qou/commit/11711368bfb6"><code>11711368bfb6</code></a>, and its <code>computedAt</code> is <code>2026-08-10T01:46:03Z</code>.</p>
 <p><strong>The move splits cleanly along one line</strong>, and that split is the most useful thing here:</p>
 <table>
 <thead>
@@ -1268,19 +1268,19 @@ details.bb-more > .bb-log-list {
 <h2>What remains open</h2>
 <p>The cause is <strong>unidentified</strong>. Remaining candidates, none tested:</p>
 <ul>
-<li><code>atom_braid_word_3A</code> in <code>mass_at_3A_proper</code> — the braid word itself. Note that a braid-ordering hypothesis (<code>qou-hu1f</code>) was raised for the six-term isotope sweep earlier and <strong>refuted there</strong>; that says nothing about this producer.</li>
+<li><code>atom_braid_word_3A</code> in <code>mass_at_3A_proper</code> — the braid word itself. Note that a braid-ordering hypothesis (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) was raised for the six-term isotope sweep earlier and <strong>refuted there</strong>; that says nothing about this producer.</li>
 <li>The <code>(c, d, gen)</code> → <code>(sign, gen)</code> marshalling in <code>compute_tr_M_decomposition</code>.</li>
 <li><code>partitions_of</code>, or the <code>chi_lambdas_braid</code> batch path itself.</li>
 <li>Import-cone drift generally — the producer's source is only one input; see <code>witness_import_cone_staleness_audit.py</code>.</li>
 </ul>
-<p><strong>The usual archaeology cannot settle it here.</strong> This clone is shallow (see <code>qou-kfeg</code>): the boundary commit is credited with 45,567 files, so <code>git log -- &#x3C;path></code> and <code>git log -S</code> both return the boundary and nothing else. The question has to be answered by bisecting the producer's import cone against the current tree, not by reading history.</p>
+<p><strong>The usual archaeology cannot settle it here.</strong> This clone is shallow (see <a href="../qou-kfeg/"><code>qou-kfeg</code></a>): the boundary commit is credited with 45,567 files, so <code>git log -- &#x3C;path></code> and <code>git log -S</code> both return the boundary and nothing else. The question has to be answered by bisecting the producer's import cone against the current tree, not by reading history.</p>
 <h2>Status of the record</h2>
-<p>PR #7104 commits the <strong>fresh</strong> values, because they are what the current producer computes and because the same values arrive from both the f64 and the MPFR paths. That replaces an unexplained old number with a reproducible new one; it does not explain the old one. This bean holds the unexplained part.</p>
-<h2>Progress Update (2026-11-16, PR #8190)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/7104">PR #7104</a> commits the <strong>fresh</strong> values, because they are what the current producer computes and because the same values arrive from both the f64 and the MPFR paths. That replaces an unexplained old number with a reproducible new one; it does not explain the old one. This bean holds the unexplained part.</p>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8190">PR #8190</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/Float64EngineReachabilityAndGramInverse.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/float64_engine_reachability_and_gram_inverse_probe.py</code> and stamped witness <code>computations/probes/float64-engine-reachability-and-gram-inverse.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 2ed61761fb447e7b912df4f3ef73e8603236969a</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8190"><code>litlfred/qou#8190</code></a> (<a href="https://github.com/litlfred/qou/commit/345a3f9ff4ba913bb465b8884e861bfccde997ca"><code>345a3f9ff4ba913bb465b8884e861bfccde997ca</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

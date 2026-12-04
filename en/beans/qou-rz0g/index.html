@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T11:39:53Z">2026-08-16 11:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to <code>qou-cds2</code> (S2). Distinct from — check these before starting —
-<code>qou-emyt</code> (convention C is a producer-layer problem, 70 producers / 86
-witnesses), <code>qou-eea0</code> (the campaign that drained the bulk), <code>qou-cdh3</code> (the
+<p>Follow-up to <a href="../qou-cds2/"><code>qou-cds2</code></a> (S2). Distinct from — check these before starting —
+<a href="../qou-emyt/"><code>qou-emyt</code></a> (convention C is a producer-layer problem, 70 producers / 86
+witnesses), <a href="../qou-eea0/"><code>qou-eea0</code></a> (the campaign that drained the bulk), <a href="../qou-cdh3/"><code>qou-cdh3</code></a> (the
 14 structural + symbolic C witnesses that remain).</p>
 <h2>The question</h2>
 <p>Under convention C the Gram inverse <code>G_INV</code> was computed from a <strong>non-TL
@@ -1238,19 +1238,19 @@ has not been done. This bean exists to <em>scope</em> it, and the scoping is the
 whole deliverable — an agent that starts regenerating witnesses off this
 bean has skipped the point.</p>
 <h2>Why the existing C-witness beans do not cover it</h2>
-<p><code>qou-emyt</code> / <code>qou-eea0</code> / <code>qou-cdh3</code> key on <strong>convention-C markers</strong> — a C
+<p><a href="../qou-emyt/"><code>qou-emyt</code></a> / <a href="../qou-eea0/"><code>qou-eea0</code></a> / <a href="../qou-cdh3/"><code>qou-cdh3</code></a> key on <strong>convention-C markers</strong> — a C
 <code>z</code> value, a structural dead-block signature, a symbolic <code>√q</code> form. A
 witness that consumed <code>G_INV</code> need carry <strong>none</strong> of those: it can record a
 perfectly ordinary-looking derived number whose only C dependence is that
 <code>G_INV</code> was in its call chain. The existing detectors are value-keyed; this
 one has to be <strong>call-graph-keyed</strong>.</p>
-<p>Compare <code>qou-cdh2</code>, which measured the reach of the <code>pyhecke.gram.z</code> symbol
+<p>Compare <a href="../qou-cdh2/"><code>qou-cdh2</code></a>, which measured the reach of the <code>pyhecke.gram.z</code> symbol
 (13 re-exporters + 13 consumers). The same shape of audit is needed for
 <code>G_INV</code>, and it is a different symbol with a different reach.</p>
 <h2>What to do</h2>
 <ol>
 <li><strong>Enumerate the consumers of the C-era <code>G_INV</code>,</strong> not of <code>z</code> — module
-re-exports included. <code>qou-m7py</code> records that <code>gram.py</code> exported <code>G_INV</code>
+re-exports included. <a href="../qou-m7py/"><code>qou-m7py</code></a> records that <code>gram.py</code> exported <code>G_INV</code>
 <strong>at import</strong> into <code>constants.py</code>, <code>atom.py</code>, <code>molecular.py</code>, <code>sdp.py</code>
 and nine corpus consumers, so the reach is import-time and wide.
 Note <code>G_INV</code> no longer exists (<code>test_gram_values.py:169</code> asserts it must
@@ -1262,13 +1262,13 @@ and the witness stands; (b) the quantity pairs through the radical, so
 the recorded number is a different form's answer and the witness must be
 regenerated or retired; (c) undetermined — say so.</li>
 <li><strong>Report the survey before regenerating anything.</strong> A regeneration
-cascade launched off an unmeasured scope is exactly what <code>qou-cdh3</code>'s
+cascade launched off an unmeasured scope is exactly what <a href="../qou-cdh3/"><code>qou-cdh3</code></a>'s
 two gates exist to prevent.</li>
 </ol>
 <h2>Provenance</h2>
 <p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8359, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8359">#8359</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

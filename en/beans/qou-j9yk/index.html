@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:58:35Z">2026-08-21 15:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:59Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>WitnessBuilder.wrap_legacy</code> (<code>tools/qou-substrate/python/qou_substrate/witness.py:1069</code>)
+<p><code>WitnessBuilder.wrap_legacy</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L1069"><code>tools/qou-substrate/python/qou_substrate/witness.py:1069</code></a>)
 skips a payload <code>computation</code> key:</p>
 <pre><code class="language-python">elif key == "computation":
     # Filename already encodes this; skip to avoid duplicate
@@ -1242,13 +1242,13 @@ a key-set diff shows zero loss. Measured on
 through the same <code>continue</code>, which "silently DISCARDED them" for a producer
 writing checks as a payload literal. That was fixed by ADOPTING the value.
 <code>computation</code> was not.</p>
-<h2>Blast radius — why it was not fixed in PR #5373</h2>
-<p><code>tools/qou-substrate/</code> has 309 in-repo importers, and changing this branch
+<h2>Blast radius — why it was not fixed in <a href="https://github.com/litlfred/qou/pull/5373">PR #5373</a></h2>
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/tools/qou-substrate"><code>tools/qou-substrate/</code></a> has 309 in-repo importers, and changing this branch
 changes what <strong>every existing wrap_legacy witness</strong> emits for <code>computation</code>.
 That is a corpus-wide witness move, not a provenance fix, and does not belong
 on a PR whose subject is the completeness audit.</p>
-<h2>Worked around locally in #5373</h2>
-<p>The three <code>computations/probes/</code> producers migrated there rename the payload
+<h2>Worked around locally in <a href="https://github.com/litlfred/qou/issues/5373">#5373</a></h2>
+<p>The three <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> producers migrated there rename the payload
 key to <code>computation_method</code> so the author's text survives the wrap. Safe there
 because nothing reads them (1 py mention each, 0 content refs). That workaround
 is per-producer and does <strong>not</strong> generalise — the fix belongs in <code>witness.py</code>.</p>
@@ -1259,7 +1259,7 @@ the payload has no <code>computation</code>. Then audit whether any already-wrap
 witness lost text this way (grep for witnesses whose <code>computation</code> equals their
 own filename stem <em>and</em> whose producer's pre-wrap payload said otherwise).</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): Fixed in tools/qou-substrate/python/qou_substrate/witness.py:1838-1870: the wrap_legacy 'computation' branch now ADOPTS a value that is not the witness name/script stem and skips only the redundant case, with the measured rationale (188 keys: 146 name, 32 stem, 7 structured dicts) and a reference to the matching assertions fix (qou-l5zi).
+<p>Evidence (checked on main 84c93f9fc): Fixed in tools/qou-substrate/python/qou_substrate/witness.py:1838-1870: the wrap_legacy 'computation' branch now ADOPTS a value that is not the witness name/script stem and skips only the redundant case, with the measured rationale (188 keys: 146 name, 32 stem, 7 structured dicts) and a reference to the matching assertions fix (<a href="../qou-l5zi/">qou-l5zi</a>).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

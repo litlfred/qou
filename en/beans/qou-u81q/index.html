@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T21:59:36Z">2026-11-27 21:59 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T16:45:05Z">2026-11-29 16:45 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1228,7 +1228,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner picked 'Also Maass harmonics' (card, 2026-11-27). Done: exact discrete model (computations/probes/bring_discrete_harmonics_probe.py): vertex Laplacian 0,2,4,5,6,7 with S5 types; harmonic 1-cochains = 2 x std(x)sgn. Open: the true Maass spectrum by S5 type; reduces by Frobenius reciprocity to Maass forms on the triangle orbifolds B/H. Belongs in QOU/Transcendental/. No numerical eigenvalue may enter a proof.</p>
-<h2>2026-11-28 — PR #9855 (algebraic half done; analytic values stay open)</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/9855">PR #9855</a> (algebraic half done; analytic values stay open)</h2>
 <p>Lean, sorry-free: QOU/BringsSurface/BringHarmonicTypes.lean + QOU/Transcendental/BringsSurface/BringMaassTypes.lean.</p>
 <ul>
 <li>7 types exhaustive (column orthogonality + unique class-function expansion).</li>
@@ -1238,14 +1238,14 @@ details.bb-more > .bb-log-list {
 <li>H^1(Bring map) = 2 x std(x)sgn by Hopf trace (cellular, no RH).
 Open: the eigenvalues; reflection parity under S5 x C2; orbifold signatures of the 7 recovery quotients.</li>
 </ul>
-<h2>2026-11-28 — PR #9874: reflection parity under S5 x C2</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/9874">PR #9874</a>: reflection parity under S5 x C2</h2>
 <p>T = (2 4) is the unique map reflection; c = xT is free (no real points), so B/c is non-orientable with chi = -3. The triangle sides are (T, ST, AT); triv+/- = Neumann/Dirichlet, and sgn+/- are mixed. H^1 = [2,1,1,1]+ + [2,1,1,1]-. 14 types are exhaustive; recovery uses 7 orientable + 7 non-orientable quotients.
 Open: the eigenvalues only.</p>
-<h2>2026-11-28 — PR #9874 merged; PR #9877: typed spectral sunset</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/9874">PR #9874</a> merged; <a href="https://github.com/litlfred/qou/pull/9877">PR #9877</a>: typed spectral sunset</h2>
 <p>The triple selection table N for S5 types: 143/343 allowed, and the holomorphic cubic is forbidden. With parity, 572/2744 are allowed. The sunset on an energy-bounded cut over opaque labels equals the sum of partial sunsets over allowed typed triples (Transcendental/). The selection rule itself (invariance + Schur) is cited.</p>
-<h2>2026-11-28 — PR #9877 merged; PR #9885: S5 character table derived in Lean</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/9877">PR #9877</a> merged; <a href="https://github.com/litlfred/qou/pull/9885">PR #9885</a>: S5 character table derived in Lean</h2>
 <p>The 7 characters are built from fix1, fix2, Λ² and sign. They are proved orthonormal over all 120 perms, with sum dim^2 = 120 and the class sizes counted. derived_eq_table_everywhere: the cited table equals the derived one. The exhaustiveness now cites only standard theorems.</p>
-<h2>2026-11-28 PR #9924</h2>
+<h2>2026-11-28 <a href="https://github.com/litlfred/qou/pull/9924">PR #9924</a></h2>
 <p>Discrete sunset on the Bring vertex graph: spec {0,2^11,4^5,5^4,6^5,7^4}; selection rule exact; std+ std+ [3,2]+ allowed but zero; sum G^3 = 18364201/22680000. Orbifold signatures of the 38 quotients B/H, B/(H x c). Open: hyperbolic eigenvalues only.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

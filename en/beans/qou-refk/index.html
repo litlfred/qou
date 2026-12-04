@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:00:00Z">2026-08-08 09:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1238,7 +1238,7 @@ doc placeholders                   9 distinct,    13 uses   &#x3C;- [key], [prNN
 REAL unregistered bibliography    47 distinct,    83 uses   &#x3C;- THE DEFECT
 </code></pre>
 <p>3 of the 47 are already fixed (<code>garoufalidis2012</code>, <code>murakami2004</code>, <code>ghys2007</code> —
-all cited by files from PRs #4513/#4725, i.e. mine). 46 remain:</p>
+all cited by files from <a href="https://github.com/litlfred/qou/pull/4513">PRs #4513</a>/#4725, i.e. mine). 46 remain:</p>
 <pre><code>fulman2004stein                   8x   computations/deltalambda/wlambda_D_reduction_content_covariance.py
 sniady2006asymptotics             7x   computations/deltalambda/fl_kernel_sign_structure.py
 serre1977                         6x   folio/quantum-observable-universe/lean/QOU/Archimedean/CanonicalTitsIso.lean
@@ -1287,8 +1287,8 @@ silverman-1986                    1x   computations/alpha_em/alpha_em_b2_cm_weie
 mathas-1999                       1x   computations/alpha_em/alpha_em_b2_canonical_scale_ratio_probe.py
 </code></pre>
 <h2>Why this matters — it is the phantom-citation class, mechanised</h2>
-<p>Same shape as the <code>meridian_holonomy_boost</code> finding (#4513) and the detector gap
-raised on #4712: <strong>a citation that points at nothing looks exactly like a
+<p>Same shape as the <code>meridian_holonomy_boost</code> finding (<a href="https://github.com/litlfred/qou/issues/4513">#4513</a>) and the detector gap
+raised on <a href="https://github.com/litlfred/qou/issues/4712">#4712</a>: <strong>a citation that points at nothing looks exactly like a
 citation that points at something.</strong> A named key gets trusted and copied; a bare
 "see the literature" gets challenged. <code>fulman2004stein</code> is cited 8 times and
 <code>sniady2006asymptotics</code> 7 times, both entirely unbacked.</p>
@@ -1314,7 +1314,7 @@ explicit "not independently verified" notes for that reason. Either verify
 against a reachable source or carry the caveat.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10201 (<code>check-citation-keys.py --strict</code> driven 70 -> 0 across all 11,280 sites) (<code>c8098e80d022952c7c4890fb633afa0a52aa61fc</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10201">PR #10201</a> (<code>check-citation-keys.py --strict</code> driven 70 -> 0 across all 11,280 sites) (<a href="https://github.com/litlfred/qou/commit/c8098e80d022952c7c4890fb633afa0a52aa61fc"><code>c8098e80d022952c7c4890fb633afa0a52aa61fc</code></a>).</li>
 </ul>
 
 

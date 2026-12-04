@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <code>qou-a3n3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <a href="../qou-a3n3/"><code>qou-a3n3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <code>qou-a3n3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <a href="../qou-a3n3/"><code>qou-a3n3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T17:26:53Z">2026-11-27 17:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:34Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Item (5) of qou-innq (sibling of that bean, same parent). Open conjecture; do not close until alpha is derived.</p>
-<p>State: p2-critical-exponent gives two heuristic values, and the CriticalExponent carrier no longer fixes alpha=4/3 (qou-4670). Part A (PR #9485, q_ns_enstrophy_order_parameter.lean) shows two things: alpha=2 on the physical layer is a unit-conversion artifact, and Part A is FALSE on substrate-layer data. So alpha has no derived value yet. Deriving one depends on two things: the Part A layer ruling, still pending with the owner; and a modal law with triad transfer, which QNsWellposednessContext cannot see (stokesContext satisfies it). The q_turbulence_spectrum file carries 8 sorries.</p>
+<p>Item (5) of <a href="../qou-innq/">qou-innq</a> (sibling of that bean, same parent). Open conjecture; do not close until alpha is derived.</p>
+<p>State: p2-critical-exponent gives two heuristic values, and the CriticalExponent carrier no longer fixes alpha=4/3 (<a href="../qou-4670/">qou-4670</a>). Part A (<a href="https://github.com/litlfred/qou/pull/9485">PR #9485</a>, q_ns_enstrophy_order_parameter.lean) shows two things: alpha=2 on the physical layer is a unit-conversion artifact, and Part A is FALSE on substrate-layer data. So alpha has no derived value yet. Deriving one depends on two things: the Part A layer ruling, still pending with the owner; and a modal law with triad transfer, which QNsWellposednessContext cannot see (stokesContext satisfies it). The q_turbulence_spectrum file carries 8 sorries.</p>
 <p>Next honest step: after the Part A layer ruling, define alpha as a limit of a QOU-defined spectral quantity, then prove or refute that the limit exists. No fitting: alpha may not be chosen to match K41 or any measured exponent. Sources rule 2026-11-27: QOU-formalized work only.</p>
 <h2>2026-11-27 progress (thread 'Find q-NS Part B route')</h2>
 <p>Part A layer ruled substrate. New sorry-free Lean q_ns_alpha_dissipation_bound.lean: from the energy equality, a uniform energy loss delta>0 on a fixed window gives (q-1) Omega_max(q) >= delta/T, i.e. alpha >= 1. So the dissipation-closure value is now a theorem, conditional on a dissipation anomaly, which stays open. No upper bound. While property 3 of thm:q-ns-wellposedness stands, the anomaly is unsatisfiable inside QNsWellposednessContext. Audit docs/audits/2026-11-27-qns-true-alpha-dissipation-bound.md. Stays open.</p>

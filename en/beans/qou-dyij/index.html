@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T12:33:56Z">2026-08-30 12:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:40Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Consumer: qou-301d (discharge the ArchimedeanTraceBridge multiplicativity hypothesis). Parent epic:
+<p>Consumer: <a href="../qou-301d/">qou-301d</a> (discharge the ArchimedeanTraceBridge multiplicativity hypothesis). Parent epic:
 qou-08a2 (keystone hard-Mathlib-gap infra). This bean scopes the upstream primitives themselves.</p>
 <h2>What Mathlib has (verify against current pin before starting; this is the v4.24.0-era state)</h2>
 <ul>
@@ -1257,7 +1257,7 @@ algebras" — the trace on the tower. The MATH is settled; the gap is Lean labou
 <h2>ROAST (red-team — should QOU do this?)</h2>
 <ul>
 <li><strong>For QOU: low priority, hygiene only.</strong> It discharges a citation in one lemma. No new physics, no
-open problem closed. qou-brng is already "derived modulo declared calibrations".</li>
+open problem closed. <a href="../qou-brng/">qou-brng</a> is already "derived modulo declared calibrations".</li>
 <li><strong>Partly IRREDUCIBLE even if fully built.</strong> Route B proves the Markov trace is multiplicative. It
 does NOT prove "the SUBSTRATE assembly amplitude IS that trace" — that identification is the fibre
 functor τ's DEFINITION, a modelling choice, not a theorem. So the hypothesis moves from "assume
@@ -1278,20 +1278,20 @@ entry point — but that is a Mathlib project, not a QOU deliverable.</li>
 <p>Do NOT pursue for QOU as a priority. If pursued, ONLY route B (algebraic Ocneanu trace), upstreamed
 to Mathlib, and scoped to the multiplicativity functional (skip Markov's theorem). Even then the
 amplitude=trace identification stays a modelling input, so the net QOU gain is converting one citation
-into "citation of a now-formalised theorem". Leave qou-301d at the citation boundary; revisit only if
+into "citation of a now-formalised theorem". Leave <a href="../qou-301d/">qou-301d</a> at the citation boundary; revisit only if
 the qou-08a2 keystone epic builds the general Hecke Markov-trace functional for other reasons.</p>
 <hr>
 <p><strong>Update 2026-08-30 — route B's consumer-facing piece is DELIVERED; route A untouched by design.</strong>
 MarkovTraceMultiplicative lands the multiplicativity functional (trace of juxtaposition = product),
 generic over CommRing with NO QOU dependency — Mathlib-upstreamable next to Matrix.trace_kronecker.
-This is what qou-301d needed, and it needed neither Markov's theorem nor any link-diagram
+This is what <a href="../qou-301d/">qou-301d</a> needed, and it needed neither Markov's theorem nor any link-diagram
 infrastructure, confirming the roast's route-B scoping.</p>
 <p>Still open for a genuine Mathlib knot-theory contribution (unchanged priority — LOW for QOU, real
 for Mathlib): the Hecke tower + Ocneanu trace as a functional with the Markov stabilisation property,
 the Jones polynomial as a normalised braid-closure trace, and (much larger) Markov's theorem that the
 closure is a link invariant. Route A (diagrams, Reidemeister, Kauffman bracket) remains UNBOUNDED and
 advised-against.</p>
-<p><strong>Bridging note (#6158, same day).</strong> The two updates above and below were written independently
+<p><strong>Bridging note (<a href="https://github.com/litlfred/qou/issues/6158">#6158</a>, same day).</strong> The two updates above and below were written independently
 within minutes of each other and are <strong>not duplicative</strong> — they are about different objects, and it
 is worth saying so before someone reconciles them into one.</p>
 <p><code>MarkovTraceMultiplicative.lean</code> is <strong>matrix-level</strong>: <code>Matrix m m R</code>, <code>Matrix.trace_kronecker</code>, and an
@@ -1300,7 +1300,7 @@ correction below is about the <strong>algebra</strong> <code>H_n(q)</code> itsel
 is the Ocneanu trace <em>on the Hecke tower</em> — that still wants the Markov stabilisation property
 <code>tr(x·σ_n) = z·tr(x)</code>, which both updates independently name as the open item.</p>
 <hr>
-<h2>Correction from #6158 (2026-08-30): Mathlib has NO Iwahori–Hecke algebra at this pin</h2>
+<h2>Correction from <a href="https://github.com/litlfred/qou/issues/6158">#6158</a> (2026-08-30): Mathlib has NO Iwahori–Hecke algebra at this pin</h2>
 <p>The "What Mathlib has" section above reads <em>"Coxeter groups + some Iwahori–Hecke algebra of a
 Coxeter system."</em> <strong>The second half is wrong</strong>, and it matters because route B's scoping leans on it.</p>
 <p>Measured at the pinned Mathlib (<code>rev f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code>,
@@ -1317,7 +1317,7 @@ algebras"</em>. Not a declaration.</li>
 Hecke algebra of any kind</strong>. The first half of the sentence is right; the second describes something
 that is not there.</p>
 <h2>What this changes for route B — its first step is no longer from scratch</h2>
-<p>PR #6158 (branch <code>claude/hecke-braid-ideal-and-header-2026-08-29</code>, following #6055/#6053) builds
+<p><a href="https://github.com/litlfred/qou/pull/6158">PR #6158</a> (branch <code>claude/hecke-braid-ideal-and-header-2026-08-29</code>, following <a href="https://github.com/litlfred/qou/issues/6055">#6055</a>/#6053) builds
 exactly the "H_n(q) tower" route B opens with, as local Mathlib-style infra:</p>
 <ul>
 <li><code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code> — the <strong>real</strong> algebra: <code>RingQuot (FreeAlgebra R B)</code> modulo
@@ -1327,7 +1327,7 @@ an inductive relation carrying the quadratic <strong>and</strong> braid families
 <li><code>QOU/IwahoriHecke/Defn.lean</code> — the previous <code>axiom</code> here is <strong>deleted</strong>; the corpus had something
 <em>named</em> <code>IwahoriHecke</code> that was quadratic-only, i.e. not the Hecke algebra.</li>
 <li><code>QOU/BraidKnot/HeckeTypeAPresentationEquiv.lean</code> — <code>algEquiv</code> proves two of the repo's presentations
-are the same algebra, and transports <code>finrank = (n+1)!</code> and the <code>T_w</code> basis (from #6053) across it.</li>
+are the same algebra, and transports <code>finrank = (n+1)!</code> and the <code>T_w</code> basis (from <a href="https://github.com/litlfred/qou/issues/6053">#6053</a>) across it.</li>
 <li><code>QOU/BraidKnot/HeckeCellular.lean</code> — the cellular anti-involution (Graham–Lehrer axiom C2), the two
 extreme cell modules, and the rank-one Murphy element with its <code>q</code>-eigenvector property.</li>
 </ul>
@@ -1347,7 +1347,7 @@ must be built partly now does — in this repo.</p>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 56 Progress (lane-e667)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8241">https://github.com/litlfred/qou/pull/8241</a> (<code>f5d60a0cc755a36459696dc679eebd3728acc344</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8241">https://github.com/litlfred/qou/pull/8241</a> (<a href="https://github.com/litlfred/qou/commit/f5d60a0cc755a36459696dc679eebd3728acc344"><code>f5d60a0cc755a36459696dc679eebd3728acc344</code></a>)</li>
 <li><strong>Module:</strong> <code>QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean</code>), wired into <code>QOU.lean</code>.</li>
 <li><strong>Theorems:</strong> <code>jonesConnectedSum_mul</code>, <code>jonesConnectedSum_unit_left</code>, <code>jonesConnectedSum_unit_right</code>, <code>jonesConnectedSum_assoc</code>, <code>jonesConnectedSum_comm</code>, <code>reducedJones_trefoil_connected_sum_eq_sq</code> — proving reduced Jones polynomial multiplicativity <code>Vtilde(K_1 # K_2) = Vtilde(K_1) Vtilde(K_2)</code> from connected-sum writhe additivity <code>w(K_1 # K_2) = w(K_1) + w(K_2)</code> and reduced Kauffman bracket multiplicativity.</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>

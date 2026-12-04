@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cj90/">Epic: Attack QOU-Internal Structural &amp; Physical Bridge Conjectures (~110 blocks across Waves C1-C7)</a> <code>qou-cj90</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cj90/">Epic: Attack QOU-Internal Structural &amp; Physical Bridge Conjectures (~110 blocks across Waves C1-C7)</a> <a href="../qou-cj90/"><code>qou-cj90</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>open</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cj90/">Epic: Attack QOU-Internal Structural &amp; Physical Bridge Conjectures (~110 blocks across Waves C1-C7)</a> <code>qou-cj90</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cj90/">Epic: Attack QOU-Internal Structural &amp; Physical Bridge Conjectures (~110 blocks across Waves C1-C7)</a> <a href="../qou-cj90/"><code>qou-cj90</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T19:55:00Z">2026-11-19 19:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-19T19:55:00Z">2026-11-19 19:55 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Attack and discharge/prove the 18 algebraic, Hecke, crystal, CPT, and horizon-pole conjectures: <code>conj:lqg-entropy-qdim-partition-pole</code>, <code>conj:explicit-central-idempotent</code>, <code>conj:brunnian-property-of-borromean</code>, <code>conj:quantum-langlands-dual</code>, <code>conj:p-from-braid-mirror</code>, <code>conj:t-from-trace-cyclicity</code>, <code>conj:c-from-color-flavor-swap</code>, <code>conj:cpt-d6-d7-d8-closure</code>, <code>conj:type-b-folding-cpt</code>, <code>conj:symmetric-crystal-pair-production</code>, <code>conj:reverse-limit-q-to-infinity</code>, <code>conj:lusztig-canonical-basis-q-eq-1</code>, <code>conj:kazhdan-lusztig-classical-limit</code>, <code>conj:graded-baer-star-Hq</code>, <code>conj:block-multiplicativity-v-free</code>, <code>conj:reidemeister-mass-invariance</code>, <code>conj:categorical-linking-operation</code>, <code>conj:cyclotomic-boundary-at-keystone</code>.</p>
-<h2>2026-11-27 — <code>conj:quantum-langlands-dual</code>: type-A algebra content proved for every n (PR #9760)</h2>
-<p>New library file <code>HeckeTemperleyLieb/HeckeLanglandsDual.lean</code> on <code>QOU.Hecke.IwahoriHecke K q n</code>, any commutative ring with <code>q</code> a unit: <code>rescaleEquiv</code> (H_n(q⁻¹) ≃ₐ H_n(q), T_i ↦ −q⁻¹T_i), <code>inverseEquiv</code> (T_i ↦ T_i⁻¹), the involution <code>theta</code> (T_i ↦ (q−1) − T_i) = rescale ∘ inverse⁻¹, <code>theta_ne_refl</code> (≠ id when q ≠ −1, via index/sign characters), <code>not_algHom_of_inverts_param</code> (distinct from bar). lean-direct exit 0, no warnings, axioms [propext, Quot.sound]. Previously only H_3. The conjecture itself stays open: item 2 (reverse limit q → ∞) and item 3 (non-simply-laced folding) are untouched.</p>
+<h2>2026-11-27 — <code>conj:quantum-langlands-dual</code>: type-A algebra content proved for every n (<a href="https://github.com/litlfred/qou/pull/9760">PR #9760</a>)</h2>
+<p>New library file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeLanglandsDual.lean"><code>HeckeTemperleyLieb/HeckeLanglandsDual.lean</code></a> on <code>QOU.Hecke.IwahoriHecke K q n</code>, any commutative ring with <code>q</code> a unit: <code>rescaleEquiv</code> (H_n(q⁻¹) ≃ₐ H_n(q), T_i ↦ −q⁻¹T_i), <code>inverseEquiv</code> (T_i ↦ T_i⁻¹), the involution <code>theta</code> (T_i ↦ (q−1) − T_i) = rescale ∘ inverse⁻¹, <code>theta_ne_refl</code> (≠ id when q ≠ −1, via index/sign characters), <code>not_algHom_of_inverts_param</code> (distinct from bar). lean-direct exit 0, no warnings, axioms [propext, Quot.sound]. Previously only H_3. The conjecture itself stays open: item 2 (reverse limit q → ∞) and item 3 (non-simply-laced folding) are untouched.</p>
 
 
 </section>

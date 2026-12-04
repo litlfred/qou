@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T19:44:28Z">2026-09-14 19:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:24Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-09-14 — the measurement (probe 15/15, exact combinatorics, read-only)</h2>
-<p><code>computations/onedim/gamma_gamma_forces_the_layout_probe.py</code>.</p>
-<p><strong>The question.</strong> <code>qou-9ven</code>'s follow-on probe measured that the contiguous
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/gamma_gamma_forces_the_layout_probe.py"><code>computations/onedim/gamma_gamma_forces_the_layout_probe.py</code></a>.</p>
+<p><strong>The question.</strong> <a href="../qou-9ven/"><code>qou-9ven</code></a>'s follow-on probe measured that the contiguous
 layout <code>nucleon k -> strands (3k, 3k+1, 3k+2)</code> is corpus-uniform (61 refs / 41
 files) and found nowhere DOWNSTREAM a non-contiguous one could come from.
 <code>NoThreeCellOnTheChain.lean</code> proves a linear layout has no triangle, hence no
 3-cell -- but takes <code>LinearLayout</code> as a HYPOTHESIS. So: what forces it?
-Owner ruling <code>qou-ales</code> says selection is gamma-gamma + confinement SDP,
+Owner ruling <a href="../qou-ales/"><code>qou-ales</code></a> says selection is gamma-gamma + confinement SDP,
 never census -- so the answer had to come from there.</p>
 <p><strong>The hypothesis, stated before the run.</strong> <code>GammaGammaWordSelection.lean</code>
 defines <code>vertex i = [sigma_i, sigma_{i+1}^{-1}]</code> -- ADJACENT Artin generators.
@@ -1288,7 +1288,7 @@ gamma-gamma word at all.</li>
 </ol>
 <p><strong>So the contiguous layout is DERIVED, and the missing 3-cell is downstream of
 the gamma-gamma definition rather than of a convention.</strong> That closes the
-<code>qou-9ven</code> follow-on question in the direction opposite to the one being
+<a href="../qou-9ven/"><code>qou-9ven</code></a> follow-on question in the direction opposite to the one being
 looked for: there is no derivable non-linear layout, and the failure to find
 one is the result.</p>
 <p><strong>Scope (b)</strong>, invariant named: a <code>sigma_j</code> crossing joins CONSECUTIVE strands
@@ -1332,7 +1332,7 @@ right generating set."</em></li>
 the complete graph at <code>A = 4</code> (6 bonds, 4 triangles). So "no triangle" is
 <strong>false of the corpus's coordination graphs in general</strong> — it is true only
 of the γγ / <code>atom_braid_word_3A</code> layout.</li>
-<li>Held literature: <code>library/arxiv-0802.1072v2</code> §2.1 (Birman–Menasco) — the
+<li>Held literature: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-0802.1072v2"><code>library/arxiv-0802.1072v2</code></a> §2.1 (Birman–Menasco) — the
 band presentation of <code>B_3</code> uses a <strong>cyclically ordered</strong> generating set
 <code>&#x3C;a1,a2,a3></code>, i.e. the SAME group has a presentation whose adjacency graph
 is a triangle.</li>
@@ -1393,7 +1393,7 @@ wrap-around partition is the obvious next thing to try.</p>
 exactly <code>g₁₂g₂₃ = |b₃|</code>. So: a three-body correction to <code>Z₁₂₃</code>, negative, of
 size ≥ <strong>0.293278112721</strong> (³H) / <strong>0.190468485549</strong> (³He). Equivalently an
 aggregator convex through the origin — the corpus's own
-<code>AggregatorConvexity.b3Agg_nonneg_of_convexOn</code>, bean <code>qou-82mc</code>.</p>
+<code>AggregatorConvexity.b3Agg_nonneg_of_convexOn</code>, bean <a href="../qou-82mc/"><code>qou-82mc</code></a>.</p>
 <p>The corpus holds one exact cross term of the right SIGN,
 <code>z(z²−hz−1) = −0.4611715803</code> (proton) / <code>−0.4611715908</code> (muon), from
 <code>MarkovTraceInterleavedCrossTerm</code>. Not claimed to be the correction: it lives
@@ -1402,14 +1402,14 @@ apart, so no reordering of the chain's bonds can produce it.</p>
 <h3>Reported, not fixed (ask-first)</h3>
 <p><code>MonotoneWordTraceFactorizes.lean</code>'s docstring asserts the production word is
 monotone. <code>mass_at_3A_proper.py</code> records (measured 2026-09-07, bean
-<code>qou-m6gp</code>) that the live alternating core is <strong>not</strong> monotone and that the
+<a href="../qou-m6gp/"><code>qou-m6gp</code></a>) that the live alternating core is <strong>not</strong> monotone and that the
 monotone ⇒ <code>#T(2,k)</code> argument no longer applies. Two files on <code>main</code> give
 different groundings for the same identity; the identity survives on connected
 sums, the Lean file's stated reason does not.</p>
 <h2>2026-09-14 — item C answered: the band reading does not DERIVE a layout, it removes the selector</h2>
 <p>Owner picked C (measure bands first) + B (re-read γγ on bands) + fix the
 <code>MonotoneWord</code> docstring. C is done and it substantially collapses B.</p>
-<p><code>computations/onedim/band_gamma_gamma_vertex_admits_everything_probe.py</code>, 11/11.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/band_gamma_gamma_vertex_admits_everything_probe.py"><code>computations/onedim/band_gamma_gamma_vertex_admits_everything_probe.py</code></a>, 11/11.</p>
 <p><strong>The band vertex, defined by keeping the Artin vertex's actual structure.</strong>
 <code>GammaGammaWordSelection.vertex</code>'s own docstring says the vertex is <em>"one photon
 on strands <code>(i, i+1)</code> and one anti-photon on <code>(i+1, i+2)</code>"</em> — two crossings of
@@ -1467,7 +1467,7 @@ definition.</p>
 <p><strong>What this does to the question.</strong> The fork is not "does the framework have a
 3-cell". It is <strong>where the selection happens</strong>:</p>
 <ul>
-<li><em>Artin</em>: the γγ half of <code>qou-ales</code> picks the LAYOUT uniquely (contiguous),
+<li><em>Artin</em>: the γγ half of <a href="../qou-ales/"><code>qou-ales</code></a> picks the LAYOUT uniquely (contiguous),
 the confinement SDP then picks the WORD within it. No 3-cell.</li>
 <li><em>Band</em>: the γγ half is <strong>vacuous as a layout selector</strong>. Every layout is
 admissible, 83.6 % / 90.7 % carry a triangle, and the whole burden falls on
@@ -1488,7 +1488,7 @@ derived bond families are repulsive. So the band reading reopens the
 <strong>surface-holonomy</strong> route to the extensive term, not the Mayer route.</p>
 <h2>2026-09-15 — pick B's H₃ leg closes as a negative; and three corrections</h2>
 <p><strong>B at H₃: the band reading selects exactly what Artin does.</strong>
-<code>computations/onedim/band_vertex_h3_frobenius_selector_probe.py</code>, 8/8, 60 dps,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/band_vertex_h3_frobenius_selector_probe.py"><code>computations/onedim/band_vertex_h3_frobenius_selector_probe.py</code></a>, 8/8, 60 dps,
 proton pin, reusing the corpus's Hoefsmit reps and convention-D <code>y_λ</code>.</p>
 <p><code>H₃</code> has three BKL bands (<code>σ₀</code>, <code>σ₁</code>, <code>σ₁σ₀σ₁⁻¹</code>); every pair shares exactly one
 strand, so <strong>six</strong> band γγ vertices against the <strong>one</strong> Artin admits. All six are
@@ -1502,9 +1502,9 @@ function. <code>a₍₂,₀₎</code>'s character agrees with <code>σ₀</code>
 Convention D kills the alternating block and <code>χ₍₃₎ = q^writhe = 1</code>, so <code>(2,1)</code>
 alone decides. <strong>Scope (a)</strong> — one algebra, one pin. <code>H₆</code> untouched, and that is
 where the two readings could still part company.</p>
-<p><strong>CORRECTION 1 — <code>qou-82mc</code> is retired.</strong> It is <code>completed</code> and carries its own
+<p><strong>CORRECTION 1 — <a href="../qou-82mc/"><code>qou-82mc</code></a> is retired.</strong> It is <code>completed</code> and carries its own
 header <em>"🛑 TITLE IS NOW MISLEADING 2026-09-13 — convexity is SUFFICIENT but
-STRICTLY UNNECESSARY"</em>, naming <strong><code>qou-2ss0</code></strong> (in-progress) as live carrier. My
+STRICTLY UNNECESSARY"</em>, naming <strong><a href="../qou-2ss0/"><code>qou-2ss0</code></a></strong> (in-progress) as live carrier. My
 2026-09-14 entry cited it as the live escape.</p>
 <p><strong>CORRECTION 2 — "equivalently an aggregator convex through the origin" is WRONG
 FOR A CHAIN, and that was mine.</strong> <code>b3Agg Φ g := Φ(3g) − 3Φ(g)</code>
@@ -1537,7 +1537,7 @@ formalises the chain/triangle divergence — but neither it nor
 two arcs have never been joined</strong>, and joining them is a small, well-posed Lean
 task.</p>
 <h2>2026-09-15 — B's H₆ leg closes too; the fork reduces to something smaller</h2>
-<p><code>computations/onedim/band_vertex_h6_interface_selector_probe.py</code>, 11/11, 4.2 s.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/band_vertex_h6_interface_selector_probe.py"><code>computations/onedim/band_vertex_h6_interface_selector_probe.py</code></a>, 11/11, 4.2 s.</p>
 <p><code>H₆</code> is where the inter-nucleon bond lives and where a band can join strands in
 <strong>different</strong> nucleon blocks — the one place the two readings could part
 company. Of 15 BKL bands, <strong>nine</strong> cross the interface (3×3) and exactly one is
@@ -1601,7 +1601,7 @@ check now states the correct count and says where the wrong one came from.</p>
 <p>The 2026-09-15 entry above says the convex-aggregator route <em>"does not even
 apply"</em> to the production chain, because <code>b3Agg</code> is stated at <code>m₃ = 3</code> while the
 chain has 2 bonds. <strong>That is wrong and is withdrawn.</strong>
-<code>computations/onedim/b3_bond_count_and_the_scaling_criterion_probe.py</code>, 7/7.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/b3_bond_count_and_the_scaling_criterion_probe.py"><code>computations/onedim/b3_bond_count_and_the_scaling_criterion_probe.py</code></a>, 7/7.</p>
 <p><strong>The <code>3</code> in <code>b3Agg Φ g = Φ(3g) − 3Φ(g)</code> is two different numbers.</strong> The Ursell
 inversion is <code>b₃ = B(3-cluster) − Σ over the C(3,2) = 3 PAIRS of B(pair)</code>. The
 first <code>3</code> is the cluster's <strong>bond count</strong>; the second is the <strong>pair count</strong>,
@@ -1628,13 +1628,13 @@ definition, both correct — and propagated its <strong>algebra</strong> uncheck
 entry where I wrote <em>"a sibling's report is not a primary source"</em> about a
 different claim of the same report. Checking the corpus half of a mixed report
 is not checking the report.</p>
-<p><strong>Net effect on <code>qou-2ss0</code>:</strong> none. Its scaling target is unchanged, and the
+<p><strong>Net effect on <a href="../qou-2ss0/"><code>qou-2ss0</code></a>:</strong> none. Its scaling target is unchanged, and the
 "join the two arcs" Lean task filed above is <strong>not needed for this purpose</strong>.
 What survives from that grep and remains useful: no derived convex aggregator
 exists in the corpus, and <code>sign_carries_no_information_beyond_the_secant</code> makes
 "find a convex Φ" circular — so scaling is still the non-circular route.</p>
 <h2>2026-09-15 — item 3 closed (R8), and my own commit message was stale</h2>
-<p><code>computations/onedim/tl_open_chain_string_band_probe.py</code>, <strong>24/24</strong>, <code>mp.dps = 50</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/tl_open_chain_string_band_probe.py"><code>computations/onedim/tl_open_chain_string_band_probe.py</code></a>, <strong>24/24</strong>, <code>mp.dps = 50</code>,
 both pins. <strong>Independently re-run by me on the blob at HEAD: 24 PASS, 0 FAIL,
 exit 0.</strong> Also confirmed: tree clean, HEAD blob byte-identical to the version
 that was reported, and the two headline numbers reproduced from scratch at 40 dps
@@ -1680,13 +1680,13 @@ bridging sentence said the boundary operators "do not change a bulk band … but
 that step is an argument, not something this probe measured". The argument has
 now been run; it is right about the band and incomplete about the spectrum. That
 probe flagged its own gap correctly and its formula stands.</p>
-<p><strong>And my own commit message is stale.</strong> <code>577ad180f</code> checkpointed this file as
+<p><strong>And my own commit message is stale.</strong> <a href="https://github.com/litlfred/qou/commit/577ad180f"><code>577ad180f</code></a> checkpointed this file as
 "IN PROGRESS, NOT VERIFIED". The blob at HEAD is byte-identical to the version
 that passed 24/24 (<code>git diff HEAD</code> empty; CHECK 18/19 present at HEAD), so a
 reader trusting that message would discount a passing probe. Corrected in the
 follow-up commit rather than by rewriting pushed history.</p>
 <h2>2026-09-15 — R9: the scaling route measured; it is not a new escape</h2>
-<p><code>computations/onedim/scaling_route_on_the_derived_assemblies_probe.py</code>, 8/8.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/onedim/scaling_route_on_the_derived_assemblies_probe.py"><code>computations/onedim/scaling_route_on_the_derived_assemblies_probe.py</code></a>, 8/8.</p>
 <p><code>b3Agg_of_scales</code> gives <strong><code>b₃ > 0</code> ⟺ <code>c > 3</code></strong> where <code>Φ(3g) = c·Φ(g)</code>, with no
 convexity, differentiability or homogeneity hypothesis. <strong><code>p > 1</code> is the special
 case <code>c = 3ᵖ</code></strong> and applies only to a <code>p</code>-homogeneous <code>Φ</code> — which matters here,
@@ -1717,7 +1717,7 @@ not a power, so the <code>p</code> framing does not apply to it and the <code>c<
 </tbody>
 </table>
 <p><code>c > 3</code> for the multiplicative assembly factors as <code>(f+2)(f−1) > 0</code> ⟺ <code>f > 1</code> —
-<strong>the attractive-bond escape <code>qou-q8vl</code> already closes</strong> for every derived bond
+<strong>the attractive-bond escape <a href="../qou-q8vl/"><code>qou-q8vl</code></a> already closes</strong> for every derived bond
 family. Cross-checked by recovering <code>MayerThreeBodySign.b3_le_of_nonneg</code>'s
 <code>−(f−1)²(f+2)</code> from the <code>c</code>-form exactly.</p>
 <p><strong>So the scaling route, on the assemblies the corpus derives, is the
@@ -1738,7 +1738,7 @@ produces it.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

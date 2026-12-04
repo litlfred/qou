@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The 24-error outlier of the sibling sweep (<code>qou-e7xv</code>). NOT 24 defects — 19
+<p>The 24-error outlier of the sibling sweep (<a href="../qou-e7xv/"><code>qou-e7xv</code></a>). NOT 24 defects — 19
 of the 24 are one cascade, and the root is a name that does not exist.</p>
 <h2>What fails</h2>
-<p><code>mass-theory/spin-involution-lp-dual-invariance.lean</code> uses
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance.lean"><code>mass-theory/spin-involution-lp-dual-invariance.lean</code></a> uses
 <code>FrobeniusTraceAlgebra</code>, which Lean auto-binds as an implicit because it is
 not in scope — hence 19 × "Function expected at FrobeniusTraceAlgebra … but
 this term has type ?m.1", plus the cascade through <code>SpinInvolution</code> (declared
@@ -1228,7 +1228,7 @@ That LIBRARY module does not declare <code>FrobeniusTraceAlgebra</code>. The nam
 declared in a <em>different content-block sibling</em>,
 <code>mass-theory/frobenius-self-duality-forces-lp-dual-extraction.lean</code> — and
 siblings cannot import siblings (outside the Lake globs, no module path).
-Same structural blocker as <code>ReebBundle</code> in <code>qou-xdwp</code>.</p>
+Same structural blocker as <code>ReebBundle</code> in <a href="../qou-xdwp/"><code>qou-xdwp</code></a>.</p>
 <h2>The part that matters: the two objects have DIVERGED, and the sibling is the bad one</h2>
 <pre><code>LIBRARY  structure FrobeniusSelfDualityForcesLPDualExtraction (A) (R)
            τ : A → R ;  tau_cyclic ;  tau_add ;  nondegenerate

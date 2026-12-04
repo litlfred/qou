@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T15:41:58Z">2026-08-30 15:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:55Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Full measured analysis: <code>docs/audits/2026-08-30-binding-compute-scaling-bottleneck.md</code>.</p>
-<p>Blocks <code>qou-i7ju</code> (hadron-knot-table regeneration). The regeneration is not the
+<p>Full measured analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-binding-compute-scaling-bottleneck.md"><code>docs/audits/2026-08-30-binding-compute-scaling-bottleneck.md</code></a>.</p>
+<p>Blocks <a href="../qou-i7ju/"><code>qou-i7ju</code></a> (hadron-knot-table regeneration). The regeneration is not the
 problem; the producer cannot finish its second atom.</p>
 <h2>Localisation</h2>
 <p>Every stage of <code>compute_atom</code> is sub-millisecond except <code>binding_energy</code>.
@@ -1287,10 +1287,10 @@ O-16 ~17x, Fe-56 ~144x.</p>
 (<code>session_01Cb9sX3NisBDY4WN4z5wJL4</code>) last committed 2026-09-03; this bean is
 still <code>todo</code>, so this is a claim on an unclaimed item rather than a takeover.</p>
 <p><strong>Scope I am taking:</strong> why <code>unified_iterative_correction</code> is negative. Its own
-commit <code>815b2a46a0</code> says "nothing here says WHY the sign is wrong -- that is the
+commit <a href="https://github.com/litlfred/qou/commit/815b2a46a0"><code>815b2a46a0</code></a> says "nothing here says WHY the sign is wrong -- that is the
 physics question this measurement opens and does not answer."</p>
 <p><strong>Scope I am NOT taking</strong>, so it stays available: 6Li / A>=6, which
-<code>aaa2ef9c51</code> names as the discriminating measurement for the extensive term's
+<a href="https://github.com/litlfred/qou/commit/aaa2ef9c51"><code>aaa2ef9c51</code></a> names as the discriminating measurement for the extensive term's
 SHAPE. That is a different question from the sign and ~5x deuterium's cost.</p>
 <p><strong>Route:</strong> formalize-first, per AGENTS.md STRICT — locate where the sign is
 DETERMINED in term 1 and ask whether it is forced, rather than scanning. The
@@ -1301,7 +1301,7 @@ change of the underlying representation.</p>
 <p><strong>Falsifier stated in advance:</strong> if the sign traces to a free choice — an
 orientation, a w_0 convention, an ordering of the LP objective — then it is not
 structural and this framing is wrong.</p>
-<h2>Step 2 answered 2026-09-05 (qou-0wqd / PR #6708) — nothing moves; step 3 is what is left</h2>
+<h2>Step 2 answered 2026-09-05 (<a href="../qou-0wqd/">qou-0wqd</a> / <a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a>) — nothing moves; step 3 is what is left</h2>
 <p>Step 2 was "wire the correct family in, then re-run the binding numbers and
 report what moved". Measured: <code>1e-14</code>, not the 71-221 % the step-2 first-half
 table predicted. The correct family is now in
@@ -1316,7 +1316,7 @@ consumers early-return on it. 193 calls, 193 served.</li>
 <li><strong>The consumers take traces, and the trace cannot see the defect.</strong>
 <code>Tr(ABA) - Tr(BAB) = Tr(B) - Tr(A) = 0</code> from the quadratic relation alone, in
 any dimension. Established at MPFR in
-<code>computations/audits/ysn_trace_blindness_probe.py</code> (9/9): legacy MATRIX braid
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/ysn_trace_blindness_probe.py"><code>computations/audits/ysn_trace_blindness_probe.py</code></a> (9/9): legacy MATRIX braid
 defect <code>0.731514</code>, legacy TRACE braid defect <code>6.68e-52</code>.</li>
 </ol>
 <p><strong>Step 3 (performance / precision) is now the live item</strong>, and it is joined by a
@@ -1326,9 +1326,9 @@ matrices, not their traces — so it is the one place where the defect could hav
 had a numerical consequence, and nobody has measured it.</p>
 <h2>The <code>q_sweep_sdp_atom</code> gap is closed — it has no callers (2026-09-05)</h2>
 <p>Measured, correcting my own note above: <code>q_sweep_sdp_atom</code> is defined at
-<code>computations/sdp_cross_channel.py:394</code> and <strong>called nowhere in the repo</strong>. A
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/sdp_cross_channel.py#L394"><code>computations/sdp_cross_channel.py:394</code></a> and <strong>called nowhere in the repo</strong>. A
 tree-wide grep returns its own <code>def</code> plus only the three places this session
-wrote <em>about</em> it (this bean, <code>qou-0wqd</code>, and the audit doc). No witness
+wrote <em>about</em> it (this bean, <a href="../qou-0wqd/"><code>qou-0wqd</code></a>, and the audit doc). No witness
 references it.</p>
 <p>It was named as "the one place the defect could still bite" because it is the
 only importer of <code>_build_ysn_matrices</code> outside <code>hecke_core_legacy</code> and it uses
@@ -1340,11 +1340,11 @@ function is otherwise correct.</p>
 <p><strong>So the arc's remaining item is step 3 alone</strong> — the builder is still float64
 (<code>math.sqrt</code>, <code>1.0</code> literals, no <code>mp.dps</code>), which is why the Python family
 agrees with the Rust MPFR reference only to ~1e-16.</p>
-<h3>Cross-reference for the sign claim (from <code>qou-0wqd</code> / PR #6708, 2026-09-05)</h3>
+<h3>Cross-reference for the sign claim (from <a href="../qou-0wqd/"><code>qou-0wqd</code></a> / <a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a>, 2026-09-05)</h3>
 <p>The claim section above rests its "the sign survives a change of the underlying
 representation" argument on the accumulator values <em>"old braid-violating:
 -0.0319 at k=4 to -2.1955 at k=8; corrected: -0.0896 to -2.0200"</em>. Those are the
-2026-08-31 audit's step-2 table, which PR #6708 <strong>retires</strong>: its <em>corrected</em>
+2026-08-31 audit's step-2 table, which <a href="https://github.com/litlfred/qou/pull/6708">PR #6708</a> <strong>retires</strong>: its <em>corrected</em>
 column is what today's <code>main</code> already produces WITH the braid-violating
 matrices, and its <em>current</em> column reproduces on no tree measured there.</p>
 <p><strong>The conclusion is strengthened, not weakened.</strong> Varying only the matrix family
@@ -1357,7 +1357,7 @@ sign. Quote the invariance, not the table.</p>
 the accumulator at all, the sign cannot be traced to anything in the seminormal
 family — the free-choice candidates worth checking are the ones OUTSIDE it (the
 LP objective's ordering, an orientation, a <code>w_0</code> convention).</p>
-<h2>The sign IS answered — the Pass-2 gate forces it (2026-09-05, PR #6752)</h2>
+<h2>The sign IS answered — the Pass-2 gate forces it (2026-09-05, <a href="https://github.com/litlfred/qou/pull/6752">PR #6752</a>)</h2>
 <p>The falsifier stated in advance above asked whether the sign traces to a free
 choice. <strong>It traces to the gate</strong>, which is neither a free convention nor part
 of the seminormal family — so the narrowing in the cross-reference section
@@ -1374,10 +1374,10 @@ slackness).</li>
 <strong>Same cause explains the A-independence</strong>: gated-set size across A = 2..6 is
 <code>[15, 9, 9, 10, 15]</code> while AME spans 12.7x — the output is a property of the
 gate's selection, not of the nucleus.</p>
-<p>Probe: <code>computations/probes/uic_sign_forced_by_gate_probe.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_sign_forced_by_gate_probe.py"><code>computations/probes/uic_sign_forced_by_gate_probe.py</code></a> (5/5).</p>
 <h2>The gate's justification is disproved — by a proof already in the corpus</h2>
-<p><code>folio/quantum-observable-universe/mass-theory/operator-selection-lp.md</code>
-(commit <code>6b7d2ec4a8</code>) proves the operator-selection LP degenerate: <code>b_1 = 1</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/operator-selection-lp.md"><code>folio/quantum-observable-universe/mass-theory/operator-selection-lp.md</code></a>
+(commit <a href="https://github.com/litlfred/qou/commit/6b7d2ec4a8"><code>6b7d2ec4a8</code></a>) proves the operator-selection LP degenerate: <code>b_1 = 1</code>
 makes the first Frobenius row equal the objective vector, so the optimum is
 identically 0, <code>y_0* = 0</code> by strong duality, and the minimiser set is a
 positive-dimensional face. That commit fixed the content blocks and never
@@ -1390,9 +1390,9 @@ never 0. What it actually does is zero the two extremes <code>(k)</code> and <co
 (2H -1.3657 -> -1.6092; 6Li -1.0770 -> -1.6065). So correcting the dual is
 necessary and <strong>not sufficient</strong> — the gate is the mechanism.</li>
 </ul>
-<p>Probe: <code>computations/probes/uic_gate_justification_disproved_probe.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_gate_justification_disproved_probe.py"><code>computations/probes/uic_gate_justification_disproved_probe.py</code></a> (5/5).</p>
 <h2>Replacement objective — written up, two falsifiers run, decision is the owner's</h2>
-<p><code>docs/proposals/2026-09-05-operator-selection-objective-replacement.md</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/proposals/2026-09-05-operator-selection-objective-replacement.md"><code>docs/proposals/2026-09-05-operator-selection-objective-replacement.md</code></a>.</p>
 <p>New measurement: <strong>an index-set mismatch</strong>. The primal LP is NF-basis-indexed
 (<code>d = n! = 720</code> at n=6) while <code>prop:mass-coefficient-shadow-price</code> claims a
 <strong>partition's</strong> shadow price — 11 partitions of 6, not 720. No partition-indexed
@@ -1400,7 +1400,7 @@ LP exists in the corpus. The natural bridge makes the object a <code>d_lambda x 
 blocks, where the scalar type IS correct, are exactly the two <code>y_0 = 1/[k]_q!</code>
 zeroes out. Probe: <code>lp_partition_index_mismatch_probe.py</code> (4/4).</p>
 <p>Five options O1-O5 with cost / risk / what-each-forecloses; <strong>which one to take
-is the owner's decision</strong>, the same one <code>6b7d2ec4a8</code> declined, one level down.</p>
+is the owner's decision</strong>, the same one <a href="https://github.com/litlfred/qou/commit/6b7d2ec4a8"><code>6b7d2ec4a8</code></a> declined, one level down.</p>
 <ul>
 <li><strong>O3 falsifier FIRES</strong> (<code>sdp_o3_falsifier_probe.py</code>, 6/6). The block SDP does
 exclude all six LP-optimal vertices (min eig -7.33 / -3.85) but is degenerate
@@ -1419,7 +1419,7 @@ the feasible geometry still does not distinguish <code>B_3</code>, so selection 
 <h2>Still open on this bean</h2>
 <ul>
 <li>Step 3 (the float64 builder) — untouched by this session.</li>
-<li>6Li / A>=6 for the extensive term's SHAPE (<code>qou-brng</code>) — a run is in flight
+<li>6Li / A>=6 for the extensive term's SHAPE (<a href="../qou-brng/"><code>qou-brng</code></a>) — a run is in flight
 but that is a different question from the sign.</li>
 </ul>
 <h2>Owner ruling 2026-09-05 — O2 + O3′ chosen; O2 done, O3′ formalized</h2>
@@ -1453,7 +1453,7 @@ proved: that O3′ selects.</strong> The compute half of O3′ is not started.</
 ×14.4</strong>. Per nucleon, predicted <code>|B|/A</code> falls ×7.1 against AME's ×4.8 rise. The
 prediction is <strong>anti-correlated</strong> with its target, not merely sign-flipped. The
 sign is negative at A = 6 too, consistent with the gate.</p>
-<p><strong>The four-point plateau I quoted in PR #6752 (−7.271 / −7.742 / −7.456 /
+<p><strong>The four-point plateau I quoted in <a href="https://github.com/litlfred/qou/pull/6752">PR #6752</a> (−7.271 / −7.742 / −7.456 /
 −6.829) has provenance for ONE of its four figures.</strong> A fixed-string grep for
 the other three across <code>*.md</code>, <code>*.json</code>, <code>*.py</code> returns nothing anywhere in the
 tree; they came from conversation context. Kernel-vs-fallback differ by 17.29 %
@@ -1466,8 +1466,8 @@ drop (⁶Li is second <em>largest</em> there at −1.0770), and the gated-set si
 A = 6 is <strong>15</strong>, the largest in the series. Production magnitude falls where the
 gate admits the most partitions. The truncation argument covers absolute scale,
 not a reversed trend.</p>
-<p>Audit: <code>docs/audits/2026-09-05-li6-production-binding-anticorrelates.md</code>.</p>
-<h2>Step 3 done — and the builder was float64 in three places, not one (2026-09-05, PR #6794)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-li6-production-binding-anticorrelates.md"><code>docs/audits/2026-09-05-li6-production-binding-anticorrelates.md</code></a>.</p>
+<h2>Step 3 done — and the builder was float64 in three places, not one (2026-09-05, <a href="https://github.com/litlfred/qou/pull/6794">PR #6794</a>)</h2>
 <p>I had recorded the remaining defect as "the builder is still float64
 (<code>math.sqrt</code>, <code>1.0</code> literals, no <code>mp.dps</code>)" and framed leaving it as a
 deliberate ordering choice. Both were wrong: NO-FLOAT64 makes it a defect, not
@@ -1504,22 +1504,22 @@ RUNNING matrix's dtype, which starts as <code>np.eye</code> (float64), so an exa
 would have sent the first crossing into a scipy call that raises. They key on
 sigma now, and the COO accumulator is <code>dtype=object</code> rather than
 <code>zeros_like(M_run)</code>.</p>
-<p><strong>Verified.</strong> Against the closed form derived in <code>qou-4m9u</code>
+<p><strong>Verified.</strong> Against the closed form derived in <a href="../qou-4m9u/"><code>qou-4m9u</code></a>
 (<code>-1/(q(q^2+1))</code> at rho = -2): <strong>9.5e-52</strong>, was ~1e-16. Braid audit exit 0
 with the Python rows at <code>4.0e-50 / 3.2e-50</code> against Rust's <code>1.2e-50 / 2.0e-50</code>
 — previously <code>1.49e-16 / 1.52e-16</code>.</p>
 <p><strong>A hypothesis of mine, REFUTED.</strong> I proposed that main's "17.3 % off at
-deuterium" banner was the sparse path, since the 1e-14 merged in #6708 came
+deuterium" banner was the sparse path, since the 1e-14 merged in <a href="https://github.com/litlfred/qou/issues/6708">#6708</a> came
 from k = 4,5,6 which carry zero sparse partitions. Measured at k = 7 (2 sparse)
 and k = 8 (12 sparse): rel <strong>1.7e-14</strong> and <strong>8.9e-15</strong> — same order. The
 float64 defect does NOT account for 17.3 %.</p>
 <p><strong>Still open, and not mine to close without measuring:</strong> that banner's <em>braid</em>
-claim is stale (#6708 fixed it; the audit exits 0), so it tells a user their
+claim is stale (<a href="https://github.com/litlfred/qou/issues/6708">#6708</a> fixed it; the audit exits 0), so it tells a user their
 numbers are invalid when they are not. The 17.3 % half compares fallback
 against kernel — a different comparison from the one above, unrun here.</p>
 <h2>A-series COMPLETE (2026-09-05) — the plateau does not exist, and that was my claim</h2>
 <p>Owner asked for A = 3,4,5 kernel-live. Probe
-<code>computations/probes/uic_binding_a_series_kernel_live_probe.py</code>, 5/5, 11350 s.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_binding_a_series_kernel_live_probe.py"><code>computations/probes/uic_binding_a_series_kernel_live_probe.py</code></a>, 5/5, 11350 s.</p>
 <p><strong>All three unverified figures reproduce exactly</strong> — ³H <code>−7.742121347136118</code>
 (vs −7.742), ³He <code>−7.45619950551758</code> (vs −7.456), ⁴He <code>−6.828594293148849</code>
 (vs −6.829). The series was kernel-live; my caution was procedurally right and
@@ -1612,7 +1612,7 @@ A, differing only in Z, and the gate account predicts nothing about it;</li>
 <p><strong>Scoped:</strong> the probe's anti-correlation assertion compares only the extreme A
 points and the series is not monotone (⁵Li sits below ²H) — true of two
 endpoints, weaker than its passing suggests.</p>
-<p><strong>Post-merge check:</strong> ²H re-run after the sibling's #6794 exact-<code>mpf</code> fix is
+<p><strong>Post-merge check:</strong> ²H re-run after the sibling's <a href="https://github.com/litlfred/qou/issues/6794">#6794</a> exact-<code>mpf</code> fix is
 <strong>bit-identical</strong> (<code>−7.271102124876717</code>, MOVED: False), so the series stands.
 Mechanism: with the kernel live the Python sigma family is never consumed.</p>
 <p><strong>Still open:</strong> ⁶Li is the most extreme point and the one row not measured by
@@ -1623,7 +1623,7 @@ before anything is built on it.</p>
 against the recorded 4039.8 s run. The extreme outlier is real, and every row of
 the A-series is now measured or independently confirmed. It doubles as a much
 harder post-merge check than ²H (A = 6 exercises far more of the partition
-table), so <strong>#6794 does not move <code>binding_energy</code> on the kernel path</strong>,
+table), so <strong><a href="https://github.com/litlfred/qou/issues/6794">#6794</a> does not move <code>binding_energy</code> on the kernel path</strong>,
 confirmed at both ends of the mass range.</p>
 <p><strong>🛑 O3′ appears to SELECT — correcting my own §8 recommendation.</strong> I told the
 owner O3′ would fix the type error and leave selection open. Under the natural
@@ -1643,8 +1643,8 @@ rows, not derived (recorded in <code>BlockSDPNondegeneracy.lean</code>'s docstri
 that is the theorem's hypothesis and characters can in principle go negative).</p>
 <p><strong>This raises the value of the O3′ compute</strong>: authorised as a type fix, it may
 also be a selection principle.</p>
-<h2>🛑 CORRECTION to the O3′ selection claim — it is ATOM-INDEPENDENT (PR #6841)</h2>
-<p>#6752 merged reading O3′'s selection as <em>"which Wedderburn blocks the bound
+<h2>🛑 CORRECTION to the O3′ selection claim — it is ATOM-INDEPENDENT (<a href="https://github.com/litlfred/qou/pull/6841">PR #6841</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/6752">#6752</a> merged reading O3′'s selection as <em>"which Wedderburn blocks the bound
 state actually saturates"</em>. <strong>Wrong.</strong></p>
 <p><code>t_λ = w_λ · χ^λ(W_atom)</code>: <code>w_λ</code> depends only on the partition and <code>q</code>, and is
 identical for every atom at a given <code>n</code>; <code>χ^λ</code> carries all atom-dependence.
@@ -1663,7 +1663,7 @@ against w-spread 5.915× — and the argmin is unmoved anyway. The probe now
 asserts the <em>refutation</em>; the mechanism is <strong>open</strong>, and no replacement guess is
 offered for six rows.</p>
 <p>Probe <code>o3prime_selection_is_atom_independent</code> 4/4.</p>
-<h2>RE-MEASURED 2026-09-07 against <code>main</code> (PR #7073) — 4 of 6 are gone, and re-measuring found a NEW one</h2>
+<h2>RE-MEASURED 2026-09-07 against <code>main</code> (<a href="https://github.com/litlfred/qou/pull/7073">PR #7073</a>) — 4 of 6 are gone, and re-measuring found a NEW one</h2>
 <p>Do not act on the six findings above without re-checking them; most have moved.</p>
 <table>
 <thead>
@@ -1692,7 +1692,7 @@ offered for six rows.</p>
 <tr>
 <td>4</td>
 <td>half the matmuls are float64; the inter-nucleon <code>-h</code> straddle</td>
-<td><strong>STILL LIVE → fixed in #7073</strong> (below)</td>
+<td><strong>STILL LIVE → fixed in <a href="https://github.com/litlfred/qou/issues/7073">#7073</a></strong> (below)</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1706,7 +1706,7 @@ offered for six rows.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>The headline is superseded.</strong> "Cannot scale / deuterium ~40 days" was measured before the kernel landed. <code>qou-i7ju</code> records deuterium at <strong>942 s</strong> with the kernel live, against 22607 s on the fallback — and the fallback is 17.3 % off, because it uses braid-relation-violating matrices.</p>
+<p><strong>The headline is superseded.</strong> "Cannot scale / deuterium ~40 days" was measured before the kernel landed. <a href="../qou-i7ju/"><code>qou-i7ju</code></a> records deuterium at <strong>942 s</strong> with the kernel live, against 22607 s on the fallback — and the fallback is 17.3 % off, because it uses braid-relation-violating matrices.</p>
 <h3>Finding 4, localized and fixed</h3>
 <p>Six lines: the inter-nucleon crossings in <code>_step_chain_22</code> and <code>_step_chain_generic</code> used Python floats (<code>1.0</code>, <code>0.0</code>, <code>-h</code>, <code>_pn_d(h)</code>) while the intra-nucleon tables <code>_PROTON_G1</code> / <code>_NEUTRON_G1</code> carried exact <code>mpf</code>. Coefficient dtype histogram over every (nucleon, prev_types, n_gens) combination, n=480:</p>
 <pre><code>before  ('int','int') 220  ('int','mpf') 220  ('float','float') 40
@@ -1727,13 +1727,13 @@ k_exact=5   -0.7335499391634722   -0.7335499391634975   -0.7335499391634976
 k_exact=4        0                 3.35e-16
 k_exact=5      3.45e-14            1.36e-16
 </code></pre>
-<p>The boundary truncation is worth <strong>3.45e-14 relative at k_exact=5</strong> — ~150x the float64 floor and above the 1 ppQ L1 target — and <strong>zero at k_exact=4</strong>. It grows with the partition set. I first reported it as cosmetic on the k=4 arm alone; that was wrong and is corrected in the second commit of #7073.</p>
+<p>The boundary truncation is worth <strong>3.45e-14 relative at k_exact=5</strong> — ~150x the float64 floor and above the 1 ppQ L1 target — and <strong>zero at k_exact=4</strong>. It grows with the partition set. I first reported it as cosmetic on the k=4 arm alone; that was wrong and is corrected in the second commit of <a href="https://github.com/litlfred/qou/issues/7073">#7073</a>.</p>
 <h3>Also corrected: a stale convention claim in the <code>_pn_d</code> import note</h3>
 <p>It read "<code>-h/2</code> is <code>strict_averaged</code>" as though that were R3's outcome. R3 made <code>bring_color_weighted</code> canonical; <code>strict_averaged</code> is the colour-blind one the next sentence warns about. Live <code>PN_CONVENTION</code> is <code>bring_color_weighted</code>, and they are 6.9e-4 apart at this q0 (<code>-0.10445824776972631</code> vs <code>-0.10453014939781966</code>) — 12 orders above the 1 ppQ target. Do not "simplify" <code>_pn_d(h)</code> to <code>-h/2</code>.</p>
 <h3>What stays open (why this bean is NOT completed)</h3>
 <ul>
 <li>Findings <strong>5</strong> and <strong>6</strong> are unmeasured.</li>
-<li>The real ceiling on this producer is <strong>downstream of everything above</strong>: <code>unified_iterative_correction</code> narrows to float64 inside its own accumulation loop (<code>math.log(abs(tr_run))</code> returns a Python float whatever it is handed) and returns a Python <code>float</code>. Documented in-file, tracked separately, untouched by #7073.</li>
+<li>The real ceiling on this producer is <strong>downstream of everything above</strong>: <code>unified_iterative_correction</code> narrows to float64 inside its own accumulation loop (<code>math.log(abs(tr_run))</code> returns a Python float whatever it is handed) and returns a Python <code>float</code>. Documented in-file, tracked separately, untouched by <a href="https://github.com/litlfred/qou/issues/7073">#7073</a>.</li>
 </ul>
 <h2>Findings 5 and 6 now measured too (2026-09-07, same PR) — the table above is complete</h2>
 <p><strong>Finding 6 CONFIRMED.</strong> <code>k_exact</code> defaults to <code>k_max</code>, both <code>K_PARTITION_MAX = 11</code>, so the window <code>k_exact &#x3C; k &#x3C;= k_max</code> is empty and <code>active_gaussian</code> is <code>[]</code>:</p>
@@ -1752,7 +1752,7 @@ dim=24  numpy 32.54 ms   loop 34.96 ms   0.93x
 <p>numpy is faster at every dim, by 7-18 %. <strong>This is scope-(a), not (b):</strong> the claim does not reproduce in this container at these library versions, which is not the same as its having been wrong when taken. The arm that moved is numpy's (12.6 -> 9.5 ms at dim 16) while the loop arm is nearly unchanged (9.6 -> 10.65 ms), so a numpy version difference is the leading candidate — and it was <strong>not</strong> isolated, because this container has one numpy. Do not treat either figure as settled; re-measure.</p>
 <p>Two things worth carrying forward regardless of which figure holds. The docstring's "significant speedup" was wrong in <em>both</em> measurements — 7-18 % here, negative there, never significant. And object dtype has no BLAS, so numpy on this path is an elementwise Python loop with less interpreter overhead, not a kernel; nobody should expect a large factor from it either way. Both recorded at the docstring.</p>
 <p>My first pass at F5 reimplemented the loop branch with an <code>int</code> accumulator where <code>_matmul_dim</code> seeds with <code>0.0</code>; the numbers above are from the faithful version. The reimplementation gave 0.90-0.98x, so the conclusion did not turn on it, but a benchmark of a reimplementation is not a benchmark of the code.</p>
-<h2>The last row — the accumulator's float64 log — measured (PR #7082), plus a finding that outranks it</h2>
+<h2>The last row — the accumulator's float64 log — measured (<a href="https://github.com/litlfred/qou/pull/7082">PR #7082</a>), plus a finding that outranks it</h2>
 <h3>The narrowing is real and now fixed</h3>
 <p><code>unified_iterative_correction</code> fed every running trace through <code>math.log</code>, which returns a Python <code>float</code> whatever it is handed, so an <code>mpf</code> trace from the Rust MPFR kernel lost every digit past the 16th. <code>_exact_log</code> replaces the three sites (<code>L0</code>, the <code>m_max</code> rescale, <code>log|tr_run|</code>) at <code>_EXACT_COEFF_DPS</code>. Engaged, checked not assumed: a spy records 30 calls per A=2 run, inputs <code>{int, mpf}</code>, outputs all <code>mpf</code>.</p>
 <h3>What it moves — and where my own framing was wrong TWICE</h3>
@@ -1821,7 +1821,7 @@ A=4 k=4   gauss=169 -> -0.08058674847769143   gauss=0 -> same  (and the 2-ULP mo
 </ul>
 <p>This is stronger than finding 6, which said the tier is unreachable at the defaults. It is also <strong>inert when reachable</strong>, and now has a mechanism rather than just a count.</p>
 <p><strong>Not fixed, deliberately, and this is a decision for the author, not a typo.</strong> Pass 2 gates on <code>final_tr_sign</code>, which a Gaussian partition has no matrix to supply, so making the tier contribute requires deciding what its gate should be. Recorded at the code site; behaviour unchanged.</p>
-<h2>RETRACTION + resolution of the witness/return disagreement (2026-09-07, same PR #7082)</h2>
+<h2>RETRACTION + resolution of the witness/return disagreement (2026-09-07, same <a href="https://github.com/litlfred/qou/pull/7082">PR #7082</a>)</h2>
 <h3>🛑 RETRACTED: "the q-Gaussian tier is computed and DISCARDED"</h3>
 <p>The entry above says the tier's contribution is computed in Pass 1, accumulated into <code>cumul_total</code>, and then dropped because Pass 2 rebuilds the answer from <code>state</code> (exact partitions only). <strong>The mechanism is wrong. There is no contribution to drop.</strong></p>
 <p><code>delta_g</code> in the Gaussian loop is a <strong>hardcoded <code>0.0</code></strong>, deliberately, and the comment immediately above it says so: <em>"Extension to higher k via this approximation does NOT generate non-zero corrections — it correctly predicts that typical high-k partitions are SLACK and contribute nothing in the LP-dual framework."</em></p>
@@ -1859,10 +1859,10 @@ A=4 k=4   gauss=169 -> -0.08058674847769143   gauss=0 -> same  (and the 2-ULP mo
 <p><strong>The gate cannot be applied per step</strong>, which is why this is a rename and not a fix: <code>final_tr_sign</code> is a property of the atom's FINAL state, so at step k there is no fact of the matter about which partitions survive. An honest per-step running total is <em>necessarily</em> ungated; the defect was the name, not the number.</p>
 <p><strong>Safe: ZERO consumers.</strong> Measured over the whole tree, tracked and untracked. <code>probe_9b_manybody_expansion.py</code> writes a <code>cumulative_MeV</code> of its own into its own witness and never reads this one. <code>where_the_a_dependence_is_lost_probe.py</code> reads <code>raw_total_MeV</code> / <code>gated_total_MeV</code> — untouched, and it already distinguishes the two correctly.</p>
 <p>Verified after the rename: old key absent; <code>cumulative_ungated_MeV == raw_total_MeV</code>; and <code>float(gated_total_MeV) == </code> the returned value <strong>exactly</strong>.</p>
-<h2>The #7160 path-sum is NOT a route past this wall (2026-09-08, qou-hxz4)</h2>
-<p>Measured on the words <code>unified_iterative_correction</code> actually hands the kernel (captured by instrumenting <code>_lp_kernel_steps</code>): for every atom D/T/³He/⁴He/⁵Li and every k = 3..11 the word is a single seminormal segment covering all k−1 generators (generator index cycles <code>g mod (k−1)</code> through every letter), no cyclic rotation is multi-segment, and the T_w-support of the element lies in no 2-block parabolic product (k ≤ 7, rotations k ≤ 5) — so no Hecke-relation rewriting is level-local either. On such a word <code>chi_lambda_path_sum</code> degenerates to the O(L·dim²) direct seminormal trace in mpmath: 23–40× SLOWER than <code>lp_accumulator_step_traces_mpfr</code> at k = 6..8, while agreeing with it to 8.6e-50. The remaining cost is the kernel's O(L·dim²) at dims ≤ 2310 — steps 2–4 above stay the live plan. A level-local binding word would be the 3A-strand <code>atom_braid_word_3A</code> element, i.e. a different producer with different numbers (owner decision, framed in qou-hxz4). Probe <code>computations/probes/uic_word_level_locality_probe.py</code> (11/11); audit <code>docs/audits/2026-09-08-binding-word-not-level-local.md</code>.</p>
-<h2>The exactness stopped at the builder — PR #6807 (2026-09-05)</h2>
-<p>#6794 made <code>_build_ysn_matrices</code> exact and I wrote step 3 up as done. It was
+<h2>The <a href="https://github.com/litlfred/qou/issues/7160">#7160</a> path-sum is NOT a route past this wall (2026-09-08, <a href="../qou-hxz4/">qou-hxz4</a>)</h2>
+<p>Measured on the words <code>unified_iterative_correction</code> actually hands the kernel (captured by instrumenting <code>_lp_kernel_steps</code>): for every atom D/T/³He/⁴He/⁵Li and every k = 3..11 the word is a single seminormal segment covering all k−1 generators (generator index cycles <code>g mod (k−1)</code> through every letter), no cyclic rotation is multi-segment, and the T_w-support of the element lies in no 2-block parabolic product (k ≤ 7, rotations k ≤ 5) — so no Hecke-relation rewriting is level-local either. On such a word <code>chi_lambda_path_sum</code> degenerates to the O(L·dim²) direct seminormal trace in mpmath: 23–40× SLOWER than <code>lp_accumulator_step_traces_mpfr</code> at k = 6..8, while agreeing with it to 8.6e-50. The remaining cost is the kernel's O(L·dim²) at dims ≤ 2310 — steps 2–4 above stay the live plan. A level-local binding word would be the 3A-strand <code>atom_braid_word_3A</code> element, i.e. a different producer with different numbers (owner decision, framed in <a href="../qou-hxz4/">qou-hxz4</a>). Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/uic_word_level_locality_probe.py"><code>computations/probes/uic_word_level_locality_probe.py</code></a> (11/11); audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-08-binding-word-not-level-local.md"><code>docs/audits/2026-09-08-binding-word-not-level-local.md</code></a>.</p>
+<h2>The exactness stopped at the builder — <a href="https://github.com/litlfred/qou/pull/6807">PR #6807</a> (2026-09-05)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/6794">#6794</a> made <code>_build_ysn_matrices</code> exact and I wrote step 3 up as done. It was
 not: the <em>consumers</em> threw the exactness away twice, and the second one is a
 defect I had walked past twice in this same file.</p>
 <p><strong>1. Ambient <code>mp.dps</code>.</strong> mpmath rounds every operation to the ambient
@@ -1920,11 +1920,11 @@ an already-made commit, so its "main" column was the post-fix tree and it
 reported <code>0.00e+00</code> on six of seven rows. A stash is not a baseline.</p>
 <h2>The stale fallback banner is corrected — and only half of it could be</h2>
 <p><code>_warn_if_kernel_absent</code> told every reader the fallback family "VIOLATES the
-braid relation ... not a representation of H_n(q)". <strong>False since #6708</strong>;
+braid relation ... not a representation of H_n(q)". <strong>False since <a href="https://github.com/litlfred/qou/issues/6708">#6708</a></strong>;
 <code>ysn_braid_relation_audit.py</code> exits 0. The banner was asserting a retired
 defect in the one place a reader meets it cold.</p>
 <p><strong>The 17.3 % is re-scoped, not deleted.</strong> It was measured against the
-<em>pre-#6708</em> fallback — the braid-violating family, i.e. the mechanism it was
+<em>pre-<a href="https://github.com/litlfred/qou/issues/6708">#6708</a></em> fallback — the braid-violating family, i.e. the mechanism it was
 attributed to and which no longer exists. Whether a gap remains AT
 <code>binding_energy(1,1)</code> is <strong>unmeasured</strong>: that arm is 6.3 h and was not re-run.</p>
 <p>What was re-measured, both arms live (<code>pyhecke_native</code> IS available in this
@@ -1949,7 +1949,7 @@ audit that establishes the fallback is a representation.</p>
 <li><strong>Finding 1</strong> (the <code>if s['sparse'] and not exact_chain:</code> guard) is <strong>already
 fixed on <code>main</code></strong> by a prior session; <code>exact_chain</code> survives only in a
 comment. The "order of work" list still has it as step 1.</li>
-<li><strong>The scipy sparse-BLAS branch is now DEAD CODE.</strong> Since #6794 the partition
+<li><strong>The scipy sparse-BLAS branch is now DEAD CODE.</strong> Since <a href="https://github.com/litlfred/qou/issues/6794">#6794</a> the partition
 table holds <strong>69 tuple + 124 <code>_ExactCOO</code> carriers and zero <code>csr_matrix</code></strong>, so
 <code>_sigma_is_exact</code> is always true: measured <strong>276 dispatch decisions at k=8,
 0 to scipy</strong>. Both <code>else: Msig = sig_sparse.T.dot(M_run.T).T</code> arms are
@@ -1988,14 +1988,14 @@ in C rather than in the interpreter, and that alone is worth ~2x.</p>
  16  float64    0.000004     0.000475        0.01x
 </code></pre>
 <p><strong>I tested the one mechanism that would have made BOTH measurements right,
-and it does not hold.</strong> Finding 5 predates PR #6794, which made every sigma
-exact, and #6807, which raises the ambient precision — so "the bean measured
+and it does not hold.</strong> Finding 5 predates <a href="https://github.com/litlfred/qou/pull/6794">PR #6794</a>, which made every sigma
+exact, and <a href="https://github.com/litlfred/qou/issues/6807">#6807</a>, which raises the ambient precision — so "the bean measured
 at dps 15, where the relative overheads differ" was the obvious
 reconciliation. Measured at the bean's own stated dim on partition (3,2,1):</p>
 <pre><code>dps=15   numpy 0.008222   loop 0.017834   ratio 0.46x   numpy FASTER
 dps=70   numpy 0.008118   loop 0.016902   ratio 0.48x   numpy FASTER
 </code></pre>
-<p>The verdict does not flip. So #6807 is not what changed the answer, and the
+<p>The verdict does not flip. So <a href="https://github.com/litlfred/qou/issues/6807">#6807</a> is not what changed the answer, and the
 <strong>cause of the discrepancy with the recorded 0.0126 / 0.0096 is
 UNDETERMINED</strong> — the bean does not record its harness, and I did not
 reconstruct it. What is established is that the figure does not reproduce on
@@ -2038,7 +2038,7 @@ isotope table. The isotope-table bottleneck is whatever the Rust kernel
 itself costs, which this did not measure.</p>
 <h2>The dead-branch claim is now ESTABLISHED, not assumed — and two of my own defects (2026-09-05)</h2>
 <p>I published <em>"both <code>else: Msig = sig_sparse.T.dot(M_run.T).T</code> arms are
-unreachable"</em> in this bean and in #6807's body on the strength of a
+unreachable"</em> in this bean and in <a href="https://github.com/litlfred/qou/issues/6807">#6807</a>'s body on the strength of a
 measurement over <code>_PARTITION_TABLE</code> only: zero <code>csr_matrix</code> carriers, 276
 dispatch decisions at k=8 and none to scipy. <strong>That is a corpus-wide claim
 from a table-wide measurement</strong> — it says nothing about a caller that builds
@@ -2057,10 +2057,10 @@ accepts a sigma family from a parameter.</li>
 <p>The 25 other <code>csr_matrix</code> sites in <code>computations/</code> build their own matrices
 in their own modules (<code>threerow_chi_sparse</code>, <code>aoperator_a5_crosscheck</code>, four
 probes, …) and never reach this dispatch.</p>
-<p><strong>Two defects found doing it, both introduced by #6794, both mine.</strong></p>
+<p><strong>Two defects found doing it, both introduced by <a href="https://github.com/litlfred/qou/issues/6794">#6794</a>, both mine.</strong></p>
 <ol>
 <li><code>_build_ysn_matrices_exact</code>'s docstring said <em>"For dim >= sparse_threshold,
-returns scipy.sparse.csr_matrix objects"</em>. It returns <code>_ExactCOO</code>. #6794
+returns scipy.sparse.csr_matrix objects"</em>. It returns <code>_ExactCOO</code>. <a href="https://github.com/litlfred/qou/issues/6794">#6794</a>
 changed the emit — csr_matrix is float64 and cannot hold mpf — and left the
 docstring describing the behaviour it had replaced. Same shape as the
 <code>markovZ</code> docstring that read convention C over a convention-D body: <strong>a
@@ -2072,11 +2072,11 @@ not used, which is still the live reason.</li>
 <p>Verified unchanged after the edit: 69 tuple + 124 <code>_ExactCOO</code> carriers,
 <code>unified_iterative_correction(1,1,k=7) = -2.020000814981466</code>,
 <code>atom_character_raw (4,2,1) = -0.8256259468119246</code>.</p>
-<h2>Steps 4b and 2 resolved (2026-09-11, PR #7187) — one by removal, one by a refusal</h2>
+<h2>Steps 4b and 2 resolved (2026-09-11, <a href="https://github.com/litlfred/qou/pull/7187">PR #7187</a>) — one by removal, one by a refusal</h2>
 <p>Both were put to the owner first under the 2026-09-07 ask-the-owner directive
 (neither increases precision; neither is corpus-derived) and both approved.</p>
 <h3>The dead scipy arms are gone</h3>
-<p>#6807 established the branch unreachable and left the removal out as
+<p><a href="https://github.com/litlfred/qou/issues/6807">#6807</a> established the branch unreachable and left the removal out as
 behavioural. Removed now, <strong>measured twice before touching anything</strong>:</p>
 <pre><code>CENSUS, every sigma of every family in _PARTITION_TABLE
   sigma matrices examined   1528
@@ -2114,7 +2114,7 @@ per-step <code>(trace, log_norm)</code> with the <code>max|M| > 1e80</code> resc
 this loop: <code>M @ (c*sigma + d*I)</code> is the same operation.
 <code>unified_iterative_correction</code> and <code>atom_character_raw</code> both call it through
 <code>_lp_kernel_steps</code>. <strong><code>_contrib_single_partition</code> never did</strong> — which is
-exactly why #6807 measured it at 25 <code>_matmul_dim</code> calls per partition against
+exactly why <a href="https://github.com/litlfred/qou/issues/6807">#6807</a> measured it at 25 <code>_matmul_dim</code> calls per partition against
 0 for the other two. The file already carries the note for the same defect one
 fix earlier ("this loop was left behind"); it was left behind twice.</p>
 <p>Wired, no new Rust. Measured same-process, <code>_HAS_LP_KERNEL</code> toggled per arm:</p>
@@ -2191,8 +2191,8 @@ bean stays OPEN.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>What actually grows with A - measured, and it is NOT the partition set</h2>
-<p>Measured on <code>claude/sv7h-binding-scaling-endtoend-2026-09-12</code> at <code>b969fbb11fd</code>,
-while checking a sibling's convention claim (PR #7229 comments). This bears
+<p>Measured on <code>claude/sv7h-binding-scaling-endtoend-2026-09-12</code> at <a href="https://github.com/litlfred/qou/commit/b969fbb11fd"><code>b969fbb11fd</code></a>,
+while checking a sibling's convention claim (<a href="https://github.com/litlfred/qou/pull/7229">PR #7229</a> comments). This bears
 directly on this bean's TITLE, so recording it here rather than only in the
 reply.</p>
 <p><strong><code>_PARTITION_TABLE</code> is A-INDEPENDENT.</strong> It is built at
@@ -2220,25 +2220,25 @@ is <code>lp_shadow_price = w_lam/d_lam - 1/[k]_q!</code> with <code>w_lam = d_q^
 <strong>no <code>z</code> in it at all</strong>, so neither convention C nor D - and it zeroes 14 of
 193, all of them 1-row <code>(k)</code> / 1-column <code>(1^k)</code> blocks. <strong>147 of 193 have
 <code>ell(lam) >= 3</code> and nonzero weight.</strong> There is no free 90 % to reclaim.</p>
-<p>Open tension recorded for whoever owns <code>qou-46ys</code>: <code>qou-w06d</code> proves "a block
+<p>Open tension recorded for whoever owns <a href="../qou-46ys/"><code>qou-46ys</code></a>: <a href="../qou-w06d/"><code>qou-w06d</code></a> proves "a block
 that prices anything must have at most two rows" over the D-truncated Markov
 weight, while the production accumulator prices 147 blocks with <code>ell >= 3</code> over
 the un-truncated q-Wedderburn weight. Two different <code>w</code>; only one is canonical.
 Scope (a) - measured on this cone at this commit; which side should move is NOT
 established here.</p>
-<p>Float64 residue found in <code>lp_shadow_price</code> on the way: bean <code>qou-f2pf</code>.</p>
-<h2>Round 68 Formalization Progress (PR #8285)</h2>
+<p>Float64 residue found in <code>lp_shadow_price</code> on the way: bean <a href="../qou-f2pf/"><code>qou-f2pf</code></a>.</p>
+<h2>Round 68 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8285">PR #8285</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.MassTheory.BlockSDPNondegeneracy.net_and_obj_add</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code>, Commit 2 / Witness <code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, PR <code>litlfred/qou#8285</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/twobody_deficit_regulator_sdp_milnor_probe.py</code>, <code>scriptHash: 39a564805d3e</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/70bec575bb493c7f91cf1b39cb54e58ef8343777"><code>70bec575bb493c7f91cf1b39cb54e58ef8343777</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/250465c60a6cea44d9f569e88cc79ee2c8d8051b"><code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8285"><code>litlfred/qou#8285</code></a>).</li>
 </ul>
 <h2>2026-11-17 sibling sweep</h2>
 <p>A sibling measured an accuracy ceiling for this route (see table). Left: record the ceiling in the audit doc; no new fit.
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
 <h2>2026-11-23 — main sync (binding-leftovers thread)</h2>
-<p>Main at 7836e3c2290. New: <code>computations/probes/light_nuclei_a2_a3/hecke_flint.py</code>, an exact Hecke engine over ℤ/ℚ[h, z]. Measured by its own probes (not re-run here): A = 3 bond-structure in about 1 s with z free; ⁴He all-pairs exact in about 25 min on 4 cores. That is the A ≥ 3 cost this bean said was unmeasured (deuteron row 817 s on the old producer, A = 3 never finished).
-What remains: the production binding producer still uses the old H_{3A} block sum and is not wired to flint. So this bean is SIMPLIFIED, not done: the job is now wiring flint into the producer and re-measuring, not designing a scalable path. The words are now the ruled γγ chain (#9053), so #7876 no longer blocks it.</p>
-<h2>2026-11-27 — A = 2..4 end-to-end timing measured (thread "Measure tritium binding timing", PR #9483)</h2>
+<p>Main at 7836e3c2290. New: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/light_nuclei_a2_a3/hecke_flint.py"><code>computations/probes/light_nuclei_a2_a3/hecke_flint.py</code></a>, an exact Hecke engine over ℤ/ℚ[h, z]. Measured by its own probes (not re-run here): A = 3 bond-structure in about 1 s with z free; ⁴He all-pairs exact in about 25 min on 4 cores. That is the A ≥ 3 cost this bean said was unmeasured (deuteron row 817 s on the old producer, A = 3 never finished).
+What remains: the production binding producer still uses the old H_{3A} block sum and is not wired to flint. So this bean is SIMPLIFIED, not done: the job is now wiring flint into the producer and re-measuring, not designing a scalable path. The words are now the ruled γγ chain (<a href="https://github.com/litlfred/qou/issues/9053">#9053</a>), so <a href="https://github.com/litlfred/qou/issues/7876">#7876</a> no longer blocks it.</p>
+<h2>2026-11-27 — A = 2..4 end-to-end timing measured (thread "Measure tritium binding timing", <a href="https://github.com/litlfred/qou/pull/9483">PR #9483</a>)</h2>
 <p>The A = 3 row that died on a reboot on 2026-09-12 now exists. Main @ 22b1f41, <code>pyhecke_native</code> 0.9.0 built in-container, kernel asserted, <code>COMPUTE_DPS</code> 70, defaults <code>k_exact = k_max = 11</code>, one fresh process per isotope (<code>binding_scaling_endtoend_probe.py --iso X --out FILE</code>):</p>
 <table>
 <thead>
@@ -2276,9 +2276,9 @@ What remains: the production binding producer still uses the old H_{3A} block su
 </tr>
 </tbody>
 </table>
-<p>The container rebooted between 3H and 3He. Each row is one uninterrupted process, so every row is complete. 2H is 16.5x faster than the 816.811 s row of 2026-09-12. The likely cause is the 2026-11-21 LP-kernel speedup (<code>ffbcef8388</code>, 10-12x, byte-identical) plus the 2026-10-13 memoisation (<code>157032dffa</code>). The split between those and the container was NOT measured, so the September and November rows are not one scaling series.</p>
+<p>The container rebooted between 3H and 3He. Each row is one uninterrupted process, so every row is complete. 2H is 16.5x faster than the 816.811 s row of 2026-09-12. The likely cause is the 2026-11-21 LP-kernel speedup (<a href="https://github.com/litlfred/qou/commit/ffbcef8388"><code>ffbcef8388</code></a>, 10-12x, byte-identical) plus the 2026-10-13 memoisation (<a href="https://github.com/litlfred/qou/commit/157032dffa"><code>157032dffa</code></a>). The split between those and the container was NOT measured, so the September and November rows are not one scaling series.</p>
 <p>Timing only. The <code>value</code> field is not a binding number (2026-11-15 γγ ruling). Four points at A ≤ 4 do not settle the title claim, which is about large A, so the bean stays open. Raw checkpoint lines: <code>/mnt/project-files/qns-gaps-2026-11-27/sv7h-run/checkpoint.jsonl</code> (project folder).</p>
-<h2>2026-11-27 — A = 6, 7 added (PR #9516)</h2>
+<h2>2026-11-27 — A = 6, 7 added (<a href="https://github.com/litlfred/qou/pull/9516">PR #9516</a>)</h2>
 <p>Same setup, opt-in <code>--iso 6Li 7Li</code>:</p>
 <table>
 <thead>
@@ -2305,11 +2305,11 @@ What remains: the production binding producer still uses the old H_{3A} block su
 </tbody>
 </table>
 <p>Added time per extra nucleon: 33 s (2H->3H), 30 s (3H->4He), 39 s (4He->6Li), 63 s (6Li->7Li). Six points at A ≤ 7, not a fitted law; the title claim is about large A, so the bean stays open. 7Li needed four tries: three detached runs were killed by container restarts (peak RSS 0.93 GB of 15 GB, so not memory). A detached background job does not keep an idle cloud container alive; run long jobs as session-tracked jobs.</p>
-<h2>2026-11-27 — exact convention-D engine reaches A = 12 (PR #9474, head 4bd3fda82c)</h2>
-<p><code>computations/probes/light_nuclei_a2_a3/hecke_tl.py</code>: the convention-D trace computed through the Temperley–Lieb quotient (z_D = q²/[2] is the sl₂ point; σ ↦ q − e; exact by uniqueness of the Markov trace), as a sweep of width A + 2 over planar diagrams. Checked exactly against <code>hecke_flint</code> (50 cells, q = 3/2), against the nine ⁴He all-pairs cells (1e-28), and the re-layout braid identity in the free group.</p>
+<h2>2026-11-27 — exact convention-D engine reaches A = 12 (<a href="https://github.com/litlfred/qou/pull/9474">PR #9474</a>, head 4bd3fda82c)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/light_nuclei_a2_a3/hecke_tl.py"><code>computations/probes/light_nuclei_a2_a3/hecke_tl.py</code></a>: the convention-D trace computed through the Temperley–Lieb quotient (z_D = q²/[2] is the sl₂ point; σ ↦ q − e; exact by uniqueness of the Markov trace), as a sweep of width A + 2 over planar diagrams. Checked exactly against <code>hecke_flint</code> (50 cells, q = 3/2), against the nine ⁴He all-pairs cells (1e-28), and the re-layout braid identity in the free group.</p>
 <p>Measured (witness <code>binding-scale-tl.witness.json</code>): every A = 2..11 cell on both γγ routes (chain; sequential capture over/under) and the ¹²C chain computed; all unbind (B_log &#x3C; 0, preregistered P1). Sequential cell cost: ⁶Li 0.5 s, ⁷Li 2.8 s, ⁸Be 15 s, ⁹Be 105 s, ¹⁰B 520 s, ¹¹B 3,366 s (~×5 per nucleon); ¹²C chain 241 s. ¹²C sequential still running.</p>
 <p>Precision trap found: at 768 bits the sequential sweep loses every digit at A = 9 (ball 0 ± 1e59). The probe now escalates precision until the certified relative radius &#x3C; 1e-40 and records <code>prec_bits</code>.</p>
-<h2>2026-11-27 — 12C sequential cells (PR #9802, head fbc25df8e15)</h2>
+<h2>2026-11-27 — 12C sequential cells (<a href="https://github.com/litlfred/qou/pull/9802">PR #9802</a>, head fbc25df8e15)</h2>
 <p>over −234.18 keV (15575 s), under −251.00 keV (15482 s), both at 3072 bits, width 14, 2.67e6 terms. Both unbind. The A = 9–12 grid is now complete. Sequential cost runs from 0.5 s (6Li) to 15500 s (12C), about ×4.6 per nucleon.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

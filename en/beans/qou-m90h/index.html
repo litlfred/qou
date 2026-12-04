@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found on PR #7061 while classifying witness churn from verification runs.</p>
+<p>Found on <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a> while classifying witness churn from verification runs.</p>
 <h2>The defect</h2>
-<p><code>_EPHEMERAL_META_FIELDS</code> in <code>tools/qou-substrate/python/qou_substrate/witness.py</code>
+<p><code>_EPHEMERAL_META_FIELDS</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a>
 masks ten keys:</p>
 <pre><code>commitSha, computedAt, durationMs, durationSeconds, duration_sec,
 elapsed_s, elapsed_sec, elapsed_seconds, environment, scriptCommitSha
@@ -1320,7 +1320,7 @@ code you intend to read.</p>
 files that main regenerates on its own cadence, so committing one from a
 feature branch either walks a drain-only ratchet backwards (if this tree is
 behind main) or acquires a conflict that recurs until the branch merges (even
-at 0 behind). Both failure modes are measured; see bean <code>qou-v0t8</code>.</p>
+at 0 behind). Both failure modes are measured; see bean <a href="../qou-v0t8/"><code>qou-v0t8</code></a>.</p>
 </blockquote>
 <p>Worth knowing BEFORE running it, because the instruction arrives at the end of a
 three-minute run whose output is easy to skim past — and the reflex on seeing
@@ -1418,7 +1418,7 @@ key from dicts <em>and</em> walks lists, at any depth. So adding <code>ms</code>
 <p>The set's own comment already carries the precedent for refusing this:</p>
 <blockquote>
 <p><code>wall_sec</code> — also in the corpus, also a duration — would need BOTH halves and
-is <strong>deliberately NOT added blind</strong>; see <code>qou-ywee</code>.</p>
+is <strong>deliberately NOT added blind</strong>; see <a href="../qou-ywee/"><code>qou-ywee</code></a>.</p>
 </blockquote>
 <p>and the docstring at :2658 names <em>'the recursive-mask collision-risk note'</em>.
 This is that risk, realised.</p>
@@ -1447,7 +1447,7 @@ keeps its name. Up to 26 files.</li>
 <p><strong>The 28-file false-positive stands</strong> and is unaffected by any of this: 26
 genuine durations still read as REAL VALUE CHANGE on every re-run.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-pg2r</code> (work-plan reorganisation 2026-10-04). Evidence: [B] both: a timing key (durationSec / ms) missing from _EPHEMERAL_META_FIELDS - one fix
+<p>Duplicate of <a href="../qou-pg2r/"><code>qou-pg2r</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] both: a timing key (durationSec / ms) missing from _EPHEMERAL_META_FIELDS - one fix
 Content is untouched; only this work item is closed.</p>
 
 

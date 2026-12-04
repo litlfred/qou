@@ -1223,17 +1223,17 @@ and the monoidality statement TYPECHECKS against it:</p>
 </code></pre>
 <p>The FIELD is not added to PivotalCategory, on purpose. That class is already
 merged to main, so adding a field breaks pivotalOfBraided unless the proof
-(qou-wqst) lands in the same commit. Field and proof go together or not at all --
+(<a href="../qou-wqst/">qou-wqst</a>) lands in the same commit. Field and proof go together or not at all --
 do not add the field speculatively.</p>
-<p>BLOCKED 2026-08-26: see qou-wqst — the monoidality field is unprovable for pivotalOfBraided because drinfeldIso is not monoidal.</p>
-<h2>UNBLOCKED 2026-08-26 (PR #5859)</h2>
+<p>BLOCKED 2026-08-26: see <a href="../qou-wqst/">qou-wqst</a> — the monoidality field is unprovable for pivotalOfBraided because drinfeldIso is not monoidal.</p>
+<h2>UNBLOCKED 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5859">PR #5859</a>)</h2>
 <p>The blocker was formulational and is gone: <code>twist_drinfeld_monoidal_tensorDoubleDualIso</code> states
 the monoidality in the exact shape a field would take.</p>
 <p><strong>Still not a mechanical edit.</strong> The field cannot be added while <code>pivotalOfBraided</code> is an
 instance — it is unprovable there because it is FALSE.  Landing the field means replacing that
 instance with a ribbon-hypothesis one, i.e. a behavioural change to a class already on main.
 Own PR, own review.</p>
-<h2>DONE 2026-08-26 — PR #5860 (Option A, owner-chosen)</h2>
+<h2>DONE 2026-08-26 — <a href="https://github.com/litlfred/qou/pull/5860">PR #5860</a> (Option A, owner-chosen)</h2>
 <p><code>PivotalCategory</code> now carries <code>pivotor_tensor</code>.  <code>pivotalOfBraided</code> removed (unconstructible
 because false); <code>pivotalOfRibbon</code> added, requiring <code>[BalancedCategory C]</code>.</p>
 <p><strong>Measured, not assumed:</strong> instance search confirmed a symmetric right-rigid category still

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T20:15:44Z">2026-09-12 20:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:30Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><strong>This is an owner decision, not agent work</strong>, and it is the successor to
-<code>qou-46ys</code> (the convention migration, which is complete — see PR #7240 §2).</p>
+<a href="../qou-46ys/"><code>qou-46ys</code></a> (the convention migration, which is complete — see <a href="https://github.com/litlfred/qou/pull/7240">PR #7240</a> §2).</p>
 <p><strong>The decision.</strong> The <code>A(K)</code> factor that every A3/A4 binding probe rests on is
 proportional to a quantity the producers call <code>Vol_hyp</code>:</p>
 <pre><code>A(K) = VOL(K)/[8]_q · [3]_q^{2(Z−1)} · (√q + 1/√q)^{4N}
@@ -1251,7 +1251,7 @@ a variable named <code>Vol_hyp</code> will conclude it does.</li>
 <ul>
 <li><strong>(A) Keep <code>VOL</code> as-is, relabel only.</strong> <em>Means:</em> the pseudo-volume is accepted
 as the intended combinatorial invariant; only the name was wrong. <em>Costs:</em> the
-label fix is already done (#7240), so nothing further. <em>Risks:</em> a
+label fix is already done (<a href="https://github.com/litlfred/qou/issues/7240">#7240</a>), so nothing further. <em>Risks:</em> a
 simplification-path-dependent number stays load-bearing in every A3/A4 probe.
 <em>Commits to:</em> defending "SnapPy's simplification path" as a derivation step.</li>
 <li><strong>(B) Re-derive <code>VOL</code> from the canonical braid closure under the production
@@ -1271,9 +1271,9 @@ refuted and both its audits are bannered.</li>
 </ul>
 <p><strong>Blast radius in real terms.</strong> <code>VOL_PHASE4_Z1/Z2</code> is hardcoded in <strong>8+</strong>
 producers/probes: <code>gap_a3_overshoot_robustness_check.py</code>,
-<code>gap_a3_deuteron_A_D_overshoot.py</code>, <code>probes/gap_a3_plambda_bar_even_admissibility_probe.py</code>,
-<code>probes/gap_a4_He3_residual_probe.py</code> (+<code>_perknot_rerun</code>),
-<code>probes/gap_a4_cross_isotope_residual_probe.py</code>, <code>probes/gap_a4_S_K_additive_probe.py</code>.
+<code>gap_a3_deuteron_A_D_overshoot.py</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a3_plambda_bar_even_admissibility_probe.py"><code>probes/gap_a3_plambda_bar_even_admissibility_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a4_He3_residual_probe.py"><code>probes/gap_a4_He3_residual_probe.py</code></a> (+<code>_perknot_rerun</code>),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a4_cross_isotope_residual_probe.py"><code>probes/gap_a4_cross_isotope_residual_probe.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gap_a4_S_K_additive_probe.py"><code>probes/gap_a4_S_K_additive_probe.py</code></a>.
 None currently feeds a reader-facing prediction — the A3 overshoot is refuted and
 the L2 dashboard's binding rows do not consume <code>A(K)</code>.</p>
 <p><strong>My judgement, not a finding:</strong> <strong>(D) for now, (B) when the binding arc next needs
@@ -1285,8 +1285,8 @@ measured above, does not actually reach this input.</p>
 is about the <strong>route</strong>, not merely the convention frame. Worth knowing before
 anyone re-attempts the trend.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-v2om</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-v2om/"><code>qou-v2om</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>In-progress in Round 99 PR <a href="https://github.com/litlfred/qou/issues/8444">litlfred/qou#8444</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

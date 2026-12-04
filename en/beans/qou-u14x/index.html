@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-27T15:22:44Z">2026-07-27 15:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> Done: sin→cos fixed (d60d98d484). qou-pzzl was scrapped into this bean, so the residual factor-2 (Φ vs 𝔙) question should be recorded on qou-yh67. Residual inconsistency: the docstrings disagree on τ (FigureEight says −i√3, the audit +i√3, this title 2i√3). Absolute sign and scale depend on the meridian normalisation (u=log M vs ½log λ), which no file pins.</p>
-<p>Evidence: Fix landed in d60d98d484: <code>ArgUPhaseBranchSelection.lean:59 nzImVolume = (√3/2) r² cos(2φ)</code> (was sin), with audit <code>docs/audits/2026-07-27-nzImVolume-sincos-convention-bug.md</code>. Both files now give Im ∝ +(Re²u−Im²u). The remaining factor 2 is the documented Φ=2𝔙 object choice (<code>ObservableComplexVolumeVsFullPotential.lean</code>, sorry-free), tracked by qou-yh67. My A-polynomial check (scratchpad apoly5.py) reproduces the cos form. Its magnitude depends on the meridian normalisation: u=log M gives Im Φ/((√3/4)u²) = ±4.000003 at u=0.001, with sign set by branch.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> Done: sin→cos fixed (d60d98d484). <a href="../qou-pzzl/">qou-pzzl</a> was scrapped into this bean, so the residual factor-2 (Φ vs 𝔙) question should be recorded on <a href="../qou-yh67/">qou-yh67</a>. Residual inconsistency: the docstrings disagree on τ (FigureEight says −i√3, the audit +i√3, this title 2i√3). Absolute sign and scale depend on the meridian normalisation (u=log M vs ½log λ), which no file pins.</p>
+<p>Evidence: Fix landed in d60d98d484: <code>ArgUPhaseBranchSelection.lean:59 nzImVolume = (√3/2) r² cos(2φ)</code> (was sin), with audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-27-nzImVolume-sincos-convention-bug.md"><code>docs/audits/2026-07-27-nzImVolume-sincos-convention-bug.md</code></a>. Both files now give Im ∝ +(Re²u−Im²u). The remaining factor 2 is the documented Φ=2𝔙 object choice (<code>ObservableComplexVolumeVsFullPotential.lean</code>, sorry-free), tracked by <a href="../qou-yh67/">qou-yh67</a>. My A-polynomial check (scratchpad apoly5.py) reproduces the cos form. Its magnitude depends on the meridian normalisation: u=log M gives Im Φ/((√3/4)u²) = ±4.000003 at u=0.001, with sign set by branch.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

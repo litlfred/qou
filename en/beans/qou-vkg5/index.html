@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T13:55:07Z">2026-08-08 13:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:55:00Z">2026-11-28 19:55 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p><code>QOU/Mathlib/AlienDerivation.lean</code>.</p>
 <p>Its header used to list four things the file formalizes. Items 3 and 4 were
-never in it — a plan read as an inventory. The header now says so (PR #4771).</p>
+never in it — a plan read as an inventory. The header now says so (<a href="https://github.com/litlfred/qou/pull/4771">PR #4771</a>).</p>
 <p><strong>§3 is closed</strong>, and the reason it was stuck is worth recording: the obstacle
 was a single lemma missing from <em>Mathlib</em>, not from this corpus. <code>Derivation</code>
 has <code>leibniz</code>, <code>leibniz_pow</code>, <code>leibniz_inv</code>, <code>leibniz_div</code> but no iterate —
@@ -1264,7 +1264,7 @@ be confluenced to the classical setting (<code>L1 → (x−1)σ²</code>, not ra
 <a href="../docs/audits/2026-08-08-rsz-c1-infinity-route-closed.md"><code>2026-08-08-rsz-c1-infinity-route-closed.md</code></a>),
 so a classical bridge equation would not transfer to it even once proved.</p>
 <h2>LANDED 2026-08-08 — the relation is encoded, with a model that makes it bite</h2>
-<p><code>QOU/Mathlib/AlienBridgeEquation.lean</code>, sorry-free (PR #4771).</p>
+<p><code>QOU/Mathlib/AlienBridgeEquation.lean</code>, sorry-free (<a href="https://github.com/litlfred/qou/pull/4771">PR #4771</a>).</p>
 <p>Done exactly as this bean specified — as a <strong>field</strong> on a bundled <code>BridgeSystem</code>
 (<code>ord</code>, <code>alien : Ω → Derivation</code>, <code>weight : Ω → R</code>, <code>bridge</code>), not an <code>axiom</code>,
 not an unconditional theorem about the existing <code>AlienDerivationSystem</code>.</p>
@@ -1329,7 +1329,7 @@ a resurgent function is untouched.</li>
 <p>Item 2 is the one that matters for the C1 residual. Closing is a human action —
 leaving status as-is.</p>
 <h2>Item 2 ANSWERED 2026-08-08 — multiplicative, and forced; the mixed case is the general one</h2>
-<p><code>QOU/Mathlib/QAlienBridgeEquation.lean</code>, sorry-free (PR #4771).</p>
+<p><code>QOU/Mathlib/QAlienBridgeEquation.lean</code>, sorry-free (<a href="https://github.com/litlfred/qou/pull/4771">PR #4771</a>).</p>
 <p>The open question was whether the q-native weight shift is additive or
 multiplicative. <strong>It is multiplicative, and the dichotomy is forced rather than a
 modelling choice.</strong></p>
@@ -1396,7 +1396,7 @@ the additive-vs-multiplicative ambiguity that blocked it is gone.</li>
 </ol>
 <p>Closing is a human action — leaving status as-is.</p>
 <h2>2026-08-08 (later) — the twist, E_q proved forced, and where the gap now sits</h2>
-<p>Three further commits on PR #4771, all sorry-free.</p>
+<p>Three further commits on <a href="https://github.com/litlfred/qou/pull/4771">PR #4771</a>, all sorry-free.</p>
 <h3>A correction to my own structure</h3>
 <p><code>QBridgeSystem</code> (committed an hour earlier) assumed <code>σ ∘ Δ_ω ∘ σ⁻¹</code> is a multiple
 of <strong><code>Δ_ω</code> itself</strong> — the same index. For q-difference equations that is an
@@ -1431,7 +1431,7 @@ in three pieces:</p>
 </table>
 <p>Together: <strong><code>E_q</code> is not a convenient base, it is the unique quotient on which the
 bridge relation can be index-preserving.</strong> Independent corroboration of the
-corpus's <code>E_q</code> framing (<code>qou-qbe9x</code>, where <code>x = q⁻²</code> was found to be the identity
+corpus's <code>E_q</code> framing (<a href="../qou-qbe9x/"><code>qou-qbe9x</code></a>, where <code>x = q⁻²</code> was found to be the identity
 orbit <code>[q⁻²] = [1]</code>).</p>
 <p><code>conjDeriv_iterate</code> is the content of the twist when it is <em>not</em> removed:
 <code>σⁿΔ_ωσ⁻ⁿ = (∏_{k&#x3C;n} c_{shiftᵏω})·Δ_{shiftⁿω}</code> — weights accumulate along the
@@ -1494,7 +1494,7 @@ not say C1's weight is trivial.</p>
 <ol>
 <li><em>[standard q-difference theory, not proved here]</em> slope denominator <code>s</code> ⇒
 ramification index <code>s</code>; C1 at <code>∞</code> has <code>s = 2</code>, so <code>ζ² = x</code>. Not a fresh
-assumption — PR #4721's degree budget independently found ramify-then-level-2
+assumption — <a href="https://github.com/litlfred/qou/pull/4721">PR #4721</a>'s degree budget independently found ramify-then-level-2
 is the only pairing with sub-quadratic leftover (<code>ramified_qBorel_budget</code>,
 <code>m² = m(m−1) + m</code>).</li>
 <li><em>[proved]</em> the dilation lifts to <code>ζ ↦ c·ζ</code> with <code>c² = q</code>, and <code>q</code> is <strong>not a
@@ -1571,8 +1571,8 @@ come from the quadratic <code>deg_q(cₙ) = n²</code> factor</li>
 </ol>
 <p>A candidate failing any of these is wrong before any further computation.</p>
 <h2>2026-08-08 (later) — the determinant ties both ends; the ∞ EXPONENTS are settled</h2>
-<p><code>QOU/QBeta/C1DeterminantRelation.lean</code> + <code>computations/qbeta/c1_determinant_end_consistency_probe.py</code>
-(PR #4783), sorry-free.</p>
+<p><code>QOU/QBeta/C1DeterminantRelation.lean</code> + <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c1_determinant_end_consistency_probe.py"><code>computations/qbeta/c1_determinant_end_consistency_probe.py</code></a>
+(<a href="https://github.com/litlfred/qou/pull/4783">PR #4783</a>), sorry-free.</p>
 <p>The <code>0</code>-side exponents and the <code>∞</code>-side edge equation came from <em>different data</em>
 — coefficients at <code>x = 0</code> versus the Newton polygon. Nothing said they were
 mutually consistent. <code>det A = a₀/a₂ = −(q−1)/(q²x−1)</code> is the multiplier of the
@@ -1622,7 +1622,7 @@ exactly the deck sign. Nothing left to choose.</p>
 exponents are the <strong>diagonal</strong> of the local structure, the multiplier is
 <strong>off-diagonal</strong> connection data between sectors — invisible to any determinant
 or Vieta relation. No amount of further local algebra will produce it.</p>
-<p>Scoreboard for <code>qou-vkg5</code>:</p>
+<p>Scoreboard for <a href="./"><code>qou-vkg5</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1681,10 +1681,10 @@ compute, nonexistent.</strong></p>
 established the pure-isoclinic single edge three weeks earlier, machine-checked;
 <a href="../docs/audits/2026-07-20-qlift-doorI-analytic-summation.md"><code>2026-07-20-qlift-doorI-analytic-summation.md</code> §1</a>
 records the Stokes-sheaf reading from RSZ; and <code>rszIsoformalDim_one</code>'s docstring,
-which I wrote in #4721, says verbatim <em>"A pure isoclinic module has no isoformal
+which I wrote in <a href="https://github.com/litlfred/qou/issues/4721">#4721</a>, says verbatim <em>"A pure isoclinic module has no isoformal
 moduli, hence no Stokes data to extract."</em> I then stated the opposite three times.</p>
 <p>Cause: a framing error, not a computation error, and the same shape as the one
-#4721 fixed. #4721 killed the <em>derivation</em> of "two Stokes multipliers" but I kept
+<a href="https://github.com/litlfred/qou/issues/4721">#4721</a> fixed. <a href="https://github.com/litlfred/qou/issues/4721">#4721</a> killed the <em>derivation</em> of "two Stokes multipliers" but I kept
 the <em>noun</em> as the name of the residual and never re-asked whether the object
 survived its own refutation. The corpus-grep would have caught it — I grepped for
 <code>{0,1,∞}</code>, for beans, for declaration collisions, but never for <code>pure isoclinic</code>,
@@ -1716,7 +1716,7 @@ the phrase that decides it (6 hits, 3 prior audits).</p>
 </tr>
 </tbody>
 </table>
-<p>The "residual freedom" I described in #4771/#4783 as constraining an unknown
+<p>The "residual freedom" I described in <a href="https://github.com/litlfred/qou/issues/4771">#4771</a>/#4783 as constraining an unknown
 multiplier is in fact the <em>entire</em> local invariant, and it is computed.</p>
 <h3>What remains — stated as questions, not as open items</h3>
 <ol>
@@ -1735,12 +1735,12 @@ lemma was already there and got restated wrongly anyway) + audit
 <h2>2026-08-08 (final) — corpus-grep on the two "questions": BOTH already worked</h2>
 <p>The owner asked me to check the two items I had recorded as questions. Neither is
 open, and the check turned up three corrections to my own work.</p>
-<p><strong>Q1 — global <code>0</code>↔<code>∞</code> connection data: NOT open. Built, under bean <code>qou-wgnx</code>.</strong>
+<p><strong>Q1 — global <code>0</code>↔<code>∞</code> connection data: NOT open. Built, under bean <a href="../qou-wgnx/"><code>qou-wgnx</code></a>.</strong>
 Theta-normalised canonical solutions at <code>∞</code> (residual <code>1e-62</code>); the connection
 matrix <code>P = Y₀⁻¹Y_∞</code>; the pole divisor; and the <strong>basis-invariant</strong> cross-ratio
 <code>χ = P₀₀P₁₁/(P₀₁P₁₀)</code> in closed form (worst deviation <code>5.3e-63</code>), shape confirmed
 against Lin–Ma–Xu arXiv:2412.02281 Thm 1.2. Lean: <code>C1ConnectionPoles.lean</code>,
-<code>C1ZeroSideExponents.lean</code>, sorry-free. <code>qou-wgnx</code>'s open item #1 is the Stokes
+<code>C1ZeroSideExponents.lean</code>, sorry-free. <a href="../qou-wgnx/"><code>qou-wgnx</code></a>'s open item #1 is the Stokes
 multipliers proper — functions of <code>χ</code>, remaining step convention-dependent.</p>
 <p><strong>Q2 — the <code>q^{½ℤ}</code> lattice: the gloss was wrong, and the corpus had warned.</strong>
 <code>c3_w2_c1_theta_canonical.py</code> carries a section headed <em>"The convention finding —
@@ -1768,36 +1768,36 @@ read this before citing <code>B = ±sqrt(q-1)/q</code>"</em>, recorded 2026-08-0
 </table>
 <p>They differ by <code>q^{1/4}</code>; the edge root <strong>provably does not satisfy the indicial
 equation</strong>. I cited <code>±√(q−1)/q</code> as "the ∞ exponent data indexing the sectors" in
-#4783 — the exact string that warning names. So #4771's gloss "C1's <code>∞</code> weight
+<a href="https://github.com/litlfred/qou/issues/4783">#4783</a> — the exact string that warning names. So <a href="https://github.com/litlfred/qou/issues/4771">#4771</a>'s gloss "C1's <code>∞</code> weight
 lies in <code>q^{½ℤ}</code>" does not follow (<code>q^{3/4} ∉ q^{½ℤ}</code>); the <em>algebra</em> about the
 <strong>dilation lift</strong> stands and has been re-scoped in place.</p>
-<p><strong>Q3 (unasked, found anyway) — #4771/#4783 duplicated <code>C1ZeroSideExponents.lean</code>.</strong>
+<p><strong>Q3 (unasked, found anyway) — <a href="https://github.com/litlfred/qou/issues/4771">#4771</a>/#4783 duplicated <code>C1ZeroSideExponents.lean</code>.</strong>
 That file already had the indicial polynomial, Vieta as an iff over a generic
 <code>CommRing</code>, and the <code>(q−1)(q−5)</code> factorisation — plus <code>conjugate_pair_iff</code> and
 <code>|t|² = q−1</code>, which I do not have. My copies are retired; the results are now
 derived from <code>C1ZeroSide.vieta</code>. What survives as genuinely new: the <code>det A</code>
 two-end cross-check and the non-square proof.</p>
-<p><strong>And #4790's framing was dangerous.</strong> "There is no Stokes multiplier at C1's ∞"
-would read as voiding <code>qou-wgnx</code>'s live open item. Two objects share the name:
-<em>local isoformal moduli at <code>∞</code></em> (dim 0, genuinely empty — what #4790 retracts)
-and <em>the connection-matrix multipliers</em> (global, open, being worked). #4790 now
+<p><strong>And <a href="https://github.com/litlfred/qou/issues/4790">#4790</a>'s framing was dangerous.</strong> "There is no Stokes multiplier at C1's ∞"
+would read as voiding <a href="../qou-wgnx/"><code>qou-wgnx</code></a>'s live open item. Two objects share the name:
+<em>local isoformal moduli at <code>∞</code></em> (dim 0, genuinely empty — what <a href="https://github.com/litlfred/qou/issues/4790">#4790</a> retracts)
+and <em>the connection-matrix multipliers</em> (global, open, being worked). <a href="https://github.com/litlfred/qou/issues/4790">#4790</a> now
 distinguishes them explicitly, in the audit and in the Lean docstring.</p>
 <h3>Root cause, same in all three</h3>
 <p>Not the mathematics — the search. I grepped for names I had invented rather than
-for concepts, so never reached <code>qou-wgnx</code>, the <code>c3_w2_c1_*</code> scripts, or
+for concepts, so never reached <a href="../qou-wgnx/"><code>qou-wgnx</code></a>, the <code>c3_w2_c1_*</code> scripts, or
 <code>C1ZeroSideExponents.lean</code>. The phrase that would have found all of them on day
 one is <code>pure isoclinic</code>; the phrase that would have caught the <code>q^{1/4}</code> is
 <code>sqrt(q-1)/q</code>.</p>
-<p><strong>This bean is subordinate to <code>qou-wgnx</code> on the C1 <code>∞</code> axis.</strong> Anyone picking up
+<p><strong>This bean is subordinate to <a href="../qou-wgnx/"><code>qou-wgnx</code></a> on the C1 <code>∞</code> axis.</strong> Anyone picking up
 C1 connection/Stokes work should start there, not here.</p>
-<h2>2026-08-08 — #4790's second row was wrong too; and the triviality is now 4×-confirmed</h2>
-<p>Read <code>qou-wgnx</code> properly (1179 lines). Two things.</p>
-<p><strong>1. My #4790 "read this first" table has a wrong status.</strong> It says the
+<h2>2026-08-08 — <a href="https://github.com/litlfred/qou/issues/4790">#4790</a>'s second row was wrong too; and the triviality is now 4×-confirmed</h2>
+<p>Read <a href="../qou-wgnx/"><code>qou-wgnx</code></a> properly (1179 lines). Two things.</p>
+<p><strong>1. My <a href="https://github.com/litlfred/qou/issues/4790">#4790</a> "read this first" table has a wrong status.</strong> It says the
 connection-matrix Stokes multipliers are <em>"OPEN and live"</em>. They are not — they
-are <strong>trivial</strong>, by the same pure-isoclinic argument, and <code>qou-wgnx</code> entries 21,
+are <strong>trivial</strong>, by the same pure-isoclinic argument, and <a href="../qou-wgnx/"><code>qou-wgnx</code></a> entries 21,
 22 and 23 all say so. I read that bean's <strong>top summary</strong>, which was headed "read
 this first" and was itself stale from entry ~18, listing them as open item #1.</p>
-<p>The <em>distinction</em> #4790 draws is real — local isoformal moduli at <code>∞</code> and
+<p>The <em>distinction</em> <a href="https://github.com/litlfred/qou/issues/4790">#4790</a> draws is real — local isoformal moduli at <code>∞</code> and
 connection-matrix data are genuinely different objects. What is wrong there is
 the second one's <strong>status</strong>.</p>
 <p><strong>2. The triviality now has four independent confirmations</strong>, and mine adds one
@@ -1816,43 +1816,43 @@ genuinely distinct route:</p>
 </tr>
 <tr>
 <td><code>Λ_I(M)</code> trivial ⇒ <code>H¹(E_q, Λ_I(M₀))</code> a point (RSZ §5)</td>
-<td><code>qou-wgnx</code> entry 21</td>
+<td><a href="../qou-wgnx/"><code>qou-wgnx</code></a> entry 21</td>
 </tr>
 <tr>
 <td>DVRSZ survey: <em>pur ⟺ une seule pente</em>; <code>T±</code> are two <strong>exponents at one slope</strong></td>
-<td><code>qou-wgnx</code> entry 22</td>
+<td><a href="../qou-wgnx/"><code>qou-wgnx</code></a> entry 22</td>
 </tr>
 <tr>
 <td><strong>RSZ Thm 3.3.5's dimension formula</strong>, <code>Σ_{i&#x3C;j} rᵢrⱼ(μⱼ−μᵢ)</code> empty at <code>k = 1</code></td>
-<td>this bean / PR #4790, Lean <code>c1_infinity_isoformalDim_eq_zero</code></td>
+<td>this bean / <a href="https://github.com/litlfred/qou/pull/4790">PR #4790</a>, Lean <code>c1_infinity_isoformalDim_eq_zero</code></td>
 </tr>
 </tbody>
 </table>
 <p>The fourth is a <em>different theorem</em> from the first three, so it is corroboration
 rather than repetition — but it is corroboration of something already settled,
-not a new result, and #4790 should not have presented it as resolving anything.</p>
-<p><strong>3. The same process failure, twice, one day apart.</strong> <code>qou-wgnx</code> entry 23 is the
+not a new result, and <a href="https://github.com/litlfred/qou/issues/4790">#4790</a> should not have presented it as resolving anything.</p>
+<p><strong>3. The same process failure, twice, one day apart.</strong> <a href="../qou-wgnx/"><code>qou-wgnx</code></a> entry 23 is the
 prior agent owning this exact miss and writing the standing lesson: <em>"grep the
 corpus first, especially when the target is phrased as 'open'."</em> I then repeated
 it — and missed the bean containing the lesson.</p>
 <p>That lesson has a hole, now patched: it is defeated when the <strong>summary at the top
-of the bean is itself the stale thing</strong>. <code>qou-wgnx</code>'s "read this first" block said
+of the bean is itself the stale thing</strong>. <a href="../qou-wgnx/"><code>qou-wgnx</code></a>'s "read this first" block said
 the multipliers were open while its own entries 21–23 said the opposite. Fixed
 there, with the staleness recorded rather than silently overwritten.</p>
-<p><strong>This bean is subordinate to <code>qou-wgnx</code>.</strong> Live follow-ons there are <code>qou-c1ln</code>
-(discharge the numerics in Lean) and <code>qou-c1wr</code> (the C1 work is invisible to the
+<p><strong>This bean is subordinate to <a href="../qou-wgnx/"><code>qou-wgnx</code></a>.</strong> Live follow-ons there are <a href="../qou-c1ln/"><code>qou-c1ln</code></a>
+(discharge the numerics in Lean) and <a href="../qou-c1wr/"><code>qou-c1wr</code></a> (the C1 work is invisible to the
 manifest graph; its natural home is a leaf block). Neither is a Stokes multiplier.</p>
-<h2>Progress (PR #8199)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8199">PR #8199</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/RouteCDTChiralityAndQBridgeTaming.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/route-c-dt-chirality-and-qbridge-taming.witness.json</code> (<code>scriptHash: d89ffef0f347</code>, <code>scriptCommitSha: d6aa2e9463a3ba079ec1d472e356f34252ece779</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8199 (<code>1f4bf9af7d58a057599a62f5a8d42748dc742ea8</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8199">PR #8199</a> (<a href="https://github.com/litlfred/qou/commit/1f4bf9af7d58a057599a62f5a8d42748dc742ea8"><code>1f4bf9af7d58a057599a62f5a8d42748dc742ea8</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8199, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "lean(qou-vkg5): the twist -- E_q is FORCED, proved; and a correction to my own structure"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8199">#8199</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-08: "lean(<a href="./">qou-vkg5</a>): the twist -- E_q is FORCED, proved; and a correction to my own structure"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-28 — closed on owner approval (thread "Assess alien calculus for open gaps")</h2>
-<p>Owner approved closing (message "y", 2026-11-28T19:46Z). Both halves of the plan are on main: the classical bridge equation as a hypothesis field with proved consequences (<code>MathlibExt/AlienBridgeEquation.lean</code>) and the q-native form with multiplicative weight plus unipotent part (<code>MathlibExt/QAlienBridgeEquation.lean</code>), both sorry-free. The one remaining item, C1's weight at infinity, dissolved: C1 is pure isoclinic at infinity, so it has no q-alien derivations there (<code>BindingNoAlienPlane</code>, <code>c1_infinity_isoformalDim_eq_zero</code>, qou-wgnx entries 21 to 23). Leftover, no math: the header of <code>MathlibExt/AlienDerivation.lean</code> still says section 4 is unproved and should point to <code>AlienBridgeEquation.lean</code>.</p>
+<p>Owner approved closing (message "y", 2026-11-28T19:46Z). Both halves of the plan are on main: the classical bridge equation as a hypothesis field with proved consequences (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/AlienBridgeEquation.lean"><code>MathlibExt/AlienBridgeEquation.lean</code></a>) and the q-native form with multiplicative weight plus unipotent part (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/QAlienBridgeEquation.lean"><code>MathlibExt/QAlienBridgeEquation.lean</code></a>), both sorry-free. The one remaining item, C1's weight at infinity, dissolved: C1 is pure isoclinic at infinity, so it has no q-alien derivations there (<code>BindingNoAlienPlane</code>, <code>c1_infinity_isoformalDim_eq_zero</code>, <a href="../qou-wgnx/">qou-wgnx</a> entries 21 to 23). Leftover, no math: the header of <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/AlienDerivation.lean"><code>MathlibExt/AlienDerivation.lean</code></a> still says section 4 is unproved and should point to <code>AlienBridgeEquation.lean</code>.</p>
 
 
 </section>

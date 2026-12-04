@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T23:35:32Z">2026-08-15 23:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:39Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-15 while draining <code>canonical-mass-table-extended</code> under <code>qou-xwet</code>.</p>
+<p>Found 2026-08-15 while draining <code>canonical-mass-table-extended</code> under <a href="../qou-xwet/"><code>qou-xwet</code></a>.</p>
 <h2>Two implementations of one rule, and they disagree</h2>
 <p>The same witness, measured two ways:</p>
 <table>
@@ -1243,10 +1243,10 @@ details.bb-more > .bb-log-list {
 </table>
 <p>The gate is right. <code>canonical_mass_table_extended.py</code> now emits every numeric
 column as a float PLUS a full-precision <code>_str</code> companion at OUTPUT_DPS=60, which
-is exactly the shadow rule <code>qou-ftuv</code> established: an f64 beside a <code>_str</code>
+is exactly the shadow rule <a href="../qou-ftuv/"><code>qou-ftuv</code></a> established: an f64 beside a <code>_str</code>
 carrying >17 significant digits is a shadow, not a defect. The ratchet reports
 <code>24 -> 0</code> for the file.</p>
-<p><code>_raw_float_paths</code> (<code>tools/qou-substrate/python/qou_substrate/witness.py:505</code>)
+<p><code>_raw_float_paths</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py#L505"><code>tools/qou-substrate/python/qou_substrate/witness.py:505</code></a>)
 yields EVERY float unconditionally. It implements none of the three exemptions
 the gate does: no shadow rule, no <code>LP_DUAL_F64_FIELDS</code> carve-out, no
 <code>float64-integrator</code> tier.</p>
@@ -1267,7 +1267,7 @@ when someone is doing the right thing. A correctly-drained producer raises.</li>
 </ol>
 <h2>The fix, and the reason I did not just make it</h2>
 <p>Teach <code>_raw_float_paths</code> the same three exemptions. The obstacle is that the
-authoritative implementation lives in <code>computations/witness_raw_float64_audit.py</code>
+authoritative implementation lives in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_raw_float64_audit.py"><code>computations/witness_raw_float64_audit.py</code></a>
 while the locator is in the <code>qou-substrate</code> package, so the package cannot import
 it without an upside-down dependency. Copy-pasting the predicate creates two
 copies of a rule that already exists twice — which is the present bug.</p>
@@ -1281,12 +1281,12 @@ where witness format lives), and have the audit import them. One home.</li>
 witness_raw_float64_audit before acting)" — so the wrong remedy stops being
 the headline.</li>
 </ol>
-<p>Not done in PR #5165: <code>qou_substrate</code> has 309 in-repo importers and this is a
+<p>Not done in <a href="https://github.com/litlfred/qou/pull/5165">PR #5165</a>: <code>qou_substrate</code> has 309 in-repo importers and this is a
 shared-package refactor, not a rider on a mass-table fix. Option 2 alone is small
 enough to be safe if option 1 stalls.</p>
-<h2>Progress 2026-11-17 (PR #8290)</h2>
-<p>Implemented the full-precision <code>*_str</code> shadow rule, <code>LP_DUAL_F64_FIELDS</code> carve-out, <code>_EPHEMERAL_META_FIELDS</code> timing carve-out, <code>float64-integrator</code> / deprecated <code>float64</code> tier carve-outs, and exact integral float handling in <code>qou_substrate.witness._raw_float_paths</code> (with unit tests in <code>tools/qou-substrate/tests/test_declared_tolerance_literal.py</code>) on PR #8290 (<code>1c907342f24ac048c99eb24f30832b0b87b024b0</code>).</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<h2>Progress 2026-11-17 (<a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a>)</h2>
+<p>Implemented the full-precision <code>*_str</code> shadow rule, <code>LP_DUAL_F64_FIELDS</code> carve-out, <code>_EPHEMERAL_META_FIELDS</code> timing carve-out, <code>float64-integrator</code> / deprecated <code>float64</code> tier carve-outs, and exact integral float handling in <code>qou_substrate.witness._raw_float_paths</code> (with unit tests in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/tests/test_declared_tolerance_literal.py"><code>tools/qou-substrate/tests/test_declared_tolerance_literal.py</code></a>) on <a href="https://github.com/litlfred/qou/pull/8290">PR #8290</a> (<a href="https://github.com/litlfred/qou/commit/1c907342f24ac048c99eb24f30832b0b87b024b0"><code>1c907342f24ac048c99eb24f30832b0b87b024b0</code></a>).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

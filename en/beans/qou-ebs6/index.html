@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:47:13Z">2026-08-30 14:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:51Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Arc bk-crossing mass-binding. Raised as the third of three candidate closures (with the
-signed/unsigned multiplicity criterion and the n_α≥5 geometry, both of which CLOSED — PR #6252).
+signed/unsigned multiplicity criterion and the n_α≥5 geometry, both of which CLOSED — <a href="https://github.com/litlfred/qou/pull/6252">PR #6252</a>).
 This one does NOT close, and this bean records why, so the next agent does not spend a session
 rediscovering it or, worse, lands a fit.</p>
 <h2>What it is</h2>
@@ -1234,7 +1234,7 @@ support actually is.</p>
 <p>Three data points exist in the model's domain, and after the n_α≥5 geometry result that domain is
 now provably small:</p>
 <ol>
-<li><strong>QOU.Mass.EquilateralBound (PR #6252) shows the complete-graph bond count C(n_α,2) is
+<li><strong>QOU.Mass.EquilateralBound (<a href="https://github.com/litlfred/qou/pull/6252">PR #6252</a>) shows the complete-graph bond count C(n_α,2) is
 GEOMETRICALLY UNREALIZABLE for n_α ≥ 5</strong> — at most four mutually equidistant centres fit in ℝ³.
 So the model's own bond count is valid only for n_α ≤ 4.</li>
 <li>Inside that valid domain the available nuclei are ⁸Be (n_α=2), ¹²C (3), ¹⁶O (4). <strong>Exactly
@@ -1267,10 +1267,10 @@ anti-laundering discipline would catch it only if the reviewer knows the DOF cou
 the count is recorded here. If b_αα falls out of a construction built for another reason, that is
 route (a) and is welcome; reverse-engineering it is not.</p>
 <h2>Progress 2026-11-17 (lane-e925)</h2>
-<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>AlphaClusterContactCeilingAndDOFCount.lean</code>, <code>ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean</code>, <code>NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean</code>) and verified at 50 dps in <code>computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py</code> (<code>computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8327 (<code>ready: 826901651d0315e3267e85bf8f3b7fc2527847c3</code>).</p>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>AlphaClusterContactCeilingAndDOFCount.lean</code>, <code>ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean</code>, <code>NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean</code>) and verified at 50 dps in <code>computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py</code> (<code>computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8327">PR #8327</a> (<code>ready: 826901651d0315e3267e85bf8f3b7fc2527847c3</code>).</p>
 <h2>Round 75 Progress (2026-11-17T11:49:05Z)</h2>
 <ul>
-<li>Advanced in PR <code>litlfred/qou#8329</code> (branch <code>feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1</code>, head <code>d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3</code>).</li>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8329"><code>litlfred/qou#8329</code></a> (branch <code>feat/round75-blocklen-equilateral-bondletter-descent-framing-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3"><code>d2c6d3d8e433b1ecf3e00634b44d230b097bc7d3</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

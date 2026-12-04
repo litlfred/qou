@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T08:13:13Z">2026-10-10 08:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T10:18:49Z">2026-10-10 10:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-6766</code> on 2026-10-10 (seven findings packed into one title).
+<p>Split out of <a href="../qou-6766/"><code>qou-6766</code></a> on 2026-10-10 (seven findings packed into one title).
 This is residual item (2) of four — <strong>and the item as originally stated does not
 reproduce.</strong> Recording both halves, because the negative is the more useful one.</p>
 <h2>The original complaint, "Li6 table order", is NOT reproducible</h2>
-<p>Checked <code>folio/quantum-observable-universe/nuclear-interactions/li6-derived-nf.md</code>
+<p>Checked <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/li6-derived-nf.md"><code>folio/quantum-observable-universe/nuclear-interactions/li6-derived-nf.md</code></a>
 against its sibling <code>li6-derived-nf-table-data.md</code>. The narrative and the table
 agree on every orderable claim:</p>
 <table>
@@ -1257,7 +1257,7 @@ three ordinal claims. State what observation would separate them before
 re-opening this half.</p>
 <h2>What IS there: <code>|def|</code> is an undefined synonym for the defined <code>|dem|</code></h2>
 <p><code>def:demand-profile</code>
-(<code>folio/quantum-observable-universe/nuclear-interactions/demand-profile.md</code>)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-profile.md"><code>folio/quantum-observable-universe/nuclear-interactions/demand-profile.md</code></a>)
 formally defines</p>
 <pre><code>dem(A) = {(w, c_w) : c_w &#x3C; 0}        |dem| = Σ_{c_w &#x3C; 0} |c_w|
 </code></pre>
@@ -1271,7 +1271,7 @@ doubly-magic nucleus attains <code>|def| = 0</code>"</em>, same quantity, same r
 </ul>
 <p>Counts, corpus-wide in <code>.md</code>: <code>\mathrm{dem}</code> in <strong>5</strong> files (including the three
 <code>demand-*</code> blocks that define and use it), <code>\mathrm{def}</code> in <strong>2</strong> — the two
-above. <strong>Neither symbol appears in <code>notation/notation-register.md</code>.</strong></p>
+above. <strong>Neither symbol appears in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-register.md"><code>notation/notation-register.md</code></a>.</strong></p>
 <p>So this is one quantity under two names, the minority name having no definition
 anywhere, in a corpus whose §7aa register is meant to be authoritative.</p>
 <h2>Options</h2>
@@ -1291,12 +1291,12 @@ kind of fix that the register exists to make unnecessary.</p>
 <p><strong>Default if unanswered: (3), nothing changes.</strong> Two blocks keep an undefined
 symbol; no number moves, nothing downstream reads either name.</p>
 <p><strong>Blast radius:</strong> <code>ex:li6-derived-nf</code>, <code>ex:o16-derived-nf</code>, and
-<code>notation/notation-register.md</code>. No compute, no Lean, no witness.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-register.md"><code>notation/notation-register.md</code></a>. No compute, no Lean, no witness.</p>
 <h2>ENACTED 2026-10-10 — owner picked it; option 1, as recommended</h2>
 <p><code>|\mathrm{def}|</code> → <code>|\mathrm{dem}|</code> at both sites (<code>li6-derived-nf.md:18</code>,
 <code>o16-derived-nf.md:23</code>), and a new <strong>"Demand magnitude: always $|\mathrm{dem}|$,
 never $|\mathrm{def}|$"</strong> section in
-<code>folio/quantum-observable-universe/notation/notation-collisions.md</code>. Measured
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/notation/notation-collisions.md"><code>folio/quantum-observable-universe/notation/notation-collisions.md</code></a>. Measured
 after: <strong>zero</strong> <code>mathrm{def}</code> occurrences remain anywhere in the content tree.</p>
 <p>It went to the collisions file rather than a per-chapter register table because
 <code>nuclear-interactions</code> has no register table of its own, and because a

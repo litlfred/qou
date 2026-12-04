@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up from <code>qou-d8m1</code>, which made the tie <strong>available</strong> but did not force anything through it.</p>
-<h2>State after qou-d8m1</h2>
+<p>Follow-up from <a href="../qou-d8m1/"><code>qou-d8m1</code></a>, which made the tie <strong>available</strong> but did not force anything through it.</p>
+<h2>State after <a href="../qou-d8m1/">qou-d8m1</a></h2>
 <p><code>QOU/Archimedean/GroundRingEval.lean</code> gives a <strong>constructed</strong> <code>ι : R_q →+* ℝ</code>
 (<code>evalAt</code>, with <code>evalAt_T : T n ↦ q0 ^ n</code> pinning it as substitution) and
 <code>ArchimedeanRealisation</code>, whose <code>toArchimedeanSubstrateField</code> produces the
@@ -1224,9 +1224,9 @@ archimedean layer from the categorical one.</p>
 <p>But the bare <code>ArchimedeanSubstrateField</code> is <strong>still directly constructible</strong>,
 and the 20 library modules that carry it were left untouched. So the tie is
 opt-in: an instance can still posit a real field unrelated to any
-<code>SubstrateParameter</code>. The defect qou-d8m1 describes is fixed <em>in principle</em> and
+<code>SubstrateParameter</code>. The defect <a href="../qou-d8m1/">qou-d8m1</a> describes is fixed <em>in principle</em> and
 still reachable <em>in practice</em>.</p>
-<h2>The design question qou-d8m1 answered only implicitly</h2>
+<h2>The design question <a href="../qou-d8m1/">qou-d8m1</a> answered only implicitly</h2>
 <p>That bean asked whether the tie belongs <strong>on</strong> <code>ArchimedeanSubstrateField</code> or
 beside it. I took the second option — a separate <code>ArchimedeanRealisation</code> — to
 keep blast radius at 2 files while the construction was being established.
@@ -1240,7 +1240,7 @@ once empty.</li>
 <li><strong>Leave as is</strong> — the tie is available and documented; anyone positing an
 untied field is now doing so visibly.</li>
 </ol>
-<p>Costing (1) needs the parent-first read <code>qou-mtcx</code> taught and <code>qou-mt7r</code>
+<p>Costing (1) needs the parent-first read <a href="../qou-mtcx/"><code>qou-mtcx</code></a> taught and <a href="../qou-mt7r/"><code>qou-mt7r</code></a>
 repeated: check what the 20 modules actually need before assuming they can all
 supply a <code>SubstrateParameter</code>. Some may legitimately be archimedean-only.</p>
 <h2>Do not conflate with the τ wall</h2>
@@ -1249,7 +1249,7 @@ supply a <code>SubstrateParameter</code>. Some may legitimately be archimedean-o
 thing. Migration here is hygiene, not progress on that.</p>
 <h2>Summary of Changes — 2026-08-24</h2>
 <p><strong>The migration this bean proposed was the wrong shape, and measuring first is
-what showed it.</strong> Commit <code>a770e71954c</code>.</p>
+what showed it.</strong> Commit <a href="https://github.com/litlfred/qou/commit/a770e71954c"><code>a770e71954c</code></a>.</p>
 <h3>The 20 was a count of the wrong thing</h3>
 <p>20 modules <em>mention</em> <code>ArchimedeanSubstrateField</code>. Only a site that
 <strong>constructs</strong> one can posit an untied field. There is exactly <strong>one</strong> in the
@@ -1284,7 +1284,7 @@ library:</p>
 </tr>
 <tr>
 <td><code>GroundRingEval.lean:131</code></td>
-<td>the <code>qou-d8m1</code> tie</td>
+<td>the <a href="../qou-d8m1/"><code>qou-d8m1</code></a> tie</td>
 </tr>
 </tbody>
 </table>
@@ -1306,7 +1306,7 @@ specialised at <code>q₀ = 2</code>. <code>d_q²</code> therefore fails to vani
 framework can actually produce. Supporting <code>constRealisation</code> and
 <code>constRealisation_field</code> show realisations are inhabited and can hit a
 prescribed unit value.</p>
-<p>This is the first thing the <code>qou-d8m1</code> tie buys beyond hygiene, and it would
+<p>This is the first thing the <a href="../qou-d8m1/"><code>qou-d8m1</code></a> tie buys beyond hygiene, and it would
 not have been found by executing the migration as written.</p>
 <p><code>Elaboration.lean</code> gets a pointer comment and <strong>no import</strong> — the witness stays
 concrete; realisability is proved next to the tie.</p>

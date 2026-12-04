@@ -1216,19 +1216,19 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>scripts/lean-shadow-verify.sh</code>'s rebuild phase compiles the dirty closure one
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a>'s rebuild phase compiles the dirty closure one
 module at a time:</p>
 <pre><code class="language-sh">for m in $ORDER; do
   ...
   if ! (cd "$PKG" &#x26;&#x26; LEAN_PATH="$LP" lean $LEAN_OPTS "${src#$PKG/}" -o "$out") ...
 done
 </code></pre>
-<p>The phase that <em>follows</em> it — <code>scripts/lean-content-sweep.sh</code> compiling its
+<p>The phase that <em>follows</em> it — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-content-sweep.sh"><code>scripts/lean-content-sweep.sh</code></a> compiling its
 targets against the finished shadow — is parallel (<code>-j</code>, default 3). So on the
 4-core container this repo runs in, the rebuild leaves <strong>3 of 4 cores idle</strong>
 for its entire duration while the compile phase after it saturates them.</p>
 <h2>Measured 2026-09-13</h2>
-<p>A full content sweep (938 targets, bean <code>qou-g5sp</code>):</p>
+<p>A full content sweep (938 targets, bean <a href="../qou-g5sp/"><code>qou-g5sp</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1276,12 +1276,12 @@ divisor of <code>nproc</code> for the reason <code>lean-library-sweep.py --jobs<
 documents: <code>LEAN_NUM_THREADS</code> is derived as <code>nproc // jobs</code>, so a non-divisor
 wastes the remainder.</p>
 <h2>How it was found</h2>
-<p>In passing, while running the full content sweep for <code>cscb</code> / <code>qou-e7xv</code>
-(<code>docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md</code>). Not
+<p>In passing, while running the full content sweep for <a href="../cscb/"><code>cscb</code></a> / <a href="../qou-e7xv/"><code>qou-e7xv</code></a>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"><code>docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md</code></a>). Not
 fixed there — it is someone's arc, the sweep's own result did not depend on it,
 and a speculative parallelisation of the one script that guards the olean tree
 is exactly the change that wants its own review.</p>
-<h2>🟩 DONE — parallelised by topological level (PR #7387, 2026-09-14)</h2>
+<h2>🟩 DONE — parallelised by topological level (<a href="https://github.com/litlfred/qou/pull/7387">PR #7387</a>, 2026-09-14)</h2>
 <p>Owner-authorised and implemented. <code>$ORDER</code> now carries one topological <strong>level</strong>
 per line; each level compiles concurrently, levels run in sequence.</p>
 <h3>The win, and it is nearly linear</h3>

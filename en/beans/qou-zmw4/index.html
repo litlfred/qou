@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:34:13Z">2026-08-30 14:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-11T07:45:50Z">2026-10-11 07:45 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while draining <code>qou-srvu</code> slice E (subdirectory witnesses).</p>
+<p>Surfaced while draining <a href="../qou-srvu/"><code>qou-srvu</code></a> slice E (subdirectory witnesses).</p>
 <h2>The measurement</h2>
-<p><code>computations/substrate/wlambda-identity-i-structure-probe.witness.json</code> on
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/wlambda-identity-i-structure-probe.witness.json"><code>computations/substrate/wlambda-identity-i-structure-probe.witness.json</code></a> on
 <code>main</code>, computed <strong>2026-07-02</strong>, carries in its own <code>results</code>:</p>
 <pre><code>qplancherel_sum_dq2_eq_qfact: false
 allPassed: true
@@ -1249,7 +1249,7 @@ but it is <strong>not confirmed</strong>. This is a scope-(a) observation about 
 not a claim about the mathematics, and it is deliberately not written into any
 durable verdict.</p>
 <h2>The actionable pointer (corpus-grep path 6)</h2>
-<p>Bean <code>z3a2</code> records that on 2026-06-28 this probe was migrated to take
+<p>Bean <a href="../z3a2/"><code>z3a2</code></a> records that on 2026-06-28 this probe was migrated to take
 <code>qint</code>/<code>qfact</code>/<code>dim_q</code> from the shared <code>young_qdim</code> module, keeping the
 classical SYT/hook combinatorics local, and states the witness came out
 <strong>BYTE-IDENTICAL</strong>. This witness's <code>computedAt</code> is 2026-07-02, i.e. AFTER that
@@ -1262,7 +1262,7 @@ this probe kept local. The n = 3 arithmetic above is a two-line reproduction.</p
 <p>Decide which of the two it is, then either fix the normalisation (and the flag
 goes true) or record a scoped negative naming the invariant that fails. Do NOT
 close it by deleting the check.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>A probe recording <code>qplancherel_sum_dq2_eq_qfact=False</code> while reporting
 <code>allPassed=true</code>. A probe that passes while its own field records a failure is
 a reporting defect independent of convention. Live.</p>
@@ -1288,7 +1288,7 @@ carries 5 assertions, 4 passing, <code>qplancherel_sum_dq2_eq_qfact</code> faili
 <p><strong>Option (b) is excluded</strong>, and not by argument: a normalisation slip in <em>this
 probe</em> cannot make a Lean theorem about <code>qDim</code> false.</p>
 <h3>Reproduced, with the harness calibrated against this bean's own number</h3>
-<p>Using <code>computations/substrate/young_qdim.py</code> (whose <code>qint</code> is the <strong>symmetric</strong>
+<p>Using <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/young_qdim.py"><code>computations/substrate/young_qdim.py</code></a> (whose <code>qint</code> is the <strong>symmetric</strong>
 <code>(q^k − q^-k)/(q − 1/q)</code>, which is the convention that matters here):</p>
 <pre><code>sum_lambda dq^2 / [3]_q!  at q=2  =  22/35      &#x3C;- exactly this bean's recorded value
 </code></pre>
@@ -1311,15 +1311,15 @@ theorems <code>molien_qanalogue_n2</code> / <code>_n3</code> / <code>_n4</code>,
 rather than a <code>Finset.sum</code>. The general-<code>n</code> case is <strong>open</strong> and the file
 says what is missing — <em>"the graded decomposition of the coinvariant algebra
 (Chevalley/Steinberg) plus an induction over <code>Finset</code>-many partitions"</em> —
-tracked as bean <code>qou-3quc</code>, <em>"rather than faked with a <code>sorry</code>"</em>.</li>
+tracked as bean <a href="../qou-3quc/"><code>qou-3quc</code></a>, <em>"rather than faked with a <code>sorry</code>"</em>.</li>
 </ol>
-<p>Both corrected in AGENTS.md §7aa in the same commit. <code>qou-oots</code>'s open question
+<p>Both corrected in AGENTS.md §7aa in the same commit. <a href="../qou-oots/"><code>qou-oots</code></a>'s open question
 (is <code>dim_q²</code> the right numerator?) is <strong>unaffected</strong> — if anything it is now
 better posed, since its comparator is a three-<code>n</code> result with a <code>q^{−κ}</code> weight
 rather than an all-<code>n</code> identity.</p>
 <p><strong>Status: <code>todo</code> → <code>completed</code>.</strong> The fork is settled, the flag is correct and
 staying, and the reporting defect was fixed a month ago. Nothing here is an
-open conjecture: <code>qou-oots</code> and <code>qou-3quc</code> own what remains open.</p>
+open conjecture: <a href="../qou-oots/"><code>qou-oots</code></a> and <a href="../qou-3quc/"><code>qou-3quc</code></a> own what remains open.</p>
 
 
 </section>

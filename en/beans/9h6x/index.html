@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Verification 2026-08-07 — premise no longer holds; recommend closure</h2>
 <p>The truncation reported here was fixed by a reseed on <strong>2026-08-07 00:11 UTC</strong>
-(<code>lake-cache/qou-v4-24-0</code> @ <code>3068be7b</code>, <em>"seed lean cache @ v4-24-0:
+(<code>lake-cache/qou-v4-24-0</code> @ <a href="https://github.com/litlfred/qou/commit/3068be7b"><code>3068be7b</code></a>, <em>"seed lean cache @ v4-24-0:
 lake-oleans.tgz.part17 (fresh f897ebc, incl ZetaValues cone)"</em>). Re-checked
 every claim in the title:</p>
 <table>
@@ -1275,7 +1275,7 @@ them — so there was nothing to seed. <code>.github/workflows/lake-cache-refres
 :114 states this outright: <em>"the live branches were seeded by hand instead"</em>
 (the workflow path itself does run <code>lake build</code> at :94–97, so it would have
 them). Measured here: <code>find .lake -name '*.trace'</code> → <strong>0</strong>, against 6990 oleans.</p>
-<p><strong>Blocker 2 — the seeder drops them anyway.</strong> <code>scripts/lean-olean-cache-seed.sh</code>
+<p><strong>Blocker 2 — the seeder drops them anyway.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-olean-cache-seed.sh"><code>scripts/lean-olean-cache-seed.sh</code></a>
 enumerates artifacts by extension and <code>trace</code> is absent from all three sites:</p>
 <table>
 <thead>
@@ -1355,7 +1355,7 @@ with <code>tar czf - -C "$root" .lake</code> — the <strong>whole</strong> <cod
 miss an artifact class, and it already refuses to seed below 90% trace
 coverage. It is correct as written, and it is what
 <code>lake-cache-refresh.yml</code>:120–124 actually invokes.</p>
-<p>The defect was the qou-local legacy seeder <code>scripts/lean-olean-cache-seed.sh</code>,
+<p>The defect was the qou-local legacy seeder <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-olean-cache-seed.sh"><code>scripts/lean-olean-cache-seed.sh</code></a>,
 which hand-picks by extension. Fixed in this branch: <code>trace</code> added to the
 mathlib ext loop, <code>ir/{*.c,*.setup.json}</code> collected, package/paper <code>find</code>
 expressions widened (and their <code>-o</code> alternatives parenthesised — unparenthesised,
@@ -1374,7 +1374,7 @@ states the cache restores <em>prebuilt <code>.lake/</code> artifacts</em> only, 
 package sources itself from the manifest. A restore is meant to overlay a tree
 where that fetch has already happened. Retracted so the next reader does not
 chase it.</p>
-<h2>Trap: <code>lake build QOU</code> PRUNES <code>lake-manifest.json</code> — do not commit it</h2>
+<h2>Trap: <code>lake build QOU</code> PRUNES <a href="https://github.com/litlfred/qou/blob/HEAD/lake-manifest.json"><code>lake-manifest.json</code></a> — do not commit it</h2>
 <p>Observed 2026-08-07 while running the reseed build. <code>lake build QOU</code> resolves
 only the <code>QOU</code> target's dependency cone, then <strong>rewrites</strong>
 <code>content/quantum-observable-universe/lean/lake-manifest.json</code> with the

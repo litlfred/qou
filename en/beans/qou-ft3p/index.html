@@ -1228,7 +1228,7 @@ and its nine quoted values are traceable only by coincidence: they happen to
 appear in <code>alpha-k-jones-markov-h3.witness.json</code>, <code>gram-matrix-dual.witness.json</code>
 and others, which are not what the block is citing.</p>
 <p>Found by <code>content/pipeline/witness-substitution-audit.ts --suggest</code> while
-triaging the 190 <code>no-witness-declared</code> blocks (<code>qou-a28x</code>). It is the reason
+triaging the 190 <code>no-witness-declared</code> blocks (<a href="../qou-a28x/"><code>qou-a28x</code></a>). It is the reason
 "under-declared" and "declarable" had to be separated: this block is
 under-declared and cannot be fixed by declaring anything.</p>
 <h2>Why it matters beyond one block</h2>
@@ -1244,7 +1244,7 @@ table (the C and D columns, the 4_1 closed form) and its tolerance.</li>
 <li>Then the block's nine literals become traceable to the thing it actually
 cites, rather than to unrelated files that share decimals.</li>
 </ol>
-<p>Related: <code>qou-a28x</code> (the axis and the triage), <code>qou-2ixd</code> (the convention arc
+<p>Related: <a href="../qou-a28x/"><code>qou-a28x</code></a> (the axis and the triage), <a href="../qou-2ixd/"><code>qou-2ixd</code></a> (the convention arc
 that surfaced the table).</p>
 <h2>Done</h2>
 <p><code>markov_trace_canonical.py</code> now emits <code>markov-trace-canonical.witness.json</code> —
@@ -1275,7 +1275,7 @@ and moved the explanation into the prose rather than widening the window — the
 window is a deliberate scope line, not an accident.</p>
 <hr>
 <h2>Summary of Changes (completed 2026-08-16)</h2>
-<p><code>computations/markov/markov_trace_canonical.py</code> is cited <strong>by name</strong> in
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_trace_canonical.py"><code>computations/markov/markov_trace_canonical.py</code></a> is cited <strong>by name</strong> in
 <code>prf:categorical-mass-markov</code> as the way to reproduce its table, and emitted no
 witness — so the block had nothing to put in <code>computation.witness</code>, and its nine
 quoted values were traceable only by coincidence (they matched decimals in
@@ -1285,7 +1285,7 @@ by the pipeline: the 1e-40 gate was real inside the file and invisible outside i
 <p>Done:</p>
 <ul>
 <li><code>WitnessBuilder("markov-trace-canonical", engine="sympy")</code>, emitting
-<code>computations/markov/markov-trace-canonical.witness.json</code>, declared at
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-trace-canonical.witness.json"><code>computations/markov/markov-trace-canonical.witness.json</code></a>, declared at
 <code>categorical-mass-markov-proof.ts:16</code>.</li>
 <li>Six prop-table assertions at 1e-40 — chosen over 1e-9 because at 50 dps a 1e-9
 gate would pass both a convention flip (C vs D differ by 0.11 on z) and an f64

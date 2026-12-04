@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T04:40:00Z">2026-08-30 04:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T00:28:32Z">2026-11-24 00:28 UTC</time></td></tr>
     </tbody></table>
@@ -1232,7 +1232,7 @@ the conclusion of <code>hasse_weil_bound</code>, <strong>proved</strong> in <cod
 cannot import one another, so <code>spectral-half-line.lean</code> had no way to reach the
 proof and assuming it was the only option available. The defect lived in the gap
 between two correct files.</p>
-<p>Fixed for this instance (see <code>qou-qspc</code>) by lifting the shared core into
+<p>Fixed for this instance (see <a href="../qou-qspc/"><code>qou-qspc</code></a>) by lifting the shared core into
 <code>QOU/AlgebraicSubstrate/WeilZeta.lean</code> and importing it from both.</p>
 <h2>Why no existing checker sees it</h2>
 <ul>
@@ -1265,10 +1265,10 @@ blocks, which says nothing about the rate — one hit in a chapter an agent had
 just spent a session inside is exactly the sample most likely to over-estimate.
 Measure before quoting a number.</p>
 <h2>2026-11-21 (thread: Design the remaining Lean vacuity detectors)</h2>
-<p>Advisory script scripts/lean-sibling-hypothesis-audit.py in PR #8919, with specificity filter; corpus 0 matches (232 with --unfiltered), worked hasse_weil_bound case pinned in --selftest. No ledger category, per owner ruling 2026-11-21. Open until #8919 merges.</p>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<p>Advisory script scripts/lean-sibling-hypothesis-audit.py in <a href="https://github.com/litlfred/qou/pull/8919">PR #8919</a>, with specificity filter; corpus 0 matches (232 with --unfiltered), worked hasse_weil_bound case pinned in --selftest. No ledger category, per owner ruling 2026-11-21. Open until <a href="https://github.com/litlfred/qou/issues/8919">#8919</a> merges.</p>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>100% landed on <code>origin/main</code> (<code>cfd526231ce</code>):</strong> <code>scripts/lean-sibling-hypothesis-audit.py</code> landed in commit <code>a6850a0cc0e</code> (merged via PR #8919, merge commit <code>4adbb646d0b7c91bcb06e2af7394fafac4a0776d</code>), implementing the specificity-filtered sibling-hypothesis detector with no ledger category per owner ruling 2026-11-21 (<code>docs/coordination/owner-rulings.md</code>).</li>
+<li><strong>100% landed on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>):</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sibling-hypothesis-audit.py"><code>scripts/lean-sibling-hypothesis-audit.py</code></a> landed in commit <a href="https://github.com/litlfred/qou/commit/a6850a0cc0e"><code>a6850a0cc0e</code></a> (merged via <a href="https://github.com/litlfred/qou/pull/8919">PR #8919</a>, merge commit <a href="https://github.com/litlfred/qou/commit/4adbb646d0b7c91bcb06e2af7394fafac4a0776d"><code>4adbb646d0b7c91bcb06e2af7394fafac4a0776d</code></a>), implementing the specificity-filtered sibling-hypothesis detector with no ledger category per owner ruling 2026-11-21 (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a>).</li>
 <li>Verified live on <code>origin/main</code>: <code>python3 scripts/lean-sibling-hypothesis-audit.py --selftest</code> passes (<code>worked case (hw = hasse_weil_bound) caught</code>), and corpus scan across <code>909</code> content-block <code>.lean</code> files (<code>5752</code> explicit hypotheses, <code>3635</code> conclusions) exits <code>0</code>. Marking <code>completed</code>.</li>
 </ul>
 

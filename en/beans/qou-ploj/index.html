@@ -1216,8 +1216,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>FOUND 2026-08-25 while draining the two state-2 records of
-<code>docs/audits/2026-08-25-ylambda-threerow-frame-audit.md</code>. Tool:
-<code>computations/audits/self_fulfilling_assertion_audit.py</code> (<code>--selftest</code> included).
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-ylambda-threerow-frame-audit.md"><code>docs/audits/2026-08-25-ylambda-threerow-frame-audit.md</code></a>. Tool:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_fulfilling_assertion_audit.py"><code>computations/audits/self_fulfilling_assertion_audit.py</code></a> (<code>--selftest</code> included).
 Two instances are FIXED in that PR; <strong>9 MEASURED hits remain</strong>.</p>
 <h2>The defect</h2>
 <p><code>WitnessBuilder.add_assertion(name, computed, expected)</code> marks an assertion <code>passed</code>
@@ -1283,9 +1283,9 @@ deliberate provenance statements and the right fix is <code>add_parameter</code>
 identified in that audit's layer-3 dating, and its verdict is exactly the kind that
 gets quoted downstream. <code>mu3_door_budget_probe</code> and <code>mu3_frechet_perblock_probe</code> are
 both in the mu3-door cone. <code>threerow_crossing_a_dependence_probe</code> is UNIT-2, which
-<code>qou-qdtk</code> shows is receiving a C-frame "correction" about crossings above a <code>q*</code> that
-does not exist under D. <code>threerow_isospin_parity_probe</code> is <code>qou-iav7</code>.</p>
-<p>So this bean and <code>qou-iav7</code> overlap on one file, and <code>qou-qdtk</code> on another. Whoever
+<a href="../qou-qdtk/"><code>qou-qdtk</code></a> shows is receiving a C-frame "correction" about crossings above a <code>q*</code> that
+does not exist under D. <code>threerow_isospin_parity_probe</code> is <a href="../qou-iav7/"><code>qou-iav7</code></a>.</p>
+<p>So this bean and <a href="../qou-iav7/"><code>qou-iav7</code></a> overlap on one file, and <a href="../qou-qdtk/"><code>qou-qdtk</code></a> on another. Whoever
 takes them should read all three rather than fixing file-by-file.</p>
 <h2>The fix, per hit</h2>
 <p>Supply an INDEPENDENT expected value, or demote to <code>add_data</code> / <code>add_parameter</code> —
@@ -1297,7 +1297,7 @@ committed C data that assertion FAILS, which is the point.</p>
 <h2>Consider gating</h2>
 <p>The tool exits 1 on any MEASURED hit and has a <code>--selftest</code> that fails if the known
 instance stops being detected or if a genuine two-sided assertion is flagged. Wiring
-it into <code>scripts/precision-gates.sh</code> or <code>check-sidecars.sh</code> would stop the class
+it into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> or <code>check-sidecars.sh</code> would stop the class
 recurring, but that is a policy call, not mine to make.</p>
 <h2>DRAINED 2026-08-25 — 13 -> 0 MEASURED, and one probe had NOTHING BUT tautologies</h2>
 <p>All 9 remaining call sites fixed. The audit now reports <code>MEASURED: 0</code>, exit 0.
@@ -1317,7 +1317,7 @@ Removing them leaves the witness with <strong>zero</strong> assertions. That is 
 checking nothing before — but it means this witness has never verified anything, and
 whoever wants a real gate there has to write the first one.</p>
 <p><strong>One site is patched but NOT executed</strong>: <code>threerow_isospin_parity_probe</code> cannot be run
-to completion (see <code>qou-iav7</code> — ETA 1248 s on the ⁴He leg alone). The edit is
+to completion (see <a href="../qou-iav7/"><code>qou-iav7</code></a> — ETA 1248 s on the ⁴He leg alone). The edit is
 AST-verified well-formed and <code>add_data(key, value)</code> matches the signature, but no run
 confirms it. Stated rather than glossed.</p>
 <p><strong>A mistake worth recording.</strong> My first patch of <code>su2_spinor_multiplicity_resolution</code>
@@ -1371,7 +1371,7 @@ arity — and found one: <code>bar_parity</code> had inherited a <code>source=</
 <p>Verified: audit MEASURED 0 / LITERAL 0, exit 0, <code>--selftest</code> OK; all 12 producers re-run
 to completion, rc=0, every witness emitted.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-26f2</code> (work-plan reorganisation 2026-10-04). Evidence: [B] both: add_assertion(name,X,X) compares a value to itself (9 vs 266 - 26f2 is the superset) | STALLED in-progress, last update 2026-08-25 [M]
+<p>Duplicate of <a href="../qou-26f2/"><code>qou-26f2</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] both: add_assertion(name,X,X) compares a value to itself (9 vs 266 - 26f2 is the superset) | STALLED in-progress, last update 2026-08-25 [M]
 Content is untouched; only this work item is closed.</p>
 
 

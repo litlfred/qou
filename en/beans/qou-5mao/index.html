@@ -1240,7 +1240,7 @@ either shipped 389 float64 fields into the corpus or turned a crash fix into an
 unreviewable numerics change.</p>
 <p>Once drained, commit the witness — it will be that producer's first.</p>
 <h2>2026-08-24 — drained, 389 → 0, and the witness lands</h2>
-<p>Done in <code>a3d8448ba25</code>. Counted by walking the JSON: <strong>389 → 0</strong> raw float64.
+<p>Done in <a href="https://github.com/litlfred/qou/commit/a3d8448ba25"><code>a3d8448ba25</code></a>. Counted by walking the JSON: <strong>389 → 0</strong> raw float64.
 <code>precision-gates.sh --changed</code> exits 0, all blocking gates green, raw-float64
 ratchet <strong>NEW 0 / REGRESSED 0</strong> — it was <code>NEW dirty 1</code>.</p>
 <p>Three classes, worth separating because only one of them is what this bean was
@@ -1262,7 +1262,7 @@ only be known after draining it, which is the point.</p>
 <h3>Two things found by doing it</h3>
 <p><strong>The branch's own defect class reproduced itself.</strong> Making the values exact
 immediately killed five untouched f-strings formatting a now-<code>mpf</code>
-<code>J_N_magnitude</code> (<code>TypeError: unsupported format string passed to mpf.__format__</code>) — the exact mechanism <code>qou-geqa</code> documents, hit from the other
+<code>J_N_magnitude</code> (<code>TypeError: unsupported format string passed to mpf.__format__</code>) — the exact mechanism <a href="../qou-geqa/"><code>qou-geqa</code></a> documents, hit from the other
 side.</p>
 <p><strong>A comment I wrote on this branch was false.</strong> It claimed <code>val</code> and <code>ratio</code>
 "stay mpf everywhere they are computed with"; <code>val</code> arrived as <code>float()</code> and

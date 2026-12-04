@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T04:14:19Z">2026-08-26 04:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T17:33:10Z">2026-11-15 17:33 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1245,7 +1245,7 @@ anchors"; it says nothing about Vol(4_1).</li>
 bar-even split of the same object (the exact Q(sqrt 3) u-ladder in KC21).</li>
 </ol>
 <p>On top of that, every value-level fact is convention-C-frame and inherits
-qou-cds1.</p>
+<a href="../qou-cds1/">qou-cds1</a>.</p>
 <p>So "close c3^odd" currently asks for the odd half of a quantity whose SPLIT is
 an assumption and whose FRAME is excised. The honest prerequisite is to derive
 (H1) or drop it. What IS bankable and unaffected: S = h<em>D(u-tilde) with D
@@ -1253,11 +1253,11 @@ convergent, radius rho = u-tilde(q</em>_rho), closed form
 D(w) = phi(w)log(1 - w/rho) + psi(w) with phi(rho) = 1/(2<em>h</em>_rho) pinned and no
 free parameters, plus certified non-holonomicity across every tested class
 including the log-closure.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: BLOCKED.</strong> Correct as a "do not attack" note. It waits on qou-cds1 (no D-frame c_3) and on (H1) being derived. It largely restates qou-qb8g obstacles 1–2, so consider folding it into qb8g.</p>
-<p>Evidence: Blocked on (H1) being derived or dropped, and on <code>qou-cds1</code>. Evidence that (H1) is neither derived nor testable: <code>qbeta_h1_significance_against_cal3_band.py</code> (0.031σ proton / 0.008σ muon). Evidence that the extractor cannot reach 1/q0: <code>qbeta_c3_bar_partner_extractor_breakdown.py</code>, re-run exit 0, reproduces c_3(1/q0) = -352599.7. Overlaps qou-qb8g almost entirely.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: BLOCKED.</strong> Correct as a "do not attack" note. It waits on <a href="../qou-cds1/">qou-cds1</a> (no D-frame c_3) and on (H1) being derived. It largely restates <a href="../qou-qb8g/">qou-qb8g</a> obstacles 1–2, so consider folding it into qb8g.</p>
+<p>Evidence: Blocked on (H1) being derived or dropped, and on <a href="../qou-cds1/"><code>qou-cds1</code></a>. Evidence that (H1) is neither derived nor testable: <code>qbeta_h1_significance_against_cal3_band.py</code> (0.031σ proton / 0.008σ muon). Evidence that the extractor cannot reach 1/q0: <code>qbeta_c3_bar_partner_extractor_breakdown.py</code>, re-run exit 0, reproduces c_3(1/q0) = -352599.7. Overlaps <a href="../qou-qb8g/">qou-qb8g</a> almost entirely.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

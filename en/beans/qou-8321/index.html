@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T11:20:29Z">2026-09-26 11:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T16:34:44Z">2026-10-04 16:34 UTC</time></td></tr>
     </tbody></table>
@@ -1220,21 +1220,21 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>Owner-gated. <code>qou-ty42</code> records this as step 5, "NOT DONE — owner's call".
+<p><strong>Owner-gated. <a href="../qou-ty42/"><code>qou-ty42</code></a> records this as step 5, "NOT DONE — owner's call".
 Nothing here changes that; this story records what the bump now involves.</strong></p>
 <h2>The target is moving fast enough to matter</h2>
 <p>Measured this session, roughly one hour apart:</p>
 <pre><code>e53bba80284   (first measurement)
 42ccfb38b63   (second)      -> 80 commits
 </code></pre>
-<p>The pin is <code>df28d02</code> (2026-09-07), so it is now <strong>~19 days and several hundred
+<p>The pin is <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> (2026-09-07), so it is now <strong>~19 days and several hundred
 commits behind</strong>. Two consequences:</p>
 <ol>
 <li><strong>Pick a sha and hold it.</strong> "Bump to main" is not a reviewable instruction at
 this velocity — the sha that gets reviewed will not be the sha that lands.
 Name the exact sha in <code>.folio-assistant-pin</code> and in the commit message.</li>
 <li><strong>Any plan written against main goes stale in hours.</strong> This epic's own
-<code>qou-yf1y</code> had to be corrected mid-session for exactly that: a sibling reading
+<a href="../qou-yf1y/"><code>qou-yf1y</code></a> had to be corrected mid-session for exactly that: a sibling reading
 said the declaration was folded into the config, and 80 commits later it is a
 separate <code>&#x3C;name>.json</code>.</li>
 </ol>
@@ -1253,35 +1253,35 @@ extending <code>BlockBaseSchema</code>). That is the standard to meet.</p>
 <code>lem:piece-a-corner-removal-obligation</code> with no Lean declaration).</p>
 <h2>Prerequisites, and one of them is a hard blocker</h2>
 <ul>
-<li><strong><code>qou-yf1y</code> MUST land first.</strong> After the bump, <code>findDeclarationFile</code> decides
+<li><strong><a href="../qou-yf1y/"><code>qou-yf1y</code></a> MUST land first.</strong> After the bump, <code>findDeclarationFile</code> decides
 what an instance is, and <code>harness.json</code> fails its test (stem <code>harness</code> ≠ name
 <code>qou</code>). Bump without it and qou has <strong>no discoverable instance</strong>.</li>
-<li><strong><code>qou-pwp9</code> should land first.</strong> <code>build.yml</code> calls the platform at <code>@main</code>,
+<li><strong><a href="../qou-pwp9/"><code>qou-pwp9</code></a> should land first.</strong> <code>build.yml</code> calls the platform at <code>@main</code>,
 which bypasses the pin entirely — bumping the pin while that line stands
 improves nothing for the published build.</li>
-<li><code>qou-utbr</code> and <code>qou-yqko</code> are independent of the bump and can land either side.</li>
+<li><a href="../qou-utbr/"><code>qou-utbr</code></a> and <a href="../qou-yqko/"><code>qou-yqko</code></a> are independent of the bump and can land either side.</li>
 </ul>
 <h2>The layout probe already handles both worlds</h2>
 <p><code>setup-folio-assistant.sh</code> probes for <code>cat-harness/schemas/types.ts</code> and points
 the symlink at whichever root holds the platform, so qou works against the
 pre-split and split layouts. This session's run reported <code>platform layout: pre-split (clone root)</code>. So the bump is not a cliff — but note the same script
-<strong>silently declines to move a dirty clone and still exits 0</strong> (<code>qou-ty1p</code>), which
+<strong>silently declines to move a dirty clone and still exits 0</strong> (<a href="../qou-ty1p/"><code>qou-ty1p</code></a>), which
 is precisely how a bump can appear to have happened and not have.</p>
 <h2>Not started.</h2>
 <h2>Added 2026-09-26 — this bump now OWNS one deletion</h2>
-<p><code>qou-yf1y</code> has landed <code>qou.json</code> + <code>qou.config.json</code> and deliberately left
+<p><a href="../qou-yf1y/"><code>qou-yf1y</code></a> has landed <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> + <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a> and deliberately left
 <code>folio.config.json</code> in place, because at the pin it is the only config the platform reads.</p>
 <p><strong>So the bump commit must also <code>git rm folio.config.json</code>.</strong> Doing it earlier leaves the
 folio unconfigured with no error — <code>profile-check.ts</code> reports <code>undetermined</code> and runs
 every criterion including the paper adapter's LaTeX-shaped axes. Doing it later leaves two
 configs that can disagree.</p>
 <p>Also note <code>qaAxes</code> is now set in <strong>both</strong> files. At the pin it is a no-op (measured:
-<code>archimedean-wall</code> is not an axis there); after the bump the <code>qou.config.json</code> copy is the
+<code>archimedean-wall</code> is not an axis there); after the bump the <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a> copy is the
 live one.</p>
 <hr>
 <h2>2026-09-27 — THE BUMP LANDED. This bean's title and its "Not started" are both false, and the bump turned on six QA criteria nobody has verified.</h2>
 <p>Found while doing repo-separation prep. Three corrections and one live finding.</p>
-<h3>Correction 1 — the pin is not <code>df28d02</code></h3>
+<h3>Correction 1 — the pin is not <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a></h3>
 <table>
 <thead>
 <tr>
@@ -1291,12 +1291,12 @@ live one.</p>
 </thead>
 <tbody>
 <tr>
-<td>title: <em>"Bump <code>.folio-assistant-pin</code> off <code>df28d02</code>"</em></td>
-<td><code>.folio-assistant-pin</code> last line: <strong><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></strong></td>
+<td>title: <em>"Bump <code>.folio-assistant-pin</code> off <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>"</em></td>
+<td><code>.folio-assistant-pin</code> last line: <strong><a href="https://github.com/litlfred/qou/commit/37a36ce9296b95a9ad4862d51dc496ac44053143"><code>37a36ce9296b95a9ad4862d51dc496ac44053143</code></a></strong></td>
 </tr>
 <tr>
 <td>§<em>"## Not started."</em> (line 75)</td>
-<td><code>1ea9676d3f</code> — <em>"pin(qou-8321): bump the platform df28d02 -> 37a36ce, and re-point the 77 files the restructure moved"</em></td>
+<td><a href="https://github.com/litlfred/qou/commit/1ea9676d3f"><code>1ea9676d3f</code></a> — <em>"pin(<a href="./">qou-8321</a>): bump the platform df28d02 -> 37a36ce, and re-point the 77 files the restructure moved"</em></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1308,31 +1308,31 @@ live one.</p>
 <p>Line 84: <em>"<strong>So the bump commit must also <code>git rm folio.config.json</code>.</strong> Doing it
 earlier leaves the folio unconfigured."</em> Measured: <code>folio.config.json</code> <strong>is still
 present</strong>. The commit that was supposed to carry the deletion landed without it.</p>
-<p><strong>Not deleting it here.</strong> Two independent gates: <code>qou-n4r9</code> records that <em>"the
-ruling that <code>folio.config.json</code> must not be deleted holds until <code>qou-yf1y</code>"</em> (still
-<code>in-progress</code>), and that file's own comment defers the question to <code>qou-w5av</code>.
+<p><strong>Not deleting it here.</strong> Two independent gates: <a href="../qou-n4r9/"><code>qou-n4r9</code></a> records that <em>"the
+ruling that <code>folio.config.json</code> must not be deleted holds until <a href="../qou-yf1y/"><code>qou-yf1y</code></a>"</em> (still
+<code>in-progress</code>), and that file's own comment defers the question to <a href="../qou-w5av/"><code>qou-w5av</code></a>.
 §🟥 ASK THE OWNER applies on top. Recorded, not acted on.</p>
 <h3>🛑 Correction 3, and it is the one that matters — both config files say "inert at the pin", and at the CURRENT pin they are LIVE</h3>
-<p><code>qou.config.json:29</code> and <code>qou.json:19</code> each carry a <code>_platform_scope_comment</code>
-measured <strong>2026-09-26 at <code>df28d02</code></strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json#L29"><code>qou.config.json:29</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json#L19"><code>qou.json:19</code></a> each carry a <code>_platform_scope_comment</code>
+measured <strong>2026-09-26 at <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a></strong>:</p>
 <blockquote>
 <p><em>"the PINNED platform df28d02 has no <code>resolveHarnessConfigPath</code> and reads
 <code>folio.config.json</code> (src/index.ts:94), so <strong>THIS FILE IS INERT AT THE PIN</strong>"</em></p>
 </blockquote>
-<p>And <code>qou.config.json:30</code>, on the <code>qaAxes</code> key:</p>
+<p>And <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json#L30"><code>qou.config.json:30</code></a>, on the <code>qaAxes</code> key:</p>
 <blockquote>
 <p><em>"Measured at df28d02: the string <code>archimedean-wall</code> occurs EXACTLY ONCE in
 <code>content/pipeline/qa-criteria-registry.ts</code>, and it is part of a criterion ID …
 <strong>not an axis name</strong>. … So this key is a <strong>NO-OP at the pin</strong> and becomes
 load-bearing only after the bump."</em></p>
 </blockquote>
-<p><strong>The bump happened.</strong> Measured at <code>37a36ce</code>:</p>
+<p><strong>The bump happened.</strong> Measured at <a href="https://github.com/litlfred/qou/commit/37a36ce"><code>37a36ce</code></a>:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th><code>df28d02</code> (what the comments measured)</th>
-<th><code>37a36ce</code> (the live pin)</th>
+<th><a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> (what the comments measured)</th>
+<th><a href="https://github.com/litlfred/qou/commit/37a36ce"><code>37a36ce</code></a> (the live pin)</th>
 </tr>
 </thead>
 <tbody>
@@ -1358,7 +1358,7 @@ list, that registers six criteria plus their watcher buckets:
 <code>framework-canonical</code>, <code>wall-side-correct</code>, <code>wall-side-statement</code>,
 <code>wall-side-proof</code>, <code>wall-base-ring-minimal</code>, <code>detangler-archimedean-wall</code>.</p>
 <p><strong>The conclusion is robust to which config is read.</strong> Whether the platform now
-resolves <code>qou.config.json</code> (stem == instance name) or still <code>folio.config.json</code>,
+resolves <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a> (stem == instance name) or still <code>folio.config.json</code>,
 <strong>both files set the same <code>qaAxes</code></strong>, so the axis is on either way. I did not
 settle which one is read, and it does not change this.</p>
 <h3>What is NOT established</h3>
@@ -1440,10 +1440,10 @@ sidecars on this branch. The answer corrects the framing of the entry above.</p>
 "six newly-live criteria" and "turned on as a side effect of a pin bump" are
 <strong>wrong</strong>: five of the six had been producing verdicts continuously, and the
 bump moved no verdict at all.</p>
-<h3>🛑 And <code>qou.config.json:30</code> was RIGHT — my correction of it was the error</h3>
+<h3>🛑 And <a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json#L30"><code>qou.config.json:30</code></a> was RIGHT — my correction of it was the error</h3>
 <p>That comment says <code>archimedean-wall</code> is <em>"a NO-OP at the pin"</em>. The entry above
 treats that as stale. It is not, for the criterion it names. At the <strong>live</strong> pin
-<code>37a36ce</code>, <code>cat-harness/content/pipeline/qa-checkers-extended.ts:1856</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/37a36ce"><code>37a36ce</code></a>, <code>cat-harness/content/pipeline/qa-checkers-extended.ts:1856</code>:</p>
 <pre><code class="language-ts">export function checkDetanglerArchimedeanWall(
   _tsPath: string | undefined,
   _leanPath: string | undefined,
@@ -1547,12 +1547,12 @@ measurement.</p>
 <li><strong><code>detangler-archimedean-wall</code> is a stub with 3577 records and zero
 information</strong> — worth its own bean upstream (the TODO is in the platform, not
 here), and worth <em>not</em> counting as a live wall gate anywhere in qou's docs.</li>
-<li>The <code>folio.config.json</code> deletion — still gated (<code>qou-n4r9</code> / <code>qou-w5av</code>).</li>
-<li><code>qou.config.json:29</code> / <code>qou.json:19</code>'s <em>"INERT AT THE PIN"</em> comments — stale
+<li>The <code>folio.config.json</code> deletion — still gated (<a href="../qou-n4r9/"><code>qou-n4r9</code></a> / <a href="../qou-w5av/"><code>qou-w5av</code></a>).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json#L29"><code>qou.config.json:29</code></a> / <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json#L19"><code>qou.json:19</code></a>'s <em>"INERT AT THE PIN"</em> comments — stale
 as to <code>resolveHarnessConfigPath</code>, and <strong><code>:30</code> is not stale</strong>, per above.</li>
 </ol>
 <h2>Summary of Changes (2026-09-30)</h2>
-<p>Bumped 37a36ce -> 378a100 in #7491 (merged, e339aced), with the pin and build.yml in one commit. run-validate: 4 -> 4 issues, the same lines, once run-validate.ts and preload-registry.ts import configureLeanPackages from cat-harness/content/pipeline/lean-formal-ref. Without that import it was 21 (17 false 'requires Lean formalization'). A follow-up bump to the folio-assistant#1620 merge rides with #7490's follow-up PR.</p>
+<p>Bumped 37a36ce -> 378a100 in <a href="https://github.com/litlfred/qou/issues/7491">#7491</a> (merged, e339aced), with the pin and build.yml in one commit. run-validate: 4 -> 4 issues, the same lines, once run-validate.ts and preload-registry.ts import configureLeanPackages from cat-harness/content/pipeline/lean-formal-ref. Without that import it was 21 (17 false 'requires Lean formalization'). A follow-up bump to the folio-assistant#1620 merge rides with <a href="https://github.com/litlfred/qou/issues/7490">#7490</a>'s follow-up PR.</p>
 <h2>Summary of Changes</h2>
 <p>Done 2026-10-04 on branch claude/s1-platform-pin-2026-10-04: platform pin cb194b1 -> 26c5d37 (platform main) in .folio-assistant-pin and build.yml; qou.json declares needs [folio-assistant-sci], repository and canonicalUrl, and drops the retired dependents key; qou.config.json re-points adapterModule to folio-assistant-sci and authors the dependency edge; folio.config.json removed; setup-folio-assistant.sh fetches the pinned SHA and initialises submodules. run-validate 4 -> 5 issues (same 4 + qa-reports notice); check-instance-graph clean; no content file changed.</p>
 

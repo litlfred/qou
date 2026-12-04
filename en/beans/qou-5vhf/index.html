@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Answers the open question <code>docs/audits/2026-08-25-knot-id-is-an-admitted-fit.md</code>
+<p>Answers the open question <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-knot-id-is-an-admitted-fit.md"><code>docs/audits/2026-08-25-knot-id-is-an-admitted-fit.md</code></a>
 closed on: <em>"the registry already asserts <code>n_braid: 3</code>, <code>n_0: 6</code> -- check
-whether that is derived or also handed over."</em>  PR #6327.</p>
+whether that is derived or also handed over."</em>  <a href="https://github.com/litlfred/qou/pull/6327">PR #6327</a>.</p>
 <h2>Why this bean exists rather than an A>4 assignment</h2>
 <p>The obvious form of "extend the nucleus->link map past A=4" is a fit. The
 A&#x3C;=4 assignments are an admitted AME-driven census search (<code>jsj_verification.py</code>
@@ -1257,7 +1257,7 @@ substrate actually cuts out.</p>
 <h2>What is still open, and what I would NOT do</h2>
 <p>Still open: a nucleus->link map derived from something other than volume
 proximity. The corpus's own candidate is the R5-full categorical SDP
-(<code>conj:canonical-knot-id-sdp</code>, #604) -- GS normal form + Markov trace of the
+(<code>conj:canonical-knot-id-sdp</code>, <a href="https://github.com/litlfred/qou/issues/604">#604</a>) -- GS normal form + Markov trace of the
 atom Hecke element in H_{3A}. It is blocked on VALIDITY, not scale: it does not
 confirm its own A&#x3C;=3 anchors (tr_M(2H) ~ 0.388 vs J_{6_2}(q0) ~ 1.027), so
 running it at H_18 first would produce IDs with no more standing than the
@@ -1272,7 +1272,7 @@ upper bound on crossing number, never an identity. Fixed at the assertion.</p>
 <h2>Follow-on 2026-08-31 — the gate figure I named is convention-C-stale</h2>
 <p>Having named the r5full anchor non-confirmation as the remaining route, I
 checked its own number. <code>tr_M(2H) ~ 0.388</code> is <strong>convention C</strong>. Convention D
-is canonical (owner ruling 2026-08-15) and PR #6318, merged the same day,
+is canonical (owner ruling 2026-08-15) and <a href="https://github.com/litlfred/qou/pull/6318">PR #6318</a>, merged the same day,
 regenerated the table from its producers at the proton pin:
 <code>0.3882864240747888 -> 0.5751722439177719</code> (<strong>+48.13 %</strong>). Re-verified live:
 <code>binding_canonical(1,1)</code> gives <code>tr_M_atom = 0.575172243917772</code>.</p>
@@ -1292,7 +1292,7 @@ GS-symbolic route, a DIFFERENT producer from <code>binding_canonical</code></str
 that witness still reads <code>0.3882864717176122</code>. Nearly reported a
 producer confusion as a staleness finding.</li>
 <li>I then read the two values as a live disagreement between routes and was
-about to flag it to the sibling. #6318 had settled it hours earlier as
+about to flag it to the sibling. <a href="https://github.com/litlfred/qou/issues/6318">#6318</a> had settled it hours earlier as
 the C->D migration, and was already merged.</li>
 </ol>
 <p>Both were caught by opening the artifact the audit cites instead of trusting
@@ -1318,14 +1318,14 @@ function with <strong>83 terms over 11</strong>, half-integer powers past <code>
 monomial. <strong>The ratio test fails, so the A&#x3C;=3 anchor non-confirmation is real and
 C9 stands as written.</strong></p>
 <p>The convention C-vs-D scoping is still correct <em>about the <code>tr_M</code> value</em>
-(<code>0.388</code> is C, <code>0.5751722439177719</code> is canonical D per #6318, re-verified live)
+(<code>0.388</code> is C, <code>0.5751722439177719</code> is canonical D per <a href="https://github.com/litlfred/qou/issues/6318">#6318</a>, re-verified live)
 and is retained in both audits as such -- it just does not bear on this
 comparison.</p>
 <p><strong>For whoever attacks <code>conj:canonical-knot-id-sdp</code>:</strong> aim at the ratio being a
 pure power of <code>-q^{1/2}</code>. Do not read the raw gap as "how far off" the
 identification is; at n=6 strands that distance is dominated by the omitted
 normalisation factor.</p>
-<p>Probe: <code>computations/probes/r5full_anchor_gate_evidence_probe.py</code>, 3/3, exit 0,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/r5full_anchor_gate_evidence_probe.py"><code>computations/probes/r5full_anchor_gate_evidence_probe.py</code></a>, 3/3, exit 0,
 writes no witness, performs no q0 evaluation for any conclusion.
 Scope <strong>(a)</strong>: about the evidence for the gate, not about the knot.</p>
 <h2>The pattern across all three corrections in this bean</h2>
@@ -1376,7 +1376,7 @@ handover target should not be attacked as written.</strong></p>
 discriminator is <strong>divisibility</strong>: whether the Hecke trace is a multiple of
 <code>q^5·J(6₂)</code> at all. It is not, and being coprime to the normalisation factors,
 nothing about framing or convention will change that.</p>
-<p>Probe: <code>computations/probes/r5full_anchor_gate_divisibility_probe.py</code> + witness,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/r5full_anchor_gate_divisibility_probe.py"><code>computations/probes/r5full_anchor_gate_divisibility_probe.py</code></a> + witness,
 4/4. Reads the committed <code>atom-nf-symbolic-D.witness.json</code>; exact sympy
 throughout, no numeric evaluation anywhere, no <code>q₀</code> substitution.</p>
 <p><strong>Scope (a), on the EVIDENCE and not on the knot.</strong> This does not show D's atom
@@ -1388,7 +1388,7 @@ recorded corrections were each caught by opening the artifact a summary describe
 rather than the summary. So was this one: the bean's handover quotes the
 producer's <em>inline comment</em>, and the producer's <em>docstring</em> ninety lines earlier
 contradicts it. The comment is the wrong object.</p>
-<h2>2026-09-04 — follow-on landed (qou-kru4, branch claude/monotone-word-trace-factorizes-2026-09-04)</h2>
+<h2>2026-09-04 — follow-on landed (<a href="../qou-kru4/">qou-kru4</a>, branch claude/monotone-word-trace-factorizes-2026-09-04)</h2>
 <p>The carrier box this bean closed on has its algebraic half proved: monotone words factorize under the Markov trace (<code>MonotoneWordTraceFactorizes.lean</code>), and the production word IS monotone, so its derived closure is a torus-link connected sum (Vol = 0, consistent with owner ruling A) AND its trace carries no n=4 cross term — for one and the same reason. A derived hyperbolic carrier and a derived collective term are now one question: does the substrate emit a non-monotone word? See docs/audits/2026-09-04-monotone-word-trace-factorizes-derived-link-map.md.</p>
 
 

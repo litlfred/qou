@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T20:22:33Z">2026-09-05 20:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:28:10Z">2026-11-24 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follows <code>qou-brng</code>'s 2026-09-04 entry, which named <code>separable_interface_degenerate</code>'s
+<p>Follows <a href="../qou-brng/"><code>qou-brng</code></a>'s 2026-09-04 entry, which named <code>separable_interface_degenerate</code>'s
 equal-scalars hypothesis as <em>"where the residue actually is"</em> and set the next step as
 <em>"a witness for D9 would make the equal-scalars question decidable for the first time."</em></p>
 <p><strong>Both halves need correcting, and the correction is measured rather than argued.</strong></p>
 <h2>1. The theorem has ZERO instantiation sites — measured, and now guarded</h2>
-<p><code>scripts/separable-interface-instantiation-audit.py</code> (new; <code>--selftest</code> 5/5, <code>--strict</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/separable-interface-instantiation-audit.py"><code>scripts/separable-interface-instantiation-audit.py</code></a> (new; <code>--selftest</code> 5/5, <code>--strict</code>
 gates) strips Lean comments — nested block comments included — and only then searches.
 Over every tracked file: <strong>1 declaration, 0 applications, 28 prose citations in 13 files</strong>
 (16 <code>.md</code>, 8 <code>.py</code> docstrings, 2 JSON, 2 Lean <em>docstrings</em>).</p>
@@ -1237,11 +1237,11 @@ constructions, and nothing does that.</p>
 <p>The <code>μ₊ = (z + q⁻¹)/(q + q⁻¹)</code>, <code>μ₋ = (q − z)/(q + q⁻¹)</code> identification lives in the
 theorem's <strong>docstring</strong>, never in its statement. The <code>y₂</code>/<code>y₁₁</code> link is a different
 section of the same file (<code>weight_eq_proj_scalar</code>, <code>WeightsDetermineZ</code>, lines 355–394),
-about different variables. <code>qou-brng</code> cites <code>InterfaceScalar.lean:365–384</code> for the
+about different variables. <a href="../qou-brng/"><code>qou-brng</code></a> cites <code>InterfaceScalar.lean:365–384</code> for the
 identification and that citation is to a docstring-adjacent theorem, not to the one that
 closes the channel — the same name-vs-content class as <code>markovZ</code>/<code>markovZc</code>.</p>
 <h2>2. A D9 witness cannot settle it, because D9's carrier was rebuilt around a different claim</h2>
-<p><code>class IsospinFromCanonicalBowtie</code> was repaired on 2026-09-04 (#6671) from the
+<p><code>class IsospinFromCanonicalBowtie</code> was repaired on 2026-09-04 (<a href="https://github.com/litlfred/qou/issues/6671">#6671</a>) from the
 content-free <code>holds : Prop</code> to a refutable class with three fields: <code>0 &#x3C; q</code>, <code>q ≠ 1</code>, and
 one real equation <code>ratio = (1−q⁻¹)²(q−q⁻¹)(q+q⁻¹)(1+(1−q⁻¹)³)/3</code>. Its own header states
 that the categorical half — the crystal functional and the isospin swap — is <strong>NOT
@@ -1250,7 +1250,7 @@ encoded</strong>.</p>
 projector scalars of a swap construction. <strong>The two objects do not touch</strong>: a D9 witness
 in the carrier's current shape decides nothing here. That is worth knowing before someone
 spends a tranche building one, which is what the bean's "Next" line invites.</p>
-<p>Note <code>qou-brng</code>'s "D9 has no witness" is still literally true — no instance exists — but
+<p>Note <a href="../qou-brng/"><code>qou-brng</code></a>'s "D9 has no witness" is still literally true — no instance exists — but
 its <em>reasoning</em> was superseded the same day by the carrier's own header, which records
 that a witness under the old shape would have been trivial and proved nothing.</p>
 <h2>3. Formalised: the closure is carried entirely by its hypotheses</h2>
@@ -1289,7 +1289,7 @@ asymmetry exactly 1), which is untouched and rests on its own argument. Nothing 
 sibling's pair-layer obstruction, which remains a second independent reason the fifth
 closure is weak.</p>
 <h2>Detector observation, deliberately NOT swept</h2>
-<p><code>scripts/check-sidecars.sh</code> counts the literal <code>(R :=</code> as evidence a file declares a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> counts the literal <code>(R :=</code> as evidence a file declares a
 generic result (<code>GEN</code> regex, line 139). AGENTS.md §7c prescribes exactly that spelling for
 the archimedean sibling — <em>"consumes the generic result via a <code>(R := ℝ)</code> instantiation"</em> —
 so a correctly-split file gets reported as "§7c MIXED generic + archimedean". A
@@ -1302,7 +1302,7 @@ files this misclassifies is a follow-up, not this tranche.</p>
 <h2>Verification</h2>
 <p><code>lean -DautoImplicit=false -s 65536</code> exit 0 on both files; <code>#print axioms</code> on all six
 declarations shows only <code>propext</code>/<code>Classical.choice</code>/<code>Quot.sound</code>, and none on
-<code>degeneracy_is_commutativity</code>. <code>scripts/check-sidecars.sh</code> clean on both (<code>generic OK</code> /
+<code>degeneracy_is_commutativity</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> clean on both (<code>generic OK</code> /
 <code>ℝ justified</code>), authors-note Lean-coverage refreshed (738/749 provable sorry-free, 98.5%).
 <code>precision-gates.sh --changed</code> is RED — <strong>pre-existing on main, not this tranche</strong>: zero
 <code>computations/</code> files are touched here, and the witnesses the gate regenerated were
@@ -1310,7 +1310,7 @@ reverted per its own instruction.</p>
 <hr>
 <h2>2026-09-06 — my own "Next" was wrong twice: the step is not executable, and the route it opens is already closed</h2>
 <p>Corrects this bean's own next line ("instantiate <code>separable_interface_degenerate</code> at the
-corpus's real <code>fSpin</code>/<code>fIso</code>"). Same failure class I corrected in <code>qou-brng</code> four hours
+corpus's real <code>fSpin</code>/<code>fIso</code>"). Same failure class I corrected in <a href="../qou-brng/"><code>qou-brng</code></a> four hours
 earlier, now in my own bean.</p>
 <p><strong>1. <code>fIso</code> is available; <code>fSpin</code> does not exist.</strong> Read from the carriers' own field
 lists, not their names:</p>
@@ -1337,13 +1337,13 @@ shortfall is beside the point: the whole class is excluded without naming a cand
 The <em>total</em> <code>B(T=1)+B(T=0) = −α·log(μ₊μ₋)</code> is invariant under every T-odd rescaling
 <code>(μ₊,μ₋) ↦ (μ₊t, μ₋/t)</code>, and <code>μ₊+μ₋ = 1</code> floors it at <code>α·log 4 = 5.8030</code> against nature's
 <code>2.1510</code> — route 7 of
-<code>docs/audits/2026-08-16-two-nucleon-sector-final-state-eight-closures.md</code>, Lean,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-two-nucleon-sector-final-state-eight-closures.md"><code>docs/audits/2026-08-16-two-nucleon-sector-final-state-eight-closures.md</code></a>, Lean,
 scope-(b). The <code>4.9181</code> is recorded so the next reader does not re-derive it as news.</p>
 <p><strong>Caught by the corpus-grep, before it reached a PR body.</strong> My working thesis entering
 this — "the isospin scalars separate the channels, so the degeneracy is manufactured by a
 spin factor that does not exist" — is <em>true as stated</em> and <em>useless as a route</em>, because
 the magnitude question it opens was settled a month ago by an argument that does not care
-about the ratio. Path 1 (<code>docs/audits/</code>) is what found it.</p>
+about the ratio. Path 1 (<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>) is what found it.</p>
 <p><strong>NOT claimed:</strong> nothing about the linking-matrix result (<code>lk</code> IS <code>I₃</code>, achievable
 asymmetry exactly 1) — that is a different object class and is untouched; the "exactly 1"
 figure is about linking data and must not be read as covering the projector scalars, which
@@ -1356,10 +1356,10 @@ and 8 close classes rather than candidates, which is why they are the ones that 
 <hr>
 <h2>2026-09-06, same hour — CORRECTING the entry above: "un-instantiable" is too strong, and the μ± = y_λ identity was already recorded</h2>
 <p>The beans path of the corpus-grep (path 6) returned <strong>after</strong> I had committed
-<code>a1b3ba9a4b</code>. I ran it in the background and did not wait. Three fixes, one of them to
+<a href="https://github.com/litlfred/qou/commit/a1b3ba9a4b"><code>a1b3ba9a4b</code></a>. I ran it in the background and did not wait. Three fixes, one of them to
 the load-bearing sentence.</p>
 <p><strong>1. "Un-instantiable" is wrong. Someone instantiated it, by assuming it.</strong> Bean
-<code>qou-5d6k</code> (2026-08-25) evaluates the Pauli-locked interface at 50 dps using <code>μ±</code> for
+<a href="../qou-5d6k/"><code>qou-5d6k</code></a> (2026-08-25) evaluates the Pauli-locked interface at 50 dps using <code>μ±</code> for
 <strong>both</strong> SU(2)s:</p>
 <pre><code>μ(³S₁) = μ₊^spin · μ₋^iso = 0.18614164195799085217
 μ(¹S₀) = μ₋^spin · μ₊^iso = 0.18614164195799085217
@@ -1376,12 +1376,12 @@ rather than checking them."</strong></p>
 "cannot be instantiated" invites building a spin scalar; "has only ever been instantiated
 by assuming the answer" says the missing object is a <em>derivation</em> of the spin projector
 weights on the D10 side — a statement about <code>BringFiberAction</code>, not about this theorem.</p>
-<p><strong>2. The μ± = y_λ identity is a re-measurement, not a discovery.</strong> Bean <code>qou-kj4v</code>
+<p><strong>2. The μ± = y_λ identity is a re-measurement, not a discovery.</strong> Bean <a href="../qou-kj4v/"><code>qou-kj4v</code></a>
 recorded it on 2026-08-09 at <strong>50 dps</strong> (agreement to <code>3.3e-52</code>); my run reproduces it at
 30 digits. Worth having from two directions, but I presented it without the citation and
 that reads as novelty.</p>
 <p><strong>3. A second and sharper reason the isospin-scalar route is closed, which I missed.</strong>
-Bean <code>qou-4g4a</code> (in-progress, sibling branch <code>claude/anchor-followups-2026-08-08</code>,
+Bean <a href="../qou-4g4a/"><code>qou-4g4a</code></a> (in-progress, sibling branch <code>claude/anchor-followups-2026-08-08</code>,
 sorry-free Lean in <code>GramSignature.lean</code> §BandSeparation) proves the admissible interface
 band <code>[z−h, z] = [0.40362773835082593616, 0.61268803714646525160]</code> lies <strong>strictly
 between</strong> the two isospin weights: <code>μ₋</code> 63.22 % below the floor, <code>μ₊</code> 22.85 % above the
@@ -1414,13 +1414,13 @@ told to split. And <code>R</code> is a parameter <em>name</em>: 9 of the 31 bind
 <p><strong>Scope stated honestly:</strong> <code>check-sidecars</code> scans only <em>changed</em> files, so these were
 never 15 live flags — 15 files primed to mis-fire the moment anyone edits one. Which is
 how it was found: by editing one.</p>
-<p><strong>Fixed</strong>, with the safety argument matching the three prior classes (<code>qou-mr3q</code>,
-<code>qou-akb4</code>, <code>qou-aemx</code>): a genuine violation requires a <em>declaration</em>, declarations
+<p><strong>Fixed</strong>, with the safety argument matching the three prior classes (<a href="../qou-mr3q/"><code>qou-mr3q</code></a>,
+<a href="../qou-akb4/"><code>qou-akb4</code></a>, <a href="../qou-aemx/"><code>qou-aemx</code></a>): a genuine violation requires a <em>declaration</em>, declarations
 require a <em>binder</em>, and all four binder forms stay in <code>GEN</code>. Zero false clears.</p>
 <p><strong>And my own workaround is gone.</strong> <code>…HaveContentReal.lean</code> had used <code>@f ℝ _</code> explicitly
 to dodge this detector. It is back to the prescribed <code>(R := ℝ)</code>, and <code>check-sidecars</code> now
 reports the pair <code>no ℝ, generic OK</code> / <code>ℝ justified</code>. Both files <code>lean</code>-direct exit 0.</p>
-<p>Audit + reproduction script: <code>docs/audits/2026-09-06-check-sidecars-r-assign-false-positive.md</code>.</p>
+<p>Audit + reproduction script: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-check-sidecars-r-assign-false-positive.md"><code>docs/audits/2026-09-06-check-sidecars-r-assign-false-positive.md</code></a>.</p>
 <p><strong>Still NOT fixed, deliberately:</strong> the content-block arm prints the qa-sweep suggestion
 for every changed block with no staleness test. It produces no wrong <em>verdict</em>, only an
 always-printed suggestion, and changing it needs its own measurement of what "stale"
@@ -1429,11 +1429,11 @@ should mean for a sidecar. Recorded so it is not mistaken for an oversight.</p>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Progress (Round 57)</h2>
 <ul>
-<li>Round 57 (<code>litlfred/qou#8213</code>, commit <code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code>): Added <code>reciprocal_rescale_preserves_product</code>, <code>unit_sum_product_deficit_eq_sq_diff</code>, and <code>channel_product_diff_factor</code> in <code>SeparableInterfaceHypothesesHaveContent.lean</code> plus 80-dps mpmath witness.</li>
+<li>Round 57 (<a href="https://github.com/litlfred/qou/issues/8213"><code>litlfred/qou#8213</code></a>, commit <a href="https://github.com/litlfred/qou/commit/2301811899d7f5b7e6235c29e2d41d3e068ef89b"><code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code></a>): Added <code>reciprocal_rescale_preserves_product</code>, <code>unit_sum_product_deficit_eq_sq_diff</code>, and <code>channel_product_diff_factor</code> in <code>SeparableInterfaceHypothesesHaveContent.lean</code> plus 80-dps mpmath witness.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
-<p>Closed post-merge: landed on origin/main in PR #9320 (8295bb26dbb).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9320">PR #9320</a> (8295bb26dbb).</p>
 
 
 </section>

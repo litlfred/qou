@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T08:12:47Z">2026-10-10 08:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-11T06:45:00Z">2026-10-11 06:45 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-6766</code> on 2026-10-10, which packed seven findings into its
+<p>Split out of <a href="../qou-6766/"><code>qou-6766</code></a> on 2026-10-10, which packed seven findings into its
 title and therefore could not be claimed, worked or closed by anyone. Three were
 enacted there; this is residual item (1) of four.</p>
 <h2>The display mismatch, measured</h2>
-<p><code>folio/quantum-observable-universe/observations/neutron-prediction-comparison.md</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/neutron-prediction-comparison.md"><code>folio/quantum-observable-universe/observations/neutron-prediction-comparison.md</code></a>
 is a <strong><code>proposition</code></strong> block. Its opening sentence promises one quantity and its
 display defines another:</p>
 <blockquote>
@@ -1237,7 +1237,7 @@ display defines another:</p>
 then reports is <code>|Δn|</code> (mean 1.7, max 8 at <code>p = 102, 103</code>).</p>
 <p><strong>The parent proposition gives a different route, and the block skips it.</strong>
 <code>prop:beta-stability</code>
-(<code>folio/quantum-observable-universe/nuclear-interactions/beta-stability.md</code>)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/beta-stability.md"><code>folio/quantum-observable-universe/nuclear-interactions/beta-stability.md</code></a>)
 defines <code>p*(A) = A/(2 + a_C A^{2/3}/(2 a_A))</code> and then says: for a given <code>p</code>, the
 stable mass number is the <strong>fixed point</strong> of <code>A*(p) = p(2 + (a_C/2a_A)·A*^{2/3})</code>,
 with <code>n*(p) = A*(p) − p</code>. So <code>n_pred(p)</code> requires solving that fixed point. The
@@ -1286,8 +1286,8 @@ above, that <code>λ_C</code> is "nowhere defined", is WRONG. Both coefficients 
 and derived in the corpus</strong>, and I did not find them because I searched only
 <code>prop:beta-stability</code>'s own chapter.</p>
 <p><code>folio/quantum-observable-universe/lean/QOU/Interactions/QIntegerMassFormula.lean</code>
-(mirrored at <code>mass-theory/q-integer-mass-formula.lean</code>, tabulated at
-<code>mass-theory/mass-formula-regime-switching-table1-data.md</code>) defines all seven
+(mirrored at <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.lean"><code>mass-theory/q-integer-mass-formula.lean</code></a>, tabulated at
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching-table1-data.md"><code>mass-theory/mass-formula-regime-switching-table1-data.md</code></a>) defines all seven
 mass-formula coefficients as products of quantum integers times <code>m_e</code>, with</p>
 <pre><code class="language-lean">q_int q n = (q^n - q^(-n)) / (q - q⁻¹)        -- line 27, BALANCED convention
 lambda_C  = (q - q⁻¹) * q_int q 6 * m_e       -- line 42
@@ -1299,7 +1299,7 @@ gap is <strong>local to that block</strong>, not corpus-wide.</p>
 <h3>Measured, and the provenance question is NOT settled by it</h3>
 <p>Arithmetic in <code>decimal</code> at 50 digits (arbitrary precision, no float64), proton
 pin <code>q₀ = 1.1099785827513808</code>, <code>m_e = 0.510998950690</code> MeV from the corpus's own
-CODATA table (<code>qou_substrate/data/allascii.txt:109</code>):</p>
+CODATA table (<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/data/allascii.txt#L109"><code>qou_substrate/data/allascii.txt:109</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1442,7 +1442,7 @@ names exactly this: <em>"if it's true by definition / by unfolding / by <code>rf
 it is not a theorem — it is notation."</em> <strong>Nothing derives the assignments
 <code>[6]_q</code> or <code>3[2]_q[7]_q</code>.</strong> They are asserted in Ch 11 §8.</p>
 <p><strong>And the file's conjecture class is laundered, which is worth knowing before
-building on any of it.</strong> Its own 2026-08-24 correction note (bean <code>qou-hjf4</code>)
+building on any of it.</strong> Its own 2026-08-24 correction note (bean <a href="../qou-hjf4/"><code>qou-hjf4</code></a>)
 records that <code>IsAMEValue</code> carries a third field <code>fits_bound</code> — docstring
 <em>"Trivialized bound hypothesis to close sorry"</em> — asserting the 1 % agreement
 outright, so <code>fits_AME_conditional</code> reduces to <code>∀ …, [claim] → [claim]</code>.
@@ -1475,7 +1475,7 @@ as evidence for the framework — <code>a_asym</code> is a chosen monomial in q-
 that is a postdiction of an empirical constant by an assignment, which is
 exactly the comparison §NO FITTING says to rank below a derivation.</p>
 <ul>
-<li>2026-10-11 (after #7652 merged): measured the source of <code>tbl:stability-cubic-plot-table-data</code>. Tried p = A/(2 + k·c·A^{2/3}) for k ∈ {1/2, 1, 2, 4} at both c (mpmath, 30 dps). Best is k = 1 (the probe's inversion), total |ΔN| over the 14 rows = 24 (old c) / 26 (new c). No variant gives N = 20 for Ca (all give 22–38), while the table's N_pred column equals its N_obs column in 10 of 14 rows. So N_pred is not produced by this c under any of these normalisations, and the block's "ΔN is zero up to iron, at most 2 everywhere" is not reproducible. Owner decision pending.</li>
+<li>2026-10-11 (after <a href="https://github.com/litlfred/qou/issues/7652">#7652</a> merged): measured the source of <code>tbl:stability-cubic-plot-table-data</code>. Tried p = A/(2 + k·c·A^{2/3}) for k ∈ {1/2, 1, 2, 4} at both c (mpmath, 30 dps). Best is k = 1 (the probe's inversion), total |ΔN| over the 14 rows = 24 (old c) / 26 (new c). No variant gives N = 20 for Ca (all give 22–38), while the table's N_pred column equals its N_obs column in 10 of 14 rows. So N_pred is not produced by this c under any of these normalisations, and the block's "ΔN is zero up to iron, at most 2 everywhere" is not reproducible. Owner decision pending.</li>
 </ul>
 <h2>2026-10-10 — owner decision 1b ENACTED: <code>c = λ_C/(2·a_asym) ≈ 0.01452</code> published, labelled "assigned, not derived"</h2>
 <p>Ruling (ofri): option (b). Done on branch <code>claude/opjb-neutron-constant-2026-10-10</code>.</p>
@@ -1484,7 +1484,7 @@ exactly the comparison §NO FITTING says to rank below a derivation.</p>
 (<code>qou_substrate.constants.q_at</code>), balanced q-integers, <code>m_e</code> cancels. Prose says it is
 "fixed by the q-integer coefficient assignments of Ch 11 §8, not derived".</li>
 <li><strong>New producer</strong> (the table never had one):
-<code>computations/observations/neutron_prediction_comparison_probe.py</code> + witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/observations/neutron_prediction_comparison_probe.py"><code>computations/observations/neutron_prediction_comparison_probe.py</code></a> + witness
 (<code>q0Anchor: proton</code>), mpmath 60 dps. It also states the observation rule for the
 first time: <code>n_obs(p)</code> = N of the most abundant isotope (NUBASE2020 <code>IS=</code>, parsed from
 <code>library/kondev-2021-…/sections/</code>), else the longest-lived ground state.</li>
@@ -1494,7 +1494,7 @@ first time: <code>n_obs(p)</code> = N of the most abundant isotope (NUBASE2020 <
 at p = 102, so the published 1.7 also depended on an unstated observation table, not
 only on the constant. (That old table was inconsistent anyway: its <code>5–8</code> row listed 7
 elements against a count of 4.)</li>
-<li><strong>Still carry 0.01497, outside this ruling's scope:</strong> <code>observations/stability-cubic-plot.md</code>,
+<li><strong>Still carry 0.01497, outside this ruling's scope:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/stability-cubic-plot.md"><code>observations/stability-cubic-plot.md</code></a>,
 <code>predicted-spectra/elliptic-stability-locus.md</code> (its erbium <code>p ≈ 67.8</code> estimate), and the
 Lean sibling <code>neutron-prediction-comparison.lean</code> (<code>asymmetry_coeff</code>; its
 <code>predicted_mass_number</code> uses yet another inversion). Leaving them is an owner call.</li>
@@ -1502,24 +1502,24 @@ Lean sibling <code>neutron-prediction-comparison.lean</code> (<code>asymmetry_co
 </ul>
 <h2>2026-10-10 follow-up (owner picks "1 2")</h2>
 <ul>
-<li>New c ≈ 0.0145158337 now in <code>observations/stability-cubic-plot.md</code> and the Lean sibling <code>observations/neutron-prediction-comparison.lean</code> (<code>asymmetry_coeff</code>; docstrings now quote the probe witness: mean 1.8155, max 7 at p = 52). lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0.</li>
+<li>New c ≈ 0.0145158337 now in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/stability-cubic-plot.md"><code>observations/stability-cubic-plot.md</code></a> and the Lean sibling <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/neutron-prediction-comparison.lean"><code>observations/neutron-prediction-comparison.lean</code></a> (<code>asymmetry_coeff</code>; docstrings now quote the probe witness: mean 1.8155, max 7 at p = 52). lean-direct <code>-DautoImplicit=false -s 65536</code> exit 0.</li>
 <li>NOT changed: <code>predicted-spectra/elliptic-stability-locus.md</code>. Its claim "p ≈ 67.8 (erbium)" does not follow from its own equation p² = (1−c)/(4c³) at either c: 270.93 (c = 0.01497), 283.81 (new c). The elimination step itself is also off: with z = −(2cp+1), z²+1 = 4c²p²+4cp+2, not 4c²p²+1; the corrected condition 4c³p² + 4c²p + 2c − 1 = 0 gives p ≈ 237.5 at the old c. No reading gives 67.8. Owner decision pending.</li>
 <li>Also measured: the stated cubic t³ = 2p(1+ct²) does not reproduce <code>tbl:stability-cubic-plot-table-data</code> at either c (U: 218 vs 144 in the table). The inversion A = 2p + c·p·A^{2/3} comes closer but still misses (U: 145 old c, 143 new c, vs 144). The table's source is untraced. Not fixed.</li>
 <li>2026-10-10 19:16Z owner picked "Correct it" for <code>elliptic-stability-locus.md</code>: elimination step corrected to 4c³p² + 4c²p + 2c = 1; the block now states p ≈ 249.4 at the new c (237.5 at 0.01497) and that this matches no observed nucleus; erbium sentence removed; <code>uses</code> gains prop:neutron-prediction-comparison. The conjecture itself is unchanged and still open. Still unfixed: item 2 of the conjecture writes z(p) = −1/(2cp), while the coefficient match gives z = −(2cp+1); and the stability-cubic table's source is untraced.</li>
-<li>2026-10-11 owner picked 1: <code>tbl:stability-cubic-plot-table-data</code> regenerated from the probe witness by <code>computations/observations/stability_cubic_table_from_probe.py</code> (no new compute; reads the witness rows). The block now shows the prop:beta-stability cubic t³ = p(2 + ct²) at the new c and states the measured spread (14 rows: max 5 at Ba, mean 31/14; all p ≤ 103: mean 1.8155, max 7 at Te). NEW, not fixed: rem:diophantine-valley writes t³ = 2p(1 + ct²), twice the ct² term of prop:beta-stability, and the elliptic-stability-locus derivation uses that doubled form.</li>
+<li>2026-10-11 owner picked 1: <code>tbl:stability-cubic-plot-table-data</code> regenerated from the probe witness by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/observations/stability_cubic_table_from_probe.py"><code>computations/observations/stability_cubic_table_from_probe.py</code></a> (no new compute; reads the witness rows). The block now shows the prop:beta-stability cubic t³ = p(2 + ct²) at the new c and states the measured spread (14 rows: max 5 at Ba, mean 31/14; all p ≤ 103: mean 1.8155, max 7 at Te). NEW, not fixed: rem:diophantine-valley writes t³ = 2p(1 + ct²), twice the ct² term of prop:beta-stability, and the elliptic-stability-locus derivation uses that doubled form.</li>
 <li>2026-10-11 owner picked 1+2 on the factor-of-2: resolved by deriving from the energy. Minimising a_C p²/A^{1/3} + a_A(A−2p)²/A gives p* = A/(2 + cA^{2/3}), c = a_C/(2a_A) = prop:beta-stability. integer-stability had a_A for 4a_A (and a_C = (q−q⁻¹)λ_C, double factor); diophantine-valley had 2c for c; elliptic-stability-locus inherited 2c. All three now follow beta-stability, with caveat authorNotes. Elliptic coefficient match now c³p² + 2c²p + 2c = 2, p ≈ 736.8. Provenance of 0.01497 found: computations/elliptic-stability.json carries a_C = 0.697, a_A = 23.29 (SEMF-type values), and 0.697/(2·23.29) = 0.01496. Still open in the elliptic block: z(p) = −1/(cp) vs match z = −(cp+1); pairing coefficient 2λ_P/a_A untraced.</li>
 <li>2026-10-11: (D) in elliptic-stability-locus derived from integer-stability energy + pairing ∓λ_P/A^{1/2} (equal energy of ee (p,A) and oo (p+1,A)); result t³ − c p̄ t² − 2p̄ = (λ_P/(2a_A)) t^{3/2}, p̄ = p + 1/2 (sympy). Old coefficient 2λ_P/a_A was 4× too large. Open: z(p) = −1/(cp) vs match z = −(cp+1), owner decision.</li>
 </ul>
-<h2>2026-10-11 — conjecture restated at z(p) = -(cp+1) (owner pick 1, PR #7675)</h2>
-<p>Under X = t only the X^2 coefficient agrees; the X^1 coefficient c^2p^2+cp+1 never agrees for real cp; X^0 agrees only at p ~ 736.8 (checked with sympy). Upstream: item 2 now cites the color elliptic cubic (C), not the color-tube cubic; the Descartes discriminant -18.95 became -303.17 (standard -16(4a^3+27b^2), recomputed at the proton q0; j = 129.86 unchanged; see qou-3nva); the "shares algebraic origin (exact)" bullet was replaced. Downstream: the modular-s-transform-q-q-tilde link for prop:descartes-elliptic-curve now points at the right file; two Lean docstrings cited a conj: label and now cite rem:. The conjecture itself stays open.</p>
-<h2>2026-10-11 — affine obstruction proved (owner picks 2+1, PR #7675)</h2>
+<h2>2026-10-11 — conjecture restated at z(p) = -(cp+1) (owner pick 1, <a href="https://github.com/litlfred/qou/pull/7675">PR #7675</a>)</h2>
+<p>Under X = t only the X^2 coefficient agrees; the X^1 coefficient c^2p^2+cp+1 never agrees for real cp; X^0 agrees only at p ~ 736.8 (checked with sympy). Upstream: item 2 now cites the color elliptic cubic (C), not the color-tube cubic; the Descartes discriminant -18.95 became -303.17 (standard -16(4a^3+27b^2), recomputed at the proton q0; j = 129.86 unchanged; see <a href="../qou-3nva/">qou-3nva</a>); the "shares algebraic origin (exact)" bullet was replaced. Downstream: the modular-s-transform-q-q-tilde link for prop:descartes-elliptic-curve now points at the right file; two Lean docstrings cited a conj: label and now cite rem:. The conjecture itself stays open.</p>
+<h2>2026-10-11 — affine obstruction proved (owner picks 2+1, <a href="https://github.com/litlfred/qou/pull/7675">PR #7675</a>)</h2>
 <p>J = 4P^3/(4P^3+27Q^2) of the depressed cubic is invariant under X -> aX+b. J_C > 0 for every real z (P_C = (2z^2+z+2)/3 > 0); J_S &#x3C; 0 for real p != 0, c > 0 (P_S = -c^2p^2/3, 4P^3+27Q^2 = 4p^2(54c^3p^2+729)/27). So no affine substitution carries (S) to (C) at real z. Lean: QOU.EllipticStabilityLocus.no_affine_match, sorry-free, lean-direct exit 0. Block drops the vacuous "up to Möbius"; item 2 rests on the isogeny alone. Conjecture remains open.</p>
 <h2>2026-10-11 — closed (owner pick 1)</h2>
 <p>Both defects in the title are fixed: the block displays p*(A) and derives
 n_pred(p) from the fixed point of A* = p(2 + c A*^{2/3}); c is now
 lambda_C/(2 a_asym) ~= 0.0145158337, not the SEMF ratio 0.01497. The remaining
 question, deriving the [6]_q and 3[2]_q[7]_q assignments, is a separate gap and
-moves to <code>qou-nxvg</code>.</p>
+moves to <a href="../qou-nxvg/"><code>qou-nxvg</code></a>.</p>
 
 
 </section>

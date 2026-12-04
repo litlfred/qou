@@ -1244,7 +1244,7 @@ producing a wrong number from this:</p>
 Its self-test comment calls itself "an exact (50-dps) cross-check";
 that is overstated on the char_fast side, which is float64-accurate.
 The 1e-12 tolerance passes regardless.</li>
-<li><code>a_operator/A_operator_extract_at_level.py</code> — <code>"double"</code>, at q0.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/a_operator/A_operator_extract_at_level.py"><code>a_operator/A_operator_extract_at_level.py</code></a> — <code>"double"</code>, at q0.</li>
 <li><code>sublemma_2_1_A_operator_extract.py</code> — <code>"mpmath50"</code>, at q0.</li>
 <li><code>sublemma_2_1_deuteron_branching.py</code> — <code>q_val=float(Q0)</code>.</li>
 </ul>
@@ -1254,7 +1254,7 @@ return the q0 answer with no error, no warning, and a <code>"mpmath50"</code> la
 suggesting 50 significant digits.</p>
 <h2>Why this is filed rather than fixed</h2>
 <p>Found while porting <code>sublemma_2_1_A_operator_extract.py</code> off float64
-(<code>qou-zck8</code>, PR #5427). It is upstream of that file, in a different
+(<a href="../qou-zck8/"><code>qou-zck8</code></a>, <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>). It is upstream of that file, in a different
 module, and the fix is a real change to how the seminormal rep is built
 (symbolic in q, or threaded q through <code>_cached_seminormal</code> + its disk
 cache key) rather than a one-liner. Absorbing it would have made an
@@ -1285,16 +1285,16 @@ of construction. <code>char_fast._compiled_sigmas</code> merely wraps the result
 constants in <code>lambdify(Q_SYM, ...)</code>, which is what makes it a constant
 function of q. Option (a) from the original bean — "make it symbolic in q"
 — therefore means changing <code>BlockCache</code> / <code>build_seminormal_matrices_cached</code>
-and their on-disk cache format, in <code>tools/pyhecke/</code>, with <strong>17 consumer
+and their on-disk cache format, in <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke/</code></a>, with <strong>17 consumer
 files</strong>. That is a package-level change, not a fix to this file.</p>
 <p><strong>2. It is an instance of an already-tracked class.</strong>
-<code>computations/f64_into_mpmath_audit.py</code> classifies exactly this shape as
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> classifies exactly this shape as
 <strong>NUMPY_ON_Q</strong> — "numpy kernel in a module holding an f64 q-name and using
 mpmath" — and marks that tier <strong>"CIRCUMSTANTIAL — review, do not
 bulk-edit"</strong>, explicitly non-failing. Correctly-scoped count: 15 files /
 60 ops where this is the worst tier, 257 ops corpus-wide. Related beans
-already open on the family: <code>qou-840k</code>, <code>qou-d8gq</code>, <code>qou-jtbo</code>,
-<code>qou-tj98</code> (completed).</p>
+already open on the family: <a href="../qou-840k/"><code>qou-840k</code></a>, <a href="../qou-d8gq/"><code>qou-d8gq</code></a>, <a href="../qou-jtbo/"><code>qou-jtbo</code></a>,
+<a href="../qou-tj98/"><code>qou-tj98</code></a> (completed).</p>
 <h2>Revised recommendation</h2>
 <p>Option (b) — <strong>stop pretending to be a function of q</strong> — is the
 proportionate fix and is safe: no caller anywhere passes a non-q0 value
@@ -1305,12 +1305,12 @@ instead of silently returning the q0 answer. Small, local, removes the trap.</p>
 change with a cache-format migration, and per the audit's own guidance the
 tier is review-not-sweep. It should be its own scoped piece of work with
 owner sign-off, not folded into an A-operator PR.</p>
-<p><strong>Not done here</strong> — flagged for the owner's call on PR #5427.</p>
-<h2>RESOLVED 2026-08-23 — PR #5517</h2>
+<p><strong>Not done here</strong> — flagged for the owner's call on <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>.</p>
+<h2>RESOLVED 2026-08-23 — <a href="https://github.com/litlfred/qou/pull/5517">PR #5517</a></h2>
 <p>Fixed at the source, not stopgapped. <code>BlockCache</code> dispatches its arithmetic
 on the operand type, so <code>_cached_seminormal(shape, q=sympy.Symbol('q'))</code>
 returns matrices that are expressions in q; <code>char_fast._compiled_sigmas</code>
-lambdifies those. <code>_pin_to_baked_q</code> (the #5486 stopgap) is deleted.</p>
+lambdifies those. <code>_pin_to_baked_q</code> (the <a href="https://github.com/litlfred/qou/issues/5486">#5486</a> stopgap) is deleted.</p>
 <p>Measured: chi now varies across q in {0.5, q0, 2.0, 7.0}; a 1e-30 q
 perturbation moves the mpmath50 result by ~1e-29 where main moved by
 exactly 0.0; chi at q0 matches main to 2.5e-14.</p>

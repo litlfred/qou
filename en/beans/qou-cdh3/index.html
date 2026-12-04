@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. Successor to the <code>qou-eea0</code> cascade, which drained the bulk.</p>
-<h2>Measured (<code>scripts/convention-c-witness-audit.py</code>, structural test, 2026-08-15)</h2>
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. Successor to the <a href="../qou-eea0/"><code>qou-eea0</code></a> cascade, which drained the bulk.</p>
+<h2>Measured (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-witness-audit.py"><code>scripts/convention-c-witness-audit.py</code></a>, structural test, 2026-08-15)</h2>
 <p><strong>13 structural (825 dead-block entries) + 1 symbolic (14 expressions) = 14.</strong></p>
 <pre><code>computations/alpha/alpha-k-jones-markov-h12.witness.json              (70)
 computations/chi-deuteron-h6-at-q0-50dps-matrix-m.witness.json         (7)  *rust
@@ -1235,16 +1235,16 @@ computations/y-lambda-macdonald-telescope.witness.json         (symbolic, 14)
 </code></pre>
 <h2>The two gates — do not start a cascade without clearing these</h2>
 <ol>
-<li><strong>The <code>chi-*-matrix-m</code> family has no Python producer.</strong> <code>qou-eea0</code> resolved
+<li><strong>The <code>chi-*-matrix-m</code> family has no Python producer.</strong> <a href="../qou-eea0/"><code>qou-eea0</code></a> resolved
 them to <code>producer: "rust-chi-q-via-gp-lossless"</code> — a <code>hecke-engine</code> binary.
-That is exactly the layer where <code>qou-j6il</code> found a binary <strong>silently
+That is exactly the layer where <a href="../qou-j6il/"><code>qou-j6il</code></a> found a binary <strong>silently
 returning convention C while its source read D</strong>. Apply the convention gate
 to the binary <em>before</em> regenerating, or the regeneration launders C.</li>
 <li><strong><code>delta_lambda_2row_stratum_analysis.py</code> has never completed.</strong> It consumed
 the full 2400 s timeout on every attempt and is first in topo order, so every
 cascade restart pays 40 minutes before producer 2. Diagnose or re-order.</li>
 </ol>
-<h2>Standing constraints (from <code>qou-eea0</code>, all learned the hard way)</h2>
+<h2>Standing constraints (from <a href="../qou-eea0/"><code>qou-eea0</code></a>, all learned the hard way)</h2>
 <ul>
 <li><strong>Never two producers concurrently in one checkout.</strong> The harness has a
 <code>SerialLock</code> (<code>O_EXCL</code> + liveness) and process-group cleanup because killing a
@@ -1261,7 +1261,7 @@ kind; treat surviving fingerprints as a triage queue.</li>
 <li><strong>Separate structural zeros from genuine shifts from q₀-refresh noise.</strong></li>
 </ul>
 <hr>
-<h2>⚠ Two constraints from #5209 (recorded 2026-08-16, <code>qou-2ixd</code> campaign)</h2>
+<h2>⚠ Two constraints from <a href="https://github.com/litlfred/qou/issues/5209">#5209</a> (recorded 2026-08-16, <a href="../qou-2ixd/"><code>qou-2ixd</code></a> campaign)</h2>
 <p><strong>1. SIX of the tagged witnesses are CORRECTLY colour-blind and must NOT be
 migrated.</strong> Free words (<code>include_inter=False</code>), dineutron, diproton and single
 nucleons have <strong>no p–n bond to weight</strong>, so colour-blind <code>χ</code> is the right answer
@@ -1287,8 +1287,8 @@ is far more expensive: <strong>~25 min at H₆</strong> against ~155 s colour-bl
 <strong>tritium at H₉ reached 1 of 30 partitions in ~15 min</strong>. At H₉ and above this
 may not be feasible symbolically at all — which bears directly on this tranche's
 existing gate about <code>delta_lambda_2row_stratum_analysis.py</code> never completing.</p>
-<h2>A possible ~10× saving at H₁₂ — and the reason it may not apply (2026-08-16, from #5209/#5217)</h2>
-<p>#5217 proved, <strong>all-<code>n</code> and sorry-free</strong>, that at convention D
+<h2>A possible ~10× saving at H₁₂ — and the reason it may not apply (2026-08-16, from <a href="https://github.com/litlfred/qou/issues/5209">#5209</a>/#5217)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5217">#5217</a> proved, <strong>all-<code>n</code> and sorry-free</strong>, that at convention D
 <code>y_λ = 0 ⟺ ℓ(λ) ≥ 3</code>, <em>identically in q</em>. For any consumer that only forms
 <code>Σ_λ y_λ·χ^λ</code>, the three-or-more-row blocks cannot contribute at all:</p>
 <pre><code>  n=6    7 of 11 blocks dead
@@ -1310,7 +1310,7 @@ contracts to <code>Σ_λ y_λ·χ^λ</code> can skip the dead blocks; anything t
 blocks individually cannot, and the pole-order analyses are in the second class.
 Do not apply it cache-wide on the strength of the n=12 ratio.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-eea0</code> (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 1 main commits
+<p>Duplicate of <a href="../qou-eea0/"><code>qou-eea0</code></a> (work-plan reorganisation 2026-10-04). Evidence: same task at different counts (14 / 99 / 84 C-frame witnesses); eea0 is the newest campaign; 1 main commits
 Content is untouched; only this work item is closed.</p>
 
 

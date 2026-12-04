@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The instruction</h2>
-<p><code>scripts/precision-gates.sh</code> regenerates the tree-measuring audit
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> regenerates the tree-measuring audit
 witnesses, and when one moves it prints:</p>
 <pre><code>STALE COMMITTED AUDIT WITNESSES — a substantive field moved:
   computations/audits/q0-anchor-consistency-audit.witness.json
@@ -1260,14 +1260,14 @@ regenerated here    888
 <p>Before printing the STALE banner, check <code>git rev-list --count HEAD..origin/main</code>.
 If it is non-zero, say so and suppress the "commit the regenerated one"
 instruction: on a behind-main branch the correct action is to rebase and
-re-run, never to commit. Same shape as the <code>b28296c0d</code> class (an audit
+re-run, never to commit. Same shape as the <a href="https://github.com/litlfred/qou/commit/b28296c0d"><code>b28296c0d</code></a> class (an audit
 witness regenerated in a session measures that session's tree), but a
 distinct mechanism — branch lag rather than session artifacts — so the
-existing <code>b28296c0d</code> guidance does not cover it.</p>
+existing <a href="https://github.com/litlfred/qou/commit/b28296c0d"><code>b28296c0d</code></a> guidance does not cover it.</p>
 <p>Not fixed here: this bean is the finding. The three witnesses were
 reverted rather than committed.</p>
 <h2>A THIRD reason not to commit these, and a retraction of my own call</h2>
-<p>While running prepare-merge on PR #5805 the precision gate flagged
+<p>While running prepare-merge on <a href="https://github.com/litlfred/qou/pull/5805">PR #5805</a> the precision gate flagged
 <code>witness-provenance-audit.witness.json</code> stale and said to commit the
 regenerated copy. I checked this bean's discriminator, found the
 conditions inverted, and committed it:</p>
@@ -1297,9 +1297,9 @@ instruction unconditionally on any branch with an open PR.</p>
 <p>Resolution here: dropped the commit and rebased. Nothing was lost — the
 movement was main's, which main now carries anyway.</p>
 <h2>GUARD IMPLEMENTED 2026-08-30 — and the fix this bean proposed was not enough</h2>
-<p><code>scripts/precision-gates.sh</code> no longer tells a feature branch to commit these.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> no longer tells a feature branch to commit these.</p>
 <p><strong>The proposed discriminator was <code>git rev-list --count HEAD..origin/main</code>, and
-this bean's own third section already showed it insufficient</strong> — the PR #5805
+this bean's own third section already showed it insufficient</strong> — the <a href="https://github.com/litlfred/qou/pull/5805">PR #5805</a>
 case was <code>0 behind</code> and still went <code>mergeable_state: dirty</code> within twenty
 minutes. A behind-count guard would have waved it through. So the guard keys on
 <strong>which branch</strong>, not on the behind-count; the behind-count is printed as

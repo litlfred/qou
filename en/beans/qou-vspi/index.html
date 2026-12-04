@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:08:08Z">2026-09-04 09:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:41Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><strong>UPSTREAM.</strong> Mathlib has <strong>no contact geometry at all</strong>, measured 2026-09-04 against
-mathlib <code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code> (v4.24.0), the pinned revision:</p>
+mathlib <a href="https://github.com/litlfred/qou/commit/f897ebcf72cd16f89ab4577d0c826cd14afaafc7"><code>f897ebcf72cd16f89ab4577d0c826cd14afaafc7</code></a> (v4.24.0), the pinned revision:</p>
 <pre><code>grep -rl "contact structure" Mathlib/ --include=*.lean   ->  0 files
 grep -rl "ContactForm"       Mathlib/ --include=*.lean   ->  0 files
 grep -rl "Contact"           Mathlib/ --include=*.lean   ->  0 files
@@ -1250,17 +1250,17 @@ search artifact: <code>contact structure</code> returns <strong>16</strong> <cod
 <strong>4</strong> in <code>library/*/ocr/</code>, against 822 for <em>dilogarithm</em> and 381 for <em>Hecke algebra</em>.
 Contact geometry is one of the two topics (with Hodge star, 6) where this corpus's own
 source library is actually sparse.</p>
-<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §U12.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-mathlib-infrastructure-inventory.md"><code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code></a> §U12.</p>
 <h2>Round 63 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-ipsl/"><code>qou-ipsl</code></a>, <a href="../qou-jbo8/"><code>qou-jbo8</code></a>, <a href="../qou-n4pv/"><code>qou-n4pv</code></a>, <a href="./"><code>qou-vspi</code></a>, <a href="../qou-xidi/"><code>qou-xidi</code></a> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8320, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-20 — first tranche (PR #8678): <code>QOU/Mathlib/ContactForms.lean</code></h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8320">#8320</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-20 — first tranche (<a href="https://github.com/litlfred/qou/pull/8678">PR #8678</a>): <code>QOU/Mathlib/ContactForms.lean</code></h2>
 <p>Sorry-free: <code>wedge12</code> (1∧2 → continuous alternating 3-form), <code>IsContactFormOn</code> (α∧dα ≠ 0 via Mathlib <code>extDeriv</code>), <code>alphaStd_isContact</code> (dz − y dx, α∧dα = det), <code>dzConst_not_contact</code>, <code>finrank_contactPlane</code> (ker α has finrank 2 in dim 3). NOT built: general k∧l wedge / (dα)^n for n ≥ 2; manifold level (ManifoldForms now exists on the same PR); Reeb, Darboux. Upstreaming to Mathlib not attempted.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

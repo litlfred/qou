@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <code>qou-ty42</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <a href="../qou-ty42/"><code>qou-ty42</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <code>qou-ty42</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ty42/">EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)</a> <a href="../qou-ty42/"><code>qou-ty42</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T10:32:57Z">2026-09-26 10:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:15:43Z">2026-10-04 15:15 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 most likely to cost a future agent a session.</strong></p>
 <h2>The claim</h2>
 <p><code>harness.json</code> and <code>harness.config.json</code> describe <strong>platform main</strong> in the
-present tense, while this repo pins <code>df28d02</code>. Both files read as statements
+present tense, while this repo pins <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>. Both files read as statements
 about the running system. Neither is.</p>
 <p>Two examples, quoted from the files:</p>
 <ul>
@@ -1237,13 +1237,13 @@ nothing else, so a folio still carrying the old name is UNCONFIGURED rather
 than half-configured."</em></li>
 </ul>
 <h2>Both are false of the pinned platform</h2>
-<p>Measured at <code>df28d02</code>:</p>
+<p>Measured at <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>:</p>
 <table>
 <thead>
 <tr>
 <th>symbol</th>
 <th>occurrences at the pin</th>
-<th>at platform main <code>e53bba80284</code></th>
+<th>at platform main <a href="https://github.com/litlfred/qou/commit/e53bba80284"><code>e53bba80284</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -1275,22 +1275,22 @@ the old name is not "UNCONFIGURED" here — it is <strong>the only configured on
 <p>An agent that reads <code>harness.config.json</code> concludes the folio is configured and
 that the six wall criteria are the live problem. Measured, the opposite holds:
 <code>folio.config.json</code> is what configures this repo, and it carries a genuinely
-broken <code>feedbackDir</code> (<code>qou-sm2c</code>) that <code>harness.config.json</code>'s own comment
+broken <code>feedbackDir</code> (<a href="../qou-sm2c/"><code>qou-sm2c</code></a>) that <code>harness.config.json</code>'s own comment
 correctly diagnoses — and then fixes in a file nothing reads. <strong>The accurate
 diagnosis and the inert location together produce a false all-clear.</strong></p>
-<p>This is the <code>vbase</code> failure class one level up: <code>.folio-assistant-pin</code> exists so
+<p>This is the <a href="../vbase/"><code>vbase</code></a> failure class one level up: <code>.folio-assistant-pin</code> exists so
 that every count this repo quotes names its platform, and these two files quote
 platform behaviour with no platform named.</p>
 <h2>The fix</h2>
 <p>Cheap and non-behavioural: scope each present-tense assertion to the platform it
-is about — "on platform main (not the pinned <code>df28d02</code>), <code>readDeclaration</code>
+is about — "on platform main (not the pinned <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>), <code>readDeclaration</code>
 throws…". No JSON values change; only <code>_comment</code> strings. Under the
 ASK-THE-OWNER rule this is exemption 2 (the corpus, i.e. the platform source and
 the pin file, decides it) and a reviewer can check it by opening the platform at
 the pin.</p>
 <p><strong>Default if nobody acts:</strong> both files keep reading as current, and the next
 agent to touch the instance config starts from a false model of which file is
-live. <code>qou-ty42</code> already carries the true state, but nothing points from these
+live. <a href="../qou-ty42/"><code>qou-ty42</code></a> already carries the true state, but nothing points from these
 two files to it.</p>
 <h2>Summary of Changes</h2>
 <p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] harness.json/harness.config.json no longer exist (renamed qou.json/qou.config.json)</p>

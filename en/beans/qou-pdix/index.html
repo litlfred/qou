@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T15:35:20Z">2026-08-22 15:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:04Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-cds1 (tranche S1). <strong>This is the S1 blocker.</strong> The c_k tail is
+<p>Parent: <a href="../qou-cds1/">qou-cds1</a> (tranche S1). <strong>This is the S1 blocker.</strong> The c_k tail is
 settled — tail_common proves z reaches the ladder only via the N=1 phase, so
 c_2/c_3/c_4/c_5 are all phase-blind. What is missing is a DERIVATION of alpha.</p>
 <h2>Why there is nothing to port from C</h2>
@@ -1531,7 +1531,7 @@ character ring</p>
 </ol>
 <p>PROBE: qbeta_eigenphase_holonomy_consistency_probe.py, now 11/11.</p>
 <h2>2026-08-22 (9) — SUPERSESSION + a synthesis, from sibling work landed on main</h2>
-<p>Two cds1 commits landed on main while #5448 was open, both on this territory.</p>
+<p>Two cds1 commits landed on main while <a href="https://github.com/litlfred/qou/issues/5448">#5448</a> was open, both on this territory.</p>
 <h3>My q=1 coincidence motivation is SUPERSEDED (a0caca71cb)</h3>
 <p>QOU/BraidKnot/JonesHopfSkein.lean, jonesHopf_at_one, sorry-free over any
 CommRing, derives V_Hopf = -2 from the Jones SKEIN axioms. No z, no Markov
@@ -1543,7 +1543,7 @@ route closes it better -- the constant does not come from a trace evaluation at
 all.</p>
 <p>SURVIVES: the theorem zCsub_eq_zDsub_iff itself (conventions agree at q=1 and
 nowhere else on the positive branch; sharper than decayLadder_zC_not_jones,
-which only rules out s>1). RETRACTED: its stated purpose. #5448 §3 re-scoped.</p>
+which only rules out s>1). RETRACTED: its stated purpose. <a href="https://github.com/litlfred/qou/issues/5448">#5448</a> §3 re-scoped.</p>
 <h3>The other landing STRENGTHENS the rationality result (93d211598f)</h3>
 <p>2*alpha = eps(Delta) - tr_M(Delta) -- the ladder phase IS the counit-minus-trace
 gap. Their own note says 'locates, closes nothing'. This bean explains why that
@@ -1618,14 +1618,14 @@ falsifiability, different and more specific target.</p>
 <p><strong>Residual, named narrowly.</strong> The NF vector is asserted in
 <code>docs/audits/2026-06-16-...counit-vs-trace.md</code> ("audit step 5") and transcribed
 downstream — the Lean <code>epsNP</code>/<code>trMNP</code> are defs encoding it, and the single
-probe carrying it (<code>probes/probe_path_a_net_vs_trm_leading_order.py:137</code>)
+probe carrying it (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/probe_path_a_net_vs_trm_leading_order.py#L137"><code>probes/probe_path_a_net_vs_trm_leading_order.py:137</code></a>)
 comments "from the .md". Nothing in <code>computations/</code> recomputes it. Assertion 16
 confines the exposure: the conclusion depends on the SUPPORT, not the values.
 The one thing that overturns it is a nonzero L₊/L₋/e⁻ coefficient in the
 difference.</p>
 <p>NEXT: branch 3's construction itself, against the corrected test.</p>
 <h2>CORRECTION to the entry above — I named the residual, then checked it, and it fails</h2>
-<p>New probe <code>computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py</code> (8/8).</p>
+<p>New probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py"><code>computations/qbeta/qbeta_nf_single_wrap_vs_typed_probe.py</code></a> (8/8).</p>
 <p>The entry above said the residual was narrow and that "the one thing that
 overturns it is a nonzero L+/L-/e- coefficient in the difference." <strong>It is
 nonzero.</strong> Reimplemented <code>pyhecke.gram.hm</code> + <code>atom.build_nucleon_nf</code>
@@ -1633,7 +1633,7 @@ symbolically over Q(h), validated against the live PROTON_NF/NEUTRON_NF to
 float64 eps, and the typed 6-term difference has FULL support: deg_z E = 3,
 with d^2 and d^3 both surviving. Nothing cancels, L+ least of all.</p>
 <p><strong>These are two different corpus objects, and the corpus already said so.</strong>
-<code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code> §1 names both and the
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-11-q-beta-residual-decomposition.md"><code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code></a> §1 names both and the
 factor between them — 1.00579, "typed-crossings 6-term NF picks up nonzero
 L+-, e- contributions that exactly cancel at single wrap". Both its numbers
 reproduce from the symbolic run: single-wrap |eps| = 0.187207 (audit 0.18721),
@@ -1675,7 +1675,7 @@ Cheaper and more uniform than the rationality invariant, and it covers the two
 matrices that one cannot.</p>
 <p><strong>M_beta is undefined.</strong> Six-path corpus-grep, this session: exactly two
 occurrences corpus-wide, both inside the claim in
-<code>nuclear-interactions/q-beta-cos-resummation.md</code>. The only "universal beta
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.md"><code>nuclear-interactions/q-beta-cos-resummation.md</code></a>. The only "universal beta
 decay matrix" the conditional-on block defines is <code>Delta_beta = (h/2)*I</code>, whose
 spectrum is the REPEATED REAL eigenvalue <code>h/2</code>. A scalar matrix has no
 eigenphase at all — proved via centrality (<code>Delta_beta_central</code>).</p>
@@ -1731,7 +1731,7 @@ Scope-(a): settle which NF is canonical FIRST; settling it moves the target by
 more than the target."</em> Two results, and the second changes that conclusion for
 one specific purpose.</p>
 <h3>1. It is NOT a change of BASIS — it is two different ELEMENTS</h3>
-<p><code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code> §1 labels the 1.00579
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-11-q-beta-residual-decomposition.md"><code>docs/audits/2026-05-11-q-beta-residual-decomposition.md</code></a> §1 labels the 1.00579
 factor <strong>"basis-change typed-vs-single-wrap"</strong>. <strong>Its own §2 proves the
 dual-basis identity</strong> <code>G^-1 . t = e_gamma</code>, i.e. <em>"the framework's net
 sum_i (Delta_NF)_i IS the Frobenius counit eps(beta)"</em>.</p>
@@ -1834,9 +1834,9 @@ sensitivity is convention-independent at leading order.</p>
 </li>
 </ol>
 <h3>Contamination check</h3>
-<p>Entry (12), commit <code>0d414e780f</code>, and that commit's message all carry the wrong
+<p>Entry (12), commit <a href="https://github.com/litlfred/qou/commit/0d414e780f"><code>0d414e780f</code></a>, and that commit's message all carry the wrong
 claim. All three are corrected here / in the amended probe and Lean docstring.
-The claim did NOT reach the PR body of #6180 (which is about the M_beta spectrum
+The claim did NOT reach the PR body of <a href="https://github.com/litlfred/qou/issues/6180">#6180</a> (which is about the M_beta spectrum
 and was written before this work) or any content block, audit doc, or witness
 other than <code>qbeta-nf-counit-gap-order.witness.json</code>, which is regenerated.</p>
 <p>PROBE: qbeta_nf_counit_gap_order_probe.py, now 17/17 with the retraction and the
@@ -1872,7 +1872,7 @@ which system the Q_beta channel describes, and the answer moves the phase by
 more than the phase. Choosing by which one fits best is exactly what the
 anti-fit discipline forbids.</p>
 <h3>A docstring defect found on the way — in tools/pyhecke, not fixed here</h3>
-<p><code>pyhecke/atom.py:218</code> — <code>build_atom_nf</code>'s docstring still carries <em>"No separate
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L218"><code>pyhecke/atom.py:218</code></a> — <code>build_atom_nf</code>'s docstring still carries <em>"No separate
 gluon dressing -- B_3 IS the gluon structure"</em>, the exact sentence
 <code>build_nucleon_nf</code> retracts as unbacked <strong>while redirecting to
 build_atom_nf</strong>. There it is not merely unbacked but <strong>FALSE ABOUT ITS OWN
@@ -2097,7 +2097,7 @@ z_D(psi) = 1.0000000000                   verified
 </code></pre>
 <p>psi is <strong>exactly where <code>z_D = 1</code></strong> — immediate from <code>alpha = (z-1)h/2</code>, not an
 arithmetic coincidence. And it is <strong>already in the corpus, twice</strong>:
-<code>QOU/Observations/centered_hecke_variance_positive.lean</code> names psi by value as
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean"><code>QOU/Observations/centered_hecke_variance_positive.lean</code></a> names psi by value as
 the <code>z &#x3C; 1</code> threshold, and <code>predicted-spectra/spectrahedral-phase-collapse</code>
 carries it as the convention-C Gram degeneracy at <code>u = 1/psi</code>, multiplicity 5.
 Prior art, found by grep before the claim shipped rather than after.</p>
@@ -2143,7 +2143,7 @@ load-bearing</strong> — right zeros, right poles, wrong constant.</p>
 construction handed <code>(z-1)h/2</code> — the same circularity that retired the old test.
 <strong>Only D5/D6 close that, and they are read, not run.</strong> A candidate passing tier 1
 while silent on tier 2 has shown nothing.</p>
-<p>PROBE: <code>computations/qbeta/qbeta_route5_discriminating_test.py</code> (19/19; the
+<p>PROBE: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_route5_discriminating_test.py"><code>computations/qbeta/qbeta_route5_discriminating_test.py</code></a> (19/19; the
 correction and the tier-1-is-automatic fact are assertions, not prose).</p>
 <h2>2026-08-31 — ROUTE 5's three survivors close at once: the generator must be ELLIPTIC</h2>
 <p>The constant-residue exclusion left exactly three survivors, recorded above as
@@ -2153,8 +2153,8 @@ three close together</strong>, by a sign argument that never reads the residues.
 <code>qbeta-holonomy-spectrum-sign-obstruction</code> (6/6), Lean
 <code>QOU/QBeta/HolonomySpectrumSignObstruction.lean</code> (6 theorems, sorry-free, axioms
 clean), write-up
-<code>docs/audits/2026-08-31-qbeta-holonomy-spectrum-sign-obstruction.md</code>. Commit
-<code>4471ee72ce</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-31-qbeta-holonomy-spectrum-sign-obstruction.md"><code>docs/audits/2026-08-31-qbeta-holonomy-spectrum-sign-obstruction.md</code></a>. Commit
+<a href="https://github.com/litlfred/qou/commit/4471ee72ce"><code>4471ee72ce</code></a>.</p>
 <h3>The argument</h3>
 <p>The correction is read as a holonomy's normalised character — the
 <code>EigenphaseCarrier</code> shape <code>tr M = 2 cos α</code>. Measured, it is <strong>strictly below 1</strong>:
@@ -2261,7 +2261,7 @@ convention a construction belongs to. Discrimination lives at <code>t³</code>. 
 expansions here reproduce entry 6's recorded coefficients — C: <code>1/4</code>, <code>−5/16</code>;
 D: <code>5/4</code> — independently.)</p>
 <h3>The exclusion — <code>Δ_L</code> fails at ORDER ZERO</h3>
-<p>Merged today (PR #6413, <code>qou-cds1</code> Step 26): <code>Δ_L = NF(n) − NF(p)</code> is the
+<p>Merged today (<a href="https://github.com/litlfred/qou/pull/6413">PR #6413</a>, <a href="../qou-cds1/"><code>qou-cds1</code></a> Step 26): <code>Δ_L = NF(n) − NF(p)</code> is the
 corpus's <strong>only elliptic</strong> operator, i.e. the only one clearing this bean's
 TIER-0 condition <strong><code>D0</code></strong> (<code>det A > 0</code>, spectrum <code>±iθ</code>). Its classical eigenphase
 is <strong>exactly <code>2π/3</code></strong>, because every NF coordinate carries <code>(q−1)(q+1)</code> and the
@@ -2293,7 +2293,7 @@ at every real <code>q</code> (Step 26), so no eigenphase at all.</p>
 <h3>Scope</h3>
 <p>Does <strong>not</strong> derive <code>α</code>, does not construct a carrier, does not adjudicate a
 convention. It supplies a three-condition classical-point filter, shows it is
-convention-blind through <code>t²</code>, and disqualifies both operators the <code>qou-cds1</code>
+convention-blind through <code>t²</code>, and disqualifies both operators the <a href="../qou-cds1/"><code>qou-cds1</code></a>
 arc produced — including the only one that clears <code>D0</code>.</p>
 <h3>Same day, second pass — how strong is that filter? Measured: a DISQUALIFIER</h3>
 <p>Condition 1 above is not scale-invariant (it is about the <em>normalised</em> <code>M</code>). The
@@ -2323,7 +2323,7 @@ is one quadratic equation on the six <code>c_b(1)</code>; conditions 2 and 3 con
 first and second derivatives of the <code>c_b</code> at <code>q = 1</code> — two more equations on
 twelve new parameters. <strong>Cumulative: 3 equations on 18 parameters.</strong></p>
 <p>So the filter <strong>rules candidates out cheaply</strong> — including both operators the
-<code>qou-cds1</code> arc produced, and every one of the six NF basis elements except
+<a href="../qou-cds1/"><code>qou-cds1</code></a> arc produced, and every one of the six NF basis elements except
 <code>γ = I</code> — but it does <strong>not</strong> tell a construction what to be. It is a
 disqualifier, not a target. Route 2 ("arbitrary <code>M</code>") stays closed as circular
 for exactly this reason: the two <code>TransferMatrixSpectrum</code> fields are one
@@ -2413,11 +2413,11 @@ its branch-3 content is now the open-path reading <strong>only</strong> — the 
 is closed.</p>
 <p>Scope-(a). Nothing derived, proposed, wired or readmitted; no convention
 adjudicated. No anchor required (exact symbolic identities in <code>q</code>).</p>
-<h2>2026-09-04 (session tender-keller, PR #6572) — three corrections to THIS BEAN, and a new two-number target</h2>
+<h2>2026-09-04 (session tender-keller, <a href="https://github.com/litlfred/qou/pull/6572">PR #6572</a>) — three corrections to THIS BEAN, and a new two-number target</h2>
 <h3>A. The carrier is REPAIRED — this bean's central premise is stale</h3>
 <p>The bean says <code>TransferMatrixEigenphase</code>'s two fields encode none of the
 spectrum claim (<code>-2 &#x3C;= 2cos &#x3C;= 2</code> and <code>cos(x) = cos(-x)</code>). That was true when
-written. Commit <code>913fb1bf18</code> (2026-09-03, on <code>main</code>) replaced them:</p>
+written. Commit <a href="https://github.com/litlfred/qou/commit/913fb1bf18"><code>913fb1bf18</code></a> (2026-09-03, on <code>main</code>) replaced them:</p>
 <pre><code>class TransferMatrixEigenphase (q : R) (M : Matrix (Fin 2) (Fin 2) R) : Prop where
   trace_eq : M.trace = 2 * Real.cos (eigenphase q)
   det_eq   : M.det = 1
@@ -2440,9 +2440,9 @@ SURJECTIVE onto the non-positive reals (<code>alphaC_surjective_nonpos</code> /
 hypothesis, and <strong>the theorem never engages</strong>. So "it is algebraic, therefore
 excluded" is false; the exclusion is about unboundedness, not algebraicity.</p>
 <h3>C. NEW — the "802 fine-tuning signature" is coordinate-dependent</h3>
-<p>Probe: <code>computations/qbeta/qbeta_eigenphase_character_coordinate_probe.py</code>,
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_eigenphase_character_coordinate_probe.py"><code>computations/qbeta/qbeta_eigenphase_character_coordinate_probe.py</code></a>,
 witness <code>qbeta-eigenphase-character-coordinate.witness.json</code>, 3/3 assertions.</p>
-<p><code>docs/audits/2026-08-30-cds1-two-row-cap-admissible-set-exhausted.md</code> rejects
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-cds1-two-row-cap-admissible-set-exhausted.md"><code>docs/audits/2026-08-30-cds1-two-row-cap-admissible-set-exhausted.md</code></a> rejects
 the <code>(z-1)h/2</code> family because a viable z needs <code>z = 0.4991044802</code>,
 <code>dz/dq = +400.2896759</code> -- slope/value <strong>802</strong> -- "a fine-tuning signature, not
 a derivation". In the character coordinate <code>P := tr M = 2 cos alpha</code> the same
@@ -2486,20 +2486,20 @@ experimental precision. A derived candidate now has a two-number target:</p>
 polynomial does.</p>
 <h3>E. Two housekeeping items found by the corpus-grep, NOT actioned here</h3>
 <ol>
-<li><strong>Bean <code>qou-xjh4</code> (created 2026-09-03) is already wrong.</strong> It asserts branch
+<li><strong>Bean <a href="../qou-xjh4/"><code>qou-xjh4</code></a> (created 2026-09-03) is already wrong.</strong> It asserts branch
 3 is "the only remaining option" and "NOT ATTEMPTED, by anyone". Both false
-against main: <code>0ed8fcbc61</code> closes the constant-residue horn, <code>4471ee72ce</code>
-proves the elliptic-generator requirement, <code>f65a953dd3</code> closes Im(q) as the
+against main: <a href="https://github.com/litlfred/qou/commit/0ed8fcbc61"><code>0ed8fcbc61</code></a> closes the constant-residue horn, <a href="https://github.com/litlfred/qou/commit/4471ee72ce"><code>4471ee72ce</code></a>
+proves the elliptic-generator requirement, <a href="https://github.com/litlfred/qou/commit/f65a953dd3"><code>f65a953dd3</code></a> closes Im(q) as the
 imaginarity source. It also attributes branch 1's exclusion to
 "transcendence over Q(q,z)" -- the unproved docstring assertion, not the
 proof that exists. Someone should reconcile it with this bean.</li>
 <li><strong><code>qbeta_d_frame_terminus_probe.py:7-14</code> transfers the MASS channel's
 two-row cap to the DECAY channel</strong> ("DERIVED, not a ruling ... so z = z_D is
-FORCED") and calls <code>qou-n1dj</code> "resolved". That contradicts
+FORCED") and calls <a href="../qou-n1dj/"><code>qou-n1dj</code></a> "resolved". That contradicts
 <code>QOU/QBeta/DecayFibreBarParity.lean</code> (whose sorry-free
 <code>threeRow_undetermined_by_decay</code> shows the cap is <em>undeterminable</em> by the
 decay pairing at any precision), the trace-convention registry, and
-<code>qou-n1dj</code>'s own status (<code>todo</code>, "Item 1 is untouched"). The probe's
+<a href="../qou-n1dj/"><code>qou-n1dj</code></a>'s own status (<code>todo</code>, "Item 1 is untouched"). The probe's
 headline verdict inherits the transfer.</li>
 </ol>
 <h2>2026-09-04 — D0 does not need theta, and two of my own readings were wrong</h2>
@@ -2513,9 +2513,9 @@ D  z=q^3/(q^2+1)     alpha_N1 = -0.04474439462   cos = 0.9989991366
 </code></pre>
 <p>This bean's TIER-0 <code>theta = 0.0565947</code> is <code>|alpha_N1|</code> in convention <strong>C</strong> to 7
 significant figures, which looked like a C-frame number sitting in the tier-0
-gate of a convention-D bean — the exact class the <code>qou-9ugp</code> drain has been
+gate of a convention-D bean — the exact class the <a href="../qou-9ugp/"><code>qou-9ugp</code></a> drain has been
 clearing all session.</p>
-<p><strong>It is not.</strong> <code>docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md</code>
+<p><strong>It is not.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md"><code>docs/audits/2026-08-25-qbeta-ck-ladder-convention-d-eigenphase-window.md</code></a>
 labels <code>-0.04474439</code> explicitly as <strong>"D, naive <code>z</code>-swap (banned)"</strong>. My proposed
 correction would have installed a BANNED value in the acceptance test. The
 corpus's live D candidate is the <strong>bar-odd derived</strong> <code>-0.05567095</code> (that audit
@@ -2566,7 +2566,7 @@ arg q = 0.05567095 :  Re q = 0.998450772846   1 &#x3C; Re q ?  False   |q| = 1
 </code></pre>
 <p>So the Route-A exclusion does not reach candidate (i). It is not wrong; its
 hypothesis is the substrate's <strong>archimedean evaluation point</strong>, and the record
-reads "impossible, since Re q = 1.10998 > 1" without that scope. <code>qou-cds1</code> draws
+reads "impossible, since Re q = 1.10998 > 1" without that scope. <a href="../qou-cds1/"><code>qou-cds1</code></a> draws
 exactly this distinction 5,000 lines earlier for the complex-volume route —
 "cannot supply the D-frame correction <strong>at the observable level</strong> AT ALL ... must
 first close a FIBRE-level construction" — and the elliptic-generator entry does
@@ -2594,7 +2594,7 @@ it and passes D0 identically — but <strong>the bridge</strong>: a fibre-level 
 <code>|q| = 1</code> whose archimedean evaluation sits at <code>|q₀| = 1.10998</code>, an 11.0 % gap in
 modulus. That is the fibre-vs-observable structure AGENTS.md already names, and
 it is where this route's remaining content is.</p>
-<h3>Also filed: <code>qou-c66b</code></h3>
+<h3>Also filed: <a href="../qou-c66b/"><code>qou-c66b</code></a></h3>
 <p>Chipping at the conjecture directly turned up that its stated obstacle — <em>"no
 mass observable can detect Im(q)"</em>, candidate (iii) <em>"needs a categorical formula
 for decay widths Γ"</em> — overlooks <code>Q_β</code>, whose formula modulus-projects <strong>one of
@@ -2620,14 +2620,14 @@ extends to real <code>q</code>. Assets on main: <code>qbeta_habiro_wenzl_tower_z
 <code>qbeta_habiro_delta_am_partial_sum_scan.py</code>, <code>qbeta_ohtsuki_sixone_kappa_series.py</code>,
 <code>def:qz-bicompletion</code>. AGENTS.md names this as the right reformulation.
 <em>Best structural fit; risks circularity — the Habiro-element construction is part
-of what <code>qou-cds1</code> waits on.</em></p>
+of what <a href="../qou-cds1/"><code>qou-cds1</code></a> waits on.</em></p>
 <p><strong>B — Faddeev quantum dilogarithm / modular double.</strong> <code>Φ_q</code> lives on <strong>both</strong>
 sides (<code>|q| = 1</code> and <code>|q| ≠ 1</code>), related by modular inversion <code>b → 1/b</code>: the
 textbook bridge for this exact modulus gap. <strong>And the corpus has Lean:</strong>
 <code>QOU/Mathlib/FaddeevRatioPeriodic.lean</code>, <code>FaddeevSolutionSet.lean</code>,
 <code>QOU/MathlibExt/FaddeevPhiBRealIntegral.lean</code>, plus
-<code>stochastic-mechanics/phi-q-aj-machinery-identification-details.md</code> and
-<code>quantum-observable-universes/q-dilogarithm-pentagon-associator.md</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.md"><code>stochastic-mechanics/phi-q-aj-machinery-identification-details.md</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-pentagon-associator.md"><code>quantum-observable-universes/q-dilogarithm-pentagon-associator.md</code></a>.
 <em>Cheapest formalize-first step of the four.</em></p>
 <p><strong>C — Stokes / resurgence.</strong> If <code>α</code> is a <strong>Stokes constant</strong> rather than an
 evaluation, it is complex by nature and <em>defined by continuation across the gap</em> —
@@ -2641,15 +2641,15 @@ CAL-1/2/3. Cheap and almost certainly forbidden.</p>
 <ol>
 <li><code>θ = arccos(target)</code> reproduces <strong>any</strong> sub-unit target exactly — this bean
 already says that is <em>"a tautology, not evidence"</em>.</li>
-<li><code>qou-c66b</code>'s Im(q)-sensitivity of <code>Q_β</code> (<code>∂Im(Q_β)/∂Im(q) ≈ 3.418</code>) carries its
+<li><a href="../qou-c66b/"><code>qou-c66b</code></a>'s Im(q)-sensitivity of <code>Q_β</code> (<code>∂Im(Q_β)/∂Im(q) ≈ 3.418</code>) carries its
 own caveat: the complex extension of <code>Q_β</code> is the recording agent's, not the
 corpus's.</li>
 </ol>
 <p><strong>Judgement, not a finding: attack B.</strong> The Lean assets exist, so formalize-first
 is cheap, and the modular double is the standard tool for this modulus bridge.
 A is the better structural fit but risks circularity.</p>
-<p><strong>Why this matters downstream:</strong> <code>qou-iagg</code> (the second dashboard re-score) waits on
-<code>qou-cds1</code>, which waits on this. The dashboard's <code>Q_β</code>/<code>m_n</code>/<code>Δ_pn</code> rows are
+<p><strong>Why this matters downstream:</strong> <a href="../qou-iagg/"><code>qou-iagg</code></a> (the second dashboard re-score) waits on
+<a href="../qou-cds1/"><code>qou-cds1</code></a>, which waits on this. The dashboard's <code>Q_β</code>/<code>m_n</code>/<code>Δ_pn</code> rows are
 base-only at ~1.7e+8 ppb precisely because no ladder exists on an admissible base;
 on the retired <code>z = 1</code> base the ladder was worth 1312×.</p>
 <hr>
@@ -2694,7 +2694,7 @@ channel does have resurgent structure — but that is the 4₁/Ohtsuki object, n
 where <code>α</code> lives.</p>
 <h3>C-negative 2 — and "resurgence at the anchor" is refuted outright</h3>
 <p><a href="../computations/qbeta/qbeta_c3_uq0_radius_branchpoint_probe.py"><code>qbeta_c3_uq0_radius_branchpoint_probe.py</code></a>
-(bean <code>qou-iyj5</code>) computes the radius of convergence of the figure-8 argument map
+(bean <a href="../qou-iyj5/"><code>qou-iyj5</code></a>) computes the radius of convergence of the figure-8 argument map
 <code>u(q₀)</code> directly, from the branch points of the A-polynomial's longitude
 discriminant — exact algebra, no numerical integration:</p>
 <pre><code>disc_L A = (M−1)²(M+1)²(M²+1)²·(M²−M−1)(M²+M−1)(M²−M+1)(M²+M+1)
@@ -2891,9 +2891,9 @@ low-denominator candidate.</p>
 uses <code>θ = acos(Q_β^exp/(Q_A(1−u²)))</code> with <code>Q_A = m_e|q²−2q−1|(q+1)/(2q³)</code>, and
 this probe reproduces its printed <code>0.05661730079406103</code> <strong>to 1e-14</strong> from that
 formula. The owner <strong>retired <code>z = 1</code> as the base on 2026-09-08</strong>. All three
-step-18/19/20 files are <code>87bf883793</code>, dated <strong>2026-09-07</strong> — <strong>correct when
+step-18/19/20 files are <a href="https://github.com/litlfred/qou/commit/87bf883793"><code>87bf883793</code></a>, dated <strong>2026-09-07</strong> — <strong>correct when
 written</strong>, stale by a ruling one day later. Same class as the attack-A finding in
-#7326, second arc.</p>
+<a href="https://github.com/litlfred/qou/issues/7326">#7326</a>, second arc.</p>
 <p><strong>On the ruled base the requirement inverts.</strong> <code>R(base) = Q_β^exp/(base·(1−u²))</code>:</p>
 <table>
 <thead>
@@ -2950,11 +2950,11 @@ gap (right side, wrong size) — weaker, and a different problem.</p>
 <p><strong>Not retracted:</strong> steps 18–20's algebra is exact and correct for the target they
 were given. What changed is the target.</p>
 <h3>Secondary: <code>θ = 0.0565947</code> in prose is the convention-C FORM value</h3>
-<p>Live at three sites, <strong>all in <code>87bf883793</code> — the same commit whose probe corrects
+<p>Live at three sites, <strong>all in <a href="https://github.com/litlfred/qou/commit/87bf883793"><code>87bf883793</code></a> — the same commit whose probe corrects
 the target to the experimental <code>0.05661730079</code></strong>:
 <code>EigenphaseCarrierVacuity.lean:221</code>, <code>BringEllipticCurveJInvariant.lean:39</code>,
-<code>nuclear-interactions/q-beta-cos-resummation.lean:191</code> (plus this bean and
-<code>qou-cds1</code>). The gap is <strong>3.99e-4</strong>, which is precisely route 5's own documented
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean#L191"><code>nuclear-interactions/q-beta-cos-resummation.lean:191</code></a> (plus this bean and
+<a href="../qou-cds1/"><code>qou-cds1</code></a>). The gap is <strong>3.99e-4</strong>, which is precisely route 5's own documented
 "moved it by 4.0e-4" form-vs-experiment correction; this bean records 0.0565947
 as <code>|α_N1|</code> in convention <strong>C</strong> to 7 digits.</p>
 <p><strong>NOT swept.</strong> On the ruled base <code>θ</code> does not exist at all, so these need
@@ -3078,7 +3078,7 @@ inert at the point it would be evaluated.</p>
 reads "cheapest formalize-first step of the four" and spends a tranche on it.</p>
 <h3>Follow-on noticed, not actioned</h3>
 <p><code>qbeta_fmap_modular_dual_missing_probe.py</code> <strong>writes no witness</strong> — it is in the
-<code>qou-4383</code> "producer that exits 0 and writes nothing" class (that sweep is the
+<a href="../qou-4383/"><code>qou-4383</code></a> "producer that exits 0 and writes nothing" class (that sweep is the
 current <code>main</code> HEAD). Not fixed here: it is someone else's arc, and changing it
 is outside the two AGENTS.md exemptions.</p>
 <hr>
@@ -3093,10 +3093,10 @@ negatives on their principal route.</p>
 4/4, witness <code>qbeta-delta-tr-vs-ruled-base.witness.json</code>, proton pin, convention D, scope (a).</p>
 <h3>1. The triage's stated reason for declining A is not what the corpus shows</h3>
 <p>The triage declines A for <em>"circularity — the Habiro-element construction is
-part of what <code>qou-cds1</code> waits on"</em>. Measured:
+part of what <a href="../qou-cds1/"><code>qou-cds1</code></a> waits on"</em>. Measured:
 <code>prop:habiro-precision-ladder-equivalence</code> — the block that would carry A's
 bridge — has a <strong>one-element <code>uses[]</code> cone</strong>, <code>thm:jones-markov-trace</code>. It is
-<strong>not</strong> downstream of <code>qou-cds1</code>. Attack A does not loop.</p>
+<strong>not</strong> downstream of <a href="../qou-cds1/"><code>qou-cds1</code></a>. Attack A does not loop.</p>
 <h3>2. What actually blocks it, established by a prior agent, not by me</h3>
 <p><code>QOU.BraidKnot.QbetaHabiroTaylorBridgeClass</code> equates <code>precisionLadderCoeff</code> and
 <code>habiroTaylorCoeff</code>, and <strong>both are <code>opaque ... := fun _ => 0</code></strong> with no
@@ -3114,7 +3114,7 @@ two sequences definitions — not deductive."</em> <strong>I re-derived its stru
 before finding it.</strong> Credit where due; this entry does not re-do it.</p>
 <h3>3. The corpus ran that computation, and it is aimed at a RETIRED cell</h3>
 <p><code>qbeta-delta-tr-vs-formA.witness.json</code> (<code>computedAt</code> 2026-08-08, last touched
-<code>87bf883793</code> on 2026-09-07) finds Habiro <code>Δtr_M</code> and Form A's net-winding slot
+<a href="https://github.com/litlfred/qou/commit/87bf883793"><code>87bf883793</code></a> on 2026-09-07) finds Habiro <code>Δtr_M</code> and Form A's net-winding slot
 structurally distinct: <code>−5/4 ε</code> against <code>−2 ε</code>. The sibling probe verified that
 inference is not a mere normalisation.</p>
 <p><strong>But its comparison target is <code>Abs((q²−1)(q(q−2)−1))/(2q³(q−1))</code>, which is
@@ -3246,7 +3246,7 @@ corpus-grep interventions in this session, and this is the one that got through.
 <p><strong>Not retracted, scoped.</strong> The probe stays — its two small contributions are
 real and its docstring, witness <code>description</code>, <code>duplicates</code> and <code>own_contribution</code>
 fields now say plainly what is re-derived and what is not. Contaminated sites
-corrected: the probe docstring, its witness, this bean, and the PR #7340 body.</p>
+corrected: the probe docstring, its witness, this bean, and the <a href="https://github.com/litlfred/qou/pull/7340">PR #7340</a> body.</p>
 <p><strong>Unaffected:</strong> the route-5 retired-base finding in the entry above is NOT in
 this bean or anywhere else (checked: <code>retired</code>/<code>z = 1</code>/<code>Form A</code>/<code>arccosh</code> all
 return only my own entry). That one stands.</p>
@@ -3257,8 +3257,8 @@ return only my own entry). That one stands.</p>
 2026-09-07 ask-first directive permits measuring and forbids the sweep, and this
 is the blast radius that directive asks to be put in front of the owner.</p>
 <p><strong>Why count.</strong> Three consumers of the retired cell were found <em>by accident</em> in
-one day, across two arcs: the 2026-08-08 <code>Δtr_M</code> vs Form-A negative (#7326),
-route 5's ellipticity target <code>θ</code> (#7340), and <code>qbeta_alpha_required_c_vs_d_probe</code>.
+one day, across two arcs: the 2026-08-08 <code>Δtr_M</code> vs Form-A negative (<a href="https://github.com/litlfred/qou/issues/7326">#7326</a>),
+route 5's ellipticity target <code>θ</code> (<a href="https://github.com/litlfred/qou/issues/7340">#7340</a>), and <code>qbeta_alpha_required_c_vs_d_probe</code>.
 Three by accident is a reason to count rather than keep stumbling.</p>
 <table>
 <thead>
@@ -3290,7 +3290,7 @@ Three by accident is a reason to count rather than keep stumbling.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>The consequential hit: <code>computations/qbeta/qbeta_ck_cache.py</code> is SINGLE-BASE.</strong>
+<p><strong>The consequential hit: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_cache.py"><code>computations/qbeta/qbeta_ck_cache.py</code></a> is SINGLE-BASE.</strong>
 That is the canonical <code>c_k</code> extraction producer — not a dated record, not a
 comparison, but the producer the ladder is read from. Consistent with AGENTS.md's
 own note that it <strong>refuses to run under convention D</strong>.</p>
@@ -3331,8 +3331,8 @@ files. Re-run it; do not quote it.</p>
 <p>Two additions to
 <a href="computations/qbeta/qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py"><code>qbeta_route5_ellipticity_target_is_on_a_retired_base_probe.py</code></a>
 (now 8/8).</p>
-<h3>1. Cross-validated against <code>qou-99qc</code> — the two figure-pairs are NOT in conflict</h3>
-<p><code>qou-99qc</code> inverts the functional for CODATA, gets <code>z* = 0.99850</code>, and reports
+<h3>1. Cross-validated against <a href="../qou-99qc/"><code>qou-99qc</code></a> — the two figure-pairs are NOT in conflict</h3>
+<p><a href="../qou-99qc/"><code>qou-99qc</code></a> inverts the functional for CODATA, gets <code>z* = 0.99850</code>, and reports
 <code>z = q</code> at <strong>+11.17 %</strong> and <code>z_D</code> at <strong>−38.64 %</strong>. This arc records <strong>+12.470 %</strong>
 and <strong>−43.157 %</strong>. A reader meeting both pairs will conclude one is stale. They
 are the same shortfall in two coordinates:</p>
@@ -3340,7 +3340,7 @@ are the same shortfall in two coordinates:</p>
 <thead>
 <tr>
 <th></th>
-<th>in <code>z</code> (qou-99qc)</th>
+<th>in <code>z</code> (<a href="../qou-99qc/">qou-99qc</a>)</th>
 <th>in <code>Q_β</code> (this arc)</th>
 </tr>
 </thead>
@@ -3376,12 +3376,12 @@ ratio                                    = 139.373×
 <p><strong>Quote 139×, not 11.2×.</strong> Stating a <code>cosh</code>-mediated gap in its pre-<code>cosh</code>
 coordinate is a systematic understatement, not a rounding difference — and I
 made it in the same turn that corrected two other framing errors.</p>
-<p>Contaminated sites: this bean's preceding entry, the PR #7340 body's
+<p>Contaminated sites: this bean's preceding entry, the <a href="https://github.com/litlfred/qou/pull/7340">PR #7340</a> body's
 recommendation, and two chat reports. The probe and witness now carry the
 correction in a <code>gap_magnitude_correction</code> field.</p>
 <h2>2026-09-13 (session gifted-feynman) — the braid-image exclusion left the CONSTANT case open; closed by QUANTIZATION</h2>
 <p><strong>Part 1 is a result (scope-(b), proved invariant). Part 2 is a fit and is labelled
-one.</strong> Probe: <code>computations/qbeta/qbeta_eigenphase_rationality_quantization_probe.py</code>
+one.</strong> Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_eigenphase_rationality_quantization_probe.py"><code>computations/qbeta/qbeta_eigenphase_rationality_quantization_probe.py</code></a>
 (14/14), witness <code>qbeta-eigenphase-rationality-quantization.witness.json</code>.</p>
 <h3>The hole in the sibling exclusion, and it is the case a derivation would want</h3>
 <p><code>qbeta_braid_image_eigenphase_exclusion_probe.py</code> closes branch (1) like this:
@@ -3416,7 +3416,7 @@ eigenvalues are algebraic integers with all conjugates on the unit circle ⟹
 its <code>d = 2</code> case. <strong>The Lean twin of the Kronecker step is NOT written.</strong></p>
 <p>Verified exhaustively over all <strong>5460 words <code>|w| ≤ 6</code></strong> in exact <code>ℤ[q,q^{-1}]</code>
 integer Laurent arithmetic (no sympy simplify, no floats); anchors at 60 dps.</p>
-<h3>Corollary for <code>qou-cds1</code>, and it is convention-free</h3>
+<h3>Corollary for <a href="../qou-cds1/"><code>qou-cds1</code></a>, and it is convention-free</h3>
 <p>If <code>α</code> is a braid-image eigenphase at all, it is a <strong>pure number with no <code>z</code> in
 it</strong>. So the C-vs-D question for the <strong>phase</strong> dissolves — the phase does not need
 re-deriving per convention. It survives only for the <strong>base</strong>.</p>
@@ -3446,7 +3446,7 @@ measurement alone suggests.</li>
 </ul>
 <h3>Scope limit, load-bearing</h3>
 <p>The ladder inverted here sits on <code>Q_A = m_e|q²−2q−1|(q+1)/(2q³)</code> — the <strong><code>z = 1</code>
-cell, RETIRED as the base by the 2026-09-08 ruling</strong> (<code>qou-99qc</code>). Nothing here
+cell, RETIRED as the base by the 2026-09-08 ruling</strong> (<a href="../qou-99qc/"><code>qou-99qc</code></a>). Nothing here
 moves the dashboard, whose <code>Q_β</code> row is base-only at ~4.3e+8 ppb on the ruled
 <code>z_D</code> base. <strong>A ~0.1 % phase cannot address a 43 % base gap: the D-base miss is
 not a phase problem</strong>, and this entry must not be cited as if it were.</p>
@@ -3455,7 +3455,7 @@ not a phase problem</strong>, and this entry must not be cited as if it were.</p
 eigenphase is <code>2π/120</code> — rather than read it off <code>α_req</code>. Given the refutation
 above, that requires an element of order divisible by 120 from somewhere the
 framework actually supplies, and no such source is identified here.</p>
-<h2>2026-09-13 (session gifted-feynman, 2) — 🛑 DERIVING α CANNOT UNBLOCK <code>qou-cds1</code>. The gap is in the BASE.</h2>
+<h2>2026-09-13 (session gifted-feynman, 2) — 🛑 DERIVING α CANNOT UNBLOCK <a href="../qou-cds1/"><code>qou-cds1</code></a>. The gap is in the BASE.</h2>
 <p><strong>This supersedes the dependency chain the whole S1 tranche is organised around.</strong>
 Lean twin sorry-free (<code>lean</code>-direct exit 0, axioms <code>[propext, Classical.choice, Quot.sound]</code>): <code>QOU/QBeta/EigenphaseQuantization.lean</code>. Probe now 16/16.</p>
 <p>The author asked whether the <code>2π/120</code> candidate was a compute problem. <strong>It is
@@ -3463,7 +3463,7 @@ not — and the question was the right one.</strong> The compute is correct; it 
 computing a <strong>retired</strong> object. On the <strong>live</strong> object the entire rung is
 structurally excluded, which nobody had checked.</p>
 <h3>The exclusion, one line</h3>
-<p><code>qou-iagg</code> ← <code>qou-cds1</code> ← <code>qou-pdix</code>. <strong>The second link does not hold.</strong> On the
+<p><a href="../qou-iagg/"><code>qou-iagg</code></a> ← <a href="../qou-cds1/"><code>qou-cds1</code></a> ← <a href="./"><code>qou-pdix</code></a>. <strong>The second link does not hold.</strong> On the
 ruled <code>z_D</code> base the ladder must supply</p>
 <pre><code>Q_codata / Q_D = 0.78233341 / 0.4447004 = 1.7592370…  > 1
 </code></pre>
@@ -3482,10 +3482,10 @@ sat on the wrong side of a required value <em>below</em> 1. Here the required va
 <ul>
 <li><strong>The <code>Q_β</code> L2 residual is a BASE problem</strong> — not a phase problem, and not a
 ladder problem at all. Work on <code>α</code> is not on the L2 critical path.</li>
-<li><code>qou-cds1</code>'s blocker is <strong>not</strong> this bean. Re-deriving the <code>c_k</code> ladder on
+<li><a href="../qou-cds1/"><code>qou-cds1</code></a>'s blocker is <strong>not</strong> this bean. Re-deriving the <code>c_k</code> ladder on
 the <code>z_D</code> base cannot succeed in the committed multiplicative-cos form
 whatever <code>α</code> is; the form itself, or the base, has to change.</li>
-<li><code>qou-iagg</code> (the second re-score) is therefore <strong>not</strong> waiting on <code>α</code> either.</li>
+<li><a href="../qou-iagg/"><code>qou-iagg</code></a> (the second re-score) is therefore <strong>not</strong> waiting on <code>α</code> either.</li>
 <li>This does <strong>not</strong> say the ladder is wrong, or that no <code>Q_β</code> closure exists.
 It says where the gap is not.</li>
 </ul>
@@ -3561,11 +3561,11 @@ CODATA / Q(z_D)    = 1.7592370279     > 1   -> none can
 measured <code>1.97861437</code>, confirming AGENTS.md's proportionality.) <strong><code>z_D</code> is the
 owner-ruled cell and nothing here proposes changing it</strong> — this is recorded so
 the asymmetry is visible, not as an argument.</p>
-<h3>Consequence for <code>qou-cds1</code></h3>
+<h3>Consequence for <a href="../qou-cds1/"><code>qou-cds1</code></a></h3>
 <p>The tranche's job was "re-derive the <code>c_k</code> ladder under D". Part 3 says the
 committed <strong>form</strong> cannot be carried over whatever <code>α</code> is; this entry says the
 one alternative form the bean already considered was dismissed on the old base.
-So <code>qou-cds1</code> needs a <strong>form</strong> decision before any coefficient work, and that
+So <a href="../qou-cds1/"><code>qou-cds1</code></a> needs a <strong>form</strong> decision before any coefficient work, and that
 decision is the author's — it is not something to settle by which shape fits.</p>
 <p>Probe now 19/19.</p>
 <h2>2026-09-14 — SYNTHESIS across two sessions: the retired-cell staleness is a CLASS, and it cuts both ways</h2>
@@ -3603,7 +3603,7 @@ sorry-free Lean) shows that on the ruled <code>z_D</code> base <strong>no <code>
 <code>Q_β</code>, because the <code>N = 1</code> rung is a cosine bounded by 1 while the required
 factor is <code>1.7592 > 1</code>.</p>
 <p>So the two measured negatives on A and B, and any future positive on either,
-are <strong>moot for the L2 <code>Q_β</code> gap</strong> — they bear only on <code>qou-pdix</code>'s own stated
+are <strong>moot for the L2 <code>Q_β</code> gap</strong> — they bear only on <a href="./"><code>qou-pdix</code></a>'s own stated
 goal of deriving <code>α</code> as mathematics. This does not diminish them; it re-labels
 what they are evidence about. <strong><code>α</code> is not on the L2 critical path.</strong></p>
 <p>Combined state of the tranche:</p>
@@ -3642,7 +3642,7 @@ what they are evidence about. <strong><code>α</code> is not on the L2 critical 
 </tbody>
 </table>
 <h3>4. What is actually left, stated without a recommendation</h3>
-<p><code>qou-cds1</code> needs a <strong>form</strong> decision before any coefficient work: the committed
+<p><a href="../qou-cds1/"><code>qou-cds1</code></a> needs a <strong>form</strong> decision before any coefficient work: the committed
 multiplicative-cos ladder cannot reach a base that is 43 % low, and the one
 alternative form the bean considered (cosh) was dismissed on a base that no
 longer holds. <strong>No closed form is on offer for it</strong> — <code>arccosh(1.7592370279) = 1.16521714843</code> over <code>ln q</code> / <code>h</code> / <code>ℏ_q</code> gives 11.1674, 5.5736, 11.7602, none
@@ -3651,22 +3651,22 @@ selection against the target; this is an author decision, not an agent one.</p>
 <h3>5. Scope limit on Part 3, stated explicitly</h3>
 <p>Part 3 assumes the correction multiplies the base — <code>Q = Q_base · cos(…) · Π(1 + c_k u^k)</code>, the committed form. <strong>It does not exclude a non-multiplicative
 correction</strong>, and <code>Q_β = |ε(Δ)|·E₀</code> with <code>Δ</code> a <em>difference</em> of two words
-(sibling retraction <code>a64570260f</code>) is a reminder that the surrounding structure
+(sibling retraction <a href="https://github.com/litlfred/qou/commit/a64570260f"><code>a64570260f</code></a>) is a reminder that the surrounding structure
 is additive one level down. If a D-frame ladder were additive, the cosine bound
 would not apply. That limit belongs beside the result.</p>
 <h2>2026-09-14 (session gifted-feynman, 2) — 🛑 MY OWN Part 3 WAS AN INSTANCE OF THE CLASS IT DOCUMENTS</h2>
 <p><strong>Correcting my own figure, and the correction is the point.</strong> Part 3 hardcoded
 one base cell, <code>Q_D = 0.4447004</code> MeV (−43.157 %), giving a required ladder
 factor of <strong>1.7592</strong>. <strong>That cell had already moved when I wrote it.</strong></p>
-<p>The scored base changed twice on 2026-09-13 — <code>173da443b6</code> made the
-tower-summed <code>E₀</code> canonical, then <code>573b2ece24</code> migrated the scored element to
+<p>The scored base changed twice on 2026-09-13 — <a href="https://github.com/litlfred/qou/commit/173da443b6"><code>173da443b6</code></a> made the
+tower-summed <code>E₀</code> canonical, then <a href="https://github.com/litlfred/qou/commit/573b2ece24"><code>573b2ece24</code></a> migrated the scored element to
 the γγ word <code>nuc11_interleaved</code>. The live dashboard row has read <strong>1.668e+8 ppb,
 −16.678 %</strong> since 2026-09-12, not 4.316e+8 / −43.157 %. Verified directly
 against <code>origin/main:computations/per-observable-100x-status.witness.json</code>.</p>
 <p><strong>So the required factor is 1.2002, not 1.7592 — wrong by 1.47×.</strong> My <em>Part 4</em>,
 in the same probe, names exactly this failure class ("an argument aimed at a
 cell that has since moved"), and Part 3 was an instance of it. The
-<code>AGENTS.md</code> paragraph I read the figure from even carries the instruction that
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> paragraph I read the figure from even carries the instruction that
 would have caught it — <em>"Quote the witness, not this paragraph"</em> — and I quoted
 the paragraph.</p>
 <h3>What is contaminated, and what is not</h3>
@@ -3678,7 +3678,7 @@ still cannot reach it.</li>
 already stated at the right generality. Only the probe's instantiation and
 its prose carried the stale number.</li>
 <li><strong>Contaminated and now fixed:</strong> the probe docstring, its Part 3 block, its
-witness, the 2026-09-13 (2) bean entry above, PR #7262's body and one PR
+witness, the 2026-09-13 (2) bean entry above, <a href="https://github.com/litlfred/qou/pull/7262">PR #7262</a>'s body and one PR
 comment. All quote 1.7592 / 0.4447004.</li>
 </ul>
 <h3>The fix is to stop naming a cell at all</h3>
@@ -3773,7 +3773,7 @@ a discovery. Chasing a <code>c</code> that makes it exact would be selection aga
 target, per the anti-fit directive.</p>
 <p><strong>What did NOT change.</strong> Parts 1 and 3 and the Lean twin are untouched;
 <code>EigenphaseQuantization.lean</code> is <code>lean</code>-direct exit 0 against the post-merge
-tree (108 commits of <code>origin/main</code> merged as <code>0433359e6f</code>), and the live <code>Q_β</code>
+tree (108 commits of <code>origin/main</code> merged as <a href="https://github.com/litlfred/qou/commit/0433359e6f"><code>0433359e6f</code></a>), and the live <code>Q_β</code>
 dashboard row is still <code>err_ppb 1.668e+8</code> / <code>miss_factor 2.139e+7</code>, so Part 3's
 corrected figure holds across the merge. Part 3 is base-independent regardless.</p>
 <h2>2026-09-14 (session gifted-feynman) — TRAP: <code>precision-gates.sh</code> in a bare container rewrites 12 audit witnesses with ITS OWN environment</h2>
@@ -3828,7 +3828,7 @@ container the rewrite is worse than noise, because an <code>environment</code> b
 exactly what a later agent consults to decide whether a re-run is comparable.</p>
 <p><strong>Action taken.</strong> <code>git checkout -- computations/</code>; tree clean; nothing from the
 gate run is committed. The gate's verdict (<strong>exit 0</strong>) is recorded here and in
-PR #7262 instead.</p>
+<a href="https://github.com/litlfred/qou/pull/7262">PR #7262</a> instead.</p>
 <p><strong>Rule for the next agent.</strong> After <code>precision-gates.sh</code>, run
 <code>git status --porcelain computations/</code> and restore anything it touched unless
 you deliberately intend a witness refresh AND your container's <code>environment</code>
@@ -3840,10 +3840,10 @@ trusting any count the gate prints.</p>
 <p>Probe: <a href="computations/qbeta/qbeta_ladder_form_cannot_reach_ruled_base_probe.py"><code>qbeta_ladder_form_cannot_reach_ruled_base_probe.py</code></a>
 — 5/5, proton pin, 50 dps. Scope <strong>(b)</strong> for the exclusion (proved invariant
 cited); (a) for the numbers.</p>
-<p><strong><code>qou-cds1</code>'s last entry (2026-09-08) holds two halves that do not fit
+<p><strong><a href="../qou-cds1/"><code>qou-cds1</code></a>'s last entry (2026-09-08) holds two halves that do not fit
 together.</strong> It adopts the ruled base and keeps the old blocker in one sentence:
 <em>"eps := tr_M at z_D … the D-frame ladder is to be re-derived on the z_D base
-(0.4447004 MeV, −43.157 %) … the blocker is still the N=1 phase (qou-pdix)."</em></p>
+(0.4447004 MeV, −43.157 %) … the blocker is still the N=1 phase (<a href="./">qou-pdix</a>)."</em></p>
 <p>The ladder's correction factor is <code>F(α) = cos(α − u/2)·(1 − u²)·Π(1 + c_k u^k)</code>,
 and what it must supply is <code>F_required = Q_codata/Q_base</code>:</p>
 <table>
@@ -3905,7 +3905,7 @@ stays positive, so the same ratio returns −100.21 % — opposite-signed
 quantities, meaningless rather than merely large. <strong>Report <code>F</code> directly on a
 ruled base;</strong> the reldev table is retired-base-only.</p>
 <h3>What this does NOT say</h3>
-<p>It does <strong>not</strong> retire α: <code>qou-pdix</code> stays open on its own terms, α is still the
+<p>It does <strong>not</strong> retire α: <a href="./"><code>qou-pdix</code></a> stays open on its own terms, α is still the
 N=1 phase, and this says only that α is not what stands between the ladder and
 the ruled base. It does <strong>not</strong> refute the ladder or the forced bar-odd
 projection <code>a_odd = a − h²/4</code> — both C-frame, sorry-free, untouched. And it does
@@ -4002,28 +4002,28 @@ coordinate before quoting a factor.</strong></p>
 <p><strong>Status: still open.</strong> α is underived; the gap is quantitative. Rule 13a.</p>
 <h3>🛑 Two corrections to the entry immediately above, same day</h3>
 <p><strong>1. The <code>cos ≤ 1</code> exclusion in the 2026-09-14 entry <em>before</em> this one is not
-original — PR #7262 Part 3 has it</strong>, reached independently and done better:
+original — <a href="https://github.com/litlfred/qou/pull/7262">PR #7262</a> Part 3 has it</strong>, reached independently and done better:
 sorry-free Lean strictly covering mine (<code>cos_rung_lt_of_base_short</code>,
 <code>cos_rung_lt_of_base_short_ladder</code>), a fuller base table including the bar-odd
 survivor at <strong>2.2136</strong>, and a self-correction mine lacked. Per §"Measured
-research-overlap … converge on landing", <strong>#7262 lands the exclusion</strong> and #7355
+research-overlap … converge on landing", <strong><a href="https://github.com/litlfred/qou/issues/7262">#7262</a> lands the exclusion</strong> and <a href="https://github.com/litlfred/qou/issues/7355">#7355</a>
 re-scopes to the route-5 reversal above, citing Part 3 rather than restating it.
 Two independent derivations strengthen it; two claims of priority do not.</p>
-<p>#7262 also already names the mirror — <em>"this bean's own 2026-08-22 entry
+<p><a href="https://github.com/litlfred/qou/issues/7262">#7262</a> also already names the mirror — <em>"this bean's own 2026-08-22 entry
 excluded a <code>cosh</code> re-reading because <code>cosh ≥ 1</code> sat on the wrong side of a
 required value below 1"</em>. The reversal above is that mirror's <strong>consequence</strong>,
 traced into the step-18 → step-19 → fibre-unit-circle chain that still assumes
 the <code>cosh</code> branch is shut.</p>
 <p><strong>2. I led with a superseded cell.</strong> The tables above put <code>z_D</code> order-zero /
 <code>κ = 1.7594</code> first. The <strong>live scored row</strong> has been <code>nuc11_interleaved</code> /
-<strong><code>κ = 1.20024943</code></strong> since 2026-09-12 (<code>173da443b6</code> tower-summed <code>E₀</code>,
-<code>573b2ece24</code> the γγ element). Both appear in my probe — the "dashboard scored
-cell" row <em>is</em> the live one, matching #7262's 1.2002 to six digits — but the
+<strong><code>κ = 1.20024943</code></strong> since 2026-09-12 (<a href="https://github.com/litlfred/qou/commit/173da443b6"><code>173da443b6</code></a> tower-summed <code>E₀</code>,
+<a href="https://github.com/litlfred/qou/commit/573b2ece24"><code>573b2ece24</code></a> the γγ element). Both appear in my probe — the "dashboard scored
+cell" row <em>is</em> the live one, matching <a href="https://github.com/litlfred/qou/issues/7262">#7262</a>'s 1.2002 to six digits — but the
 framing was wrong. <strong>Quote 1.2002.</strong> Every conclusion is unaffected: 1.2002 is
 still above 1, so the hypothesis still fails and the reversal still holds.</p>
 <p>Worth noting <em>which</em> error this was: quoting a figure that had already moved, from
 a bean entry, while writing a bean entry about quoting figures in the wrong
-coordinate. #7262's Part 4 names this exact failure class and its own Part 3 was
+coordinate. <a href="https://github.com/litlfred/qou/issues/7262">#7262</a>'s Part 4 names this exact failure class and its own Part 3 was
 an instance; so was this.</p>
 <hr>
 <h2>2026-09-14 (3) — the branch the reversal re-opens is closed too, and route 5 now has ONE live branch on either reading</h2>
@@ -4153,24 +4153,24 @@ sibling and I collided on that document's row numbering once already today
 <p><strong>Status stays <code>in-progress</code>. Nothing here closes this bean</strong> (§13a — α is still
 the ladder's N=1 phase and is still underived).</p>
 <p>What changed is that α is <strong>off the <code>Q_β</code> L2 critical path</strong>, not that it is
-answered. <code>qou-cds1</code> is not blocked on this bean on the ruled base: <code>cos ≤ 1</code>
+answered. <a href="../qou-cds1/"><code>qou-cds1</code></a> is not blocked on this bean on the ruled base: <code>cos ≤ 1</code>
 caps the N=2 factor <code>F_N2(α) = cos(α − u/2)·(1 − u²)</code> at <code>1 − u² = 0.99992745</code>
 for <strong>every real α</strong>, while <code>F_required = Q_codata / Q_base</code> is <strong>above 1</strong> on
 both bases the 2026-09-08 ruling selects — <code>1.75923699418</code> at <code>z_D</code> with
 order-zero <code>E₀</code>, <code>1.20016236389</code> at the dashboard scored cell. The two cells a
 cosine can reach (<code>z = 1</code>, retired; <code>z = q</code>, the augmentation) are exactly the
-two the ruling does not select. So no value of α unblocks <code>qou-cds1</code>.</p>
+two the ruling does not select. So no value of α unblocks <a href="../qou-cds1/"><code>qou-cds1</code></a>.</p>
 <p><strong>The reusable half:</strong> this bean was described in AGENTS.md as <em>the</em> S1 blocker,
 and that framing was correct only for the retired <code>z = 1</code> cell. Deriving α
 remains worth doing on its own terms; it is not the thing standing between the
 corpus and a <code>Q_β</code> ladder on an admissible base.</p>
-<p><strong>Provenance.</strong> PR #7355 (<code>LadderFactorBound.lean</code>, 4 lemmas, 7/7 probe) and PR
-#7262 (<code>EigenphaseQuantization.lean</code>, 19/19) — both sorry-free, both still open.
+<p><strong>Provenance.</strong> <a href="https://github.com/litlfred/qou/pull/7355">PR #7355</a> (<code>LadderFactorBound.lean</code>, 4 lemmas, 7/7 probe) and <a href="https://github.com/litlfred/qou/pull/7262">PR
+#7262</a> (<code>EigenphaseQuantization.lean</code>, 19/19) — both sorry-free, both still open.
 Verified and <strong>merged</strong> in
-<code>docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md</code> §5.1/§5.1a
-(PR #7276, <code>f3cb908ee7</code>). Cite the merged audit, not the two PRs.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md"><code>docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md</code></a> §5.1/§5.1a
+(<a href="https://github.com/litlfred/qou/pull/7276">PR #7276</a>, <a href="https://github.com/litlfred/qou/commit/f3cb908ee7"><code>f3cb908ee7</code></a>). Cite the merged audit, not the two PRs.</p>
 <p>Previous entry here was 2026-09-12 and predates this. AGENTS.md's two
-"blocked on the phase <code>qou-pdix</code>" sites are scoped in the same PR as this
+"blocked on the phase <a href="./"><code>qou-pdix</code></a>" sites are scoped in the same PR as this
 append.</p>
 <h2>2026-09-14 (session gifted-feynman, 3) — a stale figure in this arc's own probe, and the sign-free bound</h2>
 <p><strong>Stale figure, fixed at the producer.</strong>
@@ -4190,11 +4190,11 @@ Found by the corpus-grep checklist, not by me.</p>
 ladder's N=1 phase and still underived. What is new is that the <em>reason</em> it is
 off the L2 critical path no longer leans on the signs of the <code>c_k</code>:
 <code>QOU.QBeta.LadderUniformBound</code> (sorry-free, 7 declarations) proves the
-exclusion from <strong>uniform boundedness</strong> instead, so it survives the <code>qou-cds1</code>
+exclusion from <strong>uniform boundedness</strong> instead, so it survives the <a href="../qou-cds1/"><code>qou-cds1</code></a>
 re-derivation that would void <code>LadderFactorBound.ladder_lt_of_rungs</code> with a
 single positive rung. <code>C_min = 2279.46</code> against a corpus whose largest live
 <code>|c_k|</code> is 2.0693 — a factor of 1101.5, and still 177.1 against the largest
-coefficient the corpus has ever held. Full record on <code>qou-cds1</code>.</p>
+coefficient the corpus has ever held. Full record on <a href="../qou-cds1/"><code>qou-cds1</code></a>.</p>
 <h2>2026-09-14 (session gifted-feynman, 4) — the near-2π landing is PRICED, and it is cheap</h2>
 <p>The session's own assertion 13 recorded that <code>arccosh(F_required)/ℏ_q</code> lands
 <code>9.6e-5</code> from <code>2π</code> and refused to treat it as a candidate. The refusal was
@@ -4288,7 +4288,7 @@ Hecke presentation.</li>
 <code>Mathlib.Analysis.Polynomial.Basic</code> and
 <code>Mathlib.Analysis.Asymptotics.SpecificAsymptotics</code> are <strong>not</strong> in the restored
 <code>lake-cache/qou-v4-24-0</code>; <code>scripts/lean-build-mathlib-gap-cone.py Mathlib.Analysis.Polynomial.Basic</code> builds both in <strong>~5 s</strong>. They land in the
-<strong>paper</strong> mathlib tree, which <code>scripts/lean-direct-env.sh</code> puts <em>after</em> the root
+<strong>paper</strong> mathlib tree, which <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-env.sh"><code>scripts/lean-direct-env.sh</code></a> puts <em>after</em> the root
 tree — prepend it to <code>LEAN_PATH</code> or the import still will not resolve. Two
 failures this session were that path ordering, not the proof. A third was
 <code>Mathlib.Analysis.SpecialFunctions.Polynomials</code>, which <strong>no longer exists</strong> in
@@ -4338,7 +4338,7 @@ one file the advice was written for is exactly what hides this class. The
 20-commit merge is what surfaced it, because the check-in re-verified <strong>all
 five</strong> rather than the one I had changed.</p>
 <p><strong>Also checked this pass, and it is a real check rather than an assumption:</strong>
-<code>main</code> landed a <strong>sharpened</strong> <code>scripts/lean-self-assuming-audit.py</code> (the
+<code>main</code> landed a <strong>sharpened</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a> (the
 conjunctive <code>⟨X.a, X.b, X.c⟩</code> blind spot, taxonomy row 46, +7 hits). Run against
 this branch: <strong>none of the five files is flagged.</strong></p>
 <h2>2026-09-14 (session gifted-feynman, 8) — the Kronecker gap is NOT LOAD-BEARING, and the d=2 chain is now complete in Lean</h2>
@@ -4394,26 +4394,26 @@ finitely many monic integer polynomials of that degree and height ⟹ pigeonhole
 on powers ⟹ finite order. Days, not hours, for a generalisation nothing
 consumes. <strong>Recommendation (my judgement, not a finding): leave it open and
 say why, which assertion 8 now does.</strong></p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> Open on its own terms, but it is not the S1 blocker. On the ruled base no α makes the ladder reach CODATA. Its "S1 blocker" title and the ckwt/v6wz/iagg chains that cite it should be rescoped. No activity since 2026-09-14, so todo rather than in-progress.</p>
-<p>Evidence: α is still underived; all four named attacks are closed or withdrawn (bean, 2026-09-14). It is off the Q_β critical path because of <code>EigenphaseQuantization.cos_rung_lt_of_base_short_ladder</code> and <code>LadderFactorBound</code>/<code>LadderUniformBound</code> (verified merged audit <code>docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md</code> §5.1). <code>EigenphaseCarrierVacuity.lean</code>: the carrier is vacuous. Last activity 2026-09-14.</p>
+<p>Evidence: α is still underived; all four named attacks are closed or withdrawn (bean, 2026-09-14). It is off the Q_β critical path because of <code>EigenphaseQuantization.cos_rung_lt_of_base_short_ladder</code> and <code>LadderFactorBound</code>/<code>LadderUniformBound</code> (verified merged audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md"><code>docs/audits/2026-09-13-formb-probe-adjudication-and-cds1-state.md</code></a> §5.1). <code>EigenphaseCarrierVacuity.lean</code>: the carrier is vacuous. Last activity 2026-09-14.</p>
 <p>Status: <code>in-progress</code> → <code>in-progress</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <code>qou-avtq</code>)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-10-10 — a witness this bean cites is red (cross-cluster check, verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><code>qbeta_habiro_wenzl_tower_zeta_n.py</code> is listed as an "asset on main" for route A, but its witness (<code>qbeta-habiro-wenzl-tower-zeta-n.witness.json</code>, 2026-06-02, no q0Anchor) fails <code>level_4_tower_holds_at_M_11</code> (0 vs 1) and predates the C→D move. Do not cite it as a working asset.</p>
-<p>See also <code>qou-cds1</code>'s 2026-10-10 entries: on the ruled base no phase α unblocks the ladder, so this bean is not on the critical path for <code>qou-cds1</code> (cluster 3 found the chain <code>iagg ← cds1 ← pdix</code> broken). This bean stays open on its own terms.</p>
-<h2>2026-10-10 — follow-up review (re-check of the <code>qou-avtq</code> sweep flags)</h2>
+<p>See also <a href="../qou-cds1/"><code>qou-cds1</code></a>'s 2026-10-10 entries: on the ruled base no phase α unblocks the ladder, so this bean is not on the critical path for <a href="../qou-cds1/"><code>qou-cds1</code></a> (cluster 3 found the chain <code>iagg ← cds1 ← pdix</code> broken). This bean stays open on its own terms.</p>
+<h2>2026-10-10 — follow-up review (re-check of the <a href="../qou-avtq/"><code>qou-avtq</code></a> sweep flags)</h2>
 <p>The Habiro–Wenzl tower probe cannot run on main: it looks for the helium witnesses under <code>qbeta/</code>, but they live in <code>computations/</code> (<code>:144-161</code>). With the paths fixed in a scratch copy it reports <strong>"FALSIFIED at levels [2, 4]"</strong>. The level-2 baseline the route builds on now fails too (|S_7(ζ_8)| = 69650); the 06-02 witness had it passing, but its inputs were regenerated on 09-06/09-07.</p>
 <p>Suggested: strike it from the assets list (<code>:1706</code>) and drop "S1 blocker" from the title; fix the helium path (code, needs owner OK). Whether route A stays viable is the owner's call. α itself stays open.</p>
-<p>Checked read-only against qou <code>main</code> at <code>aa914b606a</code>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
-<h3>2026-09-19 — owner picked option 2: #7252 CLOSED, the locus Lean salvaged to #7441</h3>
+<p>Checked read-only against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/aa914b606a"><code>aa914b606a</code></a>, mpmath 1.3.0. Full write-up: <code>qou-review/avtq-reopened-beans-2026-10-10.md</code> (project files). Status unchanged.</p>
+<h3>2026-09-19 — owner picked option 2: <a href="https://github.com/litlfred/qou/issues/7252">#7252</a> CLOSED, the locus Lean salvaged to <a href="https://github.com/litlfred/qou/issues/7441">#7441</a></h3>
 <p>Owner's disposition on the supersession audit above. Executed:</p>
 <ul>
-<li><strong>#7252 CLOSED</strong> as superseded, with a comment stating exactly what was
+<li><strong><a href="https://github.com/litlfred/qou/issues/7252">#7252</a> CLOSED</strong> as superseded, with a comment stating exactly what was
 superseded and why, and pointing at the successor. Branch retained per the
 never-delete-branches rule. Unsubscribed.</li>
-<li><strong>#7441 OPENED</strong> — <code>QOU/QBeta/ModularDoubleLocusSeparation.lean</code> alone, six
-sorry-free theorems, branched from current <code>origin/main</code> <code>665c91e403a</code> and
+<li><strong><a href="https://github.com/litlfred/qou/issues/7441">#7441</a> OPENED</strong> — <code>QOU/QBeta/ModularDoubleLocusSeparation.lean</code> alone, six
+sorry-free theorems, branched from current <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/665c91e403a"><code>665c91e403a</code></a> and
 <strong>re-verified there</strong> rather than carried over: <code>lean</code>-direct exit 0
 (<code>-DautoImplicit=false -s 65536</code>, PAPER olean tree, 3564 mathlib oleans),
 0 warnings, 0 sorry, all six <code>#print axioms</code> →
@@ -4424,7 +4424,7 @@ sorry-free theorems, branched from current <code>origin/main</code> <code>665c91
 <li><strong>Prior art now CITED.</strong> <code>qbeta_modular_double_reciprocity.py</code> (scope-(b),
 2026-09-07) is named as the sharper result <em>at the substrate pin</em>
 (<code>log q · log q̃ = 4π²</code> ⇒ <code>q̃ ≈ 4.8e-165</code>), with this file positioned as
-the <em>pin-independent</em> complement. #7252 cited only the weaker <code>FaddeevPhi</code>
+the <em>pin-independent</em> complement. <a href="https://github.com/litlfred/qou/issues/7252">#7252</a> cited only the weaker <code>FaddeevPhi</code>
 docstring and missed the producer entirely.</li>
 <li><strong>Convention stated, and shown not to matter.</strong> Canonical is
 <code>q = exp(2πib²)</code>; the file's display uses <code>q = exp(iπb²)</code>. Every theorem is
@@ -4442,10 +4442,10 @@ Both need <strong>re-aiming, not re-asserting</strong> — and per the 2026-09-1
 class cuts both ways, so a stale <em>negative</em> in them could be re-opening a route
 rather than closing one.</p>
 <p>This bean stays <strong>OPEN</strong> (rule 13a — the conjecture is unclosed) and at <strong>lower
-priority</strong> than #7252 claimed: α is off the L2 critical path.</p>
+priority</strong> than <a href="https://github.com/litlfred/qou/issues/7252">#7252</a> claimed: α is off the L2 critical path.</p>
 <h2>2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"</h2>
-<p>Mirror projection alpha_D - h^2/4: algebra proved (LadderPhaseMirrorCovariance.lean, phaseTwiceD_sub_hsq_bar_odd, sorry-free). Open premise: that the ladder phase must be bar-odd (docstring analogy to writhe only); u is not bar-even so the projection is incomplete (qou-cds1 ~:258). Not wired by default; owner asked it to be worked on.</p>
-<h2>2026-11-21: premise check and lever audit (PR #8794, merged as 5a8974f71f)</h2>
+<p>Mirror projection alpha_D - h^2/4: algebra proved (LadderPhaseMirrorCovariance.lean, phaseTwiceD_sub_hsq_bar_odd, sorry-free). Open premise: that the ladder phase must be bar-odd (docstring analogy to writhe only); u is not bar-even so the projection is incomplete (<a href="../qou-cds1/">qou-cds1</a> ~:258). Not wired by default; owner asked it to be worked on.</p>
+<h2>2026-11-21: premise check and lever audit (<a href="https://github.com/litlfred/qou/pull/8794">PR #8794</a>, merged as 5a8974f71f)</h2>
 <ul>
 <li>Checked against docs/coordination/owner-rulings.md on main. This work uses convention D, the proton pin, the γγ V³ base and the two-term covariant all-pairs trace (connected part 0 on V³). It does not rely on any superseded premise. The single-term trace, convention C, the census words and 'c_2 = -1 PROVED' all appear only as labelled historical cells.</li>
 <li>On the scored V³ base (0.325433928735 MeV, conditional on C1-C3), the D rungs recover −0.0083 %. Closing the gap would need a uniform |c| ≥ 7982.</li>

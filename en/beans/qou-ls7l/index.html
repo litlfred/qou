@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:17:49Z">2026-08-21 15:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-21 while trying to fix the pin straddle in qou-3zby. The fix I had proposed -- 'regenerate habiro-coefficients-extended under QOU_Q0_ANCHOR=ideal' -- would have DESTROYED the only working copy. That is why this is filed separately.</p>
+<p>Found 2026-08-21 while trying to fix the pin straddle in <a href="../qou-3zby/">qou-3zby</a>. The fix I had proposed -- 'regenerate habiro-coefficients-extended under QOU_Q0_ANCHOR=ideal' -- would have DESTROYED the only working copy. That is why this is filed separately.</p>
 <h2>Measured</h2>
 <p>computations/habiro/habiro_coefficients_extended.py, run today:</p>
 <p>4 of 4 atoms ERROR, and it exits 0.</p>
@@ -1237,7 +1237,7 @@ exit code.</p>
 gate) consumes this witness as one of its four methods. Two facts together:</p>
 <ol>
 <li>The producer writes to computations/habiro/ ... , and the copy the gate
-actually reads is computations/... -- a different file (qou-kcii).</li>
+actually reads is computations/... -- a different file (<a href="../qou-kcii/">qou-kcii</a>).</li>
 <li>The producer FAILS.</li>
 </ol>
 <p>So the gate's Habiro input is UNREPRODUCIBLE: the good top-level copy
@@ -1261,11 +1261,11 @@ arc's maths, and guessing at it is how a 'fix' becomes a fit.</p>
 <p>Whoever takes it: the top-level witness is the reference for what a CORRECT
 run looks like (4/4, deg_p_u ~90, engine 'python+sympy+markov_peel'). Do not
 overwrite it until the producer reproduces it.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The producer runs again, and the regenerated convention-D witness reproduces for D, T and ³He (⁴He exceeds 5 min). The old "4/4 errors, exit 0" defect is fixed. The 6× prefactor is still unexplained (qou-iayk residual), but that is not this bean's scope.</p>
-<p>Evidence: The LaurentQ parser fix landed (PR #5376, per <code>qou-iayk</code>). The producer <code>computations/habiro/habiro_coefficients_extended.py</code> now writes to <code>computations/</code> (line 219), returns 1 on error (l.256), and the duplicate <code>habiro/</code> copy is gone (<code>qou-kcii</code> scrapped). The witness was regenerated 2026-08-30, 4/4 ok, convention D. Re-run with <code>timeout 300</code>: no error. D, T and ³He reproduced the witness's <code>denom_factored</code> exactly (192u⁴⁶(u⁴+1)⁵, 768u⁶⁶(u⁴+1)⁸, 768u⁵⁸(u⁴+1)⁸). ⁴He was cut off by the 300 s timeout (EXIT 124), not by an error.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The producer runs again, and the regenerated convention-D witness reproduces for D, T and ³He (⁴He exceeds 5 min). The old "4/4 errors, exit 0" defect is fixed. The 6× prefactor is still unexplained (<a href="../qou-iayk/">qou-iayk</a> residual), but that is not this bean's scope.</p>
+<p>Evidence: The LaurentQ parser fix landed (<a href="https://github.com/litlfred/qou/pull/5376">PR #5376</a>, per <a href="../qou-iayk/"><code>qou-iayk</code></a>). The producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_extended.py"><code>computations/habiro/habiro_coefficients_extended.py</code></a> now writes to <code>computations/</code> (line 219), returns 1 on error (l.256), and the duplicate <code>habiro/</code> copy is gone (<a href="../qou-kcii/"><code>qou-kcii</code></a> scrapped). The witness was regenerated 2026-08-30, 4/4 ok, convention D. Re-run with <code>timeout 300</code>: no error. D, T and ³He reproduced the witness's <code>denom_factored</code> exactly (192u⁴⁶(u⁴+1)⁵, 768u⁶⁶(u⁴+1)⁸, 768u⁵⁸(u⁴+1)⁸). ⁴He was cut off by the 300 s timeout (EXIT 124), not by an error.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

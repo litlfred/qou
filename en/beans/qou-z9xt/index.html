@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T17:41:57Z">2026-08-30 17:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>mpfr A=4 run (#6273) stalls at 48/77: the 4 heaviest partitions (dim 5632,5775,5775,7700) take <del>16min each at 3.8x and keep getting killed by container cycles before banking. Row-concentration says they contribute &#x3C;0.1% so P(A=4)</del>-1.0576e11 (banked-48, matches mpmath). Options: (a) accept banked value + &#x3C;0.1% residual bound as 'exact to achievable precision'; (b) intra-partition checkpointing; (c) dedicated long-window run. Sign already locked NEGATIVE (99.93%).</p>
-<p>VALUE SALVAGED (2026-08-30): banked 48/77 partitions (all low-b + mid, mpfr, matches mpmath). P_banked(A=4) = -1.05757211820e11, sign NEGATIVE, margin 99.931% -- the 29 unbanked heavy partitions (dim 2100-7700) contribute &#x3C;0.1% by row-concentration, so this IS the A=4 value to achievable precision. Sign locked negative; map A2/A3/A4 all negative. The full-exact tail is low-information; not worth chasing without intra-partition checkpointing. mpfr run stopped (branch #6273 merged; checkpoint he4-magnus-mpfr.checkpoint.jsonl retained on disk, gitignored).</p>
-<h2>Progress Update (PR #8344)</h2>
+<p>mpfr A=4 run (<a href="https://github.com/litlfred/qou/issues/6273">#6273</a>) stalls at 48/77: the 4 heaviest partitions (dim 5632,5775,5775,7700) take <del>16min each at 3.8x and keep getting killed by container cycles before banking. Row-concentration says they contribute &#x3C;0.1% so P(A=4)</del>-1.0576e11 (banked-48, matches mpmath). Options: (a) accept banked value + &#x3C;0.1% residual bound as 'exact to achievable precision'; (b) intra-partition checkpointing; (c) dedicated long-window run. Sign already locked NEGATIVE (99.93%).</p>
+<p>VALUE SALVAGED (2026-08-30): banked 48/77 partitions (all low-b + mid, mpfr, matches mpmath). P_banked(A=4) = -1.05757211820e11, sign NEGATIVE, margin 99.931% -- the 29 unbanked heavy partitions (dim 2100-7700) contribute &#x3C;0.1% by row-concentration, so this IS the A=4 value to achievable precision. Sign locked negative; map A2/A3/A4 all negative. The full-exact tail is low-information; not worth chasing without intra-partition checkpointing. mpfr run stopped (branch <a href="https://github.com/litlfred/qou/issues/6273">#6273</a> merged; checkpoint he4-magnus-mpfr.checkpoint.jsonl retained on disk, gitignored).</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>291dd36ab34a42866efb444b586e05f0b621971e</code> -> <code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code>) in PR #8344.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/291dd36ab34a42866efb444b586e05f0b621971e"><code>291dd36ab34a42866efb444b586e05f0b621971e</code></a> -> <a href="https://github.com/litlfred/qou/commit/38f4a86a95df28f43dea57e331b0e3b812f7f526"><code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code></a>) in <a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8344, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8344">#8344</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

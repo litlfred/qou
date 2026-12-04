@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T15:29:23Z">2026-08-22 15:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/low_isotope_mass_table.py</code> describes itself as a "thin
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/low_isotope_mass_table.py"><code>computations/low_isotope_mass_table.py</code></a> describes itself as a "thin
 projection" of <code>canonical-mass-table-extended.witness.json</code>. It is not
 only that: <strong>by default it re-runs the canonical producer first</strong>, as a
 subprocess, with its own arguments —</p>
@@ -1284,7 +1284,7 @@ which is exactly why the damage is easy to miss by eyeballing a row count.</p>
 <pre><code>derived_from.scriptHash:  b6c20f1b6e02
 derived_from.computedAt:  2026-08-15T21:36:25Z
 </code></pre>
-<p>while the canonical witness actually in the tree is <code>dfcd6d57966b</code>,
+<p>while the canonical witness actually in the tree is <a href="https://github.com/litlfred/qou/commit/dfcd6d57966b"><code>dfcd6d57966b</code></a>,
 computed 2026-08-22. The projection describes a canonical witness that is
 7 days old and no longer present. To its credit <code>derived_from</code> makes this
 <em>detectable</em> — but nothing enforces it, and the two witnesses disagree on
@@ -1295,17 +1295,17 @@ canonical yields <strong>3 atoms</strong>, not 5, because the current canonical 
 <code>p</code>/<code>n</code> rows. So the wrapper's two modes give materially different
 witnesses, and the destructive one is the default.</p>
 <h2>Lineage</h2>
-<p><code>qou-5h7z</code> (completed) documented an earlier staleness in this same file —
+<p><a href="../qou-5h7z/"><code>qou-5h7z</code></a> (completed) documented an earlier staleness in this same file —
 pre-convention-D <code>tr_M</code> values and collapsed ctypes — and explicitly
 declined to commit its regeneration. That bean's C->D deltas
 (<code>2H 0.38828647 -> 0.57509096</code>) are the FIRST of three steps for the
-deuteron; the colour-blind -> colour-weighted move landed on PR #5427 is
+deuteron; the colour-blind -> colour-weighted move landed on <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a> is
 the third (<code>0.575090872 -> 0.575172244</code>). Different axis, same file.</p>
-<h2>What was and was not done on PR #5427</h2>
+<h2>What was and was not done on <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a></h2>
 <p><strong>Done:</strong> the anchor gap. <code>builder.save()</code> was called bare, so the emitted
 witness carried <code>q0Anchor: null</code> / <code>q0Value: null</code> — it could not say which
 layer its numbers belonged to, which is the enabling condition for the
-cross-layer comparison retracted in <code>qou-4e5k</code>. It now inherits both from
+cross-layer comparison retracted in <a href="../qou-4e5k/"><code>qou-4e5k</code></a>. It now inherits both from
 the witness it projects (inherited, not read from <code>q_parameter</code>: this
 producer computes nothing, and reading the live pin would declare the pin
 this PROCESS imports rather than the pin the NUMBERS were computed at).</p>
@@ -1327,7 +1327,7 @@ compare <code>target_dps</code> and abort rather than downgrade.</li>
 producers agree, so a projection cannot be wider than its source.</li>
 </ol>
 <hr>
-<h2>PARTIALLY RESOLVED (2026-08-22, PR #5460) — the silent downgrade is closed</h2>
+<h2>PARTIALLY RESOLVED (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5460">PR #5460</a>) — the silent downgrade is closed</h2>
 <p>Landed the narrow half: <code>canonical_mass_table_extended.py</code> now <strong>refuses</strong>
 to overwrite the canonical witness at a lower <code>--target-dps</code>, with
 <code>--allow-precision-downgrade</code> as the deliberate escape hatch. Sibling to the
@@ -1369,8 +1369,8 @@ existing <code>--allow-partial-canonical</code> guard, same idiom, same place.</
 </tr>
 </tbody>
 </table>
-<h2>Why the qou-xwet guard could not catch this</h2>
-<p>Worth recording, because it is the generalisable part. <code>qou-xwet</code> guards
+<h2>Why the <a href="../qou-xwet/">qou-xwet</a> guard could not catch this</h2>
+<p>Worth recording, because it is the generalisable part. <a href="../qou-xwet/"><code>qou-xwet</code></a> guards
 the ROW axis — it refuses a row-SUBSET write. The precision downgrade
 arrives with the row count moving the <strong>other way</strong>: <code>--method auto</code>
 computes <code>p</code>/<code>n</code>, which <code>branching</code> errors on, so the coarser replacement
@@ -1384,7 +1384,7 @@ and reconciling <code>auto</code> vs <code>branching</code> so a projection cann
 its source.</p>
 <p>I originally recommended option 1 as "small and clearly right". <strong>That was
 wrong, and the corpus already said so.</strong> The 2026-06-14 audit
-<code>docs/audits/2026-06-14-qclt-delta-lambda-lowisotope-triage.md</code> hit this
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-14-qclt-delta-lambda-lowisotope-triage.md"><code>docs/audits/2026-06-14-qclt-delta-lambda-lowisotope-triage.md</code></a> hit this
 exact tension and recorded it as <em>"an architecturally significant change to
 shared state ... for an explicit decision rather than done unilaterally"</em>,
 and it measured that a light reproject <strong>drops the p/n rows</strong>. So flipping
@@ -1393,10 +1393,10 @@ for silently missing atoms. Neither default is clean while <code>auto</code> and
 <code>branching</code> disagree about whether <code>p</code>/<code>n</code> are computable; that
 reconciliation (option 3) is the real fix and needs an owner decision.</p>
 <p>Related, still standing: the projection's <code>derived_from</code> names a canonical
-computed 2026-08-15 (<code>b6c20f1b6e02</code>) while the tree holds <code>dfcd6d57966b</code>
+computed 2026-08-15 (<a href="https://github.com/litlfred/qou/commit/b6c20f1b6e02"><code>b6c20f1b6e02</code></a>) while the tree holds <a href="https://github.com/litlfred/qou/commit/dfcd6d57966b"><code>dfcd6d57966b</code></a>
 from 2026-08-22, and the two disagree on their face (<code>auto/11dps/5 atoms</code>
 vs <code>branching/60dps/7 rows</code>). The anchor-declaration fix for that witness
-is on PR #5427, landed inert (not regenerated) for the same reason.</p>
+is on <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>, landed inert (not regenerated) for the same reason.</p>
 <hr>
 <h2>2026-08-23 — MEASUREMENT that reframes option 3 (and unblocks option 1)</h2>
 <p>I wrote above that option 3 needs to <em>reconcile</em> auto vs branching so a
@@ -1436,17 +1436,17 @@ order is 3 then 1.</p>
 <p>What p/n rows carry is <code>prediction_MeV</code>, an ABSOLUTE nucleon mass. Two things
 changed under this bean since I last wrote:</p>
 <ul>
-<li><code>qou-7loj</code> is FIXED (2026-08-08). <code>lookup_nucleon_mass_canonical</code> no longer
+<li><a href="../qou-7loj/"><code>qou-7loj</code></a> is FIXED (2026-08-08). <code>lookup_nucleon_mass_canonical</code> no longer
 reads the deprecated Vol·rho witness (+2.89 %); it routes through
 <code>canonical_mass.nucleon_mass_mev()</code>. So restoring p/n no longer restores a
 27 MeV/nucleon error.</li>
-<li>The owner ruling of 2026-08-11 (<code>qou-exam</code>) EXCISED absolute mass as a
+<li>The owner ruling of 2026-08-11 (<a href="../qou-exam/"><code>qou-exam</code></a>) EXCISED absolute mass as a
 claim. So the column those rows would restore is precisely the one that is
 no longer a prediction — while <code>tr_M(p) = 1.1457596924573008696890</code> and
 <code>tr_M(n) = 0.9877436881158095716340</code> are dimensionless categorical
 quantities the table is otherwise entirely about.</li>
 </ul>
-<p>That is a labelling decision (<code>qou-exsw</code>'s remaining content work), not a
+<p>That is a labelling decision (<a href="../qou-exsw/"><code>qou-exsw</code></a>'s remaining content work), not a
 method decision, and it does not gate option 3.</p>
 <h2>The defect</h2>
 <p><code>computations/bar_pairing_binding_observable.py::_load_or_compute_chi</code> validates
@@ -1475,7 +1475,7 @@ chi-helium-3-h9    q0=1.109978582751380807  ->  None    tr_M=0.05859625...  ->  
 consumer reading <code>tr_M_at_q0</code> — <code>aK_via_lp_dual_hecke_basis.load_tr_M</code> does,
 directly — gets <code>None</code> and raises.</p>
 <h2>The irony, which is the reusable part</h2>
-<p>That guard was <strong>added by a Copilot review on PR #1748</strong> with the stated purpose
+<p>That guard was <strong>added by a Copilot review on <a href="https://github.com/litlfred/qou/pull/1748">PR #1748</a></strong> with the stated purpose
 <em>"the filename alone does NOT encode q_str + dps.  A future q_0 re-pin or a
 different precision request would otherwise silently load a stale witness."</em>
 The intent was to prevent silently loading stale data.  Because the field name
@@ -1485,7 +1485,7 @@ unconditional cache-invalidation.</strong>  Failing open in a read path costs a 
 read; failing open in a read-or-recompute-and-persist path costs the file.</p>
 <h2>How it was found</h2>
 <p>Running it as entry 2 of a downstream sweep after the 2026-09-06 chi-cache
-regeneration (<code>qou-92u9</code>).  Three caches I had just regenerated came back with
+regeneration (<a href="../qou-92u9/"><code>qou-92u9</code></a>).  Three caches I had just regenerated came back with
 <code>None</code> fields.  Reproduced in isolation twice — once by re-running the sweep's
 entry 1 (<code>aK_via_lp_dual_hecke_basis</code>, which turned out to be innocent) and once
 by running this script alone, which reproduced it exactly.</p>
@@ -1500,8 +1500,8 @@ unilaterally inside someone else's arc.</p>
 <code>chi-{deuteron-h6,tritium-h9,helium-3-h9}-at-q0-50dps.witness.json</code> afterwards.</strong></p>
 <h2>STALE — the defect described here is fixed on main (measured 2026-09-07)</h2>
 <p>Claimed this to run the regeneration and found the blocker already gone.
-<code>d4c196c030</code> ("low-isotope table: stop rewriting the canonical table it
-projects from (qou-7e1t opt 1)") <strong>inverted the flag</strong>: <code>--rerun-canonical</code> is
+<a href="https://github.com/litlfred/qou/commit/d4c196c030"><code>d4c196c030</code></a> ("low-isotope table: stop rewriting the canonical table it
+projects from (<a href="./">qou-7e1t</a> opt 1)") <strong>inverted the flag</strong>: <code>--rerun-canonical</code> is
 now opt-IN (<code>store_true</code>), where this bean describes <code>--no-rerun-canonical</code> as
 an opt-out, and <code>--target-dps</code> now defaults to <code>None</code> rather than 11 so the
 canonical script uses its own default. The docstring also records that the
@@ -1519,15 +1519,15 @@ send the next agent to a run that fails on its first two rows.</p>
 options may have been intended, and closing someone else's bug bean on the
 strength of one measured behaviour is not mine to do.</p>
 <h2>2026-11-22 — CLOSED: the titled defect is fixed on main (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p>The bean's subject is that the default run re-ran and clobbered the canonical upstream. On main:</p>
 <ul>
-<li><code>d4c196c030</code> "low-isotope table: stop rewriting the canonical table it projects from (qou-7e1t opt 1)": <code>computations/low_isotope_mass_table.py:22-45</code> makes <code>--rerun-canonical</code> opt-in, and <code>--target-dps</code> is omitted unless set (lines 130-133).</li>
-<li>PR #5460: <code>canonical_mass_table_extended.py</code> refuses a lower-dps overwrite unless <code>--allow-precision-downgrade</code> (line 541).
+<li><a href="https://github.com/litlfred/qou/commit/d4c196c030"><code>d4c196c030</code></a> "low-isotope table: stop rewriting the canonical table it projects from (<a href="./">qou-7e1t</a> opt 1)": <a href="https://github.com/litlfred/qou/blob/HEAD/computations/low_isotope_mass_table.py#L22"><code>computations/low_isotope_mass_table.py:22-45</code></a> makes <code>--rerun-canonical</code> opt-in, and <code>--target-dps</code> is omitted unless set (lines 130-133).</li>
+<li><a href="https://github.com/litlfred/qou/pull/5460">PR #5460</a>: <code>canonical_mass_table_extended.py</code> refuses a lower-dps overwrite unless <code>--allow-precision-downgrade</code> (line 541).
 The 2026-09-07 entry left it open because "further options may have been intended". Option 3 (reconcile <code>auto</code> vs <code>branching</code> widths) is a separate design question, not this defect; reopen or file it on its own if someone wants it.</li>
 </ul>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

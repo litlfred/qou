@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T03:28:36Z">2026-08-26 03:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cds1</code>. CONFIRMED 2026-08-26 by decisive test.</p>
-<p><code>computations/qbeta/qbeta_ck_cache.py</code> line 85 is <code>z = q**3 / (q**2 + 1)</code>
+<p>Parent: <a href="../qou-cds1/"><code>qou-cds1</code></a>. CONFIRMED 2026-08-26 by decisive test.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_cache.py"><code>computations/qbeta/qbeta_ck_cache.py</code></a> line 85 is <code>z = q**3 / (q**2 + 1)</code>
 (convention D, single z assignment, verified at HEAD). Its committed witness
 <code>qbeta-ck-cache.witness.json</code> carries the convention-C
 <code>c_3 = -2.06934257711516783787971951725</code>.</p>
@@ -1234,7 +1234,7 @@ derived-tier Q_N2 err  1278.6 ppb        602433.2 ppb     &#x3C;- 471x regressio
 <code>python3 qbeta_ck_cache.py</code> away from regressing 471x.</p>
 <p>HARNESS CALIBRATED FIRST: a verbatim mpmath re-implementation at 60 dps
 reproduces the committed witness at z_C to 1.8e-31, and reproduces all three of
-qou-cds1's recorded numbers (-2.0693 / -974.43 / -86.08; implied c_2
+<a href="../qou-cds1/">qou-cds1</a>'s recorded numbers (-2.0693 / -974.43 / -86.08; implied c_2
 -1.0176 / -9.2989 / -1.7331). Only then was the producer run.</p>
 <p>ALREADY A CANDIDATE, NOT ALREADY CONFIRMED. <code>convention-frame-staleness-audit</code>
 (155 D-form producers, 47 suspects) already LISTS this witness in <code>candidates</code>.
@@ -1242,22 +1242,22 @@ Only 2 of the 47 had a <code>confirmed_by_decisive_test</code> entry and this wa
 This bean upgrades it candidate -> confirmed and measures the magnitude. Do not
 re-report the class as new.</p>
 <p>WHY THE DETECTORS MISS IT. It is the OPPOSITE polarity from the three live C
-sites qou-cds1 tracks: not a C site awaiting migration, but a producer ALREADY
+sites <a href="../qou-cds1/">qou-cds1</a> tracks: not a C site awaiting migration, but a producer ALREADY
 on D whose witness was never regenerated. The C->D detectors hunt C spellings
 and are looking the wrong way. The witness declares no <code>markov_convention</code>,
 exactly as substrate_ladder_quantities' docstring predicted (0 of 278 c_k
 witnesses declare a frame).</p>
 <p>DISPOSITION IS A JUDGEMENT CALL AND IS DELIBERATELY NOT TAKEN. Regenerating
 publishes -974 as canonical; reverting the producer to C re-introduces an
-excised convention. Both are wrong. The right fix is whatever qou-cds1
+excised convention. Both are wrong. The right fix is whatever <a href="../qou-cds1/">qou-cds1</a>
 concludes. INTERIM ASK: a guard so the producer cannot be run into the cache by
 accident.</p>
 <p>Audit: docs/audits/2026-08-26-three-gap-assessment-and-ck-cache-convention-confirm.md</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The interim ask (a guard so the D producer cannot overwrite the cache) has landed and was verified. The witness now declares itself C. The final disposition belongs to qou-cds1. Nothing left for this bean.</p>
-<p>Evidence: <code>computations/qbeta/qbeta_ck_cache.py:86-131</code> has the guard (cites qou-ckwt): the D path prints "REFUSING TO RUN" and exits 2. Re-run confirmed exit=2 with no write. C is reachable only via <code>--historical-convention-C</code>. The witness now records <code>"markov_convention": "C"</code> plus a note. c_3 is still -2.0693…, now honestly labelled C.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The interim ask (a guard so the D producer cannot overwrite the cache) has landed and was verified. The witness now declares itself C. The final disposition belongs to <a href="../qou-cds1/">qou-cds1</a>. Nothing left for this bean.</p>
+<p>Evidence: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_cache.py#L86"><code>computations/qbeta/qbeta_ck_cache.py:86-131</code></a> has the guard (cites <a href="./">qou-ckwt</a>): the D path prints "REFUSING TO RUN" and exits 2. Re-run confirmed exit=2 with no write. C is reachable only via <code>--historical-convention-C</code>. The witness now records <code>"markov_convention": "C"</code> plus a note. c_3 is still -2.0693…, now honestly labelled C.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

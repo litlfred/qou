@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <a href="../qou-533l/"><code>qou-533l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <a href="../qou-533l/"><code>qou-533l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T20:38:55Z">2026-10-12 20:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:11Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1228,10 +1228,10 @@ details.bb-more > .bb-log-list {
 <li>Model: target is (a) pseudofunctor <code>LocallyDiscrete Cᵒᵖ ⥤ Cat</code> with groupoid fibres (Yekutieli §2 verbatim). Strict <code>Cᵒᵖ ⥤ Grpd</code> rejected as unfaithful for <code>Tors(G)</code>.</li>
 <li>Proved, sorry-free (exit 0, axioms propext/choice/Quot.sound): <code>QOU.MathlibExt.StackGerbe.isSheaf_equivariantHom</code>. The presheaf of <code>A</code>-equivariant morphisms <code>P|_{C/X} ⟶ Q|_{C/X}</code> is a sheaf when <code>Q</code> is. This is the descent-of-morphisms (prestack) axiom for <code>A</code>-sheaves, hence for <code>Tors(G)</code>.</li>
 <li>NOT proved: Hom = Iso on torsors; effective descent of objects; any gerbe statement.</li>
-<li>Cost estimate for full Thm 4.17 under D3: ~10–20 sessions. Critical risks: pseudofunctor Hom-presheaf coherence (S1), and nonabelian/Čech <code>H²</code> (S5). Details in <code>docs/audits/2026-10-12-t3-d3-stacks.md</code>.</li>
+<li>Cost estimate for full Thm 4.17 under D3: ~10–20 sessions. Critical risks: pseudofunctor Hom-presheaf coherence (S1), and nonabelian/Čech <code>H²</code> (S5). Details in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-t3-d3-stacks.md"><code>docs/audits/2026-10-12-t3-d3-stacks.md</code></a>.</li>
 <li>Bean stays in-progress: the stack/gerbe definitions remain open.</li>
 </ul>
-<h2>2026-11-15 — Milestones 2 &#x26; 3 landed (PR #7985, commit <code>c9b5c7d59272bea9b0afd42852a09253e27ad54c</code>)</h2>
+<h2>2026-11-15 — Milestones 2 &#x26; 3 landed (<a href="https://github.com/litlfred/qou/pull/7985">PR #7985</a>, commit <a href="https://github.com/litlfred/qou/commit/c9b5c7d59272bea9b0afd42852a09253e27ad54c"><code>c9b5c7d59272bea9b0afd42852a09253e27ad54c</code></a>)</h2>
 <p>Per owner ruling <code>Q-VO9T-1 = 3</code> (session <code>session_012EE90758AE4945AC814D43</code>), extended <code>QOU/MathlibExt/StackGerbe.lean</code> with Milestones 2 and 3 (sorry-free, 0 warnings, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):</p>
 <ul>
 <li><strong>Milestone 2 (<code>Hom = Iso</code> on <code>A</code>-torsors, fibre groupoid, band isomorphism):</strong>
@@ -1252,16 +1252,16 @@ details.bb-more > .bb-log-list {
 </li>
 <li><strong>Remaining open (bean stays <code>in-progress</code>):</strong> effective descent of objects (gluing torsors from 1-cocycles on a <code>J</code>-sieve) and nonabelian/gerbe lifting obstruction comparison (S5).</li>
 </ul>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-State on main unchanged since 2026-11-15: StackGerbe.lean Milestones 1–3 (PR #7985). Open: effective descent of objects (gluing torsors from 1-cocycles on a J-sieve) and the comparison with the Čech obstruction. Not attempted in this pass; estimate from the 2026-10-12 audit still applies (multi-session).</p>
+State on main unchanged since 2026-11-15: StackGerbe.lean Milestones 1–3 (<a href="https://github.com/litlfred/qou/pull/7985">PR #7985</a>). Open: effective descent of objects (gluing torsors from 1-cocycles on a J-sieve) and the comparison with the Čech obstruction. Not attempted in this pass; estimate from the 2026-10-12 audit still applies (multi-session).</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
 <p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. StackGerbe M1–M3 unchanged; effective descent of objects still open.</p>
-<h2>2026-11-27 (thread "Build the brane-tower gerbes", PR #9740)</h2>
+<h2>2026-11-27 (thread "Build the brane-tower gerbes", <a href="https://github.com/litlfred/qou/pull/9740">PR #9740</a>)</h2>
 <p>Effective descent of objects, gluing half: MathlibExt/CocycleTorsor.lean. On a small site with U covering the final object and A a sheaf of groups, a 1-cocycle g gives cocycleTorsor g : MulSheafTorsor J A (isSheaf_twistedPresheaf, isPseudoTorsor_twistedAction, locallyNonempty_twistedPresheaf), whose canonical sections have transition cocycle g (cocycleSection_transition). Sorry-free, standard axioms.
 Still open: the converse (a torsor trivial on each U i is isomorphic to the torsor of its cocycle) and comparison with Mathlib's GrpCat-valued H¹.</p>
-<h2>2026-11-27 (later, PR #9748)</h2>
-<p>Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With #9740 (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (qou-0xk8) and central extensions of gerbes (Def 3.21) in the D3 setting.</p>
+<h2>2026-11-27 (later, <a href="https://github.com/litlfred/qou/pull/9748">PR #9748</a>)</h2>
+<p>Converse half of descent: MathlibExt/TorsorDescent.lean, descentIso : P ≅ twistedPresheaf (transition P s) for a torsor with sections on each U i. With <a href="https://github.com/litlfred/qou/issues/9740">#9740</a> (merged 06ec5d2e02), effective descent for torsors trivialised on a cover is done, sorry-free. Remaining toward Yekutieli Thm 4.17 at stack level: gerbe ≃ 2-cocycle comparison (<a href="../qou-0xk8/">qou-0xk8</a>) and central extensions of gerbes (Def 3.21) in the D3 setting.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

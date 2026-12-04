@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T17:29:26Z">2026-09-13 17:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:49Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect, measured</h2>
-<p><code>computations/binding_ladder_catalog.py</code> on <code>main</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_ladder_catalog.py"><code>computations/binding_ladder_catalog.py</code></a> on <code>main</code>:</p>
 <pre><code>$ python3 binding_ladder_catalog.py
 TypeError: Object of type mpf is not JSON serializable
 exit 1
@@ -1235,7 +1235,7 @@ worth its own bean: the corpus witness idiom is</p>
 </code></pre>
 <p>and <code>open(..., "w")</code> <strong>truncates the file before <code>json.dump</code> can raise</strong>. So
 every run of a producer in this state deletes 93 % of its own recorded output.</p>
-<p>FIXED for this producer (PR #7318, commit <code>a12aee299b0</code>): carry <code>mpf</code> end to
+<p>FIXED for this producer (<a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>, commit <a href="https://github.com/litlfred/qou/commit/a12aee299b0"><code>a12aee299b0</code></a>): carry <code>mpf</code> end to
 end, serialize via <code>_precision.fmt</code> — which the file had imported and never
 used. 114 raw-float64 fields drained to 0 as a side effect.</p>
 <h2>Nobody wrote this bug — it arrives from upstream</h2>
@@ -1251,31 +1251,31 @@ consumer:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>70ae502091a</code> (<code>qou-psjm</code>, 2026-09-05)</td>
+<td><a href="https://github.com/litlfred/qou/commit/70ae502091a"><code>70ae502091a</code></a> (<a href="../qou-psjm/"><code>qou-psjm</code></a>, 2026-09-05)</td>
 <td>372 AME/CODATA literals -> registry, 178 files</td>
 <td><strong>fatal</strong> — line 152 <code>"B_AME_MeV": B_AME</code> had no cast</td>
 </tr>
 <tr>
-<td><code>2b74577a65d</code> (<code>qou-ckbv</code>, 2026-08-30)</td>
+<td><a href="https://github.com/litlfred/qou/commit/2b74577a65d"><code>2b74577a65d</code></a> (<a href="../qou-ckbv/"><code>qou-ckbv</code></a>, 2026-08-30)</td>
 <td>volume registry -> <code>mpf</code></td>
 <td>absorbed by line 154's <code>float(leading)</code></td>
 </tr>
 </tbody>
 </table>
-<h2>Why this is NOT covered by qou-geqa, and what that says</h2>
-<p><code>qou-geqa</code> ("24 producers on main cannot complete") ran a
+<h2>Why this is NOT covered by <a href="../qou-geqa/">qou-geqa</a>, and what that says</h2>
+<p><a href="../qou-geqa/"><code>qou-geqa</code></a> ("24 producers on main cannot complete") ran a
 <code>PYTHONPATH</code>-equipped runner, corrected 14 crashes down to 2 real defects, and
 recorded <strong>"count closes at 0 outstanding"</strong> on <strong>2026-08-24</strong>.
 <code>binding_ladder_catalog</code> is not named in it — correctly, because it did not
 break until <strong>2026-09-05</strong>.</p>
 <p><strong>So the class REFILLS.</strong> A crash census is a photograph, and every
 mpf-lifting pass that does not re-run its consumers takes a new one out of
-date. Same shape as <code>qou-ldwx</code> ("main's inherited ratchet red is a RECURRING
+date. Same shape as <a href="../qou-ldwx/"><code>qou-ldwx</code></a> ("main's inherited ratchet red is a RECURRING
 source, not one file"). A closed count here means <em>drained on that date</em>, never
 <em>fixed</em>.</p>
 <h2>The detector, and the false-alarm flood it started as</h2>
 <p><a href="computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a>,
-commit <code>26b8dea2e51</code>.</p>
+commit <a href="https://github.com/litlfred/qou/commit/26b8dea2e51"><code>26b8dea2e51</code></a>.</p>
 <p><strong>Static by necessity — this is the load-bearing constraint.</strong> You cannot
 screen for the bug by running the candidates, because running them is what
 does the damage.</p>
@@ -1390,9 +1390,9 @@ same mpf, which dies BEFORE the witness write is reached.</p>
 site; zero arithmetic. Its own line 138 already does <code>float(B_base)</code>, so
 <code>_ser</code> touches only <code>B_AME_MeV</code> there -- 2 fields.</p>
 <p>It is <strong>9 days of import-cone drift</strong>: last written 2026-09-04 by
-<code>831980f1ce6</code> ("the nine y_lambda consumers re-run"), broken by
-<code>70ae502091a</code> the next day, and the y_lambda chain has moved since --
-<code>qou-za3q</code>'s Wenzl ruling landed on main this morning. Propagating a 4x move
+<a href="https://github.com/litlfred/qou/commit/831980f1ce6"><code>831980f1ce6</code></a> ("the nine y_lambda consumers re-run"), broken by
+<a href="https://github.com/litlfred/qou/commit/70ae502091a"><code>70ae502091a</code></a> the next day, and the y_lambda chain has moved since --
+<a href="../qou-za3q/"><code>qou-za3q</code></a>'s Wenzl ruling landed on main this morning. Propagating a 4x move
 in a published Delta_lambda magnitude belongs to that arc, not to an idle
 pass. Source fix landed; witness left as recorded.</p>
 <p><strong>Whoever picks that up: check it against the Wenzl ruling first</strong>, since
@@ -1440,7 +1440,7 @@ now returns a dict (<code>std</code>/<code>sym</code>/<code>alt</code>/<code>ful
 </code></pre>
 <p>— and the line that uses it, <code>abs_vols = [...]</code>, is <em>immediately above</em> the
 line that passes the raw dict to <code>Phi_q</code>. <strong>One line adapted, its neighbour
-not.</strong> Fixed in <code>ce2eef20bf1</code> by factoring the unwrap into <code>scalar_mpf()</code> so
+not.</strong> Fixed in <a href="https://github.com/litlfred/qou/commit/ce2eef20bf1"><code>ce2eef20bf1</code></a> by factoring the unwrap into <code>scalar_mpf()</code> so
 the two callers cannot drift apart again; <code>full</code> is not a choice I made, it
 is the one <code>abs_mpf</code> already made.</p>
 <p><strong>Its witness is NOT regenerated</strong> — a re-run moves <code>phi_q_per_gen</code> by up to
@@ -1461,21 +1461,21 @@ produced four separate findings it was not looking for (<code>adjacent-vs-full</
 270-field drift, <code>deltalambda_extensivity</code>'s 4×, this one's 24×, and this
 crash). <strong>It is the highest-yield step in the screen and it costs one run.</strong></p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-9nnz</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
-<h2>Round 48 Execution Update (2026-11-16, PR #8161)</h2>
+<p>Parent <code>(none)</code> → <a href="../qou-9nnz/"><code>qou-9nnz</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8161">https://github.com/litlfred/qou/pull/8161</a> (<a href="https://github.com/litlfred/qou/commit/38bc15fe7214bb6951d6acb18fa8c8d7d32d5225"><code>38bc15fe7214bb6951d6acb18fa8c8d7d32d5225</code></a>)</li>
 <li><strong>Action taken:</strong>
 <ul>
-<li>Updated <code>computations/audits/mpf_json_encoder_audit.py</code> so <code>_analyse_source</code> recognises sanitizer-wrapped payloads (<code>json.dumps(_ser(witness), ...)</code> / <code>json.dump(_ser(wit), ...)</code>, the repair idiom across the 5 confirmed producers in <code>qou-lz8f</code>), excludes <code>.claude</code>/<code>.lake</code> worktrees, and supports <code>--self-test</code> / <code>--selftest</code>.</li>
+<li>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a> so <code>_analyse_source</code> recognises sanitizer-wrapped payloads (<code>json.dumps(_ser(witness), ...)</code> / <code>json.dump(_ser(wit), ...)</code>, the repair idiom across the 5 confirmed producers in <a href="./"><code>qou-lz8f</code></a>), excludes <code>.claude</code>/<code>.lake</code> worktrees, and supports <code>--self-test</code> / <code>--selftest</code>.</li>
 </ul>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending PR #8161 merge and owner review.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8161">PR #8161</a> merge and owner review.</li>
 </ul>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
-<li><strong>Landed on <code>origin/main</code>:</strong> All 5 confirmed witness-destroying producers among the 38 static candidates (<code>a12aee299b0</code>, <code>5b9a15d6e67</code>, <code>6c9fbbfb64b</code>, <code>41d3d523391</code>) plus <code>brane_tower_isospin_diagnosis.py</code> (<code>47d61f4b857</code>) are fixed on <code>origin/main</code>, and <code>computations/audits/mpf_json_encoder_audit.py</code> is committed.</li>
-<li><strong>Surviving open sub-problem:</strong> Land the <code>_ser(...)</code> sanitizer recognizer + <code>--self-test</code> in <code>computations/audits/mpf_json_encoder_audit.py</code> (open PR <code>#8161</code>), wire it into <code>scripts/precision-gates.sh</code>, and route raw <code>open(out, 'w') + json.dump</code> callers through atomic write-then-rename so serialization errors cannot truncate committed witnesses.</li>
+<li><strong>Landed on <code>origin/main</code>:</strong> All 5 confirmed witness-destroying producers among the 38 static candidates (<a href="https://github.com/litlfred/qou/commit/a12aee299b0"><code>a12aee299b0</code></a>, <a href="https://github.com/litlfred/qou/commit/5b9a15d6e67"><code>5b9a15d6e67</code></a>, <a href="https://github.com/litlfred/qou/commit/6c9fbbfb64b"><code>6c9fbbfb64b</code></a>, <a href="https://github.com/litlfred/qou/commit/41d3d523391"><code>41d3d523391</code></a>) plus <code>brane_tower_isospin_diagnosis.py</code> (<a href="https://github.com/litlfred/qou/commit/47d61f4b857"><code>47d61f4b857</code></a>) are fixed on <code>origin/main</code>, and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a> is committed.</li>
+<li><strong>Surviving open sub-problem:</strong> Land the <code>_ser(...)</code> sanitizer recognizer + <code>--self-test</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/mpf_json_encoder_audit.py"><code>computations/audits/mpf_json_encoder_audit.py</code></a> (open PR <a href="https://github.com/litlfred/qou/issues/8161"><code>#8161</code></a>), wire it into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, and route raw <code>open(out, 'w') + json.dump</code> callers through atomic write-then-rename so serialization errors cannot truncate committed witnesses.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-11T06:39:25Z">2026-10-11 06:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:22Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,22 +1221,22 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Two strands are proved sorry-free in QOU/Mass/KohnoTwoPoint.lean (KZ transport solved and unique; exchange = q^{-1/2} times a weight-preserving conjugate of Jimbo's Ř). Flatness of the n-point sl2 KZ connection, as the infinitesimal pure braid relations, is proved in mass-endomorphism/kz-connection-sl2.lean. Open for general n: (1) path-ordered holonomy of a flat log connection on Conf_n as a P_n representation (no Mathlib infrastructure); (2) identification with the R-matrix representation, either via Kohno's analytic continuation (kohno1987 Thm 1.2.8, Rem 1.3.14) or via the algebraic route in docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md, which needs Drinfeld's KZ associator, the skein-category universal property and Hecke block theory. Next honest step: formalise (1) for n=3 on the slice z1=0, z3=1 (two loops), matching computations/kz_real_q0_pure_braid_monodromy_probe.py.</p>
-<p><strong>2026-10-11 update.</strong> Part (1) is done and merged to main (PR #7719, commit e1f5d1b4e, <code>QOU/Mass/KZHolonomy/</code>). It covers:</p>
+<p><strong>2026-10-11 update.</strong> Part (1) is done and merged to main (<a href="https://github.com/litlfred/qou/pull/7719">PR #7719</a>, commit e1f5d1b4e, <code>QOU/Mass/KZHolonomy/</code>). It covers:</p>
 <ul>
 <li>Conf_n and the KZ form, which is flat (<code>kzForm_isFlatOn</code>);</li>
 <li>transport depending only on endpoints (<code>flat_transport_eq</code>);</li>
 <li><code>kzBraidRep : B_n →* Aˣ</code>, which equals the permutation action at coupling 0;</li>
 <li>continuity in the coupling (<code>continuous_kzBraidRep</code>).</li>
 </ul>
-<p>Part (2) is still open: identifying it with the Jimbo R-matrix representation. That work is in progress on PR #7673 by the rigidity route (audit §5), so this bean stays open until it lands.</p>
-<p>Other Lean ingredients now in place on PR #7673:</p>
+<p>Part (2) is still open: identifying it with the Jimbo R-matrix representation. That work is in progress on <a href="https://github.com/litlfred/qou/pull/7673">PR #7673</a> by the rigidity route (audit §5), so this bean stays open until it lands.</p>
+<p>Other Lean ingredients now in place on <a href="https://github.com/litlfred/qou/pull/7673">PR #7673</a>:</p>
 <ul>
 <li>the trace quotient has dimension <code>catalan</code> over any field;</li>
 <li>the Jimbo kernel equals the trace radical (ordered fields);</li>
 <li>dim TL_n = catalan, with the Jones basis, over ℝ;</li>
 <li>the quantum sl₂ fundamental representation on V^⊗n.</li>
 </ul>
-<p><strong>Assembly status (later 2026-10-11).</strong> Proved without sorry on PR #7673:</p>
+<p><strong>Assembly status (later 2026-10-11).</strong> Proved without sorry on <a href="https://github.com/litlfred/qou/pull/7673">PR #7673</a>:</p>
 <ul>
 <li><code>BraidHeckeFactor</code>: one Hecke-quadratic generator makes the braid representation factor through H_m(q).</li>
 <li><code>KZTwoStrandHecke</code>: the two-strand KZ holonomy satisfies the Hecke quadratic.</li>
@@ -1250,16 +1250,16 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h2>2026-11-16 — Multi-Strand Hecke Factorisation &#x26; On-<code>main</code> Rigidity Assembly (<code>litlfred/qou#8148</code>)</h2>
+<h2>2026-11-16 — Multi-Strand Hecke Factorisation &#x26; On-<code>main</code> Rigidity Assembly (<a href="https://github.com/litlfred/qou/issues/8148"><code>litlfred/qou#8148</code></a>)</h2>
 <ul>
 <li><strong>Verified on <code>main</code>:</strong>
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/Mass/KZHolonomy/LocalMonodromy.lean</code> (<code>kzBraidRep_sigma_isHeckeQuad</code>, <code>heckeOfKZ</code>), <code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/JMProjectorContinuity.lean</code>, <code>folio/quantum-observable-universe/lean/QOU/Mass/KohnoAssembly.lean</code> (<code>kz_conj_jimbo_complex</code>, <code>kz_conj_jimbo_pin</code>), <code>folio/quantum-observable-universe/lean/QOU/Mass/KohnoWeighted.lean</code> (<code>braidTrace_eq_kz</code>), and <code>folio/quantum-observable-universe/lean/QOU/Mass/KohnoWeightedClass.lean</code> (<code>massClass_kz</code>) are all landed on <code>main</code> with <code>0</code> <code>sorry</code>.</li>
 </ul>
 </li>
-<li><strong>Generic-ring (§7c) multi-strand collision &#x26; base-point shift formalization (<code>litlfred/qou#8148</code>, commit <code>b1cda0ed48b69b13bf48c75340c8f842a671b780</code>):</strong>
+<li><strong>Generic-ring (§7c) multi-strand collision &#x26; base-point shift formalization (<a href="https://github.com/litlfred/qou/issues/8148"><code>litlfred/qou#8148</code></a>, commit <a href="https://github.com/litlfred/qou/commit/b1cda0ed48b69b13bf48c75340c8f842a671b780"><code>b1cda0ed48b69b13bf48c75340c8f842a671b780</code></a>):</strong>
 <ul>
-<li>Added <code>folio/quantum-observable-universe/lean/QOU/Mass/KZHolonomy/MultiStrandHeckeFactor.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits) formalizing over a generic commutative ring <code>R</code> and algebra <code>A</code>:
+<li>Added <code>folio/quantum-observable-universe/lean/QOU/Mass/KZHolonomy/MultiStrandHeckeFactor.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity audit hits) formalizing over a generic commutative ring <code>R</code> and algebra <code>A</code>:
 <ol>
 <li><code>LocalCollisionConjugacy</code>, <code>localCollisionModel_isHeckeQuad</code>, <code>isHeckeQuad_of_conj</code>, <code>multiStrand_isHeckeQuad_of_localCollision</code>, and <code>heckeGeneratorData_of_localCollision</code>: local 2-strand collision conjugacy upgrades any $n$-strand Artin braid representation to full $H_{m+1}(q)$ generator data.</li>
 <li><code>heckeIdempotentPlus</code>, <code>heckeIdempotentMinus</code>, and <code>heckeIdempotent_sum_eq_one</code>: explicit rational spectral projectors in $(q, q^{-1})$ outside $q + q^{-1} = 0$.</li>

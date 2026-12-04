@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T12:00:00Z">2026-11-15 12:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner-approved task (relayed 2026-11-15): derive the nucleon gluon segment by the γγ rule, then enumerate if it is not unique.</p>
 <ul>
-<li>Branch <code>claude/gg-gluon-segment-2026-11-15</code>, PR #7876.</li>
+<li>Branch <code>claude/gg-gluon-segment-2026-11-15</code>, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>.</li>
 <li>Pre-registered at a341245311 (step 1) and a9ca10d266 (step 2).</li>
-<li>Probe: <code>computations/probes/gg_gluon_segment/</code> (36/36, exact over Q(q), proton pin, convention D).</li>
+<li>Probe: <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/gg_gluon_segment"><code>computations/probes/gg_gluon_segment/</code></a> (36/36, exact over Q(q), proton pin, convention D).</li>
 </ul>
 <p><strong>Step 1.</strong> On three strands the γγ rule has one vertex, V = σ0σ1⁻¹. That vertex is the corpus <code>gluonUnit</code> (<code>toCorpus_vertex_zero</code>). So the unit is unique. The number of units in a separate gluon segment is not fixed, so the output is the family {V^k}.</p>
 <p>Corpus side-rules name three members:</p>
@@ -1236,7 +1236,7 @@ details.bb-more > .bb-log-list {
 <p>σ0² is not γγ (<code>gluonPair_not_gammaGamma</code>). It has a separate corpus derivation: H2 PSD parity, owner ruling 2026-08-30.</p>
 <p><strong>Step 2</strong> (k = 0..3, CORE·TAIL·V^k, census quark tail held fixed):</p>
 <ul>
-<li>g_odd = 0 identically for every k. The trace-level bar obstruction of qou-z08b belongs to σ0² specifically.</li>
+<li>g_odd = 0 identically for every k. The trace-level bar obstruction of <a href="../qou-z08b/">qou-z08b</a> belongs to σ0² specifically.</li>
 <li>Whole-word reading 3 at the proton pin admits <strong>k = 1 only</strong>, for both nucleons: χ_(2,1) = +0.21703 (p) and +0.42941 (n). It passes on q ∈ (1, 1.42916).</li>
 <li>k = 0, 2 and 3 fail for both nucleons.</li>
 <li>Q_β at z_D for the k = 1 element is 0.229517 MeV (−70.66 %). This is reported only and played no part in any choice.</li>
@@ -1246,11 +1246,11 @@ details.bb-more > .bb-log-list {
 <li>Does the γγ rule (gluon unit V) or the H2 PSD-parity rule (σ0²) govern the gluon segment?</li>
 <li>Does the reading-3 survivor (σ0σ1⁻¹)⁴·TAIL replace nuc11_interleaved?</li>
 </ol>
-<p>Also still open: the quark tail is census-derived (qou-ales option 4), and the dashboard is not re-scored (qou-iagg).</p>
+<p>Also still open: the quark tail is census-derived (<a href="../qou-ales/">qou-ales</a> option 4), and the dashboard is not re-scored (<a href="../qou-iagg/">qou-iagg</a>).</p>
 <h2>2026-11-20 — ported to the bean mount (W3)</h2>
-<p>This bean was a file in PR #7876. Beans are branch-mounted now, so PR #7876 could not merge it. It is written to the mount unchanged. The probe files moved to the port branch <code>claude/gg-probes-port-2026-11-20</code>; both producers re-run there and reproduce the committed witness payloads (gluon segment 36/36; quark tail exit 0).</p>
-<h2>2026-11-21 — reconciled with D1 = A (PR #8744)</h2>
-<p>Branch <code>claude/gg-gluon-7876-reconcile-2026-11-21</code>, cut from #7876 and merged with main (the #7876 files were already on main via <code>cc055a9d88</code>).</p>
+<p>This bean was a file in <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>. Beans are branch-mounted now, so <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a> could not merge it. It is written to the mount unchanged. The probe files moved to the port branch <code>claude/gg-probes-port-2026-11-20</code>; both producers re-run there and reproduce the committed witness payloads (gluon segment 36/36; quark tail exit 0).</p>
+<h2>2026-11-21 — reconciled with D1 = A (<a href="https://github.com/litlfred/qou/pull/8744">PR #8744</a>)</h2>
+<p>Branch <code>claude/gg-gluon-7876-reconcile-2026-11-21</code>, cut from <a href="https://github.com/litlfred/qou/issues/7876">#7876</a> and merged with main (the <a href="https://github.com/litlfred/qou/issues/7876">#7876</a> files were already on main via <a href="https://github.com/litlfred/qou/commit/cc055a9d88"><code>cc055a9d88</code></a>).</p>
 <ul>
 <li>Re-run on main: gluon segment 35/36. The failure was check C3, which read the first <code>Q_beta_MeV</code> in the scorecard witness; after D1 = A that is the V³ cell (0.3254). Repointed to the <code>nuc11_interleaved</code> history cell; now 36/36. Quark tail byte-identical. Only the CODATA denominator moved (0.78233341 → 0.78233355931 MeV, ≤ 1.5e-5 pp).</li>
 <li>Stands: V is the gluon unit; g_odd = 0 for γγ gluons; reading 3 admits k = 1 only on CORE·TAIL·Vᵏ; the quark-tail placement pattern.</li>
@@ -1258,8 +1258,8 @@ details.bb-more > .bb-log-list {
 <li>Diagnostic (<code>d1a_functional_arm.py</code>, not pre-registered): ε_flavour on CORE·TAIL·Vᵏ, k = 0..3 gives 0.2531 / 0.1451 / 0.2680 / 0.2477 MeV; V³ calibrates to the scored cell to 1e-25. Nothing selected.</li>
 <li>Still open: question 1 (γγ vs H₂-parity σ₀²). It is moot for the scored Q_β, but no ruling closes it for H₂ bond letters or the old-letter binding redo. Bean stays todo (rule 13a).</li>
 </ul>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-10v9</code>: old parent <code>qou-99qc</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-10v9/"><code>qou-10v9</code></a>: old parent <a href="../qou-99qc/"><code>qou-99qc</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 
 
 </section>

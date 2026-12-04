@@ -1259,7 +1259,7 @@ exercises 1-dim blocks — or that reports a summed <code>tr_M</code> where the 
 stratum dominates — sees agreement.</p>
 <h3>What it already broke</h3>
 <p><code>sublemma_2_1_h12_he4_phase25</code> reports 0/8 and was recorded as a defect in
-<code>path_b_chi_h12</code> (<code>qou-matm</code>, now retracted). It is not: Path B reproduces
+<code>path_b_chi_h12</code> (<a href="../qou-matm/"><code>qou-matm</code></a>, now retracted). It is not: Path B reproduces
 <code>tr(ρ_λ(β))</code> with defect <strong>0.0</strong>, and the branching decomposition is complete
 (dimensions sum exactly, per-η class sizes match, no SYT skipped). The producer
 was comparing the characters of two different words.</p>
@@ -1270,7 +1270,7 @@ was comparing the characters of two different words.</p>
 <p>Which is canonical? Not established here. Both are plausible readings of
 "p₁ · I_pp · p₂ · I_pn · n₁ · I_nn · n₂", differing in where the interface
 offset attaches relative to the nucleon body. Note that <code>atom_braid_word_3A</code> is
-also the subject of <code>qou-b4xn</code> (its u-d factor count is <code>2A</code>, not the <code>2A+1</code>
+also the subject of <a href="../qou-b4xn/"><code>qou-b4xn</code></a> (its u-d factor count is <code>2A</code>, not the <code>2A+1</code>
 that <code>chi_sym_alt_closed_form</code> asserts of it), which is weak evidence against
 it — weak because that bean has not been bisected either.</p>
 <h3>Next step</h3>
@@ -1279,9 +1279,9 @@ both cones, with the other deleted or made an explicit alias. A convention that
 two functions can disagree about will be disagreed about again.</p>
 <p>Secondary, and independent of which word wins: <strong>both constructors emit float64
 offsets</strong> (<code>atom_braid_word_3A</code> wraps one in <code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern
-<code>scripts/precision-gates.sh</code> flags). That caps every character built from either
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> flags). That caps every character built from either
 at ~1e-15 regardless of the dps used downstream.</p>
-<h2>RESOLVED 2026-08-26 (PR #5833, commit <code>d003e06c4</code>)</h2>
+<h2>RESOLVED 2026-08-26 (<a href="https://github.com/litlfred/qou/pull/5833">PR #5833</a>, commit <a href="https://github.com/litlfred/qou/commit/d003e06c4"><code>d003e06c4</code></a>)</h2>
 <p>The bean framed the choice as "a judgement call, not a measurement". It turned
 out to be a measurement, and one-sided:</p>
 <table>
@@ -1361,20 +1361,20 @@ its own cone verify. Reversible in one line if someone knows otherwise.</p>
 <p>The fix would have made
 <a href="../computations/probes/he4_canonical_braid_word_disagreement_probe.py"><code>he4_canonical_braid_word_disagreement_probe.py</code></a>
 compare the corpus word to itself and quietly stop demonstrating anything, so it
-reconstructs the old local word inline (verbatim, from <code>b2028fc3b</code>) and <strong>exits
+reconstructs the old local word inline (verbatim, from <a href="https://github.com/litlfred/qou/commit/b2028fc3b"><code>b2028fc3b</code></a>) and <strong>exits
 non-zero if the delegation is ever undone</strong>.</p>
 <h3>Still open, and separate</h3>
 <p>Both constructors emit <strong>float64 offsets</strong> — <code>atom_braid_word_3A</code> wraps one in
-<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <code>scripts/precision-gates.sh</code> flags. That caps
+<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> flags. That caps
 every character built from either at ~1e-15 regardless of downstream dps. Not
 fixed here: it touches the corpus-wide constructor and moves numbers in ~220
-consumers, which is its own tranche. Related: <code>qou-b4xn</code>, whose subject is the
+consumers, which is its own tranche. Related: <a href="../qou-b4xn/"><code>qou-b4xn</code></a>, whose subject is the
 same constructor.</p>
 <h2>RETRACTED 2026-08-26, same day — the float64 claim was mine and it is false</h2>
 <p>This bean's "Still open" / "Secondary" item said:</p>
 <blockquote>
 <p>both constructors emit <strong>float64 offsets</strong> (<code>atom_braid_word_3A</code> wraps one in
-<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <code>scripts/precision-gates.sh</code> flags). That
+<code>mpf</code>, the <code>mpf(&#x3C;float>)</code> pattern <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> flags). That
 caps every character built from either at ~1e-15 ... A ~220-consumer tranche.</p>
 </blockquote>
 <p><strong>There is no tranche.</strong> <code>atom_braid_word_3A</code> is exact. It builds <code>h</code> and <code>delta</code>
@@ -1403,8 +1403,8 @@ not a cap on both.</p>
 <code>atom_braid_word_3A</code> as of this same bean's fix, so there is exactly ONE
 constructor and it is exact.</p>
 <h3>Where it propagated before being caught</h3>
-<p>The probe docstring, this bean, <code>qou-cdqu</code>, the <code>authorNotes</code> of
-<code>prop:chi-sym-alt-closed-form</code>, and the bodies of PRs #5833 and #5847 — all
+<p>The probe docstring, this bean, <a href="../qou-cdqu/"><code>qou-cdqu</code></a>, the <code>authorNotes</code> of
+<code>prop:chi-sym-alt-closed-form</code>, and the bodies of <a href="https://github.com/litlfred/qou/pull/5833">PRs #5833</a> and <a href="https://github.com/litlfred/qou/issues/5847">#5847</a> — all
 corrected. Nothing downstream consumed the claim; it was described as a future
 tranche and never acted on.</p>
 <h3>The lesson, which is the corpus-grep rule again</h3>

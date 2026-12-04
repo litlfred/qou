@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:03:48Z">2026-10-10 07:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-11T08:00:00Z">2026-10-11 08:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-jz80/">A6: land PR #7419 — the conflicts are TWO PATH MIGRATIONS, not a content conflict</a> <code>qou-jz80</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-jz80/">A6: land PR #7419 — the conflicts are TWO PATH MIGRATIONS, not a content conflict</a> <a href="../qou-jz80/"><code>qou-jz80</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>The arc's live front.</strong>  Parent epic <code>qou-3e6w</code>.  Carries PR
+<p><strong>The arc's live front.</strong>  Parent epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>.  Carries PR
 <a href="https://github.com/litlfred/qou/pull/7419">#7419</a> (open, 5 commits, <code>mergeable_state: dirty</code>).</p>
 <h2>Why an upper bound on <code>Xbot</code>, and not G1</h2>
-<p>The <code>e_∞</code> join (#7335) substitutes <code>Xbot := Xblock</code>, which is licensed only by <strong>G1</strong>
+<p>The <code>e_∞</code> join (<a href="https://github.com/litlfred/qou/issues/7335">#7335</a>) substitutes <code>Xbot := Xblock</code>, which is licensed only by <strong>G1</strong>
 (<code>Xbot(s) ≤ Xblock(s)</code>, bean A2).  But the join does not <em>need</em> a pointwise inequality — it
 needs a <strong>finite window</strong>.  Separate certified caps <code>B_top</code> and <code>B_bot</code> give the same cut
 with G1 nowhere in the argument.  So this task <strong>bypasses</strong> G1 rather than proving it.</p>
 <h2>State as of 2026-09-15 (on the PR branch, not on <code>main</code>)</h2>
 <p><strong>The per-row coercivity transfers, and is 9.6× too loose.</strong>  0 violations over 17,534
 <code>(profile, pe)</code> pairs, tightest slack <code>0.4012</code>; uniform cap <strong>20.7758</strong> against an enumerated
-<code>Xbot</code> maximum of <strong>2.1598</strong>.  #7349's top-edge analogue was 1.82× and <em>even that</em> gave an
+<code>Xbot</code> maximum of <strong>2.1598</strong>.  <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s top-edge analogue was 1.82× and <em>even that</em> gave an
 unenumerable cut.  (A bug of mine first summed caps across all nine <code>pe</code> frames for <strong>171.11</strong>;
 a block occupies exactly one frame, so the bound is the max over <code>pe</code> — <code>20.78</code> at <code>pe = 6</code>.
 3.9× inflation, caught before it was quoted.)</p>
@@ -1262,7 +1262,7 @@ Enumerated <code>Xbot</code> max (<code>BMAX=10, BUMAX=3</code>): <code>2.159802
 (4: 2.672, 5: 2.414, 6: 1.978) — so the enumeration's <code>P_EXT_MAX = 8</code> is comfortably past the peak
 and the integer argmax frame matches the relaxed one.</p>
 <h2>🛑 The one structural obstruction, and it is about the CLASS not the analysis</h2>
-<p><strong>#7349's block-length bound does NOT transfer.</strong>  Its blocks have every entry <code>≥ 1</code>, so a row
+<p><strong><a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s block-length bound does NOT transfer.</strong>  Its blocks have every entry <code>≥ 1</code>, so a row
 whose tangent slope falls below <code>ln q₀/2</code> contributes a strictly <strong>negative</strong> cap and the
 cumulative cap eventually drops below the certified bound.  The bottom class permits <strong>zero</strong>
 entries (<code>bot_profiles</code> requires only the leading one positive), so <code>u ≥ 0</code>, every row cap is
@@ -1307,8 +1307,8 @@ max-over-<code>pe</code> figure at <code>λ*</code> against a single-frame figur
 like for like at the scan frame.</p>
 <h2>Artifacts</h2>
 <ul>
-<li><code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code> (R1–R6) — on the PR branch.</li>
-<li><code>computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py</code> (X1–X4, 4/4) + witness.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code></a> (R1–R6) — on the PR branch.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py</code></a> (X1–X4, 4/4) + witness.</li>
 <li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/SupergradientCertificate.lean</code> — nine
 sorry-free declarations, <code>#print axioms</code> → <code>propext, Classical.choice, Quot.sound</code> only.</li>
 </ul>
@@ -1317,9 +1317,9 @@ sorry-free declarations, <code>#print axioms</code> → <code>propext, Classical
 partially observed before a container restart), then land it via task A6.</p>
 <p><strong>Do not close on a partial run.</strong></p>
 <h2>2026-10-10 — R5 partial, the tightness number, and a BUDGET finding that blocks the PR</h2>
-<p>Full re-run attempted on <code>main</code> + <code>claude/xbot-upper-bound-2026-09-15</code> (#7419). <strong>R1–R4
+<p>Full re-run attempted on <code>main</code> + <code>claude/xbot-upper-bound-2026-09-15</code> (<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>). <strong>R1–R4
 complete and green; R5 reached 7 of 9 frames; R6 never ran.</strong> The corrections this forced
-to <code>qou-hok7</code>'s recorded figures are on that bean, including one that is inverted rather
+to <a href="../qou-hok7/"><code>qou-hok7</code></a>'s recorded figures are on that bean, including one that is inverted rather
 than stale.</p>
 <h3>🛑 The probe does not fit in one run window, and that is the live blocker</h3>
 <p>Measured: <strong>~58 min to complete R1–R4, then ~30 min for 7 of R5's 9 frames</strong>, at which
@@ -1327,7 +1327,7 @@ point the 90-minute background limit killed it. Remaining when killed: 2 frames,
 scan (a grid of ascents at the worst frame), and R6. The script is <strong>straight-line with no
 <code>--only</code> / no resume</strong> — a restart re-runs R1–R4 from scratch before reaching R5, so a
 second attempt is a coin flip against the 2-hour maximum.</p>
-<p><strong>So #7419 cannot be merged on its own stated standard yet</strong>, and the obstruction is not
+<p><strong>So <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> cannot be merged on its own stated standard yet</strong>, and the obstruction is not
 mathematical. Three ways out, in the order I would try them:</p>
 <ol>
 <li><strong>Checkpoint R1–R4.</strong> They are cheap verifications whose results do not change between
@@ -1336,7 +1336,7 @@ the whole shortfall. This is the fix I would make.</li>
 <li><strong>A <code>--only</code> selector.</strong> Smaller than (1) and makes the probe usable interactively, but
 it does not help an unattended full run.</li>
 <li>Narrow <code>TMAX</code>/<code>JPAD</code>. <strong>Rejected</strong> — that is fitting the test to the budget, and the
-<code>T &#x3C;= 12</code> sweep is exactly what corrected <code>qou-hok7</code>'s <code>pe</code> profile.</li>
+<code>T &#x3C;= 12</code> sweep is exactly what corrected <a href="../qou-hok7/"><code>qou-hok7</code></a>'s <code>pe</code> profile.</li>
 </ol>
 <h3>R5 as far as it got — ascent at 26 rows, all-T bound over 32</h3>
 <table>
@@ -1405,14 +1405,14 @@ reported against <code>max(integer incumbent, G_lam(w))</code>, and at <code>pe 
 (1.5387) sits <em>below</em> the integer maximum, so the incumbent dominates.</li>
 <li><strong>Padded charge is exactly 0.0 at every frame</strong>, for the reason
 <code>box_charge_eq_zero_of_nonpos</code> names (<code>g &#x3C;= 0</code>, <code>lo = w = 0</code>). See the inverted claim on
-<code>qou-hok7</code>.</li>
+<a href="../qou-hok7/"><code>qou-hok7</code></a>.</li>
 </ul>
 <h3>The tightness number to watch — 1.517x, not 1.23x</h3>
 <p>Peak all-T bound so far is <strong>3.27708</strong> at <code>pe = 6</code>, against the enumerated <code>Xbot</code> maximum
 <strong>2.159802376118285961604</strong>: a ratio of <strong>1.517x</strong>. The <code>T &#x3C;= 6</code> smoke range suggested
 <strong>1.23x</strong>, so the gap widens with the window rather than closing, and <code>pe = 6</code> was still
 rising (3.27638 -> 3.27708, nearly flat) when the run died.</p>
-<p>Compare: #7349's certified top edge closed at <strong>1.04x</strong> and even its 1.82x predecessor gave
+<p>Compare: <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s certified top edge closed at <strong>1.04x</strong> and even its 1.82x predecessor gave
 an unenumerable cut of 90. The coercivity route was <strong>9.62x</strong>. So 1.517x keeps the concave
 route clearly alive and clearly not yet a tool — <strong>and the honest statement of the result
 is "1.5x with the cut not yet computed", not "the certificate closes with slack 3.9e-12"</strong>,
@@ -1420,7 +1420,7 @@ which is a statement about the <em>smoke range</em> and is how this would get ov
 <p>What is still unmeasured, and would decide it: the two remaining frames, the <code>lam</code> scan
 (which is the only thing that can pull 1.517x down, since the gap is an integrality gap),
 and R6's actual cut width.</p>
-<p><strong>Do not quote 1.23x. Do not merge #7419 until R5/R6 complete.</strong></p>
+<p><strong>Do not quote 1.23x. Do not merge <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> until R5/R6 complete.</strong></p>
 <h2>2026-10-10 (later) — R5 COMPLETE and PASSED, and it refutes three claims I made an hour earlier</h2>
 <p>Second full re-run, killed at the <strong>2-hour maximum</strong> (the harness's longest window) with
 <strong>5 of 6 checks green</strong>: R1-R4 and <strong>R5 complete</strong>. R6 printed its banner and nothing else.
@@ -1523,7 +1523,7 @@ prefix as a converged whole is the error, and it is the third time this session 
 has bitten (the <code>T &#x3C;= 6</code> profile; the stale <code>.lake</code> tree; this).</p>
 <h3>What survives, and one conservative choice that paid off within the hour</h3>
 <ul>
-<li><strong><code>fe54aa347ff</code> is still correct as Lean.</strong> <code>padded_tail_charge_eq_zero</code> is <em>conditional</em> on
+<li><strong><a href="https://github.com/litlfred/qou/commit/fe54aa347ff"><code>fe54aa347ff</code></a> is still correct as Lean.</strong> <code>padded_tail_charge_eq_zero</code> is <em>conditional</em> on
 <code>Gamma J &#x3C;= lam</code>; at <code>pe = 8</code> that premise evidently fails for some row, so the theorem simply
 does not apply there. A conditional lemma is not refuted by its hypothesis failing.</li>
 <li><strong>Keeping <code>sum_charge_extend_le</code> was right, for exactly the reason given.</strong> Its retention note
@@ -1555,7 +1555,7 @@ worse, not better: <code>PEMAX</code> may need to <strong>grow</strong>.</li>
 </ul>
 <h3>Consequences for the arc</h3>
 <ul>
-<li><strong>#7419 still cannot merge on its own standard.</strong> R6's cut is the one number its conclusion
+<li><strong><a href="https://github.com/litlfred/qou/issues/7419">#7419</a> still cannot merge on its own standard.</strong> R6's cut is the one number its conclusion
 needs and it has never been computed.</li>
 <li><strong><code>PEMAX</code> must be re-measured</strong>, not inherited. If <code>B_allT</code> keeps rising past <code>pe = 8</code> the
 1.56363x is itself a lower bound and the G1-free cut is wider still.</li>
@@ -1577,7 +1577,7 @@ widening                     = 21
 
 R6 verdict (cut_free &#x3C;= 32):  FALSE
 </code></pre>
-<p><strong><code>cut via G1 = 27</code> reproduces #7349's cut exactly</strong>, which is the consistency check that makes
+<p><strong><code>cut via G1 = 27</code> reproduces <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s cut exactly</strong>, which is the consistency check that makes
 the 48 credible rather than a harness artifact.</p>
 <h3>The verdict, scoped per AGENTS.md</h3>
 <p><strong>Scope (a), not (b).</strong> What is established: <em>the concave relaxation plus the <code>u^2 >= u</code>
@@ -1616,7 +1616,7 @@ can be tight enough — and the required tightness is now a number rather than a
 </table>
 <p>So the bypass needs <code>B_bot</code> tightened from <strong>1.5636x to 1.1873x</strong> — a <strong>24 % improvement</strong> — to
 be enumerable at all, and to <strong>1.0665x</strong> to cost nothing against the G1 route. For calibration,
-#7349's top edge reached <strong>1.04x</strong> by the same concave-relaxation route, so 1.1873x is not
+<a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s top edge reached <strong>1.04x</strong> by the same concave-relaxation route, so 1.1873x is not
 obviously out of reach. <strong>That is the number the next attempt is aiming at, and it was not
 available before this evaluation.</strong></p>
 <h3>Where the remaining looseness is, and what it is NOT</h3>
@@ -1649,16 +1649,16 @@ break once <code>xrun(ell) &#x3C;= th</code>, and R6 becomes near-instant — th
 <strong>Verify, do not assume</strong>: the probe deliberately scans the full range, so the monotonicity
 has to be established rather than asserted.</li>
 </ol>
-<h3>Consequence for the arc and for #7419</h3>
+<h3>Consequence for the arc and for <a href="https://github.com/litlfred/qou/issues/7419">#7419</a></h3>
 <ul>
 <li><strong>A1 does not close as assembled.</strong> The G1 bypass is live but not yet a tool, and that is now a
 measured statement with a target attached rather than a verdict.</li>
-<li><strong>#7419's conclusion needs rewriting, not just its figures.</strong> Its body says the next step is
+<li><strong><a href="https://github.com/litlfred/qou/issues/7419">#7419</a>'s conclusion needs rewriting, not just its figures.</strong> Its body says the next step is
 "the same tightening rather than a new idea"; the tightening has now been applied and leaves
 1.5636x. The honest headline is: <em>the concave route transfers, the <code>u^2 >= u</code> tightening is
 exercised, and the resulting cut is 48 — unenumerable, 21 wider than the G1 route, needing a
 further 24 % on <code>B_bot</code>.</em></li>
-<li><strong>G1 itself is untouched</strong> (<code>qou-o7c0</code>): still neither proved nor refuted. It has not become
+<li><strong>G1 itself is untouched</strong> (<a href="../qou-o7c0/"><code>qou-o7c0</code></a>): still neither proved nor refuted. It has not become
 more necessary — the bypass is a magnitude short, not wrong.</li>
 </ul>
 <h2>2026-10-10 — the <code>pe = 8</code> padding lead: CONFIRMED in mechanism, worth only 12.3 % of the gap</h2>
@@ -1772,12 +1772,12 @@ cut &#x3C;= 32   requires 2.5643604628939807681  =  1.187312548 x
 short (<code>floor_exceeds_cut32_requirement</code>). G1 parity is 0.634466773 out of reach.</p>
 <h3>🛑 And my own first arrangement of this was weaker and subtly wrong</h3>
 <p>I first compared the depth <code>0.3391</code> against the <em>certificate's</em> overshoot
-<code>B_allT - need32 = 0.8128</code> and reported "a factor 2.4 short" (commit <code>ee171422404</code>). <code>B_allT</code>
+<code>B_allT - need32 = 0.8128</code> and reported "a factor 2.4 short" (commit <a href="https://github.com/litlfred/qou/commit/ee171422404"><code>ee171422404</code></a>). <code>B_allT</code>
 bundles the padded box charge <code>0.100063</code> in with the relaxation gap, so that arrangement
 (a) credits the penalty for work the padding lead would have to do, and (b) states the
 obstruction as a <em>shortfall</em>, which leaves open the reading that padding + penalty <strong>together</strong>
 might close it. The floor is charge-free — it binds with the charge set to zero — so it closes
-that reading. Corrected in <code>0a51d0cc5a2</code>; the honest budget figure is <strong>2.1x</strong>, not 2.397x.</p>
+that reading. Corrected in <a href="https://github.com/litlfred/qou/commit/0a51d0cc5a2"><code>0a51d0cc5a2</code></a>; the honest budget figure is <strong>2.1x</strong>, not 2.397x.</p>
 <h3>What this does to the two leads of the previous section</h3>
 <ul>
 <li><strong>The padding lead (0.100063) cannot rescue the route.</strong> The floor already assumes it has been
@@ -1845,7 +1845,7 @@ next question worth a Lean lemma rather than a probe.</p>
 <h3>Minor, noted not acted on</h3>
 <p><code>SupergradientCertificate.lean</code>, <code>SearchCoercivity.lean</code> and now <code>PenaltyFamilyCeiling.lean</code> are
 <strong>not imported by <code>QOU.lean</code></strong>, so <code>lake build QOU</code> does not check any of the arc's Lean —
-only <code>lean</code>-direct and <code>scripts/lean-library-sweep.py</code> do. That is precisely the "standalone
+only <code>lean</code>-direct and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> do. That is precisely the "standalone
 library file escapes every per-block checker" hazard AGENTS.md names. Adding them would change
 what the root module gates on, so it is an owner call, not a tidy-up.</p>
 <h2>2026-10-10 — the reopening condition FIRED, then CLOSED on measurement. Three readings, in order.</h2>
@@ -1963,8 +1963,8 @@ and SKIP paths re-verified under <code>env -u PYTHONPATH</code> — the <code>_p
 <li><strong>The library sweep's verdict is non-deterministic</strong> — <code>1 ok</code> on one run and
 <code>UNVERIFIED (missing olean &#x3C;pkg>, build order)</code> on later ones, naming <code>Qq</code> then
 <code>LeanSearchClient</code>, both of which are present on disk in <strong>both</strong> olean trees. Tracked as
-bean <code>qou-fo7l</code> with the per-run table; not chased here. Run 1's <code>Batteries.Data.Array.Merge</code>
-WAS a genuine gap and <code>scripts/lean-sync-olean-trees.sh</code> closed it (paper mathlib tree
+bean <a href="../qou-fo7l/"><code>qou-fo7l</code></a> with the per-run table; not chased here. Run 1's <code>Batteries.Data.Array.Merge</code>
+WAS a genuine gap and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sync-olean-trees.sh"><code>scripts/lean-sync-olean-trees.sh</code></a> closed it (paper mathlib tree
 <code>2713 -> 3486</code> oleans), so the sync is worth knowing about on its own. The Lean's green rests
 on <code>lean -DautoImplicit=false -s 65536</code> exit 0 plus <code>#print axioms</code> clean on all 12
 declarations, and on the one clean sweep run.</li>
@@ -2001,7 +2001,7 @@ maximum is characterised by local optimality over <code>±χ_X</code> and found 
 enumeration. If that holds here, the integer maximum per <code>(pe, T)</code> is certifiable directly, and
 the integrality gap the relaxation fights would not need branching. To verify before relying on.</p>
 <h2>2026-10-11 — the L♮ form is ESTABLISHED, not merely credible: the structural half is proved</h2>
-<p>Converging on the sibling's lead (<code>96c3c65e83e</code>) rather than re-deriving it, per the
+<p>Converging on the sibling's lead (<a href="https://github.com/litlfred/qou/commit/96c3c65e83e"><code>96c3c65e83e</code></a>) rather than re-deriving it, per the
 parallel-exploration rule. Their result 1 — <em>"a fixed-<code>w</code> supergradient certificate is invariant
 under the support split"</em> — is the remark I had left <strong>unverified</strong> at the end of my previous
 entry (<em>"the architecture may be structurally unable to exploit integrality"</em>). It is now their
@@ -2123,15 +2123,15 @@ that threshold rather than lowering it to fit the 38 the second fix produced.</p
 admissible integer <code>u</code> is <strong>non-decreasing</strong> there; for <code>j ≥ pe</code> the gap is 2, so it may fall by
 at most 1 per row.</p>
 <h3>Corpus-grep: the literature is NOT held, measured across all four library tiers</h3>
-<p>Murota / L-natural / discrete convex analysis, over <code>library/INDEX.md</code>, <code>library/*/sections/</code>,
+<p>Murota / L-natural / discrete convex analysis, over <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, <code>library/*/sections/</code>,
 <strong><code>library/*/ocr/</code></strong> (the fourth tier the documented path misses), <code>beans/</code>, <code>content/</code>,
 <code>folio/</code>, <code>computations/</code>, <code>docs/</code>: <strong>one hit</strong>, <code>s00453-026-01372-w</code> (Algorithmica 2026,
 <em>Concentration of Submodular Functions and Read-k Families Under Negative Dependence</em>) — a
 different subject. The sibling's "no hits" is confirmed, including on the tier they are unlikely
 to have checked, so the sufficient condition genuinely had to be re-derived. <strong>This is a
 citation gap worth closing by ingesting Murota</strong>, independently of this arc.</p>
-<p>Path 6 also returned <code>qou-pohg</code> (<em>"the linear-minus-concave-deficit class cannot be excluded by
-three points"</em>, completed 2026-09-04, <code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code>). <strong>Read
+<p>Path 6 also returned <a href="../qou-pohg/"><code>qou-pohg</code></a> (<em>"the linear-minus-concave-deficit class cannot be excluded by
+three points"</em>, completed 2026-09-04, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ConcaveDeficitNonExclusion.lean"><code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code></a>). <strong>Read
 it: a different arc</strong> — the aggregator-family exclusion in mass theory, not the <code>Xbot</code>
 objective. Not a duplicate, but the nearest prior concave-structure work in the corpus.</p>
 <h3>What remains — exactly one thing, and what it would buy</h3>
@@ -2161,7 +2161,7 @@ grid, not the general statement.</li>
 by a source assertion and an exhaustive grid check rather than by a proof about <code>G</code> itself.</strong>
 That is strictly stronger than the sibling's "credible lead" and strictly weaker than
 "sorry-free theorem about the objective". Do not compress it to either.</p>
-<p><strong>Tally confirmed after the fact.</strong> <code>3359e0e3169</code>'s message notes the 5/5 run was still in flight
+<p><strong>Tally confirmed after the fact.</strong> <a href="https://github.com/litlfred/qou/commit/3359e0e3169"><code>3359e0e3169</code></a>'s message notes the 5/5 run was still in flight
 at commit time, with the figures taken from the confirmed 4/4 run plus C2b/C3 from the live one.
 It has since completed: <strong>5/5</strong>, and C4 reproduced <strong>identically</strong> — 1876 non-trivial pairs, 1724
 trivial excluded, 0 inadmissible, tightest slack <code>0.00709354725729</code> at <code>pe=0, T=8</code>. So every
@@ -2209,16 +2209,16 @@ Also pending: the midpoint-concavity spot test (running).</li>
 R6 <strong>fails by design</strong>. R6 asserts the G1-free cut is enumerable (&#x3C;= 32). With
 <code>B_bot = 3.37604722643986568255</code> (integer box, 1.563x the enumerated maximum 2.1598) the G1-free
 cut is <strong>48</strong>, against <strong>27</strong> via G1 (6,325,874 blocks). So the script exits 1; the red check is
-this bean's open goal, not a defect. PR #7419 carries this run.</p>
+this bean's open goal, not a defect. <a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a> carries this run.</p>
 <p><strong>Midpoint-concavity spot test: result NOT recorded.</strong> It was running in the previous session's
 scratch (<code>/tmp/claude-0/hj/</code>), and that container was reclaimed before its output was written
 anywhere durable. Absence of a recorded result is not a result; re-run it in the Murota follow-up.
 The scratch <code>lnat.py</code> (steepest ascent / min-cut check) was lost the same way, so the follow-up
 re-implements it in-repo rather than porting it.</p>
 <p><strong>Next:</strong> the Murota / L♮ certificate as a new PR (owner decision 2026-10-10: new PR after
-#7419), targeting R6 green at cut 25, with the tail lemma (all T) and the all-pe lemma still open.</p>
+<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>), targeting R6 green at cut 25, with the tail lemma (all T) and the all-pe lemma still open.</p>
 <h2>2026-10-10 (night) — L♮ certificate committed as a probe</h2>
-<p><code>computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py</code> (re-implements the lost scratch
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py</code></a> (re-implements the lost scratch
 <code>lnat.py</code>): M1–M6 pass at <code>pe = 0..20</code>, <code>N = 40</code> rows, <code>ELLMAX = 3000</code>. Integer maximum
 <strong>2.159802376118285961604</strong> for every <code>pe >= 3</code> (pe 0/1/2: 1.0762795 / 1.7009977 / 2.0254822),
 each certified by min cut; the best NON-EMPTY move at any optimum loses >= 0.000759 (pe = 2).
@@ -2247,7 +2247,7 @@ maximum of <code>Xblock(s_t) + xrun(s_t + s_b) + Xbot(s_b)</code> is <strong>2.4
 function is a min cut (<code>murota2003</code>). Everything else is computed at mp.dps 25/30 at the proton q0.
 Not Lean-formalised; that is a possible follow-up, not this bean's goal.</p>
 <h2>2026-10-11 (post-close) — the arc closed on a theorem the corpus cannot check</h2>
-<p>Appended <strong>after</strong> this bean was completed by <code>0bed489eb33</code>, and deliberately <strong>not</strong> reopening
+<p>Appended <strong>after</strong> this bean was completed by <a href="https://github.com/litlfred/qou/commit/0bed489eb33"><code>0bed489eb33</code></a>, and deliberately <strong>not</strong> reopening
 it: the close is correct. <code>e_inf</code> is certified without G1, the join probe is 4/4, and the L♮
 route's M1-M9 are 10/10 with the cut at 25. The mathematics is settled <em>in the literature</em>.
 What follows is about what the corpus can and cannot verify of it, plus two of its sampled
@@ -2255,7 +2255,7 @@ checks that are now theorems.</p>
 <p>🛑 <strong>My branch very nearly reopened this bean by accident.</strong> Rebasing onto main, the
 bean-append merge took main's frontmatter <em>at the conflicting commit</em>, which predated the close,
 so my branch carried <code>status: in-progress</code> against main's <code>completed</code> — a silent reopen through
-a merge artifact rather than a decision. <code>scripts/bean-append-merge.py</code> warns about exactly this
+a merge artifact rather than a decision. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> warns about exactly this
 (<em>"took main's; the branch's own value for status is overwritten"</em>) and the warning is easy to
 read as benign. <strong>Check <code>status</code> against main after every bean-append resolution</strong>, not just the
 body.</p>
@@ -2278,7 +2278,7 @@ differences, where the one configuration that would break it — <code>(d_p, d_q
 steepest-ascent fixed point into <em>the</em> integer maximum, so it is load-bearing for the cut of 25,
 for <code>e_inf</code> certified without G1, and for this bean's close. Re-measured on current <code>main</code>:
 <strong>Murota is absent from the library</strong> — 0 hits for <em>Murota</em> / <em>discrete convex analysis</em> in
-<code>library/INDEX.md</code>, across <strong>60,059</strong> library files, after the 335 commits that landed since I
+<a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, across <strong>60,059</strong> library files, after the 335 commits that landed since I
 first checked. Tracked as its own item rather than left implicit here.</p>
 <h3>Two of the probe's checks are now theorems rather than samples</h3>
 <ul>

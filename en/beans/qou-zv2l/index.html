@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T12:56:59Z">2026-08-10 12:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:42Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found incidentally while auditing <code>qou-wsha</code> (the <code>scriptCommitSha</code>
+<p>Found incidentally while auditing <a href="../qou-wsha/"><code>qou-wsha</code></a> (the <code>scriptCommitSha</code>
 staleness re-key), not by a targeted sweep.</p>
-<p><code>computations/probes/canonical-ordering-dof.witness.json</code> is <strong>genuinely
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical-ordering-dof.witness.json"><code>computations/probes/canonical-ordering-dof.witness.json</code></a> is <strong>genuinely
 self-stale</strong>: its recorded <code>scriptHash</code> does not match the current bytes of
 its producer, so the producer was edited after the witness was generated.</p>
 <pre><code>witness  computations/probes/canonical-ordering-dof.witness.json
@@ -1230,7 +1230,7 @@ producer computations/probes/canonical_ordering_dof_probe.py
 scriptHash  recorded=87418d646ff1  current=894cafe018ee   -> STALE
 </code></pre>
 <p>This is the real thing, distinct from the <code>scriptCommitSha</code> false positives
-in <code>qou-wsha</code> — <code>witness_dependency_drift.py --self-strict</code> would flag it,
+in <a href="../qou-wsha/"><code>qou-wsha</code></a> — <code>witness_dependency_drift.py --self-strict</code> would flag it,
 and it is exactly the class of drift the idle-pass witness budget exists to
 drain.</p>
 <p><strong>Not fixed here.</strong> Refreshing it means re-running the producer, which is a
@@ -1242,7 +1242,7 @@ the refreshed witness with a <code>chore(witness)</code> message naming the prod
 <p>Scope note: this is one witness, from the n=3 reliably-measurable sample of a
 shallow clone — <strong>not</strong> a claim about the corpus-wide self-staleness backlog,
 which was not measured.</p>
-<h2>REFINEMENT (agent-4912 session, 2026-08-10, before merging #4931)</h2>
+<h2>REFINEMENT (agent-4912 session, 2026-08-10, before merging <a href="https://github.com/litlfred/qou/issues/4931">#4931</a>)</h2>
 <p><strong>The staleness is REAL but COMMENT-ONLY.</strong></p>
 <pre><code>git diff f471f7f46ff5 -- computations/probes/canonical_ordering_dof_probe.py
   -> 21 insertions, 0 deletions; EVERY added line is a '#' comment
@@ -1257,17 +1257,17 @@ recorded witness — trivially cheap. Just re-run and commit.</li>
 <li><strong><code>allPassed: false</code> is BY DESIGN</strong> — it is the red cross-check the comment
 block documents. Do NOT "fix" the red assertion while refreshing; silencing
 it is the exact failure that comment warns against.</li>
-<li><strong>Generalised into the idle-backlog policy on #4931.</strong> <code>scriptHash</code> is a
+<li><strong>Generalised into the idle-backlog policy on <a href="https://github.com/litlfred/qou/issues/4931">#4931</a>.</strong> <code>scriptHash</code> is a
 whole-file hash, so comment/docstring-only edits drift it with no payload
 change. Both sites now say: diff the producer before re-running it. Cheap
 probes re-run; expensive producers with a comment-only diff get a bean
 rather than the idle pass.</li>
 </ol>
-<p>Still open: #4931 stayed docs-only, so the witness itself is <strong>not</strong> refreshed.</p>
-<h2>DRAINED 2026-08-10 — PR #4935</h2>
+<p>Still open: <a href="https://github.com/litlfred/qou/issues/4931">#4931</a> stayed docs-only, so the witness itself is <strong>not</strong> refreshed.</p>
+<h2>DRAINED 2026-08-10 — <a href="https://github.com/litlfred/qou/pull/4935">PR #4935</a></h2>
 <p>Producer re-run landed. <strong>The comment-only prediction was confirmed
 empirically</strong>: every non-metadata key equal, <code>assertions</code> equal, <code>data</code> equal.
-Only <code>scriptHash</code> (<code>87418d646ff1</code> → <code>894cafe018ee</code>) and <code>scriptCommitSha</code>
+Only <code>scriptHash</code> (<a href="https://github.com/litlfred/qou/commit/87418d646ff1"><code>87418d646ff1</code></a> → <a href="https://github.com/litlfred/qou/commit/894cafe018ee"><code>894cafe018ee</code></a>) and <code>scriptCommitSha</code>
 moved. <code>allPassed: false</code> (21/22) preserved deliberately — it is the red
 cross-check the added comment block documents.</p>
 <p><strong>Correction to the refinement above:</strong> I read <code>durationMs: 3</code> as "3 ms probe".
@@ -1276,14 +1276,14 @@ That field is not wall time — the probe takes <strong>46 s</strong> (<code>dur
 number was wrong.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 56 Implementation (PR #8333)</h2>
+<h2>Round 56 Implementation (<a href="https://github.com/litlfred/qou/pull/8333">PR #8333</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
+<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/e33bff7d43b72a19e618441a16ae41a21af05e0e"><code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code></a>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
 </ul>
 <h2>2026-11-22 — note (bean-hygiene wave 2): drained once, self-stale again</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The drift this bean was filed for was drained by PR #4935. Measured today it has drifted again: <code>computations/probes/canonical-ordering-dof.witness.json</code> records <code>scriptHash 90067a088722</code>, the live <code>canonical_ordering_dof_probe.py</code> hashes to <code>ae5c62009a63</code>. Not refreshed here (witness refreshes are outside this hygiene pass; see AGENTS.md "diff the producer first"). Left open because the title is true again.</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The drift this bean was filed for was drained by <a href="https://github.com/litlfred/qou/pull/4935">PR #4935</a>. Measured today it has drifted again: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical-ordering-dof.witness.json"><code>computations/probes/canonical-ordering-dof.witness.json</code></a> records <code>scriptHash 90067a088722</code>, the live <code>canonical_ordering_dof_probe.py</code> hashes to <a href="https://github.com/litlfred/qou/commit/ae5c62009a63"><code>ae5c62009a63</code></a>. Not refreshed here (witness refreshes are outside this hygiene pass; see AGENTS.md "diff the producer first"). Left open because the title is true again.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

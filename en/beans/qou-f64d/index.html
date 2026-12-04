@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>scripts/precision-gates.sh</code> exits <strong>1</strong> on <code>main</code> today. One blocking gate is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> exits <strong>1</strong> on <code>main</code> today. One blocking gate is
 red and it is not any branch's doing.</p>
 <h2>Measured</h2>
 <pre><code>▸ audits-tree raw-float64   (computations/witness_raw_float64_audit.py)
@@ -1234,11 +1234,11 @@ the class the ratchet exists to keep at zero.</p>
 <p>The gate's own output says <em>"check whether the movement is yours or main's
 before claiming it (git log the newly-listed entries)."</em> Done:</p>
 <ul>
-<li>added by <code>cdbdc84af1</code> (2026-08-27), part of the <code>qou-0avp</code> olean-coverage work;</li>
+<li>added by <a href="https://github.com/litlfred/qou/commit/cdbdc84af1"><code>cdbdc84af1</code></a> (2026-08-27), part of the <a href="../qou-0avp/"><code>qou-0avp</code></a> olean-coverage work;</li>
 <li>present on <code>origin/main</code>;</li>
-<li>the branch that found it (<code>claude/bk-crossing-coordination-woiqj3</code>, the <code>1j39</code>
+<li>the branch that found it (<code>claude/bk-crossing-coordination-woiqj3</code>, the <a href="../1j39/"><code>1j39</code></a>
 <ul>
-<li><code>qou-stlw</code> commits) touches <strong>zero</strong> <code>docs/</code> files — its whole diff is under
+<li><a href="../qou-stlw/"><code>qou-stlw</code></a> commits) touches <strong>zero</strong> <code>docs/</code> files — its whole diff is under
 <code>computations/</code> and <code>.beans/</code>.</li>
 </ul>
 </li>
@@ -1249,11 +1249,11 @@ before claiming it (git log the newly-listed entries)."</em> Done:</p>
 producer and serialize with <code>_precision.fmt</code>, then re-run — <strong>not</strong> a baseline
 entry, which the gate explicitly forbids ("Do NOT add the file to the baseline
 to silence this").</p>
-<p>It is left alone because the producer is a <strong>sibling's live area</strong>: <code>qou-0avp</code>
+<p>It is left alone because the producer is a <strong>sibling's live area</strong>: <a href="../qou-0avp/"><code>qou-0avp</code></a>
 commits landed on 2026-08-27 and the audit doc is theirs. Editing another
 agent's in-flight producer to clear a gate on my unrelated PR is how two agents
-collide, and it happened once already today (<code>qou-1brv</code>, where a sibling landed
-the same fix in parallel). Whoever owns <code>qou-0avp</code> should take it; it is a
+collide, and it happened once already today (<a href="../qou-1brv/"><code>qou-1brv</code></a>, where a sibling landed
+the same fix in parallel). Whoever owns <a href="../qou-0avp/"><code>qou-0avp</code></a> should take it; it is a
 two-line change at the producer.</p>
 <h2>Why it matters beyond the number</h2>
 <p>A percentage is exactly the field where float64 looks harmless — <code>2.3</code> is not a
@@ -1261,7 +1261,7 @@ precision-critical quantity, and that is the argument for leaving it. But the
 ratchet's value is that it stays at <strong>zero</strong>: once one "obviously harmless"
 float is allowed through, the next reader has to adjudicate rather than read a
 count. AGENTS.md is explicit that baselines drain and never grow, and the same
-logic makes a permanently-red blocking gate corrosive — see <code>qou-p8lx</code>, which
+logic makes a permanently-red blocking gate corrosive — see <a href="../qou-p8lx/"><code>qou-p8lx</code></a>, which
 records two <em>other</em> blocking staleness gates that policy says cannot be drained.
 This one is different from those: it is cheaply fixable at the producer.</p>
 <hr>
@@ -1291,10 +1291,10 @@ float64 fields 1180 → 1178; dirty witnesses 33 → 32, back to baseline.</p>
 <p>The prose note says <em>"The kernel pass has seen 51 of 2257 QOU modules"</em> while the
 block records <code>modules_scanned: 53</code>. Both round to 2.3 %, so the percentage
 cannot disambiguate them. Left alone rather than guessed at — that is
-<code>qou-0avp</code>'s number to confirm.</p>
+<a href="../qou-0avp/"><code>qou-0avp</code></a>'s number to confirm.</p>
 <hr>
 <h2>Duplicate note 2026-08-28 — a sibling filed this first, and I did not check</h2>
-<p><strong><code>qou-6gdb</code></strong> records the same finding (<em>"raw-float64 in
+<p><strong><a href="../qou-6gdb/"><code>qou-6gdb</code></a></strong> records the same finding (<em>"raw-float64 in
 docs/audits/2026-08-26-kernel-defeq-sample.witness.json (2 coverage pcts) —
 takes the audits-tree ratchet red"</em>), filed <strong>15:50</strong>, before this bean at
 ~18:00. So this one is the duplicate, not theirs.</p>

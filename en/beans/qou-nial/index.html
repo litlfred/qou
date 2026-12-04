@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T13:00:13Z">2026-08-30 13:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:46Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1224,8 +1224,8 @@ details.bb-more > .bb-log-list {
 <p>Owner, 2026-08-30: <em>"go ahead on the p->sigma, n->sigma^-1 identification"</em>.</p>
 <p><strong>The identification is not wrong about protons and neutrons. It is wrong about
 how two charges COMBINE.</strong> One substitution explains every failure on this arc.</p>
-<p>Producer: <code>computations/probes/level3_bond_charge_rule_probe.py</code>, 6/6.
-Lean: <code>QOU/MassTheory/BondChargeRule.lean</code>, sorry-free, generic CommRing.</p>
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/level3_bond_charge_rule_probe.py"><code>computations/probes/level3_bond_charge_rule_probe.py</code></a>, 6/6.
+Lean: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/BondChargeRule.lean"><code>QOU/MassTheory/BondChargeRule.lean</code></a>, sorry-free, generic CommRing.</p>
 <h2>What the corpus assigns</h2>
 <p><code>torus-hopf-stability-proof</code>: <strong>Q(proton) = +1, Q(neutron) = 0.</strong>
 <code>prop:skein-crossing-asymmetry</code>: the per-crossing correction is
@@ -1251,15 +1251,15 @@ is the physical value.</p>
 product rule  SUM_{i&#x3C;j} Q_i * Q_j   = Z(Z-1)/2      QUADRATIC
 </code></pre>
 <ul>
-<li><strong>qou-1pig</strong> <code>f_pp - f_nn = h</code>: <code>sumRule_like_pairs_differ</code> gives <code>2c = h</code>.
+<li><strong><a href="../qou-1pig/">qou-1pig</a></strong> <code>f_pp - f_nn = h</code>: <code>sumRule_like_pairs_differ</code> gives <code>2c = h</code>.
 Under the product rule <code>nn</code> sits ON the <code>pn</code> baseline
 (<code>prodRule_like_pairs_are_strong_baseline</code>), so the STRONG channel becomes
 charge-symmetric and the only charge dependence left is on <code>pp</code> -- which is
 exactly what an electromagnetic term should be.</li>
-<li><strong>qou-dhsn</strong> the A-only Coulomb channel and the <code>2Z</code> strong channel: the
+<li><strong><a href="../qou-dhsn/">qou-dhsn</a></strong> the A-only Coulomb channel and the <code>2Z</code> strong channel: the
 crossing counts are linear in Z <strong>because the bond rule is a sum</strong>.</li>
 <li><strong>CrossingCountAffine</strong>'s degree gap: same fact, and this is its source.</li>
-<li><strong>qou-vudb</strong> the A^0 mirror scaling.</li>
+<li><strong><a href="../qou-vudb/">qou-vudb</a></strong> the A^0 mirror scaling.</li>
 </ul>
 <p><code>no_scaling_of_sumRule_is_prodRule</code> proves no multiple of the sum-rule total is
 the product-rule total, quantifying over the coefficient FIRST.</p>
@@ -1285,10 +1285,10 @@ in the implementation that does not follow from it. Nothing wired -- changing
 <code>interface_factor</code> moves <code>tr_M</code> for every atom with an nn interface, i.e. the
 whole binding table, and Phase 5q's 1e-49 closed-form validation is against the
 current convention.</p>
-<p>Parents: qou-1pig, qou-dhsn, qou-vudb.</p>
+<p>Parents: <a href="../qou-1pig/">qou-1pig</a>, <a href="../qou-dhsn/">qou-dhsn</a>, <a href="../qou-vudb/">qou-vudb</a>.</p>
 <hr>
 <h2>🛑 MEASURED (owner: "go") — the product rule LOSES on the dashboard. Do NOT switch.</h2>
-<p>Producer: <code>computations/probes/bond_rule_dashboard_comparison_probe.py</code>, 5/5.
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bond_rule_dashboard_comparison_probe.py"><code>computations/probes/bond_rule_dashboard_comparison_probe.py</code></a>, 5/5.
 Both rules through the Sec.10a log form on the chain assembly, 12 nuclei
 2H-56Fe, against AME2020.</p>
 <h3>1. The product rule is WORSE on absolute binding</h3>
@@ -1297,7 +1297,7 @@ Both rules through the Sec.10a log form on the chain assembly, 12 nuclei
 <p>Moving <code>f_nn</code> onto the <code>pn</code> baseline <strong>removes</strong> binding from every nucleus
 with an nn bond, and the model is already short. That is a measurable
 regression, not a wash.</p>
-<h3>2. Its A=3 mirror agreement is a coincidence — the same trap as qou-vudb</h3>
+<h3>2. Its A=3 mirror agreement is a coincidence — the same trap as <a href="../qou-vudb/">qou-vudb</a></h3>
 <pre><code>pair      A   observed        SUM (ratio)          PROD (ratio)
 3He/3H    3   -0.76375488   -1.7470732 (2.29x)   -0.78294409 (1.025x)
 7Be/7Li   7   -1.6442398    -1.7470732 (1.06x)   -0.78294409 (0.476x)
@@ -1309,7 +1309,7 @@ splitting has doubled. <strong>Do not quote the 1.025x as a win</strong>: a flat
 crossing a rising curve.</p>
 <h3>3. Both rules are ~3x short on absolute binding for A >= 4</h3>
 <p>Ratios 0.28-0.35 from 4He to 56Fe under either rule. That is the extensivity
-problem (<code>qou-brng</code>) — the chain carries only A-1 bonds — and <strong>no bond-rule
+problem (<a href="../qou-brng/"><code>qou-brng</code></a>) — the chain carries only A-1 bonds — and <strong>no bond-rule
 change can reach it.</strong></p>
 <h2>Recommendation</h2>
 <p><strong>Do not switch <code>interface_factor</code>.</strong> It would trade a measured regression in
@@ -1323,7 +1323,7 @@ that is the thing to attack next.</p>
 product rule structurally; it prices it.</p>
 <hr>
 <h2>🛑 MEASURED (owner: "go") — the product rule LOSES on the dashboard. Do NOT switch.</h2>
-<p>Producer: <code>computations/probes/bond_rule_dashboard_comparison_probe.py</code>, 5/5.
+<p>Producer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/bond_rule_dashboard_comparison_probe.py"><code>computations/probes/bond_rule_dashboard_comparison_probe.py</code></a>, 5/5.
 Both rules through the Sec.10a log form on the chain assembly, 12 nuclei
 2H-56Fe, against AME2020.</p>
 <h3>1. The product rule is WORSE on absolute binding</h3>
@@ -1331,7 +1331,7 @@ Both rules through the Sec.10a log form on the chain assembly, 12 nuclei
 </code></pre>
 <p>Moving <code>f_nn</code> onto the <code>pn</code> baseline REMOVES binding from every nucleus with an
 nn bond, and the model is already short. A measurable regression, not a wash.</p>
-<h3>2. Its A=3 mirror agreement is a coincidence — the same trap as qou-vudb</h3>
+<h3>2. Its A=3 mirror agreement is a coincidence — the same trap as <a href="../qou-vudb/">qou-vudb</a></h3>
 <pre><code>pair      A   observed        SUM (ratio)          PROD (ratio)
 3He/3H    3   -0.76375488   -1.7470732 (2.29x)   -0.78294409 (1.025x)
 7Be/7Li   7   -1.6442398    -1.7470732 (1.06x)   -0.78294409 (0.476x)
@@ -1342,7 +1342,7 @@ like the sum rule. IDENTICAL at A=3 and A=7 while the observed splitting has
 doubled. Do not quote the 1.025x as a win: a flat line crossing a rising curve.</p>
 <h3>3. Both rules are ~3x short on absolute binding for A >= 4</h3>
 <p>Ratios 0.28-0.35 from 4He to 56Fe under either rule. That is the extensivity
-problem (qou-brng) — the chain carries only A-1 bonds — and NO bond-rule change
+problem (<a href="../qou-brng/">qou-brng</a>) — the chain carries only A-1 bonds — and NO bond-rule change
 can reach it.</p>
 <h2>Recommendation</h2>
 <p>DO NOT switch <code>interface_factor</code>. It would trade a measured regression in
@@ -1355,7 +1355,7 @@ what to attack next.</p>
 <p>Scope-(a): a measurement under ONE assembly (the chain). It does not refute the
 product rule structurally; it prices it.</p>
 <h2>2026-09-05 — confirmed, and it is combinatorial before it is algebraic</h2>
-<p><code>computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py"><code>computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py</code></a>
 (8/8, 2548 nuclides). The sum-vs-product diagnosis is right, and it has a
 shorter statement that needs no letters at all:</p>
 <p><strong>A path has <code>Z-1</code> proton-proton edges. There are <code>Z(Z-1)/2</code> proton pairs.</strong>
@@ -1366,7 +1366,7 @@ letters and no scale factor produces a <code>Z^2</code> term out of <code>Z-1</c
 cannot be repaired inside the chain — the <em>edge set</em> has to change.</p>
 <p><strong>The surface term is the same defect.</strong> A path's interior degree is the
 constant 2, so its endpoint deficit is <code>A</code>-independent: there is no <code>A^(2/3)</code>
-in it at any <code>A</code>, for the same reason. <code>qou-3wvl</code>'s alpha-cluster ratio law
+in it at any <code>A</code>, for the same reason. <a href="../qou-3wvl/"><code>qou-3wvl</code></a>'s alpha-cluster ratio law
 (~2 % for n&#x3C;=2, drifting +13 % by 16O) is that seen from the cluster side.
 So Coulomb and surface are ONE defect: a 1-D chain standing in for a
 saturating 3-D packing.</p>
@@ -1377,7 +1377,7 @@ surface 154 %, <strong>Coulomb 67 %</strong> — a ranking of 3 : 1.8 : 1, not 1
 with joint <code>R^2 = 0.927</code>. Marginal correlations cannot separate collinear
 shapes, and heavy nuclei have large <code>Z</code>, large <code>N-Z</code> and large <code>A</code> together.
 That reading is retracted.</p>
-<h2>2026-09-05 (later) — generalised and CLOSED as a route: <code>qou-556v</code></h2>
+<h2>2026-09-05 (later) — generalised and CLOSED as a route: <a href="../qou-556v/"><code>qou-556v</code></a></h2>
 <p>The chain result above turns only on the chain's DEGREE, so it generalises to
 every edge set the corpus has: by the degree-sum formula a graph with max degree
 <code>d</code> covers at most <code>d/(Z-1)</code> of the proton pairs — 2.47 % (chain), 6.17 %
@@ -1389,11 +1389,11 @@ instantiated in <code>qbeta_bounded_degree_cannot_carry_coulomb_probe.py</code> 
 inside the bond graph.</strong> The only remaining door is a <code>Z</code>-dependent per-bond
 energy: reproducing the SEMF term needs <code>eps(Z) >= 2 a_C (Z-1)/(d A^(1/3))</code>,
 which spans 21.7x from 4He to 208Pb. That is a different form of law, not a
-re-tuning of the letters. Tracking there: <code>qou-556v</code>.</p>
-<h2>Progress Update (Round 65 — PR #8267)</h2>
+re-tuning of the letters. Tracking there: <a href="../qou-556v/"><code>qou-556v</code></a>.</p>
+<h2>Progress Update (Round 65 — <a href="https://github.com/litlfred/qou/pull/8267">PR #8267</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8267"><code>litlfred/qou#8267</code></a> (branch <code>feat/round65-radical-branching-bond-habiro-cusp-43c1</code>, Commit 1 <code>20143712c434683951cbe6f568953fd4a98454bc</code>, Commit 2 / Head <code>1ee46ede72413597113d706dd733554a25e327d5</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8267"><code>litlfred/qou#8267</code></a> (branch <code>feat/round65-radical-branching-bond-habiro-cusp-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/20143712c434683951cbe6f568953fd4a98454bc"><code>20143712c434683951cbe6f568953fd4a98454bc</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/1ee46ede72413597113d706dd733554a25e327d5"><code>1ee46ede72413597113d706dd733554a25e327d5</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/MassTheory/BondChargeRule.lean (</code>sumRule_sub_prodRule_and_total_deficit<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/radical_branching_bond_habiro_cusp_probe.py</code> (<code>scriptHash: 949a90321cd5</code>) + <code>test/results/witnesses/radical-branching-bond-habiro-cusp.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T19:45:00Z">2026-08-09 19:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:00:00Z">2026-11-28 22:00 UTC</time></td></tr>
     </tbody></table>
@@ -1239,7 +1239,7 @@ by <code>integral_hasDerivAt_right</code>. Since <code>Λ(t) = Cl₂(2t)/2</code
 <code>Λ′(t) = −log(2 sin t)</code> by the chain rule, and then
 <code>Λ″(t) = −cos t / sin t = −cot t</code> by one more differentiation — Mathlib has
 <code>Real.hasDerivAt_log</code> and <code>Real.hasDerivAt_sin</code>, so this is short.</p>
-<p>Why it matters: bean <code>rvnc</code> proved the <em>algebraic</em> half of Rivin concavity
+<p>Why it matters: bean <a href="../rvnc/"><code>rvnc</code></a> proved the <em>algebraic</em> half of Rivin concavity
 (<code>cot_quadratic_pos</code>, sorry-free — the Hessian quadratic form is positive on the
 tangent space). Without <code>Λ″ = −cot</code> that is a fact about a quadratic form
 <em>asserted</em> to be the Hessian rather than <em>proved</em> to be. This closes it.</p>
@@ -1254,19 +1254,19 @@ out by the gluing equations. Check what <code>Mathlib.Analysis.Convex.*</code> o
 "negative-definite Hessian on the tangent space of an affine constraint ⟹ strictly
 concave on that slice" before writing anything; this may be assemblable rather
 than new.</p>
-<p>Note the boundary behaviour found in <code>rvnc</code>: strict positivity of the Hessian form
+<p>Note the boundary behaviour found in <a href="../rvnc/"><code>rvnc</code></a>: strict positivity of the Hessian form
 is <strong>pointwise on the open simplex and not uniform</strong> — the normalised minimum over
 300k samples degenerates as <code>α → π</code>. Any Mathlib-shaped lemma wanting a uniform
 modulus will not apply.</p>
-<h2>Gap 4 — <code>SurrealField ℝ*</code> / nonstandard transfer (see bean <code>hypr</code>)</h2>
+<h2>Gap 4 — <code>SurrealField ℝ*</code> / nonstandard transfer (see bean <a href="../hypr/"><code>hypr</code></a>)</h2>
 <p>Not missing from Mathlib so much as un-wired: <code>Hyperreal</code> exists with <code>IsSt</code>, <code>st</code>,
 <code>Infinitesimal</code>, and <code>ℝ*</code> already instances <code>Field</code>/<code>LinearOrder</code>/
 <code>IsStrictOrderedRing</code>. What Mathlib lacks is the <em>working</em> NSA toolkit — there is
 no "for all infinite hypernaturals" transfer, and <code>IsSt (ofSeq f) r</code> only gives
 convergence along <code>hyperfilter ℕ ≤ atTop</code>, strictly weaker than <code>atTop</code>, converse
 false. So this cannot replace an ε–δ whose goal is <code>Tendsto … atTop</code>. Scope
-accordingly; see <code>hypr</code>.</p>
-<h2>Gap 5 — oscillatory asymptotics (only if bean <code>thmb</code> route C is taken)</h2>
+accordingly; see <a href="../hypr/"><code>hypr</code></a>.</p>
+<h2>Gap 5 — oscillatory asymptotics (only if bean <a href="../thmb/"><code>thmb</code></a> route C is taken)</h2>
 <p>Formalising Ohtsuki §3–§5 needs saddle-point/stationary-phase with error control
 and Poisson summation. Mathlib has neither in usable form. This is the expensive
 one and should not be started before Gaps 1–3.</p>
@@ -1286,7 +1286,7 @@ an equation against those, only write a false or vacuous one. That is a
 <p>Precedent confirming this is the real trap: <code>FigureEightVolumeLiterature.lean</code>
 records that the 4₁ volume conjecture was unstateable while <code>VOL_4_1</code> was "a
 truncated rational decimal ≈ 1e-30 away from <code>2·Cl₂(π/3)</code>, <strong>making the statement
-literally false</strong>" (<code>qou-yf47</code>).</p>
+literally false</strong>" (<a href="../qou-yf47/"><code>qou-yf47</code></a>).</p>
 <p><strong>Partly closed 2026-08-09</strong>: <code>QOU/MathlibExt/IdealTriangulation.lean</code>,
 sorry-free, standard axioms, build exit 0 / 3252 jobs:</p>
 <ul>
@@ -1342,7 +1342,7 @@ that would need the actual SnapPy combinatorics (<code>qou-m015</code>).</p>
 <hr>
 <h2>Gap 4 (added 2026-08-30) — Mathlib has NO method of steepest descent, and that is what blocks upgrading the literature-cited VC instances</h2>
 <p>Owner asked: upgrade the literature-cited volume-conjecture instances (5₂, 6₁,
-6₂, 6₃ — see bean <code>qou-ckbv</code>) from <em>asserted</em> to <em>Lean-derived</em>. Surveyed
+6₂, 6₃ — see bean <a href="../qou-ckbv/"><code>qou-ckbv</code></a>) from <em>asserted</em> to <em>Lean-derived</em>. Surveyed
 against the vendored Mathlib on this date, that is blocked on a missing
 <strong>analysis</strong> theory, not on knot theory and not on effort.</p>
 <h3>Why the corpus's own proof route cannot reach them</h3>
@@ -1434,7 +1434,7 @@ different kind of contribution.</p>
 <code>QOU/Archimedean/FiveTwoOhtsukiBridge.lean</code>. The headline: <strong>the volume half
 separates from the analytic half, and only the analytic half needs the missing
 Mathlib.</strong></p>
-<p>Ohtsuki's Theorem 1.1 (extracted verbatim from <code>library/ki52</code>, §1) is</p>
+<p>Ohtsuki's Theorem 1.1 (extracted verbatim from <a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a>, §1) is</p>
 <pre><code>⟨5₂⟩_N = e^{Nζ}·N^{3/2}·ω·(1 + Σᵢ κᵢ(2πi/N)ⁱ + O(N^{-d-1}))
 </code></pre>
 <p>with <code>y₀</code> the positive-imaginary root of <code>(y−1)³ = y</code>, <code>x₀ = 1 − 1/y₀</code>, and</p>
@@ -1505,7 +1505,7 @@ in the file says so.</li>
 </ul>
 <h3>Honest state of the new file</h3>
 <p>Three <code>sorry</code>s, each with a written strategy, and <strong>not type-checked</strong> — same
-container limitation as <code>qou-9ilw</code> (no Mathlib oleans; toolchain ships no
+container limitation as <a href="../qou-9ilw/"><code>qou-9ilw</code></a> (no Mathlib oleans; toolchain ships no
 <code>libLean.a</code> so <code>lake exe cache get</code> cannot be built). The <code>Li₂</code> is taken as a
 <em>parameter with hypotheses</em> rather than constructed, so the statement does not
 depend on which polylogarithm the corpus or Mathlib eventually supplies —
@@ -1562,7 +1562,7 @@ condition with <code>linarith</code> on a <strong>ℂ</strong>-valued hypothesis
 work over ℂ. Rewritten to rewrite <code>1 − 1/z</code> as <code>(z−1)/z</code> first so <code>field_simp</code>
 has both non-vanishing facts in hand.</p>
 <h2>Gap 4, third follow-through — the axiom shrank again, and not via Mathlib</h2>
-<p>Read Ohtsuki's Theorem 1.1 out of <code>library/ki52</code> instead of paraphrasing it,
+<p>Read Ohtsuki's Theorem 1.1 out of <a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a> instead of paraphrasing it,
 and a second hypothesis turned into a proof. He does not leave the prefactor
 as an unknown constant:</p>
 <pre><code>ω = e^{√−1 π/4}·((y₀−1)/(2y₀+1))^{1/2}      so      ω² = √−1·(y₀−1)/(2y₀+1)
@@ -1585,7 +1585,7 @@ what it costs to state it at the smallest surface and derive the rest.</strong> 
 survey stands; its scope was overstated.</p>
 <p>Two guards recorded while doing this, both from the ingest agents:</p>
 <ul>
-<li><code>library/ki52</code>'s extracted section text <strong>drops <code>π</code></strong> (it renders as a glyph
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a>'s extracted section text <strong>drops <code>π</code></strong> (it renders as a glyph
 the extractor discards), so the definition of <code>ζ</code> reads <code>1/2√−1</code> there. With
 the <code>π</code> missing every constant is off by a factor of π — I hit exactly this
 and only caught it because <code>2π·Im ζ</code> matched Chern–Simons to 26 digits while
@@ -1593,7 +1593,7 @@ and only caught it because <code>2π·Im ζ</code> matched Chern–Simons to 26 
 them numerically before trusting a section file.</li>
 <li>Ohtsuki–Takata and Garoufalidis–Yoon prove <code>1-loop = torsion</code> for two-bridge
 knots <strong>unconditionally</strong>, which covers <code>8₁₁ = b(27,10)</code>. That is a statement
-about <code>ω</code>, not <code>ζ</code>, and does <strong>not</strong> give the VC. See <code>qou-b5h9</code>.</li>
+about <code>ω</code>, not <code>ζ</code>, and does <strong>not</strong> give the VC. See <a href="../qou-b5h9/"><code>qou-b5h9</code></a>.</li>
 </ul>
 <p>Transcription checked at 120 dps against a root polished to residual 1.9e-121:
 <code>y₀</code>, <code>ζ</code>, <code>ω</code> and <code>κ₁</code> all reproduce Ohtsuki's printed digits, and three
@@ -1603,14 +1603,14 @@ independent routes to <code>Vol(5₂)</code> agree to 121 digits.</p>
 all <code>#print axioms</code>-clean (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only).</p>
 <p><strong>The gap, measured rather than asserted.</strong> This container has a working Lean
 setup — 7268 Mathlib oleans plus 1926 QOU oleans restored from the
-<code>lake-cache/qou-v4-24-0</code> orphan branch, driven by <code>scripts/lean-direct-cone.sh</code>
-— and a Mathlib source checkout at the pinned rev <code>f897ebcf</code>. So the survey
+<code>lake-cache/qou-v4-24-0</code> orphan branch, driven by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a>
+— and a Mathlib source checkout at the pinned rev <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>. So the survey
 below is grep over the actual pinned source:</p>
 <table>
 <thead>
 <tr>
 <th>wanted</th>
-<th>in Mathlib at <code>f897ebcf</code>?</th>
+<th>in Mathlib at <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>?</th>
 </tr>
 </thead>
 <tbody>
@@ -1689,7 +1689,7 @@ already has them, so this is a contribution, not a blocker) → Gap 4 → Gap 5.
 All five new <code>MathlibExt</code> lemmas are written to be upstreamable unchanged.</p>
 <h2>Gap 5 — first bricks landed, and part (C) is proved (2026-08-30)</h2>
 <p>Not the whole gap. Steepest descent and stationary phase are still absent from Mathlib
-(<code>grep -ril "steepest descent\|stationary phase\|Laplace"</code> over <code>f897ebcf</code>: nothing),
+(<code>grep -ril "steepest descent\|stationary phase\|Laplace"</code> over <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>: nothing),
 and nothing here produces an asymptotic expansion. What is done is the part that does
 <strong>not</strong> need them, isolated so the cost of the part that does is visible.</p>
 <p><strong><code>QOU/MathlibExt/ExponentialGrowthRate.lean</code></strong> — <em>a sub-exponential factor cannot
@@ -1739,7 +1739,7 @@ per-knot <code>VolDensity(K, q₀)</code> wire-up, "64 of 65 atom-touching scrip
 <ul>
 <li><strong>Absolute mass is EXCISED</strong> — owner ruling 2026-08-11, "NO ABSOLUTE MASS — excise
 the notion". There is no absolute-mass magnitude for a wire-up to move.</li>
-<li><strong>The swap makes it worse.</strong> <code>computations/canonical_mass.py</code> records <code>per_block</code>
+<li><strong>The swap makes it worse.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> records <code>per_block</code>
 → <strong>406 MeV (−57 %)</strong> against λ_A's 966 (+2.96 %, itself a fit), because both apply
 <code>1/ℏ_q²</code> to the wrong (Borromean) volume. <code>per_block</code> is binding-ratios-only by the
 2026-06-24 ruling; absolute mass routes through the <code>canonical_mass</code> facade.</li>
@@ -1748,26 +1748,26 @@ the notion". There is no absolute-mass magnitude for a wire-up to move.</li>
 <p>And the count is not live: measured 2026-08-31, <code>vol_density_borromean</code> appears in
 <strong>8</strong> files, of which two are probes, two are <code>_li_2_q_util</code> plus its vendored mirror,
 and the <code>mass_table_comprehensive.py</code> hit is a <em>reporting field</em>, not a mass
-computation. Bean <code>0voz</code> (the migration) is completed; milestone <code>4f2d</code> closed and
-re-verified in PR #4822.</p>
-<p><strong>How I got it wrong is the reusable part.</strong> <code>docs/canonical-derivation-cheat-sheet.md</code>
+computation. Bean <a href="../0voz/"><code>0voz</code></a> (the migration) is completed; milestone <a href="../4f2d/"><code>4f2d</code></a> closed and
+re-verified in <a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a>.</p>
+<p><strong>How I got it wrong is the reusable part.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-derivation-cheat-sheet.md"><code>docs/canonical-derivation-cheat-sheet.md</code></a>
 is the PRIMARY coordination document and it <strong>contradicts itself</strong>: its §5 backlog row 1
 and manager view still present the +2.89 % budget as a live gap to close, while its
 step-9a row already says the same figure is a refuted fit artifact and its item 1 of the
 queue already says "binding-side only". I read the stale half. Both halves are now
 banner-marked — the doc had the correction in it and the correction was not where a
 reader looking for open work would land. The binding scale rides on the VC for <strong>8₁₁</strong>, which stays open (see
-<code>qou-b5h9</code>); <code>5₂</code> is not in that chain. So: conditionality stated more sharply, numbers
+<a href="../qou-b5h9/"><code>qou-b5h9</code></a>); <code>5₂</code> is not in that chain. So: conditionality stated more sharply, numbers
 unmoved.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 1 (<code>487a37fa</code>)</li>
+<li><strong>Holder:</strong> Sibling 1 (<a href="https://github.com/litlfred/qou/commit/487a37fa"><code>487a37fa</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws1-precision</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-mlgp-rivin-affine-concavity-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10176 (<code>RivinAffineSliceStrictConcavity.lean</code>) (<code>9699ebd4b6b780eff08faa680c535d46036082a3</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10176">PR #10176</a> (<code>RivinAffineSliceStrictConcavity.lean</code>) (<a href="https://github.com/litlfred/qou/commit/9699ebd4b6b780eff08faa680c535d46036082a3"><code>9699ebd4b6b780eff08faa680c535d46036082a3</code></a>).</li>
 </ul>
 
 

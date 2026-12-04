@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T08:02:15Z">2026-09-14 08:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1237,7 +1237,7 @@ factor".</p>
 with AME — its entire result — holds only in the superseded ordering. Under the
 ordering ruled canonical on 2026-09-05 it is -75.2 %.</p>
 <h2>This is the second of two, and I have only examined two</h2>
-<p>Working the <code>qou-t29k</code> drain I looked at exactly two sites in enough depth to
+<p>Working the <a href="../qou-t29k/"><code>qou-t29k</code></a> drain I looked at exactly two sites in enough depth to
 know what they report, and <strong>both</strong> turned out to have frame-conditional
 agreement with experiment:</p>
 <table>
@@ -1251,7 +1251,7 @@ agreement with experiment:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>b_pred_mirror_slope_closed_form</code> (<code>qou-u8ji</code>)</td>
+<td><code>b_pred_mirror_slope_closed_form</code> (<a href="../qou-u8ji/"><code>qou-u8ji</code></a>)</td>
 <td>ratio <code>tau_p/tau_n</code></td>
 <td>plateau 1.4223 vs measured 1.372</td>
 <td>2.6936, +96 %</td>
@@ -1267,14 +1267,14 @@ agreement with experiment:</p>
 <p>Two for two is a pattern worth naming, but it is <strong>not</strong> a corpus-wide result
 and I am not claiming one: fourteen unguarded sites remain unexamined, and the
 two I picked were the two that looked most likely to be interesting. What it
-does establish is that the <code>qou-t29k</code> drain cannot be run as code hygiene.</p>
+does establish is that the <a href="../qou-t29k/"><code>qou-t29k</code></a> drain cannot be run as code hygiene.</p>
 <h2>Which quantities are actually invariant</h2>
 <p><code>nucleon_word_letters</code> documents invariance for <code>tr_M(W_atom)/tr_M(W_free)</code> —
 ONE nucleus over its OWN free word, where connected-sum multiplicativity makes
 letter order inside a summand irrelevant. That covers <code>L</code> and the three bond
 constants. It does <strong>not</strong> cover:</p>
 <ul>
-<li><code>tau_p / tau_n</code> — two DIFFERENT nucleons (<code>qou-u8ji</code>);</li>
+<li><code>tau_p / tau_n</code> — two DIFFERENT nucleons (<a href="../qou-u8ji/"><code>qou-u8ji</code></a>);</li>
 <li><code>tr_vac - tr_b</code> — a DIFFERENCE, which carries the absolute scale (here);</li>
 <li>any absolute trace.</li>
 </ul>
@@ -1286,19 +1286,19 @@ reading each site rather than by re-running it.</p>
 the grouped ordering; a colour-BLIND <code>-h/2</code> p-n crossing where the canonical
 convention is <code>bring_color_weighted</code> (owner ruling 2026-08-15); and
 <code>float(c), float(d)</code> casts inside a 50-dps computation. Only the first is
-<code>qou-t29k</code>'s subject.</p>
+<a href="../qou-t29k/"><code>qou-t29k</code></a>'s subject.</p>
 <h2>Not switched</h2>
-<p>Same reasoning as <code>qou-u8ji</code>: choosing the ordering that reproduces AME would
+<p>Same reasoning as <a href="../qou-u8ji/"><code>qou-u8ji</code></a>: choosing the ordering that reproduces AME would
 be selection against the target, and the 2026-09-05 ruling was made on
 structural grounds. Left as committed and excluded from the drain.</p>
-<h2>Progress Update (PR #8197 — <code>status: in-progress</code>)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4 module(s) (<code>QOU/MassTheory/BorromeanShadowCycleMerge.lean</code>, <code>QOU/MassTheory/SecondOrderContentCancellation.lean</code>, <code>QOU/Hecke/DeltaLongEMinusOrderingSplit.lean</code>, <code>QOU/MassTheory/LoopValueNormaliserAndFrameDiff.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> + exact rational probe <code>computations/probes/borromean_shadow_c2_deltal_loop_frame_probe.py</code> and 2-commit stamped witness <code>computations/probes/borromean-shadow-c2-deltal-loop-frame-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8197">PR #8197</a> (<code>ready: 4a2ed9a21b68b7d23b2e693b68f472d7dcf102a6</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8197">#8197</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

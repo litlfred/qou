@@ -1215,10 +1215,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follow-up to qou-jtbo (resolved). <code>pyhecke.gram.h</code> is the float64 path and is
+<p>Follow-up to <a href="../qou-jtbo/">qou-jtbo</a> (resolved). <code>pyhecke.gram.h</code> is the float64 path and is
 off from q0 - 1/q0 by 5.0e-17; <code>gram.h_mp(dps=50)</code> is the exact counterpart and
 already exists.</p>
-<p>qou-jtbo migrated the one consumer that emits no witness
+<p><a href="../qou-jtbo/">qou-jtbo</a> migrated the one consumer that emits no witness
 (<code>framing_derivation_attempt_probe.py</code>) and documented the entry point. These
 four remain on the float:</p>
 <table>
@@ -1230,19 +1230,19 @@ four remain on the float:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/all_nuclides_sdp_admissibility.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/all_nuclides_sdp_admissibility.py"><code>computations/all_nuclides_sdp_admissibility.py</code></a></td>
 <td>4</td>
 </tr>
 <tr>
-<td><code>computations/probes/h6_deuteron_free_word_chi_lambda_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/h6_deuteron_free_word_chi_lambda_probe.py"><code>computations/probes/h6_deuteron_free_word_chi_lambda_probe.py</code></a></td>
 <td>3</td>
 </tr>
 <tr>
-<td><code>computations/probes/qbeta_lorentzian_gram_offset_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_lorentzian_gram_offset_probe.py"><code>computations/probes/qbeta_lorentzian_gram_offset_probe.py</code></a></td>
 <td>3</td>
 </tr>
 <tr>
-<td><code>computations/mass_at_3A_proper.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a></td>
 <td>1</td>
 </tr>
 </tbody>
@@ -1259,7 +1259,7 @@ the binding witnesses re-checked.</p>
 (1e-15) target, so this is a provenance/discipline fix rather than an accuracy
 one — but the witnesses will still differ textually and must be regenerated
 rather than left stale.</p>
-<p><strong>Run <code>scripts/precision-gates.sh</code> (full, not --changed) after each.</strong> Note
+<p><strong>Run <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (full, not --changed) after each.</strong> Note
 <code>--changed</code> keys on working-tree changes and reports 'skipped' on a clean tree,
 which reads like a pass and is not one.</p>
 <h2>2026-08-18 — RESOLVED, and 3 of the 4 listed consumers needed nothing</h2>
@@ -1313,7 +1313,7 @@ with numpy. The witness then serialised a 50-digit substrate beside a float64
 payload, which is the exact failure the directive names.</p>
 <p>Two further leaks were live on the same path: <code>float(v)</code> on every Wenzl y_lambda,
 and <code>0.0</code> trace seeds.</p>
-<p>Fixed properly by new module <code>computations/hoefsmit_mpmath.py</code> (BlockCacheMP with
+<p>Fixed properly by new module <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hoefsmit_mpmath.py"><code>computations/hoefsmit_mpmath.py</code></a> (BlockCacheMP with
 mp.sqrt and a precision-scaled threshold, seminormal_matrices_mp,
 chi_lambda_of_word_mp), same SYT ordering as the cached builder. The float64 path
 still runs as a MEASURED cross-check: max relative gap on chi_bound = 8.71e-15,

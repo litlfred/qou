@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:13:57Z">2026-08-21 15:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T14:00:00Z">2026-11-15 14:00 UTC</time></td></tr>
     </tbody></table>
@@ -1221,13 +1221,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p><code>computations/DERIVATION-STATUS.md</code> carried, in three places, that the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/DERIVATION-STATUS.md"><code>computations/DERIVATION-STATUS.md</code></a> carried, in three places, that the
 fine-structure residual was <em>"resolved at 6.7 ppb … no further derivation
 required"</em>. The form it cited —
 <code>1/α = 45[3]_q(1 + δ_CS + 8q δ_CS²)</code>, <code>δ_CS = ℏ_q⁴[5]_q</code> — is <strong>ruled out
 structurally</strong> by <code>archimedean-functor-uniqueness-context</code> as "a legacy
 PSLQ-empirical conjecture" requiring "arbitrary integer ratios … from a
-non-pentagon source". Corrected in PR #5361.</p>
+non-pentagon source". Corrected in <a href="https://github.com/litlfred/qou/pull/5361">PR #5361</a>.</p>
 <h2>State, measured (proton pin, CODATA-2022)</h2>
 <table>
 <thead>
@@ -1262,7 +1262,7 @@ non-pentagon source". Corrected in PR #5361.</p>
 </table>
 <p>Reproduce: <code>python3 computations/alpha/alpha_em_form_comparison_probe.py</code>.</p>
 <h2>What is actually open</h2>
-<p>The best <em>derived</em> α⁻¹ is <strong>−468 ppb</strong>, and <code>pyhecke/constants.py</code> argues that
+<p>The best <em>derived</em> α⁻¹ is <strong>−468 ppb</strong>, and <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/constants.py"><code>pyhecke/constants.py</code></a> argues that
 residual is <strong>structural</strong>: the CS tower is geometric with ratio
 <code>c₁κ ≈ 2.7e-3</code> and sums in closed form, so no further orders can close it.
 Closing this needs a <em>new mechanism</em>, not more orders of the existing one.</p>
@@ -1317,9 +1317,9 @@ multiplicatively.</p>
 <h2>Live content is NOT over-claiming — scope note</h2>
 <p>Checked, because the correction above could be read as broader than it is.
 <code>em-coupling-chern-simons</code> says κ "was never closed";
-<code>docs/observable-sector-tracker.md</code> records α_EM as
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/observable-sector-tracker.md"><code>docs/observable-sector-tracker.md</code></a> records α_EM as
 <strong>"PARTIAL … derived form OPEN"</strong>. The false <em>"resolved at 6.7 ppb"</em> lived
-only in <code>computations/DERIVATION-STATUS.md</code>. The paper content was right.</p>
+only in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/DERIVATION-STATUS.md"><code>computations/DERIVATION-STATUS.md</code></a>. The paper content was right.</p>
 <h2>Next, needing approval (paper content)</h2>
 <p><code>em-coupling-chern-simons.md</code> and <code>em-coupling-projection-table1-data.md</code>
 quote <code>137.035944</code> / <code>399 ppb</code> / <code>CODATA 2018</code>. Those are the truncated,
@@ -1332,7 +1332,7 @@ numbers inside a proposition, so it is not an idle-pass fix.</p>
 <code>137.0359351</code> / −468 ppb / CODATA-2022, and <code>DERIVATION-STATUS.md</code> line 314 marks
 ALPHA-2 OPEN at −468 ppb. The bean's task (correct the stale 399 ppb / CODATA-2018
 figures) is done. The open gap itself (no derived 1/α within target) is NOT closed;
-it stays tracked in <code>qou-gwio</code>. Closed on owner instruction (decision card, 2026-11-15).</p>
+it stays tracked in <a href="../qou-gwio/"><code>qou-gwio</code></a>. Closed on owner instruction (decision card, 2026-11-15).</p>
 
 
 </section>

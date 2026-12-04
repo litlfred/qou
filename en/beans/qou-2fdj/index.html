@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T00:42:34Z">2026-07-19 00:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:45Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,18 +1221,18 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Refined scope (scoping agent, 2026-07-19) — UNOWNED, best-fit</h2>
-<p>The whole Δ_λ growth bound reduces (via merged #3959 D-reduction → #3939) to ONE open sorry:
+<p>The whole Δ_λ growth bound reduces (via merged <a href="https://github.com/litlfred/qou/issues/3959">#3959</a> D-reduction → <a href="https://github.com/litlfred/qou/issues/3939">#3939</a>) to ONE open sorry:
 <code>QOU/BraidsAndKnots/YoungDiagramKernel.lean:69  covariance_kernel_conjecture (k) : kernelValue k ≤ 0 := sorry</code>
 Equivalent: T₃ = Σ_{λ⊢k} (f^λ)² χ^λ(3-cycle) ≤ 0  ⇔  Cov_Planch(f^λ,R₄) ≤ 0  ⇔  Σ_{λ⊢k}(f^λ)³(Σ_□c(□)²−C(k,2)) ≤ 0.
 <code>DeltaLambdaDReduction.lean::D_of_T3_nonpos</code> is sorry-free (chain from T₃≤0 to growth bound done).
 Positive control kernelValue 3,4,5 = −4,−16,−320; numeric k≤40.
 Bounded first commit: formalize Kerov reduction Σ̂₃(λ)=R₄(λ)+R₂(λ) + E_Planch[R₄]=−k as sorry-free lemmas over existing List ℕ machinery (contentSq/hookProd/sytDim). Then two-extreme-shapes SOS split (row/col each +1; balanced bulk C₂&#x3C;C(k,2) dominates negative).
 CAVEAT: full ∀k is research-grade (Biane–Śniady/Kerov CLT) — do NOT promise the whole sorry.
-Non-dup: no open PR touches the character-sum kernel (#3808 envelope, #3802 PSD, #4006 icosahedral-m are different objects). Branch: claude/deltalambda-covariance-kernel-sos-2026-07-19.</p>
-<h2>Progress Update (Round 66 — PR #8274)</h2>
+Non-dup: no open PR touches the character-sum kernel (<a href="https://github.com/litlfred/qou/issues/3808">#3808</a> envelope, <a href="https://github.com/litlfred/qou/issues/3802">#3802</a> PSD, <a href="https://github.com/litlfred/qou/issues/4006">#4006</a> icosahedral-m are different objects). Branch: claude/deltalambda-covariance-kernel-sos-2026-07-19.</p>
+<h2>Progress Update (Round 66 — <a href="https://github.com/litlfred/qou/pull/8274">PR #8274</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code>, Commit 2 / Head <code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8274"><code>litlfred/qou#8274</code></a> (branch <code>feat/round66-young-alien-lp-dt-spectral-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/efa6ab9e44128d259563d9e6208d6ab9d32edd74"><code>efa6ab9e44128d259563d9e6208d6ab9d32edd74</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/5423d4a1b0e6c19be96012412c48bd64329fdf2c"><code>5423d4a1b0e6c19be96012412c48bd64329fdf2c</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/YoungDiagramKernel.lean (</code>five_mul_M6_eq_seven_mul_threeM4<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/young_kernel_alien_lp_dt_spectral_probe.py</code> (<code>scriptHash: 68202cff458f</code>) + <code>test/results/witnesses/young-kernel-alien-lp-dt-spectral.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

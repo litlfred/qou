@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T11:02:55Z">2026-08-09 11:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,12 +1222,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Branch: claude/anchor-followups-2026-08-08.</p>
 <h2>I WAS WRONG. Retracting a claim I made twice today.</h2>
-<p>I wrote, in qou-usft and in the coulomb_energy.py docstring, that "the framework
+<p>I wrote, in <a href="../qou-usft/">qou-usft</a> and in the coulomb_energy.py docstring, that "the framework
 has never constructed a position-space geometry at all -- everything it has is
 trace-space or hyperbolic-volume", and concluded that r0, A^(1/3) and the 3/5
 shape factor have NO derived counterpart to wire in. The owner said that was
 wrong and pointed at a computational Planck length. They are right.</p>
-<p><code>folio/quantum-observable-universe/information-theory/discrete-planck-step.md:35</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/discrete-planck-step.md#L35"><code>folio/quantum-observable-universe/information-theory/discrete-planck-step.md:35</code></a></p>
 <pre><code>One Planck length of flow. After one Planck step, the Reeb flow displaces a
 state by exactly one Planck length:
 
@@ -1235,14 +1235,14 @@ state by exactly one Planck length:
 
 "The Planck length identically evaluates to 1 over any field."
 </code></pre>
-<p>Also <code>fluid-dynamics/p5-counterexample.md:4</code>: "The separation d is measured in
+<p>Also <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/p5-counterexample.md#L4"><code>fluid-dynamics/p5-counterexample.md:4</code></a>: "The separation d is measured in
 units of the Planck length ell_q = (q-1)/q."</p>
 <p>So the framework HAS a length, and more than that it has a notion of DISTANCE:
 <strong>distance in spacetime is computational</strong> -- it is a COUNT of Reeb/Planck
 steps, with ell_P == 1 by construction and "no sub-step resolution"
 (discrete-planck-step.md:33). Distance is integer-valued, not a real number.</p>
 <h2>Why this matters, and it reframes the whole EM line</h2>
-<p>qou-usft concluded the Coulomb work was blocked because no position-space object
+<p><a href="../qou-usft/">qou-usft</a> concluded the Coulomb work was blocked because no position-space object
 exists. That conclusion is WRONG as stated. What is actually true is narrower
 and more useful:</p>
 <ul>
@@ -1253,7 +1253,7 @@ a unit-system datum, not as a fit parameter on q", fixing ell_P, m_P, t_P
 onto metres;</li>
 <li>so the charge "density" is a distribution over a DISCRETE step lattice, not
 a continuous rho(r). The uniform-ball / Gaussian / exponential shape factors
-computed in qou-usft are all CONTINUUM objects and may all be the wrong
+computed in <a href="../qou-usft/">qou-usft</a> are all CONTINUUM objects and may all be the wrong
 class of answer.</li>
 </ul>
 <p>That last point is the live one. The 7.3 % shape spread I measured was across
@@ -1269,7 +1269,7 @@ construction recovers a METRIC (not just a length unit), which is what a real
 rho(r) would need.</p>
 <h2>Corrections owed elsewhere</h2>
 <ul>
-<li>qou-usft "STEP 4" section and its "WHAT WOULD ACTUALLY UNBLOCK THIS" -- the
+<li><a href="../qou-usft/">qou-usft</a> "STEP 4" section and its "WHAT WOULD ACTUALLY UNBLOCK THIS" -- the
 "no position-space density exists" framing must be narrowed to "no CONTINUUM
 density; the native object is a discrete step lattice, and the continuum
 shape factors may be the wrong class".</li>
@@ -1329,8 +1329,8 @@ about ITSELF, which is the strongest evidence available:</p>
 "there is NO categorical volume->length transport in the corpus. All corpus
 lengths arise as Compton inversions hbar c / mass."</p>
 <p>So r0, A^(1/3), 3/5 and rho(r) still have no derived counterpart. The EM
-conclusion in qou-usft stands; only its justification needed narrowing.</p>
-<p>Also: <code>lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean</code> is a MACHINE-CHECKED
+conclusion in <a href="../qou-usft/">qou-usft</a> stands; only its justification needed narrowing.</p>
+<p>Also: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean"><code>lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean</code></a> is a MACHINE-CHECKED
 REFUTATION of the nearest thing to a density ansatz, rho(K) = tr_M(K) -- it
 fails the 3H/3He mirror test in DIRECTION (C_knot ratio 1.35 vs rho ratio 0.50,
 straddling unity). "Radial" there is magnitude-vs-phase, not position.</p>
@@ -1349,7 +1349,7 @@ and the missing step is forming the triple and the distance. NOT attempted here.
 <h2>On the owner's remembered paper</h2>
 <p>Finster's CAUSAL FERMION SYSTEMS -- the programme where spacetime itself emerges
 from a measure on operators -- IS in the corpus: references.bib
-(finster2021/2022/2024, dappiaggi2024) and <code>observations/cfs-comparison-summary.md</code>.
+(finster2021/2022/2024, dappiaggi2024) and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/cfs-comparison-summary.md"><code>observations/cfs-comparison-summary.md</code></a>.
 That is almost certainly the memory. But the block is a STRUCTURAL COMPARISON
 only: it records agreements (both type II_1 factors, free-probability class) and
 mismatches (G(1,1)=1 vs L_CFS(1,1)=0), leaves the key numerical question open,
@@ -1358,7 +1358,7 @@ Bilson-Thompson braided QG (vendored PDF), 't Hooft Planck-scale CA (realised as
 the Planck STEP, i.e. time). NO causal sets, spin foams, tensor networks, or
 Ryu-Takayanagi anywhere.</p>
 <h2>LITERATURE — actual entries, with corpus locations</h2>
-<p>Verified present in <code>references.bib</code> by the sweep. Marked with what each does
+<p>Verified present in <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> by the sweep. Marked with what each does
 and does NOT give us.</p>
 <p>finster2021 / finster2022 / finster2024, dappiaggi2024
 CAUSAL FERMION SYSTEMS. Spacetime and its geometry EMERGE from a measure
@@ -1424,24 +1424,24 @@ Dirac operator D_grad = q^-1 grad + (1-q^-1) iota_xi grad, Lean-proved existent
 and unique). The missing step is not conceptual, it is: form the triple and
 check that d_Connes reproduces the Reeb step count. If it does, the framework
 has a DERIVED metric rather than an assumed one, and the count-vs-continuum
-question in qou-usft becomes answerable.</p>
+question in <a href="../qou-usft/">qou-usft</a> becomes answerable.</p>
 <p>A CONSISTENCY OBSERVATION worth testing, not yet a claim: the Lipschitz
 normalisation ||[D,a]|| &#x3C;= 1 is what SETS THE UNIT of the resulting distance.
 The corpus's ell_P = hbar_q * t_P == 1 is dimensionless and identically 1 over
 any field. Those two 1's may be the same 1 -- i.e. ell_P == 1 might be the
 statement that the Reeb step IS the Lipschitz unit, which would explain why it
 carries no scale and why converting it to fm needs an external datum
-(g-q-closed-form.md's G_Newton). If so, the qou-adwi contradiction may resolve
+(g-q-closed-form.md's G_Newton). If so, the <a href="../qou-adwi/">qou-adwi</a> contradiction may resolve
 as: ell_P == 1 is the METRIC UNIT, and hbar_q ~ 0.0991 is a different quantity
 (an angular velocity) that was mislabelled a length. TEST THIS before adjudicating
-qou-adwi either way.</p>
-<h2>Progress (PR #8452)</h2>
+<a href="../qou-adwi/">qou-adwi</a> either way.</p>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8452">PR #8452</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/PolarizationArgumentDiscardDecayWindowFractionSurprisalVolumeTermStepUnitDomainWallDilution.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_k6is_kh7e_lsvj_mumr_qjh8_probe.witness.json</code> (<code>Commit 1</code> = <code>ffa2d78ef5414a49bba12e0efccca6fbb72626d5</code>, <code>HEAD</code> = <code>078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_k6is_kh7e_lsvj_mumr_qjh8_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/ffa2d78ef5414a49bba12e0efccca6fbb72626d5"><code>ffa2d78ef5414a49bba12e0efccca6fbb72626d5</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9"><code>078aa49b3db67c82ebbd4ebd6bd00b088ab2f9d9</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8452, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8452">#8452</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
 <p>Two-Planck-lengths inconsistency resolved on main by notation (ℓ_P(q) = 1 normalised circuit total; ℓ_P^step ∼ ℏ_q = ℓ_q). What remains is a research opening (spectral distance from the categorical Dirac operator), not a statement defect.</p>
 <p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>

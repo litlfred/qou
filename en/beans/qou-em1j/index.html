@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-31T20:00:58Z">2026-07-31 20:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:08:39Z">2026-11-28 16:08 UTC</time></td></tr>
     </tbody></table>
@@ -1222,24 +1222,24 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Round 64 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-7xt3</code>, <code>qou-ck0g</code>, <code>qou-em1j</code>, <code>qou-kbjc</code>, <code>qou-w0zn</code> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-7xt3/"><code>qou-7xt3</code></a>, <a href="../qou-ck0g/"><code>qou-ck0g</code></a>, <a href="./"><code>qou-em1j</code></a>, <a href="../qou-kbjc/"><code>qou-kbjc</code></a>, <a href="../qou-w0zn/"><code>qou-w0zn</code></a> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = 13e718201144523610e11912018cdb123e6155b3</code>, <code>COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979</code>, <code>scriptHash = 01e1202f7b26</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8323">https://github.com/litlfred/qou/pull/8323</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 06940a10b90934e8a8d7233d592147be01aa5979</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8323">#8323</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-22 — proved for every n, on branch claude/hecke-sw-bean-drain-2026-11-22 (wave-2 drain)</h2>
 <p><code>QOU.MathlibExt.SymmetricGroupPoincare.sum_pow_length</code>: Σ_{w∈S_n} q^{ℓ(w)} = ∏<em>{i&#x3C;n}(1+q+⋯+q^i) over any commutative semiring, ℓ = <code>PermutationEnumeration.coxeterLength</code>; <code>sum_pow_length_three</code> is this bean's n = 3 case. Proof: first-value insertion <code>ins p τ</code> is a bijection Fin(n+1)×S_n → S</em>{n+1} with ℓ(ins p τ) = p + ℓ(τ). lean-direct exit 0, axioms [propext, Classical.choice, Quot.sound]. Commit 4fe9541d9. Close when merged; PR waits on the owner.</p>
-<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Proved for every n in PR #9132 (open); close on merge.</h2>
-<h2>2026-11-23 — WS4 Consolidation Update (PR #9189)</h2>
+<h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Proved for every n in <a href="https://github.com/litlfred/qou/pull/9132">PR #9132</a> (open); close on merge.</h2>
+<h2>2026-11-23 — WS4 Consolidation Update (<a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a>)</h2>
 <ul>
-<li>Consolidated <code>#9132</code> (<code>QOU/MathlibExt/SymmetricGroupPoincare.lean</code>: <code>poincare_poly_perm_eq_qFactorial</code> over any <code>CommRing R</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<code>b5d39499b04</code>).</li>
+<li>Consolidated <a href="https://github.com/litlfred/qou/issues/9132"><code>#9132</code></a> (<code>QOU/MathlibExt/SymmetricGroupPoincare.lean</code>: <code>poincare_poly_perm_eq_qFactorial</code> over any <code>CommRing R</code>, 14 theorems, 0 <code>sorryAx</code>) into Ready PR <a href="https://github.com/litlfred/qou/pull/9189">https://github.com/litlfred/qou/pull/9189</a> (<a href="https://github.com/litlfred/qou/commit/b5d39499b04"><code>b5d39499b04</code></a>).</li>
 </ul>
 <h2>Resolution Verified on origin/main (2026-11-23)</h2>
-<p>Verified resolved on <code>origin/main</code> via PR #9189 (<code>bdb0f07969a</code>, consolidating #9132, closing #9131): Symmetric-group Poincaré polynomial <code>poincare_poly_perm_eq_qFactorial</code> (<code>∑_{w ∈ S_n} q^{ℓ(w)} = [n]_q!</code>) proved for every <code>n</code> over any <code>CommRing R</code> (<code>0 sorryAx</code>) in <code>QOU/MathlibExt/SymmetricGroupPoincare.lean</code>.</p>
+<p>Verified resolved on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (<a href="https://github.com/litlfred/qou/commit/bdb0f07969a"><code>bdb0f07969a</code></a>, consolidating <a href="https://github.com/litlfred/qou/issues/9132">#9132</a>, closing <a href="https://github.com/litlfred/qou/issues/9131">#9131</a>): Symmetric-group Poincaré polynomial <code>poincare_poly_perm_eq_qFactorial</code> (<code>∑_{w ∈ S_n} q^{ℓ(w)} = [n]_q!</code>) proved for every <code>n</code> over any <code>CommRing R</code> (<code>0 sorryAx</code>) in <code>QOU/MathlibExt/SymmetricGroupPoincare.lean</code>.</p>
 <h2>2026-11-28: closed completed — merged to main</h2>
-<p>PR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main.</p>
+<p><a href="https://github.com/litlfred/qou/pull/9132">PR #9132</a> was consolidated onto main by the owner in <a href="https://github.com/litlfred/qou/pull/9189">PR #9189</a> (bdb0f07969); <a href="https://github.com/litlfred/qou/issues/9131">issue #9131</a> closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main.</p>
 
 
 </section>

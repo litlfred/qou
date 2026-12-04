@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Probe: computations/qbeta/qbeta_extensivity_is_the_failure_probe.py (5/5). Refines qou-imcd / qou-78pt rather than disputing them.</p>
+<p>Probe: computations/qbeta/qbeta_extensivity_is_the_failure_probe.py (5/5). Refines <a href="../qou-imcd/">qou-imcd</a> / <a href="../qou-78pt/">qou-78pt</a> rather than disputing them.</p>
 <h2>Measured (four atoms, from the committed deciding-test witness)</h2>
 <table>
 <thead>
@@ -1284,7 +1284,7 @@ flat number divided by a rising one.</p>
 <p><strong>Consequence for every add-a-term attack.</strong> The per-nucleon deficit runs
 5.1 → 32.3. A missing term that is any fixed multiple of an extensive quantity
 cannot close that, whatever the multiple. This is also the structural reason the
-interface deciding test (<code>qou-bmz8</code>) returned every candidate near spread 2: it
+interface deciding test (<a href="../qou-bmz8/"><code>qou-bmz8</code></a>) returned every candidate near spread 2: it
 asked for one constant <code>c</code> with <code>R_X = c . S_X(w)</code> while <code>R_X</code> is dominated by a
 term varying 6.4x and the candidates supply flat ones. That test was fair; the
 answer was structural rather than unlucky.</p>
@@ -1295,9 +1295,9 @@ dominate. "The extensive term has the right shape" is a claim about the
 asymptotic regime being tested against non-asymptotic data — it can be true and
 useless at the same time.</p>
 <h2>Relation to prior work — refining, not disputing</h2>
-<p><code>qou-imcd</code> measured the A-exponent of <code>log Z(3A)</code> as exactly 1.0 and concluded
+<p><a href="../qou-imcd/"><code>qou-imcd</code></a> measured the A-exponent of <code>log Z(3A)</code> as exactly 1.0 and concluded
 the residual is "a pure multiplicative constant, not a shape error";
-<code>qou-78pt</code> calls it "a pure convention choice". <strong>Neither is disputed.</strong> Both
+<a href="../qou-78pt/"><code>qou-78pt</code></a> calls it "a pure convention choice". <strong>Neither is disputed.</strong> Both
 measure the <strong>normaliser</strong>. What is added here is the same measurement on the
 <strong>binding law's own quantity</strong>, which is extensive too — plus the observation
 that at A &#x3C;= 4 extensivity is the problem.</p>
@@ -1340,7 +1340,7 @@ NON-monotonic there — 7.07 at ⁴He falls to 5.33 — so a flat <code>Delta_tr
 predicts the deficit falls too, testing against a dropping target rather than
 only a rising one.</p>
 <h3>Correction 2 — the test is not merely expensive, it is unavailable</h3>
-<p>Probe: <code>computations/qbeta/qbeta_chi_witness_convention_split_probe.py</code> (7/7).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chi_witness_convention_split_probe.py"><code>computations/qbeta/qbeta_chi_witness_convention_split_probe.py</code></a> (7/7).</p>
 <p>The corpus has complete <code>chi</code> witnesses at n = 15 (⁵Li) and n = 18 (⁶Li), but
 only in <code>sign-only-crossings</code>, and the calibration atoms are
 <code>colour-weighted-averaged-crossing</code>. Recomputing lithium in the calibration
@@ -1395,7 +1395,7 @@ conventions divide exactly where the computational method has to change, and the
 one that reaches the larger atoms is necessarily the one that discards the
 colour weighting. That is worth knowing before anyone else tries to extend an
 A-scan and reads the convention field as a labelling choice.</p>
-<p><strong>Consequence for <code>qou-n9qf</code>:</strong> the extensivity prediction is <strong>untestable past
+<p><strong>Consequence for <a href="./"><code>qou-n9qf</code></a>:</strong> the extensivity prediction is <strong>untestable past
 A = 4 with current tooling</strong>. Not "not yet done" — unavailable by the method.
 Testing it needs either a character-theoretic evaluator that accepts a general
 shift <code>d</code>, or an independent route to <code>Delta_tr</code> that never forms the matrices.</p>
@@ -1411,7 +1411,7 @@ tooling question rather than a physics one.</li>
 </ul>
 <hr>
 <h2>🛑 HEADLINE WITHDRAWN 2026-09-03 — the chain has a CLOSED FORM</h2>
-<p>Probe: <code>computations/qbeta/qbeta_chain_closed_form_probe.py</code> (6/6). Prompted by
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_chain_closed_form_probe.py"><code>computations/qbeta/qbeta_chain_closed_form_probe.py</code></a> (6/6). Prompted by
 a direct question — can this be settled symbolically instead of by computing
 ever-larger atoms? It can, and the symbolic answer contradicts what four data
 points suggested.</p>
@@ -1515,7 +1515,7 @@ constant. <strong>That stands.</strong> The word "extensive" does not, and neith
 inference that the framework "supplies a flat per-nucleon quantity" as a
 structural fact.</p>
 <h3>The wall is bypassed, and that changes the open list</h3>
-<p><code>qou-n9qf</code> previously recorded the A-scan as untestable past A = 4 because the
+<p><a href="./"><code>qou-n9qf</code></a> previously recorded the A-scan as untestable past A = 4 because the
 colour-weighted route needs 16,336,320-square matrices at n = 18. The closed
 form does not need matrices at any A. That earlier entry stands as a correct
 statement about the MATRIX route; it is no longer a statement about the
@@ -1546,7 +1546,7 @@ this pattern, so it is unrecorded.</li>
 </ul>
 <hr>
 <h2>The MIXED chain closes: five numbers give <code>Delta_tr</code> for every atom</h2>
-<p>Probe: <code>computations/qbeta/qbeta_mixed_chain_closed_form_probe.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_mixed_chain_closed_form_probe.py"><code>computations/qbeta/qbeta_mixed_chain_closed_form_probe.py</code></a> (5/5).</p>
 <p><strong>The form is derived, not guessed.</strong> <code>atom_braid_word_3A</code> builds
 <code>ordering = ['p']*Z + ['n']*N</code> and inserts the pp / pn / nn crossing at
 generator <code>3k+2</code> for each <code>k &#x3C; A-1</code> — read from the source. So <code>(Z,N)</code> carries
@@ -1640,7 +1640,7 @@ estimated from four atoms.</li>
 </ul>
 <hr>
 <h2>All five constants DERIVED — the knobs are gone</h2>
-<p>Probe: <code>computations/qbeta/qbeta_bond_factors_derived_probe.py</code> (7/7). Same
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_bond_factors_derived_probe.py"><code>computations/qbeta/qbeta_bond_factors_derived_probe.py</code></a> (7/7). Same
 exact-Laurent route that produced <code>r(q)</code>.</p>
 <pre><code>t_p  = (q^22+q^20+2q^18+2q^16+3q^14+2q^12+q^10-q^8-q^4-q^2-1) / (4q^9(q^2+1)^2)
 t_n  = (q^18-q^16+2q^14-2q^12+4q^10-3q^8+3q^6-2q^4+q^2-1)     / (4q^9)
@@ -1705,7 +1705,7 @@ below.</li>
 </ul>
 <hr>
 <h2>The framework against ALL 3554 nuclides — it CROSSES the data near A = 150</h2>
-<p>Probe: <code>computations/qbeta/qbeta_full_ame_scan_probe.py</code> (6/6). Until now the
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_full_ame_scan_probe.py"><code>computations/qbeta/qbeta_full_ame_scan_probe.py</code></a> (6/6). Until now the
 binding law had only ever been evaluated on four atoms, because anything larger
 needed seminormal matrices at <code>n = 3A</code>. The closed form makes the whole table
 instant.</p>
@@ -1843,7 +1843,7 @@ of the error depends on A.</li>
 </ul>
 <hr>
 <h2>No choice of scale rescues the law — 4.59 decades at the OPTIMUM</h2>
-<p>Probe: <code>computations/qbeta/qbeta_no_regime_of_validity_probe.py</code> (5/5).</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_no_regime_of_validity_probe.py"><code>computations/qbeta/qbeta_no_regime_of_validity_probe.py</code></a> (5/5).</p>
 <p><code>Q_beta</code> enters <code>B = Q_beta . Delta_tr</code> only as an overall scale, so the
 question is whether the A ~ 150 crossover is structural or an accident of that
 constant. Settled by finding the <strong>best possible</strong> scale and showing it fails —
@@ -1926,9 +1926,9 @@ of a working law there.</p>
 reproduces every measured value to 1e-35. What is refuted is the physical ansatz
 that binding is a constant times that quantity. Whether some <em>other</em> functional
 of the same operator works is untouched — and this arc's earlier results
-constrain that: the missing piece is not a reweighting (<code>qou-bmz8</code>), not
-reachable by larger <code>N</code> (<code>qou-fvzm</code>), and not in the interface subalgebra
-(<code>qou-bmz8</code> deciding test).</p>
+constrain that: the missing piece is not a reweighting (<a href="../qou-bmz8/"><code>qou-bmz8</code></a>), not
+reachable by larger <code>N</code> (<a href="../qou-fvzm/"><code>qou-fvzm</code></a>), and not in the interface subalgebra
+(<a href="../qou-bmz8/"><code>qou-bmz8</code></a> deciding test).</p>
 <h2>Todo (revised)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> <strong>Owner:</strong> the two extensive scales question is now answered in a way that
@@ -1954,7 +1954,7 @@ regresses onto <code>-ln t_p</code> / <code>-ln t_n</code>, i.e. the trace's own
 is a fit and is refused.</p>
 </blockquote>
 <p>Options, pros/cons and six open avenues:
-<code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code>. Carried to <code>gm4q</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-binding-law-options-decision-frame.md"><code>docs/audits/2026-09-04-binding-law-options-decision-frame.md</code></a>. Carried to <a href="../gm4q/"><code>gm4q</code></a>
 (claimed), which is where the owner decision sits.</p>
 <h2>Summary of Changes</h2>
 <p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] title "HEADLINE WITHDRAWN — see the closed form"; superseded; previously stalled; since 2026-09-03 [M]</p>

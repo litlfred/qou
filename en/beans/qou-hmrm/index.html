@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T17:48:05Z">2026-09-07 17:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:43Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,16 +1221,16 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim being tested</h2>
-<p>Route 2 of <code>qou-d8de</code> (W1) reads, verbatim: <em>"Root-of-unity fibre monodromy. The
+<p>Route 2 of <a href="../qou-d8de/"><code>qou-d8de</code></a> (W1) reads, verbatim: <em>"Root-of-unity fibre monodromy. The
 fibre singularity is a root of unity; a q-difference connection may arise naturally
 from its local monodromy. Construct the q-D-module from that datum."</em></p>
-<p>Routes 1's three charts are now all closed (#6695, #6738, #6769), so this is the
+<p>Routes 1's three charts are now all closed (<a href="https://github.com/litlfred/qou/issues/6695">#6695</a>, <a href="https://github.com/litlfred/qou/issues/6738">#6738</a>, <a href="https://github.com/litlfred/qou/issues/6769">#6769</a>), so this is the
 live route. Before constructing anything, the formalize-first question: <strong>which root
 of unity can that datum actually supply?</strong></p>
 <h2>The structural argument (to be formalized + probed)</h2>
 <ol>
 <li>The branch sextic <code>D(z) = 16z^6+24z^5+35z^4+50z^3+35z^2+24z+16 = -disc_X P</code> is
-<strong>squarefree</strong> (already measured, #6769 probe §1: six distinct roots).</li>
+<strong>squarefree</strong> (already measured, <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> probe §1: six distinct roots).</li>
 <li>For a degree-3 cover, the discriminant vanishes to order 1 at a <strong>simple</strong> branch
 (two sheets colliding, ramification index 2) and to order >= 2 at a total branch
 (three sheets, index 3). Squarefree discriminant therefore forces <strong>every finite
@@ -1289,7 +1289,7 @@ genus of Sigma.</p>
 <li><strong>Route 3 needs this.</strong> Ramis-Sauloy-Zhang / Sauloy's local classification of
 q-difference modules is stated against a curve whose genus is known; the framework
 import now has its input rather than having to compute it first.</li>
-<li><strong>A symmetry #6769 does NOT cover.</strong> That result closes dilations <code>z -> lambda z</code>.
+<li><strong>A symmetry <a href="https://github.com/litlfred/qou/issues/6769">#6769</a> does NOT cover.</strong> That result closes dilations <code>z -> lambda z</code>.
 The fibre at infinity coinciding with the fibre at <code>z = 0</code> is the palindromic
 <code>z -> 1/z</code> symmetry of D appearing geometrically — and <code>z -> 1/z</code> is not of the
 form <code>z -> lambda z</code>, so it is untouched by the dilation rigidity. If any
@@ -1304,11 +1304,11 @@ scope (a) at most, and the audit says so explicitly. <code>D_q</code> is NOT con
 <p>Audit: docs/audits/2026-09-07-w1-route2-fibre-monodromy-is-order-two.md</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress (PR #8194)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8194">PR #8194</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/W1SpectralRigidityAndEllipticInvolution.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/w1-spectral-rigidity-and-elliptic-involution.witness.json</code> (<code>scriptHash: 5e848ba624fe</code>, <code>scriptCommitSha: 62bd8cb179998d43808552b8955ff0b3857febae</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8194 (<code>b0ca85df1a1275572e6a829fccdff9eb4eff2fe0</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8194">PR #8194</a> (<a href="https://github.com/litlfred/qou/commit/b0ca85df1a1275572e6a829fccdff9eb4eff2fe0"><code>b0ca85df1a1275572e6a829fccdff9eb4eff2fe0</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

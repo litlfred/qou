@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <code>qou-3kkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <a href="../qou-3kkl/"><code>qou-3kkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <code>qou-3kkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <a href="../qou-3kkl/"><code>qou-3kkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T19:15:44Z">2026-08-08 19:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 nothing to derive, because the formal statement is not a weakened version of
 the conjecture, it is an unrelated triviality.</strong> The fix is at the
 <strong>statement</strong> level, not the instance level. Removing the instances (as was
-right for the three in #4797) would be <em>wrong</em> here: it would make these read
+right for the three in <a href="https://github.com/litlfred/qou/issues/4797">#4797</a>) would be <em>wrong</em> here: it would make these read
 as open conjectures when the statement as written is genuinely provable.</p>
 <p>Classification of all seven, from reading each class field and its witness:</p>
 <h3>A. Already properly derived — leave alone (1)</h3>
@@ -1325,7 +1325,7 @@ statements") — but it should not be sold as fixing <code>JonesBirthday</code>.
 <ol>
 <li><strong>Do not remove these seven instances.</strong> For what the statements currently
 say, the instances are correct. Removing them would misrepresent trivial
-statements as open conjectures — the mirror of the defect fixed in #4797.</li>
+statements as open conjectures — the mirror of the defect fixed in <a href="https://github.com/litlfred/qou/issues/4797">#4797</a>.</li>
 <li><strong>Do not "strengthen" a statement by guessing</strong> what the conjecture means.
 Each needs its <code>.md</code> read first. The <code>VacuumEpsilon</code> near-miss earlier in
 this session (where the Lean docstring stated the <em>negation</em> of the
@@ -1346,13 +1346,13 @@ checker can see. The only reliable detector is reading the pair.</p>
 high-yield target for it, and to my knowledge it has not been run here.</p>
 <h2>Claim reset and applicability review 2026-11-22T21:40:00Z</h2>
 <p>Reset in-progress -> todo on owner card 2026-11-22 ("Do all three", analytic-conjectures drain thread). No bean update or main commit was carrying this claim. Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>Applicability check against the rulings in force on 2026-11-22 (docs/coordination/owner-rulings.md): strand colour states, the rescaled generator b = -qX, convention D, photon norm 1, block-level U(1)_em charge, the photon/electron words. Verdict: Still applies. Pure surreal/logic kernels. Not re-measured in this pass: someone picking it up should re-read the six .md/.lean pairs first, since DyadicBirthdayHyperreal.lean (PR #9135) adds a birthday model on R* that may bear on the birthday kernels.</p>
+<p>Applicability check against the rulings in force on 2026-11-22 (docs/coordination/owner-rulings.md): strand colour states, the rescaled generator b = -qX, convention D, photon norm 1, block-level U(1)_em charge, the photon/electron words. Verdict: Still applies. Pure surreal/logic kernels. Not re-measured in this pass: someone picking it up should re-read the six .md/.lean pairs first, since DyadicBirthdayHyperreal.lean (<a href="https://github.com/litlfred/qou/pull/9135">PR #9135</a>) adds a birthday model on R* that may bear on the birthday kernels.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. See the reset note; re-read the six pairs before working, since PR #9135 adds a birthday model on R*.</p>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. See the reset note; re-read the six pairs before working, since <a href="https://github.com/litlfred/qou/pull/9135">PR #9135</a> adds a birthday model on R*.</p>
 <p>Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10073 (<code>af7b655ba336766b6c12967a98d1ad371a028606</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10073">PR #10073</a> (<a href="https://github.com/litlfred/qou/commit/af7b655ba336766b6c12967a98d1ad371a028606"><code>af7b655ba336766b6c12967a98d1ad371a028606</code></a>).</li>
 </ul>
 
 

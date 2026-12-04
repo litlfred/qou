@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <code>qou-nu9d</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-nu9d/">Agent-ops traps to move into skills</a> <a href="../qou-nu9d/"><code>qou-nu9d</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-19T07:18:29Z">2026-09-19 07:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:03:20Z">2026-11-24 09:03 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Found 2026-09-19, by running <code>qa-sweep</code> rather than by searching</h2>
 <p>Hunting the producer of <code>tbl:unified-iterative-correction-table-data</code> (bean
-<code>qou-ypq6</code>, PR #7439), the six-path checklist was run to completion and came
+<a href="../qou-ypq6/"><code>qou-ypq6</code></a>, <a href="https://github.com/litlfred/qou/pull/7439">PR #7439</a>), the six-path checklist was run to completion and came
 back empty. It stays empty -- nothing in the repository emits those seven rows,
 and that negative is unaffected by this bean.</p>
 <p>But the block's <strong>own QA sidecar</strong> already carried an independent analysis of
@@ -1243,8 +1243,8 @@ alternative readings and none fits: <code>B_unif - B_AME</code> gives ... and
 <p>It also independently establishes that <code>B_dedi</code> tracks AME to better than
 0.5 % on every row, which the PR measured separately.</p>
 <h2>Why the checklist misses it, structurally</h2>
-<p>The six paths are: (1) <code>docs/audits/</code>, (2) <code>content/</code>, (3) <code>computations/</code>,
-(4) <code>docs/coordination/</code>, (5) <code>library/</code>, (6) <code>.beans/</code>.</p>
+<p>The six paths are: (1) <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>, (2) <code>content/</code>, (3) <code>computations/</code>,
+(4) <a href="https://github.com/litlfred/qou/tree/HEAD/docs/coordination"><code>docs/coordination/</code></a>, (5) <code>library/</code>, (6) <code>.beans/</code>.</p>
 <p>Path 2 is <code>content/</code>, and the sidecar <strong>is</strong> under <code>content/</code> -- so this is not
 a directory gap. It is a <strong>file-type and grep-shape</strong> gap:</p>
 <ul>
@@ -1286,7 +1286,7 @@ at all.</li>
 <p>Recorded in the block's <code>authorNotes</code> as well, so a reader of the table meets
 it without needing this bean.</p>
 <h2>Ported to the authoritative store 2026-11-20, and re-verified before porting</h2>
-<p>This bean existed only on the branch of PR #7439, which was closed on 2026-11-15
+<p>This bean existed only on the branch of <a href="https://github.com/litlfred/qou/pull/7439">PR #7439</a>, which was closed on 2026-11-15
 during the cleanup of PRs left by idle sessions -- its closing comment gives the
 reason ("it edits content/ files that have since moved") and invites exactly this:
 "If beans qou-5eg1, kjik and tv74 are still wanted, they can be ported to
@@ -1296,22 +1296,22 @@ rather than a repo commit.</p>
 <p>Paths in the body above predate the <code>content/</code> -> <code>folio/</code> tree rename
 (2026-09-27) and the <code>.beans/</code> -> <code>beans/defs/</code> move; read <code>content/...</code> as
 <code>folio/...</code>. The findings themselves were re-checked against main at
-<code>cacbddcffb1</code> and hold.</p>
+<a href="https://github.com/litlfred/qou/commit/cacbddcffb1"><code>cacbddcffb1</code></a> and hold.</p>
 <p>The two owner-selected fixes this bean carried are re-landed in
 <a href="https://github.com/litlfred/qou/pull/8560">https://github.com/litlfred/qou/pull/8560</a>.</p>
 <p><strong>Re-verified 2026-11-20:</strong> the block's own sidecar
-(<code>folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data.qa.json</code>)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data.qa.json"><code>folio/quantum-observable-universe/mass-theory/unified-iterative-correction-table-data.qa.json</code></a>)
 still carries the <code>trap-superlative</code> entry with <code>reviewer.kind: "agent"</code>,
 <code>reviewed_at: 2026-08-22T05:24:08Z</code>.</p>
 <p><strong>Checked for a pre-existing carrier before porting, and found none.</strong>
-<code>qou-vstf</code> ("agent-kind QA verdicts are never recomputed") and <code>qou-4sdp</code>
+<a href="../qou-vstf/"><code>qou-vstf</code></a> ("agent-kind QA verdicts are never recomputed") and <a href="../qou-4sdp/"><code>qou-4sdp</code></a>
 ("agent QA verdicts go stale in the FIXED direction") are the nearest beans and
 are about <strong>staleness</strong> of agent verdicts. This bean is about <strong>discoverability</strong>
 -- that no path of the six-path checklist reaches the <code>.qa.json</code> surface at all.
 Related, not duplicate.</p>
 <p><strong>One thing has changed and it widens the bean rather than closing it.</strong>
-<code>qa-sweep</code> at platform pin <code>82b389982</code> no longer writes the beside-the-block
-sidecar; it writes <code>test/results/block-qa/</code> and <code>test/attestations/block-qa/</code>,
+<code>qa-sweep</code> at platform pin <a href="https://github.com/litlfred/qou/commit/82b389982"><code>82b389982</code></a> no longer writes the beside-the-block
+sidecar; it writes <code>test/results/block-qa/</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/test/attestations/block-qa"><code>test/attestations/block-qa/</code></a>,
 and the derived QA corpus lives on the <code>qa-reports</code> branch (<code>run-validate</code> says
 so in a warning). So the surface this bean is about has partly moved OFF the
 committed tree, where a grep of any kind cannot reach it. The bean's first open
@@ -1320,7 +1320,7 @@ substantive analysis -- now has to be run against that branch.</p>
 <p><strong>Stays open</strong> per rule 13a. It still deliberately does NOT propose a seventh
 checklist path: that is an AGENTS.md STRICT-section change and the owner's call.</p>
 <h2>2026-11-22 — Open item 1 measured: it is common (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Measured on main <code>3c4c98fccf3</code>, committed tree only (<code>folio/**/*.qa.json</code>, 3,667 sidecars). The <code>cat/cat-harness/qa-reports</code> branch (tip <code>5529d0fe098</code>) was not scanned, so this is a lower bound for the derived corpus.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Measured on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>, committed tree only (<code>folio/**/*.qa.json</code>, 3,667 sidecars). The <code>cat/cat-harness/qa-reports</code> branch (tip <a href="https://github.com/litlfred/qou/commit/5529d0fe098"><code>5529d0fe098</code></a>) was not scanned, so this is a lower bound for the derived corpus.</p>
 <p>Method: the LATEST entry per criterion per sidecar (history entries ignored); <code>reviewer.kind == "agent"</code>; <code>evidence</code> longer than 400 characters.</p>
 <table>
 <thead>
@@ -1359,8 +1359,8 @@ checklist path: that is an AGENTS.md STRICT-section change and the owner's call.
 <p>Top criteria among the long ones are the voice traps (<code>trap-superlative</code> 525, <code>trap-thesis-restatement</code> 472, <code>trap-closing-aphorism</code> 440, <code>trap-nonspeakable</code> 440, ...). Some long texts are shared boilerplate (e.g. a 423-char <code>voice-branch-jargon</code> text repeated across blocks), which is why the "used once" row is the one to quote.</p>
 <p>Answer to item 1: <strong>this is a checklist gap, not a curiosity.</strong> About a third of the paper's blocks carry at least one substantive agent verdict that none of the six corpus-grep paths reaches.</p>
 <p>Items 2 and 3 are unchanged: whether to add a seventh path is an AGENTS.md STRICT-section edit and the owner's call. Not done here. <strong>Stays open</strong> (rule 13a / owner decision).</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-nu9d</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-nu9d/"><code>qou-nu9d</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
 
 
 </section>

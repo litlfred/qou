@@ -1216,9 +1216,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <blockquote>
-<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: both package m_e copies now <code>0.51099895069</code> (<code>qou-substrate/.../constants.py:283</code>, <code>qou-mass/.../codata_constants.py:99</code>; PR #2725). Audit: <code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code>.</p>
+<p><strong>CLOSED 2026-06-29 (owner-directed)</strong> — verified resolved on <code>main</code>: both package m_e copies now <code>0.51099895069</code> (<code>qou-substrate/.../constants.py:283</code>, <code>qou-mass/.../codata_constants.py:99</code>; <a href="https://github.com/litlfred/qou/pull/2725">PR #2725</a>). Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md"><code>docs/audits/2026-06-29-bean-hygiene-data-integrity-verified-resolved.md</code></a>.</p>
 </blockquote>
-<h2>Progress 2026-06-24 (PR #2735) — finding documented; fix REVERTED per owner (owner to apply)</h2>
+<h2>Progress 2026-06-24 (<a href="https://github.com/litlfred/qou/pull/2735">PR #2735</a>) — finding documented; fix REVERTED per owner (owner to apply)</h2>
 <p>Confirmed the truncation is an <strong>oversight</strong> (both copies' comments cite the full value / claim "values
 match", but the literals are short by 3). A candidate fix (route both to <code>0.51099895069</code>) was prepared,
 verified, then <strong>reverted at the owner's request</strong> — the owner will apply the package-constant change
@@ -1228,7 +1228,7 @@ themselves. <strong>No package source is changed by this branch.</strong> The an
 → <code>mp.mpf("0.51099895069")</code> (acceptance (a); third registry already imports the full value).</li>
 <li><strong>Proven low-risk:</strong> <code>M_P_MEV</code> hardcoded separately (no cascade); <strong>isolation test</strong> — old vs full
 package <code>m_e</code> gives bit-identical <code>per_observable_100x_status</code> output (m_μ pred <code>105.658375644</code>) ⇒ the
-in-repo dashboards read the <code>computations/substrate</code> source, not the package copies, so the fix moves
+in-repo dashboards read the <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate</code></a> source, not the package copies, so the fix moves
 <strong>no in-repo number</strong>; only external PyPI consumers are affected. The pyhecke_native dashboards weren't
 runnable in-sandbox.</li>
 </ul>
@@ -1247,19 +1247,19 @@ separate registries with <strong>two distinct (truncated) values</strong>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/substrate/codata_constants.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/codata_constants.py"><code>computations/substrate/codata_constants.py</code></a></td>
 <td><code>0.51099895069</code> (imported from <code>codata_2022_source</code>)</td>
 <td>11 (full)</td>
 <td>✅ correct</td>
 </tr>
 <tr>
-<td><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py#L283"><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></a></td>
 <td><code>0.51099895000</code></td>
 <td>8 + zero-pad</td>
 <td>⚠ truncated by 3</td>
 </tr>
 <tr>
-<td><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/codata_constants.py#L99"><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></a></td>
 <td><code>0.51099895</code></td>
 <td>8</td>
 <td>⚠ truncated by 3</td>
@@ -1270,25 +1270,25 @@ separate registries with <strong>two distinct (truncated) values</strong>:</p>
 from the correct value by <code>≈ 1.35 × 10⁻⁹</code> relative — <strong>above the L1 1 ppQ
 (10⁻¹⁵) compute-precision floor</strong> and above the m_e CAL-1 experimental error
 band, so any chain that pins on the truncated copy carries avoidable error.</p>
-<p>The <code>computations/substrate</code> registry already documents the hazard
+<p>The <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate</code></a> registry already documents the hazard
 (<code>codata_constants.py:105-110</code>): <em>"Prior hardcoded literal was 0.51099895
 (8 sig figs, truncated by 3) … this import unifies them."</em> — but that fix was
 applied only to the computations layer, not to the two package layers.</p>
 <h2>Why this is its own bean (not 46ke)</h2>
 <p>46ke is the <em>hidden-codata-literal rollup</em> for <code>computations/</code> scripts. This is
 different: it touches <strong>published package source</strong> (<code>qou-substrate</code> Layer 2a,
-<code>qou-mass</code> external PyPI facade). Changing a package's precision contract is
+<a href="../qou-mass/"><code>qou-mass</code></a> external PyPI facade). Changing a package's precision contract is
 higher-stakes (versioning, downstream importers, possible intentional
 precision pinning) and is out of 46ke's scope. Needs deliberate handling +
 owner awareness before editing package constants.</p>
 <h2>Plan (formalize-first / verify-before-edit)</h2>
 <ol>
-<li><strong>Confirm intent.</strong> Check whether <code>qou_substrate</code> / <code>qou-mass</code> truncate m_e
+<li><strong>Confirm intent.</strong> Check whether <code>qou_substrate</code> / <a href="../qou-mass/"><code>qou-mass</code></a> truncate m_e
 <em>deliberately</em> (a documented package precision contract) or by oversight.
 Grep each package's CHANGELOG / docstrings / precision docs.</li>
 <li><strong>Map blast radius.</strong> <code>grep -rl 'M_E_MEV' tools/ qou-mass/</code> + transitive
 importers (<code>qou-substrate</code> has ~7 direct, ~67% transitive via <code>pyhecke</code>;
-<code>qou-mass</code> is the external facade). Identify every consumer that pins on the
+<a href="../qou-mass/"><code>qou-mass</code></a> is the external facade). Identify every consumer that pins on the
 truncated copy.</li>
 <li><strong>Decide direction.</strong> Either (a) route both package copies to the same
 <code>codata_2022_source</code> full-precision value (preferred — single source of
@@ -1306,11 +1306,11 @@ precision regression. Touches package source — get owner nod before editing
 published constants.</p>
 <h2>Evidence pointers</h2>
 <ul>
-<li><code>computations/substrate/codata_constants.py:105-111</code> (the documented prior fix)</li>
-<li><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></li>
-<li><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/codata_constants.py#L105"><code>computations/substrate/codata_constants.py:105-111</code></a> (the documented prior fix)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py#L283"><code>tools/qou-substrate/python/qou_substrate/constants.py:283</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/codata_constants.py#L99"><code>qou-mass/src/qou_mass/_internal/codata_constants.py:99</code></a></li>
 </ul>
-<h2>RESOLVED 2026-06-24 (owner-approved, PR #2725, branch claude/me-codata-reconcile-2026-06-24)</h2>
+<h2>RESOLVED 2026-06-24 (owner-approved, <a href="https://github.com/litlfred/qou/pull/2725">PR #2725</a>, branch claude/me-codata-reconcile-2026-06-24)</h2>
 <p>Fixed both truncated copies to full CODATA-2022 <code>0.51099895069</code> (option a, single
 source of truth). Verified:</p>
 <ul>

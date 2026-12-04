@@ -1224,15 +1224,15 @@ different files:</p>
 2026-08-29T17:36Z, the other a q₀-anchor drain.</p>
 <p><strong>Why it matters — the failure is silent.</strong> <code>beans show qou-rrgk</code> resolves to
 the <strong>drain</strong> bean and prints nothing about the other, so the germ bean is
-unreachable from the CLI by its own ID. An agent handed the ID "qou-rrgk" reads
+unreachable from the CLI by its own ID. An agent handed the ID "<a href="../qou-rrgk/">qou-rrgk</a>" reads
 a q₀ drain task and has no signal that it is looking at the wrong bean. That
-happened in this session: commit <code>13cb825068</code> says "Decides bean qou-rrgk" and
+happened in this session: commit <a href="https://github.com/litlfred/qou/commit/13cb825068"><code>13cb825068</code></a> says "Decides bean <a href="../qou-rrgk/">qou-rrgk</a>" and
 <code>beans show qou-rrgk</code> shows a <code>todo</code> drain bean, which reads as a commit
 claiming to close something it never touched.</p>
-<p><strong>Why this is a REGRESSION, not a leftover.</strong> <code>qou-xqno</code> (completed) measured
-the duplicate-ID population at 2 (<code>qou-x4qm</code>, <code>sp06</code>) and drained it. This
+<p><strong>Why this is a REGRESSION, not a leftover.</strong> <a href="../qou-xqno/"><code>qou-xqno</code></a> (completed) measured
+the duplicate-ID population at 2 (<a href="../qou-x4qm/"><code>qou-x4qm</code></a>, <a href="../sp06/"><code>sp06</code></a>) and drained it. This
 collision was <strong>created 2026-08-29T16:24Z</strong>, i.e. after that cleanup. So the
-create-guard added under <code>qou-2ryn</code> does not close this class: per AGENTS.md the
+create-guard added under <a href="../qou-2ryn/"><code>qou-2ryn</code></a> does not close this class: per AGENTS.md the
 guard is an <strong>exact-title existence check</strong>, and these two beans have completely
 different titles. Nothing checks the <em>ID</em>.</p>
 <p><strong>Suggested fix (not done here — this bean is the report).</strong></p>
@@ -1244,27 +1244,27 @@ landed commit message and an audit doc, so renaming the <strong>drain</strong> b
 mint an ID that an existing file already carries. A title guard cannot catch
 this; the collision is in the random ID, not the slug.</li>
 </ol>
-<p><strong>Blast radius if left.</strong> Low but sharp: any agent citing <code>qou-rrgk</code> gets the
+<p><strong>Blast radius if left.</strong> Low but sharp: any agent citing <a href="../qou-rrgk/"><code>qou-rrgk</code></a> gets the
 wrong bean with no error. Two audit docs
 (<code>2026-08-29-alpha-em-germ-viability-live.md</code>,
 <code>2026-08-29-alpha-em-measure-arc-workplan-update.md</code>) and at least one commit
 cite the ambiguous ID.</p>
 <p>Found while picking up the germ work on branch
 <code>claude/standard-panel-qou-derivation-ixuolx</code>; recorded in the header of
-<code>QOU/MassTheory/EmGermMomentVanishing.lean</code> so a reader of that file is warned.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/EmGermMomentVanishing.lean"><code>QOU/MassTheory/EmGermMomentVanishing.lean</code></a> so a reader of that file is warned.</p>
 <hr>
-<p><strong>RESOLVED 2026-08-30 — PR #6090</strong> (<code>claude/bean-id-collision-guard-2026-08-30</code>).</p>
-<p>Collision fixed: the <strong>drain</strong> bean renamed <code>qou-rrgk</code> → <code>qou-q0dr</code>, chosen by
+<p><strong>RESOLVED 2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6090">PR #6090</a></strong> (<code>claude/bean-id-collision-guard-2026-08-30</code>).</p>
+<p>Collision fixed: the <strong>drain</strong> bean renamed <a href="../qou-rrgk/"><code>qou-rrgk</code></a> → <a href="../qou-q0dr/"><code>qou-q0dr</code></a>, chosen by
 measurement — the germ bean's ID is cited in four tracked files, the drain
 bean's nowhere outside <code>.beans/</code>, with no intra-beans refs and no parent/child
 links. <code>beans show qou-rrgk</code> now serves the germ bean, which is what all four
 citations mean. Corpus-wide collisions <strong>1 → 0</strong>.</p>
-<p><strong>The finding worth keeping is not the collision.</strong> <code>scripts/check-beans.sh</code>
+<p><strong>The finding worth keeping is not the collision.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-beans.sh"><code>scripts/check-beans.sh</code></a>
 <strong>already detected this</strong> — failure shape 4 in its own header, exits 1 on a
 duplicate, verified by reconstructing the collision in a temp tree. Nothing ever
 ran it. Same finding <code>precommit-precision-warn.sh</code> records for
 <code>precision-gates.sh</code>: a gate nobody invokes is documentation.</p>
-<p>Wired as <code>scripts/precommit-bean-id-warn.sh</code>, warn-only <code>PreToolUse</code> beside the
+<p>Wired as <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-bean-id-warn.sh"><code>scripts/precommit-bean-id-warn.sh</code></a>, warn-only <code>PreToolUse</code> beside the
 precision hook. Duplicate-ID pass only: measured on 4332 bean files,
 <code>check-beans.sh</code> is <strong>40.4 s</strong> against <strong>0.024 s</strong> for the narrow pass (1670×),
 and bean commits are the most frequent kind here — the full validator in a

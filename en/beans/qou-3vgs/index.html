@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED 2026-08-21 by controlled test (found while working qou-ghy5).</p>
+<p>MEASURED 2026-08-21 by controlled test (found while working <a href="../qou-ghy5/">qou-ghy5</a>).</p>
 <p>I broke references.ts by accident — an unescaped double quote inside a
 double-quoted note — and <code>bun run scripts/run-validate.ts</code> still printed
 'Valid'. So I broke it deliberately to check:</p>
@@ -1238,7 +1238,7 @@ parse. Its docstring now says so.</p>
 <p>Cheapest fix: have run-validate import references.ts, or add a one-line
 parse gate to check-sidecars.sh, which is already the stated pre-commit
 preflight.</p>
-<p>FIXED 2026-08-21 (PR #5384). scripts/run-validate.ts now imports
+<p>FIXED 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5384">PR #5384</a>). scripts/run-validate.ts now imports
 content/schema/references.ts before validating, and fails if it does not
 parse or parses to an empty array — one dynamic import, because importing is
 exactly what fails.</p>

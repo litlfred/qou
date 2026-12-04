@@ -1236,7 +1236,7 @@ Its own comment says why: it must precede the <code>mpf()</code> registry litera
 <code>REG_ZC</code> / <code>REG_ZD</code> are parsed at mpmath's default 15 dps, rounded to 53
 bits, and are <strong>already wrong when built</strong>. It names
 <code>module_const_precision_audit --strict</code>, which flags exactly those two.
-This is a <strong>fix</strong> for the <code>qou-j6gb</code> module-const defect class, not an
+This is a <strong>fix</strong> for the <a href="../qou-j6gb/"><code>qou-j6gb</code></a> module-const defect class, not an
 instance of it.</li>
 </ol>
 <h3>Correction history — three passes, and read this before trusting any of them</h3>
@@ -1250,12 +1250,12 @@ instance of it.</li>
 </thead>
 <tbody>
 <tr>
-<td>commit <code>40b89a61d</code></td>
+<td>commit <a href="https://github.com/litlfred/qou/commit/40b89a61d"><code>40b89a61d</code></a></td>
 <td>40→50 because importing <code>q_parameter</code> pulls <code>set_compute_dps</code></td>
 <td><strong>mechanism right, module wrong</strong> — it is module-scope <code>set_compute_dps</code> on import, but in <code>y_lambda_su_n</code>, not <code>q_parameter</code></td>
 </tr>
 <tr>
-<td>PR #4975 body</td>
+<td><a href="https://github.com/litlfred/qou/pull/4975">PR #4975</a> body</td>
 <td>"the effect <strong>does not occur</strong>"</td>
 <td><strong>wrong</strong> — measured <code>mp.dps</code> across an import of the <em>innocent</em> module</td>
 </tr>
@@ -1292,7 +1292,7 @@ The guard fix (gating on the witness's own recorded q₀ rather than
 effect, its real cause, why the cause must not be removed, and the concrete
 consequence (a producer declaring 40 records <code>compute_dps: 50</code>).</li>
 <li><code>substrate/_precision</code> docstring: <strong>importing it does not set <code>mp.dps</code></strong> —
-measured, it stays at mpmath's default 15. Requested twice by the #5023
+measured, it stays at mpmath's default 15. Requested twice by the <a href="https://github.com/litlfred/qou/issues/5023">#5023</a>
 sibling; closes their half. Both directions noted together, since they
 present identically ("the number looks fine, at the wrong precision").</li>
 </ul>
@@ -1306,7 +1306,7 @@ scoped change, not a drive-by on a documentation bean.</p>
 <ul>
 <li>The straddle it was chasing is <strong>resolved at the source</strong> (above), so the
 ideal-layer-under-experimental-heading hazard is closed going forward.</li>
-<li><code>qou-j6gb</code> has since landed a <strong>gate</strong> for the causally-related defect
+<li><a href="../qou-j6gb/"><code>qou-j6gb</code></a> has since landed a <strong>gate</strong> for the causally-related defect
 (module-scope <code>mpf</code> built before precision is raised, now in
 <code>precision-gates.sh</code>'s <code>GATES</code> array).</li>
 <li>My proposed tell — "recorded <code>compute_dps</code> differs from declared <code>mp.dps</code>" —
@@ -1314,12 +1314,12 @@ returned <strong>74</strong> witnesses on a raw pass. That is high-recall: as th
 bean shows, a deliberate module-scope raise produces the mismatch with
 nothing wrong. Publishing 74 as a defect count would repeat the error this
 bean is about.</li>
-<li>The #5022 sibling adds a real refinement: <code>qbeta-c3-phib-saddle-state-integral</code>
+<li>The <a href="https://github.com/litlfred/qou/issues/5022">#5022</a> sibling adds a real refinement: <code>qbeta-c3-phib-saddle-state-integral</code>
 and <code>qbeta-c3-qstar-k31-repin</code> record both anchors in <code>data</code> with <strong>no
 top-level <code>q0Anchor</code></strong>, so an anchor-key scan misses them. Any formalised
 audit needs that second tell too.</li>
 </ul>
-<p>Honest next step if anyone picks it up: intersect the 74 against <code>qou-j6gb</code>'s
+<p>Honest next step if anyone picks it up: intersect the 74 against <a href="../qou-j6gb/"><code>qou-j6gb</code></a>'s
 coverage and against the top-level-<code>q0Anchor</code> scan, and triage the residue by
 hand. Do not report the raw count.</p>
 

@@ -1236,7 +1236,7 @@ reference. They could both be correct about different things.</li>
 <li>Which one is stale. cross-check-trM-1ppb is muon-stamped and refuses a
 proton run by design ('L1 cross-check must run under the MUON q0 pin'),
 so it is NOT simply an unmigrated witness.</li>
-<li>Whether the drain on PR #5950 changes either. Both readings above are
+<li>Whether the drain on <a href="https://github.com/litlfred/qou/pull/5950">PR #5950</a> changes either. Both readings above are
 from origin/main, taken BEFORE that branch merges.</li>
 </ul>
 <p>Separately: both fields are named '1ppb' while AGENTS.md states the L1 target
@@ -1244,11 +1244,11 @@ was upgraded from 1 ppb to 1 ppQ (1e-15) on 2026-05-26. So the field names are
 stale against the stated goal regardless of which verdict is right, and a
 reader checking 'is L1 met' against a field named for the superseded threshold
 is not measuring the current target either way.</p>
-<p>Surfaced by the qou-3f7a drain agent, which reported all_atoms_within_1ppQ was
+<p>Surfaced by the <a href="../qou-3f7a/">qou-3f7a</a> drain agent, which reported all_atoms_within_1ppQ was
 already False on main; the above is an independent re-measurement that
 confirms a disagreement exists but scopes it differently from that report.</p>
 <hr>
-<h2>SETTLED 2026-08-29 (PR #5962) — same quantity, and the dashboard is wrong TWICE</h2>
+<h2>SETTLED 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5962">PR #5962</a>) — same quantity, and the dashboard is wrong TWICE</h2>
 <p>This bean's stated open question was <em>whether the two fields measure the same
 quantity</em>. They do, and it is not a close call.</p>
 <p><code>onepb_status_dashboard.py:143-172</code> reads
@@ -1295,7 +1295,7 @@ exact reduction against today's source witness</strong>. That separates "stale" 
 "structurally wrong" in one command, and the two defects here are one of each.</p>
 <hr>
 <h2>CLOSED 2026-09-05 — both sides agree on <code>main</code>, and the fix was a real repair rather than a re-label</h2>
-<p>Verified on <code>main</code> <code>262ee53eeea</code>, reading both witnesses this bean set against
+<p>Verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/262ee53eeea"><code>262ee53eeea</code></a>, reading both witnesses this bean set against
 each other:</p>
 <table>
 <thead>
@@ -1336,7 +1336,7 @@ each other:</p>
 <p>The disagreement this bean was opened on — dashboard True against cross-check
 <strong>False 6/6</strong> — is gone, and gone in the <em>right</em> direction.</p>
 <h3>It was NOT closed by reporting False</h3>
-<p>The bean's own fix predicted <code>all_within_1ppb True → False</code>, <code>allPassed True → False</code>. Main shows True. That is not the bean being ignored: <code>93888aa4311</code>
+<p>The bean's own fix predicted <code>all_within_1ppb True → False</code>, <code>allPassed True → False</code>. Main shows True. That is not the bean being ignored: <a href="https://github.com/litlfred/qou/commit/93888aa4311"><code>93888aa4311</code></a>
 found and fixed the <strong>root cause</strong> — the χ combiner's numerical cache
 (<code>chi-&#x3C;atom>-h&#x3C;n>-at-q0-50dps</code>) is pinned at the <strong>proton</strong> q₀ while the muon
 L1 cross-check was combining it with <strong>muon</strong>-pinned <code>y_λ</code>. A pin straddle,
@@ -1356,10 +1356,10 @@ compatibility. Quote <code>all_within_1ppQ</code> for L1 status.") and
 committed dashboard. That last one is the durable part: a future key rename now
 surfaces as a changed field instead of silently reading 0.0 again.</p>
 <h3>One observation, deliberately NOT folded in</h3>
-<p><code>computations/cross-check-trM-cw-seminormal.witness.json</code> reads <code>allPassed: False</code> with <code>within_1ppQ</code> False on all 6 rows. That is a <strong>different</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/cross-check-trM-cw-seminormal.witness.json"><code>computations/cross-check-trM-cw-seminormal.witness.json</code></a> reads <code>allPassed: False</code> with <code>within_1ppQ</code> False on all 6 rows. That is a <strong>different</strong>
 cross-check — the colour-weighted Wedderburn/seminormal third method, a
 genuinely independent decomposition — not the one this bean names, and it is
-already tracked in bean <code>qou-2wtx</code>. Recorded here so a reader seeing a red L1
+already tracked in bean <a href="../qou-2wtx/"><code>qou-2wtx</code></a>. Recorded here so a reader seeing a red L1
 cross-check on main does not reopen this bean for it.</p>
 
 

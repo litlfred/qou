@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Blocks the <code>PivotalCategory</code> monoidality field (qou-ezas).</p>
+<p>Blocks the <code>PivotalCategory</code> monoidality field (<a href="../qou-ezas/">qou-ezas</a>).</p>
 <p><strong>What is open.</strong> <code>QOU.MathlibExt.pivotorTensor X Y : X ⊗ Y ≅ Xᘁᘁ ⊗ Yᘁᘁ</code> is built by
 dual-uniqueness between two pairings of <code>Yᘁ ⊗ Xᘁ</code>.  <code>drinfeldIso (X ⊗ Y) ≫ (tensorDoubleDualIso X Y).hom</code>
 is the same map — both are the monoidal structure map of the double-dual functor — but the two are
@@ -1226,21 +1226,21 @@ has <code>CategoryTheory.exactPairingCongrLeft</code> (<code>{X X' Y} [ExactPair
 <code>evaluation' := Y ◁ i.hom ≫ ε_ _ _</code>) — I found it while looking for something else, so the transport
 itself is free.  What is missing is the compatibility lemma: how <code>rightDualIso</code> behaves under
 <code>exactPairingCongrLeft</code>.  Mathlib has no lemma about <code>rightDualIso</code> at all beyond <code>rightDualIso_id</code>;
-PR #5848 added three (<code>rightDualIso_hom_evaluation</code> / <code>_unique</code> / <code>_trans</code>), and this would be a fourth
+<a href="https://github.com/litlfred/qou/pull/5848">PR #5848</a> added three (<code>rightDualIso_hom_evaluation</code> / <code>_unique</code> / <code>_trans</code>), and this would be a fourth
 in the same family.</p>
 <p><strong>Why it matters.</strong> Only after this can a monoidality field be STATED in the form a
 <code>PivotalCategory</code> instance would need.  The mathematics is already done (<code>twist_drinfeld_monoidal</code>,
 merged in bfdedc68e6); this is the bridge from the convenient formulation to the canonical one.</p>
-<p>Not urgent, and deliberately not bundled into #5848 — that PR was already 11 files, and the honest
+<p>Not urgent, and deliberately not bundled into <a href="https://github.com/litlfred/qou/issues/5848">#5848</a> — that PR was already 11 files, and the honest
 scope note in the <code>pivotorTensor</code> docstring is what a reader needs meanwhile.</p>
-<h2>DONE 2026-08-26 — PR #5859, and the proposed route was NOT the one that worked</h2>
+<h2>DONE 2026-08-26 — <a href="https://github.com/litlfred/qou/pull/5859">PR #5859</a>, and the proposed route was NOT the one that worked</h2>
 <p><code>drinfeldIso_comp_tensorDoubleDualIso</code> proves the identification.</p>
 <p><strong>Correction to this bean's own plan.</strong> It said the route needs Mathlib's
 <code>exactPairingCongrLeft</code> plus an unwritten <code>rightDualIso</code> compatibility lemma.  <strong>Neither was
 needed.</strong> <code>tensorRightDualIso</code> is itself a <code>rightDualIso</code>, so it already carries an evaluation
 identity; <code>braiding_naturality_right</code> then moves it across the braiding <code>drinfeldIso</code>
 contributes.  Four evaluation identities and one interchange.</p>
-<p>Unblocks qou-ezas.</p>
+<p>Unblocks <a href="../qou-ezas/">qou-ezas</a>.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T20:23:58Z">2026-08-09 20:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:19Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,12 +1221,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Investigated while running <code>/prepare-merge</code> on branch <code>claude/hecke-open-beans-x64l</code>
-(PR #4879). That branch touches <strong>zero</strong> files under <code>computations/</code> — verified
+(<a href="https://github.com/litlfred/qou/pull/4879">PR #4879</a>). That branch touches <strong>zero</strong> files under <code>computations/</code> — verified
 with <code>git diff --name-only origin/main...HEAD</code> — so all of this is inherited.
 Recorded here rather than fixed in that PR, with the scoping done so the owning
 arc does not have to redo it.</p>
 <h2>What the ratchet reports</h2>
-<p><code>scripts/precision-gates.sh</code> → <code>raw-float64 ratchet</code> is the only real blocking
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> → <code>raw-float64 ratchet</code> is the only real blocking
 red (the other four reds in that run were <code>mpmath</code> being absent from the
 sandbox — see the preflight added in the same PR):</p>
 <pre><code>witnesses carrying raw float64 : 1600
@@ -1270,7 +1270,7 @@ ones arrived. This is a queue, not a wall.</p>
 </tbody>
 </table>
 <p>The first group is the tractable one and it is a <strong>real</strong> fix: e.g.
-<code>deltalambda/threerow_qcross_trend_probe.py</code> computes at 50 dps in <code>mp.mpf</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/threerow_qcross_trend_probe.py"><code>deltalambda/threerow_qcross_trend_probe.py</code></a> computes at 50 dps in <code>mp.mpf</code>
 throughout and then writes <code>"S_at_lo": float(f(Q_LO))</code>, discarding 35 digits on
 the way into JSON. Its own <code>add_parameter</code> calls already do the right thing
 (<code>mp.nstr(Q0, 30)</code>), so the file disagrees with itself.</p>
@@ -1280,7 +1280,7 @@ producer" there means re-deriving the numerics in mpmath, which is a change to
 what the probe computes, not to how it is written down. That is a decision for
 whoever owns those probes.</p>
 <h2>The target form, confirmed against an already-drained witness</h2>
-<p><code>computations/inverse-markov-qvalues.witness.json</code> (38 → 0) writes numeric
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/inverse-markov-qvalues.witness.json"><code>computations/inverse-markov-qvalues.witness.json</code></a> (38 → 0) writes numeric
 <strong>strings</strong>: <code>"Q_exp": "0.782333409310022"</code>. So the mechanical fix is
 <code>float(x)</code> → <code>fmt(x)</code> at the point of emission, keeping the arithmetic in mpmath
 up to that point.</p>
@@ -1310,14 +1310,14 @@ recorded results, not a reformat. Several producers are long-running probes
 78 raw float64 fields is worth looking at first — that is a precision claim in
 the filename contradicted by the payload.</li>
 <li>Two committed audit witnesses were stale on real counts and were regenerated
-in PR #4879: <code>q0-value-drift-audit</code> (proton-pin 688 → 690, canonical 609 → 612)
+in <a href="https://github.com/litlfred/qou/pull/4879">PR #4879</a>: <code>q0-value-drift-audit</code> (proton-pin 688 → 690, canonical 609 → 612)
 and <code>witness-raw-float64-audit</code> (dirty 1598 → 1600, new_not_baselined 18 → 20).
 Both moved from upstream content, not from that branch.</li>
 </ul>
 <hr>
 <h2>2026-08-09 (later) — two corrections, one of which changes the whole shape</h2>
 <h3>1. It is NOT a serialization sweep. The flagship case cannot be re-run at all.</h3>
-<p><code>deltalambda/threerow_qcross_trend_probe.py</code> — the file cited above as the clean
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/threerow_qcross_trend_probe.py"><code>deltalambda/threerow_qcross_trend_probe.py</code></a> — the file cited above as the clean
 mechanical example — was run end to end. After <strong>586 seconds</strong> it died:</p>
 <pre><code>TypeError: atom_braid_word_3A: q is an mpf holding only float64 information
 (the `mpf(str(q_parameter.Q))` idiom) — ~17 real digits in a 50-dps path.
@@ -1365,7 +1365,7 @@ scripts (four of five reds were phantom), one layer deeper: the gates could not
 evaluate, and the producers could not execute. Provision the stack before
 concluding anything about this queue.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8282">#8282</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

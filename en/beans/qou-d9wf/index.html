@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T13:29:22Z">2026-09-07 13:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:00:56Z">2026-11-28 19:00 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim, and the measurement</h2>
-<p><code>computations/chi_via_rust_lossless.py</code> documents its own cost in its module
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_via_rust_lossless.py"><code>computations/chi_via_rust_lossless.py</code></a> documents its own cost in its module
 docstring:</p>
 <blockquote>
 <p>The canonical Rust <code>pyhecke_native.chi_q_via_gp</code> returns the exact Laurent
@@ -1247,7 +1247,7 @@ for this producer to regenerate a stale cache — the whole appeal is "seconds, 
 just re-run it". At the real cost, regenerating ⁵Li + ⁶Li is a long-compute and
 has to be budgeted and logged as one.</p>
 <p><strong>It has no progress output</strong>, which is the second half of the defect.
-<code>AGENTS.md</code> §"Long-compute logging discipline" requires any script expected to
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §"Long-compute logging discipline" requires any script expected to
 run > 5 min to emit progress every ~10 s or ~5 % of work with wall elapsed + ETA.
 This one prints <code>176 partitions via Rust chi_q_via_gp</code> and then nothing at all
 for ten minutes. Combined with the 4 s estimate, an agent has every reason to
@@ -1267,8 +1267,8 @@ the second is a defect in the Rust path rather than in the prose.</p>
 grow with dim, the sentence that needs changing is <em>"independent of dim V_λ"</em>,
 not the three timings that follow from it.</p>
 <h2>Context</h2>
-<p>Found while regenerating the ⁵Li/⁶Li chi caches under <code>qou-k54t</code> — they were
-last touched 2026-08-15, before the intra-ordering ruling (<code>qou-hu1f</code>,
+<p>Found while regenerating the ⁵Li/⁶Li chi caches under <a href="../qou-k54t/"><code>qou-k54t</code></a> — they were
+last touched 2026-08-15, before the intra-ordering ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>,
 2026-09-05), so <code>carrier_band_ratio_pinned</code> was straddling two braid words.</p>
 <h2>Related: the write is safe against a mid-compute kill, but not against a mid-write one</h2>
 <p>Checked while deciding whether a <code>timeout</code> kill could corrupt a cache. The
@@ -1323,12 +1323,12 @@ begins, so an interruption during ⁶Li still banks ⁵Li. Extrapolating the >10
 rate, ⁶Li's 385 λ is on the order of an hour by itself; the 4 h budget is sized so
 the pair is not the binding constraint again.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8396">#8396</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
-<h2>2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
-<p>Re-measured on main: --fresh 5Li 6Li with the default path-sum backend runs in 0.9 s wall (only the &#x3C;=2-row lambda computed: 8 of 176, 10 of 385). Docstring fix, path-sum default and atomic write were already on main from qou-s7ld. Still wrong: progress cadence (every 40th of ALL shapes, silent for hours under --backend gp) and stale cost text. Now a line every ~10 s or ~5 % with elapsed and ETA; measured figure in docstring and witness description. tr_M and every chi/contribution re-ran byte-identical; witnesses restored. gp route not re-profiled (pyhecke-native maturin build failed, cargo exit 101). Complete on merge.</p>
-<h2>2026-11-28 — merged in PR #10118.</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/10118">PR #10118</a> (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<p>Re-measured on main: --fresh 5Li 6Li with the default path-sum backend runs in 0.9 s wall (only the &#x3C;=2-row lambda computed: 8 of 176, 10 of 385). Docstring fix, path-sum default and atomic write were already on main from <a href="../qou-s7ld/">qou-s7ld</a>. Still wrong: progress cadence (every 40th of ALL shapes, silent for hours under --backend gp) and stale cost text. Now a line every ~10 s or ~5 % with elapsed and ETA; measured figure in docstring and witness description. tr_M and every chi/contribution re-ran byte-identical; witnesses restored. gp route not re-profiled (pyhecke-native maturin build failed, cargo exit 101). Complete on merge.</p>
+<h2>2026-11-28 — merged in <a href="https://github.com/litlfred/qou/pull/10118">PR #10118</a>.</h2>
 
 
 </section>

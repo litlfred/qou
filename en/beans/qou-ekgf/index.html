@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T20:48:19Z">2026-09-04 20:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T15:20:53Z">2026-11-21 15:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,19 +1220,19 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner 'merge and go' after #6674 (qou-n9j7) landed; my stated judgement was this tranche next. The four files were last touched 2026-08-14 and are red on main because a library declaration each references has moved or vanished (confinement-level-exists → QOU.BraidKnot.ConfinementLevel.exists; localized-knot → QOU.KnotTheory.BraidWord.writhe; qz-bicompletion → zPochhammer) or Mathlib API drift (euler-char-stability: binder type inference at :25). Discipline: mechanical re-pointing only where the library carries the same object under a new name, verified lean-direct with the full cone; anything needing a new proof or a weakened statement is a bean, not a fix. Tracked also on qou-isps (which stays for qou-0xrn).</p>
+<p>Owner 'merge and go' after <a href="https://github.com/litlfred/qou/issues/6674">#6674</a> (<a href="../qou-n9j7/">qou-n9j7</a>) landed; my stated judgement was this tranche next. The four files were last touched 2026-08-14 and are red on main because a library declaration each references has moved or vanished (confinement-level-exists → QOU.BraidKnot.ConfinementLevel.exists; localized-knot → QOU.KnotTheory.BraidWord.writhe; qz-bicompletion → zPochhammer) or Mathlib API drift (euler-char-stability: binder type inference at :25). Discipline: mechanical re-pointing only where the library carries the same object under a new name, verified lean-direct with the full cone; anything needing a new proof or a weakened statement is a bean, not a fix. Tracked also on <a href="../qou-isps/">qou-isps</a> (which stays for <a href="../qou-0xrn/">qou-0xrn</a>).</p>
 <h2>2026-09-04 21:0xZ — three of four resolved; the fourth is a real gap; and a recipe defect found</h2>
 <ul>
 <li>confinement-level-exists: library theorem renamed exists → nonempty; sibling + lean.ref re-pointed (green).</li>
 <li>euler-char-stability: two untyped ∀ n binders (green).</li>
-<li>localized-knot: NO source change needed — BraidWord.writhe IS in the library (KnotTheory.lean:86); the cached QOU.KnotTheory olean was stale with a fresh mtime, so the mtime-based dirty closure skipped it. Rebuilt → green. Harness red, misfiled as real on qou-isps; corrected there.</li>
-<li>qz-bicompletion: REAL — zPochhammer (the P_n(q,z) generator of I_{m,n}) is defined nowhere in tracked history and the .md only names it. Not invented here; stays open (qou-isps).
+<li>localized-knot: NO source change needed — BraidWord.writhe IS in the library (KnotTheory.lean:86); the cached QOU.KnotTheory olean was stale with a fresh mtime, so the mtime-based dirty closure skipped it. Rebuilt → green. Harness red, misfiled as real on <a href="../qou-isps/">qou-isps</a>; corrected there.</li>
+<li>qz-bicompletion: REAL — zPochhammer (the P_n(q,z) generator of I_{m,n}) is defined nowhere in tracked history and the .md only names it. Not invented here; stays open (<a href="../qou-isps/">qou-isps</a>).
 Recipe correction recorded in the lean-verifier memory; seed-commit closure (1,494 modules) re-running in the background to re-establish the library claim honestly.</li>
 </ul>
-<h2>2026-09-05 00:5xZ — the seed-closure rebuild finished: 1,495/1,497, one real red (qou-4a7a), one harness (UGB path, script fixed). Nothing further to fix on this branch; the two remaining sibling reds are qz-bicompletion (never-defined generator) and qou-0xrn.</h2>
+<h2>2026-09-05 00:5xZ — the seed-closure rebuild finished: 1,495/1,497, one real red (<a href="../qou-4a7a/">qou-4a7a</a>), one harness (UGB path, script fixed). Nothing further to fix on this branch; the two remaining sibling reds are qz-bicompletion (never-defined generator) and <a href="../qou-0xrn/">qou-0xrn</a>.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>2026-11-21 (lean-build-red drain, issue #8817): closed. lean-direct (-DautoImplicit=false -s 65536) on main 1ec5ab23d9: confinement-level-exists, euler-char-stability, localized-knot and qz-bicompletion all exit 0 with 0 errors and no sorry. The qz-bicompletion gap is gone too.</p>
+<p>2026-11-21 (lean-build-red drain, <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>): closed. lean-direct (-DautoImplicit=false -s 65536) on main 1ec5ab23d9: confinement-level-exists, euler-char-stability, localized-knot and qz-bicompletion all exit 0 with 0 errors and no sorry. The qz-bicompletion gap is gone too.</p>
 
 
 </section>

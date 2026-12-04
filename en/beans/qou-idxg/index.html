@@ -1269,7 +1269,7 @@ side at the same time, so the invocation is discoverable; the grep that should
 have found one returned nothing.</p>
 <hr>
 <h2>CLOSED 2026-08-30 — the generator runs, and the index is regenerated</h2>
-<p><code>folio-assistant#150</code> merged (<code>21498cc</code>), so <code>generate-index</code> takes <code>--paper</code>
+<p><code>folio-assistant#150</code> merged (<a href="https://github.com/litlfred/qou/commit/21498cc"><code>21498cc</code></a>), so <code>generate-index</code> takes <code>--paper</code>
 and no longer throws in a five-paper folio. Run from <code>main</code>'s producer:</p>
 <pre><code>bun run &#x3C;fa>/content/pipeline/generate-index.ts --paper quantum-observable-universe
 → exit 0, "Index written: 1285 entries"
@@ -1279,7 +1279,7 @@ and no longer throws in a five-paper folio. Run from <code>main</code>'s produce
 <li><strong>+2 definitions</strong> — <code>def:fusion-process</code>, <code>def:interaction-sector-taxonomy</code>,
 both landed on <code>main</code> recently and never indexed.</li>
 <li><strong>+2 propositions</strong> — <code>prop:brunnian-binding-channel</code>, and
-<code>conj:adelic-critical-line-persistence</code>, the keystone carrier added in #6039.</li>
+<code>conj:adelic-critical-line-persistence</code>, the keystone carrier added in <a href="https://github.com/litlfred/qou/issues/6039">#6039</a>.</li>
 <li><strong>1 row moved</strong> — <code>conj:tannaka-krein-isomorphism</code> re-sorted after its
 <code>thm:</code> → <code>conj:</code> demotion. Not an add; the +4 net is the two defs plus the
 two props.</li>
@@ -1290,11 +1290,11 @@ Those declarations were <strong>renamed on <code>main</code></strong> and the in
 names that no longer exist.</li>
 </ul>
 <p>That last item is what an un-regenerable generated file accumulates, and it is
-the same defect class Copilot caught in #6039 (a definition-index row pointing
+the same defect class Copilot caught in <a href="https://github.com/litlfred/qou/issues/6039">#6039</a> (a definition-index row pointing
 at a superseded declaration). While the generator was unrunnable, the only
-repair was hand-editing — which is what #6039 did for the one row it knew
+repair was hand-editing — which is what <a href="https://github.com/litlfred/qou/issues/6039">#6039</a> did for the one row it knew
 about, and which cannot find the rows nobody is looking at.</p>
-<p><strong>Provenance note, deliberate.</strong> #150's own body asked that downstream
+<p><strong>Provenance note, deliberate.</strong> <a href="https://github.com/litlfred/qou/issues/150">#150</a>'s own body asked that downstream
 regenerations follow its landing so their provenance points at a producer on
 <code>main</code> rather than a local patch. This regeneration was run <em>after</em> the merge,
 from <code>main</code>'s copy, for exactly that reason — an earlier run during

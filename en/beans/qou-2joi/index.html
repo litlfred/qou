@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <code>qou-q4oa</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-q4oa/">Statement-correctness reports (owner-gated content changes)</a> <a href="../qou-q4oa/"><code>qou-q4oa</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T13:20:20Z">2026-08-24 13:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:28:09Z">2026-11-24 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1311,7 +1311,7 @@ G[0,1] = 0.6126880371464652   z_D(proton)
 <pre><code>t_proton . ker(G_proton) = -1.11e-16    objective FLAT along the null dir
 t_muon   . ker(G_proton) = +2.21e-08    objective TILTED
 </code></pre>
-<p>The convention-D Gram is singular (corank 1), and <code>||G @ gramRadicalD|| = 3.8e-16</code> confirms the PR #5618 Lean radical IS the numerical null direction. A
+<p>The convention-D Gram is singular (corank 1), and <code>||G @ gramRadicalD|| = 3.8e-16</code> confirms the <a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a> Lean radical IS the numerical null direction. A
 flat objective makes the radical harmless; tilt it by 2e-8 and the optimum
 slides along it to the artificial <code>M_bound</code> (x*[0] pinned at exactly -1e6). The
 box multiplier is then nonzero and <code>dual_obj = n_target*y0</code> omits it — the
@@ -1345,7 +1345,7 @@ rho_w_crystal_vertex_trace
 </code></pre>
 <p>The first one consumes a witness with "proton" IN ITS FILENAME while classified
 muon. NOT fixed here: each needs checking for whether it is a deliberate
-comparison (migration constraint 3), and the bulk sweep is qou-1c4y.</p>
+comparison (migration constraint 3), and the bulk sweep is <a href="../qou-1c4y/">qou-1c4y</a>.</p>
 <p><strong>The reason this matters more than 11 files.</strong> None of these currently produce
 a status disagreement — the gate is at 0. The borromean one was caught only
 because a SINGULAR Gram amplified a 2e-8 anchor tilt into a 2e-2 duality gap.
@@ -1429,7 +1429,7 @@ cross-check discrepancy is, and it is pre-existing and unexplained.</p>
 assertions with ORDER-UNITY discrepancies (<code>gate_near_cancellation_A3</code>
 computed -0.4709 vs expected -0.0337). A 1e-8 anchor difference cannot produce
 that. No block cites the witness, so it is not a status disagreement. Its
-<code>gate_near_cancellation_A3</code> / <code>cancellation_fails_A7</code> pair IS bean qou-zf9n
+<code>gate_near_cancellation_A3</code> / <code>cancellation_fails_A7</code> pair IS bean <a href="../qou-zf9n/">qou-zf9n</a>
 item 4 (A=3 mirror fails to cancel while A=7 does) — same producer, separate
 investigation.</p>
 <p><strong>Why borromean was different, and why the amplifier is the real lesson.</strong> Its
@@ -1440,19 +1440,19 @@ what made it visible and what made it matter. Absent such an amplifier the
 straddle is mostly cosmetic, which is the opposite of what I asserted.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress (PR #8443)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8443">PR #8443</a>)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityReadoutPartitionWeightBraidedTraceSurfaceGenusPolarizationPair.lean</code> (wired in <code>QOU.lean</code>).</li>
-<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json</code> (<code>Commit 1</code> = <code>76eb5ed3bb589e3c0713062c1916ff3df6e16b60</code>, <code>HEAD</code> = <code>bd4d50a998e0b0519e966f309ff7ef17c810abac</code>).</li>
+<li>80-dps numerical witness stamped in <code>computations/probes/qou_10v9_2djn_2joi_4khc_51l1_8ava_probe.witness.json</code> (<code>Commit 1</code> = <a href="https://github.com/litlfred/qou/commit/76eb5ed3bb589e3c0713062c1916ff3df6e16b60"><code>76eb5ed3bb589e3c0713062c1916ff3df6e16b60</code></a>, <code>HEAD</code> = <a href="https://github.com/litlfred/qou/commit/bd4d50a998e0b0519e966f309ff7ef17c810abac"><code>bd4d50a998e0b0519e966f309ff7ef17c810abac</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8443, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "bean(qou-2joi): both disagreements resolved; the straddle is a class of 11"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8443">#8443</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-24: "bean(<a href="./">qou-2joi</a>): both disagreements resolved; the straddle is a class of 11"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-21 — paper-structure drain (<a href="https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh">https://claude.ai/code/session_01Qmmkt8R1YXFpKDbBiKB3hh</a>)</h2>
 <p>blm1990 registered and refs added on main. Left: lusztig1990 DOI conflict (references json 10.2307/1990961 vs two Lean files 10.2307/2152736) — no DOI resolver reachable from this container, not guessed. Wenzl 1988 / Jones 1987 still not ingested.</p>
 <p>Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.</p>
 <p>Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.</p>
-<p>Closed post-merge: landed on origin/main in PR #9318 (7413a02e71e).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9318">PR #9318</a> (7413a02e71e).</p>
 
 
 </section>

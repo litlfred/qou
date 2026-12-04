@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Direct finite-dim Hochschild-1 computation at the ACTUAL Bring case (H_5, 5th root of unity), extending the verified n=3 mechanism check (hh1_hecke_outer_derivations.py: dim HH^1=1 at roots of unity, 0 generic). Uses the merged HochschildH1.lean Der/Inn infra + OuterDerivationResidue. Deliverable: dim HH^1(H_5(zeta_5)) and the outer-derivation structure. Tractable, decisive, formalizable. NECESSARY not sufficient for res!=0 (see bean B). Parent thread: PR #4687.</p>
-<h2>DONE 2026-08-08 (PR #4788, branch claude/l2-gap-prunes-2026-08-08)</h2>
+<p>Direct finite-dim Hochschild-1 computation at the ACTUAL Bring case (H_5, 5th root of unity), extending the verified n=3 mechanism check (hh1_hecke_outer_derivations.py: dim HH^1=1 at roots of unity, 0 generic). Uses the merged HochschildH1.lean Der/Inn infra + OuterDerivationResidue. Deliverable: dim HH^1(H_5(zeta_5)) and the outer-derivation structure. Tractable, decisive, formalizable. NECESSARY not sufficient for res!=0 (see bean B). Parent thread: <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a>.</p>
+<h2>DONE 2026-08-08 (<a href="https://github.com/litlfred/qou/pull/4788">PR #4788</a>, branch claude/l2-gap-prunes-2026-08-08)</h2>
 <p><strong>dim HH^1(H_5(zeta_5)) = 1</strong> — semisimple control at generic q gives 0. Built a
 general-n engine (regular rep constructed programmatically); regresses exactly
 against the merged hand-coded hh1_hecke_outer_derivations.py at n=3 (0/1/1).</p>
@@ -1225,13 +1225,13 @@ cocenter HH_0, so it CAN move tr_M. Inner derivations act as zero on HH_0, so th
 induced action is canonically attached to the class. This direction is EXACT
 (rank_p &#x3C;= rank_0, so a non-containment mod p persists to characteristic 0), and
 it closes the degree-mismatch worry the 08-08 assessment raised.</p>
-<p><strong>The bar-parity sub-test is VACUOUS — but this DUPLICATES bean <code>qou-qb8b</code>,
+<p><strong>The bar-parity sub-test is VACUOUS — but this DUPLICATES bean <a href="../qou-qb8b/"><code>qou-qb8b</code></a>,
 which landed on main first the same day</strong> (docs/audits/2026-08-08-hh1-outer-
 class-bar-parity-prune-does-not-exist.md). Cite that one; mine is independent
 corroboration only, and its audit explicitly advised NOT running this leg.
 Corpus-grep failure on my part: checked at session start, not re-checked before
 claiming. The genuinely new parts are the H_5(zeta_5) dimension count + cocenter
-rank (which qou-qb8b left as "remains worth doing") and the cost correction
+rank (which <a href="../qou-qb8b/">qou-qb8b</a> left as "remains worth doing") and the cost correction
 (480 unknowns, not the 14,400 that audit estimated -- so H_5 is cheap). Over Q(zeta), bar is a sigma-semilinear
 algebra automorphism of H_n(zeta) itself. With dim HH^1 = 1, [D^bar] = mu.[D]
 forces mu.sigma(mu) = 1; Hilbert 90 gives mu = nu/sigma(nu); and since

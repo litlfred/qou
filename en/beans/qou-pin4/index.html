@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Two findings from the 2026-08-08 <code>qou-pin2</code> work, both of which say the same
+<p>Two findings from the 2026-08-08 <a href="../qou-pin2/"><code>qou-pin2</code></a> work, both of which say the same
 thing: <strong>a file-local scan under-detects q₀ layer mixing.</strong></p>
 <h2>1. Transitive straddles (HIGH — same class as the fixed phase5c defect)</h2>
 <p>Three producers classify as <code>none</code> (no q₀ in their own file) yet reach <strong>both
@@ -1260,7 +1260,7 @@ whether they meet inside a single number.</p>
 widely imported, the blast radius is larger than these three.</p>
 <h2>2. My "spurious pins on symbolic producers" hypothesis was WRONG</h2>
 <p>I expected ~13 producers carrying a q₀ pin on a purely symbolic artifact (the
-<code>chi-deuteron-h6</code> / <code>qou-pin1</code> shape) and intended to drop those pins.</p>
+<code>chi-deuteron-h6</code> / <a href="../qou-pin1/"><code>qou-pin1</code></a> shape) and intended to drop those pins.</p>
 <p>A depth-1 transitive check found <strong>0 of 13 clean</strong> — every one reaches a q₀
 through a local import. So none of those pins is spurious, and dropping them
 would have destroyed 13 correct labels. Recorded because the negative is the
@@ -1272,7 +1272,7 @@ conservative for exactly this reason, and the conservatism held — nothing was
 mis-proposed — but the <code>none</code> bucket should not be read as "symbolic".
 Worth adding a depth-1 transitive pass so <code>none</code> means what a reader assumes.</p>
 <h2>3. 27 remaining cross-layer fallbacks</h2>
-<p><code>computations/audits/q0_cross_layer_fallback_scan.py</code> (new) finds <strong>31</strong> files
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_cross_layer_fallback_scan.py"><code>computations/audits/q0_cross_layer_fallback_scan.py</code></a> (new) finds <strong>31</strong> files
 (pre-fix) where a <strong>muon literal sits inside an <code>except</code> handler</strong> in a file
 that also reaches for a proton accessor — so on any import hiccup the producer computes at
 the ideal pin under proton labelling, with nothing signalling the switch.</p>

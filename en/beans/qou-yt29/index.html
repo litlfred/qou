@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T09:08:30Z">2026-09-03 09:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:33:40Z">2026-11-21 14:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Class A (hygiene) defect found but NOT fixed by the SM-surface Lean sweep (bean qou-08zf, 2026-09-03) because the file is outside that sweep's file list. mass-theory/categorical-linking-operation.lean defines LkMultiplicative and LkTraceCutSymmetric as Prop := True, proves them by trivial, and installs a GLOBAL instance canonical : CategoricalLinkingOperation R q — so conj:categorical-linking-operation is discharged for free (AGENTS.md §1a / §3b-tax, proof-claims-unencoded). The previous inlined copy in categorical-higgs-mechanism.lean has been DROPPED (not propagated); the Higgs carrier now states its linking input as MassEigenstateCountThree lk.</p>
+<p>Class A (hygiene) defect found but NOT fixed by the SM-surface Lean sweep (bean <a href="../qou-08zf/">qou-08zf</a>, 2026-09-03) because the file is outside that sweep's file list. mass-theory/categorical-linking-operation.lean defines LkMultiplicative and LkTraceCutSymmetric as Prop := True, proves them by trivial, and installs a GLOBAL instance canonical : CategoricalLinkingOperation R q — so conj:categorical-linking-operation is discharged for free (AGENTS.md §1a / §3b-tax, proof-claims-unencoded). The previous inlined copy in categorical-higgs-mechanism.lean has been DROPPED (not propagated); the Higgs carrier now states its linking input as MassEigenstateCountThree lk.</p>
 <p>FIX: state the post-trace multiplicativity and the trace-cut symmetry as content-bearing predicates over the substrate algebra and the Markov trace (the file already has class MarkovTraceCyclic and the conditional lemmas trace_cut_cyclicity_step etc.), remove the global instance, keep the three genuinely proved properties as theorems, and register the carrier in docs/audits/lean-vacuity-review-ledger.json. Verify lean-direct.</p>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p><strong>Completed.</strong> <code>a40e260b58</code> removed the global <code>instance canonical</code>; <code>mass-theory/categorical-linking-operation.lean</code> at <code>2ae54ab401</code> says the class has no instance and proves <code>no_global_instance</code>. The <code>:= True</code> lines that remain (18-19) are in the docstring, recording the old state.</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p><strong>Completed.</strong> <a href="https://github.com/litlfred/qou/commit/a40e260b58"><code>a40e260b58</code></a> removed the global <code>instance canonical</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/categorical-linking-operation.lean"><code>mass-theory/categorical-linking-operation.lean</code></a> at <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a> says the class has no instance and proves <code>no_global_instance</code>. The <code>:= True</code> lines that remain (18-19) are in the docstring, recording the old state.</p>
 
 
 </section>

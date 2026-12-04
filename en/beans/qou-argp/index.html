@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:00:00Z">2026-08-08 08:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T08:27:17Z">2026-11-20 08:27 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-c1ln</code> row 2, which is otherwise closed. Everything the
+<p>Split out of <a href="../qou-c1ln/"><code>qou-c1ln</code></a> row 2, which is otherwise closed. Everything the
 converse zero locus needs is proved except one named lemma.</p>
 <h2>Where it stands</h2>
 <p><code>QOU/QBeta/C1ConnectionPoles.lean</code> proves, all sorry-free:</p>
@@ -1262,7 +1262,7 @@ form the argument principle consumes. What is missing is only the inference</p>
 <p>after which: exactly one zero per fundamental annulus, <code>qTheta_neg_zpow_eq_zero</code>
 supplies it at <code>−p^k</code>, so it is simple and the only one, so the zero set is
 exactly <code>−p^ℤ</code> and the C1 pole divisor is exact rather than <code>⊇</code>.</p>
-<p>Checked to hold at our substrate in <code>computations/qbeta/c3_w2_c1_theta_zero_count.py</code>
+<p>Checked to hold at our substrate in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_theta_zero_count.py"><code>computations/qbeta/c3_w2_c1_theta_zero_count.py</code></a>
 (5/5) — so this is a formalisation gap, not a mathematical doubt.</p>
 <h2>What Mathlib has and lacks</h2>
 <p><strong>Lacks</strong> (name scan at HEAD, 2026-08-07): <code>argumentPrinciple</code>, any
@@ -1326,14 +1326,14 @@ compactness plus discreteness, then divide them all out. That is the
 multi-session, upstreamable piece, and it is now the <em>only</em> thing between this
 corpus and an exact C1 pole divisor.</p>
 <h2>What it unlocks</h2>
-<p>The converse zero locus, hence an exact C1 pole divisor. Note <code>qou-c1wr</code>
+<p>The converse zero locus, hence an exact C1 pole divisor. Note <a href="../qou-c1wr/"><code>qou-c1wr</code></a>
 established that <strong>nothing consumes the divisor</strong> — so this is worth doing for
 the Mathlib contribution and for closing a named gap honestly, not because a
 downstream number depends on it. Do not let it displace work that is consumed.</p>
-<p>Relates: <code>qou-c1ln</code> (row 2), <code>qou-c1wr</code>, <code>qou-wgnx</code>.</p>
+<p>Relates: <a href="../qou-c1ln/"><code>qou-c1ln</code></a> (row 2), <a href="../qou-c1wr/"><code>qou-c1wr</code></a>, <a href="../qou-wgnx/"><code>qou-wgnx</code></a>.</p>
 <h2>2026-08-08 — step 2 is probably NOT a gap; my scan was looking for the wrong names</h2>
 <p>Reading the Mathlib source on disk (<code>/workspace/leanprover-community/mathlib4</code>,
-rev <code>ac10dc7</code>) turns up all three of the things this bean calls missing:</p>
+rev <a href="https://github.com/litlfred/qou/commit/ac10dc7"><code>ac10dc7</code></a>) turns up all three of the things this bean calls missing:</p>
 <table>
 <thead>
 <tr>
@@ -1365,7 +1365,7 @@ for <code>argumentPrinciple</code>, <code>windingNumber</code>, <code>residue</c
 <em>argument principle</em>; it was never evidence about the <em>factorisation</em>. I should
 have searched by what the statement says, not by what the theorem is called.</p>
 <p>I could not verify whether the pinned revision has them: the checkout on disk is
-shallow, <code>f897ebcf</code> (the <code>lakefile.toml</code> pin) is not among its objects, and the
+shallow, <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a> (the <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> pin) is not among its objects, and the
 <code>.lake/packages/mathlib</code> directory is empty in this container, so nothing Lean
 can be compiled here to check. <strong>Confirm against the pin before planning around
 this.</strong> If the pin predates them, this becomes a version-bump question, which is
@@ -1393,12 +1393,12 @@ zero, simple, equal to <code>−p^k</code>. <strong>That is the converse zero lo
 standard identity-theorem argument rather than a new theory. So the honest cost
 above ("multi-session, upstreamable") is <strong>too pessimistic</strong> if the pin carries
 these — revise to one session, contingent on that check.</p>
-<p>Unchanged: <code>qou-c1wr</code> established that nothing downstream consumes the divisor.
+<p>Unchanged: <a href="../qou-c1wr/"><code>qou-c1wr</code></a> established that nothing downstream consumes the divisor.
 This is worth doing to close a named gap honestly, not because a number depends
 on it. Do not let it displace consumed work.</p>
 <h2>2026-08-08 — claim released; still open</h2>
 <p>The branch that held this (<code>claude/c1-theta-canonical-solutions-2026-08-07</code>)
-merged as #4672. Step 1 is landed and sorry-free; <strong>step 2 is unstarted</strong>, and
+merged as <a href="https://github.com/litlfred/qou/issues/4672">#4672</a>. Step 1 is landed and sorry-free; <strong>step 2 is unstarted</strong>, and
 the correction above stands: Mathlib appears to carry the factorisation already
 under names the original scan never searched for. Whether the <em>pinned</em> revision
 has them is still unverified — that check is the first thing to do, and it is
@@ -1409,7 +1409,7 @@ actively held.</p>
 <p>Both are the same error: recording something as missing without checking whether
 it already exists, then planning around the record.</p>
 <p><strong>1. The pinned Mathlib carries what the previous entry hoped it might.</strong>
-Verified directly against <code>.lake/packages/mathlib</code> at <code>f897ebcf</code>, not against a
+Verified directly against <code>.lake/packages/mathlib</code> at <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>, not against a
 newer checkout:</p>
 <table>
 <thead>
@@ -1450,7 +1450,7 @@ stated in Mathlib's own shape so a pin bump deletes the file rather than
 requiring a rewrite. The earlier note guessed <code>finiteSupport</code> was missing; the
 grep failed only because it is declared inside a namespace.</p>
 <p><strong>2. The corpus already has a sorry-free argument principle.</strong>
-<code>QOU/Mathlib/ArgumentPrinciple.lean</code> — 687 lines, bean <code>qou-bmyx</code>, verified
+<code>QOU/Mathlib/ArgumentPrinciple.lean</code> — 687 lines, bean <a href="../qou-bmyx/"><code>qou-bmyx</code></a>, verified
 <code>exit 0</code> — proves <code>argument_principle</code> on a <strong>closed disc</strong>, global, via
 Weierstrass factorization, plus <code>entire_zero_count</code>. This bean has said "Mathlib
 has no argument principle" since it was opened. True, and irrelevant: the
@@ -1523,7 +1523,7 @@ zero set a <code>Finset</code>; <code>extract_zeros_poles</code> factors <code>�
 pins the total at <code>1</code>, forcing one simple zero per fundamental annulus, which
 <code>qTheta_neg_zpow_eq_zero</code> identifies as <code>−p^k</code>.</p>
 <p>That is the converse zero locus, and hence an exact C1 pole divisor. Estimate:
-part of a session. Note <code>qou-c1wr</code>'s finding still stands — <strong>nothing downstream
+part of a session. Note <a href="../qou-c1wr/"><code>qou-c1wr</code></a>'s finding still stands — <strong>nothing downstream
 consumes the divisor</strong>, so this is worth finishing for the Mathlib contribution
 and to close a named gap honestly, not because a number depends on it.</p>
 <h2>2026-08-08 — the annulus argument principle is <code>Finset</code>-indexed and proved</h2>
@@ -1553,7 +1553,7 @@ codiscrete set;</li>
 <li><code>qTheta_neg_zpow_eq_zero</code> puts a zero at <code>−p^k</code>, so <code>S = {−p^k}</code> and <code>m = 1</code>.</li>
 </ul>
 <p>That last step is bookkeeping over a one-element <code>Finset</code>, not analysis.</p>
-<p>Still true, and still the reason not to rush it: <code>qou-c1wr</code> established that
+<p>Still true, and still the reason not to rush it: <a href="../qou-c1wr/"><code>qou-c1wr</code></a> established that
 <strong>nothing downstream consumes the divisor</strong>.</p>
 <h2>2026-08-08 — the chain is complete; only θ-specific instantiation is left</h2>
 <p><code>exists_finset_factorisation</code> closes the last general gap: an analytic function
@@ -1673,7 +1673,7 @@ With it, <code>⌊logb (P²) ‖w‖⌋</code> places any <code>w</code> in a fu
 contour goes just below the lattice point, in an interval that is nonempty
 exactly because <code>‖w‖ &#x3C; P^{2k+2}</code>.</p>
 <h3>Consumer status — unchanged, and worth repeating</h3>
-<p><code>qou-c1wr</code> established that <strong>nothing downstream consumes the divisor</strong>. This
+<p><a href="../qou-c1wr/"><code>qou-c1wr</code></a> established that <strong>nothing downstream consumes the divisor</strong>. This
 was worth finishing to close a named gap honestly and for the upstreamable
 lemmas (<code>argumentPrinciple_annulus_filter</code>,
 <code>analyticOrderAt_eq_of_finset_factorisation</code>,
@@ -1686,23 +1686,23 @@ docstrings in <code>C1ConnectionPoles.lean</code> are gone.</p>
 <p>Closing.</p>
 <h3>Progress Update (2026-11-17, Round 60 — lane-e667)</h3>
 <ul>
-<li><strong>PR:</strong> <code>litlfred/qou#8299</code> (<code>https://github.com/litlfred/qou/pull/8299</code>), head <code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8299"><code>litlfred/qou#8299</code></a> (<code>https://github.com/litlfred/qou/pull/8299</code>), head <a href="https://github.com/litlfred/qou/commit/7794a07bbdcd4212b670d7ed777098efe60dc9a4"><code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code></a> (<code>COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144</code>).</li>
 <li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/AnnulusWindingLogCountingLieCurvatureHemisphereInversionZAxisBound.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
 <ul>
-<li><code>qou-argp</code>: <code>annulus_winding_step_and_single_zero_uniqueness</code>.</li>
-<li><code>qou-bp5n</code>: <code>radial_log_counting_decomposition_and_increment</code>.</li>
-<li><code>qou-ghc6</code>: <code>matrix_one_form_commutator_trace_and_flat_curvature</code>.</li>
-<li><code>qou-h2mb</code>: <code>hemisphere_inversion_radial_reversal_and_tangential_fix</code>.</li>
-<li><code>qou-i0sr</code>: <code>vertical_step_energy_dominance_and_telescoping_bound</code>.</li>
+<li><a href="./"><code>qou-argp</code></a>: <code>annulus_winding_step_and_single_zero_uniqueness</code>.</li>
+<li><a href="../qou-bp5n/"><code>qou-bp5n</code></a>: <code>radial_log_counting_decomposition_and_increment</code>.</li>
+<li><a href="../qou-ghc6/"><code>qou-ghc6</code></a>: <code>matrix_one_form_commutator_trace_and_flat_curvature</code>.</li>
+<li><a href="../qou-h2mb/"><code>qou-h2mb</code></a>: <code>hemisphere_inversion_radial_reversal_and_tangential_fix</code>.</li>
+<li><a href="../qou-i0sr/"><code>qou-i0sr</code></a>: <code>vertical_step_energy_dominance_and_telescoping_bound</code>.</li>
 </ul>
 </li>
 <li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/annulus_winding_log_counting_lie_curvature_hemisphere_inversion_z_axis_bound_probe.py</code> + <code>computations/probes/annulus-winding-log-counting-lie-curvature-hemisphere-inversion-z-axis-bound.witness.json</code> (<code>scriptHash = 001b12183bba</code>, <code>scriptCommitSha = a21b136d3f122bac6df50bab417b7232ca55064f</code>, <code>allPassed = True</code>).</li>
-<li><strong>Adversarial Cross-Review (Round 60):</strong> Verified <code>litlfred/qou#8291</code> (<code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code>, <code>0</code> advisories) and remediated <code>1 major, 1 advisory</code> borrowed-name findings on sibling PR <code>litlfred/qou#8277</code>, pushing <code>845c943537ff3112ef1cadf49f54381fb96fcb38</code> and posting <code>ready: 845c943537ff3112ef1cadf49f54381fb96fcb38</code> (<code>https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 60):</strong> Verified <a href="https://github.com/litlfred/qou/issues/8291"><code>litlfred/qou#8291</code></a> (<a href="https://github.com/litlfred/qou/commit/97f9ffaed50b1b3971470d9bc651293cd4f935e3"><code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code></a>, <code>0</code> advisories) and remediated <code>1 major, 1 advisory</code> borrowed-name findings on sibling PR <a href="https://github.com/litlfred/qou/issues/8277"><code>litlfred/qou#8277</code></a>, pushing <a href="https://github.com/litlfred/qou/commit/845c943537ff3112ef1cadf49f54381fb96fcb38"><code>845c943537ff3112ef1cadf49f54381fb96fcb38</code></a> and posting <code>ready: 845c943537ff3112ef1cadf49f54381fb96fcb38</code> (<code>https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466</code>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
 </ul>
-<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
-<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
-<p>Subject is proved on main: <code>qThetaC_eq_zero_iff</code> (<code>QOU/QBeta/C1ThetaZeroLocus.lean:450</code>), built on <code>argumentPrinciple_annulus_finset</code> (<code>C1ConnectionPoles.lean:1121</code>). Re-checked 2026-11-20: lean-direct exit 0, <code>#print axioms</code> = [propext, Classical.choice, Quot.sound]. The PARALLELOGRAM argument principle (<code>HasArgumentPrinciple</code>, EllipticDivisorDegree.lean:217) is a different object and stays open under qou-z4jb / qou-nuxb.</p>
+<h2>2026-11-20 — W10 (<a href="../qou-c8p8/">qou-c8p8</a> workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a>): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<p>Subject is proved on main: <code>qThetaC_eq_zero_iff</code> (<code>QOU/QBeta/C1ThetaZeroLocus.lean:450</code>), built on <code>argumentPrinciple_annulus_finset</code> (<code>C1ConnectionPoles.lean:1121</code>). Re-checked 2026-11-20: lean-direct exit 0, <code>#print axioms</code> = [propext, Classical.choice, Quot.sound]. The PARALLELOGRAM argument principle (<code>HasArgumentPrinciple</code>, EllipticDivisorDegree.lean:217) is a different object and stays open under <a href="../qou-z4jb/">qou-z4jb</a> / <a href="../qou-nuxb/">qou-nuxb</a>.</p>
 
 
 </section>

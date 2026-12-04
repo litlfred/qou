@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-05T10:10:28Z">2026-10-05 10:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-05T13:37:57Z">2026-10-05 13:37 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while closing T6 (qou-kumy), 2026-10-05. The TOOLS report (docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md, line 84) says these become a <strong>long-run regeneration</strong> process. Measured, none of the three can run as written, so declaring them as Tools would put broken invocations into the KG.</p>
+<p>Found while closing T6 (<a href="../qou-kumy/">qou-kumy</a>), 2026-10-05. The TOOLS report (docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md, line 84) says these become a <strong>long-run regeneration</strong> process. Measured, none of the three can run as written, so declaring them as Tools would put broken invocations into the KG.</p>
 <ul>
-<li><code>computations/run-k8-overnight.sh</code> and <code>computations/run-overnight-mac.sh</code> both call <code>python3 hecke_characters.py</code> from <code>computations/</code>. That script now lives at <code>computations/hecke/hecke_characters.py</code>, so both exit at the first step.</li>
-<li><code>computations/run-sage-witnesses.sh</code> documents itself as <code>./scripts/run-sage-witnesses.sh</code> after <code>./scripts/setup-sage.sh</code>. Neither path exists. Its three inputs (<code>computations/sage-{borromean-gA,cgeom,nuclear-braid}.sage</code>) exist, but none of the three witnesses it promises (<code>computations/sage-*.witness.json</code>) is in the tree.</li>
+<li><code>computations/run-k8-overnight.sh</code> and <code>computations/run-overnight-mac.sh</code> both call <code>python3 hecke_characters.py</code> from <code>computations/</code>. That script now lives at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py"><code>computations/hecke/hecke_characters.py</code></a>, so both exit at the first step.</li>
+<li><code>computations/run-sage-witnesses.sh</code> documents itself as <code>./scripts/run-sage-witnesses.sh</code> after <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-sage.sh"><code>./scripts/setup-sage.sh</code></a>. Neither path exists. Its three inputs (<code>computations/sage-{borromean-gA,cgeom,nuclear-braid}.sage</code>) exist, but none of the three witnesses it promises (<code>computations/sage-*.witness.json</code>) is in the tree.</li>
 <li>The <code>hecke-k*.json</code> outputs (k6–k11) are committed, but no content block names them as a witness, so the producer manifest (tool-defs/producers.json) does not reach them.</li>
 </ul>
 <h2>Owner decision</h2>
 <ul>
-<li><strong>A: repair.</strong> Point the two Hecke drivers at <code>computations/hecke/</code>, fix the sage driver's paths, and declare all three as Tools under a long-run-regeneration process with the same approval gate as witness-refresh. No outputs are re-run without approval.</li>
+<li><strong>A: repair.</strong> Point the two Hecke drivers at <a href="https://github.com/litlfred/qou/tree/HEAD/computations/hecke"><code>computations/hecke/</code></a>, fix the sage driver's paths, and declare all three as Tools under a long-run-regeneration process with the same approval gate as witness-refresh. No outputs are re-run without approval.</li>
 <li><strong>B: retire.</strong> Move the three drivers to fsh-guts/deprecated/ (never deleted), and leave their committed outputs as they are.</li>
 </ul>
 <p>Default if no answer: nothing changes, and the drivers stay broken where they are.</p>

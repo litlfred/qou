@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:44:57Z">2026-08-23 13:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:07:54Z">2026-11-29 10:07 UTC</time></td></tr>
     </tbody></table>
@@ -1234,17 +1234,17 @@ scriptHash
 </code></pre>
 <p>The committed witness carries <code>q0Anchor: "muon"</code> and
 <code>q0Value: "1.10997859555733471989…"</code>. <strong>The re-run emits neither.</strong></p>
-<h2>Why this is load-bearing for #5500</h2>
+<h2>Why this is load-bearing for <a href="https://github.com/litlfred/qou/issues/5500">#5500</a></h2>
 <p>The muon-anchored set is <em>defined</em> by those two fields — both the sweep's
 target list and <code>q0_anchor_consistency_audit</code>'s scope. So for any witness that
 behaves this way, regenerating it does not fix its <code>Q0_FLIP</code>; it removes the
 witness from the audited population. The audit moves toward green because the
 flagged witnesses <strong>stopped declaring an anchor</strong>, not because their anchors
-were corrected. #5500's plan is "regenerate all 53", so the size of this class
+were corrected. <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>'s plan is "regenerate all 53", so the size of this class
 decides whether that plan measures what it intends to.</p>
 <h2>A hypothesis I formed and then refuted — do not repeat it</h2>
 <p><code>witness.py</code> resolves the anchor by looking the producer's stem up in
-<code>computations/q0_anchor_manifest.json</code>. <strong>41 of the 55</strong> in-scope producers are
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>. <strong>41 of the 55</strong> in-scope producers are
 absent from that manifest, which looks like an immediate explanation and a
 count.</p>
 <p>It is not, and the count is wrong. <code>q0_anchor_consistency_audit.py</code> is <strong>also</strong>
@@ -1260,8 +1260,8 @@ run in progress. Wait for it rather than estimating it.</p>
 <p>For each producer that does drop the stamp, the fix is at the producer or its
 manifest entry — restore the stamp <strong>before</strong> regenerating, so the regenerated
 witness stays inside the audit rather than leaving it.</p>
-<h2>Cross-link: <code>qou-khmj</code> on main found the same mechanism from the other side</h2>
-<p>Filed independently at 13:14Z (<code>df9e1f3a95</code>), while this sweep was running:</p>
+<h2>Cross-link: <a href="../qou-khmj/"><code>qou-khmj</code></a> on main found the same mechanism from the other side</h2>
+<p>Filed independently at 13:14Z (<a href="https://github.com/litlfred/qou/commit/df9e1f3a95"><code>df9e1f3a95</code></a>), while this sweep was running:</p>
 <blockquote>
 <p><code>gen_q0_anchor_manifest.py</code> does not detect three proton-pinned producers …
 All three import <code>Q_MP</code>/<code>Q_50_DIGIT_STR</code> from <code>q_parameter</code> (so NOT
@@ -1278,7 +1278,7 @@ paper over a generator that will keep omitting the next producer.</p>
 <thead>
 <tr>
 <th></th>
-<th><code>qou-khmj</code></th>
+<th><a href="../qou-khmj/"><code>qou-khmj</code></a></th>
 <th>this bean</th>
 </tr>
 </thead>
@@ -1307,30 +1307,30 @@ a smaller problem than one that closes itself while you watch.</p>
 <p>This also settles why the committed witness has a stamp at all: it was written
 when detection covered that producer, or with an anchor passed explicitly.
 Either way the record and the current generator now disagree, which is the
-thing to fix before #5500 regenerates anything.</p>
+thing to fix before <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> regenerates anything.</p>
 <h2>Count update at 32/55: five, not one</h2>
 <p><code>q0Anchor (removed)</code> now appears in <strong>5 of 19</strong> SUBSTANTIVE results:</p>
 <ul>
-<li><code>a_operator/cyclic_intertwiner_verify.py</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/a_operator/cyclic_intertwiner_verify.py"><code>a_operator/cyclic_intertwiner_verify.py</code></a></li>
 <li><code>probe_9b_gate_interface_algebra.py</code></li>
-<li><code>probes/flavor_split_alpha_bond_dilog_probe.py</code></li>
-<li><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></li>
-<li><code>probes/trefoil_complex_volume_probe.py</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_bond_dilog_probe.py"><code>probes/flavor_split_alpha_bond_dilog_probe.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_alpha_dilog_expansion_probe.py"><code>probes/flavor_split_alpha_dilog_expansion_probe.py</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/trefoil_complex_volume_probe.py"><code>probes/trefoil_complex_volume_probe.py</code></a></li>
 </ul>
 <p>Roughly a quarter of the producers whose witnesses actually move also stop
 declaring their anchor when re-run. Extrapolating to the full 55 would be
 guessing, and the sweep will finish; the point already stands that this is a
 class, not the single instance it looked like.</p>
 <p>Note <code>flavor_split_alpha_bond_dilog_probe.py</code> is also one of the three paths
-<code>qou-6q7q</code> found drifting against current <code>main</code> — it was migrated there by
-<code>bc96793e5d</code> ("q0 literals: migrate the 5 unblocked sites"). So for that one,
+<a href="../qou-6q7q/"><code>qou-6q7q</code></a> found drifting against current <code>main</code> — it was migrated there by
+<a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a> ("q0 literals: migrate the 5 unblocked sites"). So for that one,
 re-measure after the rebase before concluding anything: the version measured
 here is not the version on main, and a q0-literal migration is exactly the kind
 of change that could either cause or cure the dropped stamp.</p>
 <h2>Measured against the sibling's landed fix — 3 of 5 covered, 2 not</h2>
-<p><code>qou-khmj</code> is <strong>in-progress</strong>, not idle, and its owner already landed
-<code>8b4825920b</code> ("the producer lookup was root-only, so half the corpus was
-invisible", #5550). The manifest grew <strong>410 → 645</strong> stems. So I am <strong>not</strong>
+<p><a href="../qou-khmj/"><code>qou-khmj</code></a> is <strong>in-progress</strong>, not idle, and its owner already landed
+<a href="https://github.com/litlfred/qou/commit/8b4825920b"><code>8b4825920b</code></a> ("the producer lookup was root-only, so half the corpus was
+invisible", <a href="https://github.com/litlfred/qou/issues/5550">#5550</a>). The manifest grew <strong>410 → 645</strong> stems. So I am <strong>not</strong>
 taking that work — it is mechanical, it has an owner, and duplicating it is
 exactly what the one-owner rule forbids. What follows is measurement, offered
 to them rather than a second attempt at their fix.</p>
@@ -1372,10 +1372,10 @@ three yes rows have had <em>a candidate cause</em> removed; whether the stamp ac
 survives regeneration is a re-measurement, not an inference. That check comes
 free after the rebase — the sweep records <code>q0Anchor (removed)</code> directly.</p>
 <p>The two "no" rows are the <code>flavor_split_alpha_*</code> pair, and they may fall under the
-sibling's own follow-up <code>qou-5t8y</code> (650 suffixed producers the manifest cannot
+sibling's own follow-up <a href="../qou-5t8y/"><code>qou-5t8y</code></a> (650 suffixed producers the manifest cannot
 see) — worth their checking against that scope rather than my guessing at it.</p>
 <p>Note <code>flavor_split_alpha_bond_dilog_probe</code> is <strong>doubly implicated</strong>: it is also
-one of <code>qou-6q7q</code>'s three paths that drifted on main. Its verdict here was
+one of <a href="../qou-6q7q/"><code>qou-6q7q</code></a>'s three paths that drifted on main. Its verdict here was
 measured against a pre-migration version <em>and</em> it is unlisted. That one needs
 re-measuring before any claim is made about it in either bean.</p>
 <h2>OBSERVED ON MAIN — this is no longer a predicted hazard</h2>
@@ -1384,7 +1384,7 @@ Nine witnesses left the muon-anchored set, and they split into two causes that
 must not be conflated:</p>
 <p><strong>Five re-pinned to proton</strong> — <code>q0Anchor: "proton"</code>,
 <code>q0Value: 1.109978582751380807591669</code>. Legitimate migration, the authorised
-<code>qou-1c4y</code> sweep doing its job. Not a defect.</p>
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a> sweep doing its job. Not a defect.</p>
 <p><strong>Four lost the stamp entirely</strong> — <code>q0Anchor</code> and <code>q0Value</code> <strong>absent</strong>:</p>
 <table>
 <thead>
@@ -1395,11 +1395,11 @@ must not be conflated:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>probes/flavor-split-alpha-bond-dilog.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor-split-alpha-bond-dilog.witness.json"><code>probes/flavor-split-alpha-bond-dilog.witness.json</code></a></td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>probes/flavor-split-alpha-dilog-expansion.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor-split-alpha-dilog-expansion.witness.json"><code>probes/flavor-split-alpha-dilog-expansion.witness.json</code></a></td>
 <td>yes</td>
 </tr>
 <tr>
@@ -1407,17 +1407,17 @@ must not be conflated:</p>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>probes/binding-qgaussian-ell1-ceiling-measurement.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding-qgaussian-ell1-ceiling-measurement.witness.json"><code>probes/binding-qgaussian-ell1-ceiling-measurement.witness.json</code></a></td>
 <td>no not predicted</td>
 </tr>
 </tbody>
 </table>
 <p>Three of the four are producers this sweep independently flagged as
-anchor-stamp droppers — and they are three of the <strong>four that #5550 did not
+anchor-stamp droppers — and they are three of the <strong>four that <a href="https://github.com/litlfred/qou/issues/5550">#5550</a> did not
 cover</strong>. The prediction and the observation were made from different directions
 and agree.</p>
-<p><strong>The fourth was not predicted</strong>, and that matters: it is one of <code>qou-6q7q</code>'s
-main-drift paths (migrated by <code>bc96793e5d</code>), so the version that lost its stamp
+<p><strong>The fourth was not predicted</strong>, and that matters: it is one of <a href="../qou-6q7q/"><code>qou-6q7q</code></a>'s
+main-drift paths (migrated by <a href="https://github.com/litlfred/qou/commit/bc96793e5d"><code>bc96793e5d</code></a>), so the version that lost its stamp
 is not the version I measured. Do not count it as a confirmation; count it as a
 second, separate route to the same end state.</p>
 <h2>Why this is the consequential half</h2>
@@ -1433,14 +1433,14 @@ while this sweep was measuring it.</p>
 <li>A drop in <code>Q0_FLIP</code> is <strong>not</strong> evidence of progress on its own. Any report of
 that count needs the <code>Q0_ANCHOR_MISSING</code> count beside it, or it cannot be
 read.</li>
-<li>Before #5500 regenerates its 53, the stamp-emission has to be fixed at the
+<li>Before <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> regenerates its 53, the stamp-emission has to be fixed at the
 producer/generator, or the tranche converts flips into missing-anchors at
 scale — the audit goes green and the corpus is <em>less</em> checkable than before.</li>
 <li>The 4 above are already in that state and need the stamp restored, not merely
 re-pinned.</li>
 </ul>
 <h2>A FOURTH mechanism — and the one no audit can see</h2>
-<p>Found by re-running <code>parabolic_cylinder_channel_mixing_probe</code> for <code>qou-n7ue</code>.
+<p>Found by re-running <code>parabolic_cylinder_channel_mixing_probe</code> for <a href="../qou-n7ue/"><code>qou-n7ue</code></a>.
 Its regenerated witness moved <code>constants.q_0</code> from the muon value to the
 proton value (<code>ppb_vs_canonical</code> <code>-1.79e-08</code> → <code>-11.537117889980326</code>), while
 its top-level stamp still reads <code>q0Anchor: muon</code>.</p>
@@ -1475,7 +1475,7 @@ regeneration are now:</p>
 <tbody>
 <tr>
 <td>1</td>
-<td>deliberate re-pin to proton (<code>qou-1c4y</code>)</td>
+<td>deliberate re-pin to proton (<a href="../qou-1c4y/"><code>qou-1c4y</code></a>)</td>
 <td>yes — reclassified</td>
 </tr>
 <tr>
@@ -1497,10 +1497,10 @@ regeneration are now:</p>
 </table>
 <p>Not fixed here — the fix is either to reclassify the consumer or to stop
 copying a constant the producer does not own, and that is a scoping call. But
-it sharpens the #5500 recommendation: an audit that reads <code>Q0_OK</code> does not
+it sharpens the <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> recommendation: an audit that reads <code>Q0_OK</code> does not
 establish that a witness was computed at the anchor it claims.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): The 4 stamp-dropped witnesses named in the bean (probes/flavor-split-alpha-bond-dilog, -dilog-expansion, signed-crossing-feasibility, probes/binding-qgaussian-ell1-ceiling-measurement) all carry q0Anchor 'proton' on main. Refill blocked by ratchet at scripts/precision-gates.sh:71. Mechanism #4 is covered by qou-zk51.
+<p>Evidence (checked on main 84c93f9fc): The 4 stamp-dropped witnesses named in the bean (probes/flavor-split-alpha-bond-dilog, -dilog-expansion, signed-crossing-feasibility, probes/binding-qgaussian-ell1-ceiling-measurement) all carry q0Anchor 'proton' on main. Refill blocked by ratchet at scripts/precision-gates.sh:71. Mechanism #4 is covered by <a href="../qou-zk51/">qou-zk51</a>.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

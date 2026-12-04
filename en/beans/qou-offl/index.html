@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-31T19:30:00Z">2026-07-31 19:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:36Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1223,14 +1223,14 @@ details.bb-more > .bb-log-list {
 <p>Literature anchors:</p>
 <ul>
 <li>Gukov, "Three-dimensional quantum gravity, Chern-Simons theory, and the A-polynomial" — generalized volume conjecture, continuous u.</li>
-<li>H. Murakami — cone-manifold volumes from deformed colored Jones limits (figure-eight AND Borromean rings; the latter feeds qou-mcus).</li>
+<li>H. Murakami — cone-manifold volumes from deformed colored Jones limits (figure-eight AND Borromean rings; the latter feeds <a href="../qou-mcus/">qou-mcus</a>).</li>
 <li>Hodgson–Kerckhoff, "Rigidity of hyperbolic cone-manifolds and hyperbolic Dehn surgery" (JDG 48, 1998) — real cone angles are rigid: an off-lattice ϑ is a well-defined geometric datum, not a fudge.</li>
 <li>Neumann–Zagier volume function Φ(u) for the derivative structure.</li>
 </ul>
 <p>The T4-inverted ϑ values are NOT on the (√3/2)·ln q₀ integer lattice — this route says they shouldn't be: the braid word determines a real slope (generalized filling coefficient), quantization to ℤ² is only for closed fillings.</p>
 <hr>
-<h2>2026-08-01 RE-SPEC — this is now the arc's live independent leg (PR #4513)</h2>
-<p><code>qou-rdmr</code> is refuted at scope (a), so this is the remaining candidate for an
+<h2>2026-08-01 RE-SPEC — this is now the arc's live independent leg (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>)</h2>
+<p><a href="../qou-rdmr/"><code>qou-rdmr</code></a> is refuted at scope (a), so this is the remaining candidate for an
 <code>A_ω</code>-independent determination of ϑ. Two corrections + a test spec.</p>
 <h3>Correction 1 — do NOT fit to the T4 ϑ values</h3>
 <p>This bean says to "fit probed ϑ values to real filling coefficients". Those ϑ
@@ -1315,12 +1315,12 @@ the trap: the cusp-shape route must yield theta ABSOLUTELY, per knot, or it
 buys nothing.</p>
 <h2>Progress (Round 57)</h2>
 <ul>
-<li>Round 57 (<code>litlfred/qou#8213</code>, commit <code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code>): Added <code>meridian_normSq_strict_mono_winding</code> and <code>off_lattice_inside_disk_ne_meridian</code> in <code>FigureEightDeformedMeridianWinding.lean</code> plus 80-dps mpmath witness.</li>
+<li>Round 57 (<a href="https://github.com/litlfred/qou/issues/8213"><code>litlfred/qou#8213</code></a>, commit <a href="https://github.com/litlfred/qou/commit/2301811899d7f5b7e6235c29e2d41d3e068ef89b"><code>2301811899d7f5b7e6235c29e2d41d3e068ef89b</code></a>): Added <code>meridian_normSq_strict_mono_winding</code> and <code>off_lattice_inside_disk_ne_meridian</code> in <code>FigureEightDeformedMeridianWinding.lean</code> plus 80-dps mpmath witness.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; open research. The latest note above points at batch PR #8213, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; open research. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8213">PR #8213</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
-<p><strong>Verdict: RESCOPE.</strong> RESCOPE, same reasons as parent qou-qnnq. Keep the geometric question (cone-manifold / generalized Dehn filling deformation of 4₁ and the Borromean rings, Hodgson–Kerckhoff rigidity) as formal mathematics. Drop any comparison to the T4-inverted ϑ values (data-conditioned) and the Δ_λ-magnitude role (see qou-qnnq). Stays open.</p>
+<p><strong>Verdict: RESCOPE.</strong> RESCOPE, same reasons as parent <a href="../qou-qnnq/">qou-qnnq</a>. Keep the geometric question (cone-manifold / generalized Dehn filling deformation of 4₁ and the Borromean rings, Hodgson–Kerckhoff rigidity) as formal mathematics. Drop any comparison to the T4-inverted ϑ values (data-conditioned) and the Δ_λ-magnitude role (see <a href="../qou-qnnq/">qou-qnnq</a>). Stays open.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

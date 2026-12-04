@@ -1214,7 +1214,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by running /prepare-merge on PR 6096 (the Roth arc). NOT caused by that branch: it changes
+<p>Found by running /prepare-merge on <a href="https://github.com/litlfred/qou/pull/6096">PR 6096</a> (the Roth arc). NOT caused by that branch: it changes
 20 files, none of them in this cluster, and the breaking commit is on main.</p>
 <p>THE BREAK. QOU/MathlibExt/QIntegerCanonical.lean:117 has</p>
 <pre><code>abbrev qIntGeo {R} [CommRing R] (q : R) (n : ℕ) : R := QOU.Mass.QHookDimension.qIntPoly q n
@@ -1233,7 +1233,7 @@ QOU.Archimedean.BorromeanVolumeCatalan, QOU.Archimedean.CatalanClausenBridge,
 QOU.HeckeAlgebra.JonesMarkovWenzl, QOU.HeckeAlgebra.MarkovTrace,
 QOU.MathlibExt.MacdonaldTelescope, QOU.MathlibExt.QPartitionCombinatorics,
 QOU.MathlibExt.WenzlSchurElement.
-QOU.Mathlib.Summary also fails here, which SUPERSEDES the older report (bean qou-1lb8) that it was
+QOU.Mathlib.Summary also fails here, which SUPERSEDES the older report (bean <a href="../qou-1lb8/">qou-1lb8</a>) that it was
 red at Summary.lean:100 on IwahoriHeckeAlgebra -- it no longer gets that far, so whether that
 second defect is still present is currently unknown and should not be quoted either way.</p>
 <p>CONSEQUENCE FOR THE AXIOM GATE. lean-axiom-guard refuses a verdict while any registry olean is
@@ -1242,10 +1242,10 @@ snapshot. So the keystone #print axioms gate cannot run on main at all until thi
 is the second time in this repo's history that a gate has been silently not-running; the first
 (qou-agrd) was a gate nothing invoked, this one is a gate nothing can satisfy.</p>
 <p>NOT FIXED HERE, deliberately. The fix is one declaration, but which one depends on what the qInt
-migration intends qIntGeo to be, and that is the qou-qint cluster's call, not the Roth arc's. A
+migration intends qIntGeo to be, and that is the <a href="../qou-qint/">qou-qint</a> cluster's call, not the Roth arc's. A
 guess that type-checks would be worse than the red, because the rfl above means a wrong choice
 propagates definitionally.</p>
-<p>Related: qou-qint (reconcile the eight q-integer definitions), qou-q7cm, qou-pv3a, qou-1lb8.</p>
+<p>Related: <a href="../qou-qint/">qou-qint</a> (reconcile the eight q-integer definitions), <a href="../qou-q7cm/">qou-q7cm</a>, <a href="../qou-pv3a/">qou-pv3a</a>, <a href="../qou-1lb8/">qou-1lb8</a>.</p>
 <h2>2026-08-30, same day -- FIXED ON MAIN, by main. Closing.</h2>
 <p>main's 68dc39ba72 ("fix: QIntegerCanonical is the second consumer of a namespace that moved")
 lands the repair. Re-verified on the merged tree:</p>
@@ -1261,12 +1261,12 @@ episode added ~1 day of not-being-satisfiable on top.</p>
 <p>None by this bean -- it was a report, and main fixed the defect. What the bean contributed was the
 measurement: 18 of 25 registry modules building and 7 failing on one reference, and the finding
 that QOU.Mathlib.Summary now fails at the same place rather than at Summary.lean:100, which
-SUPERSEDED the standing claim in qou-1lb8.</p>
+SUPERSEDED the standing claim in <a href="../qou-1lb8/">qou-1lb8</a>.</p>
 <h2>Still open, and inherited from this</h2>
-<p>qou-1lb8 claims main is red at QOU/Mathlib/Summary.lean:100 on IwahoriHeckeAlgebra R 2 q. While
+<p><a href="../qou-1lb8/">qou-1lb8</a> claims main is red at QOU/Mathlib/Summary.lean:100 on IwahoriHeckeAlgebra R 2 q. While
 QIntegerCanonical was broken, Summary could not reach that line, so the claim was unverifiable.
 Now that the import chain is repaired, whether that defect survives is CHECKABLE AGAIN and
-nobody has checked it. Left to qou-1lb8's owner rather than silently re-asserted.</p>
+nobody has checked it. Left to <a href="../qou-1lb8/">qou-1lb8</a>'s owner rather than silently re-asserted.</p>
 <h2>Correction to my own report</h2>
 <p>My first attempt at the axiom guard failed twice for two different reasons and I reported only
 the first. The first failure was genuine -- missing oleans, caused by main's red. After building

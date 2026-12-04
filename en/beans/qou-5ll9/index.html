@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T06:25:32Z">2026-08-30 06:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:24Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found while finishing the pin-straddle fix in <code>atomic_tr_m_helium4.py</code>
-(PR #6104, bean qou-y313). It is a DIFFERENT and OLDER defect, and the
+(<a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a>, bean <a href="../qou-y313/">qou-y313</a>). It is a DIFFERENT and OLDER defect, and the
 pin-straddle fix does not touch it — recorded separately so the two are not
 conflated.</p>
 <h2>Measured</h2>
@@ -1241,7 +1241,7 @@ untouched. Do not report the pin fix as addressing it.</p>
 (<code>atomic-tr-m-mpfr-50dps.witness.json</code>),</li>
 <li>and its tr_p / tr_n match <strong>neither</strong> committed layer.</li>
 </ol>
-<p>Leg 2 is fixed in PR #6104 (the field now reports the file actually read).
+<p>Leg 2 is fixed in <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a> (the field now reports the file actually read).
 Legs 1 and 3 are this bean.</p>
 <h2>Dates — consistent with the convention C→D excision, NOT established as it</h2>
 <pre><code>witness scriptCommitSha  d27b00274555  2026-06-15
@@ -1251,7 +1251,7 @@ upstream input last written                2026-08-29
 </code></pre>
 <p>So the record pre-dates the excision by ~1 month while its upstream input has
 been regenerated since. A 7.55% shift is convention-scale rather than
-pin-scale, and <code>docs/audits/2026-08-23-habiro-mass-table-convention-c-attribution.md</code>
+pin-scale, and <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-habiro-mass-table-convention-c-attribution.md"><code>docs/audits/2026-08-23-habiro-mass-table-convention-c-attribution.md</code></a>
 shows the corpus already tracks a convention-C attribution problem in this
 area — read that first.</p>
 <p><strong>HYPOTHESIS, not a finding.</strong> The dates and the magnitude are consistent with
@@ -1273,7 +1273,7 @@ folio/quantum-observable-universe/observations/atom-mass-full-hecke.ts   &#x3C;-
 is an observations block, so a 7.55% stale |tr_M| feeding it is not an internal
 bookkeeping issue.</p>
 <h2>Why I did not just regenerate it</h2>
-<p>Regenerating inside PR #6104 would silently absorb a convention migration into
+<p>Regenerating inside <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a> would silently absorb a convention migration into
 a PR scoped to pin straddles, changing numbers whose provenance I have not
 established, on a witness with 9 consumers and a reader-facing block
 downstream. The honest step is to establish leg 3's cause first.</p>
@@ -1295,11 +1295,11 @@ value of the day, and the upstream then moved without it.</p>
 </code></pre>
 <h3>NOT PROVEN — and my bean TITLE is imprecise because of it</h3>
 <p>The title says "pre-dates the C→D excision". That is literally true (the record
-is 2026-07-07; the excision <code>70d1ade383</code> is 2026-08-09 23:05) but it names the
+is 2026-07-07; the excision <a href="https://github.com/litlfred/qou/commit/70d1ade383"><code>70d1ade383</code></a> is 2026-08-09 23:05) but it names the
 wrong boundary. The operative fact is that the downstream pre-dates the
 <strong>upstream regeneration of 2026-08-16</strong>, a full week AFTER the excision.</p>
-<p>And <code>bd45adff92</code> does NOT document the regeneration. Its subject is
-"beans(qou-hdyp): closed — identity verified identically in q at n=3 and n=6",
+<p>And <a href="https://github.com/litlfred/qou/commit/bd45adff92"><code>bd45adff92</code></a> does NOT document the regeneration. Its subject is
+"beans(<a href="../qou-hdyp/">qou-hdyp</a>): closed — identity verified identically in q at n=3 and n=6",
 a broad beans/merge commit touching dozens of unrelated files. The witness
 value changed inside it without any commit-message account of why.</p>
 <p>So: <strong>do not write "the 7.55% is convention C" anywhere durable.</strong> What is
@@ -1313,7 +1313,7 @@ old witness recorded and check whether it equals 1.0653062286131670593652845
 to the digits available. That is a direct test and does not depend on reading
 commit archaeology. Only after it passes may the attribution be written down.</p>
 <h2>SETTLED 2026-08-30 — it IS convention C. Hypothesis -> finding.</h2>
-<p><code>computations/audits/he4_witness_convention_attribution_probe.py</code> (reproducible,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/he4_witness_convention_attribution_probe.py"><code>computations/audits/he4_witness_convention_attribution_probe.py</code></a> (reproducible,
 exit 0/1):</p>
 <pre><code>C-frame |tr_M(proton)|   1.0653062286131670594
 recorded                 1.0653062286131670594     |C-rec|/rec = 4.85e-50
@@ -1346,13 +1346,13 @@ run failed this way and looked like a type error rather than a logic error.</li>
 <h2>Now actionable</h2>
 <p>The fix is to regenerate <code>atomic-tr-m-helium4.witness.json</code> under D. The
 attribution is established, so this is no longer "changing numbers whose
-provenance is unknown". Still NOT done in PR #6104: that PR is scoped to the
+provenance is unknown". Still NOT done in <a href="https://github.com/litlfred/qou/pull/6104">PR #6104</a>: that PR is scoped to the
 pin straddles, and this is a convention migration with 9 Python consumers and
 the reader-facing <code>atom-mass-full-hecke</code> observations block downstream. It
 deserves its own change where the 7.55% move is the headline rather than a
 side effect.</p>
 <ul>
-<li><strong>Round 95 (<code>litlfred/qou#8426</code>)</strong>: Advanced in <code>feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1</code> (Commit 1 <code>d482ea2750e00fbd6e9e74457e935101b2f8b093</code>, Commit 2 <code>8ed5dd0ff69b4804c5e40f393e7c9157a2067a42</code>, probe sha256 <code>8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679</code>).</li>
+<li><strong>Round 95 (<a href="https://github.com/litlfred/qou/issues/8426"><code>litlfred/qou#8426</code></a>)</strong>: Advanced in <code>feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/d482ea2750e00fbd6e9e74457e935101b2f8b093"><code>d482ea2750e00fbd6e9e74457e935101b2f8b093</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/8ed5dd0ff69b4804c5e40f393e7c9157a2067a42"><code>8ed5dd0ff69b4804c5e40f393e7c9157a2067a42</code></a>, probe sha256 <code>8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679</code>).</li>
 </ul>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): computations/atomic-tr-m-helium4.witness.json now carries abs_tr_p_50dps 1.145759692457300869 and abs_tr_n_50dps 0.987743688115809571, matching the bean's live D output, q0Anchor proton, computedAt 2026-09-06.

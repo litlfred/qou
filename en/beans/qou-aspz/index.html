@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>NOT LEAN-PROVED. Established by compute only (PR #4513,
+<p>NOT LEAN-PROVED. Established by compute only (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>,
 computations/probes/qbeta_rdmr_rademacher_winding_probe.py).</p>
 <p>CLAIM: for the canonical 3-braid closures (sigma1 sigma2^-1)^n, whose SL(2,Z)
 image is (RL)^n, the Rademacher function vanishes: Phi((RL)^n) = 0.</p>
@@ -1223,7 +1223,7 @@ image is (RL)^n, the Rademacher function vanishes: Phi((RL)^n) = 0.</p>
 the Dedekind-sum formula in exact <code>Fraction</code> arithmetic, the RL-word count
 (Phi = sum a_i - sum b_i), and homogeneity Phi(A^n) = n*Phi(A). This is the
 basis of the scope-(a) refutation of the Rademacher route for theta_K.</p>
-<p>WHY IT MATTERS: the refutation is durable and load-bearing (qou-rdmr is closed
+<p>WHY IT MATTERS: the refutation is durable and load-bearing (<a href="../qou-rdmr/">qou-rdmr</a> is closed
 on it). A Lean proof would make it permanent rather than resting on three
 agreeing computations.</p>
 <p>WHAT A PROOF NEEDS: the substantive content is the homogeneity / word-count
@@ -1236,7 +1236,7 @@ the Dedekind-sum formula with the word count.</p>
 (<code>Mathlib.NumberTheory.DedekindSum</code>?  verify); the reciprocity law is the
 likely lever.</p>
 <hr>
-<h2>CLOSED 2026-08-08 (PR #4513) — proved sorry-free, by a different route</h2>
+<h2>CLOSED 2026-08-08 (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>) — proved sorry-free, by a different route</h2>
 <p><code>QOU/Knot/RademacherReversible.lean</code>. <code>Phi((RL)^n) = 0</code> is now Lean-proved for
 EVERY n, without Dedekind sums, without the word count, and without reciprocity.</p>
 <p><strong>THE BEAN'S PROPOSED LEVER DOES NOT EXIST.</strong> This bean guessed "Dedekind sums

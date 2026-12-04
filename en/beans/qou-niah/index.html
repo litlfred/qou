@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:54:36Z">2026-08-16 12:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:20Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ Jones-Markov' — i.e. it names C/D's referent while computing neither.</li>
 <p>Neither is a production file, and the registry's discovery pattern structurally
 cannot see them: its R4/R5 rule requires the function name to contain
 'borromean'. The registry logs the 1/delta vs z_C confusion as a PROSE
-conflation (bean qou-98g5) listing two non-code sites; these two are code.</p>
+conflation (bean <a href="../qou-98g5/">qou-98g5</a>) listing two non-code sites; these two are code.</p>
 <p>Proved (symbolic-exact, scope-(b)) in computations/probes/wenzl_level_family.py
 check W9 that it is at no level, by a DIFFERENT invariant than z_C: q/(q^2+1)
 IS in Q(q), so the field argument does not apply; instead z_r has numerator
@@ -1239,11 +1239,11 @@ q^(2r-1), so numerator degree 1 forces r = 1, and z_1 = q != q/(q^2+1).</p>
 <p>Next step: decide whether these two probes are wrong (should be z_D) or are
 deliberately computing something else and should say so. Also worth widening
 the registry's R4/R5 discovery pattern, which cannot currently reach them.</p>
-<p>Found while mapping the Wenzl level family, PR #5229.</p>
-<h2>Progress 2026-11-16 (PR #8187)</h2>
+<p>Found while mapping the Wenzl level family, <a href="https://github.com/litlfred/qou/pull/5229">PR #5229</a>.</p>
+<h2>Progress 2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8187">PR #8187</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>pow_level_mul_golden_of_inv_two_bracket</code>, <code>inv_two_bracket_not_wenzl_level_one</code>, <code>inv_two_bracket_not_wenzl_level_two</code>, and <code>inv_two_bracket_no_wenzl_level_of_sq_gt_add_one</code> in <code>QOU/QBeta/WenzlWeightVanishing.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>pow_level_mul_golden_of_inv_two_bracket</code>, <code>inv_two_bracket_not_wenzl_level_one</code>, <code>inv_two_bracket_not_wenzl_level_two</code>, and <code>inv_two_bracket_no_wenzl_level_of_sq_gt_add_one</code> in <code>QOU/QBeta/WenzlWeightVanishing.lean</code> + 80-dps <code>mpmath</code> probe (<a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>, <a href="https://github.com/litlfred/qou/commit/28237151a70df9ecb11495b374e141771a7b4a76"><code>28237151a70df9ecb11495b374e141771a7b4a76</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>

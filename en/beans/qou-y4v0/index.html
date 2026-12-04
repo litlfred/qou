@@ -1216,12 +1216,12 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Measured 2026-09-04 on <code>claude/q-riemann-hypothesis-gaps-zgxd8m</code> after merging
-<code>origin/main</code> <code>d0d473550a</code> (21 commits since <code>7297f2f6d5</code>).</p>
+<code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/d0d473550a"><code>d0d473550a</code></a> (21 commits since <a href="https://github.com/litlfred/qou/commit/7297f2f6d5"><code>7297f2f6d5</code></a>).</p>
 <h2>What moved</h2>
-<p><code>scripts/conditional-on-class-hypothesis-audit.ts</code> measures AGENTS.md §3b-cond
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/conditional-on-class-hypothesis-audit.ts"><code>scripts/conditional-on-class-hypothesis-audit.ts</code></a> measures AGENTS.md §3b-cond
 item 2 — does a block reported <code>conditional_on_class</code> actually bind a class
 from its own conjectural cone as a Lean <code>[Instance]</code> hypothesis. Its committed
-witness (<code>docs/audits/2026-09-03-conditional-on-class-hypothesis.witness.json</code>,
+witness (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-03-conditional-on-class-hypothesis.witness.json"><code>docs/audits/2026-09-03-conditional-on-class-hypothesis.witness.json</code></a>,
 generated before the merge) records:</p>
 <pre><code>binds_cone_class 9 | binds_other_carrier 72 | binds_no_carrier 45
 </code></pre>
@@ -1236,8 +1236,8 @@ in <code>binds_no_carrier</code> — the bucket for blocks whose Lean binds no c
 <p><code>git log 7297f2f6d5..d0d473550a</code> touches <strong>neither</strong> the block's <code>.ts</code> nor its
 <code>.lean</code>. So the block did not change; what changed is the set of class names in
 its conjectural cone, i.e. one of the <em>carriers</em> upstream. Two upstream commits
-are the obvious candidates — <code>f4587317d7</code> ("12 <code>axiom</code>s declared SYMBOLS, not
-claims: convert to <code>opaque</code>") and <code>63df086c63</code> ("close two more axioms by
+are the obvious candidates — <a href="https://github.com/litlfred/qou/commit/f4587317d7"><code>f4587317d7</code></a> ("12 <code>axiom</code>s declared SYMBOLS, not
+claims: convert to <code>opaque</code>") and <a href="https://github.com/litlfred/qou/commit/63df086c63"><code>63df086c63</code></a> ("close two more axioms by
 construction") — but <strong>that is a hypothesis, not a measurement</strong>: this bean did
 not identify which carrier changed or how.</p>
 <p><strong><code>binds_no_carrier</code> is a candidate set, not a violation count</strong> — the audit's
@@ -1269,9 +1269,9 @@ should never have existed.</p>
 <h2>Mechanism, established</h2>
 <p>The block's <code>lean.ref</code> is <code>qou:QOU.BraidsKnots.ReebBundleComplementEqualsVolume</code>,
 resolving to <code>content/quantum-observable-universe/lean/QOU/BraidsKnots/ReebBundleComplementEqualsVolume.lean</code>.</p>
-<p>At <code>6f8d8510de</code> — the commit that generated the committed witness — that file
+<p>At <a href="https://github.com/litlfred/qou/commit/6f8d8510de"><code>6f8d8510de</code></a> — the commit that generated the committed witness — that file
 declared <strong><code>class MassVolumeFactorization</code></strong>. It now declares only <code>def</code>s and
-theorems. The conversion is commit <strong><code>be967ae9f9</code></strong>, whose own message says it:</p>
+theorems. The conversion is commit <strong><a href="https://github.com/litlfred/qou/commit/be967ae9f9"><code>be967ae9f9</code></a></strong>, whose own message says it:</p>
 <blockquote>
 <p>This file declared <code>QOU.BraidsKnots.MassVolumeFactorization</code> with three
 fields — <code>markov_trace : ℝ</code>, <code>jsj_volume_sum : ℝ</code>, and
@@ -1284,7 +1284,7 @@ derives [its own conclusion].</p>
 it is right, and the block dropping out of <code>binds_cone_class</code> is the correct
 consequence. Nothing about the block needs fixing.</p>
 <h2>The finding worth keeping: the item-2 audit is BLIND TO ITEM 5</h2>
-<p><code>scripts/conditional-on-class-hypothesis-audit.ts</code> measures §3b-cond <strong>item 2</strong>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/conditional-on-class-hypothesis-audit.ts"><code>scripts/conditional-on-class-hypothesis-audit.ts</code></a> measures §3b-cond <strong>item 2</strong>
 — does the block bind a class from its own conjectural cone. It says nothing
 about <strong>item 5</strong>, which forbids that class from carrying the block's own
 conclusion. A block can therefore sit in <code>binds_cone_class</code> — the bucket that
@@ -1297,7 +1297,7 @@ their own direction. Worth folding an item-5 check in; not done here.</p>
 <ul>
 <li><strong>"REGRESSION (upstream)"</strong> — no. A correct upstream fix.</li>
 <li><strong>"a carrier in its cone changed [in the 21 commits <code>7297f2f6d5..d0d473550a</code>]"</strong>
-— the carrier did change, but <strong>not in that window</strong>. <code>be967ae9f9</code> is dated
+— the carrier did change, but <strong>not in that window</strong>. <a href="https://github.com/litlfred/qou/commit/be967ae9f9"><code>be967ae9f9</code></a> is dated
 2026-09-03 and is an ancestor of <em>both</em> ends; it reached this branch through
 an earlier merge. The window framing was inferred from when I happened to
 re-measure, not established. Checking <code>git merge-base --is-ancestor</code> against
@@ -1309,7 +1309,7 @@ hypothesis — a real defect")</strong> is excluded.</li>
 <p>The other three moves in the same re-measurement (<code>binds_other_carrier</code>
 72 → 69, i.e. three blocks going to <code>binds_no_carrier</code>) were <strong>not</strong>
 investigated. Do not assume the same cause; <code>MassVolumeFactorization</code> still
-exists as a class in <code>mass-theory/mass-volume-factorization.lean</code>, so the name
+exists as a class in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/mass-volume-factorization.lean"><code>mass-theory/mass-volume-factorization.lean</code></a>, so the name
 has not left the corpus.</p>
 
 

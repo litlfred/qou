@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Status 2026-09-06 — branch claude/ingest-uploads-2026-09-06, PR #6964</h2>
-<p>All eight PDFs from owner upload <code>4afe434526</code> are in <code>library/&#x3C;doc-id>/</code> with
+<h2>Status 2026-09-06 — branch claude/ingest-uploads-2026-09-06, <a href="https://github.com/litlfred/qou/pull/6964">PR #6964</a></h2>
+<p>All eight PDFs from owner upload <a href="https://github.com/litlfred/qou/commit/4afe434526"><code>4afe434526</code></a> are in <code>library/&#x3C;doc-id>/</code> with
 <code>structure.json</code>, <code>sections/*.md</code>, <code>candidates.json</code>, <code>summary.json</code>, a <code>ref()</code>
 row with a <code>library:</code> join, and a source-ledger row with a relevance triage:</p>
 <table>
@@ -1279,7 +1279,7 @@ row with a <code>library:</code> join, and a source-ledger row with a relevance 
 </tr>
 </tbody>
 </table>
-<p>Side result: Neumann-Zagier 1985 re-sectioned in full (<code>qou-dcd0</code>).</p>
+<p>Side result: Neumann-Zagier 1985 re-sectioned in full (<a href="../qou-dcd0/"><code>qou-dcd0</code></a>).</p>
 <p><strong>Proposed actions from the ledger, NOT yet beaned</strong> (the triage skill says
 one bean per core finding; opening them is the next step for whoever cites):</p>
 <ul>
@@ -1287,7 +1287,7 @@ one bean per core finding; opening them is the next step for whoever cites):</p>
 says the source is not held) and at <code>QOU.Mass.MaxContactSimplex:184</code>
 (kissing number 12, via Bezdek-Reid sec-006:11-13 citing Schuette-van der
 Waerden);</li>
-<li>compute-check <code>computations/gap1_max_contact_a5plus.py</code> (affine 3A-6 vs
+<li>compute-check <a href="https://github.com/litlfred/qou/blob/HEAD/computations/gap1_max_contact_a5plus.py"><code>computations/gap1_max_contact_a5plus.py</code></a> (affine 3A-6 vs
 the sub-affine 6n - Theta(n^{2/3}) maximum);</li>
 <li>cite [martelli2016] Thm 13.1.3 / Cor 13.1.4 at <code>alg:mba-step09a-mass-identity</code>
 (Vol(4_1) via the Lobachevsky function, currently uncited);</li>
@@ -1300,7 +1300,7 @@ platform 428ca5c and its <code>main</code> version does not run against the pin.
 INDEX arithmetic gap (dirs - rows != duplicates) is pre-existing: directories
 migrated on 2026-09-05 (d6091d15d4) with no <code>structure.json</code>.</p>
 <h2>Reduced twice on the coordinator's rebase (2026-09-07)</h2>
-<p>Sibling #6955 landed the sectioning of all eight documents on main; sibling #6962 then landed bibliography rows for the four supporting ones under its own ids (<code>hales-etal2010</code>, <code>bezdek-reid2013</code>, <code>martelli2016</code>, <code>li2026-two-sphere</code>) and deliberately created no reference for the four tangential ones. The eight <code>ref()</code> rows and eight ledger rows this session wrote are therefore DROPPED from PR #6964 (four would duplicate a document under a second id, one — <code>martelli2016</code> — would collide on the id itself; four contradict a landed triage judgement). What #6964 still carries: the eight <code>candidates.json</code> extractions (main has none), the regenerated summaries, and the NZ 1985 re-section (<code>qou-dcd0</code>). The file:line locators measured here survive in the PR body and in the 2026-09-06 dialog-assessment audit.</p>
+<p>Sibling <a href="https://github.com/litlfred/qou/issues/6955">#6955</a> landed the sectioning of all eight documents on main; sibling <a href="https://github.com/litlfred/qou/issues/6962">#6962</a> then landed bibliography rows for the four supporting ones under its own ids (<code>hales-etal2010</code>, <code>bezdek-reid2013</code>, <code>martelli2016</code>, <code>li2026-two-sphere</code>) and deliberately created no reference for the four tangential ones. The eight <code>ref()</code> rows and eight ledger rows this session wrote are therefore DROPPED from <a href="https://github.com/litlfred/qou/pull/6964">PR #6964</a> (four would duplicate a document under a second id, one — <code>martelli2016</code> — would collide on the id itself; four contradict a landed triage judgement). What <a href="https://github.com/litlfred/qou/issues/6964">#6964</a> still carries: the eight <code>candidates.json</code> extractions (main has none), the regenerated summaries, and the NZ 1985 re-section (<a href="../qou-dcd0/"><code>qou-dcd0</code></a>). The file:line locators measured here survive in the PR body and in the 2026-09-06 dialog-assessment audit.</p>
 <h2>Summary of Changes</h2>
 <p>Session log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.</p>
 

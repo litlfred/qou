@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T22:49:46Z">2026-08-09 22:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T14:30:00Z">2026-11-21 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>What this bean found instead</h2>
 <p>The task was: write the missing producer for <code>prf:interface-knot-markov-z</code>'s
-4-atom table. The producer to build on is <code>computations/mass_at_3A_proper.py</code>
+4-atom table. The producer to build on is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a>
 (<code>atom_braid_word_3A</code>, <code>markov_trace_3A</code>). Line 76 of that file:</p>
 <pre><code class="language-python">Z_MARKOV = 1.0 / (Q0 ** 0.5 + QI ** 0.5)
 </code></pre>
@@ -1251,7 +1251,7 @@ working from.</p>
 </tr>
 <tr>
 <td><strong>third</strong></td>
-<td><strong>AST walk, <code>scripts/convention-c-producer-audit.py</code></strong></td>
+<td><strong>AST walk, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a></strong></td>
 <td><strong>178 actionable sites</strong></td>
 </tr>
 </tbody>
@@ -1272,16 +1272,16 @@ happened, in that order. Only shape-matching on the AST catches all of them.</p>
    1 site                sweeps
    6 sites               deliberately C-named (z_C, z_c) — labelled, not defects
 </code></pre>
-<p><strong><code>qou-mass</code> is the shipped package</strong> and is the sharpest item:</p>
+<p><strong><a href="../qou-mass/"><code>qou-mass</code></a> is the shipped package</strong> and is the sharpest item:</p>
 <ul>
-<li><code>qou-mass/src/qou_mass/_internal/hecke_characters.py:36</code></li>
-<li><code>qou-mass/src/qou_mass/_internal/markov_trace_recursive.py:54</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/hecke_characters.py#L36"><code>qou-mass/src/qou_mass/_internal/hecke_characters.py:36</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/markov_trace_recursive.py#L54"><code>qou-mass/src/qou_mass/_internal/markov_trace_recursive.py:54</code></a></li>
 </ul>
-<p><code>tools/pyhecke</code> (4 sites) is the registry's declared <code>blocked_migrations</code>
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke"><code>tools/pyhecke</code></a> (4 sites) is the registry's declared <code>blocked_migrations</code>
 exception — R9 asserts it rather than leaving it undetected — so it is excluded
 from the actionable count, not overlooked.</p>
 <h2>The instrument is committed</h2>
-<p><code>scripts/convention-c-producer-audit.py</code>, with a <code>--selftest</code> (15/15) whose
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a>, with a <code>--selftest</code> (15/15) whose
 fixtures are the real corpus spellings plus the convention-D forms that must NOT
 match. It found a genuine bug in itself on first run: <code>ast.unparse</code> emits
 <code>q ** 3</code>, so the <code>"**3"</code> guard never fired and <code>1/(q**3 + q**0.5)</code> was wrongly
@@ -1294,14 +1294,14 @@ Nothing walked the producers, which is why this went unmeasured for so long.</p>
 and it is not something to start unilaterally. The layers differ in risk and
 should probably be sequenced, not swept:</p>
 <ol>
-<li><strong><code>qou-mass</code> (2 sites)</strong> — shipped; highest consequence; do first.</li>
+<li><strong><a href="../qou-mass/"><code>qou-mass</code></a> (2 sites)</strong> — shipped; highest consequence; do first.</li>
 <li><strong><code>computations</code> live producers (119)</strong> — each drags its witnesses. Many may
 be convention-scoped anyway and need auditing individually, not substituting.</li>
 <li><strong><code>probes</code> (56)</strong> — exploratory; a C-era probe computing a C-era number for
 its own consumption may be legitimate history. Cheapest to leave, but they
 should at least be labelled so they stop reading as production.</li>
 </ol>
-<p>The blast-radius question from <code>qou-emyt</code> stands and is now much larger: the
+<p>The blast-radius question from <a href="../qou-emyt/"><code>qou-emyt</code></a> stands and is now much larger: the
 registry records 195.8 ppm on β_Bor and −197 ppm on m_p for the channels already
 migrated.</p>
 <h2>Not done</h2>
@@ -1312,11 +1312,11 @@ decision to parameterise that producer by <code>z</code> explicitly.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8313, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8313">#8313</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the table it would regenerate is convention C, and convention C is superseded (use D). Recommend: scrap the convention-C producer request; if the 4-atom table is still wanted, it is a new producer under D on the γγ word.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the table it would regenerate is convention C, and convention C is superseded (use D). Recommend: scrap the convention-C producer request; if the 4-atom table is still wanted, it is a new producer under D on the γγ word.</p>
 <h2>2026-11-21 — owner cleanup (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p><strong>Scrapped on owner approval</strong> (tap "Do all three", 2026-11-21). Evidence: the bean asks for a producer of a convention-C table (<code>z_s</code>, √q/(q+1)). Convention C is excised (owner ruling 2026-08-15, D canonical). A new producer would have to be written under D on the γγ-selected word (PR #7876), which is a different task, not this one.</p>
+<p><strong>Scrapped on owner approval</strong> (tap "Do all three", 2026-11-21). Evidence: the bean asks for a producer of a convention-C table (<code>z_s</code>, √q/(q+1)). Convention C is excised (owner ruling 2026-08-15, D canonical). A new producer would have to be written under D on the γγ-selected word (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>), which is a different task, not this one.</p>
 
 
 </section>

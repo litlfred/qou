@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-15T06:44:54Z">2026-09-15 06:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:16Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,8 +1222,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>MEASURED 2026-09-15 — three probes, one variable each</h2>
 <p>Found while running the required self-assuming audit on new work for bean
-<code>qou-h0ou</code>. This is the SUCCESSOR cause to <code>qou-24m2</code>, not a duplicate of it:
-<code>qou-24m2</code> (fixed 2026-08-22) taught rule 2 to parse <code>[name : T]</code> and <code>{name : T}</code>
+<a href="../qou-h0ou/"><code>qou-h0ou</code></a>. This is the SUCCESSOR cause to <a href="../qou-24m2/"><code>qou-24m2</code></a>, not a duplicate of it:
+<a href="../qou-24m2/"><code>qou-24m2</code></a> (fixed 2026-08-22) taught rule 2 to parse <code>[name : T]</code> and <code>{name : T}</code>
 binders and to match a projection APPLICATION. That fix works — probe C below
 confirms it live. The residual case is an instance binder with NO NAME AT ALL.</p>
 <p>Identical mathematics in all three probes (same class, same conclusion); only the
@@ -1246,7 +1246,7 @@ binder spelling and the projection differ:</p>
 </tr>
 <tr>
 <td>C</td>
-<td><code>[ctx : HasClaim X]</code> instance-implicit, NAMED (the qou-24m2 fix)</td>
+<td><code>[ctx : HasClaim X]</code> instance-implicit, NAMED (the <a href="../qou-24m2/">qou-24m2</a> fix)</td>
 <td><code>ctx.claim</code></td>
 <td>1 class-field-is-conclusion</td>
 </tr>
@@ -1277,26 +1277,26 @@ Verified by reading :159 against :197, NOT by the detector.</p>
 library. Calibrated against the three probes: flags B, correctly ignores A and C.</p>
 <p>🛑 Rule 2 additionally compares the field's declared TYPE against the conclusion,
 and a class carrying genuine HYPOTHESES that a theorem composes is legitimate
-(<code>q_bkm_criterion</code> is the verified exemplar). <code>qou-qf8t</code> measured and REFUTED the
+(<code>q_bkm_criterion</code> is the verified exemplar). <a href="../qou-qf8t/"><code>qou-qf8t</code></a> measured and REFUTED the
 tempting shortcut that counting distinct field projections discriminates the two.
 The scan makes no type comparison. Read 91 as "candidates the audit cannot even
 consider", never as 91 violations.</p>
 <h2>Deliberately NOT fixed here</h2>
-<p>Row 43 of <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> records that
+<p>Row 43 of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> records that
 fixing this same script's scan scope destroyed 106 of 329 committed
 adjudications. Widening rule 2 re-classifies the whole
-<code>docs/audits/lean-vacuity-review-ledger.json</code> — an owner call, not a side effect
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a> — an owner call, not a side effect
 of a branch sent to do something else.</p>
-<p>Cross-ref: <code>qou-24m2</code> (the named-binder cause, fixed), <code>qou-sa5c</code> (adjudication
-of the 5 that fix surfaced), <code>qou-qf8t</code> (type-equality half, completed),
-<code>qou-h0ou</code> (the branch this was found on),
-<code>docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md</code> §4.</p>
-<h2>Round 57 Implementation (PR #8350)</h2>
+<p>Cross-ref: <a href="../qou-24m2/"><code>qou-24m2</code></a> (the named-binder cause, fixed), <a href="../qou-sa5c/"><code>qou-sa5c</code></a> (adjudication
+of the 5 that fix surfaced), <a href="../qou-qf8t/"><code>qou-qf8t</code></a> (type-equality half, completed),
+<a href="../qou-h0ou/"><code>qou-h0ou</code></a> (the branch this was found on),
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md"><code>docs/audits/2026-09-15-rank-two-field-space-for-the-variational-derivative.md</code></a> §4.</p>
+<h2>Round 57 Implementation (<a href="https://github.com/litlfred/qou/pull/8350">PR #8350</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <code>35175f892e4827e826a23a3d007073dd800ff733</code>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
+<li>Implemented on branch <code>claude/round57-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/35175f892e4827e826a23a3d007073dd800ff733"><code>35175f892e4827e826a23a3d007073dd800ff733</code></a>, <a href="https://github.com/litlfred/qou/pull/8350">https://github.com/litlfred/qou/pull/8350</a>).</li>
 </ul>
 <h2>2026-11-21 (thread: Design the remaining Lean vacuity detectors)</h2>
-<p>Ported the PR #8350 hunk (anonymous binder keyed by class name, depth-aware := split) onto main in PR #8919 (issue #8918), owner ruling 2026-11-21. Corpus +5 candidates, 0 existing ledger entries moved; the 5 are needs-agent ledger rows under category proof-self-assuming-projection-py. Bean stays open until #8919 merges and the 5 are adjudicated. Follow-up: the TS audit (lean-vacuity-axiom-audit.ts) still skips anonymous binders.</p>
+<p>Ported the <a href="https://github.com/litlfred/qou/pull/8350">PR #8350</a> hunk (anonymous binder keyed by class name, depth-aware := split) onto main in <a href="https://github.com/litlfred/qou/pull/8919">PR #8919</a> (<a href="https://github.com/litlfred/qou/issues/8918">issue #8918</a>), owner ruling 2026-11-21. Corpus +5 candidates, 0 existing ledger entries moved; the 5 are needs-agent ledger rows under category proof-self-assuming-projection-py. Bean stays open until <a href="https://github.com/litlfred/qou/issues/8919">#8919</a> merges and the 5 are adjudicated. Follow-up: the TS audit (lean-vacuity-axiom-audit.ts) still skips anonymous binders.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

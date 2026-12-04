@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-06T11:48:04Z">2026-07-06 11:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:53Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,11 +1227,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> The prune reproduces, but its input Δtr_M is the convention-C object. The D-frame atom-word difference is a different rational function in integer powers of q, so the "half-integer u" obstruction may not even arise there. Rebuild the bridge witness from the D atomic witness and re-run before citing the pure-power refutation.</p>
-<p>Evidence: Re-ran <code>computations/probes/qbeta_fmap_power_class_prune.py</code>: exit 0, all pass, payload reproduces. Its input Δtr_M is read from <code>habiro/habiro-mode-to-ladder-bridge.witness.json</code> (computedAt 2026-08-08, no q0Anchor), which carries half-integer powers of q (z_C). I evaluated the current convention-D <code>habiro-coefficients-atomic.witness.json</code> tr_M(n)−tr_M(p) = (q−1)(q+1)(q⁴+1)(2q¹²−6q¹⁰+…+2)/(4q⁷(q²+1)²), and it is not equal to the bridge's Δtr_M (sympy simplify ≠ 0). The pinned a_n (C13) and the half-integer-u obstruction are therefore convention-C facts.</p>
+<p>Evidence: Re-ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_fmap_power_class_prune.py"><code>computations/probes/qbeta_fmap_power_class_prune.py</code></a>: exit 0, all pass, payload reproduces. Its input Δtr_M is read from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-mode-to-ladder-bridge.witness.json"><code>habiro/habiro-mode-to-ladder-bridge.witness.json</code></a> (computedAt 2026-08-08, no q0Anchor), which carries half-integer powers of q (z_C). I evaluated the current convention-D <code>habiro-coefficients-atomic.witness.json</code> tr_M(n)−tr_M(p) = (q−1)(q+1)(q⁴+1)(2q¹²−6q¹⁰+…+2)/(4q⁷(q²+1)²), and it is not equal to the bridge's Δtr_M (sympy simplify ≠ 0). The pinned a_n (C13) and the half-integer-u obstruction are therefore convention-C facts.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

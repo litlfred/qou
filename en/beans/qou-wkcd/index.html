@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <code>qou-qs0e</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qs0e/">Quark state: definition on the q-tower, factor relations, SM / eightfold-way correspondence</a> <a href="../qou-qs0e/"><code>qou-qs0e</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T13:00:00Z">2026-11-15 13:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:25Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-hlx7/">GAP: source of the left-only weak coupling (V-A) — not a single Hecke letter</a> <code>qou-hlx7</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-hlx7/">GAP: source of the left-only weak coupling (V-A) — not a single Hecke letter</a> <a href="../qou-hlx7/"><code>qou-hlx7</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner question (relayed by coordinator session_01M5GA1LmsEf8tSMxFjMkmnn, tracker #7735):
+<p>Owner question (relayed by coordinator session_01M5GA1LmsEf8tSMxFjMkmnn, tracker <a href="https://github.com/litlfred/qou/issues/7735">#7735</a>):
 "L vs R on singlet vs doublets should be derivable somehow / related? anything in the lit?"
 and "does it depend on |q| > 1 vs |q| &#x3C; 1, or is it derivable from that? Is that the same as
 the convention of which crossing carries q in the skein weighting?"</p>
@@ -1240,13 +1240,13 @@ Branch: claude/weak-chirality-doublet-singlet-2026-11-15</p>
 <li>Literature: Connes-Chamseddine, LR-symmetric / Pati-Salam, SO(10), Furey,
 Bilson-Thompson / Gresnigt, Finkelstein, the Ozma problem.</li>
 </ol>
-<p>Starts from #7844 (OneSidedWeakVertex.lean), #7836 (HelicityCommonSource.lean),
-#7825 (PolarizationActionHecke / ChiralityPolarizationHopf / PolarizationRealStructure).</p>
-<h2>2026-11-15 result (PR #7855, draft; Lean verified at 6e1e536a9, lean-direct exit 0, sorry-free)</h2>
+<p>Starts from <a href="https://github.com/litlfred/qou/issues/7844">#7844</a> (OneSidedWeakVertex.lean), <a href="https://github.com/litlfred/qou/issues/7836">#7836</a> (HelicityCommonSource.lean),
+<a href="https://github.com/litlfred/qou/issues/7825">#7825</a> (PolarizationActionHecke / ChiralityPolarizationHopf / PolarizationRealStructure).</p>
+<h2>2026-11-15 result (<a href="https://github.com/litlfred/qou/pull/7855">PR #7855</a>, draft; Lean verified at 6e1e536a9, lean-direct exit 0, sorry-free)</h2>
 <ul>
 <li>Route 1: a letter fixes only h; the root relabel q ↦ −q⁻¹ swaps lines and W_L ↔ W_R
 (WeakChiralityRootLabel.lean). "Which crossing carries q" = "which root is q" = L/R.
-Per-letter modulus labelling flips under flavour (scope b, conditional on #7836).
+Per-letter modulus labelling flips under flavour (scope b, conditional on <a href="https://github.com/litlfred/qou/issues/7836">#7836</a>).
 q0 > 1 is declared, not derived (q-zero-complex-extension.md:11; solvers seed it).</li>
 <li>Owner ruling 2026-11-15: leftLine := eigenline where the positive generator σ has
 |eigenvalue| > 1 (LeftLineDefinition.lean). Derived: label-independent, flavour-blind,
@@ -1266,7 +1266,7 @@ lines (same failure as quaternion Sp(1)_left). H3 same (cited Wedderburn). n >= 
 FlavourDoubletOnLeftLine.lean.</li>
 <li>D2 long-braid limit: real (tendsto_normalised_pow) but no current observable in regime
 (scope a). T(3,5) 17.2 % from limit; 1e-3 needs N = 31. Probe
-long_braid_limit_dominant_line_probe.py ALL PASS; matches corpus W(q) (qou-egvf).
+long_braid_limit_dominant_line_probe.py ALL PASS; matches corpus W(q) (<a href="../qou-egvf/">qou-egvf</a>).
 Finding: convention D kills the all-R (sign) block and z_D is not relabel-invariant, so
 the D ruling already chose the side (agrees with leftLine = P+ at q > 1). Scope (a).</li>
 <li>D3 index character built from corpus indexRep + §7a rescaling; neg_flip no-braid-image
@@ -1275,8 +1275,8 @@ Lean verified at 4139a76ee (lean-direct exit 0, no sorryAx). Precision gates: th
 ratchets are tree-wide and do not name this branch's probe (no witness added).</li>
 </ul>
 <h2>2026-11-15 owner ruling (thread 'Map SM and eightfold way', decision card): D-H2 restated at the pair level</h2>
-<p>D-H2 = no stays for single letters (flip_ne_swap). Added: on γγ pairs the swap ι: σ ↦ −σ⁻¹ sends V = σᵢσᵢ₊₁⁻¹ to V̄ = σᵢ⁻¹σᵢ₊₁ (signs cancel on even words), so the pair orientation bit V/V̄ IS the chirality mirror. Flavour must come from elsewhere (n ≥ 4 lead, qou-wkcd). Lean lemma ι(V)=V̄ not yet written. Evidence: PR #7741 gg_two_orientations (03b13f15561), gg_decay (6ff2aaaa8bf).</p>
-<h2>2026-11-15 n >= 4 lead — four-strand left flavour doublet (PR #7957 draft, issue #7956)</h2>
+<p>D-H2 = no stays for single letters (flip_ne_swap). Added: on γγ pairs the swap ι: σ ↦ −σ⁻¹ sends V = σᵢσᵢ₊₁⁻¹ to V̄ = σᵢ⁻¹σᵢ₊₁ (signs cancel on even words), so the pair orientation bit V/V̄ IS the chirality mirror. Flavour must come from elsewhere (n ≥ 4 lead, <a href="./">qou-wkcd</a>). Lean lemma ι(V)=V̄ not yet written. Evidence: <a href="https://github.com/litlfred/qou/pull/7741">PR #7741</a> gg_two_orientations (03b13f15561), gg_decay (6ff2aaaa8bf).</p>
+<h2>2026-11-15 n >= 4 lead — four-strand left flavour doublet (<a href="https://github.com/litlfred/qou/pull/7957">PR #7957</a> draft, <a href="https://github.com/litlfred/qou/issues/7956">issue #7956</a>)</h2>
 <p>Thread "Derive flavour from the n ≥ 4 doublet". Branch claude/n4-left-flavour-doublet-2026-11-15 (9f1f05c7c).
 FlavourDoubletFourStrands.lean (lean-direct exit 0, std axioms only): explicit (3,1) rep of H4(q);
 sigma1 left line 2-dim (doublet), right 1-dim (singlet).</p>
@@ -1290,20 +1290,20 @@ strand-4 vertices (s2 s3^-1, mirror) flip it; nonzero sl2, c = 2(q^2+1)^2(q^4+1)
 Open: 3-strand words mix L and R; which of Ja/Jb is n is unassigned (owner call); physical
 reading is scope (a).</li>
 </ul>
-<h2>2026-11-15 19:2xZ — weak vertex on the n=4 J₄ doublet (PR #7957, commit 7d0faf867)</h2>
+<h2>2026-11-15 19:2xZ — weak vertex on the n=4 J₄ doublet (<a href="https://github.com/litlfred/qou/pull/7957">PR #7957</a>, commit 7d0faf867)</h2>
 <ul>
 <li>Lean (sorry-free): W(σ) = σ − h·P_L(σ). W on strands 1–2 commutes with J₄, so it never changes the J₄ flavour (weak_site1_comm, weak_site2_comm). On strand 4 the insertion between flavours is −h/[2]·eJ, and −h/[2]·fJ back (weak_site3_flips, weak_site3_flips_back). So a one-vertex n↔p step exists, and only on the 4th strand.</li>
 <li>Probe computations/probes/n4_weak_vertex_decay_probe.py (pre-registered, symbolic q, ALL PASS): in the reading-3 passing words, 31/48 have a positive-σ₃ slot; all 44 slots change Ja→Jb; but in most of these words the free word already flips flavour, and 40/44 slots also leak to σ₁'s right line. Only 8 slots flip ONLY through the vertex; 2 of them are leak-free (V0.V1.Vb0.Vb1 and Vb0.Vb1.V0.V1, slots 7 and 3).</li>
 <li>Still open: which of Ja/Jb is n (owner call); the right-line leak; vertex on inverse letters (not ruled).</li>
 </ul>
-<h2>2026-11-15 correction and open items (PR #7975, issue #7974)</h2>
+<h2>2026-11-15 correction and open items (<a href="https://github.com/litlfred/qou/pull/7975">PR #7975</a>, <a href="https://github.com/litlfred/qou/issues/7974">issue #7974</a>)</h2>
 <ul>
-<li>CORRECTION: the earlier note here said the strand-4 weak vertex is a one-vertex n&#x3C;->p step. That is wrong. The J4 label is the H3 isotypic sector: Ja = (3) (sigma1 = sigma2 = q), Jb = (2,1). Under Schur-Weyl that is the three-strand isospin 3/2 vs 1/2, NOT T3. Hecke elements commute with the U_q action (qou-0whz C2), so no braid word and no weak vertex changes n&#x3C;->p. Neither J4 state is n or p. Also corrected in a #7957 comment.</li>
+<li>CORRECTION: the earlier note here said the strand-4 weak vertex is a one-vertex n&#x3C;->p step. That is wrong. The J4 label is the H3 isotypic sector: Ja = (3) (sigma1 = sigma2 = q), Jb = (2,1). Under Schur-Weyl that is the three-strand isospin 3/2 vs 1/2, NOT T3. Hecke elements commute with the U_q action (<a href="../qou-0whz/">qou-0whz</a> C2), so no braid word and no weak vertex changes n&#x3C;->p. Neither J4 state is n or p. Also corrected in a <a href="https://github.com/litlfred/qou/issues/7957">#7957</a> comment.</li>
 <li>Inverse letters: weakVertex q^-1 sigma^-1 = weakVertex q sigma; the insertion is h*rightLine (WeakVertexInverseLetter.lean).</li>
 <li>Leak: the vertex on sigma1/sigma3 keeps the lines of sigma1; sigma2 is the leak (s2_leaks).</li>
 </ul>
 <h2>2026-11-20 — W2 cross-workstream briefing (owner: "make sure they know")</h2>
-<p>Full briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
+<p>Full briefing: <a href="https://github.com/litlfred/qou/pull/8526">PR #8526</a> comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
 Key points: Q_beta = (h[2]/2)<em>y3</em>E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n&#x3C;->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling ("3 2"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T09:01:48Z">2026-09-06 09:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:48Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner asked 2026-09-06: "If we restrict to Bring's surface can we do more" on A_ω. Corpus answer (bean qou-arc1, audit 2026-08-11-aomega-internal-derivation-attack-options.md §3 Route E): the ONLY Bring-specific handle on A_ω is Route E — derive the Neumann–Zagier gluing data of an ideal triangulation of S³∖K from the Bring embedding of K, so the 3d-index (hence the q→0 Stokes/DT count) becomes internal by construction.</p>
+<p>Owner asked 2026-09-06: "If we restrict to Bring's surface can we do more" on A_ω. Corpus answer (bean <a href="../qou-arc1/">qou-arc1</a>, audit 2026-08-11-aomega-internal-derivation-attack-options.md §3 Route E): the ONLY Bring-specific handle on A_ω is Route E — derive the Neumann–Zagier gluing data of an ideal triangulation of S³∖K from the Bring embedding of K, so the 3d-index (hence the q→0 Stokes/DT count) becomes internal by construction.</p>
 <p>THE WALL, stated so a Bring-restricted attempt starts here:</p>
 <ol>
 <li>A Bring embedding is a map K → X_Bring (genus-4 Riemann surface). It is surface data. An ideal triangulation is data on the cusped 3-manifold S³∖K. No dictionary surface-embedding → ideal triangulation exists in the corpus (grep 2026-09-06: docs/audits, content/, .beans — the only "Route E" hits are the UNRELATED binding-gap Route E of 2026-09-04/05). The Hecke–Farey triangulation of Bring's curve (library arxiv-2402.08782v1) triangulates the SURFACE, not the complement.</li>
@@ -1232,23 +1232,23 @@ details.bb-more > .bb-log-list {
 <p>Next honest step, if anyone reopens: construct, for 4₁ specifically, the relation between its genus-1 embedding (T₂,₃ ∪_H T₂,₃)^σ in Bring and the two-tetrahedron triangulation of its complement; that is a geometry target with no corpus precedent and no library precedent (0 CoHA/DT-categorification docs held).</p>
 <p>Not a result. A map of the wall. Stays open.</p>
 <p>2026-09-06 ATTACKED (owner: 'Derive neumann-zagier gluing data'). computations/probes/nz_gluing_from_braid_monodromy_probe.py derives the NZ data of S³∖4₁ with no SnapPy input: (σ₁σ₂⁻¹)² → Stallings monodromy [[2,1],[1,1]] (= R·L, Δ = t²−3t+1) → Floyd–Hatcher layering (2 tetrahedra) → edge equation z0 z1 (1−z0)(1−z1) = 1 (Thurston's), μ row (−1,0|0,−1), λ row (1,−1|1,−1). Checks: exact solution ω = e^{iπ/3}; Vol = 2Cl₂(π/3) to 50 dps; cusp modulus 2√3 i (and the sister V_{−φ} = m003 gets (1+√3 i)/2 from the same word); NZ Gram ω(μ,λ) = −2, edges isotropic; |det J_NZ| = √3 (= the corpus's SnapPy-derived value); A-polynomial elimination reproduces A_{4₁} exactly. General layering validated on R²L: 3 tetrahedra, shapes exactly in ℚ(√−7), Vol 2.666744783449… (m009). Scope: fibred genus-1 knots only ⇒ 4₁ alone among hyperbolic knots; 5₂ needs the two-bridge layering (next). Stays OPEN: A_ω itself is untouched.</p>
-<h2>Simplicial volume — the one invariant defined on BOTH legs (2026-09-07, bean <code>qou-sfao</code>; framing and citation only)</h2>
+<h2>Simplicial volume — the one invariant defined on BOTH legs (2026-09-07, bean <a href="../qou-sfao/"><code>qou-sfao</code></a>; framing and citation only)</h2>
 <p>The Bring/CS/Lawson dialog (docs/audits/2026-09-06-bring-cs-lawson-dialog-assessment.md, C2-B) dismissed the surface leg with "the Gromov norm is trivially zero on a 2-manifold". That is false, and the correct statement is worth having beside the 3-manifold one because it is the single invariant that lives on both sides of the wall above:</p>
 <ul>
-<li><strong>Surface leg (Bring, genus 4).</strong> <code>‖Σ_g‖ = 2|χ(Σ_g)| = 4g − 4</code> for <code>g ≥ 2</code> (Gromov 1982, <code>[gromov1982]</code>, registered but not held), so <code>‖X_Bring‖ = 12</code>. Held positivity in Martelli <code>[martelli2016]</code>: Def 13.2.3 (<code>library/arxiv-1610.02592v3/sections/sec-073-132-simplicial-volume.md:44-46</code>), Cor 13.2.7 (:71), genus ≥ 2 positive (:76-77). The exact <code>2|χ|</code> is Gromov's, not in Martelli.</li>
+<li><strong>Surface leg (Bring, genus 4).</strong> <code>‖Σ_g‖ = 2|χ(Σ_g)| = 4g − 4</code> for <code>g ≥ 2</code> (Gromov 1982, <code>[gromov1982]</code>, registered but not held), so <code>‖X_Bring‖ = 12</code>. Held positivity in Martelli <code>[martelli2016]</code>: Def 13.2.3 (<a href="https://github.com/litlfred/qou/blob/HEAD/library/arxiv-1610.02592v3/sections/sec-073-132-simplicial-volume.md#L44"><code>library/arxiv-1610.02592v3/sections/sec-073-132-simplicial-volume.md:44-46</code></a>), Cor 13.2.7 (:71), genus ≥ 2 positive (:76-77). The exact <code>2|χ|</code> is Gromov's, not in Martelli.</li>
 <li><strong>3-manifold leg (knot complements).</strong> <code>‖S³∖K‖ = Vol(S³∖K)/v₃</code> with <code>v₃</code> the regular ideal tetrahedron volume — Martelli Thm 13.2.11 (<code>Vol = v₃‖M‖</code>, :158-159), Prop 13.2.13 <code>Vol ≤ v₃‖M‖</code> (:208). So <code>‖S³∖4₁‖ = 2</code> exactly (two regular ideal tetrahedra), and <code>‖S³∖5₂‖ = Vol(5₂)/v₃ ≈ 2.83</code>, not an integer.</li>
 </ul>
 <p>What this buys: a common <em>frame</em> — both legs carry a Gromov norm, proportional to hyperbolic volume/area on each — which is what the dialog was looking for and then dismissed. What it does NOT buy, stated so nobody reads it otherwise: <strong>no numerical relation between <code>12</code> and any framework quantity is proposed or admissible</strong> — <code>‖X_Bring‖ = 12 = Area/π</code> is a topological count (<code>2|χ|</code>), and reading it against a coordination number, a kissing number, or <code>A = 12</code> would be the selection-against-target fit the NO-FITTING rule names. The wall in items 1–4 above is untouched: a Gromov norm on each side is not a dictionary between the sides.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> The NZ derivation for 4₁ reproduces. A_ω is untouched, so this stays open. Item 3 should cite 9f527376 (5₂ entry 4, conditional) rather than "a co-occurring 4 in 4₁", which is GGM's 5₂ matrix.</p>
 <p>Evidence: <code>nz_gluing_from_braid_monodromy_probe.py</code> re-run: exit 0, 5 s, every listed assertion PASS. Vol = 2.0298832128193072500424 = 2Cl₂(π/3), and the cusp shape is 2√3 i. It does not touch A_ω. Item 3's "disc reading already refuted (co-occurring 4)" rests on the eq-98 misattribution (finding 1).</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-11-17 — Round 52 formalization &#x26; probe witness (PR #8236, status: in-progress)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-17 — Round 52 formalization &#x26; probe witness (<a href="https://github.com/litlfred/qou/pull/8236">PR #8236</a>, status: in-progress)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> PR #8236 (<code>62b8fce5d1e824cf9dd59a1d9845d15631382086</code>): formalized <code>simplicial_vol_surface_eq_neg_two_euler</code>, <code>bring_surface_vs_fourone_simplicial_volume</code>, <code>stallings_monodromy_41_and_r2l_invariants</code>, <code>nz_symplectic_pairing_and_edge_isotropy_41</code>, <code>nz_symplectic_form_skew_symmetric</code>, and <code>qzeta3_qzeta5_discriminant_coprime</code> in <code>QOU/QBeta/BringSimplicialVolumeAndNZLayering.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="https://github.com/litlfred/qou/pull/8236">PR #8236</a> (<a href="https://github.com/litlfred/qou/commit/62b8fce5d1e824cf9dd59a1d9845d15631382086"><code>62b8fce5d1e824cf9dd59a1d9845d15631382086</code></a>): formalized <code>simplicial_vol_surface_eq_neg_two_euler</code>, <code>bring_surface_vs_fourone_simplicial_volume</code>, <code>stallings_monodromy_41_and_r2l_invariants</code>, <code>nz_symplectic_pairing_and_edge_isotropy_41</code>, <code>nz_symplectic_form_skew_symmetric</code>, and <code>qzeta3_qzeta5_discriminant_coprime</code> in <code>QOU/QBeta/BringSimplicialVolumeAndNZLayering.lean</code> (<code>0 sorry</code>, <code>0 axiom</code>, <code>0 vacuity</code>).</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager integration and owner review (kept <code>in-progress</code> per no-unilateral-closure policy).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

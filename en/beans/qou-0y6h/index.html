@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-08-29 — this is closer than the standing plan implies (from qou-0ubf)</h2>
+<h2>2026-08-29 — this is closer than the standing plan implies (from <a href="../qou-0ubf/">qou-0ubf</a>)</h2>
 <p>The Schur-element NON-VANISHING half is <strong>already proved for all n</strong>:
 <code>WenzlSchurElement.schurElement_ne_zero</code> (line 231) is sorry-free, hypotheses
 <code>1 &#x3C; Q</code> and <code>X &#x3C;= 0</code> only, no class hypothesis. And <code>semisimple_of_substrate</code>
@@ -1257,8 +1257,8 @@ without the T_w basis — but only CONDITIONALLY, on the unproved criterion. The
 distinction I blurred is between an all-n <em>conditional</em> statement (no T_w needed,
 true) and an all-n <em>discharge</em> (T_w needed, which is this bean).</p>
 <p><strong>Verdict: not chippable in isolation. Genuine Mathlib-scale, gated on T_w
-(qou-lrz1 / qou-twwf).</strong> Do those first or accept the conditional.</p>
-<h2>2026-08-30 — measured: stated at every rank, computed at rank one (PR #6134)</h2>
+(<a href="../qou-lrz1/">qou-lrz1</a> / <a href="../qou-twwf/">qou-twwf</a>).</strong> Do those first or accept the conditional.</p>
+<h2>2026-08-30 — measured: stated at every rank, computed at rank one (<a href="https://github.com/litlfred/qou/pull/6134">PR #6134</a>)</h2>
 <p>Six commits on <code>claude/p-neq-np-gaps-n8dxxl</code>. What is now unconditional
 (<code>#print axioms</code> = propext / Classical.choice / Quot.sound on every
 declaration, and on both downstream keystones it composes with):</p>
@@ -1308,7 +1308,7 @@ that the combinatorial schurElement equals the algebra-theoretic one, and GP
 semisimplicity is a magnitude-axis fact.</p>
 <h2>2026-08-30/31 — det(twGram) MEASURED at ranks 1-3, and the route is bounded</h2>
 <p>Probe: computations/hecke/tw_gram_determinant_probe.py.
-Audit: docs/audits/2026-08-30-tw-gram-determinant-measured.md. PR #6165.</p>
+Audit: docs/audits/2026-08-30-tw-gram-determinant-measured.md. <a href="https://github.com/litlfred/qou/pull/6165">PR #6165</a>.</p>
 <p>n=1  det = [2]_q^2
 n=2  det = - 2^4 . q^2 . [2]_q^2 . [3]_q^6
 n=3  det = - 2^4.3^18 . q^22 . [2]_q^28 . [3]_q^6 . [4]_q^20</p>
@@ -1395,11 +1395,11 @@ finished), that is the honest state.</p>
 isSemisimpleRing_rank_one (+ the substrate corollary over R, q > 0), twGram and
 isSemisimpleRing_of_twGram_det_ne_zero at every rank, the full σ_mul_Tw
 table, trace_lmul_σ, and IsHeckeOfFullRank for IwahoriHecke at every rank.</p>
-<h2>2026-09-02 — CLOSED at what is proved; the remainder is qou-kwoa</h2>
+<h2>2026-09-02 — CLOSED at what is proved; the remainder is <a href="../qou-kwoa/">qou-kwoa</a></h2>
 <p>Owner instruction, this session: close this bean at what is proved and split
 Geck-Pfeiffer 7.2.6 into its own Mathlib-scale bean, because this title reads as
 though a lemma is missing when the remainder is a book-length development.</p>
-<h3>Delivered, all sorry-free and on main (#6053, #6134, #6165)</h3>
+<h3>Delivered, all sorry-free and on main (<a href="https://github.com/litlfred/qou/issues/6053">#6053</a>, <a href="https://github.com/litlfred/qou/issues/6134">#6134</a>, <a href="https://github.com/litlfred/qou/issues/6165">#6165</a>)</h3>
 <ul>
 <li>basisTwOfField — the T_w basis, a real Module.Basis over a field, WITHOUT
 Matsumoto (still a Mathlib TODO); finrank_eq_factorial : dim = (n+1)!.</li>
@@ -1423,9 +1423,9 @@ and then IDENTIFIED as a character sum, verified against the corpus's own
 seminormal engine with the convention bridge measured
 (tw_trace_equals_character_sum_probe.py).</li>
 </ul>
-<h3>Not delivered, and now carried by qou-kwoa</h3>
+<h3>Not delivered, and now carried by <a href="../qou-kwoa/">qou-kwoa</a></h3>
 <p>det(twGram) != 0 at rank >= 2 in Lean. The mathematics is not the obstacle —
-qou-avt2 already supplies exact symbolic chi_lambda at general n, and the
+<a href="../qou-avt2/">qou-avt2</a> already supplies exact symbolic chi_lambda at general n, and the
 identity tr(L_{T_u}) = sum_lambda d_lambda chi_lambda(T_u) is measured. What
 remains is formalising that character theory, which is Mathlib-scale.</p>
 <p>SchurElementCriterion still has NO instance; both obligations the gap inventory

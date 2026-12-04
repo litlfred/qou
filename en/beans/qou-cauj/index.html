@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>MEASURED 2026-08-23 while draining the last validate errors.</p>
-<p><code>52c68267f2</code> (2026-08-15, Claude) added <strong>3,593 content <code>.md</code> and 3,650 <code>.ts</code></strong>
+<p><a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> (2026-08-15, Claude) added <strong>3,593 content <code>.md</code> and 3,650 <code>.ts</code></strong>
 in one commit. <strong>Nine <code>.md</code> came through with no manifest</strong> — 0.25%, which is
 import breakage rather than curation. Four of the nine also got a <code>.qa.json</code>,
 which is what made them visible: <code>run-validate</code> reports them as
@@ -1252,7 +1252,7 @@ a <code>1/w</code> pole against a series in <code>u = O(w²)</code>. But it is u
 <code>> **⚠ CORRECTION (2026-07-11) — …over-scoped**</code> banner, i.e. §4d
 <code>authorNotes</code> material sitting in prose.</li>
 </ul>
-<p>Disposition for each is: clean up and register, or move to <code>docs/audits/</code>.
+<p>Disposition for each is: clean up and register, or move to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>.
 Both are real content — not superseded, checked — so <strong>deleting the sidecar
 and walking away would lose authored work</strong>.</p>
 <h2>THE OTHER FIVE — no sidecar, so validate never mentions them</h2>
@@ -1263,7 +1263,7 @@ restored above; worth checking for a sibling family.</li>
 <li><code>PieceACornerInduction.md</code>, <code>PieceASpechtCharacter.md</code>, <code>bring_tetraplectic.md</code>
 — at the PAPER ROOT, CamelCase / snake_case, i.e. not the kebab-case block
 convention. Probably working notes, not blocks.</li>
-<li><code>lean/AUDIT-REPORT.md</code> — an audit report. Not a block. It has a <code>.qa.json</code>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.md"><code>lean/AUDIT-REPORT.md</code></a> — an audit report. Not a block. It has a <code>.qa.json</code>
 and is the fifth swept orphan; validate does not flag it only because it sits
 under <code>lean/</code>.</li>
 </ul>
@@ -1285,12 +1285,12 @@ registered. My list was built from the import commit's added-files and never
 checked which of those paths are still live.</p>
 <p>So: <strong>8 dropped</strong>, 2 restored, 2 needing an authoring call, and <strong>4</strong> — not
 five — that are probably not blocks (<code>PieceACornerInduction.md</code>,
-<code>PieceASpechtCharacter.md</code>, <code>bring_tetraplectic.md</code>, <code>lean/AUDIT-REPORT.md</code>).</p>
+<code>PieceASpechtCharacter.md</code>, <code>bring_tetraplectic.md</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.md"><code>lean/AUDIT-REPORT.md</code></a>).</p>
 <p>A corpus scan confirms only <strong>two</strong> unregistered chapter-level <code>.md</code> remain,
 and they are exactly the two audit-register files this bean already flags as
 needing a call.</p>
 <h2>The gate is written — and its first bug was this same mistake</h2>
-<p><code>scripts/check-sidecars.sh</code> now flags a changed <code>content/&#x3C;paper>/&#x3C;chapter>/*.md</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> now flags a changed <code>content/&#x3C;paper>/&#x3C;chapter>/*.md</code>
 with no <code>.ts</code> sibling (skipping <code>*/audit/</code>, <code>*/lean/</code>, <code>*.qa.md</code>), scoped to
 changed files.</p>
 <p>Its first version reported the deleted path above. <code>files</code> comes from
@@ -1298,12 +1298,12 @@ changed files.</p>
 <code>.ts</code> either — so every file deletion would have been reported as an
 unregistered block. Guarded with <code>[ -f "$m" ] || continue</code>. Verified: the
 deleted path is now passed over, <code>qbeta-fmap-structural-form.md</code> is still
-caught, and registered blocks / audit docs / <code>lean/AUDIT-REPORT.md</code> are not.</p>
+caught, and registered blocks / audit docs / <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.md"><code>lean/AUDIT-REPORT.md</code></a> are not.</p>
 <hr>
 <h2>CLOSED 2026-08-23 — all four dispositioned; <code>run-validate</code> exits 0</h2>
 <p><code>✓ Valid — 28 issue(s)</code>, <strong>zero errors</strong>, against 52 issues / 11 errors on clean
 <code>origin/main</code>. Every chapter-level <code>.md</code> in the corpus is now registered, so the
-gate added in <code>4cea7a3883</code> starts from a clean baseline rather than a backlog.</p>
+gate added in <a href="https://github.com/litlfred/qou/commit/4cea7a3883"><code>4cea7a3883</code></a> starts from a clean baseline rather than a backlog.</p>
 <table>
 <thead>
 <tr>
@@ -1326,7 +1326,7 @@ gate added in <code>4cea7a3883</code> starts from a clean baseline rather than a
 </tr>
 <tr>
 <td><code>qbeta-fmap-structural-form</code></td>
-<td>moved to <code>docs/audits/</code>, refutation labelled (b)</td>
+<td>moved to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>, refutation labelled (b)</td>
 </tr>
 </tbody>
 </table>
@@ -1350,7 +1350,7 @@ one-voice violation whatever the mathematics is worth, and the mathematics is
 worth something: its refutation is a <strong>valid scope-(b)</strong> on an
 order-of-vanishing invariant (<code>ord_w</code> ratio <code>= −1</code>; any power series in
 <code>u = O(w²)</code> has <code>ord_w ≥ 0</code>), it just carried no (a)/(b) label. Labelled, then
-moved to <code>docs/audits/</code> intact.</p>
+moved to <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> intact.</p>
 <p><strong>Worth promoting later:</strong> the pole obstruction itself is a real, checkable
 structural result and would make a good <code>remark</code>. Splitting it out from the
 routes-and-open-questions material is an authoring decision, deliberately not
@@ -1358,12 +1358,12 @@ taken here.</p>
 <h3>Still true, and not fixed by any of this</h3>
 <p>The four remaining non-block <code>.md</code> (<code>PieceACornerInduction</code>,
 <code>PieceASpechtCharacter</code>, <code>bring_tetraplectic</code> at the paper root, and
-<code>lean/AUDIT-REPORT.md</code>) are untouched. None is a block; none is flagged; the new
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.md"><code>lean/AUDIT-REPORT.md</code></a>) are untouched. None is a block; none is flagged; the new
 gate correctly skips them.</p>
 <h2>2026-08-24 — three of the four "not blocks" were an authoring call, and it went the other way</h2>
 <p>This bean's last section says the four remaining paper-root <code>.md</code> are untouched,
 none is a block, and the new gate correctly skips them. The owner ruled
-otherwise for three of them (bean <code>qou-wy6d</code>):</p>
+otherwise for three of them (bean <a href="../qou-wy6d/"><code>qou-wy6d</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1385,7 +1385,7 @@ otherwise for three of them (bean <code>qou-wy6d</code>):</p>
 <td>-> six blocks in <code>brings-surface</code> §<code>sec:spectral-gauge</code></td>
 </tr>
 <tr>
-<td><code>lean/AUDIT-REPORT.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.md"><code>lean/AUDIT-REPORT.md</code></a></td>
 <td>unchanged — an audit report, still not a block</td>
 </tr>
 </tbody>

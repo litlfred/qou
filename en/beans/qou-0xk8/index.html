@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <a href="../qou-533l/"><code>qou-533l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <code>qou-533l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-533l/">Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)</a> <a href="../qou-533l/"><code>qou-533l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T20:38:55Z">2026-10-12 20:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1238,20 +1238,20 @@ hypothesis that sections over each <code>U i</code> lift).</li>
 <li>ASSUMED, not proved: that a gerbe is equivalent to its cocycle data. NOT
 covered: non-inner outer twisting. Also a single fixed cover, and the local
 lift is a hypothesis.</li>
-<li>Audit: <code>docs/audits/2026-10-12-t3-d2-cech-gerbes.md</code>.</li>
+<li>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-t3-d2-cech-gerbes.md"><code>docs/audits/2026-10-12-t3-d2-cech-gerbes.md</code></a>.</li>
 </ul>
-<p>The status is left <code>in-progress</code> for the parent (<code>qou-533l</code>) to adjudicate
+<p>The status is left <code>in-progress</code> for the parent (<a href="../qou-533l/"><code>qou-533l</code></a>) to adjudicate
 against D1 and D3. The gerbe ≃ cocycle equivalence remains open.</p>
-<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch C):</strong> in-progress → todo. Open conjecture: stale claim released; never to be completed while the conjecture is open (AGENTS rule 13a).</p>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, <a href="https://github.com/litlfred/qou/pull/8542">PR #8542</a> batch C):</strong> in-progress → todo. Open conjecture: stale claim released; never to be completed while the conjecture is open (AGENTS rule 13a).</p>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-State on main: CechGerbe.lean (cocycle-level Thm 4.17, cl2_eq_one_iff, exists_iso_lift_iff) plus the colimit layer CechColimit / CechColimitConverse (PRs #7945, #7969) make the class cover-independent. The gerbe ≃ cocycle equivalence is still ASSUMED. Not attempted in this pass.</p>
+State on main: CechGerbe.lean (cocycle-level Thm 4.17, cl2_eq_one_iff, exists_iso_lift_iff) plus the colimit layer CechColimit / CechColimitConverse (<a href="https://github.com/litlfred/qou/pull/7945">PRs #7945</a>, <a href="https://github.com/litlfred/qou/issues/7969">#7969</a>) make the class cover-independent. The gerbe ≃ cocycle equivalence is still ASSUMED. Not attempted in this pass.</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
 <p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Cocycle-level Thm 4.17 exists; gerbe ≃ cocycle equivalence is still assumed, as the bean requires it be stated.</p>
-<p>2026-11-27: PR #9770 (MathlibExt/TorsorLift.lean): exists_liftAlong_iff. A G-torsor with sections s_i on the cover has a reduction along pi : E -> G carrying sections to s_i iff its transition cocycle lifts to an E-cocycle. Sorry-free. Remaining: gerbe vs 2-cocycle comparison, Def 3.21 central extension of gerbes.</p>
+<p>2026-11-27: <a href="https://github.com/litlfred/qou/pull/9770">PR #9770</a> (MathlibExt/TorsorLift.lean): exists_liftAlong_iff. A G-torsor with sections s_i on the cover has a reduction along pi : E -> G carrying sections to s_i iff its transition cocycle lifts to an E-cocycle. Sorry-free. Remaining: gerbe vs 2-cocycle comparison, Def 3.21 central extension of gerbes.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10145 (<code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10145">PR #10145</a> (<a href="https://github.com/litlfred/qou/commit/39ddd9f8470d08cefc3e267c7412832b92f3afa4"><code>39ddd9f8470d08cefc3e267c7412832b92f3afa4</code></a>).</li>
 </ul>
 
 

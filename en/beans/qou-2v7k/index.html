@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T03:32:44Z">2026-07-19 03:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:19Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>SCOPING RESULT (2026-07-19) — the "continuation wall" is STALE; real wall = categorical identification</h2>
 <p><strong>Framing CORRECTION (×3rd this session):</strong> the archimedean-continuation framing is ~5 days stale. The
-2026-07-12..18 tranche (#3685/#3701/#3703/#3820/#3822 + LR-modulus close) dissolved it:</p>
+2026-07-12..18 tranche (<a href="https://github.com/litlfred/qou/issues/3685">#3685</a>/#3701/#3703/#3820/#3822 + LR-modulus close) dissolved it:</p>
 <ul>
 <li>(i) analytic continuation is TRIVIAL: d_q=[mark]_q is a global Laurent polynomial, Z(q)=Σd_q²/[n]<em>q!
 is rational — both continue finitely/smoothly/monotonically |q|=1→q0 (well-posed; agent probe 4/4,
@@ -1255,16 +1255,16 @@ loc_matches core gate. So there is NO cheap sorry-free Lean win here — the alg
 rest is the core construction wall (formalizing the state-integral). No sibling keystone branch active.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-19 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (PR litlfred/qou#8222)</h2>
+<h2>Progress Update (PR <a href="https://github.com/litlfred/qou/issues/8222">litlfred/qou#8222</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (awaiting PR merge)</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code>, scriptCommitSha <code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code>)</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8222">https://github.com/litlfred/qou/pull/8222</a> (<a href="https://github.com/litlfred/qou/commit/95ddc04a72f67a43b1ccf1d77e08572625847a9b"><code>95ddc04a72f67a43b1ccf1d77e08572625847a9b</code></a>, scriptCommitSha <a href="https://github.com/litlfred/qou/commit/4ed1888aba96f0c3e837a57c93b666bdd892604e"><code>4ed1888aba96f0c3e837a57c93b666bdd892604e</code></a>)</li>
 <li><strong>Summary</strong>: Added <code>keystone_surgery_coeffs_coprime</code> (<code>Nat.Coprime 5 2</code>), <code>keystone_surgery_bezout_identity</code> (<code>5*1 - 2*2 = 1</code>), and <code>snappea_census_zero_vs_four_distinct</code> in <code>QOU/KeystoneManifold.lean</code>, verified by 80-dps mpmath probe <code>keystone_writhe_ramified_stokes_ladder_probe.py</code> (<code>scriptHash: 75539ba8f436</code>).</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; the wall is the Beasley–Witten localization construction. The latest note above points at batch PR #8222, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; the wall is the Beasley–Witten localization construction. The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8222">PR #8222</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
-<p><strong>Verdict: APPLIES.</strong> APPLIES as the bean's own 2026-07-19 re-scope states it: the real wall is bwS0_eq_hecke (no genuine instance), not the continuation. Same W_λ weight-family note as qou-sib1.</p>
+<p><strong>Verdict: APPLIES.</strong> APPLIES as the bean's own 2026-07-19 re-scope states it: the real wall is bwS0_eq_hecke (no genuine instance), not the continuation. Same W_λ weight-family note as <a href="../qou-sib1/">qou-sib1</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

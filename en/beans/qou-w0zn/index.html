@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T19:57:29Z">2026-08-21 19:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:30:49Z">2026-11-22 21:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What landed (2026-08-21, bean qou-wtny, PR #5403)</h2>
+<h2>What landed (2026-08-21, bean <a href="../qou-wtny/">qou-wtny</a>, <a href="https://github.com/litlfred/qou/pull/5403">PR #5403</a>)</h2>
 <p>QOU/Mathlib/YoungDiagramAddable.lean — sorry-free, axiom-clean:</p>
 <pre><code>card_addableCells_eq_card_cornerCells_succ :
   (addableCells mu).card = (cornerCells mu).card + 1
@@ -1260,27 +1260,27 @@ wants a Finset of shapes cut out by an incidence. Bridging needs corner-erasure
 to be a bijection onto {mu in shapes (n-1) | mu covered by lambda}. Bookkeeping,
 not mathematics, but not free.</p>
 <h2>Do not duplicate — check route 2 first</h2>
-<p>Bean qou-3c2j (PRs #5139/#5151/#5156) reaches the same identity by the
+<p>Bean <a href="../qou-3c2j/">qou-3c2j</a> (<a href="https://github.com/litlfred/qou/pull/5139">PRs #5139</a>/#5151/#5156) reaches the same identity by the
 representation-theoretic route and was closer as of 2026-08-19: one brick left
 (sSup_isotypicComponents -> a finrank sum over PartitionIndex). If that landed,
 this route's value is as an independent combinatorial CONFIRMATION, and the
 honest move is to verify rather than re-derive (AGENTS.md "converge on landing").</p>
 <h2>Note on the corpus's other statement of the identity</h2>
-<p>OVTopAssembly.sum_numSYT_sq_eq_factorial states the identity and, per qou-wtny's
+<p>OVTopAssembly.sum_numSYT_sq_eq_factorial states the identity and, per <a href="../qou-wtny/">qou-wtny</a>'s
 own refinement, carries a sorryAx. NOT re-verified in this session — treat the
 sorryAx claim as unconfirmed until someone runs #print axioms on it.</p>
 <hr>
 <h2>2026-09-08 — NOT closeable (13a: the hup identity is open math). But both things this bean flags as UNVERIFIED are now measured, and both change its purpose.</h2>
-<p>Read for the <code>qou-bstl</code> queue. The completion-candidate tool flagged this on
-<code>a1a077671a3</code>, <em>"beans(wtny): release the claim — SW-3 not closed, remainder is
-qou-w0zn"</em> — a commit on a <strong>different</strong> bean that names this one as the
+<p>Read for the <a href="../qou-bstl/"><code>qou-bstl</code></a> queue. The completion-candidate tool flagged this on
+<a href="https://github.com/litlfred/qou/commit/a1a077671a3"><code>a1a077671a3</code></a>, <em>"beans(wtny): release the claim — SW-3 not closed, remainder is
+<a href="./">qou-w0zn</a>"</em> — a commit on a <strong>different</strong> bean that names this one as the
 <em>remainder</em>. Cause 2, and the subject is an open <code>GAP:</code>, so it stays <code>todo</code> under
 rule 13a regardless. What follows is the two measurements it asks for.</p>
 <h3>1. The <code>sorryAx</code> this bean says to treat as unconfirmed is RETIRED</h3>
 <p>The bean records:</p>
 <blockquote>
 <p><em>"<code>OVTopAssembly.sum_numSYT_sq_eq_factorial</code> states the identity and, per
-<code>qou-wtny</code>'s own refinement, carries a <code>sorryAx</code>. NOT re-verified in this
+<a href="../qou-wtny/"><code>qou-wtny</code></a>'s own refinement, carries a <code>sorryAx</code>. NOT re-verified in this
 session — treat the <code>sorryAx</code> claim as unconfirmed until someone runs
 <code>#print axioms</code> on it."</em></p>
 </blockquote>
@@ -1302,7 +1302,7 @@ assumed.</p>
 <h3>2. Route 2 has LANDED, and unconditionally — which is what this bean says to check first</h3>
 <p>The bean's own instruction:</p>
 <blockquote>
-<p><em>"Bean <code>qou-3c2j</code> … reaches the same identity by the representation-theoretic
+<p><em>"Bean <a href="../qou-3c2j/"><code>qou-3c2j</code></a> … reaches the same identity by the representation-theoretic
 route and was closer as of 2026-08-19: one brick left
 (<code>sSup_isotypicComponents</code> → a finrank sum over <code>PartitionIndex</code>). If that
 landed, this route's value is as an independent combinatorial CONFIRMATION,
@@ -1329,12 +1329,12 @@ longer the <em>supplier</em> of <code>Σ_λ (f^λ)² = n!</code>; that identity 
 unconditionally on <code>main</code>. Per the bean's own citation of "converge on landing",
 this route's remaining value is an <strong>independent combinatorial confirmation</strong>,
 and it should be pursued as verification rather than as the load-bearing
-derivation. Anyone picking it up should read <code>qou-3c2j</code> first and cite
+derivation. Anyone picking it up should read <a href="../qou-3c2j/"><code>qou-3c2j</code></a> first and cite
 <code>WedderburnUnconditional</code>, not re-derive against it.</p>
 <h3>Method note, third instance this session</h3>
 <p><code>grep -c '\bsorry\b'</code> on <code>BurnsideViaBranching.lean</code> returns <strong>3</strong> and the real
 count is <strong>0</strong> — all three are the strings "sorry-free" and "sorryAx" inside
-docstrings. Same false-positive shape as <code>qou-0a0z</code> and <code>qou-1n7g</code>. Count with
+docstrings. Same false-positive shape as <a href="../qou-0a0z/"><code>qou-0a0z</code></a> and <a href="../qou-1n7g/"><code>qou-1n7g</code></a>. Count with
 <code>grep -E "^\s*sorry\s*$|:= *sorry|by sorry"</code>, never the bare word.</p>
 <h3>🛑 Correction to the method note above, same day — the regex I recommended is ALSO wrong</h3>
 <p>The note above says to count with <code>grep -E "^\s*sorry\s*$|:= *sorry|by sorry"</code>.
@@ -1358,14 +1358,14 @@ this bean an hour earlier while correcting someone else's count, which is the
 fourth instance of this class in one session and the second one I authored.</p>
 <h2>Round 64 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-7xt3</code>, <code>qou-ck0g</code>, <code>qou-em1j</code>, <code>qou-kbjc</code>, <code>qou-w0zn</code> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-7xt3/"><code>qou-7xt3</code></a>, <a href="../qou-ck0g/"><code>qou-ck0g</code></a>, <a href="../qou-em1j/"><code>qou-em1j</code></a>, <a href="../qou-kbjc/"><code>qou-kbjc</code></a>, <a href="./"><code>qou-w0zn</code></a> in <code>QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = 13e718201144523610e11912018cdb123e6155b3</code>, <code>COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979</code>, <code>scriptHash = 01e1202f7b26</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8323">https://github.com/litlfred/qou/pull/8323</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 06940a10b90934e8a8d7233d592147be01aa5979</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-08: "beans(qou-7dzg closed, qou-w0zn advanced): batch 7 -- and route 2 landed unconditionally"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8323">#8323</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-08: "beans(<a href="../qou-7dzg/">qou-7dzg</a> closed, <a href="./">qou-w0zn</a> advanced): batch 7 -- and route 2 landed unconditionally"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22 — scrapped as superseded (wave-2 drain)</h2>
 <p>The bean's own instruction was to check route 2 first and verify rather than re-derive. Route 2 landed unconditionally: <code>QOU.BraidKnot.WedderburnUnconditional.sum_numSYT_sq_eq_factorial</code> (no instance binder), verified this session with lean-direct on <code>main</code> 3c4c98fcc, axioms [propext, Classical.choice, Quot.sound]. The combinatorial DU − UD = I brick was not built; it would only be an independent confirmation. Reopen if that confirmation is wanted for its own sake.</p>
 <h2>2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): SUPERSEDED-BY the RSK-free SW-3 route already on main (WedderburnUnconditional.sum_numSYT_sq_eq_factorial). No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings.</h2>

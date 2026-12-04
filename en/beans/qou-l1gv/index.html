@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T13:05:13Z">2026-08-24 13:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:59Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while triaging the last convention-C sites (<code>qou-cds1</code>, PR #5622).
+<p>Found while triaging the last convention-C sites (<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a>).
 <code>computations/alpha/alpha_high_precision.py</code> was on my list only because it
 carries a C-frame <code>z</code>; it turned out to have <strong>three</strong> independent defects, and
 the convention is the least important of them.</p>
@@ -1256,7 +1256,7 @@ crossing zero inside it.</p>
 owner directive (reaffirmed 2026-08-15 R2) says compute defaults to proton.
 That is a third, separate defect, and fixing it will move α* again.</p>
 <h2>What this contaminates</h2>
-<p><code>docs/alpha-blend-derivation.md:772</code> records <strong><code>alpha* = G/3</code> as "falsified by
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/alpha-blend-derivation.md#L772"><code>docs/alpha-blend-derivation.md:772</code></a> records <strong><code>alpha* = G/3</code> as "falsified by
 PSLQ"</strong>, citing this producer, and §5 discusses a "0.16 % match between α* and
 G/3". <code>G/3 = 0.30532</code>, which is 0.16 % from the stale <strong>0.305807</strong> — and 13 %
 from the live C root. So the falsification's <em>verdict</em> survives (it is further
@@ -1299,7 +1299,7 @@ convention C) and it is not the pin (measured here). Remaining candidates, in
 rough order of likelihood: a change in the CODATA mass constants
 <code>M_p</code>/<code>M_n</code> the error functional targets, or a change in <code>nucleon_chains</code> /
 <code>_std_vhat</code> / the <code>hQ</code> definition feeding the blend. Bisecting
-<code>docs/canonicalization-review.md</code>'s commit against the producer's history would
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonicalization-review.md"><code>docs/canonicalization-review.md</code></a>'s commit against the producer's history would
 localise it.</p>
 <p>Recording the negative because it is the more useful half: an agent picking this
 up would otherwise spend the first hour re-pinning the producer and find the
@@ -1319,9 +1319,9 @@ for reference at the proton pin:
 <p>Both feed the same error functional whose root is α*: <code>z_m</code> at line 126
 (<code>z_m**(2*span) * Phi_q(pv)</code>) and <code>zv</code> inside <code>std_za_b</code>.</p>
 <p><strong>Mechanism of the drift.</strong> The producer has exactly ONE commit in its history
-(<code>f9ad94d750</code>) — it has not changed since α* ≈ 0.305807 was recorded. Its
+(<a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a>) — it has not changed since α* ≈ 0.305807 was recorded. Its
 <em>import cone</em> changed: <code>hecke_core</code> / <code>pyhecke.gram</code> were migrated to convention
-D (<code>5046347e53</code> "pyhecke's mpmath path to convention D", <code>fcf09d2ff6</code> "enable
+D (<a href="https://github.com/litlfred/qou/commit/5046347e53"><code>5046347e53</code></a> "pyhecke's mpmath path to convention D", <a href="https://github.com/litlfred/qou/commit/fcf09d2ff6"><code>fcf09d2ff6</code></a> "enable
 native dispatch on convention D + flip trace_weights binding"). That flipped
 <code>Z_MARKOV</code> by +22.70 % while the locally-computed <code>zv</code> stayed C, and α* moved
 +14.74 %. Nothing in this file was edited; the number changed underneath it.</p>
@@ -1380,14 +1380,14 @@ a 14.74 % drift.</li>
 is provenance-only and goes last.</li>
 </ol>
 <p>Then re-run the closed-form / PSLQ search against the coherent α* and correct
-<code>docs/alpha-blend-derivation.md</code> §5 + line 772 and
-<code>docs/canonicalization-review.md</code> lines 21 / 136 / 155.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/alpha-blend-derivation.md"><code>docs/alpha-blend-derivation.md</code></a> §5 + line 772 and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonicalization-review.md"><code>docs/canonicalization-review.md</code></a> lines 21 / 136 / 155.</p>
 <h2>🛑 RETRACTION: "the producer has one commit and has not changed" is a shallow-clone artifact</h2>
 <p>The cause note above argues: <em>"The producer has exactly ONE commit in its
-history (<code>f9ad94d750</code>) — it has not changed since α</em> ≈ 0.305807 was recorded.
+history (<a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a>) — it has not changed since α</em> ≈ 0.305807 was recorded.
 Its import cone changed."* The premise is <strong>withdrawn.</strong></p>
 <p>This clone is <strong>shallow</strong> (<code>git rev-parse --is-shallow-repository</code> -> <code>true</code>)
-and <code>f9ad94d750</code> is its <strong>boundary commit</strong> — the oldest present, appearing to
+and <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> is its <strong>boundary commit</strong> — the oldest present, appearing to
 add all 28,348 files. "One commit in its history" means <em>the history is
 truncated</em>, not that the file was never edited. I cannot see whether
 <code>alpha_high_precision.py</code> changed between 2026-08-01 and today, so I cannot
@@ -1423,14 +1423,14 @@ zv (line 88) = 0.4993203341836944524134427 = z_C — the two differ by
 from a scan') would have violated the gate. alpha_high_precision.py carries
 an in-code refusal — 're-centring it would replace a PUBLISHED alpha* and
 needs a deliberate decision, not a silent widen' — pointing at bean
-qou-2zjp, which is blunter: 'Do NOT just widen the bracket until it finds
+<a href="../qou-2zjp/">qou-2zjp</a>, which is blunter: 'Do NOT just widen the bracket until it finds
 something; that would fit a number rather than derive it.' Left at
 [0.30, 0.32]. The producer still exits 1 and WRITES NO WITNESS, so removing
 the straddle changed no published value and fitted nothing.</p>
 </li>
 <li>
 <p>THE PIN IS ANOTHER SWEEP'S. It resolves through q0_anchor_manifest.json,
-which is the qou-1c4y migration with its own constraints, and the pin is
+which is the <a href="../qou-1c4y/">qou-1c4y</a> migration with its own constraints, and the pin is
 measured alpha*-invariant, so it is provenance-only here.</p>
 </li>
 </ol>
@@ -1441,7 +1441,7 @@ Z_MARKOV == float(z_D) exactly, relative difference 6.692e-18 = f64 epsilon. So
 hecke_core.z EXPORTS a float64; the truncation is UPSTREAM and assigning
 z_m = Z_MARKOV would have recovered nothing. The mpf(str(float(...))) round-trip is a no-op
 dressed as a conversion. The fix is markov_z(Q0), not the import.</p>
-<p>CORRECTION 2 — this bean answers qou-2zjp's open question. That bean asks
+<p>CORRECTION 2 — this bean answers <a href="../qou-2zjp/">qou-2zjp</a>'s open question. That bean asks
 whether the bracket is stale OR an upstream constant moved. Neither: the
 functional was INCOHERENT. Recorded on both beans so the owner's decision has
 the cause attached rather than a dichotomy.</p>

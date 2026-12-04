@@ -1231,11 +1231,11 @@ propositional field compares it against, so <code>pole_indicator_correct</code> 
 function"</em> — and offers that as reassurance ("this instance introduces no
 <code>sorry</code>"). No <code>sorry</code> is exactly the problem: there is no visible record of what
 was not established, and <code>#print axioms</code> cannot contradict prose.</p>
-<h2>Why this is not the shape qou-fngs / qou-4els already drained</h2>
+<h2>Why this is not the shape <a href="../qou-fngs/">qou-fngs</a> / <a href="../qou-4els/">qou-4els</a> already drained</h2>
 <p>Those were <strong>constant-data</strong> vacuity: <code>PUnit</code>, <code>0</code>, <code>True</code>. This is
 <strong>definitional laundering</strong> — the data is a real, non-degenerate function, and it
 is still chosen to make the claim reflexive. Same defect, different tell.</p>
-<p><code>qou-4els</code> (completed) touched this file only as a <em>consumer</em>: it demoted
+<p><a href="../qou-4els/"><code>qou-4els</code></a> (completed) touched this file only as a <em>consumer</em>: it demoted
 <code>CrystalGraphRealization.canonical</code> and noted that <code>CrystalRMatrixSubLemma.canonical</code>
 names the demoted term explicitly. It never adjudicated this instance itself.</p>
 <h2>Also worth knowing before you pick it up</h2>
@@ -1243,7 +1243,7 @@ names the demoted term explicitly. It never adjudicated this instance itself.</p
 <li>It is still an <code>instance</code>, so <code>[CrystalRMatrixSubLemma R q C]</code> is resolved
 everywhere and any conditional theorem taking it is unconditional.</li>
 <li>The upstream <code>let C := CrystalGraphRealization.canonical R q</code> binds it to the
-one-point crystal that <code>qou-4els</code> demoted to a <code>def</code> — so the instance is
+one-point crystal that <a href="../qou-4els/"><code>qou-4els</code></a> demoted to a <code>def</code> — so the instance is
 pinned to the trivial realisation as well.</li>
 <li><strong>The automated vacuity detector does not see this.</strong>
 <code>checkNoVacuousInstanceData</code> requires a degenerate <em>value</em> (<code>0|1|True|PUnit.unit|...</code>),
@@ -1264,9 +1264,9 @@ becomes a hypothesis a real R-matrix has to discharge.</p>
 a prose mention of the §3b-cond pattern; <code>CrystalGraphRealization.lean:115</code> was
 prose. <strong>Nothing outside the file takes <code>[CrystalRMatrixSubLemma …]</code> as a
 hypothesis.</strong> No <code>.ts</code>/<code>.md</code> content block resolves to the library decl either:
-<code>mass-theory/crystal-r-matrix-sub-lemma.ts</code> has
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.ts"><code>mass-theory/crystal-r-matrix-sub-lemma.ts</code></a> has
 <code>ref: "qou:QOU.BraidKnot.CrystalRMatrixSubLemma"</code>, and <code>export-json</code> resolves the
-<strong>sibling first</strong>, so it lands on <code>mass-theory/crystal-r-matrix-sub-lemma.lean</code>.</p>
+<strong>sibling first</strong>, so it lands on <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.lean"><code>mass-theory/crystal-r-matrix-sub-lemma.lean</code></a>.</p>
 <p><strong>What was done</strong> (<code>QOU/BraidKnot/CrystalRMatrixSubLemma.lean</code>) — the corpus
 remedy from <code>QOU/Archimedean/JetOrderIndependence.lean</code>, not the fallback demote:</p>
 <ul>

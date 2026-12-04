@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T05:20:00Z">2026-08-22 05:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:00Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The quantified form of class <strong>C2</strong> in the <code>qou-3nva</code> ledger — a block and
+<p>The quantified form of class <strong>C2</strong> in the <a href="../qou-3nva/"><code>qou-3nva</code></a> ledger — a block and
 its witness disagreeing, with the block winning. Measured corpus-wide
 2026-08-22.</p>
 <h2>Two findings, one scan</h2>
@@ -1421,12 +1421,12 @@ convention-C-dependent.</p>
 <tbody>
 <tr>
 <td><code>per-braid-mass-tower</code></td>
-<td><code>docs/audits/2026-05-01-per-braid-tower.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-01-per-braid-tower.witness.json"><code>docs/audits/2026-05-01-per-braid-tower.witness.json</code></a></td>
 <td><strong>exists as cited</strong> (<code>allPassed: true</code>, 3 assertions)</td>
 </tr>
 <tr>
 <td><code>wedderburn-weight-canonical</code></td>
-<td><code>docs/audits/2026-05-01-p1-3a-bw-equivalence.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-01-p1-3a-bw-equivalence.witness.json"><code>docs/audits/2026-05-01-p1-3a-bw-equivalence.witness.json</code></a></td>
 <td><strong>exists as cited</strong> (<code>allPassed: true</code>, 2 assertions)</td>
 </tr>
 <tr>
@@ -1447,7 +1447,7 @@ convention-C-dependent.</p>
 </tbody>
 </table>
 <p>The first two are <strong>my scan's false positives</strong> — witnesses under
-<code>docs/audits/</code> that my basename-under-<code>computations/</code> fallback could not
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> that my basename-under-<code>computations/</code> fallback could not
 see. Recorded so the count is not repeated as 5.</p>
 <p>The last two are the real finding in this group: a <code>verified</code> block whose
 evidence lives under <strong><code>_deprecated/</code></strong>. That is the same shape
@@ -1500,7 +1500,7 @@ the token:</p>
    1  at block level  ->  mass-endomorphism/qbeta-toroidal-harmonics-basis.ts:13
 </code></pre>
 <p><strong><code>computation.status</code> is not the field §4 forbids.</strong> §4 governs <em>formalization
-status</em> — the thing derived at build time into <code>proof-objects.json</code>. Two
+status</em> — the thing derived at build time into <a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a>. Two
 independent checks agree that these are different fields:</p>
 <ol>
 <li><strong>Nesting.</strong> All 276 are a key of the <code>computation</code> object, not of the block.</li>
@@ -1512,7 +1512,7 @@ whether the <em>Lean</em> was proved.</li>
 </ol>
 <p>So the §4 violation is a single file — and that file is one of the three whose
 manifest does not load at all (it imports <code>../../ontologist</code>, which does not
-exist), so it is already covered by the manifest-loading work in #5367.</p>
+exist), so it is already covered by the manifest-loading work in <a href="https://github.com/litlfred/qou/issues/5367">#5367</a>.</p>
 <p><strong>Finding 2 stands unchanged and is the whole value of this bean.</strong> Whether
 <code>computation.status: "verified"</code> is <em>honest</em> is a real and separate question
 from whether the key is allowed, and the answer is that 64 of 221 are not
@@ -1589,7 +1589,7 @@ implication is fine and the premise is not established — here it is actively
 contradicted.</p>
 <p><strong>A hazard for anyone re-running this scan.</strong> Two witnesses share the basename
 <code>he4-canonical-tr-m-block-fingerprint.witness.json</code> — one live, one under
-<code>computations/_deprecated/</code>. The deprecated copy is <code>allPassed: true</code> with
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>. The deprecated copy is <code>allPassed: true</code> with
 <strong>zero</strong> assertions. A basename-resolving scan that takes the first match can
 therefore report this block as <em>vacuously verified</em> instead of <em>nine failures</em>,
 which is the opposite conclusion. I hit exactly that and caught it only by
@@ -1649,7 +1649,7 @@ split three ways, and the disposition differs per class.</p>
 1/[2]_v at v = sqrt(q0), <strong>checked live</strong>)"</em> while the assertion beside it says
 that equality is <strong>false</strong>. Prose and assertion in the same file, opposite
 directions. Plausibly the convention-C/D Gram question already tracked in
-<code>qou-cds2</code> — worth joining up rather than triaging alone.</p>
+<a href="../qou-cds2/"><code>qou-cds2</code></a> — worth joining up rather than triaging alone.</p>
 <h3>(b) Tight-tolerance precision failures — not wrong numbers</h3>
 <p><code>gs-graded-markov-trace-existence</code>, the other two of its three:</p>
 <pre><code>tr_M_at_q0_archimedean[n]  computed 0.9232332971861534  expected 0.9232332299116376
@@ -1810,9 +1810,9 @@ known and the earlier recommendation is withdrawn before anyone acted on it.</p>
 block claims <code>verified</code> while its witness is absent, failing, or vacuous —
 which is the 64."</p>
 </blockquote>
-<p><code>scripts/check-computation-status.py</code> now does all three. Step 1 of this bean's
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-computation-status.py"><code>scripts/check-computation-status.py</code></a> now does all three. Step 1 of this bean's
 own order-of-work — the <strong>8 blocks citing a witness that reports
-<code>allPassed: false</code></strong> — is <strong>DONE</strong>: that class was drained under <code>qou-bm4i</code>
+<code>allPassed: false</code></strong> — is <strong>DONE</strong>: that class was drained under <a href="../qou-bm4i/"><code>qou-bm4i</code></a>
 (it had grown to 12), and the corpus now reports <strong>0 disagreements across 398
 block/witness pairs</strong>.</p>
 <h3>Why consumer-side, and why the withdrawn fix stays withdrawn</h3>
@@ -1862,7 +1862,7 @@ prop:crossed-module-euler-characteristic   rem:recursive-atom-knot-atlas-registr
 <strong>unfalsifiable</strong> one cannot be fixed by re-running anything: its producer has
 to grow a real assertion, or the <code>verified</code> claim has to come down. Those are
 per-block authoring decisions, 41 of them, and none are made here.</p>
-<p>One caution carried over from the qou-bm4i drain, because it applies with more
+<p>One caution carried over from the <a href="../qou-bm4i/">qou-bm4i</a> drain, because it applies with more
 force to this list: <strong>four of those twelve correctly ended at <code>failed</code>.</strong> Do not
 work this list as a red-to-green exercise. <code>lem:frobenius-cocasimir-refuted-deuteron</code>
 has "refuted" in its label; several of the <code>conj:</code> entries are open problems.
@@ -1871,11 +1871,11 @@ assertion.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>A third axis this scan does not cover: the PRODUCER is deprecated, even where the witness passes (2026-10-10)</h2>
-<p>Found while measuring T13's <code>_deprecated</code> gate (<code>qou-6u3n</code>, via <code>qou-jyqd</code>).
+<p>Found while measuring T13's <code>_deprecated</code> gate (<a href="../qou-6u3n/"><code>qou-6u3n</code></a>, via <a href="../qou-jyqd/"><code>qou-jyqd</code></a>).
 This bean asks <em>"is the <code>verified</code> claim supported by the witness it names?"</em>.
 A block can pass that and still name a <strong>deprecated producer</strong>, which is a
 different question and is not in the 221/64 split.</p>
-<p>Measured on <code>main</code> <code>ac111c1814</code>, over every <code>computation: { … }</code> block in
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>, over every <code>computation: { … }</code> block in
 <code>folio/</code>:</p>
 <table>
 <thead>
@@ -1886,16 +1886,16 @@ different question and is not in the 221/64 split.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computation.script</code> → <code>computations/_deprecated/</code></td>
+<td><code>computation.script</code> → <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></td>
 <td align="right"><strong>1</strong></td>
 </tr>
 <tr>
-<td><code>computation.witness</code> → <code>computations/_deprecated/</code></td>
+<td><code>computation.witness</code> → <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></td>
 <td align="right"><strong>0</strong></td>
 </tr>
 </tbody>
 </table>
-<p>The one is <code>mass-theory/wedderburn-weight-canonical.ts</code>:</p>
+<p>The one is <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.ts"><code>mass-theory/wedderburn-weight-canonical.ts</code></a>:</p>
 <pre><code>computation: {
   engine: "python",
   script: "computations/_deprecated/bw_wenzl_shadow_equivalence.py",
@@ -1913,7 +1913,7 @@ been retired.</p>
 <p>Two things make it worth a line rather than a sweep. It is <strong>one block</strong>, so
 there is no drain here. And its own <code>authorNotes</code> already record that the
 Wenzl-bridge class field <code>y_eq_self_conjugate</code> was <strong>dropped by owner ruling</strong>
-(2026-09-04, bean <code>qou-hcas</code>, <code>completed</code>) after being measured false at every
+(2026-09-04, bean <a href="../qou-hcas/"><code>qou-hcas</code></a>, <code>completed</code>) after being measured false at every
 self-conjugate partition with <code>n ≤ 6</code> except <code>(1)</code> — so the <code>status: "verified"</code>
 is stale on the mathematics as well as on the path.</p>
 <p><strong>Not fixed here, and it is an owner call</strong> — the corpus does not decide what

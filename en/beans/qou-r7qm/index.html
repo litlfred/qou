@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:07:47Z">2026-08-01 23:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:42Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Content-based triage (2026-08-15) — criteria for whoever picks this up</h2>
 <p>Ran the <strong>canonical folio-assistant checkers</strong> (<code>wall-side-correct</code>, <code>wall-base-ring-minimal</code>, <code>q-usage-positivity-implicit</code> + q-regime detection) over this cluster — the same content-based, chapter-INDEPENDENT trio <code>q-usage-audit</code>'s orphan pass uses. <strong>No path heuristics</strong> (§7c: never infer the regime from the lean-tree directory).</p>
-<p><code>codeℝ</code> counts ℝ in code with comments/docstrings stripped, so docstring prose is not miscounted as a type. It is a heuristic count: a CANDIDATE is a <strong>lead, not a verdict</strong> — each still needs per-file adjudication (is the statement algebraic yet typed over ℝ?) plus a compile via <code>scripts/lean-direct-cone.sh</code>. Do NOT mass-fix from this table.</p>
+<p><code>codeℝ</code> counts ℝ in code with comments/docstrings stripped, so docstring prose is not miscounted as a type. It is a heuristic count: a CANDIDATE is a <strong>lead, not a verdict</strong> — each still needs per-file adjudication (is the statement algebraic yet typed over ℝ?) plus a compile via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a>. Do NOT mass-fix from this table.</p>
 <table>
 <thead>
 <tr>
@@ -1262,9 +1262,9 @@ details.bb-more > .bb-log-list {
 </tbody>
 </table>
 <p>Smallest cluster and the best entry point: 1 file already ℝ-free, one with a single ℝ hit. Both banner'd files may be legitimately archimedean — read the banner before porting.</p>
-<h2>2026-11-17 — §7c Generic-Ring QBeta Cluster Foundations (<code>litlfred/qou#8227</code>)</h2>
+<h2>2026-11-17 — §7c Generic-Ring QBeta Cluster Foundations (<a href="https://github.com/litlfred/qou/issues/8227"><code>litlfred/qou#8227</code></a>)</h2>
 <ul>
-<li>Formalized <code>ohtsuki_tower_bar_parity_products</code>, <code>period_lattice_cramer_first</code>, and <code>substrate_period_first_coeff_eq_zero</code> over generic <code>CommRingOps R</code> / <code>InvolutionRingOps R</code> (zero <code>ℝ</code> occurrences) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>6ea0f626b6fd6e4a73ad6fb742931324e3efe377</code>, PR <a href="https://github.com/litlfred/qou/pull/8227">https://github.com/litlfred/qou/pull/8227</a>).</li>
+<li>Formalized <code>ohtsuki_tower_bar_parity_products</code>, <code>period_lattice_cramer_first</code>, and <code>substrate_period_first_coeff_eq_zero</code> over generic <code>CommRingOps R</code> / <code>InvolutionRingOps R</code> (zero <code>ℝ</code> occurrences) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <a href="https://github.com/litlfred/qou/commit/6ea0f626b6fd6e4a73ad6fb742931324e3efe377"><code>6ea0f626b6fd6e4a73ad6fb742931324e3efe377</code></a>, PR <a href="https://github.com/litlfred/qou/pull/8227">https://github.com/litlfred/qou/pull/8227</a>).</li>
 <li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

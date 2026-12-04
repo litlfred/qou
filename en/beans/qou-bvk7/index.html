@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:49:41Z">2026-08-16 12:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,18 +1220,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: qou-cdx1. Surfaced while resolving qou-uabo; distinct from qou-pvem,
+<p>Parent: <a href="../qou-cdx1/">qou-cdx1</a>. Surfaced while resolving <a href="../qou-uabo/">qou-uabo</a>; distinct from <a href="../qou-pvem/">qou-pvem</a>,
 which is about the STRUCTURAL population (3+-row y_lambda, float64-noise
 sub-class).</p>
 <h2>The gap</h2>
-<p><code>scripts/convention-c-witness-audit.py</code> has two tests:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-witness-audit.py"><code>scripts/convention-c-witness-audit.py</code></a> has two tests:</p>
 <p>structural  a nonzero <code>y_lambda</code> on a 3-or-more-row partition
 symbolic    a half-integer power of q in a weight EXPRESSION</p>
 <p>Both key on <strong>weights</strong>. Neither can see a witness that records a <strong>derived
 trace value</strong> computed under convention C — <code>tr_M</code> is a number, with no
 partition structure and no surviving square root.</p>
 <h2>What turned it up</h2>
-<p><code>qou-uabo</code>'s resolution cites <code>term6-full-pole-sum.witness.json</code> as "the
+<p><a href="../qou-uabo/"><code>qou-uabo</code></a>'s resolution cites <code>term6-full-pole-sum.witness.json</code> as "the
 canonical one". It carries</p>
 <pre><code>.data.atoms[2].tr_M_at_q0_polynomial = 0.3882864240747888
 .data.atoms[2].tr_M_polynomial.value_at_q0 = 0.38828642407478884856154551860407
@@ -1288,14 +1288,14 @@ memory. The general form is: a witness recording a <code>tr_M</code>-named field
 matches the C evaluation of that quantity at q0 and not the D one. That is
 checkable against <code>closed_form_tau_M</code> without a list, the same way
 <code>convention-c-producer-audit</code> moved from grep to AST.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Convention-C derived TRACE VALUES in live witnesses, invisible to both witness
 detectors. Confirmed live by today's measurement: the two witness audits
 disagree (0 structural vs 1 symbolic vs 1 fingerprint), which is exactly the
 blind spot this bean names. Live.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-10-10: the class drained 14 → 2, and BOTH survivors are now explained</h2>
-<p>Measured on <code>main</code> <code>fbc1f5f580</code>. This bean's own instruction — <em>"the other
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/fbc1f5f580"><code>fbc1f5f580</code></a>. This bean's own instruction — <em>"the other
 eleven need per-file reading before any number is published"</em> — is now done.</p>
 <pre><code>witness files containing 0.38828642, excl _deprecated :  2   (was 14)
 </code></pre>
@@ -1327,20 +1327,20 @@ other two no longer carry the figure in any <code>tr_M</code>-named field.</p>
 </tr>
 </tbody>
 </table>
-<p>Running <code>computations/probes/option_e_deuteron_delta_lambda_probe.py</code> writes the
-<strong><code>computations/</code></strong> path, not the <code>computations/probes/</code> one. So the
+<p>Running <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/option_e_deuteron_delta_lambda_probe.py"><code>computations/probes/option_e_deuteron_delta_lambda_probe.py</code></a> writes the
+<strong><code>computations/</code></strong> path, not the <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> one. So the
 <code>probes/</code> copy is written by nothing and has been frozen since 19 July, while the
 live value moved <strong>2.55×</strong> away. And the frozen figure is the convention-C
 deuteron trace to <strong>rel 7.25e-17</strong> — it is not a coincidental digit match.</p>
 <p>My re-run changed the live copy by <strong>provenance only</strong>, so that artifact is
 current and was reverted unmodified.</p>
 <p><strong>Not a cwd-relative write.</strong>
-<code>computations/audits/cwd_relative_witness_write_audit.py</code> reports <strong>0</strong>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/cwd_relative_witness_write_audit.py"><code>computations/audits/cwd_relative_witness_write_audit.py</code></a> reports <strong>0</strong>
 producers writing a CWD-relative witness (5370 <code>.py</code> scanned, selftest passes),
 so that cause is excluded. The shallow clone shows <strong>one</strong> commit on each path,
 so <em>when</em> the write target moved is <strong>undetermined</strong> — I am not guessing it.</p>
 <h3>Survivor 2 — a C value frozen behind a CORRECT refusal, under a name that reads backwards</h3>
-<p><code>computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json"><code>computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json</code></a>,
 <code>.data.numerical_q0_cross_check.tr_M_D_q0_witness = 0.3882864240747888</code>, with
 <code>allPassed: true</code>. Three things, all now written into the producer's docstring:</p>
 <ul>
@@ -1357,10 +1357,10 @@ which is why <code>convention-c-producer-audit.py</code> does not flag the file.
 unfalsifiable.</strong> The probe <strong>refuses to run</strong>: <code>_qou_lnog_preflight</code> raises
 <code>AmDifferenceInvalid</code> because the two witnesses' denominators differ, so <code>a_m</code>
 subtraction would build <code>d_X·t_X − d_Y·t_Y</code> instead of the pair difference
-(beans <code>qou-0ndb</code> / <code>qou-lnog</code>). <strong>That refusal is correct and is not a
-crash.</strong> It is the <code>qou-2cof</code> lesson in its stronger form: a producer that
+(beans <a href="../qou-0ndb/"><code>qou-0ndb</code></a> / <a href="../qou-lnog/"><code>qou-lnog</code></a>). <strong>That refusal is correct and is not a
+crash.</strong> It is the <a href="../qou-2cof/"><code>qou-2cof</code></a> lesson in its stronger form: a producer that
 cannot run cannot report drift — and here the producer is <em>right</em> not to run,
-so the C-frame value is frozen until <code>qou-lnog</code> lands.</li>
+so the C-frame value is frozen until <a href="../qou-lnog/"><code>qou-lnog</code></a> lands.</li>
 </ul>
 <h3>A new detector blind spot — taxonomy row 55</h3>
 <p>This bean's title says the class is <em>"invisible to both convention-C witness
@@ -1380,10 +1380,10 @@ orphan-witness policy I could find. Framed for the owner in the session report.
 value, still reading <code>RESOLVED</code> to the one audit that looks at it — and the live
 artifact beside it is correct, so no published number is wrong today.</p>
 <p><strong>Status: staying <code>todo</code></strong> on the deletion decision and on survivor 2, which is
-blocked behind <code>qou-lnog</code>. The per-file reading this bean asked for is complete.</p>
-<p><strong>2026-10-10 — survivor 1 moved (owner picked "move to fsh-guts").</strong> The orphan <code>computations/probes/option-e-deuteron-delta-lambda-probe.witness.json</code> is now at <code>fsh-guts/deprecated/computations/probes/</code> on branch <code>cat/cat-harness/fsh-guts</code> (commit <code>8a0b888de8</code>), with a README saying why it is frozen. It is removed from main. The live copy at <code>computations/option-e-deuteron-delta-lambda-probe.witness.json</code> is untouched. Survivor 2 stays blocked behind <code>qou-lnog</code>, so this bean stays <code>todo</code>.</p>
+blocked behind <a href="../qou-lnog/"><code>qou-lnog</code></a>. The per-file reading this bean asked for is complete.</p>
+<p><strong>2026-10-10 — survivor 1 moved (owner picked "move to fsh-guts").</strong> The orphan <code>computations/probes/option-e-deuteron-delta-lambda-probe.witness.json</code> is now at <code>fsh-guts/deprecated/computations/probes/</code> on branch <code>cat/cat-harness/fsh-guts</code> (commit <a href="https://github.com/litlfred/qou/commit/8a0b888de8"><code>8a0b888de8</code></a>), with a README saying why it is frozen. It is removed from main. The live copy at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/option-e-deuteron-delta-lambda-probe.witness.json"><code>computations/option-e-deuteron-delta-lambda-probe.witness.json</code></a> is untouched. Survivor 2 stays blocked behind <a href="../qou-lnog/"><code>qou-lnog</code></a>, so this bean stays <code>todo</code>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8324, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8324">#8324</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

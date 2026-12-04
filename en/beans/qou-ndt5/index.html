@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T12:24:17Z">2026-09-07 12:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:05Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>ALGEBRA SETTLED (2026-09-07, PR #7077, issue #7076). s^2+s-1 has root set {1/phi, -phi}; q=s^2 gives {(3-sqrt5)/2, (3+sqrt5)/2} = {phi^-2, phi^2}, exactly reciprocal. Quartic 4s^4-s^3-4s^2+s+4 has NO real roots (all four complex), so that is the whole real locus. s -> -1/s is the UNIQUE lift of q -> 1/q preserving it (s -> 1/s maps the quadratic to s^2-s-1, a different polynomial). Source formula in descartes-elliptic-curve.md carries q^(3/2) and sqrt(q), so r depends on s not q; its 'expressible directly in q' claim is false. NOT closing this bean: whether s = -sqrt(q) is PHYSICALLY admissible is an open question about the framework, not settled by the algebra (AGENTS.md 13a).</p>
+<p>ALGEBRA SETTLED (2026-09-07, <a href="https://github.com/litlfred/qou/pull/7077">PR #7077</a>, <a href="https://github.com/litlfred/qou/issues/7076">issue #7076</a>). s^2+s-1 has root set {1/phi, -phi}; q=s^2 gives {(3-sqrt5)/2, (3+sqrt5)/2} = {phi^-2, phi^2}, exactly reciprocal. Quartic 4s^4-s^3-4s^2+s+4 has NO real roots (all four complex), so that is the whole real locus. s -> -1/s is the UNIQUE lift of q -> 1/q preserving it (s -> 1/s maps the quadratic to s^2-s-1, a different polynomial). Source formula in descartes-elliptic-curve.md carries q^(3/2) and sqrt(q), so r depends on s not q; its 'expressible directly in q' claim is false. NOT closing this bean: whether s = -sqrt(q) is PHYSICALLY admissible is an open question about the framework, not settled by the algebra (AGENTS.md 13a).</p>
 <p>REFRAMED + FORMALISED 2026-09-07. My earlier framing was wrong twice. (1) 'r depends on s not q' misses the point: the modulus is z = s - 1/s (the corpus's own spacetime ratio) and r is a clean POLYNOMIAL in z, r = (5/27)(z+1)(4z^2-z+4) = (5/27)(4z^3+3z^2+3z+4) — which is EXACTLY the q_W(z) already in t-duality-elliptic.md. Two blocks agree; one sentence of presentation in a third is wrong. (2) 'the corpus lists half the locus' is wrong: there is ONE degeneration, at z = -1 (since z+1=0 &#x3C;=> s^2+s-1=0), whose two q-preimages are phi^-2 and phi^2. The table lists one preimage of one point. Now Lean: QOU/BringsSurface/ColourCurveModulus.lean, 6 theorems, lean-direct exit 0 with -DautoImplicit=false, 0 sorry, axioms = {propext, Classical.choice, Quot.sound} only.</p>
 <p>OWNER RULING 2026-09-07, verbatim: 'not sure. don't exclude but maybe not observable.' So the negative branch s = -sqrt(q) stays OPEN, not excluded, with the live possibility that the two sheets are physically identified and the branch carries no observable. Bean stays open per AGENTS.md 13a. GATES: the bounded window (phi^-2, phi^2) depends on this — if the negative branch is unreachable, q = phi^2 is not a reachable degeneration and the window is NOT bounded above. The Lean and the bar-defect results are unaffected: they are statements about z, and z = -1 is one point regardless of how many q-preimages are physical.</p>
 <hr>
 <h2>2026-09-13 — the 7.878 % is a BRANCH defect, not a BAR defect (and this settles nothing the owner left open)</h2>
-<p>Reached from <code>qou-fi93</code> and <code>qou-hjs8</code>. <strong>Two involutions are in play here and
+<p>Reached from <a href="../qou-fi93/"><code>qou-fi93</code></a> and <a href="../qou-hjs8/"><code>qou-hjs8</code></a>. <strong>Two involutions are in play here and
 they are not the same one</strong>, which is the whole content:</p>
 <table>
 <thead>
@@ -1260,27 +1260,27 @@ fixes <code>z</code>, so <code>r(bar s) − r(s) = 0</code> identically — zero
 one.</p>
 </li>
 <li>
-<p><strong><code>qou-fi93</code>'s <code>bar_defect</code> is the BRANCH defect.</strong> Verified symbolically
-that <code>r(z) − r(−z)</code> IS <code>(10/27)·z·(4z²+3)</code>, this bean's and <code>qou-fi93</code>'s
+<p><strong><a href="../qou-fi93/"><code>qou-fi93</code></a>'s <code>bar_defect</code> is the BRANCH defect.</strong> Verified symbolically
+that <code>r(z) − r(−z)</code> IS <code>(10/27)·z·(4z²+3)</code>, this bean's and <a href="../qou-fi93/"><code>qou-fi93</code></a>'s
 own formula. So that 7.878 % is a difference between the two square roots
 of ONE q — not between q and 1/q. <strong>The name <code>bar_defect</code> is a misnomer</strong>;
 it is a branch defect.</p>
 </li>
 <li>
-<p><strong>A second, independent route to <code>qou-fi93</code>'s exclusion.</strong> Matter and
+<p><strong>A second, independent route to <a href="../qou-fi93/"><code>qou-fi93</code></a>'s exclusion.</strong> Matter and
 antimatter are related by the BAR
 (<code>prop:antiparticle-crossing-reversal</code> sends <code>q &#x3C;-> q^-1</code>), and a
 bar-invariant quantity cannot distinguish them at all. So the colour curve
 is the wrong parity to carry a matter/antimatter asymmetry — structurally,
 not because the available counting measures happen to be bar-even.
-<code>qou-fi93</code> reached that by surveying the counting objects; this reaches it
+<a href="../qou-fi93/"><code>qou-fi93</code></a> reached that by surveying the counting objects; this reaches it
 from the other side: the colour curve has no bar-odd part to couple TO.</p>
 </li>
 </ol>
 <h3>A normalisation trap I walked into, recorded so nobody else does</h3>
 <p>My first run reported the branch defect as <strong>15.757 %</strong> against this bean's
 <strong>7.878 %</strong> — exactly a factor of 2, because I divided by the MEAN while
-<code>qou-fi93</code> divides by the SUM. AGENTS.md names this class directly ("a
+<a href="../qou-fi93/"><code>qou-fi93</code></a> divides by the SUM. AGENTS.md names this class directly ("a
 quantity differing only by normalisation, mistaken for a discrepancy"). The
 probe now prints <strong>both</strong>, labelled, and asserts the ratio is exactly 2, so
 the two figures cannot be read as disagreeing.</p>
@@ -1303,7 +1303,7 @@ square-root branches. Calling it branch-parity rather than bar-parity says
 what it is, not whether it is realised.</li>
 </ul>
 <p>Bean stays open per §13a and per the owner's ruling.</p>
-<p>Artifacts: <code>computations/barparity/colour_curve_bar_vs_branch_probe.py</code>
+<p>Artifacts: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/barparity/colour_curve_bar_vs_branch_probe.py"><code>computations/barparity/colour_curve_bar_vs_branch_probe.py</code></a>
 (exact sympy, one mpmath mpf at 60 dps, no float64, rc 0);
 <code>QOU/BringsSurface/ColourCurveBarVsBranch.lean</code> (8 declarations, sorry-free,
 <code>lean</code>-direct exit 0 with zero output, generic over a Field with no anchor).
@@ -1312,7 +1312,7 @@ the bar-invariance of z is unconditional, and carrying a hypothesis the proof
 does not use would have suggested otherwise.</p>
 <hr>
 <h2>2026-09-13 (later) — CORRECTION to the append above: the BAR HAS TWO LIFTS to sqrt(q), and the append picked one without saying so</h2>
-<p>PR #7313 (commit aa6e877569), Lean QOU/BringsSurface/BarLiftAmbiguity.lean
+<p><a href="https://github.com/litlfred/qou/pull/7313">PR #7313</a> (commit aa6e877569), Lean QOU/BringsSurface/BarLiftAmbiguity.lean
 (11 decls, sorry-free), probe
 computations/barparity/bar_lift_ambiguity_probe.py (rc 0).</p>
 <p>THE APPEND ABOVE IS MINE, FROM EARLIER TODAY, AND IT OVERSTATED TWO THINGS.
@@ -1342,17 +1342,17 @@ z_parity_not_determined). Fixing it requires choosing a lift.</p>
 <li>"The name bar_defect is a MISNOMER; it is a BRANCH defect."
 CONDITIONAL. True under barLift. Under the skein lift the bar ITSELF
 negates z, the defect is a bar defect, and the original name was right.</li>
-<li>Consequence 3, offered as "a second, INDEPENDENT route to qou-fi93's
+<li>Consequence 3, offered as "a second, INDEPENDENT route to <a href="../qou-fi93/">qou-fi93</a>'s
 exclusion" -- "the colour curve has no bar-odd part to couple TO."
 ALSO CONDITIONAL. Under the skein lift it HAS one.</li>
 </ol>
-<p>qou-fi93's PRIMARY route is UNAFFECTED: its survey showing every counting
+<p><a href="../qou-fi93/">qou-fi93</a>'s PRIMARY route is UNAFFECTED: its survey showing every counting
 measure is bar-even never passes through the square root. What is weakened
 is the second route only, and the second route was mine.</p>
 <h3>Measured</h3>
 <p>The colour curve's defect is EXACTLY 0 under barLift and 10 z (4z^2+3) under
 the skein lift -- the same formula both beans call the bar defect. At the
-proton pin, 60 dps: 7.87846669404 % in qou-fi93's (sum) normalisation,
+proton pin, 60 dps: 7.87846669404 % in <a href="../qou-fi93/">qou-fi93</a>'s (sum) normalisation,
 15.7569333881 % in the mean normalisation, ratio asserted exactly 2 so the
 two cannot be read as disagreeing.</p>
 <h3>Why barLift was chosen, and what that choice actually buys</h3>
@@ -1366,17 +1366,17 @@ them.</p>
 <p>The standing ruling is "not sure. don't exclude but maybe not observable."
 What is new is that the choice is NOT FREE. Naming the lift decides whether
 the colour curve has bar-odd content at all, and therefore whether the second
-route to qou-fi93's exclusion exists:</p>
+route to <a href="../qou-fi93/">qou-fi93</a>'s exclusion exists:</p>
 <ul>
 <li>choose u -> -u^-1 (barLift, the current ColourCurveBarVsBranch
 convention): z is bar-EVEN, r is exactly bar-invariant, the 7.878 % is a
-BRANCH defect, and qou-fi93's exclusion gains a second independent route.
+BRANCH defect, and <a href="../qou-fi93/">qou-fi93</a>'s exclusion gains a second independent route.
 The negative branch is then the thing that carries the asymmetry, so
 "maybe not observable" would make the 7.878 % unobservable too.</li>
 <li>choose u -> u^-1 (the skein convention): z is bar-ODD, it IS the
 half-power ring's bar-odd generator, the 7.878 % is a BAR defect after
 all, and the colour curve has bar-odd content that a matter/antimatter
-asymmetry could in principle couple to. The second route to qou-fi93's
+asymmetry could in principle couple to. The second route to <a href="../qou-fi93/">qou-fi93</a>'s
 exclusion then does not exist (the primary one still does).</li>
 </ul>
 <p>NEITHER ARTIFACT CHOOSES, and neither should. Recorded so that whoever rules
@@ -1388,13 +1388,13 @@ now has a measured consequence attached to it.</p>
 <h2>Round 82 Execution Note (2026-11-17T10:13:44Z)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <code>22907bca8b5dd626221c15ea2658a1f14545c5be</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <a href="https://github.com/litlfred/qou/commit/22907bca8b5dd626221c15ea2658a1f14545c5be"><code>22907bca8b5dd626221c15ea2658a1f14545c5be</code></a>).</li>
 <li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/PretzelSymmetryAdaptedGradingAndSubstrateBranchBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/pretzel_symmetry_adapted_grading_and_substrate_branch_brick_probe.py</code> &#x26; <code>computations/probes/pretzel-symmetry-adapted-grading-and-substrate-branch-brick.witness.json</code> (<code>scriptCommitSha = caec3a2639d9338bfaf9aa9d455a0ab97b427071</code>, <code>scriptHash = 428700c5c7bd</code>, <code>outputHash = 27ee54e84b99cf035202cc1272490bd167d1f4ad8e861ae3bd043848cca760e3</code>).</li>
 </ul>
-<h2>Progress Update (Round 58 — PR #8304)</h2>
+<h2>Progress Update (Round 58 — <a href="https://github.com/litlfred/qou/pull/8304">PR #8304</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8304</code>, branch <code>claude/round58-devacuify-6qbv-b9cj</code>, HEAD <code>e72e4e04168ffebca669be8e58b6df711ee7f5ed</code>, C1 <code>e3528dd09222e2ddccf5556168d0aa31aca7f5d7</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8304"><code>litlfred/qou#8304</code></a>, branch <code>claude/round58-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/e72e4e04168ffebca669be8e58b6df711ee7f5ed"><code>e72e4e04168ffebca669be8e58b6df711ee7f5ed</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/e3528dd09222e2ddccf5556168d0aa31aca7f5d7"><code>e3528dd09222e2ddccf5556168d0aa31aca7f5d7</code></a>).</li>
 <li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/BringsSurface/ColourCurveBarVsBranch.lean</code> + 80-dps witness <code>computations/probes/round58-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = a44d91e59ddc</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
 <li><strong>Updated at:</strong> <code>2026-11-17T10:34:25Z</code>.</li>
 </ul>

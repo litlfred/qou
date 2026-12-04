@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T09:43:34Z">2026-08-30 09:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:19Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Tranche under qou-k5r5 (M_1 > 0 all-n), taking all three options put to the owner.</p>
+<p>Tranche under <a href="../qou-k5r5/">qou-k5r5</a> (M_1 > 0 all-n), taking all three options put to the owner.</p>
 <p>State at claim: M_1 > 0 is reduced to ONE one-sided claim -- (a) exact M_1 > 0
 for n &#x3C;= 12 [DONE, in fact exact to n = 50], AND (b) kappa_n >= kappa for
 n >= 13, where kappa = 128/(225 pi^2) is DERIVED (not fitted) via the
@@ -1274,7 +1274,7 @@ diagonals over all partitions of n &#x3C;= 14, 0 violations, max jump exactly 1 
 so the Lean bound is tight.</li>
 </ul>
 <p><strong>C — DONE, and it overturns the workplan's target.</strong>
-<code>computations/deltalambda/m1_kappa_correction_exponent_probe.py</code>, 8/8, witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/m1_kappa_correction_exponent_probe.py"><code>computations/deltalambda/m1_kappa_correction_exponent_probe.py</code></a>, 8/8, witness
 committed. kappa_n recomputed in exact integer arithmetic for n = 3..58 (the
 series was NOT stored -- only the 11-row window n = 68..78 was) with a
 Plancherel control <code>sum W = n!</code> at every n.</p>
@@ -1311,7 +1311,7 @@ settled, because the data does not support it and cannot be made to.</p>
 <h2>Leg A worked (2026-08-30): the target term is identified, and it is not the one the workplan aims at</h2>
 <p>Not closed. What changed is WHICH average has to be bounded, and that the
 obvious analytic input is exactly critical rather than sufficient.</p>
-<p><code>computations/deltalambda/wlambda_covariance_epic_M1_edge_ratio_decomposition.py</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_edge_ratio_decomposition.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_edge_ratio_decomposition.py</code></a>,
 6/6, witness committed, exact Fractions, n = 4..32.</p>
 <p>Splits the Fulman ratio at the <code>+1</code>:</p>
 <pre><code>N/P = S + Q,   S := 2 E_omega[(d_a - d_r)/(r - a)]   (SLOPE term)
@@ -1356,7 +1356,7 @@ because <code>r - a</code> is a gap between ABSOLUTE contents, so opposite-sign 
 give <code>|c_r - c_a| > r - a</code>. The Lean lemma <code>diagLen_lipschitz</code> bounds the slope
 across ADJACENT diagonals only; the structure probe's "d_a - d_r &#x3C;= r - a" holds
 for SAME-SIGN contents, a qualifier I dropped when first quoting it.</p>
-<p>Gap qou-k5r5 stays OPEN. Nothing wired; no fit; L2 unchanged.</p>
+<p>Gap <a href="../qou-k5r5/">qou-k5r5</a> stays OPEN. Nothing wired; no fit; L2 unchanged.</p>
 <h2>Leg A, second pass (2026-08-30): a far weaker sufficient condition</h2>
 <p>Still not a proof. But the target is now something much smaller than the
 effective CLT the workplan scoped.</p>
@@ -1391,7 +1391,7 @@ gives |d_a - d_r| &#x3C;= |c_A - c_B|, but the denominator is r - a = |c_B| - |c
 For OPPOSITE-sign contents |c_A - c_B| = a + r, so slope &#x3C;= (a+r)/(r-a), which
 is unbounded as a -> r. That is why the measured max per-edge slope grows (0.5
 at n=12, 1 at n=15, 2 at n=28) rather than sitting at the same-sign bound of 1.</p>
-<p>Gap qou-k5r5 stays OPEN. Nothing wired; no fit; L2 unchanged.</p>
+<p>Gap <a href="../qou-k5r5/">qou-k5r5</a> stays OPEN. Nothing wired; no fit; L2 unchanged.</p>
 <hr>
 <h2>Leg A, 2026-08-30 — monotonicity 46 → 60, and a false RESULT line in our own probe</h2>
 <p><strong>REFORMULATION (what made the rest affordable).</strong> <code>sum over edges weighted by cc(lam,mu)</code> = <code>sum over TRIPLES lam -> Lam -> mu</code> = sum over <code>Lam |- n+1</code> of
@@ -1454,7 +1454,7 @@ entirely still has enormous room. What it needs is <code>lambda_1 > 2 D(0)</code
 explicit tails — and effective Plancherel concentration for <code>lambda_1</code> is
 classical, which is precisely the part "Berry-Esseen-grade effective
 limit-shape estimates" was standing in for.</p>
-<p><strong>STILL OPEN.</strong> Monotonicity is observed on n = 9..60, not proved. qou-k5r5
+<p><strong>STILL OPEN.</strong> Monotonicity is observed on n = 9..60, not proved. <a href="../qou-k5r5/">qou-k5r5</a>
 stays OPEN.</p>
 <hr>
 <h2>Leg A, 2026-08-30 (second) — the telescoping route: half of it works, and three of my predictions were wrong</h2>
@@ -1505,7 +1505,7 @@ and combined with the trivial same-sign bound <code>2·w_same</code> the total e
 averaging is required on BOTH sides. What the route buys is that the <em>inputs</em>
 are now elementary and finite (a telescoping sum, a transpose symmetry) instead
 of Berry–Esseen-grade asymptotics; what it does not buy is the conclusion.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. Monotonicity remains observed on n = 9..60.</p>
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. Monotonicity remains observed on n = 9..60.</p>
 <hr>
 <h2>Leg A, 2026-08-30 (third) — what the inflation factor IS, and a correction to my own report</h2>
 <p><strong>THE IDENTITY, and it is now Lean.</strong> By the telescoping lemmas a same-sign slope
@@ -1552,7 +1552,7 @@ still climbing (0.484, 0.517, 0.538), so while the <em>ceiling</em> now looks se
 n ≤ 48 does not pin where <code>E[density]</code> lands under it. What the measurement does
 rule out is the failure mode I flagged last turn — κ is demonstrably not heading
 for the origin, so the <code>infl → π/2</code> scenario is not what is happening.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. No bound on infl is proved and none can be from
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. No bound on infl is proved and none can be from
 <code>diagLen</code> alone: κ is a property of the Plancherel up-down edge measure, not of
 Young diagrams.</p>
 <hr>
@@ -1625,7 +1625,7 @@ denominator first, then report only the conclusion that test supports. On the
 narrow grid the same rule returns "undetermined" and refuses to quote a number.
 A third check requires the three independent seed refits to agree, which is the
 real guard; the point estimate alone was what misled.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. This is an extrapolation from three points on a
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. This is an extrapolation from three points on a
 fitted form, not a limit. And it settles only the SAME-sign half: <code>S_opp</code> carried
 ~44% of ω-weight and was saturating near 0.118 at n = 46, and nothing here
 touches it. That is now the only place the route can fail.</p>
@@ -1722,7 +1722,7 @@ everything non-int through <code>nstr</code>, which turned <code>infl_per_seed</
 string <code>"[...]"</code> and (earlier) <code>n</code> into <code>"12"</code>. Both silently broke a downstream
 consumer. Fixed at source in both probes; the budget probe also reads either form
 so old witnesses still work.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. The same-sign half has an averaging argument (the
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. The same-sign half has an averaging argument (the
 telescoping density reading, <code>infl → 1.028</code>). The opposite-sign half has none —
 and that reading provably does not apply to it. <strong>That is the whole remaining
 gap</strong>, and it is now stated in one line rather than spread across five probes.</p>
@@ -1779,7 +1779,7 @@ limiting corner-pair distribution) rather than measured.</p>
 <p><strong>Threshold crossing, with error bars:</strong> B_opp sits <strong>1.8σ UNDER</strong> the threshold
 at n = 400 and <strong>0.2σ OVER</strong> at n = 800 — it has <em>reached</em> the line, not clearly
 passed it.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. Current reading: the route is trending to fail,
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. Current reading: the route is trending to fail,
 by a margin that is inside the error bar, and the deciding quantity is now named.</p>
 <hr>
 <h2>Leg A, 2026-08-30 (seventh) — the budget in CLOSED FORM: the crude bound misses by 0.57%, elementary refinements reach the line</h2>
@@ -1847,7 +1847,7 @@ quantities approach these limits from <em>both</em> directions (<code>B_opp</cod
 </ol>
 <p><strong>For scale:</strong> the crude bound is <strong>2.045×</strong> the truth, the refined <strong>2.027×</strong>,
 and the budget tolerates <strong>2.028×</strong>. That is why tenths of a percent decide it.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. But the gap is now a specific, small, <em>elementary</em>
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. But the gap is now a specific, small, <em>elementary</em>
 quantity rather than "effective limit-shape estimates" — and the two refinements
 that reach the line are Lean-reachable from lemmas already proved.</p>
 <hr>
@@ -1886,7 +1886,7 @@ edges, which is precisely where the gain in the quadrature comes from.</p>
 quadrature, <code>min(r,D0) − max(0, a−(λ₁−D0)) = min(D0, λ₁−a) − max(0, D0−r)</code>, on
 200,000 random rationals with a control (0 mismatches; shifted variant fires
 2000/2000).</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. The asymptotic margin is 0.047% and the finite-n
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. The asymptotic margin is 0.047% and the finite-n
 crossover (n ≥ 61) is untouched — that is now the <em>only</em> thing between this and
 M₁ > 0.</p>
 <hr>
@@ -1946,7 +1946,7 @@ proved is precisely the hypothesis <code>hagg</code>: that the bounds' own weigh
 stays below the total weight. <strong>That is the whole remaining gap, now one named
 Lean hypothesis instead of prose spread across a dozen probes.</strong></p>
 <p><code>M1EdgeCalculus.lean</code>: <strong>26 theorems</strong>, up from 8 at the start of this arc.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN, and on this route it stays open until Mathlib
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN, and on this route it stays open until Mathlib
 grows an effective limit-shape theory — or until someone finds a bound with more
 than 0.047% of room.</p>
 <hr>
@@ -2009,7 +2009,7 @@ for the finite-n crossover, specifically effective versions of <code>λ₁/√n 
 <code>D(0)/√n → 2/π</code> and <code>A_σ/n → 1/2</code>. <strong>What changes is that with 7.5% of room
 instead of 0.047%, ordinary effective limit-shape bounds become plausibly usable
 — they were hopeless before.</strong></p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN.</p>
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN.</p>
 <hr>
 <h2>Leg A, 2026-08-31 (eleventh) — the area bound is Lean, and connected to n</h2>
 <p><strong><code>D(a) ≤ √(a²+2A) − a</code> is the <em>solved</em> form of a quadratic.</strong> The underlying
@@ -2050,7 +2050,7 @@ not resolve — rewrite with it.</p>
 fire in both forms (partial-sum −2, and 2n−2).</p>
 <p><code>M1EdgeCalculus.lean</code>: <strong>31 theorems</strong>, sorry-free, up from 8 at the start of this
 arc.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN. Next is the literature step: effective versions of
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN. Next is the literature step: effective versions of
 <code>λ₁/√n → 2</code>, <code>D(0)/√n → 2/π</code>, <code>A_σ/n → 1/2</code>, now needing only ~7% accuracy.</p>
 <hr>
 <h2>Leg A, 2026-08-31 (twelfth) — <code>A_σ → n/2</code> is a SYMMETRY, not a limit-shape fact</h2>
@@ -2088,7 +2088,7 @@ concave in <code>A</code>, so Jensen points the right way). Neither is done.</p>
 VKLS". It is <strong>concentration of one smooth functional of a Plancherel diagram
 around a mean fixed by an exact symmetry</strong> — a far narrower literature question,
 and the one to actually ask.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN.</p>
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN.</p>
 <hr>
 <h2>Leg A, 2026-08-31 (thirteenth) — the Jensen route: viable, narrower, and not free</h2>
 <p><strong>The reduction.</strong> <code>A ↦ min(D0, L−a, √(a²+2A) − a)</code> is a min of concave
@@ -2121,7 +2121,7 @@ elementary pointwise route behind it.</li>
 — from <em>concentration of <code>A_σ</code></em> to <em>one conditional-mean inequality</em>. Strictly
 weaker, and precisely stated. Not free: it holds on everything measured,
 approaches equality, and has no pointwise proof.</p>
-<p><strong>STILL OPEN.</strong> qou-k5r5 OPEN.</p>
+<p><strong>STILL OPEN.</strong> <a href="../qou-k5r5/">qou-k5r5</a> OPEN.</p>
 <hr>
 <h3>2026-08-31 (session cont.) — the <code>A_sigma</code> leg is settled as a ROUTE question</h3>
 <p><strong>Lean.</strong> 8 new sorry-free theorems in <code>QOU.BraidKnot.M1EdgeCalculus</code>, all on
@@ -2142,7 +2142,7 @@ float64-guard clean.</p>
 BOTH <code>(1/pi) sqrt(n)</code>; <code>gap/sd</code> measured 1.002, 1.001, 1.005, 0.992, 1.002,
 1.038 over <code>n = 100..3200</code> (32x range), flat within noise.</li>
 <li><strong>Derived, not just measured.</strong> Kerov's CLT (Ivanov–Olshanski, eq. 3.20–3.21
-of <code>library/arxiv-1909.06797v5</code>) gives <code>sd(A+ - A-) -> (2/pi) sqrt(n)</code> via
+of <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1909.06797v5"><code>library/arxiv-1909.06797v5</code></a>) gives <code>sd(A+ - A-) -> (2/pi) sqrt(n)</code> via
 <code>sum_{m even} m/(m^2-1)^2 = 1/4</code>, controlled by quadrature on <code>c_m</code>.</li>
 <li><strong>Consequence: concentration can NEVER close this.</strong> It would have to cover
 one standard deviation, and a 1-sigma event has probability ~0.16. Sharpening
@@ -2161,7 +2161,7 @@ smaller <code>A</code> gives a TIGHTER <code>sqrt(a^2+2A)-a</code>, so the 7.54 
 conservative at every finite <code>n</code>. Making that rigorous needs a <strong>one-sided
 finite-n inequality</strong>, not concentration.</p>
 <p><strong>Library:</strong> 27 PDFs ingested across two batches (strong-Rayleigh toolchain +
-Plancherel growth). Pushed <code>03fdcab23b</code>.</p>
+Plancherel growth). Pushed <a href="https://github.com/litlfred/qou/commit/03fdcab23b"><code>03fdcab23b</code></a>.</p>
 <hr>
 <h3>2026-08-31 (cont.) — <code>E_ω[A_σ] ≤ n/2</code>: pointwise REFUTED, expectation holds but margin shrinks</h3>
 <p><strong>Pointwise <code>2A_σ ≤ n</code> is FALSE on the ω-support.</strong> 130/1640 violations over
@@ -2279,7 +2279,7 @@ them; the z-check passed because its target sat inside the drift. Correct:</p>
 0.09982967 to 0.04%
 <strong><code>κ = 128/(225π²) = 0.05764050</code></strong> (not √2/24 = 0.05892557)</p>
 </blockquote>
-<p><code>128/(225π²)</code> is <strong>exactly</strong> the constant this bean's parent <code>qou-k5r5</code> already
+<p><code>128/(225π²)</code> is <strong>exactly</strong> the constant this bean's parent <a href="../qou-k5r5/"><code>qou-k5r5</code></a> already
 records as "DERIVED (not fitted) via the Ivanov–Olshanski field" — so the new
 derivation reproduces it independently, and the error was mine. Lesson: a
 monotone drift over a 4× range in n is not a limit. <code>..._M1_kappa_structure.py</code>
@@ -2672,10 +2672,10 @@ still gives a target with a margin; it does not give independence from the
 correlation question.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress 2026-11-16 (PR #8187)</h2>
+<h2>Progress 2026-11-16 (<a href="https://github.com/litlfred/qou/pull/8187">PR #8187</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>same_sign_edge_num_bounds</code>, <code>edge_ratio_eq_slope_add_gap</code>, <code>weighted_edge_ratio_eq_slope_add_gap</code>, and <code>sum_edge_ratio_lt_of_slope_and_gap_bounds</code> in <code>QOU/BraidKnot/M1EdgeCalculus.lean</code> + 80-dps <code>mpmath</code> probe (<code>litlfred/qou#8187</code>, <code>28237151a70df9ecb11495b374e141771a7b4a76</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <code>litlfred/qou#8187</code>.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Added <code>same_sign_edge_num_bounds</code>, <code>edge_ratio_eq_slope_add_gap</code>, <code>weighted_edge_ratio_eq_slope_add_gap</code>, and <code>sum_edge_ratio_lt_of_slope_and_gap_bounds</code> in <code>QOU/BraidKnot/M1EdgeCalculus.lean</code> + 80-dps <code>mpmath</code> probe (<a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>, <a href="https://github.com/litlfred/qou/commit/28237151a70df9ecb11495b374e141771a7b4a76"><code>28237151a70df9ecb11495b374e141771a7b4a76</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Await review and merge of <a href="https://github.com/litlfred/qou/issues/8187"><code>litlfred/qou#8187</code></a>.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>

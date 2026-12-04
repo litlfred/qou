@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:22:41Z">2026-08-23 13:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:42:32Z">2026-11-22 21:42 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured, 2026-08-23 (found while unstalling PR #5531)</h2>
-<p>PR #5531 was a one-file bean change whose diff was <strong>11 files</strong>. The ten
+<h2>Measured, 2026-08-23 (found while unstalling <a href="https://github.com/litlfred/qou/pull/5531">PR #5531</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5531">PR #5531</a> was a one-file bean change whose diff was <strong>11 files</strong>. The ten
 extras were duplicates of beans that already exist on <code>main</code> under
 near-identical filenames. Mechanism:</p>
 <table>
@@ -1245,7 +1245,7 @@ near-identical filenames. Mechanism:</p>
 <td><code>n2</code></td>
 </tr>
 <tr>
-<td><code>qou-mass</code></td>
+<td><a href="../qou-mass/"><code>qou-mass</code></a></td>
 <td><code>qoumass</code></td>
 </tr>
 </tbody>
@@ -1254,35 +1254,35 @@ near-identical filenames. Mechanism:</p>
 them. <code>beans update &#x3C;id> --body-append</code> therefore resolves to a filename
 that does not exist and <strong>writes a new file</strong> instead of updating the
 existing bean. The id is then claimed by two files.</p>
-<p><strong>This is not branch-specific.</strong> A fresh <code>scripts/install-beans.sh</code> in
+<p><strong>This is not branch-specific.</strong> A fresh <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/install-beans.sh"><code>scripts/install-beans.sh</code></a> in
 this container produces the new-style slugs, so any agent doing a
 <code>--body-append</code> against a bean created before the CLI change hits it.</p>
-<p><strong>Blast radius is already visible on main.</strong> Bean <code>qou-xqno</code> ("2 duplicate
+<p><strong>Blast radius is already visible on main.</strong> Bean <a href="../qou-xqno/"><code>qou-xqno</code></a> ("2 duplicate
 bean ids") is a <em>symptom</em> of this, not an unrelated hygiene item; main's
-<code>sp06</code> carries a 2026-08-23 recovery note about an empty-title duplicate,
-and <code>qou-x4qm</code> had to be re-issued as <code>qou-5isd</code> to break a collision.
+<a href="../sp06/"><code>sp06</code></a> carries a 2026-08-23 recovery note about an empty-title duplicate,
+and <a href="../qou-x4qm/"><code>qou-x4qm</code></a> had to be re-issued as <a href="../qou-5isd/"><code>qou-5isd</code></a> to break a collision.
 Those were fixed one at a time, by hand, without the cause being named.</p>
 <p><strong>Not fixed here</strong> — this is a bean-only finding from a PR-unstalling
 pass. The honest next step is a <code>beans doctor</code>-style guard that resolves
 by <strong>id</strong> rather than by filename, or a one-off pass that reconciles
-old-slug and new-slug filenames. Neither is in scope for #5531 or #5494.</p>
+old-slug and new-slug filenames. Neither is in scope for <a href="https://github.com/litlfred/qou/issues/5531">#5531</a> or <a href="https://github.com/litlfred/qou/issues/5494">#5494</a>.</p>
 <p>Risk if left: every duplicate silently starves the §4 idle-backlog policy
 of signal (the 14,688-duplicate incident of 2026-08-04 is the precedent),
 and re-landing a duplicate can <em>undo</em> a hand fix, as it nearly did here.</p>
 <ul>
-<li><strong>Round 95 PR (<code>litlfred/qou#8505</code>)</strong>: Formalized <code>SlugDriftDuplicateReconciliationLedger</code>, <code>canonicalSlugDriftDuplicateReconciliationLedger</code>, <code>slug_drift_duplicate_excess_and_recovery</code>, and <code>slug_drift_cubic_factorization</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>).</li>
+<li><strong>Round 95 PR (<a href="https://github.com/litlfred/qou/issues/8505"><code>litlfred/qou#8505</code></a>)</strong>: Formalized <code>SlugDriftDuplicateReconciliationLedger</code>, <code>canonicalSlugDriftDuplicateReconciliationLedger</code>, <code>slug_drift_duplicate_excess_and_recovery</code>, and <code>slug_drift_cubic_factorization</code> in <code>QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging</code> with 80-dps witness (<code>HEAD = 420a7c37f74e9880c86f0d911e737f7383abb435</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8505, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8505">#8505</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-22 — CLOSED: the guard exists and the store holds no duplicates (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code> and the beans branch as of this pass.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a> and the beans branch as of this pass.</p>
 <p><strong>Applicability:</strong> tracker tooling, no physics premise. Partly moot since 2026-10-10: beans now live on the <code>cat/cat-harness/beans</code> branch, and writes go through <code>branch-store.ts push --id beans</code>, which splices with <code>expect</code> and reports <code>conflict</code> rather than landing a second file silently.</p>
 <p>The bean's "honest next step" was a guard that resolves by <strong>id</strong> rather than by filename, or a reconcile pass. Both are effectively done:</p>
 <ul>
-<li><code>scripts/check-beans.sh:144-151</code> reports <code>duplicate id '&#x3C;id>' — also claimed by &#x3C;file></code> keyed on the front-matter id (<code>c65facf831</code>, 2026-08-23, qou-xqno).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-beans.sh#L144"><code>scripts/check-beans.sh:144-151</code></a> reports <code>duplicate id '&#x3C;id>' — also claimed by &#x3C;file></code> keyed on the front-matter id (<a href="https://github.com/litlfred/qou/commit/c65facf831"><code>c65facf831</code></a>, 2026-08-23, <a href="../qou-xqno/">qou-xqno</a>).</li>
 <li>Measured now: <code>ls beans/defs | sed 's/--.*//' | sort | uniq -d</code> returns <strong>0</strong> duplicate ids across the store.</li>
 </ul>
-<p>Not established: whether the beans CLI itself still renames a file on a title change. If a duplicate reappears, the check above fires. The "Round 95" note (PR #8505) is a vacuous batch PR closed 2026-11-20.</p>
+<p>Not established: whether the beans CLI itself still renames a file on a title change. If a duplicate reappears, the check above fires. The "Round 95" note (<a href="https://github.com/litlfred/qou/pull/8505">PR #8505</a>) is a vacuous batch PR closed 2026-11-20.</p>
 
 
 </section>

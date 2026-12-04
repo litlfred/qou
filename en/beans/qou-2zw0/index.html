@@ -1231,14 +1231,14 @@ pin, at any dps.</p>
 h). That is ~100× <strong>smaller</strong> than the 11.5 ppb μ–p separation, which is what
 distinguishes it from a pin change and is how it was caught.</p>
 <h2>It is import-cone drift, not producer staleness</h2>
-<p>Checked for all 11 producers in the PR #5823 batch: every witness's recorded
+<p>Checked for all 11 producers in the <a href="https://github.com/litlfred/qou/pull/5823">PR #5823</a> batch: every witness's recorded
 <code>scriptHash</code> equals the sha256 prefix of its producer at HEAD. The producers
 did not change. Something in their cone did — the case AGENTS.md describes as
 <em>"a producer's own source can be byte-stable while the module it calls
 changed"</em>.</p>
 <h2>Cause UNDETERMINED — and the obvious next step does not work</h2>
 <p>The natural check is <code>git log &#x3C;baseline commitSha>..HEAD -- constants.py</code>.
-The baseline <code>commitSha</code> is <code>544ef706b8f0983009862b4390b4bf56723b7e47</code> and
+The baseline <code>commitSha</code> is <a href="https://github.com/litlfred/qou/commit/544ef706b8f0983009862b4390b4bf56723b7e47"><code>544ef706b8f0983009862b4390b4bf56723b7e47</code></a> and
 <strong>does not resolve</strong> (<code>fatal: bad object</code>) — the <code>rewritten</code> class, ~49 % of
 the backlog per AGENTS.md, and a direct <code>git fetch origin &#x3C;sha></code> is refused by
 GitHub regardless of whether the object exists.</p>
@@ -1251,16 +1251,16 @@ frozen pin, then every producer using it is on the derived muon value while
 every producer reading <code>q-pinning-50-digit.witness.json</code> is on the frozen one.
 Those two populations disagree at the 11th digit and both call themselves
 "muon". That is a second-order version of the same layer-straddle problem
-<code>qou-1c4y</code> exists to remove, one level down.</p>
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a> exists to remove, one level down.</p>
 <p><strong>Not measured here:</strong> how many producers call <code>q_muon_at</code> vs read the pin
 file, and whether any single quantity mixes them. That is the actual scoping
 question and it is the next step.</p>
 <h2>Surfaced by</h2>
-<p>PR #5823 (bean <code>qou-aj91</code>), as the control run that separated pin-effect from
+<p><a href="https://github.com/litlfred/qou/pull/5823">PR #5823</a> (bean <a href="../qou-aj91/"><code>qou-aj91</code></a>), as the control run that separated pin-effect from
 environment-effect. Not caused by that change and deliberately not fixed
 there.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-tekx</code> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 1 main commits
+<p>Duplicate of <a href="../qou-tekx/"><code>qou-tekx</code></a> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 1 main commits
 Content is untouched; only this work item is closed.</p>
 
 

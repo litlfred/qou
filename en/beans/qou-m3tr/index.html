@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T19:26:09Z">2026-11-18 19:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:15:00Z">2026-11-28 22:15 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><strong>For agy.</strong> Written 2026-11-18 by the Bring-foundations thread at ofri's request ("bean up for agy to do: C + A"). Parent bean <code>qou-qhcr</code> must never be closed.</p>
+<p><strong>For agy.</strong> Written 2026-11-18 by the Bring-foundations thread at ofri's request ("bean up for agy to do: C + A"). Parent bean <a href="../qou-qhcr/"><code>qou-qhcr</code></a> must never be closed.</p>
 <h2>Context</h2>
-<p>Branch <code>claude/bring-foundations-handover-2026-11-17</code> (draft PR litlfred/qou#8365, issue #8364) proves genus 4 for the QOU surface from:
+<p>Branch <code>claude/bring-foundations-handover-2026-11-17</code> (draft PR <a href="https://github.com/litlfred/qou/issues/8365">litlfred/qou#8365</a>, <a href="https://github.com/litlfred/qou/issues/8364">issue #8364</a>) proves genus 4 for the QOU surface from:
 an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irreducible.</p>
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/BringsSurface/IrreducibleH1ForcesGenusFour.lean</code> — the Riemann–Hurwitz arithmetic (core Lean, sorry-free).</li>
@@ -1253,13 +1253,13 @@ an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irredu
 <p>Lean is not installable via elan here (release.lean-lang.org 403). Download the GitHub release <code>lean-4.24.0-linux.tar.zst</code>, decompress it with python <code>zstandard</code>, restore Mathlib oleans from branch <code>cat/folio-assistant-sci/lake-cache/qou-v4-24-0</code>, and run
 <code>lean -DautoImplicit=false -s 65536 &#x3C;file></code> with LEAN_PATH set to the restored olean dirs. Then run <code>#print axioms</code> on new declarations. Do not run <code>lake build</code>: it evicts the restored cache.</p>
 <h2>2026-11-20 — W9 (session_01VQDpPcjxVSqN8ELUBjiBHk): not attempted this session</h2>
-<p>Session time went to M1b (#8532). No M3 progress. Sizing for the next agent:</p>
+<p>Session time went to M1b (<a href="https://github.com/litlfred/qou/issues/8532">#8532</a>). No M3 progress. Sizing for the next agent:</p>
 <ul>
 <li>Step 1 (the quotient of a combinatorial map / rotation system by a dart-free action is a map whose cells are the orbits) is medium-sized.</li>
 <li>Step 2 (<code>χ</code> even for a connected orientable map) is the genus formula and is hard.</li>
 <li>Step 3 (triangulation) is a Mathlib gap. Keep it as a §3b-cond class, never an axiom.</li>
 </ul>
-<h2>2026-11-20 — W9: step 1 done, PR #8570</h2>
+<h2>2026-11-20 — W9: step 1 done, <a href="https://github.com/litlfred/qou/pull/8570">PR #8570</a></h2>
 <p><code>QOU/RiemannSurface/CombinatorialMapQuotient.lean</code>, sorry-free; <code>lean -DautoImplicit=false -s 65536</code> exit 0.</p>
 <ul>
 <li><code>cycleOrbitsEquiv</code>: the G-orbits of the cycles of an equivariant dart permutation are in bijection with the cycles of the induced permutation on D/G. Applied to sigma, alpha and sigma*alpha, this gives the V/E/F of the quotient map.</li>
@@ -1271,7 +1271,7 @@ an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irredu
 <li>step 3: triangulation of a compact Riemann surface (Mathlib gap);</li>
 <li>hX/hY remain hypotheses of the capstone.</li>
 </ul>
-<h2>2026-11-20 — W9: step 2 parity done, PR #8650</h2>
+<h2>2026-11-20 — W9: step 2 parity done, <a href="https://github.com/litlfred/qou/pull/8650">PR #8650</a></h2>
 <p><code>QOU/RiemannSurface/CombinatorialMapEuler.lean</code>, sorry-free.</p>
 <ul>
 <li><code>euler_even</code> / <code>exists_genus</code>: chi = c(sigma) - c(alpha) + c(sigma alpha) is even, so chi = 2 - 2g with g : Z.</li>
@@ -1301,21 +1301,21 @@ an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irredu
 <li>Then c(σα) = c(σ) + k − 2m ≤ k − c(σ) + 2, which is the target.</li>
 </ol>
 <p><strong>Mathlib status (searched the olean name strings of <code>Perm/*</code>).</strong> There is no Lemma S. The closest results are <code>card_support_swap_mul</code> and <code>support_swap_mul_eq</code>, which are about supports, not cycle counts. Lemma S must be built from SameCycle(π·swap a b) versus SameCycle π, which is the bulk of the work.</p>
-<h2>2026-11-20 — W9: Lemma S proved, PR #8657</h2>
+<h2>2026-11-20 — W9: Lemma S proved, <a href="https://github.com/litlfred/qou/pull/8657">PR #8657</a></h2>
 <p><code>QOU/RiemannSurface/CycleCountSwap.lean</code>, sorry-free.</p>
 <ul>
 <li><code>numCycles_mul_swap_of_sameCycle</code> (+1, split) and <code>numCycles_mul_swap_of_not_sameCycle</code> (-1, merge).</li>
 <li>Proof: cycles avoiding {a,b} coincide; the cycles meeting {a,b} number 1 or 2; the sign forces an odd change.</li>
 </ul>
-<p>#8650 (<code>euler_even</code>) merged as <code>50d2e86bc1</code>.</p>
+<p><a href="https://github.com/litlfred/qou/issues/8650">#8650</a> (<code>euler_even</code>) merged as <a href="https://github.com/litlfred/qou/commit/50d2e86bc1"><code>50d2e86bc1</code></a>.</p>
 <p><strong>Remaining for g >= 0:</strong></p>
 <ol>
 <li>Decompose alpha into disjoint swaps.</li>
 <li>Track the class count O_j of the equivalence generated by SameCycle sigma plus the pairs added so far. Need: adding a pair lowers O by at most 1, and SameCycle sigma_j is contained in R_j.</li>
 <li>Invariant: c(sigma_j) &#x3C;= j - c(sigma) + 2 O_j.</li>
 </ol>
-<h2>2026-11-21 — W9: step 2 complete, PR #8715</h2>
-<p>#8657 (Lemma S) was merged as <code>213aef6da0</code>.</p>
+<h2>2026-11-21 — W9: step 2 complete, <a href="https://github.com/litlfred/qou/pull/8715">PR #8715</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8657">#8657</a> (Lemma S) was merged as <a href="https://github.com/litlfred/qou/commit/213aef6da0"><code>213aef6da0</code></a>.</p>
 <p><code>QOU/RiemannSurface/MapGenusNonneg.lean</code>, sorry-free:</p>
 <ul>
 <li><code>ree_inequality</code>: c(s)+c(t)+c(st) &#x3C;= |D| + 2 O(s,t);</li>
@@ -1323,8 +1323,8 @@ an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irredu
 <li><code>exists_genus_nonneg</code>: chi = 2 - 2g with g : N.</li>
 </ul>
 <p>Combinatorial M3 is now steps 1+2. <strong>Open:</strong> step 3, triangulation of a compact Riemann surface (Mathlib gap).</p>
-<h2>2026-11-21 — W9: step 3 interface, PR #8719</h2>
-<p>#8715 (Ree / g >= 0) was merged as <code>52f65d5c35</code>.</p>
+<h2>2026-11-21 — W9: step 3 interface, <a href="https://github.com/litlfred/qou/pull/8719">PR #8719</a></h2>
+<p><a href="https://github.com/litlfred/qou/issues/8715">#8715</a> (Ree / g >= 0) was merged as <a href="https://github.com/litlfred/qou/commit/52f65d5c35"><code>52f65d5c35</code></a>.</p>
 <p><code>QOU/BringsSurface/GenusFourFromEquivariantMap.lean</code>, sorry-free:</p>
 <ul>
 <li>hX and hY of the capstone are derived from a connected combinatorial map with G-actions;</li>
@@ -1333,24 +1333,24 @@ an A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irredu
 <p><strong>The only topological gap left in M3:</strong> existence of a G-equivariant map (triangulation with branch points at vertices) for a compact Riemann surface with a holomorphic G-action. This is Rado plus an equivariant refinement. It is a large Mathlib gap and not attempted.</p>
 <p>Bean stays open.</p>
 <h2>2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)</h2>
-<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Step 2 (cyclic stabilisers) is now hypothesis-free via #9133; the only gap left is the equivariant triangulation (qou-yslf). Stays in-progress.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-6qbv</code>: old parent <code>qou-qhcr</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
-<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)</h2>
-<p>PR #9726 adds <code>chi_le_neg_six_of_A5_map</code>, which uses the same map interface (<code>exists_genus_nonneg</code>, <code>quotient_genus</code>) for the A₅ action alone. The triangulation gap (<code>qou-yslf</code>) is unchanged.</p>
-<p>2026-11-27: step 3 narrowed. See qou-yslf,  and ; the lift step is proved in MathlibExt/VoltageLift.lean.</p>
+<p>APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2026-11-22: photon with fixed constant 1, γγ linking neutrality, derived quark charges, potential-energy sign, m_p = m_n at q = 1, gluon open, electron σ₀σ₁σ₀ with T(2,n) as backup, S₅ two-test rule, T(A) tangent algebra) and git log on the Lean/content paths since the last update. Step 2 (cyclic stabilisers) is now hypothesis-free via <a href="https://github.com/litlfred/qou/issues/9133">#9133</a>; the only gap left is the equivariant triangulation (<a href="../qou-yslf/">qou-yslf</a>). Stays in-progress.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-6qbv/"><code>qou-6qbv</code></a>: old parent <a href="../qou-qhcr/"><code>qou-qhcr</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a> adds <code>chi_le_neg_six_of_A5_map</code>, which uses the same map interface (<code>exists_genus_nonneg</code>, <code>quotient_genus</code>) for the A₅ action alone. The triangulation gap (<a href="../qou-yslf/"><code>qou-yslf</code></a>) is unchanged.</p>
+<p>2026-11-27: step 3 narrowed. See <a href="../qou-yslf/">qou-yslf</a>,  and ; the lift step is proved in MathlibExt/VoltageLift.lean.</p>
 <p>Split-out beans: , .</p>
-<p>(Beans: qou-gu23, qou-0nr6.)</p>
-<p>2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (qou-0nr6, qou-gu23) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<p>(Beans: <a href="../qou-gu23/">qou-gu23</a>, <a href="../qou-0nr6/">qou-0nr6</a>.)</p>
+<p>2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (<a href="../qou-0nr6/">qou-0nr6</a>, <a href="../qou-gu23/">qou-gu23</a>) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
 <ul>
-<li><strong>Holder:</strong> Sibling 7 (<code>d24ec6e1</code>)</li>
+<li><strong>Holder:</strong> Sibling 7 (<a href="https://github.com/litlfred/qou/commit/d24ec6e1"><code>d24ec6e1</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws3-l2-physics</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-m3tr-yslf-equivariant-triangulation-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10187 (<code>EquivariantSurfaceAndBranchedPullback.lean</code> 1,341 lines; <code>qou-0nr6</code>/<code>gu23</code>/<code>qhcr</code> stay open) (<code>b60c4dd21aaf636ffd5a8859af8ddc34b7316619</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10187">PR #10187</a> (<code>EquivariantSurfaceAndBranchedPullback.lean</code> 1,341 lines; <a href="../qou-0nr6/"><code>qou-0nr6</code></a>/<code>gu23</code>/<code>qhcr</code> stay open) (<a href="https://github.com/litlfred/qou/commit/b60c4dd21aaf636ffd5a8859af8ddc34b7316619"><code>b60c4dd21aaf636ffd5a8859af8ddc34b7316619</code></a>).</li>
 </ul>
 
 

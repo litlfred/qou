@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T01:33:54Z">2026-08-29 01:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:48Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>0 of 1 closed · 0 in progress · 1 open</span><strong>0%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:2%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-jmgu/">GAP: single crossing of rho_n (last-box signed measure) for all n&gt;=79, which implies M1&gt;0</a> <code>qou-jmgu</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-jmgu/">GAP: single crossing of rho_n (last-box signed measure) for all n&gt;=79, which implies M1&gt;0</a> <a href="../qou-jmgu/"><code>qou-jmgu</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1229,31 +1229,31 @@ Reduction skeleton PROVED: YoungDiagramKernelCSMargin.m1_pos_all_of_cs_inputs (s
 <p>ACCURATE INVENTORY (corrects earlier 'Mathlib lacks it' over-claim): Euler-Maclaurin with explicit
 remainder EXISTS sorry-free (QOU/MathlibExt/CompositeEulerMaclaurin, |R|&#x3C;=k h^5 M/720; CorrectedTrapezoid);
 Gaussian tail/sum bounds EXIST (GaussianTailBound/GaussianSumBound/...); Lobachevsky/Clausen EXIST.
-Shared with c_sigma arc bean qou-mlgp.</p>
+Shared with c_sigma arc bean <a href="../qou-mlgp/">qou-mlgp</a>.</p>
 <p>ROUTE DECISION = Route 1 (Kerov limit-shape + EM, reuses CompositeEulerMaclaurin), since the kink
-cancels (c_{1/2}=0, PR #5939) => smooth integrand => order-2 EM remainder applies. Route 2 (discrete
+cancels (c_{1/2}=0, <a href="https://github.com/litlfred/qou/pull/5939">PR #5939</a>) => smooth integrand => order-2 EM remainder applies. Route 2 (discrete
 Bessel-J Olver/Debye asymptotics) is a larger new build with no other corpus consumer.</p>
-<p>Tasks: qou-2toh (route: DONE=Route1), qou-8quz (c_{1/2}=0 symmetry proof), qou-tvok (C_A via EM),
-qou-po72 (C_W/C_P/C_D), qou-xs2c (de-poissonization const), qou-jh3m (ratio prop -> C -> N0&#x3C;=78).
+<p>Tasks: <a href="../qou-2toh/">qou-2toh</a> (route: DONE=Route1), <a href="../qou-8quz/">qou-8quz</a> (c_{1/2}=0 symmetry proof), <a href="../qou-tvok/">qou-tvok</a> (C_A via EM),
+<a href="../qou-po72/">qou-po72</a> (C_W/C_P/C_D), <a href="../qou-xs2c/">qou-xs2c</a> (de-poissonization const), <a href="../qou-jh3m/">qou-jh3m</a> (ratio prop -> C -> N0&#x3C;=78).
 Audit: docs/audits/2026-08-29-covariance-kernel-M1-machinery-inventory-and-route.md</p>
-<p>CORRECTION (2026-08-29): the Route-1 rationale 'kink cancels (c_{1/2}=0, PR #5939) => smooth
+<p>CORRECTION (2026-08-29): the Route-1 rationale 'kink cancels (c_{1/2}=0, <a href="https://github.com/litlfred/qou/pull/5939">PR #5939</a>) => smooth
 integrand' is RETRACTED. The transpose-symmetry argument is invalid (reflection automatic) and the
 sub-leading exponent is numerically indeterminate (theta^{-1/2}/-2/3/-5/6/-1 all fit; best single
 power ~0.94; a theta^{-5/6} Airy-edge term is plausible). Route 1 still stands (reuses the most infra:
-CompositeEulerMaclaurin bulk + Gaussian-bound edge), but qou-tvok must handle the EDGE term explicitly.
-qou-8quz (symmetry proof) SCRAPPED/refuted. Robust: correction small => any rate >= theta^{-1/2}
+CompositeEulerMaclaurin bulk + Gaussian-bound edge), but <a href="../qou-tvok/">qou-tvok</a> must handle the EDGE term explicitly.
+<a href="../qou-8quz/">qou-8quz</a> (symmetry proof) SCRAPPED/refuted. Robust: correction small => any rate >= theta^{-1/2}
 closes (CS) (30-300x headroom).</p>
 <p>Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: analytic machinery to discharge the M1>0 (CS)-margin input (hCS)</p>
-<h2>Round 71 Update (PR #8483)</h2>
+<h2>Round 71 Update (<a href="https://github.com/litlfred/qou/pull/8483">PR #8483</a>)</h2>
 <ul>
-<li>De-vacuified and extended in PR <code>litlfred/qou#8483</code> (<code>claude/round71-devacuify-6qbv-b9cj</code>, HEAD <code>ccf4b5dbe70005deb5de8ba21a4dcf809c5178db</code>, C1 <code>7580772c921dba1792c7df67cfdeb7db65a5b8f8</code>), compiled with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static audit scripts) and verified with 80-dps <code>mpmath</code> witness <code>computations/probes/round71-devacuify-6qbv-b9cj.witness.json</code>.</li>
+<li>De-vacuified and extended in PR <a href="https://github.com/litlfred/qou/issues/8483"><code>litlfred/qou#8483</code></a> (<code>claude/round71-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/ccf4b5dbe70005deb5de8ba21a4dcf809c5178db"><code>ccf4b5dbe70005deb5de8ba21a4dcf809c5178db</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/7580772c921dba1792c7df67cfdeb7db65a5b8f8"><code>7580772c921dba1792c7df67cfdeb7db65a5b8f8</code></a>), compiled with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static audit scripts) and verified with 80-dps <code>mpmath</code> witness <code>computations/probes/round71-devacuify-6qbv-b9cj.witness.json</code>.</li>
 </ul>
 <h2>2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>The newest Round entries here cite a PR that is open and unmerged (#8483); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
+<p>The newest Round entries here cite a PR that is open and unmerged (<a href="https://github.com/litlfred/qou/issues/8483">#8483</a>); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES. CS-margin machinery for M_1 > 0; reduction skeleton YoungDiagramKernelCSMargin.m1_pos_all_of_cs_inputs is on main. PR #8483 (open, ready-to-merge label, mergeable_state dirty) is not on main; do not cite it until merged.</p>
-<h2>2026-11-27: Jucys–Murphy form of the CS-margin inputs (PR #9774)</h2>
-<p>P(n) = (n(n−1)(n−2)/3)·[(1 2 n)]|J_n| (single JM element; P>0 ⇔ that coefficient > 0); −N and M₁ likewise via Σ_{k≠l} δ(J_k=J_l). Verified exactly n=3..7, group algebra vs hook formula. Reformulation only, no bound. Open next question: do the moments [(1 2 n)]J_n^m (Lassalle / star factorizations) give an explicit finite-n bound? Gap qou-k5r5 unchanged.</p>
+<p>Verdict: APPLIES. CS-margin machinery for M_1 > 0; reduction skeleton YoungDiagramKernelCSMargin.m1_pos_all_of_cs_inputs is on main. <a href="https://github.com/litlfred/qou/pull/8483">PR #8483</a> (open, ready-to-merge label, mergeable_state dirty) is not on main; do not cite it until merged.</p>
+<h2>2026-11-27: Jucys–Murphy form of the CS-margin inputs (<a href="https://github.com/litlfred/qou/pull/9774">PR #9774</a>)</h2>
+<p>P(n) = (n(n−1)(n−2)/3)·[(1 2 n)]|J_n| (single JM element; P>0 ⇔ that coefficient > 0); −N and M₁ likewise via Σ_{k≠l} δ(J_k=J_l). Verified exactly n=3..7, group algebra vs hook formula. Reformulation only, no bound. Open next question: do the moments [(1 2 n)]J_n^m (Lassalle / star factorizations) give an explicit finite-n bound? Gap <a href="../qou-k5r5/">qou-k5r5</a> unchanged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

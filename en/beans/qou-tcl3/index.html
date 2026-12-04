@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tcl0/">Term completeness: block × rank × channel ledger for mass/binding/decay</a> <code>qou-tcl0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tcl0/">Term completeness: block × rank × channel ledger for mass/binding/decay</a> <a href="../qou-tcl0/"><code>qou-tcl0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-tcl0/">Term completeness: block × rank × channel ledger for mass/binding/decay</a> <code>qou-tcl0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-tcl0/">Term completeness: block × rank × channel ledger for mass/binding/decay</a> <a href="../qou-tcl0/"><code>qou-tcl0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T20:25:00Z">2026-11-27 20:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T19:40:00Z">2026-12-03 19:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>No binding formula on record has em entries: no Z²-type term. Rank cap 2 for a two-body operator gives a + b T_z + c T_z² inside a multiplet (derived from the cap, not imported). Feeds B, Q_β, Q_α (ΔB constant 9.5366 MeV along the alpha line, #9653), mirror nuclei.</p>
-<p>RESULT: PR #9691, EM channel a=A(A-2)/8, b=(A-1)/2, c=1/2 derived; r_rms open</p>
-<h2>2026-11-27T23:59Z — ring-valued ledger (PR #9839)</h2>
-<p>EM channel put on the ring mass as one factor μ per proton pair (<code>QOU/Nuclear/CoulombRingLedger.lean</code>, sorry-free). Any additive reading (log, or energy <code>−q∂ log</code>) gives the IMME ledger with derived a, b, c and ε = reading(μ); ratios reading-independent; log and energy pair weights are two readings of one μ. Open: which μ (same open scale as r_rms). Audit <code>docs/audits/2026-11-27-coulomb-ring-ledger.md</code>.
-PR #9839 merged 2026-11-27T23:53Z. Remaining open item: derive μ (the EM ring factor) — same scale gap as r_rms.</p>
-<h2>2026-11-28 — μ from the vertex pair (PR #9854)</h2>
-<p>Pre-registered μ₁ = 1 − αh² (one photon vertex pair, #9841). ε_log 1.349 keV, ε_U 1.262 keV; ~570× below ³H/³He, and needed ε ∝ A^{-1/3}. Scope (a): the open piece is the energy-to-length map (qou-mbfv).</p>
-<h2>2026-11-28 — size law (PR #9859)</h2>
-<p>Under homogeneity + additive volume: ε³A = const (Lean CoulombBlockSize). Mirror max/min 2.10 → 1.24. One length κ³/v left, shared with qou-mbfv.</p>
-<h2>2026-11-28 — Coulomb length reduces to cell radius c (PR #9866)</h2>
-<p>Unit CAL-3 λ̄_π, A^(1/3) derived (#9859); only c selected. Arms c=1 and c³=3/2 recorded, none adopted (owner card). Next lever: derived p-shell shape (A≥5) replacing the imported ball.</p>
-<h2>2026-11-28 — derived p-shell shape (PR #9870)</h2>
+<p>No binding formula on record has em entries: no Z²-type term. Rank cap 2 for a two-body operator gives a + b T_z + c T_z² inside a multiplet (derived from the cap, not imported). Feeds B, Q_β, Q_α (ΔB constant 9.5366 MeV along the alpha line, <a href="https://github.com/litlfred/qou/issues/9653">#9653</a>), mirror nuclei.</p>
+<p>RESULT: <a href="https://github.com/litlfred/qou/pull/9691">PR #9691</a>, EM channel a=A(A-2)/8, b=(A-1)/2, c=1/2 derived; r_rms open</p>
+<h2>2026-11-27T23:59Z — ring-valued ledger (<a href="https://github.com/litlfred/qou/pull/9839">PR #9839</a>)</h2>
+<p>EM channel put on the ring mass as one factor μ per proton pair (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombRingLedger.lean"><code>QOU/Nuclear/CoulombRingLedger.lean</code></a>, sorry-free). Any additive reading (log, or energy <code>−q∂ log</code>) gives the IMME ledger with derived a, b, c and ε = reading(μ); ratios reading-independent; log and energy pair weights are two readings of one μ. Open: which μ (same open scale as r_rms). Audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-27-coulomb-ring-ledger.md"><code>docs/audits/2026-11-27-coulomb-ring-ledger.md</code></a>.
+<a href="https://github.com/litlfred/qou/pull/9839">PR #9839</a> merged 2026-11-27T23:53Z. Remaining open item: derive μ (the EM ring factor) — same scale gap as r_rms.</p>
+<h2>2026-11-28 — μ from the vertex pair (<a href="https://github.com/litlfred/qou/pull/9854">PR #9854</a>)</h2>
+<p>Pre-registered μ₁ = 1 − αh² (one photon vertex pair, <a href="https://github.com/litlfred/qou/issues/9841">#9841</a>). ε_log 1.349 keV, ε_U 1.262 keV; ~570× below ³H/³He, and needed ε ∝ A^{-1/3}. Scope (a): the open piece is the energy-to-length map (<a href="../qou-mbfv/">qou-mbfv</a>).</p>
+<h2>2026-11-28 — size law (<a href="https://github.com/litlfred/qou/pull/9859">PR #9859</a>)</h2>
+<p>Under homogeneity + additive volume: ε³A = const (Lean CoulombBlockSize). Mirror max/min 2.10 → 1.24. One length κ³/v left, shared with <a href="../qou-mbfv/">qou-mbfv</a>.</p>
+<h2>2026-11-28 — Coulomb length reduces to cell radius c (<a href="https://github.com/litlfred/qou/pull/9866">PR #9866</a>)</h2>
+<p>Unit CAL-3 λ̄_π, A^(1/3) derived (<a href="https://github.com/litlfred/qou/issues/9859">#9859</a>); only c selected. Arms c=1 and c³=3/2 recorded, none adopted (owner card). Next lever: derived p-shell shape (A≥5) replacing the imported ball.</p>
+<h2>2026-11-28 — derived p-shell shape (<a href="https://github.com/litlfred/qou/pull/9870">PR #9870</a>)</h2>
 <p>ν = 3/2 q-Hankel, f 0.514→0.509 for Z 3..8 (index alternates ≤0.5%); A=5 jump gone. Comparison (c=1): misses one-signed +7..+28%; lever is c (owner card). Not wired (17 witnesses).</p>
-<p>2026-11-28: owner ruling. c stays open with two labelled arms (c = 1, c³ = 3/2); neither is adopted. Recorded in owner-rulings.md (PR #9905).</p>
-<p>2026-11-28 (merge-steward): Division-free Arm A / Arm B cubic isobaric Coulomb step + composite beta^- benchmark probe landed on <code>origin/main</code> in PR #10000; cell radius <code>c</code> remains open per 2026-11-28 ruling.</p>
-<h2>2026-12-03 — shared cell length (PR #10962, issue #10960)</h2>
+<p>2026-11-28: owner ruling. c stays open with two labelled arms (c = 1, c³ = 3/2); neither is adopted. Recorded in owner-rulings.md (<a href="https://github.com/litlfred/qou/pull/9905">PR #9905</a>).</p>
+<p>2026-11-28 (merge-steward): Division-free Arm A / Arm B cubic isobaric Coulomb step + composite beta^- benchmark probe landed on <code>origin/main</code> in <a href="https://github.com/litlfred/qou/pull/10000">PR #10000</a>; cell radius <code>c</code> remains open per 2026-11-28 ruling.</p>
+<h2>2026-12-03 — shared cell length (<a href="https://github.com/litlfred/qou/pull/10962">PR #10962</a>, <a href="https://github.com/litlfred/qou/issues/10960">issue #10960</a>)</h2>
 <p>Criterion N: sector normalisation (q=1 limit −1/3); [2]^3 row (E07 −0.757) fails. H-cell (Lean SharedCellCoulomb, no instance): EM(n−p)/ΔE_C(3He−3H) = −3^(1/3)/3, c-free. Arms −0.456 / −0.398 MeV; c-free × measured split −0.367 MeV, short of −0.58..−1.30. Scope (a). Open: strand self-energy, magnetic term. Audit docs/audits/2026-12-03-np-em-shared-cell-length.md.</p>
-<h2>2026-12-03 — EM energy unit length class (PR #11060, issue #11059)</h2>
+<h2>2026-12-03 — EM energy unit length class (<a href="https://github.com/litlfred/qou/pull/11060">PR #11060</a>, <a href="https://github.com/litlfred/qou/issues/11059">issue #11059</a>)</h2>
 <p>The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GAP 1(a) of the 2026-07-13 audit predates the Hopf electron: Δ = σ₀σ₁σ₀ is a cyclic rotation of σ₀²σ₁ (Markov stabilisation of π⁺ = σ₀²); exact D traces equal q³(q⁴+1)/(q²+1)². Fork {m_e, m_π} closed only by data (m_e arm ×270 off). Surviving route: module (colour) data, a reading. Lean trace_aba_eq_aab / aba_isConj_aab. Scope (a). Audit docs/audits/2026-12-03-em-energy-unit-scale-class.md.</p>
 
 

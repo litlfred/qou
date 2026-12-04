@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner-directed (2026-09-04), successor to qou-zrx2 follow-up (5). ClassicalTraceFloor and LeadingOrderTraceCoefficient take c(sigma_free)=2A and c(sigma_atom)=A+1 as stated hypotheses because Mathlib has no orbit-count API and no transposition-step lemma. QOU/MassTheory/OrbitCount.lean supplies the API: orbitDefect = #support - card cycleType (additive, unlike the count), proved additive over disjoint products and over lists; orbitDefect_swap = 1; sign = (-1)^orbitDefect, so the transposition step's PARITY is proved free. The FREE half of ClassicalTraceFloor's hypotheses is now closed outright (orbitCount_prod_of_disjoint_unit_defect: A disjoint blocks of defect 1 on 3A strands leave 2A orbits). REMAINING: the magnitude |Delta| &#x3C;= 1 of the transposition step, which reduces via cycleOf splitting to the two-cycle JOIN -- Mathlib has the split direction (IsCycle.swap_mul) but not the merge. Carried as two sorry + -- Ref: [manuscript] per the state-and-queue disposition; consumed by nothing.</p>
+<p>Owner-directed (2026-09-04), successor to <a href="../qou-zrx2/">qou-zrx2</a> follow-up (5). ClassicalTraceFloor and LeadingOrderTraceCoefficient take c(sigma_free)=2A and c(sigma_atom)=A+1 as stated hypotheses because Mathlib has no orbit-count API and no transposition-step lemma. QOU/MassTheory/OrbitCount.lean supplies the API: orbitDefect = #support - card cycleType (additive, unlike the count), proved additive over disjoint products and over lists; orbitDefect_swap = 1; sign = (-1)^orbitDefect, so the transposition step's PARITY is proved free. The FREE half of ClassicalTraceFloor's hypotheses is now closed outright (orbitCount_prod_of_disjoint_unit_defect: A disjoint blocks of defect 1 on 3A strands leave 2A orbits). REMAINING: the magnitude |Delta| &#x3C;= 1 of the transposition step, which reduces via cycleOf splitting to the two-cycle JOIN -- Mathlib has the split direction (IsCycle.swap_mul) but not the merge. Carried as two sorry + -- Ref: [manuscript] per the state-and-queue disposition; consumed by nothing.</p>
 <p>COMPLETED 2026-09-04. OrbitCount.lean is SORRY-FREE; lean-direct exit 0 (4.8 s),
 <code>#print axioms</code> on all five public results = [propext, Classical.choice,
 Quot.sound], no sorryAx. Commit 323916b05d3 on
-claude/orbit-count-swap-lemma-2026-09-04 (PR #6568).</p>
+claude/orbit-count-swap-lemma-2026-09-04 (<a href="https://github.com/litlfred/qou/pull/6568">PR #6568</a>).</p>
 <p>THE BODY ABOVE HAS TWO WRONG CLAIMS; recording them because both misdirected
 the attack:</p>
 <ol>

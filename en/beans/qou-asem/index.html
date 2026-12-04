@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 jobs), axioms <code>[propext, Classical.choice, Quot.sound]</code>, wired into <code>QOU.lean</code>.</p>
 <p>Four proved pieces composed, exactly as C1 anticipated — except that C1's
 "state the missing argument as an explicit hypothesis" was <strong>not needed</strong>,
-because <code>qou-rstq</code> item 4 closed first and left nothing missing:</p>
+because <a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 closed first and left nothing missing:</p>
 <table>
 <thead>
 <tr>
@@ -1266,12 +1266,12 @@ and <code>S(0) = 3·S(π)</code>. This assembles one endpoint of a transport tha
 <strong>reformulates</strong> the sum rule rather than approaching it.</p>
 <p>It is a composition of proved parts, and <strong>the parts were the work</strong> — item 4
 in particular. Nothing here narrows the headline.</p>
-<p>Still open: <strong>Gap A</strong> (<code>qou-glbl</code>), the globally differentiable root labelling,
+<p>Still open: <strong>Gap A</strong> (<a href="../qou-glbl/"><code>qou-glbl</code></a>), the globally differentiable root labelling,
 which is what would connect <code>S(π)</code> to <code>S(0)</code>.</p>
 <h3>C2's independence held</h3>
 <p>C2 predicted this would not need the labelling to be differentiable, only its
 value at one point. Correct — <code>sum_re_deformedV_at_neg_one</code> takes no
-differentiability hypothesis at all, so it is independent of <code>qou-glbl</code>.</p>
+differentiability hypothesis at all, so it is independent of <a href="../qou-glbl/"><code>qou-glbl</code></a>.</p>
 <h2>The original framing (superseded)</h2>
 <h2>What was open</h2>
 <p>Both ends exist in Lean and are <strong>not connected to each other</strong>:</p>
@@ -1286,11 +1286,11 @@ between the two sides is precisely that <code>−π²</code>. Nobody has written
 <h2>Why this is now worth doing</h2>
 <p>It was blocked on <code>extend ≡ Re L</code>. That is no longer wholly blocked: as of
 2026-08-08 the identification is proved for <strong>five of the six arguments</strong>
-(<code>qou-rstq</code> item 4; the Landen and identity regimes). Only <code>w₁ = 2.24698</code>
-remains, and it is <code>qou-invr</code>.</p>
+(<a href="../qou-rstq/"><code>qou-rstq</code></a> item 4; the Landen and identity regimes). Only <code>w₁ = 2.24698</code>
+remains, and it is <a href="../qou-invr/"><code>qou-invr</code></a>.</p>
 <p>So this bean is now: <strong>assemble everything except the one argument, and state
 the residual dependency in the theorem's hypotheses rather than in prose.</strong>
-That is worth doing <em>before</em> <code>qou-invr</code> closes, because it converts "several
+That is worth doing <em>before</em> <a href="../qou-invr/"><code>qou-invr</code></a> closes, because it converts "several
 things are open" into "one hypothesis, named, with everything else discharged"
 — and because assembly has repeatedly exposed false claims in this lane.</p>
 <h2>Attack vectors</h2>
@@ -1299,7 +1299,7 @@ things are open" into "one hypothesis, named, with everything else discharged"
 <code>extend (π²/6) rogersL w₁ = (cRogersL (w₁ : ℂ)).re</code>, discharge everything else
 from proved results, and leave that one hypothesis open. <strong>This is the right
 first move.</strong> It is honest (the gap is visible in the signature, not buried),
-it is checkable now, and when <code>qou-invr</code> closes the hypothesis is discharged by
+it is checkable now, and when <a href="../qou-invr/"><code>qou-invr</code></a> closes the hypothesis is discharged by
 one rewrite. The lane's own record argues for it: <em>"'assembly of proved parts'
 is not a status — it is an unexamined region"</em>, and two of the three joins
 closed this way exposed a false claim in the parts.</p>
@@ -1310,7 +1310,7 @@ explicit. Instantiate <code>envelopeS</code> at that point with the explicit roo
 show <code>S(π) = Σⱼ Re V(−1, yⱼ)</code> unfolds to something <code>corr_sum_eq_neg_pi_sq</code> and
 <code>extended_sum</code> jointly evaluate. <strong>Does not need the labelling to be
 differentiable</strong> — only its value at one point — so it is independent of
-<code>qou-glbl</code>. Worth checking that independence explicitly before starting.</p>
+<a href="../qou-glbl/"><code>qou-glbl</code></a>. Worth checking that independence explicitly before starting.</p>
 <h3>C3 — Verify the composition numerically FIRST, at 50 dps</h3>
 <p>Before any Lean: evaluate both sides at <code>x = −1</code> with the three explicit roots
 and confirm the <code>−π²</code> accounts for the difference <strong>exactly</strong>, at the arguments
@@ -1327,13 +1327,13 @@ on the headline.</li>
 <li><strong>Route 32 G9 exists to stop exactly one mistake here.</strong> It asserts that the
 numeric bridge uses the <em>analytic</em> Rogers <code>L</code> while <code>extended_sum</code> is about
 the <em>piecewise</em> <code>extend</code>, and it is written to FAIL if the lane ever quietly
-treats them as the same. When <code>qou-invr</code> closes, G9 must be updated
+treats them as the same. When <a href="../qou-invr/"><code>qou-invr</code></a> closes, G9 must be updated
 deliberately — not silently satisfied.</li>
 </ol>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-trns</code>, <code>qou-rstq</code> item 4, <code>qou-invr</code> (the one remaining argument),
-<code>qou-glbl</code> (independent of this, per C2)</li>
+<li><a href="../qou-trns/"><code>qou-trns</code></a>, <a href="../qou-rstq/"><code>qou-rstq</code></a> item 4, <a href="../qou-invr/"><code>qou-invr</code></a> (the one remaining argument),
+<a href="../qou-glbl/"><code>qou-glbl</code></a> (independent of this, per C2)</li>
 <li>Lean: <code>FiveTwoAbelFiveTerm.lean</code>, <code>FiveTwoLevelSevenBridge.lean</code>,
 <code>FiveTwoTransport.lean</code>, <code>FiveTwoExtendIdentification.lean</code></li>
 <li>Probes: Route 32 (the map, and G9 the guard), Route 34 (five of six arguments)</li>

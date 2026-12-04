@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T00:00:00Z">2026-08-30 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:37Z">2026-12-01 14:59 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follows <code>qou-pz4m</code> (delta2-Phi is a parity test). That bean closed a route;
+<p>Follows <a href="../qou-pz4m/"><code>qou-pz4m</code></a> (delta2-Phi is a parity test). That bean closed a route;
 this one maps what is left, measured rather than surveyed.</p>
 <h2>The problem decomposes, and the split is the whole game</h2>
 <p>Standard Mayer-Jensen filling, recomputed here:</p>
@@ -1255,7 +1255,7 @@ this one maps what is left, measured rather than surveyed.</p>
 them; they are cheap and NOT discriminating.</p>
 <p><strong>{28, 50, 82, 126} require spin-orbit inversion.</strong> This is already a proved
 scope-(b) exclusion in the corpus and must not be re-attacked:
-<code>docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md"><code>docs/audits/2026-07-06-q-deformed-ho-spin-orbit-magic-numbers-assessment.md</code></a>
 §2 — a <em>scalar</em> (q-)oscillator has state space L^2(R^3) with no C^2 factor, so
 no operator <code>s</code> exists in its algebra and an l.s term is identically absent
 from its spectrum. The q-deformation buys the orbit-orbit (l^2) term and the
@@ -1264,7 +1264,7 @@ from its spectrum. The q-deformation buys the orbit-orbit (l^2) term and the
 in the braid substrate?</strong> Everything else is either already available or
 already excluded.</p>
 <h2>Wall 1 — the LP dual does not discriminate ANY nucleus at H_3</h2>
-<p>Measured on <code>computations/all-nuclides-sdp-admissibility.witness.json</code>
+<p>Measured on <a href="https://github.com/litlfred/qou/blob/HEAD/computations/all-nuclides-sdp-admissibility.witness.json"><code>computations/all-nuclides-sdp-admissibility.witness.json</code></a>
 (3558 nuclides, canonical t=TR_M, G=gram_matrix(), no fit):</p>
 <ul>
 <li><code>lp_active_count</code> takes <strong>exactly one distinct value, 1</strong>, over all 2221
@@ -1315,7 +1315,7 @@ that is an open item rather than a measured absence.</p>
 <ol>
 <li><strong>Spin-orbit from framing (best).</strong> The ingredients exist and are
 unconnected: <code>def:q-angular-momentum</code> = [j]_q[j+1]_q (the SU_q(2) Casimir,
-<code>climax-volume-mass/q-angular-momentum.lean</code>), <code>def:strand-twist-datum</code> (the
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/climax-volume-mass/q-angular-momentum.lean"><code>climax-volume-mass/q-angular-momentum.lean</code></a>), <code>def:strand-twist-datum</code> (the
 per-strand integer ribbon twist T(t), <code>appendix-standard-model</code>), and the
 writhe-derived isospin. A q-deformed l.s = (twist) . (q-angular-momentum)
 coupling is the missing Mayer-Jensen ingredient. Formalize-first: state the
@@ -1331,7 +1331,7 @@ price structure change" and it has never been run anywhere but H_3.</li>
 <li><strong>A_5 branching.</strong> <code>a5-so3-branching.witness.json</code> +
 <code>a5-orbital-degeneracy-fracture</code> give SO(3) restricted to the icosahedral
 A_5: dims 1,3,3',4,5, max 5. With spin doubling the largest irreducible
-multiplet is 10, so <strong>the 1h11/2 level (12) that closes 82 cannot be an
+multiplet is 10, so <strong>the 1h11/2 level (12) that <a href="https://github.com/litlfred/qou/issues/82">closes 82</a> cannot be an
 A_5 irreducible</strong>. Not fatal (accidental multiplet coincidence is allowed)
 but it is a sharp, cheap, checkable constraint that nobody has stated.</li>
 <li><strong>Deprecated-producer archaeology (cheap).</strong> <code>shell_closure_compute.py</code> is
@@ -1341,7 +1341,7 @@ Either restore it with a witness or retire its numbers.</li>
 <h2>Explicitly NOT to re-attack</h2>
 <ul>
 <li>l.s from a scalar q-oscillator. Proved scope-(b), see above.</li>
-<li>delta2-Phi at any q in (1, phi). 49-point sweep, <code>qou-pz4m</code>: Z=20 and Z=2 are
+<li>delta2-Phi at any q in (1, phi). 49-point sweep, <a href="../qou-pz4m/"><code>qou-pz4m</code></a>: Z=20 and Z=2 are
 local maxima at no sampled q.</li>
 </ul>
 <h2>Full no-float64 sweep: the flat dual is real (2026-08-30)</h2>
@@ -1362,13 +1362,13 @@ Wall 2 is GONE — reachability is no longer the blocker; the algebra is.</p>
 surviving LP-side attack, and it is now unblocked: every magic Z and N is
 computable, so an LP posed above H_3 can be tested against the whole ladder
 rather than against {2,8,20,28,50}.</p>
-<h2>Parity is the pairing term — sibling convergence (qou-edt7 / PR #6197)</h2>
-<p>My <code>qou-pz4m</code> note speculated that the period-2 structure in Phi "may be the
+<h2>Parity is the pairing term — sibling convergence (<a href="../qou-edt7/">qou-edt7</a> / <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a>)</h2>
+<p>My <a href="../qou-pz4m/"><code>qou-pz4m</code></a> note speculated that the period-2 structure in Phi "may be the
 pairing term, which IS nuclear physics — just not magic numbers." A sibling has
 now derived that from the other side, and I verified it rather than taking the
 comment at face value (AGENTS.md: a sibling's claim is not a primary source).</p>
 <p><code>folio/quantum-observable-universe/lean/QOU/Mass/PairingParityForcesPositiveB3.lean</code>
-on the PR #6197 head — 108 lines, <strong>0 sorry, 0 axiom</strong>, checked by fetching
+on the <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a> head — 108 lines, <strong>0 sorry, 0 axiom</strong>, checked by fetching
 refs/pull/6197/head, not from the comment. <code>b3Contrib f2 f3 := f3 - 3*f2</code> with
 <code>pairing_b3_eq : b3Contrib (-delta) 0 = 3*delta</code>, so pairing (f2 = -delta,
 f3 = 0) forces the connected three-body cumulant <code>b3 > 0</code>, sign derived with no
@@ -1396,7 +1396,7 @@ fixed by Z parity alone: Z even -> N even -> even-even -> SEMF <code>+delta</cod
 -> odd-odd -> <code>-delta</code>. <strong>Any</strong> quantity that alternates with Z parity
 reproduces the SEMF pairing sign here. delta^2-Phi alternates (0 exceptions,
 Z = 3..31), so of course it matches — that is a restatement of "delta^2-Phi
-alternates", which <code>qou-pz4m</code> already established. It carries no new content,
+alternates", which <a href="../qou-pz4m/"><code>qou-pz4m</code></a> already established. It carries no new content,
 and I presented it as if it did.</p>
 <p><strong>2. The magnitude is refuted by SHAPE, not merely scale.</strong> Decomposing
 <code>Phi(Z) = s(Z) + (-1)^Z e(Z)</code> and separating by averaging / half-differencing
@@ -1426,18 +1426,18 @@ extracts cleanly):</p>
 <p><code>e(Z)</code> rises 8.67 -> 9.65 through Z = 12-15 and only then falls to 0.617 by
 Z = 30. SEMF pairing <code>delta = a_P/A^(1/2)</code> decreases monotonically throughout.
 Wrong shape, so no choice of <code>a_P</code> rescues it.</p>
-<p><strong>What this does NOT touch.</strong> PR #6197's <code>PairingParityForcesPositiveB3.lean</code>
+<p><strong>What this does NOT touch.</strong> <a href="https://github.com/litlfred/qou/pull/6197">PR #6197</a>'s <code>PairingParityForcesPositiveB3.lean</code>
 is unaffected — verified sorry-free, and it is about the connected three-body
-cumulant <code>b_3</code>, a different object. The parity finding in <code>qou-pz4m</code> is
+cumulant <code>b_3</code>, a different object. The parity finding in <a href="../qou-pz4m/"><code>qou-pz4m</code></a> is
 unaffected. Only my inference <em>between</em> them is retracted.</p>
 <p><strong>Contamination.</strong> The claim reached three places, all now corrected: this bean,
-the reply on PR #6201 (correction comment posted), and the PR body's beans
+the reply on <a href="https://github.com/litlfred/qou/pull/6201">PR #6201</a> (correction comment posted), and the PR body's beans
 section. Scope <strong>(a)</strong>: a negative about the SEMF-pairing identification of this
 statistic, not a claim that no pairing mechanism exists anywhere in the tower.</p>
 <p><strong>The lesson, since it is the second time on this arc.</strong> "Sign matches" was
 worth nothing here because the sign was <em>determined by the sampling line</em>, not
 by the physics. Before treating a sign agreement as evidence, check whether the
-sampling forces it. <code>qou-o16k</code> is the same shape one block over: the kappa fit
+sampling forces it. <a href="../qou-o16k/"><code>qou-o16k</code></a> is the same shape one block over: the kappa fit
 lived entirely where two conventions coincide, so it could not distinguish them.</p>
 <h2>The one SDP above H_3 already exists — and it cannot see magic numbers</h2>
 <p>Chasing option 2 ("re-pose the LP above H_3") turned up that it partly exists,
@@ -1562,9 +1562,9 @@ covered by the default-partition sweep to A = 30; 50, 82, 126 by neither.
 <code>min|y|</code> is exactly 0.0 at some partitions for A = 3,4,5,10, so its cross-A
 ranking is degenerate and carries no signal either way — do not read it as one.</p>
 <hr>
-<h2>Round 48 Execution Update (2026-11-16, PR #8181)</h2>
+<h2>Round 48 Execution Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8181">PR #8181</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8181">https://github.com/litlfred/qou/pull/8181</a> (<a href="https://github.com/litlfred/qou/commit/e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d"><code>e3a0c2e1773d8a4bc1635ead95154cb8d9babb4d</code></a>)</li>
 <li><strong>Lean 4 Formalisation (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, wired into <code>QOU.lean</code>):</strong>
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/FramingSpinOrbitMagicLadder.lean</code>
@@ -1588,16 +1588,16 @@ ranking is degenerate and carries no signal either way — do not read it as one
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending owner review and PR merge.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8181">#8181</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws7-braid-readout (<code>e98f8bcc</code>)</li>
+<li><strong>Holder:</strong> ws7-braid-readout (<a href="https://github.com/litlfred/qou/commit/e98f8bcc"><code>e98f8bcc</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws7-braid-readout</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128</code></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<p>Closed post-merge: landed on origin/main in PR #10251 (6b8f974b362).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/10251">PR #10251</a> (6b8f974b362).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T22:39:50Z">2026-08-15 22:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:11:47Z">2026-10-04 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The follow-on to <code>qou-rw91</code>, which is now closed. While reading the
+<p>The follow-on to <a href="../qou-rw91/"><code>qou-rw91</code></a>, which is now closed. While reading the
 <code>Q0_ANCHOR_MISSING</code> list-diff to identify rw91's third witness, the <em>next</em>
 commit turned out to add four more:</p>
 <pre><code>7377d6624  chore(witness): refresh stale q0 audit witnesses (counts moved)
@@ -1234,7 +1234,7 @@ commit turned out to add four more:</p>
 someone else's producers uninvited is not that bean. Left at 1886 after rw91's
 three were declared.</p>
 <p><strong>The vocabulary they need now exists.</strong> <code>q0Anchor: "independent"</code> +
-verdict <code>Q0_INDEPENDENT</code> landed in <code>b4b293fc</code> / <code>e6cc6ac5</code>, so a producer that
+verdict <code>Q0_INDEPENDENT</code> landed in <a href="https://github.com/litlfred/qou/commit/b4b293fc"><code>b4b293fc</code></a> / <a href="https://github.com/litlfred/qou/commit/e6cc6ac5"><code>e6cc6ac5</code></a>, so a producer that
 never reads q₀ can say so instead of being indistinguishable from one that
 forgot. Per witness the question is only which of three is true:</p>
 <ul>
@@ -1248,18 +1248,18 @@ there is now a <code>Q0_FLIP</code>);</li>
 rw91 (π, √3, the exact Ohtsuki rungs, 4₁ geometry via <code>t2.V41_integrated</code>, whose
 own imports are json/subprocess/datetime/pathlib/mpmath only), so b6 is very
 likely the same — but <em>verify</em> it, do not inherit the verdict.</p>
-<p>Trap, from <code>fcdefee4ed</code>: use <code>save(extra=...)</code>. <code>add_data("q0Anchor", …)</code> nests
+<p>Trap, from <a href="https://github.com/litlfred/qou/commit/fcdefee4ed"><code>fcdefee4ed</code></a>: use <code>save(extra=...)</code>. <code>add_data("q0Anchor", …)</code> nests
 under <code>data</code>, where the audit reading <code>body["q0Anchor"]</code> cannot see it — the
 witness stays classified MISSING with the field visibly present.</p>
 <p>Re-run the producer; do not hand-edit the JSON. All three rw91 producers
 reproduced byte-identical numeric payloads, so a clean re-run is cheap evidence
 that nothing else moved.</p>
 <p>Also still unstamped and now expressible: <code>chi-deuteron-h6.witness.json</code> from
-<code>qou-pin1</code>, a purely symbolic artifact that settled for "manifest <code>ambiguous</code>,
+<a href="../qou-pin1/"><code>qou-pin1</code></a>, a purely symbolic artifact that settled for "manifest <code>ambiguous</code>,
 drop the stamp" because <code>independent</code> did not exist yet.</p>
-<p>UPDATE 2026-08-16 (PR #5164, post-rebase). A full unscoped precision-gates run after rebasing onto 61 new main commits shows Q0_ANCHOR_MISSING 1886 -> <strong>1888</strong>: two MORE no-anchor witnesses landed on main in that window, on top of the four this bean already names. The count is growing faster than it is being drained, which is an argument for the anchor declaration being enforced at WitnessBuilder rather than chased per-witness after the fact. Q0_INDEPENDENT holds at 3, Q0_FLIP at 0.</p>
-<p>Claimed 2026-08-16 by claude/agent-discussions-queue-gibk4e (session qou-pq8k).</p>
-<h2>PROGRESS 2026-08-16 (PR #5164) — 3 of 6 declared</h2>
+<p>UPDATE 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5164">PR #5164</a>, post-rebase). A full unscoped precision-gates run after rebasing onto 61 new main commits shows Q0_ANCHOR_MISSING 1886 -> <strong>1888</strong>: two MORE no-anchor witnesses landed on main in that window, on top of the four this bean already names. The count is growing faster than it is being drained, which is an argument for the anchor declaration being enforced at WitnessBuilder rather than chased per-witness after the fact. Q0_INDEPENDENT holds at 3, Q0_FLIP at 0.</p>
+<p>Claimed 2026-08-16 by claude/agent-discussions-queue-gibk4e (session <a href="../qou-pq8k/">qou-pq8k</a>).</p>
+<h2>PROGRESS 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5164">PR #5164</a>) — 3 of 6 declared</h2>
 <p>Verdicts from a transitive import cone (ast-based, follows ImportFrom through
 computations/ probes/ qbeta/ substrate/), per this bean's instruction to answer
 from the cone rather than the top-level file:</p>
@@ -1311,9 +1311,9 @@ hand.</p>
 Q_50_DIGIT_STR <em>directly</em> in the producer itself, so it plainly reads q0; the
 open question is only muon-vs-proton (computations-layer q_parameter is the
 muon witness, so likely <strong>muon</strong>, but that must be confirmed, not assumed).</li>
-<li><strong>chi-deuteron-h6</strong> (from qou-pin1) — cone 19 mods, reaches q_parameter Q via
+<li><strong>chi-deuteron-h6</strong> (from <a href="../qou-pin1/">qou-pin1</a>) — cone 19 mods, reaches q_parameter Q via
 hoefsmit_symbolic / hecke_core / mass_at_3A_proper. NOTE this contradicts
-qou-pin1's framing of it as 'a purely symbolic artifact': it is not obviously
+<a href="../qou-pin1/">qou-pin1</a>'s framing of it as 'a purely symbolic artifact': it is not obviously
 q0-free, and 'independent' is NOT the answer to reach for. Needs the
 over-approximation resolved before any declaration.</li>
 <li>The +2 that landed on main during the 61-commit window are still unidentified
@@ -1322,15 +1322,15 @@ by name.</li>
 <p>ENVIRONMENT: sympy (needed by convention-status) pins mpmath&#x3C;1.4 and silently
 downgraded 1.4.1 -> 1.3.0 on install. Restored to 1.4.1; all three witnesses
 here produced under it. snappy installed for dt-crossknot.</p>
-<p>UNCLAIMED 2026-08-16: progress above (3 of 6) is landed on main via PR #5164.
+<p>UNCLAIMED 2026-08-16: progress above (3 of 6) is landed on main via <a href="https://github.com/litlfred/qou/pull/5164">PR #5164</a>.
 Set back to todo rather than left in-progress, since no agent is currently on
 it — an in-progress bean with nobody working it is the state the work-plan
 policy exists to prevent. The remaining two are described above; read the
 method note on cone asymmetry before starting.</p>
-<h2>PROGRESS 2026-08-16 (PR #5194) — the last two ANALYSED; artifacts withheld</h2>
+<h2>PROGRESS 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5194">PR #5194</a>) — the last two ANALYSED; artifacts withheld</h2>
 <p><strong>Correction to my own note above.</strong> I wrote that <code>chi-numpy-dtype-fix-benchmark</code>
 was "likely <strong>muon</strong>, since computations-layer q_parameter is the muon witness."
-That is wrong. <code>computations/substrate/q_parameter.py</code> is not unconditionally
+That is wrong. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> is not unconditionally
 muon — it is manifest-driven: <code>QOU_Q0_ANCHOR</code> override, else the producer's stem
 under <code>ideal_muon</code> in <code>q0_anchor_manifest.json</code>, else <strong>proton</strong>. Resolved
 authoritatively with <code>resolve_q0_anchor</code> rather than inferred:</p>
@@ -1356,8 +1356,8 @@ authoritatively with <code>resolve_q0_anchor</code> rather than inferred:</p>
 </tbody>
 </table>
 <p><strong>And a correction in the other direction.</strong> I wrote that the h6 cone
-"contradicts qou-pin1's framing of it as a purely symbolic artifact". Half right:
-q0 IS reachable (19-module cone), so <code>independent</code> would be false — but qou-pin1
+"contradicts <a href="../qou-pin1/">qou-pin1</a>'s framing of it as a purely symbolic artifact". Half right:
+q0 IS reachable (19-module cone), so <code>independent</code> would be false — but <a href="../qou-pin1/">qou-pin1</a>
 had already settled on <strong><code>ambiguous</code></strong>, which is exactly what the manifest says.
 Its instinct was right; my note was harsher than the evidence.</p>
 <p>Both source declarations are committed. <code>ambiguous</code> here is a QUEUE ENTRY, not a
@@ -1370,7 +1370,7 @@ compromised by this sandbox's stack, not by the edits:</p>
 <ul>
 <li><code>chi-numpy-dtype-fix-benchmark</code>: numpy 2.4.6 (installed in this session) flips
 <code>allPassed true -> false</code> and an assertion to <code>computed: false</code>, with
-durationMs 408402 -> 32485. The benchmark stops computing. Bean <strong>qou-nz8e</strong>.</li>
+durationMs 408402 -> 32485. The benchmark stops computing. Bean <strong><a href="../qou-nz8e/">qou-nz8e</a></strong>.</li>
 <li><code>per-irrep-pole-deuteron-h6</code>: committed under sympy 1.12 + scipy 1.17.1; this
 sandbox has sympy 1.14 and no scipy. Assertions did not move (the failing one
 is pre-existing on main), but a symbolic producer on a different symbolic
@@ -1379,8 +1379,8 @@ stack is not evidence.</li>
 <p>So the counts are unchanged from the mw1p end state (<code>Q0_ANCHOR_MISSING 1885</code>);
 the stamps land on the next run in a sound environment. Withholding them is the
 point: committing either would have shipped an environment artifact as a result.</p>
-<h2>2026-08-16 — a standing commitment on the b4/b6 reason wording (PR #5210 churn cone)</h2>
-<p>#5210 (<code>qou-cwin</code>) is authorised to re-express the Q_β precision ladder in
+<h2>2026-08-16 — a standing commitment on the b4/b6 reason wording (<a href="https://github.com/litlfred/qou/pull/5210">PR #5210</a> churn cone)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5210">#5210</a> (<a href="../qou-cwin/"><code>qou-cwin</code></a>) is authorised to re-express the Q_β precision ladder in
 <strong>h = q − 1/q</strong> instead of <strong>u = b·ℏ_q²</strong>, and named <code>qbeta_ohtsuki_nz_bridge_b4/b6</code>
 as in scope. They are explicitly <strong>not</strong> touching these witnesses.</p>
 <p>Both <code>q0AnchorReason</code> strings name the coordinate:</p>
@@ -1397,15 +1397,15 @@ pathlib/mpmath, so the <code>y_lambda_at</code> muon-cache straddle is unreachab
 the thinner one, being largely by-reference to b4.</p>
 <p>Regenerating two witnesses to correct wording that is still true would contradict
 the discipline the rest of this bean was run under (see the two withheld
-witnesses above). <strong>Commitment posted publicly on #5194: if the reframe lands, I
+witnesses above). <strong>Commitment posted publicly on <a href="https://github.com/litlfred/qou/issues/5194">#5194</a>: if the reframe lands, I
 fix the wording then.</strong> Recorded here so it survives the session.</p>
 <p><strong>The general lesson, which is the part worth keeping.</strong> A free-text reason should
 state the <em>invariant</em> — what is or is not read — and not the <em>incidental
 coordinate</em>. b4 does this almost by accident (the evidence dominates the variable
-name); b6 does not. Passed to #5210 because a <code>ladder_frame</code> reason field would be
+name); b6 does not. Passed to <a href="https://github.com/litlfred/qou/issues/5210">#5210</a> because a <code>ladder_frame</code> reason field would be
 far more exposed: its entire subject <em>is</em> the coordinate.</p>
 <h3>2026-08-16 15:1x — the commitment did NOT fire; strings stand</h3>
-<p>The #5210 work landed (<code>#5235 → e2d68dcdc</code>, <code>#5210 → 4f542c4d4</code>) with <strong>much
+<p>The <a href="https://github.com/litlfred/qou/issues/5210">#5210</a> work landed (<code>#5235 → e2d68dcdc</code>, <code>#5210 → 4f542c4d4</code>) with <strong>much
 reduced scope</strong>: <code>LADDER_FRAME = "u"</code> in <code>qbeta_utils</code> plus a <code>ladder_frame</code> key
 on <code>substrate_ladder_quantities</code>. <strong>No <code>c_k</code> value changed and no witness was
 regenerated</strong> — the <code>c₄…</code> churn that PR originally warned about does not exist,
@@ -1418,7 +1418,7 @@ nothing to fix.</p>
 Recorded as a checked non-event rather than left looking pending — a standing
 commitment nobody re-checks is indistinguishable from one nobody honoured.</p>
 <h2>Re-checked 2026-09-06 — 3 of 4 done; the 4th is NOT refreshable here, and I am not committing it</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (ranked 5th of 284 artifact beans,
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (ranked 5th of 284 artifact beans,
 71 commits over 2 paths). Measured per witness:</p>
 <table>
 <thead>
@@ -1447,12 +1447,12 @@ commitment nobody re-checks is indistinguishable from one nobody honoured.</p>
 </tbody>
 </table>
 <p><strong>The fourth's producer is already correct.</strong>
-<code>computations/chi_numpy_dtype_fix_benchmark.py:173</code> does
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_numpy_dtype_fix_benchmark.py#L173"><code>computations/chi_numpy_dtype_fix_benchmark.py:173</code></a> does
 <code>w.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})</code>, under a comment
 citing this bean and reasoning it out (it <em>does</em> read q₀ via <code>Q_50_DIGIT_STR</code>;
 <code>q_parameter</code> is manifest-driven, and this stem is not under <code>ideal_muon</code>, so
 proton). Only the <strong>witness on disk</strong> is stale — the same shape as the two
-<code>Q0_ANCHOR_UNRECOGNISED</code> stragglers from #6699.</p>
+<code>Q0_ANCHOR_UNRECOGNISED</code> stragglers from <a href="https://github.com/litlfred/qou/issues/6699">#6699</a>.</p>
 <h3>Why I ran it and then threw the result away</h3>
 <p>Re-running does stamp the anchor correctly (<code>proton</code>, <code>1.10997858275138080759…</code>).
 It also <strong>flips the second assertion from passing to failing</strong>:</p>
@@ -1478,8 +1478,8 @@ directly:</em> under 1.4.1, <code>np.ones((3,3)) * mp.mpf('1.5')</code> still yi
 <code>dtype: object</code>, and so does a matmul against it. The mechanism is intact.</li>
 <li><strong>Import-cone drift</strong> — the class AGENTS.md says actually bites.
 <strong>Undecidable here:</strong> the witness's <code>commitSha</code>
-<code>73f8fafac4a8a7369e0d1c7e4996e13e6270e50e</code> is <strong>not in this shallow clone</strong>,
-so the cone cannot be diffed. That is the <code>qou-wsha</code> "rewritten" class, and
+<a href="https://github.com/litlfred/qou/commit/73f8fafac4a8a7369e0d1c7e4996e13e6270e50e"><code>73f8fafac4a8a7369e0d1c7e4996e13e6270e50e</code></a> is <strong>not in this shallow clone</strong>,
+so the cone cannot be diffed. That is the <a href="../qou-wsha/"><code>qou-wsha</code></a> "rewritten" class, and
 it is the standing reason "diff the producer first" is unrunnable for
 roughly half the witness corpus.</li>
 </ol>
@@ -1489,9 +1489,9 @@ leak the fix targets is not occurring on this path at all</strong>, which is why
 "fixed" route is pure overhead here. Whether that is the cone or something in
 <code>d_for_ctype</code>'s callers is the open half.</p>
 <p><strong>Bean stays open on the fourth witness only.</strong> Three of its four are closed.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-6irj</code> (work-plan reorganisation 2026-10-04). Evidence: [B] increment of the same count (Q0_ANCHOR_MISSING 1885->1889) | STALLED in-progress, last update 2026-09-08 [M]
+<p>Duplicate of <a href="../qou-6irj/"><code>qou-6irj</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] increment of the same count (Q0_ANCHOR_MISSING 1885->1889) | STALLED in-progress, last update 2026-09-08 [M]
 Content is untouched; only this work item is closed.</p>
 
 

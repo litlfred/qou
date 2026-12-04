@@ -1216,13 +1216,13 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Result (2026-08-30) — not derivable-and-checkable, and the blocker is countable</h2>
-<p>PR #6315, branch <code>claude/magic-shell-enhancement-2026-08-30</code>. Full write-up:
+<p><a href="https://github.com/litlfred/qou/pull/6315">PR #6315</a>, branch <code>claude/magic-shell-enhancement-2026-08-30</code>. Full write-up:
 <a href="../docs/audits/2026-08-30-he4-magic-shell-enhancement-not-derived.md"><code>docs/audits/2026-08-30-he4-magic-shell-enhancement-not-derived.md</code></a>.</p>
 <h3>1. <code>a_D^(4)</code> IS derived — <code>bk-coordination-multiplicity.md</code> mislabels it</h3>
 <p>The block says the 2.52 factor "is likewise <strong>an AME read rather than a derived
 Schur-Weyl period</strong>". Half of that is backwards, and it is the damaging half.</p>
 <p><code>a_D^(n) = lw(n-1) = sum_{lam|-n} dim_q(lam)/n</code>
-(<code>theta_wn_kernel_derive_or_refute.py:86</code>, PR #3270) is a Schur-Weyl q-dimension
+(<code>theta_wn_kernel_derive_or_refute.py:86</code>, <a href="https://github.com/litlfred/qou/pull/3270">PR #3270</a>) is a Schur-Weyl q-dimension
 sum at the substrate q0 — no AME, no anchor, no free parameter. Exact q=1 limit
 <code>I(n)/n</code>, I = A000085 (<code>QOU.Mass.sum_numSYT_eq_involutionNumber</code>).</p>
 <pre><code>a_D^(2) = 1.0                  q=1: 1
@@ -1249,7 +1249,7 @@ down.</p>
 hyperbolic volume). No experimental slack for 5.5e-3.</p>
 <p>So the block SELECTS between two parameter-free candidates (<code>z</code> if non-magic,
 <code>z*a_D^(A)</code> if magic) and 4He is the only datum selecting it. One fitted bit,
-one point, zero residual constraint — the <code>qou-ebs6</code> shape with the denominator
+one point, zero residual constraint — the <a href="../qou-ebs6/"><code>qou-ebs6</code></a> shape with the denominator
 reduced by one.</p>
 <h3>3. Genericity — the offset is IN RANGE, not FORCED</h3>
 <p>Window <code>M_need/z*(1 +- 0.005514)</code> = <code>[2.505003, 2.532780]</code>, width 0.0278.
@@ -1302,7 +1302,7 @@ there is no second magic point to break the tie.</p>
 <h3>What would change it</h3>
 <ol>
 <li>Extend <code>Vol_A</code> to a second magic nucleus (16O — already named in the corpus
-and in <code>qou-o16k</code> for the independent kappa question). One more magic point
+and in <a href="../qou-o16k/"><code>qou-o16k</code></a> for the independent kappa question). One more magic point
 turns the selector from unfalsifiable into testable.</li>
 <li>Derive the multiplicity from the jet-filtration SUM
 <code>B(K) = m_e sum_n a_D^(n) w_n(K)</code> rather than from its collapse to
@@ -1311,7 +1311,7 @@ of the <code>prop:jet-filtration-binding-extensive</code> scope note — not thi
 </ol>
 <h3>Follow-ups opened</h3>
 <ul>
-<li><code>qou-sh62</code> — correct the mislabel in <code>bk-coordination-multiplicity.md</code>.</li>
+<li><a href="../qou-sh62/"><code>qou-sh62</code></a> — correct the mislabel in <code>bk-coordination-multiplicity.md</code>.</li>
 </ul>
 
 

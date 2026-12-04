@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:42:14Z">2026-08-30 14:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured 2026-08-30 — the mechanism, and what it does to the melt</h2>
-<p>PR #6270. Probe <code>computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py</code> (19/19),
+<p><a href="https://github.com/litlfred/qou/pull/6270">PR #6270</a>. Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py"><code>computations/hecke/h3_gram_degeneracy_is_wedderburn_weight_vanishing.py</code></a> (19/19),
 Lean <code>QOU/Hecke/WedderburnWeightDegeneracy{,Real}.lean</code> (13 theorems, sorry-free, axioms clean).</p>
 <p><strong>The Gram determinant IS the Wedderburn product.</strong> Measured, not assumed:</p>
 <pre><code>det G(u) / (y_(3) * y_(2,1)^4 * y_(1^3))|_{z=z_C}
@@ -1271,7 +1271,7 @@ the Gram collapse (u = 1/psi). It is not; refuted before it was written down.</l
 archimedean bound). Nothing here bears on it.</li>
 </ul>
 <h2>2026-08-30 — the melt block IS corrected (owner authorised)</h2>
-<p>Owner said "work the block correction". Done in <code>3b5dc46a30</code>, PR #6270.</p>
+<p>Owner said "work the block correction". Done in <a href="https://github.com/litlfred/qou/commit/3b5dc46a30"><code>3b5dc46a30</code></a>, <a href="https://github.com/litlfred/qou/pull/6270">PR #6270</a>.</p>
 <p>Correcting the number alone was NOT sufficient, and that is the finding:</p>
 <ul>
 <li>The block implied a monotone ladder (molecules ~1.045/1.17, then nucleons).
@@ -1291,7 +1291,7 @@ q^2/(q^2+1)^2 > 0 for all real q, so the degeneracy has no canonical
 counterpart. Fixing the number does not make the block canonical.</li>
 </ul>
 <p><strong>No temperature verb used.</strong> The q-to-T orientation is genuinely unsettled —
-beaned separately as <code>qou-re90</code> — so "cooled past" would have picked a side.</p>
+beaned separately as <a href="../qou-re90/"><code>qou-re90</code></a> — so "cooled past" would have picked a side.</p>
 <p><strong>Left alone deliberately:</strong> the molecular thresholds 1.045 / 1.17. No source
 for them anywhere in <code>content/</code> or <code>computations/</code>; the Lean marks that claim
 DEFERRED and mis-cites it to the parent block when it lives here. They carry
@@ -1302,14 +1302,14 @@ with all 8 mechanical criteria refreshed at 0 findings; grep battery + expositor
 pass clean.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8261)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8261">PR #8261</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code>), PR: <code>litlfred/qou#8261</code></li>
+<li>Branch: <code>qou-10v9-d5e8-lq6k-tqfm-ughq-vvv4</code> (<a href="https://github.com/litlfred/qou/commit/215564fea0bbd17193637e08e9f87df6e0ac73b7"><code>215564fea0bbd17193637e08e9f87df6e0ac73b7</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8261"><code>litlfred/qou#8261</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BoltzmannExtensivityMilnorAntisymmetryShiftInertnessWenzlMarkovLockAndHadronicMeltOrdering.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/boltzmann_extensivity_milnor_antisymmetry_shift_inertness_wenzl_markov_lock_and_hadronic_melt_ordering_probe.py</code> -> <code>computations/probes/boltzmann-extensivity-milnor-antisymmetry-shift-inertness-wenzl-markov-lock-and-hadronic-melt-ordering.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: 6d6a6f5a2d13</code>, <code>scriptCommitSha: 83f7ff931c7cc699e6338421bf57c15a92f557d2</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8261, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8261">#8261</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

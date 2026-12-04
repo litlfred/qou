@@ -1249,7 +1249,7 @@ count — this is the categorical home already claimed for
 </ol>
 <h2>Priority / caveats</h2>
 <ul>
-<li>LOWER priority than the 1-loop-torsion probe <code>qou-r307</code> (that one is a
+<li>LOWER priority than the 1-loop-torsion probe <a href="../qou-r307/"><code>qou-r307</code></a> (that one is a
 concrete number check; this is a lit-read + structural assessment).</li>
 <li>Anti-laundering: building SP_k in Lean and taking a class instance is NOT a
 proof of ρ_F=ν_SDP. Only a derivation is. Keep the conjecture conditional.</li>
@@ -1288,9 +1288,9 @@ SP_k(n) decomposition number, via the (still unproven) bimodule iso
 QOU-saturating-Wedderburn-block ↔ SP_k(n) indecomposable. That map is
 unestablished; the paper gives the target multiplicities but not the bridge.</li>
 </ul>
-<p><strong>Verdict:</strong> Option A (1-loop torsion, bean qou-r307) REFUTED; Option B's easy
+<p><strong>Verdict:</strong> Option A (1-loop torsion, bean <a href="../qou-r307/">qou-r307</a>) REFUTED; Option B's easy
 dimensional form REFUTED; only Option-B-hard (specific-multiplicity via bimodule
-iso) and the direct SDP route (bean qou-vd7j) remain for deriving ν_SDP. No route
+iso) and the direct SDP route (bean <a href="../qou-vd7j/">qou-vd7j</a>) remain for deriving ν_SDP. No route
 currently DERIVES ν_SDP∈{1,2} — the conj:kashaev-density-equals-sdp-multiplicity
 stays honestly open (single Lean sorry). No fit wired.</p>
 <h2>OPTION-B-HARD ASSESSMENT (2026-08-02) — GATED on the bridge; no fit permitted</h2>
@@ -1318,7 +1318,7 @@ fitted — would make dim G_k(λ) = ν_SDP a theorem. Until then ν_SDP stays un
 no SP-based value wired to production. This is the LAST surviving derivational route
 for ρ_F=ν_SDP (Option A refuted, Option-B-coarse refuted, direct SDP 0/3558).</p>
 <h2>OPTION-B-HARD BRIDGE — REFUTED for the deuteron (2026-08-02, scope-(a))</h2>
-<p>Attacked the bridge directly (probe <code>computations/probes/sp_bridge_symmetric_power_test.py</code>).
+<p>Attacked the bridge directly (probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/sp_bridge_symmetric_power_test.py"><code>computations/probes/sp_bridge_symmetric_power_test.py</code></a>).
 Necessary condition at q=1 (H_{3A}(1)=CS_{3A}): the atom's Wedderburn-block
 support must equal the S_{3A}-support of some S^k(V_{3A}). Computed S^k(C^6)
 decompositions via Murnaghan-Nakayama and compared to the deuteron active support
@@ -1335,11 +1335,11 @@ pairs (CS_n on S^k V_n vs U_q(gl_m) on tensor space), so no canonical functor
 carries a Hecke block to an SP_k(n) module — consistent with the concrete refutation.</p>
 <p><strong>FINAL verdict — all known ρ_F=ν_SDP bridges now closed:</strong></p>
 <ul>
-<li>Option A (1-loop torsion): REFUTED (qou-r307, |τ|≠integer).</li>
+<li>Option A (1-loop torsion): REFUTED (<a href="../qou-r307/">qou-r307</a>, |τ|≠integer).</li>
 <li>Option B coarse (dim SP_k): REFUTED (dim=2,9,31,…).</li>
 <li>Option B hard (SP_k(n) decomp via bridge): REFUTED for deuteron (support window
 incompatibility).</li>
-<li>Direct SDP: 0/3558 is an over-determination artifact (qou-vd7j), not a derivation.
+<li>Direct SDP: 0/3558 is an over-determination artifact (<a href="../qou-vd7j/">qou-vd7j</a>), not a derivation.
 No route derives ν_SDP; conj:kashaev-density-equals-sdp-multiplicity stays honestly
 open with every known bridge concretely closed. No value wired to production.</li>
 </ul>

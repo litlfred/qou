@@ -1224,7 +1224,7 @@ scaffolding around the other is now proved, so the gap is exactly ONE statement:
 <p>That is [ram1997] Theorem 4.1.</p>
 <h3>Discharged around it (do NOT redo these)</h3>
 <ul>
-<li><code>hoefsmit_seminormal_rep</code> — PROVED, merged 45817bf516 (bean qou-im9l). No longer an input.</li>
+<li><code>hoefsmit_seminormal_rep</code> — PROVED, merged 45817bf516 (bean <a href="../qou-im9l/">qou-im9l</a>). No longer an input.</li>
 <li>the scalar's value — <code>cellContentCoshSum</code> + <code>cellContentCoshSum_eq_bracket</code>, already sorry-free.</li>
 <li><strong>diagonal ⟹ scalar</strong> — <code>TableauCells.sum_diagonal_eq_scalar</code> (<code>JMBlockEigenvalue.lean</code>,
 sorry-free, axiom-clean). This is the step that makes the sum a scalar rather than merely
@@ -1372,11 +1372,11 @@ This makes seminormalBlock_conj_diag_swap a statement about the actual
 representation rather than an abstract 2×2 identity.</p>
 <p>So the remaining gap is exactly ONE thing: the induction on k in
 L_{k+1} = σ_k L_k σ_k, decomposing the product orbit by orbit.</p>
-<h2>CLOSED 2026-08-19 — superseded in full by sibling bean <code>qou-t8qh</code></h2>
+<h2>CLOSED 2026-08-19 — superseded in full by sibling bean <a href="../qou-t8qh/"><code>qou-t8qh</code></a></h2>
 <p>Ram Thm 4.1 is PROVED on main: <code>QOU/SchurWeyl/QJucysMurphyEigen.lean</code>
-(<code>415032c4d5</code> → <code>6a72c896ae</code>). <code>QJucysMurphy.lean</code> and <code>QJucysMurphyEigen.lean</code>
+(<a href="https://github.com/litlfred/qou/commit/415032c4d5"><code>415032c4d5</code></a> → <a href="https://github.com/litlfred/qou/commit/6a72c896ae"><code>6a72c896ae</code></a>). <code>QJucysMurphy.lean</code> and <code>QJucysMurphyEigen.lean</code>
 are both at 0 real sorries — the SchurWeyl tree has none left.</p>
-<p>My branch (<code>claude/jm-eigenvalue-2026-08-19</code>, PR #5291) was closed UNMERGED. Every
+<p>My branch (<code>claude/jm-eigenvalue-2026-08-19</code>, <a href="https://github.com/litlfred/qou/pull/5291">PR #5291</a>) was closed UNMERGED. Every
 theorem in it is duplicated by theirs, and theirs is stronger: <code>genMat_conj_jmDiagVal</code>
 handles all orbit sizes at once with no orientation hypothesis, where mine needed the
 size-2 restriction plus <code>axialDist T k &#x3C; 0</code>. They also proved <code>axialDist_ne_zero</code>
@@ -1385,13 +1385,13 @@ at N = 0 — recorded as <code>barSymJMSum_block_eigenvalue_zero_false</code> ra
 behind a hypothesis. Their <code>of_pos</code> weakens <code>0 &#x3C; q ∧ q ≠ 1</code> to <code>q ≠ 0 ∧ q² ≠ 1</code>,
 admitting negative q — the relaxation I had only flagged as available.</p>
 <p>Exactly one lemma of mine has no counterpart: <code>genMat_submatrix_orbit</code> (genMat's 2×2
-restriction = seminormalBlock). Unconsumed; recoverable from <code>c801eef003</code> if wanted.</p>
+restriction = seminormalBlock). Unconsumed; recoverable from <a href="https://github.com/litlfred/qou/commit/c801eef003"><code>c801eef003</code></a> if wanted.</p>
 <h3>The process failure — this is the point of the entry</h3>
-<p>Second duplication in two days. On <code>qou-im9l</code> I probed Mathlib and never grepped the
+<p>Second duplication in two days. On <a href="../qou-im9l/"><code>qou-im9l</code></a> I probed Mathlib and never grepped the
 repo. Here I DID grep the repo — and grepped the wrong question. I checked
 <code>BraidKnot/JucysMurphy.lean</code> to confirm the classical q=1 files were different objects,
 wrote a PR-body section congratulating myself on having grepped first, and never checked
-whether a sibling was landing the Hecke case. <code>qou-t8qh</code> was in flight the whole time,
+whether a sibling was landing the Hecke case. <a href="../qou-t8qh/"><code>qou-t8qh</code></a> was in flight the whole time,
 and the session-start coord sweep prints active siblings.</p>
 <p>The corpus-grep checklist answers "does this already exist?". It does NOT answer "is
 someone building it right now?". That is the sibling-branch sweep, a separate check I

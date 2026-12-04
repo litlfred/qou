@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T13:23:16Z">2026-08-24 13:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:39Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1220,16 +1220,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Generalises the <code>alpha_high_precision</code> finding (<code>qou-l1gv</code>) from one file to its
-class. Filed from PR #5622 (<code>qou-cds1</code>).</p>
+<p>Generalises the <code>alpha_high_precision</code> finding (<a href="../qou-l1gv/"><code>qou-l1gv</code></a>) from one file to its
+class. Filed from <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> (<a href="../qou-cds1/"><code>qou-cds1</code></a>).</p>
 <h2>The mechanism</h2>
-<p><code>hecke_core</code> / <code>pyhecke.gram</code> were migrated to convention D (<code>5046347e53</code>,
-<code>fcf09d2ff6</code>). Every file importing <code>z</code> from them therefore had its <code>z</code> change
+<p><code>hecke_core</code> / <code>pyhecke.gram</code> were migrated to convention D (<a href="https://github.com/litlfred/qou/commit/5046347e53"><code>5046347e53</code></a>,
+<a href="https://github.com/litlfred/qou/commit/fcf09d2ff6"><code>fcf09d2ff6</code></a>). Every file importing <code>z</code> from them therefore had its <code>z</code> change
 by <strong>+22.70 %</strong> with <strong>no edit to the file itself</strong> — a file-local <code>git diff</code>
 shows nothing. This is the import-cone drift class.</p>
 <p>Confirmed instance: <code>alpha_high_precision.py</code>'s α* moved <strong>+14.74 %</strong> while the
 producer sat at one unchanged commit, and the corpus still records the
-pre-migration value (<code>docs/canonicalization-review.md</code> α* ≈ 0.305807).</p>
+pre-migration value (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonicalization-review.md"><code>docs/canonicalization-review.md</code></a> α* ≈ 0.305807).</p>
 <p><strong>17 files import <code>z</code> from a D-migrated module.</strong> Inheriting D is <em>correct</em> —
 that is the ruling. The hazard is a <strong>hardcoded constant calibrated before the
 flip</strong>, which now silently disagrees with the compute around it. That is the
@@ -1267,7 +1267,7 @@ thirteen-blind-spellings problem in AGENTS.md, and it caught me on the first
 try here.</p>
 <h2>Next step</h2>
 <p>Per candidate: <code>git log</code> the constant's introducing commit, check whether it
-predates <code>5046347e53</code>, then run the producer and compare. Cheap for the three
+predates <a href="https://github.com/litlfred/qou/commit/5046347e53"><code>5046347e53</code></a>, then run the producer and compare. Cheap for the three
 real candidates. Do NOT mass-run all 17.</p>
 <h2>Candidates CONFIRMED pre-flip (dates, 2026-08-24)</h2>
 <pre><code>D migration landed          5046347e53   2026-08-16
@@ -1280,34 +1280,34 @@ both candidate constants    f9ad94d750   2026-08-01     (15 days earlier)
 them. That upgrades them from "suspected" to <strong>confirmed pre-flip</strong>; what is
 still unmeasured is how far each one now disagrees with its own compute, which
 needs the producer run.</p>
-<p><em><em>And <code>f9ad94d750</code> is the same commit that introduced <code>alpha_high_precision.py</code>
-and wrote α</em> ≈ 0.305807</em>* (<code>qou-l1gv</code>). So this is not three unrelated files —
+<p><em><em>And <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> is the same commit that introduced <code>alpha_high_precision.py</code>
+and wrote α</em> ≈ 0.305807</em>* (<a href="../qou-l1gv/"><code>qou-l1gv</code></a>). So this is not three unrelated files —
 it is <strong>one 2026-08-01 landing whose constants were all calibrated in convention
 C</strong>, with the 2026-08-16 migration moving the ground under the whole set. The
 one member already measured drifted <strong>+14.74 %</strong>.</p>
 <p>That sharpens the queue definition considerably: the candidate set is
-<em>constants introduced by <code>f9ad94d750</code> in files that import <code>z</code> from a
-D-migrated module</em>. Worth checking whether <code>f9ad94d750</code> touched other such
+<em>constants introduced by <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> in files that import <code>z</code> from a
+D-migrated module</em>. Worth checking whether <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> touched other such
 files beyond the three found by the literal scan — a constant can be
 C-calibrated without being a bare decimal literal (it may be built from an
 expression), which the literal detector cannot see. <strong>The 8-of-17 count is a
 floor, not a total.</strong></p>
 <h2>🛑 RETRACTION (same session): the "one 2026-08-01 landing" narrative is a SHALLOW-CLONE ARTIFACT</h2>
-<p>The note above says both candidate constants were "introduced by <code>f9ad94d750</code> on
+<p>The note above says both candidate constants were "introduced by <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> on
 2026-08-01", and infers <strong>"one landing whose constants were all calibrated in
 convention C"</strong>. That inference is <strong>withdrawn.</strong></p>
 <pre><code>$ git rev-parse --is-shallow-repository    ->  true
 $ git log --reverse | head -1              ->  f9ad94d750  2026-08-01
 $ git show --name-only f9ad94d750 | wc -l  ->  28348
 </code></pre>
-<p><code>f9ad94d750</code> is the <strong>shallow-clone boundary</strong> — the oldest commit this clone
+<p><a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> is the <strong>shallow-clone boundary</strong> — the oldest commit this clone
 has. A grafted root appears to add the entire tree, which is why it "touches"
 28,348 files and why <strong>all 17</strong> z-importers are in it. Co-occurrence there is
 evidence of nothing: everything is in it.</p>
-<p>Likewise <code>git log -S&#x3C;constant></code> terminating at <code>f9ad94d750</code> means only <em>"the
+<p>Likewise <code>git log -S&#x3C;constant></code> terminating at <a href="https://github.com/litlfred/qou/commit/f9ad94d750"><code>f9ad94d750</code></a> means only <em>"the
 constant is present at the clone boundary"</em> — not that it was authored there.</p>
 <p><strong>What survives, and it is the part that matters:</strong> the constants exist at
-2026-08-01 and the D migration (<code>5046347e53</code>) landed 2026-08-16, so they <strong>do</strong>
+2026-08-01 and the D migration (<a href="https://github.com/litlfred/qou/commit/5046347e53"><code>5046347e53</code></a>) landed 2026-08-16, so they <strong>do</strong>
 predate the flip. The candidates are still confirmed pre-flip. What is withdrawn
 is the stronger story that they form one deliberately co-calibrated set.</p>
 <p>This is the exact hazard AGENTS.md names — <em>"a sha can be missing merely because
@@ -1352,7 +1352,7 @@ that way by hand" and never looked at the 6-digit <code>0.998367</code> sitting 
 above it. Precision of the literal says nothing about whether the <em>quantity</em>
 moves with the convention.</p>
 <p><strong>Corroboration for <code>0.998367</code> being a trace, and that its convention was
-already doubted:</strong> it recurs across <code>computations/_deprecated/</code> as the λ=[3]
+already doubted:</strong> it recurs across <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> as the λ=[3]
 value for proton / neutron / ³He, and
 <code>_deprecated/probe_multi_term_tau_M_corrected.py:35</code> annotates the row
 <em>"(registry; convention TBD)"</em>. A prior agent flagged the convention question
@@ -1377,12 +1377,12 @@ whoever touches <code>prop:binding-scale-catalan</code>.</p>
 <p>This bean covers the <strong>code</strong> surface — files carrying constants calibrated
 before a C→D flip. There is a second flip of the same shape, and its damage is
 in <strong>durable prose</strong>, which nothing here scans.</p>
-<p><strong>The flip:</strong> <code>c1a3299434</code> (2026-08-16) — <em>"markov_peel: the docstring said
+<p><strong>The flip:</strong> <a href="https://github.com/litlfred/qou/commit/c1a3299434"><code>c1a3299434</code></a> (2026-08-16) — <em>"markov_peel: the docstring said
 convention C; the live path is D"</em>. Every number measured through
 <code>markov_peel.word_to_element</code> <strong>before</strong> that date is a convention-C
 measurement wearing no C label.</p>
 <p><strong>A confirmed instance, corrected today.</strong>
-<code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code> carried a
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-borromean-trace-convention-forcing.md"><code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code></a> carried a
 "Decisive test" table whose three figures were all pre-migration, and whose
 headline sentence <strong>inverted</strong>:</p>
 <table>
@@ -1433,10 +1433,10 @@ decide, and a doc that merely <em>mentions</em> the module is not contaminated.
 The cheap discriminator, worth building before any drain: the probe or
 snippet each doc cites is usually still in the tree and still runnable —
 re-run it and diff, which is exactly how the confirmed instance was caught.</p>
-<p>Found while answering <code>qou-hu1f</code>. Probe:
-<code>computations/probes/nf_vs_canonical_word_order_probe.py</code>.</p>
+<p>Found while answering <a href="../qou-hu1f/"><code>qou-hu1f</code></a>. Probe:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nf_vs_canonical_word_order_probe.py"><code>computations/probes/nf_vs_canonical_word_order_probe.py</code></a>.</p>
 <h2>2026-09-05 — the discriminator exists; the class is 15-19 % mechanically decidable, not 78 %</h2>
-<p><strong>Tool:</strong> <code>scripts/stale-audit-discriminator.py</code> (808 lines; modes <code>--reconcile</code>, <code>--json</code>, <code>--rerun N [--dry-run]</code>, <code>--rerun-doc</code>). <strong>Run from the repo root</strong> — it resolves <code>REPO</code> via <code>git rev-parse</code>.</p>
+<p><strong>Tool:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/stale-audit-discriminator.py"><code>scripts/stale-audit-discriminator.py</code></a> (808 lines; modes <code>--reconcile</code>, <code>--json</code>, <code>--rerun N [--dry-run]</code>, <code>--rerun-doc</code>). <strong>Run from the repo root</strong> — it resolves <code>REPO</code> via <code>git rev-parse</code>.</p>
 <h3>Counts: my 75 / 34 / 7 reproduce EXACTLY, and are narrower than the defect</h3>
 <p>Under this bean's own wording the counts are confirmed — 75 audits and 7 beans, reproduced to the number. The wider reading is legitimately larger, and the difference is definitional on three axes:</p>
 <table>
@@ -1467,8 +1467,8 @@ re-run it and diff, which is exactly how the confirmed instance was caught.</p>
 </tbody>
 </table>
 <ol>
-<li><strong><code>word_to_element</code> is the function <code>c1a3299434</code> actually migrated</strong> and this bean's regex omits it: 75 → 96.</li>
-<li><strong>Bean date basis.</strong> <code>updated_at</code> gives 7; <code>created_at</code> gives 19 — and a bean <em>authored</em> pre-migration is as exposed as any audit doc. <code>qou-3qrv</code> sits in exactly that gap.</li>
+<li><strong><code>word_to_element</code> is the function <a href="https://github.com/litlfred/qou/commit/c1a3299434"><code>c1a3299434</code></a> actually migrated</strong> and this bean's regex omits it: 75 → 96.</li>
+<li><strong>Bean date basis.</strong> <code>updated_at</code> gives 7; <code>created_at</code> gives 19 — and a bean <em>authored</em> pre-migration is as exposed as any audit doc. <a href="../qou-3qrv/"><code>qou-3qrv</code></a> sits in exactly that gap.</li>
 <li><strong>Glob depth.</strong> Top-level <code>docs/audits/*.md</code> misses ~27 files in subdirectories.</li>
 </ol>
 <p>Full scan (wide regex, rglob): <strong>80 candidates</strong> — 51 audits, 4 coordination, 25 beans.</p>
@@ -1494,15 +1494,15 @@ re-run it and diff, which is exactly how the confirmed instance was caught.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code></td>
-<td>corrected 2026-09-05 (#6712)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-borromean-trace-convention-forcing.md"><code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code></a></td>
+<td>corrected 2026-09-05 (<a href="https://github.com/litlfred/qou/issues/6712">#6712</a>)</td>
 </tr>
 <tr>
 <td><code>.beans/qou-3qrv</code> — said <em>"not staleness"</em>, now exactly inverted</td>
-<td>corrected 2026-09-05 (#6712)</td>
+<td>corrected 2026-09-05 (<a href="https://github.com/litlfred/qou/issues/6712">#6712</a>)</td>
 </tr>
 <tr>
-<td><code>docs/audits/2026-05-28-mu-p-tension-substrate-floor.md</code> L54-55</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-28-mu-p-tension-substrate-floor.md"><code>docs/audits/2026-05-28-mu-p-tension-substrate-floor.md</code></a> L54-55</td>
 <td><strong>corrected 2026-09-05 (this PR)</strong> — the outstanding one</td>
 </tr>
 </tbody>
@@ -1515,20 +1515,20 @@ re-run it and diff, which is exactly how the confirmed instance was caught.</p>
 <li><strong>The Greek-letter blind spot bit on the first run.</strong> The keyword gate was ASCII-only (<code>tr_M|trace|markov|hecke|braid</code>) and the confirmed table row is <code>| `(σ₀σ₁⁻¹)³` — true β_Bor | 0.998562… |</code>, matching none of them: <strong>1 of 3</strong> figures scored, <strong>3 of 3</strong> after adding Greek. Same class as the thirteen-blind-spellings problem.</li>
 <li><strong>A float64 smell in <code>probe3qrv.py</code> that is INERT — reporting the negative.</strong> Line 26 does <code>hn = float(h0)</code>. Measured rather than assumed, same word both ways: float64 <code>h</code> → <code>0.998562163836787265951213135147</code>; exact 50-dps <code>h</code> → <strong>byte-identical</strong>. The coefficient enters symbolically and the substitution carries the precision. Tested for the interleaved Borromean word only; the cast is worth removing on principle, but the 18 quoted digits are <strong>not</strong> contaminated by it.</li>
 </ul>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>8 files carrying constants CALIBRATED before <code>hecke_core.z</code> flipped C->D. A
 constant fitted under C and left in place is invisible to any detector that
 reads <code>z</code>, because the <code>z</code> is gone and only its consequence remains. Live,
-same class as <code>qou-46ab</code>.</p>
+same class as <a href="../qou-46ab/"><code>qou-46ab</code></a>.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <hr>
 <h2>2026-10-10 — verdict on the two top candidates: NEITHER is convention-calibrated. One carries a DIFFERENT live defect.</h2>
-<p>Re-audit of the C→D migration tracker (session epic <code>qou-am5t</code>). This bean named
+<p>Re-audit of the C→D migration tracker (session epic <a href="../qou-am5t/"><code>qou-am5t</code></a>). This bean named
 two constants as "likely calibrated, worth checking first". Both were run down.
 <strong>Neither is a convention issue, and this bean's own §141 table already said so
 for both</strong> — so the queue here is narrower than the 8-candidate list reads.</p>
 <h3><code>3.74446989</code> — NOT convention-calibrated, and the bean already prunes it</h3>
-<p><code>computations/sweeps/paper_six_term_isotope_sweep.py:1151</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py#L1151"><code>computations/sweeps/paper_six_term_isotope_sweep.py:1151</code></a>:</p>
 <pre><code class="language-python">ALPHA_BORROMEAN_MEV      = 3.74446989    # m_e · 8G  (`prop:binding-scale-catalan`)
 </code></pre>
 <p><code>m_e · 8G</code> carries <strong>no Markov parameter</strong> — neither <code>m_e</code> (CAL-1, a CODATA
@@ -1544,8 +1544,8 @@ m_e · 8G    = 3.7444596599416103248
 literal     = 3.74446989
 residual    = +2.73205 ppm   (literal HIGH)
 </code></pre>
-<p>That reproduces the figure in <code>qou-3nva</code> and in the QA sidecar
-<code>folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.qa.json</code>
+<p>That reproduces the figure in <a href="../qou-3nva/"><code>qou-3nva</code></a> and in the QA sidecar
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.qa.json"><code>folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.qa.json</code></a>
 (both report <code>3.744459660</code>) <strong>to every digit they publish</strong> — three independent
 measurements, one value.</p>
 <p><strong>What is new here: the two charitable readings are both excluded.</strong> A 2.7 ppm
@@ -1580,7 +1580,7 @@ choice: it is a transcription/arithmetic error in a hardcoded literal, which is
 the stronger claim and the one that makes it fixable rather than a convention
 question.</p>
 <p><strong>Not fixed here.</strong> It is one digit in a production sweep that feeds the
-six-term isotope table, it belongs to <code>qou-3nva</code>'s arc rather than to this
+six-term isotope table, it belongs to <a href="../qou-3nva/"><code>qou-3nva</code></a>'s arc rather than to this
 bean's, and per AGENTS.md §🟥 ASK THE OWNER a correction outside the two
 exemptions waits. Exemption 2 (<em>derived from the corpus</em>) arguably reaches it —
 the comment on the same line states the closed form the value violates, and a
@@ -1599,15 +1599,15 @@ closed form is stated for it in either file.</p>
 <h3>Net effect on this bean</h3>
 <p>Both named "check first" candidates are <strong>off</strong> the convention queue. This bean
 remains <code>todo</code> because the mechanism it documents is real and its remaining
-candidates are unmeasured — the <code>alpha_high_precision</code> instance (<code>qou-l1gv</code>,
+candidates are unmeasured — the <code>alpha_high_precision</code> instance (<a href="../qou-l1gv/"><code>qou-l1gv</code></a>,
 α* +14.74 % at one unchanged commit) is still the only <em>confirmed</em> member of the
 class, and the corpus still records the pre-migration α* ≈ 0.305807.</p>
 <p><strong>Why no detector can close this bean.</strong> A constant calibrated before the flip
 has no <code>z</code> left in it to evaluate, so the value-based audit
-(<code>scripts/convention-c-value-audit.py</code>) is structurally blind to it — it walks
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-value-audit.py"><code>scripts/convention-c-value-audit.py</code></a>) is structurally blind to it — it walks
 bindings and evaluates their RHS, and there is no RHS here, only a literal. The
-shape audit is blinder still. This is the same class as <code>qou-46ab</code> /
-<code>qou-u5z0</code>: <strong>a recorded NUMBER, not a binding.</strong> Closing it needs a per-constant
+shape audit is blinder still. This is the same class as <a href="../qou-46ab/"><code>qou-46ab</code></a> /
+<a href="../qou-u5z0/"><code>qou-u5z0</code></a>: <strong>a recorded NUMBER, not a binding.</strong> Closing it needs a per-constant
 derivation of what it <em>should</em> be, which is hand work, one constant at a time.</p>
 <p>Reproduce:</p>
 <pre><code class="language-sh">grep -rn "3.74446989" --include=*.py computations/
@@ -1615,16 +1615,16 @@ grep -rn "1.2999219630934102" --include=*.py . | grep -v _deprecated
 python3 -c "from mpmath import mp,mpf,catalan; mp.dps=30; me=mpf('0.51099895069'); \
   v=me*8*catalan; print(mp.nstr(v,20), mp.nstr((mpf('3.74446989')-v)/v*10**6,6))"
 </code></pre>
-<h2>Implementation &#x26; Witness Progress (PR #8273)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8273">PR #8273</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code>), PR: <code>litlfred/qou#8273</code></li>
+<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<a href="https://github.com/litlfred/qou/commit/f56a97d3d6ca66bf63033f62ab41236e038a488a"><code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8273"><code>litlfred/qou#8273</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py</code> -> <code>computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8273">#8273</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): 8-file hecke_core.z importer audit (docs/audits/2026-11-24-hecke-core-z-importer-audit-5pgl.md) and 3 regenerated 80-dps witnesses (allPassed: true) landed in PR #9331 (8eea176e093, 5ef57e59be9).</p>
+<p>Verified on origin/main (acb646cc6fe): 8-file hecke_core.z importer audit (docs/audits/2026-11-24-hecke-core-z-importer-audit-5pgl.md) and 3 regenerated 80-dps witnesses (allPassed: true) landed in <a href="https://github.com/litlfred/qou/pull/9331">PR #9331</a> (8eea176e093, 5ef57e59be9).</p>
 
 
 </section>

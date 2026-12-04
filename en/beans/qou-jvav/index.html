@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T17:11:30Z">2026-08-23 17:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:59Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1244,7 +1244,7 @@ visible rather than silent.</p>
 </code></pre>
 <p>Checked the two names that do resolve ambiguously
 (<code>canonical-mass-table-extended</code>, <code>m-p-borromean-verification-50dps</code>, each in
-<code>computations/</code> and <code>qou-mass/src/qou_mass/data/</code>): the copies are byte-identical,
+<code>computations/</code> and <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/data"><code>qou-mass/src/qou_mass/data/</code></a>): the copies are byte-identical,
 so the ambiguity is currently harmless.</p>
 <h2>2. NOT fixed — the remaining 330 are real, and have one dominant cause</h2>
 <p>242 of them are two upstreams that genuinely changed and whose consumers were never
@@ -1270,8 +1270,8 @@ appendix section — an author's call, not a side effect of fixing a crash.</p>
 passes <code>--strict</code>, so BOTH must reach zero:</p>
 <ul>
 <li>330 upstream drift records — mostly regenerating the 122 + 121 consumers above</li>
-<li>580 self-stale — the full qou-zymu backlog, still blocked on the stale
-<code>pyhecke_native</code> wheel (qou-nm6y) for any producer touching native code</li>
+<li>580 self-stale — the full <a href="../qou-zymu/">qou-zymu</a> backlog, still blocked on the stale
+<code>pyhecke_native</code> wheel (<a href="../qou-nm6y/">qou-nm6y</a>) for any producer touching native code</li>
 </ul>
 <p>Worth noting the tool's own comment: self-staleness is designed WARN-only
 "because self-staleness is widespread until adoption + regeneration catch up, and
@@ -1286,8 +1286,8 @@ that red-walls anyway.</p>
 </code></pre>
 <p>Verified with the discipline that earlier cost a commit: <strong>0 assertions flipped
 PASS -> FAIL, 0 witnesses collapsed</strong> across all 120.</p>
-<p>Self-staleness is unchanged at 580 — a separate axis, and the qou-zymu backlog.
-The vendor mirror went red on the regeneration (qou-mass ships 122 package-data
+<p>Self-staleness is unchanged at 580 — a separate axis, and the <a href="../qou-zymu/">qou-zymu</a> backlog.
+The vendor mirror went red on the regeneration (<a href="../qou-mass/">qou-mass</a> ships 122 package-data
 witnesses, these among them) and was re-synced.</p>
 <hr>
 <h2>Drift 92 -> 69: the q-pin consumers</h2>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T01:09:17Z">2026-08-25 01:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T10:49:18Z">2026-10-10 10:49 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Defect</h2>
-<p><code>scripts/convention-c-producer-migrate.py:58</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-migrate.py#L58"><code>scripts/convention-c-producer-migrate.py:58</code></a></p>
 <pre><code>DELIBERATE = re.compile(r"(_c\b|_C\b|C_|_c_|zc$|z_c)", re.I)
 </code></pre>
 <p>The <code>C_</code> alternative is compiled with <code>re.I</code>, so it matches the substring
-<code>c_</code> inside ordinary identifiers. <code>scripts/convention-c-triage.py</code> uses it
+<code>c_</code> inside ordinary identifiers. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-triage.py"><code>scripts/convention-c-triage.py</code></a> uses it
 (via <code>_file_has_c_reference</code>) to class a site B3 "deliberate comparison —
 leave it; it measures the excision", so a false positive tells an agent to
 skip a real defect.</p>
@@ -1254,44 +1254,44 @@ of this bean said 7 of 23; that undercounted by one.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/audits/weight_factor_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/weight_factor_audit.py"><code>computations/audits/weight_factor_audit.py</code></a></td>
 <td><code>__doc__</code>, <code>q_fac_n</code></td>
-<td>#5738</td>
+<td><a href="https://github.com/litlfred/qou/issues/5738">#5738</a></td>
 </tr>
 <tr>
-<td><code>computations/canonical_lepton_braid_words.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_lepton_braid_words.py"><code>computations/canonical_lepton_braid_words.py</code></a></td>
 <td><code>desc_tr_M</code></td>
-<td>#5738</td>
+<td><a href="https://github.com/litlfred/qou/issues/5738">#5738</a></td>
 </tr>
 <tr>
-<td><code>computations/habiro/habiro_exact_mass_endomorphism.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_exact_mass_endomorphism.py"><code>computations/habiro/habiro_exact_mass_endomorphism.py</code></a></td>
 <td><code>c_mp</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 <tr>
-<td><code>computations/probes/m_pi_hecke_prediction_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/m_pi_hecke_prediction_probe.py"><code>computations/probes/m_pi_hecke_prediction_probe.py</code></a></td>
 <td><code>c_Lminus</code>, <code>c_Lplus</code>, <code>c_e_minus</code>, <code>c_sigma1</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 <tr>
-<td><code>computations/probes/pentagon_multipair_borromean_h4_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pentagon_multipair_borromean_h4_probe.py"><code>computations/probes/pentagon_multipair_borromean_h4_probe.py</code></a></td>
 <td><code>c_4</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 <tr>
-<td><code>computations/probes/t6_tau_h5_embedding_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/t6_tau_h5_embedding_probe.py"><code>computations/probes/t6_tau_h5_embedding_probe.py</code></a></td>
 <td><code>qfac_3</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 <tr>
-<td><code>computations/t6_lepton_h3_3channel_convention.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/t6_lepton_h3_3channel_convention.py"><code>computations/t6_lepton_h3_3channel_convention.py</code></a></td>
 <td><code>qfac_3</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 <tr>
-<td><code>computations/t6_three_halves_factor_probes.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/t6_three_halves_factor_probes.py"><code>computations/t6_three_halves_factor_probes.py</code></a></td>
 <td><code>qfac_3</code></td>
-<td>#5739</td>
+<td><a href="https://github.com/litlfred/qou/issues/5739">#5739</a></td>
 </tr>
 </tbody>
 </table>
@@ -1303,17 +1303,17 @@ pervasive here. The other 16 B3s are sound -- audit <code>deliberate</code> flag
 real <code>z_C</code>/<code>pin_C</code>.</p>
 <p>Method, so the number is re-derivable: run <code>convention-c-triage.py</code>, take every
 file with a B3 verdict, and ask whether <code>DELIBERATE</code> still matches under a
-<strong>case-sensitive</strong> pattern. Six such files remain on PR #5738's branch, which
+<strong>case-sensitive</strong> pattern. Six such files remain on <a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a>'s branch, which
 has already migrated the two <code>c_</code>/<code>desc_</code> cases out of B3; 6 + 2 = 8 of 24.</p>
 <h2>Every one of the 8 was a real defect, and all 8 are now migrated</h2>
-<p>The verdict was wrong in all eight cases, not merely unreliable: #5738
-migrated the first two and #5739 the other six, in each case by <strong>reading the
+<p>The verdict was wrong in all eight cases, not merely unreliable: <a href="https://github.com/litlfred/qou/issues/5738">#5738</a>
+migrated the first two and <a href="https://github.com/litlfred/qou/issues/5739">#5739</a> the other six, in each case by <strong>reading the
 site rather than trusting the verdict</strong>. That is the practical lesson --
 B3 is advice, not a finding.</p>
 <h2>Confirmed true positive</h2>
 <p><code>weight_factor_audit.py</code> <code>check_C8</code> was classed B3 and is a genuine defect:
 it asserted <code>z_C</code> AS THE SPECIFICATION ("any consumer hardcoding a
-different value would be a bug"). Migrated on PR #5738 by reading the site
+different value would be a bug"). Migrated on <a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a> by reading the site
 rather than trusting the verdict. The <code>C8</code> is a check number, not convention C.</p>
 <h2>Fix</h2>
 <p>Do NOT simply anchor as <code>\bC_</code>: <code>_</code> is a word character, so <code>\bc_</code> still
@@ -1322,24 +1322,24 @@ alternatives want to be case-SENSITIVE — <code>z_C</code>, <code>pin_C</code>,
 capitalised by convention; the lowercase <code>c_</code> prefix is the ambiguous one.
 Split into a case-sensitive group for the C spellings, keep <code>re.I</code> only
 where safe. Re-run the triage and confirm the 16 genuine B3s are unchanged.</p>
-<h2>Not fixed on PR #5738</h2>
+<h2>Not fixed on <a href="https://github.com/litlfred/qou/pull/5738">PR #5738</a></h2>
 <p>Deliberately: shared tooling a sibling agent was running concurrently
 against the other half of the surface. Changing its verdicts mid-flight
 would have been worse than the false positives.</p>
 <h2>Consequence for the sibling drain -- resolved, recorded for the next reader</h2>
-<p>6 of the 8 were in PR #5739's scope and could have been left as "deliberate
-comparisons" on a verdict that does not hold. They were not: #5739 migrated
+<p>6 of the 8 were in <a href="https://github.com/litlfred/qou/pull/5739">PR #5739</a>'s scope and could have been left as "deliberate
+comparisons" on a verdict that does not hold. They were not: <a href="https://github.com/litlfred/qou/issues/5739">#5739</a> migrated
 all six. The risk this bean describes is therefore realised-and-survived
 rather than hypothetical -- which is the argument for fixing the regex before
 the next drain, when no one may check.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p><code>convention-c-triage.py</code>'s DELIBERATE regex compiles <code>C_</code> with <code>re.I</code> and so
 matches <code>c_</code> inside ordinary identifiers, over-blocking 8 of 24 B3 verdicts --
 a detector telling an agent to skip a real site. Live: a false DELIBERATE is
 the dangerous direction, and the value audit does not use this regex.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>🛑 2026-10-10: ALREADY FIXED — my own "LIVE" verdict six lines up is WRONG</h2>
-<p>Measured on <code>main</code> <code>ac111c1814</code>. <strong>The regex this bean is about does not exist
+<p>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>. <strong>The regex this bean is about does not exist
 any more</strong>, and has not since 2026-08-25. <code>convention-c-producer-migrate.py:58</code>
 — the line this bean names — is not a regex; line 66 reads</p>
 <pre><code>DELIBERATE = is_deliberate_c_name
@@ -1406,7 +1406,7 @@ not a primary source either"</em>. This one was my own, which is no better.</p>
 <p><strong>Status: closeable.</strong> The subject is a detector regex, not a conjecture, so
 13a does not hold it open. Closing.</p>
 <h2>Follow-up the same day: the triage output CONFIRMS the fix, and shows what the fix now misses</h2>
-<p>Ran <code>convention-c-triage.py --json</code> on <code>main</code> <code>ac111c1814</code> — <strong>133 records, 119
+<p>Ran <code>convention-c-triage.py --json</code> on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a> — <strong>133 records, 119
 <code>deliberate=True</code>, 14 <code>deliberate=False</code></strong> — specifically to check whether any
 surviving <code>deliberate</code> verdict still rests on a collision. <strong>None does.</strong> Every
 reason string now names the C-named target itself:</p>
@@ -1424,7 +1424,7 @@ docstring states it as <em>"the whole cost of the old regex was that 'this file
 references a C-named symbol' gave a reader no way to see the symbol was
 <code>__doc__</code>"</em>. Now it does.</p>
 <h3>🛑 And this corrects a claim of mine from earlier in the same session</h3>
-<p>I reported <code>computations/qbeta/qbeta_ck_cache.py:140</code> in chat as <em>"a live
+<p>I reported <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_cache.py#L140"><code>computations/qbeta/qbeta_ck_cache.py:140</code></a> in chat as <em>"a live
 production file NOT in the registry's blocked list"</em>, offered as the one
 genuinely-live residual in the shape audit's actionable set. <strong>That is wrong.</strong>
 Read the site:</p>
@@ -1438,7 +1438,7 @@ Read the site:</p>
 z = sqrt(q) / (1 + q)
 </code></pre>
 <p>The default D path <em>prints REFUSING TO RUN and exits 2</em>, and the whole site is
-adjudicated and <code>completed</code> under bean <code>qou-ckwt</code>, whose record states it:
+adjudicated and <code>completed</code> under bean <a href="../qou-ckwt/"><code>qou-ckwt</code></a>, whose record states it:
 <em>"C is reachable only via <code>--historical-convention-C</code>. The witness now records
 <code>"markov_convention": "C"</code> plus a note."</em> So the most alarming entry in the
 actionable list — the canonical <code>c_k</code> producer, the file AGENTS.md's own <code>c_k</code>

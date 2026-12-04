@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T18:18:52Z">2026-08-28 18:18 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Found 2026-08-28, by restoring the p/n rows (qou-7e1t option 3)</h2>
+<h2>Found 2026-08-28, by restoring the p/n rows (<a href="../qou-7e1t/">qou-7e1t</a> option 3)</h2>
 <p>The canonical mass table's <code>--method</code> default was <code>branching</code>, which is
 inapplicable for A &#x3C; 2, so p and n were dropped from every run. Putting them
 back immediately surfaced this.</p>
@@ -1230,7 +1230,7 @@ back immediately surfaced this.</p>
 <h2>Traced to a single commit</h2>
 <p><code>canonical_mass.py</code> itself has not changed since 2026-08-14, so this is import-
 cone drift, not a code edit. The facade reads
-<code>computations/m-p-substrate-identity-50dps.witness.json</code>, and that file was
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/m-p-substrate-identity-50dps.witness.json"><code>computations/m-p-substrate-identity-50dps.witness.json</code></a>, and that file was
 rewritten by</p>
 <pre><code>4f715fc970  2026-08-24  drain(tranche 1): 28 of 93 — and the population
                         rate is 30%, not the 45% I reported
@@ -1272,13 +1272,13 @@ since the <code>branching</code> default was introduced, so the artifact that wo
 shown a 501 ppb neutron did not contain a neutron. The projection
 <code>low-isotope-mass-table.witness.json</code> still carried a stale p/n pair from
 2026-08-15 — it was pointing at a canonical witness that no longer existed
-(that is this bean's sibling defect, qou-7e1t's "second, separate defect"), so
+(that is this bean's sibling defect, <a href="../qou-7e1t/">qou-7e1t</a>'s "second, separate defect"), so
 it displayed the OLD 0.88 ppb while main's facade returned 501.</p>
 <p>Two artifacts disagreed about a headline observable by 570x, and neither was
 wrong on its face: one had no neutron row at all, the other had a correct-
 looking row computed from a vanished source.</p>
 <h2>Next step</h2>
-<p>Read <code>4f715fc970</code>'s full diff and its bean, decide reading 1 vs 2, and either
+<p>Read <a href="https://github.com/litlfred/qou/commit/4f715fc970"><code>4f715fc970</code></a>'s full diff and its bean, decide reading 1 vs 2, and either
 restore the pre-drain value at the producer or record 501 ppb as the honest
 m_n and update the L2 dashboard note accordingly.</p>
 <hr>
@@ -1291,7 +1291,7 @@ answer is neither "the drain broke m_n" nor "the drain unmasked m_n".</p>
 m_n_MeV : REPRODUCES exactly   (939.5658930679811464936213)
 </code></pre>
 <p>So +501 ppb is what the code genuinely produces. Reading 1, in the sense of a
-corrupted write, is refuted. The drain commit <code>4f715fc970</code> re-ran the producer
+corrupted write, is refuted. The drain commit <a href="https://github.com/litlfred/qou/commit/4f715fc970"><code>4f715fc970</code></a> re-ran the producer
 and kept the result, which is what it says it did.</p>
 <h3>Fact 2 — I claimed the L2 dashboard was stale. It is NOT.</h3>
 <p>I found <code>per-observable-100x-status.witness.json</code> still reporting
@@ -1314,7 +1314,7 @@ one. (Note in passing: that comment's "2 ppm" matches neither the pre-drain
 0.00239 ppm nor the post-drain 0.501 ppm, so it is stale in its own right and
 worth a look, but it is a comment, not a computation.)</p>
 <h3>The live consequence, which IS mine</h3>
-<p>Restoring the p/n rows (qou-7e1t option 3) made
+<p>Restoring the p/n rows (<a href="../qou-7e1t/">qou-7e1t</a> option 3) made
 <code>canonical-mass-table-extended.witness.json</code> carry an <code>n</code> row sourced from
 <code>canonical_mass</code> -> <strong>501 ppb</strong>, while <code>per-observable-100x-status.witness.json</code>
 reports the same observable at <strong>0.9029 ppb</strong>. Two committed production
@@ -1323,7 +1323,7 @@ no note in either saying they use different routes.</p>
 <p>Before my change the mass table had no <code>n</code> row at all, so the disagreement was
 unstatable rather than absent.</p>
 <p>I am NOT proposing to drop the row again — the row's <code>tr_M</code> is legitimate, and
-its mass column is governed by the absolute-mass excision anyway (<code>qou-exam</code>:
+its mass column is governed by the absolute-mass excision anyway (<a href="../qou-exam/"><code>qou-exam</code></a>:
 absolute mass is not a claim, so <code>prediction_MeV</code> there is a rendering). But a
 reader diffing the two artifacts will see a contradiction and deserves a
 pointer.</p>
@@ -1335,12 +1335,12 @@ labelling change, not a physics one, and it is the whole of what is left here.</
 <p>The physics question — why the flavour-split identity sits 555x off the
 categorical route — is real but is not this bean's, and is not new: it predates
 the drain by however long the two routes have coexisted.</p>
-<h2>2026-09-08 — C4 of the programme audit (docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §2, §7.3): two m_n values are live on main — the facade witness m-p-substrate-identity-50dps (2026-08-29) carries Q_beta = 0.78280469 (+602 ppm, the N2 form at z_D) and m_n at +501 ppb, while per-observable-100x-status (2026-09-07) carries the c_k-cache Q_N2 (1279 ppb, convention C, z = 1 inadmissible) and m_n at 0.903 ppb / 176.7x — a factor ~550 apart, both Path C m_n = m_p + Q_beta + m_e. Owner decision 2026-09-08 (qou-99qc): epsilon := augmentation, base 0.8798906 MeV (+12.470 %). Both witnesses are therefore to be re-scored on the augmentation base and stamped with functional + frame; until then neither m_n is canonical. Not done in this session (producer re-run under D; ask-before-change).</h2>
+<h2>2026-09-08 — C4 of the programme audit (docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §2, §7.3): two m_n values are live on main — the facade witness m-p-substrate-identity-50dps (2026-08-29) carries Q_beta = 0.78280469 (+602 ppm, the N2 form at z_D) and m_n at +501 ppb, while per-observable-100x-status (2026-09-07) carries the c_k-cache Q_N2 (1279 ppb, convention C, z = 1 inadmissible) and m_n at 0.903 ppb / 176.7x — a factor ~550 apart, both Path C m_n = m_p + Q_beta + m_e. Owner decision 2026-09-08 (<a href="../qou-99qc/">qou-99qc</a>): epsilon := augmentation, base 0.8798906 MeV (+12.470 %). Both witnesses are therefore to be re-scored on the augmentation base and stamped with functional + frame; until then neither m_n is canonical. Not done in this session (producer re-run under D; ask-before-change).</h2>
 <h2>2026-09-14 — the closing entry names the SUPERSEDED base, and the 555x has reversed</h2>
-<p>Two corrections, both measured on <code>main</code> <code>17003000fe</code>. Nothing re-run, nothing
+<p>Two corrections, both measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/17003000fe"><code>17003000fe</code></a>. Nothing re-run, nothing
 regenerated.</p>
 <h3>1. 🛑 The 2026-09-08 entry records the owner's FIRST selection, not the ruling</h3>
-<p>It says: <em>'Owner decision 2026-09-08 (qou-99qc): epsilon := augmentation, base
+<p>It says: <em>'Owner decision 2026-09-08 (<a href="../qou-99qc/">qou-99qc</a>): epsilon := augmentation, base
 0.8798906 MeV (+12.470 %). Both witnesses are therefore to be re-scored on the
 augmentation base.'</em></p>
 <p><strong>The augmentation was superseded the same hour.</strong> AGENTS.md (line ~2310) records
@@ -1348,12 +1348,12 @@ the sequence verbatim:</p>
 <blockquote>
 <p>🟧 OWNER RULING 2026-09-08 (<strong>final</strong>, same day) — ε is the MARKOV TRACE AT
 <code>z_D = q³/(q²+1)</code>, i.e. option C … the owner first selected the augmentation on
-an option that carried the agent's recommendation; the same hour <code>13bb8243d8</code>
+an option that carried the agent's recommendation; the same hour <a href="https://github.com/litlfred/qou/commit/13bb8243d8"><code>13bb8243d8</code></a>
 showed the augmentation IS the Markov trace at <code>z = q</code>, so the choice is <em>which</em>
 Markov parameter, and under D7 the consistent point is <code>z_D</code> … <strong>the owner chose
 <code>z_D</code>.</strong></p>
 </blockquote>
-<p>Base <strong>0.4447004 MeV, −43.157 %</strong>, not 0.8798906 / +12.470 %. <code>qou-99qc</code> carries
+<p>Base <strong>0.4447004 MeV, −43.157 %</strong>, not 0.8798906 / +12.470 %. <a href="../qou-99qc/"><code>qou-99qc</code></a> carries
 both rows (lines 225-226).</p>
 <p><strong>This matters because the entry is an instruction.</strong> An agent acting on it would
 re-score both witnesses onto a base the owner did not choose. Corrected here;
@@ -1411,13 +1411,13 @@ it does.</li>
 </ul>
 <h3>Still open, unchanged</h3>
 <p>Re-scoring <code>m-p-substrate-identity-50dps</code> onto the ruled <code>z_D</code> base is
-<code>qou-99qc</code>'s arc and a producer re-run — gated, not done here. The labelling fix
+<a href="../qou-99qc/"><code>qou-99qc</code></a>'s arc and a producer re-run — gated, not done here. The labelling fix
 is still the whole of what is narrow.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> The route-labelling fix is in (<code>nucleon_prediction_route</code>), but its "~555x" wording is stale (now ~277×, reversed); correct the text at the producer. The remaining re-score of the substrate-identity witness onto z_D belongs to qou-99qc.</p>
-<p>Evidence: The narrow labelling fix landed: <code>computations/canonical_mass_table_extended.py:821</code> emits <code>nucleon_prediction_route</code>, and the witness <code>canonical-mass-table-extended.witness.json</code> carries it. But its text says "the two differ by ~555x", which is stale: now 501 ppb (subid, computedAt 2026-08-29, not re-scored) vs 1.389e5 ppb (dashboard), about 277×, reversed. The re-score of <code>m-p-substrate-identity-50dps</code> belongs to qou-99qc.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The route-labelling fix is in (<code>nucleon_prediction_route</code>), but its "~555x" wording is stale (now ~277×, reversed); correct the text at the producer. The remaining re-score of the substrate-identity witness onto z_D belongs to <a href="../qou-99qc/">qou-99qc</a>.</p>
+<p>Evidence: The narrow labelling fix landed: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass_table_extended.py#L821"><code>computations/canonical_mass_table_extended.py:821</code></a> emits <code>nucleon_prediction_route</code>, and the witness <code>canonical-mass-table-extended.witness.json</code> carries it. But its text says "the two differ by ~555x", which is stale: now 501 ppb (subid, computedAt 2026-08-29, not re-scored) vs 1.389e5 ppb (dashboard), about 277×, reversed. The re-score of <code>m-p-substrate-identity-50dps</code> belongs to <a href="../qou-99qc/">qou-99qc</a>.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <code>qou-1oif</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1oif/">S_n / Specht / SYT / RSK residuals (programme sp00 completed)</a> <a href="../qou-1oif/"><code>qou-1oif</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-03T00:33:16Z">2026-07-03 00:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T14:42:06Z">2026-11-28 14:42 UTC</time></td></tr>
     </tbody></table>
@@ -1220,28 +1220,28 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>OV brick-5 syt_all_connect_to_some — CLOSED sorry-free (PR #3935).
-FULL CHAIN MERGED: #3843 base tableau+bridge+swapCellsSYT+swap-symm; #3893 content_ne_of_succ (d!=0); #3904 d^2!=1 admissibility; #3910 REALIZATION adjacentSwapStep_swapCells; #3922 PermInversion measure kernel (invCount_mul_swap_lt + WF helpers).
-CLOSURE #3935 (open): JucysMurphy.lean permOf + permOf_swapCells + descent_ne_row/col + WF induction on invCount(permOf T) => syt_all_connect_to_some sorry-free. Reorg moved private tableauCellEquiv lemmas + realization above L889. lean-direct EXIT 0.
+<p>OV brick-5 syt_all_connect_to_some — CLOSED sorry-free (<a href="https://github.com/litlfred/qou/pull/3935">PR #3935</a>).
+FULL CHAIN MERGED: <a href="https://github.com/litlfred/qou/issues/3843">#3843</a> base tableau+bridge+swapCellsSYT+swap-symm; <a href="https://github.com/litlfred/qou/issues/3893">#3893</a> content_ne_of_succ (d!=0); <a href="https://github.com/litlfred/qou/issues/3904">#3904</a> d^2!=1 admissibility; <a href="https://github.com/litlfred/qou/issues/3910">#3910</a> REALIZATION adjacentSwapStep_swapCells; <a href="https://github.com/litlfred/qou/issues/3922">#3922</a> PermInversion measure kernel (invCount_mul_swap_lt + WF helpers).
+CLOSURE <a href="https://github.com/litlfred/qou/issues/3935">#3935</a> (open): JucysMurphy.lean permOf + permOf_swapCells + descent_ne_row/col + WF induction on invCount(permOf T) => syt_all_connect_to_some sorry-free. Reorg moved private tableauCellEquiv lemmas + realization above L889. lean-direct EXIT 0.
 Only remaining sorry in JucysMurphy: seminormalVector_base_exists (ceded to g_rho/chi_lambda thread, separate). Parent epic 08a2.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-18 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 91 Lean 4 + 80-dps Witness Formalization (PR #8487)</h2>
+<h2>Round 91 Lean 4 + 80-dps Witness Formalization (<a href="https://github.com/litlfred/qou/pull/8487">PR #8487</a>)</h2>
 <ul>
 <li>
 <p>Module: <code>QOU.Foundations.SeminormalInversionDescentBranchingBridgeHypothesisLinkStabilisationConjugationFourComponentOperFiltrationJointPeriodBraidSplit</code></p>
 </li>
 <li>
-<p>Commit 1 (code + probe): <code>ac300d2c8e5f49854ec28ab33d09e033225201c1</code></p>
+<p>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/ac300d2c8e5f49854ec28ab33d09e033225201c1"><code>ac300d2c8e5f49854ec28ab33d09e033225201c1</code></a></p>
 </li>
 <li>
-<p>Commit 2 (<code>.witness.json</code>): <code>e92637de21c829df89a2f80bfc1da64dc805a438</code></p>
+<p>Commit 2 (<code>.witness.json</code>): <a href="https://github.com/litlfred/qou/commit/e92637de21c829df89a2f80bfc1da64dc805a438"><code>e92637de21c829df89a2f80bfc1da64dc805a438</code></a></p>
 </li>
 <li>
 <p>PR: <a href="https://github.com/litlfred/qou/pull/8487">https://github.com/litlfred/qou/pull/8487</a></p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10034</code> (<code>claude/drain-8ed2-seminormal-jm-and-zsw6-20261128</code> @ <code>c89a5ca71897</code>) onto <code>origin/main</code> at <code>1a57e4453d616e131628dc4e4b83956b9973a2de</code> (<code>MISSING: 0</code>, <code>IntegralSeminormalJucysMurphy.lean</code> + <code>WedderburnCatalanBridge.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10034"><code>#10034</code></a> (<code>claude/drain-8ed2-seminormal-jm-and-zsw6-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/c89a5ca71897"><code>c89a5ca71897</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/1a57e4453d616e131628dc4e4b83956b9973a2de"><code>1a57e4453d616e131628dc4e4b83956b9973a2de</code></a> (<code>MISSING: 0</code>, <code>IntegralSeminormalJucysMurphy.lean</code> + <code>WedderburnCatalanBridge.lean</code>, <code>0 sorry</code>). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

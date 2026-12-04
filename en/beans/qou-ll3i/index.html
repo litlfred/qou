@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:46Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-05T15:37:04Z">2026-10-05 15:37 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>From the TOOLS migration analysis (2026-10-04), story T14. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.</p>
-<p>| T14 | <code>qou-mass</code> vendor drift → a declared Tool with <code>maintains</code>, plus a drift gate | the gate reports 12/164 today without regenerating anything | S | owner (§5.7) |</p>
+<p>| T14 | <a href="../qou-mass/"><code>qou-mass</code></a> vendor drift → a declared Tool with <code>maintains</code>, plus a drift gate | the gate reports 12/164 today without regenerating anything | S | owner (§5.7) |</p>
 <p>Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.</p>
-<p>Done 2026-10-05 (PR to follow). Gate <code>qou-mass-vendor-drift</code> (compute-QA, warn, Task_Staleness) runs <code>sync-qou-mass-vendor.py --check</code> and writes nothing; today: 7 drifted + 1 missing (<code>binding-canonical.witness.json</code>). Tool <code>qou-mass-vendor-sync</code> declares the <code>--apply</code> with <code>downstream</code> (output qou-mass/src/qou_mass/_internal), NOT <code>maintains</code> — schemas/tool.ts reserves maintains for published artefacts and _internal/ is not published. Running --apply (a regeneration) still waits on the owner (TOOLS §5.7). Also fixed: compute-qa recorded a non-zero warn/advisory gate as PASS; it now records WARN. Parity: no witness/.lean/folio/qou-mass diff.</p>
+<p>Done 2026-10-05 (PR to follow). Gate <code>qou-mass-vendor-drift</code> (compute-QA, warn, Task_Staleness) runs <code>sync-qou-mass-vendor.py --check</code> and writes nothing; today: 7 drifted + 1 missing (<code>binding-canonical.witness.json</code>). Tool <code>qou-mass-vendor-sync</code> declares the <code>--apply</code> with <code>downstream</code> (output <a href="../qou-mass/">qou-mass</a>/src/qou_mass/_internal), NOT <code>maintains</code> — schemas/tool.ts reserves maintains for published artefacts and _internal/ is not published. Running --apply (a regeneration) still waits on the owner (TOOLS §5.7). Also fixed: compute-qa recorded a non-zero warn/advisory gate as PASS; it now records WARN. Parity: no witness/.lean/folio/<a href="../qou-mass/">qou-mass</a> diff.</p>
 
 
 </section>

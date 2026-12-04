@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T06:02:19Z">2026-09-07 06:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:13Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The claim</h2>
-<p>The 2026-09-06 chi-cache regeneration (owner ruling "regen", bean <code>qou-92u9</code>,
-following the intra-ordering ruling <code>qou-hu1f</code>) covered <strong>8 of the 20</strong> chi
+<p>The 2026-09-06 chi-cache regeneration (owner ruling "regen", bean <a href="../qou-92u9/"><code>qou-92u9</code></a>,
+following the intra-ordering ruling <a href="../qou-hu1f/"><code>qou-hu1f</code></a>) covered <strong>8 of the 20</strong> chi
 caches on disk. The other <strong>12 are still on the superseded GROUPED word</strong>, and
 they are not a random 12 — they are <em>every</em> bar-image cache and <em>every</em> free
 cache:</p>
@@ -1291,13 +1291,13 @@ regenerated it becomes a real cross-validation rather than a straddle detector.<
 <p><code>_load_or_compute_chi</code>'s cache key is <strong><code>q</code> and <code>dps</code></strong>. Neither moved, so every
 cache reads valid and the producer returns it without recomputing. <strong>A braid-word
 change is invisible to the cache key by construction.</strong> That is the root cause,
-and it is separate from the field-name defect fixed in <code>qou-w8rv</code>.</p>
+and it is separate from the field-name defect fixed in <a href="../qou-w8rv/"><code>qou-w8rv</code></a>.</p>
 <p>Two consequences worth stating plainly:</p>
 <ol>
 <li><strong>Regenerating the 12 requires deleting them</strong> (or adding the word to the
 cache key). Re-running the producer alone is a no-op — verified: the
-<code>qou-w8rv</code> probe measures 16/16 cache hits with zero recomputes.</li>
-<li><strong>The <code>qou-w8rv</code> fix is what makes that safe.</strong> Before it, running
+<a href="../qou-w8rv/"><code>qou-w8rv</code></a> probe measures 16/16 cache hits with zero recomputes.</li>
+<li><strong>The <a href="../qou-w8rv/"><code>qou-w8rv</code></a> fix is what makes that safe.</strong> Before it, running
 <code>bar_pairing_binding_observable.py</code> silently recomputed and overwrote the
 four canonical at-q0 atom caches with a different schema. Deleting the free
 caches and re-running would have destroyed the regenerated atom caches in the
@@ -1361,7 +1361,7 @@ caches — the four plain and the four <code>-colour-weighted</code> — now car
 <code>computedAt 2026-09-07</code>.</p>
 <p><strong>Safety invariant verified, not assumed.</strong> All 12 at-q0 caches are
 <strong>byte-identical</strong> to a pre-run snapshot (<code>cmp</code>), so this producer touched
-exactly the eight files it owns. That is the property <code>qou-w8rv</code> was fixed to
+exactly the eight files it owns. That is the property <a href="../qou-w8rv/"><code>qou-w8rv</code></a> was fixed to
 guarantee, checked rather than trusted.</p>
 <p><strong>How far they moved</strong>, per-partition character, old against new:</p>
 <table>
@@ -1427,7 +1427,7 @@ producer against the new word, which I did not do.</p>
 <p>The <strong>free</strong> caches (<code>chi-*-free-*</code>, 8 files, 2026-07-19 or unstamped). Their
 producer is <code>bar_pairing_binding_observable.py</code>, whose cache key is <code>q</code> and
 <code>dps</code> — so re-running is a <strong>no-op</strong> and they must be deleted first. That is now
-safe (the <code>qou-w8rv</code> ownership refusal protects the at-q0 atom caches), but it
+safe (the <a href="../qou-w8rv/"><code>qou-w8rv</code></a> ownership refusal protects the at-q0 atom caches), but it
 was not attempted in this pass.</p>
 <h2>Q3 RESOLVED 2026-09-07 — provenance investigated, then re-pinned</h2>
 <p>Owner disposition: investigate provenance first, then re-derive and re-pin.
@@ -1508,7 +1508,7 @@ derivation behind it</strong>.</p>
 and ⁴He caches were regenerated, so their inputs did move. Why 𝒜 is stable for
 A ≤ 4 and not for A ≥ 5 is <strong>unmeasured</strong>.</p>
 <ul>
-<li><strong>Round 97 (<code>litlfred/qou#8432</code>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <code>e883e42fdde30a6d22e385b72041c6f52899312f</code>, Commit 2 <code>56d66b28962228fdc58ad152218bdd3754f7c059</code>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
+<li><strong>Round 97 (<a href="https://github.com/litlfred/qou/issues/8432"><code>litlfred/qou#8432</code></a>)</strong>: Advanced in <code>feat/round97-monotone-multbound-ncpart-nonuniform-onebody-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/e883e42fdde30a6d22e385b72041c6f52899312f"><code>e883e42fdde30a6d22e385b72041c6f52899312f</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/56d66b28962228fdc58ad152218bdd3754f7c059"><code>56d66b28962228fdc58ad152218bdd3754f7c059</code></a>, probe sha256 <code>e41a92695f7287bc24947a7f23e2cb1aff6e02fcb3b0e34fb76f50f0c076b259</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

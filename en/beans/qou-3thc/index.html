@@ -1218,16 +1218,16 @@ details.bb-more > .bb-log-list {
 <h2>Why now</h2>
 <p><code>PivotalCategory.lean</code> §"What is still not proved" says, verbatim: <em>"Sphericality — that the left
 and right quantum dimensions agree — is a separate condition and is not touched here. A pivotal
-structure does not imply it."</em> That is the last named open item of the <code>qou-djk4</code> arc; <code>qou-djk4</code>
-itself is closed (its three follow-on items were each measured to need no work) and <code>qou-l64i</code>
-(multiplicativity) merged on 2026-08-30 as <code>fba34039f2</code>.</p>
+structure does not imply it."</em> That is the last named open item of the <a href="../qou-djk4/"><code>qou-djk4</code></a> arc; <a href="../qou-djk4/"><code>qou-djk4</code></a>
+itself is closed (its three follow-on items were each measured to need no work) and <a href="../qou-l64i/"><code>qou-l64i</code></a>
+(multiplicativity) merged on 2026-08-30 as <a href="https://github.com/litlfred/qou/commit/fba34039f2"><code>fba34039f2</code></a>.</p>
 <h2>Corpus-grep (before declaring open)</h2>
 <ul>
 <li><code>content/**/*.lean</code> — <strong>no</strong> <code>SphericalCategory</code> class, <strong>no</strong> <code>sphericalOf*</code> instance,
 <strong>no</strong> <code>qDimLeft</code>/<code>qDimRight</code> defined from a pivotor. The single hit for <code>class Spherical</code> is
 <code>KeystonePivotalSpherical.lean:166</code>, which is <code>SphericalStructure</code> — a <em>different</em> object: it is
 stated over the <strong>twistless braided</strong> closure and its <code>leftQDim_eq</code> is an <strong>asserted
-hypothesis</strong>, not a derived condition (that is the finding <code>qou-djk4</code> recorded).</li>
+hypothesis</strong>, not a derived condition (that is the finding <a href="../qou-djk4/"><code>qou-djk4</code></a> recorded).</li>
 <li><code>docs/</code>, <code>.beans/</code> — no hit for <code>SphericalCategory</code>.</li>
 <li>So this is open in the corpus. It is <strong>not</strong> open in the literature: sphericality of a ribbon
 category is classical (Barrett–Westbury). What is missing is the Lean.</li>
@@ -1251,11 +1251,11 @@ class SphericalCategory (C : Type*) [Category C] [MonoidalCategory C] [RightRigi
 <code>drinfeldIso</code> is the <code>rightDualIso</code> comparing <code>X</code> and <code>Xᘁᘁ</code> as duals of <code>Xᘁ</code>, the first via
 <code>BraidedCategory.exactPairing_swap</code>. So the expectation is</p>
 <p><code>qDimRight X = qDimTwistedWith X (Xᘁ)</code> and <code>qDimLeft X = qDimTwistedLeftWith X (Xᘁ)</code>,</p>
-<p>after which <code>qDimTwistedLeftWith_eq</code> (landed in #5866) closes the instance in one line. The
+<p>after which <code>qDimTwistedLeftWith_eq</code> (landed in <a href="https://github.com/litlfred/qou/issues/5866">#5866</a>) closes the instance in one line. The
 <code>rightDualIso</code>-against-<code>ε</code> step should be <code>rightDualIso_hom_unique</code>.</p>
-<p><strong>This is a prediction and must be measured, not assumed.</strong> In <code>qou-l64i</code> my predictions about
+<p><strong>This is a prediction and must be measured, not assumed.</strong> In <a href="../qou-l64i/"><code>qou-l64i</code></a> my predictions about
 which rewrite would fire were wrong essentially every time while the measurements all held; and in
-<code>qou-djk4</code> two rows of a summary table I wrote were wrong about facts the corpus already had. If
+<a href="../qou-djk4/"><code>qou-djk4</code></a> two rows of a summary table I wrote were wrong about facts the corpus already had. If
 the bridge does not go through, the honest outcome is the two definitions plus a stated gap — not
 a weakened class.</p>
 <h2>Watch for</h2>
@@ -1264,10 +1264,10 @@ a weakened class.</p>
 thing to be proved is fine as a <em>class</em> (that is what a condition is), but <code>sphericalOfRibbon</code>
 must <strong>derive</strong> it. An instance that assumes it is the §3b-cond non-degeneracy failure.</li>
 <li><code>qDimLeft</code>/<code>qDimRight</code> must not be definitionally equal, or the class is vacuous. Check with
-<code>rfl</code> being <strong>rejected</strong>, as <code>qou-djk4</code> did for <code>qDimTwistedLeftWith</code>.</li>
+<code>rfl</code> being <strong>rejected</strong>, as <a href="../qou-djk4/"><code>qou-djk4</code></a> did for <code>qDimTwistedLeftWith</code>.</li>
 </ul>
 <h2>CLOSED 2026-08-30 — all of it proved, sorry-free</h2>
-<p>Commit <code>eb94a71fce</code> on <code>claude/spherical-category-ribbon-2026-08-30</code>, PR #6117.
+<p>Commit <a href="https://github.com/litlfred/qou/commit/eb94a71fce"><code>eb94a71fce</code></a> on <code>claude/spherical-category-ribbon-2026-08-30</code>, <a href="https://github.com/litlfred/qou/pull/6117">PR #6117</a>.
 New module <code>QOU/MathlibExt/SphericalCategory.lean</code>, registered in <code>QOU.lean</code>.</p>
 <p><code>qDimPivotalRight</code>, <code>qDimPivotalLeft</code>, <code>SphericalCategory</code>, both bridges, and
 <code>sphericalOfRibbon</code> — every ribbon right-rigid category is spherical. The instance
@@ -1291,9 +1291,9 @@ were tried; only the second works.</p>
 <h3>Measured, not assumed</h3>
 <ul>
 <li><strong>Non-vacuity.</strong> <code>qDimPivotalLeft X = qDimPivotalRight X := rfl</code> is <strong>rejected</strong> by the
-elaborator, so the class field relates two genuinely distinct morphisms. Same check <code>qou-djk4</code>
+elaborator, so the class field relates two genuinely distinct morphisms. Same check <a href="../qou-djk4/"><code>qou-djk4</code></a>
 applied to <code>qDimTwistedLeftWith</code>.</li>
-<li><strong>The <code>qou-l64i</code> lesson transferred.</strong> Two rewrites failed against goals they visibly matched;
+<li><strong>The <a href="../qou-l64i/"><code>qou-l64i</code></a> lesson transferred.</strong> Two rewrites failed against goals they visibly matched;
 both were fixed by restating the helper in <strong>reassoc form with a trailing <code>k</code></strong> (<code>hnat</code>), the
 same shape that unlocked the monodromy proof. A third failure was an over-eager <code>congr 2</code> that
 produced an object-equality goal <code>Xᘁ ⊗ X = X ⊗ Xᘁ</code>; replacing it with a named rewrite fixed it.</li>
@@ -1306,7 +1306,7 @@ and the section variable are <em>different</em> instances and the final <code>ex
 <li><code>lean</code>-direct exit 0, no warnings, on the new module and on the edited <code>PivotalCategory.lean</code>.</li>
 <li><code>#print axioms</code> on <code>coev_comp_rightDualIso</code>, both bridges and <code>sphericalOfRibbon</code>:
 <code>[propext, Classical.choice, Quot.sound]</code> — <strong>no <code>sorryAx</code></strong>.</li>
-<li><code>scripts/check-sidecars.sh</code> clean; no §7c flags (generic over <code>C</code>, no <code>ℝ</code>).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> clean; no §7c flags (generic over <code>C</code>, no <code>ℝ</code>).</li>
 </ul>
 <h3>Left deliberately undone</h3>
 <ul>
@@ -1315,7 +1315,7 @@ in the new file instead, because that module is imported transitively by everyth
 uses, so adding it there invalidates each of their oleans and a <code>lake build</code> on a restored tree
 is the documented way to destroy the cache. Docstring records the intended home.</li>
 <li><code>BraidKnot.SphericalStructure</code> is untouched, and should stay: it is the right object where no
-twist is available, and <code>qou-djk4</code> established it is not derivable from ribbon at any twist.</li>
+twist is available, and <a href="../qou-djk4/"><code>qou-djk4</code></a> established it is not derivable from ribbon at any twist.</li>
 </ul>
 
 

@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-27T14:57:31Z">2026-07-27 14:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:09Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Verdict note (2026-08-01, PR #4521)</h2>
+<h2>Verdict note (2026-08-01, <a href="https://github.com/litlfred/qou/pull/4521">PR #4521</a>)</h2>
 <p>Branch <code>claude/stokes3-identification-aomega-2026-08-01</code>. Resurgent large-order route — HONEST SPLIT result:</p>
 <ul>
 <li><strong>ACTION = Vol(4₁)/π CONFIRMED.</strong> 12-order κ-tower (dps 300, two-ladder trust gate; κ₁–κ₄ = exact closed forms to 40+ digits). Ratio-slope A=0.6557, Aitken A_n→0.6443 vs Vol/π=0.6461 (~0.3%). Single REAL positive Borel singularity, monotone A_n (0.55→0.64), real Borel–Padé poles → <strong>refutes</strong> the 6-order 2026-07-07 conjugate-pair reading (scope-a re-scope of "action complex/preliminary").</li>
@@ -1237,14 +1237,14 @@ details.bb-more > .bb-log-list {
 <p>NOT marking completed (owner-only per AGENTS §4a).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-01 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: EVIDENCE-UNRELIABLE.</strong> The action ≈ Vol/π comes from a 12-term numeric fit, not a proof. The amplitude test is inconclusive. The magnitude test is a linear ansatz on convention-C empirical anchors. Redo in convention D with an exponential (bridge-equation) form, or retire it.</p>
 <p>Evidence: The large-order fit re-run reproduces the witness: A_ratio 0.6557, Aitken 0.6443 vs Vol/π 0.6461, 2πP ≈ 0.995. This is 12 orders, and the <code>kappa</code> field is stored as ~16-digit floats despite the "54-digit" claim. The amplitude "≠3" is normalization-dependent, so it does not decide the bean. The magnitude half (<code>qbeta_stokes3_magnitude_identification_probe.py</code>) re-ran with exit 0 and the same verdict (inconsistent Im u). It uses the linear S = 3·Im𝔙 ansatz that dtd3 rejects, empirical CODATA anchors, and <code>c3_target_at</code> in convention C. The muon S in its docstring (0.00968298) ≠ the witness (0.0100229).</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h3>Progress (Round 74 — PR litlfred/qou#8322)</h3>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h3>Progress (Round 74 — PR <a href="https://github.com/litlfred/qou/issues/8322">litlfred/qou#8322</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8322</code> (<code>feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1</code>, Commit 1 <code>82ec77a3b69cc6d79a85c01e64b63d422fa51c45</code>, Head <code>d13ffedea3175ba61da12a5b2abf5cf08d471608</code>, <code>scriptHash: 79ed375a0246</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8322"><code>litlfred/qou#8322</code></a> (<code>feat/round74-kashaev-stokes3-stokesamp-ohtsukinz-pauli-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/82ec77a3b69cc6d79a85c01e64b63d422fa51c45"><code>82ec77a3b69cc6d79a85c01e64b63d422fa51c45</code></a>, Head <a href="https://github.com/litlfred/qou/commit/d13ffedea3175ba61da12a5b2abf5cf08d471608"><code>d13ffedea3175ba61da12a5b2abf5cf08d471608</code></a>, <code>scriptHash: 79ed375a0246</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

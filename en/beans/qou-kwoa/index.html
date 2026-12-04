@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-0y6h, split out on owner instruction 2026-09-02 because that
+<p>Successor to <a href="../qou-0y6h/">qou-0y6h</a>, split out on owner instruction 2026-09-02 because that
 bean's title reads as though a lemma is missing when the remainder is a
-book-length development. qou-0y6h is CLOSED at what is proved; this carries the
+book-length development. <a href="../qou-0y6h/">qou-0y6h</a> is CLOSED at what is proved; this carries the
 rest.</p>
 <h2>The single deliverable</h2>
 <p>det (QOU.Hecke.TwBasis.twGram K q n) != 0  for n >= 2, in Lean.</p>
@@ -1239,7 +1239,7 @@ as prod_lambda d_lambda^(d_lambda^2) — computations/hecke/
 tw_gram_determinant_probe.py, n=3 verified as a POLYNOMIAL IDENTITY (degree
 bound 216, candidate 122, 298 points).</li>
 <li>THE CHARACTERS, SYMBOLICALLY, AT GENERAL n. This is the part that makes this
-bean tractable and it is easy to miss: qou-avt2 (in-progress, Halverson-Ram /
+bean tractable and it is easy to miss: <a href="../qou-avt2/">qou-avt2</a> (in-progress, Halverson-Ram /
 Jing-Liu) put exact symbolic chi_lambda into
 computations/hecke/hecke_characters.chi_lambda_braid(precision='symbolic_q').</li>
 </ul>
@@ -1294,8 +1294,8 @@ instance; both obligations that docs/audits/
 schurElement equalling the algebra-theoretic one, and GP 7.2.6 proper) remain
 open.</p>
 <h2>Coordinate</h2>
-<p>qou-avt2 (in-progress) is the mathematical supplier — cite it, do not duplicate
-it. qou-mtx9 records that the GP reduction is the compute bottleneck and scales
+<p><a href="../qou-avt2/">qou-avt2</a> (in-progress) is the mathematical supplier — cite it, do not duplicate
+it. <a href="../qou-mtx9/">qou-mtx9</a> records that the GP reduction is the compute bottleneck and scales
 with WORD LENGTH, with a batched entry point (chi_lambdas_via_gp) unused in 9
 producers; relevant if this bean's verification ever needs characters in bulk.</p>
 <h2>Claimed 2026-09-02 by branch claude/p-neq-np-gaps-n8dxxl</h2>
@@ -1337,7 +1337,7 @@ while q = 0 is degenerate. Hence a theorem taking 1 &#x3C; q.</p>
 <h3>What is NOT superseded — the bean stays open for this</h3>
 <ul>
 <li>CARRIER. This is QOU.SchurWeyl.Hecke R q q^-1 n, NOT QOU.Hecke.IwahoriHecke
-K q n. Different RingQuots of different relations; bridging them is qou-img9.
+K q n. Different RingQuots of different relations; bridging them is <a href="../qou-img9/">qou-img9</a>.
 The T_w route remains the only one that reaches IwahoriHecke itself, so
 twGram is NOT retired.</li>
 <li>FIELD. R only. The genericity hypotheses are exactly right over the reals
@@ -1358,7 +1358,7 @@ shell expand backticks as command substitution. Backticked identifiers were
 executed ("proof_wanted: command not found") and their text was DELETED from
 the bean, silently truncating the rest of the append. Pass long bodies through
 a file, or single-quote the argument.</p>
-<h2>2026-09-03 — the CARRIER item is now CLOSED (qou-img9 / PR follow-on)</h2>
+<h2>2026-09-03 — the CARRIER item is now CLOSED (<a href="../qou-img9/">qou-img9</a> / PR follow-on)</h2>
 <p>One of this bean's three remaining items is done. QOU/SchurWeyl/HeckeCarrierEquiv.lean:</p>
 <p>isSemisimpleRing_iwahoriHecke : 1 &#x3C; Q -> IsSemisimpleRing (QOU.Hecke.IwahoriHecke R Q n)</p>
 <p>at EVERY rank, sorry-free. That is the T_w / twGram carrier, which this bean recorded as
@@ -1376,10 +1376,10 @@ any Field, so the restriction is upstream, not here.</li>
 <li>det(twGram) AT RANK >= 2 ITSELF. Still Mathlib-scale, still open, and still worth doing
 for the DETERMINANT VALUE — but no longer for the semisimplicity conclusion, which now
 has two independent routes to it. tr(L_{T_u}) is not combinatorial (refuted with an S_5
-witness, #6417); the closed form is Geck-Pfeiffer.</li>
+witness, <a href="https://github.com/litlfred/qou/issues/6417">#6417</a>); the closed form is Geck-Pfeiffer.</li>
 </ul>
 <h3>Note for whoever reads twGram next</h3>
-<p>isSemisimpleRing_rank_one (#6134) proves semisimplicity of IwahoriHecke at n = 1 over ANY
+<p>isSemisimpleRing_rank_one (<a href="https://github.com/litlfred/qou/issues/6134">#6134</a>) proves semisimplicity of IwahoriHecke at n = 1 over ANY
 field with 1 + q != 0, via the determinant. isSemisimpleRing_iwahoriHecke proves it at
 EVERY n over R with Q > 1, via Wedderburn. Neither subsumes the other: one is general in
 the field, the other general in the rank.</p>
@@ -1402,11 +1402,11 @@ hypothesis</strong>, which is what <code>QOU/SchurWeyl/GenericParameter.lean</co
 implies it, so generalising the cone strengthens no hypothesis.</p>
 <p><strong>Remaining cost, measured: 13 files, 248 occurrences of <code>ℝ</code>.</strong>  A tranche, not
 an idle-pass step.  Tracked with the rest of the general-field work on
-<code>qou-j377</code>, whose own headline ("<code>q</code> generic, not a root of unity") turns out to
+<a href="../qou-j377/"><code>qou-j377</code></a>, whose own headline ("<code>q</code> generic, not a root of unity") turns out to
 name exactly this; that bean's blocker list was stale — it cited SW-5 and SW-3,
 both of which have landed.</p>
 <h2>2026-09-03 — NON-VANISHING IS DONE. The remaining scope is the VALUE only.</h2>
-<p>Landed on claude/p-neq-np-gaps-n8dxxl, PR #6517 (commits c6986748f3, 6154eac0e7,
+<p>Landed on claude/p-neq-np-gaps-n8dxxl, <a href="https://github.com/litlfred/qou/pull/6517">PR #6517</a> (commits c6986748f3, 6154eac0e7,
 3b39d577a9). All sorry-free, [propext, Classical.choice, Quot.sound].</p>
 <pre><code>twGram_det_ne_zero {K} [Field K] [CharZero K] (q : K)
     (hq0 : q != 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : N) :
@@ -1416,11 +1416,11 @@ both of which have landed.</p>
 <h3>The bean's framing was right and its route was not the only one</h3>
 <p>This bean says the deliverable is det != 0 for n >= 2 and lists what is supplied so it
 is not re-derived: the basis, the multiplication table, the generator trace, the
-rank-one case, the target VALUES at n=1,2,3, and the symbolic characters from qou-avt2.
+rank-one case, the target VALUES at n=1,2,3, and the symbolic characters from <a href="../qou-avt2/">qou-avt2</a>.
 Every one of those is aimed at COMPUTING the determinant, because Geck-Pfeiffer 7.2.6
 is how one normally gets non-vanishing.</p>
 <p>None of it was needed. Semisimplicity is proved independently via heckeWedderburn
-(#6437, #6486, and Part 1 of #6517), which owes the Gram determinant nothing, so the
+(<a href="https://github.com/litlfred/qou/issues/6437">#6437</a>, <a href="https://github.com/litlfred/qou/issues/6486">#6486</a>, and Part 1 of <a href="https://github.com/litlfred/qou/issues/6517">#6517</a>), which owes the Gram determinant nothing, so the
 implication can be run BACKWARDS: semisimple => regular trace form nondegenerate =>
 det != 0 in every basis. The missing piece was the converse of the Gram criterion,
 which is three short lemmas.</p>
@@ -1455,19 +1455,19 @@ hypothesis, two entirely different routes. Kept as a regression.</p>
 <p>On Matrix (Fin d) (Fin d) K the regular trace is d * the ordinary matrix trace (left
 multiplication acts on d copies of the column space), so the form degenerates EXACTLY
 when d = 0 in K. At char p | d_lambda the Gram determinant of a genuinely semisimple
-algebra really does vanish. The [CharZero K] carried down from #6486 is spent here.</p>
+algebra really does vanish. The [CharZero K] carried down from <a href="https://github.com/litlfred/qou/issues/6486">#6486</a> is spent here.</p>
 <h3>STILL OPEN — do not close this bean on the above</h3>
 <ol>
 <li>
 <p>THE VALUE. det(Gram) = prod_lambda (Schur_lambda)^(f^lambda) is untouched, and it
 is still the book-length development this bean was split out to carry. Everything
-the bean lists as supplied (qou-avt2's symbolic characters especially) is still the
+the bean lists as supplied (<a href="../qou-avt2/">qou-avt2</a>'s symbolic characters especially) is still the
 right material for it. A consumer needing the Schur-element product gets nothing
-from #6517.</p>
+from <a href="https://github.com/litlfred/qou/issues/6517">#6517</a>.</p>
 </li>
 <li>
 <p>THE SQUARE ROOT. The statement is at Q = q^2, the same caveat as
-isSemisimpleRing_iwahoriHecke_sq (qou-j377) and for the same reason:
+isSemisimpleRing_iwahoriHecke_sq (<a href="../qou-j377/">qou-j377</a>) and for the same reason:
 skeinIwahoriEquiv relates the skein algebra at q to the Iwahori carrier at q^2, and
 a general field need not contain a root. Removing it needs BASE CHANGE of
 IwahoriHecke along a field extension. Note the hypothesis would survive that move
@@ -1553,7 +1553,7 @@ that is present, loadable and WRONG.  Proved by CONTENT, not timestamps:</p>
   | grep -c NotRootOfUnity        ->  0
 </code></pre>
 <p>while the source defines heckeWedderburn with exactly that hypothesis.  The cache still held
-the pre-#6486 R-only signature, and a builder that skipped on existence typechecked new code
+the pre-<a href="https://github.com/litlfred/qou/issues/6486">#6486</a> R-only signature, and a builder that skipped on existence typechecked new code
 against it, reporting the new code's own hypotheses as unknown identifiers.</p>
 <h3>CAVEAT ON MY OWN MEASUREMENT — do not quote "21 stale oleans"</h3>
 <p>A first pass counted 21 by comparing mtimes.  <code>git checkout</code> sets source mtimes to checkout
@@ -1572,7 +1572,7 @@ bean's work.  Anyone who wants it must not key on mtime.</p>
 dependency oleans it loads.  Rebuild the cone from source before trusting a green on any
 module whose dependencies this branch or a recent merge touched.</p>
 <h2>2026-09-04 — the VALUE: two steps landed, and the next one is a NAMED Mathlib gap</h2>
-<p>Branch claude/p-neq-np-gaps-n8dxxl, PR #6552 (commits d978d1b6df, e6993c2692).
+<p>Branch claude/p-neq-np-gaps-n8dxxl, <a href="https://github.com/litlfred/qou/pull/6552">PR #6552</a> (commits d978d1b6df, e6993c2692).
 Sorry-free, [propext, Classical.choice, Quot.sound].</p>
 <h3>Corpus-grep re-priced this item DOWNWARD before anything was written</h3>
 <p>QOU/MathlibExt/WenzlSchurElement.lean (597 lines) ALREADY formalises the concrete Schur
@@ -1585,7 +1585,7 @@ content/.../information-theory/qou-p-neq-np.md rather than a derived result.</p>
 <p>QOU/MathlibExt/RegTraceMatrix.lean</p>
 <p>regTraceForm_matrix        regTraceForm K (Matrix i i K) x y = (card i) * (x*y).trace.
 The SHARP form; regTraceForm_one_one was only the diagonal.
-Short because trace_piDiag (#6517) applies directly: lmul M
+Short because trace_piDiag (<a href="https://github.com/litlfred/qou/issues/6517">#6517</a>) applies directly: lmul M
 acts on each COLUMN independently, so it is literally
 block-diagonal with card i identical blocks.  The Pi trace
 lemma has now paid for itself twice.
@@ -1620,7 +1620,7 @@ DEPENDENT/sigma-indexed version.  Searched: every file in Mathlib mentioning blo
 (6 files) intersected with every mention of det -- 3 files, none stating a determinant
 formula for it.  The Wedderburn blocks have DIFFERENT sizes d_lambda, so the uniform lemma
 does not apply.</p>
-<p>This is the same SHAPE of gap as trace_piDiag was in #6517: Mathlib had the binary
+<p>This is the same SHAPE of gap as trace_piDiag was in <a href="https://github.com/litlfred/qou/issues/6517">#6517</a>: Mathlib had the binary
 trace_prodMap' but not the Pi version; here it has the uniform det_blockDiagonal but not
 the dependent one.</p>
 <p>COST WARNING: Mathlib's proof of the uniform det_blockDiagonal is ~60 lines of permutation
@@ -1632,7 +1632,7 @@ one-liner.  Do not start it believing otherwise.</p>
 NOT a proof of Geck-Pfeiffer 7.2.6.  Small characteristic and the square root (Q = q^2)
 are both untouched.</p>
 <h2>2026-09-04 — the assembly landed, and the blocker I named was not one</h2>
-<p>PR #6552, commit 7cc1e15899. QOU/MathlibExt/RegTraceGramProduct.lean, 210 lines,
+<p><a href="https://github.com/litlfred/qou/pull/6552">PR #6552</a>, commit 7cc1e15899. QOU/MathlibExt/RegTraceGramProduct.lean, 210 lines,
 10 declarations, all sorry-free ([propext, Classical.choice, Quot.sound]).</p>
 <p><strong>CORRECTION to this bean's own prior 'next' line.</strong> I recorded the assembly as
 blocked on a named Mathlib gap: Matrix.det_blockDiagonal is uniform-block-size
@@ -1671,12 +1671,12 @@ new file says why: the obstruction is exactly a block dimension dying in K).</li
 <li>The square root Q = q^2 — low priority; never bites in the corpus's use.</li>
 </ol>
 <h2>2026-09-04 (later) — the T_w transport landed; the square class is now exact</h2>
-<p>PR #6617, commits b9577649e6 + cf132314f0. Two files, seven declarations, all
+<p><a href="https://github.com/litlfred/qou/pull/6617">PR #6617</a>, commits b9577649e6 + cf132314f0. Two files, seven declarations, all
 sorry-free at [propext, Classical.choice, Quot.sound].</p>
 <p><strong>The payoff.</strong> twGram_det_eq_sq_mul_prod: the LEFT side is literally
 (twGram K (q^2) n).det, and it equals P.det^2 * prod_lambda +/- d_lambda^(d_lambda^2)
 with IsUnit P.det, where d_lambda = card of the standard Young tableaux of shape
-lambda. So the integer constant #6552 derived is now attached to the corpus's
+lambda. So the integer constant <a href="https://github.com/litlfred/qou/issues/6552">#6552</a> derived is now attached to the corpus's
 ACTUAL object, not just to a product basis.</p>
 <p><strong>The general transport</strong> (QOU/MathlibExt/RegTraceGramBasisChange.lean):
 bilin_toMatrix_det_basis_change (the square), bilin_toMatrix_det_reindex
@@ -1710,12 +1710,12 @@ large remaining item. WenzlSchurElement.lean already has the concrete Schur
 element with non-vanishing proved; the missing piece is the IDENTITY linking
 it to the Gram determinant, and SchurElementCriterion is still a CITED CLASS.</li>
 <li>0 &#x3C; d_lambda — small, separate, would discharge the corollary's hypothesis.</li>
-<li>Small characteristic — unreachable by this route; #6552's
+<li>Small characteristic — unreachable by this route; <a href="https://github.com/litlfred/qou/issues/6552">#6552</a>'s
 regTraceGram_pi_matrix_det_ne_zero_iff says exactly why.</li>
 <li>The square root Q = q^2 — low priority, never bites.</li>
 </ol>
 <h2>2026-09-04 (later still) — the theorem's prediction TESTED against independent data</h2>
-<p>PR #6648, commit f5b3cc8a90. #6617 merged as 14af928227.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6648">PR #6648</a>, commit f5b3cc8a90. <a href="https://github.com/litlfred/qou/issues/6617">#6617</a> merged as 14af928227.</p>
 <p>The T_w transport theorem makes two predictions about det(twGram), a quantity
 tw_gram_determinant_probe.py measured EARLIER by factoring exact symbolic
 determinants of the regular representation. Both hold at all three ranks it
@@ -1762,7 +1762,7 @@ for the divisibility. The support computation is the bulk. Not free, not a
 tranche. Naming the route rather than asserting a gap is deliberate, after the
 det_blockDiagonal' error earlier in this same arc.</p>
 <h2>2026-09-04 (evening) — the block sign is now EVALUATED, not abstract</h2>
-<p>PR #6680, commit 73d7636618. #6648 merged as 18d1c3b6aa.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6680">PR #6680</a>, commit 73d7636618. <a href="https://github.com/litlfred/qou/issues/6648">#6648</a> merged as 18d1c3b6aa.</p>
 <p>QOU/MathlibExt/SignProdComm.lean: sign_prodComm gives
 Equiv.Perm.sign (Equiv.prodComm i i) = (-1)^(card i * (card i - 1) / 2)
 so the per-block sign in twGram_det_eq_sq_mul_prod is explicit rather than a
@@ -1772,7 +1772,7 @@ black box. Seven declarations plus three decide checks, all sorry-free.</p>
 (prodComm fixes exactly the (a,a)), so s = d^2 - d = d(d-1). That s is EVEN —
 a product of consecutive integers — is what kills the first summand and collapses
 the formula to (-1)^(s/2). Without it there is no simplification to the half-count.</p>
-<p>THE ROUTE WAS NAMED BEFORE IT WAS WALKED, and that is the process point. #6648's
+<p>THE ROUTE WAS NAMED BEFORE IT WAS WALKED, and that is the process point. <a href="https://github.com/litlfred/qou/issues/6648">#6648</a>'s
 audit doc priced this lemma and named its Mathlib route (sign_of_cycleType,
 #support = d^2-d via Finset.offDiag, two_dvd_card_support) instead of asserting a
 gap. Everything was there; the support computation was the bulk, as predicted.
@@ -1799,12 +1799,12 @@ Schur elements belong to the CANONICAL SYMMETRIZING trace tau.</li>
 <li>The square root Q = q^2 — low priority, never bites.</li>
 </ol>
 <h3>2026-09-05 — increment 2: <code>τ</code> exists, and my own blocker claim was wrong</h3>
-<p><strong>Commit <code>e0f192c5e6</code></strong> on <code>claude/p-neq-np-gaps-n8dxxl</code>, PR #6758.
+<p><strong>Commit <a href="https://github.com/litlfred/qou/commit/e0f192c5e6"><code>e0f192c5e6</code></a></strong> on <code>claude/p-neq-np-gaps-n8dxxl</code>, <a href="https://github.com/litlfred/qou/pull/6758">PR #6758</a>.
 <code>QOU/MathlibExt/InvMonomialDet.lean</code> + <code>QOU/Hecke/TauSymmetrizing.lean</code>, 11
 declarations, all <code>[propext, Classical.choice, Quot.sound]</code>, <code>lean</code>-direct
 exit 0 with no warnings.</p>
 <p><strong>CORRECTION of the previous increment's docstring (mine, one day old).</strong>
-#6758 recorded that Mathlib has no symmetric-algebra theory — measured, and
+<a href="https://github.com/litlfred/qou/issues/6758">#6758</a> recorded that Mathlib has no symmetric-algebra theory — measured, and
 still true — and inferred from that that constructing the canonical
 symmetrizing trace <code>τ</code> would require building that theory first. <strong>The
 inference does not follow.</strong> <code>τ</code> is the <code>T_1</code>-coordinate in the <code>T_w</code> basis,
@@ -1812,7 +1812,7 @@ and <code>basisTwOfField</code> already supplies the basis:</p>
 <pre><code>tau := (basisTwOfField K q n).coord 1
 </code></pre>
 <p><code>τ(T_w) = δ_{w,1}</code> then falls out of <code>Module.Basis.repr_self</code>. So the first of
-the two "open facts" named in #6758 is <strong>closed</strong>. Absence of a library is
+the two "open facts" named in <a href="https://github.com/litlfred/qou/issues/6758">#6758</a> is <strong>closed</strong>. Absence of a library is
 evidence about the library, not about the construction — the same shape as the
 <code>det_blockDiagonal'</code> retraction earlier in this arc.</p>
 <p><strong>What is genuinely open, narrower and newly legible.</strong> The structure-constant
@@ -1841,7 +1841,7 @@ both unconditional with no change to either proof.</p>
 <p><strong>Scope of the non-vanishing, stated so it is not over-read.</strong> <code>det(τ-Gram) ≠ 0</code>
 for all <code>q ≠ 0</code> is <strong>not</strong> semisimplicity — that is false at roots of unity. It
 says <code>H_n(q)</code> is a <em>symmetric Frobenius</em> algebra, true for every <code>q ≠ 0</code>.
-Combined with #6758's <code>weightedGram_det_ne_zero_iff</code> at weights <code>1/s_λ</code> it
+Combined with <a href="https://github.com/litlfred/qou/issues/6758">#6758</a>'s <code>weightedGram_det_ne_zero_iff</code> at weights <code>1/s_λ</code> it
 would give <strong>one</strong> direction of the criterion: some <code>s_λ = 0</code> ⟹ not split
 semisimple. The converse (Tits deformation) is a separate argument, not here.</p>
 <p><code>SchurElementCriterion</code> remains a cited class with <strong>no instance</strong>.</p>
@@ -1892,7 +1892,7 @@ to <code>CoxeterSystem.IsLeftDescent</code> / <code>IsRightDescent</code>. <code
 <p>Docstring in <code>QOU/Hecke/TauSymmetrizing.lean</code> corrected to match; <code>lean</code>-direct
 still exit 0.</p>
 <h3>2026-09-05 — PROVED. <code>τ(T_v T_w) = δ_{w,v⁻¹} q^{ℓ(v)}</code></h3>
-<p>Commit <code>f7cfe5059a</code>. <code>QOU/Hecke/TauStructureConstants.lean</code>, 10 declarations,
+<p>Commit <a href="https://github.com/litlfred/qou/commit/f7cfe5059a"><code>f7cfe5059a</code></a>. <code>QOU/Hecke/TauStructureConstants.lean</code>, 10 declarations,
 all <code>[propext, Classical.choice, Quot.sound]</code>, <code>lean</code>-direct exit 0 no
 warnings. The hypothesis <code>TauSymmetrizing</code> was carrying is discharged, so
 <code>tauGram_det</code> and <code>tauGram_det_ne_zero</code> are <strong>unconditional</strong>.</p>
@@ -1947,12 +1947,12 @@ instance</strong>, and the <code>heckeWedderburn</code> shortcut is still refuse
 <h3>2026-09-05 — option 2 under way (owner picked 2 <strong>and</strong> 3)</h3>
 <p>Two bricks landed, both needed before an abstract Schur element is even
 <em>definable</em>.</p>
-<p><strong><code>tau_mul_comm</code> (<code>15c28feb2a</code>)</strong> — τ is a <strong>trace</strong>. Falls out of the structure
+<p><strong><code>tau_mul_comm</code> (<a href="https://github.com/litlfred/qou/commit/15c28feb2a"><code>15c28feb2a</code></a>)</strong> — τ is a <strong>trace</strong>. Falls out of the structure
 constants: swapping <code>v,w</code> in <code>δ_{w,v⁻¹}q^{ℓ(v)}</code> gives <code>δ_{v,w⁻¹}q^{ℓ(w)}</code>, equal
 because <code>w = v⁻¹ ↔ v = w⁻¹</code> and <code>ℓ(v⁻¹) = ℓ(v)</code>. Extended off the basis with
 <code>LinearMap.ext_basis</code> on <code>(x,y) ↦ τ(xy)</code> against its flip. Not available before
 the identity.</p>
-<p><strong><code>QOU/MathlibExt/TraceIsWeighted.lean</code> (<code>4d0e8a3468</code>)</strong> — 8 declarations. Proves
+<p><strong><code>QOU/MathlibExt/TraceIsWeighted.lean</code> (<a href="https://github.com/litlfred/qou/commit/4d0e8a3468"><code>4d0e8a3468</code></a>)</strong> — 8 declarations. Proves
 what <code>WeightedTraceGram</code>'s docstring had only <strong>asserted</strong> as motivation:</p>
 <blockquote>
 <p>a linear <code>t</code> on <code>∏_i M_{d_i}(K)</code> with <code>t(xy) = t(yx)</code> is exactly
@@ -1972,7 +1972,7 @@ equivalence to get τ's block weights <code>c_λ</code> for <code>H_n(q)</code>,
 Schur element <code>s_λ := 1/c_λ</code>, and state the vanishing criterion on those. Then
 option 3: pin <code>X</code>, identify Wenzl's <code>schurElement Q X</code> with <code>s_λ</code>, and build
 Tits deformation for the criterion's forward direction.</p>
-<h3>2026-09-05 — OPTION 2 COMPLETE (<code>a2484e8797</code>)</h3>
+<h3>2026-09-05 — OPTION 2 COMPLETE (<a href="https://github.com/litlfred/qou/commit/a2484e8797"><code>a2484e8797</code></a>)</h3>
 <p><code>QOU/MathlibExt/TraceWeightsOfAlgEquiv.lean</code> (5) + <code>QOU/Hecke/TauSchurElement.lean</code>
 (7). Arc total <strong>62 declarations across 7 files</strong>, all <code>[propext, Classical.choice, Quot.sound]</code>, zero <code>sorryAx</code>.</p>
 <p>The abstract Schur element <code>s_λ := 1/c_λ</code> now <strong>exists and is nonzero</strong>, for any
@@ -1993,7 +1993,7 @@ which <code>q</code> admit one. Deliberate.</p>
 <code>tau_eq_weightedTrace_inv_abstractSchurElement</code> needs no <code>q ≠ 0</code>, since
 <code>(c⁻¹)⁻¹ = c</code> holds in a field unconditionally; only the <em>interpretation</em> of
 <code>s_λ</code> as a Schur element needs the weights nonzero.</p>
-<p>PR #6758 is <strong>out of draft</strong> (sixth attempt; the rate-limit error is emitted by
+<p><a href="https://github.com/litlfred/qou/pull/6758">PR #6758</a> is <strong>out of draft</strong> (sixth attempt; the rate-limit error is emitted by
 the GraphQL draft step <em>after</em> the REST body update succeeds) and
 <code>mergeable_state: clean</code> even with main 577 commits ahead.</p>
 <p><strong>Option 3, next, in order:</strong> (i) pin <code>X</code> — <code>schurElement Q X</code> is Wenzl's
@@ -2063,11 +2063,11 @@ for all <code>n</code> — now a precise target rather than an ill-posed one; (i
 deformation for the converse direction. <code>SchurElementCriterion</code> keeps no
 instance.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] HeckeSemisimpleGeneral.lean "Bean qou-kwoa" general-n semisimplicity sorry-free; PR #7136 (Geck-Pfeiffer route) becomes optional story | previously stalled; last update 2026-09-05</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] HeckeSemisimpleGeneral.lean "Bean <a href="./">qou-kwoa</a>" general-n semisimplicity sorry-free; <a href="https://github.com/litlfred/qou/pull/7136">PR #7136</a> (Geck-Pfeiffer route) becomes optional story | previously stalled; last update 2026-09-05</p>
 <h2>Verify by build (2026-10-04)</h2>
 <p>Closed on 'sorry-free on main' evidence, but the cited declaration could not be matched automatically to a file that a CI Lake target is known to compile (orphan census 2026-10-04: only 654 of 1,309 lean.refs resolve into the compiled library; ugb and fred2005 are separate required packages). Confirm with a build and <code>#print axioms</code>; reopen if it does not compile.</p>
 <h2>2026-11-20 — W5 (legacy PR triage): the Lean never reached main</h2>
-<p>This bean is <code>completed</code>, but the six Lean files of PR #7136 (TauDualBasis, CasimirBasisIndependence, CasimirBlockScalar, CasimirTransport, CasimirBlockValue, WenzlCandidateNormalisation) were not on main at <code>917b69399</code> (<code>TwDual</code> occurs nowhere). Ported in PR #8559 (content/→folio/ move only), verified lean-direct against a 142-module -B cone, 46 decls, no sorryAx. Not re-opened: the work is done once #8559 merges.</p>
+<p>This bean is <code>completed</code>, but the six Lean files of <a href="https://github.com/litlfred/qou/pull/7136">PR #7136</a> (TauDualBasis, CasimirBasisIndependence, CasimirBlockScalar, CasimirTransport, CasimirBlockValue, WenzlCandidateNormalisation) were not on main at <a href="https://github.com/litlfred/qou/commit/917b69399"><code>917b69399</code></a> (<code>TwDual</code> occurs nowhere). Ported in <a href="https://github.com/litlfred/qou/pull/8559">PR #8559</a> (content/→folio/ move only), verified lean-direct against a 142-module -B cone, 46 decls, no sorryAx. Not re-opened: the work is done once <a href="https://github.com/litlfred/qou/issues/8559">#8559</a> merges.</p>
 
 
 </section>

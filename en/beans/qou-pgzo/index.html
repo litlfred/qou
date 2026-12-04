@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T08:31:51Z">2026-09-03 08:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Per-term bean for the Higgs mass (session qou-ggdk, bean qou-bsu0). Tier: conjectural (<code>conj:electroweak-higgs-torus-link-triplet</code>; provable base proved, identification not). Owner ruling 2026-06-30: 4₁ is the mass mechanism, T(2,8) the boson (qou-rdbr). Not gated on 4-A/B/C; the gate is a level-selection principle. Sibling of qou-z3x8 (v).</p>
+<p>Per-term bean for the Higgs mass (session <a href="../qou-ggdk/">qou-ggdk</a>, bean <a href="../qou-bsu0/">qou-bsu0</a>). Tier: conjectural (<code>conj:electroweak-higgs-torus-link-triplet</code>; provable base proved, identification not). Owner ruling 2026-06-30: 4₁ is the mass mechanism, T(2,8) the boson (<a href="../qou-rdbr/">qou-rdbr</a>). Not gated on 4-A/B/C; the gate is a level-selection principle. Sibling of <a href="../qou-z3x8/">qou-z3x8</a> (v).</p>
 <h2>🔥 Roast (2026-09-03)</h2>
 <p>(i) Needs (a) the identification H = T(2,8), (b) a selected level for the Reshetikhin–Turaev evaluation of a Vol = 0 carrier, (c) an invariant→mass map.
-(ii) Negatives: the RT colored-Jones probe, N = 2..12 at q₀ and roots of unity, lands within ~2× of m_H/m_e = 244811 (<code>pentagon-rt-torus-knot-higgs-probe</code>, 389 raw float64 fields, <code>qou-5mao</code>); G-action q-dimensions alone do not pin EW ratios — the self-coupling λ is needed (<code>higgs-slot-g-action-test</code>, deprecated); <code>m_H = √(2λ)v</code> is a ratio identity only (<code>CategoricalHiggsIdempotent.lean</code>).
+(ii) Negatives: the RT colored-Jones probe, N = 2..12 at q₀ and roots of unity, lands within ~2× of m_H/m_e = 244811 (<code>pentagon-rt-torus-knot-higgs-probe</code>, 389 raw float64 fields, <a href="../qou-5mao/"><code>qou-5mao</code></a>); G-action q-dimensions alone do not pin EW ratios — the self-coupling λ is needed (<code>higgs-slot-g-action-test</code>, deprecated); <code>m_H = √(2λ)v</code> is a ratio identity only (<code>CategoricalHiggsIdempotent.lean</code>).
 (iii) Trap: <code>higgs-t28.md</code> writes m_H = Vol(Seifert(T(2,8)))/ℏ_q² · c_𝓑 with c_𝓑 the purged λ_scale — a fit by another name; the h⁶ probes solve C₆ from the W, Z anchors then hunt substrate-natural matches (best +0.29 %) — post-hoc.
 (iv) Next: not near-term; a derived level principle would be a result even at factor-2 accuracy.
 (v) Forecast: factor 2 stays factor 2 without a level principle.
-Tower status [reading: qou-ggdk]: MIXED — RT at a root of unity is a fibre-level object, but with the level unselected and the mass map absent every actual number is an order-zero volume or ratio reading.</p>
-<h2>Progress (2026-11-16, PR #8196)</h2>
+Tower status [reading: <a href="../qou-ggdk/">qou-ggdk</a>]: MIXED — RT at a root of unity is a fibre-level object, but with the level unselected and the mass map absent every actual number is an order-zero volume or ratio reading.</p>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>twoStrandComponents</code>, <code>twoStrandEulerChar</code>, <code>twoStrandGenus</code>, <code>t27_knot_vs_t28_link_invariants</code>, <code>scalarSquaredMass</code>, and <code>scalarSquaredMass_strictMono_in_quartic</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_pgzo_t27_t28_surface_and_quartic_scale</code>) in PR #8196 (<code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>twoStrandComponents</code>, <code>twoStrandEulerChar</code>, <code>twoStrandGenus</code>, <code>t27_knot_vs_t28_link_invariants</code>, <code>scalarSquaredMass</code>, and <code>scalarSquaredMass_strictMono_in_quartic</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_pgzo_t27_t28_surface_and_quartic_scale</code>) in <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a> (<a href="https://github.com/litlfred/qou/commit/38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf"><code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8196">#8196</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1229,14 +1229,14 @@ the proton pin. There the layer boundary is crossed with no signal — exactly
 what AGENTS.md §q₀-anchor describes for the <code>y_lambda_at</code> accessor. Triage
 below is re-scoped to those.</p>
 </blockquote>
-<p>Surfaced by <code>computations/audits/q0_producer_pin_classifier.py</code>. Each of these
+<p>Surfaced by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_producer_pin_classifier.py"><code>computations/audits/q0_producer_pin_classifier.py</code></a>. Each of these
 reads a <strong>stem-resolved</strong> <code>q₀</code> (via <code>q_parameter</code> / <code>qou_substrate.constants</code>)
 <strong>and</strong> a muon-layer artifact in the same producer — the straddling hazard
 AGENTS.md §q₀-anchor names ("never straddle the two layers inside one
 quantity"). The <code>qbeta-ck-cache</code> instance fixed on 2026-08-08 was worth
 <strong>30.4 ppb</strong> on Q_β, so these are worth checking individually.</p>
 <p><strong>NOT fixed here.</strong> Resolving each one means deciding which layer the computed
-quantity belongs to — that is the <code>tnjb</code> migration decision, per-quantity, and
+quantity belongs to — that is the <a href="../tnjb/"><code>tnjb</code></a> migration decision, per-quantity, and
 it is explicitly not an idle-drain sweep. Filed with evidence so the decision
 can be made once per producer.</p>
 <h2>Hard code evidence (8) — a literal muon 50-digit or a muon witness read</h2>
@@ -1341,7 +1341,7 @@ import hiccup they compute at the ideal pin under proton labelling, silently.
 zhabiro's own comment declared the q₀ "proton-pinned" while falling back to a
 muon value labelled only "literal fallback". Both now raise instead.</p>
 <p>That class generalises: <code>q0_cross_layer_fallback_scan.py</code> (new) finds <strong>29</strong>
-such files. 27 remain -> bean <code>qou-pin4</code>, along with 3 TRANSITIVE straddles
+such files. 27 remain -> bean <a href="../qou-pin4/"><code>qou-pin4</code></a>, along with 3 TRANSITIVE straddles
 (both layers via different helpers, invisible to a file-local scan).</p>
 
 

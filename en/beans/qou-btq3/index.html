@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T03:12:45Z">2026-08-16 03:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:55Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened while answering a caveat I raised on <code>qou-w1g8</code>: <em>"I have not verified
+<p>Opened while answering a caveat I raised on <a href="../qou-w1g8/"><code>qou-w1g8</code></a>: <em>"I have not verified
 that every existing <code>QuantumUniverse</code> instance would still typecheck under
 <code>[Preadditive C]</code> or <code>[Linear k C]</code> — it could surface an instance the paper's
 prose covers but the Lean can't yet supply."</em></p>
@@ -1258,7 +1258,7 @@ inhabitant claims are an <code>axiom</code> and a <code>sorry</code>. Both absor
 free: an <code>axiom</code> asserting <code>Nonempty S</code> asserts strictly more the moment <code>S</code>
 gains a field, with <strong>no proof obligation appearing anywhere and no checker
 firing</strong>. <code>#print axioms</code> reports the same axiom name before and after.</p>
-<p>So the honest statement of the <code>qou-w1g8</code> decision is <em>not</em> "will it break a
+<p>So the honest statement of the <a href="../qou-w1g8/"><code>qou-w1g8</code></a> decision is <em>not</em> "will it break a
 construction" (nothing to break) but "are we willing to strengthen an
 axiomatised existence claim silently". That is the §"Axiomatization is NOT a
 Proof" class: the cost is invisible in Lean and lands entirely on whether the
@@ -1279,15 +1279,15 @@ braided monoidal category <strong>C</strong>", and <code>rigid-monoidal-category
 <code>R</code>-bilinear" — which is exactly <code>Preadditive</code> plus a scalar action. So the
 prose has committed to this all along; only the Lean has not.</p>
 <h2>What to do</h2>
-<p>Not a fix in itself. Two things for whoever takes <code>qou-w1g8</code>:</p>
+<p>Not a fix in itself. Two things for whoever takes <a href="../qou-w1g8/"><code>qou-w1g8</code></a>:</p>
 <ol>
 <li><strong>Do not justify the instance addition with "no constructions break."</strong>
 True, but it is true because nothing is constructed — which is an argument
 for care, not for confidence.</li>
 <li><strong>Add the linearity instance to all THREE synced copies</strong> —
 <code>lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean:133</code>,
-<code>quantum-observable-universes/quantum-observable-universe.lean:106</code>,
-<code>quantum-universes/quantum-universe.lean:120</code> — and note that
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean#L106"><code>quantum-observable-universes/quantum-observable-universe.lean:106</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.lean#L120"><code>quantum-universes/quantum-universe.lean:120</code></a> — and note that
 <code>QuantumObservableUniverse</code> <em>extends</em> <code>QuantumUniverse</code>, so it inherits the
 field and its <code>sorry</code>-backed existence claim silently strengthens too.</li>
 </ol>
@@ -1295,7 +1295,7 @@ field and its <code>sorry</code>-backed existence claim silently strengthens too
 or <code>sorry</code> should be <em>re-reviewed</em> whenever its structure gains a field. No
 mechanism does that today, and this is the case that shows why one might want
 one.</p>
-<p>RELATED 2026-08-16: bean qou-omuz — the same blind spot from the other side.
+<p>RELATED 2026-08-16: bean <a href="../qou-omuz/">qou-omuz</a> — the same blind spot from the other side.
 QuantumUniverse is typed over [Field k] while the paper says commutative ring R,
 and the framework's own ground ring R_q = LaurentPolynomial Z is NOT a field. An
 over-strong parameter is invisible for exactly the reason recorded here: nothing

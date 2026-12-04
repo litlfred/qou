@@ -1217,12 +1217,12 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <blockquote>
 <p><strong>Note.</strong> This bean was originally filed as <code>qou-0vn0</code> on the branch behind
-PR #5070. That PR was closed as superseded and the branch reset, taking the
+<a href="https://github.com/litlfred/qou/pull/5070">PR #5070</a>. That PR was closed as superseded and the branch reset, taking the
 bean file with it. Re-filed here under a new ID; <code>qou-0vn0</code> does not exist
-and references to it (in #5089's body and on #5078) point at nothing.</p>
+and references to it (in <a href="https://github.com/litlfred/qou/issues/5089">#5089</a>'s body and on <a href="https://github.com/litlfred/qou/issues/5078">#5078</a>) point at nothing.</p>
 </blockquote>
 <h2>The defect</h2>
-<p><code>computations/witness_raw_float64_audit.py</code> scores a witness by <strong>counting raw
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_raw_float64_audit.py"><code>computations/witness_raw_float64_audit.py</code></a> scores a witness by <strong>counting raw
 float64 leaves</strong>. It has no notion of how much content a witness is <em>supposed</em>
 to have. So:</p>
 <pre><code>an EMPTY or TRUNCATED witness scores exactly the same as a fully DRAINED one — zero.
@@ -1262,8 +1262,8 @@ file on disk is incomplete for most of a multi-hour run. Measuring it mid-run:</
 Committing it would have been a false green <em>and</em> would have destroyed the
 witness. Caught both times only by manually checking <code>durationMs</code>, which the
 ratchet does not look at.</p>
-<h2>Same defect class as <code>qou-lb0f</code></h2>
-<p><code>qou-lb0f</code> records the lake-cache <code>restore</code> no-oping on a cache gutted from
+<h2>Same defect class as <a href="../qou-lb0f/"><code>qou-lb0f</code></a></h2>
+<p><a href="../qou-lb0f/"><code>qou-lb0f</code></a> records the lake-cache <code>restore</code> no-oping on a cache gutted from
 7268 oleans to 459, because its presence check asks "are there <em>any</em> oleans"
 rather than "are there the <em>expected</em> oleans". Identical shape:</p>
 <blockquote>
@@ -1289,8 +1289,8 @@ character as the hole it closes.</li>
 when a gutted witness is committed, and CI here is dispatch-only
 (2026-06-30 Actions-billing directive), so CI cannot be the backstop.</p>
 <h2>CLOSED — the guard is a BLOCKING gate on main (verified 2026-08-19)</h2>
-<p><code>computations/witness_shape_guard.py</code> is registered in
-<code>scripts/precision-gates.sh</code> as blocking, and its self-test passes on current
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_shape_guard.py"><code>computations/witness_shape_guard.py</code></a> is registered in
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> as blocking, and its self-test passes on current
 main. The gate list carries the reasoning inline: the ratchet counts raw
 floats, so a gutted witness scores zero and reads as a perfect drain; this one
 asks the orthogonal question by diffing shape against HEAD. Neither subsumes

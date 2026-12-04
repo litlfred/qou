@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Exposed by the 236-block pin-bump sweep on PR #5561 (they were its only two
+<p>Exposed by the 236-block pin-bump sweep on <a href="https://github.com/litlfred/qou/pull/5561">PR #5561</a> (they were its only two
 <code>qa-sweep</code> failures). <strong>Pre-existing; neither is caused by the pin bump.</strong></p>
 <h2>1. A block with no manifest</h2>
 <pre><code>content/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling
@@ -1243,7 +1243,7 @@ visualizer/section-title-audit.qa.json
 <h2>Why it matters, mildly</h2>
 <p>These are invisible to every staleness measure that starts from a block and looks
 for its sidecar — the 3616-sidecar / 376-stale / 51-really-stale figures on
-<code>qou-zjfs</code> all count <em>from</em> the sidecar side and so include the 4 orphans in the
+<a href="../qou-zjfs/"><code>qou-zjfs</code></a> all count <em>from</em> the sidecar side and so include the 4 orphans in the
 denominator. Small, but it means "N sidecars" is not "N blocks".</p>
 <p>Not urgent. The fix is a decision (restore the <code>.ts</code> vs delete the leftovers),
 not a sweep.</p>
@@ -1285,7 +1285,7 @@ present in sidecar-first denominators" framing was right about the <em>symptom</
 while wrong about the <em>cause</em>.</p>
 <h2>Corrected + partly closed 2026-08-29</h2>
 <p><strong>This bean named the wrong block.</strong> <code>mass-theory/q-clt-jsj-mass-scaling</code> <strong>gained its <code>.ts</code></strong> in
-<code>6d4bb17ccc</code> ("restore two manifests the bulk import dropped") — fixed by a sibling. The surviving
+<a href="https://github.com/litlfred/qou/commit/6d4bb17ccc"><code>6d4bb17ccc</code></a> ("restore two manifests the bulk import dropped") — fixed by a sibling. The surviving
 <code>.md</code>-without-<code>.ts</code> case is <code>lean/AUDIT-REPORT</code>, which I dismissed at the time as a stray
 non-block path; it is the same orphan class.</p>
 <p>Remaining: 4 × <code>*/section-title-audit</code> (neither sibling) + <code>lean/AUDIT-REPORT</code>. See <a href="docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md">docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md</a> §4.</p>
@@ -1295,7 +1295,7 @@ orphan and deleting it would have destroyed data.</p>
 <p><strong>Deleted (4)</strong> — <code>*/section-title-audit.qa.json</code> in <code>bach2013-double-slit</code>,
 <code>fred2005-formal-groups</code>, <code>unital-groebner-bases</code>, <code>visualizer</code>. Neither a <code>.ts</code> nor an
 <code>.md</code> sibling, and <strong>0 criteria each</strong> — empty files with no block behind them.</p>
-<p><strong>KEPT: <code>quantum-observable-universe/lean/AUDIT-REPORT.qa.json</code>.</strong> It is not in the same
+<p><strong>KEPT: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/AUDIT-REPORT.qa.json"><code>quantum-observable-universe/lean/AUDIT-REPORT.qa.json</code></a>.</strong> It is not in the same
 class. It has an <code>.md</code> sibling (a Lean formalization audit report), and it carries <strong>10
 criteria, every one an agent/human verdict</strong>, including a substantive
 <code>trap-superlative</code> <strong>fail</strong> with cited evidence. Deleting it destroys 10 adjudications

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <code>qou-tpzf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-tpzf/">Graph theory on the Bring map: missed connections (2026-11-29)</a> <a href="../qou-tpzf/"><code>qou-tpzf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T22:54:38Z">2026-11-29 22:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T23:49:48Z">2026-11-29 23:49 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The physics reading is speculative [S] and stays out of proofs.</p>
-<p><strong>Question.</strong> The selection LP and the mass formula use the linear cost tr_M(x). Is there a local Hamiltonian H = Σ_e h_e (a sum of local projectors, one per crossing slot or hinge, e.g. TL idempotents e_i or the Wedderburn projectors of H_2 at each slot) such that tr_M(H x) reproduces the per-generator volumes V̂_i that feed the tower formula (prop:mass-endomorphism-tower), for Z = 1–118? If so, "tr_M is the energy" is replaced by "the energy is the expectation of a sum of local terms", which is the [S] bridge qou-g2ph left open.</p>
+<p>Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from <a href="../qou-g2ph/">qou-g2ph</a>. The physics reading is speculative [S] and stays out of proofs.</p>
+<p><strong>Question.</strong> The selection LP and the mass formula use the linear cost tr_M(x). Is there a local Hamiltonian H = Σ_e h_e (a sum of local projectors, one per crossing slot or hinge, e.g. TL idempotents e_i or the Wedderburn projectors of H_2 at each slot) such that tr_M(H x) reproduces the per-generator volumes V̂_i that feed the tower formula (prop:mass-endomorphism-tower), for Z = 1–118? If so, "tr_M is the energy" is replaced by "the energy is the expectation of a sum of local terms", which is the [S] bridge <a href="../qou-g2ph/">qou-g2ph</a> left open.</p>
 <p><strong>Known state of the inputs (read 22:58Z).</strong></p>
 <ul>
-<li>pyhecke <code>atom.atom_per_generator_volumes</code> uses hard-coded H_3 Wedderburn weights at every A, which is a known bug (docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md, bean qou-2tuv). No weight scheme is known-good: normalized_plancherel sits at the Φ_q pole, and jones_wenzl weights do not sum to 1.</li>
+<li>pyhecke <code>atom.atom_per_generator_volumes</code> uses hard-coded H_3 Wedderburn weights at every A, which is a known bug (docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md, bean <a href="../qou-2tuv/">qou-2tuv</a>). No weight scheme is known-good: normalized_plancherel sits at the Φ_q pole, and jones_wenzl weights do not sum to 1.</li>
 <li>The canonical H_{3A} route (computations/mass_at_3A_proper.py) runs over p(3A) partitions and fails for 3A ≳ 35, so Z = 1–118 cannot use it.</li>
 <li>So "reproduce the V̂_i for Z = 1–118" has no trustworthy target past light nuclei. The first step is to fix a target.</li>
 </ul>
@@ -1235,37 +1235,37 @@ details.bb-more > .bb-log-list {
 <li>Report where it matches and where it fails, and why.</li>
 </ol>
 <p><strong>Done when.</strong> Either an exact identity V̂_i = Σ c_k tr_M(h_k x) with algebra-fixed c_k on the light nuclei, or a counterexample with the reason.</p>
-<h2>Progress 23:10Z: the linear layer is local (#10472 merged); the tower layer is not linear</h2>
+<h2>Progress 23:10Z: the linear layer is local (<a href="https://github.com/litlfred/qou/issues/10472">#10472</a> merged); the tower layer is not linear</h2>
 <ul>
 <li><strong>Lean (LocalSlotProjectors.lean, sorry-free).</strong> With s² = (q − q⁻¹)s + 1: P₊ = (s + q⁻¹)/(q + q⁻¹) and P₋ = (q − s)/(q + q⁻¹) are orthogonal idempotents summing to 1, and a s + b = (aq + b)P₊ + (b − a q⁻¹)P₋. So any trace of a slot word is the expectation of the local operator h_i = λ₊P₊ + λ₋P₋, with λ± the word's eigenvalues (not fitted).</li>
 <li><strong>At q₀.</strong> τ(P₊) = 0.7527 = w_[3] + w_[2,1] and τ(P₋) = 0.2473 = w_[2,1]. So V̂_i = 0.7527 λ₊ + 0.2473 λ₋ for every slot.</li>
 <li><strong>Answer to the bean question, structural part.</strong> The per-generator volumes V̂_i = tr_M(W_i) are exactly local one-slot expectations [L]. The tower mass 𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|) is nonlinear in them. So the mass is a sum of one-slot and nearest-neighbour terms in the local expectations, but it is not ⟨Σ h_e⟩ for any fixed H. "The energy is the expectation of a local Hamiltonian" is false at the tower layer and true at the linear layer.</li>
-<li><strong>Not done.</strong> No Z = 1–118 comparison. The volume target is untrustworthy past light nuclei (qou-2tuv pole; H_{3A} fails for 3A ≳ 35), and the structural answer does not need it.</li>
+<li><strong>Not done.</strong> No Z = 1–118 comparison. The volume target is untrustworthy past light nuclei (<a href="../qou-2tuv/">qou-2tuv</a> pole; H_{3A} fails for 3A ≳ 35), and the structural answer does not need it.</li>
 <li><strong>Possible next (owner's call).</strong> (i) Ask whether Φ_q(|V̂|) is itself ⟨f(h_i)⟩ for a spectral function f: true if the word's two eigenvalues are both inside the cap, since then f(h_i) = f(λ₊)P₊ + f(λ₋)P₋. That needs Φ_q(⟨h⟩) vs ⟨Φ_q(h)⟩, which differ by Jensen. (ii) Stop here.</li>
 </ul>
-<h2>Progress 23:25Z: A and B (light part) done (#10477, #10478 merged)</h2>
+<h2>Progress 23:25Z: A and B (light part) done (<a href="https://github.com/litlfred/qou/issues/10477">#10477</a>, <a href="https://github.com/litlfred/qou/issues/10478">#10478</a> merged)</h2>
 <ul>
-<li><strong>Lean #10477 OneLoopDefect.lean.</strong> τ(s₀s₁s₀) − z³ = z(1 + hz − z²), zero iff z = q or z = −q⁻¹. A word that revisits a strand is not the product of its slot traces. A word using each strand once in increasing order factors exactly (Markov rule).</li>
+<li><strong>Lean <a href="https://github.com/litlfred/qou/issues/10477">#10477</a> OneLoopDefect.lean.</strong> τ(s₀s₁s₀) − z³ = z(1 + hz − z²), zero iff z = q or z = −q⁻¹. A word that revisits a strand is not the product of its slot traces. A word using each strand once in increasing order factors exactly (Markov rule).</li>
 <li><strong>A, Jensen test (jensen_tower_gap.py, Z = 1–118, most bound isotope, production clip 0.98 q).</strong>
 <ul>
 <li>35,057 of 86,966 slot eigenvalues and 14,531 of 43,483 slot volumes are past the Φ_q pole: exactly one slot per nucleon.</li>
 <li>Relative gap Σ⟨Φ(h_i)⟩ / Σ Φ(|V̂_i|) − 1 is 0.09 at Z = 1, 0.26 at Z = 2, and settles at 0.44–0.46 from Z ≈ 8.</li>
-<li>Both sums are set by the clipped pole slots (≈ 2.67e7 each), so the tower's one-slot term is a function of the clip, not of the algebra. The tower is not a local spectral expectation, and the reason is the qou-2tuv pole.</li>
+<li>Both sums are set by the clipped pole slots (≈ 2.67e7 each), so the tower's one-slot term is a function of the clip, not of the algebra. The tower is not a local spectral expectation, and the reason is the <a href="../qou-2tuv/">qou-2tuv</a> pole.</li>
 </ul>
 </li>
 <li><strong>B, light part (nucleon_loop_residual.py).</strong> Exact tr_M of the alternating nucleon block vs the product of its two slot volumes: proton 0.62933 vs 1.14576 (ratio 0.549), neutron 0.47513 vs 0.98774 (ratio 0.481).
 <ul>
-<li>The product equals the grouped-order trace recorded in atom_braid_word_3A (1.145759692457). So per-generator volumes are blind to the alternating Borromean ordering of the qou-hu1f ruling: they compute the grouped word.</li>
+<li>The product equals the grouped-order trace recorded in atom_braid_word_3A (1.145759692457). So per-generator volumes are blind to the alternating Borromean ordering of the <a href="../qou-hu1f/">qou-hu1f</a> ruling: they compute the grouped word.</li>
 <li>Bridge slots factor exactly, so every deviation of tr_M(x_A) from ∏ V̂_i sits inside the nucleons, at about a factor 0.55 (p) and 0.48 (n) per nucleon.</li>
 </ul>
 </li>
 <li><strong>Not done.</strong> Normalized ⟨H⟩ = tr_M(Hx)/tr_M(x) on the global H_{3A} states for A ≤ 11. The existing H_{3A} trace (markov_trace_3A) is the deprecated Plancherel form, and the canonical tr_M_word cannot expand 3A-strand atom words, so this needs a new evaluator.</li>
 <li><strong>Findings worth an owner decision.</strong> (1) The tower's per-generator volumes cannot see the Borromean ordering inside a nucleon. (2) One slot per nucleon is always past the Φ_q pole, so that slot's tower contribution is the clip value.</li>
 </ul>
-<h2>Progress 23:45Z: dictionary in Lean (#10479) and exact O(A) evaluator (#10481), both merged</h2>
+<h2>Progress 23:45Z: dictionary in Lean (<a href="https://github.com/litlfred/qou/issues/10479">#10479</a>) and exact O(A) evaluator (<a href="https://github.com/litlfred/qou/issues/10481">#10481</a>), both merged</h2>
 <ul>
 <li><strong>Owner chose B (build the H_3A evaluator first), 23:20Z.</strong></li>
-<li><strong>Lean #10479 RewritingDictionary.lean</strong>, one theorem per row, standard axioms only:
+<li><strong>Lean <a href="https://github.com/litlfred/qou/issues/10479">#10479</a> RewritingDictionary.lean</strong>, one theorem per row, standard axioms only:
 <ul>
 <li>far_slide: far commutation is disjoint support.</li>
 <li>pow_normal_form and pow_proj: sⁿ = qⁿP₊ + (−q⁻¹)ⁿP₋.</li>
@@ -1276,7 +1276,7 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 <li><strong>The atom word is nearest-neighbour.</strong> Nucleon k uses σ₃ₖ and σ₃ₖ₊₁, and one interface letter σ₃ₖ₊₂ follows it. Backsteps go back by at most 1 and stay inside a block. The word splits at every piece boundary, so the transfer matrices are 1×1.</li>
-<li><strong>Evaluator #10481 (exact_atom_trace.py).</strong>
+<li><strong>Evaluator <a href="https://github.com/litlfred/qou/issues/10481">#10481</a> (exact_atom_trace.py).</strong>
 <ul>
 <li>tr(x) and tr(x†x) are products over pieces. Each ⟨P₋,ᵢ⟩ comes from a window of at most 4 strands.</li>
 <li>It agrees with direct H₆ computation to 0 for both traces and to 5e-41 for ⟨P₋⟩, and it runs to Z = 118 in under a minute.</li>
@@ -1290,7 +1290,7 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 <li><strong>Slot values.</strong> Every ⟨P₋⟩ lies in [0.191, 0.312]. On ⁸Be, the bridge between the two α blocks is 0.247295, which is the empty-slot value τ(P₋) = 0.247298 to five digits.</li>
-<li><strong>Chain no-go, Lean #10482 ChainTraceProduct.lean (merged, standard axioms).</strong> These theorems iterate the cut lemma:
+<li><strong>Chain no-go, Lean <a href="https://github.com/litlfred/qou/issues/10482">#10482</a> ChainTraceProduct.lean (merged, standard axioms).</strong> These theorems iterate the cut lemma:
 <ul>
 <li>chain_trace_prod: τ(x) = ∏ τ(aᵢ).</li>
 <li>chain_paired_prod: τ(x⋆x) = ∏ τ(aᵢ⋆aᵢ).</li>
@@ -1299,7 +1299,7 @@ So the exact binding of a chain word is a sum of one-piece terms, and on these w
 </ul>
 </li>
 </ul>
-<h2>Progress 23:55Z: owner chose D (B, then C); C done (#10483 merged)</h2>
+<h2>Progress 23:55Z: owner chose D (B, then C); C done (<a href="https://github.com/litlfred/qou/issues/10483">#10483</a> merged)</h2>
 <ul>
 <li><strong>Closed α probe (closed_alpha_probe.py), A ≤ 4.</strong> The production word is unchanged. A non-adjacent bond is the production bond letter conjugated by a band word.</li>
 <li><strong>Checks.</strong> Traces use the two-row (TL) factorization, δ = 2.0109. That factorization agrees with the exact Ocneanu trace for n = 3–6 to 7e-18, and with the factorized ⁴He chain to 3e-15.</li>
@@ -1312,7 +1312,7 @@ So the exact binding of a chain word is a sum of one-piece terms, and on these w
 </li>
 <li><strong>What the probe can't reach.</strong> A ≥ 5 is out of range for the dense two-row probe: n = 18 needs representations of dimension 4862.</li>
 </ul>
-<h2>Progress 23:50Z: owner asked to Lean-prove all assertions; #10484 merged</h2>
+<h2>Progress 23:50Z: owner asked to Lean-prove all assertions; <a href="https://github.com/litlfred/qou/issues/10484">#10484</a> merged</h2>
 <ul>
 <li><strong>AtomWordCutTrace.lean</strong>, standard axioms only. On any braided Markov tower the cut hypothesis is no longer needed, because the disjoint-block law disjointBlock_of_braided is already proved from the Hecke relations. The file proves:
 <ul>
@@ -1326,7 +1326,7 @@ So the exact binding of a chain word is a sum of one-piece terms, and on these w
 <li><strong>Still numerical only.</strong> The two-row TL weight formula w_k = [n−2k+1]_t/δⁿ used by closed_alpha_probe.py; it is checked to 7e-18 for n = 3–6. The commutation P·Y = Y·P (far commutation) is taken as a hypothesis.</li>
 <li><strong>Owner, 23:42Z.</strong> The owner forwarded advice to hold off on any model change, such as spin labels or α blocks. The open card recommends A: record and close.</li>
 </ul>
-<h2>Correction 2026-11-29 23:58Z (#10485 merged): the paper's tower uses Li₂^q, not Φ_q</h2>
+<h2>Correction 2026-11-29 23:58Z (<a href="https://github.com/litlfred/qou/issues/10485">#10485</a> merged): the paper's tower uses Li₂^q, not Φ_q</h2>
 <ul>
 <li>prop:mass-endomorphism-tower, and the default term="tower_term" of mass_from_tower_safe, use T(x) = −Li₂^q(−x). The 0.98 clip belongs to the historical Φ_q form (term="phi_q") only.</li>
 <li>The earlier entries here ("the clip sets the tower binding", and the Jensen test's "clip sets the sums") are about the historical Φ_q form. They are not about the paper's tower.</li>
@@ -1334,7 +1334,7 @@ So the exact binding of a chain word is a sum of one-piece terms, and on these w
 </ul>
 <h2>Closed 2026-11-29: owner "Ok both" (record and close; draft the paper remark for OK)</h2>
 <ul>
-<li>Record: Lean #10472, #10477, #10479, #10482, #10484; probes #10478, #10481, #10483, #10485. Summary in the entries above.</li>
+<li>Record: Lean <a href="https://github.com/litlfred/qou/issues/10472">#10472</a>, <a href="https://github.com/litlfred/qou/issues/10477">#10477</a>, <a href="https://github.com/litlfred/qou/issues/10479">#10479</a>, <a href="https://github.com/litlfred/qou/issues/10482">#10482</a>, <a href="https://github.com/litlfred/qou/issues/10484">#10484</a>; probes <a href="https://github.com/litlfred/qou/issues/10478">#10478</a>, <a href="https://github.com/litlfred/qou/issues/10481">#10481</a>, <a href="https://github.com/litlfred/qou/issues/10483">#10483</a>, <a href="https://github.com/litlfred/qou/issues/10485">#10485</a>. Summary in the entries above.</li>
 <li>A remark on the tower is drafted for the owner's OK before it enters the paper.</li>
 </ul>
 

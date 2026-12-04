@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T18:13:10Z">2026-10-12 18:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:09Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner picks on #7705.</p>
-<p>2026-10-12 progress (branch claude/oriented-skein-category-2026-10-11, PR #7705). All sorry-free, lean -DautoImplicit=false -s 65536 exit 0 against a shadow rebuild of the import cone; #print axioms = propext, Classical.choice, Quot.sound.</p>
+<p>Owner picks on <a href="https://github.com/litlfred/qou/issues/7705">#7705</a>.</p>
+<p>2026-10-12 progress (branch claude/oriented-skein-category-2026-10-11, <a href="https://github.com/litlfred/qou/pull/7705">PR #7705</a>). All sorry-free, lean -DautoImplicit=false -s 65536 exit 0 against a shadow rebuild of the import cone; #print axioms = propext, Classical.choice, Quot.sound.</p>
 <ul>
 <li>QOU/OrientedSkein/Model/GLnRMatrix.lean: GL_n Hecke R-matrix on X = R^n in ModuleCat R, every n, CommRing with q*qi=1: quad, braid (YBE), crossing : HeckeCrossing; S_ne_smul_id (n>=2).</li>
 <li>GLnTrace.lean (go to the trace): weighted partial trace w_i = q^(n-1-i) qi^i is a LeftTrace; loop d with d(q-qi) = q^n - qi^n; curl q^n; ptr2_conj by weight conservation. markovFamily : MarkovTraceFamily R q qi (q^n * [n]^-1); markov_eq (uniqueness).</li>
@@ -1238,13 +1238,13 @@ STILL OPEN (not asked): injectivity of Brundan's iota_r into End_OS(E^r) as a co
 </ul>
 <p>2026-10-12 (cont. 2) Faithfulness inside OS CLOSED: Model/GLnOSFaithful.lean OS_heckeAction_injective: for m+1 &#x3C;= n, Brundan iota_{m+1}: H_{m+1}(q) -> End_OS(E^{tensor(m+1)}) in OS(q,qi,q^n,[n]_q) is injective, any CommRing with q*qi=1. Via map_gen (lift of OS crossing gen = Phi-conjugate of GL_n gen, coherence by monoidal) and lift_heckeAction (glnFunctor o iota = conj_Phi o rho as AlgHoms), then heckeAction_injective. Sorry-free, axioms clean. Open: m+1 > n kernel.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>qou-xhci</code> → <code>qou-59vq</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>qou-xhci</code> → <a href="../qou-59vq/"><code>qou-59vq</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <h2>Re-scoped 2026-11-15 (owner tap, E1 bean triage)</h2>
 <p>OS faithfulness is closed for m+1 ≤ n. <strong>Still open:</strong> m+1 > n. This bean now tracks only that.</p>
 <ul>
-<li>Round 72 (<code>lane-e667</code>): Formalized <code>qou-sx5r</code>, <code>qou-slck</code>, <code>qou-dgsw</code>, <code>qou-jfr8</code>, <code>qou-zoyv</code> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code> -> <code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <code>litlfred/qou#8390</code> (<code>status: in-progress</code>).</li>
+<li>Round 72 (<code>lane-e667</code>): Formalized <a href="../qou-sx5r/"><code>qou-sx5r</code></a>, <a href="./"><code>qou-slck</code></a>, <a href="../qou-dgsw/"><code>qou-dgsw</code></a>, <a href="../qou-jfr8/"><code>qou-jfr8</code></a>, <a href="../qou-zoyv/"><code>qou-zoyv</code></a> in <code>QOU.Foundations.SandwichTraceCyclicityVectorBraidingReducedWordSeparationRibbonMonodromy</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c95261a9c444144dd0cc07d50ddaabb0b496a13f"><code>c95261a9c444144dd0cc07d50ddaabb0b496a13f</code></a> -> <a href="https://github.com/litlfred/qou/commit/c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10"><code>c3e4ad1f706f5fd2e70cbb90c8c9bd7753ec1e10</code></a>, <code>scriptHash=e347a9e84468088888c8978781442fc5eb1e2e281357cbff708b7491a3fcbcb8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8390"><code>litlfred/qou#8390</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

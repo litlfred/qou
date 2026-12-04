@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:27:01Z">2026-08-29 02:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:27Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <code>qou-cds1</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-cds1/">S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved</a> <a href="../qou-cds1/"><code>qou-cds1</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found chasing the root cause behind <code>qou-kt8o</code> (the <code>dc_3/dq ≈ 4.6e6</code>
+<p>Found chasing the root cause behind <a href="../qou-kt8o/"><code>qou-kt8o</code></a> (the <code>dc_3/dq ≈ 4.6e6</code>
 staleness). It is <strong>not</strong> "one stale constant" — it is a missing pairing rule.</p>
 <h2>THE MEASUREMENT</h2>
 <p>I re-implemented the extraction <code>c_3 = (Q_codata/Q_N2 − 1)/u³</code> independently and
@@ -1242,7 +1242,7 @@ muon CODATA-2022 (…5642…)       -2.01986031187     qbeta-c3-barodd-sleak.wit
 </code></pre>
 <p><strong>So there is no single "live muon c_3".</strong> There are three, each correct at its
 own anchor, and the widely-quoted <code>-2.02020024</code> is the <strong>CODATA-2018</strong> one —
-itself superseded since <code>fca08de7d</code> moved the anchor to CODATA-2022. The
+itself superseded since <a href="https://github.com/litlfred/qou/commit/fca08de7d"><code>fca08de7d</code></a> moved the anchor to CODATA-2022. The
 barodd-sleak witness already carries the current one; the probes quoting
 "CORPUS_C3_MUON" do not.</p>
 <h2>THE DEFECT: four files, three different anchors, one constant</h2>
@@ -1258,22 +1258,22 @@ DIFFERENT muon pin, so each needs a different correction:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qbeta/qbeta_eigenphase_taylor_in_u.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_eigenphase_taylor_in_u.py"><code>qbeta/qbeta_eigenphase_taylor_in_u.py</code></a></td>
 <td>…5554… (CODATA-2018)</td>
 <td>−2.02020024</td>
 </tr>
 <tr>
-<td><code>probes/qbeta_exponentiated_per_block_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_exponentiated_per_block_probe.py"><code>probes/qbeta_exponentiated_per_block_probe.py</code></a></td>
 <td>…5573… (frozen)</td>
 <td>−2.02018813</td>
 </tr>
 <tr>
-<td><code>probes/qbeta_ck_basis_constrained_pslq.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_ck_basis_constrained_pslq.py"><code>probes/qbeta_ck_basis_constrained_pslq.py</code></a></td>
 <td>…5573… (frozen)</td>
 <td>−2.02018813</td>
 </tr>
 <tr>
-<td><code>audits/qbeta_multiblock_order_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/qbeta_multiblock_order_audit.py"><code>audits/qbeta_multiblock_order_audit.py</code></a></td>
 <td><strong>see below</strong></td>
 <td>—</td>
 </tr>
@@ -1299,7 +1299,7 @@ hardcoded constants, not from its pins.</p>
 carrying one without naming the pin it belongs to is a straddle waiting to
 happen — and four files are in exactly that state.</p>
 <h2>AND IT CAUGHT ME</h2>
-<p>I reported <code>dc_3/dq = 3.812e6</code> on PR #5942 and claimed AGENTS.md's <code>3.8375e6</code>
+<p>I reported <code>dc_3/dq = 3.812e6</code> on <a href="https://github.com/litlfred/qou/pull/5942">PR #5942</a> and claimed AGENTS.md's <code>3.8375e6</code>
 was "~0.7 % stale because the muon anchor moved". <strong>That was my own straddle</strong>:
 2018 c_3 against 2022 Δq. Computed consistently the slope is</p>
 <pre><code>CODATA-2018 c_3 with 2018 Δq   ->  3838405.9
@@ -1308,8 +1308,8 @@ CODATA-2022 c_3 with 2022 Δq   ->  3838405.9   (identical to 8 digits)
 <p><strong><code>dc_3/dq</code> is anchor-layer INVARIANT</strong> (both legs move together), AGENTS.md's
 3.84e6 is right, and my "stale" claim is retracted. Recorded here because it is
 the same error the bean is about, committed while writing about it.</p>
-<h2>Landed 2026-08-29 (PR #5952)</h2>
-<p>Three producers drained of the pre-#1422 <code>C3_EMP_MUON = -2.0097</code>, each getting
+<h2>Landed 2026-08-29 (<a href="https://github.com/litlfred/qou/pull/5952">PR #5952</a>)</h2>
+<p>Three producers drained of the pre-<a href="https://github.com/litlfred/qou/issues/1422">#1422</a> <code>C3_EMP_MUON = -2.0097</code>, each getting
 the value extracted AT ITS OWN muon pin (there is no single 'muon c_3' — the
 three pins in use give -2.02018813 / -2.02020024 / -2.01986031). Extraction
 validated by reproducing the corpus PROTON value -2.06934257712 to 12 digits.</p>
@@ -1340,17 +1340,17 @@ land, contaminated witnesses do not.</p>
 <h2>2026-08-31 — the pairing rule reached the registry, the content and AGENTS.md</h2>
 <p>This bean's general rule ("a <code>c_3</code> value is meaningless without its anchor") was
 landed into <em>producers</em> on 2026-08-29. It had not reached the places a reader
-takes the number <strong>from</strong>, and <code>qou-cds1</code> Finding B is what that cost: an agent
+takes the number <strong>from</strong>, and <a href="../qou-cds1/"><code>qou-cds1</code></a> Finding B is what that cost: an agent
 three weeks later read <code>−2.01986031187</code> as "a third value" of unknown origin,
 340× tolerance, and opened it as a defect. It was this bean's CODATA-2022 row.
-Closed against this bean; commits <code>636c1541c0</code> + <code>1ee9666f7d</code>.</p>
+Closed against this bean; commits <a href="https://github.com/litlfred/qou/commit/636c1541c0"><code>636c1541c0</code></a> + <a href="https://github.com/litlfred/qou/commit/1ee9666f7d"><code>1ee9666f7d</code></a>.</p>
 <p><strong>Sites corrected</strong> (all had <code>−2.02020024</code> as <em>today's</em> value): the sensitivity
 probe's regression target; <code>c3_even_canonical_split_contradiction.py</code> (was
 itself a straddle — <strong>frozen</strong> pin paired with the <strong>CODATA-2018</strong> <code>c_3</code>);
 <code>sleak_offset_genericity_check.py</code>; <code>ck-dk-registry.json</code> + the <code>.md</code> twin
 (<code>--twin</code> T1–T5 green after); <code>SLeakZeroCrossing.lean</code>,
 <code>FaddeevModularDouble.lean</code>, <code>ThetaLipschitzObstruction.lean</code>;
-<code>qbeta-ck-truncation-canonical.ts</code>; <code>AGENTS.md</code>. Anchors are now <strong>derived</strong>
+<code>qbeta-ck-truncation-canonical.ts</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a>. Anchors are now <strong>derived</strong>
 where they were transcribed.</p>
 <p><strong>A live self-contradiction this turned up</strong>, worse than a stale literal:
 <code>qbeta_c3_crossanchor_swing_provenance_probe.py</code> <em>computed</em> 2.3912 % / 2.4741 %
@@ -1387,19 +1387,19 @@ difference, leaving the cross-anchor swing at <strong>−0.0494823 ± 0.0052 = 9
 the same 9.5σ as the μ–p tension, because it is the same statement.
 Probe <code>qbeta-c3-muon-anchor-codata-edition-attribution</code> (11/11).</p>
 <p><strong>Still open</strong> (unchanged): re-pinning <code>Q_MUON_50_DIGIT_STR</code> and migrating the
-336 ancestor-bearing files, sequenced behind PR #5500 and <code>qou-1c4y</code>; and the
-audit docs under <code>docs/audits/</code> that record <code>−2.02020024</code> — those are dated
+336 ancestor-bearing files, sequenced behind <a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a> and <a href="../qou-1c4y/"><code>qou-1c4y</code></a>; and the
+audit docs under <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> that record <code>−2.02020024</code> — those are dated
 records of what was true then and were deliberately left alone.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-31 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: OPEN.</strong> The four files named in the bean are fixed and the attribution reproduces 11/11. The same superseded -2.0097 is still a live constant in at least 9 other producers (listed in the evidence column), and the muon re-pin waits on qou-1c4y. All these values are convention-C.</p>
-<p>Evidence: Landed: PR #5952, plus 636c1541c0 and 1ee9666f7d. The four named files are fixed: <code>qbeta_eigenphase_taylor_in_u.py:104</code> = -2.02020023502, <code>qbeta_exponentiated_per_block_probe.py:124</code> = -2.02018812814, the pslq file keeps -2.0097 only as a labelled spread constant at L109, and the multiblock audit renamed to <code>Q0_PROTON_PIN</code> (L96). <code>qbeta_c3_muon_anchor_codata_edition_attribution_probe.py</code> re-run exits 0, 11/11. <strong>Still open:</strong> at least 9 other producers use <code>-2.0097</code> as a live empirical muon c_3: <code>probes/qbeta_li2q_spectral_combiner_crossanchor_probe.py:147</code>, <code>probes/qbeta_borromean_cyclotomic_probe.py:146</code>, <code>probes/qbeta_c3_habiro_3rung_crossanchor_rigidity_probe.py:74</code>, <code>probes/phi_q_spectral_combiner_probe.py:170</code>, <code>probes/qbeta_complex_c3_fibre_probe.py:95</code>, <code>c_3_categorical_derivation_attempt.py:371</code>, <code>habiro/habiro_mode_to_ladder_bridge.py:232</code>, <code>qbeta/qbeta_ck_truncation_order_analysis.py:237</code>, <code>qbeta/qbeta_c4_qhermite_entry_gate_probe.py:61</code>. The re-pin is queued behind <code>qou-1c4y</code> (todo).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: OPEN.</strong> The four files named in the bean are fixed and the attribution reproduces 11/11. The same superseded -2.0097 is still a live constant in at least 9 other producers (listed in the evidence column), and the muon re-pin waits on <a href="../qou-1c4y/">qou-1c4y</a>. All these values are convention-C.</p>
+<p>Evidence: Landed: <a href="https://github.com/litlfred/qou/pull/5952">PR #5952</a>, plus 636c1541c0 and 1ee9666f7d. The four named files are fixed: <code>qbeta_eigenphase_taylor_in_u.py:104</code> = -2.02020023502, <code>qbeta_exponentiated_per_block_probe.py:124</code> = -2.02018812814, the pslq file keeps -2.0097 only as a labelled spread constant at L109, and the multiblock audit renamed to <code>Q0_PROTON_PIN</code> (L96). <code>qbeta_c3_muon_anchor_codata_edition_attribution_probe.py</code> re-run exits 0, 11/11. <strong>Still open:</strong> at least 9 other producers use <code>-2.0097</code> as a live empirical muon c_3: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_li2q_spectral_combiner_crossanchor_probe.py#L147"><code>probes/qbeta_li2q_spectral_combiner_crossanchor_probe.py:147</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_borromean_cyclotomic_probe.py#L146"><code>probes/qbeta_borromean_cyclotomic_probe.py:146</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_c3_habiro_3rung_crossanchor_rigidity_probe.py#L74"><code>probes/qbeta_c3_habiro_3rung_crossanchor_rigidity_probe.py:74</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/phi_q_spectral_combiner_probe.py#L170"><code>probes/phi_q_spectral_combiner_probe.py:170</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_complex_c3_fibre_probe.py#L95"><code>probes/qbeta_complex_c3_fibre_probe.py:95</code></a>, <code>c_3_categorical_derivation_attempt.py:371</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_mode_to_ladder_bridge.py#L232"><code>habiro/habiro_mode_to_ladder_bridge.py:232</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ck_truncation_order_analysis.py#L237"><code>qbeta/qbeta_ck_truncation_order_analysis.py:237</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_c4_qhermite_entry_gate_probe.py#L61"><code>qbeta/qbeta_c4_qhermite_entry_gate_probe.py:61</code></a>. The re-pin is queued behind <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (todo).</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h3>Progress (Round 73 — PR litlfred/qou#8318)</h3>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h3>Progress (Round 73 — PR <a href="https://github.com/litlfred/qou/issues/8318">litlfred/qou#8318</a>)</h3>
 <ul>
-<li>Formalized in PR <code>litlfred/qou#8318</code> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code>, Head <code>e58aca150b7054a3222889e8bb9937602e515ca4</code>, <code>scriptHash: 19f0b8589c79</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/issues/8318"><code>litlfred/qou#8318</code></a> (<code>feat/round73-symsquare-fibretl-mu3slot-sleak-deuteronz-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d5360fac6f1464f5fd03c06ef76e726e30c785fd"><code>d5360fac6f1464f5fd03c06ef76e726e30c785fd</code></a>, Head <a href="https://github.com/litlfred/qou/commit/e58aca150b7054a3222889e8bb9937602e515ca4"><code>e58aca150b7054a3222889e8bb9937602e515ca4</code></a>, <code>scriptHash: 19f0b8589c79</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T00:00:00Z">2026-08-30 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:14Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,10 +1222,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Found while answering a status question on magic-shell structure. No prior bean,
 no <code>.qa.json</code> finding, and no audit doc covers either defect (corpus-grepped:
-<code>docs/audits/</code>, <code>content/</code>, <code>computations/</code>, coordination ledgers, <code>library/</code>,
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>, <code>content/</code>, <code>computations/</code>, coordination ledgers, <code>library/</code>,
 <code>.beans/</code> — all six paths).</p>
 <p>Concerns <code>prop:magic-numbers-from-q</code>
-(<code>folio/quantum-observable-universe/observations/magic-numbers-from-q.md</code>) and
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/magic-numbers-from-q.md"><code>folio/quantum-observable-universe/observations/magic-numbers-from-q.md</code></a>) and
 its Lean <code>QOU.AtomicMass.MagicNumbersFromQ</code>.</p>
 <h2>Defect 1 — the sign test is parity, not magic</h2>
 <p>The one recorded run of the signal is
@@ -1258,12 +1258,12 @@ at <code>K = 10</code>. Measured:</p>
 the tree. Corpus grep for <code>33.2</code> returns only narrative <code>.md</code> and the Lean
 docstring that restates it (plus unrelated <code>reviewed_at</code> timestamps).</li>
 <li>The Lean names its source as <code>shell_closure_compute.py</code> /
-<code>shell-closure.witness.json</code>. <strong>Both are in <code>computations/_deprecated/</code></strong>, and
+<code>shell-closure.witness.json</code>. <strong>Both are in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong>, and
 that witness is <code>kmax = 12</code>, not <code>K = 10</code>. Its values at those Z are
 <strong>48.21 / 26.78 / 5.91</strong>, not 33.2 / 20.4 / 4.4.</li>
 </ul>
 <p>So the K=10 numbers are of unrecorded provenance — the same class as the
-<code>kappa ~ -1.0708</code> provenance loss in <code>qou-o16k</code>, one block over.</p>
+<code>kappa ~ -1.0708</code> provenance loss in <a href="../qou-o16k/"><code>qou-o16k</code></a>, one block over.</p>
 <h2>Defect 3 — <code>Phi_signal</code> is a hardcoded lookup, and the Lean is near-vacuous</h2>
 <p><code>Phi_signal (K Z : ℕ) (_q : ℝ)</code> <strong>discards its <code>q</code> argument</strong> (note the
 underscore) and returns a 3-entry <code>if</code>-table, 0 elsewhere. Consequences:</p>
@@ -1283,7 +1283,7 @@ the type does not carry) and the <code>def</code>-disguised-tabulation shape. No
 flagged by the vacuity audit — it keys on <code>: True</code> and trivial bodies, and a
 lookup table is neither.</p>
 <h2>Third reading of the same numbers (inconsistency, lower priority)</h2>
-<p><code>observations/k12-barrier-bypass.md:30</code> calls <code>+33.2, +20.4, +4.4</code> <em>"agreement
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/k12-barrier-bypass.md#L30"><code>observations/k12-barrier-bypass.md:30</code></a> calls <code>+33.2, +20.4, +4.4</code> <em>"agreement
 deltas between framework predictions and CODATA at {2, 8, 20}"</em> — a different
 quantity (agreement deltas, not character second differences) at a different
 Z-set ({2,8,20} vs {8,20,28}). At most one reading is right.</p>

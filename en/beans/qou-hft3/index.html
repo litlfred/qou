@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What happened</h2>
-<p><code>computations/atomic_tr_m_helium4.py</code> cross-checks two routes to |tr_M(⁴He)| on
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atomic_tr_m_helium4.py"><code>computations/atomic_tr_m_helium4.py</code></a> cross-checks two routes to |tr_M(⁴He)| on
 H₁₂:</p>
 <ul>
 <li><strong>(A) disjoint product</strong> — <code>|tr_M(⁴He)| = |tr_M(p)|² · |tr_M(n)|²</code>, read from
@@ -1241,7 +1241,7 @@ printed, not asserted, so nothing downstream notices.</p>
 reads as "not checked"; it was in fact "checked and cannot pass", and the
 timeout hid which.</p>
 <h2>Why it suddenly completes</h2>
-<p>Not the row-cap optimisation landed in the same pass (<code>qou-fq0f</code>, ~100x on the
+<p>Not the row-cap optimisation landed in the same pass (<a href="../qou-fq0f/"><code>qou-fq0f</code></a>, ~100x on the
 Wenzl bridge): this producer uses <code>markov_trace_of_word</code>, an independent
 recursion, and imports the bridge nowhere. It went from >480 s to 16.5 s for
 some other reason — a sibling's merged work today, or machine variance. Worth
@@ -1254,14 +1254,14 @@ the disjoint-product arm squares values it did not compute.</li>
 <li><strong>The word is not the canonical one.</strong> It is hand-specified —
 <code>σ₁⁷σ₂⁴ · σ₄⁷σ₅⁴ · σ₇⁶σ₈⁴σ₇⁻¹ · σ₁₀⁶σ₁₁⁴σ₁₀⁻¹</code>, 44 crossings — not
 <code>atom_braid_word_3A(2,2)</code>, so this "helium-4" is a different braid from the
-one the intra-ordering ruling (<code>qou-hu1f</code>) governs. Its inputs are also
+one the intra-ordering ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) governs. Its inputs are also
 grouped-era: <code>abs_tr_p = 1.1457596924573</code> is the <strong>superseded grouped</strong>
 proton value; the ruling gives 0.62932842249. Whatever (A) and (B) are
 comparing, it is not the production ⁴He.</li>
 <li><strong>A printed ✗ must not exit 0.</strong> That is the defect that let this sit.</li>
 </ol>
 <h2>Now reachable, which changes the options</h2>
-<p><code>qou-fq0f</code> made the Wenzl bridge run at H₁₂ in <strong>19.4 s</strong> (previously
+<p><a href="../qou-fq0f/"><code>qou-fq0f</code></a> made the Wenzl bridge run at H₁₂ in <strong>19.4 s</strong> (previously
 unreachable), and <code>atomic_tr_m_helium4.py</code>'s own header already anticipates
 this: line 25 says it should move to <code>tr_M_via_wenzl_bridge_mpfr.py</code> "once the
 y-lambda witness is extended". It is extended and the bridge is fast. A <strong>third,
@@ -1324,13 +1324,13 @@ disjoint word</strong>. Item 2 above was the whole of it.</p>
 </table>
 <p>The first two agreeing <strong>is</strong> the Schur-Weyl identity <code>Σ_λ y_λ χ^λ = tr_M</code>
 holding on the canonical word — the test the disjoint word fails by ~5, the
-same failure PR #564 measured on the deuteron.</p>
+same failure <a href="https://github.com/litlfred/qou/pull/564">PR #564</a> measured on the deuteron.</p>
 <p>The third also discriminates the pn convention without assuming it:
 <code>bring_color_weighted</code> matches to 30 digits, <code>chi_lambda_braid</code> and <code>uniform</code>
 give 0.013547 (20 % off). Independent confirmation of the owner's 2026-08-15 R3
 ruling.</p>
 <p><strong>What was actually blocking it</strong> was not tractability. The module's own header
-prescribed this fix and named its precondition; the row cap (<code>qou-fq0f</code>) met it.
+prescribed this fix and named its precondition; the row cap (<a href="../qou-fq0f/"><code>qou-fq0f</code></a>) met it.
 <code>canonical_tr_m_helium4_stub.py</code>'s intractability estimate was wrong in both
 factors it cited — 70 of its 77 partitions carry weight identically zero, and
 its "max dim 7700" is (5,3,2,1,1), a five-row shape the cap annihilates.</p>
@@ -1338,7 +1338,7 @@ its "max dim 7700" is (5,3,2,1,1), a five-row shape the cap annihilates.</p>
 takes jet-tracker signed integers, which express σ and σ⁻¹ only; the canonical
 word carries the uniform pn interface -h/2 (×8) and one Bring colour-weighted
 interface. Not a budget problem — an input-format one.</p>
-<p>Follow-up opened: <strong><code>qou-y2o7</code></strong> — <code>compute_tau_M_nucleon_H3</code> is locked to the
+<p>Follow-up opened: <strong><a href="../qou-y2o7/"><code>qou-y2o7</code></a></strong> — <code>compute_tau_M_nucleon_H3</code> is locked to the
 grouped ordering by its monotone-only χ kernel, and 18 consumers inherit it.</p>
 <h3>Correction to the table above — which routes are independent of what</h3>
 <p>The commit message and the table say the second route is

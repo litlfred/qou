@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T17:46:48Z">2026-09-14 17:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:17Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,9 +1221,9 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>ANSWERED 2026-09-14 — the defect IS charge-sensitive, and its charge dependence is ONE bond factor</h2>
-<p>Probe: <code>computations/probes/dressed_interleaved_cross_term_charge_parity_probe.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/dressed_interleaved_cross_term_charge_parity_probe.py"><code>computations/probes/dressed_interleaved_cross_term_charge_parity_probe.py</code></a>
 (11/11, exact sympy over <code>ℚ(q,d₀,d₁,d₂)</code>, zero raw float64 in the witness).
-Lean: <code>QOU/MassTheory/BondChannelTzParity.lean</code> §7, 7 theorems, sorry-free,
+Lean: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean"><code>QOU/MassTheory/BondChannelTzParity.lean</code></a> §7, 7 theorems, sorry-free,
 axioms <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <h3>First, the name was wrong and it matters</h3>
 <p>I had called the target "a non-Markov-invariant functional". The Markov trace <strong>is</strong>
@@ -1233,7 +1233,7 @@ the defect depends on the ORDER of the letters. That order-dependence is the
 exchange-sensitivity the arc wants, and it is a property of the <em>existing</em> trace, not
 of a new object. Chasing a "new functional" would have been chasing nothing.</p>
 <h3>The derivation</h3>
-<p><code>qou-kru4</code> establishes the defect on <strong>bare</strong> generators at <code>n = 4</code>:
+<p><a href="../qou-kru4/"><code>qou-kru4</code></a> establishes the defect on <strong>bare</strong> generators at <code>n = 4</code>:
 <code>tr(g₀g₁g₀g₂g₁) − tr(g₀²g₁²g₂) = z(z² − hz − 1)</code>, negative at convention D.
 Production bonds are <strong>charge-dressed</strong>: <code>b_i = σ_i + d_i·1</code> with <code>d_pp = 0</code>,
 <code>d_pn = −h(½ − δ/4)</code>, <code>d_nn = −h</code>. Nobody had asked whether the defect sees charge.</p>
@@ -1257,9 +1257,9 @@ charge-blind scalar cannot move a mirror odd/even ratio, so</p>
 </code></pre>
 <p>and the interleaved word class inherits the bond channel's isospin parity <strong>verbatim</strong>
 — the same structure <code>bondOfTz_even_iff_classical</code> proves cannot be even at any
-<code>q > 1</code>, and the same α-free discriminant that misses by 19.0 % (<code>qou-1pig</code>).</p>
+<code>q > 1</code>, and the same α-free discriminant that misses by 19.0 % (<a href="../qou-1pig/"><code>qou-1pig</code></a>).</p>
 <p><strong>So the word-class route can supply MAGNITUDE and provably cannot supply a different
-CHARGE STRUCTURE.</strong> That is not a disappointment for <code>qou-kru4</code>, whose interest in it
+CHARGE STRUCTURE.</strong> That is not a disappointment for <a href="../qou-kru4/"><code>qou-kru4</code></a>, whose interest in it
 is the extensive term (the defect is negative ⇒ extra binding) — it is a clean
 separation of what that route can and cannot do.</p>
 <p>Lean §7 states the general principle rather than the instance:
@@ -1275,7 +1275,7 @@ difference <code>0.15736012870</code>.</p>
 <p><strong>(b)</strong> for this cross term: the invariant is the exact factorisation, and a
 charge-blind factor cannot change a ratio. <strong>(a)</strong> as a statement about word-class
 routes in general — this is one interleaved word at <code>n = 4</code>, and other classes at
-higher <code>n</code> need not factor this way. Which word class a nucleus is remains <code>qou-5vhf</code>;
+higher <code>n</code> need not factor this way. Which word class a nucleus is remains <a href="../qou-5vhf/"><code>qou-5vhf</code></a>;
 the production atom word is sequential, so <strong>no production number moves</strong>.</p>
 <h2>🛑 SAME DAY — the n=4 prune does NOT generalise. Reopened.</h2>
 <p>Tested immediately, because a prune is only a prune if it survives a longer word.
@@ -1309,7 +1309,7 @@ factor's and against the AME target. It is a derived number — <code>f₀</code
 and <code>c(q)</code> are all fixed by <code>q₀</code>, nothing chosen.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Is <code>f₀² + f₂²</code> (sum of squares, no cross term) a general pattern or an <code>n=5</code>
 accident? <code>n = 6</code> decides, and the probe runs in seconds.</li>
-<li class="task-list-item"><input type="checkbox" disabled> Which word class a nucleus actually is — <code>qou-5vhf</code>, unchanged. The production
+<li class="task-list-item"><input type="checkbox" disabled> Which word class a nucleus actually is — <a href="../qou-5vhf/"><code>qou-5vhf</code></a>, unchanged. The production
 atom word is sequential, so none of this moves a production number yet.</li>
 </ul>
 <h2>Both open items ANSWERED — 2026-09-14 second tranche</h2>
@@ -1361,26 +1361,26 @@ against the target and is forbidden (§NO FITTING). No assignment at <code>n = 5
 equals the target — the nearest bracket it at <code>0.2058</code> and <code>0.3022</code>.</p>
 <h3>Status</h3>
 <p>Items 1 and 2 are closed. Bean stays <strong><code>todo</code></strong>: item 3 is unchanged and is the
-one that matters — <strong>which word class a nucleus actually is</strong> (<code>qou-5vhf</code>). Until
+one that matters — <strong>which word class a nucleus actually is</strong> (<a href="../qou-5vhf/"><code>qou-5vhf</code></a>). Until
 that is derived independently, nothing here predicts anything, and the production
 atom word is sequential, so no production number moves.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> (<code>ready: b3288da132ea8d0d185d184a5e18432c89e4858e</code>).</li>
 </ul>
-<h2>Progress Update (Round 67 — PR #8279)</h2>
+<h2>Progress Update (Round 67 — <a href="https://github.com/litlfred/qou/pull/8279">PR #8279</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8279"><code>litlfred/qou#8279</code></a> (branch <code>feat/round67-diproton-coordination-markov-cut-parity-43c1</code>, Commit 1 <code>cfebb01621939a34b7b6881f7cb1f8c1de011515</code>, Commit 2 / Head <code>6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8279"><code>litlfred/qou#8279</code></a> (branch <code>feat/round67-diproton-coordination-markov-cut-parity-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/cfebb01621939a34b7b6881f7cb1f8c1de011515"><code>cfebb01621939a34b7b6881f7cb1f8c1de011515</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6"><code>6ad7f37ff2f830c6b6b24c3e111bd408c518e8e6</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean (</code>parityRatioSlope_at_one_and_cayley<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/diproton_coordination_markov_cut_parity_probe.py</code> (<code>scriptHash: 54f10b23e4d2</code>) + <code>test/results/witnesses/diproton-coordination-markov-cut-parity.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>
 <h2>2026-11-17 sibling sweep</h2>
-<p>See qou-078y: cyclic-square cross-term branch is related (dressing-blind cross term).
+<p>See <a href="../qou-078y/">qou-078y</a>: cyclic-square cross-term branch is related (dressing-blind cross term).
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
 <h2>2026-09-14 note, ported 2026-11-21 from the stranded branch <code>claude/cyclic-square-cross-term-is-dressing-blind-2026-09-14</code> (commit c8aacf3343, old <code>.beans/</code> path). Superseded-word caveat of 2026-11-15 above applies to any old-letter numbers below; the Lean is for generic bond weights.</h2>
 <h2>FOLLOW-ON 2026-09-14 — the MECHANISM behind "d₀ and d₁ are absent", now proved</h2>
@@ -1448,7 +1448,7 @@ Hecke collapse per side; both sides are <code>h z² tr x + z tr x</code>. <code>
 cyclicity alone, using the same <code>hxc</code> commutation <code>cyclicSquare_cross_term</code> already
 assumes. So the blindness is the revisit-class table read <strong>one degree down</strong>, not a
 coincidence of one computation.</p>
-<p><strong>Probe</strong> <code>computations/probes/cyclic_square_cross_term_dressing_blind_probe.py</code>, 12/12,
+<p><strong>Probe</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/cyclic_square_cross_term_dressing_blind_probe.py"><code>computations/probes/cyclic_square_cross_term_dressing_blind_probe.py</code></a>, 12/12,
 exact sympy over ℚ(q,d₀,d₁), zero floating point. Measured (reported, not asserted):</p>
 <pre><code>Δ₃(d₀,d₁) = −(q²−q+1)(q²+q+1)/(q²+1)²      free symbols = ['q']
 </code></pre>
@@ -1463,11 +1463,11 @@ candidate carrier for a charge-antisymmetric (EM / mirror) term, however it is w
 Scope (b) — the exclusion rests on a proved bracket identity plus three proved
 vanishings, not on a numerical miss.</p>
 <h3>🛑 CORRECTION to the Status paragraph above — wrong bean cited</h3>
-<p>The closing line cites <strong><code>qou-5vhf</code></strong> as the carrier of "which word class a nucleus
-actually is". <strong>That is the wrong bean.</strong> <code>qou-5vhf</code> is <code>completed</code> and is about <em>the
+<p>The closing line cites <strong><a href="../qou-5vhf/"><code>qou-5vhf</code></a></strong> as the carrier of "which word class a nucleus
+actually is". <strong>That is the wrong bean.</strong> <a href="../qou-5vhf/"><code>qou-5vhf</code></a> is <code>completed</code> and is about <em>the
 substrate complexity bound cannot select a link</em> — a different question. The live
-carriers for item 3 are <strong><code>qou-sorn</code></strong> (which non-monotone words carry a cross term)
-and <strong><code>qou-kru4</code></strong> (the bond-multiplicativity defect itself). Item 3 is unchanged and is
+carriers for item 3 are <strong><a href="../qou-sorn/"><code>qou-sorn</code></a></strong> (which non-monotone words carry a cross term)
+and <strong><a href="../qou-kru4/"><code>qou-kru4</code></a></strong> (the bond-multiplicativity defect itself). Item 3 is unchanged and is
 still the one that matters; the production atom word is sequential, so no production
 number moves either way.</p>
 <h2>2026-11-21: revived on <code>claude/cyclic-square-dressing-blind-revive-2026-11-17</code></h2>

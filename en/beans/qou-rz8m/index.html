@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T11:05:51Z">2026-08-09 11:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-19T16:48:42Z">2026-11-19 16:48 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found during <code>/prepare-merge</code> on PR #4597
+<p>Found during <code>/prepare-merge</code> on <a href="https://github.com/litlfred/qou/pull/4597">PR #4597</a>
 (<code>claude/hypercharge-second-invariant-2026-08-02</code>).</p>
 <h2>Symptom</h2>
-<p><code>scripts/check-sidecars.sh</code> reports <em>"authors-note Lean-coverage stats
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> reports <em>"authors-note Lean-coverage stats
 STALE (proved-counts drifted)"</em>. Running the prescribed fix,
 <code>bun run scripts/refresh-authors-note.ts</code>, rewrites the advertised
 coverage <strong>downward</strong>:</p>
@@ -1275,16 +1275,16 @@ coverage <strong>downward</strong>:</p>
 cannot drop keys it still writes, so the committed file was produced
 by a <em>different version</em> of
 <code>folio-assistant/scripts/lean-coverage</code>.</li>
-<li><strong>PR #4597 adds only library Lean</strong> — <code>QOU/StandardModel/*.lean</code>
+<li><strong><a href="https://github.com/litlfred/qou/pull/4597">PR #4597</a> adds only library Lean</strong> — <code>QOU/StandardModel/*.lean</code>
 with no <code>.ts</code>/<code>.md</code> content-block siblings. <code>computeStats</code> counts
 <em>provable content blocks</em>; a branch that adds zero content blocks
 cannot move that count by 23.</li>
 </ol>
 <p>So the delta measures the platform clone
-(<code>scripts/setup-folio-assistant.sh</code> → whatever <code>folio-assistant</code> HEAD
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> → whatever <code>folio-assistant</code> HEAD
 is at the time) against whichever platform version last wrote the
 committed JSON — not any change in the paper.</p>
-<p>The refresh was therefore <strong>reverted, not committed</strong>, on #4597:
+<p>The refresh was therefore <strong>reverted, not committed</strong>, on <a href="https://github.com/litlfred/qou/issues/4597">#4597</a>:
 committing it would have published a false 93.9% and silently dropped
 two schema keys, attributing a platform-version change to this PR.</p>
 <h2>Why it matters</h2>
@@ -1305,7 +1305,7 @@ false positive and do <strong>not</strong> commit the refresh from a feature
 branch.</li>
 </ol>
 <h2>Completed (2026-11-19)</h2>
-<p>Completed: fixed <code>scripts/refresh-authors-note.ts</code> import path and refreshed <code>introduction/authors-note.md</code> + <code>introduction/lean-coverage.json</code> to <code>741/741 provable sorry-free (100%)</code> (<code>refresh-authors-note.ts --check</code> exit <code>0</code>).</p>
+<p>Completed: fixed <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/refresh-authors-note.ts"><code>scripts/refresh-authors-note.ts</code></a> import path and refreshed <code>introduction/authors-note.md</code> + <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/introduction/lean-coverage.json"><code>introduction/lean-coverage.json</code></a> to <code>741/741 provable sorry-free (100%)</code> (<code>refresh-authors-note.ts --check</code> exit <code>0</code>).</p>
 
 
 </section>

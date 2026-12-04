@@ -1216,17 +1216,17 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was wrong</h2>
-<p>Ten committed probes under <code>computations/probes/</code> did</p>
+<p>Ten committed probes under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> did</p>
 <pre><code>from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr
 </code></pre>
 <p>and that module is <strong>not in the repository</strong>. It lived in one of the five
-root-level agent-scratch dirs untracked by <code>0763606e4f</code>, so every one of those
+root-level agent-scratch dirs untracked by <a href="https://github.com/litlfred/qou/commit/0763606e4f"><code>0763606e4f</code></a>, so every one of those
 probes has been unrunnable in a fresh clone ever since — their committed
 witnesses could not be reproduced by anyone. Found while re-running producers
 for the q₀ migration: 10 of 24 failures were this single <code>ModuleNotFoundError</code>.</p>
 <p><code>hoefsmit_seminormal_form_probe.py</code> states the stakes itself: <em>"A failure here
 would invalidate every probe that uses canonical Hoefsmit downstream (the
-entire H_n cluster of PR #818 and beyond)."</em> The gate for the cluster could
+entire H_n cluster of <a href="https://github.com/litlfred/qou/pull/818">PR #818</a> and beyond)."</em> The gate for the cluster could
 not run.</p>
 <p>The repo already knew about the <strong>class</strong>: <code>producer-importability-audit</code>
 records <em>"72 producers cannot import a module that lives in this repo … Each
@@ -1234,7 +1234,7 @@ one owns at least one committed witness that cannot be regenerated, so no
 staleness check can ever fire on it"</em> — and closes <strong>"Reported, not fixed."</strong>
 This closes the <code>probe_staircase_ew_k3_categorical</code> slice, 10 of the 72.</p>
 <h2>Fix</h2>
-<p><code>computations/hecke/hoefsmit_mpfr.py</code> — <code>build_hoefsmit_mpfr(shape, q)</code>, an
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hoefsmit_mpfr.py"><code>computations/hecke/hoefsmit_mpfr.py</code></a> — <code>build_hoefsmit_mpfr(shape, q)</code>, an
 mpmath transcription of <code>_hoefsmit_build</code> from the live symbolic builder
 <code>hecke_character_symbolic.py</code>. Not a guess: <code>_selftest</code> builds symbolically in
 a sympy Symbol, substitutes q₀, and compares entrywise on every λ ⊢ n for

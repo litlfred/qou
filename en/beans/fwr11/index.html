@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T10:55:00Z">2026-08-10 10:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch <code>claude/agent-beans-stalled-ioej5d</code>, PR #4921. Picked up from the stalled
-<code>fwr10</code> session.</p>
-<p><strong>What was inherited, and what was not.</strong> PR #4908 carries only the <code>fwr10</code> bean
+<p>Branch <code>claude/agent-beans-stalled-ioej5d</code>, <a href="https://github.com/litlfred/qou/pull/4921">PR #4921</a>. Picked up from the stalled
+<a href="../fwr10/"><code>fwr10</code></a> session.</p>
+<p><strong>What was inherited, and what was not.</strong> <a href="https://github.com/litlfred/qou/pull/4908">PR #4908</a> carries only the <a href="../fwr10/"><code>fwr10</code></a> bean
 claim. The 37 proposed additions and the verifier that was checking them were
 lost with the session context — nothing was committed, so nothing was taken on
 trust. The scoping was rebuilt from scratch and reproduces the stalled
@@ -1279,18 +1279,18 @@ in their own first line, three run under the parent's numbered claim headings
 verbatim, one restates the parent's claim as its opening sentence, one matches
 the parent's wording, one concludes exactly the parent's statement, one derives
 the table the parent asserts. Every added edge points <strong>backward</strong> (d = 1..417),
-so none costs a forward reference — the check <code>fwr9</code> applied to its own
+so none costs a forward reference — the check <a href="../fwr9/"><code>fwr9</code></a> applied to its own
 addition. Cross-check: the two candidates that scored <em>forward</em> were exactly the
 two the reading had already rejected as wrong parents.</p>
 <p><code>proofOf:</code> normalised to the documented <code>of:</code>, kept alongside the new <code>uses[]</code>
 entry. Deleting authored intent because the platform does not read it yet is the
-wrong direction; <code>prn1</code> is the standing lesson on bulk removal of declarations.</p>
+wrong direction; <a href="../prn1/"><code>prn1</code></a> is the standing lesson on bulk removal of declarations.</p>
 <p><strong>Not landed.</strong> <code>prf:q-bessel-c-k-recurrence-cfinite</code> and
 <code>prf:q-bessel-second-order-qdifference</code> both point at
 <code>prop:q-beta-c-k-recursion-from-habiro-q-difference</code> — a parent their own text
 never names, that declares no <code>proofs[]</code>, and that is marked scaffolding. Their
 <code>of:</code> may itself be mis-aimed: the "edge is wrong, not the position" case
-<code>fwr7</code> was about, where one reader is known to get it wrong.</p>
+<a href="../fwr7/"><code>fwr7</code></a> was about, where one reader is known to get it wrong.</p>
 <h2>The second reader: 6 keep, 3 revert</h2>
 <p>Ran after the fact, briefed to refute and told explicitly that <em>"when in doubt,
 keep"</em> is not an acceptable tie-break. It overturned three, and <strong>two of the
@@ -1303,7 +1303,7 @@ carries no argument at all, deferring to <code>QBesselContiguityRecurrence.lean<
 <li><code>prf:terminal-resolution</code> — I argued it "derives the CODATA masses the
 parent's table asserts." Wrong on the facts: it derives only p and n, by a
 route the table does not use, and never touches the deuteron or binding-energy
-rows. See bean <code>trm1</code> — the proposition over-claims against its own proof.</li>
+rows. See bean <a href="../trm1/"><code>trm1</code></a> — the proposition over-claims against its own proof.</li>
 <li><code>prf:categorical-archimedean-bridge</code> — the proof states its own goal
 self-containedly and closes against <code>ex:q-ext-deriv</code>; its unmet prerequisites
 are the definitions of <code>d_q</code> and the weight decomposition, not the parent.</li>
@@ -1335,19 +1335,19 @@ violation); <code>prop:jackson-q-bessel-contiguity-recurrence</code> declares no
 <code>ProofSchema</code> and <code>content-graph.ts</code> reads it, or the docstring calling it
 canonical stops saying so. Until then every <code>of:</code> in the corpus is decoration.
 Not changed cross-repo unasked.</li>
-<li><strong>The <code>fwr10</code> scoping misses a class.</strong> It selects blocks with an <em>empty</em>
+<li><strong>The <a href="../fwr10/"><code>fwr10</code></a> scoping misses a class.</strong> It selects blocks with an <em>empty</em>
 <code>uses[]</code>. <code>prf:genus-filtration-ideal</code> has a non-empty one and still names
 four lemmas in prose while declaring one — a completeness defect no
 empty-<code>uses[]</code> scan can see. The 41-block head should be joined by a
 "declares some, names more" pass.</li>
-<li><strong>The 41-block high-signal head is still unworked</strong> — the original <code>fwr10</code>
+<li><strong>The 41-block high-signal head is still unworked</strong> — the original <a href="../fwr10/"><code>fwr10</code></a>
 scope.</li>
 </ol>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10088 &#x26; folio-assistant-sci#233 (<code>24a6b857af15db6891231dec89dadf9822ad1aeb</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10088">PR #10088</a> &#x26; folio-assistant-sci#233 (<a href="https://github.com/litlfred/qou/commit/24a6b857af15db6891231dec89dadf9822ad1aeb"><code>24a6b857af15db6891231dec89dadf9822ad1aeb</code></a>).</li>
 </ul>
 
 

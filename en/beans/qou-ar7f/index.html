@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T13:45:21Z">2026-09-03 13:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:13Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-09-03 while draining the <code>Prop</code>-valued-field category the cited-not-proved audit added (#6491). The drain is <strong>not</strong> 96 independent reshapes, and <code>QOU/Mathlib/HeckeAlgebra.lean</code> — which has four of them, i.e. the Hecke representation theory the mass derivation runs through — is the worked case.</p>
+<p>Measured 2026-09-03 while draining the <code>Prop</code>-valued-field category the cited-not-proved audit added (<a href="https://github.com/litlfred/qou/issues/6491">#6491</a>). The drain is <strong>not</strong> 96 independent reshapes, and <code>QOU/Mathlib/HeckeAlgebra.lean</code> — which has four of them, i.e. the Hecke representation theory the mass derivation runs through — is the worked case.</p>
 <h2>What the four carriers actually are</h2>
 <table>
 <thead>
@@ -1236,7 +1236,7 @@ details.bb-more > .bb-log-list {
 <td><code>StandardYoungCount</code></td>
 <td>was no → <strong>yes</strong></td>
 <td>was no → <strong>yes</strong></td>
-<td><strong>DONE</strong> (#6491): field restated as <code>∑_λ (dim λ)² = n!</code>, inhabited from <code>dimSYT</code> + <code>RSKBridge.RSK_substrate_proved</code>. Had ZERO consumers, so free.</td>
+<td><strong>DONE</strong> (<a href="https://github.com/litlfred/qou/issues/6491">#6491</a>): field restated as <code>∑_λ (dim λ)² = n!</code>, inhabited from <code>dimSYT</code> + <code>RSKBridge.RSK_substrate_proved</code>. Had ZERO consumers, so free.</td>
 </tr>
 <tr>
 <td><code>WenzlBridge</code></td>
@@ -1265,7 +1265,7 @@ details.bb-more > .bb-log-list {
 <li><code>QOU.HeckeAlgebra.WedderburnDecomposition</code> — <code>abbrev … : Type</code> (<code>Wedderburn.lean:68</code>), a concrete indexed family of matrices. No <code>Prop</code>-valued fields. Real.</li>
 <li><code>QOU.Mathlib.HeckeAlgebra.WedderburnDecomposition</code> — the <code>class</code> with <code>blocks_sum_to_one : Prop</code> etc.</li>
 </ul>
-<p>The concrete development (<code>QOU.HeckeAlgebra.MarkovTrace</code>) uses the <strong>concrete</strong> one. Only <strong>3 files</strong> import <code>QOU.Mathlib.HeckeAlgebra</code>, and one of them (<code>Mathlib/Summary.lean</code>) is red on main anyway (established in <code>qou-fngs</code>). So the abstract trio has essentially no traffic.</p>
+<p>The concrete development (<code>QOU.HeckeAlgebra.MarkovTrace</code>) uses the <strong>concrete</strong> one. Only <strong>3 files</strong> import <code>QOU.Mathlib.HeckeAlgebra</code>, and one of them (<code>Mathlib/Summary.lean</code>) is red on main anyway (established in <a href="../qou-fngs/"><code>qou-fngs</code></a>). So the abstract trio has essentially no traffic.</p>
 <p><strong>Consequence for the drain:</strong> reshaping <code>WenzlBridge</code> is not even expressible without first reshaping <code>MarkovTrace</code> and <code>WedderburnDecomposition</code>, because its statement needs their fields — the three form a dependency chain, and <code>StandardYoungCount</code> was the only leaf. Re-pointing consumers at the concrete development and retiring the shadows is the cheaper and more honest move, but it is an owner call about what that abstract bundle is for, so it is NOT done here.</p>
 <h2>The genuine gap is the AXIOMS, not the Prop fields</h2>
 <p><code>wenzlBridge</code> (<code>MarkovTrace.lean:283</code>) is proved <code>rfl</code>, because <code>markovTraceOnWedderburn</code> is <strong>defined</strong> as exactly the sum it equates to:</p>
@@ -1274,8 +1274,8 @@ details.bb-more > .bb-log-list {
 
 @[simp] theorem wenzlBridge (x) : markovTraceOnWedderburn x = ∑ … := rfl
 </code></pre>
-<p>So the "Wenzl bridge (categorical identity)" is <strong>true by definition, not derived</strong> — its own docstring calls the def "(axiomatised)". The <code>AGENTS.md</code> §"Defined residual ≠ derived decomposition" trap, one file over: a <code>def</code> written with <code>:=</code> and then reasoned about as though it were <em>the</em> categorical identity.</p>
-<p>What is genuinely unproved is that this def agrees with the <strong>actual</strong> Markov trace <code>markovTrace : HeckeElement n → ℝ</code>, and that is carried by real axioms already in the audit's 21: <code>markovTrace_linear</code>, <code>MarkovTrace_markov_axiom</code> (<code>HeckeAlgebra/MarkovTrace.lean:169</code>), <code>markov_trace_unique_axiom</code> (<code>Hecke/MarkovTrace.lean:125</code>).</p>
+<p>So the "Wenzl bridge (categorical identity)" is <strong>true by definition, not derived</strong> — its own docstring calls the def "(axiomatised)". The <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §"Defined residual ≠ derived decomposition" trap, one file over: a <code>def</code> written with <code>:=</code> and then reasoned about as though it were <em>the</em> categorical identity.</p>
+<p>What is genuinely unproved is that this def agrees with the <strong>actual</strong> Markov trace <code>markovTrace : HeckeElement n → ℝ</code>, and that is carried by real axioms already in the audit's 21: <code>markovTrace_linear</code>, <code>MarkovTrace_markov_axiom</code> (<code>HeckeAlgebra/MarkovTrace.lean:169</code>), <code>markov_trace_unique_axiom</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/Hecke/MarkovTrace.lean#L125"><code>Hecke/MarkovTrace.lean:125</code></a>).</p>
 <p><code>wenzlBridge</code> being <code>@[simp]</code> is harmless as a rewrite. What is not harmless is the docstring presenting it as "the categorical content that the Python compute layer implements" — a reader can take it as establishing the identity, and it establishes that the def is the def.</p>
 <h2>Next, in priority order</h2>
 <ol>
@@ -1286,7 +1286,7 @@ details.bb-more > .bb-log-list {
 <h2>Method note</h2>
 <p>This is the <strong>fifth</strong> "it already exists elsewhere / X is not needed" of the session (after RSK for the branching identity, spectral-sequence theory for the collapse, Goursat for Cauchy, and the SYT count "when it lands"), and the <strong>fourth</strong> namespace collision (<code>rskBurnsideHolds</code> ×2, <code>RSK_substrate_proved</code>'s prefix, <code>MarkovTrace</code>'s 123 false consumers, and now <code>WedderburnDecomposition</code>). Both are worth checking first, by reflex, on anything in this corpus that looks blocked or looks like a fresh build.</p>
 <h2>2026-09-03 — the 11 HeckeAlgebra Prop fields are NOT part of the defect population</h2>
-<p>Measured on <code>origin/main</code> with <code>scripts/lean-cited-not-proved-audit.py --kind prop-field</code>, after adding a <code>consumed</code> / <code>unconsumed</code> discriminator (PR #6543).</p>
+<p>Measured on <code>origin/main</code> with <code>scripts/lean-cited-not-proved-audit.py --kind prop-field</code>, after adding a <code>consumed</code> / <code>unconsumed</code> discriminator (<a href="https://github.com/litlfred/qou/pull/6543">PR #6543</a>).</p>
 <p>I have twice told the author that the 39 self-nominating <code>Prop</code> fields were a
 queue, and that 11 of them were blocked on this bean's owner decision. <strong>Both
 halves were wrong.</strong> The corpus splits:</p>

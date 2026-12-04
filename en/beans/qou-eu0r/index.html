@@ -1287,17 +1287,17 @@ stale clone is not evidence — worth knowing independently of this bug.</p>
 the six fields above take effect rather than being dropped.</p>
 <p>Until then: do <strong>not</strong> put an author note on a <code>prose</code>, <code>table</code>, <code>equation</code> or
 <code>diagram</code> block. Recorded in AGENTS.md §4d.</p>
-<h2>CLOSED 2026-09-05 — duplicate of <code>qou-3v8h</code>, and the underlying defect is fixed</h2>
-<p><code>qou-bstl</code> identified this and <code>qou-3v8h</code> as <strong>the same defect filed twice,
+<h2>CLOSED 2026-09-05 — duplicate of <a href="../qou-3v8h/"><code>qou-3v8h</code></a>, and the underlying defect is fixed</h2>
+<p><a href="../qou-bstl/"><code>qou-bstl</code></a> identified this and <a href="../qou-3v8h/"><code>qou-3v8h</code></a> as <strong>the same defect filed twice,
 four days apart</strong>, and noted the title-Jaccard duplicate detector missed the
 pair at 0.375 because one says <em>"authorNotes is silently dropped on ..."</em> and
 the other <em>"Schema silently drops authorNotes on ..."</em> — same defect,
 different verbs.</p>
-<p>The defect is now fixed in the product: folio-assistant <code>a117daa</code> (2026-09-03)
+<p>The defect is now fixed in the product: folio-assistant <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> (2026-09-03)
 makes all four kinds extend <code>BlockBaseSchema</code>, confirmed an ancestor of that
 repo's <code>main</code> and verified by parse (all of <code>authorNotes</code>/<code>defines</code>/<code>cites</code>/
 <code>computation</code> retained on all four). Full evidence, the five invented-field
-names, and the AGENTS.md 4d correction are recorded in <code>qou-3v8h</code>.</p>
+names, and the AGENTS.md 4d correction are recorded in <a href="../qou-3v8h/"><code>qou-3v8h</code></a>.</p>
 
 
 </section>

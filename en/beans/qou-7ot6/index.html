@@ -1217,8 +1217,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Context</h2>
 <p>Found by <a href="../computations/codata_corpus_literal_scan.py"><code>codata_corpus_literal_scan.py</code></a>
-(PR #5302). The full site list is in
-<code>computations/codata-corpus-vintage-scan.witness.json</code>; the analysis is
+(<a href="https://github.com/litlfred/qou/pull/5302">PR #5302</a>). The full site list is in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata-corpus-vintage-scan.witness.json"><code>computations/codata-corpus-vintage-scan.witness.json</code></a>; the analysis is
 <a href="../docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md"><code>docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md</code></a>.</p>
 <p><strong>447 SOURCE sites</strong> (<code>.py</code>/<code>.lean</code>/<code>.ts</code>) hand-type a CODATA constant from an
 earlier adjustment — full-length, not truncated, so <code>codata_truncation_audit</code>
@@ -1262,18 +1262,18 @@ stale CODATA literal is the lesser defect at those sites.</li>
 </ul>
 <p>Make the split from the two witnesses before touching anything:
 <code>codata-corpus-vintage-scan.witness.json</code> (the sites) ∩
-<code>audits/producer-importability-audit.witness.json</code> (the 113).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/producer-importability-audit.witness.json"><code>audits/producer-importability-audit.witness.json</code></a> (the 113).</p>
 <p><strong>The forbidden shortcut, stated because 7ot6-b is where it tempts:</strong> do NOT
 edit a committed witness to match the table when its producer will not run. A
 witness records what a producer actually computed.</p>
-<h2>Upstream of this: qou-m9xp</h2>
+<h2>Upstream of this: <a href="../qou-m9xp/">qou-m9xp</a></h2>
 <p><code>q-pinning-50-digit.witness.json</code> declares <code>q0Anchor: muon</code> with muon numbers
 while <code>calibration_inputs.anchor</code> says <code>m_p/m_e</code>. Correcting a producer's
 CODATA literal while it reads a self-contradicting pin file fixes the smaller
 of its two errors. Prefer m9xp first for any site that reads that witness.</p>
 <h2>Done, not part of the drain</h2>
 <p>The α_EM literal <code>137.035944</code> (2 producers) — a muon/proton <strong>layer straddle</strong>,
-not a stale CODATA edition. Fixed on PR #5302. My "2630 σ outlier" triage of it
+not a stale CODATA edition. Fixed on <a href="https://github.com/litlfred/qou/pull/5302">PR #5302</a>. My "2630 σ outlier" triage of it
 was wrong; see the audit note's addendum.</p>
 <h2>Still open, small</h2>
 <p>~9 doc/content sites quote α⁻¹ "derived to 399 ppb"; the current proton-pinned
@@ -1292,7 +1292,7 @@ re-run producer → regenerate witness), so <strong>220</strong> is the number t
 <p>I wrote that 113 unimportable producers split the drain into a mechanical
 tranche and a blocked one, implying the blocked half was large. Intersecting
 <code>codata-corpus-vintage-scan.witness.json</code> (source files) with
-<code>audits/producer-importability-audit.witness.json</code> (the 113):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/producer-importability-audit.witness.json"><code>audits/producer-importability-audit.witness.json</code></a> (the 113):</p>
 <pre><code>scan SOURCE files                : 220
 unimportable producers (audit)   : 113
 INTERSECTION                     :   7
@@ -1369,9 +1369,9 @@ not run. Fix the producer (or install the dep) and re-run it.</p>
 That is a fact about the audit's run environment, not about the corpus. Worth
 knowing before anyone cites "113 unimportable producers" as a corpus health
 figure — including me, who did.</p>
-<h2>PROGRESS 2026-08-21 — PR #5423, two tranches</h2>
+<h2>PROGRESS 2026-08-21 — <a href="https://github.com/litlfred/qou/pull/5423">PR #5423</a>, two tranches</h2>
 <h3>Tranche 1: the constants modules (done)</h3>
-<p><code>substrate/experimental_constants.py</code> and <code>qou_substrate/constants.py</code> now
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>substrate/experimental_constants.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py"><code>qou_substrate/constants.py</code></a> now
 read the registry instead of hardcoding. Five stale values removed, including
 <code>M_N_MINUS_P_MEV</code> at 320 ppb under a <em>"direct CODATA 2022 value"</em> label.
 <code>codata_2022_source</code> gained <code>M_N_MINUS_P_MEV</code>; the vintage audit is at
@@ -1407,8 +1407,8 @@ is not an edition shift. Changing it would falsify the test.</li>
 <code>b_over_m_order_probe.py</code> and <code>knot-particle-generation.py</code> differ from the
 CODATA table by 9–100 ppb, too large for an edition. Probably <strong>AME</strong> values
 under a CODATA-shaped name. That needs identifying, not replacing.</p>
-<h2>2026-08-21 22:50 UTC — tranche a on PR #5423, rebased and clean</h2>
-<p>PR #5423 (<code>claude/codata-drain-7ot6a-2026-08-21</code>) carries tranche <strong>a</strong>:
+<h2>2026-08-21 22:50 UTC — tranche a on <a href="https://github.com/litlfred/qou/pull/5423">PR #5423</a>, rebased and clean</h2>
+<p><a href="https://github.com/litlfred/qou/pull/5423">PR #5423</a> (<code>claude/codata-drain-7ot6a-2026-08-21</code>) carries tranche <strong>a</strong>:
 the constants modules routed at the registry, 12 consumer literals in 7
 files, and the light-nuclide identification. Rebased onto main (+170);
 <code>mergeable_state: clean</code>; all blocking precision gates green.</p>
@@ -1421,7 +1421,7 @@ q0-anchor-consistency-audit Q0_ANCHOR_MISSING 1918 -> 1919
 q0-value-drift-audit        unchanged vs main</p>
 <p>The PR body's older accounting said <code>literal_findings 0 -> 1</code>; corrected
 in a comment on the PR rather than by a silent body edit.</p>
-<p>One finding filed rather than fixed: <code>qou-r8zo</code> — the
+<p>One finding filed rather than fixed: <a href="../qou-r8zo/"><code>qou-r8zo</code></a> — the
 <code>rho_f_vol_binding_dashboard</code> M_meas column is irreproducible from any
 standard route (+-240 eV, 100-240 sigma). Values deliberately left
 alone: the correct ones are computable but the intended provenance is
@@ -1453,7 +1453,7 @@ trailing comment tarred the executable line), and an untracked-string
 <code>.lean/.ts</code> path over-counted it (registry.ts:647 is a CODATA value
 inside a <code>description:</code> string, reported as executable) -- the opposite
 of the direction I had argued the crude path could err in.</p>
-<p>Landed on #5423: <code>2e348e57e5</code>. <code>--self-test</code> covers 11 classifier
+<p>Landed on <a href="https://github.com/litlfred/qou/issues/5423">#5423</a>: <a href="https://github.com/litlfred/qou/commit/2e348e57e5"><code>2e348e57e5</code></a>. <code>--self-test</code> covers 11 classifier
 shapes + 4 marker cases; precision gates green.</p>
 <p><strong>Remaining for the drain proper: the 61 code sites.</strong> Dominant classes
 are <code>938.27208816</code> / <code>939.56542052</code> (CODATA-2018 masses, mostly in
@@ -1461,7 +1461,7 @@ mass-theory <code>.lean</code>), <code>0.51099895</code> (truncated m_e) and
 <code>137.035999084</code> (CODATA-2018 alpha-inverse). The alpha-inverse sites
 are a deliberate determination choice per the tranche-a adjudication and
 should be marked <code>noqa: P31</code> rather than changed.</p>
-<h2>2026-08-22 — tranche c on PR #5439: 61 -> 36 code sites</h2>
+<h2>2026-08-22 — tranche c on <a href="https://github.com/litlfred/qou/pull/5439">PR #5439</a>: 61 -> 36 code sites</h2>
 <p>Drained the m_e (5 of 8), m_p/m_n (6) and alpha^-1 (3 of 6) groups.
 Counts: CODE 61 -> 36, PROSE 381 -> 388 (rising, correctly), ADJUDICATED
 6 -> 12.</p>
@@ -1472,7 +1472,7 @@ written it would have excused <code>partition-sum-proton-residual.lean:59</code>
 where <code>precision=11</code> sits on the CODATA-2018 <code>938.27208816</code>. The
 declaration is now CHECKED against the table value truncated to N digits.</p>
 <p>Left deliberately, each with a reason in the commit: the three .lean
-alpha^-1 sites (inside the conjecture machinery #5361 just re-scoped --
+alpha^-1 sites (inside the conjecture machinery <a href="https://github.com/litlfred/qou/issues/5361">#5361</a> just re-scoped --
 the live gap there is 468 ppb structural, not 1e-9 editions), the
 <code>m_AME_MeV</code> field-name mismatch in recursive-atom-knot-atlas (renaming
 has blast radius), and the two <code>electronMass_witness</code> proof-body mirrors
@@ -1480,17 +1480,17 @@ has blast radius), and the two <code>electronMass_witness</code> proof-body mirr
 <p><strong>Remaining: 36 code sites.</strong> Not yet grouped -- next step is to re-run
 <code>--strict</code> and classify them the way tranche c did, one literal-group per
 commit with a per-site disposition.</p>
-<h2>2026-08-22 (cont.) — 36 -> 23 on PR #5439</h2>
+<h2>2026-08-22 (cont.) — 36 -> 23 on <a href="https://github.com/litlfred/qou/pull/5439">PR #5439</a></h2>
 <p>Drained the <code>206.7682830</code> muon-ratio group (3 Lean sites, the ORIGINAL
-defect of this whole arc, still live where #5149 never reached), and
-marked four deliberate-exception classes that #5423 had adjudicated in
+defect of this whole arc, still live where <a href="https://github.com/litlfred/qou/issues/5149">#5149</a> never reached), and
+marked four deliberate-exception classes that <a href="https://github.com/litlfred/qou/issues/5423">#5423</a> had adjudicated in
 prose but never in a form the scan could read:</p>
 <ul>
-<li><code>qou_substrate/constants.py:352</code> AME-derived m_n (the +0.15 eV Q_beta
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/constants.py#L352"><code>qou_substrate/constants.py:352</code></a> AME-derived m_n (the +0.15 eV Q_beta
 trap site)</li>
 <li><code>MassDerivation.lean:164</code> deliberate 7-digit round, 1e-4 tolerance</li>
 <li><code>codata_masses.py:55-56</code> sanity WINDOW BOUNDS (1-keV bands)</li>
-<li><code>qou-mass/tests/test_p2_integration.py</code> the framework's own
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/tests/test_p2_integration.py"><code>qou-mass/tests/test_p2_integration.py</code></a> the framework's own
 PREDICTIONS — an intrinsic false-positive class: the better a
 prediction gets, the more it looks like stale CODATA to this scan</li>
 </ul>
@@ -1514,7 +1514,7 @@ m_n/m_e ratios.</li>
 FormLadder pair look like computed ladder values rather than
 transcriptions, which would make them false positives.</li>
 </ul>
-<h2>2026-08-22 (final) — 61 -> 2 on PR #5439</h2>
+<h2>2026-08-22 (final) — 61 -> 2 on <a href="https://github.com/litlfred/qou/pull/5439">PR #5439</a></h2>
 <p>The executable queue is essentially drained. Full arc this session:
 <strong>448 reported -> 61 actionable (tranche b reclassification) -> 2</strong>.</p>
 <p>Final counts: CODE 2, PROSE 390, ADJUDICATED 28, RECORD 1496.</p>
@@ -1537,7 +1537,7 @@ opposite claims:</p>
 <p>(a) MARK <code>noqa: P31</code> — the framework deliberately targets the Cs-recoil
 determination, as <code>experimental_constants.ALPHA_EM_INV</code> does.
 (b) DRAIN to CODATA-2022 — the 2018 value is simply stale here.</p>
-<p>Context for the decision: #5361 just re-scoped this exact machinery. The
+<p>Context for the decision: <a href="https://github.com/litlfred/qou/issues/5361">#5361</a> just re-scoped this exact machinery. The
 live gap is <strong>468 ppb structural</strong> (the CS tower vs CODATA), four orders
 of magnitude above the ~1e-9 edition difference — so neither choice
 changes any conclusion, which is precisely why it should be decided on
@@ -1546,7 +1546,7 @@ intent rather than on numbers.</p>
 <h2>CLOSED 2026-08-22 — CODE sites 0</h2>
 <p>Owner ruled: drain the alpha_EM sites to CODATA-2022 (not mark). Applied
 to both <code>.lean</code> conjecture-class targets plus three <code>.md</code> siblings
-#5361 had left on the 2018 value — one of which was the narrative for a
+<a href="https://github.com/litlfred/qou/issues/5361">#5361</a> had left on the 2018 value — one of which was the narrative for a
 <code>.lean</code> I changed, so leaving it would have made the block contradict
 its own sibling.</p>
 <p><strong>Final: CODE 0, PROSE 391, ADJUDICATED 28, RECORD 1492.</strong>

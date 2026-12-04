@@ -1247,7 +1247,7 @@ by keeping <code>mulσ</code> opaque.</p>
 <code>mulσ_braid01/12</code>   σᵢσⱼσᵢ = σⱼσᵢσⱼ        (depth 3)</p>
 <p>all proved in <code>InstanceH4.lean</code> (13 s for all six), each table entry is a chain
 of <code>rw</code>s on operator words — symbolic, no expansion. Generate from
-<code>computations/markov/hecke_regular_nf_table.py</code>, which already computes the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/hecke_regular_nf_table.py"><code>computations/markov/hecke_regular_nf_table.py</code></a>, which already computes the
 reductions to produce <code>mulNF</code>'s word list.</p>
 <h2>Note on scope</h2>
 <p>Per the H3/H4 survey: <code>n = 4</code> is the <strong>last level that exercises a new axiom
@@ -1256,7 +1256,7 @@ Every <code>[HeckeAlgebra R n q A]</code> site in the corpus is generic in <code
 theorem is waiting on this — it closes the honesty gap on the one instance that
 tests all three relations, and nothing beyond <code>n = 4</code> should be hand-built.</p>
 <h2>2026-08-09 — the independence half is generated but NOT yet in the tree</h2>
-<p><code>computations/markov/gen_h4_word_operators.py</code> emits it:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/gen_h4_word_operators.py"><code>computations/markov/gen_h4_word_operators.py</code></a> emits it:</p>
 <ul>
 <li><code>we{j}</code> — the 24 reduced-word operators, read out of <code>mulNF</code>'s word list so the
 Lean and <code>hecke_regular_nf_table.py</code> cannot drift;</li>
@@ -1301,7 +1301,7 @@ inside a sane memory ceiling, then commit. Only then is <code>24 ≤ finrank</co
 tree. The upper bound (the <code>3 × 24</code> closure table) remains as described above.</p>
 <h2>2026-08-09 — CORRECTION: the closure table is not needed. The tree already has the Wedderburn iso.</h2>
 <p>The plan above (and the survey in
-<code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code>) was written
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md"><code>docs/audits/2026-08-09-hecke-infrastructure-what-is-needed.md</code></a>) was written
 without reading <code>QOU/Machinery/HeckeH3*.lean</code> and <code>HeckeH4*.lean</code>. They contain
 far more than the survey said, and they make most of this bean obsolete.</p>
 <p>Already in the tree, sorry-free:</p>
@@ -1346,7 +1346,7 @@ those bases.</li>
 <code>wedderburn₄</code>.</li>
 <li>Then <code>QOU/Hecke/InstanceH3.H3Alg</code> and <code>InstanceH4.H4Alg</code> are redundant carriers
 and should be reduced to what is genuinely theirs, or dropped.
-<strong>Done — qou-ti7p.</strong> Both files deleted; the <code>H3.mul</code> ring laws and the
+<strong>Done — <a href="../qou-ti7p/">qou-ti7p</a>.</strong> Both files deleted; the <code>H3.mul</code> ring laws and the
 arbitrary-field relations moved into <code>QOU/Mathlib/HeckeAlgebra.lean</code>, the ASCII
 presentation into a new <code>QOU/Machinery/H4AsciiPresentation.lean</code>.</li>
 </ol>
@@ -1416,7 +1416,7 @@ on a nested product inside this part of the tree.</p>
 agreeing with an unconditional coordinate count is a real consistency check on
 the basis, and it costs one <code>decide</code> each.</p>
 <h3>What is still open</h3>
-<p>Nothing. Both halves landed in qou-ti7p: <code>instHeckeAlgebraH3A</code> /
+<p>Nothing. Both halves landed in <a href="../qou-ti7p/">qou-ti7p</a>: <code>instHeckeAlgebraH3A</code> /
 <code>instHeckeAlgebraH4A</code> (<code>QOU/Hecke/InstanceOnH3A.lean</code>, <code>InstanceOnH4A.lean</code>) and
 <code>isHeckeOfFullRank_H3A</code> / <code>_H4A</code> (<code>FullRankFromWedderburn.lean</code>, via the
 coordinate equivalence rather than transport along <code>wedderburn₃/₄</code> — see that

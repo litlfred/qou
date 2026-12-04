@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured, on a CLEAN tree</h2>
-<p>Found while draining <code>atom_orbit_reduction</code> under <code>qou-t29k</code>. Verified by
+<p>Found while draining <code>atom_orbit_reduction</code> under <a href="../qou-t29k/"><code>qou-t29k</code></a>. Verified by
 stashing my own edits and re-running, so this is not from that work:</p>
 <pre><code>N1 ³He |orbit|-guard: via=0.0585962536544363 direct=0.0585962536544363
                       Δ=0.0e+00  [✓]
@@ -1226,8 +1226,8 @@ TIER 1.B ORBIT-REDUCTION CROSS-CHECK: FAIL
 </code></pre>
 <p>The committed witness says <strong><code>allPassed: True</code>, <code>computedAt</code> 2026-05-30</strong> —
 more than three months old and long before the 2026-09-05 intra-ordering ruling
-(<code>qou-hu1f</code>).</p>
-<h2>Why it fails, and why it is NOT the qou-t29k defect</h2>
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>).</p>
+<h2>Why it fails, and why it is NOT the <a href="../qou-t29k/">qou-t29k</a> defect</h2>
 <p><code>tr_M_via_orbit_representative</code> goes through <code>atom_braid_orbit_representative</code>,
 which <strong>delegates to the production <code>atom_braid_word_3A</code></strong> — so this path was
 always canonical and moved on 2026-09-05 when that builder's default did. The
@@ -1249,18 +1249,18 @@ than regenerating a FAIL into the repo: I was not otherwise editing this file,
 and flipping someone else's witness in a drive-by is a bigger statement than
 recording the finding.</p>
 <h2>Third of its kind</h2>
-<p>After <code>qou-g5oz</code> (<code>qbeta_level_k_binding_operator_probe</code>, red since the ruling,
+<p>After <a href="../qou-g5oz/"><code>qou-g5oz</code></a> (<code>qbeta_level_k_binding_operator_probe</code>, red since the ruling,
 witness two days pre-ruling claiming all-pass) and the pre-existing crash in
 <code>canonical_ordering_dof_probe</code> Part 6 (<code>TypeError: cannot create mpf from None</code>,
 also reproduced on a clean tree; Part 6 is already tracked as blocked by
-<code>qou-xy5f</code>). The pattern worth naming: <strong>the ordering ruling left a tail of
+<a href="../qou-xy5f/"><code>qou-xy5f</code></a>). The pattern worth naming: <strong>the ordering ruling left a tail of
 probes whose witnesses still claim all-pass</strong>, and nothing re-ran them. Each was
 found by working an unrelated site next to it, not by a sweep.</p>
 <h2>RESOLVED: the pin is TRACE CONVENTION C, two rulings behind — not one</h2>
 <p>I flagged <code>0.0553483351637685668</code> as "a third value, neither grouped nor
 canonical", and said re-pinning needed its provenance checked first. It did.
 The number is fully accounted for, from two primary sources in the repo.</p>
-<p><strong><code>qou-mass/CHANGELOG.md</code> names it outright.</strong> The shard
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/CHANGELOG.md"><code>qou-mass/CHANGELOG.md</code></a> names it outright.</strong> The shard
 <code>canonical-mass-table-extended.witness.json</code> was a 2026-05-19 vintage that
 "shipped convention-C traces" after the corpus moved to <strong>trace convention D</strong>
 (<code>z = q³/(q²+1)</code>, the SU(2)/Temperley–Lieb Markov parameter). Its regeneration
@@ -1268,7 +1268,7 @@ table:</p>
 <pre><code>atom   1.0.0 (conv D)      0.1.0a1 (conv C)     change
 ⁴He    0.16097419322912    0.05534834587670     +191 %
 </code></pre>
-<p><strong><code>docs/audits/2026-05-30-q0-repin-stale-witness-audit.md</code> explains the last
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-q0-repin-stale-witness-audit.md"><code>docs/audits/2026-05-30-q0-repin-stale-witness-audit.md</code></a> explains the last
 digits.</strong> The q₀ anchor was re-pinned muon -> proton that day:</p>
 <pre><code>tr_M(⁴He)   pre-re-pin 0.0553483458766980   post-re-pin 0.0553483351637685
 </code></pre>

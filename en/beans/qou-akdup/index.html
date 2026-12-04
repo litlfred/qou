@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T20:30:00Z">2026-08-19 20:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:03Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1228,7 +1228,7 @@ trace conventions</strong>:</p>
 <tr>
 <th></th>
 <th><code>computations/</code> (root)</th>
-<th><code>computations/alpha/</code></th>
+<th><a href="https://github.com/litlfred/qou/tree/HEAD/computations/alpha"><code>computations/alpha/</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -1262,8 +1262,8 @@ left behind; <code>alpha/</code> holds the current regeneration.</p>
 <p><code>base = Path(__file__).parent</code> in both cases, so the bare filename resolves to
 the root copy:</p>
 <ul>
-<li><code>computations/codata_reconciliation.py:177</code></li>
-<li><code>computations/h4_markov_weights_closed_form.py:300</code> (<code>Path(__file__).with_name(...)</code>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/codata_reconciliation.py#L177"><code>computations/codata_reconciliation.py:177</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4_markov_weights_closed_form.py#L300"><code>computations/h4_markov_weights_closed_form.py:300</code></a> (<code>Path(__file__).with_name(...)</code>)</li>
 </ul>
 <p><strong>Not over-claimed:</strong> <code>codata_reconciliation</code>'s actual check is
 <code>α_2 − z²</code> — the Markov axiom (M2), which holds for <strong>any</strong> <code>z</code>. It is
@@ -1287,7 +1287,7 @@ sweep needing sign-off, not something to start inside a drain PR.</li>
 <p><code>alpha-k-h3-{0,1,2,3}.derivation.json</code> — four <strong>fully-trusted</strong> chains — carry
 convention-C numeric leaves: <code>alpha-k-h3-2</code> has <code>target_value 0.24932079597942414</code>
 and <code>0.4993203341836944² = 0.2493207…</code>. Under the D ruling these need the same
-scope label the c_k ladder got (bean <code>qou-cds1</code>), or re-derivation. They are not
+scope label the c_k ladder got (bean <a href="../qou-cds1/"><code>qou-cds1</code></a>), or re-derivation. They are not
 wrong <em>as recorded</em> — they are C-frame and unlabelled.</p>
 <h2>Suggested disposition</h2>
 <ol>
@@ -1295,10 +1295,10 @@ wrong <em>as recorded</em> — they are C-frame and unlabelled.</p>
 <li>Repoint the two consumers; deprecate the superseded root copies.</li>
 <li>Label the four <code>alpha-k-h3-*</code> chains C-frame, per the c_k precedent.</li>
 </ol>
-<p>Found while draining tier C (bean <code>dgpc</code>), PR #5289.</p>
+<p>Found while draining tier C (bean <a href="../dgpc/"><code>dgpc</code></a>), <a href="https://github.com/litlfred/qou/pull/5289">PR #5289</a>.</p>
 <hr>
-<h2>Do NOT close this with a derivation chain — measured 2026-08-23 (PR #5584)</h2>
-<p>Draining tier C of the derivation-chain gap (<code>dgpc</code>) took C-family from 14
+<h2>Do NOT close this with a derivation chain — measured 2026-08-23 (<a href="https://github.com/litlfred/qou/pull/5584">PR #5584</a>)</h2>
+<p>Draining tier C of the derivation-chain gap (<a href="../dgpc/"><code>dgpc</code></a>) took C-family from 14
 witnesses to <strong>4</strong>, and the 4 that remain are exactly this bean's two pairs.
 The obvious next move — author one chain per producer and drain them — is
 <strong>wrong here, and would actively make things worse.</strong></p>
@@ -1322,7 +1322,7 @@ Nothing in the validator can see the difference.</p>
 <tr>
 <th></th>
 <th>root <code>computations/</code></th>
-<th><code>computations/alpha/</code></th>
+<th><a href="https://github.com/litlfred/qou/tree/HEAD/computations/alpha"><code>computations/alpha/</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -1346,10 +1346,10 @@ stale artifact, not a second computation.</p>
 consumer, and then the <code>alpha/</code> pair can be chained safely — at which point
 one chain per producer is correct again, because only one convention remains
 under each name. Doing it in the other order bakes the C copies in.</p>
-<p>Left undone deliberately on #5584: retiring a witness that something might
+<p>Left undone deliberately on <a href="https://github.com/litlfred/qou/issues/5584">#5584</a>: retiring a witness that something might
 read is not a drive-by, and the four are the last of tier C precisely because
 they need this decision rather than more authoring.</p>
-<p>In-progress in Round 100 PR litlfred/qou#8447.</p>
+<p>In-progress in Round 100 PR <a href="https://github.com/litlfred/qou/issues/8447">litlfred/qou#8447</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

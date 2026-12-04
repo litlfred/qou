@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T03:31:25Z">2026-09-06 03:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:05Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1226,27 +1226,27 @@ details.bb-more > .bb-log-list {
 <h2>2026-09-07 — STEP 2 MEASURED: NEGATIVE for the unweighted reading, invariant named</h2>
 <p>Probe computations/probes/route_c_step2_pivotal_vs_count_probe.py (17/17, exact sympy; proton pin only for the diagnostic numbers). On V^{⊗4} the ordinary trace (the count-shaped / BHW reading, z_J = (3q − q⁻¹)/4) and the framework's convention-D pivotal trace (z_D = q³/(q²+1)) share the Burnside count at q = 1 AND the slope there, and split at second order: z_J − z_D = −(q²−1)²/(4q(q²+1)), exactly. The structural reason the unweighted count is not the framework's object: it is NOT a Markov trace — the partial trace of R over the closed strand is diag(2q − q⁻¹, q), scalar iff q² = 1 (Lean QOU.Mass.RouteCPivotalVsCount, sorry-free), and the Markov property fails on 4 of 6 elements of S₃; the pivotal weight makes the partial trace q²·𝟙. Integrality does NOT separate the two (2⁴tr_J and [2]⁴tr_D are both integer Laurent polynomials on all 24 words of S₄). n = 4 pair: Δ_J = −(4q⁶+3q²−1)/(16q³) vs Δ_D = −q³Φ₃Φ₆/Φ₄³; at the pin Δ_J/Δ_D = 1.0085. CONSEQUENCE: the framework's q-deformation of the fixed-point count is the K-WEIGHTED count (weight q^{#0−#1} per colouring); a BHW groupoidification of route C's q-count needs a weighted groupoid cardinality, which the held BHW paper does not supply. Open: whether a weighted (graded) groupoid cardinality reading exists — a literature question, not a computation.</p>
 <p>REFINED same day (checks 18–23 of the same probe): the K-weight is itself a cardinality. With T_w = q^{l(w)}σ_w and Q = q², the per-weight-space traces N_k(w) = q^{l(w)} tr(P_k σ_w) are polynomials in Q, non-negative integers at every prime power Q tested, refined-Burnside at q = 1, and q^{l(w)}[2]^n tr_D(w) = Σ_k q^{n−2k} N_k(w). Since q^{n−2k} = Q^{(n−2k)/2} is |F_Q^{n/2−k}| or |B(F_Q^{k−n/2})| when n is EVEN, the framework's convention-D trace IS a BHW-style groupoid cardinality (of ⊔_k Fix_k(w) × A_k) for even n; for odd n the weight is an odd power of Q^{1/2} (BLM's v) and the F_Q reading fails at the weight. So step 2 is two-sided: unweighted reading NO (Markov failure), K-weighted reading YES for even n. Open: odd n (n = 3A, odd A) — quadratic extension or the v-form. Nothing about b3 yet.</p>
-<p>ODD n RESOLVED same day (checks 24–26, 26/26): take the framework's q itself as the prime power p; the counts N_k(w) live over F_{p²} (non-negative integers at Q ∈ {4,9,25,49,64}, all six words of S₃, e.g. N_k(s0) = (Q, 2Q−1, 2Q−1, Q)) and the weights p^{n−2k} are |F_p^{n−2k}| / |B(F_p^{2k−n})| over the index-2 subfield — cardinalities for EVERY n. So the convention-D trace is a BHW groupoid cardinality of ⊔_k Fix_k(w) × A_k for all n; only the unweighted reading fails (Markov). NEXT honest question: the binding functional is a LOG-trace difference — a log of a cardinality is not a cardinality — so whether route C reaches b3 is the §7g extensive-term problem, not a trace question. PR #7030.</p>
-<p>2026-09-07: PR #7030 merged (38a4aa45d7). Step 3 (the log-trace question) dispatched to a planning agent (label routec-log); plan to be filed by the parent session.</p>
-<p>2026-09-07 PLAN FILED: docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md §A (agent routec-log, parent-verified). Queue: A1 = exact-in-q bond factorisation of the canonical non-monotone word at n = 9 (the decisive compute), A2 = Lean quantisation of the classical b3 (E₀·ln2·m), A3 = convolution lemma. PR #7035.</p>
-<p>2026-09-07 A1 EXECUTED (agent routec-a1, parent re-run 76/76): bond factorisation holds EXACTLY at n = 9 on the canonical non-monotone word for ppn/pnn/ppp/nnn — C(β123)C(free) = C(β12)C(β23) identically in q; each bond contributes q·(z_D + d_bond) exactly. So b3 ≡ 0 on the production chain word at every q-adic order at A = 3 (scope (b), invariant = the identity; general A: MarkovBondFactor general case, qou-g8i1). A route-C b3 needs a non-chain word class or something outside the trace. S1 Lean landed (WeightedCountConvolution). Audit §0b. PR #7035.</p>
+<p>ODD n RESOLVED same day (checks 24–26, 26/26): take the framework's q itself as the prime power p; the counts N_k(w) live over F_{p²} (non-negative integers at Q ∈ {4,9,25,49,64}, all six words of S₃, e.g. N_k(s0) = (Q, 2Q−1, 2Q−1, Q)) and the weights p^{n−2k} are |F_p^{n−2k}| / |B(F_p^{2k−n})| over the index-2 subfield — cardinalities for EVERY n. So the convention-D trace is a BHW groupoid cardinality of ⊔_k Fix_k(w) × A_k for all n; only the unweighted reading fails (Markov). NEXT honest question: the binding functional is a LOG-trace difference — a log of a cardinality is not a cardinality — so whether route C reaches b3 is the §7g extensive-term problem, not a trace question. <a href="https://github.com/litlfred/qou/pull/7030">PR #7030</a>.</p>
+<p>2026-09-07: <a href="https://github.com/litlfred/qou/pull/7030">PR #7030</a> merged (38a4aa45d7). Step 3 (the log-trace question) dispatched to a planning agent (label routec-log); plan to be filed by the parent session.</p>
+<p>2026-09-07 PLAN FILED: docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md §A (agent routec-log, parent-verified). Queue: A1 = exact-in-q bond factorisation of the canonical non-monotone word at n = 9 (the decisive compute), A2 = Lean quantisation of the classical b3 (E₀·ln2·m), A3 = convolution lemma. <a href="https://github.com/litlfred/qou/pull/7035">PR #7035</a>.</p>
+<p>2026-09-07 A1 EXECUTED (agent routec-a1, parent re-run 76/76): bond factorisation holds EXACTLY at n = 9 on the canonical non-monotone word for ppn/pnn/ppp/nnn — C(β123)C(free) = C(β12)C(β23) identically in q; each bond contributes q·(z_D + d_bond) exactly. So b3 ≡ 0 on the production chain word at every q-adic order at A = 3 (scope (b), invariant = the identity; general A: MarkovBondFactor general case, <a href="../qou-g8i1/">qou-g8i1</a>). A route-C b3 needs a non-chain word class or something outside the trace. S1 Lean landed (WeightedCountConvolution). Audit §0b. <a href="https://github.com/litlfred/qou/pull/7035">PR #7035</a>.</p>
 <h2>2026-09-13 — STEP 4 of the plan is DONE, and it was not 4–8 h of new mathematics: it was already proved under another bean's name</h2>
-<p><code>docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md</code> §A step 4 reads
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md"><code>docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md</code></a> §A step 4 reads
 <em>"formalise gap-multiplicativity for disjoint blocks with interior bond crossings
-(the <code>MarkovBondFactor</code> general-<code>A</code> gap, <code>qou-g8i1</code>) — this is what turns (i)
+(the <code>MarkovBondFactor</code> general-<code>A</code> gap, <a href="../qou-g8i1/"><code>qou-g8i1</code></a>) — this is what turns (i)
 into scope-(b) for all <code>A</code>"</em>, costed <strong>4–8 h, high risk ("needs the cross-level
 Markov axiom the class lacks")</strong>.</p>
-<p><strong>That axiom is the <code>qou-gr3t</code> hypothesis, and <code>qou-gr3t</code> discharged it this
+<p><strong>That axiom is the <a href="../qou-gr3t/"><code>qou-gr3t</code></a> hypothesis, and <a href="../qou-gr3t/"><code>qou-gr3t</code></a> discharged it this
 morning.</strong> <code>QOU.Hecke.InteriorMarkovOfBraidedTower.interiorMarkov_of_braided</code>
-(#7265, merged <code>386cc36a05</code>) proves <code>InteriorMarkov</code> on <strong>every</strong> <code>BraidedTower</code>
+(<a href="https://github.com/litlfred/qou/issues/7265">#7265</a>, merged <a href="https://github.com/litlfred/qou/commit/386cc36a05"><code>386cc36a05</code></a>) proves <code>InteriorMarkov</code> on <strong>every</strong> <code>BraidedTower</code>
 — the three Iwahori–Hecke relations, nothing about the trace beyond the Markov
-axioms — via <code>HeckeSandwichReduces.disjointBlock_of_braided</code> (<code>qou-301d</code>).
+axioms — via <code>HeckeSandwichReduces.disjointBlock_of_braided</code> (<a href="../qou-301d/"><code>qou-301d</code></a>).
 Composed with <code>tr_bondWord_of_interiorMarkov</code>, the general-<code>A</code> bond product for
 arbitrary <strong>non-monotone</strong> block words follows unconditionally there.</p>
 <p>What was still missing between the two was a <strong>shape</strong>, not a theorem: the
 bond-word result carries blocks between the bonds, while <code>MarkovBondFactor</code>'s
 gap is quoted for the bare product of bond letters. <code>QOU/Hecke/PureBondChainProduct.lean</code>
-(new, PR #7337, sorry-free, <code>lean</code>-direct exit 0, axioms
+(new, <a href="https://github.com/litlfred/qou/pull/7337">PR #7337</a>, sorry-free, <code>lean</code>-direct exit 0, axioms
 <code>propext, Classical.choice, Quot.sound</code>) closes it:
 <code>tr ((σ_{g₀}+d₀)·(σ_{g₁}+d₁)·⋯) = ∏_k (z + d_k)</code> for strictly increasing bonds,
 conditionally on <code>InteriorMarkov</code> and then on every braided tower.</p>
@@ -1273,7 +1273,7 @@ bridge, not done.</li>
 <li>A braided tower is <strong>not yet the production trace</strong> — the Ocneanu trace of
 <code>H_n(q)</code> at <code>z = q³/(q²+1)</code> is proved unique as a
 <code>HeckeCoset.MarkovTraceFamily</code> and is not packaged as an
-<code>OcneanuTrace.MarkovTrace</code> (<code>qou-gr3t</code> remaining item, <code>qou-0fmb</code>).</li>
+<code>OcneanuTrace.MarkovTrace</code> (<a href="../qou-gr3t/"><code>qou-gr3t</code></a> remaining item, <a href="../qou-0fmb/"><code>qou-0fmb</code></a>).</li>
 </ol>
 <p>Step 1 (S2 Lean) was correctly declined on 2026-09-07 as definitional; step 3
 (S1) landed as <code>WeightedCountConvolution</code>. So the plan's queue is now clear
@@ -1281,10 +1281,10 @@ except for the packaging in limit 3.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Round 63 Update (PR #8257)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code>, Commit 1 <code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code>, <code>scriptHash: 1bf530249a70</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

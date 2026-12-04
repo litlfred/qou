@@ -1216,32 +1216,32 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Status</h2>
-<p><strong>Unblocked.</strong> This family was held by <code>qou-wc8f</code> — whether a fresh run of the
-Habiro cone produced right or wrong numbers. That is settled (#6381, #6385):
+<p><strong>Unblocked.</strong> This family was held by <a href="../qou-wc8f/"><code>qou-wc8f</code></a> — whether a fresh run of the
+Habiro cone produced right or wrong numbers. That is settled (<a href="https://github.com/litlfred/qou/issues/6381">#6381</a>, <a href="https://github.com/litlfred/qou/issues/6385">#6385</a>):
 the post-R3 convention-D values are correct, the pre-R3 committed ones were the
-stale artifact, and the <code>qou-wc8f</code> disposition was reversed accordingly.</p>
-<h2>Measured on <code>main</code> <code>e8f5a64a81</code></h2>
+stale artifact, and the <a href="../qou-wc8f/"><code>qou-wc8f</code></a> disposition was reversed accordingly.</p>
+<h2>Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/e8f5a64a81"><code>e8f5a64a81</code></a></h2>
 <pre><code>habiro-coefficients-* witnesses (non-deprecated)   30
 still in the vacuous-green baseline               26
 </code></pre>
-<p>All 26 are written by one producer, <code>computations/_habiro_coefficient_extract.py</code>
+<p>All 26 are written by one producer, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/_habiro_coefficient_extract.py"><code>computations/_habiro_coefficient_extract.py</code></a>
 (<code>invocation.reproduce</code>: <code>python3 -u computations/_habiro_coefficient_extract.py</code>,
 no arguments). This is the <strong>largest remaining single-owner family</strong> in the
-<code>qou-srvu</code> backlog — see <code>qou-5ax1</code>, where it is the second row and, now that
+<a href="../qou-srvu/"><code>qou-srvu</code></a> backlog — see <a href="../qou-5ax1/"><code>qou-5ax1</code></a>, where it is the second row and, now that
 <code>canonical_isotope_witness</code> is a LEAVE-on-the-merits, the largest <em>open</em> one.</p>
 <h2>Why it is one unit of work, not 26</h2>
 <p>Every witness in the family is all-or-nothing vacuous-green (26 of 26 in the
 baseline), because they come off one batch run of one producer. One fix drains
-all of them. That is the whole point of <code>qou-5ax1</code>'s finding that the backlog is
+all of them. That is the whole point of <a href="../qou-5ax1/"><code>qou-5ax1</code></a>'s finding that the backlog is
 8 producer families rather than 423 independent problems.</p>
 <h2>What the assertion probably is — NOT yet established</h2>
 <p>The witnesses carry <code>integral=True</code> and a <code>reconstruction_matches</code> flag (the
 shared loader <code>habiro_coefficients_atomic.load_a_m</code> <strong>refuses</strong> a witness whose
-<code>reconstruction_matches</code> is false, per bean <code>qou-s41x</code>). A reconstruction check
+<code>reconstruction_matches</code> is false, per bean <a href="../qou-s41x/"><code>qou-s41x</code></a>). A reconstruction check
 that the loader already trusts enough to refuse on is the obvious candidate for
 promotion to a real assertion.</p>
 <p><strong>Do not take that as a plan.</strong> I have not read the producer's source, and the
-whole lesson of <code>qou-5ax1</code> is that witness <em>shape</em> is evidence about the payload
+whole lesson of <a href="../qou-5ax1/"><code>qou-5ax1</code></a> is that witness <em>shape</em> is evidence about the payload
 and not about whether the producer computes anything falsifiable — the largest
 family in that table turned out to be a read-many orchestrator whose every
 available invariant is true by construction. Read <code>_habiro_coefficient_extract.py</code>
@@ -1251,8 +1251,8 @@ before writing an assertion.</p>
 <li>
 <p><strong>The producer is the input to <code>topic2_mirror_pair_phi8_boundary_scan</code>.</strong>
 Re-running it moves that scan's numbers — that is exactly the drift chased
-through <code>qou-wc8f</code>. The topic2 witness is now refreshed and asserted at the
-D-frame values (#6385), so a re-run should be a no-op there; <strong>verify that it
+through <a href="../qou-wc8f/"><code>qou-wc8f</code></a>. The topic2 witness is now refreshed and asserted at the
+D-frame values (<a href="https://github.com/litlfred/qou/issues/6385">#6385</a>), so a re-run should be a no-op there; <strong>verify that it
 is</strong> rather than assuming, and diff the topic2 witness alongside.</p>
 </li>
 <li>
@@ -1268,7 +1268,7 @@ for all 18 mirror-pair slugs</strong>. Small. Log it per the long-compute discip
 anyway (<code>-u … | tee</code>), because the diff step is where this family's findings
 have historically come from.</p>
 <hr>
-<h2>DRAINED 2026-09-03 (PR #6448)</h2>
+<h2>DRAINED 2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6448">PR #6448</a>)</h2>
 <p>All 26 asserted; baseline 363 -> 337. Producer re-run 529 s, FAILURES 0.</p>
 <table>
 <thead>
@@ -1310,7 +1310,7 @@ producer asserted nothing about. Keep making that caveat; the guess being right
 does not validate guessing.</p>
 <p><strong>Both cautions this bean carried came back clean, and one is now measured
 rather than assumed.</strong> The producer feeds <code>topic2_mirror_pair_phi8_boundary_scan</code>
-and the re-run was expected to be a no-op there after #6385 pinned it at the
+and the re-run was expected to be a no-op there after <a href="https://github.com/litlfred/qou/issues/6385">#6385</a> pinned it at the
 D-frame values. It was: the family diff is purely additive (<code>REMOVED 0</code>, all 530
 added keys under <code>/assertions</code>, one <code>/timestamp</code> aside), so <strong><code>M_max_used</code> did
 not move</strong> and no downstream multiplicity can have shifted.</p>
@@ -1334,7 +1334,7 @@ clear it, the 30 has to rise. Not urgent, and not this bean's job.</li>
 </ol>
 <h2>Not drained here</h2>
 <p><code>habiro-coefficients-extended.witness.json</code> is a different producer (the one
-<code>721ab7b812</code> regenerated at the muon pin) and still carries zero assertions. It
+<a href="https://github.com/litlfred/qou/commit/721ab7b812"><code>721ab7b812</code></a> regenerated at the muon pin) and still carries zero assertions. It
 was never in this family's 26 and is out of scope; worth its own look.</p>
 
 

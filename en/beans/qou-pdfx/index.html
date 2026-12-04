@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the qou-hu1f regeneration pass. Pre-existing: fails identically under both intra orderings, so NOT a consequence of the 2026-09-05 ruling.</p>
+<p>Surfaced by the <a href="../qou-hu1f/">qou-hu1f</a> regeneration pass. Pre-existing: fails identically under both intra orderings, so NOT a consequence of the 2026-09-05 ruling.</p>
 <h2>Measured</h2>
 <pre><code>atomic_proton_full (stored witness)   1.6331533774490543
 multi-atom recursive (computed now)   1.88431946725
@@ -1246,7 +1246,7 @@ the failure had to be compared at <em>assertion</em> level to see that.</p>
 <h2>Summary of Changes (2026-09-07) — stale, and the "cross-check" was never one</h2>
 <h3>The witness was stale, provably</h3>
 <p>Its own provenance says so: it records <code>scriptHash: d3e38be9191d</code>; the producer
-now hashes to <code>ac8a24dafeee</code>. Not a timestamp argument — the <strong>functional form</strong>
+now hashes to <a href="https://github.com/litlfred/qou/commit/ac8a24dafeee"><code>ac8a24dafeee</code></a>. Not a timestamp argument — the <strong>functional form</strong>
 changed. The stored symbolic value carries half-integer powers,</p>
 <pre><code>(2*q**(41/2) + 4*q**(39/2) - … ) / (q**13 + 3*q**12 + 3*q**11 + q**10)
 </code></pre>
@@ -1262,7 +1262,7 @@ live paths agree. <code>1.6331533774490543</code> was the outlier, as the bean s
 ratio_to_charfast = val_at_q0 / char_fast_ref
 </code></pre>
 <p>There is <strong>no <code>char_fast</code> function in the live tree</strong> — the only
-implementations are under <code>computations/_deprecated/</code>. So this compared a
+implementations are under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a>. So this compared a
 computed convention-D value against a transcribed convention-C decimal, and
 1.6334 is the same stale number the witness carried. The "15.4 % divergence"
 was one defect reported twice.</p>

@@ -10,5 +10,5 @@ while <a href="struct.DyadicLaurent.html" title="struct gs_basis::dyadic::Dyadic
 exponent window so multiplying by $h = q - q^{-1}$ and scaling by $2^k$ require zero
 hash-map allocations and zero GCDs.</p>
 </div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.DyadicLaurent.html" title="struct gs_basis::dyadic::DyadicLaurent">Dyadic<wbr>Laurent</a></dt><dd>Dense-window dyadic Laurent polynomial in $\mathbb{Z}[\frac{1}{2}][q, q^{-1}]$,
-stored as $2^{\text{exp2}} \sum_{k=0}^{\text{coeffs.len()}-1} \text{coeffs}[k], q^{\text{min_exp} + k}$.</dd><dt><a class="struct" href="struct.DyadicScalar.html" title="struct gs_basis::dyadic::DyadicScalar">Dyadic<wbr>Scalar</a></dt><dd>Exact element $\text{mantissa} \cdot 2^{\text{exp2}} \in \mathbb{Z}[\frac{1}{2}]$,
+stored as $2^{\text{exp2}} \sum_{k=0}^{\text{coeffs.len()}-1} \text{coeffs}[k]\, q^{\text{min\_exp} + k}$.</dd><dt><a class="struct" href="struct.DyadicScalar.html" title="struct gs_basis::dyadic::DyadicScalar">Dyadic<wbr>Scalar</a></dt><dd>Exact element $\text{mantissa} \cdot 2^{\text{exp2}} \in \mathbb{Z}[\frac{1}{2}]$,
 canonically normalized so <code>mantissa == 0 =&gt; exp2 == 0</code> and any non-zero <code>mantissa</code> is odd.</dd></dl></section></div></main></body></html>

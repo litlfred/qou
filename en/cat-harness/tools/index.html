@@ -285,9 +285,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>498</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>103</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>469</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>499</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>104</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>470</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>27</b><span>reachable over MCP</span></a>
 </div>
 
@@ -316,7 +316,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/cat-harness/">cat-harness</a></td>
-      <td>153</td>
+      <td>154</td>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/cat-harness-tools/">cat-harness-tools</a></td>
@@ -353,7 +353,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>469</td>
+      <td>470</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
@@ -384,7 +384,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>484</td>
+      <td>485</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
@@ -409,7 +409,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>103</strong> skills named across <strong>498</strong> tools resolve to a
+<p>Yes — all <strong>104</strong> skills named across <strong>499</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -421,7 +421,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (469)</button><span><span id="tg-shown">498</span> of 498 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (32)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (470)</button><span><span id="tg-shown">499</span> of 499 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -625,6 +625,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">code-node-review</code></td>
       <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="chunk-capacity-check"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/cat-harness/chunk-capacity-check/"><code class="language-plaintext highlighter-rouge">chunk-capacity-check</code></a> · <a href="https://litlfred.github.io/folio-assistant/cat-harness/tools/chunk-capacity-check.jsonld">JSON-LD</a><br />Chunk-capacity check</td>
+      <td>Read Markdown and report what asks a reader to compare too many siblings at once: a list with more than 7 items at one level, more than 7 sibling headings under one parent, and an exemption marker with no reason. Suggests regrouping toward 3 to 5. Reports by default; <code class="language-plaintext highlighter-rouge">--strict</code> exits 1 on any finding. The rule and its evidence: skill <code class="language-plaintext highlighter-rouge">chunk-capacity</code>, methodology <code class="language-plaintext highlighter-rouge">chunk-capacity</code>.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">chunk-capacity</code></td>
+      <td>3 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>

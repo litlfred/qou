@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-30T23:32:53Z">2026-06-30 23:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T17:23:42Z">2026-11-28 17:23 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Outcome (this session)</h2>
 <p>Import remap applied to all 63 siblings (targets validated vs pinned Mathlib.lean).
-On verify: <strong>15 pass + 3 neutral-skip = 18 import-only-green</strong> (landed in PR #3191);
+On verify: <strong>15 pass + 3 neutral-skip = 18 import-only-green</strong> (landed in <a href="https://github.com/litlfred/qou/pull/3191">PR #3191</a>);
 <strong>45 surfaced pre-existing breakage</strong> the dead import had masked (parse / unknown-tactic
 / noncomputable / proof-goals) — reverted to main, tracked here as a deep-drain backlog
 (fixing only the import does NOT drain them). 1 LIBRARY file (qx79) deferred separately.</p>
@@ -1276,13 +1276,13 @@ TACTIC(mech) | particle-interactions/periodic-table-demand-conjecture.lean
 (blocked in the web sandbox — lean-lsp MCP can't resolve the toolchain). Remap map:
 /tmp/remap.sed in-session; reproduce via the codeload mathlib source at f897ebcf.</p>
 <blockquote>
-<p><strong>Resolved 2026-07-05 (swarm 1).</strong> Mathlib import remaps applied + Lean-verified (0 stale imports remain). Merged in PR #3337.</p>
+<p><strong>Resolved 2026-07-05 (swarm 1).</strong> Mathlib import remaps applied + Lean-verified (0 stale imports remain). Merged in <a href="https://github.com/litlfred/qou/pull/3337">PR #3337</a>.</p>
 </blockquote>
 <h2>Wave-3 reevaluation (2026-07-17) — import layer resolved, DEEP defects persist on main</h2>
-<p>PR #3202 (wave 2, closed as obsolete) drained 45 files on a pre-churn base. Reevaluation
+<p><a href="https://github.com/litlfred/qou/pull/3202">PR #3202</a> (wave 2, closed as obsolete) drained 45 files on a pre-churn base. Reevaluation
 against current main (0b4ed888d4):</p>
 <ul>
-<li><strong>Import layer: superseded</strong> — PR #3337 remapped imports corpus-wide (confirmed 0 stale).</li>
+<li><strong>Import layer: superseded</strong> — <a href="https://github.com/litlfred/qou/pull/3337">PR #3337</a> remapped imports corpus-wide (confirmed 0 stale).</li>
 <li><strong>2 files deleted on main</strong>: observations/algebraic-gns-embedding, mass-theory/skein-generation.</li>
 <li><strong>Deep defects NOT absorbed</strong> — all 40 survivors diverged from both the old broken state and
 the wave-2 fixes (churn, not fixes). Spot-checks confirm still-broken on main HEAD:
@@ -1299,8 +1299,8 @@ the wave-2 fixes (churn, not fixes). Spot-checks confirm still-broken on main HE
 main):</strong> bulk lean-direct verify of all 40 at main HEAD → for each FAIL, 3-way port of the
 wave-2 fix (base=3535f809, ours=main, theirs=49057c2b old tip) or hand-port → fresh PR.
 Plus infra: ckj6 verifier hardening + lake-cache reseed. Wave-2 fix reference blobs live at
-commit 49057c2b (closed PR #3202 head).</p>
-<h2>Wave-3 landed (2026-07-17) — PR #3828</h2>
+commit 49057c2b (closed <a href="https://github.com/litlfred/qou/pull/3202">PR #3202</a> head).</p>
+<h2>Wave-3 landed (2026-07-17) — <a href="https://github.com/litlfred/qou/pull/3828">PR #3828</a></h2>
 <p>37 deep repairs re-ported (24 auto-merge + 13 hand-port), each lean-direct exit 0 at
 main HEAD. Verifier hardening (ckj6) landed same PR. Branch rebased on main, force-pushed.</p>
 <h3>RESEED lake-cache — DEFERRED (do NOT do from a verify-only session)</h3>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T17:35:38Z">2026-08-24 17:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:02Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1257,9 +1257,9 @@ review, not a sweep.</p>
 <p><strong>Do not resolve this by editing 85 files.</strong> Decide which of the two readings
 is correct first.</p>
 <h2>How it was found</h2>
-<p>Nine producers in the qou-1c4y migration flipped <code>.q0Value</code> to proton while a
+<p>Nine producers in the <a href="../qou-1c4y/">qou-1c4y</a> migration flipped <code>.q0Value</code> to proton while a
 muon value survived at <code>.data.q_pinned</code> / <code>.parameters.q_0_50dps</code>. They were
-reverted rather than committed (PR #5664). Grepping the idiom found the other
+reverted rather than committed (<a href="https://github.com/litlfred/qou/pull/5664">PR #5664</a>). Grepping the idiom found the other
 76. This is the fifth distinct mechanism by which a producer holds a muon value,
 after: manifest tag, local literal, shared-module literal, and the provenance
 stamp moving on its own.</p>
@@ -1288,7 +1288,7 @@ it identifies which four to ask about first rather than all 85.</p>
 <h3>Why it still should not be swept</h3>
 <p>If the idiom is conventional, the fix is NOT to route 77 producers through
 <code>q_parameter</code> in one commit -- that silently moves numbers in 77 places at once,
-and the C->D precedent (qou-2zjp) shows how large such a move can be (14.741 %
+and the C->D precedent (<a href="../qou-2zjp/">qou-2zjp</a>) shows how large such a move can be (14.741 %
 on alpha*). It is a per-producer question of which layer each quantity belongs
 to, and several of these are slow.</p>
 <p>The cheaper first move is the one this evidence points at: decide whether
@@ -1297,7 +1297,7 @@ computed at rather than whatever <code>q_parameter</code> resolves to. That fixe
 STRADDLE (the witness lying about its own layer) for all 85 at once, without
 moving a single number, and leaves the layer question to be settled per
 producer afterwards.</p>
-<h2>Narrow fix implemented — PR #5699 (draft, 2026-08-24)</h2>
+<h2>Narrow fix implemented — <a href="https://github.com/litlfred/qou/pull/5699">PR #5699</a> (draft, 2026-08-24)</h2>
 <p>Branch <code>claude/aj91-witnessbuilder-anchor-stamp-2026-08-24</code>, tip 234d0ee2f9.
 Implements the bean's own recommendation: fix the STAMP, not the 85 producers.</p>
 <p><strong><code>resolve_q0_anchor_payload_first()</code></strong> in <code>qou_substrate.witness</code> consults
@@ -1451,7 +1451,7 @@ It missed <code>json.load(open(COMP / "…"))</code> and <code>json.loads((COMP 
 <code>.witness.json</code> string literal in code_only'd source</strong> gives <strong>12</strong>, and moves
 the straddle count 4 → <strong>5</strong>. I nearly edited 14 files off a false-clean list.</li>
 <li>The <code>.witness.json</code> scan runs through <code>code_only</code> — a filename in a docstring
-is not a dependency. Same discipline as <code>qou-5li4</code>; without it the prose
+is not a dependency. Same discipline as <a href="../qou-5li4/"><code>qou-5li4</code></a>; without it the prose
 naming an upstream witness counts as consuming it.</li>
 </ol>
 <h3>What is actually ready</h3>
@@ -1463,7 +1463,7 @@ so this is 12 individual edits, not a sed.</p>
 re-runs plus 12 before/after comparisons is its own PR with its own verification,
 and starting it at the tail of a long session is how an unverified change lands.
 The list and the shapes are recorded so it can be picked up cold.</p>
-<h2>2026-08-26 — batch C executed: PR #5823, 11 producers, 2 numbers moved</h2>
+<h2>2026-08-26 — batch C executed: <a href="https://github.com/litlfred/qou/pull/5823">PR #5823</a>, 11 producers, 2 numbers moved</h2>
 <p>The 12 this bean recorded as "ready to edit" turned out to be <strong>11 to reroute
 plus 1 to exclude</strong>, and the "each moves numbers ~11.5 ppb" framing was wrong
 for <strong>9 of the 11</strong>. Both corrections are to this bean's own text.</p>
@@ -1519,7 +1519,7 @@ reproduces byte-identically ⇒ the 26 moved fields split <strong>14 mine / 12
 not</strong>.</li>
 </ul>
 <p>Without that control I would have reported 26 fields moved by the reroute.</p>
-<h3>A drift this surfaced, filed separately as <code>qou-2zw0</code></h3>
+<h3>A drift this surfaced, filed separately as <a href="../qou-2zw0/"><code>qou-2zw0</code></a></h3>
 <p>The 12 <code>muon/*</code> fields move because the committed muon row is
 <code>h(frozen pin 1.1099785955573347…)</code> while <code>q_muon_at(50)</code> derives
 <code>1.109978595642739…</code> from live CODATA and cannot produce the frozen pin.
@@ -1532,7 +1532,7 @@ is <strong>undetermined</strong>, not established.</p>
 12  muon-built upstream    BLOCKED: moving q₀ first MANUFACTURES a straddle
 </code></pre>
 <p>The dependency ordering recorded above stands and is the critical path for
-<code>qou-1c4y</code>. Nothing here shortens it.</p>
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a>. Nothing here shortens it.</p>
 <h2>2026-08-26 — the "11 with no committed witness" batch is 0 ready, 11 blocked</h2>
 <p>Went to execute it. <strong>The plan recorded above for this batch rests on a false
 premise and cannot be run as written.</strong> It says:</p>
@@ -1549,7 +1549,7 @@ the migration has a baseline.</p>
 </code></pre>
 <p>For the <strong>7 stdout-only</strong> there is no witness to baseline and none to compare
 after, so a reroute is a blind numerical change in both directions. Giving
-them one is bean <code>1j39</code>'s scope (I-infra-no-witnessbuilder batch port), not a
+them one is bean <a href="../1j39/"><code>1j39</code></a>'s scope (I-infra-no-witnessbuilder batch port), not a
 step inside this batch.</p>
 <h3>And the 1 that could be baselined is blocked too</h3>
 <p><code>qbeta_c3_barodd_determined_solve_probe</code> is clean on every other axis — no
@@ -1558,7 +1558,7 @@ step inside this batch.</p>
 present <code>witness_raw_float64_audit.py --strict</code> <strong>exits 1</strong> on 3 NEW dirty
 fields. Committing that baseline is forbidden: <em>"Do NOT add the file to the
 baseline to silence this."</em></p>
-<p>Deleted the uncommitted witness rather than commit it. Filed as <code>qou-poi1</code>,
+<p>Deleted the uncommitted witness rather than commit it. Filed as <a href="../qou-poi1/"><code>qou-poi1</code></a>,
 which measures the general hole: <strong>14 producers emit a witness that is never
 committed and is not gitignored, so the ratchet — which scans only committed
 witnesses — cannot see any of them.</strong></p>
@@ -1590,13 +1590,13 @@ question, and not fixed here.</p>
 </li>
 </ol>
 <h3>Where the batch actually stands</h3>
-<p>Nothing in this batch is executable until either <code>1j39</code> gives the 7 a witness
+<p>Nothing in this batch is executable until either <a href="../1j39/"><code>1j39</code></a> gives the 7 a witness
 mechanism, or the owner accepts a reroute with no before/after record. The
 latter is not mine to decide. <strong>Do not re-attempt this batch expecting it to
 be the "cheap" one</strong> — that was this bean's own framing and it was wrong.</p>
 <p>The 12 blocked on muon-built upstreams remain the critical path for
-<code>qou-1c4y</code>, unchanged.</p>
-<p>=== INTERSECTION WITH THE ideal_muon CARVE-OUT (from qou-6p3b, 2026-08-29) ===</p>
+<a href="../qou-1c4y/"><code>qou-1c4y</code></a>, unchanged.</p>
+<p>=== INTERSECTION WITH THE ideal_muon CARVE-OUT (from <a href="../qou-6p3b/">qou-6p3b</a>, 2026-08-29) ===</p>
 <p>This bean measures the bypass corpus-wide (85 producers). Here is the cut that
 decides whether Tranche A can be finished at all:</p>
 <p>ideal_muon on main:            32 stems
@@ -1614,7 +1614,7 @@ group-B producer that override is inert: it would run at MUON, pass its
 muon-tuned assertions, and be reported PASSES-AT-PROTON. A false pass on a
 migration question is worse than no answer, because nothing distinguishes it
 from a real one.</p>
-<p>Fixed on the qou-6p3b branch (PR #5755) by refusing rather than guessing: new
+<p>Fixed on the <a href="../qou-6p3b/">qou-6p3b</a> branch (<a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a>) by refusing rather than guessing: new
 verdict UNSOUND-ENV-BYPASS, decided from the producer source BEFORE running, so
 it costs 0 s and cannot dirty the tree. Verified on cross_check_trM_1ppb.
 That makes the tool honest; it does not make the 17 measurable. Only routing
@@ -1635,8 +1635,8 @@ needs both pins; cross_check_trM_1ppb states in its own source that the L1
 cross-check must run under the muon pin. So the drainable set is at most 14, and
 each needs its rationale read before it is touched.</p>
 <p>Reachability data committed at
-computations/audits/proton-pin-assertion-verdicts.json (PR #5755).</p>
-<p>=== LANDED 2026-08-30 — PR #6054 merged as c6003a5103 (rebase, 4 commits) ===</p>
+computations/audits/proton-pin-assertion-verdicts.json (<a href="https://github.com/litlfred/qou/pull/5755">PR #5755</a>).</p>
+<p>=== LANDED 2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6054">PR #6054</a> merged as c6003a5103 (rebase, 4 commits) ===</p>
 <p>VERIFIED ON MAIN, not assumed: both stems in physical_proton; ideal_muon 21 ->
 19, physical_proton 707; AGENTS.md carries -7.4588 with zero -8.006 remaining;
 the regenerated downstream witness agrees field-for-field with its upstream
@@ -1661,7 +1661,7 @@ abs_ck_uk products move, by ~4e-7 (11.5 ppb amplified by u^2). I claimed a
 7-9 % anchor effect and retracted it. The error: comparing a committed
 witness against a fresh PROTON run and attributing the whole delta to the one
 variable I had changed. The control I skipped — the muon re-run — costs
-seconds. Same shape as the aoperator HOLD inversion in #5755. NEVER attribute
+seconds. Same shape as the aoperator HOLD inversion in <a href="https://github.com/litlfred/qou/issues/5755">#5755</a>. NEVER attribute
 a c_k move to an anchor without running BOTH legs.</p>
 </li>
 <li>
@@ -1742,8 +1742,8 @@ hadron_knot_table                         UNKNOWN (>=7170s on atom 4 of 19)</p>
 <p>The remaining 15 are UNSOUND-ENV-BYPASS and cannot be measured by this tool at
 all until they route through q_parameter. Three of them must never be routed.</p>
 <h2>Manifest audit: 2 of 753 stems point at a producer that no longer exists (2026-08-30)</h2>
-<p>Fell out of refreshing the reachability block for #6105. Method: for every stem in
-<code>computations/q0_anchor_manifest.json</code>, rglob <code>computations/**/&#x3C;stem>.py</code> with the
+<p>Fell out of refreshing the reachability block for <a href="https://github.com/litlfred/qou/issues/6105">#6105</a>. Method: for every stem in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>, rglob <code>computations/**/&#x3C;stem>.py</code> with the
 check tool's <code>SKIP</code> tuple applied. 753 stems audited — <code>ideal_muon</code> 19,
 <code>physical_proton</code> 718, <code>ambiguous</code> 16.</p>
 <table>
@@ -1760,13 +1760,13 @@ check tool's <code>SKIP</code> tuple applied. 753 stems audited — <code>ideal_
 <td><code>ideal_muon</code></td>
 <td><code>alpha_high_precision</code></td>
 <td><code>_deprecated/alpha_high_precision.py</code></td>
-<td><code>f62425070e</code> 2026-08-25</td>
+<td><a href="https://github.com/litlfred/qou/commit/f62425070e"><code>f62425070e</code></a> 2026-08-25</td>
 </tr>
 <tr>
 <td><code>physical_proton</code></td>
 <td><code>binding_k_enumerator</code></td>
 <td><code>_deprecated/binding_k_enumerator.py</code></td>
-<td><code>626f332b08</code> 2026-08-10</td>
+<td><a href="https://github.com/litlfred/qou/commit/626f332b08"><code>626f332b08</code></a> 2026-08-10</td>
 </tr>
 </tbody>
 </table>
@@ -1789,7 +1789,7 @@ commit on its own.</p>
 <p><strong>Do not count either as an unmeasured group-A hold.</strong> They are not producers
 awaiting a verdict — they are manifest entries whose producers were excised
 deliberately, in commits that did not update the manifest.</p>
-<p><strong>A stale GAP bean fell out of it.</strong> <code>qou-2zjp</code> (<em>'alpha_high_precision is broken
+<p><strong>A stale GAP bean fell out of it.</strong> <a href="../qou-2zjp/"><code>qou-2zjp</code></a> (<em>'alpha_high_precision is broken
 on main — bisection bracket no longer contains a root'</em>) is still <code>todo</code>, last
 updated 2026-08-25T01:03Z — <strong>hours before</strong> the excision commit the same day. Its
 measurement stands; whether the bean is moot depends on whether its convention-C→D
@@ -1829,7 +1829,7 @@ got muon: 11.6141 ppb in q₀, <strong>30.1589 ppb in <code>Q_A</code></strong> 
 anchor at import, overriding the manifest, matching <strong>none</strong> of the pin markers.
 Found and removed in <code>cross_check_trM_cw_seminormal_leg:42</code> and
 <code>he4_binding_k_stage2_probe:77</code>. <strong>One remains:</strong>
-<code>deltalambda/he4_binding_k_presentation_correction_probe.py:77</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_binding_k_presentation_correction_probe.py#L77"><code>deltalambda/he4_binding_k_presentation_correction_probe.py:77</code></a>.</p>
 <h3>The detector was reporting all nine as still bypassed</h3>
 <p><code>env_override_reaches()</code> substring-matched the witness <strong>filename</strong>, which cannot
 tell reading a file from mentioning it. It matched routing comments,
@@ -1958,7 +1958,7 @@ rather than after.</li>
 command silently replaced the signal I was reading.</strong> There, the watcher's argv
 matched the pattern; here, <code>tail</code>'s exit code replaced <code>rebase</code>'s.</p>
 <h2>LANDED — the option-1 tranche is complete on main (2026-09-03)</h2>
-<p>Five PRs merged: <strong>#6105, #6151, #6163, #6495, #6504.</strong></p>
+<p>Five PRs merged: <strong><a href="https://github.com/litlfred/qou/issues/6105">#6105</a>, <a href="https://github.com/litlfred/qou/issues/6151">#6151</a>, <a href="https://github.com/litlfred/qou/issues/6163">#6163</a>, <a href="https://github.com/litlfred/qou/issues/6495">#6495</a>, <a href="https://github.com/litlfred/qou/issues/6504">#6504</a>.</strong></p>
 <p><strong>End state, measured on main after the last merge:</strong></p>
 <pre><code>ideal_muon = 19    A = 12    B = 6    no-live-producer = 1
 </code></pre>
@@ -1977,11 +1977,11 @@ The count going 6 → 7 was the measured surface growing, not a regression.</p>
 <h3>Two claims of mine that needed correcting after the fact</h3>
 <ol>
 <li><strong>"B = 6"</strong> was measured on my branch before I listed the tenth stem. On main
-it read 7 until #6495 routed it.</li>
+it read 7 until <a href="https://github.com/litlfred/qou/issues/6495">#6495</a> routed it.</li>
 <li><strong>"Verified 15/15"</strong> was true for the set I tested — the 9 routed producers
 and the 6 exclusions — and I stated it as though it established the detector
 generally. It did not. A test set assembled from files I had just edited
-cannot exhibit a shape none of them had, and #6504 found exactly such a shape:
+cannot exhibit a shape none of them had, and <a href="https://github.com/litlfred/qou/issues/6504">#6504</a> found exactly such a shape:
 <code>derived_50_digit</code> inside a witness PAYLOAD STRING, surviving both the
 comment and docstring stripping.</li>
 </ol>
@@ -1999,7 +1999,7 @@ tolerance → 1e-50 green. Hidden precisely BECAUSE it was group-B.</li>
 q₀ detector could see — 3 found, <strong>0 live remain</strong>, AST-verified.</li>
 <li>A false negative in the detector itself, reporting every correctly-routed file
 as still broken.</li>
-<li>The he4 pair regenerated together off the retired pin (2 of <code>qou-3f7a</code>'s
+<li>The he4 pair regenerated together off the retired pin (2 of <a href="../qou-3f7a/"><code>qou-3f7a</code></a>'s
 population drained as a side effect).</li>
 </ul>
 <h3>Three traps recorded above, one family</h3>
@@ -2008,18 +2008,18 @@ code so a force-push shipped 1 of 10 commits; a payload string defeating a
 source-stripping detector. In each, <strong>a convenience layer silently replaced the
 signal being read.</strong></p>
 <h2>Re-measured 2026-09-06 — the tranche has HELD, and the audit's own witness was stale</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (7th of 291 artifact beans, 29
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (7th of 291 artifact beans, 29
 commits over its named paths since 2026-09-03).</p>
 <h3>The 2026-09-03 end state still holds</h3>
-<p><code>computations/q0_anchor_manifest.json</code> on <code>main</code>: <strong><code>ideal_muon</code> = 19</strong>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a> on <code>main</code>: <strong><code>ideal_muon</code> = 19</strong>,
 <code>physical_proton</code> = 907, <code>ambiguous</code> = 15 — unchanged from the recorded
 <code>ideal_muon = 19 / A = 12 / B = 6 / no-live-producer = 1</code>. Nothing has regrown.</p>
 <h3>But <code>muon_anchor_reader_invisible_staleness_audit</code> had NOT been re-run</h3>
-<p>Its committed witness was written at <code>d3011b1d66</code>; the producer was edited
-afterwards at <code>23d95c998f</code> (<em>"ratchet the q0-dataflow blind spot — and key it
+<p>Its committed witness was written at <a href="https://github.com/litlfred/qou/commit/d3011b1d66"><code>d3011b1d66</code></a>; the producer was edited
+afterwards at <a href="https://github.com/litlfred/qou/commit/23d95c998f"><code>23d95c998f</code></a> (<em>"ratchet the q0-dataflow blind spot — and key it
 on structure, not on the date"</em>), so the recorded numbers were one
 producer-generation behind. Re-ran it (12 s, exit 0, <strong>6/6 assertions pass</strong>)
-and committed the honest result — <code>2250c83978</code>, not hand-edited.</p>
+and committed the honest result — <a href="https://github.com/litlfred/qou/commit/2250c83978"><code>2250c83978</code></a>, not hand-edited.</p>
 <table>
 <thead>
 <tr>
@@ -2063,7 +2063,7 @@ invisible class loses <code>qbeta-markov-trace-norm-probe</code>, leaving
 So the surface is not converging on its own — it is being drained faster than
 it accretes, which is a different claim and the one the numbers support.</p>
 <h3>A nuance worth carrying about the "0 of ~700 safe to refresh" rule</h3>
-<p>That finding (<code>qou-e9pp</code>) is about refreshing <strong>blind</strong> — re-running expensive
+<p>That finding (<a href="../qou-e9pp/"><code>qou-e9pp</code></a>) is about refreshing <strong>blind</strong> — re-running expensive
 producers whose numbers cannot move. It is not a prohibition on regenerating a
 cheap audit whose numbers demonstrably <em>did</em>: this producer is a 12-second scan
 with no free parameters and a changed <code>scriptHash</code>, so re-running it is the
@@ -2073,15 +2073,15 @@ correct handling rather than an exception to the rule.</p>
 the one this bean says must not be resolved by editing 85 files — <strong>which of
 the two readings of the anchor-read idiom is intended.</strong> Nothing here settles
 that, and nothing here needs it settled.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p>In-progress in Round 100 PR litlfred/qou#8447.</p>
+<p>In-progress in Round 100 PR <a href="https://github.com/litlfred/qou/issues/8447">litlfred/qou#8447</a>.</p>
 <h2>2026-11-28 applicability review (bean-hygiene drain) — verdict: NEEDS-OWNER, rescoped by two new rulings</h2>
 <ul>
-<li>Owner rulings 2026-11-28 (<code>docs/coordination/owner-rulings.md</code> on main <code>effc413854</code>): <em>"Work the proton pin only; the muon pin is on hold until rederivation"</em> and <em>"Move the producers to the proton pin; keep the muon pin one switch away."</em></li>
+<li>Owner rulings 2026-11-28 (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/effc413854"><code>effc413854</code></a>): <em>"Work the proton pin only; the muon pin is on hold until rederivation"</em> and <em>"Move the producers to the proton pin; keep the muon pin one switch away."</em></li>
 <li>So the premise of this bean — that the muon anchor-defining witness <code>q-pinning-50-digit.witness.json</code> is the live value 85 producers should reach through <code>q_parameter</code> — is now narrower: the producers are to move to proton, and the muon pin only has to stay reachable behind one switch. Re-measure the 85 against that target before acting; a producer that reads the muon witness directly is now a migration item, not only an architecture smell.</li>
-<li>Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the qou-xip2 Q-Drain subtree, which owns it; no status change made here.</li>
+<li>Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the <a href="../qou-xip2/">qou-xip2</a> Q-Drain subtree, which owns it; no status change made here.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-21 diagnosing qou-3zby (the red L1 tr_M gate).</p>
+<p>Found 2026-08-21 diagnosing <a href="../qou-3zby/">qou-3zby</a> (the red L1 tr_M gate).</p>
 <p>computations/habiro-coefficients-extended.witness.json        q0Anchor=ambiguous
 computations/habiro/habiro-coefficients-extended.witness.json q0Anchor=ABSENT</p>
 <p>Identical payload (json-equal 'data') and identical scriptHash 6fdad0d63cff,
@@ -1230,7 +1230,7 @@ several do.</p>
 <p>Not fixed in that PR: deciding which copy is canonical (and whether
 'ambiguous' or absent is the right label for it) is the Habiro arc's call,
 not a bystander's. Note the anchor question is live -- Habiro's values are
-measured at the PROTON pin (qou-3zby), so 'ambiguous' may itself be wrong.</p>
+measured at the PROTON pin (<a href="../qou-3zby/">qou-3zby</a>), so 'ambiguous' may itself be wrong.</p>
 <p>Cheap check for whoever takes it: are there OTHER duplicated witness stems?
 The one-liner is a find | basename | sort | uniq -d over computations/.</p>
 <h2>MEASURED: it is 25 stems, not one — and none is a harmless copy</h2>
@@ -1263,10 +1263,10 @@ find computations -name '<em>.witness.json' -not -path '</em>_deprecated*' <br>
 | xargs -n1 basename | sort | uniq -d</p>
 <p>Which copy a consumer gets depends on how it resolves the name --
 _path_bridge.witness_path vs rglob vs a hardcoded path. That is not a
-theoretical risk: it already produced one wrong reading (qou-3zby probe,
+theoretical risk: it already produced one wrong reading (<a href="../qou-3zby/">qou-3zby</a> probe,
 caught pre-commit).</p>
 <h2>Correction: the two copies are NOT payload-identical (2026-08-23)</h2>
-<p>Commit <code>667c9ab3f6</code>, which flagged this duplicate, describes the two files
+<p>Commit <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a>, which flagged this duplicate, describes the two files
 as having <em>"identical payload and scriptHash but different q0Anchor"</em>. The
 scriptHash half is right; <strong>the payload half is wrong</strong>, and it is wrong on
 the field that matters.</p>
@@ -1286,7 +1286,7 @@ different mathematics, not just a different label, and <code>scriptHash</code> g
 warning because it matches.</p>
 <p>That raises the priority of this bean: the duplicate is a correctness hazard,
 not a tidiness issue. It also means whichever copy is regenerated to drain the
-pin straddle (<code>qou-3zby</code> / <code>qou-dau6</code>), the OTHER copy stays stale and
+pin straddle (<a href="../qou-3zby/"><code>qou-3zby</code></a> / <a href="../qou-dau6/"><code>qou-dau6</code></a>), the OTHER copy stays stale and
 silently wrong.</p>
 <p>Note the 12x size difference suggests one is a truncated or partial write
 rather than a full second run — worth establishing which is authoritative
@@ -1302,8 +1302,8 @@ T (triton, A=3)    same
 </code></pre>
 <p>That is why it is 1892 B against the top-level copy's 23857 B — it is a
 <strong>failed regeneration attempt that got committed</strong>, not a second successful run.</p>
-<p><strong>Dating it: this predates PR #5376.</strong> Per <code>qou-iayk</code>, the LaurentQ parser
-fix landed in #5376 and the producer then runs <strong>4/4 clean</strong>. So this file
+<p><strong>Dating it: this predates <a href="https://github.com/litlfred/qou/pull/5376">PR #5376</a>.</strong> Per <a href="../qou-iayk/"><code>qou-iayk</code></a>, the LaurentQ parser
+fix landed in <a href="https://github.com/litlfred/qou/issues/5376">#5376</a> and the producer then runs <strong>4/4 clean</strong>. So this file
 captures the failure mode that fix removed. It is stale in the strongest
 sense — not merely out of date, but a record of an error that no longer
 occurs.</p>
@@ -1311,11 +1311,11 @@ occurs.</p>
 authoritative before deleting either. That question is now answered: the
 top-level copy is the only one carrying data, and the <code>habiro/</code> copy has no
 recoverable content to preserve. It still must not be deleted casually — a
-consumer may resolve that path (the <code>667c9ab3f6</code> probe did exactly that,
+consumer may resolve that path (the <a href="https://github.com/litlfred/qou/commit/667c9ab3f6"><code>667c9ab3f6</code></a> probe did exactly that,
 via <code>rglob</code>) and would then read an error record as though it were a
 witness. Fix the resolution, then remove the artifact.</p>
 <p><strong>Not the regeneration blocker.</strong> Do not read this as the reason Habiro
-cannot be regenerated. Per <code>qou-iayk</code> the parser error is FIXED; the live
+cannot be regenerated. Per <a href="../qou-iayk/"><code>qou-iayk</code></a> the parser error is FIXED; the live
 blocker is that the fresh values contradict a landed D(u) closed-form law
 that the old witness satisfies exactly. Different problem, different bean.</p>
 <h2>The MECHANISM is undetected: 6 sites bypass the resolver (2026-08-23)</h2>
@@ -1353,7 +1353,7 @@ minimum, and a hard error on <code>len(hits) > 1</code> rather than a silent <co
 <p>Not building a detector for this here — if it should be gated, the existing
 <code>duplicate_witness_stem_audit</code> is its natural home rather than a second
 script scanning the same tree.</p>
-<h2>Six bypasses fixed; the resolver itself was one too (PR #5589, 2026-08-23)</h2>
+<h2>Six bypasses fixed; the resolver itself was one too (<a href="https://github.com/litlfred/qou/pull/5589">PR #5589</a>, 2026-08-23)</h2>
 <p>Measured first: <strong>25 duplicated stems, 6 consumer-splitting</strong> — not 7. The
 habiro fix removed one. Do not quote the 7.</p>
 <h3>The root cause was in <code>witness_path</code>, not only in the bypasses</h3>
@@ -1390,9 +1390,9 @@ edges in a convention-C taint fixpoint are the thing the script exists to
 compute. Graph moved 3617 → 3606 edges over 5 producers; ruled out my own
 harness by running the committed <code>build_graph</code> twice (0 differences).</p>
 <p><code>witness_provenance_audit.py</code> there is <strong>the first demonstrated consequence of
-qou-2r42</strong>: the old code read the ROOT correctness audit and attributed its
+<a href="../qou-2r42/">qou-2r42</a></strong>: the old code read the ROOT correctness audit and attributed its
 edges — including its own test fixtures <code>foo-bar</code>, <code>x</code>, <code>mine</code>, <code>anything</code>,
-<code>orphan</code> — to <code>audits/witness-provenance-audit.witness.json</code>, which the
+<code>orphan</code> — to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness-provenance-audit.witness.json"><code>audits/witness-provenance-audit.witness.json</code></a>, which the
 <strong>audits/ I14 completeness audit</strong> produces. Nineteen bogus edges out, eight
 real ones (q-pinning-50-digit, methodology-deprecation, the
 -audit/-scan/-compliance suffixes) in.</p>
@@ -1451,7 +1451,7 @@ load-bearing. <strong>The convention-c-taint fix moved this producer's resolutio
 probes/ → qbeta/ — that is arbitrary, follows from <code>docs</code> last-wins aliasing,
 and is NOT claimed as a fix.</strong></li>
 <li><strong><code>e0-calibration-audit</code></strong> — neither copy records a <code>scriptFile</code>. The
-producer (<code>audits/e0_calibration_audit.py</code>) writes <code>HERE/</code> = <code>audits/</code>, so
+producer (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/e0_calibration_audit.py"><code>audits/e0_calibration_audit.py</code></a>) writes <code>HERE/</code> = <code>audits/</code>, so
 the root copy is the leftover; but it is <strong>50902 B against 1868 B</strong> with the
 same key set, i.e. the retired run reported far more findings. Worth an
 owner's eye before either is touched.</li>
@@ -1476,22 +1476,22 @@ because no pair is content-identical.</li>
 <li><code>qbeta-phib-2loop-bdictionary</code>: rename, qβ arc's call.</li>
 </ol>
 <h2>2026-09-06 — both open items answered: the duplicate is GONE and the cheap check is now a permanent audit</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (16th of 291 artifact beans, 19
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (16th of 291 artifact beans, 19
 commits over its named paths since 2026-08-23).</p>
 <h3>1. The bean's own instance is resolved</h3>
 <p><code>find computations -name 'habiro-coefficients-extended.witness.json'</code> returns
-<strong>one</strong> file — <code>computations/habiro-coefficients-extended.witness.json</code>,
-<code>q0Anchor: muon</code>, regenerated 2026-08-30. The <code>computations/habiro/</code> copy is
+<strong>one</strong> file — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro-coefficients-extended.witness.json"><code>computations/habiro-coefficients-extended.witness.json</code></a>,
+<code>q0Anchor: muon</code>, regenerated 2026-08-30. The <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a> copy is
 gone.</p>
 <p><strong>And the producer now carries the fix with this bean's own diagnosis in its
 source.</strong> <code>habiro_coefficients_extended.py:205-217</code> writes to
 <code>_COMPUTATIONS / "habiro-coefficients-extended.witness.json"</code> and explains why:</p>
 <blockquote>
-<p>This previously wrote <code>HERE / …</code>, i.e. <code>computations/habiro/</code>. Every consumer
+<p>This previously wrote <code>HERE / …</code>, i.e. <a href="https://github.com/litlfred/qou/tree/HEAD/computations/habiro"><code>computations/habiro/</code></a>. Every consumer
 that matters reads the <code>computations/</code> root — <code>cross_check_trM_1ppb</code> (the L1
 gate), <code>d_u_closed_form_proof</code>, <code>mass_formula_6term_mpfr_50dps</code> — so the
 producer refreshed a copy nobody reads while the copy everybody reads went
-stale. … Bean <code>qou-kcii</code>.</p>
+stale. … Bean <a href="./"><code>qou-kcii</code></a>.</p>
 </blockquote>
 <p>It also <strong>deliberately does not use <code>_path_bridge.witness_path</code> for output</strong>,
 naming the exact trap this bean reported: <em>"it searches <code>prefer_dir</code> first,
@@ -1519,13 +1519,13 @@ option-e-deuteron-delta-lambda-probe   pentagon-rt-torus-knot-higgs-probe
 q0-consistency-audit              qbeta-phib-2loop-bdictionary
 </code></pre>
 <p>The audit is careful about its own limits (<em>"these are REFERENCES, not verified
-reads: the scan is textual"</em>) and declines to gate, pointing at <code>qou-2r42</code> for a
+reads: the scan is textual"</em>) and declines to gate, pointing at <a href="../qou-2r42/"><code>qou-2r42</code></a> for a
 pair where consolidating by name would swap one audit for a different one. So
 this bean's follow-up question is answered and owned; it does not need to
 re-ask it.</p>
 <h3>3. One thread I did NOT close, named rather than guessed</h3>
 <p>The bean's live worry was <em>"Habiro's values are measured at the PROTON pin
-(<code>qou-3zby</code>), so 'ambiguous' may itself be wrong."</em> The label is now <code>muon</code>, and
+(<a href="../qou-3zby/"><code>qou-3zby</code></a>), so 'ambiguous' may itself be wrong."</em> The label is now <code>muon</code>, and
 the stamp is <strong>internally consistent</strong>: the recorded <code>q0Value</code> is
 <code>1.109978595642739046681795…</code>, which is the live muon pin to <strong>0.0 ppb</strong> and
 <strong>11.6141 ppb</strong> from the proton pin.</p>
@@ -1542,13 +1542,13 @@ so the producer chooses no numeric pin at all.</li>
 obviously wrong (a symbolic result is anchor-free, and the stamp may be recording
 the evaluation point a consumer uses), but it is not obviously right either, and
 I could not find where <code>stamp_staleness_metadata</code> sources the anchor. <strong>Whether
-this is correct or a straddle is unresolved</strong>; it is the <code>qou-aj91</code> "67 untagged"
+this is correct or a straddle is unresolved</strong>; it is the <a href="../qou-aj91/"><code>qou-aj91</code></a> "67 untagged"
 shape, one instance. Not asserted as a defect.</p>
 <h2>The raw-float64 consequence: both copies are baselined, and only one drains</h2>
-<p>Found 2026-09-07 from the drain side (<code>qou-r47m</code>), and it is a concrete cost of
+<p>Found 2026-09-07 from the drain side (<a href="../qou-r47m/"><code>qou-r47m</code></a>), and it is a concrete cost of
 this duplication rather than another instance of it. The count is <strong>27</strong> stems
 now, up from the 25 measured above.</p>
-<p><code>computations/raw-float64-baseline.json</code> keys witnesses by PATH, so a duplicated
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> keys witnesses by PATH, so a duplicated
 stem gets <strong>two entries</strong> and the same quantity is counted twice in the backlog.
 Worse, the producer writes only one of them, so re-running drains only that one
 and the other sits at its baselined count forever.</p>
@@ -1564,20 +1564,20 @@ and the other sits at its baselined count forever.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/pentagon-rt-torus-knot-higgs-probe.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/pentagon-rt-torus-knot-higgs-probe.witness.json"><code>computations/pentagon-rt-torus-knot-higgs-probe.witness.json</code></a></td>
 <td>29,293 B</td>
 <td><strong>346</strong></td>
 <td><strong>no</strong></td>
 </tr>
 <tr>
-<td><code>computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json"><code>computations/probes/pentagon-rt-torus-knot-higgs-probe.witness.json</code></a></td>
 <td>49,364 B</td>
 <td>0</td>
 <td>yes</td>
 </tr>
 </tbody>
 </table>
-<p>The producer is <code>computations/probes/pentagon_rt_torus_knot_higgs_probe.py</code> and
+<p>The producer is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/pentagon_rt_torus_knot_higgs_probe.py"><code>computations/probes/pentagon_rt_torus_knot_higgs_probe.py</code></a> and
 writes beside itself. Running it changed the <code>probes/</code> copy and left the
 top-level one untouched — confirmed by <code>git status</code>, not inferred. Its source
 already carries the fix (its own comment: <em>"These were <code>float()</code> at
@@ -1599,7 +1599,7 @@ by the duplicated stems.</p>
 <p>There is a second effect it does not cover, and it is worse in kind. For <strong>21 dirty entries / 1,550 fields</strong>, the baseline lists <strong>only one</strong> path, and that path is the one <strong>no producer writes to</strong> — a pre-refactor copy left at the <code>computations/</code> root when the producer moved into <code>probes/</code> (or <code>substrate/</code>, or <code>alpha/</code>). Those entries are not merely counted twice; they are <strong>undrainable</strong>, because re-running the producer regenerates the sibling and never touches them.</p>
 <p><strong>633 of the 1,550 are already fixed at the live path.</strong> So the backlog charges the corpus for work that is finished.</p>
 <p>Two of the orphans are <strong>cited by path from the paper</strong> while their live sibling is at 0 dirty — the mass-binding-algorithms appendix (<code>mba-step02-gs-reduction.ts:13</code>) points at the 31-dirty <code>hecke-core-symbolic-migration.witness.json</code> orphan, and two Lean files point at the 216-dirty <code>pentagon-to-borromean-h4-probe.witness.json</code> orphan.</p>
-<p>Full table, method, and the disposition options: bean <code>qou-baye</code>.</p>
+<p>Full table, method, and the disposition options: bean <a href="../qou-baye/"><code>qou-baye</code></a>.</p>
 <p><strong>Consequence for anyone quoting a remaining-backlog figure off this baseline:</strong> it is inflated by both effects, not one.</p>
 <hr>
 <h3>MEASURED CORPUS-WIDE, 2026-09-13: 19 pairs / 1205 fields double-counted in the raw-float64 baseline</h3>
@@ -1652,12 +1652,12 @@ fields are counted twice. Largest:</p>
 <p>Taking the lower of each pair: <strong>1205 fields counted twice.</strong> In every case one
 path is <code>computations/&#x3C;stem></code> and the other <code>computations/probes/&#x3C;stem></code> (or
 <code>alpha/</code>, <code>substrate/</code>) — the same subdirectory refactor that produced this
-bean's case and <code>qou-baye</code>'s orphans.</p>
-<p><strong>Combined with <code>qou-baye</code>'s 4 orphans / 615 fields, 1820 of 30,985 baseline
+bean's case and <a href="../qou-baye/"><code>qou-baye</code></a>'s orphans.</p>
+<p><strong>Combined with <a href="../qou-baye/"><code>qou-baye</code></a>'s 4 orphans / 615 fields, 1820 of 30,985 baseline
 fields — 5.9 % — are not real work.</strong> Worth stating the reassuring half too:
 <strong>~94 % of the remaining backlog IS genuine</strong>, so the queue is not mostly
 bookkeeping.</p>
-<p><strong>These 19 are a different disposition from <code>qou-baye</code>'s 4.</strong> An orphan's twin is
+<p><strong>These 19 are a different disposition from <a href="../qou-baye/"><code>qou-baye</code></a>'s 4.</strong> An orphan's twin is
 CLEAN, so the fix is deletion (owner call). Here <strong>both copies are dirty</strong>, so a
 producer re-run drains whichever path the producer writes and leaves the other —
 i.e. draining one halves the pair rather than closing it, and the leftover then
@@ -1680,9 +1680,9 @@ twins" flag was a FALSE ALARM, and the figure was wrong too.</strong></p>
 <p>The paragraph above closed by flagging <em>"18 dirty twins are NOT in the baseline at
 all, yet the ratchet reports NEW dirty witnesses: 0 … the kind of gap that hides
 real dirt"</em>. Measured: there are <strong>21</strong> such twins, <strong>17</strong> of them non-integral
-dirty, and <strong>all 17 are under <code>computations/_deprecated/</code></strong> — which the audit
+dirty, and <strong>all 17 are under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong> — which the audit
 excludes by design, as does every grep in AGENTS.md (<code>grep -v _deprecated</code>). The
-remaining 4 are the zero-float twins of <code>qou-baye</code>'s orphans.</p>
+remaining 4 are the zero-float twins of <a href="../qou-baye/"><code>qou-baye</code></a>'s orphans.</p>
 <pre><code>395  computations/_deprecated/he4-canonical-tr-m-block-fingerprint.witness.json
 242  computations/_deprecated/canonical-with-proper-tower.witness.json
 234  computations/_deprecated/path-b-habiro-mass-probe.witness.json
@@ -1697,7 +1697,7 @@ already produced the 168-vs-93 artefact two paragraphs up, and did not re-run it
 on the corrected measure before writing it down. A flagged non-gap costs the next
 agent a session, so the correction belongs where the flag was.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-ls7l</code> (work-plan reorganisation 2026-10-04). Evidence: habiro_coefficients_extended witness defect, same file [title] (m); STALLED claim (in-progress, last update 2026-09-13)
+<p>Duplicate of <a href="../qou-ls7l/"><code>qou-ls7l</code></a> (work-plan reorganisation 2026-10-04). Evidence: habiro_coefficients_extended witness defect, same file [title] (m); STALLED claim (in-progress, last update 2026-09-13)
 Content is untouched; only this work item is closed.</p>
 
 

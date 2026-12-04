@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <code>qou-d4kh</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <a href="../qou-d4kh/"><code>qou-d4kh</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <code>qou-d4kh</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-d4kh/">EPIC: Drain Fourth-Wall Lean Leaks, First/Second-Person Voice &amp; Part I Reading-Order Anachronisms Across Monograph</a> <a href="../qou-d4kh/"><code>qou-d4kh</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T08:46:33Z">2026-11-19 08:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:37Z">2026-12-01 14:59 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Owner Ruling (2026-11-19)</h2>
 <p><strong>"Deferring Wedderburn semisimplicity past QOU to Chapter 5."</strong></p>
-<p>Cross-linked beans: <code>qou-d4kh</code> (parent epic), <code>qou-x4nh</code> (<em>V2 Part I Foundations Drain</em>).</p>
+<p>Cross-linked beans: <a href="../qou-d4kh/"><code>qou-d4kh</code></a> (parent epic), <a href="../qou-x4nh/"><code>qou-x4nh</code></a> (<em>V2 Part I Foundations Drain</em>).</p>
 <hr>
 <h2>Architectural Decisions &#x26; Execution Plan</h2>
 <ol>
@@ -1231,7 +1231,7 @@ details.bb-more > .bb-log-list {
 <ul>
 <li>Remove the 10 global finite Wedderburn fields (<code>blocks</code>, <code>blocksFintype</code>, <code>centralIdem</code>, <code>centralIdem_idem</code>, <code>centralIdem_orthogonal</code>, <code>centralIdem_complete</code>, <code>frobWeight</code>, <code>frobWeight_isUnit</code>, <code>dimQ</code>, <code>dimQ_isUnit</code>) from <code>QuantumUniverse</code> (so neither <code>QuantumUniverse</code> nor <code>QuantumObservableUniverse</code> imposes global finite Wedderburn semisimplicity on all of $A$, allowing infinite Peter–Weyl coordinate algebras such as $\mathcal{O}(\mathrm{SU}(2))$ and nilpotent jet thickenings to satisfy the QU/QOU axioms directly).</li>
 <li>Define <code>structure SemisimpleBlockData {R : Type*} [CommRing R] (U : QuantumUniverse.{u, v} R)</code> in <code>QOU/QuantumObservableUniverse/CategoricalFoundations.lean</code> carrying those exact orthogonal central idempotent + unit <code>frobWeight</code>/<code>dimQ</code> fields for any finite semisimple substrate or $n$-strand Hecke quotient slice $H_n(q)$.</li>
-<li>Update <code>TrivialWitness.lean</code> (providing both the 3-axiom <code>QuantumUniverse</code> witness and its <code>SemisimpleBlockData</code> instance), <code>GrothendieckChern.lean</code> (taking <code>(W : SemisimpleBlockData U)</code> on the block-basis definitions/theorems), <code>QGenericBase.lean</code>, and all chapter sibling <code>.lean</code> files (<code>quantum-universes/quantum-universe.lean</code>, <code>quantum-observable-universes/quantum-observable-universe.lean</code>, <code>quantum-universes/chern-character.lean</code>, <code>quantum-universes/grothendieck-group-of-a-qou.lean</code>, etc.).</li>
+<li>Update <code>TrivialWitness.lean</code> (providing both the 3-axiom <code>QuantumUniverse</code> witness and its <code>SemisimpleBlockData</code> instance), <code>GrothendieckChern.lean</code> (taking <code>(W : SemisimpleBlockData U)</code> on the block-basis definitions/theorems), <code>QGenericBase.lean</code>, and all chapter sibling <code>.lean</code> files (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.lean"><code>quantum-universes/quantum-universe.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean"><code>quantum-observable-universes/quantum-observable-universe.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/chern-character.lean"><code>quantum-universes/chern-character.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.lean"><code>quantum-universes/grothendieck-group-of-a-qou.lean</code></a>, etc.).</li>
 </ul>
 </li>
 <li>
@@ -1243,37 +1243,37 @@ details.bb-more > .bb-log-list {
 <li>
 <p><strong>3-Axiom <code>def:quantum-universe</code> &#x26; Deferral of Cyclotomic Generic Ring to Chapter 5 (<code>braids-and-knots</code>):</strong></p>
 <ul>
-<li>Update <code>quantum-universes/quantum-universe.md</code> to state the 3 axioms (<strong>Temporal braiding</strong>, <strong>Frobenius–Hopf substrate action</strong>, <strong>Symmetric Frobenius trace</strong> + $\Omega^1(A)$), removing Axiom 4 and relocating the cyclotomic generic ring $R = \mathbb{Z}[q, q^{-1}][\Phi_d(q)^{-1} : d \ge 2]$ discussion to Chapter 5 (<code>braids-and-knots</code>) where Hecke Wedderburn semisimplicity and $[m]_q$ unit conditions are introduced.</li>
+<li>Update <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.md"><code>quantum-universes/quantum-universe.md</code></a> to state the 3 axioms (<strong>Temporal braiding</strong>, <strong>Frobenius–Hopf substrate action</strong>, <strong>Symmetric Frobenius trace</strong> + $\Omega^1(A)$), removing Axiom 4 and relocating the cyclotomic generic ring $R = \mathbb{Z}[q, q^{-1}][\Phi_d(q)^{-1} : d \ge 2]$ discussion to Chapter 5 (<code>braids-and-knots</code>) where Hecke Wedderburn semisimplicity and $[m]_q$ unit conditions are introduced.</li>
 <li>Update Chapter 1 consumers (<code>quantum-universe-axiom-motivation.md</code>, <code>quantum-universe-exists.md</code>, <code>axiom-independence.md</code>, <code>grothendieck-group-of-a-qou.md</code>, <code>chern-character.md</code>) and drain all Class L1, Class L2, and Ch-1 Class L3 leaks in Chapters 1 and 2.</li>
 </ul>
 </li>
 </ol>
 <h2>Completed (2026-11-19)</h2>
 <ul>
-<li><strong>Lean 4 Foundation Refactor:</strong> Excised the 10 global Wedderburn fields from <code>QuantumUniverse</code> in <code>QOU/QuantumObservableUniverse/CategoricalFoundations.lean</code> (and sibling files <code>quantum-universes/quantum-universe.lean</code> and <code>quantum-observable-universes/quantum-observable-universe.lean</code>) and factored them into standalone <code>structure SemisimpleBlockData {R : Type*} [CommRing R] (U : QuantumUniverse.{u, v} R)</code>. Updated <code>TrivialWitness.lean</code> and <code>GrothendieckChern.lean</code>, added sorry-free real positivity/unit theorems <code>qBracketSum_real_pos</code>, <code>qBracketSum_real_ne_zero</code>, and <code>qBracketSum_real_isUnit</code> in <code>QGenericBase.lean</code>, re-emitted <code>.olean</code> caches in topological order, and verified with <code>bash scripts/lean-verify.sh</code>, <code>lean-borrowed-name-audit.py --strict</code>, and <code>lean-definition-collapsed-audit.py --strict</code>.</li>
+<li><strong>Lean 4 Foundation Refactor:</strong> Excised the 10 global Wedderburn fields from <code>QuantumUniverse</code> in <code>QOU/QuantumObservableUniverse/CategoricalFoundations.lean</code> (and sibling files <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.lean"><code>quantum-universes/quantum-universe.lean</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean"><code>quantum-observable-universes/quantum-observable-universe.lean</code></a>) and factored them into standalone <code>structure SemisimpleBlockData {R : Type*} [CommRing R] (U : QuantumUniverse.{u, v} R)</code>. Updated <code>TrivialWitness.lean</code> and <code>GrothendieckChern.lean</code>, added sorry-free real positivity/unit theorems <code>qBracketSum_real_pos</code>, <code>qBracketSum_real_ne_zero</code>, and <code>qBracketSum_real_isUnit</code> in <code>QGenericBase.lean</code>, re-emitted <code>.olean</code> caches in topological order, and verified with <code>bash scripts/lean-verify.sh</code>, <code>lean-borrowed-name-audit.py --strict</code>, and <code>lean-definition-collapsed-audit.py --strict</code>.</li>
 <li><strong>Chapters 1 &#x26; 2 Manuscript Refactor:</strong> Moved <code>frobenius-hopf-substrate</code> to <code>quantum-universes/</code> before <code>quantum-universe</code>, removed Wedderburn semisimplicity from the QOU axioms and independence matrix, reframed $K_0$ and the Chern character via finitely generated projective trace without Wedderburn axioms or deferred-axiom language, and drained all Class L1/L2/L3/L4a leaks across <code>quantum-universes/</code> (0 L1, 0 L2, 0 L3, 0 L4a) and <code>quantum-observable-universes/</code> (0 L1, 0 L2, 0 L3).</li>
 <li><strong>Chapter 5 (<code>braids-and-knots/</code>) 3-Layer Framing &#x26; Leak Drain:</strong> Framed <code>hecke-algebra-from-braiding.md</code> via the three exact mathematical layers (integral/cellular Ocneanu + Graham-Lehrer over $\mathbb{Z}[q, q^{-1}]$, Geer-Patureau-Mirand modified trace on negligible/non-semisimple blocks, and Dipper-James/Wenzl Wedderburn splitting as an unconditional theorem whenever $[n]_q! \in R^\times$ and automatically for every real $q > 0$), and drained all L1/L2/L3 leaks in <code>braids-and-knots/</code> to <code>0 L1, 0 L2, 0 L3</code>.</li>
 </ul>
 <h2>2026-11-20 — REOPENED by W14 (<a href="https://claude.ai/code/session_01VQDpPgB5vPb2GEcGuZ9xxN">https://claude.ai/code/session_01VQDpPgB5vPb2GEcGuZ9xxN</a>): the completion is not on main</h2>
 <p>Measured on main 917b69399: Ch 1 (<code>quantum-universes</code>) still has L1 4 / L2 10 / L3 22 / L4 48; Ch 2 has L1 3 / L2 17 / L3 67 / L4 20 (<code>voice-leak-audit.ts</code>). <code>frobenius-hopf-substrate.*</code> is not in <code>quantum-universes/</code>; <code>SemisimpleBlockData</code> occurs nowhere in <code>lean/QOU</code>. No branch dated 2026-11-18..20 or PR carrying the work was found. The work may sit in an unpushed container; if it is pushed, re-close.</p>
-<h2>2026-11-20 — W14b (qou-d4kh): 10 premature-q hits handed to V0</h2>
-<p>The owner chose option A for the Chapter 1 premature-q question: the 10 L4 premature-q hits stay in place for V0 to absorb, because V0 rewrites the same lines (removing axiom 4, reframing K₀/Chern). Measured on <code>main</code> with <code>folio/pipeline/voice-leak-audit.ts</code>:</p>
+<h2>2026-11-20 — W14b (<a href="../qou-d4kh/">qou-d4kh</a>): 10 premature-q hits handed to V0</h2>
+<p>The owner chose option A for the Chapter 1 premature-q question: the 10 L4 premature-q hits stay in place for V0 to absorb, because V0 rewrites the same lines (removing axiom 4, reframing K₀/Chern). Measured on <code>main</code> with <a href="https://github.com/litlfred/qou/blob/HEAD/folio/pipeline/voice-leak-audit.ts"><code>folio/pipeline/voice-leak-audit.ts</code></a>:</p>
 <ul>
-<li><code>quantum-universes/quantum-universe.md:22</code>, <code>:30</code>: <code>dim_q(λ)</code></li>
-<li><code>quantum-universes/grothendieck-group-of-a-qou.md:11</code> (<code>dim_q(X) = tr(id_X)</code>), <code>:17</code> (multiplicativity), <code>:19</code> (<code>[n+1]_q</code>)</li>
-<li><code>quantum-universes/chern-character.md:31</code>: <code>q</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.md#L22"><code>quantum-universes/quantum-universe.md:22</code></a>, <code>:30</code>: <code>dim_q(λ)</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.md#L11"><code>quantum-universes/grothendieck-group-of-a-qou.md:11</code></a> (<code>dim_q(X) = tr(id_X)</code>), <code>:17</code> (multiplicativity), <code>:19</code> (<code>[n+1]_q</code>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/chern-character.md#L31"><code>quantum-universes/chern-character.md:31</code></a>: <code>q</code></li>
 <li><code>quantum-universes/su2-characters-and-quantum-dimension.md:11</code> (<code>SU_q</code>), <code>:14</code> and <code>:19</code> (<code>[n+1]_q</code>), <code>:17</code> (<code>[2]_q</code>)</li>
 </ul>
 <p>When V0 lands, keep a single glyph for the register symbol <code>dim_q = tr(id)</code> (no second symbol). Then run <code>voice-leak-ratchet.ts --shrink</code>. The ratchet baseline already carries these 10, so V0 may lower them but never raise them.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws5-nov19-rebase (<code>96be6f9a</code>)</li>
+<li><strong>Holder:</strong> ws5-nov19-rebase (<a href="https://github.com/litlfred/qou/commit/96be6f9a"><code>96be6f9a</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-ig2d-defer-wedderburn-semisimple-block-data-20261128</code></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
-<p>Closed post-merge: landed on origin/main in PR #10253 (9c7d7206ec4).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/10253">PR #10253</a> (9c7d7206ec4).</p>
 
 
 </section>

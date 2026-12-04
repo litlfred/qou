@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T00:00:00Z">2026-08-30 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:17Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1299,7 +1299,7 @@ carry shell structure, so the question is whether the chain can be run <strong>w
 the per-step GS reduction</strong> — keeping the H_{3A} state and reducing only at the
 end (or not at all). That is a real compute problem (dim H_{3A} = (3A)!), but it
 is the only place a shell degree of freedom could live in this construction.</p>
-<p>Note this is not the same as the <code>qou-mgq3</code> finding that <code>gram.py</code> is hardwired
+<p>Note this is not the same as the <a href="../qou-mgq3/"><code>qou-mgq3</code></a> finding that <code>gram.py</code> is hardwired
 to H₃. That was about the LP's channel space; this is about the state itself
 being collapsed during production, upstream of any LP.</p>
 <h2>🛑 CORRECTION — the tower is CHEAP at He-4, not infeasible. Mine.</h2>
@@ -1377,7 +1377,7 @@ borderline, A=6 out. So even a full-tower walk cannot reach Z=8 (A=16), let
 alone 20/28/50/82/126. The tower buys the <strong>first</strong> magic number, not the
 ladder.</p>
 <h3>It also collides with a corpus claim</h3>
-<p><code>observations/k12-barrier-bypass.md</code> states that at <code>k ≥ 12</code> the partition
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/k12-barrier-bypass.md"><code>observations/k12-barrier-bypass.md</code></a> states that at <code>k ≥ 12</code> the partition
 growth <em>"blocks the matrix-evaluation approach"</em>. The arithmetic above says
 <code>k = 12</code> is 77 partitions and 140k numbers, and the existing producer already
 does <code>k = 10</code> (42 partitions, max dim 768) in 37 s. A ~10–20× step is minutes,
@@ -1471,7 +1471,7 @@ k=12:  77 parts,  403.0s     (dense: OOM-KILLED at 12.6 GB)
 δ²Φ values reproduce <code>computations/_deprecated/shell-closure.witness.json</code>
 (<code>kmax: 12</code>) over all 26 overlapping Z. Max |diff| = <strong>4.59e-05</strong>, which is
 exactly my log's 4-decimal print precision — the underlying values agree.</p>
-<p><strong>So a k=12 result was already in the corpus.</strong> <code>observations/k12-barrier-bypass.md</code>
+<p><strong>So a k=12 result was already in the corpus.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/k12-barrier-bypass.md"><code>observations/k12-barrier-bypass.md</code></a>
 states that at <code>k ≥ 12</code> the partition growth <em>"blocks the matrix-evaluation
 approach from confirming saturation at {50, 82, 126}"</em> — and a committed
 (deprecated) witness carries exactly that computation. The barrier claim is
@@ -1487,7 +1487,7 @@ K=12:  parity exceptions NONE,  even-Z maxima [4, 12],      none magic
 </code></pre>
 <p>So δ²Φ's parity structure is <strong>not an artifact of the K=10 truncation</strong>. It
 persists at every level the new extractor opens up, and the local maxima stay
-at 4 and 12 — neither magic. The <code>qou-pz4m</code> finding holds at K=11 and K=12.</p>
+at 4 and 12 — neither magic. The <a href="../qou-pz4m/"><code>qou-pz4m</code></a> finding holds at K=11 and K=12.</p>
 <h2>🛑 Scoping the A=4 walk — THREE objects, and I had conflated two</h2>
 <p>Before building the tower walk I re-scoped it, having mis-estimated twice
 already. There are three distinct objects and the "5.6 MB" figure belongs to
@@ -1746,7 +1746,7 @@ construction. The corpus algorithm for this object is O(N * dim H_n(q)),
 LINEAR in the Hecke dimension (<code>mba-step08-jet-prefix</code>, Complexity), and the
 symbolic NF is 6 coefficients for ANY nucleus at ANY A: the state does not
 grow with A, only the polynomial degree does.</p>
-<p>Tracked in bean <code>qou-tower</code> (REOPENED).</p>
+<p>Tracked in bean <a href="./"><code>qou-tower</code></a> (REOPENED).</p>
 <h2>🛑 THE GRADING CARRIES NO MAGIC SIGNAL EITHER — and that closes the arc</h2>
 <p>Follows the owner correction that reopened this bean. The retraction was
 right: the GS reduction <em>digests</em> entanglement into the coefficients rather
@@ -1790,7 +1790,7 @@ freedom is not in the state, not in the tower, and not in the grading. It
 would have to enter the <em>construction</em> — before or outside the GS reduction —
 rather than be recovered from any of them.</p>
 <h2>🛑 A seventh control failure, caught by a sibling before it cost anything</h2>
-<p>A parallel session (#6304, <code>claude/nf-q-degree-2026-08-30</code>) built the same
+<p>A parallel session (<a href="https://github.com/litlfred/qou/issues/6304">#6304</a>, <code>claude/nf-q-degree-2026-08-30</code>) built the same
 Laurent walk independently and caught a confound in an observation I made
 while the scan was still running.</p>
 <p><strong>What I claimed:</strong> <em>"the degree span is non-monotone in A — it peaks at A=5
@@ -1877,9 +1877,9 @@ merely unproved. It is also <em>stronger</em> than the identification would have
 been: the ceiling is not "191 grades folded faithfully into 4", it is lossy
 folding. Any surviving many-body information lives in the <strong>weights</strong> on four
 grades, never in the grade index. This probe does not exclude that.</p>
-<p>PR #6333.</p>
+<p><a href="https://github.com/litlfred/qou/pull/6333">PR #6333</a>.</p>
 <hr>
-<h2>🛑 SCOPE CORRECTION (2026-09-04, bean qou-hu1f) — "the production chain" is too wide, and the substance survives it</h2>
+<h2>🛑 SCOPE CORRECTION (2026-09-04, bean <a href="../qou-hu1f/">qou-hu1f</a>) — "the production chain" is too wide, and the substance survives it</h2>
 <p>This bean's title and §2 say <code>build_atom_nf_mp</code> collapses <strong>"the production
 chain"</strong>. Measured, it has <strong>seven consumers</strong>: five probes, plus
 <code>all_nuclides_sdp_admissibility_mp.py</code> (a producer with a committed witness) and
@@ -1916,7 +1916,7 @@ tower</strong> (both senses: all <code>n</code>, all orders in <code>q</code>).
 only -- it never mentions mass or binding. Meanwhile <code>build_atom_nf_mp</code> appears
 in <strong>zero</strong> files under <code>docs/</code> or <code>content/</code>, so this finding had no durable
 home to be found from. Written up in
-<code>docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md"><code>docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md</code></a>.</p>
 <h3>The measurable step this bean stopped one move short of</h3>
 <p>The full-tower walk here measured <strong>distributional</strong> quantities -- top-block
 share, participation ratio, argmax partition -- against magic numbers. It never
@@ -1926,7 +1926,7 @@ compared <strong>a binding energy</strong>. So this is open and reachable:</p>
 </blockquote>
 <p>Yes => H_3 is a faithful order-zero rendering and the ruling is satisfied in
 substance. No => the two routes disagree, and that gap is a bigger finding than
-the magic-number negative this bean closed on. Tracked as <code>qou-hu1f</code>.</p>
+the magic-number negative this bean closed on. Tracked as <a href="../qou-hu1f/"><code>qou-hu1f</code></a>.</p>
 <hr>
 <h2>🛑 CORRECTION (same day) — I was wrong about the canonical route, and it was the important half</h2>
 <p>The entry above says <code>binding_canonical</code> is H_3 too and that on the canonical
@@ -1986,8 +1986,8 @@ reasoning about the wrong object.</li>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
-<h2>Progress Update (PR #8278 — <code>status: in-progress</code>)</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8278">PR #8278</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/IsospinChannelReachabilityAndB3ChainSign.lean</code>, <code>QOU/MassTheory/PeeledMarkovDefectAndHigherInterleaving.lean</code>, <code>QOU/MassTheory/GradedLogPairCancellationAndH3TowerCollapse.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/isospin_b3chain_markov_defect_logjet_h3tower_probe.py</code> and 2-commit stamped witness <code>computations/probes/isospin-b3chain-markov-defect-logjet-h3tower-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>

@@ -1192,7 +1192,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <code>qou-lnkg</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <a href="../qou-lnkg/"><code>qou-lnkg</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <code>qou-lnkg</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <a href="../qou-lnkg/"><code>qou-lnkg</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:22:30Z">2026-11-23 20:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:36Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1226,8 +1226,8 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kgdt/">Lean KG Stage 1: Upgrade KG &amp; Detangler Skills (`content-graph`, `lean-mathlibext-curator`, `lean-kg-detangler.py`) and Map Full 4,545-File Lean Subgraph DAG</a> <code>qou-kgdt</code></li></ul></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-lref/">Lean KG Stage 3: Execute Approved Topical Subgraph Refactor (`78 -&gt; ~14` Dirs + `Mathlib4`-Compliant Pure-Math Subgraphs)</a> <code>qou-lref</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kgdt/">Lean KG Stage 1: Upgrade KG &amp; Detangler Skills (`content-graph`, `lean-mathlibext-curator`, `lean-kg-detangler.py`) and Map Full 4,545-File Lean Subgraph DAG</a> <a href="../qou-kgdt/"><code>qou-kgdt</code></a></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-lref/">Lean KG Stage 3: Execute Approved Topical Subgraph Refactor (`78 -&gt; ~14` Dirs + `Mathlib4`-Compliant Pure-Math Subgraphs)</a> <a href="../qou-lref/"><code>qou-lref</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1242,16 +1242,16 @@ details.bb-more > .bb-log-list {
 <h2>Updated Scope (<code>2026-11-23</code>): Reservoir Community <code>lean_lib</code> Packages + Selective <code>Mathlib4</code> Core</h2>
 <p>Present structured <code>AskUserQuestion</code> options comparing:</p>
 <ul>
-<li>Multi-library <code>lakefile.toml</code> layout (<code>lean_lib</code> community packages depending only on <code>Mathlib</code>, zero <code>QOU</code> imports, directly publishable to Lean Reservoir / <code>leanprover-community</code> ecosystem) + selective <code>MathlibExt</code> core-PR staging, vs.</li>
+<li>Multi-library <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> layout (<code>lean_lib</code> community packages depending only on <code>Mathlib</code>, zero <code>QOU</code> imports, directly publishable to Lean Reservoir / <code>leanprover-community</code> ecosystem) + selective <code>MathlibExt</code> core-PR staging, vs.</li>
 <li>Single <code>QOU.MathlibContrib.*</code> namespace mirror, alongside collapsing the remaining QOU-specific <code>78</code> dirs into <code>~13</code> chapter-aligned <code>QOU.*</code> subgraphs.</li>
 </ul>
-<h2>Worker 27 Stage 1b Readiness Delivery (2026-11-23 — Issue #9235, Ready PR #9236)</h2>
+<h2>Worker 27 Stage 1b Readiness Delivery (2026-11-23 — <a href="https://github.com/litlfred/qou/issues/9235">Issue #9235</a>, Ready <a href="https://github.com/litlfred/qou/pull/9236">PR #9236</a>)</h2>
 <ul>
-<li>Implemented <code>scripts/lean-best-practices-lint.py</code> (<code>BP001</code>–<code>BP009</code>: <code>autoImplicit false</code>, copyright/module header + Lean 4.24+ import order, minimal imports, <code>snake_case</code>/<code>UpperCamelCase</code> naming, §7c ring/universe generality, empirical/decimal literal ban, <code>: True</code>/projection vacuity ban, strict zero-<code>QOU.*</code> upward import boundary, synonym-dir blocklist) + <code>pytest</code> suite (<code>7/7</code> green in <code>0.21s</code>).</li>
+<li>Implemented <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-best-practices-lint.py"><code>scripts/lean-best-practices-lint.py</code></a> (<code>BP001</code>–<code>BP009</code>: <code>autoImplicit false</code>, copyright/module header + Lean 4.24+ import order, minimal imports, <code>snake_case</code>/<code>UpperCamelCase</code> naming, §7c ring/universe generality, empirical/decimal literal ban, <code>: True</code>/projection vacuity ban, strict zero-<code>QOU.*</code> upward import boundary, synonym-dir blocklist) + <code>pytest</code> suite (<code>7/7</code> green in <code>0.21s</code>).</li>
 <li>Quantified Tier-A (<code>321</code> modules, <code>312</code> cone-pure) and 6 Tier-B Reservoir <code>lean_lib</code> packages (<code>HeckeTemperleyLieb</code> <code>635</code>, <code>TwistedFrobeniusHopf</code> <code>38</code>, <code>ToricConicOpt</code> <code>33</code>, <code>CompactQuantumMetrics</code> <code>10</code> [0 cut-edges!], <code>QCalculus</code> <code>58</code>, <code>BraidKnotOctonion</code> <code>585</code>; <code>1,489</code> cone-pure immediately extractable, <code>191</code> cut-blocked by <code>188</code> edges).</li>
-<li>Ready PR: <a href="https://github.com/litlfred/qou/pull/9236">https://github.com/litlfred/qou/pull/9236</a> (Stage 2 directory moves gated on owner <code>AskUserQuestion</code> per <code>qou-lref</code>).</li>
+<li>Ready PR: <a href="https://github.com/litlfred/qou/pull/9236">https://github.com/litlfred/qou/pull/9236</a> (Stage 2 directory moves gated on owner <code>AskUserQuestion</code> per <a href="../qou-lref/"><code>qou-lref</code></a>).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9236 (e54c69cdd49) and PR #9274 (25716ea95b4).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9236">PR #9236</a> (e54c69cdd49) and <a href="https://github.com/litlfred/qou/pull/9274">PR #9274</a> (25716ea95b4).</p>
 
 
 </section>

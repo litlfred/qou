@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code> builds</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py#L166"><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code></a> builds</p>
 <pre><code>VOL_6_1 = mpf('3.163963228883143983991757529167384812325703962')
 </code></pre>
 <p>at module scope with <strong><code>set_compute_dps()</code> never called at module scope</strong>.
@@ -1224,7 +1224,7 @@ The 45-digit string is truncated to float64 at construction, so the
 constant is already wrong when built — the audit classes it <code>LOSSY</code>, its
 most severe class, and it is the only LOSSY finding in the corpus.</p>
 <h2>Impact — two gates, red on main</h2>
-<p>Reds <code>scripts/precision-gates.sh</code> on two independent rows:</p>
+<p>Reds <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> on two independent rows:</p>
 <ul>
 <li><code>module-const precision</code> (<code>module_const_precision_audit.py --strict</code>) —
 LOSSY 1, across 5 files (11 further PADDING_RISK).</li>
@@ -1236,13 +1236,13 @@ this file is the single <code>new_not_baselined</code> entry:
 branch that touches a <code>computations/</code> script, not just qbeta work.</p>
 <h2>Not mine — red-on-arrival</h2>
 <p>Surfaced on <code>claude/a-operator-interface-convention-2026-08-21</code>
-(PR #5427, bean <code>qou-zck8</code>), which touches only
+(<a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>, bean <a href="../qou-zck8/"><code>qou-zck8</code></a>), which touches only
 <code>sublemma_2_1_A_operator_extract.py</code>. Skipped per the ratchet discipline
 (a gate red on arrival is not the touching branch's to clear), and
 different domain (qbeta vs A-operator), so not absorbed.</p>
 <p>Two consequences of leaving it:</p>
 <ol>
-<li><code>computations/mpf-import-time-dps-audit.witness.json</code> is <strong>stale on
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/mpf-import-time-dps-audit.witness.json"><code>computations/mpf-import-time-dps-audit.witness.json</code></a> is <strong>stale on
 main</strong> — its committed counts predate this file. I regenerated it,
 confirmed the delta was entirely this file, and reverted rather than
 commit a sibling's regression into an A-operator PR.</li>
@@ -1258,7 +1258,7 @@ at module scope, above the constant. Safe alongside the existing call in
 <code>main()</code>. Then regenerate both audit witnesses and commit them with the
 count change named. Do NOT baseline the file.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-xbh4</code> (work-plan reorganisation 2026-10-04). Evidence: identical: VOL_6_1 in qbeta_ohtsuki_sixone_kappa_series built at dps 15, reds two gates
+<p>Duplicate of <a href="../qou-xbh4/"><code>qou-xbh4</code></a> (work-plan reorganisation 2026-10-04). Evidence: identical: VOL_6_1 in qbeta_ohtsuki_sixone_kappa_series built at dps 15, reds two gates
 Content is untouched; only this work item is closed.</p>
 
 

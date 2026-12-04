@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-27T05:30:10Z">2026-09-27 05:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while extending PR #7470 (branch claude/tl-quotient-ringcon-lift-2026-09-26).
+<p>Found while extending <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a> (branch claude/tl-quotient-ringcon-lift-2026-09-26).
 Nothing here is blocked on an owner decision; it is a measurement plus one
 flagged-not-edited over-claim in a file outside that tranche.</p>
 <h2>The chain, and where it actually stops</h2>
@@ -1238,7 +1238,7 @@ GENERAL n, sorry-free, since 2026-08-21:</p>
 reflection + Vandermonde, no induction, no tableau</li>
 <li><code>QOU.Mathlib.dimHLF_two_row_sq_sum</code> (QOU/Mathlib/TwoRowDimCatalan.lean:103)</li>
 </ul>
-<p>Bean qou-7wf6, PR #5360, which closed qou-0cyu item G5.</p>
+<p>Bean <a href="../qou-7wf6/">qou-7wf6</a>, <a href="https://github.com/litlfred/qou/pull/5360">PR #5360</a>, which closed <a href="../qou-0cyu/">qou-0cyu</a> item G5.</p>
 <p>I first wrote in a docstring that this identity was "proved nowhere in this corpus
 at general n", citing <code>TemperleyLiebNormalForm.card_zero .. card_six</code> as decide at
 seven values. Those seven are a DIFFERENT IDENTITY -- the planar-DIAGRAM count
@@ -1277,7 +1277,7 @@ about hook-length-formula VALUES, and their identification with actual counts is
 exactly the n &#x3C;= 4 bridge above. The second sentence is the consequential half --
 the Wedderburn accounting needs genuine counts, and at general n this does not
 supply them.</p>
-<p>Left unedited deliberately: that file is not in PR #7470's tranche and the
+<p>Left unedited deliberately: that file is not in <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>'s tranche and the
 2026-09-07 ask-first directive applies. It is a one-paragraph scoping fix, not a
 retraction -- the theorem is correct as stated.</p>
 <h2>A separate, unrelated citation defect found the same pass</h2>
@@ -1299,7 +1299,7 @@ paper containing the construction is NOT INGESTED -- a real gap on this arc's
 critical path, since it is the primary source for the TL quotient + Markov trace.</p>
 <h2>Item 2 LANDED 2026-09-27 — the reindexing is done; item 1 (the HLF) is the single remaining gap</h2>
 <p><code>QOU/SchurWeyl/TwoRowIdxReindex.lean</code> on branch
-claude/tl-quotient-ringcon-lift-2026-09-26 (PR #7470), commit 2190a13745.
+claude/tl-quotient-ringcon-lift-2026-09-26 (<a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>), commit 2190a13745.
 12 declarations, sorry-free, every n. Sweep 5 ok / 0 RED / 0 TIMEOUT /
 0 UNVERIFIED, SWEEP_RC=0; all 12 print [propext, Classical.choice, Quot.sound],
 no sorryAx; check-sidecars clean.</p>
@@ -1357,7 +1357,7 @@ where <code>WtraceRadicalSemisimple.lean</code> DOES NOT EXIST -- and it imports
 <strong>lean-direct returned RC=0 AND the sweep reported "1 ok".</strong> Both resolved the
 import to a shadow olean built from the other branch; neither checks that an
 imported module has a source file on the current branch.</p>
-<p>So <code>scripts/lean-library-sweep.py</code> guards against a STALE olean, not against an
+<p>So <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> guards against a STALE olean, not against an
 ABSENT source. A module whose import cone exists only in another branch's shadow
 verifies clean on any branch.</p>
 <p>And the fix has a second edge: after moving the file to the right branch, the
@@ -1369,7 +1369,7 @@ evict its olean.</p>
 branches mid-sweep, which silently swapped which files the sweep compiled.</p>
 <h2>ITEM 1 CLOSED 2026-09-27 — and the whole chain with it. Bean STAYS OPEN; see the bottom.</h2>
 <p>Commits 588c04293b (<code>TwoRowSYTBallot.lean</code>) and fa3b78040c
-(<code>TraceQuotCatalan.lean</code>) on claude/tl-quotient-ringcon-lift-2026-09-26 (PR #7470).
+(<code>TraceQuotCatalan.lean</code>) on claude/tl-quotient-ringcon-lift-2026-09-26 (<a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>).
 Sorry-free; sweeps 57 ok and 67 ok, 0 RED / 0 TIMEOUT / 0 UNVERIFIED, SWEEP_RC=0;
 every declaration [propext, Classical.choice, Quot.sound], no sorryAx.</p>
 <h3>The blocker this bean named is gone</h3>
@@ -1396,7 +1396,7 @@ recursion cases, the induction.</p>
 <p><strong>k = m is where it could have gone wrong and did not.</strong> There (0, m-1) is NOT a
 corner -- the cell below it is present -- so one term survives, and on the ballot
 side the term that must vanish is ballot (2j+1) (j+1) = ballot_boundary_zero,
-already proved for a different purpose. qou-7wf6 noted one lemma resolves both
+already proved for a different purpose. <a href="../qou-7wf6/">qou-7wf6</a> noted one lemma resolves both
 cases of ITS argument; this is a third use, in a third argument.</p>
 <p><strong>Induction shape:</strong> OUTER on k, INNER on m from k upward (Nat.le_induction). An
 induction on k alone cannot work -- the k &#x3C; m step needs the result at the SAME k
@@ -1429,13 +1429,13 @@ both owner decisions, and closing the bean would bury them:</p>
 statement about actual standard-Young-tableau counts". <strong>That over-claim is now
 REPAIRABLE rather than merely flaggable</strong> -- numSYT_twoRow_eq_ballot supplies
 exactly the missing identification, so the sentence could be made true by citing
-it instead of scoped down. Still outside PR #7470's tranche; still ask-first.</li>
+it instead of scoped down. Still outside <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>'s tranche; still ask-first.</li>
 <li><code>TemperleyLiebWedderburn.lean:69</code> pairs key jones1985 with jones1987's DOI, and
 jones1987 -- the Annals paper holding the TL-quotient + Markov-trace
 construction -- carries no <code>library:</code> field, i.e. is not ingested.</li>
 </ol>
 <h2>2026-09-27 — ITEM 1's residual over-claim is now REPAIRED, not scoped. Bean still open on item 2.</h2>
-<p>Commit bca720d676 on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481).</p>
+<p>Commit bca720d676 on claude/two-row-count-eq-dimhlf-2026-09-27 (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>).</p>
 <p>This bean's item 1 recorded that <code>QOU/Mathlib/TwoRowDimCatalan.lean</code>'s docstring
 calls <code>dimHLF_two_row_sq_sum</code> "a statement about actual standard-Young-tableau
 counts", and noted the over-claim had become REPAIRABLE rather than merely
@@ -1446,7 +1446,7 @@ flaggable once <code>numSYT_twoRow_eq_ballot</code> landed. That repair is done.
 </code></pre>
 <p>sorry-free, general m and k, [propext, Classical.choice, Quot.sound], no sorryAx.
 Four lines: compose <code>dimHLF_two_row_eq_ballot</code> (August, formula &#x3C;-> ballot) with
-<code>numSYT_twoRow_eq_ballot</code> (#7470, count &#x3C;-> ballot), taking n = m + k so that
+<code>numSYT_twoRow_eq_ballot</code> (<a href="https://github.com/litlfred/qou/issues/7470">#7470</a>, count &#x3C;-> ballot), taking n = m + k so that
 n - k = m and 2k &#x3C;= n reduces to k &#x3C;= m. NO Frame-Robinson-Thrall, which stays
 absent from Mathlib and proved here only for n &#x3C;= 4 (decide) plus n = 5.</p>
 <p>Placed in TwoRowSYTBallot.lean, which already owns the count&#x3C;->ballot half; that
@@ -1479,7 +1479,7 @@ TL-quotient + Markov-trace construction, has NO <code>library:</code> field, i.e
 ingested. Subject matter wants jones1987, but which half is the typo is not mine
 to decide, and the ingestion is a separate uploads/ -> library/ step.</p>
 <h2>2026-09-27 — item 2, first half: the citation is fixed. The mismatch is a POPULATION.</h2>
-<p>Commit c42263ad9b (PR #7481).</p>
+<p>Commit c42263ad9b (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>).</p>
 <p>references.ts decides it, and the DOI was the correct half:</p>
 <p>jones1985 = Bull. AMS 12(1) 103-111, "A polynomial invariant for knots via von
 Neumann algebras", DOI 10.1090/S0273-0979-1985-15304-2 -- and it IS
@@ -1495,7 +1495,7 @@ counting beans), plus 1 the other way. Classified by same-line subject keyword:<
 1985-subject (the DOI is the wrong half)   10
 both                                        2
 ambiguous on same-line evidence            24</p>
-<p>A key-swap corrupts the 10 and is undetermined at the 24. This is the qou-6moa shape
+<p>A key-swap corrupts the 10 and is undetermined at the 24. This is the <a href="../qou-6moa/">qou-6moa</a> shape
 verbatim -- "the handed-down reversal is TWO classes, not one". Only the one scoped
 site is touched. The other 55 need a scoping decision plus a per-site subject
 determination; the same-line keyword split above is a triage aid, NOT a verdict.</p>
@@ -1505,8 +1505,8 @@ is in NEITHER library/ NOR uploads/. Checked: the two jones-named library dirs a
 colored-Jones papers, a different subject. So that half cannot be done from the
 container at all; it needs the PDF supplied. Recorded so a future agent does not
 spend a session looking for it.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-0cyu</code>: old parent <code>qou-weeq</code> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-0cyu/"><code>qou-0cyu</code></a>: old parent <a href="../qou-weeq/"><code>qou-weeq</code></a> is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.</p>
 
 
 </section>

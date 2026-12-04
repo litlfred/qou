@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-07T21:43:46Z">2026-07-07 21:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T14:45:00Z">2026-11-15 14:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-11-15 — report-only checker built (owner chose "report-only" on a card)</h2>
-<p><code>scripts/prose-mention-ref-audit.py</code>. It indexes terms from definition-block
-titles, <code>defines[]</code> and <code>glossary.json</code>, orders blocks by paper position, and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/prose-mention-ref-audit.py"><code>scripts/prose-mention-ref-audit.py</code></a>. It indexes terms from definition-block
+titles, <code>defines[]</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/glossary.json"><code>glossary.json</code></a>, orders blocks by paper position, and
 reports unlinked prose mentions. It edits nothing and proposes no <code>uses[]</code>
-edge: per the <code>fwr10</code> ruling a mention ranks blocks for reading, it is never a
+edge: per the <a href="../fwr10/"><code>fwr10</code></a> ruling a mention ranks blocks for reading, it is never a
 dependency source.</p>
 <p>First run on <code>main</code> (baseline, re-measure rather than quote):
 <code>python3 scripts/prose-mention-ref-audit.py</code> -> 3502 blocks, 205 terms;
@@ -1233,7 +1233,7 @@ preview (preview chapter or same-chapter intro) 82.</p>
 <p>The worked example is caught: <code>ex:vacuum-state-su2</code> -> <code>def:brings-surface</code>
 ("Bring's surface", +185 positions). Known blind spots: single-word terms,
 paraphrase, titles of non-definition blocks.</p>
-<p>Completed 2026-11-15: owner tapped merge on PR #7919. The checker is report-only; working the forward list is a reading task (see fwr10), not part of this bean.</p>
+<p>Completed 2026-11-15: owner tapped merge on <a href="https://github.com/litlfred/qou/pull/7919">PR #7919</a>. The checker is report-only; working the forward list is a reading task (see fwr10), not part of this bean.</p>
 
 
 </section>

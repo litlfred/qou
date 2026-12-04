@@ -1262,10 +1262,10 @@ off-diagonal pair. Measured at q0:</p>
 <h2>Why it matters — this is what blocks He-4</h2>
 <p>Partitions of 12 reach <strong>dim 7700</strong> (λ = (5,3,2,1,1)). Eleven dense generators
 at 7700² × 8 B = <strong>5.22 GB</strong>, which matches the 4.8 GB / 5.1 GB RSS measured on
-the two hung workers (see qou-5qwb). With the default 4 workers that is ~20 GB
+the two hung workers (see <a href="../qou-5qwb/">qou-5qwb</a>). With the default 4 workers that is ~20 GB
 on a 16 GB box, so the run does not merely slow down — it <strong>hangs</strong> in
 <code>futex_do_wait</code> with <code>khugepaged</code> thrashing.</p>
-<p>So the memory wall recorded in qou-5qwb is not inherent to the mathematics. It
+<p>So the memory wall recorded in <a href="../qou-5qwb/">qou-5qwb</a> is not inherent to the mathematics. It
 is inherent to storing a 2-per-row matrix densely.</p>
 <h2>Both resources, not just memory</h2>
 <p>With ≤2 nonzeros per column, <code>M @ cross</code> is O(2·dim²), not O(dim³):</p>
@@ -1315,14 +1315,14 @@ nnz &#x3C; 0.1·dim² for Hoefsmit matrices. <code>build_seminormal_matrices_cac
 already auto-switches at dim>500; instrument lower-dim callers to confirm
 threshold."</em> The numpy path never got the switch — so the module written to be
 the FAST path is the one missing it, the same shape as the dtype leak
-(qou-5qwb), where four of five consumers had the guard and the fast path did
+(<a href="../qou-5qwb/">qou-5qwb</a>), where four of five consumers had the guard and the fast path did
 not.</p>
 <h2>Before implementing</h2>
 <p>Validate against the current <code>chi_numpy</code> on many partitions (it is the
 reference), benchmark per P28, and check whether <code>_HOEFSMIT_NUMPY_CACHE</code>
 keying needs to change when the stored object is no longer an ndarray.</p>
 <h2>Prototype built and measured — MEMORY confirmed, SPEED refuted</h2>
-<p><code>computations/hoefsmit_sparse_prototype_probe.py</code>. Correctness first: the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hoefsmit_sparse_prototype_probe.py"><code>computations/hoefsmit_sparse_prototype_probe.py</code></a>. Correctness first: the
 structured path reproduces <code>chi_numpy</code> to <strong>6.8e-16 worst case</strong> across five
 tritium partitions and 1.5e-15 at dim 891 — machine epsilon, as expected for
 the same arithmetic in a different summation order.</p>
@@ -1362,7 +1362,7 @@ dim x (dim/2) array. So the step is ~3 dim^2 element-ops with poor locality,
 against a dim^3 BLAS kernel that runs near peak. Memory bandwidth, not
 arithmetic, is the binding constraint, and BLAS wins that comparison at every
 dim tested.</p>
-<p>This is the same error shape as the "sandbox is slow" call in qou-5qwb:
+<p>This is the same error shape as the "sandbox is slow" call in <a href="../qou-5qwb/">qou-5qwb</a>:
 a plausible model asserted without measuring the thing it predicts.</p>
 <h3>What survives, and it is enough</h3>
 <p>The memory reduction is real, large, and GROWS with dim (170x -> 503x). That
@@ -1501,9 +1501,9 @@ claim is only valid over the range measured, and the range must bracket the
 case you actually care about. Both errors here came from reporting outside it.</p>
 <h2>CLOSED — the switch is live on main (verified 2026-08-19)</h2>
 <p><code>hoefsmit_numpy.py:82</code> carries <code>_STRUCTURED_DIM_THRESHOLD = 1200</code>, and
-<code>chi_numpy</code> routes above it. Merged in #5152.</p>
+<code>chi_numpy</code> routes above it. Merged in <a href="https://github.com/litlfred/qou/issues/5152">#5152</a>.</p>
 <p>Measured payoff on the case that motivated the bean — He-4's dim-7700
-partition — via the completed <code>qou-9br4</code> run: He-4 fell 2533 s -> 734 s
+partition — via the completed <a href="../qou-9br4/"><code>qou-9br4</code></a> run: He-4 fell 2533 s -> 734 s
 (3.5x) and the per-worker footprint 5.22 GB -> ~1 GB.</p>
 <p>Correctness as merged: rel_diff <strong>exactly 0.0</strong> below the threshold (the dense
 path is untouched) and <strong>1.26e-16</strong> at dim 1485, against the pre-switch dense

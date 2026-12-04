@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <code>m015</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <code>m015</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T01:35:00Z">2026-08-10 01:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T16:22:07Z">2026-08-10 16:22 UTC</time></td></tr>
     </tbody></table>
@@ -1230,7 +1230,7 @@ PGL(n,ℂ)-representations of 3-manifolds</em></li>
 <p>⚠ <strong>They are on <code>main</code>, not on the Route 75 branch</strong> — fetch before reading.</p>
 <h2>Why this matters — two open questions Route 75 left on a search snippet</h2>
 <p><strong>1. The novelty assessment rests on a search result, not on the papers.</strong> Route 75's
-docstring and bean <code>m015</code> both state flatly that none of the mathematics is new, citing
+docstring and bean <a href="../m015/"><code>m015</code></a> both state flatly that none of the mathematics is new, citing
 these two papers plus Thurston, Neumann–Zagier, Neumann–Reid and <code>snap</code>. That assessment
 is almost certainly right, but it was made from a search summary. <strong>Read the sources and
 either confirm it or correct it.</strong> Getting this wrong in the conservative direction costs
@@ -1266,7 +1266,7 @@ measured:</p>
 3 tetrahedra. It would also retire gate G2's LLL-artifact trap by removing LLL.</p>
 <h2>What to produce</h2>
 <ol>
-<li>A verdict on the novelty assessment: confirmed, or corrected in <code>m015</code> + the probe
+<li>A verdict on the novelty assessment: confirmed, or corrected in <a href="../m015/"><code>m015</code></a> + the probe
 docstring.</li>
 <li>A priced plan for the Ptolemy route, with the monomial map written down explicitly,
 and a decision on whether SnapPy's bundled <code>ptolemy</code> module can run <strong>without</strong> Sage
@@ -1276,8 +1276,8 @@ already needs Sage (which is why Route 75 re-implements identification by hand).
 </ol>
 <h2>Related</h2>
 <ul>
-<li><code>m015</code> — the gluing-data lane; Route 75's measured ceiling is recorded there.</li>
-<li><code>glnl</code> — Lean-proving the equations; unaffected by which method produced the shapes.</li>
+<li><a href="../m015/"><code>m015</code></a> — the gluing-data lane; Route 75's measured ceiling is recorded there.</li>
+<li><a href="../glnl/"><code>glnl</code></a> — Lean-proving the equations; unaffected by which method produced the shapes.</li>
 </ul>
 <hr>
 <p><strong>2026-08-10 — both papers read. Novelty assessment CONFIRMED against the primary
@@ -1295,7 +1295,7 @@ will be available in the upcoming release of SnapPy."</em></p>
 </blockquote>
 <p>So Route 75's gate G7 cites this correctly and <strong>the novelty assessment stands as
 written</strong>: G7 rediscovers a documented fact. No correction needed to the probe docstring,
-bean <code>m015</code>, or the PR. Extra detail worth carrying: <em>"often several components besides
+bean <a href="../m015/"><code>m015</code></a>, or the PR. Extra detail worth carrying: <em>"often several components besides
 the geometric one"</em> — which is precisely why Route 75 needs its Bloch–Wigner volume
 cross-check to pin the geometric root.</p>
 <h3>⚠ A near-miss worth recording as a method lesson</h3>
@@ -1357,7 +1357,7 @@ It is free, packaged, and installs in one command:</p>
 <pre><code>apt-get install singular          # 4.3.2, already in the archive
 </code></pre>
 <h3>The route works, verified against results the corpus already proved</h3>
-<p><code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code>, 4 gates, all passing.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_route76_ptolemy_singular_probe.py"><code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code></a>, 4 gates, all passing.
 SnapPy yields the Ptolemy equations <strong>offline</strong> (<code>equations_with_non_zero_condition</code>);
 Singular decomposes them.</p>
 <table>
@@ -1509,7 +1509,7 @@ to end and needs no artifact gate.</li>
 </ul>
 <p>And G5 makes them mutually checking, which is worth more than either alone.</p>
 <hr>
-<h2>Reach measured (2026-08-10, PR #4925) — the ceiling was one step on one class</h2>
+<h2>Reach measured (2026-08-10, <a href="https://github.com/litlfred/qou/pull/4925">PR #4925</a>) — the ceiling was one step on one class</h2>
 <p><strong>Route 76 DOES reach 14 tetrahedra.</strong> 10_100's geometric obstruction class solves in
 <strong>67.0s</strong> with <code>modStd</code> + <code>finduni</code>, and its degree-14 eliminant factor generates the
 <strong>same field</strong> as Route 75's independently derived shape field (disc <code>75015471937637449</code>,
@@ -1538,7 +1538,7 @@ so the geometric degree-14 factor arrives with a companion and must be picked ou
 10_100 eliminant split into exactly two factors with exactly one of degree 14 — unambiguous
 for this manifold, not guaranteed in general.</p>
 <p><strong>Still open:</strong> 11a1 (17 tets), where Route 75's identification fails.</p>
-<h3>Reach question CLOSED (2026-08-10, PR #4925)</h3>
+<h3>Reach question CLOSED (2026-08-10, <a href="https://github.com/litlfred/qou/pull/4925">PR #4925</a>)</h3>
 <p><strong>10₁₀₀ (14 tets): reached, 67.0s</strong>, geometric class, <code>modStd</code>+<code>finduni</code>; degree-14
 eliminant factor generates Route 75's field (disc <code>75015471937637449</code>). Selection of that
 factor is independent of Route 75 — 14 is the only degree common to all 15 eliminants.</p>
@@ -1711,7 +1711,7 @@ below were written across several sessions:</p>
 <tbody>
 <tr>
 <td>1. verdict on the novelty assessment</td>
-<td><strong>CONFIRMED</strong> against both primary sources; G7's quote is real and cited correctly, so no correction to <code>m015</code> or the probe docstring</td>
+<td><strong>CONFIRMED</strong> against both primary sources; G7's quote is real and cited correctly, so no correction to <a href="../m015/"><code>m015</code></a> or the probe docstring</td>
 </tr>
 <tr>
 <td>2. priced plan + can it run without Sage/Magma</td>
@@ -1719,7 +1719,7 @@ below were written across several sessions:</p>
 </tr>
 <tr>
 <td>3. if it runs: extend Route 75 or open a Route 76</td>
-<td><strong>Route 76 opened</strong> — <code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code>, 6 gates, with the monomial map recorded in the docstring</td>
+<td><strong>Route 76 opened</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_route76_ptolemy_singular_probe.py"><code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code></a>, 6 gates, with the monomial map recorded in the docstring</td>
 </tr>
 </tbody>
 </table>

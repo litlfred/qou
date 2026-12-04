@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <code>qou-qdpz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <a href="../qou-qdpz/"><code>qou-qdpz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <code>qou-qdpz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-qdpz/">EPIC: mass-pipeline derivation gaps and the three-body confinement gap (2026-11-29 explorations)</a> <a href="../qou-qdpz/"><code>qou-qdpz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T01:42:54Z">2026-11-29 01:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T16:45:01Z">2026-11-29 16:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck." And: "nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time."</p>
-<h2>Measured so far (PR #10243, exact/60-dps, proton q0)</h2>
+<h2>Measured so far (<a href="https://github.com/litlfred/qou/pull/10243">PR #10243</a>, exact/60-dps, proton q0)</h2>
 <ul>
 <li>LINEAR: Markov trace (convention D) of the N-particle chain. The chain word reorders to V0 (V1 B0)(V2 B1)... ; each step overlaps the previous only on 2 strands (bond B_i = s_{3i+2}s_{3i+3}^-1 s_{3i+1}s_{3i+2}^-1). The conditional expectation onto the prefix then lands in H_2 of the overlap, so the transfer is a 2x2 matrix per step. Measured at H_9: cut-unfolding rank exactly 2 for all 9 bond settings and both cuts (third singular value &#x3C; 1.1e-62 at 60 dps). Cost O(N).</li>
 <li>LINEAR-WIDTH (O(N^2) total): per-block characters chi_lambda. In the Gelfand-Tsetlin basis the product is a sum over Bratteli paths of local factors; bond index = path segment at the 2-strand overlap. Under convention D only two-row lambda carry weight, so the width is O(N). Not yet implemented; derivation only.</li>

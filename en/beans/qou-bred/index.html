@@ -1219,21 +1219,21 @@ details.bb-more > .bb-log-list {
 AGENTS.md checklist. Short answer: <strong>half of it is settled, the other half is a
 different question than anyone stated -- including me.</strong></p>
 <h2>B vs C: SETTLED, and it predates my PR by three days</h2>
-<p><code>docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md</code> (+ PR #5149)
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md"><code>docs/audits/2026-08-19-codata-edition-straddle-corpus-sweep.md</code></a> (+ <a href="https://github.com/litlfred/qou/pull/5149">PR #5149</a>)
 already resolved the CODATA edition question:</p>
 <pre><code>206.7682830   one edition earlier, carried under a "CODATA 2022" comment
 206.7682827   CODATA 2022 (the vendored NIST table)
 </code></pre>
-<p>PR #5149 made <code>qou_substrate.constants</code> READ the table
-(<code>qou_substrate/data/allascii.txt</code>, drift-tested) instead of transcribing it, so
+<p><a href="https://github.com/litlfred/qou/pull/5149">PR #5149</a> made <code>qou_substrate.constants</code> READ the table
+(<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/data/allascii.txt"><code>qou_substrate/data/allascii.txt</code></a>, drift-tested) instead of transcribing it, so
 <code>q_muon_at()</code> -- my value C -- now tracks the current edition automatically. The
 sweep found the same staleness in 275 distinct literals across 1962 sites, all
 same-sign and same-order (1.3-1.5 ppb).</p>
-<p>So PR #5430 and PR #5434 independently rediscovered, from the q0 side, a thing
+<p>So <a href="https://github.com/litlfred/qou/pull/5430">PR #5430</a> and <a href="https://github.com/litlfred/qou/pull/5434">PR #5434</a> independently rediscovered, from the q0 side, a thing
 the corpus had already fixed from the constants side. Worth knowing before
 anyone treats either PR as the origin of that finding.</p>
 <h2>MY OVER-CLAIM, recorded</h2>
-<p>#5430's merged body states <strong>"B = CODATA 2018"</strong> as fact. #5434 said the same.
+<p><a href="https://github.com/litlfred/qou/issues/5430">#5430</a>'s merged body states <strong>"B = CODATA 2018"</strong> as fact. <a href="https://github.com/litlfred/qou/issues/5434">#5434</a> said the same.
 The corpus's own audit explicitly refuses that attribution:</p>
 <blockquote>
 <p>"The 'CODATA-2018' identification is not verified. Only the 2022 table is
@@ -1275,7 +1275,7 @@ adjusts, which is what produced the B/C split in the first place.</p>
 <p>Still an owner ruling -- it decides what "the ideal CAL-2 muon pin" MEANS, and
 AGENTS.md puts the calibration canon under owner sign-off. But it is a sharper
 question than the one I escalated, and the "current vs stale CODATA" framing in
-#5430's body is wrong: C is current, and A is not a vintage at all.</p>
+<a href="https://github.com/litlfred/qou/issues/5430">#5430</a>'s body is wrong: C is current, and A is not a vintage at all.</p>
 <hr>
 <h1>DECISION BRIEF — A vs C (2026-08-22)</h1>
 <p>Written because the escalation so far gave the question without the material to
@@ -1296,7 +1296,7 @@ over-reading the arithmetic. This is a governance/hygiene ruling.</p>
 <li><strong>"A is an undocumented accident"</strong> -- WRONG. The fixed point is deliberate
 and documented. <code>q0_anchor_manifest.json::_convention</code> says <code>ideal_muon</code>
 "holds the ANCHOR-DEFINING producer ... Move it and the muon anchor ceases
-to exist -- that is what broke main for 208 producers (qou-m9xp)". The
+to exist -- that is what broke main for 208 producers (<a href="../qou-m9xp/">qou-m9xp</a>)". The
 witness's own description also spells it out: listed under ideal_muon,
 q_parameter rebinds q_at, "the Newton solve described below never
 executes", and "the m_p/m_e route is what DEFINES the quantity, not what
@@ -1336,7 +1336,7 @@ transcribe it" was written against</li>
 <p><strong>C (live derivation)</strong></p>
 <ul>
 <li>checkable and self-updating; reads the vendored drift-tested NIST table</li>
-<li>consistent with PR #5149's direction (constants moved from transcription
+<li>consistent with <a href="https://github.com/litlfred/qou/pull/5149">PR #5149</a>'s direction (constants moved from transcription
 to reading)</li>
 <li>honest: CAL-2 is DEFINED by m_mu/m_e, so its pin should follow it</li>
 </ul>
@@ -1371,11 +1371,11 @@ whose removal already broke main once.</p>
 <p>The A-vs-C question is CLOSED in favour of <strong>C</strong>. Two independent owner
 statements now say the same thing:</p>
 <ul>
-<li>2026-08-22, on #5500: <em>"2022 CODATA better than 2018. A --> CODATA 2022."</em></li>
+<li>2026-08-22, on <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>: <em>"2022 CODATA better than 2018. A --> CODATA 2022."</em></li>
 <li>2026-08-23, this session: <em>"adopt C per recommendation"</em></li>
 </ul>
 <h2>The execution is ALREADY IN FLIGHT — do not duplicate it</h2>
-<p><strong>PR #5500 / <code>claude/muon-anchor-codata-2022-2026-08-22</code> is implementing
+<p><strong><a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a> / <code>claude/muon-anchor-codata-2022-2026-08-22</code> is implementing
 this.</strong> It re-points <code>q_parameter</code>'s ideal/muon branch at the live
 <code>q_muon_at()</code>, updates 10 hardcoded guards in 8 files, and regenerates the
 anchor-defining witness. That branch is the owner of this work. This is
@@ -1389,18 +1389,18 @@ cost. Measured on an untouched tree:</p>
   q0Value at A                  : 56  &#x3C;- ALL become Q0_FLIP if anchor -> C
   q0Value already at C          :  0
 </code></pre>
-<p><strong>All 56 flip.</strong> #5500 reports 53 because its branch has already regenerated
+<p><strong>All 56 flip.</strong> <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> reports 53 because its branch has already regenerated
 3 — the two figures reconcile exactly, which is an independent confirmation
 of both. The regeneration is not a follow-up; it is part of the change.</p>
-<h2>Sequencing answer (posted to #5500)</h2>
+<h2>Sequencing answer (posted to <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>)</h2>
 <p>Their open question was "land the core first, or regenerate all 53 in this
 tranche?". Answer: <strong>all 53 in one tranche.</strong> AGENTS.md
 §"OWNER AUTHORISATION, RECORDED 2026-08-19" constraint 4 — <em>"Do not split
-the change... #5049 merged the witnesses and held the manifest, and the half
+the change... <a href="https://github.com/litlfred/qou/issues/5049">#5049</a> merged the witnesses and held the manifest, and the half
 that landed is the half that broke main."</em> Landing the anchor move with 53
-stale witnesses is the qou-m9xp failure mode at smaller radius.</p>
+stale witnesses is the <a href="../qou-m9xp/">qou-m9xp</a> failure mode at smaller radius.</p>
 <h2>What this bean shipped, and what stays true after the re-pin</h2>
-<p>The staleness gate <code>muon_pin_stored_vs_live_gate.py</code> (#5471). After #5500
+<p>The staleness gate <code>muon_pin_stored_vs_live_gate.py</code> (<a href="https://github.com/litlfred/qou/issues/5471">#5471</a>). After <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>
 lands, its reported gap goes 0.063sigma -> ~0 and its committed witness needs
 one refresh. The gate itself stays correct and useful: it is what makes the
 NEXT CODATA revision visible instead of silent, which is the whole reason

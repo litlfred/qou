@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T15:12:00Z">2026-08-30 15:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:07:24Z">2026-11-28 19:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/audits/braid_encoding_audit.py</code> runs to <strong>exit 0</strong> and writes a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/braid_encoding_audit.py"><code>computations/audits/braid_encoding_audit.py</code></a> runs to <strong>exit 0</strong> and writes a
 witness with <strong>zero assertions</strong> and <strong><code>allPassed: true</code></strong> — measured on both the
 committed witness and a fresh run. <strong>It cannot fail.</strong> Whatever it audits, it
 reports nothing about, and any consumer reading <code>allPassed</code> gets a green light.</p>
 <p>This is pre-existing and not caused by the missing input — the committed witness
 also has 0 assertions — but the missing input compounds it. The audit loads
 <code>atomic-braid-mass-table.witness.json</code> (deleted 2026-05-19, commit
-<code>7f30a57924d</code>, owner directive) behind an <code>.exists()</code> guard and substitutes</p>
+<a href="https://github.com/litlfred/qou/commit/7f30a57924d"><code>7f30a57924d</code></a>, owner directive) behind an <code>.exists()</code> guard and substitutes</p>
 <pre><code>s3 = ... if s3_path.exists() else {"data": {"rows": []}}
 </code></pre>
 <p>so <code>s3_rows</code> is <code>{}</code>. Every downstream read is then a <code>.get(...)</code> that returns
@@ -1237,7 +1237,7 @@ line 436:  "strategy_3_tr_M_missing": s3_rows.get("p", {}).get(...)
 line 448:  "strategy_3_tr_M_missing": s3_rows.get("n", {}).get(...)
 </code></pre>
 <p><strong>So it is an audit with no assertions, running on an empty dataset, reporting
-green.</strong> That is the <code>qou-srvu</code> vacuous-green shape in its strongest form.</p>
+green.</strong> That is the <a href="../qou-srvu/"><code>qou-srvu</code></a> vacuous-green shape in its strongest form.</p>
 <h2>What is NOT claimed here</h2>
 <p>That its non-assertion output is wrong. The fresh run and the committed witness
 differ <strong>only in provenance</strong> (<code>scriptCommitSha</code>, <code>pyhecke_native_build</code>,
@@ -1250,14 +1250,14 @@ real options are:</p>
 <ol>
 <li>give it assertions over the inputs it <em>does</em> have (option-b proton chain,
 Markov-trace assembly), and drop the Strategy-3 arm;</li>
-<li>retire it with the other legacy consumers (<code>qou-s1yn</code>);</li>
+<li>retire it with the other legacy consumers (<a href="../qou-s1yn/"><code>qou-s1yn</code></a>);</li>
 <li>leave it, and have the vacuous-green ratchet flag it as a known exemption.</li>
 </ol>
 <p>Not decided here. Recommendation (judgement): <strong>1</strong> — the audit has two other
 live upstreams, so it can be made falsifiable without resurrecting anything.</p>
 <p>Found while triaging the six remaining consumers of the removed witness.</p>
 <h2>THE 43% ASSERTION INVESTIGATED — it is not two values, it is FIVE</h2>
-<p>Probe: <code>computations/probes/trm_proton_five_values_census.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/trm_proton_five_values_census.py"><code>computations/probes/trm_proton_five_values_census.py</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -1317,7 +1317,7 @@ gives 1.4398, σ₁³σ₂³ 0.7200, σ₁²σ₂² 1.2726. None is 1.0653.</li>
 <h3>The one that matters operationally</h3>
 <p><strong>1.63315 is not an archived number.</strong> It is <code>TR_M_AT_Q0["p"]</code>, imported by the
 <strong>live</strong> <code>build_markov_trace_assembly_neutron_chain.py</code> (via the <code>["n"]</code> entry)
-and by <code>phase5/phase2_proton_m_e_hecke_diagnostic.py</code>. <code>braid_encoding_audit</code>'s
+and by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase5/phase2_proton_m_e_hecke_diagnostic.py"><code>phase5/phase2_proton_m_e_hecke_diagnostic.py</code></a>. <code>braid_encoding_audit</code>'s
 own comment already identified 1.63315 as the value that "disagreed with this
 audit's own upstream by 15 %" — <strong>the content block was migrated and this
 constant was not.</strong></p>
@@ -1330,23 +1330,23 @@ moves published numbers and belongs in its own tranche with a diff.</p>
 <code>scriptFile</code>, no <code>commitSha</code>, no <code>engine</code> — and its producer
 <code>build_markov_trace_assembly_chain.py</code> is in <code>_deprecated/</code>, while its own
 docstring states a <em>third</em> value (≈2.12258) that contradicts the file it writes.</p>
-<h2>Cross-reference 2026-09-06 — a SEVENTH value, recorded on <code>qou-7zff</code></h2>
+<h2>Cross-reference 2026-09-06 — a SEVENTH value, recorded on <a href="../qou-7zff/"><code>qou-7zff</code></a></h2>
 <p>The canonical chi cache moved again on the 2026-09-05 intra-ordering ruling
-(<code>qou-hu1f</code>) and now holds <code>0.62932840220292191817…</code> (proton) /
+(<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) and now holds <code>0.62932840220292191817…</code> (proton) /
 <code>0.47513351715568221251…</code> (neutron) — matching none of the five in this bean's
 census, nor the sixth. Cache-before/after ratios <strong>1.82060</strong> and <strong>2.07887</strong>.</p>
 <p>Two things worth carrying back here: the <code>1.0653</code> claimant has <strong>two spellings</strong>
 in the tree (<code>…62285923893</code> in the census, <code>…62380758782</code> in a live assertion),
 and <code>gap_a4_T2_per_knot_vol_probe_perknot_rerun</code>'s <code>*_matches_documented</code>
 assertions were <strong>already red before</strong> the regeneration — they report a real
-disagreement and must not be re-pinned. Full measurement on <code>qou-7zff</code>.</p>
+disagreement and must not be re-pinned. Full measurement on <a href="../qou-7zff/"><code>qou-7zff</code></a>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8407">#8407</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')</h2>
 <p>Claimed by session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a> while the Stability manager is stalled. No open PR cited this bean at claim time.</p>
-<h2>2026-11-28 — PR #10121 (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
-<p>Re-measured on main 8841f8959: the headline is stale. The audit already carries 3 assertions (allPassed=false; assertion 2 'two tr_M(p,q0) derivations agree' fails at rel 0.666 vs tol 1e-3, a real documented disagreement). Remaining hole: assertions 1 and 2 were skipped silently when the option-b or assembly-chain upstream was missing, so losing both would report allPassed=true. Fixed in #10121: a missing input records a failing 'input missing' assertion; stale vacuous-green-baseline.json entry drained. No number moved. Complete on merge. The 0.666 disagreement itself is untouched (needs option-b recomputed on the canonical word).</p>
-<h2>2026-11-28 — merged in PR #10121.</h2>
+<h2>2026-11-28 — <a href="https://github.com/litlfred/qou/pull/10121">PR #10121</a> (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
+<p>Re-measured on main 8841f8959: the headline is stale. The audit already carries 3 assertions (allPassed=false; assertion 2 'two tr_M(p,q0) derivations agree' fails at rel 0.666 vs tol 1e-3, a real documented disagreement). Remaining hole: assertions 1 and 2 were skipped silently when the option-b or assembly-chain upstream was missing, so losing both would report allPassed=true. Fixed in <a href="https://github.com/litlfred/qou/issues/10121">#10121</a>: a missing input records a failing 'input missing' assertion; stale vacuous-green-baseline.json entry drained. No number moved. Complete on merge. The 0.666 disagreement itself is untouched (needs option-b recomputed on the canonical word).</p>
+<h2>2026-11-28 — merged in <a href="https://github.com/litlfred/qou/pull/10121">PR #10121</a>.</h2>
 
 
 </section>

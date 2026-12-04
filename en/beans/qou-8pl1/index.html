@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-06T00:00:00Z">2026-08-06 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>UPDATE 2026-08-07 — the S_4 bridge is REFUTED as an argument</h2>
-<p><code>computations/s4_genus3_competitor_fermat.py</code> (exact Z[i], no floats):</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/s4_genus3_competitor_fermat.py"><code>computations/s4_genus3_competitor_fermat.py</code></a> (exact Z[i], no floats):</p>
 <p>The <strong>Fermat quartic</strong> <code>x^4 + y^4 + z^4 = 0</code> is a genus-3 curve whose
 automorphism group <code>(Z/4)^2 : S_3</code> (order 96, every element machine-verified to
 preserve the form) <strong>contains S_4</strong> — exhibited as <code>V_4 : S_3</code> and confirmed by
@@ -1239,12 +1239,12 @@ is the S_4 bridge as an argument for it. The conjecture now needs a <em>separati
 invariant</em>.</p>
 <h2>Broken into sub-beans</h2>
 <ul>
-<li><code>qou-8p1a</code> — enumerate ALL genus-3 curves admitting S_4 (classification is
+<li><a href="../qou-8p1a/"><code>qou-8p1a</code></a> — enumerate ALL genus-3 curves admitting S_4 (classification is
 known and finite; no heavy infra). <strong>Start here</strong> — it bounds the problem.</li>
-<li><code>qou-8p1b</code> — find an invariant separating Klein from the competitor set, with
+<li><a href="../qou-8p1b/"><code>qou-8p1b</code></a> — find an invariant separating Klein from the competitor set, with
 the constraint that it must be computable from the <em>degeneration data</em>, not
 just from the candidate curves.</li>
-<li><code>qou-8p1c</code> — the decisive period-matrix route. <strong>BLOCKED on infra</strong>: numpy,
+<li><a href="../qou-8p1c/"><code>qou-8p1c</code></a> — the decisive period-matrix route. <strong>BLOCKED on infra</strong>: numpy,
 scipy, sage all absent here and <code>abelfunctions</code> is not on PyPI at all. Only
 <code>sympy</code> installs. Requirements and three unblock paths recorded.</li>
 </ul>
@@ -1273,7 +1273,7 @@ automorphism group. That <code>S_4</code> embeds shows the enhancement is <em>av
 that it <em>occurs</em>. Nothing rules out the normalisation being a genus-3 curve with
 <code>Aut = S_4</code> exactly, or any other group containing <code>S_4</code>. <strong>Maximality is not
 selection.</strong> The inference has been withdrawn from
-<code>eightfold-way/color-su3-from-g2.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/eightfold-way/color-su3-from-g2.md"><code>eightfold-way/color-su3-from-g2.md</code></a>.</p>
 <h2>What would settle it</h2>
 <p>Exhibit the curve. Concretely: compute the period matrix of the pinched surface
 and match it against the Klein quartic's, or identify the normalisation's
@@ -1302,10 +1302,10 @@ Klein is not hyperelliptic.</li>
 chapter's own three premises (one non-separating <code>S_4</code>-invariant cycle; <code>S_4</code>
 faithful on the normalization; non-hyperelliptic normalization) the degeneration
 <strong>cannot happen</strong>. Rescue requires explicitly dropping one premise — see
-<code>qou-8p1e</code>.</p>
+<a href="../qou-8p1e/"><code>qou-8p1e</code></a>.</p>
 <p>Left as <code>todo</code> deliberately: the <em>conjecture</em> is not dead, only this route to
 it. Renaming is the owner's call.</p>
-<h2>Progress Update — 2026-11-16 (<code>litlfred/qou#8155</code>, <code>f3af82fd1d99fc5eb05c0bd46bbd812b46330432</code>)</h2>
+<h2>Progress Update — 2026-11-16 (<a href="https://github.com/litlfred/qou/issues/8155"><code>litlfred/qou#8155</code></a>, <a href="https://github.com/litlfred/qou/commit/f3af82fd1d99fc5eb05c0bd46bbd812b46330432"><code>f3af82fd1d99fc5eb05c0bd46bbd812b46330432</code></a>)</h2>
 <ul>
 <li><strong>Lean 4 formalization (<code>folio/quantum-observable-universe/lean/QOU/Eightfold/FlavourCartanOctetDecuplet.lean</code>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>)</strong>:
 <ul>
@@ -1315,7 +1315,7 @@ it. Renaming is the owner's call.</p>
 <li><strong>Witness (<code>computations/probes/flavour-cartan-octet-decuplet-degeneration.witness.json</code>)</strong>: <code>allPassed: true</code> (<code>q0Anchor: "independent"</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8155, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8155">#8155</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

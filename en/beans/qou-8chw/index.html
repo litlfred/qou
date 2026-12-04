@@ -1224,10 +1224,10 @@ q_val=2.0    -> 0.879272760520779915328
 q_val=0.5    -> 0.879272760520779915328    &#x3C;- IDENTICAL to 2.0
 </code></pre>
 <p>So q_val IS honoured in magnitude (1.5 and 2.0 differ) but the function is BAR-INVARIANT. The transfer path gives tr_M_atom(D) at 1/q0 = -0.001480853171161937, so the two disagree by 387x at the bar image while agreeing to 1.4e-4 at q0.</p>
-<p>WHY THIS MATTERS BEYOND ITS OWN CORRECTNESS: I reached for this function as an INDEPENDENT ARBITER for the transfer value at 1/q0 (qou-r9dv) and it cannot serve -- a bar-invariant function corroborates nothing about bar. Worse, it agrees with the transfer AT q0, so a check run only at the anchor would look like confirmation.</p>
+<p>WHY THIS MATTERS BEYOND ITS OWN CORRECTNESS: I reached for this function as an INDEPENDENT ARBITER for the transfer value at 1/q0 (<a href="../qou-r9dv/">qou-r9dv</a>) and it cannot serve -- a bar-invariant function corroborates nothing about bar. Worse, it agrees with the transfer AT q0, so a check run only at the anchor would look like confirmation.</p>
 <p>WHICH IS RIGHT IS NOT DECIDED HERE. Evidence that the TRANSFER is right away from q0: the word demonstrably re-lifts at 1/q0 (12 of 23 deuteron letters change; flavor_split_leading is exactly bar-odd, f(1/q) = -q^2 f(q)), and the bond-product formula tr_free/tr_atom = PROD 1/(z + d_b) holds at 4.45e-31 over 16 nuclei A=2..10 using the bar image throughout. Evidence for BRANCHING at 1/q0: none found. But that is not a proof, and the branching path may be computing a deliberately bar-even object (its docstring says it returns |tr_M|, though abs alone does not explain it).</p>
 <p>FIRST STEP: read what the function actually varies with q_val. If it is bar-even BY DESIGN, the q_val parameter should REJECT q &#x3C; 1 or document the symmetry -- silently returning the q image value is the trap. If it is not by design, it is a bug in the q-threading.</p>
-<p>Found while arbitrating qou-r9dv.</p>
+<p>Found while arbitrating <a href="../qou-r9dv/">qou-r9dv</a>.</p>
 <p>RETRACTED 2026-08-23 -- THE BAR-INVARIANCE DOES NOT REPRODUCE.</p>
 <p>Re-measured on current main after rebasing this branch:</p>
 <pre><code>q0     0.5751722439177720556      (bean recorded 0.5750908722902754)
@@ -1235,7 +1235,7 @@ q_val=0.5    -> 0.879272760520779915328    &#x3C;- IDENTICAL to 2.0
 |gap across the bar| = 0.541969
 </code></pre>
 <p>So the claim in this bean's headline is FALSE as of now. The measurement was
-taken on a branch that predated main's qou-zck8 / qou-cds4, which ported the
+taken on a branch that predated main's <a href="../qou-zck8/">qou-zck8</a> / <a href="../qou-cds4/">qou-cds4</a>, which ported the
 H_6 pn A-operator extract off float64, regenerated it, and fixed its consumers
 to parse the extract's decimal strings. Do not plan around the invariance.</p>
 <p>AND THE RETRACTION IS GOOD NEWS. The value moved ONTO the transfer value:</p>
@@ -1246,11 +1246,11 @@ relative         3.2e-16
 <p>A sibling working the mass table, from the other side and knowing nothing about
 this branch, landed on the same number the transfer path and the Hoefsmit /
 markov-peel arbiter give. That is a FOURTH agreement on tr_M^atom(D) and it
-strengthens the qou-r9dv refresh. Stated at the right precision: the branching
+strengthens the <a href="../qou-r9dv/">qou-r9dv</a> refresh. Stated at the right precision: the branching
 path's rho factor is NumPy complex, so this is agreement AT THE FLOAT64 FLOOR of
 the arithmetic it uses -- not a 16-digit corroboration, and two consecutive runs
 differ in the last few digits. Do not quote it as exact.</p>
-<p>WHAT SURVIVES, and it is the part that mattered for qou-r9dv: THE COMBINER STILL
+<p>WHAT SURVIVES, and it is the part that mattered for <a href="../qou-r9dv/">qou-r9dv</a>: THE COMBINER STILL
 CANNOT ARBITRATE AWAY FROM q0. Three inputs carry q into the A=2 path; only two
 receive q_val:</p>
 <pre><code>y_lambda_at(6, q_val)                      &#x3C;- q_val, and BAR-EVEN (0.0
@@ -1284,7 +1284,7 @@ Conclusions rest only on exact quantities (JSON fields, source facts) and
 mpmath at 60 dps; the one float64 number is labelled as such.</p>
 <p>STATUS: the original claim is retracted; the underlying defect is confirmed and
 stays open, re-scoped to "q_val is not threaded into the A^lambda extract".</p>
-<p>LIVE HALF CLOSED 2026-08-24 -- PR #5619, branch claude/alambda-q-threading-2026-08-24.</p>
+<p>LIVE HALF CLOSED 2026-08-24 -- <a href="https://github.com/litlfred/qou/pull/5619">PR #5619</a>, branch claude/alambda-q-threading-2026-08-24.</p>
 <p>compute_tr_m_via_branching now REFUSES q_val off the extract's stamped anchor
 instead of returning a hybrid. It compares q_val to the extract's own q0Value
 and returns a clean error naming the cause and the alternative
@@ -1319,7 +1319,7 @@ classify it. Neither is touched here.</p>
 <p>NOT CLAIMED: this does not adjudicate tr_M^atom(1/q0). That still rests on a
 single method. The fix makes the combiner's unusability LOUD, not fixed.</p>
 <p>RETRACTION 2026-08-24, SAME DAY: "the replacement does not exist" WAS WRONG.</p>
-<p>I wrote, in PR #5619 and in two source comments, that A^lambda cannot currently
+<p>I wrote, in <a href="https://github.com/litlfred/qou/pull/5619">PR #5619</a> and in two source comments, that A^lambda cannot currently
 be built at arbitrary q because the closed-form construction
 <code>a_operator_categorical.categorical_A_interface</code> is a <code>raise NotImplementedError</code> stub with zero callers. The stub part is TRUE. The
 conclusion is FALSE.</p>
@@ -1356,7 +1356,7 @@ away from the stale stub, since that stub is what misled me.</li>
 gauge_aligned_A_combiner_general at q_val; regression-check tr_M^atom(D) at q_0
 against 0.5751722439177718708 (four methods agree there); then cross-check the
 bar-image value against the fine-Bratteli transfer's -0.0014808531711619370338.
-If those agree, the guard comes out and qou-8chw's main finding closes -- AND
+If those agree, the guard comes out and <a href="./">qou-8chw</a>'s main finding closes -- AND
 tr_M^atom(1/q_0) gains the SECOND independent method it has been missing.</p>
 <p>The stale stub should also be deleted or made to delegate.</p>
 <p>WIRING SCOPED 2026-08-24 (after the retraction above). Feasibility established,
@@ -1375,7 +1375,7 @@ extract  sublemma-2-1-A-operator-extract.witness.json records
 two agree. Wiring the builder in is convention-consistent; it does not silently
 swap a colour-blind interface for a weighted one. (Relevant because
 3dcf933c5d missed two consumer sites -- one a real bug fixed on main, one filed
-inert as qou-tqfm. This is not a third.)</p>
+inert as <a href="../qou-tqfm/">qou-tqfm</a>. This is not a third.)</p>
 <p>BUILDER VERIFIED OFF-ANCHOR: gauge_aligned_A_combiner_general((4,2), 3, 3,
 q_str, 50) returns 4 (xi,nu) blocks at q_0, at 1/q_0, and at q = 1.5.</p>
 <p>INTEGRATION SPEC (the actual remaining work):</p>
@@ -1403,7 +1403,7 @@ currently SINGLE-METHOD -- this wiring is what would
 give it a second)</p>
 <p>Not started. The guard stays until this lands.</p>
 <h2>2026-08-24 — wiring landed, and it found a SECOND, larger freeze</h2>
-<p>Both q-freezes on the A=2 branching path are now fixed (<code>64867e938f</code>).</p>
+<p>Both q-freezes on the A=2 branching path are now fixed (<a href="https://github.com/litlfred/qou/commit/64867e938f"><code>64867e938f</code></a>).</p>
 <p><strong>1. A^λ (the one this branch set out to fix).</strong> <code>build_A_extract_at_q</code>
 constructs the extract at <code>q_val</code> from
 <code>a_operator_gauge_align.gauge_aligned_A_combiner_general</code>. Gauge precondition
@@ -1556,11 +1556,11 @@ is unstamped and it cannot be reached.</p>
 <code>sublemma_2_1_h9_tritium_verify.py</code> and <code>sublemma_2_1_h12_helium_4_framework.py</code>.
 Whether either threads q or is anchor-only is unexamined — that is the surviving
 item, against those two files.</p>
-<p>The guard was still made fail-closed on an unstamped frozen extract (<code>9cec747d2e</code>),
+<p>The guard was still made fail-closed on an unstamped frozen extract (<a href="https://github.com/litlfred/qou/commit/9cec747d2e"><code>9cec747d2e</code></a>),
 now correctly labelled forward-looking hardening: it catches an n = 6 entry added
 without a stamp, or the deuteron extract losing its stamp in a regeneration. A
 built extract carries <code>built_at_q</code> instead and stays inert.</p>
-<h2>Also closed: the stale stub (<code>8723bb4967</code>)</h2>
+<h2>Also closed: the stale stub (<a href="https://github.com/litlfred/qou/commit/8723bb4967"><code>8723bb4967</code></a>)</h2>
 <p><code>a_operator_categorical.categorical_A_interface</code> no longer raises — it delegates
 to <code>gauge_aligned_A_combiner_general</code> (verified: max entrywise difference <strong>0.0</strong>
 against the combiner for λ=(4,2), (ξ,ν)=((2,1),(2,1))). Deleting it would have

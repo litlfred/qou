@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T17:08:37Z">2026-08-09 17:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:58Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1288,7 +1288,7 @@ wrong SYMBOL-to-VALUE binding, which is exactly what the proposed
 The three above came from one workflow angle, not an exhaustive pass.</p>
 <hr>
 <h2>Update 2026-08-09 — <code>1/δ</code> now has a <em>derived</em> identity, not just a value</h2>
-<p><code>QOU/QBeta/JonesNormalisation.lean</code> (commit <code>cfe4921eb</code>) turns the distinction
+<p><code>QOU/QBeta/JonesNormalisation.lean</code> (commit <a href="https://github.com/litlfred/qou/commit/cfe4921eb"><code>cfe4921eb</code></a>) turns the distinction
 this bean records from a numeric coincidence into a theorem, which makes future
 conflations refutable rather than merely suspicious.</p>
 <p>Put <code>eᵢ := q − σᵢ</code>. From the Hecke quadratic relation alone (<code>tl_generator_sq</code>,
@@ -1318,17 +1318,17 @@ related.</p>
 <code>J_Hopf = -(q^{1/2}+q^{-1/2})·z²</code> was exactly this conflation, and is now
 retracted and replaced with the derived formula
 <code>V = q^{-2e}·[2]_q^{n-1}·tr_M(β)</code>, <code>t = q^{-2}</code> — no square roots anywhere,
-checked on four closures (<code>cfe4921eb</code>).</p>
+checked on four closures (<a href="https://github.com/litlfred/qou/commit/cfe4921eb"><code>cfe4921eb</code></a>).</p>
 <h3>Still open on this bean</h3>
 <p>The other conflation sites. <strong>Grep for the half-argument form used as a loop
 value</strong>, not for the numbers — the symbolic form is the larger surface, as the
-<code>c-formula-unlabelled</code> detector showed (<code>e6c7d599b</code>). A site is wrong when
+<code>c-formula-unlabelled</code> detector showed (<a href="https://github.com/litlfred/qou/commit/e6c7d599b"><code>e6c7d599b</code></a>). A site is wrong when
 <code>q^{1/2}+q^{-1/2}</code> appears as <em>the loop parameter of <code>tr_M</code></em> or as <em>the Markov
 parameter</em>; it is fine in a Wenzl positivity condition or a genuinely
 half-argument skein, where it is <code>[2]_{√q}</code> on purpose.</p>
-<h2>Round 63 Update (PR #8257)</h2>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code>, Commit 1 <code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code>, <code>scriptHash: 1bf530249a70</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

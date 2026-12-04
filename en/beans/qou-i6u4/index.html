@@ -1286,8 +1286,8 @@ a nondegeneracy hypothesis. <code>affine_slater_rigidity</code> is the only one 
 anything with real force — <code>rank Φ* + rank S = n</code>, which the <code>n = 1</code> example
 fails (<code>0 + 0 ≠ 1</code>).</p>
 <h2>Why two prior audits missed it</h2>
-<p><code>docs/audits/2026-08-26-live-axiom-surface-recheck.md</code> and
-<code>docs/audits/2026-09-03-axiom-tier-triage.md</code> both examined this exact
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-26-live-axiom-surface-recheck.md"><code>docs/audits/2026-08-26-live-axiom-surface-recheck.md</code></a> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-03-axiom-tier-triage.md"><code>docs/audits/2026-09-03-axiom-tier-triage.md</code></a> both examined this exact
 five-axiom family, eight days and two days ago. Both asked <em>is the citation
 real</em> and <em>can Mathlib close it</em>; the 2026-09-03 one concluded the tier is
 "blocked one level lower" on conic duality. Neither asked whether the Lean
@@ -1307,7 +1307,7 @@ carries a sorry-free alternative (<code>nucleus_uniqueness_closed</code>).</li>
 </ul>
 <p>So this is a false axiom with, so far, only true consequences drawn from it.
 That is luck, not design.</p>
-<h2>RESOLVED — all five refuted, deleted, and rerouted (PR #6882)</h2>
+<h2>RESOLVED — all five refuted, deleted, and rerouted (<a href="https://github.com/litlfred/qou/pull/6882">PR #6882</a>)</h2>
 <p><code>affine_slater_rigidity</code> fell too, to a second counterexample. Its rank guard
 <code>rank Φ⋆ + rank S = n</code> is real — the <code>n = 1</code> example fails it (<code>0 + 0 ≠ 1</code>) —
 but insufficient: <code>n = 2</code>, no constraints, <code>cost = diag(1,0)</code>, <code>Φ⋆ = diag(0,1)</code>,
@@ -1406,7 +1406,7 @@ where weights enter against dimensions).</p>
 <p><strong>First true positive of the risk audit on a live axiom</strong> — flagged at 6 by the
 primary signals, not by either over-quantification rule.</p>
 <h3>7. <code>ConfinementLevel.level_canonical</code> — FOUND, VERIFIED, <strong>NOT LANDED</strong></h3>
-<p><code>knots-particles-confinement/confinement-level-unique.lean</code>. Asserts two
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/confinement-level-unique.lean"><code>knots-particles-confinement/confinement-level-unique.lean</code></a>. Asserts two
 <code>ConfinementLevel R</code> records agreeing on <code>braidIndex</code>, <code>nStrands</code> and <code>q</code> have
 the same <code>level</code>. <strong>False</strong>, and the axiom's own docstring says why: <em>"the
 <code>level</code> field ... is not free data but the canonical minimum — a constraint the
@@ -1434,7 +1434,7 @@ consumed at <code>:74</code>), also flagged at 6. Not yet tested.</p>
 <p><strong>Thirteen false axioms across seven incidents</strong>, of which mine are seven.</p>
 <h2>EIGHTH false axiom, and a CORRECTION to my own disposition of the seventh</h2>
 <p><code>DressedParticle.level_canonical_under_bare</code>
-(<code>knots-particles-confinement/dressed-particle.lean:62</code>) is false by the same
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/dressed-particle.lean#L62"><code>knots-particles-confinement/dressed-particle.lean:62</code></a>) is false by the same
 argument as #7: that file's <code>DressedParticle</code> is a plain structure with <code>level</code>
 as a FREE field, and the axiom asserts two records sharing <code>bare</code> share <code>level</code>.
 Its docstring admits it — <em>"Pending a structure refactor carrying canonicity as

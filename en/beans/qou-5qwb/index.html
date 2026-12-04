@@ -1217,10 +1217,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>State (2026-08-15)</h2>
 <p>On <code>main</code> the raw-float64 ratchet reports <strong>NEW dirty 0, REGRESSED 1</strong>, and the
-one regression is <code>computations/rho-k-co-casimir-extended.witness.json</code>
+one regression is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-co-casimir-extended.witness.json"><code>computations/rho-k-co-casimir-extended.witness.json</code></a>
 (baseline 3 -> 4).</p>
 <p><strong>The producer is already correct.</strong> <code>rho_k_co_casimir_extended.py:354</code> emits
-<code>"compute_wall_sec": f"{t1 - t0:.2f}"</code> — a string. Commit <code>29b209ce93</code> fixed it.
+<code>"compute_wall_sec": f"{t1 - t0:.2f}"</code> — a string. Commit <a href="https://github.com/litlfred/qou/commit/29b209ce93"><code>29b209ce93</code></a> fixed it.
 The committed witness simply predates that fix, so four <code>compute_wall_sec</code>
 values are still raw float64 (<code>0.34</code>, <code>9.28</code>, <code>9.45</code>, <code>2533.2</code>). There is no
 code change to make; only a full re-run rewrites those fields.</p>
@@ -1366,7 +1366,7 @@ site. Nothing enforced the convention and nothing communicated it, so the
 fifth author had no way to know. The one place that missed it was, with some
 irony, the module whose whole purpose is to be the fast BLAS path.</p>
 <p>That makes it a <strong>class</strong>, not an instance, and the fix landed here only closes
-the instance. Raised with the ctype owners on PR #5073 with two options: make
+the instance. Raised with the ctype owners on <a href="https://github.com/litlfred/qou/pull/5073">PR #5073</a> with two options: make
 <code>d_for_ctype</code>'s return type uniform at source, or keep <code>mpf</code> and add a test
 asserting all ctypes agree in type, so the next consumer fails loudly instead
 of silently running 4000x slower with a correct answer.</p>
@@ -1440,7 +1440,7 @@ more confidence than the evidence supported. The lesson is the same one the
 <pre><code>atoms: 6      raw float64: 0
 NEW dirty: 0  REGRESSED: 0   (48 files / +4,264 fields drained since baseline)
 </code></pre>
-<p>The run that finished it was <code>qou-9br4</code>'s (their item, now completed). What
+<p>The run that finished it was <a href="../qou-9br4/"><code>qou-9br4</code></a>'s (their item, now completed). What
 made it finishable is recorded here for the causal chain, because the timings
 are the evidence that the two fixes in this bean mattered:</p>
 <table>
@@ -1482,8 +1482,8 @@ are the evidence that the two fixes in this bean mattered:</p>
 <p>He-4 went from ~42 min to ~12 min, and its per-worker footprint from 5.22 GB
 of dense generators to ~1 GB. Two prior attempts had been killed at that atom.</p>
 <p>Contributing fixes, all merged: the <code>mpf</code> -> <code>dtype=object</code> leak in
-<code>chi_numpy</code> (#5089), the <code>--workers</code> cap (#5104), and the P22 structured
-auto-switch above dim 1200 (#5152).</p>
+<code>chi_numpy</code> (<a href="https://github.com/litlfred/qou/issues/5089">#5089</a>), the <code>--workers</code> cap (<a href="https://github.com/litlfred/qou/issues/5104">#5104</a>), and the P22 structured
+auto-switch above dim 1200 (<a href="https://github.com/litlfred/qou/issues/5152">#5152</a>).</p>
 <p>Three wrong diagnoses preceded the right one — "the sandbox is slow" (it was
 a dtype leak), "~14 minutes left" (it was hung), "flop count implies speedup"
 (it was bandwidth-bound, and then the crossover reversed even that). All are

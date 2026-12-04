@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T21:10:52Z">2026-08-01 21:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1222,17 +1222,17 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>RESOLUTION (2026-08-07 read of the merged decisive test + sibling)</h2>
 <p><strong>The original title's <code>R ≈ 0.1</code> / on-anchor-singularity hypothesis is REFUTED.</strong> The
-decisive test (PR #4508, merged) measured the radius directly from the figure-8
+decisive test (<a href="https://github.com/litlfred/qou/pull/4508">PR #4508</a>, merged) measured the radius directly from the figure-8
 A-polynomial branch points: <code>R = 2·log φ ≈ 0.9624</code> (golden ratio; nearest branch at
 meridian eigenvalue <code>M = φ</code>), validated against the proved <code>√3/4</code> leading coefficient.
 The anchor <code>u = ln q₀ ≈ 0.104 = 0.108·R</code> is <strong>deep inside</strong> — so <code>u(q₀)</code> is smoothly
 analytic and there is <strong>no singularity near the anchor</strong>. The <code>2.05×</code> boost gap is
-therefore NOT an analytic near-singularity (and #4509, merged: the <code>dc₃/dq ≈ 10⁶</code>
+therefore NOT an analytic near-singularity (and <a href="https://github.com/litlfred/qou/issues/4509">#4509</a>, merged: the <code>dc₃/dq ≈ 10⁶</code>
 "hypersensitivity" is a <code>1/u³</code> extraction artifact, not physical).</p>
 <p><strong>Survivor reduced to a named, binary, precision-limited question (REDUCED, scope-a).</strong></p>
 <ul>
 <li>The gap is unambiguously a <code>Re u</code> boost-rapidity enhancement <code>c = √A ≈ 1.4305</code>
-(exact-CS integral, PR #4515; spin part only <em>decreases</em> <code>Im 𝔙₄₁</code>).</li>
+(exact-CS integral, <a href="https://github.com/litlfred/qou/pull/4515">PR #4515</a>; spin part only <em>decreases</em> <code>Im 𝔙₄₁</code>).</li>
 <li>The clean value <code>A = 2</code> (<code>c = √2</code>) is <strong>Lean-exact</strong> = the Neumann–Zagier ½ potential
 normalization: <code>κ_shape/κ_pot = (√3/2)/(√3/4) = 2</code> (<code>BoostFactorNZNormalization.lean</code>,
 merged; audit <code>2026-08-01-c3-boost-factor-nz-half-normalization-and-precision-ceiling.md</code>).
@@ -1240,21 +1240,21 @@ So "why <code>c=√A</code>?" reduces to: <em>does the bar-odd leak <code>S</cod
 (<code>A=1</code>) or the raw cusp-shape form (<code>A=2</code>)?</em></li>
 <li><strong>Precision ceiling:</strong> <code>σ_A ≈ 40 % ≫</code> the <code>≤ 2.63 %</code> clean-candidate spread
 (<code>{A=2, q₀+q₀⁻¹, Vol(4₁), q₀²+q₀⁻², 2.054}</code>). The measurement <strong>cannot identify</strong> which
-constant <code>c</code> equals — pushing it as a high-precision hunt is numerology (PR #1805
+constant <code>c</code> equals — pushing it as a high-precision hunt is numerology (<a href="https://github.com/litlfred/qou/pull/1805">PR #1805</a>
 pattern). Verdict: <strong>REDUCED, not derived, not refuted.</strong></li>
 </ul>
 <p><strong>Status:</strong> at terminus for what measurement can do. The honest remaining open content is
-the binary NZ-½ normalization question, tracked in the successor bean <strong><code>qou-yh67</code></strong>
-(the derivation must come from structure, not a precision fit). This bean (<code>qou-iyj5</code>)
+the binary NZ-½ normalization question, tracked in the successor bean <strong><a href="../qou-yh67/"><code>qou-yh67</code></a></strong>
+(the derivation must come from structure, not a precision fit). This bean (<a href="./"><code>qou-iyj5</code></a>)
 is superseded by that reduction; keep for history.</p>
 <h2>History — the gap (2026-08-01, before the decisive test)</h2>
 <p>The c₃ magnitude <code>|S_p/S_m| ≈ 4.075</code> and the argument map <code>u(q₀)</code> are one open
 object. This session closed <strong>all lattice-sum routes</strong> to it:</p>
 <ul>
-<li>single canonical winding pair — 3.9× short (PR #4497)</li>
-<li>multi-winding even-channel sum, quadratic truncation — diverges scope-(a) (PR #4501)</li>
-<li>resurgent one-instanton ratio — circular (PR #4501)</li>
-<li>multi-winding sum, <strong>full 𝔙₄₁</strong> — diverges <strong>scope-(b) via Thurston</strong> (PR #4503):
+<li>single canonical winding pair — 3.9× short (<a href="https://github.com/litlfred/qou/pull/4497">PR #4497</a>)</li>
+<li>multi-winding even-channel sum, quadratic truncation — diverges scope-(a) (<a href="https://github.com/litlfred/qou/pull/4501">PR #4501</a>)</li>
+<li>resurgent one-instanton ratio — circular (<a href="https://github.com/litlfred/qou/pull/4501">PR #4501</a>)</li>
+<li>multi-winding sum, <strong>full 𝔙₄₁</strong> — diverges <strong>scope-(b) via Thurston</strong> (<a href="https://github.com/litlfred/qou/pull/4503">PR #4503</a>):
 the Dehn-surgery bound <code>Re𝔙 ≤ Vol(4₁)</code> floors every term at <code>e^{−Vol/ℏ_q}>0</code>, so the
 sum diverges for the exact potential too, not just the truncation.</li>
 </ul>
@@ -1276,18 +1276,18 @@ the boost-enhancement <code>A ≈ 2.05</code> (= locating <code>q*</code>). This
 (verified against known anchors). Anti-fit-gated; do NOT fit <code>A</code> or <code>q*</code>.</p>
 <h2>Cross-refs</h2>
 <ul>
-<li>Parent: <code>qou-82w7</code> (transcendental argument map). Sharpens <code>qou-3kos</code> (A≳2.05 bound
-now robust at exact-potential level). Even-channel bean <code>qou-dtd3</code> is negative 4 ways.</li>
+<li>Parent: <a href="../qou-82w7/"><code>qou-82w7</code></a> (transcendental argument map). Sharpens <a href="../qou-3kos/"><code>qou-3kos</code></a> (A≳2.05 bound
+now robust at exact-potential level). Even-channel bean <a href="../qou-dtd3/"><code>qou-dtd3</code></a> is negative 4 ways.</li>
 <li>Also reconcile with the [W] winding reframe (sibling <code>udeform-spin-part</code> sessions):
 on-anchor-singularity vs discrete-winding-channel — make consistent or refute one.</li>
 <li>Audits: docs/audits/2026-08-01-c3-magnitude-full-volume-thurston-sum-exclusion.md and
 the two siblings; docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md.</li>
 </ul>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: SUPERSEDED.</strong> Superseded by qou-yh67. "A=2 is Lean-exact" only means √3/2 ÷ √3/4 = 2. Whether the leak carries that normalisation is the open question in yh67, and at σ_A≈40% the data cannot decide it.</p>
-<p>Evidence: Its own resolution names successor <code>qou-yh67</code> (todo). It cites <code>BoostFactorNZNormalization.lean</code>, which is sorry-free by grep, but its theorems are pure arithmetic: <code>shape_over_pot_eq_two</code> is (√3/2)/(√3/4)=2. The A=2 identification is not derived. σ_A≈40% exceeds the 2.63% candidate spread (the bean's own text).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: SUPERSEDED.</strong> Superseded by <a href="../qou-yh67/">qou-yh67</a>. "A=2 is Lean-exact" only means √3/2 ÷ √3/4 = 2. Whether the leak carries that normalisation is the open question in yh67, and at σ_A≈40% the data cannot decide it.</p>
+<p>Evidence: Its own resolution names successor <a href="../qou-yh67/"><code>qou-yh67</code></a> (todo). It cites <code>BoostFactorNZNormalization.lean</code>, which is sorry-free by grep, but its theorems are pure arithmetic: <code>shape_over_pot_eq_two</code> is (√3/2)/(√3/4)=2. The A=2 identification is not derived. σ_A≈40% exceeds the 2.63% candidate spread (the bean's own text).</p>
 <p>Status: <code>todo</code> → <code>scrapped</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

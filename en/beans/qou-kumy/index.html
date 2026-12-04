@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <code>qou-k3er</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k3er/">Migration: computations, witnesses and Tool nodes</a> <a href="../qou-k3er/"><code>qou-k3er</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-04T16:35:42Z">2026-10-04 16:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-05T10:10:38Z">2026-10-05 10:10 UTC</time></td></tr>
     </tbody></table>
@@ -1231,13 +1231,13 @@ details.bb-more > .bb-log-list {
 <li>Parity: computations/folio/lean index sha unchanged; no witness/lean/md diff.
 Still open: answer platform bean folio-assistant-1l13.</li>
 </ul>
-<p>2026-10-05 — merged as litlfred/qou#7514 (rebase-merge, 78cd14e878). Done-when, item by item:</p>
+<p>2026-10-05 — merged as <a href="https://github.com/litlfred/qou/issues/7514">litlfred/qou#7514</a> (rebase-merge, 78cd14e878). Done-when, item by item:</p>
 <ul>
 <li>process loads in workflow_list: workflow_list = processFiles + loadProcessModel (cat-harness-tools/src/tools/workflow.ts:152-156); both verified on qou.</li>
 <li>dry run identical to run_pipeline.py --dry-run: the plan Tool IS that command (227 scripts).</li>
 <li>no witness rewritten: index sha over computations/folio/lean unchanged.</li>
-<li>f-a bean 1l13 answered: litlfred/folio-assistant#2169, merged as 8006002b24 (measured that witness-pipeline.yml cannot run from the platform; the owner decision stays open there).
-The '+ overnight drivers' half is split to qou-hmji: all three drivers are broken as written, so they need an owner decision (repair or retire) before they become Tools.</li>
+<li>f-a bean 1l13 answered: <a href="https://github.com/litlfred/folio-assistant/issues/2169">litlfred/folio-assistant#2169</a>, merged as 8006002b24 (measured that witness-pipeline.yml cannot run from the platform; the owner decision stays open there).
+The '+ overnight drivers' half is split to <a href="../qou-hmji/">qou-hmji</a>: all three drivers are broken as written, so they need an owner decision (repair or retire) before they become Tools.</li>
 </ul>
 
 

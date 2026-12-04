@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T07:30:00Z">2026-08-22 07:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:31:03Z">2026-11-29 10:31 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <p>Found while validating a batch whose sidecars carried exactly two <code>agent:pq_12</code>
 entries per criterion. That case turned out to be <strong>correct behaviour</strong> — the
 skill says record after fixes, the agent recorded before <em>and</em> after, and the
-two entries differ in <code>field_hash.md</code> (<code>25ff9ee9e6af</code> → <code>e1887582eda4</code>), so the
+two entries differ in <code>field_hash.md</code> (<a href="https://github.com/litlfred/qou/commit/25ff9ee9e6af"><code>25ff9ee9e6af</code></a> → <a href="https://github.com/litlfred/qou/commit/e1887582eda4"><code>e1887582eda4</code></a>), so the
 later one certifies the fixed <code>.md</code>. Measuring the class corpus-wide is what
 turned up the real defect.</p>
 <h2>Measurement</h2>
@@ -1341,7 +1341,7 @@ ambiguity. Only the first counts toward the exit code.</li>
 <p><strong>The <code>undetermined</code> count is the second defect</strong>, and it is larger than the one
 this bean is about: 55.7 % of agent entries corpus-wide carry no
 <code>field_hash.md</code>, so nothing can check whether they still certify their source.
-That made the <code>qou-tqr9</code> union filter drop them — corrected there.</p>
+That made the <a href="../qou-tqr9/"><code>qou-tqr9</code></a> union filter drop them — corrected there.</p>
 <h2>2026-08-22 — the 28 are three incidents, and they resolve from their own structure</h2>
 <p>I had written that picking a winner for each of the 28 <em>"means deciding which
 verdict is right … not one to make in bulk"</em>. Measured, that is <strong>wrong</strong> — the

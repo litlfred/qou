@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <a href="../qou-uhx0/"><code>qou-uhx0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <a href="../qou-uhx0/"><code>qou-uhx0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T09:00:00Z">2026-11-20 09:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:20:00Z">2026-11-21 12:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,33 +1220,33 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by W12 (session_01VQDpPfS7H7LVPj21tEhkK3) while auditing epic <code>qou-uhx0</code>, <code>main</code> 917b69399.</p>
+<p>Found by W12 (session_01VQDpPfS7H7LVPj21tEhkK3) while auditing epic <a href="../qou-uhx0/"><code>qou-uhx0</code></a>, <code>main</code> 917b69399.</p>
 <ol>
-<li><code>qou-2och</code> (status completed) names <code>QOU/BraidsAndKnots/GroebnerShirshovConfluenceLyapunovAndRadical.lean</code> (872 lines), an 80-dps probe, and an alpha_crit = q_0 result. None exist; <code>alpha_crit</code> occurs nowhere in <code>folio/</code>.</li>
-<li><code>qou-lm62</code> (status completed) claims a 71-entry glossary with 0 Lean refs and a Z = 1..118 table. The tree has 32 glossary blocks, 8 with <code>lean:</code> refs; no 118-row table found.</li>
-<li><code>qou-blf1</code> had the same pattern (resolution naming a nonexistent file); fixed by PR #8537.</li>
+<li><a href="../qou-2och/"><code>qou-2och</code></a> (status completed) names <code>QOU/BraidsAndKnots/GroebnerShirshovConfluenceLyapunovAndRadical.lean</code> (872 lines), an 80-dps probe, and an alpha_crit = q_0 result. None exist; <code>alpha_crit</code> occurs nowhere in <code>folio/</code>.</li>
+<li><a href="../qou-lm62/"><code>qou-lm62</code></a> (status completed) claims a 71-entry glossary with 0 Lean refs and a Z = 1..118 table. The tree has 32 glossary blocks, 8 with <code>lean:</code> refs; no 118-row table found.</li>
+<li><a href="../qou-blf1/"><code>qou-blf1</code></a> had the same pattern (resolution naming a nonexistent file); fixed by <a href="https://github.com/litlfred/qou/pull/8537">PR #8537</a>.</li>
 </ol>
 <p>Open, and what would close it:</p>
 <ul>
 <li>H_3(q) / n = 4 Bokut-Shiao GS confluence for the nuclear Hecke reduction: existing related Lean is <code>UGB/GrobnerShirshov/HeckeGS.lean</code>, <code>HeckeCompletion.lean</code>, <code>LocalConfluenceRefutation.lean</code>, <code>QOU/TransferMatrices/GSNormalForm.lean</code>, <code>QOU/Archimedean/NuclearGroebnerReduction.lean</code>. Nobody has checked what they already prove against the 2och statement; that comparison is the first step.</li>
 <li>alpha_crit = q_0: anything that derives q_0 is forever gated (owner 2026-08-02). A statement that only <em>evaluates</em> a threshold at the CAL-2 pin is not gated, but its exact content was never written down. Needs an owner-scoped statement before anyone works it.</li>
 <li>The GPMT radical separation part of 2och: no artifact found; unscoped.</li>
-<li>Whether 2och / lm62 should be set back from <code>completed</code>: owner decision (asked on #8526).</li>
+<li>Whether 2och / lm62 should be set back from <code>completed</code>: owner decision (asked on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>).</li>
 </ul>
-<h2>Step 1 done (W12, 2026-11-20): what the corpus already has for the qou-2och GS claims</h2>
+<h2>Step 1 done (W12, 2026-11-20): what the corpus already has for the <a href="../qou-2och/">qou-2och</a> GS claims</h2>
 <ul>
-<li><strong>n = 4 Bokut–Shiao overlap</strong>: settled. <code>UGB/GrobnerShirshov/HeckeGS.lean</code> refutes that {Hecke, Yang–Baxter, far-comm} is a GS basis (<code>NotAGSBasis.hecke_not_gs_basis_four</code>); <code>HeckeCompletion.lean</code> (bean qou-auq3) adds the Bokut–Shiao family and proves <code>heckeCompleted_isGrobnerShirshovBasis</code> for every n, axiom-free.</li>
-<li><strong>Unique normal forms</strong>: hold modulo the Diamond-Lemma axioms. As of PR #8582 (bean qou-2q7r) <code>reduction_well_founded</code> is a theorem; the one remaining axiom is <code>local_confluence</code> (CompositionLemma.lean:83, Bergman §3 Thm 1.2, needs unit lc). Discharging it is the real open GS item.</li>
+<li><strong>n = 4 Bokut–Shiao overlap</strong>: settled. <code>UGB/GrobnerShirshov/HeckeGS.lean</code> refutes that {Hecke, Yang–Baxter, far-comm} is a GS basis (<code>NotAGSBasis.hecke_not_gs_basis_four</code>); <code>HeckeCompletion.lean</code> (bean <a href="../qou-auq3/">qou-auq3</a>) adds the Bokut–Shiao family and proves <code>heckeCompleted_isGrobnerShirshovBasis</code> for every n, axiom-free.</li>
+<li><strong>Unique normal forms</strong>: hold modulo the Diamond-Lemma axioms. As of <a href="https://github.com/litlfred/qou/pull/8582">PR #8582</a> (bean <a href="../qou-2q7r/">qou-2q7r</a>) <code>reduction_well_founded</code> is a theorem; the one remaining axiom is <code>local_confluence</code> (CompositionLemma.lean:83, Bergman §3 Thm 1.2, needs unit lc). Discharging it is the real open GS item.</li>
 <li><strong>Block-ordered nuclear Hecke-only reduction</strong>: <code>QOU/TransferMatrices/GSNormalForm.lean</code> proves the block step and the irreducibility of chain monomials; its own "Honest scope" lists three missing pieces (no H_A(q) construction, no confluence, no global block-locality induction). Open.</li>
-<li><strong>Content defect found</strong>: <code>nuclear-interactions/nuclear-groebner-reduction.md</code> states that G = {Hecke, Yang–Baxter, far-comm} IS the GS basis of H_A(q) with unique normal form. That is false for A ≥ 4 by the sorry-free refutation above; the correct G is the Bokut–Shiao completion. Raised as <code>[W12 ask]</code> on #8526 (content edit to a proposition statement).</li>
+<li><strong>Content defect found</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction.md"><code>nuclear-interactions/nuclear-groebner-reduction.md</code></a> states that G = {Hecke, Yang–Baxter, far-comm} IS the GS basis of H_A(q) with unique normal form. That is false for A ≥ 4 by the sorry-free refutation above; the correct G is the Bokut–Shiao completion. Raised as <code>[W12 ask]</code> on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a> (content edit to a proposition statement).</li>
 <li>alpha_crit = q_0 and GPMT radical: still no artifact; unscoped.</li>
 </ul>
 <h2>Same pattern in other beans (measured 2026-11-20)</h2>
-<p>Beans set to completed by the local commits e223ed1 / 4fcd2cb / 89bb5e0 on <code>cat/cat-harness/beans</code> (2026-11-19, <code>litlfred@fenugreek.home</code>) whose named Lean/probe/witness files are absent from main and every branch and PR: qou-2och, qou-7ypv, qou-bgq9, qou-iw1d, qou-l4t2, qou-ozdk, qou-qssg, qou-qvpl (work existed on PR #8149, closed unmerged), qou-txc1, qou-y7ek, qou-ys29 (also #8149), qou-7vhp (partial: <code>roundtrip-blind-packets.ts</code> absent), qou-rgj8 (one file). qou-2och and qou-lm62 reopened on owner instruction; the rest left as they are pending the owner.</p>
+<p>Beans set to completed by the local commits e223ed1 / 4fcd2cb / 89bb5e0 on <code>cat/cat-harness/beans</code> (2026-11-19, <code>litlfred@fenugreek.home</code>) whose named Lean/probe/witness files are absent from main and every branch and PR: <a href="../qou-2och/">qou-2och</a>, <a href="../qou-7ypv/">qou-7ypv</a>, <a href="../qou-bgq9/">qou-bgq9</a>, <a href="../qou-iw1d/">qou-iw1d</a>, <a href="../qou-l4t2/">qou-l4t2</a>, <a href="../qou-ozdk/">qou-ozdk</a>, <a href="../qou-qssg/">qou-qssg</a>, <a href="../qou-qvpl/">qou-qvpl</a> (work existed on <a href="https://github.com/litlfred/qou/pull/8149">PR #8149</a>, closed unmerged), <a href="../qou-txc1/">qou-txc1</a>, <a href="../qou-y7ek/">qou-y7ek</a>, <a href="../qou-ys29/">qou-ys29</a> (also <a href="https://github.com/litlfred/qou/issues/8149">#8149</a>), <a href="../qou-7vhp/">qou-7vhp</a> (partial: <code>roundtrip-blind-packets.ts</code> absent), <a href="../qou-rgj8/">qou-rgj8</a> (one file). <a href="../qou-2och/">qou-2och</a> and <a href="../qou-lm62/">qou-lm62</a> reopened on owner instruction; the rest left as they are pending the owner.</p>
 <h2>2026-11-20 16:40 — owner approved reopening (W12)</h2>
-<p>All 12 reopened to <code>todo</code>: qou-7ypv, qou-bgq9, qou-iw1d, qou-l4t2, qou-ozdk, qou-qssg, qou-qvpl, qou-txc1, qou-y7ek, qou-ys29, qou-7vhp, qou-rgj8 (with qou-2och and qou-lm62 earlier). PR #8149 assessed on qou-qvpl / qou-ys29: closed correctly, nothing worth porting.</p>
-<h2>2026-11-20 17:40: block-ordered Hecke-only reduction proved (W12, PR #8619)</h2>
-<p><code>UGB/GrobnerShirshov/HeckeChainNormalForm.lean</code> (stacked on #8612), for the completed Hecke system:</p>
+<p>All 12 reopened to <code>todo</code>: <a href="../qou-7ypv/">qou-7ypv</a>, <a href="../qou-bgq9/">qou-bgq9</a>, <a href="../qou-iw1d/">qou-iw1d</a>, <a href="../qou-l4t2/">qou-l4t2</a>, <a href="../qou-ozdk/">qou-ozdk</a>, <a href="../qou-qssg/">qou-qssg</a>, <a href="../qou-qvpl/">qou-qvpl</a>, <a href="../qou-txc1/">qou-txc1</a>, <a href="../qou-y7ek/">qou-y7ek</a>, <a href="../qou-ys29/">qou-ys29</a>, <a href="../qou-7vhp/">qou-7vhp</a>, <a href="../qou-rgj8/">qou-rgj8</a> (with <a href="../qou-2och/">qou-2och</a> and <a href="../qou-lm62/">qou-lm62</a> earlier). <a href="https://github.com/litlfred/qou/pull/8149">PR #8149</a> assessed on <a href="../qou-qvpl/">qou-qvpl</a> / <a href="../qou-ys29/">qou-ys29</a>: closed correctly, nothing worth porting.</p>
+<h2>2026-11-20 17:40: block-ordered Hecke-only reduction proved (W12, <a href="https://github.com/litlfred/qou/pull/8619">PR #8619</a>)</h2>
+<p><code>UGB/GrobnerShirshov/HeckeChainNormalForm.lean</code> (stacked on <a href="https://github.com/litlfred/qou/issues/8612">#8612</a>), for the completed Hecke system:</p>
 <ul>
 <li>Ξ − chain form lies in the ideal generated by the Hecke relations alone (<code>chainXi_sub_chainForm_mem</code>);</li>
 <li>the chain form is irreducible for all four rule families;</li>
@@ -1257,11 +1257,11 @@ details.bb-more > .bb-log-list {
 <ul>
 <li>a statement about every reduction path (not claimed);</li>
 <li>the C(A−1,2) step count;</li>
-<li>the tm-gs-normal-form content-block edit, which waits until #8598 merges;</li>
-<li>alpha_crit = q_0 (qou-a7cr, owner scope);</li>
+<li>the tm-gs-normal-form content-block edit, which waits until <a href="https://github.com/litlfred/qou/issues/8598">#8598</a> merges;</li>
+<li>alpha_crit = q_0 (<a href="../qou-a7cr/">qou-a7cr</a>, owner scope);</li>
 <li>the GPMT radical.</li>
 </ul>
-<h2>2026-11-20 18:50: the two unformalised claims (W12, PR #8641)</h2>
+<h2>2026-11-20 18:50: the two unformalised claims (W12, <a href="https://github.com/litlfred/qou/pull/8641">PR #8641</a>)</h2>
 <ul>
 <li>
 <p><strong>Every reduction path is Hecke-only: proved.</strong> <code>chainXi_every_reduction_heckeOnly</code> (<code>HeckeChainEveryPath.lean</code>): any reduction sequence of Ξ in the completed system is a Hecke-only sequence.</p>
@@ -1270,15 +1270,15 @@ details.bb-more > .bb-log-list {
 <p><strong>The C(A−1,2) step count is false as a bound on rewriting steps.</strong> <code>chainXi_L3_needs_two_steps</code>: at A = 3 with every crossing σ+1, no single step reaches normal form, while C(2,2) = 1. The count is true for block multiplications (<code>heckeStepBound</code>).</p>
 </li>
 <li>
-<p>Open: whether to reword statement 1 of <code>prop:tm-gs-normal-form</code>. That is an owner decision, asked on #8526. The authorNote records the caveat.</p>
+<p>Open: whether to reword statement 1 of <code>prop:tm-gs-normal-form</code>. That is an owner decision, asked on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>. The authorNote records the caveat.</p>
 </li>
 <li>
-<p>2026-11-20 19:00: the owner chose the rewording. Statement 1 and the proof Conclusion now count block multiplications (#8641, 12306db6a65).</p>
+<p>2026-11-20 19:00: the owner chose the rewording. Statement 1 and the proof Conclusion now count block multiplications (<a href="https://github.com/litlfred/qou/issues/8641">#8641</a>, 12306db6a65).</p>
 </li>
 </ul>
 <h2>2026-11-21: completed (hecke-gs-conj sibling (session_01Qmmkt5sJX34MCerjRMERJN))</h2>
-<p>Every item in this GAP has an owner: qou-2och is now completed on the artifacts listed there (checked on main 2ae54ab40); the 12 other beans were reopened 2026-11-20 on owner instruction; alpha_crit = q_0 is qou-a7cr (owner scope, card posted); GPMT radical is qou-gp9r (scoping note added). qou-lm62 stays <code>todo</code>: its items are content drains (glossary, Z = 1..118 table, front matter) that need owner scoping under the ask-first rule, and that is recorded on qou-lm62 itself.</p>
-<p>Premise check vs <code>docs/coordination/owner-rulings.md</code> (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise; this bean is about missing artifacts, not physics.</p>
+<p>Every item in this GAP has an owner: <a href="../qou-2och/">qou-2och</a> is now completed on the artifacts listed there (checked on main 2ae54ab40); the 12 other beans were reopened 2026-11-20 on owner instruction; alpha_crit = q_0 is <a href="../qou-a7cr/">qou-a7cr</a> (owner scope, card posted); GPMT radical is <a href="../qou-gp9r/">qou-gp9r</a> (scoping note added). <a href="../qou-lm62/">qou-lm62</a> stays <code>todo</code>: its items are content drains (glossary, Z = 1..118 table, front matter) that need owner scoping under the ask-first rule, and that is recorded on <a href="../qou-lm62/">qou-lm62</a> itself.</p>
+<p>Premise check vs <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> (main 2ae54ab40, 2026-11-21, owner request to drop old results): no superseded premise; this bean is about missing artifacts, not physics.</p>
 
 
 </section>

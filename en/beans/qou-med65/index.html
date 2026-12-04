@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 For many of these a <code>[LinearOrderedField R]</code> restatement is possible; for others
 the ordering is on a genuinely measured quantity. It is a per-file call.</p>
 <p>Now <strong>67</strong>: <code>demazure-fiber-markov-trace</code> and <code>mass-endomorphism-tower</code> move in
-from WEAK — both carry <code>q > 1</code> in code, which #4709's ordering regex missed
+from WEAK — both carry <code>q > 1</code> in code, which <a href="https://github.com/litlfred/qou/issues/4709">#4709</a>'s ordering regex missed
 because it matched <code>0 &#x3C;</code>, <code>≤</code>, <code>abs</code>, <code>linarith</code>, <code>positivity</code> and <strong>not bare
 <code>></code> / <code>&#x3C;</code></strong>.</p>
 <h2>⚠ TITLE AND COUNT BOTH CORRECTED (2026-08-08)</h2>
@@ -1230,17 +1230,17 @@ const ARCHIMEDEAN_TYPE_RE = /ℝ|\bReal\b|LinearOrderedField/;
 </code></pre>
 <p>so porting a block to <code>[LinearOrderedField R]</code> <strong>still FAILs <code>wall-side-correct</code></strong> —
 <code>LinearOrderedField</code> is itself on the archimedean list. Verified directly in the
-checker source, and independently found by both MED agents (#4754, #4758).</p>
+checker source, and independently found by both MED agents (<a href="https://github.com/litlfred/qou/issues/4754">#4754</a>, <a href="https://github.com/litlfred/qou/issues/4758">#4758</a>).</p>
 <p>A block therefore leaves this queue only by landing on a <strong>non-ordered</strong> class
 (<code>Zero</code> / <code>Ring</code> / <code>CommRing</code> / <code>Field</code>), or by carrying a <strong>§7c acknowledgement</strong>
 on its referring block. "<code>[LinearOrderedField R]</code> vs <code>ℝ</code>" is a false dichotomy;
 read the title as "generic-vs-<code>ℝ</code>, per block".</p>
-<p><strong>Count corrected: 59, not 65 or 67.</strong> A fresh sweep at <code>origin/main</code> @ <code>3f1a4e3f23</code>
+<p><strong>Count corrected: 59, not 65 or 67.</strong> A fresh sweep at <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/3f1a4e3f23"><code>3f1a4e3f23</code></a>
 gives <strong>1114/1190 pass, 76 FAIL</strong> — of which <strong>59 MED</strong>, 8 HARD, 9 neither. The
-65/67 figure came from #4709's older triage and was carried forward without
+65/67 figure came from <a href="https://github.com/litlfred/qou/issues/4709">#4709</a>'s older triage and was carried forward without
 re-measuring. Re-measure before quoting; <code>main</code> moves.</p>
 <p><code>collatz_contact_boundary</code> is <strong>not MED</strong> anyway — its only <code>&#x3C;</code>/<code>></code> are <code>⟨…⟩</code>
-anonymous-constructor brackets. (It is still off-limits: sibling PR #4722 owns it.)</p>
+anonymous-constructor brackets. (It is still off-limits: sibling <a href="https://github.com/litlfred/qou/pull/4722">PR #4722</a> owns it.)</p>
 <h2>Two classifier traps, both found the hard way</h2>
 <ul>
 <li><strong><code>abs</code> bracket class.</strong> A pattern like <code>\|[a-zA-Z0-9_ .]{1,15}\|</code> excludes <code>-</code>
@@ -1271,11 +1271,11 @@ compiler adjudicate.</li>
 </ol>
 <h2>Where the §7c note goes</h2>
 <p>On the <strong>referring block's</strong> <code>.md</code> / <code>.ts</code> <code>authorNotes</code> — never the <code>.lean</code>
-docstring, which the checker does not read (#4703). Pattern: see the 21 notes
-added in #4745.</p>
+docstring, which the checker does not read (<a href="https://github.com/litlfred/qou/issues/4703">#4703</a>). Pattern: see the 21 notes
+added in <a href="https://github.com/litlfred/qou/issues/4745">#4745</a>.</p>
 <h2>Baseline</h2>
 <p><code>bun run scripts/check-wall-side.ts --sweep content/quantum-observable-universe</code>
-was <strong>1091/1188</strong> after #4739. Re-measure before and after; do not quote a
+was <strong>1091/1188</strong> after <a href="https://github.com/litlfred/qou/issues/4739">#4739</a>. Re-measure before and after; do not quote a
 stale number.</p>
 <h2>Sizing</h2>
 <p>65+ per-file judgements. Batch into PRs of ≤ 49 files (the review limit) and
@@ -1287,7 +1287,7 @@ whole queue exists to prevent.</p>
 <p>Two things in this bean's own title were wrong and are corrected by measurement:</p>
 <ol>
 <li><strong>"65 MED"</strong> — the real count was <strong>59</strong>, independently derived twice from a
-clean worktree (#4758, #4759).</li>
+clean worktree (<a href="https://github.com/litlfred/qou/issues/4758">#4758</a>, <a href="https://github.com/litlfred/qou/issues/4759">#4759</a>).</li>
 <li><strong>"<code>[LinearOrderedField R]</code> vs <code>ℝ</code>"</strong> — a port to <code>[LinearOrderedField R]</code>
 <strong>still FAILs</strong>: <code>ARCHIMEDEAN_TYPE_RE = /ℝ|\bReal\b|LinearOrderedField/</code>
 matches it. The bean's central framing could not have drained anything.</li>
@@ -1300,7 +1300,7 @@ passes the block. So <strong>1190/1190 means "every block carries a note", not "
 base ring is correct"</strong>. <code>qou-infra-discharges-goncharov-zeta5</code> now passes while
 its acknowledgement says outright that its <code>ℝ</code> is <em>not</em> load-bearing.</p>
 <p>Do not quote the number without that caveat. Full write-up:
-<code>docs/audits/2026-08-08-wall-side-final-13-and-what-1190-means.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-wall-side-final-13-and-what-1190-means.md"><code>docs/audits/2026-08-08-wall-side-final-13-and-what-1190-means.md</code></a>.</p>
 
 
 </section>

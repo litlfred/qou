@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <code>qou-3l2l</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3l2l/">alpha_em chain (and the m_K/m_pi meson leg)</a> <a href="../qou-3l2l/"><code>qou-3l2l</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T16:00:00Z">2026-11-20 16:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:35Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner question (Carl, 2026-11-20): why did the two-term make alpha worse?
 Audit: docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md. Probe:
-computations/probes/alpha_em_two_term_q0_pull_probe.py (70 dps, 5/5). PR #8562.</p>
+computations/probes/alpha_em_two_term_q0_pull_probe.py (70 dps, 5/5). <a href="https://github.com/litlfred/qou/pull/8562">PR #8562</a>.</p>
 <p>Measured: form-B d ln(1/alpha)/d ln q = 6.833390293 (bare q[9][10]: 1 + 2.6296</p>
 <ul>
 <li>3.2144 = 6.8440; d ln[n]_q/d ln q = n coth(n lam) - coth(lam)). Two-term pin
@@ -1236,10 +1236,10 @@ alpha/pi, -3.97e-3 alpha^2) — no corpus object found supplying it.</li>
 </ul>
 <p>Open:</p>
 <ul>
-<li>Owner decision (also qou-aemx): which alpha functional is canonical. Form B
+<li>Owner decision (also <a href="../qou-aemx/">qou-aemx</a>): which alpha functional is canonical. Form B
 and CS tower are DIFFERENT functions of q (8/(12 pi) const vs pi^2(98/45)
 [2]_q/2 hbar^2; agree 2.3e-4 at q0, factor 0.23/2.9 at q=1.05/1.2).</li>
-<li>Owner decision: keep #8554 two-term re-pin (selection-scoped term) vs one-term.</li>
+<li>Owner decision: keep <a href="https://github.com/litlfred/qou/issues/8554">#8554</a> two-term re-pin (selection-scoped term) vs one-term.</li>
 <li>np_two_term_qed_mup_tension_probe.py docstring calls the RULED-OUT
 45[3]_q(1+dCS+8q dCS^2) PSLQ form 'QOU derived'; 2026-11-18 audit quotes it.</li>
 <li>alpha_em_anchor_preference_probe.py docstring/witness source carry the

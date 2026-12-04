@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The one claim from PR #4513 that is <strong>stated but not verified</strong>. Filed so it is
+<p>The one claim from <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> that is <strong>stated but not verified</strong>. Filed so it is
 not lost, per the "bean the gap" rule rather than quietly leaving it.</p>
 <h2>What is unverified</h2>
-<p>Commit <code>dbbe12fd</code> (qou-vbw1, last consumer) changed one line in
-<code>computations/probes/qbeta_3bp8_annihilator_continuation_probe.py</code>:</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/dbbe12fd"><code>dbbe12fd</code></a> (<a href="../qou-vbw1/">qou-vbw1</a>, last consumer) changed one line in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_3bp8_annihilator_continuation_probe.py"><code>computations/probes/qbeta_3bp8_annihilator_continuation_probe.py</code></a>:</p>
 <pre><code>0.8 * e^{2i * 0.20323503}          (stale typed theta)
 </code></pre>
 <p>-> 0.8 * e^{2i * theta_t4("proton")}  (derived, 0.20313250701827611...)</p>
@@ -1254,7 +1254,7 @@ truncation, which is <code>|w|</code>-controlled and therefore unchanged.</li>
 </ul>
 <p>This makes a regression unlikely. It does not make it checked.</p>
 <h2>HOW TO FINISH IT (resumable harness committed)</h2>
-<p><code>computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py</code> runs A2 at the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py"><code>computations/probes/qbeta_3bp8_a2_sample_point_delta_check.py</code></a> runs A2 at the
 probe's REAL settings (ORD_SEQ=1600, E_GF=60) for both the old and the new
 sample point from one shared cache, and <strong>persists the <code>I(m,e)</code> cache to
 <code>.a2_icache.json</code></strong> (gitignored) so a restart resumes instead of restarting.
@@ -1263,13 +1263,13 @@ Just re-run it until it prints the verdict:</p>
     > .a2_run.log 2>&#x26;1 &#x26;
 </code></pre>
 <p>It reports <code>A2 verdict unchanged by the substitution: True/False</code>. If False,
-<code>dbbe12fd</code> needs a follow-up commit (not a quiet amend — the commit message
+<a href="https://github.com/litlfred/qou/commit/dbbe12fd"><code>dbbe12fd</code></a> needs a follow-up commit (not a quiet amend — the commit message
 already promised that).</p>
 <p>Alternatively run the original probe end-to-end anywhere with >2h of
 uninterrupted wall time; that is the authoritative check.</p>
 <h2>Honesty note</h2>
-<p><code>dbbe12fd</code>'s message already states this verification status plainly, and PR
-#4513's test plan does not claim A2 as passed. Nothing in the corpus asserts a
+<p><a href="https://github.com/litlfred/qou/commit/dbbe12fd"><code>dbbe12fd</code></a>'s message already states this verification status plainly, and <a href="https://github.com/litlfred/qou/pull/4513">PR
+#4513</a>'s test plan does not claim A2 as passed. Nothing in the corpus asserts a
 green A2 for the new point.</p>
 <hr>
 <h2>CLOSED 2026-08-08 — A2 RE-RUN COMPLETED, VERDICT UNCHANGED</h2>
@@ -1280,9 +1280,9 @@ new (derived theta 0.20313250701828)  max rel residual = 1.6719466e-10
 A2_TOL = 1e-8  ->  both PASS
 A2 verdict unchanged by the substitution: TRUE   (ratio 1.0009375)
 </code></pre>
-<p>So commit <code>dbbe12fd</code> (qou-vbw1, last consumer) is verified: refreshing the A2
+<p>So commit <a href="https://github.com/litlfred/qou/commit/dbbe12fd"><code>dbbe12fd</code></a> (<a href="../qou-vbw1/">qou-vbw1</a>, last consumer) is verified: refreshing the A2
 sample point from the stale typed theta to the derived one moved the residual by
-0.09% and changed no verdict. <code>qou-vbw1</code> is now fully verified, all 4 remaining
+0.09% and changed no verdict. <a href="../qou-vbw1/"><code>qou-vbw1</code></a> is now fully verified, all 4 remaining
 consumers included.</p>
 <h2>The structural argument was right, and is now confirmed rather than assumed</h2>
 <p>This bean recorded an ARGUMENT for why a regression was unlikely — identical

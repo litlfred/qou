@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-31T19:56:30Z">2026-07-31 19:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qhrw/">T4: root-of-unity truncation as the freeze-out mechanism</a> <code>qou-qhrw</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qhrw/">T4: root-of-unity truncation as the freeze-out mechanism</a> <a href="../qou-qhrw/"><code>qou-qhrw</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1234,15 +1234,15 @@ been claimable.</strong> Body written during the <code>8f-tseries</code> front t
 framework needs a truncation: the Hecke tower is infinite, the observable
 spectrum is not, so some mechanism must freeze out the high-action end. That
 mechanism is asserted, not derived.</p>
-<h2>The one bean attacking it: <code>qou-qhrw</code></h2>
-<p>This bean is the <strong>gap statement</strong>; <code>qou-qhrw</code> ("T4: root-of-unity truncation
+<h2>The one bean attacking it: <a href="../qou-qhrw/"><code>qou-qhrw</code></a></h2>
+<p>This bean is the <strong>gap statement</strong>; <a href="../qou-qhrw/"><code>qou-qhrw</code></a> ("T4: root-of-unity truncation
 as the freeze-out mechanism") is the <strong>one candidate route</strong> to closing it, and
 nothing else in the corpus names freeze-out — measured 2026-10-10, a grep for
 <code>freeze-out|freeze out</code> across <code>beans/defs/</code> returns exactly four hits: this
-bean, <code>qou-qhrw</code>, the epic index <code>qou-8lxd</code>, and <code>qou-3nva</code> (unrelated,
+bean, <a href="../qou-qhrw/"><code>qou-qhrw</code></a>, the epic index <a href="../qou-8lxd/"><code>qou-8lxd</code></a>, and <a href="../qou-3nva/"><code>qou-3nva</code></a> (unrelated,
 render anomalies). They are <strong>not duplicates</strong>: this is "there is no
 derivation", <code>qhrw</code> is "root-of-unity truncation might be it".</p>
-<p><code>qou-qhrw</code>'s own framing is an explicit either/or, and it binds here too:</p>
+<p><a href="../qou-qhrw/"><code>qou-qhrw</code></a>'s own framing is an explicit either/or, and it binds here too:</p>
 <blockquote>
 <p>Either (i) show truncation follows at the root-of-unity saddle and survives
 transport to the real saddle, or (ii) show it cannot. <strong>Wire nothing until
@@ -1254,18 +1254,18 @@ having and must be recorded as scope-(a) (this construction alone does not
 supply the suppression), not as a structural exclusion of truncation
 mechanisms generally.</p>
 <h2>Why it is not mechanical</h2>
-<p><code>qou-qhrw</code> records that its route is <strong>conditional on two conjectures</strong>, so
+<p><a href="../qou-qhrw/"><code>qou-qhrw</code></a> records that its route is <strong>conditional on two conjectures</strong>, so
 even a successful (i) lands as conditional-proved, not proved — AGENTS.md
 §"Conditional-proved ≠ premise-established" applies, and the premises must be
 named rather than restated as fact. There is no version of this that is a
 repair.</p>
 <p>Tagged <code>8f-open</code>.</p>
-<h2>Implementation Note (PR #8232)</h2>
+<h2>Implementation Note (<a href="https://github.com/litlfred/qou/pull/8232">PR #8232</a>)</h2>
 <ul>
-<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean</code> and <code>computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py</code> (witness <code>computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json</code>, <code>5c9df8778eb7e1128541cebe1318fc29ba5b5b7e</code>).</li>
+<li>Implemented in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/HeavyQuarkDoubletObstructionFreezeOutTruncationWeinbergBlockNormCkmParameterCountAndNeutrinoZeroVolume.lean</code> and <code>computations/probes/heavy_quark_doublet_obstruction_freeze_out_truncation_weinberg_block_norm_ckm_parameter_count_and_neutrino_zero_volume_probe.py</code> (witness <code>computations/probes/heavy-quark-doublet-obstruction-freeze-out-truncation-weinberg-block-norm-ckm-parameter-count-and-neutrino-zero-volume.witness.json</code>, <a href="https://github.com/litlfred/qou/commit/5c9df8778eb7e1128541cebe1318fc29ba5b5b7e"><code>5c9df8778eb7e1128541cebe1318fc29ba5b5b7e</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8232">#8232</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

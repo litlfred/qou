@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:44:29Z">2026-08-21 21:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:43:09Z">2026-11-22 21:43 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split from <code>qou-hp3g</code>, whose sync-drift half turned out already fixed
-(<code>e4906af5a4c</code>) and whose title I had to retract. This is the half that is real.</p>
+<p>Split from <a href="../qou-hp3g/"><code>qou-hp3g</code></a>, whose sync-drift half turned out already fixed
+(<a href="https://github.com/litlfred/qou/commit/e4906af5a4c"><code>e4906af5a4c</code></a>) and whose title I had to retract. This is the half that is real.</p>
 <h2>The defect</h2>
-<p><code>scripts/sync-qou-mass-vendor.py</code> <code>--check</code>/<code>--apply</code> iterate <code>cone</code> and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-qou-mass-vendor.py"><code>scripts/sync-qou-mass-vendor.py</code></a> <code>--check</code>/<code>--apply</code> iterate <code>cone</code> and
 compare <code>VENDOR / f"{mod}.py"</code> — <strong>Python modules only</strong>. It reports</p>
 <pre><code>vendored copies are in sync (42 modules)
 </code></pre>
-<p>while <strong>157 tracked <code>*.witness.json</code> under <code>qou-mass/src</code> are compared to
+<p>while <strong>157 tracked <code>*.witness.json</code> under <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src"><code>qou-mass/src</code></a> are compared to
 nothing.</strong> A gate that reports success without examining the thing that drifted.</p>
 <p><code>required_witnesses()</code> (line ~195) already computes which witnesses the
 vendored modules load at runtime; its result feeds a <code>--list</code> report, not the
@@ -1269,7 +1269,7 @@ source  da2968cc335  2026-08-19  "first witnesses at the    0 f64    PROTON
 (reaffirmed R2, 2026-08-15). The float64 gap is a CONSEQUENCE of the staleness,
 not the sync introducing error — the sync never writes these files at all.</p>
 <h2>Blast radius — narrow, and must stay stated that way</h2>
-<p><code>qou-mass</code> is <strong>not published</strong> (AGENTS.md: 404 on PyPI, no dist/, no publish
+<p><a href="../qou-mass/"><code>qou-mass</code></a> is <strong>not published</strong> (AGENTS.md: 404 on PyPI, no dist/, no publish
 step). No external consumers. Exposure is the <strong>5 in-repo importers</strong>. Do not
 write this up as researchers receiving wrong numbers.</p>
 <h2>Plan</h2>
@@ -1306,7 +1306,7 @@ finding.</p>
 </thead>
 <tbody>
 <tr>
-<td>mirror ABSENT / source proton — predates the #4020 anchor convention</td>
+<td>mirror ABSENT / source proton — predates the <a href="https://github.com/litlfred/qou/issues/4020">#4020</a> anchor convention</td>
 <td>120</td>
 </tr>
 <tr>
@@ -1339,7 +1339,7 @@ atomic-tr-m-mpfr-50dps.witness.json  root 2026-08-19  data/ 2026-08-10
 month apart.</p>
 <p><strong>And nothing runs the gate.</strong> Grepped every <code>.sh</code>/<code>.yml</code>: no workflow, no gate
 array invokes <code>sync-qou-mass-vendor.py</code>, while AGENTS.md calls <code>--check</code> "the
-gate". Fourth instance of the qou-j6gb pattern. This is why <code>qou-wpp2</code> saw it
+gate". Fourth instance of the <a href="../qou-j6gb/">qou-j6gb</a> pattern. This is why <a href="../qou-wpp2/"><code>qou-wpp2</code></a> saw it
 go red again four days after the ratchet was built.</p>
 <h2>Done</h2>
 <p><code>--check</code> now reports its own coverage instead of implying completeness:
@@ -1357,7 +1357,7 @@ Wiring <code>--check</code> into a gate array is likewise a decision — <code>p
 is the NO-FLOAT64 family and this is not that.</p>
 <hr>
 <h2>ALL THREE DONE (owner directed both decisions, 2026-08-22) — c8661cc6edd</h2>
-<p><strong>1. Wired into <code>scripts/staleness-gates.sh</code>, BLOCKING.</strong> That array, not
+<p><strong>1. Wired into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a>, BLOCKING.</strong> That array, not
 <code>precision-gates.sh</code>: this is a copy whose source moved and was never
 regenerated, which is exactly the staleness family's stated purpose, and nothing
 about it is float64. Blocking from the start rather than advisory because it is
@@ -1402,7 +1402,7 @@ had already bumped <code>Q0_AUDIT_EXEMPT</code> 75 → 76 in the anchor audit. R
 the commit and the audit reverted to 75. Same class as the <code>docs-audits</code>
 byproduct caught earlier in this arc.</p>
 <hr>
-<h2>Status measurement 2026-08-25 (PR #5750) — plan step 1 has LANDED</h2>
+<h2>Status measurement 2026-08-25 (<a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a>) — plan step 1 has LANDED</h2>
 <p><code>--check</code> on current <code>main</code> now compares the witness JSONs, not just the 42
 <code>.py</code>. Its output reports "N modules, N witness JSON, N package-data witness
 JSON", and the drift list is:</p>
@@ -1424,25 +1424,25 @@ facade's outputs are byte-identical before and after
 <code>predict('2H')</code> = 2.24882079790130897938677662750706076622009277343750 MeV;
 <code>predict('4He')</code> = 29.9556772795328825980939333878037777219596194454563 MeV).
 A relayed claim that <code>--apply</code> now breaks the package on <code>load_q_50dps</code> did
-not reproduce; the correction is appended to <code>qou-hp3g</code>.</li>
-<li><strong>The 23 count is independent of in-flight branch edits.</strong> PR #5750 edits
-<code>computations/_li_2_q_util.py</code>, which is in the cone. Re-running <code>--check</code>
+not reproduce; the correction is appended to <a href="../qou-hp3g/"><code>qou-hp3g</code></a>.</li>
+<li><strong>The 23 count is independent of in-flight branch edits.</strong> <a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a> edits
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a>, which is in the cone. Re-running <code>--check</code>
 against <code>origin/main</code>'s copy of that file still gives 23, so <code>_li_2_q_util</code>
 was already drifted and the branch did not inflate the number.</li>
 </ul>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
-<h2>2026-11-22 — CLOSED: all four plan steps landed; the one live drift is qou-wpp2's (bean-hygiene wave 2, pass 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>9f883a2d02</code>.</p>
+<p>In-progress in Round 102 PR <a href="https://github.com/litlfred/qou/issues/8453">litlfred/qou#8453</a>.</p>
+<h2>2026-11-22 — CLOSED: all four plan steps landed; the one live drift is <a href="../qou-wpp2/">qou-wpp2</a>'s (bean-hygiene wave 2, pass 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/9f883a2d02"><code>9f883a2d02</code></a>.</p>
 <p><strong>Applicability:</strong> packaging/staleness tooling. The mirror copies whatever its sources hold, so the current pin rulings (proton default, CODATA 2022 muon) carry through without this bean taking a position. No retired premise.</p>
 <ul>
-<li>Step 1 (compare witness JSONs): landed (PR #5750; the 2026-08-25 section).</li>
+<li>Step 1 (compare witness JSONs): landed (<a href="https://github.com/litlfred/qou/pull/5750">PR #5750</a>; the 2026-08-25 section).</li>
 <li>Step 2 (it fires): it fires on main today. <code>python3 scripts/sync-qou-mass-vendor.py --check</code> reports <code>DRIFTED from source (1): data/canonical-mass-table-extended.witness.json</code>, exiting non-zero.</li>
-<li>Step 3 (re-sync): done in <code>c8661cc6edd</code> (the 2026-08-22 section). The 2026-08-25 backlog of 3 missing + 23 drifted is gone; only the one file above remains, and its source was re-run today (<code>b3d9e750da</code>).</li>
-<li>Wired blocking into <code>scripts/staleness-gates.sh</code> (same section).</li>
+<li>Step 3 (re-sync): done in <a href="https://github.com/litlfred/qou/commit/c8661cc6edd"><code>c8661cc6edd</code></a> (the 2026-08-22 section). The 2026-08-25 backlog of 3 missing + 23 drifted is gone; only the one file above remains, and its source was re-run today (<a href="https://github.com/litlfred/qou/commit/b3d9e750da"><code>b3d9e750da</code></a>).</li>
+<li>Wired blocking into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a> (same section).</li>
 </ul>
-<p>The single remaining drift is the same item <strong>qou-wpp2</strong> now carries (noted there today), so closing this one avoids two carriers for one <code>--apply</code>. The "Round 102" line above (PR #8453) is a vacuous batch PR.</p>
+<p>The single remaining drift is the same item <strong><a href="../qou-wpp2/">qou-wpp2</a></strong> now carries (noted there today), so closing this one avoids two carriers for one <code>--apply</code>. The "Round 102" line above (<a href="https://github.com/litlfred/qou/pull/8453">PR #8453</a>) is a vacuous batch PR.</p>
 
 
 </section>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>UPDATE 2026-08-08 (later the same day): the two named modules are GREEN</h2>
-<p>Re-measured against <code>origin/main</code> at <code>d4c9a36022</code>, <strong>194 commits after the
+<p>Re-measured against <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/d4c9a36022"><code>d4c9a36022</code></a>, <strong>194 commits after the
 measurement below</strong>:</p>
 <pre><code class="language-sh">lake build QOU.MathlibExt QOU.Archimedean.TorusKnot   # exit 0, no errors
 </code></pre>
@@ -1247,7 +1247,7 @@ first.</p>
 <tr>
 <td><code>QOU/MathlibExt.lean</code> (imported <strong>directly</strong> by <code>QOU.lean:80</code>)</td>
 <td>11</td>
-<td><code>List.foldl_mul_eq_mul_prod</code> and <code>Real.rpow_half_eq_sqrt</code> do not exist in the pinned Mathlib (<code>f897ebcf72</code>)</td>
+<td><code>List.foldl_mul_eq_mul_prod</code> and <code>Real.rpow_half_eq_sqrt</code> do not exist in the pinned Mathlib (<a href="https://github.com/litlfred/qou/commit/f897ebcf72"><code>f897ebcf72</code></a>)</td>
 </tr>
 <tr>
 <td><code>QOU/Archimedean/TorusKnot.lean</code> (via <code>QOU/Archimedean.lean</code>)</td>
@@ -1256,11 +1256,11 @@ first.</p>
 </tr>
 </tbody>
 </table>
-<p>Both files were last touched by <code>22728b8801</code> ("chore(lean): LWC-2 drop redundant
+<p>Both files were last touched by <a href="https://github.com/litlfred/qou/commit/22728b8801"><code>22728b8801</code></a> ("chore(lean): LWC-2 drop redundant
 namespace prefix on the decl", Carl Leitner, 2026-08-03), which is an ancestor of
 <code>origin/main</code>. Neither is touched by any <code>claude/*</code> branch in the 5₂ lane.</p>
 <h2>Why it matters — this is the orphan gate's blind spot, inverted</h2>
-<p><code>qou-orph</code> established that <strong><code>lake build</code> compiles only <code>QOU.lean</code>'s import
+<p><a href="../qou-orph/"><code>qou-orph</code></a> established that <strong><code>lake build</code> compiles only <code>QOU.lean</code>'s import
 closure, so 756 of 1600 modules are never built by anything.</strong> True. But it
 carries the unstated implication that the closure <em>does</em> build. It does not.</p>
 <p>So "lake green" in this repo has only ever meant <strong>targeted</strong> module builds
@@ -1297,7 +1297,7 @@ supposed to be checking Lean, so the scope of "green" matches the claim.</li>
 the default non-interactive <code>PATH</code>; a shell wrapper around it reported exit 0
 while <code>lake</code> itself was <code>command not found</code>).</p>
 <p><strong>It was genuinely RED — for a reason this bean never named.</strong> At <code>origin/main</code>
-<code>bccb55f188</code>, and equally at <code>1b8b30758b</code>, <code>lake build QOU</code> failed with two
+<a href="https://github.com/litlfred/qou/commit/bccb55f188"><code>bccb55f188</code></a>, and equally at <a href="https://github.com/litlfred/qou/commit/1b8b30758b"><code>1b8b30758b</code></a>, <code>lake build QOU</code> failed with two
 errors, both <code>linarith failed to find a contradiction</code>, at
 <code>QOU/Archimedean/HyperbolicVolumeTranscendence.lean:132</code> and <code>:140</code>. <code>QOU.lean</code>
 imports <code>QOU.Archimedean</code>, which imports that module, so it is in the closure.
@@ -1310,27 +1310,27 @@ invisible. That makes the failure sensitive to the <strong>import environment</s
 same module built clean on <code>claude/fivetwo-level7-ladder-numerators</code>, whose tree
 lacked two modules of the closure. It surfaced only because merging main into
 that branch invalidated a <strong>stale <code>.olean</code></strong> and forced the recompile.</p>
-<p><strong>Fixed on main</strong> by a sibling in <code>181cda5e5e</code>, two lines taking the
+<p><strong>Fixed on main</strong> by a sibling in <a href="https://github.com/litlfred/qou/commit/181cda5e5e"><code>181cda5e5e</code></a>, two lines taking the
 transitivity step directly (<code>exact lt_of_lt_of_le hnum hlow</code> /
-<code>exact lt_of_le_of_lt hup hnum</code>). Re-verified at <code>2aaac60320</code> with the <code>.olean</code>
+<code>exact lt_of_le_of_lt hup hnum</code>). Re-verified at <a href="https://github.com/litlfred/qou/commit/2aaac60320"><code>2aaac60320</code></a> with the <code>.olean</code>
 deleted first: exit 0, 3143 jobs.</p>
 <p><strong>What blocks end-to-end verification now is not a proof failure.</strong> At
-<code>2aaac60320</code>, <code>lake build QOU</code> dies at <code>[4804/5126] Building QOU.Mathlib.SYTEnumerationN7</code> with <code>Lean exited with code 137</code> — <strong>SIGKILL, the
+<a href="https://github.com/litlfred/qou/commit/2aaac60320"><code>2aaac60320</code></a>, <code>lake build QOU</code> dies at <code>[4804/5126] Building QOU.Mathlib.SYTEnumerationN7</code> with <code>Lean exited with code 137</code> — <strong>SIGKILL, the
 OOM killer</strong>. Not contention: built alone with ~8 GB free it still exits 137.
 That module is a brute-force <code>#SYT = dimHLF</code> enumeration at <code>n = 7</code>. So a
 sibling's "1675/1675, exit 0" is presumably true on a larger machine, and the
 finding is that <strong>the default target's buildability is machine-dependent</strong> —
-which is the concrete cause behind <code>qou-lkdf</code>, replacing "an attempt died with a
+which is the concrete cause behind <a href="../qou-lkdf/"><code>qou-lkdf</code></a>, replacing "an attempt died with a
 container".</p>
 <p>Two method rules this cost, both now in the lane's discipline: <strong>delete the
 <code>.olean</code> before claiming a module compiles</strong>, and <strong>exit 137 is OOM, not red</strong>.</p>
-<h2>🟩 THE DEFAULT TARGET IS GREEN END-TO-END — measured 2026-09-13 (bean qou-g5sp)</h2>
+<h2>🟩 THE DEFAULT TARGET IS GREEN END-TO-END — measured 2026-09-13 (bean <a href="../qou-g5sp/">qou-g5sp</a>)</h2>
 <p>This bean's closing condition is explicit:</p>
 <blockquote>
 <p>Keep this bean open only until the default target is confirmed green
 end-to-end and wired into a gate.</p>
 </blockquote>
-<p><strong>Half 1 is now measured.</strong> On <code>main</code> <code>16ccc3f7e2</code>, with
+<p><strong>Half 1 is now measured.</strong> On <code>main</code> <a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a>, with
 <code>scripts/lean-library-sweep.py --only-exact QOU</code>:</p>
 <pre><code>=== library sweep: 1451 ok, 0 RED ===
   [1451/1451] ok   QOU
@@ -1343,11 +1343,11 @@ a prefix and every module starts with it, so that selector silently becomes the
 whole corpus.</p>
 <p><strong>And the whole tree besides.</strong> A <code>--all</code> run the same day, plus two follow-ups,
 union to <strong>2836 of 2836 modules judged, 0 RED</strong> —
-<code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md"><code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code></a>.</p>
 <p><strong>The two modules in the title are in that population and neither is RED</strong>, which
 confirms the 2026-08-08 update from a second direction five weeks later:
 <code>QOU.MathlibExt</code> and <code>QOU.Archimedean.TorusKnot</code> are both green. They are also
-two of the eight failures <code>qou-orph</code> listed; all eight are green.</p>
+two of the eight failures <a href="../qou-orph/"><code>qou-orph</code></a> listed; all eight are green.</p>
 <h2>The scope lesson this bean exists for is now settled, not merely restated</h2>
 <blockquote>
 <p>"lake green" in this repo has only ever meant <strong>targeted</strong> module builds
@@ -1358,19 +1358,19 @@ two of the eight failures <code>qou-orph</code> listed; all eight are green.</p>
 <p>Correct, and it was the right thing to flag. It is now false as a statement about
 the present: the default target has been verified as a whole, and the claim
 "the library builds" is one a reviewer can now make with a citation.</p>
-<p><strong>The premise this bean inherited from <code>qou-orph</code> is separately false, and that
+<p><strong>The premise this bean inherited from <a href="../qou-orph/"><code>qou-orph</code></a> is separately false, and that
 is worth keeping straight.</strong> This bean quotes it as <em>"True. But it carries the
 unstated implication that the closure DOES build."</em> The "But" clause was right;
 the "True" was not. <code>lake build QOU</code> compiles the <strong>whole tree</strong>, not just
 <code>QOU.lean</code>'s closure, because the paper lakefile declares
 <code>globs = ["QOU", "QOU.+"]</code> and <code>QOU.+</code> is <code>Glob.andSubmodules</code> — landed
-2026-08-08 (bean <code>qou-rc7b</code>), the same day as this bean. See
+2026-08-08 (bean <a href="../qou-rc7b/"><code>qou-rc7b</code></a>), the same day as this bean. See
 <code>.github/workflows/lean-orphan-gate.yml</code>, which has carried that correction with
-a direct experiment since 2026-08-15 (bean <code>qou-kljb</code>).</p>
+a direct experiment since 2026-08-15 (bean <a href="../qou-kljb/"><code>qou-kljb</code></a>).</p>
 <p>So both halves of the sentence are now answered: the closure builds, <strong>and</strong> so
 does everything outside it.</p>
 <h2>Half 2 — "wired into a gate", and what that can mean here</h2>
-<p><code>scripts/lean-library-sweep.py</code> <strong>is</strong> the gate, and it is wired into
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> <strong>is</strong> the gate, and it is wired into
 <code>/prepare-merge</code> §4 and <code>prepare-merge-auto</code> Phases 1 and 4. In a repo whose §"QA
 is agent-owned; CI is a backup" makes the agent's own verification the primary
 gate, that is the gate.</p>

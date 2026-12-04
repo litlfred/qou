@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by running the FULL <code>scripts/precision-gates.sh</code> (not <code>--changed</code>) on
+<p>Found by running the FULL <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (not <code>--changed</code>) on
 2026-08-18. All blocking gates were green; the run flagged one stale committed
 audit witness.</p>
 <p><strong>The count really moved</strong>, so this is genuine staleness, not provenance drift:</p>
@@ -1223,7 +1223,7 @@ audit witness.</p>
   Q0_ANCHOR_MISSING: 1891 -> 1892
   new entry: gswz_program_convention_immunity.witness.json  (detail: "")
 </code></pre>
-<p>That witness landed on main in <code>1cdeb043aa</code> (audit(epsm): convention-immunity of
+<p>That witness landed on main in <a href="https://github.com/litlfred/qou/commit/1cdeb043aa"><code>1cdeb043aa</code></a> (audit(epsm): convention-immunity of
 the programme MEASURED). It carries no q0 anchor, so the audit's missing-count
 is one higher than the committed copy records.</p>
 <p><strong>NOT refreshed here, deliberately.</strong> Regenerating in this container also
@@ -1232,7 +1232,7 @@ mpmath 1.4.1 -> 1.3.0, and clarabel 0.11.1 dropped entirely (not installed
 here). Committing that would trade a one-count staleness for a worse
 provenance record, and it would mix an unrelated audit refresh into a
 probe-precision PR. Same reasoning a prior agent used on this exact witness
-during the #4973 prepare-merge.</p>
+during the <a href="https://github.com/litlfred/qou/issues/4973">#4973</a> prepare-merge.</p>
 <p><strong>For whoever takes it:</strong> refresh in an environment with clarabel and
 mpmath 1.4.1 present, so only the count moves. Then either give
 gswz_program_convention_immunity a q0 anchor (if it should have one) or confirm
@@ -1244,13 +1244,13 @@ The count is still 1891 -> 1892 — so this is a recurring class (the gswz/epsm
 programme emits witnesses without a q0 anchor), not a single stale entry.
 Reverted again for the same reason: not mine, and regenerating here downgrades
 the environment block.</p>
-<h2>Closed 2026-08-18 — regenerated on the merged tree (PR #5264)</h2>
+<h2>Closed 2026-08-18 — regenerated on the merged tree (<a href="https://github.com/litlfred/qou/pull/5264">PR #5264</a>)</h2>
 <p>Q0_ANCHOR_MISSING 1892 -> 1893. The merged tree carries main's
 knot-trace-field-degree-guard-counterexample, this branch's
 gswz_epsm_per_element_representative, and main's
 gswz_epsm_root_ambiguity_criterion — so neither side's count was right for
 it. Regenerated rather than hand-picked, since it is a generated audit output.</p>
-<h2>2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with qou-82ur as a byte-identical pair. Diffed: NOT identical — this bean is the one-count case (gswz_program_convention_immunity), 82ur the general staleness + 08-25 re-measurement. Cross-referenced, neither scrapped.</h2>
+<h2>2026-09-08: audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 lists this with <a href="../qou-82ur/">qou-82ur</a> as a byte-identical pair. Diffed: NOT identical — this bean is the one-count case (gswz_program_convention_immunity), 82ur the general staleness + 08-25 re-measurement. Cross-referenced, neither scrapped.</h2>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T04:21:52Z">2026-09-04 04:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T16:40:00Z">2026-11-21 16:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <ul>
-<li><strong>Round 87 (<code>https://github.com/litlfred/qou/pull/8401</code>, head <code>e8b8112ae090b9f21e8140c9696e25d7da0297c6</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 87 (<code>https://github.com/litlfred/qou/pull/8401</code>, head <a href="https://github.com/litlfred/qou/commit/e8b8112ae090b9f21e8140c9696e25d7da0297c6"><code>e8b8112ae090b9f21e8140c9696e25d7da0297c6</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the script compares B(D) to the measured 2.224 MeV ('Ratio Betti/Target'), an empirical target inside a 'test', and uses the old canonical deuteron crossings. Still dead on main: line 58 imports <code>information_wenzl_markov_trace</code>, which exists nowhere. pytest collects nothing from it (no test_ functions). Recommend: delete the file (owner decision in the drain report).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the script compares B(D) to the measured 2.224 MeV ('Ratio Betti/Target'), an empirical target inside a 'test', and uses the old canonical deuteron crossings. Still dead on main: line 58 imports <code>information_wenzl_markov_trace</code>, which exists nowhere. pytest collects nothing from it (no test_ functions). Recommend: delete the file (owner decision in the drain report).</p>
 <h2>2026-11-21 — owner cleanup (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p><strong>Fixed in PR #8849</strong> (commit <code>843b1e3be92</code>): <code>computations/test_betti_binding.py</code> deleted on owner approval. It imported a module that exists nowhere and compared to the measured 2.224 MeV. Close this bean when #8849 merges.</p>
-<h2>2026-11-21 — PR #8849 merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p><strong>Completed:</strong> the fix landed on main with PR #8849 (merged 2026-11-21).</p>
+<p><strong>Fixed in <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a></strong> (commit <a href="https://github.com/litlfred/qou/commit/843b1e3be92"><code>843b1e3be92</code></a>): <code>computations/test_betti_binding.py</code> deleted on owner approval. It imported a module that exists nowhere and compared to the measured 2.224 MeV. Close this bean when <a href="https://github.com/litlfred/qou/issues/8849">#8849</a> merges.</p>
+<h2>2026-11-21 — <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p><strong>Completed:</strong> the fix landed on main with <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> (merged 2026-11-21).</p>
 
 
 </section>

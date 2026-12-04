@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <code>qou-1qhv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1qhv/">Citation and library-intake backlog</a> <a href="../qou-1qhv/"><code>qou-1qhv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T15:38:27Z">2026-08-08 15:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1223,8 +1223,8 @@ details.bb-more > .bb-log-list {
 <h2>2026-11-22 measurement (session <a href="https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu">https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu</a>)</h2>
 <p>Method: every <code>library/arxiv-*</code> directory whose arXiv id (old-style ids as <code>math/NNNNNNN</code>) appears in no <code>folio/references/*.json</code>, excluding <code>duplicate_of</code> copies. Result: <strong>194</strong> documents, far above the ~40 in the title.</p>
 <ul>
-<li><strong>6</strong> are mentioned from <code>folio/</code> (all from Lean docstrings) and had no reference entry. Added on branch <code>claude/library-orphan-refs-batch1-2026-11-22</code> (issue #9068): brundan2017 (used as a key in 13 OrientedSkein files), tonini2014, tonini2020, chattopadhyay-dutta-mukherjee-neetu2019, dutta-mukherjee-neetu-parihar2021, aishwarya-rotem2023.</li>
-<li><strong>151</strong> are mentioned only in inventory files (<code>docs/audits/2026-09-15-library-slug-map.json</code>, <code>docs/audits/2026-10-04-workplan-and-migration/*_inventory.tsv</code>, <code>docs/coordination/satellite-cabling-source-ledger.md</code>): bookkeeping, not use.</li>
+<li><strong>6</strong> are mentioned from <code>folio/</code> (all from Lean docstrings) and had no reference entry. Added on branch <code>claude/library-orphan-refs-batch1-2026-11-22</code> (<a href="https://github.com/litlfred/qou/issues/9068">issue #9068</a>): brundan2017 (used as a key in 13 OrientedSkein files), tonini2014, tonini2020, chattopadhyay-dutta-mukherjee-neetu2019, dutta-mukherjee-neetu-parihar2021, aishwarya-rotem2023.</li>
+<li><strong>151</strong> are mentioned only in inventory files (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-15-library-slug-map.json"><code>docs/audits/2026-09-15-library-slug-map.json</code></a>, <code>docs/audits/2026-10-04-workplan-and-migration/*_inventory.tsv</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/satellite-cabling-source-ledger.md"><code>docs/coordination/satellite-cabling-source-ledger.md</code></a>): bookkeeping, not use.</li>
 <li><strong>37</strong> are mentioned nowhere outside <code>library/</code>.</li>
 </ul>
 <p>Still open: a relevance verdict (core / supporting / tangential / not-relevant) for the 188 nothing cites, per <code>paper-relevance-triage</code>.</p>
@@ -1232,7 +1232,7 @@ details.bb-more > .bb-log-list {
 <p>All 188 read from abstracts and given a verdict: core 18 (17 works; ENO math/0203060 is held twice, v10 and v11, neither marked duplicate), supporting 83, tangential 72, not-relevant 15. Table: /mnt/project-files/library-triage/uncited-arxiv-verdicts.md. Next: reference entries for the core papers (needs owner OK for the PR).</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10229 (knot-energy &#x26; Habiro citation/library wiring) (<code>4a0813be74512d3830090fa536b3df320628ea75</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10229">PR #10229</a> (knot-energy &#x26; Habiro citation/library wiring) (<a href="https://github.com/litlfred/qou/commit/4a0813be74512d3830090fa536b3df320628ea75"><code>4a0813be74512d3830090fa536b3df320628ea75</code></a>).</li>
 </ul>
 
 

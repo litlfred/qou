@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T14:56:24Z">2026-09-03 14:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-03 while reading what the production pp/nn bond IS (session qou-s42j follow-up).</p>
+<p>Found 2026-09-03 while reading what the production pp/nn bond IS (session <a href="../qou-s42j/">qou-s42j</a> follow-up).</p>
 <p>DEFECT: computations/binding_single_pipeline_comparison.py::_bond_type_L does
 out[key] = math.log(float(tf) / float(ta))
 on the 50-dps mpf traces from tr_m_atom_zn — a float64 cast + math.log inside a producer that emits binding-single-pipeline-comparison.witness.json. This violates the NO-FLOAT64 rule for computations/ (AGENTS.md §Precision preflight; probes are not exempt either). _forms() in the same file also uses math.log / float arithmetic on tf, ta.</p>
 <p>IMPACT: the two-nucleon SIGN conclusion is unaffected (tf/ta is far from 1 for pp/pn/nn, so float64 cannot flip log's sign), but every L_pp/L_pn/L_nn digit past ~1e-16 in that witness is float64 noise presented at witness precision, and downstream B_qCLT_fac_* inherit it.</p>
 <p>FIX (one producer): carry mp.mpf end to end — L = mp.log(tf/ta) with tf, ta as mpf; drop float() casts in _forms (use mp arithmetic; format with _precision.fmt or mp.nstr for display); re-run the producer (fast: ⁶Li/⁷Li via transfer ~0.2 s each per its docstring) with 2>&#x26;1 | tee, regenerate the witness, run scripts/precision-gates.sh --changed, confirm the producer leaves the raw-float64 ratchet's dirty list. Do NOT widen a baseline.</p>
-<h2>Progress Update (Round 49 — PR #8170)</h2>
+<h2>Progress Update (Round 49 — <a href="https://github.com/litlfred/qou/pull/8170">PR #8170</a>)</h2>
 <ul>
-<li>Lifted <code>_bond_type_L()</code>, <code>_constants()</code>, <code>_load_canonical_traces()</code>, <code>_transfer_traces()</code>, and <code>_forms()</code> in <code>computations/binding_single_pipeline_comparison.py</code> from <code>float</code> / <code>math.log</code> to <code>mpmath.mpf</code> / <code>mp.log</code> at <code>compute_dps=70</code> (<code>set_compute_dps()</code>).</li>
-<li>Regenerated <code>computations/binding-single-pipeline-comparison.witness.json</code> via <code>_precision.fmt</code> with <code>0</code> raw float64 values.</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8170">https://github.com/litlfred/qou/pull/8170</a> (<code>8b83507c7e14547848b5b991bdd3396fc7f3a703</code>)</li>
+<li>Lifted <code>_bond_type_L()</code>, <code>_constants()</code>, <code>_load_canonical_traces()</code>, <code>_transfer_traces()</code>, and <code>_forms()</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_single_pipeline_comparison.py"><code>computations/binding_single_pipeline_comparison.py</code></a> from <code>float</code> / <code>math.log</code> to <code>mpmath.mpf</code> / <code>mp.log</code> at <code>compute_dps=70</code> (<code>set_compute_dps()</code>).</li>
+<li>Regenerated <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-single-pipeline-comparison.witness.json"><code>computations/binding-single-pipeline-comparison.witness.json</code></a> via <code>_precision.fmt</code> with <code>0</code> raw float64 values.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8170">https://github.com/litlfred/qou/pull/8170</a> (<a href="https://github.com/litlfred/qou/commit/8b83507c7e14547848b5b991bdd3396fc7f3a703"><code>8b83507c7e14547848b5b991bdd3396fc7f3a703</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8170 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>ca6b5d6dd9</code> ("port #8170: ..."), which names this bean. Verified on main: <code>_bond_type_L</code> in <code>computations/binding_single_pipeline_comparison.py</code> has no <code>math.log</code>/<code>float(</code> left and uses <code>mp.log</code>.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8170">#8170</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/ca6b5d6dd9"><code>ca6b5d6dd9</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8170">#8170</a>: ..."), which names this bean. Verified on main: <code>_bond_type_L</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_single_pipeline_comparison.py"><code>computations/binding_single_pipeline_comparison.py</code></a> has no <code>math.log</code>/<code>float(</code> left and uses <code>mp.log</code>.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
-<p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The precision fix (float64 removed from <code>_bond_type_L</code>) stands and is what the bean asked for. But the object it computes, the pp/pn/nn log-suppression of the single-crossing interface letters of <code>atom_braid_word_3A</code>, is on a word the owner superseded on 2026-11-15 (γγ rule covers the nuclear bond letters; <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>). So the numbers this producer prints are records, not canonical. No reopening: a precision fix to a superseded producer is still correct.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The precision fix (float64 removed from <code>_bond_type_L</code>) stands and is what the bean asked for. But the object it computes, the pp/pn/nn log-suppression of the single-crossing interface letters of <code>atom_braid_word_3A</code>, is on a word the owner superseded on 2026-11-15 (γγ rule covers the nuclear bond letters; <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>). So the numbers this producer prints are records, not canonical. No reopening: a precision fix to a superseded producer is still correct.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:36:01Z">2026-08-24 14:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:40Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>From <code>scripts/trivially-inhabiting-instance-census.py</code> (PR #5621, audit
-<code>docs/audits/2026-08-24-vacuity-detector-gap-five-files.md</code>).</p>
+<p>From <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/trivially-inhabiting-instance-census.py"><code>scripts/trivially-inhabiting-instance-census.py</code></a> (<a href="https://github.com/litlfred/qou/pull/5621">PR #5621</a>, audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-24-vacuity-detector-gap-five-files.md"><code>docs/audits/2026-08-24-vacuity-detector-gap-five-files.md</code></a>).</p>
 <p>The shape: an <strong>unguarded</strong> global <code>instance</code> filling a <strong>data</strong> field with
 constant content, where the class it inhabits is consumed as a <code>[C …]</code>
 hypothesis somewhere. That combination silently satisfies every such binder —
-the <code>triv_hecke</code> / <code>triv_wedderburn</code> shape demoted in PR #5581.</p>
+the <code>triv_hecke</code> / <code>triv_wedderburn</code> shape demoted in <a href="https://github.com/litlfred/qou/pull/5581">PR #5581</a>.</p>
 <p><code>3112 .lean → 37 constant data field → 23 unguarded → 14 actionable.</code></p>
 <p><strong>Three hand-read, three confirmed harmful:</strong></p>
 <ul>
-<li><code>mass-theory/phi-q-tower-jsj-bridge.lean:114</code> <code>TowerSummandRealization</code> —
-<strong>FIXED</strong> in <code>4204be07ed2</code> (demoted to <code>def</code>; the file also had never
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.lean#L114"><code>mass-theory/phi-q-tower-jsj-bridge.lean:114</code></a> <code>TowerSummandRealization</code> —
+<strong>FIXED</strong> in <a href="https://github.com/litlfred/qou/commit/4204be07ed2"><code>4204be07ed2</code></a> (demoted to <code>def</code>; the file also had never
 compiled, 6 errors → 0).</li>
 <li><code>lean/QOU/MassEndomorphism/MassEndomorphismTrivial.lean:28</code> <code>MassEndomorphism</code>
 — global zero instance over an <strong>arbitrary</strong> <code>β</code>. Its docstring claims it
@@ -1259,7 +1259,7 @@ Infra/Polylogarithm.lean:107               TheoremA                   c=1
 mass-theory/lifted-crossing-locality.lean:67  LiftedCrossingLocality  c=1
 </code></pre>
 <p><strong>Read the instance body before deciding.</strong> The discriminator recorded on
-<code>qou-lo1t</code>: <code>he4_strong_duality_value</code> has exactly this shape yet is <code>legit</code>,
+<a href="../qou-lo1t/"><code>qou-lo1t</code></a>: <code>he4_strong_duality_value</code> has exactly this shape yet is <code>legit</code>,
 because its field reads <code>strong_duality := by norm_num</code> over concrete rationals
 — a checked certificate, not a constant. Inhabitation alone never decides it.
 Note <code>he4-channel-active-set</code> is in the list above and may be the same story.</p>
@@ -1269,23 +1269,23 @@ Note <code>he4-channel-active-set</code> is in the list above and may be the sam
 <h2>Cross-reference added 2026-08-24</h2>
 <p><code>QOU/Interactions/QIntegerMassFormula.lean:185</code> — third of the three
 "confirmed harmful" above — has a <strong>second</strong> defect this bean does not name, now
-filed as <code>qou-tpt6</code>: <code>fits_AME</code> is not discharged by the instance at all, it is
+filed as <a href="../qou-tpt6/"><code>qou-tpt6</code></a>: <code>fits_AME</code> is not discharged by the instance at all, it is
 forwarded to <code>IsAMEValue.fits_bound</code>, a field whose own docstring reads
 "Trivialized bound hypothesis to close sorry". <code>IsAMEValue</code> has <strong>zero instances
 corpus-wide</strong>, so <code>fits_AME_conditional</code> is unsatisfiable-as-stated rather than
 vacuously true. Fix them together — the <code>f_magic := fun _ => 0</code> verdict this
-bean owns and the laundering <code>qou-tpt6</code> owns are the same edit.</p>
+bean owns and the laundering <a href="../qou-tpt6/"><code>qou-tpt6</code></a> owns are the same edit.</p>
 <hr>
 <h2>One candidate removed 2026-08-24 — 11 -> 10, bean stays open</h2>
 <p><code>QIntegerMassFormula.canonical</code>'s <code>f_magic := fun _ => 0</code> is gone: the whole
 module <code>QOU/Interactions/QIntegerMassFormula.lean</code> was deleted as unneeded
-(bean <code>qou-tpt6</code>). It had no consumers in the compiled tree and duplicated the
+(bean <a href="../qou-tpt6/"><code>qou-tpt6</code></a>). It had no consumers in the compiled tree and duplicated the
 fully-qualified name of an honest sibling under <code>content/…/mass-theory/</code> that
 states the conjecture directly and supplies no instance.</p>
 <p>So this candidate is not <em>triaged</em>, it is <strong>withdrawn</strong> — there is no longer a
 declaration to judge. The remaining ten still need reading.</p>
 <h2>2026-08-24 — triaged, and the count was wrong: 17 actionable, not 14</h2>
-<p>PR #5686. Findings recorded, no <code>content/</code> Lean changed.</p>
+<p><a href="https://github.com/litlfred/qou/pull/5686">PR #5686</a>. Findings recorded, no <code>content/</code> Lean changed.</p>
 <h3>The pattern the 11 turned out to share</h3>
 <p>13 files carry the same boilerplate on a global <code>instance</code>: <em>"<strong>Faithful
 instance.</strong> Carries the explicit research-grade conjecture as a sorry."</em>
@@ -1321,15 +1321,15 @@ stayed visible only because concrete <code>ℤ</code> needs no such binder.
 read as a proof obligation. Fails in the safe direction — which is why it
 would never have surfaced on its own. 4 such declarations under <code>content/</code>.</li>
 <li><strong>The self-test deleted itself on success.</strong> Its positive case was
-<code>skeletonRealisation</code>, which #5621 correctly demoted, so the test failed
+<code>skeletonRealisation</code>, which <a href="https://github.com/litlfred/qou/issues/5621">#5621</a> correctly demoted, so the test failed
 <em>because the corpus was repaired</em>. Now pinned against an inline fixture.</li>
 </ol>
 <h3>Next</h3>
 <p>Measure the blast radius of demoting <code>CrystalGraphRealization.canonical</code>
-(39 consumers) before touching it — same discipline #5581/#5621 used for their
+(39 consumers) before touching it — same discipline <a href="https://github.com/litlfred/qou/issues/5581">#5581</a>/#5621 used for their
 one-file demotions. The 11 lower-consumer rows are cheaper and could go first.</p>
 <h2>A 12th candidate, from a different detector — and the census gate cannot see it (2026-09-14)</h2>
-<p><code>mass-endomorphism/conj-qbeta-c-k-closed-forms.lean:82</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.lean#L82"><code>mass-endomorphism/conj-qbeta-c-k-closed-forms.lean:82</code></a>
 <code>noncomputable instance defaultQBetaCKClosedForms : QBetaCKClosedForms</code>.</p>
 <p>Same class of defect as the three confirmed above and the same disposition as
 <code>ClassicalLimitStpart</code> (which is already in this bean's unread list): a
@@ -1359,13 +1359,13 @@ catch both is "the field's content is not derived from anything in the class",
 which is not mechanically checkable; a cheaper proxy is "parameterless global
 instance + the class is consumed as a <code>[C]</code> binder", dropping the constancy
 requirement entirely.</p>
-<p>(Not added to <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>: PR #7342
+<p>(Not added to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>: <a href="https://github.com/litlfred/qou/pull/7342">PR #7342</a>
 is concurrently adding a row there and the row-count line is already contended —
 see the coordination comment on that PR.)</p>
 <p>Found by the <code>proof-no-self-assuming-projection</code> arm while adjudicating bean
-<code>qou-vh1o</code>; ledgered <code>genuine</code> with disposition
+<a href="../qou-vh1o/"><code>qou-vh1o</code></a>; ledgered <code>genuine</code> with disposition
 <code>demote-instance-to-def-and-fix-docstring</code>.</p>
-<h2><code>defaultQBetaCKClosedForms</code> DEMOTED and VERIFIED — 2026-09-14 (PR #7364)</h2>
+<h2><code>defaultQBetaCKClosedForms</code> DEMOTED and VERIFIED — 2026-09-14 (<a href="https://github.com/litlfred/qou/pull/7364">PR #7364</a>)</h2>
 <p><code>noncomputable instance</code> -> <code>noncomputable def</code>, plus three docstring
 corrections. <code>lean -DautoImplicit=false -s 65536</code> exit 0, zero diagnostics;
 <code>#print axioms</code> on both theorems shows the three standard Mathlib axioms and
@@ -1407,7 +1407,7 @@ ways) — an unguarded <code>sed</code> that matches nothing is a known false gr
 "nothing but the agent checks library Lean" exemption is scoped to
 <code>content/&#x3C;paper>/lean/QOU/**</code>. This file sits in a <strong>chapter</strong> directory beside
 <code>.ts</code>/<code>.md</code> siblings, so it carries a <code>.qa.json</code>, and the edit made
-<code>source_hashes.lean</code> stale (<code>866e46508f42</code> -> <code>bcd1a46140fd</code>). Refreshed via
+<code>source_hashes.lean</code> stale (<a href="https://github.com/litlfred/qou/commit/866e46508f42"><code>866e46508f42</code></a> -> <a href="https://github.com/litlfred/qou/commit/bcd1a46140fd"><code>bcd1a46140fd</code></a>). Refreshed via
 <code>qa-sweep</code> in the same commit. Several of the 11 unread candidates in this bean
 are in chapter directories too — check for a sidecar before assuming the
 library exemption applies.</p>
@@ -1422,10 +1422,10 @@ structurally invisible to it).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carriers M2 and M10 of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>Round 57 Progress (PR litlfred/qou#8286)</h2>
+<p>Tracked under carriers M2 and M10 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Round 57 Progress (PR <a href="https://github.com/litlfred/qou/issues/8286">litlfred/qou#8286</a>)</h2>
 <ul>
-<li>Status updated to <code>in-progress</code> (<code>litlfred/qou#8286</code>, C1 <code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code>, C2 <code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code>).</li>
+<li>Status updated to <code>in-progress</code> (<a href="https://github.com/litlfred/qou/issues/8286"><code>litlfred/qou#8286</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/6c7a20f3289e7e0671ce65ef402e1a06fd77c443"><code>6c7a20f3289e7e0671ce65ef402e1a06fd77c443</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0"><code>dce9c51d4a6cd8f2253c078180b4b77a6f7c1ed0</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

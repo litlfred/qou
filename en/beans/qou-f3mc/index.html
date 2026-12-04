@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <code>qou-hqo3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-hqo3/">uses[] / forward-ref / dangling-ref structure</a> <a href="../qou-hqo3/"><code>qou-hqo3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T15:03:40Z">2026-09-06 15:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:35:25Z">2026-11-29 10:35 UTC</time></td></tr>
     </tbody></table>
@@ -1225,12 +1225,12 @@ details.bb-more > .bb-log-list {
 <code>s |>= t</code> (dominance) iff <code>d(s) &#x3C;= d(t)</code> (Bruhat, order-REVERSING -- see
 <code>QOU/BraidKnot/DominanceIsBruhat.lean</code>).  The STATEMENT is measured true, both directions,
 708062/708062 over every ordered pair of row-standard tableaux of every partition of n &#x3C;= 6
-(<code>computations/hecke/dipper_james_dominance_is_bruhat_probe.py</code>).</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/dipper_james_dominance_is_bruhat_probe.py"><code>computations/hecke/dipper_james_dominance_is_bruhat_probe.py</code></a>).</p>
 <p>The forward half's Lean proof is <code>sorry</code>.  Its proof route was believed unblocked once
-#6894 supplied the reflection Bruhat order.  It is not, and the reason is NOT on the
+<a href="https://github.com/litlfred/qou/issues/6894">#6894</a> supplied the reflection Bruhat order.  It is not, and the reason is NOT on the
 Coxeter side.</p>
 <h2>The measurement</h2>
-<p><code>computations/hecke/dipper_james_forward_step_probe.py</code> transcribes the source's inductive
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/dipper_james_forward_step_probe.py"><code>computations/hecke/dipper_james_forward_step_probe.py</code></a> transcribes the source's inductive
 step -- r = least differing row, a = least in row r of s but not of t, b = least in row r
 of t but not of s, v = t(a,b) -- and measures each clause separately.  At n = 6, over
 142314 ordered pairs with s |> t strictly:</p>
@@ -1292,7 +1292,7 @@ removes the selection problem entirely and is a much larger Mathlib gap.</li>
 <code>MurphyInductionMeasure.murphyLex</code>, whose inner axis is dominance-on-tabloids: 3.7 is what
 identifies that axis with Bruhat, which is the order Mathas' Corollary 3.8 -- the one 3.14's
 induction closes on -- actually speaks about.  The converse half is separately blocked on
-bean <code>qou-3k66</code> (<code>BruhatLe -> ReflLe</code>).</p>
+bean <a href="../qou-3k66/"><code>qou-3k66</code></a> (<code>BruhatLe -> ReflLe</code>).</p>
 <h2>UPDATE — one of the two obstructions is gone, and it is proved away</h2>
 <p>The <code>raw_rowstd</code> / <code>one_step</code> clauses (91.2 %) <strong>dissolve</strong>.  When the raw swap leaves a
 row unsorted, <code>d(v)</code> for the row-standard representative <code>v</code> is the DISTINGUISHED
@@ -1331,7 +1331,7 @@ rule has to be a statement about the count vectors, not about a distinguished la
 is also an argument for next-step (3) below -- the rank/count criterion -- over (1).</p>
 <h2>UPDATE 2 — the transposition induction is the WRONG ROUTE, and the CONVERSE half is unblocked</h2>
 <p>The negative above ("no rule that names a label can be right") points somewhere specific.
-Measured in <code>computations/hecke/dipper_james_rank_criterion_probe.py</code>, n &#x3C;= 6.</p>
+Measured in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/dipper_james_rank_criterion_probe.py"><code>computations/hecke/dipper_james_rank_criterion_probe.py</code></a>, n &#x3C;= 6.</p>
 <p>Write <code>rank(u,i,m) = #{x &#x3C; i : u(x) &#x3C; m}</code> and let <code>N_i = mu_0 + ... + mu_i</code> be the ROW
 BOUNDARIES.  All four hold at every n:</p>
 <pre><code>s |>= t   iff   rank inequality at the BOUNDARIES N_i        708062/708062
@@ -1352,15 +1352,15 @@ block, so its rank function is fixed by interpolation).</p>
 <h3>Consequences</h3>
 <ol>
 <li>
-<p><strong>The CONVERSE half no longer needs bean <code>qou-3k66</code>.</strong></p>
+<p><strong>The CONVERSE half no longer needs bean <a href="../qou-3k66/"><code>qou-3k66</code></a>.</strong></p>
 <pre><code>d(s) &#x3C;= d(t)  ->  full rank        (EASY Ehresmann: a subword can only raise the
                                     rank matrix -- an induction on deletions, from
                                     the subword DEFINITION, no reflection order)
               ->  boundary rank    (specialisation)
               ->  s |>= t          (the identity above)
 </code></pre>
-<p><code>bruhatLe_to_dominance</code>'s docstring still names <code>qou-3k66</code>; that is the OLD route, kept
-until this one is built.  <code>qou-3k66</code> remains open and is still wanted elsewhere, but 3.7
+<p><code>bruhatLe_to_dominance</code>'s docstring still names <a href="../qou-3k66/"><code>qou-3k66</code></a>; that is the OLD route, kept
+until this one is built.  <a href="../qou-3k66/"><code>qou-3k66</code></a> remains open and is still wanted elsewhere, but 3.7
 is no longer a reason to prioritise it.</p>
 </li>
 <li>
@@ -1436,7 +1436,7 @@ elementary and both deliberately deferred so far:</p>
 row-superstandard boundary fact.  <code>rankAt</code> was deliberately stated against the row
 pattern so this stayed optional; it is now needed.</p>
 <p>Then: <code>d(s) &#x3C;= d(t)</code> -> <code>rk_le_of_bruhatLe</code> -> specialise to the row cuts -> (ii) -> (i) ->
-<code>domRel_iff_rankAt</code> -> <code>s |>= t</code>.  No <code>qou-3k66</code>.</p>
+<code>domRel_iff_rankAt</code> -> <code>s |>= t</code>.  No <a href="../qou-3k66/"><code>qou-3k66</code></a>.</p>
 <h3>Remaining after that</h3>
 <p>(c) the interpolation bridge (boundary => full, for minimal coset reps) and (d) the HARD
 direction of Ehresmann, which together close the FORWARD half.  (d) is the only
@@ -1462,8 +1462,8 @@ row-superstandard, so a label sits in row &#x3C;= i exactly when it is below
 <code>toFinSucc</code>.  Plus <code>rk_eq_card</code> in <code>BruhatRankCriterion</code> to move between the sum-of-
 indicators and cardinality forms.</li>
 </ul>
-<p><strong><code>qou-3k66</code> was never needed for this.</strong>  It stays open on its own merits, but 3.7 is no
-longer a reason to prioritise it, and #6894's "what a consumer citing Mathas' Prop 3.7 needs
+<p><strong><a href="../qou-3k66/"><code>qou-3k66</code></a> was never needed for this.</strong>  It stays open on its own merits, but 3.7 is no
+longer a reason to prioritise it, and <a href="https://github.com/litlfred/qou/issues/6894">#6894</a>'s "what a consumer citing Mathas' Prop 3.7 needs
 for an <code>↔</code>" is not true of this consumer.  I told them the opposite twice today and have
 corrected it on that PR.</p>
 <p><strong>An observation worth recording, not an oversight:</strong> the row-standardness hypotheses
@@ -1592,7 +1592,7 @@ bruhatLe_of_rk_le        the named gap (sorry + Bjorner-Brenti citation)
 (a) (b) (c)    all done
 (d)            the one Mathlib-scale piece
 </code></pre>
-<h2>2026-11-29 — closed after merge of #10289 (Stability drain check)</h2>
+<h2>2026-11-29 — closed after merge of <a href="https://github.com/litlfred/qou/issues/10289">#10289</a> (Stability drain check)</h2>
 <p>Mathas37TranspositionSelectionRule.lean has dominance_to_bruhatLe_repaired; UPDATE 8's sorryAx note is now outdated. File lives in HeckeTemperleyLieb/, not BraidKnot/. Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

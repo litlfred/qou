@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T22:56:19Z">2026-09-12 22:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1230,10 +1230,10 @@ SAME complementary-slackness argument the Pass-2 sign gate used —</p>
 slackness ... this is the categorically correct outcome"</p>
 </blockquote>
 <p>That argument is <strong>refuted sorry-free</strong> in
-<code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (PR #7251; see bean
-<code>qou-21oc</code> for the four mismatches and the scope-(b) invariant). So the zeroing
+<code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (<a href="https://github.com/litlfred/qou/pull/7251">PR #7251</a>; see bean
+<a href="../qou-21oc/"><code>qou-21oc</code></a> for the four mismatches and the scope-(b) invariant). So the zeroing
 has no derivation behind it and is now an <strong>asserted modelling choice</strong>.</p>
-<h2>Why it was NOT changed in #7253</h2>
+<h2>Why it was NOT changed in <a href="https://github.com/litlfred/qou/issues/7253">#7253</a></h2>
 <p>Two reasons, both deliberate:</p>
 <ol>
 <li><strong>There is no derived replacement rule.</strong> The tier is a Perron-Frobenius
@@ -1243,7 +1243,7 @@ number by selection, which AGENTS.md §"NO FITTING" forbids.</li>
 <li><strong>It is unreachable on every default run.</strong> <code>k_exact</code> defaults to <code>k_max</code>
 (<code>K_PARTITION_MAX = 11</code>), which empties the window: measured 0 partitions at
 the default against 169 at <code>k_exact = 4</code>, 164 at 5, 155 at 6 (finding 6 of
-<code>qou-sv7h</code>, re-confirmed). So the choice is latent on the production path.</li>
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a>, re-confirmed). So the choice is latent on the production path.</li>
 </ol>
 <p>Marked asserted-not-derived at the code site, with a banner saying plainly that
 the fallback tier contributes exactly zero at every <code>k</code> in <code>(k_exact, k_max]</code>
@@ -1253,12 +1253,12 @@ partitions are negligible.</p>
 <p>A derived rule for the tier's contribution, or a measurement showing the tier is
 genuinely negligible at some <code>k_exact &#x3C; k_max</code> a caller actually uses. Note the
 second is weaker: it would justify the number, not the reasoning.</p>
-<p>Related: <code>qou-px38</code> (the jet variant, same disproved argument, also unchanged),
-<code>qou-sv7h</code> (the tier's unreachability), <code>qou-21oc</code> (the gate drop itself).</p>
+<p>Related: <a href="../qou-px38/"><code>qou-px38</code></a> (the jet variant, same disproved argument, also unchanged),
+<a href="../qou-sv7h/"><code>qou-sv7h</code></a> (the tier's unreachability), <a href="../qou-21oc/"><code>qou-21oc</code></a> (the gate drop itself).</p>
 <h2>Progress 2026-11-17 (lane-e925)</h2>
-<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened PR #8321 (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean</code>, <code>CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean</code>, <code>SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean</code>) and verified at 50 dps in <code>computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py</code> (<code>computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8321">PR #8321</a> (<code>ready: cde173d67efbd687c4f51cce6847a870b6c300f4</code>).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8319, #8321, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8319">#8319</a>, <a href="https://github.com/litlfred/qou/issues/8321">#8321</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

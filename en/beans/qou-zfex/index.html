@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T23:31:03Z">2026-08-08 23:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:21:01Z">2026-11-28 19:21 UTC</time></td></tr>
     </tbody></table>
@@ -1228,14 +1228,14 @@ and verified exit 0:</p>
 <ol>
 <li>
 <p><code>multiterm_cost_deuteron_psd_gate_probe.py</code> — <code>ModuleNotFoundError: _precision</code>. It does <code>sys.path.insert(HERE)</code> but <code>_precision</code> moved to
-<code>computations/substrate/</code>; the file was missing the <code>import _path_bridge</code>
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a>; the file was missing the <code>import _path_bridge</code>
 line that every working consumer has (cf. <code>binding_link_volumes.py:39</code>).
 FIX: added the bridge import.</p>
 </li>
 <li>
-<p><code>phase5/phase2_proton_m_e_hecke_diagnostic.py</code> — "missing input:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase5/phase2_proton_m_e_hecke_diagnostic.py"><code>phase5/phase2_proton_m_e_hecke_diagnostic.py</code></a> — "missing input:
 .../phase5/mass-formula-6term-mpfr-50dps.witness.json", on a file that
-EXISTS at <code>computations/mass-formula-6term-mpfr-50dps.witness.json</code>. It used
+EXISTS at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass-formula-6term-mpfr-50dps.witness.json"><code>computations/mass-formula-6term-mpfr-50dps.witness.json</code></a>. It used
 the pre-refactor <code>ASSEMBLY_DIR / "&#x3C;name>"</code> join, which looks only beside the
 script. <code>_path_bridge.witness_path()</code> exists precisely to replace that idiom
 (its own docstring says so) and <code>derive_m_p_hecke_path_a.py:95</code> already uses
@@ -1273,7 +1273,7 @@ over ATOMS up to ¹²C, whose own comment says "p(3A) cost grows fast". It runs 
 100 % CPU throughout, so it is computing, not hung.</p>
 <h2>Why only 76 of 101</h2>
 <p>Not a global budget — <code>witness_regen_wave.py</code> has none. The last four records are
-alphabetical in <code>computations/probes/</code> ending at <code>graded_hecke_energy_probe.py</code>,
+alphabetical in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> ending at <code>graded_hecke_energy_probe.py</code>,
 so the run was cut mid-list around <code>probes/h*</code> and <code>finishedAt</code> was written by a
 cleanup path. Cause not established; the four 900 s timeouts consumed 60 of the
 88 minutes, which is what left so much of the list unreached.</p>
@@ -1288,9 +1288,9 @@ cleanup path. Cause not established; the four 900 s timeouts consumed 60 of the
 <p>Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-28T19:00Z — claimed (Stability drain, session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a>)</h2>
 <h2>2026-11-28 — re-measured on main 8841f89 (session_01Qmmkt91SEt3Ws59KCeuxmR); claim released</h2>
-<p>timeout 300 each: he3_tritium_cosh_asymmetry_diagnosis completes (exit 0, 4 s, 2/2 pass). _habiro_coefficient_extract and extend_even_a_mirror_pair_test are long-compute (exit 124, no traceback, still writing). mass_at_3A_proper was a crash, not a timeout (TypeError: unsupported format string passed to mpf.<strong>format</strong> at its prints); PR #10125 fixes the display sites; after the fix it is long-compute (D/T/3He rows print, rest goes to the p(3A) sweep). No numbers moved (22 habiro witnesses + he3-tritium regenerated identically in numeric fields, reverted).
+<p>timeout 300 each: he3_tritium_cosh_asymmetry_diagnosis completes (exit 0, 4 s, 2/2 pass). _habiro_coefficient_extract and extend_even_a_mirror_pair_test are long-compute (exit 124, no traceback, still writing). mass_at_3A_proper was a crash, not a timeout (TypeError: unsupported format string passed to mpf.<strong>format</strong> at its prints); <a href="https://github.com/litlfred/qou/pull/10125">PR #10125</a> fixes the display sites; after the fix it is long-compute (D/T/3He rows print, rest goes to the p(3A) sweep). No numbers moved (22 habiro witnesses + he3-tritium regenerated identically in numeric fields, reverted).
 Still open: re-run the 25 producers the wave never reached; run the three long ones with a longer budget; audit mpf(repr( sites; mass_at_3A_proper still has --E0 type=float and float(M_P_MEV_VALIDATION) inside M_total (float64 in compute).</p>
-<h2>2026-11-28 — mass_at_3A_proper crash fix merged in PR #10125; remaining items above stay open.</h2>
+<h2>2026-11-28 — mass_at_3A_proper crash fix merged in <a href="https://github.com/litlfred/qou/pull/10125">PR #10125</a>; remaining items above stay open.</h2>
 
 
 </section>

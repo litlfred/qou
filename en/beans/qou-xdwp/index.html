@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Two of the four parse-failures from the sibling sweep (<code>qou-e7xv</code>). Both are
+<p>Two of the four parse-failures from the sibling sweep (<a href="../qou-e7xv/"><code>qou-e7xv</code></a>). Both are
 now much closer, and both stop at something structural rather than syntactic.</p>
 <pre><code>categorical-transfer-matrix.lean   13 errors -> 3
 vertex-operator.lean                7 errors -> 1
@@ -1239,7 +1239,7 @@ itself, three lines up. Now <code>-q_inv_param</code>.</li>
 </ol>
 <h2>Still open — architectural, one each</h2>
 <p><strong><code>vertex-operator.lean</code>, 1 error: <code>ReebBundle</code> is not in scope.</strong>
-It is declared in <code>mass-theory/reeb-bundle.lean</code> — ANOTHER CONTENT-BLOCK
+It is declared in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/reeb-bundle.lean"><code>mass-theory/reeb-bundle.lean</code></a> — ANOTHER CONTENT-BLOCK
 SIBLING, which this file structurally cannot import: siblings live outside
 the Lake globs (<code>globs = ["QOU", "QOU.+"]</code>, <code>srcDir = "."</code>), so there is no
 module path to them. Options: promote <code>ReebBundle</code> into the Lake library
@@ -1255,22 +1255,22 @@ be a concrete type).</p>
 <code>axiom transfer_matrix_level_independence</code>, and
 <code>prop:transfer-matrix-level-independence</code> is one of the FOUR provable-kind
 blocks whose Lean is a bare <code>axiom</code> (found earlier this session by
-<code>scripts/provable-block-axiom-audit.ts</code>). So this file wants the axiom
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/provable-block-axiom-audit.ts"><code>scripts/provable-block-axiom-audit.ts</code></a>). So this file wants the axiom
 question settled at the same time, not two passes.</p>
 <p>No <code>sorry</code> was added anywhere (§Zero-sorry default).</p>
 <h2>🛠 RECOVERED 2026-09-26 — the note below was orphaned in a DUPLICATE file for 13 days</h2>
-<p>Everything from here to the end of this bean was written on 2026-09-13 by commit <code>e70d947d7c</code> ("close(cscb, qou-e7xv, qou-xdwp)") and landed in a SECOND file claiming this same id — <code>qou-xdwp--…-arch.md</code>, with <strong>no front matter at all</strong>, so it was a headless body fragment rather than a bean. The <em>status</em> change reached this file (it is <code>completed</code>); only the <em>body</em> went astray. <code>beans list</code> deduplicates by id, so the note was invisible there, and <code>check-beans.sh</code> reported it only as a duplicate id.</p>
-<p>It is reunited here verbatim and the fragment file is deleted. Recovered while migrating <code>.beans/</code> → <code>beans/defs/</code> (bean <code>qou-utbr</code>).</p>
+<p>Everything from here to the end of this bean was written on 2026-09-13 by commit <a href="https://github.com/litlfred/qou/commit/e70d947d7c"><code>e70d947d7c</code></a> ("close(cscb, <a href="../qou-e7xv/">qou-e7xv</a>, <a href="./">qou-xdwp</a>)") and landed in a SECOND file claiming this same id — <code>qou-xdwp--…-arch.md</code>, with <strong>no front matter at all</strong>, so it was a headless body fragment rather than a bean. The <em>status</em> change reached this file (it is <code>completed</code>); only the <em>body</em> went astray. <code>beans list</code> deduplicates by id, so the note was invisible there, and <code>check-beans.sh</code> reported it only as a duplicate id.</p>
+<p>It is reunited here verbatim and the fragment file is deleted. Recovered while migrating <code>.beans/</code> → <code>beans/defs/</code> (bean <a href="../qou-utbr/"><code>qou-utbr</code></a>).</p>
 <p><strong>My own part in this, recorded because it made things worse before it made them better:</strong> the 2026-09-26 status-vocabulary pass in this branch saw the fragment as a bean with status <code>''</code> and SYNTHESISED front matter onto it — <code>title: ""</code>, <code>status: todo</code>, <code>created_at: 2026-09-26T09:57:34Z</code>. That turned a headless fragment into a valid-looking live todo with an empty title which then SHADOWED this bean, because <code>beans update qou-xdwp</code> resolves the id to that file. The body below is therefore taken from <code>origin/main</code>, not from the working tree, so none of that fabricated front matter is carried over.</p>
 <hr>
-<h2>🟩 BOTH architectural blockers are resolved — verified at the files (2026-09-13, bean qou-g5sp)</h2>
+<h2>🟩 BOTH architectural blockers are resolved — verified at the files (2026-09-13, bean <a href="../qou-g5sp/">qou-g5sp</a>)</h2>
 <p>Both files compile: <code>vertex-operator.lean</code> and <code>categorical-transfer-matrix.lean</code>
-are <code>exit 0</code>, 0 errors in the 938-target content sweep on <code>main</code> <code>16ccc3f7e2</code>
+are <code>exit 0</code>, 0 errors in the 938-target content sweep on <code>main</code> <a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a>
 (<a href="../docs/audits/2026-09-13-every-content-sibling-compiles-zero-red.md"><code>2026-09-13-every-content-sibling-compiles-zero-red.md</code></a>).</p>
 <p><strong>But this bean is explicit that a compile fix is not what it was tracking</strong> —
 it separates its four mechanical fixes from "still open — architectural, one
 each". So the compile result alone would not close it. Both architectural items
-were checked <strong>in the source</strong>, not taken from <code>qou-e7xv</code>'s account of having
+were checked <strong>in the source</strong>, not taken from <a href="../qou-e7xv/"><code>qou-e7xv</code></a>'s account of having
 fixed them; AGENTS.md: <em>"a sibling's bean is not a primary source either."</em></p>
 <p><strong><code>vertex-operator.lean</code> — "<code>ReebBundle</code> is not in scope", declared in another
 content-block sibling this file structurally cannot import.</strong> Resolved by the

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <code>qou-0cyu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0cyu/">PROGRAMME: prove the remaining TL/Hecke chain in Lean -- four Mathlib gaps, one Mathlib ASSET (Artin-Wedderburn exists)</a> <a href="../qou-0cyu/"><code>qou-0cyu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T16:48:48Z">2026-08-09 16:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:33Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Branch: claude/anchor-followups-2026-08-08. Blocks the honesty of qou-u2jg T5.
+<p>Branch: claude/anchor-followups-2026-08-08. Blocks the honesty of <a href="../qou-u2jg/">qou-u2jg</a> T5.
 Parent result: QOU/QBeta/TemperleyLiebTower.lean, section Propagation.</p>
 <h2>THE GAP, stated exactly</h2>
 <p><code>vanishing_step</code> / <code>vanishing_all_levels</code> derive the >= 3-row weight vanishing at
@@ -1304,11 +1304,11 @@ transfer.</p>
 <p>Items 1 and 2 are in MY territory. Item 3 touches the trace layer, also mine.
 Item 4 may touch the Hecke layer -- the sibling owns QOU/Hecke/** and
 QOU/Machinery/MarkovTraceH4* (see docs/coordination/hecke-tower-and-trace-parameter.md
-and litlfred/qou#4857). Coordinate before writing there.</p>
+and <a href="https://github.com/litlfred/qou/issues/4857">litlfred/qou#4857</a>). Coordinate before writing there.</p>
 <h2>DEFINITION OF DONE</h2>
 <p><code>vanishing_step</code> and <code>vanishing_all_levels</code> take no unproved combinatorial
 hypothesis, and the >= 3-row vanishing at all n >= 3 rests only on the n = 3
-pinning plus proved facts. Until then, qou-u2jg's claim that "Wenzl is a
+pinning plus proved facts. Until then, <a href="../qou-u2jg/">qou-u2jg</a>'s claim that "Wenzl is a
 corollary, not a citation" is true of the ARGUMENT and not yet of the LEAN.
 Say it that way in any exposition.</p>
 <h2>UPDATE -- ITEM 1 DONE. The Young-diagram fact is PROVED.</h2>
@@ -1361,12 +1361,12 @@ the abstract <code>covers</code> sum. STILL the largest of the four.
 [ ] 4. Discharge hnn from positivity of the Markov trace. May touch the
 sibling's territory -- coordinate first, see
 docs/coordination/hecke-tower-and-trace-parameter.md.</p>
-<p>Until 2-4 land, qou-u2jg's "Wenzl is a corollary, not a citation" remains true
+<p>Until 2-4 land, <a href="../qou-u2jg/">qou-u2jg</a>'s "Wenzl is a corollary, not a citation" remains true
 of the ARGUMENT and not yet of the LEAN.</p>
 <h2>ALSO CONFIRMED WHILE HERE: the orphan diagnosis was right</h2>
 <p>The lakefile has <code>[[lean_lib]] name = "QOU"</code> with srcDir = "." and NO <code>globs</code>
 field, so the default <code>globs = [.one "QOU"]</code> applies: only QOU.lean's import
-closure is built. #4857's PR body describes a widened glob <code>["QOU", "QOU.+"]</code>,
+closure is built. <a href="https://github.com/litlfred/qou/issues/4857">#4857</a>'s PR body describes a widened glob <code>["QOU", "QOU.+"]</code>,
 which is NOT present on this branch's lakefile -- so on main today, a module not
 imported from QOU.lean is genuinely never compiled. If their glob change merges
 the problem disappears; importing explicitly is correct and harmless either way.</p>
@@ -1442,7 +1442,7 @@ unfolding lemmas are needed.</p>
 hnn      TemperleyLiebTower.yw_nonneg             (item 4)
 hdom     TemperleyLiebTower.dominates_of_branching applied to yw_branching
 (item 3)
-base     TemperleyLiebTower.conventionD_kills_antisymmetriser  (qou-u2jg)</p>
+base     TemperleyLiebTower.conventionD_kills_antisymmetriser  (<a href="../qou-u2jg/">qou-u2jg</a>)</p>
 <h3>WHAT IS STILL NOT DONE -- do not overstate this</h3>
 <p>threeRow_vanishing_all_levels is stated FOR AN ARBITRARY weight function y
 satisfying the four hypotheses. Wiring the framework's ACTUAL y_lambda into it
@@ -1479,7 +1479,7 @@ what conventionD_kills_antisymmetriser gives</p>
 the framework's y_lambda IS the Wedderburn weight of the Markov trace, i.e.
 tr_M = sum_lambda y_lambda chi_lambda. That is a statement about CHARACTERS and
 the WEDDERBURN DECOMPOSITION -- representation theory this module deliberately
-does not carry, and which the Hecke-instance layer (QOU.Hecke, PR #4857) is
+does not carry, and which the Hecke-instance layer (QOU.Hecke, <a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a>) is
 building. The seam is recorded in
 docs/coordination/hecke-tower-and-trace-parameter.md.</p>
 <p>WHY THE RESULT IS STILL NON-VACUOUS, and this matters: nothing here DEFINES y to
@@ -1501,15 +1501,15 @@ remaining half is the same indexing question as the boundary above
 [x] 5. NEW -- base collapsed to one scalar (threeRow_vanishing_of_pinning)
 [ ] 6. BLOCKED ON THE HECKE LAYER: identify y with the Wedderburn weights, so
 the chain becomes one theorem about the framework's own y_lambda rather
-than about an arbitrary y. Coordinate with PR #4857; do not build a
+than about an arbitrary y. Coordinate with <a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a>; do not build a
 second Wedderburn apparatus here.</p>
 <p>Exposition wording, unchanged and still required: "Wenzl is a corollary, not a
 citation" is true of the ARGUMENT and of every individual step, and is NOT yet
 true of a single Lean term about the framework's weights.</p>
 <hr>
 <h2>2026-09-08 — NOT closeable: item 6 of this bean's own checklist is open. Read for the completion-candidate queue.</h2>
-<p><code>scripts/bean-completion-candidates.py</code> flags this bean on <code>4c62d30af32</code>,
-<em>"lean: close qou-7gei <strong>item 2</strong> — all four propagation hypotheses discharged"</em>.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> flags this bean on <a href="https://github.com/litlfred/qou/commit/4c62d30af32"><code>4c62d30af32</code></a>,
+<em>"lean: close <a href="./">qou-7gei</a> <strong>item 2</strong> — all four propagation hypotheses discharged"</em>.
 That is cause 1 in the tool's own taxonomy (partial completion), and the bean's
 own STATUS block confirms it:</p>
 <pre><code>[x] 1 exists_threeRow_corner
@@ -1522,17 +1522,17 @@ own STATUS block confirms it:</p>
 <p>Item 6 — identifying <code>y</code> with the Wedderburn weights so the chain becomes one
 theorem about the framework's own <code>y_λ</code> rather than about an arbitrary <code>y</code> —
 requires representation theory this module deliberately does not carry, and is
-being built in the Hecke-instance layer (PR #4857). The seam is recorded in
-<code>docs/coordination/hecke-tower-and-trace-parameter.md</code>.</p>
+being built in the Hecke-instance layer (<a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a>). The seam is recorded in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/hecke-tower-and-trace-parameter.md"><code>docs/coordination/hecke-tower-and-trace-parameter.md</code></a>.</p>
 <p><strong>Do not close and do not re-attack item 6 here.</strong> The bean's own instruction is
-<em>"Coordinate with PR #4857; do not build a second Wedderburn apparatus here."</em>
+<em>"Coordinate with <a href="https://github.com/litlfred/qou/pull/4857">PR #4857</a>; do not build a second Wedderburn apparatus here."</em>
 It also records a rejected shortcut worth keeping visible: defining <code>y</code> as <em>"yw
 on two-row shapes, 0 on ≥3-row shapes"</em> would make the base case hold <strong>by
 definition</strong> rather than by the pinning — vacuous, and exactly what the
 vacuity-audit skill exists to catch.</p>
-<h3>Progress Update (Round 67 — PR litlfred/qou#8346)</h3>
+<h3>Progress Update (Round 67 — PR <a href="https://github.com/litlfred/qou/issues/8346">litlfred/qou#8346</a>)</h3>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<a href="https://github.com/litlfred/qou/commit/2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13"><code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code></a>)</li>
 <li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits)</li>
 <li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py</code> &#x26; <code>computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json</code> (<code>COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d</code>, <code>scriptHash = fc06654c2e67</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
 </ul>

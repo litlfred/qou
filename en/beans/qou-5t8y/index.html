@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T14:46:06Z">2026-08-23 14:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:39Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured (PR #5550, 2026-08-23)</h2>
+<h2>Measured (<a href="https://github.com/litlfred/qou/pull/5550">PR #5550</a>, 2026-08-23)</h2>
 <p>Over every committed <code>computations/**/*.witness.json</code>:</p>
 <table>
 <thead>
@@ -1259,13 +1259,13 @@ auto-selects by the <em>running script's</em> filename stem, so the fix has to
 re-key the manifest on the <strong>producer filename</strong>, not the witness stem.
 Today the two coincide only because the lookup demands it.</li>
 </ol>
-<h2>Relation to the other two blind spots (both fixed in #5550)</h2>
+<h2>Relation to the other two blind spots (both fixed in <a href="https://github.com/litlfred/qou/issues/5550">#5550</a>)</h2>
 <ol>
 <li><code>_producer_stem</code> was root-only ⇒ 700 live witnesses invisible. Fixed;
 <code>ideal_muon</code> 3 → 111.</li>
 <li><code>build()</code> stamps only when already manifest-declared, and the manifest is
 built from serialized q₀ ⇒ a self-reinforcing loop. Fixed producer-side for
-the three witnesses of <code>qou-khmj</code>.</li>
+the three witnesses of <a href="../qou-khmj/"><code>qou-khmj</code></a>.</li>
 <li><strong>This one.</strong> Independent of both, and the reason those three still do not
 appear in the manifest even though they now stamp correctly.</li>
 </ol>
@@ -1274,11 +1274,11 @@ appear in the manifest even though they now stamp correctly.</li>
 directive 2026-08-07). So a suffixed producer that wants proton is correct by
 accident; one that wants muon is silently given proton <strong>and cannot be listed
 as muon at all</strong>. Same shape as blind spot 1, which hid 108 such producers.</p>
-<h2>Round 56 Implementation (PR #8333)</h2>
+<h2>Round 56 Implementation (<a href="https://github.com/litlfred/qou/pull/8333">PR #8333</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
+<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/e33bff7d43b72a19e618441a16ae41a21af05e0e"><code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code></a>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

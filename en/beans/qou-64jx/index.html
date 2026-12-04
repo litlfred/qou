@@ -1264,7 +1264,7 @@ transient — and its amplitude is branch-dependent:</p>
 </code></pre>
 <p>A pair of singularities at <code>+/- xi</code> (equal modulus) would produce exactly this.
 But that antipodal structure is what step 3 already classified as <strong>two-step
-decoupling of the recurrence, not Stokes sectors</strong> (PR #4656). So this is the
+decoupling of the recurrence, not Stokes sectors</strong> (<a href="https://github.com/litlfred/qou/pull/4656">PR #4656</a>). So this is the
 same phenomenon reappearing inside step 2's estimator.</p>
 <p><strong>Correction to the handover.</strong> It recorded the <code>3.7e-4</code> as having "appeared in
 three independent estimators" and treated that as corroboration of a real new
@@ -1272,11 +1272,11 @@ feature. The three appearances are real but <strong>not independent</strong> —
 same two-step decoupling seen through three estimators that all sample parity.
 So the scale was never independent evidence for two sectors, and identifying it
 does <strong>not</strong> advance the multipliers. The theta-normalised canonical solutions
-(<code>qou-wgnx</code>) remain the genuine route.</p>
+(<a href="../qou-wgnx/"><code>qou-wgnx</code></a>) remain the genuine route.</p>
 <p><strong>Artifacts.</strong></p>
 <ul>
-<li>probe: <code>computations/qbeta/c3_w2_c1_parity_artifact.py</code></li>
-<li>witness: <code>computations/qbeta/c3-w2-c1-parity-artifact.witness.json</code></li>
+<li>probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3_w2_c1_parity_artifact.py"><code>computations/qbeta/c3_w2_c1_parity_artifact.py</code></a></li>
+<li>witness: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/c3-w2-c1-parity-artifact.witness.json"><code>computations/qbeta/c3-w2-c1-parity-artifact.witness.json</code></a></li>
 <li>Lean: <code>QOU/QBeta/ParityModulatedRatio.lean</code> — the mechanism, sorry-free. For
 <code>parityGeom γ α β m = γ^m * (α if Even m else β)</code>, the two-step ratio is
 <code>γ^2</code> identically (branch datum cancels, no hypothesis relating α and β),

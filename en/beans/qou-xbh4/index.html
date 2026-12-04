@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T16:38:15Z">2026-08-21 16:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:34Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by <code>/prepare-merge-auto</code> on PR #5342 (2026-08-21). <strong>Not that branch's
+<p>Found by <code>/prepare-merge-auto</code> on <a href="https://github.com/litlfred/qou/pull/5342">PR #5342</a> (2026-08-21). <strong>Not that branch's
 defect</strong> — inherited from <code>main</code>, and blocking two gates there right now.</p>
 <h2>The offender</h2>
-<p><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py#L166"><code>computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166</code></a></p>
 <pre><code>VOL_6_1 = mp.mpf("3.163963228883143983991757529167384812325703962")
 </code></pre>
 <p>46 significant digits, built at <strong>module scope</strong>, while <code>mp.dps</code> is still
 mpmath's default 15. The literal is parsed and rounded to 53 bits before any
 <code>set_compute_dps()</code> runs, so the constant is already wrong when it is built —
-the digits past ~15 are decoration. Landed by <code>ae1d692cc6</code>.</p>
+the digits past ~15 are decoration. Landed by <a href="https://github.com/litlfred/qou/commit/ae1d692cc6"><code>ae1d692cc6</code></a>.</p>
 <h2>Two gates, one defect</h2>
 <pre><code>import-time dps ratchet    computations/mpf_import_time_dps_audit.py
 module-const precision     computations/module_const_precision_audit.py
 </code></pre>
 <p>Both go red on this single line, which is why they moved together and why the
-count looks like two problems. <code>scripts/precision-gates.sh</code> therefore <strong>exits 1
+count looks like two problems. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> therefore <strong>exits 1
 on <code>main</code></strong> independently of any branch — verified: the file is present on
-<code>origin/main</code>, PR #5342 does not touch it, and #5342 touches neither gate's
+<code>origin/main</code>, <a href="https://github.com/litlfred/qou/pull/5342">PR #5342</a> does not touch it, and <a href="https://github.com/litlfred/qou/issues/5342">#5342</a> touches neither gate's
 implementing script.</p>
 <h2>Fix</h2>
 <p>At the producer, per the standing rule — never by widening a baseline. Either
@@ -1251,12 +1251,12 @@ def vol_6_1(): return mp.mpf("3.16396322888314398399175752916738481232570396")
 </code></pre>
 <p>Option B is preferable if anything imports this module before raising dps.</p>
 <h2>Ownership note — why this bean exists</h2>
-<p>The prepare-merge agent reported both of #5342's inherited offenders as
+<p>The prepare-merge agent reported both of <a href="https://github.com/litlfred/qou/issues/5342">#5342</a>'s inherited offenders as
 "already having owners" and filed nothing. Checked, and that is too generous:</p>
 <ul>
-<li><strong><code>qou-6ort</code></strong> is the <em>extraction</em> arc — getting the 6₁ kappa series out of
+<li><strong><a href="../qou-6ort/"><code>qou-6ort</code></a></strong> is the <em>extraction</em> arc — getting the 6₁ kappa series out of
 <code>ki6c.pdf</code>. It created this file; it is not about this defect.</li>
-<li><strong><code>qou-j6gb</code></strong> is the <em>gate-wiring</em> bean for <code>mpf_import_time_dps_audit</code>, and
+<li><strong><a href="../qou-j6gb/"><code>qou-j6gb</code></a></strong> is the <em>gate-wiring</em> bean for <code>mpf_import_time_dps_audit</code>, and
 its finding is the 288-item historical backlog. This is a <strong>new arrival on
 top of</strong> that backlog, which is exactly what a ratchet is supposed to
 surface separately — folding it into the backlog bean is how a ratchet's
@@ -1265,7 +1265,7 @@ signal gets absorbed.</li>
 <p>Neither names this line. A defect adjacent to two beans is not a defect that
 has an owner.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8391, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8391">#8391</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Verified on origin/main (8ec51e68547): computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py calls set_compute_dps() before VOL_6_1; both mpf_import_time_dps_audit.py (proven lossy = 0) and module_const_precision_audit.py (LOSSY = 0) exit 0.</p>
 
 

@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <p>Measured today: <strong>452 -> 13 occurrences, 61 files -> 6 (1 live)</strong>. The
 description above is 12 days out of date. Disposition of the 13 survivors:</p>
 <ul>
-<li><strong>12 are in <code>computations/_deprecated/</code></strong> — dead code. Re-running those
+<li><strong>12 are in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a></strong> — dead code. Re-running those
 producers buys nothing.</li>
 <li><strong>1 'live' hit is a meta-artifact</strong>: <code>hardcoded-literal-audit.witness.json</code>
 QUOTING a padded literal it found. That literal now survives only inside a
@@ -1242,7 +1242,7 @@ fmt(sum(exact_k * mpf(f64)))  padding ratchet: BLIND
 </code></pre>
 <p>One exact factor launders a float64 past the value-level detector while the
 result still carries ~16 good digits. New advisory gate
-<code>computations/mpf_mixed_arithmetic_audit.py</code>, wired into precision-gates.sh:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/mpf_mixed_arithmetic_audit.py"><code>computations/mpf_mixed_arithmetic_audit.py</code></a>, wired into precision-gates.sh:
 float64 <strong>taint</strong> reaching a high-precision <strong>sink</strong> (<code>fmt</code>/<code>_fmt</code>, or
 <code>mp.nstr(x, n)</code> with n > 17).</p>
 <p><strong>I got the invariant wrong first.</strong> Written as 'is a binop mixing mpf with
@@ -1264,7 +1264,7 @@ canonical trace.</p>
 their producers. They sit in other arcs' files (qbeta, phase5, rho_k), so I did
 not touch them from this branch. Gate is ADVISORY until those verdicts land;
 flip to blocking then. Baseline can only shrink, never grow.</p>
-<h2>Source-level: q0 spelled as a BARE PYTHON FLOAT (found 2026-08-24, qou-1c4y)</h2>
+<h2>Source-level: q0 spelled as a BARE PYTHON FLOAT (found 2026-08-24, <a href="../qou-1c4y/">qou-1c4y</a>)</h2>
 <p>The <code>mpf(&#x3C;float>)</code> detector this bean describes would not catch these -- there
 is no <code>mpf</code> call. The 50-digit q0 is written as a bare Python float literal, so
 it truncates to ~17 significant digits at parse time, before any mpmath sees it:</p>
@@ -1278,14 +1278,14 @@ computations/probes/rho_f_categorical_probe.py:128
 as a high-precision constant, and Python silently keeps 17. The second is at
 least honest about being short.</p>
 <p>Both are the string form elsewhere in the corpus (<code>Q0 = "1.1099…"</code> then
-<code>mp.mpf(Q0)</code>), so the fix is the same shape as the qou-1c4y source tranche:
+<code>mp.mpf(Q0)</code>), so the fix is the same shape as the <a href="../qou-1c4y/">qou-1c4y</a> source tranche:
 resolve through <code>q_parameter.Q_50_DIGIT_STR</code> and construct the mpf from the
 string.</p>
 <p>Worth adding to the detector: a decimal literal with >17 significant digits
 that is NOT inside quotes is always a defect -- the digits it displays cannot
 survive the parse, so the source is asserting a precision it does not have.</p>
 <h2>Summary of Changes</h2>
-<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: bdba6f731e "both halves resolved"; follow-up is qou-qrsp; previously stalled (last activity 2026-09-15); 4 main commits</p>
+<p>Closed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: bdba6f731e "both halves resolved"; follow-up is <a href="../qou-qrsp/">qou-qrsp</a>; previously stalled (last activity 2026-09-15); 4 main commits</p>
 
 
 </section>

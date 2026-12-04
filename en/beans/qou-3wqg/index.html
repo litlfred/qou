@@ -1216,19 +1216,19 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Two defects, and the second is the one nobody was looking at</h2>
-<p><code>scripts/precision-gates.sh</code> is red on <code>raw-float64</code> with <strong>two</strong> REGRESSED
-witnesses. One is <code>rho-k-co-casimir-extended</code> (3 → 4, documented on <code>qou-mnrd</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is red on <code>raw-float64</code> with <strong>two</strong> REGRESSED
+witnesses. One is <code>rho-k-co-casimir-extended</code> (3 → 4, documented on <a href="../qou-mnrd/"><code>qou-mnrd</code></a>,
 needs a ≥ 24 GiB host). The other is this one, and it had not been attributed:</p>
 <pre><code>canonical-mass-table-extended.witness.json    24 -> 26
 </code></pre>
 <p>Bisected rather than assumed. My first guess was the most recent commit to touch
-it, <code>204c5c4e3</code> ("regenerate with pyhecke_native") — <strong>wrong</strong>, the count was 26
+it, <a href="https://github.com/litlfred/qou/commit/204c5c4e3"><code>204c5c4e3</code></a> ("regenerate with pyhecke_native") — <strong>wrong</strong>, the count was 26
 both before and after it. It goes back to:</p>
 <pre><code>1af7d4b7a   24 raw float64
 708ce844c   26 raw float64      fix(ctype): d_for_ctype broke its own
                                 type contract, on averaged_weighted [qou-gscs]
 </code></pre>
-<p><code>708ce844c</code> restructured the table (row 0 went from the deuteron to the proton),
+<p><a href="https://github.com/litlfred/qou/commit/708ce844c"><code>708ce844c</code></a> restructured the table (row 0 went from the deuteron to the proton),
 row 4 gained <code>err_*</code> fields it previously lacked, and two rows lost
 <code>B_AME_MeV</code>. Net +2, and the baseline was never updated.</p>
 <h3>The second defect: the committed witness is TRUNCATED</h3>
@@ -1240,7 +1240,7 @@ layout that runs to ⁶Li.</p>
 <p><code>content/values/registry.ts</code> reads <code>data.rows.2.B_AME_MeV</code> (the deuteron), which
 survives at index 2 either way — so the truncation is invisible to the one
 consumer that pins an index. Same shape as <code>atom-level-wedderburn-tower</code>
-(<code>results: {}</code>) on bean <code>qou-j6gb</code>: a truncated witness that no gate flags,
+(<code>results: {}</code>) on bean <a href="../qou-j6gb/"><code>qou-j6gb</code></a>: a truncated witness that no gate flags,
 because shrinkage only trips the shape guard when something REGENERATES it.</p>
 <h3>DO NOT fix this by stringifying — I nearly did</h3>
 <p>The tempting fix is to serialize <code>err_MeV</code> / <code>err_pct</code> / <code>err_ppb</code> / <code>err_ppm</code>
@@ -1422,7 +1422,7 @@ Each is defensible under its own definition ("effective precision" vs "the dps
 handed to the Rust binary"); the PAIRING is what reads as a contradiction.</p>
 <hr>
 <h2>CLOSED 2026-09-08 — all four items are resolved on <code>main</code>, including the one this bean recorded as still open</h2>
-<p>Verified on <code>main</code> <code>a61496dbc82</code>, item by item.</p>
+<p>Verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/a61496dbc82"><code>a61496dbc82</code></a>, item by item.</p>
 <table>
 <thead>
 <tr>
@@ -1459,11 +1459,11 @@ at index 5 and ⁵Li at index 6</strong>, exactly what
 <code>canonical_mass_table_extended.py:118-126</code> documents. The default set <em>does</em> now
 begin with p and n. Resolved by the same full-coverage fix that closed the
 truncation half (<code>low_isotope_mass_table.py</code> no longer passes <code>--atoms</code>, bean
-<code>qou-xwet</code>).</p>
+<a href="../qou-xwet/"><code>qou-xwet</code></a>).</p>
 <h3>The registry pin was fixed STRUCTURALLY, which is better than the layouts agreeing</h3>
 <p>The bean flagged that <code>content/values/registry.ts</code> pins <code>data.rows.2.B_AME_MeV</code>
 against a positional layout. That pin is gone; the file now reads <em>"Addressed by
-NUCLIDE, not by position (bean <code>qou-xwet</code>)"</em> and uses <code>rows_by_nuclide</code>, keyed by
+NUCLIDE, not by position (bean <a href="../qou-xwet/"><code>qou-xwet</code></a>)"</em> and uses <code>rows_by_nuclide</code>, keyed by
 the <code>--atoms</code> label, so a missing row is a missing key and fails loudly.</p>
 <p>Its comment also records what the positional pin actually cost, which is the
 reusable part: <em>"from 2026-06-22 to 2026-08-15 <code>rows.2</code> was ³He — so this entry

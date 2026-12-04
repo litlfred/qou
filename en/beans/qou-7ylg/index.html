@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T10:49:35Z">2026-08-07 10:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:03Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1246,14 +1246,14 @@ so an algorithm resting only on a remark has no math under it.</p>
 <h2>Why it is live now</h2>
 <p>The rule is NOT new — it dates to folio-assistant 81329ba (2026-06-15), and the
 offending block was last touched 2026-08-02 (a43bc9ed35, "wire(Δ_λ): emit
-proved value witness + honest consumer + appendix sync", bean qou-l39s). So
+proved value witness + honest consumer + appendix sync", bean <a href="../qou-l39s/">qou-l39s</a>). So
 this has been failing since at least that commit and was not caught, which fits
 the known CI billing flakiness (AGENTS.md §CI billing failures) — validate has
 not been reliably gating.</p>
 <h2>The fix is small and the right citation exists</h2>
 <p>Δ_λ's per-partition VALUE is PROVED sorry-free as of 2026-08-02:
 Δ_λ = (-1)^{n(λ)}·dim V_λ, the signed Springer dimension
-(QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional, PR #4580), and it is
+(QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional, <a href="https://github.com/litlfred/qou/pull/4580">PR #4580</a>), and it is
 exactly what this algorithm block computes. So the honest repair is to add the
 provable that the closure actually rests on to uses[], keeping the remark.</p>
 <p>Do NOT satisfy the checker by citing an arbitrary nearby provable — the point
@@ -1290,7 +1290,7 @@ prevent.</p>
 <p>The theorem the algorithm actually implements is
 <code>Δ_λ = (−1)^{n(λ)}·dim V_λ</code>, sorry-free and general-<code>n</code>:
 <code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code> in
-<code>lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean</code> (PR #4580).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean"><code>lean/QOU/BraidsAndKnots/DeltaLambdaGeneralNUnconditional.lean</code></a> (<a href="https://github.com/litlfred/qou/pull/4580">PR #4580</a>).</p>
 <p><strong>It has no <code>.ts</code>/<code>.md</code> face.</strong> Corpus-wide it is referenced from exactly two
 places, both algorithm <code>.md</code> prose:
 <code>mba-sidecar-delta-lambda-closure.md</code> and <code>mba-step09b-per-isotope-binding.md</code>.</p>
@@ -1301,19 +1301,19 @@ dependency edge reaches it. Giving it a <code>proposition</code> block (with
 the proper fix, and then this algorithm should cite <em>that</em> instead. Not done
 here: authoring the statement belongs with whoever owns the Δ_λ derivation, and
 getting its scope subtly wrong would be worse than the citation above.</p>
-<h2>2026-11-15 — Owner Ruling <code>Q-9NNZ-1 = 1</code> Executed (<code>litlfred/qou#8048</code>)</h2>
+<h2>2026-11-15 — Owner Ruling <code>Q-9NNZ-1 = 1</code> Executed (<a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a>)</h2>
 <ul>
-<li><strong>Owner Ruling (<code>Q-9NNZ-1 = 1</code>):</strong> Proceed with both remaining open items under <code>qou-9nnz</code> (<code>qou-7ylg</code> and <code>qou-j540</code>).</li>
-<li><strong>Implementation (<code>litlfred/qou#8048</code>, commit <code>7cc1ea945da3aafb646f31234adc81d8872b2519</code>):</strong>
+<li><strong>Owner Ruling (<code>Q-9NNZ-1 = 1</code>):</strong> Proceed with both remaining open items under <a href="../qou-9nnz/"><code>qou-9nnz</code></a> (<a href="./"><code>qou-7ylg</code></a> and <a href="../qou-j540/"><code>qou-j540</code></a>).</li>
+<li><strong>Implementation (<a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a>, commit <a href="https://github.com/litlfred/qou/commit/7cc1ea945da3aafb646f31234adc81d8872b2519"><code>7cc1ea945da3aafb646f31234adc81d8872b2519</code></a>):</strong>
 <ol>
-<li>Added sibling Lean file <code>folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.lean</code> importing <code>QOU.BraidsAndKnots.DeltaLambdaGeneralNUnconditional</code> and re-exporting <code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code> (<code>0</code> <code>sorry</code>).</li>
+<li>Added sibling Lean file <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.lean"><code>folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification.lean</code></a> importing <code>QOU.BraidsAndKnots.DeltaLambdaGeneralNUnconditional</code> and re-exporting <code>QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional</code> (<code>0</code> <code>sorry</code>).</li>
 <li>Retired the stale <code>NOTE:</code> comment in <code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-sidecar-delta-lambda-closure.ts</code> (<code>alg:delta-lambda-closure</code>) and linked <code>[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)</code> in <code>mba-sidecar-delta-lambda-closure.md</code>.</li>
 <li>Added <code>"prop:delta-lambda-dt-index-unification"</code> to <code>uses[]</code> on <code>folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts</code> (<code>alg:per-isotope-binding</code>) and its <code>.jsonld</code> companion, and linked <code>[prop:delta-lambda-dt-index-unification](#prop:delta-lambda-dt-index-unification)</code> in <code>mba-step09b-per-isotope-binding.md</code>.</li>
 </ol>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending merge of <code>litlfred/qou#8048</code> and owner sign-off.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending merge of <a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a> and owner sign-off.</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8048 (47627a8a27b).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8048">PR #8048</a> (47627a8a27b).</p>
 
 
 </section>

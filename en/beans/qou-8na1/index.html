@@ -1215,12 +1215,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou/k4f8</code> (#5239), which established the fact. This bean carries
+<p>Split out of <code>qou/k4f8</code> (<a href="https://github.com/litlfred/qou/issues/5239">#5239</a>), which established the fact. This bean carries
 the <strong>content</strong> consequence, which is not a Lean question and needs an owner
 decision.</p>
 <h2>The fact</h2>
 <p>Exact in ℚ(q), 18/18 checks, no floating point —
-<code>computations/operator_selection_lp_symbolic_qq.py</code>. For <code>H₃(q)</code>, <code>d = 6</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/operator_selection_lp_symbolic_qq.py"><code>computations/operator_selection_lp_symbolic_qq.py</code></a>. For <code>H₃(q)</code>, <code>d = 6</code>:</p>
 <ul>
 <li><code>t</code> is row 0 of <code>G</code>, structurally: <code>tⱼ = tr_M(bⱼ) = tr_M(b₀bⱼ) = G₀ⱼ</code>.</li>
 <li><code>det G = 0</code> <strong>identically</strong>; rank 5; radical <code>v = (−q³, q², q², −q, −q, 1)</code>,
@@ -1253,7 +1253,7 @@ shadow price. That reading is what is in question, not the LP algebra.</li>
 <p>When this bean was filed I flagged <code>pin3</code> ("regeneration picks a DIFFERENT
 optimal LP dual vertex") as plausibly the same degeneracy seen from the
 numerics side. <strong>It is not</strong>, and the reasoning that suggested it does not
-transfer. Checked in <code>computations/alpha_5_lp_dual_crystal_closed_form.py</code>:</p>
+transfer. Checked in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_5_lp_dual_crystal_closed_form.py"><code>computations/alpha_5_lp_dual_crystal_closed_form.py</code></a>:</p>
 <p><code>alpha_5_lp_dual_crystal.py</code> builds <code>G = diag(|weight_λ|)</code> — a <em>diagonal</em>
 matrix, not a trace form — and its <code>t</code> is <code>q</code>-content of shapes, unrelated to
 <code>G</code>. Neither hypothesis of <code>y_0_eq_zero_of_radical</code> holds there: no weight is
@@ -1279,7 +1279,7 @@ mechanical check's.</p>
 </ul>
 <hr>
 <h2>2026-08-21 — confirmed against the corpus's own committed numerics</h2>
-<p>The ℚ(q) analysis above was symbolic. <code>computations/a-K-via-lp-dual-hecke-basis.witness.json</code>
+<p>The ℚ(q) analysis above was symbolic. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/a-K-via-lp-dual-hecke-basis.witness.json"><code>computations/a-K-via-lp-dual-hecke-basis.witness.json</code></a>
 is the committed f64 solve of the same LP, and it agrees <strong>exactly</strong>, for both
 atoms:</p>
 <table>
@@ -1401,7 +1401,7 @@ and the paper's stated mechanism is not the operative one.</p>
 <td><code>abs(u0) > 1e-12</code> → else <code>None</code></td>
 </tr>
 <tr>
-<td><code>probes/ak_lp_dual_quotient_probe.py:189</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ak_lp_dual_quotient_probe.py#L189"><code>probes/ak_lp_dual_quotient_probe.py:189</code></a></td>
 <td><code>1 + chir / abs(y0)</code></td>
 <td><code>abs(y0) > 1e-12</code> → else <code>None</code></td>
 </tr>
@@ -1588,9 +1588,9 @@ go looking for a radical that need not exist.</p>
 <h2>produced was WRONG and is corrected</h2>
 <p>Owner picked <strong>O2</strong> (fix the documentation) and <strong>O3'</strong> (re-pose the program on
 the radical quotient) from
-<code>docs/proposals/2026-09-05-operator-selection-objective-replacement.md</code>.  Both
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/proposals/2026-09-05-operator-selection-objective-replacement.md"><code>docs/proposals/2026-09-05-operator-selection-objective-replacement.md</code></a>.  Both
 landed.  Three PRs, and the second corrects the first.</p>
-<p><strong>#6752 — O2 + O3'.</strong>  Six documentation sites said the shadow price is what
+<p><strong><a href="https://github.com/litlfred/qou/issues/6752">#6752</a> — O2 + O3'.</strong>  Six documentation sites said the shadow price is what
 the operator-selection LP assigns; it is not, and <code>lp_shadow_price</code> is a closed
 form (<code>y_λ = w_λ/d_λ − 1/[k]_q!</code>) that solves no program.  Corrected in
 <code>prop:mass-coefficient-shadow-price</code>, <code>knot-operator-energy</code>,
@@ -1602,12 +1602,12 @@ three sites in <code>hecke_core_legacy.py</code>.  No number moved.  O3' itself:
 real and stands</strong> — it is the defect this bean was filed for.</p>
 <p>Also corrected there: §3.1 of the proposal claimed "there is no
 partition-indexed LP anywhere in the corpus".  False —
-<code>computations/aK_via_lp_dual_full.py</code> poses exactly that (<code>len(y_star)</code> =
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/aK_via_lp_dual_full.py"><code>computations/aK_via_lp_dual_full.py</code></a> poses exactly that (<code>len(y_star)</code> =
 3/11/30 at n = 3/6/9 = <code>p(n)</code>), and lines 231-258 of it had <strong>already</strong> said
 the LP needs re-posing on the two-row quotient.  Cause: I surveyed <code>content/</code>
 and skipped corpus-grep paths 3 (<code>computations/</code>) and 6 (<code>.beans/</code>).  O3' is
 recorded as S7, i.e. as prior art, not as new.</p>
-<p><strong>#6841 — the reading of the selection is REFUTED.</strong>  #6752 read the O3'
+<p><strong><a href="https://github.com/litlfred/qou/issues/6841">#6841</a> — the reading of the selection is REFUTED.</strong>  <a href="https://github.com/litlfred/qou/issues/6752">#6752</a> read the O3'
 optimum's support as "which Wedderburn blocks the bound state actually
 saturates" — the corpus's own physical framing.  It does not mean that.  The
 objective factors <code>t_λ = w_λ · χ^λ(W_atom)</code> into an atom-INDEPENDENT weight and
@@ -1620,7 +1620,7 @@ state gets the same block.</p>
 <p>My first explanation for that was <strong>spread dominance</strong> and this probe
 <strong>refutes it</strong>: chi-spread <em>exceeds</em> w-spread at n = 9 (6.448× and 6.712×
 against 5.915×) and the argmin is unmoved anyway.</p>
-<p><strong>#6847 — the mechanism, measured.</strong>  <code>w</code> and <code>χ</code> are systematically
+<p><strong><a href="https://github.com/litlfred/qou/issues/6847">#6847</a> — the mechanism, measured.</strong>  <code>w</code> and <code>χ</code> are systematically
 <strong>anti-correlated</strong>.  Concordant pairs per row: 0/1, 0/1, 1/6, 2/10, 1/10,
 5/21 — aggregate <strong>9/49 = 18 %</strong> against 24.5 expected.  Exact
 distribution-free tail (enumerate <code>k!</code>, <code>k ≤ 7</code>, returned as a <code>Fraction</code>):
@@ -1646,7 +1646,7 @@ its own gate — not a follow-on to these three.</p>
 <h2>✅ RESOLVED 2026-09-05 by owner ruling — the block now says it (checked, not assumed)</h2>
 <p>This bean asks for a content adjudication of <code>prop:mass-coefficient-shadow-price</code>,
 whose reading of <code>y₀*</code> as a shadow price the <code>y₀ ≡ 0</code> identity kills. The
-adjudication happened <strong>today</strong>, in <code>1b26c6d28d</code> — <em>"O2 (owner ruling): say WHICH
+adjudication happened <strong>today</strong>, in <a href="https://github.com/litlfred/qou/commit/1b26c6d28d"><code>1b26c6d28d</code></a> — <em>"O2 (owner ruling): say WHICH
 program, and stop calling <code>1/[k]_q!</code> an LP dual"</em> — and the block carries it:</p>
 <ul>
 <li>line 19: <em>"and by strong duality $y_0^\ast = 0$. Any quantity recovered by
@@ -1664,7 +1664,7 @@ is unchanged and remains this bean's durable contribution.</p>
 <h2>2026-09-05 (second) — the mechanism reduces to the CONTENT SUM, and my own</h2>
 <h2>reduction carried a tie defect</h2>
 <p>Two further findings, the second correcting the first.</p>
-<p><strong>The reduction (#6847, merged <code>620794f52b</code>).</strong>  <code>w</code> is a strictly increasing
+<p><strong>The reduction (<a href="https://github.com/litlfred/qou/issues/6847">#6847</a>, merged <a href="https://github.com/litlfred/qou/commit/620794f52b"><code>620794f52b</code></a>).</strong>  <code>w</code> is a strictly increasing
 function of the content sum <code>c(lambda)</code> — <strong>49/49 pairs, every pair on every
 row, zero ties</strong>.  So ordering the survivors by <code>w</code> IS ordering them by
 <code>c(lambda)</code>, and</p>
@@ -1679,24 +1679,24 @@ n=12, so the <code>q^c</code> factor dominates a non-monotone correction.</p>
 <code>(concordant, ALL pairs)</code>, so a pair TIED in one variable landed in the
 denominator and never the numerator — silently read as discordant.  There is
 exactly <strong>one</strong> tie in the whole sample, in <code>dim</code>: at n = 6, <code>[5,1]</code> and <code>[3,3]</code>
-both have <code>f^lambda = 5</code>.  It sits in precisely the row #6847 then reported as
+both have <code>f^lambda = 5</code>.  It sits in precisely the row <a href="https://github.com/litlfred/qou/issues/6847">#6847</a> then reported as
 the anomaly.  Corrected:</p>
 <pre><code>dim -> |chi|     43/49 = 87.8 %   ->   43/48 = 89.6 %
 c(lambda) -> dim  6/49 = 12.2 %   ->    6/48 = 12.5 %
 row 2 (n=6)        3/6 = 50 %     ->     3/5 = 60 %
 </code></pre>
-<p>So #6847's "n = 6 is UNCORRELATED there" is <strong>wrong</strong> — it is weakly positive,
+<p>So <a href="https://github.com/litlfred/qou/issues/6847">#6847</a>'s "n = 6 is UNCORRELATED there" is <strong>wrong</strong> — it is weakly positive,
 and n=6 is not an anomaly at all, just the weakest row on five pairs.  Per row
 the link runs 1/1, 1/1, 3/5, 9/10, 10/10, 19/21: never anti-correlated anywhere.</p>
 <p><strong>What the defect did NOT touch, and why that was not luck.</strong>  The two EXACT
 claims involve only <code>c(lambda)</code>, <code>w</code> and <code>|chi|</code> — all three tie-free on every
-row.  Only the two REPORTED-not-asserted <code>dim</code> ratios moved.  #6847 deliberately
+row.  Only the two REPORTED-not-asserted <code>dim</code> ratios moved.  <a href="https://github.com/litlfred/qou/issues/6847">#6847</a> deliberately
 asserted just the exact links and reported the rest as measurements, and that is
 the reason a sampling defect could land without invalidating a claim.
 Tie-freeness of <code>c(lambda)</code>/<code>w</code>/<code>|chi|</code> is <strong>now asserted</strong>, which is the guard
 that would have caught this.</p>
 <p><strong>SETTLED NEGATIVELY: the dim -> |chi| link is STATISTICAL, not structural.</strong>
-#6847 left open whether it is exact-with-a-degenerate-case or only statistical.
+<a href="https://github.com/litlfred/qou/issues/6847">#6847</a> left open whether it is exact-with-a-degenerate-case or only statistical.
 The corpus already contained the answer: rows 3 and 4 are two atoms at n = 9 with
 the <strong>identical dimension multiset</strong> {1, 8, 27, 42, 48}, and they disagree —</p>
 <pre><code>row 4  |chi| = 2.394, 6.568, 7.569, 7.697, 16.067   monotone in dim, 10/10
@@ -1801,8 +1801,8 @@ and not ordered by dimension.  Why it dips where it does — at those three
 That asserts something about the <strong>whole corpus</strong> which I had not checked, and
 the corpus-grep checklist caught it — I ran the grep only because the caution
 was about to become durable prose.</p>
-<p>Checked: <code>computations/deltalambda/magnus_fs_transpose_prune_probe.py</code>
-(bean <code>qou-o6ov</code>) already measures a normalised quantity
+<p>Checked: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/magnus_fs_transpose_prune_probe.py"><code>computations/deltalambda/magnus_fs_transpose_prune_probe.py</code></a>
+(bean <a href="../qou-o6ov/"><code>qou-o6ov</code></a>) already measures a normalised quantity
 <code>|tr_lambda|/dim_lambda</code> reaching <strong>29.0</strong> at <code>(8,1)</code> — an order of magnitude
 past anything in the a-K witness — and already handles it correctly, scoping
 Féray–Śniady as <em>"a true theorem about a different regime (q = 1, single

@@ -1246,7 +1246,7 @@ value only when <code>m | k</code>. Take <code>w = αᵢ</code>, where the initi
 <code>c = B(αᵢ,αⱼ) = −cos(π/m)</code>, hence nonzero. Estimated a bounded extension of that
 file (~150–250 lines), all in <code>ℝ</code> by necessity (§7c), not a new development.</p>
 <h2>Do not confuse this with</h2>
-<p><code>Matsumoto</code> itself, which is CLOSED (bean qou-06h7). This is only the residual
+<p><code>Matsumoto</code> itself, which is CLOSED (bean <a href="../qou-06h7/">qou-06h7</a>). This is only the residual
 generality: Matsumoto holds for every Coxeter system satisfying <code>DihedralExact</code>,
 and unconditionally on type A.</p>
 <h2>✅ CLOSED 2026-09-07 — <code>DihedralExact</code> holds for EVERY Coxeter system</h2>
@@ -1341,7 +1341,7 @@ separately-reviewable change rather than folded into this tranche. <strong>The i
 sitting in <code>CoxeterDihedralOrder</code>; only the refactor remains.</strong></p>
 <p>Recorded in both file headers so a reader does not have to rediscover either the availability or
 the cost.</p>
-<p><strong>SPENT — PR #7027 (2026-09-07).</strong> Both hypotheses are gone from all 17 signatures across five files; <code>MatsumotoUnconditional.lean</code> deleted (its whole content was the workaround). New input <code>CoxeterDihedralOrder.bond_ne_zero_of_pow_eq_one</code>: a positive trivial power of σᵢσⱼ forces <code>M i j ≠ 0</code>, which refutes the descent lemma's m=0 branch. <code>exists_reduced_alternating_tail</code> now returns <code>0 &#x3C; M i j</code> (free in its proof) — the second place <code>hfin</code> was used. Twelve modules lean-direct exit 0; 13 declarations sorry-free.</p>
+<p><strong>SPENT — <a href="https://github.com/litlfred/qou/pull/7027">PR #7027</a> (2026-09-07).</strong> Both hypotheses are gone from all 17 signatures across five files; <code>MatsumotoUnconditional.lean</code> deleted (its whole content was the workaround). New input <code>CoxeterDihedralOrder.bond_ne_zero_of_pow_eq_one</code>: a positive trivial power of σᵢσⱼ forces <code>M i j ≠ 0</code>, which refutes the descent lemma's m=0 branch. <code>exists_reduced_alternating_tail</code> now returns <code>0 &#x3C; M i j</code> (free in its proof) — the second place <code>hfin</code> was used. Twelve modules lean-direct exit 0; 13 declarations sorry-free.</p>
 
 
 </section>

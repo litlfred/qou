@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Recorded from PR #5474 so the finding survives the branch.</p>
+<p>Recorded from <a href="https://github.com/litlfred/qou/pull/5474">PR #5474</a> so the finding survives the branch.</p>
 <p>Swept every script in the repo that computes a changed-file set from git.
 There are exactly four, and ALL FOUR collected something narrower than
 "what this branch changed":</p>
@@ -1225,7 +1225,7 @@ Phase-4 merge gate, where
 changes are always committed
 scripts/staleness-gates.sh      working tree only  -> same
 scripts/lean-verify-changed.sh  HEAD~1             -> verifies the last commit only</p>
-<p>All four fixed on #5474. Measured under-coverage for the Lean one across six
+<p>All four fixed on <a href="https://github.com/litlfred/qou/issues/5474">#5474</a>. Measured under-coverage for the Lean one across six
 live sibling branches (HEAD~1 vs merge-base):</p>
 <p>q407-self-assuming-projections   12 commits    0  vs  26
 cat3-decl-relocation              3 commits    3  vs   9

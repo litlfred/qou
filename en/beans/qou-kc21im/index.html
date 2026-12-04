@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T15:05:00Z">2026-08-15 15:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The question</h2>
-<p>PR #5107 (merged 2026-08-15) audited the c_3 refutation chain against the
+<p><a href="https://github.com/litlfred/qou/pull/5107">PR #5107</a> (merged 2026-08-15) audited the c_3 refutation chain against the
 C→D trace-convention change and correctly split the findings:</p>
 <ul>
 <li><strong>value layer → C-conditional</strong> (c_3 ≈ −2.07 under C, ≈ −974 under D;
@@ -1245,12 +1245,12 @@ because both are called "c_3".</p>
 the anchor-swing mechanism and the entropy bound were shown immune <strong>because
 their inputs (<code>u</code>, <code>Q_A</code>, σ) are z-free</strong>. The parity claim has no analogous
 z-free-input demonstration on record; <code>S = h·D(ũ)</code> runs through the ladder
-that #5107 itself marks C-conditional in the same registry sentence.</p>
+that <a href="https://github.com/litlfred/qou/issues/5107">#5107</a> itself marks C-conditional in the same registry sentence.</p>
 <h2>What would settle it</h2>
 <ol>
 <li><strong>Re-derive the parity under D.</strong> Extract <code>c_3^D(q)</code> with the D parameter
 and test <code>S^D(−ε) = −S^D(ε)</code> symbolically (sympy exact / mpmath 60 dps,
-proton pin) — the same shape of test #5107 ran for the swing ratio.</li>
+proton pin) — the same shape of test <a href="https://github.com/litlfred/qou/issues/5107">#5107</a> ran for the swing ratio.</li>
 <li><strong>Or exhibit the z-free reduction.</strong> If the parity follows from
 <code>fig8Trace_im_odd</code> + <code>fig8Trace_im_real_zero</code> (both proved-lean) with no
 z-bearing input in between, write that dependency chain out explicitly;
@@ -1260,7 +1260,7 @@ that <em>is</em> the immunity proof and the claim stands as stated.</li>
 <code>kernel_constraints_registry_validate.py</code> (R6 now guards twin drift).</li>
 </ol>
 <h2>Interaction with the new <code>disputed</code> registration</h2>
-<p>Bean <code>qou-b3nk</code> (PR #5111) proves the decay ladder's <code>z_C</code> fails the
+<p>Bean <a href="../qou-b3nk/"><code>qou-b3nk</code></a> (<a href="https://github.com/litlfred/qou/pull/5111">PR #5111</a>) proves the decay ladder's <code>z_C</code> fails the
 <strong>full-bar condition</strong> <code>bar(z) = z − h</code> away from <code>q² = 1</code> (<code>z_C</code> is
 bar-EVEN; <code>z_D</code> satisfies it). So the C-frame trace does <strong>not</strong> commute with
 the full bar involution. That does not by itself invalidate fibre-variable
@@ -1274,9 +1274,9 @@ derived decomposition": <code>S</code> is a residual of a C-frame extraction, so
 parity is a property of that extraction until shown otherwise. Do not flip
 any registry tier on assertion in either direction; the honest interim label
 is "immunity claimed, not yet audited".</p>
-<p>Raised by the session that ran the #5107 redirect, on reading the audit's own
+<p>Raised by the session that ran the <a href="https://github.com/litlfred/qou/issues/5107">#5107</a> redirect, on reading the audit's own
 logic back against the sentence it added to KC21.</p>
-<h2>Findings — 2026-08-15 (PR #5123, branch <code>claude/kc21-parity-immunity-audit-2026-08-15</code>)</h2>
+<h2>Findings — 2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5123">PR #5123</a>, branch <code>claude/kc21-parity-immunity-audit-2026-08-15</code>)</h2>
 <p><strong>Answer to the bean's question: it was ASSERTED. It is now VERIFIED.</strong> Both
 of the listed routes closed, and they agree.</p>
 <h3>Route 1 — re-derived under D (probe A3/A4/A5/A6)</h3>
@@ -1319,8 +1319,8 @@ observing it in <code>S</code> does not discriminate the bar-odd channel.</p>
 <p><em>"The sign-flip is structural, not a fit, because <code>S</code> is bar-odd"</em> should read
 <em>"…because <code>S</code> is real-analytic in <code>q</code>"</em> — a far weaker premise, satisfied by
 essentially everything in the ladder.</p>
-<h3>Interaction with <code>qou-b3nk</code> / PR #5111 — sharper, not resolved</h3>
-<p>The bean flagged that #5111's <code>z_C</code> full-bar-condition failure "removes the
+<h3>Interaction with <a href="../qou-b3nk/"><code>qou-b3nk</code></a> / <a href="https://github.com/litlfred/qou/pull/5111">PR #5111</a> — sharper, not resolved</h3>
+<p>The bean flagged that <a href="https://github.com/litlfred/qou/issues/5111">#5111</a>'s <code>z_C</code> full-bar-condition failure "removes the
 obvious reason to expect trace-derived quantities to carry clean bar parity",
 and asked that the two questions be answered together. They are <strong>not</strong> the
 same question, and this audit only answers one:</p>
@@ -1340,7 +1340,7 @@ extraction to begin with.</p>
 <p>Whether <code>S</code> is bar-odd <strong>at all</strong> under D — i.e. whether the <code>h·D(ũ)</code>
 factorization with <code>h</code> bar-odd and <code>D</code> bar-even survives the C→D flip, given
 that <code>z_D</code> is not bar-even. That is a separate symbolic test from anything run
-here, and it belongs with <code>qou-b3nk</code>'s channel-convention question rather than
+here, and it belongs with <a href="../qou-b3nk/"><code>qou-b3nk</code></a>'s channel-convention question rather than
 with this bean.</p>
 <h3>Artifacts</h3>
 <table>
@@ -1353,11 +1353,11 @@ with this bean.</p>
 <tbody>
 <tr>
 <td>probe</td>
-<td><code>computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py</code> (12/12, exit 0)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py"><code>computations/qbeta/qbeta_kc21_parity_convention_immunity_probe.py</code></a> (12/12, exit 0)</td>
 </tr>
 <tr>
 <td>witness</td>
-<td><code>computations/qbeta/qbeta-kc21-parity-convention-immunity.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-kc21-parity-convention-immunity.witness.json"><code>computations/qbeta/qbeta-kc21-parity-convention-immunity.witness.json</code></a></td>
 </tr>
 <tr>
 <td>Lean</td>
@@ -1365,20 +1365,20 @@ with this bean.</p>
 </tr>
 <tr>
 <td>registry</td>
-<td><code>docs/coordination/ck-dk-canonical-registry.md</code> §9h + KC21 row; JSON twin</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/ck-dk-canonical-registry.md"><code>docs/coordination/ck-dk-canonical-registry.md</code></a> §9h + KC21 row; JSON twin</td>
 </tr>
 <tr>
 <td>audit</td>
-<td><code>docs/audits/2026-08-15-kc21-parity-convention-immunity-audit.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-kc21-parity-convention-immunity-audit.md"><code>docs/audits/2026-08-15-kc21-parity-convention-immunity-audit.md</code></a></td>
 </tr>
 <tr>
 <td>ledger</td>
-<td><code>docs/coordination/1ppq-qbeta.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>Adjacent, drained on the way: the NO-FLOAT64 ratchet's NEW-dirty count went
-<strong>2 → 0</strong> (a <code>round()</code> raw float64 in this probe and one left by the #5107
+<strong>2 → 0</strong> (a <code>round()</code> raw float64 in this probe and one left by the <a href="https://github.com/litlfred/qou/issues/5107">#5107</a>
 probe, both fixed at the producer). Left standing and not from this branch:
 <code>rho-k-co-casimir-extended.witness.json</code> REGRESSED 3 → 4.</p>
 <p><strong>Not closed</strong> — closing is human-only. Awaiting owner review of the two
@@ -1386,11 +1386,11 @@ corrections, particularly correction 2, which weakens an evidential claim the
 corpus has been relying on.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: CLOSED-PROVED.</strong> S(-ε)+S(ε)\</p>
 <p>Evidence: Re-ran <code>qbeta_kc21_parity_convention_immunity_probe.py</code>: exit 0, <strong>12/12</strong>, 60 dps, proton pin. A4 (D-frame ε-parity) holds; A6 shows c3^D=-974.43; A12 shows the literal full-value oddness is false (\</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T19:52:23Z">2026-11-18 19:52 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T20:19:50Z">2026-11-18 20:19 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>In <code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean</code> (importing <code>QOU.BraidsAndKnots.NucleonWeightSpaceTraces</code> and <code>QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder</code> over generic <code>[Field R]</code>):</p>
+<p>In <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean"><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean</code></a> (importing <code>QOU.BraidsAndKnots.NucleonWeightSpaceTraces</code> and <code>QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder</code> over generic <code>[Field R]</code>):</p>
 <ol>
 <li>Define the 3×3 restriction matrices on <code>(2,1)</code> (proton <code>uud</code>) and <code>(1,2)</code> (neutron <code>udd</code>) of:
 <ul>
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 <li>Local crossing-coupled two-photon operators <code>Q12p, Q23p</code> and <code>Q12n, Q23n</code>.</li>
 </ul>
 </li>
-<li>Prove over <code>[Field R]</code> (<code>0 sorry</code>, <code>0 axiom</code>, verified via <code>scripts/lean-verify.sh</code>):
+<li>Prove over <code>[Field R]</code> (<code>0 sorry</code>, <code>0 axiom</code>, verified via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a>):
 <ul>
 <li><code>P(q)</code> does NOT intertwine <code>Q12p</code> and <code>Q12n</code> (<code>P q * Q12p ≠ Q12n * P q</code>),</li>
 <li>Exact decomposition of <code>Q12, Q23</code> into an ω-swapped part (intertwined by <code>P q</code>) and a hypercharge-asymmetric defect,</li>
@@ -1241,13 +1241,13 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Completion &#x26; Adversarial Verification Record (2026-11-18)</h2>
 <ul>
-<li><strong>Lean Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean</code></li>
+<li><strong>Lean Module:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean"><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean</code></a></li>
 <li><strong>Verification:</strong>
 <ul>
 <li><code>bash scripts/lean-verify.sh folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean</code>: <code>✓ exit 0 — checks</code> (<code>0</code> sorries, <code>0</code> warnings)</li>
 <li><code>python3 scripts/lean-borrowed-name-audit.py --strict</code>: <code>0 CRITICAL, 0 major, 0 advisory</code></li>
 <li><code>python3 scripts/lean-definition-collapsed-audit.py --strict</code>: <code>0 CRITICAL, 0 advisory</code></li>
-<li>Adversarial review (<code>qou-gt6w</code>, <code>lane-7b4f</code>): <strong>PASS</strong> (<code>#print axioms</code>: strictly <code>[propext, Classical.choice, Quot.sound]</code>).</li>
+<li>Adversarial review (<a href="../qou-gt6w/"><code>qou-gt6w</code></a>, <code>lane-7b4f</code>): <strong>PASS</strong> (<code>#print axioms</code>: strictly <code>[propext, Classical.choice, Quot.sound]</code>).</li>
 </ul>
 </li>
 </ul>

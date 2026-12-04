@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-13T00:10:17Z">2026-10-13 00:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:21:05Z">2026-11-24 09:21 UTC</time></td></tr>
     </tbody></table>
@@ -1223,12 +1223,12 @@ details.bb-more > .bb-log-list {
 <p>Owner option 2 (2026-10-13): redefine NS(A) on an invariant that is not automatically zero.</p>
 <p>The current NS(A) = κ₀|_Σ lies in H²(Σ) = 0. Candidates: an invariant of the vorticity line field ξ = ω/|ω| (ns-v1 audit: the Levi scalar ξ·curl ξ; Constantin–Fefferman bounds it only from above); the Beirão da Veiga–Berselli ½-Hölder seminorm of ξ on the high-vorticity set.</p>
 <p>Constraint: it must be defined on objects the model actually has (ξ is currently undefined in the corpus), and it must not be chosen to produce a verdict.</p>
-<h2>2026-11-15 — Owner ruling <code>Q-VO9T-2 = 1</code> implemented (PR <code>litlfred/qou#7982</code>, commit <code>f67322a50a</code>)</h2>
-<p>Redefined <code>NS(A)</code> in <code>def:ns-regular-qou</code> (<code>fluid-dynamics/ns-regular-qou.{md,ts,lean}</code>), <code>def:ns-obstruction</code> (<code>fluid-dynamics/ns-obstruction.{md,ts,lean}</code>), and <code>QOU/GaugeFieldFluidDynamics.lean</code> as the <strong>global</strong> surface Euler class <code>e(ξ) ∈ H²(S, ℤ) ≅ ℤ</code> of degree <code>χ(A)</code> (matching <code>qou_ns_in_qou.lean</code> and <code>thm:ns-singularity-descartes</code> item 1), removing the degenerate 1D curve restriction <code>κ₀|_Σ ∈ H²(Σ, ℤ) = 0</code> while explicitly scoping the 3D classical Navier–Stokes regularity bridge as open per <code>qou-hjl0</code> (Tao averaged-NS barrier). Updated consumers <code>ns-obstruction-computation-interpretation.{md,ts}</code>, <code>leray-profile.{md,ts}</code>, <code>torus-ns-regular.{md,ts}</code>, <code>torus-ns-regular-table-data.{md,ts}</code>, and <code>observability-independent-motivation.{md,ts}</code>. Both Lean files verified sorry-free (<code>lean -DautoImplicit=false -s 65536</code>, exit 0).</p>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-15 — Owner ruling <code>Q-VO9T-2 = 1</code> implemented (PR <a href="https://github.com/litlfred/qou/issues/7982"><code>litlfred/qou#7982</code></a>, commit <a href="https://github.com/litlfred/qou/commit/f67322a50a"><code>f67322a50a</code></a>)</h2>
+<p>Redefined <code>NS(A)</code> in <code>def:ns-regular-qou</code> (<code>fluid-dynamics/ns-regular-qou.{md,ts,lean}</code>), <code>def:ns-obstruction</code> (<code>fluid-dynamics/ns-obstruction.{md,ts,lean}</code>), and <code>QOU/GaugeFieldFluidDynamics.lean</code> as the <strong>global</strong> surface Euler class <code>e(ξ) ∈ H²(S, ℤ) ≅ ℤ</code> of degree <code>χ(A)</code> (matching <code>qou_ns_in_qou.lean</code> and <code>thm:ns-singularity-descartes</code> item 1), removing the degenerate 1D curve restriction <code>κ₀|_Σ ∈ H²(Σ, ℤ) = 0</code> while explicitly scoping the 3D classical Navier–Stokes regularity bridge as open per <a href="../qou-hjl0/"><code>qou-hjl0</code></a> (Tao averaged-NS barrier). Updated consumers <code>ns-obstruction-computation-interpretation.{md,ts}</code>, <code>leray-profile.{md,ts}</code>, <code>torus-ns-regular.{md,ts}</code>, <code>torus-ns-regular-table-data.{md,ts}</code>, and <code>observability-independent-motivation.{md,ts}</code>. Both Lean files verified sorry-free (<code>lean -DautoImplicit=false -s 65536</code>, exit 0).</p>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
-The redefinition landed with PR #7982 (merged 2026-11-15). Nothing further pending in this bean except confirmation; candidate for completion (owner's call).</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #7982 (03a6a610c6f).</p>
+The redefinition landed with <a href="https://github.com/litlfred/qou/pull/7982">PR #7982</a> (merged 2026-11-15). Nothing further pending in this bean except confirmation; candidate for completion (owner's call).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/7982">PR #7982</a> (03a6a610c6f).</p>
 
 
 </section>

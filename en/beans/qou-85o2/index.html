@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T08:08:03Z">2026-08-30 08:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T15:24:41Z">2026-11-24 15:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced by the qou-zzwm survey. Filed separately because the cause is NOT
+<p>Surfaced by the <a href="../qou-zzwm/">qou-zzwm</a> survey. Filed separately because the cause is NOT
 isolated and it must not be reported as convention drift.</p>
 <p>THE OBSERVATION: computations/ canonical-isotope-witness-Z*.json split cleanly
 across the C-excision commit a24fdac8a1 (2026-08-24T11:04) in the symbolic
@@ -1252,8 +1252,8 @@ which change actually moved the number.</li>
 </ol>
 <p>Do not mass-regenerate first and diagnose after: 98 shards regenerated on an
 unexplained 2.19x would bake in whatever the unidentified second cause is.</p>
-<h2>DIAGNOSIS (2026-08-31, PR #6390, branch claude/85o2-isotope-shard-2x-cause-2026-08-31)</h2>
-<p>Probe: <code>computations/isotope_shard_2x_cause_probe.py</code> (default mode + <code>--generalize</code>).</p>
+<h2>DIAGNOSIS (2026-08-31, <a href="https://github.com/litlfred/qou/pull/6390">PR #6390</a>, branch claude/85o2-isotope-shard-2x-cause-2026-08-31)</h2>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/isotope_shard_2x_cause_probe.py"><code>computations/isotope_shard_2x_cause_probe.py</code></a> (default mode + <code>--generalize</code>).</p>
 <h3>1. Stable. And 2.19 is not a ratio of anything.</h3>
 <p>Z=26,N=19 re-runs bit-identical three times: <code>qclt_binding = 120.7011740021478585985088</code>.</p>
 <p>The bean's refusal to call this convention drift was right, but the reason is
@@ -1274,7 +1274,7 @@ amplified: a CONSTANT 111.674 MeV Coulomb term (byte-identical across the
 boundary) subtracted from a shrinking strong term. A 28% drop in the strong
 term becomes an 84% drop in the residual.</p>
 <h3>3. Single cause, attributed per file</h3>
-<p><code>a24fdac8a1</code> touches exactly two Python files; each overlaid at its
+<p><a href="https://github.com/litlfred/qou/commit/a24fdac8a1"><code>a24fdac8a1</code></a> touches exactly two Python files; each overlaid at its
 pre-excision revision INDEPENDENTLY:</p>
 <table>
 <thead>
@@ -1289,7 +1289,7 @@ pre-excision revision INDEPENDENTLY:</p>
 <td><strong>0.0 MeV</strong> (comment + hardcoded self-test constant only)</td>
 </tr>
 <tr>
-<td><code>substrate/hecke_core_symbolic.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py"><code>substrate/hecke_core_symbolic.py</code></a></td>
 <td><strong>46.061288 MeV</strong> (z: convention C -> D)</td>
 </tr>
 <tr>
@@ -1342,10 +1342,10 @@ plus an assertion on each module's <code>__file__</code> before any number is tr
 An attribution probe that cannot prove its counterfactual took effect is worse
 than no probe.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8296, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8296">#8296</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the shards are the pre-C-excision (convention C) records. Re-running 98 shards is a mass witness refresh (ask-owner) in the precision thread's area. Not touched.</p>
-<p>Closed post-merge: landed on origin/main in PR #9354 (e2ef7af524a).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the shards are the pre-C-excision (convention C) records. Re-running 98 shards is a mass witness refresh (ask-owner) in the precision thread's area. Not touched.</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9354">PR #9354</a> (e2ef7af524a).</p>
 
 
 </section>

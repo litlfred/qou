@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T16:15:24Z">2026-08-24 16:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1228,7 +1228,7 @@ edges, so that witness had no edge and the drift detector could not walk to
 it ... narrower and self-closing."</em></p>
 <p>Correct about the mechanism. <strong>"Self-closing" says nothing about how long, or
 how wrong, before it closes</strong> — and this is the measurement of that.</p>
-<h3>The worked instance (PR #5671, bean <code>qou-nmza</code>)</h3>
+<h3>The worked instance (<a href="https://github.com/litlfred/qou/pull/5671">PR #5671</a>, bean <a href="../qou-nmza/"><code>qou-nmza</code></a>)</h3>
 <p><code>averaged-block-swap-binding.witness.json</code>, committed state before the fix:</p>
 <pre><code>computedAt                 2026-06-11T02:21:28
 upstream_witness_hashes    ABSENT
@@ -1255,7 +1255,7 @@ by witness computedAt:  2026-05: 8   06: 24   07: 2   08: 18
 </code></pre>
 <p><strong>DO NOT QUOTE 52 AS A FINDING.</strong> At least one confirmed false positive:
 <code>path-b-evacuation.witness.json</code> was attributed to
-<code>tools/qou-substrate/python/qou_substrate/witness.py</code> — the WitnessBuilder
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a> — the WitnessBuilder
 LIBRARY, whose line 1094 contains <code>WitnessBuilder("path-b-evacuation", …)</code>.
 A name-based map cannot tell a producer from an example inside the library.
 The false-positive rate is unbounded because I stopped here.</p>
@@ -1279,13 +1279,13 @@ regeneration wave, and the two framings imply completely different work.</p>
 <li>Explain the 18 post-port cases. That determines everything else.</li>
 <li>Rebuild the mapping AST-side (a <code>WitnessBuilder(...)</code> in the module that
 also has the <code>add_upstream</code> call), not by name, and exclude
-<code>qou_substrate/witness.py</code> itself.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> itself.</li>
 <li>Only then decide between "regenerate the pre-port backlog" and "fix
 producer control flow".</li>
 </ol>
 <h2>Coordination</h2>
-<p>This axis is owned by <code>computations/audits/producer_upstream_edge_gap_audit.py</code>
-and <code>computations/witness_upstream_declaration_audit.py</code>. <strong>Do not build a
+<p>This axis is owned by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/producer_upstream_edge_gap_audit.py"><code>computations/audits/producer_upstream_edge_gap_audit.py</code></a>
+and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_upstream_declaration_audit.py"><code>computations/witness_upstream_declaration_audit.py</code></a>. <strong>Do not build a
 third detector</strong> — extend one of those. This bean exists to carry the measured
 cost (65.6 %, 2.5 months) that the existing retraction's "self-closing" framing
 leaves out, plus the unresolved post-port count.</p>
@@ -1345,7 +1345,7 @@ for this half.</li>
 <li>Consider making <code>add_upstream_records</code> on an empty list a WARNING at the
 library level. It is almost never intentional, and it would have caught all
 19 at authoring time instead of two months later. (Owner call — it touches
-<code>qou_substrate/witness.py</code>, which every producer imports.)</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a>, which every producer imports.)</li>
 </ol>
 <h2>CORRECTION to step 1's own result: NEVER_ATTACHED was 2, it is 0</h2>
 <p>Caught by starting the fix instead of trusting my own label.
@@ -1378,7 +1378,7 @@ producer re-run.</p>
 encodes what I expected the code to look like rather than what it does. Guard
 cases now in the self-tests (19/19) rather than in commit messages.</p>
 <h2>BLOCKER for the 19 regenerations: this container's native build does not match</h2>
-<p>Found while running the gates for the correction PR (#5683).
+<p>Found while running the gates for the correction PR (<a href="https://github.com/litlfred/qou/issues/5683">#5683</a>).
 <code>witness_provenance_audit.py --strict</code> refused to write:</p>
 <pre><code>this container would record LESS than the witness on disk — downgraded
 pyhecke_native_build 30fd920c241a54fa -> b843d058d29dcec6. The file was NOT
@@ -1394,7 +1394,7 @@ extension is rebuilt to match, or every one of the 19 trades an upstream-edge
 fix for an environment-provenance regression.</p>
 <p>The container was recycled on session resume, which is when the hash changed.
 Worth checking whether <code>maturin build --release</code> from <code>tools/pyhecke-native/</code>
-reproduces <code>30fd920c241a54fa</code> or yields a third hash — if the build is not
+reproduces <a href="https://github.com/litlfred/qou/commit/30fd920c241a54fa"><code>30fd920c241a54fa</code></a> or yields a third hash — if the build is not
 reproducible, this guard will fire on every fresh container and the corpus's
 recorded value is unreachable rather than merely missing. That is a different
 problem and would need its own decision.</p>

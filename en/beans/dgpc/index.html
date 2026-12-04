@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../dgap/">Drain the derivation-chain gap (tiered, 1299 actionable)</a> <code>dgap</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../dgap/">Drain the derivation-chain gap (tiered, 1299 actionable)</a> <a href="../dgap/"><code>dgap</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../dgap/">Drain the derivation-chain gap (tiered, 1299 actionable)</a> <code>dgap</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../dgap/">Drain the derivation-chain gap (tiered, 1299 actionable)</a> <a href="../dgap/"><code>dgap</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-18T21:00:00Z">2026-08-18 21:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1253,7 +1253,7 @@ full witness before concluding a family is empty -- and note the two families ne
 chain shapes (composition vs extraction), so shape must be read per family, never assumed.</p>
 <p>REMAINING families are small (6, 4, 4, 3, 3, then 2s) -- diminishing yield per chain authored.
 After these, tier D (per-compute authoring) is where the bulk sits.</p>
-<h2>2026-08-19 — batch 2 (PR #5289)</h2>
+<h2>2026-08-19 — batch 2 (<a href="https://github.com/litlfred/qou/pull/5289">PR #5289</a>)</h2>
 <p>Drained: <code>nucleus_real_sdp.py</code> (6) + the sign-only chi family (7).
 <strong>1723 -> 1710</strong> computational-only; derivation-backed 161 -> 168.</p>
 <p><strong>The categorizer's families are not always one derivation.</strong> Four
@@ -1301,7 +1301,7 @@ chain now records as its step 5.</p>
 <p><strong>Rule for the rest of the queue:</strong> before authoring a family chain,
 check that the family shares a <em>derivation</em>, not just a producer prefix.
 Merging on the prefix is the arity conflation AGENTS.md warns about.</p>
-<h3>Two tool defects found while running the preflights (both fixed in #5289)</h3>
+<h3>Two tool defects found while running the preflights (both fixed in <a href="https://github.com/litlfred/qou/issues/5289">#5289</a>)</h3>
 <ol>
 <li><code>derivation_chain_validator.py</code> re-evaluated <code>c-q-q0</code> against the
 module-level (proton) <code>Q_0</code> while the chain declares the muon pin —
@@ -1344,15 +1344,15 @@ block (<code>mba-step09b-per-isotope-binding.ts</code>), a Lean file, and
 into the paper from a file <strong>nobody can regenerate</strong>. Worse than either dead
 or healthy; not a retirement job. Needs: reconstruct the producer, or freeze
 the witness explicitly as a declared constant input.</p>
-<p>Audit: <code>docs/audits/2026-08-19-tier-e-orphan-triage.md</code></p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-19-tier-e-orphan-triage.md"><code>docs/audits/2026-08-19-tier-e-orphan-triage.md</code></a></p>
 <h2>2026-08-19 — Parts 2-4: provenance trace + the gate that let it through</h2>
 <p><strong>One real paper defect.</strong> <code>content/values/registry.ts</code> pins
 <code>B_4He_AME_MeV = 28.295674</code> from a producerless artifact; the corpus's own
 AME2020 source says <code>28.295673</code>, and all five compute consumers use the AME
 value. <strong>The paper prints a different last digit than the compute layer.</strong>
 Which digit is right needs the actual AME table — a back-of-envelope from mass
-excesses gave a third value (~28.29566). This is the <code>fvxq</code> UNSAFE class.</p>
-<p>Source: commit <code>e52487a2</code> (2026-04-20) records that run as a FAILURE
+excesses gave a third value (~28.29566). This is the <a href="../fvxq/"><code>fvxq</code></a> UNSAFE class.</p>
+<p>Source: commit <a href="https://github.com/litlfred/qou/commit/e52487a2"><code>e52487a2</code></a> (2026-04-20) records that run as a FAILURE
 ("blows up to 1.98M MeV"); the registry pins its experimental <strong>by-product</strong>
 field. Producer never committed.</p>
 <p><strong>The gate.</strong> <code>witness_provenance_audit.classify</code> scored by emptiness, and a
@@ -1376,7 +1376,7 @@ dangerous verdict — a phantom red that trains agents to skip a gate, or a fals
 orphan whose recommended disposition is deletion.</p>
 <h3>Tier-E accounting, Parts 1-4</h3>
 <p><code>186 -> 134</code>. <strong>28% tool error, 7% genuinely dead, 65% load-bearing.</strong></p>
-<p>Open owner decisions: re-point <code>B_4He_AME_MeV</code> (gated on <code>fvxq</code>); downgrade or
+<p>Open owner decisions: re-point <code>B_4He_AME_MeV</code> (gated on <a href="../fvxq/"><code>fvxq</code></a>); downgrade or
 reconstruct the two <code>mba-step02</code> blocks at <code>status: "verified"</code>; which of the
 five prose witnesses belong on the acknowledged floor.</p>
 <h2>Reclassified 2026-09-05 — mechanical backlog, misfiled into an owner-gated cluster</h2>
@@ -1390,7 +1390,7 @@ Cluster 7 attributed to this bean (a <code>status: verified</code> downgrade, wh
 step inside the work) and <strong>wrong about the bean as a whole</strong>. The Tier-E
 accounting at the end names three open owner decisions:</p>
 <ul>
-<li>re-point <code>B_4He_AME_MeV</code> (gated on <code>fvxq</code>);</li>
+<li>re-point <code>B_4He_AME_MeV</code> (gated on <a href="../fvxq/"><code>fvxq</code></a>);</li>
 <li>downgrade or reconstruct the two <code>mba-step02</code> blocks at <code>status: "verified"</code>;</li>
 <li>which of the five prose witnesses belong on the acknowledged floor.</li>
 </ul>
@@ -1413,12 +1413,12 @@ measured and blind to how the tree was spelled.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 94 PR (<code>litlfred/qou#8500</code>)</strong>: Formalized <code>FamilyChainErrorPartitionLedger</code>, <code>canonicalFamilyChainErrorPartitionLedger</code>, <code>family_chain_three_way_decomposition</code>, and <code>family_chain_cubic_factorization</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>).</li>
+<li><strong>Round 94 PR (<a href="https://github.com/litlfred/qou/issues/8500"><code>litlfred/qou#8500</code></a>)</strong>: Formalized <code>FamilyChainErrorPartitionLedger</code>, <code>canonicalFamilyChainErrorPartitionLedger</code>, <code>family_chain_three_way_decomposition</code>, and <code>family_chain_cubic_factorization</code> in <code>QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot</code> with 80-dps witness (<code>HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 <h2>2026-12-03 — re-parented (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Parent <code>qou-5vkl</code> -> <code>dgap</code>. This bean's own body says "Parent dgap", and <code>dgap</code> (the derivation-chain drain feature) is its tier programme; a task under a feature is a legal parent. No content change.</p>
+<p>Parent <a href="../qou-5vkl/"><code>qou-5vkl</code></a> -> <a href="../dgap/"><code>dgap</code></a>. This bean's own body says "Parent dgap", and <a href="../dgap/"><code>dgap</code></a> (the derivation-chain drain feature) is its tier programme; a task under a feature is a legal parent. No content change.</p>
 
 
 </section>

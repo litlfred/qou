@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:03:26Z">2026-08-16 13:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T08:27:17Z">2026-11-20 08:27 UTC</time></td></tr>
     </tbody></table>
@@ -1220,24 +1220,24 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>T2 geodesic-uniqueness, WALL-4. DEPENDS ON WALL-3 lower bound (bean qou-i0sr).</p>
+<p>T2 geodesic-uniqueness, WALL-4. DEPENDS ON WALL-3 lower bound (bean <a href="../qou-i0sr/">qou-i0sr</a>).</p>
 <p>OPEN: a constant-speed IsHypMinimizer γ between two z-axis points (0,0,a),(0,0,b)
 is pointwise the vertical segment vseg a b. Mechanism: equality in the WALL-3
-lower-bound chain (qou-i0sr) is only attained when
+lower-bound chain (<a href="../qou-i0sr/">qou-i0sr</a>) is only attained when
 (i) ‖γ'(t)‖ = |(γ' t) 2| a.e. ⇒ the horizontal components of γ' vanish ⇒ γ's
 x,y coordinates are constant = 0 (they are 0 at the endpoints on the z-axis);
 (ii) z monotone (z' does not change sign) so |∫ (log∘z)'| = ∫ |(log∘z)'|;
 (iii) constant speed |z'|/z ≡ const pins z(t) = a·(b/a)^t exactly ⇒ γ = vseg.
-Blocked until qou-i0sr lands (the equality-case analysis is meaningless without
+Blocked until <a href="../qou-i0sr/">qou-i0sr</a> lands (the equality-case analysis is meaningless without
 the inequality it saturates). Then this is the strict-convexity / equality-case
 argument: substantial but mechanical once the lower bound exists.</p>
 <p>Landed prerequisite: HyperbolicGeodesicZAxis.lean has vseg, hypSpeed_vseg_eq
 (constant speed), admissiblePath_vseg — the target the uniqueness pins to.</p>
 <hr>
-<p>UPDATE 2026-08-16 (PR #5253): DEPENDENCY CLEARED, still OPEN. WALL-3 lower bound (qou-i0sr)
+<p>UPDATE 2026-08-16 (<a href="https://github.com/litlfred/qou/pull/5253">PR #5253</a>): DEPENDENCY CLEARED, still OPEN. WALL-3 lower bound (<a href="../qou-i0sr/">qou-i0sr</a>)
 landed, so the EXACT z-axis distance dH_zpt = ofReal|log(b/a)| is now available, and
-pathLenH_vseg_eq_dH gives vseg's minimal field. The certified metric (dH_eq_zero_eq, PR
-#5253) is also available now.</p>
+pathLenH_vseg_eq_dH gives vseg's minimal field. The certified metric (dH_eq_zero_eq, <a href="https://github.com/litlfred/qou/pull/5253">PR
+#5253</a>) is also available now.</p>
 <p>REMAINING (the equality-case analysis; tractable but ~400-600 lines, NOT attempted this
 session to avoid a stalled half-proof): a constant-speed IsHypMinimizer γ from zpt a to
 zpt b equals vseg a b pointwise. Exact steps:
@@ -1245,7 +1245,7 @@ zpt b equals vseg a b pointwise. Exact steps:
 chain ∫‖γ'‖/z ≥ ∫|z'|/z ≥ |∫z'/z| = |log(b/a)|, equality forces ∫(‖γ'‖-|z'|)/z = 0 with
 nonneg integrand ⇒ (Mathlib integral_eq_zero_iff_of_nonneg_ae) ‖γ'‖ = |z'| a.e. ⇒ the
 two horizontal components of γ' are 0 a.e. Each horizontal coord deriv is integrable
-(bounded by ‖γ'‖ = g·z, z bounded by height ceiling — REUSE height_le from PR #5253),
+(bounded by ‖γ'‖ = g·z, z bounded by height ceiling — REUSE height_le from <a href="https://github.com/litlfred/qou/pull/5253">PR #5253</a>),
 so FTC-2 (intervalIntegral.integral_eq_sub_of_hasDerivAt) gives the coord constant;
 = 0 at t=0 (zpt a) ⇒ ≡ 0. [REUSE deriv_coord, abs_coord_le_norm, speedFn machinery.]
 (b) Z MONOTONE. Equality ∫|z'|/z = |∫z'/z| forces z'/z single-signed ⇒ z monotone.
@@ -1255,13 +1255,13 @@ Mathlib tools confirmed present: integral_eq_zero_iff_of_nonneg_ae, ae_eq_of_ae_
 Blocker to closing the WALL (ykt7) is NOT xidi alone — 0a0z (boundary inversion) is also required.</p>
 <h2>Round 63 Progress (<code>lane-e667</code>)</h2>
 <ul>
-<li>Formalized <code>qou-ipsl</code>, <code>qou-jbo8</code>, <code>qou-n4pv</code>, <code>qou-vspi</code>, <code>qou-xidi</code> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
+<li>Formalized <a href="../qou-ipsl/"><code>qou-ipsl</code></a>, <a href="../qou-jbo8/"><code>qou-jbo8</code></a>, <a href="../qou-n4pv/"><code>qou-n4pv</code></a>, <a href="../qou-vspi/"><code>qou-vspi</code></a>, <a href="./"><code>qou-xidi</code></a> in <code>QOU.Foundations.NormedDifferentialFormGaussianLogNormalCanonicalProductContactReebZAxisUniqueness</code> (<code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0 CRITICAL / 0 major / 0 advisory</code> across all 6 static vacuity &#x26; borrowed-name audits).</li>
 <li>Verified with 80-dps <code>mpmath</code> probe and 2-commit witness stamp (<code>COMMIT1 = b0bb4be019c48c6d750a29bf091882a789b109a9</code>, <code>COMMIT2 = 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>, <code>scriptHash = a7de56fcc07c</code>, <code>allPassed = true</code>).</li>
 <li>Opened PR <a href="https://github.com/litlfred/qou/pull/8320">https://github.com/litlfred/qou/pull/8320</a> (<code>ready-to-merge</code>, <code>release</code>, <code>ready: 74c1cf2230253f7a4d2cbdca2850c03f0413149f</code>).</li>
 <li>Keeping bean at <code>status: in-progress</code> pending merge and verification.</li>
 </ul>
-<h2>2026-11-20 — W10 (qou-c8p8 workstream)</h2>
-<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, PR #8530): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
+<h2>2026-11-20 — W10 (<a href="../qou-c8p8/">qou-c8p8</a> workstream)</h2>
+<p>Stalled-claim takeover by W10 (session_01VQDpPeWFnvbDUN18UJ6CyC, <a href="https://github.com/litlfred/qou/pull/8530">PR #8530</a>): prior claim's backing branch had no commit for >3 h (lane-e667 branches last pushed 2026-11-17). The lane-e667 'Progress Update' sections above refer to unmerged bundle PRs and are NOT the closure.</p>
 <p>Subject proved on main: <code>zaxis_minimizer_eq_vseg</code> (HyperbolicGeodesicZAxisUniqueness.lean:97). Re-checked 2026-11-20, axioms clean.</p>
 
 

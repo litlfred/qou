@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T06:41:11Z">2026-08-30 06:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:14Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Generalised from qou-5ll9, where <code>atomic-tr-m-helium4.witness.json</code> was shown
+<p>Generalised from <a href="../qou-5ll9/">qou-5ll9</a>, where <code>atomic-tr-m-helium4.witness.json</code> was shown
 to hold a convention-C |tr_M(proton)| — proven to 50 digits by
-<code>computations/audits/he4_witness_convention_attribution_probe.py</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/he4_witness_convention_attribution_probe.py"><code>computations/audits/he4_witness_convention_attribution_probe.py</code></a>:</p>
 <pre><code>C-frame  1.0653062286131670594     recorded  1.0653062286131670594
 D-frame  1.1457597822878355047     |D-rec|/rec = 0.0755215
 </code></pre>
@@ -1260,9 +1260,9 @@ likely here,
 (c) hardcoded constants in live code — the four above, and possibly more.</p>
 <p>Only (c) is confirmed, and only for those four. Do NOT report "31 stale
 files"; report "31 carry the value, 4 confirmed hardcoded as live references."</p>
-<h2>🛑 THE LITERAL SCAN MISSED CONTENT AND LEAN ENTIRELY (2026-09-05, from <code>qou-i229</code>)</h2>
+<h2>🛑 THE LITERAL SCAN MISSED CONTENT AND LEAN ENTIRELY (2026-09-05, from <a href="../qou-i229/"><code>qou-i229</code></a>)</h2>
 <p>Probe: <code>the_character_closure_block_and_a_lean_file_publish_convention_c_probe.py</code>
-(5/5). Found by <code>scripts/witness-block-agreement.py</code>, not by any scan for this
+(5/5). Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/witness-block-agreement.py"><code>scripts/witness-block-agreement.py</code></a>, not by any scan for this
 value.</p>
 <p><strong>The "31 files" count is a floor, and it undercounts by construction.</strong> This
 bean scanned for the literal <code>1.06530622861316</code>. Two live sites carry the same
@@ -1273,7 +1273,7 @@ QOU/Interactions/MarkovPeelH3.lean               1.065306228592389333
 (this bean scanned for)                          1.06530622861316
 </code></pre>
 <p>A literal scan cannot bridge three renderings of one number. This is the rounding
-lesson <code>qou-i229</code> opened with, arriving from the other side: there it inflated a
+lesson <a href="../qou-i229/"><code>qou-i229</code></a> opened with, arriving from the other side: there it inflated a
 count fourfold, here it silently zeroed one. <strong>Anything relying on that 31 should
 be re-derived with a rounding-aware match, and <code>content/</code> and <code>lean/</code> belong in
 scope — the bean's own buckets (a)/(b)/(c) are all about <code>computations/</code>.</strong></p>
@@ -1351,13 +1351,13 @@ neutron   0.98774375682050346      0.47513351767415624
 </code></pre>
 <p>Not a pin shift, not a convention shift — the ratios are not even constant
 (1.8206, 2.0789). The script is <strong>unchanged since the witness was generated</strong>
-(<code>scriptCommitSha</code> <code>fca08de7d29a</code> is its last commit), so the difference is a
+(<code>scriptCommitSha</code> <a href="https://github.com/litlfred/qou/commit/fca08de7d29a"><code>fca08de7d29a</code></a> is its last commit), so the difference is a
 dependency, not the code.</p>
 <h3>🛑 DIAGNOSED, AND MY FIRST ANSWER WAS WRONG</h3>
 <p>I wrote above that "the difference is a dependency, not the code". <strong>Backwards.
 It is the code, and the change was authorised.</strong></p>
 <p><code>atom_braid_word_3A</code> lays each nucleon's confinement core down grouped or
-alternating. The <strong>owner ruling</strong> of 2026-09-05 (<code>qou-hu1f</code>) made the alternating
+alternating. The <strong>owner ruling</strong> of 2026-09-05 (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) made the alternating
 <code>(σ₀σ₁⁻¹)³</code> — <em>borromean</em> — the default. This witness was computed <strong>2026-08-29,
 before the ruling</strong>, and never regenerated. Measured at the muon pin with the
 kernel forced down its pure-Python path:</p>
@@ -1371,7 +1371,7 @@ better diagnosis than the one I first published in the migration commit.</p>
 same), and <strong>not my <code>pyhecke_native</code> rebuild</strong> — the pure-Python fallback gives
 <code>0.6293</code> too, so both paths agree and the native is irrelevant to the value.</p>
 <h3>THE BACKLOG THIS EXPOSES IS NOT TRACKED ANYWHERE</h3>
-<p><code>qou-hu1f</code> counts the consumers of <code>build_atom_nf_mp</code> (<strong>7</strong>). The ruling
+<p><a href="../qou-hu1f/"><code>qou-hu1f</code></a> counts the consumers of <code>build_atom_nf_mp</code> (<strong>7</strong>). The ruling
 actually landed on <code>atom_braid_word_3A</code>, which has</p>
 <pre><code>339  live Python callers
   7  that name `intra_order` explicitly
@@ -1380,7 +1380,7 @@ actually landed on <code>atom_braid_word_3A</code>, which has</p>
 </code></pre>
 <p>Every witness among those generated before 2026-09-05 and not regenerated since
 is in this witness's position. <strong>That is the real scope of the ruling, and it is
-recorded in <code>qou-hu1f</code>.</strong></p>
+recorded in <a href="../qou-hu1f/"><code>qou-hu1f</code></a>.</strong></p>
 <h3>CONSEQUENCE FOR THE MIGRATION IN THIS BEAN</h3>
 <p>The five nuclei were migrated C → D from this witness, so they are correct in
 <strong>convention</strong> and wrong in <strong>ordering</strong> — <code>1.1458</code> where the ruling implies
@@ -1463,7 +1463,7 @@ h9_correction_series   S is 7.552 % HIGH under C   (S_C/S_D = 1.0755215)
 </code></pre>
 <p>And each of these files resolves <code>Q_50_DIGIT_STR</code> for <code>q</code> while hardcoding a
 C-frame <code>tr_M</code> — a CONVENTION STRADDLE INSIDE ONE COMPUTED QUANTITY, the same
-structural defect as the pin straddle in qou-y313, one layer up.</p>
+structural defect as the pin straddle in <a href="../qou-y313/">qou-y313</a>, one layer up.</p>
 <p><strong>(2) <code>derivation_chain.py</code> — 7 occurrences, incl. a full 50-digit string.</strong></p>
 <pre><code>:79   comment;  :97-98 floats;  :112-113 50-digit strings;
 :146-147 with the comment "11-crossing typed B_3 (uud)"
@@ -1488,7 +1488,7 @@ laundering defect sitting on top of the convention one.</p>
 <code>skein_proton_canonical.py:184</code>.</p>
 <h3>THE PRIOR REGENERATION SWEEP COULD NOT HAVE FIXED ANY OF THIS</h3>
 <p><code>.work/convention-c-regen*.jsonl</code> records a producer-by-producer regeneration
-pass (87 / 68 / 90 producers). <code>markov/markov_weights_symbolic.py</code> is in it and
+pass (87 / 68 / 90 producers). <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_weights_symbolic.py"><code>markov/markov_weights_symbolic.py</code></a> is in it and
 is logged <strong><code>ok</code>, 5.2 s</strong> — and it still emits the C constant today, because
 re-running a producer cannot change a hardcoded literal. The other affected
 producers (<code>atomic_tr_m_helium4</code>, <code>atomic_tr_m_mpfr_50dps</code>, <code>skein_proton_canonical</code>,
@@ -1556,14 +1556,14 @@ the artifact; cannot be regenerated. Unchanged.</li>
 deprecated mirror, correctly left alone.</li>
 <li>The <strong>Model B</strong> leg of the six-term sweep, which turned out to be worse than
 a missing witness: the producer it names has never existed. Split to
-<code>qou-imkb</code> with the measurement.</li>
+<a href="../qou-imkb/"><code>qou-imkb</code></a> with the measurement.</li>
 </ul>
 <h2>2026-08-30 (second pass) — the "no producer" residue is SCOPED, and I was wrong about why</h2>
 <p><code>markov-peel-atomic-tr-m.derivation.json</code> was listed here as unfixable — "no
 producer recorded anywhere in the artifact; cannot be regenerated."</p>
 <p><strong>True but misleading, and it is the fourth blocker I have understated this
 session.</strong> It is not a producer output at all. It is a <strong>hand-authored
-derivation-chain document</strong> (PR #516) with a <code>steps</code> array of prose. There is
+derivation-chain document</strong> (<a href="https://github.com/litlfred/qou/pull/516">PR #516</a>) with a <code>steps</code> array of prose. There is
 nothing to regenerate; the numbers are typed into a record. So the fix was
 never a compute — it was an edit.</p>
 <p><strong>Both of its numeric steps are convention C</strong>, and it is worse than the one
@@ -1594,16 +1594,16 @@ convention-independent and are marked as such.</p>
 <p><strong>Residues after this pass:</strong> one — the <code>qou-mass/.../data/_deprecated/</code>
 mirror, correctly left alone.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M6 (qou-2cof) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<p>Tracked under carrier M6 (<a href="../qou-2cof/">qou-2cof</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>31 files carrying a convention-C <code>tr_M(p)</code> as a recorded VALUE, with 4 live
 producers hardcoding it as a reference. A hardcoded reference value is
 invisible to the value audit, which evaluates <code>z</code> bindings, not published
 constants. Live, and it is the sharpest of the 41: a recorded number cannot be
 re-spelled into visibility.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>2026-10-10 re-measure: the SERIOUS SUBSET is 4 -> 0, and the 32 are triaged (bean <code>qou-am5t</code>)</h2>
-<p>Re-measured on <code>main</code> <code>3bfe6c5037</code>, by the literal, as this bean prescribes.</p>
+<h2>2026-10-10 re-measure: the SERIOUS SUBSET is 4 -> 0, and the 32 are triaged (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>Re-measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/3bfe6c5037"><code>3bfe6c5037</code></a>, by the literal, as this bean prescribes.</p>
 <h3>The four hardcoded references: all clear</h3>
 <table>
 <thead>
@@ -1614,19 +1614,19 @@ re-spelled into visibility.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/skein_proton_canonical.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/skein_proton_canonical.py"><code>computations/skein_proton_canonical.py</code></a></td>
 <td><strong>0</strong></td>
 </tr>
 <tr>
-<td><code>computations/probes/rho_f_categorical_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_f_categorical_probe.py"><code>computations/probes/rho_f_categorical_probe.py</code></a></td>
 <td><strong>0</strong></td>
 </tr>
 <tr>
-<td><code>computations/canonical_tr_m_three_path_comparison.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_tr_m_three_path_comparison.py"><code>computations/canonical_tr_m_three_path_comparison.py</code></a></td>
 <td><strong>0</strong></td>
 </tr>
 <tr>
-<td><code>computations/markov/markov_weights_symbolic.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_weights_symbolic.py"><code>computations/markov/markov_weights_symbolic.py</code></a></td>
 <td>1 — and it is the <strong>comment recording the fix</strong> (<code>CONVENTION FIX (2026-08-30, bean qou-46ab)</code>), not a constant</td>
 </tr>
 </tbody>
@@ -1659,7 +1659,7 @@ worktrees). The <strong>neutron</strong> literal <code>0.92323329718615</code> d
 <td>1</td>
 </tr>
 <tr>
-<td><code>computations/q0_sweep_full_309_result.txt</code> — the deliberate sweep record this bean itself predicted would be bucket (b)</td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_sweep_full_309_result.txt"><code>computations/q0_sweep_full_309_result.txt</code></a> — the deliberate sweep record this bean itself predicted would be bucket (b)</td>
 <td>1</td>
 </tr>
 <tr>
@@ -1673,10 +1673,10 @@ worktrees). The <strong>neutron</strong> literal <code>0.92323329718615</code> d
 </tbody>
 </table>
 <p>Bean bodies and dated audit docs are deliberately left, same decision as the
-<code>4.66e6</code> drain (<code>qou-3nva</code>): rewriting a figure inside a dated record falsifies
+<code>4.66e6</code> drain (<a href="../qou-3nva/"><code>qou-3nva</code></a>): rewriting a figure inside a dated record falsifies
 the record.</p>
 <h3>The one live producer — fixed, and it was a CROSS-CHECK TARGET</h3>
-<p><code>computations/habiro/habiro_coefficients_atomic.py:95</code>. Its docstring declared
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_coefficients_atomic.py#L95"><code>computations/habiro/habiro_coefficients_atomic.py:95</code></a>. Its docstring declared
 <em>"Canonical Wenzl-bridge convention"</em> and then published, as the numbers to
 verify the producer against:</p>
 <pre><code>proton:   1.0653062286131670      &#x3C;- convention C
@@ -1696,7 +1696,7 @@ D computation as wrong.</p>
 <p><strong>The cited witness is MUON-pinned</strong> — <code>q0Anchor: "muon"</code>,
 <code>q0Value: 1.10997859564273904668…</code> — the ideal CAL-2 layer, while production
 compute defaults to the proton pin (owner directive 2026-08-07). So it is not
-a drop-in target for a proton-pinned run. That is bean <code>qou-3zby</code>'s subject
+a drop-in target for a proton-pinned run. That is bean <a href="../qou-3zby/"><code>qou-3zby</code></a>'s subject
 (<em>"cross-check-trM-1ppb committed witness is stale on main — C/D straddle"</em>)
 and this is independent corroboration of it from a consumer.</p>
 </li>
@@ -1723,7 +1723,7 @@ plus 1 cross-check target, all now either removed or scoped. What is left under
 this bean is the two findings above, of which the three-value spread is the
 substantive one. Leaving <code>todo</code> rather than completing, per the rule against
 closing a bean whose live subject is an unsettled measurement.</p>
-<h2>2026-10-10 re-measure on <code>main</code> <code>ac111c1814</code>: the serious subset is RESOLVED, and the re-derivation this bean asked for is done</h2>
+<h2>2026-10-10 re-measure on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a>: the serious subset is RESOLVED, and the re-derivation this bean asked for is done</h2>
 <h3>The 4 hardcoding producers — all four now READ the value</h3>
 <p>This bean's "THE SERIOUS SUBSET — 4 live producers HARDCODE it as a REFERENCE"
 is closed, and closed the right way rather than by substituting the D literal.
@@ -1739,7 +1739,7 @@ moves again, and it carries no way for a reader to tell which frame it is
 in."</em></p>
 </blockquote>
 <p>All three named files import it (<code>skein_proton_canonical.py:63</code>,
-<code>markov_weights_symbolic.py:323</code>, <code>probes/rho_f_categorical_probe.py:78</code>); the
+<code>markov_weights_symbolic.py:323</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/rho_f_categorical_probe.py#L78"><code>probes/rho_f_categorical_probe.py:78</code></a>); the
 surviving <code>1.0653062286</code> mentions in them are prose explaining what was removed.</p>
 <p>Measured over every tracked <code>.py</code> outside <code>_deprecated</code>: <strong>0 live-numeric
 sites.</strong> Classifying all 35 carriers of either literal —</p>
@@ -1799,12 +1799,12 @@ one end of the same quantity to the other. <code>1.065306228</code> is still spe
 (the D value is <code>1.1457…</code>), so 84 is the honest surface.</p>
 <p>The 49 files between 35 and 84 are not noise: <strong>33 of them carry
 <code>1.0653062285923893…</code></strong>, which is the <code>*-tr-M-q0</code> / <code>markov-trace-assembly-*</code>
-chain pair's value (<code>qou-1ucq</code>), and it diverges from this bean's literal at
+chain pair's value (<a href="../qou-1ucq/"><code>qou-1ucq</code></a>), and it diverges from this bean's literal at
 the <strong>11th</strong> significant digit, rel <code>1.9504e-11</code>.</p>
 <h3>🛑 Three things I checked expecting to find a defect, and did not</h3>
 <p>Recorded so the next reader does not re-walk them.</p>
 <ol>
-<li><strong>A-vs-B at <code>1.95e-11</code> is NOT a contradiction.</strong> Both chains in <code>qou-1ucq</code>
+<li><strong>A-vs-B at <code>1.95e-11</code> is NOT a contradiction.</strong> Both chains in <a href="../qou-1ucq/"><code>qou-1ucq</code></a>
 declare <code>target_tolerance: 1e-09</code>, and <code>1.95e-11</code> is <em>inside</em> that. It is a
 precision difference between a 50-dps witness and a 1e-9-tolerance chain,
 which is exactly why a <strong>rounding-aware</strong> match is the right instrument
@@ -1823,13 +1823,13 @@ the quantity."</em></li>
 <h3>Status</h3>
 <p>The <strong>serious subset is resolved</strong> and the asked-for re-derivation is done, so
 what remains is the 12 markdown-prose carriers plus the 12 Python comments.
-Those are records of the migration, and per the <code>4.66e6</code> precedent (<code>qou-3nva</code>)
+Those are records of the migration, and per the <code>4.66e6</code> precedent (<a href="../qou-3nva/"><code>qou-3nva</code></a>)
 dated records are deliberately left. <strong>Re-scoped to the prose carriers alone</strong>;
 anyone quoting "31 files" should quote <strong>84 at 10 digits / 35 at 15 / 7 at 20</strong>
 and say which.</p>
-<h2>Round 63 Update (PR #8257)</h2>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
 <ul>
-<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code>, Commit 1 <code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code>, <code>scriptHash: 1bf530249a70</code>).</li>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

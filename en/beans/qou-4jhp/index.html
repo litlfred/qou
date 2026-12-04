@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-15T09:00:38Z">2026-11-15 09:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:30:00Z">2026-11-21 12:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,36 +1220,36 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent epic: <code>qou-s4ws</code> (tracker #7735), owner decision S3 = yes (fix qa-sweep).
+<p>Parent epic: <a href="../qou-s4ws/"><code>qou-s4ws</code></a> (tracker <a href="https://github.com/litlfred/qou/issues/7735">#7735</a>), owner decision S3 = yes (fix qa-sweep).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8RPNkJLAu7MkUPE3f">https://claude.ai/code/session_01Qmmkt8RPNkJLAu7MkUPE3f</a></p>
 <h2>Reproduction (measured 2026-11-15, corpus 2de71e518)</h2>
-<p><code>scripts/setup-folio-assistant.sh</code> at the pin <code>b61e856</code>, then
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> at the pin <a href="https://github.com/litlfred/qou/commit/b61e856"><code>b61e856</code></a>, then
 <code>bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts &#x3C;block>.md</code>:</p>
 <pre><code>error: Cannot find module '../../cat-harness/schemas/kg/cat-harness'
   from '.../folio-assistant-sci/pipeline/qa-checkers-triviality.ts'
 </code></pre>
 <h2>Root cause — inside the platform lock, not in qou</h2>
-<p>The pin's <code>index.lock.json</code> mounts <code>folio-assistant-sci@1e31c506</code>. That commit
+<p>The pin's <a href="https://github.com/litlfred/qou/blob/HEAD/index.lock.json"><code>index.lock.json</code></a> mounts <code>folio-assistant-sci@1e31c506</code>. That commit
 still imports <code>../../cat-harness/schemas/kg/cat-harness</code> (value import, line 79;
 the two <code>block-qa</code> imports are <code>import type</code> and are erased by Bun). The
-<code>b61e856</code> bump (bean 8lcl, folio-assistant#2774) moved those schemas to
+<a href="https://github.com/litlfred/qou/commit/b61e856"><code>b61e856</code></a> bump (bean 8lcl, folio-assistant#2774) moved those schemas to
 <code>cat-harness-tools/schemas/</code> and re-pointed qou, but its lock did not include
-sci#140 (<code>689a0e7</code>, "8lcl: point the QA checkers ... at cat-harness-tools/schemas"),
+sci#140 (<a href="https://github.com/litlfred/qou/commit/689a0e7"><code>689a0e7</code></a>, "8lcl: point the QA checkers ... at cat-harness-tools/schemas"),
 which landed the same day. So the pinned platform is internally inconsistent.
 It is not a missing sibling clone: all 11 layers mount fine (<code>mount:lock: OK</code>).</p>
 <p><strong>No qou-side fix exists that is not a pin move</strong> — the broken file is a mounted
 platform file. (A shim file in the mount would be a hack against the fixity digest.)</p>
-<h2>Smallest fixing pin: <code>a6e58846b</code> (folio-assistant#2785, 2026-10-30)</h2>
-<p>First platform commit after <code>b61e856</code> whose lock mounts a sci descendant of
-<code>689a0e7</code> (sci <code>977a5dc</code>). Searched the lock history in order. It is 13,842
+<h2>Smallest fixing pin: <a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a> (folio-assistant#2785, 2026-10-30)</h2>
+<p>First platform commit after <a href="https://github.com/litlfred/qou/commit/b61e856"><code>b61e856</code></a> whose lock mounts a sci descendant of
+<a href="https://github.com/litlfred/qou/commit/689a0e7"><code>689a0e7</code></a> (sci <a href="https://github.com/litlfred/qou/commit/977a5dc"><code>977a5dc</code></a>). Searched the lock history in order. It is 13,842
 commits past the pin (platform main is 14,469 past).</p>
-<p>Measured at <code>a6e58846b</code>, same corpus:</p>
+<p>Measured at <a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a>, same corpus:</p>
 <table>
 <thead>
 <tr>
 <th>check</th>
-<th><code>b61e856</code> (pin)</th>
-<th><code>a6e58846b</code></th>
+<th><a href="https://github.com/litlfred/qou/commit/b61e856"><code>b61e856</code></a> (pin)</th>
+<th><a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a></th>
 </tr>
 </thead>
 <tbody>
@@ -1264,18 +1264,18 @@ commits past the pin (platform main is 14,469 past).</p>
 <td><strong>crashes</strong>: <code>lean-formal-ref</code> moved <code>cat-harness-tools/pipeline/</code> -> <code>folio-assistant-sci/pipeline/</code></td>
 </tr>
 <tr>
-<td>run-validate, 2 imports re-pointed (<code>scripts/run-validate.ts</code>, <code>scripts/preload-registry.ts</code>)</td>
+<td>run-validate, 2 imports re-pointed (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/preload-registry.ts"><code>scripts/preload-registry.ts</code></a>)</td>
 <td>—</td>
 <td><strong>16 issues, byte-identical lines</strong></td>
 </tr>
 </tbody>
 </table>
 <p>So the bump is a 4-site commit: <code>.folio-assistant-pin</code>, <code>build.yml</code> <code>uses:</code>,
-<code>qou.config.json</code> sci <code>ref</code> (per the pin file's coupling note), plus the 2 imports.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou.config.json"><code>qou.config.json</code></a> sci <code>ref</code> (per the pin file's coupling note), plus the 2 imports.</p>
 <h2>What a qa-sweep refresh would produce (dry-run at a6e58846b)</h2>
 <p>Note: qa-sweep at this platform writes to <code>test/results/block-qa/</code> (gitignored;
 published to the qa-reports branch per owner ruling 2026-10-04 decision 11,
-<code>qou.json</code> dir <code>qa</code>), NOT to the 3652 committed in-tree <code>&#x3C;block>.qa.json</code>.
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> dir <code>qa</code>), NOT to the 3652 committed in-tree <code>&#x3C;block>.qa.json</code>.
 And it takes ONE path per call; extra paths are ignored without a warning.</p>
 <table>
 <thead>
@@ -1342,15 +1342,15 @@ And it takes ONE path per call; extra paths are ignored without a warning.</p>
 <p><code>calibration-inputs.md:208</code>: <code>voice-unicode-crash</code> (critical) + <code>voice-emoji-content</code>
 on the <code>> **⚠ Vintage: this row is CODATA 2018 ...**</code> banner (the <code>⚠</code>), and
 <code>voice-author-notes-pollution</code> x2 at :212 (a status banner in prose, §4d).
-Pre-existing (blame fee4ad592), not introduced by #7825. Not fixed here.</p>
+Pre-existing (blame fee4ad592), not introduced by <a href="https://github.com/litlfred/qou/issues/7825">#7825</a>. Not fixed here.</p>
 <h2>Still open (owner)</h2>
 <ol>
-<li>Move the pin to <code>a6e58846b</code> (or later)? Default: nothing changes, qa-sweep stays unloadable.</li>
+<li>Move the pin to <a href="https://github.com/litlfred/qou/commit/a6e58846b"><code>a6e58846b</code></a> (or later)? Default: nothing changes, qa-sweep stays unloadable.</li>
 <li>Where should refreshed verdicts land — in-tree <code>.qa.json</code> or the qa-reports store?</li>
 </ol>
-<h2>2026-11-15 — owner rulings P1 = B, P2 = yes (relayed by coordinator qou-s4ws)</h2>
+<h2>2026-11-15 — owner rulings P1 = B, P2 = yes (relayed by coordinator <a href="../qou-s4ws/">qou-s4ws</a>)</h2>
 <ul>
-<li><strong>P1 = B, done on PR #7842 (d00e3c24e):</strong> pin -> platform main 82b389982a. run-validate gives
+<li><strong>P1 = B, done on <a href="https://github.com/litlfred/qou/pull/7842">PR #7842</a> (d00e3c24e):</strong> pin -> platform main 82b389982a. run-validate gives
 16 issues at both pins with the lines identical; qa-sweep loads.
 <strong>Known break found:</strong> platform 0c5468ac46 DELETED <code>.github/workflows/publish.yml</code>, so
 <code>build.yml</code>'s <code>uses:</code> names a missing file. a6e58846b does NOT have this break.
@@ -1358,22 +1358,22 @@ Owner choice at merge: keep B (render entry broken until qou carries its own pub
 fall back to A.</li>
 <li><strong>P2, done (4d63b18f5):</strong> the calibration-inputs vintage banner moved to authorNotes;
 qa-sweep is now clean on that block.</li>
-<li>The sidecar-destination question was appended to <code>qou-6ccl</code> (it already is that question).</li>
+<li>The sidecar-destination question was appended to <a href="../qou-6ccl/"><code>qou-6ccl</code></a> (it already is that question).</li>
 </ul>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-n4r9</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-n4r9/"><code>qou-n4r9</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>Progress 2026-11-16 (Round 49 verification — kept <code>in-progress</code> per owner closure rule)</h2>
 <ul>
-<li><strong>Verified at current <code>.folio-assistant-pin</code> (<code>82b389982a73701b77f723d34d42c77acf41b5b4</code> on <code>origin/main</code>):</strong>
+<li><strong>Verified at current <code>.folio-assistant-pin</code> (<a href="https://github.com/litlfred/qou/commit/82b389982a73701b77f723d34d42c77acf41b5b4"><code>82b389982a73701b77f723d34d42c77acf41b5b4</code></a> on <code>origin/main</code>):</strong>
 <ul>
 <li><code>bun /Users/litlfred/space_cats/folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts --help</code> loads cleanly (<code>EXIT=0</code>) with zero missing-module errors (<code>cat-harness-tools/schemas/kg/cat-harness</code> resolves cleanly).</li>
 </ul>
 </li>
 </ul>
 <h2>2026-11-21 — verified on main and closed (bean drain wave 1, cat-harness-migr)</h2>
-<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <code>2ae54ab4010</code>.</p>
+<p>Session: <a href="https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W">https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W</a>. Checked against <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/2ae54ab4010"><code>2ae54ab4010</code></a>.</p>
 <ul>
-<li><code>.folio-assistant-pin</code> = <code>82b389982a73701b77f723d34d42c77acf41b5b4</code> (bumped by PR #7842, owner ruling P1 = B). The 2026-11-16 note above measured <code>qa-sweep.ts --help</code> loading at that pin with no missing-module error. Both open questions are answered: P1 = B (pin moved), and the verdict-destination question was moved to <code>qou-6ccl</code>.</li>
+<li><code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/82b389982a73701b77f723d34d42c77acf41b5b4"><code>82b389982a73701b77f723d34d42c77acf41b5b4</code></a> (bumped by <a href="https://github.com/litlfred/qou/pull/7842">PR #7842</a>, owner ruling P1 = B). The 2026-11-16 note above measured <code>qa-sweep.ts --help</code> loading at that pin with no missing-module error. Both open questions are answered: P1 = B (pin moved), and the verdict-destination question was moved to <a href="../qou-6ccl/"><code>qou-6ccl</code></a>.</li>
 <li>Still true and NOT closed by this: the <code>build.yml</code> <code>uses:</code> names <code>publish.yml</code>, which platform 0c5468ac46 deleted (recorded in the pin file). That is a separate defect about the render entry point, not about qa-sweep loading.</li>
 </ul>
 

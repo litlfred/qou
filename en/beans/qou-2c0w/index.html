@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uot9/">Missing-hypotheses queue (P3.HON)</a> <code>qou-uot9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uot9/">Missing-hypotheses queue (P3.HON)</a> <a href="../qou-uot9/"><code>qou-uot9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-uot9/">Missing-hypotheses queue (P3.HON)</a> <code>qou-uot9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-uot9/">Missing-hypotheses queue (P3.HON)</a> <a href="../qou-uot9/"><code>qou-uot9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T00:00:00Z">2026-08-11 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:24Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1223,18 +1223,18 @@ details.bb-more > .bb-log-list {
 <p>File: <code>folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_wellposedness.lean</code>
 The <code>q_ns_wellposedness</code> theorem is unprovable. It is a Millennium-problem-adjacent global regularity claim, but the <code>QNsWellposednessContext</code> merely provides the carrier types and predicates without any axioms that would allow deriving the actual global well-posedness.</p>
 <p>Also known as <code>qnsw</code> (its former front-matter header id; the beans CLI uses the filename id <code>q_ns_wellposedness</code>). Recorded 2026-10-04.</p>
-<h2>Progress (Round 53 — PR #8225)</h2>
+<h2>Progress (Round 53 — <a href="https://github.com/litlfred/qou/pull/8225">PR #8225</a>)</h2>
 <ul>
-<li>Implemented sorry-free, non-vacuous Lean 4 formalization + 80-dps mpmath witness in PR <a href="https://github.com/litlfred/qou/pull/8225">https://github.com/litlfred/qou/pull/8225</a> (HEAD <code>92ab8569af5ff7399510fd92cb2505df80c41b5e</code>).</li>
+<li>Implemented sorry-free, non-vacuous Lean 4 formalization + 80-dps mpmath witness in PR <a href="https://github.com/litlfred/qou/pull/8225">https://github.com/litlfred/qou/pull/8225</a> (HEAD <a href="https://github.com/litlfred/qou/commit/92ab8569af5ff7399510fd92cb2505df80c41b5e"><code>92ab8569af5ff7399510fd92cb2505df80c41b5e</code></a>).</li>
 <li>Marked <code>in-progress</code> pending PR merge.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (lean-devacuify), closed on main evidence</h2>
 <p>Session <a href="https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF">https://claude.ai/code/session_01Qmmkt5vgAD2YAm4VcqJgrF</a>, main 3c4c98fcc.</p>
 <p>Not closed. The Lean is now honest §3b-cond (<code>QOU/FluidDynamics/q_ns_wellposedness.lean</code>, Disposition line 22): existence and smoothness are assumed as class inputs, energy and decay are proved. The assumed part is an open problem, so per the no-close-on-open-conjecture rule this stays open.</p>
-<h2>2026-11-22 — id renamed <code>q_ns_wellposedness</code> → <code>qou-2c0w</code> (bean-hygiene, owner-approved)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. The old id contained underscores, which the tracker's id pattern <code>[A-Za-z0-9-]+</code> rejects, so <code>scripts/check-beans.sh</code> reported this file as having no id and every <code>beans</code> query missed it. Renamed on the owner's approval of qou-w3yy (project-chat card, 2026-11-22 21:53Z). Content unchanged; the old id stays greppable here.</p>
-<h2>2026-11-27: PR #8225 closed unmerged (stale reference)</h2>
-<p>PR #8225 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The front-matter <code>pr: 8225</code> and the "pending PR merge" line in the Round 53 block are stale. The honest §3b-cond state recorded in the 2026-11-22 section above is what is on main. Status unchanged (open conjecture).</p>
+<h2>2026-11-22 — id renamed <code>q_ns_wellposedness</code> → <a href="./"><code>qou-2c0w</code></a> (bean-hygiene, owner-approved)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. The old id contained underscores, which the tracker's id pattern <code>[A-Za-z0-9-]+</code> rejects, so <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-beans.sh"><code>scripts/check-beans.sh</code></a> reported this file as having no id and every <code>beans</code> query missed it. Renamed on the owner's approval of <a href="../qou-w3yy/">qou-w3yy</a> (project-chat card, 2026-11-22 21:53Z). Content unchanged; the old id stays greppable here.</p>
+<h2>2026-11-27: <a href="https://github.com/litlfred/qou/pull/8225">PR #8225</a> closed unmerged (stale reference)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/8225">PR #8225</a> was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The front-matter <code>pr: 8225</code> and the "pending PR merge" line in the Round 53 block are stale. The honest §3b-cond state recorded in the 2026-11-22 section above is what is on main. Status unchanged (open conjecture).</p>
 <h2>2026-11-27: stale <code>pr: 8225</code> front-matter removed</h2>
 <p>Removed <code>pr: 8225</code> (closed unmerged 2026-11-22). Status unchanged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

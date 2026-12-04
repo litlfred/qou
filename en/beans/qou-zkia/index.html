@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T10:39:37Z">2026-08-23 10:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:29:32Z">2026-11-28 15:29 UTC</time></td></tr>
     </tbody></table>
@@ -1222,8 +1222,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Measured</h2>
 <p><code>887</code> criteria entries across <code>258</code> blocks assert that a block's Lean sibling
-fails to compile. Found while deleting three shadowing stubs (<code>qou-lo1t</code>,
-PR #5533) whose sidecars made this claim — I checked out all three and built
+fails to compile. Found while deleting three shadowing stubs (<a href="../qou-lo1t/"><code>qou-lo1t</code></a>,
+<a href="https://github.com/litlfred/qou/pull/5533">PR #5533</a>) whose sidecars made this claim — I checked out all three and built
 them, and <strong>all three compiled clean, exit 0</strong>.</p>
 <p>By criterion:</p>
 <table>
@@ -1304,18 +1304,18 @@ So the live blast radius was <strong>82 entries across 34 blocks</strong>, not 8
 force"; those are different questions, and conflating them inflated the finding
 roughly tenfold.</p>
 <p>Also not new: the 2026-06-22 batch from the same <code>qa-agent-drain</code> procedure did
-this on the <code>proof-*</code> axis (~76–86 % FP, drained in PR #2775). This is a
+this on the <code>proof-*</code> axis (~76–86 % FP, drained in <a href="https://github.com/litlfred/qou/pull/2775">PR #2775</a>). This is a
 <strong>recurrence</strong>, which is the part that justified acting.</p>
 <h2>Measured</h2>
 <p>255 siblings compiled <code>lean</code>-direct against a built import cone, 3-way parallel:
 <strong>225 clean (88.2 %), 27 genuine failures, 3 inconclusive</strong> (missing olean in my
 environment — the same artifact the batch hit, so neither corrected nor
 confirmed).</p>
-<h2>Done (PR #5533)</h2>
+<h2>Done (<a href="https://github.com/litlfred/qou/pull/5533">PR #5533</a>)</h2>
 <ul>
 <li><a href="../scripts/reaudit-da-compile-claims.py"><code>scripts/reaudit-da-compile-claims.py</code></a>
 — invalidated <strong>95 entries across 46 blocks</strong> to <code>n/a</code> pending re-review.
-Follows #2775's policy: append never rewrite, <code>n/a</code> never <code>pass</code> (a false
+Follows <a href="https://github.com/litlfred/qou/issues/2775">#2775</a>'s policy: append never rewrite, <code>n/a</code> never <code>pass</code> (a false
 ground leaves a judgment verdict unsupported, not disproven), genuine failures
 untouched (4 kept).</li>
 <li><a href="../scripts/qa-evidence-provenance-gate.py"><code>scripts/qa-evidence-provenance-gate.py</code></a>
@@ -1350,7 +1350,7 @@ the Actions-billing directive, so it is a hand-run preflight like
 <code>precision-gates.sh</code>.</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10043</code> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <code>3da1373c284e</code>) onto <code>origin/main</code> at <code>740a99bd6058f78f9afa99c782c3057755a3d148</code> (<code>MISSING: 0</code>, fixed dead <code>content/**/*.qa.json</code> glob across <code>3,611</code> sidecars). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10043"><code>#10043</code></a> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/3da1373c284e"><code>3da1373c284e</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/740a99bd6058f78f9afa99c782c3057755a3d148"><code>740a99bd6058f78f9afa99c782c3057755a3d148</code></a> (<code>MISSING: 0</code>, fixed dead <code>content/**/*.qa.json</code> glob across <code>3,611</code> sidecars). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

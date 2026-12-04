@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T09:01:49Z">2026-08-24 09:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 <code>habiro-coefficients-atomic.witness.json</code> was respelled <code>check_q</code> -> <code>u</code>
 (the crash is <code>TypeError: 'NoneType' object is not subscriptable</code>, from
 CPython falling back to <code>__builtins__["u"]</code> when <code>__builtins__</code> is <code>None</code>).
-Fixed on the branch for <code>qou-geqa</code> by binding both spellings, the established
+Fixed on the branch for <a href="../qou-geqa/"><code>qou-geqa</code></a> by binding both spellings, the established
 <code>term6_full_pole_sum</code> fix.</p>
 <p>With it running, the committed witness turns out to be <strong>convention-C
 throughout</strong>, while the data it reads is <strong>convention D</strong> — canonical since
@@ -1294,21 +1294,21 @@ records python 3.11.15 / numpy 2.4.6 / scipy 1.17.1 against the witness's
 guidance ("install it and re-run rather than committing the weaker record")
 is unsatisfiable in this session.</li>
 <li><strong>Scope.</strong> Flipping a witness from the C frame to the D frame is a
-<em>convention migration</em>, tracked under the <code>qou-cds1</code> tranche — not a crash
+<em>convention migration</em>, tracked under the <a href="../qou-cds1/"><code>qou-cds1</code></a> tranche — not a crash
 fix. Landing it inside a "fix crashing producers" PR would bury a migration
 in an unrelated change. Same call, same reason, as holding the pentagon
-float64 drain (<code>qou-5mao</code>) off that PR.</li>
+float64 drain (<a href="../qou-5mao/"><code>qou-5mao</code></a>) off that PR.</li>
 </ol>
 <h2>Next step</h2>
 <p>Re-run on a container matching the recorded environment and commit the D-frame
 witness as part of the convention-D tranche, citing this bean. The script fix
 is already landed and is a precondition — before it, the producer could not
 produce <em>any</em> witness, C or D.</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: DONE.</strong> The D-frame witness the bean asked for is committed (2026-09-07), matching the bean's "fresh run (D)" column. Close.</p>
-<p>Evidence: <code>computations/probes/qbeta-habiro-element-probe.witness.json</code> (computedAt 2026-09-07) now carries the D-frame values: p_denom <code>4*u**26 + 8*u**22 + 4*u**18</code>, n_denom <code>4*u**18</code>, <code>shared: false</code>, p rel_ppm 0.000000. No <code>check_q</code> remains.</p>
+<p>Evidence: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-habiro-element-probe.witness.json"><code>computations/probes/qbeta-habiro-element-probe.witness.json</code></a> (computedAt 2026-09-07) now carries the D-frame values: p_denom <code>4*u**26 + 8*u**22 + 4*u**18</code>, n_denom <code>4*u**18</code>, <code>shared: false</code>, p rel_ppm 0.000000. No <code>check_q</code> remains.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

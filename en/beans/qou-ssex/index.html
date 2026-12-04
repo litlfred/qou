@@ -1216,17 +1216,17 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is new here, and what is NOT</h2>
-<p>The <code>TR_M[5] = z^3</code> bug is thoroughly known: <code>docs/audits/2026-05-19-trm5-markov-bug.md</code>
-fixed <code>pyhecke/gram.py</code>, and bean <strong><code>qou-m7py</code></strong> carries a deep treatment of the
+<p>The <code>TR_M[5] = z^3</code> bug is thoroughly known: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-19-trm5-markov-bug.md"><code>docs/audits/2026-05-19-trm5-markov-bug.md</code></a>
+fixed <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a>, and bean <strong><a href="../qou-m7py/"><code>qou-m7py</code></a></strong> carries a deep treatment of the
 Rust crate plus the sequencing constraint. <strong>Nothing here rediscovers that.</strong></p>
 <p>What is new is a <strong>third surface neither covers</strong>: five <code>computations/</code> producers
 holding their OWN local copy of the buggy weight vector, on the same H_3 NF basis.
-<code>qou-m7py</code>'s consumer table lists five Python files — <code>borromean-axial-coupling.py</code>,
+<a href="../qou-m7py/"><code>qou-m7py</code></a>'s consumer table lists five Python files — <code>borromean-axial-coupling.py</code>,
 <code>delta_lambda_master_formula_h3_probe.py</code>, <code>delta_lambda_full_variance_phase5e_1.py</code>,
 <code>bound_state_observable_validator.py</code>, <code>audit_frobenius_pairing.py</code> — and there is
 <strong>zero overlap</strong> with the five below. Those are consumers of <code>gram_inverse</code>; these
 define the trace themselves.</p>
-<p>Found while working <code>qou-t9r1</code>'s site list; measured before <code>qou-m7py</code> was located,
+<p>Found while working <a href="../qou-t9r1/"><code>qou-t9r1</code></a>'s site list; measured before <a href="../qou-m7py/"><code>qou-m7py</code></a> was located,
 which is why the probe's commit message does not cite it.</p>
 <h2>The five</h2>
 <table>
@@ -1239,41 +1239,41 @@ which is why the probe's commit message does not cite it.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/compound_shift_nf.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/compound_shift_nf.py"><code>computations/compound_shift_nf.py</code></a></td>
 <td>257</td>
 <td><code>tr_m_weights_mp</code> (3 witnesses)</td>
 </tr>
 <tr>
-<td><code>computations/electron_sigma_f_chain.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/electron_sigma_f_chain.py"><code>computations/electron_sigma_f_chain.py</code></a></td>
 <td>107</td>
 <td><code>TR_M</code></td>
 </tr>
 <tr>
-<td><code>computations/jet_knot_invariants.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/jet_knot_invariants.py"><code>computations/jet_knot_invariants.py</code></a></td>
 <td>56</td>
 <td><code>tr_basis</code></td>
 </tr>
 <tr>
-<td><code>computations/atom_mass_derived.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_mass_derived.py"><code>computations/atom_mass_derived.py</code></a></td>
 <td>102</td>
 <td><code>TR_M_3</code></td>
 </tr>
 <tr>
-<td><code>computations/basis_knot_tables.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/basis_knot_tables.py"><code>computations/basis_knot_tables.py</code></a></td>
 <td>54</td>
 <td><code>TR_M</code></td>
 </tr>
 </tbody>
 </table>
 <p>Each confirmed on the identical basis <code>[(), (0,), (1,), (0,1), (1,0), (0,1,0)]</code>
-before listing. The 14 further hits under <code>computations/_deprecated/</code> are out of
+before listing. The 14 further hits under <a href="https://github.com/litlfred/qou/tree/HEAD/computations/_deprecated"><code>computations/_deprecated/</code></a> are out of
 scope. <strong><code>jet_knot_invariants</code> is the sharpest</strong>: it imports FROM <code>pyhecke.gram</code>
 — the fixed module — and then defines its own wrong <code>tr_basis</code>, shadowing the fix
 it already had in hand.</p>
-<h2>Measured (probe: <code>computations/probes/trm5_zcubed_live_producer_audit.py</code>)</h2>
-<p>Correct/committed = 4.43 under C, 3.01 under D — matching <code>qou-m7py</code>'s
+<h2>Measured (probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/trm5_zcubed_live_producer_audit.py"><code>computations/probes/trm5_zcubed_live_producer_audit.py</code></a>)</h2>
+<p>Correct/committed = 4.43 under C, 3.01 under D — matching <a href="../qou-m7py/"><code>qou-m7py</code></a>'s
 independently-recorded "+200.5 %, a tripling".</p>
-<p>The coupling <code>qou-m7py</code> names is reproduced here on a LIVE producer.
+<p>The coupling <a href="../qou-m7py/"><code>qou-m7py</code></a> names is reproduced here on a LIVE producer.
 <code>compound_shift_nf.gram_mp</code> feeds an LP:</p>
 <table>
 <thead>
@@ -1311,29 +1311,29 @@ independently-recorded "+200.5 %, a tripling".</p>
 </tr>
 </tbody>
 </table>
-<p>So the trace bug <strong>masks the D Gram singularity</strong>, which is why <code>qou-t9r1</code>
+<p>So the trace bug <strong>masks the D Gram singularity</strong>, which is why <a href="../qou-t9r1/"><code>qou-t9r1</code></a>
 classified <code>compound_shift_nf</code> as a clean z-swap candidate. It is not.</p>
 <p>Cross-check: with the correct weight under C its |det| equals
 <code>gram_h3_det_factorization</code>'s <code>0.189205219144</code> to every digit — they are ONE
 Gram, and disagreed only because one carries the bug.</p>
 <h2>Disposition — NOT a sweep</h2>
-<p><code>qou-m7py</code>'s sequencing constraint applies verbatim: the trace fix and the
+<p><a href="../qou-m7py/"><code>qou-m7py</code></a>'s sequencing constraint applies verbatim: the trace fix and the
 quotient must land together, or a singular Gram drops into a path with nothing
 to handle it. Each of the five needs its own answer to "what does this file do
 when its Gram loses rank", and <code>compound_shift_nf</code> in particular solves an LP
 against it.</p>
-<p><code>qou-m7py</code> step 1 is already <strong>[OWNER]</strong>-gated on the <code>gram_inverse</code> deletion at
+<p><a href="../qou-m7py/"><code>qou-m7py</code></a> step 1 is already <strong>[OWNER]</strong>-gated on the <code>gram_inverse</code> deletion at
 a measured 73.3 % re-derivation cost. These five sit downstream of that same
 decision and should not be flipped ahead of it.</p>
 <h2>Next honest step</h2>
 <p>Register the five so the standing audits account for them, and pause. Do not
-migrate <code>compound_shift_nf</code>'s <code>z</code> under <code>qou-t9r1</code> while its trace is wrong —
+migrate <code>compound_shift_nf</code>'s <code>z</code> under <a href="../qou-t9r1/"><code>qou-t9r1</code></a> while its trace is wrong —
 that would produce a doubly-wrong Gram that looks healthier than either defect
 alone.</p>
-<h2>RESOLVED 2026-08-30 (PR #6110) — owner: "Fix all five with the quotient. Real work."</h2>
+<h2>RESOLVED 2026-08-30 (<a href="https://github.com/litlfred/qou/pull/6110">PR #6110</a>) — owner: "Fix all five with the quotient. Real work."</h2>
 <p><strong>Correction to this bean's own framing: 2 of the 5 are DEAD constants.</strong> <code>basis_knot_tables.TR_M</code> and <code>jet_knot_invariants.tr_basis</code> are defined and never read — both move ZERO substantive fields on re-run. Fixed anyway (a wrong constant nothing reads is a trap for the next consumer), but corrected, not repaired.</p>
 <p>The 3 live ones: <code>atom_mass_derived</code> (103 fields move, 10/10 pass), <code>electron_sigma_f_chain</code> (diagonal SDP cost, no Gram), <code>compound_shift_nf</code> (127 fields move).</p>
-<p><strong>The quotient work.</strong> Fixing the trace alone broke 5/19 assertions in <code>compound_shift_nf</code>, exactly as <code>pyhecke/gram.py</code>'s banner predicts. Repair is <code>_min_norm_lstsq_mp</code> — a minimum-norm SVD solve, the mpmath twin of <code>G_PINV</code>, i.e. the solve on H₃/rad. <code>mp.qr_solve</code> RAISES on a rank-deficient system and the old except-branch returned NaN, reporting "no answer" for a system whose answer is merely non-unique.</p>
+<p><strong>The quotient work.</strong> Fixing the trace alone broke 5/19 assertions in <code>compound_shift_nf</code>, exactly as <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a>'s banner predicts. Repair is <code>_min_norm_lstsq_mp</code> — a minimum-norm SVD solve, the mpmath twin of <code>G_PINV</code>, i.e. the solve on H₃/rad. <code>mp.qr_solve</code> RAISES on a rank-deficient system and the old except-branch returned NaN, reporting "no answer" for a system whose answer is merely non-unique.</p>
 <p>I patched the DUAL solve first and it did not help — the dual was already fine; the NaN was in the PRIMAL recompute, whose <code>(Gx)_i = 0</code> rows are rows of the rank-5 form. 19/19 now pass, duality gaps at the 50-dps floor.</p>
 
 

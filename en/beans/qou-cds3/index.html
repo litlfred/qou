@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent: <code>qou-cdx1</code>. Related: <code>qou-1c4y</code> (the tracked migration), <code>tnjb</code>
+<p>Parent: <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. Related: <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (the tracked migration), <a href="../tnjb/"><code>tnjb</code></a>
 (completed, a <em>dashboard</em> defect — do not confuse the two).</p>
 <h2>Measured 2026-08-15 (fixed-string, <code>computations/**/*.witness.json</code>)</h2>
 <table>
@@ -1279,7 +1279,7 @@ witnesses stay as recorded; never mix within one quantity; every new witness
 records its q₀.</p>
 <h2>Re-measured 2026-08-25 — 105 both-pin, not 69, and ZERO unpaired straddles</h2>
 <p>The 69 above is from 2026-08-15; the corpus has grown. Re-measured on main
-<code>2c53783e3d3</code> over <code>computations/**/*.witness.json</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/2c53783e3d3"><code>2c53783e3d3</code></a> over <code>computations/**/*.witness.json</code>:</p>
 <pre><code>both-pin witnesses                              105
   DELIBERATE — every site names its own layer    30
   DELIBERATE — computed-at sites layer-PAIRED    19
@@ -1301,18 +1301,18 @@ reading rather than more regex.</p>
 <h2>TWO confirmed, and they are NOT the same defect</h2>
 <p>Both are stamped <code>proton</code> while their <code>parameters.q_0_50dps</code> is muon-family.
 Cross-confirmed from an independent direction: both also appear in the
-stamp-vs-payload scan recorded on <code>qou-khac</code>.</p>
+stamp-vs-payload scan recorded on <a href="../qou-khac/"><code>qou-khac</code></a>.</p>
 <p>he3-brane-tower-structural-gap    q_0_50dps = 1.1099785955573347...  = A
 the CANONICAL muon anchor. A plain mis-stamp; the honest label is <code>muon</code>.</p>
 <p>he3-tower-charge-asymmetry        q_0_50dps = 1.1099785955541805...  = B
 the CODATA-2018-derived value, which is NEITHER anchor. Same class as
-<code>meson_mass_from_hecke</code> (PR #5742), whose honest label is <code>ambiguous</code>
+<code>meson_mass_from_hecke</code> (<a href="https://github.com/litlfred/qou/pull/5742">PR #5742</a>), whose honest label is <code>ambiguous</code>
 plus a reason naming the value.</p>
 <p>Neither is fixed here -- each needs its producer read, which is separate work.</p>
 <h2>The bean's "specific trap" note is STALE — do not act on it</h2>
 <p>The section above tells the reader to check every <code>y_lambda_at(n, q)</code> call site
 because it "returns the cached muon-built witness". <strong>That was corrected on
-2026-08-23</strong> (beans <code>qou-c1ya</code> / <code>qou-vu19</code>, and AGENTS.md carries the
+2026-08-23</strong> (beans <code>qou-c1ya</code> / <a href="../qou-vu19/"><code>qou-vu19</code></a>, and AGENTS.md carries the
 correction): the live <code>y_lambda_at</code> is five statements, reads no witness, and
 its whole call cone is cache-free. The gate and the cache load moved into
 <code>_y_lambda_at_convention_C_HISTORICAL</code>, which is dead code.</p>
@@ -1323,7 +1323,7 @@ muon identifier reclassified <strong>56 producers</strong> from <code>proton</co
 <p>The section above names two confirmed both-pin defects and diagnoses them
 differently (one a mis-stamp, one the meson class). <strong>Both diagnoses are
 wrong.</strong> Reading the producers instead of the witnesses:</p>
-<p><code>computations/probes/he3_brane_tower_structural_gap.py:46</code> carries a comment I
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/he3_brane_tower_structural_gap.py#L46"><code>computations/probes/he3_brane_tower_structural_gap.py:46</code></a> carries a comment I
 had not found:</p>
 <pre><code># q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
@@ -1371,7 +1371,7 @@ own filter leaking the <code>invocation</code> block. The seventh,
 same environment diff, so that is a SOLVER VERSION difference, not q0 staleness.</p>
 <p><strong>Nothing was committed.</strong> Committing any of them would write this container's
 older mpmath and its clarabel over a record made with newer ones — the same
-provenance degradation that excluded <code>atomic_tr_m_helium4</code> from PR #5736.</p>
+provenance degradation that excluded <code>atomic_tr_m_helium4</code> from <a href="https://github.com/litlfred/qou/pull/5736">PR #5736</a>.</p>
 <h2>Net result for this bean</h2>
 <pre><code>both-pin population                    105 (bean said 69, from 2026-08-15)
 deliberate comparisons / audits         57
@@ -1385,7 +1385,7 @@ files that need eyes, and the useful thing learned is that <strong>re-running th
 a container older than the one that wrote them cannot decide anything</strong> — the
 environment delta swamps the signal. A future drain needs an environment
 matching the recorded one, or it should compare only non-environment fields.</p>
-<h2>2026-08-29 (LATER) — the 36 direct readers: 18 MIGRATED, PR #5992</h2>
+<h2>2026-08-29 (LATER) — the 36 direct readers: 18 MIGRATED, <a href="https://github.com/litlfred/qou/pull/5992">PR #5992</a></h2>
 <p>The work the drain established could not be done by re-running. Source edit +
 manifest move + re-run, all three, per producer.</p>
 <p><strong>Landed (18 producers, 19 witnesses to proton).</strong> ideal_muon 45 -> 32.
@@ -1399,7 +1399,7 @@ AGENTS.md says this ("the manifest reclassification and the witnesses it
 re-pins are one change") and it reads as advice about MERGE ORDER; it is also
 a statement that half the change is inert.</p>
 <p><strong>5 excluded after reading, not by pattern.</strong> The ledger
-(q0-muon-legitimate-producers.json, 17 entries, inherited from PR #5500 rather
+(q0-muon-legitimate-producers.json, 17 entries, inherited from <a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a> rather
 than rebuilt) covers 13. Three more on inspection: muon_pin_three_values_probe
 (derives inline to COMPARE the three values), lambda_scale_substrate_probe
 (self-documents that it reads directly BY DESIGN and measures that), and
@@ -1418,10 +1418,10 @@ evidence the arithmetic is exact.</p>
 <p>Root cause: chi_lambda_braid(..., q0_f64) enters the f64 Rust kernel;
 gram_matrix_seminormal_n.py:190,195 uses float(np.linalg.det(M)). Fix is named
 by the corpus (precision='mpfr_50dps' / chi_lambda_braid_mpf) but changes the
-COMPUTE PATH, so every value in both witnesses moves. Bean qou-k6b3.</p>
+COMPUTE PATH, so every value in both witnesses moves. Bean <a href="../qou-k6b3/">qou-k6b3</a>.</p>
 <h2>What remains on cds3</h2>
 <ul>
-<li>2 direct readers, blocked on qou-k6b3</li>
+<li>2 direct readers, blocked on <a href="../qou-k6b3/">qou-k6b3</a></li>
 <li>~25 witnesses whose producers reach muon INDIRECTLY (imports, upstream
 witnesses) — these need cone tracing, not a direct edit, and are the
 genuinely unmeasured part</li>
@@ -1444,7 +1444,7 @@ values are all called "the muon q0" and the prefix length silently selects which
 frozen canonical pin literal  66 ->  42   (-24)
 q0Anchor: "muon"              49 ->  61   (+12)
 </code></pre>
-<p><strong>The +12 is correct.</strong> resolve_q0_anchor_payload_first (2026-08-24, qou-aj91)
+<p><strong>The +12 is correct.</strong> resolve_q0_anchor_payload_first (2026-08-24, <a href="../qou-aj91/">qou-aj91</a>)
 reads the payload's recorded q0 instead of the manifest, so three witnesses that
 declared "proton" over a muon computation now declare the layer their numbers
 actually belong to (t6-tau-h5-embedding-probe, t6-three-halves-factor-probes,
@@ -1467,7 +1467,7 @@ purpose, so relabelling the manifest would now change nothing at all.</p>
 it moved 6. The remaining work is 36 producer edits plus 25 whose muon route is
 via imports/upstream and needs tracing. That is the real shape of what is left.</p>
 <h3>🛑 AND cds1 BLOCKS IT: four witnesses reverted for live C->D contamination</h3>
-<p>The re-run put convention-D values into the Q_beta c_k channel, which qou-cds1
+<p>The re-run put convention-D values into the Q_beta c_k channel, which <a href="../qou-cds1/">qou-cds1</a>
 explicitly forbids ("c_3 ~ -974 is a sensitivity measurement, not a proposed
 value. Do not wire it anywhere"):</p>
 <pre><code>qbeta-ck-basis-constrained-pslq     c3_reproduced_canonical -2.0202 -> -974.38
@@ -1489,7 +1489,7 @@ q0_anchor_ratchet.py --strict           PASS (0 new; 39 drained)
 <p>The float64 ratchet was RED first pass and is green only after fixing
 qbeta_exponentiated_per_block_probe.py at the producer. No baseline widened.</p>
 <h2>2026-08-29 (LATER) — the INDIRECT class, partitioned</h2>
-<p>The direct-reader set is done (20/20, PRs #5992 + #6001). What #5989 called
+<p>The direct-reader set is done (20/20, <a href="https://github.com/litlfred/qou/pull/5992">PRs #5992</a> + <a href="https://github.com/litlfred/qou/issues/6001">#6001</a>). What <a href="https://github.com/litlfred/qou/issues/5989">#5989</a> called
 "~25 whose producers reach muon indirectly" is now measured and split, so the
 remaining work is enumerable rather than a gesture.</p>
 <p><strong>25 muon witnesses over 25 producers whose producer does NOT read
@@ -1524,7 +1524,7 @@ sibling convention deliberately — six consumers of its base name are not
 anchor-aware, so making the base muon would hand them muon values, the very
 straddle the split closes.</p>
 <p><strong>The ledger's dual_layer class listed 2 members; there are 4.</strong> Added the two.
-The originating regex (PR #5500) keys on an assert / a raise / prose demanding
+The originating regex (<a href="https://github.com/litlfred/qou/pull/5500">PR #5500</a>) keys on an assert / a raise / prose demanding
 a muon run — and <strong>a producer that simply writes both layers asserts nothing
 and raises nothing</strong>, so it was structurally invisible. The detector that finds
 them keys on OUTPUT: a producer emitting two witnesses whose q0Anchor values
@@ -1533,7 +1533,7 @@ DIFFER is dual-layer by construction. Recorded in the class rule.</p>
 dual_layer.members holds DICTS keyed <code>producer</code> and my parser looked for
 <code>stem</code>. The ledger was right; the reader was wrong.)</p>
 <h2>2026-08-29 — indirect class, first half: 8 migrated, 2 held</h2>
-<p>PR #6001. ideal_muon 31 -> 22. Each of the 8 verified BEFORE the move to have
+<p><a href="https://github.com/litlfred/qou/pull/6001">PR #6001</a>. ideal_muon 31 -> 22. Each of the 8 verified BEFORE the move to have
 q_parameter reachable in its cone; otherwise the manifest is not the lever.</p>
 <p>binding_via_interface_knot      gram_norm_binding_probe
 block_swap_binding              he3_tritium_cosh_asymmetry_diagnosis
@@ -1604,7 +1604,7 @@ forced looking past the scans to the source.</p>
 <h3>Corroboration, from the opposite direction</h3>
 <p>Three of the six (t6_tau_h5_embedding_probe, t6_three_halves_factor_probes,
 xi_ell_phi_q_probe) are EXACTLY the witnesses that flipped proton -> muon in
-the #5989 drain, where resolve_q0_anchor_payload_first caught them declaring
+the <a href="https://github.com/litlfred/qou/issues/5989">#5989</a> drain, where resolve_q0_anchor_payload_first caught them declaring
 proton (the manifest default for an unlisted stem) over a muon computation.
 The two findings explain each other.</p>
 <h3>Revised remaining work</h3>
@@ -1637,7 +1637,7 @@ inline respelling because shape-keyed detectors miss those. So the helper is
 exemplary and the docstring one frame above it was left behind. ~33 importers;
 a reader checking the contract at the function they call would conclude C.</p>
 <h3>Whole-of-cds3 status</h3>
-<p>DIRECT readers    20/20 migrated (PRs #5992 + #6001)
+<p>DIRECT readers    20/20 migrated (<a href="https://github.com/litlfred/qou/pull/5992">PRs #5992</a> + <a href="https://github.com/litlfred/qou/issues/6001">#6001</a>)
 INDIRECT class    closed, zero migration work outstanding
 BLOCKED           4 cds1-gated qbeta c_k; hadron_knot_table (compute)
 PROTECTED         26 producers across 7 ledger classes</p>
@@ -1715,7 +1715,7 @@ unblocked migration work left on cds3.</p>
 <p>My entry above ended: <em>"Direct readers 20/20 and the indirect class closed at
 zero. There is no unblocked migration work left on cds3."</em> <strong>Too strong, and it
 was already false when I wrote it.</strong></p>
-<p>Sibling bean <code>qou-tekx</code> landed on main in the same window and is actively
+<p>Sibling bean <a href="../qou-tekx/"><code>qou-tekx</code></a> landed on main in the same window and is actively
 finding and fixing muon-pin work on this territory:</p>
 <pre><code>5e54be20d1  the muon migration is 73 live witnesses, not ~477 —
             and 3 of them straddle invisibly
@@ -1729,7 +1729,7 @@ direct readers, the indirect class, the 4 cds1-gated, hadron_knot_table — have
 no unblocked remainder. That is not the same as "no muon-migration work exists",
 and I stated the second while having measured only the first.</p>
 <h3>And the canonical muon pin CHANGED under both of us</h3>
-<p><code>3a919ad14f ruling(muon): CODATA 2022 is canonical — the frozen pin matches no published ratio</code>, effective <code>fca08de7d29</code> (2026-08-28). The canonical muon value
+<p><code>3a919ad14f ruling(muon): CODATA 2022 is canonical — the frozen pin matches no published ratio</code>, effective <a href="https://github.com/litlfred/qou/commit/fca08de7d29"><code>fca08de7d29</code></a> (2026-08-28). The canonical muon value
 is now <code>1.10997859564273904...</code> (family C), not the frozen
 <code>1.1099785955573347...</code> (family A). <strong>Every count on this bean that keys on the
 A-family literal is therefore counting a superseded value</strong>, including the
@@ -1746,13 +1746,13 @@ under a live bean.</p>
 live only under <code>_deprecated/</code>) are pin-independent — they are about whether a
 manifest entry can bind to a producer at all, not about which q0 it names.
 Re-verified on the rebased tree.</p>
-<p>Cross-reference: <code>qou-2whe</code> (new, from tekx) records that
+<p>Cross-reference: <a href="../qou-2whe/"><code>qou-2whe</code></a> (new, from tekx) records that
 <code>hardcoded_q0_literal_families_audit.py</code> is blind to BARE float literals (104
 files carry only a bare one) and to the C-family canonical pin entirely (28
 files). Same detector-blindness class as my three over-flagging shapes above,
 from the opposite direction — theirs is too narrow, mine were too broad.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-1c4y</code> (work-plan reorganisation 2026-10-04). Evidence: same muon->proton witness migration (870 vs ~840); "Related: qou-1c4y (the tracked migration)"; indirect class closed 2098a2da8c; 26 main commits
+<p>Duplicate of <a href="../qou-1c4y/"><code>qou-1c4y</code></a> (work-plan reorganisation 2026-10-04). Evidence: same muon->proton witness migration (870 vs ~840); "Related: <a href="../qou-1c4y/">qou-1c4y</a> (the tracked migration)"; indirect class closed 2098a2da8c; 26 main commits
 Content is untouched; only this work item is closed.</p>
 
 

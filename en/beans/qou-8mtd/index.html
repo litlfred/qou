@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T18:00:39Z">2026-08-10 18:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:44Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 1 work item</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>1 of 1 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hq3m/">Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3</a> <code>qou-hq3m</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-hq3m/">Mathlib infra: the volume of a hyperbolic 3-manifold as a quotient of H^3</a> <a href="../qou-hq3m/"><code>qou-hq3m</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1263,12 +1263,12 @@ definitional, not quantitative.</li>
 named conditional hypothesis (content-bearing class, no instance — the honest "open"
 state per §3b-tax) so downstream statements can be <em>explicitly</em> conditional rather than
 silently ambiguous about which volume they mean.</p>
-<p>Surfaced by PR #4925 (<code>thm:ideal-tetrahedron-volume-well-defined</code>); the same caveat is
+<p>Surfaced by <a href="https://github.com/litlfred/qou/pull/4925">PR #4925</a> (<code>thm:ideal-tetrahedron-volume-well-defined</code>); the same caveat is
 stated in every block of the gluing/volume arc.</p>
 <h3>Status 2026-08-29 — this is now the arc's SOLE open item</h3>
 <p>The gluing/volume arc has landed on main: the exposition blocks, the strategy-matrix
 probe and witness, the reach correction, and the axiom-guard pins (verified 27/27 clean
-by proof term under <code>qou-0r4e</code>, which also found and fixed a guard bug that made a primed
+by proof term under <a href="../qou-0r4e/"><code>qou-0r4e</code></a>, which also found and fixed a guard bug that made a primed
 declaration silently unverifiable).</p>
 <p>Everything measurable in the arc is therefore done, and what remains is exactly the
 definitional gap recorded above: <strong>the volume of a topological 3-manifold is undefined,
@@ -1392,18 +1392,18 @@ acting."</strong> No discrete subgroup, no quotient, which is the whole distance
 having H³ and having a hyperbolic 3-manifold. That is why <code>MostowRigidity.volume</code> is an
 entered literal and <code>HyperbolicVolumeBridge.vol</code> an assumed field: neither had anything
 to attach to.</p>
-<p>Addressed in child bean <code>qou-hq3m</code> (<code>QOU/Archimedean/HyperbolicQuotient.lean</code>), which
+<p>Addressed in child bean <a href="../qou-hq3m/"><code>qou-hq3m</code></a> (<code>QOU/Archimedean/HyperbolicQuotient.lean</code>), which
 supplies the acting group and derives a quotient volume instead of positing one.</p>
 <p><strong>This bean stays open</strong>, and its genuinely open parts are unchanged and untouched:
 Mostow rigidity, Thurston hyperbolisation, and a route from a knot complement to a
 triangulation. <code>Vol(4₁)</code> is still not computable and the <code>figureEight</code> literal is still
 unverified.</p>
-<h2>Round 71 Update (PR #8483)</h2>
+<h2>Round 71 Update (<a href="https://github.com/litlfred/qou/pull/8483">PR #8483</a>)</h2>
 <ul>
-<li>De-vacuified and extended in PR <code>litlfred/qou#8483</code> (<code>claude/round71-devacuify-6qbv-b9cj</code>, HEAD <code>ccf4b5dbe70005deb5de8ba21a4dcf809c5178db</code>, C1 <code>7580772c921dba1792c7df67cfdeb7db65a5b8f8</code>), compiled with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static audit scripts) and verified with 80-dps <code>mpmath</code> witness <code>computations/probes/round71-devacuify-6qbv-b9cj.witness.json</code>.</li>
+<li>De-vacuified and extended in PR <a href="https://github.com/litlfred/qou/issues/8483"><code>litlfred/qou#8483</code></a> (<code>claude/round71-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/ccf4b5dbe70005deb5de8ba21a4dcf809c5178db"><code>ccf4b5dbe70005deb5de8ba21a4dcf809c5178db</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/7580772c921dba1792c7df67cfdeb7db65a5b8f8"><code>7580772c921dba1792c7df67cfdeb7db65a5b8f8</code></a>), compiled with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static audit scripts) and verified with 80-dps <code>mpmath</code> witness <code>computations/probes/round71-devacuify-6qbv-b9cj.witness.json</code>.</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>No change; the open parts are as the 2026-08-29 note says (Mostow rigidity, hyperbolisation, a triangulation of the knot complement). The PL-topology work (PR #9114, relative Moise) is owned by another thread. Related closures today: <code>qou-krvm</code> (volume maximum on <code>main</code> for m004/L6a4), <code>qou-f8lit</code> (exact <code>VOL_4_1</code>). The latest note above points at batch PR #8483, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>No change; the open parts are as the 2026-08-29 note says (Mostow rigidity, hyperbolisation, a triangulation of the knot complement). The PL-topology work (<a href="https://github.com/litlfred/qou/pull/9114">PR #9114</a>, relative Moise) is owned by another thread. Related closures today: <a href="../qou-krvm/"><code>qou-krvm</code></a> (volume maximum on <code>main</code> for m004/L6a4), <a href="../qou-f8lit/"><code>qou-f8lit</code></a> (exact <code>VOL_4_1</code>). The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8483">PR #8483</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: APPLIES.</strong> Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

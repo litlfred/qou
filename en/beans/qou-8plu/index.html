@@ -1215,11 +1215,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Leftover from <code>qou-efcv</code> (PR #4826), which triaged the docstring pass and
+<p>Leftover from <a href="../qou-efcv/"><code>qou-efcv</code></a> (<a href="https://github.com/litlfred/qou/pull/4826">PR #4826</a>), which triaged the docstring pass and
 turned it on by default. Two steps remain, both blocked on a decision rather
 than on effort:</p>
 <h2>1. <code>--strict</code> is 2 hits short</h2>
-<p>Both in <code>docs/precision-goals.md</code>:</p>
+<p>Both in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a>:</p>
 <ul>
 <li><code>:51</code> — <code>| **σ_theory(O, N)** … | m_p: 242 ppb (μ-p floor); m_avg: 2.89 % bare → 819 ppm spectral |</code></li>
 <li><code>:225</code> — <code>> … the *bare* categorical value (Family-A Borromean tower, m_p = 965.38 MeV, +2.89% open gap) …</code></li>
@@ -1242,7 +1242,7 @@ There is no <code>witness-pipeline.yml</code> in the tree despite AGENTS.md refe
 one. So "wire into CI" has no host today — it wants either a
 <code>workflow_dispatch</code> job or a pre-commit hook, and per AGENTS.md §"QA is
 agent-owned; CI is a backup" the agent-run path is the real gate anyway.</p>
-<h2>2026-08-08 — item 1 done: <code>--strict</code> is green (PR #4833)</h2>
+<h2>2026-08-08 — item 1 done: <code>--strict</code> is green (<a href="https://github.com/litlfred/qou/pull/4833">PR #4833</a>)</h2>
 <p>Resolved by option (a′): a per-LINE, <strong>content-hashed</strong> exemption
 (<code>LINE_EXEMPTIONS</code>, sha256/12 of the stripped line) rather than any loosening
 of the .md pass. Matches how <code>.qa.json</code> sidecars and <code>*.witness.json</code> pin their

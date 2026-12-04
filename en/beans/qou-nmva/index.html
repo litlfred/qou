@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1295/">Session: colour-weighted ctype consumer audit (option-3 sweep)</a> <code>qou-1295</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1295/">Session: colour-weighted ctype consumer audit (option-3 sweep)</a> <a href="../qou-1295/"><code>qou-1295</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1295/">Session: colour-weighted ctype consumer audit (option-3 sweep)</a> <code>qou-1295</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1295/">Session: colour-weighted ctype consumer audit (option-3 sweep)</a> <a href="../qou-1295/"><code>qou-1295</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T20:04:06Z">2026-08-14 20:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-14T20:44:39Z">2026-08-14 20:44 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>From the qou-uzk0 sweep. build_atomic_braid_recipe_{p,d,n}_chain.py record type_breakdown as hand-written literals with trust_basis=DERIVED and operation strings claiming they match atom_canonical_crossings(Z, N, include_inter=True). Nothing checks that claim. The d-chain's literal said {sigma: 11, sigma_inv: 7, averaged: 5}; truth is averaged 4 + averaged_weighted 1 -- wrong from the moment the classifier learned the distinction, and it stayed wrong under a DERIVED label. p and n are correct today ONLY because a single nucleon has no p-n bond; they are equally unverified. Fix: a Part-A2-style check comparing each chain's recorded breakdown against a live Counter(atom_canonical_crossings(Z, N)).</p>
+<p>From the <a href="../qou-uzk0/">qou-uzk0</a> sweep. build_atomic_braid_recipe_{p,d,n}_chain.py record type_breakdown as hand-written literals with trust_basis=DERIVED and operation strings claiming they match atom_canonical_crossings(Z, N, include_inter=True). Nothing checks that claim. The d-chain's literal said {sigma: 11, sigma_inv: 7, averaged: 5}; truth is averaged 4 + averaged_weighted 1 -- wrong from the moment the classifier learned the distinction, and it stayed wrong under a DERIVED label. p and n are correct today ONLY because a single nucleon has no p-n bond; they are equally unverified. Fix: a Part-A2-style check comparing each chain's recorded breakdown against a live Counter(atom_canonical_crossings(Z, N)).</p>
 <p>CLOSED. Part D added to test_ctype_consumer_coverage.py: every recipe-chain breakdown literal is now compared against a live Counter(atom_canonical_crossings(Z, N, include_inter=...)).</p>
 <p>Six claim sites checked, all green:
 p_chain:beta_p_canonical      {averaged 2, sigma 6, sigma_inv 3}

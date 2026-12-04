@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T08:40:00Z">2026-09-04 08:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1231,15 +1231,15 @@ thing that disagrees is the tracker the agent trusted enough not to grep.</p>
 <h2>Measured, not asserted</h2>
 <p>Of the first three high-priority <code>todo</code> beans this session picked up:</p>
 <ul>
-<li><code>qou-e4eu</code> — already <code>completed</code> by a sibling at 02:12 the same day.</li>
-<li><code>qou-w2vy</code> — fixed by <code>d943f2acfac</code>, <em>"fix(qou-w2vy): port the COO object
+<li><a href="../qou-e4eu/"><code>qou-e4eu</code></a> — already <code>completed</code> by a sibling at 02:12 the same day.</li>
+<li><a href="../qou-w2vy/"><code>qou-w2vy</code></a> — fixed by <a href="https://github.com/litlfred/qou/commit/d943f2acfac"><code>d943f2acfac</code></a>, <em>"fix(<a href="../qou-w2vy/">qou-w2vy</a>): port the COO object
 fallback to atom_character_raw"</em>, landed after the bean's own <code>updated_at</code>.</li>
-<li><code>qou-1ucq</code> — headline claim fixed four days earlier by <code>df719b5baf1</code> and
-<code>9b00d47036a</code>, neither absorbed.</li>
+<li><a href="../qou-1ucq/"><code>qou-1ucq</code></a> — headline claim fixed four days earlier by <a href="https://github.com/litlfred/qou/commit/df719b5baf1"><code>df719b5baf1</code></a> and
+<a href="https://github.com/litlfred/qou/commit/9b00d47036a"><code>9b00d47036a</code></a>, neither absorbed.</li>
 </ul>
 <p>Two of three were done; the third was two-thirds done. Each cost several steps
 of re-derivation before <code>git log</code> stopped it.</p>
-<p>Corpus-wide, <code>scripts/bean-completion-candidates.py</code> reports <strong>82 open beans
+<p>Corpus-wide, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> reports <strong>82 open beans
 (12 high-priority) whose ID appears in a later commit SUBJECT carrying a
 completion verb.</strong></p>
 <h2>The number NOT to quote</h2>
@@ -1258,15 +1258,15 @@ bean survives; <em>"item 3 fully closed; the remaining item is …"</em> names w
 is left.</p>
 </li>
 <li>
-<p><strong>The verb governs a DIFFERENT bean.</strong> <em>"qou-mfst is fixed on main — close
-it, and name the pattern it shares with qou-lkrd"</em> matches on <code>qou-lkrd</code>
-while the verb governs <code>qou-mfst</code>. The script flags a multi-id subject
+<p><strong>The verb governs a DIFFERENT bean.</strong> <em>"<a href="../qou-mfst/">qou-mfst</a> is fixed on main — close
+it, and name the pattern it shares with <a href="../qou-lkrd/">qou-lkrd</a>"</em> matches on <a href="../qou-lkrd/"><code>qou-lkrd</code></a>
+while the verb governs <a href="../qou-mfst/"><code>qou-mfst</code></a>. The script flags a multi-id subject
 rather than guessing.</p>
 </li>
 <li>
 <p><strong>The verb is QUOTED or NEGATED — the commit reports a REOPENING.</strong> The
-worst class, because it inverts the meaning. <code>qou-hok7</code>'s later subject is
-<em>"resurgence(qou-hok7): deuteron-wall 'resummation closed' is a
+worst class, because it inverts the meaning. <a href="../qou-hok7/"><code>qou-hok7</code></a>'s later subject is
+<em>"resurgence(<a href="../qou-hok7/">qou-hok7</a>): deuteron-wall 'resummation closed' is a
 wrong-transform artifact"</em> — <code>closed</code> appears <strong>in scare quotes</strong>, inside a
 subject whose whole point is that the closure was an artifact, and that
 commit <strong>reopened</strong> the bean. A regex over a subject cannot see quotation
@@ -1286,19 +1286,19 @@ candidates were then opened and read:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-hok7</code></td>
+<td><a href="../qou-hok7/"><code>qou-hok7</code></a></td>
 <td><strong>open</strong> — <em>"REOPENED. OPEN next step: q-Borel-Laplace resummation"</em></td>
 </tr>
 <tr>
-<td><code>qou-54g5</code></td>
+<td><a href="../qou-54g5/"><code>qou-54g5</code></a></td>
 <td><strong>open</strong> — <em>"Bean stays open on (1)-(4)"</em></td>
 </tr>
 <tr>
-<td><code>qou-qspc</code></td>
+<td><a href="../qou-qspc/"><code>qou-qspc</code></a></td>
 <td><strong>open</strong> — the later commit records a finding, not a closure</td>
 </tr>
 <tr>
-<td><code>qou-c1ln</code></td>
+<td><a href="../qou-c1ln/"><code>qou-c1ln</code></a></td>
 <td>arguably done — <em>"the axis is finished as far as anything needs it"</em>; the rows still open are explicitly recorded as having <strong>no downstream consumer</strong></td>
 </tr>
 </tbody>
@@ -1307,11 +1307,11 @@ candidates were then opened and read:</p>
 a rate, but it points one way: expect most of the print-out to survive. The
 tool's value is that it tells you which beans are worth OPENING — not which are
 finished.</p>
-<p><code>qou-c1ln</code> is left for its owner to close. Its remaining rows are open-but-
+<p><a href="../qou-c1ln/"><code>qou-c1ln</code></a> is left for its owner to close. Its remaining rows are open-but-
 consumerless, which is a scope judgement, and making that call on someone else's
 bean is exactly the bulk-closing this bean warns against.</p>
 <h2>Independently corroborated, months earlier, by another agent</h2>
-<p><code>qou-c1ln</code>'s own body already reached this finding from the other direction:</p>
+<p><a href="../qou-c1ln/"><code>qou-c1ln</code></a>'s own body already reached this finding from the other direction:</p>
 <blockquote>
 <p><em>"Third instance of the same staleness failure in two days … Both are
 summaries that went stale against work recorded elsewhere in the same corpus,
@@ -1320,14 +1320,14 @@ systemic look — <strong>a stale-summary check has no owner today</strong>."</e
 </blockquote>
 <p>That is this bean's thesis, written by a different agent before this session,
 sitting inside one of the very beans the audit flagged. It went unowned until
-now. <code>scripts/bean-completion-candidates.py</code> is the owner it asked for.</p>
+now. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> is the owner it asked for.</p>
 <h2>The audit caught one of mine</h2>
-<p><code>qou-vtau</code> — I did the work this session, merged it to <code>main</code>
-(<code>3bd8b7689c3</code>, <code>711a163a8c1</code>), and left the bean <code>todo</code>. It was found by the
+<p><a href="../qou-vtau/"><code>qou-vtau</code></a> — I did the work this session, merged it to <code>main</code>
+(<a href="https://github.com/litlfred/qou/commit/3bd8b7689c3"><code>3bd8b7689c3</code></a>, <a href="https://github.com/litlfred/qou/commit/711a163a8c1"><code>711a163a8c1</code></a>), and left the bean <code>todo</code>. It was found by the
 audit written in the same session to catch this in <em>other people's</em> beans.</p>
 <p>That is the argument for the audit rather than for resolving to be more careful:
 an agent that has just spent a session on backlog hygiene will still drop the
-close. <code>qou-vtau</code> is now closed.</p>
+close. <a href="../qou-vtau/"><code>qou-vtau</code></a> is now closed.</p>
 <h2>🛑 CORRECTION — the detector's precision is 2 in 12, not 6 in 10</h2>
 <p><strong>I published a false-positive rate of "~4 in 10". Having now read all twelve
 high-priority candidates, it is 10 in 12.</strong> That overstates the tool's precision
@@ -1345,27 +1345,27 @@ instead of opening the beans.</p>
 <tr>
 <td><strong>TRUE positive</strong> — work landed, bean stale</td>
 <td><strong>2</strong></td>
-<td><code>qou-vtau</code>, <code>qou-w2vy</code></td>
+<td><a href="../qou-vtau/"><code>qou-vtau</code></a>, <a href="../qou-w2vy/"><code>qou-w2vy</code></a></td>
 </tr>
 <tr>
 <td>arguable</td>
 <td>1</td>
-<td><code>qou-c1ln</code> (open rows have no consumer)</td>
+<td><a href="../qou-c1ln/"><code>qou-c1ln</code></a> (open rows have no consumer)</td>
 </tr>
 <tr>
 <td><strong>FALSE positive</strong></td>
 <td><strong>9</strong></td>
-<td><code>qou-rstq</code>, <code>qou-lkrd</code>, <code>qou-mln9</code>, <code>qou-f8lit</code>, <code>qou-j3w6</code>, <code>qou-hok7</code>, <code>qou-54g5</code>, <code>qou-qspc</code>, <code>qou-9iwt</code></td>
+<td><a href="../qou-rstq/"><code>qou-rstq</code></a>, <a href="../qou-lkrd/"><code>qou-lkrd</code></a>, <a href="../qou-mln9/"><code>qou-mln9</code></a>, <a href="../qou-f8lit/"><code>qou-f8lit</code></a>, <a href="../qou-j3w6/"><code>qou-j3w6</code></a>, <a href="../qou-hok7/"><code>qou-hok7</code></a>, <a href="../qou-54g5/"><code>qou-54g5</code></a>, <a href="../qou-qspc/"><code>qou-qspc</code></a>, <a href="../qou-9iwt/"><code>qou-9iwt</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>Every one of the nine says it is open, in its own words: <em>"Closing it does not
 close the sum rule"</em>; <em>"What blocks end-to-end verification now is not a proof
 failure"</em>; <em>"REOPENED. OPEN next step"</em>; <em>"Bean stays open on (1)-(4)"</em>;
-<em>"What remains of item 1: ..."</em>. <code>qou-9iwt</code> proposes <strong>three</strong> renames and the
+<em>"What remains of item 1: ..."</em>. <a href="../qou-9iwt/"><code>qou-9iwt</code></a> proposes <strong>three</strong> renames and the
 commit did <strong>one</strong>.</p>
 <h3>A FOURTH false-positive class: deliberately parked</h3>
-<p><code>qou-mln9</code> reads <em>"<strong>Left <code>todo</code> deliberately.</strong> ... #5761 is a draft awaiting an
+<p><a href="../qou-mln9/"><code>qou-mln9</code></a> reads <em>"<strong>Left <code>todo</code> deliberately.</strong> ... <a href="https://github.com/litlfred/qou/issues/5761">#5761</a> is a draft awaiting an
 owner merge decision — until it lands, main stays validate-RED ... <strong>Closing is
 the author's call.</strong>"</em> That bean is not stale; it is correctly parked, with the
 reason stated. No commit-message heuristic can tell a parked bean from a
@@ -1374,8 +1374,8 @@ forgotten one, because the difference is intent and lives in the body.</p>
 <p><strong>The phenomenon is real and is NOT weakened by this.</strong> It rests on four
 instances established by DIRECT inspection — <code>git log</code> on a named file, a
 sibling's <code>completed</code> status, my own merge commits — not by this tool:
-<code>qou-e4eu</code>, <code>qou-w2vy</code>, <code>qou-1ucq</code>, <code>qou-vtau</code>. Two of those four the tool found;
-<code>qou-e4eu</code> it correctly excluded (already <code>completed</code>), and <code>qou-1ucq</code> I found by
+<a href="../qou-e4eu/"><code>qou-e4eu</code></a>, <a href="../qou-w2vy/"><code>qou-w2vy</code></a>, <a href="../qou-1ucq/"><code>qou-1ucq</code></a>, <a href="../qou-vtau/"><code>qou-vtau</code></a>. Two of those four the tool found;
+<a href="../qou-e4eu/"><code>qou-e4eu</code></a> it correctly excluded (already <code>completed</code>), and <a href="../qou-1ucq/"><code>qou-1ucq</code></a> I found by
 hand.</p>
 <p><strong>The detector does not do what I named it for.</strong> It is not a staleness list. At
 2-in-12 it is a "beans with related recent activity, worth opening" list — which
@@ -1389,27 +1389,27 @@ in the author's intent. The check that works is an agent reading the bean, which
 is what produced this table.</p>
 <h2>Next</h2>
 <p>Done: all 12 read, see the correction above. Two were genuinely stale and
-are closed (<code>qou-vtau</code> here; <code>qou-w2vy</code> needs its owner). Nothing further is
+are closed (<a href="../qou-vtau/"><code>qou-vtau</code></a> here; <a href="../qou-w2vy/"><code>qou-w2vy</code></a> needs its owner). Nothing further is
 queued on this bean.</p>
 <h2>A THIRD pathology — duplicates — and a detector for it that DOES NOT WORK</h2>
 <p>Reported as a measured negative. I built a second heuristic this session and it
 failed in both directions; shipping it would have been worse than not having it.</p>
 <h3>The pathology is real</h3>
-<p><code>qou-3v8h</code> (2026-08-26, 158 lines) and <code>qou-eu0r</code> (2026-08-30, 70 lines) are
+<p><a href="../qou-3v8h/"><code>qou-3v8h</code></a> (2026-08-26, 158 lines) and <a href="../qou-eu0r/"><code>qou-eu0r</code></a> (2026-08-30, 70 lines) are
 <strong>the same defect filed twice, four days apart</strong>: <code>authorNotes</code> silently dropped
 on <code>prose</code> / <code>table</code> / <code>equation</code> / <code>diagram</code>. The later, thinner one does not
 know what the earlier one records — that a fix <strong>exists on a folio-assistant
-branch</strong> (<code>affcec4</code>, suite green) and has not landed on that repo's <code>main</code>. An
-agent who picked <code>qou-eu0r</code> would reimplement a fix that exists, which commit
-<code>8dfba1fa820</code> explicitly warns against.</p>
-<p><code>qou-3v8h</code> itself is <strong>exemplary</strong> and is correctly left open: <em>"NOT closing: the
+branch</strong> (<a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>, suite green) and has not landed on that repo's <code>main</code>. An
+agent who picked <a href="../qou-eu0r/"><code>qou-eu0r</code></a> would reimplement a fix that exists, which commit
+<a href="https://github.com/litlfred/qou/commit/8dfba1fa820"><code>8dfba1fa820</code></a> explicitly warns against.</p>
+<p><a href="../qou-3v8h/"><code>qou-3v8h</code></a> itself is <strong>exemplary</strong> and is correctly left open: <em>"NOT closing: the
 defect is fixed on a branch, not in the product. Closing on 'someone has a fix
 somewhere' is the failure mode this corpus keeps paying for."</em></p>
 <h3>The detector fails on precision AND recall</h3>
 <p>Title-token Jaccard over open beans, threshold 0.45:</p>
 <ul>
-<li><strong>It MISSED the one pair I had found by reading.</strong> <code>qou-3v8h</code> /
-<code>qou-eu0r</code> score <strong>0.375</strong> — below threshold — because one says
+<li><strong>It MISSED the one pair I had found by reading.</strong> <a href="../qou-3v8h/"><code>qou-3v8h</code></a> /
+<a href="../qou-eu0r/"><code>qou-eu0r</code></a> score <strong>0.375</strong> — below threshold — because one says
 <em>"authorNotes is silently dropped on ..."</em> and the other
 <em>"Schema silently drops authorNotes on ..."</em>. Same defect, different verbs.</li>
 <li><strong>Nine of its top hits are TITLE TEMPLATES, not duplicates.</strong> Seven
@@ -1417,16 +1417,16 @@ somewhere' is the failure mode this corpus keeps paying for."</em></p>
 only in the declaration (<code>QCollatz</code>, <code>ClassicalRiemannHypothesis</code>,
 <code>SingleVolumeIrrationality</code>, …); two more are <em>"Remark interpreting
 [madison2000]"</em> vs <em>"[gauthier2019]"</em>. Boilerplate dominates the token set.</li>
-<li><strong>A 1.00 title match was still a FALSE POSITIVE.</strong> <code>qou-r3vt</code> and
-<code>qou-ty08</code> have byte-identical titles — <em>"PROVE(lean):
+<li><strong>A 1.00 title match was still a FALSE POSITIVE.</strong> <a href="../qou-r3vt/"><code>qou-r3vt</code></a> and
+<a href="../qou-ty08/"><code>qou-ty08</code></a> have byte-identical titles — <em>"PROVE(lean):
 instance:archimedean_agreement"</em> — and are <strong>different Lean files</strong>:
 <code>.../protonExample/archimedean_agreement.lean</code> vs
 <code>.../HabiroResidueSumEquivalence/archimedean_agreement.lean</code>. The only
 distinguishing field is the path, which the title omits.</li>
 </ul>
-<p>Of three pairs verified by reading: <strong>one likely genuine</strong> (<code>qou-ii3w</code>, a 9-line
-stub, vs <code>qou-csdp</code>, 85 lines, same audit), <strong>one borderline</strong> (<code>qou-uea1</code> /
-<code>qou-6n93</code> — the same PDF ingested twice under <code>…(1).pdf</code>, but targeting
+<p>Of three pairs verified by reading: <strong>one likely genuine</strong> (<a href="../qou-ii3w/"><code>qou-ii3w</code></a>, a 9-line
+stub, vs <a href="../qou-csdp/"><code>qou-csdp</code></a>, 85 lines, same audit), <strong>one borderline</strong> (<a href="../qou-uea1/"><code>qou-uea1</code></a> /
+<a href="../qou-6n93/"><code>qou-6n93</code></a> — the same PDF ingested twice under <code>…(1).pdf</code>, but targeting
 different blocks and different sections), <strong>one false positive</strong>.</p>
 <h3>Not shipped, deliberately</h3>
 <p>No <code>--dupes</code> mode was added. A detector with poor precision <em>and</em> poor recall is
@@ -1441,7 +1441,7 @@ because it asks only WHEN.</p>
 <h3>The tool's own precision line is now the authority, and it is worse than this bean's tentative note</h3>
 <p>The body above says <em>"Three of four survived the read ... n = 4 is small and I am not
 turning it into a rate."</em> The script now prints, from a full read of all twelve
-high-priority bodies: <strong>MEASURED PRECISION 2 IN 12</strong> — only <code>qou-vtau</code> and <code>qou-w2vy</code>
+high-priority bodies: <strong>MEASURED PRECISION 2 IN 12</strong> — only <a href="../qou-vtau/"><code>qou-vtau</code></a> and <a href="../qou-w2vy/"><code>qou-w2vy</code></a>
 were genuinely stale. Quote the 2/12, not the 3-of-4.</p>
 <h3>Independently reproduced on the SEVEN candidates that postdate that read</h3>
 <p>The high-priority list has grown past the twelve; these were unread. Bodies opened:</p>
@@ -1454,31 +1454,31 @@ were genuinely stale. Quote the 2/12, not the 3-of-4.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>qou-56qy</code></td>
+<td><a href="../qou-56qy/"><code>qou-56qy</code></a></td>
 <td><strong>open</strong> — a numbered "What is still open" list of 4 items</td>
 </tr>
 <tr>
-<td><code>qou-cite</code></td>
+<td><a href="../qou-cite/"><code>qou-cite</code></a></td>
 <td><strong>open</strong> — <em>"Latent, and deliberately not fixed here"</em> (cause 4, parked)</td>
 </tr>
 <tr>
-<td><code>qou-f8lit</code></td>
+<td><a href="../qou-f8lit/"><code>qou-f8lit</code></a></td>
 <td><strong>open</strong> — <em>"What remains of item 1"</em>, a witness description needing a producer re-run</td>
 </tr>
 <tr>
-<td><code>qou-z9fx</code></td>
+<td><a href="../qou-z9fx/"><code>qou-z9fx</code></a></td>
 <td><strong>open</strong> — records <em>"do not ship this detector"</em>, a recommendation, not a closure</td>
 </tr>
 <tr>
-<td><code>qou-keu7</code></td>
+<td><a href="../qou-keu7/"><code>qou-keu7</code></a></td>
 <td>reads complete; left for its owner</td>
 </tr>
 <tr>
-<td><code>qou-i7ju</code></td>
+<td><a href="../qou-i7ju/"><code>qou-i7ju</code></a></td>
 <td>body says UNBLOCKED; later commit claims CLOSED — left for its owner</td>
 </tr>
 <tr>
-<td><code>qou-74ns</code></td>
+<td><a href="../qou-74ns/"><code>qou-74ns</code></a></td>
 <td><strong>CLOSED by this session</strong> — all three of its "next steps" measured individually</td>
 </tr>
 </tbody>
@@ -1488,18 +1488,18 @@ were genuinely stale. Quote the 2/12, not the 3-of-4.</p>
 agents, on disjoint samples.</p>
 <h3>NEW CLASS — the bean's own REMEDIATION LIST can be stale on arrival</h3>
 <p>This bean's taxonomy has four causes, all about the <em>commit subject</em> misleading the
-matcher. <code>qou-74ns</code> supplies a fifth, one level in: <strong>the bean body's own "next honest
+matcher. <a href="../qou-74ns/"><code>qou-74ns</code></a> supplies a fifth, one level in: <strong>the bean body's own "next honest
 step" list can name work that is already done.</strong></p>
-<p><code>qou-74ns</code> item 2 read <em>"Decide what <code>hecke_character_symbolic.py</code> was meant to name. The
+<p><a href="../qou-74ns/"><code>qou-74ns</code></a> item 2 read <em>"Decide what <code>hecke_character_symbolic.py</code> was meant to name. The
 Hoefsmit character route does exist in the corpus under other filenames."</em> Measured: the
-file exists at <code>computations/hecke/hecke_character_symbolic.py</code>, landed by merge
-<code>b831ff34c3d</code> on <strong>2026-08-29</strong>, i.e. <strong>six days before that bean's own updated_at of
+file exists at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_character_symbolic.py"><code>computations/hecke/hecke_character_symbolic.py</code></a>, landed by merge
+<a href="https://github.com/litlfred/qou/commit/b831ff34c3d"><code>b831ff34c3d</code></a> on <strong>2026-08-29</strong>, i.e. <strong>six days before that bean's own updated_at of
 2026-09-04T11:15:59Z</strong> — and all five citing derivation chains already write exactly that
 path. An agent following the remediation list would have hunted for a phantom that had
 existed for a week.</p>
 <p>This is strictly worse than a stale status, because a status says <em>"maybe done"</em> while a
-next-step list says <em>"do this"</em>. <code>scripts/bean-completion-candidates.py</code> cannot see it:
-it matches bean IDs in commit subjects, and nothing about that merge names <code>qou-74ns</code>.</p>
+next-step list says <em>"do this"</em>. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-completion-candidates.py"><code>scripts/bean-completion-candidates.py</code></a> cannot see it:
+it matches bean IDs in commit subjects, and nothing about that merge names <a href="../qou-74ns/"><code>qou-74ns</code></a>.</p>
 <p>Item 1 of the same bean carried a <strong>wrong count</strong> in the same way — it says <em>"the three
 <code>T_w(Z,N)</code> steps"</em>; measured across every <code>computations/*.derivation.json</code> there are
 <strong>five</strong> without a <code>script:</code> note, and all five are correct as they stand (their own text
@@ -1509,26 +1509,26 @@ the step is not script-backed).</p>
 <p>Beans picked up this session that turned out already resolved by sibling work, none of
 which the tracker showed:</p>
 <ul>
-<li><code>qou-2ht2</code> — the bare-array tolerance was already retired.</li>
-<li><code>qou-1b9c</code> — four "stale" witnesses: all three producers re-run, 0 substantive diff,
+<li><a href="../qou-2ht2/"><code>qou-2ht2</code></a> — the bare-array tolerance was already retired.</li>
+<li><a href="../qou-1b9c/"><code>qou-1b9c</code></a> — four "stale" witnesses: all three producers re-run, 0 substantive diff,
 committed values already matching the bean's own post-fix targets.</li>
-<li><code>qou-74ns</code> — closed above.</li>
-<li><code>qou-3v8h</code> / <code>qou-eu0r</code> — the four-schema zod gap, fixed upstream by folio-assistant
-<code>a117daa</code> and verified by parse; both closed.</li>
+<li><a href="../qou-74ns/"><code>qou-74ns</code></a> — closed above.</li>
+<li><a href="../qou-3v8h/"><code>qou-3v8h</code></a> / <a href="../qou-eu0r/"><code>qou-eu0r</code></a> — the four-schema zod gap, fixed upstream by folio-assistant
+<a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a> and verified by parse; both closed.</li>
 </ul>
-<p><strong>And this bean's own lesson reproduced on me.</strong> I verified <code>qou-74ns</code> green early in the
+<p><strong>And this bean's own lesson reproduced on me.</strong> I verified <a href="../qou-74ns/"><code>qou-74ns</code></a> green early in the
 session, wrote <em>"cheap honest closeout available"</em>, and then did not close it — in the
 same session in which I had read this bean's sentence <em>"an agent that has just spent a
 session on backlog hygiene will still drop the close."</em> It took running the audit to
 catch it. That is the second recorded instance of the audit catching its own author's
-miss, after <code>qou-vtau</code>.</p>
+miss, after <a href="../qou-vtau/"><code>qou-vtau</code></a>.</p>
 <hr>
 <h2>2026-09-05 — the NORMAL-priority tier has a ~4× higher true-positive rate than the high tier</h2>
 <p>The caveat block in <code>bean-completion-candidates.py</code> reports <strong>MEASURED PRECISION
 2 IN 12</strong>, and that figure is stamped <em>"on the full high-priority list"</em>. It has
 since been read as the tool's precision. It is not — it is the precision <strong>of one
 tier</strong>, and the tier it does not describe behaves very differently.</p>
-<p><strong>Measured 2026-09-05 on the normal/unset-priority tail</strong> (PRs #6804, this
+<p><strong>Measured 2026-09-05 on the normal/unset-priority tail</strong> (<a href="https://github.com/litlfred/qou/pull/6804">PRs #6804</a>, this
 branch). Eight candidates read in full; <strong>six closed on evidence</strong>:</p>
 <table>
 <thead>
@@ -1540,42 +1540,42 @@ branch). Eight candidates read in full; <strong>six closed on evidence</strong>:
 </thead>
 <tbody>
 <tr>
-<td><code>qou-jgew</code></td>
+<td><a href="../qou-jgew/"><code>qou-jgew</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>both gates cleared; all 6 producers re-run, 0 substantive diffs</td>
 </tr>
 <tr>
-<td><code>qou-tean</code></td>
+<td><a href="../qou-tean/"><code>qou-tean</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>all three freeze mechanisms verified live</td>
 </tr>
 <tr>
-<td><code>qou-0a0z</code></td>
+<td><a href="../qou-0a0z/"><code>qou-0a0z</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>WALL-2 sorry-free on main, 6 days after the bean's last update</td>
 </tr>
 <tr>
-<td><code>qou-jtc6</code></td>
+<td><a href="../qou-jtc6/"><code>qou-jtc6</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>fix live; and 4 sibling instances surveyed</td>
 </tr>
 <tr>
-<td><code>qou-rjuj</code></td>
+<td><a href="../qou-rjuj/"><code>qou-rjuj</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>fix live, probe re-run ASSERTIONS PASS</td>
 </tr>
 <tr>
-<td><code>qou-y82a</code></td>
+<td><a href="../qou-y82a/"><code>qou-y82a</code></a></td>
 <td><strong>CLOSED</strong></td>
 <td>producer hardening + 3 self-corrections all live</td>
 </tr>
 <tr>
-<td><code>qou-f9th</code></td>
+<td><a href="../qou-f9th/"><code>qou-f9th</code></a></td>
 <td>open</td>
 <td>cause 3, sharply — see below</td>
 </tr>
 <tr>
-<td><code>qou-myk3</code></td>
+<td><a href="../qou-myk3/"><code>qou-myk3</code></a></td>
 <td>open</td>
 <td>cause 1: 1 of 41 scanners fixed, 40 explicitly "candidates, NOT a work order"</td>
 </tr>
@@ -1593,8 +1593,8 @@ history a bean has.</p>
 <p><strong>Practical consequence: read the tail, not the head.</strong> The high tier is where
 the false positives concentrate, and it is also the tier every prior pass has
 already read. The ~70 untouched normal-priority candidates are the cheaper half.</p>
-<h3><code>qou-f9th</code> is cause 3 in its purest form, and worth naming</h3>
-<p>The matched "later" commit is <code>4d86daa3eab</code> — <em>"the certificate corpus is not
+<h3><a href="../qou-f9th/"><code>qou-f9th</code></a> is cause 3 in its purest form, and worth naming</h3>
+<p>The matched "later" commit is <a href="https://github.com/litlfred/qou/commit/4d86daa3eab"><code>4d86daa3eab</code></a> — <em>"the certificate corpus is not
 reproducible — closed question, do not retry"</em> — which is <strong>precisely the claim
 the bean's own retraction says was wrong</strong>. The bean was reopened by its author
 as a scope-(b) over-narrowing (<em>"I turned a failed probe into a structural
@@ -1608,15 +1608,15 @@ certificates rewrites committed published data — not agent work.</p>
 bean later retracted looks identical to a completion verb over work the bean
 later absorbed.</strong> Only the body separates them, which is the argument for the
 read queue rather than a filter.</p>
-<p>In-progress in Round 101 PR litlfred/qou#8450.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 <h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
 <p>Read queue worked again on beans at e19a785 (main shallow since 2026-11-15).</p>
 <ul>
-<li><code>bean-completion-candidates.py --all --since 2026-11-15</code>: 5 candidates (qou-frso, qou-f64g, qou-lz8f, qou-p6tm, qou-7g4i). <strong>0 closed.</strong> qou-p6tm says Markov II is still open; qou-frso says the scale is not derived; qou-7g4i's Lean landed sorry-free in #10864 but was not compiled in this check; qou-f64g and qou-lz8f look done by #10867 (both gates blocking on main) but are owned by the thread fixing the red precision gates.</li>
-<li>Second pass, by close condition: 119 open beans whose tail says "close when / awaiting merge / pending PR". Of the PRs they name, 11 merged; most were the 81xx-83xx batch PRs closed unmerged (#8531). <strong>4 closed</strong>, each on its own stated condition: qou-kb8t (#10909), qou-zspc (#10925), qou-syit (#9469), qou-lww5 (#10915).</li>
-<li>Read and left open: qou-5lib, qou-y7o7, qou-iiz4 (derivation still open), qou-wg3c, qou-2k68, qou-lpio (needs a check whether #8058 drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), qou-pn77 (Lean on main, one owner card on choice routing pending).</li>
+<li><code>bean-completion-candidates.py --all --since 2026-11-15</code>: 5 candidates (<a href="../qou-frso/">qou-frso</a>, <a href="../qou-f64g/">qou-f64g</a>, <a href="../qou-lz8f/">qou-lz8f</a>, <a href="../qou-p6tm/">qou-p6tm</a>, <a href="../qou-7g4i/">qou-7g4i</a>). <strong>0 closed.</strong> <a href="../qou-p6tm/">qou-p6tm</a> says Markov II is still open; <a href="../qou-frso/">qou-frso</a> says the scale is not derived; <a href="../qou-7g4i/">qou-7g4i</a>'s Lean landed sorry-free in <a href="https://github.com/litlfred/qou/issues/10864">#10864</a> but was not compiled in this check; <a href="../qou-f64g/">qou-f64g</a> and <a href="../qou-lz8f/">qou-lz8f</a> look done by <a href="https://github.com/litlfred/qou/issues/10867">#10867</a> (both gates blocking on main) but are owned by the thread fixing the red precision gates.</li>
+<li>Second pass, by close condition: 119 open beans whose tail says "close when / awaiting merge / pending PR". Of the PRs they name, 11 merged; most were the 81xx-83xx batch PRs closed unmerged (<a href="https://github.com/litlfred/qou/issues/8531">#8531</a>). <strong>4 closed</strong>, each on its own stated condition: <a href="../qou-kb8t/">qou-kb8t</a> (<a href="https://github.com/litlfred/qou/issues/10909">#10909</a>), <a href="../qou-zspc/">qou-zspc</a> (<a href="https://github.com/litlfred/qou/issues/10925">#10925</a>), <a href="../qou-syit/">qou-syit</a> (<a href="https://github.com/litlfred/qou/issues/9469">#9469</a>), <a href="../qou-lww5/">qou-lww5</a> (<a href="https://github.com/litlfred/qou/issues/10915">#10915</a>).</li>
+<li>Read and left open: <a href="../qou-5lib/">qou-5lib</a>, <a href="../qou-y7o7/">qou-y7o7</a>, <a href="../qou-iiz4/">qou-iiz4</a> (derivation still open), <a href="../qou-wg3c/">qou-wg3c</a>, <a href="../qou-2k68/">qou-2k68</a>, <a href="../qou-lpio/">qou-lpio</a> (needs a check whether <a href="https://github.com/litlfred/qou/issues/8058">#8058</a> drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), <a href="../qou-pn77/">qou-pn77</a> (Lean on main, one owner card on choice routing pending).</li>
 </ul>
 <p>Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queue, not a close list.</p>
 

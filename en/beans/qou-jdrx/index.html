@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T07:06:02Z">2026-11-19 07:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:28:11Z">2026-11-24 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1221,29 +1221,29 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Audit Provenance</h2>
-<p>Grounded in <code>computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json</code> (<code>computations/audits/paper_status_variable_substitution_and_staleness_audit.py</code>), linked to <code>qou-v6so</code>, <code>qou-2002</code>, and <code>qou-9nnz</code>.</p>
+<p>Grounded in <code>computations/audits/paper-status-variable-substitution-and-staleness-audit.witness.json</code> (<code>computations/audits/paper_status_variable_substitution_and_staleness_audit.py</code>), linked to <a href="../qou-v6so/"><code>qou-v6so</code></a>, <a href="../qou-2002/"><code>qou-2002</code></a>, and <a href="../qou-9nnz/"><code>qou-9nnz</code></a>.</p>
 <h2>Defects Identified by the End-to-End Audit</h2>
 <ol>
-<li><strong><code>computations/substrate/q_parameter.py</code> &#x26; <code>computations/q_pinning_50_digit.py</code> (<code>P0-Substrate</code>):</strong>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q_pinning_50_digit.py"><code>computations/q_pinning_50_digit.py</code></a> (<code>P0-Substrate</code>):</strong>
 <ul>
 <li><code>Q_50_DIGIT_STR</code> is currently the 1-term proton root $q_{\mathrm{proton,1t}} = 1.1099785827513808075916690956107688798744991218736$.</li>
 <li>The two-term Borromean QED proton self-energy $M_p^{\mathrm{QED}} = +220.077\text{ eV}$ shifts the proton-pinned root by $+11.1709\text{ ppb}$ to
 $$q_{2\mathrm{t}} = 1.1099785951508859990875652035986826212141034805412,$$
 closing $96.18%$ of the $11.6141\text{ ppb}$ gap to the CODATA-2022 muon pin ($q_{\mu} = 1.1099785956427390466817951293800017527000655610290$, leaving only $0.443\text{ ppb}$).</li>
-<li>Meanwhile, <code>computations/q-pinning-50-digit.witness.json</code> on disk is stale (<code>scriptHash</code> mismatch AND frozen at the muon anchor <code>q0Anchor: "muon"</code> while <code>q_pinning_50_digit.py</code> computes the 1-term proton anchor), and <code>28</code> manuscript Liquid bindings + <code>19</code> <code>ValueRegistry</code> entries read from <code>q-pinning-50-digit.witness.json</code>!</li>
+<li>Meanwhile, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> on disk is stale (<code>scriptHash</code> mismatch AND frozen at the muon anchor <code>q0Anchor: "muon"</code> while <code>q_pinning_50_digit.py</code> computes the 1-term proton anchor), and <code>28</code> manuscript Liquid bindings + <code>19</code> <code>ValueRegistry</code> entries read from <code>q-pinning-50-digit.witness.json</code>!</li>
 </ul>
 </li>
-<li><strong><code>computations/canonical_mass.py</code> (<code>P0-Facade</code>):</strong>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> (<code>P0-Facade</code>):</strong>
 <ul>
 <li><code>proton_neutron_mass_mev()</code> defaults to 1-term float64 masses; <code>E_0</code> is truncated at $M=0$ ($E_0^{(0)} = m_e / (q(q-1)) = 4.185981\text{ MeV}$ instead of the closed-form tower $E_0^{(\infty)} = E_0^{(0)}/(1-\hbar_q^2) = m_e q / ((q-1)(2q-1)) = 4.227483\text{ MeV}$, a $+9914.5\text{ ppm}$ shift); <code>alpha_D</code> is unprojected ($-0.040486\text{ rad}$ vs mirror-projected $\alpha_D^{\mathrm{proj}} = \alpha_D - h^2/4 = -0.051412\text{ rad}$); and functions hardcode <code>Q_50_DIGIT_STR</code> instead of accepting <code>q: mpf | None = None</code>.</li>
 </ul>
 </li>
-<li><strong><code>computations/coulomb_energy.py</code> (<code>P0-Facade</code>):</strong>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/coulomb_energy.py"><code>computations/coulomb_energy.py</code></a> (<code>P0-Facade</code>):</strong>
 <ul>
 <li><code>alpha_hbar_c_mev_fm()</code> uses the CS-resummed $\alpha_{\mathrm{EM}}^{-1} = 137.0359351$ (<code>-467.6 ppb</code>) at fixed <code>Q_50_DIGIT_STR</code> instead of accepting <code>q</code> and defaulting to the Form-B 1-loop Bring–Schwinger cubic root $\alpha_{\mathrm{EM}}^{-1} = 137.0359991270$ (<code>-0.3652 ppb</code>, $-2.38,\sigma_{\mathrm{exp}}$).</li>
 </ul>
 </li>
-<li><strong><code>computations/derived_masses.py</code> &#x26; <code>computations/substrate/hecke_core.py</code> (<code>P0-Facade</code>):</strong>
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/derived_masses.py"><code>computations/derived_masses.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>computations/substrate/hecke_core.py</code></a> (<code>P0-Facade</code>):</strong>
 <ul>
 <li><code>derived_masses.py</code> (<code>M_P_MEV</code>, <code>M_N_MEV</code>, <code>M_MU_MEV</code>, <code>M_TAU_MEV</code>, <code>Q_BETA_MEV</code>) and <code>hecke_core.py</code> expose 1-term float64 module constants without <code>q_2t</code>, two-term QED nucleon splittings, or <code>E_0^tower</code>.</li>
 </ul>
@@ -1251,24 +1251,24 @@ closing $96.18%$ of the $11.6141\text{ ppb}$ gap to the CODATA-2022 muon pin ($q
 </ol>
 <h2>Required Deliverables</h2>
 <ol>
-<li>Export 50-dps <code>Q_2T_50_DIGIT_STR</code> and <code>q_two_term_at(dps)</code> in <code>substrate/q_parameter.py</code>, and regenerate <code>q-pinning-50-digit.witness.json</code> with explicit <code>proton_1term</code>, <code>proton_2term_borromean</code>, and <code>muon_codata2022</code> blocks so downstream Liquid bindings are anchor-unambiguous and fresh.</li>
-<li>Upgrade <code>canonical_mass.py</code>, <code>coulomb_energy.py</code>, <code>derived_masses.py</code>, and <code>substrate/hecke_core.py</code> to pure <code>mpmath.mpf</code>, accepting <code>q: mpf | None = None</code>, exposing <code>E0_tower_mev(q)</code>, <code>alpha_D_mirror_projected(q)</code>, Form-B Bring–Schwinger $\alpha_{\mathrm{EM}}^{-1}(q)$, and 4-row Hankel-normalized $Z_{3A}^{(4)}(q)$.</li>
+<li>Export 50-dps <code>Q_2T_50_DIGIT_STR</code> and <code>q_two_term_at(dps)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>substrate/q_parameter.py</code></a>, and regenerate <code>q-pinning-50-digit.witness.json</code> with explicit <code>proton_1term</code>, <code>proton_2term_borromean</code>, and <code>muon_codata2022</code> blocks so downstream Liquid bindings are anchor-unambiguous and fresh.</li>
+<li>Upgrade <code>canonical_mass.py</code>, <code>coulomb_energy.py</code>, <code>derived_masses.py</code>, and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>substrate/hecke_core.py</code></a> to pure <code>mpmath.mpf</code>, accepting <code>q: mpf | None = None</code>, exposing <code>E0_tower_mev(q)</code>, <code>alpha_D_mirror_projected(q)</code>, Form-B Bring–Schwinger $\alpha_{\mathrm{EM}}^{-1}(q)$, and 4-row Hankel-normalized $Z_{3A}^{(4)}(q)$.</li>
 </ol>
-<h2>2026-11-20 W13 (#8526, PR #8539)</h2>
-<p>Measured float64 surface: derived_masses 0, coulomb_energy 0, hecke_core 2 (inf sentinels), canonical_mass 1 real (_from_witness line 56; 20 importers; W2 scope, offered on #8526, not touched). q_2t pin + default changes = owner decision, framed ask on #8526. Stays todo.</p>
-<h2>2026-11-23 — Q-Drain-1 Applicability &#x26; Scope Narrowing against origin/main (<code>e330ab6aa04</code>) and owner-rulings.md</h2>
+<h2>2026-11-20 W13 (<a href="https://github.com/litlfred/qou/issues/8526">#8526</a>, <a href="https://github.com/litlfred/qou/pull/8539">PR #8539</a>)</h2>
+<p>Measured float64 surface: derived_masses 0, coulomb_energy 0, hecke_core 2 (inf sentinels), canonical_mass 1 real (_from_witness line 56; 20 importers; W2 scope, offered on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>, not touched). q_2t pin + default changes = owner decision, framed ask on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>. Stays todo.</p>
+<h2>2026-11-23 — Q-Drain-1 Applicability &#x26; Scope Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>) and owner-rulings.md</h2>
 <ul>
-<li><strong>Measured on <code>origin/main</code> (<code>e330ab6aa04</code>):</strong> <code>computations/q-pinning-50-digit.witness.json</code> is still stamped <code>q0Anchor: "muon"</code> with stale <code>scriptHash: 58f994b46a01</code> (vs live <code>q_pinning_50_digit.py</code> <code>e6f6426e55c7</code>), and <code>canonical_mass.py</code> retains 1 float64 site (<code>_from_witness</code>).</li>
-<li><strong>CRITICAL Applicability Rescope (<code>docs/coordination/owner-rulings.md</code>):</strong>
+<li><strong>Measured on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>):</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q-pinning-50-digit.witness.json"><code>computations/q-pinning-50-digit.witness.json</code></a> is still stamped <code>q0Anchor: "muon"</code> with stale <code>scriptHash: 58f994b46a01</code> (vs live <code>q_pinning_50_digit.py</code> <a href="https://github.com/litlfred/qou/commit/e6f6426e55c7"><code>e6f6426e55c7</code></a>), and <code>canonical_mass.py</code> retains 1 float64 site (<code>_from_witness</code>).</li>
+<li><strong>CRITICAL Applicability Rescope (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a>):</strong>
 <ol>
-<li><strong>Do NOT promote retired <code>KnKp</code> <code>q_2t</code>:</strong> Owner ruled (#8554, #8591, 2026-11-20) that the one-term proton pin is canonical default, <code>q_2t</code> is a named comparison only, and under derived <code>K^{\otimes 3}/[2]_q^3</code> weighting the connected part vanishes on <code>V^3</code> (the <code>+11.17 ppb</code> / <code>96.18%</code> figure in this bean's original text was an artifact of the retired <code>1/3</code> <code>KnKp</code> normalisation).</li>
-<li><strong>Do NOT switch <code>coulomb_energy.py</code> default to Form-B:</strong> Owner ruled (2026-11-21, <code>qou-aemx</code>) that consumers stay on the CS tower (labelled) and Form-B is a labelled comparison arm only.</li>
-<li><strong>Tower-summed <code>E_0</code>:</strong> Canonical via <code>computations/qbeta/qbeta_e0.py</code> (#8590).</li>
+<li><strong>Do NOT promote retired <code>KnKp</code> <code>q_2t</code>:</strong> Owner ruled (<a href="https://github.com/litlfred/qou/issues/8554">#8554</a>, <a href="https://github.com/litlfred/qou/issues/8591">#8591</a>, 2026-11-20) that the one-term proton pin is canonical default, <code>q_2t</code> is a named comparison only, and under derived <code>K^{\otimes 3}/[2]_q^3</code> weighting the connected part vanishes on <code>V^3</code> (the <code>+11.17 ppb</code> / <code>96.18%</code> figure in this bean's original text was an artifact of the retired <code>1/3</code> <code>KnKp</code> normalisation).</li>
+<li><strong>Do NOT switch <code>coulomb_energy.py</code> default to Form-B:</strong> Owner ruled (2026-11-21, <a href="../qou-aemx/"><code>qou-aemx</code></a>) that consumers stay on the CS tower (labelled) and Form-B is a labelled comparison arm only.</li>
+<li><strong>Tower-summed <code>E_0</code>:</strong> Canonical via <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_e0.py"><code>computations/qbeta/qbeta_e0.py</code></a> (<a href="https://github.com/litlfred/qou/issues/8590">#8590</a>).</li>
 </ol>
 </li>
-<li><strong>Surviving open sub-problem:</strong> Resolve the muon/proton stamp &#x26; consumer straddle on <code>q-pinning-50-digit.witness.json</code> (28 Liquid bindings + 19 <code>ValueRegistry</code> entries, pending owner sign-off on #8526) and excise the remaining <code>_from_witness</code> float64 cast in <code>canonical_mass.py</code>.</li>
+<li><strong>Surviving open sub-problem:</strong> Resolve the muon/proton stamp &#x26; consumer straddle on <code>q-pinning-50-digit.witness.json</code> (28 Liquid bindings + 19 <code>ValueRegistry</code> entries, pending owner sign-off on <a href="https://github.com/litlfred/qou/issues/8526">#8526</a>) and excise the remaining <code>_from_witness</code> float64 cast in <code>canonical_mass.py</code>.</li>
 </ul>
-<p>Closed post-merge: landed on origin/main in PR #9293 (3919ec27381).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9293">PR #9293</a> (3919ec27381).</p>
 
 
 </section>

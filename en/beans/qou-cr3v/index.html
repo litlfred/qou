@@ -1215,18 +1215,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>FOUND 2026-08-30 running the /prepare-merge §4a duplicate-decls gate on PR
-#6095. Not that branch's regression -- its only .lean appears in ZERO
+<p>FOUND 2026-08-30 running the /prepare-merge §4a duplicate-decls gate on <a href="https://github.com/litlfred/qou/pull/6095">PR
+#6095</a>. Not that branch's regression -- its only .lean appears in ZERO
 duplicates -- so filed rather than fixed inline.</p>
 <p>MEASURED: duplicated FQNs 63, against the skill's --baseline 57. The six new
 collisions come from two files that look like accidental commits:</p>
 <p>content/quantum-observable-universe/lean/QOU/scratch_pmass.lean
-landed 5dd5f65c39 (2026-08-22, qou-7ot6 CODATA drain)
+landed 5dd5f65c39 (2026-08-22, <a href="../qou-7ot6/">qou-7ot6</a> CODATA drain)
 duplicates QOU/Substrate/ProtonMassSubstrateIdentity.lean
 colliding: QOU.Substrate.ProtonMassSubstrateIdentity.,
 QOU.Substrate.ProtonMassSubstrateIdentity.proton_mass_substrate_match</p>
 <p>content/quantum-observable-universe/lean/QOU/scratch_skein.lean
-landed e54ffbca0a (2026-08-14, qou-5iat fine-structure)
+landed e54ffbca0a (2026-08-14, <a href="../qou-5iat/">qou-5iat</a> fine-structure)
 duplicates QOU/Torsion/skein_generation.lean
 colliding: QOU.Torsion.SkeinGenerationContext,
 QOU.Torsion.skein_generation</p>
@@ -1240,12 +1240,12 @@ rather than the subdirectory their twins live in), and the fact that each
 duplicates a real module verbatim all point to debris. Verify first by
 diffing each against its twin -- if a scratch file carries content the real
 module lacks, that content needs migrating before deletion.</p>
-<p>NOT DONE HERE because it is two other arcs' territory (qou-7ot6, qou-5iat)
-and unrelated to the Toffoli chapter; widening #6095 to cover it would make
+<p>NOT DONE HERE because it is two other arcs' territory (<a href="../qou-7ot6/">qou-7ot6</a>, <a href="../qou-5iat/">qou-5iat</a>)
+and unrelated to the Toffoli chapter; widening <a href="https://github.com/litlfred/qou/issues/6095">#6095</a> to cover it would make
 that PR harder to review for no gain. Lower the gate baseline back to 57
 once drained.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-scrx</code> (work-plan reorganisation 2026-10-04). Evidence: [M] same defect: two scratch_*.lean duplicate 6 FQNs, same day; scrx has 10.7k body
+<p>Duplicate of <a href="../qou-scrx/"><code>qou-scrx</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] same defect: two scratch_*.lean duplicate 6 FQNs, same day; scrx has 10.7k body
 Content is untouched; only this work item is closed.</p>
 
 

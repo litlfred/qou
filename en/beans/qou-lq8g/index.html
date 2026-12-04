@@ -1218,10 +1218,10 @@ details.bb-more > .bb-log-list {
 <h2>The claim</h2>
 <p>AGENTS.md §4d carries a block headed <em>"The <code>authorNotes</code> half of this is FIXED …
 RE-MEASURED 2026-09-03"</em>, with a table reporting <strong><code>authorNotes</code> dropped: 0 —
-fixed upstream 2026-08-24</strong>, measured <em>"against <code>folio-assistant</code> <code>93e476b</code>"</em>.</p>
-<p><strong>That platform is not the one this repo runs.</strong> <code>scripts/setup-folio-assistant.sh</code>
+fixed upstream 2026-08-24</strong>, measured <em>"against <code>folio-assistant</code> <a href="https://github.com/litlfred/qou/commit/93e476b"><code>93e476b</code></a>"</em>.</p>
+<p><strong>That platform is not the one this repo runs.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a>
 pins the platform to the SHA in <code>.folio-assistant-pin</code>, currently
-<strong><code>428ca5c</code> (2026-08-23 09:52)</strong>. The upstream grant — <code>affcec4</code> <em>"schema: grant
+<strong><a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a> (2026-08-23 09:52)</strong>. The upstream grant — <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a> <em>"schema: grant
 authorNotes to prose, equation, diagram and table"</em> — landed <strong>after</strong> it.</p>
 <p>So an agent following AGENTS.md's own instruction (run the setup script, then
 validate) gets the pinned platform and still sees the warnings the correction
@@ -1242,7 +1242,7 @@ superseded §4d text lists, in the same blocks.</p>
 rationale is in the script's own header: the checkers live in the platform repo,
 so every count this repo quotes is a function of two inputs, and defaulting to
 <code>main</code> let two agents on the same corpus commit measure different numbers and
-each be right (bean <code>vbase</code>). Moving the platform is meant to be a reviewable
+each be right (bean <a href="../vbase/"><code>vbase</code></a>). Moving the platform is meant to be a reviewable
 one-line commit to <code>.folio-assistant-pin</code>.</p>
 <p><strong>The upstream fix is also real.</strong> Both halves are true; they describe different
 platforms.</p>
@@ -1255,8 +1255,8 @@ context that determines what it measures — one level up.</p>
 <ol>
 <li><strong>Annotate §4d</strong> with the pin caveat: say the table was measured against
 unpinned <code>main</code>, and that the pinned platform still drops these fields until
-the pin advances past <code>affcec4</code>. Cheap, no behaviour change, keeps both facts.</li>
-<li><strong>Advance <code>.folio-assistant-pin</code></strong> past <code>affcec4</code>. Makes the all-clear true
+the pin advances past <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>. Cheap, no behaviour change, keeps both facts.</li>
+<li><strong>Advance <code>.folio-assistant-pin</code></strong> past <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>. Makes the all-clear true
 here — but moves the platform 169 commits, which changes every count this
 repo quotes and is exactly the reviewable decision the pin exists to force.
 Not an idle-pass action.</li>
@@ -1277,25 +1277,25 @@ time to the contradiction.</p>
 one <code>computation</code> on <code>knot-periodic-table</code> — that last one is the block's link to
 its producer, so it is the only one with a downstream consumer rather than being
 author-facing prose.</p>
-<p>Found while running the render-QA and validate gates for <code>qou-bk77</code>.</p>
+<p>Found while running the render-QA and validate gates for <a href="../qou-bk77/"><code>qou-bk77</code></a>.</p>
 <h2>DONE 2026-09-06 — option 1 applied (annotate), pin untouched</h2>
 <p>Owner said "fix agents.md and merge". Applied the annotation, not the pin bump.</p>
 <p>§4d now carries a 🛑 correction directly under the "0 dropped" row recording
-that the table measured unpinned <code>main</code> (<code>93e476b</code>) while this repo validates
-against <code>.folio-assistant-pin</code> = <code>428ca5c</code> (2026-08-23 09:52), and that the
-upstream grant <code>affcec4</code> (2026-08-24 17:14) landed after it. Ancestry verified
+that the table measured unpinned <code>main</code> (<a href="https://github.com/litlfred/qou/commit/93e476b"><code>93e476b</code></a>) while this repo validates
+against <code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a> (2026-08-23 09:52), and that the
+upstream grant <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a> (2026-08-24 17:14) landed after it. Ancestry verified
 with <code>git merge-base --is-ancestor</code> rather than from the dates alone.</p>
 <p>Re-measured on current <code>main</code> before editing — nothing had changed across the
-497 commits since the finding: pin still <code>428ca5c</code>, §4d still carried the
+497 commits since the finding: pin still <a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a>, §4d still carried the
 0-dropped row, validate against the pin still reports <strong>5 <code>authorNotes</code> + 1
 <code>computation</code></strong>.</p>
 <p>The sharpest point, now written into §4d: <strong>the block's own re-measure
 instruction is what produces the disagreement.</strong> It says to run
-<code>scripts/setup-folio-assistant.sh</code> before quoting any figure — and that script
-installs the <em>pinned</em> platform, so an agent following it lands on <code>428ca5c</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> before quoting any figure — and that script
+installs the <em>pinned</em> platform, so an agent following it lands on <a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a> and
 sees five warnings a corpus-grep tells them were fixed.</p>
 <p>The correction also states explicitly that the pin must NOT be "fixed" by
-tracking <code>main</code> (rationale: bean <code>vbase</code>), and that advancing it past <code>affcec4</code>
+tracking <code>main</code> (rationale: bean <a href="../vbase/"><code>vbase</code></a>), and that advancing it past <a href="https://github.com/litlfred/qou/commit/affcec4"><code>affcec4</code></a>
 is its own PR because 169 commits of checker changes move every count this repo
 quotes.</p>
 <p>Not done, deliberately: the pin bump. It is the reviewable decision the pin

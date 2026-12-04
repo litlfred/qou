@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-g48s/">Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)</a> <code>qou-g48s</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-g48s/">Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)</a> <a href="../qou-g48s/"><code>qou-g48s</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-g48s/">Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)</a> <code>qou-g48s</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-g48s/">Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)</a> <a href="../qou-g48s/"><code>qou-g48s</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T17:23:58Z">2026-11-29 17:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T17:23:58Z">2026-11-29 17:23 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner 2026-11-29 (card "How should part B handle MathlibExt declaration names?", chose "A. Rule for new files only"; then verbatim "add QA for later to do renames"). Ruling row in docs/coordination/owner-rulings.md; issue #10383.</p>
+<p>Owner 2026-11-29 (card "How should part B handle MathlibExt declaration names?", chose "A. Rule for new files only"; then verbatim "add QA for later to do renames"). Ruling row in docs/coordination/owner-rulings.md; <a href="https://github.com/litlfred/qou/issues/10383">issue #10383</a>.</p>
 <p>Rule: new MathlibExt files use the namespace Mathlib itself would use (MvPolynomial, PowerSeries, ...), never a QOU. prefix. Existing files are renamed later, under this bean.</p>
 <p>Baseline measured 2026-11-29 on main 93a39fff974: across MathlibExt/, QOU/MathlibExt/ and QOU/Transcendental/MathlibExt/, 342 files and 5615 declarations; 285 files open with a QOU.* namespace (3955 declarations); 43 already use a Mathlib-style namespace; 11 use MathlibExt.*; 3 have none.</p>
 <p>Done when:</p>
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 <li>Each batch is Lean-checked (lean-direct on the cone, no sorry), one PR per batch.</li>
 </ol>
 <h2>2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>Item 1 is done in PR #10945: <code>scripts/mathlibext-namespace-audit.py</code> (<code>--write</code> / <code>--check</code>, drain-only) and the baseline <code>docs/audits/mathlibext-namespace-baseline.json</code>. Measured on main 6e85159db: 300 of 397 files declare a QOU namespace; by first namespace, QOU 300, MathlibExt 49, Mathlib-style 45, none 3. The check is listed in post-merge-rebuild.md. Items 2 and 3 (the renames) are not started.</p>
+<p>Item 1 is done in <a href="https://github.com/litlfred/qou/pull/10945">PR #10945</a>: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/mathlibext-namespace-audit.py"><code>scripts/mathlibext-namespace-audit.py</code></a> (<code>--write</code> / <code>--check</code>, drain-only) and the baseline <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/mathlibext-namespace-baseline.json"><code>docs/audits/mathlibext-namespace-baseline.json</code></a>. Measured on main 6e85159db: 300 of 397 files declare a QOU namespace; by first namespace, QOU 300, MathlibExt 49, Mathlib-style 45, none 3. The check is listed in post-merge-rebuild.md. Items 2 and 3 (the renames) are not started.</p>
 
 
 </section>

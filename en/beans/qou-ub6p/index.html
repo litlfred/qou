@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-yaz3/">Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue</a> <code>qou-yaz3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-yaz3/">Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue</a> <a href="../qou-yaz3/"><code>qou-yaz3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-yaz3/">Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue</a> <code>qou-yaz3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-yaz3/">Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue</a> <a href="../qou-yaz3/"><code>qou-yaz3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T20:44:55Z">2026-07-24 20:44 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-08T04:15:35Z">2026-09-08 04:15 UTC</time></td></tr>
     </tbody></table>
@@ -1225,11 +1225,11 @@ details.bb-more > .bb-log-list {
 <p>This bean asked for one thing: <em>"re-extract φ_odd with engine 3-loop transseries
 (c₁..c₃ from <code>qbeta-g3-5two-deformed-loops</code> witness) — replaces the flawed
 <code>c1_printed</code> input"</em>. That is done.</p>
-<p><strong>The artifact:</strong> <code>computations/probes/qbeta_g3_5two_phiodd_engine_reextraction.py</code>
+<p><strong>The artifact:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_g3_5two_phiodd_engine_reextraction.py"><code>computations/probes/qbeta_g3_5two_phiodd_engine_reextraction.py</code></a>
 → <code>qbeta-g3-5two-phiodd-engine-reextraction.witness.json</code>, computed
 <strong>2026-08-30</strong>. Its docstring names this bean's task verbatim — <em>"W2 part 3: the
 φ_odd re-extraction with the ENGINE 3-loop transseries (replacing the superseded
-<code>c1_printed</code> transcription per the #4161 finding)"</em> — and delivers all three
+<code>c1_printed</code> transcription per the <a href="https://github.com/litlfred/qou/issues/4161">#4161</a> finding)"</em> — and delivers all three
 upgrades the design called for: U1 exact 3-loop per-saddle models (truncation
 O(ħ²) → O(ħ⁴)), U2 sector-constancy sweep as sheet-certification <em>and</em> error bar,
 U3 rank-3 solve closing the σ₁ leak.</p>
@@ -1248,7 +1248,7 @@ non-decaying; <strong>at the substrate point <code>x̃ = e^{−4πi} = 1</code> 
 as the 2c-2 0/0 node and the W1 pole-family swap. The drifting pseudo-amplitudes
 are the tower aliasing into finite rank. Tilting the ray (θ = 0.1..0.35) suppresses
 the tower but explodes the magnitude hierarchy (|a₂| ~ 1e20). All recorded.</p>
-<p><strong>Its most consequential output is retroactive:</strong> the #3987 preliminary
+<p><strong>Its most consequential output is retroactive:</strong> the <a href="https://github.com/litlfred/qou/issues/3987">#3987</a> preliminary
 <code>φ_odd = −0.004145</code> was extracted <strong>at</strong> the resonance with a 2-term model <em>and</em>
 the superseded (238) transcription, so it <em>"cannot be a derived σ-pair amplitude
 phase"</em>. That is precisely what this bean suspected of the <code>c1_printed</code> input,
@@ -1262,10 +1262,10 @@ better finite-rank numerics; (3) the near-term derived-grade route to the 5₂
 bar-odd datum is the <strong>Masbaum cyclotomic face</strong> (the exact Laurent-polynomial
 <code>C_(5₂,n)</code> has landed) rather than state-integral amplitudes at the resonant point.</p>
 <h3>Why the tracker matched the wrong commit</h3>
-<p><code>bean-completion-candidates.py</code> flagged this on <code>1c4d35d2db7</code>, <em>"chore(beans): W2
-complete (qou-3ndf, landed #4149+#4161); queue W2 part 3 — φ_odd re-extraction"</em>.
+<p><code>bean-completion-candidates.py</code> flagged this on <a href="https://github.com/litlfred/qou/commit/1c4d35d2db7"><code>1c4d35d2db7</code></a>, <em>"chore(beans): W2
+complete (<a href="../qou-3ndf/">qou-3ndf</a>, landed <a href="https://github.com/litlfred/qou/issues/4149">#4149</a>+<a href="https://github.com/litlfred/qou/issues/4161">#4161</a>); queue W2 part 3 — φ_odd re-extraction"</em>.
 That is cause 2 in the tool's own taxonomy — the verb "complete" governs
-<strong>qou-3ndf</strong>, and the clause naming <em>this</em> bean is the one that CREATED it. The
+<strong><a href="../qou-3ndf/">qou-3ndf</a></strong>, and the clause naming <em>this</em> bean is the one that CREATED it. The
 match was a false positive; the bean turned out closeable anyway, on evidence
 from a month later that the matcher never saw. Worth recording: a cause-2 flag
 is a reason to distrust the match, not a reason to skip the read.</p>

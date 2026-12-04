@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:56:32Z">2026-08-16 13:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:01Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The sorry</h2>
-<p><code>folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.lean:34</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.lean#L34"><code>folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.lean:34</code></a></p>
 <pre><code class="language-lean">theorem QuantumObservableUniverse.exists_instance (k : Type*) [Field k] :
     Nonempty (QuantumObservableUniverse k) := by
   -- Ref: [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2));
@@ -1231,11 +1231,11 @@ details.bb-more > .bb-log-list {
   sorry
 </code></pre>
 <p>This is the <strong>only</strong> cited <code>sorry</code> on the QOU existence path. Its QU sibling
-(<code>quantum-universes/quantum-universe-exists.lean</code>) is not a sorry at all — it is
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.lean"><code>quantum-universes/quantum-universe-exists.lean</code></a>) is not a sorry at all — it is
 an <code>axiom QuantumUniverse.exists_instance_axiom</code>, cited [kassel1995] §XI, with a
 one-line theorem projecting it. So the pair is: QU existence <strong>assumed</strong>, QOU
 existence <strong>stated with a sorry</strong>. Neither is proved and nothing constructs
-either structure (bean <code>qou-btq3</code>).</p>
+either structure (bean <a href="../qou-btq3/"><code>qou-btq3</code></a>).</p>
 <h2>Three distinct blockers, only one of which is mathematics</h2>
 <p><strong>B1 — Mathlib gap: no two-sided rigid instance, even for f.d. vector spaces.</strong>
 <code>RigidCategory</code> extends <code>RightRigidCategory</code> <strong>and</strong> <code>LeftRigidCategory</code>
@@ -1243,7 +1243,7 @@ either structure (bean <code>qou-btq3</code>).</p>
 <code>rightRigidCategory</code> (<code>FGModuleCat/Basic.lean:262</code>); there is no
 <code>LeftRigidCategory</code> instance. So the most trivial rigid witness imaginable is
 not available off the shelf. True mathematically, absent formally. Tractable
-infra, in the spirit of <code>08a2</code>.</p>
+infra, in the spirit of <a href="../08a2/"><code>08a2</code></a>.</p>
 <p><strong>B2 — the sorry is closeable <em>dishonestly</em>, and this is the actual finding.</strong>
 <code>adjointObj : C</code> is a <strong>free field</strong> with nothing tying it to <code>frobHopf</code>; the
 docstring itself says <em>"here it is provided abstractly"</em>. The paired axiom is</p>
@@ -1291,7 +1291,7 @@ verbatim, and it would convert a visible gap into an invisible one.</p>
 <h2>Note on the 2026-08-16 structure change</h2>
 <p><code>QuantumUniverse</code>/<code>QuantumObservableUniverse</code> moved to <code>[CommRing R]</code> +
 <code>Linear R C</code> + <code>IsUnit</code> + <code>centralIdem_complete</code> + <code>unitEndEquiv</code> (bean
-<code>qou-w1g8</code>, this branch). That <strong>strengthens</strong> what a witness must supply, so
+<a href="../qou-w1g8/"><code>qou-w1g8</code></a>, this branch). That <strong>strengthens</strong> what a witness must supply, so
 it raises the bar for items 2–3 above. It does not affect B2: <code>adjointObj</code> is
 still free, and <code>0</code> still satisfies <code>adjoint_vanishing</code>.</p>
 <p>Found while answering the owner's question <em>"what QOU has cited sorry? how
@@ -1308,7 +1308,7 @@ the zero object is zero. So the degenerate witness is gone and
 <code>adjoint_vanishing</code> is a statement with content.</p>
 <p><code>lean</code>-direct exit 0 on the library file. Applied to both copies carrying the
 QOU structure. Consumers all <em>project</em> (<code>Q.adjointObj</code>) rather than construct,
-so nothing broke; per <code>qou-btq3</code> there is still nothing constructing the
+so nothing broke; per <a href="../qou-btq3/"><code>qou-btq3</code></a> there is still nothing constructing the
 structure at all.</p>
 <h3>Why <code>ker ε</code> and not <code>A</code> — the corpus settled this, and it matters</h3>
 <p>I first considered requiring <code>adjointObj = frobHopf.obj</code>, since for a Hopf
@@ -1379,7 +1379,7 @@ a false positive.</p>
 constrained, and it makes <strong>no adjoint-vanishing claim at all</strong> — so there is no
 vacuous conclusion resting on the object. I grouped it by the <code>adjointObj : C</code>
 field alone, which is exactly the "grep the topic, not the shape" error
-<code>AGENTS.md</code> warns about. Nothing to fix here.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> warns about. Nothing to fix here.</p>
 <h3>WORSE THAN A FREE FIELD — three <code>P → P</code> theorems</h3>
 <p>These do not merely permit a degenerate witness; they <strong>prove nothing at all</strong>,
 returning their own hypothesis while the docstring claims a substantive result.</p>
@@ -1487,7 +1487,7 @@ below is <code>lean</code>-direct measured, not reasoned.</p>
 noncomputable example : Linear K (FGModuleCat K)    := inferInstance   -- exit 0
 </code></pre>
 <p>Both resolve. <strong>This is the falsifiability test today's commit needed and did
-not have</strong>: <code>qou-btq3</code> established nothing constructs the structure, so the new
+not have</strong>: <a href="../qou-btq3/"><code>qou-btq3</code></a> established nothing constructs the structure, so the new
 fields were unfalsifiable. They are not vacuous — the intended witness supplies
 them off the shelf. (<code>RigidCategory (FGModuleCat K)</code> likewise, from the B1
 refutation above.)</p>
@@ -1551,7 +1551,7 @@ the claim is now a theorem deriving from the witness.</p>
   --> [propext, Classical.choice, Quot.sound]
 </code></pre>
 <p>Lean's own three. No <code>sorryAx</code>, no repo axiom. <strong>The corpus's first construction
-of either structure</strong> (<code>qou-btq3</code> measured zero).</p>
+of either structure</strong> (<a href="../qou-btq3/"><code>qou-btq3</code></a> measured zero).</p>
 <h3>Three things I got wrong on the way, all worth keeping</h3>
 <ol>
 <li><strong>Wrong category.</strong> I reached for <code>FGModuleCat K</code> because I had rigidity on
@@ -1577,7 +1577,7 @@ would have satisfied the observability axiom via <code>adjointObj := 0</code> an
 have "closed" the QOU sorry with something meaningless.</p>
 <h3>What this does and does not settle</h3>
 <p><strong>Does:</strong> the <code>QuantumUniverse</code> axioms are mutually consistent; the five fields
-added under <code>qou-w1g8</code> (<code>Preadditive</code>, <code>Linear R</code>, <code>IsUnit</code>,
+added under <a href="../qou-w1g8/"><code>qou-w1g8</code></a> (<code>Preadditive</code>, <code>Linear R</code>, <code>IsUnit</code>,
 <code>centralIdem_complete</code>, <code>unitEndEquiv</code>) are satisfiable — they were
 unfalsifiable this morning and are now exercised by a real term; and <code>Field</code>
 was never needed, <code>CommRing</code> suffices.</p>
@@ -1654,7 +1654,7 @@ elements invertible has exactly the blocks the axiom wants.</p>
 <p>— simultaneously <strong>narrower</strong> (excludes rings where the construction fails, which
 the current <code>∀ field</code> already gets wrong at e.g. <code>𝔽₂</code>, where no generic <code>q</code>
 exists) and <strong>broader</strong> (admits <code>ℤ[q,q⁻¹]</code>, the framework's actual ground ring).
-It also matches the <code>IsUnit</code>-not-<code>≠ 0</code> move already made under <code>qou-w1g8</code>: the
+It also matches the <code>IsUnit</code>-not-<code>≠ 0</code> move already made under <a href="../qou-w1g8/"><code>qou-w1g8</code></a>: the
 same correction, one level up.</p>
 <p><strong>Not implemented.</strong> Changing the hypotheses of an unproved <code>sorry</code> alters what
 must eventually be proved, and the right hypothesis list should be read off
@@ -1696,7 +1696,7 @@ representation category from a plain module category — in <code>Rep(G)</code>,
 <p>So <code>[kassel1995]</code> §IX naming <code>Rep(SU_q(2))</code> is <strong>not</strong> a convenience choice: no
 module category could ever have worked. The citation is now explained rather
 than merely deferred to.</p>
-<p>It also further validates the <code>qou-fav8</code> step-1 field. <code>adjoint_nontrivial</code> is
+<p>It also further validates the <a href="./"><code>qou-fav8</code></a> step-1 field. <code>adjoint_nontrivial</code> is
 doing real work here — it is exactly the half that makes the pair
 contradictory. Without it, <code>ModuleCat R</code> with <code>adjointObj := 0</code> would satisfy
 observability and the obstruction would not exist.</p>
@@ -1876,7 +1876,7 @@ mild deformation.</p>
 </tbody>
 </table>
 <p><strong>C is the recommendation.</strong> It is positive rather than negative, it is verbatim
-<code>AGENTS.md</code> §7a (the Hecke-skein convention <code>(σ − q)(σ + q⁻¹) = 0</code> — the corpus's
+<a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §7a (the Hecke-skein convention <code>(σ − q)(σ + q⁻¹) = 0</code> — the corpus's
 own stated convention), it repairs gap 2 above as a side effect, and it keeps
 <code>q = 1</code> as a describable boundary rather than banishing the classical limit.</p>
 <p><strong>D deserves to stay on the table honestly.</strong> The framework's numbers all come
@@ -1891,12 +1891,12 @@ exactly and for the right reason. Under <strong>D</strong> it should succeed and
 documented as an intended model. Under <strong>A</strong>/<strong>B</strong> it should fail on the new
 field. Building it tests the fix rather than merely embarrassing the axioms.</p>
 <p>Owner decision. Not implemented.</p>
-<h2>Round 72 Progress (PR #8491)</h2>
+<h2>Round 72 Progress (<a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a>)</h2>
 <ul>
-<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <code>litlfred/qou#8491</code> (C1 <code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code>, C2 <code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code>, 80-dps mpmath witness verified, 0 static audit findings).</li>
+<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <a href="https://github.com/litlfred/qou/issues/8491"><code>litlfred/qou#8491</code></a> (C1 <a href="https://github.com/litlfred/qou/commit/0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd"><code>0a93eba0e8b5b8ee92b4af6972a325d2dc1a28fd</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/a9b922df9d2baa717878dbac10e60b5a5c341c6e"><code>a9b922df9d2baa717878dbac10e60b5a5c341c6e</code></a>, 80-dps mpmath witness verified, 0 static audit findings).</li>
 </ul>
-<h2>2026-11-27: PR #8491 closed unmerged (stale reference)</h2>
-<p>PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <code>22b1f41263</code>. Already on main in some form: <code>LiTwo_neg_one</code> (<code>QCalculus/LiTwoNegOne.lean</code>, <code>MathlibExt/DilogarithmArchimedeanLimit.lean</code>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<code>QOU/Core/WitnessObstruction.lean</code>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
+<h2>2026-11-27: <a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a> closed unmerged (stale reference)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/8491">PR #8491</a> was closed unmerged on 2026-11-22 as superseded, on the owner's decision. The "Round 72 Progress" block above describes work that never reached main. Checked against main <a href="https://github.com/litlfred/qou/commit/22b1f41263"><code>22b1f41263</code></a>. Already on main in some form: <code>LiTwo_neg_one</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiTwoNegOne.lean"><code>QCalculus/LiTwoNegOne.lean</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean"><code>MathlibExt/DilogarithmArchimedeanLimit.lean</code></a>), <code>chord_le_arc</code> (<code>QOU/BringsSurface/MobiusKernel.lean</code>), <code>not_subsingleton_unit_hom_of_nontrivial</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/WitnessObstruction.lean"><code>QOU/Core/WitnessObstruction.lean</code></a>). Not on main, and only corollaries or wrappers of the above: <code>twelve_mul_LiTwo_neg_one</code>, <code>twelve_mul_cLiTwoExt_neg_one</code>, <code>chord_sq_le_arc_sq</code>, <code>mobiusKernel_symm</code>, <code>moduleCat_not_subsingleton_unit_hom_of_ne_zero</code>, <code>qou_eulerChar_nonzero</code> (a projection of a class field), and two <code>decide</code> checks on integer literals. None of it bears on this bean's open content. Nothing salvaged; status unchanged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

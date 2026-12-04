@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent context: <code>bwrt</code> introduced <code>KeystoneRibbonMTCInput.qDimObj X = η ≫ β ≫ ε</code> and documents it
+<p>Parent context: <a href="../bwrt/"><code>bwrt</code></a> introduced <code>KeystoneRibbonMTCInput.qDimObj X = η ≫ β ≫ ε</code> and documents it
 as "the ribbon trace tr(𝟙_X)". That is a BORROWED NAME: the variable block there is
 <code>[BraidedCategory C] [RightRigidCategory C]</code> with no <code>BalancedCategory</code>, so no θ is in scope and
 none appears in the body. <code>qDimObj</code> is the TWISTLESS braided closure. Same for
 <code>KeystonePivotalSpherical.leftQDim</code>, and hence <code>SphericalStructure.leftQDim_eq</code> is a hypothesis
 ASSERTED about the twistless pair, not derived — which is why Barrett–Westbury's
 braided-pivotal ⇒ spherical argument never reached it.</p>
-<p>DONE (PR #5866, branch claude/twisted-quantum-dimension-2026-08-26,
+<p>DONE (<a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a>, branch claude/twisted-quantum-dimension-2026-08-26,
 QOU/MathlibExt/TwistedQuantumDimension.lean, lean-direct exit 0, all sorry-free, <code>#print axioms</code>
 = propext / Classical.choice / Quot.sound only):</p>
 <ul>
@@ -1254,7 +1254,7 @@ distinct morphisms rather than restating one.</p>
 <p>STILL OPEN (follow-on, this bean):</p>
 <ol>
 <li>Rename the twistless <code>qDimObj</code> / <code>leftQDim</code> honestly — they are the braided closure, not the
-ribbon trace. RENAME, do not delete: the vacuum-row results in <code>bwrt</code> are correct about the
+ribbon trace. RENAME, do not delete: the vacuum-row results in <a href="../bwrt/"><code>bwrt</code></a> are correct about the
 object they actually name, and since θ_𝟙 = 𝟙, <code>qDim_unit</code> is untouched either way.</li>
 <li>Decide the disposition of <code>KeystonePivotalSpherical.SphericalStructure</code>: it is an asserted
 hypothesis about the twistless pair. Either keep it under an honest name as a hypothesis, or
@@ -1306,19 +1306,19 @@ turns on the swapped pairing's <code>β⁻¹</code> meeting the trace's own <cod
 between them and that cancellation no longer happens on its own — which is precisely the gap
 <code>RibbonCategory.twist_dual</code> fills. So the twist does not merely fail to help conjugation
 symmetry, it is what breaks the free proof.</p>
-<p>Net: the ONE genuinely new and genuinely unreachable-twistless result in PR #5866 is
+<p>Net: the ONE genuinely new and genuinely unreachable-twistless result in <a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a> is
 <code>qDimTwistedLeftWith_eq</code> (ribbon => spherical). The other two twisted theorems are ports of
 facts the corpus already had, and one of them is strictly more expensive than its twistless
 original.</p>
-<p>CLOSED 2026-08-27. PR #5866 MERGED (16b4b2346a). Author chose option 1 — keep SphericalStructure —
+<p>CLOSED 2026-08-27. <a href="https://github.com/litlfred/qou/pull/5866">PR #5866</a> MERGED (16b4b2346a). Author chose option 1 — keep SphericalStructure —
 and asked whether consumers should be migrated anyway. Both remaining items resolved by MEASUREMENT
 rather than judgement, and both came out "no work needed":</p>
 <p>STEP 1 (rename) — ALREADY DONE, by a different mechanism than planned. This bean said "rename
 qDimObj / leftQDim honestly". Re-checked before acting: the borrowed "ribbon trace" name was in the
-DOCSTRINGS, and #5866's retraction commit already fixed all three sites. The IDENTIFIERS never
+DOCSTRINGS, and <a href="https://github.com/litlfred/qou/issues/5866">#5866</a>'s retraction commit already fixed all three sites. The IDENTIFIERS never
 claimed ribbon — <code>qDimObj</code> is the quantum dimension of an object, <code>leftQDim</code> the left quantum
 dimension, both accurate. A 6-file rename would be churn with no correctness gain and would break
-sibling <code>bwrt</code>'s references. NOT DONE, deliberately.</p>
+sibling <a href="../bwrt/"><code>bwrt</code></a>'s references. NOT DONE, deliberately.</p>
 <p>STEP 2/3 (migrate consumers) — NO SUBJECT, and would be a LOSS if it had one.</p>
 <ul>
 <li><code>SphericalStructure</code> has ZERO external consumers. Every use is inside its own file:
@@ -1328,17 +1328,17 @@ RIGHT-RIGID generality. <code>qDim_unit</code> and <code>qDim_conj_object</code>
 <code>qDimWith_rightDual</code>'s docstring says "with no pivotal, spherical or transport hypothesis". So
 migrating trades generality for nothing.</li>
 </ul>
-<p>WHAT WAS ACTUALLY LEFT was navigation, and that is PR #5870: a docstring on <code>SphericalStructure</code>
+<p>WHAT WAS ACTUALLY LEFT was navigation, and that is <a href="https://github.com/litlfred/qou/pull/5870">PR #5870</a>: a docstring on <code>SphericalStructure</code>
 recording why it is a hypothesis (the monodromy), that the classical ribbon => spherical is about
 the TWISTED traces and does not reach it, and that where a <code>BalancedCategory</code> IS in scope the right
 move is <code>qDimTwistedLeftWith_eq</code>. Division of labour stated in the file: this class is the right
 object precisely where there is no twist available.</p>
-<p>LANDED ON MAIN via #5866: qDimTwistedWith, qDimTwistedWith_twist_right, qDimTwistedWith_congr_dual,
+<p>LANDED ON MAIN via <a href="https://github.com/litlfred/qou/issues/5866">#5866</a>: qDimTwistedWith, qDimTwistedWith_twist_right, qDimTwistedWith_congr_dual,
 qDimTwistedWith_rightDual, qDimTwistedLeftWith, qDimTwistedLeftWith_eq_of_cap,
 qDimTwistedLeftWith_eq (ribbon => spherical), qDimTwistedWith_eq_qDimWith_of_twist_id,
 qDimTwistedWith_unit, qTrWith + qTrWith_id + qTrWith_twist, ptrWith + ptrWith_id,
 qDimTwistedWith_tensor_of_monodromy. All sorry-free. Plus three retracted "ribbon trace" docstrings.</p>
-<p>STILL OPEN, tracked separately in qou-l64i: multiplicativity. Not a blocker for anything here.</p>
+<p>STILL OPEN, tracked separately in <a href="../qou-l64i/">qou-l64i</a>: multiplicativity. Not a blocker for anything here.</p>
 
 
 </section>

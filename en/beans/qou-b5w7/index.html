@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T18:19:09Z">2026-08-21 18:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:26:00Z">2026-11-28 21:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,29 +1222,29 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Round 78 Formalization Update (2026-11-17)</h2>
 <ul>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8272">https://github.com/litlfred/qou/pull/8272</a> (<code>be42fef123e1a988fe70707cab448f5763ca2cfc</code>)</li>
-<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoAdjointTorsionAndSniadyGenusCovarianceBrick.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8272">https://github.com/litlfred/qou/pull/8272</a> (<a href="https://github.com/litlfred/qou/commit/be42fef123e1a988fe70707cab448f5763ca2cfc"><code>be42fef123e1a988fe70707cab448f5763ca2cfc</code></a>)</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoAdjointTorsionAndSniadyGenusCovarianceBrick.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/five_two_adjoint_torsion_and_sniady_genus_covariance_brick_probe.py</code> (<code>scriptCommitSha: f9d16753dbb36bbe177e31872e1864ef809ebf0e</code>) and <code>computations/probes/five-two-adjoint-torsion-and-sniady-genus-covariance-brick.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8272, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8272">#8272</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-27 — constraints and reusable pieces (thread "Prove a non-trivial QOU instance exists")</h2>
 <ul>
 <li>Owner ruling 2026-11-27: <code>QuantumObservableUniverse.exists_instance</code> stays <code>sorry</code> until this
-q-faithful witness exists; the ℤ/2 model (#9759) is not to close it.</li>
+q-faithful witness exists; the ℤ/2 model (<a href="https://github.com/litlfred/qou/issues/9759">#9759</a>) is not to close it.</li>
 <li>The snake identities in <code>FrobeniusHopfData</code> make <code>A</code> dualizable, so <code>A</code> must be a finite
-object of a rigid category: <code>A = O_q(SU(2))</code> (infinite rank, PBW basis #9731) cannot be the
+object of a rigid category: <code>A = O_q(SU(2))</code> (infinite rank, PBW basis <a href="https://github.com/litlfred/qou/issues/9731">#9731</a>) cannot be the
 Frobenius object. Natural candidate: <code>A = End(V) = V ⊗ V*</code> with <code>Ad(A)</code> the traceless V₂.</li>
-<li>Reusable: <code>QOU/Core/FreeFinRigid.lean</code> (rigid category of free finite modules over any
-commutative ring) and the proof pattern of <code>QOU/Core/Z2Witness.lean</code> (Action category,
+<li>Reusable: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/FreeFinRigid.lean"><code>QOU/Core/FreeFinRigid.lean</code></a> (rigid category of free finite modules over any
+commutative ring) and the proof pattern of <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Core/Z2Witness.lean"><code>QOU/Core/Z2Witness.lean</code></a> (Action category,
 linear-map reduction tactic <code>lin_reduce</code>).</li>
 <li>Open checks: <code>antipode_involutive</code> (S² = id) and <code>frobenius_symmetric</code> fail on full
 <code>O_q(SU(2))</code> at q ≠ ±1 (TN-1/TN-2 notes in CategoricalFoundations); verify they hold for
 <code>End(V)</code> with the braided anti-multiplicativity before building.</li>
 </ul>
-<h2>2026-11-27 22:20Z — End(V) negative landed as PR #9780; Carl ruling</h2>
+<h2>2026-11-27 22:20Z — End(V) negative landed as <a href="https://github.com/litlfred/qou/pull/9780">PR #9780</a>; Carl ruling</h2>
 <ul>
-<li>PR #9780: QOU/Core/EndVAntipodeObstruction.lean, <code>endV_antipode_obstruction</code> (S=a+be braided anti-mult + S²=id ⇒ A⁸=1). Sorry-free.</li>
+<li><a href="https://github.com/litlfred/qou/pull/9780">PR #9780</a>: QOU/Core/EndVAntipodeObstruction.lean, <code>endV_antipode_obstruction</code> (S=a+be braided anti-mult + S²=id ⇒ A⁸=1). Sorry-free.</li>
 <li>Carl (cmsg_01CLiYvjTLE97k3bqmy2GDQMKDrKSy3HCYJSR3QTHFnXfz): "go with recommendations but keep others as back up ... a reformulation of the current axioms not different formulations side by side".</li>
 <li>Plan (pending Carl's tap on exact axiom text): ONE axiom set. Replace <code>antipode_involutive</code> (S²=id) with S² = θ_A (balanced twist of A), and <code>frobenius_symmetric</code> with the Nakayama-twisted trace, ν pinned to S². q=1 / trivial-twist witnesses (Z2, Trivial) satisfy it unchanged. End(V) check: S²=A⁸ on Ad = θ_{spin 1}, 1 on trivial = θ_0.</li>
 <li>Backups kept: (a) relax S² in QOU, (b) negative only and park.</li>
@@ -1252,7 +1252,7 @@ linear-map reduction tactic <code>lin_reduce</code>).</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10164 (0 real sorry milestone) (<code>adfcb15e36256050b493776690a4d9031f5c76d5</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10164">PR #10164</a> (0 real sorry milestone) (<a href="https://github.com/litlfred/qou/commit/adfcb15e36256050b493776690a4d9031f5c76d5"><code>adfcb15e36256050b493776690a4d9031f5c76d5</code></a>).</li>
 </ul>
 
 

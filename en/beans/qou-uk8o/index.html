@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T05:55:41Z">2026-09-05 05:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:07Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1264,14 +1264,14 @@ stronger evidence than the upstream numerical table and is independent of it.</p
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<code>61d4706edbc97c195108082e38b072c982ba2984</code>, Commit 1 <code>842a8da69cdb997861cc48f6f16593cc33e1e707</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<a href="https://github.com/litlfred/qou/commit/61d4706edbc97c195108082e38b072c982ba2984"><code>61d4706edbc97c195108082e38b072c982ba2984</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/842a8da69cdb997861cc48f6f16593cc33e1e707"><code>842a8da69cdb997861cc48f6f16593cc33e1e707</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
 </ul>
 <h2>2026-11-22 — CLOSED: the sweep finished on 2026-09-05 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>This bean's task is the sweep, and the section above records it done: 22 producers, 8 fixed, 3 deliberately unchanged with reasons, 10 unaffected, 1 excluded. The audit <code>docs/audits/2026-09-05-plancherel-weight-sweep.md</code> is on main. The 3 "deliberately unchanged" are stated decisions, not unfinished work. The bean was left in-progress only by the 2026-10-04 claim reset.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>This bean's task is the sweep, and the section above records it done: 22 producers, 8 fixed, 3 deliberately unchanged with reasons, 10 unaffected, 1 excluded. The audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-plancherel-weight-sweep.md"><code>docs/audits/2026-09-05-plancherel-weight-sweep.md</code></a> is on main. The 3 "deliberately unchanged" are stated decisions, not unfinished work. The bean was left in-progress only by the 2026-10-04 claim reset.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
-<p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The sweep finished. Note the owner ruling of 2026-09-05 (re-affirmed 2026-09-08): the canonical Φ_k weight is Molien, with d_q²/D² as a labelled comparison arm. The sweep's self-normalised fixes are fine outside Φ_k, where the family is a declared choice, but any of its 8 fixed producers that feeds Φ_k must declare Molien. Not re-checked here; that belongs to the L2 / Φ_k owners (qou-oots).</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p><strong>Verdict: ALREADY-DONE, with a scope flag.</strong> The sweep finished. Note the owner ruling of 2026-09-05 (re-affirmed 2026-09-08): the canonical Φ_k weight is Molien, with d_q²/D² as a labelled comparison arm. The sweep's self-normalised fixes are fine outside Φ_k, where the family is a declared choice, but any of its 8 fixed producers that feeds Φ_k must declare Molien. Not re-checked here; that belongs to the L2 / Φ_k owners (<a href="../qou-oots/">qou-oots</a>).</p>
 
 
 </section>

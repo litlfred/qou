@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T16:45:18Z">2026-08-25 16:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-25T19:47:22Z">2026-08-25 19:47 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Spun off from qou-60o2 (PR #5764), which proved: any object of the SINGLE-FIBRE
+<p>Spun off from <a href="../qou-60o2/">qou-60o2</a> (<a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a>), which proved: any object of the SINGLE-FIBRE
 tensor category passing the Sym^2 gate has EVEN dimension, so no dim-3 object
 passes, reducible or not. That result is stated for the CLASSICAL fusion data,
 which Drinfeld-Jimbo preserves at GENERIC q (same fusion rules, same
@@ -1254,7 +1254,7 @@ principal problem from a direction currently written off.</li>
 <p>Scope discipline: nothing above is a result. It is a statement of what evidence
 would look like.</p>
 <h2>Corpus check 2026-08-25 — the existing three-row results do NOT answer this</h2>
-<p>Relevant finding surfaced in the PR #5762 thread (the >=3-row stratum audit), and it
+<p>Relevant finding surfaced in the <a href="https://github.com/litlfred/qou/pull/5762">PR #5762</a> thread (the >=3-row stratum audit), and it
 sharpens rather than closes this bean.</p>
 <p>I had assumed the corpus's '>=3-row stratum is a structural zero under convention D'
 result might already be the root-of-unity story, in which case this bean would be
@@ -1294,7 +1294,7 @@ conflated:</p>
 <tbody>
 <tr>
 <td>CONSEQUENCE: parity-split multiplicity count ⇒ even dimension ⇒ never 3</td>
-<td><strong>Lean-proved, sorry-free</strong> (Sym2GateMultiplicity, PR #5764) — and CATEGORY-AGNOSTIC: <code>sym2SingletCount</code> is defined over an arbitrary <code>S : Finset ℕ</code>, <code>m : ℕ → ℕ</code> with the split keyed only on <code>Even j</code>, so it never mentions generic-q vs truncated and applies to both</td>
+<td><strong>Lean-proved, sorry-free</strong> (Sym2GateMultiplicity, <a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a>) — and CATEGORY-AGNOSTIC: <code>sym2SingletCount</code> is defined over an arbitrary <code>S : Finset ℕ</code>, <code>m : ℕ → ℕ</code> with the split keyed only on <code>Even j</code>, so it never mentions generic-q vs truncated and applies to both</td>
 </tr>
 <tr>
 <td>PREMISE: the FS split follows the parity of the index</td>
@@ -1335,7 +1335,7 @@ category --
 so the multiplicity count carries over verbatim: a gate-passing object is a sum of
 pairwise distinct even-dimensional simples, hence has even vector-space dimension,
 hence is never 3-dimensional. The Sym^2 parity exclusion proved for generic q in
-PR #5764 EXTENDS to root-of-unity truncation.</p>
+<a href="https://github.com/litlfred/qou/pull/5764">PR #5764</a> EXTENDS to root-of-unity truncation.</p>
 <p>WHAT THIS CLOSES: the escape route. Root-of-unity truncation is the eightfold
 chapter's own candidate truncation mechanism (§8 item 5), and it does NOT supply a
 3-dimensional gate-passing object. The N=3 problem is not solved by truncating.</p>

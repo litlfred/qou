@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T16:26:11Z">2026-08-30 16:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:41Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1235,22 +1235,22 @@ details.bb-more > .bb-log-list {
 <tr>
 <td><code>QOU/Archimedean/MassGapGm.lean</code></td>
 <td><code>GroundRing.hbar_q</code> -> <code>hbarQ</code></td>
-<td>#6191</td>
+<td><a href="https://github.com/litlfred/qou/issues/6191">#6191</a></td>
 <td>final "three stragglers" batch got <strong>no</strong> importer check</td>
 </tr>
 <tr>
 <td><code>QOU/BraidKnot/KeystoneMcKayValueMap.lean</code></td>
 <td><code>BraidKnot.qInt</code> -> <code>qIntGeo</code></td>
-<td>#6257</td>
+<td><a href="https://github.com/litlfred/qou/issues/6257">#6257</a></td>
 <td>reaches the name via <code>open QOU.BraidKnot (qInt qFactorial)</code> — <strong>second-order</strong>, my check was one level deep</td>
 </tr>
 </tbody>
 </table>
-<p>Both fixed in #6278.</p>
+<p>Both fixed in <a href="https://github.com/litlfred/qou/issues/6278">#6278</a>.</p>
 <h2>Why nothing caught them</h2>
 <p>Two independent gaps, and BOTH have to close or the third one lands:</p>
 <ol>
-<li><strong><code>lean QOU.lean</code> is not a corpus-wide gate</strong>, and #6191 measured exactly that
+<li><strong><code>lean QOU.lean</code> is not a corpus-wide gate</strong>, and <a href="https://github.com/litlfred/qou/issues/6191">#6191</a> measured exactly that
 — the root reaches <strong>1290 of 2389</strong> modules; <strong>1099 (46%) are outside it</strong>.
 Neither broken module is in the 1290. So the gate I used exits 0 while the
 corpus is red, and it did, twice.</li>
@@ -1261,8 +1261,8 @@ declaring module is a consumer with no import edge to the declaring FILE.</li>
 <h2>What would close it</h2>
 <p>A script that, given a renamed FQN, computes the transitive reverse-import cone
 and compiles it <code>lean</code>-direct. The parsing half already exists — the reverse
-edges are exactly what <code>scripts/lean-duplicate-fqn-audit.py</code>'s <code>IMP</code> scan
-builds, and <code>scripts/lean-name-surface-audit.py</code> already imports that parser
+edges are exactly what <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-duplicate-fqn-audit.py"><code>scripts/lean-duplicate-fqn-audit.py</code></a>'s <code>IMP</code> scan
+builds, and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-name-surface-audit.py"><code>scripts/lean-name-surface-audit.py</code></a> already imports that parser
 rather than copying it. What is missing is:</p>
 <ul>
 <li>reverse-edge closure (currently nobody computes it);</li>
@@ -1279,16 +1279,16 @@ would have caught both of these, since both still <em>mention</em> the old name.
 <code>workflow_dispatch</code>-only, and a gate that takes 20 minutes on a low-level
 rename will be skipped. A hand-run script invoked when a rename is in the diff
 is the cheaper shape and is what I would build.</p>
-<p>Bean opened 2026-08-30 from PR #6278 rather than left implicit, per the
+<p>Bean opened 2026-08-30 from <a href="https://github.com/litlfred/qou/pull/6278">PR #6278</a> rather than left implicit, per the
 report-unclaimed-work rule: the two fixes are claimed work, the missing guard
 is not.</p>
-<h2>Round 56 Implementation (PR #8333)</h2>
+<h2>Round 56 Implementation (<a href="https://github.com/litlfred/qou/pull/8333">PR #8333</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
+<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/e33bff7d43b72a19e618441a16ae41a21af05e0e"><code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code></a>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
 </ul>
-<h2>2026-11-21 — lean-build-red drain (issue #8817, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
-<p>Still open on main: no rename/transitive-consumer guard script under <code>scripts/</code> at <code>2ae54ab401</code>. A guard is proposed on open PR #8333 (not merged). Note that today's whole-library lean-direct sweep (<code>lean-direct-cone.sh --all -k</code>, see issue #8817) is the corpus-wide check this bean says <code>lean QOU.lean</code> is not; it is about 2 h on 4 cores.</p>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<h2>2026-11-21 — lean-build-red drain (<a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>, session <a href="https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu">https://claude.ai/code/session_01Qmmkt5eovX5GYdZNHqjZdu</a>)</h2>
+<p>Still open on main: no rename/transitive-consumer guard script under <code>scripts/</code> at <a href="https://github.com/litlfred/qou/commit/2ae54ab401"><code>2ae54ab401</code></a>. A guard is proposed on open <a href="https://github.com/litlfred/qou/pull/8333">PR #8333</a> (not merged). Note that today's whole-library lean-direct sweep (<code>lean-direct-cone.sh --all -k</code>, see <a href="https://github.com/litlfred/qou/issues/8817">issue #8817</a>) is the corpus-wide check this bean says <code>lean QOU.lean</code> is not; it is about 2 h on 4 cores.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

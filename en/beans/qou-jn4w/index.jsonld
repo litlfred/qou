@@ -8,11 +8,11 @@
   "dcterms:identifier": "qou-jn4w",
   "dcterms:title": "GAP: no shell term in production binding (residual ~ -0.6 MeV per unit distance to magic)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-04T06:50:22Z",
-  "dcterms:modified": "2026-12-04T06:50:22Z",
+  "dcterms:modified": "2026-12-04T10:10:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jn4w--gap-no-shell-term-in-production-binding-residual-0.md"
   },
-  "dcterms:description": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers)."
+  "dcterms:description": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).\n\n## 2026-12-04 attribution (issue #11258, audit docs/audits/2026-12-04-shell-and-coulomb-attribution.md)\nPreregistered probe computations/probes/shell_coulomb_attribution/. P1 passed: after a smooth detrend (RMS 388 -> 10.3 MeV), magic nuclei are underbound by 3.5 MeV (Z) and 6.3 MeV (N) against neighbours. P2 failed: derived Coulomb exchange moves Pb208 by -19.6 MeV and mean error 29.73 -> 28.60 %, but the shape is invisible after detrending (cancellation against the strong deficit, not evidence). P3 failed: pure oscillator Strutinsky correction (hbar*omega from lambda_pi, plateau ok) makes both bands worse (closes at 40/70/112). P4 failed: of 8 framing spin-orbit band points (C, D) only one improves the heavy residual; without an l^2 term 50/82/126 never close. Open: derive the spin-orbit strength C and the l^2 coefficient D in units of hbar*omega. Nothing wired. Bean stays open."
 }

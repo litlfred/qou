@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T19:56:26Z">2026-09-14 19:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T07:32:25Z">2026-10-10 07:32 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-09-14 while exploring <code>qou-mfdq</code> Finding 3 (PR #7401, issue #7400).
+<p>Measured 2026-09-14 while exploring <a href="../qou-mfdq/"><code>qou-mfdq</code></a> Finding 3 (<a href="https://github.com/litlfred/qou/pull/7401">PR #7401</a>, <a href="https://github.com/litlfred/qou/issues/7400">issue #7400</a>).
 <strong>Nothing renamed here</strong> — per AGENTS.md §"ASK THE OWNER BEFORE CHANGING THINGS",
 a rename tranche across 13 declarations in 11 files is not one of the two
 exemptions, so it waits.</p>
 <h2>The class</h2>
 <p>Taxonomy row 46: a declaration whose NAME asserts a mathematical <strong>structure</strong>
 its own <strong>statement</strong> does not contain. Distinct from
-<code>scripts/lean-borrowed-name-audit.py</code>, which asks whether a declaration is named
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-borrowed-name-audit.py"><code>scripts/lean-borrowed-name-audit.py</code></a>, which asks whether a declaration is named
 after an external <em>body</em> (Seifert, Kashiwara, Donaldson) whose theorem it does
 not use — that audit's gate is <code>hits = borrowed_hits(name, doc); if not hits: continue</code>, and a name borrowing <em>content words</em> rather than an eponym never
 reaches it.</p>
 <p>The type case was <code>pole_cusp_bijection_proved</code> (renamed to
-<code>denomPolyLocal_roots_explicit</code> in #7371). Measured with
-<code>scripts/lean-structure-word-audit.py</code>, it was the <strong>sole</strong> <code>bijection</code> member at
+<code>denomPolyLocal_roots_explicit</code> in <a href="https://github.com/litlfred/qou/issues/7371">#7371</a>). Measured with
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-word-audit.py"><code>scripts/lean-structure-word-audit.py</code></a>, it was the <strong>sole</strong> <code>bijection</code> member at
 <code>926f2c71ec^</code> and the token is now empty — so that half of the class is drained.</p>
 <h2>The 13 live members, all under one token</h2>
 <p><code>*_iff*</code> with <strong>no <code>↔</code> and no <code>Iff</code> anywhere in the statement OR the proof</strong>
@@ -1248,12 +1248,12 @@ reaches it.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>mass-theory/q-pochhammer-partial-product.lean:66</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/q-pochhammer-partial-product.lean#L66"><code>mass-theory/q-pochhammer-partial-product.lean:66</code></a></td>
 <td><code>denomPoly_root_iff</code></td>
 <td>one direction: <code>1 - x q^k = 0 → denomPoly q x n = 0</code></td>
 </tr>
 <tr>
-<td><code>mass-theory/figure-eight-branching-rule.lean:96</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/figure-eight-branching-rule.lean#L96"><code>mass-theory/figure-eight-branching-rule.lean:96</code></a></td>
 <td><code>figure_eight_b_zero_iff_row_or_col</code></td>
 <td>one direction</td>
 </tr>
@@ -1322,7 +1322,7 @@ mention.</p>
 <p>Mathlib's convention is that <code>foo_iff_bar</code> <strong>is</strong> an <code>↔</code>; a one-directional
 lemma is <code>bar_of_foo</code>. So the name is a claim about what was proved. An agent
 running the corpus-grep checklist to ask <em>"is X ⟺ Y established?"</em> finds a
-sorry-free <code>X_iff_Y</code> and stops. That is the trap <code>qou-mfdq</code> documents for
+sorry-free <code>X_iff_Y</code> and stops. That is the trap <a href="../qou-mfdq/"><code>qou-mfdq</code></a> documents for
 <code>pole_cusp_bijection_proved</code>, one token over.</p>
 <p><code>denomPoly_root_iff</code> is in the same arc: its converse is in fact true over a
 domain (a product vanishes iff a factor does) — so the honest options there are
@@ -1353,7 +1353,7 @@ python3 scripts/lean-structure-word-audit.py --selftest
 the sole <code>bijection</code> hit at <code>926f2c71ec^</code>, unless that token is empty now, and
 unless the Mathlib uniqueness idiom is NOT flagged.</p>
 <h2>2026-10-10 — DISPOSITIONED on owner go-ahead: 10 renamed, 2 REMOVED, 1 left alone</h2>
-<p>Owner authorised the tranche (PR #7546, branch
+<p>Owner authorised the tranche (<a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>, branch
 <code>claude/triangulation-citation-chain-2026-10-10</code>). The naming class is drained;
 the token <code>iff</code> now reports only the one defensible member.</p>
 <p><strong>The split is not 12 renames.</strong> Two of the three "sharpest" members above were
@@ -1374,9 +1374,9 @@ sibling is verbatim <em>"drop the pseudo-theorem and project the field at use
 sites"</em>, so that is what was done. Note also that the first name one reaches for,
 <code>frobenius_surjective</code>, <strong>collides with the very field it projects</strong> — the
 collision is the tell.</p>
-<p>Both removed in <code>9c71bcda58</code>; a <code>### Removed 2026-10-10</code> note appended in the
+<p>Both removed in <a href="https://github.com/litlfred/qou/commit/9c71bcda58"><code>9c71bcda58</code></a>; a <code>### Removed 2026-10-10</code> note appended in the
 file's existing format.</p>
-<h3>The 10 renames (<code>a48ba4e4da</code>)</h3>
+<h3>The 10 renames (<a href="https://github.com/litlfred/qou/commit/a48ba4e4da"><code>a48ba4e4da</code></a>)</h3>
 <pre><code>denomPoly_root_iff                     -> denomPoly_eq_zero_of_factor_eq_zero
 figure_eight_b_zero_iff_row_or_col     -> row_or_col_degenerate_of_skewSYTCount_eq_zero
 mem_iff_shift_root                     -> shiftedCubic_eq_zero_of_cubic_eq_zero
@@ -1394,7 +1394,7 @@ implications, <code>_ne_zero</code> where the conclusion is <code>≠ 0</code> a
 win — a conjunction of two facts was wearing a biconditional's name.</p>
 <p><strong><code>partitionDom_not_iff_lexGt</code> is left alone</strong>, as the table above predicted:
 refuting one direction refutes the iff, so the name is defensible. It is also the
-calibrating negative named in <code>scripts/lean-structure-word-audit.py</code>'s own
+calibrating negative named in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-word-audit.py"><code>scripts/lean-structure-word-audit.py</code></a>'s own
 docstring, so renaming it would silently weaken the audit.</p>
 <h3>Blast radius — MEASURED, and my first measurement was blind</h3>
 <p><strong>All 13 members have zero consumers</strong>, so every rename is file-local. But the
@@ -1403,7 +1403,7 @@ manifest</strong> — the §0a package-qualified URI is how a content block cite
 declaration, and it is not Lean source. Re-measured across <code>.ts</code>, <code>.md</code>, <code>.json</code>
 and <code>.py</code>: two load-bearing non-Lean references exist in the corpus generally,
 neither to any of these 13. Same detector-blindness class as everything in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>: the obvious file glob
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>: the obvious file glob
 was the blind spot.</p>
 <h3>Verification</h3>
 <p><code>lean -DautoImplicit=false -s 65536</code> on each of the 11 changed files:
@@ -1429,7 +1429,7 @@ does, over a domain. The converse is true and cheap.</li>
 <code>_iff_</code>. Spun out rather than left implicit in a closed bean.</p>
 <h3>Taxonomy</h3>
 <p>Row 49's worked example is <strong>removed, not renamed</strong> — recorded in
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> (<code>46d7c21b2a</code>), together
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> (<a href="https://github.com/litlfred/qou/commit/46d7c21b2a"><code>46d7c21b2a</code></a>), together
 with the stale "table is at 47 rows" line, which was two rows behind.</p>
 
 

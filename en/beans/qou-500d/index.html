@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-27T07:19:03Z">2026-08-27 07:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:38Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The false positive, measured</h2>
-<p><code>computations/witness_shape_guard.py</code> flagged
-<code>computations/block-swap-binding.witness.json</code> as <strong>COLLAPSED</strong>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_shape_guard.py"><code>computations/witness_shape_guard.py</code></a> flagged
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/block-swap-binding.witness.json"><code>computations/block-swap-binding.witness.json</code></a> as <strong>COLLAPSED</strong>:</p>
 <blockquote>
 <p>durationMs collapsed: 37,731 -> 1,818 — the hallmark of a run that was
 interrupted mid-write</p>
 </blockquote>
 <p>It was not interrupted. It got <strong>faster</strong>. The witness was last changed by
-<code>6e1009bed8</code> / <code>cdb64587b8</code> — the sibling's <code>perf(block_swap_binding)</code> work,
+<a href="https://github.com/litlfred/qou/commit/6e1009bed8"><code>6e1009bed8</code></a> / <a href="https://github.com/litlfred/qou/commit/cdb64587b8"><code>cdb64587b8</code></a> — the sibling's <code>perf(block_swap_binding)</code> work,
 whose own commit reports <strong>1800s -> 5 seconds</strong> (seminormal instead of
 Geck-Pfeiffer).</p>
 <p>Content, measured, before vs after:</p>
@@ -1242,11 +1242,11 @@ data keys gained            none
 fired on the duration alone.</p>
 <h2>Why this will recur</h2>
 <p>A perf win and a truncated write look identical under a duration heuristic, and
-this repo actively optimises producers — <code>qou-mtx9</code>, the <code>block_swap_binding</code>
+this repo actively optimises producers — <a href="../qou-mtx9/"><code>qou-mtx9</code></a>, the <code>block_swap_binding</code>
 work, the batched GP reduction. Every future speedup of a witness-emitting
 producer trips this.</p>
 <p>The guard's own text says the raw-float64 ratchet cannot catch a gutted witness
-(<code>qou-h4xk</code>), which is why the duration signal was added. That reasoning is
+(<a href="../qou-h4xk/"><code>qou-h4xk</code></a>), which is why the duration signal was added. That reasoning is
 sound; the discriminator is what needs work.</p>
 <h2>Suggested fix — do not just raise the threshold</h2>
 <p>A gutted witness loses <strong>content</strong>. A fast one does not. The guard already has
@@ -1269,16 +1269,16 @@ other change.</p>
 <code>git merge origin/main</code> on any branch can produce a RED that belongs to neither
 branch. Worth a line in the guard's output naming the merge case.</p>
 <h2>Provenance</h2>
-<p>Found on PR #5869 while merging main (43 commits) into
+<p>Found on <a href="https://github.com/litlfred/qou/pull/5869">PR #5869</a> while merging main (43 commits) into
 <code>claude/trace-invisible-pairing-representable-2026-08-27</code>. Established as
 not-this-PR's before proceeding: the branch has never touched that file (empty
 diff against the merge base). Nothing was baselined or hand-edited; the merge was
 committed and the gate went green on its own.</p>
-<h2>Round 56 Implementation (PR #8333)</h2>
+<h2>Round 56 Implementation (<a href="https://github.com/litlfred/qou/pull/8333">PR #8333</a>)</h2>
 <ul>
-<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
+<li>Implemented on branch <code>claude/round56-trd0-9nnz-fixes</code> (commit <a href="https://github.com/litlfred/qou/commit/e33bff7d43b72a19e618441a16ae41a21af05e0e"><code>e33bff7d43b72a19e618441a16ae41a21af05e0e</code></a>, <a href="https://github.com/litlfred/qou/pull/8333">https://github.com/litlfred/qou/pull/8333</a>).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9238 (169287f3063).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9238">PR #9238</a> (169287f3063).</p>
 
 
 </section>

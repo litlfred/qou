@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T17:13:51Z">2026-07-19 17:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T22:18:50Z">2026-11-22 22:18 UTC</time></td></tr>
     </tbody></table>
@@ -1240,7 +1240,7 @@ the abstract Ocneanu word-length induction OR the character/Wedderburn
 decomposition ... That is the OPEN keystone ... next step under this bean."</em></p>
 <p><strong>For <code>n = 4</code> that is done, by the second of the two routes named.</strong> Recording
 it here because this bean is still <code>in-progress</code> and its note is the thing other
-agents read — I wrote a dependency claim into <code>qou-9ttb</code> off this note without
+agents read — I wrote a dependency claim into <a href="../qou-9ttb/"><code>qou-9ttb</code></a> off this note without
 checking the corpus, which is the cost. Evidence:</p>
 <ul>
 <li><code>QOU.Machinery.MarkovTraceH4</code> — <code>trM_cyclic</code> at <code>n = 4</code>, off <code>gram_symm</code>'s
@@ -1249,21 +1249,21 @@ delivered. <strong>Unconditional.</strong></li>
 <li><code>QOU.Machinery.HeckeH4RepDecomp</code> — the Wedderburn/character route as
 <code>trM4_gram_symm_of_markov_basis</code>, <strong>conditional</strong> on <code>hbasis</code> (24 basis-level
 Markov identities), which that file states explicitly and assigns to
-<code>qou-x64l</code> step 4.</li>
+<a href="../qou-x64l/"><code>qou-x64l</code></a> step 4.</li>
 <li>Zero real <code>sorry</code> across <code>MarkovTraceH4</code>, <code>H4Cyclicity</code>, <code>H4GeneratorAction</code>,
 <code>HeckeH4RepDecomp</code>, <code>BilinearTraceRepBasis</code>, <code>BilinearTraceCyclicity</code>.</li>
 <li>The H₄ NF table this needed exists:
-<code>computations/markov/hecke-regular-nf-h4.witness.json</code>, GB-NF generated
-(<code>qou-1jrr</code>), <code>Fin 24</code> = 4! normal forms.</li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/hecke-regular-nf-h4.witness.json"><code>computations/markov/hecke-regular-nf-h4.witness.json</code></a>, GB-NF generated
+(<a href="../qou-1jrr/"><code>qou-1jrr</code></a>), <code>Fin 24</code> = 4! normal forms.</li>
 </ul>
 <p><strong>Not closing this bean</strong> — it is scoped "all-n", and general <code>n</code> is not done;
 only H₃ and H₄ are. Left <code>in-progress</code> for its owner. If the intent was H₄
 closure, it is closeable on the evidence above.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-22 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress Update (2026-11-16 — PR #8160)</h2>
+<h2>Progress Update (2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8160">PR #8160</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8160"><code>litlfred/qou#8160</code></a> (<code>c0fb591249c67f13f6a77b40075589852babb011</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8160"><code>litlfred/qou#8160</code></a> (<a href="https://github.com/litlfred/qou/commit/c0fb591249c67f13f6a77b40075589852babb011"><code>c0fb591249c67f13f6a77b40075589852babb011</code></a>)</li>
 <li><strong>Resolution:</strong>
 <ul>
 <li>Extended <code>folio/quantum-observable-universe/lean/QOU/Machinery/BilinearTraceRepBasis.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> self-assuming audit hits; leaves <code>MarkovTraceTowerStabilization.lean</code> untouched) with:
@@ -1272,14 +1272,14 @@ closure, it is closeable on the evidence above.</p>
 <li><code>ocneanu_stabilization_cyclic</code>: proves the abstract Ocneanu single-generator stabilization cyclicity step $\tau_{n+1}(\iota(u) g \iota(v)) = \tau_{n+1}(\iota(v) g \iota(u))$ from $\tau_{n+1}(\iota(x) g \iota(y)) = z \tau_n(xy)$ and level-$n$ cyclicity $\tau_n(uv) = \tau_n(vu)$.</li>
 </ol>
 </li>
-<li>Status kept at <code>in-progress</code> pending PR #8160 merge and owner verification.</li>
+<li>Status kept at <code>in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8160">PR #8160</a> merge and owner verification.</li>
 </ul>
 </li>
 </ul>
-<h2>2026-11-16 — All-<code>n</code> Gram-Symmetry ↔ Bilinear Cyclicity &#x26; Wedderburn Sum Closure (PR #8162)</h2>
+<h2>2026-11-16 — All-<code>n</code> Gram-Symmetry ↔ Bilinear Cyclicity &#x26; Wedderburn Sum Closure (<a href="https://github.com/litlfred/qou/pull/8162">PR #8162</a>)</h2>
 <ul>
 <li>Formalized <code>gram_symm_term_comm</code> and <code>wedderburn_gram_symm_of_blocks</code> over generic <code>CommRingOps R</code> and arbitrary index type <code>ι</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/WenzlTemperleyLiebH4Keystone.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <a href="https://github.com/litlfred/qou/commit/f3dcbfe5fb51a67f3233319674c13a3791ba91d2"><code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-22: applicability review (hecke-schur-weyl-lean drain)</h2>
 <p>Still applies at general n. H_4 cyclicity is proved (QOU.Machinery.H4.trM_cyclic, axioms clean, re-checked today). The general-n route is now the Wedderburn one: main has SchurWeyl.heckeWedderburn, so a trace written as sum_lambda y_lambda chi_lambda is cyclic block by block (Matrix.trace_mul_comm). Cyclicity is independent of z; convention D only fixes y_lambda.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <code>qou-wp3h</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-wp3h/">Step-9a chosen joints (m_p/m_e chain)</a> <a href="../qou-wp3h/"><code>qou-wp3h</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T02:40:09Z">2026-09-04 02:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T22:00:00Z">2026-11-27 22:00 UTC</time></td></tr>
     </tbody></table>
@@ -1273,23 +1273,23 @@ rather than a rescue of this one.</p>
 <p>Found by fixing an unrelated scope bug: the audit walked only the Lake library
 tree, so 944 content-block siblings and 148 of the corpus's 182 axioms were
 invisible. Nothing was looking for false axioms.</p>
-<h2>Progress Update (2026-11-16 — Round 47, PR #8147)</h2>
+<h2>Progress Update (2026-11-16 — Round 47, <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a>)</h2>
 <ul>
-<li>Removed both inconsistent <code>axiom</code> declarations (<code>proton_mass_from_substrate_axiom</code> and <code>neutron_mass_from_substrate_axiom</code>) in PR <code>litlfred/qou#8147</code> (commit <code>94984f6696056c5cbe6d700149fbb37894d29ad5</code>):
+<li>Removed both inconsistent <code>axiom</code> declarations (<code>proton_mass_from_substrate_axiom</code> and <code>neutron_mass_from_substrate_axiom</code>) in PR <a href="https://github.com/litlfred/qou/issues/8147"><code>litlfred/qou#8147</code></a> (commit <a href="https://github.com/litlfred/qou/commit/94984f6696056c5cbe6d700149fbb37894d29ad5"><code>94984f6696056c5cbe6d700149fbb37894d29ad5</code></a>):
 <ol>
-<li><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean</code>: replaced <code>proton_mass_from_substrate_axiom</code> with sorry-free theorems <code>proton_mass_from_substrate : proton_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2</code> (<code>rfl</code>) and <code>bare_borromean_carrier_not_938 : ¬ (|proton_mass q₀ - 938.272| &#x3C; 1)</code> (<code>by unfold proton_mass q₀; norm_num [abs_lt]</code>), documenting the 2026-06-24 and 2026-08-11 owner rulings.</li>
-<li><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean</code>: replaced <code>neutron_mass_from_substrate_axiom</code> with sorry-free theorems <code>neutron_mass_from_substrate : neutron_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2 + (1 / 2) * (q₀ - q₀⁻¹)</code> (<code>rfl</code>) and <code>bare_neutron_carrier_not_939 : ¬ (|neutron_mass q₀ - 939.565| &#x3C; 1)</code> (<code>by unfold neutron_mass q₀; norm_num [abs_lt]</code>).</li>
-<li>Updated <code>docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md</code> with the resolution record.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean"><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean</code></a>: replaced <code>proton_mass_from_substrate_axiom</code> with sorry-free theorems <code>proton_mass_from_substrate : proton_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2</code> (<code>rfl</code>) and <code>bare_borromean_carrier_not_938 : ¬ (|proton_mass q₀ - 938.272| &#x3C; 1)</code> (<code>by unfold proton_mass q₀; norm_num [abs_lt]</code>), documenting the 2026-06-24 and 2026-08-11 owner rulings.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean"><code>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean</code></a>: replaced <code>neutron_mass_from_substrate_axiom</code> with sorry-free theorems <code>neutron_mass_from_substrate : neutron_mass q₀ = 7.32772475341775 / (1 - q₀⁻¹) ^ 2 + (1 / 2) * (q₀ - q₀⁻¹)</code> (<code>rfl</code>) and <code>bare_neutron_carrier_not_939 : ¬ (|neutron_mass q₀ - 939.565| &#x3C; 1)</code> (<code>by unfold neutron_mass q₀; norm_num [abs_lt]</code>).</li>
+<li>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md"><code>docs/audits/2026-09-04-two-false-nucleon-mass-axioms.md</code></a> with the resolution record.</li>
 </ol>
 </li>
-<li>Kept at <code>status: in-progress</code> pending PR #8147 merge and owner verification.</li>
+<li>Kept at <code>status: in-progress</code> pending <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a> merge and owner verification.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8147, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-27 — status check and neutron half (PR #9630)</h2>
-<p>Measured on main 2026-11-27: the proton axiom is gone (deleted 2026-11-23 on owner card "Delete all eight"; <code>proton_mass_q₀_bounds</code> replaces it). The <strong>neutron axiom was still present</strong> in <code>knots-particles-confinement/categorical-neutron.lean</code>. It is not in that ruling's list. PR #9630 replaces it with the proved <code>neutron_mass_q₀_bounds</code> (746 &#x3C; · &#x3C; 747) and <code>not_neutron_mass_near_939</code>. No consumer. Complete this bean when #9630 merges.</p>
-<h2>2026-11-27 — completed (PR #9630 merged)</h2>
-<p>PR #9630 merged: the neutron axiom is removed and replaced by the proved <code>neutron_mass_q₀_bounds</code> and <code>not_neutron_mass_near_939</code>. The proton half was already done on 2026-11-23. Neither file now holds a false axiom, so the inconsistency this bean recorded is gone. Disposition (1), retiring absolute nucleon mass, holds. The ratio restatement (2) is not part of this bean.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8147">#8147</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-27 — status check and neutron half (<a href="https://github.com/litlfred/qou/pull/9630">PR #9630</a>)</h2>
+<p>Measured on main 2026-11-27: the proton axiom is gone (deleted 2026-11-23 on owner card "Delete all eight"; <code>proton_mass_q₀_bounds</code> replaces it). The <strong>neutron axiom was still present</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean"><code>knots-particles-confinement/categorical-neutron.lean</code></a>. It is not in that ruling's list. <a href="https://github.com/litlfred/qou/pull/9630">PR #9630</a> replaces it with the proved <code>neutron_mass_q₀_bounds</code> (746 &#x3C; · &#x3C; 747) and <code>not_neutron_mass_near_939</code>. No consumer. Complete this bean when <a href="https://github.com/litlfred/qou/issues/9630">#9630</a> merges.</p>
+<h2>2026-11-27 — completed (<a href="https://github.com/litlfred/qou/pull/9630">PR #9630</a> merged)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/9630">PR #9630</a> merged: the neutron axiom is removed and replaced by the proved <code>neutron_mass_q₀_bounds</code> and <code>not_neutron_mass_near_939</code>. The proton half was already done on 2026-11-23. Neither file now holds a false axiom, so the inconsistency this bean recorded is gone. Disposition (1), retiring absolute nucleon mass, holds. The ratio restatement (2) is not part of this bean.</p>
 
 
 </section>

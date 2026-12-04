@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:39:57Z">2026-09-12 11:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:04Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>What was closed (2026-09-12, PR #7208)</h2>
+<h2>What was closed (2026-09-12, <a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>)</h2>
 <p>Three W1 tranches each reached their conclusion through a step their own header
 declined to formalise. Two of the three were <strong>not actually hard</strong> — the difficulty
 was in how they had been stated, not in the mathematics.</p>
 <h3>1. Finite order of a branch-locus-preserving scaling — <code>QOU/Mass/BranchLocusFiniteOrder.lean</code></h3>
-<p>#6769 and #7185 both carried <em>"an automorphism covering <code>z ↦ l·z</code> permutes the branch
+<p><a href="https://github.com/litlfred/qou/issues/6769">#6769</a> and <a href="https://github.com/litlfred/qou/issues/7185">#7185</a> both carried <em>"an automorphism covering <code>z ↦ l·z</code> permutes the branch
 locus <code>B</code>, hence has finite order"</em> as one prose step. It is <strong>two</strong> halves:</p>
 <ul>
 <li><em>permutes <code>B</code></em> — genuinely geometric (coverings, ramification). <strong>Still prose.</strong></li>
@@ -1239,7 +1239,7 @@ argument hands you before injectivity is known; finiteness upgrades it. Corollar
 <code>not_stabilizes_of_one_lt_real</code> / <code>..._complex</code> kill every real <code>l > 1</code>; the ℂ one is
 the live case since <code>B ⊂ ℂ</code>, and <code>B</code> qualifies because <code>D(0) = 16 ≠ 0</code>.</p>
 <h3>2. Möbius three-point rigidity — <code>QOU/Mass/MoebiusThreePointRigidity.lean</code></h3>
-<p>#7185 deferred <code>Stab(B) ↪ S₆</code> as needing <em>"Möbius machinery Mathlib does not carry in
+<p><a href="https://github.com/litlfred/qou/issues/7185">#7185</a> deferred <code>Stab(B) ↪ S₆</code> as needing <em>"Möbius machinery Mathlib does not carry in
 usable form"</em>. <strong>It needs none.</strong> Cleared of its denominator, <code>w</code> is fixed iff
 <code>a·w + b = w·(c·w + d)</code>, i.e. <code>c·w² + (d−a)·w − b = 0</code> — a quadratic. So:</p>
 <ul>
@@ -1251,7 +1251,7 @@ injectivity: two data agreeing at three distinct points have all <code>2×2</cod
 vanishing. Hence <code>Stab(B)</code> is finite of order at most <code>6·5·4</code>.</li>
 </ul>
 <h3>3. The gauge / spectral-curve dictionary — <code>QOU/Mass/QDifferenceGaugeMatrix.lean</code></h3>
-<p>#7208 cited DVRSZ eq. (2.4.1) rather than proving it. Now at matrix level:
+<p><a href="https://github.com/litlfred/qou/issues/7208">#7208</a> cited DVRSZ eq. (2.4.1) rather than proving it. Now at matrix level:
 <code>scalar_gauge_eq</code> (the gauge law for <code>F = c·1</code>, cleared of the inverse),
 <code>det_charMatrix_smul</code> (<code>det(X·1 − t·A) = tⁿ·det((X/t)·1 − A)</code> — the curve <strong>moves</strong>),
 <code>det_charMatrix_conj</code> (the contrast — conjugation does not move it, which is why a
@@ -1271,13 +1271,13 @@ geometric; the one remaining prose link, now the <em>only</em> one.</li>
 <li>The <strong>group packaging</strong> of <code>Stab(B) ↪ S₆</code> as a subgroup of <code>PGL₂</code> with the injection
 a homomorphism — bookkeeping over <code>Matrix.GeneralLinearGroup</code>, not mathematics.</li>
 </ul>
-<p>All three new files: <code>scripts/lean-shadow-verify.sh</code> exit 0, <code>#print axioms</code> clean
+<p>All three new files: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-shadow-verify.sh"><code>scripts/lean-shadow-verify.sh</code></a> exit 0, <code>#print axioms</code> clean
 (<code>propext / Classical.choice / Quot.sound</code>), no <code>sorryAx</code>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-12 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 56 Update (PR #8271)</h2>
+<h2>Round 56 Update (<a href="https://github.com/litlfred/qou/pull/8271">PR #8271</a>)</h2>
 <ul>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8271">https://github.com/litlfred/qou/pull/8271</a> (<code>b2cbd4734e5f10beb2130e3555212a3d78a87989</code>, C1 <code>22c4bf632182163314cbb930ffed44b139fa5265</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8271">https://github.com/litlfred/qou/pull/8271</a> (<a href="https://github.com/litlfred/qou/commit/b2cbd4734e5f10beb2130e3555212a3d78a87989"><code>b2cbd4734e5f10beb2130e3555212a3d78a87989</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/22c4bf632182163314cbb930ffed44b139fa5265"><code>22c4bf632182163314cbb930ffed44b139fa5265</code></a>).</li>
 <li>Compiled under Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings) and verified <code>0</code> advisories across all 6 static vacuity &#x26; borrowed-name audits, with 80-dps <code>mpmath</code> witness <code>computations/probes/round56-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = c44bdf430d4f</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:58:32Z">2026-08-21 21:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:40:00Z">2026-11-15 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-21 while working <code>qou/q407</code> (PR #5371), which changed
+<p>Found 2026-08-21 while working <code>qou/q407</code> (<a href="https://github.com/litlfred/qou/pull/5371">PR #5371</a>), which changed
 <code>KnotFactorSpectralDerivation.lean</code> and <code>KnotFactorAmphicheiral.lean</code> and so had
 to check their downstreams. <strong>Both failures are pre-existing</strong> — identical 12
 errors with the q407 branch stashed and unstashed — and are <strong>not fixed there</strong>:
@@ -1233,7 +1233,7 @@ dropped <code>Mathlib.Data.Real.Basic</code> from <code>KnotFactorSpectralDeriva
 nothing there needs <code>ℝ</code> any more. Two downstream files were still ℝ-typed and
 had been getting <code>ℝ</code> transitively.</p>
 <h2>The two files</h2>
-<p><strong>1. <code>mass-theory/knot-factor-borromean-composite.lean</code> — one-line fix.</strong></p>
+<p><strong>1. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean"><code>mass-theory/knot-factor-borromean-composite.lean</code></a> — one-line fix.</strong></p>
 <pre><code>25:33: failed to synthesize HPow ℝ ℕ ?m
 34:38: failed to synthesize HSub ℕ ℝ ℝ
 36:2:  Invalid field `decouples`: … does not contain
@@ -1242,7 +1242,7 @@ had been getting <code>ℝ</code> transitively.</p>
 <p><code>BrunnianDecoupling</code> is declared in this same file over <code>(component_factor composite_factor : ℝ)</code>; with <code>ℝ</code>'s instances unavailable the structure itself
 fails to elaborate, which is why its own projection goes missing. Adding
 <code>import Mathlib.Data.Real.Basic</code> should be the whole fix — verify, don't assume.</p>
-<p><strong>2. <code>mass-theory/knot-factor-shell-closed.lean</code> — needs a decision.</strong></p>
+<p><strong>2. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-shell-closed.lean"><code>mass-theory/knot-factor-shell-closed.lean</code></a> — needs a decision.</strong></p>
 <pre><code>24:65: Application type mismatch: n has type ℕ … expected Type
        in the application @HeckeExpansion n
 41:10: Function expected at MarkovEquilibrium

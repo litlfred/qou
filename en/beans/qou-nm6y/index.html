@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:43:53Z">2026-08-23 16:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:40:00Z">2026-11-15 13:40 UTC</time></td></tr>
     </tbody></table>
@@ -1242,7 +1242,7 @@ which is exactly why main's committed witness lacks them.</p>
 <p>I initially read main's witness as stale and mine as the correction. It is the
 other way round.</p>
 <h2>Blast radius</h2>
-<p><strong>12 witnesses</strong> regenerated in <code>a0ee2ac5e</code> come from producers importing
+<p><strong>12 witnesses</strong> regenerated in <a href="https://github.com/litlfred/qou/commit/a0ee2ac5e"><code>a0ee2ac5e</code></a> come from producers importing
 <code>pyhecke_native</code>, so every one was computed against native code two weeks behind
 the source:</p>
 <pre><code>atom-vhyp-bar-trace-test              chi-lambda-he4-full-partition-table
@@ -1257,7 +1257,7 @@ confirmed removed; the other native entry points may or may not have changed, an
 without a rebuild there is no way to tell which results are trustworthy — so the
 conservative move is to trust none of them.</p>
 <h2>The real fix</h2>
-<p><code>cargo</code> and <code>scripts/build-pyhecke-native.sh</code> are both present here, so the wheel
+<p><code>cargo</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-pyhecke-native.sh"><code>scripts/build-pyhecke-native.sh</code></a> are both present here, so the wheel
 CAN be rebuilt from source. That should happen before any witness touching
 <code>pyhecke_native</code> is regenerated again. Until then, treat this container as unable
 to produce native-backed witnesses.</p>
@@ -1272,7 +1272,7 @@ native code against a mismatched build fails loudly instead of quietly computing
 the wrong thing.</p>
 <hr>
 <h2>RESOLVED — wheel rebuilt, and the diagnosis is confirmed exactly</h2>
-<p><code>scripts/build-pyhecke-native.sh</code> succeeded in this container (~4 min; the script
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/build-pyhecke-native.sh"><code>scripts/build-pyhecke-native.sh</code></a> succeeded in this container (~4 min; the script
 is written for this sandbox and handles the Clarabel git-fork rewrite itself).</p>
 <pre><code>before rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> True
 after  rebuild:  hasattr(pyhecke_native, 'gram_inverse') -> False

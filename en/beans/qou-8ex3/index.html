@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-28T02:25:44Z">2026-07-28 02:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:54Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
 <p><strong>Verdict: OPEN.</strong> No work recorded. Still an open proposal.</p>
 <p>Evidence: Empty body. No producer or witness found for a Habiro/(q;q)_n expansion of the q-heat kernel: grep over <code>computations/</code> for heat-kernel files mentioning habiro/cyclotomic finds only unrelated alpha_em/photon probes.</p>
 <p>Status: <code>todo</code> → <code>todo</code> (unchanged: edited today by another session, or held in-progress).
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
-<h2>2026-11-16 — Round 46 execution (<code>Q-10V9-4 = 1</code>, PR <code>litlfred/qou#8144</code>, commit <code>8fecf0a5bc64b5831742a0515ad6f634a0202925</code>)</h2>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+<h2>2026-11-16 — Round 46 execution (<code>Q-10V9-4 = 1</code>, PR <a href="https://github.com/litlfred/qou/issues/8144"><code>litlfred/qou#8144</code></a>, commit <a href="https://github.com/litlfred/qou/commit/8fecf0a5bc64b5831742a0515ad6f634a0202925"><code>8fecf0a5bc64b5831742a0515ad6f634a0202925</code></a>)</h2>
 <ul>
-<li><strong>Probe &#x26; Witness:</strong> <code>computations/qbeta/q_heat_kernel_habiro_cyclotomic_expansion_probe.py</code> &#x26; <code>computations/qbeta/q-heat-kernel-habiro-cyclotomic-expansion.witness.json</code> (60 dps <code>mpmath</code> + exact $\mathbb{Q}[\varepsilon]$ triangular elimination, 0 float64 leaks).</li>
-<li><strong>Lean 4 Formalization:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/QHeatKernelHabiroExpansion.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, <code>0</code> <code>sorry</code>, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):
+<li><strong>Probe &#x26; Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/q_heat_kernel_habiro_cyclotomic_expansion_probe.py"><code>computations/qbeta/q_heat_kernel_habiro_cyclotomic_expansion_probe.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/q-heat-kernel-habiro-cyclotomic-expansion.witness.json"><code>computations/qbeta/q-heat-kernel-habiro-cyclotomic-expansion.witness.json</code></a> (60 dps <code>mpmath</code> + exact $\mathbb{Q}[\varepsilon]$ triangular elimination, 0 float64 leaks).</li>
+<li><strong>Lean 4 Formalization:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/QHeatKernelHabiroExpansion.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, <code>0</code> <code>sorry</code>, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):
 <ul>
 <li><code>habiroPartialSum</code>, <code>habiroPartialSum_eq_of_pow_eq_one</code> (exact finite truncation at $N$-th roots of unity $q^N = 1$).</li>
 <li><code>qPoch_one_in_eps</code>, <code>qPoch_two_in_eps</code>, <code>qPoch_three_in_eps</code>, <code>heatKernelHabiroCoeff</code>, <code>triangular_solve_order3_unique</code>, <code>habiro_quadratic_jet_remainder</code>, <code>habiro_cubic_jet_remainder</code> ($a_0 = 1, a_1 = \alpha, a_2 = \alpha^2/4, a_3 = \alpha^2(2\alpha+3)/72, a_4 = \alpha^2(\alpha+3)^2/576$).</li>

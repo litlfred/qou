@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <a href="../qou-k4oq/"><code>qou-k4oq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <a href="../qou-k4oq/"><code>qou-k4oq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T04:13:13Z">2026-08-30 04:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:40Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1235,7 +1235,7 @@ details.bb-more > .bb-log-list {
 <tr>
 <td><code>IwahoriHecke W R q</code></td>
 <td><code>QOU/IwahoriHecke/Defn.lean</code></td>
-<td>quotient over <code>Set.univ : Set W</code> — the <code>qou-b5gu</code> defect: it imposes the quadratic relation on <strong>every</strong> group element, but <code>T_w</code> satisfies it only when <code>ℓ(w) = 1</code></td>
+<td>quotient over <code>Set.univ : Set W</code> — the <a href="../qou-b5gu/"><code>qou-b5gu</code></a> defect: it imposes the quadratic relation on <strong>every</strong> group element, but <code>T_w</code> satisfies it only when <code>ℓ(w) = 1</code></td>
 </tr>
 <tr>
 <td><code>IwahoriHeckeQuot</code></td>
@@ -1255,16 +1255,16 @@ details.bb-more > .bb-log-list {
 <tr>
 <td><code>IwahoriHecke K q n</code></td>
 <td><code>QOU/Hecke/IwahoriHecke.lean</code></td>
-<td><code>RingQuot</code> on <code>Fin n</code> generators — what PR #6053's <code>T_w</code> programme builds on</td>
+<td><code>RingQuot</code> on <code>Fin n</code> generators — what <a href="https://github.com/litlfred/qou/pull/6053">PR #6053</a>'s <code>T_w</code> programme builds on</td>
 </tr>
 <tr>
 <td><code>HeckeAlgebra R q M</code></td>
 <td><code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code></td>
-<td>general Coxeter matrix, ℕ-indexed type A, with <code>lift</code> / <code>hom_ext</code> / <code>exists_unique_lift</code> (PR #6055)</td>
+<td>general Coxeter matrix, ℕ-indexed type A, with <code>lift</code> / <code>hom_ext</code> / <code>exists_unique_lift</code> (<a href="https://github.com/litlfred/qou/pull/6055">PR #6055</a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Found while answering a sibling's coordination comment on #6053, which named two
+<p>Found while answering a sibling's coordination comment on <a href="https://github.com/litlfred/qou/issues/6053">#6053</a>, which named two
 of the six and asked whether the <code>Set.univ</code> one should be repaired or retired.</p>
 <h2>Why this matters beyond tidiness</h2>
 <p>Conventions differ across them. <code>QOU/Hecke/IwahoriHecke.lean</code> uses
@@ -1274,7 +1274,7 @@ Those are different normalisations, related by <code>σ_skein = q⁻¹ σ_Iwahor
 <code>Q = q²</code>. So a result proved against one presentation is not automatically a
 result about the object the paper names, and nothing currently flags a
 cross-presentation citation.</p>
-<p><code>QOU/MathlibExt/HeckeIwahoriConventionBridge.lean</code> (#6055) crosses one such
+<p><code>QOU/MathlibExt/HeckeIwahoriConventionBridge.lean</code> (<a href="https://github.com/litlfred/qou/issues/6055">#6055</a>) crosses one such
 pair. There is no map between the other presentations at all.</p>
 <h2>Recommendation (judgement, not a finding)</h2>
 <p>Retire rather than repair the <code>Set.univ</code> family. Re-indexing
@@ -1285,7 +1285,7 @@ already is it for a general Coxeter matrix. Before retiring, count the
 downstream consumers of each — not done here.</p>
 <p>Not started. No consolidation attempted on any branch.</p>
 <h2>2026-08-30 — CORRECTED: my six was an undercount, and the reason is nameable</h2>
-<p>A sibling agent (#6055) re-measured and reported ten. <strong>They are right that six was
+<p>A sibling agent (<a href="https://github.com/litlfred/qou/issues/6055">#6055</a>) re-measured and reported ten. <strong>They are right that six was
 low, and my grep is why</strong>: it keyed on the <em>name</em> <code>IwahoriHecke</code>
 (<code>def|structure|abbrev IwahoriHecke</code>), so it was structurally incapable of seeing
 anything declared as <code>HeckeAlgebra</code>. Same detector-blindness class the corpus
@@ -1304,11 +1304,11 @@ documents elsewhere — a detector that can only find what it already names.</p>
 <tbody>
 <tr>
 <td><code>structure HeckeAlgebra</code></td>
-<td><code>braids-and-knots/knot-eigenbasis-complete.lean:53</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.lean#L53"><code>braids-and-knots/knot-eigenbasis-complete.lean:53</code></a></td>
 </tr>
 <tr>
 <td><code>structure HeckeAlgebra (_n : ℕ) (_q : ℝ)</code></td>
-<td><code>braids-and-knots/frobenius-antipode-lean-stub.lean:35</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean#L35"><code>braids-and-knots/frobenius-antipode-lean-stub.lean:35</code></a></td>
 </tr>
 <tr>
 <td><code>structure HeckeAlgebra</code></td>
@@ -1373,7 +1373,7 @@ presentation rather than removing a wrong one". The sibling replies that on
 <code>HeckeAlgebra</code> — adding a name, not an object. That is right <em>about their
 branch</em> and does not describe <code>main</code>, where <code>Defn.lean</code> is still the <code>Set.univ</code>
 quotient. So my objection holds for the tree as it stands and is superseded only
-if #6055 lands. Both statements are true of different trees; neither supersedes
+if <a href="https://github.com/litlfred/qou/issues/6055">#6055</a> lands. Both statements are true of different trees; neither supersedes
 the other unconditionally.</p>
 <h3>Scope note</h3>
 <p>Whether the four content-free <code>HeckeAlgebra</code> structures should be renamed or
@@ -1401,7 +1401,7 @@ THE PARAMETER MOVES, NOT THE RING: no square root is adjoined, nothing leaves a 
 GENERATOR FAMILIES; new here is the upgrade to an AlgEquiv of the two RingQuot carriers,
 which is what transports a ring-theoretic property.</p>
 <p>Independent confirmation: this is the same bridge the character-sum probe measured
-EMPIRICALLY in #6417 (Q = q^2, sigma_Iwahori = q sigma_skein) — reached there from
+EMPIRICALLY in <a href="https://github.com/litlfred/qou/issues/6417">#6417</a> (Q = q^2, sigma_Iwahori = q sigma_skein) — reached there from
 numerics, here from the relations.</p>
 <h3>Also supplied</h3>
 <p>The IwahoriHecke side had generators and relations but NO universal property.
@@ -1417,7 +1417,7 @@ provably one algebra.</p>
 It is at QOU/BraidKnot/HeckeIwahoriConventionBridge.lean. Corrected here so the next
 reader does not conclude it is missing.</p>
 <h3>Still open on this bean</h3>
-<p>The Set.univ family (QOU/IwahoriHecke/Defn.lean, the qou-b5gu defect) is untouched, and
+<p>The Set.univ family (QOU/IwahoriHecke/Defn.lean, the <a href="../qou-b5gu/">qou-b5gu</a> defect) is untouched, and
 the recommendation to retire rather than repair it still stands with its downstream
 consumers still uncounted. The two structure-shaped HeckeAlgebra declarations under
 braids-and-knots/ are untouched.</p>
@@ -1425,7 +1425,7 @@ braids-and-knots/ are untouched.</p>
 <p>My own recommendation ended <em>"Before retiring, count the downstream consumers of
 each — not done here."</em>  Now done, and kept as a script rather than a number,
 because every hand-kept figure in this bean has gone stale:
-<code>scripts/lean-hecke-presentation-consumers.py</code> (run from the paper root).</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-hecke-presentation-consumers.py"><code>scripts/lean-hecke-presentation-consumers.py</code></a> (run from the paper root).</p>
 <p>Measured on <code>main</code> + this branch:</p>
 <pre><code> 31 =  4 direct + 27 transitive   SchurWeyl.Hecke                      skein RingQuot, Fin n
  18 =  5 direct + 13 transitive   Hecke.IwahoriHecke                   Iwahori RingQuot, Fin n
@@ -1453,12 +1453,12 @@ argument was never worth its length.</p>
 <p><strong><code>MathlibExt.IwahoriHecke.HeckeAlgebra</code> (4) is load-bearing out of proportion to
 its count</strong>, because <code>IwahoriHeckeOfSn</code> (3) and <code>IwahoriHecke</code> (0) are now aliases
 <em>of it</em> — so its true reach is 7 and it is the general-Coxeter root of that family.</p>
-<h3>Correction 1 — <code>qou-b5gu</code> is CLOSED, so my retire-vs-repair argument is moot</h3>
+<h3>Correction 1 — <a href="../qou-b5gu/"><code>qou-b5gu</code></a> is CLOSED, so my retire-vs-repair argument is moot</h3>
 <p>I argued repairing <code>QOU/IwahoriHecke/Defn.lean</code> "produces a seventh correct
 presentation rather than removing a wrong one", and recorded that the sibling's
 reply described their branch and not <code>main</code>.  <strong>That is no longer true of <code>main</code>
-either</strong>: <code>430d2f50c0</code> ("lean: IwahoriHecke IS the Hecke algebra now (closes
-qou-b5gu)") landed the repair, and both <code>Defn.lean</code> and <code>TypeA.lean</code> now forward to
+either</strong>: <a href="https://github.com/litlfred/qou/commit/430d2f50c0"><code>430d2f50c0</code></a> ("lean: IwahoriHecke IS the Hecke algebra now (closes
+<a href="../qou-b5gu/">qou-b5gu</a>)") landed the repair, and both <code>Defn.lean</code> and <code>TypeA.lean</code> now forward to
 <code>MathlibExt.IwahoriHecke.HeckeAlgebra</code> at a Coxeter matrix.  The repair added a
 name, not an object — the sibling's characterisation, and it is now <code>main</code>'s.</p>
 <p>The cost of the disagreement was zero, which the count makes visible for the first
@@ -1496,7 +1496,7 @@ imports the library — from reading as a consumer of everything.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
 <ul>
-<li>Round 76 (<code>lane-e667</code>): Formalized <code>qou-gmfz</code>, <code>qou-img9</code>, <code>qou-phir</code>, <code>qou-siin</code>, <code>qou-l25z</code> in <code>QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>1d514d8cc14cab86cdbfe50f0bca4313a91a6db7</code> -> <code>8fbc40e0a853ba6aa21eab5cf4d1947155a2d115</code>, <code>scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c</code>) in PR <code>litlfred/qou#8409</code> (<code>status: in-progress</code>).</li>
+<li>Round 76 (<code>lane-e667</code>): Formalized <a href="../qou-gmfz/"><code>qou-gmfz</code></a>, <a href="./"><code>qou-img9</code></a>, <a href="../qou-phir/"><code>qou-phir</code></a>, <a href="../qou-siin/"><code>qou-siin</code></a>, <a href="../qou-l25z/"><code>qou-l25z</code></a> in <code>QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/1d514d8cc14cab86cdbfe50f0bca4313a91a6db7"><code>1d514d8cc14cab86cdbfe50f0bca4313a91a6db7</code></a> -> <a href="https://github.com/litlfred/qou/commit/8fbc40e0a853ba6aa21eab5cf4d1947155a2d115"><code>8fbc40e0a853ba6aa21eab5cf4d1947155a2d115</code></a>, <code>scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c</code>) in PR <a href="https://github.com/litlfred/qou/issues/8409"><code>litlfred/qou#8409</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <p>2026-11-22 (W8 thread, branch claude/hecke-axioms-positivity-2026-11-22): QOU/Hecke/HeckeModelsBridge.lean, sorry-free, proves IwahoriHecke K q n ≃ₐ SchurWeyl.Hecke K q 1 n; rescaling σ ↦ c·σ is an iso (q,qi) ≅ (cq,cqi); IwahoriHecke K (s²) n ≃ₐ SchurWeyl.Hecke K s s⁻¹ n (T = s·σ); SchurWeyl.Hecke K q qi n ≃ₐ MassTheory.HeckeSectorRep.Hn (n+1) q qi; and a map into HeckeSectorRep.Hecke (all strands). The legacy HeckeElement layer is not a presentation and is not bridged.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

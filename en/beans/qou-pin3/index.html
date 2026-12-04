@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Held out of the 2026-08-08 <code>tnjb</code> stale-stamp migration, deliberately, and
+<p>Held out of the 2026-08-08 <a href="../tnjb/"><code>tnjb</code></a> stale-stamp migration, deliberately, and
 reverted after the value audit caught it.</p>
 <h2>What happened</h2>
 <p><code>alpha-5-lp-dual-crystal.witness.json</code> is stamped <code>muon</code> while its producer
@@ -1259,7 +1259,7 @@ from the q₀ change.</li>
 </ol>
 <hr>
 <h2>RESOLVED 2026-08-16 — not degenerate; the duals are ill-conditioned</h2>
-<p><code>computations/alpha_5_lp_dual_crystal_closed_form.py</code> (stdlib only, reads the
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_5_lp_dual_crystal_closed_form.py"><code>computations/alpha_5_lp_dual_crystal_closed_form.py</code></a> (stdlib only, reads the
 committed witness). Step 1 above is answered, and the answer is no.</p>
 <h3>The LP is an argmin</h3>
 <p><code>alpha_5_lp_dual_crystal.py</code> line 203 builds <code>G = diag(|weight_λ|)</code>, and its
@@ -1353,8 +1353,8 @@ are the argmin index — the channel whose true <code>s*</code> is exactly 0 —
 <code>y₀*</code> difference of 8.2e-10 to 7.2e-08 absolute, ~1e-09 relative. That is
 solver tolerance between the two stacks this bean already identified (scipy
 HiGHS f64 vs clarabel MPFR). Nothing substantive changed in the witness.</p>
-<p>Checker: <code>computations/alpha_5_lp_dual_crystal_closed_form.py</code>, stdlib only,
-reads the committed witness. Landed in #5251.</p>
+<p>Checker: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_5_lp_dual_crystal_closed_form.py"><code>computations/alpha_5_lp_dual_crystal_closed_form.py</code></a>, stdlib only,
+reads the committed witness. Landed in <a href="https://github.com/litlfred/qou/issues/5251">#5251</a>.</p>
 <p>Revised guidance for the anchor migration: the dual "change" is not a
 substantive event and needs no separate report. A deterministic tie-break would
 fix nothing — there is no tie. The open question is narrower than this bean

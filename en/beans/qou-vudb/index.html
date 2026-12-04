@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T11:00:10Z">2026-08-30 11:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:44Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xo43/">W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 &amp; Z-Removal</a> <code>qou-xo43</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-xo43/">W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 &amp; Z-Removal</a> <a href="../qou-xo43/"><code>qou-xo43</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1243,7 +1243,7 @@ unique distinguishing statistic"</em>, <code>w(Z,N) - w(N,Z) = 4(Z-N)</code>. It
 observed splits and says the magnitude is <em>"open and unfitted"</em>. This work
 prices it.</p>
 <h2>Reason 1 (structural) — there is no invariant block to restrict TO</h2>
-<p><code>QOU/MassTheory/PairIsospinAssignment.lean</code>, instantiating the corpus's own
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairIsospinAssignment.lean"><code>QOU/MassTheory/PairIsospinAssignment.lean</code></a>, instantiating the corpus's own
 <code>ShellSchurWeylSelfDuality</code> carrier at both levels:</p>
 <pre><code>level3_no_fixed_point_level4_has_one :
   (forall b : Block,  not shellDuality.SelfDual b)
@@ -1260,7 +1260,7 @@ modelling stipulation. And it is exactly why inheritance fails: a shell-level
 charge-conjugation-invariant object has <strong>no invariant pair-level block to
 restrict to</strong>. There is nothing at level 3 for level 4's symmetry to land on.</p>
 <h2>Reason 2 (measured) — the A-scaling is wrong, and shells do not help</h2>
-<p><code>computations/probes/mirror_charge_asymmetry_scaling_probe.py</code>, 20 odd-A mirror
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/mirror_charge_asymmetry_scaling_probe.py"><code>computations/probes/mirror_charge_asymmetry_scaling_probe.py</code></a>, 20 odd-A mirror
 pairs A = 3..41 against AME2020, proton pin, convention D, 7/7 assertions.</p>
 <p>Under the Sec.10a log form the binding is additive over bonds, so a mirror
 pair's difference collapses <strong>exactly</strong>:</p>
@@ -1298,29 +1298,29 @@ object it is about; what is established is its price and its reach.</p>
 <p>CLOSED: inheritance. A level-3 charge-symmetric observable cannot be obtained
 by assembling the current bond factors, under either assembly, at any A, and
 closed shells do not help.</p>
-<p>OPEN, and now sharper: the model has <strong>no EM channel at all</strong> (qou-9v7t said
+<p>OPEN, and now sharper: the model has <strong>no EM channel at all</strong> (<a href="../qou-9v7t/">qou-9v7t</a> said
 this from the other side). The observed mirror splitting is ~90% Coulomb, and
 the model reproduces it with a <em>strong-channel</em> constant that has no business
 carrying it. A repair supplies an explicit EM term at level 3 whose A-scaling
 is Coulomb's, and lets the skein asymmetry be what it is -- small -- rather than
 standing in for electromagnetism.</p>
-<p>Parents: qou-1pig (the parity defect), qou-rvse (scrapped repair), qou-brng.</p>
+<p>Parents: <a href="../qou-1pig/">qou-1pig</a> (the parity defect), <a href="../qou-rvse/">qou-rvse</a> (scrapped repair), <a href="../qou-brng/">qou-brng</a>.</p>
 <ul>
-<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<code>61d4706edbc97c195108082e38b072c982ba2984</code>, Commit 1 <code>842a8da69cdb997861cc48f6f16593cc33e1e707</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<a href="https://github.com/litlfred/qou/commit/61d4706edbc97c195108082e38b072c982ba2984"><code>61d4706edbc97c195108082e38b072c982ba2984</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/842a8da69cdb997861cc48f6f16593cc33e1e707"><code>842a8da69cdb997861cc48f6f16593cc33e1e707</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>
 <p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
 <h2>Session Intent (2026-11-23)</h2>
 <p>Claimed by <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (W2: H7/H8 two-row Wedderburn pair identities, coideal Killing-norm hypercharge slope 1/2, and Z-channel Yukawa removal).</p>
 <p>Claimed by claude/w2-h7-h8-hypercharge-zremoval-20261123 (Worker 15)</p>
-<h2>Session Results (2026-11-23 — PR litlfred/qou#9216, Issue #9215)</h2>
+<h2>Session Results (2026-11-23 — PR <a href="https://github.com/litlfred/qou/issues/9216">litlfred/qou#9216</a>, <a href="https://github.com/litlfred/qou/issues/9215">Issue #9215</a>)</h2>
 <ul>
-<li><strong>Branch:</strong> <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (<code>b4948fad7d2</code> pre-registration -> <code>a9bdf696a8d</code> Lean + probe -> <code>e857686ddb1</code> witness).</li>
+<li><strong>Branch:</strong> <code>claude/w2-h7-h8-hypercharge-zremoval-20261123</code> (<a href="https://github.com/litlfred/qou/commit/b4948fad7d2"><code>b4948fad7d2</code></a> pre-registration -> <a href="https://github.com/litlfred/qou/commit/a9bdf696a8d"><code>a9bdf696a8d</code></a> Lean + probe -> <a href="https://github.com/litlfred/qou/commit/e857686ddb1"><code>e857686ddb1</code></a> witness).</li>
 <li><strong>Lean (<code>QOU/QBeta/CrossNucleonPairWedderburnZRemoval.lean</code>):</strong> 35 theorems, <code>0 sorry</code>, <code>0</code> custom axioms (<code>[propext, Classical.choice, Quot.sound]</code> only, <code>§7c</code> generic, zero empirical constants in <code>.lean</code>). Proves Convention-D two-row Wedderburn collapse on <code>H_7(q)</code> (<code>C_7 = 429</code>, corank <code>4,611</code>) and <code>H_8(q)</code> (<code>C_8 = 1,430</code>, corank <code>38,890</code>), quantum Schur–Weyl character decompositions, right-spectator <code>z_D</code>/<code>z_D_bar</code> factorization (<code>L7e</code>, <code>L8e</code>), inductive left-spectator weight-counting operator <code>L_{m+1}(q)</code> with <code>L_2(q) = (q^2+1) L_1(q) - q^2 I_2</code> (<code>L8s</code> vs <code>L7s</code>), all-<code>q</code> pinned pair identity <code>alpha_6(q) + beta_6(q) = 1</code> excluding pure Coulomb on Hecke insertions, split-bundle <code>F = V_2 (+) W_3^*</code> Killing norms (<code>Tr_F((2 T_3)^2) = 2</code>, <code>Tr_F((Y/2)^2) = 5/6</code>, <code>Tr_G(T_3^2) = 2</code>, <code>Tr_G((Y/2)^2) = 10/3</code>, <code>sin^2 theta_W^0 = 3/8</code>) fixing GMN slope <code>1/2</code> (<code>(q_u, q_d) = (2/3, -1/3)</code>, chiral anomaly cancellation), and separated-hadron <code>Z</code>-channel Yukawa suppression <code>&#x3C; 10^-280</code> for <code>x >= 653</code>.</li>
-<li><strong>80-dps Probe &#x26; Witness (<code>computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json</code>):</strong> <code>19/19</code> assertions passed (<code>&#x3C; 10^-78</code> agreement on <code>H_7(q_0)</code> and <code>H_8(q_0)</code> Hoefsmit character traces across <code>pp</code>, <code>pn</code>, <code>nn</code> dressings; <code>x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 &#x3C; 10^-280</code>).</li>
+<li><strong>80-dps Probe &#x26; Witness (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json"><code>computations/probes/w2_h7_h8_wedderburn_zremoval/w2-h7-h8-wedderburn-zremoval.witness.json</code></a>):</strong> <code>19/19</code> assertions passed (<code>&#x3C; 10^-78</code> agreement on <code>H_7(q_0)</code> and <code>H_8(q_0)</code> Hoefsmit character traces across <code>pp</code>, <code>pn</code>, <code>nn</code> dressings; <code>x(r_{pi+-}) = 653.34488... => lambda(r_{pi+-}) = 1.8027e-284 &#x3C; 10^-280</code>).</li>
 <li><strong>Status:</strong> Kept <code>in-progress</code> per Rule 13a / reviewer-separated closure discipline.</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9216 (a9cd4483fe5).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9216">PR #9216</a> (a9cd4483fe5).</p>
 
 
 </section>

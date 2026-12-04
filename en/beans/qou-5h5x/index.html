@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T16:21:57Z">2026-08-14 16:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <h2>The question this settles</h2>
 <p>A prior session stalled asking what "convention D is complete" means, given
 that it <strong>cannot literally complete</strong> while <code>gram.py</code> is frozen on convention C
-(<code>qou-w8zz</code>, D1). Owner directive 2026-08-14: <strong>prepmerge PR #4928 as quickly
+(<a href="../qou-w8zz/"><code>qou-w8zz</code></a>, D1). Owner directive 2026-08-14: <strong>prepmerge <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> as quickly
 as possible, bean the rest.</strong> So completion for the PR is:</p>
 <blockquote>
 <p><strong>class B drained</strong> (everything reachable by re-running a producer),
@@ -1253,7 +1253,7 @@ with the same detector — fingerprints + <code>scan_doc</code> + <code>scan_doc
 <td>4173</td>
 </tr>
 <tr>
-<td>PR #4928 (post-merge, pre-cascade)</td>
+<td><a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> (post-merge, pre-cascade)</td>
 <td><strong>39</strong></td>
 <td>4198</td>
 </tr>
@@ -1268,14 +1268,14 @@ existing one.</strong> Holding it makes <code>main</code> worse, not better.</p>
 <p>The <code>ℓ(λ) ≥ 3</code> blocks are the radical under convention D, so <strong>any object built
 over the full block set inherits a null direction</strong>. Three instances, one shape:</p>
 <ol>
-<li><strong><code>pyhecke/gram.py</code></strong> — <code>G_INV = np.linalg.inv(G)</code> runs at import; under D
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a></strong> — <code>G_INV = np.linalg.inv(G)</code> runs at import; under D
 <code>det G = 0</code>. numpy raises nothing and returns garbage
 (<code>||G G_INV − I|| = 1.64</code>). Frozen on C <strong>on purpose</strong>, with a 90-line
-banner. <code>qou-w8zz</code>.</li>
+banner. <a href="../qou-w8zz/"><code>qou-w8zz</code></a>.</li>
 <li><strong><code>tools/hecke-engine/src/gram.rs</code></strong> — already D, survives only via the
-pre-2026-05-19 <code>TR_M[5] = z^3</code> bug. Coupled to (1). <code>qou-m7py</code>.</li>
+pre-2026-05-19 <code>TR_M[5] = z^3</code> bug. Coupled to (1). <a href="../qou-m7py/"><code>qou-m7py</code></a>.</li>
 <li><strong><code>aK_via_lp_dual_full</code></strong> — LP collapses to the trivial point, <code>y0* = -0.0</code>
-on all six atoms. <code>qou-fu8c</code>.</li>
+on all six atoms. <a href="../qou-fu8c/"><code>qou-fu8c</code></a>.</li>
 </ol>
 <p>In each the live content is the two-row block and the right object is on the
 quotient. That is a design decision for the owner, not a mechanical sweep —
@@ -1285,27 +1285,27 @@ which is exactly why it is class A and not part of this PR.</p>
 detector keys on <code>y_λ</code> tables; a convention-dependent quantity that is not a
 <code>y_λ</code> table (<code>tr_M</code>, <code>z</code>, and everything derived) is invisible to it, because a
 bare trace value looks identical under either convention. Nothing syntactic
-fixes that — only producer provenance can. <code>qou-ng7j</code>.</p>
+fixes that — only producer provenance can. <a href="../qou-ng7j/"><code>qou-ng7j</code></a>.</p>
 <p>So "39" and "72" are both lower bounds of unknown slack. The <em>comparison</em>
 between them is still sound (same detector, same corpus), which is what the
 merge decision rests on.</p>
 <h2>Definition of done for this bean</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> <code>markov_convention</code> provenance on every witness a producer writes
-(turns the lower bound into a total) — <code>qou-ng7j</code></li>
-<li class="task-list-item"><input type="checkbox" disabled> class A resolved: <code>qou-w8zz</code> + <code>qou-m7py</code> + <code>qou-fu8c</code> share one quotient
+(turns the lower bound into a total) — <a href="../qou-ng7j/"><code>qou-ng7j</code></a></li>
+<li class="task-list-item"><input type="checkbox" disabled> class A resolved: <a href="../qou-w8zz/"><code>qou-w8zz</code></a> + <a href="../qou-m7py/"><code>qou-m7py</code></a> + <a href="../qou-fu8c/"><code>qou-fu8c</code></a> share one quotient
 construction</li>
 <li class="task-list-item"><input type="checkbox" disabled> the 6 remaining orphans (<code>chi-*-matrix-m</code>) — need the <code>hecke-engine</code> CLI,
 not a Python producer</li>
 </ul>
-<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Premise has MOVED but the bean is not closed. Its 'class A (gram.py)
 documented blocked' no longer holds -- <code>pyhecke.gram</code> is convention D and the
 registry's <code>intra_module_split_waivers</code> is EMPTY with a note saying the split
 is closed. What survives is its definition of 'complete', which is now
 answerable. Live, and cheap: re-read it against the registry.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>2026-10-10: all three done-when items re-measured on <code>main</code> <code>ac111c1814</code></h2>
+<h2>2026-10-10: all three done-when items re-measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/ac111c1814"><code>ac111c1814</code></a></h2>
 <p>§9 of the status doc marked this LIVE-and-cheap because the class-A premise had
 moved. It has. Each box below is measured, not read off a sibling bean.</p>
 <h3>Class A — <strong>2 of 3 resolved, and <code>gram.py</code> resolved HONESTLY</strong></h3>
@@ -1319,18 +1319,18 @@ moved. It has. Each box below is measured, not read off a sibling bean.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>pyhecke/gram.py</code> singular under D</td>
-<td><code>qou-w8zz</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>pyhecke/gram.py</code></a> singular under D</td>
+<td><a href="../qou-w8zz/"><code>qou-w8zz</code></a></td>
 <td><strong><code>completed</code></strong></td>
 </tr>
 <tr>
-<td><code>hecke-engine/src/gram.rs</code> <code>TR_M[5]=z³</code> bug load-bearing</td>
-<td><code>qou-m7py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/crates/hecke-engine/src/gram.rs"><code>hecke-engine/src/gram.rs</code></a> <code>TR_M[5]=z³</code> bug load-bearing</td>
+<td><a href="../qou-m7py/"><code>qou-m7py</code></a></td>
 <td><code>todo</code></td>
 </tr>
 <tr>
 <td><code>aK_via_lp_dual_full</code> LP collapses</td>
-<td><code>qou-fu8c</code></td>
+<td><a href="../qou-fu8c/"><code>qou-fu8c</code></a></td>
 <td><strong><code>completed</code></strong></td>
 </tr>
 </tbody>
@@ -1344,7 +1344,7 @@ broke is an assertion <code>G @ G_INV ≈ I</code>, <em>"an identity convention 
 the test reporting the mathematics correctly."</em> The 90-line banner this bean
 cites has become a 150-line historical record carrying both conventions'
 eigenvalues (C: <code>−0.855067, +0.101797, +0.855067×3, +3.476950</code>; D: <code>−0.752702, 0.000000, +0.752702×3, +4.230339</code> — the explicit zero is the radical).</p>
-<p>So <strong>the only class-A item left is the Rust side</strong>, <code>qou-m7py</code>.</p>
+<p>So <strong>the only class-A item left is the Rust side</strong>, <a href="../qou-m7py/"><code>qou-m7py</code></a>.</p>
 <h3>Done-when #1 (<code>markov_convention</code> provenance) — 1.3 %, and the field is UNVOCABULARIED</h3>
 <p>The bean's figure was <em>"only 10 of 64 changed witnesses declare a
 <code>markov_convention</code> field"</em>. Corpus-wide it is far worse, and there is a second
@@ -1370,7 +1370,7 @@ quote — compared the stamp character-for-character:</p>
 carrying the <em>excised</em> convention, on the headline dashboard. It has never
 fired wrongly only because the cache it reads carries the bare <code>"C"</code>, which the
 old check got right — <strong>zero wrong verdicts is not a sound check</strong> (taxonomy row
-34). The moment <code>qou-cds1</code> lands and that cache is re-stamped with anything
+34). The moment <a href="../qou-cds1/"><code>qou-cds1</code></a> lands and that cache is re-stamped with anything
 longer than one character, the dashboard calls the ruled result convention C.</p>
 <p>Fixed with <code>_normalise_markov_convention</code> + <code>MARKOV_CONVENTION_SPELLINGS</code> as
 fixtures (all 23 measured spellings, 0 FAIL). Deliberately conservative: an
@@ -1395,14 +1395,14 @@ axis.</p>
 <p>So #3 is not work on the C→D axis at all. Whether these should be produced by
 the Rust CLI is a real question; it is not this bean's.</p>
 <h3>Where that leaves "complete"</h3>
-<p>Of the three boxes: <strong>#2 is 2/3 done</strong> (only <code>qou-m7py</code> left), <strong>#3 is void on
+<p>Of the three boxes: <strong>#2 is 2/3 done</strong> (only <a href="../qou-m7py/"><code>qou-m7py</code></a> left), <strong>#3 is void on
 this axis</strong>, and <strong>#1 is the real remainder</strong> — and it is now a <em>vocabulary</em>
 problem rather than a coverage one. Coverage without a controlled vocabulary
 buys nothing, since the only consumer that reads the field could not parse 10
-of 11 D-spellings. Staying <code>todo</code> on #1 and #2; <code>qou-ng7j</code> carries the
+of 11 D-spellings. Staying <code>todo</code> on #1 and #2; <a href="../qou-ng7j/"><code>qou-ng7j</code></a> carries the
 vocabulary half.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8280, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8280">#8280</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

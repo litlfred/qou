@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T16:24:39Z">2026-09-13 16:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:28:11Z">2026-11-24 11:28 UTC</time></td></tr>
     </tbody></table>
@@ -1332,9 +1332,9 @@ gain nothing from it.</p>
  112  jet-tower-delta-max
  102  sweeps/low-isotope-binding-sweep
 </code></pre>
-<h2>A CANDIDATE mechanism for <code>qou-sogb</code>, offered as a lead and not a conclusion</h2>
+<h2>A CANDIDATE mechanism for <a href="../qou-sogb/"><code>qou-sogb</code></a>, offered as a lead and not a conclusion</h2>
 <p><code>r5-full-canonical-knot-solver</code> is the <strong>largest</strong> entry in the hazard set, and
-it is the subject of <code>qou-sogb</code>: byte-identical producer, <code>scriptHash</code> matching,
+it is the subject of <a href="../qou-sogb/"><code>qou-sogb</code></a>: byte-identical producer, <code>scriptHash</code> matching,
 and <strong>733 of 1448 fields move on re-run</strong> — including <code>rank_in_full_search</code>
 990 → 1013 and the LP's active channel set. That bean explicitly records the
 cause as <strong>not established</strong>, with both the environment and six first-party cone
@@ -1342,7 +1342,7 @@ modules having moved.</p>
 <p>This gives a third, specific, testable candidate: a constant in <code>r5</code>'s cone
 became <code>mpf</code> while <code>r5</code> never raises <code>mp.dps</code>, so its arithmetic moved from
 float64 to <strong>15-dps mpf</strong> — a change in both type and precision, at every use.</p>
-<p><strong>I have not tested it</strong>, and it should not be written into <code>qou-sogb</code> as the
+<p><strong>I have not tested it</strong>, and it should not be written into <a href="../qou-sogb/"><code>qou-sogb</code></a> as the
 answer. The discriminator is cheap: add <code>set_compute_dps()</code> to <code>r5</code>, re-run, and
 see whether the 733 moves shrink toward the value the committed witness holds. If
 they do, the cause is this; if they do not, this is ruled out and the bean's two
@@ -1389,13 +1389,13 @@ unexplained witness movement currently on the books.</p>
 <hr>
 <h2>🛑 THE <code>r5</code> LEAD IS RULED OUT — tested the same hour, and it was mine</h2>
 <p>The section above offers the missing <code>set_compute_dps()</code> as a candidate
-mechanism for <code>qou-sogb</code>'s 733 moving fields in
+mechanism for <a href="../qou-sogb/"><code>qou-sogb</code></a>'s 733 moving fields in
 <code>r5-full-canonical-knot-solver</code>, and says the discriminator is cheap. It was:
 <strong>11 seconds</strong>. It is also <strong>negative</strong>, and the candidate is withdrawn.</p>
 <p><strong>Reproduced first.</strong> Committed witness vs an unmodified re-run: <strong>707</strong>
-substantive diffs (<code>qou-sogb</code> recorded 733 — same phenomenon; I did not chase
+substantive diffs (<a href="../qou-sogb/"><code>qou-sogb</code></a> recorded 733 — same phenomenon; I did not chase
 the 26, which could be main having moved or a different ephemeral mask).
-<code>scriptHash</code> matches at <code>667a84ec1d91</code> both sides, as that bean says.</p>
+<code>scriptHash</code> matches at <a href="https://github.com/litlfred/qou/commit/667a84ec1d91"><code>667a84ec1d91</code></a> both sides, as that bean says.</p>
 <p><strong>The mechanism is visible in the diff, and it is not precision.</strong> The
 <strong>winner changes</strong>:</p>
 <pre><code>/data/per_atom_results[0]/winner/L           4 -> 6
@@ -1414,7 +1414,7 @@ winner L: 6 -> 6          &#x3C;-- UNCHANGED
 selection is not fragile at this precision and the missing <code>set_compute_dps</code>
 is <strong>not</strong> what changed <code>r5</code>'s answer.</p>
 <p>Producer restored byte-identical; every witness the run touched reverted.</p>
-<p><strong>What this means for <code>qou-sogb</code>:</strong> its two existing candidates — environment
+<p><strong>What this means for <a href="../qou-sogb/"><code>qou-sogb</code></a>:</strong> its two existing candidates — environment
 drift and import-cone drift — stand, and one specific sub-candidate is now
 excluded. That is a narrowing, not an answer, and it should be recorded there
 as such rather than as progress toward a cause.</p>
@@ -1429,22 +1429,22 @@ turned out to be: I found a pattern, offered it as a lead, tested it, and it was
 wrong. The pattern is still real for <code>per_atom_rho_deviation</code>; it is not a
 general explanation.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-9nnz</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-9nnz/"><code>qou-9nnz</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-14: "beans(qou-ke35, qou-sogb): the constant modules' mpf migration is half done — and my r5 lead from it is ruled out, teste"). The work may be partly or fully done. Read the bean before you close it.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8357">#8357</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-14: "beans(<a href="./">qou-ke35</a>, <a href="../qou-sogb/">qou-sogb</a>): the constant modules' mpf migration is half done — and my r5 lead from it is ruled out, teste"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
 <li><strong>Landed on <code>origin/main</code>:</strong>
 <ol>
-<li><code>computations/never_raises_dps_audit.py --strict</code> (<code>ca6b5d6dd94</code>) is wired as a blocking ratchet in <code>scripts/precision-gates.sh:74</code> to block any new consumer importing <code>mpf</code> constants without <code>set_compute_dps()</code>.</li>
-<li><code>computations/per_atom_rho_deviation.py</code> now calls <code>set_compute_dps()</code>.</li>
-<li><code>computations/substrate/codata_constants.py</code> has <code>0</code> top-level float assignments (<code>11</code> <code>mpf</code>), and <code>q_parameter.py</code>/<code>hecke_core.py</code> have <code>0</code> top-level float assignments.</li>
+<li><code>computations/never_raises_dps_audit.py --strict</code> (<a href="https://github.com/litlfred/qou/commit/ca6b5d6dd94"><code>ca6b5d6dd94</code></a>) is wired as a blocking ratchet in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L74"><code>scripts/precision-gates.sh:74</code></a> to block any new consumer importing <code>mpf</code> constants without <code>set_compute_dps()</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/per_atom_rho_deviation.py"><code>computations/per_atom_rho_deviation.py</code></a> now calls <code>set_compute_dps()</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/codata_constants.py"><code>computations/substrate/codata_constants.py</code></a> has <code>0</code> top-level float assignments (<code>11</code> <code>mpf</code>), and <code>q_parameter.py</code>/<code>hecke_core.py</code> have <code>0</code> top-level float assignments.</li>
 </ol>
 </li>
-<li><strong>Surviving open sub-problem:</strong> <code>computations/substrate/experimental_constants.py</code> (and <code>qou-mass/src/qou_mass/_internal/experimental_constants.py</code>) still carries <code>72</code> top-level <code>float</code> assignments, and the baselined <code>never_raises_dps_audit.py</code> consumer backlog remains to be drained.</li>
+<li><strong>Surviving open sub-problem:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/experimental_constants.py"><code>computations/substrate/experimental_constants.py</code></a> (and <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/experimental_constants.py"><code>qou-mass/src/qou_mass/_internal/experimental_constants.py</code></a>) still carries <code>72</code> top-level <code>float</code> assignments, and the baselined <code>never_raises_dps_audit.py</code> consumer backlog remains to be drained.</li>
 </ul>
-<p>Closed post-merge: landed on origin/main in PR #9293 (3919ec27381).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9293">PR #9293</a> (3919ec27381).</p>
 
 
 </section>

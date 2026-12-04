@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <code>qou-b1je</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <a href="../qou-b1je/"><code>qou-b1je</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <code>qou-b1je</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-b1je/">EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard</a> <a href="../qou-b1je/"><code>qou-b1je</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T20:48:51Z">2026-08-07 20:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T12:00:00Z">2026-11-15 12:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Resolves the qou-2yrn audit finding. (1) Removed axiom conj_qou_p_neq_np_faithful + the global instance -> qou_implies_p_neq_np_at_chi is now genuinely conditional (visible [QouPNeqNp ..] hypothesis, no axiom in #print axioms). (2) Replaced opaque PNeqNPInQOU with def PNeqNPInQOU (decisionCost) := not FamilyPolyBounded decisionCost -- concrete, falsifiable, wired to CountingModuliGrade; threaded decisionCost through JetHorizonTransfer + ComplexityDictionary. The counting->decision transfer stays the open conjecture (QouPNeqNp.faithful, no instance). PR #4687.</p>
+<p>Resolves the <a href="../qou-2yrn/">qou-2yrn</a> audit finding. (1) Removed axiom conj_qou_p_neq_np_faithful + the global instance -> qou_implies_p_neq_np_at_chi is now genuinely conditional (visible [QouPNeqNp ..] hypothesis, no axiom in #print axioms). (2) Replaced opaque PNeqNPInQOU with def PNeqNPInQOU (decisionCost) := not FamilyPolyBounded decisionCost -- concrete, falsifiable, wired to CountingModuliGrade; threaded decisionCost through JetHorizonTransfer + ComplexityDictionary. The counting->decision transfer stays the open conjecture (QouPNeqNp.faithful, no instance). <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Closed 2026-11-15 (E7 triage)</h2>
-<p>Checked against <code>main</code>: PR #4687 merged 2026-08-08. <code>QOU/Information/QouPNeqNp.lean</code> defines <code>PNeqNPInQOU := ¬ FamilyPolyBounded decisionCost</code> (line 57) and carries no <code>axiom</code> and no <code>QouPNeqNp</code> instance. That is the work this task names. The conjecture itself (the <code>faithful</code> transfer) is still open and is tracked by <code>cj2b6</code>, which stays open per §13a.</p>
+<p>Checked against <code>main</code>: <a href="https://github.com/litlfred/qou/pull/4687">PR #4687</a> merged 2026-08-08. <code>QOU/Information/QouPNeqNp.lean</code> defines <code>PNeqNPInQOU := ¬ FamilyPolyBounded decisionCost</code> (line 57) and carries no <code>axiom</code> and no <code>QouPNeqNp</code> instance. That is the work this task names. The conjecture itself (the <code>faithful</code> transfer) is still open and is tracked by <a href="../cj2b6/"><code>cj2b6</code></a>, which stays open per §13a.</p>
 
 
 </section>

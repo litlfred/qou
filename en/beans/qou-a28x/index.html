@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T03:43:44Z">2026-08-10 03:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:41Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1291,7 +1291,7 @@ fraction of the corpus and would bury the tuning diff in generated JSON.</li>
   externally-attributed  12 blocks, 22 literals
 </code></pre>
 <p>The <code>unsourced-literal</code> count fell 13325 -> 3242 because the atlas
-under-declaration fix landed with #4899; the residual 3163 there are AME
+under-declaration fix landed with <a href="https://github.com/litlfred/qou/issues/4899">#4899</a>; the residual 3163 there are AME
 reference columns and derived B/A ratios.</p>
 <h3>The 190 undeclared blocks are three different jobs</h3>
 <p>New <code>--suggest</code> mode. It indexes every decimal token in every witness
@@ -1335,7 +1335,7 @@ unrelated files. Coverage narrows candidates for a human; it does not decide.</p
 nothing. But its numbers are a <strong>correctly labelled C-vs-D comparison table</strong>
 (headers "convention C (was)" / "convention D (now)", inside a marked
 2026-08-09 convention-change note) — not a defect on the convention axis.</p>
-<p>And the reproducer it names in prose, <code>computations/markov/markov_trace_canonical.py</code>,
+<p>And the reproducer it names in prose, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_trace_canonical.py"><code>computations/markov/markov_trace_canonical.py</code></a>,
 <strong>emits no witness at all</strong> — no <code>WitnessBuilder</code>. So the block cannot declare
 the thing it cites; its values happen to live in <code>alpha-k-jones-markov-h3</code>,
 <code>gram-matrix-dual</code> and others. "Under-declared" and "declarable" are not the
@@ -1458,7 +1458,7 @@ either way (<code>3 × 0.90091828 = 2.70275</code>), so only the quoted intermed
 wrong, which is why nothing downstream ever contradicted it.</p>
 <p>Corrected to <code>0.9009</code>.</p>
 <h3>2. <code>prop:habiro-residue-sum-equivalence</code> — beaned, not fixable here</h3>
-<p>Split out as <strong><code>qou-uabo</code></strong>. Its three values come from a <strong>deprecated</strong>
+<p>Split out as <strong><a href="../qou-uabo/"><code>qou-uabo</code></a></strong>. Its three values come from a <strong>deprecated</strong>
 producer; the "cross-pipeline witness" the prose cites does not exist; and the
 nearest live value is <strong>95x outside the block's own 1e-9 tolerance</strong>. A
 proposition whose whole content is "these two paths agree to machine epsilon"
@@ -1501,7 +1501,7 @@ the decimal:</p>
 <li>the witness is named after the block;</li>
 <li>the witness's own <code>computation</code> field is <code>meson-em-sinh-closed-form</code>, the
 block's slug;</li>
-<li>the producer <code>computations/meson_em_sinh_closed_form.py</code> exists.</li>
+<li>the producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson_em_sinh_closed_form.py"><code>computations/meson_em_sinh_closed_form.py</code></a> exists.</li>
 </ul>
 <p>Its <code>alpha_em^-1 ~ 137.0359351</code> is the witness's <code>137.03593508992864</code> rounded —
 and the block states this is the framework's <strong>derived</strong> value, <em>"No measured
@@ -1589,12 +1589,12 @@ decimals coincide; nineteen do not. Added <code>STRONG_MATCH_DECIMALS = 10</code
 <p><strong>151 -> 13 -> 2.</strong> The original headline overstated the actionable work by 75x.</p>
 <h3>One declaration landed, and it is proof rather than coincidence</h3>
 <p><code>prf:crystal-isospin-degeneracy</code> now declares
-<code>computations/term7-alpha5-crystal-derivation.witness.json</code>. Its literal
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/term7-alpha5-crystal-derivation.witness.json"><code>computations/term7-alpha5-crystal-derivation.witness.json</code></a>. Its literal
 <code>0.0020612874779541296</code> sits at <strong>both</strong> <code>data.atoms[1].S_crystal_at_q_zero</code> and
 <code>data.atoms[2].S_crystal_at_q_zero</code> — atoms[1] is ³He, atoms[2] is T, the
 isospin mirror pair. Their sharing it to 19 digits <strong>is the degeneracy the block
 proves</strong>, so the witness contains the claim, not merely the number. Producer
-<code>computations/term7_alpha5_crystal_derivation.py</code> exists.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/term7_alpha5_crystal_derivation.py"><code>computations/term7_alpha5_crystal_derivation.py</code></a> exists.</p>
 <p>Corpus: 213 -> 212 failing, <code>no-witness-declared</code> 182 -> 181.</p>
 <p>The second UNIQUE (<code>rem:q-beta-gamma-gamma-canonical-derivation</code> ->
 <code>chi-helium-4-h12-at-q0-50dps-matrix-m</code>, 10dp, exactly at threshold) is <strong>not
@@ -1648,7 +1648,7 @@ scoped as its own bean rather than pursued by tightening this one.</p>
 <p><strong>No further declarations made.</strong> Batch-declaring the WEAK bucket would have
 attached eleven false sources that this axis could never afterwards detect,
 which is the failure mode the whole triage exists to prevent.</p>
-<p>In-progress in Round 98 PR litlfred/qou#8442.</p>
+<p>In-progress in Round 98 PR <a href="https://github.com/litlfred/qou/issues/8442">litlfred/qou#8442</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

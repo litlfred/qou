@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T08:27:45Z">2026-10-10 08:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of <code>qou-nmib</code> on 2026-10-10. <strong>Probably a verify-and-close, not a
+<p>Split out of <a href="../qou-nmib/"><code>qou-nmib</code></a> on 2026-10-10. <strong>Probably a verify-and-close, not a
 formalisation</strong> — read the two files below before writing any Lean.</p>
-<p><code>qou-nmib</code> asked, in one title, for "H3 Delta baryon map <strong>and</strong> Wigner SU(2)
+<p><a href="../qou-nmib/"><code>qou-nmib</code></a> asked, in one title, for "H3 Delta baryon map <strong>and</strong> Wigner SU(2)
 gap resolution". The second half appears already carried. Two substantive
 sorry-free Lean files exist on the live tree, neither a stub:</p>
-<p><strong>1. <code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code></strong>
+<p><strong>1. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean"><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code></a></strong>
 The D11 carrier for <code>conj:wigner-su4-from-spin-isospin</code> — <code>SU(4) = SU(2)_S × SU(2)_I</code> as the combined classical limit of the spin <code>SO(3)</code> fibre action (D10)
 and the canonical isospin <code>ℤ/2</code> swap (D9).</p>
 <ul>
@@ -1257,7 +1257,7 @@ reading a carrier that asserted nothing while the one asserting something had no
 reader.</p>
 <h2>What this bean actually needs</h2>
 <ol>
-<li><strong>State what "the gap" was.</strong> <code>qou-nmib</code> never said; its title is the only
+<li><strong>State what "the gap" was.</strong> <a href="../qou-nmib/"><code>qou-nmib</code></a> never said; its title is the only
 record. Candidates: the <code>SU(2)_S × SU(2)_I</code> factorisation itself, the
 <code>su4_inactive_of_le_four</code> vacuity window (<code>n ≤ 4</code>), or the occupancy weight.
 Corpus-grep <code>conj:wigner-su4-from-spin-isospin</code>'s consumers first.</li>
@@ -1275,13 +1275,13 @@ against the two files"). Both steps done. The answer to the title's question is
 <h3>Step 1 — what "the gap" is, and the title's phrase is not the corpus's</h3>
 <p><strong>The phrase "SU(2) gap" occurs in exactly two places in the repo: this bean,
 and one migration mapping TSV.</strong> It is not corpus vocabulary; it came from
-<code>qou-nmib</code>'s title. What the corpus names is the <strong>SU(2) → SO(3) architectural
-gap</strong> — <code>docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md</code>,
+<a href="../qou-nmib/"><code>qou-nmib</code></a>'s title. What the corpus names is the <strong>SU(2) → SO(3) architectural
+gap</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md"><code>docs/audits/2026-05-24-h4-coefficient-source-trace-and-so3-gap.md</code></a>,
 whose own title carries it, triggered by the author's observation <em>"there was
 supposed to be h⁴ terms … but related to full SO(3) action. SU(2) picked up
 quadratic terms."</em></p>
 <p>In the duality tracker it is <strong>D10</strong> (spin <code>SU(2)_S</code>), whose row reads
-<code>⏳ scaffold</code> with <em>"full SO(3) gap flagged in …"</em>. So <code>qou-nmib</code> compressed
+<code>⏳ scaffold</code> with <em>"full SO(3) gap flagged in …"</em>. So <a href="../qou-nmib/"><code>qou-nmib</code></a> compressed
 "Wigner SU(4) = SU(2)_S × SU(2)_I" (D11) and "the SO(3) gap" (D10) into one
 phrase.</p>
 <h3>Step 2 — the two files are D11, so they CANNOT carry it</h3>
@@ -1291,7 +1291,7 @@ phrase.</p>
 a gap does not close it, and this one is honest about its state — the class has
 <strong>no instance</strong>, which is the correct open representation.</p>
 <h3>The gap is OPEN, and its original mechanism is REFUTED</h3>
-<p><code>docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md</code> supersedes the 2026-05-24
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md"><code>docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md</code></a> supersedes the 2026-05-24
 doc (which now opens with a correction banner pointing at it). Its VERDICT,
 quoted because it is the live state:</p>
 <blockquote>
@@ -1305,7 +1305,7 @@ This is a CLEAN NEGATIVE.</p>
 <p>Per-correspondence: <strong>SO(3)/h⁴ OPEN</strong>, <strong>SU(2)/spin PARTIALLY DERIVED</strong>,
 <strong>U(1)/hypercharge OPEN</strong>.</p>
 <h3>🛑 NEW FINDING — the Lean that audit calls "DERIVED, sorry-free" does not derive the falsification</h3>
-<p><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean"><code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/S5SO3FiberAction.lean</code></a>
 — 885 lines, 37 theorems, <strong>sorry-free</strong> (its only <code>sorry</code> match is a docstring
 heading). Measured:</p>
 <ul>
@@ -1321,8 +1321,8 @@ first read suggests: <code>s3rot_branching_dim_check</code> constrains
 <code>s3RotBranchingMult</code> at every <code>ℓ ≤ 4</code> to satisfy
 <code>Σ_μ mult(μ) · dim(μ) = 2ℓ+1</code>, <code>s5_to_s3_restriction_dim_consistent</code> does the
 same for the S₅→S₃ table, both guard <code>List.zipWith</code> against silent truncation
-(citing #2431), and a sibling script
-<code>scripts/s5so3_branching_backbone_verify.py</code> cross-checks embedding-independence.
+(citing <a href="https://github.com/litlfred/qou/issues/2431">#2431</a>), and a sibling script
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/scripts/s5so3_branching_backbone_verify.py"><code>scripts/s5so3_branching_backbone_verify.py</code></a> cross-checks embedding-independence.
 <strong>My first reading was "it derives nothing", and that was too strong.</strong></p>
 <p><strong>The correct, narrower claim: the guards constrain the tables but do not PIN
 them, and the falsification lives in exactly the unpinned coordinate.</strong> With
@@ -1403,7 +1403,7 @@ falsifiable about the domain, it is not a theorem."</em></p>
 "sorry-free ≠ derived" one: the Lean restates them rather than establishing
 them, so citing this file as having <em>derived</em> the falsification over-states it.
 <strong>This is the second instance of that class in one session</strong> — the first was
-<code>λ_C</code> / <code>a_asym</code> on <code>qou-opjb</code>, where the only two theorems are <code>unfold; ring</code>
+<code>λ_C</code> / <code>a_asym</code> on <a href="../qou-opjb/"><code>qou-opjb</code></a>, where the only two theorems are <code>unfold; ring</code>
 identities over <code>noncomputable def</code>s.</p>
 <p><strong>Minor correction of the audit</strong>: its Lean section says the facts were added
 <em>"with <code>native_decide</code> / explicit data"</em>. There is <strong>zero</strong> <code>native_decide</code> in
@@ -1411,7 +1411,7 @@ the file. So the anti-laundering concern item 6 raises about that tactic does no
 arise here.</p>
 <h3>Two stale pointers, found en route</h3>
 <ul>
-<li><code>docs/duality-tracker.md:40</code> links D11 at
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/duality-tracker.md#L40"><code>docs/duality-tracker.md:40</code></a> links D11 at
 <code>folio/quantum-observable-universe/braids-and-knots/wigner-su4-from-spin-isospin.md</code>.
 <strong>That file does not exist</strong>; the block is under <code>nuclear-interactions/</code>.</li>
 <li>The 2026-06-01 audit's Lean section cites
@@ -1426,15 +1426,15 @@ is D10 — a derived map from the 5-strand <code>A₅ ⊂ S₅</code> fibre data
 <code>S₃/H₃</code> Borromean trace — which the 2026-06-01 audit reports as not derivable
 from the current structure. <strong>Do not pick this up expecting a repair</strong>, and do
 not cite <code>S5SO3FiberAction.lean</code> as having derived the falsification.</p>
-<h2>Progress Checklist (Round 56 — PR #8192)</h2>
+<h2>Progress Checklist (Round 56 — <a href="https://github.com/litlfred/qou/pull/8192">PR #8192</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Non-vacuous Lean 4 formalization in <code>QOU.Eightfold.CPBarParityLevel3ChannelAndWignerS3Pinning</code> (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit findings)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> probe <code>computations/probes/cp_bar_parity_level3_channel_and_wigner_s3_pinning_probe.py</code> and stamped witness <code>computations/probes/cp-bar-parity-level3-channel-and-wigner-s3-pinning.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: d2a06f0c494a</code>, <code>scriptCommitSha: c0214e17e49e615dc65e266a92be3d79589d2874</code>)</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <code>litlfred/qou#8192</code> (<code>82fe2aa092fb7be41555f2084a2891bcea71c295</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Opened PR <a href="https://github.com/litlfred/qou/issues/8192"><code>litlfred/qou#8192</code></a> (<a href="https://github.com/litlfred/qou/commit/82fe2aa092fb7be41555f2084a2891bcea71c295"><code>82fe2aa092fb7be41555f2084a2891bcea71c295</code></a>)</li>
 <li class="task-list-item"><input type="checkbox" disabled> Awaiting merge and final closure verification</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8192">#8192</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

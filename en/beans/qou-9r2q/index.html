@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <code>qou-n4nr</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4nr/">Conjectures: volume conjecture and hyperbolic volumes</a> <a href="../qou-n4nr/"><code>qou-n4nr</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T00:36:12Z">2026-08-11 00:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T18:10:00Z">2026-11-15 18:10 UTC</time></td></tr>
     </tbody></table>
@@ -1222,10 +1222,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>RE-SCOPED 2026-08-19 -- QOU/MathlibExt/GaussianShearIntegral.lean already
 mentions erfc.  Read it before building erfc infra.  Audit:
-docs/audits/2026-08-19-qou-shrp-duplicated-corpus-euler-maclaurin.md</p>
+docs/audits/2026-08-19-<a href="../qou-shrp/">qou-shrp</a>-duplicated-corpus-euler-maclaurin.md</p>
 <p>RE-SCOPED AGAIN 2026-08-19, and this time the news is good: BOTH halves of this
 brick are already answered on main, by the one-loop arc (qou-vdvS / qou-vdvE /
-qou-mlgp (D)) that this epic never referenced.</p>
+<a href="../qou-mlgp/">qou-mlgp</a> (D)) that this epic never referenced.</p>
 <ol>
 <li>
 <p>"erfc infra" -- OBVIATED, not merely available.  The erfc factors are an
@@ -1252,18 +1252,18 @@ theorem needs Vol, D and E != 0 and that all three survive the corrections.</p>
 </ol>
 <p>WHAT IS STILL NOT SUPPLIED (do not overclaim): the UNIFORM ERROR CONTROL that
 licenses replacing the sum by that integral -- vdV Lemma 2a/2b, i.e. bean
-qou-vy77 (L4-2) -- and the assembly of the two into WhiteheadLinkLowerRate.
+<a href="../qou-vy77/">qou-vy77</a> (L4-2) -- and the assembly of the two into WhiteheadLinkLowerRate.
 The value of the limit integral is in hand; the sum-to-integral step is not.</p>
 <p>So this brick becomes: CITE integral_vdv_step4, do not build erfc infra.
 Ledger: docs/coordination/whitehead-link-volume-conjecture-join.md</p>
 <h2>2026-11-15 — update (branch <code>claude/volume-dilog-bricks-2026-11-15</code>)</h2>
-<p>The Fresnel/erfc non-cancellation is now covered by <code>half_sqrt_le_norm_tsum_whiteheadGauss</code> (‖Σ_ℤ G‖ ≥ √N/2, N≥16) in <code>WhiteheadLemma4Reduction.lean</code>, sorry-free. Instance VdVWhiteheadLemma4 now waits only on <code>WhiteheadOuterGaussianModel</code> (see qou-u1b5).</p>
+<p>The Fresnel/erfc non-cancellation is now covered by <code>half_sqrt_le_norm_tsum_whiteheadGauss</code> (‖Σ_ℤ G‖ ≥ √N/2, N≥16) in <code>WhiteheadLemma4Reduction.lean</code>, sorry-free. Instance VdVWhiteheadLemma4 now waits only on <code>WhiteheadOuterGaussianModel</code> (see <a href="../qou-u1b5/">qou-u1b5</a>).</p>
 <h2>2026-11-15 — completed (owner tap "Close all four")</h2>
 <p>The Whitehead link volume conjecture is proved unconditionally in Lean:
 <code>QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture</code>
 (<code>QOU/Knot/WhiteheadVolumeConjectureUnconditional.lean</code>), via
 <code>instance vdVWhiteheadLemma4_holds</code> and <code>instance whiteheadInnerGaussianModel</code>
-(<code>QOU/Knot/WhiteheadInnerGaussianProof.lean</code>). Commit d67ea11bef, PR #7913.
+(<code>QOU/Knot/WhiteheadInnerGaussianProof.lean</code>). Commit d67ea11bef, <a href="https://github.com/litlfred/qou/pull/7913">PR #7913</a>.
 <code>#print axioms</code>: propext, Classical.choice, Quot.sound only. Scope: J_N(W) is
 van der Veen's Lemma 1 sum formula (cited). Deriving that formula is now open
 work, tracked separately (owner asked 2026-11-15T18:09Z).</p>

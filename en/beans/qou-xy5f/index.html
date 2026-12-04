@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T09:13:33Z">2026-08-10 09:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Blocked on qou-eea0 pass 2; closes with it.</p>
+<p>Blocked on <a href="../qou-eea0/">qou-eea0</a> pass 2; closes with it.</p>
 <p><code>canonical_ordering_dof_probe.py</code> Part 6 asserts <code>closed_form_matches_full_trace</code>.
-It passes 22/22 on main and fails 1/22 on #4899, deliberately.</p>
+It passes 22/22 on main and fails 1/22 on <a href="https://github.com/litlfred/qou/issues/4899">#4899</a>, deliberately.</p>
 <p>Part 6 checks <code>interface_factors()</code> against eight decimals hardcoded from two
 independent full-trace pipelines. The closed form migrated to
 z = q^3/(q^2+1) with the rest of the producer layer; the eight readings did not.</p>
@@ -1244,14 +1244,14 @@ this arc exists to unpick.</p>
 <p><strong>To close:</strong> after pass 2 regenerates the H_3A / He-3 witnesses, retake the
 eight readings from them and replace the literals. The assertion should go
 green on its own; if it does not, the disagreement is real and is a finding.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8264)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8264">PR #8264</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<code>248efc097170676991e07dd557f09bee0827f2bc</code>), PR: <code>litlfred/qou#8264</code></li>
+<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<a href="https://github.com/litlfred/qou/commit/248efc097170676991e07dd557f09bee0827f2bc"><code>248efc097170676991e07dd557f09bee0827f2bc</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8264"><code>litlfred/qou#8264</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityIsospinSplitBppConfoundSingletTensorInvarianceDeltaFourValuesAndOrderingDofShift.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/bar_parity_isospin_split_bpp_confound_singlet_tensor_invariance_delta_four_values_and_ordering_dof_shift_probe.py</code> -> <code>computations/probes/bar-parity-isospin-split-bpp-confound-singlet-tensor-invariance-delta-four-values-and-ordering-dof-shift.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: e7d87b167c3f</code>, <code>scriptCommitSha: 7d111fc9111a5ac911879c633afd63652e0f6384</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8264, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8264">#8264</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

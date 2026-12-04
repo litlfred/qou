@@ -1216,10 +1216,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner decision 2026-08-25: <strong>warn on commit</strong>; the push-side block was offered
-and declined. Implemented as <code>scripts/precommit-precision-warn.sh</code>, a
+and declined. Implemented as <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a>, a
 <code>PreToolUse</code> hook on <code>Bash</code> in <code>.claude/settings.json</code>.</p>
 <h2>The gap</h2>
-<p><code>scripts/precision-gates.sh</code> is documented as THE gate — CI is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is documented as THE gate — CI is
 <code>workflow_dispatch</code>-only under the 2026-06-30 Actions-billing directive,
 reaffirmed by the owner on 2026-08-09 with the failure cost on the table, and
 AGENTS.md says not to re-propose the trigger without a new reason. I had no new
@@ -1263,7 +1263,7 @@ real offender with its field count, exits 0.</p>
 <p>It covers ONE gate on the commit path. It does not replace the preflight, does
 not run the advisory gates, and — being warn-only — can be ignored. It raises
 the odds a dirty witness is noticed before it lands; it does not guarantee it.
-The revolving door <code>qou-mnrd</code> documented is narrowed, not closed.</p>
+The revolving door <a href="../qou-mnrd/"><code>qou-mnrd</code></a> documented is narrowed, not closed.</p>
 
 
 </section>

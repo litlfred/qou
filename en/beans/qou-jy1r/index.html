@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <code>qou-uwyf</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <a href="../qou-uwyf/"><code>qou-uwyf</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <code>qou-uwyf</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-uwyf/">Lean audit snapshot gaps (2026-11-21 regeneration)</a> <a href="../qou-uwyf/"><code>qou-uwyf</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-22T10:08:04Z">2026-11-22 10:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T15:11:40Z">2026-11-22 15:11 UTC</time></td></tr>
     </tbody></table>
@@ -1225,18 +1225,18 @@ details.bb-more > .bb-log-list {
 <li>QOU.MassIdentity.exists (prop:mass-identity-exists, mass-endomorphism/mass-identity-exists.lean): [Nonempty R] : Nonempty R.</li>
 <li>QOU.MassIdentity.unique (prop:mass-identity-unique): (h : m1 = m2) : ‖m1‖ = ‖m2‖. The block claims that scaling the Frobenius pairing by c scales the mass by |c|.</li>
 <li>QOU.CategoricalAction.unique (prop:categorical-action-unique): (h1 : S1 = act Φ swap) (h2 : S2 = act Φ swap) : S1 = S2. The block claims any 1→1 factoring as ev∘(id⊗Φ)∘coev equals tr Φ.
-Not in any vacuity audit on main (qou-qc6s and qou-puwe cover def:mass-identity, not these). The disposition is per block (prove the block's claim, state it with a cited sorry, or demote), so it is the owner's call per AGENTS.md. Nothing has been edited.</li>
+Not in any vacuity audit on main (<a href="../qou-qc6s/">qou-qc6s</a> and <a href="../qou-puwe/">qou-puwe</a> cover def:mass-identity, not these). The disposition is per block (prove the block's claim, state it with a cited sorry, or demote), so it is the owner's call per AGENTS.md. Nothing has been edited.</li>
 </ul>
-<h2>2026-11-22 — PR #9005</h2>
+<h2>2026-11-22 — <a href="https://github.com/litlfred/qou/pull/9005">PR #9005</a></h2>
 <p>MassIdentity.unique restated as the scaling law t1 = c<em>t2 -> ||t1|| = ||c||</em>||t2|| (NormedDivisionRing, norm_mul); lean -DautoImplicit=false exit 0, standard axioms only. New self-assuming audit rules catch the other two: rule 5 instance-is-conclusion (MassIdentity.exists) and rule 6 rewrite-by-own-hypotheses (CategoricalAction.unique, among 24 candidates). OPEN: both hold by definition; whether to demote their blocks to remarks is an owner decision (asked 2026-11-22). Keep this bean open until decided.</p>
-<h2>2026-11-22 — resolved by owner cards, PR #9005</h2>
+<h2>2026-11-22 — resolved by owner cards, <a href="https://github.com/litlfred/qou/pull/9005">PR #9005</a></h2>
 <ul>
 <li>MassIdentity.exists: block demoted to rem:mass-identity-exists (card 'Demote both to remarks'); the Lean sibling and the proof block are removed.</li>
 <li>CategoricalAction.unique: restated as independence of the choice of right dual (card 'Upgrade unique, demote exists'); sorry-free, standard axioms.</li>
 <li>MassIdentity.unique: scaling law (earlier commit).
-All three are done on the branch; complete this bean when #9005 merges.</li>
+All three are done on the branch; complete this bean when <a href="https://github.com/litlfred/qou/issues/9005">#9005</a> merges.</li>
 </ul>
-<p>2026-11-22: done in PR #9005 (merged rebase, f2f943a4935). MassIdentity.exists demoted to rem:mass-identity-exists (owner card). MassIdentity.unique now proves t1=c*t2 -> |t1|=|c||t2|. CategoricalAction.unique now proves independence of the choice of right dual (transport via rightDualIso), sorry-free, axioms propext/Classical.choice/Quot.sound. QA: self-assuming audit rules 5 and 6.</p>
+<p>2026-11-22: done in <a href="https://github.com/litlfred/qou/pull/9005">PR #9005</a> (merged rebase, f2f943a4935). MassIdentity.exists demoted to rem:mass-identity-exists (owner card). MassIdentity.unique now proves t1=c*t2 -> |t1|=|c||t2|. CategoricalAction.unique now proves independence of the choice of right dual (transport via rightDualIso), sorry-free, axioms propext/Classical.choice/Quot.sound. QA: self-assuming audit rules 5 and 6.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T09:19:22Z">2026-08-26 09:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T19:19:32Z">2026-11-28 19:19 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while wiring qou-3xk6. <code>computations/hecke/hecke_characters.py</code> changed, so
-its <code>script-qa</code> sidecar went hash-stale (<code>2acdad5c6887</code> -> <code>834fe83b2cdc</code>) and
+<p>Found while wiring <a href="../qou-3xk6/">qou-3xk6</a>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_characters.py"><code>computations/hecke/hecke_characters.py</code></a> changed, so
+its <code>script-qa</code> sidecar went hash-stale (<a href="https://github.com/litlfred/qou/commit/2acdad5c6887"><code>2acdad5c6887</code></a> -> <a href="https://github.com/litlfred/qou/commit/834fe83b2cdc"><code>834fe83b2cdc</code></a>) and
 the QA-is-agent-owned rule says refresh it before commit. It cannot be
 refreshed: the sweeper audits nothing in this repo.</p>
 <pre><code>folio-assistant/content/pipeline/script-walker.ts
@@ -1245,7 +1245,7 @@ missing path would not help.</p>
 findings: 0 critical, 0 major, 0 minor
 </code></pre>
 <p>which is indistinguishable from a clean sweep of everything. Same shape as the
-R9 trap recorded on PR #5815: a lost assertion that still reads green. Tried
+R9 trap recorded on <a href="https://github.com/litlfred/qou/pull/5815">PR #5815</a>: a lost assertion that still reads green. Tried
 <code>script-sweep.ts &#x3C;path></code>, and <code>--filter hecke_characters</code>; all three report 0.</p>
 <h2>Blast radius, measured</h2>
 <pre><code>computations/**/script-qa/   18 dirs, 1798 sidecars
@@ -1265,7 +1265,7 @@ qou branch. Worth pairing with a guard that makes a 0-target sweep LOUD rather
 than green.</p>
 <p>Do NOT hand-edit sidecars to clear the staleness. Writing verdicts no checker
 produced is exactly the laundering AGENTS.md forbids.</p>
-<h2>FIXED 2026-08-26 — litlfred/folio-assistant#136</h2>
+<h2>FIXED 2026-08-26 — <a href="https://github.com/litlfred/folio-assistant/issues/136">litlfred/folio-assistant#136</a></h2>
 <p>0 -> 3814 scripts audited on qou, and 3814 is exactly
 <code>find computations -name '*.py' | wc -l</code>.</p>
 <h2>MY ROOT CAUSE ABOVE WAS WRONG — TWICE, IN OPPOSITE DIRECTIONS</h2>
@@ -1305,10 +1305,10 @@ content-repo work. Nothing was written (every run used --dry-run). 568 of 3814
 are under <code>_deprecated/</code> and the top-15 output cap means the full severity
 split is UNMEASURED; do not quote a breakdown off that sample.</p>
 <ul>
-<li><strong>Round 96 PR (<code>litlfred/qou#8510</code>)</strong>: Formalized <code>ScriptSweeperRootDiscrepancyLedger</code>, <code>canonicalScriptSweeperRootDiscrepancyLedger</code>, <code>script_sweeper_two_square_composition</code>, and <code>round_ninety_six_joint_certificate</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>).</li>
+<li><strong>Round 96 PR (<a href="https://github.com/litlfred/qou/issues/8510"><code>litlfred/qou#8510</code></a>)</strong>: Formalized <code>ScriptSweeperRootDiscrepancyLedger</code>, <code>canonicalScriptSweeperRootDiscrepancyLedger</code>, <code>script_sweeper_two_square_composition</code>, and <code>round_ninety_six_joint_certificate</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8510">#8510</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-28T19:00Z — claimed (Stability drain, session <a href="https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR">https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR</a>)</h2>
 <h2>2026-11-28 — already fixed at the current platform pin (session_01Qmmkt91SEt3Ws59KCeuxmR)</h2>
 <p>cat-harness-tools/pipeline/script-walker.ts:77 has SCRIPT_ROOTS=[{dir:'computations'}] resolved against findContentRepoRoot() (folio-assistant#136). script-sweep.ts --dry-run --filter '^computations/hecke/' audits 44 scripts = find computations/hecke -name '*.py'. A zero-target sweep now exits 1. Full unfiltered sweep did not finish in 500 s.</p>

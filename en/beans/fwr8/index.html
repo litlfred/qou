@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <code>fwr6</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <a href="../fwr6/"><code>fwr6</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <code>fwr6</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../fwr6/">forward-ref arc: what is left, and why an agent should not decide it</a> <a href="../fwr6/"><code>fwr6</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T01:50:00Z">2026-08-10 01:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T01:50:00Z">2026-08-10 01:50 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>folio-assistant #99 fixed a manifest parser that hid <strong>45 of 3498 blocks</strong> from
+<p>folio-assistant <a href="https://github.com/litlfred/qou/issues/99">#99</a> fixed a manifest parser that hid <strong>45 of 3498 blocks</strong> from
 <code>loadChapterGraph</code>: a <code>]</code> inside a comment truncated the <code>blocks: [...]</code> array,
 and every block below it lost its position. A block with no position reads as
 "not listed" and returns <code>pass</code>, and edges pointing at it are skipped — so the
@@ -1242,7 +1242,7 @@ most of them.</li>
 <li><strong>Re-check the chapters where a slug-in-a-comment shifted positions</strong> —
 <code>knots-particles-confinement</code> and <code>nuclear-interactions</code> each counted one
 phantom entry, so every distance measured in them was off by one.</li>
-<li><strong>Correct the arc's headline figures</strong> in <code>fwr1</code>-<code>fwr6</code> rather than leaving
+<li><strong>Correct the arc's headline figures</strong> in <a href="../fwr1/"><code>fwr1</code></a>-<a href="../fwr6/"><code>fwr6</code></a> rather than leaving
 the old numbers standing as if they had been measured.</li>
 </ol>
 <p>The adjudications, reviews and moves from that arc are unaffected — they turned
@@ -1251,7 +1251,7 @@ on reading, not on the count. Only the numbers move.</p>
 <p><strong>Outcome: the arc's headline is 274 -> 195. The start was right; the end was
 understated by 3.</strong></p>
 <p>Measured both endpoints with the fixed parser, in a worktree at the arc's base
-commit <code>7e45748e82</code>:</p>
+commit <a href="https://github.com/litlfred/qou/commit/7e45748e82"><code>7e45748e82</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1308,7 +1308,7 @@ checked):</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Two of the three are already on the <code>fwr7</code> list.</strong> They were found by an agent
+<p><strong>Two of the three are already on the <a href="../fwr7/"><code>fwr7</code></a> list.</strong> They were found by an agent
 reading the manifest with its own parser while the detangler was blind to them —
 which is a point in favour of the reading passes, not just against the tool.</p>
 <p>Zero forward references are <em>sourced</em> from a previously-invisible block: the 51

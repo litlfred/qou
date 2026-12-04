@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while verifying qou-j320 (the two edits are NOT the cause -- reproduced identically on a stashed clean tree).</p>
+<p>Found while verifying <a href="../qou-j320/">qou-j320</a> (the two edits are NOT the cause -- reproduced identically on a stashed clean tree).</p>
 <p>computations/tr-m-atom-via-transfer.witness.json, as committed on main, carries TWO wrong assertion states:</p>
 <p>assertion[0] trM_atom_deuteron_matches_canonical_branching
 computed 0.3883571225623529, expected 0.388357, tolerance 1e-5, PASSED:TRUE
@@ -1231,7 +1231,7 @@ committed witness / hardcoded expected            = 0.3883571225623529   &#x3C;-
 <p>So the witness records passed:true against a number no current code produces, AND records a live failure that current code passes. It has not been regenerated since the underlying value changed, and its expectation drifted with it.</p>
 <p>SECOND, SMALLER FINDING worth its own look: the two LIVE paths agree only to 1.4e-4 relative (0.5750909 vs 0.5751722). Both are described as lossless 50-dps computations of the same object; they should agree to the 50-dps floor, not the 4th digit. Which is canonical is not decided here.</p>
 <p>NOT FIXED HERE, deliberately: regenerating would commit a visibly-failing assertion, and deciding the right expected value means deciding which path is canonical -- a different domain from the bar-involution work. Reported rather than papered over.</p>
-<p>IMPACT ON qou-e58e / qou-kgsx: NONE for the conclusions. Both live paths agree at ~0.5751 to 1.4e-4, and the delta derivation is a symbolic identity of the transfer path, cross-checked against five independent numeric evaluations of that same path. But every result in docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md is ON the transfer path, and that caveat is now stated there.</p>
+<p>IMPACT ON <a href="../qou-e58e/">qou-e58e</a> / <a href="../qou-kgsx/">qou-kgsx</a>: NONE for the conclusions. Both live paths agree at ~0.5751 to 1.4e-4, and the delta derivation is a symbolic identity of the transfer path, cross-checked against five independent numeric evaluations of that same path. But every result in docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md is ON the transfer path, and that caveat is now stated there.</p>
 <p>MUCH BIGGER THAN A STALE WITNESS -- IT IS A LIVE FAILING TEST ON MAIN, and it is NOT from my branch (verified on a clean worktree of origin/main: identical value).</p>
 <p>ESTABLISHED:</p>
 <ol>

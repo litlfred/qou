@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <code>qfzy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qfzy/">Session: lucid-curie — wire proved mass/binding into production + CODATA + B_sym Lean + Wenzl A&gt;=3</a> <a href="../qfzy/"><code>qfzy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-20T00:58:14Z">2026-06-20 00:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-21T19:51:21Z">2026-06-21 19:51 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 <p>TRIAGE (2026-06-20, deep Explore): DEFER — genuinely multi-day Rust work, NOT a single-session task, and NOT a correctness blocker.</p>
 <ul>
 <li>The "16O exact tr_M" is ALREADY unlocked: production routes A≥3 through the fine-Bratteli transfer matrix (canonical_tr_m_via_branching.py:225-275), which is CORRECT (no fit) and fast enough for 16O (~1-3h). The math is PROVED — fusion identity verified at A=3 (1e-12, wenzl_a3_cross_check.py) and A=4 (1e-49, a_operator/a_operator_recursive.py).</li>
-<li>The rank-deficiency (canonical_tr_m_via_branching.py:232-243; audit 2026-06-16-unjustified-least-squares-fitting-audit.md) was diagnosed as a FITTING ARTEFACT of the old least-squares H_9+ extracts, NOT a math defect. The categorical (non-fitted) combiner is merged (PRs #2353/#2360/#2372/#2376/#2380), covering 26/30 λ⊢9.</li>
+<li>The rank-deficiency (canonical_tr_m_via_branching.py:232-243; audit 2026-06-16-unjustified-least-squares-fitting-audit.md) was diagnosed as a FITTING ARTEFACT of the old least-squares H_9+ extracts, NOT a math defect. The categorical (non-fitted) combiner is merged (<a href="https://github.com/litlfred/qou/pull/2353">PRs #2353</a>/#2360/#2372/#2376/#2380), covering 26/30 λ⊢9.</li>
 <li>The ONLY open piece: a Rust algorithmic-intertwiner refactor (O(r⁶) nullspace → O(r³) cyclic-vector, lib.rs §1191-1331 per docs/workplans/2026-06-16-wenzl-a3-rust-combiner-handover.md), ~150 lines + 1e-25 verification gate, to clear 4 OOM λ⊢9 (r=64, ~5.4GB). This is a SPEEDUP/cross-check (~10×), not a correctness unlock. ~1 day, needs a built Rust env (pyhecke-native + dense_la_mpfr).
 VERDICT: not worth a rushed single-session attempt (high risk MPFR-linalg refactor, low ROI since transfer already gives the correct value). Recommend a dedicated multi-day session with Rust env. Left status=todo.</li>
 </ul>

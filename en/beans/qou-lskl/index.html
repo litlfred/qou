@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <code>qou-lnkg</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <a href="../qou-lnkg/"><code>qou-lnkg</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <code>qou-lnkg</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-lnkg/">EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, &amp; Lean Libraries Annex</a> <a href="../qou-lnkg/"><code>qou-lnkg</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:27:30Z">2026-11-23 20:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:35Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 <li><strong>Stale / Contradictory Lean &#x26; KG Skills (<code>18</code> <code>.claude/skills/local/*.md</code> files):</strong>
 <ul>
 <li><code>formalizer.md</code> still advertises <em>"sorry-bridged partial proofs"</em> (violating zero-sorry discipline) and <code>\lean{QOU.X}</code> LaTeX macros.</li>
-<li><code>lean-proof-review.md</code> still points to legacy <code>proof-objects.json</code> and LaTeX reviews instead of <code>.qa.json</code> sidecars, <code>#lint</code> (<code>docBlame</code>, <code>simpNF</code>, <code>unusedArguments</code>, <code>dupNamespace</code>), <code>set_option autoImplicit false</code>, <code>snake_case</code>/<code>UpperCamelCase</code> Mathlib4 naming, and minimal targeted <code>import Mathlib.*</code> discipline.</li>
+<li><code>lean-proof-review.md</code> still points to legacy <a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a> and LaTeX reviews instead of <code>.qa.json</code> sidecars, <code>#lint</code> (<code>docBlame</code>, <code>simpNF</code>, <code>unusedArguments</code>, <code>dupNamespace</code>), <code>set_option autoImplicit false</code>, <code>snake_case</code>/<code>UpperCamelCase</code> Mathlib4 naming, and minimal targeted <code>import Mathlib.*</code> discipline.</li>
 <li><code>ontologist.md</code> still invokes <code>chapters/*.tex</code> and <code>.github/scripts/ontologist.py</code>.</li>
 <li><code>lean-mathlibext-curator.md</code> still describes a single 5-section <code>QOU/MathlibExt.lean</code> file rather than the Two-Tier (<code>MathlibExt</code> core PRs + 6 Reservoir-ready standalone <code>lean_lib</code> community packages) architecture with strict zero-<code>QOU</code>-import enforcement.</li>
 <li><code>content-graph.md</code> &#x26; <code>detangler-integration-watcher.md</code> lack Lean import-DAG / subgraph-purity rules (<code>L1..L6</code>) and carry a stale <code>PR1</code> chapter table.</li>
@@ -1250,19 +1250,19 @@ details.bb-more > .bb-log-list {
 </li>
 </ul>
 </li>
-<li><strong>Build <code>scripts/lean-best-practices-lint.py</code> &#x26; Rationalize <code>scripts/*lean*</code>:</strong>
+<li><strong>Build <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-best-practices-lint.py"><code>scripts/lean-best-practices-lint.py</code></a> &#x26; Rationalize <code>scripts/*lean*</code>:</strong>
 <ul>
 <li>Add a fast static + <code>#lint</code> gate checking: (a) zero <code>import Mathlib</code> umbrella imports, (b) zero <code>QOU.*</code> imports inside Tier-A/Tier-B community subgraphs, (c) <code>set_option autoImplicit false</code> &#x26; module/public-decl docstrings on community subgraphs, (d) synonym-directory creation blocklist, and (e) clear <code>README</code>/router index over <code>scripts/*lean*</code> deprecating redundant wrappers into canonical entry points.</li>
 </ul>
 </li>
 </ol>
-<h2>Worker 27 Delivery (2026-11-23 — Issue #9235, Ready PR #9236)</h2>
+<h2>Worker 27 Delivery (2026-11-23 — <a href="https://github.com/litlfred/qou/issues/9235">Issue #9235</a>, Ready <a href="https://github.com/litlfred/qou/pull/9236">PR #9236</a>)</h2>
 <ul>
-<li>Created <code>skills/local/lean-build-hygiene.{md,ts}</code> and <code>scripts/lean/README.md</code> helper router.</li>
-<li>Modernized 25 Lean/proof/KG skills + 6 <code>.ts</code> <code>SkillDefinition</code> manifests (<code>0</code> broken relative links, <code>0</code> broken script paths; purged <code>True := by trivial</code> vacuity advice in <code>proof-triage.md</code>, inline <code>sorry</code> in <code>lean-q-substitution.md</code>, and stale <code>.tex</code> / <code>content/</code> / <code>.github/scripts/*</code> / <code>proof-objects.json</code> / bare <code>lake build</code> guidance; wired <code>lean-kg-detangler.py</code> and <code>lean-best-practices-lint.py</code>).</li>
+<li>Created <code>skills/local/lean-build-hygiene.{md,ts}</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean/README.md"><code>scripts/lean/README.md</code></a> helper router.</li>
+<li>Modernized 25 Lean/proof/KG skills + 6 <code>.ts</code> <code>SkillDefinition</code> manifests (<code>0</code> broken relative links, <code>0</code> broken script paths; purged <code>True := by trivial</code> vacuity advice in <code>proof-triage.md</code>, inline <code>sorry</code> in <code>lean-q-substitution.md</code>, and stale <code>.tex</code> / <code>content/</code> / <code>.github/scripts/*</code> / <a href="https://github.com/litlfred/qou/blob/HEAD/proof-objects.json"><code>proof-objects.json</code></a> / bare <code>lake build</code> guidance; wired <code>lean-kg-detangler.py</code> and <code>lean-best-practices-lint.py</code>).</li>
 <li>Ready PR: <a href="https://github.com/litlfred/qou/pull/9236">https://github.com/litlfred/qou/pull/9236</a> (holding merge for owner OK).</li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9236 (e54c69cdd49).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9236">PR #9236</a> (e54c69cdd49).</p>
 
 
 </section>

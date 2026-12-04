@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <code>c7vs</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <a href="../c7vs/"><code>c7vs</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <code>c7vs</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../c7vs/">EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)</a> <a href="../c7vs/"><code>c7vs</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-20T03:21:57Z">2026-07-20 03:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:11Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Round 73 Progress (<code>litlfred/qou#8257</code>)</h2>
+<h2>Round 73 Progress (<a href="https://github.com/litlfred/qou/issues/8257"><code>litlfred/qou#8257</code></a>)</h2>
 <ul>
 <li><strong>Lean module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicRecurrenceAndHopfCSBrick.lean</code> (<code>habiro_cyclotomic_one_step_inhomogeneous_recurrence</code>)</li>
 <li><strong>Summary</strong>: Proved order-2 inhomogeneous recurrence certificate <code>J^{(1)}(u_{N+1}, c1) - t * J^{(1)}(u_N, c1) + J^{(1)}(u_{N-1}, c1) = (2 - t) * (1 + 2 * c1)</code> under the Chebyshev step <code>u_{N+1} + u_{N-1} = t * u_N</code>.</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/habiro_cyclotomic_recurrence_and_hopf_cs_brick_probe.py</code> -> <code>computations/probes/habiro-cyclotomic-recurrence-and-hopf-cs-brick.witness.json</code> (<code>scriptCommitSha: aee44290d86add18624df3d3bce0a730246dc422</code>, PR head <code>eb8e68feba9367aa951532accb9ea1ab3a723c3a</code>)</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/habiro_cyclotomic_recurrence_and_hopf_cs_brick_probe.py</code> -> <code>computations/probes/habiro-cyclotomic-recurrence-and-hopf-cs-brick.witness.json</code> (<code>scriptCommitSha: aee44290d86add18624df3d3bce0a730246dc422</code>, PR head <a href="https://github.com/litlfred/qou/commit/eb8e68feba9367aa951532accb9ea1ab3a723c3a"><code>eb8e68feba9367aa951532accb9ea1ab3a723c3a</code></a>)</li>
 <li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pulls">https://github.com/litlfred/qou/pulls</a> (<code>status: in-progress</code> pending merge)</li>
 </ul>
 <h2>2026-11-22 — wave-2 drain (thread "Work the volume conjecture beans")</h2>
-<p>Check against <code>main</code>: <code>BraidKnot/AJFigureEightAnnihilation.lean</code> <code>figureEightOperator_annihilates</code> proves the order-2 inhomogeneous recurrence for the whole colored Jones tower <code>coloredJones41</code> ("<code>N = 0</code> direct; <code>N ≥ 1</code> the division-free certificate telescope"). If its <code>#print axioms</code> is clean and <code>coloredJones41</code> is the Habiro cyclotomic sum, this bean is done; verification pending (Lean toolchain setup in this session). The latest note above points at batch PR #8257, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
+<p>Check against <code>main</code>: <code>BraidKnot/AJFigureEightAnnihilation.lean</code> <code>figureEightOperator_annihilates</code> proves the order-2 inhomogeneous recurrence for the whole colored Jones tower <code>coloredJones41</code> ("<code>N = 0</code> direct; <code>N ≥ 1</code> the division-free certificate telescope"). If its <code>#print axioms</code> is clean and <code>coloredJones41</code> is the Habiro cyclotomic sum, this bean is done; verification pending (Lean toolchain setup in this session). The latest note above points at batch <a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.</p>
 <h2>2026-11-22 — verified, closed</h2>
-<p><strong>Closed with evidence.</strong> <code>BraidKnot/HabiroNewtonLadder.lean</code> defines <code>coloredJones41 q N = Σ_{k&#x3C;N} habiroTerm q N k</code> (the Habiro cyclotomic sum), and <code>BraidKnot/AJFigureEightAnnihilation.lean</code> <code>figureEightOperator_annihilates</code> proves the order-2 inhomogeneous recurrence for every <code>N</code>. <code>#print axioms</code> → [propext, Classical.choice, Quot.sound], checked 2026-11-22 with lean-direct against the restored cache. The Round 73 batch-PR note above (#8257) is unrelated to this result.</p>
+<p><strong>Closed with evidence.</strong> <code>BraidKnot/HabiroNewtonLadder.lean</code> defines <code>coloredJones41 q N = Σ_{k&#x3C;N} habiroTerm q N k</code> (the Habiro cyclotomic sum), and <code>BraidKnot/AJFigureEightAnnihilation.lean</code> <code>figureEightOperator_annihilates</code> proves the order-2 inhomogeneous recurrence for every <code>N</code>. <code>#print axioms</code> → [propext, Classical.choice, Quot.sound], checked 2026-11-22 with lean-direct against the restored cache. The Round 73 batch-PR note above (<a href="https://github.com/litlfred/qou/issues/8257">#8257</a>) is unrelated to this result.</p>
 <h2>2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")</h2>
 <p><strong>Verdict: ALREADY-DONE.</strong> Confirmed on review: the result is on main (see the note above) and none of its premises is on the retired list in owner-rulings.md.</p>
 

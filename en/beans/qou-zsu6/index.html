@@ -1241,7 +1241,7 @@ judged:</p>
 <tr>
 <td>unhashed</td>
 <td>301</td>
-<td>no <code>field_hash</code> at all — never adjudicable (see <code>qou-pwut</code>)</td>
+<td>no <code>field_hash</code> at all — never adjudicable (see <a href="../qou-pwut/"><code>qou-pwut</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1254,7 +1254,7 @@ never records evidence; that path is the fix, not 261 individual judgements.</p>
 <li><code>qa-agent-entry.ts</code> exits 2 on <code>fail</code>/<code>warn</code> without non-empty evidence
 (9 tests, verified non-vacuous: 4 fail against the unguarded writer).</li>
 <li><code>qa-evidence-audit.ts</code> + 9 tests makes the backlog re-measurable.</li>
-<li>PR #5745.</li>
+<li><a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>.</li>
 </ul>
 <h2>OPEN — the 261</h2>
 <p>Re-adjudication of the live 261. Not attempted here: it is a genuine
@@ -1308,7 +1308,7 @@ error(lean.unknownIdentifier)"</em>.</p>
 <p><strong>This is a schema-key mismatch, not an accountability void</strong>, confined to one
 writer family (reviewer id <code>local/qa-agent-drain</code>, which also emits <code>verdict</code> /
 <code>agent_model</code>; it is neither <code>qa-agent-entry.ts</code> nor the ad-hoc scripts of
-<code>qou-pwut</code>).</p>
+<a href="../qou-pwut/"><code>qou-pwut</code></a>).</p>
 <p><strong>How the error survived:</strong> the finding was derived from key presence alone.
 Nobody opened an entry — reading four overturned it. Every downstream number,
 including all of mine above, inherited that.</p>
@@ -1322,7 +1322,7 @@ criteria</em> are affected, but it no longer indicates a broken adjudication pat
 that path records its reasoning correctly, just under the wrong key.</p>
 <h2>What survives</h2>
 <ul>
-<li>The <code>qa-agent-entry.ts</code> guard (PR #5745) stands on narrower grounds: the
+<li>The <code>qa-agent-entry.ts</code> guard (<a href="https://github.com/litlfred/qou/pull/5745">PR #5745</a>) stands on narrower grounds: the
 schema designates <code>evidence</code> as "what was found" and <code>notes</code> as "fix applied
 / scope note", so requiring <code>--evidence</code> on fail/warn keeps the canonical
 writer schema-correct and stops the misfiling spreading through it.</li>
@@ -1330,9 +1330,9 @@ writer schema-correct and stops the misfiling spreading through it.</li>
 gates on live-AND-silent (currently 0). Gating on <code>live</code> alone would have
 failed on 261 well-evidenced verdicts and been switched off within a day.</li>
 </ul>
-<p>CLOSED by the qou-lqh3 migration: qa-evidence-audit now reports 0 empty-evidence
+<p>CLOSED by the <a href="../qou-lqh3/">qou-lqh3</a> migration: qa-evidence-audit now reports 0 empty-evidence
 agent fail/warn entries, --strict exits 0. Schema conditional locking it in:
-litlfred/folio-assistant#133.</p>
+<a href="https://github.com/litlfred/folio-assistant/issues/133">litlfred/folio-assistant#133</a>.</p>
 
 
 </section>

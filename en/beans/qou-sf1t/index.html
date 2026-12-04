@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T16:05:17Z">2026-08-21 16:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:31Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1222,10 +1222,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>RETROACTIVE CLAIM. Opened 2026-08-21 <em>after</em> the work merged, because it was
 done without a bean. Recorded as unclaimed rather than quietly backfilled: the
-merge agent for PR #5372 flagged "this merge was not claimed by a bean" and it
+merge agent for <a href="https://github.com/litlfred/qou/pull/5372">PR #5372</a> flagged "this merge was not claimed by a bean" and it
 was right — AGENTS.md work-plan policy asks that durable work carry a claim, and
 this did not until now.</p>
-<p>WHAT LANDED (PR #5372, rebase-merged):
+<p>WHAT LANDED (<a href="https://github.com/litlfred/qou/pull/5372">PR #5372</a>, rebase-merged):
 e9696f45095  lean(QPlancherel): construct the partition function, prove total mass one
 22fd14fde5e  docs(Z-defect): the "no total-mass theorem" line is superseded</p>
 <p>The Lean, in folio/quantum-observable-universe/lean/QOU/MathlibExt/QPlancherel.lean:
@@ -1260,7 +1260,7 @@ Ocneanu weights w_lam(q) = d_q^2/[n]_q!. This is stated in the module text and
 repeated in the audit note so no later reader cites it as more than it is.</p>
 <p>FOLLOW-UPS (queued, not done here):</p>
 <ol>
-<li>The #5365 addendum on main says "which normalizer is canonical ... is
+<li>The <a href="https://github.com/litlfred/qou/issues/5365">#5365</a> addendum on main says "which normalizer is canonical ... is
 exactly what remains open". That OVERSTATES it: the owner ruling of
 2026-08-16 in notation/notation-collisions.md already rules that
 w_lam(q) = dim_q^2/[n]_q! has Sum w_lam(q) != 1 at q != 1 by design
@@ -1275,7 +1275,7 @@ with the Tr_Gamma vs Jones-Ocneanu identification flagged as OPEN
 verification (the paper says "analogous to", and coinciding with Gomi's
 trace, while the abstract calls it an interpretation OF Jones-Ocneanu).</li>
 </ol>
-<p>FOLLOW-UPS DONE 2026-08-21 (PR #5385):</p>
+<p>FOLLOW-UPS DONE 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5385">PR #5385</a>):</p>
 <ol>
 <li>Register correction landed in the Z-defect addendum. The 'that is exactly
 what remains open' sentence is corrected in place, with the 2026-08-16
@@ -1309,9 +1309,9 @@ ring, self-contained: N_nu=cleared Molien AND y=M*Z). Probe 6/6 exact Q(q,z).
 Audit 2026-08-29-molien-jones-markov-n3-identification.md. Nothing wired.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-29 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-17 — Generic-Ring QPlancherel Total Mass One &#x26; Molien Normaliser (<code>litlfred/qou#8227</code>)</h2>
+<h2>2026-11-17 — Generic-Ring QPlancherel Total Mass One &#x26; Molien Normaliser (<a href="https://github.com/litlfred/qou/issues/8227"><code>litlfred/qou#8227</code></a>)</h2>
 <ul>
-<li>Formalized <code>qPlancherel_sum_measure_eq_one</code>, <code>qPlancherel_total_mass_defect_of_bad_Z</code>, and <code>molien_jones_markov_n3_common_normaliser</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <code>6ea0f626b6fd6e4a73ad6fb742931324e3efe377</code>, PR <a href="https://github.com/litlfred/qou/pull/8227">https://github.com/litlfred/qou/pull/8227</a>).</li>
+<li>Formalized <code>qPlancherel_sum_measure_eq_one</code>, <code>qPlancherel_total_mass_defect_of_bad_Z</code>, and <code>molien_jones_markov_n3_common_normaliser</code> over generic <code>CommRingOps R</code> in <code>folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> warnings, <code>0</code> vacuity advisories, commit <a href="https://github.com/litlfred/qou/commit/6ea0f626b6fd6e4a73ad6fb742931324e3efe377"><code>6ea0f626b6fd6e4a73ad6fb742931324e3efe377</code></a>, PR <a href="https://github.com/litlfred/qou/pull/8227">https://github.com/litlfred/qou/pull/8227</a>).</li>
 <li>Kept <code>status: in-progress</code> per no-unilateral-closure policy.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

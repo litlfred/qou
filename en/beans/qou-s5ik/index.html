@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T03:43:16Z">2026-08-16 03:43 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:29Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ flip-flops between <code>matrix-m-chi-q-via-gp</code> and the rust-lossless prod
 depending on run order. Nothing detects this: the producer-orphan audit checks
 that a witness <em>has</em> a producer, not that only one producer claims it.</p>
 <h2>How it surfaced</h2>
-<p>Found while draining the raw-float64 ratchet (PR #5163). The two producers
+<p>Found while draining the raw-float64 ratchet (<a href="https://github.com/litlfred/qou/pull/5163">PR #5163</a>). The two producers
 disagree on the <em>type</em> of <code>compute_time_sec</code> — matrix-m now writes a string
 (wall clock, like <code>chi_at_q0_via_hoefsmit_mpfr.py</code>), rust-lossless writes an
 <code>int</code> — and <code>chi_via_rust_lossless.py:89</code> reads the cache back with a bare

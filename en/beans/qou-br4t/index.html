@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T06:42:10Z">2026-11-19 06:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T17:00:33Z">2026-11-24 17:00 UTC</time></td></tr>
     </tbody></table>
@@ -1245,14 +1245,14 @@ Using $\prod_{1\le i&#x3C;j\le 4} [\ell_i - \ell_j]<em>q = (q - q^{-1})^{-6} q^{
 $$Z_n^{(4)}(q) = \frac{[n]<em>q!}{(q - q^{-1})^{12}} , [z^{n+6}] \det</em>{0 \le j, k \le 3} \left( \tilde{F}_{j+k}(z; q) \right), \qquad \tilde{F}<em>m(z; q) = \sum</em>{\ell \ge 0} \frac{q^{(2m - 6)\ell}}{([\ell]_q!)^2} z^\ell \quad (m = 0, \dots, 6).$$</li>
 <li><strong>Deliverables:</strong>
 <ul>
-<li>Formalize the Frobenius shifted-part hook identity for $\ell(\lambda)\le 4$ and the $4 \times 4$ Hankel determinant formula for $Z_n^{(4)}(q)$ in Lean (<code>folio/quantum-observable-universe/lean/QOU/</code>), proving $0 &#x3C; \widetilde{W}_\lambda^{(4)}(q) &#x3C; 1$ for all $q > 1$.</li>
+<li>Formalize the Frobenius shifted-part hook identity for $\ell(\lambda)\le 4$ and the $4 \times 4$ Hankel determinant formula for $Z_n^{(4)}(q)$ in Lean (<a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean/QOU"><code>folio/quantum-observable-universe/lean/QOU/</code></a>), proving $0 &#x3C; \widetilde{W}_\lambda^{(4)}(q) &#x3C; 1$ for all $q > 1$.</li>
 <li>Replace the unnormalized $W_\lambda(q_0)$ in <code>su4_occupancy_binding_mass_probe.py</code> with $\widetilde{W}<em>\lambda^{(4)}(q_0) = W</em>\lambda(q_0) / Z_{3A}^{(4)}(q_0)$ and combine with the 3D $\alpha$-simplex coordination operator so $-E_0 \ln \widetilde{W}_\lambda^{(4)}$ scales extensively across $A = 4 \dots 238$.</li>
 </ul>
 </li>
 </ol>
-<h2>Completed 2026-11-24 (Worker 53 — Ready PR litlfred/qou#9377, head <code>734b87e86f0</code>)</h2>
+<h2>Completed 2026-11-24 (Worker 53 — Ready PR <a href="https://github.com/litlfred/qou/issues/9377">litlfred/qou#9377</a>, head <a href="https://github.com/litlfred/qou/commit/734b87e86f0"><code>734b87e86f0</code></a>)</h2>
 <ol>
-<li><strong>Lean 4 Formalization (<code>folio/quantum-observable-universe/lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean</code>, <code>0 sorry</code>, <code>0</code> custom axioms, §7c generic <code>[CommMonoid M]</code> / <code>[Field K]</code>):</strong>
+<li><strong>Lean 4 Formalization (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean"><code>folio/quantum-observable-universe/lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean</code></a>, <code>0 sorry</code>, <code>0</code> custom axioms, §7c generic <code>[CommMonoid M]</code> / <code>[Field K]</code>):</strong>
 <ul>
 <li><code>FourRowPartition.equivSelector</code>: exact bijection between 4-row partitions $\lambda \vdash n$ ($\ell(\lambda) \le 4$) and strictly increasing selectors $f \in \mathrm{Selector},4,(n+7)$ summing to $n + 6$.</li>
 <li><code>fourRow_hook_shiftedPart_identity</code>: divisor-free 4-row Frobenius shifted-part $q$-hook formula over any <code>[CommMonoid M]</code>.</li>
@@ -1261,13 +1261,13 @@ $$Z_n^{(4)}(q) = \frac{[n]<em>q!}{(q - q^{-1})^{12}} , [z^{n+6}] \det</em>{0 \le
 <li>Verified clean under <code>#print axioms</code> (<code>[propext, Classical.choice, Quot.sound]</code> only), <code>lean-best-practices-lint.py</code> (<code>0/0/0</code>), and <code>lean-kg-detangler.py</code> (<code>unassigned_modules=0, cut_edges=0</code>).</li>
 </ul>
 </li>
-<li><strong>80-dps Symbolic + Cross-Anchor + <code>AME2020</code> (<code>A = 4..240</code>) Probe (<code>computations/probes/su4_qplancherel_4x4_hankel_z3a_probe.py</code>, <code>su4-qplancherel-4x4-hankel-z3a.witness.json</code>):</strong>
+<li><strong>80-dps Symbolic + Cross-Anchor + <code>AME2020</code> (<code>A = 4..240</code>) Probe (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/su4_qplancherel_4x4_hankel_z3a_probe.py"><code>computations/probes/su4_qplancherel_4x4_hankel_z3a_probe.py</code></a>, <code>su4-qplancherel-4x4-hankel-z3a.witness.json</code>):</strong>
 <ul>
 <li>Exact $\mathbb{Z}[q, q^{-1}]$ Laurent polynomial verification (<code>diff == 0</code> across all 52 partitions for $n = 1..8$), 80-dps direct enumeration cross-check through $n = 168$ (<code>96,909</code> partitions, <code>max_rel_diff = 3.55e-121</code>), guard check <code>dps=125</code> vs <code>185</code> across $A=1..240$ (<code>max_rel_diff = 3.55e-121</code>), and cross-anchor evaluation (<code>q0_comparison</code> at proton and muon $q_0$).</li>
 <li>Across all <code>2,446</code> experimentally measured <code>AME2020</code> nuclides in $A = 4..240$ (zero fitted parameters): <code>B/A</code> MAE improves from <code>113.83 MeV/A</code> (<code>M0_unnorm_global</code>) to <code>10.105 MeV/A</code> (<code>M1_norm4_global</code>, <code>11.26x</code>) and <code>1.9150 MeV/A</code> / <code>1.4119 MeV/A</code> (<code>M4</code> Pauli $[1^4]$ $\alpha$-cluster + 3D inter-cluster 3-tree / <code>M6</code> Pauli triangle 3-tree, <code>80.6x</code>).</li>
 </ul>
 </li>
-<li><strong>Rewired <code>computations/probes/su4_occupancy_binding_probe.py</code> (+ two-step SHA-stamped <code>low</code> &#x26; <code>sweep</code> 80-dps witnesses):</strong>
+<li><strong>Rewired <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/su4_occupancy_binding_probe.py"><code>computations/probes/su4_occupancy_binding_probe.py</code></a> (+ two-step SHA-stamped <code>low</code> &#x26; <code>sweep</code> 80-dps witnesses):</strong>
 <ul>
 <li>Replaced all <code>float64</code> / <code>math.*</code> downcasts with 80-dps <code>mpmath</code> (<code>probe-float64-guard.py</code>: <code>0</code> hits) and rewired <code>W_lam</code> to $P_\lambda^{(4)}(q_0) = W_\lambda(q_0) / Z_{3A}^{(4)}(q_0)$ alongside <code>B_alpha_simp_norm4</code> and <code>B_pauli_tri_3tree</code> (<code>sweep</code> RMS log-err <code>0.5788 -> 0.1636</code>).</li>
 </ul>

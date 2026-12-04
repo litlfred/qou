@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <code>qou-n4r9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-n4r9/">EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)</a> <a href="../qou-n4r9/"><code>qou-n4r9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T11:19:21Z">2026-09-26 11:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-29T21:13:05Z">2026-09-29 21:13 UTC</time></td></tr>
     </tbody></table>
@@ -1280,16 +1280,16 @@ referrers may already be dead and should be audited as part of this, not blindly
 rewritten. Measure before rewriting; a dead reference rewritten is still dead.</p>
 <h2>Sequencing</h2>
 <p>Do this when nothing else is in flight. It touches ~23k files and will conflict
-with every open branch. It should land <strong>after</strong> <code>qou-yf1y</code> (so the declaration
-can point at <code>folio/</code> in the same change) and ideally after <code>qou-utbr</code> (so the
+with every open branch. It should land <strong>after</strong> <a href="../qou-yf1y/"><code>qou-yf1y</code></a> (so the declaration
+can point at <code>folio/</code> in the same change) and ideally after <a href="../qou-utbr/"><code>qou-utbr</code></a> (so the
 <code>.beans/</code> referrer count is not being rewritten twice).</p>
-<p><code>harness.json</code>/<code>qou.json</code>'s <code>directories[0].path</code> changes <code>content/</code> → <code>folio/</code>
+<p><code>harness.json</code>/<a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>directories[0].path</code> changes <code>content/</code> → <code>folio/</code>
 in the same commit, or the declaration points at a directory that no longer
 exists.</p>
 <h2>Not started. No files moved.</h2>
 <hr>
 <h1>🛑 STOP — DO NOT ACTION THIS BEAN. The platform was changed to make it unnecessary.</h1>
-<p>Measured 2026-09-26 against platform <strong>main <code>e3264b4</code></strong> (fetched into a throwaway
+<p>Measured 2026-09-26 against platform <strong>main <a href="https://github.com/litlfred/qou/commit/e3264b4"><code>e3264b4</code></a></strong> (fetched into a throwaway
 clone; the local <code>folio-assistant/</code> checkout is at the pin and cannot answer this).</p>
 <h2>The decision, first</h2>
 <p><strong>Should qou's authored content move from <code>content/</code> to <code>folio/</code>?</strong> It needs the owner
@@ -1321,15 +1321,15 @@ between two owner instructions; that is the owner's to do.</p>
 test is titled <em>"a consumer finds a folio that declares content/"</em> and exercises the
 real <code>findPapers</code>, recording that with the root hardcoded <em>"a folio keeping <code>content/</code>
 was invisible however correctly it declared itself."</em></p>
-<p><code>qou.json</code> already declares exactly the shape that test fixtures:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> already declares exactly the shape that test fixtures:
 <code>{id: "folio", path: "content/", graphKinds: ["folio"], dependents: "reproduce"}</code>.</p>
 <h2>The four options</h2>
 <h3>A — Leave <code>content/</code>, keep declaring it <em>(recommended)</em></h3>
 <ul>
-<li><strong>What it means.</strong> Nothing moves. <code>qou.json</code> says where the tree is; the platform asks.</li>
+<li><strong>What it means.</strong> Nothing moves. <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> says where the tree is; the platform asks.</li>
 <li><strong>What it costs.</strong> Zero. Already true as of this branch.</li>
 <li><strong>What it risks.</strong> qou's layout differs from the platform's default <code>folio/</code>, so a
-reader may think it un-migrated. Mitigated: <code>qou.json</code>'s <code>_path_comment</code> now explains
+reader may think it un-migrated. Mitigated: <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>_path_comment</code> now explains
 it and cites the test.</li>
 <li><strong>What it commits to.</strong> Keeping the declaration readable <strong>forever</strong>. <code>folioDir</code>'s
 fallback is <code>folio/</code> and the platform <em>tests that the fallback is never <code>content/</code></em>
@@ -1343,7 +1343,7 @@ fallback is <code>folio/</code> and the platform <em>tests that the fallback is 
 done on the owner's own instruction. Also blocked at the pin regardless: <strong>62 call
 sites across 54 files</strong> in the <em>pinned</em> platform resolve <code>"content"</code> against a repo
 root (<code>CONTENT_DIR = resolve(REPO_ROOT, "content")</code>), with no configurable root — so
-B cannot land before <code>qou-8321</code>.</li>
+B cannot land before <a href="../qou-8321/"><code>qou-8321</code></a>.</li>
 <li><strong>What it risks.</strong> <strong>31,241 of the 36,653</strong> <code>content/</code> hits are JSON-LD <code>@context</code>
 namespace URLs in <code>library/</code>, not paths. A bare <code>sed</code> breaks every block's JSON-LD
 context <em>and reports a clean rename</em>. Five bun-workspace globs, CI paths and every
@@ -1352,7 +1352,7 @@ cross-reference move at once.</li>
 </ul>
 <h3>C — Move, but only after the pin bump</h3>
 <ul>
-<li><strong>What it means.</strong> B, sequenced: <code>qou-8321</code> → then this.</li>
+<li><strong>What it means.</strong> B, sequenced: <a href="../qou-8321/"><code>qou-8321</code></a> → then this.</li>
 <li><strong>What it costs.</strong> B's cost plus the coupling.</li>
 <li><strong>What it risks.</strong> Same as B. It fixes only the <em>timing</em> objection, not the
 <em>substantive</em> one — the upstream work still gets discarded.</li>
@@ -1368,13 +1368,13 @@ re-hardcodes <code>folio/</code>, A breaks silently (invisible content, not an e
 <li><strong>What it commits to.</strong> Nothing — it is information.</li>
 </ul>
 <h2>Default if the owner says nothing</h2>
-<p><strong>Nothing happens, and that is safe.</strong> <code>content/</code> stays, <code>qou.json</code> declares it, the pin
+<p><strong>Nothing happens, and that is safe.</strong> <code>content/</code> stays, <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> declares it, the pin
 does not read the file at all. No follow-up is owed. This bean stays <code>todo</code> and is not
 actionable.</p>
 <h2>Blast radius in real terms</h2>
 <p>Not "4,237 referrers" abstractly. Option B rewrites: every <code>content/&#x3C;paper>/**</code> path in
 the five paper manifests; <code>folio.config.json</code>'s <code>adapterModule</code>; the bun workspace globs;
-<code>scripts/check-sidecars.sh</code>, <code>run-validate.ts</code> invocations and the two Lean sweep scripts
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>, <code>run-validate.ts</code> invocations and the two Lean sweep scripts
 (<code>lean-content-sweep.sh</code> walks 938 content-block <code>.lean</code> files by path); every
 <code>lean.ref</code> resolution candidate-2 path under <code>content/&#x3C;paper>/lean/</code>; and the 31,241
 JSON-LD contexts that must <strong>not</strong> change. A partial application leaves the corpus
@@ -1387,7 +1387,7 @@ five-case test file making qou's <code>content/</code> a first-class declared pa
 instruction; moving now would discard that to gain a convention the platform
 deliberately made optional. D costs one question and closes A's only real exposure.</p>
 <h2>Done in this branch regardless of the choice</h2>
-<p><code>qou.json</code>'s <code>graphs</code> → <strong><code>graphKinds</code></strong>. Independent of the path question: the platform
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>graphs</code> → <strong><code>graphKinds</code></strong>. Independent of the path question: the platform
 renamed the field 2026-09-21, and <code>graphs</code> survives only through
 <code>acceptLegacyGraphsKey</code>, whose docstring says it exists for unmigrated <em>downstream</em>
 folios like this one. Alignment, not a break fix — and inert at the pin, where nothing
@@ -1407,17 +1407,17 @@ as a <em>standing decision</em>. A test records what was asked for on the day it
 written. It is evidence about the platform's capability, never about what the owner
 currently wants — and I used it to overrule a live instruction given to me directly.</p>
 <h3>What does NOT change — the sequencing blocker is independent of the ruling</h3>
-<p>At the <strong>pinned</strong> platform <code>df28d02</code>, <strong>62 call sites across 54 files</strong> resolve
+<p>At the <strong>pinned</strong> platform <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>, <strong>62 call sites across 54 files</strong> resolve
 <code>"content"</code> against a repo root (<code>CONTENT_DIR = resolve(REPO_ROOT, "content")</code>)
-with no configurable root. So the move <strong>cannot land before <code>qou-8321</code></strong> (the pin
-bump), on purely technical grounds. Order is: <code>qou-8321</code> → this.</p>
+with no configurable root. So the move <strong>cannot land before <a href="../qou-8321/"><code>qou-8321</code></a></strong> (the pin
+bump), on purely technical grounds. Order is: <a href="../qou-8321/"><code>qou-8321</code></a> → this.</p>
 <p>Also unchanged, and it is the execution hazard: <strong>31,241 of the 36,653 <code>content/</code>
 hits are JSON-LD <code>@context</code> namespace URLs in <code>library/</code>, not paths.</strong> A bare
 <code>sed</code> breaks every block's JSON-LD context <em>and reports a clean rename</em>. Real
-referrers: <strong>4,237</strong>. And <code>qou.json</code>'s <code>path</code> must flip in the SAME commit as the
+referrers: <strong>4,237</strong>. And <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>path</code> must flip in the SAME commit as the
 tree move — an existence-filtered declared directory that is absent is dropped
 silently, so a split change leaves every consumer reporting a clean run over nothing.</p>
-<h3>Interaction with qou-j34j, which is new and larger</h3>
+<h3>Interaction with <a href="../qou-j34j/">qou-j34j</a>, which is new and larger</h3>
 <p>The KG-authority inversion (<code>.jsonld</code> becomes the authority, <code>.ts</code> a rendered
 artifact) will rewrite what lives under this directory and how it is generated.
 Moving the tree and inverting the authority are <strong>separable</strong>, but doing the move
@@ -1434,24 +1434,24 @@ as a folio node and once as a reference to itself.</p>
 <p>The ruling puts it in <code>folio/</code>, i.e. with the works rather than with the cited
 sources. So this bean's move now carries a second item: <strong>the self-citation
 rehomes to the folio, it does not merely travel along inside
-<code>schema/references.ts</code>.</strong></p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>schema/references.ts</code></a>.</strong></p>
 <p>Current consumers of the key, measured (not the raw grep — <code>.olean</code> binaries
 excluded): <strong>32 Lean <code>-- Ref:</code> sites</strong>, <strong>4 <code>.ts</code> <code>cites[]</code></strong>, <strong>3 <code>.jsonld</code></strong>
-(the knowledge graph), plus <code>references.bib</code> (generated) and
-<code>scripts/cited-source-availability-audit.py:86</code>, which already groups it with
+(the knowledge graph), plus <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> (generated) and
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/cited-source-availability-audit.py#L86"><code>scripts/cited-source-availability-audit.py:86</code></a>, which already groups it with
 <code>manuscript</code> as <code>SELF_KEYS = {"manuscript", "leitner2026"}</code>. <strong>The corpus
 already treats the two as one thing</strong>; the ruling says what that thing is.</p>
-<p>Cross-ref: <code>qou-cite</code>, where the <code>manuscript</code> key was parked as an owner
+<p>Cross-ref: <a href="../qou-cite/"><code>qou-cite</code></a>, where the <code>manuscript</code> key was parked as an owner
 decision between (a) an alias entry and (b) re-keying two blocks. <strong>The ruling is
 neither</strong> — see that bean.</p>
 <h2>🛑 THE RECORDED BLAST RADIUS IS AN UNDERCOUNT — do NOT plan the move off it</h2>
-<p><code>qou.json</code>'s <code>_path_comment</code> states, as the binding sequencing fact:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>_path_comment</code> states, as the binding sequencing fact:</p>
 <blockquote>
 <p>at the PINNED platform df28d02, <strong>62 call sites across 54 files</strong> resolve
 "content" against a repo root with no configurable root, so the move CANNOT
-land before the pin bump (qou-8321).</p>
+land before the pin bump (<a href="../qou-8321/">qou-8321</a>).</p>
 </blockquote>
-<p><strong>The pin bump has landed</strong> (<code>.folio-assistant-pin</code> = <code>37a36ce9296</code>, this
+<p><strong>The pin bump has landed</strong> (<code>.folio-assistant-pin</code> = <a href="https://github.com/litlfred/qou/commit/37a36ce9296"><code>37a36ce9296</code></a>, this
 session). Two things follow, and the second is the important one.</p>
 <p><strong>1. The bump did not unblock it.</strong> Re-measured at the new pin with the same
 method: <strong>59</strong>, against 62 at the old one. Essentially unchanged.</p>
@@ -1495,7 +1495,7 @@ asserts <code>FOLIO_OWNED.has("content") === true</code> while
 the reason to sequence it carefully is unchanged. Only the <em>number</em> justifying
 the sequencing is wrong.</p>
 <h2>Unchanged and still binding</h2>
-<p>When it lands, <code>qou.json</code>'s <code>path</code> changes to <code>folio/</code> in the <strong>same commit</strong> as
+<p>When it lands, <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>'s <code>path</code> changes to <code>folio/</code> in the <strong>same commit</strong> as
 the tree move, never before: an existence-filtered declared directory that is
 absent is dropped silently, and every consumer then reports a clean run over
 nothing.</p>
@@ -1562,13 +1562,13 @@ else {
 <p>It <strong>lists <code>content/</code></strong> and <strong>tests for the manifest under <code>folio/</code></strong>. Traced
 against qou's actual tree:</p>
 <ol>
-<li><code>folioRel</code> is <code>folio/folio.ts</code>. qou has <code>content/folio.ts</code> and no <code>folio/</code>,
+<li><code>folioRel</code> is <a href="https://github.com/litlfred/qou/blob/HEAD/folio/folio.ts"><code>folio/folio.ts</code></a>. qou has <code>content/folio.ts</code> and no <code>folio/</code>,
 so <code>fileExistsBranch</code> is <strong>false</strong> — qou takes the <code>else</code> branch.</li>
 <li>The listing finds qou's five paper directories under <code>content/</code>.</li>
 <li>The filter tests <code>folio/&#x3C;d>/&#x3C;d>.ts</code> for each — <strong>false for every one</strong>.</li>
 <li><strong>Zero papers discovered.</strong></li>
 </ol>
-<p>So auto-discovery yields nothing for qou <em>today</em>. After the move, <code>folio/folio.ts</code>
+<p>So auto-discovery yields nothing for qou <em>today</em>. After the move, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/folio.ts"><code>folio/folio.ts</code></a>
 exists, the <strong>primary</strong> path is taken, and this fallback never runs at all.</p>
 <p><strong>The platform already knows.</strong> Both sites carry the identical comment: <em>"declared-path-literal:
 the folio content root. Resolving it through <code>directoryForGraph</code> is bean <code>hs08</code>;
@@ -1576,7 +1576,7 @@ the harness-side callers hit <code>ot9a</code>'s layering boundary, so the liter
 here rather than hidden."</em> So the literal is deliberately visible and tracked
 upstream as <code>hs08</code>.</p>
 <h3>What this does and does not settle</h3>
-<p><strong>Settles:</strong> the sequencing objection. The <code>qou.json</code> <code>_path_comment</code> says the
+<p><strong>Settles:</strong> the sequencing objection. The <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> <code>_path_comment</code> says the
 move "CANNOT land before the pin bump" on the strength of the 62. The bump has
 landed, and the resolution surface is 21 of which <strong>0 block</strong> and <strong>2 improve</strong>.
 There is no longer a measured code-resolution reason to hold the move.</p>
@@ -1599,13 +1599,13 @@ are keyed on the PAPER, not on <code>content/</code>, so they are unaffected) we
 part of this count.</li>
 </ul>
 <p><strong>So the move is unblocked on the ground the note above holds it, and the
-remaining work is the mechanical tree move plus the <code>qou.json</code> <code>path</code> change in
+remaining work is the mechanical tree move plus the <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> <code>path</code> change in
 the same commit</strong> — the constraint the note states and which is unchanged.</p>
 <p><code>leitner2026</code> rides this, per the owner ruling recorded above.</p>
 <hr>
-<h2>LANDED 2026-09-27 — PR #7485, branch <code>claude/yqko-content-to-folio-2026-09-27</code></h2>
-<p>The move is done: <strong>18,816 files, all pure renames</strong>, tree and <code>qou.json</code> <code>path</code>
-in ONE commit (<code>114b24ba5b</code>) as this bean requires. Four commits, 0 behind <code>main</code>.</p>
+<h2>LANDED 2026-09-27 — <a href="https://github.com/litlfred/qou/pull/7485">PR #7485</a>, branch <code>claude/yqko-content-to-folio-2026-09-27</code></h2>
+<p>The move is done: <strong>18,816 files, all pure renames</strong>, tree and <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a> <code>path</code>
+in ONE commit (<a href="https://github.com/litlfred/qou/commit/114b24ba5b"><code>114b24ba5b</code></a>) as this bean requires. Four commits, 0 behind <code>main</code>.</p>
 <h3>What the note above got right, and it was load-bearing</h3>
 <p>The <strong>existence test</strong> and the warning that <em>"the 8 <code>content/pipeline/</code> sites are
 a miga question, not a rename one"</em> are the two things that saved this. I ignored
@@ -1619,9 +1619,9 @@ and the missing set was disproportionately live shell scripts and skill links
 rather than prose. Same class as the 62-call-site figure this bean already
 corrects. Fix: exclude by TREE NAME, <code>(?&#x3C;!folio-assistant/)(?&#x3C;!cat-harness/)(?&#x3C;!ns/)</code>.</p>
 <p><strong>(2) Over-reaching: swept a class this bean told me not to.</strong> Commit
-<code>615b555336</code> rewrote 20,259 refs, and <strong>18,275 of them across 1,806 files were
+<a href="https://github.com/litlfred/qou/commit/615b555336"><code>615b555336</code></a> rewrote 20,259 refs, and <strong>18,275 of them across 1,806 files were
 <code>content/pipeline/&#x3C;script></code> — the PLATFORM's pipeline in shorthand.</strong> Reverted in
-<code>b7accffcbc</code> by existence test: qou's <code>folio/pipeline/</code> holds 30 entries, so 41
+<a href="https://github.com/litlfred/qou/commit/b7accffcbc"><code>b7accffcbc</code></a> by existence test: qou's <a href="https://github.com/litlfred/qou/tree/HEAD/folio/pipeline"><code>folio/pipeline/</code></a> holds 30 entries, so 41
 refs across 12 names are genuinely qou's and stay, and 18,275 across 41 names go
 back. I had quoted this bean's own warning in the PR body and then included
 <code>pipeline</code> anyway, because <code>content/pipeline/</code> IS a real qou directory — <strong>being a
@@ -1637,10 +1637,10 @@ on sites you never doubted. The existence test catches both and is cheap.</p>
 <p>Commits 1-3 excluded <code>folio/</code> itself. Inside it, <strong>every one of the 3,653
 <code>&#x3C;block>.qa.json</code> sidecars had its <code>paths</code> object pointing at <code>content/…</code> — <code>ts</code>,
 <code>md</code> and <code>lean</code> all MISSING.</strong> That field is how a sidecar locates its own source,
-so staleness detection reads it. Fixed in <code>fc85850b45</code>: 3,873 files / 18,234 refs.</p>
+so staleness detection reads it. Fixed in <a href="https://github.com/litlfred/qou/commit/fc85850b45"><code>fc85850b45</code></a>: 3,873 files / 18,234 refs.</p>
 <p>The intra-tree surface is the §3 trap again, 92 % of it: 194,878 hits are
 <code>content/pipeline/</code> reviewer IDs in <code>/criteria/*/reviewer/id</code> and were NOT
-touched (<code>folio/pipeline/</code> inside <code>folio/</code> counts 0 afterwards); 17,494 are the
+touched (<a href="https://github.com/litlfred/qou/tree/HEAD/folio/pipeline"><code>folio/pipeline/</code></a> inside <code>folio/</code> counts 0 afterwards); 17,494 are the
 folio's own and were.</p>
 <p>Existence test over the whole corpus rather than a sample: <strong>8,592 <code>paths</code> fields,
 8,582 EXIST, 10 MISSING — every one a <code>lean</code> key and every one pre-existing</strong>
@@ -1659,7 +1659,7 @@ other                     2        8    swept
 TOTAL                  5030   143934
 </code></pre>
 <p><strong>2,511 files / 121,431 hits (84 %) stay as they are</strong> — dated audit records and
-parked scratch, per the <code>qou-3nva</code> decision.</p>
+parked scratch, per the <a href="../qou-3nva/"><code>qou-3nva</code></a> decision.</p>
 <h3>A hazard this bean does NOT name, found while classifying</h3>
 <p><strong>101 hits are <code>folio-assistant/content/</code> or <code>cat-harness/content/</code></strong> — the
 PLATFORM's tree, reached through the symlink; renaming them breaks every pipeline
@@ -1669,29 +1669,29 @@ but not this one. Add it to any future rename plan.</p>
 <h3>Verification</h3>
 <p>436 changed <code>.py</code> parse under <code>ast.parse</code> (0 failures); all changed <code>.json</code> parse;
 14 <code>.github</code> YAML files parse; <code>tomllib</code> parses both lakefiles with all three
-<code>require</code> paths resolving. <code>scripts/precision-gates.sh</code> full run: <strong>exit 1, nine
+<code>require</code> paths resolving. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> full run: <strong>exit 1, nine
 blocking gates red, <code>RED:</code> line BYTE-IDENTICAL to the clean-<code>origin/main</code> control
 (sha256 <code>140f153e363126e2…</code>)</strong>, every ratchet <code>NEW dirty 0 / REGRESSED 0</code> — the
 nine are pre-existing and this branch adds none. Two gate-artefact witnesses that
-<code>git add -A</code> swept in were reverted per <code>qou-v0t8</code>.</p>
-<p>Also fixed, pre-existing: <code>lakefile.toml</code> pointed at
+<code>git add -A</code> swept in were reverted per <a href="../qou-v0t8/"><code>qou-v0t8</code></a>.</p>
+<p>Also fixed, pre-existing: <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> pointed at
 <code>content/schema/lean-packages.ts</code>, which NEVER existed on main. Mechanically
 rewriting it would have moved a dead pointer to a new dead address; it now names
-<code>schemas/lean-packages.ts</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/schemas/lean-packages.ts"><code>schemas/lean-packages.ts</code></a>.</p>
 <h3>STAYS in-progress — <code>leitner2026</code> is NOT done</h3>
 <p>The 2026-09-26 ruling <em>"leitner2026 should be in folio/"</em> is <strong>not</strong> satisfied by
-this PR. It rode along INSIDE the moved <code>schema/references.ts</code>, which is exactly
+this PR. It rode along INSIDE the moved <a href="https://github.com/litlfred/qou/blob/HEAD/folio/schema/references.ts"><code>schema/references.ts</code></a>, which is exactly
 what the ruling says is not enough ("the self-citation rehomes to the folio, it
 does not merely travel along"). Rehoming it is a content-model change — 32 Lean
-<code>-- Ref:</code> sites, 4 <code>.ts</code> <code>cites[]</code>, 3 <code>.jsonld</code>, plus generated <code>references.bib</code>
-— and it is entangled with <code>qou-cite</code>, where the <code>manuscript</code> key is already
+<code>-- Ref:</code> sites, 4 <code>.ts</code> <code>cites[]</code>, 3 <code>.jsonld</code>, plus generated <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a>
+— and it is entangled with <a href="../qou-cite/"><code>qou-cite</code></a>, where the <code>manuscript</code> key is already
 parked as an owner decision. Not started.</p>
 <hr>
 <h2>2026-09-29 — <code>leitner2026</code> rehomed: the paper is the single source (owner chose option 1)</h2>
 <p>Owner choices this session: <strong>option 1</strong> (derive the self-citation from the
 paper) and <strong>"manifest as-is"</strong> for the printed title and name.</p>
 <ul>
-<li>New <code>folio/quantum-observable-universe/identity.ts</code> holds title, authors and
+<li>New <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/identity.ts"><code>folio/quantum-observable-universe/identity.ts</code></a> holds title, authors and
 date ONCE. It is dependency-free on purpose: <code>references.ts</code> is loaded by
 scripts with no platform link, and importing the manifest would pull in the
 platform builders.</li>
@@ -1703,24 +1703,24 @@ changes: 32 Lean <code>-- Ref:</code>, 4 <code>cites[]</code>, 3 <code>.jsonld</
 Leitner, Frederick Carl, 2026. It previously read <em>"Quantum Observable
 Universe"</em>, Leitner, Fred: the two copies had drifted.</li>
 </ul>
-<p><strong>Verified.</strong> Regenerating <code>references.bib</code> with the platform's
+<p><strong>Verified.</strong> Regenerating <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> with the platform's
 <code>export-bibtex</code> changes exactly two lines, author and title of <code>leitner2026</code>.
 The manifest loads with byte-identical values. <code>cited-source-availability-audit</code>
-and <code>run-validate --strict</code> give output identical to #7485's head.</p>
-<p><strong><code>references.bib</code> was patched on those two lines only, not regenerated.</strong>
+and <code>run-validate --strict</code> give output identical to <a href="https://github.com/litlfred/qou/issues/7485">#7485</a>'s head.</p>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> was patched on those two lines only, not regenerated.</strong>
 The committed file is already stale: <strong>512 entries against 889</strong> in
 <code>references.ts</code>. A full regeneration would sweep 377 unrelated entries into this
 change. That drift is pre-existing and needs its own bean.</p>
-<h3>🛑 Found while verifying: #7485 has a blind spot that reports CLEAN</h3>
-<p><code>scripts/check-citation-keys.py</code> passes on <code>main</code> (exit 0, "13 distinct
-unresolved keys over 39 sites") and <strong>crashes on #7485</strong> with <code>FileNotFoundError: content/schema/references.ts</code>. Its paths are built from components,
+<h3>🛑 Found while verifying: <a href="https://github.com/litlfred/qou/issues/7485">#7485</a> has a blind spot that reports CLEAN</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-citation-keys.py"><code>scripts/check-citation-keys.py</code></a> passes on <code>main</code> (exit 0, "13 distinct
+unresolved keys over 39 sites") and <strong>crashes on <a href="https://github.com/litlfred/qou/issues/7485">#7485</a></strong> with <code>FileNotFoundError: content/schema/references.ts</code>. Its paths are built from components,
 <code>os.path.join(REPO, "content", "schema", "references.ts")</code>, so a sweep matching
 the string <code>content/</code> never sees them. Its <code>glob(join(REPO, "content", "**"))</code>
 lines would find NOTHING after the move and report a clean run, which is worse
 than the crash. A first grep for component-form <code>"content"</code> path joins finds
-<strong>114 lines</strong> on #7485's head. They are unclassified: some are the platform's
+<strong>114 lines</strong> on <a href="https://github.com/litlfred/qou/issues/7485">#7485</a>'s head. They are unclassified: some are the platform's
 own tree and some are not paths at all. This needs classifying and fixing
-<strong>before #7485 merges.</strong></p>
+<strong>before <a href="https://github.com/litlfred/qou/issues/7485">#7485</a> merges.</strong></p>
 <h2>2026-09-29 — a THIRD detector blindness, and it reported CLEAN: component-built paths</h2>
 <p>Found by <code>check-citation-keys.py</code> crashing on this branch while it passed on
 <code>main</code>. The sweep matched the STRING <code>content/</code>. Code that builds the path from
@@ -1748,18 +1748,18 @@ existence test.</strong></p>
 <code>?? "content"</code>, root tuples, and multi-line join arguments. The w-lambda
 audit's <code>("content", "content")</code> is a (label, path) pair, so only the PATH
 half changed. The label is an output key.</li>
-<li>2 git pathspecs in <code>scripts/lib/ci-lean-scope.sh</code> (<code>-- content</code>). Unfixed,
+<li>2 git pathspecs in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lib/ci-lean-scope.sh"><code>scripts/lib/ci-lean-scope.sh</code></a> (<code>-- content</code>). Unfixed,
 the Lean sibling CI scope is EMPTY. Fixed, it gives 938 files, the same as
 <code>main</code>.</li>
 <li><code>check-citation-keys.py</code>'s printed label.</li>
 </ul>
 <p><strong>Deliberately left:</strong> 4 <code>a["content"]</code> JSON field reads in
-<code>human-agent-discussions/tools/</code> (not paths), 3 in <code>fsh-guts/deprecated/</code>
-(parked; #7485 left the tree unswept), 5 tag lists, 1 comment, the math term
+<a href="https://github.com/litlfred/qou/tree/HEAD/human-agent-discussions/tools"><code>human-agent-discussions/tools/</code></a> (not paths), 3 in <code>fsh-guts/deprecated/</code>
+(parked; <a href="https://github.com/litlfred/qou/issues/7485">#7485</a> left the tree unswept), 5 tag lists, 1 comment, the math term
 "partition content", and a docstring narrating an old bug.</p>
 <p><strong>Verified:</strong> 74 <code>.py</code> parse; 11 <code>.ts</code> transpile; <code>bash -n</code> passes. The
 <code>precision-gates.sh</code> <code>RED:</code> line is still byte-identical to <code>main</code>
-(<code>140f153e363126e2</code>), NEW 0 / REGRESSED 0. <code>check-citation-keys.py</code> gives
+(<a href="https://github.com/litlfred/qou/commit/140f153e363126e2"><code>140f153e363126e2</code></a>), NEW 0 / REGRESSED 0. <code>check-citation-keys.py</code> gives
 8481 sites, 889 entries, 4029 labels, and 13 keys over 39 sites, all the same
 as <code>main</code>.</p>
 <p><strong>The general lesson:</strong> the existence test in §6 of the PR is right, but it has to
@@ -1769,34 +1769,34 @@ from parts never appears as a string.</p>
 <h2>Summary of Changes</h2>
 <p>Merged to <code>main</code> on 2026-09-29, both by owner authorisation:</p>
 <ul>
-<li><strong><a href="https://github.com/litlfred/qou/pull/7485">#7485</a></strong> (<code>2c2ecfe0c</code>): <code>content/</code> → <code>folio/</code>.
-18,816 pure renames, with <code>qou.json</code>, the lakefiles and <code>.gitignore</code> in the
-same commit. Paths re-pointed by string (§1–§5 above) and, in <code>6451fd5c0</code>,
+<li><strong><a href="https://github.com/litlfred/qou/pull/7485">#7485</a></strong> (<a href="https://github.com/litlfred/qou/commit/2c2ecfe0c"><code>2c2ecfe0c</code></a>): <code>content/</code> → <code>folio/</code>.
+18,816 pure renames, with <a href="https://github.com/litlfred/qou/blob/HEAD/qou.json"><code>qou.json</code></a>, the lakefiles and <code>.gitignore</code> in the
+same commit. Paths re-pointed by string (§1–§5 above) and, in <a href="https://github.com/litlfred/qou/commit/6451fd5c0"><code>6451fd5c0</code></a>,
 128 component-built paths that the string sweep could not see.
 <ul>
 <li>Verified: the <code>precision-gates.sh</code> <code>RED:</code> line is byte-identical to <code>main</code>
-(<code>140f153e363126e2</code>), NEW 0 / REGRESSED 0. Nine audit scripts produce
+(<a href="https://github.com/litlfred/qou/commit/140f153e363126e2"><code>140f153e363126e2</code></a>), NEW 0 / REGRESSED 0. Nine audit scripts produce
 output identical to <code>main</code>. The unfixed head, as calibration, gave 4–19
 lines where <code>main</code> gives 11–1475.</li>
 </ul>
 </li>
-<li><strong><a href="https://github.com/litlfred/qou/pull/7487">#7487</a></strong> (<code>32cb188c0</code>, closes #7486):
+<li><strong><a href="https://github.com/litlfred/qou/pull/7487">#7487</a></strong> (<a href="https://github.com/litlfred/qou/commit/32cb188c0"><code>32cb188c0</code></a>, <a href="https://github.com/litlfred/qou/issues/7486">closes #7486</a>):
 <code>leitner2026</code> now derives its title, authors and date from
-<code>folio/quantum-observable-universe/identity.ts</code>, which the paper manifest
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/identity.ts"><code>folio/quantum-observable-universe/identity.ts</code></a>, which the paper manifest
 also reads. The key literal stays in <code>references.ts</code>; no citing site
 changed. The bibliography changed in exactly 2 lines.</li>
 </ul>
 <p><strong>Not run for either PR:</strong> <code>lake build</code> and the PDF render. The verifying
 container had no Lean or LaTeX. The next Lean or PDF run is the first to
 exercise the move.</p>
-<p><strong>Blocker <code>qou-8321</code> removed.</strong> It was the pin-bump sequencing constraint.
+<p><strong>Blocker <a href="../qou-8321/"><code>qou-8321</code></a> removed.</strong> It was the pin-bump sequencing constraint.
 The 2026-09-27 measurement showed 0 of 21 resolution sites block, and the
 move has now landed.</p>
 <p><strong>Follow-ups opened, each pre-existing on <code>main</code>:</strong></p>
 <ul>
-<li><code>qou-p3ay</code>: <code>references.bib</code> is stale, with 512 entries against 889 in
+<li><a href="../qou-p3ay/"><code>qou-p3ay</code></a>: <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> is stale, with 512 entries against 889 in
 <code>references.ts</code>.</li>
-<li><code>qou-msp2</code>: <code>setup-folio-assistant.sh</code> links one directory too deep for
+<li><a href="../qou-msp2/"><code>qou-msp2</code></a>: <code>setup-folio-assistant.sh</code> links one directory too deep for
 all 46 platform importers.</li>
 </ul>
 

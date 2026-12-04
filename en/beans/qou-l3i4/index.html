@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESOLVED 2026-08-15</h2>
-<p><code>brings-surface/hyperelliptic-quintic.ts</code> carried <code>qou:QOU.HyperellipticQuintic</code>, which names the <strong>directory</strong> <code>QOU/HyperellipticQuintic/</code> (4 files), not a declaration.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/hyperelliptic-quintic.ts"><code>brings-surface/hyperelliptic-quintic.ts</code></a> carried <code>qou:QOU.HyperellipticQuintic</code>, which names the <strong>directory</strong> <code>QOU/HyperellipticQuintic/</code> (4 files), not a declaration.</p>
 <p>Repointed to <code>qou:QOU.HyperellipticQuintic.zeta5_residue_monodromy.HyperellipticQuintic</code>, verified through the canonical resolver → <code>QOU/HyperellipticQuintic/zeta5_residue_monodromy.lean</code>.</p>
 <h3>Why that file, of the two that declare it</h3>
 <p><code>ScratchZeta5.lean</code> (94 lines) and <code>zeta5_residue_monodromy.lean</code> (124 lines) <strong>both</strong> declare <code>zeta5</code>, <code>HyperellipticQuintic</code> and <code>Zeta5MonodromyContext</code>, in the <strong>same namespace</strong> <code>QOU.HyperellipticQuintic</code>. Chose the latter: it is the fuller module (it carries the residue/monodromy content the block's <code>.md</code> builds toward), and <strong>nothing imports <code>ScratchZeta5</code></strong>.</p>

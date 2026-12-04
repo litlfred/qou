@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-28T06:38:41Z">2026-06-28 06:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T16:32:47Z">2026-11-28 16:32 UTC</time></td></tr>
     </tbody></table>
@@ -1221,21 +1221,21 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Environment block (2026-06-28) — pyhecke_native unbuildable in-sandbox</h2>
-<p>The producer <code>computations/chi_4he_via_rust_lossless.py</code> needs <code>pyhecke_native.chi_q_via_gp</code> (Rust)
+<p>The producer <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_4he_via_rust_lossless.py"><code>computations/chi_4he_via_rust_lossless.py</code></a> needs <code>pyhecke_native.chi_q_via_gp</code> (Rust)
 for the H₁₂ χ evaluation. Building <code>tools/pyhecke-native</code> here FAILS: its <code>clarabel</code> Cargo dep is
 pinned to <code>github.com/litlfred/Clarabel.rs</code> — a repo OUTSIDE this session's <code>litlfred/qou</code> GitHub
 scope — so the agent proxy returns HTTP 403 on the git fetch (via libgit2 AND
 <code>CARGO_NET_GIT_FETCH_WITH_CLI=true</code>). Hard environment restriction, not code. Also: completing the
 witness is ~2.8 h (committed partial = 17/77 in 2241 s). Needs an env where <code>litlfred/Clarabel.rs</code> is
 reachable (or a prebuilt pyhecke_native wheel) + a dedicated long run. No change made. Audit:
-<code>docs/audits/2026-06-28-adhb-r5-multiterm-insufficient-b0vf-native-blocked.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-adhb-r5-multiterm-insufficient-b0vf-native-blocked.md"><code>docs/audits/2026-06-28-adhb-r5-multiterm-insufficient-b0vf-native-blocked.md</code></a>.</p>
 <h2>CORRECTION (2026-06-28, same day) — NOT env-blocked; the above "not fixable" was WRONG</h2>
 <p>Owner pushed back ("Clarabel.rs in scope"). Re-diagnosed: the 403 was a git MISROUTING, not an
 egress denial. <code>litlfred/Clarabel.rs</code> IS reachable via the HTTPS egress proxy (40609); the 403 came
 from the global <code>insteadOf</code> rewrite forcing github.com through the SCOPED git proxy (41729, qou-only).
 Building with a git config that uses the egress proxy WORKS → <code>pyhecke-native 0.9.0</code> installs +
 imports (trace_weights_n + chi_q_via_gp). Recipe + correction:
-<code>docs/audits/2026-06-28-pyhecke-native-buildable-clarabel-egress-proxy.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-28-pyhecke-native-buildable-clarabel-egress-proxy.md"><code>docs/audits/2026-06-28-pyhecke-native-buildable-clarabel-egress-proxy.md</code></a>.</p>
 <p>Re-scoped b0vf: (1) the canonical lossless <code>chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json</code> is
 ALREADY 77/77 on main (the bean cites the separate non-<code>-matrix-m</code> 22/77 partial). (2) Running the
 Rust producer with my fresh 0.9.0 build reproduced 77/77 in 3.4 s but tr_M drifted at 1e-7 from the
@@ -1251,12 +1251,12 @@ ONLY via q₀: committed <code>q_0_50dps=1.1099785827513808…</code> vs current
 all 77 y_lambda identical). So the engine is canonical + consistent; the He4 χ cache is a
 <strong>q₀-convention witness refresh</strong> (tnjb/z5vu owner-gated class), NOT engine-blocked. Do NOT regen this
 one witness to the other pin in isolation (silent-q₀-flip hazard). No regen committed; tree clean.
-Audit: <code>docs/audits/2026-06-29-b0vf-chi-drift-is-q0-pin-not-engine.md</code>.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-b0vf-chi-drift-is-q0-pin-not-engine.md"><code>docs/audits/2026-06-29-b0vf-chi-drift-is-q0-pin-not-engine.md</code></a>.</p>
 <h2>SCALAR already solved via markov-peel (2026-06-29) — re-scope: per-partition is the only open need</h2>
 <p>Cross-checked the partial against the <strong>independent markov-peel</strong> method (Hecke NF + trace, no
 per-partition seminormal matrices). markov-peel He-4 <code>tr_M = 0.055358426266783106…</code> is <strong>complete</strong>,
 at the <strong>same muon pin</strong> (<code>…955573347</code>) as the 27/77 partial, in <strong>96.8 s</strong> — already on main
-(<code>markov/markov-peel-atomic-tr-m.witness.json</code>). The 27/77 χ-sum <code>0.055414100…</code> is the same observable
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov-peel-atomic-tr-m.witness.json"><code>markov/markov-peel-atomic-tr-m.witness.json</code></a>). The 27/77 χ-sum <code>0.055414100…</code> is the same observable
 at the same pin but incomplete: gap = <strong>5.567e-5 (0.1006 %)</strong> = the net of the 50 missing (≥3-row)
 partitions. So:</p>
 <ul>
@@ -1270,13 +1270,13 @@ owner-gated q₀ migration (tnjb/z5vu), not in scope.</li>
 5.6e-5, established by markov-peel.</li>
 </ul>
 <p>Partial witness flagged known-incomplete (benign note field; no numeric/q₀ change). No regen; tree clean.
-Audit: <code>docs/audits/2026-06-29-b0vf-markov-peel-crosscheck-he4-scalar.md</code>.</p>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-b0vf-markov-peel-crosscheck-he4-scalar.md"><code>docs/audits/2026-06-29-b0vf-markov-peel-crosscheck-he4-scalar.md</code></a>.</p>
 <ul>
 <li>
-<p><strong>Round 93 PR (<code>litlfred/qou#8497</code>)</strong>: Formalized <code>SeventySevenPartitionCompletionLedger</code>, <code>canonicalSeventySevenPartitionCompletionLedger</code>, <code>partition_two_square_composition</code>, and <code>round_ninety_three_joint_certificate</code> in <code>QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion</code> with 80-dps witness (<code>HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774</code>).</p>
+<p><strong>Round 93 PR (<a href="https://github.com/litlfred/qou/issues/8497"><code>litlfred/qou#8497</code></a>)</strong>: Formalized <code>SeventySevenPartitionCompletionLedger</code>, <code>canonicalSeventySevenPartitionCompletionLedger</code>, <code>partition_two_square_composition</code>, and <code>round_ninety_three_joint_certificate</code> in <code>QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion</code> with 80-dps witness (<code>HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774</code>).</p>
 </li>
 <li>
-<p><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <code>#10062</code> (<code>a1d62c22095c</code> -> <code>4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2</code>): <code>b0vf</code> <code>77/77</code> ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, <code>qou-zvi7</code> 4 $\Delta_\lambda$ consumers at <code>>= 80 dps</code>, and <code>adhb</code> / <code>qou-sogb</code> <code>637 -> 0</code> raw <code>float64</code> drain on <code>r5_full_canonical_knot_solver.py</code> with 300-bit MPFR Clarabel.</p>
+<p><strong>2026-11-28 (completed)</strong>: Landed on <code>origin/main</code> via PR <a href="https://github.com/litlfred/qou/issues/10062"><code>#10062</code></a> (<a href="https://github.com/litlfred/qou/commit/a1d62c22095c"><code>a1d62c22095c</code></a> -> <a href="https://github.com/litlfred/qou/commit/4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2"><code>4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2</code></a>): <a href="./"><code>b0vf</code></a> <code>77/77</code> ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, <a href="../qou-zvi7/"><code>qou-zvi7</code></a> 4 $\Delta_\lambda$ consumers at <code>>= 80 dps</code>, and <a href="../adhb/"><code>adhb</code></a> / <a href="../qou-sogb/"><code>qou-sogb</code></a> <code>637 -> 0</code> raw <code>float64</code> drain on <code>r5_full_canonical_knot_solver.py</code> with 300-bit MPFR Clarabel.</p>
 </li>
 </ul>
 

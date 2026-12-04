@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T09:37:26Z">2026-08-23 09:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:11Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Ledger: computations/audits/q0-literal-classification.json (45 rows, substate a-blocked). Validator: computations/audits/q0_literal_classification_audit.py --strict. Audit doc: docs/audits/2026-08-23-q0-literal-transcription-classification.md. Opened by PR #5535.</p>
-<p>BLOCKED ON: owner ruling 2026-08-22 (#5500) moves the muon anchor A -> C (CODATA 2022). 66 of the 69 live divergent literals are B (CODATA 2018), which #5500 declares out of its own scope. Migrating them now pins them to a superseded value and collides with #5500's 53-witness regeneration.</p>
-<p>WHEN #5500 LANDS: (1) re-run hardcoded_q0_literal_families_audit -- its reference becomes C, so the 222 currently-'clean' A-prefix transcriptions become divergent and BASELINE_DIVERGENT must be re-baselined; (2) migrate the 45 to read the anchor, not to retype C; (3) fix the two mislabels (habiro_interpolation_wlambda Q0_PROTON, brane_tower_full_channel_trace_audit) and gap_a3_overshoot_robustness_check's now-expired 'do not fix this' comment in the same pass.</p>
+<p>Ledger: computations/audits/q0-literal-classification.json (45 rows, substate a-blocked). Validator: computations/audits/q0_literal_classification_audit.py --strict. Audit doc: docs/audits/2026-08-23-q0-literal-transcription-classification.md. Opened by <a href="https://github.com/litlfred/qou/pull/5535">PR #5535</a>.</p>
+<p>BLOCKED ON: owner ruling 2026-08-22 (<a href="https://github.com/litlfred/qou/issues/5500">#5500</a>) moves the muon anchor A -> C (CODATA 2022). 66 of the 69 live divergent literals are B (CODATA 2018), which <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> declares out of its own scope. Migrating them now pins them to a superseded value and collides with <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>'s 53-witness regeneration.</p>
+<p>WHEN <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> LANDS: (1) re-run hardcoded_q0_literal_families_audit -- its reference becomes C, so the 222 currently-'clean' A-prefix transcriptions become divergent and BASELINE_DIVERGENT must be re-baselined; (2) migrate the 45 to read the anchor, not to retype C; (3) fix the two mislabels (habiro_interpolation_wlambda Q0_PROTON, brane_tower_full_channel_trace_audit) and gap_a3_overshoot_robustness_check's now-expired 'do not fix this' comment in the same pass.</p>
 <p>CORRECTED under review (same PR, before merge). The title says 45; the measured
-number is 37, and the original blanket reason -- 'blocked on #5500' -- was
+number is 37, and the original blanket reason -- 'blocked on <a href="https://github.com/litlfred/qou/issues/5500">#5500</a>' -- was
 wrong. It argues against TRANSCRIBING C; it does not argue against READING the
 anchor, which is what the migration is. Re-measured, the 45 split three ways:</p>
 <p>migratable now  10 -> 8 migrated here.  Emits NO witness, so reading the
@@ -1233,7 +1233,7 @@ Established by scanning for WitnessBuilder / json.dump /
 .save( , not assumed from the family label. All 8 re-run at
 exit 0, assertions intact, no witness file touched.
 cost-deferred   32.  Emits a witness: reading the anchor regenerates it B->A
-now and #5500 regenerates it A->C, i.e. twice, and each
+now and <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> regenerates it A->C, i.e. twice, and each
 regeneration is a place an unexplained number slips through
 (measured happening 3x in this PR).
 correctness     5.  Reading the anchor does NOT close the defect: 2 carry a
@@ -1242,13 +1242,13 @@ straddle -- gap_a3_overshoot_robustness_check says so in its
 own comment, and I migrated then reverted it), 2 read
 y_lambda from a B-built witness, 1 computes nothing.</p>
 <p>So THIS BEAN now covers the 32 cost-deferred only. The 5 correctness cases are
-independent of #5500 and need their frozen companions recomputed, not a re-pin.
+independent of <a href="https://github.com/litlfred/qou/issues/5500">#5500</a> and need their frozen companions recomputed, not a re-pin.
 Ratchet 71 -> 61.</p>
-<h2>Progress Update (2026-11-16, PR #8184)</h2>
+<h2>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8184">PR #8184</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/AnchorManifestTriageAndAmeFloatDrain.lean</code> (wired into <code>QOU.lean</code>, <code>0</code> <code>sorry</code>, <code>0</code> vacuity advisories across all 7 static audits).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Paired with 50-dps <code>mpmath</code> + <code>sympy</code> verification probe <code>computations/probes/anchor_manifest_triage_and_ame_float_drain_probe.py</code> and stamped witness <code>computations/probes/anchor-manifest-triage-and-ame-float-drain.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields, <code>scriptCommitSha: 100f1be37af2187c6d27ac18b72a859b25538c6c</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting merge of PR <a href="https://github.com/litlfred/qou/pull/8184"><code>litlfred/qou#8184</code></a> (<a href="https://github.com/litlfred/qou/commit/0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd"><code>0a6bb0fe54cf925fb3bdc7285374e8ee0913d6dd</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

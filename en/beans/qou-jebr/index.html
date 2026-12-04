@@ -1222,7 +1222,7 @@ same day</strong>. Probe: <code>no_within_generator_noncommutativity_probe</code
 <code>M = alpha*1 + beta*S</code> with <code>S = [[h,1],[1,0]]</code>, readout
 <code>Vhat = z*M[1][0] + M[1][1] = z*beta + alpha</code>.</p>
 <p>Checked against a known value <strong>before</strong> using it: a single crossing is
-<code>M = S + d*1</code>, giving <code>Vhat = z + d</code> — exactly the bond factor <code>qou-m3sh</code> proved
+<code>M = S + d*1</code>, giving <code>Vhat = z + d</code> — exactly the bond factor <a href="../qou-m3sh/"><code>qou-m3sh</code></a> proved
 and <code>ChainTraceFactor.twoStrandTrace_eq</code> formalises. The readout in my retracted
 test, <code>z*M[0,0] + M[1,0]</code>, is the one in
 <code>computations/_deprecated/transfer_matrix_symbolic.py</code>; it is deprecated and does
@@ -1252,16 +1252,16 @@ depends only on that nucleon's type. Summed that is
 within a generator mixes two different nucleons, and a quadratic in <code>N - Z</code>
 needs exactly that.</p>
 <p>So the type-two direction now closes for a <strong>third</strong> independent reason, on top
-of the per-partition scales and the logarithm (<code>qou-eqwg</code>).</p>
+of the per-partition scales and the logarithm (<a href="../qou-eqwg/"><code>qou-eqwg</code></a>).</p>
 <h2>Summary of Changes</h2>
 <ul>
-<li><code>computations/probes/no_within_generator_noncommutativity_probe.py</code> (6/6,
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/no_within_generator_noncommutativity_probe.py"><code>computations/probes/no_within_generator_noncommutativity_probe.py</code></a> (6/6,
 float64-gate clean): convention pinned against the proved value, commutator
 shown zero identically, the non-multiplicativity defect computed in closed
 form, and the interface-generator crossing counts verified.</li>
 <li>Nothing wired, nothing fitted, no binding claim.</li>
 </ul>
-<p>Not touched: <code>qou-bygw</code>, whose band generators DO span several generators and
+<p>Not touched: <a href="../qou-bygw/"><code>qou-bygw</code></a>, whose band generators DO span several generators and
 genuinely fail to commute — still blocked on a modelling decision.</p>
 
 

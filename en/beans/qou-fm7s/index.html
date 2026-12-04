@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <code>qou-vo9t</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-vo9t/">Session: Bring obstruction coefficients + Yekutieli gerbe infrastructure</a> <a href="../qou-vo9t/"><code>qou-vo9t</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-12T20:57:48Z">2026-10-12 20:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:22Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1232,13 +1232,13 @@ details.bb-more > .bb-log-list {
 </ul>
 </li>
 <li><strong>True conditional statement (contrapositive of Beirão da Veiga–Berselli):</strong> a smooth-solution blowup forces the vorticity line field to lose ½-Hölder coherence. The corpus's anti-parallel argument never addresses filament bending.</li>
-<li><strong>Audit:</strong> <code>docs/audits/2026-10-12-ns-v1-geometric-depletion.md</code>.</li>
+<li><strong>Audit:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-10-12-ns-v1-geometric-depletion.md"><code>docs/audits/2026-10-12-ns-v1-geometric-depletion.md</code></a>.</li>
 <li><strong>Next:</strong> filament-curvature probe; owner decision on what Θ is off the filament; ingest the literature.</li>
 </ul>
 <h2>2026-10-13: owner Q1 enacted on branch <code>ns-q1-levi</code> (status stays in-progress; the conjecture is open)</h2>
 <p>Owner decision, verbatim: "Q1 Θ = f·ξ♭". The Levi chain is re-scoped onto the vorticity line field on the 3D flow domain (ℝ³ or T³, not 𝒮).</p>
 <ul>
-<li><strong><code>prop:core-levi-form</code></strong> (<code>c1ab1bf9fb</code>, <code>6e44754d91</code>): the statement is now unconditional geometry.
+<li><strong><code>prop:core-levi-form</code></strong> (<a href="https://github.com/litlfred/qou/commit/c1ab1bf9fb"><code>c1ab1bf9fb</code></a>, <a href="https://github.com/litlfred/qou/commit/6e44754d91"><code>6e44754d91</code></a>): the statement is now unconditional geometry.
 <ul>
 <li>ker Θ = ξ^⊥.</li>
 <li>Θ∧dΘ = f²(ξ·curl ξ) vol, so contact iff ξ·curl ξ ≠ 0, independently of f.</li>
@@ -1247,7 +1247,7 @@ details.bb-more > .bb-log-list {
 <li>Removed: the two-eigenvalue pair, cond, the aspect identities (a)–(e) and the conditional banner. They are recorded in an authorNotes caveat. Lean <code>QOU.FluidDynamics.CoreLevi</code> (generic CommRing): <code>helicity_rescale</code>, <code>contact_iff_rescale</code>, <code>levi_restriction_rank_one</code>, <code>core_levi_form</code>.</li>
 </ul>
 </li>
-<li><strong><code>conj:levi-degeneracy</code></strong> (<code>90111696b4</code>):
+<li><strong><code>conj:levi-degeneracy</code></strong> (<a href="https://github.com/litlfred/qou/commit/90111696b4"><code>90111696b4</code></a>):
 <ul>
 <li>Branch (A) is withdrawn, refuted under this reading by the Beltrami solution (scope (b) for that implication). Lean <code>beltrami_refutes_branchA</code> checks curl ξ = ξ, ξ·curl ξ = 1, the heat equation and |ω|² ≤ 1.</li>
 <li>C_L, β and regime (C) are withdrawn as undefined.</li>
@@ -1256,9 +1256,9 @@ details.bb-more > .bb-log-list {
 <li>The old q-ladder degeneracy-set class is removed (no other consumer).</li>
 </ul>
 </li>
-<li><strong><code>rem:townsend-biot-savart-strain</code></strong> (<code>b2f09afea9</code>): κ² is the core aspect ratio, not a Levi condition number. The inference "flattening ⇒ branch (B)" is removed, and a stale "limit is a sorry" docstring is corrected.</li>
-<li><strong><code>rem:crow-approach-amplification</code></strong> (<code>b0bcf51191</code>): the consequences are re-attached to the 2D reduction, and Crow bending is tied to the BdVB necessary condition (scope (a)).</li>
-<li><strong>refs</strong> (<code>d2681faa2b</code>): <code>constantin1993</code> and <code>beiraodaveiga2002</code>. DOIs are not verified and are omitted; the primary texts are not held.</li>
+<li><strong><code>rem:townsend-biot-savart-strain</code></strong> (<a href="https://github.com/litlfred/qou/commit/b2f09afea9"><code>b2f09afea9</code></a>): κ² is the core aspect ratio, not a Levi condition number. The inference "flattening ⇒ branch (B)" is removed, and a stale "limit is a sorry" docstring is corrected.</li>
+<li><strong><code>rem:crow-approach-amplification</code></strong> (<a href="https://github.com/litlfred/qou/commit/b0bcf51191"><code>b0bcf51191</code></a>): the consequences are re-attached to the 2D reduction, and Crow bending is tied to the BdVB necessary condition (scope (a)).</li>
+<li><strong>refs</strong> (<a href="https://github.com/litlfred/qou/commit/d2681faa2b"><code>d2681faa2b</code></a>): <code>constantin1993</code> and <code>beiraodaveiga2002</code>. DOIs are not verified and are omitted; the primary texts are not held.</li>
 <li><strong>Verification:</strong>
 <ul>
 <li>lean-direct <code>-DautoImplicit=false -s 65536</code> exits 0 on all three changed .lean files.</li>
@@ -1277,7 +1277,7 @@ details.bb-more > .bb-log-list {
 </li>
 </ul>
 <h2>2026-10-13 — consumers re-scoped (owner option 2), branch <code>ns-levi-consumers</code></h2>
-<p>Base <code>f56e6d2b1f</code>. All nine consumers named above as "not edited" are re-scoped onto the Levi scalar ξ·curl ξ:</p>
+<p>Base <a href="https://github.com/litlfred/qou/commit/f56e6d2b1f"><code>f56e6d2b1f</code></a>. All nine consumers named above as "not edited" are re-scoped onto the Levi scalar ξ·curl ξ:</p>
 <ul>
 <li><code>rem:core-levi-interpretation</code>: "NS blows up ⟺ Levi non-degenerate ⟺ κ=O(1)", both outcome readings and the root-of-unity aspect-ratio-as-Levi bound withdrawn; restated as what ξ·curl ξ measures + open branch (B) + cited BdV–B contrapositive. Title changed; uses drops prop:root-of-unity-truncation.</li>
 <li><code>rem:hyperbolic-overlap-saturation</code>: ODE lock κ² = πν/(2Γ+πν) > 0 kept as a core-shape result (Lean unchanged); "Levi non-degenerate / both eigenvalues / branch (A) ⇒ blow-up" withdrawn. Stale πν/Γ in the opening corrected to its own boxed value.</li>
@@ -1286,7 +1286,7 @@ details.bb-more > .bb-log-list {
 <li>Lean: <code>LeviGrowthTrichotomy</code> → <code>GrowthExponent</code> (branchA/branchB/leviNonDegenerate removed, <code>levi_branches_exclusive</code> removed); <code>linear_condNumber_degenerate</code> withdrawn; <code>linear_seq_forces_beta_one</code> kept as an aspect-ratio statement. Old theorem names kept as deprecated aliases. lean-direct exit 0, axioms ⊆ {propext, Classical.choice, Quot.sound}.</li>
 </ul>
 <p>Old text of every block is recorded verbatim in its authorNotes. run-validate 9 → 8 (the drop is the no-orphan-sidecar warning clearing once qa-sweep created test/results; no content change).</p>
-<p><strong>Still carrying withdrawn statements, NOT in the nine and NOT edited (owner call):</strong> <code>QOU/FluidDynamics/yekutieli_levi_unification.lean</code> (step (d) as a class field; branch A/B theorems), <code>QOU/FluidDynamics/qou_ns_in_qou.lean</code> (<code>QOUFluidUniverseLevi</code>, <code>qou_levi_nondegenerate</code>, branch A), <code>ns-singularity-descartes-proof.md</code> (lists "non-degeneracy of the Levi form via the core-Levi equivalence" as input 3 of the NS-singularity theorem), <code>ns-singularity-descartes-interpretation.md</code> ("core-Levi bounding"), and the stale titles for prop:core-levi-form / conj:levi-degeneracy in <code>index-of-definitions/definition-index.md</code>. The conjecture (branch B) remains open; this bean stays in-progress.</p>
+<p><strong>Still carrying withdrawn statements, NOT in the nine and NOT edited (owner call):</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/yekutieli_levi_unification.lean"><code>QOU/FluidDynamics/yekutieli_levi_unification.lean</code></a> (step (d) as a class field; branch A/B theorems), <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/qou_ns_in_qou.lean"><code>QOU/FluidDynamics/qou_ns_in_qou.lean</code></a> (<code>QOUFluidUniverseLevi</code>, <code>qou_levi_nondegenerate</code>, branch A), <code>ns-singularity-descartes-proof.md</code> (lists "non-degeneracy of the Levi form via the core-Levi equivalence" as input 3 of the NS-singularity theorem), <code>ns-singularity-descartes-interpretation.md</code> ("core-Levi bounding"), and the stale titles for prop:core-levi-form / conj:levi-degeneracy in <code>index-of-definitions/definition-index.md</code>. The conjecture (branch B) remains open; this bean stays in-progress.</p>
 <h2>2026-11-15 — leftovers re-scoped (owner option 1), commit bb9fbdf6d on <code>claude/bold-gates-00l1bl</code></h2>
 <p>Owner chose option 1 ("re-scope all five, and search for files the old scan missed") in the project thread "Settle open-problem leftovers".</p>
 <ul>
@@ -1303,7 +1303,7 @@ Status stays in-progress: branch (B) is open.</li>
 the Kummer justification is dropped. Field names and <code>descartesQOU</code> unchanged.
 lean-direct exit 0; <code>qou_internal_ns_singular</code> uses no axioms,
 <code>descartes_internal_ns_singular</code> only <code>propext</code>.</p>
-<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, issue #8808)</h2>
+<h2>2026-11-21 (bean-drain sibling bring-gerbe-ns, session_01Qmmkt6JCxoNkQcgaG1tFNF, <a href="https://github.com/litlfred/qou/issues/8808">issue #8808</a>)</h2>
 <p>Superseded-premise check (owner, 2026-11-21: photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean; its subject is surface topology / gerbes / NS and touches none of them.
 No change on main since 2026-11-15; branch (B) of conj:levi-degeneracy remains open. Not touched in this pass.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

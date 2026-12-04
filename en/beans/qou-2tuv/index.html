@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T11:25:45Z">2026-08-16 11:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:15:58Z">2026-11-20 16:15 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What the audit recommends, and why its Path A is not available</h2>
-<p><code>docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md</code> recommends <strong>Path A</strong>:
-"Fix <code>pyhecke/atom.py</code> to compute Wedderburn weights dynamically from
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md"><code>docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md</code></a> recommends <strong>Path A</strong>:
+"Fix <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a> to compute Wedderburn weights dynamically from
 <code>partitions_of(3A)</code> → 15+ callers fixed automatically. Path A is much cleaner."</p>
 <p>Path A is not reachable. The H_{3A} Wedderburn sum runs over p(3A):</p>
 <pre><code> A     3A          p(3A)
@@ -1267,7 +1267,7 @@ at A=2. The third generator is the striking one: H_3 says 0.34, H_{3A} says
 7e-05 — four orders of magnitude, and it is the dominant term in the log sum.</p>
 <h3>What this does NOT establish</h3>
 <p>One data point is not an A-dependence. The heavy-A deficit is a ~3.5x
-UNDER-prediction (B_pred/B_AME plateaus at ~0.28 for A >= 12, qou-53p1), so a
+UNDER-prediction (B_pred/B_AME plateaus at ~0.28 for A >= 12, <a href="../qou-53p1/">qou-53p1</a>), so a
 correction of this sign and order is what those rows need — but at A=2 the
 model is already ~2x OVER (q-CLT D: +97.9%), and multiplying by 8.84 would make
 it far worse. So the H_3 fix is <strong>not</strong> a uniform rescale that repairs the
@@ -1298,7 +1298,7 @@ bug is real and the H_{3A} weights are the mathematically correct ones, but
 substituting them into THIS formula does not repair the table; it destroys the
 one atom that was closest.</p>
 <p>That is a genuine negative result and it constrains the answer to the wider
-question (qou-53p1: "wrong scaling factor? what missing?"). It rules out the
+question (<a href="../qou-53p1/">qou-53p1</a>: "wrong scaling factor? what missing?"). It rules out the
 most attractive hypothesis — that the heavy-A ~3.5x under-prediction and the
 H_3 weight error are the same defect. They are not: the weight error pushes
 binding UP by ~9x at A = 2, while the heavy-A rows need ~3.5x UP and the light
@@ -1387,7 +1387,7 @@ E_0             = 0.782333 MeV   (free-neutron beta-decay Q; "no Catalan")
 <p>Which is correct flips the deuteron from <strong>+37.7% to -71.2%</strong>. alpha is a
 derived volume scale (8G = Vol(Borromean)); E_0 is a calibration. Having both
 in the same table, on different channels, is a third incoherence alongside the
-convention split (qou-jm5i) and the H_3/H_{3A} split. <strong>This is the open
+convention split (<a href="../qou-jm5i/">qou-jm5i</a>) and the H_3/H_{3A} split. <strong>This is the open
 question and it is a physics call, not a code one.</strong></p>
 <h2>Also found</h2>
 <p><code>mass_from_tower_safe</code> imports <code>z_mark</code> from <code>mass_endomorphism</code>, which is
@@ -1407,7 +1407,7 @@ caller that swaps only the function gets my -1650%.</p>
 <p>Still blocked on: performance (3A=9 does not finish in 20 min, so the
 A-dependence is still unmeasured), and the alpha-vs-E_0 scale decision.</p>
 <hr>
-<h1>The performance blocker: it is the numpy/mpmath dtype leak (qou-5qwb), 642x</h1>
+<h1>The performance blocker: it is the numpy/mpmath dtype leak (<a href="../qou-5qwb/">qou-5qwb</a>), 642x</h1>
 <p>Profiled rather than guessed, and my first guess was wrong.</p>
 <p><strong>Not</strong> the seminormal construction — that is fast:</p>
 <pre><code>n=6   11 partitions   _cached_seminormal total  0.01s   sum dim^2 =     720
@@ -1425,11 +1425,11 @@ promotes to <strong>dtype=object</strong> and the matmul leaves BLAS for Python-
 mpmath arithmetic:</p>
 <pre><code>3 matmuls at dim=162:   as-is 18.928s   forced float64 0.0295s   ratio 642x
 </code></pre>
-<p>That is bean <strong>qou-5qwb</strong>'s exact failure mode, and it explains why 3A=9 does
+<p>That is bean <strong><a href="../qou-5qwb/">qou-5qwb</a></strong>'s exact failure mode, and it explains why 3A=9 does
 not finish while 3A=6 takes 0.6s: n=9 has partitions of dim up to 216 where
 n=6 tops out at 16.</p>
-<p>Provenance: the mpf coefficients arrive from <code>efcaf79ed</code> — the same NO-FLOAT64
-braid-word commit that cost <code>atom_per_generator_volumes</code> 11.5x (qou-53p1).
+<p>Provenance: the mpf coefficients arrive from <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> — the same NO-FLOAT64
+braid-word commit that cost <code>atom_per_generator_volumes</code> 11.5x (<a href="../qou-53p1/">qou-53p1</a>).
 Here it costs 642x, because this consumer does real matrix products.</p>
 <p><strong>The dtype-leak gate did not catch it.</strong> <code>numpy_mpmath_dtype_leak_audit.py</code> is
 blocking and was GREEN on every run this session. Worth a look on its own.</p>
@@ -1450,7 +1450,7 @@ mass_at_3A_proper.py:675 (binding_3A_tower)             DEFAULT
 <p><code>trace_convention_reconciliation.py</code> is the pointed one: a script whose job is
 reconciling trace conventions, built on the weight scheme that its own
 docstring says does not match the canonical Jones z.</p>
-<p><strong>And it was already condemned.</strong> <code>docs/audits/2026-05-11-plancherel-usage-audit.md</code>
+<p><strong>And it was already condemned.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-11-plancherel-usage-audit.md"><code>docs/audits/2026-05-11-plancherel-usage-audit.md</code></a>
 line 245 marks <code>normalized_plancherel_weights_3A</code> <strong>DEPRECATED</strong>:</p>
 <blockquote>
 <p>"rescales d_q^2/[n]_q! to force sum = 1 — Marked DEPRECATED — patch around
@@ -1459,7 +1459,7 @@ needed is itself the witness that q-deformed != Plancherel."</p>
 </blockquote>
 <p>Three months on it is still the default, still recommended by the live
 deprecation warning, and still the scheme that puts V_hat at the Phi_q pole.</p>
-<p>(The packaged copy <code>qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py</code> is
+<p>(The packaged copy <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py"><code>qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py</code></a> is
 NOT a diverged fork — it differs from <code>computations/</code> only by the
 <code>_path_bridge</code> import line.)</p>
 <h1>alpha vs E_0 — the repo's own taxonomy answers it</h1>
@@ -1488,7 +1488,7 @@ the same table on different channels, which is the situation today.</p>
 <hr>
 <h1>CAL-1/2/3: the corpus, and what binding_canonical.py gets wrong</h1>
 <h2>What the corpus says</h2>
-<p><code>docs/precision-goals.md</code> states the triple explicitly, in the error
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a> states the triple explicitly, in the error
 decomposition:</p>
 <pre><code>sigma_total(O) = sigma_theory(O, N)  (+)  sigma_CAL(O)
                  |__ framework's own      |__ propagated experimental error
@@ -1497,11 +1497,11 @@ decomposition:</p>
 </code></pre>
 <p>So <strong>CAL-1 = m_e, CAL-2 = q0 &#x3C;- m_p, CAL-3 = m_pi.</strong></p>
 <p>And Q_beta is <strong>scored as a prediction</strong>, not consumed as an input.
-<code>docs/precision-goals.md</code> L214:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a> L214:</p>
 <pre><code>| Q_beta | prediction (CAL-3 cross-check) | 0.78 ppm | 7.8 ppb |
 | 1279 ppb (1.28 ppm) | misses ~164x (de-fitted; N=5 ladder was a fit) |
 </code></pre>
-<p><code>docs/observable-sector-tracker.md</code> L64 is blunter still:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/observable-sector-tracker.md"><code>docs/observable-sector-tracker.md</code></a> L64 is blunter still:</p>
 <pre><code>| Q_beta | derived (CAL-1+2; **not** CAL-3 — CAL-3 is m_pi) | 1248 ppb |
 </code></pre>
 <h2>What binding_canonical.py says</h2>
@@ -1571,11 +1571,11 @@ mass_at_3A_proper             D (jones_wenzl only)  H_3A  Q_beta-as-"E_0"  misla
 <p>The resolution is one rule per axis, and two of the three are already decided:</p>
 <ol>
 <li><strong>Convention</strong> — D everywhere. Owner ruling 2026-08-09. This branch closed
-the last unregistered C site (qou-jm5i). DONE.</li>
+the last unregistered C site (<a href="../qou-jm5i/">qou-jm5i</a>). DONE.</li>
 <li><strong>Scale</strong> — one scale for every binding channel, and not Q_beta. OPEN,
 owner's call between alpha and E_0.</li>
 <li><strong>Weights</strong> — H_3 is wrong for A > 1 but H_{3A} is unaffordable past
-A ~ 2 today (qou-2tuv). Until that is resolved, a table spanning A = 1..418
+A ~ 2 today (<a href="./">qou-2tuv</a>). Until that is resolved, a table spanning A = 1..418
 must DECLARE the approximation rather than imply a prediction; this branch
 added that caveat.</li>
 </ol>
@@ -1695,7 +1695,7 @@ T    A=3  3A=9    > 600 s  DID NOT COMPLETE
 <p>So the A-dependence is <strong>still unmeasured</strong>, and <code>jones_wenzl</code> as the new
 default did not change that. The cost is not the weight scheme and not the
 matrix precision — it is that the braid word carries mpf in 19 of 35 steps
-(since <code>efcaf79ed</code>), so <code>c*sigma + d*I</code> is an object-dtype array either way and
+(since <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a>), so <code>c*sigma + d*I</code> is an object-dtype array either way and
 the matmul is Python-level at O(dim^3). At 3A=9 the largest partition has
 dim=216 where 3A=6 tops out at 16.</p>
 <p><strong>There is no cheap fix inside the NO-FLOAT64 directive.</strong> The 642x is
@@ -1734,7 +1734,7 @@ correct tower.</p>
 <h2>What this retracts</h2>
 <ul>
 <li>The <strong>default change is reverted</strong>. <code>normalized_plancherel</code> is restored.</li>
-<li>The <code>pyhecke/atom.py</code> deprecation text no longer endorses <code>jones_wenzl</code>; it
+<li>The <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a> deprecation text no longer endorses <code>jones_wenzl</code>; it
 now states that NEITHER scheme is known-good, with the numbers for both.</li>
 <li><strong>The "-30.1%, fully axiom-aligned" deuteron is withdrawn.</strong> Every row of
 that table which used <code>jones_wenzl</code> volumes — including the one I reported as
@@ -1803,7 +1803,7 @@ forms). The detector is directionally right and validated on the bug it was
 written for, but it is a regex approximation of an AST question and understates
 the surface by ~30%. Recorded on the PR, not fixed here.</p>
 <h2>CONFIRMED 3: the CAL-3 fix self-stales its own witness</h2>
-<p><code>computations/binding-canonical.witness.json</code> is tracked, unchanged by this
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-canonical.witness.json"><code>computations/binding-canonical.witness.json</code></a> is tracked, unchanged by this
 branch, and still publishes "free-neutron beta-decay Q-value, CAL-3 calibration
 input" — the exact wording the source edit corrects. And because <code>scriptHash</code> is
 sha256(source)[:12], editing the docstring makes the committed witness stale
@@ -1915,7 +1915,7 @@ broken, and the tower diverges on both correct ones. The incompatibility is
 between the Phi_q tower and Markov-normalised weights at this q0 and these A —
 <code>phi_q_safe</code>'s cap is not regularising an edge case, it is masking that the
 tower's own precondition (|V_hat| &#x3C; q0) is violated by construction.</p>
-<p>That reframes qou-2tuv's open item. It is not "pick a weight scheme"; it is one
+<p>That reframes <a href="./">qou-2tuv</a>'s open item. It is not "pick a weight scheme"; it is one
 of:
 (a) the Phi_q tower is the wrong consumer for these volumes;
 (b) V_hat's normalisation convention differs from what the tower expects by a
@@ -1970,7 +1970,7 @@ explicit callers, <code>binding_via_interface_knot.py:213,216</code> and
 <code>delta_lambda_v_hat_z_transfer_phase5d_4.py:109,111</code>, both pass
 <code>normalized_plancherel</code>.</li>
 <li><code>omega_lambda_formula_guess</code> — genuinely reference-only, as its docstring
-claims. Only the two definitions (computations/ + the qou-mass copy) and the
+claims. Only the two definitions (computations/ + the <a href="../qou-mass/">qou-mass</a> copy) and the
 two docstring citations I added.</li>
 <li><code>jones_wenzl_weight</code> — reached only from <code>ocneanu_weights_3A</code>, which is
 reached only via <code>weight_scheme="jones_wenzl"</code>, which nothing passes.</li>
@@ -2036,7 +2036,7 @@ D/T/4He on the clamped path) points at a per-generator scale factor, since the
 generator count grows as 3A−1. That is a measurement I can make next.</p>
 <h2>Precedent I walked into</h2>
 <p><code>_li_2_q_util.py:157</code> already documents this exact failure mode, from bean
-<code>qou-cw27</code>: <em>"<code>li_2_q</code> hard-returned <code>inf</code> for <code>|z| >= q</code>, and that GUARD — not
+<a href="../qou-cw27/"><code>qou-cw27</code></a>: <em>"<code>li_2_q</code> hard-returned <code>inf</code> for <code>|z| >= q</code>, and that GUARD — not
 the function — is what made the atom-word brane tower 'diverge for Z >= 2'."</em>
 Same trap, one guard over. Worth a standing rule: when a verdict says "pole",
 print the argument, the radius, and the guard as three separate numbers.</p>
@@ -2055,12 +2055,12 @@ cross maximum there was not re-measured.</p>
 <hr>
 <h2>prepare-merge (2026-08-22)</h2>
 <p>Branch <code>claude/mass-table-comprehensive-triage</code> is merged-up, green and pushed
-at <code>b42462c8e</code>. Base had moved <strong>552 commits</strong> — my earlier "0 behind" reading
+at <a href="https://github.com/litlfred/qou/commit/b42462c8e"><code>b42462c8e</code></a>. Base had moved <strong>552 commits</strong> — my earlier "0 behind" reading
 was against a stale <code>origin/main</code>.</p>
 <p>Two files overlapped; one conflicted. <strong><code>binding-canonical.witness.json</code></strong> — my
 commit e429d73f had regenerated it to <code>q0Anchor: muon</code>, reasoning from
 <code>q0_anchor_manifest.json</code>, which at my base listed <code>binding_canonical</code> under
-<code>ideal_muon</code> (256 entries). Main has since migrated (<code>da2968cc3</code>, "first
+<code>ideal_muon</code> (256 entries). Main has since migrated (<a href="https://github.com/litlfred/qou/commit/da2968cc3"><code>da2968cc3</code></a>, "first
 witnesses at the proton pin"): the manifest now lists it under
 <code>physical_proton</code> (406 entries; <code>ideal_muon</code> is down to 3). <strong>My premise was
 right at my base and is now superseded</strong> — the muon flip is dropped.</p>
@@ -2072,7 +2072,7 @@ carries <code>q0Anchor: proton</code> + the new hash. Every numeric field is unc
 environment (mpmath 1.3.0 -> 1.4.1), and the 1.45e-11% drift on <code>B_MeV</code> traces
 to that bump — recorded rather than hidden, since closing the scriptHash left no
 way to avoid it.</p>
-<p><strong>Gates:</strong> <code>scripts/precision-gates.sh</code> exit 0, <em>"All blocking precision gates
+<p><strong>Gates:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> exit 0, <em>"All blocking precision gates
 green."</em> <code>probe-float64-guard.py --diff</code> exit 0 — and comparing main's copy of
 <code>mass_at_3A_proper.py</code> against ours in-tree gives <strong>16 hits each</strong>, so this
 branch adds none.</p>
@@ -2082,7 +2082,7 @@ branch adds none.</p>
 gaining <code>q0Value</code>). No row changed class and binding-canonical was already
 <code>proton-pin</code> on both sides, so that is <strong>main's audit witness being stale
 against main's own tree</strong>, not fallout from this branch. Reverted rather than
-folded in — it belongs to the witness drain (qou-ad4t). Worth someone's
+folded in — it belongs to the witness drain (<a href="../qou-ad4t/">qou-ad4t</a>). Worth someone's
 attention: it means the committed drift audit under-reports the proton-pin
 count by 2.</p>
 <hr>
@@ -2218,7 +2218,7 @@ still calls <code>phi_q_safe</code>, and whether that is a live defect depends o
 its callers are in binding or mass context — which I have not audited.</p>
 <h2>Container note</h2>
 <p>The seminormal/Ocneanu cache is created <strong>relative to the importing module's
-directory</strong>. Adding <code>qou-mass/src/qou_mass/_internal</code> to <code>sys.path</code> put 13 GB in
+directory</strong>. Adding <a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/_internal"><code>qou-mass/src/qou_mass/_internal</code></a> to <code>sys.path</code> put 13 GB in
 <code>_internal/.cache</code> rather than <code>computations/.cache</code>, and filled the disk at the
 A = 4 sweep a second time. Clear both paths, not just the one you remember.</p>
 <hr>
@@ -2256,11 +2256,11 @@ docstring</strong>: the deprecation notice was prepended without removing the or
 leaving the old <code>B = E_0 · ( |tr_M(W_free)| − |tr_M(W_atom)| )</code> text as a no-op
 expression statement at line 841.</p>
 <h1>A defect in my own branch, found and fixed</h1>
-<p><code>qou-mass/src/qou_mass/_internal/</code> is <strong>generated</strong> by
-<code>scripts/sync-qou-mass-vendor.py</code>, whose own header says the copies are
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/_internal"><code>qou-mass/src/qou_mass/_internal/</code></a> is <strong>generated</strong> by
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-qou-mass-vendor.py"><code>scripts/sync-qou-mass-vendor.py</code></a>, whose own header says the copies are
 generated "and <code>--check</code> makes a drifted copy a test failure rather than a
 discovery three months later".</p>
-<p>My commit a3fc90dd3 edited <code>computations/mass_at_3A_proper.py</code> (adding the
+<p>My commit a3fc90dd3 edited <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a> (adding the
 <code>QOU_H3A_MPF</code> path) without re-running the sync. Measured:</p>
 <pre><code>drift between the two copies on origin/main :  2 lines
 drift on my branch before this fix          : 80 lines
@@ -2271,8 +2271,8 @@ QOU_H3A_MPF refs: computations/ = 4,  vendored = 0
 main's, not mine. Drift is back to main's 2-line baseline and <code>QOU_H3A_MPF</code> is
 now 4/4 in both copies.</p>
 <h2>Why prepare-merge missed it</h2>
-<p>I ran <code>scripts/precision-gates.sh</code> and it was green. The vendor-mirror check is
-wired into a <strong>different</strong> suite — <code>scripts/staleness-gates.sh:72</code> — which I did
+<p>I ran <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> and it was green. The vendor-mirror check is
+wired into a <strong>different</strong> suite — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh#L72"><code>scripts/staleness-gates.sh:72</code></a> — which I did
 not run. Two separate gate arrays, and the repo's own warning ("A GATE OUTSIDE
 THIS ARRAY IS A GATE NOBODY RUNS") applies across them as well as within them.
 <code>staleness-gates.sh</code> exits 1 on my branch, but on pre-existing reds: the vendor
@@ -2440,10 +2440,10 @@ FLOAT64."</em> This ground is covered and actively draining; I re-derived it.</p
 <p>952 sites set precision <strong>below</strong> the canonical <code>OUTPUT_DPS = 60</code> — 610 at
 dps=50, 213 at 40, 92 at 30 — against 447 at or above, with only 145 files
 importing the constants at all. The 50s look like leftovers from before the
-2026-05-31 bump (50→60 / 65→70, PR #1595) that never followed.</p>
+2026-05-31 bump (50→60 / 65→70, <a href="https://github.com/litlfred/qou/pull/1595">PR #1595</a>) that never followed.</p>
 <p>That is a different defect from never-raises-dps: these DO raise dps, to a value
 that stopped being canonical, so no existing ratchet sees them. Filed as
-<strong>qou-zo4i</strong> rather than bulk-edited — raising precision changes every value those
+<strong><a href="../qou-zo4i/">qou-zo4i</a></strong> rather than bulk-edited — raising precision changes every value those
 producers emit, and whether the 50s are deliberate is an owner call.</p>
 <h2>Verified</h2>
 <p><code>precision-gates.sh</code> exit 0, all blocking green (so all three dps ratchets pass
@@ -2451,7 +2451,7 @@ with this change). Vendored copy re-synced and carries <code>COMPUTE_DPS</code>;
 <code>import qou_mass</code> works. Term now
 <code>0.448622537258032831723547046137130408215229049</code>, carrying digits beyond
 float64.</p>
-<h2>⚠ The <code>jones_wenzl</code> rows in the deuteron table came from a WRONG formula (2026-08-23, PR #5575)</h2>
+<h2>⚠ The <code>jones_wenzl</code> rows in the deuteron table came from a WRONG formula (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p>Flagging rather than editing your conclusions — the re-measurement is yours.</p>
 <p><code>computations/mass_at_3A_proper.py::jones_wenzl_weight</code>, the source of every <code>jones_wenzl</code> row
 above, <strong>was not the Ocneanu weight</strong>. It never reproduces the Lean-proved n=3 weights
@@ -2497,10 +2497,10 @@ normalisation artifact.</p>
 over 1. Both need a re-run. The corrected formula is now in place (derived in exact Q(q,z), Lean-
 proved against the n=3 weights, <code>mpmath</code> end to end), so re-running the table should be a
 straight repeat.</p>
-<p>Derivation + validation: <code>computations/schurweyl/ocneanu_weight_general_n.py</code>. Lean:
-<code>QOU/SchurWeyl/OcneanuWeightMarkov3.lean</code>. Bean <code>qou-bsec</code>.</p>
-<p>2026-08-29 (bean qou-zloi, PR #5978): the cause is NOT the Markov-parameter
-convention, so do not chase the C->D cascade (qou-dchz) for this one.</p>
+<p>Derivation + validation: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_general_n.py"><code>computations/schurweyl/ocneanu_weight_general_n.py</code></a>. Lean:
+<code>QOU/SchurWeyl/OcneanuWeightMarkov3.lean</code>. Bean <a href="../qou-bsec/"><code>qou-bsec</code></a>.</p>
+<p>2026-08-29 (bean <a href="../qou-zloi/">qou-zloi</a>, <a href="https://github.com/litlfred/qou/pull/5978">PR #5978</a>): the cause is NOT the Markov-parameter
+convention, so do not chase the C->D cascade (<a href="../qou-dchz/">qou-dchz</a>) for this one.</p>
 <p><code>per_generator_V_hat_3A</code> is affine in Z = Sum_lambda omega_lambda
 tr(sigma^lambda)/dim lambda, and the production normalized_plancherel scheme
 pins Z = h/2 = 0.10453014 by symmetry -- 79 % below convention C, 83 % below D,
@@ -2525,7 +2525,7 @@ contradicts the bean above; three facts are added, and two of them are new.</p>
 r[0]['full'] = mpf('1.0802151925176549')
 </code></pre>
 <p>That reproduces this bean's own <code>legacy (H_3)</code> figure <code>1.08022</code> exactly, 3.7
-months after <code>docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md</code>. Because it
+months after <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md"><code>docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md</code></a>. Because it
 returns rather than raising, <strong>every caller that does not read warnings silently
 receives H_3 weights</strong> — the failure is quiet, not loud. Compare
 <code>mass_at_3A_proper.per_generator_V_hat_3A(1,1)[0]['full'] = 0.6713858243916997</code>:
@@ -2555,46 +2555,46 @@ the measurement only.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-15 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under carrier M7 (qou-g16t) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>Progress Update (PR #8215)</h2>
+<p>Tracked under carrier M7 (<a href="../qou-g16t/">qou-g16t</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Pure Lean 4 formalization wired into <code>QOU.lean</code> (<code>FreeNucleonPrecisionStraddleDefect.lean</code>, <code>TowerPartitionGrowthAndWeightSubstitution.lean</code>, <code>InterfaceScaleFloorAndBandDisjointness.lean</code>, <code>SWaveAntisymmetryIsospinGrading.lean</code>; 0 <code>sorry</code>, 0 vacuity advisories across all 6 static audits)</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> 50-dps <code>mpmath</code> + exact integer-partition DP probe (<code>computations/probes/free_nucleon_straddle_h3a_band_isospin_probe.py</code>) and stamped witness (<code>computations/probes/free-nucleon-straddle-h3a-band-isospin-probe.witness.json</code>, 0 raw <code>float64</code> fields)</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of PR #8215 (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting adversarial review and Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a> (<code>ready: 5d009c2bc892c5362b5b72a46c0f7f2e162d8d40</code>)</li>
 </ul>
 <h2>2026-11-17 sibling sweep</h2>
 <p>H3/H3A layer straddle in computations/mass_formula_6term.py (two inputs on different layers in one quantity). Left: move the whole quantity to one layer, re-run the producer.
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
 <h2>2026-11-18 measurement (session_0151ZZJxLhUX4zjeYHxiouec), measure only</h2>
-<p>Re-ran <code>computations/pyhecke_h3_vs_h3a_impact_comparison.py</code> on main 313af682e (A &#x3C;= 4; ⁶Li at n=18 was stopped because its seminormal cache filled the disk).</p>
+<p>Re-ran <a href="https://github.com/litlfred/qou/blob/HEAD/computations/pyhecke_h3_vs_h3a_impact_comparison.py"><code>computations/pyhecke_h3_vs_h3a_impact_comparison.py</code></a> on main 313af682e (A &#x3C;= 4; ⁶Li at n=18 was stopped because its seminormal cache filled the disk).</p>
 <ul>
 <li>max|ΔV̂_full| = 0.4088294 (37.85 %) for p, D, T, ³He and ⁴He, the same figure each time. The neutron gives 0.3894355 (41.38 %).</li>
 <li><strong>The gap is already present at A = 1, where H_3 = H_{3A}.</strong> So this script does NOT measure the H_3-vs-H_{3A} straddle. It measures a difference of definition between <code>pyhecke.atom.atom_per_generator_volumes</code> and <code>mass_at_3A_proper.per_generator_V_hat_3A</code>. At A=1 the legacy proton generator 0 gives full = 1.0802 and the proper one gives 0.6714.</li>
 <li>The legacy weights are <code>pyhecke.gram</code> W_SYM = W_ALT = 0.165461, W_STD = 0.669077. These are not the convention-D Markov weights y_λ·dim_λ = (0.5054, 0.4946, 0). The alternating block carries weight 0.165 where D gives it 0. The proper arm defaults to <code>normalized_plancherel</code>. Neither arm uses the D Markov trace.</li>
-<li>Consequence: the "straddle" inside <code>mass_formula_6term.py</code> (terms 2+3 legacy, term 4 σ_3A) cannot be priced by this script. Pricing it needs the two arms on one weight family first. Whether that family is D or Plancherel is the owner's call (<code>y_lambda_conflation_audit</code>, qou-za3q). Overlaps PR #8215. No code changed.</li>
+<li>Consequence: the "straddle" inside <code>mass_formula_6term.py</code> (terms 2+3 legacy, term 4 σ_3A) cannot be priced by this script. Pricing it needs the two arms on one weight family first. Whether that family is D or Plancherel is the owner's call (<code>y_lambda_conflation_audit</code>, <a href="../qou-za3q/">qou-za3q</a>). Overlaps <a href="https://github.com/litlfred/qou/pull/8215">PR #8215</a>. No code changed.</li>
 </ul>
 <h2>2026-11-20 — W2: under convention D the volumes sit past the Phi_q pole for T and 3He</h2>
-<p>Measured on #8521 (<code>brane_tower_isospin_diagnosis.py</code>): with V_hat_i = z*a_i+b_i, a neutron generator volume reaches the pole, so the sum of Phi_q is +inf for tritium and helium-3 and the isospin asymmetry is undefined (it was -2.24e7 Hecke units under the retired mixture). <code>paper_six_term_isotope_sweep</code> goes non-finite in the same way (t2 = -2.43e15 MeV). The pole problem recorded on this bean is now hit, not only approached. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
-<h2>2026-11-20 — W2: what the six-term sweep's divergence actually was (PR #8578, merged as fd5853d8cc)</h2>
+<p>Measured on <a href="https://github.com/litlfred/qou/issues/8521">#8521</a> (<code>brane_tower_isospin_diagnosis.py</code>): with V_hat_i = z*a_i+b_i, a neutron generator volume reaches the pole, so the sum of Phi_q is +inf for tritium and helium-3 and the isospin asymmetry is undefined (it was -2.24e7 Hecke units under the retired mixture). <code>paper_six_term_isotope_sweep</code> goes non-finite in the same way (t2 = -2.43e15 MeV). The pole problem recorded on this bean is now hit, not only approached. (session_01VQDpPfkCTEiKEWdANj7rYB)</p>
+<h2>2026-11-20 — W2: what the six-term sweep's divergence actually was (<a href="https://github.com/litlfred/qou/pull/8578">PR #8578</a>, merged as fd5853d8cc)</h2>
 <ul>
-<li><strong>li2q mode, the default.</strong> The −2.43e15 MeV term 2 was a truncated divergent power series, not a pole. The sweep had its own Li_2^q, summed to a fixed 300 terms with no check on the series' radius of convergence (|z| &#x3C; q0), and the D volumes 1.2824 and 1.1337 lie outside that radius. On the negative axis the function is analytic: −Li_2^q(−V) = (q−1/q)·Σ_k log(1 + V q^{−(2k+1)}). The sweep now uses <code>_li_2_q_util.li_2_q</code> (qou-cw27). Results: p 23.46, n 21.26, D 42.39, T 64.66, 3He 69.32, 4He 103.04 MeV. That is a ~97% miss for every isotope, so the six-term formula itself is still the open problem.</li>
+<li><strong>li2q mode, the default.</strong> The −2.43e15 MeV term 2 was a truncated divergent power series, not a pole. The sweep had its own Li_2^q, summed to a fixed 300 terms with no check on the series' radius of convergence (|z| &#x3C; q0), and the D volumes 1.2824 and 1.1337 lie outside that radius. On the negative axis the function is analytic: −Li_2^q(−V) = (q−1/q)·Σ_k log(1 + V q^{−(2k+1)}). The sweep now uses <code>_li_2_q_util.li_2_q</code> (<a href="../qou-cw27/">qou-cw27</a>). Results: p 23.46, n 21.26, D 42.39, T 64.66, 3He 69.32, 4He 103.04 MeV. That is a ~97% miss for every isotope, so the six-term formula itself is still the open problem.</li>
 <li><strong>brane-legacy mode, Φ_q.</strong> This one is a GENUINE pole at V = q0, and both D volumes are past it. Owner instruction 2026-11-20 was to report the divergence: term 2 and term 3 now return inf instead of skipping terms. Doing that exposed a second hidden defect: term 2 was 0 for EVERY isotope in every convention, because a dict was passed to Φ_q and the resulting TypeError was swallowed by <code>except: pass</code>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-22: "beans(qou-2tuv): 4He closes the pattern — max|V_hat| is A-invariant, and the failed guess is dead code"). The work may be partly or fully done. Read the bean before you close it.</p>
-<h2>2026-11-20 — OWNER RULING (Decision 1 on PR #8590): keep the pre-D V̂ mixture, labelled, until this pole is resolved</h2>
-<p>Carl, 2026-11-20 ~16:50. The mass-tower V̂ producers keep the retired q-Plancherel mixture W_sym/W_std/W_alt (≈ 0.165 / 0.669 / 0.165) rather than switching to the convention-D Markov trace <code>z·a+b</code>. Reason, measured on #8590 at the proton q₀: under D the proton V̂ is <strong>1.2824 > q₀ = 1.1100</strong>, past the Φ_q pole, so the tower gives <strong>m_p/m_e = ∞</strong> (m_e cat 32455.5, m_p cat +∞), against 9310.3 with the mixture. Switching first would replace a wrong number with ∞.</p>
-<p>Done in #8590 (commit a06009c1e8), no numbers moved: every site carries a code comment and a module constant <code>VHAT_WEIGHTS_LABEL</code> ("pre-convention-D mixture (q-Plancherel), kept by owner ruling 2026-11-20 until the Φ_q pole (qou-2tuv) is resolved; convention D gives m_p/m_e = ∞"); the producers that write a witness record it as parameter <code>vhat_weights</code>. Sites: mass_endomorphism, canonical_tower, substrate/hecke_core (no witness), habiro/habiro_exact_mass_endomorphism, terms_2_3_atom_per_gen_mpfr_50dps, hadron_knot_table, wedderburn_pair_volumes, confined_knot_binding. canonical_tower's V̂ is a JM-weighted sym/alt blend rather than the W mixture its docstring names; its label says so.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8215">#8215</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-22: "beans(<a href="./">qou-2tuv</a>): 4He closes the pattern — max|V_hat| is A-invariant, and the failed guess is dead code"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-20 — OWNER RULING (Decision 1 on <a href="https://github.com/litlfred/qou/pull/8590">PR #8590</a>): keep the pre-D V̂ mixture, labelled, until this pole is resolved</h2>
+<p>Carl, 2026-11-20 ~16:50. The mass-tower V̂ producers keep the retired q-Plancherel mixture W_sym/W_std/W_alt (≈ 0.165 / 0.669 / 0.165) rather than switching to the convention-D Markov trace <code>z·a+b</code>. Reason, measured on <a href="https://github.com/litlfred/qou/issues/8590">#8590</a> at the proton q₀: under D the proton V̂ is <strong>1.2824 > q₀ = 1.1100</strong>, past the Φ_q pole, so the tower gives <strong>m_p/m_e = ∞</strong> (m_e cat 32455.5, m_p cat +∞), against 9310.3 with the mixture. Switching first would replace a wrong number with ∞.</p>
+<p>Done in <a href="https://github.com/litlfred/qou/issues/8590">#8590</a> (commit a06009c1e8), no numbers moved: every site carries a code comment and a module constant <code>VHAT_WEIGHTS_LABEL</code> ("pre-convention-D mixture (q-Plancherel), kept by owner ruling 2026-11-20 until the Φ_q pole (<a href="./">qou-2tuv</a>) is resolved; convention D gives m_p/m_e = ∞"); the producers that write a witness record it as parameter <code>vhat_weights</code>. Sites: mass_endomorphism, canonical_tower, substrate/hecke_core (no witness), habiro/habiro_exact_mass_endomorphism, terms_2_3_atom_per_gen_mpfr_50dps, hadron_knot_table, wedderburn_pair_volumes, confined_knot_binding. canonical_tower's V̂ is a JM-weighted sym/alt blend rather than the W mixture its docstring names; its label says so.</p>
 <p><strong>What this bean now gates:</strong> the switch of those eight producers to D. When the Φ_q pole is resolved here, the labelled sites are the list to migrate. Until then two V̂s share one name, and the label is the only thing separating them.</p>
 <h2>2026-11-20 — W2 cross-workstream briefing (owner: "make sure they know")</h2>
-<p>Full briefing: PR #8526 comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
+<p>Full briefing: <a href="https://github.com/litlfred/qou/pull/8526">PR #8526</a> comment 7047864732 and docs/coordination/2026-11-20-w2-qbeta-ud-briefing.md. Record: docs/audits/2026-11-20-qbeta-epsilon-is-ruled-not-derived.md sections 1-11.
 Key points: Q_beta = (h[2]/2)<em>y3</em>E0 and sees only the isospin-3/2 block. The ruled epsilon (z_D, -43%) = label-A round trip = whole-space quantum trace. Label B (J4, strand-4 gamma-gamma) gives +0.33% and is NOT adopted (it labels isospin multiplicity, not n&#x3C;->p). Label C gives 1/3, 0 and 0.202, none close. The owner made no label ruling ("3 2"). u/d are separate lines of the (3,1) rep of H4, not orientation-only (def:up/down-quark are stale). Convention-D volumes lie past the Phi_q pole. The six-term -2.43e15 was a truncated divergent series (fixed). The +0.17% / ~1 ppm Q_beta values and the April BW run are superseded or circular.</p>
-<h2>Cross-reference 2026-11-29 (from qou-n93b, #10481)</h2>
+<h2>Cross-reference 2026-11-29 (from <a href="../qou-n93b/">qou-n93b</a>, <a href="https://github.com/litlfred/qou/issues/10481">#10481</a>)</h2>
 <ul>
 <li>In the full-cross tower on A ≤ 12, the clipped binding is about 1e7 per nucleon. It comes from z²Φ_q(|V̂_pole·V̂_j|), which reaches the clip whenever the partner slot has V̂ = 1, as it does at every interface of the free word. So the tower binding is set by the 0.98 clip.</li>
-<li>The exact alternatives are pole-free: ⟨P₋,ᵢ⟩ lies in [0.19, 0.31] for all Z ≤ 118. The O(A) evaluator is exact_atom_trace.py, and the Lean is #10479, #10482 and #10484.</li>
-<li><strong>Correction (same day, #10485).</strong> The clip finding above concerns the historical Φ_q form only. The paper's tower uses −Li₂^q(−x), which has no clip; on A ≤ 12 its binding is finite, 0.75–4.65 per nucleon.</li>
+<li>The exact alternatives are pole-free: ⟨P₋,ᵢ⟩ lies in [0.19, 0.31] for all Z ≤ 118. The O(A) evaluator is exact_atom_trace.py, and the Lean is <a href="https://github.com/litlfred/qou/issues/10479">#10479</a>, <a href="https://github.com/litlfred/qou/issues/10482">#10482</a> and <a href="https://github.com/litlfred/qou/issues/10484">#10484</a>.</li>
+<li><strong>Correction (same day, <a href="https://github.com/litlfred/qou/issues/10485">#10485</a>).</strong> The clip finding above concerns the historical Φ_q form only. The paper's tower uses −Li₂^q(−x), which has no clip; on A ≤ 12 its binding is finite, 0.75–4.65 per nucleon.</li>
 </ul>
 
 

@@ -1215,20 +1215,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>qou-gwe9</code> (n=5) concluded that Copilot "never enqueues" and
+<p><a href="../qou-gwe9/"><code>qou-gwe9</code></a> (n=5) concluded that Copilot "never enqueues" and
 <code>.claude/skills/local/prepare-merge-auto.md</code> acts on it with a 🛑 banner:
 "<strong>MEASURED 2026-08-23 — do NOT run this wait. Copilot never enqueues.</strong>" and
 "proceed immediately with 0 comments".</p>
 <p><strong>That conclusion is half right, and the wrong half is the operative one.</strong></p>
-<p>MEASURED 2026-08-30 on PRs #6104, #6116, #6132:</p>
-<p>get_check_runs -> {"total_count": 0, "check_runs": []}      &#x3C;- qou-gwe9 CORRECT
-Copilot review arrived on #6104 and #6116                    &#x3C;- qou-gwe9 WRONG</p>
+<p>MEASURED 2026-08-30 on <a href="https://github.com/litlfred/qou/pull/6104">PRs #6104</a>, <a href="https://github.com/litlfred/qou/issues/6116">#6116</a>, <a href="https://github.com/litlfred/qou/issues/6132">#6132</a>:</p>
+<p>get_check_runs -> {"total_count": 0, "check_runs": []}      &#x3C;- <a href="../qou-gwe9/">qou-gwe9</a> CORRECT
+Copilot review arrived on <a href="https://github.com/litlfred/qou/issues/6104">#6104</a> and <a href="https://github.com/litlfred/qou/issues/6116">#6116</a>                    &#x3C;- <a href="../qou-gwe9/">qou-gwe9</a> WRONG</p>
 <p>Both PRs were merged on the strength of the "do not wait" guidance, and the
 reviews landed MINUTES LATER. They carried six findings, one of which was a
 real correctness regression I had introduced (a tautology in a three-path
 cross-check: seeding the markov_peel column from the bridge witness, so
 <code>peel_vs_bridge_ratio</code> — printed under "should be ~ 1.0" — read exactly 1.0
-by construction). See PR #6132.</p>
+by construction). See <a href="https://github.com/litlfred/qou/pull/6132">PR #6132</a>.</p>
 <h2>The mechanism</h2>
 <p>Copilot delivers a review as a <code>pull_request_review.submitted</code> WEBHOOK EVENT.
 It does NOT create a <code>copilot-pull-request-reviewer</code> CHECK RUN.</p>
@@ -1246,7 +1246,7 @@ that no review is coming. The observable channel is the
 <code>pull_request_review.submitted</code> event delivered through
 <code>subscribe_pr_activity</code> / ReadNotifications.</li>
 <li>Do NOT restore a 15-minute blocking poll on check runs — that half of
-qou-gwe9 stands, and the poll would still see nothing.</li>
+<a href="../qou-gwe9/">qou-gwe9</a> stands, and the poll would still see nothing.</li>
 <li>An agent that has subscribed to the PR will RECEIVE the review as a wake.
 The honest posture is: merge is not gated on a check run that does not
 exist, but a subscribed session should expect a review wake and must handle
@@ -1259,14 +1259,14 @@ be reliable. Do not write a specific wait window into the skill on the
 strength of n=2.</p>
 <p>Nor whether the earlier n=5 sample genuinely received no reviews: those PRs
 may have been reviewed and the review missed for the same reason — nobody was
-watching the event channel. That would make qou-gwe9's negative an artefact of
+watching the event channel. That would make <a href="../qou-gwe9/">qou-gwe9</a>'s negative an artefact of
 its own instrument end to end, but it is UNVERIFIED and should not be asserted.</p>
-<h2>RETRACTED / MERGED INTO qou-gwe9 (2026-08-30, same day)</h2>
+<h2>RETRACTED / MERGED INTO <a href="../qou-gwe9/">qou-gwe9</a> (2026-08-30, same day)</h2>
 <p><strong>This bean should not have been opened.</strong> A sibling agent had already found
 this and adjudicated it better, on <code>main</code>, before I started:
-<code>docs/audits/2026-08-30-copilot-review-works-again.md</code>, with <code>qou-gwe9</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-copilot-review-works-again.md"><code>docs/audits/2026-08-30-copilot-review-works-again.md</code></a>, with <a href="../qou-gwe9/"><code>qou-gwe9</code></a>
 <strong>reopened</strong>. I skipped the corpus-grep checklist over <code>.beans/</code> and
-<code>docs/audits/</code> — the exact discipline that exists to prevent this — while
+<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> — the exact discipline that exists to prevent this — while
 having spent the session applying it elsewhere.</p>
 <p><strong>And my mechanism claim was an overclaim.</strong> I asserted "Copilot delivers via
 webhook, not check run, so the poll is structurally blind" as THE explanation.
@@ -1276,8 +1276,8 @@ audit weighs three and deliberately picks none.</p>
 <p><strong>What the sibling found that I did not, and it is the operationally important
 part: THERE IS A QUOTA.</strong> Five requests across two repos in ~30 minutes
 returned <em>"the user who requested the review has reached their quota limit"</em>.
-I then fired three more today (#6104, #6116, #6132) — plausibly contributing
-to the same exhaustion — and read the resulting <code>total_count: 0</code> on #6132 as
+I then fired three more today (<a href="https://github.com/litlfred/qou/issues/6104">#6104</a>, <a href="https://github.com/litlfred/qou/issues/6116">#6116</a>, <a href="https://github.com/litlfred/qou/issues/6132">#6132</a>) — plausibly contributing
+to the same exhaustion — and read the resulting <code>total_count: 0</code> on <a href="https://github.com/litlfred/qou/issues/6132">#6132</a> as
 evidence for my structural theory. It may simply have been the quota. That
 inversion is worth keeping: I used a symptom of rationing as proof of
 blindness.</p>
@@ -1285,7 +1285,7 @@ blindness.</p>
 block on a check-run poll; the review arrives as a
 <code>pull_request_review.submitted</code> wake on a subscribed PR; and a session that
 merged past one must handle it as a follow-up PR.</p>
-<p>Superseded by <code>qou-gwe9</code>. Corrections landed in AGENTS.md rule 10, the
+<p>Superseded by <a href="../qou-gwe9/"><code>qou-gwe9</code></a>. Corrections landed in AGENTS.md rule 10, the
 <code>prepare-merge-auto</code> banner, and the <code>merge-coordinator</code> / <code>lean-verifier</code>
 memories — those two matter most, since they are injected into subagent
 system prompts and were still asserting "never arrives".</p>

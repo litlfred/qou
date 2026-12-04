@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Finding</h2>
-<p>Re-running <code>computations/probes/qbeta_ck_basis_constrained_pslq.py</code> <strong>unmodified,
+<p>Re-running <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_ck_basis_constrained_pslq.py"><code>computations/probes/qbeta_ck_basis_constrained_pslq.py</code></a> <strong>unmodified,
 at its committed source</strong>, against current <code>main</code> reproduces neither the committed
 witness nor its own assertion:</p>
 <table>
@@ -1309,16 +1309,16 @@ changed after the witness was written (witness <code>scriptCommitSha e6abd349</c
 </table>
 <p>So <code>alpha</code> / <code>Q_N1</code> / <code>Q_A</code> structure moved, not just <code>z</code>.</p>
 <h2>Disposition</h2>
-<p>Belongs to the Q_β trace-convention front (<strong>PR #5111</strong>, bean <code>qou-b3nk</code> —
+<p>Belongs to the Q_β trace-convention front (<strong><a href="https://github.com/litlfred/qou/pull/5111">PR #5111</a></strong>, bean <a href="../qou-b3nk/"><code>qou-b3nk</code></a> —
 "settle or register disputed"), NOT to a drive-by witness refresh. Do <strong>not</strong>
 regenerate this witness to make it green: <code>allPassed:false</code> is the honest current
 state, and committing it silently would land a red assertion whose cause is an
 unsettled convention.</p>
-<p>Blocks <code>qou-s6b9</code> (the <code>Vol(4_1)=2*Lambda(pi/3)</code> key mislabel at line 313 — a
+<p>Blocks <a href="../qou-s6b9/"><code>qou-s6b9</code></a> (the <code>Vol(4_1)=2*Lambda(pi/3)</code> key mislabel at line 313 — a
 correct rename that cannot land until this witness can be regenerated validly).</p>
-<p>Found while completing the Vol(4₁) drain in PR #5119.</p>
+<p>Found while completing the Vol(4₁) drain in <a href="https://github.com/litlfred/qou/pull/5119">PR #5119</a>.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-v6wz</code> (work-plan reorganisation 2026-10-04). Evidence: same witness qbeta-ck-basis-constrained-pslq: u6cz=stale allPassed(08-15), v6wz=RED on re-run(09-14)
+<p>Duplicate of <a href="../qou-v6wz/"><code>qou-v6wz</code></a> (work-plan reorganisation 2026-10-04). Evidence: same witness qbeta-ck-basis-constrained-pslq: u6cz=stale allPassed(08-15), v6wz=RED on re-run(09-14)
 Content is untouched; only this work item is closed.</p>
 
 

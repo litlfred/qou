@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T17:39:54Z">2026-11-28 17:39 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T16:44:58Z">2026-11-29 16:44 UTC</time></td></tr>
     </tbody></table>
@@ -1222,14 +1222,14 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Branch <code>claude/ci-green-gates-20261128</code>. Repairs three precision-gate checkers, not math content:</p>
 <ul>
-<li><code>gen_atomic_mass.py</code> points at <code>QOU/MassTheory/AtomicMass.lean</code> (277d1cec6).</li>
+<li><code>gen_atomic_mass.py</code> points at <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/AtomicMass.lean"><code>QOU/MassTheory/AtomicMass.lean</code></a> (277d1cec6).</li>
 <li>witness-provenance audit recognises module-qualified <code>WitnessBuilder</code> calls (fed300f61).</li>
 <li>never-raises-dps resolves sys.path-inserted and importlib-loaded imports (3720a2584).</li>
 <li>import-time-dps / module-const credit dps raised by an import's side effect, only when unconditional and global (09567bd4e, fdfe13cba). Judgement call for the owner: these credit dps raised by an imported module.</li>
 </ul>
-<p>Measured effect: <code>scripts/precision-gates.sh</code> goes from 7 blocking reds to 4. The remaining 4 come from new probes: q0-anchor stamps missing on 28 witnesses, float64 padding in 4 witnesses, 6 hand-copied values, and the dps ordering in <code>catalan_residue_period_compute_probe</code>.</p>
+<p>Measured effect: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> goes from 7 blocking reds to 4. The remaining 4 come from new probes: q0-anchor stamps missing on 28 witnesses, float64 padding in 4 witnesses, 6 hand-copied values, and the dps ordering in <code>catalan_residue_period_compute_probe</code>.</p>
 <p>Owner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme ("Open qou PRs and merge all", 2026-11-28T17:33:28Z).</p>
-<p>PR: litlfred/qou#10105 (draft).</p>
+<p>PR: <a href="https://github.com/litlfred/qou/issues/10105">litlfred/qou#10105</a> (draft).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

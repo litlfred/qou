@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>2026-08-01 (PR #4402): DISSOLVED. The bounded-degree hypothesis is no longer needed —
+<p>2026-08-01 (<a href="https://github.com/litlfred/qou/pull/4402">PR #4402</a>): DISSOLVED. The bounded-degree hypothesis is no longer needed —
 <code>KeystoneHabiroInfiniteRigidity.eq_of_habiro_root_agreement</code> uses the INFINITE fibre-root
 family, so agreement at all roots forces equality with NO degree bound (a nonzero polynomial
 has finitely many roots). The finite/degree-bounded form (KeystoneHabiroRootFamily,
@@ -1235,12 +1235,12 @@ the Reshetikhin-Turaev construction. Carried as an explicit hypothesis in
 <p>This bean is <code>completed</code> — dissolved 2026-08-01 by <code>KeystoneHabiroInfiniteRigidity.eq_of_habiro_root_agreement</code>. Two places still read as though it were open:</p>
 <ol>
 <li><strong>This bean's own title</strong> still ends "(OPEN)".</li>
-<li><strong>Parent <code>bws0</code>'s decomposition</strong> still lists <em>"bwS0 bounded-degree (Habiro rigidity) — OPEN (bwsd)"</em>. Its residual is <code>bwsc</code> + <code>bwse</code> only, which the body of this bean already says.</li>
+<li><strong>Parent <a href="../bws0/"><code>bws0</code></a>'s decomposition</strong> still lists <em>"bwS0 bounded-degree (Habiro rigidity) — OPEN (bwsd)"</em>. Its residual is <a href="../bwsc/"><code>bwsc</code></a> + <a href="../bwse/"><code>bwse</code></a> only, which the body of this bean already says.</li>
 </ol>
-<h3>And the dissolution had never been wired to anything (fixed, PR #6459)</h3>
+<h3>And the dissolution had never been wired to anything (fixed, <a href="https://github.com/litlfred/qou/pull/6459">PR #6459</a>)</h3>
 <p>Measured on <code>origin/main</code>: <code>eq_of_habiro_root_agreement</code> has <strong>no consumers anywhere in the corpus</strong>. Meanwhile the concrete <code>n = 5</code> theorems (<code>muon_block_pinned_level7</code>, <code>electron_block_pinned_level7</code>) still carry <code>hbw : bwPoly.natDegree &#x3C; 6</code> — the very hypothesis the dissolution removes. So the degree obligation was dissolved in the abstract and left standing on every concrete block.</p>
 <p><code>muon_block_pinned_all_roots</code> / <code>electron_block_pinned_all_roots</code> are that wiring: the physical muon and electron blocks pinned with <strong>no degree hypothesis at all</strong>.</p>
-<p>Worth recording that the two forms are a <strong>trade, not a strict improvement</strong>, and neither dominates: the level-6 form asks for agreement at five roots of one level; the all-roots form asks for one root of every level and pays no degree. Which is cheaper depends on what WRT actually supplies — that is <code>bwsc</code>, and it is open.</p>
+<p>Worth recording that the two forms are a <strong>trade, not a strict improvement</strong>, and neither dominates: the level-6 form asks for agreement at five roots of one level; the all-roots form asks for one root of every level and pays no degree. Which is cheaper depends on what WRT actually supplies — that is <a href="../bwsc/"><code>bwsc</code></a>, and it is open.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T13:00:00Z">2026-08-08 13:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:20Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Residue of the <code>lean.ref</code> drain (#4739). These blocks have <strong>no sibling <code>.lean</code>
+<p>Residue of the <code>lean.ref</code> drain (<a href="https://github.com/litlfred/qou/issues/4739">#4739</a>). These blocks have <strong>no sibling <code>.lean</code>
 and no module at the mapped path</strong>. A corpus-wide declaration grep run
 2026-08-08 splits them:</p>
 <h2>Exists elsewhere — repoint the ref, no formalisation needed (2)</h2>
@@ -1244,7 +1244,7 @@ and no module at the mapped path</strong>. A corpus-wide declaration grep run
 </table>
 <p>Verify the declaration's namespace-qualified name against the file before
 rewriting, and confirm the target carries the block's headline claim (not a
-weaker lemma) — the rule from #4739 §2.</p>
+weaker lemma) — the rule from <a href="https://github.com/litlfred/qou/issues/4739">#4739</a> §2.</p>
 <h2>⚠ RETRACTED — none of these is absent (2026-08-08)</h2>
 <p><strong>The "absent from the whole corpus" verdict below is wrong for all seven.</strong>
 Every one has a module in the Lean tree, at exactly the path its ref implies:</p>
@@ -1296,9 +1296,9 @@ not a declaration, so a declaration grep can never find it. The triviality
 probe's <code>decl-not-found</code> meant "no declaration to probe", not "the ref is
 broken".</p>
 <p>The same regex also omitted <code>axiom</code>, <code>opaque</code> and class fields — which is how
-<code>s5_acts_on_ew_slice</code> was mis-reported in #4739 §1. Third and fourth instances
+<code>s5_acts_on_ew_slice</code> was mis-reported in <a href="https://github.com/litlfred/qou/issues/4739">#4739</a> §1. Third and fourth instances
 of one defect.</p>
-<p>PR #4757 acts on the corrected picture: these are mis-shaped or already-correct
+<p><a href="https://github.com/litlfred/qou/pull/4757">PR #4757</a> acts on the corrected picture: these are mis-shaped or already-correct
 refs, not formalisation gaps. <strong>Prefer that PR's per-ref table over the list
 below</strong>, which is retained only as the record of what was assumed.</p>
 <h2>Superseded: "absent from the whole corpus" (7)</h2>
@@ -1315,16 +1315,16 @@ all before treating them as seven independent gaps.</p>
 delete the ref to silence the checker.</p>
 <h2>Related, do not conflate</h2>
 <p>Two further blocks have a resolvable ref pointing at a declaration <strong>weaker than
-the block claims</strong> (#4739 §3): <code>recursive-atom-knot-atlas</code> (its only theorem is
+the block claims</strong> (<a href="https://github.com/litlfred/qou/issues/4739">#4739</a> §3): <code>recursive-atom-knot-atlas</code> (its only theorem is
 <code>atomKnotAtlas.length ≥ 1</code>, a regression guard) and <code>q-momentum-properties</code> (one
 of four stated properties formalised). Those need formalisation, not a repoint.</p>
 <ul>
-<li><strong>Round 55 update (in-progress):</strong> De-vacuified in PR <code>litlfred/qou#8259</code> (HEAD <code>1be723e4c3e702d48db833cb3bedc75e89004822</code>), verified with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> vacuity hits) and 80-dps <code>mpmath</code> witness.</li>
+<li><strong>Round 55 update (in-progress):</strong> De-vacuified in PR <a href="https://github.com/litlfred/qou/issues/8259"><code>litlfred/qou#8259</code></a> (HEAD <a href="https://github.com/litlfred/qou/commit/1be723e4c3e702d48db833cb3bedc75e89004822"><code>1be723e4c3e702d48db833cb3bedc75e89004822</code></a>), verified with Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> vacuity hits) and 80-dps <code>mpmath</code> witness.</li>
 </ul>
-<h2>2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)</h2>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
 <ul>
-<li><strong>Audited against <code>origin/main</code> (<code>cfd526231ce</code>):</strong> All 9 primary <code>lean.ref</code> targets resolve on <code>origin/main</code>: <code>knots-particles-confinement/jsj-decomposition-linearity.ts</code> -> <code>qou:QOU.BraidsKnots.LinearJSJVolume.JSJ_volume_additivity</code> (de-vacuified in <code>06378846e71</code>, port of #8259), <code>glossary/glossary-weierstrass-projection.ts</code> -> <code>qou:QOU.Archimedean.WeierstrassProjection.weierstrassProjection</code>, and <code>QOU.Eightfold.{Sym2Gate,WeylInvarianceQDeformation,RowCapObstruction,GellMannOkuboIdentity}</code>, <code>chirality_frobenius_self_pairing</code>, <code>GBResidueSpectralSum</code> (strengthened in <code>35203efbc72</code>, port of #8274), and <code>RamifiedDiscFusion</code>.</li>
-<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) <code>class GBResidueSpectralSum</code> (<code>lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67</code>) remains a 0-instance class on <code>origin/main</code>; (2) weak-ref follow-ups on <code>appendix-knot-periodic-table/recursive-atom-knot-atlas.ts</code> (<code>qou:QOU.BraidsAndKnots.atomKnotAtlas</code>) and <code>climax-volume-mass/q-momentum-properties.ts</code> (<code>qou:QOU.Archimedean.qMomentumP_additive</code>), both still <code>validation: "not_checked"</code>.</li>
+<li><strong>Audited against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>):</strong> All 9 primary <code>lean.ref</code> targets resolve on <code>origin/main</code>: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.ts"><code>knots-particles-confinement/jsj-decomposition-linearity.ts</code></a> -> <code>qou:QOU.BraidsKnots.LinearJSJVolume.JSJ_volume_additivity</code> (de-vacuified in <a href="https://github.com/litlfred/qou/commit/06378846e71"><code>06378846e71</code></a>, port of <a href="https://github.com/litlfred/qou/issues/8259">#8259</a>), <code>glossary/glossary-weierstrass-projection.ts</code> -> <code>qou:QOU.Archimedean.WeierstrassProjection.weierstrassProjection</code>, and <code>QOU.Eightfold.{Sym2Gate,WeylInvarianceQDeformation,RowCapObstruction,GellMannOkuboIdentity}</code>, <code>chirality_frobenius_self_pairing</code>, <code>GBResidueSpectralSum</code> (strengthened in <a href="https://github.com/litlfred/qou/commit/35203efbc72"><code>35203efbc72</code></a>, port of <a href="https://github.com/litlfred/qou/issues/8274">#8274</a>), and <code>RamifiedDiscFusion</code>.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> (1) <code>class GBResidueSpectralSum</code> (<code>lean/QOU/BraidKnot/GBResidueSpectralSum.lean:67</code>) remains a 0-instance class on <code>origin/main</code>; (2) weak-ref follow-ups on <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.ts"><code>appendix-knot-periodic-table/recursive-atom-knot-atlas.ts</code></a> (<code>qou:QOU.BraidsAndKnots.atomKnotAtlas</code>) and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/climax-volume-mass/q-momentum-properties.ts"><code>climax-volume-mass/q-momentum-properties.ts</code></a> (<code>qou:QOU.Archimedean.qMomentumP_additive</code>), both still <code>validation: "not_checked"</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

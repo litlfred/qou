@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T21:20:00Z">2026-08-22 21:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:44Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>scripts/lean-self-assuming-audit.py</code> was blind to the class-instance self-assuming variant
-(bean qou-24m2, fixed 2026-08-22). With the fix it goes 0 -> 5 candidates on <code>content</code>. These are
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-self-assuming-audit.py"><code>scripts/lean-self-assuming-audit.py</code></a> was blind to the class-instance self-assuming variant
+(bean <a href="../qou-24m2/">qou-24m2</a>, fixed 2026-08-22). With the fix it goes 0 -> 5 candidates on <code>content</code>. These are
 CANDIDATES for agent inspection, not verdicts -- the script's own docstring is explicit about that.
 Each has a class field whose DECLARED TYPE is syntactically the theorem's conclusion, projected as
 the entire proof, which is the shape AGENTS.md 3b-cond rule 5 calls degenerate:</p>
@@ -1239,7 +1239,7 @@ h.angle_eq_holonomy : d.angleOpeningDeg = d.s3BraidHolonomyDeg</li>
 </ol>
 <p>Spot-checked #3 and it is a KNOWN, DOCUMENTED case, not a false positive: the file argues at
 L140-152 that carrying the instance for a <em>specific</em> <code>lp</code> is the correct 3b-cond pattern, and it
-already beans the real modelling fix as qou-7t1n ("OperatorSelectionLP needs its constraint data
+already beans the real modelling fix as <a href="../qou-7t1n/">qou-7t1n</a> ("OperatorSelectionLP needs its constraint data
 plus feasibility/boundedness/optimality predicates, and the duality result should be conditional on
 those"). So the detector is finding the genuine shape and the corpus already knows about at least
 one of them.</p>
@@ -1301,7 +1301,7 @@ the instance at L107 discharges <code>value_at_4</code> with it, and the file ha
 <code>beta3_via_class</code> is a redundant convenience wrapper over already-proved content, not laundering.</li>
 <li>#3 is the deliberate 3b-cond posture, documented in-file at L140-152: two false axioms were REMOVED
 and a caller must now supply the instance for their own LP; real modelling work already beaned as
-qou-7t1n. Nothing to do.</li>
+<a href="../qou-7t1n/">qou-7t1n</a>. Nothing to do.</li>
 <li>#5 is an explicitly-named <code>...Conjecture</code> carrier whose theorem is its conditional form — the
 3b-tax dependent-conjecture pattern. The name states the epistemic status honestly.</li>
 <li>#1 has an instance, but the file itself calls it a "placeholder <code>alpha5_value = -1</code>" sign witness,
@@ -1318,9 +1318,9 @@ are left for the owner / a targeted session rather than changed here.</p>
 <p>Detector-precision result worth keeping: 5/5 hits were the genuine shape (no regex false positives),
 but only 2/5 warrant action. That is evidence FOR the script's "candidates for inspection, not
 verdicts" framing, not a complaint about it.</p>
-<h2>Round 56 Update (PR #8271)</h2>
+<h2>Round 56 Update (<a href="https://github.com/litlfred/qou/pull/8271">PR #8271</a>)</h2>
 <ul>
-<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8271">https://github.com/litlfred/qou/pull/8271</a> (<code>b2cbd4734e5f10beb2130e3555212a3d78a87989</code>, C1 <code>22c4bf632182163314cbb930ffed44b139fa5265</code>).</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/pull/8271">https://github.com/litlfred/qou/pull/8271</a> (<a href="https://github.com/litlfred/qou/commit/b2cbd4734e5f10beb2130e3555212a3d78a87989"><code>b2cbd4734e5f10beb2130e3555212a3d78a87989</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/22c4bf632182163314cbb930ffed44b139fa5265"><code>22c4bf632182163314cbb930ffed44b139fa5265</code></a>).</li>
 <li>Compiled under Lean 4.24.0 (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings) and verified <code>0</code> advisories across all 6 static vacuity &#x26; borrowed-name audits, with 80-dps <code>mpmath</code> witness <code>computations/probes/round56-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = c44bdf430d4f</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

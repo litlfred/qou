@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:07:47Z">2026-08-01 23:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:43Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Content-based triage (2026-08-15) — criteria for whoever picks this up</h2>
 <p>Ran the <strong>canonical folio-assistant checkers</strong> (<code>wall-side-correct</code>, <code>wall-base-ring-minimal</code>, <code>q-usage-positivity-implicit</code> + q-regime detection) over this cluster — the same content-based, chapter-INDEPENDENT trio <code>q-usage-audit</code>'s orphan pass uses. <strong>No path heuristics</strong> (§7c: never infer the regime from the lean-tree directory).</p>
-<p><code>codeℝ</code> counts ℝ in code with comments/docstrings stripped, so docstring prose is not miscounted as a type. It is a heuristic count: a CANDIDATE is a <strong>lead, not a verdict</strong> — each still needs per-file adjudication (is the statement algebraic yet typed over ℝ?) plus a compile via <code>scripts/lean-direct-cone.sh</code>. Do NOT mass-fix from this table.</p>
+<p><code>codeℝ</code> counts ℝ in code with comments/docstrings stripped, so docstring prose is not miscounted as a type. It is a heuristic count: a CANDIDATE is a <strong>lead, not a verdict</strong> — each still needs per-file adjudication (is the statement algebraic yet typed over ℝ?) plus a compile via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a>. Do NOT mass-fix from this table.</p>
 <table>
 <thead>
 <tr>
@@ -1281,7 +1281,7 @@ details.bb-more > .bb-log-list {
 <td>Y</td>
 <td>Y</td>
 <td>warn</td>
-<td><strong>DONE</strong> — <code>(R : Type*) [Field R]</code>; the ~15-extender restructure <code>z1lz</code> deferred has since landed</td>
+<td><strong>DONE</strong> — <code>(R : Type*) [Field R]</code>; the ~15-extender restructure <a href="../z1lz/"><code>z1lz</code></a> deferred has since landed</td>
 </tr>
 </tbody>
 </table>
@@ -1292,7 +1292,7 @@ details.bb-more > .bb-log-list {
 <li><strong>The summands are legitimately ℝ.</strong> <code>psi_def</code> sums <code>Lambda_q</code>, the weight from the sibling <code>QVonMangoldtFunction</code>, whose own §7c note records it as <em>"archimedean over ℝ, since the weight <code>N(𝔪)^{ℏ_q}</code> is a real power"</em> (<code>Real.rpow</code>; hence its <code>Analysis.SpecialFunctions.Pow.Real</code> import). A sum of legitimately-ℝ weights is legitimately ℝ.</li>
 <li><strong>The cut-off is an ordering.</strong> <code>ideals.filter (fun m => N m ≤ X)</code> — ordering is archimedean content, and it is the <em>definitional</em> content of a prime-counting partial sum, not incidental.</li>
 </ol>
-<p>Corroboration: <code>q-geometric-langlands/explicit-formula.lean</code>'s own <code>QChebyshevFunction hbar_q hbar_pos ideals X</code> carries a <strong>positivity hypothesis</strong> <code>hbar_pos</code>.</p>
+<p>Corroboration: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean"><code>q-geometric-langlands/explicit-formula.lean</code></a>'s own <code>QChebyshevFunction hbar_q hbar_pos ideals X</code> carries a <strong>positivity hypothesis</strong> <code>hbar_pos</code>.</p>
 <p>Generalising to <code>{R : Type*} [CommRing R]</code> would be <em>unfaithful</em> — it would have to drop either the real power in the weights or the order relation in the cut-off.</p>
 <p><strong>Action taken instead of a port:</strong> added the missing §7c banner to the module docstring recording exactly this, so sweeps stop re-flagging it (it read as a bare ℝ-typed module in an <code>AlgebraicSubstrate</code> namespace with no stated reason — which is precisely why it scored CANDIDATE). Compile-verified after the edit: <code>lean-direct-cone → ok=1</code>.</p>
 <p><strong>Method note for the remaining CANDIDATEs in this cluster:</strong> <code>banner=n</code> measures <em>documentation</em>, not <em>correctness</em>. Check the <strong>sibling/definition chain</strong> before porting — a file can inherit legitimate ℝ from the module that defines its summands. <code>quantum_dilogarithm</code> is the next most likely instance of this same pattern (the 2026-06-25 audit already lists the dilog files as legitimately archimedean).</p>
@@ -1304,7 +1304,7 @@ details.bb-more > .bb-log-list {
     qInteger k q = QOU.QInteger.qIntBal (q ^ ((1 : ℝ) / 2)) k
 </code></pre>
 <p>So <code>JonesMarkovWenzl</code> <strong>is</strong> <code>qIntBal</code> instantiated at the real square root of the substrate parameter. That is precisely the §7c-correct shape — generic core in one module, archimedean realisation in another — not a violation of it. Porting it to <code>{R : Type*} [CommRing R]</code> would be unfaithful: there is no <code>√q</code> to instantiate at, and restating it in a variable that <em>means</em> <code>q^{1/2}</code> is exactly what <code>qIntBal</code> already is.</p>
-<p><strong>Action:</strong> added the §7c banner recording this (docstring-only). Compile verification deferred to the running whole-corpus <code>lean-direct-cone --all</code> survey rather than run concurrently against the same olean files; a docstring-only edit cannot change elaboration, and the survey result will be appended to <code>qou-kljb</code>.</p>
+<p><strong>Action:</strong> added the §7c banner recording this (docstring-only). Compile verification deferred to the running whole-corpus <code>lean-direct-cone --all</code> survey rather than run concurrently against the same olean files; a docstring-only edit cannot change elaboration, and the survey result will be appended to <a href="../qou-kljb/"><code>qou-kljb</code></a>.</p>
 <h3>Running pattern across this cluster — two for two</h3>
 <p>Both CANDIDATEs adjudicated so far were <strong>legitimately archimedean with a missing banner</strong>, not gratuitous ℝ:</p>
 <table>
@@ -1362,7 +1362,7 @@ details.bb-more > .bb-log-list {
 <p><strong>Correction to my own earlier note:</strong> I described <code>QOU/Torsion/YekutielijTriple.lean</code> as a likely stale typo file. It is not — it is a deliberate backward-compatibility re-export of the "Yekutielij" spelling, and its <code>abbrev</code>s absorbed the new parameter with no edit.</p>
 <h2>Round 56 Progress (lane-e667)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8241">https://github.com/litlfred/qou/pull/8241</a> (<code>f5d60a0cc755a36459696dc679eebd3728acc344</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8241">https://github.com/litlfred/qou/pull/8241</a> (<a href="https://github.com/litlfred/qou/commit/f5d60a0cc755a36459696dc679eebd3728acc344"><code>f5d60a0cc755a36459696dc679eebd3728acc344</code></a>)</li>
 <li><strong>Module:</strong> <code>QOU.Foundations.SymplecticAtomicityWenzlSemisimplicity</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/SymplecticAtomicityWenzlSemisimplicity.lean</code>), wired into <code>QOU.lean</code>.</li>
 <li><strong>Theorems:</strong> <code>tlSemisimple_nonvanishing_quantumDim</code>, <code>tlSemisimple_wenzl_denom_invertible</code>, <code>tlSemisimple_cell_gram_nondegenerate</code>, <code>tlSemisimple_iff_all_quantumDims_unit</code>, <code>tlFailureAtRootOfUnity_not_semisimple</code> — proving Wenzl's semisimplicity criterion for <code>TL_n(d)</code> iff <code>∏_{k=1}^n [k]_q ∈ Rˣ</code> (and non-semisimplicity at root of unity <code>[p]_q = 0</code>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>

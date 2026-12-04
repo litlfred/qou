@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:14:20Z">2026-08-23 13:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:14:56Z">2026-11-29 10:14 UTC</time></td></tr>
     </tbody></table>
@@ -1228,7 +1228,7 @@ which needs more than 420s to run. The tell was the runtime, not the verdict.</p
 <p>Two distinct defects, only one of which is now fixed:</p>
 <ol>
 <li>
-<p><strong>FIXED (<code>eec749e9be</code>)</strong> — <code>CRASH</code> was unreachable. <code>produced</code> was
+<p><strong>FIXED (<a href="https://github.com/litlfred/qou/commit/eec749e9be"><code>eec749e9be</code></a>)</strong> — <code>CRASH</code> was unreachable. <code>produced</code> was
 <code>bool(moved) or canon(wp) is not None</code>, and <code>canon(wp)</code> reads the <em>committed</em>
 witness, present on disk regardless of what the run did. So a producer that
 wrote nothing fell through to <code>UNCHANGED</code>: "reproduces its committed
@@ -1255,9 +1255,9 @@ reclaimed container's independent run (<code>SUBSTANTIVE/ASSERT-FAIL</code>, <co
 <code>UNCHANGED +1 sibling</code>, <code>SUBSTANTIVE</code>). The uniform <code>UNCHANGED</code> was entirely an
 artifact of the environment, and nothing in the output said so.</p>
 <p>The failure mode is asymmetric: a corpus-wide "nothing is pre-existing stale"
-is precisely the conclusion PR #5519 exists to establish, so this bug fails
+is precisely the conclusion <a href="https://github.com/litlfred/qou/pull/5519">PR #5519</a> exists to establish, so this bug fails
 towards the answer that gets believed.</p>
-<p>In-progress in Round 102 PR litlfred/qou#8453.</p>
+<p>In-progress in Round 102 PR <a href="https://github.com/litlfred/qou/issues/8453">litlfred/qou#8453</a>.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): computations/audits/q0_muon_witness_staleness_triage.py:233-241 refuses to start when mpmath/sympy/numpy missing and :293 stamps an 'environment' block (python + mpmath/sympy/numpy/scipy/pyhecke_native versions) into --out; sibling q0_old_muon_b_witness_triage.py:339-347,382 does the same. Both proposed fixes are on main.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

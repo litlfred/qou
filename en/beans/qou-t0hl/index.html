@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T18:23:24Z">2026-08-10 18:23 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1290,7 +1290,7 @@ docstring gives <code>w(p) = +2</code>, <code>w(n) = −2</code> — <strong>not
 <code>writhe_borromean = 0</code> is about the braid word. The chain borrows a zero from
 one object and a hypercharge from another.</p>
 <h3>What the corpus's own fix says, and where it leaves this</h3>
-<p><code>qou-h0zz</code>'s 2026-08-10 result settles the datum, and it is <strong>not <code>Y</code></strong>:</p>
+<p><a href="../qou-h0zz/"><code>qou-h0zz</code></a>'s 2026-08-10 result settles the datum, and it is <strong>not <code>Y</code></strong>:</p>
 <blockquote>
 <p>the "second invariant independent of the writhe" is <strong>B</strong> (μ̄₁₂₃), <strong>NOT L</strong>.</p>
 </blockquote>
@@ -1310,13 +1310,13 @@ defining μ̄₁₂₃ (or a computable triple-linking surrogate) on braid words
 proving its two values on <code>borromean</code> and <code>gluonUnit</code>. Tagged <code>8f-open</code>.</p>
 <p><strong>Do not "fix" the bean by writing the missing closer under its stated name</strong> —
 <code>equal_writhe_distinct_Y_forces_non_factoring</code> would be the <code>Y</code> version, which
-<code>qou-h0zz</code> supersedes and which cannot be typed without a braid-word→charges
+<a href="../qou-h0zz/"><code>qou-h0zz</code></a> supersedes and which cannot be typed without a braid-word→charges
 map. And note <code>WritheIndependenceCriterion.lean</code> already proves the published
 p/n argument is a non-sequitur (<code>pn_test_admits_writhe_only_map</code>: <code>Y = w²/4</code>
 returns <code>+1</code> on both), with the general criterion deliberately <strong>not</strong> restated
 there — its own closing comment points at <code>factors_through_iff</code> in
 <code>sm-hypercharge-invariant.lean</code>. Read that comment before adding anything here.</p>
-<h2>Progress Update — 2026-11-16 (<code>litlfred/qou#8159</code>, <code>4a5bd83fa5c08b2011cfb42b8d918e41431e6d96</code>)</h2>
+<h2>Progress Update — 2026-11-16 (<a href="https://github.com/litlfred/qou/issues/8159"><code>litlfred/qou#8159</code></a>, <a href="https://github.com/litlfred/qou/commit/4a5bd83fa5c08b2011cfb42b8d918e41431e6d96"><code>4a5bd83fa5c08b2011cfb42b8d918e41431e6d96</code></a>)</h2>
 <ul>
 <li><strong>Resolved the <code>μ̄₁₂₃</code> formalization blocker on <code>BraidWord</code> in Lean 4 (<code>folio/quantum-observable-universe/lean/QOU/Eightfold/MagnusTripleLinkingAndFlavourGradings.lean</code>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>)</strong>:
 <ul>
@@ -1329,7 +1329,7 @@ there — its own closing comment points at <code>factors_through_iff</code> in
 <li><strong>Probe &#x26; Witness (<code>computations/probes/magnus_triple_linking_and_flavour_gradings_probe.py</code> + <code>magnus-triple-linking-and-flavour-gradings.witness.json</code>)</strong>: <code>allPassed: true</code> (<code>q0Anchor: "independent"</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8159, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8159">#8159</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

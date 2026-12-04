@@ -1214,7 +1214,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-08-23 (found while fixing <code>qou-a9li</code> on PR #5494)</h2>
+<h2>Measured 2026-08-23 (found while fixing <a href="../qou-a9li/"><code>qou-a9li</code></a> on <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>)</h2>
 <p><code>WitnessBuilder.save</code> refreshes <code>computedAt</code> but <strong>preserves the on-disk
 <code>environment</code> block</strong> when the payload is unchanged. The staleness guard
 compares the freshly-collected environment against <strong>what is on disk</strong> —
@@ -1259,17 +1259,17 @@ the record is wrong, so an agent that follows the instruction and re-runs
 gets a clean run and commits degraded provenance believing it was fixed.</p>
 <p><strong>Workaround today:</strong> delete the witness before re-running, not just
 re-run. <code>computedAt</code> moving while <code>environment</code> does not is the tell.</p>
-<p><strong>Not fixed here</strong> — this is <code>qou_substrate/witness.py</code> behaviour and
+<p><strong>Not fixed here</strong> — this is <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>qou_substrate/witness.py</code></a> behaviour and
 belongs in its own change, not on a q₀ re-pin PR. Candidate fixes: refresh
 <code>environment</code> whenever it is collected regardless of payload equality, or
 have the guard compare against the <em>incoming</em> collection rather than the
 on-disk copy, or refuse to preserve a block that is a strict subset of the
 one it replaces.</p>
-<p>Related: <code>qou-a9li</code> (where it surfaced), and the <code>q0-anchor-consistency-audit</code>
-witness on PR #5494, which was declined for the same degraded-provenance
+<p>Related: <a href="../qou-a9li/"><code>qou-a9li</code></a> (where it surfaced), and the <code>q0-anchor-consistency-audit</code>
+witness on <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>, which was declined for the same degraded-provenance
 reason before this mechanism was understood.</p>
 <h2>FIXED 2026-08-23 — <code>environment</code> is now monotonic</h2>
-<p><code>tools/qou-substrate/python/qou_substrate/witness.py</code>. Root cause located
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a>. Root cause located
 exactly: <code>save()</code>'s preserve branch <strong>returns above</strong>
 <code>_check_environment_regression</code>, and <code>environment</code> is in
 <code>_EPHEMERAL_META_FIELDS</code>, so a witness differing <em>only</em> in that block counts
@@ -1326,10 +1326,10 @@ kept the on-disk copy in both versions. The old defects were precisely (a) the
 repair was impossible and (b) the regression was silent. The degraded <em>write</em>
 happens on the other path, when the payload also changed, and that behaviour is
 unchanged: the block should describe the run that produced the numbers.</p>
-<p>Tests: <code>tools/qou-substrate/tests/test_environment_block_repair.py</code> (6).
+<p>Tests: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/tests/test_environment_block_repair.py"><code>tools/qou-substrate/tests/test_environment_block_repair.py</code></a> (6).
 Full suite 86 passed · vendor sync in sync.</p>
-<p><code>computations/substrate/witness_base.py</code> is a pure re-export shim over this
-module, so there is no second copy to fix and the qou-mass vendored path picks
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/witness_base.py"><code>computations/substrate/witness_base.py</code></a> is a pure re-export shim over this
+module, so there is no second copy to fix and the <a href="../qou-mass/">qou-mass</a> vendored path picks
 the fix up for free — checked, because AGENTS.md records that this mirror once
 drifted badly enough to mask the very defect its test existed to catch.</p>
 

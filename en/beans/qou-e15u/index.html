@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>1d3988bc31</code> ("docs(motivic): rewire 15 downstream blocks — conjecture → theorem")
+<p><a href="https://github.com/litlfred/qou/commit/1d3988bc31"><code>1d3988bc31</code></a> ("docs(motivic): rewire 15 downstream blocks — conjecture → theorem")
 changed the builder on
 <code>content/quantum-observable-universe/lifting-and-descent/motivic-perpetual-obstruction.ts</code>:</p>
 <pre><code>-import { conjecture } from "../../schema/builders";
@@ -1243,11 +1243,11 @@ the <code>conj:</code> label to preserve links is what broke every link to it.</
 <li><code>perpetual-obstruction-depth-omega</code>: <code>interprets</code> target not found (hard ✗)</li>
 </ul>
 <h2>Why nothing caught it</h2>
-<p>Same shape as <code>qou-lwyo</code>: the commit's verification was the <strong>Lean</strong> build, and
+<p>Same shape as <a href="../qou-lwyo/"><code>qou-lwyo</code></a>: the commit's verification was the <strong>Lean</strong> build, and
 the break is <strong>content-pipeline</strong>. Two verification surfaces; the failure landed
 in the one that was not run. CI is <code>workflow_dispatch</code>-only, so nothing else ran
 either.</p>
-<h2>Fix (on PR #5462, riding the active motivic branch)</h2>
+<h2>Fix (on <a href="https://github.com/litlfred/qou/pull/5462">PR #5462</a>, riding the active motivic branch)</h2>
 <p>Rename the label <code>conj:</code> → <code>thm:</code> — which is what the commit intended, since the
 <code>.md</code> has read <strong>"Theorem (motivic perpetual obstruction)"</strong> since the Route-A
 proof landed. 29 occurrences across 22 files: <code>.ts</code> labels / <code>uses</code> / <code>interprets</code>

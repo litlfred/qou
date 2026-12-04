@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:41:44Z">2026-08-16 13:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:55Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1231,13 +1231,13 @@ match came from substituting Vol(B_3) for Vol(Hopf), an unjustified substitution
 <p>The candidate Bloch term differs by the WHOLE of Vol(6_2) between frames. You cannot derive a
 knot invariant while the knot is undetermined. This is upstream of every flattening question
 and is where the extended-Bloch route actually stops.</p>
-<p>The owner ruling 'assume hyperbolicity is granted' (qou-985x) does not resolve this: it is a
+<p>The owner ruling 'assume hyperbolicity is granted' (<a href="../qou-985x/">qou-985x</a>) does not resolve this: it is a
 question about WHICH manifold, not whether it is hyperbolic, and the committed SnapPy data for
 the canonical braid closure says flat with Vol = 0.</p>
-<p>Related proved result (PR #5242, QOU.MassTheory.BlochVolumeLeg): the volume leg is identically
+<p>Related proved result (<a href="https://github.com/litlfred/qou/pull/5242">PR #5242</a>, QOU.MassTheory.BlochVolumeLeg): the volume leg is identically
 zero on any real-shape triangulation at ANY tetrahedron count, flattening-independent. So the
 trefoil frame gives 0 no matter how the triangulation is refined.</p>
-<p>FORMALIZE-FIRST PRUNE LANDED (2026-08-21, PR #5363, commit a32906af4a).</p>
+<p>FORMALIZE-FIRST PRUNE LANDED (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5363">PR #5363</a>, commit a32906af4a).</p>
 <p>The scope-(b) arity exclusion in the adjudication (§2/§3 Ground 1) no longer rests on enumerating the 32 resolutions of the mass word. It is now a sorry-free theorem:</p>
 <p>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ClosureComponentsSignInvariant.lean</p>
 <p>Content: wordPerm_eq_of_indices_eq -- the permutation a signed braid word induces depends only on its index sequence, never on the crossing signs. Specialises through resolve (position-indexed, so distinct averaged crossings may resolve differently) to closureComponents_resolve, and to the exclusion form closureComponents_ne_of_perm_ne. Braid words are List (i x Bool), which is QOU.Archimedean.BraidWord n definitionally.</p>
@@ -1246,7 +1246,7 @@ trefoil frame gives 0 no matter how the triangulation is refined.</p>
 <p>Verified: lean-direct exit 0 against the main checkout's oleans (read-only LEAN_PATH, no lake build); #print axioms clean on all 11 declarations (propext / Classical.choice / Quot.sound, no sorryAx); zero sorry / native_decide / axiom; check-sidecars clean.</p>
 <p>The UNDETERMINED verdict is unchanged. What changed is that one of its two structural legs is now machine-checked.</p>
 <ul>
-<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<code>61d4706edbc97c195108082e38b072c982ba2984</code>, Commit 1 <code>842a8da69cdb997861cc48f6f16593cc33e1e707</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+<li><strong>Round 55 Progress (<code>2026-11-16T21:09:27Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8202"><code>litlfred/qou#8202</code></a> (<a href="https://github.com/litlfred/qou/commit/61d4706edbc97c195108082e38b072c982ba2984"><code>61d4706edbc97c195108082e38b072c982ba2984</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/842a8da69cdb997861cc48f6f16593cc33e1e707"><code>842a8da69cdb997861cc48f6f16593cc33e1e707</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T20:28:09Z">2026-09-05 20:28 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:44Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-05 ~20:30 by rebasing <code>qou-49vn</code>'s work onto current <code>main</code> and
+<p>Found 2026-09-05 ~20:30 by rebasing <a href="../qou-49vn/"><code>qou-49vn</code></a>'s work onto current <code>main</code> and
 re-running its probe, which had passed 11/11 an hour earlier and now dies at
 <code>KeyError: 'tr_M_at_q0'</code>.</p>
 <h2>The breakage</h2>
-<p><code>70ae502091</code> (2026-09-05 <strong>18:09</strong>, <em>"drain(qou-psjm): route 372 AME/CODATA
+<p><a href="https://github.com/litlfred/qou/commit/70ae502091"><code>70ae502091</code></a> (2026-09-05 <strong>18:09</strong>, <em>"drain(<a href="../qou-psjm/">qou-psjm</a>): route 372 AME/CODATA
 literals to the registry across 178 files"</em>, 290 files, 7537 deletions) replaced
-<code>computations/chi-deuteron-h6-at-q0-50dps.witness.json</code> with a much thinner
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-deuteron-h6-at-q0-50dps.witness.json"><code>computations/chi-deuteron-h6-at-q0-50dps.witness.json</code></a> with a much thinner
 object.</p>
 <p><strong>Top-level keys lost (8):</strong> <code>tr_M_at_q0</code>, <code>Z</code>, <code>N</code>, <code>convention</code>, <code>producer</code>,
 <code>description</code>, <code>engineVersion</code>, <code>q_0_50dps</code>. Added: <code>_provenance</code>, <code>kind</code>,
@@ -1257,32 +1257,32 @@ merge, and the naive <code>70ae502091^</code> diff disagrees with HEAD for the s
 </thead>
 <tbody>
 <tr>
-<td><code>70ae502091</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/70ae502091"><code>70ae502091</code></a></td>
 <td>09-05 18:09</td>
 <td><strong>LOST</strong></td>
 </tr>
 <tr>
-<td><code>7e4d1aa6d0</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/7e4d1aa6d0"><code>7e4d1aa6d0</code></a></td>
 <td>08-10 18:22</td>
 <td><code>0.5751722439177718708265…</code></td>
 </tr>
 <tr>
-<td><code>98f4ea6595</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/98f4ea6595"><code>98f4ea6595</code></a></td>
 <td>08-10 15:36</td>
 <td><code>0.3883571411977909894164…</code></td>
 </tr>
 <tr>
-<td><code>efcaf79ed2</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/efcaf79ed2"><code>efcaf79ed2</code></a></td>
 <td>08-08 19:29</td>
 <td><code>0.3883571411977909894164…</code></td>
 </tr>
 <tr>
-<td><code>362beea471</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/362beea471"><code>362beea471</code></a></td>
 <td>08-08 14:59</td>
 <td><code>0.3883571225623528401603…</code></td>
 </tr>
 <tr>
-<td><code>4ba18f437c</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/4ba18f437c"><code>4ba18f437c</code></a></td>
 <td>08-08 14:04</td>
 <td><code>0.3883571225623528401603…</code></td>
 </tr>
@@ -1302,28 +1302,28 @@ this session the same shortcut nearly became a claim.</p>
 <p>So the provenance of the numbers now on <code>main</code> for the deuteron χ is
 <strong>unestablished</strong>, which is worse than either candidate.</p>
 <h2>Two smaller casualties in the same commit</h2>
-<p><code>deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json</code> lost <code>q0Value</code>;
-<code>probes/qbeta-sdeformed-leading-bound.witness.json</code> lost <code>q0AnchorReason</code>.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json"><code>deltalambda/s5so3-geometric-wlambda-a4-helium.witness.json</code></a> lost <code>q0Value</code>;
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-sdeformed-leading-bound.witness.json"><code>probes/qbeta-sdeformed-leading-bound.witness.json</code></a> lost <code>q0AnchorReason</code>.</p>
 <h2>What I did NOT do</h2>
 <p><strong>Nothing.</strong> No revert, no regeneration, no witness restored. The deuteron χ is
-the exact quantity <code>qou-49vn</code> is adjudicating (colour-weighted <code>0.1519683392…</code>
+the exact quantity <a href="../qou-49vn/"><code>qou-49vn</code></a> is adjudicating (colour-weighted <code>0.1519683392…</code>
 vs colour-blind <code>0.1519468395…</code> vs the superseded cache <code>0.5751722439…</code>), and
 restoring any version of it picks a side in an open question. This bean reports;
 it does not fix.</p>
 <h2>Suggested handling</h2>
 <ol>
-<li><strong>Ask <code>qou-psjm</code>'s author what wrote that file.</strong> The commit's subject is
+<li><strong>Ask <a href="../qou-psjm/"><code>qou-psjm</code></a>'s author what wrote that file.</strong> The commit's subject is
 about routing AME/CODATA <em>literals</em> to a registry; gutting one χ witness's
 schema is not obviously in scope, so this looks like collateral rather than
 intent.</li>
-<li><strong>Restore from <code>7e4d1aa6d0</code></strong> as the minimal un-break if the answer is
+<li><strong>Restore from <a href="https://github.com/litlfred/qou/commit/7e4d1aa6d0"><code>7e4d1aa6d0</code></a></strong> as the minimal un-break if the answer is
 "collateral" — it puts the consumer back on the value <code>main</code> carried for
-three weeks, and leaves <code>qou-49vn</code>'s question exactly as open as it was.</li>
-<li>Do <strong>not</strong> regenerate it from a producer until <code>qou-49vn</code> settles which
+three weeks, and leaves <a href="../qou-49vn/"><code>qou-49vn</code></a>'s question exactly as open as it was.</li>
+<li>Do <strong>not</strong> regenerate it from a producer until <a href="../qou-49vn/"><code>qou-49vn</code></a> settles which
 kernel is canonical.</li>
 </ol>
 <ul>
-<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 91 (<code>https://github.com/litlfred/qou/pull/8413</code>, head <a href="https://github.com/litlfred/qou/commit/1d95d75db1b41a96e3b4987d5771f9fd945187c9"><code>1d95d75db1b41a96e3b4987d5771f9fd945187c9</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
 <p>Verified on origin/main (acb646cc6fe): computations/chi-deuteron-h6-at-q0-50dps.witness.json restored with full top-level (tr_M_at_q0, N, Z, convention, producer, description, engineVersion, q_0_50dps) and per-partition (dim, y_lambda, contribution, compute_time_sec) schema (dc12b128ccc).</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:45:03Z">2026-08-23 16:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:22Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1221,11 +1221,11 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The false positive</h2>
-<p><code>scripts/check-sidecars.sh</code> classifies a standalone library Lean file by looking
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> classifies a standalone library Lean file by looking
 for archimedean constructs <strong>in that file</strong>. A file whose <code>R</code> is forced by an
 IMPORTED archimedean construction therefore reads as
 <em>'R in type but NO archimedean construct -> likely gratuitous'</em>.</p>
-<p>Worked case (2026-08-23, PR #5558):
+<p>Worked case (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5558">PR #5558</a>):
 <code>QOU/SchurWeyl/HeckeProductSurjective.lean</code>. Every R in it comes from
 <code>seminormalRep</code>, which is R-only because <code>OffDiagNonvanishing.sq_geom_lt</code> is an
 inequality in an ORDERED field (<code>0 &#x3C; y</code>, <code>nlinarith</code>). Nothing built on
@@ -1250,10 +1250,10 @@ honest as the marker.</li>
 <li>Leave it and accept the class as known noise — in which case say so in the
 skill doc, so agents know which warnings are expected to be un-actionable.</li>
 </ol>
-<p>I did not implement any of these: this is the qou-0h5k session and the checker
+<p>I did not implement any of these: this is the <a href="../qou-0h5k/">qou-0h5k</a> session and the checker
 is not its scope. The file carries a header paragraph explaining the
-justification instead; see PR #5558.</p>
-<h2>A SECOND false-positive class in the same checker, measured (2026-08-23, PR #5575)</h2>
+justification instead; see <a href="https://github.com/litlfred/qou/pull/5558">PR #5558</a>.</p>
+<h2>A SECOND false-positive class in the same checker, measured (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
 <p>The bean above is the <code>base-ring-minimal</code> branch (ℝ present, archimedean
 construct one import away).  The <strong><code>MIXED generic + archimedean</code></strong> branch has an
 independent defect, in the opposite direction: it fires on files with <strong>no ℝ at
@@ -1343,7 +1343,7 @@ comment lines is a cheaper and safer fix than touching the ℝ patterns.</p>
 <p>The "Worked case" above rests on: <em>"<code>seminormalRep</code>, which is ℝ-only because
 <code>OffDiagNonvanishing.sq_geom_lt</code> is an inequality in an ORDERED field (<code>0 &#x3C; y</code>, <code>nlinarith</code>)"</em>,
 and concludes <em>"the suggested fix (generalize to <code>{R}/[Field R]</code>) is <strong>impossible</strong>"</em>.</p>
-<p><strong>Measured, four ways, all against <code>main</code> <code>19387e870751</code>:</strong></p>
+<p><strong>Measured, four ways, all against <code>main</code> <a href="https://github.com/litlfred/qou/commit/19387e870751"><code>19387e870751</code></a>:</strong></p>
 <ol>
 <li><strong><code>sq_geom_lt</code> has ZERO declarations anywhere in the tree.</strong>
 <code>grep -rE '(theorem|lemma|def) +sq_geom_lt' QOU/</code> → 0. <code>grep -rn sq_geom QOU/</code> finds no
@@ -1382,7 +1382,7 @@ answered in either direction.</p>
 the whole strict-growth chain</p>
 <pre><code>twH_lt_succ → gLim_notMem_H → H_lt_succ → finrank_H → finrank_hecke_eq_factorial
 </code></pre>
-<p>whose bottom two links are already generic. So <code>qou-p8yg</code>'s "strict growth over a generic
+<p>whose bottom two links are already generic. So <a href="../qou-p8yg/"><code>qou-p8yg</code></a>'s "strict growth over a generic
 field" may be a <strong>parameter sweep</strong> rather than research. Distinguish the two generalisations,
 because I conflated them earlier in the session:</p>
 <ul>
@@ -1453,7 +1453,7 @@ probed.</p>
 the stated <em>reason</em> for the pin is a phantom lemma; whether ℝ is <em>needed</em> remains open, and
 this probe narrows where that question actually lives.</p>
 <ul>
-<li>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</li>
+<li>Round 83 (<code>lane-e667</code>): Formalized <a href="../qou-xc8t/"><code>qou-xc8t</code></a>, <a href="../cdup/"><code>cdup</code></a>, <a href="../qdzu/"><code>qdzu</code></a>, <a href="./"><code>qou-9e7p</code></a>, <a href="../qou-c98z/"><code>qou-c98z</code></a> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/aa00fee380c7d4aad9c2a05a9bab09078a582bd9"><code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code></a> -> <a href="https://github.com/litlfred/qou/commit/36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a"><code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code></a>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8446"><code>litlfred/qou#8446</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

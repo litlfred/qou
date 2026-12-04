@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T11:24:04Z">2026-08-30 11:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:47Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/audits/hardcoded_q0_literal_families_audit.py</code> exists to find
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded_q0_literal_families_audit.py"><code>computations/audits/hardcoded_q0_literal_families_audit.py</code></a> exists to find
 hardcoded transcriptions of the muon q0. Two spellings pass through it silently.
 Both are in one line:</p>
 <pre><code>_LITERAL = re.compile(r'["\'](1\.10997859555[0-9]{1,})["\']')
@@ -1233,7 +1233,7 @@ matches. Measured over non-deprecated <code>computations/**/*.py</code>: <strong
 carry a quoted A/B literal (visible), <strong>130</strong> carry a bare one, <strong>104 carry ONLY
 a bare one</strong> — wholly invisible.</p>
 <p><strong>2. The canonical pin's own literals are invisible.</strong> <code>1.10997859555</code> is the
-A/B family. Since <code>fca08de7d29</code> (2026-08-28) canonical is C,
+A/B family. Since <a href="https://github.com/litlfred/qou/commit/fca08de7d29"><code>fca08de7d29</code></a> (2026-08-28) canonical is C,
 <code>1.10997859564273...</code>, which this pattern cannot match in ANY form. <strong>28</strong>
 non-deprecated files carry a C literal; none is examined.</p>
 <p><strong>Verified against a FRESH witness, not the committed one</strong> — that distinction
@@ -1242,7 +1242,7 @@ assertions failing and ~219 divergent A-literals. <strong>So this audit is loud,
 quiet</strong> — an earlier draft of this finding said 'reports essentially nothing',
 which was reading the stale committed witness. The defect is that its loudness
 covers one spelling while two pass through.</p>
-<p>Worked case (found via <code>qou-tekx</code>, not via this audit): the three
+<p>Worked case (found via <a href="../qou-tekx/"><code>qou-tekx</code></a>, not via this audit): the three
 <code>probes/he_nu_sdp_*</code> producers, each <code>Q0 = 1.1099785955573347</code> bare, each NOT
 LISTED. Three C-literal files spot-checked, also NOT LISTED.</p>
 <h2>Do NOT just widen the regex</h2>
@@ -1267,7 +1267,7 @@ q0-pin literal outside <code>computations/</code>, excluding <code>_deprecated</
  1  tools/qou-substrate/tests
  1  tests
 </code></pre>
-<p><code>docs/audits/scripts/</code> is the one that matters. Found via <code>qou-tekx</code>: 6 of the
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits/scripts"><code>docs/audits/scripts/</code></a> is the one that matters. Found via <a href="../qou-tekx/"><code>qou-tekx</code></a>: 6 of the
 10 literal-transcribing producers behind unstamped off-canonical witnesses are
 <code>docs/audits/scripts/keystone_*_probe.py</code>, invisible to this audit purely
 because of where they live.</p>
@@ -1275,17 +1275,17 @@ because of where they live.</p>
 <strong>scope limited to computations/</strong> — and the same caution applies to all three:
 widening without extending the triage classes would flag the class-(b) sites
 that carry a superseded value in order to detect it.</p>
-<h2>Progress Update — 2026-11-16 (PR litlfred/qou#8182)</h2>
+<h2>Progress Update — 2026-11-16 (PR <a href="https://github.com/litlfred/qou/issues/8182">litlfred/qou#8182</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> <strong>Lean 4 Formalization (<code>0</code> <code>sorry</code>, <code>0</code> vacuity audit hits/advisories)</strong>:
 <ul>
 <li><code>folio/quantum-observable-universe/lean/QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean</code> (wired into <code>QOU.lean</code>) proves:
 <ul>
-<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<code>qou-2t9y</code>)</li>
-<li><code>detector_union_and_truncation_secant</code> (<code>qou-2whe</code>)</li>
-<li><code>operator_input_straddle_residual_and_amplification</code> (<code>qou-qyef</code>)</li>
-<li><code>env_diff_confound_and_true_pin_swing</code> (<code>qou-o922</code>)</li>
-<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<code>qou-tekx</code>)</li>
+<li><code>stageB_truncation_bias_and_coxeter_trace</code> (<a href="../qou-2t9y/"><code>qou-2t9y</code></a>)</li>
+<li><code>detector_union_and_truncation_secant</code> (<a href="./"><code>qou-2whe</code></a>)</li>
+<li><code>operator_input_straddle_residual_and_amplification</code> (<a href="../qou-qyef/"><code>qou-qyef</code></a>)</li>
+<li><code>env_diff_confound_and_true_pin_swing</code> (<a href="../qou-o922/"><code>qou-o922</code></a>)</li>
+<li><code>cal2_self_certification_roundtrip_and_discrepancy</code> (<a href="../qou-tekx/"><code>qou-tekx</code></a>)</li>
 </ul>
 </li>
 </ul>
@@ -1295,7 +1295,7 @@ that carry a superseded value in order to detect it.</p>
 <li><code>computations/probes/cross_anchor_straddle_and_self_certification_probe.py</code> -> <code>computations/probes/cross-anchor-straddle-and-self-certification-probe.witness.json</code> (<code>allPassed: true</code>, 5/5 assertions, <code>scriptHash: ccf81d198aee</code>, <code>scriptCommitSha: aa5f4d7a1cb250599dfceca8aa1274da33800a1a</code>).</li>
 </ul>
 </li>
-<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <code>litlfred/qou#8182</code> (<code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> <strong>PR</strong>: <a href="https://github.com/litlfred/qou/issues/8182"><code>litlfred/qou#8182</code></a> (<a href="https://github.com/litlfred/qou/commit/e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b"><code>e87dd879c9ba7ce8a4dbb4751ce6e8dadbaf371b</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

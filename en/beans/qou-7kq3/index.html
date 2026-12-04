@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-14T17:05:00Z">2026-08-14 17:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:33Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is red</h2>
-<p><code>scripts/precision-gates.sh</code> exits 1 on the raw-float64 ratchet
-(<code>computations/witness_raw_float64_audit.py</code>):</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> exits 1 on the raw-float64 ratchet
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_raw_float64_audit.py"><code>computations/witness_raw_float64_audit.py</code></a>):</p>
 <pre><code>witnesses carrying raw float64 : 1569
 total raw float64 fields       : 534,278
 LP-dual carve-out excused      : 3,702 field(s) in 42 witness(es)
@@ -1241,36 +1241,36 @@ REGRESSED (count increased)    : 1
 <tbody>
 <tr>
 <td>19</td>
-<td><code>computations/qns-backscatter-sustainment-probe.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qns-backscatter-sustainment-probe.witness.json"><code>computations/qns-backscatter-sustainment-probe.witness.json</code></a></td>
 </tr>
 <tr>
 <td>9</td>
-<td><code>computations/probes/qbeta-g3-aomega-route-a-newton-polygon.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-g3-aomega-route-a-newton-polygon.witness.json"><code>computations/probes/qbeta-g3-aomega-route-a-newton-polygon.witness.json</code></a></td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>computations/probes/gswz_epsm_descent_m4to24.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gswz_epsm_descent_m4to24.witness.json"><code>computations/probes/gswz_epsm_descent_m4to24.witness.json</code></a></td>
 </tr>
 <tr>
 <td>1</td>
-<td><code>computations/probes/gswz_epsm_residue_model_insufficient.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gswz_epsm_residue_model_insufficient.witness.json"><code>computations/probes/gswz_epsm_residue_model_insufficient.witness.json</code></a></td>
 </tr>
 </tbody>
 </table>
-<h2>It is inherited from <code>main</code>, not caused by PR #4928</h2>
+<h2>It is inherited from <code>main</code>, not caused by <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a></h2>
 <p>Established rather than assumed, three ways:</p>
 <ol>
 <li>All four files are <strong>byte-identical</strong> to their <code>origin/main</code> copies
 (<code>git diff --quiet origin/main HEAD -- &#x3C;f></code> clean on each). They entered
-PR #4928 through the merge, not through its own work.</li>
-<li><code>computations/raw-float64-baseline.json</code> is <strong>identical to main's</strong>. The
+<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a> through the merge, not through its own work.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> is <strong>identical to main's</strong>. The
 branch did not touch the baseline.</li>
 <li>None of the four appears in that baseline — so they are "NEW" against it on
 <code>main</code> as well.</li>
 </ol>
-<p>Identical inputs + identical baseline ⇒ <code>main</code> scores the same red. PR #4928
+<p>Identical inputs + identical baseline ⇒ <code>main</code> scores the same red. <a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>
 neither introduced it nor can clear it without reaching outside its scope
-(<code>qns-backscatter…</code> is main's SF4 landing <code>dc618c0e</code>; the <code>gswz_epsm_*</code> and
+(<code>qns-backscatter…</code> is main's SF4 landing <a href="https://github.com/litlfred/qou/commit/dc618c0e"><code>dc618c0e</code></a>; the <code>gswz_epsm_*</code> and
 <code>qbeta-g3-aomega-route-a</code> probes are likewise other people's work).</p>
 <h2>The one thing NOT to do</h2>
 <p><strong>Do not add these to the baseline, do not <code>--rebaseline</code>, and do not
@@ -1294,7 +1294,7 @@ producer: carry the value as <code>mpmath.mpf</code> from its source and seriali
 <p>One producer per line above. Cheapest first: the 1-field
 <code>gswz_epsm_residue_model_insufficient</code>, to confirm the <code>_precision.fmt</code> route
 before spending on the 19-field <code>qns-backscatter-sustainment-probe</code>.</p>
-<h2>Update 2026-08-14 — half drained; the other half is a DIFFERENT CLASS (PR #5025)</h2>
+<h2>Update 2026-08-14 — half drained; the other half is a DIFFERENT CLASS (<a href="https://github.com/litlfred/qou/pull/5025">PR #5025</a>)</h2>
 <p>The offender list moved while this was open (main drained one and added three
 q-NS probes), so the live set was six, not four. Three are now <strong>0</strong>:</p>
 <table>
@@ -1317,7 +1317,7 @@ q-NS probes), so the live set was six, not four. Three are now <strong>0</strong
 <td><code>gswz_epsm_descent_m4to24</code></td>
 <td>5</td>
 <td><strong>0</strong></td>
-<td>five <code>per_m.*.seconds</code> wall-clock timings, per the <code>4e126c6f41</code> convention</td>
+<td>five <code>per_m.*.seconds</code> wall-clock timings, per the <a href="https://github.com/litlfred/qou/commit/4e126c6f41"><code>4e126c6f41</code></a> convention</td>
 </tr>
 <tr>
 <td><code>qbeta-g3-aomega-route-a-newton-polygon</code></td>
@@ -1366,12 +1366,12 @@ float64 integrator output be carved out (as solver output already is), or
 should the q-NS probes carry a precision tier that the ratchet accepts? Until
 that is answered the ratchet stays red on these three, and it is red for a true
 reason.</p>
-<h2>2026-09-08: canonical tracker for the recurring "raw-float64 ratchet is RED on main" event is qou-sknx (most recent OPEN one, 2026-09-04); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7. Seven beans (08-11 … 09-06) record one recurring event; this one is kept as-is because its body carries its own finding.</h2>
+<h2>2026-09-08: canonical tracker for the recurring "raw-float64 ratchet is RED on main" event is <a href="../qou-sknx/">qou-sknx</a> (most recent OPEN one, 2026-09-04); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7. Seven beans (08-11 … 09-06) record one recurring event; this one is kept as-is because its body carries its own finding.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8292, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p>Verified on origin/main (8ec51e68547): gswz_epsm_*, qbeta-g3-aomega-route-a-newton-polygon, owner-approved float64-integrator carve-out (511a8b8949f), and #9303 (52823c58a80) landed; live witness_raw_float64_audit.py exits 0 with NEW dirty witnesses = 0 and REGRESSED = 0.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8292">#8292</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Verified on origin/main (8ec51e68547): gswz_epsm_*, qbeta-g3-aomega-route-a-newton-polygon, owner-approved float64-integrator carve-out (511a8b8949f), and <a href="https://github.com/litlfred/qou/issues/9303">#9303</a> (52823c58a80) landed; live witness_raw_float64_audit.py exits 0 with NEW dirty witnesses = 0 and REGRESSED = 0.</p>
 
 
 </section>

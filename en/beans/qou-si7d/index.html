@@ -1228,7 +1228,7 @@ balanced-quantum-twist result, and it works natively in the list register
 TwistUnconditional, YoungDiagram for the Lambda-star argument. Converting either
 consumer costs more than the duplicate does.</p>
 <p>Retirement was wanted to stop the two drifting apart. <code>HookSumRegisterBridge</code>
-(qou-8r18) already does that: it stops compiling if either side moves. The
+(<a href="../qou-8r18/">qou-8r18</a>) already does that: it stops compiling if either side moves. The
 duplication is checked, which was the actual goal.</p>
 <p>Only change here: <code>HookSumComplete</code>'s docstring did not know the bridge exists.
 Adding the pointer, so whoever reads that file first learns there is a second
@@ -1246,17 +1246,17 @@ nothing else imports.</li>
 <p>All three verified to compile standalone BEFORE wiring (direct <code>lean</code>, EXIT=0
 each), so this is not expected to turn anything red.</p>
 <p>Into <code>QOU.lean</code> rather than a new <code>QOU/Common.lean</code> umbrella: QOU.lean imports
-leaf modules directly for 717 of its 781 imports, and qou-6mnt is precedent for
+leaf modules directly for 717 of its 781 imports, and <a href="../qou-6mnt/">qou-6mnt</a> is precedent for
 exactly this operation ("Wire 4 orphaned QGeometricLanglands section-3b carriers
 into QOU.lean").</p>
 <p>NOT deleting HookSumGeneral or HookSumIdentity. HookSumIdentity's <code>decide</code> cases
 are a cheap INDEPENDENT check of an identity now proved twice in general, which
 is worth more wired up than removed.</p>
 <h2>Stale rationale corrected</h2>
-<p><code>scripts/lean-orphan-modules.sh</code>'s header says wiring orphans up is
-"owner-scoped (bean qou-kljb) because turning on hundreds of unbuilt modules at
-once could be very red". qou-kljb is CLOSED, and closed on the finding that the
-"never built" premise had already been retired by qou-rc7b's
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-orphan-modules.sh"><code>scripts/lean-orphan-modules.sh</code></a>'s header says wiring orphans up is
+"owner-scoped (bean <a href="../qou-kljb/">qou-kljb</a>) because turning on hundreds of unbuilt modules at
+once could be very red". <a href="../qou-kljb/">qou-kljb</a> is CLOSED, and closed on the finding that the
+"never built" premise had already been retired by <a href="../qou-rc7b/">qou-rc7b</a>'s
 <code>globs = ["QOU", "QOU.+"]</code> -- orphans ARE compiled. The header is what led me to
 report this work as owner-blocked several times over. Corrected in the same
 change, since this change falsifies it.</p>
@@ -1276,12 +1276,12 @@ red; afterwards none appears in <code>lean-orphan-modules.sh --list</code>, chec
 control (a still-orphaned module the same grep does find), because four zero
 counts and a broken grep look identical. Orphaned <code>QOU.Common</code> modules: 8 -> 4.</p>
 <p>Into <code>QOU.lean</code> rather than a new <code>QOU/Common.lean</code> umbrella: 717 of QOU.lean's
-781 imports were already leaf modules, and qou-6mnt is precedent.</p>
+781 imports were already leaf modules, and <a href="../qou-6mnt/">qou-6mnt</a> is precedent.</p>
 <p><strong>Stale rationale corrected, and it was load-bearing.</strong>
-<code>scripts/lean-orphan-modules.sh</code>'s header opened "list library modules no build
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-orphan-modules.sh"><code>scripts/lean-orphan-modules.sh</code></a>'s header opened "list library modules no build
 ever elaborates", described the lakefile as having "no globs key", and said
-wiring orphans up was "owner-scoped (bean qou-kljb)". All three were true when
-written; none is true now (qou-rc7b added globs; qou-kljb closed on exactly that
+wiring orphans up was "owner-scoped (bean <a href="../qou-kljb/">qou-kljb</a>)". All three were true when
+written; none is true now (<a href="../qou-rc7b/">qou-rc7b</a> added globs; <a href="../qou-kljb/">qou-kljb</a> closed on exactly that
 finding). I read that header as a live gate and reported this work as
 owner-blocked to the owner several times before checking the bean. Header
 rewritten, --help range repointed so it prints the corrected text, and the

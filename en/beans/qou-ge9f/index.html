@@ -1293,27 +1293,27 @@ ch1                             =  0.390        -> NOT
 <p>A first version of this probe used a "spread over the tail &#x3C; 2 %" rule and called
 ch3 non-extensive — wrong, because <code>B/A = c(A−1)/A</code> is still 2.5 % short of its
 limit at A=40. The threshold contradicted the exact measurement I already had in
-#6332; replaced by the finite-difference test.</p>
+<a href="https://github.com/litlfred/qou/issues/6332">#6332</a>; replaced by the finite-difference test.</p>
 <p><strong>3 and 4 collapse together.</strong> 2.8488631 vs 2.8488779 at A=40 (5e-6 apart),
 converging, because under convention D the bar involution EXCHANGES pp and nn, so
 on an N=Z chain the symmetrisation is nearly a no-op. <strong>So seven channels reduce
 to two distinct extensive candidates: the log family and the pairwise sum.</strong></p>
 <h2>The answer to the channel question</h2>
 <p>It was not an independent question. The chain is FORCED by the strand layout
-(<code>qou-gwr9</code>); on the chain the additive channels are <em>exactly</em> affine, hence
+(<a href="../qou-gwr9/"><code>qou-gwr9</code></a>); on the chain the additive channels are <em>exactly</em> affine, hence
 saturate; and <code>complete_graph_no_saturation</code> only ever bit on the additive family
 in the first place. The shipped channel is outside that family entirely.</p>
 <p>What is left open is the <strong>magnitude</strong> — 2–3× on the log family — which is the
-<code>qou-brng</code> gap as it always was, now with the channel ambiguity removed.</p>
+<a href="../qou-brng/"><code>qou-brng</code></a> gap as it always was, now with the channel ambiguity removed.</p>
 <h2>Corrections carried in the probe docstring</h2>
 <p>Two of my earlier "findings" were corpus re-derivations, recorded there rather
-than quietly dropped: #6332's Channel-2 result is stated verbatim in
-<code>log_ratio_binding_prototype</code>'s docstring; #6346 Part 2's measurement is stated in
+than quietly dropped: <a href="https://github.com/litlfred/qou/issues/6332">#6332</a>'s Channel-2 result is stated verbatim in
+<code>log_ratio_binding_prototype</code>'s docstring; <a href="https://github.com/litlfred/qou/issues/6346">#6346</a> Part 2's measurement is stated in
 <code>derive_binding_chain_cooperative</code>'s. What survives as new is the
 <code>CoordinationSaturation</code> arity connection, the <code>A* = 2/ln c</code> prediction, and the
 Lean proof that the chain is forced rather than merely observed.</p>
 <h2>Follow-up: my "all-pairs estimate is a type-mix artefact" conjecture is REFUTED</h2>
-<p>After #6364 refreshed <code>log_ratio_binding_prototype</code>'s stale witness, its all-pairs
+<p>After <a href="https://github.com/litlfred/qou/issues/6364">#6364</a> refreshed <code>log_ratio_binding_prototype</code>'s stale witness, its all-pairs
 range came out <strong>0.61–1.63×</strong> of AME — the only range in the arc straddling 1. I
 flagged it as probably an artefact: the extrapolation <code>E₀·L·C(A,2)/(A−1)</code> takes
 <code>L</code> measured on the <strong>chain</strong> and rescales by the complete graph's bond count,
@@ -1332,13 +1332,13 @@ rounding order at 50 dps), so <code>f_pn</code> is the arithmetic mean of the ot
 mean-of-logs; by Jensen the first is larger, so <code>ε_pn ≤ mean</code> <strong>necessarily</strong> —
 the <em>sign</em> of the gap is forced — and the gap is small because <code>f_pp/f_nn = 1.518</code>
 is close to 1.</p>
-<p><strong>What this does NOT rescue.</strong> #6346's objection is untouched: the complete graph
+<p><strong>What this does NOT rescue.</strong> <a href="https://github.com/litlfred/qou/issues/6346">#6346</a>'s objection is untouched: the complete graph
 is not <em>expressible</em> in the 3A word, since a single generator joins only
 consecutive nucleons (<code>StrandLayoutForcesChain</code>). So the all-pairs number is an
 arithmetically faithful evaluation of a bond set the word cannot write. The
 extrapolation is sound; what it extrapolates <em>to</em> is unrealised. That makes the
 0.61–1.63× range <strong>more</strong> interesting than I said, and no more realised.</p>
-<p>Probe: <code>computations/allpairs_extrapolation_fidelity_probe.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/allpairs_extrapolation_fidelity_probe.py"><code>computations/allpairs_extrapolation_fidelity_probe.py</code></a>.</p>
 <p>One output defect of my own, fixed before commit: the identity check printed two
 identical-looking 20-digit numbers followed by <code>identical: False</code>, because a bare
 <code>==</code> at 50 dps catches rounding order. Replaced with the difference (1.3e-51) and

@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-11T10:31:47Z">2026-08-11 10:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:59Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-d5eg/">q0 re-pin staleness on alpha-k-per-force-assembly.witness.json: committed witness is MUON-pinned, q_at() now returns PROTON - every delta_q_value_at_q0 digit moves</a> <code>qou-d5eg</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-d5eg/">q0 re-pin staleness on alpha-k-per-force-assembly.witness.json: committed witness is MUON-pinned, q_at() now returns PROTON - every delta_q_value_at_q0 digit moves</a> <a href="../qou-d5eg/"><code>qou-d5eg</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1238,7 +1238,7 @@ details.bb-more > .bb-log-list {
 </thead>
 <tbody>
 <tr>
-<td><code>computations/q0_anchor_manifest.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a></td>
 <td><code>alpha_k_per_force_assembly</code> ∈ <strong><code>ideal_muon</code></strong> (257 entries)</td>
 </tr>
 <tr>
@@ -1276,7 +1276,7 @@ no warning and nothing recorded in the witness. This is a defect under either
 reading of (1) and should be fixed independently: fail loudly, or record the
 fallback in the witness.</p>
 <p>This exactly explains the puzzle a prior agent hit — <em>"the producer already had
-the direct-proton import at <code>74d93256a6</code>, yet the witness it produced carries
+the direct-proton import at <a href="https://github.com/litlfred/qou/commit/74d93256a6"><code>74d93256a6</code></a>, yet the witness it produced carries
 70-digit muon"</em>. It did not need another q₀ source: the import path failed (or
 predated the re-pin) and the muon fallback fired silently.</p>
 <h2>Not a straddle</h2>
@@ -1288,7 +1288,7 @@ two compute the same six δ_q carriers at different anchors <strong>by construct
 which is legitimate under the two-layer convention but is nowhere stated — a
 reader diffing them sees a 114–148 ppb discrepancy with no explanation.</p>
 <h2>Settles the earlier question</h2>
-<p><code>qou-4jut</code>'s ALPHAK front asked whether the committed muon witness was stale.
+<p><a href="../qou-4jut/"><code>qou-4jut</code></a>'s ALPHAK front asked whether the committed muon witness was stale.
 <strong>Per the manifest it is correct as recorded</strong> — verdict (a), nothing to migrate,
 and the earlier decision to restore it rather than adopt the proton pin was
 right. What remains is not staleness but this tag-vs-code inconsistency, plus the
@@ -1297,11 +1297,11 @@ right. What remains is not staleness but this tag-vs-code inconsistency, plus th
 <p><code>alpha_em_form_ladder</code> is <strong>not listed</strong> either, so it falls through to the
 <strong>proton</strong> default — which is what makes its 1.672 ppb figure the canonical one
 rather than the 80.51 ppb muon evaluation. See
-<code>docs/audits/2026-08-11-alpha-em-anchor-dominance.md</code>. Whatever is decided in (1)
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-11-alpha-em-anchor-dominance.md"><code>docs/audits/2026-08-11-alpha-em-anchor-dominance.md</code></a>. Whatever is decided in (1)
 should not silently move the ladder.</p>
 <p>STATUS 2026-08-15 (reorientation pass): DEFECT 2 FIXED, DEFECT 1 STILL OPEN.</p>
 <p>Defect 2 (the anchor was chosen by whether an import succeeded) landed with
-PR #4961 (6e101ea1bf). At main 08b6ff7e7d the producer now WARNS on the fallback
+<a href="https://github.com/litlfred/qou/pull/4961">PR #4961</a> (6e101ea1bf). At main 08b6ff7e7d the producer now WARNS on the fallback
 path and RECORDS which path it took as q0_source / q0_anchor in the witness
 payload, so a witness produced in a constrained environment can no longer
 silently carry a different anchor. The fallback itself is retained -- the
@@ -1336,7 +1336,7 @@ go stale against a future re-tag; a lookup failure returns an explicit "unknown"
 Witness regenerated: 4/4 assertions pass, ZERO mathematical values moved (only invocation metadata),
 and the environment block is a strict SUPERSET of the committed one (numpy/sympy/mpmath/
 pyhecke_native all matched after installing them, plus a new pyhecke_native_build fingerprint) — so
-this avoids the provenance-degradation trap recorded in bean qou-5380. Blocking precision gates green.</p>
+this avoids the provenance-degradation trap recorded in bean <a href="../qou-5380/">qou-5380</a>. Blocking precision gates green.</p>
 <h2>2026-08-22 — CORRECTION to the note above: this bean stays OPEN</h2>
 <p>My "RESOLVED" note over-claimed. This bean makes TWO claims and only one is resolved:
 (a) "manifest says ideal_muon" — FALSE now (says physical_proton); the straddle is gone. RESOLVED.
@@ -1389,7 +1389,7 @@ on stderr</strong> and is <strong>recorded in the witness</strong>. Verified in 
 The committed witness carries <code>q0_source: qou_substrate.constants.q_at()</code>, so a
 reader can tell which path produced it — which was the whole ask.</p>
 <p>The related <code>q0_manifest_tag</code> defect is also closed: that field is read from the
-manifest at runtime rather than hardcoded (PR #5473, earlier in this arc), which
+manifest at runtime rather than hardcoded (<a href="https://github.com/litlfred/qou/pull/5473">PR #5473</a>, earlier in this arc), which
 is why it reads <code>physical_proton</code> above instead of the false <code>ideal_muon</code> it
 used to ship in every emission.</p>
 <p><strong>Nothing left here.</strong> The "not a straddle" note at the end of this bean still
@@ -1399,12 +1399,12 @@ compute the same six δ_q carriers at anchors that now happen to agree. That is
 no longer a 114–148 ppb discrepancy, but it is still undocumented coincidence
 rather than stated intent; if someone re-tags either producer it silently
 becomes a discrepancy again.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1415,15 +1415,15 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <hr>
 <h2>Verification &#x26; Fix Update (2026-11-15 — Owner Ruling Q-9NNZ-2 = 1)</h2>
 <ul>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code>).</li>
-<li><strong>Verified on <code>main</code> &#x26; Completed in PR #8082 (<code>1076c65f2a</code>):</strong>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending owner review/merge of PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a00f2604e1ba22458355ff382e7bde9"><code>1076c65f2a00f2604e1ba22458355ff382e7bde9</code></a>).</li>
+<li><strong>Verified on <code>main</code> &#x26; Completed in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>):</strong>
 <ol>
-<li>Verified on <code>main</code> (<code>7e6851f95b</code>, <code>0616923f37</code>, <code>fd81264865</code>): <code>alpha_k_per_force_assembly</code> is listed under <code>physical_proton</code> in <code>computations/q0_anchor_manifest.json</code>, <code>_manifest_tag()</code> reads the manifest dynamically, and the retired muon fallback raises <code>RuntimeError</code>.</li>
-<li>Closed the remaining latent bypass (item <code>(b)</code>) in <code>computations/alpha_k_per_force_assembly.py</code> in PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<code>1076c65f2a</code>): <code>alpha_k_per_force_assembly.py</code> now routes anchor resolution through <code>qou_substrate.witness.resolve_q0_anchor(__file__)</code>, dispatching <code>q_muon_at()</code> when resolved to <code>muon</code> and <code>q_at()</code> when resolved to <code>proton</code> (leaving <code>Q0</code>, <code>Q0_SOURCE</code>, and <code>Q0_ANCHOR</code> unchanged under <code>physical_proton</code>).</li>
+<li>Verified on <code>main</code> (<a href="https://github.com/litlfred/qou/commit/7e6851f95b"><code>7e6851f95b</code></a>, <a href="https://github.com/litlfred/qou/commit/0616923f37"><code>0616923f37</code></a>, <a href="https://github.com/litlfred/qou/commit/fd81264865"><code>fd81264865</code></a>): <code>alpha_k_per_force_assembly</code> is listed under <code>physical_proton</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_anchor_manifest.json"><code>computations/q0_anchor_manifest.json</code></a>, <code>_manifest_tag()</code> reads the manifest dynamically, and the retired muon fallback raises <code>RuntimeError</code>.</li>
+<li>Closed the remaining latent bypass (item <code>(b)</code>) in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_k_per_force_assembly.py"><code>computations/alpha_k_per_force_assembly.py</code></a> in PR <a href="https://github.com/litlfred/qou/pull/8082"><code>litlfred/qou#8082</code></a> (<a href="https://github.com/litlfred/qou/commit/1076c65f2a"><code>1076c65f2a</code></a>): <code>alpha_k_per_force_assembly.py</code> now routes anchor resolution through <code>qou_substrate.witness.resolve_q0_anchor(__file__)</code>, dispatching <code>q_muon_at()</code> when resolved to <code>muon</code> and <code>q_at()</code> when resolved to <code>proton</code> (leaving <code>Q0</code>, <code>Q0_SOURCE</code>, and <code>Q0_ANCHOR</code> unchanged under <code>physical_proton</code>).</li>
 </ol>
 </li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #8082 (2211d71b8eb).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/8082">PR #8082</a> (2211d71b8eb).</p>
 
 
 </section>

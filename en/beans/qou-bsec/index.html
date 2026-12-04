@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T18:17:08Z">2026-08-23 18:17 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:37Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1227,9 +1227,9 @@ details.bb-more > .bb-log-list {
 <p>with a docstring claiming <code>Sum_lam omega_lam = 1</code>.</p>
 <p><strong>It is live</strong>, not dead code: <code>ocneanu_weights_3A</code> (line 123) wraps it and is called at
 <strong>line 592</strong> (<code>weight_table = ocneanu_weights_3A((Z + N))</code>). It is also mirrored into
-<code>qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py</code> by the vendor sync.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py"><code>qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py</code></a> by the vendor sync.</p>
 <p><strong>It is wrong.</strong> Measured in exact sympy over Q(q,z)
-(<code>computations/schurweyl/ocneanu_weight_validation.py</code>): across 160 convention
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_validation.py"><code>computations/schurweyl/ocneanu_weight_validation.py</code></a>): across 160 convention
 combinations -- exponent convention, four q-substitutions, ten z-substitutions, both
 plausible targets -- it never reproduces the Lean-proved n=3 weights
 <code>QOU.SchurWeyl.HeckeMarkov3.markovWeight0/1/2</code>, and never sums to 1.</p>
@@ -1237,8 +1237,8 @@ plausible targets -- it never reproduces the Lean-proved n=3 weights
 <ol>
 <li>
 <p><strong>Wrong formula.</strong> The correct closed form is derived in
-<code>computations/schurweyl/ocneanu_weight_general_n.py</code> and Lean-proved against the n=3
-case in <code>QOU/SchurWeyl/OcneanuWeightMarkov3.lean</code> (PR #5575):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_general_n.py"><code>computations/schurweyl/ocneanu_weight_general_n.py</code></a> and Lean-proved against the n=3
+case in <code>QOU/SchurWeyl/OcneanuWeightMarkov3.lean</code> (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>):</p>
 <pre><code>W_lam(q,z) = prod_{(i,j) in lam} [ q^{2i}(q^2-1-qz) + q^{2j+1} z ]
              / prod_{(i,j) in lam} [ q^{2h(i,j)} - 1 ]
 </code></pre>
@@ -1246,7 +1246,7 @@ case in <code>QOU/SchurWeyl/OcneanuWeightMarkov3.lean</code> (PR #5575):</p>
 <li>
 <p><strong>Wrong normalisation in the docstring.</strong> The Markov trace normalisation is
 <code>Sum_lam d_lam * W_lam = 1</code>, not <code>Sum_lam W_lam = 1</code> -- <code>d_lam</code> is the character of
-the identity in block lam. <code>computations/ocneanu_weights.py</code> states it correctly
+the identity in block lam. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ocneanu_weights.py"><code>computations/ocneanu_weights.py</code></a> states it correctly
 (its <code>omega_lam</code> is <code>d_lam * W_lam</code>); this file does not.</p>
 </li>
 <li>
@@ -1265,21 +1265,21 @@ docstring's normalisation; re-run whatever consumes line 592 and diff the result
 that <code>computations/ocneanu_weights.py::omega_lambda_via_inversion</code> already computes the
 correct weights by a p(n) x p(n) linear solve -- the closed form can replace that solve
 outright (cross-checked at n = 2..5 in
-<code>computations/schurweyl/ocneanu_weight_convention_d_support.py</code>), so the two paths should
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_convention_d_support.py"><code>computations/schurweyl/ocneanu_weight_convention_d_support.py</code></a>), so the two paths should
 converge on one implementation rather than three.</p>
 <h2>CORRECTION to this bean's own title and severity claim (2026-08-23)</h2>
 <p>I wrote <em>"wrong and <strong>LIVE</strong> at mass_at_3A_proper.py:592"</em>, in this bean's title, in a
-commit message and in PR #5575's body. <strong>The mechanism was wrong.</strong> Line 592 is not a call
+commit message and in <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>'s body. <strong>The mechanism was wrong.</strong> Line 592 is not a call
 site — it is the body of an <code>elif weight_scheme == "jones_wenzl":</code> branch. Both entry points
 (<code>per_generator_V_hat_3A</code> line 543, <code>binding_3A_tower</code> line 739) default to
 <code>weight_scheme="normalized_plancherel"</code>, and <strong>every caller in the repo passes
-<code>normalized_plancherel</code> or <code>plancherel</code> explicitly</strong> — <code>pyhecke/atom.py:556</code>,
+<code>normalized_plancherel</code> or <code>plancherel</code> explicitly</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L556"><code>pyhecke/atom.py:556</code></a>,
 <code>binding_via_interface_knot.py:213,216</code>, <code>delta_lambda_v_hat_z_transfer_phase5d_4.py:109,111</code>.
 Not one selects <code>jones_wenzl</code>. So it was a wrong formula on an unselected path, not a wrong
 number in live output. The title overstates it and I am leaving it in place with this
 correction rather than rewriting history.</p>
 <h2>The actual consequence is worse, and it is in a sibling bean</h2>
-<p><code>qou-2tuv</code> <strong>did</strong> exercise it, and built its headline recommendation on it:</p>
+<p><a href="../qou-2tuv/"><code>qou-2tuv</code></a> <strong>did</strong> exercise it, and built its headline recommendation on it:</p>
 <blockquote>
 <p><code>jones_wenzl</code> — the Ocneanu weights built on z = q^3/(q^2+1), i.e. <strong>convention D</strong> — is
 the only scheme that leaves the tower's own precondition intact.
@@ -1320,7 +1320,7 @@ in the weights, so <code>max|V_hat| = 0.0698</code> is <strong>not comparable</s
 is an unnormalised functional being compared against normalised ones. The "only scheme that
 leaves the precondition intact" reads as a normalisation artifact.</p>
 <p><strong>What I have NOT shown:</strong> that the corrected weights give <code>max|V_hat| > 1</code>, or that the +37.7%
-deuteron result disappears. Those need re-measuring, and they are <code>qou-2tuv</code>'s to re-run. What is
+deuteron result disappears. Those need re-measuring, and they are <a href="../qou-2tuv/"><code>qou-2tuv</code></a>'s to re-run. What is
 established is that the numbers the conclusion rests on came from a formula that is not the
 Ocneanu weight and does not define a normalised trace.</p>
 <h2>Fixed</h2>
@@ -1330,15 +1330,15 @@ n = 2..6 and 9. The vendor mirror was regenerated with <code>scripts/sync-qou-ma
 (never hand-edited). Safe to land precisely <em>because</em> nothing selects the branch.</p>
 <p>Also fixed in the same file: the comment above <code>Z_MARKOV</code> claimed <em>"Matches
 mass_endomorphism.z_mark = 1/(q^1/2 + q^-1/2)"</em> — convention <strong>C</strong> — while the line below it
-computes <code>Q0**3/(Q0**2+1)</code>, convention <strong>D</strong>. Second instance of the <code>qou-pc7l</code> class in as many
+computes <code>Q0**3/(Q0**2+1)</code>, convention <strong>D</strong>. Second instance of the <a href="../qou-pc7l/"><code>qou-pc7l</code></a> class in as many
 files.</p>
 <h2>2026-11-15 — mpf defaults</h2>
 <p><code>jones_wenzl_weight</code> and <code>ocneanu_weights_3A</code> defaulted to the float64 <code>Q0_PROTON</code> / <code>Z_MARKOV</code>, so every default call evaluated the weights at a double's worth of q. The defaults are now the mpf proton pin <code>Q_MP</code>, with z derived in mpf from that same q. Measured at 70 dps: the weights move by ~5e-17 relative (for example (3) → −5.3e-17, (2,1) → +4.3e-17).</p>
 <p>Correction to a claim made earlier the same day: I said the normalisation Σ_λ d_λ w_λ = 1 held only to ~1e-16 because of the float64 default. That was wrong. The 1e-16 came from measuring at mpmath's default 15 digits. At 70 dps the identity holds to ~1e-70 with the old defaults and with the new ones, because it is a rational identity in (q, z) and holds for any z. So the "Fixed" section above stands as written.</p>
-<h2>Progress Update (Round 64 — PR #8263)</h2>
+<h2>Progress Update (Round 64 — <a href="https://github.com/litlfred/qou/pull/8263">PR #8263</a>)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (per active rule: no unilateral <code>qou</code> bean closures).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code>, Commit 2 / Head <code>545135545dc8e721846ea1fb0e54556f69a5a166</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8263"><code>litlfred/qou#8263</code></a> (branch <code>feat/round64-hooksum-formality-charge-ocneanu-coupling-43c1</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/30d0d4f4e437e19904cd4438468a9ecf56eadd3a"><code>30d0d4f4e437e19904cd4438468a9ecf56eadd3a</code></a>, Commit 2 / Head <a href="https://github.com/litlfred/qou/commit/545135545dc8e721846ea1fb0e54556f69a5a166"><code>545135545dc8e721846ea1fb0e54556f69a5a166</code></a>).</li>
 <li><strong>Lean 4 Artifact</strong>: <code>folio/quantum-observable-universe/lean/QOU/SchurWeyl/OcneanuWeightMarkov3.lean (</code>markovWeights_three_sum_and_classical_values<code>)</code> (0 sorry, 0 findings across all 6 static vacuity audits).</li>
 <li><strong>80-dps Witness</strong>: <code>computations/probes/hooksum_formality_charge_ocneanu_coupling_probe.py</code> (<code>scriptHash: dae747aae6b4</code>) + <code>test/results/witnesses/hooksum-formality-charge-ocneanu-coupling.witness.json</code> (<code>allPassed: true</code>).</li>
 </ul>

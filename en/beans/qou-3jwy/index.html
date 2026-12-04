@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>scripts/precision-gates.sh</code> is RED on <code>main</code> on the <strong>float64-padding
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is RED on <code>main</code> on the <strong>float64-padding
 ratchet</strong>: 48 padded occurrences against a baseline of 13, i.e. <strong>35 NEW</strong>.
 Verified on a clean worktree of <code>origin/main</code>, so it is not a branch artifact.</p>
 <p>Two files carry it, both kappa:</p>
@@ -1264,7 +1264,7 @@ genuinely mpf from the source (e.g. <code>mp.mpf("1.2")</code> at module scope a
 is 1.76 to working precision, while <code>mp.mpf(1.76)</code> is the binary64 neighbour
 and will pad forever.</p>
 <h2>Not done here</h2>
-<p>Found while verifying PR #4948, which is <strong>exactly neutral</strong> on both ratchets
+<p>Found while verifying <a href="https://github.com/litlfred/qou/pull/4948">PR #4948</a>, which is <strong>exactly neutral</strong> on both ratchets
 (identical numbers to main on each). These six probes belong to the arc that
 drained them; folding someone else's remediation into an unrelated merge is
 what this repo's "do not fold it into an unrelated change" discipline exists
@@ -1313,7 +1313,7 @@ sitting in a comment, unread. All three rewritten to say which case is which.</p
 changed — this is a serialization repair, not a result change. Padding gate
 GREEN. The raw-float64 gate is still red on ONE entry,
 <code>a-K-via-lp-dual-full</code> 395 -> 867, which is byte-identical to main's copy and
-belongs to <code>qou-ftuv</code> (inherent Clarabel float64, needs a change to the shared
+belongs to <a href="../qou-ftuv/"><code>qou-ftuv</code></a> (inherent Clarabel float64, needs a change to the shared
 <code>lp_dual_solver.to_dict()</code> contract). Not touched here.</p>
 
 

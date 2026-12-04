@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T14:21:19Z">2026-08-19 14:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ details.bb-more > .bb-log-list {
 </ol>
 <p>BEARS ON conj:binding-qbeta-complex-volume as a CONSISTENCY, NOT a derivation: the bar-odd partner of bar-even binding is the mirror-pair difference, and 3H->3He IS a beta decay -- the channel the conjecture assigns to Im frakV. But nothing here derives Im frakV, the mirror difference is NOT identified with Q_beta (0.784 MeV vs 18.6 keV are different numbers), and Im(q0)=0 still kills Im frakV after tau.</p>
 <p>Precision gates: RED is PRE-EXISTING and not from this diff -- the one NEW dirty witness is probes/gswz_epsm_m3_one_two_relation_closure.witness.json, untouched here (shape guard: 0 witnesses modified).</p>
-<p>FOLLOW-ON: formalize the mirror law in Lean and derive delta symbolically from the deuteron word (the honest route to identifying it); re-scope qou-sglq with this in hand. Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md</p>
+<p>FOLLOW-ON: formalize the mirror law in Lean and derive delta symbolically from the deuteron word (the honest route to identifying it); re-scope <a href="../qou-sglq/">qou-sglq</a> with this in hand. Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md</p>
 <p>SECOND PASS 2026-08-19 ("try" = go for delta closed form). DID NOT GET IT. Got the structure exactly, plus a named blocker and a refuted guess.</p>
 <p>EXACT SYMBOLIC (sympy): every atom-word letter is exactly bar-odd EXCEPT the color-weighted interface d = -h*(1/2 - f/4). Since f(1/q) = -q^2 f(q), the f-part does not flip with h, leaving the fully-factored defect
 d(q) + d(1/q) = (q-1)^4 (q+1)^2 (q^2+1)^2 / (12 q^5)
@@ -1246,15 +1246,15 @@ manifestly positive for q>0, vanishing to 4th order at q=1. The interface letter
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-19 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-10-10 — pointer</h2>
-<p>Tracked under related carrier M11 (qou-wzgm) of epic <code>qou-d8c7</code> "Mass endomorphism" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8264)</h2>
+<p>Tracked under related carrier M11 (<a href="../qou-wzgm/">qou-wzgm</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8264">PR #8264</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<code>248efc097170676991e07dd557f09bee0827f2bc</code>), PR: <code>litlfred/qou#8264</code></li>
+<li>Branch: <code>qou-10v9-e58e-gcmn-vbyi-vtlj-xy5f</code> (<a href="https://github.com/litlfred/qou/commit/248efc097170676991e07dd557f09bee0827f2bc"><code>248efc097170676991e07dd557f09bee0827f2bc</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8264"><code>litlfred/qou#8264</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/BarParityIsospinSplitBppConfoundSingletTensorInvarianceDeltaFourValuesAndOrderingDofShift.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/bar_parity_isospin_split_bpp_confound_singlet_tensor_invariance_delta_four_values_and_ordering_dof_shift_probe.py</code> -> <code>computations/probes/bar-parity-isospin-split-bpp-confound-singlet-tensor-invariance-delta-four-values-and-ordering-dof-shift.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: e7d87b167c3f</code>, <code>scriptCommitSha: 7d111fc9111a5ac911879c633afd63652e0f6384</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8264, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8264">#8264</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <hr>
-<h2>The "L1 actually MET" conclusion is FALSIFIED (2026-08-29, PR #5962)</h2>
+<h2>The "L1 actually MET" conclusion is FALSIFIED (2026-08-29, <a href="https://github.com/litlfred/qou/pull/5962">PR #5962</a>)</h2>
 <p>Recorded here because this bean is <code>completed</code> and its title asserts <em>"L1
 actually MET"</em>, so an agent grepping the corpus for L1 status lands on it and
 stops. That conclusion no longer holds — and the reason is a defect this bean's
@@ -1247,11 +1247,11 @@ tolerance 1e-9 — passing unconditionally, forever.</p>
 relying on was reading a missing key. That is not a criticism of the fix — the
 dead-inventory diagnosis was correct and independent — it is that the remaining
 green was not evidence.</p>
-<p><strong>Current state after the fix in #5962:</strong> <code>allPassed</code> False, driven by
+<p><strong>Current state after the fix in <a href="https://github.com/litlfred/qou/issues/5962">#5962</a>:</strong> <code>allPassed</code> False, driven by
 <code>markov_trace_max_rel_delta</code> alone. <code>lp_max_duality_gap</code> still passes
 (7.31e-50). The 1e-9 tolerance was NOT widened.</p>
-<p><strong>Cross-links.</strong> <code>qou-wgaw</code> (the disagreement that surfaced this, now settled);
-<code>qou-3zby</code>, which reached <em>"while it is red, 'L1 compute met' is not
+<p><strong>Cross-links.</strong> <a href="../qou-wgaw/"><code>qou-wgaw</code></a> (the disagreement that surfaced this, now settled);
+<a href="../qou-3zby/"><code>qou-3zby</code></a>, which reached <em>"while it is red, 'L1 compute met' is not
 supportable by this cross-check"</em> from the cross-check side on 2026-08-16 —
 this is the same conclusion arrived at from the dashboard side, and the two now
 agree.</p>

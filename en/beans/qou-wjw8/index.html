@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:42:54Z">2026-08-23 16:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>MEASURED 2026-08-23 while triaging <code>qou-bm4i</code> (blocks marked <code>verified</code> whose
+<p>MEASURED 2026-08-23 while triaging <a href="../qou-bm4i/"><code>qou-bm4i</code></a> (blocks marked <code>verified</code> whose
 witness failed). This one is not a stale witness and not a wrong number in a
 block — it is a <strong>convention-frame casualty</strong>, and it belongs with the other
-convention-D re-derivation items (<code>qou-cds1</code>, <code>qou-102c</code>).</p>
+convention-D re-derivation items (<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="../qou-102c/"><code>qou-102c</code></a>).</p>
 <h2>The measurement</h2>
 <p><code>prop:h2-lp-dual-binding</code> predicts the H₂ dissociation energy with <strong>no fitted
 parameters</strong> — <code>ΔΦ₁ × E_hartree / [2]_q²</code>, where <code>E_hartree = m_e·α²</code>.</p>
@@ -1233,7 +1233,7 @@ convention D   0.8645 eV   vs observed D₀(H₂) = 4.478 eV    **-80.7 %**
 <p>A factor of <strong>5.35</strong>.</p>
 <h2>It is the convention, not the pin and not the producer</h2>
 <p>Diffing the witness parameters across the 2026-08-21 migration
-(<code>52c68267f2</code> -> <code>e5d44bfb17</code>), exactly one input moves by more than ppb:</p>
+(<a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> -> <a href="https://github.com/litlfred/qou/commit/e5d44bfb17"><code>e5d44bfb17</code></a>), exactly one input moves by more than ppb:</p>
 <pre><code>z          0.49932033403356124  ->  0.6126880371464652     &#x3C;-- C to D
 q          1.1099785955573347   ->  1.1099785827513808     (muon->proton, 11.5 ppb)
 alpha_EM, E_hartree_eV, HA, TWO_Q, E_mol_scale_eV          (all ppb)
@@ -1260,7 +1260,7 @@ a referee would look at first, and right now the corpus contains a producer that
 prints <code>-80.7%</code> while the block that cites it says nothing about the frame.</p>
 <h2>State</h2>
 <ul>
-<li>Block <code>status</code> is <code>failed</code> (set in <code>cd19e98ac8</code>) — correct, leave it.</li>
+<li>Block <code>status</code> is <code>failed</code> (set in <a href="https://github.com/litlfred/qou/commit/cd19e98ac8"><code>cd19e98ac8</code></a>) — correct, leave it.</li>
 <li>Witness untouched; my re-run was byte-identical and I reverted the provenance
 drift.</li>
 <li>The block's own claims — binding is positive, interleaved ordering optimal —
@@ -1305,7 +1305,7 @@ launch a corpus-wide sweep off any of these numbers."</em> Recorded so the tranc
 has a figure to plan against, not so anyone re-runs 25 producers.</p>
 <h3>The lead worth following first</h3>
 <p><code>hadron-knot-table.witness.json</code> is on that list <strong>and</strong> is one of the 12
-<code>verified</code>-but-failing blocks in <code>qou-bm4i</code> (<code>rem:hadron-level-knot-table</code>,
+<code>verified</code>-but-failing blocks in <a href="../qou-bm4i/"><code>qou-bm4i</code></a> (<code>rem:hadron-level-knot-table</code>,
 failing <code>LP_stable</code> for c14, o16, ne20, si28, ca40, fe56). Two independent
 symptoms landing on one witness is the strongest signal in either bean: it is
 probably the same convention story as H₂, and it is the cheapest way to find
@@ -1313,19 +1313,19 @@ out whether this class has one cause or several.</p>
 <p><code>confinement-lp</code>, <code>confinement-sdp</code>, <code>confinement-operator-selection</code> and
 <code>nuclear-binding-lp</code> being on C matters more than their count suggests — those
 are core machinery, not probes.</p>
-<h2>Progress Update (Round 94 — PR #8360)</h2>
+<h2>Progress Update (Round 94 — <a href="https://github.com/litlfred/qou/pull/8360">PR #8360</a>)</h2>
 <ul>
 <li><strong>Lean 4.24.0 Brick</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/MagnitudeAssemblyAndConventionFrameBrick.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings; <code>0 CRITICAL, 0 major, 0 advisory</code> across all 7 directory-mode AST audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>:
 <ul>
-<li>Probe: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.py</code> (Commit 1: <code>f052782a9424286a40e40154d7ef1d0ab55a6d3e</code>, <code>scriptHash = 35f305f18243</code>).</li>
-<li>Witness: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.witness.json</code> (Commit 2 / HEAD: <code>687a015fcc42c84733dfecead6ca9f6e13e3d31d</code>, <code>allPassed = true</code>, <code>rawFloatCount = 0</code>).</li>
+<li>Probe: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.py</code> (Commit 1: <a href="https://github.com/litlfred/qou/commit/f052782a9424286a40e40154d7ef1d0ab55a6d3e"><code>f052782a9424286a40e40154d7ef1d0ab55a6d3e</code></a>, <code>scriptHash = 35f305f18243</code>).</li>
+<li>Witness: <code>computations/probes/qou_w49j_wjw8_wuxx_wy2h_xs2c_magnitude_and_frame_probe.witness.json</code> (Commit 2 / HEAD: <a href="https://github.com/litlfred/qou/commit/687a015fcc42c84733dfecead6ca9f6e13e3d31d"><code>687a015fcc42c84733dfecead6ca9f6e13e3d31d</code></a>, <code>allPassed = true</code>, <code>rawFloatCount = 0</code>).</li>
 </ul>
 </li>
-<li><strong>PR</strong>: <code>litlfred/qou#8360</code> (<code>feat/qou-b9cj-w49j-wjw8-wuxx-wy2h-xs2c</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/issues/8360"><code>litlfred/qou#8360</code></a> (<code>feat/qou-b9cj-w49j-wjw8-wuxx-wy2h-xs2c</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8360, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8360">#8360</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

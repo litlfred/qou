@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <code>qou-3e6w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:03:49Z">2026-10-10 07:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:21Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Parent epic <code>qou-3e6w</code>.  Split out of <code>qou-hok7</code> on 2026-10-10 so the arc's one <em>unresolved
+<p>Parent epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>.  Split out of <a href="../qou-hok7/"><code>qou-hok7</code></a> on 2026-10-10 so the arc's one <em>unresolved
 inequality</em> is a bean rather than a paragraph inside a 1,967-line ledger.</p>
 <h2>The claim</h2>
-<p><code>Xbot(s) ≤ Xblock(s)</code> for every <code>s</code>.  It is what licenses the <code>e_∞</code> join (#7335) to substitute
+<p><code>Xbot(s) ≤ Xblock(s)</code> for every <code>s</code>.  It is what licenses the <code>e_∞</code> join (<a href="https://github.com/litlfred/qou/issues/7335">#7335</a>) to substitute
 <code>Xbot := Xblock</code>.</p>
 <h2>Status: OPEN — neither proved nor refuted</h2>
 <h2>🛑 No enumeration can ever settle it</h2>
@@ -1269,16 +1269,16 @@ an <code>Xbot</code> of ~2.16 neither is perturbative.</p>
 machinery, pointed at the inequality instead of at the window.  Which is why this bean is
 <strong>low priority</strong>: A1 makes the arc not need it.</p>
 <p><strong>Do not close this bean, and do not record a capped table as a G1 verdict.</strong></p>
-<h2>Round 84 Progress (PR #8393)</h2>
+<h2>Round 84 Progress (<a href="https://github.com/litlfred/qou/pull/8393">PR #8393</a>)</h2>
 <ul>
 <li>Branch: <code>feat/round84-colourdisc-fixedratio-comptrace-zeroslope-equidcap-43c1</code></li>
-<li>Commit 1 (code + probe): <code>02a557115ca6d2779725ccfdca969ee6ef80dff4</code></li>
-<li>Commit 2 (witness): <code>f21ac2e565e6a27158e92746366f1616c0d9fd98</code> (<code>scriptSha256 = 930736b7600cb1fb1ca87062021ff390088ea82549e2ac7bf6e2fad10cdf9749</code>)</li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/02a557115ca6d2779725ccfdca969ee6ef80dff4"><code>02a557115ca6d2779725ccfdca969ee6ef80dff4</code></a></li>
+<li>Commit 2 (witness): <a href="https://github.com/litlfred/qou/commit/f21ac2e565e6a27158e92746366f1616c0d9fd98"><code>f21ac2e565e6a27158e92746366f1616c0d9fd98</code></a> (<code>scriptSha256 = 930736b7600cb1fb1ca87062021ff390088ea82549e2ac7bf6e2fad10cdf9749</code>)</li>
 </ul>
 <h2>2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>The newest Round entries here cite a PR that is open and unmerged (#8393); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
+<p>The newest Round entries here cite a PR that is open and unmerged (<a href="https://github.com/litlfred/qou/issues/8393">#8393</a>); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
+<p>Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on <a href="../qou-3e6w/">qou-3e6w</a>: the arc's stated purpose (q-Borel gate for <a href="../qou-v2om/">qou-v2om</a>) is stale because that resummation is already a scope-(a) negative. Open; not closed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

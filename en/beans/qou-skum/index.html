@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The T5 no-free-parameter certificate (<code>computations/no_free_parameter_certificate.py</code>,
-bean qou-s16e, epic qou-8lxd) makes "every number is traceable to a calibration,
+<p>The T5 no-free-parameter certificate (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/no_free_parameter_certificate.py"><code>computations/no_free_parameter_certificate.py</code></a>,
+bean <a href="../qou-s16e/">qou-s16e</a>, epic <a href="../qou-8lxd/">qou-8lxd</a>) makes "every number is traceable to a calibration,
 a derived constant, or combinatorics" MECHANICAL rather than agent-policed. Its
 own scope note is explicit: <strong>"Scope of the certificate is the mass path only —
 other observables are not yet covered."</strong></p>
 <p>The theta/Q_beta channel is exactly such an uncovered observable, and it is
 known to contain a free parameter.</p>
-<p>PR #4513 proves in Lean (<code>QOU/QBeta/AfreeThetaConstraint.lean</code>, sorry-free) that
+<p><a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> proves in Lean (<code>QOU/QBeta/AfreeThetaConstraint.lean</code>, sorry-free) that
 the channel <code>S_K = A_omega * kappa * (ln^2 q0 - theta_K^2)</code> has two anchor
 equations in three unknowns, so <code>A_omega</code> is a genuine free parameter — one
 degree of freedom that nothing internal pins beyond a one-sided <code>A >= 2.05</code>.
@@ -1244,9 +1244,9 @@ None of it is enforceable today. The certificate is the mechanism that makes it
 enforceable, and it already exists — it just does not reach this channel.</p>
 <p>Caveat to carry: the certificate is a high-recall STATIC detector, not a proof
 (its own epistemic-scope section). A clean run is evidence, never a theorem.</p>
-<p>Cross-refs: PR #4513; docs/scope/2026-08-01-t4-anchor-circularity.md;
-docs/scope/2026-08-01-theta-independent-routes.md; beans qou-qnnq, qou-offl,
-qou-i3yg, qou-s16e.</p>
+<p>Cross-refs: <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>; docs/scope/2026-08-01-t4-anchor-circularity.md;
+docs/scope/2026-08-01-theta-independent-routes.md; beans <a href="../qou-qnnq/">qou-qnnq</a>, <a href="../qou-offl/">qou-offl</a>,
+<a href="../qou-i3yg/">qou-i3yg</a>, <a href="../qou-s16e/">qou-s16e</a>.</p>
 <hr>
 <h2>2026-08-07 DONE — and the extension found a detector bug worth more than the extension</h2>
 <p>Certificate now covers the theta channel. It flags all four literals:
@@ -1277,7 +1277,7 @@ citing the Lean proof that it is a genuine free parameter.</p>
 <p>NET EFFECT: the circularity is now CI-visible. <code>--strict</code> would fail on the
 theta channel until A_omega is either derived or explicitly tagged.</p>
 <p>Note <code>q0 = 1.11020</code> is untraceable AND wrong — canonical is ~1.1099786. That
-belongs with the other hardcoded-literal issues in qou-i3yg.</p>
+belongs with the other hardcoded-literal issues in <a href="../qou-i3yg/">qou-i3yg</a>.</p>
 
 
 </section>

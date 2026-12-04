@@ -1257,9 +1257,9 @@ the subword.</li>
 <code>bruhatLe_mul_simple_of_isRightDescent</code>, <code>reflStep_of_eraseIdx</code>,
 <code>exists_reduced_sublist'</code>, <code>matsumoto</code> / <code>matsumoto_An</code>.</p>
 <h2>Consumer</h2>
-<p>A sibling arc (PR #6932, Murphy / Mathas Cor 3.8) is the only known consumer and
+<p>A sibling arc (<a href="https://github.com/litlfred/qou/pull/6932">PR #6932</a>, Murphy / Mathas Cor 3.8) is the only known consumer and
 is unblocked WITHOUT this if it only uses <code>⊵</code> on the hypothesis side. Coordinate
-before starting — asked on PR #6894, not yet answered.</p>
+before starting — asked on <a href="https://github.com/litlfred/qou/pull/6894">PR #6894</a>, not yet answered.</p>
 <h2>🛑 CORRECTION 2026-09-06 — the "missing statement" recorded above is FALSE, and it was mine</h2>
 <p>This bean stated the blocker as:</p>
 <blockquote>
@@ -1324,7 +1324,7 @@ applies to them. Carrying that hypothesis into the lifting lemma (as
 <li><code>s</code> an <strong>ascent</strong> at the intermediate <code>z</code> — recurse along the chain, then
 <code>reflStep_mul_simple</code> on the last step;</li>
 <li><code>s</code> a <strong>descent</strong> at <code>z</code> — then <code>x ≤ z</code> in the subword order, and
-<code>bruhatLe_mul_simple_of_isRightDescent</code> (the lifting property from #6894)
+<code>bruhatLe_mul_simple_of_isRightDescent</code> (the lifting property from <a href="https://github.com/litlfred/qou/issues/6894">#6894</a>)
 gives <code>x·s ≤ z</code>; the carried hypothesis converts it to <code>x·s ≤ᵣ z</code>, and
 <code>z →ᵣ y →ᵣ y·s</code> finishes.</li>
 </ul>
@@ -1332,8 +1332,8 @@ gives <code>x·s ≤ z</code>; the carried hypothesis converts it to <code>x·s 
 this bean guessed and misplaced. It resolves the descent case inside the chain,
 not the branch of the outer induction.</p>
 <h2>Consumer</h2>
-<p>The Mathas / Dipper–James arc (PR #6932) can now state Prop 3.7 with <code>⊵</code> on
-either side and cite the subword results, or vice versa. Told them on #6894.</p>
+<p>The Mathas / Dipper–James arc (<a href="https://github.com/litlfred/qou/pull/6932">PR #6932</a>) can now state Prop 3.7 with <code>⊵</code> on
+either side and cite the subword results, or vice versa. Told them on <a href="https://github.com/litlfred/qou/issues/6894">#6894</a>.</p>
 <h2>Third-time note</h2>
 <p>Two wrong diagnoses were recorded on this bean before the right one. Both are
 kept in <code>BruhatReflection</code>'s header, and <code>not_forall_bruhatLe_of_sublist</code> keeps

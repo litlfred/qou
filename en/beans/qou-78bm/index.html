@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-weeq/">Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)</a> <code>qou-weeq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-weeq/">Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)</a> <a href="../qou-weeq/"><code>qou-weeq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-weeq/">Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)</a> <code>qou-weeq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-weeq/">Session: wtrace radical — forward tower iff, rad as an ideal, and two corrections (2026-09-26)</a> <a href="../qou-weeq/"><code>qou-weeq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-26T21:22:59Z">2026-09-26 21:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-15T13:30:00Z">2026-11-15 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-26 on <code>main</code> <code>4bca933828</code>, while doing PR #7471</h2>
+<h2>Measured 2026-09-26 on <code>main</code> <a href="https://github.com/litlfred/qou/commit/4bca933828"><code>4bca933828</code></a>, while doing <a href="https://github.com/litlfred/qou/pull/7471">PR #7471</a></h2>
 <p><code>python3 scripts/sync-qou-mass-vendor.py --check</code> is <strong>RED</strong>. <code>--apply</code> rewrites <strong>7</strong>
-<code>qou-mass/src/qou_mass/_internal/</code> modules that no branch touched:</p>
+<a href="https://github.com/litlfred/qou/tree/HEAD/qou-mass/src/qou_mass/_internal"><code>qou-mass/src/qou_mass/_internal/</code></a> modules that no branch touched:</p>
 <pre><code>canonical_trm_reference   closed_form_tau_M        codata_2022_source
 experimental_constants    mass_at_3A_proper        wedderburn_jones_markov
 y_lambda_wenzl_bridge
 </code></pre>
-<p>plus it creates an untracked <code>qou-mass/src/qou_mass/binding-canonical.witness.json</code>.</p>
+<p>plus it creates an untracked <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/binding-canonical.witness.json"><code>qou-mass/src/qou_mass/binding-canonical.witness.json</code></a>.</p>
 <p><strong>These are real source changes the mirror never picked up, not noise.</strong> Sampled two:</p>
 <ul>
 <li><code>y_lambda_wenzl_bridge</code> — the source gained <code>-> mp.mpf</code> on
@@ -1237,11 +1237,11 @@ functions from …"</em>. So the mirror is behind on something a gate reads.</li
 <li><code>closed_form_tau_M</code> — an inlined <code>mp.mpf(str(...))</code> concatenation replaced by a named
 helper.</li>
 </ul>
-<p><strong>Why this is a NEW bean and not a reopen.</strong> <code>qou-hp3g</code> is <strong>completed</strong> and correctly so —
+<p><strong>Why this is a NEW bean and not a reopen.</strong> <a href="../qou-hp3g/"><code>qou-hp3g</code></a> is <strong>completed</strong> and correctly so —
 it measured <em>"1 missing + 9 drifted"</em> on 2026-08-21 and drained it. The finding here is the
 <strong>recurrence</strong>: five weeks later the mirror is drifted again, by 7, with no branch having
 hand-edited it. So the drain is not the fix; the mirror re-drifts the moment
-<code>computations/</code> moves, which is continuously. <code>qou-cdj8</code> covers what <code>--check</code> <em>sees</em>
+<code>computations/</code> moves, which is continuously. <a href="../qou-cdj8/"><code>qou-cdj8</code></a> covers what <code>--check</code> <em>sees</em>
 (42 <code>.py</code>, ignoring 157); this bean is about <strong>nothing blocking on what it already sees</strong>.</p>
 <p><strong>The actual question, and it is an owner call.</strong> <code>--check</code> is described in AGENTS.md as
 "the gate", and it is a gate nobody invokes: it is not in a commit hook, and CI is
@@ -1254,21 +1254,21 @@ reads (already true of <code>y_lambda_wenzl_bridge</code>). This is the status q
 <li><strong>Add <code>--check</code> to the warn-only pre-commit hook</strong> beside
 <code>precommit-precision-warn.sh</code>. Cost: one line plus the runtime. Risk: low — the existing
 hook is warn-only by design because a bare container lacks <code>mpmath</code>/<code>numpy</code>, and the same
-reasoning applies. Commits to <code>qou-mass</code> or <code>computations/</code> would print the drift.</li>
-<li><strong>Stop vendoring and import from <code>computations/</code>.</strong> Cost: large, and <code>qou-mass</code> is the
+reasoning applies. Commits to <a href="../qou-mass/"><code>qou-mass</code></a> or <code>computations/</code> would print the drift.</li>
+<li><strong>Stop vendoring and import from <code>computations/</code>.</strong> Cost: large, and <a href="../qou-mass/"><code>qou-mass</code></a> is the
 external-researcher facade, so it presumably vendors deliberately. Forecloses the
 facade's independence. Not recommended without knowing why vendoring was chosen.</li>
 </ol>
 <p><strong>Recommendation (my judgement, not a finding): option 2.</strong> It makes the gate visible at the
 moment the drift is created, at the cost of one hook line, and it does not require deciding
 anything about vendoring. Option 1 is safe and is what happens if nothing is done.</p>
-<p><strong>Why it is not fixed in #7471.</strong> That PR is a citation-correction tranche. <code>--apply</code>
+<p><strong>Why it is not fixed in <a href="https://github.com/litlfred/qou/issues/7471">#7471</a>.</strong> That PR is a citation-correction tranche. <code>--apply</code>
 regenerates all 51 modules at once, so fixing my one module swept all 7 in; I reverted them
 and left <code>--check</code> red exactly as it was, because carrying another arc's mechanical drain
 inside a prose PR is scope-widening. <strong><code>wedderburn_jones_markov</code> is in that PR's own arc
 cone</strong>, which is why I looked rather than ignoring it.</p>
 <h2>2026-09-27 — DRAINED. 7 drifted + 1 missing; exactly 7 files moved.</h2>
-<p>Commit 5c6ed636b6 on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481), its own
+<p>Commit 5c6ed636b6 on claude/two-row-count-eq-dimhlf-2026-09-27 (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>), its own
 scoped commit so it can be reverted alone. Bean stays open (rule 13a) -- see bottom.</p>
 <p>BEFORE  MISSING 1: binding-canonical.witness.json
 DRIFTED 7: canonical_trm_reference, closed_form_tau_M, codata_2022_source,
@@ -1298,11 +1298,11 @@ recommendation -- wire <code>sync-qou-mass-vendor.py --check</code> into the war
 pre-commit hook so drift is caught at the commit that causes it -- is UNTOUCHED and
 is an owner decision (it changes a hook, not a number, so neither exemption applies).</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-a0j7</code> (work-plan reorganisation 2026-10-04). Evidence: recurring "qou-mass vendor mirror red/re-drifted" observations of the same missing sync; 1 main commits
+<p>Duplicate of <a href="../qou-a0j7/"><code>qou-a0j7</code></a> (work-plan reorganisation 2026-10-04). Evidence: recurring "<a href="../qou-mass/">qou-mass</a> vendor mirror red/re-drifted" observations of the same missing sync; 1 main commits
 Content is untouched; only this work item is closed.</p>
-<p>Port note, 2026-11-15: the entry above was ported from PR #7481, but the qou-mass mirror drain it describes (commit 5c6ed636b) was <strong>not</strong> ported. On <code>main</code> <code>0d3ee898f</code>, <code>scripts/sync-qou-mass-vendor.py --check</code> reports 1 missing and 13 drifted modules, so that drain is still owed. It is tracked by <code>qou-a0j7</code>, the bean this one was scrapped into.</p>
+<p>Port note, 2026-11-15: the entry above was ported from <a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>, but the <a href="../qou-mass/">qou-mass</a> mirror drain it describes (commit 5c6ed636b) was <strong>not</strong> ported. On <code>main</code> <a href="https://github.com/litlfred/qou/commit/0d3ee898f"><code>0d3ee898f</code></a>, <code>scripts/sync-qou-mass-vendor.py --check</code> reports 1 missing and 13 drifted modules, so that drain is still owed. It is tracked by <a href="../qou-a0j7/"><code>qou-a0j7</code></a>, the bean this one was scrapped into.</p>
 <h2>Closed 2026-11-15 (owner tap, bean triage)</h2>
-<p>Status set to <code>scrapped</code>: its body already records it as scrapped, a duplicate of <code>qou-a0j7</code> (reorganisation 2026-10-04), but the status field still said todo. The qou-mass mirror drain it describes is owed under <code>qou-a0j7</code>.</p>
+<p>Status set to <code>scrapped</code>: its body already records it as scrapped, a duplicate of <a href="../qou-a0j7/"><code>qou-a0j7</code></a> (reorganisation 2026-10-04), but the status field still said todo. The <a href="../qou-mass/">qou-mass</a> mirror drain it describes is owed under <a href="../qou-a0j7/"><code>qou-a0j7</code></a>.</p>
 
 
 </section>

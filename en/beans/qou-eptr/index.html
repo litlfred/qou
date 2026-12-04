@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T10:56:11Z">2026-09-06 10:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:17Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>WHY IT IS WELL-AIMED at the ONE open piece of the binding gap
-(qou-brng; audit 2026-09-05-binding-gap-groupoids-derived-categories-full-tower
+(<a href="../qou-brng/">qou-brng</a>; audit 2026-09-05-binding-gap-groupoids-derived-categories-full-tower
 §1.2 row 4: measured b_3 = +1.4262 MeV, model exactly 0):</p>
 <ul>
 <li>EXTENSIVE by construction — a sum over cells, not a per-block lambda weight,
@@ -1251,7 +1251,7 @@ measure. Do NOT read "Pachner count" as "volume": the 2026-08-29 Bloch-volume
 leg proved 0 kills a VOLUME term, not a combinatorial count.</p>
 <h2>MEASURED 2026-09-06 — the route reaches the atoms and cannot separate them</h2>
 <p>STAYS OPEN. The subject is the binding gap's irreducibly many-body term, which
-is open (qou-brng). Per AGENTS.md 13a this bean is not closeable by having
+is open (<a href="../qou-brng/">qou-brng</a>). Per AGENTS.md 13a this bean is not closeable by having
 measured something about it.</p>
 <p>ep_decomposition_reachability_probe (9/9), commit 43d6ddd46:</p>
 <ul>
@@ -1276,11 +1276,11 @@ the principal manifold's canonical decomposition is not a triangulation.</li>
 </ul>
 <p>WHAT IS STILL LIVE. The exclusion is of EP-of-the-DICTIONARY-knot. EP of the
 actual per-atom braid closure is untested and needs that closure identified
-first -- the same modelling decision qou-imkb records as blocked for Model B.
+first -- the same modelling decision <a href="../qou-imkb/">qou-imkb</a> records as blocked for Model B.
 Attacking a better invariant of a collapsed knot cannot help.</p>
 <h2>2026-09-06 SELF-CORRECTION — the per-atom closure EXISTS; this was NOT blocked</h2>
 <p>I wrote that identifying the per-atom closure is something "the corpus does not
-currently do" and framed it as an owner decision blocked on qou-imkb. Both wrong.</p>
+currently do" and framed it as an owner decision blocked on <a href="../qou-imkb/">qou-imkb</a>. Both wrong.</p>
 <p>MEASURED (per_atom_braid_closure_probe, 5/5):
 canonical_braid_crossings.atom_canonical_crossings(Z, N) computes a per-atom
 canonical braid word LIVE for any (Z, N). Over a 10-atom sample the words are
@@ -1288,7 +1288,7 @@ pairwise distinct 10/10. Sharp case: tritium (1,2) vs he3 (2,1) -- same A,
 same 35 crossings -- differ at 4 positions with different crossing TYPES and
 exponent sums 4 vs 8. Word LENGTH factors through A (12 crossings/nucleon),
 the word does not.</p>
-<p>qou-imkb governs Model B's T1 registry, a different question.</p>
+<p><a href="../qou-imkb/">qou-imkb</a> governs Model B's T1 registry, a different question.</p>
 <p>ALSO CORRECTED, on owner challenge ("are you saying that you can't distinguish
 atoms with A >= 4?????"): NO. Over the 13 atoms with A >= 4, exactly ONE field
 is constant -- knot_type, 1/13. net, ln|tr_M|, B_MeV and V_per_gen are all
@@ -1310,7 +1310,7 @@ route, downstream of both)</li>
 canonical BRAID WORD live for any (Z, N)."</p>
 <p><strong>The distinctness half stands. The phrase "braid word" is wrong, and I wrote it.</strong></p>
 <p>That function's own docstring names its source of truth as
-<code>mass_at_3A_proper.atom_braid_word_3A</code> -- the object PR #6952 established is a
+<code>mass_at_3A_proper.atom_braid_word_3A</code> -- the object <a href="https://github.com/litlfred/qou/pull/6952">PR #6952</a> established is a
 HECKE ELEMENT. Deriving <code>(gen_idx, ctype)</code> pairs from it does not launder the
 Hecke letters away.</p>
 <p>MEASURED (<code>atom_canonical_crossings_not_a_braid_probe</code>, 12/12):</p>
@@ -1340,7 +1340,7 @@ combination has no closure.</p>
 the cheapest killer -- <strong>cannot be asked</strong>, and 2 and 3 are moot. There is no
 link to test for distinctness, hyperbolicity, or canonical decomposition.</p>
 <h3>How the error happened, since the pattern is the reusable part</h3>
-<p>PR #6942's <code>canonical_word_is_not_a_braid_probe</code> measured <code>atom_braid_word_3A</code>
+<p><a href="https://github.com/litlfred/qou/pull/6942">PR #6942</a>'s <code>canonical_word_is_not_a_braid_probe</code> measured <code>atom_braid_word_3A</code>
 and found 0 of 14 atoms free of averaged letters. The bean then asserted
 <code>atom_canonical_crossings</code> was a braid word <strong>without re-running that test on
 it</strong> -- treating a derived function as inheriting a property its source does
@@ -1353,17 +1353,17 @@ real and unaffected. What has no definition is <code>Hecke element -> 3-manifold
 and Epstein-Penner needs a manifold.</p>
 <p>Scope (a) with a proved obstruction to the specific route: the reason is that
 the object is not in the image of <code>B_n -> H_n(q)</code>, not a failed search. It says
-nothing about reaching <code>qou-brng</code>'s extensive term by some other route.</p>
+nothing about reaching <a href="../qou-brng/"><code>qou-brng</code></a>'s extensive term by some other route.</p>
 <h3>THE BEAN STAYS OPEN (AGENTS.md 13a)</h3>
 <p>Its subject is the binding gap's irreducibly many-body term (<code>b_3 = +1.4262</code>
 MeV measured, model exactly 0), which is open. What is now closed is one route
 to it, for a stated structural reason.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — Verified on <code>main</code> and cross-linked with <code>qou-sgv5</code> / <code>qou-dx1t</code> (PR #8145)</h2>
+<h2>2026-11-16 — Verified on <code>main</code> and cross-linked with <a href="../qou-sgv5/"><code>qou-sgv5</code></a> / <a href="../qou-dx1t/"><code>qou-dx1t</code></a> (<a href="https://github.com/litlfred/qou/pull/8145">PR #8145</a>)</h2>
 <ul>
-<li>Re-verified <code>computations/probes/atom_canonical_crossings_not_a_braid_probe.py</code> on <code>main</code> (12/12 checks pass, <code>computations/probes/atom-canonical-crossings-not-a-braid-probe.witness.json</code>), confirming that every atom carries non-braid <code>averaged</code> letters (<code>2*A</code> per atom) and every bound atom (<code>A >= 2</code>) carries <code>1</code> <code>averaged_weighted</code> letter, while tritium and helium-3 differ at 4 of 35 positions (<code>[11, 18, 20, 23]</code>).</li>
-<li>Cross-verified in <code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code> (<code>qou-sgv5</code>, PR #8145 at <code>ed78b60a0ffe233f132df45a37bb1456ec237832</code>) how dropping the <code>d</code> field in <code>(c, d, gen) -> (sign, gen)</code> collapses the 4 differing tritium/helium-3 positions and all <code>averaged</code>/<code>averaged_weighted</code> letters to <code>+1</code>, whereas the exact-triple Hoefsmit / closed-form Wenzl bridge routes preserve them.</li>
+<li>Re-verified <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/atom_canonical_crossings_not_a_braid_probe.py"><code>computations/probes/atom_canonical_crossings_not_a_braid_probe.py</code></a> on <code>main</code> (12/12 checks pass, <code>computations/probes/atom-canonical-crossings-not-a-braid-probe.witness.json</code>), confirming that every atom carries non-braid <code>averaged</code> letters (<code>2*A</code> per atom) and every bound atom (<code>A >= 2</code>) carries <code>1</code> <code>averaged_weighted</code> letter, while tritium and helium-3 differ at 4 of 35 positions (<code>[11, 18, 20, 23]</code>).</li>
+<li>Cross-verified in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py"><code>computations/probes/chi_matrix_m_isospin_degeneracy_diagnostic_probe.py</code></a> (<a href="../qou-sgv5/"><code>qou-sgv5</code></a>, <a href="https://github.com/litlfred/qou/pull/8145">PR #8145</a> at <a href="https://github.com/litlfred/qou/commit/ed78b60a0ffe233f132df45a37bb1456ec237832"><code>ed78b60a0ffe233f132df45a37bb1456ec237832</code></a>) how dropping the <code>d</code> field in <code>(c, d, gen) -> (sign, gen)</code> collapses the 4 differing tritium/helium-3 positions and all <code>averaged</code>/<code>averaged_weighted</code> letters to <code>+1</code>, whereas the exact-triple Hoefsmit / closed-form Wenzl bridge routes preserve them.</li>
 <li>Status stays <code>in-progress</code> per §"THE BEAN STAYS OPEN (AGENTS.md 13a)".</li>
 </ul>
 <h2>Claim reset 2026-11-22</h2>

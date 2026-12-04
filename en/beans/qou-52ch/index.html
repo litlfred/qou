@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follows <code>qou-f8lit</code> (#6084, #6138). <strong>Correcting my own characterisation first:</strong>
-I closed #6138's report by calling this item <em>"blocked on method — certified Λ at
+<p>Follows <a href="../qou-f8lit/"><code>qou-f8lit</code></a> (<a href="https://github.com/litlfred/qou/issues/6084">#6084</a>, <a href="https://github.com/litlfred/qou/issues/6138">#6138</a>). <strong>Correcting my own characterisation first:</strong>
+I closed <a href="https://github.com/litlfred/qou/issues/6138">#6138</a>'s report by calling this item <em>"blocked on method — certified Λ at
 angles that are not rational multiples of π."</em> Measured, that was a claim about a
 surface I had not walked. It is wrong twice over: the corpus already carries the
 machinery, and the route does not need certified Λ at all.</p>
@@ -1260,7 +1260,7 @@ comfortable for rational brackets on an algebraic quantity.</p>
 triple-angle formula gives <code>τ³ + 3√3·τ² − 3τ − √3 = 0</code>. So <strong>both</strong> sides are roots of
 cubics (one over <code>ℚ</code>, one over <code>ℚ(√3)</code>) and admit rational brackets — <code>nlinarith</code> with
 <code>Real.sq_sqrt 3</code> territory, not special-function territory.</p>
-<p><code>QOU.Knot.FiveTwoShapeBounds</code> (landed #6084) already brackets <code>y₁</code>, and <strong>the existing
+<p><code>QOU.Knot.FiveTwoShapeBounds</code> (landed <a href="https://github.com/litlfred/qou/issues/6084">#6084</a>) already brackets <code>y₁</code>, and <strong>the existing
 bracket is already sufficient — no refinement needed.</strong></p>
 <h3>CORRECTION — my first answer here said the opposite, and was wrong</h3>
 <p>I first interval-evaluated the condition over a rational <strong>box</strong> for <code>(Re y₁, Im y₁)</code>,
@@ -1311,7 +1311,7 @@ cleaner as <em>"all three exceed 2π/9"</em>, which avoids proving which one is 
 <p><code>QOU.Encounter.FiveTwoVolumeBridge</code> deliberately states the 4₁/5₂ comparison as an
 <strong>equivalence</strong> because the corpus does not prove the inequality — <code>MostowRigidity</code>'s
 version discharged by <code>norm_num</code> on two truncated decimals, which proves nothing about
-the exact constants (that was the #6084 finding). This would make it a real inequality.</p>
+the exact constants (that was the <a href="https://github.com/litlfred/qou/issues/6084">#6084</a> finding). This would make it a real inequality.</p>
 <h2>Gate status</h2>
 <p>Precision gates: the five REDs (<code>q0-anchor flip</code>, <code>q0-anchor refill ratchet</code>,
 <code>float64-padding ratchet</code>, <code>q0-value drift ratchet</code>, <code>witness scriptFile provenance</code>)
@@ -1322,7 +1322,7 @@ carries no <code>float()</code> and no numpy.</p>
 side effect. Restore the whole <code>computations/</code> tree after any gate run, not the one file
 you were looking at — otherwise a dirty tree reads as real work.</p>
 <h2>2026-08-30 — two Lean modules landed; and the remainder is NOT "just arithmetic"</h2>
-<h3>Landed (#6141, both <code>lean</code>-direct exit 0, <code>#print axioms</code> clean, guard-registered)</h3>
+<h3>Landed (<a href="https://github.com/litlfred/qou/issues/6141">#6141</a>, both <code>lean</code>-direct exit 0, <code>#print axioms</code> clean, guard-registered)</h3>
 <p><strong><code>QOU/Archimedean/LobMonotonicity.lean</code></strong> (4 decls). <code>Λ′ &#x3C; 0</code> exactly where
 <code>2 sin t > 1</code>, hence <code>StrictAntiOn Λ (Icc (π/6) (5π/6))</code>, plus
 <code>Lob_sub_Lob_add_pos</code> in the form the chord consumes. The corpus already proved
@@ -1375,7 +1375,7 @@ starts from the gap rather than rediscovering it.</p>
 </ol>
 <p>Steps 4 and 5 are done or one-liners. <strong>1 and 2 are the work.</strong></p>
 <h2>2026-08-30 — the cubic I recorded for <code>tan(2π/9)</code> was WRONG BY TWO SIGNS</h2>
-<p>Corrected above, in two places, and in the #6141 body.</p>
+<p>Corrected above, in two places, and in the <a href="https://github.com/litlfred/qou/issues/6141">#6141</a> body.</p>
 <pre><code>RECORDED   τ³ − 3√3τ² − 3τ + √3   evaluates to  −3.85299750422
 CORRECT    τ³ + 3√3τ² − 3τ − √3   evaluates to  −6.9e−41   (i.e. exact)
 </code></pre>
@@ -1711,7 +1711,7 @@ has. <strong>This is an inequality between two real numbers, not between two
 manifolds.</strong></p>
 <p>What it does replace is the <code>norm_num</code>-on-truncated-decimals version
 <code>MostowRigidity</code> carried, which proved nothing about the exact constants at all
-(<code>qou-f8lit</code>, #6084) — the finding that started this whole arc.</p>
+(<a href="../qou-f8lit/"><code>qou-f8lit</code></a>, <a href="https://github.com/litlfred/qou/issues/6084">#6084</a>) — the finding that started this whole arc.</p>
 <h3>Arc summary</h3>
 <pre><code>#6084  the wrong-constant audit; FiveTwoVolumeBridge stated as an
        EQUIVALENCE because the corpus could not prove the inequality
@@ -1724,7 +1724,7 @@ by hand) and <code>z³ = z − 1</code> (which turned a degree-15 identity into 
 <p><strong><code>FiveTwoVolumeBridge</code> can now be upgraded from equivalence to inequality</strong> —
 left for a follow-up, since it touches a merged module.</p>
 <hr>
-<h2>2026-08-30 — CLOSED. <code>VOL_4_1 &#x3C; VOL_5_2</code> is proved and merged (#6141).</h2>
+<h2>2026-08-30 — CLOSED. <code>VOL_4_1 &#x3C; VOL_5_2</code> is proved and merged (<a href="https://github.com/litlfred/qou/issues/6141">#6141</a>).</h2>
 <p><code>QOU.Knot.FiveTwoVolumeChord.VOL_4_1_lt_VOL_5_2</code>, sorry-free, axiom-clean
 (<code>propext, Classical.choice, Quot.sound</code>), <code>lean</code>-direct exit 0. 47 declarations across
 <code>Archimedean/LobMonotonicity.lean</code>, <code>Knot/FiveTwoAngleSum.lean</code>,
@@ -1741,11 +1741,11 @@ membership at <code>s = 3</code> <em>is</em> the <code>2π/9</code> bound.</p>
 correction predicted and is worth restating: the earlier "blocked on certified Λ at
 angles that are not rational multiples of π" was a claim about a surface that had not
 been walked.</p>
-<p><strong>Downstream, same day (#6234):</strong> <code>Encounter/FiveTwoVolumeBridge.lean</code> upgraded from its
+<p><strong>Downstream, same day (<a href="https://github.com/litlfred/qou/issues/6234">#6234</a>):</strong> <code>Encounter/FiveTwoVolumeBridge.lean</code> upgraded from its
 deliberate equivalence to a real inequality (<code>vol_lt_of_realises</code>) and gained positivity
 (<code>VOL_5_2_pos</code>, <code>vol_pos_of_realises</code>, <code>vol_ne_zero_of_realises</code>) — via comparison
 against <code>Cl_2_pi_div_three_pos</code>, with no Bloch–Wigner positivity statement in the proof.
-General <code>0 &#x3C; D(z)</code> on the upper half plane stays open (<code>qou-f8lit</code> item 3).</p>
+General <code>0 &#x3C; D(z)</code> on the upper half plane stays open (<a href="../qou-f8lit/"><code>qou-f8lit</code></a> item 3).</p>
 
 
 </section>

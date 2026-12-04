@@ -1232,17 +1232,17 @@ rendered, and are absent from the paper.</p>
 <tr>
 <td><code>mass-theory/atomic-q-reeb-universal-rho</code></td>
 <td><code>../../pipeline/content-block</code></td>
-<td><code>649f5eb701</code> 2026-06-28</td>
+<td><a href="https://github.com/litlfred/qou/commit/649f5eb701"><code>649f5eb701</code></a> 2026-06-28</td>
 </tr>
 <tr>
 <td><code>mass-endomorphism/qbeta-toroidal-harmonics-basis</code></td>
 <td><code>../../ontologist</code></td>
-<td><code>290ce47222</code> 2026-07-06</td>
+<td><a href="https://github.com/litlfred/qou/commit/290ce47222"><code>290ce47222</code></a> 2026-07-06</td>
 </tr>
 <tr>
 <td><code>nuclear-interactions/audit/wigner-su4-alpha-cluster-probe</code></td>
 <td><code>../../../../../schema/block-schema</code> (leaves the repo)</td>
-<td><code>1b60cb2fa2</code> 2026-08-03</td>
+<td><a href="https://github.com/litlfred/qou/commit/1b60cb2fa2"><code>1b60cb2fa2</code></a> 2026-08-03</td>
 </tr>
 </tbody>
 </table>
@@ -1256,7 +1256,7 @@ and devils-advocate all skip them.</p>
 prediction"; "draft toroidal harmonics basis in paper and scaffold
 lean"). The history overstates what is in the paper.</p>
 <p>Two further defects of the same class were mechanical and are already
-fixed on PR #5138 — <code>delta-max-numerical-scale</code> (<code>audit:</code> label on a
+fixed on <a href="https://github.com/litlfred/qou/pull/5138">PR #5138</a> — <code>delta-max-numerical-scale</code> (<code>audit:</code> label on a
 <code>proposition</code>) and <code>ugb-main-theorem-proof</code> (<code>proof:</code> for <code>prf:</code>).</p>
 <h2>Why this needs the author</h2>
 <p>The content is not empty — it carries substantive unreviewed claims:</p>
@@ -1282,14 +1282,14 @@ claims. Drop <code>status: "verified"</code> (schema-forbidden).</li>
 drafts. Cheapest, and loses nothing that is currently in the paper.</li>
 <li><strong>Park</strong> — leave them and let <code>block-manifest-audit</code> keep reporting.</li>
 </ol>
-<p>Also debris from the same commit: <code>folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts</code>
+<p>Also debris from the same commit: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"><code>folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts</code></a>
 is a stray 1-line file at paper level whose entire content is
 <code>export * from "./mass-endomorphism/qbeta-toroidal-harmonics-basis";</code>.
-The real chapter manifest is <code>mass-endomorphism/mass-endomorphism.ts</code>
+The real chapter manifest is <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"><code>mass-endomorphism/mass-endomorphism.ts</code></a>
 and does not list the block. Remove the stray under options 1 or 2.</p>
 <h2>Recurrence is closed</h2>
-<p><code>content/pipeline/block-manifest-audit.ts</code> (PR #5138) detects this class
-and is wired into <code>scripts/check-sidecars.sh</code>, so a changed block whose
+<p><code>content/pipeline/block-manifest-audit.ts</code> (<a href="https://github.com/litlfred/qou/pull/5138">PR #5138</a>) detects this class
+and is wired into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>, so a changed block whose
 manifest does not load now fails the pre-commit preflight.</p>
 <h2>RETRACTION (2026-08-22) — the 56 are script-kind, not agent verdicts</h2>
 <p>I described the sidecar union on <code>atomic-q-reeb-universal-rho.qa.json</code> as
@@ -1344,7 +1344,7 @@ carry <code>field_hash.md</code>, since their union script was dropping hash-les
 the reviewer-kind split was sitting there. Their finding stands and is the
 substantive one; here exactly 1 entry is hash-less, the <code>local/*</code> one, which
 their fix now carries.</p>
-<p>Corrected in the #5367 body and replied on the thread.</p>
+<p>Corrected in the <a href="https://github.com/litlfred/qou/issues/5367">#5367</a> body and replied on the thread.</p>
 
 
 </section>

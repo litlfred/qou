@@ -1215,16 +1215,16 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Split out of the <code>qou-lwyo</code> scoping pass (2026-08-22), which carries the full
+<p>Split out of the <a href="../qou-lwyo/"><code>qou-lwyo</code></a> scoping pass (2026-08-22), which carries the full
 measurement. Three independent defects in
-<code>computations/probes/habiro_frobenius_probe.py</code> and its witness — none blocks
-<code>qou-lwyo</code>'s Lean instance, all three affect what the block
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_probe.py"><code>computations/probes/habiro_frobenius_probe.py</code></a> and its witness — none blocks
+<a href="../qou-lwyo/"><code>qou-lwyo</code></a>'s Lean instance, all three affect what the block
 <code>def:qou-motivic-galois-instance</code> can claim, whose <code>.ts</code> says
 <code>computation.status: "verified"</code>.</p>
 <p><strong>1. Input is a <code>_deprecated/</code> witness.</strong> Resolves to
 <code>computations/_deprecated/habiro-coefficients-atomic-fast.witness.json</code>. Live
 per-atom witnesses exist for all five atoms, plus a live aggregate at
-<code>computations/habiro/habiro-coefficients-atomic.witness.json</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>.</p>
 <p>Not a mechanical repoint — the deprecated file is <strong>deeper</strong>: proton 10 vs 9,
 deuteron 14 vs 13, tritium 19 vs 16, ³He 20 vs 16, neutron 9 vs 9. Fewer
 coefficients ⇒ the Pochhammer mechanism (<code>2p ≤ n_coeffs</code>) covers fewer primes.
@@ -1411,16 +1411,16 @@ function of the orbit.</p>
 every prime); the proton's varies (2 at p=5, 1 at p≥7). Same A, same
 <code>n_coeffs</code> to within one. p/n asymmetry is a recurring theme in this corpus, and
 this is a clean, small instance of it.</p>
-<p><strong>Why the extensivity is interesting rather than incidental:</strong> <code>183aa45d06</code> landed
+<p><strong>Why the extensivity is interesting rather than incidental:</strong> <a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> landed
 on main the same day — <em>"the surviving binding normalisation is N(q)^{A-1},
 extensive in constituent count A"</em>. An extensive 2-adic valuation is the shape an
 <code>X^{A−1}</code>-style normalisation would leave behind. <strong>Stated as a question, not a
 claim</strong> — I have not read that derivation, and matching two things that are both
 "extensive in A" is weak evidence on its own. Whoever picks this up should read
-<code>183aa45d06</code> first and decide whether the exponents are even commensurable.</p>
+<a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> first and decide whether the exponents are even commensurable.</p>
 <h2>The extensivity is DEFLATED — it is the Habiro denominator's integer content</h2>
 <p>I flagged the <code>v₂</code>-extensive-in-A finding as possibly resonating with
-<code>183aa45d06</code> (<em>"the surviving binding normalisation is <code>N(q)^{A-1}</code>, extensive in
+<a href="https://github.com/litlfred/qou/commit/183aa45d06"><code>183aa45d06</code></a> (<em>"the surviving binding normalisation is <code>N(q)^{A-1}</code>, extensive in
 constituent count A"</em>), and said whoever picked it up should read that derivation
 first. I read it, then ran the control I should have run before flagging anything:
 <strong>is there a mundane source of a 2-power that grows with A?</strong></p>
@@ -1675,8 +1675,8 @@ the reasoning is the instructive part.</p>
 <p><strong>"Do not write that the mass-table witnesses were convention-C."</strong> They were.
 Measured by reconstructing every committed <code>tr_M_in_q</code> from <code>(τ_p, τ_n)</code> under
 each convention — exact arithmetic, three perfect-square rationals so <code>√q</code> is
-exact (<code>computations/habiro/habiro_mass_table_convention_attribution_probe.py</code>,
-PR #5543):</p>
+exact (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro_mass_table_convention_attribution_probe.py"><code>computations/habiro/habiro_mass_table_convention_attribution_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/pull/5543">PR #5543</a>):</p>
 <pre><code>before:  C 25/25   D 2/25      after:  D 25/25   C 2/25
 </code></pre>
 <p>The 2 either way are proton and neutron: empty interface product, so C and D
@@ -1689,7 +1689,7 @@ one field that CANNOT move for an all-<code>positive</code> atom: <code>p(u) := 
 <code>denom</code>. Put <code>z</code> inside a sum <code>(z − h)</code> and the numerator moves. <strong>The 16/4
 split is the signature of the swap, not evidence against it.</strong></p>
 <p><strong>"Not merged, deliberately — 3× the requested blast radius."</strong> The owner was
-asked and chose to go wider still: regenerate all 25. Merged as <code>cde2fbcd89</code>.</p>
+asked and chose to go wider still: regenerate all 25. Merged as <a href="https://github.com/litlfred/qou/commit/cde2fbcd89"><code>cde2fbcd89</code></a>.</p>
 <p>The blast radius was in fact <strong>25</strong>, not 16 — <code>ATOMS</code> had 20 entries while
 <code>main</code> carried 25 committed atom witnesses, all five extras naming this same
 producer. They had been dropped from the list, so every run silently covered 20
@@ -1704,14 +1704,14 @@ mpmath downgraded) — the exact versions were installed and the run repeated.</
 headline still omits <code>step2_full_trace_passed</code> (False at 45/45), and the uniform
 half-odd-integer full trace still wants a probe before it is read as a
 refutation.</p>
-<h2>RESOLVED for defects 1 and 2 — PR #5884 (2026-08-28)</h2>
+<h2>RESOLVED for defects 1 and 2 — <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a> (2026-08-28)</h2>
 <p>Branch <code>claude/habiro-probe-convention-d-2026-08-28</code>, two commits.</p>
 <p><strong>Defect 1 (deprecated input) — fixed.</strong> Repointed to the symbolic-q
 aggregate <code>habiro-coefficients-atomic.witness.json</code>, with the fallback
 removed deliberately (a missing canonical source is now an error, not a
 silent substitution). The "which generation is canonical is an author
 call" framing in the bean body is now settled by measurement, not by
-judgement: on <code>cdbdc84af1</code> the symbolic-q aggregate matches the per-atom
+judgement: on <a href="https://github.com/litlfred/qou/commit/cdbdc84af1"><code>cdbdc84af1</code></a> the symbolic-q aggregate matches the per-atom
 convention-D witnesses <strong>5/5</strong>; the deprecated fast path matches <strong>0/5</strong>.
 The deprecated file was never regenerated for convention D, so the depth
 advantage it had (proton 10 vs 9, etc.) was depth in superseded data.</p>
@@ -1743,14 +1743,14 @@ baseline touched. <code>precision-gates.sh --changed</code> clears the raw-float
 ratchet; the two remaining REDs reproduce on pristine main.</p>
 <p><strong>Still open — the successor question.</strong> <code>j=2</code> head divisibility: is
 <code>a_0 + a_1(1-zeta)</code> divisible by <code>(1-zeta)(1-zeta^2)</code> in Z[zeta_{2p}]?
-This feeds <code>QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd</code> (#5513, merged,
+This feeds <code>QOU.Habiro.habiroEval_ne_zero_of_head_not_dvd</code> (<a href="https://github.com/litlfred/qou/issues/5513">#5513</a>, merged,
 sorry-free) and would upgrade the numerical "45/45 nonzero" observation to
 a proof at each p where it holds. Note <code>j=1</code> is vacuous for odd p —
 <code>1 - zeta_{2p}</code> is a unit there (<code>Norm = Phi_{2p}(1) = 1</code> for 2p not a
 prime power), which is exactly what <code>head_criterion_vacuous_of_isUnit</code>
 records. <code>j=2</code> is non-vacuous at every p because <code>1 - zeta_p</code> has norm p.
 Now answerable from the regenerated coefficients.</p>
-<h2>Defect 4 (the successor question) — ANSWERED, same PR #5884</h2>
+<h2>Defect 4 (the successor question) — ANSWERED, same <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a></h2>
 <p>The j=2 head criterion resolves, and it gives more than the numerical
 sweep did.</p>
 <p>For odd p, Z[zeta_{2p}] = Z[zeta_p], the ramified prime is
@@ -1788,7 +1788,7 @@ sorryAx on any of the three.</p>
 <p>The j=1 vacuity I predicted is confirmed as the reason the shipped
 <em>one form was unusable: Norm(1 - zeta_n) = Phi_n(1) = 1 unless n is a
 prime power, so 1 - zeta</em>{2p} is a unit at every odd prime.</p>
-<h2>CLOSED — PR #5884 merged to main as ef261ff5b6 (2026-08-28)</h2>
+<h2>CLOSED — <a href="https://github.com/litlfred/qou/pull/5884">PR #5884</a> merged to main as ef261ff5b6 (2026-08-28)</h2>
 <p>All three defects resolved or retracted, plus the successor question answered:</p>
 <ul>
 <li>defect 1 (deprecated input) — fixed, repointed to the convention-D symbolic-q
@@ -1805,7 +1805,7 @@ A(Z,N) = 2^(3Z+N) * 12^[mixed] (j=2 for p not dividing A, j=3 for p=3);
 p=2 by direct exact evaluation in Z[i], where Frob_2 = -2^(1-2M) is never
 zero.</li>
 </ul>
-<p>Successor bean qou-9w5z carries the structural follow-up (where the factor of
+<p>Successor bean <a href="../qou-9w5z/">qou-9w5z</a> carries the structural follow-up (where the factor of
 3 comes from, why p=2 resists the criterion, and three further retractions).</p>
 
 

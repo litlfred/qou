@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <a href="../qou-uhx0/"><code>qou-uhx0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <code>qou-uhx0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-uhx0/">EPIC: Groebner-Shirshov Confluence, Critical Lyapunov alpha_crit = q_0, &amp; Full Monograph Alignment</a> <a href="../qou-uhx0/"><code>qou-uhx0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-20T15:00:00Z">2026-11-20 15:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T15:30:00Z">2026-11-20 15:30 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 <p><code>UGB.GrobnerShirshov.reduction_well_founded</code> (Basic.lean §6) was an <code>axiom</code> citing Bergman 1978 §2. It is true as stated (any ring, any system): a step eliminates <code>w = a·lm(r)·b</code> and only changes coefficients strictly below <code>w</code>, so the live support (monomials with non-zero coefficient) decreases in the Dershowitz–Manna order on finite sets, which is well-founded because <code>ord.wf</code> is.</p>
 <p>Done on the branch: <code>DMLt</code>, <code>wellFounded_DMLt</code>, <code>liveSupport</code>, <code>singleStep_dmLt</code>, <code>reduction_well_founded</code> now a theorem. Signature unchanged, so <code>normal_form_exists</code>, <code>confluence</code>, <code>normal_form_unique</code> and every Hecke consumer lose one axiom with no code change.</p>
 <p>Remaining Diamond-Lemma axiom: <code>local_confluence</code> (CompositionLemma.lean:83). Not attempted here.</p>
-<h2>Resolution (W12, 2026-11-20) — PR #8582 @ b2d2b5f624e (ready-to-merge)</h2>
+<h2>Resolution (W12, 2026-11-20) — <a href="https://github.com/litlfred/qou/pull/8582">PR #8582</a> @ b2d2b5f624e (ready-to-merge)</h2>
 <p><code>reduction_well_founded</code> is a theorem; <code>#print axioms normal_form_exists</code> = propext, Classical.choice, Quot.sound; <code>normal_form_unique</code> adds only <code>local_confluence</code>. 29/29 downstream UGB modules recompiled lean-direct exit 0; <code>lean-direct-cone.sh QOU.PhotonThreading -B</code> ok=17.</p>
 
 

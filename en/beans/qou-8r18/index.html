@@ -1223,7 +1223,7 @@ over a sorted list of naturals, with hand-rolled <code>colLen</code> / <code>bSt
 <code>armPart</code> / <code>legPart</code> / <code>hookSum</code>, truncated subtraction, and an explicit
 sortedness hypothesis. Siblings <code>HookSumGeneral</code> (the arm half) and
 <code>HookSumIdentity</code> (<code>decide</code>-checked small shapes) are in the same register.</li>
-<li><code>QOU.BraidKnot.HookSum</code> (qou-9fm8, sorry-free, wired into the umbrella):
+<li><code>QOU.BraidKnot.HookSum</code> (<a href="../qou-9fm8/">qou-9fm8</a>, sorry-free, wired into the umbrella):
 over Mathlib <code>YoungDiagram</code>, in the integers, on <code>PieceAGeneral</code>'s
 <code>armZ</code>/<code>legZ</code>/<code>hookZ</code>, no sortedness hypothesis.</li>
 </ol>
@@ -1248,7 +1248,7 @@ several <code>Common</code> modules carry list-based shadow combinatorics predat
 <code>YoungDiagram</code> adoption.</p>
 <p>NOT IN SCOPE HERE: wiring the three <code>QOU.Common.HookSum*</code> modules into an
 umbrella. They are pre-existing import orphans and that is owner-scoped
-(qou-kljb).</p>
+(<a href="../qou-kljb/">qou-kljb</a>).</p>
 <p>Claimed 2026-08-30 on branch claude/q407-self-assuming-projections-2026-08-21.</p>
 <h2>Summary of Changes</h2>
 <p><code>QOU/BraidKnot/HookSumRegisterBridge.lean</code> — sorry-free, nine theorems, all on
@@ -1280,7 +1280,7 @@ n &#x3C;= 12 — the bridge identity, <code>hookSum_eq</code> itself, both b-sta
 <p>Side effect worth knowing: <code>QOU.Common.HookSumComplete</code> is no longer an import
 orphan, because the bridge imports it — so it is now visible to every tool that
 walks imports. <code>HookSumGeneral</code> and <code>HookSumIdentity</code> remain orphans and were
-not touched; wiring those is still owner-scoped (qou-kljb).</p>
+not touched; wiring those is still owner-scoped (<a href="../qou-kljb/">qou-kljb</a>).</p>
 <p>NOT done, and out of scope as filed: retiring either proof. Both stand; the
 point was to make the duplication checked rather than latent.</p>
 

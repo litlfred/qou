@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T13:54:58Z">2026-09-13 13:54 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The decision</h2>
-<p><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts"><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts</code></a>
 (the proposition <strong><code>prop:demand-stability</code></strong> — the block stating when a derived
 atom is beta-stable, shell-closed, or doubly magic) carries</p>
 <pre><code class="language-ts">computation: {
@@ -1309,7 +1309,7 @@ computed. The successor's docstring makes the same point: <em>"the witness's own
 <p>Note <code>b_permitted_count_frobenius = 0</code> (0 of 3,558) is a <em>separate</em> issue with
 its own three probes (<code>frobenius_admissibility_diagnostic.py</code>,
 <code>frobenius_admissibility_net_row_probe.py</code>, <code>frobenius_repose_probe.py</code>, bean
-<code>qou-vd7j</code>) and is <strong>not</strong> explained by overflow. Do not fold the two together.</p>
+<a href="../qou-vd7j/"><code>qou-vd7j</code></a>) and is <strong>not</strong> explained by overflow. Do not fold the two together.</p>
 <h2>Options</h2>
 <p><strong>A. Repoint the block to the mp producer + witness, keep <code>verified</code>.</strong></p>
 <ul>
@@ -1371,7 +1371,7 @@ NO-FLOAT64 discipline protects.</p>
 <p>This is <strong>not a finding</strong> — the corpus already holds it, in four places I should
 have grepped first: <code>gram.py</code> lines 309 / 460 / 694 / 765 (<em>"the <em>approximate</em>
 rational q = 111/100 (≈ 2e-4 from q_0)"</em>), a dedicated linter
-<code>computations/lint_q_approximation.py</code>, and the successor's own docstring, which
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/lint_q_approximation.py"><code>computations/lint_q_approximation.py</code></a>, and the successor's own docstring, which
 states my exact figure: <em>"<code>_Q_FRAC = Fraction(111, 100)</code>, i.e. q = 1.11, which is
 1.93e-5 relative from the canonical q_0 … Exact arithmetic over a 4-digit q is
 ~11 digits WORSE than the f64 it would replace."</em></p>
@@ -1380,28 +1380,28 @@ quantities</strong> and will otherwise get "corrected" into each other: 1.93e-5 
 relative gap on <strong>q</strong>, 1.86e-4 is the relative gap on <strong>h</strong>. Both are right.</p>
 <p>The reusable lesson is mine: I screened the producer before grepping the stem,
 and spent a pass re-measuring a documented trap.</p>
-<h2>2026-11-15 — Owner Ruling <code>Q-9NNZ-1 = 1</code> Executed (<code>litlfred/qou#8048</code>)</h2>
+<h2>2026-11-15 — Owner Ruling <code>Q-9NNZ-1 = 1</code> Executed (<a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a>)</h2>
 <ul>
 <li><strong>Owner Ruling (<code>Q-9NNZ-1 = 1</code>):</strong> Repoint <code>prop:demand-stability</code> to <code>all_nuclides_sdp_admissibility_mp.py</code> &#x26; scope the grid in <code>demand-stability.md</code>.</li>
-<li><strong>Implementation (<code>litlfred/qou#8048</code>, commit <code>7cc1ea945da3aafb646f31234adc81d8872b2519</code>):</strong>
+<li><strong>Implementation (<a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a>, commit <a href="https://github.com/litlfred/qou/commit/7cc1ea945da3aafb646f31234adc81d8872b2519"><code>7cc1ea945da3aafb646f31234adc81d8872b2519</code></a>):</strong>
 <ol>
-<li>Updated <code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts</code> (<code>prop:demand-stability</code>) <code>computation</code> to <code>engine: "python+mpmath"</code>, <code>script: "computations/all_nuclides_sdp_admissibility_mp.py"</code>, and <code>witness: "computations/all-nuclides-sdp-admissibility-mp.witness.json"</code>.</li>
-<li>Documented in <code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.md</code> the <code>mp</code> witness's synthetic magic-$Z$-dense $(Z, N)$ grid (<code>4,932</code> rows, <code>0</code> NF overflow rows, full $N \in [0, 160]$ scans at magic proton shells $Z \in {2, 8, 20, 28, 50, 82}$ and full $Z \in [0, 92]$ scans at magic neutron shells $N \in {2, 8, 20, 28, 50, 82, 126}$, with $Z = 126$ out of grid range) vs the superseded float64 AME2020 sweep (<code>1,337 / 3,558</code> NF overflow rows, <code>0 / 43</code> solvable isotopes at $Z = 82$).</li>
+<li>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts"><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts</code></a> (<code>prop:demand-stability</code>) <code>computation</code> to <code>engine: "python+mpmath"</code>, <code>script: "computations/all_nuclides_sdp_admissibility_mp.py"</code>, and <code>witness: "computations/all-nuclides-sdp-admissibility-mp.witness.json"</code>.</li>
+<li>Documented in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-stability.md"><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.md</code></a> the <code>mp</code> witness's synthetic magic-$Z$-dense $(Z, N)$ grid (<code>4,932</code> rows, <code>0</code> NF overflow rows, full $N \in [0, 160]$ scans at magic proton shells $Z \in {2, 8, 20, 28, 50, 82}$ and full $Z \in [0, 92]$ scans at magic neutron shells $N \in {2, 8, 20, 28, 50, 82, 126}$, with $Z = 126$ out of grid range) vs the superseded float64 AME2020 sweep (<code>1,337 / 3,558</code> NF overflow rows, <code>0 / 43</code> solvable isotopes at $Z = 82$).</li>
 </ol>
 </li>
-<li><strong>Status:</strong> Kept <code>in-progress</code> pending merge of <code>litlfred/qou#8048</code> and owner sign-off.</li>
+<li><strong>Status:</strong> Kept <code>in-progress</code> pending merge of <a href="https://github.com/litlfred/qou/issues/8048"><code>litlfred/qou#8048</code></a> and owner sign-off.</li>
 </ul>
 <h2>2026-11-23 — Completed on origin/main (Q-Drain-1 audit, branch claude/backlog-drain-batch1-20261123)</h2>
-<p>Verified 100% landed on <code>origin/main</code> (<code>e330ab6aa04</code>):</p>
+<p>Verified 100% landed on <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>):</p>
 <ul>
-<li>Merged via PR <code>#8048</code> (<code>47627a8a27bea2244cb8d8d9053449aa518c08a1</code>, 2026-11-15T22:30:25Z) and preserved through voice-drain <code>3a4601493f4</code>.</li>
-<li><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts:114-119</code> repoints <code>prop:demand-stability</code> to <code>engine: "python+mpmath"</code>, <code>script: "computations/all_nuclides_sdp_admissibility_mp.py"</code>, <code>witness: "computations/all-nuclides-sdp-admissibility-mp.witness.json"</code>.</li>
-<li><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.md:62-69</code> (<code>## Witness scope and multi-precision grid (all-nuclides-sdp-admissibility-mp)</code>) scopes the 4,932-row synthetic magic-Z-dense (Z, N) grid (Z in [0, 92], N in [0, 160], <code>nf_overflow_count = 0</code>) vs the superseded 3,558-row float64 AME2020 sweep.</li>
+<li>Merged via PR <a href="https://github.com/litlfred/qou/issues/8048"><code>#8048</code></a> (<a href="https://github.com/litlfred/qou/commit/47627a8a27bea2244cb8d8d9053449aa518c08a1"><code>47627a8a27bea2244cb8d8d9053449aa518c08a1</code></a>, 2026-11-15T22:30:25Z) and preserved through voice-drain <a href="https://github.com/litlfred/qou/commit/3a4601493f4"><code>3a4601493f4</code></a>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts#L114"><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts:114-119</code></a> repoints <code>prop:demand-stability</code> to <code>engine: "python+mpmath"</code>, <code>script: "computations/all_nuclides_sdp_admissibility_mp.py"</code>, <code>witness: "computations/all-nuclides-sdp-admissibility-mp.witness.json"</code>.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/demand-stability.md#L62"><code>folio/quantum-observable-universe/nuclear-interactions/demand-stability.md:62-69</code></a> (<code>## Witness scope and multi-precision grid (all-nuclides-sdp-admissibility-mp)</code>) scopes the 4,932-row synthetic magic-Z-dense (Z, N) grid (Z in [0, 92], N in [0, 160], <code>nf_overflow_count = 0</code>) vs the superseded 3,558-row float64 AME2020 sweep.</li>
 <li>Rule 13a check: mechanical witness-repointing + population-scope note only; <code>PeriodicTableDemandConjecture</code> remains open in <code>demand_stability.lean</code>.</li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10094 (<code>aa3de38b6c6fbcb6c8438e6e1c56bcc98f211231</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10094">PR #10094</a> (<a href="https://github.com/litlfred/qou/commit/aa3de38b6c6fbcb6c8438e6e1c56bcc98f211231"><code>aa3de38b6c6fbcb6c8438e6e1c56bcc98f211231</code></a>).</li>
 </ul>
 
 

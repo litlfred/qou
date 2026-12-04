@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <code>qou-aemy</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-aemy/">Session: pick up stalled agent 4884 (PR #4884) — prepare-merge + merge</a> <a href="../qou-aemy/"><code>qou-aemy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T07:07:53Z">2026-08-10 07:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T12:53:10Z">2026-08-10 12:53 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The Phase-4 gate for #4884. CI could not supply it — <code>build.yml</code> is
+<p>The Phase-4 gate for <a href="https://github.com/litlfred/qou/issues/4884">#4884</a>. CI could not supply it — <code>build.yml</code> is
 <code>workflow_dispatch</code>-only under the 2026-06-30 Actions-billing directive and the
 PR carried <strong>0 check runs</strong> — so per AGENTS.md §"QA is agent-owned" this
 verification <em>was</em> the gate, and each line below was stated in the PR rather
 than summarised as "verified".</p>
 <p><strong>Lean.</strong> Everything was checked against a <strong>118-module import cone rebuilt
 from source</strong> post-rebase (<code>rc=0</code>, 0 failures), <em>not</em> against the restored
-<code>lake-cache</code> oleans — see <code>qou-hz0e</code> for why that cache was untrustworthy here.</p>
+<code>lake-cache</code> oleans — see <a href="../qou-hz0e/"><code>qou-hz0e</code></a> for why that cache was untrustworthy here.</p>
 <ul>
 <li>12 of 12 changed <code>.lean</code> files at <code>lean</code>-direct <strong>exit 0, no warnings</strong>
 (⇒ sorry-free).</li>
@@ -1240,30 +1240,30 @@ source removes that blocker rather than working around it.</li>
 <li>§7c checked by hand: <code>ℝ</code> in <code>SurrealGradingPrune</code> is load-bearing, not
 gratuitous — the archimedean property of <code>ℝ</code> <em>is</em> the invariant being proved.</li>
 </ul>
-<p><strong>Precision gates</strong> (<code>scripts/precision-gates.sh</code>). The raw-float64 ratchet was
+<p><strong>Precision gates</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>). The raw-float64 ratchet was
 red with 2 NEW dirty witnesses. One was attributable to this branch —
 <code>jet-algebraic-independence.witness.json</code>, 3 raw float64 fields, all
 <code>runs[i].elapsed_sec</code> emitted as <code>round(elapsed, 2)</code>. Drained <strong>at the
-producer</strong> (<code>0516ca508</code>): not a baseline entry, not <code>--rebaseline</code>, not a
+producer</strong> (<a href="https://github.com/litlfred/qou/commit/0516ca508"><code>0516ca508</code></a>): not a baseline entry, not <code>--rebaseline</code>, not a
 hand-edit. <code>elapsed_sec</code> is diagnostic wall-clock, so it is now an int, which
 also makes the probe's own docstring claim ("exact, no floats anywhere") true.
 Ratchet after: NEW dirty 2 → 1, REGRESSED 0. The survivor
 (<code>kappa-shell8-excess-convention</code>, 25 fields) is inherited from main and
-untouched — <code>qou-oflu</code>.</p>
+untouched — <a href="../qou-oflu/"><code>qou-oflu</code></a>.</p>
 <p>The regeneration was a re-run of the producer, so it doubles as an
 <strong>independent reproduction of the PR's §3</strong>: <code>minimal_relation_degree 7</code>,
 <code>algebraically_independent_up_to 6</code>, d=7 nullspace dim 3 stable at 421
 equations, positive control PASS — all bit-identical. Witness diff: 3 lines,
 all timings.</p>
-<p><strong>Stale committed audit witnesses</strong> (<code>73090b045</code>). All three had moved <em>counts</em>,
+<p><strong>Stale committed audit witnesses</strong> (<a href="https://github.com/litlfred/qou/commit/73090b045"><code>73090b045</code></a>). All three had moved <em>counts</em>,
 not just provenance, so the gate's own rule says commit the regenerated witness
 and name the count. raw-float64: <code>new_not_baselined 2→1</code>, <code>drained_files 19→20</code>, <code>dirty_witnesses 1578→1577</code>. q0-value-drift: proton-pin <code>697→699</code>,
 NEW drift 0. q0-anchor-consistency: <code>Q0_OK 582→583</code>, <code>Q0_ANCHOR_MISSING 1892→1894</code>.</p>
-<p>That last <code>+2</code> is the branch's own defect (<code>qou-5wuz</code>), and committing the
+<p>That last <code>+2</code> is the branch's own defect (<a href="../qou-5wuz/"><code>qou-5wuz</code></a>), and committing the
 regenerated audit is precisely what keeps it visible — leaving the witness
 stale would have read as if the count had never moved.</p>
-<p><strong>Sidecars</strong> (<code>scripts/check-sidecars.sh</code>). Actioned: authors-note Lean-coverage
-stats refreshed via <code>scripts/refresh-authors-note.ts</code> (<code>5c7cac6fc</code>) — inherited
+<p><strong>Sidecars</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>). Actioned: authors-note Lean-coverage
+stats refreshed via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/refresh-authors-note.ts"><code>scripts/refresh-authors-note.ts</code></a> (<a href="https://github.com/litlfred/qou/commit/5c7cac6fc"><code>5c7cac6fc</code></a>) — inherited
 drift from main, stated as such. Left tracked and advisory, not silently
 absorbed: P30, both new producers write witnesses without <code>WitnessBuilder</code> and
 so emit <code>PROV_MISSING</code>.</p>

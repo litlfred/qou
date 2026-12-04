@@ -14,14 +14,14 @@ The basis of planar non-crossing matchings has Catalan dimension
 $C_n = \frac{1}{n+1}\binom{2n}{n}$ ($C_6 = 132$, $C_8 = 1430$, $C_9 = 4862$, $C_{12} = 208012$).</li>
 <li><strong>Hecke skein projections (<a href="enum.SkeinConvention.html" title="enum gs_basis::temperley_lieb::SkeinConvention"><code>SkeinConvention</code></a>):</strong>
 <ul>
-<li><a href="enum.SkeinConvention.html#variant.BalancedMinus" title="variant gs_basis::temperley_lieb::SkeinConvention::BalancedMinus"><code>SkeinConvention::BalancedMinus</code></a>: $\sigma_i \mapsto q,\mathbf{1} - e_i$ with
+<li><a href="enum.SkeinConvention.html#variant.BalancedMinus" title="variant gs_basis::temperley_lieb::SkeinConvention::BalancedMinus"><code>SkeinConvention::BalancedMinus</code></a>: $\sigma_i \mapsto q\,\mathbf{1} - e_i$ with
 $\delta = q + q^{-1} = [2]<em>q$. Satisfies the balanced Hecke quadratic relation
-$(q,\mathbf{1} - e_i)^2 = (q - q^{-1})(q,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
+$(q\,\mathbf{1} - e_i)^2 = (q - q^{-1})(q\,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
 relation $(q,\mathbf{1} - e_i)(q,\mathbf{1} - e</em>{i+1})(q,\mathbf{1} - e_i)
 = (q,\mathbf{1} - e_{i+1})(q,\mathbf{1} - e_i)(q,\mathbf{1} - e_{i+1})$.</li>
-<li><a href="enum.SkeinConvention.html#variant.BalancedPlus" title="variant gs_basis::temperley_lieb::SkeinConvention::BalancedPlus"><code>SkeinConvention::BalancedPlus</code></a>: $\sigma_i \mapsto e_i - q^{-1},\mathbf{1}$ with
+<li><a href="enum.SkeinConvention.html#variant.BalancedPlus" title="variant gs_basis::temperley_lieb::SkeinConvention::BalancedPlus"><code>SkeinConvention::BalancedPlus</code></a>: $\sigma_i \mapsto e_i - q^{-1}\,\mathbf{1}$ with
 $\delta = q + q^{-1}$ (dual sign choice, also satisfying $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$).</li>
-<li><a href="enum.SkeinConvention.html#variant.Iwahori" title="variant gs_basis::temperley_lieb::SkeinConvention::Iwahori"><code>SkeinConvention::Iwahori</code></a>: $T_i \mapsto v,e_i - \mathbf{1}$ with $v,\delta = v^2 + 1$,
+<li><a href="enum.SkeinConvention.html#variant.Iwahori" title="variant gs_basis::temperley_lieb::SkeinConvention::Iwahori"><code>SkeinConvention::Iwahori</code></a>: $T_i \mapsto v\,e_i - \mathbf{1}$ with $v\,\delta = v^2 + 1$,
 satisfying $(T_i - v^2)(T_i + 1) = 0$.</li>
 <li><a href="enum.SkeinConvention.html#variant.NativeTemperleyLieb" title="variant gs_basis::temperley_lieb::SkeinConvention::NativeTemperleyLieb"><code>SkeinConvention::NativeTemperleyLieb</code></a>: generator index $i$ maps directly to $e_i$.</li>
 </ul>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-02T21:56:13Z">2026-09-02 21:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:16Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Scope correction on a closed conclusion. Probe: computations/qbeta/qbeta_l1_ceiling_is_one_point_of_a_family_probe.py (6/6). Does NOT close the binding gap.</p>
 <h2>The argument being scoped</h2>
-<p><code>computations/deltalambda/l1_ceiling_d_frame_remeasure.py</code> computes per atom</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/l1_ceiling_d_frame_remeasure.py"><code>computations/deltalambda/l1_ceiling_d_frame_remeasure.py</code></a> computes per atom</p>
 <pre><code>ceiling = ( sum_lambda |y_lambda . chi^lambda(beta_atom) . Delta_lambda| )
           / |B_AME / m_e|
 </code></pre>
@@ -1230,7 +1230,7 @@ details.bb-more > .bb-log-list {
 ³He 0.6925, ⁴He 0.4335. The numerator takes the absolute value of every term, so
 it is the most generous reweighting available: <strong>no choice of coefficients on
 <code>{Delta_lambda}</code> reaches the binding target.</strong></p>
-<p><code>qou-fvzm</code> (completed, closed for good 2026-08-07 by <code>f92a8b15</code>) combines that
+<p><a href="../qou-fvzm/"><code>qou-fvzm</code></a> (completed, closed for good 2026-08-07 by <a href="https://github.com/litlfred/qou/commit/f92a8b15"><code>f92a8b15</code></a>) combines that
 with <code>N = 2</code> being locked and closes with</p>
 <blockquote>
 <p><strong>THE MISSING ADDITIVE TERM IS NOT A HECKE-TRACE OBJECT AT ALL.</strong></p>
@@ -1301,8 +1301,8 @@ the deuteron — so a large <code>ceiling(w)</code> is a fact about <code>H_6</c
 <strong>No <code>w</code> was selected.</strong> The sample is systematic (identity, both crossings of
 every generator, every ordered pair) and the figure reported is a range.
 Selecting a <code>w</code> for proximity to the target and calling it a derivation would be
-exactly the defect recorded against the electroweak residual in <code>qou-4qno</code>.</p>
-<p>What it licenses is narrow and worth stating on its own: <strong><code>qou-fvzm</code>'s closing
+exactly the defect recorded against the electroweak residual in <a href="../qou-4qno/"><code>qou-4qno</code></a>.</p>
+<p>What it licenses is narrow and worth stating on its own: <strong><a href="../qou-fvzm/"><code>qou-fvzm</code></a>'s closing
 line is broader than its evidence.</strong> Its two inputs exclude (i) reweightings and
 (ii) escape to larger <code>N</code>. A non-central <code>w</code> is neither, and it is a Hecke-trace
 object.</p>
@@ -1315,13 +1315,13 @@ section below. Answer so far: most of the freedom is INERT, and the part
 that is not is the interface subalgebra.</li>
 <li class="task-list-item"><input type="checkbox" disabled> Repeat the scope measurement at tritium / ³He / ⁴He, where the committed
 ceilings differ (0.3604 / 0.6925 / 0.4335).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Decide with the owner whether <code>qou-fvzm</code> should carry a pointer to this
+<li class="task-list-item"><input type="checkbox" disabled> Decide with the owner whether <a href="../qou-fvzm/"><code>qou-fvzm</code></a> should carry a pointer to this
 scoping. It is <code>completed</code> and closing lines of completed beans are what
 later sessions quote — this session quoted that very line twice.</li>
 </ul>
 <hr>
 <h2>Follow-up measured 2026-09-03 — most of that freedom is INERT</h2>
-<p>Probe: <code>computations/qbeta/qbeta_derived_w_overdetermined_test_probe.py</code>.
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_derived_w_overdetermined_test_probe.py"><code>computations/qbeta/qbeta_derived_w_overdetermined_test_probe.py</code></a>.
 The derived-<code>w</code> todo above, attempted. The answer is not the one the todo
 anticipated.</p>
 <h3>The test</h3>
@@ -1419,7 +1419,7 @@ differ. <code>atom_braid_word_3A</code> adds exactly one letter per bond — gen
 <code>2</code> at <code>A = 2</code>, <code>{2, 5}</code> at <code>A = 3</code> — so the <strong>interface generators are the whole
 of the difference</strong>. Measured at ²H, the interface <code>w</code> breaks the pattern as
 predicted: ratio <strong>−0.917909</strong>, a sign flip rather than a rescaling.</p>
-<p>So <code>qou-bmz8</code>'s non-central freedom is real but <strong>almost all of it is inert on
+<p>So <a href="./"><code>qou-bmz8</code></a>'s non-central freedom is real but <strong>almost all of it is inert on
 <code>Delta_bind</code></strong>. The part that can carry the shortfall is the <strong>interface
 subalgebra</strong> — the one the corpus's own <code>include_inter</code> switch already names.
 That is a large narrowing of the open question, and it is derived rather than
@@ -1446,7 +1446,7 @@ all four atoms are in the test.</li>
 </ul>
 <hr>
 <h2>The deciding test, 2026-09-03 — NEGATIVE, and it closes the opening</h2>
-<p>Probe: <code>computations/qbeta/qbeta_interface_w_deciding_test_probe.py</code> (5/5).
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_interface_w_deciding_test_probe.py"><code>computations/qbeta/qbeta_interface_w_deciding_test_probe.py</code></a> (5/5).
 This bean opened a gap in an exclusion argument; the gap has now been followed
 to the only place it could live, and there is nothing there.</p>
 <h3>Route</h3>
@@ -1539,10 +1539,10 @@ the centre (this bean); almost all the non-central freedom is inert on
 subalgebra (<code>qbeta_derived_w_overdetermined_test_probe.py</code>); and the interface
 subalgebra, in its categorically distinguished forms, does not supply the
 shortfall at four atoms with one constant.</p>
-<p>So <strong><code>qou-fvzm</code>'s practical conclusion survives, on better grounds than it
+<p>So <strong><a href="../qou-fvzm/"><code>qou-fvzm</code></a>'s practical conclusion survives, on better grounds than it
 had.</strong> Its stated ground — the ell-1 ceiling — genuinely does not cover
 non-central <code>w</code>, and that scoping stands. But the uncovered region has now been
-measured where it is reachable, and it is empty. The correction to <code>qou-fvzm</code> is
+measured where it is reachable, and it is empty. The correction to <a href="../qou-fvzm/"><code>qou-fvzm</code></a> is
 therefore to its <em>argument</em>, not to its <em>verdict</em>.</p>
 <p><strong>Still not proved in general.</strong> "The categorically distinguished interface
 elements do not supply it" is not "no non-central <code>w</code> supplies it". The
@@ -1550,7 +1550,7 @@ candidate set was fixed in advance and is small. What has been removed is the
 obvious place to look.</p>
 <h2>Todo (revised)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> <code>qou-fvzm</code> now carries a scoping note (2026-09-03). Added rather than
+<li class="task-list-item"><input type="checkbox" checked disabled> <a href="../qou-fvzm/"><code>qou-fvzm</code></a> now carries a scoping note (2026-09-03). Added rather than
 altered: its verdict is NOT withdrawn, and the note says so in its first
 sentence. Safe to do unilaterally only because the measurement came back
 negative — had the gap been non-empty it would have been a challenge to
@@ -1560,7 +1560,7 @@ that way</strong>. It is a missing branch of the reduction, not a mathematical
 wall: the recursion branches on how many <code>top-1</code> sit in the segment after
 the top generator's innermost occurrence — none applies
 <code>sigma^2 = h.sigma + 1</code>, exactly one applies the braid relation, and more
-than one is unimplemented. But <strong>PR #886 deliberately declined an
+than one is unimplemented. But <strong><a href="https://github.com/litlfred/qou/pull/886">PR #886</a> deliberately declined an
 automatic chain out of Case C</strong>, calling it "a MATHEMATICAL condition
 where the Rust kernel is inapplicable and the right answer may differ", so
 silently routing to the sympy Ocneanu fallback would mask a discrepancy
@@ -1574,16 +1574,16 @@ silent at <code>n >= 4</code>.</li>
 <h2>TAKEOVER 2026-09-06 — re-run the deciding test against the REGENERATED caches</h2>
 <p>Taken over under the stalled-claim protocol (<code>local/todo-manager</code> §Stalled-claim
 takeover).  Evidence it was stale rather than live: last bmz8 commit
-<strong><code>40412156f2</code>, 2026-09-03</strong>, three days idle against a 3 h threshold, and its
+<strong><a href="https://github.com/litlfred/qou/commit/40412156f2"><code>40412156f2</code></a>, 2026-09-03</strong>, three days idle against a 3 h threshold, and its
 work is already merged to <code>main</code> — the bean was left <code>in-progress</code> after landing
 rather than being actively worked.</p>
 <p><strong>Scope of this takeover is ONE item.</strong> Not the bean's wider agenda.</p>
 <h3>Why</h3>
 <p>This bean's verdict — <em>"the interface route is CLOSED — the deciding test is
-negative"</em> (<code>2e68bb647d</code>) — was computed against the <code>chi-&#x3C;atom>-h&#x3C;n>-at-q0-50dps</code>
+negative"</em> (<a href="https://github.com/litlfred/qou/commit/2e68bb647d"><code>2e68bb647d</code></a>) — was computed against the <code>chi-&#x3C;atom>-h&#x3C;n>-at-q0-50dps</code>
 caches as they stood on 2026-09-03.  Those caches were <strong>26 days stale</strong> to the
-2026-09-05 intra-ordering ruling (<code>qou-hu1f</code>) and were <strong>regenerated</strong> on
-2026-09-06 under a second owner ruling (<code>qou-92u9</code>).</p>
+2026-09-05 intra-ordering ruling (<a href="../qou-hu1f/"><code>qou-hu1f</code></a>) and were <strong>regenerated</strong> on
+2026-09-06 under a second owner ruling (<a href="../qou-92u9/"><code>qou-92u9</code></a>).</p>
 <p><code>qbeta_interface_w_deciding_test_probe.py</code> is the one downstream consumer the
 regeneration sweep could <strong>not</strong> refresh: it timed out at 180 s in the sweep and
 again at <strong>2400 s</strong> on a re-run, reaching section 3 of 3 and being killed
@@ -1604,7 +1604,7 @@ checked.  Whichever way it lands is a result.</p>
 this note becomes a confirmation rather than a challenge.</p>
 <h2>RESULT 2026-09-06 — the CLOSED verdict SURVIVES; every number under it moved</h2>
 <p>Re-run completed: <strong>6691 s (1 h 51 m)</strong>, exit 0, 16/16 assertions, witness
-rewritten at <code>computations/qbeta/qbeta-interface-w-deciding-test.witness.json</code>.
+rewritten at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-interface-w-deciding-test.witness.json"><code>computations/qbeta/qbeta-interface-w-deciding-test.witness.json</code></a>.
 Log tee'd during the run; pre-regeneration witness snapshotted for the diff.</p>
 <p><strong>The falsifier fired the way it was written.</strong> The takeover note said <em>"If the
 re-run reproduces a negative deciding test, the CLOSED verdict stands and this
@@ -1614,7 +1614,7 @@ regenerated (borromean) caches, exactly as under the stale (grouped) ones:</p>
 <li>candidates reaching the 5 % spread bar: <strong>NONE</strong></li>
 <li>candidates beating the control by 2×: <strong>NONE</strong></li>
 </ul>
-<p>So the interface route stays CLOSED and <code>2e68bb647d</code>'s conclusion is upheld —
+<p>So the interface route stays CLOSED and <a href="https://github.com/litlfred/qou/commit/2e68bb647d"><code>2e68bb647d</code></a>'s conclusion is upheld —
 now on data that exists.</p>
 <h3>But "reproduces" is not "unchanged" — 41 of 113 recorded values moved</h3>
 <p>The probe calls <code>atom_braid_word_3A</code> itself (lines 163-164, <code>include_inter</code>
@@ -1632,7 +1632,7 @@ interface supplies) scaled down by 1/R_quark:</p>
 <th>fraction supplied, pre</th>
 <th>post</th>
 <th>pre/post</th>
-<th>R_quark (qou-hu1f)</th>
+<th>R_quark (<a href="../qou-hu1f/">qou-hu1f</a>)</th>
 <th>rel</th>
 </tr>
 </thead>
@@ -1742,12 +1742,12 @@ per the probe's own banner, a small spread would be a target to check a future
 derivation against, never a derivation.</p>
 <h3>Scope</h3>
 <p>This closes <strong>only</strong> the one item claimed by the 2026-09-06 takeover. The
-bean's wider agenda — the <code>tr_M(x·w)</code> family freedom that <code>qou-fvzm</code>'s "not a
+bean's wider agenda — the <code>tr_M(x·w)</code> family freedom that <a href="../qou-fvzm/"><code>qou-fvzm</code></a>'s "not a
 Hecke-trace object at all" overstated — is untouched and remains open.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 88 (<code>https://github.com/litlfred/qou/pull/8405</code>, head <code>094b162d955cf25f57c026bb5dce25006b9627d4</code>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
+<li><strong>Round 88 (<code>https://github.com/litlfred/qou/pull/8405</code>, head <a href="https://github.com/litlfred/qou/commit/094b162d955cf25f57c026bb5dce25006b9627d4"><code>094b162d955cf25f57c026bb5dce25006b9627d4</code></a>)</strong>: Formalized theorem + 80-dps witness (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

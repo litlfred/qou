@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>✅ CLOSED 2026-08-08 — and so is <code>qou-rstq</code> item 4</h2>
+<h2>✅ CLOSED 2026-08-08 — and so is <a href="../qou-rstq/"><code>qou-rstq</code></a> item 4</h2>
 <pre><code>extend_eq_re_cRogersL (hx0 : x ≠ 0) (hx1 : x ≠ 1) :
   extend (π²/6) rogersL x = Re (cLiTwoExt x + log x · log(1−x) / 2)
 </code></pre>
@@ -1253,7 +1253,7 @@ blocker" should be read as "not yet priced", not "hard"</strong> — and separat
 elaboration timeout (63 s, twice) turned out to be a stray <code>rw [one_div]</code>, not
 mathematics.</p>
 <h2>The original framing (superseded, kept for the record)</h2>
-<p><code>qou-rstq</code> item 4 asks that the corpus's <strong>piecewise</strong> <code>extend</code> be identified
+<p><a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 asks that the corpus's <strong>piecewise</strong> <code>extend</code> be identified
 with <code>Re</code> of the <strong>analytic</strong> Rogers <code>L</code>. As of 2026-08-08 that is proved for
 <strong>five of the six arguments</strong> <code>extended_sum</code> uses:</p>
 <table>
@@ -1273,7 +1273,7 @@ with <code>Re</code> of the <strong>analytic</strong> Rogers <code>L</code>. As 
 <tr>
 <td>three negative</td>
 <td>Landen</td>
-<td>done — <code>extend_eq_re_cRogersL_of_neg</code> (PR #4701)</td>
+<td>done — <code>extend_eq_re_cRogersL_of_neg</code> (<a href="https://github.com/litlfred/qou/pull/4701">PR #4701</a>)</td>
 </tr>
 <tr>
 <td><strong><code>w₁ = 2.24698</code></strong></td>
@@ -1479,7 +1479,7 @@ side of it. So <code>log(1 − x·u) = log|1 − x·u| + iπ</code> there, and t
 <p>This is <strong>exactly</strong> the phenomenon already isolated in the transport lane as
 <code>hasDerivAt_log_neg_ofReal</code>: <code>log(−t) = log t + iπ</code> is smooth <em>along a real path</em>
 though the complex derivative does not exist. Third appearance of the same
-structure; the first two were corrections 5 and 6 on #4701.</p>
+structure; the first two were corrections 5 and 6 on <a href="https://github.com/litlfred/qou/issues/4701">#4701</a>.</p>
 <p><strong>Revised first action.</strong> Not "swap the integrability lemma", but: prove a
 real-argument continuity lemma for the kernel —</p>
 <pre><code>ContinuousAt (liTwoKernel (x : ℂ)) u,  for real x > 0 and real u with
@@ -1571,13 +1571,13 @@ number by which they differ tells you which of A1/A3 is cheaper.</p>
 identity at points <strong>off</strong> the configuration it will be used on.</p>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-rstq</code> item 4 (parent), <code>qou-trns</code>, <code>qou-0yqu</code></li>
+<li><a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 (parent), <a href="../qou-trns/"><code>qou-trns</code></a>, <a href="../qou-0yqu/"><code>qou-0yqu</code></a></li>
 <li>Proved around it: <code>QOU/MathlibExt/ComplexDilogarithmLanden.lean</code>,
 <code>QOU/QBeta/FiveTwoExtendIdentification.lean</code>,
 <code>QOU/MathlibExt/ComplexDilogarithmBoundary.lean</code> (which stops short, by design)</li>
 <li>Probes: Route 33 (per-regime gap), Route 34 (Landen closed; G5 adversarial on
 exactly this argument)</li>
-<li>PRs #4776 (analytic layer), #4701 (the lane)</li>
+<li><a href="https://github.com/litlfred/qou/pull/4776">PRs #4776</a> (analytic layer), <a href="https://github.com/litlfred/qou/issues/4701">#4701</a> (the lane)</li>
 </ul>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
 

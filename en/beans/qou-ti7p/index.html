@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Follows qou-awp7. <code>QOU/Hecke/FullRankFromWedderburn.lean</code> now proves
+<p>Follows <a href="../qou-awp7/">qou-awp7</a>. <code>QOU/Hecke/FullRankFromWedderburn.lean</code> now proves
 <code>IsHeckeOfFullRank K 3 (H3A K h)</code> and <code>IsHeckeOfFullRank K 4 (H4A K h)</code> as
 instances. What is missing on those same carriers is the other half:</p>
 <pre><code class="language-lean">instance : HeckeAlgebra K 3 q (H3A K (q - q⁻¹))
@@ -1275,7 +1275,7 @@ both halves hold of the same carrier: the relations <strong>and</strong> the dim
 <h3>Keeping <code>spans</code> cheap at <code>n = 4</code>: the word tree</h3>
 <p>The naive route needs every basis vector as a word, and the longest is
 <code>σ₀σ₁σ₀σ₂σ₁σ₀</code> — six letters. Expanding six nested <code>mulσ</code>s per basis vector is
-what took the analogous attempt on the ASCII basis to ~8.7 GB (qou-awp7).</p>
+what took the analogous attempt on the ASCII basis to ~8.7 GB (<a href="../qou-awp7/">qou-awp7</a>).</p>
 <p>Avoidable, because right multiplication by a generator is a <strong>single</strong> <code>mulσ</code>:
 <code>mulNF₄_e_right</code> gives <code>u · b_j = wordAction j u</code>, and the generators sit at basis
 indices <code>1</code>, <code>2</code>, <code>6</code>, whose word actions are exactly <code>mulσ₀</code>, <code>mulσ₁</code>, <code>mulσ₂</code>.
@@ -1342,7 +1342,7 @@ proofs were genuinely the same proof.</p>
 <p>The six ASCII relations were stated over <code>[Field R]</code> only because <code>InstanceH4</code>'s
 carrier needed a field for the <code>Algebra</code> structure. None of them inverts anything,
 so in <code>H4AsciiPresentation</code> they are <code>[CommRing R]</code>; the noncommutativity witness
-adds <code>[Nontrivial R]</code> and nothing else. (Related: qou-yax5.)</p>
+adds <code>[Nontrivial R]</code> and nothing else. (Related: <a href="../qou-yax5/">qou-yax5</a>.)</p>
 <h3>The point of the exercise, stated plainly</h3>
 <p><code>instHeckeAlgebraH4</code> was a real <code>HeckeAlgebra R 4 q</code> instance whose <strong>dimension was
 never pinned</strong> — <code>IsHeckeOfFullRank R 4 (H4Alg R q)</code> was left open, and the module

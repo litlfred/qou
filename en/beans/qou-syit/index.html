@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T16:32:15Z">2026-08-26 16:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
 updated?" on the low-isotope dashboard. Tree was clean before and after; every
 re-run below was restored with <code>git checkout -- computations/</code>.</p>
 <h2>The finding</h2>
-<p><code>computations/unified-low-isotope-predictor.witness.json</code> is self-stale
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/unified-low-isotope-predictor.witness.json"><code>computations/unified-low-isotope-predictor.witness.json</code></a> is self-stale
 (<code>scriptHash eba70b193ab6 -> a84f7373d484</code>), computed 2026-07-05, and its
 recorded <code>commitSha 6949424f7a</code> resolves to nothing — bucket <code>rewritten</code> in
 <code>witness_staleness_triage.py</code>, so "diff the producer first" is unrunnable and a
@@ -1249,7 +1249,7 @@ field(s) would enter the witness -- .parameters.q_0, .parameters.m_e_MeV,
 .data.isotopes[0].T1_descended, .data.isotopes[0].T4_frobenius ...
 </code></pre>
 <p>So refreshing this witness would land <strong>70 raw float64 fields</strong> on <code>main</code>, which
-the NO-FLOAT64 ratchet forbids and which <code>scripts/precommit-precision-warn.sh</code>
+the NO-FLOAT64 ratchet forbids and which <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a>
 would flag on the commit. Note <code>q_0</code>, <code>m_e_MeV</code> and both <code>tr_M</code> values are in
 that list: the <em>inputs</em> are float64, so per AGENTS.md rule 3 ("a float64 input
 poisons the whole result") the payload resolves to ~1e-16 regardless.</p>
@@ -1257,13 +1257,13 @@ poisons the whole result") the payload resolves to ~1e-16 regardless.</p>
 <code>mpmath.mpf</code> from the source and serialize with <code>_precision.fmt</code>. Baselines
 drain, never grow.</p>
 <p>Sibling beans on the same class (this one is the specific blocked refresh, not a
-duplicate of the drain): <code>qou-5lw7</code> (1712 payload sites), <code>qou-xwjs</code>,
-<code>qou-kn46</code>, <code>qou-7q56</code>, <code>qou-7kq3</code>.</p>
+duplicate of the drain): <a href="../qou-5lw7/"><code>qou-5lw7</code></a> (1712 payload sites), <a href="../qou-xwjs/"><code>qou-xwjs</code></a>,
+<a href="../qou-kn46/"><code>qou-kn46</code></a>, <a href="../qou-7q56/"><code>qou-7q56</code></a>, <a href="../qou-7kq3/"><code>qou-7kq3</code></a>.</p>
 <h2>Two neighbours measured in the same pass, recorded so they are not re-measured</h2>
 <ul>
 <li><strong><code>low_isotope_mass_table</code> REFUSES, by design.</strong> Exit 2 after 35.8 s with
 <em>"Re-run at >= the committed target_dps, or pass
---allow-precision-downgrade if the downgrade is intended"</em> (bean <code>qou-7e1t</code>).
+--allow-precision-downgrade if the downgrade is intended"</em> (bean <a href="../qou-7e1t/"><code>qou-7e1t</code></a>).
 Wrote nothing. This is a guard working correctly — a non-zero exit here is not
 a defect, and <code>--allow-precision-downgrade</code> would launder a downgrade into a
 refresh. Its witness stays stale until the precision is available.</li>
@@ -1345,7 +1345,7 @@ of its precision — that is the k≥3 tail, not term 4 and not float64. Fixing
 in type and right in substance, and the new state is arguably worse.</strong></p>
 <p><code>light_isotope_sweep.tr_M_at_q0</code> now returns an <strong><code>mpf</code></strong>. The file is
 <strong>byte-unchanged</strong> — all 8 <code>float(</code> sites still there, no commit touched it —
-so this is <strong>import-cone drift</strong>: main's <code>187aa0242d</code>
+so this is <strong>import-cone drift</strong>: main's <a href="https://github.com/litlfred/qou/commit/187aa0242d"><code>187aa0242d</code></a>
 ("chi_sym_alt_closed_form: 36 raw float64 fields -> 0") drained the character
 closed forms, and <code>total = 0.0; total += y * chi</code> promotes the whole sum the
 moment <code>chi</code> is an mpf.</p>
@@ -1388,9 +1388,9 @@ cannot detect float64 contamination at all</strong> — a float64 input is bit-i
 at every <code>mp.dps</code>, so a contaminated result is stably <em>wrong</em>. Do not use
 dps-stability for this question.</p>
 <h3>The corpus caught it, mechanically, and it is RED ON MAIN</h3>
-<p><code>scripts/precision-gates.sh</code> goes <strong>RED: float64-padding ratchet</strong> — 59 padded
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> goes <strong>RED: float64-padding ratchet</strong> — 59 padded
 occurrences, 38 distinct values, 46 NEW-not-baselined. The named offender is
-<code>computations/chi-sym-alt-closed-form.witness.json</code>, the witness that same drain
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-sym-alt-closed-form.witness.json"><code>computations/chi-sym-alt-closed-form.witness.json</code></a>, the witness that same drain
 commit produced:</p>
 <pre><code>assertions[2].computed
     claims  -1.0558397672668704547760398781974799931049346923828...
@@ -1407,22 +1407,22 @@ ratchet. If padding is not also checked, it looks like progress: the headline
 count drops, the values gain 34 meaningless digits, and the ratchet that was
 watching them goes quiet. Here the padding gate caught it — which is the gate
 earning its keep, not a reason to relax it.</p>
-<p><strong>Not fixed here.</strong> <code>chi_sym_alt_closed_form</code> is <code>qou-l790</code>'s live file, merged
+<p><strong>Not fixed here.</strong> <code>chi_sym_alt_closed_form</code> is <a href="../qou-l790/"><code>qou-l790</code></a>'s live file, merged
 an hour before this measurement. Fixing it is at that producer (carry the
 assertion values as strings/mpf at their true precision), and it is theirs.</p>
-<h2>Progress Update (PR #8336)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>03d44f353473173a3c5099bb1c73d25e13571021</code> -> <code>ece176bc167f5646b3158b046f0540fa97d681a7</code>) in PR #8336.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/03d44f353473173a3c5099bb1c73d25e13571021"><code>03d44f353473173a3c5099bb1c73d25e13571021</code></a> -> <a href="https://github.com/litlfred/qou/commit/ece176bc167f5646b3158b046f0540fa97d681a7"><code>ece176bc167f5646b3158b046f0540fa97d681a7</code></a>) in <a href="https://github.com/litlfred/qou/pull/8336">PR #8336</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8336, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8336">#8336</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise found in the bean text. Still blocked as recorded: refreshing the witness needs the 21 LOCAL <code>float(</code> sites in <code>light_isotope_sweep</code> converted to mpf first (a precision fix). Left for the precision thread to avoid overlap.</p>
-<h2>2026-11-27 — compute-accuracy B2 (PR #9469, thread 'Fix producer provenance and precision PRs')</h2>
-<p>The self-staleness is gone on main: 235ed5b1a7 (2026-11-24) refreshed the witness and its scriptHash 4dc8e765eb22 matches the producer. The remaining defect was 10 non-integral raw float64 fields, all B_AME_MeV (five float() casts of registry mpfs, five bare literals). PR #9469 carries them as mpf; re-run gives 0 non-integral raw floats and moves one field, 6Li err_pct, by rel 2.7e-13. Not a scorecard input. Close when #9469 merges.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise found in the bean text. Still blocked as recorded: refreshing the witness needs the 21 LOCAL <code>float(</code> sites in <code>light_isotope_sweep</code> converted to mpf first (a precision fix). Left for the precision thread to avoid overlap.</p>
+<h2>2026-11-27 — compute-accuracy B2 (<a href="https://github.com/litlfred/qou/pull/9469">PR #9469</a>, thread 'Fix producer provenance and precision PRs')</h2>
+<p>The self-staleness is gone on main: 235ed5b1a7 (2026-11-24) refreshed the witness and its scriptHash 4dc8e765eb22 matches the producer. The remaining defect was 10 non-integral raw float64 fields, all B_AME_MeV (five float() casts of registry mpfs, five bare literals). <a href="https://github.com/litlfred/qou/pull/9469">PR #9469</a> carries them as mpf; re-run gives 0 non-integral raw floats and moves one field, 6Li err_pct, by rel 2.7e-13. Not a scorecard input. Close when <a href="https://github.com/litlfred/qou/issues/9469">#9469</a> merges.</p>
 <h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
-<p>Closed as completed. The bean's own close condition ("Close when #9469 merges") is met: <a href="https://github.com/litlfred/qou/pull/9469">https://github.com/litlfred/qou/pull/9469</a> merged 2026-11-27T17:24:29Z. The witness self-staleness was already gone (235ed5b1a7); #9469 removed the 10 non-integral raw float64 fields.</p>
+<p>Closed as completed. The bean's own close condition ("Close when <a href="https://github.com/litlfred/qou/issues/9469">#9469</a> merges") is met: <a href="https://github.com/litlfred/qou/pull/9469">https://github.com/litlfred/qou/pull/9469</a> merged 2026-11-27T17:24:29Z. The witness self-staleness was already gone (235ed5b1a7); <a href="https://github.com/litlfred/qou/issues/9469">#9469</a> removed the 10 non-integral raw float64 fields.</p>
 
 
 </section>

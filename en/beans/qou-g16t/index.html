@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-d8c7/">Mass endomorphism</a> <a href="../qou-d8c7/"><code>qou-d8c7</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <code>qou-d8c7</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-d8c7/">Mass endomorphism</a> <a href="../qou-d8c7/"><code>qou-d8c7</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:00:16Z">2026-10-10 07:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:01:23Z">2026-10-10 08:01 UTC</time></td></tr>
     </tbody></table>
@@ -1220,57 +1220,57 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Carrier M7 of the mass-endomorphism epic. <code>computations/mass_endomorphism.py</code> (and its
-generated mirror <code>qou-mass/src/qou_mass/_internal/mass_endomorphism.py</code>, which must not be
-hand-edited — regenerate with <code>scripts/sync-qou-mass-vendor.py</code>) had defects spread across
+<p>Carrier M7 of the mass-endomorphism epic. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_endomorphism.py"><code>computations/mass_endomorphism.py</code></a> (and its
+generated mirror <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/mass_endomorphism.py"><code>qou-mass/src/qou_mass/_internal/mass_endomorphism.py</code></a>, which must not be
+hand-edited — regenerate with <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-qou-mass-vendor.py"><code>scripts/sync-qou-mass-vendor.py</code></a>) had defects spread across
 five beans and owned by none of them.</p>
 <p>Verified on <code>main</code> 2026-10-10:</p>
 <ul>
 <li><code>Phi_q</code> computes in float64 (<code>product = 1.0</code>, <code>1e-300</code> guard) beside an mpmath twin
-<code>Phi_q_mp</code> (about lines 146 / 280). Source: <code>qou-47sx</code>.</li>
+<code>Phi_q_mp</code> (about lines 146 / 280). Source: <a href="../qou-47sx/"><code>qou-47sx</code></a>.</li>
 <li><code>w_sym</code>, <code>w_std</code>, <code>w_alt</code> are self-normalised <code>dim_q^2/[3]_q!</code> (about lines 136-138), not
 the owner-ruled Molien weights. They feed <code>m_p_m_e_li2q</code>, an already-recorded 407 % miss,
-so no published number moves. Source: <code>qou-oots</code>.</li>
-<li><code>additive_wedderburn_volumes</code> is float64. Source: <code>qou-oots</code>.</li>
-<li><code>brane_tower_isospin_diagnosis.py:180</code> still crashes against the module; <code>qou-47sx</code>'s
+so no published number moves. Source: <a href="../qou-oots/"><code>qou-oots</code></a>.</li>
+<li><code>additive_wedderburn_volumes</code> is float64. Source: <a href="../qou-oots/"><code>qou-oots</code></a>.</li>
+<li><code>brane_tower_isospin_diagnosis.py:180</code> still crashes against the module; <a href="../qou-47sx/"><code>qou-47sx</code></a>'s
 verdict is retire or port, not patch.</li>
 <li>Already resolved, recorded for completeness: <code>z_mark</code> is convention D
-(<code>q^3/(q^2+1)</code>, <code>qou-lbgh</code>, <code>qou-bsec</code>); production binding uses <code>towerTerm</code>, not <code>Phi_q</code>
-(<code>qou-2tuv</code>).</li>
+(<code>q^3/(q^2+1)</code>, <a href="../qou-lbgh/"><code>qou-lbgh</code></a>, <a href="../qou-bsec/"><code>qou-bsec</code></a>); production binding uses <code>towerTerm</code>, not <code>Phi_q</code>
+(<a href="../qou-2tuv/"><code>qou-2tuv</code></a>).</li>
 </ul>
 <p>Next honest step: decide retire-vs-port for the diagnosis script, then carry the module to
 mpf end to end per the NO-FLOAT64 rule and run <code>scripts/precision-gates.sh --changed</code>.
 Changing the weights is an owner-ruled change and moves no live number; say so in the PR.</p>
-<h2>2026-10-10 — CORRECTION to this bean's own body, and the port (issue #7552)</h2>
+<h2>2026-10-10 — CORRECTION to this bean's own body, and the port (<a href="https://github.com/litlfred/qou/issues/7552">issue #7552</a>)</h2>
 <p><strong>What I asserted above, and what is true.</strong> The body says the weights
 <code>w_sym, w_std, w_alt</code> (self-normalised <code>dim_q^2/[3]_q!</code>) are "not the owner-ruled
 Molien weights" and that changing them "is an owner-ruled change". <strong>Both overstate
 the ruling.</strong> The Molien choice (owner, 2026-09-05, re-affirmed 2026-09-08, bean
-<code>qou-oots</code>) is scoped to the <strong>Φ_k functional</strong> of
-<code>docs/audits/2026-09-05-phi-k-weight-family.md</code> — a log-ratio that is not a trace.
+<a href="../qou-oots/"><code>qou-oots</code></a>) is scoped to the <strong>Φ_k functional</strong> of
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-phi-k-weight-family.md"><code>docs/audits/2026-09-05-phi-k-weight-family.md</code></a> — a log-ratio that is not a trace.
 The H_3 Wedderburn average in <code>additive_wedderburn_volumes</code> is a different object.
-The same weights are also hard-coded in <code>substrate/hecke_core.py</code> (<code>W_SYM</code> …),
-<code>crt_markov.py</code>, <code>pn_alpha_lp_dual.py</code> and <code>pyhecke/atom.py</code>, so switching this
+The same weights are also hard-coded in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>substrate/hecke_core.py</code></a> (<code>W_SYM</code> …),
+<code>crt_markov.py</code>, <code>pn_alpha_lp_dual.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>pyhecke/atom.py</code></a>, so switching this
 module alone would make it disagree with them. <strong>The swap is not a corpus-derived
 change and is not proposed.</strong> The same wording sits in the M7 row of epic
-<code>qou-d8c7</code>; corrected there by an appended note.</p>
+<a href="../qou-d8c7/"><code>qou-d8c7</code></a>; corrected there by an appended note.</p>
 <p><strong>Precision item: nothing to change inside the module.</strong> It already carries an mpf
 twin of every f64 function and writes its witness from the mpf side; the f64 half
 is kept by documented design for ~40 importers. Re-run 2026-10-10: witness numbers
 reproduce byte-identically. "Carry the module to mpf end to end" is really the
-importer sweep tracked by <code>qou-47sx</code>, not a fix in this file.</p>
+importer sweep tracked by <a href="../qou-47sx/"><code>qou-47sx</code></a>, not a fix in this file.</p>
 <p><strong>Diagnosis script: PORTED (owner chose port over retire).</strong>
-<code>computations/brane_tower_isospin_diagnosis.py</code> now uses
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/brane_tower_isospin_diagnosis.py"><code>computations/brane_tower_isospin_diagnosis.py</code></a> now uses
 <code>mass_at_3A_proper.per_generator_V_hat_3A</code> (with <code>QOU_H3A_MPF=1</code>) and
 <code>mass_endomorphism.Phi_q_mp</code>. Measured: no generator reaches the Φ_q pole at q0;
 the neutron's second quark generator, |V̂| = 1.08837 (about 2 % below q0), gives
 Φ_q = 2.77e7 and dominates. Σ Φ_q(³He) − Σ Φ_q(T) = −2.24e7 Hecke units — opposite
 sign and ~37× the old H_3 figure. ⁴He is NOT computed: the mpf seminormal path
 hands an object-dtype matrix to <code>scipy.sparse</code> at 12 strands (already
-tracked as <code>qou-fmoi</code>, "exact chi_lambda at A=4 needs a sparse-mpf character
+tracked as <a href="../qou-fmoi/"><code>qou-fmoi</code></a>, "exact chi_lambda at A=4 needs a sparse-mpf character
 product"; a pointer note is appended there).</p>
-<p>2026-10-10: closed on merge of PR #7554. Crashing caller ported to mpf; module precision unchanged by design. Remaining importer sweep stays with qou-47sx; the A=4 sparse-mpf wall stays with qou-fmoi.</p>
-<p>2026-10-10 (bean qou-we2d, PR #7557): Lean now proves the Molien weight M_mu(q^2) = q^{-kappa}/prod[h]<em>q is the z = 0 Markov trace and equals the symmetrising trace tau(T_w)=delta</em>{w,1} (QOU.SchurWeyl.SeminormalRep.molienMarkovTrace_symmetrising, eq_molien_of_zero; ocneanuWeight q 0 = molienWeight). Consequence for this bean: Molien as a TRACE weight has z = 0, so any channel that needs a Markov property with z != 0 (interface mu = tau(sigma)) cannot use it; Molien as a MEASURE is unaffected.</p>
+<p>2026-10-10: closed on merge of <a href="https://github.com/litlfred/qou/pull/7554">PR #7554</a>. Crashing caller ported to mpf; module precision unchanged by design. Remaining importer sweep stays with <a href="../qou-47sx/">qou-47sx</a>; the A=4 sparse-mpf wall stays with <a href="../qou-fmoi/">qou-fmoi</a>.</p>
+<p>2026-10-10 (bean <a href="../qou-we2d/">qou-we2d</a>, <a href="https://github.com/litlfred/qou/pull/7557">PR #7557</a>): Lean now proves the Molien weight M_mu(q^2) = q^{-kappa}/prod[h]<em>q is the z = 0 Markov trace and equals the symmetrising trace tau(T_w)=delta</em>{w,1} (QOU.SchurWeyl.SeminormalRep.molienMarkovTrace_symmetrising, eq_molien_of_zero; ocneanuWeight q 0 = molienWeight). Consequence for this bean: Molien as a TRACE weight has z = 0, so any channel that needs a Markov property with z != 0 (interface mu = tau(sigma)) cannot use it; Molien as a MEASURE is unaffected.</p>
 
 
 </section>

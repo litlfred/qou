@@ -1267,8 +1267,8 @@ well as after — measured by stashing the change and re-running, not assumed.</
 <p>Its field name escapes <code>CONCLUSION_FIELD</code>, so had the shape matched it would
 have landed EXEMPT via the structural gate rather than COUNTED. It is a 17th
 case, of a different kind from the 16.</p>
-<h2>CONSEQUENCE FOR qou-z9ws's SIZING</h2>
-<p><code>qou-z9ws</code> sized the population from detector output: 112 entries, ~102
+<h2>CONSEQUENCE FOR <a href="../qou-z9ws/">qou-z9ws</a>'s SIZING</h2>
+<p><a href="../qou-z9ws/"><code>qou-z9ws</code></a> sized the population from detector output: 112 entries, ~102
 independent defects, 0 of 12 sampled legitimate. <strong>That 112 is a floor, not a
 count</strong> — it cannot include any applied single projection. Do not quote it as
 the size of the problem.</p>
@@ -1297,7 +1297,7 @@ files_flagged                61 -> 76
 applied-field-projection      0 -> 16</p>
 <p>All 16 land EXEMPT, as the two prior coverage expansions did, and all 16 enter
 the review ledger so --check-ledger demands an agent verdict on each.
-Promoting them to hard failures is issue #7329 and is NOT done here.</p>
+Promoting them to hard failures is <a href="https://github.com/litlfred/qou/issues/7329">issue #7329</a> and is NOT done here.</p>
 <p>No regression: no previously-counted finding moved into the new exempt bucket
 (counted unchanged while exempt rose by exactly the 16 new entries).
 --selftest-docstring-sorry passes.</p>
@@ -1315,7 +1315,7 @@ guard preserved none of them. The ledger spans 22 roots across two papers; only
 223 entries live under the subtree scanned.</p>
 <p>And the --json path three hundred lines up ALREADY REFUSES a partial scan, in
 those words. The ledger is the other write path of the same API and never got
-the rule -- row 33 (qou-3ral) a second time.</p>
+the rule -- row 33 (<a href="../qou-3ral/">qou-3ral</a>) a second time.</p>
 <p>Fixed by SCOPING the deletion, not refusing the run: a partial scan still
 resolves stale entries inside what it looked at, and cannot touch what it did
 not. Regression test: the exact destructive command now preserves 210
@@ -1323,22 +1323,22 @@ foreign-category and 45 unscanned-file entries.</p>
 <h3>WHAT IS STILL OPEN</h3>
 <ol>
 <li>Adjudicating the 16. They are candidates from a deliberately conservative
-regex, not verdicts. qou-z9ws measured 0 of 12 legitimate on the PREVIOUSLY
+regex, not verdicts. <a href="../qou-z9ws/">qou-z9ws</a> measured 0 of 12 legitimate on the PREVIOUSLY
 VISIBLE population -- evidence about that population, not this one.</li>
-<li>Whether to promote applied-field-projection from EXEMPT to COUNTED. Issue
-#7329; an owner call, since it turns a critical gate red on 16 files.</li>
+<li>Whether to promote applied-field-projection from EXEMPT to COUNTED. <a href="https://github.com/litlfred/qou/issues/7329">Issue
+#7329</a>; an owner call, since it turns a critical gate red on 16 files.</li>
 <li>Seeding the ledger for the 16. Needs a CORPUS-WIDE scan across all 22 roots,
 not the subtree scan that caused row 43. Deliberately not run here.</li>
-<li>qou-z9ws's 112-entry sizing is a FLOOR. Not re-sized.</li>
+<li><a href="../qou-z9ws/">qou-z9ws</a>'s 112-entry sizing is a FLOOR. Not re-sized.</li>
 </ol>
-<h2>Item 1 DONE — PR #7341 (2026-09-13)</h2>
+<h2>Item 1 DONE — <a href="https://github.com/litlfred/qou/pull/7341">PR #7341</a> (2026-09-13)</h2>
 <p><strong>The population was 21, not 16</strong> (the 16 counted only <code>lean/QOU/</code>; five more
 are content-block siblings under <code>mass-theory/</code>), and <strong>none of the 21 were
-reaching the ledger at all</strong> — #7332 exempted them with the reason
+reaching the ledger at all</strong> — <a href="https://github.com/litlfred/qou/issues/7332">#7332</a> exempted them with the reason
 <code>"tracked; derivation pending"</code> while <code>--review-ledger</code> seeds only on the
 literal <code>triage pending</code>. Measured corpus-wide: 0 of 21 seeded. Taxonomy row 44.</p>
 <p><strong>Verdicts: 15 genuine / 5 advisory / 1 legit.</strong> Discriminator applied was
-<code>qou-z9ws</code>'s — a projection is the accessor idiom only when something builds
+<a href="../qou-z9ws/"><code>qou-z9ws</code></a>'s — a projection is the accessor idiom only when something builds
 the bundle — and <strong>13 of the 14 carriers have zero builders</strong>; the 14th's only
 builder is a documented content-free zero skeleton. The <code>legit</code> is
 <code>dH_verticalReflection</code>, where <code>dH_eq</code> is a <em>theorem</em> on a bundle constructed
@@ -1349,19 +1349,19 @@ in the same file.</p>
 <p>It was framed as a blanket "promote the pattern EXEMPT → COUNTED". The audit
 has no such switch: promotion is per-candidate via <code>adjudicatedGenuine</code>, which
 already accounts for 26 of the pre-existing defects. The only decision was the
-adjudication, and it is in #7341 with per-candidate evidence.</p>
+adjudication, and it is in <a href="https://github.com/litlfred/qou/issues/7341">#7341</a> with per-candidate evidence.</p>
 <h2>Item 3 is BIGGER than it looked</h2>
 <p>A full-corpus <code>--review-ledger</code> run would delete <strong>33</strong> entries whose candidates
-no longer fire (spot-checked three — all genuinely repaired by <code>qou-9yt9</code> /
-<code>qou-ghy5</code>, so the deletions are correct) and reset <strong>~20</strong> more on file-sha
+no longer fire (spot-checked three — all genuinely repaired by <a href="../qou-9yt9/"><code>qou-9yt9</code></a> /
+<a href="../qou-ghy5/"><code>qou-ghy5</code></a>, so the deletions are correct) and reset <strong>~20</strong> more on file-sha
 drift, each needing re-adjudication. <code>--check-ledger</code> reads green on <code>main</code> only
 because nobody has re-run <code>--review-ledger</code> whole-corpus. Budget for ~20
 re-adjudications, not for a mechanical sweep.</p>
 <h2>Item 4 unchanged</h2>
-<p><code>qou-z9ws</code>'s 112-entry sizing is still a floor.</p>
+<p><a href="../qou-z9ws/"><code>qou-z9ws</code></a>'s 112-entry sizing is still a floor.</p>
 <h2>New, filed separately</h2>
 <ul>
-<li><code>qou-vh1o</code> — the 13 candidates on the two OTHER exemption arms, still
+<li><a href="../qou-vh1o/"><code>qou-vh1o</code></a> — the 13 candidates on the two OTHER exemption arms, still
 invisible, with file:line list and the four steps to close.</li>
 </ul>
 <h2>Items 3 and 4 DONE (2026-09-14, commit 617677b8b8)</h2>
@@ -1371,7 +1371,7 @@ re-run changes 0 entries; <code>--selftest-docstring-sorry</code> exit 0.
 Defects <strong>71 → 72</strong>, promoted <strong>41 → 42</strong>.</p>
 <p><strong>14 of the 18 <code>needs-agent</code> were NOT adjudication.</strong> <code>file_sha</code> is a
 whole-file hash, so a verdict expires on any edit to its file, however far from
-the declaration. <code>scripts/lean-vacuity-ledger-reverify.py</code> compares the
+the declaration. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-vacuity-ledger-reverify.py"><code>scripts/lean-vacuity-ledger-reverify.py</code></a> compares the
 DECLARATION instead: <strong>IDENTICAL=14, CHANGED=0, NOT-FOUND=0, UNADJUDICATED=4</strong>
 across three categories. Those 14 were restored with a dated re-verification
 line, not re-decided.</p>
@@ -1390,16 +1390,16 @@ docstring opens by saying so and leaves the real claim open);
 <code>True</code> in the witness IS the content); <code>proton_neutron_indistinguishable</code>
 <strong>genuine</strong> (<code>f 3 = f 3</code>, the exact <code>X = X := rfl</code> form rule 5 bans; fix is to
 take the counts as hypotheses).</p>
-<p>Side finding for the convention arc (<code>qou-961o</code> / <code>qou-cxjq</code>), not part of any
+<p>Side finding for the convention arc (<a href="../qou-961o/"><code>qou-961o</code></a> / <a href="../qou-cxjq/"><code>qou-cxjq</code></a>), not part of any
 verdict: <code>VolumePerturbationContext.z_def</code> is <strong>convention C</strong>
 (<code>1/(√q + 1/√q)</code> ≈ 0.4993), not canonical D (≈ 0.6127). Same sqrt-variable
 spelling in <code>wenzl-qmn-synergy.lean:116,134</code> and
 <code>QBetaPerBlockChiClosedForms.lean:1267</code>.</p>
-<h3>Item 4 — <code>qou-z9ws</code> re-sized, and its "112" is NOT what a fresh measurement returns</h3>
+<h3>Item 4 — <a href="../qou-z9ws/"><code>qou-z9ws</code></a> re-sized, and its "112" is NOT what a fresh measurement returns</h3>
 <p>🛑 <strong>The current ledger yields 112 for a DIFFERENT population, and reporting
 that as confirmation would have been wrong.</strong></p>
 <ul>
-<li><strong><code>qou-z9ws</code>'s metric</strong> is <em>"the 112 <code>genuine</code> <code>proof-no-self-assuming-projection</code>
+<li><strong><a href="../qou-z9ws/"><code>qou-z9ws</code></a>'s metric</strong> is <em>"the 112 <code>genuine</code> <code>proof-no-self-assuming-projection</code>
 entries"</em> — one category, <code>genuine</code> only. Its own record closes a drain at
 <strong>112 → 90</strong>.</li>
 <li><strong>Today that metric is 56</strong>, of which <strong>15 are this session's
@@ -1415,17 +1415,17 @@ patterns</em>: <code>field-projection</code> 48, <code>applied-field-projection<
 disagree about everything else. Quote the metric with its scope, or a reader
 concludes nothing has moved when it has more than halved.</p>
 <h3>Bean stays <code>in-progress</code></h3>
-<p>All four items are done, but the work is unmerged: it rides #7341, which is
+<p>All four items are done, but the work is unmerged: it rides <a href="https://github.com/litlfred/qou/issues/7341">#7341</a>, which is
 parked on the owner for the 56 → 71 (now 72) decision.</p>
 <h2>MERGED — closing 2026-09-14</h2>
-<p>#7341 merged as <code>e5327d0d5b337d51d13c276d3b5bbfbd9e49e4d6</code> (rebase-merge, 8/8
+<p><a href="https://github.com/litlfred/qou/issues/7341">#7341</a> merged as <a href="https://github.com/litlfred/qou/commit/e5327d0d5b337d51d13c276d3b5bbfbd9e49e4d6"><code>e5327d0d5b337d51d13c276d3b5bbfbd9e49e4d6</code></a> (rebase-merge, 8/8
 commits replayed, branch preserved). All four items are on <code>main</code>; the
 "unmerged" reason for staying <code>in-progress</code> is discharged.</p>
 <p>The 13-candidate residue this tranche deliberately left is closed separately in
-<code>qou-vh1o</code> (landed 2026-09-14: 6 genuine / 6 advisory / 1 legit; audit witness
+<a href="../qou-vh1o/"><code>qou-vh1o</code></a> (landed 2026-09-14: 6 genuine / 6 advisory / 1 legit; audit witness
 70 -> 76 defects, exempt 64 -> 58, promoted 42 -> 48). Two author-call findings
-from that adjudication are tracked in <code>qou-hjf4</code> (the fitted
-<code>defaultQBetaCKClosedForms</code> instance) and <code>qou-klr1</code> (three fluid-dynamics
+from that adjudication are tracked in <a href="../qou-hjf4/"><code>qou-hjf4</code></a> (the fitted
+<code>defaultQBetaCKClosedForms</code> instance) and <a href="../qou-klr1/"><code>qou-klr1</code></a> (three fluid-dynamics
 propositions formalised twice, library copy vacuous).</p>
 
 

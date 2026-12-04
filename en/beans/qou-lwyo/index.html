@@ -1226,8 +1226,8 @@ branch artifact.</p>
    "qou:QOU.LiftingDescent.QOUInstance.qouMotivicGaloisChar")
 </code></pre>
 <h2>The cause is a good commit, and that is the point</h2>
-<p><code>73a21ac34a</code> (2026-08-21 20:08) deleted
-<code>mass-endomorphism/qou-motivic-galois-instance.lean</code> because it had <strong>three
+<p><a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> (2026-08-21 20:08) deleted
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.lean"><code>mass-endomorphism/qou-motivic-galois-instance.lean</code></a> because it had <strong>three
 type mismatches, a bare <code>axiom</code> on line 87, and had never compiled</strong>. It also
 demoted <code>almost_everywhere_nontrivial</code> from a <code>MotivicGaloisCharacter</code> class
 field to a standalone theorem, so instances stop being forced to "either prove
@@ -1240,12 +1240,12 @@ validation went red.</p>
 blind to this: the broken thing is a <strong>content-pipeline</strong> constraint, not a Lean
 one, and the deleted file was never in the Lean build to begin with. Two
 verification surfaces, and the failure landed in the one that was not run.</p>
-<p>This is the mirror of the sibling-masking hazard recorded on <code>qou-2u26</code>: there,
+<p>This is the mirror of the sibling-masking hazard recorded on <a href="../qou-2u26/"><code>qou-2u26</code></a>: there,
 a co-located sibling stub <strong>hides</strong> a dead library ref from every gate; here,
 <strong>deleting</strong> the sibling exposes one, paper-wide and immediately.</p>
 <h2>Repointing is not available — I checked</h2>
 <p>The obvious cheap fix is to aim the ref at the replacement. It does not exist.
-<code>lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code> declares
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean"><code>lean/QOU/LiftingDescent/MotivicPerpetualObstructionFromTrace.lean</code></a> declares
 <strong>five theorems</strong> about the perpetual obstruction —
 <code>galois_trace_not_unit</code>, <code>perpetual_obstruction_from_trace</code>,
 <code>qou_proton_perpetual_obstruction</code>, <code>qou_deuteron_perpetual_obstruction</code>,
@@ -1253,7 +1253,7 @@ a co-located sibling stub <strong>hides</strong> a dead library ref from every g
 <p>The block is titled <em>"QOU <code>MotivicGaloisCharacter</code> instance via Habiro
 $\to \mathrm{Frob}_p$"</em>. None of those five is that instance. Pointing the ref
 at one would put a block's label on a declaration proving something else — the
-mislabelling failure <code>qou-2u26</code> is already tracking, committed deliberately.</p>
+mislabelling failure <a href="../qou-2u26/"><code>qou-2u26</code></a> is already tracking, committed deliberately.</p>
 <p>Dropping the <code>lean</code> field does not work either: the constraint is on a
 <em>definition having resolvable Lean</em>, not on the field being present, so the
 error persists.</p>
@@ -1264,7 +1264,7 @@ computational side already exists —
 <a href="https://github.com/litlfred/qou/blob/main/computations/probes/habiro_frobenius_probe.py"><code>habiro_frobenius_probe.py</code></a>
 plus a 57 KB witness, marked <code>status: "verified"</code> on the block. Formalising it
 is real mathematics and <strong>must not be discharged with a trivial instance</strong>;
-that is exactly what <code>73a21ac34a</code> removed.</p>
+that is exactly what <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> removed.</p>
 <p>Until it is written, the honest state is that a <code>definition</code> wired into the
 paper asserts a Lean instance nobody has built, and the red is the corpus
 correctly saying so. Two blocks depend on it — <code>…-per-cell</code> (<code>example</code>) and
@@ -1278,11 +1278,11 @@ including twice by me before I read the commit.</p>
 <h2>Follow-on</h2>
 <p>The narrative's own status note is now stale in the other direction: the <code>.md</code>
 says <em>"Lean status (2026-08-12): the co-located <code>.lean</code> file … has been
-deleted"</em>, describing an <strong>earlier</strong> round. The file <code>73a21ac34a</code> deleted today
+deleted"</em>, describing an <strong>earlier</strong> round. The file <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> deleted today
 is a different one, and the note reads as if today's deletion were already
 accounted for. Worth a line when this is next touched.</p>
 <h2>The label test was run, and it agrees</h2>
-<p>The decisive test from <code>qou-2u26</code> — <em>does any Lean declaration carry the
+<p>The decisive test from <a href="../qou-2u26/"><code>qou-2u26</code></a> — <em>does any Lean declaration carry the
 block's own <code>\label</code>?</em> — is the one that repaired <code>thm:su2-emergence</code>,
 <code>def:mass-identity</code>, <code>def:ns-regular-qou</code> and <code>prop:descent-eigenspaces</code>, each
 time by finding the right declaration hiding under a wrong name. Run here:</p>
@@ -1313,7 +1313,7 @@ Read the class:</p>
 <code>⟨fun _ => 0⟩</code> inhabits it, and <em>any</em> instance is vacuous by construction —
 nothing constrains <code>frobenius_at</code> to be a Habiro evaluation, a Frobenius
 eigenvalue, or anything at all. Writing the instance the block asks for is
-exactly the move <code>73a21ac34a</code> set out to eliminate.</p>
+exactly the move <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> set out to eliminate.</p>
 <p>It was not always so. At <code>73a21ac34a^</code> the class carried a second field:</p>
 <pre><code class="language-lean">  almost_everywhere_nontrivial :
     ∃ N : ℕ, ∀ p : Nat.Primes, (p : ℕ) ≥ N → ¬IsUnit (frobenius_at p)
@@ -1366,9 +1366,9 @@ to <code>hχ.frobenius_at</code> through a hypothesis so the theorem earns its n
 drop the inert binders and let it be the arithmetic lemma it is.</li>
 <li>Only then does an instance become the remaining work.</li>
 </ol>
-<p>Both are design calls on another session's file (<code>73a21ac34a</code>, beans qou-f7na /
+<p>Both are design calls on another session's file (<a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a>, beans qou-f7na /
 qou-janl, neither of which exists in <code>.beans/</code>). Recorded, not acted on.</p>
-<p><code>73a21ac34a</code> remains a good commit — it removed a file with three type
+<p><a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> remains a good commit — it removed a file with three type
 mismatches and a bare axiom that had never compiled. These are consequences it
 did not notice, and its <code>lake build</code> could not have shown either: a law-free
 class compiles, and an unused hypothesis compiles.</p>
@@ -1376,12 +1376,12 @@ class compiles, and an unused hypothesis compiles.</p>
 <p>Corpus-grep run first (all five paths). <code>QOU.LiftingDescent.QOUInstance</code> exists
 <strong>nowhere</strong> in the tree — only in the block's own <code>lean.ref</code>. A multiline grep for
 any <code>MotivicGaloisCharacter</code> instance finds exactly one, the <code>ℤ</code> trivial witness
-added on #5462. So the item is genuinely open; nothing has quietly closed it.</p>
+added on <a href="https://github.com/litlfred/qou/issues/5462">#5462</a>. So the item is genuinely open; nothing has quietly closed it.</p>
 <p>(Note on method: my first grep for instances was line-based and found <strong>zero</strong>,
 because the declaration spans two lines. Same instrument-blindness class as the
 <code>re.MULTILINE</code> miss earlier today. The multiline re-run is the real number.)</p>
 <h3>Why it cannot be closed here</h3>
-<p>The class now demands two fields, not one (#5462):</p>
+<p>The class now demands two fields, not one (<a href="https://github.com/litlfred/qou/issues/5462">#5462</a>):</p>
 <pre><code>frobenius_at : Nat.Primes → Mhat
 frobenius_realize_ne_zero : ∀ p, Nontrivial (Target (Place.finite p)) →
                               sub.realize (Place.finite p) (frobenius_at p) ≠ 0
@@ -1396,9 +1396,9 @@ Wrapping the Habiro data in a <code>HabiroFrobeniusData</code> structure and pro
 instance out of it satisfies §3b-cond items 1-4 and <strong>fails item 5</strong>: the carrier
 would hold the <em>conclusion</em> (<code>frobenius_at</code> + its non-vanishing) rather than the
 <em>hypotheses</em>, making the instance a vacuous self-assuming projection. That is the
-same laundering <code>73a21ac34a</code> removed, under a different spelling.</p>
+same laundering <a href="https://github.com/litlfred/qou/commit/73a21ac34a"><code>73a21ac34a</code></a> removed, under a different spelling.</p>
 <h3>What the cited probe actually establishes</h3>
-<p><code>computations/probes/habiro_frobenius_probe.py</code> → 5 atoms × 9 primes
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/habiro_frobenius_probe.py"><code>computations/probes/habiro_frobenius_probe.py</code></a> → 5 atoms × 9 primes
 (p ∈ {2,3,5,7,11,13,17,19,23}).</p>
 <p><strong>Good, and directly relevant to the new Prop field:</strong> <code>frob_num</code> is <strong>nonzero at
 45/45</strong>. The non-vanishing <code>frobenius_realize_ne_zero</code> demands is empirically
@@ -1407,7 +1407,7 @@ supported everywhere it has been measured — for 9 primes, not ∀ p.</p>
 <code>computations/_deprecated/habiro-coefficients-atomic-fast.witness.json</code>, while
 live per-atom witnesses exist for exactly those five atoms
 (<code>habiro-coefficients-{proton,neutron,deuteron,tritium,helium-3}.witness.json</code>)
-plus a live aggregate at <code>computations/habiro/habiro-coefficients-atomic.witness.json</code>.
+plus a live aggregate at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/habiro/habiro-coefficients-atomic.witness.json"><code>computations/habiro/habiro-coefficients-atomic.witness.json</code></a>.
 The block's <code>.ts</code> carries <code>computation.status: "verified"</code> on that chain.</p>
 <p><strong>And re-pointing is not a free fix</strong> — the deprecated file is <em>deeper</em>, not merely
 older:</p>
@@ -1495,20 +1495,20 @@ instance stays open behind the Habiro-ring infrastructure.</p>
 of 2 / <code>2·Tr(full)</code> is an odd integer" claim is <strong>proton-only and wrong as
 written</strong> — the neutron is uniformly 4 and the composites run 8→128. Corrected
 measurement and the (better) replacement finding — the obstruction is 2-adic at
-every prime except p = 2 — are on <code>qou-iph3</code>.</p>
+every prime except p = 2 — are on <a href="../qou-iph3/"><code>qou-iph3</code></a>.</p>
 <h2>Closed 2026-08-22 — the owner picked a third option, then asked for the gap closed too</h2>
 <p>This bean framed the decision as (a) formalise the instance or (b) accept the
 red. The owner answered <strong>A</strong> and then <strong>D</strong> — where A was neither of those: it
 was <em>reclassify the block</em>, and D was <em>close the real gap in Lean anyway</em>.</p>
 <p><strong>A — <code>def:qou-motivic-galois-instance</code> -> <code>rem:qou-motivic-galois-instance</code></strong>
-(<code>424e8667a0</code>). The Lean-sibling requirement is enforced on <code>definition</code> kind
+(<a href="https://github.com/litlfred/qou/commit/424e8667a0"><code>424e8667a0</code></a>). The Lean-sibling requirement is enforced on <code>definition</code> kind
 only, so demoting to <code>remark</code> with <code>interprets: "def:motivic-galois-character"</code>
 removes the enforcement rather than satisfying it with a stub. That is honest
 in a way (b) was not: the block was never really <em>defining</em> anything — it was
 asserting that a particular instance exists, which is a claim, not a naming.
 Cost, flagged at the time and accepted: the label changes, so its dependents
 had to be retargeted.</p>
-<p><strong>D — the gap itself</strong> (<code>577266d17c</code>, then PR #5502). Added to
+<p><strong>D — the gap itself</strong> (<a href="https://github.com/litlfred/qou/commit/577266d17c"><code>577266d17c</code></a>, then <a href="https://github.com/litlfred/qou/pull/5502">PR #5502</a>). Added to
 <code>MotivicPerpetualObstructionFromTrace.lean</code>, sorry-free:</p>
 <pre><code class="language-lean">theorem not_isUnit_of_image {R} [CommRing R] (phi : R ->+* Int) (x : R)
     (h : ¬ IsUnit (phi x)) : ¬ IsUnit x := fun hx => h (hx.map phi)
@@ -1523,19 +1523,19 @@ them.</p>
 <p><strong>What D did NOT close, stated plainly:</strong> <code>h_collapse</code> remains an explicit
 hypothesis — that the Habiro Frobenius reduces to the <em>same</em> constant at every
 prime. Proving it needs cyclotomic ring theory over Z[zeta_2p] and is tracked
-in <code>qou-lrnd</code>. So this is "conditional-proved", not "premise-established", and
+in <a href="../qou-lrnd/"><code>qou-lrnd</code></a>. So this is "conditional-proved", not "premise-established", and
 the instance this bean asked for still does not exist.</p>
 <p><strong>Correcting one thing this bean got right for the wrong reason.</strong> It says
 repointing the ref is unavailable because <code>…FromTrace.lean</code> has "zero
 <code>instance</code>". True, and the conclusion held — but the deeper problem was one
 directory over: the <em>other</em> motivic block's ref was resolving to a shadowing
 stub with a superseded signature, which is why the corpus simultaneously
-carried "open conjecture" beans (<code>qou-a5dr</code>, <code>qou-ngac</code>) for a theorem proved
+carried "open conjecture" beans (<a href="../qou-a5dr/"><code>qou-a5dr</code></a>, <a href="../qou-ngac/"><code>qou-ngac</code></a>) for a theorem proved
 ten days earlier. Both hazards are the sibling-resolution rule; this bean named
-the deletion half, <code>qou-2u26</code> named the masking half, and the stub was the
+the deletion half, <a href="../qou-2u26/"><code>qou-2u26</code></a> named the masking half, and the stub was the
 third face of it.</p>
-<p><strong>Validate now.</strong> 52 issues / 11 errors on clean <code>main</code> -> 32 / 4 on PR #5502.
-The 4 that remain are unrelated <code>.md</code>-only blocks from <code>52c68267f2</code> that never
+<p><strong>Validate now.</strong> 52 issues / 11 errors on clean <code>main</code> -> 32 / 4 on <a href="https://github.com/litlfred/qou/pull/5502">PR #5502</a>.
+The 4 that remain are unrelated <code>.md</code>-only blocks from <a href="https://github.com/litlfred/qou/commit/52c68267f2"><code>52c68267f2</code></a> that never
 had a <code>.ts</code>.</p>
 <h2>Merge note 2026-08-23 — the two records above disagree, and both are kept</h2>
 <p>They were written on different branches and neither author saw the other.

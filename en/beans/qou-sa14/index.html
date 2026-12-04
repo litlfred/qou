@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T13:19:30Z">2026-09-13 13:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:45Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1283,7 +1283,7 @@ majority of this witness's float paths do not match those keywords". It does
 <strong>not</strong> mean verified-drainable, and two entries in that very bucket are already
 known not to be:</p>
 <ul>
-<li><code>intermediate-knot-detection</code> (350) — bucketed scalar, and <code>qou-jtgk</code>
+<li><code>intermediate-knot-detection</code> (350) — bucketed scalar, and <a href="../qou-jtgk/"><code>qou-jtgk</code></a>
 establishes it needs an upstream <code>hecke_core</code> change (that module exports
 <code>z</code>, <code>h</code>, <code>q0</code> as Python floats and <code>G</code> as a float64 ndarray).</li>
 <li><code>hadron-knot-table</code> (452) — bucketed scalar, excluded on cost: AGENTS.md
@@ -1308,12 +1308,12 @@ each target the way this session's did.</p>
 <tr>
 <td><code>r5-full-canonical-knot-solver</code></td>
 <td align="right">637</td>
-<td>blocked behind a regeneration decision (<code>qou-sogb</code>)</td>
+<td>blocked behind a regeneration decision (<a href="../qou-sogb/"><code>qou-sogb</code></a>)</td>
 </tr>
 <tr>
 <td><code>binding-single-pipeline-comparison</code></td>
 <td align="right">299</td>
-<td>blocked behind a regeneration decision (<code>qou-gjkv</code> / <code>qou-5c64</code>)</td>
+<td>blocked behind a regeneration decision (<a href="../qou-gjkv/"><code>qou-gjkv</code></a> / <a href="../qou-5c64/"><code>qou-5c64</code></a>)</td>
 </tr>
 <tr>
 <td><code>hadron-knot-table</code></td>
@@ -1323,22 +1323,22 @@ each target the way this session's did.</p>
 <tr>
 <td><code>intermediate-knot-detection</code></td>
 <td align="right">350</td>
-<td>needs <code>hecke_core</code> exact (<code>qou-jtgk</code>)</td>
+<td>needs <code>hecke_core</code> exact (<a href="../qou-jtgk/"><code>qou-jtgk</code></a>)</td>
 </tr>
 <tr>
 <td><code>audits/stale-probe-audit</code></td>
 <td align="right">349</td>
-<td>contended tree-measuring witness (<code>qou-v0t8</code>)</td>
+<td>contended tree-measuring witness (<a href="../qou-v0t8/"><code>qou-v0t8</code></a>)</td>
 </tr>
 <tr>
 <td><code>pentagon-rt-torus-knot-higgs</code> +3</td>
 <td align="right">615</td>
-<td>orphans, clean twin exists (<code>qou-baye</code>)</td>
+<td>orphans, clean twin exists (<a href="../qou-baye/"><code>qou-baye</code></a>)</td>
 </tr>
 <tr>
 <td><code>adjacent-vs-full-probe</code> x2 +17</td>
 <td align="right">1205</td>
-<td>double-counted pairs (<code>qou-kcii</code>)</td>
+<td>double-counted pairs (<a href="../qou-kcii/"><code>qou-kcii</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1404,23 +1404,23 @@ deprecated-f64 carve-outs and skips <code>_deprecated/</code>. Run <code>scan()<
 rule: <strong>measure with <code>scan()</code>, never with <code>count_raw_floats</code> over a glob.</strong></p>
 <h2>And my own orphan detector was blind to 17 of 21</h2>
 <p>I wrote a clean-twin test — a baselined dirty entry whose same-stem twin is 0 —
-and it found <strong>4 orphans / 615 fields</strong>. <code>qou-baye</code> had already measured <strong>21 /
+and it found <strong>4 orphans / 615 fields</strong>. <a href="../qou-baye/"><code>qou-baye</code></a> had already measured <strong>21 /
 1,550</strong> by the right instrument: a <strong>source scan</strong> for the stem in a write
 context. My test only fires when the twin happens to be clean; for the other 17
 the twin is dirty too, so it classified them as ordinary double-counting.</p>
 <p>Worth naming because the failure is the one the detector-blindness taxonomy
 keeps recording: <strong>a detector that answers a proxy question and reports the
 answer as if it were the real one.</strong> "Twin is clean" is evidence about the twin;
-"no producer writes this path" is the claim. Reading <code>qou-baye</code> is what caught
+"no producer writes this path" is the claim. Reading <a href="../qou-baye/"><code>qou-baye</code></a> is what caught
 it, not the code.</p>
-<p><code>qou-kcii</code>'s 19 groups / 1,205 redundant fields reproduce exactly.</p>
+<p><a href="../qou-kcii/"><code>qou-kcii</code></a>'s 19 groups / 1,205 redundant fields reproduce exactly.</p>
 <h2>Queue after exclusions — the top is nearly all accounted for</h2>
 <p>Ranks 1-6, 9, 10 and 14 of the on-disk top-14 are excluded (regeneration-blocked,
 contended, orphan, owner-call, or mine-in-progress). The first genuinely
 screenable entries are <strong>#7 <code>all-nuclides-sdp-admissibility</code> (336)</strong> and <strong>#8
 <code>deltalambda/he4-binding-k-stage2</code> (316)</strong>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8388">#8388</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

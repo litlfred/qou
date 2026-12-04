@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T08:33:29Z">2026-09-05 08:33 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T16:40:00Z">2026-11-21 16:40 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-09-05 while doing attribution for <code>qou-t0wm</code> on PR #6772 — running
+<p>Found 2026-09-05 while doing attribution for <a href="../qou-t0wm/"><code>qou-t0wm</code></a> on <a href="https://github.com/litlfred/qou/pull/6772">PR #6772</a> — running
 a producer unmodified first, to separate its own drift from my change.</p>
 <h2>The measurement</h2>
 <p><code>computations/compute_atom_chi_rust.py 3He</code>, eight consecutive runs, same
@@ -1261,14 +1261,14 @@ contrasts it with <code>--f64</code>: <em>"MPFR (default) … at 50 dps (canonic
 <code>--f64</code> is the preview tier only (owner ruling 2026-06-09: no f64 on the
 canonical path)"</em>.</p>
 <h2>The corpus already has a checker, and it does not reach here</h2>
-<p><code>computations/witness-reproducibility-check.witness.json</code> does precisely this
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-reproducibility-check.witness.json"><code>computations/witness-reproducibility-check.witness.json</code></a> does precisely this
 test — snapshot, re-run, compare — and its word for the failure is <strong>drift</strong>.
 It currently reports <code>{"pass": 5, "drift": 4, "skip": 2}</code>.</p>
 <p>But its scope is <strong>11 scripts</strong>: ten <code>build_*_chain.py</code> plus one audit. It does
 not cover <code>compute_atom_chi_rust.py</code>, or any producer outside that set. So the
 class is known and this instance is not — the gap is coverage, roughly 11 of
 ~3000 producers.</p>
-<p>Distinct from <code>qou-coyy</code>, which is about that same checker reporting
+<p>Distinct from <a href="../qou-coyy/"><code>qou-coyy</code></a>, which is about that same checker reporting
 <code>allPassed: true</code> over its own four recorded drift failures. That is a
 reporting defect; this is a coverage gap plus a new instance.</p>
 <h2>What would close this</h2>
@@ -1347,7 +1347,7 @@ Establishing that costs 21 minutes per sample and has not been spent.</p>
 reproducibility checker) gets more valuable, not less — the affected set is at
 least two producers' worth of output, and the checker's eleven-script scope
 still reaches neither.</p>
-<h2>Extension from qou-wdij (PR #6864) — 3H wobbles too, and the trace does not</h2>
+<h2>Extension from <a href="../qou-wdij/">qou-wdij</a> (<a href="https://github.com/litlfred/qou/pull/6864">PR #6864</a>) — 3H wobbles too, and the trace does not</h2>
 <p>Re-measured the SAME kernel function through a DIFFERENT entry path
 (<code>chi_general_word.chi_all_lambda_general</code> -> <code>pyhecke_native.chi_lambda_all_partitions_mpfr</code>,
 i.e. not via <code>compute_atom_chi_rust</code>), 8 runs each, sha256 over the 50-digit chi
@@ -1370,27 +1370,27 @@ y_lambda-weighted trace <strong>does not move at all</strong>. That sharpens thi
 into a measured zero at the observable level — while leaving the attribution
 damage exactly as stated, since it is the per-chi strings a witness diff compares.</p>
 <p>Standing checks now live in
-<code>computations/probes/nonmonotone_atom_trace_kernel_route_probe.py</code> (19/19):
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nonmonotone_atom_trace_kernel_route_probe.py"><code>computations/probes/nonmonotone_atom_trace_kernel_route_probe.py</code></a> (19/19):
 the wobble stays ~1 ulp, and it does not reach tr_M. Deliberately NOT a
 fingerprint-count assertion — the wobble is stochastic (2 in 8 vs 4 in 8), so
 asserting 'unstable' would itself be flaky.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8269)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8269">PR #8269</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code>), PR: <code>litlfred/qou#8269</code></li>
+<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<a href="https://github.com/litlfred/qou/commit/7a961cf268c0cf36c3f70fd39f92645c16c9a30a"><code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8269"><code>litlfred/qou#8269</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ChiRustNondeterminismOverrideBlindnessChiCacheStalenessQmpDigitCapAndMagnusFarCommutativity.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/chi_rust_nondeterminism_override_blindness_chi_cache_staleness_qmp_digit_cap_and_magnus_far_commutativity_probe.py</code> -> <code>computations/probes/chi-rust-nondeterminism-override-blindness-chi-cache-staleness-qmp-digit-cap-and-magnus-far-commutativity.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e7b85e53d7a8855337daf870617a2e9a6b0acc11</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8269, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "beans(qou-07ts): 4He wobbles too — the 'unmeasured' caveat resolves the wrong way"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8269">#8269</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-05: "beans(<a href="./">qou-07ts</a>): 4He wobbles too — the 'unmeasured' caveat resolves the wrong way"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise (determinism of the Rust kernel).</p>
-<p><strong>Re-measured 2026-11-21, pyhecke_native built from tools/pyhecke-native at main <code>2ae54ab40</code>:</strong> <code>compute_atom_chi_rust.py 3He</code>, 10 consecutive runs, sha256 over <code>data.atom</code> + <code>data.free</code> with the volatile <code>compute_time_sec</code> masked: <strong>1 distinct output in 10, equal to the committed witness</strong> (<code>df49ce523c7fe59e</code>). Note an unmasked hash changes every run, through <code>compute_time_sec</code> alone. T and 4He: see the next note.</p>
-<h2>2026-11-21 (later) — T wobbles today; fixed with guard digits in PR #8849</h2>
-<p>Same masked fingerprint, 10 runs each on main <code>2ae54ab40</code>: <strong>3He 1 output</strong> (equal to the committed one), <strong>T 2 outputs (5/5), neither equal to the committed one</strong>. The diffs are one unit in the 50th digit of single partitions, e.g. <code>/atom/by_partition[10]</code>: <code>...401691</code> vs <code>...401690</code>. 4He was not finished (the run timed out at 30 min).</p>
-<p>Cause: <code>compute_atom_chi</code> ran the MPFR kernel at exactly <code>dps = 50</code> and printed at 50, with no guard digits. Fix (commit dc60cf674, PR #8849): the kernel now runs at <code>max(dps+20, COMPUTE_DPS) = 70</code>, which the witness's <code>precisionMetadata</code> already declared, and prints at 50. After the fix, D, T and 3He each give <strong>1 output in 10 runs</strong>. The refreshed witnesses moved only in the last 1–2 digits (max rel 4.4e-49). Close on merge. 4He's witness still needs one guarded re-run (about 21 min).</p>
-<h2>2026-11-21 — PR #8849 merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p><strong>Completed:</strong> the fix landed on main with PR #8849 (merged 2026-11-21).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise (determinism of the Rust kernel).</p>
+<p><strong>Re-measured 2026-11-21, pyhecke_native built from tools/pyhecke-native at main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a>:</strong> <code>compute_atom_chi_rust.py 3He</code>, 10 consecutive runs, sha256 over <code>data.atom</code> + <code>data.free</code> with the volatile <code>compute_time_sec</code> masked: <strong>1 distinct output in 10, equal to the committed witness</strong> (<a href="https://github.com/litlfred/qou/commit/df49ce523c7fe59e"><code>df49ce523c7fe59e</code></a>). Note an unmasked hash changes every run, through <code>compute_time_sec</code> alone. T and 4He: see the next note.</p>
+<h2>2026-11-21 (later) — T wobbles today; fixed with guard digits in <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a></h2>
+<p>Same masked fingerprint, 10 runs each on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a>: <strong>3He 1 output</strong> (equal to the committed one), <strong>T 2 outputs (5/5), neither equal to the committed one</strong>. The diffs are one unit in the 50th digit of single partitions, e.g. <code>/atom/by_partition[10]</code>: <code>...401691</code> vs <code>...401690</code>. 4He was not finished (the run timed out at 30 min).</p>
+<p>Cause: <code>compute_atom_chi</code> ran the MPFR kernel at exactly <code>dps = 50</code> and printed at 50, with no guard digits. Fix (commit dc60cf674, <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a>): the kernel now runs at <code>max(dps+20, COMPUTE_DPS) = 70</code>, which the witness's <code>precisionMetadata</code> already declared, and prints at 50. After the fix, D, T and 3He each give <strong>1 output in 10 runs</strong>. The refreshed witnesses moved only in the last 1–2 digits (max rel 4.4e-49). Close on merge. 4He's witness still needs one guarded re-run (about 21 min).</p>
+<h2>2026-11-21 — <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p><strong>Completed:</strong> the fix landed on main with <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> (merged 2026-11-21).</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T08:24:15Z">2026-09-04 08:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:19:20Z">2026-11-29 10:19 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The gap, measured</h2>
-<p>The 2026-08-22 muon-anchor re-pin (<code>fca08de7d2</code>, owner ruling: A → CODATA
-2022) is drained under <code>qou-3f7a</code> through two gates. <strong>Both key on a q₀
+<p>The 2026-08-22 muon-anchor re-pin (<a href="https://github.com/litlfred/qou/commit/fca08de7d2"><code>fca08de7d2</code></a>, owner ruling: A → CODATA
+2022) is drained under <a href="../qou-3f7a/"><code>qou-3f7a</code></a> through two gates. <strong>Both key on a q₀
 literal or stamp being PRESENT in the witness:</strong></p>
 <ul>
 <li>the <strong>anchor-flip</strong> gate reads the <code>q0Anchor</code> / <code>q0Value</code> pair;</li>
@@ -1303,7 +1303,7 @@ cone — and <strong>both record a green a fresh run does not reproduce</strong>
 assertion failing under D is what AGENTS.md and
 <code>QOU.QBeta.decayLadder_zC_threeRow_ne_zero</code> predict — the ladder must be
 <strong>re-derived</strong> under D and a z-substitution is not a valid move. The finding
-is a <strong>stale green</strong>, and its remedy is the <code>qou-cds1</code> re-derivation.
+is a <strong>stale green</strong>, and its remedy is the <a href="../qou-cds1/"><code>qou-cds1</code></a> re-derivation.
 <strong>Refreshing these two would commit a red.</strong></li>
 <li><strong><code>fvk-selection</code> is not asserted mis-stamped by intent.</strong> It stamps
 <code>q0Anchor: independent</code> with reason <em>"no q0-dependent field in this
@@ -1331,13 +1331,13 @@ to consume the value by re-running it.</li>
 <li>Whether <code>fvk-selection</code>'s <code>independent</code> declaration or its q₀ sensitivity is
 the wrong one.</li>
 <li>Whether the three anchor-class witnesses should be refreshed now or wait for
-the <code>qou-3f7a</code> tranche — <strong>not</strong> taken here, because that tranche is another
+the <a href="../qou-3f7a/"><code>qou-3f7a</code></a> tranche — <strong>not</strong> taken here, because that tranche is another
 session's live work.</li>
 <li>Whether the gate should be extended to key on <em>producer dataflow</em> rather than
 on a literal's presence. That is the general fix and it is larger than this
 bean.</li>
 </ul>
-<p>Found while closing a loose end in PR #6606 (<code>qou-99qc</code>), where I had written
+<p>Found while closing a loose end in <a href="https://github.com/litlfred/qou/pull/6606">PR #6606</a> (<a href="../qou-99qc/"><code>qou-99qc</code></a>), where I had written
 <em>"it is upstream; I do not assert which upstream."</em> It was measurable.</p>
 <hr>
 <h2><code>fvk-selection</code> RESOLVED (same PR) — the declaration was false, and the obvious fix traded one red for another</h2>
@@ -1409,19 +1409,19 @@ audit can check rather than take on trust.</p>
 witness's own provenance self-stamp) rather than <code>derived_50_digit.q</code> (what
 <code>_q0_value_for_anchor</code> reads), and that AGENTS.md's drain table shows those two
 disagreeing — <code>derived_50_digit.q</code> at C, <code>q0Value</code> stale at <strong>A</strong>. <strong>Measured:
-they are identical today</strong>, both at C. <code>48c84692679</code> (2026-08-29, <em>"repair two
+they are identical today</strong>, both at C. <a href="https://github.com/litlfred/qou/commit/48c84692679"><code>48c84692679</code></a> (2026-08-29, <em>"repair two
 anchor/value pairs the merge split across sides"</em>) fixed it. So AGENTS.md's
 table describing <code>q0Value</code> as stale is itself out of date, and the story here is
 the plain one: <code>q0Value</code> moved A → C and <code>fvk</code>'s numbers moved with it.</p>
 <h3>Effect on this bean's own numbers</h3>
 <pre><code>AT RISK  5 -> 4        visible to a q0 gate  51 -> 52
 </code></pre>
-<p>The remaining four are left alone deliberately: two are the <code>qou-cds1</code> stale
+<p>The remaining four are left alone deliberately: two are the <a href="../qou-cds1/"><code>qou-cds1</code></a> stale
 greens (refreshing commits a red), and the anchor-class two sit in the
-<code>qou-3f7a</code> tranche, which is another session's live work.</p>
+<a href="../qou-3f7a/"><code>qou-3f7a</code></a> tranche, which is another session's live work.</p>
 <hr>
 <h2>The convention-class diagnosis is an IDENTITY, not an inference (2026-09-04)</h2>
-<p>Prompted by #6605's careful note that they had recorded my "a fresh run returns
+<p>Prompted by <a href="https://github.com/litlfred/qou/issues/6605">#6605</a>'s careful note that they had recorded my "a fresh run returns
 <code>false</code>" half <em>as reported, not as measured</em>. It does not need to be taken on
 report — <strong>the two witnesses on disk settle it between them</strong>, with no re-run.</p>
 <p>The changed slot <code>A_q_symbolic[3]</code> / <code>A_vector_symbolic[3]</code> is literally <code>z²</code>:</p>
@@ -1464,7 +1464,7 @@ is <code>constraint_residues_at_q0/L2</code>, <code>6.845644678724866e-14 → 3.
 <h2>🛑 RETRACTION of my own "AGENTS.md's table is out of date" (2026-09-04, same session)</h2>
 <p>The section <em>"A prediction of mine that was wrong, recorded"</em> above closes with:</p>
 <blockquote>
-<p>"<strong>Measured: they are identical today</strong>, both at C. <code>48c84692679</code> (2026-08-29
+<p>"<strong>Measured: they are identical today</strong>, both at C. <a href="https://github.com/litlfred/qou/commit/48c84692679"><code>48c84692679</code></a> (2026-08-29
 …) fixed it. So AGENTS.md's table describing <code>q0Value</code> as stale is itself out
 of date."</p>
 </blockquote>
@@ -1495,19 +1495,19 @@ downstream of it moves: <code>derived_50_digit.q</code> and <code>q0Value</code>
 <code>fvk_selection_probe</code> reads <code>q0Value</code>, and its numbers moved because that field
 went A → C. Every figure in commit 3 is unaffected.</p>
 <p><strong>Contamination — three places, checked rather than assumed.</strong> The claim reached
-(a) this bean, corrected here; (b) the PR body of #6606, corrected there; and
-(c) the commit message of <code>7296c96e59d</code>, which cannot be corrected in place and
+(a) this bean, corrected here; (b) the PR body of <a href="https://github.com/litlfred/qou/issues/6606">#6606</a>, corrected there; and
+(c) the commit message of <a href="https://github.com/litlfred/qou/commit/7296c96e59d"><code>7296c96e59d</code></a>, which cannot be corrected in place and
 is left standing with this retraction as its counterpart — rewriting a pushed
 commit to tidy a message is worse than an additive correction. The coordination
-comments on #6605 and #6595 do <strong>not</strong> carry it; I checked both rather than
+comments on <a href="https://github.com/litlfred/qou/issues/6605">#6605</a> and <a href="https://github.com/litlfred/qou/issues/6595">#6595</a> do <strong>not</strong> carry it; I checked both rather than
 assuming.</p>
 <hr>
-<h2>The class is now GATED, not just reported (2026-09-04, after #6606 merged)</h2>
+<h2>The class is now GATED, not just reported (2026-09-04, after <a href="https://github.com/litlfred/qou/issues/6606">#6606</a> merged)</h2>
 <p>The deferred item <em>"whether the gate should be extended to key on producer
 dataflow rather than on a literal's presence"</em> is done, as a <strong>ratchet on this
 audit</strong> rather than a change to either live q₀ gate — zero blast radius on the
-<code>qou-3f7a</code> / <code>qou-cds1</code> drains, which is why it took this shape.</p>
-<p><code>--strict</code> gates against <code>computations/audits/q0-dataflow-unstamped-baseline.json</code>.
+<a href="../qou-3f7a/"><code>qou-3f7a</code></a> / <a href="../qou-cds1/"><code>qou-cds1</code></a> drains, which is why it took this shape.</p>
+<p><code>--strict</code> gates against <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-dataflow-unstamped-baseline.json"><code>computations/audits/q0-dataflow-unstamped-baseline.json</code></a>.
 <strong>Drains only</strong>: <code>--write-baseline</code> REFUSES to add an entry and says why.</p>
 <h3>The design flaw caught before building, not after</h3>
 <p>Gating on the <strong>AT-RISK</strong> set — the obvious move — <strong>catches nothing new.</strong>
@@ -1525,7 +1525,7 @@ existing gate</em>: anchor-flip reads <code>q0Anchor</code>/<code>q0Value</code>
 literals. <strong>Baseline at introduction: 13</strong> (3 at-risk + 10 <code>newer</code>).</p>
 <h3>Verified to actually fire</h3>
 <p>A gate that cannot fail is documentation — this repo lost weeks to
-<code>precision-gates.sh</code> being prose nobody invoked (<code>qou-mnrd</code>, <code>qou-82ur</code>):</p>
+<code>precision-gates.sh</code> being prose nobody invoked (<a href="../qou-mnrd/"><code>qou-mnrd</code></a>, <a href="../qou-82ur/"><code>qou-82ur</code></a>):</p>
 <table>
 <thead>
 <tr>
@@ -1556,7 +1556,7 @@ literals. <strong>Baseline at introduction: 13</strong> (3 at-risk + 10 <code>ne
 <ol>
 <li><strong>This audit's witness must not be committed from a feature branch.</strong>
 <code>precision-gates.sh</code> lists it under <em>"TREE-MEASURING AUDIT WITNESSES MOVED —
-DO NOT COMMIT THESE"</em> (<code>qou-v0t8</code>): it counts things about the tree, so it
+DO NOT COMMIT THESE"</em> (<a href="../qou-v0t8/"><code>qou-v0t8</code></a>): it counts things about the tree, so it
 moves whenever main moves, and committing it either walks a drain-only
 ratchet backwards or acquires a recurring conflict. Only the <code>.py</code> and the
 baseline are committed here. The baseline is a <em>different</em> kind of artifact —
@@ -1565,7 +1565,7 @@ committed.</li>
 <li><strong>A new RED (<code>float64-padding ratchet</code>) is NOT mine.</strong> It appeared between
 two gate runs, but attribution was settled by running the padding audit
 directly: every hit is on <code>qbeta-markov-trace-norm-probe.witness.json</code> —
-one of the two convention-class witnesses belonging to <code>qou-cds1</code> — and
+one of the two convention-class witnesses belonging to <a href="../qou-cds1/"><code>qou-cds1</code></a> — and
 <strong>zero</strong> on any file of mine. The RED line differed only because main
 advanced ~130 commits between runs. <strong>A comparison against a run on a
 different base is not attribution.</strong></li>
@@ -1583,7 +1583,7 @@ own work is unstaged and indistinguishable by status from the collateral.</p>
 (was 4) — a sibling drained one in the interval. Re-measure rather than quoting
 these; the audit prints them every run.</p>
 <hr>
-<h2>First drain: <code>qbeta-ladder-convention-fee</code> stamped (2026-09-04, after #6635)</h2>
+<h2>First drain: <code>qbeta-ladder-convention-fee</code> stamped (2026-09-04, after <a href="https://github.com/litlfred/qou/issues/6635">#6635</a>)</h2>
 <p>The ratchet's whole point is that it drains, so: <strong>13 → 12</strong>.</p>
 <p>The confirmed member of this class is now stamped. Its producer reads <strong>both</strong>
 pins — the proton pin via <code>Q_50_DIGIT_STR</code>, and the muon pin straight out of
@@ -1593,14 +1593,14 @@ leg against its canonical pin</strong> rather than take the claim on trust.</p>
 <h3>Why this one and not the other twelve</h3>
 <p>Stamping requires <strong>re-running</strong> the producer, which regenerates its witness —
 so a drain is only clean when the re-run moves <em>nothing but the stamp</em>. That is
-true here and only here, because #6606 already refreshed this witness's values
+true here and only here, because <a href="https://github.com/litlfred/qou/issues/6606">#6606</a> already refreshed this witness's values
 this morning:</p>
 <ul>
 <li>the <strong>two convention-class</strong> entries (<code>qbeta-symbolic-tbeta-min-l2</code>,
 <code>qbeta-markov-trace-norm-probe</code>) would commit a <strong>red</strong> — they are
-<code>qou-cds1</code>'s, pending the C→D re-derivation;</li>
+<a href="../qou-cds1/"><code>qou-cds1</code></a>'s, pending the C→D re-derivation;</li>
 <li>the <strong>anchor-class</strong> entries would commit the 2026-08-22 anchor drift, which
-is <code>qou-3f7a</code>'s tranche.</li>
+is <a href="../qou-3f7a/"><code>qou-3f7a</code></a>'s tranche.</li>
 </ul>
 <p>Reaching into either would be taking a sibling's work, so the remaining twelve
 stay baselined until their own tranches run.</p>
@@ -1646,12 +1646,12 @@ this bean's earlier sections (COMPARISON 6, ANCHOR_MISSING 1602) because main
 advanced ~150 commits in between, so <strong>quoting them would have looked like my
 change did far more than it did.</strong> Measure the delta; never diff an absolute
 against a figure recorded on a different base.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-29 — fix in PR #10299 (Stability drain)</h2>
+<h2>2026-11-29 — fix in <a href="https://github.com/litlfred/qou/pull/10299">PR #10299</a> (Stability drain)</h2>
 <p><a href="https://github.com/litlfred/qou/pull/10299">https://github.com/litlfred/qou/pull/10299</a></p>
-<h2>2026-11-29 — merged in PR #10299</h2>
+<h2>2026-11-29 — merged in <a href="https://github.com/litlfred/qou/pull/10299">PR #10299</a></h2>
 
 
 </section>

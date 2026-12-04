@@ -1227,7 +1227,7 @@ an untracked file and it is not stashed; it is simply gone from the tree, and
 <code>git status</code> afterwards is clean, which is what makes it invisible.</p>
 <h2>What it cost here</h2>
 <p>Two bean files, both written and pushed on <code>claude/bring-surface-categorical-trace-wtrwtb</code>
-at <code>9b8409bf2a9</code>, never merged, then erased from the worktree by a restart:</p>
+at <a href="https://github.com/litlfred/qou/commit/9b8409bf2a9"><code>9b8409bf2a9</code></a>, never merged, then erased from the worktree by a restart:</p>
 <table>
 <thead>
 <tr>
@@ -1238,26 +1238,26 @@ at <code>9b8409bf2a9</code>, never merged, then erased from the worktree by a re
 </thead>
 <tbody>
 <tr>
-<td><code>qou-jr5r</code></td>
+<td><a href="../qou-jr5r/"><code>qou-jr5r</code></a></td>
 <td>3495 bytes, <code>status: todo</code></td>
 <td>should be 7159 bytes, <code>scrapped</code></td>
 </tr>
 <tr>
-<td><code>qou-s3zd</code></td>
+<td><a href="../qou-s3zd/"><code>qou-s3zd</code></a></td>
 <td><strong>absent</strong></td>
 <td>created, later <code>completed</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>qou-jr5r</code> is the one that bites: main carried my FALSE finding as an open,
+<p><a href="../qou-jr5r/"><code>qou-jr5r</code></a> is the one that bites: main carried my FALSE finding as an open,
 high-priority item, with the retraction stranded on an unmerged branch. A
 sibling reading main would have found a live bug report for a defect that does
-not exist. (It had already cost a wrong comment on PR #6162, corrected there.)</p>
+not exist. (It had already cost a wrong comment on <a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a>, corrected there.)</p>
 <h2>The second-order failure, which is the real lesson</h2>
 <p>The next commit was <code>git add -A &#x26;&#x26; git commit</code> on the new branch. It landed
 <strong>two files</strong> — the ledger and the audit JSON — and no <code>.beans/</code> at all,
 because there was nothing left to stage. <code>git add -A</code> cannot re-add a file the
-checkout removed. So the merged PR #6177 cites <code>qou-s3zd</code> in its commit message
+checkout removed. So the merged <a href="https://github.com/litlfred/qou/pull/6177">PR #6177</a> cites <a href="../qou-s3zd/"><code>qou-s3zd</code></a> in its commit message
 and body while that bean exists nowhere on main, and my own <code>beans update qou-s3zd --status completed</code> earlier in that same command chain wrote a body
 that was never committed and had to be reconstructed by hand.</p>
 <p><strong><code>git add -A</code> looks like a safety net and is not one.</strong> It stages what is in
@@ -1278,7 +1278,7 @@ onto the new branch immediately after. Recovery here was
 rewriting the <code>completed</code> body that was never committed anywhere.</p>
 <p>Worth considering as a guard: warn when <code>checkout -B</code>/<code>switch -C</code> would drop
 <code>.beans/</code> files present on the outgoing branch and absent from the target —
-same family as <code>scripts/precommit-ledger-shrink-warn.sh</code>, and the same
+same family as <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-ledger-shrink-warn.sh"><code>scripts/precommit-ledger-shrink-warn.sh</code></a>, and the same
 underlying hazard (an agent-authored record with no producer, silently lost).</p>
 <h2>Recovered 2026-09-06 from a duplicate-ID file (<code>qou-keu7--trap-checkout-b-from-originmain-silently-discard.md</code>, no front matter; merged here and deleted)</h2>
 <h2>Guarded 2026-09-04 — the detection is now a hook, not a paragraph</h2>
@@ -1299,7 +1299,7 @@ practice: this session alone created five branches that way. A branch created
 with <strong>no</strong> explicit base cannot lose anything and is ignored.</p>
 <p><strong>It reports ADDED and MODIFIED separately.</strong> An added bean <em>vanishes</em>; a
 modified one silently <em>reverts to the base's version</em>, which is the subtler half
-and is exactly what happened to <code>qou-jr5r</code> — main kept the stale <code>todo</code> body
+and is exactly what happened to <a href="../qou-jr5r/"><code>qou-jr5r</code></a> — main kept the stale <code>todo</code> body
 while the retraction sat unmerged. A guard that only counted deletions would
 have missed it.</p>
 <h3>Verified four ways</h3>

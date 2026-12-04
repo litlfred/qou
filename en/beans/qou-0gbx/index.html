@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:50:02Z">2026-09-05 07:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:20Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1230,7 +1230,7 @@ current error, mathematical accuracy is more important. Is there a closed form?"
 <p>and <code>(1 + ℏ_q³)</code> is the first two terms of <code>1/(1 - ℏ_q³)</code>. There is a closed form
 for the resummation, and it does not help.</p>
 <h2>🛑 Most of this was already in the corpus — cite the predecessor, not me</h2>
-<p><code>computations/probes/flavor_split_geometric_closure_probe.py</code> asked the same
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/flavor_split_geometric_closure_probe.py"><code>computations/probes/flavor_split_geometric_closure_probe.py</code></a> asked the same
 question and got most of the answer: <code>(1+ℏ³)</code> and <code>1/(1−ℏ³)</code> differ only at
 <code>O(ℏ⁶)</code>; neither reaches CODATA; <code>(1+ℏ³)</code> supplies <strong>76.07 %</strong> of the needed
 correction; the exact demanded coefficient is <code>(C_true−1)/ℏ³ = 1.31459</code>, which is
@@ -1242,7 +1242,7 @@ here.</strong> What this bean adds is (i) the tail-vs-gap ratio <code>K = 323</c
 (iii) the Lean statement. The open question below is the predecessor's, restated
 with a formal bound attached.</p>
 <h2>What was measured</h2>
-<p><code>computations/qbeta/qbeta_flavour_split_series_probe.py</code> (all assertions pass,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_flavour_split_series_probe.py"><code>computations/qbeta/qbeta_flavour_split_series_probe.py</code></a> (all assertions pass,
 float64-guard clean), with <code>x = ℏ_q³ = 9.7266e-4</code>:</p>
 <table>
 <thead>
@@ -1291,7 +1291,7 @@ enters only as the hypothesis <code>K > 1</code>.</p>
 <h2>What is actually open — the reason this bean exists</h2>
 <p>The numbers above justify the TRUNCATION. They do not justify the FACTOR.</p>
 <p><code>(1 + ℏ_q³)</code> is <em>labelled</em> a 3-loop substrate-Planck correction
-(<code>docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md</code>,
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md"><code>docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md</code></a>,
 Parts B and C) and <strong>nothing derives it</strong>. Reading two terms as the head of a
 geometric series and summing them is the clean-formula move the anti-fit
 discipline exists to catch — which is why this bean records the resummation as
@@ -1309,7 +1309,7 @@ the probe, the Lean file, and the citation of the predecessor probe. Returned to
 <code>todo</code> rather than left <code>in-progress</code> so a sibling is not blocked — nobody is
 working the derivation.</p>
 <ul>
-<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<code>cfc03c4131df1ea758c17554768f2274e708f38b</code>, Commit 1 <code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
+<li><strong>Round 56 Progress (<code>2026-11-16T21:20:58Z</code>)</strong>: Opened <a href="https://github.com/litlfred/qou/pull/8207"><code>litlfred/qou#8207</code></a> (<a href="https://github.com/litlfred/qou/commit/cfc03c4131df1ea758c17554768f2274e708f38b"><code>cfc03c4131df1ea758c17554768f2274e708f38b</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd"><code>0a9d3f269d6c23f614dc40aac55d5f0a7b2baafd</code></a>). Keeping bean at <code>status: in-progress</code> pending owner review.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

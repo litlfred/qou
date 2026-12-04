@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-08 while triaging <code>qou-efcv</code> (PR #4822 follow-on). <strong>Not a prose
+<p>Found 2026-08-08 while triaging <a href="../qou-efcv/"><code>qou-efcv</code></a> (<a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a> follow-on). <strong>Not a prose
 defect — a live compute-wiring one</strong>, and it survives every existing guard.</p>
 <h2>The chain</h2>
 <p><code>canonical_mass_table_extended.py::lookup_nucleon_mass_borromean</code> (lines
@@ -1244,7 +1244,7 @@ not: it is 27 MeV/nucleon (+2.89 %) high, under a <code>CANONICAL_TRACE</code> l
 through the facade — carries <code>m_p = 938.272089</code>. Two committed production
 mass tables disagree on m_p by 2.89 %.</p>
 <h2>Why no guard sees it</h2>
-<p>A fourth surface, beyond the three PR #4822 mapped:</p>
+<p>A fourth surface, beyond the three <a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a> mapped:</p>
 <table>
 <thead>
 <tr>
@@ -1283,17 +1283,17 @@ latter it must not be <code>prediction_method=CANONICAL_TRACE</code>, and the la
 must say which form it is.</li>
 <li>Re-emit the affected witnesses (<code>canonical-mass-table-extended</code>,
 <code>low-isotope-mass-table</code>, anything projecting them). <strong>Blocked in the
-PR #4822/#4826 sandbox: <code>mpmath</code> is not installed</strong>, so this was not
+<a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a>/#4826 sandbox: <code>mpmath</code> is not installed</strong>, so this was not
 attempted rather than half-done.</li>
 <li>Consider a witness-level guard — the surface no existing audit covers:
 flag any witness whose numeric fields sit within tolerance of a known
 deprecated magnitude (965.38 / 966.71 / 966 / 406) while claiming a
 canonical <code>prediction_method</code>. That closes the class, not the instance.</li>
 </ol>
-<p>Docstring pointers to this were added in PR #4826
+<p>Docstring pointers to this were added in <a href="https://github.com/litlfred/qou/pull/4826">PR #4826</a>
 (<code>m_p_borromean_verification_50dps.py</code>, <code>m_qclt_approx.py</code>) so a reader hits
 the warning at either end of the chain; the wiring itself is untouched.</p>
-<h2>2026-08-08 — CODE FIXED and verified; WITNESSES STILL STALE (PR #4833)</h2>
+<h2>2026-08-08 — CODE FIXED and verified; WITNESSES STILL STALE (<a href="https://github.com/litlfred/qou/pull/4833">PR #4833</a>)</h2>
 <p><code>lookup_nucleon_mass_borromean</code> → <code>lookup_nucleon_mass_canonical</code>, now calling
 <code>canonical_mass.nucleon_mass_mev()</code>. The old name is kept as an alias so an
 older call site is visible at review rather than silently resurrecting the
@@ -1333,7 +1333,7 @@ the prediction sat 2.89 % off — so it now comes from <code>codata_constants</c
 independently states for the canonical route — they were not fed in, so the
 agreement is a real cross-check, not a restatement. Composite rows return
 <code>(None, None)</code>; the binding-energy path is untouched.</p>
-<p>Locked by <code>computations/canonical_mass_table_nucleon_rows_test.py</code> (5/5), which
+<p>Locked by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass_table_nucleon_rows_test.py"><code>computations/canonical_mass_table_nucleon_rows_test.py</code></a> (5/5), which
 asserts both the ppb bound and the explicit absence of the two deprecated
 magnitudes, so a regression names itself.</p>
 <h3>⚠ Still open — the data</h3>
@@ -1421,7 +1421,7 @@ factor does not improve <em>this channel</em> as a multiplier on the canonical v
 It is <strong>not</strong> a structural exclusion of θ/(8ℏ_q²) — no invariant forbids the
 quantity and its derivation is untouched. What is refuted is the +2.89 % →
 −819 ppm <em>closure claim</em>, which rested on the wrong baseline.</p>
-<p><strong>Follow-up:</strong> <code>docs/audits/2026-05-28-spectral-phase-correction-derived.md</code>
+<p><strong>Follow-up:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-28-spectral-phase-correction-derived.md"><code>docs/audits/2026-05-28-spectral-phase-correction-derived.md</code></a>
 needs re-reading against a canonical baseline; any downstream citation of the
 "~35× closure" is suspect.</p>
 <h3>Deliberately NOT regenerated</h3>
@@ -1434,7 +1434,7 @@ framing. Needs re-scoping first, not a re-run.</li>
 studying the deprecated route is guardrail §3 permitted and correct here.</li>
 </ul>
 <h2>2026-08-09 — correction: the spectral audit's result was NOT invalidated</h2>
-<p>I over-claimed above and in PR #4839. Re-read of
+<p>I over-claimed above and in <a href="https://github.com/litlfred/qou/pull/4839">PR #4839</a>. Re-read of
 <a href="../docs/audits/2026-05-28-spectral-phase-correction-derived.md"><code>2026-05-28-spectral-phase-correction-derived.md</code></a>
 against a canonical baseline, with the arithmetic re-verified at 30 dps:</p>
 <ul>
@@ -1447,7 +1447,7 @@ claimed to correct the canonical route.</li>
 −2.888 %). The narrow true statement is <em>do not compose this factor with the
 canonical absolute mass</em> — not "the closure claim is refuted".</li>
 <li>"Every downstream citation is suspect" was also wrong: the sweep found
-<strong>one</strong> consumer, <code>m_qclt_approx.py</code>, already handled in #4839.
+<strong>one</strong> consumer, <code>m_qclt_approx.py</code>, already handled in <a href="https://github.com/litlfred/qou/issues/4839">#4839</a>.
 <code>vol_density_borromean_spectral</code> has no callers; <code>e0_lambda_composite.py</code>
 only names the function in prose.</li>
 </ul>
@@ -1456,7 +1456,7 @@ that channel); the over-reach was in the PR summary and in this bean, and the
 audit now carries a dated §"Re-read against a canonical baseline".</p>
 <hr>
 <h2>CLOSED 2026-09-08 — the whole chain is canonical on <code>main</code>, and BOTH deferred items have since been closed by others</h2>
-<p>Verified on <code>main</code> <code>29126ed0ed6</code>, at every hop this bean traced.</p>
+<p>Verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/29126ed0ed6"><code>29126ed0ed6</code></a>, at every hop this bean traced.</p>
 <h3>The core defect: fixed at the producer, not papered over</h3>
 <p><code>canonical_mass_table_extended.py::lookup_nucleon_mass_borromean</code> no longer
 reads a witness. It calls the facade:</p>
@@ -1505,7 +1505,7 @@ production mass tables is gone.</p>
 overwrites the 7-atom extended witness … Worth fixing separately"</em>) is fixed
 and carries its own bean: <code>low_isotope_mass_table.py:104-106</code> —
 <em>"Invoke canonical_mass_table_extended.py end-to-end, at FULL coverage.
-Deliberately does <strong>not</strong> pass <code>--atoms</code> (bean <code>qou-xwet</code>)."</em> Corroborated by
+Deliberately does <strong>not</strong> pass <code>--atoms</code> (bean <a href="../qou-xwet/"><code>qou-xwet</code></a>)."</em> Corroborated by
 the artifact: the committed extended witness holds <strong>9 rows</strong>, not a
 truncated 5.</li>
 <li><strong><code>multi-layer-gap-decomposition</code></strong> (<em>"Needs re-scoping first, not a re-run"</em>)
@@ -1537,7 +1537,7 @@ re-opens that.</p>
 that L1 is closed. <strong>That number is off the committed witness, and the committed
 witness disagrees with its own documented input.</strong></p>
 <p>Measured by re-running <code>multi_layer_gap_decomposition.py</code> unmodified on <code>main</code>
-<code>29126ed0ed6</code>, ephemeral provenance masked:</p>
+<a href="https://github.com/litlfred/qou/commit/29126ed0ed6"><code>29126ed0ed6</code></a>, ephemeral provenance masked:</p>
 <table>
 <thead>
 <tr>
@@ -1583,7 +1583,7 @@ weeks behind its input.</p>
 about rather than glossing.</strong> 501 ppb is still five orders of magnitude below the
 +2.89 % (≈ 2.89e7 ppb) this bean was opened on, and the producer's own guard
 still fires with the corrected number: <code>5.014e-05 % &#x3C; 1.948 %</code> ⇒
-<code>applies: False, "L1 closed"</code>. So <code>qou-7loj</code> stays closed. What was wrong was my
+<code>applies: False, "L1 closed"</code>. So <a href="./"><code>qou-7loj</code></a> stays closed. What was wrong was my
 <em>evidence figure</em>, not the conclusion — but a wrong figure quoted as the reason
 for a closure is exactly the failure mode this corpus keeps paying for, so it is
 corrected here rather than left to be found later.</p>

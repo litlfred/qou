@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <code>qou-sm8w</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <a href="../qou-sm8w/"><code>qou-sm8w</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>medium</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <code>qou-sm8w</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-sm8w/">EPIC: Post-Landing Standard Model (26-Param &amp; Lagrangian) + Eightfold Way Structural Gap Closure</a> <a href="../qou-sm8w/"><code>qou-sm8w</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T20:06:00Z">2026-11-23 20:06 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:43Z">2026-11-24 09:20 UTC</time></td></tr>
     </tbody></table>
@@ -1225,12 +1225,12 @@ details.bb-more > .bb-log-list {
 <li><strong>Radiative / Sweedler-Jet Mass Lift on <code>0_1</code>:</strong> Formalize in Lean (<code>QOU/StandardModel/NeutrinoUnknotLift.lean</code>) why <code>Vol(0_1) = 0</code> vanishes at tree level in the volume-density chain while 2-loop weak <code>T(3,5)</code> Sweedler radical dressing generates <code>m_nu ~ (q_0^2 - 1)^{12} m_e</code> (<code>~0.024 eV</code> at <code>q_0 = 1.10998</code>, matching atmospheric <code>sqrt(Delta m_{31}^2) ~ 0.050 eV</code> order-of-magnitude with zero fitting!). Pre-register and evaluate exact candidate two-vertex weak-self-energy diagrams at 80 dps.</li>
 <li><strong>Dirac vs. Majorana Character:</strong> Prove whether bar-conjugation / mirror orientation on framed unknots <code>(0_1, +1)</code> vs <code>(0_1, -1)</code> preserves lepton number (<code>U(1)_{B-L}</code> Dirac) or admits a framing-change Majorana mass term (<code>Delta L = 2</code>, predicting <code>m_{beta beta}</code> for <code>0nu2beta</code>).</li>
 </ol>
-<h2>Worker 25 Delivery Note (2026-11-23 — Issue #9229, PR #9230 Ready, Holding Merge for Owner OK)</h2>
+<h2>Worker 25 Delivery Note (2026-11-23 — <a href="https://github.com/litlfred/qou/issues/9229">Issue #9229</a>, <a href="https://github.com/litlfred/qou/pull/9230">PR #9230</a> Ready, Holding Merge for Owner OK)</h2>
 <ul>
-<li><strong>Branch:</strong> <code>claude/sm8w-neutrino-unknot-sweedler-lift-20261123</code> (HEAD <code>062a7e40e52</code>, rebased cleanly onto <code>origin/main</code> <code>a9cd4483fe5</code>)</li>
+<li><strong>Branch:</strong> <code>claude/sm8w-neutrino-unknot-sweedler-lift-20261123</code> (HEAD <a href="https://github.com/litlfred/qou/commit/062a7e40e52"><code>062a7e40e52</code></a>, rebased cleanly onto <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/a9cd4483fe5"><code>a9cd4483fe5</code></a>)</li>
 <li><strong>GitHub Issue:</strong> <a href="https://github.com/litlfred/qou/issues/9229">https://github.com/litlfred/qou/issues/9229</a></li>
 <li><strong>Ready PR:</strong> <a href="https://github.com/litlfred/qou/pull/9230">https://github.com/litlfred/qou/pull/9230</a> (push comment: <a href="https://github.com/litlfred/qou/pull/9230#issuecomment-7117427523">https://github.com/litlfred/qou/pull/9230#issuecomment-7117427523</a>)</li>
-<li><strong>Lean 4 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean</code> (wired in <code>QOU.lean</code>, <code>0</code> errors, <code>0</code> warnings, <code>0</code> sorries, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only, <code>§7c</code> generic + <code>_real</code> specializations):
+<li><strong>Lean 4 Module:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean"><code>folio/quantum-observable-universe/lean/QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean</code></a> (wired in <code>QOU.lean</code>, <code>0</code> errors, <code>0</code> warnings, <code>0</code> sorries, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only, <code>§7c</code> generic + <code>_real</code> specializations):
 <ol>
 <li><code>unknot_tree_invariants_and_volumeMass_zero</code> &#x26; <code>lepton_selfEnergy_projects_neutral_slot</code> (<code>E * diag(0, me) * F = me • Pu</code> onto neutral <code>ν_L</code> while <code>F*D*F = E*D*E = 0</code>).</li>
 <li><code>sweedlerMassLift_pos</code>, <code>t35TwoLoopSweedlerLift_pos</code>, <code>weinbergSeesawScale_pos</code>, <code>sweedlerMassLift_at_one_eq_zero</code>, <code>sweedlerMassLift_strictAnti</code>.</li>
@@ -1238,14 +1238,14 @@ details.bb-more > .bb-log-list {
 <li><code>s3_commutant_iff</code>, <code>s3NeutralMass_spectrum_trace_det</code>, <code>nh_splittings_pos_and_ratios</code>, <code>ih_splittings_sign_and_ratio</code>, and <code>nh_mass_sum_lt_ih_of_matched_splittings</code>.</li>
 </ol>
 </li>
-<li><strong>Pre-Registered <code>80</code>-dps Probe &#x26; Witness (<code>computations/probes/sm8w_neutrino_unknot_sweedler_lift/</code>):</strong>
+<li><strong>Pre-Registered <code>80</code>-dps Probe &#x26; Witness (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/sm8w_neutrino_unknot_sweedler_lift"><code>computations/probes/sm8w_neutrino_unknot_sweedler_lift/</code></a>):</strong>
 <ul>
-<li><code>PREREGISTRATION.md</code> committed first (<code>17eb2cb7635</code>); <code>sm8w-neutrino-unknot-sweedler-lift.witness.json</code> (<code>7/7</code> assertions passed, <code>q0Anchor = "proton"</code>, <code>stale: False</code>, <code>0</code> float64).</li>
+<li><code>PREREGISTRATION.md</code> committed first (<a href="https://github.com/litlfred/qou/commit/17eb2cb7635"><code>17eb2cb7635</code></a>); <code>sm8w-neutrino-unknot-sweedler-lift.witness.json</code> (<code>7/7</code> assertions passed, <code>q0Anchor = "proton"</code>, <code>stale: False</code>, <code>0</code> float64).</li>
 <li>Key <code>80</code>-dps findings: <code>k = 12</code> Sweedler (<code>12.46 meV</code>) and <code>T(3,5)^2</code>-dressed (<code>17.57 meV</code>) land inside the PDG <code>[8.68, 49.53] meV</code> window (<code>sum m_nu(NH) = 0.0157-0.0221 eV &#x3C; 0.12 eV</code>); <code>C_Nv_r6</code> (<code>M_UV = m_p N_v^6 = 3.064e14 GeV</code>) gives <code>197.9 meV</code>; <code>D_M4_k4_control</code> gives <code>9.123 meV</code> (<code>+5.14%</code> vs <code>sqrt(dm21^2)</code>), while compounding <code>(alpha_W/pi)^2</code> with <code>k >= 8</code> double-counts weak loop suppression (<code>&#x3C;= 0.0265 meV</code>); <code>S_3 -> S_2</code> spurion <code>2*eps/b = q_0^2 - 1</code> (<code>0.05691</code>) and <code>hbar_q</code> (<code>0.00991</code>) bracket PDG <code>dm21^2/|dm32^2| = 0.03070</code>.</li>
 </ul>
 </li>
 </ul>
-<p>Closed via post-merge reconciliation: landed on origin/main in PR #9230 (d33a9b58054).</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9230">PR #9230</a> (d33a9b58054).</p>
 
 
 </section>

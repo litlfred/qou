@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/qbeta/qbeta_crossing_weight_hecke_probe.py:128</code> runs</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_crossing_weight_hecke_probe.py#L128"><code>computations/qbeta/qbeta_crossing_weight_hecke_probe.py:128</code></a> runs</p>
 <pre><code>np.linalg.solve(gram.G, np.ones(6))
 </code></pre>
 <p>to obtain the cointegral <code>omega = G^-1 . 1</code>. Under convention D the H_3 Gram
@@ -1227,7 +1227,7 @@ vanishing is proved sorry-free for all n by
 <code>QOU.QBeta.WenzlWeight.conventionD_weight_eq_zero_iff</code>
 (docs/audits/2026-08-16-tl-all-n-weight-vanishing.md).</p>
 <p>The call is UNGUARDED. Every other site in the corpus that touches this form
-handles the degeneracy: <code>pyhecke/gram.py:407</code> uses <code>np.linalg.pinv</code>,
+handles the degeneracy: <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py#L407"><code>pyhecke/gram.py:407</code></a> uses <code>np.linalg.pinv</code>,
 <code>gram.rs:339</code> uses a rank-one-shift Moore-Penrose, <code>pyhecke.gram.gram_inverse</code>
 deliberately raises, and <code>confinement-operator-selection.py:195</code> routes through
 <code>_pg_safe_inverse</code> (an SVD rank guard). This one does not — so it either raises
@@ -1244,10 +1244,10 @@ probe; that is the follow-up. It is a probe, so this is not a production defect.
 <li>Route through <code>pyhecke.gram.safe_inverse</code> (the existing SVD rank guard).</li>
 <li>Solve on the 5-dimensional TL_3 quotient, where the form is genuinely
 non-singular and no pseudo-inverse is needed. This is the correct fix and
-is the same move tracked under qou-8iru.</li>
+is the same move tracked under <a href="../qou-8iru/">qou-8iru</a>.</li>
 </ol>
 <p>Estimated effort ~1 h for option 1. Independent of the wider TL_n move.</p>
-<p>Found during the TL_n consumer survey, PR #5241.</p>
+<p>Found during the TL_n consumer survey, <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a>.</p>
 <h2>FIXED 2026-08-23 — and BOTH prescribed fixes are refuted, exactly</h2>
 <p>The call was worse than 'unguarded'. Measured on main: <strong>numpy raises
 nothing.</strong> It returns</p>
@@ -1277,7 +1277,7 @@ failure mode by this repo's own standard.</li>
 <li><strong>Option 2 (solve on the TL_3 quotient) does not rescue THIS system
 either.</strong> For the problem to descend to <code>H_3/rad</code> the RHS functional must
 annihilate the radical. It does not — by the same nonzero <code>&#x3C;v,1></code>. So this
-is <strong>not</strong> blocked on <code>qou-8iru</code>; that move is orthogonal to it.</li>
+is <strong>not</strong> blocked on <a href="../qou-8iru/"><code>qou-8iru</code></a>; that move is orthogonal to it.</li>
 </ul>
 <p><strong>The cointegral <code>omega = G^-1 . 1</code> simply does not exist under convention
 D.</strong> The old assertion was not merely unguarded, it was <strong>ill-posed</strong>.</p>

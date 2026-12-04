@@ -1223,13 +1223,13 @@ gate. A module can be broken for months and nothing says so.</p>
 reachable from QOU.lean        837
 ORPHANED                       761   (47.6%)
 </code></pre>
-<p><strong>Re-measured 2026-08-08 against <code>origin/main</code> at <code>d4c9a36022</code></strong> (194 commits
+<p><strong>Re-measured 2026-08-08 against <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/d4c9a36022"><code>d4c9a36022</code></a></strong> (194 commits
 later), by <code>content/pipeline/lean-orphan-audit.ts</code>:</p>
 <pre><code>modules under lean/QOU/       1621
 reachable from QOU.lean        854
 ORPHANED                       767   (47.3%)
 </code></pre>
-<p>Re-measured again at <code>origin/main</code> = <code>ee66f30102</code> (same day, later):</p>
+<p>Re-measured again at <code>origin/main</code> = <a href="https://github.com/litlfred/qou/commit/ee66f30102"><code>ee66f30102</code></a> (same day, later):</p>
 <pre><code>modules under lean/QOU/       1644
 reachable from QOU.lean        858
 ORPHANED                       786   (47.8%)
@@ -1239,7 +1239,7 @@ orphan set grows with it. Largest orphan directories: <code>QOU.BraidKnot</code>
 <code>QOU.QBeta</code> 84, <code>QOU.Archimedean</code> 64, <code>QOU.MassTheory</code> 46, <code>QOU.Mathlib</code> 37,
 <code>QOU.MathlibExt</code> 11.</p>
 <p><strong>Every count above names the <code>origin/main</code> sha it was taken at.</strong> That is the
-format fix this bean's sibling <code>qou-mfst</code> argued for after two beans shipped
+format fix this bean's sibling <a href="../qou-mfst/"><code>qou-mfst</code></a> argued for after two beans shipped
 stale claims about main: a measurement without its base is a claim that ages
 silently into a false one. Quote the sha with the number or do not quote the
 number.</p>
@@ -1259,8 +1259,8 @@ Lake <em>looks</em>, not what it <em>builds</em>; that distinction is the whole 
 <p>The count above is that import closure, computed from the <code>import QOU.*</code> lines
 in every <code>lean/QOU/**/*.lean</code> — reproduce it with the snippet at the bottom.</p>
 <h2>How it surfaced</h2>
-<p>The 5₂ lane (<code>qou-0yqu</code>). All nine <code>FiveTwo*</code> modules were orphaned, including
-the two that shipped in <strong>PR #4658</strong> as "sorry-free, axioms audited":</p>
+<p>The 5₂ lane (<a href="../qou-0yqu/"><code>qou-0yqu</code></a>). All nine <code>FiveTwo*</code> modules were orphaned, including
+the two that shipped in <strong><a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></strong> as "sorry-free, axioms audited":</p>
 <pre><code>QOU.QBeta.FiveTwoCyclotomicBloch        &#x3C;- merged in #4658
 QOU.QBeta.FiveTwoLevelSevenLadder       &#x3C;- PR #4701
 QOU.QBeta.FiveTwoRogersExtend           &#x3C;- PR #4701
@@ -1279,7 +1279,7 @@ build that happened once on someone's laptop, not a property the repo maintains.
 orphaned — because those three are orphaned too. Orphaning is contagious
 upward, so import-count is not a proxy for reachability.</p>
 <h2>What was done about it, and what deliberately was not</h2>
-<p><strong>Done (PR #4701, scoped):</strong> the three modules that lane has personally compiled
+<p><strong>Done (<a href="https://github.com/litlfred/qou/pull/4701">PR #4701</a>, scoped):</strong> the three modules that lane has personally compiled
 are now imported from <code>QOU.lean</code>, so <code>lake build</code> covers them.
 <code>QOU.Archimedean.DilogReflection</code> was already in the closure (<code>QOU.lean:247</code>),
 so this adds <strong>no</strong> new Mathlib cone — the marginal build cost is three small
@@ -1295,7 +1295,7 @@ are broken by breaking <code>lake build</code> for everyone at once.</li>
 <h2>To fix — the honest sequencing</h2>
 <ol>
 <li><strong>Measure before deciding.</strong> Compile the 758 orphans <em>individually</em>
-(<code>scripts/lean-verify.sh</code> is lean-direct, no lake lock, so this parallelises)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify.sh"><code>scripts/lean-verify.sh</code></a> is lean-direct, no lake lock, so this parallelises)
 and count how many already fail. That number decides everything below; do not
 guess it.</li>
 <li>If the failure count is small, wire them in and let <code>lake build</code> hold the
@@ -1338,8 +1338,8 @@ PY
 </code></pre>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-0yqu</code> (the 5₂ lane this surfaced in), <code>qou-rhyp</code>, <code>qou-mfst</code> (the other
-open lakefile-drift bean), PRs #4658 (merged), #4701</li>
+<li><a href="../qou-0yqu/"><code>qou-0yqu</code></a> (the 5₂ lane this surfaced in), <a href="../qou-rhyp/"><code>qou-rhyp</code></a>, <a href="../qou-mfst/"><code>qou-mfst</code></a> (the other
+open lakefile-drift bean), <a href="https://github.com/litlfred/qou/pull/4658">PRs #4658</a> (merged), <a href="https://github.com/litlfred/qou/issues/4701">#4701</a></li>
 </ul>
 <hr>
 <h2>2026-08-08 — STEP 1 DONE for 153 of the 757 orphans: <strong>94.8% are green</strong></h2>
@@ -1449,15 +1449,15 @@ one), bean or fix the red ones. Do not wire in a red module and leave
 <code>lake build</code> broken.</li>
 <li><strong>The eight known failures</strong> listed above still need owners.</li>
 </ul>
-<h2>🟩 STEP 1 IS DONE, AND THE ANSWER IS ZERO — measured 2026-09-13 (bean qou-g5sp)</h2>
+<h2>🟩 STEP 1 IS DONE, AND THE ANSWER IS ZERO — measured 2026-09-13 (bean <a href="../qou-g5sp/">qou-g5sp</a>)</h2>
 <p>This bean's §"To fix — the honest sequencing" opens:</p>
 <blockquote>
 <p><strong>1. Measure before deciding.</strong> Compile the 758 orphans <em>individually</em> … and
 count how many already fail. <strong>That number decides everything below; do not
 guess it.</strong></p>
 </blockquote>
-<p><strong>The number is ZERO.</strong> Measured on <code>main</code> <code>16ccc3f7e2</code> with
-<code>scripts/lean-library-sweep.py</code>, which compiles each module from source into a
+<p><strong>The number is ZERO.</strong> Measured on <code>main</code> <a href="https://github.com/litlfred/qou/commit/16ccc3f7e2"><code>16ccc3f7e2</code></a> with
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a>, which compiles each module from source into a
 hardlinked shadow — never invoking <code>lake</code>, so the restored olean cache is not
 evicted. Four runs, unioned:</p>
 <table>
@@ -1500,12 +1500,12 @@ evicted. Four runs, unioned:</p>
 module is rebuilt from source, so the stale-dependency false-RED class is
 structurally impossible, and a signal death is reported <code>UNVERIFIED</code> rather than
 RED. Write-up:
-<code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md"><code>docs/audits/2026-09-13-every-library-module-compiles-zero-defects.md</code></a>.</p>
 <h3>What that settles, step by step</h3>
 <ul>
 <li><strong>Step 1 — measure.</strong> Done. Not the 758 sampled, the whole 2836.</li>
 <li><strong>Step 2 — "if the failure count is small, wire them in and let <code>lake build</code>
-hold the line."</strong> Already done, by bean <strong><code>qou-rc7b</code></strong> on 2026-08-08: the paper
+hold the line."</strong> Already done, by bean <strong><a href="../qou-rc7b/"><code>qou-rc7b</code></a></strong> on 2026-08-08: the paper
 lakefile now declares <code>globs = ["QOU", "QOU.+"]</code>, and <code>QOU.+</code> is
 <code>Glob.andSubmodules</code>, so the library target is the whole tree. The measurement
 above is the retroactive justification that step 2 was the right branch.</li>
@@ -1530,19 +1530,19 @@ about the <strong>import closure</strong> (measured 2026-09-13: 1451 of 2836 rea
 <code>lean-root-coverage-audit.py</code>'s 47.7%), but "outside the import closure" and
 "not built" are different claims and this bean's title conflates them.</p>
 <p>That conflation propagated. It was corrected in
-<code>.github/workflows/lean-orphan-gate.yml</code> on 2026-08-15 (bean <code>qou-kljb</code>, verified
+<code>.github/workflows/lean-orphan-gate.yml</code> on 2026-08-15 (bean <a href="../qou-kljb/"><code>qou-kljb</code></a>, verified
 there by direct experiment on a throwaway package) and left standing in
 <code>.github/workflows/lean-content-siblings.yml</code> — the very sentence this bean set
 out to fix, re-broken in the fixing — until the PR carrying this append. It also
-reached <code>scripts/lean-root-coverage-audit.py</code>'s docstring and
-<code>scripts/lean-library-sweep.py</code>'s <code>--all</code> help text, both corrected in #7272.</p>
+reached <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-root-coverage-audit.py"><code>scripts/lean-root-coverage-audit.py</code></a>'s docstring and
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a>'s <code>--all</code> help text, both corrected in <a href="https://github.com/litlfred/qou/issues/7272">#7272</a>.</p>
 <h3>The caution in step 3 was sound, and the outcome resolved it</h3>
 <blockquote>
 <p>Do <strong>not</strong> set <code>globs = ["QOU.+"]</code> as a first move: it converts a silent,
 survivable problem into a red default build, which is worse than the status quo
 until step 1 has been done.</p>
 </blockquote>
-<p><code>qou-rc7b</code> set the glob anyway, before step 1. On the evidence available at the
+<p><a href="../qou-rc7b/"><code>qou-rc7b</code></a> set the glob anyway, before step 1. On the evidence available at the
 time that was the riskier branch, and this bean was right to say so — the hazard
 simply did not materialise, because the modules were green. Recording it rather
 than quietly dropping it: the reasoning was correct under uncertainty and the

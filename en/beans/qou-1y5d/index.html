@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What I proposed, and why it is wrong</h2>
-<p>At the end of the previous turn I wrote that <code>qou-x631</code> "has now produced three
+<p>At the end of the previous turn I wrote that <a href="../qou-x631/"><code>qou-x631</code></a> "has now produced three
 dirty witnesses in two days" and that "the durable fix is at that epic's probe
 template". I then found what looked like the mechanism: <strong>all six probes in that
 family write their witness with raw <code>json.dumps</code> and none uses
@@ -1262,7 +1262,7 @@ those 84 exactly <strong>one</strong> has a baselined dirty witness —
 <p>So the 0 is real, not a measurement gap. <strong>1 of 84 against 132 of 957.</strong></p>
 <h2>What this means</h2>
 <ul>
-<li><strong>There is no template fix to make.</strong> The three <code>qou-x631</code> probes were
+<li><strong>There is no template fix to make.</strong> The three <a href="../qou-x631/"><code>qou-x631</code></a> probes were
 hand-rolled <em>and</em> dirty; that is a property of those three, not of the route.
 Building a "producers that bypass WitnessBuilder" detector would flag 105
 clean files to catch 1.</li>
@@ -1272,7 +1272,7 @@ builder serializes what it is handed, and <code>fmt</code> is the author's call 
 field. That is consistent with everything drained this session: every fix was
 at a <code>float(...)</code> <strong>call site</strong>, never at the writer.</li>
 <li><strong>The existing guard is the right shape and is already wired.</strong>
-<code>scripts/precommit-precision-warn.sh</code> is a <code>PreToolUse</code> hook in
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a> is a <code>PreToolUse</code> hook in
 <code>.claude/settings.json</code> (line 44) running the raw-float64 ratchet on
 witness-touching commits. It is <strong>warn-only by owner ruling (2026-08-25)</strong> —
 the push-side block was offered and declined. So new dirt landing is the

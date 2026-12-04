@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T22:14:20Z">2026-08-09 22:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:03Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1247,7 +1247,7 @@ changes the option space.</p>
 <h3>1. Re-verified from the Lean, not from the bean above</h3>
 <p>AGENTS.md is explicit that a sibling's bean is not a primary source, so this was
 checked at the file rather than taken on trust —
-<code>QOU/Archimedean/JetOrderIndependence.lean</code> on <code>main</code> <code>29126ed0ed6</code>:</p>
+<code>QOU/Archimedean/JetOrderIndependence.lean</code> on <code>main</code> <a href="https://github.com/litlfred/qou/commit/29126ed0ed6"><code>29126ed0ed6</code></a>:</p>
 <ul>
 <li><strong><code>instance</code> declarations in the whole file: exactly ONE</strong>, <code>trivialError_bound</code>
 at L180. There is no <code>instance … JetOrderIndependence</code> applying <code>ofPivots</code> to a
@@ -1258,14 +1258,14 @@ only by <code>jetOrder3_certificate : eliminationDet (jetPivots 3) ≠ 0</code>,
 correct and is not the defect.</li>
 <li><strong>Zero real <code>sorry</code>.</strong> <code>grep -c sorry</code> returns 3 and <strong>all three are the string
 "sorry-free" inside docstrings</strong> (L250, L259, L414) — the same false-positive
-shape recorded on bean <code>qou-0a0z</code>. Counting the grep would have been wrong.</li>
+shape recorded on bean <a href="../qou-0a0z/"><code>qou-0a0z</code></a>. Counting the grep would have been wrong.</li>
 </ul>
 <p>So the defect is resolved and there is no code fix outstanding. That half of the
 2026-08-22 entry stands.</p>
 <h3>2. What has changed: the recommendation's second option is ALREADY satisfied</h3>
 <p>That entry offered <em>"close it and tracking the conjecture separately"</em> as though
 the tracking still had to be arranged. <strong>It does not — the carrier already
-exists and is open.</strong> Bean <strong><code>qou-xc8t</code></strong> (<code>todo</code>), title:</p>
+exists and is open.</strong> Bean <strong><a href="../qou-xc8t/"><code>qou-xc8t</code></a></strong> (<code>todo</code>), title:</p>
 <blockquote>
 <p><em>Discharge JetOrderIndependence honestly: feed <code>ofPivots</code> per-order pivots from
 <code>jet_order_pivots.py</code> at higher truncation, or prove the column-extension
@@ -1273,10 +1273,10 @@ linkage for <code>jacobianRank_eq_three_of_base</code></em></p>
 </blockquote>
 <p>That is precisely the residue this bean names — extending the certified
 base-order <code>full_rank</code> to all <code>N ≥ 3</code>. Two further beans touch the same file
-(<code>qou-j4mn</code> on jet algebraic dependence, <code>qou-09mr</code>), so the area is not
+(<a href="../qou-j4mn/"><code>qou-j4mn</code></a> on jet algebraic dependence, <a href="../qou-09mr/"><code>qou-09mr</code></a>), so the area is not
 orphaned.</p>
 <p><strong>Consequence:</strong> re-scoping <em>this</em> bean to a research item would duplicate
-<code>qou-xc8t</code>, not preserve anything. The open mathematics does not depend on this
+<a href="../qou-xc8t/"><code>qou-xc8t</code></a>, not preserve anything. The open mathematics does not depend on this
 bean staying open, and AGENTS.md rule 13a is satisfied either way — 13a forbids
 closing a bean <strong>whose subject is</strong> an open conjecture, and this bean's subject
 is the <em>fabricated-constant defect</em>, which is verifiably fixed, while the
@@ -1285,21 +1285,21 @@ conjecture's own carrier stays <code>todo</code>.</p>
 <p>A sibling deferred this to the owner in writing, and the 2026-09-07 ask-first
 override says default to asking. So the status is untouched. What this entry adds
 is the measurement that collapses the choice: <strong>my judgement is to close this bean
-and let <code>qou-xc8t</code> carry the residue</strong> — it costs nothing, loses no open item, and
+and let <a href="../qou-xc8t/"><code>qou-xc8t</code></a> carry the residue</strong> — it costs nothing, loses no open item, and
 removes a <code>bug</code> that no longer describes any live defect. The no-op is equally
 safe: nothing breaks if it stays <code>todo</code>, it simply keeps re-surfacing on the
 completion-candidate queue, which is how it reached me.</p>
 <h2>2026-09-14 — THIRD verification: the two prior entries hold, and this one COMPILED the file</h2>
-<p>Both entries above read the source; neither built it. On main <code>2b8206e504</code> — <strong>69
+<p>Both entries above read the source; neither built it. On main <a href="https://github.com/litlfred/qou/commit/2b8206e504"><code>2b8206e504</code></a> — <strong>69
 commits after</strong> the 2026-09-08 entry — the file is byte-unchanged (last non-merge
-touch <code>638f298ffb</code>, 2026-09-05) and every structural claim re-checks:</p>
+touch <a href="https://github.com/litlfred/qou/commit/638f298ffb"><code>638f298ffb</code></a>, 2026-09-05) and every structural claim re-checks:</p>
 <ul>
 <li><strong>One <code>instance</code></strong>, <code>trivialError_bound</code> at L180. The L405 hit is the word
 "instance" inside a docstring.</li>
 <li><strong><code>jetPivots</code> at L305 is a plain <code>def</code></strong>, consumed at L312-313 by
 <code>jetOrder3_certificate</code> alone. L410/L413 are docstring prose.</li>
 <li><strong>Zero real <code>sorry</code>, zero <code>axiom</code>.</strong> The three <code>sorry</code> grep hits are the string
-"sorry-free" in docstrings at L250, L259, L414 — the <code>qou-0a0z</code> false-positive
+"sorry-free" in docstrings at L250, L259, L414 — the <a href="../qou-0a0z/"><code>qou-0a0z</code></a> false-positive
 shape, unchanged.</li>
 </ul>
 <h3>What this entry adds that the other two did not</h3>
@@ -1324,7 +1324,7 @@ that was checked rather than assumed. The file's only non-Mathlib import is
 2026-09-07 19:46 against a source last changed 2026-09-05 16:29 — the olean
 <strong>post-dates its own source</strong>, so the <code>descartesWtrace</code> failure mode (compiles
 green against a stale snapshot, red against the source it names) cannot apply.</p>
-<p><strong>3. <code>qou-xc8t</code> exists and is dormant.</strong> Still <code>status: todo</code>, but
+<p><strong>3. <a href="../qou-xc8t/"><code>qou-xc8t</code></a> exists and is dormant.</strong> Still <code>status: todo</code>, but
 <code>updated_at: 2026-08-09T22:04:32Z</code> — <strong>five weeks with no entry</strong>. The 2026-09-08
 entry is right that the carrier exists; worth adding that nothing has moved on it,
 so "tracked separately" currently means tracked, not worked.</p>
@@ -1338,7 +1338,7 @@ in this file</strong>". <code>jetJacobianBase_rank = 3</code> is genuine and wit
 <p>Exit 0 is a claim about <em>this</em> file against <em>this</em> olean cone. It is not a claim
 about the rest of the QOU library, and I did not run a sweep.</p>
 <h3>Status untouched — and I am not repeating the recommendation as though it were new</h3>
-<p>The 2026-09-08 entry already recommends closing and letting <code>qou-xc8t</code> carry the
+<p>The 2026-09-08 entry already recommends closing and letting <a href="../qou-xc8t/"><code>qou-xc8t</code></a> carry the
 residue, and already defers to the owner. I agree with it and add nothing to the
 argument, so restating it would just be a second vote dressed as new evidence.
 What changed is the evidence under it: the defect is now verified <em>absent from the
@@ -1346,7 +1346,7 @@ whole corpus</em> rather than from one file, and the file is verified <em>to com
 rather than to read correctly. The no-op remains safe — nothing breaks if this
 stays <code>todo</code>.</p>
 <h2>2026-09-14 (same session, later) — the constant is not the only stale thing in that file</h2>
-<p>Working <code>qou-xc8t</code> straight after the verification above turned up something the
+<p>Working <a href="../qou-xc8t/"><code>qou-xc8t</code></a> straight after the verification above turned up something the
 three verification entries all missed, because all three checked the <em>shape</em> of
 the discharge and none re-ran the producer.</p>
 <p><strong><code>jetJacobianBase</code> and <code>jetPivots</code> do not reproduce.</strong> The Lean's literals and
@@ -1375,7 +1375,7 @@ the committed witness (2026-06-08) agree with each other and disagree with
 </table>
 <p>Two of three rows moved (<code>Borromean</code> is unchanged, and the <code>h^0</code> column is
 unchanged for all three). Producer drift, not import-cone drift — the producer's
-own <code>scriptHash</code> is <code>1eadd3f17d76</code> against the witness's <code>380671554d5b</code>. The
+own <code>scriptHash</code> is <a href="https://github.com/litlfred/qou/commit/1eadd3f17d76"><code>1eadd3f17d76</code></a> against the witness's <a href="https://github.com/litlfred/qou/commit/380671554d5b"><code>380671554d5b</code></a>. The
 braid words are unchanged and still match the Lean docstring.</p>
 <p><strong>This does not reopen the defect and does not weaken the verification above.</strong>
 There is still no <code>JetOrderIndependence</code> instance anywhere, <code>ofPivots</code> still has
@@ -1385,17 +1385,17 @@ docstring's claim that these literals are <em>"witnessed from the framework's ow
 canonical Markov traces"</em>: they were, three months ago.</p>
 <p>Recorded here only so a reader of this bean does not take "verified three times"
 to mean the file's numbers were checked — they were not, until now. Full
-measurement, the options and the recommendation are in <strong><code>qou-xc8t</code></strong>, which owns
+measurement, the options and the recommendation are in <strong><a href="../qou-xc8t/"><code>qou-xc8t</code></a></strong>, which owns
 the discharge routes; nothing is proposed here.</p>
-<h2>Round 88 Formalization (<code>litlfred/qou#8471</code>)</h2>
+<h2>Round 88 Formalization (<a href="https://github.com/litlfred/qou/issues/8471"><code>litlfred/qou#8471</code></a>)</h2>
 <ul>
 <li>Formalized in <code>QOU.Foundations.BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/BraidPlaceholderResweepArchimedeanMarkerPartitionConditionalEdgeCollisionBaseOrderPivotExtensionInstanceProjectionAudit.lean</code>).</li>
-<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code> -> <code>eb5a105f27408ec654ee82cac266aca18e9361f3</code>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
+<li>80-dps <code>mpmath</code> probe &#x26; 2-commit witness (<a href="https://github.com/litlfred/qou/commit/e47fb91c9186e83c35ba5f8afe823fc02682f7fa"><code>e47fb91c9186e83c35ba5f8afe823fc02682f7fa</code></a> -> <a href="https://github.com/litlfred/qou/commit/eb5a105f27408ec654ee82cac266aca18e9361f3"><code>eb5a105f27408ec654ee82cac266aca18e9361f3</code></a>, <code>scriptHash = scriptSha256 = 76b0a54b7612529d0460197f1a503d128d9ca3acb85f7c16e201490dd4b263d6</code>).</li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8471">https://github.com/litlfred/qou/pull/8471</a></li>
 </ul>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, branch claude/honesty-audits-2026-11-21)</h2>
 <ul>
-<li>Measured: PR #8471 / #8474 / #8481 (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
+<li>Measured: <a href="https://github.com/litlfred/qou/pull/8471">PR #8471</a> / <a href="https://github.com/litlfred/qou/issues/8474">#8474</a> / <a href="https://github.com/litlfred/qou/issues/8481">#8481</a> (2026-11-18, <code>QOU/Foundations/*</code> new files) do <strong>not</strong> resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as <code>Int</code> fields, with a <code>canonical…</code> def filling in the counts and theorems such as <code>x*x = 0 ↔ x = 0</code>. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.</li>
 <li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

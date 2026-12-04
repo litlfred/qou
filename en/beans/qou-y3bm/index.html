@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T19:04:21Z">2026-09-12 19:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:59:12Z">2026-11-22 21:59 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p><strong>What is wrong.</strong> <code>E₀</code>, the Q_β energy scale, had <strong>two live forms</strong> in
-<code>computations/qbeta/</code>, differing by <code>1/(1 − ℏ_q²) = 1.00991452</code> (<strong>+0.9915 %</strong>),
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/qbeta"><code>computations/qbeta/</code></a>, differing by <code>1/(1 − ℏ_q²) = 1.00991452</code> (<strong>+0.9915 %</strong>),
 with no signal at either call site:</p>
 <table>
 <thead>
@@ -1278,7 +1278,7 @@ asking the wrong question (it conflated "is my trace right?" with "which <code>E
 canonical?"). Fixed by calibrating the trace at the <code>E₀</code> the cell used, then
 publishing at the canonical <code>E₀</code> — <strong>one check per claim</strong>. The failure mode was
 a <em>silent revert</em>, not an error.</p>
-<p>Full analysis: <code>docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md</code> §5(c), §6.</p>
+<p>Full analysis: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md"><code>docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md</code></a> §5(c), §6.</p>
 <h2>2026-09-12 — DERIVED, modulo one hypothesis now isolated in Lean. Closing.</h2>
 <p><strong>The series is not assumed.</strong> Corpus-grep found two propositions nobody had
 connected:</p>
@@ -1338,7 +1338,7 @@ choice of <code>L_q</code> — a hidden parameter. Do not do that.</li>
 bound is <em>independent of n</em>. That misattribution is why the series looked
 undeserved. Its real home is the brane-tower decay.</li>
 </ol>
-<p>PR #7235, commit <code>a56364abc24</code>.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7235">PR #7235</a>, commit <a href="https://github.com/litlfred/qou/commit/a56364abc24"><code>a56364abc24</code></a>.</p>
 <h2>2026-09-12 (later) — 🛑 the isolated hypothesis is FALSE. The factor pins <code>L_q = √ℏ_q</code>, a free scale.</h2>
 <p>Reopened in substance, though the bean's own task (derive-or-record) is done.
 Lean: <code>towerSum_iterated</code>, <code>towerSum_iterated_eq_simple_iff</code>,
@@ -1406,10 +1406,10 @@ q-deformed filament length"; the Kelvin derivation takes <code>L_q = L</code>, t
 Audit doc §6c.</p>
 <h2>2026-11-20T14:39:28Z W13 — owner asked "if derived+proved, update compute; if not, work on it"</h2>
 <p>REOPENED (rule 13a: the open premise is unclosed). Tower E0 is canonical BY RULING (2026-09-12, 2026-11-20) but the series is conditional: towerSum_of_const assumes a level-independent residual; the decay proof gives lambda^n, equal only at lambda_1 = 1 (L_q = sqrt(hbar_q)), argued in TowerGeometricSum.lean prose only; the uniform bound is a structure field (DeltaMaxUniformBound.lean:93 projects b.per_level_bound). Still on order-zero E0: two_term_qed_isotope_and_nucleon_compute.py:166 (b_pp/pn/nn, b_sym, c_em at 415-506), qbeta/qbeta_counit_substrate_consistency.py:110. Open: prove lambda_1 = 1 or derive L_q.</p>
-<p>W13 progress (PR #8580): the prose argument "Delta_q z^k = -[k]_q^2 z^k, no length occurs" is now a sorry-free theorem (TowerFibreLaplacian.lean, generic Field). lambda_1 = 1 reduces to ONE placement premise (P): the E0 tower residual is the iterate of the FIBRE operator, not its archimedean image [k]_q^2 hbar_q/L_q^2. Still open: (P); that E0s residual is this iterate at all (second Delta^(n) definition, free - atom binding); the uniform bound (structure field per_level_bound). Stays todo.</p>
-<p>W13 (2026-11-20, after #8580 merged): the premise is TWO steps, not one.</p>
+<p>W13 progress (<a href="https://github.com/litlfred/qou/pull/8580">PR #8580</a>): the prose argument "Delta_q z^k = -[k]_q^2 z^k, no length occurs" is now a sorry-free theorem (TowerFibreLaplacian.lean, generic Field). lambda_1 = 1 reduces to ONE placement premise (P): the E0 tower residual is the iterate of the FIBRE operator, not its archimedean image [k]_q^2 hbar_q/L_q^2. Still open: (P); that E0s residual is this iterate at all (second Delta^(n) definition, free - atom binding); the uniform bound (structure field per_level_bound). Stays todo.</p>
+<p>W13 (2026-11-20, after <a href="https://github.com/litlfred/qou/issues/8580">#8580</a> merged): the premise is TWO steps, not one.</p>
 <ol>
-<li>Ratio: lambda_1 = 1. #8580 proves the fibre operator has [1]_q^2 = 1; open is placement (P), fibre iterate vs archimedean image.</li>
+<li>Ratio: lambda_1 = 1. <a href="https://github.com/litlfred/qou/issues/8580">#8580</a> proves the fibre operator has [1]_q^2 = 1; open is placement (P), fibre iterate vs archimedean image.</li>
 <li>Amplitude (newly isolated): qbeta_e0.tower_summed = Sum_{k>=0} hbar_q^{2k} * E0^(0), i.e. every level contributes E0^(0) itself (k=0 included, weight 1). prop:jet-tower-convergence instead writes m = m^(0) + Sum_{n>=1} hbar_q^{2n} Delta^(n) with Delta^(n) = m^(n)(free) - m^(n)(atom), a BINDING DIFFERENCE. E0 is a single energy scale, not a free-minus-atom difference, so "Delta^(n) for E0" has no definition in the corpus. tower_summed needs Delta^(n) * (mode amplitude) = E0^(0) for every n; that is a definition of E0^(n), not a lemma, and nothing in the corpus supplies it.
 So y3bm cannot be closed by proof until E0^(n) is DEFINED. Options for the owner: (a) define E0^(n) as the level-n jet prolongation of the order-zero formula m_e/(q(q-1)) and derive its level dependence; (b) keep tower_summed canonical by ruling, scoped as such (current state); (c) revert to order-zero. Stays todo.</li>
 </ol>
@@ -1419,14 +1419,14 @@ So y3bm cannot be closed by proof until E0^(n) is DEFINED. Options for the owner
 <li>m^(n) (the level-n mass the jet-tower sums differences of) is never defined anywhere.</li>
 <li>Inconsistency: jet-tower-uniform-delta-max.md:9 says the measured Delta^(n) decays by exactly hbar_q^2 per level, which would make the tower Sum hbar^{4n} — contradicting lambda_1 = 1.</li>
 <li>Existing cumulative E0^(N) = E0^(0) Sum_{k&#x3C;=N} hbar^{2k} (q_beta_form_a_n1_extension.py:29-50) is the same assumption truncated.</li>
-<li>Sibling bean qou-mc6a (needs-owner): L_q choice moves E0 by -0.885% .. +9.9%.
+<li>Sibling bean <a href="../qou-mc6a/">qou-mc6a</a> (needs-owner): L_q choice moves E0 by -0.885% .. +9.9%.
 Next honest step for (a): derive E0^(0) itself (from the counit / Markov trace / archimedean functor) before any level-n definition. Stays todo.</li>
 </ul>
-<p>W13 (PR #8608): E0^(0) now has a structural reading, proved: E0/m_e = sum over one-generator words containing a reduction (outside GS normal forms {1,sigma}) of q^-length = c_q - q^-1. No parameter; a reading, not a categorical derivation. Negatives (scope a, proved): two-generator series diverges at q0; level grading by leading-ideal powers gives 1/(1-q^-2) ~5.31, not the tower 1/(1-hbar^2) ~1.0099 (equal only at q=2). Next: find a level grading on the reduction words with ratio hbar_q^2 = (1-q^-1)^2, or show none exists among natural gradings. Stays todo.</p>
-<p>W13 (PR #8648): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^-k) q^-k, and 1/(1-hbar^2) = q^2 chi_q (chi_q = 1/(2q-1), the q-Lyapunov exponent). But the n=1 jet level t^2 - t^3 has a negative coefficient: jet levels are not positive word subsets. Open next: derive the exact q-independent 1/2 (two equally weighted channels per letter?) from the Hecke structure, or show the level reading needs signs. Stays todo.</p>
-<h2>2026-11-22 tracker hygiene (qou-w3yy, owner-approved)</h2>
-<p>Parent set to <code>qou-avtq</code>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
-<p>2026-12-03 (issue #11048, PR #11050): the q-heat equation is dissipative (PR #11039), so the all-plus series has the sign that rules out. Dissipative readings A=(1+2x)/(1+x) (+0.972 %) and B=1/(1+x) (−0.972 %), Lean QOU.Nuclear.TowerDissipativeReadings. Owner card ~17:34Z: "Keep the ruled 1/(1−x)". Neither reading adopted; owner: "Keep the other Tower as back up", so A and B stay as labelled backups; the conflict is recorded, the series stays canonical by ruling and open by proof. Stays todo.</p>
+<p>W13 (<a href="https://github.com/litlfred/qou/pull/8608">PR #8608</a>): E0^(0) now has a structural reading, proved: E0/m_e = sum over one-generator words containing a reduction (outside GS normal forms {1,sigma}) of q^-length = c_q - q^-1. No parameter; a reading, not a categorical derivation. Negatives (scope a, proved): two-generator series diverges at q0; level grading by leading-ideal powers gives 1/(1-q^-2) ~5.31, not the tower 1/(1-hbar^2) ~1.0099 (equal only at q=2). Next: find a level grading on the reduction words with ratio hbar_q^2 = (1-q^-1)^2, or show none exists among natural gradings. Stays todo.</p>
+<p>W13 (<a href="https://github.com/litlfred/qou/pull/8648">PR #8648</a>): tower total IS a positive word count, E0^tower/m_e = sum_k (1-2^-k) q^-k, and 1/(1-hbar^2) = q^2 chi_q (chi_q = 1/(2q-1), the q-Lyapunov exponent). But the n=1 jet level t^2 - t^3 has a negative coefficient: jet levels are not positive word subsets. Open next: derive the exact q-independent 1/2 (two equally weighted channels per letter?) from the Hecke structure, or show the level reading needs signs. Stays todo.</p>
+<h2>2026-11-22 tracker hygiene (<a href="../qou-w3yy/">qou-w3yy</a>, owner-approved)</h2>
+<p>Parent set to <a href="../qou-avtq/"><code>qou-avtq</code></a>: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.</p>
+<p>2026-12-03 (<a href="https://github.com/litlfred/qou/issues/11048">issue #11048</a>, <a href="https://github.com/litlfred/qou/pull/11050">PR #11050</a>): the q-heat equation is dissipative (<a href="https://github.com/litlfred/qou/pull/11039">PR #11039</a>), so the all-plus series has the sign that rules out. Dissipative readings A=(1+2x)/(1+x) (+0.972 %) and B=1/(1+x) (−0.972 %), Lean QOU.Nuclear.TowerDissipativeReadings. Owner card ~17:34Z: "Keep the ruled 1/(1−x)". Neither reading adopted; owner: "Keep the other Tower as back up", so A and B stay as labelled backups; the conflict is recorded, the series stays canonical by ruling and open by proof. Stays todo.</p>
 
 
 </section>

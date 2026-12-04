@@ -1190,7 +1190,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <a href="../qou-hksc/"><code>qou-hksc</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>critical</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <code>qou-hksc</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-hksc/">Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG &amp; Repo Backlog Drain</a> <a href="../qou-hksc/"><code>qou-hksc</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-23T19:58:00Z">2026-11-23 19:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T11:18:00Z">2026-11-28 11:18 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-anx0/">EPIC: Consolidate All 14 Monograph Appendices/Annexes &amp; Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds &amp; CODATA/PDG/AME2020 Errors)</a> <code>qou-anx0</code></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-mba8/">Post-Stabilization Algorithms Annex Overhaul &amp; Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)</a> <code>qou-mba8</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-anx0/">EPIC: Consolidate All 14 Monograph Appendices/Annexes &amp; Build Dense Witness-Backed Master Reference Tables (Braid Words, Predictions, Propagated Calibration Bounds &amp; CODATA/PDG/AME2020 Errors)</a> <a href="../qou-anx0/"><code>qou-anx0</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-mba8/">Post-Stabilization Algorithms Annex Overhaul &amp; Prior-Art Pruning (app:mass-binding-algorithms + Scattered Algorithm Blocks)</a> <a href="../qou-mba8/"><code>qou-mba8</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1237,7 +1237,7 @@ details.bb-more > .bb-log-list {
 <h2>Core Deliverables</h2>
 <ol>
 <li>
-<p><strong>Lean 4 Formalization (<code>QOU/MathlibInfra/ConfinementLayerTower.lean</code>, <code>0 sorry</code>, <code>0 axiom</code>):</strong></p>
+<p><strong>Lean 4 Formalization (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MathlibInfra/ConfinementLayerTower.lean"><code>QOU/MathlibInfra/ConfinementLayerTower.lean</code></a>, <code>0 sorry</code>, <code>0 axiom</code>):</strong></p>
 <ul>
 <li><code>structure ConfinementLayer</code>: alphabet <code>Sigma_k</code>, trace/observability radical predicate, integer conservation matrix <code>A^{(k)} : Matrix (Fin d_k) (Fin m_k) Int</code>, primal cost <code>c^{(k)} : Fin m_k -> Real</code>, LP dual shadow price <code>y^{(k)}</code> &#x26; reduced cost <code>c_bar = c^{(k)} - (A^{(k)})^T y^{(k)}</code>, and <code>IsConfinedMotif</code> (strictly super-additive binding <code>c_w &#x3C; c_u + c_v</code> on conserved decompositions <code>A^{(k)} w = A^{(k)} (u + v)</code>).</li>
 <li><strong>Functorial Promotion Step (<code>promoteLayer</code>):</strong> confined motifs of <code>L_k</code> become the generator columns <code>Sigma_{k+1}</code> of <code>L_{k+1}</code>, while dual shadow-price jumps (<code>Delta mu</code>) supply residual couplings.</li>
@@ -1256,9 +1256,9 @@ details.bb-more > .bb-log-list {
 </li>
 </ol>
 <p>Claimed by claude/iterated-confinement-tower-chem-gb-20261123 (2026-11-23)</p>
-<p>PR #9212 opened on claude/iterated-confinement-tower-chem-gb-20261123 (4d6fd5439e37)</p>
-<p>Verified 100% merged on origin/main in PR #9212 (86ea08a2ed7): ConfinementLayerTower.lean (856 lines, 0 sorry) + 80-dps probe/witness + 6 molecular-construction blocks.</p>
-<p>Closed post-merge: landed on <code>origin/main</code> in PR #9997 (<code>2ef4ef0744ad28ff38a558f3e4288c728e00e19d</code>); division-free <code>CommRing</code> Lean + 80-dps proton-pinned witness (<code>14/14</code> green).</p>
+<p><a href="https://github.com/litlfred/qou/pull/9212">PR #9212</a> opened on claude/iterated-confinement-tower-chem-gb-20261123 (4d6fd5439e37)</p>
+<p>Verified 100% merged on origin/main in <a href="https://github.com/litlfred/qou/pull/9212">PR #9212</a> (86ea08a2ed7): ConfinementLayerTower.lean (856 lines, 0 sorry) + 80-dps probe/witness + 6 molecular-construction blocks.</p>
+<p>Closed post-merge: landed on <code>origin/main</code> in <a href="https://github.com/litlfred/qou/pull/9997">PR #9997</a> (<a href="https://github.com/litlfred/qou/commit/2ef4ef0744ad28ff38a558f3e4288c728e00e19d"><code>2ef4ef0744ad28ff38a558f3e4288c728e00e19d</code></a>); division-free <code>CommRing</code> Lean + 80-dps proton-pinned witness (<code>14/14</code> green).</p>
 
 
 </section>

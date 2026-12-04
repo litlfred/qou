@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../vqep/">EPIC fix 95 genuine Lean vacuity defects</a> <code>vqep</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../vqep/">EPIC fix 95 genuine Lean vacuity defects</a> <a href="../vqep/"><code>vqep</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../vqep/">EPIC fix 95 genuine Lean vacuity defects</a> <code>vqep</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../vqep/">EPIC fix 95 genuine Lean vacuity defects</a> <a href="../vqep/"><code>vqep</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-06-28T00:00:00Z">2026-06-28 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-06-28T00:00:00Z">2026-06-28 00:00 UTC</time></td></tr>
     </tbody></table>
@@ -1220,12 +1220,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Fix the genuine vacuity defects in <strong>braids-and-knots</strong>. Follow <code>docs/audits/vacuity-fix-playbook.md</code> (env, the 3 verified fix patterns, mandatory verify loop). Categories: trivial-true.</p>
+<p>Fix the genuine vacuity defects in <strong>braids-and-knots</strong>. Follow <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/vacuity-fix-playbook.md"><code>docs/audits/vacuity-fix-playbook.md</code></a> (env, the 3 verified fix patterns, mandatory verify loop). Categories: trivial-true.</p>
 <p>Pattern guide: self-assuming-projection -> try <strong>B</strong> (genuine-formalize via Mathlib) else <strong>C</strong> (name <code>def : Prop</code>); trivial-true -> <strong>A</strong> (derive the real computable prop) else <strong>C</strong>; placeholder-stub -> real formalisation/ref else A/C.</p>
 <p>Files (file:line - category - decl):</p>
 <ul>
-<li><code>braids-and-knots/pentagon-uv-commutation-woronowicz.lean:149</code> - trivial-true - <code>q_commutation_grade_one_half</code></li>
-<li><code>braids-and-knots/pentagon-uv-commutation-woronowicz.lean:274</code> - trivial-true - <code>pentagon_ascension_under_woronowicz</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/pentagon-uv-commutation-woronowicz.lean#L149"><code>braids-and-knots/pentagon-uv-commutation-woronowicz.lean:149</code></a> - trivial-true - <code>q_commutation_grade_one_half</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/pentagon-uv-commutation-woronowicz.lean#L274"><code>braids-and-knots/pentagon-uv-commutation-woronowicz.lean:274</code></a> - trivial-true - <code>pentagon_ascension_under_woronowicz</code></li>
 </ul>
 <p><strong>Done when:</strong> every file <code>lake build &#x3C;Module></code> green AND vacuity audit 0 flags; commit + push to <code>claude/ree-epsilon-lean-explain-knl2p0</code>.</p>
 

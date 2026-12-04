@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-01T23:34:46Z">2026-08-01 23:34 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Deriving <code>S = Q_β/E₀</code> (Subgoal-2) via the SDeformedVolume channel
 <code>S = Im 𝔙₄₁(u(q₀))</code> decouples into two orthogonal open pieces (audit
-<code>docs/audits/2026-08-01-derive-S-Qbeta-E0-leading-bound-decoupling.md</code>):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-01-derive-S-Qbeta-E0-leading-bound-decoupling.md"><code>docs/audits/2026-08-01-derive-S-Qbeta-E0-leading-bound-decoupling.md</code></a>):</p>
 <ul>
-<li><strong>proton sign flip</strong> ← the spin/imaginary part of <code>u(q₀)</code> (bean <code>qou-fook</code>);</li>
+<li><strong>proton sign flip</strong> ← the spin/imaginary part of <code>u(q₀)</code> (bean <a href="../qou-fook/"><code>qou-fook</code></a>);</li>
 <li><strong>muon magnitude</strong> ← THIS gap.</li>
 </ul>
 <p><strong>Proved bound (this pass, sorry-free):</strong>
@@ -1232,22 +1232,22 @@ details.bb-more > .bb-log-list {
 (since <code>Im²u ≥ 0</code>, <code>κ = √3/4 > 0</code>). So the spin part can only <em>decrease</em>
 <code>Im 𝔙₄₁</code>; the muon deficit (<code>S_μ = 2.054 × κ(ln q₀)²</code>) is UNREACHABLE by any
 real spin (<code>imV₄₁_leading_unreachable_of_lt</code>) ⇒ it must be a <code>Re u</code> enhancement.</p>
-<p><strong>Convergence with sibling #4515 (survivor <code>qou-iyj5</code>).</strong> PR #4515 reached the
+<p><strong>Convergence with sibling <a href="https://github.com/litlfred/qou/issues/4515">#4515</a> (survivor <a href="../qou-iyj5/"><code>qou-iyj5</code></a>).</strong> <a href="https://github.com/litlfred/qou/pull/4515">PR #4515</a> reached the
 same <code>A ≈ 2.05</code> gap from the exact figure-eight CS integral and sharpened it:
 the deficit is the boost-rapidity factor <code>c = √A ≈ 1.4305</code>, i.e. the effective
 rapidity is <code>√2.05·ln q₀</code> not the meridian rapidity <code>ln q₀</code>. The <code>O(u⁴)</code> NZ tail
-is EXCLUDED as the source by #4508 (radius of convergence <code>0.96 ≫ u = 0.104</code>).
-This bean's <code>imV₄₁_le_cuspModulus_reSq</code> is the Lean backing for #4515's
+is EXCLUDED as the source by <a href="https://github.com/litlfred/qou/issues/4508">#4508</a> (radius of convergence <code>0.96 ≫ u = 0.104</code>).
+This bean's <code>imV₄₁_le_cuspModulus_reSq</code> is the Lean backing for <a href="https://github.com/litlfred/qou/issues/4515">#4515</a>'s
 "spin only decreases <code>Im 𝔙₄₁</code>" claim.</p>
 <p><strong>Next honest step (open, do NOT fit):</strong> derive <code>c = √A ≈ 1.43</code> — the <code>O(1)</code>
 boost-rapidity enhancement — from the substrate geometry (why <code>√2.05·ln q₀</code>?).
 A <code>c</code> obtained by inverting <code>S_μ</code> is a fit and may not be wired as canonical
-(anti-laundering). Coordinate on <code>qou-iyj5</code> (sibling #4515).</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DUPLICATE.</strong> Duplicate of qou-yh67. Note also that its A=2.054 rests on the superseded CODATA-2018 muon S_leak and on a central value whose CAL-3 uncertainty (±1.262, qbeta-c3-barodd-sleak.witness.json) is 126x the value.</p>
-<p>Evidence: Same gap as yh67 (<code>c=√A≈1.43</code>), and yh67 is the declared successor of qou-iyj5, which 0pym says to coordinate on. A=2.054 uses the superseded CODATA-2018 <code>S_mu=0.00968298</code>. Witness <code>S_uncertainty.muon=1.262</code> gives sigma_A ≈ 268. The cited Lean (<code>imV₄₁_le_cuspModulus_reSq</code>, <code>imV₄₁_leading_unreachable_of_lt</code>, FigureEightComplexVolume.lean:252,265) is sorry-free but is algebra on the defined quadratic <code>V₄₁</code>.</p>
+(anti-laundering). Coordinate on <a href="../qou-iyj5/"><code>qou-iyj5</code></a> (sibling <a href="https://github.com/litlfred/qou/issues/4515">#4515</a>).</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DUPLICATE.</strong> Duplicate of <a href="../qou-yh67/">qou-yh67</a>. Note also that its A=2.054 rests on the superseded CODATA-2018 muon S_leak and on a central value whose CAL-3 uncertainty (±1.262, qbeta-c3-barodd-sleak.witness.json) is 126x the value.</p>
+<p>Evidence: Same gap as yh67 (<code>c=√A≈1.43</code>), and yh67 is the declared successor of <a href="../qou-iyj5/">qou-iyj5</a>, which 0pym says to coordinate on. A=2.054 uses the superseded CODATA-2018 <code>S_mu=0.00968298</code>. Witness <code>S_uncertainty.muon=1.262</code> gives sigma_A ≈ 268. The cited Lean (<code>imV₄₁_le_cuspModulus_reSq</code>, <code>imV₄₁_leading_unreachable_of_lt</code>, FigureEightComplexVolume.lean:252,265) is sorry-free but is algebra on the defined quadratic <code>V₄₁</code>.</p>
 <p>Status: <code>todo</code> → <code>scrapped</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

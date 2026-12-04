@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The blind spot, and it is in an existing audit rather than absent</h2>
-<p><code>computations/audits/witness_value_copy_audit.py</code> already covers the class I
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_value_copy_audit.py"><code>computations/audits/witness_value_copy_audit.py</code></a> already covers the class I
 set out to build — a script hardcoding a value another producer computed. It is
 a good audit and it has 271 live findings. <strong>The corpus-grep checklist is what
 stopped me duplicating it.</strong></p>
@@ -1236,9 +1236,9 @@ copy that already drifted is in neither the findings nor the clean set.</p>
 <p>Measured on the worked case: none of the three <code>N3_WITNESS_*</code> literals in
 <code>qbeta_habiro_integrality_kill_test</code> appears in any witness in the tree, so
 that audit reported nothing about them for the month they were stale against
-three failing cross-checks (<code>qou-l4q3</code>).</p>
+three failing cross-checks (<a href="../qou-l4q3/"><code>qou-l4q3</code></a>).</p>
 <h2>The complement: key on the NAME, not the value</h2>
-<p><code>computations/audits/drifted_witness_copy_audit.py</code>. A name does not change
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/drifted_witness_copy_audit.py"><code>computations/audits/drifted_witness_copy_audit.py</code></a>. A name does not change
 when the value it refers to does, so it survives the drift the value does not.
 Two checks, strongest first:</p>
 <ol>
@@ -1366,12 +1366,12 @@ paths.</strong></p>
 <td>nearest carrier is the probe's own witness</td>
 </tr>
 <tr>
-<td><code>probes/qbeta_closed_form_wiring_n4_to_n10.py:163</code> <code>BASELINE_N4_ppQ</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_closed_form_wiring_n4_to_n10.py#L163"><code>probes/qbeta_closed_form_wiring_n4_to_n10.py:163</code></a> <code>BASELINE_N4_ppQ</code></td>
 <td><code>qbeta-1ppq-achieved</code></td>
 <td></td>
 </tr>
 <tr>
-<td><code>qbeta/sdp_offset_quotient_reposing_probe.py:88</code> <code>C_FRAME_SEPARATION</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/sdp_offset_quotient_reposing_probe.py#L88"><code>qbeta/sdp_offset_quotient_reposing_probe.py:88</code></a> <code>C_FRAME_SEPARATION</code></td>
 <td><code>qbeta-braid-nf-sdp-offset</code></td>
 <td>21 digits shared with <code>cal4-disguise-hunt</code></td>
 </tr>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Branch: claude/anchor-followups-2026-08-08. CLAIMED by this session.</p>
-<p>Continues qou-zfex (wave 3, 76/101). Wave 4 = full corpus, 162 producers in
+<p>Continues <a href="../qou-zfex/">qou-zfex</a> (wave 3, 76/101). Wave 4 = full corpus, 162 producers in
 dependency order, --timeout 900, report at
 scratchpad/sweep.json.</p>
 <h2>Why the six earlier attempts died — established, not guessed</h2>
@@ -1264,21 +1264,21 @@ base 1b8b30758b97350c9120223748ebb04f9ee399c4, timeout 900 s,
 dirty witnesses — the per-witness revert worked. No witness value was ever
 hand-edited.</p>
 <p>Left a live ORPHAN producer behind on the kill (<code>a4_brunnian_deficit_closed_form.py</code>,
-PID 27523, PGID/SID 6261 = the dead wave's session, producer #28); killed it
+PID 27523, PGID/SID 6261 = the dead wave's session, producer <a href="https://github.com/litlfred/qou/issues/28">#28</a>); killed it
 before it could write. An identical orphan (<code>term5_aK_audit.py</code>, PID 7180) was
 found and killed at session start — orphans outlive the wave and WILL dirty the
 tree unattributed. Worth checking for one after any future kill.</p>
 <h3>Failure triage — 6 FAILED (survives the C→D change; these are trace-independent)</h3>
-<p><strong>(b) timeout — 1.</strong> <code>audits/term5_aK_audit.py</code>, exit <code>timeout</code>, 900.13 s,
+<p><strong>(b) timeout — 1.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/term5_aK_audit.py"><code>audits/term5_aK_audit.py</code></a>, exit <code>timeout</code>, 900.13 s,
 touched 0. Chronic and known; not a bug.</p>
 <p><strong>(c) missing upstream — 3, ONE shared root cause.</strong>
-<code>audits/delta_n2_placeholder_audit.py</code> (exit 1, "Run its producer first."),
-<code>audits/deuteron_delta_i_audit.py</code> (exit 1, same),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/delta_n2_placeholder_audit.py"><code>audits/delta_n2_placeholder_audit.py</code></a> (exit 1, "Run its producer first."),
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/deuteron_delta_i_audit.py"><code>audits/deuteron_delta_i_audit.py</code></a> (exit 1, same),
 <code>compound_binding_via_differences.py</code> (exit 1, EMPTY stderr_tail — it prints its
 error to stdout, so the report's stderr-only tail hides it; a naive triage
 mis-buckets this one as a genuine bug).
 All three need <code>atomic-braid-mass-table.witness.json</code>, which <strong>exists nowhere in
-the tree and has no producer</strong>. <code>audits/witness_provenance_audit.py:16</code> documents
+the tree and has no producer</strong>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_provenance_audit.py#L16"><code>audits/witness_provenance_audit.py:16</code></a> documents
 it as <code>(off-main)</code> — a hand-edited legacy artifact predating WitnessBuilder, null
 provenance. NOT a dependency-ordering problem: no ordering can produce it. These
 three cannot pass until that witness is restored or the consumers are retired.</p>
@@ -1309,7 +1309,7 @@ while the upstream is absent.</li>
 </ul>
 <h3>One result a human should look at</h3>
 <p><code>binding_energy_categorical_deuteron.py</code> → ANCHOR_MIGRATION_INFERRED on
-<code>computations/binding-energy-categorical-deuteron.witness.json</code>. That verdict is
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding-energy-categorical-deuteron.witness.json"><code>computations/binding-energy-categorical-deuteron.witness.json</code></a>. That verdict is
 'review' by design and is NOT in KEEP, so it was reverted. It will resurface in
 the post-C→D re-run.</p>
 <h3>Scope note for the re-run</h3>
@@ -1349,7 +1349,7 @@ the witness to make three audits resolve would do exactly that, and would
 reinstate a six-term formula carrying 24-54 % errors.</p>
 <p>The legitimate residue is documentation drift only: the three audits that cite
 the witness (<code>2026-05-17-p4tt-migration-triage.md:60</code>,
-<code>2026-05-10-workplan-0b-script-rewire-handoff.md:267</code>, <code>coordination/1ppb.md:132</code>)
+<code>2026-05-10-workplan-0b-script-rewire-handoff.md:267</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppb.md#L132"><code>coordination/1ppb.md:132</code></a>)
 predate the deprecation and read as though the artifact were live. That is a
 doc-note fix, NOT a regen item, and it should be split out of this bean's
 regen queue so a future sweep does not pick it up as work.</p>

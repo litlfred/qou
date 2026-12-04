@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>scripts/setup-folio-assistant.sh</code> moves the platform clone to <code>$REF</code> <strong>only when
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> moves the platform clone to <code>$REF</code> <strong>only when
 the clone's tree is clean</strong> ("never clobber uncommitted local work"). When it is
 dirty it prints a bare <code>info</code> line and moves on.</p>
 <p><code>qa-sweep</code> rewrites <code>content/pipeline/script-sidecars/*.script.json</code>
@@ -1224,8 +1224,8 @@ dirty it prints a bare <code>info</code> line and moves on.</p>
 pipeline dirties the clone, and from then on the checkout step is silently
 skipped forever. The more the pipeline is used, the more permanently stale it
 becomes.</p>
-<p><strong>Measured this session:</strong> the clone sat at <code>c396c1f</code>, <strong>65 commits behind the
-pin</strong> <code>e1030e8</code> (<code>.folio-assistant-pin</code>). Nothing reported it — not the setup
+<p><strong>Measured this session:</strong> the clone sat at <a href="https://github.com/litlfred/qou/commit/c396c1f"><code>c396c1f</code></a>, <strong>65 commits behind the
+pin</strong> <a href="https://github.com/litlfred/qou/commit/e1030e8"><code>e1030e8</code></a> (<code>.folio-assistant-pin</code>). Nothing reported it — not the setup
 script, not <code>check-sidecars.sh</code>, not the session-start hook.</p>
 <h2>The cost — a session's QA findings, wrong</h2>
 <p>Every <code>qa-sweep</code> I ran used that off-pin code, and two findings I reported were
@@ -1238,12 +1238,12 @@ finding. Re-tested <strong>at the pin</strong>: <code>physics-names-knot-operati
 safe at the pinned version. The finding was the stale clone, not the sweep.</li>
 <li><strong>STANDS — the label-less-prose enumeration gap.</strong> <code>walkBlocks(walkRoot)</code> does
 not enumerate a <code>prose()</code> block with no label (<code>blocks: 0</code>). Fixed upstream in
-folio-assistant <code>b48cff7</code> ("walk: separate what is in the graph from what prose
+folio-assistant <a href="https://github.com/litlfred/qou/commit/b48cff7"><code>b48cff7</code></a> ("walk: separate what is in the graph from what prose
 ships", adds <code>includeUnlabelled: true</code>) — but the <strong>pin predates that commit</strong>,
 so it is live for qou until the pin is bumped. Of the 51 criterion-stale
 sidecars, 45 are labelled (targetable) and 5 are not.</li>
 </ul>
-<p>Unaffected: the 376 / 51 / 325 sidecar-state measurement on <code>qou-zjfs</code> is computed
+<p>Unaffected: the 376 / 51 / 325 sidecar-state measurement on <a href="../qou-zjfs/"><code>qou-zjfs</code></a> is computed
 from committed <code>.qa.json</code> bytes, not by running the pipeline, so it is independent
 of clone version and stands.</p>
 <h2>The fix in this branch</h2>
@@ -1256,11 +1256,11 @@ matches nothing and never fired.</p>
 <p>Verified both directions: silent at the pin; at <code>HEAD~7</code> + dirty it reports
 <em>"NOT at e1030e8… (40 commit(s) behind); it is at 1dd31a3"</em>.</p>
 <h2>Not done here</h2>
-<p>Bumping <code>.folio-assistant-pin</code> to pick up <code>b48cff7</code> (and 235 other commits) is an
+<p>Bumping <code>.folio-assistant-pin</code> to pick up <a href="https://github.com/litlfred/qou/commit/b48cff7"><code>b48cff7</code></a> (and 235 other commits) is an
 owner call with its own blast radius — the pin exists precisely so the pipeline
 does not move under the corpus. Flagged, not done.</p>
 <h2>Closed 2026-08-29</h2>
-<p>The pin bump this bean deferred was done: #5561, merged. Main carries <code>428ca5c98c</code> and
+<p>The pin bump this bean deferred was done: <a href="https://github.com/litlfred/qou/issues/5561">#5561</a>, merged. Main carries <a href="https://github.com/litlfred/qou/commit/428ca5c98c"><code>428ca5c98c</code></a> and
 <code>report_off_ref</code> is silent against it. Re-verified in <a href="docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md">docs/audits/2026-08-29-rsk-plancherel-arc-currency-review.md</a>.</p>
 
 

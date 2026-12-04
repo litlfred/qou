@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <code>qou-2002</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-25T18:37:52Z">2026-08-25 18:37 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:29:32Z">2026-11-28 15:29 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>2026-11-16 — CODATA m_e Relative Uncertainty Floor &#x26; Dimensionless Ratio Cancellation Formalized (PR #8169)</h2>
+<h2>2026-11-16 — CODATA m_e Relative Uncertainty Floor &#x26; Dimensionless Ratio Cancellation Formalized (<a href="https://github.com/litlfred/qou/pull/8169">PR #8169</a>)</h2>
 <ul>
 <li>
-<p><strong>Lean 4 formalization</strong> (<code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code>, <code>0</code> <code>sorry</code>):</p>
+<p><strong>Lean 4 formalization</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code></a>, <code>0</code> <code>sorry</code>):</p>
 <ul>
 <li><code>relVarProduct_ge_me_floor</code>: proves that for any dimensional MeV observable <code>M = m_e · R</code>, <code>(σ_M/M)² = (σ_{m_e}/m_e)² + (σ_R/R)² ≥ (σ_{m_e}/m_e)²</code>.</li>
 <li><code>dimensionless_mass_ratio_cancels_me</code>: proves <code>(m_e · R₁) / (m_e · R₂) = R₁ / R₂</code> for <code>m_e ≠ 0</code>.</li>
 </ul>
 </li>
 <li>
-<p><strong>50-dps verification probe</strong>: <code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code> (<code>σ(m_e)/m_e = 16 / 51099895069 ≈ 3.13112188946675e-10</code>, effective decimal digits <code>-log₁₀(σ_{m_e}/m_e) = 9.50430002568</code>, PR <code>litlfred/qou#8169</code>, head <code>32d6039de208cfa3dab898932c88023a55ef3267</code>).</p>
+<p><strong>50-dps verification probe</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_normalisation_and_scale_bounds_probe.py"><code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code></a> (<code>σ(m_e)/m_e = 16 / 51099895069 ≈ 3.13112188946675e-10</code>, effective decimal digits <code>-log₁₀(σ_{m_e}/m_e) = 9.50430002568</code>, PR <a href="https://github.com/litlfred/qou/issues/8169"><code>litlfred/qou#8169</code></a>, head <a href="https://github.com/litlfred/qou/commit/32d6039de208cfa3dab898932c88023a55ef3267"><code>32d6039de208cfa3dab898932c88023a55ef3267</code></a>).</p>
 </li>
 <li>
-<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <code>#10043</code> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <code>3da1373c284e</code>) onto <code>origin/main</code> at <code>740a99bd6058f78f9afa99c782c3057755a3d148</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
+<p><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10043"><code>#10043</code></a> (<code>claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/3da1373c284e"><code>3da1373c284e</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/740a99bd6058f78f9afa99c782c3057755a3d148"><code>740a99bd6058f78f9afa99c782c3057755a3d148</code></a> (<code>MISSING: 0</code>). Marked <code>completed</code>.</p>
 </li>
 </ul>
 

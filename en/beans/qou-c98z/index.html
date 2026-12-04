@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-11T14:48:36Z">2026-09-11 14:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:24Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p><strong>Question asked (owner, 2026-09-11): "all assertions proved in lean?"</strong> Answer: <strong>no</strong>,
 and the two senses of "assertion" in this repo have very different answers. Measured on
-<code>main</code> <code>492a90a42e</code> (the merge of PR #7166), not quoted.</p>
+<code>main</code> <a href="https://github.com/litlfred/qou/commit/492a90a42e"><code>492a90a42e</code></a> (the merge of <a href="https://github.com/litlfred/qou/pull/7166">PR #7166</a>), not quoted.</p>
 <h2>Sense 1 — witness <code>assertions[]</code>: computational checks, NOT Lean</h2>
 <p>The word "assertion" in a <code>*.witness.json</code> means an entry of the <code>assertions[]</code> array
 (<code>{name, passed, ...}</code> plus <code>allPassed</code>). These are Python checks a producer runs on its
@@ -1389,7 +1389,7 @@ gives. The truth is between, and the 435 is the one that needs no interpretation
 neither of the two exemptions: it does not increase precision, and it is not
 corpus-derived in the sense that lets a reviewer check it against an artifact — deciding
 what each of the 435 should cite is judgement, 435 times. Prior work is
-<strong>single-instance</strong> (<code>qou-w45u</code>, one file, completed as stale) plus the
+<strong>single-instance</strong> (<a href="../qou-w45u/"><code>qou-w45u</code></a>, one file, completed as stale) plus the
 <code>resolve-N-placeholders-in-&#x3C;module></code> family; <strong>nothing owns the corpus-wide figure</strong>, which
 is why this bean exists.</p>
 <p><strong>Next step if the owner wants it</strong>, cheapest-first:</p>
@@ -1470,12 +1470,12 @@ no sweep to propose. The whole "§1 is not being kept" section above is void.</p
 </thead>
 <tbody>
 <tr>
-<td><code>observations/higgs-t28.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/higgs-t28.lean"><code>observations/higgs-t28.lean</code></a></td>
 <td>conjecture</td>
 <td>3 sorries in the conjecture <strong>instance</strong> — §3b honest open-state</td>
 </tr>
 <tr>
-<td><code>nuclear-interactions/periodic-table-demand-conjecture.lean</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/periodic-table-demand-conjecture.lean"><code>nuclear-interactions/periodic-table-demand-conjecture.lean</code></a></td>
 <td>remark</td>
 <td>4, same pattern, canonical instance</td>
 </tr>
@@ -1596,9 +1596,9 @@ definitional alias, or from outside <code>content/**</code>. Every such miss mov
 187 into the 47, so <strong>187 is an upper bound on the open set</strong> — and 47 is a lower bound on
 the discharged set, which is the conservative direction for a claim about what is proved.</p>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-rtxm</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-rtxm/"><code>qou-rtxm</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <ul>
-<li>Round 83 (<code>lane-e667</code>): Formalized <code>qou-xc8t</code>, <code>cdup</code>, <code>qdzu</code>, <code>qou-9e7p</code>, <code>qou-c98z</code> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code> -> <code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <code>litlfred/qou#8446</code> (<code>status: in-progress</code>).</li>
+<li>Round 83 (<code>lane-e667</code>): Formalized <a href="../qou-xc8t/"><code>qou-xc8t</code></a>, <a href="../cdup/"><code>cdup</code></a>, <a href="../qdzu/"><code>qdzu</code></a>, <a href="../qou-9e7p/"><code>qou-9e7p</code></a>, <a href="./"><code>qou-c98z</code></a> in <code>QOU.Foundations.TruncatedJetMinorStabilityCellAxialContentBridgePrecisionFloorSignSeparationOrderedImportInheritanceConjectureAuditLedger</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/aa00fee380c7d4aad9c2a05a9bab09078a582bd9"><code>aa00fee380c7d4aad9c2a05a9bab09078a582bd9</code></a> -> <a href="https://github.com/litlfred/qou/commit/36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a"><code>36e5ef216683fe9a0a37836e3fbfd0bf5fd7ed3a</code></a>, <code>scriptHash=0bcb4f55d2e1bf88729ec0af6984c5f97ce5fe17beee4851f2d6cc29ea159aa8</code>) in PR <a href="https://github.com/litlfred/qou/issues/8446"><code>litlfred/qou#8446</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

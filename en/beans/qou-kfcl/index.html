@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:49:53Z">2026-08-23 16:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:53Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ import QOU.CategoricalDqSquared
 </code></pre>
 <p>Not a warning. <strong>The two modules cannot both be imported by anything, ever.</strong></p>
 <h3>The population</h3>
-<p>Scanning every <code>def</code>/<code>abbrev</code> in <code>folio/quantum-observable-universe/lean</code>,
+<p>Scanning every <code>def</code>/<code>abbrev</code> in <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean"><code>folio/quantum-observable-universe/lean</code></a>,
 tracking <code>namespace</code> / <code>section</code> / <code>end</code>: <strong>38 fully-qualified names are
 declared in more than one module.</strong> Each is a module pair (or triple) that is
 mutually un-importable.</p>
@@ -1304,7 +1304,7 @@ halves of any colliding pair, so nothing ever trips. Measured 2026-08-23:
 which is exactly how this surfaced.</li>
 </ul>
 <h3>What it cost, concretely</h3>
-<p><code>qou-u87j</code>'s <code>QOU.CategoricalQExtDeriv</code> pair needs <code>R_q</code> in
+<p><a href="../qou-u87j/"><code>qou-u87j</code></a>'s <code>QOU.CategoricalQExtDeriv</code> pair needs <code>R_q</code> in
 <code>lean/QOU/QuantumObservableUniverse/Instanton.lean</code>. There is no "the" <code>R_q</code> to
 import: five library declarations under three namespaces, two of them
 disagreeing about the ring. That fix is parked on this bean.</p>
@@ -1323,7 +1323,7 @@ that stops 38 becoming 40.</li>
 <h3>Related</h3>
 <ul>
 <li><a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a> — where this surfaced; the <code>CategoricalQExtDeriv</code> fix is blocked on it.</li>
-<li><code>qou-ooeb</code> (completed) is a <em>different</em> thing: redundant <code>QOU.Foo.</code> prefixes on declarations inside <code>namespace QOU.Foo</code>, a style warning. These are hard import errors.</li>
+<li><a href="../qou-ooeb/"><code>qou-ooeb</code></a> (completed) is a <em>different</em> thing: redundant <code>QOU.Foo.</code> prefixes on declarations inside <code>namespace QOU.Foo</code>, a style warning. These are hard import errors.</li>
 </ul>
 <p>Not started.</p>
 <h2>Correction and gate 2026-08-23 — 65 FQNs / 64 pairs, and the first count was wrong</h2>
@@ -1408,7 +1408,7 @@ was established, and it is the only method here that has not been wrong yet.</p>
 </tbody>
 </table>
 <p>So this bean has no mechanical subset either, which is the same conclusion
-<code>qou-u87j</code> option 3 reached about mirror drift, arrived at independently. Two
+<a href="../qou-u87j/"><code>qou-u87j</code></a> option 3 reached about mirror drift, arrived at independently. Two
 scans of two different populations, same answer: <strong>the duplication is not
 clerical.</strong></p>
 <h3>Done: <code>QOU/scratch_fusion.lean</code> deleted</h3>
@@ -1436,7 +1436,7 @@ invent at the tail of a session. No cycle blocks it: <code>GroundRing</code> doe
 import <code>WeierstrassProjection</code>.</p>
 <p>Corpus-wide there are still 100 <code>abbrev R_q</code> declarations, so whatever module
 gets created is the target for a much wider sweep than these two.</p>
-<h2>2026-08-23 — the minimal ground-ring module exists, and unblocked <code>qou-u87j</code></h2>
+<h2>2026-08-23 — the minimal ground-ring module exists, and unblocked <a href="../qou-u87j/"><code>qou-u87j</code></a></h2>
 <p>The owner call this bean deferred has been taken: <code>QOU/GroundRingCore.lean</code>
 is the minimal module it described — <code>R_q</code>, <code>q_param</code>, <code>q_inv_param</code>,
 <code>q_param_mul_inv</code>, and <strong>one</strong> Mathlib import
@@ -1536,7 +1536,7 @@ RSK–Burnside work.</p>
 file — a ratchet loosening should never be silent. Put it back to 56 when that
 pair is resolved.</p>
 <hr>
-<h2>RE-MEASURED 2026-08-30 — 26 compiler-confirmed pairs, not 38, and the guard is now committed (PR #6191)</h2>
+<h2>RE-MEASURED 2026-08-30 — 26 compiler-confirmed pairs, not 38, and the guard is now committed (<a href="https://github.com/litlfred/qou/pull/6191">PR #6191</a>)</h2>
 <p><strong>Do not quote the 38.</strong> It was a parse-only count with one compiler
 spot-check. Today's figure is <strong>26 module pairs over 22 distinct
 fully-qualified names</strong>, every one confirmed by writing a two-line probe
@@ -1545,7 +1545,7 @@ that imports both modules and running <code>lean</code> on it. Propose stage off
 <p><strong>The 38 → 26 difference is NOT attributed, and it is both things at once.</strong>
 Real drain: <code>QOU/scratch_fusion.lean</code> no longer exists, so the
 <code>QOU.BraidsKnots.S3 / cyclic_perm / resolvent</code> rows are gone, and the
-<code>QOU.Archimedean.R_q</code> row was fixed today (PR #6140). Detector change: four
+<code>QOU.Archimedean.R_q</code> row was fixed today (<a href="https://github.com/litlfred/qou/pull/6140">PR #6140</a>). Detector change: four
 false-positive classes were found and fixed while calibrating, listed below.
 I did not separate the two contributions and the numbers should not be read
 as though I had.</p>
@@ -1604,7 +1604,7 @@ it exits 0. <code>QOU.Mathlib.addCell</code> is the worked case — <code>YoungD
 is imported by <code>QOU.lean</code>, <code>YoungDiagramAddCell</code> is not.</p>
 <p><strong>So <code>lean QOU.lean</code> exit 0 is not a corpus-wide gate</strong> and must not be quoted
 as one. The corpus-wide measurement is <code>lean_cone_triage.py</code> over every module
-(2128 up-to-date / 210 ok / 0 blocked after #6140); that is what "180 → 0"
+(2128 up-to-date / 210 ok / 0 blocked after <a href="https://github.com/litlfred/qou/issues/6140">#6140</a>); that is what "180 → 0"
 rests on, and it is unaffected.</p>
 <p>Drain shape: <strong>11</strong> names have a zero-importer side, <strong>10</strong> have zero
 importers on both sides, and only <strong>3</strong> need a judgement about which
@@ -1615,13 +1615,13 @@ mean dead, since a content-block <code>.lean</code> sibling can still resolve fr
 <h3>WITHDRAWN: "the 21 mechanical renames are safe to batch"</h3>
 <p>Opening the first pair refutes it. <code>QOU.Archimedean.T_pp</code> exists <strong>three</strong>
 times, not twice: the two library modules the audit reports, plus
-<code>mass-theory/beta-decay-transfer-matrix.lean</code> — a <strong>content-block sibling in
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.lean"><code>mass-theory/beta-decay-transfer-matrix.lean</code></a> — a <strong>content-block sibling in
 the same namespace</strong>, drifted from the library copy (195 lines vs 97, a
 bespoke <code>TM</code> vs <code>Matrix (Fin 2) (Fin 2) ℝ</code>). Its <code>.ts</code> sets
 <code>lean: { ref: "qou:QOU.Archimedean.beta_decay_transfer_matrix", validation: "not_checked" }</code>, and the sibling wins candidate-1 resolution — so the sibling
 is what the block's checkers audit while the library file is what collides.</p>
 <p>Renaming in the library file to drain a collision would push a drifted mirror
-further apart. <strong>The drain is entangled with <code>qou-u87j</code></strong> (mirror drift,
+further apart. <strong>The drain is entangled with <a href="../qou-u87j/"><code>qou-u87j</code></a></strong> (mirror drift,
 <code>check-mirror-drift.ts</code>, 141 same-FQN pairs / 35 drifted). Each pair needs a
 content-sibling check first; there is no safe blind batch.</p>
 <p>The audit scans <code>lean/QOU/</code> only — recorded as a SCOPE section in the script
@@ -1636,16 +1636,16 @@ module (11 modules); <code>NuclearGroebnerReduction</code> renamed <code>BraidWo
 throughout: each module <code>lean</code>-direct exit 0 with olean rebuilt,
 <code>lean QOU.lean</code> exit 0, <code>--verify</code> 26 → 7, baseline regenerated and passing.</p>
 <p><strong>The 7 left are decisions.</strong> Five entangled with a sibling (<code>T_pp</code>, <code>T_nn</code>,
-<code>BraidKnot.heckeH</code>, <code>qInt</code>, <code>writhe</code>) — drain with <code>qou-u87j</code>. Two are one
+<code>BraidKnot.heckeH</code>, <code>qInt</code>, <code>writhe</code>) — drain with <a href="../qou-u87j/"><code>qou-u87j</code></a>. Two are one
 call over one module pair: <code>addCell</code> / <code>IsAddableCell</code>,
 <code>YoungDiagramAddCell</code> (2 importers) vs <code>YoungDiagramAddable</code> (1, in the root
 build), both consumed.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — Canonical Namespace &#x26; GroundRingCore Audit (PR #8157)</h2>
+<h2>2026-11-16 — Canonical Namespace &#x26; GroundRingCore Audit (<a href="https://github.com/litlfred/qou/pull/8157">PR #8157</a>)</h2>
 <ul>
 <li>Verified <code>QOU/GroundRingCore.lean</code> (<code>QOU.GroundRing.R_q</code>, <code>q_param</code>, <code>q_inv_param</code>, <code>q_param_mul_inv</code>) and isolated <code>QOU.Foundations.FrobeniusHopfMarkovBridge</code> in its own conflict-free namespace wired into <code>QOU.lean</code> (0 duplicate FQNs).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <code>16f8c01498462170d1ad98f5b5426233d3feea7d</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8157">https://github.com/litlfred/qou/pull/8157</a> (commit <a href="https://github.com/litlfred/qou/commit/16f8c01498462170d1ad98f5b5426233d3feea7d"><code>16f8c01498462170d1ad98f5b5426233d3feea7d</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

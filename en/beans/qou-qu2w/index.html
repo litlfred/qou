@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-08-25 while flipping <code>_habiro_coefficient_extract.py</code> to the
-canonical <code>bring_color_weighted</code> p-n interface (bean <code>qou-cds4</code>, PR #5801).
+canonical <code>bring_color_weighted</code> p-n interface (bean <a href="../qou-cds4/"><code>qou-cds4</code></a>, <a href="https://github.com/litlfred/qou/pull/5801">PR #5801</a>).
 <strong>NOT caused by that flip</strong> — both producers disagreed by this factor before it.</p>
 <p>Two producers compute tr_M(⁴He) at q₀, both now in the canonical frame:</p>
 <pre><code>habiro-coefficients-helium-4.witness.json      0.16097414544240738
@@ -1237,7 +1237,7 @@ compute_tau_M_nucleon_H3 (closed_form_tau_M)
 different objects under one name. Worth settling: the habiro chain feeds 25
 committed mass-table witnesses and ~72 consumers, and <code>compute_tau_M_nucleon_H3</code>
 feeds the closed-form path.</p>
-<p>Not in scope for PR #5801, which changes only the interface convention.
+<p>Not in scope for <a href="https://github.com/litlfred/qou/pull/5801">PR #5801</a>, which changes only the interface convention.
 Recorded in docs/audits/2026-08-23-habiro-mass-table-convention-c-attribution.md.</p>
 <h2>ROOT-CAUSED AND FIXED 2026-08-26 (owner: "fix all issues found")</h2>
 <p><strong>Not a convention difference.</strong> Both producers are convention D — the habiro
@@ -1287,8 +1287,8 @@ closed-form machinery against the empirical slow path within one frame, which
 is what the 2026-06-03 audit says to preserve. NOTE the name collision: a local
 function shares the canonical helper's name and now computes something
 different. Flagged in-file.</p>
-<p>Measured by <code>probes/nucleon_h3_marshalling_divergence_probe.py</code>.</p>
-<h2>CLOSED 2026-08-26 — landed on main (PR #5821 cone, merge 0bc2794da9)</h2>
+<p>Measured by <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nucleon_h3_marshalling_divergence_probe.py"><code>probes/nucleon_h3_marshalling_divergence_probe.py</code></a>.</p>
+<h2>CLOSED 2026-08-26 — landed on main (<a href="https://github.com/litlfred/qou/pull/5821">PR #5821</a> cone, merge 0bc2794da9)</h2>
 <p><code>closed_form_tau_M.compute_tau_M_nucleon_H3</code> now routes through the
 d-preserving <code>chi_monotone_transfer.chi_all_lambda</code> instead of
 <code>marshal_to_chi_lambda_braid</code>, which flattened each nucleon's two

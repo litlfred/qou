@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T09:03:15Z">2026-09-13 09:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
     </tbody></table>
@@ -1230,13 +1230,13 @@ proposal to trust new code: the sparse path is already the corpus's own
 correctness reference for this number, and it is the faster one.</p>
 <h2>Why it matters more than a wall-clock figure</h2>
 <p>The dense probe's resume cache <strong>stamps on a hash of the whole source file</strong>
-(deliberately — <code>qou-z3q9</code>, after a patched run served 14/30 rows computed by
+(deliberately — <a href="../qou-z3q9/"><code>qou-z3q9</code></a>, after a patched run served 14/30 rows computed by
 the unpatched code). Correct, but it means <strong>any</strong> edit to that probe, a
-comment included, costs a full 30/30 recompute. During <code>qou-q2q7</code> that turned
+comment included, costs a full 30/30 recompute. During <a href="../qou-q2q7/"><code>qou-q2q7</code></a> that turned
 two rounds of docstring corrections into ~80 minutes of pure recompute. The
 cost is not the run, it is the tax on every future edit.</p>
-<p><code>qou-4383</code> independently found <code>atomic_tr_m_helium4.py</code> and
-<code>binding_combiner_markov_peel_fallback.py</code> over 1200 s, and <code>qou-za3q</code> recorded
+<p><a href="../qou-4383/"><code>qou-4383</code></a> independently found <code>atomic_tr_m_helium4.py</code> and
+<code>binding_combiner_markov_peel_fallback.py</code> over 1200 s, and <a href="../qou-za3q/"><code>qou-za3q</code></a> recorded
 that "the sparse probe was already ahead of the dense ones". This is the same
 pattern with the replacement already written and gated.</p>
 <h2>What the work is</h2>
@@ -1249,19 +1249,19 @@ byte-equality of the results against the committed witnesses before swapping.</p
 <p>The germ/Ω₂ build could keep its own stamp while the <strong>per-partition rows</strong> key
 on <code>(λ, q, word)</code> only — then a docstring edit stops invalidating 30 partitions
 of arithmetic that did not change. Narrower than the file hash and still
-immune to the <code>qou-z3q9</code> failure, since the row key names everything the row
+immune to the <a href="../qou-z3q9/"><code>qou-z3q9</code></a> failure, since the row key names everything the row
 depends on.</p>
 <h2>Do not</h2>
 <p>Widen the cache stamp back to <code>(q, n)</code>. That is the exact PRESENT-vs-CURRENT
-defect <code>qou-z3q9</code> closed, and it made an "is the output identical?" check
+defect <a href="../qou-z3q9/"><code>qou-z3q9</code></a> closed, and it made an "is the output identical?" check
 circular.</p>
-<p>Parents / siblings: <code>qou-4383</code> (slow producers), <code>qou-za3q</code> (which recorded the
-sparse advantage), <code>qou-q2q7</code> (where the tax was paid), <code>qou-z3q9</code> (the stamp).</p>
+<p>Parents / siblings: <a href="../qou-4383/"><code>qou-4383</code></a> (slow producers), <a href="../qou-za3q/"><code>qou-za3q</code></a> (which recorded the
+sparse advantage), <a href="../qou-q2q7/"><code>qou-q2q7</code></a> (where the tax was paid), <a href="../qou-z3q9/"><code>qou-z3q9</code></a> (the stamp).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "docs(qou-q2q7,qou-za3q,qou-bimg): close the naming half, tick three sibling-done items, open the perf bean"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8396">#8396</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "docs(<a href="../qou-q2q7/">qou-q2q7</a>,<a href="../qou-za3q/">qou-za3q</a>,<a href="./">qou-bimg</a>): close the naming half, tick three sibling-done items, open the perf bean"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-12-03 — checked whether the "closing word" commit finished it (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p>It did not. On main <code>7d3442341</code>, <code>computations/deltalambda/triton_magnus_omega2_sign_probe.py</code> never calls <code>pairing_for_word</code>; it carries a far-commutativity shortcut ported from the sparse probe (line 278) but still aggregates densely. The 2026-09-13 commit closed the naming half only. Not done here: verifying the swap needs one ~40 min dense run plus a field-by-field witness comparison. Stays <code>todo</code>.</p>
+<p>It did not. On main <a href="https://github.com/litlfred/qou/commit/7d3442341"><code>7d3442341</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/triton_magnus_omega2_sign_probe.py"><code>computations/deltalambda/triton_magnus_omega2_sign_probe.py</code></a> never calls <code>pairing_for_word</code>; it carries a far-commutativity shortcut ported from the sparse probe (line 278) but still aggregates densely. The 2026-09-13 commit closed the naming half only. Not done here: verifying the swap needs one ~40 min dense run plus a field-by-field witness comparison. Stays <code>todo</code>.</p>
 
 
 </section>

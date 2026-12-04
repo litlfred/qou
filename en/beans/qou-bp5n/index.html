@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T03:30:00Z">2026-08-08 03:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T18:52:58Z">2026-11-20 18:52 UTC</time></td></tr>
     </tbody></table>
@@ -1238,7 +1238,7 @@ all along — "Mathlib has Jensen's formula, the Nevanlinna value-distribution
 cone (<code>Analysis/Complex/ValueDistribution/</code>)". I contradicted a correct
 statement sitting in the file I was editing.</p>
 <p>Only <strong>Borel-Carathéodory</strong> was genuinely absent, and it is now done
-(bean qou-8cwi).</p>
+(bean <a href="../qou-8cwi/">qou-8cwi</a>).</p>
 <h2>Do</h2>
 <p>Not "add Jensen". Find out how much of the bridge is already free:</p>
 <ol>
@@ -1247,7 +1247,7 @@ statement sitting in the file I was editing.</p>
 Determine whether it already equals the classical <code>N(r) = sum_{|a_n|&#x3C;r} log(r/|a_n|)</code>
 or needs an unfolding lemma.</li>
 <li>If it does, the Hadamard step "exponent of convergence &#x3C;= order" (bean
-qou-c3if) may be a short derivation rather than a build.</li>
+<a href="../qou-c3if/">qou-c3if</a>) may be a short derivation rather than a build.</li>
 <li>Only then write anything.</li>
 </ol>
 <h2>ROAST</h2>
@@ -1259,7 +1259,7 @@ the reason the bean says READ FIRST rather than WRITE FIRST.</p>
 deliverable here is a correction plus a scoping check, not a theorem. It is
 beaned because the wrong claim is in a pushed commit message and would otherwise
 send the next agent to rebuild machinery that already exists — the same failure
-mode as the qou-fl4t "DG Section 4.5" misread, twice in one session.</p>
+mode as the <a href="../qou-fl4t/">qou-fl4t</a> "DG Section 4.5" misread, twice in one session.</p>
 <p><strong>"Why did you get it wrong?"</strong> Same root cause both times: I asserted a
 structural fact about a source (DG's paper; Mathlib) without running the
 one-line check. The check here is <code>run_cmd</code> over <code>env.constants</code>, and it takes
@@ -1267,22 +1267,22 @@ under a minute. It should precede any "Mathlib lacks X" claim, and any such
 claim in this corpus that was not made that way should be treated as unverified.</p>
 <h3>Progress Update (2026-11-17, Round 60 — lane-e667)</h3>
 <ul>
-<li><strong>PR:</strong> <code>litlfred/qou#8299</code> (<code>https://github.com/litlfred/qou/pull/8299</code>), head <code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8299"><code>litlfred/qou#8299</code></a> (<code>https://github.com/litlfred/qou/pull/8299</code>), head <a href="https://github.com/litlfred/qou/commit/7794a07bbdcd4212b670d7ed777098efe60dc9a4"><code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code></a> (<code>COMMIT1 = a21b136d3f122bac6df50bab417b7232ca55064f</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 7794a07bbdcd4212b670d7ed777098efe60dc9a4</code> (<code>https://github.com/litlfred/qou/pull/8299#issuecomment-6945265144</code>).</li>
 <li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/AnnulusWindingLogCountingLieCurvatureHemisphereInversionZAxisBound.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
 <ul>
-<li><code>qou-argp</code>: <code>annulus_winding_step_and_single_zero_uniqueness</code>.</li>
-<li><code>qou-bp5n</code>: <code>radial_log_counting_decomposition_and_increment</code>.</li>
-<li><code>qou-ghc6</code>: <code>matrix_one_form_commutator_trace_and_flat_curvature</code>.</li>
-<li><code>qou-h2mb</code>: <code>hemisphere_inversion_radial_reversal_and_tangential_fix</code>.</li>
-<li><code>qou-i0sr</code>: <code>vertical_step_energy_dominance_and_telescoping_bound</code>.</li>
+<li><a href="../qou-argp/"><code>qou-argp</code></a>: <code>annulus_winding_step_and_single_zero_uniqueness</code>.</li>
+<li><a href="./"><code>qou-bp5n</code></a>: <code>radial_log_counting_decomposition_and_increment</code>.</li>
+<li><a href="../qou-ghc6/"><code>qou-ghc6</code></a>: <code>matrix_one_form_commutator_trace_and_flat_curvature</code>.</li>
+<li><a href="../qou-h2mb/"><code>qou-h2mb</code></a>: <code>hemisphere_inversion_radial_reversal_and_tangential_fix</code>.</li>
+<li><a href="../qou-i0sr/"><code>qou-i0sr</code></a>: <code>vertical_step_energy_dominance_and_telescoping_bound</code>.</li>
 </ul>
 </li>
 <li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/annulus_winding_log_counting_lie_curvature_hemisphere_inversion_z_axis_bound_probe.py</code> + <code>computations/probes/annulus-winding-log-counting-lie-curvature-hemisphere-inversion-z-axis-bound.witness.json</code> (<code>scriptHash = 001b12183bba</code>, <code>scriptCommitSha = a21b136d3f122bac6df50bab417b7232ca55064f</code>, <code>allPassed = True</code>).</li>
-<li><strong>Adversarial Cross-Review (Round 60):</strong> Verified <code>litlfred/qou#8291</code> (<code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code>, <code>0</code> advisories) and remediated <code>1 major, 1 advisory</code> borrowed-name findings on sibling PR <code>litlfred/qou#8277</code>, pushing <code>845c943537ff3112ef1cadf49f54381fb96fcb38</code> and posting <code>ready: 845c943537ff3112ef1cadf49f54381fb96fcb38</code> (<code>https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 60):</strong> Verified <a href="https://github.com/litlfred/qou/issues/8291"><code>litlfred/qou#8291</code></a> (<a href="https://github.com/litlfred/qou/commit/97f9ffaed50b1b3971470d9bc651293cd4f935e3"><code>97f9ffaed50b1b3971470d9bc651293cd4f935e3</code></a>, <code>0</code> advisories) and remediated <code>1 major, 1 advisory</code> borrowed-name findings on sibling PR <a href="https://github.com/litlfred/qou/issues/8277"><code>litlfred/qou#8277</code></a>, pushing <a href="https://github.com/litlfred/qou/commit/845c943537ff3112ef1cadf49f54381fb96fcb38"><code>845c943537ff3112ef1cadf49f54381fb96fcb38</code></a> and posting <code>ready: 845c943537ff3112ef1cadf49f54381fb96fcb38</code> (<code>https://github.com/litlfred/qou/pull/8277#issuecomment-6945121466</code>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
 </ul>
-<h2>2026-11-20 — DONE (PR #8651)</h2>
-<p><code>QOU/Mathlib/JensenZeroCounting.lean</code>, sorry-free. Step 1 answer: <code>logCounting f 0 R</code> equals the classical N(R) once f 0 ≠ 0 (<code>logCounting_zero_eq</code>, one unfolding lemma). Also <code>zero_count_le</code>: n(r)·log 2 ≤ log M(2r) − log|f 0|, the input to qou-c3if. Hadamard itself stays open (qou-kp89).</p>
+<h2>2026-11-20 — DONE (<a href="https://github.com/litlfred/qou/pull/8651">PR #8651</a>)</h2>
+<p><code>QOU/Mathlib/JensenZeroCounting.lean</code>, sorry-free. Step 1 answer: <code>logCounting f 0 R</code> equals the classical N(R) once f 0 ≠ 0 (<code>logCounting_zero_eq</code>, one unfolding lemma). Also <code>zero_count_le</code>: n(r)·log 2 ≤ log M(2r) − log|f 0|, the input to <a href="../qou-c3if/">qou-c3if</a>. Hadamard itself stays open (<a href="../qou-kp89/">qou-kp89</a>).</p>
 
 
 </section>

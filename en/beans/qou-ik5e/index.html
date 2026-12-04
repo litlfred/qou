@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T16:21:37Z">2026-07-24 16:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T02:26:00Z">2026-11-29 02:26 UTC</time></td></tr>
     </tbody></table>
@@ -1222,27 +1222,27 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Round 86 Progress (<code>litlfred/qou#8317</code>)</h2>
+<h2>Round 86 Progress (<a href="https://github.com/litlfred/qou/issues/8317"><code>litlfred/qou#8317</code></a>)</h2>
 <ul>
 <li><strong>Lean 4.24.0 Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/BesserDeJeuDilogAndMayaHookVarianceBrick.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings; <code>0</code> CRITICAL, <code>0</code> major, <code>0</code> advisory across all 7 static audits).</li>
-<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/besser_de_jeu_dilog_and_maya_hook_variance_brick_probe.py</code> &#x26; <code>computations/probes/besser-de-jeu-dilog-and-maya-hook-variance-brick.witness.json</code> (<code>scriptCommitSha = 4d5b778d1b105fc173cd0374f785742bf18bf727</code>, HEAD <code>9739386c32e9d7fc534b2e9229d93f0174f0cf95</code>, <code>allPassed = true</code>).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/besser_de_jeu_dilog_and_maya_hook_variance_brick_probe.py</code> &#x26; <code>computations/probes/besser-de-jeu-dilog-and-maya-hook-variance-brick.witness.json</code> (<code>scriptCommitSha = 4d5b778d1b105fc173cd0374f785742bf18bf727</code>, HEAD <a href="https://github.com/litlfred/qou/commit/9739386c32e9d7fc534b2e9229d93f0174f0cf95"><code>9739386c32e9d7fc534b2e9229d93f0174f0cf95</code></a>, <code>allPassed = true</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8317, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8317">#8317</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21: premise check (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN; owner: nothing rests on replaced results)</h2>
 <p>The "Round NN progress" entries above cite batch PRs closed on 2026-11-20 as vacuous or superseded. Their Lean/probe/witness paths are ABSENT on main (checked against main 2ae54ab40 file list). Do not build on them or cite them. Jack beta-derivative route open; no live main artifact for it.
 No physics premise in this bean is affected by the rulings in docs/coordination/owner-rulings.md (pure Plancherel combinatorics). Kernel proved for 3&#x3C;=k&#x3C;=20 (YoungDiagramKernel.lean:200, kernelValue_nonpos_of_le_twenty); general k open. Status unchanged: an open conjecture stays open.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
 <p>Verdict: APPLIES. Jack beta-derivative at beta = 2; pure combinatorics, no premise touched by the rulings.</p>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws12-pr9180 (<code>a508bf94</code>)</li>
+<li><strong>Holder:</strong> ws12-pr9180 (<a href="https://github.com/litlfred/qou/commit/a508bf94"><code>a508bf94</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws12-pr9180</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-uabo-close-and-ik5e-jy04-jack-stein-20261128</code></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10236 (<code>7bfe13ffa68</code> + <code>a48bb1df83d</code> — 85-dps exact Jack beta-derivative <code>dE_beta[Sigma_3]/dbeta|_{beta=2}</code> &#x26; Stein transfer probe) (<code>a48bb1df83d33aae57da8f8a896ff9a68195fead</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10236">PR #10236</a> (<a href="https://github.com/litlfred/qou/commit/7bfe13ffa68"><code>7bfe13ffa68</code></a> + <a href="https://github.com/litlfred/qou/commit/a48bb1df83d"><code>a48bb1df83d</code></a> — 85-dps exact Jack beta-derivative <code>dE_beta[Sigma_3]/dbeta|_{beta=2}</code> &#x26; Stein transfer probe) (<a href="https://github.com/litlfred/qou/commit/a48bb1df83d33aae57da8f8a896ff9a68195fead"><code>a48bb1df83d33aae57da8f8a896ff9a68195fead</code></a>).</li>
 </ul>
 
 

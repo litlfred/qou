@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-10-10T08:36:49Z">2026-10-10 08:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,14 +1221,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Surfaced by the <code>pr7318-merge</code> sub-agent while resolving six identical merge
-conflicts on PR #7318, where both sides had independently fixed the same
+conflicts on <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>, where both sides had independently fixed the same
 float64 defect and chosen different replacements. <strong>Re-measured independently
 here before being recorded</strong> — the figures below are mine, taken at the current
 <code>main</code>, not carried from the agent's report, and they agree with it to every
 digit it published.</p>
 <h2>The decision, up front</h2>
 <p><code>Q_MP</code> — the cached <code>mpmath.mpf</code> substrate modulus that <strong>366 Python files</strong>
-import from <code>computations/substrate/q_parameter.py</code> — is constructed at 50
+import from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py"><code>computations/substrate/q_parameter.py</code></a> — is constructed at 50
 decimal digits, while the corpus serializes witness values at
 <code>OUTPUT_DPS = 60</code>. So any quantity derived from <code>Q_MP</code> and written to a witness
 carries roughly <strong>ten published digits that contain no information from the
@@ -1298,7 +1298,7 @@ and false of <code>Q_MP</code>, one line apart.</li>
 <li><em>"50 dps is where compute should stay"</em> was written against a world where
 that was the ceiling. It is not: <code>COMPUTE_DPS = 70</code> and <code>OUTPUT_DPS = 60</code>
 today. AGENTS.md's own L1 row carried the superseded <code>65/50</code> figures until
-2026-09-06 (bean <code>qou-0z4i</code>), so this comment is of that vintage. A comment
+2026-09-06 (bean <a href="../qou-0z4i/"><code>qou-0z4i</code></a>), so this comment is of that vintage. A comment
 asserting the floor equals the ceiling, in the module that configures both,
 is the kind of stale label this corpus keeps recording.</li>
 </ol>
@@ -1308,7 +1308,7 @@ mismatch between a 50-digit input and a 60-digit output.</strong> Digits 51–60
 information. That is a <em>laundering</em> concern — publishing precision that was
 never there — which is a different and narrower claim than an L1 regression,
 and it is the one that bites.</p>
-<p>Independently visible in PR #7318's own witness diffs: every numeric move
+<p>Independently visible in <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a>'s own witness diffs: every numeric move
 against the pre-merge values lands at <strong>1e-48 … 1e-50</strong>, exactly where the cap
 sits, and the merged <code>q_input</code> reads <code>…449912187360000000000</code> where the
 <code>Q_MP</code> side read <code>…4499121873 57763605672</code> — a tail that is the 167-bit
@@ -1321,7 +1321,7 @@ binary's expansion rather than anything from the source.</p>
 <li><strong>What it costs.</strong> Nothing now.</li>
 <li><strong>What it risks.</strong> The corpus keeps publishing digits it did not derive. Each
 future merge where two agents fix the same float64 site can resolve the wrong
-way, as nearly happened on #7318 — the branch that fixed a 2.7e-17 defect
+way, as nearly happened on <a href="https://github.com/litlfred/qou/issues/7318">#7318</a> — the branch that fixed a 2.7e-17 defect
 introduced a 2.0e-50 one and read as the better side.</li>
 <li><strong>What it commits to.</strong> Nothing. Fully reversible.</li>
 </ul>
@@ -1335,8 +1335,8 @@ so the cached constant carries the whole source string. One line in
 <code>scriptHash</code>-fresh-but-numerically-different, and the witness-staleness
 machinery will not flag it (the producers did not change).</li>
 <li><strong>What it risks.</strong> A corpus-wide numeric movement with no detector. Any
-recorded assertion with a tolerance tighter than ~1e-48 could flip; PR
-#7318's evidence says the real moves are 1e-48 and looser, and every
+recorded assertion with a tolerance tighter than ~1e-48 could flip; <a href="https://github.com/litlfred/qou/pull/7318">PR
+#7318</a>'s evidence says the real moves are 1e-48 and looser, and every
 assertion it checked is at a ~1 % threshold, so nothing flipped there — but
 that is 7 witnesses, not 366 files.</li>
 <li><strong>What it commits to.</strong> Re-running the affected producers, which is the
@@ -1344,7 +1344,7 @@ expensive part and is not bounded by this bean.</li>
 </ul>
 <h3>3. Deprecate <code>Q_MP</code> in favour of <code>mpf(Q_50_DIGIT_STR)</code> at the call site</h3>
 <ul>
-<li><strong>What it means.</strong> What PR #7318 chose for its six files: each producer
+<li><strong>What it means.</strong> What <a href="https://github.com/litlfred/qou/pull/7318">PR #7318</a> chose for its six files: each producer
 constructs its own <code>mpf</code> after <code>set_compute_dps()</code>, so precision follows the
 ambient rather than the import order.</li>
 <li><strong>What it costs.</strong> 366 files, mechanically. Same numeric movement as option 2
@@ -1386,7 +1386,7 @@ overlooked — which makes it an owner question rather than a slip.</p>
 <code>atomic_tr_m_helium4.py</code> (the <code>|tr_M|</code> trace feeding the mass channel),
 <code>_li_2_q_util.py</code> (the <code>vol_density_*</code> family the mass formula calls),
 <code>a_operator/*</code> (the A-operator extracts), and ~20 files under
-<code>computations/audits/</code> — including <code>cached_accessor_shape_audit.py</code>, which is
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a> — including <code>cached_accessor_shape_audit.py</code>, which is
 itself the detector for the layer-straddle class. The α chain and the <code>|tr_M|</code>
 trace are the two that reach reader-facing numbers.</p>
 <h2>What is NOT claimed</h2>
@@ -1420,14 +1420,14 @@ for lbl, v in (("Q_MP", Q_MP), ("mpf(Q_50_DIGIT_STR)", mp.mpf(Q_50_DIGIT_STR))):
 print("COMPUTE_DPS", P.COMPUTE_DPS, " OUTPUT_DPS", P.OUTPUT_DPS)
 PY
 </code></pre>
-<h2>Implementation &#x26; Witness Progress (PR #8269)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8269">PR #8269</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code>), PR: <code>litlfred/qou#8269</code></li>
+<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<a href="https://github.com/litlfred/qou/commit/7a961cf268c0cf36c3f70fd39f92645c16c9a30a"><code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8269"><code>litlfred/qou#8269</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ChiRustNondeterminismOverrideBlindnessChiCacheStalenessQmpDigitCapAndMagnusFarCommutativity.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/chi_rust_nondeterminism_override_blindness_chi_cache_staleness_qmp_digit_cap_and_magnus_far_commutativity_probe.py</code> -> <code>computations/probes/chi-rust-nondeterminism-override-blindness-chi-cache-staleness-qmp-digit-cap-and-magnus-far-commutativity.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e7b85e53d7a8855337daf870617a2e9a6b0acc11</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8269, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8269">#8269</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

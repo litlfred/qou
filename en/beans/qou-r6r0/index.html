@@ -18,13 +18,13 @@
   "dcterms:identifier": "qou-r6r0",
   "dcterms:title": "GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-04T06:50:22Z",
-  "dcterms:modified": "2026-12-04T06:50:22Z",
+  "dcterms:modified": "2026-12-04T09:53:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md"
   },
-  "dcterms:description": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).\n\n## 2026-12-04 light-band finding (PR #11229)\nLight band (A<=16) +17.3% is the asymmetry defect: |N-Z|<=1 rows are -8.2% (underbound), |N-Z|>=2 rows +28.8%. Model isobar slope ~1/3 of needed; like-nucleon edges (0.788 x pn) carry the surplus (post hoc: like=0 gives -4.6%, diagnostic only). Pairing part: odd-odd far rows +62%. Audit docs/audits/2026-12-04-light-band-overbinding.md."
+  "dcterms:description": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).\n\n## 2026-12-04 light-band finding (PR #11229)\nLight band (A<=16) +17.3% is the asymmetry defect: |N-Z|<=1 rows are -8.2% (underbound), |N-Z|>=2 rows +28.8%. Model isobar slope ~1/3 of needed; like-nucleon edges (0.788 x pn) carry the surplus (post hoc: like=0 gives -4.6%, diagnostic only). Pairing part: odd-odd far rows +62%. Audit docs/audits/2026-12-04-light-band-overbinding.md.\n\n## 2026-12-04 Pauli-ladder result (PR #11262, issue #11261)\nResidual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 19.26); model has no odd-even staggering. Pauli filling of a spin-paired ladder (Lean PauliLadderSymmetry.lean, Derived) with Fermi-gas spacing at the corpus radius-law density (Reading; radius law underived) gives a_kin = (9pi/8)^(2/3) m_pi^2/(6 m_N) = 8.025 MeV -> remaining curvature 0.28; mean-field odd-even A*(D3e-D3o) predicted 32.1, measured 31.6/35.5. Pairing gap at odd centres NOT derived (needs G). Q_beta- median 176% -> 68%. Total binding worse (29.7 -> 32.6%) because of qou-h1e0. Nothing wired; wiring needs a Lean conjecture class + owner call. Audit docs/audits/2026-12-04-pauli-ladder-asymmetry-and-odd-even.md.\n\n2026-12-04 (PR #11267, issue #11263): composite beta-minus reading gives pairing step coefficient -9.2 MeV/sqrt(A) on every binding column: production has none of the pairing term. With asymmetry it sets the composite Q_beta floor near 45 % (diagnostic). Preregistered pass test in docs/audits/2026-12-04-composite-qbeta-error-ablation.md section 5."
 }
 </script>
 <style>
@@ -1178,14 +1178,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-r6r0</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     
   </div>
   <h1>GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T06:50:22Z">2026-12-04 06:50 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T06:50:22Z">2026-12-04 06:50 UTC</time></span>
+      <span>Updated <time datetime="2026-12-04T09:53:00Z">2026-12-04 09:53 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1195,12 +1195,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-r6r0</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
       <tr><th scope="row">Part of</th><td>—</td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T06:50:22Z">2026-12-04 06:50 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T06:50:22Z">2026-12-04 06:50 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T09:53:00Z">2026-12-04 09:53 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1214,9 +1214,12 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).</p>
-<h2>2026-12-04 light-band finding (PR #11229)</h2>
+<p>Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: <a href="../qou-nvoq/">qou-nvoq</a> (A4 pairing = Delta_lambda chirality sign), <a href="../qou-mgq3/">qou-mgq3</a> (magic numbers).</p>
+<h2>2026-12-04 light-band finding (<a href="https://github.com/litlfred/qou/pull/11229">PR #11229</a>)</h2>
 <p>Light band (A&#x3C;=16) +17.3% is the asymmetry defect: |N-Z|&#x3C;=1 rows are -8.2% (underbound), |N-Z|>=2 rows +28.8%. Model isobar slope ~1/3 of needed; like-nucleon edges (0.788 x pn) carry the surplus (post hoc: like=0 gives -4.6%, diagnostic only). Pairing part: odd-odd far rows +62%. Audit docs/audits/2026-12-04-light-band-overbinding.md.</p>
+<h2>2026-12-04 Pauli-ladder result (<a href="https://github.com/litlfred/qou/pull/11262">PR #11262</a>, <a href="https://github.com/litlfred/qou/issues/11261">issue #11261</a>)</h2>
+<p>Residual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 19.26); model has no odd-even staggering. Pauli filling of a spin-paired ladder (Lean PauliLadderSymmetry.lean, Derived) with Fermi-gas spacing at the corpus radius-law density (Reading; radius law underived) gives a_kin = (9pi/8)^(2/3) m_pi^2/(6 m_N) = 8.025 MeV -> remaining curvature 0.28; mean-field odd-even A*(D3e-D3o) predicted 32.1, measured 31.6/35.5. Pairing gap at odd centres NOT derived (needs G). Q_beta- median 176% -> 68%. Total binding worse (29.7 -> 32.6%) because of <a href="../qou-h1e0/">qou-h1e0</a>. Nothing wired; wiring needs a Lean conjecture class + owner call. Audit docs/audits/2026-12-04-pauli-ladder-asymmetry-and-odd-even.md.</p>
+<p>2026-12-04 (<a href="https://github.com/litlfred/qou/pull/11267">PR #11267</a>, <a href="https://github.com/litlfred/qou/issues/11263">issue #11263</a>): composite beta-minus reading gives pairing step coefficient -9.2 MeV/sqrt(A) on every binding column: production has none of the pairing term. With asymmetry it sets the composite Q_beta floor near 45 % (diagnostic). Preregistered pass test in docs/audits/2026-12-04-composite-qbeta-error-ablation.md section 5.</p>
 
 
 </section>

@@ -1277,19 +1277,19 @@ options 1 and 2 is even the right question.</p>
 <p><strong>Default if nothing is done:</strong> unchanged. The sweep keeps running, keeps
 exiting 0, and keeps printing <code>ERR</code> for the Model B columns on D, T and ³He.</p>
 <h2>Blast radius</h2>
-<p><code>computations/sweeps/paper_six_term_isotope_sweep.py</code> is the only reader of
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sweeps/paper_six_term_isotope_sweep.py"><code>computations/sweeps/paper_six_term_isotope_sweep.py</code></a> is the only reader of
 <code>_load_canonical_t1_model_b</code>. Nothing else in the tree references
 <code>probe-sdp-canonical-paper-formula</code>. So this is contained to one sweep and the
 <code>paper-six-term-isotope-sweep.witness.json</code> it emits — but that witness is
 paper-facing, which is why it is filed rather than left in a commit message.</p>
 <p>Found 2026-08-30 while draining the last three convention-C witnesses
-(<code>qou-46ab</code>); previously mis-recorded by me as "waiting on the Model B T1
+(<a href="../qou-46ab/"><code>qou-46ab</code></a>); previously mis-recorded by me as "waiting on the Model B T1
 witness for ³He", which understated it three ways — it is D, T <em>and</em> ³He, it is
 not merely <em>waiting</em>, and it is not a missing witness but a missing producer.</p>
 <h2>2026-08-30 (worked) — TWO CORRECTIONS to this bean, and the real blocker</h2>
 <h3>Correction 1: there are TWO consumers, not one</h3>
 <p>I wrote <em>"<code>paper_six_term_isotope_sweep.py</code> is the only reader"</em>. Wrong.
-<strong><code>computations/build_six_term_substrate_model_b.py</code></strong> carries the same loader
+<strong><a href="https://github.com/litlfred/qou/blob/HEAD/computations/build_six_term_substrate_model_b.py"><code>computations/build_six_term_substrate_model_b.py</code></a></strong> carries the same loader
 (<code>_load_model_b_t1</code>, ~line 96), reads the same missing witness, keys on the
 same <code>data.results.&#x3C;atom>.tr_M_wenzl_schur</code>, and raises the same message. It is
 the <em>primary</em> Model B consumer — the sweep is the secondary one. So the blast
@@ -1301,7 +1301,7 @@ and the reason is not difficulty.</p>
 <p><code>MODEL_B_BRAID_REGISTRY[(1, 1)]</code> — the deuteron — assigns knot <strong><code>6_2</code></strong>. The
 owner ruled on exactly this on <strong>2026-08-29</strong>
 (<a href="../docs/audits/2026-08-29-deuteron-knot-owner-decision.md"><code>docs/audits/2026-08-29-deuteron-knot-owner-decision.md</code></a>,
-bean <code>qou-e5jf</code>):</p>
+bean <a href="../qou-e5jf/"><code>qou-e5jf</code></a>):</p>
 <blockquote>
 <p><strong>OWNER RULING (2026-08-29): Option A.</strong> The deuteron knot is the canonical
 braid closure (trefoil / Hopf, Vol = 0) … <strong>the 6₂ census assignment is
@@ -1357,7 +1357,7 @@ come from the Model A registry; ⁴He is explicitly <code>open</code> in the reg
 loudly, the sweep prints <code>ERR</code> rather than fabricating, and nothing downstream
 reads a Model B number — because there is no Model B number to read.</p>
 <h2>2026-08-30 (second pass) — the retired assignment has THREE live sites, not one</h2>
-<p>Found while scoping the <code>qou-46ab</code> residue. My earlier note named one site; the
+<p>Found while scoping the <a href="../qou-46ab/"><code>qou-46ab</code></a> residue. My earlier note named one site; the
 <code>6_2</code> deuteron assignment the 2026-08-29 ruling retired is live in <strong>three</strong>
 places, in <strong>two</strong> files:</p>
 <table>
@@ -1418,7 +1418,7 @@ a defect to fix, not a preference to adjudicate — the only genuine question
 ("what does Model B mean?") is answerable from the corpus. Off the owner-gated
 queue; open as work.</p>
 <h2>✅ FIXED ON MAIN 2026-08-30 — and my own "verified live" note above is retracted</h2>
-<p><code>96a1315ab5</code> — <em>"qou-imkb: the Model B producer cannot be written, one of its
+<p><a href="https://github.com/litlfred/qou/commit/96a1315ab5"><code>96a1315ab5</code></a> — <em>"<a href="./">qou-imkb</a>: the Model B producer cannot be written, one of its
 inputs is retired"</em> — landed the same day this bean was last updated. The
 message at the raise site now says, in the code:</p>
 <blockquote>
@@ -1426,7 +1426,7 @@ message at the raise site now says, in the code:</p>
 is not on disk anywhere in this repo, GitHub code search finds it only in
 these error strings, and no commit in this clone's history touches it — so
 the old instruction to "run it first" could not be followed by anyone.
-Tracked as bean <code>qou-imkb</code>, which also records that the registry's deuteron
+Tracked as bean <a href="./"><code>qou-imkb</code></a>, which also records that the registry's deuteron
 row is blocked on the 2026-08-29 owner ruling retiring the 6₂ assignment.
 Model B is unavailable; Model A (3A-strand) is the live T1 route.</p>
 </blockquote>
@@ -1453,7 +1453,7 @@ the strength of</p>
 <pre><code>grep -n "missing Model B T1 witness" computations/sweeps/paper_six_term_isotope_sweep.py
 </code></pre>
 <p>That substring is common to the <strong>old misleading message and the honest one</strong>
-<code>96a1315ab5</code> landed on 2026-08-30. The grep hits either way. I confirmed a
+<a href="https://github.com/litlfred/qou/commit/96a1315ab5"><code>96a1315ab5</code></a> landed on 2026-08-30. The grep hits either way. I confirmed a
 string, not a defect — inside a note that opened <em>"Re-measured on this branch
 rather than taken from the bean."</em> <strong>Grep for what makes the defect a defect,
 not for the sentence around it.</strong></p>

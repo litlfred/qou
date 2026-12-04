@@ -1215,13 +1215,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Worked instance: <code>qou-7cmk</code> (a §7c mixed-file advisory judged cosmetic and
+<p>Worked instance: <a href="../qou-7cmk/"><code>qou-7cmk</code></a> (a §7c mixed-file advisory judged cosmetic and
 deliberately deferred). This bean is about the <strong>detector</strong>, not that file.</p>
 <h2>Two false-positive classes, both hit in a single merge pipeline</h2>
-<p><code>scripts/check-sidecars.sh</code> runs the §7c base-ring check on un-sidecar'd
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> runs the §7c base-ring check on un-sidecar'd
 library Lean. Two of its flags are not archimedean leaks.</p>
 <h3>1. <code>norm_num</code> on pure-ℕ arithmetic counts as archimedean</h3>
-<p>The marker regex (<code>scripts/check-sidecars.sh:35</code>) is:</p>
+<p>The marker regex (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh#L35"><code>scripts/check-sidecars.sh:35</code></a>) is:</p>
 <pre><code>ARCH='(\(q : ℝ\)|: ℝ\b|\(ℝ\)|Real\.(sqrt|rpow|log|exp|cos|sin|pi)|\blinarith\b|\bpositivity\b|\bnlinarith\b|\bnorm_num\b|LinearOrderedField|0 &#x3C; q\b|\bCODATA\b|MeV)'
 </code></pre>
 <p><code>\bnorm_num\b</code> is in the alternation. But <code>norm_num</code> is the ordinary tactic
@@ -1245,16 +1245,16 @@ generic downstream code, which is the thing §7c exists to catch.</li>
 declarations separates them.</p>
 <h2>Evidence: two false positives, one pipeline</h2>
 <ul>
-<li><strong>PR #5185.</strong> Flagged; the §7c judgement was that the flag did not
+<li><strong><a href="https://github.com/litlfred/qou/pull/5185">PR #5185</a>.</strong> Flagged; the §7c judgement was that the flag did not
 indicate a base-ring defect.</li>
-<li><strong>PR #5187.</strong> Flagged on the same file family; the merge write-up records
+<li><strong><a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>.</strong> Flagged on the same file family; the merge write-up records
 the disposition in full — <em>"the file is inherently archimedean (<code>zC</code> needs
 <code>Real.sqrt</code>, the sign theorems need ordering), and the 'generic' half is
 the deliberate §7c pattern of a generic-<code>Field</code> result
 (<code>zD_eq_qsq_div_bracketTwo</code>) beside its <code>_real</code> specialisation. Splitting
 the file would be churn; flagged here rather than silently passed."</em></li>
 </ul>
-<p><code>qou-7cmk</code> reaches the same verdict from the other direction, on
+<p><a href="../qou-7cmk/"><code>qou-7cmk</code></a> reaches the same verdict from the other direction, on
 <code>MarkovZFullBarCondition.lean</code>: <em>"the §7c harm model is archimedean ℝ
 leakage across the substrate wall. This file has none."</em></p>
 <p>Three independent agents have now hand-adjudicated the same two classes to
@@ -1282,7 +1282,7 @@ the useful half; only the undiscriminated version is noise.</li>
 </ol>
 <h2>Provenance</h2>
 <p>Filed 2026-08-16 from an agent that could not reach the <code>beans</code> CLI. Regex
-quoted from <code>scripts/check-sidecars.sh:35</code> at merge <code>36080a4e21</code>; PR #5187
+quoted from <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh#L35"><code>scripts/check-sidecars.sh:35</code></a> at merge <a href="https://github.com/litlfred/qou/commit/36080a4e21"><code>36080a4e21</code></a>; <a href="https://github.com/litlfred/qou/pull/5187">PR #5187</a>
 disposition quoted from its merged body.</p>
 <hr>
 <h2>RESOLVED 2026-08-23 — and the bean's own prediction was wrong</h2>

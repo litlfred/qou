@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T14:35:10Z">2026-08-30 14:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced while draining <code>qou-srvu</code> slice E; branch
+<p>Surfaced while draining <a href="../qou-srvu/"><code>qou-srvu</code></a> slice E; branch
 <code>claude/srvu-drain-e-2026-08-30</code>. Reported rather than fixed, because
 <code>checks_total</code> is a <code>data</code> field and silently changing a recorded number
 mid-drain is the wrong move.</p>
@@ -1235,17 +1235,17 @@ mid-drain is the wrong move.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/qbeta/qbeta_delta_bar_parity_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_delta_bar_parity_probe.py"><code>computations/qbeta/qbeta_delta_bar_parity_probe.py</code></a></td>
 <td><code>15/15</code>, <code>checks_total: 15</code></td>
 <td><strong>16</strong></td>
 </tr>
 <tr>
-<td><code>computations/qbeta/qbeta_nucleon_selection_rule_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_nucleon_selection_rule_probe.py"><code>computations/qbeta/qbeta_nucleon_selection_rule_probe.py</code></a></td>
 <td><code>4/4</code></td>
 <td><strong>5</strong></td>
 </tr>
 <tr>
-<td><code>computations/meson/growing_width_cut_shape_exclusion_probe.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/meson/growing_width_cut_shape_exclusion_probe.py"><code>computations/meson/growing_width_cut_shape_exclusion_probe.py</code></a></td>
 <td><code>7/7 assertions passed</code></td>
 <td><strong>9</strong></td>
 </tr>
@@ -1266,7 +1266,7 @@ three literals.</li>
 stale total makes the run look like it ran FEWER checks than it did, so it
 never trips anything — the same "fails quietly in the reassuring direction"
 shape as the vacuous-green defect itself.</li>
-<li><strong>The witnesses now disagree with themselves.</strong> After the <code>qou-srvu</code> drain
+<li><strong>The witnesses now disagree with themselves.</strong> After the <a href="../qou-srvu/"><code>qou-srvu</code></a> drain
 these witnesses carry 16 / 5 / 9 assertions beside a <code>checks_total</code> of
 15 / 4 / 7. A consumer comparing the two gets a contradiction.</li>
 </ol>
@@ -1276,16 +1276,16 @@ recorded in, and re-run the three producers. Low risk: it changes one <code>data
 integer per witness and no computed quantity. Default if nobody acts: the three
 witnesses keep a self-inconsistent tally, which is cosmetic but is exactly the
 kind of small wrongness that gets quoted later.</p>
-<h2>Progress (2026-11-17, PR #8248)</h2>
+<h2>Progress (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Derive check totals dynamically from <code>len(_CHECKS)</code> in <code>qbeta_delta_bar_parity_probe.py</code> (16/16), <code>qbeta_nucleon_selection_rule_probe.py</code> (5/5), and <code>growing_width_cut_shape_exclusion_probe.py</code> (9/9) and regenerate all 3 witnesses (PR #8248, Commit 1 <code>d3dcd4c4757a988299ad0246ed502bd2358a90e4</code>, Commit 2 <code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Merge PR #8248 (<code>claude/round53-trd0-9nnz-fixes</code>, HEAD <code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Derive check totals dynamically from <code>len(_CHECKS)</code> in <code>qbeta_delta_bar_parity_probe.py</code> (16/16), <code>qbeta_nucleon_selection_rule_probe.py</code> (5/5), and <code>growing_width_cut_shape_exclusion_probe.py</code> (9/9) and regenerate all 3 witnesses (<a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d3dcd4c4757a988299ad0246ed502bd2358a90e4"><code>d3dcd4c4757a988299ad0246ed502bd2358a90e4</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/b4185f1dac70a76b08299e291f3137fb9b60fe3c"><code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Merge <a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a> (<code>claude/round53-trd0-9nnz-fixes</code>, HEAD <a href="https://github.com/litlfred/qou/commit/b4185f1dac70a76b08299e291f3137fb9b60fe3c"><code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8248 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>d226f1ed95</code> ("port #8248: ..."), which names this bean. Verified on main: all three producers named (<code>qbeta_delta_bar_parity_probe.py</code>, <code>qbeta_nucleon_selection_rule_probe.py</code>, <code>growing_width_cut_shape_exclusion_probe.py</code>) derive the total from <code>len(_CHECKS)</code>.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8248">#8248</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/d226f1ed95"><code>d226f1ed95</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8248">#8248</a>: ..."), which names this bean. Verified on main: all three producers named (<code>qbeta_delta_bar_parity_probe.py</code>, <code>qbeta_nucleon_selection_rule_probe.py</code>, <code>growing_width_cut_shape_exclusion_probe.py</code>) derive the total from <code>len(_CHECKS)</code>.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

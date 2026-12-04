@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T09:02:45Z">2026-08-08 09:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:04Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1233,7 +1233,7 @@ quark-pair and 2 gluon crossings), not the 6-letter <code>β_Bor</code>. Tracing
 the registry's documented D−C gap. The bean's phrase <em>"convention D for the
 same braid"</em> is the error — the braids differ. <code>tr_M_atomic</code> is not a fifth
 convention; it answers a different question.
-(<code>computations/probe3qrv.py</code>)</p>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probe3qrv.py"><code>computations/probe3qrv.py</code></a>)</p>
 <p><strong>2. Verdict on (a) vs (b): (a) for the mathematics, (b) for the premise.</strong></p>
 <p><em>(a) — the forcing argument now exists and is proved.</em> A normalised Markov
 trace on H₃(q) is fixed by <code>(tr 1, tr σ₀, tr σ₀σ₁) = (1, z, z²)</code>, so the
@@ -1269,7 +1269,7 @@ inputs the answer. The derivation above uses only the Markov axioms, the
 character table, and TL.</p>
 <p>Nothing wired, no tier changed, no production value altered.</p>
 </blockquote>
-<p>Surfaced 2026-08-08 (PR #4727) while scoping Class I (the μ–p tension) per the
+<p>Surfaced 2026-08-08 (<a href="https://github.com/litlfred/qou/pull/4727">PR #4727</a>) while scoping Class I (the μ–p tension) per the
 owner's "attack options class 1?". <strong>Flag, not a refutation</strong> — raised under the
 standing critical-distance license as a suspected hidden degree of freedom.</p>
 <h2>The numbers (reproduced at 50 dps, proton pin q₀ = 1.1099785827513808)</h2>
@@ -1309,7 +1309,7 @@ not staleness.</p>
 <p><strong>It is not any of the four registered conventions.</strong> Per the registry in
 <a href="../docs/audits/2026-06-09-binding-trace-convention-split.md"><code>2026-06-09-binding-trace-convention-split.md</code></a>:
 D ≈ 0.9985622, the Wenzl-bridge z-trace ≈ 0.9983666, convention A's <code>tr_M</code> =
-1.332 (matrix-M parabolic, PR #2082), B is deprecated, C is
+1.332 (matrix-M parabolic, <a href="https://github.com/litlfred/qou/pull/2082">PR #2082</a>), B is deprecated, C is
 <code>markov_trace_canonical.tr_M_element</code>. The C-vs-D split that registry analyses
 is ~195 ppm and does <strong>not</strong> explain 6.7 %. <code>tr_M_atomic</code> is a fifth object
 relative to that table, and the table does not cover it.</p>
@@ -1358,9 +1358,9 @@ print(sp.N(e.subs(q, sp.Float(str(Q), 50)), 30))   # 1.06530614425444993...
 <code>trM_borromean(q) = |(4+h²−3h⁴−h⁶)/(h²+4)|</code>, <code>h = q − 1/q</code> → <code>0.998562163836787</code>.</p>
 <h2>🛑 CORRECTION 2026-09-05 — this bean's <code>tr_M_atomic(1,0)</code> figure is PRE-MIGRATION</h2>
 <p>The snippet above prints <code>1.06530614425444993</code>. <strong>That number is stale</strong>, and so
-is the <code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code> table it
+is the <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-08-borromean-trace-convention-forcing.md"><code>docs/audits/2026-08-08-borromean-trace-convention-forcing.md</code></a> table it
 fed. Re-run today, the same code prints <strong><code>1.14575969245730086969</code></strong>.</p>
-<p><strong>Cause, attributed rather than guessed:</strong> <code>c1a3299434</code> (2026-08-16, <em>"markov_peel:
+<p><strong>Cause, attributed rather than guessed:</strong> <a href="https://github.com/litlfred/qou/commit/c1a3299434"><code>c1a3299434</code></a> (2026-08-16, <em>"markov_peel:
 the docstring said convention C; the live path is D"</em>) migrated the
 <code>word_to_element</code> path these numbers were traced through. This bean and that
 audit both predate it by ~8 days, so every figure measured through
@@ -1374,14 +1374,14 @@ sentence attributed to the Borromean word is gone. Corrected in place there.</p>
 the grouped core <code>σ₀³σ₁⁻³</code> is not β_Bor (0.1801 vs 0.9986, 82 % off), the
 11-letter atomic word is not β_Bor, and comparing <code>tr_M_atomic</code> to
 <code>tr_M(β_Bor)</code> is a category error. Only magnitudes and the C-label moved.</p>
-<p>Re-measured under <code>qou-hu1f</code> with an independent implementation (Frobenius
+<p>Re-measured under <a href="../qou-hu1f/"><code>qou-hu1f</code></a> with an independent implementation (Frobenius
 pairing <code>Σ_λ y_λ χ^λ</code>, mpmath 60 dps, Hoefsmit seminormal) that agrees with
 <code>tr_M_element</code> at <strong>ratio 1.0</strong> on both words:
-<code>computations/probes/nf_vs_canonical_word_order_probe.py</code>.</p>
-<h2>Round 70 Formalization Progress (PR #8297)</h2>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nf_vs_canonical_word_order_probe.py"><code>computations/probes/nf_vs_canonical_word_order_probe.py</code></a>.</p>
+<h2>Round 70 Formalization Progress (<a href="https://github.com/litlfred/qou/pull/8297">PR #8297</a>)</h2>
 <ul>
 <li>Formalized <code>QOU.BraidsAndKnots.markovWeights_jones_y3_cleared</code> (sorry-free, 0 advisories across all 6 static vacuity audits).</li>
-<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <code>1f88e71305a6e71d41389edf2285daae1528f7d8</code>, Commit 2 / Witness <code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code>, PR <code>litlfred/qou#8297</code>).</li>
+<li>Verified at 80-dps <code>mpmath</code> (<code>computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py</code>, <code>scriptHash: 3ae4cba85e90</code>, Commit 1 <a href="https://github.com/litlfred/qou/commit/1f88e71305a6e71d41389edf2285daae1528f7d8"><code>1f88e71305a6e71d41389edf2285daae1528f7d8</code></a>, Commit 2 / Witness <a href="https://github.com/litlfred/qou/commit/cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8"><code>cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8</code></a>, PR <a href="https://github.com/litlfred/qou/issues/8297"><code>litlfred/qou#8297</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

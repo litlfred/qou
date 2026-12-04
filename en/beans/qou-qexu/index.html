@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <code>qou-4fqg</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <a href="../qou-4fqg/"><code>qou-4fqg</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <code>qou-4fqg</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4fqg/">Conjectures: q-RH / explicit formula</a> <a href="../qou-4fqg/"><code>qou-4fqg</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T06:30:00Z">2026-08-30 06:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T14:16:13Z">2026-11-28 14:16 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>QExplicitFormula</code> (<code>q-geometric-langlands/explicit-formula.lean</code>) formalises
+<p><code>QExplicitFormula</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean"><code>q-geometric-langlands/explicit-formula.lean</code></a>) formalises
 the q-explicit formula with the spectral side as a <strong>finite</strong> <code>List ReebEigenvalue</code>. In that form it holds for <strong>no</strong> datum with an empty spectrum,
 whatever its ideals, <code>Ω_q</code> and <code>q > 1</code>. Proved:
 <code>not_qExplicitFormula_of_nil_spectrum</code>, <code>#print axioms</code> clean.</p>
@@ -1265,7 +1265,7 @@ hence bounded by a constant of the datum. Not proved here.</p>
 lemma</strong> — <code>abs_cpow_ofReal_eq_rpow_re</code> in <code>spectral-half-line.lean</code> — but it
 is a <strong>content-block sibling</strong>, outside the package globs, so
 <code>explicit-formula.lean</code> cannot import it (§0a). Same structural obstruction
-as <code>qou-sibdup</code>. Either move it to a library module (as <code>WeilZeta.lean</code> and
+as <a href="../qou-sibdup/"><code>qou-sibdup</code></a>. Either move it to a library module (as <code>WeilZeta.lean</code> and
 <code>ReebSpectrum.lean</code> were) or re-prove it locally.</li>
 <li>A per-element bound <code>X^{Re ρ} ≤ max 1 (√2 ^ Re ρ)</code> on <code>X ∈ (1, √2]</code>.</li>
 <li>The list-sum bound, in the shape of <code>qChebyshev_abs_le</code>'s induction.</li>
@@ -1296,7 +1296,7 @@ that was missing:</p>
 <p><strong>The blocker this bean named dissolved rather than being worked around.</strong> It
 said the proof needs <code>‖(X:ℂ)^ρ‖ = X^{Re ρ}</code>, that <code>spectral-half-line.lean</code>
 already has it as <code>abs_cpow_ofReal_eq_rpow_re</code>, that §0a forbids importing it,
-and that the fix is to lift it to a library module — the <code>qou-sibdup</code> remedy.</p>
+and that the fix is to lift it to a library module — the <a href="../qou-sibdup/"><code>qou-sibdup</code></a> remedy.</p>
 <p><strong>Mathlib already had it</strong>: <code>Complex.norm_cpow_eq_rpow_re_of_pos</code>. So no library
 module was needed and no new duplication was created. The corollary is worse for
 the corpus than it is good for this bean: <strong><code>abs_cpow_ofReal_eq_rpow_re</code> was a
@@ -1322,12 +1322,12 @@ where it is easiest to read, and the single-datum counterexample still guards
 the withdrawn axiom against reinstatement.</p>
 <p><strong>Unchanged: this refutes the formalisation, not the mathematics.</strong> The repair
 is still an infinite sum with a specified summation order.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is
@@ -1335,8 +1335,8 @@ the bean asserting <em>its own</em> openness, not merely mentioning something op
 <p>Re-close it when the work its body names is actually done.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-20 — w16: the ordered-infinite-spectrum carrier, and what it forces (PR #8535)</h2>
-<p>Added the repair this bean names, in <code>q-geometric-langlands/explicit-formula.lean</code>:
+<h2>2026-11-20 — w16: the ordered-infinite-spectrum carrier, and what it forces (<a href="https://github.com/litlfred/qou/pull/8535">PR #8535</a>)</h2>
+<p>Added the repair this bean names, in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/speculative-open-problems/q-geometric-langlands/explicit-formula.lean"><code>q-geometric-langlands/explicit-formula.lean</code></a>:
 <code>QZetaDatumSeq</code> (spectrum <code>ℕ → ReebEigenvalue</code>, order part of the data) and
 <code>class QExplicitFormulaSeq</code> (partial spectral sides converge to <code>ψ_q(X)</code> for every
 <code>X > 1</code>). <strong>No instance</strong> — open, §3b.</p>
@@ -1353,7 +1353,7 @@ route the docstring names). Bean stays open.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
 <p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Pure analytic number theory; no retired premise. Whether QExplicitFormulaSeq is inhabited for a nonempty spectrum is still unresolved.</p>
 <ul>
-<li><strong>2026-11-28 (merge-steward, Owner Ruling 1A)</strong>: Landed PR <code>#9764</code> (<code>claude/q-explicit-formula-trivial-zeros-2026-11-27</code> @ <code>6ab74b99d07a</code>) onto <code>origin/main</code> at <code>67413b233f3287d18fa29a5f4363d29c99df25d1</code> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+<li><strong>2026-11-28 (merge-steward, Owner Ruling 1A)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/9764"><code>#9764</code></a> (<code>claude/q-explicit-formula-trivial-zeros-2026-11-27</code> @ <a href="https://github.com/litlfred/qou/commit/6ab74b99d07a"><code>6ab74b99d07a</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/67413b233f3287d18fa29a5f4363d29c99df25d1"><code>67413b233f3287d18fa29a5f4363d29c99df25d1</code></a> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
 </ul>
 
 

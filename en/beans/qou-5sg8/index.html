@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T02:03:14Z">2026-08-16 02:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:32Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1220,13 +1220,13 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-16 running <code>scripts/precision-gates.sh</code> as the prepare-merge §4b
-gate on PR #5165. NOT that branch's regression -- it has never touched this
+<p>Found 2026-08-16 running <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> as the prepare-merge §4b
+gate on <a href="https://github.com/litlfred/qou/pull/5165">PR #5165</a>. NOT that branch's regression -- it has never touched this
 producer or its witness.</p>
 <h2>The red</h2>
 <pre><code>float64-padding ratchet: baseline 13 -> 17 occurrences, 4 NEW
 </code></pre>
-<p>All four are in <code>computations/categorical-bypass-volmatch-demo.witness.json</code>:</p>
+<p>All four are in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/categorical-bypass-volmatch-demo.witness.json"><code>computations/categorical-bypass-volmatch-demo.witness.json</code></a>:</p>
 <pre><code>data.rows[0].ratio_direct_to_AME
     claims  0.43313064724721211939950649139063898473978042602539...
     really  0.4331306472472121
@@ -1244,9 +1244,9 @@ data.rows[3].B_AME_MeV
 signature of <code>mp.mpf(&#x3C;float>)</code> serialized at full dps. This is fake precision
 in the padding audit's precise sense: 50+ digits claimed, ~16 real.</p>
 <h2>Cause: the mpf lift reached the constant but not this consumer</h2>
-<p><code>git log</code> puts the last touch on this witness at <code>50cc629802</code>
+<p><code>git log</code> puts the last touch on this witness at <a href="https://github.com/litlfred/qou/commit/50cc629802"><code>50cc629802</code></a>
 ("fix(precision): the binding-family producers crashed on mpf JSON; port them
-properly"), 2026-08-15. That arc (qou-3wqg / qou-hqjf) lifted <code>codata_constants</code>
+properly"), 2026-08-15. That arc (<a href="../qou-3wqg/">qou-3wqg</a> / <a href="../qou-hqjf/">qou-hqjf</a>) lifted <code>codata_constants</code>
 and <code>B_AME_MEV</code> to mpf. This producer takes those constants, and somewhere in
 its path a value goes float -> <code>mp.mpf(&#x3C;float>)</code> rather than being carried as
 mpf or rebuilt from the decimal string. <code>mp.mpf(2.2245662)</code> binds the binary64
@@ -1255,7 +1255,7 @@ value; <code>mp.mpf("2.2245662")</code> binds the decimal one -- the distinction
 its own literals.</p>
 <h2>Not fixed here, and why</h2>
 <p>Different arc's file, and the fix is a producer port, not a serialization tweak.
-<code>qou-hqjf</code> is COMPLETED and covers a DIFFERENT defect in the neighbourhood -- the
+<a href="../qou-hqjf/"><code>qou-hqjf</code></a> is COMPLETED and covers a DIFFERENT defect in the neighbourhood -- the
 <code>TypeError: Object of type mpf is not JSON serializable</code> crash. Its fix made
 these producers run again; this bean is about what the now-running producer
 writes. Do not close one against the other.</p>
@@ -1263,7 +1263,7 @@ writes. Do not close one against the other.</p>
 <ol>
 <li>Trace where the float enters <code>categorical_bypass_volmatch_demo.py</code> -- most
 likely a <code>float()</code> on a CODATA/AME constant, or a <code>knot_volumes</code> back-compat
-f64 alias, the same aliases <code>qou-hqjf</code> names as the root of its own bug.</li>
+f64 alias, the same aliases <a href="../qou-hqjf/"><code>qou-hqjf</code></a> names as the root of its own bug.</li>
 <li>Carry it as mpf from source (or rebuild via <code>mp.mpf("&#x3C;decimal>")</code>) and
 serialize with <code>_precision.fmt</code>.</li>
 <li>Re-run the producer and confirm <code>witness_float64_padding_audit.py --strict</code>
@@ -1272,13 +1272,13 @@ drops back to the 13 baseline.</li>
 <p>Do NOT rebaseline. Serializing a binary64 at 50 dps is exactly what the padding
 ratchet exists to catch, and the baseline drains rather than grows.</p>
 <h2>Wider check worth doing at the same time</h2>
-<p><code>50cc629802</code> re-ran a family of producers. This one is the only NEW padding
+<p><a href="https://github.com/litlfred/qou/commit/50cc629802"><code>50cc629802</code></a> re-ran a family of producers. This one is the only NEW padding
 offender the gate reports, but the same float -> <code>mp.mpf</code> shape could sit in a
 sibling producer whose witness has not been regenerated yet, in which case it is
 latent rather than absent. Worth a sweep of that commit's producer list before
 closing.</p>
 <hr>
-<h2>Step 1 done — the float enters at TWO places, not one (2026-08-16, PR #5163)</h2>
+<h2>Step 1 done — the float enters at TWO places, not one (2026-08-16, <a href="https://github.com/litlfred/qou/pull/5163">PR #5163</a>)</h2>
 <p>Traced while draining the same defect class on <code>claude/producer-audit-regression-y8hlxh</code>.
 This is <strong>not</strong> one bug; the four offenders split into two causes with two
 different fix sizes. Fixing only the obvious one leaves the ratchet red.</p>
@@ -1314,14 +1314,14 @@ mpf and the witness serialized it at 50 dps:</p>
 true     2.83375482411947010855370314674164655959009612888689...
                           ^ diverges at digit 17
 </code></pre>
-<p>Fixed on PR #5163 (drop the cast; also dropped <code>float(_ame_binding_mev(...))</code>
+<p>Fixed on <a href="https://github.com/litlfred/qou/pull/5163">PR #5163</a> (drop the cast; also dropped <code>float(_ame_binding_mev(...))</code>
 and <code>float(E0)</code> at the witness boundary). So this is a <strong>family</strong> defect, not a
-single producer, and the <code>50cc629802</code> producer-list sweep the bean proposes is
+single producer, and the <a href="https://github.com/litlfred/qou/commit/50cc629802"><code>50cc629802</code></a> producer-list sweep the bean proposes is
 worth running for real rather than as a precaution.</p>
 <p><strong>Not fixed here</strong> for the same reason the bean gives — different arc's file,
 actively in flight. The trace above is offered so the owner does not have to
 redo it.</p>
-<h2>FIXED (2026-08-16, PR #5204) -- and the bean named only half the cause</h2>
+<h2>FIXED (2026-08-16, <a href="https://github.com/litlfred/qou/pull/5204">PR #5204</a>) -- and the bean named only half the cause</h2>
 <pre><code>float64-padding ratchet   NEW 4 -> 0, baseline 13 unchanged, exit 0
 raw-float64 (same file)   69 -> 50, drained as a side effect
 </code></pre>
@@ -1334,7 +1334,7 @@ sourcing the constants from codata_constants directly.</p>
 <p>Root confirmed as this bean guessed: mass_table_ppb.py imports the mpf AME
 constants and wraps each in float(). NOT fixed there -- that flips B_AME_MeV
 from float to string in a witness EIGHT producers read. Still the right wider
-change, still belongs to the qou-3wqg arc, still open.</p>
+change, still belongs to the <a href="../qou-3wqg/">qou-3wqg</a> arc, still open.</p>
 <h3>Cause 2 (1 field) -- do the OPPOSITE, stop lifting</h3>
 <p>ratio_direct_to_AME on the electron row is B_pred_direct/1.0, and
 B_pred_direct = M_E_MEV * rho * tr_M. joint-tower-sdp-rust.witness.json stores
@@ -1354,16 +1354,16 @@ before choosing which direction to move: here the two directions were needed in
 the same file, four lines apart.</p>
 <h3>Still open on this bean</h3>
 <ol>
-<li>the wider mass_table_ppb.py float() drop + 8-consumer audit (qou-3wqg arc)</li>
+<li>the wider mass_table_ppb.py float() drop + 8-consumer audit (<a href="../qou-3wqg/">qou-3wqg</a> arc)</li>
 <li>load_y_lambda()'s float() discards 34 real digits -- harmless while chi caps
 at f64, live the moment the SDP witness carries better eigenvalues</li>
 </ol>
-<h3>Correction to the PR #5163 trace above, on cause (b)</h3>
-<p>The #5163 trace and mine agree there are two causes and agree on (a). We
+<h3>Correction to the <a href="https://github.com/litlfred/qou/pull/5163">PR #5163</a> trace above, on cause (b)</h3>
+<p>The <a href="https://github.com/litlfred/qou/issues/5163">#5163</a> trace and mine agree there are two causes and agree on (a). We
 disagree on (b), and the disagreement is worth recording because the
 prescription there would have made the ratchet green while leaving the digits
 fake.</p>
-<p>#5163 says of <code>rows[0].ratio_direct_to_AME</code>:</p>
+<p><a href="https://github.com/litlfred/qou/issues/5163">#5163</a> says of <code>rows[0].ratio_direct_to_AME</code>:</p>
 <blockquote>
 <p>This needs the y_λ read lifted to mpf, not a serialization change.</p>
 </blockquote>
@@ -1382,7 +1382,7 @@ because such a product generally does NOT round-trip through its own float64
 truncation, the padding audit's heuristic would likely stop flagging it. Green
 ratchet, same fake digits. That is the outcome the ratchet exists to prevent.</p>
 <p>So (b)'s honest fix is the serialization change: emit at the true 17 digits.
-Applied in PR #5204.</p>
+Applied in <a href="https://github.com/litlfred/qou/pull/5204">PR #5204</a>.</p>
 <p><code>load_y_lambda</code>'s <code>float()</code> cast is still a real defect — it discards 34
 available digits — but it is currently <em>masked</em> by the χ cap, and fixing it
 alone changes no digit of the output. It goes live the moment the SDP witness
@@ -1404,7 +1404,7 @@ float64 because of a serialization choice that a producer edit could fix -- it
 is float64 because the compute that produces it is f64.</p>
 <p>Consequences, all of which cut AGAINST doing more work here:</p>
 <ol>
-<li>The 17-digit serialization applied in PR #5204 is the PERMANENTLY correct
+<li>The 17-digit serialization applied in <a href="https://github.com/litlfred/qou/pull/5204">PR #5204</a> is the PERMANENTLY correct
 answer for these fields, not a stopgap pending a better witness.</li>
 <li><code>load_y_lambda</code>'s float() cast is masked INDEFINITELY, not "for now". It
 still discards 34 available digits and is still worth fixing for hygiene,
@@ -1423,10 +1423,10 @@ just far larger than "lift the read", and no present consumer justifies it.</p>
 <p>Recommendation: do NOT open the engine port off the back of this bean. If a
 future consumer genuinely needs tr_M past 17 digits, that consumer is the
 justification and should carry it.</p>
-<h2>A second live instance of this class, 2026-08-26 (bean <code>qou-txru</code>)</h2>
+<h2>A second live instance of this class, 2026-08-26 (bean <a href="../qou-txru/"><code>qou-txru</code></a>)</h2>
 <p>The same mechanism produced <strong>46 NEW padded fields</strong> in
-<code>computations/chi-sym-alt-closed-form.witness.json</code>, from main's own drain
-commit <code>187aa0242d</code>. Root cause traced to
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-sym-alt-closed-form.witness.json"><code>computations/chi-sym-alt-closed-form.witness.json</code></a>, from main's own drain
+commit <a href="https://github.com/litlfred/qou/commit/187aa0242d"><code>187aa0242d</code></a>. Root cause traced to
 <code>chi_sym_alt_closed_form.py:148</code> — a float64 <code>Q0</code> substituted into the
 symbolic seminormal entry and <em>then</em> evaluated at 60 dps. Both anchors
 available in that file (<code>Q0</code>, <code>Q0_PROTON</code>) are float64, so the fix needs
@@ -1437,8 +1437,8 @@ now at 59 occurrences / 46 NEW against a baseline of 13.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-26 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8282, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p>Verified on origin/main (8ec51e68547): categorical_bypass_volmatch_demo.py + mass_table_ppb.py + categorical-bypass-volmatch-demo.witness.json (allPassed: true) landed in b06e9354694 (#5204) &#x26; bbb18e6ff3f; live witness_float64_padding_audit.py --strict reports 0 padded occurrences across 0 live files.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8282">#8282</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Verified on origin/main (8ec51e68547): categorical_bypass_volmatch_demo.py + mass_table_ppb.py + categorical-bypass-volmatch-demo.witness.json (allPassed: true) landed in b06e9354694 (<a href="https://github.com/litlfred/qou/issues/5204">#5204</a>) &#x26; bbb18e6ff3f; live witness_float64_padding_audit.py --strict reports 0 padded occurrences across 0 live files.</p>
 
 
 </section>

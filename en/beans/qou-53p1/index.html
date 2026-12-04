@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T01:49:31Z">2026-08-16 01:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T15:16:56Z">2026-11-27 15:16 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Triage answer: NOT broken. Slow — and hiding something much worse.</h2>
-<p>Last unchecked consumer from the <code>mass_table_ppb</code> port (qou-3wqg / qou-hqjf).
+<p>Last unchecked consumer from the <code>mass_table_ppb</code> port (<a href="../qou-3wqg/">qou-3wqg</a> / <a href="../qou-hqjf/">qou-hqjf</a>).
 It timed out at 120 s during the consumer sweep, so it was unknown whether it
 was merely slow or broken the way the four binding-family producers were.</p>
 <p><strong>It runs to completion, rc=0, 14,972 rows.</strong> But getting that answer turned up
@@ -1238,7 +1238,7 @@ eye). Every <code>B_pred_MeV</code> in the output comes from this producer's own
 deuteron prediction does not reach this consumer at all — the provenance edge
 claims a dependency the code does not have.</p>
 <p>The <code>alpha_cluster_binding</code> call site is also safe: it already wraps
-<code>float(r["B_pred_MeV"])</code>, so qou-hqjf changing that return type to mpf does
+<code>float(r["B_pred_MeV"])</code>, so <a href="../qou-hqjf/">qou-hqjf</a> changing that return type to mpf does
 not break it.</p>
 <p>That closes the question this bean was opened for.</p>
 <h2>2. It is ~11.5x slower than its own recorded baseline</h2>
@@ -1250,7 +1250,7 @@ one invocation to compare. <code>t_start = time.monotonic()</code> sits at the t
 <code>main()</code> above the row loop, so the baseline covers the full computation — I
 checked, because a duration that only measured the final write would have made
 this a non-finding.</p>
-<p><strong>Not caused by this session.</strong> A/B at <code>d7274ddc0</code> (pre-merge) vs current main,
+<p><strong>Not caused by this session.</strong> A/B at <a href="https://github.com/litlfred/qou/commit/d7274ddc0"><code>d7274ddc0</code></a> (pre-merge) vs current main,
 150 s budget each: 5663 vs 5642 rows. Noise. I had suspected my own
 <code>set_compute_dps()</code> additions raising global <code>mp.dps</code> to 70 via the lazy
 <code>alpha.alpha_cluster_recursion</code> import inside the row loop — measured, wrong.</p>
@@ -1286,7 +1286,7 @@ Actions-billing). Four audit docs cite values from the stale copy
 <h3>I did NOT commit the regenerated witness</h3>
 <p>Deciding which of the two tables is correct is a physics call, not a triage
 outcome, and it would also move this file's raw-float64 count (it is in the
-qou-mnrd baseline). The regenerated file is preserved out-of-tree at:</p>
+<a href="../qou-mnrd/">qou-mnrd</a> baseline). The regenerated file is preserved out-of-tree at:</p>
 <pre><code>&#x3C;session scratchpad>/mass-table-comprehensive.REGENERATED-2026-08-16.witness.json
 </code></pre>
 <p>so whoever adjudicates does not have to spend another 11 minutes.</p>
@@ -1316,11 +1316,11 @@ the L363 ordering bug are both small, mechanical, and safe to fix — but fixing
 <em>dropped</em>, which is again not mine to pick unilaterally.</p>
 <hr>
 <h2>Root cause of the 11.5x: FOUND, and it is not what I guessed four times</h2>
-<p><code>efcaf79ed</code> (2026-08-08) — <em>"NO FLOAT64: the braid word was f64 at source;
+<p><a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> (2026-08-08) — <em>"NO FLOAT64: the braid word was f64 at source;
 dashboards re-anchored"</em> — moved the braid-word arithmetic inside
 <code>pyhecke.atom.atom_per_generator_volumes</code> from float64 to mpmath.</p>
 <p>Measured directly, not inferred. Same commit, same everything, only
-<code>tools/pyhecke/python/pyhecke/atom.py</code> swapped for its pre-<code>efcaf79ed</code> content,
+<a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py"><code>tools/pyhecke/python/pyhecke/atom.py</code></a> swapped for its pre-<a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> content,
 150 s budget each:</p>
 <pre><code>atom.py at efcaf79ed^   14,972 rows   (the FULL table, finished inside 150 s)
 atom.py at HEAD          5,615 rows
@@ -1336,14 +1336,14 @@ atom.py at HEAD          5,615 rows
 correct; its cost was never advertised.</p>
 <h3>Blast radius is not this producer</h3>
 <p><strong>31 files</strong> call <code>atom_per_generator_volumes</code>, including <code>canonical_tower.py</code>,
-<code>substrate/hecke_core.py</code>, <code>pn_alpha_lp_dual.py</code> and the brane-tower probes.
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core.py"><code>substrate/hecke_core.py</code></a>, <code>pn_alpha_lp_dual.py</code> and the brane-tower probes.
 Anything on that path took the same hit. This bean measured one of them because
 it happened to have a committed <code>durationMs</code> to compare against.</p>
 <h3>Four hypotheses this killed, recorded so nobody re-runs them</h3>
 <ol>
-<li><strong>My own <code>set_compute_dps()</code> additions</strong> (qou-hqjf) raising global <code>mp.dps</code>
+<li><strong>My own <code>set_compute_dps()</code> additions</strong> (<a href="../qou-hqjf/">qou-hqjf</a>) raising global <code>mp.dps</code>
 via the lazy <code>alpha.alpha_cluster_recursion</code> import inside the row loop.
-A/B at <code>d7274ddc0</code> vs current main: 5663 vs 5642 rows. Noise.</li>
+A/B at <a href="https://github.com/litlfred/qou/commit/d7274ddc0"><code>d7274ddc0</code></a> vs current main: 5663 vs 5642 rows. Noise.</li>
 <li><strong><code>record_upstream</code> in the row loop</strong> re-reading and hashing an upstream per
 row. The file is 2,931 bytes and <code>record_upstream</code> is a bare <code>append</code> —
 ~0.15 s total.</li>
@@ -1353,9 +1353,9 @@ Tested by shadowing 1.3.0 through <code>pip --target</code>, everything else ide
 70 (COMPUTE_DPS) — but at dps 18 the run gives 5707 rows vs 5615. <strong>1.6%.</strong>
 It is the NUMBER of mpf ops that costs, not their precision.</li>
 </ol>
-<h2>Correction: <code>efcaf79ed</code> does NOT explain the value change</h2>
+<h2>Correction: <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> does NOT explain the value change</h2>
 <p>I expected the same commit to account for finding 3. It does not. The
-pre-<code>efcaf79ed</code> run prints <strong>today's</strong> values, not July's:</p>
+pre-<a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> run prints <strong>today's</strong> values, not July's:</p>
 <pre><code>       PRE-efcaf79ed run    today (current atom.py)    committed (July)
   D         2.071536              2.071536                 3.542303
   T         5.514920              5.514920                 8.473201
@@ -1377,7 +1377,7 @@ noticing for eight days.</p>
 <hr>
 <h1>Finding 3 RESOLVED: convention C -> D, owner-ruled, and already queued</h1>
 <p>Owner called it: this is the trace convention. Confirmed by A/B, not inferred.</p>
-<p><code>33a6c7aa4</code> (2026-08-09) <em>"excise convention C from the binding channel — the
+<p><a href="https://github.com/litlfred/qou/commit/33a6c7aa4"><code>33a6c7aa4</code></a> (2026-08-09) <em>"excise convention C from the binding channel — the
 trace is now D everywhere"</em>, step 3 of 3 of the owner ruling:</p>
 <pre><code>closed_form_tau_M::markov_z    1/(sqrt q + 1/sqrt q)  ->  q^3/(q^2+1)
 wedderburn_jones_markov::y_lambda_at    C weights -> D (SU(2) quantum dims)
@@ -1395,11 +1395,11 @@ dominant cause and it is settled.</p>
 <p>Convention C does not restore July: D is 3.0168 vs July's 3.5423 (~17%), 16O is
 50.40 vs 54.60 (~8%). Non-constant, so a second real change. It is <strong>not</strong> in
 <code>closed_form_tau_M.py</code>, <code>wedderburn_jones_markov.py</code> or <code>binding_canonical.py</code>
-— reverting all three together to <code>d156e8d50</code> gives the same C column. Since
-<code>d156e8d50</code> is 2026-08-02 and the witness is 2026-07-07, the residual lives in
+— reverting all three together to <a href="https://github.com/litlfred/qou/commit/d156e8d50"><code>d156e8d50</code></a> gives the same C column. Since
+<a href="https://github.com/litlfred/qou/commit/d156e8d50"><code>d156e8d50</code></a> is 2026-08-02 and the witness is 2026-07-07, the residual lives in
 the Jul 7 -> Aug 2 gap in some other file. Unattributed, and smaller than the
 convention effect.</p>
-<p>(The July witness also has <strong>no 3He and no 4He rows</strong> at all — bean qou-48is.
+<p>(The July witness also has <strong>no 3He and no 4He rows</strong> at all — bean <a href="../qou-48is/">qou-48is</a>.
 The old table was structurally different too, not just numerically.)</p>
 <h3>The degradation was known and recorded AT THE TIME</h3>
 <p><code>markov_z</code>'s own docstring says it outright:</p>
@@ -1419,16 +1419,16 @@ faithful normalised Markov trace unique and equal to q^3/(q^2+1).</p>
 <p>I wrote "nothing catches this". <strong>Wrong</strong> — it was caught, queued, and simply
 not done:</p>
 <ul>
-<li><code>33a6c7aa4</code>'s own message: <em>"96 witnesses still need regenerating; that is
+<li><a href="https://github.com/litlfred/qou/commit/33a6c7aa4"><code>33a6c7aa4</code></a>'s own message: <em>"96 witnesses still need regenerating; that is
 the next step, not done here."</em></li>
 <li><code>.work/convention-d-blast-radius.json</code> lists <code>mass_table_comprehensive.py</code> as
-<strong>producer #93 of 146</strong>, reading <code>y-lambda-mpfr-witness.json</code> and
+<strong>producer <a href="https://github.com/litlfred/qou/issues/93">#93</a> of 146</strong>, reading <code>y-lambda-mpfr-witness.json</code> and
 <code>y-lambda-wenzl-bridge-symbolic-witness.json</code>, writing this witness.</li>
 </ul>
-<p>So this is a <strong>known item on an existing regeneration queue</strong> (qou-c6xo wave-4
-sweep, qou-lt8x blast-radius gap), not an undetected regression. What is new
+<p>So this is a <strong>known item on an existing regeneration queue</strong> (<a href="../qou-c6xo/">qou-c6xo</a> wave-4
+sweep, <a href="../qou-lt8x/">qou-lt8x</a> blast-radius gap), not an undetected regression. What is new
 here is only the measurement of how far this particular one moved.</p>
-<p>Worth flagging to qou-c6xo: that sweep ran <code>--timeout 900</code>, and this producer
+<p>Worth flagging to <a href="../qou-c6xo/">qou-c6xo</a>: that sweep ran <code>--timeout 900</code>, and this producer
 now takes <strong>657 s</strong>. It is inside the timeout but no longer comfortably, and
 the cause is the 11.5x above — the two findings interact.</p>
 <h2>"Are other masses that bad?" — NO. Masses are fine; this is one crude channel</h2>
@@ -1449,7 +1449,7 @@ much cruder object than the canonical binding chain.</p>
 <h1>The 11.5x: mechanism, and the remedy options</h1>
 <h2>Mechanism</h2>
 <p><code>pyhecke.atom.atom_per_generator_volumes</code> builds the atom's braid word and sums
-per-generator Wedderburn volumes. Before <code>efcaf79ed</code> the braid word and
+per-generator Wedderburn volumes. Before <a href="https://github.com/litlfred/qou/commit/efcaf79ed"><code>efcaf79ed</code></a> the braid word and
 <code>pyhecke.gram.h</code> were Python floats, so that inner arithmetic ran as C doubles
 at ~ns/op. After, they are mpf, so it runs in Python at ~us/op — and because
 some operands stayed float, <strong>every operation also pays a conversion</strong>:</p>
@@ -1475,7 +1475,7 @@ already known to be wrong for every composite atom. Whatever is chosen below,
 that pairing is the thing to look at first.</p>
 <h2>Options</h2>
 <p><strong>A. Accept.</strong> The precision fix is correct and the affected producers are
-diagnostics. Cost: 31 call sites got ~11.5x slower, and the qou-c6xo wave-4
+diagnostics. Cost: 31 call sites got ~11.5x slower, and the <a href="../qou-c6xo/">qou-c6xo</a> wave-4
 sweep's <code>--timeout 900</code> no longer has comfortable headroom (this producer:
 657 s). Zero work, but the sweep gets fragile.</p>
 <p><strong>B. Hoist the constants (free win, no value change).</strong> 2,800 <code>from_float</code>
@@ -1500,7 +1500,7 @@ sanctioned opposite of laundering. Recovers the full 11.5x for the consumers
 that genuinely do not need 50 dps.</p>
 <p><strong>E. Vectorize with numpy.</strong> Effectively blocked — the numpy/mpmath dtype-leak
 gate exists because an mpf in a numpy array demotes it to dtype=object and
-leaves BLAS (bean qou-5qwb, measured at ~4000x). Only viable after dropping to
+leaves BLAS (bean <a href="../qou-5qwb/">qou-5qwb</a>, measured at ~4000x). Only viable after dropping to
 f64, which is option D.</p>
 <h2>Recommendation</h2>
 <p><strong>D for the scanning consumers, plus B as a free win</strong>, and measure C before
@@ -1512,11 +1512,11 @@ critical path at all, given its own H_3-vs-H_{3A} bug banner. If the
 function first would be wasted work — that ordering is an owner call, which is
 why this is filed rather than fixed.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8352, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8352">#8352</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the stale rows and the 11.5x slowdown are measured on the convention-C-era witness. The owner options in this bean stand; not touched.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> the stale rows and the 11.5x slowdown are measured on the convention-C-era witness. The owner options in this bean stand; not touched.</p>
 <h2>2026-11-27 — compute-accuracy B2 status check</h2>
-<p>The 'timed out unchecked' question and the stale-witness finding (§3) are both settled on main: mass-table-comprehensive.witness.json was regenerated 2026-11-24 (ee59e6b514, durationMs 1,070,157 = 17.8 min) and its scriptHash d8fcd83961af matches the producer; 0 raw float64 fields. What remains is the owner's call on runtime (options A-E above). Separately, the scorecard's new import-cone check (PR #9469, B3) lists this witness: 3 modules in its producer's cone were committed after 2026-11-24 10:14 (markov_trace_canonical.py, y_lambda_su_n.py, experimental_constants.py).</p>
+<p>The 'timed out unchecked' question and the stale-witness finding (§3) are both settled on main: mass-table-comprehensive.witness.json was regenerated 2026-11-24 (ee59e6b514, durationMs 1,070,157 = 17.8 min) and its scriptHash d8fcd83961af matches the producer; 0 raw float64 fields. What remains is the owner's call on runtime (options A-E above). Separately, the scorecard's new import-cone check (<a href="https://github.com/litlfred/qou/pull/9469">PR #9469</a>, B3) lists this witness: 3 modules in its producer's cone were committed after 2026-11-24 10:14 (markov_trace_canonical.py, y_lambda_su_n.py, experimental_constants.py).</p>
 
 
 </section>

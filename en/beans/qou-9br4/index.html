@@ -1215,18 +1215,18 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p><code>computations/rho-k-co-casimir-extended.witness.json</code> on <code>main</code> carries 4 raw
-float64 fields and is the sole RED on <code>scripts/precision-gates.sh</code> (raw-float64
-ratchet, "REGRESSED 3 -> 4"). It is NOT a new leak: commit <code>29b209ce9</code> already
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-co-casimir-extended.witness.json"><code>computations/rho-k-co-casimir-extended.witness.json</code></a> on <code>main</code> carries 4 raw
+float64 fields and is the sole RED on <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (raw-float64
+ratchet, "REGRESSED 3 -> 4"). It is NOT a new leak: commit <a href="https://github.com/litlfred/qou/commit/29b209ce9"><code>29b209ce9</code></a> already
 fixed the producer to serialise the four <code>compute_wall_sec</code> telemetry fields as
 strings. The witness was simply never re-run, so its recorded <code>scriptHash</code>
-(<code>6b46797533d4</code>) no longer matches the producer (<code>aa4e42c6f2da</code>).</p>
+(<a href="https://github.com/litlfred/qou/commit/6b46797533d4"><code>6b46797533d4</code></a>) no longer matches the producer (<a href="https://github.com/litlfred/qou/commit/aa4e42c6f2da"><code>aa4e42c6f2da</code></a>).</p>
 <p>WHY THIS NEEDS A BEAN RATHER THAN AN IDLE-PASS FIX. The re-run must reach
 helium-4 (Z=2, N=2, A=4, n=12; 77 partitions), which the committed witness
 itself records at 2533 s — ~42 min, and the producer saves incrementally, so a
 run killed before helium-4 writes a FIVE-atom witness over the committed six.
 Committing that would drop an atom: a regression dressed as a fix.</p>
-<p>Attempted twice on 2026-08-15 from PR #5106 (as a rider, since the RED blocked
+<p>Attempted twice on 2026-08-15 from <a href="https://github.com/litlfred/qou/pull/5106">PR #5106</a> (as a rider, since the RED blocked
 that branch's preflight). Both attempts reached helium-4 and both were killed by
 infrastructure, never by the compute:</p>
 <ol>
@@ -1241,13 +1241,13 @@ reported "still running" for 76 minutes after the process was already dead.
 Use <code>pgrep -af "python3 .*rho_k_co_casimir"</code> and read the log's mtime instead.</p>
 <p>WHAT A FIX LOOKS LIKE. Run <code>python3 -u computations/rho_k_co_casimir_extended.py 2>&#x26;1 | tee /tmp/rho_k.log</code> somewhere that survives ~45 min uninterrupted; confirm
 the resulting witness has six atoms, zero raw floats, and a <code>scriptHash</code> matching
-the producer; then re-run <code>scripts/precision-gates.sh</code> to confirm the ratchet is
+the producer; then re-run <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> to confirm the ratchet is
 green and commit both the witness and the refreshed audit witness.</p>
 <p>The payload numbers cannot change — only the four telemetry fields go float ->
 string — so there is no scientific content at risk, only the gate.</p>
 <hr>
 <h2>The two kills were probably NOT infrastructure — and the remedy is already on main</h2>
-<p>Cross-filed from <code>qou-5qwb</code>, which chased the same witness from the other end.
+<p>Cross-filed from <a href="../qou-5qwb/"><code>qou-5qwb</code></a>, which chased the same witness from the other end.
 This bean records both attempts as "killed by infrastructure, never by the
 compute". A third attempt from this session, instrumented, says otherwise.</p>
 <p><strong>Measured at helium-4, 2026-08-15:</strong></p>
@@ -1287,7 +1287,7 @@ for <strong>~20 GB on a 16 GB box</strong>. It does not slow down — it hangs, 
 outside that is indistinguishable from a container restart.</p>
 <p>So attempt 2 "killed ~20 min in" is at least as consistent with an OOM /
 thrash as with a restart. Worth ruling out before spending a fourth 45 minutes.</p>
-<p><strong>Remedy, already merged (PR #5104, on <code>main</code>).</strong> The producer now takes
+<p><strong>Remedy, already merged (<a href="https://github.com/litlfred/qou/pull/5104">PR #5104</a>, on <code>main</code>).</strong> The producer now takes
 <code>--workers N</code> / <code>$RHO_K_WORKERS</code>:</p>
 <pre><code>python3 -u computations/rho_k_co_casimir_extended.py --workers 1 2>&#x26;1 | tee /tmp/rho_k.log
 </code></pre>
@@ -1299,16 +1299,16 @@ trap recorded above bit this session independently — same 45-minute false
 "still running". And the five-atom-over-six partial-write risk is real and
 worse than described: a gutted witness scores <strong>zero raw floats</strong>, so the
 raw-float64 ratchet reads it as a <em>perfect drain</em>. <code>witness_shape_guard.py</code>
-(PR #5089) now catches exactly that; run it before committing any regenerated
+(<a href="https://github.com/litlfred/qou/pull/5089">PR #5089</a>) now catches exactly that; run it before committing any regenerated
 witness.</p>
 <p><strong>Not claimed:</strong> that <code>--workers 1</code> will finish. It removes the memory wall
 this session measured; whether the remaining ~45 min survives the container is
 still open, and that part of this bean stands.</p>
-<p><strong>Ownership.</strong> This item is <code>qou-9br4</code>'s, and this session is not running the
-compute — only handing over the diagnosis. <code>qou-5qwb</code> and <code>qou-bk0q</code> (the
+<p><strong>Ownership.</strong> This item is <a href="./"><code>qou-9br4</code></a>'s, and this session is not running the
+compute — only handing over the diagnosis. <a href="../qou-5qwb/"><code>qou-5qwb</code></a> and <a href="../qou-bk0q/"><code>qou-bk0q</code></a> (the
 dense-storage waste, with a validated prototype) are the supporting analysis.</p>
 <h3>UPDATE — the memory wall is gone; <code>--workers</code> is no longer needed for this</h3>
-<p>PR #5152 landed the P22 auto-switch in <code>hoefsmit_numpy.chi_numpy</code>: above
+<p><a href="https://github.com/litlfred/qou/pull/5152">PR #5152</a> landed the P22 auto-switch in <code>hoefsmit_numpy.chi_numpy</code>: above
 <strong>dim 1200</strong> the generators are held by structure (diagonal + symmetric pairs)
 instead of dense. The He-4 blocking partition is dim 7700, so it now routes
 structured.</p>
@@ -1359,7 +1359,7 @@ stands. Correctness of the switch is verified — rel_diff exactly 0.0 below the
 threshold and 1.26e-16 above, against the pre-switch dense path.</p>
 <hr>
 <h2>Attempt 3 (this session, 21:12–22:32Z) — independently reproduces the section above</h2>
-<p>Ran a third attempt before seeing the cross-file from <code>qou-5qwb</code>. It reached the
+<p>Ran a third attempt before seeing the cross-file from <a href="../qou-5qwb/"><code>qou-5qwb</code></a>. It reached the
 same conclusion from the same evidence, which is worth recording as an
 independent confirmation rather than as a competing account.</p>
 <table>
@@ -1414,7 +1414,7 @@ default <code>n_workers</code> asks for ~20 GB regardless of what else is runnin
 co-tenancy made an already-doomed allocation fail sooner. The producer would
 have thrashed on an idle box too.</p>
 <p><strong>Consequence for the "do not attempt a fourth" line above.</strong> That was written
-before <code>--workers 1</code> (PR #5104) was known to this session. It is superseded: a
+before <code>--workers 1</code> (<a href="https://github.com/litlfred/qou/pull/5104">PR #5104</a>) was known to this session. It is superseded: a
 fourth attempt IS worth one shot, under the section above's conditions —
 <code>--workers 1</code>, idle box, ~45–60 min — because the memory wall the first three
 hit is removed rather than merely waited out. What is still unproven is whether
@@ -1422,7 +1422,7 @@ the remaining wall time survives the container.</p>
 <p><strong>One addition to the partial-write warning.</strong> The five-atom-over-six risk is
 worse than either entry first said, and the cross-file has it right: a gutted
 witness scores <strong>zero raw floats</strong>, so the raw-float64 ratchet reads it as a
-<em>perfect drain</em>. Run <code>witness_shape_guard.py</code> (PR #5089) before committing any
+<em>perfect drain</em>. Run <code>witness_shape_guard.py</code> (<a href="https://github.com/litlfred/qou/pull/5089">PR #5089</a>) before committing any
 regenerated witness — the ratchet alone will not catch a truncation.</p>
 <p><strong>A liveness note both entries should carry.</strong> Elapsed time cannot distinguish
 slow from starved. A healthy run sits near 100 % CPU; the three failures all
@@ -1432,7 +1432,7 @@ minutes of false "still running", independently of the same trap recorded
 above).</p>
 <hr>
 <h2>Attempt 4 (<code>--workers 1</code>, 23:36–23:40Z) — the memory wall IS gone; container lifetime is now the ONLY blocker</h2>
-<p>First attempt under the <code>--workers 1</code> cap from PR #5104. Killed at ~4 min by a
+<p>First attempt under the <code>--workers 1</code> cap from <a href="https://github.com/litlfred/qou/pull/5104">PR #5104</a>. Killed at ~4 min by a
 <strong>container restart</strong>, not by the compute — and this time there is positive
 evidence of health at the moment it died, which is what makes the run worth
 recording despite finishing nothing.</p>
@@ -1472,7 +1472,7 @@ recording despite finishing nothing.</p>
 </tr>
 </tbody>
 </table>
-<p><code>--workers 1</code> does exactly what <code>qou-5qwb</code> predicted: 120 MB against 6.97 GB, a
+<p><code>--workers 1</code> does exactly what <a href="../qou-5qwb/"><code>qou-5qwb</code></a> predicted: 120 MB against 6.97 GB, a
 <strong>58×</strong> reduction in main-process footprint, and the process pegged at ~100 %
 CPU doing real work instead of parked in <code>futex_do_wait</code>. The dense-generator
 allocation (<code>7700² × 8 B × 11</code> per worker) is no longer the binding constraint.</p>
@@ -1514,7 +1514,7 @@ and nearly-drained. The reliable gate is <code>witness_shape_guard.py</code> plu
 zero-raw-float count <em>and</em> confirmation the producer exited — never the atom
 count alone.</p>
 <hr>
-<h2>⚠ CORRECTION + claimed 2026-08-16 (<code>claude/anchor-followups-2026-08-08</code>, PR #5124)</h2>
+<h2>⚠ CORRECTION + claimed 2026-08-16 (<code>claude/anchor-followups-2026-08-08</code>, <a href="https://github.com/litlfred/qou/pull/5124">PR #5124</a>)</h2>
 <p><strong>"The payload numbers cannot change" is wrong, and it is the load-bearing
 sentence of this bean.</strong> This is not a telemetry-only refresh. It is a
 <strong>convention C → D regeneration with real physics movement</strong>, already measured
@@ -1560,7 +1560,7 @@ first — the audit found mpmath was on its pure-Python backend, and
 passing it sets <code>_explicit_workers</code> and <em>disables</em> the <code>_mem_cap</code> clamp, so
 auto-detect is the safer setting on this 14 GiB / 4-core box even though
 <code>--workers 1</code> is the proven-safe one.</p>
-<p>The five-atom-clobber hazard this bean documents is <strong>closed</strong> by <code>aa4eb8832</code>
+<p>The five-atom-clobber hazard this bean documents is <strong>closed</strong> by <a href="https://github.com/litlfred/qou/commit/aa4eb8832"><code>aa4eb8832</code></a>
 (<code>_carry_forward</code>): a did-not-compute result can no longer displace a computed
 one. Commit gate unchanged and unrelaxed — six atoms, zero raw floats,
 <code>scriptHash</code> matching the producer, and confirmation the process exited — or the

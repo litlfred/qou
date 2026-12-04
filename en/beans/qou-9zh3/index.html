@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while roasting the Roth arc (PR #6096, <code>qou-br3w</code>).</p>
-<p>Running <code>bun test</code> from the folio rewrote <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code>:
+<p>Found while roasting the Roth arc (<a href="https://github.com/litlfred/qou/pull/6096">PR #6096</a>, <a href="../qou-br3w/"><code>qou-br3w</code></a>).</p>
+<p>Running <code>bun test</code> from the folio rewrote <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a>:
 204 lines changed, <code>total_defects</code> 133 -> 67, <code>total_promoted_from_exempt</code> 66 -> 0. Reverted by hand.</p>
 <p>TWO PROBLEMS, and the second is the one that bites.</p>
 <ol>
@@ -1232,7 +1232,7 @@ which means a diff against it cannot be read as a change in the corpus, and the 
 cannot be quoted without saying which build state produced them.</p>
 </li>
 </ol>
-<p>RELATED, AND WORTH A LOOK: <code>qou-c7jp</code> is the same file being overwritten from the <code>--diff</code> path, and
+<p>RELATED, AND WORTH A LOOK: <a href="../qou-c7jp/"><code>qou-c7jp</code></a> is the same file being overwritten from the <code>--diff</code> path, and
 it is marked COMPLETED. Either that fix did not cover the whole-corpus path, or it regressed. I did
 not investigate which, and I did not touch that bean -- it is not mine to reopen.</p>
 <p>Not fixed here: it is not the Roth branch's defect and the Roth branch is not where it belongs.</p>
@@ -1241,7 +1241,7 @@ not investigate which, and I did not touch that bean -- it is not mine to reopen
 <p>THE CAUSE. <code>content/pipeline/lean-vacuity-ledger-foreign-entries.test.ts</code> ran</p>
 <pre><code>bun run content/pipeline/lean-vacuity-axiom-audit.ts --quiet --review-ledger &#x3C;2-entry fixture>
 </code></pre>
-<p>That is a WHOLE-CORPUS scan, so qou-c7jp's guard -- which refuses to write the committed record from
+<p>That is a WHOLE-CORPUS scan, so <a href="../qou-c7jp/">qou-c7jp</a>'s guard -- which refuses to write the committed record from
 a PARTIAL scan -- does not fire; and with no <code>--json</code> the audit writes its default path, which IS the
 committed record. Promotions are computed against the ledger it was given, so the fixture's two
 entries produced <code>total_promoted_from_exempt: 0</code>.</p>
@@ -1259,7 +1259,7 @@ under `bun test`   defects  67  exempt 125  promoted  0   (FABRICATED from the t
 a test fixture, every time anyone ran <code>bun test</code>. That is worse than what I reported, and I reported
 it wrongly because I diffed the numbers and reasoned about the build without checking what actually
 invoked the script.</p>
-<p>qou-c7jp DID NOT REGRESS -- the roast left that open and it is now closed. Its guard covers partial
+<p><a href="../qou-c7jp/">qou-c7jp</a> DID NOT REGRESS -- the roast left that open and it is now closed. Its guard covers partial
 scans only, and this was a full scan. Nothing to reopen there.</p>
 <p>SEPARATELY VISIBLE, NOT FIXED HERE: the committed record is stale against the current ledger (133/59
 /66 recorded, 114/57/53 measured). That is a content question for whoever owns the vacuity gate, not
@@ -1277,7 +1277,7 @@ total_exempt              59       57
 promoted_from_exempt      66       52
 self-assuming-projection 112       90
 </code></pre>
-<p>Verified before trusting it, because this file has a history of partial-scan clobbers (qou-c7jp):
+<p>Verified before trusting it, because this file has a history of partial-scan clobbers (<a href="../qou-c7jp/">qou-c7jp</a>):
 scanned_files went UP (3377 -> 3449), which is the OPPOSITE of the clobber signature; and of the 19
 files that lost entries, re-scanning Archimedean/BranchingConvergence.lean in isolation reports 0
 defects, so the entry went away because the defect was fixed on main, not because it went unscanned.</p>

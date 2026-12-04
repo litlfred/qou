@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <code>qou-dk7p</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dk7p/">Analytic / transcendental stratification</a> <a href="../qou-dk7p/"><code>qou-dk7p</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T19:58:00Z">2026-11-28 19:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,34 +1220,34 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Child of qou-gfsr (item 5, option 5.2), opened alongside 5.1 (qou-28qh), not instead of it. Owner pick 2026-11-28T19:50Z on the card "Track Stokes data as integer q-series for 4_1 in a new bean?" (option "Yes, open a bean under qou-gfsr"). Thread "Assess alien calculus for open gaps"; report <a href="https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8">https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8</a>.</p>
+<p>Child of <a href="../qou-gfsr/">qou-gfsr</a> (item 5, option 5.2), opened alongside 5.1 (<a href="../qou-28qh/">qou-28qh</a>), not instead of it. Owner pick 2026-11-28T19:50Z on the card "Track Stokes data as integer q-series for 4_1 in a new bean?" (option "Yes, open a bean under <a href="../qou-gfsr/">qou-gfsr</a>"). Thread "Assess alien calculus for open gaps"; report <a href="https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8">https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8</a>.</p>
 <h2>Goal</h2>
 <p>Define the Stokes data of the figure-eight knot as ring elements, not quoted numbers: entries of the Stokes matrices as elements of Z((q^{1/2})), built from the Dimofte-Gaiotto-Gukov tetrahedral index</p>
 <pre><code>I_Delta(m,e)(q) = sum_n (-1)^n q^{n(n+1)/2 - (n+e/2)m} / ((q)_n (q)_{n+m})
 </code></pre>
 <p>following Garoufalidis-Gu-Marino (arXiv 2012.00062), where the 4_1 Stokes constants are coefficients of 3D-index q-series (e.g. S+ diagonal 1 - 8q - 9q^2 + 18q^3 + 46q^4 + ...). No Borel transform and no Laplace integral outside QOU/Transcendental/. The identification "these are the Stokes constants of the resummed series" stays one cited statement inside the boundary.</p>
-<h2>Plan (no Lean until the owner says go; share q-Pochhammer setup with qou-28qh P1)</h2>
+<h2>Plan (no Lean until the owner says go; share q-Pochhammer setup with <a href="../qou-28qh/">qou-28qh</a> P1)</h2>
 <ol>
 <li>Tetrahedral index over any CommRing as a formal Laurent series in q^{1/2}; well-definedness (finitely many terms per degree).</li>
 <li>The 4_1 combination giving the Stokes entries; check the first coefficients against GGM eq. (21) as a decidable computation, not a fit.</li>
-<li>Rewire <code>QOU/Nuclear/StokesDTBPSBridge.lean</code> and <code>QOU/StandardModel/StokesConstantQDimCategoricity.lean</code> to consume the ring elements instead of literal integers.</li>
+<li>Rewire <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/StokesDTBPSBridge.lean"><code>QOU/Nuclear/StokesDTBPSBridge.lean</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/StokesConstantQDimCategoricity.lean"><code>QOU/StandardModel/StokesConstantQDimCategoricity.lean</code></a> to consume the ring elements instead of literal integers.</li>
 <li>Boundary: the analytic identification enters as one hypothesis/citation in QOU/Transcendental/; shrink the boundary baseline if any analytic import goes away.</li>
 </ol>
 <h2>Scope</h2>
 <p>Moves content to the algebraic side. Derives no physical number and closes no derivation gap. No empirical value in any proof.</p>
 <h2>2026-11-28 — stage 1 on branch claude/stokes-q-series-4-1-2026-11-28 (commit 92434a208, no PR yet; owner asked first)</h2>
 <ul>
-<li>Lean <code>QCalculus/FigureEightStokesQSeries.lean</code>, sorry-free, axioms propext/Classical.choice/Quot.sound: G^0, G^1, E_1, W_{-1}, 2S^+, 2S^- over any CommRing as formal power series; cut-off independence proved; W_{-1}(0) = [[0,-2],[1,1]], det = 2, S^+(0) = [[1,3],[0,1]], S^-(0) = [[1,0],[-3,1]].</li>
+<li>Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QCalculus/FigureEightStokesQSeries.lean"><code>QCalculus/FigureEightStokesQSeries.lean</code></a>, sorry-free, axioms propext/Classical.choice/Quot.sound: G^0, G^1, E_1, W_{-1}, 2S^+, 2S^- over any CommRing as formal power series; cut-off independence proved; W_{-1}(0) = [[0,-2],[1,1]], det = 2, S^+(0) = [[1,3],[0,1]], S^-(0) = [[1,0],[-3,1]].</li>
 <li>Erratum found in GGM (5.59a) as printed in the v3 TeX source held at library/arxiv-2012.00062v3: left factor's first row has the wrong sign (gives S^+(0) = [[-1,-3],[0,1]], det S^+ = -1). Fixed independently by eq. (21): rotated 3D index from the DGG tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6, matching (61).</li>
-<li>Probe <code>computations/probes/figure_eight_stokes_q_series_probe.py</code> + witness, int/Fraction only, 8/8 checks; det S^+ = 1 to q^8.</li>
+<li>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/figure_eight_stokes_q_series_probe.py"><code>computations/probes/figure_eight_stokes_q_series_probe.py</code></a> + witness, int/Fraction only, 8/8 checks; det S^+ = 1 to q^8.</li>
 <li>Not yet: the tetrahedral index in Lean (needs Laurent series in q^{1/2}); integrality of S^+ beyond q^0; rewiring StokesDTBPSBridge / StokesConstantQDimCategoricity (plan step 3).</li>
 </ul>
 <h2>Literature Handoff (2026-11-28)</h2>
 <ul>
-<li><strong>OA Literature Handoff (<code>qou-oatr</code>, 2026-11-28, PR #10174 <code>f98cd3e35806</code>):</strong> Ingested 10 OA transseries/resurgence works + linked <code>dimofte-gaiotto-gukov2014</code> on <code>origin/main</code>.</li>
+<li><strong>OA Literature Handoff (<a href="../qou-oatr/"><code>qou-oatr</code></a>, 2026-11-28, <a href="https://github.com/litlfred/qou/pull/10174">PR #10174</a> <a href="https://github.com/litlfred/qou/commit/f98cd3e35806"><code>f98cd3e35806</code></a>):</strong> Ingested 10 OA transseries/resurgence works + linked <code>dimofte-gaiotto-gukov2014</code> on <code>origin/main</code>.</li>
 </ul>
 <h2>2026-12-03 — triage (dk7p dispatch)</h2>
-<p>State on main 7d3442341: stage 1 merged (#10142, <code>FigureEightStokesQSeries</code>); #10256 merged (<code>FigureEightRotated3DIndexConvention</code>: NZ weight cancellation, meridian degree bounds, CommRing sign derivation of S⁺). Not done: (1) the DGG tetrahedral index itself as a Laurent series in q^{1/2} in Lean (only degree bounds exist); (2) integrality of S⁺ beyond q⁰; (3) plan step 3 — <code>StokesDTBPSBridge</code> and <code>StokesConstantQDimCategoricity</code> still consume literal integers, neither imports the q-series file. Class: formalize-first work, not started this session (time-boxed on qou-28qh / qou-tr5s). Status left in-progress (claimed 2026-11-28, no live PR).</p>
+<p>State on main 7d3442341: stage 1 merged (<a href="https://github.com/litlfred/qou/issues/10142">#10142</a>, <code>FigureEightStokesQSeries</code>); <a href="https://github.com/litlfred/qou/issues/10256">#10256</a> merged (<code>FigureEightRotated3DIndexConvention</code>: NZ weight cancellation, meridian degree bounds, CommRing sign derivation of S⁺). Not done: (1) the DGG tetrahedral index itself as a Laurent series in q^{1/2} in Lean (only degree bounds exist); (2) integrality of S⁺ beyond q⁰; (3) plan step 3 — <code>StokesDTBPSBridge</code> and <code>StokesConstantQDimCategoricity</code> still consume literal integers, neither imports the q-series file. Class: formalize-first work, not started this session (time-boxed on <a href="../qou-28qh/">qou-28qh</a> / <a href="../qou-tr5s/">qou-tr5s</a>). Status left in-progress (claimed 2026-11-28, no live PR).</p>
 
 
 </section>

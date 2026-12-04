@@ -1216,14 +1216,14 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p><code>computations/aK_via_lp_dual_full.py</code> recovers <code>a_K</code> as</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/aK_via_lp_dual_full.py"><code>computations/aK_via_lp_dual_full.py</code></a> recovers <code>a_K</code> as</p>
 <pre><code>a_K = 1 + (chirality dual sum) / |y0*|
 </code></pre>
 <p>so it exists only while the net constraint's shadow price <code>y0*</code> is nonzero.
 Under <strong>convention D</strong> it is not. Every <code>ℓ(λ) ≥ 3</code> weight vanishes identically
-(<code>qou-u2jg</code>, Lean), the Wedderburn blocks this LP is posed over collapse, and
+(<a href="../qou-u2jg/"><code>qou-u2jg</code></a>, Lean), the Wedderburn blocks this LP is posed over collapse, and
 the solve returns the trivial point.</p>
-<p>Measured on the merged branch (PR #4928), all six atoms:</p>
+<p>Measured on the merged branch (<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>), all six atoms:</p>
 <table>
 <thead>
 <tr>
@@ -1299,9 +1299,9 @@ is ruled out."</p>
 <code>ℓ(λ) ≥ 3</code> blocks are the radical under D, so any object built over the full
 block set inherits a null direction:</p>
 <ol>
-<li><strong>The Gram form goes singular</strong> — <code>tools/pyhecke/python/pyhecke/gram.py</code>,
+<li><strong>The Gram form goes singular</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/gram.py"><code>tools/pyhecke/python/pyhecke/gram.py</code></a>,
 <code>G_INV = np.linalg.inv(G)</code> at import; <code>QOU/QBeta/GramSignature.lean</code>.
-Blocked deliberately; bean <code>qou-w8zz</code> (D1(b)).</li>
+Blocked deliberately; bean <a href="../qou-w8zz/"><code>qou-w8zz</code></a> (D1(b)).</li>
 <li><strong><code>y-lambda-sdp</code>'s positivity question changes its answer</strong> — under C no
 non-negative solution (<code>n = 4,5,6</code> carry negatives to −8.4e-4); under D it
 holds exactly, and the C-era violators are precisely the partitions D sends
@@ -1311,7 +1311,7 @@ to zero.</li>
 <p>In all three the live content is the two-row block and the right object is on
 the quotient, not the full 6-dim / full-partition ambient.</p>
 <h2>What was done, and what deliberately was not</h2>
-<p><strong>Done</strong> (PR #4928, commit <code>291914b5f5</code>):</p>
+<p><strong>Done</strong> (<a href="https://github.com/litlfred/qou/pull/4928">PR #4928</a>, commit <a href="https://github.com/litlfred/qou/commit/291914b5f5"><code>291914b5f5</code></a>):</p>
 <ul>
 <li><code>a_K_via_lp_dual</code> emits <code>null</code>, never <code>float("nan")</code>. Bare NaN is not valid
 JSON (RFC 8259) — <code>json.dump</code> writes the token <code>NaN</code>, which Python reads back
@@ -1331,18 +1331,18 @@ whether <code>y0*</code> is nonzero there and whether the recovered <code>a_K</c
 <code>a_K_closed(A)</code>. If it does, that is the convention-D form of the probe and it
 should replace the ambient one. If <code>y0*</code> is still zero on the quotient, that is
 a genuinely stronger negative and worth recording as such.</p>
-<p>Cross-refs: <code>qou-w8zz</code> (the Gram quotient — same repair, do them together or at
-least share the quotient construction), <code>qou-ng7j</code> (the detector is blind to
+<p>Cross-refs: <a href="../qou-w8zz/"><code>qou-w8zz</code></a> (the Gram quotient — same repair, do them together or at
+least share the quotient construction), <a href="../qou-ng7j/"><code>qou-ng7j</code></a> (the detector is blind to
 non-<code>y_λ</code> convention-C quantities, which is why this file was never on the
 work list under its own name).</p>
 <h2>2026-11-25 exact dual face (PR <a href="https://github.com/litlfred/qou/pull/9420">https://github.com/litlfred/qou/pull/9420</a>)</h2>
 <p>Pre-registered (076ab8fb4ff), then solved the a-K LP in exact rationals and min/maxed each coordinate over the optimal face. Rows with c=y*chi=0 (= y=0, all l>=3): u in [0,+inf), NOT identified; c!=0 rows u=1 exactly; y0=0, w=0, opt=0. Holds on p,n,d,t,3He; so the x1e-4 move is a solver picking another point. Also unidentified: active_set/n_active, chirality_dual_sum (5 atoms), self_conjugate_dual_sum (d,t,3He), x_star on zero rows when >=2. Exception 4He: chi cache has 1e-73..1e-149 residue not exact 0, so exact LP identifies all (y0=1.45e-149, u=1-y0/|c|) and published 4He u=6.3288 lies outside; exact-zero arm restores the structure. Why 4He did not move in the refresh is not explained. Owner decision framed in RESULTS.md (1 intervals [rec] / 2 canonical min-norm u=0 / 3 re-pose on support / 4 no-op default). Producer unchanged.</p>
-<h2>RESUME STATE (handover 2026-11-25): owner card 3 = '1 intervals'. Analysis in draft PR #9420 (claude/ak-lp-dual-face-20261125). Implementation delegated to child session_01EucfRq7fzfsm3Q1DZg9UTS (producer aK_via_lp_dual_full.py publishes u_lambda_star null + interval [0,+inf) + u_identified false on c=0 rows; sums and active set over determined rows only; lp_dual_witness_validator accepts it). Check that child's PR; if absent, do it from the child prompt. He-4 chi-cache residues (50 dps) are a separate hygiene item for chi_at_q0_via_hoefsmit_mpfr.py.</h2>
-<h2>2026-11-25 — owner ruling implemented (intervals), PR #9438</h2>
-<p>Owner ruling card 3 / answer "1 intervals" implemented on branch <code>claude/ak-lp-dual-intervals-20261125</code>, draft PR #9438 (commit 0b0f7f8a0).</p>
+<h2>RESUME STATE (handover 2026-11-25): owner card 3 = '1 intervals'. Analysis in draft <a href="https://github.com/litlfred/qou/pull/9420">PR #9420</a> (claude/ak-lp-dual-face-20261125). Implementation delegated to child session_01EucfRq7fzfsm3Q1DZg9UTS (producer aK_via_lp_dual_full.py publishes u_lambda_star null + interval [0,+inf) + u_identified false on c=0 rows; sums and active set over determined rows only; lp_dual_witness_validator accepts it). Check that child's PR; if absent, do it from the child prompt. He-4 chi-cache residues (50 dps) are a separate hygiene item for chi_at_q0_via_hoefsmit_mpfr.py.</h2>
+<h2>2026-11-25 — owner ruling implemented (intervals), <a href="https://github.com/litlfred/qou/pull/9438">PR #9438</a></h2>
+<p>Owner ruling card 3 / answer "1 intervals" implemented on branch <code>claude/ak-lp-dual-intervals-20261125</code>, draft <a href="https://github.com/litlfred/qou/pull/9438">PR #9438</a> (commit 0b0f7f8a0).</p>
 <ul>
 <li><code>aK_via_lp_dual_full.py</code>: c=0 rows publish <code>u_lambda_star: null</code>, <code>u_lambda_star_interval: ["0","+inf"]</code>, <code>u_identified: false</code>, <code>is_active: null</code>; row <code>y_star</code>/<code>y_star_str</code> masked + same-length <code>y_star_interval</code>. <code>x_star</code> null with <code>[-M, n+M(k-1)]</code> (M=1e6, now passed explicitly) when k>=2 zero-cost rows. <code>active_set</code>, <code>n_active</code>, both dual sums over identified rows only, labelled <code>*_scope</code>.</li>
-<li>Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (qou-u2jg); dropped residue published (<code>l3_residue_max_abs</code>), guard 1e-40. He-4 now has the same face structure as the other five.</li>
+<li>Helium-4 l>=3 cache residues (70 rows, max 2.568e-73) set to exact 0 on <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (<a href="../qou-u2jg/">qou-u2jg</a>); dropped residue published (<code>l3_residue_max_abs</code>), guard 1e-40. He-4 now has the same face structure as the other five.</li>
 <li><code>lp_dual_witness_validator.py</code>: <code>check_unidentified_intervals()</code> accepts null only with a valid interval (exact comparison). Validator totals unchanged (5/31 WARN, pre-existing).</li>
 <li>Determined fields (y0_star ~0, degeneracy flag, a_K null) unchanged in meaning; no consumer moves.</li>
 <li>Still open (not done here): the He-4 chi-cache producer computing at 50 dps vs 80 (data hygiene), and re-posing the LP on the two-row quotient (this bean).</li>

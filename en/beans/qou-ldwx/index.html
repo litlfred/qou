@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T14:35:27Z">2026-09-13 14:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:35Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1235,27 +1235,27 @@ ratchet identically:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>deltalambda/rev-excess-scaling-exponent.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev-excess-scaling-exponent.witness.json"><code>deltalambda/rev-excess-scaling-exponent.witness.json</code></a></td>
 <td align="right">11</td>
 <td><code>/scaling_R2/[]/seconds</code></td>
-<td><code>7a85ddf411e</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/7a85ddf411e"><code>7a85ddf411e</code></a></td>
 </tr>
 <tr>
-<td><code>deltalambda/rev-exact-maximiser-small-n.witness.json</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev-exact-maximiser-small-n.witness.json"><code>deltalambda/rev-exact-maximiser-small-n.witness.json</code></a></td>
 <td align="right"><strong>6</strong></td>
 <td><code>/exact_rows/[]/seconds</code></td>
-<td><code>786bd7d4c2b</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/786bd7d4c2b"><code>786bd7d4c2b</code></a></td>
 </tr>
 </tbody>
 </table>
 <p>Both verified main's by the same three checks: byte-identical to <code>origin/main</code>'s
 copy (<code>git diff origin/main --</code> empty), <strong>absent from main's own baseline</strong>, and
-landed by <code>qou-hok7</code> commits. Neither is any branch's.</p>
+landed by <a href="../qou-hok7/"><code>qou-hok7</code></a> commits. Neither is any branch's.</p>
 <p><strong>Both are bare producers</strong> — <code>scriptFile: None</code>, no <code>WitnessBuilder</code> envelope.
 That is the part worth acting on: the arc is writing witnesses by hand, so each
 new one re-introduces the same field and nothing in the producer path can stop
 it. The count will keep climbing as the arc runs.</p>
-<p>So the recommendation in the original entry — <em>"<code>qou-hok7</code>'s author fixes it on
+<p>So the recommendation in the original entry — <em>"<a href="../qou-hok7/"><code>qou-hok7</code></a>'s author fixes it on
 their next run, zero marginal cost"</em> — is now <strong>too weak</strong>. It fixes the two on
 disk and not the third. The fix belongs at whatever writes these files: either
 route them through <code>WitnessBuilder</code> (which would also give them provenance they
@@ -1265,19 +1265,19 @@ is another arc's live work, moving hour by hour, and <code>rev-excess-scaling-ex
 alone costs ~40 min to regenerate. Touching a producer whose author is actively
 iterating on it would collide.</p>
 <p><strong>Total inherited-red on the ratchet: 17 fields across 2 witnesses.</strong> Any branch
-rebasing onto <code>main</code> now sees <code>NEW: 2</code>. Both are <code>qou-hok7</code>'s.</p>
+rebasing onto <code>main</code> now sees <code>NEW: 2</code>. Both are <a href="../qou-hok7/"><code>qou-hok7</code></a>'s.</p>
 <h2>2026-09-14 08:10 — count check #5: 4 → 1, and I OVERSTATED this bean's own finding</h2>
 <p><strong>Correcting my own entry from three hours ago.</strong> Check #4 recorded the count
 going 2 → 3 → 4 and called it <em>"the ordinary rate at which <code>main</code> adds
 raw-float64 fields that no producer-side fix catches"</em>. The last clause is
 wrong, and the evidence is main's next 80 commits.</p>
-<p>Measured on <code>origin/main</code> <code>8b7b663b566</code>:</p>
+<p>Measured on <code>origin/main</code> <a href="https://github.com/litlfred/qou/commit/8b7b663b566"><code>8b7b663b566</code></a>:</p>
 <pre><code>NEW: 1   (was 4)
   1  computations/audits/braid-encoding-audit.witness.json   main-identical
 </code></pre>
-<p>All <strong>three</strong> <code>qou-hok7</code> entries are gone, and they were <strong>drained at the
+<p>All <strong>three</strong> <a href="../qou-hok7/"><code>qou-hok7</code></a> entries are gone, and they were <strong>drained at the
 producer, not baselined</strong> — <code>dirty_now = 0</code> AND <code>in_baseline = None</code> for each,
-by <code>a6716329856</code> <em>"witness(qou-hok7): regenerate the three producers behind
+by <a href="https://github.com/litlfred/qou/commit/a6716329856"><code>a6716329856</code></a> <em>"witness(<a href="../qou-hok7/">qou-hok7</a>): regenerate the three producers behind
 the corrections"</em>.</p>
 <p><strong>So the population CHURNS; it does not accumulate.</strong> Entries arrive from
 ordinary <code>main</code> work and the owning arc drains them, here within ~14 hours.
@@ -1295,14 +1295,14 @@ neglect (which check #4's wording invites) is wrong.</p>
 verify byte-identity against <code>origin/main</code>, do not drain another branch's
 fresh output, record and move on.</p>
 <p><strong>Where the wrong framing reached:</strong> check #4's text in this bean, and the
-commit message of <code>f024eebdd22</code> on
+commit message of <a href="https://github.com/litlfred/qou/commit/f024eebdd22"><code>f024eebdd22</code></a> on
 <code>claude/raw-float64-drain-2026-09-13</code>, which repeats "the ordinary rate at
 which main adds raw-float64 fields that no producer-side fix catches". The
 commit is immutable; this entry is the correction of record. The PR body for
-#7318 says only that the entries are inherited and byte-identical, which is
+<a href="https://github.com/litlfred/qou/issues/7318">#7318</a> says only that the entries are inherited and byte-identical, which is
 accurate and needs no change.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8378, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8378">#8378</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Verified on origin/main (8ec51e68547): deltalambda/rev-excess-scaling-exponent &#x26; rev-exact-maximiser-small-n witnesses drained (a6716329856) + runtime-duration carve-out active in witness_raw_float64_audit.py (NEW = 0, REGRESSED = 0).</p>
 
 

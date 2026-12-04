@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:03:20Z">2026-08-21 15:03 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T16:40:00Z">2026-11-21 16:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>delta_lambda_jsj_phase3.py:69-76 builds the multi-nucleon braid words with <code>[g + 3 for g in n]</code>. The elements of <code>n</code> are SIGNED braid letters, so -2 (sigma_2^-1) maps to +1 (sigma_1), not to -5. Measured on the deuteron: as-coded word is [1,-2,1,-2,1,-2,1,1,2,1,1,3,4,1,4,1,4,1,4,4,1,4,4] (writhe +17, det 0); sign-correct is [...,4,-5,4,-5,4,-5,4,4,-5,4,4] (writhe +9, det 3472). Same bug in the T / 3He / 4He rows. Affects every closure this producer hands to SnapPy. Component count is unchanged (3) so the adjudication verdict in docs/audits/2026-08-21-deuteron-knot-assignment-adjudication.md does not depend on the fix.</p>
-<p>Fix: sign(g)*(abs(g)+k). Found while adjudicating qou-e5jf (PR #5350).</p>
+<p>Fix: sign(g)*(abs(g)+k). Found while adjudicating <a href="../qou-e5jf/">qou-e5jf</a> (<a href="https://github.com/litlfred/qou/pull/5350">PR #5350</a>).</p>
 <p>CORRECTION (2026-08-21, second agent, re-verified from the tree on branch claude/deuteron-knot-adjudication-redo-2026-08-21):</p>
 <ol>
 <li>
@@ -1238,18 +1238,18 @@ details.bb-more > .bb-log-list {
 </li>
 </ol>
 <p>Fix is unchanged: sign(g)*(abs(g)+k).</p>
-<h2>Progress Update (PR #8344)</h2>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>)</h2>
 <ul>
 <li>Formalized in Lean 4.24.0 (<code>0</code> sorries, <code>0</code> advisories across all 6 static audit scripts in directory mode) and wired into <code>QOU.lean</code>.</li>
-<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<code>291dd36ab34a42866efb444b586e05f0b621971e</code> -> <code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code>) in PR #8344.</li>
+<li>Verified at <code>mp.dps = 50</code> with 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/291dd36ab34a42866efb444b586e05f0b621971e"><code>291dd36ab34a42866efb444b586e05f0b621971e</code></a> -> <a href="https://github.com/litlfred/qou/commit/38f4a86a95df28f43dea57e331b0e3b812f7f526"><code>38f4a86a95df28f43dea57e331b0e3b812f7f526</code></a>) in <a href="https://github.com/litlfred/qou/pull/8344">PR #8344</a>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8344, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8344">#8344</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). The fix is basis-independent: it is how any signed sub-word is translated. The words the two consumers build use the pre-γγ interface letters, so their outputs stay records of the superseded word.</p>
-<p><strong>Fixed in draft PR #8849 (issue #8848), branch <code>claude/binding-hygiene-2026-11-21</code>, commit 2cf8025d6.</strong> New <code>atom_braid_words.shift_word</code> keeps the sign at all 11 sites. Self-test PASS 18/18 (4 new checks); SnapPy-inferred strands now 6/9/9/12 for D/T/3He/4He (were 5/8/8/11). Witnesses NOT regenerated: a re-run moves the D JSJ volume 12.776 -> 26.158 and writes 19 raw float64 SnapPy fields. Close on merge.</p>
-<h2>2026-11-21 — PR #8849 merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p><strong>Completed:</strong> the fix landed on main with PR #8849 (merged 2026-11-21).</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). The fix is basis-independent: it is how any signed sub-word is translated. The words the two consumers build use the pre-γγ interface letters, so their outputs stay records of the superseded word.</p>
+<p><strong>Fixed in draft <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> (<a href="https://github.com/litlfred/qou/issues/8848">issue #8848</a>), branch <code>claude/binding-hygiene-2026-11-21</code>, commit 2cf8025d6.</strong> New <code>atom_braid_words.shift_word</code> keeps the sign at all 11 sites. Self-test PASS 18/18 (4 new checks); SnapPy-inferred strands now 6/9/9/12 for D/T/3He/4He (were 5/8/8/11). Witnesses NOT regenerated: a re-run moves the D JSJ volume 12.776 -> 26.158 and writes 19 raw float64 SnapPy fields. Close on merge.</p>
+<h2>2026-11-21 — <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> merged (binding-hygiene, session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p><strong>Completed:</strong> the fix landed on main with <a href="https://github.com/litlfred/qou/pull/8849">PR #8849</a> (merged 2026-11-21).</p>
 
 
 </section>

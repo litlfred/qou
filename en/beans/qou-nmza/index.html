@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T13:16:05Z">2026-08-24 13:16 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:38Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Opened by the <code>F64_ENGINE_ENTRY</code> tier added to
-<code>computations/f64_into_mpmath_audit.py</code> (2026-08-24). Sibling of <code>qou-840k</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/f64_into_mpmath_audit.py"><code>computations/f64_into_mpmath_audit.py</code></a> (2026-08-24). Sibling of <a href="../qou-840k/"><code>qou-840k</code></a>.</p>
 <h2>The class</h2>
 <p><code>pyhecke_native</code> exposes five f64 entry points that each have an exact MPFR
 sibling:</p>
@@ -1277,7 +1277,7 @@ blind to every caller going through <code>hecke_characters</code>.</li>
 </ul>
 <p>Guard cases for both are in the audit's self-tests (36/36).</p>
 <h2>Also corrected</h2>
-<p><code>qou-840k</code>'s "49 of 116 F64_CAST files use no f64 engine" is <strong>43</strong>, not 49 —
+<p><a href="../qou-840k/"><code>qou-840k</code></a>'s "49 of 116 F64_CAST files use no f64 engine" is <strong>43</strong>, not 49 —
 the engine regex behind it had <code>pyhecke.gram</code> but not <code>pyhecke_native</code>. Six
 modules routing through the Rust engine were counted as engine-free. And the
 framing was too generous regardless: "f64 engine" exempts a module only when
@@ -1462,7 +1462,7 @@ the result f64-capped. 8 modules import them; the mpmath equivalent is
 <code>all_nuclides_wedderburn_spectral_v2.py</code> is the single clean propagator.</p>
 <h3>A site of this bean I hit from the other direction, and a claim I got wrong</h3>
 <p><code>qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py</code> — <strong>4 of the 16</strong>,
-terminal — is the probe PR #7271 fixes the <em>anchors</em> of (bean <code>qou-gqt5</code>). In
+terminal — is the probe <a href="https://github.com/litlfred/qou/pull/7271">PR #7271</a> fixes the <em>anchors</em> of (bean <a href="../qou-gqt5/"><code>qou-gqt5</code></a>). In
 that PR I wrote that <code>chi_lambda_braid</code> "takes a float <code>q_value</code> by <strong>engine
 contract</strong>, so every χ there is float64". <strong>That is false and is corrected on
 the PR.</strong> Measured:</p>
@@ -1479,7 +1479,7 @@ three-positional-argument API from a test input without opening the real
 definition.</p>
 <p><strong>Routing that probe to MPFR is blocked, not declined:</strong> it PANICS in the Rust
 engine before completing (<code>invalid generator index 0 for n = 3</code>, bean
-<code>qou-2t9y</code>), verified against pristine <code>origin/main</code>, so no MPFR route can be
+<a href="../qou-2t9y/"><code>qou-2t9y</code></a>), verified against pristine <code>origin/main</code>, so no MPFR route can be
 verified there end-to-end today.</p>
 <h3>🛑 The "single clean propagator" is a FALSE POSITIVE — and the proxy's blind spot is new</h3>
 <p>I named <code>all_nuclides_wedderburn_spectral_v2.py</code> above as the one clean
@@ -1527,13 +1527,13 @@ propagators are now accounted for — this one is deliberate, and
 <code>fr_pullback_cosh_h_test</code> is in the HALF-FIX family (<code>dim_q</code>/<code>qfac</code> return
 floats). The next agent should start from the <strong>terminal</strong> list, or narrow the
 proxy first.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Not a convention question. f64 Rust engine entry points vs exact MPFR siblings
-is the float64 axis (sibling of <code>qou-840k</code>, as the bean itself says). Keep
+is the float64 axis (sibling of <a href="../qou-840k/"><code>qou-840k</code></a>, as the bean itself says). Keep
 open, re-home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8381, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8381">#8381</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T17:38:02Z">2026-08-07 17:38 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T10:54:55Z">2026-11-22 10:54 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>2026-08-07 — a THIRD break found; raise the priority</h2>
-<p>PR #4698 repaired two known breaks (<code>SYTEnumerationFintype</code> <code>ext_toSsyt</code>,
+<p><a href="https://github.com/litlfred/qou/pull/4698">PR #4698</a> repaired two known breaks (<code>SYTEnumerationFintype</code> <code>ext_toSsyt</code>,
 <code>DeltaLambdaSignRule</code> 9 × <code>Partition.</code>) and, once the second was fixed,
 immediately surfaced a <strong>third</strong> in <code>PartitionNatBridge.lean:52</code>: a call to
 <code>Partition.ext'</code>, a declaration that exists nowhere in the file's history.</p>
@@ -1237,7 +1237,7 @@ dependents cone after each fix</strong>, not just re-read the diffs.</p>
 cones. The rest of the sweep's 20+ files remain unaudited.</p>
 <h2>2026-08-08 — root-cause map after a second pass; 11 casualties found, 1 unresolved</h2>
 <p>Follow-up PR (branch <code>claude/agent-4685-phase0-collision-itnixj</code>) found <strong>two more</strong>
-LWC-2 casualties beyond the three fixed in #4698, confirming the masking pattern
+LWC-2 casualties beyond the three fixed in <a href="https://github.com/litlfred/qou/issues/4698">#4698</a>, confirming the masking pattern
 above. Running total of stripped <strong>type</strong>-prefix regressions: <strong>11</strong>.</p>
 <table>
 <thead>
@@ -1253,13 +1253,13 @@ above. Running total of stripped <strong>type</strong>-prefix regressions: <stro
 <td>1</td>
 <td><code>Mathlib/SYTEnumerationFintype.lean:710</code></td>
 <td><code>ext_toSsyt</code> call site</td>
-<td>fixed #4698</td>
+<td>fixed <a href="https://github.com/litlfred/qou/issues/4698">#4698</a></td>
 </tr>
 <tr>
 <td>2–10</td>
 <td><code>BraidKnot/DeltaLambdaSignRule.lean</code></td>
 <td>9 × <code>Partition.*</code></td>
-<td>fixed #4698</td>
+<td>fixed <a href="https://github.com/litlfred/qou/issues/4698">#4698</a></td>
 </tr>
 <tr>
 <td>11</td>
@@ -1275,7 +1275,7 @@ above. Running total of stripped <strong>type</strong>-prefix regressions: <stro
 </tr>
 </tbody>
 </table>
-<p><strong>#4698 mis-diagnosed #11.</strong> Its commit <code>8149c611</code> asserted <code>Partition.ext'</code> "exists
+<p><strong><a href="https://github.com/litlfred/qou/issues/4698">#4698</a> mis-diagnosed <a href="https://github.com/litlfred/qou/issues/11">#11</a>.</strong> Its commit <a href="https://github.com/litlfred/qou/commit/8149c611"><code>8149c611</code></a> asserted <code>Partition.ext'</code> "exists
 nowhere in the file's history" and worked around it by declaring a new
 <code>Partition.ext</code>. The declaration existed at <code>PartitionNatBridge.lean:34</code> the whole
 time with its <code>Partition.</code> prefix stripped. The error came from grepping
@@ -1283,7 +1283,7 @@ time with its <code>Partition.</code> prefix stripped. The error came from grepp
 of absence. <strong>Lesson for the rest of this audit: locate the declaration before
 concluding it is missing; a null grep is only as good as the file you ran it on.</strong></p>
 <p>Because <code>PartitionReindex</code> (which calls it by the full name
-<code>PartitionNatBridge.Partition.ext'</code>) was not in #4698's verified cone, the miss
+<code>PartitionNatBridge.Partition.ext'</code>) was not in <a href="https://github.com/litlfred/qou/issues/4698">#4698</a>'s verified cone, the miss
 survived the merge. <strong>The verification cone must be the full dependents set, not
 just the modules under edit.</strong></p>
 <h3>Still open — the Specht cluster (NOT a namespace strip)</h3>
@@ -1303,7 +1303,7 @@ of the discharge. Fixing <code>specht_finrank_eq_numSYT</code> is the next unit 
 <code>SYTHookFormula</code>, <code>IdentityIHLFBridge</code>, <code>SytSmallShapeCountsLarger</code>,
 <code>StandardYoungTableau</code> (now sorry-free) and their full cones.</p>
 <h2>2026-08-08 (later) — Specht cluster CLEARED; the blocker was not a sweep casualty</h2>
-<p><code>qou-0sc0</code> closed. <code>SpechtStandardBasis.lean</code> carried <code>omit [CharZero k] in</code> on
+<p><a href="../qou-0sc0/"><code>qou-0sc0</code></a> closed. <code>SpechtStandardBasis.lean</code> carried <code>omit [CharZero k] in</code> on
 <code>specht_finrank_eq_numSYT</code> while its proof applies <code>standardBasis</code>, which genuinely
 takes the instance — so <code>CharZero k</code> was unsynthesizable at the application and the
 file did not compile. <strong>Different bug class from the sweep</strong>, so the LWC-2 casualty
@@ -1328,8 +1328,8 @@ carry <code>sorryAx</code>, from the two live sorries the other rows already nam
 <p>So the burnside chain's remaining sorry-debt is those two — <strong>not</strong> the
 spanning/straightening stub, which is not load-bearing for the rank input.</p>
 <h3>Cone status: 55 modules, <code>FAILED: none</code></h3>
-<h2>2026-08-08 — verification-method lesson (from PR #4702's caveat)</h2>
-<p>PR #4702 (parallel session on the same Specht files) warned:</p>
+<h2>2026-08-08 — verification-method lesson (from <a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a>'s caveat)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/4702">PR #4702</a> (parallel session on the same Specht files) warned:</p>
 <blockquote>
 <p><em>Do not audit sorry-status from restored oleans. The restored <code>lake-cache</code> tree
 was missing <code>SpechtStandardBasisCore.olean</code> while carrying its own dependents
@@ -1337,7 +1337,7 @@ was missing <code>SpechtStandardBasisCore.olean</code> while carrying its own de
 <code>sorryAx</code>... Rebuild the cone with <code>-DautoImplicit=false</code> (matching the lakefile).</em></p>
 </blockquote>
 <p><strong>The caveat is legitimate and applied to my method</strong>: my cone builder was not
-passing <code>-DautoImplicit=false</code> (both <code>lakefile.toml</code> files set it), and I was
+passing <code>-DautoImplicit=false</code> (both <a href="https://github.com/litlfred/qou/blob/HEAD/lakefile.toml"><code>lakefile.toml</code></a> files set it), and I was
 building against the restored cache.</p>
 <p>Re-ran every axiom claim after <strong>wiping the QOU olean tree entirely</strong> and rebuilding
 56 modules from source with the flag. <strong>All results identical</strong> — nothing moved. So
@@ -1348,11 +1348,11 @@ is only as trustworthy as the olean tree under it.</em> Before publishing a sorr
 claim, rebuild the cone from source with the lakefile's flags — a restored cache can
 report both phantom sorries and phantom cleanliness.</p>
 <ul>
-<li><strong>Round 94 (<code>litlfred/qou#8424</code>)</strong>: Advanced in <code>feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1</code> (Commit 1 <code>c1698951b30460bb111c1e97552482f0b0622bd0</code>, Commit 2 <code>5a166eac86b999ab31c9bdd39f5908e1c848e122</code>, probe sha256 <code>1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb</code>).</li>
+<li><strong>Round 94 (<a href="https://github.com/litlfred/qou/issues/8424"><code>litlfred/qou#8424</code></a>)</strong>: Advanced in <code>feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1</code> (Commit 1 <a href="https://github.com/litlfred/qou/commit/c1698951b30460bb111c1e97552482f0b0622bd0"><code>c1698951b30460bb111c1e97552482f0b0622bd0</code></a>, Commit 2 <a href="https://github.com/litlfred/qou/commit/5a166eac86b999ab31c9bdd39f5908e1c848e122"><code>5a166eac86b999ab31c9bdd39f5908e1c848e122</code></a>, probe sha256 <code>1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb</code>).</li>
 </ul>
 <h2>2026-11-21 (thread "Fix Lean tooling beans")</h2>
-<p>Owner card 2026-11-21: "Fix references, close bean". PR #8928 commit cf9c86db5f rewrites 35 lines / 24 living files to the current names; witnesses, six commented producers (scriptHash) and dated records left. Also fixed gen_atomic_mass.py drift (template name + ame_u CODATA 2018 value under a 2022 label). Audit: docs/audits/2026-11-21-lean-tooling-beans.md. Close when #8928 merges.</p>
-<p>Merged in PR #8928 (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
+<p>Owner card 2026-11-21: "Fix references, close bean". <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> commit cf9c86db5f rewrites 35 lines / 24 living files to the current names; witnesses, six commented producers (scriptHash) and dated records left. Also fixed gen_atomic_mass.py drift (template name + ame_u CODATA 2018 value under a 2022 label). Audit: docs/audits/2026-11-21-lean-tooling-beans.md. Close when <a href="https://github.com/litlfred/qou/issues/8928">#8928</a> merges.</p>
+<p>Merged in <a href="https://github.com/litlfred/qou/pull/8928">PR #8928</a> (merge commit e27118d347, 2026-11-22). Audit checks: precision-gates red set identical to main (pre-existing), nothing introduced by this PR.</p>
 
 
 </section>

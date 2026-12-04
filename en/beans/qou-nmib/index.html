@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-20T00:46:28Z">2026-07-20 00:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T12:00:00Z">2026-10-10 12:00 UTC</time></td></tr>
     </tbody></table>
@@ -1251,7 +1251,7 @@ is someone to state what "the gap" was and check it against these two files. Do
 that before writing any new Lean here.</p>
 <h2>Half A — "<code>H₃</code> Delta baryon map" — and it SPLITS by dimension</h2>
 <p>The content side exists: <code>prop:borromean-decuplet</code>
-(<code>folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md</code>)
+(<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md"><code>folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.md</code></a>)
 tabulates <code>Δ⁺⁺ (uuu)</code>, <code>Δ⁺ (uud)</code>, <code>Δ⁰ (udd)</code>, <code>Δ⁻ (ddd)</code> with <code>I₃</code> and
 strangeness, alongside <code>Ω⁻ (sss)</code>. Its <code>lean.ref</code> is
 <code>qou:QOU.Eightfold.RowCapObstruction.eightfold_channels_at_three</code> — i.e. it
@@ -1283,10 +1283,10 @@ representations have <code>dim Sym³(k^N) = C(N+2, 3)</code>:</p>
 <p>So:</p>
 <ul>
 <li><strong>The <code>Δ</code> quartet alone needs only <code>N = 2</code></strong> and is therefore <strong>not</strong> gated by
-<code>qou-j3w6</code>. It is <code>Sym³</code> of the existing fundamental, a finite construction,
+<a href="../qou-j3w6/"><code>qou-j3w6</code></a>. It is <code>Sym³</code> of the existing fundamental, a finite construction,
 and is startable today.</li>
 <li><strong>The full decuplet needs <code>N = 3</code></strong> — <code>Ω⁻ (sss)</code> is strange, so it cannot
-exist at <code>N = 2</code> — and is gated by <code>qou-j3w6</code>. The block's own line 12 names
+exist at <code>N = 2</code> — and is gated by <a href="../qou-j3w6/"><code>qou-j3w6</code></a>. The block's own line 12 names
 <code>Δ⁺⁺(uuu)</code>, <code>Δ⁻(ddd)</code> and <code>Ω⁻(sss)</code> in one breath, which is how the two
 scopes got bundled.</li>
 <li><strong>And <code>RowCapObstruction.lean</code> already proves the gated half is blocked</strong>, not
@@ -1300,9 +1300,9 @@ merely unstarted: at <code>N = 2</code> the alternating channel <code>dim V_(1³
 existing files; (b) formalise the <code>Δ</code> isospin quartet as <code>Sym³</code> at <code>N = 2</code>,
 ungated; (c) the full decuplet, <code>blocked-by qou-j3w6</code>. Cost: three beans, no
 content change. <strong>Recommended (agent judgement)</strong> — it is the same fix
-<code>qou-6766</code> needed, and (b) is the only genuinely startable piece here.</li>
+<a href="../qou-6766/"><code>qou-6766</code></a> needed, and (b) is the only genuinely startable piece here.</li>
 <li><strong>Do (a) only</strong> and leave the rest as one bean. Cheapest; leaves a bundle.</li>
-<li><strong>Block the whole bean on <code>qou-j3w6</code>.</strong> Wrong, and recorded as wrong so
+<li><strong>Block the whole bean on <a href="../qou-j3w6/"><code>qou-j3w6</code></a>.</strong> Wrong, and recorded as wrong so
 nobody does it: it would park the <code>N = 2</code> quartet, which the gate does not
 touch.</li>
 <li><strong>Nothing.</strong></li>
@@ -1310,7 +1310,7 @@ touch.</li>
 <p><strong>Default if unanswered: (4).</strong> The bean stays a two-item title that cannot be
 claimed, which is why it has not moved since 2026-07-20.</p>
 <p><strong>Blast radius:</strong> <code>prop:borromean-decuplet</code>, <code>conj:wigner-su4-from-spin-isospin</code>,
-<code>QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean"><code>QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean</code></a>,
 <code>QOU/Mass/WignerSU4RowBoundInactive.lean</code>,
 <code>QOU/Eightfold/RowCapObstruction.lean</code>. No compute, no witness.</p>
 <h2>Split enacted 2026-10-10 — this bean is now the UNGATED <code>Δ</code>-quartet half only</h2>
@@ -1332,12 +1332,12 @@ out so each can be claimed:</p>
 </tr>
 <tr>
 <td>"Wigner <code>SU(2)</code> gap resolution"</td>
-<td><strong><code>qou-x0th</code></strong></td>
+<td><strong><a href="../qou-x0th/"><code>qou-x0th</code></a></strong></td>
 <td>probably a verify-and-close against two existing sorry-free files</td>
 </tr>
 <tr>
 <td>full flavour-<code>SU(3)</code> decuplet, <code>dim = 10</code>, needs <code>N = 3</code></td>
-<td><strong><code>qou-3oi0</code></strong></td>
+<td><strong><a href="../qou-3oi0/"><code>qou-3oi0</code></a></strong></td>
 <td><code>blocked-by qou-j3w6</code></td>
 </tr>
 </tbody>
@@ -1347,7 +1347,7 @@ out so each can be claimed:</p>
 states <code>Δ⁺⁺, Δ⁺, Δ⁰, Δ⁻</code> indexed by <code>I₃ ∈ {+3/2, +1/2, −1/2, −3/2}</code>. The
 dimension is <code>C(N+2,3) = C(4,3) = 4</code> at <code>N = 2</code>, which is a finite computation.
 <strong>Do not touch <code>Ω⁻</code>, <code>Σ*</code> or <code>Ξ*</code></strong> — they are strange, need <code>N = 3</code>, and belong
-to <code>qou-3oi0</code>.</p>
+to <a href="../qou-3oi0/"><code>qou-3oi0</code></a>.</p>
 <p>Content side already exists: <code>prop:borromean-decuplet</code> tabulates all four quartet
 states with <code>I₃</code> and strangeness.</p>
 <p><strong>Watch the base ring (§7c).</strong> <code>Sym³</code> over a generic <code>{R : Type*} [CommRing R]</code>
@@ -1357,7 +1357,7 @@ so do not specialise to <code>ℝ</code>.</p>
 <p>Worked. The corpus-grep answered half of it before any Lean was written, which is
 the headline.</p>
 <h3>Already existed — do not re-derive it</h3>
-<p><code>folio/quantum-observable-universe/lean/QOU/EightfoldWay/SymmetricChannelDimension.lean</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/EightfoldWay/SymmetricChannelDimension.lean"><code>folio/quantum-observable-universe/lean/QOU/EightfoldWay/SymmetricChannelDimension.lean</code></a>
 (163 lines before this change, sorry-free) already proves the dimension content,
 and proves it <strong>properly</strong>:</p>
 <pre><code>finrank_homogeneousSubmodule :
@@ -1368,7 +1368,7 @@ diagram to <code>Sym (Fin N) n</code> and Mathlib's <code>Sym.card_sym_eq_choose
 <code>quadruplet_dim = 4</code> (<strong>the Δ quartet, N = 2</strong>) and <code>decuplet_dim = 10</code> as <code>rfl</code>
 consequences, plus <code>decuplet_ne_quadruplet</code> as an explicit anti-fit guard.</p>
 <p><strong>This file is the standard the arc should be held to</strong>, and it is worth saying
-next to <code>qou-x0th</code>: real Mathlib imports, a real <code>Equiv</code>, real <code>Module.finrank</code>,
+next to <a href="../qou-x0th/"><code>qou-x0th</code></a>: real Mathlib imports, a real <code>Equiv</code>, real <code>Module.finrank</code>,
 numerals as consequences of a general theorem. Compare <code>S5SO3FiberAction.lean</code>
 (same arc) — zero imports, <code>decide</code> over hardcoded tables, one theorem that is
 <code>1 ≠ 2</code>.</p>
@@ -1416,7 +1416,7 @@ declarations added, sorry-free, axioms <code>[propext, Classical.choice, Quot.so
 <p>Attained + closed make the value set exactly those four. <code>injOn</code> is what upgrades
 <code>quadruplet_dim</code>'s 4 from "four basis vectors" to "four isospin-labelled states",
 which is the bean's actual ask.</p>
-<p><strong>Negative-controlled</strong>, since this bean sits beside <code>qou-x0th</code>, where the
+<p><strong>Negative-controlled</strong>, since this bean sits beside <a href="../qou-x0th/"><code>qou-x0th</code></a>, where the
 complaint was precisely that theorems were not falsifiable. Two wrong versions
 were written and confirmed to FAIL: the integer-weight ladder <code>{2, 0, −2}</code> at
 degree 3 (<code>omega</code> fails on all four branches), and <code>twoI3_odd</code> restated at degree
@@ -1427,12 +1427,12 @@ result</strong>, which is the <code>hadron_knot_table</code> trap one level down
 <h3>Scope held at N = 2</h3>
 <p>The new section's docstring <strong>states and does not prove</strong> that at three flavours
 <code>I₃</code> alone is not faithful (strangeness is an independent coordinate). That is
-<code>qou-3oi0</code>, is gated on <code>qou-j3w6</code>, and is deliberately not touched.</p>
+<a href="../qou-3oi0/"><code>qou-3oi0</code></a>, is gated on <a href="../qou-j3w6/"><code>qou-j3w6</code></a>, and is deliberately not touched.</p>
 <h3>Verification</h3>
 <ul>
 <li><code>lean</code> direct, <code>-DautoImplicit=false -s 65536</code>: <strong>exit 0</strong>, 7.2 s.</li>
 <li><code>scripts/lean-library-sweep.py --only-exact</code>: <strong>1 ok, 0 RED</strong>.</li>
-<li><code>scripts/check-sidecars.sh</code>: <code>[library Lean — no ℝ, generic OK]</code> (§7c).</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a>: <code>[library Lean — no ℝ, generic OK]</code> (§7c).</li>
 <li><code>#print axioms</code> on all six plus <code>quadruplet_dim</code>: <strong>no <code>sorryAx</code></strong>.</li>
 <li>Zero <code>native_decide</code>, zero <code>sorry</code> in the file.</li>
 </ul>
@@ -1442,7 +1442,7 @@ result</strong>, which is the <code>hadron_knot_table</code> trap one level down
 imports are all <code>QOU.Eightfold.*</code> — singular, a live 45-module directory sitting
 beside a near-twin.</p>
 <p><strong>They ARE built</strong>, so "orphan" is wrong about the build: the paper lakefile's
-<code>globs = ["QOU", "QOU.+"]</code> were widened for exactly this (bean <code>qou-rc7b</code>, whose
+<code>globs = ["QOU", "QOU.+"]</code> were widened for exactly this (bean <a href="../qou-rc7b/"><code>qou-rc7b</code></a>, whose
 comment records that 785 of 1655 modules were previously never compiled). What is
 true, and is what matters, is that <strong>no content block carries a <code>lean.ref</code> to
 either module</strong>. A sorry-free derivation that no block cites does not reach the
@@ -1457,7 +1457,7 @@ what a proposition claims. Not chosen here.</p>
 uncited; no number moves anywhere.</p>
 <h2>2026-10-10 — WIRED on owner decision 5b; completed</h2>
 <p>Owner ruling 5b (ofri, 2026-10-10): add a NEW block, leave
-<code>prop:borromean-decuplet</code> alone. Done in <code>eb32650e65</code>:</p>
+<code>prop:borromean-decuplet</code> alone. Done in <a href="https://github.com/litlfred/qou/commit/eb32650e65"><code>eb32650e65</code></a>:</p>
 <ul>
 <li><code>prop:delta-quartet-isospin-ladder</code> —
 <code>folio/quantum-observable-universe/eightfold-way/delta-quartet-isospin-ladder.{ts,md}</code>,
@@ -1471,7 +1471,7 @@ not conditional on N = 3.</li>
 </ul>
 <p>Completed because the only remaining task was the citation; this bean tracks
 no open conjecture (the Lean was already sorry-free). The N = 3 decuplet stays
-with <code>qou-3oi0</code> (blocked by <code>qou-j3w6</code>), Wigner with <code>qou-x0th</code>.</p>
+with <a href="../qou-3oi0/"><code>qou-3oi0</code></a> (blocked by <a href="../qou-j3w6/"><code>qou-j3w6</code></a>), Wigner with <a href="../qou-x0th/"><code>qou-x0th</code></a>.</p>
 <p>Not machine-validated: folio-assistant absent, so run-validate / render /
 qa-sweep / gen-block-jsonld not run; grep battery + expository pass done by hand.</p>
 

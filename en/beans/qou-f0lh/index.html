@@ -1215,14 +1215,14 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Cross-refs bean <code>qou-jr5r</code> (sibling), PR #6162 comment thread.</p>
+<p>Cross-refs bean <a href="../qou-jr5r/"><code>qou-jr5r</code></a> (sibling), <a href="https://github.com/litlfred/qou/pull/6162">PR #6162</a> comment thread.</p>
 <h2>Claim under test</h2>
 <p>A sibling reported a THIRD ledger hazard: <code>--check-ledger</code> "does not gate the
 <code>proof-carrier-inhabited-by-probe</code> category at all", evidenced by the string
 <code>carrier-inhabited-by-probe</code> appearing 0 times in the audit's output JSON and
 having no row in the per-category console summary, with a worked case
 (<code>QOU.AlgebraicSubstrate.BlowupYekutieli</code>) whose ledger <code>file_sha</code>
-<code>3f4362244eaf</code> was said to be stale against a live <code>4d855ce423f8</code>.</p>
+<a href="https://github.com/litlfred/qou/commit/3f4362244eaf"><code>3f4362244eaf</code></a> was said to be stale against a live <a href="https://github.com/litlfred/qou/commit/4d855ce423f8"><code>4d855ce423f8</code></a>.</p>
 <h2>Measured on main — two of three legs do not hold</h2>
 <p><strong>1. The category IS gated. Settled by FAULT INJECTION, not by reading.</strong>
 Corrupted the <code>file_sha</code> on that exact entry in a ledger copy and re-ran:</p>
@@ -1239,15 +1239,15 @@ directly into <code>candidates</code> at <code>lean-vacuity-axiom-audit.ts:2985<
 never traverse the scanner's findings pipeline. Their absence from the output
 JSON and from the summary is CORRECT and says nothing about gating.</p>
 <p><strong>2. Count is 21, not 5</strong> — <code>genuine</code> 17, <code>legit</code> 4.</p>
-<p><strong>3. The worked case is FRESH on main</strong> — ledger <code>3f4362244eaf</code> == live
-<code>3f4362244eaf</code>, and <code>git diff origin/main -- ConditionalClasses.lean</code> is empty.
-All 21 in the category: fresh 21, stale 0, missing 0. The <code>4d855ce423f8</code> is
+<p><strong>3. The worked case is FRESH on main</strong> — ledger <a href="https://github.com/litlfred/qou/commit/3f4362244eaf"><code>3f4362244eaf</code></a> == live
+<a href="https://github.com/litlfred/qou/commit/3f4362244eaf"><code>3f4362244eaf</code></a>, and <code>git diff origin/main -- ConditionalClasses.lean</code> is empty.
+All 21 in the category: fresh 21, stale 0, missing 0. The <a href="https://github.com/litlfred/qou/commit/4d855ce423f8"><code>4d855ce423f8</code></a> is
 presumably that file as modified on the sibling's own branch.</p>
 <h2>What I could NOT reproduce, and did not claim against them</h2>
 <p>They report <code>--check-ledger</code> exit 0. On main it exits <strong>1</strong>, on three
 <code>proof-dependent-conjecture-not-conditional</code> candidates in files byte-identical
-to main (inherited, not from #6162). A DIFFERENT hazard would explain an exit 0
-and is worth separating in <code>qou-jr5r</code>: if a probe-inhabited candidate stops
+to main (inherited, not from <a href="https://github.com/litlfred/qou/issues/6162">#6162</a>). A DIFFERENT hazard would explain an exit 0
+and is worth separating in <a href="../qou-jr5r/"><code>qou-jr5r</code></a>: if a probe-inhabited candidate stops
 being SEEDED (decl renamed, or the probe baseline no longer proving it
 inhabitable), it drops out of <code>candidates</code> and is never asked about again. That
 is a real gap with a different fix from "the category is not gated".</p>
@@ -1256,7 +1256,7 @@ is a real gap with a different fix from "the category is not gated".</p>
 when the two iterate different arrays. Same family as the arity conflation:
 the measurement was sound; the thing measured was not the thing claimed.</p>
 <h2>Side effect worth knowing</h2>
-<p>Running the audit REWRITES <code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code>
+<p>Running the audit REWRITES <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-17-lean-vacuity-axiom-audit.json"><code>docs/audits/2026-06-17-lean-vacuity-axiom-audit.json</code></a>
 (+410/-37 vs main on a fresh run). Restore it after any investigative run or it
 lands in an unrelated PR.</p>
 

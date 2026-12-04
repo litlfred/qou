@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <code>qou-ywyq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-ywyq/">GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)</a> <a href="../qou-ywyq/"><code>qou-ywyq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T23:26:00Z">2026-08-15 23:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-15T23:29:36Z">2026-08-15 23:29 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>RESOLVED 2026-08-15 — the ref pointed at the wrong declaration entirely</h2>
-<p><code>mass-endomorphism/mass-identity.ts</code> carried <code>qou:QOU.categoricalMass</code>. That is not this block's declaration, and it never was.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/mass-identity.ts"><code>mass-endomorphism/mass-identity.ts</code></a> carried <code>qou:QOU.categoricalMass</code>. That is not this block's declaration, and it never was.</p>
 <p><strong>The canonical declaration is <code>QOU.Torsion.MassIdentity</code></strong> (<code>QOU/Torsion/MassIdentity.lean:17</code>), which carries the block's <strong>own LaTeX label</strong>:</p>
 <pre><code class="language-lean">/-- **Mass Identity**: `m = ‖MI∫_Σ (∇_A q, L ∧ F⁺)‖ = ‖Hol_{∇_A}(γ; 𝔊)‖`.
     LaTeX: `\label{def:mass-identity}` -/
@@ -1263,7 +1263,7 @@ structure MassIdentity (M : Type*) where
 </tbody>
 </table>
 <p>Plus <code>categoricalMassMeV</code>, <code>categorical_mass_ge_descended</code>, <code>categorical_mass_pos_of_transient</code>. <strong>Nothing is wrong with any of them individually</strong> — they are different objects in different namespaces, so Lean sees no clash. The hazard is referential: a <code>lean.ref</code> (or a reader) saying "categorical mass" does not identify a declaration, which is exactly how this block acquired a wrong ref that then resolved to the import aggregator and passed vacuously.</p>
-<p><code>QOU.CategoricalMassMarkov</code> is already the canonical declaration for a <em>different</em> block (<code>mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.ts</code>, per its own docstring), so it was never a candidate here.</p>
+<p><code>QOU.CategoricalMassMarkov</code> is already the canonical declaration for a <em>different</em> block (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.ts"><code>mass-endomorphism/categorical-mass-markov-trace-endomorphism-intro.ts</code></a>, per its own docstring), so it was never a candidate here.</p>
 <h2>Open, recorded — a §7c gap between this block and its Lean</h2>
 <p>The block's <code>.md</code> is explicit that the pre-archimedean mass is <strong>valued in the generic ground ring <code>R</code></strong> ("the Frobenius norm <code>‖x‖_F = ⟨x,x⟩_F</code> stays in <code>R</code>"), with a named post-τ realisation <code>R → ℝ</code>. The Lean <code>MassIdentity</code> structure is <code>ℝ</code>-valued (<code>connectionGradient : M → ℝ</code>, <code>leviCurvatureCoupling : M → ℝ</code>), and the <code>.md</code>'s named identifiers <code>frobeniusMass</code> / <code>scalarMass</code> <strong>do not exist</strong> in the tree (only <code>frobeniusMassSquared</code> in <code>HeckeMassElement.lean</code>).</p>
 <p>So the ref is now correct, but the formalisation is a <strong>different formulation</strong> (nonabelian multiplicative integration) from the one the prose defines (Frobenius–Hopf categorical trace), and it sits on the wrong side of §7c relative to the prose. Recorded, not silently reconciled — closing that gap is a formalisation task, not a ref edit.</p>

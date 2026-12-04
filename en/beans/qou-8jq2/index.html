@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T09:09:03Z">2026-08-07 09:09 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1221,32 +1221,32 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The finding</h2>
-<p>The μ₃ arc (#4404 → #4657 → #4662) computes <code>Δ²g</code> from the <strong>non-cyclic perblock</strong>
+<p>The μ₃ arc (<a href="https://github.com/litlfred/qou/issues/4404">#4404</a> → <a href="https://github.com/litlfred/qou/issues/4657">#4657</a> → <a href="https://github.com/litlfred/qou/issues/4662">#4662</a>) computes <code>Δ²g</code> from the <strong>non-cyclic perblock</strong>
 <code>g = Σ_λ y_λ |χ_λ|</code>. The corpus canonical object is the <strong>signed cyclic Jones–Markov
 trace</strong> <code>tr_M = Σ_λ y_λ χ_λ</code>. That reconciliation has never been done for this context.</p>
 <p>This is <strong>not</strong> a fresh question — an earlier chat framing of mine ("nobody derived
 why <code>|χ|</code>") was wrong and is corrected in
-<code>docs/audits/2026-08-07-mu3-door-status-consolidated.md</code> §4quater. The prior art:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-07-mu3-door-status-consolidated.md"><code>docs/audits/2026-08-07-mu3-door-status-consolidated.md</code></a> §4quater. The prior art:</p>
 <ul>
 <li><strong><code>Σ y_λ|χ_λ|</code> is a named object</strong> — the <em>non-cyclic perblock</em>, explicitly
 contrasted with the cyclic <code>tr_M</code> in
-<code>docs/audits/2026-08-01-deltalambda-milnor-exact-coefficient.md</code> (#4364 / #4378).
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-01-deltalambda-milnor-exact-coefficient.md"><code>docs/audits/2026-08-01-deltalambda-milnor-exact-coefficient.md</code></a> (<a href="https://github.com/litlfred/qou/issues/4364">#4364</a> / <a href="https://github.com/litlfred/qou/issues/4378">#4378</a>).
 The modulus is what breaks cyclicity.</li>
 <li><strong>The signed convention is corpus-canonical for binding</strong>, and the modulus form is
 deprecated on exactly that ground:
-<code>docs/audits/2026-06-13-binding-method-reconciliation-and-defit-program.md</code> §1 —
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-13-binding-method-reconciliation-and-defit-program.md"><code>docs/audits/2026-06-13-binding-method-reconciliation-and-defit-program.md</code></a> §1 —
 <em>"the double-modulus form was a non-archimedean misuse"</em>;
 <code>hecke_core.atom_markov_trace</code> / <code>binding_from_frobenius_pairing</code> are DEPRECATED.</li>
 <li><strong>The canonical trace is pinned</strong>:
 <code>computations/markov/markov_trace_canonical.py::tr_M_element</code>, <code>z = 1/(√q + 1/√q)</code>,
 <strong>forced</strong> by the four Jones/Wenzl axioms (<code>prop:categorical-mass-markov</code>).</li>
 <li><strong>Reconciliation is a known blocker</strong>:
-<code>docs/audits/2026-06-09-binding-trace-convention-split.md</code> found binding split
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-09-binding-trace-convention-split.md"><code>docs/audits/2026-06-09-binding-trace-convention-split.md</code></a> found binding split
 across ≥3 incompatible <code>(tr_M, χ^λ)</code> conventions disagreeing by <strong>factors of ~7 in
 χ</strong>, and called reconciliation — not compute — the real blocker.</li>
 </ul>
 <h2>What is already measured (so this does not need re-deriving)</h2>
-<p><code>computations/deltalambda/mu3_abs_choice_robustness_probe.py</code> computes both readings
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/mu3_abs_choice_robustness_probe.py"><code>computations/deltalambda/mu3_abs_choice_robustness_probe.py</code></a> computes both readings
 from identical braid words and identical <code>y_λ</code>:</p>
 <table>
 <thead>
@@ -1261,7 +1261,7 @@ from identical braid words and identical <code>y_λ</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td>non-cyclic perblock (as published, #4404)</td>
+<td>non-cyclic perblock (as published, <a href="https://github.com/litlfred/qou/issues/4404">#4404</a>)</td>
 <td>+0.422547</td>
 <td>+0.335746</td>
 <td>−1.7688</td>
@@ -1286,7 +1286,7 @@ from identical braid words and identical <code>y_λ</code>:</p>
 reach and is an <strong>owner call</strong> — not something to change as a side effect of a
 robustness probe. That silent-convention-drift failure mode is exactly what the
 2026-06-09 audit exists to prevent.</li>
-<li><strong>The per-block classification of #4657.</strong> The split of submodular pushes into
+<li><strong>The per-block classification of <a href="https://github.com/litlfred/qou/issues/4657">#4657</a>.</strong> The split of submodular pushes into
 <em>Fréchet-violating</em> vs <em>negative-weight</em> (7 T / 9 ³He) is computed on <code>|χ|</code> and is
 conditional on it, since <code>abs()</code> flips sign on a substantial fraction of blocks.</li>
 </ol>
@@ -1304,13 +1304,13 @@ signed object — the violator sets will change.</li>
 <li>Either way, the μ₃ producers state which trace object they use, in the docstring
 and the witness, so the next reader does not have to infer it from a call site.</li>
 </ol>
-<h2>2026-11-16 — Signed Cyclic Markov Trace vs Non-Cyclic Per-Block Modulus Readout in Lean (PR #8162)</h2>
+<h2>2026-11-16 — Signed Cyclic Markov Trace vs Non-Cyclic Per-Block Modulus Readout in Lean (<a href="https://github.com/litlfred/qou/pull/8162">PR #8162</a>)</h2>
 <ul>
 <li>Formalized <code>signed_trace_abs_le_perblock_modulus</code> (<code>|y₁ · c₁ + y₂ · c₂| ≤ y₁ · |c₁| + y₂ · |c₂|</code> for <code>y₁, y₂ ≥ 0</code>) and <code>perblock_modulus_overshoot_and_nonadditivity_witness</code> (strict inequality on opposite-sign block characters and explicit refutation of additivity for <code>T_abs</code>) in <code>folio/quantum-observable-universe/lean/QOU/Foundations/WenzlTemperleyLiebH4Keystone.lean</code> (wired into <code>QOU.lean</code>, 0 <code>sorry</code>).</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code>). Status kept <code>in-progress</code>.</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8162">https://github.com/litlfred/qou/pull/8162</a> (commit <a href="https://github.com/litlfred/qou/commit/f3dcbfe5fb51a67f3233319674c13a3791ba91d2"><code>f3dcbfe5fb51a67f3233319674c13a3791ba91d2</code></a>). Status kept <code>in-progress</code>.</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8162, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8162">#8162</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

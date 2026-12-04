@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <code>qou-3kkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <a href="../qou-3kkl/"><code>qou-3kkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <code>qou-3kkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3kkl/">Conjectures: surreal / infinitesimal</a> <a href="../qou-3kkl/"><code>qou-3kkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T19:15:46Z">2026-08-09 19:15 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1285,7 +1285,7 @@ for one specific <code>ω</code>, not "for all infinite hypernaturals", which is
 limit argument needs and which Mathlib does not package.</p>
 <p>Consequence: this bean is worth doing on its own merits, but it does <strong>not</strong> on its own
 let surreal/standard-part machinery replace an ε–δ argument whose <em>goal</em> is
-<code>Tendsto … atTop</code> — see the "what this cannot do" note in bean <code>thmb</code>.</p>
+<code>Tendsto … atTop</code> — see the "what this cannot do" note in bean <a href="../thmb/"><code>thmb</code></a>.</p>
 <p>Related: <code>QOU/AppendixSurreals/ClassicalLimitStpart.lean</code> currently defines
 <code>abbrev StandardPart := ℝ → ℝ</code> — an explicit <strong>surrogate</strong>, "represented as a real
 function for the formal Lean shell", carrying no surreal content. If <code>ℝ*</code> lands, that
@@ -1386,27 +1386,27 @@ they actually establish. That is the more important half of this correction.</p>
 Surreal/standard-part machinery does not replace this corpus's ε–δ arguments.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch C):</strong> in-progress → todo. Open conjecture: stale claim released; never to be completed while the conjecture is open (AGENTS rule 13a).</p>
+<p><strong>2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, <a href="https://github.com/litlfred/qou/pull/8542">PR #8542</a> batch C):</strong> in-progress → todo. Open conjecture: stale claim released; never to be completed while the conjecture is open (AGENTS rule 13a).</p>
 <h2>2026-11-22 — where this bean stands now (wave-2 analytic-conjectures sibling, <a href="https://claude.ai/code/session_01Qmmkt5rPwPCUZEWjjQzvyw">https://claude.ai/code/session_01Qmmkt5rPwPCUZEWjjQzvyw</a>)</h2>
 <p>Read-only reconciliation; status left <code>todo</code> (rule 13a: the conjecture is open for its intended carrier, Conway's 𝐍𝐨).</p>
 <ol>
-<li><strong>What §5's follow-on asked for has partly landed, by another route.</strong> <code>SurrealField</code> was not split; instead <code>AppendixSurreals/BirthdayFaithful.lean</code> (bean <code>bday</code> / <code>qou-dx7g</code>) adds two opt-in mixins, <code>BirthdayFaithful</code> (<code>birthday n = n</code>) and <code>ConwaySimplicity</code>, each proved independent of the six axioms by the flat model. The <code>Basic.lean</code> class docstring now says the six axioms are upper bounds only. Note: <code>bday</code>'s Round 47 note cites PR #8147 for a §4 <code>StrictBirthdayHierarchy</code>; that PR <strong>closed unmerged</strong> and <code>StrictBirthdayHierarchy</code> is not on main (grep count 0, main <code>3c4c98fcc</code>).</li>
+<li><strong>What §5's follow-on asked for has partly landed, by another route.</strong> <code>SurrealField</code> was not split; instead <code>AppendixSurreals/BirthdayFaithful.lean</code> (bean <a href="../bday/"><code>bday</code></a> / <a href="../qou-dx7g/"><code>qou-dx7g</code></a>) adds two opt-in mixins, <code>BirthdayFaithful</code> (<code>birthday n = n</code>) and <code>ConwaySimplicity</code>, each proved independent of the six axioms by the flat model. The <code>Basic.lean</code> class docstring now says the six axioms are upper bounds only. Note: <a href="../bday/"><code>bday</code></a>'s Round 47 note cites <a href="https://github.com/litlfred/qou/pull/8147">PR #8147</a> for a §4 <code>StrictBirthdayHierarchy</code>; that PR <strong>closed unmerged</strong> and <code>StrictBirthdayHierarchy</code> is not on main (grep count 0, main <a href="https://github.com/litlfred/qou/commit/3c4c98fcc"><code>3c4c98fcc</code></a>).</li>
 <li><em><em>The ℝ</em> discharge is still over the flat birthday.</em>* <code>surrealLimitTransferHyperreal</code> sits on <code>surrealFieldHyperreal</code> (flat). Nothing on main gives ℝ* a <code>SurrealField</code> structure that satisfies <code>BirthdayFaithful</code>.</li>
 <li><strong>Sketch, not proved: such a structure exists, and it separates the two mixins.</strong> On ℝ* put b(x) = Conway's birthday if x is a standard dyadic rational (⌊|x|⌋ + k + 1 for x = m/2^k reduced with k ≥ 1; |n| for an integer n), and b(x) = ω otherwise. Checks: b ≤ ω everywhere, so any case of <code>birthday_add_le</code> / <code>birthday_avg_le</code> with a non-dyadic input has RHS ≥ ω and holds; on dyadics <code>add_le</code> is Conway's and <code>avg_le</code> follows from b(z/2) ≤ b(z) + 1 (halving raises k by at most 1 and does not raise ⌊|z|⌋; for odd integer n, ⌊|n|/2⌋ + 2 ≤ |n| + 1). <code>birthday_natCast = n</code> holds by construction, so the model is <code>BirthdayFaithful</code>. It <strong>fails <code>ConwaySimplicity</code></strong>: take x = ω_ℝ*, z = ω_ℝ* + 1; both have b = ω, every older element is a standard dyadic and lies below both, yet b(x) &#x3C; b(z) fails. So <code>BirthdayFaithful</code> does not imply <code>ConwaySimplicity</code>, and a theorem that uses only <code>BirthdayFaithful</code> is still not specific to Conway on infinite elements. Lean cost estimate: a few hours (2-adic valuation of a standard rational inside ℝ*, floor bounds, four case splits). Not started.</li>
 <li><strong>What would let this bean close honestly:</strong> either (a) the owner accepts "ℝ* instance with every field a Mathlib theorem" as the discharge of <code>conj:surreal-limit-transfer</code> <em>for ℝ</em>* while the 𝐍𝐨 statement stays open in a separate bean, or (b) item 3 is formalised so the ℝ* instance sits on a <code>BirthdayFaithful</code> structure. Put to the owner on a card in the wave-2 thread.</li>
 </ol>
 <h2>2026-11-22 (later) — item 3 above is now proved in Lean</h2>
-<p>Commit <code>4793cf6f7</code> on <code>claude/analytic-conjectures-drain-2026-11-22</code>: <code>QOU/AppendixSurreals/DyadicBirthdayHyperreal.lean</code>. <code>surrealFieldHyperrealDyadic</code> (a <code>def</code>) puts on ℝ* the birthday ⌈|r|⌉₊ + e(r) at a standard dyadic r (e(r) = least k with r·2^k ∈ ℤ) and ω elsewhere. Sorry-free, <code>#print axioms</code> standard: all six axioms; <code>BirthdayFaithful</code> (<code>birthdayFaithfulDyadic</code>); fails <code>ConwaySimplicity</code> at ω, ω+1; <code>birthdayFaithful_not_imp_conwaySimplicity</code>. This birthday is Conway's on the dyadics (remark only). The ℝ* limit transfer can now sit on a faithful structure; re-basing <code>surrealLimitTransferHyperreal</code> onto it is not done (one-line change, waits for the PR). PR waits for the owner card.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/4793cf6f7"><code>4793cf6f7</code></a> on <code>claude/analytic-conjectures-drain-2026-11-22</code>: <code>QOU/AppendixSurreals/DyadicBirthdayHyperreal.lean</code>. <code>surrealFieldHyperrealDyadic</code> (a <code>def</code>) puts on ℝ* the birthday ⌈|r|⌉₊ + e(r) at a standard dyadic r (e(r) = least k with r·2^k ∈ ℤ) and ω elsewhere. Sorry-free, <code>#print axioms</code> standard: all six axioms; <code>BirthdayFaithful</code> (<code>birthdayFaithfulDyadic</code>); fails <code>ConwaySimplicity</code> at ω, ω+1; <code>birthdayFaithful_not_imp_conwaySimplicity</code>. This birthday is Conway's on the dyadics (remark only). The ℝ* limit transfer can now sit on a faithful structure; re-basing <code>surrealLimitTransferHyperreal</code> onto it is not done (one-line change, waits for the PR). PR waits for the owner card.</p>
 <h2>2026-11-22T21:42:00Z: PR opened</h2>
-<p>Draft PR litlfred/qou#9135 (issue #9134) carries this work. Not merged; the owner merges.</p>
+<p>Draft PR <a href="https://github.com/litlfred/qou/issues/9135">litlfred/qou#9135</a> (<a href="https://github.com/litlfred/qou/issues/9134">issue #9134</a>) carries this work. Not merged; the owner merges.</p>
 <h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Pure surreal/hyperreal logic; no physics premise. DyadicBirthdayHyperreal.lean (PR #9135) gives a BirthdayFaithful SurrealField on R* that is not ConwaySimple; conj:surreal-limit-transfer itself stays open.</p>
-<h2>2026-11-22T22:05:00Z: PR #9135 merged</h2>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Pure surreal/hyperreal logic; no physics premise. DyadicBirthdayHyperreal.lean (<a href="https://github.com/litlfred/qou/pull/9135">PR #9135</a>) gives a BirthdayFaithful SurrealField on R* that is not ConwaySimple; conj:surreal-limit-transfer itself stays open.</p>
+<h2>2026-11-22T22:05:00Z: <a href="https://github.com/litlfred/qou/pull/9135">PR #9135</a> merged</h2>
 <p>Merged by rebase on the owner instruction "Merge those that are ready" (main 5167911a6).</p>
 <p>2026-11-22 R* dyadic-birthday rebase item completed at 08dfe533aaa (surrealLimitTransferHyperrealDyadic); 0 global instances preserved per Rule 13a.</p>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10152 (<code>00cf11094a376d20516a47106845ed8e0e734d93</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10152">PR #10152</a> (<a href="https://github.com/litlfred/qou/commit/00cf11094a376d20516a47106845ed8e0e734d93"><code>00cf11094a376d20516a47106845ed8e0e734d93</code></a>).</li>
 </ul>
 
 

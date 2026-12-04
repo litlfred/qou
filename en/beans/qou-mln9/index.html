@@ -1319,7 +1319,7 @@ was done the way this bean asked ("corpus-grep before creating a new one"):</p>
 <tr>
 <td><code>color-su3-from-g2</code></td>
 <td><code>def:octonion-algebra</code> (absent)</td>
-<td><code>uses: []</code> with an in-file comment recording that the octonion algebra is used but never defined as a block, and a bean (<code>qou-8fl1</code>)</td>
+<td><code>uses: []</code> with an in-file comment recording that the octonion algebra is used but never defined as a block, and a bean (<a href="../qou-8fl1/"><code>qou-8fl1</code></a>)</td>
 </tr>
 <tr>
 <td><code>mba-sidecar-mirror-cancellation</code></td>
@@ -1334,7 +1334,7 @@ quietly removed.</p>
 <p>Left at <code>todo</code>: closing is an owner action (AGENTS.md §4a). Nothing remains to
 do on the symptom.</p>
 <h2>Re-measured 2026-08-25T16:20Z — named failures drained, the CLASS recurred</h2>
-<p>Measured on pristine <code>origin/main</code> @ <code>8ce76190cd</code> in a clean worktree:</p>
+<p>Measured on pristine <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/8ce76190cd"><code>8ce76190cd</code></a> in a clean worktree:</p>
 <pre><code>run-validate content/quantum-observable-universe
   ✗ Invalid — 36 issue(s), 9 errors
 </code></pre>
@@ -1357,14 +1357,14 @@ All 9 errors are one cascade:</p>
 </code></pre>
 <p>One invalid token in one <code>.ts</code> makes the schema reject the block on import, so its
 label never registers, so every consumer of that label fails to resolve. Landed via
-#5745 (<code>fed69b1c4d</code>); it is the only occurrence in that chapter, the other 67 blocks
+<a href="https://github.com/litlfred/qou/issues/5745">#5745</a> (<a href="https://github.com/litlfred/qou/commit/fed69b1c4d"><code>fed69b1c4d</code></a>); it is the only occurrence in that chapter, the other 67 blocks
 using <code>not_checked</code> or <code>stub</code>.</p>
-<p><strong>Fix pushed on PR #5761</strong> (<code>ff6292960f</code> → <code>3d828dd0c5</code>): <code>lean_direct_exit_0</code> →
+<p><strong>Fix pushed on <a href="https://github.com/litlfred/qou/pull/5761">PR #5761</a></strong> (<a href="https://github.com/litlfred/qou/commit/ff6292960f"><code>ff6292960f</code></a> → <a href="https://github.com/litlfred/qou/commit/3d828dd0c5"><code>3d828dd0c5</code></a>): <code>lean_direct_exit_0</code> →
 <code>leanok</code>. Branch + fix measures <strong>0 errors, 24 issues, "✓ Valid"</strong>. The 24 residual
 are pre-existing warnings (unknown-field drops, two undefined cross-references),
 not errors, and not that branch's.</p>
 <p><strong>Left <code>todo</code> deliberately.</strong> The named instance is drained and the new one has a
-fix in flight, but #5761 is a <strong>draft awaiting an owner merge decision</strong> — until it
+fix in flight, but <a href="https://github.com/litlfred/qou/issues/5761">#5761</a> is a <strong>draft awaiting an owner merge decision</strong> — until it
 lands, main stays validate-RED for every branch, which is what this bean is about.
 Closing is the author's call.</p>
 <p><strong>The recurrence is the durable finding.</strong> This is now twice that a single
@@ -1382,7 +1382,7 @@ bun run scripts/run-validate.ts content/quantum-observable-universe
 </code></pre>
 <p><strong>Zero errors. Neither issue is one this bean names</strong>, and neither is an error:
 one info line about <code>cites-resolve</code> (off by design outside <code>--strict</code>, documented
-at length in <code>scripts/run-validate.ts</code>) and one advisory about a lemma with no
+at length in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a>) and one advisory about a lemma with no
 Lean declaration yet.</p>
 <h3>Why this is a measurement of main and not of a branch</h3>
 <p>Measured from <code>claude/clever-goodall-iwc6b9</code>, so the identity was established
@@ -1391,16 +1391,16 @@ rather than assumed before the number was taken:</p>
 <li><code>git diff --name-only</code> between branch and main over <code>content/**/*.ts</code> and
 <code>content/**/*.md</code>: <strong>0 files, both directions.</strong> The entire content difference
 is 5 <code>.lean</code> files.</li>
-<li><code>schemas/</code>, <code>scripts/run-validate.ts</code>, <code>content/values/</code>, <code>content/schema/</code> —
+<li><code>schemas/</code>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate.ts"><code>scripts/run-validate.ts</code></a>, <code>content/values/</code>, <code>content/schema/</code> —
 validate's own inputs — <strong>identical</strong>.</li>
 <li><code>.folio-assistant-pin</code> identical on both, and the clone is at exactly that SHA.</li>
 </ul>
 <p>Then, rather than rest on that, <code>git checkout origin/main -- content/</code> was run and
 the gate re-executed against main's literal tree; the tree was restored afterwards
-(<code>git status --porcelain</code> empty, HEAD unmoved at <code>5d40d4480</code>).</p>
+(<code>git status --porcelain</code> empty, HEAD unmoved at <a href="https://github.com/litlfred/qou/commit/5d40d4480"><code>5d40d4480</code></a>).</p>
 <h3>The gate was SELFTESTED before the green was believed</h3>
 <p>2 issues is a large drop from the 27 (2026-08-16) and 36 (2026-08-25) recorded in
-<code>qou-mln9</code>, and in this repo a collapsing count is more often a detector that
+<a href="./"><code>qou-mln9</code></a>, and in this repo a collapsing count is more often a detector that
 stopped looking than a corpus that got fixed. So <code>uses-resolve</code> — the exact rule
 both beans turn on — was fired against a known positive first:</p>
 <pre><code>inject  uses: ["def:selftest-label-that-does-not-exist", ...]  into schur-weyl-eightfold.ts
@@ -1413,19 +1413,19 @@ backup; tree clean. So the green is a real clean bill, not silence.</p>
 <p>Not mysterious, and mostly already on the record. <code>.folio-assistant-pin</code> documents
 the 2026-09-07 bump <code>428ca5c → df28d02</code> as taking the same corpus from "9 issue(s)"
 to "3 issue(s)" by fixing four block schemas that restated <code>BlockBaseSchema</code> instead
-of extending it (upstream <code>a117daa</code>), which retired the "Unknown field" warnings.
+of extending it (upstream <a href="https://github.com/litlfred/qou/commit/a117daa"><code>a117daa</code></a>), which retired the "Unknown field" warnings.
 The remaining <code>no Lean declaration yet</code> advisories drained as Lean landed over the
-month. The nine-error <code>lean_direct_exit_0</code> enum cascade that <code>qou-mln9</code> recorded on
-2026-08-25 is gone — PR #5761's fix, or an equivalent, has landed.</p>
+month. The nine-error <code>lean_direct_exit_0</code> enum cascade that <a href="./"><code>qou-mln9</code></a> recorded on
+2026-08-25 is gone — <a href="https://github.com/litlfred/qou/pull/5761">PR #5761</a>'s fix, or an equivalent, has landed.</p>
 <h3>Status left at <code>todo</code> deliberately — this is the author's call</h3>
 <p>Both beans carry an explicit prior deferral ("closing is an owner action") from
 earlier agents, and overriding another agent's stated deferral is not mine to do.
-The <strong>stated blocking condition is now satisfied</strong>: <code>qou-mln9</code> said it would stay
+The <strong>stated blocking condition is now satisfied</strong>: <a href="./"><code>qou-mln9</code></a> said it would stay
 open "until it lands, [because] main stays validate-RED for every branch" — main
 is green. Nothing remains to do on either symptom.</p>
 <h2>CLOSED 2026-09-13 on author authorisation</h2>
 <p>The author authorised closing both gate beans in session, against the
-measurement above: <code>main @ 9510d3d04</code> / platform <code>df28d02</code> →
+measurement above: <code>main @ 9510d3d04</code> / platform <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> →
 <strong><code>✓ Valid — 2 issue(s)</code>, 0 errors, exit 0</strong>, with <code>uses-resolve</code> selftested
 against a known positive first. Nothing remains on either symptom.</p>
 

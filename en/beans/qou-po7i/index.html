@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T02:20:19Z">2026-08-10 02:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:01Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1222,11 +1222,11 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Opened retroactively — this work was done UNCLAIMED</h2>
 <p>Found while investigating <code>a-K-via-lp-dual-hecke-basis</code>, the last invalid-JSON
-witness on bean <code>qou-mnrd</code>. The a-K fix itself was in that bean's scope; <strong>this
-finding is not</strong>, and it was diagnosed, fixed and committed (<code>0a5b2b6c7</code>) before
+witness on bean <a href="../qou-mnrd/"><code>qou-mnrd</code></a>. The a-K fix itself was in that bean's scope; <strong>this
+finding is not</strong>, and it was diagnosed, fixed and committed (<a href="https://github.com/litlfred/qou/commit/0a5b2b6c7"><code>0a5b2b6c7</code></a>) before
 a bean existed for it. Recording that here rather than leaving it implied.</p>
 <h2>The finding</h2>
-<p><code>computations/substrate/q_parameter.py:92-100</code> resolves the q₀ anchor as:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L92"><code>computations/substrate/q_parameter.py:92-100</code></a> resolves the q₀ anchor as:</p>
 <pre><code>_anchor = os.environ.get("QOU_Q0_ANCHOR", "").strip().lower()
 # else:
 _stem = Path(sys.argv[0]).stem
@@ -1265,7 +1265,7 @@ they never declared anything to flip from.</p>
 LP inputs <code>t_i</code> moved 3.0e-10 (z at the two anchors, verified to f64 epsilon) and
 the LP amplified that to ~4.2e-7 in <code>x_star</code>.</p>
 <p>I first mis-diagnosed that as a solver/precision difference and wrote it up that
-way on PR #4895 — a wrong published claim that cost a round trip. <strong>An anchor
+way on <a href="https://github.com/litlfred/qou/pull/4895">PR #4895</a> — a wrong published claim that cost a round trip. <strong>An anchor
 that is not recorded gets attributed to whatever else changed.</strong> That is the real
 cost of <code>Q0_ANCHOR_MISSING</code>, not the ppb.</p>
 <h2>Fix applied so far (one producer only)</h2>
@@ -1296,7 +1296,7 @@ to f64 epsilon). 2384 is a background drain, not a sweep.</li>
 <li><strong>Only then</strong> consider making the fall-through explicit rather than
 silently proton.</li>
 </ol>
-<p>Related: bean <code>tnjb</code> holds the muon→proton migration posture and the owner's
+<p>Related: bean <a href="../tnjb/"><code>tnjb</code></a> holds the muon→proton migration posture and the owner's
 2026-08-07 note that the target end state is proton everywhere in compute but
 that this does <strong>not</strong> authorise a bulk rewrite. This bean is the <em>recording</em>
 problem, not the <em>migration</em> problem — a witness should say which anchor it used
@@ -1340,7 +1340,7 @@ physical_proton   extend_even_a_mirror_pair_test
 <p><code>physical_proton</code> membership cannot change a value — <code>q_parameter</code> tests only
 <code>ideal_muon</code> membership and treats everything else as proton — so those two are
 stamping-only declarations, safe to make on evidence without a re-run.</p>
-<h2>Sub-finding (2026-08-16, from qou-cwin): the vocabulary has NO label for a</h2>
+<h2>Sub-finding (2026-08-16, from <a href="../qou-cwin/">qou-cwin</a>): the vocabulary has NO label for a</h2>
 <h2>deliberate cross-anchor comparison, so such probes land in ANCHOR_MISSING</h2>
 <p>The count in this bean's title moved 1887 -> 1891 on my branch, and all four
 new entries are mine.  They are not forgetful producers -- they are probes that
@@ -1368,7 +1368,7 @@ by being producer-asserted rather than manifest-inferred, exactly as
 witness straddles two layers by accident' (a real defect, per the AGENTS.md
 straddling hazard) from 'this witness compares two layers on purpose'.</p>
 <hr>
-<h2>2026-08-21 — the <code>comparison</code> sub-finding is IMPLEMENTED (PR #5430), and it immediately found a blocker</h2>
+<h2>2026-08-21 — the <code>comparison</code> sub-finding is IMPLEMENTED (<a href="https://github.com/litlfred/qou/pull/5430">PR #5430</a>), and it immediately found a blocker</h2>
 <p>Took the "Suggested fix, for whoever takes this bean" at the end of this bean.</p>
 <p><strong>Done.</strong> <code>comparison</code> is now a fifth, producer-declared <code>q0Anchor</code> value:
 carries <code>q0Values</code> ({anchor: value}, one entry per pin read), no bare
@@ -1384,7 +1384,7 @@ stamping the canonical constant would make the check a tautology.</p>
 <p><strong>NOT done, and why:</strong> the four probes this bean names are NOT stamped. I
 stamped them, and all four came back Q0_FLIP — because <code>q_muon_at()</code> is not the
 canonical muon pin. Three values are in play (probe:
-<code>computations/audits/muon_pin_three_values_probe.py</code>, 5/5):</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/muon_pin_three_values_probe.py"><code>computations/audits/muon_pin_three_values_probe.py</code></a>, 5/5):</p>
 <p>A canonical q-pinning   1.1099785955573347...  FROZEN
 B in the 4 witnesses    1.1099785955541805...  the REVERTED derivation's value
 C q_muon_at() today     1.1099785956427390...  live, drifts with CODATA</p>
@@ -1401,19 +1401,19 @@ part of that population is the genuine straddle defect, and blanket-labelling
 it "deliberate" would launder real findings. Intent needs per-producer
 verification.</p>
 <h2>Re-checked 2026-09-06 — mechanism UNCHANGED, one figure re-measured, and the framing needs scoping</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code>, which ranked this bean third of
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a>, which ranked this bean third of
 284 artifact beans (81 commits over its 4 named paths since its own
 <code>updated_at</code>). Checked rather than assumed, and it is <strong>not</strong> one of the
 already-answered ones.</p>
-<p><strong>The mechanism is still live</strong>, at <code>computations/substrate/q_parameter.py:107</code>:</p>
+<p><strong>The mechanism is still live</strong>, at <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L107"><code>computations/substrate/q_parameter.py:107</code></a>:</p>
 <pre><code class="language-python">_stem = _MP(_sys.argv[0]).stem if (_sys.argv and _sys.argv[0]) else ""
 if _stem in _man.get("ideal_muon", []):
 </code></pre>
 <p>So the anchor is still selected by the <strong>name of the invoked script</strong>. (Note
-the file moved: this bean cites <code>computations/substrate/q_parameter.py:92-100</code>
+the file moved: this bean cites <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/q_parameter.py#L92"><code>computations/substrate/q_parameter.py:92-100</code></a>
 and the code is now at 99-108. There is also a generated mirror at
-<code>qou-mass/src/qou_mass/_internal/q_parameter.py</code> — do <strong>not</strong> hand-edit it;
-<code>scripts/sync-qou-mass-vendor.py</code> owns it.)</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/q_parameter.py"><code>qou-mass/src/qou_mass/_internal/q_parameter.py</code></a> — do <strong>not</strong> hand-edit it;
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/sync-qou-mass-vendor.py"><code>scripts/sync-qou-mass-vendor.py</code></a> owns it.)</p>
 <p><strong>But the framing as a bare defect over-states it, and that is worth fixing
 before anyone acts on this bean.</strong> Lines 76-95 document the choice, give the
 rationale, and provide an override:</p>
@@ -1424,7 +1424,7 @@ a blanket flip is WRONG."</em></p>
 QOU_Q0_ANCHOR unset / {physical, proton, experimental} → proton
 </code></pre>
 </blockquote>
-<p>with a design doc (<code>docs/audits/2026-07-06-q0-producer-muon-refactor-design.md</code>).</p>
+<p>with a design doc (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-06-q0-producer-muon-refactor-design.md"><code>docs/audits/2026-07-06-q0-producer-muon-refactor-design.md</code></a>).</p>
 <p>So the stem auto-select is <strong>deliberate, documented and overridable</strong>. What
 this bean legitimately identifies is a <strong>hazard the design doc's reasoning does
 not address</strong>: a producer <em>imported by a differently-named driver</em>, or run
@@ -1458,7 +1458,7 @@ same question and were not. Treat 1577 as the audit's figure, and re-derive the
 bean's own if the difference is load-bearing.</p>
 <p><strong>The producer figure (2384 of 2785 undeclared) was NOT re-measured.</strong> Do not
 quote it as current.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

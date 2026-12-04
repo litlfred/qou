@@ -1217,7 +1217,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>MEASURED 2026-08-25, branch <code>claude/gram-norm-threshold-investigation-v8ck94</code>.</p>
 <h2>What is stale</h2>
-<p><code>computations/probes/gram-norm-binding-probe.witness.json</code> as committed on
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram-norm-binding-probe.witness.json"><code>computations/probes/gram-norm-binding-probe.witness.json</code></a> as committed on
 <code>main</code> does not reproduce from today's code, and it is wrong by far more than a
 rounding difference. Against the independent 50-dps transfer engine
 <code>tr_m_atom_via_transfer.tr_m_atom_zn</code> — which is the very cross-check the probe
@@ -1241,7 +1241,7 @@ assertion against the committed numbers today gives <strong>3.2e-01</strong> —
 of magnitude outside the witness's own stated tolerance. This is not a judgement
 call about staleness heuristics; the artifact contradicts itself.</p>
 <h2>Not caused by the float64 coercion committed on this branch</h2>
-<p>The <code>_letters</code> float64 coercion (see <code>qou-9ohz</code>) was verified at ²H to agree
+<p>The <code>_letters</code> float64 coercion (see <a href="../qou-9ohz/"><code>qou-9ohz</code></a>) was verified at ²H to agree
 with the object-dtype path to <strong>9e-16</strong> relative — the float64 floor. It cannot
 produce a 5-100 % move. The freshly recomputed values agree with the 50-dps
 engine to ~1e-9 and the probe's assertions pass.</p>
@@ -1256,7 +1256,7 @@ these numbers and (b) turned this probe's matmuls into object dtype (1.8e4x).
 One upstream change, both effects.</p>
 <p><strong>Not established:</strong> exactly which commit did it. Agent clones here are shallow
 — <code>git log</code> on <code>mass_at_3A_proper.py</code>, <code>wedderburn_jones_markov.py</code> and the
-witness all return only the single merge <code>fed69b1c4</code>, so the drift cannot be
+witness all return only the single merge <a href="https://github.com/litlfred/qou/commit/fed69b1c4"><code>fed69b1c4</code></a>, so the drift cannot be
 dated from this checkout. Do not assert a commit without fetching real history.</p>
 <h2>Done on this branch</h2>
 <p>Witness regenerated (all four isotopes, <code>--with-4he</code>) under the fixed probe.
@@ -1315,7 +1315,7 @@ before its count is trusted.</p>
 who asked twice for it to be folded in here. It belongs: same shape as the
 gram-norm case — a committed witness disagreeing with a fresh recompute of its
 own producer — but with the sign reversed, and on a more consequential file.</p>
-<p><code>computations/witness-raw-float64-audit.witness.json</code> is the witness that
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> is the witness that
 <strong>reports the raw-float64 gate itself</strong>. Its committed copy on <code>main</code> recorded</p>
 <pre><code>dirty_witnesses: 1288    total_fields: 258324
 </code></pre>
@@ -1327,7 +1327,7 @@ was still undrained.</p>
 problem costs one wasted pass. One that <em>understates</em> it hides a live gate
 failure: anyone reading that file instead of running the audit would have
 concluded the ratchet was clean when it was red.</p>
-<p><strong>Re-measured here after #5763's drain merged (<code>6137e6244</code>):</strong> <code>dirty_witnesses</code>
+<p><strong>Re-measured here after <a href="https://github.com/litlfred/qou/issues/5763">#5763</a>'s drain merged (<a href="https://github.com/litlfred/qou/commit/6137e6244"><code>6137e6244</code></a>):</strong> <code>dirty_witnesses</code>
 is now <strong>1288 live</strong>, so the count dimension has resolved — not because the
 witness was corrected, but because the <strong>tree caught up to what the witness
 already claimed</strong>. Worth stating plainly, since "it agrees now" is a much
@@ -1351,7 +1351,7 @@ was being written.</p>
 <code>claude/gram-norm-threshold-investigation-v8ck94</code> recorded</p>
 <pre><code>2H  G_atom = 4.922708485093256
 </code></pre>
-<p>Then the branch was rebased onto <code>main</code> at <code>41389ea6bf</code>, picking up 29 commits
+<p>Then the branch was rebased onto <code>main</code> at <a href="https://github.com/litlfred/qou/commit/41389ea6bf"><code>41389ea6bf</code></a>, picking up 29 commits
 (the convention-C / B4 migration series, the <code>fmt()</code>-padded q0 literal fix, the
 <code>build_seminormal_matrices_mp</code> addition). Re-running the <strong>identical producer</strong>
 on the <strong>identical source</strong> now gives</p>
@@ -1394,7 +1394,7 @@ actually cover before trusting an <code>allPassed: true</code>.</li>
 <hr>
 <h2>RETRACTION: the "reproduced on this branch" section above is WRONG</h2>
 <p>The section headed <em>"Reproduced on this branch, within hours"</em> claimed that
-rebasing onto <code>main</code> at <code>41389ea6bf</code> shifted this probe's <code>2H G_atom</code> from
+rebasing onto <code>main</code> at <a href="https://github.com/litlfred/qou/commit/41389ea6bf"><code>41389ea6bf</code></a> shifted this probe's <code>2H G_atom</code> from
 <code>4.922708485093256</code> to <code>4.92270711355717</code>, and presented that as this bean's
 own thesis reproducing itself. <strong>It is not true and it is withdrawn.</strong></p>
 <p>Measured properly: two independent full <code>--with-4he</code> runs, hours apart, at
@@ -1436,15 +1436,15 @@ and failed its own recorded assertion by seven orders of magnitude. That was
 measured from committed data, not from a harness.</p>
 <hr>
 <h2>The gate is GONE — the residue is runnable now (2026-08-25)</h2>
-<p>This bean and PR #5775 both say the 105-producer re-run campaign should wait on
-<code>qou-9ohz</code>'s <code>per_generator_V_hat_3A</code> scalar collapse, so the producers do not
+<p>This bean and <a href="https://github.com/litlfred/qou/pull/5775">PR #5775</a> both say the 105-producer re-run campaign should wait on
+<a href="../qou-9ohz/"><code>qou-9ohz</code></a>'s <code>per_generator_V_hat_3A</code> scalar collapse, so the producers do not
 each pay the 1.8e4x object-dtype penalty during the very campaign meant to
 re-run them.</p>
 <p><strong>That patch is already on <code>main</code></strong> and has been for some time; I checked the
 wrong way and reported it missing three times. Measured today:
 <code>per_generator_V_hat_3A(1, 2)</code> (3H, A=3) returns in <strong>0.21 s</strong>, against the
 2.5 h+ the unpatched path took. Details and the two rules I drew from missing
-it are in <code>qou-9ohz</code>.</p>
+it are in <a href="../qou-9ohz/"><code>qou-9ohz</code></a>.</p>
 <p>So there is no gate. The campaign is runnable, and the discipline recorded
 above still applies to it in full: <strong>pin one <code>main</code> SHA and record it</strong> (the
 &#x3C;=106 list stales on any cone-touching merge), self-test any detector against
@@ -1460,7 +1460,7 @@ of 95 producers because it produced a verdict I could prove wrong, and I am not
 reporting counts from a harness with a known false positive.</p>
 <p><strong>What is solid and reusable:</strong></p>
 <ul>
-<li><strong>Pinned SHA <code>f6501fba549591122523ebb76ce118e49a7003e1</code></strong>, recorded in the
+<li><strong>Pinned SHA <a href="https://github.com/litlfred/qou/commit/f6501fba549591122523ebb76ce118e49a7003e1"><code>f6501fba549591122523ebb76ce118e49a7003e1</code></a></strong>, recorded in the
 output, per the discipline above.</li>
 <li><strong>Target list re-measured: 114 witnesses over 95 distinct producers</strong>, from
 153 AST-verified importers. The detector <strong>self-tested against
@@ -1507,7 +1507,7 @@ these verdicts are trustworthy in a way attempt 1's were not.</p>
 <p>Getting there took two more masks, each named by the self-test rather than
 found by another sweep:</p>
 <ul>
-<li><strong><code>.engineVersion</code></strong> — an environment artifact, the class flagged on #5763.
+<li><strong><code>.engineVersion</code></strong> — an environment artifact, the class flagged on <a href="https://github.com/litlfred/qou/issues/5763">#5763</a>.
 This alone accounted for attempt 1's false MOVED.</li>
 <li><strong><code>bridge_elapsed_sec</code>, <code>python_hoefsmit_elapsed_sec</code>,
 <code>rust_canonical_chi_elapsed_sec</code></strong> — wall-clock fields the exact-name mask
@@ -1537,7 +1537,7 @@ should be quoted from it.</p>
 restores <code>computations/</code> between producers, but at any instant the tree
 carries whatever the running producer wrote — including
 <code>witness-raw-float64-audit.witness.json</code>, an audit witness that
-[<code>b28296c0d</code>] already had to revert once for being swept in accidentally.</p>
+[<a href="https://github.com/litlfred/qou/commit/b28296c0d"><code>b28296c0d</code></a>] already had to revert once for being swept in accidentally.</p>
 <p>Restoring mid-run is not a fix either: it would hand the currently-running
 producer a restored baseline and could manufacture a false IDENTICAL.</p>
 <p><strong>The next run should execute in a <code>git worktree</code> or a throwaway clone</strong>, so
@@ -1579,7 +1579,7 @@ as good as the mask, and must be read with its field list attached.</strong> The
 counts are not self-supporting.</p>
 <hr>
 <h1>RESULT (partial, and landed deliberately before the sweep completes)</h1>
-<p>Pinned to <code>main</code> at <code>f6501fba549591122523ebb76ce118e49a7003e1</code>. 21 of 95
+<p>Pinned to <code>main</code> at <a href="https://github.com/litlfred/qou/commit/f6501fba549591122523ebb76ce118e49a7003e1"><code>f6501fba549591122523ebb76ce118e49a7003e1</code></a>. 21 of 95
 producers measured. Recorded now rather than held, because the finding does
 not depend on the remaining 74 and the sweep advances roughly one producer per
 container lifetime.</p>
@@ -1632,12 +1632,12 @@ explicit field-by-field audit; any verdict added later deserves the same
 before it counts.</p>
 <hr>
 <h2>CORRECTION: worktree isolation is NOT complete (2026-08-26)</h2>
-<p>PR #5805 and its commit say a detached worktree "removes the hazard
+<p><a href="https://github.com/litlfred/qou/pull/5805">PR #5805</a> and its commit say a detached worktree "removes the hazard
 structurally instead of relying on cleanup". <strong>That is too strong.</strong> It
 reduces the hazard; it does not remove it.</p>
 <p>Caught by the session's own guard, which is the only reason it did not land:
 after a tier-1 sweep run entirely inside <code>/tmp/residue-wt</code>, the SESSION tree
-showed <code>computations/witness-raw-float64-audit.witness.json</code> modified —
+showed <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness-raw-float64-audit.witness.json"><code>computations/witness-raw-float64-audit.witness.json</code></a> modified —
 <code>total_fields</code> 258146 -> 258142, <code>baseline_fields</code> 487626 -> 487597,
 <code>drained_files</code> 913 -> 888. mtime 03:29:52, mid-sweep.</p>
 <p>That is the <em>same file</em> named in this bean as the b28296c0d
@@ -1647,7 +1647,7 @@ watch for exactly this reason.</p>
 returns the worktree root, so path-resolution by git is safe. Two routes are
 not:</p>
 <ul>
-<li>a hardcoded absolute path — <code>computations/forward_ref_classifier.py</code>
+<li>a hardcoded absolute path — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/forward_ref_classifier.py"><code>computations/forward_ref_classifier.py</code></a>
 contains a literal <code>/home/user/qou</code>;</li>
 <li>the witness-write path itself, which runs the raw-float64 ratchet inline
 on every witness write (visible as the <code>⚠ raw-float64:</code> line producers
@@ -1676,7 +1676,7 @@ four CRASH verdicts, they are not one class:</p>
 <ul>
 <li><code>braid_encoding_audit</code> —
 <code>TypeError: unsupported format string passed to mpf.__format__</code>.
-The mpf-formatting class; the same family as the two defects PR #5615
+The mpf-formatting class; the same family as the two defects <a href="https://github.com/litlfred/qou/pull/5615">PR #5615</a>
 fixed, so this is a further instance rather than a new kind.</li>
 <li><code>probe_4b_li6_non_rectangular_scan</code> —
 <code>TypeError: no supported conversion for types: (dtype('float64'), dtype('O'))</code>.
@@ -1714,7 +1714,7 @@ names, which has now paid for itself four times.</p>
 naming a hardcoded <code>/home/user/qou</code> in <code>forward_ref_classifier.py</code> and the
 inline ratchet on the witness-write path as escape routes. <strong>That diagnosis is
 wrong and is withdrawn.</strong> Neither was involved.</p>
-<p>The writer is <code>scripts/precommit-precision-warn.sh</code> — the repo's own
+<p>The writer is <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a> — the repo's own
 <code>PreToolUse</code> hook on <code>Bash</code>, wired at <code>.claude/settings.json:40</code> and described
 in AGENTS.md. It does</p>
 <pre><code>cd "$(git rev-parse --show-toplevel)"
@@ -1731,7 +1731,7 @@ via <code>Path(__file__).resolve().parent</code>, so a copy executed from
 the session tree from there. Only the session copy can, and only the hook runs
 the session copy.</p>
 <p><strong>What was right and stays:</strong> reverting rather than committing. A regenerated
-audit witness is the <code>b28296c0d</code> class whatever produced it, and its counts
+audit witness is the <a href="https://github.com/litlfred/qou/commit/b28296c0d"><code>b28296c0d</code></a> class whatever produced it, and its counts
 here are a side effect of a hook, not a measurement anyone requested.</p>
 <p><strong>What was wrong:</strong> the claim that worktree isolation is incomplete. On this
 evidence it held perfectly. I over-generalised from one dirty file to a
@@ -1747,8 +1747,8 @@ evidence of anything about the sweep.</p>
 <p>Same shape as the MOVED mask gaps: the instrument blames the corpus for its
 own limitation.</p>
 <p>Two of seven CRASH verdicts were <code>ModuleNotFoundError</code> on <strong>in-repo</strong> modules —
-<code>char_fast</code> and <code>markov_peel</code>, which exist at <code>computations/substrate/</code> and
-<code>computations/markov/</code>. The runner put only <code>computations/</code> on <code>PYTHONPATH</code>,
+<code>char_fast</code> and <code>markov_peel</code>, which exist at <a href="https://github.com/litlfred/qou/tree/HEAD/computations/substrate"><code>computations/substrate/</code></a> and
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/markov"><code>computations/markov/</code></a>. The runner put only <code>computations/</code> on <code>PYTHONPATH</code>,
 but producers run from their own directory and import siblings by bare name.
 Re-run with the subdirectories added:</p>
 <ul>
@@ -1786,7 +1786,7 @@ re-runs, nothing executed against the in-flight sweep).</p>
 <p>Of 34 substantive verdicts, <strong>33 are real value changes</strong> — the committed
 value was non-null and differs. <strong>One is a null → value fill</strong>
 (<code>qlommel_b_ladder_slope_derivation</code>): the committed witness had <code>q0Value: null</code> and today's code records a value. That is main's pin-stamping work
-(#5797 / <code>qou-1c4y</code>) <em>adding</em> provenance, an improvement, not drift. Counting
+(<a href="https://github.com/litlfred/qou/issues/5797">#5797</a> / <a href="../qou-1c4y/"><code>qou-1c4y</code></a>) <em>adding</em> provenance, an improvement, not drift. Counting
 it as staleness would have overstated the finding by one.</p>
 <p>So the headline is <strong>33</strong>, and the distinction is worth keeping: a field going
 null → value is provenance being added; a field changing value is the thing
@@ -1829,7 +1829,7 @@ with their field lists attached.</p>
 of them.</p>
 <p><strong>Real producer defects (3):</strong></p>
 <ul>
-<li><code>braid_encoding_audit</code> — <code>TypeError: unsupported format string passed to mpf.__format__</code>. The mpf-formatting family PR #5615 fixed twice already.</li>
+<li><code>braid_encoding_audit</code> — <code>TypeError: unsupported format string passed to mpf.__format__</code>. The mpf-formatting family <a href="https://github.com/litlfred/qou/pull/5615">PR #5615</a> fixed twice already.</li>
 <li><code>probe_4b_li6_non_rectangular_scan</code> — <code>TypeError: no supported conversion for types: (dtype('float64'), dtype('O'))</code>.</li>
 <li><code>reeb_rotation_pn_test</code> — <code>TypeError: ufunc 'isfinite' not supported for the input types</code>.</li>
 </ul>
@@ -1893,9 +1893,9 @@ single most useful thing it does; recording values is the obvious next
 increment.</p>
 <hr>
 <h1>FINAL RESULT — sweep complete at 91/95</h1>
-<p>Pinned to <code>main</code> at <code>f6501fba549591122523ebb76ce118e49a7003e1</code>. Raw per-producer
+<p>Pinned to <code>main</code> at <a href="https://github.com/litlfred/qou/commit/f6501fba549591122523ebb76ce118e49a7003e1"><code>f6501fba549591122523ebb76ce118e49a7003e1</code></a>. Raw per-producer
 verdicts committed alongside this at
-<code>computations/audits/witness-dependency-residue-sweep.results.json</code>, so the
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness-dependency-residue-sweep.results.json"><code>computations/audits/witness-dependency-residue-sweep.results.json</code></a>, so the
 figures below are checkable rather than asserted.</p>
 <pre><code>MOVED_SUBSTANTIVE      37
 MOVED_PROVENANCE_ONLY   2
@@ -1952,7 +1952,7 @@ and the sweep's field-level diff could not distinguish them: it records
 <p>Measured directly, in the session tree (safe once the worktree was gone),
 each producer re-run with <code>PYTHONPATH</code> covering every <code>computations/</code>
 subdirectory, against the git baseline at
-<code>f6501fba549591122523ebb76ce118e49a7003e1</code>:</p>
+<a href="https://github.com/litlfred/qou/commit/f6501fba549591122523ebb76ce118e49a7003e1"><code>f6501fba549591122523ebb76ce118e49a7003e1</code></a>:</p>
 <pre><code>mu3_abs_choice_robustness_probe      committed True  -> fresh False
 option_a_vol_per_knot_light_series   committed True  -> fresh False
 trace_convention_reconciliation      committed True  -> fresh False
@@ -1986,7 +1986,7 @@ probe_4b     crash                     exit 0, 16 shapes scanned
 probe_4c     exit 1, apply_T_w:126     exit 0, verdict FALSIFIED
 probe_4f     exit 1, apply_T_w:126     exit 0
 </code></pre>
-<p>So: one upstream change (#5745, 2026-08-25) left five consumers dead;
+<p>So: one upstream change (<a href="https://github.com/litlfred/qou/issues/5745">#5745</a>, 2026-08-25) left five consumers dead;
 three casts in three functions revive them.</p>
 <h2>The two excluded buckets are different KINDS of thing</h2>
 <p>Screened all 12 unmeasured producers: <strong>10 use no numpy or scipy at all</strong>
@@ -2053,7 +2053,7 @@ unmeasured at 900 s and the caveat still holds for those — but the
 expensive tail is no longer purely unknown.</p>
 <h2>Plus a 45th, found outside the sweep</h2>
 <p><code>block_swap_binding</code> — the producer this bean's stall investigation was
-originally about — is now measurable at <strong>5 s</strong> (see qou-mtx9: it was the
+originally about — is now measurable at <strong>5 s</strong> (see <a href="../qou-mtx9/">qou-mtx9</a>: it was the
 wrong compute engine, not a defect). Its 2026-06-22 witness moves on
 every substantive field, including a <strong>20 % move on its headline
 binding signal</strong>. The refreshed witness is deliberately not committed.</p>
@@ -2092,7 +2092,7 @@ nothing passing in its place.</p>
 real — three hand-found instances across 15 days — but this slice is clean, and
 that is worth saying plainly rather than leaving the impression of a fire.</p>
 <h2>Not stale — and a measured FALSE NEGATIVE in this bean's own detector (2026-09-06)</h2>
-<p>Reached by <code>scripts/bean-staleness-triage.py</code> (7th of 284 artifact beans).</p>
+<p>Reached by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (7th of 284 artifact beans).</p>
 <p><strong>The headline is fixed and this bean already says so.</strong> <code>gram-norm-binding-probe.witness.json</code>
 on <code>main</code> carries the engine value <code>0.5751722439</code>, the stale <code>0.3883571887</code> is
 gone, <code>allPassed: True</code>, <code>computedAt: 2026-08-29T11:11:22</code>. The 2026-08-30
@@ -2101,7 +2101,7 @@ reported a finding here would have been <strong>wrong</strong>, and I checked th
 trusting it rather than after."</em></p>
 <h3>🔴 A fifth gap, and it is confirmed by execution rather than argued</h3>
 <p><code>witness_assertion_replay_audit</code> reports <strong><code>REPRODUCES</code></strong> on
-<code>computations/markov-identity-symbolic.witness.json</code> —
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov-identity-symbolic.witness.json"><code>computations/markov-identity-symbolic.witness.json</code></a> —
 <em>"✓ every decidable witness in this sample still reproduces"</em> — on a witness
 measured on <strong>2026-09-05</strong> to carry values the current code does not produce:</p>
 <table>

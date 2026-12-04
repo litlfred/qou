@@ -1190,7 +1190,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <code>08a2</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../08a2/">EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)</a> <a href="../08a2/"><code>08a2</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T14:14:28Z">2026-08-24 14:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
     </tbody></table>
@@ -1224,7 +1224,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-de7r/">Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness</a> <code>qou-de7r</code></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-fwah/">Fibration LES: the connecting map delta, and the cube-pair bridge</a> <code>qou-fwah</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-de7r/">Fibration LES infra: homotopy lifting property + pi_n functoriality + middle exactness</a> <a href="../qou-de7r/"><code>qou-de7r</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-fwah/">Fibration LES: the connecting map delta, and the cube-pair bridge</a> <a href="../qou-fwah/"><code>qou-fwah</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1232,19 +1232,19 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Blocked on <code>qou-pan0</code>. Recorded now so the payoff is costed <strong>before</strong> anyone
+<p>Blocked on <a href="../qou-pan0/"><code>qou-pan0</code></a>. Recorded now so the payoff is costed <strong>before</strong> anyone
 builds infrastructure, not after.</p>
 <h2>1. GB-filtration spectral sequence collapses at E₂  — needs algebraic SS</h2>
 <p>The one the corpus actually claims (<code>S-GB-spectral-collapse</code>). Once <code>E_r</code> pages
 exist over <code>HomologicalComplex</code>, <code>CollapsesAt 2</code> becomes a theorem about the
 Gröbner filtration rather than a class hypothesis discharged by <code>PUnit</code>
-(<code>qou-fngs</code>).</p>
+(<a href="../qou-fngs/"><code>qou-fngs</code></a>).</p>
 <p><strong>What it buys:</strong> <code>E_2 = E_∞</code> means the associated graded of the filtration
 <em>is</em> the answer — the Wedderburn block decomposition computes the thing with no
 higher corrections. Every "vanishing" claim downstream becomes "the differential
 out of this bidegree is zero", which is checkable per cell.</p>
 <h2>2. Homotopy LES of <code>SU(2) → SU(3) → S⁵</code>  — needs fibration LES</h2>
-<p><strong>What it buys, honestly: less than it looks.</strong> <code>qou-ko4g</code> shows <code>SU(2)</code> is not
+<p><strong>What it buys, honestly: less than it looks.</strong> <a href="../qou-ko4g/"><code>qou-ko4g</code></a> shows <code>SU(2)</code> is not
 normal in <code>SU(3)</code>, so there is no extension to compute; the fibration is a
 statement about <em>spaces</em>, and gives <code>π₃SU(3) ≅ π₃SU(2) ≅ ℤ</code> and <code>π₅SU(3) ≅ ℤ</code>.
 Useful for instanton number / Chern–Simons level bookkeeping, <strong>not</strong> for
@@ -1259,26 +1259,26 @@ getting colour out of the tetraplectic triad. Costed low deliberately.</p>
 localised obstruction control — twisting changes cohomology by something you
 can compute at one place, and if <code>HF(L₀,L) = 0</code> the twist acts invertibly.
 That is the shape the framework wants for its own twist <code>[M_i,M_j] = 2M_k</code>.</p>
-<p><strong>The usable half is available today</strong>: item 5 of <code>qou-ko4g</code> is the abstract
+<p><strong>The usable half is available today</strong>: item 5 of <a href="../qou-ko4g/"><code>qou-ko4g</code></a> is the abstract
 exact-triangle vanishing lemma — same bookkeeping, pure homological algebra, no
 Floer theory. Build the reasoning pattern there; swap in real Floer cohomology
 if it ever exists.</p>
 <h2>4. <code>G₂/SO(4)</code> and <code>G₂/SU(3) = S⁶</code> in one frame  — needs octonions/G₂</h2>
 <p><strong>What it buys:</strong> the two structures the corpus juggles are the two subgroups of
 G₂ giving its two homogeneous spaces, with <code>8 + 6 = 14</code>. That dimension count is
-provable today (<code>qou-ko4g</code>); the <em>geometry</em> needs G₂. The corpus has <code>S⁶</code> and
+provable today (<a href="../qou-ko4g/"><code>qou-ko4g</code></a>); the <em>geometry</em> needs G₂. The corpus has <code>S⁶</code> and
 <strong>no mention of <code>G₂/SO(4)</code></strong> — so this is the missing half of the picture, not a
 refinement of it.</p>
-<h2>Round 90 Lean 4 + 80-dps Witness Formalization (PR #8481)</h2>
+<h2>Round 90 Lean 4 + 80-dps Witness Formalization (<a href="https://github.com/litlfred/qou/pull/8481">PR #8481</a>)</h2>
 <ul>
 <li>Module: <code>QOU.Foundations.MachineryConjectureCarrierRegistryThreeBatchDefectDrainDoubleCentralizerBalanceLongExactSequencePayoffParallelogramArgumentPrinciple</code></li>
-<li>Commit 1 (code + probe): <code>a9f0f1224d140032ab84905edb79a825b0ec07fe</code></li>
-<li>Commit 2 (<code>.witness.json</code>): <code>2e6c78442e063cad6ad9aa9c49b55c365f4be789</code></li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/a9f0f1224d140032ab84905edb79a825b0ec07fe"><code>a9f0f1224d140032ab84905edb79a825b0ec07fe</code></a></li>
+<li>Commit 2 (<code>.witness.json</code>): <a href="https://github.com/litlfred/qou/commit/2e6c78442e063cad6ad9aa9c49b55c365f4be789"><code>2e6c78442e063cad6ad9aa9c49b55c365f4be789</code></a></li>
 <li>PR: <a href="https://github.com/litlfred/qou/pull/8481">https://github.com/litlfred/qou/pull/8481</a></li>
 </ul>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via origin/main 08a2 verified (<code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code>).</li>
+<li>Closed on <code>origin/main</code> via origin/main 08a2 verified (<a href="https://github.com/litlfred/qou/commit/65f0ae8b0e9234b65b1a9ff883fee1026614fc08"><code>65f0ae8b0e9234b65b1a9ff883fee1026614fc08</code></a>).</li>
 </ul>
 
 

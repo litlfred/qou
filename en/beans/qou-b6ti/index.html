@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T08:20:08Z">2026-09-07 08:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T23:31:27Z">2026-11-28 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Found 2026-09-07 by a six-path corpus-grep on the EM-linking front
-(<code>qou-17mq</code>). Verified directly, not inferred.</p>
-<p><code>library/0406276v1/</code> is <strong>DeTurck &#x26; Gluck, <em>The Gauss Linking Integral on the
+(<a href="../qou-17mq/"><code>qou-17mq</code></a>). Verified directly, not inferred.</p>
+<p><a href="https://github.com/litlfred/qou/tree/HEAD/library/0406276v1"><code>library/0406276v1/</code></a> is <strong>DeTurck &#x26; Gluck, <em>The Gauss Linking Integral on the
 3-Sphere and in Hyperbolic 3-Space</em></strong> — the paper this whole front reads its
 kernel off. Thm 1(3) is where <code>phi_0(alpha) = -coth(alpha)/4pi</code> comes from;
 it is cited at <code>content/schema/references.ts:10125</code>.</p>
@@ -1249,7 +1249,7 @@ no existing guard looks for. A tier-4 <code>ocr/</code> sweep will not catch it.
 <h2>Fix</h2>
 <p>Re-ingest this one PDF (<code>scripts/pdf-structure.py</code>). Highest-leverage single
 library action on the EM-linking front: it is the only held primary source
-for the kernel, and <code>qou-17mq</code> / <code>qou-zp6a</code> / <code>qou-o6ml</code> all reason from
+for the kernel, and <a href="../qou-17mq/"><code>qou-17mq</code></a> / <a href="../qou-zp6a/"><code>qou-zp6a</code></a> / <a href="../qou-o6ml/"><code>qou-o6ml</code></a> all reason from
 Thm 1(3) without being able to grep it.</p>
 <h2>Also observed, separately</h2>
 <p><code>library/</code> INDEX.md is behind again: 655 directories, 609 rows, 23
@@ -1340,7 +1340,7 @@ Its TOC is inferred CORRECTLY — six headings, "I Introduction" p2 through
 locate (the +/-2-page window, the 44-char prefix match) is a SEPARATE
 weakness; the prefix-drop is what turns it into data loss.</p>
 <h2>Fixed upstream</h2>
-<p>litlfred/folio-assistant#167 (issue #166), commit <code>f933f87</code> — emit a leading
+<p><a href="https://github.com/litlfred/folio-assistant/issues/167">litlfred/folio-assistant#167</a> (<a href="https://github.com/litlfred/qou/issues/166">issue #166</a>), commit <a href="https://github.com/litlfred/qou/commit/f933f87"><code>f933f87</code></a> — emit a leading
 section for everything before <code>marks[0]</code>. Id is <strong><code>sec-front-matter</code>,
 deliberately non-numeric</strong>: numbering it <code>sec-000</code> would shift every following
 section id, and section ids are cited from <code>docs/audits/*</code> in THIS repo.</p>
@@ -1362,16 +1362,16 @@ path 5 works on it.</p>
 <li><strong>Re-sectioning the affected library documents in THIS repo.</strong> The upstream
 fix changes the producer; the committed <code>library/*/sections/</code> trees are
 still the old ones. Mechanical, but it is a real tranche — and it should
-wait until #167 lands and <code>.folio-assistant-pin</code> advances, since this repo
-validates against the pinned SHA (currently <code>428ca5c</code>), not upstream main.</li>
+wait until <a href="https://github.com/litlfred/qou/issues/167">#167</a> lands and <code>.folio-assistant-pin</code> advances, since this repo
+validates against the pinned SHA (currently <a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a>), not upstream main.</li>
 <li><strong>Marks failing to locate</strong> — 1 of 6 correct headings found on
-<code>arxiv-1304.4737v1</code>. Not addressed by #167 and not measured here.</li>
+<code>arxiv-1304.4737v1</code>. Not addressed by <a href="https://github.com/litlfred/qou/issues/167">#167</a> and not measured here.</li>
 </ol>
-<h2>Both open items closed — pin advanced, 18 documents re-sectioned (#7071)</h2>
-<p><strong>Pin <code>428ca5c</code> -> <code>df28d02</code>.</strong> Measured as the pin file's header demands, both
-platforms against the SAME corpus (today's main, not the <code>9d6fa7f2c8</code> the old
+<h2>Both open items closed — pin advanced, 18 documents re-sectioned (<a href="https://github.com/litlfred/qou/issues/7071">#7071</a>)</h2>
+<p><strong>Pin <a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a> -> <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a>.</strong> Measured as the pin file's header demands, both
+platforms against the SAME corpus (today's main, not the <a href="https://github.com/litlfred/qou/commit/9d6fa7f2c8"><code>9d6fa7f2c8</code></a> the old
 note quotes — a before/after at different corpus commits is not a comparison,
-bean <code>vbase</code>):</p>
+bean <a href="../vbase/"><code>vbase</code></a>):</p>
 <pre><code>428ca5c  ->  6 issue lines printed, "9 issue(s)" reported
 df28d02  ->  3 issue lines printed, "3 issue(s)" reported
 </code></pre>
@@ -1389,18 +1389,18 @@ the pinned platform the fields really were still dropped.</p>
 and which path 5 previously reported as absent.</p>
 <p>Scope was checked BEFORE running: <code>pdf-structure</code> derives <code>doc_id</code> from the
 arXiv stamp while the directory is named from the filename, so a mismatch
-writes a new tree and orphans the old one (the <code>qou-cvx9</code> trap). All 18
+writes a new tree and orphans the old one (the <a href="../qou-cvx9/"><code>qou-cvx9</code></a> trap). All 18
 matched; exactly 18 dirs touched, no orphan.</p>
-<p><strong>Attribution is NOT all #167, and I checked rather than assumed.</strong> The pin
+<p><strong>Attribution is NOT all <a href="https://github.com/litlfred/qou/issues/167">#167</a>, and I checked rather than assumed.</strong> The pin
 also carried 172 commits, some touching heading inference. 16 of 18 gained
-exactly <code>sec-front-matter</code> and nothing else (that is #167 alone). Two
+exactly <code>sec-front-matter</code> and nothing else (that is <a href="https://github.com/litlfred/qou/issues/167">#167</a> alone). Two
 exceptions: <code>bujack</code> 2->2 sections yet 2.5x text — both old sections started
-at p7, so the entire paper (34,032 chars) was dropped; #167 added it AND the
+at p7, so the entire paper (34,032 chars) was dropped; <a href="https://github.com/litlfred/qou/issues/167">#167</a> added it AND the
 newer platform rejected a bogus figure-caption mark. <code>arxiv-hep-th-0006111v2</code>
 5->7, where the extra is a further MIS-INFERRED heading.</p>
 <h2>Still open (do not close)</h2>
 <ol>
-<li><strong>Heading inference mis-locating.</strong> #167 stops the prefix-drop becoming
+<li><strong>Heading inference mis-locating.</strong> <a href="https://github.com/litlfred/qou/issues/167">#167</a> stops the prefix-drop becoming
 data loss; it does not fix the inference. <code>arxiv-1304.4737v1</code> is the type
 case — TOC inferred CORRECTLY (six headings, "I Introduction" p2 through
 "References" p15) and only one located, the second-to-last.
@@ -1413,7 +1413,7 @@ and its own reviewable decision.</li>
 </ol>
 <h2>Merge Resolution (2026-11-28)</h2>
 <ul>
-<li>Closed on <code>origin/main</code> via PR #10205 (DeTurck-Gluck <code>0406276v1</code>/<code>0510388v1</code> verified &#x26; wired) (<code>221f27296d7b303da28a5b787ae758e61e91b4bd</code>).</li>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10205">PR #10205</a> (DeTurck-Gluck <code>0406276v1</code>/<code>0510388v1</code> verified &#x26; wired) (<a href="https://github.com/litlfred/qou/commit/221f27296d7b303da28a5b787ae758e61e91b4bd"><code>221f27296d7b303da28a5b787ae758e61e91b4bd</code></a>).</li>
 </ul>
 
 

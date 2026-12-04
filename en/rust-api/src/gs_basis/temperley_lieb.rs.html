@@ -14,14 +14,14 @@
 <a href=#12 id=12 data-nosnippet>12</a>//!   The basis of planar non-crossing matchings has Catalan dimension
 <a href=#13 id=13 data-nosnippet>13</a>//!   $C_n = \frac{1}{n+1}\binom{2n}{n}$ ($C_6 = 132$, $C_8 = 1430$, $C_9 = 4862$, $C_{12} = 208012$).
 <a href=#14 id=14 data-nosnippet>14</a>//! - **Hecke skein projections ([`SkeinConvention`]):**
-<a href=#15 id=15 data-nosnippet>15</a>//!   - [`SkeinConvention::BalancedMinus`]: $\sigma_i \mapsto q\,\mathbf{1} - e_i$ with
+<a href=#15 id=15 data-nosnippet>15</a>//!   - [`SkeinConvention::BalancedMinus`]: $\sigma_i \mapsto q\\,\mathbf{1} - e_i$ with
 <a href=#16 id=16 data-nosnippet>16</a>//!     $\delta = q + q^{-1} = \[2\]_q$. Satisfies the balanced Hecke quadratic relation
-<a href=#17 id=17 data-nosnippet>17</a>//!     $(q\,\mathbf{1} - e_i)^2 = (q - q^{-1})(q\,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
+<a href=#17 id=17 data-nosnippet>17</a>//!     $(q\\,\mathbf{1} - e_i)^2 = (q - q^{-1})(q\\,\mathbf{1} - e_i) + \mathbf{1}$ and the braid
 <a href=#18 id=18 data-nosnippet>18</a>//!     relation $(q\,\mathbf{1} - e_i)(q\,\mathbf{1} - e_{i+1})(q\,\mathbf{1} - e_i)
 <a href=#19 id=19 data-nosnippet>19</a>//!     = (q\,\mathbf{1} - e_{i+1})(q\,\mathbf{1} - e_i)(q\,\mathbf{1} - e_{i+1})$.
-<a href=#20 id=20 data-nosnippet>20</a>//!   - [`SkeinConvention::BalancedPlus`]: $\sigma_i \mapsto e_i - q^{-1}\,\mathbf{1}$ with
+<a href=#20 id=20 data-nosnippet>20</a>//!   - [`SkeinConvention::BalancedPlus`]: $\sigma_i \mapsto e_i - q^{-1}\\,\mathbf{1}$ with
 <a href=#21 id=21 data-nosnippet>21</a>//!     $\delta = q + q^{-1}$ (dual sign choice, also satisfying $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$).
-<a href=#22 id=22 data-nosnippet>22</a>//!   - [`SkeinConvention::Iwahori`]: $T_i \mapsto v\,e_i - \mathbf{1}$ with $v\,\delta = v^2 + 1$,
+<a href=#22 id=22 data-nosnippet>22</a>//!   - [`SkeinConvention::Iwahori`]: $T_i \mapsto v\\,e_i - \mathbf{1}$ with $v\\,\delta = v^2 + 1$,
 <a href=#23 id=23 data-nosnippet>23</a>//!     satisfying $(T_i - v^2)(T_i + 1) = 0$.
 <a href=#24 id=24 data-nosnippet>24</a>//!   - [`SkeinConvention::NativeTemperleyLieb`]: generator index $i$ maps directly to $e_i$.
 <a href=#25 id=25 data-nosnippet>25</a>
@@ -323,7 +323,7 @@
 <a href=#321 id=321 data-nosnippet>321</a>        out
 <a href=#322 id=322 data-nosnippet>322</a>    }
 <a href=#323 id=323 data-nosnippet>323</a>
-<a href=#324 id=324 data-nosnippet>324</a>    <span class="doccomment">/// Unnormalized diagram loop-closure trace $\sum_d c_d \,\delta^{\text{closure\_loops}(d)}$
+<a href=#324 id=324 data-nosnippet>324</a>    <span class="doccomment">/// Unnormalized diagram loop-closure trace $\sum_d c_d \\,\delta^{\text{closure\\_loops}(d)}$
 <a href=#325 id=325 data-nosnippet>325</a>    /// ($\operatorname{tr}_{\mathrm{loop}}(\mathbf{1}_n) = \delta^n$).
 <a href=#326 id=326 data-nosnippet>326</a>    </span><span class="kw">pub fn </span>loop_closure_trace(<span class="kw-2">&amp;</span><span class="self">self</span>, delta: <span class="kw-2">&amp;</span>R) -&gt; R {
 <a href=#327 id=327 data-nosnippet>327</a>        <span class="kw">let </span><span class="kw-2">mut </span>acc = R::zero();
@@ -340,17 +340,17 @@
 <a href=#338 id=338 data-nosnippet>338</a></span><span class="kw">pub enum </span>SkeinConvention&lt;R&gt; {
 <a href=#339 id=339 data-nosnippet>339</a>    <span class="doccomment">/// Native $TL_n(\delta)$ generators: generator `i` maps directly to $e_i$.
 <a href=#340 id=340 data-nosnippet>340</a>    </span>NativeTemperleyLieb,
-<a href=#341 id=341 data-nosnippet>341</a>    <span class="doccomment">/// Balanced Hecke skein map $\sigma_i \mapsto q\,\mathbf{1} - e_i$ ($\delta = q + q^{-1}$).
+<a href=#341 id=341 data-nosnippet>341</a>    <span class="doccomment">/// Balanced Hecke skein map $\sigma_i \mapsto q\\,\mathbf{1} - e_i$ ($\delta = q + q^{-1}$).
 <a href=#342 id=342 data-nosnippet>342</a>    </span>BalancedMinus {
 <a href=#343 id=343 data-nosnippet>343</a>        <span class="doccomment">/// Quantum parameter $q$ satisfying $\sigma_i^2 = (q - q^{-1})\sigma_i + \mathbf{1}$.
 <a href=#344 id=344 data-nosnippet>344</a>        </span>q: R,
 <a href=#345 id=345 data-nosnippet>345</a>    },
-<a href=#346 id=346 data-nosnippet>346</a>    <span class="doccomment">/// Dual balanced Hecke skein map $\sigma_i \mapsto e_i - q^{-1}\,\mathbf{1}$ ($\delta = q + q^{-1}$).
+<a href=#346 id=346 data-nosnippet>346</a>    <span class="doccomment">/// Dual balanced Hecke skein map $\sigma_i \mapsto e_i - q^{-1}\\,\mathbf{1}$ ($\delta = q + q^{-1}$).
 <a href=#347 id=347 data-nosnippet>347</a>    </span>BalancedPlus {
 <a href=#348 id=348 data-nosnippet>348</a>        <span class="doccomment">/// Inverse quantum parameter $q^{-1}$.
 <a href=#349 id=349 data-nosnippet>349</a>        </span>q_inv: R,
 <a href=#350 id=350 data-nosnippet>350</a>    },
-<a href=#351 id=351 data-nosnippet>351</a>    <span class="doccomment">/// Iwahori normalisation $T_i \mapsto v\,e_i - \mathbf{1}$ ($v\,\delta = v^2 + 1$).
+<a href=#351 id=351 data-nosnippet>351</a>    <span class="doccomment">/// Iwahori normalisation $T_i \mapsto v\\,e_i - \mathbf{1}$ ($v\\,\delta = v^2 + 1$).
 <a href=#352 id=352 data-nosnippet>352</a>    </span>Iwahori {
 <a href=#353 id=353 data-nosnippet>353</a>        <span class="doccomment">/// Square-root parameter $v$ with $q = v^2$.
 <a href=#354 id=354 data-nosnippet>354</a>        </span>v: R,
@@ -390,7 +390,7 @@
 <a href=#388 id=388 data-nosnippet>388</a>    }
 <a href=#389 id=389 data-nosnippet>389</a>
 <a href=#390 id=390 data-nosnippet>390</a>    <span class="doccomment">/// Construct $TL_n(q + q^{-1})$ equipped with the balanced Hecke skein map
-<a href=#391 id=391 data-nosnippet>391</a>    /// $\sigma_i \mapsto q\,\mathbf{1} - e_i$.
+<a href=#391 id=391 data-nosnippet>391</a>    /// $\sigma_i \mapsto q\\,\mathbf{1} - e_i$.
 <a href=#392 id=392 data-nosnippet>392</a>    </span><span class="kw">pub fn </span>with_hecke_projection(num_strands: usize, q: R) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="self">Self</span>&gt; {
 <a href=#393 id=393 data-nosnippet>393</a>        <span class="kw">let </span>q_inv = q.try_inv()<span class="question-mark">?</span>;
 <a href=#394 id=394 data-nosnippet>394</a>        <span class="kw">let </span>delta = q.add_val(<span class="kw-2">&amp;</span>q_inv);

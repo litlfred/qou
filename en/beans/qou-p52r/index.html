@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-28T18:24:56Z">2026-11-28 18:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T16:44:59Z">2026-11-29 16:44 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Owner 2026-11-28: linting is part of the development process for every language. qou ran no lint at all (baseline doc: lint-baseline-2026-11-28). This bean adds scripts/lint-gates.sh (report-only ratchet over ruff must-pass set, clippy, rustfmt, shellcheck -S error, actionlint >= 1.7.12, eslint, Batteries runLinter via generated aggregators, lean-best-practices critical, sorry/axiom), commits scripts/lint-baseline.json with the 2026-11-28 counts, adds dispatch-only .github/workflows/lint-report.yml, and documents it in AGENTS.md (post-merge sweep) and skills/local/lean-build-hygiene.md. Not a pre-merge gate (owner ruling 2026-11-27). Branch claude/qou-lint-gates-20261128.</p>
 <p>Follow-up needing owner OK (code untouched here): 8 clippy deny-by-default errors — 7 not_unsafe_ptr_arg_deref in crates/hecke-engine-c/src/lib.rs (FFI signatures would become unsafe fn) and 1 approx_constant in crates/hecke-engine/src/seminormal_mpfr.rs:28 (LOG2_10 literal).</p>
-<p>2026-11-28: PR #10113 rebase-merged to main as 77bc00757 (merge guard PASS, gen-block-jsonld --check clean). Open follow-up: the 8 clippy deny-by-default errors (owner OK needed); 3 Lean libraries (QCalculus, HeckeTemperleyLieb, BraidKnotOctonion) unmeasured until a fresh olean cache; hecke_engine.h header drift vs cbindgen output.</p>
+<p>2026-11-28: <a href="https://github.com/litlfred/qou/pull/10113">PR #10113</a> rebase-merged to main as 77bc00757 (merge guard PASS, gen-block-jsonld --check clean). Open follow-up: the 8 clippy deny-by-default errors (owner OK needed); 3 Lean libraries (QCalculus, HeckeTemperleyLieb, BraidKnotOctonion) unmeasured until a fresh olean cache; hecke_engine.h header drift vs cbindgen output.</p>
 
 
 </section>

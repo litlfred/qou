@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-13T11:12:49Z">2026-09-13 11:12 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:33:06Z">2026-11-22 21:33 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The defect</h2>
-<p><code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/canonical_trm_reference.py"><code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code></a>:</p>
 <pre><code>_HERE = Path(__file__).resolve().parent          # -> .../qou_mass/_internal/
 ...
 for name in _WITNESSES:
@@ -1242,11 +1242,11 @@ report which candidate files were examined and found to be at the wrong pin;
 an empty list means none was even opened, i.e. this is a path bug wearing a
 provenance error's clothing. That is probably why it has survived: the message
 reads like a legitimate "regenerate at this anchor" complaint.</p>
-<p><code>_internal/markov_weights_symbolic.py:322</code> does
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/markov_weights_symbolic.py#L322"><code>_internal/markov_weights_symbolic.py:322</code></a> does
 <code>from canonical_trm_reference import tr_m_nucleon</code>, so that path in the shipped
 package is dead.</p>
 <h2>Why it is not fixed in the change that found it</h2>
-<p>Found under <code>qou-4383</code> while regenerating the <code>computations/</code> copy of the same
+<p>Found under <a href="../qou-4383/"><code>qou-4383</code></a> while regenerating the <code>computations/</code> copy of the same
 witness. Fixing it changes what the <strong>published package</strong> (1.0.0) computes, and
 it is a packaging-path question rather than that bean's ordering subject.</p>
 <h2>The fix, and the thing to check first</h2>
@@ -1254,24 +1254,24 @@ it is a packaging-path question rather than that bean's ordering subject.</p>
 checking what the function then returns</strong>, because until 2026-09-13 the data it
 would have found was grouped-era: the <code>computations/</code> copy was pre-ruling
 (2026-08-19) and the mirror matched it. Both are canonical now
-(<code>52b154af6e1</code>), so a fix today makes the function work AND return canonical
+(<a href="https://github.com/litlfred/qou/commit/52b154af6e1"><code>52b154af6e1</code></a>), so a fix today makes the function work AND return canonical
 values — but a fix made against a stale mirror would have quietly switched a
 dead path on to serve superseded numbers, which is worse than raising.</p>
 <p>So: sync the mirror first (or verify it is synced), then repoint the path, then
 re-run whatever <code>markov_weights_symbolic</code> feeds and diff.</p>
 <h2>Related</h2>
-<p><code>qou-y4gi</code> — the same module family validates the pin but not the intra-nucleon
-ordering, which is the deeper version of this. <code>qou-4383</code> — where it surfaced.</p>
-<h2>Progress (2026-11-17, PR #8248)</h2>
+<p><a href="../qou-y4gi/"><code>qou-y4gi</code></a> — the same module family validates the pin but not the intra-nucleon
+ordering, which is the deeper version of this. <a href="../qou-4383/"><code>qou-4383</code></a> — where it surfaced.</p>
+<h2>Progress (2026-11-17, <a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Update <code>_rows_for_pin()</code> in <code>computations/canonical_trm_reference.py</code> and <code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code> to search <code>(_HERE, _HERE.parent)</code> so the vendored <code>qou_mass/_internal/</code> module locates <code>atomic-tr-m-mpfr-50dps*.witness.json</code> in <code>qou_mass/</code> (PR #8248, Commit 1 <code>d3dcd4c4757a988299ad0246ed502bd2358a90e4</code>).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Merge PR #8248 (<code>claude/round53-trd0-9nnz-fixes</code>, HEAD <code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code>)</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Update <code>_rows_for_pin()</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_trm_reference.py"><code>computations/canonical_trm_reference.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/canonical_trm_reference.py"><code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code></a> to search <code>(_HERE, _HERE.parent)</code> so the vendored <code>qou_mass/_internal/</code> module locates <code>atomic-tr-m-mpfr-50dps*.witness.json</code> in <code>qou_mass/</code> (<a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/d3dcd4c4757a988299ad0246ed502bd2358a90e4"><code>d3dcd4c4757a988299ad0246ed502bd2358a90e4</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Merge <a href="https://github.com/litlfred/qou/pull/8248">PR #8248</a> (<code>claude/round53-trd0-9nnz-fixes</code>, HEAD <a href="https://github.com/litlfred/qou/commit/b4185f1dac70a76b08299e291f3137fb9b60fe3c"><code>b4185f1dac70a76b08299e291f3137fb9b60fe3c</code></a>)</li>
 </ul>
-<h2>2026-11-22 — CLOSED: the fix is on main via port #8248 (bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <code>3c4c98fccf3</code>.</p>
-<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <code>d226f1ed95</code> ("port #8248: ..."), which names this bean. Verified on main: <code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code> searches <code>_HERE.parent</code> as well as <code>_HERE</code>.</p>
+<h2>2026-11-22 — CLOSED: the fix is on main via port <a href="https://github.com/litlfred/qou/issues/8248">#8248</a> (bean-hygiene wave 2)</h2>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Checked against main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
+<p>The "Progress" entry above records the fix on a batch PR that never merged. It reached main as <a href="https://github.com/litlfred/qou/commit/d226f1ed95"><code>d226f1ed95</code></a> ("port <a href="https://github.com/litlfred/qou/issues/8248">#8248</a>: ..."), which names this bean. Verified on main: <a href="https://github.com/litlfred/qou/blob/HEAD/qou-mass/src/qou_mass/_internal/canonical_trm_reference.py"><code>qou-mass/src/qou_mass/_internal/canonical_trm_reference.py</code></a> searches <code>_HERE.parent</code> as well as <code>_HERE</code>.</p>
 <h2>2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)</h2>
-<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <code>docs/coordination/owner-rulings.md</code> on main <code>3c4c98fccf3</code>.</p>
+<p>Session <a href="https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF">https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF</a>. Retroactive review of this pass's closure against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/3c4c98fccf3"><code>3c4c98fccf3</code></a>.</p>
 <p><strong>Verdict: ALREADY-DONE (closure stands).</strong> The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question.</p>
 
 

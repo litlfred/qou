@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T10:13:14Z">2026-08-31 10:13 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:40Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What was measured</h2>
-<p>Probe: <code>computations/probes/hbar_q_order_of_binding_observables_probe.py</code>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/hbar_q_order_of_binding_observables_probe.py"><code>computations/probes/hbar_q_order_of_binding_observables_probe.py</code></a>
 (5 assertions, all passing). Sweep in the substrate's own parameter,
 <code>q = exp(η)</code>, <code>η = 1e-3 … 1e-6</code> — <code>exp(η)</code> is a genuine 60-dps value, so
 <code>reject_float64_q</code> is satisfied rather than bypassed; no <code>allow_float64</code>
@@ -1280,7 +1280,7 @@ the unit-action scale."</p>
 </blockquote>
 <p>Measured, it carries neither an <code>ℏ_q²</code> leading term nor a vanishing limit. This
 matters because the <code>ℏ_q</code> index is exactly what selects the <code>E_0</code> convention, and
-it is what the "≈ 102× error" warning is computed from (<code>qou-59j5</code>).</p>
+it is what the "≈ 102× error" warning is computed from (<a href="../qou-59j5/"><code>qou-59j5</code></a>).</p>
 <ol>
 <li><code>B = E_0^{(B)}·Δtr</code> totals <code>ℏ_q⁰</code>, not <code>ℏ_q²</code>. It predicts nonzero deuteron
 binding at <code>q = 1</code>: <code>0.78233 × 1/8 = 0.0978 MeV</code>.</li>
@@ -1320,11 +1320,11 @@ parts sit at different orders. <strong>No single scale can.</strong></li>
 </tbody>
 </table>
 <p><code>4.18598/0.78233 = 5.35</code> — the <code>E₀</code> convention ratio, exactly. This is the
-collision <code>qou-59j5</code> catalogued in the registry, found in the wild.</p>
+collision <a href="../qou-59j5/"><code>qou-59j5</code></a> catalogued in the registry, found in the wild.</p>
 <p>⚠ <strong>The A row lands within 4.7 % of AME and that is NOT evidence for A.</strong>
 Choosing the convention that lands closest to the target is precisely the fit
-this lane has walked into three times (<code>qou-78pt</code>'s withdrawn refutation,
-<code>qou-59j5</code>'s scale artefact, the six Δ_λ ansätze). The inconsistency is recorded,
+this lane has walked into three times (<a href="../qou-78pt/"><code>qou-78pt</code></a>'s withdrawn refutation,
+<a href="../qou-59j5/"><code>qou-59j5</code></a>'s scale artefact, the six Δ_λ ansätze). The inconsistency is recorded,
 not resolved. Resolving it needs the <code>ℏ_q</code> index fixed first, and the index is
 what this bean shows is wrong.</p>
 <h2>Correcting my own claim</h2>
@@ -1357,7 +1357,7 @@ retraction for. Items kept in place with their resolutions, not deleted.</p>
 <li><del><strong>Is the floor derivable?</strong></del> <strong>DONE 2026-08-31</strong> — see §"the floor is
 DERIVED, and the arithmetic core is in Lean" above. <code>c₀(A) = 2^−A − 2^(1−2A)</code>
 from Schur–Weyl at <code>q = 1</code> plus a cycle count, exact for every <code>A</code>, verified
-<code>A = 2..20</code>; <code>QOU/MassTheory/ClassicalTraceFloor.lean</code> is sorry-free. The
+<code>A = 2..20</code>; <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean"><code>QOU/MassTheory/ClassicalTraceFloor.lean</code></a> is sorry-free. The
 follow-on this item anticipated also holds: subtracting the floor leaves
 <code>Δtr − c₀(A)</code>, a pure <code>ℏ_q¹</code> observable that pairs with convention <strong>A</strong>.
 <em>(Original text: <code>1/8 = 2⁻³</code> at <code>n_strands = 6</code>, <code>7/128 = 7·2⁻⁷</code> at
@@ -1444,12 +1444,12 @@ analytic one, and it would make the subtraction exact rather than measured.</li>
 <h2>2026-08-31 (later still) — the floor is DERIVED, and the arithmetic core is in Lean</h2>
 <p>Follow-up (4) is done, and it subsumes (1): the closed form no longer rests on
 the Richardson extrapolation it was read off.</p>
-<p>Probe: <code>computations/probes/classical_floor_derivation_probe.py</code> (5 assertions).
-Lean: <code>QOU/MassTheory/ClassicalTraceFloor.lean</code> (sorry-free; axioms
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/classical_floor_derivation_probe.py"><code>computations/probes/classical_floor_derivation_probe.py</code></a> (5 assertions).
+Lean: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean"><code>QOU/MassTheory/ClassicalTraceFloor.lean</code></a> (sorry-free; axioms
 <code>[propext, Classical.choice, Quot.sound]</code>, and <code>cAtom_eq_of_free_and_merges</code>
 needs only <code>[propext, Quot.sound]</code>).</p>
 <h3>Step 1 — Schur–Weyl at <code>q = 1</code>: <code>tr_M(β) = 2^{c(σ_β) − n}</code></h3>
-<p>The Markov weights are <code>y_λ = s_λ(1,Q)/(1+Q)^n</code> (<code>qou-ssz6</code>); at <code>Q = 1</code>,
+<p>The Markov weights are <code>y_λ = s_λ(1,Q)/(1+Q)^n</code> (<a href="../qou-ssz6/"><code>qou-ssz6</code></a>); at <code>Q = 1</code>,
 <code>s_λ(1,1) = dim V_λ^{GL(2)}</code> — zero for <code>ℓ(λ) > 2</code>, the corpus's row cap — and
 <code>Σ_λ dim V_λ · χ^λ(σ)</code> is the character of <code>σ</code> permuting the factors of
 <code>(ℂ²)^{⊗n}</code>, which is <code>2^{c(σ)}</code> because <code>σ</code> fixes exactly the basis vectors
@@ -1618,8 +1618,8 @@ would remove the last computational input other than Schur–Weyl.</li>
 </ol>
 <hr>
 <h2>2026-08-31 — follow-ups (2) and (3) done. Two binding derivation gaps closed.</h2>
-<p>Probe: <code>computations/probes/binding_chain_floor_corrected_probe.py</code> (3
-assertions). Registry: <code>computations/derivation_chain.py</code>.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding_chain_floor_corrected_probe.py"><code>computations/probes/binding_chain_floor_corrected_probe.py</code></a> (3
+assertions). Registry: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain.py"><code>computations/derivation_chain.py</code></a>.</p>
 <h3>(3) The chain against <code>Δtr − c₀(A)</code>: pairwise additivity improves 2.4×</h3>
 <p><code>derive_binding_chain_cooperative</code> sums <code>(A−1)</code> <strong>2-nucleon</strong> bonds, so the chain
 accumulates <code>(A−1)·c₀(2) = (A−1)/8</code> of floor while the whole-atom trace carries
@@ -1711,7 +1711,7 @@ lane has withdrawn three times.</p>
 <p>See the next note. It is formal hygiene rather than a binding gap, so it was
 taken last per the owner's redirect to the binding primary goal.</p>
 <h2>(5) formalising — the binding half landed, the permutation half scoped and NOT landed</h2>
-<p><code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code>, sorry-free (axioms
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean"><code>QOU/MassTheory/PairwiseChainLeadingOrder.lean</code></a>, sorry-free (axioms
 <code>[propext, Classical.choice, Quot.sound]</code>).</p>
 <p><strong>Landed</strong>, and it is the binding-relevant half: the leading-order
 pairwise-vs-exact ratios, proved exactly.</p>
@@ -1741,13 +1741,13 @@ cycle decomposition. That is a real development, and it is formal hygiene rather
 than a binding gap, so it was taken last and left open per the owner's redirect
 to the binding primary goal.</p>
 <p>It stays as the one remaining computational input other than Schur–Weyl.</p>
-<h2>2026-09-03 — cross-reference (session on qou-pdg9)</h2>
-<p>Follow-up "c1 is measured, not derived" is now closed elsewhere: bean <code>qou-pdg9</code>
+<h2>2026-09-03 — cross-reference (session on <a href="../qou-pdg9/">qou-pdg9</a>)</h2>
+<p>Follow-up "c1 is measured, not derived" is now closed elsewhere: bean <a href="../qou-pdg9/"><code>qou-pdg9</code></a>
 derives <code>c1 = 2^{-n} Σ_ℓ w_ℓ 2^{c(σ^{(ℓ)})}</code> (free − atom) by the same Schur–Weyl
 route as the floor, obtains all six values EXACTLY by series arithmetic (no
 Richardson), and finds the closed form
 <code>c1(Z,N) = (21Z+16N)(2^{-A-1} − 2^{-2A}) − 4(I_pp − I_nn)2^{-2A}</code>. Lean:
-<code>QOU/MassTheory/LeadingOrderTraceCoefficient.lean</code>. Follow-up (5) here — the
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/LeadingOrderTraceCoefficient.lean"><code>QOU/MassTheory/LeadingOrderTraceCoefficient.lean</code></a>. Follow-up (5) here — the
 permutation-half formalisation (orbit count under a deleted transposition) —
 is still open and is now needed for BOTH c0 and c1.</p>
 <h2>Classical-floor closed form: one mechanism tested and REFUTED (2026-09-03)</h2>
@@ -1835,16 +1835,16 @@ form, the derivation and the 22.46% / 4.88% shares. Not re-opening it here;
 recording that the follow-up list is one item staler than it looks, which is
 part of why I read the entry as uncorrected.</p>
 <h3>2. The closed form was not open — it was DERIVED, three days earlier</h3>
-<p><code>computations/probes/classical_floor_derivation_probe.py</code> (2026-08-31, 5
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/classical_floor_derivation_probe.py"><code>computations/probes/classical_floor_derivation_probe.py</code></a> (2026-08-31, 5
 assertions, all passing — I re-ran it) derives <code>c0(A) = 2^-A - 2^(1-2A)</code> from
 Schur-Weyl at <code>q = 1</code> plus the cycle count, verified <code>A = 2..20</code>, i.e. well
-past where the trace itself is computable. <code>QOU/MassTheory/ClassicalTraceFloor.lean</code>
+past where the trace itself is computable. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean"><code>QOU/MassTheory/ClassicalTraceFloor.lean</code></a>
 is sorry-free. <code>derivation_chain.E_0_CONVENTIONS["B_q_value_absorbed"]</code> already
 carries the correction, the same closed form, and the same 22.46% / 4.88%
 classical shares.</p>
 <p>My probe's docstring asserted "no closed form was identified". That is the
 failure the corpus-grep checklist exists to prevent, and I skipped it: the
-result was in <code>computations/probes/</code> under an obvious name, in a Lean file, and
+result was in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a> under an obvious name, in a Lean file, and
 in the very <code>derivation_chain.py</code> entry I was about to "correct".</p>
 <p>Its one apparently-new content — the per-leg split <code>tr_M(W_free)(q->1) = z^A</code>,
 <code>tr_M(W_atom)(q->1) = z^(2A-1)</code> with <code>z_D(1) = 1/2</code> — is the derivation probe's
@@ -1864,9 +1864,9 @@ was going to remove ("carries the ℏ_q^2 scaling") is superseded-text retained
 above its own correction, which is this corpus's house style, not a defect.</p>
 <h2>2026-09-06 — the floor in closed form: interface PARITY, not topology per se</h2>
 <p>Two probes, exact <code>Fraction</code>/integer arithmetic, no q evaluated anywhere:
-<code>computations/probes/classical_floor_is_markov_cycle_count_probe.py</code> and
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/classical_floor_is_markov_cycle_count_probe.py"><code>computations/probes/classical_floor_is_markov_cycle_count_probe.py</code></a> and
 <code>classical_floor_is_interface_parity_probe.py</code>. Audit:
-<code>docs/audits/2026-09-06-the-classical-floor-is-interface-parity.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-the-classical-floor-is-interface-parity.md"><code>docs/audits/2026-09-06-the-classical-floor-is-interface-parity.md</code></a>.</p>
 <p><strong>The floor is</strong> <code>floor(A, O) = 2^(-A)·(1 - 2^(-O))</code>, with <code>O</code> = number of inter-nucleon
 interfaces of ODD crossing multiplicity. Canonical <code>m = 1</code> gives <code>O = A-1</code>, hence
 <code>floor(A) = 2^(-A) - 2^(1-2A) = (2^(A-1) - 1)/2^(2A-1)</code> — <code>1/8</code> at A=2 and <code>7/128</code> at A=4,
@@ -1885,7 +1885,7 @@ Measured: <code>m_pn = 3</code> reproduces <code>m_pn = 1</code> exactly; <code>
 strict_averaged}, at A = 2,3,4,6, and under both at once. Those move absolute traces by
 3.785x–14.325x. So the floor is <strong>NOT</strong> the source of the 5.35x E_0 disagreement this bean
 catalogues between <code>binding_canonical</code> and <code>derive_binding_chain_cooperative</code>; that ratio is
-a scale choice (<code>qou-59j5</code>), a separate defect. This NARROWS the bean, it does not resolve it.</li>
+a scale choice (<a href="../qou-59j5/"><code>qou-59j5</code></a>), a separate defect. This NARROWS the bean, it does not resolve it.</li>
 <li><strong>floor(A=1) = 0 exactly</strong> — no interface, so O = 0. The h_q^0 contamination is created by
 binding; it is not carried by the nucleon.</li>
 <li><strong>All-even multiplicities give <code>floor == 0</code> at every A — and that is a DIAGNOSTIC, NOT A
@@ -1902,17 +1902,17 @@ h_q^0 not h_q^2; the part above it is h_q^1), and the convention collision is un
 <p><strong>Falsifiable:</strong> T/3He 3/32, 6Li 31/2048, 7Li 63/8192, 12C 2047/8388608 were never swept. One
 h_q sweep returning a different rational refutes the closed form.</p>
 <h3>CORRECTION, same day — the derivation above was ALREADY ON MAIN</h3>
-<p><code>computations/probes/classical_floor_derivation_probe.py</code> + <code>QOU/MassTheory/ClassicalTraceFloor.lean</code>
-(sorry-free), commit <code>7d15b2abbc</code> 2026-09-04, already derive the floor by Schur-Weyl, already
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/classical_floor_derivation_probe.py"><code>computations/probes/classical_floor_derivation_probe.py</code></a> + <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean"><code>QOU/MassTheory/ClassicalTraceFloor.lean</code></a>
+(sorry-free), commit <a href="https://github.com/litlfred/qou/commit/7d15b2abbc"><code>7d15b2abbc</code></a> 2026-09-04, already derive the floor by Schur-Weyl, already
 establish <code>c(sigma_free) = 2A</code> / <code>c(sigma_atom) = A+1</code> for A = 2..20, and already state
 <code>c0(A) = 2^(-A) - 2^(1-2A)</code>. So does the '⚠ CORRECTED 2026-08-31' note inside
 <code>derivation_chain.E_0_CONVENTIONS['B_q_value_absorbed']</code>, which cites both by name.</p>
 <p>The entry above claims the Schur-Weyl derivation and the cycle law as findings of this session.
-<strong>They are not.</strong> <code>classical_floor_is_markov_cycle_count_probe.py</code> (PR #6879, commit 1)
+<strong>They are not.</strong> <code>classical_floor_is_markov_cycle_count_probe.py</code> (<a href="https://github.com/litlfred/qou/pull/6879">PR #6879</a>, commit 1)
 re-derived them without finding the prior work — a corpus-grep failure; one grep for
 <code>classical_floor</code> returns both artifacts. It survives only as an INDEPENDENT CONFIRMATION by a
 different route (convention D's row cap <code>y_lambda = [n-2k+1]_q/[2]_q^n</code> vs the prior
-<code>y_lambda = s_lambda(1,Q)/(1+Q)^n</code>, Q = q^2, bean <code>qou-ssz6</code>) and is labelled that way in its
+<code>y_lambda = s_lambda(1,Q)/(1+Q)^n</code>, Q = q^2, bean <a href="../qou-ssz6/"><code>qou-ssz6</code></a>) and is labelled that way in its
 docstring, the audit and the PR body.</p>
 <p><strong>What survives as new:</strong> the interface-multiplicity generalisation <code>floor = 2^(-A)(1 - 2^(-O))</code>,
 the m-parity law, the convention invariance, and <code>floor(A=1) = 0</code>. Grep-verified: zero
@@ -1931,31 +1931,31 @@ intra_order (measured). On the canonical word the deuteron binding observable is
 q-INDEPENDENT topological term. This does not weaken the bean's complaint; it is the same
 complaint, roughly four times larger. The 4.88 % figure for 4He is stale for the same reason
 and is not recomputed here (H_12 trace, slow).</p>
-<p>Same cause has reopened <code>qou-pdg9</code> (its six c1 are also the grouped word's). Probe:
-<code>computations/probes/c1_is_stale_on_the_reordered_atom_word_probe.py</code>; audit:
-<code>docs/audits/2026-09-06-c1-is-stale-on-the-reordered-atom-word.md</code>.</p>
+<p>Same cause has reopened <a href="../qou-pdg9/"><code>qou-pdg9</code></a> (its six c1 are also the grouped word's). Probe:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/c1_is_stale_on_the_reordered_atom_word_probe.py"><code>computations/probes/c1_is_stale_on_the_reordered_atom_word_probe.py</code></a>; audit:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-06-c1-is-stale-on-the-reordered-atom-word.md"><code>docs/audits/2026-09-06-c1-is-stale-on-the-reordered-atom-word.md</code></a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <hr>
-<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — PR #8154)</h2>
+<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8154">PR #8154</a>)</h2>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
-<li><strong>New sorry-free Lean 4 module <code>folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloorParity.lean</code>:</strong>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<a href="https://github.com/litlfred/qou/commit/ffb527fcd5e3aac0c7b00570fecb3e6dded50749"><code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code></a>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
+<li><strong>New sorry-free Lean 4 module <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloorParity.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloorParity.lean</code></a>:</strong>
 <ul>
 <li>Formalises the general interface-parity classical trace floor $c_0(A, O) = 2^{-A}(1 - 2^{-O})$ via its cleared dyadic numerators <code>clearedFloorNumerator A O = 2^(2*A) - 2^(2*A - O)</code> and <code>reducedFloorNumerator O = 2^O - 1</code>.</li>
 <li>Proves <code>clearedFloorNumerator_factor</code> ($2^{2A} - 2^{2A-O} = 2^{2A-O}(2^O - 1)$ for $O \le 2A$), <code>reducedFloorNumerator_eq_zero_iff : reducedFloorNumerator O = 0 ↔ O = 0</code> (<strong>the classical trace floor vanishes if and only if all $A-1$ inter-nucleon interfaces have even crossing multiplicity</strong>), <code>reducedFloorNumerator_strictMono</code> ($O_1 &#x3C; O_2 \implies 2^{O_1} - 1 &#x3C; 2^{O_2} - 1$), and <code>canonicalOddInterfaces_eq</code> (recovering $0, 1, 3, 7, 15, 31$ at $A = 1..6$).</li>
 </ul>
 </li>
-<li><strong>Updated <code>folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean</code> &#x26; <code>computations/derivation_chain.py</code>:</strong>
+<li><strong>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/derivation_chain.py"><code>computations/derivation_chain.py</code></a>:</strong>
 <ul>
 <li>Documented the canonical Borromean classical floor shares <strong>85.01%</strong> for D ($0.125 / 0.14704668$) and <strong>9.61%</strong> for ${}^4\mathrm{He}$ ($0.4375 / 4.55297954$) alongside the historical grouped-word shares (22.46% / 4.88%), and wired both <code>QOU.MassTheory.ClassicalTraceFloor</code> and <code>QOU.MassTheory.ClassicalTraceFloorParity</code> into <code>QOU.lean</code>.</li>
 </ul>
 </li>
-<li><strong>Verified in <code>computations/probes/low_isotope_binding_substrate_probe.py</code> (<code>low-isotope-binding-substrate-probe.witness.json</code>):</strong> assertions <code>qou_zrx2_interface_parity_formula_A2_to_6</code>, <code>qou_zrx2_deuteron_borromean_floor_share_gt_85pct</code>, and <code>qou_zrx2_deuteron_grouped_floor_share_22_46pct</code> all PASS at 50-dps <code>mpmath</code>.</li>
+<li><strong>Verified in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/low_isotope_binding_substrate_probe.py"><code>computations/probes/low_isotope_binding_substrate_probe.py</code></a> (<code>low-isotope-binding-substrate-probe.witness.json</code>):</strong> assertions <code>qou_zrx2_interface_parity_formula_A2_to_6</code>, <code>qou_zrx2_deuteron_borromean_floor_share_gt_85pct</code>, and <code>qou_zrx2_deuteron_grouped_floor_share_22_46pct</code> all PASS at 50-dps <code>mpmath</code>.</li>
 </ul>
 <p>Follow-up (5) cycle-merge parity &#x26; 80-dps shares proved at 891eef314f7 / 90b9a30e666.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): QOU/MassTheory/ClassicalTraceFloorParity.lean (0 sorry) and classical-floor-and-rstar-d-band-80dps.witness.json (allPassed: true) landed in PR #9269 (7394efad773, fdf96e2c9f8).</p>
+<p>Verified on origin/main (acb646cc6fe): QOU/MassTheory/ClassicalTraceFloorParity.lean (0 sorry) and classical-floor-and-rstar-d-band-80dps.witness.json (allPassed: true) landed in <a href="https://github.com/litlfred/qou/pull/9269">PR #9269</a> (7394efad773, fdf96e2c9f8).</p>
 
 
 </section>

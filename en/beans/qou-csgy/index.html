@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <a href="../qou-k4oq/"><code>qou-k4oq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <code>qou-k4oq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-k4oq/">Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</a> <a href="../qou-k4oq/"><code>qou-k4oq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-30T13:50:38Z">2026-08-30 13:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while merging #6158, and <strong>#6158 is what made it five</strong> — I added the second convention, so
+<p>Found while merging <a href="https://github.com/litlfred/qou/issues/6158">#6158</a>, and <strong><a href="https://github.com/litlfred/qou/issues/6158">#6158</a> is what made it five</strong> — I added the second convention, so
 this is a defect I contributed to rather than one I merely noticed.</p>
 <h2>The measurement</h2>
 <p><code>grep -rn -E '^\s*(class|structure|def|abbrev|noncomputable def)\s+HeckeAlgebra\b' --include=*.lean</code>
-over <code>folio/quantum-observable-universe/lean/</code>:</p>
+over <a href="https://github.com/litlfred/qou/tree/HEAD/folio/quantum-observable-universe/lean"><code>folio/quantum-observable-universe/lean/</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1270,13 +1270,13 @@ over <code>folio/quantum-observable-universe/lean/</code>:</p>
 <h2>What is NOT wrong — establish this before anyone "fixes" it</h2>
 <ul>
 <li><strong>The fully-qualified names are all distinct.</strong> There is no duplicate-FQN, so the guard being
-built on #6191 is unaffected and neither branch has anything to repair.</li>
+built on <a href="https://github.com/litlfred/qou/issues/6191">#6191</a> is unaffected and neither branch has anything to repair.</li>
 <li><strong>Neither convention is an error.</strong> AGENTS.md §7a makes <code>σ² = (q − q⁻¹)σ + 1</code> the corpus
 Hecke–skein convention; <code>QOU.MathlibExt.IwahoriHecke</code> deliberately uses <strong>Iwahori's</strong> <code>T</code>-form
 <code>(T − Q)(T + 1) = 0</code>, which is why its generators are named <code>T</code> and not <code>σ</code>. The two match at
 <code>Q = q²</code>, <code>σ = q⁻¹T</code> — no <code>√q</code>, no base extension.</li>
 <li><strong><code>QOU.Hecke.IwahoriHecke</code> is in the T-convention too</strong> (<code>σ_i² = (q−1)σ_i + q</code>, its own docstring
-writes it as <code>(σ_i − q)(σ_i + 1) = 0</code>), which is exactly why #6158's
+writes it as <code>(σ_i − q)(σ_i + 1) = 0</code>), which is exactly why <a href="https://github.com/litlfred/qou/issues/6158">#6158</a>'s
 <code>algEquiv : IwahoriHeckeOfSn K q (n+1) ≃ₐ[K] QOU.Hecke.IwahoriHecke K q n</code> holds <strong>at the same
 <code>q</code> with no rescaling</strong>. So the two spellings are not evenly split: four of the five sites and
 both <code>RingQuot</code> presentations sit on one side, and the <code>QOU.Hecke.HeckeAlgebra</code> <em>class</em> is the
@@ -1289,15 +1289,15 @@ records at length — the same name spanning two conventions, accreting declarat
 convention question underneath is being settled, and a grep that cannot separate them. That one was
 found only after a rename created a case-differing twin (<code>markovZC</code> / <code>markovZc</code>) meaning opposite
 things.</p>
-<p>The concrete near-miss: #6165's <code>TwFullRank.lean</code> and <code>FullRank.lean</code> both say <em>"it does not supply
+<p>The concrete near-miss: <a href="https://github.com/litlfred/qou/issues/6165">#6165</a>'s <code>TwFullRank.lean</code> and <code>FullRank.lean</code> both say <em>"it does not supply
 a <code>HeckeAlgebra</code> instance for <code>IwahoriHecke</code>: this class's quadratic field is <code>σ² = (q − q⁻¹)σ + 1</code>
 while <code>IwahoriHecke</code>'s is <code>σ² = (q−1)σ + q</code>, so the two are related by a rescaling of <code>q</code>"</em>. That is
 <strong>true of the class they mean</strong> and reads as a statement about "the Hecke algebra" in general — under
-which reading #6158's <code>algEquiv</code> would look like a contradiction, since it relates two of these
+which reading <a href="https://github.com/litlfred/qou/issues/6158">#6158</a>'s <code>algEquiv</code> would look like a contradiction, since it relates two of these
 objects with no rescaling at all. Nothing is actually inconsistent; the sentence is just
-under-qualified because the name is. Raised on #6165 (comment 5469054149).</p>
-<h2>Proposed disposition — NOT started, and deliberately not done in #6158</h2>
-<p>Doing this inside #6158 would be widening: it touches four files owned by other arcs. Options, in
+under-qualified because the name is. Raised on <a href="https://github.com/litlfred/qou/issues/6165">#6165</a> (comment 5469054149).</p>
+<h2>Proposed disposition — NOT started, and deliberately not done in <a href="https://github.com/litlfred/qou/issues/6158">#6158</a></h2>
+<p>Doing this inside <a href="https://github.com/litlfred/qou/issues/6158">#6158</a> would be widening: it touches four files owned by other arcs. Options, in
 what I judge to be preference order:</p>
 <ol>
 <li><strong>Qualify at the citation sites</strong> (cheapest, ~0 risk): wherever prose or a docstring says
@@ -1316,10 +1316,10 @@ paid it.</li>
 touching those files. The declarations are correct; it is the prose that is ambiguous, and prose is
 where the near-miss actually happened.</p>
 <ul>
-<li>Round 75 (<code>lane-e667</code>): Formalized <code>qou-sh62</code>, <code>qou-ss88</code>, <code>qou-t1kv</code>, <code>qou-csgy</code>, <code>qou-fq1i</code> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code> -> <code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <code>litlfred/qou#8402</code> (<code>status: in-progress</code>).</li>
+<li>Round 75 (<code>lane-e667</code>): Formalized <a href="../qou-sh62/"><code>qou-sh62</code></a>, <a href="../qou-ss88/"><code>qou-ss88</code></a>, <a href="../qou-t1kv/"><code>qou-t1kv</code></a>, <a href="./"><code>qou-csgy</code></a>, <a href="../qou-fq1i/"><code>qou-fq1i</code></a> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6"><code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code></a> -> <a href="https://github.com/litlfred/qou/commit/6d8ea219d4427f09f7950c85f1a067b42a3dd728"><code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code></a>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <a href="https://github.com/litlfred/qou/issues/8402"><code>litlfred/qou#8402</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8402">#8402</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

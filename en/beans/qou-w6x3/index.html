@@ -1215,17 +1215,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>ANSWERED 2026-09-12 (branch claude/binding-word-3a-reembedding-2026-09-12, PR #7202)</h2>
-<p><strong>NO for A >= 3, YES for A = 2 — and the obstruction is NOT the one #7173
-named.</strong> #7173 diagnosed the binding words' non-locality as the fixed-H_k
+<h2>ANSWERED 2026-09-12 (branch claude/binding-word-3a-reembedding-2026-09-12, <a href="https://github.com/litlfred/qou/pull/7202">PR #7202</a>)</h2>
+<p><strong>NO for A >= 3, YES for A = 2 — and the obstruction is NOT the one <a href="https://github.com/litlfred/qou/issues/7173">#7173</a>
+named.</strong> <a href="https://github.com/litlfred/qou/issues/7173">#7173</a> diagnosed the binding words' non-locality as the fixed-H_k
 embedding (generator index cycling <code>g mod (k-1)</code>). Measured, that is not what
 decides option 2. The decider is the <strong>coupling graph</strong>, which re-embedding
 does not touch.</p>
-<p>Probe <code>computations/probes/binding_word_3A_reembedding_probe.py</code> (18/18, 47 s,
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/binding_word_3A_reembedding_probe.py"><code>computations/probes/binding_word_3A_reembedding_probe.py</code></a> (18/18, 47 s,
 mpmath 70 dps, proton pin as string, no float64). Lean
 <code>QOU/Hecke/ContiguousCouplingGraph.lean</code> (7 decls, sorry-free, <code>#print axioms</code>
 = exactly [propext, Classical.choice, Quot.sound]). Audit
-<code>docs/audits/2026-09-12-binding-word-3A-reembedding.md</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-binding-word-3A-reembedding.md"><code>docs/audits/2026-09-12-binding-word-3A-reembedding.md</code></a>.</p>
 <p><strong>The structures, instrumented from the producers.</strong> <code>_step_chain_generic</code>
 appends one inter-nucleon letter PER PREVIOUS NUCLEON, so <code>C(A,2)</code> in total —
 the <strong>complete graph K_A</strong>. <code>atom_braid_word_3A</code> bonds only consecutive
@@ -1275,13 +1275,13 @@ substitute inside any word. Equal characters of single generators would not have
 sufficed. An earlier draft of the audit conflated the two sites; corrected.</p>
 <p><strong>Also recorded as NOT established:</strong> an attempted direct counterexample in H_4
 (chi^(3,1)(s1 s2) vs chi^(3,1)(s3 s2)) is not one — those are equal by the w_0
-conjugation <code>s_i -> s_{n-i}</code> that qou-hxz4 already recorded as a genuine trace
+conjugation <code>s_i -> s_{n-i}</code> that <a href="../qou-hxz4/">qou-hxz4</a> already recorded as a genuine trace
 identity, and the residual seen was ~1e-70, the floor of the arithmetic. The
 refutation rests on the A=2 H_6 measurement alone, where the moves are O(1).</p>
 <p><strong>Nothing wired, no recorded number moves, no route adopted.</strong> The A=2
 comparison is reported, not acted on: choosing an embedding by the number it
 produces is selection against the target.</p>
-<p><strong>Residual owner decision</strong> (framed, not enacted) — see qou-8274.</p>
+<p><strong>Residual owner decision</strong> (framed, not enacted) — see <a href="../qou-8274/">qou-8274</a>.</p>
 <p><strong>Timing caveat (re-run 2026-09-12, same tree).</strong> The A=3 ratio is wall-clock
 and varies: two runs gave 0.349/41.311 s (118x) and 0.335/41.685 s (124x).
 Every mathematical assertion in the witness is byte-identical between them;

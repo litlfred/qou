@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-02T21:49:25Z">2026-09-02 21:49 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:08:25Z">2026-11-29 10:08 UTC</time></td></tr>
     </tbody></table>
@@ -1235,7 +1235,7 @@ quantum-observable-universe, unital-groebner-bases, visualizer) — name one exp
 downstream of a conjecture is a propagation violation, and whether a conditional-class block
 carries its banner. In a folio with more than one paper they cannot run at all, so those
 verdicts are silently unavailable rather than green.</p>
-<p>Found while adopting Route A on <code>wsxl</code> (PR #6363), where a block moves
+<p>Found while adopting Route A on <a href="../wsxl/"><code>wsxl</code></a> (<a href="https://github.com/litlfred/qou/pull/6363">PR #6363</a>), where a block moves
 <code>conjecture</code> → <code>proposition</code> and another drops its conditional banner — precisely the change
 these two audits exist to check. Both had to be reported as UNKNOWN.</p>
 <h2>Neither takes a paper argument</h2>
@@ -1247,7 +1247,7 @@ into the <code>requirePaper()</code> calls. The error message already knows the 
 plumbing is one argument deep.</p>
 <h2>Scope</h2>
 <p>NOT fixable in qou: the code is in the platform repo, reachable here only through the
-<code>folio-assistant/</code> symlink that <code>scripts/setup-folio-assistant.sh</code> creates. Recorded so the
+<code>folio-assistant/</code> symlink that <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/setup-folio-assistant.sh"><code>scripts/setup-folio-assistant.sh</code></a> creates. Recorded so the
 verdicts are known-missing rather than assumed-clean.</p>
 <h2>NARROWED 2026-09-02 — the criteria DO run; only the two standalone scripts do not</h2>
 <p>My original framing said the verdicts of these two audits are unavailable. <strong>That over-stated
@@ -1259,11 +1259,11 @@ proof-no-conj-propagation-violation   pass   (qa-checkers-extended.ts)
 <p>So the §3b epistemic-status axis IS checked and green. What is genuinely unavailable is only the
 two <strong>standalone, witness-emitting</strong> scripts — <code>conjectural-propagation-audit.ts</code> and
 <code>conditional-class-banner-audit.ts</code> — which produce corpus-wide audit witnesses
-(<code>docs/audits/2026-05-01-p3-1-conjectural-propagation.witness.json</code> and its banner twin) rather
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-01-p3-1-conjectural-propagation.witness.json"><code>docs/audits/2026-05-01-p3-1-conjectural-propagation.witness.json</code></a> and its banner twin) rather
 than per-block sidecar entries. Those witnesses cannot be regenerated from a multi-paper folio.</p>
 <p>The bug and its one-argument fix are unchanged. Only the impact claim shrinks: it costs the
 corpus-wide witnesses, not the per-block verdicts.</p>
-<p>In-progress in Round 98 PR litlfred/qou#8442.</p>
+<p>In-progress in Round 98 PR <a href="https://github.com/litlfred/qou/issues/8442">litlfred/qou#8442</a>.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): Both scripts now take --paper: folio-assistant-sci/pipeline/conjectural-propagation-audit.ts:44-59 (requirePaper(_paperArg)) and conditional-class-banner-audit.ts:45-46.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>

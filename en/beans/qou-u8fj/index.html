@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>scrapped</td></tr>
       <tr><th scope="row">Type</th><td>epic</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T15:55:00Z">2026-07-24 15:55 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T17:23:42Z">2026-11-28 17:23 UTC</time></td></tr>
     </tbody></table>
@@ -1234,8 +1234,8 @@ flip-detector CI; cmiy provenance stamping; ~15 PR merges.</li>
 <li><strong>qlift / NT-strong-AJ / quantum-torus</strong> ~50 — gauge gap C1 vs GGM (5 routes, all (a)/(b)
 refuted); NT quantum-torus B1/B2/B3 skew-division.</li>
 <li><strong>dilog-archimedean</strong> ~35 — Clausen Cl₂ sorry-free; Li₂ reflection/duplication/special values
-sorry-free + wired; only Part-A Riemann-sum brick (#4106) WIP.</li>
-<li><strong>deltalambda closure (qou-x631)</strong> ~30 — sign = jet-order valuation (derived); single-trace
+sorry-free + wired; only Part-A Riemann-sum brick (<a href="https://github.com/litlfred/qou/issues/4106">#4106</a>) WIP.</li>
+<li><strong>deltalambda closure (<a href="../qou-x631/">qou-x631</a>)</strong> ~30 — sign = jet-order valuation (derived); single-trace
 magnitude = dim(λ); cumulant→MeV = cluster expansion.</li>
 <li><strong>α_EM per-loop / B2 lift</strong> ~28 — see verdict below.</li>
 <li><strong>q-D-module (QDM) + argument-principle</strong> ~25 — QDM-1/2 symbol calc sorry-free;
@@ -1253,7 +1253,7 @@ to a <strong>single named identification</strong>. Evidence (do NOT record as cl
 (<code>W=Wbar=complexify M</code>, tautological); <code>LoopWeightIsHodgeGram</code> left as a named OPEN <code>Prop</code>.</li>
 <li><code>LiftFromReality.lean</code>: reduces the whole wall to ONE premise — <em>the α_EM loop weight operator
 on H¹(Bring) is real self-adjoint, H^{1,0}-block = τ-image of the canonical Markov channel weight.</em></li>
-<li><code>TauFunctorReduction.lean</code> (qou-gym0): REDUCTION SCAFFOLD, "τ is NOT constructed"; threads
+<li><code>TauFunctorReduction.lean</code> (<a href="../qou-gym0/">qou-gym0</a>): REDUCTION SCAFFOLD, "τ is NOT constructed"; threads
 <code>[MarkovTrace]</code> + <code>[TauRhoHodgeLift]</code>, 3 honestly-open F-law sorries.</li>
 <li>Owner ruling (alpha-em.md tail): <strong>R2 is NOT lean/derived-proved.</strong></li>
 </ul>
@@ -1265,34 +1265,34 @@ LiftFromReality reality-realization premise). Discharging it legitimately instan
 <ol>
 <li><strong>α_EM B2 single identification</strong> "loop weight = Hodge Gram" — the τ-identification of the
 categorical Markov weight with a Laplacian-derived weight. (owner: B2 sibling cluster;
-PRs #4086 ρ-naturality, #4080 R2-core, #4064 polarization.)</li>
-<li><strong>deltalambda ≥4-body per-pair bond magnitude scalar</strong> (qou-x631) — the whole Δ_λ wall reduced
-to this ONE value; locality/sign/ceiling derived, value is the gate. Hand-off: consume #3802
-LP-dual per-block weights + #3875 bar-parity symmetrization → build <code>w_triple</code> vs {6.44,7.84,2.26}.
+<a href="https://github.com/litlfred/qou/pull/4086">PRs #4086</a> ρ-naturality, <a href="https://github.com/litlfred/qou/issues/4080">#4080</a> R2-core, <a href="https://github.com/litlfred/qou/issues/4064">#4064</a> polarization.)</li>
+<li><strong>deltalambda ≥4-body per-pair bond magnitude scalar</strong> (<a href="../qou-x631/">qou-x631</a>) — the whole Δ_λ wall reduced
+to this ONE value; locality/sign/ceiling derived, value is the gate. Hand-off: consume <a href="https://github.com/litlfred/qou/issues/3802">#3802</a>
+LP-dual per-block weights + <a href="https://github.com/litlfred/qou/issues/3875">#3875</a> bar-parity symmetrization → build <code>w_triple</code> vs {6.44,7.84,2.26}.
 Needs Clarabel + Hecke wheel (not a sandbox job).</li>
 <li><strong>argument_principle / entire_zero_count</strong> — <code>residue_logDeriv_eq_order</code> sorry-free; remaining
-theorem needs a residue-sum engine (scope Mathlib <code>Complex</code> residue infra vs new brick). (#4140.)</li>
+theorem needs a residue-sum engine (scope Mathlib <code>Complex</code> residue infra vs new brick). (<a href="https://github.com/litlfred/qou/issues/4140">#4140</a>.)</li>
 <li><strong>qbeta φ_odd sharpening</strong> — 2c-2 wall-crossing OBSTRUCTED at the substrate bar-pair
 (cond 4.9e17); target = fibre-level bar-odd Habiro resummation class (Im(q) fibre banner).</li>
 </ol>
 <p>Mechanical (tractable, mostly owned):
-5. <strong>dilog Part-A brick 3 (#4106)</strong> — last Riemann-sum convergence brick; closes
+5. <strong>dilog Part-A brick 3 (<a href="https://github.com/litlfred/qou/issues/4106">#4106</a>)</strong> — last Riemann-sum convergence brick; closes
 conj:dilogarithm-archimedean-limit.
-6. <strong>Ocneanu cyclicity bricks (#4126 / #4110)</strong> — general-n MarkovTrace instance gap that
+6. <strong>Ocneanu cyclicity bricks (<a href="https://github.com/litlfred/qou/issues/4126">#4126</a> / <a href="https://github.com/litlfred/qou/issues/4110">#4110</a>)</strong> — general-n MarkovTrace instance gap that
 TauFunctorReduction threads as hypothesis; unblocks F3.
-7. <strong>Open-PR triage (#4026 started)</strong> — ~40 open PRs; several sorry-free merge-ready (#4086, #4079,
-#4049, #3852). Rebase-merge the ready ones; ~12 stale <code>claude/alpha-em-perloop-*-2026-07-18</code>
+7. <strong>Open-PR triage (<a href="https://github.com/litlfred/qou/issues/4026">#4026</a> started)</strong> — ~40 open PRs; several sorry-free merge-ready (<a href="https://github.com/litlfred/qou/issues/4086">#4086</a>, <a href="https://github.com/litlfred/qou/issues/4079">#4079</a>,
+<a href="https://github.com/litlfred/qou/issues/4049">#4049</a>, <a href="https://github.com/litlfred/qou/issues/3852">#3852</a>). Rebase-merge the ready ones; ~12 stale <code>claude/alpha-em-perloop-*-2026-07-18</code>
 probe branches (mostly no PR) are historical — do NOT delete (owner directive), just ignore.
 8. <strong>Env-verify backlog</strong> — several Lean files hand-audited only (sandbox cache 403). Seed
 <code>lake-cache/qou-*</code> oleans / use CI to machine-verify before treating as green.
-9. <strong>[lower] keystone genus-4 q-holomorphic determinant (#4064)</strong> — polarization got 8.226; the
+9. <strong>[lower] keystone genus-4 q-holomorphic determinant (<a href="https://github.com/litlfred/qou/issues/4064">#4064</a>)</strong> — polarization got 8.226; the
 q-holomorphic determinant is the flagged next step.</p>
 <h2>Honesty flags (STRICT)</h2>
 <ul>
 <li>B2 lift is <strong>advanced-but-open</strong>, never "closed" — the only new <code>instance</code> (HodgeGramLift:73) is a
 labeled NON-CLOSING reduction.</li>
 <li>R2 is NOT lean-proved (owner ruling).</li>
-<li>Do not spawn beans that duplicate active-sibling epics (deltalambda qou-x631, qbeta-g3, dilog,
+<li>Do not spawn beans that duplicate active-sibling epics (deltalambda <a href="../qou-x631/">qou-x631</a>, qbeta-g3, dilog,
 B2 cluster) — coordinate, don't compete.</li>
 </ul>
 <p>Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)</p>

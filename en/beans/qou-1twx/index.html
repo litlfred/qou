@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <code>qou-mub3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T23:35:32Z">2026-08-08 23:35 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T16:29:02Z">2026-11-24 16:29 UTC</time></td></tr>
     </tbody></table>
@@ -1230,10 +1230,10 @@ Use here: The published tau_Bring / j(E) input used by BringEllipticFactor.lean 
 Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
 <p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-24 — Resolved in PR #9371 (issue #9370)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8475">#8475</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-24 — Resolved in <a href="https://github.com/litlfred/qou/pull/9371">PR #9371</a> (<a href="https://github.com/litlfred/qou/issues/9370">issue #9370</a>)</h2>
 <ul>
-<li>Upgraded <code>computations/alpha_em_b2_bring_period_matrix_probe.py</code> to <code>mp.mp.dps = 80</code> (zero <code>float64</code>, dynamic sibling read via <code>record_upstream</code> from <code>alpha-em-b2-scalar-c.witness.json</code>) and added the explicit 80-dps cross-check against <code>[braden-disney-hogg-2022]</code> (<code>library/arxiv-2208.13692v1/2208.13692v1.pdf</code>).</li>
+<li>Upgraded <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha_em_b2_bring_period_matrix_probe.py"><code>computations/alpha_em_b2_bring_period_matrix_probe.py</code></a> to <code>mp.mp.dps = 80</code> (zero <code>float64</code>, dynamic sibling read via <code>record_upstream</code> from <code>alpha-em-b2-scalar-c.witness.json</code>) and added the explicit 80-dps cross-check against <code>[braden-disney-hogg-2022]</code> (<code>library/arxiv-2208.13692v1/2208.13692v1.pdf</code>).</li>
 <li>Verified exact rational identity <code>-29^3 * 5 / 2^5 == -121945/32</code>, <code>|j(tau_0) - (-29^3 * 5 / 2^5)| = 1.30e-77</code>, and <code>|j(5*tau_0) - (-25/2)| = 1.35e-79</code> at <code>tau_0 = (tau_E - 3)/5 = -1/2 + 0.186676462462809923...i</code>, matching the printed 6 d.p. <code>-0.5 + 0.186676i</code> within <code>4.62e-7 &#x3C; 5e-7</code> and resolving the earlier reflowed-PDF glyph misread (<code>allPassed: true</code>, <code>7/7</code> assertions pass).</li>
 </ul>
 

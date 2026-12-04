@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T13:42:48Z">2026-08-10 13:42 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:07:53Z">2026-11-29 10:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,11 +1220,11 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Surfaced closing qou-eea0 pass 2 (PR #4929).</p>
+<p>Surfaced closing <a href="../qou-eea0/">qou-eea0</a> pass 2 (<a href="https://github.com/litlfred/qou/pull/4929">PR #4929</a>).</p>
 <p><code>y-lambda-wenzl-bridge-symbolic-witness.json</code> is convention C — its entries
 carry <code>sqrt(q)</code>, <code>q**(3/2)</code>, <code>q**(5/2)</code>, the half-argument variable of
 <code>z = 1/(q^{1/2}+q^{-1/2})</code>. D cannot produce those; D stays inside ℚ(q).</p>
-<p><code>y_lambda_wenzl_bridge._cached_symbolic_agrees</code> (qou-wgta item 3) already
+<p><code>y_lambda_wenzl_bridge._cached_symbolic_agrees</code> (<a href="../qou-wgta/">qou-wgta</a> item 3) already
 guards it — re-checks the cached string against the live numeric y_λ and
 recomputes on disagreement. Its docstring calls that <em>"the right trade until
 the witness is regenerated under D"</em>. That regeneration is this bean.</p>
@@ -1242,7 +1242,7 @@ the JSON and <code>sp.sympify</code> the strings themselves, so the gate never r
 <tr>
 <td><code>y_lambda_at_q0_cache.py</code></td>
 <td>117</td>
-<td><strong>FIXED</strong> in #4929 — now takes the number from <code>y_lambda_wenzl_bridge_numeric</code></td>
+<td><strong>FIXED</strong> in <a href="https://github.com/litlfred/qou/issues/4929">#4929</a> — now takes the number from <code>y_lambda_wenzl_bridge_numeric</code></td>
 </tr>
 <tr>
 <td><code>delta_lambda_empirical_tabulation.py</code></td>
@@ -1250,7 +1250,7 @@ the JSON and <code>sp.sympify</code> the strings themselves, so the gate never r
 <td>open — needs <em>symbolic</em>, so the numeric route does not substitute</td>
 </tr>
 <tr>
-<td><code>phase5/phase1c_proton_h3_symbolic_decomposition.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase5/phase1c_proton_h3_symbolic_decomposition.py"><code>phase5/phase1c_proton_h3_symbolic_decomposition.py</code></a></td>
 <td>155</td>
 <td>open — same</td>
 </tr>
@@ -1261,7 +1261,7 @@ the JSON and <code>sp.sympify</code> the strings themselves, so the gate never r
 </tr>
 </tbody>
 </table>
-<p><strong>Why this is not "retire it as history".</strong> qou-eea0 filed this witness under
+<p><strong>Why this is not "retire it as history".</strong> <a href="../qou-eea0/">qou-eea0</a> filed this witness under
 <em>producer in <code>_deprecated/</code> → retire rather than regenerate; history is
 allowed to be convention C provided it says so</em>. It is not history: it is a
 live input to the four above. Retiring it would have left the nuclear layer

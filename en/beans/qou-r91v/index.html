@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <code>qou-m6dn</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-m6dn/">Conjectures: Hecke / KLR / Markov / Wenzl</a> <a href="../qou-m6dn/"><code>qou-m6dn</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-24T16:31:07Z">2026-07-24 16:31 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:40:00Z">2026-11-22 21:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>Phase 4: prove β=2 maximises E_β[C₂] on [2,∞). Kernel (β=3) sharpened to the COMPACT-INTERVAL statement Cov_β(C₂,ln f)≤0 on [2,3] (β=3 inside monotone window [2,4]) = Cov_β(Σc²,Σln h)≥0. Verified 40dps k≤14. CORRECTION/route-elim (Phase 4b): (1) C₂,Σln h NOT dominance-monotone (conjugation-symmetric, U-shaped); (2) FKG ELIMINATED — f not log-supermodular on dominance (fails k=8, λ=(4,2,1,1),μ=(3,3,2)); (3) Chebyshev ELIMINATED — C₂,Σln h only ~77% comonotone; (4) reduction does NOT sidestep dimension — Σln h=ln k!−ln f still ∉A, only LOWERS the dimension power (f³→ln f covariance). Open: Cov_β(C₂,ln f)≤0 on [2,3] still needs a genuine argument. Audits: 2026-07-24-covariance-kernel-interval-fkg-reframing.md</p>
 <hr>
-<h2>2026-09-07 (<code>qou-igjo</code>, merged #7046): a FOURTH elimination for the open item</h2>
+<h2>2026-09-07 (<a href="../qou-igjo/"><code>qou-igjo</code></a>, merged <a href="https://github.com/litlfred/qou/issues/7046">#7046</a>): a FOURTH elimination for the open item</h2>
 <p>This bean's open item is <em>"Cov_β(C₂, ln f) ≤ 0 on [2,3] still needs a genuine
-argument"</em>, and <code>qou-4hq0</code> names the missing tool as a <strong>non-shifted-symmetric
+argument"</em>, and <a href="../qou-4hq0/"><code>qou-4hq0</code></a> names the missing tool as a <strong>non-shifted-symmetric
 dimension-functional (ln-dim) expansion</strong>. The most natural candidate for that
 tool is to expand <code>ln f</code> in the Kerov modes <code>Σ_p</code> — they are exactly
 uncorrelated under Plancherel with <code>Var_P(Σ_p) = p(k)_p</code>, so they are an
@@ -1272,20 +1272,20 @@ quoted with its range, not a theorem).</p>
 p. Decided on integers, 0 violations over 4 ≤ k ≤ 12. Not subsumed by column
 orthogonality, which needs <em>both</em> arguments to be characters.</li>
 <li><code>ĉ_3</code> <strong>is</strong> <code>g'(0)</code>, and it is <strong>not</strong> monotone and <strong>crosses</strong> −1/4
-(−0.250311 at k=52, −0.250614 at k=56). <code>qou-f4ye</code>'s "monotone from below" was
+(−0.250311 at k=52, −0.250614 at k=56). <a href="../qou-f4ye/"><code>qou-f4ye</code></a>'s "monotone from below" was
 a coarse-grid artifact; corrected there.</li>
 </ul>
 <p><strong>Not resolving this bean</strong> — the open item stands unchanged. Recording the
 elimination so the ln-dim route is not opened on the Kerov modes.</p>
 <h3>Note for whoever picks this up</h3>
-<p>I re-derived this bean's <code>Cov_β(Σc², Σln h) ≥ 0</code> reformulation, and <code>qou-h4fe</code>'s
+<p>I re-derived this bean's <code>Cov_β(Σc², Σln h) ≥ 0</code> reformulation, and <a href="../qou-h4fe/"><code>qou-h4fe</code></a>'s
 pointwise <code>Cov_{Q_t}(ln f, Σ₃) ≤ 0 on [0,1]</code> condition, from scratch before
 finding either — including setting out to test the comonotonicity that item (3)
-here already eliminated at ~77%. <strong>Read <code>qou-r91v</code>, <code>qou-h4fe</code> and <code>qou-4hq0</code>
+here already eliminated at ~77%. <strong>Read <a href="./"><code>qou-r91v</code></a>, <a href="../qou-h4fe/"><code>qou-h4fe</code></a> and <a href="../qou-4hq0/"><code>qou-4hq0</code></a>
 before opening any new route on this epic;</strong> between them they eliminate exact
 evaluation, first-order genus expansion, FKG, Chebyshev, and now Kerov-mode
 ln-dim expansion.</p>
-<h3>2026-09-07 correction + two more eliminations (<code>qou-vilx</code>)</h3>
+<h3>2026-09-07 correction + two more eliminations (<a href="../qou-vilx/"><code>qou-vilx</code></a>)</h3>
 <p>The Kerov-mode elimination I added above was <strong>under-evidenced</strong>: it read the
 single-cycle share only, and the mass of <code>ln f</code> is at <strong>d=2</strong> (50–66%), not d=1.
 The conclusion stands on the full expansion (d&#x3C;=2 falls 90.5% -> 69.4%), but more
@@ -1297,16 +1297,16 @@ item.</p>
 <code>10 &#x3C;= k &#x3C;= 32</code>: on the sign-split <code>G(s) = W(E_{nu+}[f^s] - E_{nu-}[f^s])</code>, both
 <strong>first-order</strong> and <strong>increasing-concave</strong> stochastic dominance of <code>nu-</code> over
 <code>nu+</code> fail at <strong>k = 18 and k = 26</strong> (gaps 0.0161, 0.0011) and hold at the other
-21 values. The conjecture holds at both. Details on <code>qou-vilx</code>.</p>
+21 values. The conjecture holds at both. Details on <a href="../qou-vilx/"><code>qou-vilx</code></a>.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Progress Update (Round 92 — lane-cf11)</h2>
 <ul>
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/QBeta/NucleonOrderingAndBringAdjointTorsionBrick.lean</code> with 80-dps probe <code>computations/probes/nucleon_ordering_and_bring_adjoint_torsion_brick_probe.py</code> and witness <code>computations/probes/nucleon-ordering-and-bring-adjoint-torsion-brick.witness.json</code>.</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8348">https://github.com/litlfred/qou/pull/8348</a> (<code>feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok</code>, HEAD <code>e0985c4fc3ff765e1935e3343005512aaca69b2b</code>).</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8348">https://github.com/litlfred/qou/pull/8348</a> (<code>feat/qou-b9cj-q6h7-qd27-qint-r91v-tvok</code>, HEAD <a href="https://github.com/litlfred/qou/commit/e0985c4fc3ff765e1935e3343005512aaca69b2b"><code>e0985c4fc3ff765e1935e3343005512aaca69b2b</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8348, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8348">#8348</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21: premise check (hecke-gs-conj sibling, session_01Qmmkt5sJX34MCerjRMERJN; owner: nothing rests on replaced results)</h2>
 <p>The "Round NN progress" entries above cite batch PRs closed on 2026-11-20 as vacuous or superseded. Their Lean/probe/witness paths are ABSENT on main (checked against main 2ae54ab40 file list). Do not build on them or cite them. Open; FKG, Chebyshev, dominance-monotone and Kerov-mode-expansion routes are all eliminated (scope a).
 No physics premise in this bean is affected by the rulings in docs/coordination/owner-rulings.md (pure Plancherel combinatorics). Kernel proved for 3&#x3C;=k&#x3C;=20 (YoungDiagramKernel.lean:200, kernelValue_nonpos_of_le_twenty); general k open. Status unchanged: an open conjecture stays open.</p>

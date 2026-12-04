@@ -1190,7 +1190,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <code>qou-8lxd</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-8lxd/">EPIC: eightfold way / SM derived from QOU</a> <a href="../qou-8lxd/"><code>qou-8lxd</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:23Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (2)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-b1k4/">GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order</a> <code>qou-b1k4</code></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qneo/">GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)</a> <code>qou-qneo</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-b1k4/">GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order</a> <a href="../qou-b1k4/"><code>qou-b1k4</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-qneo/">GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)</a> <a href="../qou-qneo/"><code>qou-qneo</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
@@ -1234,8 +1234,8 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>The wall</h2>
 <p>J/ψ = c̄c targeted as a hyperbolic bound-state braid volume
-(<code>computations/jpsi_boundstate_mass_probe.py</code>,
-<code>docs/audits/2026-08-02-jpsi-boundstate-mass.md</code>, branch
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/jpsi_boundstate_mass_probe.py"><code>computations/jpsi_boundstate_mass_probe.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-jpsi-boundstate-mass.md"><code>docs/audits/2026-08-02-jpsi-boundstate-mass.md</code></a>, branch
 <code>claude/jpsi-boundstate-mass-2026-08-02</code>).</p>
 <p><strong>In-range but underived.</strong> With the scale fixed only on the proton
 (Borromean → 938 MeV, 128.044 MeV/Vol), J/ψ needs Vol ≈ 24.19 and η_c
@@ -1268,11 +1268,11 @@ Anything that picks the braid to land on 3097 is a fit and worthless.</p>
 <p><strong>Read this before working the bean.</strong> The step recorded above — <em>"Derive the meson
 flux-tube operation from the proton's 3-tube Borromean vertex by the Y-junction →
 single-tube reduction"</em> — was <strong>attempted and closed</strong> on 2026-08-02
-(<code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code>, PR #4614,
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md"><code>docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md</code></a>, <a href="https://github.com/litlfred/qou/pull/4614">PR #4614</a>,
 sorry-free <code>MesonFluxTubeReduction.lean</code>). It is a <strong>scope-(b) structural
 exclusion</strong>: the literal reduction takes strands 3 → 2, <code>B₂ ≅ ℤ</code> is abelian, so
 every 2-strand closure is <code>T(2,k)</code> with <code>Vol = 0</code>. Do not redo it.</p>
-<h3>Correction to that audit (PR #5659, this branch)</h3>
+<h3>Correction to that audit (<a href="https://github.com/litlfred/qou/pull/5659">PR #5659</a>, this branch)</h3>
 <p>It records <strong>two</strong> independent obstructions. <strong>One is not real.</strong></p>
 <p>It claims the corpus assigns charm two incompatible windings — <code>T(2,5)</code> and
 <code>T(2,7)</code> — and flags the conflict for canonical-watcher. Both tables say
@@ -1280,7 +1280,7 @@ every 2-strand closure is <code>T(2,k)</code> with <code>Vol = 0</code>. Do not 
 line 8 is the <strong>tau lepton</strong> <code>| 𝔎_τ | septafoil | 7₁ | τ⁻ | τ⁺ |</code>. The audit read
 line 9's label with line 8's knot.</p>
 <p>Verified: <code>git log -L 9,9</code> shows the line was <strong>created</strong> as <code>(2,5)</code>
-(<code>e54ffbca0a</code>); <code>git log -S</code> finds no commit that ever wrote a charm <code>7₁</code> row;
+(<a href="https://github.com/litlfred/qou/commit/e54ffbca0a"><code>e54ffbca0a</code></a>); <code>git log -S</code> finds no commit that ever wrote a charm <code>7₁</code> row;
 corpus-wide, charm maps to 7 nowhere.</p>
 <p><strong>The correction makes the surviving obstruction HARDER.</strong> With charm fixed at
 n = 5 there is no n = 7 alternative, so <code>D {5,3}</code> is an <strong>exact</strong> multiset
@@ -1302,8 +1302,8 @@ notation reuse aligning 5/5 is the open question. A pattern is not a derivation.
 <p>The braid is still not canonically fixed and <code>m_D</code> / <code>m_J/ψ</code> are still un-checked
 (deliberately — checking now would be the per-state fit). The refined target is
 narrower than this bean states: <strong>lift <code>windingContent</code> to carry σ</strong>, rather than
-import a <code>T₃</code> from the weak <code>T(3,5)</code> sector. That work is owned by <code>qou-mesont3</code> /
-<code>qou-20sx</code> / <code>qou-2udt</code>; intent posted there.</p>
+import a <code>T₃</code> from the weak <code>T(3,5)</code> sector. That work is owned by <a href="../qou-mesont3/"><code>qou-mesont3</code></a> /
+<a href="../qou-20sx/"><code>qou-20sx</code></a> / <a href="../qou-2udt/"><code>qou-2udt</code></a>; intent posted there.</p>
 <h2>2026-08-25 — the tool this bean needs is IN THE LIBRARY, and the heavy end is bounded</h2>
 <p>Probe: computations/meson/meson_braid_syllable_bound_probe.py
 Witness: meson-braid-syllable-bound.witness.json (3 assertions, pass)
@@ -1398,9 +1398,9 @@ Prop 4 read forwards supports it. Pointer added to their doc.</p>
 (not in library/, so path 5 cannot support citing it); B_3 rests on Ito's one
 stated example that stabilisation lowers the floor; Borromean row is a LINK,
 excluded by Thm 2's hypothesis.</p>
-<p>Obstruction A unchanged. PR #5782 (rebased; the library ingest is gone from it
+<p>Obstruction A unchanged. <a href="https://github.com/litlfred/qou/pull/5782">PR #5782</a> (rebased; the library ingest is gone from it
 -- main landed a better ingest of the same 7 docs).</p>
-<p>2026-08-25T22:12Z — PR #5782 MERGED to main (1f68a7c7e8).</p>
+<p>2026-08-25T22:12Z — <a href="https://github.com/litlfred/qou/pull/5782">PR #5782</a> MERGED to main (1f68a7c7e8).</p>
 <p>Landed across seven addenda on
 docs/audits/2026-08-25-ito-dehornoy-hyperbolicity-criterion.md:</p>
 <p>A3  link-level search: 4_1, genuinely hyperbolic, floor 0 across 118097
@@ -1418,27 +1418,27 @@ hold -- a non-braid has no Markov class. Corrected; no number moved.
 A7  p/n's 'principled-derivation' IS sound (registry T_w sigma-braid word
 via hp_volume_of_link_closure) -- my suspicion failed. But the atlas
 provenance block's 'no entry is maintained by hand' is UNENFORCED:
-both credited producers are deprecated. -> bean qou-4b6g.</p>
+both credited producers are deprecated. -> bean <a href="../qou-4b6g/">qou-4b6g</a>.</p>
 <p>Probes: _dehornoy.py, meson_braid_dehornoy_floor_probe (3),
 meson_braid_conjugacy_floor_search_probe (4),
 meson_braid_floor_conjugacy_bound_probe (4),
 atom_word_braid_letter_census_probe (3). All assertions pass.</p>
 <p>STILL OPEN and unchanged by any of it: Obstruction A itself. T(2,n) torus
 closures have Vol = 0. Nothing above touches that.</p>
-<h2>Progress (2026-11-16, PR #8196)</h2>
+<h2>Progress (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a>)</h2>
 <ul class="contains-task-list">
-<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>minNegativeCrossings</code>, <code>syllableVolumeWindowMultipliers</code>, <code>negative_crossing_lower_bound</code>, and <code>pion_and_charmonium_syllable_bounds</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_qpj9_negative_syllable_volume_window</code>) in PR #8196 (<code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Formalized <code>minNegativeCrossings</code>, <code>syllableVolumeWindowMultipliers</code>, <code>negative_crossing_lower_bound</code>, and <code>pion_and_charmonium_syllable_bounds</code> in <code>folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean</code> + 50-dps mpmath witness (<code>qou_qpj9_negative_syllable_volume_window</code>) in <a href="https://github.com/litlfred/qou/pull/8196">PR #8196</a> (<a href="https://github.com/litlfred/qou/commit/38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf"><code>38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf</code></a>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "audit(qou-qpj9): the closed-3-braid volume tool is in the library, and it bounds the heavy end"). The work may be partly or fully done. Read the bean before you close it.</p>
-<h2>2026-11-23 — Worker 20 (qou-8fw2) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package qou-8fw2).</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8196">#8196</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-25: "audit(<a href="./">qou-qpj9</a>): the closed-3-braid volume tool is in the library, and it bounds the heavy end"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-23 — Worker 20 (<a href="../qou-8fw2/">qou-8fw2</a>) claimed on branch claude/sm8w-eightfold-wire-clasp-lambda-sigma-20261123 (under parent package <a href="../qou-8fw2/">qou-8fw2</a>).</h2>
 <hr>
-<p><strong>Worker 20 () Delivery — 2026-11-23 (, Issue #9222, PR #9223):</strong></p>
+<p><strong>Worker 20 () Delivery — 2026-11-23 (, <a href="https://github.com/litlfred/qou/issues/9222">Issue #9222</a>, <a href="https://github.com/litlfred/qou/pull/9223">PR #9223</a>):</strong></p>
 <ul>
-<li>Commits: <code>3c6d1b9dc71</code> (pre-registration), <code>39a4158b03b</code> (<code>HyperbolicMesonClaspAndDiquarkSplit.lean</code>, <code>QOU.lean</code> 22-module wiring, Ch. 10 content sync, 80-dps probe), <code>e28c1294e44</code> (witness stamp <code>allPassed: True</code>, <code>stale: False</code>, <code>q0Anchor: proton</code>).</li>
+<li>Commits: <a href="https://github.com/litlfred/qou/commit/3c6d1b9dc71"><code>3c6d1b9dc71</code></a> (pre-registration), <a href="https://github.com/litlfred/qou/commit/39a4158b03b"><code>39a4158b03b</code></a> (<code>HyperbolicMesonClaspAndDiquarkSplit.lean</code>, <code>QOU.lean</code> 22-module wiring, Ch. 10 content sync, 80-dps probe), <a href="https://github.com/litlfred/qou/commit/e28c1294e44"><code>e28c1294e44</code></a> (witness stamp <code>allPassed: True</code>, <code>stale: False</code>, <code>q0Anchor: proton</code>).</li>
 <li>Lean 4 (<code>QOU/Eightfold/HyperbolicMesonClaspAndDiquarkSplit.lean</code>): 0 errors, 0 warnings, 0 placeholders, standard axioms <code>[propext, Classical.choice, Quot.sound]</code> only.</li>
-<li>80-dps Probe &#x26; Witness (<code>computations/probes/sm8w_eightfold_clasp_diquark_gmo/</code>): passed <code>probe-float64-guard --diff</code>, <code>witness_raw_float64_audit --strict</code>, <code>mpf_context_dps_audit --strict</code>, and <code>lean-orphan-audit --diff</code>.</li>
+<li>80-dps Probe &#x26; Witness (<a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/sm8w_eightfold_clasp_diquark_gmo"><code>computations/probes/sm8w_eightfold_clasp_diquark_gmo/</code></a>): passed <code>probe-float64-guard --diff</code>, <code>witness_raw_float64_audit --strict</code>, <code>mpf_context_dps_audit --strict</code>, and <code>lean-orphan-audit --diff</code>.</li>
 <li>Delivered the canonical parameter-free 3-strand gluon-clasp braid <code>beta_clasp(n_1, n_2) = sigma_1^{n_1} sigma_2^{-n_2} sigma_1 sigma_2^{-1} in B_3</code> (<code>tr_{SL_2(Z)} = 2 n_1 n_2 + n_1 + n_2 + 3 in {27,41,55,63,85,115} > 2</code>) separating <code>Dbar^0</code> from <code>K^0</code>. Kept <code>in-progress</code> for downstream <code>J/psi</code> absolute mass/volume closure.</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

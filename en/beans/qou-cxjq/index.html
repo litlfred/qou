@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found by the F1 agent (<code>qou-39bx</code>) while tracing where the deuteron's 27%
+<p>Found by the F1 agent (<a href="../qou-39bx/"><code>qou-39bx</code></a>) while tracing where the deuteron's 27%
 lives. Verified independently by me before recording.</p>
 <h2>The finding</h2>
 <p><code>content/quantum-observable-universe/lean/QOU/Hecke/ClosedFormInterfaceFactors.lean</code>
@@ -1231,7 +1231,7 @@ by owner ruling R1 on 2026-08-15 and again on 2026-08-09.</p>
 noncomputable def markovZ (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 </code></pre>
 <p><strong>Two Lean modules. One name <code>markovZ</code>. Opposite conventions. Both live.</strong></p>
-<p>The detector sees NEITHER: <code>scripts/convention-c-producer-audit.py</code> reports 7
+<p>The detector sees NEITHER: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/convention-c-producer-audit.py"><code>scripts/convention-c-producer-audit.py</code></a> reports 7
 actionable, all in <code>computations/</code>, zero in <code>.lean</code>.</p>
 <h2>THE ROAST</h2>
 <p><strong>1. AGENTS.md states an all-clear that is false, and states it twice.</strong> It
@@ -1241,7 +1241,7 @@ English sat there through the drain, through R1, and through every subsequent
 count. Every re-measurement since has been reported against a surface that was
 never actually scanned.</p>
 <p><strong>2. This is the FOURTEENTH spelling</strong>, and the taxonomy predicted it.
-<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> catalogues thirteen
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> catalogues thirteen
 detector-blind spellings, <em>four of which were found by detectors written to
 catch the previous blind spot</em>. We knew the class was open and kept quoting the
 count anyway.</p>
@@ -1267,7 +1267,7 @@ an instrument you have documented as blind is not the same as measuring.</p>
 <li><strong>Correct the AGENTS.md all-clear.</strong> It is load-bearing -- agents read it and
 stop looking.</li>
 <li><strong>Add the square-root-variable spelling to the detector</strong>, and to the
-blindness taxonomy as #14.</li>
+blindness taxonomy as <a href="https://github.com/litlfred/qou/issues/14">#14</a>.</li>
 <li><strong>Reconcile the two <code>markovZ</code> definitions.</strong> Do NOT substitute <code>s^2 = q</code> --
 the C theorems are correct for C and need re-deriving, not renaming.</li>
 <li><strong>Prefer the answer-shaped test</strong> (<code>(q^2+1)</code> divides the denominator) over
@@ -1278,7 +1278,7 @@ any further source-shaped detector, per AGENTS.md's own guidance.</li>
 <p><strong>The bean's headline is wrong and I am retracting it.</strong> AGENTS.md carries no
 convention-C all-clear for <code>.lean</code>. Its single "<strong>0</strong> in <code>.lean</code>/<code>.ts</code>" claim
 (line 1491) belongs to the <strong>Λ vs Cl₂ / <code>Vol(4₁)</code> naming</strong> guard — a different
-defect class, a different drain, tracked as <code>qou-zdz5</code>. The convention-C section
+defect class, a different drain, tracked as <a href="../qou-zdz5/"><code>qou-zdz5</code></a>. The convention-C section
 quotes the producer audit's 26 and a separate <code>content/</code> grep, neither of which
 is an <code>.lean</code> claim. Two adjacent passages, both about drains reported
 "corpus-wide", conflated <strong>by shape rather than subject</strong> — inside a bean whose
@@ -1310,7 +1310,7 @@ evaluation, or <code>q_half − 1/q_half</code>, which is <code>h</code> and not
 was opened and read before being tabled. Do not quote 66.</p>
 <p><strong>Landed:</strong> AGENTS.md convention-C section records the Python-only scope, the
 measured Lean surface, and the non-existence of any <code>.lean</code> all-clear here or
-elsewhere in the document. Taxonomy entry <strong>#14</strong> added — <em>"the file extension:
+elsewhere in the document. Taxonomy entry <strong><a href="https://github.com/litlfred/qou/issues/14">#14</a></strong> added — <em>"the file extension:
 the tree the tool walks"</em> — the first entry that is an absent measurement rather
 than a wrong one.</p>
 <p><strong>Still open</strong> (fix steps 2–4, not done here):</p>
@@ -1327,10 +1327,10 @@ disguised sites; plain grep suffices for the other 4.</li>
 <code>ClosedFormInterfaceFactors</code> <em>looks</em> like formal backing for the production
 deuteron figure, but no citation of it as D-backing has been demonstrated — that
 is the hazard, and it is unmeasured.</p>
-<p>Audit: <code>docs/audits/2026-08-26-convention-c-in-lean-and-the-markovz-overload.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-26-convention-c-in-lean-and-the-markovz-overload.md"><code>docs/audits/2026-08-26-convention-c-in-lean-and-the-markovz-overload.md</code></a>.</p>
 <hr>
 <h2>Step 3 STARTED (owner said go). The structural gate is proved; migration under way.</h2>
-<p><strong>PR [#5828]. Branch restarted from main</strong> — #5812 merged, so per the merged-PR
+<p><strong>PR [<a href="https://github.com/litlfred/qou/issues/5828">#5828</a>]. Branch restarted from main</strong> — <a href="https://github.com/litlfred/qou/issues/5812">#5812</a> merged, so per the merged-PR
 rule this is a fresh change on the same branch name (force-with-lease over
 already-merged history only).</p>
 <h3>The gate: conventions C and D are separated by the KERNEL'S RANGE</h3>
@@ -1370,7 +1370,7 @@ introduced under a <strong>distinct</strong> name; convention-sensitive results 
 re-derived rather than renamed.</li>
 </ul>
 <h3>Progress</h3>
-<p>Site 1/14 — <code>mass-theory/skein-polynomial-transfer-matrix.lean</code>
+<p>Site 1/14 — <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/skein-polynomial-transfer-matrix.lean"><code>mass-theory/skein-polynomial-transfer-matrix.lean</code></a>
 <code>tracedVolumeFromMatrix</code>. Chosen first as the pattern-setter because it is the
 minimal case: <strong>zero references anywhere in the tree</strong>, and none of the file's
 three theorems mentions it, so nothing silently changes meaning. Migrated in
@@ -1380,13 +1380,13 @@ This is genuinely multi-tranche work; the count is measured by
 <code>scripts/lean-markov-convention-audit.py --selftest</code>, which will drop as sites
 land and whose <code>KNOWN_C</code> must be edited in the same commit that migrates a site.</p>
 <h2>RESOLVED 2026-08-26 — actionable convention-C definitions in Lean: 14 -> 0</h2>
-<p>PR #5828 (branch <code>claude/isotope-mass-binding-dashboard-kdvhz6</code>).</p>
+<p><a href="https://github.com/litlfred/qou/pull/5828">PR #5828</a> (branch <code>claude/isotope-mass-binding-dashboard-kdvhz6</code>).</p>
 <p><strong>Step 1-2 (measure).</strong> 22 convention-C <em>definitions</em> across 18 files, against
 24 in convention D — roughly half the Markov-parameter definitions in the Lean
 tree. Quote <code>defs</code>, not sites: the scanner reports 150 sites, but a <code>q³/(q²+1)</code>
 in a proof <em>mentions</em> a convention while one in a <code>def</code> body <em>defines</em> it.
 Triage 14 actionable / 8 deliberate. New instrument:
-<code>scripts/lean-markov-convention-audit.py</code> (the Python producer audit is four
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-markov-convention-audit.py"><code>scripts/lean-markov-convention-audit.py</code></a> (the Python producer audit is four
 <code>rglob("*.py")</code> calls and structurally cannot do this).</p>
 <p><strong>Step 3 (the gate, formalize-first).</strong> <code>QOU/BraidKnot/MarkovConventionSeparation.lean</code>,
 9 declarations sorry-free. Both conventions are built from one kernel
@@ -1411,12 +1411,12 @@ recurring casualty: <code>z_C</code> bar-EVEN, <code>z_D</code> bar-COVARIANT of
 (<code>z_D(1/q) = z_D(q)/q⁴</code>). Killed the bar-antisymmetry result in
 <code>q-beta-cos-resummation</code> and the named <code>markovZ_bar</code> in
 <code>ClosedFormInterfaceFactors</code>. Independently corroborated from the p-n side by
-<code>qou-1oxx</code>.</li>
+<a href="../qou-1oxx/"><code>qou-1oxx</code></a>.</li>
 <li><strong>Two defects found that the convention change did NOT cause.</strong>
 (1) <code>ClosedFormInterfaceFactors</code> called <code>z − h/2</code> "the bar-invariant average"
 using "bar" for two different involutions (<code>q ↦ q⁻¹</code> vs crossing reversal
 <code>σ ↦ σ⁻¹</code>); it is invariant under NEITHER convention for the first, so the
-epithet was wrong under C too. (2) Taxonomy #15: the detector could not see
+epithet was wrong under C too. (2) Taxonomy <a href="https://github.com/litlfred/qou/issues/15">#15</a>: the detector could not see
 <code>instance</code> field assignments, hiding <code>markovTraceTower_canonical</code> — the
 canonical tower. The count went UP, 17 -> 18.</li>
 </ul>
@@ -1427,18 +1427,18 @@ value so <code>conventionD_ne_conventionC</code> has something to compare agains
 the source (the definition now announces itself) rather than by widening the
 scanner. Taxonomy #8/#16: intent stated in a module header or on a downstream
 consumer is outside a walk-back window by construction.</p>
-<p><strong>A near-miss recorded in full</strong> (<code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>
+<p><strong>A near-miss recorded in full</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>
 entry 8): that file's "convention D" is given as the TL/Jones weight triple, and
 reading <code>1/[2]</code> off its shape gives <code>q/(q²+1) = 0.49729</code>, not D's <code>0.61269</code> —
 a complete Lean-backed argument that the corpus uses "convention D" for two
-different objects, with a live mis-citation in <code>qou-mass</code> downstream. <strong>It is
+different objects, with a live mis-citation in <a href="../qou-mass/"><code>qou-mass</code></a> downstream. <strong>It is
 wrong.</strong> The <code>z</code> those weights actually imply, against the character values the
 file itself uses, is <code>(q³+q)/(q+q⁻¹)² = q³/(q²+1)</code> — exactly D. Verified in
 exact sympy both directions before writing anything down. Nothing in the corpus
 is wrong.</p>
 <h3>Not closed by this bean</h3>
 <ul>
-<li><code>qou-cds1</code> — the <code>c_k</code> ladder's NUMERICAL re-derivation under D lives in the
+<li><a href="../qou-cds1/"><code>qou-cds1</code></a> — the <code>c_k</code> ladder's NUMERICAL re-derivation under D lives in the
 Python producers (<code>qbeta_ck_cache.py</code>). <code>QBetaCategoricalPrecisionLadder</code> now
 <em>compiles</em> under D, which is much weaker than it sounds. Every <code>c_k</code>
 conclusion stays C-conditional.</li>

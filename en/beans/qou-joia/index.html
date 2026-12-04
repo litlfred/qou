@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <code>qou-a3n3</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <a href="../qou-a3n3/"><code>qou-a3n3</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <code>qou-a3n3</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-a3n3/">EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺</a> <a href="../qou-a3n3/"><code>qou-a3n3</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T08:11:29Z">2026-09-14 08:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:57Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1229,23 +1229,23 @@ swept, per AGENTS.md §"ASK THE OWNER BEFORE CHANGING THINGS".</p>
   import math (float64), no mpmath             16
 </code></pre>
 <p>The one exception is <code>qns_levi_lock_beta_exact_probe.py</code>.</p>
-<h2>Why this is not already covered by <code>qou-xwjs</code> / <code>qou-o227</code></h2>
-<p>Both existing beans are about <strong>witnesses</strong>: <code>qou-o227</code> (completed) is
+<h2>Why this is not already covered by <a href="../qou-xwjs/"><code>qou-xwjs</code></a> / <a href="../qou-o227/"><code>qou-o227</code></a></h2>
+<p>Both existing beans are about <strong>witnesses</strong>: <a href="../qou-o227/"><code>qou-o227</code></a> (completed) is
 "three new q-NS probes carry raw float64 without declaring <code>precision_tier</code>";
-<code>qou-xwjs</code> (todo) is "the 5 (now 6) qns exploratory probe witnesses carry
+<a href="../qou-xwjs/"><code>qou-xwjs</code></a> (todo) is "the 5 (now 6) qns exploratory probe witnesses carry
 float64 — mpf-carry the summary fields at the producer or record a probe-tier
 disposition; NEW-dirty on the ratchet". Five <code>qns-*</code> witnesses are in
-<code>computations/raw-float64-baseline.json</code> accordingly.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a> accordingly.</p>
 <p>That is the <strong>serialization</strong> surface. This bean is the <strong>arithmetic</strong> surface:
 whether the probe <em>computes</em> in float64, which AGENTS.md §"PROBES ARE NOT
 EXEMPT" rule 1 forbids independently of what the witness writes. 6 tracked vs
 16 measured.</p>
-<p><strong>Both beans predate the directive that scopes them.</strong> <code>qou-o227</code> and
-<code>qou-xwjs</code> are dated <strong>2026-08-15</strong>; the owner directive making probes
+<p><strong>Both beans predate the directive that scopes them.</strong> <a href="../qou-o227/"><code>qou-o227</code></a> and
+<a href="../qou-xwjs/"><code>qou-xwjs</code></a> are dated <strong>2026-08-15</strong>; the owner directive making probes
 non-exempt is <strong>2026-08-18</strong>. So they are not stale so much as written under the
 earlier rule — which is exactly why the wider surface has no tracker.</p>
 <h2>What this does NOT establish, and the distinction is load-bearing</h2>
-<p><strong>I have NOT shown that float64 rounding corrupted any <code>qou-a3n3</code> SF
+<p><strong>I have NOT shown that float64 rounding corrupted any <a href="../qou-a3n3/"><code>qou-a3n3</code></a> SF
 conclusion.</strong> Do not read it that way and do not write it that way.</p>
 <p>What the corpus <em>does</em> already carry is one instance where the exact route
 overturned a recorded conclusion in this exact family — and the mechanism was
@@ -1293,12 +1293,12 @@ exact arithmetic on a caricature buys less than option 2's targeted check.</li>
 whose conclusion turns on behaviour as ε → 0</strong> — SF5 and SF6 are the two the
 β artifact most resembles. Option 3 is the kind of blanket sweep the
 ask-the-owner rule exists to stop.</p>
-<h2>Round 74 Progress (PR #8509)</h2>
+<h2>Round 74 Progress (<a href="https://github.com/litlfred/qou/pull/8509">PR #8509</a>)</h2>
 <ul>
-<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <code>litlfred/qou#8509</code> (C1 <code>ffa6f4009ea1d8bfb9fcdb4c0721e486e42a5dca</code>, C2 <code>521dae553af743d7b8435ff34bef6f8099a8afcf</code>, 80-dps mpmath witness verified, 0 static audit findings).</li>
+<li>De-vacuified and proved genuine Lean 4.24.0 theorems in PR <a href="https://github.com/litlfred/qou/issues/8509"><code>litlfred/qou#8509</code></a> (C1 <a href="https://github.com/litlfred/qou/commit/ffa6f4009ea1d8bfb9fcdb4c0721e486e42a5dca"><code>ffa6f4009ea1d8bfb9fcdb4c0721e486e42a5dca</code></a>, C2 <a href="https://github.com/litlfred/qou/commit/521dae553af743d7b8435ff34bef6f8099a8afcf"><code>521dae553af743d7b8435ff34bef6f8099a8afcf</code></a>, 80-dps mpmath witness verified, 0 static audit findings).</li>
 </ul>
 <h2>2026-11-22T21:58:00Z: applicability review — APPLIES</h2>
-<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Still live. #8509 merged and names this bean, but it touched only Lean files, not the q-NS probe arithmetic, so the float64 finding is unaddressed.</p>
+<p>Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Still live. <a href="https://github.com/litlfred/qou/issues/8509">#8509</a> merged and names this bean, but it touched only Lean files, not the q-NS probe arithmetic, so the float64 finding is unaddressed.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

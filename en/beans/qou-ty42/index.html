@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 <section class="fa-workplan-panel bb-hero" aria-label="Child work items">
   <h2 class="fa-workplan-panel-title">Contains — 2 work items</h2>
   <div class="bb-progress-wrap"><div class="bb-progress-head"><span>2 of 2 closed · 0 in progress · 0 open</span><strong>100%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:100%"></span></div></div>
-  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-feature">feature</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-w02s/">The live config name on the new harness is qou.config.json, not harness.config.json</a> <code>qou-w02s</code></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-bug">bug</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-29i6/">harness.json and harness.config.json assert platform-main behaviour as present-tense fact</a> <code>qou-29i6</code></li></ul>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-feature">feature</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-w02s/">The live config name on the new harness is qou.config.json, not harness.config.json</a> <a href="../qou-w02s/"><code>qou-w02s</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-bug">bug</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-29i6/">harness.json and harness.config.json assert platform-main behaviour as present-tense fact</a> <a href="../qou-29i6/"><code>qou-29i6</code></a></li></ul>
 </section>
 <div class="fa-workplan-panel">
 <section class="bb-body">
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 incomplete. Everything below is what remains, so a later agent knows the state
 is a DECISION rather than an abandonment — and does not "finish" it unasked.</p>
 <h2>Where it got to</h2>
-<p><code>litlfred/qou#7446</code> (branch <code>claude/platform-bump-prep</code>), on top of <code>#7445</code>:</p>
+<p><a href="https://github.com/litlfred/qou/issues/7446"><code>litlfred/qou#7446</code></a> (branch <code>claude/platform-bump-prep</code>), on top of <a href="https://github.com/litlfred/qou/issues/7445"><code>#7445</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1236,17 +1236,17 @@ is a DECISION rather than an abandonment — and does not "finish" it unasked.</
 <tr>
 <td>1</td>
 <td><code>harness.json</code> declaring the folio graph at <code>content/</code></td>
-<td><strong>done</strong>, merged as <code>0e1b226d</code></td>
+<td><strong>done</strong>, merged as <a href="https://github.com/litlfred/qou/commit/0e1b226d"><code>0e1b226d</code></a></td>
 </tr>
 <tr>
 <td>2</td>
 <td><code>setup-folio-assistant.sh</code> detects the platform layout</td>
-<td><strong>done</strong>, #7446</td>
+<td><strong>done</strong>, <a href="https://github.com/litlfred/qou/issues/7446">#7446</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td><code>folio.config.json</code> → <code>harness.config.json</code>; <code>typedoc.json</code> entry 4</td>
-<td><strong>done</strong>, #7446</td>
+<td><strong>done</strong>, <a href="https://github.com/litlfred/qou/issues/7446">#7446</a></td>
 </tr>
 <tr>
 <td>4</td>
@@ -1255,7 +1255,7 @@ is a DECISION rather than an abandonment — and does not "finish" it unasked.</
 </tr>
 <tr>
 <td>5</td>
-<td>bump <code>.folio-assistant-pin</code> <code>df28d02</code> → platform main</td>
+<td>bump <code>.folio-assistant-pin</code> <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> → platform main</td>
 <td><strong>NOT DONE — owner's call</strong></td>
 </tr>
 <tr>
@@ -1270,7 +1270,7 @@ is a DECISION rather than an abandonment — and does not "finish" it unasked.</
 probes for <code>cat-harness/schemas/types.ts</code> and points the in-repo symlink at
 whichever root holds the platform, so the pre-split clone the pin still names
 and a current split clone both resolve. The bibliography bridges are guarded on
-the same probe. Nothing in #7446 requires the pin to move.</p>
+the same probe. Nothing in <a href="https://github.com/litlfred/qou/issues/7446">#7446</a> requires the pin to move.</p>
 <h2>What remains, and what each one costs</h2>
 <h3>Step 4 — <code>build.yml</code> calls the platform at <code>@main</code></h3>
 <p><code>qou/.github/workflows/build.yml:10</code>:</p>
@@ -1297,12 +1297,12 @@ before/after <code>run-validate</code> counts, measured <strong>at the same corp
 the pin's own recorded baseline (df28d02)            ->  3 issue(s)
 </code></pre>
 <p><strong>Do not quote <code>3 → 2</code> as the bump's effect.</strong> Those two numbers are at
-different corpus commits: one of the three was <code>Render/AST validation not performed … undetermined (no harness.config.json)</code>, which #7446 fixes, not the
-platform. A true before/after needs a second clone at <code>df28d02</code> run against
-TODAY's corpus. Bean <code>vbase</code> records a round of argument that an ill-defined
+different corpus commits: one of the three was <code>Render/AST validation not performed … undetermined (no harness.config.json)</code>, which <a href="https://github.com/litlfred/qou/issues/7446">#7446</a> fixes, not the
+platform. A true before/after needs a second clone at <a href="https://github.com/litlfred/qou/commit/df28d02"><code>df28d02</code></a> run against
+TODAY's corpus. Bean <a href="../vbase/"><code>vbase</code></a> records a round of argument that an ill-defined
 baseline already cost here.</p>
 <p>The 2 remaining are pre-existing and unrelated: the reference registry is off
-outside <code>--strict</code> by design (<code>qou-cite</code>), and one lemma has no Lean
+outside <code>--strict</code> by design (<a href="../qou-cite/"><code>qou-cite</code></a>), and one lemma has no Lean
 declaration.</p>
 <h3><code>folio.config.json</code> — leave it</h3>
 <p>It is inert: the platform stopped reading that name on 2026-09-18 and it is not
@@ -1310,9 +1310,9 @@ a fallback. It stays because the pin still names a <strong>pre-split</strong> pl
 deleting it would strand that checkout with no config at all. <strong>Delete it only
 after the pin moves</strong>, never before.</p>
 <h2>One thing found on the way that is not part of this</h2>
-<p>qou has <strong>no caller of <code>export-bibtex</code></strong> by any route, so <code>references.bib</code> is
+<p>qou has <strong>no caller of <code>export-bibtex</code></strong> by any route, so <a href="https://github.com/litlfred/qou/blob/HEAD/references.bib"><code>references.bib</code></a> is
 not regenerated from here. Pre-existing, unrelated to the split, and not
-addressed by #7446. Worth its own bean if anyone wants the .bib current.</p>
+addressed by <a href="https://github.com/litlfred/qou/issues/7446">#7446</a>. Worth its own bean if anyone wants the .bib current.</p>
 <h2>Done when</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> qou resolves against either platform layout</li>
@@ -1322,26 +1322,26 @@ addressed by #7446. Worth its own bean if anyone wants the .bib current.</p>
 workflow that is dispatch-only today</li>
 <li class="task-list-item"><input type="checkbox" disabled> <strong>owner:</strong> the pin bump, with a same-corpus before/after</li>
 </ul>
-<h2>2026-09-26 — SUPERSEDED AS THE FORWARD PLAN by epic <code>qou-n4r9</code></h2>
+<h2>2026-09-26 — SUPERSEDED AS THE FORWARD PLAN by epic <a href="../qou-n4r9/"><code>qou-n4r9</code></a></h2>
 <p>The owner reopened this migration (<em>"Part of reeval of bean/workplan is plan for
 qou platform migration to New folio-assistant cat-harness"</em>) and <strong>relaxed the
 constraint this bean's step list was built around</strong>: <em>"Can move content/ for to
 folio/ to match. Align to f-asst unless specific reason not to."</em></p>
 <p>So <code>harness.json</code>'s whole rationale — keep <code>content/</code>, declare it rather than
-move it — no longer holds. <code>qou-n4r9</code> carries the forward plan as six ordered
+move it — no longer holds. <a href="../qou-n4r9/"><code>qou-n4r9</code></a> carries the forward plan as six ordered
 stories; <strong>this bean stays as the record of where the previous attempt stopped and
 why</strong>, which is what it was created for.</p>
-<p><strong>Both of its rulings still bind</strong> and <code>qou-n4r9</code> respects them: the pin bump is
-the owner's call (<code>qou-8321</code>), and <code>folio.config.json</code> must not be deleted until
-it is replaced deliberately (<code>qou-yf1y</code>, step 5).</p>
+<p><strong>Both of its rulings still bind</strong> and <a href="../qou-n4r9/"><code>qou-n4r9</code></a> respects them: the pin bump is
+the owner's call (<a href="../qou-8321/"><code>qou-8321</code></a>), and <code>folio.config.json</code> must not be deleted until
+it is replaced deliberately (<a href="../qou-yf1y/"><code>qou-yf1y</code></a>, step 5).</p>
 <p>One correction to this bean's step table: it lists <code>harness.json</code> as <strong>done</strong>.
-Measured against platform main <code>42ccfb38b63</code>, <code>harness.json</code> <strong>fails the
+Measured against platform main <a href="https://github.com/litlfred/qou/commit/42ccfb38b63"><code>42ccfb38b63</code></a>, <code>harness.json</code> <strong>fails the
 declaration test</strong> — <code>findDeclarationFile</code> requires the filename stem to equal
 the <code>name</code> field, and <code>harness</code> ≠ <code>qou</code>. The platform's own phrase for that
 state is "the rename-half-done case <code>check:instance-config</code> already reports".
 It was done against the platform of 2026-09-20 and the platform has moved.</p>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-n4r9</code> (work-plan reorganisation 2026-10-04). Evidence: [B] body: "this epic [n4r9] supersedes it"; keep as record of 2026-09-20 stop ruling; reparent its 5 children
+<p>Duplicate of <a href="../qou-n4r9/"><code>qou-n4r9</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] body: "this epic [n4r9] supersedes it"; keep as record of 2026-09-20 stop ruling; reparent its 5 children
 Content is untouched; only this work item is closed.</p>
 
 

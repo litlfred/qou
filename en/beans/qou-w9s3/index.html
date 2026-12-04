@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Not a forked script — two different audits sharing a filename</h2>
-<p><code>qou-zuln</code> recorded <code>witness_provenance_audit.py</code> as one of 4 "diverged
+<p><a href="../qou-zuln/"><code>qou-zuln</code></a> recorded <code>witness_provenance_audit.py</code> as one of 4 "diverged
 forks". <strong>That characterisation is wrong for this pair.</strong> They differ by 760
 lines because they are <em>different audits</em>:</p>
 <table>
@@ -1231,14 +1231,14 @@ lines because they are <em>different audits</em>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>computations/audits/witness_provenance_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_provenance_audit.py"><code>computations/audits/witness_provenance_audit.py</code></a></td>
 <td>"I14 audit — witness provenance completeness"</td>
 <td>yes, referenced ×3</td>
 <td>yes</td>
 <td>yes</td>
 </tr>
 <tr>
-<td><code>computations/witness_provenance_audit.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_provenance_audit.py"><code>computations/witness_provenance_audit.py</code></a></td>
 <td>"Does a witness's <code>scriptFile</code> actually WRITE that witness?"</td>
 <td><strong>no</strong></td>
 <td><strong>no</strong></td>
@@ -1246,7 +1246,7 @@ lines because they are <em>different audits</em>:</p>
 </tr>
 </tbody>
 </table>
-<p>The other three pairs in <code>qou-zuln</code> may or may not be true forks; this one is
+<p>The other three pairs in <a href="../qou-zuln/"><code>qou-zuln</code></a> may or may not be true forks; this one is
 not, and each should be checked individually rather than treated as a class.</p>
 <h2>The top-level one WORKS, and finds real defects</h2>
 <p>Ran it. Exit 0, no witness written, and it ships <code>--strict</code> (exit 1),
@@ -1260,8 +1260,8 @@ not, and each should be checked individually rather than treated as a class.</p>
 <p><strong>NOT_A_PRODUCER — confirmed by hand.</strong> Both named scripts exist and contain
 the string "witness" ZERO times, so they provably cannot write these:</p>
 <ul>
-<li><code>computations/psl27-irrep-verification.witness.json</code> -> <code>psl27_irrep_verification.py</code></li>
-<li><code>computations/sigma-all-evaluator.witness.json</code> -> <code>sigma_all_evaluator.py</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/psl27-irrep-verification.witness.json"><code>computations/psl27-irrep-verification.witness.json</code></a> -> <code>psl27_irrep_verification.py</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sigma-all-evaluator.witness.json"><code>computations/sigma-all-evaluator.witness.json</code></a> -> <code>sigma_all_evaluator.py</code></li>
 </ul>
 <p>Re-running the named producer regenerates nothing, while <code>run_pipeline</code>
 treats the witness as current — exactly the failure the audit's own docstring
@@ -1275,35 +1275,35 @@ non-Python producers, which is legitimate:</p>
 <p>The other three name <code>.py</code> files that are absent:
 <code>phase_transition_sdp_derivation.py</code>, <code>qbeta_c3_faddeev_rogers_probe.py</code>,
 <code>qbeta_w_odd_categorical_net_probe.py</code>.</p>
-<h2>This is the qou-j6gb pattern again</h2>
+<h2>This is the <a href="../qou-j6gb/">qou-j6gb</a> pattern again</h2>
 <p><code>precision-gates.sh</code>'s GATES array carries this warning in its own comment:</p>
 <blockquote>
 <p><strong>A GATE OUTSIDE THIS ARRAY IS A GATE NOBODY RUNS.</strong> (2026-08-10, bean
-qou-j6gb) <code>mpf_import_time_dps_audit.py</code> was written 2026-08-07, worked
+<a href="../qou-j6gb/">qou-j6gb</a>) <code>mpf_import_time_dps_audit.py</code> was written 2026-08-07, worked
 from the start, and was in no array — so nothing ran it. Its defect class
 then landed five more times. […] When you write a detector, wiring it here
 is the half that makes it a gate.</p>
 </blockquote>
 <p>Same shape, second instance. And the class this one detects is precisely the
-knot-volumes bug fixed in #5170 — a witness whose named producer does not
+knot-volumes bug fixed in <a href="https://github.com/litlfred/qou/issues/5170">#5170</a> — a witness whose named producer does not
 write it. <strong>This audit would have caught it.</strong></p>
 <h2>Recommendation: wire it ADVISORY, not blocking</h2>
 <p>It starts red (7 findings), and the GATES array's own note says a gate that
 is red on arrival gets skipped, which is how a checker goes quiet. The
 existing precedent is the <code>audits-tree raw-float64 (advisory)</code> entry: added
 non-blocking, with the backlog named, to be flipped once drained.</p>
-<p>Not wired here: siblings are actively editing that array right now (#5159
-adds a fourth gate, #5124 adds two more), so a concurrent edit would collide.
+<p>Not wired here: siblings are actively editing that array right now (<a href="https://github.com/litlfred/qou/issues/5159">#5159</a>
+adds a fourth gate, <a href="https://github.com/litlfred/qou/issues/5124">#5124</a> adds two more), so a concurrent edit would collide.
 Wire it after those land.</p>
 <h2>Wired (advisory) — the hold condition cleared</h2>
-<p>Recorded as "not wired: #5159 and #5124 are editing that array". Re-checked:</p>
+<p>Recorded as "not wired: <a href="https://github.com/litlfred/qou/issues/5159">#5159</a> and <a href="https://github.com/litlfred/qou/issues/5124">#5124</a> are editing that array". Re-checked:</p>
 <ul>
-<li><strong>#5159 merged</strong> (22:10). Notably its own "deliberately not done" section
+<li><strong><a href="https://github.com/litlfred/qou/issues/5159">#5159</a> merged</strong> (22:10). Notably its own "deliberately not done" section
 describes the SAME output-path clobber bug, scoped out for its own PR — so
-four sessions hit that one independently tonight (this one, #5159, #5124,
-and #5141 which actually landed the fix).</li>
-<li><strong>#5124 still open, but does NOT touch <code>precision-gates.sh</code></strong> — its own
-precision-gates fix was superseded by #5141 and resolved <code>--theirs</code>, so the
+four sessions hit that one independently tonight (this one, <a href="https://github.com/litlfred/qou/issues/5159">#5159</a>, <a href="https://github.com/litlfred/qou/issues/5124">#5124</a>,
+and <a href="https://github.com/litlfred/qou/issues/5141">#5141</a> which actually landed the fix).</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/5124">#5124</a> still open, but does NOT touch <code>precision-gates.sh</code></strong> — its own
+precision-gates fix was superseded by <a href="https://github.com/litlfred/qou/issues/5141">#5141</a> and resolved <code>--theirs</code>, so the
 file dropped out of its diff (verified against its head: 32 files, none
 matching <code>precision-gates</code> or <code>witness_provenance</code>).</li>
 </ul>
@@ -1422,7 +1422,7 @@ means "module documented" and it already carries <code>evaluator_module</code>.<
 investigation: renamed, deleted, or never existed. Not mechanical.</li>
 </ol>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-7aum</code> (work-plan reorganisation 2026-10-04). Evidence: [B] unrun provenance audit wired nowhere - same gap as 7aum
+<p>Duplicate of <a href="../qou-7aum/"><code>qou-7aum</code></a> (work-plan reorganisation 2026-10-04). Evidence: [B] unrun provenance audit wired nowhere - same gap as 7aum
 Content is untouched; only this work item is closed.</p>
 
 

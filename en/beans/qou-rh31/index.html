@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Exposed 2026-08-23 while re-running the <code>load_q_50dps</code> callers (PR #5494,
-bean <code>qou-dkm2</code>). <strong>NOT caused by the pin change</strong> — measured, see below.</p>
+<p>Exposed 2026-08-23 while re-running the <code>load_q_50dps</code> callers (<a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>,
+bean <a href="../qou-dkm2/"><code>qou-dkm2</code></a>). <strong>NOT caused by the pin change</strong> — measured, see below.</p>
 <h2>The three failing assertions</h2>
 <pre><code>numeric_z_series_depth_le2               2.04e-71  ->  0.1260658347330721
 numeric_tr_T121_closed_form              5.43e-71  ->  0.1397230640399885
@@ -1267,7 +1267,7 @@ break. The 2026-08-11 change to <code>y_lambda_wenzl_bridge.py</code> was almost
 the D migration, which is why the July witness predates it.</p>
 <p><strong>The identity is NOT broken.</strong> It holds exactly, in D. What is broken is the
 z the probe compares it against.</p>
-<h2>This also answers qou-324i, which I had left open</h2>
+<h2>This also answers <a href="../qou-324i/">qou-324i</a>, which I had left open</h2>
 <p>I recorded there that I would <strong>not</strong> claim <code>load_q_50dps</code>'s z is <em>the</em> Markov
 parameter, because a brane-tower pair weight sharing a formula with it is a
 glyph-collision hazard. That question is now answered by measurement: the
@@ -1277,10 +1277,10 @@ holds with z_D. Two callers also name it outright —
 as <code>ZMARK</code>.</p>
 <p>So: <strong><code>load_q_50dps</code> is a live convention-C site under the canonical-D regime,
 with 24 consumers binding its z.</strong> The convention-C detector does not see it
-because it is a tuple-element return — the blindness recorded in qou-324i.</p>
+because it is a tuple-element return — the blindness recorded in <a href="../qou-324i/">qou-324i</a>.</p>
 <h2>Not fixed here</h2>
 <p>Switching the returned z to z_D moves 24 producers' numbers. That belongs with
-the convention-D tranche (<code>qou-cds1</code> / <code>qou-cds2</code>), not with a q₀-pin PR, and
+the convention-D tranche (<a href="../qou-cds1/"><code>qou-cds1</code></a> / <a href="../qou-cds2/"><code>qou-cds2</code></a>), not with a q₀-pin PR, and
 some consumers may use the returned z in a <strong>pair-weight</strong> role
 (<code>compute_t2_t3_from_vols</code> uses <code>T3 = z²·Σ_{i&#x3C;j}</code>) rather than the Markov role —
 which still needs the per-consumer read before anything is changed.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T15:08:23Z">2026-08-21 15:08 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:26Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while fixing <code>qou-4e5k</code>: the witness whose assertion named that defect had
+<p>Found while fixing <a href="../qou-4e5k/"><code>qou-4e5k</code></a>: the witness whose assertion named that defect had
 been sitting on main, failing, for twelve days. It is not alone.</p>
 <h2>Measured on origin/main, 2026-08-21</h2>
 <p>Scanned every <code>*.witness.json</code> under <code>computations/</code> excluding <code>_deprecated/</code>:</p>
@@ -1234,14 +1234,14 @@ been sitting on main, failing, for twelve days. It is not alone.</p>
 disk, and the file was committed with the failure recorded in it. Nothing
 consumes the field.</p>
 <h2>The instance that proves it matters</h2>
-<p><code>computations/tr-m-algebraic-q.witness.json</code>, computedAt 2026-08-09:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/tr-m-algebraic-q.witness.json"><code>computations/tr-m-algebraic-q.witness.json</code></a>, computedAt 2026-08-09:</p>
 <pre><code>allPassed: false
 symbolic_delta_matches_li2q   computed=1.3381598e-06  tol=1e-12  passed=FALSE
 </code></pre>
 <p>That assertion names, precisely and numerically, a real defect: two definitions
 of the colour split δ disagreeing by exactly ℏ³. I rediscovered it independently
 twelve days later by measuring a deuteron trace, having no idea the repo had
-already written it down. Fixed under <code>qou-4e5k</code>; the same witness now reports
+already written it down. Fixed under <a href="../qou-4e5k/"><code>qou-4e5k</code></a>; the same witness now reports
 6.51e-19 and <code>allPassed: true</code>.</p>
 <p>Its sibling assertion is the other half of the lesson. <code>algebraic_q0_matches_transfer</code>
 was <strong>passing</strong> at <code>6.88e-08</code> against <code>tolerance=1e-07</code> — 69% of a budget whose
@@ -1269,7 +1269,7 @@ especially pointed: those are <em>the corpus's own discipline checks</em>, red, 
 <p>Two things, in order:</p>
 <ol>
 <li><strong>A gate.</strong> Something must fail when a witness with <code>allPassed: false</code> is
-committed. <code>scripts/precision-gates.sh</code> is the established hand-run preflight
+committed. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> is the established hand-run preflight
 and has the right shape; a <code>--changed</code> mode makes it cheap. Note the standing
 ruling (AGENTS.md, 2026-08-09) that <code>witness-staleness.yml</code> stays
 <code>workflow_dispatch</code>-only — so this belongs in the preflight, not in CI, and
@@ -1294,8 +1294,8 @@ for p in sorted(pathlib.Path("computations").rglob("*.witness.json")):
 PY
 </code></pre>
 <h2>GATED 2026-08-21 — and the count was 111/137, not 108</h2>
-<p><code>computations/witness_failed_assertion_audit.py</code>, wired <strong>blocking</strong> into
-<code>scripts/precision-gates.sh</code>, baselined at 111 witnesses / 137 failed
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_failed_assertion_audit.py"><code>computations/witness_failed_assertion_audit.py</code></a>, wired <strong>blocking</strong> into
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, baselined at 111 witnesses / 137 failed
 assertions. Self-test 8/8. Full suite: all blocking gates green, exit 0.</p>
 <p><strong>Correcting my own figure above.</strong> I reported 108. The real count is <strong>111
 witnesses / 137 assertions</strong>. My first scan keyed only on <code>allPassed is False</code>
@@ -1357,7 +1357,7 @@ to make the remaining 100 legible.</p>
 <li>Then drain the 66 top-level, oldest first.</li>
 </ol>
 <h2>RETRACTION 2026-08-21 — my "next step" was wrong, and so was my reading of it</h2>
-<p>I proposed re-schemaing the 11 <code>computations/audits/</code> witnesses as category 3,
+<p>I proposed re-schemaing the 11 <a href="https://github.com/litlfred/qou/tree/HEAD/computations/audits"><code>computations/audits/</code></a> witnesses as category 3,
 "backlog counters wearing a pass/fail assertion". <strong>Retracted.</strong> I checked three
 before touching them:</p>
 <pre><code>fitted-labelled-canonical-audit  no_fitted_labelled_canonical  computed=8   expected=0
@@ -1384,7 +1384,7 @@ canonical. Already covered by the <code>q0-value drift ratchet</code> already wi
 <code>metallic_q_wenzl_sign_sweep.py:61</code>), I measured the literal <code>1.1099785955541805</code>
 against the muon string in <code>q-pinning-50-digit.witness.json</code>, found a 2.84e-12
 gap, and drafted it as a <strong>corrupted muon transcription</strong>. It is the opposite.
-From <code>computations/q0_provenance_audit.py:44</code>:</p>
+From <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0_provenance_audit.py#L44"><code>computations/q0_provenance_audit.py:44</code></a>:</p>
 <pre><code>Q_MUON = 1.1099785955541805        # &#x3C;- the CANONICAL muon
 Q_MUON_50 = "1.10997859555418057528159407960950937799328227995870"
   "DERIVED not typed: q_muon_at(60) from CODATA m_mu/m_e and Vol(4_1)
@@ -1401,7 +1401,7 @@ experimental uncertainty on q_muon</strong> (CODATA <code>m_mu/m_e = 206.7682830
 What is wrong with the 243-witness string is <strong>reproducibility, not accuracy</strong> —
 it cannot be regenerated from the stated inputs.</p>
 <p>Net: the two sweeps are off-canon only by <em>pin choice</em> (proton is the compute
-default per the 2026-08-07 directive and R2), which is <code>qou-1c4y</code>'s migration and
+default per the 2026-08-07 directive and R2), which is <a href="../qou-1c4y/"><code>qou-1c4y</code></a>'s migration and
 is explicitly not authorised as a bulk sweep. No unclaimed drain for me here.</p>
 <h2>Corrected next step</h2>
 <p>Not the 11 audits as a schema change. Drain what they NAME, and the cheapest
@@ -1431,13 +1431,13 @@ float64 enters.</p>
 <h3>The missing-provenance backlog is concentrated in the chi-* family</h3>
 <p>Of the 44, the visible majority are <code>chi-*-at-q0-50dps*</code> — missing
 <code>['engine', 'scriptFile', 'commitSha']</code> or just <code>['scriptFile']</code>. That is the
-same family carrying the nine colour-blind chi caches (<code>45789ddfa0</code>) and four of
+same family carrying the nine colour-blind chi caches (<a href="https://github.com/litlfred/qou/commit/45789ddfa0"><code>45789ddfa0</code></a>) and four of
 the five remaining structurally-convention-C witnesses. A family with no
 <code>scriptFile</code> cannot be regenerated by <code>run_pipeline</code>, which is plausibly WHY its
 convention staleness persisted: nothing downstream knew how to rebuild it.
 Worth checking as a common cause rather than a coincidence.</p>
 <h3>Hazard found on the way: two files share one basename</h3>
-<p><code>computations/audits/witness-provenance-audit.witness.json</code> records
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness-provenance-audit.witness.json"><code>computations/audits/witness-provenance-audit.witness.json</code></a> records
 <code>scriptFile: witness_provenance_audit.py</code> — a bare basename, and there are TWO:</p>
 <pre><code>computations/witness_provenance_audit.py         verdicts WRITES / UNCONFIRMED /
                                                  NOT_A_PRODUCER / SCRIPT_MISSING
@@ -1529,7 +1529,7 @@ turned one true positive into ~162 false ones.</p>
 <p>The <code>chi-helium-3-h9-...-matrix-m</code> miss is still real. The correct predicate is
 not "does a producer field exist" but <strong>"does the single mentioning <code>.py</code>
 actually WRITE this witness?"</strong> — which is exactly the WRITES/UNCONFIRMED verdict
-that <code>computations/witness_provenance_audit.py</code> (the <em>other</em> file of that name,
+that <a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_provenance_audit.py"><code>computations/witness_provenance_audit.py</code></a> (the <em>other</em> file of that name,
 see the basename hazard above) already computes. Wiring that verdict into
 <code>has_reader</code> is the right fix and is not a one-predicate change; it needs the two
 tools joined.</p>
@@ -1547,7 +1547,7 @@ a finding.</p>
 count depends on the state of unrelated files</strong>, so two honest runs days apart
 can disagree without anything relevant having changed. A gate cannot be built on
 it until that is understood. Committing the reproducible 55/227.</p>
-<p>In-progress in Round 99 PR litlfred/qou#8444.</p>
+<p>In-progress in Round 99 PR <a href="https://github.com/litlfred/qou/issues/8444">litlfred/qou#8444</a>.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

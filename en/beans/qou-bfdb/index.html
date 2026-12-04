@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T12:47:15Z">2026-09-03 12:47 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:27Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1227,7 +1227,7 @@ details.bb-more > .bb-log-list {
 >>> type(atom.D_PN).__name__
 'float'
 </code></pre>
-<p><code>D_PN = pn_interface_offset(q0)</code> in <code>tools/pyhecke/python/pyhecke/atom.py:75</code>
+<p><code>D_PN = pn_interface_offset(q0)</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/tools/pyhecke/python/pyhecke/atom.py#L75"><code>tools/pyhecke/python/pyhecke/atom.py:75</code></a>
 therefore carries <strong>2.0087e-16</strong> relative error against the same identity
 evaluated at 50 dps (<code>pn_interface_offset(q_at(50))</code>).</p>
 <p>The blast radius is in that file's own comment, two lines above the binding:</p>
@@ -1237,7 +1237,7 @@ evaluated at 50 dps (<code>pn_interface_offset(q_at(50))</code>).</p>
 file.</p>
 </blockquote>
 <h2>Why this is filed, not fixed</h2>
-<p>Found while draining <code>qou-b7cf</code> (PR #6489), where two probes launder
+<p>Found while draining <a href="../qou-b7cf/"><code>qou-b7cf</code></a> (<a href="https://github.com/litlfred/qou/pull/6489">PR #6489</a>), where two probes launder
 <code>D_PN</code> at 40 dps. Those two sites are fixed there by recomputing
 <code>pn_interface_offset(q_at(mp.mp.dps))</code> locally - correct for those probes,
 but it does not touch the module constant every other consumer reads.</p>
@@ -1250,11 +1250,11 @@ sign-off, not an idle-pass drain.</p>
 <p>The additive-twin pattern is exactly how <code>build_nucleon_nf_mp</code> went stale:
 a twin with <strong>zero consumers</strong> drifted four days behind its float sibling
 while its docstring still claimed 1.4e-16 agreement, and the real
-divergence was 2288 % (fixed in PR #6489). If this is done as a twin,
+divergence was 2288 % (fixed in <a href="https://github.com/litlfred/qou/pull/6489">PR #6489</a>). If this is done as a twin,
 the twin needs a test that fails when the two disagree - not a docstring
 recording a measurement that nothing re-runs.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8324, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8324">#8324</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

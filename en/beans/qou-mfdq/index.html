@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T15:56:47Z">2026-09-14 15:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:45Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1231,7 +1231,7 @@ that are literally one line, no <code>uses</code>, no <code>lean</code>, no <cod
 <code>cites</code>, no <code>interprets</code> — and is therefore at "the lowest epistemic tier the
 corpus has".</p>
 <p><strong>The <code>.ts</code> claim is true. The framing was wrong.</strong> The <code>.md</code> body of
-<code>brings-surface/thurston-relaxation.md</code> carries a markdown cross-reference:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/thurston-relaxation.md"><code>brings-surface/thurston-relaxation.md</code></a> carries a markdown cross-reference:</p>
 <blockquote>
 <p>(<a href="#conj:algebraic-geometric-dilog-equivalence">pole-to-cusp bijection</a>(1))</p>
 </blockquote>
@@ -1245,7 +1245,7 @@ and the corpus-grepper's) cannot see a <code>.md</code>-body cross-reference.</p
 and an agent measuring dependency structure from manifests alone will
 under-report connections that exist in prose with an explicit <code>#label</code>.</p>
 <h2>Finding 1 — clause (1) is a bijection between an n-set and a 4-set</h2>
-<p><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code>, clause (1), verbatim:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md"><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code></a>, clause (1), verbatim:</p>
 <blockquote>
 <p><em>(<strong>Pole-to-cusp bijection.</strong>) The roots ${x = q^{-k} : k = 0, \dots, n-1}$
 of the denominator $(x; q)_n$ are in bijection with the ideal vertices of a
@@ -1277,7 +1277,7 @@ already states: the poles <strong>seed the Newton iteration</strong> on the glui
 equations. Seeding is not a bijection, and needs no cardinality match.</li>
 </ul>
 <h2>Finding 2 — <code>pole_cusp_bijection_proved</code> proves no bijection and mentions no cusp</h2>
-<p><code>mass-theory/algebraic-geometric-dilog-equivalence.lean:250</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.lean#L250"><code>mass-theory/algebraic-geometric-dilog-equivalence.lean:250</code></a>:</p>
 <pre><code class="language-lean">theorem pole_cusp_bijection_proved (q : ℝ) (hq : q ≠ 0) (n : ℕ) :
     ∃ z : Fin n → ℝ, (∀ k : Fin n, z k = q ^ (-(k : ℤ)))
       ∧ (∀ k : Fin n, denomPolyLocal q (z k) n = 0)
@@ -1298,13 +1298,13 @@ checklist to ask <em>"is the pole-to-cusp bijection proved?"</em> finds a sorry-
 theorem named <code>pole_cusp_bijection_proved</code> and stops. The name is a trap laid
 for exactly the discipline AGENTS.md mandates.</p>
 <p><strong>Prior art, checked — this is NOT a re-report.</strong>
-<code>docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md</code> already
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md"><code>docs/audits/2026-07-11-algebraic-geometric-dilog-provability.md</code></a> already
 records that the pole half is provable and the cusp half is open (its lines
 38/41/46). It refers to the then-current <em>class field</em> <code>pole_cusp_bijection</code>.
 That field has since been removed; the <strong>theorem</strong> now carries the name with
 <code>_proved</code> appended, which is strictly stronger than what the audit reviewed.</p>
 <h2>Finding 3 — the borrowed-name detector is blind to this BY CONSTRUCTION</h2>
-<p><code>scripts/lean-borrowed-name-audit.py</code> <strong>runs on this very file and flags a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-borrowed-name-audit.py"><code>scripts/lean-borrowed-name-audit.py</code></a> <strong>runs on this very file and flags a
 different declaration</strong> (<code>asymptotic_volume_of_vc:286</code>, <code>major</code>, ledgered
 <code>proof-borrowed-name</code>). It does not flag <code>pole_cusp_bijection_proved</code>, and that
 is not a tuning miss — it is structural:</p>
@@ -1325,8 +1325,8 @@ write path, not a data shape, not a naming-heuristic false positive. It is
 <strong>the vocabulary the detector borrows from</strong>: it can ask <em>"is this named after
 someone whose theorem it does not use?"</em> and cannot ask <em>"is this named after
 a mathematical claim it does not make?"</em></p>
-<p><strong>Not added to <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></strong> — the
-row-count line is contended (PR #7342 was adding a row concurrently, and I
+<p><strong>Not added to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a></strong> — the
+row-count line is contended (<a href="https://github.com/litlfred/qou/pull/7342">PR #7342</a> was adding a row concurrently, and I
 asked them to renumber). Whoever adds it should re-count the table first; that
 line has been stale six times.</p>
 <h2>The decision for the owner</h2>
@@ -1364,8 +1364,8 @@ a more useful answer than either "it's real" or "it's decorative".</p>
 <hr>
 <h2>🛑 CORRECTION (2026-09-14, same day): Finding 2 is a RE-REPORT, and this bean said it was not</h2>
 <p>Finding 2 above asserts, in bold, <strong>"Not a re-report."</strong> That is <strong>false</strong>, and
-it merged to <code>main</code> in PR #7364 before I caught it.</p>
-<p><strong><code>docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md</code>
+it merged to <code>main</code> in <a href="https://github.com/litlfred/qou/pull/7364">PR #7364</a> before I caught it.</p>
+<p><strong><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md"><code>docs/audits/2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md</code></a>
 already contains the finding, ten days earlier, with the same reasoning and a
 proposed name.</strong> Its §"Claim-shape defect" box, verbatim:</p>
 <blockquote>
@@ -1431,12 +1431,12 @@ the owner's explicit "rename" on top.</p>
 <p><strong>Dated docs deliberately left carrying the old name</strong> (3 files, 4 lines):
 <code>2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md</code>,
 <code>2026-09-04-how-the-hyperbolic-volume-could-arise-from-qou.md</code> (×3),
-<code>docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md</code>. Same
-decision as the <code>4.66e6</code> drain (<code>qou-3nva</code>): dated audits are records of their
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md"><code>docs/coordination/2026-07-24-delta-lambda-binding-front-convergence.md</code></a>. Same
+decision as the <code>4.66e6</code> drain (<a href="../qou-3nva/"><code>qou-3nva</code></a>): dated audits are records of their
 own analysis. Whether to mark the 2026-09-04 recommendation as landed is a
 separate, cheap call and is <strong>not</strong> taken here.</p>
 <hr>
-<h2>EXPLORED 2026-09-14 (PR #7401, issue #7400) — Finding 1's framing was wrong, and Finding 3 has a sharper second half</h2>
+<h2>EXPLORED 2026-09-14 (<a href="https://github.com/litlfred/qou/pull/7401">PR #7401</a>, <a href="https://github.com/litlfred/qou/issues/7400">issue #7400</a>) — Finding 1's framing was wrong, and Finding 3 has a sharper second half</h2>
 <p>The owner asked for both open findings to be explored. Both survive; both were
 mis-framed here, and in opposite directions.</p>
 <h3>Finding 1 — I framed a settled question as an open one</h3>
@@ -1475,14 +1475,14 @@ parameters" (the producer <strong>never imported snappy in any commit</strong>;
 discriminant roots of the colour-tube cubic), and "the residual after one Newton
 step" (9 of 10 runs, up to 11 iterations). The witness refutes it in its own
 <code>caveats</code>. The sibling block describes the <strong>same</strong> witness correctly.</p>
-<p><strong>Landed in #7401:</strong> the §Witness rewrite, clause (1) and the Kashaev table row
+<p><strong>Landed in <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>:</strong> the §Witness rewrite, clause (1) and the Kashaev table row
 retargeted to tetrahedra, a scoping note recording that <code>n</code> is still unpinned,
 and the sixth "depth" sense registered in <code>notation-collisions.md</code>. I
 recommended deferring the clause (1) repair until <code>n</code> is pinned; <strong>the owner
 directed it</strong>, and that is recorded in the commit.</p>
 <p><strong>Split out:</strong> the two dead <code>conj:</code> labels both producers declare, and the dead
 <code>prop:jet-gb-pl-correspondence</code> behind <code>thurston-relaxation</code>'s "GB-PL
-bijection", are <code>qou-3kni</code> — including why the producer docstrings were NOT
+bijection", are <a href="../qou-3kni/"><code>qou-3kni</code></a> — including why the producer docstrings were NOT
 edited (neither producer can be re-run here: no <code>snappy</code>, and local <code>mpmath</code>
 1.3.0 against the witness's 1.4.1).</p>
 <h3>Finding 3 — mechanism confirmed, one claim downgraded, one half added</h3>
@@ -1500,9 +1500,9 @@ provable declarations (7 also eponym-free, so never scored at all), and the 3
 that do reach classification look legitimate. So the asymmetry is real but
 nearly benign — weaker than this bean implied.</p>
 <p><strong>The class is not benign, and is now measurable.</strong> Guard
-<code>scripts/lean-structure-word-audit.py</code> (taxonomy <strong>row 46</strong>, added #7401) finds
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-structure-word-audit.py"><code>scripts/lean-structure-word-audit.py</code></a> (taxonomy <strong>row 46</strong>, added <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>) finds
 <code>pole_cusp_bijection_proved</code> as the <strong>sole</strong> <code>bijection</code> member at <code>926f2c71ec^</code>
-and zero after the rename, and <strong>13 live members under <code>iff</code></strong> — <code>qou-bybn</code>.</p>
+and zero after the rename, and <strong>13 live members under <code>iff</code></strong> — <a href="../qou-bybn/"><code>qou-bybn</code></a>.</p>
 <p>🛑 <strong>My first calibration of that probe reported 173 <code>unique</code> hits and every one
 was Mathlib's uniqueness idiom</strong> (<code>(a b : T) … : a = b</code>, no <code>∃!</code>). 173 false
 positives from one convention I did not know, in the probe written to extend
@@ -1527,14 +1527,14 @@ AGENTS.md's agent-memory figures are stale — it states "195-419 lines for
 MEMORY.md and 412-657 for the directory"; measured, <code>lean-verifier</code> is <strong>721</strong>
 and its directory <strong>2484</strong>, and three of five directories exceed the stated
 range. Not fixed here.</p>
-<h2>Progress Update (Round 59 — PR #8316)</h2>
+<h2>Progress Update (Round 59 — <a href="https://github.com/litlfred/qou/pull/8316">PR #8316</a>)</h2>
 <ul>
-<li><strong>Status:</strong> <code>in-progress</code> (opened <code>litlfred/qou#8316</code>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <code>53b4a670e74a8018b8da97a71f572d818338e732</code>, C1 <code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code>).</li>
+<li><strong>Status:</strong> <code>in-progress</code> (opened <a href="https://github.com/litlfred/qou/issues/8316"><code>litlfred/qou#8316</code></a>, branch <code>claude/round59-devacuify-6qbv-b9cj</code>, HEAD <a href="https://github.com/litlfred/qou/commit/53b4a670e74a8018b8da97a71f572d818338e732"><code>53b4a670e74a8018b8da97a71f572d818338e732</code></a>, C1 <a href="https://github.com/litlfred/qou/commit/76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03"><code>76d4ce5f89f2c26a87c0da074bf6c76b37e0ea03</code></a>).</li>
 <li><strong>Target:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/QPochhammerPoles.lean</code> + 80-dps witness <code>computations/probes/round59-devacuify-6qbv-b9cj.witness.json</code> (<code>scriptHash = 80c9bce8d43a</code>, <code>allPassed = true</code>, <code>0</code> <code>float64</code>).</li>
 <li><strong>Updated at:</strong> <code>2026-11-17T10:55:34Z</code>.</li>
 </ul>
 <h2>2026-11-20 — w16 note: Finding 1 appears already addressed on main</h2>
-<p><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code> clause (1) now reads "in bijection
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.md"><code>mass-theory/algebraic-geometric-dilog-equivalence.md</code></a> clause (1) now reads "in bijection
 with the <strong>n ideal tetrahedra</strong> of a hyperbolic triangulation of … K_S, the root of index
 k labelling the tetrahedron whose shape parameter it seeds", and <code>thurston-relaxation.md</code>
 matches. The n-set ↔ 4-set mismatch is gone (cardinalities agree). Whether such an

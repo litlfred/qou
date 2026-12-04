@@ -1215,8 +1215,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found 2026-08-10 while verifying #4600 for landing.</p>
-<p>Two files in <code>.beans/</code> claim bean ID <code>qou-mpq5</code>:</p>
+<p>Found 2026-08-10 while verifying <a href="https://github.com/litlfred/qou/issues/4600">#4600</a> for landing.</p>
+<p>Two files in <code>.beans/</code> claim bean ID <a href="../qou-mpq5/"><code>qou-mpq5</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1249,14 +1249,14 @@ lemma) and <code>Matrix.SchurComplement</code>, none of which is the
 <code>GL(V) × S_n ↷ V^{⊗n}</code> double-centralizer, let alone <code>U_q(gl_N) × H_n(q)</code>.</p>
 <p>Because the file has no front-matter, no <code>beans</code> command surfaces it, so that
 finding is invisible to the tracker while looking like it was recorded.</p>
-<p>Fix: append the fragment's body to the real <code>qou-mpq5</code>, delete the fragment.
-Blocked on the owner's call about pushing to #4600's branch.</p>
-<h2>Closed 2026-08-11 — landed with #4600</h2>
+<p>Fix: append the fragment's body to the real <a href="../qou-mpq5/"><code>qou-mpq5</code></a>, delete the fragment.
+Blocked on the owner's call about pushing to <a href="https://github.com/litlfred/qou/issues/4600">#4600</a>'s branch.</p>
+<h2>Closed 2026-08-11 — landed with <a href="https://github.com/litlfred/qou/issues/4600">#4600</a></h2>
 <p>Verified on <code>main</code>: <code>.beans/</code> now holds exactly <strong>one</strong> <code>dim-v</code> file (4069 B,
 was 3475 B), and it carries the fragment's body — <code>## 🔥 Scope assessment (2026-08-02)</code> is present in the real bean. The headerless 593-byte mojibake
 file is gone, so the Mathlib-has-no-Schur–Weyl finding is visible to the
 tracker again.</p>
-<p>The owner-call this was blocked on became moot: #4600 was rebased and landed,
+<p>The owner-call this was blocked on became moot: <a href="https://github.com/litlfred/qou/issues/4600">#4600</a> was rebased and landed,
 carrying the fix, so no push to its branch was needed.</p>
 
 

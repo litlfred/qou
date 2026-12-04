@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-06T09:11:28Z">2026-09-06 09:11 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:28Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1252,8 +1252,8 @@ open and unasked.</strong> Absence of evidence, not evidence of absence: surface
 searched was filename+content greps over <code>docs/ content/ computations/</code> for
 saddle∧Bring (38 files) and for the two constants.</p>
 <h2>🛑 The Bring-saddle RESULT is a fit</h2>
-<p><code>docs/picard-lefschetz-plan.md</code> is titled <strong>"KEY RESULT — simultaneous 3-root
-product yields m_p to 0.0006%"</strong> and is listed uncaveated in <code>docs/README.md</code>.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/picard-lefschetz-plan.md"><code>docs/picard-lefschetz-plan.md</code></a> is titled <strong>"KEY RESULT — simultaneous 3-root
+product yields m_p to 0.0006%"</strong> and is listed uncaveated in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/README.md"><code>docs/README.md</code></a>.
 Its own text reports <strong>nine prescriptions tested</strong> — ratios 1.09, 23.5, 0.99,
 <strong>2.46</strong>, 1.26, 4.19, 7.74, 366.5, 0 — and marks the fourth <strong>"← WINNER"</strong>,
 because 2.460 is the factor that lands <code>m_p</code> on CODATA. That is
@@ -1270,7 +1270,7 @@ accuracy claim on it.</p>
 <li><strong>Answer the §2c question</strong> — the door most likely closed by accident.</li>
 <li>Re-status <code>picard-lefschetz-plan.md</code>: keep the geometry, demote the KEY
 RESULT, note the 1-of-9 and the excision.</li>
-<li>Do <strong>not</strong> re-derive the ladder here — that is <code>qou-cds1</code> and gates 1 and 2.</li>
+<li>Do <strong>not</strong> re-derive the ladder here — that is <a href="../qou-cds1/"><code>qou-cds1</code></a> and gates 1 and 2.</li>
 </ol>
 <p>Not measured: whether anything downstream consumes <code>A(q₀) ≈ 2.46</code>. Twelve other
 audits mention it; not triaged.</p>
@@ -1278,7 +1278,7 @@ audits mention it; not triaged.</p>
 <h2>Measured the Bring side directly (2026-09-06) — four new structural facts, one negative</h2>
 <p>Probe: <a href="../computations/probes/colour_cubic_discriminant_structure_probe.py"><code>computations/probes/colour_cubic_discriminant_structure_probe.py</code></a>,
 <strong>9/9</strong>, all <code>mpmath</code> + exact integer arithmetic, 0 NEW dirty on the ratchet.</p>
-<p><code>docs/picard-lefschetz-plan.md</code> records exactly one fact about the discriminant
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/picard-lefschetz-plan.md"><code>docs/picard-lefschetz-plan.md</code></a> records exactly one fact about the discriminant
 locus: the roots are all complex, and the pair nearest <code>z₀ = 0.104</code> is
 <code>z_c ≈ 0.106 ± 0.937i</code>. Four more fall straight out and none is written down
 anywhere:</p>
@@ -1361,11 +1361,11 @@ no pointer to any of it.</p>
 <p>Good news in it: because nothing consumes <code>A(q₀)</code>, <strong>re-statusing the document
 moves no numbers at all</strong> — it is a documentation fix, not a compute change.
 That strengthens recommendation 3 and makes it the cheapest of the four.</p>
-<h2>Progress (PR #8191)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8191">PR #8191</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/ResurgenceCasoratianAndBarSymmetrization.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/resurgence-casoratian-and-bar-symmetrization.witness.json</code> (<code>scriptHash: 2c8e09c0d6af</code>, <code>scriptCommitSha: e9de8818430aa7aa5b7c9bf66d2b0bab443b968f</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8191 (<code>8351218487c53d0f60e66b9d4c335ccaab315d98</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8191">PR #8191</a> (<a href="https://github.com/litlfred/qou/commit/8351218487c53d0f60e66b9d4c335ccaab315d98"><code>8351218487c53d0f60e66b9d4c335ccaab315d98</code></a>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What is and is not encoded</h2>
-<p><code>QuantumUniverse.blocks/centralIdem/frobWeight/dimQ</code> (landed #5021) encodes:
+<p><code>QuantumUniverse.blocks/centralIdem/frobWeight/dimQ</code> (landed <a href="https://github.com/litlfred/qou/issues/5021">#5021</a>) encodes:
 finitely many blocks, an idempotent endomorphism per block, non-vanishing
 Frobenius weight and quantum dimension.</p>
 <p>It does NOT encode mutual orthogonality of the idempotents
@@ -1245,8 +1245,8 @@ differently</strong> and should not be worked as one:</p>
 </tbody>
 </table>
 <p>Orthogonality is addable on its own and is the larger share of what
-"semisimple" is doing here. (Caught by Copilot on #5047; the first draft of
-this bean, and the Lean docstrings merged in #5021, conflated the two.)</p>
+"semisimple" is doing here. (Caught by Copilot on <a href="https://github.com/litlfred/qou/issues/5047">#5047</a>; the first draft of
+this bean, and the Lean docstrings merged in <a href="https://github.com/litlfred/qou/issues/5021">#5021</a>, conflated the two.)</p>
 <p>So the field as written is satisfied by a structure with idempotents that
 overlap and do not span. That is weaker than "semisimple" and the docstring says
 so, but the gap is real: the axiom's NAME promises Wedderburn and its TYPE
@@ -1261,7 +1261,7 @@ question first.</p>
 <p><code>centralIdem_orthogonal : ∀ b b', b ≠ b' → p_b ≫ p_b' = 0</code> added to all three
 synced copies, with <code>[zeroInst : HasZeroMorphisms C]</code> as the enabling instance
 field. <code>lean</code>-direct exit 0 on each; no <code>sorry</code>.</p>
-<p>This was the half Copilot's review on #5047 unblocked — the original bean text
+<p>This was the half Copilot's review on <a href="https://github.com/litlfred/qou/issues/5047">#5047</a> unblocked — the original bean text
 claimed both halves were gated on the <code>Preadditive</code> decision, which was wrong
 and would have left the valuable half unclaimed.</p>
 <h2>Remaining: completeness only</h2>
@@ -1272,8 +1272,8 @@ See <code>def:rigid-monoidal-category</code> §"We say <strong>C</strong> is <em
 the instance without settling that.</p>
 <p>Note the axiom is now meaningfully stronger than it was: with orthogonality,
 the blocks genuinely do not mix. What is missing is only that they <em>span</em>.</p>
-<p>QUEUED-BLOCKED 2026-08-15 (session qou-pq8k): blocked on owner's Preadditive decision per the originating discussion. Not dispatched.</p>
-<p>CAVEAT ANSWERED 2026-08-16 (bean qou-btq3): 'will existing instances still
+<p>QUEUED-BLOCKED 2026-08-15 (session <a href="../qou-pq8k/">qou-pq8k</a>): blocked on owner's Preadditive decision per the originating discussion. Not dispatched.</p>
+<p>CAVEAT ANSWERED 2026-08-16 (bean <a href="../qou-btq3/">qou-btq3</a>): 'will existing instances still
 typecheck under Preadditive/Linear' has no force — there are NO constructions of
 QuantumUniverse. Existence is an axiom; QuantumObservableUniverse's is a cited
 sorry. Both absorb a new structure field for free, with no proof obligation and
@@ -1328,7 +1328,7 @@ typed <code>Functor C (Type*)</code>. Not exactness, not faithfulness, not
 </ol>
 <p>This reframes the decision. <code>[Field k]</code> has survived not because it is right but
 because it is <strong>inert</strong> — it constrains nothing, so nothing has ever failed
-against it. Cf. <code>qou-btq3</code>: nothing constructs <code>QuantumUniverse</code> either.</p>
+against it. Cf. <a href="../qou-btq3/"><code>qou-btq3</code></a>: nothing constructs <code>QuantumUniverse</code> either.</p>
 <h3>The <code>End(𝟙) ≅ R</code> step is a second, separate assumption</h3>
 <p><code>Linear R C</code> supplies a ring map <code>R → End(𝟙_C)</code> (<code>r ↦ r • 𝟙</code>). It does <strong>not</strong>
 supply an iso — that needs 𝟙 simple / the category connected. So landing block
@@ -1339,7 +1339,7 @@ Two honest designs:</p>
 <li><strong>(b)</strong> <code>frobWeight : blocks → R</code> plus an explicit <code>unitEndEquiv : R ≃+* End(𝟙_C)</code>.</li>
 </ul>
 <p>The current code is (b) <strong>with the equiv missing</strong>, which is the unstated axiom.</p>
-<h3>Composes with the <code>IsUnit</code> finding on <code>qou-omuz</code></h3>
+<h3>Composes with the <code>IsUnit</code> finding on <a href="../qou-omuz/"><code>qou-omuz</code></a></h3>
 <p>Under <code>[CommRing R]</code> the prose's <em>"invertible in R"</em> is <code>IsUnit</code>, not <code>≠ 0</code>
 (2 ≠ 0 in ℤ, 2 not a unit). So the target shape for axiom 4 is
 <code>dimQ_isUnit : ∀ b, IsUnit (dimQ b)</code> — in <code>R</code> under design (b), or in the ring
@@ -1348,7 +1348,7 @@ Two honest designs:</p>
 <p><code>[CommRing R] [Preadditive C] [Linear R C]</code>, <code>IsUnit</code> in place of <code>≠ 0</code>, and the
 <code>End(𝟙) ≅ R</code> identification made an explicit field. Then <code>Σ p_b = 𝟙</code> — the
 remaining half of this bean — is expressible.</p>
-<p><strong>The risk to name before doing it</strong> (from <code>qou-btq3</code>): existence of a
+<p><strong>The risk to name before doing it</strong> (from <a href="../qou-btq3/"><code>qou-btq3</code></a>): existence of a
 <code>QuantumUniverse</code> is an <code>axiom</code>, and <code>QuantumObservableUniverse</code>'s is a cited
 <code>sorry</code>. Both absorb new structure fields <strong>for free</strong>. So this strengthens an
 axiomatised existence claim with no proof obligation and no checker firing — it
@@ -1387,8 +1387,8 @@ still promises more than its type delivers until completeness lands.</p>
 <p>Checked the tree rather than the bean, and this is fully landed. All four
 <code>QuantumUniverse</code> carriers now have it:</p>
 <ul>
-<li><code>quantum-universes/quantum-universe.lean</code></li>
-<li><code>quantum-observable-universes/quantum-observable-universe.lean</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/quantum-universe.lean"><code>quantum-universes/quantum-universe.lean</code></a></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean"><code>quantum-observable-universes/quantum-observable-universe.lean</code></a></li>
 <li><code>lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean</code></li>
 <li><code>lean/QOU/QuantumObservableUniverse/TrivialWitness.lean</code> (field <strong>and</strong> its
 instance, so the completeness axiom is discharged by a witness rather than

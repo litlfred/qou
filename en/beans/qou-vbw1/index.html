@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <code>qou-avtq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T22:02:31Z">2026-08-07 22:02 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The T4 crux probe's q0 was fixed (PR #4513) from the hardcoded 1.11020 to the
+<p>The T4 crux probe's q0 was fixed (<a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a>) from the hardcoded 1.11020 to the
 canonical proton-pinned constant 1.1099785827513808, read from
 <code>qou_substrate.constants.Q</code> rather than typed.</p>
 <p>ROOT CAUSE, for the record: not a typo but a UNIT CONFLATION. The substrate
@@ -1253,9 +1253,9 @@ is documented; the refresh should be its own reviewable change.</p>
 <p>WHAT SURVIVES THE CHANGE UNCHANGED, so the refresh is low-risk:</p>
 <ul>
 <li>the A-free invariant r = S_mu/S_p = -0.2453912076 is q0-FREE by construction
-(AfreeThetaConstraint.afree_invariant), so the central result of #4513 is
+(AfreeThetaConstraint.afree_invariant), so the central result of <a href="https://github.com/litlfred/qou/issues/4513">#4513</a> is
 untouched;</li>
-<li>every scope-(a) refutation in #4513 turned on straddling/order-of-magnitude,
+<li>every scope-(a) refutation in <a href="https://github.com/litlfred/qou/issues/4513">#4513</a> turned on straddling/order-of-magnitude,
 and a 0.6% shift moves none of them.
 What DOES move: L = ln^2 q0, A_crit (2.046 -> 2.054), and the numeric theta
 targets quoted in comparison tables.</li>
@@ -1299,11 +1299,11 @@ computations/qbeta/qbeta_t3_multiknot_binding_probe.py
 computations/probes/qbeta_3bp8_w2_direct_sheet_probe.py
 computations/probes/qbeta_3bp8_annihilator_continuation_probe.py
 computations/probes/qbeta_awpk_perwinding_stokes_41_probe.py</p>
-<h2>2026-10-10 — evidence re-check (verification sweep of <code>qou-avtq</code>)</h2>
-<p><strong>Verdict: DONE.</strong> Done: all consumers refreshed and the last one verified via qou-p2ka. Hygiene only: the ϑ values themselves remain evidence-unreliable (see qou-4kgh).</p>
-<p>Evidence: Commits 23b2a60cfe, 653f8d644e, 0b487dd722, ec09f40013 (last consumer), and 833e328165 (registry reads). All 9 named files now read <code>Q_50_DIGIT_STR</code> or <code>theta_t4()</code> from <code>computations/qbeta_t4_anchors.py</code>, or carry corrected 17-digit values, and the remaining <code>1.11020</code> hits are comments only. qou-p2ka (completed) verified the A2 re-run: residual 1.6719e-10 vs 1.6704e-10, verdict unchanged. <code>theta_t4</code> reproduces 0.0585920168400597 / 0.203132507018276.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> Done: all consumers refreshed and the last one verified via <a href="../qou-p2ka/">qou-p2ka</a>. Hygiene only: the ϑ values themselves remain evidence-unreliable (see <a href="../qou-4kgh/">qou-4kgh</a>).</p>
+<p>Evidence: Commits 23b2a60cfe, 653f8d644e, 0b487dd722, ec09f40013 (last consumer), and 833e328165 (registry reads). All 9 named files now read <code>Q_50_DIGIT_STR</code> or <code>theta_t4()</code> from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta_t4_anchors.py"><code>computations/qbeta_t4_anchors.py</code></a>, or carry corrected 17-digit values, and the remaining <code>1.11020</code> hits are comments only. <a href="../qou-p2ka/">qou-p2ka</a> (completed) verified the A2 re-run: residual 1.6719e-10 vs 1.6704e-10, verdict unchanged. <code>theta_t4</code> reproduces 0.0585920168400597 / 0.203132507018276.</p>
 <p>Status: <code>todo</code> → <code>completed</code>.
-Checked against qou <code>main</code> at <code>77695711d2</code>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
 
 
 </section>

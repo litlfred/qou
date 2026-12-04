@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T18:57:13Z">2026-08-24 18:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>MEASURED 2026-08-24, branch claude/excise-convention-c-2026-08-24.</p>
 <h2>Symptom</h2>
-<p><code>computations/binding_via_interface_knot.py</code> appears to hang. It does not:
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_via_interface_knot.py"><code>computations/binding_via_interface_knot.py</code></a> appears to hang. It does not:
 <code>py-spy dump</code> on the live PID and on an independent probe caught BOTH at the
 same line, in mpmath scalar arithmetic:</p>
 <pre><code>per_generator_V_hat_3A (computations/mass_at_3A_proper.py:757)
@@ -1276,16 +1276,16 @@ the matmul but still asks for sigma_i per lambda; a closed-form axial-
 distance diagonal would remove that too, and has not been checked.</li>
 </ul>
 <h2>Overlap</h2>
-<p>Main`s qou-fmoi sparse-chi_lambda work (97-186x) does not touch
+<p>Main`s <a href="../qou-fmoi/">qou-fmoi</a> sparse-chi_lambda work (97-186x) does not touch
 mass_at_3A_proper.py. Commit 6b21956c23 hit the same mpf-contamination class in
 chi_lambda_of_word. Adjacent, not duplicate.</p>
 <h2>Next</h2>
 <p>Patch mass_at_3A_proper.py:746-763 once the T/3He confirmation lands. Worth
-doing before the qou-37xc baseline campaign resumes -- that campaign is itself
+doing before the <a href="../qou-37xc/">qou-37xc</a> baseline campaign resumes -- that campaign is itself
 paying this cost.</p>
 <p>VERIFIED at A=3 (2026-08-24). Not via the timing harness — via the producer itself.</p>
 <p>delta_lambda_v_hat_z_transfer_phase5d_4 calls per_generator_V_hat_3A at A=3 and
-was the branch's longest pole: PR #5622 lists it as '2.5h+ per measurement', and
+was the branch's longest pole: <a href="https://github.com/litlfred/qou/pull/5622">PR #5622</a> lists it as '2.5h+ per measurement', and
 a run of it was killed at 2h47m. Under the patch it completes in <strong>1 second</strong>.</p>
 <p>The A=3 correctness check falls out for free: the committed C baseline witness
 (34b068f197) was produced by the UNPATCHED code in that 2.5h run; re-running the
@@ -1336,22 +1336,22 @@ is untouched by both and is not claimed closed by either.</p>
 raw-float64 drain of 248 -> 148 for the regenerated witness. That 148 came from
 a three-isotope run without <code>--with-4he</code>, compared against a four-isotope
 baseline. The like-for-like figure is <strong>248, flat</strong> — ratchet-neutral, not
-draining. See <code>qou-wlaf</code>.</p>
+draining. See <a href="../qou-wlaf/"><code>qou-wlaf</code></a>.</p>
 <hr>
 <h2>The "deeper item" is now PARTLY answerable — measured 2026-08-25</h2>
 <p>Both notes above end by saying the real item, that the seminormal path is
-float64 at all, is untouched by either fix. As of <code>a7aacec54</code> on <code>main</code> that is
+float64 at all, is untouched by either fix. As of <a href="https://github.com/litlfred/qou/commit/a7aacec54"><code>a7aacec54</code></a> on <code>main</code> that is
 no longer quite true: <code>hecke_characters.build_seminormal_matrices_mp(shape, q)</code>
 now exists as an exact-arithmetic twin returning <code>mp.matrix</code> (landed via
 <a href="https://github.com/litlfred/qou/pull/5763">#5763</a>, diagnosed as bean
-<code>qou-8xb1</code>). It is <strong>additive</strong> — the float64 builder is untouched, so nothing
+<a href="../qou-8xb1/"><code>qou-8xb1</code></a>). It is <strong>additive</strong> — the float64 builder is untouched, so nothing
 existing changed behaviour.</p>
 <p>Measured here, at 50 dps, for what it would cost the <em>gram-norm</em> consumer,
 which is matmul-bound rather than construction-bound:</p>
 <pre><code>lam=(3,2,1)    d=16    construct 0.00 s   one matmul  f64 0.15 ms   mp    4.5 ms    29x
 lam=(4,3,1,1)  d=216   construct 0.42 s   one matmul  f64 12.3 ms   mp 6883.8 ms   561x
 </code></pre>
-<p>Consistent with the 642x-at-d=162 figure <code>qou-d8gq</code> recorded, and the ratio
+<p>Consistent with the 642x-at-d=162 figure <a href="../qou-d8gq/"><code>qou-d8gq</code></a> recorded, and the ratio
 clearly <strong>grows with dimension</strong> rather than sitting at a constant.</p>
 <p>Consequence for <code>gram_norm_binding_probe</code>, which runs 2x(word length) matmuls
 per lambda:</p>
@@ -1367,9 +1367,9 @@ ratio grows with d that is a <strong>lower bound</strong>, not an estimate. Do n
 exists, it is affordable for the small-dimension consumers, and it is out of
 reach for the one this probe most wanted it for. Recording the numbers so the
 next agent does not have to re-derive them before deciding.</p>
-<p>Not doing the upgrade on PR #5775 — that probe declares itself float64 and
+<p>Not doing the upgrade on <a href="https://github.com/litlfred/qou/pull/5775">PR #5775</a> — that probe declares itself float64 and
 audit-only, the change would move every number it reports, and it belongs in a
-scoped PR against <code>qou-8xb1</code> rather than riding on a perf fix.</p>
+scoped PR against <a href="../qou-8xb1/"><code>qou-8xb1</code></a> rather than riding on a perf fix.</p>
 <h3>CORRECTION to the note above: the "~4 minutes for 3H" figure is WRONG</h3>
 <p>That note said the exact route made 3H/3He "viable" at roughly four minutes.
 Measured: a 3H <code>_gram_and_trace_mp</code> run has exceeded <strong>30 minutes</strong> without
@@ -1399,9 +1399,9 @@ hours" was reached the same way, so treat it as a lower bound that is probably
 much too low, which is the direction that keeps it honest.</p>
 <hr>
 <h2>The patch IS landed — correcting my own repeated claim (2026-08-25)</h2>
-<p>I stated three times, in this bean, in PR #5775, and to the owner, that the
+<p>I stated three times, in this bean, in <a href="https://github.com/litlfred/qou/pull/5775">PR #5775</a>, and to the owner, that the
 <code>per_generator_V_hat_3A</code> scalar-collapse patch had <strong>not</strong> landed and that the
-<code>qou-wlaf</code> re-run campaign was gated behind it. <strong>That was wrong the whole
+<a href="../qou-wlaf/"><code>qou-wlaf</code></a> re-run campaign was gated behind it. <strong>That was wrong the whole
 time.</strong></p>
 <p>The collapse is on <code>main</code>. Measured on today's <code>main</code>:</p>
 <pre><code>per_generator_V_hat_3A(1, 2)   # 3H, A=3   ->  0.21 s
@@ -1429,16 +1429,16 @@ hours.</li>
 cherry-picks to an empty diff, stop and check whether it landed by another
 route before concluding the cherry-pick failed.</li>
 </ul>
-<p><strong>Consequence: the <code>qou-wlaf</code> residue is NOT gated.</strong> Every place that says it
-waits on this patch — this bean, <code>qou-wlaf</code>, and PR #5775's body — is stale on
+<p><strong>Consequence: the <a href="../qou-wlaf/"><code>qou-wlaf</code></a> residue is NOT gated.</strong> Every place that says it
+waits on this patch — this bean, <a href="../qou-wlaf/"><code>qou-wlaf</code></a>, and <a href="https://github.com/litlfred/qou/pull/5775">PR #5775</a>'s body — is stale on
 that point.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8308">#8308</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise for the fix itself (an exact Hecke-quadratic scalar collapse; the word it is applied to may be old-letter, which does not affect the code).</p>
-<p><strong>Completed.</strong> The per-generator scalar collapse is on main: <code>computations/mass_at_3A_proper.py</code> line ~1082 ("σ_i, so the factors commute, and σ_i obeys the Hecke quadratic relation"). The bean's own 2026-08-25 section already records 3H in 0.21 s against 2.5 h unpatched.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise for the fix itself (an exact Hecke-quadratic scalar collapse; the word it is applied to may be old-letter, which does not affect the code).</p>
+<p><strong>Completed.</strong> The per-generator scalar collapse is on main: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/mass_at_3A_proper.py"><code>computations/mass_at_3A_proper.py</code></a> line ~1082 ("σ_i, so the factors commute, and σ_i obeys the Hecke quadratic relation"). The bean's own 2026-08-25 section already records 3H in 0.21 s against 2.5 h unpatched.</p>
 
 
 </section>

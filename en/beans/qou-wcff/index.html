@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <code>qou-pq8k</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-pq8k/">Session: agent-discussions-queue — take up stalled discussion fronts (1tls/rw91/n3iv)</a> <a href="../qou-pq8k/"><code>qou-pq8k</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T22:41:43Z">2026-08-15 22:41 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-08-15T23:31:00Z">2026-08-15 23:31 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p>Found while judging the <code>qou-5r17</code> derivation-claim candidates (<code>qou-1tls</code>).
+<p>Found while judging the <a href="../qou-5r17/"><code>qou-5r17</code></a> derivation-claim candidates (<a href="../qou-1tls/"><code>qou-1tls</code></a>).
 The prose side is fixed on this branch; this bean is the Lean side, which is
 outside that task's remit.</p>
 <p><a href="../content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean"><code>content/quantum-observable-universe/brings-surface/genus-filtration-ideal.lean</code></a>
@@ -1254,7 +1254,7 @@ unfolds to <code>B</code>. Measured: <code>genus-filtration-ideal</code> appears
 <a href="../docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a>,
 and neither decl name appears at all. The file is a content-block sibling, so
 it is in scope — it simply does not trip the pattern.</p>
-<p>Note also that bean <code>491r</code> ("Prove genus_filtration_ideal", 2026-06-23) is
+<p>Note also that bean <a href="../491r/"><code>491r</code></a> ("Prove genus_filtration_ideal", 2026-06-23) is
 marked <strong>completed</strong> with an empty body, which reads as an all-clear over a
 file whose two load-bearing declarations prove nothing.</p>
 <h2>Two things to do</h2>
@@ -1270,8 +1270,8 @@ strictly worse than an <code>axiom</code>, because an <code>axiom</code> is visi
 (whnf compare), not only where they are syntactically identical. This is a
 recall gap, not a one-off.</li>
 </ul>
-<p>Claimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session qou-pq8k).</p>
-<h2>RESOLVED 2026-08-15 (PR #5164)</h2>
+<p>Claimed 2026-08-15 by claude/agent-discussions-queue-gibk4e (session <a href="../qou-pq8k/">qou-pq8k</a>).</p>
+<h2>RESOLVED 2026-08-15 (<a href="https://github.com/litlfred/qou/pull/5164">PR #5164</a>)</h2>
 <p><strong>Instance — both decls proved, sorry-free.</strong> Replaced with real statements
 over <code>ℤ[X]</code> (<code>heckeCoeff</code> is stated for an arbitrary <code>s : R_q</code>, the wrong
 shape for a degree claim):
@@ -1292,14 +1292,14 @@ first-party .lean outside vendored .lake/packages carries the shape. The
 recall gap was real (structurally invisible); the instance count was 1, now 0.
 Does NOT cover <code>leading_chebyshev_coeff_is_one</code>, which was ring-closed — a
 rearrangement, not a definitional tautology, and a separate harder class.</p>
-<p><strong>CORRECTION to this bean's own framing.</strong> The claim that bean <code>491r</code> is 'a
+<p><strong>CORRECTION to this bean's own framing.</strong> The claim that bean <a href="../491r/"><code>491r</code></a> is 'a
 stale all-clear over a file whose two load-bearing declarations prove nothing'
-conflated two files. <code>491r</code> is about the LIBRARY file
+conflated two files. <a href="../491r/"><code>491r</code></a> is about the LIBRARY file
 <code>lean/QOU/Archimedean/genus_filtration_ideal.lean</code>, which carries neither
 vacuous decl (grep count 0) and whose self-assuming projection flagged in
-<code>docs/audits/2026-06-26-vacuity-candidate-triage.md</code> has already been
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-26-vacuity-candidate-triage.md"><code>docs/audits/2026-06-26-vacuity-candidate-triage.md</code></a> has already been
 restructured into an honest conditional conjecture over the context. The two
-vacuous decls were in the SIBLING block file. <code>491r</code> remains arguably
+vacuous decls were in the SIBLING block file. <a href="../491r/"><code>491r</code></a> remains arguably
 mislabelled (title 'Prove X', completed while X is a conjecture) but it is not
 the all-clear this bean asserted.</p>
 <p><strong>Left open:</strong> the checker has no test harness and the repo has no root

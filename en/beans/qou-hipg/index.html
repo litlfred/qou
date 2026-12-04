@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <code>qou-7xl8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-7xl8/">EPIC: Two-Term Categorical Mass &amp; Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \U0001D49F_∇² + ψ*⊗\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension</a> <a href="../qou-7xl8/"><code>qou-7xl8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-18T21:22:35Z">2026-11-18 21:22 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-18T21:43:02Z">2026-11-18 21:43 UTC</time></td></tr>
     </tbody></table>
@@ -1220,15 +1220,15 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Implement Tier A non-breaking compute updates from Section 6.2.5 and 6.2.6 of <code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code>:</p>
+<p>Implement Tier A non-breaking compute updates from Section 6.2.5 and 6.2.6 of <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md"><code>docs/audits/2026-11-18-two-term-qed-downstream-and-211ppb-audit.md</code></a>:</p>
 <ol>
-<li><code>computations/qbeta/qbeta_utils.py</code>:
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_utils.py"><code>computations/qbeta/qbeta_utils.py</code></a>:
 <ul>
 <li>Add per-nucleon sector characters <code>chi_proton_3(q)</code>, <code>chi_neutron_3(q)</code>, <code>chi_proton_21(q)</code>, <code>chi_neutron_21(q)</code>, <code>chi_proton_111(q)</code>, <code>chi_neutron_111(q)</code> and GPMT modified trace helpers <code>d_mod_111_convention_D(q)</code> and <code>t_mod_111_convention_D(q, species='diff')</code> from <code>NucleonIdempotentModifiedTrace.lean</code>.</li>
 <li>Add <code>borromean_v3_connected_qed_diff_mev(q=None, m_e=None, weighting='plain')</code>, <code>c2_target_two_term_at(q=None, weighting='plain')</code>, and <code>c3_target_two_term_at(q=None, c2=-1, weighting='plain')</code>.</li>
 </ul>
 </li>
-<li><code>computations/probes/np_two_term_qed_mup_tension_probe.py</code> &#x26; mirror <code>folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py</code>:
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/np_two_term_qed_mup_tension_probe.py"><code>computations/probes/np_two_term_qed_mup_tension_probe.py</code></a> &#x26; mirror <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py"><code>folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py</code></a>:
 <ul>
 <li>Extend SymPy &#x26; 50-dps verification to check all Section 7 (<code>e_(3)</code> and <code>e_(2,1)</code> Borromean projections), Section 8 (<code>L_- = L_+^T</code> normal-form channel collapse &#x26; <code>c_{L_+} + c_{L_-} = h^4</code>), and Section 9 (switched 4-term photon factorization <code>V^3 = (1 + q h V)(1 - q^-1 h V) = 1 + h^2 V - h^2 V^2</code>) theorems from <code>NucleonWeightSpaceTwoTerm.lean</code>, plus Route 2 <code>NucleonIdempotentModifiedTrace.lean</code> per-sector characters and GPMT modified trace.</li>
 <li>Run the probe and verify exit 0.</li>
@@ -1237,9 +1237,9 @@ details.bb-more > .bb-log-list {
 </ol>
 <h2>Completion Record (2026-11-18)</h2>
 <ul>
-<li>Added Route 2 per-nucleon sector characters <code>chi_proton_{3,21,111}</code>, <code>chi_neutron_{3,21,111}</code>, GPMT modified trace helpers <code>d_mod_111_convention_D</code>, <code>t_mod_111_convention_D</code>, and two-term <code>c2/c3</code> target helpers to <code>computations/qbeta/qbeta_utils.py</code>.</li>
-<li>Extended <code>np_two_term_qed_mup_tension_probe.py</code> (and mirror) to verify Sections 7, 8, and 9 (<code>qou-99qc</code> switched 4-term photon) of <code>NucleonWeightSpaceTwoTerm.lean</code> and Route 2 <code>NucleonIdempotentModifiedTrace.lean</code>.</li>
-<li>Adversarially audited (<code>qou-xib5</code>, <code>lane-7b4f</code>): PASS (<code>0</code> regressions, 100% formula fidelity at 100 dps).</li>
+<li>Added Route 2 per-nucleon sector characters <code>chi_proton_{3,21,111}</code>, <code>chi_neutron_{3,21,111}</code>, GPMT modified trace helpers <code>d_mod_111_convention_D</code>, <code>t_mod_111_convention_D</code>, and two-term <code>c2/c3</code> target helpers to <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_utils.py"><code>computations/qbeta/qbeta_utils.py</code></a>.</li>
+<li>Extended <code>np_two_term_qed_mup_tension_probe.py</code> (and mirror) to verify Sections 7, 8, and 9 (<a href="../qou-99qc/"><code>qou-99qc</code></a> switched 4-term photon) of <code>NucleonWeightSpaceTwoTerm.lean</code> and Route 2 <code>NucleonIdempotentModifiedTrace.lean</code>.</li>
+<li>Adversarially audited (<a href="../qou-xib5/"><code>qou-xib5</code></a>, <code>lane-7b4f</code>): PASS (<code>0</code> regressions, 100% formula fidelity at 100 dps).</li>
 </ul>
 
 

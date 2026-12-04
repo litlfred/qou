@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-31T04:26:46Z">2026-08-31 04:26 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:52Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Second instance of <code>qou-vsqh</code>, in the log channel</h2>
-<p>Found while building the channel taxonomy (<code>qou-ge9f</code>).</p>
-<p><code>computations/log_ratio_binding_prototype.py</code> has the <strong>identical</strong> defect #6338
+<h2>Second instance of <a href="../qou-vsqh/"><code>qou-vsqh</code></a>, in the log channel</h2>
+<p>Found while building the channel taxonomy (<a href="../qou-ge9f/"><code>qou-ge9f</code></a>).</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/log_ratio_binding_prototype.py"><code>computations/log_ratio_binding_prototype.py</code></a> has the <strong>identical</strong> defect <a href="https://github.com/litlfred/qou/issues/6338">#6338</a>
 fixed in <code>derived_bond_graph_binding</code>:</p>
 <pre><code>from q_parameter import Q as q0        # the FLOAT64 Q, not Q_50_DIGIT_STR
 import math ; ... math.log(...)        # float64 accumulation
@@ -1249,7 +1249,7 @@ float(...)  x5
 <td><code>derived_bond_graph_binding</code></td>
 <td>1*</td>
 <td>1*</td>
-<td><code>Q_50_DIGIT_STR</code> ✓ (fixed, #6338)</td>
+<td><code>Q_50_DIGIT_STR</code> ✓ (fixed, <a href="https://github.com/litlfred/qou/issues/6338">#6338</a>)</td>
 </tr>
 <tr>
 <td><strong><code>log_ratio_binding_prototype</code></strong></td>
@@ -1278,18 +1278,18 @@ float(...)  x5
 </tbody>
 </table>
 <p>(* the remaining hits in <code>derived_bond_graph_binding</code> are in the explanatory
-comment #6338 added, not in code.)</p>
+comment <a href="https://github.com/litlfred/qou/issues/6338">#6338</a> added, not in code.)</p>
 <p><strong>Why it matters here specifically.</strong> This is the <em>log-ratio</em> channel — the one
 the taxonomy identifies as one of only two extensive candidates, and the one whose
 binding is an accumulation of <code>A−1</code> logarithms. Accumulation is exactly what
 float64 degrades, and it is exactly what the saturation verdict is read off.</p>
-<p><strong>Fix</strong>, same shape as #6338: read <code>Q_50_DIGIT_STR</code>, derive <code>h = q − 1/q</code>, replace
+<p><strong>Fix</strong>, same shape as <a href="https://github.com/litlfred/qou/issues/6338">#6338</a>: read <code>Q_50_DIGIT_STR</code>, derive <code>h = q − 1/q</code>, replace
 <code>math.log</code> with <code>mp.log</code> and <code>sum</code> with <code>mp.fsum</code>, serialize with <code>_precision.fmt</code>,
 re-run and refresh <code>log-ratio-binding-prototype.witness.json</code>. Expect the physics
 numbers not to move and the derivation residual to.</p>
 <p>Not fixed in the taxonomy PR: it is a producer + witness change and wants its own.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8391, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8391">#8391</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

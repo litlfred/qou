@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T10:58:08Z">2026-09-04 10:58 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:39Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1220,17 +1220,17 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to <code>qou-768r</code> route 3, which closed the <code>Delta = 0</code> (min-span) family and
+<p>Successor to <a href="../qou-768r/"><code>qou-768r</code></a> route 3, which closed the <code>Delta = 0</code> (min-span) family and
 left the <code>Delta = 2</code> triples as its <strong>stated residual</strong> — the ones touching a linked
-pair, where <code>mubar</code> survives as ONE BIT. Owner opened the carrier tranche; PR #6560
-merged as <code>01bc067cd5</code>.</p>
+pair, where <code>mubar</code> survives as ONE BIT. Owner opened the carrier tranche; <a href="https://github.com/litlfred/qou/pull/6560">PR #6560</a>
+merged as <a href="https://github.com/litlfred/qou/commit/01bc067cd5"><code>01bc067cd5</code></a>.</p>
 <h2>THE RESIDUAL IS NOT BLOCKED — the mod-delta formula is HELD</h2>
-<p><code>qou-768r</code> records route 3's blocker as "computing a <code>mubar</code> needs the Magnus
+<p><a href="../qou-768r/"><code>qou-768r</code></a> records route 3's blocker as "computing a <code>mubar</code> needs the Magnus
 expansion of a longitude in the free group, which is real work and is not done",
 and my own ledger said <em>"none of the five core route-3 works supplies"</em> it.</p>
 <p><strong>That was too pessimistic, and the source that supplies it is one I had already
 listed.</strong> Mellor &#x26; Melvin, <em>A geometric interpretation of Milnor's triple linking
-numbers</em>, Alg. Geom. Topol. <strong>3</strong> (2003) 557-568 — held at <code>library/0110001v3/</code> —
+numbers</em>, Alg. Geom. Topol. <strong>3</strong> (2003) 557-568 — held at <a href="https://github.com/litlfred/qou/tree/HEAD/library/0110001v3"><code>library/0110001v3/</code></a> —
 gives the <strong>general mod-delta</strong> formula, not just the <code>Delta = 0</code> case:</p>
 <pre><code>mubar_ijk  ==  m_ijk(F) - t_ijk(F)   (mod delta)
 </code></pre>
@@ -1277,7 +1277,7 @@ both branches), so their Seifert surfaces are not discs and <code>t_ijk</code> i
 the words are short.</li>
 </ol>
 <h2>Scope note carried forward</h2>
-<p>This bean is about <code>Delta = 2</code> ONLY. <code>Delta = 0</code> is closed (<code>qou-768r</code>, merged:
+<p>This bean is about <code>Delta = 2</code> ONLY. <code>Delta = 0</code> is closed (<a href="../qou-768r/"><code>qou-768r</code></a>, merged:
 min-span triples are defined exactly where they vanish). <code>Delta = 1</code> carries no
 information by definition. Nothing here reopens route 2, which is blocked for an
 unrelated reason (the complement-genus handle is Borromean-only).</p>
@@ -1315,8 +1315,8 @@ of the over-strand, with sign). That is the entire implementation.</p>
 read</strong>, instead of for the definition. The sketch recorded above — <code>t_ijk = 0</code> by
 disjoint surfaces, <code>m_ijk</code> reduced to <code>eps_ac(w_b)</code> — was never needed.</p>
 <h3>Files</h3>
-<p><code>computations/probes/milnor_mubar_vanishes_on_every_triple_probe.py</code> + witness,
-5/5. PR #6634.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/milnor_mubar_vanishes_on_every_triple_probe.py"><code>computations/probes/milnor_mubar_vanishes_on_every_triple_probe.py</code></a> + witness,
+5/5. <a href="https://github.com/litlfred/qou/pull/6634">PR #6634</a>.</p>
 <h3>Scope (a), on the carrier as given</h3>
 <p>These isotopes, these two branches, length-3 invariants. Does <strong>not</strong> say Milnor
 invariants vanish generally — the Borromean control in the same file is a
@@ -1324,7 +1324,7 @@ counterexample to that reading. Length > 3 invariants NOT examined. Route 2
 untouched (blocked for an unrelated reason: the complement-genus handle is
 Borromean-only).</p>
 <h2>2026-09-04 — GENERICITY CHECK: the vanishing is generic, which WEAKENS the result above</h2>
-<p>Ran the check AGENTS.md demands on my own merged result (#6634 / <code>046296ff06</code>).
+<p>Ran the check AGENTS.md demands on my own merged result (<a href="https://github.com/litlfred/qou/issues/6634">#6634</a> / <a href="https://github.com/litlfred/qou/commit/046296ff06"><code>046296ff06</code></a>).
 It applies to a VANISHING exactly as to a near-match.</p>
 <pre><code>MONOTONE random words       238 words   1879 triples    0 nonzero mubar
 NON-MONOTONE random words   220 words   1456 triples   27 nonzero mubar
@@ -1343,13 +1343,13 @@ the carrier-derivation arc is actually about.</p>
 non-monotone triples proves the scan detects nonzero in the RANDOM regime, not only
 on the hand-picked Borromean example. A monotone zero beside a non-monotone zero
 would indict the scanner; beside a non-monotone nonzero it is a dichotomy.</p>
-<p><strong>Third independent route to the monotonicity root.</strong> #6561 from the algebra,
-#6560 route 3 from the topology, this from random words — with a rate (~1.9 % of
+<p><strong>Third independent route to the monotonicity root.</strong> <a href="https://github.com/litlfred/qou/issues/6561">#6561</a> from the algebra,
+<a href="https://github.com/litlfred/qou/issues/6560">#6560</a> route 3 from the topology, this from random words — with a rate (~1.9 % of
 non-monotone triples).</p>
 <p>Figure hygiene: the docstring first quoted 251/2080 (an exploratory run consuming
 the RNG in a different order). The probe's figures are 238/1879 at seed 20260904;
 caught pre-commit, and the file now says do not quote 251/2080.</p>
-<p><code>computations/probes/milnor_vanishing_is_generic_for_monotone_probe.py</code>, 3/3.
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/milnor_vanishing_is_generic_for_monotone_probe.py"><code>computations/probes/milnor_vanishing_is_generic_for_monotone_probe.py</code></a>, 3/3.
 Scope (a): a sampling result over one regime, not a theorem.</p>
 <h2>2026-09-04 — the cyclic square DOES reopen Milnor, and the all-positive arm already did</h2>
 <p>Closing the residual <code>cyclic_square_does_not_reopen_milnor_probe.py</code> named in its own
@@ -1383,7 +1383,7 @@ stays unreachable in every pattern while <code>mubar</code> is nonzero in 563 ca
 that null (294 triples, 0 nonzero) through this harness, so the nonzero counts are not
 an artifact. Control B: Borromean gives nonzero.</p>
 <p>Scope (a): one insertion shape, all-<code>sigma^-1</code> base branch, sampled positions, 4
-isotopes. Probe <code>computations/probes/mixed_sign_cyclic_square_does_reopen_milnor_probe.py</code>,
+isotopes. Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/mixed_sign_cyclic_square_does_reopen_milnor_probe.py"><code>computations/probes/mixed_sign_cyclic_square_does_reopen_milnor_probe.py</code></a>,
 5/5, idempotent, integer arithmetic throughout.</p>
 <hr>
 <h2>2026-09-14 — the committed witness's COUNTS are stale (headline is not)</h2>
@@ -1393,10 +1393,10 @@ pass</strong>, <code>triples_of_the_carrier_with_NONZERO_mubar = 0</code> — th
 class this probe's own docstring calls <em>"THE RESIDUAL — one bit available, and
 it is 0"</em>. The residual population shrank by a third.</p>
 <p><strong>Cause is import-cone drift, not a producer edit.</strong> The producer's only commit
-since the witness (<code>6b2692f7b9</code>) <em>creates</em> the file on this path — a rebase
+since the witness (<a href="https://github.com/litlfred/qou/commit/6b2692f7b9"><code>6b2692f7b9</code></a>) <em>creates</em> the file on this path — a rebase
 artifact, +328 lines, no content change — while <code>canonical_braid_crossings.py</code> /
-<code>mass_at_3A_proper.py</code> moved three times in the same window (<code>ee1ff95d6a</code>,
-<code>9cef96fbf0</code>, <code>99e2ddc1d9</code>). The canonical braid word changed underneath a
+<code>mass_at_3A_proper.py</code> moved three times in the same window (<a href="https://github.com/litlfred/qou/commit/ee1ff95d6a"><code>ee1ff95d6a</code></a>,
+<a href="https://github.com/litlfred/qou/commit/9cef96fbf0"><code>9cef96fbf0</code></a>, <a href="https://github.com/litlfred/qou/commit/99e2ddc1d9"><code>99e2ddc1d9</code></a>). The canonical braid word changed underneath a
 source-stable producer: the class AGENTS.md flags as invisible to
 <code>git diff &#x3C;producer></code>.</p>
 <p><strong>Witness deliberately NOT committed.</strong> The fresh run also degrades the
@@ -1408,28 +1408,28 @@ correction belongs in a run with the full environment.</p>
 <code>expected</code> is itself computed, so it can never fail. It is a reported count
 wearing an assertion's clothes — fine as a record, but it is not a check, and a
 reader scanning "5/5 passed" should not count it as one.</p>
-<p>Consumed by <code>qou-o6ml</code>, which now cites this probe (it did not before).</p>
+<p>Consumed by <a href="../qou-o6ml/"><code>qou-o6ml</code></a>, which now cites this probe (it did not before).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-14 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 80 Execution Note (2026-11-17T08:30:05Z)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8281"><code>litlfred/qou#8281</code></a> (<code>feat/qou-b9cj-2g9j-mf2v-ql68-vnqe-yaz9</code>, HEAD <code>a1a5cc9d31f5e1ebdd07e681f60c9089a97bff5f</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8281"><code>litlfred/qou#8281</code></a> (<code>feat/qou-b9cj-2g9j-mf2v-ql68-vnqe-yaz9</code>, HEAD <a href="https://github.com/litlfred/qou/commit/a1a5cc9d31f5e1ebdd07e681f60c9089a97bff5f"><code>a1a5cc9d31f5e1ebdd07e681f60c9089a97bff5f</code></a>).</li>
 <li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/QJetProlongationSymbolAndMellorMelvinMilnorBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/q_jet_prolongation_symbol_and_mellor_melvin_milnor_brick_probe.py</code> &#x26; <code>computations/probes/q-jet-prolongation-symbol-and-mellor-melvin-milnor-brick.witness.json</code> (<code>scriptCommitSha = 806124de41e190e32fc1067832d4c70dbfefebc0</code>, <code>outputHash = b877931046495a3920ba02d962916c3947a2eeb70cc28395bac6afca4f75490d</code>).</li>
 </ul>
-<h2>Round 56 Implementation Progress (PR #8283)</h2>
+<h2>Round 56 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8283">PR #8283</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8283">https://github.com/litlfred/qou/pull/8283</a> (head <code>f53a095b5ee34373c44ef4b0b400e85b12af4c1c</code>, Commit 1 <code>0e2f86d58bac8f2f07854f3515aabf15d9779cd3</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8283">https://github.com/litlfred/qou/pull/8283</a> (head <a href="https://github.com/litlfred/qou/commit/f53a095b5ee34373c44ef4b0b400e85b12af4c1c"><code>f53a095b5ee34373c44ef4b0b400e85b12af4c1c</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0e2f86d58bac8f2f07854f3515aabf15d9779cd3"><code>0e2f86d58bac8f2f07854f3515aabf15d9779cd3</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/MellorMelvinModDeltaAndBws0DegreeFourClosure.lean</code> (<code>mellor_melvin_mod_delta_borromean_and_delta2_parity</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round56-mellor-melvin-bws0-stokes-dt-qholonomic.witness.json</code> (<code>scriptHash: d98411981e4d</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8281, #8283, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "beans(qou-2g9j): mubar vanishes on every triple -- residual closed, and my Seifert-surface obstacle disproved"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8281">#8281</a>, <a href="https://github.com/litlfred/qou/issues/8283">#8283</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "beans(<a href="./">qou-2g9j</a>): mubar vanishes on every triple -- residual closed, and my Seifert-surface obstacle disproved"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): Mellor-Melvin Delta=2 Milnor audit (docs/audits/2026-11-24-milnor-delta2-mellor-melvin-2g9j.md) and milnor-mubar-delta2-mellor-melvin.witness.json (allPassed: true) landed in PR #9331 (8eea176e093, 5ef57e59be9).</p>
+<p>Verified on origin/main (acb646cc6fe): Mellor-Melvin Delta=2 Milnor audit (docs/audits/2026-11-24-milnor-delta2-mellor-melvin-2g9j.md) and milnor-mubar-delta2-mellor-melvin.witness.json (allPassed: true) landed in <a href="https://github.com/litlfred/qou/pull/9331">PR #9331</a> (8eea176e093, 5ef57e59be9).</p>
 
 
 </section>

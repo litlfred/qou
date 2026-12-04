@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T07:40:00Z">2026-08-08 07:40 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:23Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,20 +1220,20 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found during the PR #4513 prepare-merge gate check. <strong>This is a main-side
-condition, not caused by #4513</strong> — recorded so it is not lost inside the
-narrower bean <code>qou-p2ka</code>.</p>
+<p>Found during the <a href="https://github.com/litlfred/qou/pull/4513">PR #4513</a> prepare-merge gate check. <strong>This is a main-side
+condition, not caused by <a href="https://github.com/litlfred/qou/issues/4513">#4513</a></strong> — recorded so it is not lost inside the
+narrower bean <a href="../qou-p2ka/"><code>qou-p2ka</code></a>.</p>
 <h2>How it surfaced</h2>
 <p>The Phase-4 gate ("compute changed => producer re-run + witness refreshed")
-flagged <code>computations/probes/qbeta-3bp8-annihilator-continuation-w1.witness.json</code>
-as stale against #4513's producer edit. Checking whether reverting that edit
+flagged <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta-3bp8-annihilator-continuation-w1.witness.json"><code>computations/probes/qbeta-3bp8-annihilator-continuation-w1.witness.json</code></a>
+as stale against <a href="https://github.com/litlfred/qou/issues/4513">#4513</a>'s producer edit. Checking whether reverting that edit
 would restore the match showed it would NOT:</p>
 <pre><code>witness scriptHash        1f36cf6623d1
 producer on origin/main   40a4ab595325   &#x3C;- already mismatched
@@ -1265,7 +1265,7 @@ separate sub-classes, each worth its own look — the second especially,
 since a witness with no <code>scriptHash</code> cannot be staleness-checked at all
 and is invisible to this whole discipline.</li>
 </ul>
-<p>This overlaps the P30 provenance work landing on main (<code>#4715</code>, <code>#4717</code> —
+<p>This overlaps the P30 provenance work landing on main (<a href="https://github.com/litlfred/qou/issues/4715"><code>#4715</code></a>, <a href="https://github.com/litlfred/qou/issues/4717"><code>#4717</code></a> —
 "does the claimed producer actually write the witness? 3, not 324"), which is
 attacking the same <code>scriptFile</code>-accuracy problem from the other side. <strong>Check
 that work before draining this</strong>: its discriminator is probably the right
@@ -1274,7 +1274,7 @@ into a confirmed one.</p>
 <h2>Why it matters</h2>
 <p>A drifted <code>scriptHash</code> means the recorded numbers were produced by a version of
 the script that no longer exists. The witness may still be correct — or may
-silently encode superseded values, which is exactly the failure <code>qou-vbw1</code>
+silently encode superseded values, which is exactly the failure <a href="../qou-vbw1/"><code>qou-vbw1</code></a>
 documented (a q0 unit conflation that made nine probes stale, invisible until
 re-run). At 18% the discipline is not currently load-bearing.</p>
 <h2>Suggested first step</h2>
@@ -1282,7 +1282,7 @@ re-run). At 18% the discipline is not currently load-bearing.</p>
 matching, split the result into (a) confirmed drift, (b) mis-resolved producer,
 (c) no-hash, and size each. Do NOT mass-regenerate: that is a large compute
 sweep and needs scoped sign-off, and some producers are hours-long (see
-<code>qou-p2ka</code>).</p>
+<a href="../qou-p2ka/"><code>qou-p2ka</code></a>).</p>
 <hr>
 <h1>ATTACK VECTORS (2026-08-08)</h1>
 <h2>Where it sits in the chain</h2>
@@ -1294,7 +1294,7 @@ downstream consumer of its numbers</strong>.</p>
 <p>That placement is why 18% drift matters more than it looks: a stale witness does
 not announce itself, and consumers read numbers, not provenance.</p>
 <h2>AV1 — confirm the count with the P30 oracle, do not re-measure with mine</h2>
-<p>My resolver used <code>scriptFile</code> when present, else stem matching. #4715/#4717
+<p>My resolver used <code>scriptFile</code> when present, else stem matching. <a href="https://github.com/litlfred/qou/issues/4715">#4715</a>/#4717
 built an actual producer/consumer discriminator ("does the claimed producer
 actually write the witness? 3, not 324"). Re-run the scan with THAT as the
 resolver and split into: confirmed drift / mis-resolved producer / no-hash.
@@ -1304,7 +1304,7 @@ shrink a lot.</p>
 <p>A witness with a drifted hash is at least VISIBLE to the discipline. A witness
 with NO <code>scriptHash</code> is invisible: it can never be flagged stale, so it silently
 passes every freshness check forever. This is the same shape as the
-phantom-citation class (#4513) and the vacuity-audit gaps (#4712): <strong>a check
+phantom-citation class (<a href="https://github.com/litlfred/qou/issues/4513">#4513</a>) and the vacuity-audit gaps (<a href="https://github.com/litlfred/qou/issues/4712">#4712</a>): <strong>a check
 that does not apply is indistinguishable from a check that passed.</strong>
 Prioritise backfilling <code>scriptHash</code> over regenerating drifted ones.</p>
 <h2>AV3 — rank by blast radius, not by count</h2>
@@ -1317,13 +1317,13 @@ and drain that intersection first.</p>
 in the same place <code>check-sidecars.sh</code> runs, so this cannot re-accumulate. That
 is the durable fix; regeneration alone just resets the clock.</p>
 <h2>GUARD</h2>
-<p>Do NOT mass-regenerate. Some producers run for hours (see <code>qou-p2ka</code>, where A2
+<p>Do NOT mass-regenerate. Some producers run for hours (see <a href="../qou-p2ka/"><code>qou-p2ka</code></a>, where A2
 exceeded the container restart interval twice). Regeneration is a scoped compute
 sweep needing sign-off, not an idle-time drain.</p>
-<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<code>e330ab6aa04</code>)</h2>
+<h2>2026-11-23 — Q-Drain-1 Audit &#x26; Narrowing against origin/main (<a href="https://github.com/litlfred/qou/commit/e330ab6aa04"><code>e330ab6aa04</code></a>)</h2>
 <ul>
-<li><strong>Landed on <code>origin/main</code>:</strong> <code>computations/witness_provenance_audit.py --strict</code> (P30 <code>scriptFile</code> producer-write verification) is wired <strong>blocking</strong> and GREEN in <code>scripts/precision-gates.sh:463</code>; <code>computations/audits/witness_provenance_audit.py --strict</code> (<code>engine/scriptFile/commitSha</code> completeness) is wired <strong>advisory</strong> in <code>scripts/precision-gates.sh:513</code>.</li>
-<li><strong>Surviving open sub-problem:</strong> Drain <code>PROV_MISSING</code> in <code>computations/audits/witness_provenance_audit.py</code> so it can flip to blocking, and cross-reference drifted <code>scriptHash</code> witnesses against active L2/dashboard consumers (respecting the GUARD against blind mass-regeneration).</li>
+<li><strong>Landed on <code>origin/main</code>:</strong> <code>computations/witness_provenance_audit.py --strict</code> (P30 <code>scriptFile</code> producer-write verification) is wired <strong>blocking</strong> and GREEN in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L463"><code>scripts/precision-gates.sh:463</code></a>; <code>computations/audits/witness_provenance_audit.py --strict</code> (<code>engine/scriptFile/commitSha</code> completeness) is wired <strong>advisory</strong> in <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L513"><code>scripts/precision-gates.sh:513</code></a>.</li>
+<li><strong>Surviving open sub-problem:</strong> Drain <code>PROV_MISSING</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/witness_provenance_audit.py"><code>computations/audits/witness_provenance_audit.py</code></a> so it can flip to blocking, and cross-reference drifted <code>scriptHash</code> witnesses against active L2/dashboard consumers (respecting the GUARD against blind mass-regeneration).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T17:14:15Z">2026-08-24 17:14 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The asymmetry</h2>
-<p><code>computations/deltalambda/he4_binding_k_stage2_probe.py</code> checkpoints both legs
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_binding_k_stage2_probe.py"><code>computations/deltalambda/he4_binding_k_stage2_probe.py</code></a> checkpoints both legs
 to JSONL so a run can outlive one sandbox session. Both resume caches are
 otherwise well built — per-item granularity, torn-line tolerance
 (<code>try: json.loads / except: continue</code>), dedupe on the item key, and aggregates
@@ -1247,7 +1247,7 @@ between runs, and the cache self-deletes on clean completion (line ~513), so the
 window is only "killed mid-run, then re-run with different parameters". It cannot
 affect the run in flight.</p>
 <p><strong>But it is the same shape as the bug fixed in <code>chi_via_rust_lossless</code> on
-2026-08-24 (PR #5623):</strong> a cache gate that answers <em>"is this entry PRESENT?"</em>
+2026-08-24 (<a href="https://github.com/litlfred/qou/pull/5623">PR #5623</a>):</strong> a cache gate that answers <em>"is this entry PRESENT?"</em>
 when the question is <em>"is this entry CURRENT?"</em>. That one kept two witnesses at
 convention C across the whole 2026-08-09 cascade, and re-running the producer
 could not fix them — it hit the reuse branch, stamped the file so it looked
@@ -1260,19 +1260,19 @@ the existing Leg A guard. Do it when the file is next touched; do not interrupt
 a long run to apply it.</p>
 <p>Found 2026-08-24 while verifying the resume path was crash-safe before relying on
 it (it is — today's container restart resumed 154/154 Leg A + 74/77 Leg B free).
-Related: <code>computations/audits/self_caching_producer_audit.py</code>, which measures
+Related: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/self_caching_producer_audit.py"><code>computations/audits/self_caching_producer_audit.py</code></a>, which measures
 this class corpus-wide and found it otherwise under control.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8273)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8273">PR #8273</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code>), PR: <code>litlfred/qou#8273</code></li>
+<li>Branch: <code>qou-10v9-34oo-43v0-580o-5ovu-5pgl</code> (<a href="https://github.com/litlfred/qou/commit/f56a97d3d6ca66bf63033f62ab41236e038a488a"><code>f56a97d3d6ca66bf63033f62ab41236e038a488a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8273"><code>litlfred/qou#8273</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/Probe2ShortfallFrameChiCacheClobberPslqDetectorSpellingStage2CacheGuardAndBorromeanLiteral.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/probe2_shortfall_frame_chi_cache_clobber_pslq_detector_spelling_stage2_cache_guard_and_borromean_literal_probe.py</code> -> <code>computations/probes/probe2-shortfall-frame-chi-cache-clobber-pslq-detector-spelling-stage2-cache-guard-and-borromean-literal.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e98d91d4e01bb7197ccdfc0c0a05bab481cf2839</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8273, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8273">#8273</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: cache parameter guard, basis-independent.</p>
-<p><strong>Completed, verified on main today.</strong> <code>computations/deltalambda/he4_binding_k_stage2_probe.py</code> lines 396-399: Leg B now reads <code>_b.get("st")</code> and drops any entry whose stamp differs from <code>_stamp</code> (word / pin / dps), the same guard Leg A has at line 273-277. Legacy unstamped entries warn via <code>_legacy_cache_warning</code>.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise: cache parameter guard, basis-independent.</p>
+<p><strong>Completed, verified on main today.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/he4_binding_k_stage2_probe.py"><code>computations/deltalambda/he4_binding_k_stage2_probe.py</code></a> lines 396-399: Leg B now reads <code>_b.get("st")</code> and drops any entry whose stamp differs from <code>_stamp</code> (word / pin / dps), the same guard Leg A has at line 273-277. Legacy unstamped entries warn via <code>_legacy_cache_warning</code>.</p>
 
 
 </section>

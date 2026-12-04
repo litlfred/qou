@@ -1185,7 +1185,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1211,7 +1211,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>low</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T03:45:00Z">2026-08-10 03:45 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:07:54Z">2026-11-29 10:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,14 +1220,14 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
-      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-in-progress">in progress</span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></li></ul></td></tr>
     </tbody></table>
   </section>
 </div>
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Small, verified, and cheap to act on. Found while landing PR #4883.</p>
+<p>Small, verified, and cheap to act on. Found while landing <a href="https://github.com/litlfred/qou/pull/4883">PR #4883</a>.</p>
 <h2>The mechanism</h2>
 <p>A witness records two provenance fields for its producer:</p>
 <table>
@@ -1256,7 +1256,7 @@ rebase-merge replays the branch's commits onto <code>main</code> with <strong>ne
 witness whose producer was committed on the branch records a commit that does
 not exist in <code>main</code>'s history the moment it lands. The witness is stale on
 arrival, through no fault of the producer.</p>
-<p><strong>Measured on PR #4883 after merge</strong> (producer 8 commits back, well inside the
+<p><strong>Measured on <a href="https://github.com/litlfred/qou/pull/4883">PR #4883</a> after merge</strong> (producer 8 commits back, well inside the
 fetched window, so this measurement is reliable):</p>
 <pre><code>scriptHash      recorded=d8de0d12bda3  actual=d8de0d12bda3  -> OK
 scriptCommitSha recorded=fc88f01f01    actual=e1f63695cd    -> STALE
@@ -1272,7 +1272,7 @@ detection works; <code>scriptCommitSha</code> is the decorative half.</p>
 <h2>What to do</h2>
 <ol>
 <li><strong>Anything keying staleness on <code>scriptCommitSha</code> should key on <code>scriptHash</code>.</strong>
-Audit the consumers (<code>scripts/check-sidecars.sh</code> prints
+Audit the consumers (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> prints
 <em>"check scriptCommitSha/scriptHash drift"</em>, so at least its message implies
 both) and demote the commit-sha comparison to informational.</li>
 <li><strong>Do not mass-refresh <code>scriptCommitSha</code> across the corpus.</strong> It would be
@@ -1302,12 +1302,12 @@ considerably: <strong>every enforcement path already keys on <code>scriptHash</c
 <td>✅ already correct</td>
 </tr>
 <tr>
-<td><code>scripts/check-sidecars.sh:136</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh#L136"><code>scripts/check-sidecars.sh:136</code></a></td>
 <td>advisory hint text naming both</td>
 <td>cosmetic</td>
 </tr>
 <tr>
-<td><strong><code>AGENTS.md</code> §idle-backlog item 4</strong></td>
+<td><strong><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §idle-backlog item 4</strong></td>
 <td><em>"stale when <code>scriptCommitSha</code> … <strong>or</strong> <code>scriptHash</code> … drift"</em></td>
 <td>❌ <strong>the defect</strong></td>
 </tr>
@@ -1372,7 +1372,7 @@ both fields:</p>
 <p>On this sample the commit-sha criterion contributes <strong>two false positives and
 zero true positives</strong> beyond <code>scriptHash</code>. The one genuine staleness
 (<code>canonical-ordering-dof</code>, a real producer edit) is caught by <code>scriptHash</code>
-alone — filed separately as <code>qou-zv2l</code>.</p>
+alone — filed separately as <a href="../qou-zv2l/"><code>qou-zv2l</code></a>.</p>
 <p>Sample is small (n=3) and that is a hard ceiling of the shallow clone, not a
 choice; it is reported as n=3 rather than inflated. The mechanism argument does
 not rest on it.</p>
@@ -1381,10 +1381,10 @@ not rest on it.</p>
 which looks like a dramatic finding and <strong>is not one</strong>. This checkout is a
 <strong>shallow clone</strong> (<code>git rev-list --count origin/main</code> = 79). For any file not
 touched inside that window, <code>git log -1 -- &#x3C;path></code> returns the <strong>graft boundary
-commit</strong> — here <code>5a4f6eb654</code>, which git reports as "46405 files changed" because
+commit</strong> — here <a href="https://github.com/litlfred/qou/commit/5a4f6eb654"><code>5a4f6eb654</code></a>, which git reports as "46405 files changed" because
 it is the truncation point, not a real commit that touched them.</p>
 <p>So the corpus-wide number is <strong>unmeasurable from a shallow clone</strong> and I withdrew
-it. Only files whose producer commit is inside the fetched window (like #4883's)
+it. Only files whose producer commit is inside the fetched window (like <a href="https://github.com/litlfred/qou/issues/4883">#4883</a>'s)
 give a trustworthy answer. If someone wants the real corpus figure, do it on a
 full clone, or <code>git fetch --unshallow</code> first, and sanity-check by confirming the
 reported "actual" SHAs are not all identical.</p>
@@ -1394,12 +1394,12 @@ so a filter written against one boundary sha still lets the artifact through.
 The graft-aware measurement above does this and is the reusable form.</p>
 <h2>Links</h2>
 <ul>
-<li><code>qou-w3eg</code> / PR #4883 — where this surfaced</li>
-<li><code>qou-zv2l</code> — the one genuine self-staleness the audit turned up</li>
-<li><code>scripts/check-sidecars.sh</code> — the P30 / drift consumer (hint text only)</li>
-<li><code>computations/witness_dependency_drift.py</code> — the validator CI runs; already <code>scriptHash</code>-only</li>
-<li><code>computations/substrate/witness_base.py</code> — <code>WitnessBuilder.stamp_staleness_metadata</code>, which writes both fields</li>
-<li><code>tools/qou-substrate/python/qou_substrate/witness.py</code> — <code>_EPHEMERAL_META_FIELDS</code>, which already masks <code>scriptCommitSha</code></li>
+<li><a href="../qou-w3eg/"><code>qou-w3eg</code></a> / <a href="https://github.com/litlfred/qou/pull/4883">PR #4883</a> — where this surfaced</li>
+<li><a href="../qou-zv2l/"><code>qou-zv2l</code></a> — the one genuine self-staleness the audit turned up</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh"><code>scripts/check-sidecars.sh</code></a> — the P30 / drift consumer (hint text only)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/witness_dependency_drift.py"><code>computations/witness_dependency_drift.py</code></a> — the validator CI runs; already <code>scriptHash</code>-only</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/witness_base.py"><code>computations/substrate/witness_base.py</code></a> — <code>WitnessBuilder.stamp_staleness_metadata</code>, which writes both fields</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/tools/qou-substrate/python/qou_substrate/witness.py"><code>tools/qou-substrate/python/qou_substrate/witness.py</code></a> — <code>_EPHEMERAL_META_FIELDS</code>, which already masks <code>scriptCommitSha</code></li>
 </ul>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
 <p>Evidence (checked on main 84c93f9fc): Docs fixed: AGENTS.md:1037-1058 says 'Do NOT treat witness.scriptCommitSha drift as' staleness; skills/local/integration-watcher.md:240 'scriptCommitSha is NOT a staleness signal'; scripts/check-sidecars.sh:360 hint says 'NOT scriptCommitSha'. Code already keyed on scriptHash.

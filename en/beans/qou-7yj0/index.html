@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <code>qou-5p7n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T12:32:32Z">2026-09-04 12:32 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:59Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1221,8 +1221,8 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Measured 2026-09-04, compiler-verified.  Full write-up:
-<code>docs/audits/2026-09-04-self-satisfying-conjecture-carriers.md</code>;
-evidence <code>docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean</code>
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-self-satisfying-conjecture-carriers.md"><code>docs/audits/2026-09-04-self-satisfying-conjecture-carriers.md</code></a>;
+evidence <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean"><code>docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean</code></a>
 (<code>lean</code>-direct exit 0, zero <code>sorryAx</code>).</p>
 <p><strong>Finding.</strong> Ten separate <code>class BorromeanQuark</code> declarations exist, no two
 with the same fields, nine of them file-local in the ROOT namespace.  All ten
@@ -1253,7 +1253,7 @@ the field types, run <code>lean</code>-direct.</p>
 whose Prop fields mention their own data, which is what an ordinary algebraic
 structure looks like; the large majority are correct.</p>
 <h2>Round two (same day) — the other nine carriers, measured</h2>
-<p>Evidence <code>docs/audits/2026-09-04-conjecture-carriers-round-two.lean</code>,
+<p>Evidence <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-conjecture-carriers-round-two.lean"><code>docs/audits/2026-09-04-conjecture-carriers-round-two.lean</code></a>,
 <code>lean</code>-direct exit 0.  Not "all vacuous"; the split is the finding.</p>
 <p><strong>Five are WELL-FORMED</strong> — subject is a parameter or entirely external:
 <code>HypMinimizerUnique</code>, <code>CarlemanDeterminacyStieltjes</code>, <code>IsOcneanuWeightSystem</code>,
@@ -1288,7 +1288,7 @@ clearly free nor clearly constraining.  Not guessed at.</p>
 <p>I recommended porting the <code>[IsAMEValue Z N B_AME]</code> binder into
 mass-theory/q-integer-mass-formula.lean, calling it "a one-binder fix" and the
 gated form "the correct form already in the tree".  Retracted in the audit doc,
-on PR #6657 and here.</p>
+on <a href="https://github.com/litlfred/qou/pull/6657">PR #6657</a> and here.</p>
 <p><strong>Why it is wrong.</strong>  The gated form is laundered one level up.  <code>IsAMEValue</code>
 is documented as carrying "the two physical invariants every real entry
 satisfies" and has a THIRD field, <code>fits_bound</code>, whose own docstring reads
@@ -1299,15 +1299,15 @@ it (<code>f_magic := fun _ => 0</code> makes the two sides definitionally equal)
 the binder trades a vacuous-because-unsatisfiable statement for a
 <code>claim → claim</code> one WITH a model available.</p>
 <p><strong>New recommendation: touch neither file.</strong>  Author's call, already framed on
-bean <code>qou-hjf4</code>.</p>
+bean <a href="../qou-hjf4/"><code>qou-hjf4</code></a>.</p>
 <p><strong>How I missed it</strong> — ran none of the six corpus-grep paths for
-<code>QIntegerMassFormula</code>.  Paths 1 (<code>docs/audits/</code>) and 6 (<code>.beans/</code>) each hold
-the answer alone: <code>qou-hjf4</code>, and Finding B of
+<code>QIntegerMassFormula</code>.  Paths 1 (<a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a>) and 6 (<code>.beans/</code>) each hold
+the answer alone: <a href="../qou-hjf4/"><code>qou-hjf4</code></a>, and Finding B of
 docs/audits/2026-08-24-faithful-instance-family.md, which carries the same
 two-file comparison I rebuilt and states the conclusion I contradicted.</p>
 <p><strong>What survives.</strong>  <code>¬ Nonempty QIntegerMassFormula</code> is a machine-checked proof
 of what that note asserted in prose; a proof is stronger and re-runnable.</p>
-<p><strong>Not a duplicate of qou-hjf4</strong>, mechanically: that census
+<p><strong>Not a duplicate of <a href="../qou-hjf4/">qou-hjf4</a></strong>, mechanically: that census
 (scripts/trivially-inhabiting-instance-census.py) keys on <code>INSTANCE_HEAD</code> — an
 unguarded global <code>instance</code> with constant data content.  This is about the
 CLASS and needs no instance.  Measured: of the ten <code>class BorromeanQuark</code>
@@ -1315,11 +1315,11 @@ declarations exactly ONE has an instance in the tree
 (observations/borromean-quark.lean:120); the other nine have none, so an
 instance-keyed census cannot see them at all.  Complementary; neither subsumes
 the other.</p>
-<h2>Prior-work cross-reference (PR #6666) — and a disagreement, not a duplication</h2>
-<p>Corpus-grepped <code>docs/audits/</code> and <code>.beans/</code> for EVERY carrier named, after the
+<h2>Prior-work cross-reference (<a href="https://github.com/litlfred/qou/pull/6666">PR #6666</a>) — and a disagreement, not a duplication</h2>
+<p>Corpus-grepped <a href="https://github.com/litlfred/qou/tree/HEAD/docs/audits"><code>docs/audits/</code></a> and <code>.beans/</code> for EVERY carrier named, after the
 <code>[IsAMEValue]</code> retraction showed I had skipped that step.</p>
-<p>Nearest prior work: <code>docs/audits/2026-08-23-free-prop-field-census.md</code>
-(PR #5562, beans <code>qou-lo1t</code> / <code>qou-tsnp</code>).  It ALREADY NAMES <code>BorromeanQuark</code> —
+<p>Nearest prior work: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-census.md"><code>docs/audits/2026-08-23-free-prop-field-census.md</code></a>
+(<a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a>, beans <a href="../qou-lo1t/"><code>qou-lo1t</code></a> / <a href="../qou-tsnp/"><code>qou-tsnp</code></a>).  It ALREADY NAMES <code>BorromeanQuark</code> —
 <code>instance canonical</code> declared twice, sibling and library, "the shadow-pair
 shape again".</p>
 <p><strong>Different questions, mechanically.</strong>  That census: which carriers have a FREE
@@ -1339,20 +1339,20 @@ killed by a 2-minute timeout leaves a zero-error log that reads as success.
 Every check here was run to completion in the background with the exit status
 captured AFTER the process exited.</p>
 <h2>Merged</h2>
-<p>#6644 (q-codifferential 13 axioms -> 0) and #6657 (the carrier audit) both
+<p><a href="https://github.com/litlfred/qou/issues/6644">#6644</a> (q-codifferential 13 axioms -> 0) and <a href="https://github.com/litlfred/qou/issues/6657">#6657</a> (the carrier audit) both
 merged by rebase after a fresh-fetch mergeability check, a semantic-conflict
 check (main touched NONE of the changed files across 132 / 92 commits), and a
 re-run of <code>lean</code>-direct on both changed <code>.lean</code> files at their branch tips
 (both exit 0).</p>
-<h2>C1 was a RE-DISCOVERY — qou-4els named it on 2026-08-24</h2>
-<p>Read <code>qou-4els</code> (completed) properly instead of only seeing it in a grep hit
+<h2>C1 was a RE-DISCOVERY — <a href="../qou-4els/">qou-4els</a> named it on 2026-08-24</h2>
+<p>Read <a href="../qou-4els/"><code>qou-4els</code></a> (completed) properly instead of only seeing it in a grep hit
 list.  Its table already names the C1 vacuity in the same words:
 <code>CrystalGraphRealization.canonical</code> — <code>CrystalNode := PUnit</code>,
 <code>raising _ _ := none</code> → <code>crystal_realises</code> is <code>none = none</code>.  That IS <code>C1.triv</code>.</p>
 <p>Second re-discovery this session (the <code>[IsAMEValue]</code> retraction was the first
 and costlier).  <strong>Seeing a bean in a grep hit list is not reading it</strong> — that
 is the durable lesson, not either instance.</p>
-<p><strong>What qou-4els fixed, verified on main:</strong> all six <code>canonical</code>s are <code>def</code> now,
+<p><strong>What <a href="../qou-4els/">qou-4els</a> fixed, verified on main:</strong> all six <code>canonical</code>s are <code>def</code> now,
 not <code>instance</code>, so <code>[CrystalGraphRealization R q]</code> no longer resolves silently.</p>
 <p><strong>What survives:</strong> demotion removes AUTOMATIC resolution; it does not make the
 carrier constrain anything.  One line still satisfies the class and <code>C1.triv</code>
@@ -1360,16 +1360,16 @@ is that line.  Downstream conditionals are gated by nobody having typed it, not
 by mathematics.  Demotion moves a carrier from "inhabited" to "inhabitable" —
 smaller than it reads as, and it strengthens rather than undercuts
 parametrise-don't-field: demotion is necessary, not sufficient.</p>
-<p><strong>Detector caveat from qou-09mr:</strong> <code>checkNoVacuousInstanceData</code> needs a
+<p><strong>Detector caveat from <a href="../qou-09mr/">qou-09mr</a>:</strong> <code>checkNoVacuousInstanceData</code> needs a
 degenerate VALUE, so definitional laundering (a real non-degenerate function
 chosen to make the claim reflexive) is invisible, as are fields inside a tactic
 <code>exact { … }</code> rather than a <code>where</code>.  Upstream <code>folio-assistant-ilbh</code>.</p>
 <p><strong>Still first measurements:</strong> C2 (<code>CrystalGraphRealization : Prop</code>,
-transfer-matrix), C3 (<code>CanonicalMarkovWeightsH3</code>), C4 (<code>QIntegerMassFormula : Prop</code>, wigner) — in neither qou-4els's six nor qou-tsnp's twelve (<code>holds : Prop</code>, a third shape).</p>
-<h2>MAJOR CORRECTION — the headline over-claims; qou-z9ws had the rule first</h2>
-<p><code>docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md</code> (bean qou-z9ws,
+transfer-matrix), C3 (<code>CanonicalMarkovWeightsH3</code>), C4 (<code>QIntegerMassFormula : Prop</code>, wigner) — in neither <a href="../qou-4els/">qou-4els</a>'s six nor <a href="../qou-tsnp/">qou-tsnp</a>'s twelve (<code>holds : Prop</code>, a third shape).</p>
+<h2>MAJOR CORRECTION — the headline over-claims; <a href="../qou-z9ws/">qou-z9ws</a> had the rule first</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md"><code>docs/audits/2026-08-30-the-remainder-is-vacuous-not-open.md</code></a> (bean <a href="../qou-z9ws/">qou-z9ws</a>,
 2026-08-30) states this thesis more sharply, on 52-of-79 measured context
-classes, with a probe (<code>scripts/lean-context-class-inhabitation-probe.py</code>).
+classes, with a probe (<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-context-class-inhabitation-probe.py"><code>scripts/lean-context-class-inhabitation-probe.py</code></a>).
 It corrects me twice:</p>
 <ol>
 <li><strong>Inhabitation does not decide it.</strong>  Discriminator = what the downstream
@@ -1383,14 +1383,14 @@ inhabits <code>CrystalGraphRealization ℤ 0</code>, parameterised -> satisfiabi
 <p>So the headline is WRONG.  Measurements right, inference wrong.  Sharp cases:
 T3, T10, and T4 (fixed) — T4's field existentially bound BOTH V and m, a defect
 the derives/projects rule does not reach.</p>
-<p><strong>Round two was prior work in full.</strong>  C1 = qou-4els.  C2/C4 =
+<p><strong>Round two was prior work in full.</strong>  C1 = <a href="../qou-4els/">qou-4els</a>.  C2/C4 =
 docs/audits/2026-08-24-undecided-carrier-witnesses.lean, IDENTICAL witnesses.
 C3 STOOD DOWN: CanonicalMarkovWeightsH3 worked 2026-09-03 with owner approval
-("2y", qou-6u92), inhabitant wired to Markov-DERIVED n=3 weights (qou-c35w,
-#6506), guarded by <code>delta_tau_M_canonical_resolves_to_canonical</code> which is
+("2y", <a href="../qou-6u92/">qou-6u92</a>), inhabitant wired to Markov-DERIVED n=3 weights (<a href="../qou-c35w/">qou-c35w</a>,
+<a href="https://github.com/litlfred/qou/issues/6506">#6506</a>), guarded by <code>delta_tau_M_canonical_resolves_to_canonical</code> which is
 rfl-provable only because resolution picks those weights.  Parametrising breaks
 that guard.</p>
-<p><strong>Survives:</strong> #6644 entirely; the two <code>rfl</code> axioms + T4 parametrisation;
+<p><strong>Survives:</strong> <a href="https://github.com/litlfred/qou/issues/6644">#6644</a> entirely; the two <code>rfl</code> axioms + T4 parametrisation;
 <code>¬ Nonempty QIntegerMassFormula</code> as a proof (prior probe's seventh is
 <code>SeparateLambdaScale_Antipattern</code>, different decl); the name-collision counts.</p>
 <p><strong>PATTERN — the durable part.</strong>  Four re-discoveries in one session
@@ -1403,7 +1403,7 @@ Aug-24 probe.  What is left is T3 and T10, and both are authorial (they change
 what the paper claims).</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)</h2>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, <a href="https://github.com/litlfred/qou/pull/8819">PR #8819</a>)</h2>
 <ul>
 <li>Re-read. The bean's own last entry already says the apply phase must not run as written: T1/T2/T6/T8 work as intended, C3 is owner-approved and guarded, C2/C4 belong to the 2026-08-24 probe. What is left, T3 and T10, changes what the paper claims, so it is an owner decision; not acted on.</li>
 <li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): <strong>one found.</strong> The carrier population this bean measured includes <code>TrefoilElectronMassConj</code>. The trefoil is no longer the primary electron (ruling 2026-11-21: σ₀σ₁σ₀ ∈ B₃ with Hopf closure; trefoil σ₀³ kept as backup). Any further work on that carrier must be scoped as the backup route, not redone as the electron.</li>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-07-19T03:00:12Z">2026-07-19 03:00 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Scope (option 2 — direct abstract sub-lemma; honest partial, NOT a closure)</h2>
 <p>Prove the abstract, Fin-24-FREE reduction lemma that cleanly isolates the hard
-half of F4 cyclicity, and refactor <code>trM_cyclic</code> (QOU.Machinery.H4, PR #4046)
+half of F4 cyclicity, and refactor <code>trM_cyclic</code> (QOU.Machinery.H4, <a href="https://github.com/litlfred/qou/pull/4046">PR #4046</a>)
 into [proved reduction] + [precisely-scoped finite residual sorry].</p>
 <p>The lemma (true, general, no computation):
 For a finite free module with basis {e_i} (here Fin 24 -> R), a bilinear
@@ -1270,7 +1270,7 @@ unfolding), record which step and STOP - do not force. Report the finding.</li>
 <p><code>cyclic_of_gram_symm</code> proved sorry-free; trM_cyclic derived from it modulo the
 single honestly-labelled <code>gram_symm</code> residual sorry. Stepping stone toward
 option-1's abstract closure, not a substitute.</p>
-<h2>Relationship to option-1 (qou-0vsu)</h2>
+<h2>Relationship to option-1 (<a href="../qou-0vsu/">qou-0vsu</a>)</h2>
 <p>Complementary: option-2's <code>cyclic_of_gram_symm</code> is exactly the reduction the
 abstract MarkovStabilization cyclic-trace lemma (option-1) supplies generically.
 If option-1 lands the abstract lemma first, option-2 is subsumed. If option-2
@@ -1294,11 +1294,11 @@ expansion did NOT grind. Honest partial as planned; not a closure. Audit updated
 <li>Formalized in <code>folio/quantum-observable-universe/lean/QOU/Foundations/RigidGapBraidedThreeStrandClosureWindowCumulativeCommutantBilinearCyclicity.lean</code></li>
 <li>80-dps mpmath probe: <code>computations/probes/rigid_gap_braided_three_strand_closure_window_cumulative_commutant_bilinear_cyclicity_probe.py</code></li>
 <li>Witness: <code>computations/probes/rigid-gap-braided-three-strand-closure-window-cumulative-commutant-bilinear-cyclicity.witness.json</code> (<code>scriptHash = bb0e9e32b9629d9789227d338ed551e0d79651afa39f07ae980772f540b2ef6a</code>, <code>scriptCommitSha = b704b4dd3d9c5480efb9471bb8860000327215d9</code>)</li>
-<li>PR: <a href="https://github.com/litlfred/qou/pull/8385">https://github.com/litlfred/qou/pull/8385</a> (<code>7154445b1b227674fa957c8eed34f505f5e0eeae</code>)</li>
+<li>PR: <a href="https://github.com/litlfred/qou/pull/8385">https://github.com/litlfred/qou/pull/8385</a> (<a href="https://github.com/litlfred/qou/commit/7154445b1b227674fa957c8eed34f505f5e0eeae"><code>7154445b1b227674fa957c8eed34f505f5e0eeae</code></a>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-07-19: "lean(h4): prove the bilinear cyclicity reduction sorry-free — trM_cyclic now derived (bean qou-svnb)"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8385">#8385</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-07-19: "lean(h4): prove the bilinear cyclicity reduction sorry-free — trM_cyclic now derived (bean <a href="./">qou-svnb</a>)"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

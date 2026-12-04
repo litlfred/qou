@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-09T23:10:28Z">2026-08-09 23:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:23Z">2026-11-22 21:54 UTC</time></td></tr>
     </tbody></table>
@@ -1222,10 +1222,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-11-16 — Round 46 execution (<code>Q-10V9-4 = 1</code>, PR <code>litlfred/qou#8144</code>, commit <code>8fecf0a5bc64b5831742a0515ad6f634a0202925</code>)</h2>
+<h2>2026-11-16 — Round 46 execution (<code>Q-10V9-4 = 1</code>, PR <a href="https://github.com/litlfred/qou/issues/8144"><code>litlfred/qou#8144</code></a>, commit <a href="https://github.com/litlfred/qou/commit/8fecf0a5bc64b5831742a0515ad6f634a0202925"><code>8fecf0a5bc64b5831742a0515ad6f634a0202925</code></a>)</h2>
 <ul>
-<li><strong>Probe &#x26; Witness:</strong> <code>computations/qbeta/joint_ohtsuki_graded_tower_annihilator_probe.py</code> &#x26; <code>computations/qbeta/joint-ohtsuki-graded-tower-annihilator.witness.json</code> (60 dps <code>mpmath</code> + exact number-field arithmetic, 0 float64 leaks).</li>
-<li><strong>Lean 4 Formalization:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/JointOhtsukiGradedTower.lean</code> (wired into <code>folio/quantum-observable-universe/lean/QOU.lean</code>, <code>0</code> <code>sorry</code>, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):
+<li><strong>Probe &#x26; Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/joint_ohtsuki_graded_tower_annihilator_probe.py"><code>computations/qbeta/joint_ohtsuki_graded_tower_annihilator_probe.py</code></a> &#x26; <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/joint-ohtsuki-graded-tower-annihilator.witness.json"><code>computations/qbeta/joint-ohtsuki-graded-tower-annihilator.witness.json</code></a> (60 dps <code>mpmath</code> + exact number-field arithmetic, 0 float64 leaks).</li>
+<li><strong>Lean 4 Formalization:</strong> <code>folio/quantum-observable-universe/lean/QOU/QBeta/JointOhtsukiGradedTower.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, <code>0</code> <code>sorry</code>, standard axioms <code>[propext, Classical.choice, Quot.sound]</code>):
 <ul>
 <li><strong>Blocker 1 (<code>chiral_grade0_parity_blocker</code>):</strong> $\mathrm{CS}_0(4_1) = \mathrm{CS}_0(\mathbb{B}_3) = 0$ by amphicheirality whereas chiral $5_2$ has $\mathrm{CS}<em>0(5_2) = -3.0241283765\dots \neq 0$, so annihilating the joint grade-$0$ imaginary part forces $\alpha</em>{5_2} = 0$.</li>
 <li><strong>Blocker 2 (<code>fiveTwo_cubic_mod2_no_root</code>, <code>trace_field_discriminants_pairwise_distinct</code>, <code>rational_rung12_det_ne_zero</code>, <code>amphicheiral_two_rung_annihilator_trivial</code>, <code>joint_three_complement_annihilator_trivial</code>, <code>single_rung_q_linear_indep_annihilator_trivial</code>):</strong> Proves $\mathbb{F}<em>2$ irreducibility of $y^3 - 2y^2 + 3y - 1$ for $K</em>{5_2}$ (discriminant $-23$), pairwise distinctness of field discriminants $(-3, -23, -4)$, and triviality $(\alpha_{4_1}, \alpha_{5_2}, \alpha_{\mathbb{B}<em>3}) = (0, 0, 0)$ of both the 3-complement real grade annihilator ($\det M</em>{\mathrm{joint}} = -0.7783984096\dots \neq 0$) and the single-rung $\mathbb{Q}$-linear-independence annihilator.</li>

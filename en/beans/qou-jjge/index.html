@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-24T12:50:17Z">2026-08-24 12:50 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:14Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened by PR #5641, which raised the <code>y_lambda_at</code> output cap from 30 to 50
-digits (<code>computations/wedderburn_jones_markov.py</code>, bean <code>qou-840k</code> item 4).</p>
+<p>Opened by <a href="https://github.com/litlfred/qou/pull/5641">PR #5641</a>, which raised the <code>y_lambda_at</code> output cap from 30 to 50
+digits (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a>, bean <a href="../qou-840k/"><code>qou-840k</code></a> item 4).</p>
 <h2>What is stale</h2>
 <p>Every committed witness whose value passes through <code>y_lambda_at</code> — ~155
 consumers. The staleness is confined to digits ~31-50; digits 1-30 are
@@ -1232,7 +1232,7 @@ unchanged, so nothing is WRONG, it is under-precise and now knowably so.</p>
 5   5.0e-31        1.069e-50
 6   1.0e-31        1.336e-51
 </code></pre>
-<h2>Why this was NOT done in #5641</h2>
+<h2>Why this was NOT done in <a href="https://github.com/litlfred/qou/issues/5641">#5641</a></h2>
 <p>A two-token precision fix must not carry a ~155-producer regeneration as a
 side effect. Prior lesson in this corpus, the hard way: a sweep run "with no
 side effects" rewrote 29 witnesses and turned the raw-float64 ratchet red —
@@ -1257,12 +1257,12 @@ part of this refresh.</li>
 </ol>
 <h2>Related</h2>
 <ul>
-<li><code>qou-840k</code> — the parent float64-excision bean; items 3, 5, 6 still open.
+<li><a href="../qou-840k/"><code>qou-840k</code></a> — the parent float64-excision bean; items 3, 5, 6 still open.
 Item 3 (rewire <code>global_wedderburn_sum_q_hecke_seminormal</code> onto
 <code>_build_seminormal_matrices_mpf</code>) is the next-largest precision win and
 carries precise edit notes there.</li>
-<li><code>qou-840k</code> item 6 names the corpus sites claiming "1e-50" for tr_M. Those
-claims were FALSE while the cap read 30 and are TRUE as of #5641, so that
+<li><a href="../qou-840k/"><code>qou-840k</code></a> item 6 names the corpus sites claiming "1e-50" for tr_M. Those
+claims were FALSE while the cap read 30 and are TRUE as of <a href="https://github.com/litlfred/qou/issues/5641">#5641</a>, so that
 item's premise has inverted — the sites may now be correct as written.
 Re-check before editing them.</li>
 </ul>

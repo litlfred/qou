@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Opened by <a href="../computations/audits/derivation_convention_frame_audit.py"><code>computations/audits/derivation_convention_frame_audit.py</code></a>,
-written 2026-08-30 after <code>qou-46ab</code> turned up two artifacts disagreeing by
+written 2026-08-30 after <a href="../qou-46ab/"><code>qou-46ab</code></a> turned up two artifacts disagreeing by
 <strong>7.55 %</strong> about one quantity, both of which <code>derivation_chain_validator.py</code>
 passed — correctly, since it validates <em>structure</em> and a convention frame is
 not structural.</p>
@@ -1230,7 +1230,7 @@ exact C      1.0653062286131670593652845464313725576506616741348
 rel          1.95e-11   -- agrees to 10 digits, diverges at the 11th
 canon (D)    1.1457596924573009            -- 7.02 % away
 </code></pre>
-<p>So it is the C value <strong>float64-truncated</strong>. That spelling is why <code>qou-46ab</code>
+<p>So it is the C value <strong>float64-truncated</strong>. That spelling is why <a href="../qou-46ab/"><code>qou-46ab</code></a>
 never listed these two files: its grep keyed on the exact 19-digit prefix, and
 a truncated twin is invisible to it. <strong>This is the same detector-blindness
 class the corpus catalogues, one artifact type over.</strong></p>
@@ -1294,7 +1294,7 @@ was being accepted as deuteron, made single-letter matching case-sensitive, and
 wrote <em>"rows drop 15 → 12"</em> into the commit message. The change was a <strong>no-op</strong>
 — audit output byte-identical across it — and the 15 → 12 was never measured; I
 read it off a truncated <code>tail</code>. That commit was squashed into an honest one
-(<code>c7dae15d3d</code>), which records both halves.</p>
+(<a href="https://github.com/litlfred/qou/commit/c7dae15d3d"><code>c7dae15d3d</code></a>), which records both halves.</p>
 <p>Worth keeping in this bean rather than only in git history: <strong>the audit's own
 first two reports each contained an unmeasured number, written by the agent
 building the detector for unmeasured numbers.</strong> The discipline that caught both

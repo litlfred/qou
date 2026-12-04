@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T21:21:18Z">2026-08-21 21:21 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:35Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found reconciling the two deuteron adjudications of 2026-08-21 (PR #5413,
+<p>Found reconciling the two deuteron adjudications of 2026-08-21 (<a href="https://github.com/litlfred/qou/pull/5413">PR #5413</a>,
 docs/audits/2026-08-21-deuteron-two-adjudications-reconciled.md §3).</p>
 <p>THE COLLISION. <code>sigma_1^3</code> (closure: trefoil T(2,3)) carries three distinct
 roles in the corpus:</p>
@@ -1236,7 +1236,7 @@ atom-knot-mass-derivation-table3-data.md:6
 lepton-bring-surface-h3-3channel.md:17</li>
 <li>"the nucleon binding factor in H_3" -- registry:49, same sentence as (1).</li>
 <li>DEUTERON -- computations/deltalambda/ only, 8 sibling probes, every one
-citing "#4158":
+citing "<a href="https://github.com/litlfred/qou/issues/4158">#4158</a>":
 deuteron_octahedral_gluing_probe.py:7,68,152,191
 octahedral_e2_coloring_quadratic_probe.py:24
 geometric_qdilog_lifted_amplitude_probe.py:37,149
@@ -1246,13 +1246,13 @@ plus the Lean cone MassTheory/{TrefoilColoringBarEven,
 PinchedOctahedronDegenerate,RogersDilogInflection,
 TransverseSurfaceCurvature,GermRootVectorGaugeFixing}.</li>
 </ol>
-<p>WHY ROLE 3 IS UNSUPPORTED. Corpus-grepped every in-tree reference to #4158
+<p>WHY ROLE 3 IS UNSUPPORTED. Corpus-grepped every in-tree reference to <a href="https://github.com/litlfred/qou/issues/4158">#4158</a>
 (12 hits): all are about the Magnus / bar-parity g_2 route
 (octahedral_barsplit_convergence_probe.py:10,63-65;
 deuteron_r_is_binding_residual_probe.py:7,123,142;
 deuteron_binding_frame_independent_probe.py:161). NONE identifies a knot.
 So deuteron_octahedral_gluing_probe.py:7 -- "The deuteron braid word is
-sigma_1^3 (#4158)" -- cites a PR for a claim its other citations never make,
+sigma_1^3 (<a href="https://github.com/litlfred/qou/issues/4158">#4158</a>)" -- cites a PR for a claim its other citations never make,
 and the assertion propagated across the directory by copy.</p>
 <p>SCOPE-(a), deliberately. This does NOT show the trefoil is not the
 deuteron's. It shows (i) the corpus contains no derivation that it is, and
@@ -1272,15 +1272,15 @@ braid word" -- the probes currently say the latter.</li>
 <li>If role 3 is meant seriously as the ATOM's word, it needs a derivation,
 and it must be reconciled with the registry's electron assignment.
 Note it is separately arity-excluded: sigma_1^3 closes to 1 component,
-the deuteron mass word to 3 (PR #5413 sec 4).</li>
+the deuteron mass word to 3 (<a href="https://github.com/litlfred/qou/pull/5413">PR #5413</a> sec 4).</li>
 <li>Also worth resolving while in here: registry:49's role (2) makes
 sigma_1^3 both a particle and a binding factor in one sentence.</li>
 </ol>
 <p>BLOCKED ON: nothing. This is a naming/provenance audit, not new math.
-Related: qou-e5jf (the adjudication), qou-985x (A's tracker), PR #4619 (an
+Related: <a href="../qou-e5jf/">qou-e5jf</a> (the adjudication), <a href="../qou-985x/">qou-985x</a> (A's tracker), <a href="https://github.com/litlfred/qou/pull/4619">PR #4619</a> (an
 OPEN sibling working the sigma_1^3 NA-Stokes sector).</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8302, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8302">#8302</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T06:48:02Z">2026-09-04 06:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Opened 2026-09-04 from the <code>qou-mu1h</code> post-mortem, on the owner's question
+<p>Opened 2026-09-04 from the <a href="../qou-mu1h/"><code>qou-mu1h</code></a> post-mortem, on the owner's question
 "B3 — are you in the full tower, not just order 0?" <strong>Answer: no.</strong> Every number
 in that arc is a single Markov trace of a Hecke element at <code>q_0</code>. Nothing touched
 the <code>phi_q</code> resummation or the Vassiliev filtration.</p>
@@ -1239,7 +1239,7 @@ that is order-zero-specific, so the tower is the sole escape route found so far
 that does not require changing the letter.</p>
 <p>It also closes a loop with the owner's serpenoid point: the graded piece is read
 off correlations between order-zero observables, the cumulants <code>c_3..c_6</code> ARE
-those correlations, and <code>qou-bygw</code> showed the bond model cannot define them.
+those correlations, and <a href="../qou-bygw/"><code>qou-bygw</code></a> showed the bond model cannot define them.
 The tower and the cumulant question may be one object seen twice.</p>
 <h2>The honest prior</h2>
 <p>This is the least-evidenced option on the table and the one I was most drawn to,
@@ -1398,7 +1398,7 @@ reason. This is the quadratic that route could not reach.
 </code></pre>
 </li>
 <li class="task-list-item">
-<p><input type="checkbox" disabled> Check whether the type-2 result survives <code>qou-bygw</code>'s ordering ambiguity.
+<p><input type="checkbox" disabled> Check whether the type-2 result survives <a href="../qou-bygw/"><code>qou-bygw</code></a>'s ordering ambiguity.
 The chain is safe (it is a genuine connected sum, so the factor product IS
 the trace), but the all-pairs number here uses the NAIVE factor product,
 and the true all-pairs trace is not well defined until a bond ordering is
@@ -1407,19 +1407,19 @@ fixed. So the all-pairs half of this finding is provisional.</p>
 <li class="task-list-item">
 <p><input type="checkbox" checked disabled> Decide the sign convention: does the framework read binding as <code>-c_2</code> or
 <code>+c_2</code>? Everything above hangs on it and nothing in the corpus settles it.
-<strong>ANSWERED in <code>qou-zlra</code> (2026-09-12, PR #7223): the framework reads binding as a
+<strong>ANSWERED in <a href="../qou-zlra/"><code>qou-zlra</code></a> (2026-09-12, <a href="https://github.com/litlfred/qou/pull/7223">PR #7223</a>): the framework reads binding as a
 LOG of the trace, and for any log-type functional the question is empty — the
 pair term is absent for both signs (Lean <code>QOU.Mass.GradedBindingFunctionalPairTerm</code>).</strong></p>
 </li>
 <li class="task-list-item">
 <p><input type="checkbox" checked disabled> <strong>The <code>1/A</code> is not the obstacle; the SCALE COUNT is.</strong> Split to
-<code>qou-eqwg</code>. One overall <code>alpha</code> cannot fit both terms: scaling by the
+<a href="../qou-eqwg/"><code>qou-eqwg</code></a>. One overall <code>alpha</code> cannot fit both terms: scaling by the
 <code>30.2x</code> that fixes the volume overshoots the asymmetry by 22x at <code>A = 8</code>,
 55x at <code>A = 20</code>, 154x at <code>A = 56</code>, worsening with <code>A</code> because the model's
 asymmetry is <code>A</code>-independent. There is no <code>alpha</code> making this a SEMF.</p>
 </li>
 <li class="task-list-item">
-<p><input type="checkbox" disabled> Sign convention split to <code>qou-zlra</code>. The probe reads binding as
+<p><input type="checkbox" disabled> Sign convention split to <a href="../qou-zlra/"><code>qou-zlra</code></a>. The probe reads binding as
 <code>-alpha c_2/c_0</code>; the corpus's <code>tr_M = c_0 + c_1 h + c_2 h^2 + ...</code> with
 higher terms "added" as refinements suggests <code>+</code>, under which symmetric
 nuclei become LEAST bound. That is a falsification, not a caveat.</p>
@@ -1432,7 +1432,7 @@ factors are <code>h</code>-mirrors, which IS the <code>sigma &#x3C;-> sigma^-1</
 <code>f_pn - midpoint(f_pp, f_nn) = h^4(2-h)/48</code>, so pn is the midpoint to third
 order. Together those two facts FORCE <code>c_2</code> to be symmetric under <code>Z &#x3C;-> N</code>. So
 the vertex sitting at <code>N = Z</code> is not evidence for the model — it is the p/n
-labelling convention plus the averaging convention of <code>qou-mu1h</code>, reappearing as
+labelling convention plus the averaging convention of <a href="../qou-mu1h/"><code>qou-mu1h</code></a>, reappearing as
 a symmetry. The same convention criticised for making pn non-extremal is what
 makes the type-two term look SEMF-shaped.</p>
 <p><strong>"Right functional form" is one bit.</strong> Any symmetric quadratic in <code>Z</code> is
@@ -1446,7 +1446,7 @@ sign and form" is close to vacuous.</p>
 saturation, the tower, and now type two. Each was announced with some enthusiasm
 and each has been walked back or heavily caveated. Consistently finding "the
 right shape" and never a number is itself a finding about the method.</p>
-<h2>Update 2026-09-12 (PR #7223, bean <code>qou-zlra</code>) — the sign-dependent half is retracted as a statement about the framework</h2>
+<h2>Update 2026-09-12 (<a href="https://github.com/litlfred/qou/pull/7223">PR #7223</a>, bean <a href="../qou-zlra/"><code>qou-zlra</code></a>) — the sign-dependent half is retracted as a statement about the framework</h2>
 <p>The corpus reads binding as a logarithm (live law <code>E_0 log(tr_free/tr_atom)</code>,
 owner-ruled 2026-09-04/05; UIC's <code>ln|tr M_lambda|</code>), never as a bare Vassiliev
 coefficient. <code>QOU.Mass.GradedBindingFunctionalPairTerm</code> (sorry-free): the
@@ -1457,15 +1457,15 @@ A = 3..12. So "read as <code>-alpha c_2/c_0</code>" describes the product, not t
 framework's binding, and the valley it gives (interior max at N = Z, A = 4..12)
 inverts to a hill under <code>+</code> and vanishes under the log. The closed form
 <code>c_2/c_0 = (N-Z)^2/2 + (5-A)/8</code> stands exactly (reproduced A = 3..12).
-Audit: <code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code>.</p>
-<h2>Progress Update (PR #8284 — <code>status: in-progress</code>)</h2>
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-graded-binding-sign-convention.md"><code>docs/audits/2026-09-12-graded-binding-sign-convention.md</code></a>.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8284">PR #8284</a> — <code>status: in-progress</code>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized pure Lean 4.24.0 module(s) (<code>QOU/MassTheory/PhiQTowerConvexityAndGramRankFive.lean</code>, <code>QOU/MassTheory/ChainOrderingSpreadAndOneRowUrsellIdentity.lean</code>, <code>QOU/MassTheory/CoordinationChannelAritySeparation.lean</code>) with <code>0 sorry</code> and <code>0</code> findings across all 6 static vacuity audits.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Added 50-dps <code>mpmath</code> probe <code>computations/probes/phi_q_convexity_gram_rank_chain_ursell_arity_probe.py</code> and 2-commit stamped witness <code>computations/probes/phi-q-convexity-gram-rank-chain-ursell-arity-probe.witness.json</code> (<code>allPassed: true</code>, <code>0</code> raw <code>float64</code>).</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Opened and signed <a href="https://github.com/litlfred/qou/pull/8284">PR #8284</a> (<code>ready: d9d87101718b841adc62a2d83ad74df6ff4798e4</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8284, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8284">#8284</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 
 
 </section>

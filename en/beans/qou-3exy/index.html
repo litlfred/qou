@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>feature</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <code>qou-dxbw</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-dxbw/">EPIC: Drain Uninstantiated Lean Axiom-Fields &amp; Build Missing Mathlib4 Infrastructure</a> <a href="../qou-dxbw/"><code>qou-dxbw</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-19T08:19:50Z">2026-11-19 08:19 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-01T14:59:38Z">2026-12-01 14:59 UTC</time></td></tr>
     </tbody></table>
@@ -1222,9 +1222,9 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <h2>Scope &#x26; Audit Metrics (<code>M5_QUANTUM_GROUPS_RIBBON_GPMT</code>)</h2>
 <ul>
-<li><strong>Source Witness:</strong> <code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></li>
+<li><strong>Source Witness:</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json"><code>computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json</code></a></li>
 <li><strong>Mathlib4 Target Surface:</strong> Drinfeld–Jimbo quantum groups U_q(sl_N) &#x26; quantum Casimir, universal R-matrix &#x26; Yang–Baxter, Jimbo quantum Schur–Weyl duality, pivotal / spherical / ribbon / modular tensor categories, Reshetikhin–Turaev tangle functor, and Geer–Patureau-Mirand–Turaev (GPMT) modified traces &#x26; modified quantum dimensions</li>
-<li><strong>Cross-Linked Existing Beans:</strong> <code>qou-o9ge</code>, <code>rtqd</code>, <code>rtrb</code>, <code>bwrt</code>, <code>hkmt</code>, <code>qou-ga7i</code>, <code>qou-xsmr</code>, <code>qou-c8p8</code>, <code>qou-rtxm</code></li>
+<li><strong>Cross-Linked Existing Beans:</strong> <a href="../qou-o9ge/"><code>qou-o9ge</code></a>, <a href="../rtqd/"><code>rtqd</code></a>, <a href="../rtrb/"><code>rtrb</code></a>, <a href="../bwrt/"><code>bwrt</code></a>, <a href="../hkmt/"><code>hkmt</code></a>, <a href="../qou-ga7i/"><code>qou-ga7i</code></a>, <a href="../qou-xsmr/"><code>qou-xsmr</code></a>, <a href="../qou-c8p8/"><code>qou-c8p8</code></a>, <a href="../qou-rtxm/"><code>qou-rtxm</code></a></li>
 <li><strong>Uninstantiated / Toy Carriers:</strong> <strong>28</strong> (<code>14</code> uninstantiated <code>class</code>es, <code>13</code> uninstantiated <code>structure</code>s, <code>1</code> <code>TOY_ONLY_INSTANCE</code>) across <code>23</code> <code>.lean</code> files</li>
 <li><strong>Total <code>Prop</code> Fields:</strong> <code>65</code>  |  <strong>Downstream Theorem/Def Consumers:</strong> <code>100</code></li>
 <li><strong>Standalone <code>axiom</code> / <code>opaque</code> Declarations in Cluster:</strong> <code>2</code> <code>axiom</code>, <code>1</code> <code>opaque</code></li>
@@ -1232,7 +1232,7 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>Concrete Mathlib4 / QOU Build Plan</h2>
 <ol>
-<li><strong>Concrete $U_q(\mathfrak{sl}_2) / U_q(\mathfrak{sl}_N)$ &#x26; Quantum Casimir Realization:</strong> Construct concrete weight-module instances of <code>QuantumSu2</code> (<code>CasimirShared.lean</code>, 24 consumers) and <code>QuantumSu2Relations</code> (<code>braids-and-knots/q-casimir.lean</code>, 12 consumers), eliminating <code>QCasimir_comm_E_axiom</code> / <code>QCasimir_comm_F_axiom</code>.</li>
+<li><strong>Concrete $U_q(\mathfrak{sl}_2) / U_q(\mathfrak{sl}_N)$ &#x26; Quantum Casimir Realization:</strong> Construct concrete weight-module instances of <code>QuantumSu2</code> (<code>CasimirShared.lean</code>, 24 consumers) and <code>QuantumSu2Relations</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir.lean"><code>braids-and-knots/q-casimir.lean</code></a>, 12 consumers), eliminating <code>QCasimir_comm_E_axiom</code> / <code>QCasimir_comm_F_axiom</code>.</li>
 <li><strong>Universal $R$-Matrix, Vassiliev Chord Diagrams &#x26; Jimbo Schur–Weyl Duality:</strong> Instantiate <code>RMatrix</code>, <code>BraidRelation</code>, and concrete finite-type <code>ChordDiagram</code> (4T relation) on $V^{\otimes n}$ commuting with $H_n(q)$.</li>
 <li><strong>Pivotal / Spherical / Ribbon Categories &#x26; GPMT Modified Quantum Dimensions:</strong> Build <code>PivotalCategory</code> $\to$ <code>SphericalCategory</code> $\to$ <code>RibbonCategory</code> over Mathlib's <code>MonoidalCategory</code> + <code>BraidedCategory</code>, replace the toy instance of <code>RootOfUnityMTCTruncation</code>, and connect ambiprojective ideal traces to <code>gpmt_dmod</code>.</li>
 </ol>
@@ -1276,7 +1276,7 @@ details.bb-more > .bb-log-list {
 <td align="right">12</td>
 <td align="right">3</td>
 <td align="right">0</td>
-<td><code>braids-and-knots/q-casimir.lean:98</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir.lean#L98"><code>braids-and-knots/q-casimir.lean:98</code></a></td>
 </tr>
 <tr>
 <td><code>SHIM_UNIN</code></td>
@@ -1321,7 +1321,7 @@ details.bb-more > .bb-log-list {
 <td align="right">3</td>
 <td align="right">3</td>
 <td align="right">6</td>
-<td><code>braids-and-knots/quantum-su2.lean:45</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/quantum-su2.lean#L45"><code>braids-and-knots/quantum-su2.lean:45</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1339,7 +1339,7 @@ details.bb-more > .bb-log-list {
 <td align="right">3</td>
 <td align="right">2</td>
 <td align="right">0</td>
-<td><code>nuclear-interactions/q-beta-cos-resummation.lean:318</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean#L318"><code>nuclear-interactions/q-beta-cos-resummation.lean:318</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1357,7 +1357,7 @@ details.bb-more > .bb-log-list {
 <td align="right">2</td>
 <td align="right">1</td>
 <td align="right">1</td>
-<td><code>mass-theory/ck-extraction-from-algebraic-rules.lean:71</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/ck-extraction-from-algebraic-rules.lean#L71"><code>mass-theory/ck-extraction-from-algebraic-rules.lean:71</code></a></td>
 </tr>
 <tr>
 <td><code>UNINST</code></td>
@@ -1436,24 +1436,24 @@ details.bb-more > .bb-log-list {
 <hr>
 <h2>Standalone <code>axiom</code> / <code>opaque</code> Declarations in <code>M5_QUANTUM_GROUPS_RIBBON_GPMT</code> (Sample up to 15)</h2>
 <ul>
-<li><code>axiom QOU.QCasimir_comm_E_axiom</code> (<code>braids-and-knots/q-casimir.lean:547</code>)</li>
-<li><code>axiom QOU.QCasimir_comm_F_axiom</code> (<code>braids-and-knots/q-casimir.lean:565</code>)</li>
+<li><code>axiom QOU.QCasimir_comm_E_axiom</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir.lean#L547"><code>braids-and-knots/q-casimir.lean:547</code></a>)</li>
+<li><code>axiom QOU.QCasimir_comm_F_axiom</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir.lean#L565"><code>braids-and-knots/q-casimir.lean:565</code></a>)</li>
 <li><code>opaque QOU.KnotTheory.JonesPolynomial.jonesAt</code> (<code>lean/QOU/KnotTheory/JonesPolynomial.lean:85</code>)</li>
 </ul>
 <h2>Progress Update (2026-11-28)</h2>
 <ul>
-<li>Landed <code>MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean</code> (854 lines) via PR #10211 (<code>e59ec7846865</code>) (<code>e59ec78468657da1f288a135be3821bb7521d8d5</code>).</li>
+<li>Landed <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean"><code>MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean</code></a> (854 lines) via <a href="https://github.com/litlfred/qou/pull/10211">PR #10211</a> (<a href="https://github.com/litlfred/qou/commit/e59ec7846865"><code>e59ec7846865</code></a>) (<a href="https://github.com/litlfred/qou/commit/e59ec78468657da1f288a135be3821bb7521d8d5"><code>e59ec78468657da1f288a135be3821bb7521d8d5</code></a>).</li>
 </ul>
-<h2>Active Lease (<code>qou-s028</code> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T23:31:27Z)</h2>
 <ul>
-<li><strong>Holder:</strong> ws15-p3-p5-p6 (<code>62596b78</code>)</li>
+<li><strong>Holder:</strong> ws15-p3-p5-p6 (<a href="https://github.com/litlfred/qou/commit/62596b78"><code>62596b78</code></a>)</li>
 <li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6</code></li>
 <li><strong>Branch:</strong> <code>claude/drain-rttg-framed-tangle-ribbon-functor-20261128</code></li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 
-<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Framed tangle category, spin-1/2 RT functor &#x26; Kauffman invariants over CommRing landed in PR #10262 (5a623d623fd, closing leaf beans rttg &#x26; rtep); remaining M5 carriers stay open.</p>
+<div class="bb-logs"><h2 class="fa-workplan-panel-title">Progress &amp; handover log (1)</h2><ul class="bb-log-list"><li class="bb-log-item"><p>Progress update (post-merge): Framed tangle category, spin-1/2 RT functor &#x26; Kauffman invariants over CommRing landed in <a href="https://github.com/litlfred/qou/pull/10262">PR #10262</a> (5a623d623fd, closing leaf beans rttg &#x26; rtep); remaining M5 carriers stay open.</p>
 </li></ul></div>
 </section>
 </div>

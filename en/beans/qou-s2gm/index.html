@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-16T13:48:36Z">2026-08-16 13:48 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:45Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Both found while running the mandatory precision preflight on PR #5241 after
-editing <code>computations/wedderburn_jones_markov.py</code>.</p>
+<p>Both found while running the mandatory precision preflight on <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a> after
+editing <a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a>.</p>
 <h2>Defect 1 — <code>--changed</code> is working-tree-only, so it no-ops after a commit</h2>
-<p><code>scripts/precision-gates.sh:124-138</code> computes its relevance set from</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh#L124"><code>scripts/precision-gates.sh:124-138</code></a> computes its relevance set from</p>
 <pre><code>git diff --name-only HEAD
 git diff --cached --name-only
 git ls-files --others --exclude-standard
@@ -1233,7 +1233,7 @@ is empty and the script prints</p>
 <pre><code>precision-gates: no witness or computations/ script touched — skipped.
 </code></pre>
 <p>and <code>exit 0</code>. I hit this directly: I had just committed an edit to
-<code>computations/wedderburn_jones_markov.py</code> and <code>--changed</code> reported nothing
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/wedderburn_jones_markov.py"><code>computations/wedderburn_jones_markov.py</code></a> and <code>--changed</code> reported nothing
 touched. A <strong>false all-clear</strong>, indistinguishable from a real pass.</p>
 <p>Why this matters rather than being cosmetic. AGENTS.md says to run it "before
 every commit", so pre-commit is the intended workflow — but the same document
@@ -1241,7 +1241,7 @@ tells every agent to "commit early, commit often" (Branch+PR rule 0/3), and
 <code>--changed</code> exists precisely so agents can run it cheaply and habitually. An
 agent that commits first and verifies second — a completely natural order, and
 the one the microcommit rule encourages — gets a green that means nothing. This
-is the same failure mode as bean <code>qou-mnrd</code> (three dirty witnesses reached main
+is the same failure mode as bean <a href="../qou-mnrd/"><code>qou-mnrd</code></a> (three dirty witnesses reached main
 because the gate did not actually run).</p>
 <p>Fix: diff against the merge-base with origin/main, not the working tree, e.g.</p>
 <pre><code>git diff --name-only "$(git merge-base HEAD origin/main)"...HEAD
@@ -1251,7 +1251,7 @@ answer independent of whether the agent has committed yet.</p>
 <h2>Defect 2 — a full run rewrites an audit witness with the RUNNER's library versions</h2>
 <p>A full <code>bash scripts/precision-gates.sh</code> regenerates three committed audit
 witnesses. Two of them move only real counts. The third,
-<code>computations/audits/q0-anchor-consistency-audit.witness.json</code>, also rewrites
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0-anchor-consistency-audit.witness.json"><code>computations/audits/q0-anchor-consistency-audit.witness.json</code></a>, also rewrites
 an <strong>environment stamp</strong> to whatever the runner happens to have installed. In
 this sandbox that diff was:</p>
 <pre><code>- "scipy": "1.17.1",          (removed — not installed here)
@@ -1272,11 +1272,11 @@ a full environment.</p>
 <p>I reverted all three rather than commit any of them — see the upstream
 staleness recorded below, which someone with a complete environment should
 regenerate.</p>
-<h2>Two pre-existing REDs recorded (NOT caused by PR #5241, NOT fixed here)</h2>
+<h2>Two pre-existing REDs recorded (NOT caused by <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a>, NOT fixed here)</h2>
 <ul>
-<li><strong>raw-float64 ratchet RED</strong>: <code>computations/rho-k-co-casimir-extended.witness.json</code>
+<li><strong>raw-float64 ratchet RED</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/rho-k-co-casimir-extended.witness.json"><code>computations/rho-k-co-casimir-extended.witness.json</code></a>
 REGRESSED 3 -> 4 raw float64 fields. That file is not touched anywhere on
-the PR #5241 branch (<code>git log origin/main..HEAD --name-only</code> does not list
+the <a href="https://github.com/litlfred/qou/pull/5241">PR #5241</a> branch (<code>git log origin/main..HEAD --name-only</code> does not list
 it), so this is live on main. Per the ratchet's own rule the fix is AT THE
 PRODUCER — do not baseline it.</li>
 <li><strong>Stale committed audit witnesses on main</strong>, counts measured 2026-08-16:
@@ -1290,11 +1290,11 @@ Q0_ANCHOR_MISSING 1885 -> 1886
 Regenerate in an environment that has scipy + clarabel, or defect 2 will
 corrupt the third one again.</li>
 </ul>
-<h2>Defect 1 FIXED (PR #5474, 2026-08-22) — and it was in TWO scripts</h2>
+<h2>Defect 1 FIXED (<a href="https://github.com/litlfred/qou/pull/5474">PR #5474</a>, 2026-08-22) — and it was in TWO scripts</h2>
 <p>Fixed as proposed: union <code>git diff --name-only $(git merge-base HEAD origin/main)...HEAD</code> into the file-collection.</p>
 <ul>
-<li><code>scripts/precision-gates.sh</code> (commit a315e8af05)</li>
-<li><code>scripts/check-sidecars.sh:28</code> (commit a1f111e438) — SAME DEFECT, found
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> (commit a315e8af05)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-sidecars.sh#L28"><code>scripts/check-sidecars.sh:28</code></a> (commit a1f111e438) — SAME DEFECT, found
 by running it on a branch with three commits and being told "no changed
 files". Not in the original bean.</li>
 </ul>
@@ -1310,17 +1310,17 @@ which is the argument for the fix in one line.</p>
 <h2>Defect 2 STILL OPEN</h2>
 <p>q0-anchor-consistency-audit.witness.json still gets its <code>environment</code>
 block rewritten to the runner's installed versions on every full run.
-Reverted by hand twice on #5474 (no count moved, so the trailer's own
+Reverted by hand twice on <a href="https://github.com/litlfred/qou/issues/5474">#5474</a> (no count moved, so the trailer's own
 rule says drift). This bean stays open for it. Fix is still one of:
 mask <code>environment</code> the way scriptCommitSha is masked in
 _EPHEMERAL_META_FIELDS, or have the trailer name this witness
 explicitly as env-stamped.</p>
-<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <code>qou-7sin</code>)</h2>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
 <p>This bean was <code>completed</code> while the text above says, in its author's own words,
 that the bean itself is still open. Nothing about its mathematics was judged
 here and no finding was revisited — only the <code>status</code> field was made to agree
 with the body.</p>
-<p>Found by the <code>qou-7sin</code> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
 2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
 most of these were closed. 18 of 2627 completed beans carry this
 self-contradiction. It is decidable without judgement — the discriminator is

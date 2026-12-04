@@ -1214,7 +1214,7 @@ details.bb-more > .bb-log-list {
   <section class="fa-workplan-panel" aria-label="Dependencies">
     <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
     <table class="bb-meta"><tbody>
-      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-md01/">TRAP: merge endpoint 500s DETERMINISTICALLY when rebase-merging a branch that carries merge commits — not the retryable 5xx of qou-4w5b</a> <code>qou-md01</code></li></ul></td></tr>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-md01/">TRAP: merge endpoint 500s DETERMINISTICALLY when rebase-merging a branch that carries merge commits — not the retryable 5xx of qou-4w5b</a> <a href="../qou-md01/"><code>qou-md01</code></a></li></ul></td></tr>
       <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
     </tbody></table>
   </section>
@@ -1222,7 +1222,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Measured 2026-09-13, opening #7281</h2>
+<h2>Measured 2026-09-13, opening <a href="https://github.com/litlfred/qou/issues/7281">#7281</a></h2>
 <p><code>mcp__github__create_pull_request</code> against <code>litlfred/qou</code> returned a server error
 <strong>three times in a row</strong> when called with a long <code>body</code>, and succeeded instantly
 with a short one. Same head branch, same title, same base, same session, within
@@ -1254,7 +1254,7 @@ about two minutes.</p>
 <tr>
 <td>4</td>
 <td><strong>95 bytes</strong>, one plain sentence</td>
-<td><strong>created — #7281</strong></td>
+<td><strong>created — <a href="https://github.com/litlfred/qou/issues/7281">#7281</a></strong></td>
 </tr>
 <tr>
 <td>5</td>
@@ -1400,7 +1400,7 @@ pull_request_read(7281)  ->  "merged": true,
                              "merged_at": "2026-09-13T09:33:21Z",
                              "merged_by": "litlfred"
 </code></pre>
-<p><code>origin/main</code> confirms it independently: <code>79b86e3747</code>, <code>0f91a772bb</code>, <code>f8ea82f3ac</code>
+<p><code>origin/main</code> confirms it independently: <a href="https://github.com/litlfred/qou/commit/79b86e3747"><code>79b86e3747</code></a>, <a href="https://github.com/litlfred/qou/commit/0f91a772bb"><code>0f91a772bb</code></a>, <a href="https://github.com/litlfred/qou/commit/f8ea82f3ac"><code>f8ea82f3ac</code></a>
 landed as a clean 3-commit rebase, and
 <code>QOU/Mass/ProductionChainBondProduct.lean</code> is present at <code>origin/main</code>.</p>
 <h3>What this changes</h3>
@@ -1489,7 +1489,7 @@ prevented a blind merge-retry on this very call.</p>
 </table>
 <h2>Row 8 also kills the size story outright for anyone still entertaining it: a
 merge request carries no body at all.</h2>
-<h2>INDEPENDENT CONFIRMATION 2026-09-13, opening #7280 (session 01QdzbDV, ~09:0x)</h2>
+<h2>INDEPENDENT CONFIRMATION 2026-09-13, opening <a href="https://github.com/litlfred/qou/issues/7280">#7280</a> (session 01QdzbDV, ~09:0x)</h2>
 <p>Same defect, same hour, different session and different PR — reached before
 seeing this bean, so this is a genuine second observation rather than an echo.
 It <strong>agrees with every conclusion above</strong>, including the one the title
@@ -1526,7 +1526,7 @@ corrects: update 5xxs on a long body too.</p>
 <td>4</td>
 <td><code>create_pull_request</code></td>
 <td>13 bytes, <strong>ASCII title</strong>, no <code>draft</code> field</td>
-<td><strong>created — #7280</strong></td>
+<td><strong>created — <a href="https://github.com/litlfred/qou/issues/7280">#7280</a></strong></td>
 </tr>
 <tr>
 <td>5</td>
@@ -1556,7 +1556,7 @@ corrects: update 5xxs on a long body too.</p>
 </table>
 <p><strong>What this adds to the rows above.</strong></p>
 <ul>
-<li><strong>A bracketing pair on ONE PR.</strong> #7280 accepted ~1.5 KB and rejected ~6 KB
+<li><strong>A bracketing pair on ONE PR.</strong> <a href="https://github.com/litlfred/qou/issues/7280">#7280</a> accepted ~1.5 KB and rejected ~6 KB
 minutes apart, so the size dependence is visible without varying the PR,
 the branch or the session. That is the cleanest form of the observation
 here.</li>

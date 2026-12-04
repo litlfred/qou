@@ -1218,7 +1218,7 @@ details.bb-more > .bb-log-list {
 <p><code>folio-assistant/content/pipeline/validate-references.ts</code> is the only checker
 that cross-checks Lean <code>-- Ref: [key]</code> against <code>content/schema/references.ts</code>.
 <strong>It has never been runnable in this folio</strong>, so its surface has never been
-measured. Made runnable via <code>scripts/run-validate-references.ts</code>; first run
+measured. Made runnable via <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate-references.ts"><code>scripts/run-validate-references.ts</code></a>; first run
 reports <strong>19 errors, 173 warnings, 411 info</strong> over 367 Lean / 189 LaTeX / 345
 <code>.ts</code> citations.</p>
 <h2>Why it never ran — TWO stacked blockers, not one</h2>
@@ -1232,9 +1232,9 @@ partial run.</li>
 unital-groebner-bases, visualizer) — name one explicitly."</em> It accepts
 <code>--paper</code>, which nothing passed.</li>
 </ol>
-<p>Nothing invokes it either — no workflow, no script, no <code>package.json</code> entry;
+<p>Nothing invokes it either — no workflow, no script, no <a href="https://github.com/litlfred/qou/blob/HEAD/package.json"><code>package.json</code></a> entry;
 every other mention of the name in the tree is prose describing what it would
-do. Same defect family as <code>qou-cite</code>/<code>qou-idxg</code>.</p>
+do. Same defect family as <a href="../qou-cite/"><code>qou-cite</code></a>/<a href="../qou-idxg/"><code>qou-idxg</code></a>.</p>
 <h2>The 19, and they are two different things</h2>
 <p><strong>Twelve are real works missing from the bibliography</strong> — all standard,
 identifiable, and attached to <code>sorry</code> justifications:</p>
@@ -1249,8 +1249,8 @@ the citation slot:</p>
 an audit doc, a probe script, or a bean. Those are legitimate things to point
 at; <code>-- Ref:</code> is not the slot for them, because the slot means "the published
 work justifying this <code>sorry</code>".</p>
-<h2>Why this matters more than <code>qou-cite</code>'s ten</h2>
-<p><code>qou-cite</code>'s ten orphaned <code>cites[]</code> keys support no written claim. <strong>These do.</strong>
+<h2>Why this matters more than <a href="../qou-cite/"><code>qou-cite</code></a>'s ten</h2>
+<p><a href="../qou-cite/"><code>qou-cite</code></a>'s ten orphaned <code>cites[]</code> keys support no written claim. <strong>These do.</strong>
 AGENTS.md §1 makes <code>-- Ref:</code> the mandatory justification for a <code>sorry</code> — <em>"A
 <code>sorry</code> without <code>-- Ref:</code> is always a review failure"</em> — so a <code>-- Ref:</code> naming
 nothing is a <code>sorry</code> whose stated warrant does not exist. Seven of them name a
@@ -1261,7 +1261,7 @@ kind of thing that could never be a warrant.</p>
 well-known text).</li>
 <li>Decide what the seven should be: either a real citation, or <code>[manuscript]</code>
 per §1, or a non-<code>Ref:</code> comment form pointing at the audit/probe/bean.</li>
-<li>Wire <code>scripts/run-validate-references.ts</code> into the preflight so this cannot
+<li>Wire <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/run-validate-references.ts"><code>scripts/run-validate-references.ts</code></a> into the preflight so this cannot
 silently regrow.</li>
 </ul>
 <h2>PARTIAL 2026-08-31 — 19 -> 13, and four "missing works" were never missing</h2>
@@ -1304,7 +1304,7 @@ by trusting the key:</p>
 </table>
 <p>These are <strong>key drift, not missing works</strong>, so the fix is to repoint the Lean
 <code>-- Ref:</code> to the held id. That is the <em>safe</em> kind of repointing — same title,
-same author, same year — and it is the opposite of the <code>qou-cite</code> hazard, where
+same author, same year — and it is the opposite of the <a href="../qou-cite/"><code>qou-cite</code></a> hazard, where
 the near-misses are genuinely different papers.</p>
 <p><strong>One caveat, stated because it is a real imprecision:</strong> the held <code>ratcliffe</code>
 entry is the <strong>3rd edition (2019)</strong>; the citation said 2006 (2nd ed), and cites
@@ -1313,7 +1313,7 @@ but section numbering could differ between editions. Repointed anyway on the
 judgement that a live citation to the wrong edition of the right book beats a
 key resolving to nothing — but it wants an eye on the §8 reference.</p>
 <p><code>neumann-zagier1985</code> was confirmed from the <strong>held PDF itself</strong>
-(<code>library/1-s20-0040938385900047-main/</code>, whose doc-id is the Elsevier PII
+(<a href="https://github.com/litlfred/qou/tree/HEAD/library/1-s20-0040938385900047-main"><code>library/1-s20-0040938385900047-main/</code></a>, whose doc-id is the Elsevier PII
 <code>0040-9383(85)90004-7</code>): "WALTER D. NEUMANN and DON ZAGIER", p. 329 visible.</p>
 <h3>Two genuinely absent, now added</h3>
 <ul>
@@ -1362,11 +1362,11 @@ AGENTS.md §1 already answers it.</p>
 <tbody>
 <tr>
 <td><code>audit</code></td>
-<td><code>docs/audits/2026-06-09-metallic-q-csc-phase-synthesis.md</code>, <code>docs/audits/2026-06-08-metallic-q-hierarchy-proof.md</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-09-metallic-q-csc-phase-synthesis.md"><code>docs/audits/2026-06-09-metallic-q-csc-phase-synthesis.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-08-metallic-q-hierarchy-proof.md"><code>docs/audits/2026-06-08-metallic-q-hierarchy-proof.md</code></a></td>
 </tr>
 <tr>
 <td><code>probe</code></td>
-<td><code>computations/metallic_q_symbolic_galois_proofs.py</code>, <code>computations/two_quark_active_set_mahler_sweep.py</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/metallic_q_symbolic_galois_proofs.py"><code>computations/metallic_q_symbolic_galois_proofs.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/two_quark_active_set_mahler_sweep.py"><code>computations/two_quark_active_set_mahler_sweep.py</code></a></td>
 </tr>
 <tr>
 <td><code>probe-w</code> / <code>probe-j</code> / <code>probe-q</code></td>
@@ -1449,7 +1449,7 @@ key-drift repoints (<code>schrijver1986theory</code>, <code>stanley1999</code>, 
 <code>ratcliffe</code>) and <code>rockafellar1970</code> / <code>bjorner-brenti2005</code> are confirmed landed
 on <code>main</code>.</p>
 <h2>2026-09-03 (cont.) — 4 -> 3: ggmw2020 CONFIRMED from library/, added</h2>
-<p>The library HOLDS the paper: <code>library/arxiv-2111.04763v2</code> =
+<p>The library HOLDS the paper: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-2111.04763v2"><code>library/arxiv-2111.04763v2</code></a> =
 "Resurgence of Chern-Simons theory at the trivial flat connection",
 <strong>Garoufalidis, Gu, Mariño, Wheeler</strong> — exact GGMW match (the bean's warning
 against the initialism was right; the Lean's "Gukov-…-2020" was wrong on both
@@ -1473,7 +1473,7 @@ added; URL repointed 2007.11786 -> 2002.07344.</li>
 Minors", arXiv:<strong>2108.04184</strong> (Crelle 2022). The Lean URL 2108.01557 does not
 resolve (digit transposition). Entry added; URL repointed.</li>
 </ul>
-<p>No DOIs (JEMS/Crelle not verifiable this session). PR #6496 f2d49f15ba.</p>
+<p>No DOIs (JEMS/Crelle not verifiable this session). <a href="https://github.com/litlfred/qou/pull/6496">PR #6496</a> f2d49f15ba.</p>
 <p><strong>Status: 2 errors remain</strong>, both genuine owner-decisions, NOT lookups:</p>
 <ul>
 <li><strong><code>murakami1996</code></strong> (JonesPolynomial.lean, "Kauffman bracket = Hecke Markov
@@ -1503,7 +1503,7 @@ site updated.</li>
 </ul>
 <p>All 19 originally-flagged keys are now resolved: 12 works added/repointed
 across this arc, 7 non-citation <code>[audit]/[probe]/[bean]</code> keys rekeyed to
-<code>[manuscript]</code> earlier. PR #6496 cf5ecaf51d. Closing.</p>
+<code>[manuscript]</code> earlier. <a href="https://github.com/litlfred/qou/pull/6496">PR #6496</a> cf5ecaf51d. Closing.</p>
 
 
 </section>

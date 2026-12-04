@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T15:20:00Z">2026-08-07 15:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:07:06Z">2026-09-26 11:07 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ details.bb-more > .bb-log-list {
 defect in Route 6's stated reasoning anyway.</strong> Read the verdict section before
 the framing below it, which is preserved as written <em>before</em> the computation.</p>
 <h2>What is open</h2>
-<p>Route 6 (<code>qou-0yqu</code>, 2026-08-07 night) tested Zagier's <strong>enhanced dilogarithm</strong></p>
+<p>Route 6 (<a href="../qou-0yqu/"><code>qou-0yqu</code></a>, 2026-08-07 night) tested Zagier's <strong>enhanced dilogarithm</strong></p>
 <pre><code>D̃(ẑ) = Li₂(z) + ½·u·v    on   X̃ = {(u,v) : eᵘ + eᵛ = 1}
 </code></pre>
 <p>against the 5₂ sum rule and refuted it <strong>scope-(a)</strong>: no integer branch offset
@@ -1233,7 +1233,7 @@ matches, residual exactly <code>πi(2b+k)u − b²π²</code>, leaving
 <code>Σⱼ Re D̃(yⱼ) = π²/2 − (2/3)πθ</code> with <code>πθ ∉ π²ℚ</code>.</p>
 <p><code>D̃</code> is valued in <strong><code>ℂ/(π²/2)ℤ</code></strong> — Zagier's modulus.</p>
 <p><strong>But the corpus has independently established, for these exact <code>Vⱼ</code>, that
-<code>V</code> is <code>ℂ/2π²ℤ</code>-valued</strong> (<code>docs/coordination/1ppq-qbeta.md</code>, 2026-07-18, GGM
+<code>V</code> is <code>ℂ/2π²ℤ</code>-valued</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a>, 2026-07-18, GGM
 §6.1 5₂ port; σ3-pair positions are lattice representatives). That is a
 <strong>factor-4 different modulus</strong> from the one Route 6 imported.</p>
 <p>Route 6's refutation is <strong>scope-(a)</strong> and explicitly declines to exclude "a
@@ -1254,7 +1254,7 @@ formulation has to track that; note <code>3 | 3π²/2</code> in the obvious way.
 <p>Numerical, against the existing 80-dps data. Search integer branch offsets under
 the <code>2π²</code> lattice and check whether <code>Σⱼ Re D̃(yⱼ)</code> lands on <code>−3π²/2</code> for some
 admissible assignment. <strong>Control required</strong>: run the same search on the control
-cubics (<code>y³−y²+2y−1</code>, and the four <code>Πy = 1</code> controls from <code>qou-0yqu</code>). If a
+cubics (<code>y³−y²+2y−1</code>, and the four <code>Πy = 1</code> controls from <a href="../qou-0yqu/"><code>qou-0yqu</code></a>). If a
 match appears on the controls too, it is bookkeeping, not 5₂ arithmetic — the
 same trap that killed Route 2.</p>
 <h2>Prior art / do not redo</h2>
@@ -1262,7 +1262,7 @@ same trap that killed Route 2.</p>
 <li>Route 6's setup, roots on <code>2u = 3v + 2πik</code>, and its exact residual — reuse the
 algebra, change only the modulus.</li>
 <li><code>Σⱼ D(yⱼ) = 0</code> is automatic (Route 2). The <strong>individual</strong> value is not:
-<code>3·D(y₊) = Vol(5₂)</code> to 20 digits (#4666). Do not re-derive either.</li>
+<code>3·D(y₊) = Vol(5₂)</code> to 20 digits (<a href="https://github.com/litlfred/qou/issues/4666">#4666</a>). Do not re-derive either.</li>
 </ul>
 <h2>Honest prior</h2>
 <p>Six routes tried, six not closing. This is the seventh and it is a <strong>retry of a
@@ -1270,15 +1270,15 @@ refuted route with one parameter changed</strong> — the base rate for that is 
 Kill it fast on the controls if it does not separate 5₂ from them.</p>
 <h2>Refs</h2>
 <ul>
-<li>parent: <code>qou-0yqu</code>; ledger <code>docs/coordination/1ppq-qbeta.md</code></li>
+<li>parent: <a href="../qou-0yqu/"><code>qou-0yqu</code></a>; ledger <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/1ppq-qbeta.md"><code>docs/coordination/1ppq-qbeta.md</code></a></li>
 <li><code>QOU/QBeta/FiveTwoSaddleCurve.lean</code> — <code>u0_cubic_discriminant</code>, sorry-free</li>
 <li>Zagier, <em>The Dilogarithm Function</em> §II.1 B — <code>library/zagier-the-dilogarithm-function/zagier-the-dilogarithm-function.pdf</code></li>
-<li>PR #4658</li>
+<li><a href="https://github.com/litlfred/qou/pull/4658">PR #4658</a></li>
 </ul>
 <hr>
 <h2>Verdict (2026-08-07) — REFUTED scope-(a), and the stated motivation was wrong</h2>
-<p>Probe <code>computations/probes/qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py</code>,
-witness <code>computations/qbeta-5two-route7-enhanced-dilog-branch-freedom.witness.json</code>,
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py"><code>computations/probes/qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py</code></a>,
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta-5two-route7-enhanced-dilog-branch-freedom.witness.json"><code>computations/qbeta-5two-route7-enhanced-dilog-branch-freedom.witness.json</code></a>,
 8 gates, 60 dps, all pass.</p>
 <h3>1. The modulus hypothesis is WRONG — <code>2π²</code> vs <code>π²/2</code> is irrelevant</h3>
 <p>The branch shift contributes <code>−2π²·aⱼbⱼ</code>, which is a multiple of <code>2π²</code> <strong>and</strong>

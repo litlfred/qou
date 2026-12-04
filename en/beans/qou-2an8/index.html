@@ -1219,7 +1219,7 @@ details.bb-more > .bb-log-list {
 <p>Source: <code>library/codata-2022-constants.txt</code> (<code>codata2022</code>)
 Relevance: <strong>core</strong> — agent assessment, not yet adjudicated.</p>
 <p>Raised by <code>local/paper-relevance-triage</code>; the ledger row is in <code>content/bib-qa-verifications.json</code>.</p>
-<h2>RESULT (2026-08-09, PR #4860) — CHECK RUN: yes, they ARE the same number</h2>
+<h2>RESULT (2026-08-09, <a href="https://github.com/litlfred/qou/pull/4860">PR #4860</a>) — CHECK RUN: yes, they ARE the same number</h2>
 <p>The bean asked whether the m_p +1.35 ppb round-trip miss and the CODATA
 2018->2022 proton shift are the same number. Ran it: <strong>they are.</strong></p>
 <p>Probe computations/codata_registry_triangulation_probe.py (audit-only,
@@ -1250,7 +1250,7 @@ Delta_pn 163.3x -> 151.3x. Both still genuine FAILs (Q_beta-driven).</p>
 <p>Follow-ups left open: (1) fix codata_2022_source.M_P_MEV + re-score
 dashboard (touches committed witnesses, own branch); (2) re-classify the m_p
 row as an anchor diagnostic; (3) MASS_RATIO_P_E_ERR is still the 2018 sigma.</p>
-<h2>Companion finding (same PR #4860): the 5 L2 failures are 2 independent ones</h2>
+<h2>Companion finding (same <a href="https://github.com/litlfred/qou/pull/4860">PR #4860</a>): the 5 L2 failures are 2 independent ones</h2>
 <p>Probe computations/l2_row_independence_probe.py (1/1 assertion).
 Delta_pn == Q_beta + m_e and m_n == m_p + Q_beta + m_e hold on BOTH the
 prediction and the TARGET side (M_N_MEV_AME_DERIVED is CONSTRUCTED as
@@ -1261,7 +1261,7 @@ M_P + M_E + Q_BETA, not independently measured). So:</p>
 correcting the ratio to 2022 moves m_mu 963.6x -> 970.2x, i.e. WORSE.
 Recorded as measured.</p>
 <p>Blast radius for the M_P_MEV fix: 234 referencing files, 175 emitting
-witnesses => own owner-gated branch (bean qou-if87), not an idle drain.</p>
+witnesses => own owner-gated branch (bean <a href="../qou-if87/">qou-if87</a>), not an idle drain.</p>
 
 
 </section>

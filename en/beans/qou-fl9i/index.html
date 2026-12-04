@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-23T08:04:50Z">2026-08-23 08:04 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:44Z">2026-11-29 10:23 UTC</time></td></tr>
     </tbody></table>
@@ -1223,7 +1223,7 @@ details.bb-more > .bb-log-list {
 <h2>The defect, with evidence</h2>
 <p><code>qou_substrate.precision</code> sets the convention: <strong>COMPUTE at <code>OUTPUT_DPS + GUARD</code>,
 SERIALIZE at <code>OUTPUT_DPS</code></strong> — <code>OUTPUT_DPS=60</code>, <code>GUARD=10</code>, <code>COMPUTE_DPS=70</code>.
-Bumped 2026-05-31 (PR #1595) from 50→60 output / 65→70 compute. Most call sites
+Bumped 2026-05-31 (<a href="https://github.com/litlfred/qou/pull/1595">PR #1595</a>) from 50→60 output / 65→70 compute. Most call sites
 never followed.</p>
 <p><strong>838 sites across 828 files</strong> set <code>mp.dps</code> below canonical: 564 at 50 (the old
 output value), 205 at 40, 90 at 30, plus a tail. <strong>732 of those files write
@@ -1326,7 +1326,7 @@ validated at 40, with an explicit gotcha note. Decisive detail:
 <li><strong><code>y_lambda_su_n.py</code></strong> — save/restore self-test, same shape, milder.</li>
 </ul>
 <h3>Fixed properly rather than skipped</h3>
-<p><code>deuteron_naive_z_physical_probe.py</code> and <code>alpha/alpha_em_shift_chain.py</code> each had
+<p><code>deuteron_naive_z_physical_probe.py</code> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha/alpha_em_shift_chain.py"><code>alpha/alpha_em_shift_chain.py</code></a> each had
 a module-scope raise their own comment demands happen BEFORE the constants are
 built. My marker heuristic skipped them (their comments contain "default 15"),
 leaving constants at 50 while <code>main()</code> ran at 70 — a partial fix worse than none.
@@ -1397,10 +1397,10 @@ producer, or none at all.</p>
 the import fixes. Three carry raw float64 and would have entered the corpus as new
 dirty witnesses. Their producers need a <code>_precision.fmt</code> fix before their output
 is committed — not in scope here.</p>
-<p>One witness, <code>audits/hardcoded-literal-audit.witness.json</code>, was reverted rather
+<p>One witness, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/hardcoded-literal-audit.witness.json"><code>audits/hardcoded-literal-audit.witness.json</code></a>, was reverted rather
 than committed: its new content is a <strong>self-referential false positive</strong> — the
 literal audit harvests the float64-padding audit's own test fixture, and the
-padding audit then flags the report. Filed as <strong>qou-tknj</strong>; that witness is
+padding audit then flags the report. Filed as <strong><a href="../qou-tknj/">qou-tknj</a></strong>; that witness is
 knowingly stale until it is fixed at the producer.</p>
 <h3>Gates</h3>
 <pre><code>precision-gates.sh   EXIT 0 — all blocking gates green
@@ -1434,8 +1434,8 @@ He3_pnp_over_ppn       0.0466652    4.92315e-17
 </code></pre>
 <p>The closed form was disagreeing with the full trace by <strong>5-8%</strong> and now matches to
 machine precision. Cause, from the history: the producer's last substantive fix
-was <code>7d7ad545c</code> ("Part 6 measures its own readings instead of quoting eight
-decimals"), but the witness's last touch was <code>e049d2830</code> — <em>"metadata only,
+was <a href="https://github.com/litlfred/qou/commit/7d7ad545c"><code>7d7ad545c</code></a> ("Part 6 measures its own readings instead of quoting eight
+decimals"), but the witness's last touch was <a href="https://github.com/litlfred/qou/commit/e049d2830"><code>e049d2830</code></a> — <em>"metadata only,
 payload identical"</em>. The payload was never regenerated after that source fix, so
 it kept carrying the pre-fix numbers while its metadata looked current.</p>
 <p>That is the strongest argument yet for draining stale witnesses: a <strong>metadata-only
@@ -1453,15 +1453,15 @@ finds ~19 further witness producers not in the re-run set, including
 <code>derive_m_p_hecke_full_tower_50dps.py</code> and <code>m_p_m_e_li2q.py</code> — proton-mass paths.
 Their witnesses were computed with the truncated series too. Not run here.</p>
 <hr>
-<h2>2026-08-28 — the source fix landed; THE WITNESSES WERE NEVER REGENERATED (PR #5923)</h2>
-<p>Found incidentally while sweeping bucket-C producers for <code>1j39</code>. This bean's
-fix (<code>34b2a75d43</code>, "raise 822 sub-canonical mp.dps sites") changed the
+<h2>2026-08-28 — the source fix landed; THE WITNESSES WERE NEVER REGENERATED (<a href="https://github.com/litlfred/qou/pull/5923">PR #5923</a>)</h2>
+<p>Found incidentally while sweeping bucket-C producers for <a href="../1j39/"><code>1j39</code></a>. This bean's
+fix (<a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a>, "raise 822 sub-canonical mp.dps sites") changed the
 <strong>producers</strong>. It did not change the <strong>witnesses they had already written</strong>, so
 the committed values are still the sub-canonical ones and a fresh run now
 disagrees with them.</p>
 <p><strong>Measured, 4 for 4.</strong> I re-ran 14 hand-rolled producers looking for something
 else. Exactly four showed numeric drift, and they are exactly the four files
-<code>34b2a75d43</code> touched:</p>
+<a href="https://github.com/litlfred/qou/commit/34b2a75d43"><code>34b2a75d43</code></a> touched:</p>
 <pre><code>option_e_canonical_reeb_v5           B_pred_MeV  0.004095810714… -> 0.004095813747…
 option_e_deuteron_param_free_residual B_pred_MeV 0.3666138140786… -> 0.3666138576346…
 option_e_v6_combined_canonical       Σ_rot_y     0.002507650032… -> 0.002507651889…

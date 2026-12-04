@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <code>qou-v2om</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T15:30:19Z">2026-08-22 15:30 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T13:03:39Z">2026-11-24 13:03 UTC</time></td></tr>
     </tbody></table>
@@ -1393,7 +1393,7 @@ the stale traces.</li>
 </ul>
 <hr>
 <h2>2026-08-22 (second) — part (iii) re-run live; it does not hold</h2>
-<p><code>computations/probes/confinement_b3_enumeration_recheck_probe.py</code>, witness
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/confinement_b3_enumeration_recheck_probe.py"><code>computations/probes/confinement_b3_enumeration_recheck_probe.py</code></a>, witness
 committed, 10/10 assertions. All <strong>5460</strong> words of length 1–6 over
 <code>{σ₀, σ₁, σ₀⁻¹, σ₁⁻¹}</code>, using the deprecated producer's own arithmetic
 verbatim so the comparison is like-for-like.</p>
@@ -1514,7 +1514,7 @@ weights in one place while computing with the incorrect ones in another.</p>
 throughout (h<em>z^2 + z, h</em>z^3 + z^2, h^2*z^3 + ...), and its <code>h*z**2 + z</code> entry
 is precisely z(hz+1).</p>
 <h2>Blast radius — MEASURED IN PART, NOT COMPLETE</h2>
-<p><code>substrate/hecke_core_symbolic.py:161</code> defines TR_M_SYM with z^3 and is
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/hecke_core_symbolic.py#L161"><code>substrate/hecke_core_symbolic.py:161</code></a> defines TR_M_SYM with z^3 and is
 IMPORTED by <code>shift_from_nf_basis.py</code>, which computes
 <code>tr_q = sum(nf_list[i] * TR_M_SYM[i])</code> and describes it as "canonical Markov
 via TR_M_SYM".</p>
@@ -1533,7 +1533,7 @@ consumption not yet traced".</p>
 noticed the 6th weight looked wrong, and deliberately did NOT conflate it with
 the migration. It turns out to be the larger of the two problems, and it means
 the migration measurement was of a doubly-wrong quantity.</p>
-<h2>2026-08-30 — ROOT CAUSE IDENTIFIED: see qou-isu5</h2>
+<h2>2026-08-30 — ROOT CAUSE IDENTIFIED: see <a href="../qou-isu5/">qou-isu5</a></h2>
 <p>Part (i)'s asymmetry is NOT a row-ordering artefact. The H_3 Markov weight
 vector used to build this Gram is [1, z, z, z^2, z^2, z^3], and z^3 on the
 longest element is wrong -- the Ocneanu value is z(h z + 1), from the defining
@@ -1548,17 +1548,17 @@ diff    = 0.4270             = this bean's max|G - G^T| = 0.4269</p>
 asymmetry without fixing the functional, which is exactly why the permuted
 matrix still has the WRONG RANK (6, not 5) -- that rank is the tell.</p>
 <p>(The append above this section, dated the same day, landed here by a shell
-glob error while filing qou-isu5. It is the correct analysis and it belongs
-with this bean, so it stays; qou-isu5 carries the same text as the primary.)</p>
-<p>Full derivation, blast radius and cross-checks: qou-isu5.</p>
+glob error while filing <a href="../qou-isu5/">qou-isu5</a>. It is the correct analysis and it belongs
+with this bean, so it stays; <a href="../qou-isu5/">qou-isu5</a> carries the same text as the primary.)</p>
+<p>Full derivation, blast radius and cross-checks: <a href="../qou-isu5/">qou-isu5</a>.</p>
 <h2>2026-11-15 — re-scoped by the γγ rule</h2>
-<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: <code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>. The bean stays open.</p>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8287, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8287">#8287</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
-<p>Premise check against <code>docs/coordination/owner-rulings.md</code> on main <code>2ae54ab40</code> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code>; redo waits on the γγ-selected nucleon word, PR #7876). (Already noted in the bean's 2026-11-15 section; the Gram rows it works with include <code>L₊</code>/<code>L₋</code>; per the photon ruling (#8807) L± is no longer part of the photon, so any reading of those rows as photon terms is superseded too.) Not reworked here.</p>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>; redo waits on the γγ-selected nucleon word, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). (Already noted in the bean's 2026-11-15 section; the Gram rows it works with include <code>L₊</code>/<code>L₋</code>; per the photon ruling (<a href="https://github.com/litlfred/qou/issues/8807">#8807</a>) L± is no longer part of the photon, so any reading of those rows as photon terms is superseded too.) Not reworked here.</p>
 <h2>2026-11-24 — Tranche 3 origin/main reconciliation</h2>
-<p>Verified on origin/main (acb646cc6fe): confinement-topological-proof.{ts,md} and confinement-topological-interpretation.md reconciled with gram_indefinite_witness (removing refuted v_- descent and 4^6 count) in PR #9325 (ab86e25a2e7, 62a45d6ca1c).</p>
+<p>Verified on origin/main (acb646cc6fe): confinement-topological-proof.{ts,md} and confinement-topological-interpretation.md reconciled with gram_indefinite_witness (removing refuted v_- descent and 4^6 count) in <a href="https://github.com/litlfred/qou/pull/9325">PR #9325</a> (ab86e25a2e7, 62a45d6ca1c).</p>
 
 
 </section>

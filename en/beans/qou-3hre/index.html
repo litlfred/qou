@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>The measurement</h2>
-<p><code>computations/phase_transition_q_ideal_gas.py</code> computes boil gap ratios and
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase_transition_q_ideal_gas.py"><code>computations/phase_transition_q_ideal_gas.py</code></a> computes boil gap ratios and
 then reports a band that does not contain them.</p>
 <table>
 <thead>
@@ -1260,7 +1260,7 @@ nothing anywhere near 10x exists — the melt ratios are lower still (1.38x,
 </ol>
 <h2>Why it survived</h2>
 <p>The assertion was <code>computed=True, expected=True</code> — a literal on both sides
-(bean <code>qou-26f2</code>), so no value of any ratio could contradict it. The band
+(bean <a href="../qou-26f2/"><code>qou-26f2</code></a>), so no value of any ratio could contradict it. The band
 lived only in prose that nothing checked. Draining the constant is what
 surfaced it: the first falsifiable form of the claim failed immediately, 1 of
 3 in band.</p>
@@ -1297,8 +1297,8 @@ current q_at()  1.1099785827513808 : H2O 6.45x  HF 5.04x  NH3 4.26x
 <p><strong>The inputs are not the explanation either.</strong> <code>git log -p --follow</code> shows
 <code>MOLECULES</code> and the cohesion formula introduced once and never modified since.
 Every later commit touching this file is the float64 excision
-(<code>874431aeba0</code>), the q₀ fallback hardening (<code>3d726190c31</code>), the mpf-source
-refresh (<code>ebc21d1ae73</code>), or the <code>qou-26f2</code> drain.</p>
+(<a href="https://github.com/litlfred/qou/commit/874431aeba0"><code>874431aeba0</code></a>), the q₀ fallback hardening (<a href="https://github.com/litlfred/qou/commit/3d726190c31"><code>3d726190c31</code></a>), the mpf-source
+refresh (<a href="https://github.com/litlfred/qou/commit/ebc21d1ae73"><code>ebc21d1ae73</code></a>), or the <a href="../qou-26f2/"><code>qou-26f2</code></a> drain.</p>
 <p>So the computation has produced 4.26-6.45x for its whole recorded history, and
 the "6-10x" in the prose never described it.</p>
 <h2>What was corrected, and why it is not a fit</h2>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1o8n/">T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)</a> <code>qou-1o8n</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-1o8n/">T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)</a> <a href="../qou-1o8n/"><code>qou-1o8n</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-1o8n/">T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)</a> <code>qou-1o8n</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-1o8n/">T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)</a> <a href="../qou-1o8n/"><code>qou-1o8n</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-10T12:46:45Z">2026-08-10 12:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:51Z">2026-11-29 10:24 UTC</time></td></tr>
     </tbody></table>
@@ -1250,7 +1250,7 @@ S-polynomial is a difference of an element with itself. No computation.</li>
 <p>if every overlap composition with <code>|overlap| = 1</code> has an S-polynomial
 reducing to zero, then the q-Serre system <strong>is</strong> a Gröbner–Shirshov basis.</p>
 </blockquote>
-<p>So the axiom's entire remaining content is the length-1 case, which qou-18s7
+<p>So the axiom's entire remaining content is the length-1 case, which <a href="../qou-18s7/">qou-18s7</a>
 enumerated: <strong>8 ambiguities, all verified to resolve</strong>. Discharging that
 hypothesis discharges the axiom outright.</p>
 <h3>Measured remainder — 6 chains, not 8</h3>
@@ -1310,7 +1310,7 @@ rather than fights with <code>excise</code>.</p>
 <p><code>qSerre_overlap_enumeration</code>: of the 49 ordered rule pairs, exactly <strong>8</strong> admit a
 length-1 overlap, and the theorem names all 8 with their <code>left/overlap/right</code>.
 Sorry-free, <code>[propext, Classical.choice, Quot.sound]</code>.</p>
-<p>This is the half #4927 listed as remaining alongside the chains, and it is an
+<p>This is the half <a href="https://github.com/litlfred/qou/issues/4927">#4927</a> listed as remaining alongside the chains, and it is an
 <strong>independent cross-check of the Python</strong>: the Lean case analysis and
 <code>qserre_gs_basis_check.py</code> agree both on the count (8) and on which 8.</p>
 <p>The 41 impossible pairs close because a length-1 overlap forces <code>lm₁ = [a,b]</code>,
@@ -1328,7 +1328,7 @@ on error, not on leftover goals), which produced a confusing "unsolved goals
 bridge (§6) and this enumeration (§5) are both in place, so what remains is the
 per-chain arithmetic.</p>
 <ul>
-<li>Round 79 (<code>lane-e667</code>): Formalized <code>qou-ix9e</code>, <code>qou-lncp</code>, <code>qou-ulfe</code>, <code>qou-znz5</code>, <code>qou-pso0</code> in <code>QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7</code> -> <code>f1e0c5f0a53084f645586bcab55a711f50415015</code>, <code>scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da</code>) in PR <code>litlfred/qou#8430</code> (<code>status: in-progress</code>).</li>
+<li>Round 79 (<code>lane-e667</code>): Formalized <a href="../qou-ix9e/"><code>qou-ix9e</code></a>, <a href="./"><code>qou-lncp</code></a>, <a href="../qou-ulfe/"><code>qou-ulfe</code></a>, <a href="../qou-znz5/"><code>qou-znz5</code></a>, <a href="../qou-pso0/"><code>qou-pso0</code></a> in <code>QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7"><code>0e73e1d84b41af22cbe0a7adb5792bfd6ad829c7</code></a> -> <a href="https://github.com/litlfred/qou/commit/f1e0c5f0a53084f645586bcab55a711f50415015"><code>f1e0c5f0a53084f645586bcab55a711f50415015</code></a>, <code>scriptHash=6f730a2d7a28822fd4184de185390b3fa00ae1e8c3c649430e85284ae55ef0da</code>) in PR <a href="https://github.com/litlfred/qou/issues/8430"><code>litlfred/qou#8430</code></a> (<code>status: in-progress</code>).</li>
 </ul>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

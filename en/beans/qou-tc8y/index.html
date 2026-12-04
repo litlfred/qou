@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <code>qou-rtxm</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:07:54Z">2026-09-04 09:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T22:50:00Z">2026-11-22 22:50 UTC</time></td></tr>
     </tbody></table>
@@ -1234,7 +1234,7 @@ records <code>Cl₂</code> derivative, series↔integral bridge, continuity and 
 <strong>CLOSED 2026-07-19</strong>, and the duplication formula <strong>CLOSED 2026-07-26</strong> — all
 sorry-free in <code>QOU/Knot/Clausen.lean</code> (<code>hasDerivAt_clausen:87</code>, <code>clausen_eq_series:441</code>,
 <code>continuous_Cl_2:112</code>, <code>Cl_2_two_pi_sub:451</code>, <code>Cl_2_pi_div_three_pos:490</code>).</p>
-<p><strong>It is also a fully-qualified-name collision (the <code>qou-kfcl</code> class).</strong> Both files open
+<p><strong>It is also a fully-qualified-name collision (the <a href="../qou-kfcl/"><code>qou-kfcl</code></a> class).</strong> Both files open
 <code>namespace QOU.Archimedean</code> (<code>BlochWignerUnitCircle.lean:53</code>,
 <code>BlochWignerMathlibFiller.lean:53</code>), so both declare
 <code>QOU.Archimedean.BlochWigner_unit_circle</code>. The collision is currently dodged by
@@ -1247,15 +1247,15 @@ re-enable the import, delete the other. Consumer to re-verify:
 <code>QOU/Archimedean/EmCouplingBringZeroMode.lean</code> (which at line 241 already quotes
 <code>:= Cl_2 θ</code> as the intended body).</p>
 <p>Do NOT edit .lean in the audit session that filed this — it was read-only.</p>
-<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §B1, §F5.</p>
-<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code>)</h2>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-mathlib-infrastructure-inventory.md"><code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code></a> §B1, §F5.</p>
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <a href="https://github.com/litlfred/qou/commit/11d9d9a0016ff7aacd751e96586ecbf5f1217753"><code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code></a>)</h2>
 <ul>
-<li><code>QOU/Archimedean/BlochWignerUnitCircle.lean</code> already carries the concrete body <code>noncomputable def BlochWigner_unit_circle (θ : ℝ) : ℝ := Cl_2 θ</code> (since issue #7942); updated its module header docstring to retire the stale <code>noncomputable opaque</code> note.</li>
+<li><code>QOU/Archimedean/BlochWignerUnitCircle.lean</code> already carries the concrete body <code>noncomputable def BlochWigner_unit_circle (θ : ℝ) : ℝ := Cl_2 θ</code> (since <a href="https://github.com/litlfred/qou/issues/7942">issue #7942</a>); updated its module header docstring to retire the stale <code>noncomputable opaque</code> note.</li>
 <li><code>QOU/Archimedean/BlochWignerMathlibFiller.lean</code> now imports <code>QOU.Archimedean.BlochWignerUnitCircle</code> instead of redeclaring a duplicate <code>BlochWigner_unit_circle</code> in <code>namespace QOU.Archimedean</code>, and exposes <code>@[simp] theorem BlochWigner_unit_circle_eq_Cl_2 (θ : ℝ) : BlochWigner_unit_circle θ = Cl_2 θ := rfl</code>.</li>
 <li>Re-enabled <code>import QOU.Archimedean.BlochWignerMathlibFiller</code> in both <code>QOU/Archimedean.lean</code> and <code>QOU/Archimedean/ThreeSubstantiveMathlibFillers.lean</code>.</li>
 </ul>
 <h2>2026-11-22 — completed (wave-2, thread "Work dilogarithm and Bloch beans")</h2>
-<p>PR #8151 was closed unmerged, but its change was ported to main as <code>cecac49f8e</code> (2026-11-20, "port #8151"). On main now: <code>BlochWignerUnitCircle.lean:55</code> is <code>noncomputable def BlochWigner_unit_circle (θ : ℝ) : ℝ := Cl_2 θ</code>; <code>BlochWignerMathlibFiller.lean</code> imports it and states <code>BlochWigner_unit_circle_eq_Cl_2</code> as a theorem (no second declaration); <code>QOU/Archimedean.lean:36</code> imports the filler (no longer commented out). <code>lean-verify</code> exit 0; <code>#print axioms BlochWigner_unit_circle_eq_Cl_2</code> = <code>[propext, Classical.choice, Quot.sound]</code>.</p>
+<p><a href="https://github.com/litlfred/qou/pull/8151">PR #8151</a> was closed unmerged, but its change was ported to main as <a href="https://github.com/litlfred/qou/commit/cecac49f8e"><code>cecac49f8e</code></a> (2026-11-20, "port <a href="https://github.com/litlfred/qou/issues/8151">#8151</a>"). On main now: <code>BlochWignerUnitCircle.lean:55</code> is <code>noncomputable def BlochWigner_unit_circle (θ : ℝ) : ℝ := Cl_2 θ</code>; <code>BlochWignerMathlibFiller.lean</code> imports it and states <code>BlochWigner_unit_circle_eq_Cl_2</code> as a theorem (no second declaration); <code>QOU/Archimedean.lean:36</code> imports the filler (no longer commented out). <code>lean-verify</code> exit 0; <code>#print axioms BlochWigner_unit_circle_eq_Cl_2</code> = <code>[propext, Classical.choice, Quot.sound]</code>.</p>
 <h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
 <p><strong>ALREADY-DONE.</strong> cecac49f8e on main: BlochWignerUnitCircle.lean:55 def := Cl_2; filler import live; axioms clean (re-checked 2026-11-22).</p>
 

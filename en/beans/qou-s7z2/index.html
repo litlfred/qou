@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <code>qou-59vq</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-26T17:57:00Z">2026-08-26 17:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:19Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1220,9 +1220,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Successor to qou-vndn, whose premise ("Hecke radical vanishing") is refuted at
+<p>Successor to <a href="../qou-vndn/">qou-vndn</a>, whose premise ("Hecke radical vanishing") is refuted at
 convention D: the radical does not vanish on H_n, it IS the TL ideal. See
-qou-vndn for the proved invariant and the exact symbolic determinant.</p>
+<a href="../qou-vndn/">qou-vndn</a> for the proved invariant and the exact symbolic determinant.</p>
 <h2>The target</h2>
 <p>Discharge <code>QOU.Machinery.HeckeTower.WenzlTowerStep</code>'s field at the MARKOV trace
 over the quotient TL_n(delta), where the pairing IS nondegenerate:
@@ -1238,12 +1238,12 @@ that needs saying).</li>
 TL_n -> TL_(n+1) compatibly with the radical.</li>
 </ul>
 <p>Neither is automatic and neither is currently in the corpus in that form.</p>
-<h2>Already available, do not re-derive (this is the qou-kzjl lesson)</h2>
+<h2>Already available, do not re-derive (this is the <a href="../qou-kzjl/">qou-kzjl</a> lesson)</h2>
 <ul>
 <li><code>TraceNilpotent</code> -> <code>TraceFormSemisimple</code> -> <code>RegTraceGram</code> ->
 <code>HeckeGenericSemisimple</code> -> <code>HeckeGramFactorial</code>: the whole abstract ladder
 from a nondegenerate trace form to semisimplicity, sorry-free.</li>
-<li><code>QOU.Machinery.HeckeRank.wenzlTowerStep_regTrace</code> (PR #5842): the class
+<li><code>QOU.Machinery.HeckeRank.wenzlTowerStep_regTrace</code> (<a href="https://github.com/litlfred/qou/pull/5842">PR #5842</a>): the class
 discharged at general rank for the REGULAR trace, plus the finding that
 hypothesis 1 (<code>IsSemisimpleRing Hn</code>) is not consumed.</li>
 <li><code>QOU.QBeta.TemperleyLiebTower</code>: convention-D weights, radical two-sidedness.</li>
@@ -1255,7 +1255,7 @@ Schur-element product formula. n=2 is done
 symbolically in gram-matrix-h3-symbolic.md but for the MARKOV form, where it is
 0 at convention D -- that is the refutation above, not a rung of this ladder.
 No fabricated instance may stand in for the general value.</p>
-<h2>Brick 1 LANDED (PR #5850, 2026-08-26): the quotient now exists as an object</h2>
+<h2>Brick 1 LANDED (<a href="https://github.com/litlfred/qou/pull/5850">PR #5850</a>, 2026-08-26): the quotient now exists as an object</h2>
 <p><code>QOU/QBeta/MarkovTraceQuotient.lean</code>, sorry-free, 10 declarations, 3 of them
 depending on no axioms at all.</p>
 <p>The gap turned out to be more concrete than this bean anticipated. The corpus
@@ -1284,7 +1284,7 @@ compatibly with the radical.</li>
 <p>Unchanged: HeckeGramFactorial's open input, the general T_w-basis determinant
 (the classical Schur-element product formula). n=2 done; no fabricated instance
 may stand in for the general value.</p>
-<h2>Brick 3 LANDED as PR #5853 (2026-08-26): the tower is INJECTIVE</h2>
+<h2>Brick 3 LANDED as <a href="https://github.com/litlfred/qou/pull/5853">PR #5853</a> (2026-08-26): the tower is INJECTIVE</h2>
 <p><code>QOU/QBeta/TLTowerRadicalDescent.lean</code>, 4 declarations, sorry-free, axiom-clean.</p>
 <p>Set out to prove preservation (iota carries rad tau_n into rad tau_{n+1}) and
 got REFLECTION as well, which is worth more:</p>
@@ -1303,11 +1303,11 @@ are load-bearing.</p>
 implications are proved; the premise is not established.</p>
 <h2>Bricks 1-3 status</h2>
 <ol>
-<li>#5850 MERGED -- the quotient exists as an object (TwoSidedIdeal + quotient
+<li><a href="https://github.com/litlfred/qou/issues/5850">#5850</a> MERGED -- the quotient exists as an object (TwoSidedIdeal + quotient
 ring + descended trace + nondegeneracy in WenzlTowerStep's shape).</li>
-<li>#5852 OPEN -- the braided presentation descends (needed an Algebra instance
+<li><a href="https://github.com/litlfred/qou/issues/5852">#5852</a> OPEN -- the braided presentation descends (needed an Algebra instance
 Mathlib does not supply; a scalar-action diamond shaped the proof).</li>
-<li>#5853 OPEN -- the tower inclusion detects the radical exactly; injectivity.</li>
+<li><a href="https://github.com/litlfred/qou/issues/5853">#5853</a> OPEN -- the tower inclusion detects the radical exactly; injectivity.</li>
 </ol>
 <h2>What is STILL not done</h2>
 <p>No WenzlTowerStep instance at the Markov trace. Remaining: assemble bricks 2
@@ -1315,19 +1315,19 @@ and 3 into the class. And untouched by all three bricks --
 HeckeGramFactorial's own open input, the general T_w-basis determinant (the
 classical Schur-element product formula). n=2 done; no fabricated instance may
 stand in for the general value.</p>
-<p>MERGE NOTE: #5852 and #5853 both anchor guard-registry entries at the same line
+<p>MERGE NOTE: <a href="https://github.com/litlfred/qou/issues/5852">#5852</a> and <a href="https://github.com/litlfred/qou/issues/5853">#5853</a> both anchor guard-registry entries at the same line
 and will conflict in scripts/lean-axiom-guard.py. Both sides are pure additions;
 keep both.</p>
 <h2>Still open — but one named prerequisite landed after this bean was written (checked 2026-09-06)</h2>
-<p>Reached by <code>scripts/bean-staleness-triage.py</code>. <strong>Genuinely open, and correctly
+<p>Reached by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a>. <strong>Genuinely open, and correctly
 so</strong>: there is <strong>no instance of <code>WenzlTowerStep</code> anywhere in the tree</strong>. The
 only mention outside its own declaration is a <em>negative</em> result —
 <code>QBeta/TraceNondegeneracyInsufficient.lean:43</code>, <em>"So an instance of
 <code>WenzlTowerStep</code> at a general trace cannot be obtained from …"</em> — which is
-consistent with this bean's predecessor <code>qou-vndn</code> being refuted, not with the
+consistent with this bean's predecessor <a href="../qou-vndn/"><code>qou-vndn</code></a> being refuted, not with the
 work having quietly happened.</p>
 <h3>What changed under it</h3>
-<p><code>71413d0c0f</code> (2026-08-30, bean <code>qou-twwf</code>) landed
+<p><a href="https://github.com/litlfred/qou/commit/71413d0c0f"><code>71413d0c0f</code></a> (2026-08-30, bean <a href="../qou-twwf/"><code>qou-twwf</code></a>) landed
 <code>QOU/Hecke/HeckeTower.lean</code>, +73 lines:</p>
 <pre><code class="language-lean">noncomputable def freeIncl : …                     -- on the free algebra
 theorem freeIncl_rel  (h : HeckeRel K q n x y) : … -- Hecke relations preserved
@@ -1341,11 +1341,11 @@ takes the inclusion as a <em>class parameter</em>, not a field:</p>
     (ι : Hn →ₐ[R] Hn1) (trn1 : Hn1 → R) : Prop where
   semisimple_ascend : …
 </code></pre>
-<p>so any instantiation has to <em>supply</em> a concrete <code>ι</code>. <code>qou-twwf</code>'s <code>incl</code> is
+<p>so any instantiation has to <em>supply</em> a concrete <code>ι</code>. <a href="../qou-twwf/"><code>qou-twwf</code></a>'s <code>incl</code> is
 exactly such a map at the H-level, and it is <strong>constructed</strong> — built through
 the free algebra with <code>freeIncl_rel</code> proving the Hecke relations descend —
 rather than assumed. This belongs in this bean's own <strong>"Already available, do
-not re-derive"</strong> section, which is there precisely because of the <code>qou-kzjl</code>
+not re-derive"</strong> section, which is there precisely because of the <a href="../qou-kzjl/"><code>qou-kzjl</code></a>
 lesson.</p>
 <h3>What is NOT thereby done</h3>
 <p>This bean's two stated obstacles are unchanged in substance:</p>
@@ -1354,7 +1354,7 @@ lesson.</p>
 <code>HeckeBraidedPresentationOfRank</code> is a class parameter on <code>Hn1</code>; the
 generators descend to <code>TL_n(δ)</code>, but that needs proving and saying.</li>
 <li><strong>The inclusion must be shown to descend</strong>, <code>TL_n → TL_{n+1}</code>, <em>compatibly
-with the radical</em>. <code>qou-twwf</code> gives the H-level map; the descent through
+with the radical</em>. <a href="../qou-twwf/"><code>qou-twwf</code></a> gives the H-level map; the descent through
 <code>MarkovGramDegenerate.pairing_descends</code> / <code>mem_radical_of_pairing_zero</code>
 (both already proved, both cited by this bean) is the actual work.</li>
 </ol>
@@ -1362,7 +1362,7 @@ with the radical</em>. <code>qou-twwf</code> gives the H-level map; the descent 
 and its descent still open</strong>, and (1) is untouched. Left in-progress at
 unchanged status — this is real Lean work, not a triage item, and nothing here
 shortens it beyond removing one construction from its critical path.</p>
-<h2>2026-09-26 — the <code>wtrace</code> / <code>trLim</code> half of this is now stated (PR #7458)</h2>
+<h2>2026-09-26 — the <code>wtrace</code> / <code>trLim</code> half of this is now stated (<a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a>)</h2>
 <p>This bean's premise is unchanged and it <strong>stays open</strong>: <code>WenzlTowerStep</code> over the
 <code>TL_n</code> quotient is not discharged. What <em>has</em> landed is the piece a corpus-grep
 identified as the one thing missing from the otherwise-settled picture — the
@@ -1392,7 +1392,7 @@ only cyclicity, Markov, and <code>TowerSpan</code> — but it gives the FORWARD 
 not the reflection <code>ι a ∈ rad ↔ a ∈ rad</code> that brick 3 states. Worth checking
 whether brick 3's forward half can be discharged from it and the class narrowed
 to the converse.</p>
-<p>Bean <code>qou-r7kp</code> (completed) has the full record. Note also <code>qou-6moa</code>: AGENTS.md
+<p>Bean <a href="../qou-r7kp/"><code>qou-r7kp</code></a> (completed) has the full record. Note also <a href="../qou-6moa/"><code>qou-6moa</code></a>: AGENTS.md
 cites <code>markovWeights_eq_jones_of_threeRow_eq_zero</code> for its own hypothesis, and
 that declaration is cited at ~35 corpus sites, so anything in this arc quoting it
 for <code>y_(1³) = 0</code> under D should be re-read.</p>
@@ -1400,7 +1400,7 @@ for <code>y_(1³) = 0</code> under D should be re-read.</p>
 <pre><code class="language-lean">QOU.SchurWeyl.WtraceRadicalTwoRow.mem_rad_of_twoRow_blocks_vanish
 </code></pre>
 <p>Anything annihilated by every at-most-two-row block is in the radical of the
-Ocneanu trace form — <strong>at every level</strong>, not just at <code>n = 2</code> as in PR #7458. Two
+Ocneanu trace form — <strong>at every level</strong>, not just at <code>n = 2</code> as in <a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a>. Two
 facts already on <code>main</code> do it: <code>wtrace</code> is <em>defined</em> as the Frobenius sum
 (<code>wtrace_apply</code> is <code>rfl</code>), and <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code>
 kills every shape with a third row. Each summand dies for one of two reasons and
@@ -1425,7 +1425,7 @@ Ocneanu weight.</strong> Writing the conditional half and calling the radical
 "identified" would be the <code>sorry-free ≠ derived</code> failure.</p>
 <p>This does not move this bean's <code>WenzlTowerStep</code> premise, which stays open.</p>
 <h2>🛑 RETRACTION (2026-09-26, same day as the claim) — the ⊆ half is NOT blocked on Wenzl's theorem</h2>
-<p>An earlier entry on this bean, <code>WtraceRadicalTwoRow.lean</code>'s docstring, and PR #7460's
+<p>An earlier entry on this bean, <code>WtraceRadicalTwoRow.lean</code>'s docstring, and <a href="https://github.com/litlfred/qou/pull/7460">PR #7460</a>'s
 body all recorded the ⊆ direction of the <code>wtrace</code> radical identification as blocked:
 it needs the ≤2-row Ocneanu weights nonzero, the only corpus statement of that is
 <code>conventionD_ocneanuWeight_eq_zero_iff_of_wenzl</code>, and that is conditional on the class
@@ -1438,7 +1438,7 @@ says exactly that. But the ⊆ direction never needed the class. It needs
 <code>ocneanuWeight q z_D mu ≠ 0</code> for <code>mu</code> with at most two rows, and <code>ocneanuWeight</code> is a
 <strong>closed form</strong> in <code>SchurWeyl/OcneanuWeight.lean</code>, so that is provable directly from the
 genericity <code>wtrace</code> already carries.</p>
-<p><strong>Proved, no sorry, no instance, no Wenzl theorem</strong> — PR #7461,
+<p><strong>Proved, no sorry, no instance, no Wenzl theorem</strong> — <a href="https://github.com/litlfred/qou/pull/7461">PR #7461</a>,
 <code>SchurWeyl/OcneanuWeightTwoRowNonzero.lean</code>:</p>
 <pre><code>ocneanuWeight_conventionD_ne_zero_of_two_rows {R} [Field R] (q : R)
   (hq0 : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
@@ -1469,11 +1469,11 @@ only route to a fact about a concrete member of it.</p>
 <li>Block isolation via <code>heckeProduct_surjective</code> — hit one Wedderburn summand and zero the
 rest, as <code>OcneanuTraceNotFaithful</code> already does for the column shape.</li>
 </ol>
-<p>Together with #7461 these give <code>rad(wtrace) =</code> the span of the <code>ℓ(λ) ≥ 3</code> blocks — an
+<p>Together with <a href="https://github.com/litlfred/qou/issues/7461">#7461</a> these give <code>rad(wtrace) =</code> the span of the <code>ℓ(λ) ≥ 3</code> blocks — an
 identification, not an inclusion. <strong>Unwritten, which is a different thing from blocked.</strong></p>
 <p><code>WenzlTowerStep</code> and <code>HeckeGramFactorial</code>'s open <code>T_w</code>-basis determinant are untouched by
 this and stay open — this bean is NOT closed.</p>
-<h2>⊆ CLOSED — the radical is now IDENTIFIED, not merely bounded (2026-09-26, PR #7461)</h2>
+<h2>⊆ CLOSED — the radical is now IDENTIFIED, not merely bounded (2026-09-26, <a href="https://github.com/litlfred/qou/pull/7461">PR #7461</a>)</h2>
 <p>Following the retraction above, both remaining pieces are written and verified. The
 radical of <code>wtrace</code> is <strong>exactly</strong> the three-row part.</p>
 <p><code>SchurWeyl/WtraceRadicalTwoRowSubset.lean</code>:</p>
@@ -1506,8 +1506,8 @@ application type mismatches (the weight theorem cannot apply, and the iff breaks
 Not content-swept — ~1.1 GB free against the shadow's ~2.3 GB.</p>
 <p><strong>This bean still does NOT close.</strong> <code>WenzlTowerStep</code> and <code>HeckeGramFactorial</code>'s open
 <code>T_w</code>-basis determinant are untouched by any of this (rule 13a).</p>
-<h2>The tower comparison is now an IFF — forward direction closed, no conditional expectation (2026-09-26, PR #7463)</h2>
-<p>#7461 (merged <code>19387e870751</code>) gave reflection from <code>wtrace_incl</code> alone. The forward
+<h2>The tower comparison is now an IFF — forward direction closed, no conditional expectation (2026-09-26, <a href="https://github.com/litlfred/qou/pull/7463">PR #7463</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/issues/7461">#7461</a> (merged <a href="https://github.com/litlfred/qou/commit/19387e870751"><code>19387e870751</code></a>) gave reflection from <code>wtrace_incl</code> alone. The forward
 direction is the hard half and is now done, so <code>heckeIncl</code> detects the radical <strong>exactly</strong>:</p>
 <pre><code>incl_mem_rad_iff : (∀ x, wtrace (m+1) (heckeIncl a * x) = 0)
                      ↔ ∀ b, wtrace m (a * b) = 0
@@ -1526,7 +1526,7 @@ incl_mem_rad_iff                 the identification
 in <code>rad τn1</code> quantifies over all of <code>Hn1</code>, not over <code>ι '' Hn</code>"</em> — and answers it with
 <code>HeckeConditionalExpectation</code>, which has no instance. That is right about an <strong>arbitrary</strong>
 trace. It is not right about <code>wtrace</code>, because <strong>wtrace has a branching rule</strong>: route the
-forward direction through the radical IDENTIFICATION from #7461 and it reduces to a fact
+forward direction through the radical IDENTIFICATION from <a href="https://github.com/litlfred/qou/issues/7461">#7461</a> and it reduces to a fact
 about diagrams (erasing a corner keeps ≤2 rows). The reduction is the work; the diagram
 fact is three lines.</p>
 <p><strong>This does NOT remove that file's conditionality</strong> and the new file says so. Its class is
@@ -1569,9 +1569,9 @@ needs a lift out of <code>TwoSidedIdeal.ringCon.Quotient</code>, and the <strong
 first-isomorphism lemma at that generality</strong> — grepped <code>Mathlib/RingTheory/Congruence/</code> and
 <code>Mathlib/RingTheory/TwoSidedIdeal/</code>: <code>ker</code>, <code>mem_ker</code>, <code>ker_eq_bot</code>, and no <code>lift</code>, no
 <code>quotientKerEquivOfSurjective</code>. So the three artifacts recording the iso as open — the
-content block <code>mass-theory/hecke-radical-is-temperley-lieb.md</code>,
+content block <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/hecke-radical-is-temperley-lieb.md"><code>mass-theory/hecke-radical-is-temperley-lieb.md</code></a>,
 <code>MathlibExt/HeckeToTemperleyLieb.lean</code> §"What this file does NOT claim", and bean
-<code>qou-0cyu</code> item G3 — <strong>all stay correct</strong>; nothing here makes them stale. The dimension
+<a href="../qou-0cyu/"><code>qou-0cyu</code></a> item G3 — <strong>all stay correct</strong>; nothing here makes them stale. The dimension
 count <code>dimHLF_two_row_sq_sum</code> is a fact about the <em>target</em> of <code>twoRowProduct</code>; connecting it
 to the <code>finrank</code> of a quotient type IS that missing isomorphism.</p>
 <p><strong>A mutant of mine that PASSED, recorded because it measures nothing.</strong> M5 tried to ignore
@@ -1584,7 +1584,7 @@ evidence that <code>hgen</code> is load-bearing. Four valid mutants (<code>rowLe
 <p><strong>Still NOT closed</strong>, unchanged: <code>WenzlTowerStep</code>, and <code>HeckeGramFactorial</code>'s open
 <code>T_w</code>-basis determinant. Rule 13a.</p>
 <h2>🛑 TRAP, 2026-09-27 — <code>WenzlTowerStep</code> at the TL/wtrace quotient is now VACUOUS. Do not discharge it and call this bean closed.</h2>
-<p>Found while extending PR #7470. <strong>This bean stays open</strong> (rule 13a). What changed
+<p>Found while extending <a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>. <strong>This bean stays open</strong> (rule 13a). What changed
 is that its stated target has become dischargeable <em>without proving anything</em>, so
 the way it could be falsely closed is now cheap and looks legitimate.</p>
 <h3>The class's only field is an implication whose conclusion is now unconditional</h3>
@@ -1596,7 +1596,7 @@ the way it could be falsely closed is now cheap and looks legitimate.</p>
 </code></pre>
 <p>At <code>Hn := TraceQuot (wtrace .. n)</code> and <code>Hn1 := TraceQuot (wtrace .. (n+1))</code> the
 CONCLUSION holds unconditionally, by
-<code>WtraceRadicalSemisimple.isSemisimpleRing_traceQuot_of_hecke</code> (PR #7470), which
+<code>WtraceRadicalSemisimple.isSemisimpleRing_traceQuot_of_hecke</code> (<a href="https://github.com/litlfred/qou/pull/7470">PR #7470</a>), which
 needs only <code>hq0</code> and <code>hq2</code> and goes</p>
 <p>isSemisimpleRing_hecke_generic (general n, any CharZero field, sorry-free)</p>
 <ul>
@@ -1616,7 +1616,7 @@ with a theorem that merely projects it, is a vacuous self-assuming projection."
 An agent who supplies this bean's two stated obstacles and then "discharges
 WenzlTowerStep" would produce a sorry-free instance, satisfy the typeclass, and
 have proved nothing about ascent -- while appearing to close this bean and the
-qou-0cyu chain behind it.</p>
+<a href="../qou-0cyu/">qou-0cyu</a> chain behind it.</p>
 <p>Independent corroboration that the class's implication is not a general truth:
 <code>QOU/QBeta/TraceNondegeneracyInsufficient.lean</code> proves nondegeneracy of a cyclic
 trace is INSUFFICIENT for semisimplicity, with a witness -- Q[eps]/(eps^2) under
@@ -1632,9 +1632,9 @@ PARAMETERS, not its field:</p>
 presentation restated for the quotient. Needed to even FORM the class type,
 so it is not optional. Still absent for the quotient.</li>
 <li><code>(iota : Hn ->a[R] Hn1)</code> -- the tower inclusion descending TL_n -> TL_(n+1)
-compatibly with the radical. qou-twwf's <code>incl</code> gives the H-level half;
+compatibly with the radical. <a href="../qou-twwf/">qou-twwf</a>'s <code>incl</code> gives the H-level half;
 the descent through pairing_descends / mem_radical_of_pairing_zero is open.
-Brick 3 (#5853) has reflection, CONDITIONAL on HeckeConditionalExpectation,
+Brick 3 (<a href="https://github.com/litlfred/qou/issues/5853">#5853</a>) has reflection, CONDITIONAL on HeckeConditionalExpectation,
 which has no instance.</li>
 </ol>
 <p>So the honest position is sharper than before, and worse: the FIELD is now free,
@@ -1648,10 +1648,10 @@ retire <code>semisimple_ascend</code> at these carriers as a target and keep onl
 HeckeGramFactorial general T_w-basis Gram determinant, which this bean has always
 named as its real open input and which nothing here touches.</p>
 <h2>2026-09-27 — REFRAMED. The class has ZERO consumers, and brick 4's Gram conclusion is stale.</h2>
-<p>Commit 4af39db07c on claude/two-row-count-eq-dimhlf-2026-09-27 (PR #7481).
+<p>Commit 4af39db07c on claude/two-row-count-eq-dimhlf-2026-09-27 (<a href="https://github.com/litlfred/qou/pull/7481">PR #7481</a>).
 Bean stays open (rule 13a) -- see the bottom for what is actually still open.</p>
 <p>I set out to do what this bean asks -- restate the ascent as a theorem that
-consumes both hypotheses instead of the vacuous instance #7470 declined to create
+consumes both hypotheses instead of the vacuous instance <a href="https://github.com/litlfred/qou/issues/7470">#7470</a> declined to create
 -- and the corpus-grep turned up two facts that change what the bean is about.</p>
 <h3>1. Nothing depends on WenzlTowerStep</h3>
 <p>Measured over the whole Lean tree, 27 occurrences:</p>
@@ -1690,14 +1690,14 @@ has zero grep hits for <code>sorry</code> -- neither of which is the gate. The a
 <p>any rank, any carrier, discharged by ignoring both hypotheses -- the general form
 of the existing <code>wenzlTowerStep_H2_H3_trivial</code>. Its docstring is marked 🛑 as NOT
 the Wenzl ascent and never to be cited as one. Combined with
-<code>WtraceRadicalSemisimple.isSemisimpleRing_traceQuot_of_hecke</code> (#7470) this is
+<code>WtraceRadicalSemisimple.isSemisimpleRing_traceQuot_of_hecke</code> (<a href="https://github.com/litlfred/qou/issues/7470">#7470</a>) this is
 exactly why no instance was created at the wtrace quotient carrier: AGENTS.md
 §3b-cond rule 5. <code>wenzlTowerStep_regTrace</code> stays the contrasting case where the
 nondegeneracy hypothesis genuinely does the work.</p>
 <h3>NOT claimed</h3>
 <p>That the Gram determinant is unneeded generally. It may well remain the binding
 constraint for the ideal equality &#x3C;U_i U_j U_i - v^2 U_i> = rad(tr_M), which is
-the live frontier (qou-jb7k, qou-0cyu) and a different question from
+the live frontier (<a href="../qou-jb7k/">qou-jb7k</a>, <a href="../qou-0cyu/">qou-0cyu</a>) and a different question from
 semisimplicity. Corrected only: the Gram determinant is not what stands between
 this corpus and IsSemisimpleRing of a Hecke algebra.</p>
 <h3>WHAT IS STILL OPEN -- why this bean is not closed</h3>
@@ -1715,12 +1715,12 @@ override makes that an ask, and <code>CoxeterCarrierEquiv.lean:73</code> shows t
 does sometimes prefer retiring over repairing, so it is a real choice.</li>
 </ol>
 <h2>Parented 2026-11-15 (owner-approved bean triage)</h2>
-<p>Parent <code>(none)</code> → <code>qou-59vq</code>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
+<p>Parent <code>(none)</code> → <a href="../qou-59vq/"><code>qou-59vq</code></a>. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.</p>
 <h2>Claim reset 2026-11-15</h2>
 <p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
-<h3>Progress Update (Round 67 — PR litlfred/qou#8346)</h3>
+<h3>Progress Update (Round 67 — PR <a href="https://github.com/litlfred/qou/issues/8346">litlfred/qou#8346</a>)</h3>
 <ul>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8346">https://github.com/litlfred/qou/pull/8346</a> (<a href="https://github.com/litlfred/qou/commit/2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13"><code>2c3a7bfb0c79ccd01acb2c398dcf5d428cbb2d13</code></a>)</li>
 <li><strong>Lean 4 Module:</strong> <code>QOU.Foundations.ProjectorBranchingThreeRowCornerDeletionGenerictyEquivalenceQuotientPairingDiagonalTrace</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all 6 directory-mode static vacuity &#x26; borrowed-name audits)</li>
 <li><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/projector_branching_three_row_corner_deletion_genericity_equivalence_quotient_pairing_diagonal_trace_probe.py</code> &#x26; <code>computations/probes/projector-branching-three-row-corner-deletion-genericity-equivalence-quotient-pairing-diagonal-trace.witness.json</code> (<code>COMMIT1 = cb6750d2375a33fa0ecc4e3b1af425657b51686d</code>, <code>scriptHash = fc06654c2e67</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</li>
 </ul>

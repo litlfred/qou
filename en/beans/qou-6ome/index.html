@@ -1233,7 +1233,7 @@ is the case that showed the whole "resync the mirrors" plan needed rethinking.</
 <td>"The <strong>substrate parameter</strong> $q \in \mathrm{End}(\mathbf{1})$" — categorical. No ordering, no <code>q ≥ 1</code>, no ℝ.</td>
 </tr>
 <tr>
-<td><strong>siblings</strong> <code>quantum-observable-universes/substrate-parameter.lean:72</code>, <code>quantum-gauge-group.lean:44</code></td>
+<td><strong>siblings</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.lean#L72"><code>quantum-observable-universes/substrate-parameter.lean:72</code></a>, <code>quantum-gauge-group.lean:44</code></td>
 <td><code>structure SubstrateParameter (M) where field : M → R_q</code> — categorical, one field. Archimedean properties moved to a separate <code>ArchimedeanSubstrateField</code>.</td>
 </tr>
 <tr>
@@ -1274,7 +1274,7 @@ needs a numerical no-change check, not just a green build.</li>
 <code>QuantumObservableUniverse/Propositions.lean</code> (6), <code>GaugeFieldFluidDynamics.lean</code> (6).</p>
 <h2>Shape of the fix</h2>
 <p>The same split already done for <code>MassIdentity</code> → <code>ArchimedeanMassIdentity</code>
-(PR #5458), on a much larger object:</p>
+(<a href="https://github.com/litlfred/qou/pull/5458">PR #5458</a>), on a much larger object:</p>
 <ol>
 <li><code>SubstrateParameter M</code> — categorical core, <code>field : M → R_q</code> (or a generic
 <code>{R : Type*} [CommRing R]</code>), matching the block and the siblings.</li>
@@ -1292,7 +1292,7 @@ reaches the same design need from a different direction — an
 archimedean-evaluation (τ) field carrying <code>eval q = q_real</code> as its law — and
 says the thing worth repeating here: <em>positing the coherence without the functor
 would be assumption dressed as structure.</em> Whatever τ this split introduces
-should be the one <code>qou-mt7r</code> needs, not a second parallel mechanism.</p>
+should be the one <a href="../qou-mt7r/"><code>qou-mt7r</code></a> needs, not a second parallel mechanism.</p>
 <h2>Related, and deliberately not merged into</h2>
 <ul>
 <li><a href="qou-u87j--43-content-block-lean-siblings-redefine-a-library.md"><code>qou-u87j</code></a> —
@@ -1300,15 +1300,15 @@ parent finding (mirror drift). This is 2 of its 46, and its largest case.</li>
 <li><a href="qou-mt7r--gap-q-real-in-markovtracecontext-descendants-is-untethered.md"><code>qou-mt7r</code></a> —
 untied <code>q_real</code> in <code>MarkovTraceContext</code> descendants. Different structure
 family, same missing τ.</li>
-<li><code>qreal</code> — closed into <code>qou-mt7r</code>; kept for its corrected file list.</li>
+<li><a href="../qreal/"><code>qreal</code></a> — closed into <a href="../qou-mt7r/"><code>qou-mt7r</code></a>; kept for its corrected file list.</li>
 </ul>
 <h2>Not started</h2>
 <p>Deliberately. This is a q₀-adjacent refactor of the most load-bearing object in
 the corpus; it wants its own branch and a numerical no-change check, and it
 should not be started at the tail of a session doing something else.</p>
 <h2>Done 2026-08-23 — the split landed, and survived the merge of <code>main</code></h2>
-<p>Commit <code>44b9b23448</code>, verified again after merging 659 commits of <code>main</code>
-(<code>3e2d1e3c51</code>).</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/44b9b23448"><code>44b9b23448</code></a>, verified again after merging 659 commits of <code>main</code>
+(<a href="https://github.com/litlfred/qou/commit/3e2d1e3c51"><code>3e2d1e3c51</code></a>).</p>
 <table>
 <thead>
 <tr>
@@ -1351,7 +1351,7 @@ skipped.</strong> <code>QOU.SubstrateParameter</code> has no Python touchpoint; 
 <li><em>"Wants its own branch"</em> — it did not get one. Recorded as a deviation.</li>
 <li><em>"The tie between the layers is the part to get right"</em> — <strong>not built, and
 still owed.</strong> There is no τ carrying <code>eval q = q_real</code> between the two
-layers. <code>qou-mt7r</code> still needs it, and it should be the same τ, not a second
+layers. <a href="../qou-mt7r/"><code>qou-mt7r</code></a> still needs it, and it should be the same τ, not a second
 parallel mechanism. That is the honest residue of this bean and the reason
 the split is a rename plus a wall, not yet a coherent two-layer theory.</li>
 </ul>

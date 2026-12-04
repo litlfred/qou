@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <code>qou-9nnz</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-9nnz/">Precision hygiene: float64, dps, gates, witness currency</a> <a href="../qou-9nnz/"><code>qou-9nnz</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-03T12:46:17Z">2026-09-03 12:46 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:26Z">2026-11-27 14:18 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>State (2026-09-03, PR #6489, branch claude/laundered-sweep-2026-09-03)</h2>
+<h2>State (2026-09-03, <a href="https://github.com/litlfred/qou/pull/6489">PR #6489</a>, branch claude/laundered-sweep-2026-09-03)</h2>
 <p><code>f64_into_mpmath_audit.py --tier LAUNDERED</code> went 0 -> 34 files on <code>main</code>.
 Confirmed against <code>origin/main</code> blobs: 34 files carry
 <code>mpf(str(Q|Q0))</code>; on this branch, 0. Corpus-wide the audit now reports
@@ -1267,7 +1267,7 @@ where the true digits <code>759166909561</code> belong. Another entry for the
 detector-blindness taxonomy.</p>
 <h3>Producer bug found and fixed on the way (see PR)</h3>
 <p><code>pyhecke.atom.build_nucleon_nf_mp</code>, the "float64-free twin", was stale by
-the 2026-08-30 gluon term (<code>qou-1qsw</code>, crossing budget 9 -> 11) while its
+the 2026-08-30 gluon term (<a href="../qou-1qsw/"><code>qou-1qsw</code></a>, crossing budget 9 -> 11) while its
 docstring advertised agreement to <code>1.4e-16</code>. Measured, every component
 disagreed, worst <strong>2288 %</strong>. Fixed; restores 5.032e-16 / 1.143e-15. Zero
 consumers, which is how it went stale. <code>hecke_core</code> now re-exports it.</p>
@@ -1297,7 +1297,7 @@ manifest covers 764 of 3798 scripts. Not registering.</p>
 <p><code>pyhecke.gram.q0</code> is a <strong>float64</strong> module constant; <code>pyhecke.atom</code> binds
 <code>D_PN</code> from it, and that file's own comment says 1027 of the 1929
 witness-writing producers reach it. Far beyond this branch.</p>
-<h2>Sweep complete (PR #6489)</h2>
+<h2>Sweep complete (<a href="https://github.com/litlfred/qou/pull/6489">PR #6489</a>)</h2>
 <p><strong>35 sites, not 34.</strong> <code>precision-gates.sh --changed</code> found
 <code>mirror_penalty_decomposition_probe.py:95</code> after I had recorded the count
 as zero. It is on main and was outside my sweep list because that list was
@@ -1357,12 +1357,12 @@ meant anything. Window is half-open, so the row now reads
 <p>11 gates red, exit 1. <strong>Proved not attributable to this branch</strong>: the
 ratchets read <code>*.witness.json</code>, and between the merge base and HEAD exactly
 4 witnesses differ, all 4 byte-identical to origin/main's (untracked files
-swept in by the bad <code>63a8f129d9</code>; they vanish on rebase). Nothing else in
+swept in by the bad <a href="https://github.com/litlfred/qou/commit/63a8f129d9"><code>63a8f129d9</code></a>; they vanish on rebase). Nothing else in
 the diff but <code>.py</code> and <code>.beans/</code>.</p>
 <p>Two of my own measurement errors, corrected: I first read the ratchet as
 1748/153 (branch) vs 1630/39 (main) and nearly called the 114 difference
 mine — but <code>git checkout origin/main -- computations</code> compares my BASE to
-CURRENT main (base <code>098983e5a2</code>, main <code>b8d883189d</code>) and does not remove
+CURRENT main (base <a href="https://github.com/litlfred/qou/commit/098983e5a2"><code>098983e5a2</code></a>, main <a href="https://github.com/litlfred/qou/commit/b8d883189d"><code>b8d883189d</code></a>) and does not remove
 files absent from it, so that tree was a mixture; and my "only on branch"
 list was measuring output VERBOSITY, not content (two sampled entries exist
 identically on both refs). The audit also <strong>self-perturbs</strong> — two
@@ -1379,7 +1379,7 @@ unconfirmable. First comparison discarded.</li>
 <li><strong><code>git checkout &#x3C;ref> -- &#x3C;path></code> STAGES.</strong> A later <code>git add .beans &#x26;&#x26; git commit</code> swept 56 <code>.py</code> reversions into a commit labelled
 <code>beans(...)</code> — the whole of class (a) and (c). Caught only because the
 re-run reported 16 of 17 probes IDENTICAL, impossible for this change.
-Reverted in <code>5119c3dcea</code>.</li>
+Reverted in <a href="https://github.com/litlfred/qou/commit/5119c3dcea"><code>5119c3dcea</code></a>.</li>
 </ol>
 <h2>RETRACTION (2026-09-03): "the q0 ratchet self-perturbs" was my error</h2>
 <p>Re-measured on a genuinely clean tree: three consecutive
@@ -1396,14 +1396,14 @@ retraction was the moment to catch it.</p>
 <p>I had also conflated two scripts: <code>q0_anchor_consistency_audit.py</code> DOES
 write a witness via <code>WitnessBuilder</code>, but it ends in <code>-audit.witness.json</code>
 and is excluded by the very convention above.</p>
-<p>Cost: I published this on #6453, #6489 and in the ledger, and #6453 spent
+<p>Cost: I published this on <a href="https://github.com/litlfred/qou/issues/6453">#6453</a>, <a href="https://github.com/litlfred/qou/issues/6489">#6489</a> and in the ledger, and <a href="https://github.com/litlfred/qou/issues/6453">#6453</a> spent
 three verification runs answering the false version.</p>
 <p><strong>The general rule survives — never measure a gate on a tree your own runs
 have written to.</strong> It is simply not what this gate does.</p>
 <h2>2026-09-06 — re-measured: the drain HELD, but the tier is refilling. 3 → 0.</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (10th of 291 artifact beans). This
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (10th of 291 artifact beans). This
 is a <strong>stale-claim assist, not a takeover</strong>: <code>claude/laundered-sweep-2026-09-03</code>
-still exists on origin (<code>273e146819</code>) with no commit since 2026-09-03, and I
+still exists on origin (<a href="https://github.com/litlfred/qou/commit/273e146819"><code>273e146819</code></a>) with no commit since 2026-09-03, and I
 have not touched it.</p>
 <h3>The drain landed and holds</h3>
 <table>
@@ -1428,7 +1428,7 @@ have not touched it.</p>
 </tbody>
 </table>
 <h3>🛑 But one of the three landed TODAY</h3>
-<p><code>planck_symbolic_in_q_probe.py</code> first appears on <code>main</code> at <code>c46a91f599</code>,
+<p><code>planck_symbolic_in_q_probe.py</code> first appears on <code>main</code> at <a href="https://github.com/litlfred/qou/commit/c46a91f599"><code>c46a91f599</code></a>,
 <strong>2026-09-06</strong>; the other two are 2026-09-02/03, contemporaneous with the
 sweep. So this is not residue — it is the pattern this bean's own title records
 once (<em>"refilled 0 → 34"</em>) happening again, hours old. <strong>A <code>--strict</code> gate is
@@ -1494,7 +1494,7 @@ budget, so the timeout is pre-existing.</li>
 does the already-swept <code>hull_exit</code>, with <strong>37</strong> <code>float(</code> calls to their 5 and 6.
 That was the sweep's chosen scope. De-floating the probe bodies is a separate,
 larger job and is left open.</p>
-<p>Commit <code>d1413d5a1f</code>, PR #6930.</p>
+<p>Commit <a href="https://github.com/litlfred/qou/commit/d1413d5a1f"><code>d1413d5a1f</code></a>, <a href="https://github.com/litlfred/qou/pull/6930">PR #6930</a>.</p>
 <h2>🛑 CORRECTION 2026-09-06 (same day) — my "F64_CAST 195 → none" was an artifact of my own flag</h2>
 <p><strong>The LAUNDERED result stands. The F64_CAST claim beside it does not.</strong></p>
 <p>I ran <code>f64_into_mpmath_audit.py --tier LAUNDERED</code> and read the <code>F64_CAST — none.</code> line in its output as a corpus fact. <code>--tier</code> is passed to
@@ -1514,7 +1514,7 @@ site the gate cannot see is still a real find. Only the neighbouring tier's
 count was wrong.</p>
 <p><strong>Where the wrong figure reached, so it can be chased:</strong></p>
 <ul>
-<li>commit <code>d1413d5a1f</code>, message line 4 — <em>"34 files -> 3, F64_CAST 195 -> none"</em></li>
+<li>commit <a href="https://github.com/litlfred/qou/commit/d1413d5a1f"><code>d1413d5a1f</code></a>, message line 4 — <em>"34 files -> 3, F64_CAST 195 -> none"</em></li>
 <li>this bean, two places above — the <code>(the 195 sites there are pre-existing on main)</code> parenthesis in the 2026-09-03 entry, and the <code>| F64_CAST | 195 sites | **none** |</code> row in the 2026-09-06 entry</li>
 <li>the chat report of that turn</li>
 </ul>
@@ -1526,14 +1526,14 @@ from it. The audit is not at fault — <code>--tier</code> does exactly what it 
 quoted a number from a report I had narrowed myself.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Not a convention question. <code>mpf(str(f64))</code> laundering is the float64 axis
-(<code>qou-840k</code> family); its subject is precision loss, not the Markov parameter.
-Keep open, re-home off <code>qou-cdx1</code>.</p>
+(<a href="../qou-840k/"><code>qou-840k</code></a> family); its subject is precision loss, not the Markov parameter.
+Keep open, re-home off <a href="../qou-cdx1/"><code>qou-cdx1</code></a>.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "beans(qou-b7cf): sweep complete -- 0/34 verdict changes, and the three method traps"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8319">#8319</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "beans(<a href="./">qou-b7cf</a>): sweep complete -- 0/34 verdict changes, and the three method traps"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

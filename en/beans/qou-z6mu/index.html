@@ -1216,7 +1216,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>What</h2>
-<p><code>computations/sublemma_2_1_h9_tritium_verify.py</code>:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/sublemma_2_1_h9_tritium_verify.py"><code>computations/sublemma_2_1_h9_tritium_verify.py</code></a>:</p>
 <ul>
 <li><strong>loads</strong> the H6 deuteron extract at runtime —
 <code>h6_data = json.loads(h6_path.read_text())</code> (line ~223), with a
@@ -1253,8 +1253,8 @@ that does not run. A reader (or an agent tracing convention propagation,
 which is how this surfaced) reasonably concludes the H6 pn interface is
 cross-checked at H_9. It is not.</p>
 <h2>How it surfaced</h2>
-<p>Porting <code>sublemma_2_1_A_operator_extract.py</code> off float64 (<code>qou-zck8</code>,
-PR #5427) changed that witness's matrices from JSON numbers to decimal
+<p>Porting <code>sublemma_2_1_A_operator_extract.py</code> off float64 (<a href="../qou-zck8/"><code>qou-zck8</code></a>,
+<a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>) changed that witness's matrices from JSON numbers to decimal
 strings. I traced every consumer for the string/number break and patched
 the two bare <code>np.array(A_info["matrix_re"])</code> sites here — then noticed
 the committed witness predated the weighted extract yet matched a fresh
@@ -1275,7 +1275,7 @@ correct the module docstring. Cheaper, and honest.</li>
 <p>Do not leave it as-is: the current state reads as option 1 while
 behaving as option 2.</p>
 <hr>
-<h2>RESOLVED (2026-08-22, PR #5427) — revived, not removed</h2>
+<h2>RESOLVED (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5427">PR #5427</a>) — revived, not removed</h2>
 <p>The bean offered two dispositions. <strong>Option 1 (revive)</strong> was taken, because
 measurement settled it: the function was never broken.</p>
 <p><code>reconstruct_chi_h6_via_sublemma</code> reproduces all 11 chi^xi from the

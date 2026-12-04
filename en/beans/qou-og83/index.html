@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-07T06:36:36Z">2026-09-07 06:36 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:15:00Z">2026-11-29 10:15 UTC</time></td></tr>
     </tbody></table>
@@ -1226,7 +1226,7 @@ Recording that, per the work-plan policy, rather than backdating a claim.</p>
 <p><strong>The finding, against my own tool.</strong> The 2026-09-06 run reported <strong>61 dangling
 path references across 43 open beans</strong> as if they were findings. Five further
 false-positive classes were then found by running the audit on its own output.
-After PR #6998: <strong>47 across 35</strong>, and <strong>8 paths it called missing now RESOLVE</strong>.</p>
+After <a href="https://github.com/litlfred/qou/pull/6998">PR #6998</a>: <strong>47 across 35</strong>, and <strong>8 paths it called missing now RESOLVE</strong>.</p>
 <p><strong>Class 5 is a defect in this script, not a property of the beans.</strong> The
 extension alternation carried no trailing boundary, so <code>foo.tsv</code> matched as
 <code>foo.ts</code>, <code>x.jsonl</code> as <code>x.json</code>, <code>y.pyc</code> as <code>y.py</code> — six findings manufactured
@@ -1235,8 +1235,8 @@ alternation AND <code>(?![\w])</code>: without the boundary <code>.tsv</code> tr
 <code>tsv</code> before <code>ts</code> the boundary makes it vanish instead.</p>
 <p><strong>Class 6 (PIN-HIDDEN) is the reusable one.</strong> A path can exist in
 <code>folio-assistant</code> and be absent here because it was added AFTER
-<code>.folio-assistant-pin</code> (<code>428ca5c</code>). <code>scripts/check-mirror-drift.ts</code> was added
-in <code>ae0a979</code>. Sound test: <code>git -C folio-assistant log --all --diff-filter=A</code>.
+<code>.folio-assistant-pin</code> (<a href="https://github.com/litlfred/qou/commit/428ca5c"><code>428ca5c</code></a>). <code>scripts/check-mirror-drift.ts</code> was added
+in <a href="https://github.com/litlfred/qou/commit/ae0a979"><code>ae0a979</code></a>. Sound test: <code>git -C folio-assistant log --all --diff-filter=A</code>.
 This subsumed a heuristic "the bean says folio-assistant near the path" filter
 that would have MISSED one of the three.</p>
 <p><strong>A measured negative on scope, worth not repeating.</strong> Class 8
@@ -1248,7 +1248,7 @@ because bean paragraphs run 257–1373 chars. The working unit is the
 <p><strong>And a negative about method.</strong> <code>git log --all --diff-filter=A</code> cannot settle
 whether a path ever existed here: the clone is shallow with 7 of thousands of
 remote branches, so "0 adds" means "not in fetched history". Same error class
-as the <code>qou-7br7</code> retraction.</p>
+as the <a href="../qou-7br7/"><code>qou-7br7</code></a> retraction.</p>
 <p><strong>STILL OPEN — the 47 rows are untriaged.</strong> This bean stays open for that. Two
 sub-populations:</p>
 <ul>
@@ -1257,8 +1257,8 @@ so prefer a body-append over silently rewriting the path.</li>
 <li><strong>~22 with no relocation</strong> — the informative half. Includes
 <code>computations/wenzl-y-lambda-h9/h12.witness.json</code>, whose bean claims it
 <em>"feeds six live nuclear consumers"</em> while it is not in the tree, and the
-<code>brings-surface/</code> + <code>climax-volume-mass/</code> <code>.lean</code> sweep lists in <code>qou-pqmw</code> /
-<code>qou-hxzl</code>. Those are real claims about files that are not there.</li>
+<code>brings-surface/</code> + <code>climax-volume-mass/</code> <code>.lean</code> sweep lists in <a href="../qou-pqmw/"><code>qou-pqmw</code></a> /
+<a href="../qou-hxzl/"><code>qou-hxzl</code></a>. Those are real claims about files that are not there.</li>
 </ul>
 <p><strong>Known unfiltered class:</strong> PROPOSALS (the bean asks for the file to be
 created), measured 2 of 35. No sound test; do not guess from an imperative verb.</p>
@@ -1266,7 +1266,7 @@ created), measured 2 of 35. No sound test; do not guess from an imperative verb.
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): The extractor bug (class 5) and the FP filters landed in #6998. 'python3 scripts/bean-dangling-path-audit.py --self-test' reports 16/16 passed, and the script reads beans/defs/ on the branch mount. Left: triage of the 47 flagged rows from 2026-09-07. That list is stale since the content/ to folio/ move and the beans-branch migration, so it needs a fresh run, not the old list.
+<p>Evidence (checked on main 84c93f9fc): The extractor bug (class 5) and the FP filters landed in <a href="https://github.com/litlfred/qou/issues/6998">#6998</a>. 'python3 scripts/bean-dangling-path-audit.py --self-test' reports 16/16 passed, and the script reads beans/defs/ on the branch mount. Left: triage of the 47 flagged rows from 2026-09-07. That list is stale since the content/ to folio/ move and the beans-branch migration, so it needs a fresh run, not the old list.
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

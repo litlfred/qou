@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-14T19:57:29Z">2026-09-14 19:57 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Measured 2026-09-14 (PR #7401, issue #7400), while exploring <code>qou-mfdq</code> Finding 1.
+<p>Measured 2026-09-14 (<a href="https://github.com/litlfred/qou/pull/7401">PR #7401</a>, <a href="https://github.com/litlfred/qou/issues/7400">issue #7400</a>), while exploring <a href="../qou-mfdq/"><code>qou-mfdq</code></a> Finding 1.
 <strong>Nothing edited in <code>computations/</code> here</strong> — the reason is below and it is not
 caution, it is that the fix cannot be verified in this container.</p>
 <h2>The finding</h2>
@@ -1269,10 +1269,10 @@ witness for <code>conj:shared-denominator-cusp-holonomy</code> <strong>and
 <code>conj:pl-jsj-mass-integration-equivalence</code></strong>"</em> — a producer declaring itself the
 witness for a conjecture that does not exist.</p>
 <p>The third label, <code>prop:jet-gb-pl-correspondence</code>, is named in
-<code>brings-surface/thurston-relaxation.md:9</code> as the carrier of the <strong>"GB-PL
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/thurston-relaxation.md#L9"><code>brings-surface/thurston-relaxation.md:9</code></a> as the carrier of the <strong>"GB-PL
 bijection"</strong> — the corpus's only statement identifying Gröbner-Shirshov
 reduction depth with the ideal-tetrahedron count. That identification is
-load-bearing for the whole <code>n</code>-overload question (<code>qou-mfdq</code>, and the sixth
+load-bearing for the whole <code>n</code>-overload question (<a href="../qou-mfdq/"><code>qou-mfdq</code></a>, and the sixth
 "depth" sense now registered in <code>notation-collisions.md</code>), and its carrier is
 gone.</p>
 <p>All three lived under <code>folio/quantum-observable-universe/descartes-universe/</code>,
@@ -1312,7 +1312,7 @@ the refreshed witnesses in the same commit. Cheap — recorded <code>durationMs<
 <li><strong>Separately and independently</strong>: decide what <code>prop:jet-gb-pl-correspondence</code>
 should be. Either the GB-PL bijection is restated somewhere live, or
 <code>thurston-relaxation.md:9</code> should stop asserting it. That is a mathematical
-call, not a bookkeeping one — see <code>qou-mfdq</code> and the "triangulation size"
+call, not a bookkeeping one — see <a href="../qou-mfdq/"><code>qou-mfdq</code></a> and the "triangulation size"
 entry in <code>notation-collisions.md</code>, both of which record that the
 identification is currently <em>asserted</em> rather than supported.</li>
 <li><strong>Worth considering, not proposed</strong>: a checker for <code>conj:</code>/<code>prop:</code>/<code>def:</code>
@@ -1336,7 +1336,7 @@ re-stamp <code>scriptHash</code>. Nothing in <code>computations/</code> was edit
 <p><strong>🛑 The third finding above is wrong about WHERE the label is named, and the
 error propagated into <code>notation-collisions.md</code>.</strong> This bean says
 <code>prop:jet-gb-pl-correspondence</code> <em>"is named in
-<code>brings-surface/thurston-relaxation.md:9</code> as the carrier of the GB-PL
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/thurston-relaxation.md#L9"><code>brings-surface/thurston-relaxation.md:9</code></a> as the carrier of the GB-PL
 bijection"</em>. It is not. The whole of line 9's claim is</p>
 <blockquote>
 <p>The Gröbner--Shirshov reduction depth maps to the number of ideal tetrahedra
@@ -1344,10 +1344,10 @@ used in the triangulation (GB--PL bijection).</p>
 </blockquote>
 <p>— a bare parenthetical with no label and no link. Measured: <code>jet-gb-pl</code>,
 <code>GB-PL</code> and <code>GB--PL</code> together occur in that file <strong>exactly once</strong>, on that line.</p>
-<p>That misdescription reached <code>notation-collisions.md</code> in PR #7401, whose
+<p>That misdescription reached <code>notation-collisions.md</code> in <a href="https://github.com/litlfred/qou/pull/7401">PR #7401</a>, whose
 <code>n</code>-overload entry read <em>"the carrier it names for that … has no file in the
-tree"</em>. Provenance checked, not assumed: main before #7401's merge had <strong>0</strong>
-occurrences of that clause, the branch side <strong>1</strong>. Corrected in PR #7546.</p>
+tree"</em>. Provenance checked, not assumed: main before <a href="https://github.com/litlfred/qou/issues/7401">#7401</a>'s merge had <strong>0</strong>
+occurrences of that clause, the branch side <strong>1</strong>. Corrected in <a href="https://github.com/litlfred/qou/pull/7546">PR #7546</a>.</p>
 <p><strong>The correction makes the claim STRONGER.</strong> "Cites a dead carrier" is a
 dangling reference; "names no carrier" means the GB-PL assertion is
 <strong>unreachable by label at all</strong> — an agent grepping the label to find the claim
@@ -1391,7 +1391,7 @@ above are a month and ~500 commits old):</p>
 </tbody>
 </table>
 <p>And <strong>no witness either</strong>: the <code>jet-gb-pl-correspondence.witness.json</code> that
-<code>docs/audits/2026-05-18-compute-integration-sweep.md:145</code> lists does not exist.
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-18-compute-integration-sweep.md#L145"><code>docs/audits/2026-05-18-compute-integration-sweep.md:145</code></a> lists does not exist.
 Both dated audits place the block at
 <code>folio/quantum-observable-universe/descartes-universe/</code>, which the
 <code>content/</code> -> <code>folio/</code> move left behind.</p>
@@ -1438,7 +1438,7 @@ one of them was never about the environment at all.</p>
 <h3><code>snappy</code> IS pip-installable</h3>
 <p>This bean says <em>"Not installed, not pip-installable here."</em> Measured:
 <code>python3 -m pip install snappy</code> → <strong>SnapPy 3.3.2, <code>snappy.Manifold</code> available</strong>
-(one harmless <code>Plink failed to import tkinter</code> warning; GUI only). <code>qou-m6gp</code>
+(one harmless <code>Plink failed to import tkinter</code> warning; GUI only). <a href="../qou-m6gp/"><code>qou-m6gp</code></a>
 independently recorded the same correction on 2026-09-07 — <em>"SnapPy 3.3.2 was
 ALREADY present in this container; the absent-from-every-container premise does
 not hold"</em> — so this is the second time the claim has been retracted, and the
@@ -1497,8 +1497,8 @@ environment downgrade. <code>python3 -m pip install mpmath==1.4.1</code> install
 </tr>
 <tr>
 <td><code>pyhecke_native_build</code></td>
-<td><code>e3fab84c4c1df76a</code></td>
-<td><code>f674395cadf67f1a</code></td>
+<td><a href="https://github.com/litlfred/qou/commit/e3fab84c4c1df76a"><code>e3fab84c4c1df76a</code></a></td>
+<td><a href="https://github.com/litlfred/qou/commit/f674395cadf67f1a"><code>f674395cadf67f1a</code></a></td>
 <td><strong>expected to differ</strong></td>
 </tr>
 </tbody>
@@ -1531,18 +1531,18 @@ dated <strong>2026-09-13</strong> in its own docstring. The consumer's import wa
 updated. <strong>Byte-identical on <code>origin/main</code></strong>, so this is pre-existing, not
 branch damage.</p>
 <p>And it is invisible to every staleness path: <code>snappy_cusp_seeding.py</code>'s
-<code>scriptHash</code> is <code>f4733c216049</code>, its witness records <code>f4733c216049</code> — <strong>IN
+<code>scriptHash</code> is <a href="https://github.com/litlfred/qou/commit/f4733c216049"><code>f4733c216049</code></a>, its witness records <a href="https://github.com/litlfred/qou/commit/f4733c216049"><code>f4733c216049</code></a> — <strong>IN
 SYNC</strong> — <code>computedAt 2026-08-28</code>, three weeks before the rename. A witness
 claiming currency with a producer that cannot be imported.</p>
 <p><strong>So item 1 of this bean has a second blocker its text does not name</strong>, and the
-first one is no longer the obstacle. Tracked as <strong><code>qou-2cz1</code></strong>, with a calibrated
+first one is no longer the obstacle. Tracked as <strong><a href="../qou-2cz1/"><code>qou-2cz1</code></a></strong>, with a calibrated
 AST audit (<a href="computations/audits/local_import_resolution_audit.py"><code>computations/audits/local_import_resolution_audit.py</code></a>)
 that finds this class corpus-wide: <strong>4 unresolved bindings of 5935 checked</strong>, of
 which three have <strong>no mechanical replacement</strong> (<code>_dense_mul</code> has no candidate of
 any name), so no fix is proposed here.</p>
 <h3>Still blocked, and still nothing edited in <code>computations/</code></h3>
 <p>The docstring correction for <code>snappy_cusp_seeding.py</code> would drift its
-<code>scriptHash</code> and its witness cannot be regenerated until <code>qou-2cz1</code> is decided.
+<code>scriptHash</code> and its witness cannot be regenerated until <a href="../qou-2cz1/"><code>qou-2cz1</code></a> is decided.
 <code>q_pochhammer_seed.py</code>'s docstring half is now unblocked and could land alone —
 but the two blocks name the same two dead labels, and splitting them leaves half
 the finding wrong in the tree. Left as one unit.</p>
@@ -1556,7 +1556,7 @@ files, <code>denominator-zeros-as-sw-critical-points</code> <strong>0</strong>,
 population is unmeasured."</em> It is now measured, and the sample understated it
 <strong>by 8×</strong>.</p>
 <p><a href="../../computations/audits/docstring_label_carrier_audit.py"><code>computations/audits/docstring_label_carrier_audit.py</code></a>,
-run on <code>main</code> <code>2ab87236c9</code>:</p>
+run on <code>main</code> <a href="https://github.com/litlfred/qou/commit/2ab87236c9"><code>2ab87236c9</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1590,7 +1590,7 @@ run on <code>main</code> <code>2ab87236c9</code>:</p>
  6  prop:mass-formula-iterative-lp-dual
 </code></pre>
 <p><code>prop:li2q-phiq-bar-symmetrization</code> is cited by nine files including
-<code>computations/_li_2_q_util.py</code>, which the mass-formula banner in AGENTS.md
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/_li_2_q_util.py"><code>computations/_li_2_q_util.py</code></a>, which the mass-formula banner in AGENTS.md
 names as load-bearing (<code>vol_density_*</code>). So this is not confined to the two
 pole-to-cusp producers this bean was opened about.</p>
 <p><strong>The regex's character class IS the blind spot, and that is what the
@@ -1606,7 +1606,7 @@ self-certifies its calibration cannot discover its own blind spot.</p>
 <p>The audit <strong>skips its own file</strong>: its calibration note quotes the truncated
 fragment as documentation, and once the file sat under <code>computations/</code> the
 selftest failed on a clean tree.</p>
-<p><strong>Wired ADVISORY</strong> into <code>scripts/precision-gates.sh</code>, with the flip-to-blocking
+<p><strong>Wired ADVISORY</strong> into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a>, with the flip-to-blocking
 condition stated inline: it flips when the dead count reaches 0. It is not
 blocking now because most of the 25 name blocks in the removed
 <code>descartes-universe/</code> chapter, and whether each becomes a restored carrier, a
@@ -1642,8 +1642,8 @@ drainable — and it is reversible, where restoring a carrier is not.</p>
 <h2>2026-10-10 — the gate is BLOCKING, as a draining ratchet at 26 (owner ruling "c1")</h2>
 <p>Owner, relayed: the label gate <em>"blocks only when the count INCREASES, not at
 0. Also pin its cwd to the repo root: run from <code>computations/</code> it reports 399
-instead of 25."</em> Both halves landed — <code>d16a0362f1</code> (cwd) and <code>66fab2f5de</code>
-(ratchet + flip), PR #7586.</p>
+instead of 25."</em> Both halves landed — <a href="https://github.com/litlfred/qou/commit/d16a0362f1"><code>d16a0362f1</code></a> (cwd) and <a href="https://github.com/litlfred/qou/commit/66fab2f5de"><code>66fab2f5de</code></a>
+(ratchet + flip), <a href="https://github.com/litlfred/qou/pull/7586">PR #7586</a>.</p>
 <h3>Zero is unreachable, and a FIX is what proved it</h3>
 <p>This bean's own §"The decision this leaves with the owner" says the scope-them
 option <em>"makes the gate flippable to blocking"</em>, with 0 as the implied trigger.
@@ -1676,24 +1676,24 @@ asserts <code>folio/</code> is in the tracked set with >= 1000 entries, so the p
 be lost quietly.</p>
 <h3>Four citations redirected (A1), count unchanged at 26</h3>
 <p><code>conj:pl-jsj-mass-integration-equivalence</code> in <code>q_pochhammer_seed.py</code> and
-<code>snappy_cusp_seeding.py</code> -> the <code>f86ea9d7ac</code> removal record;
-<code>probes/lr_hecke_character_probe.py</code> -> the parent
+<code>snappy_cusp_seeding.py</code> -> the <a href="https://github.com/litlfred/qou/commit/f86ea9d7ac"><code>f86ea9d7ac</code></a> removal record;
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/lr_hecke_character_probe.py"><code>probes/lr_hecke_character_probe.py</code></a> -> the parent
 <code>prop:hecke-branching-trace-decomposition</code>, verified live (which is why
 distinct labels go 488 -> 489 while dead stays 26). The fourth,
 <code>b_over_a_evaluator.py</code>, was not merely a dead <em>label</em> but a <strong>markdown link to
-a <code>.md</code> file deleted in <code>c703e576b5</code></strong> — a reader following it got a 404.
+a <code>.md</code> file deleted in <a href="https://github.com/litlfred/qou/commit/c703e576b5"><code>c703e576b5</code></a></strong> — a reader following it got a 404.
 Replaced with that commit's own finding, quoted: the formula <em>"is NOT the
 canonical formula. v3 was attacking the wrong target."</em></p>
 <h3>🛑 Correction to my own plan: the import gate reads 3 here, not 0</h3>
 <p>I reported that the companion import gate was ready to flip "now that it reads
 0". <strong>That 0 is a property of a branch.</strong> Same hour, same audit, varying only
 the checkout: <code>claude/qou2cz1-unresolved-imports-2026-10-10</code> reads <strong>0</strong>, this
-branch reads <strong>3</strong>, <code>origin/main</code> reads <strong>3</strong>, and <code>ac520bba3b</code> is <strong>not</strong> an
+branch reads <strong>3</strong>, <code>origin/main</code> reads <strong>3</strong>, and <a href="https://github.com/litlfred/qou/commit/ac520bba3b"><code>ac520bba3b</code></a> is <strong>not</strong> an
 ancestor of main (<code>git merge-base --is-ancestor</code>, not inferred). Flipping would
 have shipped a gate red on arrival — the failure <code>precision-gates.sh</code>'s own
 header says gets a gate muted rather than fixed. It stays advisory, with all
 three counts and the flip condition recorded in place. Same class as the
-<code>qou-wu38</code> cost-figure error: a figure measured in one place, quoted about
+<a href="../qou-wu38/"><code>qou-wu38</code></a> cost-figure error: a figure measured in one place, quoted about
 another.</p>
 <p><strong>The bean stays <code>todo</code>.</strong> Items 1 and 2 are untouched, item 2 still turns on
 the open <code>A_ω → S</code> identification, and the per-label disposition of the 26 is
@@ -1803,16 +1803,16 @@ fix re-created the very false positive it was fixing, one level down.</p>
 (489 labels / 862 files, 26 dead / 58 citations), disposed of, and gated at
 zero. <strong>The bean stays <code>todo</code></strong> — items 1 and 2 are untouched, and item 2 turns
 on the <code>A_ω → S</code> identification, which is an open conjecture.</p>
-<h2>Round 56 Implementation Progress (PR #8283)</h2>
+<h2>Round 56 Implementation Progress (<a href="https://github.com/litlfred/qou/pull/8283">PR #8283</a>)</h2>
 <ul>
 <li><strong>Status:</strong> <code>in-progress</code> (per no-unilateral-closure policy)</li>
-<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8283">https://github.com/litlfred/qou/pull/8283</a> (head <code>f53a095b5ee34373c44ef4b0b400e85b12af4c1c</code>, Commit 1 <code>0e2f86d58bac8f2f07854f3515aabf15d9779cd3</code>)</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8283">https://github.com/litlfred/qou/pull/8283</a> (head <a href="https://github.com/litlfred/qou/commit/f53a095b5ee34373c44ef4b0b400e85b12af4c1c"><code>f53a095b5ee34373c44ef4b0b400e85b12af4c1c</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/0e2f86d58bac8f2f07854f3515aabf15d9779cd3"><code>0e2f86d58bac8f2f07854f3515aabf15d9779cd3</code></a>)</li>
 <li><strong>Lean 4 Module &#x26; Theorems:</strong> <code>QOU/AlphaEM/MellorMelvinModDeltaAndBws0DegreeFourClosure.lean</code> (<code>pole_to_cusp_carrier_inventory_and_gb_pl_tetrahedron_match</code>)</li>
 <li><strong>80-dps Witness:</strong> <code>computations/probes/round56-mellor-melvin-bws0-stokes-dt-qholonomic.witness.json</code> (<code>scriptHash: d98411981e4d</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8283, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-11: "beans(qou-3kni): item 3 done — surface drained 26 -> 0; bean stays todo"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8283">#8283</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-10-11: "beans(<a href="./">qou-3kni</a>): item 3 done — surface drained 26 -> 0; bean stays todo"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 
 </section>

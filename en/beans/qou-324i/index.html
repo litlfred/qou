@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <code>qou-cdx1</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-22T20:27:28Z">2026-08-22 20:27 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
     </tbody></table>
@@ -1220,8 +1220,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found on <code>qou-1c4y</code> / PR #5464 while re-measuring after #5457 merged (<code>238fc79f6e</code>).
-Sibling territory: bean <code>qou-o922</code>, PR #5477.</p>
+<p>Found on <a href="../qou-1c4y/"><code>qou-1c4y</code></a> / <a href="https://github.com/litlfred/qou/pull/5464">PR #5464</a> while re-measuring after <a href="https://github.com/litlfred/qou/issues/5457">#5457</a> merged (<a href="https://github.com/litlfred/qou/commit/238fc79f6e"><code>238fc79f6e</code></a>).
+Sibling territory: bean <a href="../qou-o922/"><code>qou-o922</code></a>, <a href="https://github.com/litlfred/qou/pull/5477">PR #5477</a>.</p>
 <h2>The test and what it actually measures</h2>
 <p>A producer is dispositioned <code>q0Anchor: independent</code> when its output is
 <strong>byte-identical under <code>QOU_Q0_ANCHOR=muon</code> vs <code>=proton</code></strong>, taken as proof that
@@ -1237,7 +1237,7 @@ override-sensitivity coincides with q₀-independence <strong>only when q₀ arr
 </ol>
 <p>Both produce byte-identical output under either anchor <strong>while being
 hard-pinned to muon.</strong></p>
-<h2>Measured (post-#5457, on main)</h2>
+<h2>Measured (post-<a href="https://github.com/litlfred/qou/issues/5457">#5457</a>, on main)</h2>
 <pre><code>37   witnesses stamped q0Anchor: independent
  9   still carry muon digits in the file
  6   producer has a HARDCODED muon q0 literal
@@ -1245,7 +1245,7 @@ hard-pinned to muon.</strong></p>
  2   neither — value inherited from an upstream input
 </code></pre>
 <p>So <strong>7 of 9 are provably not q₀-independent.</strong> Worked example —
-<code>qbeta/qbeta_c3_rung_structure_analysis.py:74</code>:</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_c3_rung_structure_analysis.py#L74"><code>qbeta/qbeta_c3_rung_structure_analysis.py:74</code></a>:</p>
 <pre><code class="language-python">Q0_MP_PIN = "1.1099785955573347198997632204832250266562084087802"   # muon
 ...
 q0_mp = mp.mpf(Q0_MP_PIN)          # "Numerical check at q_0"
@@ -1272,9 +1272,9 @@ from every subsequent pin audit.</li>
 <h2>Suggested strengthening</h2>
 <p>Make the disposition require BOTH the env-override invariance <strong>and</strong> a source
 check: no q₀-shaped literal (<code>1.10997858</code> / <code>1.10997859</code>), and no direct read of
-the pinning witness. My <code>computations/audits/q0_hardcoded_pin_audit.py</code> already
+the pinning witness. My <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_hardcoded_pin_audit.py"><code>computations/audits/q0_hardcoded_pin_audit.py</code></a> already
 does the literal half (strips comments/docstrings via <code>tokenize</code>), and
-<code>q0_muon_population_partition.py</code> on #5464 does the direct-read half.</p>
+<code>q0_muon_population_partition.py</code> on <a href="https://github.com/litlfred/qou/issues/5464">#5464</a> does the direct-read half.</p>
 <h2>ANSWERED (2026-08-23) — it IS the Markov parameter, measured</h2>
 <p>I recorded above that I would not claim <code>load_q_50dps</code>'s z is <em>the</em> Markov
 parameter without a corpus read or an owner call. Measurement settles it.</p>
@@ -1289,12 +1289,12 @@ the 24 callers that bind the z return, <code>pentagon_reduction_li2q.py</code> c
 <p>So <code>load_q_50dps</code> returns <strong>z_C in the Markov role</strong>, under a canonical-D
 regime, with 24 consumers. The convention-C detector misses it because it is a
 <strong>tuple-element return</strong> — the blind spot this bean records.</p>
-<p>Full diagnosis in <code>qou-rh31</code>. Fix belongs with the convention-D tranche
-(<code>qou-cds1</code>/<code>qou-cds2</code>), not a q₀-pin PR; and some consumers may use the z in a
+<p>Full diagnosis in <a href="../qou-rh31/"><code>qou-rh31</code></a>. Fix belongs with the convention-D tranche
+(<a href="../qou-cds1/"><code>qou-cds1</code></a>/<a href="../qou-cds2/"><code>qou-cds2</code></a>), not a q₀-pin PR; and some consumers may use the z in a
 pair-weight role (<code>compute_t2_t3_from_vols</code>: <code>T3 = z²·Σ_{i&#x3C;j}</code>) rather than the
 Markov role, so a per-consumer read is still required before changing it.</p>
 <h2>🛑 CORRECTION + the real cause (2026-08-23): it is <code>mpf(1)</code>, not the tuple return</h2>
-<p>I wrote above — and told #5514 — that the convention-C detector misses
+<p>I wrote above — and told <a href="https://github.com/litlfred/qou/issues/5514">#5514</a> — that the convention-C detector misses
 <code>load_q_50dps</code> <strong>because it is a tuple-element return</strong>. That is <strong>wrong</strong>.
 The site is an ordinary assignment (<code>z = mpf(1)/...</code>), and the scan already
 covers assignments named <code>z</code>. Retracted.</p>
@@ -1324,7 +1324,7 @@ exactly — and the <code>DELIB</code> rows are correctly excluded as labelled c
 stay: <em>"treat the remaining C surface as UNMEASURED rather than clear."</em> A
 clean detector run was never evidence the surface was clear, and this is the
 fourth spelling found by a detector written to catch the previous blind spot.</p>
-<h2>ADJUDICATED 2026-08-28 — PR #5895, on main at cdbdc84af1</h2>
+<h2>ADJUDICATED 2026-08-28 — <a href="https://github.com/litlfred/qou/pull/5895">PR #5895</a>, on main at cdbdc84af1</h2>
 <p>This bean's thesis is CONFIRMED, on a live file, and its numbers have moved.</p>
 <p><strong>The worked confirmation.</strong> <code>probes/lambda_scale_substrate_probe</code> reads
 <code>q-pinning-50-digit.witness.json</code> DIRECTLY. Re-running the flip experiment its
@@ -1343,7 +1343,7 @@ changed nothing when I measured. The live count is 2 flip-blind
 pin-witness) after carving out auditor-marked producers.</p>
 <p><strong>A THIRD defeater, which this bean did not have.</strong> A q0-bearing name imported
 from a PEER PRODUCER. The override resolves in the peer, at the peer's layer.
-This is the inheritance path <code>qou-1c4y</code> records as "an unaudited inheritance
+This is the inheritance path <a href="../qou-1c4y/"><code>qou-1c4y</code></a> records as "an unaudited inheritance
 path ... worth its own pass; not attempted here" -- it is now audited.</p>
 <p><strong>AND ITS FALSE POSITIVE, which is the reason the guard exists.</strong>
 <code>hoefsmit_symbolic.Q</code> is <code>sp.symbols('q', positive=True)</code>. A peer-import scan
@@ -1358,11 +1358,11 @@ names which defeater applies (the repair differs for each), and flags the case
 where the witness's own reason CITES the flip while being blind to it.</p>
 <p>Scope note: the source check is now available but is NOT yet a required half of
 the disposition anywhere, because nothing invokes <code>q0_independence_checker</code> at
-all -- <code>scripts/staleness-gates.sh</code> runs <code>anchor_flip_straddle_audit</code>, not this.
+all -- <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/staleness-gates.sh"><code>scripts/staleness-gates.sh</code></a> runs <code>anchor_flip_straddle_audit</code>, not this.
 Wiring it is the remaining work on this bean.</p>
 <hr>
 <h2>RE-MEASURED 2026-08-28 — narrowed, NOT closed</h2>
-<p>Detector half is <strong>done</strong> (<code>_is_unit_numerator</code> on main, PR #5494). The <strong>primary</strong>
+<p>Detector half is <strong>done</strong> (<code>_is_unit_numerator</code> on main, <a href="https://github.com/litlfred/qou/pull/5494">PR #5494</a>). The <strong>primary</strong>
 claim — that <code>independent</code> tests <em>override-sensitivity</em> rather than
 q₀-independence — is <strong>still live</strong>:</p>
 <pre><code>witnesses stamped independent : 53   (was 37 on 2026-08-23)
@@ -1379,13 +1379,13 @@ hand; that is the lesson this arc kept re-learning.</p>
 literal, no direct pinning-witness read). Both halves exist as scripts —
 <code>q0_hardcoded_pin_audit.py</code> and <code>q0_muon_population_partition.py</code>.</p>
 <h2>Re-measured 2026-09-06 — and the excursion turned up something bigger than the bean</h2>
-<p>Found by <code>scripts/bean-staleness-triage.py</code> (6th of 284 artifact beans).</p>
+<p>Found by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-staleness-triage.py"><code>scripts/bean-staleness-triage.py</code></a> (6th of 284 artifact beans).</p>
 <h3>The bean's own numbers, re-measured</h3>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>bean (post-#5457)</th>
+<th>bean (post-<a href="https://github.com/litlfred/qou/issues/5457">#5457</a>)</th>
 <th>measured 2026-09-06</th>
 </tr>
 </thead>
@@ -1419,7 +1419,7 @@ separate <em>pinned to muon</em> from <em>reporting about muon pins</em>.</p>
 witness mentions it for another reason. So the "hardcoded muon literal" class
 is down to <strong>one</strong> site.</p>
 <h3>That one site is a deliberate sample point, not a pin</h3>
-<p><code>computations/markov/markov_identity_symbolic_probe.py:204</code> evaluates a
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_identity_symbolic_probe.py#L204"><code>computations/markov/markov_identity_symbolic_probe.py:204</code></a> evaluates a
 <strong>symbolic residual</strong> at five points — <code>proton_q0</code>, <code>muon_q0</code>, <code>1.3</code>, <code>0.7</code>,
 <code>2</code> — to check it is identically zero. Two of the five are not anchors at all.
 So <code>independent</code> is the <strong>correct</strong> disposition here and this is not a false
@@ -1486,39 +1486,39 @@ recorded numbers does not land undiagnosed. Whoever picks this up needs to
 identify which upstream changed — note the run costs ~9 min (the deuteron
 bridge alone is 520 s).</p>
 <h2>a3-magnitude drained (2026-09-05, session fervent-noether) — a PROTON-pinned false-<code>independent</code> this bean's muon-digit scan could not see</h2>
-<p>While fixing qou-v6wz (the qbeta-ck-basis-constrained-pslq false-<code>independent</code>), I re-scanned for the same audit-escape class. Found <code>a3_magnitude_berezinian_crossterm_probe</code> stamped <code>q0Anchor: independent</code> (boilerplate reason 'no q0-dependent field') with the exact fvk-selection/qou-zk51 comment '# no q0 in this producer's cone; stamp provenance only.' + <code>q0_anchor=False</code>.</p>
+<p>While fixing <a href="../qou-v6wz/">qou-v6wz</a> (the qbeta-ck-basis-constrained-pslq false-<code>independent</code>), I re-scanned for the same audit-escape class. Found <code>a3_magnitude_berezinian_crossterm_probe</code> stamped <code>q0Anchor: independent</code> (boilerplate reason 'no q0-dependent field') with the exact fvk-selection/<a href="../qou-zk51/">qou-zk51</a> comment '# no q0 in this producer's cone; stamp provenance only.' + <code>q0_anchor=False</code>.</p>
 <p>CONFIRMED genuine by the anchor-diff (QOU_Q0_ANCHOR=muon vs =proton): 24 substantive fields move — inputs.q0/h/hbar_q and every results.natural_readings_scatter[*].correction/rho/abs_err_vs_rstar — at the ~1e-8 mu-p-tension level. It reads the anchor via Q_50_DIGIT_STR (env-sensitive through q_parameter), so the flip-test IS valid here (defeaters #1/#2 don't apply) and the movement proves override-sensitivity + q0-dependence.</p>
 <p>WHY THIS BEAN'S SCAN MISSED IT: its still-carrying-muon-digits filter keyed on MUON literals. a3-magnitude is PROTON-pinned (stem not in ideal_muon => Q_50_DIGIT_STR resolves to proton), so it carries PROTON digits and escaped the muon-digit sweep — a genuine sub-case of the false-<code>independent</code> class this bean owns: proton-pinned false-independents, not just muon ones.</p>
-<p>FIX (rides on PR #6824 with qou-v6wz): q0_anchor=False -> q0_anchor=None (resolve). It reads ONE pin (proton default), so <code>proton</code> is correct (NOT <code>comparison</code> — unlike fvk-selection which reads both). Now stamps q0Anchor:proton + q0Value; q0_anchor_consistency_audit does NOT flag it as a flip; witness numbers byte-identical (default was already proton). Stale comment corrected.</p>
+<p>FIX (rides on <a href="https://github.com/litlfred/qou/pull/6824">PR #6824</a> with <a href="../qou-v6wz/">qou-v6wz</a>): q0_anchor=False -> q0_anchor=None (resolve). It reads ONE pin (proton default), so <code>proton</code> is correct (NOT <code>comparison</code> — unlike fvk-selection which reads both). Now stamps q0Anchor:proton + q0Value; q0_anchor_consistency_audit does NOT flag it as a flip; witness numbers byte-identical (default was already proton). Stale comment corrected.</p>
 <p>SEPARATE, NOT FIXED: a3-magnitude computes in float64 (Q0 = float(Q_50_DIGIT_STR), all scatter values ~16-digit) — a NO-FLOAT64 concern needing an mpmath refactor, out of scope for a stamp fix. Its q0-dependence at ~1e-8 is above the float64 floor so the anchor-diff is real, not noise. Worth its own bean.</p>
 <p>STILL SUSPECT, unmeasurable here: <code>toffoli-lp-stability</code> — same boilerplate-independent + carries q0 in a scan[9].q + constants.q0_physical, but its producer exits non-zero (both pins) in this container, so I could not anchor-diff it. Needs a run in a working env before verdict.</p>
 <h2>toffoli-lp-stability drained (2026-09-07, session fervent-noether) — the suspect from the a3-magnitude pass, CONFIRMED</h2>
 <p>The 'STILL SUSPECT, unmeasurable here' item from the a3-magnitude section is resolved. toffoli-lp-stability's producer needs numpy (via pyhecke.gram), absent in the prior container; installed it and ran the anchor-diff.</p>
-<p>CONFIRMED genuine (QOU_Q0_ANCHOR=muon vs =proton): 49 substantive fields move — constants.q0_physical and the entire gram_matrix_at_q0 — at the ~1e-8 mu-p level. Stamped q0Anchor:independent (boilerplate reason) with the same copy-paste '# no q0 in this producer's cone' comment + q0_anchor=False. Third instance of the false-<code>independent</code> class (after qbeta-ck-basis-constrained-pslq / qou-v6wz and a3-magnitude).</p>
-<p>DISTINCT AXIS from qou-3j5m. Commit 9ea4f724d4 (qou-3j5m, 2026-08-30) migrated toffoli's convention C->D straddle (gram/toffoli_diagonal/q_and_amplitude) and found 'the stability claim does not survive'. It did NOT touch the q0-anchor stamp — orthogonal. My fix is the stamp only; the C->D migration is theirs and untouched.</p>
+<p>CONFIRMED genuine (QOU_Q0_ANCHOR=muon vs =proton): 49 substantive fields move — constants.q0_physical and the entire gram_matrix_at_q0 — at the ~1e-8 mu-p level. Stamped q0Anchor:independent (boilerplate reason) with the same copy-paste '# no q0 in this producer's cone' comment + q0_anchor=False. Third instance of the false-<code>independent</code> class (after qbeta-ck-basis-constrained-pslq / <a href="../qou-v6wz/">qou-v6wz</a> and a3-magnitude).</p>
+<p>DISTINCT AXIS from <a href="../qou-3j5m/">qou-3j5m</a>. Commit 9ea4f724d4 (<a href="../qou-3j5m/">qou-3j5m</a>, 2026-08-30) migrated toffoli's convention C->D straddle (gram/toffoli_diagonal/q_and_amplitude) and found 'the stability claim does not survive'. It did NOT touch the q0-anchor stamp — orthogonal. My fix is the stamp only; the C->D migration is theirs and untouched.</p>
 <p>FIX: q0_anchor=False -> q0_anchor=None (resolve). Reads ONE pin (Q_50_DIGIT_STR -> proton default), so <code>proton</code> is correct (not <code>comparison</code>). Now stamps q0Anchor:proton + q0Value; q0_anchor_consistency_audit does NOT flag it; gram numbers byte-identical (default was already proton, only the producer's own timestamp/git_sha bumped). Stale comment corrected.</p>
 <p>RUNNING TALLY of the false-<code>independent</code> drain from this session: qbeta-ck-basis-constrained-pslq (ambiguous, reads both), a3-magnitude (proton), toffoli-lp-stability (proton). All three were the identical copy-paste stamp block.</p>
 <h2>Tractable 'visible-q0-value' set exhausted; the rest is this bean's detector territory (2026-09-07, session fervent-noether)</h2>
 <p>After draining qbeta-ck-basis-constrained-pslq / a3-magnitude / toffoli-lp-stability, the set of witnesses stamped q0Anchor:independent AND carrying a visible q0 fingerprint is down to 10, and 9 are known-FP-or-tracked:</p>
 <ul>
 <li>5 AUDITS whose subject IS q0 literals (fitted-labelled-canonical, hardcoded-q0-literal-families, undeclared-muon-pin-flip-risk, q0-value-drift-audit, witness-float64-padding-audit) — legitimately independent.</li>
-<li>2 qbeta (habiro-f-from-shape-collapse, rung1-div25) — qou-o922 PROVED-independent.</li>
+<li>2 qbeta (habiro-f-from-shape-collapse, rung1-div25) — <a href="../qou-o922/">qou-o922</a> PROVED-independent.</li>
 <li>markov-identity-symbolic — resolved by the 2026-09-06 sibling pass above (symbolic residual at 5 sample points; independent is correct; only the retired-pin LABEL was fixed).</li>
 <li>substrate/knot-volumes — hyperbolic volumes, q0-independent geometry; carries q0 for context.</li>
 </ul>
 <p>The 10th, deltalambda/s5so3-geometric-wlambda-a4-helium (NEW, landed in the interim 1289 commits), is INDETERMINATE by anchor-diff and is THIS BEAN'S detector territory, not a bounded fix: boilerplate reason + parameters.q0 = the PROTON value, but the anchor-diff shows 0 substantive fields move — AND even parameters.q0 does not change muon vs proton, so the QOU_Q0_ANCHOR override does NOT reach its q0 (a hardcoded literal or an import path). That is exactly defeater #1/#2: a byte-identical flip does NOT prove independence when the override is not in the path. Needs q0_independence_checker --flip-validity (which names the defeater), not an anchor-diff. Handed here.</p>
-<p>CHEAP PRE-FILTER for the systematic sweep: all 3 genuine drains carried the identical copy-paste stamp block — the comment '# no q0 in this producer's cone; stamp provenance only.' + q0_anchor=False. That signature spans 372 producers (grep), MOST legitimately independent (the q0_anchor=False branch exists for the ~196/287 that never reach q0, qou-iph3). It is not a defect list — but it is a cheap first sieve: intersect it with 'producer actually reads q0 / witness carries a load-bearing q0 field' before spending an anchor-diff. The mechanical 372-producer sweep is this bean's single-owner drain; not overlapping it.</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<p>CHEAP PRE-FILTER for the systematic sweep: all 3 genuine drains carried the identical copy-paste stamp block — the comment '# no q0 in this producer's cone; stamp provenance only.' + q0_anchor=False. That signature spans 372 producers (grep), MOST legitimately independent (the q0_anchor=False branch exists for the ~196/287 that never reach q0, <a href="../qou-iph3/">qou-iph3</a>). It is not a defect list — but it is a cheap first sieve: intersect it with 'producer actually reads q0 / witness carries a load-bearing q0 field' before spending an anchor-diff. The mechanical 372-producer sweep is this bean's single-owner drain; not overlapping it.</p>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <code>qou-am5t</code>)</h2>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>Same: the <code>independent</code> q0 disposition classifier is pin-axis. Keep open, re-
 home.</p>
 <p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
-<h2>RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean <code>qou-am5t</code>)</h2>
+<h2>RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
 <p>The 2026-10-10 verdict above says <strong>REPARENT</strong>, on the reasoning that this is the
 q0/colour axis rather than the convention axis and therefore the wrong milestone.
-<strong>That reasoning is wrong, and <code>qou-cdx1</code>'s own title says so</strong>:</p>
+<strong>That reasoning is wrong, and <a href="../qou-cdx1/"><code>qou-cdx1</code></a>'s own title says so</strong>:</p>
 <blockquote>
 <p><code>MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</code></p>
 </blockquote>
@@ -1529,21 +1529,21 @@ q0-pin bean (R2) or a colour-weight bean (R3) sits under it by design.</p>
 <p>My §9 paragraph calling the shared milestone an artefact of the two rulings
 "landing in the same message" had it backwards: they share a milestone because
 the milestone was scoped to cover all three, deliberately.</p>
-<p><strong>This bean stays under <code>qou-cdx1</code>. It is not re-parented, and the REPARENT
+<p><strong>This bean stays under <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. It is not re-parented, and the REPARENT
 verdict above is withdrawn.</strong> Everything else in that verdict — that it is live
 and worth doing — stands.</p>
 <p>Third correction of this session, and the same class each time: a claim about a
 bean made without reading that bean's own primary text closely enough. The first
-was <code>qou-m7py</code> (called satisfied off one grepped line), the second was the
+was <a href="../qou-m7py/"><code>qou-m7py</code></a> (called satisfied off one grepped line), the second was the
 66-unscoped paper classifier.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8269)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8269">PR #8269</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code>), PR: <code>litlfred/qou#8269</code></li>
+<li>Branch: <code>qou-10v9-07ts-324i-49vn-4pdh-5mxd</code> (<a href="https://github.com/litlfred/qou/commit/7a961cf268c0cf36c3f70fd39f92645c16c9a30a"><code>7a961cf268c0cf36c3f70fd39f92645c16c9a30a</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8269"><code>litlfred/qou#8269</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/ChiRustNondeterminismOverrideBlindnessChiCacheStalenessQmpDigitCapAndMagnusFarCommutativity.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/chi_rust_nondeterminism_override_blindness_chi_cache_staleness_qmp_digit_cap_and_magnus_far_commutativity_probe.py</code> -> <code>computations/probes/chi-rust-nondeterminism-override-blindness-chi-cache-staleness-qmp-digit-cap-and-magnus-far-commutativity.witness.json</code> (<code>allPassed: true</code>, <code>scriptCommitSha: e7b85e53d7a8855337daf870617a2e9a6b0acc11</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8269, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8269">#8269</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-08-29: "beans: close v90i / dkm2 / rh31, re-measure 324i — each verified on main, not assumed"). The work may be partly or fully done. Read the bean before you close it.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <code>qou-s028</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-s028/">Stability: Swarm &amp; Merge-Manager Continuity Handover</a> <a href="../qou-s028/"><code>qou-s028</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-24T21:01:22Z">2026-11-24 21:01 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:30:00Z">2026-12-03 13:30 UTC</time></td></tr>
     </tbody></table>
@@ -1230,9 +1230,9 @@ details.bb-more > .bb-log-list {
 <h2>2026-12-03 — closed: both halves landed (Stability migration sweep)</h2>
 <p>Session: <a href="https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw">https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw</a></p>
 <ul>
-<li>(1) q0 width artifact: on origin/main, <code>computations/substrate/witness_constant_staleness.py:101-136</code> holds the one-ulp / live-ulp tolerance (PR #9401, merged).</li>
-<li>(2) Witness-less dependency rule: on origin/main, <code>computations/run_pipeline.py:289-367</code> (<code>_module_last_commit</code>, the computedAt comparison) implements the owner ruling of 2026-11-25 'Change it' (PR #9404, merged; owner-rulings.md row 221).</li>
-<li>The leftover choice for the remaining 457 <code>_path_bridge</code> flags (A leave / B accepted-change list / C call-graph narrowing) was framed on #9404 with A as the default and the recommendation. Nobody has ruled, so A is in force and needs no work. Reopen only if the owner picks B or C.</li>
+<li>(1) q0 width artifact: on origin/main, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/substrate/witness_constant_staleness.py#L101"><code>computations/substrate/witness_constant_staleness.py:101-136</code></a> holds the one-ulp / live-ulp tolerance (<a href="https://github.com/litlfred/qou/pull/9401">PR #9401</a>, merged).</li>
+<li>(2) Witness-less dependency rule: on origin/main, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/run_pipeline.py#L289"><code>computations/run_pipeline.py:289-367</code></a> (<code>_module_last_commit</code>, the computedAt comparison) implements the owner ruling of 2026-11-25 'Change it' (<a href="https://github.com/litlfred/qou/pull/9404">PR #9404</a>, merged; owner-rulings.md row 221).</li>
+<li>The leftover choice for the remaining 457 <code>_path_bridge</code> flags (A leave / B accepted-change list / C call-graph narrowing) was framed on <a href="https://github.com/litlfred/qou/issues/9404">#9404</a> with A as the default and the recommendation. Nobody has ruled, so A is in force and needs no work. Reopen only if the owner picks B or C.</li>
 </ul>
 
 

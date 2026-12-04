@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <code>qou-10v9</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-19T21:29:48Z">2026-08-19 21:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T16:29:02Z">2026-11-24 16:29 UTC</time></td></tr>
     </tbody></table>
@@ -1220,10 +1220,10 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while regenerating the qou-mass vendor mirror (<code>qou-wpp2</code>): the mirrored
+<p>Found while regenerating the <a href="../qou-mass/">qou-mass</a> vendor mirror (<a href="../qou-wpp2/"><code>qou-wpp2</code></a>): the mirrored
 witness moved 99 lines, which sent me to compare it against its siblings.</p>
 <h2>The published claim</h2>
-<p><code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md:3</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md#L3"><code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md:3</code></a></p>
 <p>"three independent production paths to the Markov trace tr_M(B_K) at q = q_0
 <strong>agree to machine epsilon</strong> across the proton, neutron, deuteron, tritium,
 and 3He."</p>
@@ -1264,7 +1264,7 @@ into a sign-0 averaged term plus an identity term"</p>
 audit flagged as a <strong>convention hybrid</strong> (<code>borromean_binding_recompute.py:98</code> --
 "its own docstring DECLARES convention D ... Binding = tau(D) x bonds(C)").</p>
 <p>Neither witness records a <code>pn_convention</code> parameter at all, so nothing downstream
-can tell which frame it is reading. That is the lesson of <code>45789ddfa0</code>
+can tell which frame it is reading. That is the lesson of <a href="https://github.com/litlfred/qou/commit/45789ddfa0"><code>45789ddfa0</code></a>
 (<code>convention_fingerprint</code>) unlearned one directory over.</p>
 <h2>What I did NOT establish -- do not read past this</h2>
 <ol>
@@ -1279,11 +1279,11 @@ their 7.8e-8 / 6.9e-8 disagreement cannot be the colour weighting. Unexplained.<
 green, that is a detector-blindness instance and belongs in the taxonomy.</li>
 </ol>
 <h2>Where it belongs</h2>
-<p><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code> row 8 -- <em>"each entry
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> row 8 -- <em>"each entry
 independently (R9) / entries disagreeing with each other"</em> -- names
 <code>pyhecke.gram</code> as its example. This is a second instance of that class, in the
 production mass table, and it reaches a published sentence.</p>
-<p>Related: <code>qou-cds4</code> (S4, p/n convention) owns the convention question but is
+<p>Related: <a href="../qou-cds4/"><code>qou-cds4</code></a> (S4, p/n convention) owns the convention question but is
 scoped to <code>pn_convention</code> <strong>assignment sites</strong>; this producer has none, so S4's
 grep does not see it.</p>
 <h2>Next step</h2>
@@ -1292,7 +1292,7 @@ grep does not see it.</p>
 block -- but <strong>not</strong> by relaxing the claim to fit the numbers. Whichever way it
 lands, both witnesses must start recording their <code>pn_convention</code>.</p>
 <h2>RESOLVED 2026-08-21 — the mechanism is a tolerance straddle, and the third path never ran</h2>
-<p>Chasing <code>binding_canonical.py</code> (the file <code>qou-cds4</code> says to read first) landed on
+<p>Chasing <code>binding_canonical.py</code> (the file <a href="../qou-cds4/"><code>qou-cds4</code></a> says to read first) landed on
 the root of this bean's finding. Recording the whole chain, including the two
 places my own draft was wrong.</p>
 <h3>The dispatch function exists TWICE, with tolerances 1000x apart</h3>
@@ -1318,7 +1318,7 @@ word builder — yields 23 crossings dispatching as
 <code>{0: 11, -h/2: 4, -h: 7, FALLTHROUGH: 1}</code>. Exactly one weighted bond, the arc's
 signature.</p>
 <p>This is the <code>else:</code>-swallows-the-new-ctype shape again — the third instance after
-<code>spectral_coordinates_all_atoms</code>' <code>else: M = np.eye(2)</code> (#5029) and the
+<code>spectral_coordinates_all_atoms</code>' <code>else: M = np.eye(2)</code> (<a href="https://github.com/litlfred/qou/issues/5029">#5029</a>) and the
 <code>per_irrep_pole_atom</code> cemetery logic. Here it is worse, because the swallow is a
 <em>tolerance</em>, so no <code>else</code> branch is even visibly involved.</p>
 <h3>Measured: the four production paths, deuteron</h3>
@@ -1405,12 +1405,12 @@ now returns the leading term alone.</p>
 — the module's own headline export — sat 7.92e-08 from the bridge for the same
 reason, and now does not.</p>
 <h3>Why nothing caught either: three failure modes, all in one witness</h3>
-<p><code>computations/tr-m-algebraic-q.witness.json</code>, on main since 2026-08-09:</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/tr-m-algebraic-q.witness.json"><code>computations/tr-m-algebraic-q.witness.json</code></a>, on main since 2026-08-09:</p>
 <ol>
 <li><strong><code>allPassed: false</code>, committed and unread.</strong> Its
 <code>symbolic_delta_matches_li2q</code> assertion recorded <code>computed=1.338e-06</code>
 against <code>tol=1e-12</code>, <code>passed=false</code> — naming cause 2 exactly, twelve days
-before I rediscovered it by hand. Spun out as <strong><code>qou-ad4t</code></strong>: 108 of 2681
+before I rediscovered it by hand. Spun out as <strong><a href="../qou-ad4t/"><code>qou-ad4t</code></a></strong>: 108 of 2681
 witnesses on main carry <code>allPassed: false</code>.</li>
 <li><strong>A tolerance sized to fit the bug.</strong> The sibling assertion
 <code>algebraic_q0_matches_transfer</code> <strong>passed</strong> at <code>6.88e-08</code> against <code>tol=1e-07</code>,
@@ -1433,7 +1433,7 @@ rather than downgraded — the container had mpmath 1.3.0 against the witness's
 numbers are byte-identical under both, checked before trusting either) and
 regenerated so provenance reads 1.4.1.</p>
 <p><code>precision-gates.sh --changed</code>: all blocking gates green. Vendor sync in sync
-(42 modules). qou-mass 20 passed, qou-substrate 65 passed.</p>
+(42 modules). <a href="../qou-mass/">qou-mass</a> 20 passed, qou-substrate 65 passed.</p>
 <p>Pre-existing and NOT introduced here: the 19 raw-float64 fields in
 <code>tr-m-algebraic-q.witness.json</code>. Main's copy has exactly 19 too. Worth a separate
 fix at the producer; not folded into this one.</p>
@@ -1442,20 +1442,20 @@ fix at the producer; not folded into this one.</p>
 and the fixes did not touch: <strong><code>canonical_mass_table_extended.py</code> still emits the
 colour-blind deuteron</strong> (0.575090958682446712), and neither of its two witnesses
 records a <code>pn_convention</code>. That producer computes via <code>Σ y_λ·χ^λ</code>, not through
-either path fixed here. It belongs to <code>qou-cds4</code> / ruling R3, and picking its
+either path fixed here. It belongs to <a href="../qou-cds4/"><code>qou-cds4</code></a> / ruling R3, and picking its
 frame is that tranche's call.</p>
-<h2>Implementation &#x26; Witness Progress (PR #8253)</h2>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8253">PR #8253</a>)</h2>
 <ul>
-<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code>), PR: <code>litlfred/qou#8253</code></li>
+<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<a href="https://github.com/litlfred/qou/commit/52305a7a1e7f9836f16e0d5d8d454bd72705f9b1"><code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8253"><code>litlfred/qou#8253</code></a></li>
 <li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
 <li>Probe &#x26; witness: <code>computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py</code> -> <code>computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: ece5f27ee4a5</code>, <code>scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68</code>)</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<h2>2026-11-24 — Resolved in PR #9371 (issue #9370)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8253">#8253</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-24 — Resolved in <a href="https://github.com/litlfred/qou/pull/9371">PR #9371</a> (<a href="https://github.com/litlfred/qou/issues/9370">issue #9370</a>)</h2>
 <ul>
 <li>Recorded <code>pn_convention = "bring_color_weighted"</code> and <code>intra_ordering_frame = "borromean"</code> explicitly across <code>atomic-tr-m-mpfr-50dps(-proton).witness.json</code>, <code>canonical-mass-table-extended.witness.json</code>, and <code>low-isotope-mass-table.witness.json</code>.</li>
-<li>Reconciled <code>computations/isotope_record_schema.py</code> (<code>build_knot_operator_catalogue</code> / <code>CANONICAL_INTERFACE_PN</code>) to emit <code>averaged_weighted</code> matching <code>braid_word_canonical</code>, synced <code>qou-mass</code> vendor mirrors (<code>0</code> drift), refreshed <code>low-isotope-mass-table.witness.json</code> (eliminating its stale <code>2.27e-17</code> binary64 residue so all 4 proton-anchored routes agree to <code>1.4e-50 .. 9.8e-49</code> across <code>{p, n, D, T, 3He}</code>), and updated <code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts</code> + <code>.qa.json</code> (<code>0</code> QA findings).</li>
+<li>Reconciled <a href="https://github.com/litlfred/qou/blob/HEAD/computations/isotope_record_schema.py"><code>computations/isotope_record_schema.py</code></a> (<code>build_knot_operator_catalogue</code> / <code>CANONICAL_INTERFACE_PN</code>) to emit <code>averaged_weighted</code> matching <code>braid_word_canonical</code>, synced <a href="../qou-mass/"><code>qou-mass</code></a> vendor mirrors (<code>0</code> drift), refreshed <code>low-isotope-mass-table.witness.json</code> (eliminating its stale <code>2.27e-17</code> binary64 residue so all 4 proton-anchored routes agree to <code>1.4e-50 .. 9.8e-49</code> across <code>{p, n, D, T, 3He}</code>), and updated <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts"><code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts</code></a> + <code>.qa.json</code> (<code>0</code> QA findings).</li>
 </ul>
 
 

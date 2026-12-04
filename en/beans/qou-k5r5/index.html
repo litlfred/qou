@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <code>b9cj</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-21T16:10:21Z">2026-08-21 16:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:40:00Z">2026-11-22 21:40 UTC</time></td></tr>
     </tbody></table>
@@ -1264,7 +1264,7 @@ Together: M_1>0 all n. NEITHER paper does THIS covariance -> real work, but
 arxiv-math-0304010 (Kerov CLT, R_k asymptotically indep Gaussian, Var(R_4)=
 3n(n-1)(n-2)=9|C3| matches our exact result); Dolega-Feray arxiv-1402.4615.
 Status: OPEN, roadmap concrete, tools in-corpus. Not laundered.</p>
-<p>EXACT-ARITHMETIC UPDATE (2026-08-21, PR #5428). Recomputed Cov(Sum_h,Sum_c^2)
+<p>EXACT-ARITHMETIC UPDATE (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5428">PR #5428</a>). Recomputed Cov(Sum_h,Sum_c^2)
 in exact Fraction (prior kappa~0.0591 'above sqrt2/24' was a float64
 cancellation artifact):</p>
 <ul>
@@ -1283,7 +1283,7 @@ Lambda* &#x3C;-> R4; Sum_h OUTSIDE Lambda*), needs the IO Gaussian-field kernel
 (Sniady 4.5 bulk term + Fulman finite-n bound), NOT more n. Any analytic kappa
 must reproduce a NON-MONOTONE approach. Still OPEN; not laundered.</li>
 </ul>
-<p>*** LEADING CONSTANT DERIVED (2026-08-21, PR #5428): kappa = 128/(225 pi^2) ***
+<p>*** LEADING CONSTANT DERIVED (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5428">PR #5428</a>): kappa = 128/(225 pi^2) ***
 M_1 ~ kappa n^{5/2}, kappa = 128/(225 pi^2) = 0.0576404955832 > 0. DERIVED, not
 fitted (exact data is at 0.0591; the Omega-integral gives 0.05764).</p>
 <p>Chain: (1) EXACT identity Sum_h = Sum_u D(u)^2 + Sum|c| (n&#x3C;=14, D=diagonal
@@ -1303,7 +1303,7 @@ REMAINING for M_1>0 all-n: Fulman (arxiv-math-0305423) finite-n bound on the
 +/- n^{5/2} cancellation. kappa>0 = asymptotic positivity; + exact positivity
 n&#x3C;=50; the finite-n bound is the SOLE remaining gap. Not laundered; nothing
 wired; L2 unchanged.</p>
-<p>FULMAN REDUCTION (2026-08-21, PR #5428): M_1>0 all-n reduced to P(n)>N(n).
+<p>FULMAN REDUCTION (2026-08-21, <a href="https://github.com/litlfred/qou/pull/5428">PR #5428</a>): M_1>0 all-n reduced to P(n)>N(n).
 Up-down chain J (arxiv-math-0305423). PROVED exact:</p>
 <ul>
 <li>omega_3=Sum_c^2-C(n,2) is a J-eigenfunction, beta_3=(n-2)/(n+1), 1-beta_3=3/(n+1).</li>
@@ -1320,7 +1320,7 @@ Per-edge for Sum_h itself FAILS (~2-3% discordant from n=6). NOT closed; not lau
 STATUS: kappa>0 DERIVED; all-n reduced to P>N (asymptotic domination proved, finite-n
 open). Next: bound P-N>=0 at finite n (weighted edge inequality / 2nd-moment control).</li>
 </ul>
-<p>N/P SHARPENING (2026-08-22, PR #5452). M_1 = P - N sharpened to N/P &#x3C; 1:</p>
+<p>N/P SHARPENING (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5452">PR #5452</a>). M_1 = P - N sharpened to N/P &#x3C; 1:</p>
 <ul>
 <li>N/P wobbles n&#x3C;=6, then MONOTONE rising (n>=7) toward proved limit
 N_lead/P_lead=0.11213/0.16977=0.6605&#x3C;1 from below; N/P&#x3C;=0.613 exact n&#x3C;=22,
@@ -1335,7 +1335,7 @@ STATUS: M_1>0 &#x3C;=> N/P&#x3C;1; asymptotic N/P->0.6605&#x3C;1 PROVED; exact N
 Uniform N/P&#x3C;1 still OPEN. Next: weighted bound on high-ratio (large d_a-d_r,
 small |c_r|-|c_a|) edges, or prove N/P monotone-below-limit.</li>
 </ul>
-<p>EDGE-RATIO ATTACK (2026-08-22, PR #5452 followup commit). Pushed on uniform N/P&#x3C;1:</p>
+<p>EDGE-RATIO ATTACK (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5452">PR #5452</a> followup commit). Pushed on uniform N/P&#x3C;1:</p>
 <ul>
 <li>N/P = E_omega[ratio_e], omega ~ 2s(r-a)^2(r+a), ratio_e = 2(d_a-d_r+1)/(r-a).</li>
 <li>1-LIPSCHITZ LEMMA (verified all lam n&#x3C;=16, max jump exactly 1, Lean-able):
@@ -1354,21 +1354,21 @@ STATUS: elementary/combinatorial routes to uniform N/P&#x3C;1 exhausted+refuted;
 remaining path is a quantitative 2nd-order Kerov CLT (effective error). Honest
 localisation. M_1>0 exact n&#x3C;=50, kappa>0 derived, all-n reduced+localised. OPEN.</li>
 </ul>
-<p>EFFECTIVE-CLT PROJECT (2026-08-22, PR #5466): plan persisted + sub-result (1) CLOSED.
+<p>EFFECTIVE-CLT PROJECT (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5466">PR #5466</a>): plan persisted + sub-result (1) CLOSED.
 Sub-result (1) outcome (better than planned): the Lambda*-part of Sum_h is
 omega3-orthogonal. Sum_h = p2sharp_sym + T, p2sharp_sym in Lambda* (shifted power
 sum), T = Sum_box(i+j) - n (non-Lambda* co-content). EXACTLY (n&#x3C;=11):
 Cov(p2sharp_sym, omega3) = 0  =>  M_1 = Cov(Sum_h, omega3) = Cov(T, omega3).
 Provable reason: p2sharp_sym is Lambda*-degree 2 (Sigma_2, n^2, n) and
 Cov(Sigma_2,Sigma_3)=0 (= exact Cov(R_3,R_4)=0; omega3=Sigma_3/3). No genus
-correction. Proves PR #5366 antidiagonal reformulation M_1=Cov(Sum(i+j),Sum c^2)
+correction. Proves <a href="https://github.com/litlfred/qou/pull/5366">PR #5366</a> antidiagonal reformulation M_1=Cov(Sum(i+j),Sum c^2)
 EXACT. Effective bound now needs ONLY non-Lambda* T (no Lambda* contamination).
 Sniady genus (arxiv-math-0411647 4.5) does NOT reach T - it only re-derives
 Lambda* x Lambda* covariances (already exact).
 REMAINING (sub-result 2): effective bound Cov(T,omega3) >= kappa n^{5/2} - C n^2,
 T,omega3 both additive box statistics. Fulman 3 exact 2nd-moment / IO field 2nd
 order. Gap OPEN. Workplan: docs/workplans/2026-08-22-M1-effective-CLT-project.md</p>
-<p>SUB-RESULT (2) REFRAMED to ONE-SIDED (2026-08-22, PR #5466). Exact kappa_n vs
+<p>SUB-RESULT (2) REFRAMED to ONE-SIDED (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5466">PR #5466</a>). Exact kappa_n vs
 kappa=128/(225 pi^2): kappa_n &#x3C; kappa for n&#x3C;=12, kappa_n > kappa for EVERY
 13&#x3C;=n&#x3C;=46 (crossing n_0=13). Gap kappa_n-kappa positive, peaks ~0.001556 at n=32,
 declines gently (~0.00147 at n=46), far from recrossing 0. So:
@@ -1382,27 +1382,27 @@ a genuine 2nd-order Kerov-CLT sign computation - substantial standalone analysis
 no slick proof found. (b2): no dip on 13&#x3C;=n&#x3C;N_0 (exact, have to 46).
 STATUS: gap content now = ONE sign of ONE correction term. kappa>0 derived; M_1>0
 exact n&#x3C;=46; Lambda* part proved orthogonal; reduced to one-sided sign. OPEN.</p>
-<p>RETRACTION + EXTEND + SIGN-RECAST (2026-08-22, PR #5466).
+<p>RETRACTION + EXTEND + SIGN-RECAST (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5466">PR #5466</a>).
 RETRACTED sub-result (1): the 'Lambda*-peeling reduction M_1=Cov(T,omega3)' was
 VACUOUS. Exact n&#x3C;=12: p2sharp_sym == 0 IDENTICALLY (transpose-antisym
 p2sharp(lam)=-p2sharp(lam')) and T == Sum_h identically. So Cov(p2sharp_sym,omega3)=0
 is the zero function's covariance, and M_1=Cov(T,omega3) is the definition - NO
-reduction. Caught before merge (PR #5466 open). Genuine residue: co-content
-identity Sum_h=Sum(i+j)-n (=PR #5366 reformulation, an identity). Lambda*-peeling
+reduction. Caught before merge (<a href="https://github.com/litlfred/qou/pull/5466">PR #5466</a> open). Genuine residue: co-content
+identity Sum_h=Sum(i+j)-n (=<a href="https://github.com/litlfred/qou/pull/5366">PR #5366</a> reformulation, an identity). Lambda*-peeling
 gives NOTHING (Sum_h transpose-even <em>|</em> Sigma_2 transpose-odd; M_1=Cov(Sum_h,Sigma_3)
 even x even unchanged).
 UNAFFECTED (stand): kappa=128/(225 pi^2) derivation; one-sided kappa_n>=kappa
 reframing (both about M_1 VALUES).
 EXTEND: kappa_n > kappa verified exactly for ALL 13&#x3C;=n&#x3C;=60 (crossing n_0=13),
 correction +, peak 0.001556 at n=32, 0.001381 at n=60, far from 0.
-SIGN (b1) recast, NOT proved: via real Sum_h=SumD2+Sum|c| (PR #5452),
+SIGN (b1) recast, NOT proved: via real Sum_h=SumD2+Sum|c| (<a href="https://github.com/litlfred/qou/pull/5452">PR #5452</a>),
 kappa_n-kappa=(N-deficit)-(P-deficit); both P_n/n^2.5,N_n/n^2.5 rise from below;
 kappa_n>kappa BECAUSE N (diag-length-spread cov) converges to VKLS limit SLOWER
 than P (|c|-spread cov). So one-sided sign &#x3C;=> 2nd-order RATE comparison 'N lags
 P'. Concrete target; open 2nd-order-CLT statement.
 STATUS: M_1>0 exact n&#x3C;=60; kappa>0 derived; reduced to one-sided kappa_n>=kappa
 &#x3C;=> 'N lags P'. OPEN. (Sub-result 1 was a dead end, honestly retracted.)</p>
-<p>DEFICIT-RATE MECHANISM (2026-08-22, PR #5489, follow-up to merged #5466).
+<p>DEFICIT-RATE MECHANISM (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5489">PR #5489</a>, follow-up to merged <a href="https://github.com/litlfred/qou/issues/5466">#5466</a>).
 Characterizes the one-sided sign: kappa_n-kappa = dN-dP, dP=P_lead-p_n>=0,
 dN=N_lead-nu_n>=0 (both P_n/n^2.5,N_n/n^2.5 -> limits 0.169765,0.112125 from
 below). kappa_n>=kappa &#x3C;=> dN>=dP ('N lags P'). Verified dN>dP for ALL 13&#x3C;=n&#x3C;=42;
@@ -1410,11 +1410,11 @@ dN/dP rises monotonically 0.82(n4)->1.0 at n=13 crossing->1.17(n42).
 HONEST: dN-dP = kappa_n-kappa IDENTICALLY => re-description of the sign, NOT new
 logical content. Genuine proof still needs 2nd-order VKLS deficit coeffs c_P,c_N
 and c_N>c_P - not done. Sign attempt ceiling reached.
-INFRA NOTE: #5466 merged (2b2f0838). Caught a scary-looking working-tree state
+INFRA NOTE: <a href="https://github.com/litlfred/qou/issues/5466">#5466</a> merged (2b2f0838). Caught a scary-looking working-tree state
 (80 phantom 'changes') = stale working tree after the merge agent rebased the
 shared branch out from under the main checkout; git reset --hard HEAD synced it,
 no data lost. Deficit probe put on independent branch to avoid the collision.</p>
-<p>SIGN ATTEMPT -> HONEST WALL (2026-08-22, PR #5489). Tried to prove kappa_n>=kappa
+<p>SIGN ATTEMPT -> HONEST WALL (2026-08-22, <a href="https://github.com/litlfred/qou/pull/5489">PR #5489</a>). Tried to prove kappa_n>=kappa
 (n>=13) by pinning the 2nd-order coefficient. Three diagnostics:</p>
 <ol>
 <li>deficit 'N lags P' = re-description (dN-dP = kappa_n-kappa identically);</li>
@@ -1431,10 +1431,10 @@ FRONTIER (precise): prove kappa_n>=kappa (n>=13) via EDGE-sensitive 2nd-order
 asymptotics (Tracy-Widom corrections), not bulk Kerov CLT. Audit:
 docs/audits/2026-08-22-covariance-kernel-M1-sign-attempt-wall.md.</li>
 </ol>
-<p>CORRECTION + EXTEND (2026-08-23, PR #5506).
+<p>CORRECTION + EXTEND (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5506">PR #5506</a>).
 (1) M_1>0 exact for 60&#x3C;n&#x3C;=67 (kappa_n>kappa all 13&#x3C;=n&#x3C;=67; crossing n_0=13; gap
 declining, no recrossing).
-(2) CORRECTS the #5489 'edge-sensitive' claim. Scaling: edge enters Sum_h via
+(2) CORRECTS the <a href="https://github.com/litlfred/qou/issues/5489">#5489</a> 'edge-sensitive' claim. Scaling: edge enters Sum_h via
 lambda_1^2 (dSum_h<del>n^{2/3} chi) and omega3 via extreme content <del>2sqrt(n)
 (dOmega3</del>4n*n^{1/6} chi=n^{7/6} chi), same chi => Cov_edge</del>n^{11/6}, rel order
 n^{-2/3}. Bulk 2nd-order <del>n^{-1/2}. -2/3&#x3C;-1/2 => EDGE SUBLEADING, correction is
@@ -1444,7 +1444,7 @@ HONEST: kappa_n-kappa>0 exact; 2-term fit a1</del>0.013-0.015>0 BUT 3-term colla
 to <del>0.002 (deeply pre-asymptotic, peak n</del>32). NO specific a1/exponent claimed.
 FRONTIER (corrected): prove bulk n^{-1/2} coeff of kappa_n >=0 (c_N>c_P), bulk not
 edge. Open. Audit: docs/audits/2026-08-23-covariance-kernel-M1-correction-bulk-not-edge.md</p>
-<p>LEAN + HONEST WALK-BACK (2026-08-23, PR #5506).
+<p>LEAN + HONEST WALK-BACK (2026-08-23, <a href="https://github.com/litlfred/qou/pull/5506">PR #5506</a>).
 (1) M_1>0 LEAN-PROVED finite base: m1_pos_of_le_seven (0 &#x3C; scaledCov k Sum_h contentSq,
 3&#x3C;=k&#x3C;=7, decide) in YoungDiagramKernel.lean, verified lean-direct exit 0. Answers
 'M_1>0 symbolic/Lean?': finite cases YES (now formalized), all-n NO (open).
@@ -1457,13 +1457,13 @@ Both prior characterizations were over-claims.
 SOLID: M_1>0 exact n&#x3C;=67; Lean-proved k&#x3C;=7; kappa>0 derived; kappa_n>kappa emp n&#x3C;=67.
 FRONTIER: prove kappa_n>=kappa asymptotically - 2nd-order Plancherel fluctuation of
 UNDETERMINED order (bulk and edge both plausible). Open.</p>
-<p>2026-08-23 (PR #5518, branch claude/m1-lean-base-k8): Lean finite base of M_1>0 extended k&#x3C;=7 -> k&#x3C;=8 (m1_pos_of_le_seven -> m1_pos_of_le_eight; interval_cases k &#x3C;;> decide; whole-file lean-direct EXIT=0). Also fixed a stale over-claim: the merged #5506 docstring still called the kappa_n->kappa sign 'bulk second-order (edge subleading n^-2/3)'; walked back to 'order UNDETERMINED, edge vs bulk unranked' to match the corrected audit. Asymptotic sign kappa_n>=kappa (n>=13) stays OPEN. scope-(a); no fit; L2 unchanged.</p>
-<p>2026-08-23 FRONTIER SHARPENED (PR #5518): the Sniady genus expansion IS applicable to M_1's kappa_n-kappa sign, correcting a scope trap. It was eliminated (route #11, 2026-07-25 A5) only for the DIM-TILT kernel Cov(dim,omega3) because dim notin A. But M_1=Cov(Sigma_h,omega3) has BOTH legs polynomial-on-Young-diagrams (omega3=R4+R2; Sigma_h=1/2(p2+p2')), so the dim-obstruction is absent. Concrete route (NOT executed, no order/sign claimed): genus-0 = IO CLT = kappa*n^5/2 (derived); genus-1 via Sniady math/0411647 sec 4.4 explicit 2nd-order R_k expansion -> order+sign. Blocker: sec 4.4 OCR garbled; needs clean PDF statement composed with the R_k forms of Sigma_h, omega3. Next honest step for the frontier.</p>
+<p>2026-08-23 (<a href="https://github.com/litlfred/qou/pull/5518">PR #5518</a>, branch claude/m1-lean-base-k8): Lean finite base of M_1>0 extended k&#x3C;=7 -> k&#x3C;=8 (m1_pos_of_le_seven -> m1_pos_of_le_eight; interval_cases k &#x3C;;> decide; whole-file lean-direct EXIT=0). Also fixed a stale over-claim: the merged <a href="https://github.com/litlfred/qou/issues/5506">#5506</a> docstring still called the kappa_n->kappa sign 'bulk second-order (edge subleading n^-2/3)'; walked back to 'order UNDETERMINED, edge vs bulk unranked' to match the corrected audit. Asymptotic sign kappa_n>=kappa (n>=13) stays OPEN. scope-(a); no fit; L2 unchanged.</p>
+<p>2026-08-23 FRONTIER SHARPENED (<a href="https://github.com/litlfred/qou/pull/5518">PR #5518</a>): the Sniady genus expansion IS applicable to M_1's kappa_n-kappa sign, correcting a scope trap. It was eliminated (route <a href="https://github.com/litlfred/qou/issues/11">#11</a>, 2026-07-25 A5) only for the DIM-TILT kernel Cov(dim,omega3) because dim notin A. But M_1=Cov(Sigma_h,omega3) has BOTH legs polynomial-on-Young-diagrams (omega3=R4+R2; Sigma_h=1/2(p2+p2')), so the dim-obstruction is absent. Concrete route (NOT executed, no order/sign claimed): genus-0 = IO CLT = kappa*n^5/2 (derived); genus-1 via Sniady math/0411647 sec 4.4 explicit 2nd-order R_k expansion -> order+sign. Blocker: sec 4.4 OCR garbled; needs clean PDF statement composed with the R_k forms of Sigma_h, omega3. Next honest step for the frontier.</p>
 <p>2026-08-23 ENV BLOCKER on the genus-1 execution: the clean Sniady math/0411647 sec 4.4 formula (explicit 2nd-order R_k expansion) is NOT obtainable in this sandbox — arxiv.org firewalled (403 via proxy); local library OCR of sec 4.4 is math-garbled; pypdf+pdfminer both broken (cryptography/_cffi_backend pyo3 panic container-wide); custom zlib extraction won't help (2004 LaTeX PDF stores math in cmsy/cmmi custom font encodings -> glyph codes not Unicode, which is WHY the OCR is garbled). Refused to reconstruct the formula from garbled OCR/memory (confabulation). NEXT SESSION with working egress or a clean secondary source (e.g. Dolega-Sniady 1704.02352, or Ivanov-Olshanski explicit covariance tables) should: (1) get the explicit genus-1 R_k correction, (2) compose with Sigma_h=1/2(p2+p2') and omega3=R4+R2 in free cumulants, (3) read off order+sign of kappa_n-kappa. That is the concrete unblock for the M_1>0 all-n frontier.</p>
-<p>2026-08-28 REVISED WORKPLAN (PR #5882, docs/workplans/2026-08-28-M1-arc-revised-workplan.md). CORRECTION to the 2026-08-23 tail: the 'env-blocker (PDF tooling broken)' append is RETRACTED — pymupdf extracts the in-repo Sniady source cleanly (no arxiv egress needed); Th 4.13/4.14 transcribed; target pinned to Cov(Sigma_h, R4). NEW general-n Lean substrate landed (siblings): PlancherelSnData for all n, secondMomentKernel_eq_zero for all k, RSK_substrate_axiom discharged — but FIRST-MOMENT infra only, no covariance/second-order. Open nub UNCHANGED: sign of the genus-1 second-order correction to Cov(Sigma_h,R4) (=kappa_n-kappa>=0, n>=13). Four tracks: A(primary)=execute genus-1 sign [A2 crux, HIGH risk]; B(cheap parallel)=extend exact kappa_n past n&#x3C;=67 to guide A's order; C(longer Lean)=extend substrate to a covariance/second-moment statement; D(fallback)=Fulman finite-n Stein bound. Recommend A+B parallel, D fallback if A2 walls; honest fallback status = 'asymptotic kappa>0 derived + exact-finite-check n&#x3C;=67'.</p>
-<p>2026-08-28 TRACK A + D CONVERGENT FINDINGS (PR #5882 Track A, #5887 Track D). Two independent routes to the asymptotic sign kappa_n>=kappa now have PROVED obstructions: (A) Sniady character genus expansion Thm 4.14 does NOT apply — exact transition-measure free-cumulant probe shows Sigma_h=1/2(p2+p2') is NOT a free-cumulant polynomial (transpose-invariant but ODD leading degree, E_Planch[Sigma_h]<del>n^1.5; every transpose-invariant R-poly has EVEN degree). Its antisym partner 1/2(p2-p2')=1/2 R3 IS in A. So Sigma_h notin A; Thm 4.14 expands A-elements only. ALSO fixed a x3 normalisation error: R4=3*omega3-n (matches Lean r4Value), so omega3=(R4+R2)/3 and M1=(1/3)Cov(Sigma_h,R4) — sign unchanged. (D) Fulman Stein/exchangeable-pair ERROR TERM walls (no N0): a Berry-Esseen MAGNITUDE bound cannot certify a one-sided SIGN; Fulman's statistic is W</del>Sigma_c not Sigma_h; counterfactual constant ~1e17. Both tracks converge: Sigma_h being outside the char/eigenfunction algebra is the crux. ONLY remaining live route for the asymptotic sign = shape-field / linear-statistic SECOND-ORDER theory (Dolega-Feray Gaussian fluctuations of Young diagrams, 1402.4615/1704.02352), where Sigma_h is a legitimate test function. Track B (exact kappa_n) extending past n&#x3C;=67, still >kappa. qou-k5r5 OPEN.</p>
-<p>2026-08-28 SHAPE-FIELD RECON (the 3rd tool): Dolega-Feray 1402.4615 / Dolega-Sniady 1704.02352 give the CLT LIMIT = kappa (already have it), NOT the finite-n rate kappa_n-kappa; also Jack-character observables (Sigma_h notin A again). So ALL THREE standard tools are now pruned with distinct reasons: (1) Sniady genus Thm 4.14 obstructed by Sigma_h notin A; (2) Fulman Stein = marginal Berry-Esseen, not a covariance sign; (3) Dolega-Feray = limit not rate. CONSOLIDATED VERDICT: the sign of kappa_n-kappa (n>=13) is a bespoke rate-of-convergence result (finite-n correction to a limiting Plancherel covariance with near-cancelling P,N ~n^5/2), not closeable off-the-shelf — matches this bean's original assessment. Defensible arc status: kappa>0 DERIVED + M1>0 exact n&#x3C;=67 (Track B extending) + Lean k&#x3C;=8. All-n sign = explicitly-scoped OPEN rate problem. qou-k5r5 OPEN.</p>
-<p>TRACK D (2026-08-28, PR #5887, branch claude/m1-fulman-stein-finite-n-2026-08-28).
+<p>2026-08-28 REVISED WORKPLAN (<a href="https://github.com/litlfred/qou/pull/5882">PR #5882</a>, docs/workplans/2026-08-28-M1-arc-revised-workplan.md). CORRECTION to the 2026-08-23 tail: the 'env-blocker (PDF tooling broken)' append is RETRACTED — pymupdf extracts the in-repo Sniady source cleanly (no arxiv egress needed); Th 4.13/4.14 transcribed; target pinned to Cov(Sigma_h, R4). NEW general-n Lean substrate landed (siblings): PlancherelSnData for all n, secondMomentKernel_eq_zero for all k, RSK_substrate_axiom discharged — but FIRST-MOMENT infra only, no covariance/second-order. Open nub UNCHANGED: sign of the genus-1 second-order correction to Cov(Sigma_h,R4) (=kappa_n-kappa>=0, n>=13). Four tracks: A(primary)=execute genus-1 sign [A2 crux, HIGH risk]; B(cheap parallel)=extend exact kappa_n past n&#x3C;=67 to guide A's order; C(longer Lean)=extend substrate to a covariance/second-moment statement; D(fallback)=Fulman finite-n Stein bound. Recommend A+B parallel, D fallback if A2 walls; honest fallback status = 'asymptotic kappa>0 derived + exact-finite-check n&#x3C;=67'.</p>
+<p>2026-08-28 TRACK A + D CONVERGENT FINDINGS (<a href="https://github.com/litlfred/qou/pull/5882">PR #5882</a> Track A, <a href="https://github.com/litlfred/qou/issues/5887">#5887</a> Track D). Two independent routes to the asymptotic sign kappa_n>=kappa now have PROVED obstructions: (A) Sniady character genus expansion Thm 4.14 does NOT apply — exact transition-measure free-cumulant probe shows Sigma_h=1/2(p2+p2') is NOT a free-cumulant polynomial (transpose-invariant but ODD leading degree, E_Planch[Sigma_h]<del>n^1.5; every transpose-invariant R-poly has EVEN degree). Its antisym partner 1/2(p2-p2')=1/2 R3 IS in A. So Sigma_h notin A; Thm 4.14 expands A-elements only. ALSO fixed a x3 normalisation error: R4=3*omega3-n (matches Lean r4Value), so omega3=(R4+R2)/3 and M1=(1/3)Cov(Sigma_h,R4) — sign unchanged. (D) Fulman Stein/exchangeable-pair ERROR TERM walls (no N0): a Berry-Esseen MAGNITUDE bound cannot certify a one-sided SIGN; Fulman's statistic is W</del>Sigma_c not Sigma_h; counterfactual constant ~1e17. Both tracks converge: Sigma_h being outside the char/eigenfunction algebra is the crux. ONLY remaining live route for the asymptotic sign = shape-field / linear-statistic SECOND-ORDER theory (Dolega-Feray Gaussian fluctuations of Young diagrams, 1402.4615/1704.02352), where Sigma_h is a legitimate test function. Track B (exact kappa_n) extending past n&#x3C;=67, still >kappa. <a href="./">qou-k5r5</a> OPEN.</p>
+<p>2026-08-28 SHAPE-FIELD RECON (the 3rd tool): Dolega-Feray 1402.4615 / Dolega-Sniady 1704.02352 give the CLT LIMIT = kappa (already have it), NOT the finite-n rate kappa_n-kappa; also Jack-character observables (Sigma_h notin A again). So ALL THREE standard tools are now pruned with distinct reasons: (1) Sniady genus Thm 4.14 obstructed by Sigma_h notin A; (2) Fulman Stein = marginal Berry-Esseen, not a covariance sign; (3) Dolega-Feray = limit not rate. CONSOLIDATED VERDICT: the sign of kappa_n-kappa (n>=13) is a bespoke rate-of-convergence result (finite-n correction to a limiting Plancherel covariance with near-cancelling P,N ~n^5/2), not closeable off-the-shelf — matches this bean's original assessment. Defensible arc status: kappa>0 DERIVED + M1>0 exact n&#x3C;=67 (Track B extending) + Lean k&#x3C;=8. All-n sign = explicitly-scoped OPEN rate problem. <a href="./">qou-k5r5</a> OPEN.</p>
+<p>TRACK D (2026-08-28, <a href="https://github.com/litlfred/qou/pull/5887">PR #5887</a>, branch claude/m1-fulman-stein-finite-n-2026-08-28).
 Tested: can Fulman's Stein/exchangeable-pair ERROR-TERM machinery (arxiv-math-0305423,
 Thm 1.2's 40.1 n^-1/4; Thm 1.3 assembled from exact Prop 4.5 + Prop 4.6) bound the
 second-order correction kappa_n - kappa from BELOW by 0 for n>=13? VERDICT: NO, Track D
@@ -1483,13 +1483,13 @@ NOT Fulman's first-order Berry-Esseen. Probe: computations/deltalambda/
 wlambda_covariance_epic_M1_fulman_stein_finite_n_bound.py (exit 0, exact Fraction/mpmath,
 no float64, nothing wired, no c_k). Audit: docs/audits/2026-08-28-covariance-kernel-M1-
 fulman-stein-finite-n.md. Gap stays OPEN. Not laundered.</p>
-<p>2026-08-28 SOFTER ROUTE (PR #5896): M1>0 is NOT a delicate rate problem. Fulman N/P ~ 0.66 &#x3C;&#x3C; 1 (margin 0.37) — reframes the 'delicate cancellation' framing (WRONG: terms don't nearly cancel). Cauchy-Schwarz (rho_N&#x3C;=1, free) + sig_W cancels gives AIRTIGHT sufficient condition (CS): sig(SumD2)/sig(Sum|c|) &#x3C; rho(Sum|c|,omega3) => M1>0. Measured exact all 4&#x3C;=n&#x3C;=32: sig_D/sig_A<del>0.67, rho_P</del>0.98, (CS) margin ~0.30 NON-VANISHING. This needs only CRUDE bounds (Var(SumD2)&#x3C;Var(Sum|c|); lower bound on corr(Sum|c|,omega3)) — far softer than the sharp rate kappa_n>=kappa (which all 3 lit tools fail to deliver). HONEST: a REDUCTION not a proof; (CS) verified n&#x3C;=32 not all-n; |c|,D2 non-A so still Plancherel asymptotics but crude not sharp. This is the most promising open route. qou-k5r5 OPEN.</p>
-<p>2026-08-28 CLOSING MOVE DERIVED (PR #5901): the (CS) sufficient condition holds at LEADING ORDER, 52% margin. Via IO Kerov CLT (the field that gave kappa=Omega_hat_3/3), (CS) reduces to the scalar inequality V_D = sum_{k>=3 odd}(Omega_hat_k - A_hat_k)^2/k &#x3C; A_hat_3^2/3, where A_hat_k,Omega_hat_k are Chebyshev coeffs of |x| and VKLS Omega. Computed 40dps no-float64: V_D=0.04160 &#x3C; 0.08646, RELATIVE MARGIN 52%. VALIDATED: rho(Sum|c|,omega3)->0.9798 (exact data ~0.98), sig(SumD2)/sig(Sum|c|)->0.6796 (exact data ~0.67), Omega_hat_3=128/(75pi^2) to 1e-42, kappa reproduced. So M1>0 for all n>=N0 is DERIVED via the soft route (NOT the intractable rate; NOT a fit — 52% margin matches exact data). REMAINING GAP now CRUDE: a finite-n error bound with 52% headroom connecting asymptotic to the exact (CS) check (holds 4&#x3C;=n&#x3C;=32) + M1>0 exact to n=78. Rigorous modulo published IO CLT + crude bound. This is the first route with the leading order PROVED and only a soft large-headroom remainder. qou-k5r5 OPEN but materially advanced.</p>
-<h2>2026-08-28 — descent-DPP variance-rate reduction (PR #5924)</h2>
+<p>2026-08-28 SOFTER ROUTE (<a href="https://github.com/litlfred/qou/pull/5896">PR #5896</a>): M1>0 is NOT a delicate rate problem. Fulman N/P ~ 0.66 &#x3C;&#x3C; 1 (margin 0.37) — reframes the 'delicate cancellation' framing (WRONG: terms don't nearly cancel). Cauchy-Schwarz (rho_N&#x3C;=1, free) + sig_W cancels gives AIRTIGHT sufficient condition (CS): sig(SumD2)/sig(Sum|c|) &#x3C; rho(Sum|c|,omega3) => M1>0. Measured exact all 4&#x3C;=n&#x3C;=32: sig_D/sig_A<del>0.67, rho_P</del>0.98, (CS) margin ~0.30 NON-VANISHING. This needs only CRUDE bounds (Var(SumD2)&#x3C;Var(Sum|c|); lower bound on corr(Sum|c|,omega3)) — far softer than the sharp rate kappa_n>=kappa (which all 3 lit tools fail to deliver). HONEST: a REDUCTION not a proof; (CS) verified n&#x3C;=32 not all-n; |c|,D2 non-A so still Plancherel asymptotics but crude not sharp. This is the most promising open route. <a href="./">qou-k5r5</a> OPEN.</p>
+<p>2026-08-28 CLOSING MOVE DERIVED (<a href="https://github.com/litlfred/qou/pull/5901">PR #5901</a>): the (CS) sufficient condition holds at LEADING ORDER, 52% margin. Via IO Kerov CLT (the field that gave kappa=Omega_hat_3/3), (CS) reduces to the scalar inequality V_D = sum_{k>=3 odd}(Omega_hat_k - A_hat_k)^2/k &#x3C; A_hat_3^2/3, where A_hat_k,Omega_hat_k are Chebyshev coeffs of |x| and VKLS Omega. Computed 40dps no-float64: V_D=0.04160 &#x3C; 0.08646, RELATIVE MARGIN 52%. VALIDATED: rho(Sum|c|,omega3)->0.9798 (exact data ~0.98), sig(SumD2)/sig(Sum|c|)->0.6796 (exact data ~0.67), Omega_hat_3=128/(75pi^2) to 1e-42, kappa reproduced. So M1>0 for all n>=N0 is DERIVED via the soft route (NOT the intractable rate; NOT a fit — 52% margin matches exact data). REMAINING GAP now CRUDE: a finite-n error bound with 52% headroom connecting asymptotic to the exact (CS) check (holds 4&#x3C;=n&#x3C;=32) + M1>0 exact to n=78. Rigorous modulo published IO CLT + crude bound. This is the first route with the leading order PROVED and only a soft large-headroom remainder. <a href="./">qou-k5r5</a> OPEN but materially advanced.</p>
+<h2>2026-08-28 — descent-DPP variance-rate reduction (<a href="https://github.com/litlfred/qou/pull/5924">PR #5924</a>)</h2>
 <p>The one open (CS) step (effective variance bound for the non-A statistics Sum|c|,
 SumD2) is REMOVED as an obstruction. Reduction: the descent set D(lam)={lam_i-i} is
 a determinantal point process (BOO discrete Bessel kernel, library/arxiv-math-9905032v2
-Thm 2, ingested this session PR #5922). The rotated-profile height h(u)=#{d in D: d>=u}
+Thm 2, ingested this session <a href="https://github.com/litlfred/qou/pull/5922">PR #5922</a>). The rotated-profile height h(u)=#{d in D: d>=u}
 telescopes every content statistic into a LINEAR statistic of the DPP occupation
 (weights = discrete antiderivatives). Projection-kernel Cov is exact and diagonal-free;
 fixed-n by Gaussian conditioning on N.</p>
@@ -1498,7 +1498,7 @@ fixed-n by Gaussian conditioning on N.</p>
 <li>EXACT poissonized cross-check: DPP vs Poisson-summed combinatorial agree rel~1e-5
 (Var Sum|c|, Var Sum c^2, Cov). Validates kernel + weight dictionary.</li>
 <li>de-poiss vs exact Plancherel(n) n=16,22,30: ~0.5% (leading-order conditioning).</li>
-<li>rho_P(n) -> merged #5901 IO constant 0.979796 at MEASURED rate a~1 (log-log, no fit).</li>
+<li>rho_P(n) -> merged <a href="https://github.com/litlfred/qou/issues/5901">#5901</a> IO constant 0.979796 at MEASURED rate a~1 (log-log, no fit).</li>
 </ul>
 <p>Consequence: the (CS) closure needs only a crude a>0 (leading margin 0.30); measured a<del>1.
 The variance asymptotics are exactly BOO's rigorous Airy-edge/sine-bulk kernel asymptotics
@@ -1506,7 +1506,7 @@ The variance asymptotics are exactly BOO's rigorous Airy-edge/sine-bulk kernel a
 Still OPEN: turn measured a</del>1 into a cited BOO edge/bulk bound (in-corpus, tractable);
 sigma_D (SumD2 quadratic) needs the DPP 4-point (mechanical, deferred).
 Audit: docs/audits/2026-08-28-covariance-kernel-M1-descent-dpp-variance-rate.md</p>
-<h2>2026-08-28 (cont) — sigma_D leg + BOO bound structure (PR #5924)</h2>
+<h2>2026-08-28 (cont) — sigma_D leg + BOO bound structure (<a href="https://github.com/litlfred/qou/pull/5924">PR #5924</a>)</h2>
 <p>(b) sigma_D leg EXACT (wlambda_covariance_epic_M1_sigmaD_leg_rate.py): SumD2 quadratic,
 sig_D/sig_A -> 0.679610, (CS) margin -> 0.300187. HONEST: damped-OSCILLATORY approach (not a
 pointwise power law -- corrected an initial over-claim of a clean rate); ENVELOPE of |dev|
@@ -1515,11 +1515,11 @@ decays ~n^-0.9 (0.076@4 -> 0.024@9 -> 0.012@21 -> 0.0079@38), matching Poisson-s
 <p>(a) BOO edge/bulk bound structure (audit section): Var=1/2 Sum(g(x)-g(y))^2 J^2 = bulk (Thm 3
 discrete sine kernel, O(theta^-1/2) corr) + edge (Baik-Deift-Johansson Airy, theta^1/6 window,
 subleading) -> crude |Var/n^5/2 - V| &#x3C;= C n^-1/2, conservative vs measured ~n^-1, traps the
-oscillation below 0.30 for n>=N0. Ingredients are published BOO estimates (PR #5922), not new
+oscillation below 0.30 for n>=N0. Ingredients are published BOO estimates (<a href="https://github.com/litlfred/qou/pull/5922">PR #5922</a>), not new
 theorems -- the one remaining analytic step, fully scoped.</p>
-<p>STATE: both #5924 next-steps done. Remaining to CLOSE qou-k5r5: write the BOO bulk-sine +
+<p>STATE: both <a href="https://github.com/litlfred/qou/issues/5924">#5924</a> next-steps done. Remaining to CLOSE <a href="./">qou-k5r5</a>: write the BOO bulk-sine +
 Airy-edge + de-poissonization estimate out rigorously (all ingredients in-corpus).</p>
-<h2>2026-08-29 — rigorous finite-n bound written out (PR #5929)</h2>
+<h2>2026-08-29 — rigorous finite-n bound written out (<a href="https://github.com/litlfred/qou/pull/5929">PR #5929</a>)</h2>
 <p>The last open (CS) step written as a rigorous finite-n bound + its algebraic core proved in Lean.</p>
 <p>Audit docs/audits/2026-08-29-covariance-kernel-M1-rigorous-finite-n-bound.md:
 descent-DPP variance split tail (Olver, ~1e-8) + bulk (BOO Thm 3 sine kernel +
@@ -1577,7 +1577,7 @@ fake a rigorous number.</p>
 corpus checked at the source. Status:</p>
 <ul>
 <li>Leading margin m_inf = rho_P - sqrt(V_D/V_A) = 2sqrt6/5 - 0.67961 = 0.300186 > 0. Constants
-exact (V_A=8/(9pi^2), Var(w3) lead 1/3, P=8/(15pi), rho_P=2sqrt6/5; V_D=0.0415975). PR #5969.</li>
+exact (V_A=8/(9pi^2), Var(w3) lead 1/3, P=8/(15pi), rho_P=2sqrt6/5; V_D=0.0415975). <a href="https://github.com/litlfred/qou/pull/5969">PR #5969</a>.</li>
 <li>Exact finite-n: m(n) > 0 for ALL 4&#x3C;=n&#x3C;=40 (exact Fraction), min m(4)=0.20025, oscillates around
 0.30019 with DECREASING amplitude (~0.008 at n=40). Not monotone -> exact-small-n + leading-large-n
 does not trivially cover all n.</li>
@@ -1607,7 +1607,7 @@ measured C is not a proved C; no fake closure.</li>
 <p>2026-08-29 (session tender-keller, branch m1-k5r5-bulk-rate-derivation): owner supplied two on-target papers (00231c40) — Charlier-Claeys 1409.0435 (arc/gap Toeplitz + sine-kernel Fredholm det, RH O(1/n) parametrix matching) and Corwin-Deift-Its 2201.05665 (Widom sine-kernel survey). Ingested + registered as charlier-claeys2015 / corwin-deift-its2022. PIECE 2 (rigorous brick): verified the Widom/CC arc-Toeplitz constant c=(1/12)ln2+3zeta'(-1)=-0.4385 against the actual finite-n determinant (Cholesky, NO float64); residual ~n^{-2} (even-symbol cancels the n^{-1} term). HONEST STATUS: these give the determinant-level TOOL + limit object + constant, now in-corpus/citable, but NOT the Plancherel linear-statistic variance rate (adjacent functional: gap-probability n^{-2} / sine-det O(1/y) vs variance theta^{-1}). Open piece unchanged: the bulk cross-term summation-by-parts/stationary-phase cancellation (the RH computation), now better-equipped. Not laundered. Audit: docs/audits/2026-08-29-covariance-kernel-M1-k5r5-charlier-claeys-widom-toeplitz.md</p>
 <hr>
 <h2>2026-08-30 — TRACK B EXECUTED: exact window 67 → 78, and the effective exponent turns</h2>
-<p><code>computations/deltalambda/wlambda_covariance_epic_B1_kappa_window_extension.py</code></p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_B1_kappa_window_extension.py"><code>computations/deltalambda/wlambda_covariance_epic_B1_kappa_window_extension.py</code></a></p>
 <ul>
 <li>witness, 5/5 assertions. Eleven new exact points, ~28 min of compute. Exact
 <code>Fraction</code> throughout, comparison at 60 dps, no float64.</li>
@@ -1731,10 +1731,10 @@ plus one big <code>n! · num // den</code> costs about what the <code>O(n)</code
 <p>This proves nothing about the sign for <code>n > 78</code>; it is Track B doing what the
 workplan scoped it for — guiding A's order prediction. The gap stays OPEN.</p>
 <hr>
-<h2>2026-08-30 — TRACK A IS BLOCKED AT A1, NOT AT A2 (beans qou-470y, qou-nna0)</h2>
+<h2>2026-08-30 — TRACK A IS BLOCKED AT A1, NOT AT A2 (beans <a href="../qou-470y/">qou-470y</a>, <a href="../qou-nna0/">qou-nna0</a>)</h2>
 <p>The workplan rated <strong>A1 low-risk and A2 the crux</strong>. It is the other way round,
 and A1 does not merely stall — it is impossible as stated.</p>
-<p><strong><code>Sigma_h</code> is not a polynomial in the free cumulants</strong> (<code>qou-470y</code>, 11/11
+<p><strong><code>Sigma_h</code> is not a polynomial in the free cumulants</strong> (<a href="../qou-470y/"><code>qou-470y</code></a>, 11/11
 assertions, exact over all partitions of <code>n &#x3C;= 10</code>). Conjugation-invariance of
 <code>Sigma_h</code> plus the parity law <code>R_k(lam') = (-1)^k R_k(lam)</code> confine any such
 polynomial to the subalgebra generated by even-index <code>R</code>'s and even monomials in
@@ -1759,10 +1759,10 @@ it measures <code>kappa_n</code> directly and never touches <code>Lambda*</code>
 <p>The gap stays OPEN. What changed is which door is worth pushing on.</p>
 <p>2026-09-03 (session, branch m1-k5r5-attack): reviewed the ~2400-commit main advance. GAP NOW: reduction Lean-proved (m1_pos_of_cs_margin); m_inf=0.30019 DERIVED (rigorous modulo IO CLT, cited); M1>0 exact to n&#x3C;=78; Route 1 chosen. Whole remaining gap = one rigorous C with N0=ceil((C/m_inf)^2)&#x3C;=78 i.e. C&#x3C;=2.65, empirical ~0.087 (30x headroom); binding sub-constant C_A (Var(Sum|c|) kink, n^{-1/2}). NEED-LIT (answered): YES, one input missing from corpus = Olver's explicit uniform Bessel remainder for J_nu(2sqrt th) in the oscillatory/transition region (DLMF 10.19/10.20 + Olver 1997 Ch10). Corpus has BOO/BDJ/IO/CC/TW/EM-remainder/Gaussian but NOT this. CONTRIBUTION this session (rigorous, corpus-free, no float64): far tail |x|>X* (X<em>~e sqrt th+O(sqrt th), where theta^{x/2}/x!&#x3C;1e-20) contributes &#x3C;1e-37</em>V_A, via min(theta^{x/2}/x!,1)>=|J_x| (DLMF 10.14.4 + |J_n|&#x3C;=1). Localises need-lit to the single band x in (2sqrt th, X*], width O(sqrt th) = edge+transition+outer-bulk error. (Caught+fixed a vacuous first majorant that coupled tail to bulk indices.) NEXT: ingest Olver bound, track C_A&#x3C;=2.65 through the x^2-weighted band. Audit: docs/audits/2026-09-03-covariance-kernel-M1-k5r5-deep-tail-rigorous-need-lit-localised.md. Gap OPEN.</p>
 <p>2026-09-03 (cont., attack branch) DECISIVE NEGATIVE + RETRACTION of my own need-lit answer. I recommended 'fetch Olver's uniform Bessel remainder, then track C_A'. MEASURED that this CANNOT work: writing J=S+E, any POINTWISE bound |E|&#x3C;=eps gives |dV| &#x3C;= eps*U with U=Sum w|S| vs V=Sum w S^2/2 = V_A. Exact-kernel measurement: U/V = 42.8, 45.7, 53.9, 70.7, 91.9 at theta=64,78,128,256,512 (grows without bound; slope 0.33-0.39, SUB-sqrt(theta), exponent NOT pinned - do not quote U/V~sqrt(theta)). Decisive direct measurement at theta=78 (largest n the exact table reaches, where the asymptotic must take over): U/V=45.65 => pointwise eps=K theta^{-1/2} gives relative error ~5.17K on V_A; keeping it under m_inf=0.3002 forces K&#x3C;0.058 vs the O(1) Debye coefficient => short by ~17x. So a sharper POINTWISE bound cannot close N0&#x3C;=78 for any K; the oscillatory cancellation (summation by parts/stationary phase) is load-bearing. CONSEQUENCES: (1) need-lit answer is NO for the chosen route - retracted my earlier YES; (2) moot anyway, arxiv.org and dlmf.nist.gov are both blocked by org egress policy (403 CONNECT), reported not routed around; (3) this REINFORCES the corpus Route-1 decision (Kerov limit shape + CompositeEulerMaclaurin), which never forms |J-S| pointwise; Route 1's missing piece is an ANALYTIC BUILD (VKLS limit shape + Kerov fluctuation field as analytic objects feeding the EM remainder), not a citation. Probe: wlambda_covariance_epic_M1_pointwise_bound_insufficiency.py (exit 0, NO float64). Gap OPEN, route confirmed.</p>
-<p>2026-09-03 (attack branch, cont.) V_A REMAINDER RE-MEASURED + my own EM prediction RETRACTED. Read the corpus EM tool QOU.MathlibExt.abs_integral_sub_composite_le_osc: its bound h^3/12*(g''(a)-g''(b)) carries NO factor of k (per-cell oscillations telescope, governed by TV(g'') not cell count) -- exactly what the pointwise Bessel route lacked. With bulk grid h=1/(2sqrt th) that predicts remainder TV(g'')/(48 theta), a theta^{-1} rate. I predicted that for V_A and MEASURED theta^{-1/2}: exponent p -> 0.505 over theta=250..4000, sqrt(theta)<em>d nearly constant 0.880->0.857 (C_A ~ 0.857, still drifting down), theta</em>d GROWS 13.9->54.2. SIGN d>0 (V_A/theta^2 approaches 8/pi^2 from ABOVE). REASON is structural: _osc needs g'' ANTITONE, but the Sum|c| rescaled test function is |u| with a KINK at u=0; splitting there leaves an un-cancelled EM boundary term (g' jumps) of order h=theta^{-1/2}, not h^2. So TV(g'')/(48 theta) is right for the SMOOTH ingredients (Sum c^2, covariance) and NOT for the kink ingredient V_A. CONFIRMS the power-counting in docs/audits/2026-08-29-...-rigorous-finite-n-bound.md (kink costs half an order). DISAGREES with qou-tvok STEP 2's recorded theta^{-1}, c_1~-0.0678, d&#x3C;0 in BOTH rate and sign -- FLAGGED not adjudicated (may be different objects: poissonized vs de-poissonized, or margin vs V_A); sibling figure not assumed wrong. SCOPE: one ingredient, not the (CS) margin; margin envelope ~0.087 is 10x BELOW V_A's 0.857 because sigma_D/sigma_A cancels the common correction. Probe: wlambda_covariance_epic_M1_em_osc_constant_prediction.py (exit 0, NO float64). Gap OPEN.</p>
-<p>2026-09-03 CORRECTION OF THE ENTRY ABOVE (the 'V_A REMAINDER RE-MEASURED + EM prediction RETRACTED' note). That entry is WRONG and is withdrawn. Its theta^{-1/2}, C_A~0.857, d>0 figures came from a BUG in my probe: the Sum|c| weight was written |k|(|k|+1)/2, symmetrising the negative half, whereas the descent set is the SHIFTED lattice {lambda_i - i} (involution x &#x3C;-> -1-x), so the canonical weight is k(k+1)/2 with SIGNED k -- g(-1)=0, g(-2)=-1, g(-3)=-3, not -1,-3,-6. TELL I MISSED: every term of V_A is a product of two squares, hence non-negative, so more indices cannot give a SMALLER sum -- yet my M=118 run gave 0.8379 vs the reference M=121 run's 0.8105, which falsifies 'truncation is the only difference' outright; I chased truncation anyway. CORRECTED (PR #6469, merged 51bc3bd): with the canonical weight the probe reproduces wlambda_covariance_epic_M1_tvok_remainder_rate.py EXACTLY (theta=1000 -> -6.64223e-5, every printed digit): rate theta^{-1} (exponent 0.94-1.02), c_1 ~ -0.0678, sign d&#x3C;0. So qou-tvok STEP 2 is CONFIRMED, not contradicted, and my 'may be measuring different objects' hedge was also wrong -- same quantity, same method. The EM-osc prediction is UN-RETRACTED: abs_integral_sub_composite_le_osc's bound carries NO factor of k (oscillations telescope, C^2 only), giving |d| &#x3C;= TV(g'')/(48 theta) with explicit C_A = TV(g'')/48. FALSIFIABLE TARGET: a Route-1 derivation must give TV(g'') >= 48*|c_1| ~ 3.25, an O(1) number, approached FROM ABOVE (C_A is a bound, c_1 a limit). CLOSURE improves: at theta^{-1}, N0=ceil(C/m_inf)&#x3C;=78 needs only C&#x3C;=23.4, not 2.65. Blast radius: same gA in my two other probes; both re-run, both conclusions ROBUST (pointwise U/V at theta=78: 45.65->45.59, still ~17x short; deep-tail shares unchanged at ~1e-38). Audit: docs/audits/2026-09-03-covariance-kernel-M1-k5r5-weight-bug-retraction-retracted.md. Gap OPEN; NEXT = compute TV(g'') from the variance density and check it lands above 3.25 (no literature needed).</p>
-<p>2026-09-03 RETRACTION of my own 'C &#x3C;= 23.4' (PR #6500). The closure-arithmetic
-sentence introduced in #6469 and repeated in 5 further sites -- 'at the theta^{-1}
+<p>2026-09-03 (attack branch, cont.) V_A REMAINDER RE-MEASURED + my own EM prediction RETRACTED. Read the corpus EM tool QOU.MathlibExt.abs_integral_sub_composite_le_osc: its bound h^3/12*(g''(a)-g''(b)) carries NO factor of k (per-cell oscillations telescope, governed by TV(g'') not cell count) -- exactly what the pointwise Bessel route lacked. With bulk grid h=1/(2sqrt th) that predicts remainder TV(g'')/(48 theta), a theta^{-1} rate. I predicted that for V_A and MEASURED theta^{-1/2}: exponent p -> 0.505 over theta=250..4000, sqrt(theta)<em>d nearly constant 0.880->0.857 (C_A ~ 0.857, still drifting down), theta</em>d GROWS 13.9->54.2. SIGN d>0 (V_A/theta^2 approaches 8/pi^2 from ABOVE). REASON is structural: _osc needs g'' ANTITONE, but the Sum|c| rescaled test function is |u| with a KINK at u=0; splitting there leaves an un-cancelled EM boundary term (g' jumps) of order h=theta^{-1/2}, not h^2. So TV(g'')/(48 theta) is right for the SMOOTH ingredients (Sum c^2, covariance) and NOT for the kink ingredient V_A. CONFIRMS the power-counting in docs/audits/2026-08-29-...-rigorous-finite-n-bound.md (kink costs half an order). DISAGREES with <a href="../qou-tvok/">qou-tvok</a> STEP 2's recorded theta^{-1}, c_1~-0.0678, d&#x3C;0 in BOTH rate and sign -- FLAGGED not adjudicated (may be different objects: poissonized vs de-poissonized, or margin vs V_A); sibling figure not assumed wrong. SCOPE: one ingredient, not the (CS) margin; margin envelope ~0.087 is 10x BELOW V_A's 0.857 because sigma_D/sigma_A cancels the common correction. Probe: wlambda_covariance_epic_M1_em_osc_constant_prediction.py (exit 0, NO float64). Gap OPEN.</p>
+<p>2026-09-03 CORRECTION OF THE ENTRY ABOVE (the 'V_A REMAINDER RE-MEASURED + EM prediction RETRACTED' note). That entry is WRONG and is withdrawn. Its theta^{-1/2}, C_A~0.857, d>0 figures came from a BUG in my probe: the Sum|c| weight was written |k|(|k|+1)/2, symmetrising the negative half, whereas the descent set is the SHIFTED lattice {lambda_i - i} (involution x &#x3C;-> -1-x), so the canonical weight is k(k+1)/2 with SIGNED k -- g(-1)=0, g(-2)=-1, g(-3)=-3, not -1,-3,-6. TELL I MISSED: every term of V_A is a product of two squares, hence non-negative, so more indices cannot give a SMALLER sum -- yet my M=118 run gave 0.8379 vs the reference M=121 run's 0.8105, which falsifies 'truncation is the only difference' outright; I chased truncation anyway. CORRECTED (<a href="https://github.com/litlfred/qou/pull/6469">PR #6469</a>, merged 51bc3bd): with the canonical weight the probe reproduces wlambda_covariance_epic_M1_tvok_remainder_rate.py EXACTLY (theta=1000 -> -6.64223e-5, every printed digit): rate theta^{-1} (exponent 0.94-1.02), c_1 ~ -0.0678, sign d&#x3C;0. So <a href="../qou-tvok/">qou-tvok</a> STEP 2 is CONFIRMED, not contradicted, and my 'may be measuring different objects' hedge was also wrong -- same quantity, same method. The EM-osc prediction is UN-RETRACTED: abs_integral_sub_composite_le_osc's bound carries NO factor of k (oscillations telescope, C^2 only), giving |d| &#x3C;= TV(g'')/(48 theta) with explicit C_A = TV(g'')/48. FALSIFIABLE TARGET: a Route-1 derivation must give TV(g'') >= 48*|c_1| ~ 3.25, an O(1) number, approached FROM ABOVE (C_A is a bound, c_1 a limit). CLOSURE improves: at theta^{-1}, N0=ceil(C/m_inf)&#x3C;=78 needs only C&#x3C;=23.4, not 2.65. Blast radius: same gA in my two other probes; both re-run, both conclusions ROBUST (pointwise U/V at theta=78: 45.65->45.59, still ~17x short; deep-tail shares unchanged at ~1e-38). Audit: docs/audits/2026-09-03-covariance-kernel-M1-k5r5-weight-bug-retraction-retracted.md. Gap OPEN; NEXT = compute TV(g'') from the variance density and check it lands above 3.25 (no literature needed).</p>
+<p>2026-09-03 RETRACTION of my own 'C &#x3C;= 23.4' (<a href="https://github.com/litlfred/qou/pull/6500">PR #6500</a>). The closure-arithmetic
+sentence introduced in <a href="https://github.com/litlfred/qou/issues/6469">#6469</a> and repeated in 5 further sites -- 'at the theta^{-1}
 rate, N0 = ceil(C/m_inf) &#x3C;= 78, i.e. C &#x3C;= 23.4 -- far weaker than the C &#x3C;= 2.65 a
 conservative n^{-1/2} reading demands' -- is WRONG. Two defects:
 (i) WRONG OBJECT. The theta^{-1} rate is V_A's (d(theta)=V_A/theta^2-8/pi^2,
@@ -1770,7 +1770,7 @@ poissonized). The margin m(n) = rho_P - sigma_D/sigma_A is a RATIO OF SQUARE
 ROOTS of two variances plus a correlation, at fixed n. Nobody has propagated
 the V_A rate through the ratio, the sqrt and de-poissonization. I used a
 measured rate for one object as a premise about another.
-(ii) MISLABELLED THE PROVED BOUND. What is proved (PR #5929) is
+(ii) MISLABELLED THE PROVED BOUND. What is proved (<a href="https://github.com/litlfred/qou/pull/5929">PR #5929</a>) is
 |m(n)-m_inf| &#x3C;= C n^{-1/2}, so N0 = (C/m_inf)^2 -- SQUARED -- and the
 requirement is C &#x3C;= m_inf*sqrt(79) = 2.6681. Calling 2.65 'a conservative
 reading' inverts it: it is THE requirement under the bound in hand, and it was
@@ -1802,15 +1802,15 @@ new idea; it restates what the epic held and I should have cited it.
 BLAST RADIUS (8 sites, 6 merged): em_osc_constant_prediction.py docstring + printed
 line (fixed at the producer -- it printed the claim every run); audit docs
 weight-bug-retraction-retracted (x2), tv-gpp-is-ill-posed, p2-trace-split-refuted
-(annotated, not rewritten -- dated records); beans qou-k5r5 + qou-tvok (this note).
+(annotated, not rewritten -- dated records); beans <a href="./">qou-k5r5</a> + <a href="../qou-tvok/">qou-tvok</a> (this note).
 UNAFFECTED: V_A rate theta^{-1} and c_1 ~ -0.0678; the weight-bug fix; P2's
 refutation and the alpha=0.429421692 continuum cross-check (3.3e-10); TV(g'')
 ill-posedness. Audit:
 docs/audits/2026-09-03-covariance-kernel-M1-k5r5-margin-envelope-retraction.md
 NEXT unchanged in kind, now with a number: produce a RIGOROUS C &#x3C;= 2.6681 in
 |m-m_inf| &#x3C;= C n^{-1/2} against an empirical 0.0580 (Olver/Debye/Airy constant
-tracking, as constant_C_landscape.py has said all along). Gap qou-k5r5 OPEN.</p>
-<p>2026-09-03 CORRECTION (PR #6528) of the 'pointwise route ~17x short' figure in the
+tracking, as constant_C_landscape.py has said all along). Gap <a href="./">qou-k5r5</a> OPEN.</p>
+<p>2026-09-03 CORRECTION (<a href="https://github.com/litlfred/qou/pull/6528">PR #6528</a>) of the 'pointwise route ~17x short' figure in the
 DECISIVE NEGATIVE entry above. The STRUCTURAL negative is UNAFFECTED and stands: U/V
 grows without bound (42.8, 45.7, 53.9, 70.7, 91.9 at theta=64..512), so no pointwise
 bound however sharp controls V_A uniformly; the oscillatory cancellation is
@@ -1822,7 +1822,7 @@ delta_A on V_A moves the MARGIN by sig_ratio_inf<em>delta_A/2 = 0.3398</em>delta
 delta_A. Admissible relative error is m_inf/0.3398 = 0.8834, not 0.3002 => the merged
 threshold is 2.943x TOO STRICT.
 RECOMPUTED (wlambda_covariance_epic_M1_pointwise_shortfall_recomputed.py, exit 0,
-0.9s, NO float64, reuses #6438's own U_and_V by file path) at theta=78, the largest n
+0.9s, NO float64, reuses <a href="https://github.com/litlfred/qou/issues/6438">#6438</a>'s own U_and_V by file path) at theta=78, the largest n
 the exact Fraction table reaches: U/V = 45.5868; relative err on V_A per K = 5.16169
 (the merged probe quotes 5.17 -- the AGREEMENT is the check that this locates the
 exact defect rather than recomputing something else); K_adm = 0.17115 (merged: 0.058);
@@ -1834,7 +1834,7 @@ independent) but it should not decide that question by accident.
 NOT SETTLED: 'O(1)' for the Debye/Olver coefficient is an order of magnitude, not a
 pinned constant anywhere in the corpus. Both ~17x and these figures are 'K_adm vs
 O(1)'; only K_adm is measured.
-SAME ERROR CLASS AS TODAY'S OTHER RETRACTION (C&#x3C;=23.4, PR #6500): a quantity measured
+SAME ERROR CLASS AS TODAY'S OTHER RETRACTION (C&#x3C;=23.4, <a href="https://github.com/litlfred/qou/pull/6500">PR #6500</a>): a quantity measured
 for one object compared against a threshold belonging to another, conversion dropped.
 V_A, sigma_A, sigma_D/sigma_A and m are four different objects; write the conversion
 down before comparing anything to m_inf.
@@ -1843,12 +1843,12 @@ the producer, it printed ~17x every run); deep_tail_rigorous_majorant.py printed
 audit docs deep-tail-rigorous-need-lit-localised, p2-trace-split-refuted,
 weight-bug-retraction-retracted; these two beans. Audit:
 docs/audits/2026-09-03-covariance-kernel-M1-k5r5-pointwise-shortfall-recomputed.md
-Gap qou-k5r5 OPEN; NEXT unchanged: a RIGOROUS C &#x3C;= 2.6681 from the oscillatory
+Gap <a href="./">qou-k5r5</a> OPEN; NEXT unchanged: a RIGOROUS C &#x3C;= 2.6681 from the oscillatory
 cancellation, against an empirical envelope of 0.0580 (46x headroom).</p>
-<p>2026-09-03 (PR #6528, cont.) THE C_A -> MARGIN CONVERSION, written down for the first
+<p>2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6528">PR #6528</a>, cont.) THE C_A -> MARGIN CONVERSION, written down for the first
 time in this arc, plus a PER-LEG budget that relocates where the work is.
 CONTEXT: two sites compared a V_A-remainder constant against a MARGIN threshold and
-derived numbers from it (corrected: C&#x3C;=23.4 in #6500, K&#x3C;0.058 in #6528). A third,
+derived numbers from it (corrected: C&#x3C;=23.4 in <a href="https://github.com/litlfred/qou/issues/6500">#6500</a>, K&#x3C;0.058 in <a href="https://github.com/litlfred/qou/issues/6528">#6528</a>). A third,
 _debye_CA_investigation, phrases it that way in its DOCSTRING ('whether a rigorous
 Olver/Debye C_A can land under the target C &#x3C;= 2.668') but its VERDICT compares the
 true MARGIN constant (~0.087) to 2.668, which is unit-correct, and derives nothing
@@ -1866,7 +1866,7 @@ THE FINDING THAT MATTERS MORE -- PER-LEG BUDGETING. The rho_P leg enters m LINEA
 (no conversion factor at all) and is the BIGGER contribution: |rho_P - rho_inf| ~
 0.1329/theta (exponent measured flat at b=1.0: 0.1319 0.1308 0.1332 0.1323 0.1329
 0.1333) against the V_A leg's 0.003251/sqrt(theta). So the 46x headroom on the TOTAL
-margin (#6500) and the ~821x on the V_A leg are consistent -- V_A is the SMALL
+margin (<a href="https://github.com/litlfred/qou/issues/6500">#6500</a>) and the ~821x on the V_A leg are consistent -- V_A is the SMALL
 contribution and most of the margin's finite-n deviation is rho_P's. A rigorous C
 should be budgeted PER LEG, not as one number, and the rho_P leg is where the binding
 constraint actually sits. That is a redirection of the remaining work.
@@ -1880,10 +1880,10 @@ while the requirement is n>=79.
 CROSS-CHECK: v_A re-extracted independently as 0.81057182513 vs exact 8/pi^2 =
 0.81056946914, rel 2.91e-6.
 Probe: computations/deltalambda/wlambda_covariance_epic_M1_CA_to_margin_conversion.py
-(exit 0, 3.4s, PYTHONPATH-unset-safe, NO float64). Gap qou-k5r5 OPEN; NEXT: budget the
+(exit 0, 3.4s, PYTHONPATH-unset-safe, NO float64). Gap <a href="./">qou-k5r5</a> OPEN; NEXT: budget the
 rigorous C per leg, with rho_P the binding one, via the Toeplitz-determinant route
 (_bulk_kernel_rate_probe: oscillations cancel at the integrated level, not pointwise).</p>
-<p>2026-09-03 (PR #6528, cont.) TWO CANCELLATIONS IN THE MARGIN -- a constraint on the
+<p>2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6528">PR #6528</a>, cont.) TWO CANCELLATIONS IN THE MARGIN -- a constraint on the
 SHAPE of the proof -- and a CORRECTION of the 'rho_P is the binding leg' claim I made
 in this same PR an hour earlier.
 EXACT DECOMPOSITION (a rearrangement, no error term; verified to close to 0.0 at every
@@ -1908,7 +1908,7 @@ dA/dD = -0.036893/-0.058358 at n=40, difference -0.021465 against |dD|+|dA| = 0.
 Inner cancellation ratio over n>=16 in [0.1079, 0.2258] -- a further 4.4x-9.3x loss.
 CONSEQUENCE, and the point: multiplying the two, a budget that bounds rho_P, V_D and V_A
 separately and adds via the triangle inequality can overshoot by ~an ORDER OF MAGNITUDE,
-against the 46x TOTAL headroom (#6500) -- i.e. most of the room. THE RIGOROUS ARGUMENT
+against the 46x TOTAL headroom (<a href="https://github.com/litlfred/qou/issues/6500">#6500</a>) -- i.e. most of the room. THE RIGOROUS ARGUMENT
 MUST PRESERVE THESE CANCELLATIONS rather than bound the three ingredients independently.
 That is a constraint on the SHAPE of the proof, not merely on its constants, and it is
 the first such constraint this arc has measured.
@@ -1922,9 +1922,9 @@ factor but a missing TERM. STRONGER GUARD: before comparing two quantities, enum
 everything that feeds each one and check the lists match.
 Probe: computations/deltalambda/wlambda_covariance_epic_M1_margin_leg_decomposition.py
 Audit: docs/audits/2026-09-03-covariance-kernel-M1-k5r5-margin-leg-cancellation.md
-Gap qou-k5r5 OPEN; NEXT: a rigorous route that keeps the V_D/V_A cancellation intact,
+Gap <a href="./">qou-k5r5</a> OPEN; NEXT: a rigorous route that keeps the V_D/V_A cancellation intact,
 with V_D the binding ingredient.</p>
-<p>2026-09-03 (PR #6528, cont.) WHAT TO BOUND, measured. Following the two-cancellation
+<p>2026-09-03 (<a href="https://github.com/litlfred/qou/pull/6528">PR #6528</a>, cont.) WHAT TO BOUND, measured. Following the two-cancellation
 finding: bounding the RATIO V_D/V_A as one object (rather than V_D and V_A separately)
 is worth a gain of |dD|/|d_ratio| = 2.61x to 4.85x over n>=16 (exact, not the
 linearisation; (V_D/V_A)_inf = sig_inf^2 = 0.461869183; e.g. n=40: |dA|=0.036893,
@@ -1934,7 +1934,7 @@ are jointly worth. The remainder lives in the LEG-vs-LEG cancellation, which a r
 does not capture; recovering that needs rho_P and the sigma-ratio handled TOGETHER rather
 than two tight bounds added. Recorded explicitly so the next attempt does not spend its
 effort on the ratio alone and expect the whole factor back.</p>
-<p>2026-09-04 (#6528, session 125089da): THE NAIVE PER-INGREDIENT BUDGET CLOSES -- retracting my own
+<p>2026-09-04 (<a href="https://github.com/litlfred/qou/issues/6528">#6528</a>, session 125089da): THE NAIVE PER-INGREDIENT BUDGET CLOSES -- retracting my own
 'order of magnitude' claim made hours earlier in the same PR.</p>
 <p>MEASURED (_naive_budget_closes_probe.py, exact Fraction covariances, NO float64, exit 0),
 NAIVE(n) = |L_rho| + (sig_inf/2)(|delta_D| + |delta_A|) vs TRUE(n) = |m(n) - m_inf|:</p>
@@ -1957,7 +1957,7 @@ different objects. This one COMBINED two correct measurements into a composite n
 the wrong composite changed a recommendation. Guard: a bound composed from other bounds is a
 hypothesis, not a measurement -- measure the composite before quoting it.</p>
 <p>2026-09-04 (branch claude/m1-k5r5-envelope-convergence-2026-09-04): THE RATIO ROUTE IS THE TARGET --
-and it is nearly lossless. Retracts a claim merged in #6528 the day before.</p>
+and it is nearly lossless. Retracts a claim merged in <a href="https://github.com/litlfred/qou/issues/6528">#6528</a> the day before.</p>
 <p>MEASURED (_ingredient_envelope_convergence.py, exact Fraction over all partitions to n=46, NO
 float64, exit 0), budgets in MARGIN units at the proved n^-1/2 rate, sup over n>=16:</p>
 <p>C_rho   (linear)              0.0122554
@@ -1970,12 +1970,12 @@ C_true                          0.0579688                 headroom 46.027x</p>
 <p>=> Bound rho_P and the RATIO V_D/V_A separately and add: 1.137x lossy, 40.5x of the 46x headroom.
 NOT V_D and V_A individually (9.26x), and NOT a bespoke cancellation-preserving argument (buys
 &#x3C;=1.14x over the ratio route and is far harder).</p>
-<p>RETRACTS from #6528: 'the rest lives in the leg-vs-leg cancellation, which a ratio bound does not
+<p>RETRACTS from <a href="https://github.com/litlfred/qou/issues/6528">#6528</a>: 'the rest lives in the leg-vs-leg cancellation, which a ratio bound does not
 capture; recovering it needs rho_P and the sigma-ratio handled TOGETHER, not two tight bounds
 added.' Two tight bounds added cost 1.137x. Reason is structural: a cancellation between two terms
 can only cost a budget when they are COMPARABLE, and at the envelope level C_rho is 23% of
 C_ratio. The cancellation that mattered was V_D-vs-V_A, and the ratio bound captures exactly it.</p>
-<p>SMALLER SELF-CORRECTION: #6528's three-ingredient figure 0.279796 (9.536x) is max_n[NAIVE(n) sqrt n],
+<p>SMALLER SELF-CORRECTION: <a href="https://github.com/litlfred/qou/issues/6528">#6528</a>'s three-ingredient figure 0.279796 (9.536x) is max_n[NAIVE(n) sqrt n],
 the SUP OF THE SUM. A per-ingredient proof reports the SUM OF THE SUPS = 0.288194 (9.258x). Quote
 0.288194.</p>
 <p>ENVELOPES ARE SETTLED (nothing had checked this; every headroom figure assumed it). Running max of
@@ -1993,7 +1993,7 @@ tail majorant, over V_D = sum</em>{k odd>=3} (Ohat_k - Ahat_k)^2/k with elementa
 open input is the finite-n RATE for that Fourier-side sum, and specifically for the ratio -- a
 different and empirically much better-behaved object than either variance. Whether the closed forms
 extend to a finite-n remainder with an explicit constant is NOT settled and is not claimed.</p>
-<p>ADDENDUM (same probe, p=1 rate). NOT proved -- the proved shape is n^-1/2 (PR #5929) -- but the
+<p>ADDENDUM (same probe, p=1 rate). NOT proved -- the proved shape is n^-1/2 (<a href="https://github.com/litlfred/qou/pull/5929">PR #5929</a>) -- but the
 envelopes are consistent with it. At |m - m_inf| &#x3C;= C'/n the requirement is N0 = C'/m_inf &#x3C;= 79,
 i.e. C' &#x3C;= m_inf*79 = 23.7147, a LINEAR relaxation:</p>
 <p>three-ingredient 1.37319   headroom 17.27x
@@ -2019,11 +2019,11 @@ Q2  What is r?  UNPINNED. Tail range [1.46132, 1.59818], relative spread 0.0895,
 <p>RATE COMPARISON INCONCLUSIVE BY CONSTRUCTION: local log-log exponents over n>=30 are
 |delta_A| mean 0.8236 spread 4.667; |delta_R| mean 0.1887 spread 5.25. Scatter ~8x the difference
 of the means => the means are NOT rates. Same oscillation that made peak-ratio fitting noise in
-#6500; the running-max envelope (#6576) is the tool that works here.</p>
+<a href="https://github.com/litlfred/qou/issues/6500">#6500</a>; the running-max envelope (<a href="https://github.com/litlfred/qou/issues/6576">#6576</a>) is the tool that works here.</p>
 <p>CONSEQUENCE. The remaining work is a rigorous finite-n bound on delta_A ITSELF. The ratio divides its
 constant by |r-1| ~ 0.53, i.e. ~1.89x, and nothing more. Effort goes to delta_A; the ratio is applied
 at the end as bookkeeping.</p>
-<p>TWO GAIN FIGURES, BOTH RIGHT, DO NOT CONFLATE. #6576's 4.37x is the ratio route vs the THREE-
+<p>TWO GAIN FIGURES, BOTH RIGHT, DO NOT CONFLATE. <a href="https://github.com/litlfred/qou/issues/6576">#6576</a>'s 4.37x is the ratio route vs the THREE-
 INGREDIENT budget; the gain over bounding delta_A ALONE is ~1.89x. The three-ingredient budget pays
 for delta_A AND delta_D separately (0.113+0.163=0.276 margin units), the ratio pays once (0.0537).
 Most of the 4.37x is NOT the cancellation -- it is not double-paying. Conflating them overstates the
@@ -2036,7 +2036,7 @@ minimum is 1.46 excludes it whatever the spread. Fixed to answer Q1 from the tai
 as da-arity-conflation: a claim about a family tested as a claim about a point.</p>
 <p>2026-09-04 (branch claude/m1-k5r5-variance-polynomiality-2026-09-04): V_A HAS NO POLYNOMIAL CLOSED
 FORM -- the shortcut is closed. V_W does, exactly.</p>
-<p>WHY CHECKED: #6602 narrowed the work to a rigorous finite-n bound on delta_A. A polynomial V_A(n)
+<p>WHY CHECKED: <a href="https://github.com/litlfred/qou/issues/6602">#6602</a> narrowed the work to a rigorous finite-n bound on delta_A. A polynomial V_A(n)
 would give delta_A EXACTLY at every n and close the n>=79 tail outright, so formalize-first says try
 the closed form before the analysis.</p>
 <p>THE OBJECTS, named (from stats() in _constant_C_landscape.py; the epic's names are opaque):
@@ -2074,7 +2074,7 @@ that it would was not evidence.</p>
 FULMAN (2026-08-21 audit): Sum h = D + A (split identity) and, with omega_3 = W an eigenfunction of
 the up-down chain, M_1 = Cov(Sum h, W) = P - N with P = Cov(A,W) >= 0 and N = -Cov(D,W) >= 0,
 both manifest EDGE BY EDGE. So M_1 > 0 is EXACTLY P > N -- necessary and sufficient.
-(CS) MARGIN (PRs #6500/#6528/#6576/#6602): m = rho_P - sqrt(V_D/V_A) > 0, which multiplied through
+(CS) MARGIN (<a href="https://github.com/litlfred/qou/pull/6500">PRs #6500</a>/#6528/#6576/#6602): m = rho_P - sqrt(V_D/V_A) > 0, which multiplied through
 by sqrt(V_A V_W) is exactly P > sqrt(V_D V_W). Since N &#x3C;= sqrt(V_D V_W) by Cauchy-Schwarz, THE
 MARGIN IS THE CS RELAXATION OF P > N -- sufficient only, and it discards N's per-edge structure.</p>
 <p>MEASURED (_cs_relaxation_cost.py, exact Fraction over every partition to n=40, NO float64, exit 0):
@@ -2094,7 +2094,7 @@ P > N for Fulman. Window n&#x3C;=40 against a requirement of n>=79; nothing here
 <p>2026-09-05 (same branch claude/m1-k5r5-cs-relaxation-cost-2026-09-04, BEFORE merge): I WITHDRAW my
 own inference from the CS-cost measurement. Tightness is not tractability, and the machinery reaches
 P > N, not the margin.</p>
-<p>WHAT #6651 MEASURED, and it STANDS: the CS relaxation keeps >= 78.6% of the true margin
+<p>WHAT <a href="https://github.com/litlfred/qou/issues/6651">#6651</a> MEASURED, and it STANDS: the CS relaxation keeps >= 78.6% of the true margin
 (rho_D in [0.8782, 0.9203] over n>=16), i.e. costs at most 1.27x.
 WHAT I INFERRED FROM IT, and it does NOT follow: 'the margin route is the right target'. Those are
 two different claims and only the first was measured.</p>
@@ -2108,7 +2108,7 @@ A : eigenfunction at NO non-degenerate n                  => V_A = Cov(A,A) NOT 
 D : eigenfunction at NO non-degenerate n (constant, hence vacuously one, at n=3 only) => V_D NOT reachable
 CONTROL PASSED: J row-stochastic at every n and beta(W) reproduces the corpus's 2026-08-21 value
 exactly, so a negative on A is a fact about A, not about my chain.</p>
-<p>CROSS-CHECK FROM AN INDEPENDENT DIRECTION: #6627 found V_W an exact polynomial n(n-1)(n-2)/3 while
+<p>CROSS-CHECK FROM AN INDEPENDENT DIRECTION: <a href="https://github.com/litlfred/qou/issues/6627">#6627</a> found V_W an exact polynomial n(n-1)(n-2)/3 while
 V_A, V_D and P are not polynomial at all. Same boundary from the other side -- the one object with a
 closed form is the one whose statistic is the eigenfunction. Two measurements, one split.</p>
 <p>CONSEQUENCE: the margin route's ONE remaining object (V_A) is the one the named machinery does not
@@ -2120,7 +2120,7 @@ eigenfunction, are both untested.</p>
 <p>QUANTIFIER BUG IN MY OWN PROBE, caught before commit: the first run reported 'D is an eigenfunction
 => V_D reachable' on the strength of n=3 ALONE, where D == 3 is CONSTANT and a constant is trivially
 an eigenfunction of any stochastic chain (beta=1). I used any(n) where reachability is a claim about
-the FAMILY and needs every(n) with constants excluded. Second quantifier slip of this arc -- #6602
+the FAMILY and needs every(n) with constants excluded. Second quantifier slip of this arc -- <a href="https://github.com/litlfred/qou/issues/6602">#6602</a>
 had the mirror (testing a family claim at a point).</p>
 <p>2026-09-05 (same branch, cont'd): P > N IN LOCAL FORM -- and FACT B OF THE 2026-08-21 AUDIT IS FALSE.</p>
 <p>FINDING 1 -- CORPUS CORRECTION. docs/audits/2026-08-21-covariance-kernel-M1-fulman-exchangeable-pair-
@@ -2148,7 +2148,7 @@ set, which ARGUES AGAINST a pairing/injection argument over them and FOR boundin
 (2(1-beta_3)) against a direct partition sum -- PASS at every n.</p>
 <p>THIRD SMALL-n QUANTIFIER TRAP OF THIS ARC, caught before commit: any(n) over the whole table reports
 'a non-negative n exists' on the strength of n=3,4,5 where the chain is too small to HAVE a negative
-edge. Now reported as a threshold (where it starts failing, whether it recovers). Prior two: #6602
+edge. Now reported as a threshold (where it starts failing, whether it recovers). Prior two: <a href="https://github.com/litlfred/qou/issues/6602">#6602</a>
 tested a family claim at a point; the reach probe counted a CONSTANT statistic as an eigenfunction.</p>
 <p>2026-09-05 (same branch, cont'd): AN EXACT CLOSED-FORM CRITERION FOR THE NEGATIVE EDGES. P > N stops
 being a census and becomes an inequality in four integers.</p>
@@ -2200,7 +2200,7 @@ n=22  |g|=1 30.2%/448  |g|=2 4.4%/100  |g|=3 46.8%/364
 g=3 is admitted on g=2's condition with a bigger term, so the mass is NOT monotone in |g| and there
 is no small-|g| truncation to lean on. A bound must handle the whole admitted set.</p>
 <h3>2026-09-05 — a SECOND Cauchy-Schwarz, on the EDGE measure; and reverse-pairing is EXCLUDED</h3>
-<p>Probe <code>computations/deltalambda/wlambda_covariance_epic_M1_edge_cauchy_schwarz.py</code> (PR #6651).</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_edge_cauchy_schwarz.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_edge_cauchy_schwarz.py</code></a> (<a href="https://github.com/litlfred/qou/pull/6651">PR #6651</a>).</p>
 <p><strong>The move.</strong> The Fulman identity writes BOTH halves of <code>M_1 = P - N</code> over the same edge set with
 the same non-negative weight <code>dmu = pi(lam) J(lam,lam*) (|u|+|v|)</code>, with <code>g = |u|-|v|</code>,
 <code>delta = d_u - d_v</code>:</p>
@@ -2230,9 +2230,9 @@ equal <code>Cov(A,W)</code> / <code>-Cov(D,W)</code> exactly at every n (indepen
 target is a finite-n proof of <code>Q &#x3C; P</code> -- both sides are explicit edge sums in <code>(g, delta)</code> over
 the Plancherel-weighted up-down chain, so this is where the Kerov-CLT-adjacent analysis should
 now be aimed.</p>
-<h3>2026-09-05 — the CS relaxation is CLEANER but not EASIER (PR #6825)</h3>
-<p>Probe <code>computations/deltalambda/wlambda_covariance_epic_M1_pq_pointwise_census.py</code>.</p>
-<p><strong>Question settled BEFORE building on #6651's recommendation:</strong> is <code>Q &#x3C; P</code> pointwise nearly-true
+<h3>2026-09-05 — the CS relaxation is CLEANER but not EASIER (<a href="https://github.com/litlfred/qou/pull/6825">PR #6825</a>)</h3>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_pq_pointwise_census.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_pq_pointwise_census.py</code></a>.</p>
+<p><strong>Question settled BEFORE building on <a href="https://github.com/litlfred/qou/issues/6651">#6651</a>'s recommendation:</strong> is <code>Q &#x3C; P</code> pointwise nearly-true
 (per-edge argument + thin exceptional set) or aggregate-only (needs the joint law of <code>(g, delta)</code>
 under Plancherel)? Those need different proofs.</p>
 <p><strong>Integrand factors, no case split.</strong> With <code>Delta(A) = g</code>, <code>Delta(D) = 2 delta - 2</code>:</p>
@@ -2246,9 +2246,9 @@ tested differently. The two negative sets are NOT nested in either direction.</p
 over the SAME window (not cited from a differently-windowed figure), is <strong>[41.51, 56.32]</strong> -- about
 2x more favourable. So the relaxation bought a cleaner STATEMENT
 (<code>Q &#x3C; P</code> is <code>E_nu[Delta(D)^2] &#x3C; E_nu[Delta(A)^2]</code>, two second moments of one measure, no <code>V_A</code>) and
-NOT an easier problem. <strong>My #6651 recommendation is weakened by its own follow-up</strong>: <code>Q &#x3C; P</code> stays
+NOT an easier problem. <strong>My <a href="https://github.com/litlfred/qou/issues/6651">#6651</a> recommendation is weakened by its own follow-up</strong>: <code>Q &#x3C; P</code> stays
 the better-SHAPED target, not a locally-closeable one.</p>
-<p>Cross-check: the <code>M_1</code> figure here (41.5-56.3 over <code>n >= 12</code>) reproduces #6651's 44.1-56.3 over
+<p>Cross-check: the <code>M_1</code> figure here (41.5-56.3 over <code>n >= 12</code>) reproduces <a href="https://github.com/litlfred/qou/issues/6651">#6651</a>'s 44.1-56.3 over
 <code>n >= 16</code> on a wider window.</p>
 <p><strong>STRUCTURAL, and it is the one locally-priceable piece.</strong> At <code>g = 0</code> the <code>P-Q</code> integrand is
 <code>-(2-2delta)^2 &#x3C;= 0</code> for EVERY such edge, while <code>M_1</code>'s <code>g*k</code> vanishes identically there. The
@@ -2265,7 +2265,7 @@ reversal-invariant (so reverse-pairing cannot cancel this set either).</p>
 attempt should aim -- with the <code>g = 0</code> family priced separately as the one closed-form piece.</p>
 <hr>
 <h2>2026-09-07 — a normalisation hazard for anyone deriving kappa, and the third basis in which Sum_c^2 is ONE mode</h2>
-<p>Recorded from PR #7061 (the rho_inf derivation). Not a claim about kappa's value;
+<p>Recorded from <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a> (the rho_inf derivation). Not a claim about kappa's value;
 a claim about a definition kappa depends on.</p>
 <h3>The hazard: kappa is defined through R_4, and the corpus carries two R_4 formulas</h3>
 <p>This bean's kappa is <code>Cov(Sum_h, R_4)/(3 n^{5/2})</code>
@@ -2329,7 +2329,7 @@ machinery:</p>
 <tr>
 <td>sine / Chebyshev on [-2,2]</td>
 <td><code>G_k = pi * delta_{k,3}</code></td>
-<td><code>wlambda_covariance_epic_M1_rho_inf_kerov_derivation.py</code> (PR #7061)</td>
+<td><code>wlambda_covariance_epic_M1_rho_inf_kerov_derivation.py</code> (<a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a>)</td>
 </tr>
 <tr>
 <td>free cumulants</td>
@@ -2339,7 +2339,7 @@ machinery:</p>
 <tr>
 <td>class / shifted-symmetric</td>
 <td><code>Sigma_3</code> is ONE orthonormal basis vector, so <code>Cov_P(ln f, Sigma_3)</code> is a single Fourier coefficient and every <code>d>=2</code> mode is orthogonal to it</td>
-<td><code>cb24799114</code> on main (bean <code>qou-vilx</code>)</td>
+<td><a href="https://github.com/litlfred/qou/commit/cb24799114"><code>cb24799114</code></a> on main (bean <a href="../qou-vilx/"><code>qou-vilx</code></a>)</td>
 </tr>
 </tbody>
 </table>
@@ -2371,7 +2371,7 @@ who believes it will avoid the entire Kerov-polynomial apparatus — the one too
 both live routes to <code>M_1 > 0</code> now point at.</p>
 <h3>MEASURED, from characters, independent of both recorded formulas</h3>
 <p>New producer, <strong>6/6 PASS</strong>, <code>Fraction</code> end to end, no float:
-<code>computations/deltalambda/wlambda_covariance_epic_M1_r4_sigma3_normalisation_reconciliation.py</code></p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_r4_sigma3_normalisation_reconciliation.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_r4_sigma3_normalisation_reconciliation.py</code></a></p>
 <p>It computes <code>chi^lam(3-cyc, 1^{n-3})</code> by Murnaghan-Nakayama (beta-number form)
 and <code>f^lam</code> by hook lengths, so <code>Sigma_3 := (n)_3 * chi / f</code> comes from the
 symmetric group, not from either formula under test. <code>R_2</code>, <code>R_4</code> are taken from
@@ -2447,21 +2447,21 @@ must not be reported as explaining it. Gap stays OPEN.</p>
 <h3>2026-09-07 — CONVERGENCE with the epic's A2 leg, and TWO of my results were re-derivations</h3>
 <p>Prompted by reviewing 1298 commits that landed on <code>main</code> while this arc ran. This entry is a
 correction to my own arc's standing, not a new result.</p>
-<p><strong><code>M_1</code> is already IN the epic, as a sub-item of <code>qou-ogrk</code> (A2 leg 1, in-progress, priority
-high, parent <code>qou-v8t7</code>) -- and the epic bean <code>qou-x631</code> does not mention <code>k5r5</code> at all.</strong> The
-carrier is <code>qou-ogrk</code>'s "M_1 REFORMULATION (2026-08-21)": <code>M_1 = Cov_Planch(Sum(i+j), Sum c^2) = Cov(Sum h, Sum h^2)</code>, "Route = Kerov CLT integral (open)". That was written <strong>two weeks before</strong>
-#6825 concluded the same thing. I corpus-grepped <code>k5r5</code>, <code>M_1</code> and <code>covariance-kernel</code>; I did not
-grep <code>qou-ogrk</code>, which is where the reformulation lives. The k5r5 bean already records a prior
+<p><strong><code>M_1</code> is already IN the epic, as a sub-item of <a href="../qou-ogrk/"><code>qou-ogrk</code></a> (A2 leg 1, in-progress, priority
+high, parent <a href="../qou-v8t7/"><code>qou-v8t7</code></a>) -- and the epic bean <a href="../qou-x631/"><code>qou-x631</code></a> does not mention <code>k5r5</code> at all.</strong> The
+carrier is <a href="../qou-ogrk/"><code>qou-ogrk</code></a>'s "M_1 REFORMULATION (2026-08-21)": <code>M_1 = Cov_Planch(Sum(i+j), Sum c^2) = Cov(Sum h, Sum h^2)</code>, "Route = Kerov CLT integral (open)". That was written <strong>two weeks before</strong>
+<a href="https://github.com/litlfred/qou/issues/6825">#6825</a> concluded the same thing. I corpus-grepped <code>k5r5</code>, <code>M_1</code> and <code>covariance-kernel</code>; I did not
+grep <a href="../qou-ogrk/"><code>qou-ogrk</code></a>, which is where the reformulation lives. The k5r5 bean already records a prior
 agent making this exact mistake on this exact epic.</p>
 <p><strong>Two of my results are re-derivations, and mine are the weaker derivations.</strong></p>
 <ol>
-<li><code>V_W = Var(omega_3) = n(n-1)(n-2)/3</code>. I found it in #6627 by exact Lagrange interpolation
-(degree 3, held-out points). <code>qou-ogrk</code> had it on <strong>2026-07-25</strong> from the classical identity
-<code>Sum h^2 = Sum c^2 + n^2</code>; and <code>f02c2dcba45</code> (2026-09-06) re-derives it from <strong>character column
+<li><code>V_W = Var(omega_3) = n(n-1)(n-2)/3</code>. I found it in <a href="https://github.com/litlfred/qou/issues/6627">#6627</a> by exact Lagrange interpolation
+(degree 3, held-out points). <a href="../qou-ogrk/"><code>qou-ogrk</code></a> had it on <strong>2026-07-25</strong> from the classical identity
+<code>Sum h^2 = Sum c^2 + n^2</code>; and <a href="https://github.com/litlfred/qou/commit/f02c2dcba45"><code>f02c2dcba45</code></a> (2026-09-06) re-derives it from <strong>character column
 orthogonality</strong>: <code>Var_P(Sigma_p) = (k)_p^2/|C_p|</code>, so <code>Var(Sigma_3) = 3k(k-1)(k-2)</code> and
 <code>omega_3 = Sigma_3/3</code> gives <code>k(k-1)(k-2)/3</code>. VERIFIED here: all three agree exactly. An
 interpolant that fits is not a derivation; two of the three are.</li>
-<li>"The route is the Kerov-CLT integral." <code>qou-ogrk</code> line 32, 2026-08-21.</li>
+<li>"The route is the Kerov-CLT integral." <a href="../qou-ogrk/"><code>qou-ogrk</code></a> line 32, 2026-08-21.</li>
 </ol>
 <p><strong>What my arc DID add, and the epic does not hold</strong>: the Fulman edge decomposition <code>M_1 = P - N</code>
 with both signs measured per edge; the eigenfunction-reach negative (<code>A</code>, <code>D</code> are not
@@ -2471,30 +2471,30 @@ falsification of the 2026-08-21 audit's Fact B; the exact negative-edge criterio
 works in HOOK-VALUE coordinates (<code>nu_v</code>, <code>H_s</code>, the polynomial <code>R</code>); mine works in EDGE
 coordinates. Those are genuinely different and the edge results are not duplicated anywhere.</p>
 <p><strong>MY RECOMMENDED NEXT STEP WAS AIMED AT A ROUTE THE EPIC HAD ALREADY ELIMINATED -- partly.</strong>
-#6825 closed with "control of the joint distribution of (g, delta) under Plancherel ... the
-Kerov-CLT-adjacent analysis, and it is where the next attempt should aim". <code>qou-ujil</code> (route 7,
+<a href="https://github.com/litlfred/qou/issues/6825">#6825</a> closed with "control of the joint distribution of (g, delta) under Plancherel ... the
+Kerov-CLT-adjacent analysis, and it is where the next attempt should aim". <a href="../qou-ujil/"><code>qou-ujil</code></a> (route 7,
 2026-09-06) eliminates <strong>concentration / limit-shape</strong> arguments for the epic's object, because
 <code>E_P[Sigma_3] = 0</code> exactly, so replacing lambda by the limit shape "discards exactly the term
 being computed and proves 0 &#x3C;= 0". <strong>That objection transfers to <code>M_1</code> verbatim</strong>: <code>E_P[omega_3] = 0</code>
 is what makes <code>M_1 = E_P[Sum h * omega_3]</code> in the first place. So my recommendation was ambiguous
 between an eliminated reading (limit-shape/concentration) and the one the epic endorses (a
-CLT-SCALE CORRELATION computation, <code>qou-t5m1</code>'s Sniady genus expansion). Read it as the second only.</p>
-<p><strong>THE UNEXPLORED ROUTE WITH THE BEST WARRANT, and I have not touched it.</strong> <code>qou-ogrk</code> PROVED the
+CLT-SCALE CORRELATION computation, <a href="../qou-t5m1/"><code>qou-t5m1</code></a>'s Sniady genus expansion). Read it as the second only.</p>
+<p><strong>THE UNEXPLORED ROUTE WITH THE BEST WARRANT, and I have not touched it.</strong> <a href="../qou-ogrk/"><code>qou-ogrk</code></a> PROVED the
 EVEN members of the moment tower <code>M_k = Cov(Sum h^k, omega_3)</code> positive for all n >= 3 (2026-07-25)
 with manifest certificates -- <code>M_2 = n(n-1)(n-2)/3</code>, <code>M_4 = M_2 * 5(n - 8/3)</code>,
 <code>M_6 = M_2 * 7(3n-8)^2</code> -- by: even hook-power moments are SHIFTED-SYMMETRIC, hence exact
 polynomials in n by Ivanov-Olshanski Prop 5.1, hence provable by a finite positivity check.
 <code>M_1</code> is the first ODD member; odd-k is empirical only, because <code>Sum h</code> is not shifted-symmetric.</p>
 <p><strong>That is the SAME boundary my own arc kept hitting from two other directions</strong>, which is why it
-is worth stating as one fact rather than three: <code>V_W</code> has a closed form and <code>V_A</code> does not (#6627);
-<code>W</code> is an eigenfunction of the up-down chain and <code>A</code>, <code>D</code> are not (#6651); and even-k moments are
-shifted-symmetric while odd-k are not (<code>qou-ogrk</code>). Shifted-symmetric &#x3C;=> closed form &#x3C;=> reachable,
+is worth stating as one fact rather than three: <code>V_W</code> has a closed form and <code>V_A</code> does not (<a href="https://github.com/litlfred/qou/issues/6627">#6627</a>);
+<code>W</code> is an eigenfunction of the up-down chain and <code>A</code>, <code>D</code> are not (<a href="https://github.com/litlfred/qou/issues/6651">#6651</a>); and even-k moments are
+shifted-symmetric while odd-k are not (<a href="../qou-ogrk/"><code>qou-ogrk</code></a>). Shifted-symmetric &#x3C;=> closed form &#x3C;=> reachable,
 three times over. Cheap unasked question: is either piece of the split <code>Sum h = D + A</code> shifted-
 symmetric on its own, or any combination that is not <code>Sum h</code> itself?</p>
-<p><strong>Standing:</strong> <code>qou-k5r5</code> stays OPEN and is NOT on <code>qou-x631</code>'s stated critical path -- the epic's
-live phase-3 routes are <code>qou-t5m1</code> (Sniady genus expansion, todo) and <code>qou-0ml9</code> (RSK, todo, Lean
-dependency landed in <code>qou-t181</code>). <code>M_1</code> sits under <code>qou-ogrk</code>. Before any further edge-coordinate
-work here, grep <code>qou-ogrk</code> and <code>qou-v8t7</code>, not just <code>k5r5</code>.</p>
+<p><strong>Standing:</strong> <a href="./"><code>qou-k5r5</code></a> stays OPEN and is NOT on <a href="../qou-x631/"><code>qou-x631</code></a>'s stated critical path -- the epic's
+live phase-3 routes are <a href="../qou-t5m1/"><code>qou-t5m1</code></a> (Sniady genus expansion, todo) and <a href="../qou-0ml9/"><code>qou-0ml9</code></a> (RSK, todo, Lean
+dependency landed in <a href="../qou-t181/"><code>qou-t181</code></a>). <code>M_1</code> sits under <a href="../qou-ogrk/"><code>qou-ogrk</code></a>. Before any further edge-coordinate
+work here, grep <a href="../qou-ogrk/"><code>qou-ogrk</code></a> and <a href="../qou-v8t7/"><code>qou-v8t7</code></a>, not just <code>k5r5</code>.</p>
 <hr>
 <h2>2026-09-08 — the R_4 landing does NOT fall to my shifted-symmetry negative; and √2/24 came back</h2>
 <p>Two separate things, both about claims that landed on <code>main</code> while this branch was open.</p>
@@ -2504,13 +2504,13 @@ elimination over Q against the span of monomials in the Kerov–Olshanski shifte
 <code>p_k^*</code>, pooled over every partition of every <code>n</code> in [1,12] (271 partitions), at degree bounds
 6, 8 and 10 (30 / 67 / 139 monomials). Every verdict UNCHANGED as the bound rises, so the
 negative is not a bound artifact. Controls <code>n</code>, <code>Sum c</code>, <code>Sum c^2</code>, <code>Sum h^2</code> all come back IN,
-so a negative is a fact about the statistic, not about my elimination. PR #7126,
+so a negative is a fact about the statistic, not about my elimination. <a href="https://github.com/litlfred/qou/pull/7126">PR #7126</a>,
 <code>wlambda_covariance_epic_M1_shifted_symmetry_membership.py</code>.</p>
-<p><strong>What that forecloses, precisely.</strong> <code>qou-ogrk</code>'s ONE proved positivity technique — shifted-
+<p><strong>What that forecloses, precisely.</strong> <a href="../qou-ogrk/"><code>qou-ogrk</code></a>'s ONE proved positivity technique — shifted-
 symmetric ⟹ exact polynomial in n (Ivanov–Olshanski Prop 5.1) ⟹ finite positivity check — applies
 to <em>no part</em> of the split <code>Sum h = D + A</code>. Not to the sum, and not to either summand separately,
 which was the remaining hope. Fourth sighting of the same wall.</p>
-<p><strong>What it does NOT foreclose, and I nearly recorded it as if it did.</strong> <code>106a6784c5f</code>
+<p><strong>What it does NOT foreclose, and I nearly recorded it as if it did.</strong> <a href="https://github.com/litlfred/qou/commit/106a6784c5f"><code>106a6784c5f</code></a>
 (2026-09-08, <code>resolve(qou-k5r5)</code>) establishes from characters, 6/6 PASS, that Biane/Kerov holds
 here: <code>Sigma_3 = R_4 + R_2</code>, <code>R_2 = n</code>, and hence <code>R_4 = 3*omega_3 - n</code> — the Lean <code>r4Value</code>
 form. The corpus's "naive <code>Sigma_3 = R_4 + R_2</code> ⟹ <code>R_4 = omega_3 - n</code>" wording was a
@@ -2523,7 +2523,7 @@ Kerov machinery is out" would be reading it one factor too broadly.</p>
 <em>"kappa's gap is 0.3 % (~0.0591 vs sqrt(2)/24 = 0.058926)"</em>. Both halves are stale:</p>
 <ul>
 <li><code>~0.0591</code> is <code>kappa_n</code> in its <strong>peak region</strong> (peak <code>kappa_32 = 0.0591961</code>, then descending),
-not <code>kappa</code>. The limit is DERIVED: <code>kappa = 128/(225 pi^2) = 0.0576404956</code> (PR #5428, VKLS
+not <code>kappa</code>. The limit is DERIVED: <code>kappa = 128/(225 pi^2) = 0.0576404956</code> (<a href="https://github.com/litlfred/qou/pull/5428">PR #5428</a>, VKLS
 Chebyshev-mode integral, quadrature-verified to 1e-42).</li>
 <li><code>sqrt(2)/24</code> was <strong>refuted on 2026-08-21</strong> as a fit to n = 400..800 float64 data —
 <code>wlambda_covariance_epic_M1_kappa_structure.py:63</code> says "BOTH ARE WRONG" in as many words, and
@@ -2544,16 +2544,16 @@ constant: <code>1/17 = 0.0588235</code> is <strong>NOT</strong> crossed by n = 7
 and a crossing is not a bound — nothing here constrains <code>kappa_n</code> for <code>n > 78</code>, which is exactly
 what this gap needs. Probe (6/6 PASS, gated on recomputing every stored decimal from the stored
 exact rational, worst disagreement 8.05e-26):
-<code>computations/deltalambda/wlambda_covariance_epic_M1_kappa_sqrt2_24_crossing.py</code>.</p>
-<p><strong>Standing unchanged.</strong> <code>qou-k5r5</code> OPEN. The live reduction is the ONE-SIDED effective claim
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_kappa_sqrt2_24_crossing.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_kappa_sqrt2_24_crossing.py</code></a>.</p>
+<p><strong>Standing unchanged.</strong> <a href="./"><code>qou-k5r5</code></a> OPEN. The live reduction is the ONE-SIDED effective claim
 <code>kappa_n >= kappa</code> for all <code>n >= 13</code> (verified exactly to n = 78, crossing at exactly n = 13,
 non-monotone with a peak at n = 32 — so monotonicity is not available and an effective bound is
-required). My edge-measure route (<code>Q &#x3C; P ⟹ M_1 > 0</code>, PRs #6651/#6825) attacks the SIGN directly
+required). My edge-measure route (<code>Q &#x3C; P ⟹ M_1 > 0</code>, <a href="https://github.com/litlfred/qou/pull/6651">PRs #6651</a>/#6825) attacks the SIGN directly
 and would bypass the effective bound entirely; it is not competing with it.</p>
-<h3>2026-09-07 — the even-moment route is SHUT: neither piece of <code>Sum h = D + A</code> is shifted-symmetric (PR #7126)</h3>
-<p>Probe <code>computations/deltalambda/wlambda_covariance_epic_M1_shifted_symmetry_membership.py</code>.
-Executes the cheap question #7120 identified. The answer is negative and closes a route.</p>
-<p><strong>Why it mattered.</strong> <code>qou-ogrk</code> PROVED the EVEN moments <code>M_k = Cov(Sum h^k, omega_3) > 0</code> by
+<h3>2026-09-07 — the even-moment route is SHUT: neither piece of <code>Sum h = D + A</code> is shifted-symmetric (<a href="https://github.com/litlfred/qou/pull/7126">PR #7126</a>)</h3>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_shifted_symmetry_membership.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_shifted_symmetry_membership.py</code></a>.
+Executes the cheap question <a href="https://github.com/litlfred/qou/issues/7120">#7120</a> identified. The answer is negative and closes a route.</p>
+<p><strong>Why it mattered.</strong> <a href="../qou-ogrk/"><code>qou-ogrk</code></a> PROVED the EVEN moments <code>M_k = Cov(Sum h^k, omega_3) > 0</code> by
 shifted-symmetric => exact polynomial in n (Ivanov-Olshanski Prop 5.1) => finite positivity check --
 the epic's ONLY proved positivity technique. <code>M_1</code> is the first ODD member. If either summand of
 <code>Sum h = D + A</code> were in <code>Lambda*</code>, that machinery would apply to it and reduce <code>M_1</code> to the other.</p>
@@ -2572,9 +2572,9 @@ and the split identity <code>Sum h == D + A</code>, both at every pooled partiti
 of the split.</p>
 <p><strong>And it is the FOURTH independent sighting of ONE wall</strong> -- worth carrying as one fact:</p>
 <ol>
-<li><code>V_W</code> has a closed form, <code>V_A</code> does not (#6627)</li>
-<li><code>W</code> is an eigenfunction of the up-down chain, <code>A</code> and <code>D</code> are not (#6651)</li>
-<li>even hook-power moments are shifted-symmetric, odd are not (<code>qou-ogrk</code>)</li>
+<li><code>V_W</code> has a closed form, <code>V_A</code> does not (<a href="https://github.com/litlfred/qou/issues/6627">#6627</a>)</li>
+<li><code>W</code> is an eigenfunction of the up-down chain, <code>A</code> and <code>D</code> are not (<a href="https://github.com/litlfred/qou/issues/6651">#6651</a>)</li>
+<li>even hook-power moments are shifted-symmetric, odd are not (<a href="../qou-ogrk/"><code>qou-ogrk</code></a>)</li>
 <li>neither summand of the odd one is either (this probe)
 Shifted-symmetric &#x3C;=> closed form &#x3C;=> reachable, four times over. A fifth attempt that routes
 around this wall rather than through it should expect the same answer.</li>
@@ -2582,15 +2582,15 @@ around this wall rather than through it should expect the same answer.</li>
 <p><strong>Scope.</strong> OUT is exact at these bounds; it does NOT exclude higher-degree membership, and says
 NOTHING about whether <code>M_1 > 0</code> -- only that this technique cannot reach it. scope-(a).</p>
 <p><strong>What is left, after this.</strong> Of the routes the epic names, <code>M_1</code> is reachable by none that are
-proved. The live epic routes remain <code>qou-t5m1</code> (Sniady genus expansion on the <code>(f^lam)^3</code>-biased
-measure, todo) and <code>qou-0ml9</code> (RSK, todo, Lean dependency landed in <code>qou-t181</code>), and <code>qou-ujil</code>
+proved. The live epic routes remain <a href="../qou-t5m1/"><code>qou-t5m1</code></a> (Sniady genus expansion on the <code>(f^lam)^3</code>-biased
+measure, todo) and <a href="../qou-0ml9/"><code>qou-0ml9</code></a> (RSK, todo, Lean dependency landed in <a href="../qou-t181/"><code>qou-t181</code></a>), and <a href="../qou-ujil/"><code>qou-ujil</code></a>
 says a proof must operate at the CLT scale and produce a correlation coefficient. <code>M_1</code>'s own next
-move, if any, is the integrated-covariance form <code>f668c434a97</code> introduced for the epic
+move, if any, is the integrated-covariance form <a href="https://github.com/litlfred/qou/commit/f668c434a97"><code>f668c434a97</code></a> introduced for the epic
 (<code>E_Q[X] = integral_0^1 Cov_{Q_t}(log f^lam, X) dt</code>), which restores first order where the direct
 tilt expansion is ~1/3 nonlinear. That is untested for <code>M_1</code> and is the one un-eliminated lead.</p>
 <hr>
-<h2>2026-09-11 — the tilt derivative is now PROVED in Lean, sorry-free (PR #7178)</h2>
-<p>Owner asked, of PRs #7120/#7126: <em>"all assertions proved in lean?"</em> <strong>The answer was
+<h2>2026-09-11 — the tilt derivative is now PROVED in Lean, sorry-free (<a href="https://github.com/litlfred/qou/pull/7178">PR #7178</a>)</h2>
+<p>Owner asked, of <a href="https://github.com/litlfred/qou/pull/7120">PRs #7120</a>/#7126: <em>"all assertions proved in lean?"</em> <strong>The answer was
 NO</strong> — both were Python probes whose controls are arithmetic self-checks, not theorems.
 This entry records the promotion of the one assertion that warranted it.</p>
 <p><strong><code>folio/quantum-observable-universe/lean/QOU/MassTheory/TiltDerivativeCovariance.lean</code></strong>,
@@ -2626,7 +2626,7 @@ the range sampled.</p>
 <p><strong>The content is not the quotient rule.</strong> It is that the derivative of the tilted mean
 at <code>x = 1</code> is a COVARIANCE rather than a weighted moment, and that it is so PRECISELY
 BECAUSE the tilted statistic has vanishing weighted mean. With <code>f = omega_3</code> that
-hypothesis is exactly <code>E_Planch[omega_3] = 0</code> — the same fact <code>qou-ujil</code> uses to
+hypothesis is exactly <code>E_Planch[omega_3] = 0</code> — the same fact <a href="../qou-ujil/"><code>qou-ujil</code></a> uses to
 ELIMINATE limit-shape arguments. The obstruction is re-used as the asset.</p>
 <p><strong>Anti-vacuity.</strong> <code>tilt_deriv_ne_wCov_of_mean_ne_zero</code> gives a concrete two-point family
 with nonzero total weight and nonzero <code>wMean</code> where the conclusion is FALSE — so the
@@ -2644,14 +2644,14 @@ no <code>sorryAx</code>; <code>grep -c sorry</code> = 0. Library file, no sideca
 the restored lake-cache olean set — a fresh instance of the documented cache-gap class.
 Imports routed through <code>Algebra.Polynomial.Derivative</code> + <code>Order.Field.Basic</code> + <code>Tactic</code>.</p>
 <p><strong>Scope, unchanged.</strong> This proves the REFORMULATION, not the gap. Nothing bounds <code>R'(1)</code>
-below; no claim is made about its sign. <strong><code>qou-k5r5</code> stays OPEN.</strong></p>
-<h2>2026-09-08 coordination: same kernel as qou-x631, qou-o6ov, qou-za3q, qou-omr7</h2>
-<p>Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 1 / §7.3 C2: <code>k5r5</code> (99 commits, 08-21 → 09-08) and <code>o6ov</code> (99 commits, 08-30 → 09-05) both work the odd-moment / Magnus <code>tr(ρ_λ Ω₂)</code> kernel, and before this note there were <strong>zero</strong> cross-citations among k5r5 / o6ov / x631 / za3q / omr7 (measured 2026-09-08 by grepping each body for the other four ids). Shared ledger: epic <code>qou-x631</code>, now parent of the other four. Roles — x631: epic, Cov_Planch(f^λ, Σc²) ≤ 0 / T₃(k) kernel; k5r5: M₁ > 0 (first odd moment), all-n proof OPEN, identity Lean-proved; o6ov: does |tr(ρ_λ Ω₂)|/dim decay in b across the ≤2-row column (open mathematics, rescoped 2026-09-05, PR #6822); za3q: Magnus-Ω₂ probes use the Plancherel weight y_λ, 91 % of their work on shapes tr_M annihilates; omr7: Magnus probes' d_q was the hook product, weight inverted (4 files, PR #6442). Statuses are unchanged by this note; a result landing on any of the five should be cited in the other four.</p>
+below; no claim is made about its sign. <strong><a href="./"><code>qou-k5r5</code></a> stays OPEN.</strong></p>
+<h2>2026-09-08 coordination: same kernel as <a href="../qou-x631/">qou-x631</a>, <a href="../qou-o6ov/">qou-o6ov</a>, <a href="../qou-za3q/">qou-za3q</a>, <a href="../qou-omr7/">qou-omr7</a></h2>
+<p>Audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 1 / §7.3 C2: <code>k5r5</code> (99 commits, 08-21 → 09-08) and <code>o6ov</code> (99 commits, 08-30 → 09-05) both work the odd-moment / Magnus <code>tr(ρ_λ Ω₂)</code> kernel, and before this note there were <strong>zero</strong> cross-citations among k5r5 / o6ov / x631 / za3q / omr7 (measured 2026-09-08 by grepping each body for the other four ids). Shared ledger: epic <a href="../qou-x631/"><code>qou-x631</code></a>, now parent of the other four. Roles — x631: epic, Cov_Planch(f^λ, Σc²) ≤ 0 / T₃(k) kernel; k5r5: M₁ > 0 (first odd moment), all-n proof OPEN, identity Lean-proved; o6ov: does |tr(ρ_λ Ω₂)|/dim decay in b across the ≤2-row column (open mathematics, rescoped 2026-09-05, <a href="https://github.com/litlfred/qou/pull/6822">PR #6822</a>); za3q: Magnus-Ω₂ probes use the Plancherel weight y_λ, 91 % of their work on shapes tr_M annihilates; omr7: Magnus probes' d_q was the hook product, weight inverted (4 files, <a href="https://github.com/litlfred/qou/pull/6442">PR #6442</a>). Statuses are unchanged by this note; a result landing on any of the five should be cited in the other four.</p>
 <hr>
-<h2>2026-09-11 (cont.) — the tilt identity is now proved AT THE REAL OBJECTS (PR #7189)</h2>
-<p>PR #7178 proved the tilt identity for an arbitrary finite family over an arbitrary field.
+<h2>2026-09-11 (cont.) — the tilt identity is now proved AT THE REAL OBJECTS (<a href="https://github.com/litlfred/qou/pull/7189">PR #7189</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/pull/7178">PR #7178</a> proved the tilt identity for an arbitrary finite family over an arbitrary field.
 That is a lemma about polynomials: on its own it says nothing about Plancherel measure,
-<code>omega_3</code>, or <code>M_1</code>. #7189 discharges its hypothesis at the corpus's own Plancherel datum.</p>
+<code>omega_3</code>, or <code>M_1</code>. <a href="https://github.com/litlfred/qou/issues/7189">#7189</a> discharges its hypothesis at the corpus's own Plancherel datum.</p>
 <p><strong>The hypothesis is DERIVED, not assumed.</strong> <code>tilt_deriv_eq_wCov</code> needs <code>wMean w f = 0</code> with
 <code>w = dim^2</code>, <code>f = omega_3 = Sum_c c^2 - binom(n,2)</code>. From the two <code>PlancherelSnData</code> fields
 already in the corpus — <code>sum_dim_sq : Sum dim^2 = n!</code> and <code>two_sum_dim_sq_content : 2 Sum dim^2 Sum c^2 = n(n-1) n!</code> — we get <code>Sum dim^2 omega_3 = 0</code> EXACTLY.</p>
@@ -2684,7 +2684,7 @@ already in the corpus — <code>sum_dim_sq : Sum dim^2 = n!</code> and <code>two
 </tbody>
 </table>
 <p><strong>The fourth is the one worth citing.</strong> It says the quantity a limit-shape evaluation
-computes is IDENTICALLY ZERO at the point where such an evaluation happens — <code>qou-ujil</code>'s
+computes is IDENTICALLY ZERO at the point where such an evaluation happens — <a href="../qou-ujil/"><code>qou-ujil</code></a>'s
 objection as a theorem rather than a remark, and the reason the derivative is the
 informative object.</p>
 <p><strong>EPISTEMIC STATUS — do not over-read.</strong> <code>[PlancherelSnData n]</code> is a CLASS HYPOTHESIS
@@ -2702,9 +2702,9 @@ measurements are not.</strong></p>
 <p><strong>Build note for the next agent:</strong> compile against a HARDLINKED MIRROR of the QOU olean
 tree. A separate shadow root shadows <code>QOU</code> and does NOT fall through to the real tree —
 that cost one failed attempt. Shadow removed afterwards; real olean tree untouched.</p>
-<p><strong><code>qou-k5r5</code> stays OPEN.</strong></p>
-<h2>Cross-citation from qou-za3q (2026-09-11): the A=4 Magnus sign is measured</h2>
-<p>Per the 2026-09-08 coordination note on qou-za3q ("a result landing on any of the
+<p><strong><a href="./"><code>qou-k5r5</code></a> stays OPEN.</strong></p>
+<h2>Cross-citation from <a href="../qou-za3q/">qou-za3q</a> (2026-09-11): the A=4 Magnus sign is measured</h2>
+<p>Per the 2026-09-08 coordination note on <a href="../qou-za3q/">qou-za3q</a> ("a result landing on any of the
 five should be cited in the other four"), this is such a result.</p>
 <p><code>he4_magnus_omega2_sign_sparse_probe.py</code>, 77/77 partitions of H_12, max dim 7700,
 28661s:</p>
@@ -2717,23 +2717,23 @@ the alpha particle.</p>
 <p>Load-bearing for anyone reading the older framing: the he4 probe's docstring
 asserted "A=3: P&#x3C;0, NO flip vs A=2" and that premise had propagated into its
 GENERATED VERDICT string. It is false — A=3 is +2.4701927, confirmed by the
-committed witness and a fresh 30/30 re-run. Fixed under qou-rfhj. If any of the
+committed witness and a fresh 30/30 re-run. Fixed under <a href="../qou-rfhj/">qou-rfhj</a>. If any of the
 five beans reasons from "negative through the deuteron and triton", that premise
 is stale.</p>
 <p>scope-(a): a dimensionless SIGN datum. NOT a MeV (the Delta_lambda magnitude gate
-is open and untouched), NOT a physical binding-sign assertion (qou-v7ro / #6077,
+is open and untouched), NOT a physical binding-sign assertion (<a href="../qou-v7ro/">qou-v7ro</a> / <a href="https://github.com/litlfred/qou/issues/6077">#6077</a>,
 cited not re-derived). The total is a weighted sum of mixed-sign terms (33+/42-).</p>
 <h2>2026-09-12 — the CS step is taken on the WRONG EDGE SET (free, but small); an exact identity; and a prediction of mine refuted</h2>
-<p>Probe <code>computations/deltalambda/wlambda_covariance_epic_M1_support_restricted_cs.py</code>, <strong>7/7 PASS, exit 0</strong>, exact <code>Fraction</code> throughout, mpmath only for √ and display. Reuses #6651/#6825's edge enumeration; no new chain code. Corpus-greped first (six paths): <strong>all three items below are absent from the committed corpus</strong> — the algebra is one line from <code>qou-k5r5:1165</code> and nobody had taken it.</p>
+<p>Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_support_restricted_cs.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_support_restricted_cs.py</code></a>, <strong>7/7 PASS, exit 0</strong>, exact <code>Fraction</code> throughout, mpmath only for √ and display. Reuses <a href="https://github.com/litlfred/qou/issues/6651">#6651</a>/#6825's edge enumeration; no new chain code. Corpus-greped first (six paths): <strong>all three items below are absent from the committed corpus</strong> — the algebra is one line from <code>qou-k5r5:1165</code> and nobody had taken it.</p>
 <h3>FINDING 1 — restrict Cauchy-Schwarz to <code>supp(g)</code>. It is free, and it is small.</h3>
 <p>At a <code>g = 0</code> edge (<code>|u| = |v|</code>, i.e. <code>v = −u</code>) <strong>both</strong> <code>M₁</code>'s integrand <code>g·k</code> and <code>P</code>'s integrand <code>g²</code> vanish identically, while <code>Q</code>'s <code>(2−2δ)²</code> does not. Those edges load <code>Q</code> and nothing else. CS only ever needed the support of <code>g</code>:</p>
 <pre><code>M₁ = Σ_{g≠0} dμ g k = P + Σ_{g≠0} dμ g(2−2δ) ≥ P − √(P·Q'),   Q' := Σ_{g≠0} dμ (2−2δ)²
 </code></pre>
 <p>so the live sufficient condition is <strong><code>Q' &#x3C; P</code></strong>, strictly weaker than <code>Q &#x3C; P</code>, and <code>supp(g)</code> is the <strong>optimal</strong> restriction in this family (CS is insensitive to any <code>g = 0</code> edge; no other edge can be dropped without changing <code>M₁</code>).</p>
 <p><strong>MEASURED at <code>n = 20</code>: <code>Q'/Q = 0.9943</code></strong>, raising <code>P/Q</code> <code>2.2615 → 2.2743</code> (<strong>+0.57 %</strong>) and the CS-certified share of the true margin <code>0.8615 → 0.8663</code> (+0.0048).</p>
-<p><strong>Do NOT read #6825's 11.55 % as this number.</strong> That entry says the <code>g = 0</code> edges <em>"carry 11.55 % of <code>P−Q</code>'s negative mass at <code>n = 20</code>"</em> — a different denominator. Both are right: 11.55 % of <code>P−Q</code>'s <strong>negative</strong> mass, 0.57 % of <strong><code>Q</code></strong>. So adopting <code>Q' &#x3C; P</code> costs nothing and should be done, but it improves headroom by half a percent, <strong>not by an order</strong>, and does not change the difficulty. The open problem is still the joint law of <code>(g, δ)</code> under Plancherel.</p>
+<p><strong>Do NOT read <a href="https://github.com/litlfred/qou/issues/6825">#6825</a>'s 11.55 % as this number.</strong> That entry says the <code>g = 0</code> edges <em>"carry 11.55 % of <code>P−Q</code>'s negative mass at <code>n = 20</code>"</em> — a different denominator. Both are right: 11.55 % of <code>P−Q</code>'s <strong>negative</strong> mass, 0.57 % of <strong><code>Q</code></strong>. So adopting <code>Q' &#x3C; P</code> costs nothing and should be done, but it improves headroom by half a percent, <strong>not by an order</strong>, and does not change the difficulty. The open problem is still the joint law of <code>(g, δ)</code> under Plancherel.</p>
 <h3>FINDING 2 — an exact identity, new to the corpus, and circular as a route</h3>
-<p>From #6825's recorded <code>g² − (2−2δ)² = k(2g−k)</code> together with <code>M₁ = Σ dμ g k</code>:</p>
+<p>From <a href="https://github.com/litlfred/qou/issues/6825">#6825</a>'s recorded <code>g² − (2−2δ)² = k(2g−k)</code> together with <code>M₁ = Σ dμ g k</code>:</p>
 <blockquote>
 <p><strong><code>2 M₁ = E_k + (P − Q)</code>,  <code>E_k := Σ dμ k² = Σ dμ (Δ Σh)²</code></strong></p>
 </blockquote>
@@ -2744,11 +2744,11 @@ cited not re-derived). The total is a weighted sum of mixed-sign terms (33+/42-)
 <p><strong>It does not.</strong> <code>E_k/μ({k≠0})</code> runs <code>1.80</code> (n=5) → <code>4.10</code> (n=20), global log-log slope <strong>0.594</strong>. The dμ-weighted mean of <code>k²</code> stays near 4, i.e. <code>|k| ~ 2</code>: <strong><code>Δ(Σh)</code> does not inherit the <code>O(√n)</code> scale of the contents, because <code>ΔA</code> and <code>ΔD</code> largely cancel in <code>k = ΔA + ΔD</code>.</strong> That is a structural fact about this edge set worth keeping independently of the bound.</p>
 <p><strong>The exponent is NOT pinned</strong> — the last six local slopes span <code>[0.315, 0.788]</code>, a factor 2.5, on a window ending at <code>n = 20</code>. Do not quote <code>√n</code>. And it still yields no route: the condition it buys (<code>Q − P &#x3C; μ({k≠0})</code>) only helps where <code>Q > P</code>, which is not the measured regime.</p>
 <h3>What the corpus-grep found that matters MORE than any of the above</h3>
-<p><strong>Nothing in the corpus relates <code>Σ dμ (Δf)²</code> to a spectral gap, a Poincaré inequality, or <code>Var_Planch(f)</code></strong> — measured zero across <code>docs/</code>, <code>computations/</code>, <code>.beans/</code>, <code>content/</code> (Lean included) for <em>Poincaré</em>, <em>log-Sobolev</em>, <em>conductance</em>. What exists is a Dirichlet-<strong>form</strong> identity for the <strong><code>qou-x631</code> kernel</strong> (<code>f = dim</code>), <strong>bilinear not energy</strong>, on the <strong>plain conductance without the <code>(|u|+|v|)</code> factor</strong> (<code>..._phase5b_dirichlet_peredge.py</code>), plus exact chain eigenvalues <code>τ₁ = 2/n</code> (<code>Σc</code>) and <code>τ₃ = 3/n</code> (<code>ω₃</code>). Both routes now want the same missing thing, and the machinery for it is <strong>held and uncited</strong>: <code>library/arxiv-1804.03926v3</code> (<em>Weighted Poincaré inequalities … Stein kernels in dimension one</em>) and <code>library/arxiv-1704.00850v3</code> (<em>Estimating the spectral gap of a trace-class Markov operator</em>) — <strong>0 citations each</strong> across <code>docs/</code> + <code>.beans/</code> + <code>computations/</code>. Fulman's own held paper has zero hits for spectral gap / Poincaré / Dirichlet.</p>
+<p><strong>Nothing in the corpus relates <code>Σ dμ (Δf)²</code> to a spectral gap, a Poincaré inequality, or <code>Var_Planch(f)</code></strong> — measured zero across <code>docs/</code>, <code>computations/</code>, <code>.beans/</code>, <code>content/</code> (Lean included) for <em>Poincaré</em>, <em>log-Sobolev</em>, <em>conductance</em>. What exists is a Dirichlet-<strong>form</strong> identity for the <strong><a href="../qou-x631/"><code>qou-x631</code></a> kernel</strong> (<code>f = dim</code>), <strong>bilinear not energy</strong>, on the <strong>plain conductance without the <code>(|u|+|v|)</code> factor</strong> (<code>..._phase5b_dirichlet_peredge.py</code>), plus exact chain eigenvalues <code>τ₁ = 2/n</code> (<code>Σc</code>) and <code>τ₃ = 3/n</code> (<code>ω₃</code>). Both routes now want the same missing thing, and the machinery for it is <strong>held and uncited</strong>: <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1804.03926v3"><code>library/arxiv-1804.03926v3</code></a> (<em>Weighted Poincaré inequalities … Stein kernels in dimension one</em>) and <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1704.00850v3"><code>library/arxiv-1704.00850v3</code></a> (<em>Estimating the spectral gap of a trace-class Markov operator</em>) — <strong>0 citations each</strong> across <code>docs/</code> + <code>.beans/</code> + <code>computations/</code>. Fulman's own held paper has zero hits for spectral gap / Poincaré / Dirichlet.</p>
 <h3>🛑 CORRECTION to a figure I was carrying, caught by the same grep</h3>
 <p><strong><code>Var(Σh)/n² = 0.0099743</code> is the ANALYTIC ASYMPTOTIC LIMIT, not a measurement.</strong> I had it as measured. The exact finite-<code>n</code> data is <strong><code>0.0191</code> (n=4) → <code>0.0140</code> (n=22)</strong> — about <strong>1.4× the limit</strong> at the top of the window, still descending. Anyone using <code>0.00997</code> as a finite-<code>n</code> input is off by ~40 % at every <code>n</code> the exact table reaches. Source: <code>2026-08-21-covariance-kernel-M1-kappa-analytic-IO-derivation.md:92</code> for the limit, <code>..._kappa_analytic_IO.py:110</code> for the data.</p>
 <h3>Scope</h3>
-<p>Sufficient is never necessary. Window <code>n ≤ 20</code> against a requirement of <code>n ≥ 79</code>; <strong>nothing here is a bound over all <code>n</code></strong> and none of the three findings closes the gap. Finding 1 improves the live route's headroom by 0.57 %; Findings 2 and 3 are recorded results that buy no route. Path 0 (<code>corpus_search</code>) was <strong>down</strong> (<code>paper-assistant</code> <code>ENOENT</code>), so <code>emptyRoots</code> is unchecked and a vocabulary blind spot is not ruled out. <strong><code>qou-k5r5</code> stays OPEN.</strong></p>
+<p>Sufficient is never necessary. Window <code>n ≤ 20</code> against a requirement of <code>n ≥ 79</code>; <strong>nothing here is a bound over all <code>n</code></strong> and none of the three findings closes the gap. Finding 1 improves the live route's headroom by 0.57 %; Findings 2 and 3 are recorded results that buy no route. Path 0 (<code>corpus_search</code>) was <strong>down</strong> (<code>paper-assistant</code> <code>ENOENT</code>), so <code>emptyRoots</code> is unchecked and a vocabulary blind spot is not ruled out. <strong><a href="./"><code>qou-k5r5</code></a> stays OPEN.</strong></p>
 <h3>2026-09-12 (cont.) — the DEPTH reading: the whole difficulty is depth-changing edges, and the free family is SHRINKING</h3>
 <p>Same probe, now <strong>9/9 PASS</strong>. In cell coordinates with <code>b = i+j</code> (anti-diagonal) and <code>c = j−i</code> (content), <code>Σh = Σ_cells b + n</code>, so <strong><code>k = Δb</code> exactly</strong>, and</p>
 <blockquote>
@@ -2758,11 +2758,11 @@ cited not re-derived). The total is a weighted sum of mixed-sign terms (33+/42-)
 <p><strong>Two consequences.</strong> If every cell sat at depth 0 (a hook), <code>k = g</code> and <code>M₁ = P > 0</code> <strong>termwise</strong> — so the entire obstruction <em>is</em> the depth. And on any edge with <code>Δm = 0</code> the integrand is <code>g·k = g² ≥ 0</code> with no inequality to solve:</p>
 <pre><code>M₁ = [Σ_{Δm=0} dμ g²]  +  [Σ_{Δm≠0} dμ g k]
 </code></pre>
-<p>first bracket unconditionally non-negative, all negative edges confined to the second. <code>Δm = 0</code> is <code>δ = 1</code>, the value #6825 already singles out, and its recorded integer criterion independently implies no <code>δ = 1</code> edge is negative — so this derives a known fact <strong>and prices it</strong>.</p>
+<p>first bracket unconditionally non-negative, all negative edges confined to the second. <code>Δm = 0</code> is <code>δ = 1</code>, the value <a href="https://github.com/litlfred/qou/issues/6825">#6825</a> already singles out, and its recorded integer criterion independently implies no <code>δ = 1</code> edge is negative — so this derives a known fact <strong>and prices it</strong>.</p>
 <p><strong>🛑 And the price kills it as a route.</strong> The unconditional part is <strong>12.33 % of <code>M₁</code> at n=20, with a DECLINING share</strong>: <code>0.356</code> (n=8), <code>0.271</code> (n=10), <code>0.225</code> (n=12), <code>0.173</code> (n=15), <code>0.123</code> (n=20). The free family <strong>shrinks as <code>n</code> grows</strong> and cannot carry a large-<code>n</code> proof; <code>87.67 %</code> of <code>M₁</code> sits on depth-changing edges and is uncontrolled here. Quoting the 12.33 % without the trend would suggest a foothold that is not there.</p>
 <p><strong>What the depth reading does buy</strong> is a sharper statement of the open problem than <code>(g, δ)</code>: <code>m ≥ 0</code> is a <em>hard pointwise constraint</em> (<code>b ≥ |c|</code> for every cell), <code>m = 0</code> picks out the first row and column exactly, and the gap is now <em>"the <code>g</code>–<code>Δm</code> anti-correlation stays above <code>−1</code> uniformly"</em> — which is the bean's own opening <code>ratio → −0.62; need ratio > −1</code> in geometric rather than algebraic terms. CONTROL 6 checks the split is exact <strong>and</strong> that every <code>Δm = 0</code> edge is non-negative per edge, not in aggregate.</p>
 <h3>2026-09-12 (cont.) — 🛑 I RETRACT my own "held and uncited machinery" recommendation: both papers are the WRONG machinery</h3>
-<p>Two entries up I wrote that nothing in the corpus relates <code>Σ dμ (Δf)²</code> to a spectral gap or Poincaré inequality, and that <em>"the machinery for it is <strong>held and uncited</strong>"</em> — naming <code>library/arxiv-1804.03926v3</code> and <code>library/arxiv-1704.00850v3</code>. <strong>I named them from their titles without opening them. Opened now, neither applies.</strong></p>
+<p>Two entries up I wrote that nothing in the corpus relates <code>Σ dμ (Δf)²</code> to a spectral gap or Poincaré inequality, and that <em>"the machinery for it is <strong>held and uncited</strong>"</em> — naming <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1804.03926v3"><code>library/arxiv-1804.03926v3</code></a> and <a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-1704.00850v3"><code>library/arxiv-1704.00850v3</code></a>. <strong>I named them from their titles without opening them. Opened now, neither applies.</strong></p>
 <table>
 <thead>
 <tr>
@@ -2789,7 +2789,7 @@ cited not re-derived). The total is a weighted sum of mixed-sign terms (33+/42-)
 <p>So the honest status is stronger than before, not weaker: the Poincaré/Dirichlet gap for this weighted form is real <strong>and the corpus does not hold a source that fills it</strong> — so it is an analytic build, not a citation, which is exactly the conclusion the 2026-09-03 entry reached for the Olver/Bessel route by a different road.</p>
 <p><strong>Method disclosure, so this is re-checkable and not over-read:</strong> I read section titles and term frequencies across each paper's <code>sections/</code>, not full proofs. That is enough to establish setting (1-d absolutely continuous / Monte-Carlo estimation) and therefore inapplicability to a discrete Dirichlet form; it is <strong>not</strong> a claim that the papers contain nothing else of use.</p>
 <h2>2026-09-12 — Poincare degeneracy worry REMOVED; gap still OPEN</h2>
-<p><code>folio/quantum-observable-universe/lean/QOU/MassTheory/WeightedDirichletPoincare.lean</code>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/WeightedDirichletPoincare.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/WeightedDirichletPoincare.lean</code></a>
 (8 declarations, sorry-free, <code>lean -DautoImplicit=false -s 65536</code> exit 0, zero
 warnings, <code>#print axioms</code> sorryAx 0).</p>
 <p><strong>The claim.</strong> <code>1 &#x3C;= |u| + |v|</code> on every up-down edge of the Young lattice, so
@@ -2815,9 +2815,9 @@ all of <code>L^2</code>).</p>
 unchanged: an upper bound on <code>Q = Sum dmu (2 - 2 delta)^2</code>, or a direct
 termwise/support argument on <code>M1 = Sum dmu g k</code>.</p>
 <h2>2026-09-13 — rho is CONCAVE, so the site-density input is ONE MOMENT of kappa, not the distribution</h2>
-<p><code>computations/deltalambda/wlambda_covariance_epic_M1_site_density_jensen_reduction.py</code>,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/wlambda_covariance_epic_M1_site_density_jensen_reduction.py"><code>computations/deltalambda/wlambda_covariance_epic_M1_site_density_jensen_reduction.py</code></a>,
 <strong>7/7 PASS, exit 0, 22.5 s</strong>, exact <code>Fraction</code> for kappa and all first moments, mpmath 40 dps
-for <code>rho</code>. No float64. PR #7291.</p>
+for <code>rho</code>. No float64. <a href="https://github.com/litlfred/qou/pull/7291">PR #7291</a>.</p>
 <p>Corpus-greped first (six paths). <code>..._M1_jensen_route.py</code> already applies Jensen <strong>in this
 arc</strong>, but to a different object — the area functional <code>A_sigma</code>, for the opposite-sign
 edges. Jensen on the SITE distribution is absent, and so is any use of <code>rho</code>'s concavity.</p>
@@ -2877,27 +2877,27 @@ while the prose names the weaker. The recorded number is correct; only the descr
 a different object. Not fixed here (it is the sibling's file and the arc is live).</p>
 <h3>What I looked for and did NOT find — four things already in the corpus</h3>
 <p>Recorded so the next agent does not re-derive them: <code>M_1 ~ Cov(Sum_cells c^2, Sum_cells(i+j))</code>
-is the PR #5366 antidiagonal reformulation; <code>Sum_h = Sum_u d_u(d_u + |u|) = D + A</code> is already
+is the <a href="https://github.com/litlfred/qou/pull/5366">PR #5366</a> antidiagonal reformulation; <code>Sum_h = Sum_u d_u(d_u + |u|) = D + A</code> is already
 the <code>D + A</code> identity; <code>P = E_w(A) = E(A,W)</code> because <code>Delta W = g (|u|+|v|)</code> exactly is the
 Fulman identity; and <code>D</code> non-increasing away from the main diagonal (whence
 <code>g > 0 => Delta_m &#x3C;= -1</code> on same-sign edges) is <code>..._M1_telescoping_route.py</code>'s <em>"on the
 positive axis D is non-increasing and 1-Lipschitz"</em>. All four were re-derived independently
 here and all four were already held.</p>
-<p><code>qou-k5r5</code> stays OPEN.</p>
+<p><a href="./"><code>qou-k5r5</code></a> stays OPEN.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <h2>Round 82 Execution Note (2026-11-17T10:13:44Z)</h2>
 <ul>
 <li><strong>Status</strong>: <code>in-progress</code> (PR awaiting merge; no unilateral closure).</li>
-<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <code>22907bca8b5dd626221c15ea2658a1f14545c5be</code>).</li>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8294"><code>litlfred/qou#8294</code></a> (<code>feat/qou-b9cj-ck2w-k5r5-ndt5-x3iv-x631</code>, HEAD <a href="https://github.com/litlfred/qou/commit/22907bca8b5dd626221c15ea2658a1f14545c5be"><code>22907bca8b5dd626221c15ea2658a1f14545c5be</code></a>).</li>
 <li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/PretzelSymmetryAdaptedGradingAndSubstrateBranchBrick.lean</code> (wired into <code>QOU.lean</code>, compiled with Lean 4.24.0, 0 findings across all 7 static Lean audits).</li>
 <li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/pretzel_symmetry_adapted_grading_and_substrate_branch_brick_probe.py</code> &#x26; <code>computations/probes/pretzel-symmetry-adapted-grading-and-substrate-branch-brick.witness.json</code> (<code>scriptCommitSha = caec3a2639d9338bfaf9aa9d455a0ab97b427071</code>, <code>scriptHash = 428700c5c7bd</code>, <code>outputHash = 27ee54e84b99cf035202cc1272490bd167d1f4ad8e861ae3bd043848cca760e3</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8294, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-11: "beans(qou-k5r5): the tilt derivative is PROVED in Lean, sorry-free -- and the answer to 'all assertions proved in lean?'"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8294">#8294</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-11: "beans(<a href="./">qou-k5r5</a>): the tilt derivative is PROVED in Lean, sorry-free -- and the answer to 'all assertions proved in lean?'"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)</h2>
-<p>Verdict: APPLIES for its own question (M_1 > 0, pure Plancherel). One stale premise in a cross-citation: the 2026-09-11 note cites the A=4 Magnus sign P_total = +34.126 (sign map -,+,+). That figure is doubly superseded: (1) it is the quantum-Plancherel arm, refused by the 2026-09-13 ruling ADOPT WENZL (qou-za3q; Wenzl gives -,-,-), and (2) every Magnus sign map computed from atom_braid_word_3A is a record of a superseded word (docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md line 17). Nothing in this bean's own argument rests on it.</p>
+<p>Verdict: APPLIES for its own question (M_1 > 0, pure Plancherel). One stale premise in a cross-citation: the 2026-09-11 note cites the A=4 Magnus sign P_total = +34.126 (sign map -,+,+). That figure is doubly superseded: (1) it is the quantum-Plancherel arm, refused by the 2026-09-13 ruling ADOPT WENZL (<a href="../qou-za3q/">qou-za3q</a>; Wenzl gives -,-,-), and (2) every Magnus sign map computed from atom_braid_word_3A is a record of a superseded word (docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md line 17). Nothing in this bean's own argument rests on it.</p>
 
 
 </section>

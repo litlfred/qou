@@ -1214,7 +1214,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Audit: <code>docs/audits/2026-08-16-unlabelled-prose-coverage.md</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-unlabelled-prose-coverage.md"><code>docs/audits/2026-08-16-unlabelled-prose-coverage.md</code></a>.</p>
 <p>Chapter manifests list <strong>3571</strong> slugs; <code>walkBlocks</code> yields <strong>63 fewer</strong>. Every
 one of the 63 is listed in a chapter (so it renders into the paper), calls
 <code>prose(...)</code>, has a <code>.md</code> narrative — <strong>27,390 words</strong> across them — and carries
@@ -1257,11 +1257,11 @@ quietest. The number to weigh is how much of those 27,390 words is prose a
 criterion would actually have an opinion about — that is worth measuring before
 choosing, and is not measured here.</p>
 <h2>How this was found</h2>
-<p>By asking the complement of the question that produced folio-assistant <code>#125</code>.
+<p>By asking the complement of the question that produced folio-assistant <a href="https://github.com/litlfred/qou/issues/125"><code>#125</code></a>.
 That one found <code>walkBlocks</code> <strong>admitting</strong> a non-block (an audit script with
 manifest source in a template literal, walked as <code>prop:x</code>). This asks whether it
 <strong>misses</strong> real ones. Both directions were worth checking; only one had been.</p>
-<h2>2026-08-16 — fixed in folio-assistant #127, and my prediction was wrong</h2>
+<h2>2026-08-16 — fixed in folio-assistant <a href="https://github.com/litlfred/qou/issues/127">#127</a>, and my prediction was wrong</h2>
 <p>Option 3 taken: <code>walkBlocks(root, { includeUnlabelled })</code>, default <strong>false</strong> so
 the dependency graph is unchanged, and <code>qa-sweep</code> opts in. Unlabelled blocks are
 yielded under their <strong>slug</strong> — the identity these sidecars already use, so the

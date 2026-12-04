@@ -1269,7 +1269,7 @@ imprecise side); or compute χ^λ(σ-word) symbolically in ℚ(q) at n=6 and
 evaluate, which settles it outright. The n=6-only character of the defect is the
 strongest clue and should be explained, not worked around.</p>
 <p><strong>Severity:</strong> the producer prints this and <strong>exits 0</strong>, so a 0/11 mismatch is
-invisible to the harness — the same silent-failure shape as <code>qou-9d6h</code>.</p>
+invisible to the harness — the same silent-failure shape as <a href="../qou-9d6h/"><code>qou-9d6h</code></a>.</p>
 <h2>RESOLVED 2026-08-16 — neither path is wrong; the producer under-precises n=6</h2>
 <p>Ran the matrix-M build in-process with guard digits (<code>mp.mp.dps = dps + 10</code>)
 and compared to the Rust <code>chi_q_via_gp</code> value:</p>
@@ -1312,7 +1312,7 @@ exactly <code>dps</code>. Then re-emit the deuteron cache and the cross-check sh
 11/11. Worth confirming the guard-digit margin needed scales with n before
 picking a constant.</p>
 <p><strong>Still true and still worth fixing separately:</strong> the producer prints the 0/11
-and exits 0, so the harness cannot see it (same shape as <code>qou-9d6h</code>).</p>
+and exits 0, so the harness cannot see it (same shape as <a href="../qou-9d6h/"><code>qou-9d6h</code></a>).</p>
 <h2>CORRECTION 2026-08-16 — my "under-precises n=6" conclusion was WRONG</h2>
 <p>I recorded above that the producer loses ~43 digits at n=6. That is not what
 happens, and the correction matters because the real defect is worse.</p>
@@ -1363,11 +1363,11 @@ of that χ cache has been reading it.</p>
 caches, so the deuteron was the only stale member.</p>
 <p><strong>The severity is the silence.</strong> The producer prints <code>0/11</code> and exits 0, so the
 harness records <code>ok</code>. Two independent detectors — this cross-check and
-<code>qou-9d6h</code>'s probe — both reported real defects into a channel nothing reads.
+<a href="../qou-9d6h/"><code>qou-9d6h</code></a>'s probe — both reported real defects into a channel nothing reads.
 That is the pattern worth fixing generally, not the deuteron number.</p>
 <hr>
-<h2>CLOSED 2026-09-08 — artifact repaired and root cause guarded. The residual this bean calls "the pattern worth fixing generally" is SPLIT OUT to <code>qou-li9a</code>, still live.</h2>
-<p>Verified on <code>main</code> <code>a61496dbc82</code>, both halves.</p>
+<h2>CLOSED 2026-09-08 — artifact repaired and root cause guarded. The residual this bean calls "the pattern worth fixing generally" is SPLIT OUT to <a href="../qou-li9a/"><code>qou-li9a</code></a>, still live.</h2>
+<p>Verified on <code>main</code> <a href="https://github.com/litlfred/qou/commit/a61496dbc82"><code>a61496dbc82</code></a>, both halves.</p>
 <h3>1. The artifact carries the fresh value</h3>
 <p>Both deuteron caches — 50 dps and 90 dps — read
 <code>tr_M_at_q0 = 2.17544681693623666235393297…</code> with 11 partitions. That is this
@@ -1399,9 +1399,9 @@ function ends</p>
 <em>matched</em>. <code>0/11</code> and <code>11/11</code> both exit 0 today.</p>
 <p>That is exactly what this bean warned about, and it is why the deuteron staleness
 survived: the detector was firing on every run into a channel nothing reads.</p>
-<p><strong>Split out as <code>qou-li9a</code></strong> rather than held here, because it is a different
+<p><strong>Split out as <a href="../qou-li9a/"><code>qou-li9a</code></a></strong> rather than held here, because it is a different
 scope — a contract change on every caller of this producer, not a repair to the
-deuteron. <code>qou-9d6h</code> (<code>completed</code>) is the same defect in
+deuteron. <a href="../qou-9d6h/"><code>qou-9d6h</code></a> (<code>completed</code>) is the same defect in
 <code>deuteron_tower_fusion_frame_probe</code> and is the precedent to follow; the new bean
 says to measure the caller set before changing the exit code, and not to widen
 the tolerance to keep callers green.</p>

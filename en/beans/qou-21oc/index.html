@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T22:56:10Z">2026-09-12 22:56 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T11:20:40Z">2026-11-24 11:20 UTC</time></td></tr>
     </tbody></table>
@@ -1223,8 +1223,8 @@ details.bb-more > .bb-log-list {
 <h2>What was done</h2>
 <p>Owner ruled 2026-09-12, of four options for the Pass-2 sign gate in
 <code>hecke_core_legacy.unified_iterative_correction</code>, to take two: <strong>drop the gate</strong>
-and <strong>hunt the primal LP</strong>. The hunt is PR #7251 and does not reverse the drop.
-This is the drop — PR #7253, on <code>claude/stalled-agents-em-linking-jilmbv</code>.</p>
+and <strong>hunt the primal LP</strong>. The hunt is <a href="https://github.com/litlfred/qou/pull/7251">PR #7251</a> and does not reverse the drop.
+This is the drop — <a href="https://github.com/litlfred/qou/pull/7253">PR #7253</a>, on <code>claude/stalled-agents-em-linking-jilmbv</code>.</p>
 <p>Removed:</p>
 <pre><code class="language-python">if s.get('final_tr_sign', 1) &#x3C;= 0:
     gated_total += s['cumul_partition']
@@ -1316,7 +1316,7 @@ bare figure.</strong> Q2 is the gated companion of the same run, now reported as
 </table>
 <p><strong>A bare "the ungated total is -0.4122 MeV" is the <code>k_exact = 4</code> figure</strong>, not
 the production number, which is <code>-17.69</code>. Every prior statement of the gate's
-size (the old code comment, #7251's table, #7237's content-block rewrite) quotes
+size (the old code comment, <a href="https://github.com/litlfred/qou/issues/7251">#7251</a>'s table, <a href="https://github.com/litlfred/qou/issues/7237">#7237</a>'s content-block rewrite) quotes
 <code>k_exact = 4</code> without saying so -- corrected at all of them here.</p>
 <p><strong>Q3 -- a THIRD quantity, reconciled here for the first time.</strong>
 <code>uic_sign_forced_by_gate_probe</code> sums over partitions with <code>k &#x3C;= 6</code> from the
@@ -1335,7 +1335,7 @@ restores the old numbers.</strong> That is selection against the target.</p>
 <h2>Two numbers that were not on the record before</h2>
 <ol>
 <li><strong>The production-default factor is 1.93, not 3.4-4.6.</strong> Every prior statement
-of the gate's size (the code comment, #7251's table, #7237's content-block
+of the gate's size (the code comment, <a href="https://github.com/litlfred/qou/issues/7251">#7251</a>'s table, <a href="https://github.com/litlfred/qou/issues/7237">#7237</a>'s content-block
 rewrite) quotes <code>k_exact = 4</code>. At the production default (193 partitions,
 425.5 s wall for one atom) the gate admitted <strong>94 of 193</strong> blocks and <strong>52 %</strong>
 of the magnitude, against 4 of 10 and 22 % at <code>k_exact = 4</code>. Its grip LOOSENS
@@ -1344,7 +1344,7 @@ as the partition set grows.</li>
 across <code>k_exact = 4 / 5 / 11</code>. Quote the tier with any UIC number.</li>
 </ol>
 <h2>Why (refuted sorry-free, not merely doubted)</h2>
-<p><code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (#7251) — four
+<p><code>QOU.MassTheory.UICGateNotFromComplementarySlackness</code> (<a href="https://github.com/litlfred/qou/issues/7251">#7251</a>) — four
 mismatches: index set (NF basis <code>d = n!</code> vs partitions <code>p(n)</code>), argument (CS
 constrains <code>(Gx*)_i</code>, the gate reads an input <code>t_λ</code>), direction (<code>0 &#x3C;= (Gx)_i</code>
 makes <code>&#x3C;= 0</code> and <code>= 0</code> the same predicate on any feasible point), no unique
@@ -1371,11 +1371,11 @@ updated: <code>where_the_a_dependence_is_lost_probe.py:182</code>,
 <ul>
 <li><strong>The sign is still wrong and unexplained.</strong> The gate was a candidate
 explanation and is now excluded — a narrowing, not an answer.</li>
-<li><code>qou-brng</code> and <code>qou-zlra</code> stay open (rule 13a; no conjecture closed here).</li>
-<li><code>qou-ai7v</code> and <code>qou-px38</code> — two further carriers of the same disproved
+<li><a href="../qou-brng/"><code>qou-brng</code></a> and <a href="../qou-zlra/"><code>qou-zlra</code></a> stay open (rule 13a; no conjecture closed here).</li>
+<li><a href="../qou-ai7v/"><code>qou-ai7v</code></a> and <a href="../qou-px38/"><code>qou-px38</code></a> — two further carriers of the same disproved
 argument in the same file, recorded and deliberately not changed.</li>
-<li><strong>Merge-order dependency:</strong> #7237 rewrites
-<code>folio/quantum-observable-universe/mass-theory/unified-iterative-correction.md</code>
+<li><strong>Merge-order dependency:</strong> <a href="https://github.com/litlfred/qou/issues/7237">#7237</a> rewrites
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/unified-iterative-correction.md"><code>folio/quantum-observable-universe/mass-theory/unified-iterative-correction.md</code></a>
 to state the gate as part of the proposition ("the total ... is the sum ...
 over those λ whose final seminormal trace satisfies tr &#x3C;= 0") plus a "Scope of
 the selection rule" section. After the drop that text is wrong. <strong><code>main</code>'s
@@ -1387,9 +1387,9 @@ so nothing was edited here; whichever PR lands second must reconcile.</li>
 <p><strong>TIER: <code>k_exact = k_max = K_PARTITION_MAX = 11</code>, the production default</strong>, for
 every figure in this section. Kernel live (<code>_HAS_LP_KERNEL = True</code>,
 <code>pyhecke_native 0.9.0</code>), <code>COMPUTE_DPS = 70</code>. Producer
-<code>computations/binding_energy_ungated_deuteron_measurement.py</code>, 2361.9 s total;
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/binding_energy_ungated_deuteron_measurement.py"><code>computations/binding_energy_ungated_deuteron_measurement.py</code></a>, 2361.9 s total;
 log <code>/tmp/binding_energy_ungated_deuteron_measurement.log</code>.</p>
-<p>The post-drop deuteron value in <code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code>
+<p>The post-drop deuteron value in <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-02-binding-energy-first-corrected-value.md"><code>docs/audits/2026-09-02-binding-energy-first-corrected-value.md</code></a>
 was written <strong>by arithmetic</strong> on that document's own three-term decomposition
 and marked "derived, NOT measured". That terms 2 and 3 are gate-independent had
 been established by <strong>reading</strong> <code>binding_energy</code>, never by running it. This is
@@ -1476,7 +1476,7 @@ have become baseline backlog on the next ratchet run.</p>
 <strong>11</strong>. The substantive claim — all pre-existing, none naming a file touched
 here — is unaffected and was re-verified on a second full run.)</em></p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8396">#8396</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <p>Verified on origin/main (8ec51e68547): UIC Pass-2 sign gate dropped per owner ruling + uic-sign-decomposition.witness.json (allPassed: true) + AME registry fix landed in 7c2cf8dacef, 314b1abaec4.</p>
 
 

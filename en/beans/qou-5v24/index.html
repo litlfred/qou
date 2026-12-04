@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Reproduced 2026-08-26 while merging PR #5820.</p>
+<p>Reproduced 2026-08-26 while merging <a href="https://github.com/litlfred/qou/pull/5820">PR #5820</a>.</p>
 <p>The two tools use DIFFERENT CLOCKS for 'is this olean current':</p>
 <ul>
 <li>scripts/lean_cone_build.py  -- olean mtime vs source MTIME</li>
@@ -1246,7 +1246,7 @@ is specifically clean-file-committed-after-build.</li>
 <li>make the rebuilder use the guard's _effective_source_time so the two agree.</li>
 </ul>
 <p>Hit a THIRD time, 2026-08-26, same session. Raising priority: this is not a one-off, it fires whenever the natural verify-then-commit order is used, which is every time.</p>
-<p>MITIGATED 2026-08-26 (rides on PR #5822). Not yet fully fixed -- the two notions are still different, this just makes the documented path terminate.</p>
+<p>MITIGATED 2026-08-26 (rides on <a href="https://github.com/litlfred/qou/pull/5822">PR #5822</a>). Not yet fully fixed -- the two notions are still different, this just makes the documented path terminate.</p>
 <ul>
 <li>scripts/lean_cone_build.py gains -B/--force, which makes fresh() always return
 False. Its docstring now states the mtime-vs-commit-time divergence and the
@@ -1265,8 +1265,8 @@ in the original note stand; the guard's commit-time rule is deliberate (a fresh
 clone stamps every source with checkout time, so raw mtime would flag everything),
 so the fix is probably to teach the REBUILDER the same rule rather than to weaken
 the guard.</p>
-<h2>FIXED 2026-08-26 — 593cdea2c4 (PR #5822)</h2>
-<p><code>scripts/lean_freshness.py</code> now holds the ONE definition; both tools import it.
+<h2>FIXED 2026-08-26 — 593cdea2c4 (<a href="https://github.com/litlfred/qou/pull/5822">PR #5822</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean_freshness.py"><code>scripts/lean_freshness.py</code></a> now holds the ONE definition; both tools import it.
 The rebuilder gates on <code>effective_source_time</code> — the same commit-time rule the
 guard uses — so it can no longer call fresh an olean the guard calls stale.</p>
 <p><code>-B/--force</code> (68b2634a3e) was the first fix and was a workaround: it made the
@@ -1286,7 +1286,7 @@ then guard rc=0 — it terminates</li>
 </ul>
 <p>Also fixed here: dirty-set matching is worktree-relative rather than cwd-relative
 (a cwd-relative path silently fails to match <code>git status</code> output, making an edited
-file read as clean), and the guard prints its own registry size — PR #5822's body
+file read as clean), and the guard prints its own registry size — <a href="https://github.com/litlfred/qou/pull/5822">PR #5822</a>'s body
 said 53 entries against a measured 51.</p>
 <h2>CORRECTION 2026-08-26 — the commit-time fix above was itself defective (d5d76e6f01)</h2>
 <p>The entry above says commit time is "the RIGHT rule for the rebuilder on its own

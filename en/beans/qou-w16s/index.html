@@ -1215,9 +1215,9 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found refreshing witnesses for the C->D excision (<code>qou-cds1</code>, PR #5565).</p>
+<p>Found refreshing witnesses for the C->D excision (<a href="../qou-cds1/"><code>qou-cds1</code></a>, <a href="https://github.com/litlfred/qou/pull/5565">PR #5565</a>).</p>
 <h2>The measurement</h2>
-<p><code>computations/probes/borromean_per_lambda_fr_probe.py</code> re-run on current main,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/borromean_per_lambda_fr_probe.py"><code>computations/probes/borromean_per_lambda_fr_probe.py</code></a> re-run on current main,
 SOURCE UNMODIFIED. Against its committed witness, <strong>174 numeric mathematical
 fields move</strong> (ephemeral/provenance excluded), the largest by a factor of 3.3:</p>
 <pre><code>data/results/w_chi_over_d::both/rows/3H/B_tower
@@ -1243,10 +1243,10 @@ prior:</p>
 <li><strong>The convention C->D switch in the binding channel.</strong> <code>w_chi_over_d</code> weights
 by chi over dimension; <code>wedderburn_jones_markov.y_lambda_at</code> and
 <code>closed_form_tau_M.markov_z</code> both moved to D on 2026-08-09, and main landed
-further habiro convention-D regenerations TODAY (<code>cde2fbcd89</code>,
-<code>4a217671fc</code>). If so this is the owner's own ruling propagating, and the new
+further habiro convention-D regenerations TODAY (<a href="https://github.com/litlfred/qou/commit/cde2fbcd89"><code>cde2fbcd89</code></a>,
+<a href="https://github.com/litlfred/qou/commit/4a217671fc"><code>4a217671fc</code></a>). If so this is the owner's own ruling propagating, and the new
 number is the correct one — but that has to be shown, not assumed.</li>
-<li>The CODATA literal correction (<code>98acdf5024</code>) — but that is a 1.4 ppb input
+<li>The CODATA literal correction (<a href="https://github.com/litlfred/qou/commit/98acdf5024"><code>98acdf5024</code></a>) — but that is a 1.4 ppb input
 change and cannot produce 3.3x.</li>
 <li>A genuine defect introduced upstream.</li>
 </ol>
@@ -1263,9 +1263,9 @@ a defect and this bean becomes its tracker.</p>
 <p>Bisected as planned. Lead (1) confirmed causally and quantitatively; the witness
 is now committed.</p>
 <p><strong>Timing.</strong> The probe's committed witness is dated <strong>2026-07-02</strong>. Its input
-<code>computations/y-lambda-at-q0.witness.json</code> was regenerated to convention D on
-<strong>2026-08-10</strong> (<code>7665e0e4bf</code> "regen: 54 witnesses to convention D",
-<code>506ac91350</code> "convention-D cascade"). The probe witness predates the cascade by
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/y-lambda-at-q0.witness.json"><code>computations/y-lambda-at-q0.witness.json</code></a> was regenerated to convention D on
+<strong>2026-08-10</strong> (<a href="https://github.com/litlfred/qou/commit/7665e0e4bf"><code>7665e0e4bf</code></a> "regen: 54 witnesses to convention D",
+<a href="https://github.com/litlfred/qou/commit/506ac91350"><code>506ac91350</code></a> "convention-D cascade"). The probe witness predates the cascade by
 five weeks, so its <code>y_lambda</code> inputs were still convention C.</p>
 <p><strong>Mechanism, from the y_lambda witness across that commit:</strong></p>
 <pre><code>n=3, partition (3)       C 0.41539578633  ->  D 0.50540422650   x1.2167
@@ -1288,10 +1288,10 @@ kind the excision exists to clear, and finding it is the excision working: a
 convention-C value was still live in a committed witness five weeks after the
 cascade that was meant to remove it.</p>
 <p>Worth noting for the wider sweep: this witness was NOT in the 58 convention-C
-witnesses <code>qou-z11r</code> triaged, because it carries no <code>z</code> spelling of its own --
+witnesses <a href="../qou-z11r/"><code>qou-z11r</code></a> triaged, because it carries no <code>z</code> spelling of its own --
 it inherits C purely through <code>y_lambda</code>. Any C-surface measurement keyed on
 source spellings or on <code>z</code> values will miss this whole class. That is a
-detector-blindness note for <code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code>.</p>
+detector-blindness note for <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>.</p>
 
 
 </section>

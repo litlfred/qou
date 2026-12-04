@@ -1177,7 +1177,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1203,7 +1203,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>bug</td></tr>
       <tr><th scope="row">Priority</th><td>—</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <code>qou-myts</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-27T20:29:09Z">2026-11-27 20:29 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T11:36:00Z">2026-11-28 11:36 UTC</time></td></tr>
     </tbody></table>
@@ -1219,8 +1219,8 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>The witness-value-copy ratchet in scripts/precision-gates.sh is RED on main at computations/probes/gg_ntower/gg_scalar_per_step_probe.py:96, which hard-codes 1.75923699418 (F_required on the z_D order-zero base, per AGENTS.md) taken from the protium witness. Fix at the producer: read the value from its witness or derive it in mpmath, instead of copying the literal. Reported by several threads on 2026-11-27 as pre-existing on main. The other red, the raw-float64 ratchet on binding-scale-tl.witness.json, is fixed by PR #9656.</p>
-<p>Closed post-merge: hardcoded literals in <code>gg_scalar_per_step_probe.py</code> replaced by 80-dps proton-pinned derivation and landed on <code>origin/main</code> in PR #10000.</p>
+<p>The witness-value-copy ratchet in scripts/precision-gates.sh is RED on main at computations/probes/gg_ntower/gg_scalar_per_step_probe.py:96, which hard-codes 1.75923699418 (F_required on the z_D order-zero base, per AGENTS.md) taken from the protium witness. Fix at the producer: read the value from its witness or derive it in mpmath, instead of copying the literal. Reported by several threads on 2026-11-27 as pre-existing on main. The other red, the raw-float64 ratchet on binding-scale-tl.witness.json, is fixed by <a href="https://github.com/litlfred/qou/pull/9656">PR #9656</a>.</p>
+<p>Closed post-merge: hardcoded literals in <code>gg_scalar_per_step_probe.py</code> replaced by 80-dps proton-pinned derivation and landed on <code>origin/main</code> in <a href="https://github.com/litlfred/qou/pull/10000">PR #10000</a>.</p>
 
 
 </section>

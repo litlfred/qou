@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Owner flag: "why using float?? ?forbidden!"  Correct — <code>docs/precision-goals.md</code>
+<p>Owner flag: "why using float?? ?forbidden!"  Correct — <a href="https://github.com/litlfred/qou/blob/HEAD/docs/precision-goals.md"><code>docs/precision-goals.md</code></a>
 forbids float64 in the hot path of anything feeding a witnessed quantity, and
 <code>compute-precision-auditor</code> rule 4 forbids calling a float64 agreement "exact".
 The whole arc broke both.</p>
@@ -1252,8 +1252,8 @@ hierarchy, the 12-ordering sweep — stays a float64 measurement. Sign and
 magnitude claims with margins ~1e13 above the float64 floor, so not in doubt
 the way a 1e-15 residual was, but NOT exact and not to be quoted as exact.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Forward-pointer blocks on the four probes that quoted a residual as
-evidence (<code>0d5c3f9972a</code>).</li>
-<li class="task-list-item"><input type="checkbox" checked disabled> Lean: <code>QOU/Mass/SubsetCumulantRecursion.lean</code> (<code>dce9420f3b8</code>) — reconstruction,
+evidence (<a href="https://github.com/litlfred/qou/commit/0d5c3f9972a"><code>0d5c3f9972a</code></a>).</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Lean: <code>QOU/Mass/SubsetCumulantRecursion.lean</code> (<a href="https://github.com/litlfred/qou/commit/dce9420f3b8"><code>dce9420f3b8</code></a>) — reconstruction,
 the size-only <code>c_k</code> recursion, mixed cumulants vanish across an additive
 split, the seminormal radicand <code>a·a' = −1/[ρ]²</code>, and the Hecke root product.
 Sorry-free, axioms <code>propext/Classical.choice/Quot.sound</code> only, recompiled
@@ -1303,8 +1303,8 @@ tables from the sidecars rather than quoting logs.</li>
 recursion, mixed cumulants vanish across an additive split, seminormal
 radicand, Hecke roots), wired into the exposition as
 <code>prop:subset-cumulant-recursion</code>.</li>
-<li>Engine + runners committed under <code>computations/_exact_trace_engine.py</code> and
-<code>computations/_exact_trace_runs/</code> (two runs had been lost to resets).</li>
+<li>Engine + runners committed under <a href="https://github.com/litlfred/qou/blob/HEAD/computations/_exact_trace_engine.py"><code>computations/_exact_trace_engine.py</code></a> and
+<a href="https://github.com/litlfred/qou/tree/HEAD/computations/_exact_trace_runs"><code>computations/_exact_trace_runs/</code></a> (two runs had been lost to resets).</li>
 <li>Order six: <code>the_size_only_recursion_reaches_order_six_probe</code> — c_6 =
 −6.598, signs + − − + −, magnitudes not decaying in the exchangeable case.</li>
 </ul>

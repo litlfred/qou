@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<h2>Scope (PR #5260, owner directive "no f64 path")</h2>
+<h2>Scope (<a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a>, owner directive "no f64 path")</h2>
 <p><code>wedderburn_lp_ew_wiring.py</code> runs float64 end-to-end and its witness carries
 <strong>62 raw float64 fields</strong>, tolerated by an entry in
 <code>raw-float64-baseline.json</code>. Baselines drain, never grow — this is the drain.</p>
@@ -1234,8 +1234,8 @@ it is f64 regardless of what the LP solver can do.</p>
 <li><code>pyhecke.lp_dual_solver.solve_..._mpfr</code> (line 292) solves at ≈50 dps and
 takes decimal strings, so the boundary adds no truncation.</li>
 <li><code>gram.gram_matrix_mp_strings()</code> / <code>tr_m_mp_strings()</code> feed exactly that
-boundary — and were returning <strong>convention C</strong> until PR #5260 fixed them
-(bean qou-h4ab). Any earlier attempt at this migration would have moved
+boundary — and were returning <strong>convention C</strong> until <a href="https://github.com/litlfred/qou/pull/5260">PR #5260</a> fixed them
+(bean <a href="../qou-h4ab/">qou-h4ab</a>). Any earlier attempt at this migration would have moved
 onto wrong numbers, 18.5 % off.</li>
 </ul>
 <p><strong>Blockers, measured:</strong></p>
@@ -1268,7 +1268,7 @@ to be validated against.</p>
             --bin clarabel-operator-selection-lp     # 53.4 s, exit 0
 </code></pre>
 <p>System GMP/MPFR were already present, so <code>rug</code> compiled without setup. It was
-never built here, not unbuildable. This also un-blocks bean qou-cp1w's demo —
+never built here, not unbuildable. This also un-blocks bean <a href="../qou-cp1w/">qou-cp1w</a>'s demo —
 same binary.</p>
 <p><strong>Blocker 2 — "cross-check to 1e-25" — is NOT achievable as written, and I
 should not have recorded it as a prerequisite deliverable without reading the
@@ -1302,7 +1302,7 @@ mp twin. That is the actual bulk of this bean and none of it is done.</p>
 <h2>Blocker 2 RESOLVED — replaced, not satisfied (2026-08-19)</h2>
 <p>The stated goal ("cross-check against scipy to 1e-25") is unachievable, so it
 was replaced with a check that answers the same question without an oracle:
-<code>computations/lp_dual_kkt_residual_50dps.py</code>.</p>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/lp_dual_kkt_residual_50dps.py"><code>computations/lp_dual_kkt_residual_50dps.py</code></a>.</p>
 <p>KKT verified against the problem data at 50 dps — primal equality, primal
 inequality, bounds, dual sign, dual feasibility, strong duality, complementary
 slackness — with every input entering as a decimal string and every operation
@@ -1344,7 +1344,7 @@ next real step, and the KKT check above is now available to validate whatever
 it produces.</p>
 <hr>
 <h2>Blocker 3: the mp Hoefsmit builder ALREADY EXISTS on main (2026-08-19)</h2>
-<p><code>computations/hoefsmit_mpmath.py</code> landed in PR #5264 ("NO FLOAT64 in probes"),
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hoefsmit_mpmath.py"><code>computations/hoefsmit_mpmath.py</code></a> landed in <a href="https://github.com/litlfred/qou/pull/5264">PR #5264</a> ("NO FLOAT64 in probes"),
 merged to main 2026-08-19. Its rationale is verbatim the blocker recorded here:</p>
 <blockquote>
 <p>the numpy fast path is float64 <strong>by construction</strong> — <code>BlockCache</code> computes its
@@ -1363,8 +1363,8 @@ to pick it up.</p>
 functions, and drop the <code>float(sympy.Float(Q_50_DIGIT_STR, 50))</code> truncations at
 lines 133/204/346. The validation for whatever that produces already exists —
 <code>lp_dual_kkt_residual_50dps.py</code>, oracle-free at 50 dps.</p>
-<h2>Sibling convergence: PR #5265 fixed the same gram.py sites</h2>
-<p>#5265 ("Convention-D tranche ... pyhecke.gram was straddling C and D
+<h2>Sibling convergence: <a href="https://github.com/litlfred/qou/pull/5265">PR #5265</a> fixed the same gram.py sites</h2>
+<p><a href="https://github.com/litlfred/qou/issues/5265">#5265</a> ("Convention-D tranche ... pyhecke.gram was straddling C and D
 internally") independently made the SAME three C->D corrections I did — <code>z_mp</code>,
 <code>tr_m_mp</code>, and <code>gram_matrix_mp</code>'s inline <code>z_</code>. Posted on their PR citing it and
 proposing they land first, since their branch is scoped to convention D and

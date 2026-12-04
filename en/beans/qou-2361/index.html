@@ -1215,7 +1215,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Found while attributing a witness refresh on the cds1 branch (PR #5448).</p>
+<p>Found while attributing a witness refresh on the cds1 branch (<a href="https://github.com/litlfred/qou/pull/5448">PR #5448</a>).</p>
 <h2>The split</h2>
 <pre><code>q_muon_at()                          -> 1.109978595642739929  (= C, CODATA 2022)
 q-pinning-50-digit.witness.json      -> 1.10997859555733471989 (= A)
@@ -1244,7 +1244,7 @@ untouched, so the corpus is now HALF-migrated.</li>
 <h2>Not done here, deliberately</h2>
 <p>Did not touch the anchor-defining witness. AGENTS.md rule 1 forbids re-pinning
 it as a migration move (it redefines what 'muon' means; a prior attempt at this
-class broke main for 208 producers, qou-m9xp). Whether to complete A->C or to
+class broke main for 208 producers, <a href="../qou-m9xp/">qou-m9xp</a>). Whether to complete A->C or to
 revert q_muon_at() to the recorded string is the owner's call and is the
 substance of the held A->C item.</p>
 <h2>Suggested triage</h2>
@@ -1252,8 +1252,8 @@ substance of the held A->C item.</p>
 <li>Decide direction (complete A->C, or restore q_muon_at() to read the witness).</li>
 <li>Whichever way: the two must agree, and the doc-currency sweep for 0.0491423
 rides with it.</li>
-<li>Sibling overlap: #5417 (q0 anchor correctness), #5439 (CODATA code-site drain
-— 98acdf5024 is that arc's work), #5430 (anchor vocabulary).</li>
+<li>Sibling overlap: <a href="https://github.com/litlfred/qou/issues/5417">#5417</a> (q0 anchor correctness), <a href="https://github.com/litlfred/qou/issues/5439">#5439</a> (CODATA code-site drain
+— 98acdf5024 is that arc's work), <a href="https://github.com/litlfred/qou/issues/5430">#5430</a> (anchor vocabulary).</li>
 </ul>
 <h2>CORRECTION 2026-08-22 — the gap is 0.077 ppb, not ~80 ppb (I was 1000x out)</h2>
 <p>Measured at 60 dps:
@@ -1284,14 +1284,14 @@ q0Anchor: muon. Witnesses carrying C: 4.</p>
 <li>computations/substrate/q_parameter.py:113 — hard-asserts
 _d['q'].startswith('1.109978595557') and raises otherwise. Changing the
 witness to C hard-fails every ideal_muon producer at import.</li>
-<li>qou-mass/src/qou_mass/_internal/q_parameter.py:112 — a duplicate of the same
+<li><a href="../qou-mass/">qou-mass</a>/src/qou_mass/_internal/q_parameter.py:112 — a duplicate of the same
 guard in the VENDORED mirror (regenerate via scripts/sync-qou-mass-vendor.py,
 never hand-edit).</li>
-<li>qou-mass/src/qou_mass/_internal/witness_polynomial.py:48 — a third hardcode,
+<li><a href="../qou-mass/">qou-mass</a>/src/qou_mass/_internal/witness_polynomial.py:48 — a third hardcode,
 sp.Rational('1.10997859555733471').</li>
 </ol>
 <h2>Reasons for Scrapping</h2>
-<p>Duplicate of <code>qou-tekx</code> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 2 main commits
+<p>Duplicate of <a href="../qou-tekx/"><code>qou-tekx</code></a> (work-plan reorganisation 2026-10-04). Evidence: one defect seen four ways: two muon pins (CODATA-2018 A vs 2022 C) in circulation; 2 main commits
 Content is untouched; only this work item is closed.</p>
 
 

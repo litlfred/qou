@@ -1227,7 +1227,7 @@ chapters/*.md
 <p>They were tracked anyway, and <code>.gitignore</code> has no effect on an
 already-tracked path.</p>
 <h2>The decision to untrack them already exists</h2>
-<p><code>4960cda5</code> (2026-03-21) — <strong>"Remove generated .tex chapters from repo; build
+<p><a href="https://github.com/litlfred/qou/commit/4960cda5"><code>4960cda5</code></a> (2026-03-21) — <strong>"Remove generated .tex chapters from repo; build
 as part of pipeline"</strong>:</p>
 <blockquote>
 <ul>
@@ -1241,7 +1241,7 @@ LaTeX, both in CI and local MCP builds.</p>
 </blockquote>
 <p>25 files removed, the rule written down. Two came back.</p>
 <h2>How they came back</h2>
-<p><code>f0ebd9b830</code> (2026-07-08, Carl Leitner) — <em>"docs: move Descartes quote to
+<p><a href="https://github.com/litlfred/qou/commit/f0ebd9b830"><code>f0ebd9b830</code></a> (2026-07-08, Carl Leitner) — <em>"docs: move Descartes quote to
 Bring's Surface chapter"</em>. Both files appear in that diff as <code>new file mode</code>,
 2438 insertions, 0 deletions. The commit's PURPOSE was a content edit; the
 artifacts rode along with it.</p>
@@ -1249,15 +1249,15 @@ artifacts rode along with it.</p>
 <code>content/quantum-observable-universe/introduction/intro.md</code> line 1 today, and
 renders into <code>chapters/introduction.tex</code>. Nothing is lost by untracking.</p>
 <p>Two later commits treated them as a fixture rather than a mistake:
-<code>790a45515</code> (2026-08-16) noted <em>"<code>chapters/brings-surface.tex</code> and
+<a href="https://github.com/litlfred/qou/commit/790a45515"><code>790a45515</code></a> (2026-08-16) noted <em>"<code>chapters/brings-surface.tex</code> and
 <code>chapters/introduction.tex</code> are the only two chapter artifacts git tracks;
-refreshed in the same pass"</em>, and <code>4466753ec</code> (2026-08-17) refreshed one again.
+refreshed in the same pass"</em>, and <a href="https://github.com/litlfred/qou/commit/4466753ec"><code>4466753ec</code></a> (2026-08-17) refreshed one again.
 Refreshing a file the repo has already decided not to track keeps the
 inconsistency alive at the cost of a rebuild each time.</p>
 <h2>Why it matters — the repo has already been bitten, twice</h2>
-<p>Both are recorded in <code>790a45515</code>'s own message:</p>
+<p>Both are recorded in <a href="https://github.com/litlfred/qou/commit/790a45515"><code>790a45515</code></a>'s own message:</p>
 <ol>
-<li><strong><code>main.tex</code> is tracked, generated, and drifted</strong> — the committed copy had
+<li><strong><a href="https://github.com/litlfred/qou/blob/HEAD/main.tex"><code>main.tex</code></a> is tracked, generated, and drifted</strong> — the committed copy had
 lost five chapters, so <em>"Building from it renders a PDF that is silently
 missing content"</em>: <code>knots-particles-confinement</code>, <code>eightfold-way</code>,
 <code>nuclear-interactions</code>, <code>appendix-standard-model</code>, <code>appendix-nf-witnesses</code>.</li>
@@ -1271,22 +1271,22 @@ A reader opening them gets a chapter that no longer matches its source.</p>
 <h2>Fix</h2>
 <p><code>git rm --cached chapters/brings-surface.tex chapters/introduction.tex</code>. The
 files stay on disk, <code>.gitignore:16</code> now actually applies, and the pipeline
-remains the sole source exactly as <code>4960cda5</code> intended.</p>
+remains the sole source exactly as <a href="https://github.com/litlfred/qou/commit/4960cda5"><code>4960cda5</code></a> intended.</p>
 <h2>The wider class — reported, not fixed here</h2>
 <p><code>git ls-files -i -c --exclude-standard</code> lists <strong>29 tracked-but-ignored files</strong>.
 Same shape, different risk:</p>
 <ul>
-<li><strong>generated LaTeX</strong>: <code>main.tex</code>, <code>qou-all-tables.tex</code>,
-<code>standalone-index-of-definitions.tex</code></li>
-<li><strong>build output</strong>: <code>papers/quantum-observable-universe/quantum-observable-universe.pdf</code></li>
+<li><strong>generated LaTeX</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/main.tex"><code>main.tex</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/qou-all-tables.tex"><code>qou-all-tables.tex</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/standalone-index-of-definitions.tex"><code>standalone-index-of-definitions.tex</code></a></li>
+<li><strong>build output</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/papers/quantum-observable-universe/quantum-observable-universe.pdf"><code>papers/quantum-observable-universe/quantum-observable-universe.pdf</code></a></li>
 <li><strong>reference PDFs</strong>: ~18 under <code>uploads/</code> and the repo root</li>
 <li>other: <code>content/bun.lock</code>, <code>.beans/integration-audit-ledger.md</code>,
 <code>.agents/rules/lean-infra-rule.md</code>,
-<code>computations/delta-lambda-empirical-tabulation.witness.json</code>,
-<code>todos/qa-q-CAL-1-2-3-audit.json</code></li>
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/delta-lambda-empirical-tabulation.witness.json"><code>computations/delta-lambda-empirical-tabulation.witness.json</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/todos/qa-q-CAL-1-2-3-audit.json"><code>todos/qa-q-CAL-1-2-3-audit.json</code></a></li>
 </ul>
-<p><code>main.tex</code> is the one with a live defect history, but untracking it is not the
-obvious call: <code>790a45515</code> deliberately REGENERATED it rather than removing it,
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/main.tex"><code>main.tex</code></a> is the one with a live defect history, but untracking it is not the
+obvious call: <a href="https://github.com/litlfred/qou/commit/790a45515"><code>790a45515</code></a> deliberately REGENERATED it rather than removing it,
 so something may want it present. Left for the owner.</p>
 
 

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <code>qou-0yqu</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-0yqu/">GAP: prove the 5₂ saddle sum rule Σ_j Re V_j = -3π²/2</a> <a href="../qou-0yqu/"><code>qou-0yqu</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T00:20:00Z">2026-08-08 00:20 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-09-26T11:07:05Z">2026-09-26 11:07 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Why this bean exists</h2>
-<p><code>qou-rhyp</code> closed eleven of the twelve hypotheses
+<p><a href="../qou-rhyp/"><code>qou-rhyp</code></a> closed eleven of the twelve hypotheses
 <code>FiveTwoLevelSevenLadder.numerators_original_form</code> takes. <strong>This is the twelfth</strong>,
 and it now carries the whole branch on its own, so it gets its own bean rather
 than staying a bullet inside a bean about something else.</p>
@@ -1230,7 +1230,7 @@ than staying a bullet inside a bean about something else.</p>
 <pre><code>L x + L y - L (x·y) - L (x(1-y)/(1-x·y)) - L (y(1-x)/(1-x·y)) = 0
 </code></pre>
 <p>Classical — Abel, 1830 — and <strong>not in Mathlib</strong>, which has no <code>Li₂</code> at all
-(<code>qou-mlbg</code>).</p>
+(<a href="../qou-mlbg/"><code>qou-mlbg</code></a>).</p>
 <h2>What is already in place</h2>
 <p>Everything else on this branch:</p>
 <table>
@@ -1294,9 +1294,9 @@ pattern in this corpus rather than a new one.</p>
 <h2>Scope check — what this does NOT close</h2>
 <p>Discharging this does <strong>not</strong> prove the 5₂ sum rule. Two other links remain:</p>
 <ul>
-<li><code>qou-trns</code> — the transport <code>x = 1 → x = -1</code>: envelope theorem confirmed
+<li><a href="../qou-trns/"><code>qou-trns</code></a> — the transport <code>x = 1 → x = -1</code>: envelope theorem confirmed
 numerically, <strong>not formalized</strong>.</li>
-<li><code>qou-rstq</code> item 4 — <code>extend</code> is not identified with the analytic continuation
+<li><a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 — <code>extend</code> is not identified with the analytic continuation
 <em>in Lean</em>. Route 15 closed it <strong>on paper</strong> (probe
 <code>qbeta_5two_route15_extension_is_continuation_probe.py</code>), reducing it to <code>Li₂</code>
 inversion and <code>Li₂</code> Landen. Both classical, neither in Mathlib.</li>
@@ -1317,15 +1317,15 @@ written yet. <strong>That is a hidden sub-gap</strong> — flagged here so it is
 discovered late.</li>
 <li>The <code>log</code> side conditions in step 2 are where a wrong branch would hide.
 Principal-vs-real <code>log</code> has produced a spurious result <strong>four</strong> times in this
-lane (<code>qou-rstq</code>). Everything here is real-valued on <code>(0,1)</code>, which is exactly
+lane (<a href="../qou-rstq/"><code>qou-rstq</code></a>). Everything here is real-valued on <code>(0,1)</code>, which is exactly
 the situation where it is easy to stop checking.</li>
 </ul>
 <h2>Refs</h2>
 <ul>
-<li><code>qou-rhyp</code> (the other eleven), <code>qou-fivt</code> (Routes 10–11), <code>qou-mlbg</code> (no <code>Li₂</code>
-in Mathlib), <code>qou-rstq</code> (roast queue), parent <code>qou-0yqu</code></li>
+<li><a href="../qou-rhyp/"><code>qou-rhyp</code></a> (the other eleven), <a href="../qou-fivt/"><code>qou-fivt</code></a> (Routes 10–11), <a href="../qou-mlbg/"><code>qou-mlbg</code></a> (no <code>Li₂</code>
+in Mathlib), <a href="../qou-rstq/"><code>qou-rstq</code></a> (roast queue), parent <a href="../qou-0yqu/"><code>qou-0yqu</code></a></li>
 <li><code>QOU/QBeta/FiveTwoFiveTermArguments.lean</code>, <code>QOU/QBeta/FiveTwoRogersReflection.lean</code></li>
-<li>PRs #4658 (merged), #4701</li>
+<li><a href="https://github.com/litlfred/qou/pull/4658">PRs #4658</a> (merged), <a href="https://github.com/litlfred/qou/issues/4701">#4701</a></li>
 </ul>
 <hr>
 <h2>2026-08-08 — PROVED</h2>
@@ -1368,7 +1368,7 @@ bean already flagged: the three instances' arguments must be shown to lie in
 <code>(0,1)</code>, which needs bounds on the root — specifically <code>1/2 &#x3C; w₂ &#x3C; 1</code>, since
 <code>s = (1-x)/x &#x3C; 1</code> fails without it. That is <code>nlinarith</code> plus an IVT existence
 argument, and it is not written.</p>
-<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong> <code>qou-trns</code>'s transport
+<p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong> <a href="../qou-trns/"><code>qou-trns</code></a>'s transport
 is still unformalized and <code>extend</code> is still not identified with the analytic
 continuation in Lean.</p>
 <hr>
@@ -1400,8 +1400,8 @@ hypothesis rather than reaching for a different tactic.</strong></p>
 for the corpus's own dilogarithm</strong>, from the cubic and a root bound.</p>
 <p>That is one link. The 5₂ sum rule needs two more, both still open:</p>
 <ul>
-<li><code>qou-trns</code> — the transport <code>x = 1 → x = -1</code>, envelope theorem unformalized;</li>
-<li><code>qou-rstq</code> item 4 — <code>extend</code> identified with the analytic continuation <em>in
+<li><a href="../qou-trns/"><code>qou-trns</code></a> — the transport <code>x = 1 → x = -1</code>, envelope theorem unformalized;</li>
+<li><a href="../qou-rstq/"><code>qou-rstq</code></a> item 4 — <code>extend</code> identified with the analytic continuation <em>in
 Lean</em> (closed on paper by Route 15; needs <code>Li₂</code> inversion and <code>Li₂</code> Landen).</li>
 </ul>
 <p><strong>The 5₂ sum rule remains verified to 80 dps, unproved.</strong></p>
@@ -1414,8 +1414,8 @@ unconditional), <code>exists_root_in_Ioo</code> (non-vacuity), <code>extended_ta
 <p>The sub-gap this bean flagged in advance — the <code>(0,1)</code> membership of the three
 instances' arguments — is closed too, and <code>1/2 &#x3C; x</code> earned its place exactly
 where predicted (<code>s = (1-x)/x &#x3C; 1</code> fails without it).</p>
-<p><strong>Nothing here is left open.</strong> What the chain still needs is in <code>qou-trns</code> and
-<code>qou-rstq</code> item 4, neither of which is about the five-term relation.</p>
+<p><strong>Nothing here is left open.</strong> What the chain still needs is in <a href="../qou-trns/"><code>qou-trns</code></a> and
+<a href="../qou-rstq/"><code>qou-rstq</code></a> item 4, neither of which is about the five-term relation.</p>
 <hr>
 <h2>⚠ 2026-08-08 — the level-7 ladder is CLASSICAL. Watson (1937).</h2>
 <p>Literature arrived (<code>library/arxiv-hep-th-9408113v2/9408113v2.pdf</code> — Kirillov, <em>Dilogarithm identities</em>,

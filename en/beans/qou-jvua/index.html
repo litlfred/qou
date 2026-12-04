@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <code>qou-c8p8</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T09:07:55Z">2026-09-04 09:07 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:14Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1225,7 +1225,7 @@ volume form, <em>as a form</em>. <code>QOU/Eightfold/ContactDistributionRank.lea
 <code>QOU/Eightfold/HyperbolicVolumeFormType.lean</code> are honest about this and work entirely
 in <code>ℕ</code> arithmetic as a result — every "degree 3" statement there is a <code>Nat.choose</code>
 identity, not a statement about a form.</p>
-<p><strong>Mathlib status, measured 2026-09-04 at mathlib <code>f897ebcf72c</code>:</strong></p>
+<p><strong>Mathlib status, measured 2026-09-04 at mathlib <a href="https://github.com/litlfred/qou/commit/f897ebcf72c"><code>f897ebcf72c</code></a>:</strong></p>
 <ul>
 <li><code>Analysis/Calculus/DifferentialForm/Basic.lean</code> — forms and <code>extDeriv</code> on a <strong>normed
 space</strong>, with <code>d ∘ d = 0</code>. Present.</li>
@@ -1249,31 +1249,31 @@ form or the hyperbolic volume form as objects rather than as degree counts.</p>
 <p>Classified BUILD rather than UPSTREAM because an in-repo version unblocks the arc now
 and the upstream route is gated on Mathlib's requested design discussion. Upstreaming
 later is not foreclosed.</p>
-<p>Source: <code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code> §B3, §H2.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-mathlib-infrastructure-inventory.md"><code>docs/audits/2026-09-04-mathlib-infrastructure-inventory.md</code></a> §B3, §H2.</p>
 <p>SCOPE CORRECTION 2026-09-04 (roast R1-R3, docs/audits/2026-09-04-roast-of-the-two-inventories.md).</p>
 <p>This bean justifies itself as 'the prerequisite for any statement about the contact volume form or the hyperbolic volume form as objects rather than as degree counts'. HALF of that is wrong.</p>
 <p>For the HYPERBOLIC form it is right. For the CONTACT form it is not, and the arc's own strongest result says so: QOU/QuantumObservableUniverse/CalculusDimensionObstruction.lean:63 states the categorical route is 'stronger, because it needs no manifold, no metric, no H = ker Theta subset TM', and :156 has the volume form 'constructed with no manifold'. Theta_A wedge d Theta_A in the Woronowicz calculus on O_q(SU(2)) IS the contact volume form as an object. The corpus already has it.</p>
-<p>CONSEQUENCE FOR RANKING. The surviving half serves the hyperbolic route, which bean qou-52fu (completed 2026-08-04, same epic) calls rank-1: the complement's holonomy is rho: pi_1 -> PSL(2,C), i.e. MORE SL(2), not SU(3). So 300-600 lines is not the cheapest next step and 'unblocks the most' overstates it. qou-tc8y (~5 lines, a sealed opaque whose body is already written sorry-free next door) almost certainly is.</p>
+<p>CONSEQUENCE FOR RANKING. The surviving half serves the hyperbolic route, which bean <a href="../qou-52fu/">qou-52fu</a> (completed 2026-08-04, same epic) calls rank-1: the complement's holonomy is rho: pi_1 -> PSL(2,C), i.e. MORE SL(2), not SU(3). So 300-600 lines is not the cheapest next step and 'unblocks the most' overstates it. <a href="../qou-tc8y/">qou-tc8y</a> (~5 lines, a sealed opaque whose body is already written sorry-free next door) almost certainly is.</p>
 <p>STILL WORTH DOING, on a narrower claim: Milnor's Lambda-sum is currently a DEFINITION (MathlibExt/IdealTriangulation.lean:100 says so explicitly), and only forms would let anyone connect it to a metric volume. That is the honest motivation - not 'any statement about a volume form as an object'.</p>
 <h3>Progress Update (2026-11-17, Round 61 — lane-e667)</h3>
 <ul>
-<li><strong>PR:</strong> <code>litlfred/qou#8303</code> (<code>https://github.com/litlfred/qou/pull/8303</code>), head <code>2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>COMMIT1 = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>https://github.com/litlfred/qou/pull/8303#issuecomment-6945508253</code>).</li>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/issues/8303"><code>litlfred/qou#8303</code></a> (<code>https://github.com/litlfred/qou/pull/8303</code>), head <a href="https://github.com/litlfred/qou/commit/2a91d843d44db15a0190138e20fb1878634fbbeb"><code>2a91d843d44db15a0190138e20fb1878634fbbeb</code></a> (<code>COMMIT1 = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>), labeled <code>ready-to-merge</code> + <code>release</code>, <code>ready: 2a91d843d44db15a0190138e20fb1878634fbbeb</code> (<code>https://github.com/litlfred/qou/pull/8303#issuecomment-6945508253</code>).</li>
 <li><strong>Lean 4.24.0 Module:</strong> <code>folio/quantum-observable-universe/lean/QOU/Foundations/AlternatingThreeFormPrimaryFactorUpperHalfPlaneCatalanClausenSymmetry.lean</code> (wired into <code>QOU.lean</code>; <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0</code> warnings, <code>0</code> CRITICAL/major/advisory across all 6 static vacuity &#x26; borrowed-name audits):
 <ul>
-<li><code>qou-jvua</code>: <code>alternating_three_form_antisym_diag_and_unit_frame</code>.</li>
-<li><code>qou-kp89</code>: <code>primary_factor_linear_cancellation_and_cubic_remainder</code>.</li>
-<li><code>qou-m8xt</code>: <code>upper_half_plane_shifted_modulus_pos_and_cyclic_closure</code>.</li>
-<li><code>qou-mame</code>: <code>quarter_turn_even_vanishing_and_odd_alternation</code>.</li>
-<li><code>qou-u4mx</code>: <code>termwise_periodic_and_odd_two_harmonic_sum</code>.</li>
+<li><a href="./"><code>qou-jvua</code></a>: <code>alternating_three_form_antisym_diag_and_unit_frame</code>.</li>
+<li><a href="../qou-kp89/"><code>qou-kp89</code></a>: <code>primary_factor_linear_cancellation_and_cubic_remainder</code>.</li>
+<li><a href="../qou-m8xt/"><code>qou-m8xt</code></a>: <code>upper_half_plane_shifted_modulus_pos_and_cyclic_closure</code>.</li>
+<li><a href="../qou-mame/"><code>qou-mame</code></a>: <code>quarter_turn_even_vanishing_and_odd_alternation</code>.</li>
+<li><a href="../qou-u4mx/"><code>qou-u4mx</code></a>: <code>termwise_periodic_and_odd_two_harmonic_sum</code>.</li>
 </ul>
 </li>
 <li><strong>80-dps Probe &#x26; 2-Commit Witness:</strong> <code>computations/probes/alternating_three_form_primary_factor_upper_half_plane_catalan_clausen_symmetry_probe.py</code> + <code>computations/probes/alternating-three-form-primary-factor-upper-half-plane-catalan-clausen-symmetry.witness.json</code> (<code>scriptHash = 0ee532c9f9a2</code>, <code>scriptCommitSha = 0caff4971a8a2c0d7aec04c9a5a8e20f7218d2b3</code>, <code>allPassed = True</code>).</li>
-<li><strong>Adversarial Cross-Review (Round 61):</strong> Verified <code>litlfred/qou#8285</code> (<code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code>, <code>0</code> advisories on all 5 added theorems, valid witness <code>39a564805d3e</code>) and <code>litlfred/qou#8299</code> (<code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code>, <code>0</code> advisories, valid witness <code>001b12183bba</code>).</li>
+<li><strong>Adversarial Cross-Review (Round 61):</strong> Verified <a href="https://github.com/litlfred/qou/issues/8285"><code>litlfred/qou#8285</code></a> (<a href="https://github.com/litlfred/qou/commit/250465c60a6cea44d9f569e88cc79ee2c8d8051b"><code>250465c60a6cea44d9f569e88cc79ee2c8d8051b</code></a>, <code>0</code> advisories on all 5 added theorems, valid witness <a href="https://github.com/litlfred/qou/commit/39a564805d3e"><code>39a564805d3e</code></a>) and <a href="https://github.com/litlfred/qou/issues/8299"><code>litlfred/qou#8299</code></a> (<a href="https://github.com/litlfred/qou/commit/7794a07bbdcd4212b670d7ed777098efe60dc9a4"><code>7794a07bbdcd4212b670d7ed777098efe60dc9a4</code></a>, <code>0</code> advisories, valid witness <a href="https://github.com/litlfred/qou/commit/001b12183bba"><code>001b12183bba</code></a>).</li>
 <li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager verification and merge.</li>
 </ul>
-<h2>2026-11-20 — first tranche (PR #8678): <code>QOU/Mathlib/ManifoldForms.lean</code></h2>
+<h2>2026-11-20 — first tranche (<a href="https://github.com/litlfred/qou/pull/8678">PR #8678</a>): <code>QOU/Mathlib/ManifoldForms.lean</code></h2>
 <p>Proved, sorry-free: <code>extDeriv_pullback</code> (naturality d∘φ* = φ*∘d for C² maps, any nontrivially normed field); <code>ManifoldForm</code> (pointwise), <code>inChart</code>, <code>extDeriv_inChart_eq_pullback</code> (chart-wise d is chart-independent, boundaryless). NOT built: alternating-map vector bundle / ContMDiff sections; global <code>d : ManifoldForm k → ManifoldForm (k+1)</code> and d∘d = 0 on M; wedge, integration, Stokes; boundary. Needs 18 manifold oleans missing from the cache (gap-cone script builds them).</p>
-<h2>2026-11-20 — tranche 2 (PR #8678)</h2>
+<h2>2026-11-20 — tranche 2 (<a href="https://github.com/litlfred/qou/pull/8678">PR #8678</a>)</h2>
 <p><code>ManifoldForm.extDeriv</code> (global, chart-wise), <code>inChart_extDeriv</code>, <code>extDeriv_extDeriv</code> (d∘d = 0 for C² forms, boundaryless), <code>IsSmoothForm.extDeriv</code>, linearity, <code>extDeriv_modelSpace</code>. Sorry-free. STILL NOT BUILT: alternating-form vector bundle / ContMDiff sections; pullback along maps M → N; wedge, integration, Stokes; boundary. Bean stays open for the bundle.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>

@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <code>qou-5vkl</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-28T15:24:07Z">2026-08-28 15:24 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:07:54Z">2026-11-29 10:07 UTC</time></td></tr>
     </tbody></table>
@@ -1220,7 +1220,7 @@ details.bb-more > .bb-log-list {
 
 <div class="fa-workplan-panel">
 <section class="bb-body">
-<p>Claimed by branch <code>claude/q0-anchor-refill-gate-2026-08-28</code>, PR #5891.</p>
+<p>Claimed by branch <code>claude/q0-anchor-refill-gate-2026-08-28</code>, <a href="https://github.com/litlfred/qou/pull/5891">PR #5891</a>.</p>
 <h2>The refill is measured on ARRIVALS, not on the standing count</h2>
 <p>Standing counts move for two reasons at once (drains and arrivals), which is
 why two endpoint readings mislead. Measured instead on witness files <em>added</em>
@@ -1230,7 +1230,7 @@ ADDED origin/main~250..HEAD   n= 44   unstamped=20  (45.5%)
 ADDED origin/main~100..HEAD   n= 31   unstamped=16  (51.6%)
 </code></pre>
 <p><strong>~50% of every newly-added witness lands with no q0Anchor.</strong> The stamped half
-is essentially all <code>proton</code>. Confirms qou-kx04's "growing faster than it is
+is essentially all <code>proton</code>. Confirms <a href="../qou-kx04/">qou-kx04</a>'s "growing faster than it is
 being drained" with a rate rather than two counts.</p>
 <p>Standing population, read from git at eight revisions (census excludes nothing;
 raw <code>computations/**</code>):</p>
@@ -1267,9 +1267,9 @@ contributing 5. A per-producer drain is the wrong shape of fix.</p>
 <code>if args.strict and n_flip:</code> — Q0_FLIP only, and Q0_FLIP is 0. The audit's own
 header calls Q0_ANCHOR_MISSING "pre-backfill; not a failure". Correct for a
 CONTRADICTION detector; it just means the inflow is ungated.</p>
-<h2>OUTCOME — gate built, validated, wired (PR #5891)</h2>
-<p><code>computations/audits/q0_anchor_ratchet.py</code> + <code>computations/q0-anchor-missing-baseline.json</code>,
-wired into <code>scripts/precision-gates.sh</code> as BLOCKING with a self-test.</p>
+<h2>OUTCOME — gate built, validated, wired (<a href="https://github.com/litlfred/qou/pull/5891">PR #5891</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_ratchet.py"><code>computations/audits/q0_anchor_ratchet.py</code></a> + <a href="https://github.com/litlfred/qou/blob/HEAD/computations/q0-anchor-missing-baseline.json"><code>computations/q0-anchor-missing-baseline.json</code></a>,
+wired into <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> as BLOCKING with a self-test.</p>
 <p>Follows the repo's own idiom (witness_raw_float64_audit + raw-float64-baseline):
 the 1678 existing unstamped witnesses are baselined and tolerated; an unstamped
 witness NOT in the baseline fails --strict; the baseline drains, never grows.</p>
@@ -1310,7 +1310,7 @@ is not reproducible even by its own author.</p>
 <p><code>build()</code> reads the manifest, so a declaration on a producer that hand-rolls
 <code>json.dump</code> never executes. Worked case found while validating:
 <code>signed-crossing-feasibility</code> oscillates muon -> missing -> muon -> missing.
-It was dropped by <code>5baf5a45c3</code>, whose subject is <em>"register the producer's real
+It was dropped by <a href="https://github.com/litlfred/qou/commit/5baf5a45c3"><code>5baf5a45c3</code></a>, whose subject is <em>"register the producer's real
 pin"</em> and which DID add the stem under <code>physical_proton</code>. The producer ends in
 <code>out.write_text(json.dumps(w, indent=2))</code>. The declaration reads as done and
 does nothing.</p>
@@ -1326,8 +1326,8 @@ visible. It must never absorb a witness the branch itself created.</p>
 partition says how to scope it: UNDECLARED (1193) is a manifest+builder problem
 over 1149 producers, NOT_BUILDER (356) needs producer migration, NO_PRODUCER (55)
 are orphans needing a producer or a deletion.</p>
-<h2>2026-09-03 — continuing on claude/q0-refill-147-2026-09-03, PR #6454</h2>
-<p>PR #5891 (this bean's original claim) is MERGED; the gate is live and it is now
+<h2>2026-09-03 — continuing on claude/q0-refill-147-2026-09-03, <a href="https://github.com/litlfred/qou/pull/6454">PR #6454</a></h2>
+<p><a href="https://github.com/litlfred/qou/pull/5891">PR #5891</a> (this bean's original claim) is MERGED; the gate is live and it is now
 firing. Its own cause partition said the drain was 'a manifest+builder problem
 over 1149 producers' and left it open. This is the first tranche of that drain,
 scoped to what the gate actually reports.</p>
@@ -1342,7 +1342,7 @@ t7qv / M1 / milnor. Live output, still arriving — consistent with this
 bean's own ~50%-of-arrivals rate.</li>
 </ul>
 <p><strong>Triage of the 150</strong> (cone trace for q0 reads + WitnessBuilder check):
-115  UNDECLARED, reads q0, no muon signal  -> declared physical_proton (#6454)
+115  UNDECLARED, reads q0, no muon signal  -> declared physical_proton (<a href="https://github.com/litlfred/qou/issues/6454">#6454</a>)
 22  NOT_BUILDER (hand-rolled)             -> producer-side, M1 arc's own
 10  no q0 signal at all                   -> want 'independent' + reason
 1  muon_pin_A_residual_surface_audit     -> (E1) comparison, needs q0Values
@@ -1365,11 +1365,11 @@ value somewhere and 14 record it ONLY under a key the allowlist does not know
 q_core_window, abs_mu_sym). Payload evidence outranks the manifest in
 resolve_q0_anchor_payload_first, so those are witnesses that PROVE their own pin
 and the resolver cannot read it.</p>
-<p><strong>Environment hazard (qou-x5mi) probed, not assumed.</strong> Three of the smallest
+<p><strong>Environment hazard (<a href="../qou-x5mi/">qou-x5mi</a>) probed, not assumed.</strong> Three of the smallest
 declared producers re-run and diff byte-identical to HEAD modulo provenance —
 only +q0Anchor/+q0Value. A bounded 93-producer sweep is running to establish
 how far that generalises; anything that moves a number is reverted, not landed.</p>
-<h2>2026-09-03 — PR #6454 MERGED (593bda46cb, rebase-merge, 5 commits linear)</h2>
+<h2>2026-09-03 — <a href="https://github.com/litlfred/qou/pull/6454">PR #6454</a> MERGED (593bda46cb, rebase-merge, 5 commits linear)</h2>
 <p>Landed: 115 manifest declarations under physical_proton (728 -> 843) + 85
 witnesses stamped by re-running their producers. Re-verified on the merge head:</p>
 <pre><code>          origin/main   branch
@@ -1416,11 +1416,11 @@ construction, and a re-run comparison will call it MOVED forever. That is a
 detector-blindness entry in its own right, and a producer-side defect worth
 fixing (drop the timing from the assertion source; keep it in its own field).
 </code></pre>
-<p><strong>CONCLUSION: the qou-x5mi environment hazard did not appear ONCE in a
+<p><strong>CONCLUSION: the <a href="../qou-x5mi/">qou-x5mi</a> environment hazard did not appear ONCE in a
 93-producer sweep.</strong> All four apparent movers are accounted for — two are
 timings my mask missed, one is a real upstream staleness the sweep usefully
 surfaced, one is an inventory that tracks corpus state by design. Zero are
-mpmath-version drift. This does not refute qou-x5mi (that bean measured four
+mpmath-version drift. This does not refute <a href="../qou-x5mi/">qou-x5mi</a> (that bean measured four
 producers that genuinely moved, by a different method and on a different set);
 it bounds it: on this population the rate is 0/87 completed, so a producer-side
 declaration is far cheaper than that bean's framing implies. Scope-(a): this is
@@ -1453,7 +1453,7 @@ scope into a live arc to fix something that is not broken.</p>
 was a field name I had not listed, this is a value with no field name at all.</p>
 <h2>MEASURED 2026-09-04 — the warn-only gate FIRES CORRECTLY AND DOES NOT REDUCE THE REFILL</h2>
 <p>The gate this bean asked for exists. It is the q0Anchor block of
-<code>scripts/precommit-precision-warn.sh</code>, landed <code>0465ce1ec5</code> at
+<a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precommit-precision-warn.sh"><code>scripts/precommit-precision-warn.sh</code></a>, landed <a href="https://github.com/litlfred/qou/commit/0465ce1ec5"><code>0465ce1ec5</code></a> at
 2026-09-04T04:15Z. It is warn-only by owner decision (2026-08-25: the
 push-side block was offered and declined).</p>
 <p><strong>It works, and it is not working.</strong> Those are two different claims and both
@@ -1526,10 +1526,10 @@ was not measured here.</p>
 that warn-only was chosen deliberately and says not to upgrade it to blocking
 without asking again. What is new is that the 2026-08-25 decision was made
 without evidence on whether warn-only works, and now there is some.</h2>
-<h2>⚠ FINDING FROM A SIBLING (qou-m549 / PR #6453) — not a takeover, not a claim</h2>
-<p><code>f36eef162a</code> ("q0(qou-y98b): regenerate 20 proton witnesses -- <strong>all
+<h2>⚠ FINDING FROM A SIBLING (<a href="../qou-m549/">qou-m549</a> / <a href="https://github.com/litlfred/qou/pull/6453">PR #6453</a>) — not a takeover, not a claim</h2>
+<p><a href="https://github.com/litlfred/qou/commit/f36eef162a"><code>f36eef162a</code></a> ("q0(<a href="./">qou-y98b</a>): regenerate 20 proton witnesses -- <strong>all
 stamp-only</strong>") was <strong>not</strong> stamp-only. It reverted a raw-float64 drain that
-had landed 11 hours earlier in <code>6c5bb855a9</code> (bean <code>qou-6sts</code>), on two of its
+had landed 11 hours earlier in <a href="https://github.com/litlfred/qou/commit/6c5bb855a9"><code>6c5bb855a9</code></a> (bean <a href="../qou-6sts/"><code>qou-6sts</code></a>), on two of its
 twenty witnesses:</p>
 <pre><code>computations/probes/arc-count-diagnostic-degeneracy.witness.json   4 raw f64
 computations/probes/bpp-higher-a-sparse.witness.json               2 raw f64
@@ -1544,9 +1544,9 @@ bpp-higher-a-sparse.witness.json              rows[].seconds
 <p>A producer cannot emit a field it does not name, so those witnesses are the
 output of an OLDER producer — the refill ran from a tree that predated the
 drain, and the merge carried the pre-drain output over the drained one.</p>
-<p><strong>Nothing is wrong with the producers</strong>; <code>qou-6sts</code>'s edits are still in the
-source. Re-running both restores the drain, which is what PR #6453 does
-(<code>e7b27de509</code>). Credit for the drain is <code>qou-6sts</code>'s.</p>
+<p><strong>Nothing is wrong with the producers</strong>; <a href="../qou-6sts/"><code>qou-6sts</code></a>'s edits are still in the
+source. Re-running both restores the drain, which is what <a href="https://github.com/litlfred/qou/pull/6453">PR #6453</a> does
+(<a href="https://github.com/litlfred/qou/commit/e7b27de509"><code>e7b27de509</code></a>). Credit for the drain is <a href="../qou-6sts/"><code>qou-6sts</code></a>'s.</p>
 <p><strong>The generalisable hazard for the rest of this refill:</strong> a bulk witness
 regeneration is only "stamp-only" if the tree it runs on is current. If the
 sweep branch is behind, every witness it touches silently reverts whatever
@@ -1563,17 +1563,17 @@ cannot move that gate.</li>
 <p>This is the second recorded instance of the class; AGENTS.md carries the
 first ("my re-run silently UNDID main's float64 drain", branch
 <code>claude/tranche-a-proton-assertion-check-2026-08-25</code>).</p>
-<h2>2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
 <ul>
-<li><strong>Round 96 PR (<code>litlfred/qou#8510</code>)</strong>: Formalized <code>AnchorRefillArrivalPartitionLedger</code>, <code>canonicalAnchorRefillArrivalPartitionLedger</code>, <code>anchor_arrival_parallelogram_identity</code>, <code>anchor_arrival_diff_sq_nonneg</code>, and <code>anchor_undeclared_strict_majority_and_scope_recovery</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>, <code>scriptCommitSha = 15379e53d1b9bac713c00fbaf43892298d9b9d02</code>, <code>scriptHash = bb01f014870e55a2a6bc99543595bc2bb3a7547a564788080acc73044e8f088b</code>).</li>
+<li><strong>Round 96 PR (<a href="https://github.com/litlfred/qou/issues/8510"><code>litlfred/qou#8510</code></a>)</strong>: Formalized <code>AnchorRefillArrivalPartitionLedger</code>, <code>canonicalAnchorRefillArrivalPartitionLedger</code>, <code>anchor_arrival_parallelogram_identity</code>, <code>anchor_arrival_diff_sq_nonneg</code>, and <code>anchor_undeclared_strict_majority_and_scope_recovery</code> in <code>QOU.Foundations.AnchorRefillArrivalPartitionUnifiedIterativeTableOrphanAuditEnvironmentVersionCensusNoncommutativeTacticSiteAuditScriptSweeperRootDiscrepancy</code> with 80-dps witness (<code>HEAD = 9861bd624187df98849a08e324f09311a00ff969</code>, <code>scriptCommitSha = 15379e53d1b9bac713c00fbaf43892298d9b9d02</code>, <code>scriptHash = bb01f014870e55a2a6bc99543595bc2bb3a7547a564788080acc73044e8f088b</code>).</li>
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
-<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "audit(qou-y98b): decide a baked q0 pin by VALUE, closing the cone trace's blind spot"). The work may be partly or fully done. Read the bean before you close it.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8510">#8510</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-04: "audit(<a href="./">qou-y98b</a>): decide a baked q0 pin by VALUE, closing the cone trace's blind spot"). The work may be partly or fully done. Read the bean before you close it.</p>
 <h2>2026-11-29 — closed by the Stability drain (landed)</h2>
-<p>Evidence (checked on main 84c93f9fc): Blocking ratchet 'q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict' at scripts/precision-gates.sh:71, comment cites qou-y98b; built in PR #5891, extended PR #6454 (593bda46cb). Canonical ledger moved to qou-1c4y (2026-09-08).
+<p>Evidence (checked on main 84c93f9fc): Blocking ratchet 'q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict' at scripts/precision-gates.sh:71, comment cites <a href="./">qou-y98b</a>; built in <a href="https://github.com/litlfred/qou/pull/5891">PR #5891</a>, extended <a href="https://github.com/litlfred/qou/pull/6454">PR #6454</a> (593bda46cb). Canonical ledger moved to <a href="../qou-1c4y/">qou-1c4y</a> (2026-09-08).
 Session: <a href="https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4">https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4</a></p>
 
 

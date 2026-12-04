@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <code>qou-6qbv</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-6qbv/">De-vacuify Lean :True carriers — replace with real statements</a> <a href="../qou-6qbv/"><code>qou-6qbv</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-15T23:25:59Z">2026-08-15 23:25 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:06Z">2026-11-29 10:26 UTC</time></td></tr>
     </tbody></table>
@@ -1221,10 +1221,10 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <p>Owner directive 2026-08-15: <strong>keep these refs, bean them</strong> — do not delete.</p>
-<p>These 57 content blocks carry a <code>lean.ref</code> naming a declaration that exists <strong>nowhere</strong> in the Lean tree, verified by normalised (case/underscore-insensitive) matching against a decl index built from the whole tree, plus the canonical resolver. They are genuinely <strong>unformalised</strong>, not mis-referenced — distinct from the 6 in <code>qou-cu0a</code> that were casing mismatches and have been repointed.</p>
+<p>These 57 content blocks carry a <code>lean.ref</code> naming a declaration that exists <strong>nowhere</strong> in the Lean tree, verified by normalised (case/underscore-insensitive) matching against a decl index built from the whole tree, plus the canonical resolver. They are genuinely <strong>unformalised</strong>, not mis-referenced — distinct from the 6 in <a href="../qou-cu0a/"><code>qou-cu0a</code></a> that were casing mismatches and have been repointed.</p>
 <h2>Why the refs stay</h2>
 <ul>
-<li>After the upstream resolver fix (folio-assistant <code>#121</code>) these report an honest <code>n/a</code> instead of the false <code>pass</code> they used to get from the root import aggregator. The misleading part is already fixed.</li>
+<li>After the upstream resolver fix (folio-assistant <a href="https://github.com/litlfred/qou/issues/121"><code>#121</code></a>) these report an honest <code>n/a</code> instead of the false <code>pass</code> they used to get from the root import aggregator. The misleading part is already fixed.</li>
 <li>The ref still records the <strong>intended formalisation target</strong>, which is the useful half — it tells whoever writes the Lean what the block expects to be called.</li>
 <li>Omitting <code>lean:</code> is well-precedented (2345 of 3567 blocks have none), so deletion remains available later; it just throws the intent away.</li>
 </ul>
@@ -1232,63 +1232,63 @@ details.bb-more > .bb-log-list {
 <p>Per block: either a real Lean declaration at the named path, or an author decision to drop the ref. <strong>Not</strong> a mass edit — each is a separate formalisation.</p>
 <h2>The 57</h2>
 <ul>
-<li><code>braids-and-knots/q-casimir-classical-limit.ts</code> → <code>qou:QOU.QCasimirEigenvalue_classical_limit</code></li>
-<li><code>brings-surface/color-sector-coords.ts</code> → <code>qou:QOU.ColorSectorCoords</code></li>
-<li><code>brings-surface/orbital-space-normal-bundle.ts</code> → <code>qou:QOU.orbital_space_normal_bundle</code></li>
-<li><code>knots-particles-confinement/localized-hadron.ts</code> → <code>qou:QOU.LocalizedHadron</code></li>
-<li><code>knots-particles-confinement/hadron-fibre-embedding.ts</code> → <code>qou:QOU.HadronFibreEmbedding</code></li>
-<li><code>fluid-dynamics/observable-mtc.ts</code> → <code>qou:QOU.ObservableMTC</code></li>
-<li><code>information-theory/computational-spacetime-observer.ts</code> → <code>qou:QOU.computationalDistance</code></li>
-<li><code>information-theory/q-heat-kernel-peter-weyl.ts</code> → <code>qou:QOU.qHeatKernelPeterWeyl</code></li>
-<li><code>information-theory/q-gaussian-solves-q-heat.ts</code> → <code>qou:QOU.qGaussianSolvesQHeat</code></li>
-<li><code>information-theory/q-exponential-taylor.ts</code> → <code>qou:QOU.qExponentialTaylor</code></li>
-<li><code>information-theory/aeon-boundary.ts</code> → <code>qou:QOU.aeonBoundary</code></li>
-<li><code>information-theory/aeon-adjacency.ts</code> → <code>qou:QOU.aeonAdjacent</code></li>
-<li><code>information-theory/information-theoretic-time.ts</code> → <code>qou:QOU.informationTheoreticTime</code></li>
-<li><code>information-theory/planck-time.ts</code> → <code>qou:QOU.planckTime</code></li>
-<li><code>quantum-observable-universes/q-exponential.ts</code> → <code>qou:QOU.QExponential</code></li>
-<li><code>quantum-observable-universes/q-logarithm.ts</code> → <code>qou:QOU.QLogarithm</code></li>
-<li><code>quantum-observable-universes/categorical-reeb-exists.ts</code> → <code>qou:QOU.categorical_reeb_exists</code></li>
-<li><code>quantum-observable-universes/categorical-point.ts</code> → <code>qou:QOU.CategoricalPoint</code></li>
-<li><code>quantum-observable-universes/spin-labels.ts</code> → <code>qou:QOU.SpinDecomposition</code></li>
-<li><code>quantum-observable-universes/spectral-chart-correspondence.ts</code> → <code>qou:QOU.spectral_chart_correspondence</code></li>
-<li><code>quantum-observable-universes/braiding-eigenvalue-extraction.ts</code> → <code>qou:QOU.braiding_eigenvalue_extraction</code></li>
-<li><code>quantum-observable-universes/braiding-induced-ordering.ts</code> → <code>qou:QOU.braiding_induced_ordering</code></li>
-<li><code>quantum-observable-universes/categorical-q-lie-bracket.ts</code> → <code>qou:QOU.CategoricalQLieBracket</code></li>
-<li><code>quantum-observable-universes/contact-affine-chart.ts</code> → <code>qou:QOU.ContactAffineChart</code></li>
-<li><code>quantum-observable-universes/su2-emergence.ts</code> → <code>qou:QOU.RankOneGaugeData</code></li>
-<li><code>quantum-observable-universes/categorical-reeb.ts</code> → <code>qou:QOU.CategoricalReeb</code></li>
-<li><code>quantum-observable-universes/commutative-qou.ts</code> → <code>qou:QOU.CommutativeQOU</code></li>
-<li><code>quantum-observable-universes/weight-decomposition.ts</code> → <code>qou:QOU.WeightDecomposition</code></li>
-<li><code>quantum-observable-universes/tannaka-krein-reconstruction.ts</code> → <code>qou:QOU.tannaka_krein_reconstruction</code></li>
-<li><code>quantum-observable-universes/maximal-torus.ts</code> → <code>qou:QOU.MaximalTorus</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir-classical-limit.ts"><code>braids-and-knots/q-casimir-classical-limit.ts</code></a> → <code>qou:QOU.QCasimirEigenvalue_classical_limit</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/color-sector-coords.ts"><code>brings-surface/color-sector-coords.ts</code></a> → <code>qou:QOU.ColorSectorCoords</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/orbital-space-normal-bundle.ts"><code>brings-surface/orbital-space-normal-bundle.ts</code></a> → <code>qou:QOU.orbital_space_normal_bundle</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/localized-hadron.ts"><code>knots-particles-confinement/localized-hadron.ts</code></a> → <code>qou:QOU.LocalizedHadron</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/knots-particles-confinement/hadron-fibre-embedding.ts"><code>knots-particles-confinement/hadron-fibre-embedding.ts</code></a> → <code>qou:QOU.HadronFibreEmbedding</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/observable-mtc.ts"><code>fluid-dynamics/observable-mtc.ts</code></a> → <code>qou:QOU.ObservableMTC</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/computational-spacetime-observer.ts"><code>information-theory/computational-spacetime-observer.ts</code></a> → <code>qou:QOU.computationalDistance</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.ts"><code>information-theory/q-heat-kernel-peter-weyl.ts</code></a> → <code>qou:QOU.qHeatKernelPeterWeyl</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.ts"><code>information-theory/q-gaussian-solves-q-heat.ts</code></a> → <code>qou:QOU.qGaussianSolvesQHeat</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/q-exponential-taylor.ts"><code>information-theory/q-exponential-taylor.ts</code></a> → <code>qou:QOU.qExponentialTaylor</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/aeon-boundary.ts"><code>information-theory/aeon-boundary.ts</code></a> → <code>qou:QOU.aeonBoundary</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/aeon-adjacency.ts"><code>information-theory/aeon-adjacency.ts</code></a> → <code>qou:QOU.aeonAdjacent</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/information-theoretic-time.ts"><code>information-theory/information-theoretic-time.ts</code></a> → <code>qou:QOU.informationTheoreticTime</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/planck-time.ts"><code>information-theory/planck-time.ts</code></a> → <code>qou:QOU.planckTime</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/q-exponential.ts"><code>quantum-observable-universes/q-exponential.ts</code></a> → <code>qou:QOU.QExponential</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/q-logarithm.ts"><code>quantum-observable-universes/q-logarithm.ts</code></a> → <code>qou:QOU.QLogarithm</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.ts"><code>quantum-observable-universes/categorical-reeb-exists.ts</code></a> → <code>qou:QOU.categorical_reeb_exists</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-point.ts"><code>quantum-observable-universes/categorical-point.ts</code></a> → <code>qou:QOU.CategoricalPoint</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/spin-labels.ts"><code>quantum-observable-universes/spin-labels.ts</code></a> → <code>qou:QOU.SpinDecomposition</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/spectral-chart-correspondence.ts"><code>quantum-observable-universes/spectral-chart-correspondence.ts</code></a> → <code>qou:QOU.spectral_chart_correspondence</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction.ts"><code>quantum-observable-universes/braiding-eigenvalue-extraction.ts</code></a> → <code>qou:QOU.braiding_eigenvalue_extraction</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering.ts"><code>quantum-observable-universes/braiding-induced-ordering.ts</code></a> → <code>qou:QOU.braiding_induced_ordering</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.ts"><code>quantum-observable-universes/categorical-q-lie-bracket.ts</code></a> → <code>qou:QOU.CategoricalQLieBracket</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/contact-affine-chart.ts"><code>quantum-observable-universes/contact-affine-chart.ts</code></a> → <code>qou:QOU.ContactAffineChart</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.ts"><code>quantum-observable-universes/su2-emergence.ts</code></a> → <code>qou:QOU.RankOneGaugeData</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb.ts"><code>quantum-observable-universes/categorical-reeb.ts</code></a> → <code>qou:QOU.CategoricalReeb</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/commutative-qou.ts"><code>quantum-observable-universes/commutative-qou.ts</code></a> → <code>qou:QOU.CommutativeQOU</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition.ts"><code>quantum-observable-universes/weight-decomposition.ts</code></a> → <code>qou:QOU.WeightDecomposition</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.ts"><code>quantum-observable-universes/tannaka-krein-reconstruction.ts</code></a> → <code>qou:QOU.tannaka_krein_reconstruction</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-observable-universes/maximal-torus.ts"><code>quantum-observable-universes/maximal-torus.ts</code></a> → <code>qou:QOU.MaximalTorus</code></li>
 <li><code>glossary/glossary-quantum-flatness.ts</code> → <code>qou:QOU.QuantumFlatness</code></li>
 <li><code>glossary/glossary-categorical-q-torsion-leaf.ts</code> → <code>qou:QOU.CategoricalQTorsionLeaf</code></li>
 <li><code>glossary/glossary-reeb-gauge-group.ts</code> → <code>qou:QOU.ReebGaugeGroup</code></li>
 <li><code>glossary/glossary-descent.ts</code> → <code>qou:QOU.DescentData</code></li>
 <li><code>glossary/glossary-s3-group.ts</code> → <code>qou:QOU.S3Group</code></li>
-<li><code>measurement-observation/bundle-initial-conditions.ts</code> → <code>qou:QOU.BundleInitialConditions</code></li>
-<li><code>measurement-observation/torsion-knot-flow.ts</code> → <code>qou:QOU.ParticleState</code></li>
-<li><code>measurement-observation/bundle-isotopy-equivalence.ts</code> → <code>qou:QOU.BundleIsotopyEquiv</code></li>
-<li><code>quantum-universes/frobenius-pairing.ts</code> → <code>qou:QOU.FrobeniusPairing</code></li>
-<li><code>quantum-universes/poisson-object.ts</code> → <code>qou:QOU.PoissonObject</code></li>
-<li><code>quantum-universes/snake-identity.ts</code> → <code>qou:QOU.snake_identity_left</code></li>
-<li><code>quantum-universes/rigid-monoidal-category.ts</code> → <code>qou:QOU.RigidMonoidalCategory</code></li>
-<li><code>quantum-universes/fundamental-object.ts</code> → <code>qou:QOU.FundamentalObject</code></li>
-<li><code>quantum-universes/tannaka-dual.ts</code> → <code>qou:QOU.TannakaDual</code></li>
-<li><code>lifting-and-descent/descent-lemma.ts</code> → <code>qou:QOU.DescentLemma</code></li>
-<li><code>lifting-and-descent/localized-knot.ts</code> → <code>qou:QOU.LocalizedKnot</code></li>
-<li><code>lifting-and-descent/categorical-q-reeb-flow.ts</code> → <code>qou:QOU.CategoricalQReebFlow</code></li>
-<li><code>mass-theory/vertex-operator.ts</code> → <code>qou:QOU.VertexOperator</code></li>
-<li><code>mass-theory/reeb-bundle.ts</code> → <code>qou:QOU.ReebBundle</code></li>
-<li><code>mass-theory/quantum-bloch-group.ts</code> → <code>qou:QOU.QuantumBlochGroup</code></li>
-<li><code>mass-theory/vertex-is-exceptional-divisor.ts</code> → <code>qou:QOU.vertex_is_exceptional_divisor</code></li>
-<li><code>mass-theory/transfer-matrix-level-independence.ts</code> → <code>qou:QOU.transfer_matrix_level_independence</code></li>
-<li><code>models-of-qous/categorical-archimedean-bridge.ts</code> → <code>qou:QOU.categorical_archimedean_bridge</code></li>
-<li><code>models-of-qous/spatial-realization-functor.ts</code> → <code>qou:QOU.SpatialRealizationFunctor</code></li>
-<li><code>models-of-qous/symmetric-point-channel-collapse.ts</code> → <code>qou:QOU.symmetric_point_channel_collapse</code></li>
-<li><code>models-of-qous/physical-units-gap-linear.ts</code> → <code>qou:QOU.physical_units_gap_linear</code></li>
-<li><code>models-of-qous/witt-vector-lift.ts</code> → <code>qou:QOU.WittVectorLift</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/measurement-observation/bundle-initial-conditions.ts"><code>measurement-observation/bundle-initial-conditions.ts</code></a> → <code>qou:QOU.BundleInitialConditions</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/measurement-observation/torsion-knot-flow.ts"><code>measurement-observation/torsion-knot-flow.ts</code></a> → <code>qou:QOU.ParticleState</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/measurement-observation/bundle-isotopy-equivalence.ts"><code>measurement-observation/bundle-isotopy-equivalence.ts</code></a> → <code>qou:QOU.BundleIsotopyEquiv</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/frobenius-pairing.ts"><code>quantum-universes/frobenius-pairing.ts</code></a> → <code>qou:QOU.FrobeniusPairing</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/poisson-object.ts"><code>quantum-universes/poisson-object.ts</code></a> → <code>qou:QOU.PoissonObject</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/snake-identity.ts"><code>quantum-universes/snake-identity.ts</code></a> → <code>qou:QOU.snake_identity_left</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/rigid-monoidal-category.ts"><code>quantum-universes/rigid-monoidal-category.ts</code></a> → <code>qou:QOU.RigidMonoidalCategory</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/fundamental-object.ts"><code>quantum-universes/fundamental-object.ts</code></a> → <code>qou:QOU.FundamentalObject</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/quantum-universes/tannaka-dual.ts"><code>quantum-universes/tannaka-dual.ts</code></a> → <code>qou:QOU.TannakaDual</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/descent-lemma.ts"><code>lifting-and-descent/descent-lemma.ts</code></a> → <code>qou:QOU.DescentLemma</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/localized-knot.ts"><code>lifting-and-descent/localized-knot.ts</code></a> → <code>qou:QOU.LocalizedKnot</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/categorical-q-reeb-flow.ts"><code>lifting-and-descent/categorical-q-reeb-flow.ts</code></a> → <code>qou:QOU.CategoricalQReebFlow</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/vertex-operator.ts"><code>mass-theory/vertex-operator.ts</code></a> → <code>qou:QOU.VertexOperator</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/reeb-bundle.ts"><code>mass-theory/reeb-bundle.ts</code></a> → <code>qou:QOU.ReebBundle</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/quantum-bloch-group.ts"><code>mass-theory/quantum-bloch-group.ts</code></a> → <code>qou:QOU.QuantumBlochGroup</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/vertex-is-exceptional-divisor.ts"><code>mass-theory/vertex-is-exceptional-divisor.ts</code></a> → <code>qou:QOU.vertex_is_exceptional_divisor</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.ts"><code>mass-theory/transfer-matrix-level-independence.ts</code></a> → <code>qou:QOU.transfer_matrix_level_independence</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.ts"><code>models-of-qous/categorical-archimedean-bridge.ts</code></a> → <code>qou:QOU.categorical_archimedean_bridge</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.ts"><code>models-of-qous/spatial-realization-functor.ts</code></a> → <code>qou:QOU.SpatialRealizationFunctor</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.ts"><code>models-of-qous/symmetric-point-channel-collapse.ts</code></a> → <code>qou:QOU.symmetric_point_channel_collapse</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.ts"><code>models-of-qous/physical-units-gap-linear.ts</code></a> → <code>qou:QOU.physical_units_gap_linear</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/models-of-qous/witt-vector-lift.ts"><code>models-of-qous/witt-vector-lift.ts</code></a> → <code>qou:QOU.WittVectorLift</code></li>
 </ul>
 <h2>2026-08-21 — the "not mis-referenced" claim is not established, and one is now fixed</h2>
 <p>This bean states the 57 are <em>"genuinely <strong>unformalised</strong>, not mis-referenced —
@@ -1296,8 +1296,8 @@ verified by normalised (case/underscore-insensitive) matching against a decl
 index built from the whole tree, plus the canonical resolver."</em></p>
 <p><strong>That verification cannot detect the mis-reference mode that has already
 produced two confirmed hits.</strong> Both <code>thm:su2-emergence</code> (→ <code>QOU.RankOneGaugeData</code>,
-repointed in PR #5222) and <code>def:mass-identity</code> (→ <code>QOU.categoricalMass</code>,
-repointed under <code>qou-qc6s</code>) named declarations that exist nowhere — so they pass
+repointed in <a href="https://github.com/litlfred/qou/pull/5222">PR #5222</a>) and <code>def:mass-identity</code> (→ <code>QOU.categoricalMass</code>,
+repointed under <a href="../qou-qc6s/"><code>qou-qc6s</code></a>) named declarations that exist nowhere — so they pass
 this bean's name test as "unformalised" — while the correct declaration existed
 all along, identified by the block's <strong><code>\label</code></strong>. A name-based index cannot see
 a label match. The test has to be run on the label, not the name.</p>
@@ -1328,18 +1328,18 @@ a label match. The test has to be run on the label, not the name.</p>
 </tr>
 </tbody>
 </table>
-<p>The 4 fully-unresolvable ones are exactly the set folio-assistant PR #121
+<p>The 4 fully-unresolvable ones are exactly the set folio-assistant <a href="https://github.com/litlfred/qou/pull/121">PR #121</a>
 predicted — <code>figure-eight-reeb-theta-value</code>, <code>crossing-energy-pair-cancellation</code>,
 <code>channel-rotation-askey-lit</code>, <code>complex-volume-character-variety-path</code>.
 Independent confirmation of that number by a different route.</p>
 <p><strong>Do not read the 16 as 16 defects.</strong> Resolving them individually, <strong>10 of 12
 checked resolve correctly</strong> — my fully-qualified matcher over-flags
 module-path-style refs (e.g. <code>def:yekutieli-triple</code>, <code>thm:qu-to-qou</code>, both of
-which I repaired myself in #5113 and which are fine). Recorded because the
+which I repaired myself in <a href="https://github.com/litlfred/qou/issues/5113">#5113</a> and which are fine). Recorded because the
 over-flagging is the same class of error this entry is about, and it caught me
 too.</p>
 <h3>One confirmed mis-reference, fixed</h3>
-<p><code>def:ns-regular-qou</code> (<code>fluid-dynamics/ns-regular-qou.ts</code>):</p>
+<p><code>def:ns-regular-qou</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts"><code>fluid-dynamics/ns-regular-qou.ts</code></a>):</p>
 <ul>
 <li>ref was <code>qou:QOU.FluidDynamics.NSRegularQOU</code> → <strong>UNRESOLVED</strong>; that namespace
 and that declaration exist nowhere.</li>
@@ -1353,7 +1353,7 @@ co-located sibling <code>ns-regular-qou.lean</code>, and <code>walkBlocks</code>
 <strong>sibling first</strong>. So every checker audited the stub and passed, while the
 library ref sat dead and the real declaration went unchecked. <strong>A sibling stub
 masks a broken library ref</strong>, and it masks it from the diff-scoped gates too.
-Neither this bean's method nor #121's fix surfaces that combination — #121 made
+Neither this bean's method nor <a href="https://github.com/litlfred/qou/issues/121">#121</a>'s fix surfaces that combination — <a href="https://github.com/litlfred/qou/issues/121">#121</a> made
 <em>aggregator</em> fallbacks honest, not sibling-shadowed ones.</p>
 <h3>What the remaining work actually is</h3>
 <p>Not "57 separate formalisations". It is:</p>
@@ -1372,7 +1372,7 @@ preserves intent, and nothing here deletes a ref.</p>
 <h2>CORRECTION (2026-08-21) — all 57 are false positives; the real number is 9, and this bean lists none of them</h2>
 <p><strong>Re-measured. Every one of the 57 entries above has its declaration in
 the block's own sibling <code>.lean</code> file — and had it at the commit this bean
-was written</strong> (<code>366dd77de4</code>, main as of 2026-08-15T23:25Z). Not
+was written</strong> (<a href="https://github.com/litlfred/qou/commit/366dd77de4"><code>366dd77de4</code></a>, main as of 2026-08-15T23:25Z). Not
 "formalised since": present the whole time, in candidate 1 of the
 resolver, the first place it looks.</p>
 <table>
@@ -1388,7 +1388,7 @@ resolver, the first place it looks.</p>
 <td><strong>57 / 57</strong></td>
 </tr>
 <tr>
-<td>57 entries, declared <strong>in the sibling <code>.lean</code></strong> at <code>366dd77de4</code></td>
+<td>57 entries, declared <strong>in the sibling <code>.lean</code></strong> at <a href="https://github.com/litlfred/qou/commit/366dd77de4"><code>366dd77de4</code></a></td>
 <td><strong>57 / 57</strong></td>
 </tr>
 <tr>
@@ -1399,11 +1399,11 @@ resolver, the first place it looks.</p>
 </table>
 <p>Three by hand, since a table is easy to disbelieve:</p>
 <ul>
-<li><code>brings-surface/color-sector-coords.ts</code> → <code>qou:QOU.ColorSectorCoords</code> —
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/color-sector-coords.ts"><code>brings-surface/color-sector-coords.ts</code></a> → <code>qou:QOU.ColorSectorCoords</code> —
 <code>structure ColorSectorCoords</code> at <code>color-sector-coords.lean:37</code>.</li>
-<li><code>information-theory/planck-time.ts</code> → <code>qou:QOU.planckTime</code> —
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/planck-time.ts"><code>information-theory/planck-time.ts</code></a> → <code>qou:QOU.planckTime</code> —
 <code>def planckTime</code> at <code>planck-time.lean:33</code>.</li>
-<li><code>braids-and-knots/q-casimir-classical-limit.ts</code> →
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/q-casimir-classical-limit.ts"><code>braids-and-knots/q-casimir-classical-limit.ts</code></a> →
 <code>qou:QOU.QCasimirEigenvalue_classical_limit</code> —
 <code>theorem QCasimirEigenvalue_classical_limit</code> at line 127.</li>
 </ul>
@@ -1466,7 +1466,7 @@ resolve to nothing" out of a corpus where all 57 resolve. Any future scan
 of this shape should carry the guard I now use: assert the index is
 non-empty and that a handful of known-good names are in it before
 believing a single negative result.</p>
-<p>This is the same class as <code>qou-6y28</code> (a manifest nothing could load
+<p>This is the same class as <a href="../qou-6y28/"><code>qou-6y28</code></a> (a manifest nothing could load
 reported as clean) one level up: <strong>the instrument that checks whether
 references resolve was itself broken, and its output became a durable
 record and an owner decision.</strong></p>
@@ -1538,17 +1538,17 @@ I checked the namespaces. They are right:</p>
 <tbody>
 <tr>
 <td><code>QOU.BraidsAndKnots.figure_eight_classical_reeb</code></td>
-<td><code>braids-and-knots/figure-eight-reeb-rotation.lean:128</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.lean#L128"><code>braids-and-knots/figure-eight-reeb-rotation.lean:128</code></a></td>
 <td><code>namespace QOU.BraidsAndKnots</code> ✓</td>
 </tr>
 <tr>
 <td><code>QOU.Braiding.pair_cancellation</code></td>
-<td><code>observations/crossing-energy-decomposition.lean:210</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean#L210"><code>observations/crossing-energy-decomposition.lean:210</code></a></td>
 <td><code>namespace QOU.Braiding</code> ✓</td>
 </tr>
 <tr>
 <td><code>QOU.MassEndomorphism.rotation_step</code></td>
-<td><code>mass-endomorphism/binding-qbeta-complex-volume.lean:208</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.lean#L208"><code>mass-endomorphism/binding-qbeta-complex-volume.lean:208</code></a></td>
 <td><code>namespace QOU.MassEndomorphism</code> ✓</td>
 </tr>
 <tr>
@@ -1577,10 +1577,10 @@ declaration name (a folio-assistant change, i.e. another repo); or give the
 referencing block a sibling. Which one is right is an architecture call, not
 idle-drain work — <strong>flagging rather than doing.</strong></p>
 <p>Consistent with the label-test entry's note that these four are "exactly the set
-folio-assistant PR #121 predicted": if #121 tightened the grep fallback
+folio-assistant <a href="https://github.com/litlfred/qou/pull/121">PR #121</a> predicted": if <a href="https://github.com/litlfred/qou/issues/121">#121</a> tightened the grep fallback
 (candidate 3) that had previously been resolving them out of the chapter
 directory, these four would become visible at precisely that commit. Stated as
-consistent-with, not established — I have not read #121.</p>
+consistent-with, not established — I have not read <a href="https://github.com/litlfred/qou/issues/121">#121</a>.</p>
 <p>Invisible to a name-based scan in both directions, which is how two runs
 disagreed on it: my index said "declared" because it found the name; a strict
 fully-qualified matcher says "absent" because the file is not where the path
@@ -1599,7 +1599,7 @@ working through. The label test should be run against the 9 as well; if any
 carries its own <code>\label</code> on a live declaration it moves to category 3 and the
 count drops further.</p>
 <h3>Corroboration on the one that matters</h3>
-<p>The <code>szd6</code> commit (<code>212cbe3ce0</code>) independently reports main's <code>content_validate</code>
+<p>The <code>szd6</code> commit (<a href="https://github.com/litlfred/qou/commit/212cbe3ce0"><code>212cbe3ce0</code></a>) independently reports main's <code>content_validate</code>
 RED on <strong><code>qou-motivic-galois-instance</code>, whose Lean sibling does not exist</strong>,
 verified pre-existing by stashing — reached from the carrier census, not from
 this bean. That is the <code>definition</code> named in the section above as the single
@@ -1617,7 +1617,7 @@ one thing both agree on, which is the load-bearing part, is the block.</p>
 <h3>Standing hazard, now three-for-three</h3>
 <p>The label-test entry's sibling-masking lesson — <em>a co-located sibling stub makes
 <code>walkBlocks</code> resolve the stub first, so every checker audits it and passes while
-the library ref sits dead</em> — is the same failure mode as <code>qou-6y28</code> (a manifest
+the library ref sits dead</em> — is the same failure mode as <a href="../qou-6y28/"><code>qou-6y28</code></a> (a manifest
 nothing could load reporting as clean) and as this bean's original 57 (an empty
 or under-populated index reporting every ref as unresolvable). In all three the
 artifact <strong>passed</strong> because the thing that should have been read was never
@@ -1718,20 +1718,20 @@ resolver candidate 2 would look for, so the ref looks like it should resolve —
 but no declaration <em>inside</em> is named <code>confined_knot_binding</code>. File name and
 declaration name are independent, and only the second one resolves.</p>
 <h3>Handoff</h3>
-<p>The label-test drain belongs to the session working <code>qou-2u26</code> on
+<p>The label-test drain belongs to the session working <a href="./"><code>qou-2u26</code></a> on
 <code>claude/q-ns-classical-gaps-9l9mj9</code>; I am not taking the repoints. What is ready
 for whoever does:</p>
 <ol>
 <li>Two <code>proposition</code>-with-only-predicates cases — needs a disposition, not a repoint.</li>
 <li>One duplicate-label case — needs an author call on which file is canonical.</li>
 <li>Four genuinely unformalised, of which <code>qou-motivic-galois-instance</code> is the
-paper-wide red and is separately blocked (see <code>qou-lwyo</code>: its class has no law,
+paper-wide red and is separately blocked (see <a href="../qou-lwyo/"><code>qou-lwyo</code></a>: its class has no law,
 so an instance would be vacuous).</li>
 </ol>
 <ul>
-<li>Round 84 (<code>lane-e667</code>): Formalized <code>qou-2u26</code>, <code>qou-42ls</code>, <code>qou-5po6</code>, <code>qou-8s7o</code>, <code>qou-aqyf</code> in <code>QOU.Foundations.DeclarationReferencePartitionConjugationRealPartInvariancePolynomialLeadingDegreeGenusOpaqueAxiomSurfaceAnchoredPrecedenceRank</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<code>2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd</code> -> <code>309412bd87cc5e7eb87205666b2a8f44945dea26</code>, <code>scriptHash=fb95ce43085cae00b6b695e7f00260a609ddb5cdbc4c508bd1386b2116d0ed89</code>) in PR <code>litlfred/qou#8451</code> (<code>status: in-progress</code>).</li>
+<li>Round 84 (<code>lane-e667</code>): Formalized <a href="./"><code>qou-2u26</code></a>, <a href="../qou-42ls/"><code>qou-42ls</code></a>, <a href="../qou-5po6/"><code>qou-5po6</code></a>, <a href="../qou-8s7o/"><code>qou-8s7o</code></a>, <a href="../qou-aqyf/"><code>qou-aqyf</code></a> in <code>QOU.Foundations.DeclarationReferencePartitionConjugationRealPartInvariancePolynomialLeadingDegreeGenusOpaqueAxiomSurfaceAnchoredPrecedenceRank</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd"><code>2d249f2cbef505d7e8a7b5eef2bf7f229d3154dd</code></a> -> <a href="https://github.com/litlfred/qou/commit/309412bd87cc5e7eb87205666b2a8f44945dea26"><code>309412bd87cc5e7eb87205666b2a8f44945dea26</code></a>, <code>scriptHash=fb95ce43085cae00b6b695e7f00260a609ddb5cdbc4c508bd1386b2116d0ed89</code>) in PR <a href="https://github.com/litlfred/qou/issues/8451"><code>litlfred/qou#8451</code></a> (<code>status: in-progress</code>).</li>
 </ul>
-<p>2026-11-22: ref-resolution audit re-run on main (PR #8933, #8977). confined_knot_binding still has no declaration of that name; successor choice is qou-g7nn. Five blocks whose self-assuming projection was deleted are qou-02q4. Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md §3.</p>
+<p>2026-11-22: ref-resolution audit re-run on main (<a href="https://github.com/litlfred/qou/pull/8933">PR #8933</a>, <a href="https://github.com/litlfred/qou/issues/8977">#8977</a>). confined_knot_binding still has no declaration of that name; successor choice is <a href="../qou-g7nn/">qou-g7nn</a>. Five blocks whose self-assuming projection was deleted are <a href="../qou-02q4/">qou-02q4</a>. Record: docs/audits/2026-11-22-lean-audit-snapshot-gaps.md §3.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
 

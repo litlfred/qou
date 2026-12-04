@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>high</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <code>qou-frzo</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-frzo/">EPIC: q-native alien calculus — the C1 successor route the RSZ closure names</a> <a href="../qou-frzo/"><code>qou-frzo</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-08T10:10:00Z">2026-08-08 10:10 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:29Z">2026-11-29 10:25 UTC</time></td></tr>
     </tbody></table>
@@ -1241,7 +1241,7 @@ for a q-difference module, not <code>P^1</code> -- that is the class <code>[q^-2
 <h2>Why this matters for the F(P1,P2) question</h2>
 <p>The corpus wanted a pair <code>(P1,P2)</code>. RSZ (§3.3, integral) and Bugeaud (<code>bugeaud2011</code>,
 non-integral) both require two slopes <strong>at one point</strong>, and C1 has one slope at
-each end -- see <code>qou-qbp5</code>. But the geometry is richer than the two ends, and the
+each end -- see <a href="../qou-qbp5/"><code>qou-qbp5</code></a>. But the geometry is richer than the two ends, and the
 richness was never inventoried. Two distinct questions follow:</p>
 <ol>
 <li><strong>Is <code>[1]</code> an apparent or a genuine singularity?</strong> For q-difference equations a
@@ -1263,8 +1263,8 @@ one point of it.</strong></p>
 <h2>Deliverable</h2>
 <p>A short, exact write-up of C1's singular locus on <code>E_q</code>: every site, its type
 (Fuchsian / irregular with slope / apparent), and whether <code>[1]</code> survives
-normalisation. Exact arithmetic; no fitting. Blocks nothing, informs <code>qou-qbp5</code>
-(the F(P1,P2) objection) and <code>qou-qbq6</code> (A1,A2).</p>
+normalisation. Exact arithmetic; no fitting. Blocks nothing, informs <a href="../qou-qbp5/"><code>qou-qbp5</code></a>
+(the F(P1,P2) objection) and <a href="../qou-qbq6/"><code>qou-qbq6</code></a> (A1,A2).</p>
 <h2>ANSWERED 2026-08-08: the site is GENUINE, not apparent</h2>
 <p>Companion form <code>Y(qx) = A(x) Y(x)</code> with <code>Y = (y(x), y(qx))^T</code>:</p>
 <pre><code>A(x) = [[0, 1], [a, a]],   a := (q-1)/(q^2 x - 1)
@@ -1319,11 +1319,11 @@ orbit to the corpus's marked point? Until such a map is exhibited, treat the
 three-point alignment as unsupported.</p>
 <h2>Claim reset 2026-10-04</h2>
 <p>Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
-<h2>Progress (PR #8195)</h2>
+<h2>Progress (<a href="https://github.com/litlfred/qou/pull/8195">PR #8195</a>)</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" checked disabled> Formalized in <code>folio/quantum-observable-universe/lean/QOU/MassTheory/C1SingularLocusAndSlopeLevelBridge.lean</code> (<code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 advisory</code> across all 7 static vacuity/borrowed-name audits) and wired into <code>QOU.lean</code>.</li>
 <li class="task-list-item"><input type="checkbox" checked disabled> Verified exact rational witness in <code>computations/probes/c1-singular-locus-and-slope-level-bridge.witness.json</code> (<code>scriptHash: fc315c730706</code>, <code>scriptCommitSha: 17c1b41227b6c499979110fb6c31637514935ccf</code>, <code>allPassed: true</code>, <code>0</code> raw <code>float64</code> fields).</li>
-<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of PR #8195 (<code>4d59250dbada4070a6545f88b8d6f14fb94d89f6</code>).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/pull/8195">PR #8195</a> (<a href="https://github.com/litlfred/qou/commit/4d59250dbada4070a6545f88b8d6f14fb94d89f6"><code>4d59250dbada4070a6545f88b8d6f14fb94d89f6</code></a>).</li>
 </ul>
 <p>Third singular site x = q^-2 gauge-invariant torus degree -1 proved sorry-free at 8bddf72a4dd.</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>

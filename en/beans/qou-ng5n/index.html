@@ -1178,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></span>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1204,7 +1204,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <code>qou-trd0</code></td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-trd0/">Witness, probe and QA-gate integrity</a> <a href="../qou-trd0/"><code>qou-trd0</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-04T04:05:58Z">2026-09-04 04:05 UTC</time></td></tr>
       <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
     </tbody></table>
@@ -1221,7 +1221,7 @@ details.bb-more > .bb-log-list {
 <div class="fa-workplan-panel">
 <section class="bb-body">
 <h2>Measured 2026-09-04 with a committed, self-tested tool</h2>
-<p>Do not quote this; re-run it. <code>computations/audits/retired_pin_live_code_audit.py</code>
+<p>Do not quote this; re-run it. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/retired_pin_live_code_audit.py"><code>computations/audits/retired_pin_live_code_audit.py</code></a>
 (<code>--selftest</code> 8/8) over <code>computations tools scripts</code>:</p>
 <pre><code>files containing the string  : 209   (what grep reports)
 ...with it in LIVE CODE      :  97   (grep over-counts 2.15x)
@@ -1270,9 +1270,9 @@ reason — confirm one at a time, do not sweep.</p>
 order that follows the risk is: <code>computations/</code> top level (35, largest and
 entirely unreported), then qbeta (29), then the rest.</p>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
-<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (<code>docs/coordination/2026-11-20-batch-pr-triage.md</code>, PR #8531). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8403">#8403</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
 <h2>2026-12-03 — re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)</h2>
-<p><code>python3 computations/audits/retired_pin_live_code_audit.py --selftest</code> 8/8; then <code>... computations tools scripts</code> on main <code>7d3442341</code>: 180 files contain the string, <strong>60 in live code: COMPUTE 29, UNCLEAR 2, REFERENCE 29</strong> (was COMPUTE 83 / UNCLEAR 2 / REFERENCE 12). COMPUTE by directory: computations 10, audits 8, substrate 6, habiro 2, hecke 1, markov 1, qou_substrate 1; <strong>qbeta 0</strong> (was 29). UNCLEAR: <code>markov/markov_identity_symbolic_probe.py</code>, <code>qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py</code>. Not drained here: each site changes the number a producer computes, so it is per-file and not hygiene. Stays <code>todo</code>.</p>
+<p><code>python3 computations/audits/retired_pin_live_code_audit.py --selftest</code> 8/8; then <code>... computations tools scripts</code> on main <a href="https://github.com/litlfred/qou/commit/7d3442341"><code>7d3442341</code></a>: 180 files contain the string, <strong>60 in live code: COMPUTE 29, UNCLEAR 2, REFERENCE 29</strong> (was COMPUTE 83 / UNCLEAR 2 / REFERENCE 12). COMPUTE by directory: computations 10, audits 8, substrate 6, habiro 2, hecke 1, markov 1, qou_substrate 1; <strong>qbeta 0</strong> (was 29). UNCLEAR: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/markov/markov_identity_symbolic_probe.py"><code>markov/markov_identity_symbolic_probe.py</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py"><code>qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py</code></a>. Not drained here: each site changes the number a producer computes, so it is per-file and not hygiene. Stays <code>todo</code>.</p>
 
 
 </section>
